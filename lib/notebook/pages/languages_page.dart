@@ -54,7 +54,7 @@ class LanguagesPage extends StatelessWidget {
         ];
         return switch (side) {
           PageSide.left => RuledPage(children: left),
-          PageSide.right => RuledPage(children: [const BlankLine(), ...right]),
+          PageSide.right => RuledPage(children: [const BlankLine(lines: 2), ...right]),
           PageSide.single => RuledPage(children: [...left, const BlankLine(), ...right]),
         };
       },

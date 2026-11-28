@@ -45,14 +45,14 @@ class _SettingsPageState extends State<SettingsPage> {
           CheckLine(
             key: const Key('setting-touch'),
             boxKey: const Key('setting-touch-box'),
-            label: 'let me write with my finger too',
+            label: 'write with my finger too',
             value: vm.touchWriting,
             onChanged: (v) => vm.touchWriting = v,
           ),
           CheckLine(
             key: const Key('setting-calligraphy'),
             boxKey: const Key('setting-calligraphy-box'),
-            label: 'comment on my calligraphy',
+            label: 'notes on my calligraphy',
             value: vm.calligraphyFeedback,
             onChanged: (v) => vm.calligraphyFeedback = v,
           ),
@@ -122,7 +122,7 @@ class _SettingsPageState extends State<SettingsPage> {
         ];
         return switch (widget.side) {
           PageSide.left => RuledPage(children: left),
-          PageSide.right => RuledPage(children: [const BlankLine(), ...right]),
+          PageSide.right => RuledPage(children: [const BlankLine(lines: 2), ...right]),
           PageSide.single => RuledPage(children: [...left, const BlankLine(), ...right]),
         };
       },

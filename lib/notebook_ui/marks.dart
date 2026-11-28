@@ -34,7 +34,16 @@ class Highlighter extends StatelessWidget {
 
 /// A wavy hand-drawn underline under [child].
 class HandUnderline extends StatelessWidget {
-  const HandUnderline({super.key, required this.child, this.color = NotebookPalette.ink, this.seed = 'ul'});
+  const HandUnderline({
+    super.key,
+    required this.child,
+    this.color = NotebookPalette.ink,
+    this.seed = 'ul',
+    this.arrow = false,
+  });
+
+  /// End the underline in an arrowhead (actions: "next →").
+  final bool arrow;
 
   final Widget child;
   final Color color;
@@ -45,7 +54,16 @@ class HandUnderline extends StatelessWidget {
     final s = stableSeed(seed);
     return CustomPaint(
       foregroundPainter: SketchPainter(
-        build: (size) => Hand(s).underline(Offset.zero & size),
+        build: (size) {
+          final h = Hand(s);
+          final p = h.underline(Offset.zero & size);
+          if (arrow) {
+            final tip = Offset(size.width + 6, size.height + 2);
+            h.line(p, tip, tip + Offset(-8 + h.j(1), -5 + h.j(1)), wobble: 0.4, overshoot: 0.5);
+            h.line(p, tip, tip + Offset(-8 + h.j(1), 5 + h.j(1)), wobble: 0.4, overshoot: 0.5);
+          }
+          return p;
+        },
         color: color.withValues(alpha: 0.8),
         width: 1.6,
         repaintKey: s,
@@ -68,15 +86,18 @@ class MarginNote extends StatelessWidget {
   Widget build(BuildContext context) {
     final m = RulesScope.of(context);
     return OnRules(
-      child: Transform.rotate(
-        angle: angle,
-        alignment: Alignment.centerLeft,
-        child: Text(
-          text,
-          maxLines: 2,
-          softWrap: true,
-          textAlign: TextAlign.right,
-          style: HandStyles.small(m, color: color).copyWith(height: 1.05),
+      child: Align(
+        alignment: Alignment.centerRight,
+        child: Transform.rotate(
+          angle: angle,
+          alignment: Alignment.centerRight,
+          child: Text(
+            text,
+            maxLines: 2,
+            softWrap: true,
+            textAlign: TextAlign.right,
+            style: HandStyles.small(m, color: color).copyWith(height: 1.05),
+          ),
         ),
       ),
     );
@@ -191,7 +212,7 @@ class ScribbleButton extends StatelessWidget {
     final m = RulesScope.of(context);
     final enabled = onPressed != null;
     final c = enabled ? color : NotebookPalette.pencil;
-    final text = arrow ? '$label →' : label;
+    final text = label;
     return Semantics(
       button: true,
       enabled: enabled,
@@ -203,12 +224,16 @@ class ScribbleButton extends StatelessWidget {
         onMark: (pts, size) {
           if (enabled) onPressed!();
         },
-        child: HandUnderline(
-          seed: label,
-          color: c,
-          child: Text(
-            text,
-            style: HandStyles.title(m, color: c).copyWith(fontSize: size ?? m.lineSpacing * 0.95),
+        child: Padding(
+          padding: EdgeInsets.only(right: arrow ? 12 : 0, bottom: 2),
+          child: HandUnderline(
+            arrow: arrow,
+            seed: label,
+            color: c,
+            child: Text(
+              text,
+              style: HandStyles.title(m, color: c).copyWith(fontSize: size ?? m.lineSpacing * 0.95),
+            ),
           ),
         ),
       ),

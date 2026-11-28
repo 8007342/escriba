@@ -168,7 +168,7 @@ class NotebookState extends State<Notebook> with SingleTickerProviderStateMixin 
               ..._decorTabs(layout),
               ..._sectionTabs(layout, under: true),
               ..._pages(layout),
-              ..._sectionTabs(layout, under: false),
+              if (_from == null) ..._sectionTabs(layout, under: false),
               _spiral(layout),
               ..._dogEars(layout),
             ],

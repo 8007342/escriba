@@ -24,7 +24,7 @@ class PaperPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, c) {
-        final m = RuleMetrics.forPage(c.biggest);
+        final m = RuleMetrics.forPage(c.biggest, spiralEdge: side != PageSide.left);
         final inner = side == PageSide.left ? kSpineZone : 0.0;
         return RulesScope(
           metrics: m,

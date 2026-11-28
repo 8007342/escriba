@@ -46,7 +46,7 @@ class PageFlip extends StatelessWidget {
   final Widget front;
   final Widget? back;
 
-  static const _perspective = 0.0011;
+  static const _perspective = 0.00042;
 
   @override
   Widget build(BuildContext context) {

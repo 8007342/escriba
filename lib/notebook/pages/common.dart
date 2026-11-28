@@ -3,7 +3,7 @@ import 'package:flutter/widgets.dart';
 import '../../notebook_ui/notebook_ui.dart';
 
 /// The page title, written large on the first rules and underlined.
-class PageTitle extends StatelessWidget {
+class PageTitle extends StatelessWidget implements RuledRow {
   const PageTitle(this.text, {super.key, this.margin});
 
   final String text;
@@ -14,13 +14,16 @@ class PageTitle extends StatelessWidget {
     final m = RulesScope.of(context);
     return PageRow(
       margin: margin,
-      child: OnRules(
-        child: Align(
-          alignment: AlignmentDirectional.centerStart,
-          widthFactor: 1,
-          child: HandUnderline(
-            seed: text,
-            child: Text(text, key: const Key('page-title'), style: HandStyles.title(m), maxLines: 1),
+      child: Padding(
+        padding: EdgeInsets.only(bottom: m.lineSpacing),
+        child: OnRules(
+          child: Align(
+            alignment: AlignmentDirectional.centerStart,
+            widthFactor: 1,
+            child: HandUnderline(
+              seed: text,
+              child: Text(text, key: const Key('page-title'), style: HandStyles.title(m), maxLines: 1),
+            ),
           ),
         ),
       ),
@@ -29,7 +32,7 @@ class PageTitle extends StatelessWidget {
 }
 
 /// A sub-heading: "I know:", "Interests", written in pen, a little larger.
-class Heading extends StatelessWidget {
+class Heading extends StatelessWidget implements RuledRow {
   const Heading(this.text, {super.key, this.margin, this.highlight});
 
   final String text;
@@ -51,7 +54,7 @@ class Heading extends StatelessWidget {
 }
 
 /// A pencil note line (hints, explanations).
-class PencilLine extends StatelessWidget {
+class PencilLine extends StatelessWidget implements RuledRow {
   const PencilLine(this.text, {super.key, this.margin, this.maxLines});
 
   final String text;
@@ -74,7 +77,7 @@ class PencilLine extends StatelessWidget {
 
 /// A row snapped to the rules holding arbitrary widgets in a line (wraps
 /// onto the next rules when narrow).
-class InlineRow extends StatelessWidget {
+class InlineRow extends StatelessWidget implements RuledRow {
   const InlineRow({super.key, required this.children, this.margin, this.spacing});
 
   final List<Widget> children;
@@ -88,7 +91,13 @@ class InlineRow extends StatelessWidget {
       margin: margin,
       child: Wrap(
         spacing: spacing ?? m.lineSpacing * 0.6,
-        children: [for (final c in children) SizedBox(height: m.lineSpacing, child: c)],
+        children: [
+          for (final c in children)
+            SizedBox(
+              height: m.lineSpacing,
+              child: Center(widthFactor: 1, child: c),
+            ),
+        ],
       ),
     );
   }

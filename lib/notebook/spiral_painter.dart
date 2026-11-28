@@ -28,7 +28,7 @@ class SpiralPainter extends CustomPainter {
     this.paperEdgeX = 18,
     this.pitch = 24,
     this.holeRadius = 3.8,
-    this.holeInset = 12,
+    this.holeInset = 15,
   });
 
   final SpiralMode mode;
@@ -70,7 +70,7 @@ class SpiralPainter extends CustomPainter {
     _hole(canvas, r);
 
     // The loop over the gutter: an upward-bulging arc from hole to hole.
-    final lift = pitch * 0.42;
+    final lift = pitch * 0.5;
     final c1 = Offset(l.dx + holeInset * 0.15, l.dy - lift);
     final c2 = Offset(r.dx - holeInset * 0.15, r.dy - lift);
     final wire = Path()
@@ -93,7 +93,7 @@ class SpiralPainter extends CustomPainter {
       wire,
       Paint()
         ..style = PaintingStyle.stroke
-        ..strokeWidth = 3.4
+        ..strokeWidth = 4
         ..strokeCap = StrokeCap.round
         ..shader = const LinearGradient(
           begin: Alignment.topCenter,

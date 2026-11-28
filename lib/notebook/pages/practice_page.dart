@@ -309,7 +309,7 @@ class _WritingPage extends StatelessWidget {
   List<Widget> _compactPrompt(BuildContext context) {
     final m = RulesScope.of(context);
     final k = card.known, t = card.target;
-    final big = m.lineSpacing * 1.9;
+    final big = m.lineSpacing * 1.55;
     Widget glyph(String g, String script, TextDirection? d) => OnRules(
       child: Text(g, textDirection: d, style: HandStyles.script(script, big)),
     );
@@ -324,45 +324,31 @@ class _WritingPage extends StatelessWidget {
             : HandStyles.body(m).merge(HandStyles.script(script, m.bodySize * 1.05)),
       ),
     );
-    return [
-      PageTitle('Practice', margin: MarginNote(card.level.label, key: const Key('assistance-level'))),
-      PageRow(
-        child: SizedBox(
-          height: m.lineSpacing * 3,
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              glyph(k.glyph, k.scriptCode, null),
-              SizedBox(width: m.lineSpacing * 0.25),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    line(k.names.join(' · ')),
-                    line(k.exampleWord, color: NotebookPalette.pencil),
-                  ],
-                ),
-              ),
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: m.lineSpacing * 0.2),
-                child: Text('→', style: HandStyles.title(m, color: NotebookPalette.pencil)),
-              ),
-              KeyedSubtree(key: const Key('target-glyph'), child: glyph(t.glyph, t.scriptCode, t.direction)),
-              SizedBox(width: m.lineSpacing * 0.25),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    line(t.name, script: t.scriptCode),
-                    line('${t.exampleWord} = ${t.exampleMeaning}', script: t.scriptCode),
-                    line('“${t.transliteration}”', color: NotebookPalette.pencil),
-                  ],
-                ),
-              ),
-            ],
-          ),
+    Widget block(Widget g, List<Widget> lines, int height) => PageRow(
+      child: SizedBox(
+        height: m.lineSpacing * height,
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SizedBox(width: big * 1.15, child: g),
+            SizedBox(width: m.lineSpacing * 0.25),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: lines),
+            ),
+          ],
         ),
       ),
+    );
+    return [
+      PageTitle('Practice', margin: MarginNote(card.level.label, key: const Key('assistance-level'))),
+      block(glyph(k.glyph, k.scriptCode, null), [
+        line(k.names.join(' · ')),
+        line(k.exampleWord, color: NotebookPalette.pencil),
+      ], 2),
+      block(KeyedSubtree(key: const Key('target-glyph'), child: glyph(t.glyph, t.scriptCode, t.direction)), [
+        line('${t.name}   “${t.transliteration}”', script: t.scriptCode),
+        line('${t.exampleWord} (${t.exampleTransliteration}) = ${t.exampleMeaning}', script: t.scriptCode),
+      ], 2),
     ];
   }
 }

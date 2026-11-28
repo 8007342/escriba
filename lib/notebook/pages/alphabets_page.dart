@@ -41,6 +41,7 @@ class AlphabetsPage extends StatelessWidget {
                   SizedBox(
                     height: m.lineSpacing,
                     child: Center(
+                      widthFactor: 1,
                       child: Circled(
                         key: Key('script-${s.id}'),
                         selected: s.id == vm.selectedId,
@@ -60,6 +61,7 @@ class AlphabetsPage extends StatelessWidget {
             children: [
               for (final st in MasteryState.values.skip(1))
                 Center(
+                  widthFactor: 1,
                   child: Highlighter(
                     color: masteryColor(st)!,
                     seed: st.name,

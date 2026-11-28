@@ -183,7 +183,11 @@ class HandText extends StatelessWidget {
 
 /// One row of a page: an optional note in the red-margin column and the
 /// content to the right of the margin.
-class PageRow extends StatelessWidget {
+/// Marks a widget that lays out its own page row (margin column + content),
+/// so [RuledPage] does not wrap it in another [PageRow].
+abstract interface class RuledRow implements Widget {}
+
+class PageRow extends StatelessWidget implements RuledRow {
   const PageRow({super.key, this.margin, required this.child, this.indent = 0});
 
   final Widget? margin;
@@ -216,7 +220,7 @@ class RuledPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final rows = [for (final c in children) c is PageRow || c is FullWidth ? c : PageRow(child: c)];
+    final rows = [for (final c in children) c is RuledRow ? c : PageRow(child: c)];
     if (!scroll) {
       return RuledSheet(
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: rows),
@@ -237,7 +241,7 @@ class RuledPage extends StatelessWidget {
 
 /// A row that spans the whole page width (margin column included); its
 /// child lays out its own [PageRow]s.
-class FullWidth extends StatelessWidget {
+class FullWidth extends StatelessWidget implements RuledRow {
   const FullWidth({super.key, required this.child});
 
   final Widget child;

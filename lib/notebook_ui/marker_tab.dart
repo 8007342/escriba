@@ -46,7 +46,7 @@ class MarkerTab extends StatelessWidget {
       fontWeight: FontWeight.w700,
       fontSize: labelSize,
       height: 1,
-      color: NotebookPalette.ink.withValues(alpha: active ? 1 : 0.78),
+      color: NotebookPalette.ink.withValues(alpha: active ? 1 : 0.9),
     );
     Widget? text;
     if (label != null) {

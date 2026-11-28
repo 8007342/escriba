@@ -75,9 +75,11 @@ class RuleMetrics {
   const RuleMetrics({this.lineSpacing = 32, this.marginX = 64, this.topLines = 1.5});
 
   /// Sizes the ruling to a page: about 20 lines per page, 24–36 px apart.
-  factory RuleMetrics.forPage(Size page) {
+  /// [spiralEdge]: the spiral runs down the left edge (portrait), so the
+  /// margin moves right to clear the coils.
+  factory RuleMetrics.forPage(Size page, {bool spiralEdge = false}) {
     final spacing = (page.height / 21).clamp(24.0, 36.0);
-    final margin = (page.width * 0.11).clamp(40.0, 76.0);
+    final margin = (page.width * 0.11).clamp(40.0, 76.0) + (spiralEdge ? 16 : 0);
     return RuleMetrics(lineSpacing: spacing.roundToDouble(), marginX: margin.roundToDouble());
   }
 
