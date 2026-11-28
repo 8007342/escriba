@@ -26,7 +26,7 @@ void main() {
     await tester.tap(find.byKey(const Key('practice-check')));
     await tester.pump(const Duration(milliseconds: 500));
     expect(find.byKey(const Key('feedback')), findsOneWidget);
-    expect(find.textContaining('1.4× your pace'), findsOneWidget);
+    expect(find.textContaining('1.4× the expected time'), findsOneWidget);
     await tester.tap(find.byKey(const Key('practice-next')));
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.byKey(const Key('slot-target-rtl')), findsOneWidget);

@@ -1,0 +1,134 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:escriba/app/app.dart';
+import 'package:escriba/app/real_view_models.dart';
+import 'package:escriba/app/script_info.dart';
+import 'package:escriba/app/services.dart';
+import 'package:escriba/app/view_models.dart';
+import 'package:escriba/content/catalog.dart';
+import 'package:escriba/grading/grading_core.dart';
+import 'package:escriba/learning/learning.dart' as learning;
+import 'package:escriba/storage/storage.dart';
+import 'package:flutter/gestures.dart';
+import 'package:flutter/painting.dart';
+import 'package:flutter/widgets.dart' hide Baseline;
+import 'package:flutter_test/flutter_test.dart';
+
+Catalog? _catalog;
+
+/// The bundled catalog, read from disk (call from setUpAll).
+Future<Catalog> testCatalog() async =>
+    _catalog ??= await Catalog.load((f) => File('assets/content/$f').readAsString());
+
+/// Reference strokes read from disk for [glyphs] (call from setUpAll).
+Map<String, RefGlyph> loadRefs(List<String> glyphs, {String set = 'han'}) => {
+  for (final g in glyphs)
+    g: RefGlyph.fromJson(
+      jsonDecode(File('assets/refs/$set/${g.runes.first.toRadixString(16).padLeft(4, '0')}.json').readAsStringSync())
+          as Map<String, dynamic>,
+    ),
+};
+
+/// A grader stub: every attempt is legible unless [legible] is false.
+class FakeGrader {
+  FakeGrader({this.legible = true, this.feedbackKeys = const []});
+
+  bool legible;
+  List<String> feedbackKeys;
+  int calls = 0;
+  String? lastGlyph;
+
+  Future<Assessment> grade({
+    required List<GradingStroke> strokes,
+    required GradingFrame frame,
+    required String glyph,
+    required TextStyle style,
+    List<String> confusables = const [],
+    String? styleKey,
+    StyleProfile? profile,
+    RefGlyph? reference,
+  }) async {
+    calls++;
+    lastGlyph = glyph;
+    const s = Stage0Scores(shape: .9, proportion: .9, position: .9, coverage: .9, extraInk: 0, iou: .8, match: .9);
+    return Assessment(
+      legible: legible,
+      scores: legible ? s : Stage0Scores.zero,
+      feedbackKeys: feedbackKeys,
+      quality: legible
+          ? const QualityResult(features: {}, scores: {'size': .8, 'slant': .6}, beauty: .7, feedbackKeys: [])
+          : null,
+    );
+  }
+}
+
+const testBaseline = Baseline(lettersPerMinute: 40, secondsPerStroke: 0.5);
+
+/// Services over the bundled catalog and a fresh [MemoryRepository].
+Future<AppServices> testServices({
+  FakeGrader? grader,
+  Map<String, RefGlyph> refs = const {},
+  Profile? profile,
+  Repository? repo,
+  bool persistent = true,
+}) async {
+  installScriptFonts();
+  final r = repo ?? MemoryRepository();
+  await r.open();
+  if (profile != null) await r.saveProfile(profile);
+  return AppServices.open(
+    catalog: await testCatalog(),
+    repo: r,
+    persistent: persistent,
+    grade: (grader ?? FakeGrader()).grade,
+    refs: (glyph, sets) async => refs[glyph],
+  );
+}
+
+/// A calibrated default profile.
+Profile calibratedProfile({List<String>? targets}) =>
+    Profile.defaults().copyWith(baseline: testBaseline, targetScripts: targets);
+
+/// Pumps the app with real view models at [size].
+Future<NotebookViewModels> pumpReal(WidgetTester tester, Size size, AppServices s) async {
+  tester.view.physicalSize = size;
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+  final vms = realViewModels(s);
+  await tester.pumpWidget(EscribaApp(viewModels: vms));
+  await tester.pump(const Duration(milliseconds: 100));
+  return vms;
+}
+
+/// Writes a stroke through [points] with event timestamps [ms] apart.
+Future<void> writeStroke(
+  WidgetTester tester,
+  List<Offset> points, {
+  required Duration start,
+  int ms = 40,
+  PointerDeviceKind kind = PointerDeviceKind.touch,
+}) async {
+  final g = await tester.createGesture(kind: kind);
+  var t = start;
+  await g.down(points.first, timeStamp: t);
+  for (final p in points.skip(1)) {
+    t += Duration(milliseconds: ms);
+    await g.moveTo(p, timeStamp: t);
+    await tester.pump(const Duration(milliseconds: 16));
+  }
+  await g.up(timeStamp: t);
+  await tester.pump(const Duration(milliseconds: 50));
+}
+
+/// A short diagonal stroke inside the lesson box of the slot with [key].
+List<Offset> strokeIn(WidgetTester tester, Key key) {
+  final r = tester.getRect(find.byKey(key));
+  final h = r.height;
+  final c = r.centerLeft + Offset(h * 0.9, 0);
+  final ltr = !(key.toString().contains('rtl'));
+  final x0 = ltr ? c.dx : r.right - h * 0.9;
+  return [for (var i = 0; i < 6; i++) Offset(x0 - h * .2 + i * h * .08, c.dy - h * .2 + i * h * .08)];
+}
+
+learning.ItemState stateFor(AppServices s, String key) => s.states[key] ?? learning.ItemState(key: key);
