@@ -1,0 +1,14 @@
+UI handwriting fonts (SIL Open Font License 1.1; licence texts beside them).
+
+Kalam-Regular.ttf  Kalam by Indian Type Foundry, from github.com/google/fonts ofl/kalam.
+                   Body text: Latin + Devanagari.
+Caveat-Bold.ttf    Caveat by The Caveat Project Authors (Impallari Type), from
+                   github.com/google/fonts ofl/caveat (variable font, instanced at wght=700).
+                   Titles, tabs: Latin + Cyrillic.
+
+Subset (fonttools 4.69, hinting dropped, all layout features kept):
+  U=U+0020-007E,U+00A0-017F,U+0300-036F,U+2010-2027,U+2030-205E,U+20AC,U+2190-21FF,U+2212,U+2713-2717,U+25A1,U+25CB,U+00D7
+  pyftsubset Kalam-Regular.ttf --unicodes="$U,U+0900-097F,U+1CD0-1CFF,U+A8E0-A8FF,U+200C-200D,U+25CC" \
+      --layout-features='*' --no-hinting --output-file=Kalam-Regular.ttf
+  pyftsubset 'Caveat[wght].ttf' --unicodes="$U,U+0400-04FF" --layout-features='*' --no-hinting --output-file=Caveat-Variable.ttf
+  fonttools varLib.instancer Caveat-Variable.ttf wght=700 -o Caveat-Bold.ttf

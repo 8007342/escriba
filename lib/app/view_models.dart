@@ -1,0 +1,357 @@
+/// View-model interfaces between the notebook pages and the engines.
+///
+/// The pages only read these and call their methods; they never touch
+/// storage, grading or scheduling directly. Each interface is a
+/// [Listenable]: the page rebuilds when it notifies. `mock_view_models.dart`
+/// implements all of them with in-memory sample data; the integration step
+/// replaces them with adapters over `lib/content`, `lib/storage`,
+/// `lib/grading` and `lib/learning`.
+///
+/// Script codes are ISO 15924 ('Latn', 'Cyrl', 'Arab', 'Hebr', 'Deva',
+/// 'Hans', 'Hant', 'Jpan'); language codes are BCP 47 ('en', 'zh-Hans').
+library;
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/painting.dart';
+
+/// All view models the notebook needs, handed to `EscribaApp`.
+class NotebookViewModels {
+  const NotebookViewModels({
+    required this.practice,
+    required this.languages,
+    required this.alphabets,
+    required this.progress,
+    required this.settings,
+  });
+
+  final PracticeViewModel practice;
+  final LanguagesViewModel languages;
+  final AlphabetsViewModel alphabets;
+  final ProgressViewModel progress;
+  final SettingsViewModel settings;
+}
+
+// ---------------------------------------------------------------- practice
+
+/// Assistance ladder levels (practice-session spec), shown as a margin note.
+enum AssistanceLevel {
+  demo('watch'),
+  trace('trace'),
+  copy('copy'),
+  coverWriteCompare('cover & compare'),
+  recall('recall');
+
+  const AssistanceLevel(this.label);
+  final String label;
+}
+
+/// The glyph the learner already knows (reference script).
+@immutable
+class KnownGlyphView {
+  const KnownGlyphView({required this.glyph, required this.scriptCode, required this.names, required this.exampleWord});
+
+  /// e.g. "B".
+  final String glyph;
+  final String scriptCode;
+
+  /// Its name in each known language, e.g. ["B", "bé", "be"].
+  final List<String> names;
+
+  /// e.g. "banana".
+  final String exampleWord;
+}
+
+/// The glyph being learned, in exactly one target script.
+@immutable
+class TargetGlyphView {
+  const TargetGlyphView({
+    required this.glyph,
+    required this.scriptCode,
+    required this.scriptName,
+    required this.name,
+    required this.transliteration,
+    required this.exampleWord,
+    required this.exampleTransliteration,
+    required this.exampleMeaning,
+    this.direction = TextDirection.ltr,
+  });
+
+  /// e.g. "Б".
+  final String glyph;
+  final String scriptCode;
+
+  /// Label for the writing slot, e.g. "Cyrillic".
+  final String scriptName;
+
+  /// e.g. "бэ (be)".
+  final String name;
+
+  /// e.g. "b".
+  final String transliteration;
+
+  /// e.g. "банан", "banan", "banana".
+  final String exampleWord;
+  final String exampleTransliteration;
+  final String exampleMeaning;
+
+  /// RTL for Arabic and Hebrew: the writing slot runs right to left.
+  final TextDirection direction;
+}
+
+/// One prompt card.
+@immutable
+class PromptCardView {
+  const PromptCardView({
+    required this.known,
+    required this.target,
+    required this.level,
+    this.knownScriptName = 'Latin',
+  });
+
+  final KnownGlyphView known;
+  final TargetGlyphView target;
+  final AssistanceLevel level;
+  final String knownScriptName;
+}
+
+/// Feedback on the last attempt (immediate-feedback requirement).
+@immutable
+class AttemptFeedbackView {
+  const AttemptFeedbackView({required this.legible, this.hints = const [], this.paceRatio, this.paceNote});
+
+  /// Verdict; slow but legible attempts are legible.
+  final bool legible;
+
+  /// At most two short hints, e.g. "start stroke 2 at the top".
+  final List<String> hints;
+
+  /// Attempt time ÷ expected time, e.g. 1.4.
+  final double? paceRatio;
+
+  /// e.g. "speed will come with practice".
+  final String? paceNote;
+}
+
+/// A style the target glyph can be shown in, with the learner's vote.
+@immutable
+class StyleSampleView {
+  const StyleSampleView({
+    required this.id,
+    required this.name,
+    required this.sample,
+    required this.scriptCode,
+    this.fontFamily,
+    this.vote,
+  });
+
+  final String id;
+  final String name;
+
+  /// Text to render in the style (glyph or word).
+  final String sample;
+  final String scriptCode;
+
+  /// Font family for the style's exemplar (null = [scriptCode]'s default).
+  final String? fontFamily;
+
+  /// true = thumbs up, false = thumbs down, null = no vote.
+  final bool? vote;
+}
+
+abstract interface class PracticeViewModel implements Listenable {
+  /// The current card, or null when the session is over / not started.
+  PromptCardView? get card;
+
+  /// Feedback on the last submitted attempt for [card], if any.
+  AttemptFeedbackView? get feedback;
+
+  /// Cards done / planned in this session (for the page footer tally).
+  int get done;
+  int get planned;
+
+  /// Grades what is written in the slots (the ink module provides it).
+  void submit();
+
+  /// Moves to the next card.
+  void next();
+
+  /// Votes on how the target glyph looks in a style (thumbs up/down).
+  void vote(String styleId, bool? up);
+
+  /// Styles of the current target script.
+  List<StyleSampleView> get styles;
+}
+
+// --------------------------------------------------------------- languages
+
+@immutable
+class LanguageOption {
+  const LanguageOption({
+    required this.id,
+    required this.nativeName,
+    required this.englishName,
+    required this.scriptCode,
+    required this.selected,
+    this.direction = TextDirection.ltr,
+  });
+
+  /// BCP 47 for known languages ('en'), or a target-script key ('ar',
+  /// 'zh-Hans', 'ru', ...) for targets.
+  final String id;
+
+  /// e.g. "Русский", "简体中文".
+  final String nativeName;
+  final String englishName;
+  final String scriptCode;
+  final bool selected;
+  final TextDirection direction;
+}
+
+@immutable
+class InterestOption {
+  const InterestOption({required this.id, required this.label, required this.selected, this.hobby = false});
+
+  final String id;
+  final String label;
+  final bool selected;
+  final bool hobby;
+}
+
+abstract interface class LanguagesViewModel implements Listenable {
+  /// "I know:" (reference languages). Defaults: en, fr, es.
+  List<LanguageOption> get known;
+
+  /// "I'm learning:" (target scripts). Deselecting keeps progress.
+  List<LanguageOption> get learning;
+
+  /// Topic domains (generic and hobby).
+  List<InterestOption> get interests;
+
+  void setKnown(String id, bool selected);
+  void setLearning(String id, bool selected);
+  void setInterest(String id, bool selected);
+}
+
+// --------------------------------------------------------------- alphabets
+
+/// Mastery states (mastery-pacing spec). [unseen] = not introduced yet.
+enum MasteryState { unseen, learning, acquired, mastered, fluent }
+
+@immutable
+class GlyphCellView {
+  const GlyphCellView({required this.id, required this.glyph, required this.state, this.label});
+
+  final String id;
+  final String glyph;
+  final MasteryState state;
+
+  /// Transliteration under the cell, e.g. "b".
+  final String? label;
+}
+
+@immutable
+class ScriptSummaryView {
+  const ScriptSummaryView({
+    required this.scriptCode,
+    required this.id,
+    required this.name,
+    required this.nativeName,
+    this.direction = TextDirection.ltr,
+  });
+
+  /// Target key ('ru', 'ar', 'zh-Hans', 'ja-hira', ...).
+  final String id;
+  final String scriptCode;
+  final String name;
+  final String nativeName;
+  final TextDirection direction;
+}
+
+abstract interface class AlphabetsViewModel implements Listenable {
+  /// Scripts the learner is learning.
+  List<ScriptSummaryView> get scripts;
+
+  /// The script whose page is open.
+  String get selectedId;
+  void select(String id);
+
+  /// Glyphs of the selected script, in teaching order.
+  List<GlyphCellView> get glyphs;
+
+  /// Styles of the selected script with the learner's votes.
+  List<StyleSampleView> get styles;
+  void vote(String styleId, bool? up);
+}
+
+// ---------------------------------------------------------------- progress
+
+@immutable
+class ScriptProgressView {
+  const ScriptProgressView({required this.name, required this.counts, required this.total});
+
+  final String name;
+
+  /// Items per state (unseen not needed).
+  final Map<MasteryState, int> counts;
+  final int total;
+}
+
+@immutable
+class TierView {
+  const TierView({required this.number, required this.name, required this.unlocked, required this.done, this.hint});
+
+  final int number;
+  final String name;
+  final bool unlocked;
+  final bool done;
+
+  /// For locked tiers: what unlocks it, e.g. "50% of your speed".
+  final String? hint;
+}
+
+abstract interface class ProgressViewModel implements Listenable {
+  List<ScriptProgressView> get scripts;
+
+  /// Tier map of the selected target script.
+  List<TierView> get tiers;
+  String get tierScriptName;
+
+  /// Practice days so far (tally marks).
+  int get sessions;
+}
+
+// ---------------------------------------------------------------- settings
+
+@immutable
+class Attribution {
+  const Attribution({required this.work, required this.author, required this.licence});
+
+  final String work;
+  final String author;
+  final String licence;
+}
+
+abstract interface class SettingsViewModel implements Listenable {
+  /// Accept finger/touch writing (not just a stylus).
+  bool get touchWriting;
+  set touchWriting(bool v);
+
+  /// Optional calligraphy feedback (does not affect mastery).
+  bool get calligraphyFeedback;
+  set calligraphyFeedback(bool v);
+
+  /// Baseline speed, e.g. "38 letters/min"; null before calibration.
+  String? get baseline;
+
+  /// Starts the baseline calibration again.
+  void recalibrate();
+
+  /// Saves profile + attempts as a file.
+  void export();
+
+  /// Erases all local data. Only called after the learner crossed the
+  /// item out *and* ticked "yes, really".
+  void eraseAll();
+
+  List<Attribution> get attributions;
+}

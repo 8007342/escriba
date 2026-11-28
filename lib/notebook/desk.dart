@@ -1,0 +1,29 @@
+import 'package:flutter/widgets.dart';
+
+import '../app/section.dart';
+import '../app/view_models.dart';
+import 'notebook.dart';
+import 'wood_painter.dart';
+
+/// The whole screen: a warm wooden desk with the open notebook on it.
+class Desk extends StatelessWidget {
+  const Desk({super.key, required this.viewModels, this.initial = Section.practice, this.notebookKey});
+
+  final NotebookViewModels viewModels;
+  final Section initial;
+  final GlobalKey<NotebookState>? notebookKey;
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      children: [
+        const Positioned.fill(
+          child: RepaintBoundary(child: CustomPaint(painter: WoodPainter())),
+        ),
+        SafeArea(
+          child: Notebook(key: notebookKey, viewModels: viewModels, initial: initial),
+        ),
+      ],
+    );
+  }
+}

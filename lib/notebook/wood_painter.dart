@@ -11,12 +11,7 @@ class WoodPainter extends CustomPainter {
   final int seed;
   final double plankHeight;
 
-  static const _plankTones = <Color>[
-    Color(0xFF8B5A2B),
-    Color(0xFF7A4E26),
-    Color(0xFF94633A),
-    Color(0xFF835330),
-  ];
+  static const _plankTones = <Color>[Color(0xFF8B5A2B), Color(0xFF7A4E26), Color(0xFF94633A), Color(0xFF835330)];
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -78,14 +73,13 @@ class WoodPainter extends CustomPainter {
         ..style = PaintingStyle.stroke
         ..strokeWidth = 0.6 + rnd.nextDouble() * 1.6
         ..color = dark
-            ? Color.lerp(tone, const Color(0xFF2B160A), 0.35 + rnd.nextDouble() * 0.3)!
-                .withValues(alpha: 0.55)
-            : Color.lerp(tone, const Color(0xFFFFE0B2), 0.2 + rnd.nextDouble() * 0.2)!
-                .withValues(alpha: 0.35);
+            ? Color.lerp(tone, const Color(0xFF2B160A), 0.35 + rnd.nextDouble() * 0.3)!.withValues(alpha: 0.55)
+            : Color.lerp(tone, const Color(0xFFFFE0B2), 0.2 + rnd.nextDouble() * 0.2)!.withValues(alpha: 0.35);
 
       final path = Path()..moveTo(rect.left, baseY);
       for (var x = rect.left; x <= rect.right + 8; x += 8) {
-        final y = baseY +
+        final y =
+            baseY +
             math.sin(x / wave * math.pi * 2 + phase) * amp +
             math.sin(x / (wave * 0.37) + phase * 1.7) * amp * 0.3;
         path.lineTo(x, y);
@@ -120,6 +114,5 @@ class WoodPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(WoodPainter oldDelegate) =>
-      oldDelegate.seed != seed || oldDelegate.plankHeight != plankHeight;
+  bool shouldRepaint(WoodPainter oldDelegate) => oldDelegate.seed != seed || oldDelegate.plankHeight != plankHeight;
 }

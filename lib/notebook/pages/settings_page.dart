@@ -1,0 +1,141 @@
+import 'package:flutter/widgets.dart';
+
+import '../../app/view_models.dart';
+import '../../notebook_ui/notebook_ui.dart';
+import '../paper_painter.dart';
+import 'common.dart';
+import 'pages.dart';
+
+/// Settings as notebook interactions: ticks, a scribbled "recalibrate",
+/// and a data-erase item that must be crossed out *and* confirmed with a
+/// tick in "yes, really" (no dialogs). Attributions are footnotes.
+class SettingsPage extends StatefulWidget {
+  const SettingsPage({super.key, required this.vm, required this.side});
+
+  final SettingsViewModel vm;
+  final PageSide side;
+
+  @override
+  State<SettingsPage> createState() => _SettingsPageState();
+}
+
+class _SettingsPageState extends State<SettingsPage> {
+  bool _eraseCrossed = false;
+  bool _erased = false;
+
+  void _confirmErase(bool yes) {
+    if (!yes || !_eraseCrossed) return;
+    widget.vm.eraseAll();
+    setState(() {
+      _erased = true;
+      _eraseCrossed = false;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final vm = widget.vm;
+    return Listen(
+      listenable: vm,
+      builder: (context) {
+        final m = RulesScope.of(context);
+        final left = <Widget>[
+          const PageTitle('Settings'),
+          const Heading('Writing', highlight: NotebookPalette.yellow),
+          CheckLine(
+            key: const Key('setting-touch'),
+            boxKey: const Key('setting-touch-box'),
+            label: 'write with my finger too',
+            value: vm.touchWriting,
+            onChanged: (v) => vm.touchWriting = v,
+          ),
+          CheckLine(
+            key: const Key('setting-calligraphy'),
+            boxKey: const Key('setting-calligraphy-box'),
+            label: 'notes on my calligraphy',
+            value: vm.calligraphyFeedback,
+            onChanged: (v) => vm.calligraphyFeedback = v,
+          ),
+          const PencilLine("(only style notes: it never changes what counts as right)"),
+          const BlankLine(),
+          const Heading('My speed', highlight: NotebookPalette.blue),
+          PageRow(
+            child: OnRules(
+              child: Wrap(
+                spacing: m.lineSpacing * 0.6,
+                crossAxisAlignment: WrapCrossAlignment.end,
+                children: [
+                  Text(vm.baseline == null ? 'not measured yet' : 'about ${vm.baseline}', style: HandStyles.body(m)),
+                  ScribbleButton(key: const Key('recalibrate'), label: 'measure again', onPressed: vm.recalibrate),
+                ],
+              ),
+            ),
+          ),
+        ];
+        final right = <Widget>[
+          const Heading('My data', highlight: NotebookPalette.lime),
+          const PencilLine('everything stays on this device'),
+          PageRow(
+            child: OnRules(
+              child: Align(
+                alignment: AlignmentDirectional.centerStart,
+                widthFactor: 1,
+                child: ScribbleButton(key: const Key('export'), label: 'save a copy to a file', onPressed: vm.export),
+              ),
+            ),
+          ),
+          PageRow(
+            margin: const MarginNote('careful!'),
+            child: OnRules(
+              child: CrossOutItem(
+                key: const Key('erase-item'),
+                crossedOut: _eraseCrossed,
+                tapToggles: false,
+                color: NotebookPalette.redPen,
+                seed: 'erase',
+                semanticLabel: 'Erase all my data (cross it out to start)',
+                onChanged: (v) => setState(() {
+                  _eraseCrossed = v;
+                  if (v) _erased = false;
+                }),
+                child: Text('Erase all my data', style: HandStyles.body(m, color: NotebookPalette.redPen)),
+              ),
+            ),
+          ),
+          if (!_eraseCrossed && !_erased) const PencilLine('to erase, cross the line above out'),
+          if (_eraseCrossed)
+            CheckLine(
+              key: const Key('erase-confirm'),
+              boxKey: const Key('erase-confirm-box'),
+              label: 'yes, really: erase everything',
+              value: false,
+              onChanged: _confirmErase,
+            ),
+          if (_erased)
+            PageRow(
+              child: RedPenNoteLine(key: const Key('erased-note'), text: 'all erased. a fresh notebook!'),
+            ),
+          const BlankLine(),
+          const Heading('Thanks to'),
+          for (final (i, a) in vm.attributions.indexed)
+            PageRow(child: HandText('${i + 1}. ${a.work}: ${a.author} (${a.licence})', style: HandStyles.small(m))),
+        ];
+        return switch (widget.side) {
+          PageSide.left => RuledPage(children: left),
+          PageSide.right => RuledPage(children: [const BlankLine(lines: 2), ...right]),
+          PageSide.single => RuledPage(children: [...left, const BlankLine(), ...right]),
+        };
+      },
+    );
+  }
+}
+
+/// A red-pen note on its own rule.
+class RedPenNoteLine extends StatelessWidget {
+  const RedPenNoteLine({super.key, required this.text});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => OnRules(child: RedPenNote(text));
+}

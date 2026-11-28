@@ -1,0 +1,226 @@
+import 'package:flutter/widgets.dart';
+
+import '../../app/view_models.dart';
+import '../../notebook_ui/notebook_ui.dart';
+import '../paper_painter.dart';
+import 'common.dart';
+import 'pages.dart';
+
+/// Highlighter colour for each mastery state (unseen: none).
+Color? masteryColor(MasteryState s) => switch (s) {
+  MasteryState.unseen => null,
+  MasteryState.learning => NotebookPalette.pink,
+  MasteryState.acquired => NotebookPalette.yellow,
+  MasteryState.mastered => NotebookPalette.lime,
+  MasteryState.fluent => NotebookPalette.blue,
+};
+
+/// Per-script page of practice-grid cells coloured by mastery, the script
+/// picker (circle a script), and style samples with doodled thumbs.
+class AlphabetsPage extends StatelessWidget {
+  const AlphabetsPage({super.key, required this.vm, required this.side});
+
+  final AlphabetsViewModel vm;
+  final PageSide side;
+
+  @override
+  Widget build(BuildContext context) {
+    return Listen(
+      listenable: vm,
+      builder: (context) {
+        final m = RulesScope.of(context);
+        final script = vm.scripts.firstWhere((s) => s.id == vm.selectedId, orElse: () => vm.scripts.first);
+        final picker = <Widget>[
+          const PageTitle('Alphabets'),
+          const PencilLine('circle the script to open its page:'),
+          PageRow(
+            child: Wrap(
+              spacing: m.lineSpacing * 0.3,
+              children: [
+                for (final s in vm.scripts)
+                  SizedBox(
+                    height: m.lineSpacing,
+                    child: Center(
+                      widthFactor: 1,
+                      child: Circled(
+                        key: Key('script-${s.id}'),
+                        selected: s.id == vm.selectedId,
+                        onSelected: () => vm.select(s.id),
+                        seed: s.id,
+                        semanticLabel: s.name,
+                        child: Text(s.nativeName, style: HandStyles.script(s.scriptCode, m.bodySize * 1.05)),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          const BlankLine(),
+          const Heading('Key'),
+          InlineRow(
+            children: [
+              for (final st in MasteryState.values.skip(1))
+                Center(
+                  widthFactor: 1,
+                  child: Highlighter(
+                    color: masteryColor(st)!,
+                    seed: st.name,
+                    child: Text(' ${st.name} ', style: HandStyles.body(m)),
+                  ),
+                ),
+            ],
+          ),
+          const BlankLine(),
+          Heading('${script.name} in other hands', highlight: NotebookPalette.purple),
+          const PencilLine('thumbs up the hand you want as your model'),
+          for (final st in vm.styles) _styleRow(context, st),
+        ];
+        final grid = <Widget>[
+          Heading('${script.name}  ${script.nativeName}', highlight: masteryColor(MasteryState.acquired)),
+          PageRow(
+            child: _Grid(glyphs: vm.glyphs, scriptCode: script.scriptCode, direction: script.direction),
+          ),
+        ];
+        return switch (side) {
+          PageSide.left => RuledPage(children: picker),
+          PageSide.right => RuledPage(children: [const BlankLine(), ...grid]),
+          PageSide.single => RuledPage(children: [...picker.take(3), const BlankLine(), ...grid, ...picker.skip(3)]),
+        };
+      },
+    );
+  }
+
+  Widget _styleRow(BuildContext context, StyleSampleView st) {
+    final m = RulesScope.of(context);
+    final thumb = m.lineSpacing * 0.8;
+    return PageRow(
+      child: SizedBox(
+        height: m.lineSpacing,
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            SizedBox(
+              width: m.lineSpacing * 3.6,
+              child: Text(
+                st.name,
+                style: HandStyles.small(m),
+                maxLines: 1,
+                overflow: TextOverflow.fade,
+                softWrap: false,
+              ),
+            ),
+            Expanded(
+              child: Text(
+                st.sample,
+                maxLines: 1,
+                overflow: TextOverflow.fade,
+                softWrap: false,
+                style: HandStyles.script(
+                  st.scriptCode,
+                  m.lineSpacing * 0.95,
+                ).copyWith(fontFamily: st.fontFamily ?? fontFamilyFor(st.scriptCode)),
+              ),
+            ),
+            ThumbDoodle(
+              key: Key('vote-up-${st.id}'),
+              up: true,
+              chosen: st.vote == true,
+              size: thumb,
+              onTap: () => vm.vote(st.id, st.vote == true ? null : true),
+            ),
+            SizedBox(width: m.lineSpacing * 0.3),
+            ThumbDoodle(
+              key: Key('vote-down-${st.id}'),
+              up: false,
+              chosen: st.vote == false,
+              size: thumb,
+              onTap: () => vm.vote(st.id, st.vote == false ? null : false),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _Grid extends StatelessWidget {
+  const _Grid({required this.glyphs, required this.scriptCode, required this.direction});
+
+  final List<GlyphCellView> glyphs;
+  final String scriptCode;
+  final TextDirection direction;
+
+  @override
+  Widget build(BuildContext context) {
+    final m = RulesScope.of(context);
+    final cell = m.lineSpacing * 2;
+    return Directionality(
+      textDirection: direction,
+      child: Wrap(
+        children: [
+          for (final g in glyphs)
+            SizedBox.square(
+              key: Key('glyph-${g.id}'),
+              dimension: cell,
+              child: CustomPaint(
+                painter: _CellPainter(masteryColor(g.state), stableSeed(g.id)),
+                child: Center(
+                  child: Semantics(
+                    label: '${g.glyph}, ${g.state.name}',
+                    child: Text(
+                      g.glyph,
+                      style: HandStyles.script(
+                        scriptCode,
+                        cell * 0.55,
+                        color: g.state == MasteryState.unseen ? NotebookPalette.pencil : NotebookPalette.ink,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// A practice-grid cell: blue square with a dashed centre cross, tinted by
+/// a highlighter swash for its mastery state.
+class _CellPainter extends CustomPainter {
+  _CellPainter(this.color, this.seed);
+
+  final Color? color;
+  final int seed;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final r = (Offset.zero & size).deflate(2);
+    canvas.drawRect(r, Paint()..color = NotebookPalette.paper);
+    if (color != null) {
+      canvas.drawPath(
+        Hand(seed).swash(r.deflate(3)),
+        Paint()
+          ..color = color!.withValues(alpha: 0.65)
+          ..blendMode = BlendMode.multiply,
+      );
+    }
+    final grid = Paint()
+      ..color = NotebookPalette.rule
+      ..strokeWidth = 1
+      ..style = PaintingStyle.stroke;
+    canvas.drawRect(r, grid);
+    final dash = Paint()
+      ..color = NotebookPalette.rule.withValues(alpha: 0.6)
+      ..strokeWidth = 0.8;
+    for (var x = r.left; x < r.right; x += 6) {
+      canvas.drawLine(Offset(x, r.center.dy), Offset(x + 3, r.center.dy), dash);
+    }
+    for (var y = r.top; y < r.bottom; y += 6) {
+      canvas.drawLine(Offset(r.center.dx, y), Offset(r.center.dx, y + 3), dash);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_CellPainter old) => old.color != color || old.seed != seed;
+}
