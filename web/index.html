@@ -57,6 +57,44 @@
   </style>
 </head>
 <body>
+  <script>
+    /*
+      iPadOS Scribble workaround (Flutter issue #172865, WebKit bug 217430).
+
+      On iPad, Apple Pencil strokes drawn quickly on a Flutter web canvas are
+      sometimes dropped: iPadOS Scribble (handwriting-to-text) claims fast
+      pen down/up sequences before the page sees them. The workaround
+      discussed in https://github.com/flutter/flutter/issues/172865 is a
+      capturing, non-passive `touchmove` listener that calls preventDefault()
+      when the touch comes from a stylus, which tells WebKit the page handles
+      the pen itself. Only `touchmove` is used: the thread reports that doing
+      the same on `touchstart` intermittently freezes input with CanvasKit.
+      Finger touches (touchType "direct") are left alone.
+
+      `Touch.touchType` is a WebKit extension ("stylus" | "direct"); other
+      browsers don't set it and are unaffected.
+    */
+    document.addEventListener('touchmove', function (e) {
+      for (var i = 0; i < e.touches.length; i++) {
+        if (e.touches[i].touchType === 'stylus') {
+          e.preventDefault();
+          return;
+        }
+      }
+    }, { capture: true, passive: false });
+
+    /*
+      No system context menu (long-press with a pen or finger, right-click)
+      and no text selection on the Flutter view: writing must never open a
+      menu or select the page.
+    */
+    function suppress(e) {
+      var t = e.target;
+      if (t && t.closest && t.closest('flutter-view, flt-glass-pane')) e.preventDefault();
+    }
+    document.addEventListener('contextmenu', suppress, { capture: true });
+    document.addEventListener('selectstart', suppress, { capture: true });
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>
