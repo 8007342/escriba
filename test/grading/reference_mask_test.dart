@@ -14,7 +14,7 @@ void main() {
       for (final m in [ba, zhe]) {
         // ignore: avoid_print
         print('${m.glyph}: ink ${m.mask.count}, skeleton ${m.skeleton.count}, dots ${m.dots}, '
-            'width ${m.strokeWidth.toStringAsFixed(2)}\n${m.mask.toAscii()}\n${m.skeleton.toAscii()}');
+            'width ${m.strokeWidth.toStringAsFixed(2)}');
         expect(m.mask.count, greaterThan(60));
         expect(m.skeleton.count, greaterThan(20));
         expect(m.skeleton.count, lessThan(m.mask.count));

@@ -84,7 +84,7 @@ class Stage0Verifier {
       if (winner.dots != target.dots) feedback.add(FeedbackKeys.confusableDots);
     }
     if (!passes) {
-      if (cmpT.extraInk > t.scribbleExtraInk) {
+      if (cmpT.extraInk > t.scribbleExtraInk && cmpT.coverage >= t.minCoverage) {
         feedback.add(FeedbackKeys.scribble);
       } else {
         if (cmpT.coverage < t.minCoverage) feedback.add(FeedbackKeys.missingParts);
@@ -133,7 +133,7 @@ class Stage0Verifier {
     final extra = 1 - fractionWithin(centre, ref.skeletonDt, t.tolerance);
     final inked = rasterizeStrokes(fitted, penWidth: math.max(1.5, ref.strokeWidth));
     final i = iou(dilate(inked, 1), dilate(ref.mask, 1, dt: ref.maskDt));
-    final dotsMatch = countStrokeDots(fitted, math.max(1.5, ref.strokeWidth)) == ref.dots;
+    final dotsMatch = countStrokeDots(fitted, math.max(1.0, ref.strokeWidth * 0.5)) == ref.dots;
     var match = 0.5 * shape + 0.3 * coverage + 0.2 * (1 - extra);
     if (!dotsMatch) match *= t.dotMismatchFactor;
     return ShapeComparison(shape: shape, coverage: coverage, extraInk: extra, iou: i, chamfer: chamfer, dotsMatch: dotsMatch, match: match);
@@ -164,7 +164,7 @@ class Stage0Verifier {
     final aspA = (a.height + sw) / (a.width + sw), aspR = (r.height + sw) / (r.width + sw);
     final sizeScore = gaussLog(sizeRatio, 0.3);
     final aspectScore = gaussLog(aspA / aspR, 0.45);
-    final proportion = math.sqrt(sizeScore * aspectScore);
+    final proportion = sizeScore * aspectScore;
     final dc = math.sqrt(math.pow(a.centerX - r.centerX, 2) + math.pow(a.centerY - r.centerY, 2)) / sizeR;
     final dBase = (a.maxY - r.maxY) / sizeR;
     final position = math.exp(-math.pow(dc / 0.3, 2)) * math.exp(-math.pow(dBase / 0.3, 2));
@@ -202,7 +202,30 @@ List<GradingStroke> skeletonToCanvasStrokes(ReferenceMask ref, GradingFrame fram
   final out = <GradingStroke>[];
   var t = 0;
   final k = ref.detailScale;
-  for (final s in traceSkeleton(ref.detailSkeleton)) {
+  // Dots become taps (one per dot, spread along the component), the rest is
+  // traced from the skeleton with the dot components removed.
+  final body = ref.detailSkeleton.copy();
+  final taps = <List<P2>>[];
+  for (final d in ref.dotComponents) {
+    for (final i in d.pixels) {
+      body.data[i] = 0;
+    }
+    final pts = d.points;
+    final c = centroid(pts);
+    final angle = principalAxisAngle(pts) ?? 0;
+    final dir = P2(math.cos(angle), math.sin(angle));
+    var lo = 0.0, hi = 0.0;
+    for (final p in pts) {
+      final t = (p - c).dot(dir);
+      lo = math.min(lo, t);
+      hi = math.max(hi, t);
+    }
+    for (var j = 0; j < d.count; j++) {
+      final q = c + dir * (lo + (hi - lo) * (j + 0.5) / d.count);
+      taps.add([q, q + const P2(0.3, 0.3)]);
+    }
+  }
+  for (final s in [...traceSkeleton(body).where((s) => s.length > 2), ...taps]) {
     final pts = <GPoint>[];
     for (final p0 in s) {
       final p = p0 * k;

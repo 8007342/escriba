@@ -16,9 +16,21 @@ class ReferenceMask {
   ReferenceMask._(this.glyph, this.styleKey, this.mask, this.skeleton, this.hiRes)
     : skeletonDt = distanceTransform(skeleton),
       maskDt = distanceTransform(mask),
-      dots = hiRes != null ? countHiResDots(hiRes) : countDots(mask),
       skeletonBounds = skeleton.bounds,
-      strokeWidth = skeleton.isEmpty ? 0 : math.max(1.0, mask.count / skeleton.count);
+      strokeWidth = skeleton.isEmpty ? 0 : math.max(1.0, mask.count / skeleton.count) {
+    final src = hiRes ?? mask;
+    final f = hiRes != null ? kHiResFactor : 1;
+    final comps = connectedComponents(src, eight: false);
+    final total = comps.fold<int>(0, (s, c) => s + c.length);
+    var n = 0;
+    for (final c in comps) {
+      if (comps.length < 2 || c.length > total * 0.2 || c.length > 60 * f * f) continue;
+      final k = dotsInComponent([for (final i in c) P2(i % src.width + 0.5, i ~/ src.width + 0.5)]);
+      dotComponents.add(DotComponent(c, k, src.width));
+      n += k;
+    }
+    dots = n;
+  }
 
   /// Builds the reference from a binary 64² glyph mask (thinned here), and
   /// optionally the same glyph at [kHiResFactor]× resolution.
@@ -39,8 +51,12 @@ class ReferenceMask {
   /// Optional high-resolution mask (same frame, [kHiResFactor]× pixels).
   final Mask? hiRes;
 
-  /// Number of small separate components (dots, nuqta, dakuten …).
-  final int dots;
+  /// Number of dots (nuqta, dakuten …). Fonts often draw a dot pair as one
+  /// shape, so each small component is counted by [dotsInComponent].
+  late final int dots;
+
+  /// The small components (in [hiRes] pixels when present) and their dot counts.
+  final List<DotComponent> dotComponents = [];
   final Bounds? skeletonBounds;
 
   /// Estimated stroke thickness in grid pixels (ink area / skeleton length).
@@ -58,9 +74,39 @@ class ReferenceMask {
   double get detailScale => hiRes == null ? 1 : 1 / kHiResFactor;
 }
 
-/// Dot count on a [kHiResFactor]× mask.
-int countHiResDots(Mask hiRes) =>
-    countDots(hiRes, maxPixels: 40 * kHiResFactor * kHiResFactor);
+/// How many touching dots a small component holds: its elongation (extent
+/// along the principal axis over the extent across it), or its area over
+/// that of a single dot of the same width (≈ 0.6·width², between a diamond
+/// and a disc), whichever is larger.
+int dotsInComponent(List<P2> pts) {
+  if (pts.length < 4) return 1;
+  final c = centroid(pts);
+  final a = principalAxisAngle(pts) ?? 0;
+  final u = P2(math.cos(a), math.sin(a)), v = P2(-math.sin(a), math.cos(a));
+  var u0 = 0.0, u1 = 0.0, v0 = 0.0, v1 = 0.0;
+  for (final p in pts) {
+    final d = p - c;
+    u0 = math.min(u0, d.dot(u));
+    u1 = math.max(u1, d.dot(u));
+    v0 = math.min(v0, d.dot(v));
+    v1 = math.max(v1, d.dot(v));
+  }
+  final major = u1 - u0 + 1, minor = v1 - v0 + 1;
+  final byShape = (major / minor).round();
+  final byArea = (pts.length / (0.6 * minor * minor)).round();
+  return math.max(1, math.max(byShape, byArea));
+}
+
+/// A small component of a reference glyph: [pixels] (row-major indices into a
+/// mask [width] wide) standing for [count] dots.
+class DotComponent {
+  DotComponent(this.pixels, this.count, this.width);
+  final List<int> pixels;
+  final int count;
+  final int width;
+
+  List<P2> get points => [for (final i in pixels) P2(i % width + 0.5, i ~/ width + 0.5)];
+}
 
 /// Dot count of attempt strokes (grid coordinates), rasterised at
 /// [kHiResFactor]× with a pen of [penWidth] grid pixels.
@@ -70,5 +116,5 @@ int countStrokeDots(List<List<P2>> grid, double penWidth) {
     penWidth: penWidth * kHiResFactor,
     size: kGridSize * kHiResFactor,
   );
-  return countHiResDots(hi);
+  return countDots(hi, maxFraction: 0.2, maxPixels: 60 * kHiResFactor * kHiResFactor);
 }
