@@ -64,3 +64,22 @@ Future<void> loadUiFonts() async {
     await loader.load();
   }
 }
+
+/// Loads the bundled script fonts (assets/fonts/script) under their
+/// pubspec family names, for screenshots with real native-script text.
+Future<void> loadScriptFonts() async {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  for (final family in const [
+    'NotoSans',
+    'Amiri',
+    'LXGWWenKai',
+    'LXGWWenKaiTC',
+    'KleeOne',
+    'NotoSansHebrew',
+    'NotoSansDevanagari',
+  ]) {
+    final bytes = File('assets/fonts/script/$family-Regular.ttf').readAsBytesSync();
+    final loader = FontLoader(family)..addFont(Future.value(ByteData.sublistView(bytes)));
+    await loader.load();
+  }
+}

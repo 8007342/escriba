@@ -76,6 +76,28 @@ flutter:
       fonts:
         - asset: assets/fonts/ui/Caveat-Bold.ttf
           weight: 700
+  # Script fonts (OFL, subsetted; see assets/fonts/script/SOURCES.txt).
+    - family: NotoSans
+      fonts:
+        - asset: assets/fonts/script/NotoSans-Regular.ttf
+    - family: Amiri
+      fonts:
+        - asset: assets/fonts/script/Amiri-Regular.ttf
+    - family: LXGWWenKai
+      fonts:
+        - asset: assets/fonts/script/LXGWWenKai-Regular.ttf
+    - family: LXGWWenKaiTC
+      fonts:
+        - asset: assets/fonts/script/LXGWWenKaiTC-Regular.ttf
+    - family: KleeOne
+      fonts:
+        - asset: assets/fonts/script/KleeOne-Regular.ttf
+    - family: NotoSansHebrew
+      fonts:
+        - asset: assets/fonts/script/NotoSansHebrew-Regular.ttf
+    - family: NotoSansDevanagari
+      fonts:
+        - asset: assets/fonts/script/NotoSansDevanagari-Regular.ttf
 
   # To add assets to your application, add an assets section, like this:
   # assets:

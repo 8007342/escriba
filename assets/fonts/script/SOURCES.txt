@@ -1,0 +1,24 @@
+Script fonts (SIL Open Font License 1.1; licence texts beside them as OFL-<Family>.txt).
+Each is subsetted to the code points of the content packs (assets/content/*.json)
+and the app's own strings (lib/**/*.dart), plus ASCII/Latin-1, joiners and marks.
+
+File                              Family (pubspec)     Used for                         Source
+NotoSans-Regular.ttf              NotoSans             Latin/Cyrillic print             github.com/google/fonts ofl/notosans  NotoSans[wdth,wght].ttf (instanced wght=400 wdth=100)
+Amiri-Regular.ttf                 Amiri                Arabic naskh                     github.com/google/fonts ofl/amiri  Amiri-Regular.ttf
+LXGWWenKai-Regular.ttf            LXGWWenKai           Simplified Chinese (kai)         github.com/lxgw/LxgwWenKai release v1.530  LXGWWenKai-Regular.ttf
+LXGWWenKaiTC-Regular.ttf          LXGWWenKaiTC         Traditional Chinese (kai)        github.com/google/fonts ofl/lxgwwenkaitc  LXGWWenKaiTC-Regular.ttf
+KleeOne-Regular.ttf               KleeOne              Japanese (kana, kanji)           github.com/google/fonts ofl/kleeone  KleeOne-Regular.ttf
+NotoSansHebrew-Regular.ttf        NotoSansHebrew       Hebrew block                     github.com/google/fonts ofl/notosanshebrew  NotoSansHebrew[wdth,wght].ttf (instanced)
+NotoSansDevanagari-Regular.ttf    NotoSansDevanagari   Devanagari print                 github.com/google/fonts ofl/notosansdevanagari  NotoSansDevanagari[wdth,wght].ttf (instanced)
+
+Rebuild (fonttools 4.69, lua 5.4 with lfs), after adding content or UI strings:
+  1. download the files above (and each family's OFL.txt as OFL-<Family>.txt) into one directory
+  2. tool/fonts/subset.sh <that directory>
+     = lua tool/fonts/glyphs.lua > unicodes.txt
+       fonttools varLib.instancer <VF> wght=400 wdth=100 -o <static>          (Noto variable fonts)
+       pyftsubset <font> --unicodes-file=unicodes.txt --layout-features='*' --no-hinting --desubroutinize --name-IDs='*'
+       (CJK fonts: fonttools' default layout features instead of '*')
+
+Sizes (bytes) at the time of writing: NotoSans 215708, Amiri 138640, LXGWWenKai 398120,
+LXGWWenKaiTC 461016, KleeOne 493600, NotoSansHebrew 34708, NotoSansDevanagari 152636
+(total 1894428; with the UI fonts Kalam + Caveat 2339424).
