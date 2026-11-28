@@ -1,0 +1,7 @@
+Stroke medians in this directory are derived from Make Me a Hanzi graphics.txt
+(https://github.com/skishore/makemeahanzi), as packaged by hanzi-writer-data 2.0.1
+(https://github.com/chanind/hanzi-writer-data). graphics.txt is derived from
+Arphic PL KaitiM GB and Arphic PL UKai and is distributed under the Arphic Public
+License (ARPHICPL.TXT in this directory; MMAH-COPYING.txt is the upstream notice).
+Modification: medians re-scaled to a 0..1 box with y pointing down; outlines dropped.
+These files are data shipped alongside escriba, not part of its GPL-3.0 code.

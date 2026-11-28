@@ -29,13 +29,13 @@
 
 ## 5. Grading (`lib/grading`)
 
-- [ ] 5.1 Implement geometry utilities (resample, normalise, distance transform, chamfer, IoU, DTW, discrete Fréchet, Hungarian); verify with unit tests on known shapes
-- [ ] 5.2 Implement reference mask rendering from the style font into the lesson frame (PictureRecorder → 64×64 mask → skeleton) with a cache; verify with a widget test that renders ب and Ж masks with non-empty coverage
-- [ ] 5.3 Implement the stage-0 verifier (shape, proportion and position scores; confusable margin check; feedback keys; grader version); verify with an adversarial test set (tap, scribble, confusable ت vs ث, false friend, a correct synthetic sample drawn from the reference skeleton)
-- [ ] 5.4 Import Make Me a Hanzi / hanzi-writer-data medians for the starter Han characters and KanjiVG for the first kana rows (Lua tool → `assets/refs/`, licences alongside); verify that the reference count matches the starter list and the licence files are present
-- [ ] 5.5 Implement the stroke-order and direction matcher (DTW + Hungarian assignment, accepted orders, a port of hanzi-writer's stroke matcher); verify with tests: 十 written vertical-first gives an order error; a reversed stroke gives a direction error
-- [ ] 5.6 Implement stage-1 quality features and per-style expert weights; verify with tests that a half-height attempt scores low on proportion
-- [ ] 5.7 Implement the stage-2 preference model (L2-regularised logistic regression toward expert weights, trained on-device) gated by legibility; verify with a test that preference never flips an illegible verdict
+- [x] 5.1 Implement geometry utilities (resample, normalise, distance transform, chamfer, IoU, DTW, discrete Fréchet, Hungarian); verify with unit tests on known shapes
+- [x] 5.2 Implement reference mask rendering from the style font into the lesson frame (PictureRecorder → 64×64 mask → skeleton) with a cache; verify with a widget test that renders ب and Ж masks with non-empty coverage
+- [x] 5.3 Implement the stage-0 verifier (shape, proportion and position scores; confusable margin check; feedback keys; grader version); verify with an adversarial test set (tap, scribble, confusable ت vs ث, false friend, a correct synthetic sample drawn from the reference skeleton)
+- [x] 5.4 Import Make Me a Hanzi / hanzi-writer-data medians for the starter Han characters and KanjiVG for the first kana rows (Lua tool → `assets/refs/`, licences alongside); verify that the reference count matches the starter list and the licence files are present
+- [x] 5.5 Implement the stroke-order and direction matcher (DTW + Hungarian assignment, accepted orders, a port of hanzi-writer's stroke matcher); verify with tests: 十 written vertical-first gives an order error; a reversed stroke gives a direction error
+- [x] 5.6 Implement stage-1 quality features and per-style expert weights; verify with tests that a half-height attempt scores low on proportion
+- [x] 5.7 Implement the stage-2 preference model (L2-regularised logistic regression toward expert weights, trained on-device) gated by legibility; verify with a test that preference never flips an illegible verdict
 
 ## 6. Learning engine (`lib/learning`)
 

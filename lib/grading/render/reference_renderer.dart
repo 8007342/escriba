@@ -1,0 +1,100 @@
+import 'dart:ui' as ui;
+
+import 'package:flutter/painting.dart';
+
+import '../geometry/raster.dart';
+import '../input.dart';
+import '../reference_mask.dart';
+
+/// Renders reference glyphs from a style font into the lesson frame's 64²
+/// grid (PictureRecorder → toImage → toByteData → binary mask → skeleton)
+/// and caches them per (glyph, style key, frame geometry).
+///
+/// This is the only grading code that needs `dart:ui`.
+class ReferenceMaskRenderer {
+  ReferenceMaskRenderer({this.alphaThreshold = 100, this.maxEntries = 256});
+
+  /// Pixels with alpha above this (0..255) count as ink.
+  final int alphaThreshold;
+  final int maxEntries;
+
+  final Map<String, Future<ReferenceMask>> _cache = {};
+
+  int get cachedCount => _cache.length;
+
+  /// The cache key: frame geometry is expressed relative to the grid so
+  /// equivalent frames at different canvas sizes share an entry.
+  static String cacheKey(String glyph, String styleKey, GradingFrame frame) {
+    final m = GridMapping(frame);
+    String r(double v) => v.toStringAsFixed(2);
+    return '$glyph|$styleKey|${r(frame.unit * m.scale)}|${r(m.gy(frame.baselineY))}|'
+        '${r(frame.box.width * m.scale)}x${r(frame.box.height * m.scale)}';
+  }
+
+  /// Returns the cached reference or renders it. [style] supplies the font
+  /// family (and weight); its size is replaced by `frame.unit`.
+  Future<ReferenceMask> render(String glyph, TextStyle style, GradingFrame frame, {String? styleKey}) {
+    final key = cacheKey(glyph, styleKey ?? style.fontFamily ?? 'default', frame);
+    final hit = _cache.remove(key);
+    if (hit != null) {
+      _cache[key] = hit; // LRU: move to the end
+      return hit;
+    }
+    if (_cache.length >= maxEntries) _cache.remove(_cache.keys.first);
+    final f = _render(glyph, style, frame, styleKey ?? style.fontFamily ?? 'default');
+    _cache[key] = f;
+    return f;
+  }
+
+  void clear() => _cache.clear();
+
+  Future<ReferenceMask> _render(String glyph, TextStyle style, GradingFrame frame, String styleKey) async {
+    final hi = await renderGlyphMask(glyph, style, frame, alphaThreshold: alphaThreshold, factor: kHiResFactor);
+    return ReferenceMask.fromMask(glyph, styleKey, downsample(hi, kHiResFactor), hiRes: hi);
+  }
+}
+
+/// Renders [glyph] with [style] at `frame.unit`, baseline on
+/// `frame.baselineY`, centred horizontally in `frame.box`, into a binary
+/// mask of `kGridSize * factor` pixels a side.
+Future<Mask> renderGlyphMask(
+  String glyph,
+  TextStyle style,
+  GradingFrame frame, {
+  int alphaThreshold = 100,
+  int factor = 1,
+}) async {
+  final m = GridMapping(frame, size: kGridSize * factor);
+  final recorder = ui.PictureRecorder();
+  final canvas = Canvas(recorder);
+  canvas.scale(m.scale);
+  canvas.translate(-m.originX, -m.originY);
+  final painter = TextPainter(
+    text: TextSpan(
+      text: glyph,
+      style: style.copyWith(fontSize: frame.unit, color: const Color(0xFF000000), height: 1.0),
+    ),
+    textDirection: _direction(glyph),
+  )..layout();
+  final baseline = painter.computeDistanceToActualBaseline(TextBaseline.alphabetic);
+  painter.paint(canvas, Offset(frame.box.centerX - painter.width / 2, frame.baselineY - baseline));
+  painter.dispose();
+  final picture = recorder.endRecording();
+  final image = await picture.toImage(m.size, m.size);
+  picture.dispose();
+  final bytes = await image.toByteData(format: ui.ImageByteFormat.rawRgba);
+  image.dispose();
+  final mask = Mask(m.size, m.size);
+  if (bytes == null) return mask;
+  for (var i = 0; i < m.size * m.size; i++) {
+    if (bytes.getUint8(i * 4 + 3) > alphaThreshold) mask.data[i] = 1;
+  }
+  return mask;
+}
+
+TextDirection _direction(String s) {
+  for (final r in s.runes) {
+    if ((r >= 0x0590 && r <= 0x08FF) || (r >= 0xFB1D && r <= 0xFEFC)) return TextDirection.rtl;
+  }
+  return TextDirection.ltr;
+}

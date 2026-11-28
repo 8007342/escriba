@@ -1,0 +1,15 @@
+/// Pure-Dart grading core (no Flutter imports): safe for isolates/workers.
+library;
+
+export 'assessment.dart';
+export 'config.dart';
+export 'geometry/geometry.dart';
+export 'input.dart';
+export 'pipeline.dart';
+export 'preference.dart';
+export 'quality.dart';
+export 'ref_strokes.dart';
+export 'reference_mask.dart';
+export 'stage0.dart';
+export 'stroke_order.dart';
+export 'style_profile.dart';

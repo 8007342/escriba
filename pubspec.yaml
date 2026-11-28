@@ -63,6 +63,9 @@ flutter:
 
   assets:
     - assets/content/
+    - assets/refs/han/
+    - assets/refs/kanji/
+    - assets/refs/kana/
 
   # To add assets to your application, add an assets section, like this:
   # assets:
