@@ -39,11 +39,11 @@
 
 ## 6. Learning engine (`lib/learning`)
 
-- [ ] 6.1 Implement `PacingConfig` with every threshold from the specs, and the baseline calibration computation (letters per minute, time per stroke); verify with unit tests
-- [ ] 6.2 Implement the mastery state machine (ladder progression, acquired / mastered / fluent rules, drop-back) as pure functions over attempt history; verify with scenario tests mirroring each `mastery-pacing` spec scenario
-- [ ] 6.3 Integrate FSRS (desired retention 0.90, grade mapping from D7, recall attempts only); verify that a failed review schedules sooner than a passed one
-- [ ] 6.4 Implement the session planner (reviews first, new-item limits and gates, script interleaving with at most two in a row, the 70% review share, the stop-new and end-on-a-win rule); verify with tests: 8 cards / 7 targets interleave; a backlog blocks new items; 60% accuracy stops new items
-- [ ] 6.5 Implement the content-unlock evaluation (words at 80% of the first teaching group; speed-based tiers); verify with tests
+- [x] 6.1 Implement `PacingConfig` with every threshold from the specs, and the baseline calibration computation (letters per minute, time per stroke); verify with unit tests
+- [x] 6.2 Implement the mastery state machine (ladder progression, acquired / mastered / fluent rules, drop-back) as pure functions over attempt history; verify with scenario tests mirroring each `mastery-pacing` spec scenario
+- [x] 6.3 Integrate FSRS (desired retention 0.90, grade mapping from D7, recall attempts only); verify that a failed review schedules sooner than a passed one
+- [x] 6.4 Implement the session planner (reviews first, new-item limits and gates, script interleaving with at most two in a row, the 70% review share, the stop-new and end-on-a-win rule); verify with tests: 8 cards / 7 targets interleave; a backlog blocks new items; 60% accuracy stops new items
+- [x] 6.5 Implement the content-unlock evaluation (words at 80% of the first teaching group; speed-based tiers); verify with tests
 
 ## 7. Practice UI and first exercises
 
