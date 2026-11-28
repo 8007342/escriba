@@ -19,24 +19,25 @@ class OnRules extends SingleChildRenderObjectWidget {
 
   @override
   RenderObject createRenderObject(BuildContext context) {
-    final m = PageMetrics.of(context);
+    final m = RulesScope.of(context);
     return RenderOnRules(spacing: m.lineSpacing, lift: lift ?? m.lineSpacing * 0.12);
   }
 
   @override
   void updateRenderObject(BuildContext context, RenderOnRules renderObject) {
-    final m = PageMetrics.of(context);
+    final m = RulesScope.of(context);
     renderObject
       ..spacing = m.lineSpacing
       ..lift = lift ?? m.lineSpacing * 0.12;
   }
 }
 
+// ignore_for_file: prefer_initializing_formals
 class RenderOnRules extends RenderShiftedBox {
   RenderOnRules({required double spacing, required double lift, RenderBox? child})
-      : _spacing = spacing,
-        _lift = lift,
-        super(child);
+    : _spacing = spacing,
+      _lift = lift,
+      super(child);
 
   double _spacing;
   set spacing(double v) {
@@ -88,9 +89,12 @@ class RuledSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final m = PageMetrics.of(context);
+    final m = RulesScope.of(context);
     if (!rules) return child;
-    return CustomPaint(painter: RulesPainter(spacing: m.lineSpacing), child: child);
+    return CustomPaint(
+      painter: RulesPainter(spacing: m.lineSpacing),
+      child: child,
+    );
   }
 }
 
@@ -145,7 +149,7 @@ class HandText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final m = PageMetrics.of(context);
+    final m = RulesScope.of(context);
     var s = title ? HandStyles.title(m) : HandStyles.body(m);
     if (scriptCode != null) {
       s = s.merge(HandStyles.script(scriptCode!, s.fontSize!)).copyWith(fontWeight: s.fontWeight);
@@ -188,7 +192,7 @@ class PageRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final m = PageMetrics.of(context);
+    final m = RulesScope.of(context);
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -212,7 +216,7 @@ class RuledPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final rows = [for (final c in children) c is PageRow ? c : PageRow(child: c)];
+    final rows = [for (final c in children) c is PageRow || c is FullWidth ? c : PageRow(child: c)];
     if (!scroll) {
       return RuledSheet(
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: rows),
@@ -231,6 +235,17 @@ class RuledPage extends StatelessWidget {
   }
 }
 
+/// A row that spans the whole page width (margin column included); its
+/// child lays out its own [PageRow]s.
+class FullWidth extends StatelessWidget {
+  const FullWidth({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => child;
+}
+
 /// An empty ruled line (vertical space of [lines] rules).
 class BlankLine extends StatelessWidget {
   const BlankLine({super.key, this.lines = 1});
@@ -238,5 +253,5 @@ class BlankLine extends StatelessWidget {
   final int lines;
 
   @override
-  Widget build(BuildContext context) => SizedBox(height: PageMetrics.of(context).lineSpacing * lines);
+  Widget build(BuildContext context) => SizedBox(height: RulesScope.of(context).lineSpacing * lines);
 }

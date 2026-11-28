@@ -20,8 +20,8 @@ class PageFlip extends StatelessWidget {
     required this.forward,
     required this.front,
     required Widget this.back,
-  })  : pageRect = null,
-        single = false;
+  }) : pageRect = null,
+       single = false;
 
   /// Portrait single page, hinged on the spiral at its left edge. Forward:
   /// [front] (the old page) lifts and turns away over the spiral. Backward:
@@ -32,10 +32,10 @@ class PageFlip extends StatelessWidget {
     required Rect this.pageRect,
     required this.forward,
     required this.front,
-  })  : leftRect = null,
-        rightRect = null,
-        back = null,
-        single = true;
+  }) : leftRect = null,
+       rightRect = null,
+       back = null,
+       single = true;
 
   final Animation<double> animation;
   final Rect? leftRect;
@@ -126,7 +126,10 @@ class PageFlip extends StatelessWidget {
     return Stack(
       clipBehavior: Clip.none,
       children: [
-        Positioned.fromRect(rect: p, child: IgnorePointer(child: _castShadow(lift * fade, fromLeft: true))),
+        Positioned.fromRect(
+          rect: p,
+          child: IgnorePointer(child: _castShadow(lift * fade, fromLeft: true)),
+        ),
         Positioned.fromRect(
           rect: firstHalf ? p : backRect,
           child: IgnorePointer(

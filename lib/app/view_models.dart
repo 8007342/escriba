@@ -48,12 +48,7 @@ enum AssistanceLevel {
 /// The glyph the learner already knows (reference script).
 @immutable
 class KnownGlyphView {
-  const KnownGlyphView({
-    required this.glyph,
-    required this.scriptCode,
-    required this.names,
-    required this.exampleWord,
-  });
+  const KnownGlyphView({required this.glyph, required this.scriptCode, required this.names, required this.exampleWord});
 
   /// e.g. "B".
   final String glyph;
@@ -122,12 +117,7 @@ class PromptCardView {
 /// Feedback on the last attempt (immediate-feedback requirement).
 @immutable
 class AttemptFeedbackView {
-  const AttemptFeedbackView({
-    required this.legible,
-    this.hints = const [],
-    this.paceRatio,
-    this.paceNote,
-  });
+  const AttemptFeedbackView({required this.legible, this.hints = const [], this.paceRatio, this.paceNote});
 
   /// Verdict; slow but legible attempts are legible.
   final bool legible;

@@ -85,7 +85,7 @@ class _InkCheckboxState extends State<InkCheckbox> with SingleTickerProviderStat
 
   @override
   Widget build(BuildContext context) {
-    final m = PageMetrics.of(context);
+    final m = RulesScope.of(context);
     final side = widget.size ?? (m.lineSpacing * 0.62).roundToDouble();
     final seed = stableSeed(widget.seed);
     final boxColor = widget.enabled ? NotebookPalette.ink.withValues(alpha: 0.85) : NotebookPalette.pencil;
@@ -163,7 +163,7 @@ class CheckLine extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final m = PageMetrics.of(context);
+    final m = RulesScope.of(context);
     final color = enabled ? NotebookPalette.ink : NotebookPalette.pencil;
     var labelStyle = HandStyles.body(m, color: color);
     if (scriptCode != null) {
@@ -171,25 +171,27 @@ class CheckLine extends StatelessWidget {
     }
     return OnRules(
       child: Text.rich(
-        TextSpan(children: [
-          WidgetSpan(
-            alignment: PlaceholderAlignment.aboveBaseline,
-            baseline: TextBaseline.alphabetic,
-            child: Padding(
-              padding: EdgeInsets.only(right: m.lineSpacing * 0.3),
-              child: InkCheckbox(
-                key: boxKey,
-                value: value,
-                onChanged: onChanged,
-                enabled: enabled,
-                seed: label,
-                semanticLabel: label,
+        TextSpan(
+          children: [
+            WidgetSpan(
+              alignment: PlaceholderAlignment.aboveBaseline,
+              baseline: TextBaseline.alphabetic,
+              child: Padding(
+                padding: EdgeInsets.only(right: m.lineSpacing * 0.3),
+                child: InkCheckbox(
+                  key: boxKey,
+                  value: value,
+                  onChanged: onChanged,
+                  enabled: enabled,
+                  seed: label,
+                  semanticLabel: label,
+                ),
               ),
             ),
-          ),
-          TextSpan(text: label, style: labelStyle),
-          if (detail != null) TextSpan(text: '  $detail', style: HandStyles.small(m)),
-        ]),
+            TextSpan(text: label, style: labelStyle),
+            if (detail != null) TextSpan(text: '  $detail', style: HandStyles.small(m)),
+          ],
+        ),
         maxLines: 1,
         overflow: TextOverflow.fade,
         softWrap: false,

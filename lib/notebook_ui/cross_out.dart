@@ -92,21 +92,21 @@ class _CrossOutItemState extends State<CrossOutItem> with SingleTickerProviderSt
           alignment: AlignmentDirectional.centerStart,
           heightFactor: 1,
           child: AnimatedBuilder(
-          animation: _strike,
-          builder: (context, child) => CustomPaint(
-            foregroundPainter: _strike.value > 0
-                ? SketchPainter(
-                    build: (s) => Hand(seed).strike(Offset.zero & s),
-                    color: widget.color.withValues(alpha: 0.9),
-                    width: 2.2,
-                    progress: _strike.value,
-                    repaintKey: seed,
-                  )
-                : null,
-            child: Opacity(opacity: 1 - 0.45 * _strike.value, child: child),
+            animation: _strike,
+            builder: (context, child) => CustomPaint(
+              foregroundPainter: _strike.value > 0
+                  ? SketchPainter(
+                      build: (s) => Hand(seed).strike(Offset.zero & s),
+                      color: widget.color.withValues(alpha: 0.9),
+                      width: 2.2,
+                      progress: _strike.value,
+                      repaintKey: seed,
+                    )
+                  : null,
+              child: Opacity(opacity: 1 - 0.45 * _strike.value, child: child),
+            ),
+            child: widget.child,
           ),
-          child: widget.child,
-        ),
         ),
       ),
     );

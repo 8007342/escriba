@@ -1,11 +1,7 @@
 /// Placeholder lesson model. Real lessons (stroke order, reference glyphs,
 /// scoring) arrive later; for now this only feeds the placeholder pages.
 class Alphabet {
-  const Alphabet({
-    required this.name,
-    required this.language,
-    required this.sample,
-  });
+  const Alphabet({required this.name, required this.language, required this.sample});
 
   final String name;
   final String language;

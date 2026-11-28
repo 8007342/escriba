@@ -1,6 +1,5 @@
 import 'dart:math' as math;
 
-import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 
 import 'gestures.dart';
@@ -67,7 +66,7 @@ class MarginNote extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final m = PageMetrics.of(context);
+    final m = RulesScope.of(context);
     return OnRules(
       child: Transform.rotate(
         angle: angle,
@@ -162,7 +161,7 @@ class _CircledState extends State<Circled> with SingleTickerProviderStateMixin {
                 : null,
             child: child,
           ),
-          child: Padding(padding: const EdgeInsets.symmetric(horizontal: 6), child: widget.child),
+          child: Padding(padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2), child: widget.child),
         ),
       ),
     );
@@ -189,7 +188,7 @@ class ScribbleButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final m = PageMetrics.of(context);
+    final m = RulesScope.of(context);
     final enabled = onPressed != null;
     final c = enabled ? color : NotebookPalette.pencil;
     final text = arrow ? '$label →' : label;
@@ -226,7 +225,7 @@ class PageFooter extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final m = PageMetrics.of(context);
+    final m = RulesScope.of(context);
     return IgnorePointer(
       child: Align(
         alignment: alignment,
@@ -301,9 +300,8 @@ class _DogEarPainter extends CustomPainter {
     canvas.drawPath(
       flap,
       Paint()
-        ..shader = const LinearGradient(
-          colors: [Color(0xFFE9E4DA), Color(0xFFFFFDF8)],
-        ).createShader(Rect.fromPoints(a, b)),
+        ..shader = const LinearGradient(colors: [Color(0xFFE9E4DA), Color(0xFFFFFDF8)])
+            .createShader(Rect.fromPoints(a, b)),
     );
     canvas.drawPath(
       flap,
@@ -341,7 +339,9 @@ class ThumbDoodle extends StatelessWidget {
         onMark: (_, _) => onTap?.call(),
         child: SizedBox.square(
           dimension: size,
-          child: CustomPaint(painter: _ThumbPainter(up: up, color: color, chosen: chosen)),
+          child: CustomPaint(
+            painter: _ThumbPainter(up: up, color: color, chosen: chosen),
+          ),
         ),
       ),
     );
@@ -380,10 +380,11 @@ class _ThumbPainter extends CustomPainter {
       ..lineTo(w * 0.3, h * 0.9);
     if (chosen) {
       canvas.drawPath(
-          Path.from(p)..close(),
-          Paint()
-            ..color = color.withValues(alpha: 0.18)
-            ..blendMode = BlendMode.multiply);
+        Path.from(p)..close(),
+        Paint()
+          ..color = color.withValues(alpha: 0.18)
+          ..blendMode = BlendMode.multiply,
+      );
     }
     canvas.drawPath(p, pen);
   }
@@ -402,7 +403,7 @@ class TallyMarks extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final m = PageMetrics.of(context);
+    final m = RulesScope.of(context);
     final h = height ?? m.lineSpacing * 0.62;
     final groups = (count / 5).ceil();
     final w = groups * h * 1.05 + 2;
@@ -465,7 +466,7 @@ class HandBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final m = PageMetrics.of(context);
+    final m = RulesScope.of(context);
     return SizedBox(
       width: width,
       height: m.lineSpacing * 0.5,
@@ -488,10 +489,11 @@ class _BarPainter extends CustomPainter {
     if (fraction > 0) {
       final fill = Rect.fromLTWH(r.left, r.top, r.width * fraction, r.height);
       canvas.drawPath(
-          hand.swash(fill),
-          Paint()
-            ..color = color.withValues(alpha: 0.8)
-            ..blendMode = BlendMode.multiply);
+        hand.swash(fill),
+        Paint()
+          ..color = color.withValues(alpha: 0.8)
+          ..blendMode = BlendMode.multiply,
+      );
       // Hatching.
       final hatch = Path();
       for (var x = fill.left + 4; x < fill.right; x += 6) {
@@ -571,7 +573,7 @@ class RedPenNote extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final m = PageMetrics.of(context);
+    final m = RulesScope.of(context);
     final t = Text(text, style: HandStyles.body(m, color: NotebookPalette.redPen));
     if (!circled) return t;
     final s = stableSeed(text);

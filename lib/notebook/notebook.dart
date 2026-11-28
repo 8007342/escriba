@@ -44,8 +44,12 @@ class NotebookLayout {
       return NotebookLayout._(
         landscape: true,
         pages: [l, r],
-        cover: Rect.fromLTRB(spread.left - spread.width * 0.012, spread.top - spread.height * 0.016,
-            spread.right + spread.width * 0.012, spread.bottom + spread.height * 0.02),
+        cover: Rect.fromLTRB(
+          spread.left - spread.width * 0.012,
+          spread.top - spread.height * 0.016,
+          spread.right + spread.width * 0.012,
+          spread.bottom + spread.height * 0.02,
+        ),
         tabProtrude: protrude,
         verticalTabLabels: false,
       );
@@ -58,8 +62,12 @@ class NotebookLayout {
     return NotebookLayout._(
       landscape: false,
       pages: [page],
-      cover: Rect.fromLTRB(page.left + 4, page.top - page.height * 0.008, page.right + page.width * 0.018,
-          page.bottom + page.height * 0.012),
+      cover: Rect.fromLTRB(
+        page.left + 4,
+        page.top - page.height * 0.008,
+        page.right + page.width * 0.018,
+        page.bottom + page.height * 0.012,
+      ),
       tabProtrude: protrude,
       verticalTabLabels: vertical,
     );
@@ -104,7 +112,8 @@ class NotebookState extends State<Notebook> with SingleTickerProviderStateMixin 
   // One key per page so a page keeps its state when it moves between the
   // flip layers and the resting spread.
   final Map<(Section, PageSide), GlobalKey> _keys = {};
-  GlobalKey _key(Section s, PageSide side) => _keys.putIfAbsent((s, side), () => GlobalKey(debugLabel: '${s.name}-${side.name}'));
+  GlobalKey _key(Section s, PageSide side) =>
+      _keys.putIfAbsent((s, side), () => GlobalKey(debugLabel: '${s.name}-${side.name}'));
 
   Section get section => _section;
 
@@ -136,35 +145,37 @@ class NotebookState extends State<Notebook> with SingleTickerProviderStateMixin 
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(builder: (context, c) {
-      final layout = NotebookLayout.of(c.biggest);
-      return SizedBox.fromSize(
-        size: c.biggest,
-        child: Stack(
-          clipBehavior: Clip.none,
-          children: [
-            Positioned.fill(
-              child: IgnorePointer(
-                child: CustomPaint(
-                  painter: CoverPainter(
-                    cover: layout.cover,
-                    pages: layout.pages,
-                    stackRight: true,
-                    stackLeft: layout.landscape,
+    return LayoutBuilder(
+      builder: (context, c) {
+        final layout = NotebookLayout.of(c.biggest);
+        return SizedBox.fromSize(
+          size: c.biggest,
+          child: Stack(
+            clipBehavior: Clip.none,
+            children: [
+              Positioned.fill(
+                child: IgnorePointer(
+                  child: CustomPaint(
+                    painter: CoverPainter(
+                      cover: layout.cover,
+                      pages: layout.pages,
+                      stackRight: true,
+                      stackLeft: layout.landscape,
+                    ),
                   ),
                 ),
               ),
-            ),
-            ..._decorTabs(layout),
-            ..._sectionTabs(layout, under: true),
-            ..._pages(layout),
-            ..._sectionTabs(layout, under: false),
-            _spiral(layout),
-            ..._dogEars(layout),
-          ],
-        ),
-      );
-    });
+              ..._decorTabs(layout),
+              ..._sectionTabs(layout, under: true),
+              ..._pages(layout),
+              ..._sectionTabs(layout, under: false),
+              _spiral(layout),
+              ..._dogEars(layout),
+            ],
+          ),
+        );
+      },
+    );
   }
 
   // ------------------------------------------------------------------ pages
@@ -248,31 +259,35 @@ class NotebookState extends State<Notebook> with SingleTickerProviderStateMixin 
       final y = top0 + s.index * slot + (slot - h) / 2;
       final protrude = layout.tabProtrude * (active ? 1 : 0.84);
       if (under) {
-        out.add(Positioned(
-          left: page.right - underlap,
-          top: y,
-          width: protrude + underlap,
-          height: h,
-          child: MarkerTab(
-            key: Key('tab-${s.name}'),
-            color: s.color,
-            label: s.label,
-            edge: TabEdge.right,
-            active: active,
-            verticalLabel: layout.verticalTabLabels,
-            labelSize: layout.verticalTabLabels ? 15 : (h * 0.42).clamp(14.0, 22.0),
-            seed: s.name,
-            onTap: () => goTo(s),
+        out.add(
+          Positioned(
+            left: page.right - underlap,
+            top: y,
+            width: protrude + underlap,
+            height: h,
+            child: MarkerTab(
+              key: Key('tab-${s.name}'),
+              color: s.color,
+              label: s.label,
+              edge: TabEdge.right,
+              active: active,
+              verticalLabel: layout.verticalTabLabels,
+              labelSize: layout.verticalTabLabels ? 15 : (h * 0.42).clamp(14.0, 22.0),
+              seed: s.name,
+              onTap: () => goTo(s),
+            ),
           ),
-        ));
+        );
       } else {
-        out.add(Positioned(
-          left: page.right - underlap,
-          top: y + 1,
-          width: underlap,
-          height: h - 2,
-          child: MarkerTabShadow(color: s.color),
-        ));
+        out.add(
+          Positioned(
+            left: page.right - underlap,
+            top: y + 1,
+            width: underlap,
+            height: h - 2,
+            child: MarkerTabShadow(color: s.color),
+          ),
+        );
       }
     }
     return out;
@@ -285,16 +300,35 @@ class NotebookState extends State<Notebook> with SingleTickerProviderStateMixin 
     final bottom = layout.pages.first;
     final w = math.min(top.width * 0.1, 46.0);
     final stick = (layout.spread.top - layout.cover.top) + 12;
-    Widget tab(Rect r, Color c, TabEdge e, String seed) =>
-        Positioned.fromRect(rect: r, child: MarkerTab(color: c, edge: e, seed: seed));
+    Widget tab(Rect r, Color c, TabEdge e, String seed) => Positioned.fromRect(
+      rect: r,
+      child: MarkerTab(color: c, edge: e, seed: seed),
+    );
     return [
-      tab(Rect.fromLTWH(top.right - top.width * 0.42, top.top - stick, w, stick + 10), NotebookPalette.lime, TabEdge.top, 't1'),
-      tab(Rect.fromLTWH(top.right - top.width * 0.26, top.top - stick * 0.8, w, stick * 0.8 + 10), NotebookPalette.pink,
-          TabEdge.top, 't2'),
-      tab(Rect.fromLTWH(bottom.left + bottom.width * 0.22, bottom.bottom - 10, w, stick + 10), NotebookPalette.blue,
-          TabEdge.bottom, 'b1'),
-      tab(Rect.fromLTWH(bottom.left + bottom.width * 0.38, bottom.bottom - 10, w, stick * 0.85 + 10), NotebookPalette.yellow,
-          TabEdge.bottom, 'b2'),
+      tab(
+        Rect.fromLTWH(top.right - top.width * 0.42, top.top - stick, w, stick + 10),
+        NotebookPalette.lime,
+        TabEdge.top,
+        't1',
+      ),
+      tab(
+        Rect.fromLTWH(top.right - top.width * 0.26, top.top - stick * 0.8, w, stick * 0.8 + 10),
+        NotebookPalette.pink,
+        TabEdge.top,
+        't2',
+      ),
+      tab(
+        Rect.fromLTWH(bottom.left + bottom.width * 0.22, bottom.bottom - 10, w, stick + 10),
+        NotebookPalette.blue,
+        TabEdge.bottom,
+        'b1',
+      ),
+      tab(
+        Rect.fromLTWH(bottom.left + bottom.width * 0.38, bottom.bottom - 10, w, stick * 0.85 + 10),
+        NotebookPalette.yellow,
+        TabEdge.bottom,
+        'b2',
+      ),
     ];
   }
 
@@ -308,7 +342,9 @@ class NotebookState extends State<Notebook> with SingleTickerProviderStateMixin 
         key: const Key('spiral'),
         rect: r,
         child: const IgnorePointer(
-          child: RepaintBoundary(child: CustomPaint(painter: SpiralPainter(mode: SpiralMode.center))),
+          child: RepaintBoundary(
+            child: CustomPaint(painter: SpiralPainter(mode: SpiralMode.center)),
+          ),
         ),
       );
     }
@@ -319,7 +355,9 @@ class NotebookState extends State<Notebook> with SingleTickerProviderStateMixin 
       rect: Rect.fromLTRB(p.left - over, p.top, p.left + 30, p.bottom),
       child: const IgnorePointer(
         child: RepaintBoundary(
-          child: CustomPaint(painter: SpiralPainter(mode: SpiralMode.left, paperEdgeX: over, holeInset: 11)),
+          child: CustomPaint(
+            painter: SpiralPainter(mode: SpiralMode.left, paperEdgeX: over, holeInset: 11),
+          ),
         ),
       ),
     );
@@ -336,19 +374,33 @@ class NotebookState extends State<Notebook> with SingleTickerProviderStateMixin 
     final out = <Widget>[];
     if (next != null) {
       final p = layout.pages.last;
-      out.add(Positioned(
-        left: p.right - s * 1.4,
-        top: p.bottom - s * 1.4,
-        child: DogEar(key: const Key('dogear-next'), corner: DogEarCorner.bottomRight, size: s, onTap: () => goTo(next)),
-      ));
+      out.add(
+        Positioned(
+          left: p.right - s * 1.4,
+          top: p.bottom - s * 1.4,
+          child: DogEar(
+            key: const Key('dogear-next'),
+            corner: DogEarCorner.bottomRight,
+            size: s,
+            onTap: () => goTo(next),
+          ),
+        ),
+      );
     }
     if (prev != null) {
       final p = layout.pages.first;
-      out.add(Positioned(
-        left: p.left,
-        top: p.bottom - s * 1.4,
-        child: DogEar(key: const Key('dogear-prev'), corner: DogEarCorner.bottomLeft, size: s, onTap: () => goTo(prev)),
-      ));
+      out.add(
+        Positioned(
+          left: p.left,
+          top: p.bottom - s * 1.4,
+          child: DogEar(
+            key: const Key('dogear-prev'),
+            corner: DogEarCorner.bottomLeft,
+            size: s,
+            onTap: () => goTo(prev),
+          ),
+        ),
+      );
     }
     return out;
   }

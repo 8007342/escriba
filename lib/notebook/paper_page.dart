@@ -10,7 +10,7 @@ const double kSpineZone = 24;
 /// One sheet of paper with its content laid out on the rule grid.
 ///
 /// Sizes the ruling to the page ([RuleMetrics.forPage]) and provides it to
-/// the content through [PageMetrics]. The content area starts half a line
+/// the content through [RulesScope]. The content area starts half a line
 /// below the top edge, so the first rule falls 1.5 lines down, and stops one
 /// line above the bottom, where the page number is written.
 class PaperPage extends StatelessWidget {
@@ -22,28 +22,31 @@ class PaperPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(builder: (context, c) {
-      final m = RuleMetrics.forPage(c.biggest);
-      final inner = side == PageSide.left ? kSpineZone : 0.0;
-      return PageMetrics(
-        metrics: m,
-        child: ClipRect(
-          child: CustomPaint(
-            painter: PaperPainter(side: side, marginX: m.marginX),
-            child: Stack(
-              children: [
-                Positioned.fill(
-                  top: m.lineSpacing * 0.5,
-                  bottom: m.lineSpacing * 1.1,
-                  right: inner,
-                  child: child,
-                ),
-                Positioned(left: 0, right: inner, bottom: 0, height: m.lineSpacing, child: PageFooter(number: number)),
-              ],
+    return LayoutBuilder(
+      builder: (context, c) {
+        final m = RuleMetrics.forPage(c.biggest);
+        final inner = side == PageSide.left ? kSpineZone : 0.0;
+        return RulesScope(
+          metrics: m,
+          child: ClipRect(
+            child: CustomPaint(
+              painter: PaperPainter(side: side, marginX: m.marginX),
+              child: Stack(
+                children: [
+                  Positioned.fill(top: m.lineSpacing * 0.5, bottom: m.lineSpacing * 1.1, right: inner, child: child),
+                  Positioned(
+                    left: 0,
+                    right: inner,
+                    bottom: 0,
+                    height: m.lineSpacing,
+                    child: PageFooter(number: number),
+                  ),
+                ],
+              ),
             ),
           ),
-        ),
-      );
-    });
+        );
+      },
+    );
   }
 }

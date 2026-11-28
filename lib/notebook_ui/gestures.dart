@@ -120,7 +120,12 @@ MarkKind classifyLineMark(List<Offset> points, Rect item) {
   final s = Stroke(points);
   if (s.length < kMarkTapSlop) return item.contains(points.first) ? MarkKind.tap : MarkKind.none;
   final b = s.bounds;
-  final band = Rect.fromLTRB(item.left - 24, item.top - item.height * 0.6, item.right + 24, item.bottom + item.height * 0.6);
+  final band = Rect.fromLTRB(
+    item.left - 24,
+    item.top - item.height * 0.6,
+    item.right + 24,
+    item.bottom + item.height * 0.6,
+  );
   if (s.fractionInside(band) < 0.7) return MarkKind.none;
   if (s.xReversals(minRun: 8) >= 3) return MarkKind.scribble;
   final horizontalEnough = b.height <= math.max(item.height * 1.1, b.width * 0.3);
@@ -134,9 +139,8 @@ MarkKind classifyCircleMark(List<Offset> points, Rect target) {
   final s = Stroke(points);
   if (s.length < kMarkTapSlop) return target.inflate(8).contains(points.first) ? MarkKind.tap : MarkKind.none;
   final b = s.bounds;
-  final encloses = b.inflate(4).contains(target.center) &&
-      b.width >= target.width * 0.5 &&
-      b.height >= target.height * 0.5;
+  final encloses =
+      b.inflate(4).contains(target.center) && b.width >= target.width * 0.5 && b.height >= target.height * 0.5;
   if (encloses && s.turning() >= math.pi * 1.5) return MarkKind.circle;
   return MarkKind.tick; // any other deliberate mark on the choice still picks it
 }

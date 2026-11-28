@@ -5,12 +5,12 @@ import 'view_models.dart';
 
 /// In-memory sample data behind every page, until the engines are wired.
 NotebookViewModels mockViewModels() => NotebookViewModels(
-      practice: MockPractice(),
-      languages: MockLanguages(),
-      alphabets: MockAlphabets(),
-      progress: MockProgress(),
-      settings: MockSettings(),
-    );
+  practice: MockPractice(),
+  languages: MockLanguages(),
+  alphabets: MockAlphabets(),
+  progress: MockProgress(),
+  settings: MockSettings(),
+);
 
 class MockPractice extends ChangeNotifier implements PracticeViewModel {
   static const _cards = <PromptCardView>[
@@ -97,8 +97,21 @@ class MockPractice extends ChangeNotifier implements PracticeViewModel {
   List<StyleSampleView> get styles {
     final t = card!.target;
     return [
-      StyleSampleView(id: '${t.scriptCode}-print', name: 'print', sample: t.glyph, scriptCode: t.scriptCode, vote: _votes['${t.scriptCode}-print']),
-      StyleSampleView(id: '${t.scriptCode}-hand', name: 'handwritten', sample: t.glyph, scriptCode: t.scriptCode, fontFamily: 'Caveat', vote: _votes['${t.scriptCode}-hand']),
+      StyleSampleView(
+        id: '${t.scriptCode}-print',
+        name: 'print',
+        sample: t.glyph,
+        scriptCode: t.scriptCode,
+        vote: _votes['${t.scriptCode}-print'],
+      ),
+      StyleSampleView(
+        id: '${t.scriptCode}-hand',
+        name: 'handwritten',
+        sample: t.glyph,
+        scriptCode: t.scriptCode,
+        fontFamily: 'Caveat',
+        vote: _votes['${t.scriptCode}-hand'],
+      ),
     ];
   }
 
@@ -119,12 +132,38 @@ class MockLanguages extends ChangeNotifier implements LanguagesViewModel {
   ].toList();
 
   final List<LanguageOption> _learning = const [
-    LanguageOption(id: 'ar', nativeName: 'العربية', englishName: 'Arabic', scriptCode: 'Arab', selected: true, direction: TextDirection.rtl),
-    LanguageOption(id: 'zh-Hans', nativeName: '简体中文', englishName: 'Chinese (simplified)', scriptCode: 'Hans', selected: true),
-    LanguageOption(id: 'zh-Hant', nativeName: '繁體中文', englishName: 'Chinese (traditional)', scriptCode: 'Hant', selected: true),
+    LanguageOption(
+      id: 'ar',
+      nativeName: 'العربية',
+      englishName: 'Arabic',
+      scriptCode: 'Arab',
+      selected: true,
+      direction: TextDirection.rtl,
+    ),
+    LanguageOption(
+      id: 'zh-Hans',
+      nativeName: '简体中文',
+      englishName: 'Chinese (simplified)',
+      scriptCode: 'Hans',
+      selected: true,
+    ),
+    LanguageOption(
+      id: 'zh-Hant',
+      nativeName: '繁體中文',
+      englishName: 'Chinese (traditional)',
+      scriptCode: 'Hant',
+      selected: true,
+    ),
     LanguageOption(id: 'ru', nativeName: 'Русский', englishName: 'Russian', scriptCode: 'Cyrl', selected: true),
     LanguageOption(id: 'ja', nativeName: '日本語', englishName: 'Japanese', scriptCode: 'Jpan', selected: true),
-    LanguageOption(id: 'he', nativeName: 'עברית', englishName: 'Hebrew', scriptCode: 'Hebr', selected: true, direction: TextDirection.rtl),
+    LanguageOption(
+      id: 'he',
+      nativeName: 'עברית',
+      englishName: 'Hebrew',
+      scriptCode: 'Hebr',
+      selected: true,
+      direction: TextDirection.rtl,
+    ),
     LanguageOption(id: 'hi', nativeName: 'हिन्दी', englishName: 'Hindi', scriptCode: 'Deva', selected: true),
   ].toList();
 
@@ -147,7 +186,13 @@ class MockLanguages extends ChangeNotifier implements LanguagesViewModel {
   List<InterestOption> get interests => List.unmodifiable(_interests);
 
   LanguageOption _with(LanguageOption o, bool s) => LanguageOption(
-      id: o.id, nativeName: o.nativeName, englishName: o.englishName, scriptCode: o.scriptCode, selected: s, direction: o.direction);
+    id: o.id,
+    nativeName: o.nativeName,
+    englishName: o.englishName,
+    scriptCode: o.scriptCode,
+    selected: s,
+    direction: o.direction,
+  );
 
   @override
   void setKnown(String id, bool selected) {
@@ -178,7 +223,13 @@ class MockLanguages extends ChangeNotifier implements LanguagesViewModel {
 class MockAlphabets extends ChangeNotifier implements AlphabetsViewModel {
   static const _scripts = [
     ScriptSummaryView(id: 'ru', scriptCode: 'Cyrl', name: 'Cyrillic', nativeName: 'кириллица'),
-    ScriptSummaryView(id: 'ar', scriptCode: 'Arab', name: 'Arabic', nativeName: 'العربية', direction: TextDirection.rtl),
+    ScriptSummaryView(
+      id: 'ar',
+      scriptCode: 'Arab',
+      name: 'Arabic',
+      nativeName: 'العربية',
+      direction: TextDirection.rtl,
+    ),
     ScriptSummaryView(id: 'he', scriptCode: 'Hebr', name: 'Hebrew', nativeName: 'עברית', direction: TextDirection.rtl),
     ScriptSummaryView(id: 'hi', scriptCode: 'Deva', name: 'Devanagari', nativeName: 'देवनागरी'),
     ScriptSummaryView(id: 'ja-hira', scriptCode: 'Jpan', name: 'Hiragana', nativeName: 'ひらがな'),
@@ -215,12 +266,12 @@ class MockAlphabets extends ChangeNotifier implements AlphabetsViewModel {
     MasteryState st(int i) => i < 3
         ? MasteryState.fluent
         : i < 6
-            ? MasteryState.mastered
-            : i < 10
-                ? MasteryState.acquired
-                : i < 14
-                    ? MasteryState.learning
-                    : MasteryState.unseen;
+        ? MasteryState.mastered
+        : i < 10
+        ? MasteryState.acquired
+        : i < 14
+        ? MasteryState.learning
+        : MasteryState.unseen;
     return [for (var i = 0; i < g.length; i++) GlyphCellView(id: '$_selected-$i', glyph: g[i], state: st(i))];
   }
 
@@ -229,9 +280,29 @@ class MockAlphabets extends ChangeNotifier implements AlphabetsViewModel {
     final s = _scripts.firstWhere((s) => s.id == _selected);
     final sample = _glyphs[_selected]!.split(' ').take(3).join();
     return [
-      StyleSampleView(id: '$_selected-print', name: 'print', sample: sample, scriptCode: s.scriptCode, vote: _votes['$_selected-print']),
-      StyleSampleView(id: '$_selected-school', name: 'school hand', sample: sample, scriptCode: s.scriptCode, fontFamily: 'Kalam', vote: _votes['$_selected-school']),
-      StyleSampleView(id: '$_selected-quick', name: 'quick hand', sample: sample, scriptCode: s.scriptCode, fontFamily: 'Caveat', vote: _votes['$_selected-quick']),
+      StyleSampleView(
+        id: '$_selected-print',
+        name: 'print',
+        sample: sample,
+        scriptCode: s.scriptCode,
+        vote: _votes['$_selected-print'],
+      ),
+      StyleSampleView(
+        id: '$_selected-school',
+        name: 'school hand',
+        sample: sample,
+        scriptCode: s.scriptCode,
+        fontFamily: 'Kalam',
+        vote: _votes['$_selected-school'],
+      ),
+      StyleSampleView(
+        id: '$_selected-quick',
+        name: 'quick hand',
+        sample: sample,
+        scriptCode: s.scriptCode,
+        fontFamily: 'Caveat',
+        vote: _votes['$_selected-quick'],
+      ),
     ];
   }
 
@@ -245,32 +316,34 @@ class MockAlphabets extends ChangeNotifier implements AlphabetsViewModel {
 class MockProgress extends ChangeNotifier implements ProgressViewModel {
   @override
   List<ScriptProgressView> get scripts => const [
-        ScriptProgressView(name: 'Cyrillic', total: 33, counts: {
-          MasteryState.learning: 4, MasteryState.acquired: 4, MasteryState.mastered: 3, MasteryState.fluent: 3,
-        }),
-        ScriptProgressView(name: 'Arabic', total: 28, counts: {MasteryState.learning: 3, MasteryState.acquired: 2}),
-        ScriptProgressView(name: 'Hiragana', total: 46, counts: {MasteryState.learning: 5, MasteryState.acquired: 1}),
-        ScriptProgressView(name: 'Hebrew', total: 22, counts: {MasteryState.learning: 2}),
-      ];
+    ScriptProgressView(
+      name: 'Cyrillic',
+      total: 33,
+      counts: {MasteryState.learning: 4, MasteryState.acquired: 4, MasteryState.mastered: 3, MasteryState.fluent: 3},
+    ),
+    ScriptProgressView(name: 'Arabic', total: 28, counts: {MasteryState.learning: 3, MasteryState.acquired: 2}),
+    ScriptProgressView(name: 'Hiragana', total: 46, counts: {MasteryState.learning: 5, MasteryState.acquired: 1}),
+    ScriptProgressView(name: 'Hebrew', total: 22, counts: {MasteryState.learning: 2}),
+  ];
 
   @override
   String get tierScriptName => 'Cyrillic';
 
   @override
   List<TierView> get tiers => const [
-        TierView(number: 1, name: 'strokes', unlocked: true, done: true),
-        TierView(number: 2, name: 'single letters', unlocked: true, done: true),
-        TierView(number: 3, name: 'letter forms', unlocked: true, done: false),
-        TierView(number: 4, name: '2–3 letter words', unlocked: true, done: false),
-        TierView(number: 5, name: 'frequent words', unlocked: false, done: false, hint: '80% of group 1'),
-        TierView(number: 6, name: 'short phrases', unlocked: false, done: false),
-        TierView(number: 7, name: 'short sentences', unlocked: false, done: false, hint: '50% of your speed'),
-        TierView(number: 8, name: 'proverbs & quotes', unlocked: false, done: false),
-        TierView(number: 9, name: 'verses', unlocked: false, done: false),
-        TierView(number: 10, name: 'paragraphs', unlocked: false, done: false, hint: '70% of your speed'),
-        TierView(number: 11, name: 'topic paragraphs', unlocked: false, done: false),
-        TierView(number: 12, name: 'dictation & free writing', unlocked: false, done: false),
-      ];
+    TierView(number: 1, name: 'strokes', unlocked: true, done: true),
+    TierView(number: 2, name: 'single letters', unlocked: true, done: true),
+    TierView(number: 3, name: 'letter forms', unlocked: true, done: false),
+    TierView(number: 4, name: '2–3 letter words', unlocked: true, done: false),
+    TierView(number: 5, name: 'frequent words', unlocked: false, done: false, hint: '80% of group 1'),
+    TierView(number: 6, name: 'short phrases', unlocked: false, done: false),
+    TierView(number: 7, name: 'short sentences', unlocked: false, done: false, hint: '50% of your speed'),
+    TierView(number: 8, name: 'proverbs & quotes', unlocked: false, done: false),
+    TierView(number: 9, name: 'verses', unlocked: false, done: false),
+    TierView(number: 10, name: 'paragraphs', unlocked: false, done: false, hint: '70% of your speed'),
+    TierView(number: 11, name: 'topic paragraphs', unlocked: false, done: false),
+    TierView(number: 12, name: 'dictation & free writing', unlocked: false, done: false),
+  ];
 
   @override
   int get sessions => 13;
@@ -318,8 +391,8 @@ class MockSettings extends ChangeNotifier implements SettingsViewModel {
 
   @override
   List<Attribution> get attributions => const [
-        Attribution(work: 'Kalam (UI font)', author: 'Indian Type Foundry', licence: 'SIL OFL 1.1'),
-        Attribution(work: 'Caveat (UI font)', author: 'The Caveat Project Authors', licence: 'SIL OFL 1.1'),
-        Attribution(work: 'Flutter, Flame', author: 'Google, Blue Fire', licence: 'BSD-3 / MIT'),
-      ];
+    Attribution(work: 'Kalam (UI font)', author: 'Indian Type Foundry', licence: 'SIL OFL 1.1'),
+    Attribution(work: 'Caveat (UI font)', author: 'The Caveat Project Authors', licence: 'SIL OFL 1.1'),
+    Attribution(work: 'Flutter, Flame', author: 'Google, Blue Fire', licence: 'BSD-3 / MIT'),
+  ];
 }

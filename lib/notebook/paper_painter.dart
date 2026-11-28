@@ -48,16 +48,20 @@ class PaperPainter extends CustomPainter {
       canvas.drawRect(
         g,
         Paint()
-          ..shader = const LinearGradient(colors: [Color(0x00000000), Color(0x1F000000), Color(0x40000000)], stops: [0, 0.75, 1])
-              .createShader(g),
+          ..shader = const LinearGradient(
+            colors: [Color(0x00000000), Color(0x1F000000), Color(0x40000000)],
+            stops: [0, 0.75, 1],
+          ).createShader(g),
       );
     } else if (side == PageSide.right) {
       final g = Rect.fromLTWH(0, 0, gutterW, size.height);
       canvas.drawRect(
         g,
         Paint()
-          ..shader = const LinearGradient(colors: [Color(0x40000000), Color(0x1A000000), Color(0x00000000)], stops: [0, 0.25, 1])
-              .createShader(g),
+          ..shader = const LinearGradient(
+            colors: [Color(0x40000000), Color(0x1A000000), Color(0x00000000)],
+            stops: [0, 0.25, 1],
+          ).createShader(g),
       );
     } else {
       final g = Rect.fromLTWH(0, 0, 18, size.height);

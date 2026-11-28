@@ -1,5 +1,4 @@
 import 'dart:math' as math;
-import 'dart:ui';
 
 import 'package:flutter/widgets.dart';
 
@@ -97,10 +96,18 @@ class Hand {
   /// A cross ✗ inside [r].
   Path cross(Rect r) {
     final p = Path();
-    line(p, r.topLeft + Offset(r.width * .15, r.height * .15), r.bottomRight - Offset(r.width * .15, r.height * .15),
-        wobble: 1.5);
-    line(p, r.topRight + Offset(-r.width * .15, r.height * .15), r.bottomLeft + Offset(r.width * .15, -r.height * .15),
-        wobble: 1.5);
+    line(
+      p,
+      r.topLeft + Offset(r.width * .15, r.height * .15),
+      r.bottomRight - Offset(r.width * .15, r.height * .15),
+      wobble: 1.5,
+    );
+    line(
+      p,
+      r.topRight + Offset(-r.width * .15, r.height * .15),
+      r.bottomLeft + Offset(r.width * .15, -r.height * .15),
+      wobble: 1.5,
+    );
     return p;
   }
 
@@ -213,10 +220,11 @@ class SketchPainter extends CustomPainter {
     final path = build(size);
     if (fill) {
       canvas.drawPath(
-          path,
-          Paint()
-            ..color = color.withValues(alpha: color.a * progress.clamp(0, 1))
-            ..blendMode = blendMode);
+        path,
+        Paint()
+          ..color = color.withValues(alpha: color.a * progress.clamp(0, 1))
+          ..blendMode = blendMode,
+      );
       return;
     }
     canvas.drawPath(partialPath(path, progress), penPaint(color, width: width)..blendMode = blendMode);

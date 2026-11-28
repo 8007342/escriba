@@ -69,7 +69,7 @@ abstract final class ScriptFonts {
 String? fontFamilyFor(String scriptCode) => ScriptFonts.resolver(scriptCode);
 
 /// Geometry of a page, shared by the painters and the content so text sits
-/// on the ruled lines. Provided by [PageMetrics] for the current page.
+/// on the ruled lines. Provided by [RulesScope] for the current page.
 @immutable
 class RuleMetrics {
   const RuleMetrics({this.lineSpacing = 32, this.marginX = 64, this.topLines = 1.5});
@@ -113,49 +113,48 @@ class RuleMetrics {
 }
 
 /// Provides the [RuleMetrics] of the page being built.
-class PageMetrics extends InheritedWidget {
-  const PageMetrics({super.key, required this.metrics, required super.child});
+class RulesScope extends InheritedWidget {
+  const RulesScope({super.key, required this.metrics, required super.child});
 
   final RuleMetrics metrics;
 
   static RuleMetrics of(BuildContext context) =>
-      context.dependOnInheritedWidgetOfExactType<PageMetrics>()?.metrics ?? const RuleMetrics();
+      context.dependOnInheritedWidgetOfExactType<RulesScope>()?.metrics ?? const RuleMetrics();
 
   @override
-  bool updateShouldNotify(PageMetrics oldWidget) => oldWidget.metrics != metrics;
+  bool updateShouldNotify(RulesScope oldWidget) => oldWidget.metrics != metrics;
 }
 
 /// Text styles in the handwriting fonts.
 abstract final class HandStyles {
   static TextStyle body(RuleMetrics m, {Color color = NotebookPalette.ink}) => TextStyle(
-        fontFamily: NotebookFonts.hand,
-        fontFamilyFallback: NotebookFonts.fallback,
-        fontSize: m.bodySize,
-        height: 1.0,
-        color: color,
-      );
+    fontFamily: NotebookFonts.hand,
+    fontFamilyFallback: NotebookFonts.fallback,
+    fontSize: m.bodySize,
+    height: 1.0,
+    color: color,
+  );
 
   static TextStyle small(RuleMetrics m, {Color color = NotebookPalette.pencil}) =>
       body(m, color: color).copyWith(fontSize: m.smallSize);
 
   static TextStyle title(RuleMetrics m, {Color color = NotebookPalette.ink}) => TextStyle(
-        fontFamily: NotebookFonts.title,
-        fontFamilyFallback: NotebookFonts.fallback,
-        fontWeight: FontWeight.w700,
-        fontSize: m.titleSize,
-        height: 1.0,
-        color: color,
-      );
+    fontFamily: NotebookFonts.title,
+    fontFamilyFallback: NotebookFonts.fallback,
+    fontWeight: FontWeight.w700,
+    fontSize: m.titleSize,
+    height: 1.0,
+    color: color,
+  );
 
   /// Style for native-script text, using [fontFamilyFor].
-  static TextStyle script(String scriptCode, double size, {Color color = NotebookPalette.ink}) =>
-      TextStyle(
-        fontFamily: fontFamilyFor(scriptCode),
-        fontFamilyFallback: NotebookFonts.fallback,
-        fontSize: size,
-        height: 1.0,
-        color: color,
-      );
+  static TextStyle script(String scriptCode, double size, {Color color = NotebookPalette.ink}) => TextStyle(
+    fontFamily: fontFamilyFor(scriptCode),
+    fontFamilyFallback: NotebookFonts.fallback,
+    fontSize: size,
+    height: 1.0,
+    color: color,
+  );
 }
 
 /// Whether animations should be skipped (platform "reduce motion").

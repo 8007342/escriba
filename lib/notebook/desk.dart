@@ -20,7 +20,9 @@ class Desk extends StatelessWidget {
         const Positioned.fill(
           child: RepaintBoundary(child: CustomPaint(painter: WoodPainter())),
         ),
-        SafeArea(child: Notebook(key: notebookKey, viewModels: viewModels, initial: initial)),
+        SafeArea(
+          child: Notebook(key: notebookKey, viewModels: viewModels, initial: initial),
+        ),
       ],
     );
   }

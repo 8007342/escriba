@@ -59,7 +59,9 @@ class MarkerTab extends StatelessWidget {
       painter: _TabPainter(color: color, edge: edge, active: active, seed: stableSeed(seed)),
       child: Padding(
         padding: _labelPadding(),
-        child: Center(child: text == null ? null : FittedBox(fit: BoxFit.scaleDown, child: text)),
+        child: Center(
+          child: text == null ? null : FittedBox(fit: BoxFit.scaleDown, child: text),
+        ),
       ),
     );
     if (onTap == null) return IgnorePointer(child: tab);

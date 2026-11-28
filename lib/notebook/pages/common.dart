@@ -11,7 +11,7 @@ class PageTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final m = PageMetrics.of(context);
+    final m = RulesScope.of(context);
     return PageRow(
       margin: margin,
       child: OnRules(
@@ -38,27 +38,37 @@ class Heading extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final m = PageMetrics.of(context);
+    final m = RulesScope.of(context);
     Widget t = Text(text, style: HandStyles.title(m).copyWith(fontSize: m.lineSpacing * 0.85), maxLines: 1);
     if (highlight != null) t = Highlighter(color: highlight!, seed: text, child: t);
     return PageRow(
       margin: margin,
-      child: OnRules(child: Align(alignment: AlignmentDirectional.centerStart, widthFactor: 1, child: t)),
+      child: OnRules(
+        child: Align(alignment: AlignmentDirectional.centerStart, widthFactor: 1, child: t),
+      ),
     );
   }
 }
 
 /// A pencil note line (hints, explanations).
 class PencilLine extends StatelessWidget {
-  const PencilLine(this.text, {super.key, this.margin});
+  const PencilLine(this.text, {super.key, this.margin, this.maxLines});
 
   final String text;
   final Widget? margin;
+  final int? maxLines;
 
   @override
   Widget build(BuildContext context) {
-    final m = PageMetrics.of(context);
-    return PageRow(margin: margin, child: HandText(text, style: HandStyles.small(m).copyWith(fontSize: m.bodySize * 0.9)));
+    final m = RulesScope.of(context);
+    return PageRow(
+      margin: margin,
+      child: HandText(
+        text,
+        maxLines: maxLines,
+        style: HandStyles.small(m).copyWith(fontSize: m.bodySize * 0.9),
+      ),
+    );
   }
 }
 
@@ -73,7 +83,7 @@ class InlineRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final m = PageMetrics.of(context);
+    final m = RulesScope.of(context);
     return PageRow(
       margin: margin,
       child: Wrap(
