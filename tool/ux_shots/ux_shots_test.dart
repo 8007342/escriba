@@ -3,11 +3,9 @@
 // Real view models over the bundled catalog and an in-memory repository
 // with some sample progress, and the bundled UI + script fonts.
 import 'package:escriba/app/app.dart';
-import 'package:escriba/app/real_view_models.dart';
 import 'package:escriba/app/services.dart';
 import 'package:escriba/learning/learning.dart' as learning;
-import 'package:escriba/storage/storage.dart';
-import 'package:flutter/widgets.dart' hide Baseline;
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../test/app/app_helpers.dart';
