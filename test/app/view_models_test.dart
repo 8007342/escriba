@@ -1,4 +1,5 @@
 import 'package:escriba/app/adapters.dart';
+import 'package:escriba/app/bootstrap.dart';
 import 'package:escriba/app/practice_controller.dart';
 import 'package:escriba/app/real_view_models.dart';
 import 'package:escriba/app/view_models.dart';
@@ -155,6 +156,15 @@ void main() {
       expect(practice.calibration, isNotNull);
       expect(settings.attributions.map((a) => a.work), containsAll(['Amiri', 'KanjiVG stroke data']));
       expect(settings.attributions.length, greaterThan(bundledAttributions.length + 5));
+    });
+
+    test('startup falls back to memory when IndexedDB will not open', () async {
+      final (repo, persistent) = await openRepository(() => throw StateError('no IndexedDB'));
+      expect(repo, isA<MemoryRepository>());
+      expect(persistent, isFalse);
+      final (repo2, persistent2) = await openRepository(MemoryRepository.new);
+      expect(persistent2, isTrue);
+      expect(await repo2.hasProfile(), isFalse);
     });
 
     test('memory fallback is reported', () async {
