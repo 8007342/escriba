@@ -1,0 +1,327 @@
+import 'package:escriba/learning/learning.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import 'helpers.dart';
+
+const sevenTargets = ['arab', 'cyrl', 'hira', 'kana', 'hebr', 'deva', 'hans'];
+
+Map<String, List<LearningItem>> itemsFor(List<String> scripts, int perScript) =>
+    {
+      for (final s in scripts)
+        s: [
+          for (var i = 0; i < perScript; i++)
+            item('$s-$i', s, order: i, group: i < 6 ? 'g1' : 'g2')
+        ]
+    };
+
+void main() {
+  final start = DateTime.utc(2026, 4, 1, 9);
+
+  /// States where the first [acquired] items of each script were acquired
+  /// 30 days before [start], so they are now due.
+  Map<String, ItemState> dueStates(
+      Map<String, List<LearningItem>> items, int acquired,
+      {Duration ago = const Duration(days: 30)}) {
+    final out = <String, ItemState>{};
+    for (final list in items.values) {
+      for (final i in list.take(acquired)) {
+        out[i.stateKey] = acquiredState(i.stateKey, start.subtract(ago));
+      }
+    }
+    return out;
+  }
+
+  SessionPlanner planner(Clock clock,
+          {required Map<String, List<LearningItem>> items,
+          Map<String, ItemState> states = const {},
+          List<String>? targets,
+          String? pinned,
+          LearnerProfile profile = LearnerProfile.adult}) =>
+      SessionPlanner(
+        itemsByScript: items,
+        states: states,
+        targets: targets ?? items.keys.toList(),
+        pinnedScript: pinned,
+        baseline: baseline,
+        profile: profile,
+        now: clock.now,
+        sessionId: 'today',
+        scheduler: testScheduler(),
+      );
+
+  group('interleaving', () {
+    test('Scenario: eight cards with seven targets interleave', () {
+      final items = itemsFor(sevenTargets, 6);
+      final clock = Clock(start);
+      final p = planner(clock, items: items, states: dueStates(items, 2));
+      final cards = simulate(p, clock, 8);
+      expect(cards, hasLength(8));
+      expect(maxConsecutiveSameScript(cards), lessThanOrEqualTo(2));
+      expect(cards.map((c) => c.script).toSet().length, greaterThan(1));
+    });
+
+    test('fresh learner, seven targets, whole session never 3 in a row', () {
+      final items = itemsFor(sevenTargets, 6);
+      final clock = Clock(start);
+      final p = planner(clock, items: items);
+      final cards = simulate(p, clock, 60);
+      expect(cards.length, greaterThan(8));
+      expect(maxConsecutiveSameScript(cards), lessThanOrEqualTo(2));
+    });
+
+    test('a pinned script gets every card', () {
+      final items = itemsFor(sevenTargets, 6);
+      final clock = Clock(start);
+      final p = planner(clock, items: items, pinned: 'hebr');
+      final cards = simulate(p, clock, 20);
+      expect(cards.every((c) => c.script == 'hebr'), isTrue);
+    });
+  });
+
+  group('new items', () {
+    test('a fresh session introduces at most 4 new items (adult)', () {
+      final items = itemsFor(['arab', 'cyrl'], 10);
+      final clock = Clock(start);
+      final p = planner(clock, items: items);
+      final cards = simulate(p, clock, 80);
+      expect(cards.where((c) => c.isNew).length, 4);
+      expect(cards.first.isNew, isTrue);
+      expect(cards.first.assistance, Assistance.demo);
+    });
+
+    test('children get at most 2', () {
+      final items = itemsFor(['arab'], 10);
+      final clock = Clock(start);
+      final p = planner(clock, items: items, profile: LearnerProfile.child);
+      final cards = simulate(p, clock, 80);
+      expect(cards.where((c) => c.isNew).length, 2);
+    });
+
+    test('new items follow the teaching order', () {
+      final items = itemsFor(['arab'], 10);
+      final clock = Clock(start);
+      final p = planner(clock, items: items);
+      final news = simulate(p, clock, 80).where((c) => c.isNew).toList();
+      expect(news.map((c) => c.itemId), ['arab-0', 'arab-1', 'arab-2', 'arab-3']);
+    });
+
+    test('a batch learned through the planner is acquired in the session', () {
+      final items = itemsFor(['arab'], 10);
+      final clock = Clock(start);
+      final p = planner(clock, items: items, pinned: 'arab');
+      simulate(p, clock, 80);
+      final acquired = p.states.values
+          .where((s) => s.state.isAcquiredOrBetter)
+          .map((s) => s.key)
+          .toSet();
+      expect(acquired, {'arab-0', 'arab-1', 'arab-2', 'arab-3'});
+    });
+
+    test('Scenario: a backlog blocks new items', () {
+      final items = itemsFor(['arab', 'cyrl'], 10);
+      final states = dueStates(items, 3); // 6 overdue reviews
+      final clock = Clock(start);
+      final p = planner(clock, items: items, states: states);
+      final cards = simulate(p, clock, 6);
+      expect(cards.every((c) => c.isReview && !c.isNew), isTrue);
+    });
+
+    test('backlog of failed reviews: no new items all session', () {
+      final items = itemsFor(['arab', 'cyrl'], 10);
+      final states = dueStates(items, 3);
+      final clock = Clock(start);
+      final p = planner(clock, items: items, states: states);
+      // Every review fails, so reviews stay due (relearning) or drop back.
+      final cards = simulate(p, clock, 30,
+          legible: (c, _) => !c.isReview && c.assistance != Assistance.recall);
+      expect(cards.any((c) => c.isNew), isFalse);
+    });
+
+    test('an unacquired batch from an earlier session blocks new items', () {
+      final items = itemsFor(['arab'], 10);
+      final learning = applyAll(const ItemState(key: 'arab-0'),
+          ladder(start.subtract(const Duration(days: 1)), session: 'y').take(4));
+      expect(learning.state, MasteryState.learning);
+      final clock = Clock(start);
+      final p = planner(clock, items: items, states: {'arab-0': learning});
+      // Answer only the carried item; the first cards must all be for it.
+      final first = p.next()!;
+      expect(first.itemId, 'arab-0');
+      expect(first.isNew, isFalse);
+      expect(first.assistance, Assistance.trace,
+          reason: 'new session restarts the ladder at trace');
+    });
+
+    test('recent recall accuracy below 85% blocks new items', () {
+      final items = itemsFor(['arab', 'cyrl'], 10);
+      // Recent recalls (in a script not practised today, so nothing is due
+      // in the session) are mostly illegible: 1 of 4.
+      var s = acquiredState('cyrl-0', start.subtract(const Duration(days: 20)));
+      for (var i = 0; i < 4; i++) {
+        s = s.record(
+            rec(Assistance.recall, start.subtract(Duration(days: 10 - i)),
+                legible: i == 0),
+            scheduler: testScheduler());
+      }
+      final states = {'cyrl-0': s};
+      expect(recentRecallAccuracy(states.values), lessThan(0.85));
+      final clock = Clock(start);
+      final p = planner(clock, items: items, states: states, targets: ['arab']);
+      expect(p.next(), isNull, reason: 'nothing due, new items gated');
+
+      // The same learner with good recent accuracy gets new items.
+      final good = acquiredState('cyrl-0', start.subtract(const Duration(days: 1)));
+      final p2 = planner(Clock(start),
+          items: items, states: {'cyrl-0': good}, targets: ['arab']);
+      expect(p2.next()!.isNew, isTrue);
+    });
+  });
+
+  group('session shape', () {
+    test('at least 70% reviews while reviews are available', () {
+      final items = itemsFor(['arab', 'cyrl', 'hebr'], 12);
+      final states = dueStates(items, 8); // 24 due reviews
+      // Two items carried over in learning.
+      for (final k in ['arab-10', 'cyrl-10']) {
+        states[k] = applyAll(ItemState(key: k),
+            ladder(start.subtract(const Duration(days: 1)), session: 'y').take(3));
+      }
+      final clock = Clock(start);
+      final p = planner(clock, items: items, states: states);
+      final cards = simulate(p, clock, 20);
+      final share = cards.where((c) => c.isReview).length / cards.length;
+      expect(share, greaterThanOrEqualTo(0.7));
+      expect(cards.any((c) => !c.isReview), isTrue,
+          reason: 'learning items are interleaved within the 30%');
+    });
+
+    test('Scenario: struggling learner — 60% stops new items, ends on a win',
+        () {
+      final items = itemsFor(['arab', 'cyrl'], 10);
+      // Known, not-due items exist (acquired yesterday).
+      final states = dueStates(items, 2, ago: const Duration(days: 1));
+      final clock = Clock(start);
+      final p = planner(clock, items: items, states: states);
+      // 6 of every 10 graded attempts legible.
+      var graded = 0;
+      final cards = <Card>[];
+      while (true) {
+        final c = p.next();
+        if (c == null) break;
+        cards.add(c);
+        clock.advance(const Duration(seconds: 20));
+        var legible = true;
+        if (!p.isClosing && c.assistance != Assistance.demo) {
+          legible = graded % 10 < 6;
+          graded++;
+        }
+        p.recordOutcome(AttemptOutcome(
+            itemId: c.itemId,
+            script: c.script,
+            level: c.assistance,
+            legible: legible,
+            shapeScore: 0.9,
+            duration: const Duration(milliseconds: 1500),
+            at: clock.t));
+        if (cards.length > 200) fail('session did not end');
+      }
+      expect(p.newItemsStopped, isTrue);
+      final stopAt = cards.indexWhere((c) => c.isClosing);
+      expect(stopAt, greaterThan(0));
+      expect(cards.skip(stopAt).any((c) => c.isNew), isFalse);
+      expect(cards.last.isClosing, isTrue);
+      final lastState = p.states[cards.last.itemId]!;
+      expect(lastState.state.isAcquiredOrBetter, isTrue,
+          reason: 'the last card is a well-known glyph');
+      expect(p.isFinished, isTrue);
+    });
+
+    test('Scenario: 60% after ten cards', () {
+      final items = itemsFor(['arab', 'cyrl'], 10);
+      final states = dueStates(items, 5);
+      final clock = Clock(start);
+      final p = planner(clock, items: items, states: states);
+      simulate(p, clock, 10, legible: (c, i) => i % 10 < 6);
+      expect(p.sessionAccuracy, closeTo(0.6, 1e-9));
+      expect(p.newItemsStopped, isTrue);
+      final rest = simulate(p, clock, 20);
+      expect(rest.any((c) => c.isNew), isFalse);
+      expect(rest, isNotEmpty);
+      expect(rest.last.isClosing, isTrue);
+    });
+
+    test('cards are produced lazily', () {
+      final items = itemsFor(['arab'], 10);
+      final p = planner(Clock(start), items: items);
+      final it = p.cards;
+      expect(p.issued, isEmpty);
+      it.take(1).toList();
+      expect(p.issued, hasLength(1));
+    });
+  });
+
+  group('Chinese Simplified / Traditional (D8)', () {
+    test('a shared item is practised once', () {
+      final items = {
+        'hans': [
+          item('hans-ren', 'hans', order: 0, sharedId: 'zh-ren'),
+          item('hans-kou', 'hans', order: 1, sharedId: 'zh-kou'),
+        ],
+        'hant': [
+          item('hant-ren', 'hant', order: 0, sharedId: 'zh-ren'),
+          item('hant-kou', 'hant', order: 1, sharedId: 'zh-kou'),
+        ],
+      };
+      final clock = Clock(start);
+      final p = planner(clock, items: items);
+      final cards = simulate(p, clock, 60);
+      final news = cards.where((c) => c.isNew).map((c) => c.itemId).toList();
+      expect(news, hasLength(2));
+      final keys = {for (final c in cards) c.itemId.split('-').last};
+      expect(keys, {'ren', 'kou'});
+      expect(p.states.keys.toSet(), {'zh-ren', 'zh-kou'});
+    });
+
+    test('a Traditional variant waits until the Simplified one is acquired', () {
+      final items = {
+        'hans': [
+          item('hans-xue', 'hans', order: 0),
+          item('hans-ren', 'hans', order: 1),
+          item('hans-kou', 'hans', order: 2),
+        ],
+        'hant': [item('hant-xue', 'hant', order: 0, variantOf: 'hans-xue')],
+      };
+      final clock = Clock(start);
+      final p = planner(clock, items: items);
+      var sawTrad = false;
+      for (var i = 0; i < 80; i++) {
+        final c = p.next();
+        if (c == null) break;
+        if (c.itemId == 'hant-xue') {
+          sawTrad = true;
+          expect(p.states['hans-xue']?.state.isAcquiredOrBetter, isTrue);
+        }
+        clock.advance(const Duration(seconds: 20));
+        p.recordOutcome(AttemptOutcome(
+            itemId: c.itemId,
+            script: c.script,
+            level: c.assistance,
+            legible: true,
+            shapeScore: 0.9,
+            duration: const Duration(milliseconds: 1500),
+            at: clock.t));
+      }
+      expect(sawTrad, isTrue);
+    });
+
+    test('a Traditional variant alone (Simplified not selected) is free', () {
+      final items = {
+        'hans': [item('hans-xue', 'hans', order: 0)],
+        'hant': [item('hant-xue', 'hant', order: 0, variantOf: 'hans-xue')],
+      };
+      final clock = Clock(start);
+      final p = planner(clock, items: items, targets: ['hant']);
+      expect(p.next()!.itemId, 'hant-xue');
+    });
+  });
+}

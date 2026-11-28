@@ -128,6 +128,16 @@ class MasteryProgress {
         legibleAttempts: legibleAttempts ?? this.legibleAttempts,
       );
 
+  /// Level of the next card in session [sessionId]: an item still learning
+  /// from an earlier session restarts its ladder at trace (acquisition
+  /// happens within one session), matching what [stepMastery] will do.
+  Assistance levelForSession(String sessionId) =>
+      state == MasteryState.learning &&
+              ladderSession != sessionId &&
+              level != Assistance.demo
+          ? Assistance.trace
+          : level;
+
   /// Resets the rung counters and moves to [level].
   MasteryProgress _rung(Assistance level) => copyWith(
       level: level, traces: 0, copies: 0, coverWriteCompares: 0);

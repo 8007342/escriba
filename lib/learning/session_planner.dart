@@ -264,7 +264,8 @@ class SessionPlanner {
             out.add(_Cand(item, _Kind.fresh, st?.level ?? Assistance.demo));
           }
         } else if (state == MasteryState.learning) {
-          out.add(_Cand(item, _Kind.learning, st!.level));
+          out.add(_Cand(
+              item, _Kind.learning, st!.progress.levelForSession(sessionId)));
         } else if (st!.isDue(now)) {
           out.add(_Cand(item, _Kind.review, st.level));
         }
@@ -274,10 +275,16 @@ class SessionPlanner {
     if (hasReviews || !_gatesOpen) {
       out.removeWhere((c) => c.kind == _Kind.fresh);
     } else {
-      // Only the next items in teaching order, up to the remaining limit.
+      // Per script, only the next items in teaching order, up to the
+      // remaining limit.
       final room = config.newItemsPerSession(profile) - _introduced.length;
-      var fresh = 0;
-      out.removeWhere((c) => c.kind == _Kind.fresh && ++fresh > room);
+      final perScript = <String, int>{};
+      out.removeWhere((c) {
+        if (c.kind != _Kind.fresh) return false;
+        final n = (perScript[c.item.script] ?? 0) + 1;
+        perScript[c.item.script] = n;
+        return n > room;
+      });
     }
     return out;
   }
