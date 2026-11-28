@@ -84,7 +84,7 @@ class Stage0Verifier {
       if (winner.dots != target.dots) feedback.add(FeedbackKeys.confusableDots);
     }
     if (!passes) {
-      if (cmpT.extraInk > t.scribbleExtraInk && cmpT.match < t.matchThreshold) {
+      if (cmpT.extraInk > t.scribbleExtraInk) {
         feedback.add(FeedbackKeys.scribble);
       } else {
         if (cmpT.coverage < t.minCoverage) feedback.add(FeedbackKeys.missingParts);
@@ -133,7 +133,7 @@ class Stage0Verifier {
     final extra = 1 - fractionWithin(centre, ref.skeletonDt, t.tolerance);
     final inked = rasterizeStrokes(fitted, penWidth: math.max(1.5, ref.strokeWidth));
     final i = iou(dilate(inked, 1), dilate(ref.mask, 1, dt: ref.maskDt));
-    final dotsMatch = countDots(inked) == ref.dots;
+    final dotsMatch = countStrokeDots(fitted, math.max(1.5, ref.strokeWidth)) == ref.dots;
     var match = 0.5 * shape + 0.3 * coverage + 0.2 * (1 - extra);
     if (!dotsMatch) match *= t.dotMismatchFactor;
     return ShapeComparison(shape: shape, coverage: coverage, extraInk: extra, iou: i, chamfer: chamfer, dotsMatch: dotsMatch, match: match);
@@ -201,9 +201,11 @@ List<GradingStroke> skeletonToCanvasStrokes(ReferenceMask ref, GradingFrame fram
   final m = GridMapping(frame);
   final out = <GradingStroke>[];
   var t = 0;
-  for (final s in traceSkeleton(ref.skeleton)) {
+  final k = ref.detailScale;
+  for (final s in traceSkeleton(ref.detailSkeleton)) {
     final pts = <GPoint>[];
-    for (final p in s) {
+    for (final p0 in s) {
+      final p = p0 * k;
       final q = perturb == null ? p : perturb(p);
       pts.add(GPoint(m.originX + q.x / m.scale, m.originY + q.y / m.scale, tMicros: t));
       t += 8000;

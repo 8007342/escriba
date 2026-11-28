@@ -49,15 +49,22 @@ class ReferenceMaskRenderer {
   void clear() => _cache.clear();
 
   Future<ReferenceMask> _render(String glyph, TextStyle style, GradingFrame frame, String styleKey) async {
-    final mask = await renderGlyphMask(glyph, style, frame, alphaThreshold: alphaThreshold);
-    return ReferenceMask.fromMask(glyph, styleKey, mask);
+    final hi = await renderGlyphMask(glyph, style, frame, alphaThreshold: alphaThreshold, factor: kHiResFactor);
+    return ReferenceMask.fromMask(glyph, styleKey, downsample(hi, kHiResFactor), hiRes: hi);
   }
 }
 
 /// Renders [glyph] with [style] at `frame.unit`, baseline on
-/// `frame.baselineY`, centred horizontally in `frame.box`, into a binary mask.
-Future<Mask> renderGlyphMask(String glyph, TextStyle style, GradingFrame frame, {int alphaThreshold = 100}) async {
-  final m = GridMapping(frame);
+/// `frame.baselineY`, centred horizontally in `frame.box`, into a binary
+/// mask of `kGridSize * factor` pixels a side.
+Future<Mask> renderGlyphMask(
+  String glyph,
+  TextStyle style,
+  GradingFrame frame, {
+  int alphaThreshold = 100,
+  int factor = 1,
+}) async {
+  final m = GridMapping(frame, size: kGridSize * factor);
   final recorder = ui.PictureRecorder();
   final canvas = Canvas(recorder);
   canvas.scale(m.scale);

@@ -5,15 +5,15 @@ library;
 class Stage0Thresholds {
   const Stage0Thresholds({
     this.minInkLength = 6,
-    this.matchThreshold = 0.6,
-    this.minCoverage = 0.6,
-    this.maxExtraInk = 0.35,
+    this.matchThreshold = 0.7,
+    this.minCoverage = 0.65,
+    this.maxExtraInk = 0.3,
     this.confusableMargin = 0.03,
     this.indistinctChamfer = 0.8,
     this.chamferScale = 6,
     this.tolerance = 3,
     this.dotMismatchFactor = 0.8,
-    this.scribbleExtraInk = 0.55,
+    this.scribbleExtraInk = 0.4,
   });
 
   /// Total centreline length below which the attempt is "too little ink" (a tap).

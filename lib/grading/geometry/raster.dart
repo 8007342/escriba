@@ -294,8 +294,9 @@ Mask zhangSuenThin(Mask input) {
   return m;
 }
 
-/// 8-connected components; returns the pixel indices of each component.
-List<List<int>> connectedComponents(Mask m) {
+/// Connected components (8-connected, or 4-connected when [eight] is false);
+/// returns the pixel indices of each component.
+List<List<int>> connectedComponents(Mask m, {bool eight = true}) {
   final w = m.width, h = m.height;
   final seen = Uint8List(w * h);
   final out = <List<int>>[];
@@ -310,6 +311,7 @@ List<List<int>> connectedComponents(Mask m) {
       final cx = c % w, cy = c ~/ w;
       for (var dy = -1; dy <= 1; dy++) {
         for (var dx = -1; dx <= 1; dx++) {
+          if (!eight && dx != 0 && dy != 0) continue;
           final nx = cx + dx, ny = cy + dy;
           if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
           final j = ny * w + nx;
@@ -326,9 +328,10 @@ List<List<int>> connectedComponents(Mask m) {
 }
 
 /// Counts "dots": components whose area is at most [maxFraction] of the
-/// total ink and at most [maxPixels] pixels.
+/// total ink and at most [maxPixels] pixels. Components are 4-connected so
+/// dots that only touch diagonally stay apart.
 int countDots(Mask m, {double maxFraction = 0.12, int maxPixels = 40}) {
-  final comps = connectedComponents(m);
+  final comps = connectedComponents(m, eight: false);
   if (comps.length < 2) return 0;
   final total = comps.fold<int>(0, (s, c) => s + c.length);
   return comps.where((c) => c.length <= maxPixels && c.length <= total * maxFraction).length;
@@ -390,4 +393,25 @@ List<List<P2>> traceSkeleton(Mask skeleton) {
     walk(start);
   }
   return strokes;
+}
+
+/// Box-downsamples [hi] by an integer [factor]; a cell is ink when at least
+/// [minFraction] of its sub-pixels are.
+Mask downsample(Mask hi, int factor, {double minFraction = 0.25}) {
+  final w = hi.width ~/ factor, h = hi.height ~/ factor;
+  final out = Mask(w, h);
+  final need = (factor * factor * minFraction).ceil();
+  for (var y = 0; y < h; y++) {
+    for (var x = 0; x < w; x++) {
+      var c = 0;
+      for (var dy = 0; dy < factor; dy++) {
+        final row = (y * factor + dy) * hi.width + x * factor;
+        for (var dx = 0; dx < factor; dx++) {
+          c += hi.data[row + dx];
+        }
+      }
+      if (c >= need) out.data[y * w + x] = 1;
+    }
+  }
+  return out;
 }
