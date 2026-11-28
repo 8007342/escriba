@@ -1,0 +1,3181 @@
+{
+  "schema": 1,
+  "pack": {
+    "id": "deva-hi",
+    "version": 1,
+    "role": "target",
+    "scriptId": "deva",
+    "script": "Deva",
+    "lang": "hi",
+    "direction": "ltr",
+    "name": {
+      "en": "Hindi (Devanagari)",
+      "es": "Hindi (devanagari)",
+      "fr": "Hindi (devanagari)"
+    },
+    "nativeName": "हिन्दी",
+    "scriptName": {
+      "en": "Devanagari",
+      "es": "Devanagari",
+      "fr": "Devanagari"
+    },
+    "scriptNativeName": "देवनागरी",
+    "sources": [
+      {
+        "name": "escriba research content seed (original compilation)",
+        "license": "GPL-3.0-only",
+        "path": "docs/research/content-seed"
+      },
+      {
+        "name": "Unicode Character Database 16.0 (code points and names)",
+        "license": "Unicode-3.0",
+        "url": "https://www.unicode.org/ucd/"
+      },
+      {
+        "name": "IAST"
+      }
+    ],
+    "licenses": ["GPL-3.0-only", "Unicode-3.0"]
+  },
+  "items": [
+    {
+      "id": "deva-hi.a",
+      "kind": "vowel",
+      "glyph": "अ",
+      "forms": {
+        "independent": "अ"
+      },
+      "names": {
+        "iast": "a",
+        "romanized": "a"
+      },
+      "translit": "a",
+      "translitSystems": {
+        "hindi_rom": "a",
+        "iast": "a"
+      },
+      "sound": "[ə]",
+      "anchors": {
+        "sound": {
+          "en": "u in \"but\"",
+          "es": "a breve (approx.)",
+          "fr": "e in \"le\" (approx.)"
+        },
+        "match": "approx"
+      },
+      "confusables": [],
+      "order": 1,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "pomegranate",
+            "es": "granada",
+            "fr": "grenade"
+          },
+          "translit": "anaar",
+          "text": "अनार"
+        }
+      ],
+      "verify": false,
+      "notes": [
+        "Inherent vowel: every consonant without a mātrā or virama is read with this vowel (often silent at word end in Hindi: schwa deletion)."
+      ],
+      "extra": {
+        "iast": "a"
+      }
+    },
+    {
+      "id": "deva-hi.aa",
+      "kind": "vowel",
+      "glyph": "आ",
+      "forms": {
+        "independent": "आ",
+        "matra": "ा",
+        "withKa": "का"
+      },
+      "names": {
+        "iast": "ā",
+        "romanized": "aa"
+      },
+      "translit": "aa",
+      "translitSystems": {
+        "hindi_rom": "aa",
+        "iast": "ā"
+      },
+      "sound": "[aː]",
+      "anchors": {
+        "sound": {
+          "en": "a in \"father\"",
+          "es": "a",
+          "fr": "a (pâte)"
+        },
+        "match": "exact"
+      },
+      "confusables": [],
+      "order": 2,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "mango",
+            "es": "mango",
+            "fr": "mangue"
+          },
+          "translit": "aam",
+          "text": "आम"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "iast": "ā"
+      }
+    },
+    {
+      "id": "deva-hi.i",
+      "kind": "vowel",
+      "glyph": "इ",
+      "forms": {
+        "independent": "इ",
+        "matra": "ि",
+        "withKa": "कि"
+      },
+      "names": {
+        "iast": "i",
+        "romanized": "i"
+      },
+      "translit": "i",
+      "translitSystems": {
+        "hindi_rom": "i",
+        "iast": "i"
+      },
+      "sound": "[ɪ]",
+      "anchors": {
+        "sound": {
+          "en": "i in \"bit\"",
+          "es": "i",
+          "fr": "i (bref)"
+        },
+        "match": "approx"
+      },
+      "confusables": [],
+      "order": 3,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "tamarind",
+            "es": "tamarindo",
+            "fr": "tamarin"
+          },
+          "translit": "imli",
+          "text": "इमली"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "iast": "i"
+      }
+    },
+    {
+      "id": "deva-hi.ii",
+      "kind": "vowel",
+      "glyph": "ई",
+      "forms": {
+        "independent": "ई",
+        "matra": "ी",
+        "withKa": "की"
+      },
+      "names": {
+        "iast": "ī",
+        "romanized": "ee / i"
+      },
+      "translit": "ee / i",
+      "translitSystems": {
+        "hindi_rom": "ee / i",
+        "iast": "ī"
+      },
+      "sound": "[iː]",
+      "anchors": {
+        "sound": {
+          "en": "ee in \"see\"",
+          "es": "i",
+          "fr": "i (long)"
+        },
+        "match": "exact"
+      },
+      "confusables": [],
+      "order": 4,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "sugarcane",
+            "es": "caña de azúcar",
+            "fr": "canne à sucre"
+          },
+          "translit": "eekh",
+          "text": "ईख"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "iast": "ī"
+      }
+    },
+    {
+      "id": "deva-hi.u",
+      "kind": "vowel",
+      "glyph": "उ",
+      "forms": {
+        "independent": "उ",
+        "matra": "ु",
+        "withKa": "कु"
+      },
+      "names": {
+        "iast": "u",
+        "romanized": "u"
+      },
+      "translit": "u",
+      "translitSystems": {
+        "hindi_rom": "u",
+        "iast": "u"
+      },
+      "sound": "[ʊ]",
+      "anchors": {
+        "sound": {
+          "en": "u in \"put\"",
+          "es": "u",
+          "fr": "ou (bref)"
+        },
+        "match": "approx"
+      },
+      "confusables": [],
+      "order": 5,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "owl",
+            "es": "búho",
+            "fr": "hibou"
+          },
+          "translit": "ullu",
+          "text": "उल्लू"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "iast": "u"
+      }
+    },
+    {
+      "id": "deva-hi.uu",
+      "kind": "vowel",
+      "glyph": "ऊ",
+      "forms": {
+        "independent": "ऊ",
+        "matra": "ू",
+        "withKa": "कू"
+      },
+      "names": {
+        "iast": "ū",
+        "romanized": "oo / u"
+      },
+      "translit": "oo / u",
+      "translitSystems": {
+        "hindi_rom": "oo / u",
+        "iast": "ū"
+      },
+      "sound": "[uː]",
+      "anchors": {
+        "sound": {
+          "en": "oo in \"food\"",
+          "es": "u",
+          "fr": "ou"
+        },
+        "match": "exact"
+      },
+      "confusables": [],
+      "order": 6,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "wool",
+            "es": "lana",
+            "fr": "laine"
+          },
+          "translit": "oon",
+          "text": "ऊन"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "iast": "ū"
+      }
+    },
+    {
+      "id": "deva-hi.vocalic_r",
+      "kind": "vowel",
+      "glyph": "ऋ",
+      "forms": {
+        "independent": "ऋ",
+        "matra": "ृ",
+        "withKa": "कृ"
+      },
+      "names": {
+        "iast": "ṛ",
+        "romanized": "ri"
+      },
+      "translit": "ri",
+      "translitSystems": {
+        "hindi_rom": "ri",
+        "iast": "ṛ"
+      },
+      "sound": "[rɪ]",
+      "anchors": {
+        "sound": {
+          "en": "ri in \"rich\"",
+          "es": "ri",
+          "fr": "ri"
+        },
+        "match": "approx"
+      },
+      "confusables": [],
+      "order": 7,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "sage",
+            "es": "sabio",
+            "fr": "sage"
+          },
+          "translit": "rishi",
+          "text": "ऋषि"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "iast": "ṛ"
+      }
+    },
+    {
+      "id": "deva-hi.e",
+      "kind": "vowel",
+      "glyph": "ए",
+      "forms": {
+        "independent": "ए",
+        "matra": "े",
+        "withKa": "के"
+      },
+      "names": {
+        "iast": "e",
+        "romanized": "e"
+      },
+      "translit": "e",
+      "translitSystems": {
+        "hindi_rom": "e",
+        "iast": "e"
+      },
+      "sound": "[eː]",
+      "anchors": {
+        "sound": {
+          "en": "a in \"cafe\" (no glide)",
+          "es": "e",
+          "fr": "é"
+        },
+        "match": "exact"
+      },
+      "confusables": [],
+      "order": 8,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "one",
+            "es": "uno",
+            "fr": "un"
+          },
+          "translit": "ek",
+          "text": "एक"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "iast": "e"
+      }
+    },
+    {
+      "id": "deva-hi.ai",
+      "kind": "vowel",
+      "glyph": "ऐ",
+      "forms": {
+        "independent": "ऐ",
+        "matra": "ै",
+        "withKa": "कै"
+      },
+      "names": {
+        "iast": "ai",
+        "romanized": "ai"
+      },
+      "translit": "ai",
+      "translitSystems": {
+        "hindi_rom": "ai",
+        "iast": "ai"
+      },
+      "sound": "[ɛː]",
+      "anchors": {
+        "sound": {
+          "en": "e in \"bed\", held long",
+          "es": "e abierta",
+          "fr": "è"
+        },
+        "match": "approx"
+      },
+      "confusables": [],
+      "order": 9,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "spectacles",
+            "es": "gafas",
+            "fr": "lunettes"
+          },
+          "translit": "ainak",
+          "text": "ऐनक"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "iast": "ai"
+      }
+    },
+    {
+      "id": "deva-hi.o",
+      "kind": "vowel",
+      "glyph": "ओ",
+      "forms": {
+        "independent": "ओ",
+        "matra": "ो",
+        "withKa": "को"
+      },
+      "names": {
+        "iast": "o",
+        "romanized": "o"
+      },
+      "translit": "o",
+      "translitSystems": {
+        "hindi_rom": "o",
+        "iast": "o"
+      },
+      "sound": "[oː]",
+      "anchors": {
+        "sound": {
+          "en": "o in \"go\" (no glide)",
+          "es": "o",
+          "fr": "ô / eau"
+        },
+        "match": "exact"
+      },
+      "confusables": [],
+      "order": 10,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "mortar (for grinding)",
+            "es": "mortero",
+            "fr": "mortier"
+          },
+          "translit": "okhli",
+          "text": "ओखली"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "iast": "o"
+      }
+    },
+    {
+      "id": "deva-hi.au",
+      "kind": "vowel",
+      "glyph": "औ",
+      "forms": {
+        "independent": "औ",
+        "matra": "ौ",
+        "withKa": "कौ"
+      },
+      "names": {
+        "iast": "au",
+        "romanized": "au"
+      },
+      "translit": "au",
+      "translitSystems": {
+        "hindi_rom": "au",
+        "iast": "au"
+      },
+      "sound": "[ɔː]",
+      "anchors": {
+        "sound": {
+          "en": "aw in \"law\"",
+          "es": "o abierta",
+          "fr": "o ouvert (or)"
+        },
+        "match": "approx"
+      },
+      "confusables": [],
+      "order": 11,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "woman",
+            "es": "mujer",
+            "fr": "femme"
+          },
+          "translit": "aurat",
+          "text": "औरत"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "iast": "au"
+      }
+    },
+    {
+      "id": "deva-hi.ga",
+      "kind": "consonant",
+      "glyph": "ग",
+      "forms": {
+        "full": "ग",
+        "half": "ग्"
+      },
+      "names": {
+        "iast": "ga",
+        "romanized": "ga"
+      },
+      "translit": "ga",
+      "translitSystems": {
+        "hindi_rom": "ga",
+        "iast": "ga"
+      },
+      "sound": "[ɡ]",
+      "anchors": {
+        "sound": {
+          "en": "g (go)",
+          "es": "g (gato)",
+          "fr": "g (gare)"
+        },
+        "match": "exact"
+      },
+      "confusables": [],
+      "order": 12,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "flowerpot",
+            "es": "maceta",
+            "fr": "pot de fleurs"
+          },
+          "translit": "gamla",
+          "text": "गमला"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "alphabetIndex": 3,
+        "iast": "ga",
+        "shapeGroup": "stem_right",
+        "varga": "velar"
+      }
+    },
+    {
+      "id": "deva-hi.na",
+      "kind": "consonant",
+      "glyph": "न",
+      "forms": {
+        "full": "न",
+        "half": "न्"
+      },
+      "names": {
+        "iast": "na",
+        "romanized": "na"
+      },
+      "translit": "na",
+      "translitSystems": {
+        "hindi_rom": "na",
+        "iast": "na"
+      },
+      "sound": "[n]",
+      "anchors": {
+        "sound": {
+          "en": "n",
+          "es": "n",
+          "fr": "n"
+        },
+        "match": "exact"
+      },
+      "confusables": [],
+      "order": 13,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "tap / faucet",
+            "es": "grifo",
+            "fr": "robinet"
+          },
+          "translit": "nal",
+          "text": "नल"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "alphabetIndex": 20,
+        "iast": "na",
+        "shapeGroup": "stem_right",
+        "varga": "dental"
+      }
+    },
+    {
+      "id": "deva-hi.ta",
+      "kind": "consonant",
+      "glyph": "त",
+      "forms": {
+        "full": "त",
+        "half": "त्"
+      },
+      "names": {
+        "iast": "ta",
+        "romanized": "ta"
+      },
+      "translit": "ta",
+      "translitSystems": {
+        "hindi_rom": "ta",
+        "iast": "ta"
+      },
+      "sound": "[t̪]",
+      "anchors": {
+        "sound": {
+          "en": "t (tongue on teeth)",
+          "es": "t",
+          "fr": "t"
+        },
+        "match": "exact"
+      },
+      "confusables": [],
+      "order": 14,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "watermelon",
+            "es": "sandía",
+            "fr": "pastèque"
+          },
+          "translit": "tarbooz",
+          "text": "तरबूज़"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "alphabetIndex": 16,
+        "iast": "ta",
+        "shapeGroup": "stem_right",
+        "varga": "dental"
+      }
+    },
+    {
+      "id": "deva-hi.ma",
+      "kind": "consonant",
+      "glyph": "म",
+      "forms": {
+        "full": "म",
+        "half": "म्"
+      },
+      "names": {
+        "iast": "ma",
+        "romanized": "ma"
+      },
+      "translit": "ma",
+      "translitSystems": {
+        "hindi_rom": "ma",
+        "iast": "ma"
+      },
+      "sound": "[m]",
+      "anchors": {
+        "sound": {
+          "en": "m",
+          "es": "m",
+          "fr": "m"
+        },
+        "match": "exact"
+      },
+      "confusables": ["deva-hi.bha"],
+      "order": 15,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "fish",
+            "es": "pez",
+            "fr": "poisson"
+          },
+          "translit": "machhli",
+          "text": "मछली"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "alphabetIndex": 25,
+        "iast": "ma",
+        "shapeGroup": "stem_right",
+        "varga": "labial"
+      }
+    },
+    {
+      "id": "deva-hi.bha",
+      "kind": "consonant",
+      "glyph": "भ",
+      "forms": {
+        "full": "भ",
+        "half": "भ्"
+      },
+      "names": {
+        "iast": "bha",
+        "romanized": "bha"
+      },
+      "translit": "bha",
+      "translitSystems": {
+        "hindi_rom": "bha",
+        "iast": "bha"
+      },
+      "sound": "[bʱ]",
+      "anchors": {
+        "sound": {
+          "en": "b + breath",
+          "es": "b aspirada",
+          "fr": "b aspiré"
+        },
+        "match": "approx"
+      },
+      "confusables": ["deva-hi.ma"],
+      "order": 16,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "bear",
+            "es": "oso",
+            "fr": "ours"
+          },
+          "translit": "bhalu",
+          "text": "भालू"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "alphabetIndex": 24,
+        "iast": "bha",
+        "shapeGroup": "stem_right",
+        "varga": "labial"
+      }
+    },
+    {
+      "id": "deva-hi.sa",
+      "kind": "consonant",
+      "glyph": "स",
+      "forms": {
+        "full": "स",
+        "half": "स्"
+      },
+      "names": {
+        "iast": "sa",
+        "romanized": "sa"
+      },
+      "translit": "sa",
+      "translitSystems": {
+        "hindi_rom": "sa",
+        "iast": "sa"
+      },
+      "sound": "[s]",
+      "anchors": {
+        "sound": {
+          "en": "s",
+          "es": "s",
+          "fr": "s"
+        },
+        "match": "exact"
+      },
+      "confusables": [],
+      "order": 17,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "apple",
+            "es": "manzana",
+            "fr": "pomme"
+          },
+          "translit": "seb",
+          "text": "सेब"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "alphabetIndex": 32,
+        "iast": "sa",
+        "shapeGroup": "stem_right",
+        "varga": "sibilant"
+      }
+    },
+    {
+      "id": "deva-hi.pa",
+      "kind": "consonant",
+      "glyph": "प",
+      "forms": {
+        "full": "प",
+        "half": "प्"
+      },
+      "names": {
+        "iast": "pa",
+        "romanized": "pa"
+      },
+      "translit": "pa",
+      "translitSystems": {
+        "hindi_rom": "pa",
+        "iast": "pa"
+      },
+      "sound": "[p]",
+      "anchors": {
+        "sound": {
+          "en": "p (unaspirated, as in \"spin\")",
+          "es": "p",
+          "fr": "p"
+        },
+        "match": "exact"
+      },
+      "confusables": ["deva-hi.ssa"],
+      "order": 18,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "kite (toy)",
+            "es": "cometa",
+            "fr": "cerf-volant"
+          },
+          "translit": "patang",
+          "text": "पतंग"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "alphabetIndex": 21,
+        "iast": "pa",
+        "shapeGroup": "stem_right",
+        "varga": "labial"
+      }
+    },
+    {
+      "id": "deva-hi.ssa",
+      "kind": "consonant",
+      "glyph": "ष",
+      "forms": {
+        "full": "ष",
+        "half": "ष्"
+      },
+      "names": {
+        "iast": "ṣa",
+        "romanized": "sha (retroflex)"
+      },
+      "translit": "sha (retroflex)",
+      "translitSystems": {
+        "hindi_rom": "sha (retroflex)",
+        "iast": "ṣa"
+      },
+      "sound": "[ʂ] (Hindi usually [ʃ])",
+      "anchors": {
+        "sound": {
+          "en": "sh",
+          "es": "sh (aprox.)",
+          "fr": "ch (chat)"
+        },
+        "match": "approx"
+      },
+      "confusables": ["deva-hi.pa"],
+      "order": 19,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "hexagon",
+            "es": "hexágono",
+            "fr": "hexagone"
+          },
+          "translit": "shatkon",
+          "text": "षट्कोण"
+        }
+      ],
+      "verify": false,
+      "notes": ["In Hindi pronounced like श; mostly in Sanskrit loanwords."],
+      "extra": {
+        "alphabetIndex": 31,
+        "iast": "ṣa",
+        "shapeGroup": "stem_right",
+        "varga": "sibilant"
+      }
+    },
+    {
+      "id": "deva-hi.pha",
+      "kind": "consonant",
+      "glyph": "फ",
+      "forms": {
+        "full": "फ",
+        "half": "फ्"
+      },
+      "names": {
+        "iast": "pha",
+        "romanized": "pha"
+      },
+      "translit": "pha",
+      "translitSystems": {
+        "hindi_rom": "pha",
+        "iast": "pha"
+      },
+      "sound": "[pʰ]",
+      "anchors": {
+        "sound": {
+          "en": "p + puff of air (often [f])",
+          "es": "p aspirada",
+          "fr": "p aspiré"
+        },
+        "match": "approx"
+      },
+      "confusables": [],
+      "order": 20,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "fruit",
+            "es": "fruta",
+            "fr": "fruit"
+          },
+          "translit": "phal",
+          "text": "फल"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "alphabetIndex": 22,
+        "iast": "pha",
+        "shapeGroup": "stem_right",
+        "varga": "labial"
+      }
+    },
+    {
+      "id": "deva-hi.va",
+      "kind": "consonant",
+      "glyph": "व",
+      "forms": {
+        "full": "व",
+        "half": "व्"
+      },
+      "names": {
+        "iast": "va",
+        "romanized": "va / wa"
+      },
+      "translit": "va / wa",
+      "translitSystems": {
+        "hindi_rom": "va / wa",
+        "iast": "va"
+      },
+      "sound": "[ʋ]",
+      "anchors": {
+        "sound": {
+          "en": "between v and w",
+          "es": "b/v suave",
+          "fr": "v / w"
+        },
+        "match": "approx"
+      },
+      "confusables": ["deva-hi.ba"],
+      "order": 21,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "forest",
+            "es": "bosque",
+            "fr": "forêt"
+          },
+          "translit": "van",
+          "text": "वन"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "alphabetIndex": 29,
+        "iast": "va",
+        "shapeGroup": "stem_right",
+        "varga": "semivowel"
+      }
+    },
+    {
+      "id": "deva-hi.ba",
+      "kind": "consonant",
+      "glyph": "ब",
+      "forms": {
+        "full": "ब",
+        "half": "ब्"
+      },
+      "names": {
+        "iast": "ba",
+        "romanized": "ba"
+      },
+      "translit": "ba",
+      "translitSystems": {
+        "hindi_rom": "ba",
+        "iast": "ba"
+      },
+      "sound": "[b]",
+      "anchors": {
+        "sound": {
+          "en": "b",
+          "es": "b",
+          "fr": "b"
+        },
+        "match": "exact"
+      },
+      "confusables": ["deva-hi.va"],
+      "order": 22,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "duck",
+            "es": "pato",
+            "fr": "canard"
+          },
+          "translit": "battakh",
+          "text": "बत्तख"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "alphabetIndex": 23,
+        "iast": "ba",
+        "shapeGroup": "stem_right",
+        "varga": "labial"
+      }
+    },
+    {
+      "id": "deva-hi.ka",
+      "kind": "consonant",
+      "glyph": "क",
+      "forms": {
+        "full": "क",
+        "half": "क्"
+      },
+      "names": {
+        "iast": "ka",
+        "romanized": "ka"
+      },
+      "translit": "ka",
+      "translitSystems": {
+        "hindi_rom": "ka",
+        "iast": "ka"
+      },
+      "sound": "[k]",
+      "anchors": {
+        "sound": {
+          "en": "k (unaspirated, as in \"skin\")",
+          "es": "k",
+          "fr": "k"
+        },
+        "match": "exact"
+      },
+      "confusables": [],
+      "order": 23,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "lotus",
+            "es": "loto",
+            "fr": "lotus"
+          },
+          "translit": "kamal",
+          "text": "कमल"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "alphabetIndex": 1,
+        "iast": "ka",
+        "shapeGroup": "stem_center",
+        "varga": "velar"
+      }
+    },
+    {
+      "id": "deva-hi.ya",
+      "kind": "consonant",
+      "glyph": "य",
+      "forms": {
+        "full": "य",
+        "half": "य्"
+      },
+      "names": {
+        "iast": "ya",
+        "romanized": "ya"
+      },
+      "translit": "ya",
+      "translitSystems": {
+        "hindi_rom": "ya",
+        "iast": "ya"
+      },
+      "sound": "[j]",
+      "anchors": {
+        "sound": {
+          "en": "y (yes)",
+          "es": "y (yo)",
+          "fr": "y (yeux)"
+        },
+        "match": "exact"
+      },
+      "confusables": [],
+      "order": 24,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "journey",
+            "es": "viaje",
+            "fr": "voyage"
+          },
+          "translit": "yatra",
+          "text": "यात्रा"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "alphabetIndex": 26,
+        "iast": "ya",
+        "shapeGroup": "stem_right_loop",
+        "varga": "semivowel"
+      }
+    },
+    {
+      "id": "deva-hi.tha",
+      "kind": "consonant",
+      "glyph": "थ",
+      "forms": {
+        "full": "थ",
+        "half": "थ्"
+      },
+      "names": {
+        "iast": "tha",
+        "romanized": "tha"
+      },
+      "translit": "tha",
+      "translitSystems": {
+        "hindi_rom": "tha",
+        "iast": "tha"
+      },
+      "sound": "[t̪ʰ]",
+      "anchors": {
+        "sound": {
+          "en": "dental t + puff of air (not \"th\" of \"think\")",
+          "es": "t aspirada",
+          "fr": "t aspiré"
+        },
+        "match": "approx"
+      },
+      "confusables": [],
+      "order": 25,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "plate (meal platter)",
+            "es": "bandeja",
+            "fr": "plateau-repas"
+          },
+          "translit": "thali",
+          "text": "थाली"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "alphabetIndex": 17,
+        "iast": "tha",
+        "shapeGroup": "stem_right_loop",
+        "varga": "dental"
+      }
+    },
+    {
+      "id": "deva-hi.dha",
+      "kind": "consonant",
+      "glyph": "ध",
+      "forms": {
+        "full": "ध",
+        "half": "ध्"
+      },
+      "names": {
+        "iast": "dha",
+        "romanized": "dha"
+      },
+      "translit": "dha",
+      "translitSystems": {
+        "hindi_rom": "dha",
+        "iast": "dha"
+      },
+      "sound": "[d̪ʱ]",
+      "anchors": {
+        "sound": {
+          "en": "dental d + breath",
+          "es": "d aspirada",
+          "fr": "d aspiré"
+        },
+        "match": "approx"
+      },
+      "confusables": ["deva-hi.gha"],
+      "order": 26,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "bow (weapon)",
+            "es": "arco",
+            "fr": "arc"
+          },
+          "translit": "dhanush",
+          "text": "धनुष"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "alphabetIndex": 19,
+        "iast": "dha",
+        "shapeGroup": "stem_right_loop",
+        "varga": "dental"
+      }
+    },
+    {
+      "id": "deva-hi.gha",
+      "kind": "consonant",
+      "glyph": "घ",
+      "forms": {
+        "full": "घ",
+        "half": "घ्"
+      },
+      "names": {
+        "iast": "gha",
+        "romanized": "gha"
+      },
+      "translit": "gha",
+      "translitSystems": {
+        "hindi_rom": "gha",
+        "iast": "gha"
+      },
+      "sound": "[ɡʱ]",
+      "anchors": {
+        "sound": {
+          "en": "g + breath (gh)",
+          "es": "g aspirada",
+          "fr": "g aspiré"
+        },
+        "match": "approx"
+      },
+      "confusables": ["deva-hi.dha"],
+      "order": 27,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "house",
+            "es": "casa",
+            "fr": "maison"
+          },
+          "translit": "ghar",
+          "text": "घर"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "alphabetIndex": 4,
+        "iast": "gha",
+        "shapeGroup": "stem_right_loop",
+        "varga": "velar"
+      }
+    },
+    {
+      "id": "deva-hi.ca",
+      "kind": "consonant",
+      "glyph": "च",
+      "forms": {
+        "full": "च",
+        "half": "च्"
+      },
+      "names": {
+        "iast": "ca",
+        "romanized": "cha"
+      },
+      "translit": "cha",
+      "translitSystems": {
+        "hindi_rom": "cha",
+        "iast": "ca"
+      },
+      "sound": "[t͡ʃ]",
+      "anchors": {
+        "sound": {
+          "en": "ch (church)",
+          "es": "ch",
+          "fr": "tch"
+        },
+        "match": "approx"
+      },
+      "confusables": [],
+      "order": 28,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "spoon",
+            "es": "cuchara",
+            "fr": "cuillère"
+          },
+          "translit": "chammach",
+          "text": "चम्मच"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "alphabetIndex": 6,
+        "iast": "ca",
+        "shapeGroup": "stem_right",
+        "varga": "palatal"
+      }
+    },
+    {
+      "id": "deva-hi.ja",
+      "kind": "consonant",
+      "glyph": "ज",
+      "forms": {
+        "full": "ज",
+        "half": "ज्"
+      },
+      "names": {
+        "iast": "ja",
+        "romanized": "ja"
+      },
+      "translit": "ja",
+      "translitSystems": {
+        "hindi_rom": "ja",
+        "iast": "ja"
+      },
+      "sound": "[d͡ʒ]",
+      "anchors": {
+        "sound": {
+          "en": "j (jam)",
+          "es": "y (aprox., \"yo\" enfático)",
+          "fr": "dj"
+        },
+        "match": "approx"
+      },
+      "confusables": [],
+      "order": 29,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "ship",
+            "es": "barco",
+            "fr": "navire"
+          },
+          "translit": "jahaaz",
+          "text": "जहाज़"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "alphabetIndex": 8,
+        "iast": "ja",
+        "shapeGroup": "stem_right",
+        "varga": "palatal"
+      }
+    },
+    {
+      "id": "deva-hi.kha",
+      "kind": "consonant",
+      "glyph": "ख",
+      "forms": {
+        "full": "ख",
+        "half": "ख्"
+      },
+      "names": {
+        "iast": "kha",
+        "romanized": "kha"
+      },
+      "translit": "kha",
+      "translitSystems": {
+        "hindi_rom": "kha",
+        "iast": "kha"
+      },
+      "sound": "[kʰ]",
+      "anchors": {
+        "sound": {
+          "en": "k + puff of air (kh)",
+          "es": "k aspirada",
+          "fr": "k aspiré"
+        },
+        "match": "approx"
+      },
+      "confusables": [],
+      "order": 30,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "rabbit",
+            "es": "conejo",
+            "fr": "lapin"
+          },
+          "translit": "khargosh",
+          "text": "खरगोश"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "alphabetIndex": 2,
+        "iast": "kha",
+        "shapeGroup": "stem_right_loop",
+        "varga": "velar"
+      }
+    },
+    {
+      "id": "deva-hi.la",
+      "kind": "consonant",
+      "glyph": "ल",
+      "forms": {
+        "full": "ल",
+        "half": "ल्"
+      },
+      "names": {
+        "iast": "la",
+        "romanized": "la"
+      },
+      "translit": "la",
+      "translitSystems": {
+        "hindi_rom": "la",
+        "iast": "la"
+      },
+      "sound": "[l]",
+      "anchors": {
+        "sound": {
+          "en": "l",
+          "es": "l",
+          "fr": "l"
+        },
+        "match": "exact"
+      },
+      "confusables": [],
+      "order": 31,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "spinning top",
+            "es": "peonza",
+            "fr": "toupie"
+          },
+          "translit": "lattu",
+          "text": "लट्टू"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "alphabetIndex": 28,
+        "iast": "la",
+        "shapeGroup": "stem_right",
+        "varga": "semivowel"
+      }
+    },
+    {
+      "id": "deva-hi.sha",
+      "kind": "consonant",
+      "glyph": "श",
+      "forms": {
+        "full": "श",
+        "half": "श्"
+      },
+      "names": {
+        "iast": "śa",
+        "romanized": "sha"
+      },
+      "translit": "sha",
+      "translitSystems": {
+        "hindi_rom": "sha",
+        "iast": "śa"
+      },
+      "sound": "[ʃ]",
+      "anchors": {
+        "sound": {
+          "en": "sh",
+          "es": "sh (aprox.)",
+          "fr": "ch (chat)"
+        },
+        "match": "approx"
+      },
+      "confusables": [],
+      "order": 32,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "city",
+            "es": "ciudad",
+            "fr": "ville"
+          },
+          "translit": "shahar",
+          "text": "शहर"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "alphabetIndex": 30,
+        "iast": "śa",
+        "shapeGroup": "stem_right",
+        "varga": "sibilant"
+      }
+    },
+    {
+      "id": "deva-hi.nna",
+      "kind": "consonant",
+      "glyph": "ण",
+      "forms": {
+        "full": "ण",
+        "half": "ण्"
+      },
+      "names": {
+        "iast": "ṇa",
+        "romanized": "na (retroflex)"
+      },
+      "translit": "na (retroflex)",
+      "translitSystems": {
+        "hindi_rom": "na (retroflex)",
+        "iast": "ṇa"
+      },
+      "sound": "[ɳ]",
+      "anchors": {
+        "sound": {
+          "en": "n with tongue curled back",
+          "es": "n retrofleja",
+          "fr": "n rétroflexe"
+        },
+        "match": "approx"
+      },
+      "confusables": [],
+      "order": 33,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "arrow",
+            "es": "flecha",
+            "fr": "flèche"
+          },
+          "translit": "baan",
+          "text": "बाण"
+        }
+      ],
+      "verify": false,
+      "notes": ["Never word-initial in native words."],
+      "extra": {
+        "alphabetIndex": 15,
+        "iast": "ṇa",
+        "shapeGroup": "stem_right",
+        "varga": "retroflex"
+      }
+    },
+    {
+      "id": "deva-hi.jha",
+      "kind": "consonant",
+      "glyph": "झ",
+      "forms": {
+        "full": "झ",
+        "half": "झ्"
+      },
+      "names": {
+        "iast": "jha",
+        "romanized": "jha"
+      },
+      "translit": "jha",
+      "translitSystems": {
+        "hindi_rom": "jha",
+        "iast": "jha"
+      },
+      "sound": "[d͡ʒʱ]",
+      "anchors": {
+        "sound": {
+          "en": "j + breath",
+          "es": "y aspirada (aprox.)",
+          "fr": "dj aspiré"
+        },
+        "match": "approx"
+      },
+      "confusables": [],
+      "order": 34,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "flag",
+            "es": "bandera",
+            "fr": "drapeau"
+          },
+          "translit": "jhanda",
+          "text": "झंडा"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "alphabetIndex": 9,
+        "iast": "jha",
+        "shapeGroup": "stem_right",
+        "varga": "palatal"
+      }
+    },
+    {
+      "id": "deva-hi.nya",
+      "kind": "consonant",
+      "glyph": "ञ",
+      "forms": {
+        "full": "ञ",
+        "half": "ञ्"
+      },
+      "names": {
+        "iast": "ña",
+        "romanized": "nya"
+      },
+      "translit": "nya",
+      "translitSystems": {
+        "hindi_rom": "nya",
+        "iast": "ña"
+      },
+      "sound": "[ɲ]",
+      "anchors": {
+        "sound": {
+          "en": "ny in \"canyon\"",
+          "es": "ñ",
+          "fr": "gn (montagne)"
+        },
+        "match": "exact"
+      },
+      "confusables": [],
+      "order": 35,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "consonant; dish",
+            "es": "consonante; plato",
+            "fr": "consonne ; plat"
+          },
+          "translit": "vyanjan",
+          "text": "व्यञ्जन"
+        }
+      ],
+      "verify": false,
+      "notes": ["Rare; modern spelling often uses anusvāra (व्यंजन)."],
+      "extra": {
+        "alphabetIndex": 10,
+        "iast": "ña",
+        "shapeGroup": "stem_right",
+        "varga": "palatal"
+      }
+    },
+    {
+      "id": "deva-hi.tta",
+      "kind": "consonant",
+      "glyph": "ट",
+      "forms": {
+        "full": "ट",
+        "half": "ट्"
+      },
+      "names": {
+        "iast": "ṭa",
+        "romanized": "ta (retroflex)"
+      },
+      "translit": "ta (retroflex)",
+      "translitSystems": {
+        "hindi_rom": "ta (retroflex)",
+        "iast": "ṭa"
+      },
+      "sound": "[ʈ]",
+      "anchors": {
+        "sound": {
+          "en": "t with tongue curled back",
+          "es": "t retrofleja",
+          "fr": "t rétroflexe"
+        },
+        "match": "approx"
+      },
+      "confusables": [],
+      "order": 36,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "tomato",
+            "es": "tomate",
+            "fr": "tomate"
+          },
+          "translit": "tamatar",
+          "text": "टमाटर"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "alphabetIndex": 11,
+        "iast": "ṭa",
+        "shapeGroup": "no_stem",
+        "varga": "retroflex"
+      }
+    },
+    {
+      "id": "deva-hi.ttha",
+      "kind": "consonant",
+      "glyph": "ठ",
+      "forms": {
+        "full": "ठ",
+        "half": "ठ्"
+      },
+      "names": {
+        "iast": "ṭha",
+        "romanized": "tha (retroflex)"
+      },
+      "translit": "tha (retroflex)",
+      "translitSystems": {
+        "hindi_rom": "tha (retroflex)",
+        "iast": "ṭha"
+      },
+      "sound": "[ʈʰ]",
+      "anchors": {
+        "sound": {
+          "en": "retroflex t + puff of air",
+          "es": "t retrofleja aspirada",
+          "fr": "t rétroflexe aspiré"
+        },
+        "match": "approx"
+      },
+      "confusables": [],
+      "order": 37,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "cold",
+            "es": "frío",
+            "fr": "froid"
+          },
+          "translit": "thanda",
+          "text": "ठंडा"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "alphabetIndex": 12,
+        "iast": "ṭha",
+        "shapeGroup": "no_stem",
+        "varga": "retroflex"
+      }
+    },
+    {
+      "id": "deva-hi.dda",
+      "kind": "consonant",
+      "glyph": "ड",
+      "forms": {
+        "full": "ड",
+        "half": "ड्"
+      },
+      "names": {
+        "iast": "ḍa",
+        "romanized": "da (retroflex)"
+      },
+      "translit": "da (retroflex)",
+      "translitSystems": {
+        "hindi_rom": "da (retroflex)",
+        "iast": "ḍa"
+      },
+      "sound": "[ɖ]",
+      "anchors": {
+        "sound": {
+          "en": "d with tongue curled back",
+          "es": "d retrofleja",
+          "fr": "d rétroflexe"
+        },
+        "match": "approx"
+      },
+      "confusables": ["deva-hi.rra", "deva-hi.nga"],
+      "order": 38,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "postman",
+            "es": "cartero",
+            "fr": "facteur"
+          },
+          "translit": "dakiya",
+          "text": "डाकिया"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "alphabetIndex": 13,
+        "iast": "ḍa",
+        "shapeGroup": "no_stem",
+        "varga": "retroflex"
+      }
+    },
+    {
+      "id": "deva-hi.ddha",
+      "kind": "consonant",
+      "glyph": "ढ",
+      "forms": {
+        "full": "ढ",
+        "half": "ढ्"
+      },
+      "names": {
+        "iast": "ḍha",
+        "romanized": "dha (retroflex)"
+      },
+      "translit": "dha (retroflex)",
+      "translitSystems": {
+        "hindi_rom": "dha (retroflex)",
+        "iast": "ḍha"
+      },
+      "sound": "[ɖʱ]",
+      "anchors": {
+        "sound": {
+          "en": "retroflex d + breath",
+          "es": "d retrofleja aspirada",
+          "fr": "d rétroflexe aspiré"
+        },
+        "match": "approx"
+      },
+      "confusables": [],
+      "order": 39,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "drum",
+            "es": "tambor",
+            "fr": "tambour"
+          },
+          "translit": "dhol",
+          "text": "ढोल"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "alphabetIndex": 14,
+        "iast": "ḍha",
+        "shapeGroup": "no_stem",
+        "varga": "retroflex"
+      }
+    },
+    {
+      "id": "deva-hi.da",
+      "kind": "consonant",
+      "glyph": "द",
+      "forms": {
+        "full": "द",
+        "half": "द्"
+      },
+      "names": {
+        "iast": "da",
+        "romanized": "da"
+      },
+      "translit": "da",
+      "translitSystems": {
+        "hindi_rom": "da",
+        "iast": "da"
+      },
+      "sound": "[d̪]",
+      "anchors": {
+        "sound": {
+          "en": "d (tongue on teeth)",
+          "es": "d",
+          "fr": "d"
+        },
+        "match": "exact"
+      },
+      "confusables": [],
+      "order": 40,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "medicine",
+            "es": "medicina",
+            "fr": "médicament"
+          },
+          "translit": "davai",
+          "text": "दवाई"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "alphabetIndex": 18,
+        "iast": "da",
+        "shapeGroup": "no_stem",
+        "varga": "dental"
+      }
+    },
+    {
+      "id": "deva-hi.ha",
+      "kind": "consonant",
+      "glyph": "ह",
+      "forms": {
+        "full": "ह",
+        "half": "ह्"
+      },
+      "names": {
+        "iast": "ha",
+        "romanized": "ha"
+      },
+      "translit": "ha",
+      "translitSystems": {
+        "hindi_rom": "ha",
+        "iast": "ha"
+      },
+      "sound": "[ɦ]",
+      "anchors": {
+        "sound": {
+          "en": "h (voiced, ahead)",
+          "es": "j suave",
+          "fr": "h aspiré"
+        },
+        "match": "approx"
+      },
+      "confusables": [],
+      "order": 41,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "elephant",
+            "es": "elefante",
+            "fr": "éléphant"
+          },
+          "translit": "haathi",
+          "text": "हाथी"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "alphabetIndex": 33,
+        "iast": "ha",
+        "shapeGroup": "no_stem",
+        "varga": "glottal"
+      }
+    },
+    {
+      "id": "deva-hi.ra",
+      "kind": "consonant",
+      "glyph": "र",
+      "forms": {
+        "full": "र",
+        "half": "र्"
+      },
+      "names": {
+        "iast": "ra",
+        "romanized": "ra"
+      },
+      "translit": "ra",
+      "translitSystems": {
+        "hindi_rom": "ra",
+        "iast": "ra"
+      },
+      "sound": "[ɾ]",
+      "anchors": {
+        "sound": {
+          "en": "r (tapped)",
+          "es": "r (pero)",
+          "fr": "r roulé (un battement)"
+        },
+        "match": "approx"
+      },
+      "confusables": [],
+      "order": 42,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "chariot",
+            "es": "carro",
+            "fr": "char"
+          },
+          "translit": "rath",
+          "text": "रथ"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "alphabetIndex": 27,
+        "iast": "ra",
+        "shapeGroup": "no_stem",
+        "varga": "semivowel"
+      }
+    },
+    {
+      "id": "deva-hi.cha",
+      "kind": "consonant",
+      "glyph": "छ",
+      "forms": {
+        "full": "छ",
+        "half": "छ्"
+      },
+      "names": {
+        "iast": "cha",
+        "romanized": "chha"
+      },
+      "translit": "chha",
+      "translitSystems": {
+        "hindi_rom": "chha",
+        "iast": "cha"
+      },
+      "sound": "[t͡ʃʰ]",
+      "anchors": {
+        "sound": {
+          "en": "ch + puff of air",
+          "es": "ch aspirada",
+          "fr": "tch aspiré"
+        },
+        "match": "approx"
+      },
+      "confusables": [],
+      "order": 43,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "umbrella",
+            "es": "paraguas",
+            "fr": "parapluie"
+          },
+          "translit": "chhatri",
+          "text": "छतरी"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "alphabetIndex": 7,
+        "iast": "cha",
+        "shapeGroup": "no_stem",
+        "varga": "palatal"
+      }
+    },
+    {
+      "id": "deva-hi.nga",
+      "kind": "consonant",
+      "glyph": "ङ",
+      "forms": {
+        "full": "ङ",
+        "half": "ङ्"
+      },
+      "names": {
+        "iast": "ṅa",
+        "romanized": "nga"
+      },
+      "translit": "nga",
+      "translitSystems": {
+        "hindi_rom": "nga",
+        "iast": "ṅa"
+      },
+      "sound": "[ŋ]",
+      "anchors": {
+        "sound": {
+          "en": "ng in \"sing\"",
+          "es": "n in \"tengo\"",
+          "fr": "ng (parking)"
+        },
+        "match": "approx"
+      },
+      "confusables": ["deva-hi.dda"],
+      "order": 44,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "Ganges (river)",
+            "es": "Ganges",
+            "fr": "Gange"
+          },
+          "translit": "ganga",
+          "text": "गङ्गा"
+        }
+      ],
+      "verify": false,
+      "notes": ["Never word-initial; modern spelling usually uses anusvāra (गंगा)."],
+      "extra": {
+        "alphabetIndex": 5,
+        "iast": "ṅa",
+        "shapeGroup": "no_stem",
+        "varga": "velar"
+      }
+    },
+    {
+      "id": "deva-hi.anusvara",
+      "kind": "extra",
+      "glyph": "ं",
+      "forms": {
+        "display": "कं"
+      },
+      "names": {
+        "iast": "ṃ / ṁ",
+        "romanized": "n / m"
+      },
+      "translit": "n / m",
+      "translitSystems": {
+        "hindi_rom": "n / m",
+        "iast": "ṃ / ṁ"
+      },
+      "sound": "nasal [n]/[m]/[ŋ] (assimilates to next consonant) or nasalized vowel",
+      "anchors": {
+        "sound": {
+          "en": "n / m (nasal)",
+          "es": "n (nasal)",
+          "fr": "n (nasal)"
+        },
+        "match": "approx"
+      },
+      "confusables": [],
+      "order": 45,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "grapes",
+            "es": "uvas",
+            "fr": "raisin"
+          },
+          "translit": "angoor",
+          "text": "अंगूर"
+        }
+      ],
+      "verify": false,
+      "notes": ["Dot above the headline."],
+      "extra": {
+        "iast": "ṃ / ṁ"
+      }
+    },
+    {
+      "id": "deva-hi.candrabindu",
+      "kind": "extra",
+      "glyph": "ँ",
+      "forms": {
+        "display": "कँ"
+      },
+      "names": {
+        "iast": "m̐ / ̃",
+        "romanized": "n (nasal)"
+      },
+      "translit": "n (nasal)",
+      "translitSystems": {
+        "hindi_rom": "n (nasal)",
+        "iast": "m̐ / ̃"
+      },
+      "sound": "nasalized vowel [ã]",
+      "anchors": {
+        "sound": {
+          "en": "(nasal vowel)",
+          "es": "(vocal nasal)",
+          "fr": "an / on (voyelle nasale)"
+        },
+        "match": "approx"
+      },
+      "confusables": [],
+      "order": 46,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "moon",
+            "es": "luna",
+            "fr": "lune"
+          },
+          "translit": "chaand",
+          "text": "चाँद"
+        }
+      ],
+      "verify": false,
+      "notes": ["Moon + dot above the headline; replaced by anusvāra when a mātrā sits above the headline."],
+      "extra": {
+        "iast": "m̐ / ̃"
+      }
+    },
+    {
+      "id": "deva-hi.visarga",
+      "kind": "extra",
+      "glyph": "ः",
+      "forms": {
+        "display": "कः"
+      },
+      "names": {
+        "iast": "ḥ",
+        "romanized": "h"
+      },
+      "translit": "h",
+      "translitSystems": {
+        "hindi_rom": "h",
+        "iast": "ḥ"
+      },
+      "sound": "[h] echo after a vowel",
+      "anchors": {
+        "sound": {
+          "en": "h (breath)",
+          "es": "j suave",
+          "fr": "h"
+        },
+        "match": "approx"
+      },
+      "confusables": [],
+      "order": 47,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "sorrow",
+            "es": "pena",
+            "fr": "chagrin"
+          },
+          "translit": "dukh",
+          "text": "दुःख"
+        }
+      ],
+      "verify": false,
+      "notes": ["Two dots, like a colon, after the letter; rare in Hindi (Sanskrit words)."],
+      "extra": {
+        "iast": "ḥ"
+      }
+    },
+    {
+      "id": "deva-hi.virama",
+      "kind": "extra",
+      "glyph": "्",
+      "forms": {
+        "display": "क्"
+      },
+      "names": {
+        "iast": "(none)",
+        "romanized": "(none)"
+      },
+      "translit": "(none)",
+      "translitSystems": {
+        "hindi_rom": "(none)",
+        "iast": "(none)"
+      },
+      "sound": "removes the inherent a",
+      "anchors": {
+        "sound": {
+          "en": "(no vowel)",
+          "es": "(sin vocal)",
+          "fr": "(pas de voyelle)"
+        },
+        "match": "none"
+      },
+      "confusables": [],
+      "order": 48,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "world",
+            "es": "mundo",
+            "fr": "monde"
+          },
+          "translit": "jagat",
+          "text": "जगत्"
+        }
+      ],
+      "verify": false,
+      "notes": ["Also called halant: a small slash below; between consonants it triggers half forms / conjuncts."],
+      "extra": {
+        "iast": "(none)"
+      }
+    },
+    {
+      "id": "deva-hi.nukta",
+      "kind": "extra",
+      "glyph": "़",
+      "forms": {
+        "display": "क़"
+      },
+      "names": {
+        "iast": "(modifier)",
+        "romanized": "(modifier)"
+      },
+      "translit": "(modifier)",
+      "translitSystems": {
+        "hindi_rom": "(modifier)",
+        "iast": "(modifier)"
+      },
+      "sound": "marks borrowed sounds (Persian/Arabic/English)",
+      "anchors": {
+        "sound": {
+          "en": "(dot below)",
+          "es": "(punto debajo)",
+          "fr": "(point souscrit)"
+        },
+        "match": "none"
+      },
+      "confusables": [],
+      "order": 49,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "land / ground",
+            "es": "tierra",
+            "fr": "terre"
+          },
+          "translit": "zameen",
+          "text": "ज़मीन"
+        }
+      ],
+      "verify": false,
+      "notes": ["A dot below a consonant; type it right after the consonant."],
+      "extra": {
+        "iast": "(modifier)"
+      }
+    },
+    {
+      "id": "deva-hi.za",
+      "kind": "extra",
+      "glyph": "ज़",
+      "forms": {
+        "display": "ज़"
+      },
+      "names": {
+        "iast": "za",
+        "romanized": "za"
+      },
+      "translit": "za",
+      "translitSystems": {
+        "hindi_rom": "za",
+        "iast": "za"
+      },
+      "sound": "[z]",
+      "anchors": {
+        "sound": {
+          "en": "z",
+          "es": "z (sonora)",
+          "fr": "z"
+        },
+        "match": "exact"
+      },
+      "confusables": [],
+      "order": 50,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "land / ground",
+            "es": "tierra",
+            "fr": "terre"
+          },
+          "translit": "zameen",
+          "text": "ज़मीन"
+        }
+      ],
+      "verify": false,
+      "notes": [
+        "ज + nukta. Store decomposed (consonant + U+093C); the precomposed U+0958–U+095F are excluded from Unicode composition."
+      ],
+      "extra": {
+        "iast": "za"
+      }
+    },
+    {
+      "id": "deva-hi.fa",
+      "kind": "extra",
+      "glyph": "फ़",
+      "forms": {
+        "display": "फ़"
+      },
+      "names": {
+        "iast": "fa",
+        "romanized": "fa"
+      },
+      "translit": "fa",
+      "translitSystems": {
+        "hindi_rom": "fa",
+        "iast": "fa"
+      },
+      "sound": "[f]",
+      "anchors": {
+        "sound": {
+          "en": "f",
+          "es": "f",
+          "fr": "f"
+        },
+        "match": "exact"
+      },
+      "confusables": [],
+      "order": 51,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "phone",
+            "es": "teléfono",
+            "fr": "téléphone"
+          },
+          "translit": "fon",
+          "text": "फ़ोन"
+        }
+      ],
+      "verify": false,
+      "notes": [
+        "फ + nukta. Store decomposed (consonant + U+093C); the precomposed U+0958–U+095F are excluded from Unicode composition."
+      ],
+      "extra": {
+        "iast": "fa"
+      }
+    },
+    {
+      "id": "deva-hi.qa",
+      "kind": "extra",
+      "glyph": "क़",
+      "forms": {
+        "display": "क़"
+      },
+      "names": {
+        "iast": "qa",
+        "romanized": "qa"
+      },
+      "translit": "qa",
+      "translitSystems": {
+        "hindi_rom": "qa",
+        "iast": "qa"
+      },
+      "sound": "[q]",
+      "anchors": {
+        "sound": {
+          "en": "deep k",
+          "es": "k profunda",
+          "fr": "k profond"
+        },
+        "match": "approx"
+      },
+      "confusables": [],
+      "order": 52,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "pen",
+            "es": "bolígrafo",
+            "fr": "stylo"
+          },
+          "translit": "qalam",
+          "text": "क़लम"
+        }
+      ],
+      "verify": false,
+      "notes": [
+        "क + nukta; many speakers say [k]. Store decomposed (consonant + U+093C); the precomposed U+0958–U+095F are excluded from Unicode composition."
+      ],
+      "extra": {
+        "iast": "qa"
+      }
+    },
+    {
+      "id": "deva-hi.kha-nukta",
+      "kind": "extra",
+      "glyph": "ख़",
+      "forms": {
+        "display": "ख़"
+      },
+      "names": {
+        "iast": "xa",
+        "romanized": "kha"
+      },
+      "translit": "kha",
+      "translitSystems": {
+        "hindi_rom": "kha",
+        "iast": "xa"
+      },
+      "sound": "[x]",
+      "anchors": {
+        "sound": {
+          "en": "ch in \"loch\"",
+          "es": "j (jamón)",
+          "fr": "r (gorge, approx.)"
+        },
+        "match": "approx"
+      },
+      "confusables": [],
+      "order": 53,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "letter (mail)",
+            "es": "carta",
+            "fr": "lettre"
+          },
+          "translit": "khat",
+          "text": "ख़त"
+        }
+      ],
+      "verify": false,
+      "notes": [
+        "ख + nukta; many speakers say [kʰ]. Store decomposed (consonant + U+093C); the precomposed U+0958–U+095F are excluded from Unicode composition."
+      ],
+      "extra": {
+        "iast": "xa"
+      }
+    },
+    {
+      "id": "deva-hi.gha-nukta",
+      "kind": "extra",
+      "glyph": "ग़",
+      "forms": {
+        "display": "ग़"
+      },
+      "names": {
+        "iast": "ġa",
+        "romanized": "gha"
+      },
+      "translit": "gha",
+      "translitSystems": {
+        "hindi_rom": "gha",
+        "iast": "ġa"
+      },
+      "sound": "[ɣ]",
+      "anchors": {
+        "sound": {
+          "en": "gargled g",
+          "es": "g (lago)",
+          "fr": "r (Paris)"
+        },
+        "match": "approx"
+      },
+      "confusables": [],
+      "order": 54,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "ghazal (poem)",
+            "es": "gazal",
+            "fr": "ghazal"
+          },
+          "translit": "ghazal",
+          "text": "ग़ज़ल"
+        }
+      ],
+      "verify": false,
+      "notes": [
+        "ग + nukta; many speakers say [ɡ]. Store decomposed (consonant + U+093C); the precomposed U+0958–U+095F are excluded from Unicode composition."
+      ],
+      "extra": {
+        "iast": "ġa"
+      }
+    },
+    {
+      "id": "deva-hi.rra",
+      "kind": "extra",
+      "glyph": "ड़",
+      "forms": {
+        "display": "ड़"
+      },
+      "names": {
+        "iast": "ṛa",
+        "romanized": "ra (flapped)"
+      },
+      "translit": "ra (flapped)",
+      "translitSystems": {
+        "hindi_rom": "ra (flapped)",
+        "iast": "ṛa"
+      },
+      "sound": "[ɽ]",
+      "anchors": {
+        "sound": {
+          "en": "flapped r with curled tongue",
+          "es": "r retrofleja",
+          "fr": "r battu rétroflexe"
+        },
+        "match": "approx"
+      },
+      "confusables": ["deva-hi.dda"],
+      "order": 55,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "tree",
+            "es": "árbol",
+            "fr": "arbre"
+          },
+          "translit": "ped",
+          "text": "पेड़"
+        }
+      ],
+      "verify": false,
+      "notes": [
+        "ड + nukta; a native Hindi sound, never word-initial. Store decomposed (consonant + U+093C); the precomposed U+0958–U+095F are excluded from Unicode composition."
+      ],
+      "extra": {
+        "iast": "ṛa"
+      }
+    },
+    {
+      "id": "deva-hi.rha",
+      "kind": "extra",
+      "glyph": "ढ़",
+      "forms": {
+        "display": "ढ़"
+      },
+      "names": {
+        "iast": "ṛha",
+        "romanized": "rha"
+      },
+      "translit": "rha",
+      "translitSystems": {
+        "hindi_rom": "rha",
+        "iast": "ṛha"
+      },
+      "sound": "[ɽʱ]",
+      "anchors": {
+        "sound": {
+          "en": "flapped retroflex r + breath",
+          "es": "r retrofleja aspirada",
+          "fr": "r rétroflexe aspiré"
+        },
+        "match": "approx"
+      },
+      "confusables": [],
+      "order": 56,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "to read / study",
+            "es": "leer / estudiar",
+            "fr": "lire / étudier"
+          },
+          "translit": "padhna",
+          "text": "पढ़ना"
+        }
+      ],
+      "verify": false,
+      "notes": [
+        "ढ + nukta; never word-initial. Store decomposed (consonant + U+093C); the precomposed U+0958–U+095F are excluded from Unicode composition."
+      ],
+      "extra": {
+        "iast": "ṛha"
+      }
+    },
+    {
+      "id": "deva-hi.conj-ksha",
+      "kind": "conjunct",
+      "glyph": "क्ष",
+      "names": {
+        "iast": "kṣa",
+        "romanized": "ksha"
+      },
+      "translit": "ksha",
+      "translitSystems": {
+        "hindi_rom": "ksha",
+        "iast": "kṣa"
+      },
+      "confusables": [],
+      "order": 57,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "forgiveness",
+            "es": "perdón",
+            "fr": "pardon"
+          },
+          "translit": "kshama",
+          "text": "क्षमा"
+        }
+      ],
+      "verify": false,
+      "notes": ["Shape is not built from क + ष; learn as a unit."],
+      "extra": {
+        "components": ["क", "ष"],
+        "iast": "kṣa"
+      }
+    },
+    {
+      "id": "deva-hi.conj-tra",
+      "kind": "conjunct",
+      "glyph": "त्र",
+      "names": {
+        "iast": "tra",
+        "romanized": "tra"
+      },
+      "translit": "tra",
+      "translitSystems": {
+        "hindi_rom": "tra",
+        "iast": "tra"
+      },
+      "confusables": [],
+      "order": 58,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "triangle",
+            "es": "triángulo",
+            "fr": "triangle"
+          },
+          "translit": "trikon",
+          "text": "त्रिकोण"
+        }
+      ],
+      "verify": false,
+      "notes": ["र after a consonant becomes a small slanted stroke at the foot."],
+      "extra": {
+        "components": ["त", "र"],
+        "iast": "tra"
+      }
+    },
+    {
+      "id": "deva-hi.conj-gya",
+      "kind": "conjunct",
+      "glyph": "ज्ञ",
+      "names": {
+        "iast": "jña",
+        "romanized": "gya"
+      },
+      "translit": "gya",
+      "translitSystems": {
+        "hindi_rom": "gya",
+        "iast": "jña"
+      },
+      "confusables": [],
+      "order": 59,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "knowledge",
+            "es": "conocimiento",
+            "fr": "savoir"
+          },
+          "translit": "gyaan",
+          "text": "ज्ञान"
+        }
+      ],
+      "verify": false,
+      "notes": ["Pronounced [ɡjə] in Hindi; learn as a unit."],
+      "extra": {
+        "components": ["ज", "ञ"],
+        "iast": "jña"
+      }
+    },
+    {
+      "id": "deva-hi.conj-shra",
+      "kind": "conjunct",
+      "glyph": "श्र",
+      "names": {
+        "iast": "śra",
+        "romanized": "shra"
+      },
+      "translit": "shra",
+      "translitSystems": {
+        "hindi_rom": "shra",
+        "iast": "śra"
+      },
+      "confusables": [],
+      "order": 60,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "labour",
+            "es": "trabajo",
+            "fr": "travail"
+          },
+          "translit": "shram",
+          "text": "श्रम"
+        }
+      ],
+      "verify": false,
+      "notes": ["श takes a special form before र."],
+      "extra": {
+        "components": ["श", "र"],
+        "iast": "śra"
+      }
+    },
+    {
+      "id": "deva-hi.conj-sta",
+      "kind": "conjunct",
+      "glyph": "स्त",
+      "names": {
+        "iast": "sta",
+        "romanized": "sta"
+      },
+      "translit": "sta",
+      "translitSystems": {
+        "hindi_rom": "sta",
+        "iast": "sta"
+      },
+      "confusables": [],
+      "order": 61,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "hello",
+            "es": "hola",
+            "fr": "bonjour"
+          },
+          "translit": "namaste",
+          "text": "नमस्ते"
+        }
+      ],
+      "verify": false,
+      "notes": ["Half स (stem dropped) + त."],
+      "extra": {
+        "components": ["स", "त"],
+        "iast": "sta"
+      }
+    },
+    {
+      "id": "deva-hi.conj-pra",
+      "kind": "conjunct",
+      "glyph": "प्र",
+      "names": {
+        "iast": "pra",
+        "romanized": "pra"
+      },
+      "translit": "pra",
+      "translitSystems": {
+        "hindi_rom": "pra",
+        "iast": "pra"
+      },
+      "confusables": [],
+      "order": 62,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "light",
+            "es": "luz",
+            "fr": "lumière"
+          },
+          "translit": "prakaash",
+          "text": "प्रकाश"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "components": ["प", "र"],
+        "iast": "pra"
+      }
+    },
+    {
+      "id": "deva-hi.conj-kra",
+      "kind": "conjunct",
+      "glyph": "क्र",
+      "names": {
+        "iast": "kra",
+        "romanized": "kra"
+      },
+      "translit": "kra",
+      "translitSystems": {
+        "hindi_rom": "kra",
+        "iast": "kra"
+      },
+      "confusables": [],
+      "order": 63,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "order / sequence",
+            "es": "orden",
+            "fr": "ordre"
+          },
+          "translit": "kram",
+          "text": "क्रम"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "components": ["क", "र"],
+        "iast": "kra"
+      }
+    },
+    {
+      "id": "deva-hi.conj-dya",
+      "kind": "conjunct",
+      "glyph": "द्य",
+      "names": {
+        "iast": "dya",
+        "romanized": "dya"
+      },
+      "translit": "dya",
+      "translitSystems": {
+        "hindi_rom": "dya",
+        "iast": "dya"
+      },
+      "confusables": [],
+      "order": 64,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "school",
+            "es": "escuela",
+            "fr": "école"
+          },
+          "translit": "vidyaalay",
+          "text": "विद्यालय"
+        }
+      ],
+      "verify": false,
+      "notes": ["Often written as a stacked/ligated form; font-dependent."],
+      "extra": {
+        "components": ["द", "य"],
+        "iast": "dya"
+      }
+    },
+    {
+      "id": "deva-hi.conj-ddha",
+      "kind": "conjunct",
+      "glyph": "द्ध",
+      "names": {
+        "iast": "ddha",
+        "romanized": "ddha"
+      },
+      "translit": "ddha",
+      "translitSystems": {
+        "hindi_rom": "ddha",
+        "iast": "ddha"
+      },
+      "confusables": [],
+      "order": 65,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "pure",
+            "es": "puro",
+            "fr": "pur"
+          },
+          "translit": "shuddh",
+          "text": "शुद्ध"
+        }
+      ],
+      "verify": false,
+      "notes": ["Stacked form (ध below द) in most fonts."],
+      "extra": {
+        "components": ["द", "ध"],
+        "iast": "ddha"
+      }
+    },
+    {
+      "id": "deva-hi.conj-nha",
+      "kind": "conjunct",
+      "glyph": "न्ह",
+      "names": {
+        "iast": "nha",
+        "romanized": "nha"
+      },
+      "translit": "nha",
+      "translitSystems": {
+        "hindi_rom": "nha",
+        "iast": "nha"
+      },
+      "confusables": [],
+      "order": 66,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "tiny",
+            "es": "pequeñito",
+            "fr": "tout petit"
+          },
+          "translit": "nanha",
+          "text": "नन्हा"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "components": ["न", "ह"],
+        "iast": "nha"
+      }
+    },
+    {
+      "id": "deva-hi.conj-tra-retroflex",
+      "kind": "conjunct",
+      "glyph": "ट्र",
+      "names": {
+        "iast": "ṭra",
+        "romanized": "tra (retroflex)"
+      },
+      "translit": "tra (retroflex)",
+      "translitSystems": {
+        "hindi_rom": "tra (retroflex)",
+        "iast": "ṭra"
+      },
+      "confusables": [],
+      "order": 67,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "train",
+            "es": "tren",
+            "fr": "train"
+          },
+          "translit": "tren",
+          "text": "ट्रेन"
+        }
+      ],
+      "verify": false,
+      "notes": ["Under round letters (ट ड ठ ढ) र is a small caret (^) below."],
+      "extra": {
+        "components": ["ट", "र"],
+        "iast": "ṭra"
+      }
+    },
+    {
+      "id": "deva-hi.conj-rma",
+      "kind": "conjunct",
+      "glyph": "र्म",
+      "names": {
+        "iast": "rma",
+        "romanized": "rma"
+      },
+      "translit": "rma",
+      "translitSystems": {
+        "hindi_rom": "rma",
+        "iast": "rma"
+      },
+      "confusables": [],
+      "order": 68,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "religion / duty",
+            "es": "religión / deber",
+            "fr": "religion / devoir"
+          },
+          "translit": "dharm",
+          "text": "धर्म"
+        }
+      ],
+      "verify": false,
+      "notes": ["Reph: र before a consonant becomes a small hook above the headline at the END of the syllable, written last."],
+      "extra": {
+        "components": ["र", "म"],
+        "iast": "rma"
+      }
+    }
+  ],
+  "teachingGroups": [
+    {
+      "id": "deva-hi.g.vowels",
+      "label": "Vowels (svar)",
+      "itemIds": [
+        "deva-hi.a",
+        "deva-hi.aa",
+        "deva-hi.i",
+        "deva-hi.ii",
+        "deva-hi.u",
+        "deva-hi.uu",
+        "deva-hi.vocalic_r",
+        "deva-hi.e",
+        "deva-hi.ai",
+        "deva-hi.o",
+        "deva-hi.au"
+      ]
+    },
+    {
+      "id": "deva-hi.g.consonants1",
+      "label": "Consonants: ग न त म भ स",
+      "itemIds": ["deva-hi.ga", "deva-hi.na", "deva-hi.ta", "deva-hi.ma", "deva-hi.bha", "deva-hi.sa"]
+    },
+    {
+      "id": "deva-hi.g.consonants2",
+      "label": "Consonants: प ष फ व ब क",
+      "itemIds": ["deva-hi.pa", "deva-hi.ssa", "deva-hi.pha", "deva-hi.va", "deva-hi.ba", "deva-hi.ka"]
+    },
+    {
+      "id": "deva-hi.g.consonants3",
+      "label": "Consonants: य थ ध घ च ज",
+      "itemIds": ["deva-hi.ya", "deva-hi.tha", "deva-hi.dha", "deva-hi.gha", "deva-hi.ca", "deva-hi.ja"]
+    },
+    {
+      "id": "deva-hi.g.consonants4",
+      "label": "Consonants: ख ल श ण झ ञ",
+      "itemIds": ["deva-hi.kha", "deva-hi.la", "deva-hi.sha", "deva-hi.nna", "deva-hi.jha", "deva-hi.nya"]
+    },
+    {
+      "id": "deva-hi.g.consonants5",
+      "label": "Consonants: ट ठ ड ढ द ह",
+      "itemIds": ["deva-hi.tta", "deva-hi.ttha", "deva-hi.dda", "deva-hi.ddha", "deva-hi.da", "deva-hi.ha"]
+    },
+    {
+      "id": "deva-hi.g.consonants6",
+      "label": "Consonants: र छ ङ",
+      "itemIds": ["deva-hi.ra", "deva-hi.cha", "deva-hi.nga"]
+    },
+    {
+      "id": "deva-hi.g.marks",
+      "label": "Signs and nukta letters",
+      "itemIds": [
+        "deva-hi.anusvara",
+        "deva-hi.candrabindu",
+        "deva-hi.visarga",
+        "deva-hi.virama",
+        "deva-hi.nukta",
+        "deva-hi.za",
+        "deva-hi.fa",
+        "deva-hi.qa",
+        "deva-hi.kha-nukta",
+        "deva-hi.gha-nukta",
+        "deva-hi.rra",
+        "deva-hi.rha"
+      ]
+    },
+    {
+      "id": "deva-hi.g.conjuncts",
+      "label": "Common conjuncts",
+      "itemIds": [
+        "deva-hi.conj-ksha",
+        "deva-hi.conj-tra",
+        "deva-hi.conj-gya",
+        "deva-hi.conj-shra",
+        "deva-hi.conj-sta",
+        "deva-hi.conj-pra",
+        "deva-hi.conj-kra",
+        "deva-hi.conj-dya",
+        "deva-hi.conj-ddha",
+        "deva-hi.conj-nha",
+        "deva-hi.conj-tra-retroflex",
+        "deva-hi.conj-rma"
+      ]
+    }
+  ]
+}

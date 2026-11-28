@@ -1,0 +1,1340 @@
+{
+  "schema": 1,
+  "pack": {
+    "id": "hebr",
+    "version": 1,
+    "role": "target",
+    "scriptId": "hebr",
+    "script": "Hebr",
+    "lang": "he",
+    "direction": "rtl",
+    "name": {
+      "en": "Hebrew",
+      "es": "Hebreo",
+      "fr": "Hébreu"
+    },
+    "nativeName": "עברית",
+    "scriptName": {
+      "en": "Hebrew",
+      "es": "Hebreo",
+      "fr": "Hébreu"
+    },
+    "scriptNativeName": "עברית",
+    "sources": [
+      {
+        "name": "escriba research content seed (original compilation)",
+        "license": "GPL-3.0-only",
+        "path": "docs/research/content-seed"
+      },
+      {
+        "name": "Unicode Character Database 16.0 (code points and names)",
+        "license": "Unicode-3.0",
+        "url": "https://www.unicode.org/ucd/"
+      },
+      {
+        "name": "Academy of the Hebrew Language 2006 simplified romanization"
+      },
+      {
+        "name": "SBL academic transliteration"
+      }
+    ],
+    "licenses": ["GPL-3.0-only", "Unicode-3.0"]
+  },
+  "items": [
+    {
+      "id": "hebr.vav",
+      "kind": "letter",
+      "glyph": "ו",
+      "names": {
+        "he": "וָו",
+        "romanized": "vav"
+      },
+      "translit": "v (o / u as vowel letter)",
+      "translitSystems": {
+        "academy_2006": "v (o / u as vowel letter)",
+        "scholarly": "w"
+      },
+      "sound": "[v]; וֹ [o], וּ [u]",
+      "anchors": {
+        "sound": {
+          "en": "V",
+          "es": "V (labiodental, approx.)",
+          "fr": "V"
+        },
+        "match": "approx",
+        "soundItem": "latin.v"
+      },
+      "confusables": ["hebr.zayin", "hebr.final_nun", "hebr.yod"],
+      "order": 1,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "rose",
+            "es": "rosa",
+            "fr": "rose"
+          },
+          "translit": "vered",
+          "text": "ורד",
+          "vocalized": "וֶרֶד"
+        }
+      ],
+      "variants": [
+        {
+          "glyph": "וֹ",
+          "translit": "o",
+          "sound": "[o]",
+          "label": "holam male"
+        },
+        {
+          "glyph": "וּ",
+          "translit": "u",
+          "sound": "[u]",
+          "label": "shuruk"
+        }
+      ],
+      "verify": false,
+      "notes": ["Also a vowel letter: וֹ = o, וּ = u."],
+      "extra": {
+        "alphabetIndex": 6,
+        "cursive": "a short vertical stroke, like \"ı\""
+      }
+    },
+    {
+      "id": "hebr.yod",
+      "kind": "letter",
+      "glyph": "י",
+      "names": {
+        "he": "יוֹד",
+        "romanized": "yod"
+      },
+      "translit": "y",
+      "translitSystems": {
+        "academy_2006": "y",
+        "scholarly": "y"
+      },
+      "sound": "[j]",
+      "anchors": {
+        "sound": {
+          "en": "Y (yes)",
+          "es": "Y (yo)",
+          "fr": "Y / I (yeux)"
+        },
+        "match": "exact",
+        "soundItem": "latin.y"
+      },
+      "confusables": ["hebr.vav"],
+      "order": 2,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "hand",
+            "es": "mano",
+            "fr": "main"
+          },
+          "translit": "yad",
+          "text": "יד",
+          "vocalized": "יָד"
+        }
+      ],
+      "verify": false,
+      "notes": ["The smallest letter; hangs from the top line."],
+      "extra": {
+        "alphabetIndex": 10,
+        "cursive": "a small comma-like stroke above the midline"
+      }
+    },
+    {
+      "id": "hebr.zayin",
+      "kind": "letter",
+      "glyph": "ז",
+      "names": {
+        "he": "זַיִן",
+        "romanized": "zayin"
+      },
+      "translit": "z",
+      "translitSystems": {
+        "academy_2006": "z",
+        "scholarly": "z"
+      },
+      "sound": "[z]",
+      "anchors": {
+        "sound": {
+          "en": "Z",
+          "es": "Z (sonora, approx.)",
+          "fr": "Z"
+        },
+        "match": "exact",
+        "soundItem": "latin.z"
+      },
+      "confusables": ["hebr.vav", "hebr.final_nun"],
+      "order": 3,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "wolf",
+            "es": "lobo",
+            "fr": "loup"
+          },
+          "translit": "ze'ev",
+          "text": "זאב",
+          "vocalized": "זְאֵב"
+        }
+      ],
+      "verify": true,
+      "extra": {
+        "alphabetIndex": 7,
+        "cursive": "like a \"5\" without its top bar / a small \"ʒ\""
+      }
+    },
+    {
+      "id": "hebr.resh",
+      "kind": "letter",
+      "glyph": "ר",
+      "names": {
+        "he": "רֵישׁ",
+        "romanized": "resh"
+      },
+      "translit": "r",
+      "translitSystems": {
+        "academy_2006": "r",
+        "scholarly": "r"
+      },
+      "sound": "[ʁ] (uvular, like French r)",
+      "anchors": {
+        "sound": {
+          "en": "R (approx.)",
+          "es": "R (aprox.; no vibrante)",
+          "fr": "R (Paris)"
+        },
+        "match": "approx",
+        "soundItem": "latin.r"
+      },
+      "confusables": ["hebr.dalet", "hebr.final_kaf"],
+      "order": 4,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "head",
+            "es": "cabeza",
+            "fr": "tête"
+          },
+          "translit": "rosh",
+          "text": "ראש",
+          "vocalized": "רֹאשׁ"
+        }
+      ],
+      "verify": true,
+      "notes": ["French uvular r is the best anchor."],
+      "extra": {
+        "alphabetIndex": 20,
+        "cursive": "a larger backward c (\"ɔ\") without a foot"
+      }
+    },
+    {
+      "id": "hebr.dalet",
+      "kind": "letter",
+      "glyph": "ד",
+      "names": {
+        "he": "דָּלֶת",
+        "romanized": "dalet"
+      },
+      "translit": "d",
+      "translitSystems": {
+        "academy_2006": "d",
+        "scholarly": "d"
+      },
+      "sound": "[d]",
+      "anchors": {
+        "sound": {
+          "en": "D",
+          "es": "D",
+          "fr": "D"
+        },
+        "match": "exact",
+        "soundItem": "latin.d"
+      },
+      "confusables": ["hebr.resh", "hebr.final_kaf"],
+      "order": 5,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "fish",
+            "es": "pez",
+            "fr": "poisson"
+          },
+          "translit": "dag",
+          "text": "דג",
+          "vocalized": "דָּג"
+        }
+      ],
+      "verify": true,
+      "extra": {
+        "alphabetIndex": 4,
+        "cursive": "a backward-3-like hook; top stroke curls left"
+      }
+    },
+    {
+      "id": "hebr.bet",
+      "kind": "letter",
+      "glyph": "ב",
+      "names": {
+        "he": "בֵּית",
+        "romanized": "bet"
+      },
+      "translit": "b / v",
+      "translitSystems": {
+        "academy_2006": "b / v",
+        "scholarly": "b / ḇ"
+      },
+      "sound": "[b] with dagesh, [v] without",
+      "anchors": {
+        "sound": {
+          "en": "B / V",
+          "es": "B / V",
+          "fr": "B / V"
+        },
+        "match": "exact",
+        "soundItem": "latin.b"
+      },
+      "confusables": ["hebr.kaf", "hebr.pe"],
+      "order": 6,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "house",
+            "es": "casa",
+            "fr": "maison"
+          },
+          "translit": "bayit",
+          "text": "בית",
+          "vocalized": "בַּיִת"
+        }
+      ],
+      "variants": [
+        {
+          "glyph": "בּ",
+          "translit": "b",
+          "sound": "[b]",
+          "label": "bet (with dagesh)"
+        },
+        {
+          "glyph": "ב",
+          "translit": "v",
+          "sound": "[v]",
+          "label": "vet (no dagesh)"
+        }
+      ],
+      "verify": true,
+      "extra": {
+        "alphabetIndex": 2,
+        "cursive": "rounded backward-c with a flat foot (ɔ on a base)"
+      }
+    },
+    {
+      "id": "hebr.kaf",
+      "kind": "letter",
+      "glyph": "כ",
+      "names": {
+        "he": "כַּף",
+        "romanized": "kaf"
+      },
+      "translit": "k / kh",
+      "translitSystems": {
+        "academy_2006": "k / kh",
+        "scholarly": "k / ḵ"
+      },
+      "sound": "[k] with dagesh, [χ] without",
+      "anchors": {
+        "sound": {
+          "en": "K / KH",
+          "es": "K / J",
+          "fr": "K / R (approx.)"
+        },
+        "match": "approx",
+        "soundItem": "latin.k"
+      },
+      "confusables": ["hebr.bet", "hebr.pe"],
+      "order": 7,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "dog",
+            "es": "perro",
+            "fr": "chien"
+          },
+          "translit": "kelev",
+          "text": "כלב",
+          "vocalized": "כֶּלֶב"
+        }
+      ],
+      "variants": [
+        {
+          "glyph": "כּ",
+          "translit": "k",
+          "sound": "[k]",
+          "label": "kaf (with dagesh)"
+        },
+        {
+          "glyph": "כ",
+          "translit": "kh",
+          "sound": "[χ]",
+          "label": "khaf (no dagesh)"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "alphabetIndex": 11,
+        "cursive": "a backward c (\"ɔ\")"
+      }
+    },
+    {
+      "id": "hebr.final_kaf",
+      "kind": "final",
+      "glyph": "ך",
+      "names": {
+        "he": "כַּף סוֹפִית",
+        "romanized": "kaf sofit"
+      },
+      "translit": "k / kh",
+      "translitSystems": {
+        "academy_2006": "k / kh",
+        "scholarly": "k / ḵ"
+      },
+      "sound": "[k] with dagesh, [χ] without",
+      "anchors": {
+        "sound": {
+          "en": "K / KH",
+          "es": "K / J",
+          "fr": "K / R (approx.)"
+        },
+        "match": "approx",
+        "soundItem": "latin.k"
+      },
+      "finalFormOf": "hebr.kaf",
+      "confusables": ["hebr.dalet", "hebr.resh"],
+      "order": 8,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "king",
+            "es": "rey",
+            "fr": "roi"
+          },
+          "translit": "melekh",
+          "text": "מלך",
+          "vocalized": "מֶלֶךְ"
+        }
+      ],
+      "verify": false,
+      "notes": ["Used only at the end of a word; same sound as כ."],
+      "extra": {
+        "cursive": "a long straight stroke descending below the line"
+      }
+    },
+    {
+      "id": "hebr.nun",
+      "kind": "letter",
+      "glyph": "נ",
+      "names": {
+        "he": "נוּן",
+        "romanized": "nun"
+      },
+      "translit": "n",
+      "translitSystems": {
+        "academy_2006": "n",
+        "scholarly": "n"
+      },
+      "sound": "[n]",
+      "anchors": {
+        "sound": {
+          "en": "N",
+          "es": "N",
+          "fr": "N"
+        },
+        "match": "exact",
+        "soundItem": "latin.n"
+      },
+      "confusables": ["hebr.gimel"],
+      "order": 9,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "candle",
+            "es": "vela",
+            "fr": "bougie"
+          },
+          "translit": "ner",
+          "text": "נר",
+          "vocalized": "נֵר"
+        }
+      ],
+      "verify": true,
+      "extra": {
+        "alphabetIndex": 14,
+        "cursive": "a short reversed-\"J\"-like stroke"
+      }
+    },
+    {
+      "id": "hebr.final_nun",
+      "kind": "final",
+      "glyph": "ן",
+      "names": {
+        "he": "נוּן סוֹפִית",
+        "romanized": "nun sofit"
+      },
+      "translit": "n",
+      "translitSystems": {
+        "academy_2006": "n",
+        "scholarly": "n"
+      },
+      "sound": "[n]",
+      "anchors": {
+        "sound": {
+          "en": "N",
+          "es": "N",
+          "fr": "N"
+        },
+        "match": "exact",
+        "soundItem": "latin.n"
+      },
+      "finalFormOf": "hebr.nun",
+      "confusables": ["hebr.vav", "hebr.zayin"],
+      "order": 10,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "garden",
+            "es": "jardín",
+            "fr": "jardin"
+          },
+          "translit": "gan",
+          "text": "גן",
+          "vocalized": "גַּן"
+        }
+      ],
+      "verify": false,
+      "notes": ["Used only at the end of a word; same sound as נ."],
+      "extra": {
+        "cursive": "a straight vertical stroke descending below the line"
+      }
+    },
+    {
+      "id": "hebr.gimel",
+      "kind": "letter",
+      "glyph": "ג",
+      "names": {
+        "he": "גִּימֶל",
+        "romanized": "gimel"
+      },
+      "translit": "g",
+      "translitSystems": {
+        "academy_2006": "g",
+        "scholarly": "g"
+      },
+      "sound": "[g]",
+      "anchors": {
+        "sound": {
+          "en": "G (go)",
+          "es": "G (gato)",
+          "fr": "G (gare)"
+        },
+        "match": "exact",
+        "soundItem": "latin.g"
+      },
+      "confusables": ["hebr.nun"],
+      "order": 11,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "camel",
+            "es": "camello",
+            "fr": "chameau"
+          },
+          "translit": "gamal",
+          "text": "גמל",
+          "vocalized": "גָּמָל"
+        }
+      ],
+      "verify": true,
+      "extra": {
+        "alphabetIndex": 3,
+        "cursive": "small hooked stroke like a backward c with a tail below"
+      }
+    },
+    {
+      "id": "hebr.he",
+      "kind": "letter",
+      "glyph": "ה",
+      "names": {
+        "he": "הֵא",
+        "romanized": "he"
+      },
+      "translit": "h",
+      "translitSystems": {
+        "academy_2006": "h",
+        "scholarly": "h"
+      },
+      "sound": "[h] (often silent at word end)",
+      "anchors": {
+        "sound": {
+          "en": "H (hat)",
+          "es": "J suave",
+          "fr": "H (aspiré)"
+        },
+        "match": "approx",
+        "soundItem": "latin.h"
+      },
+      "confusables": ["hebr.het", "hebr.tav"],
+      "order": 12,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "mountain",
+            "es": "montaña",
+            "fr": "montagne"
+          },
+          "translit": "har",
+          "text": "הר",
+          "vocalized": "הַר"
+        }
+      ],
+      "verify": true,
+      "notes": ["Word-final ה is usually silent (a vowel letter)."],
+      "extra": {
+        "alphabetIndex": 5,
+        "cursive": "rounded arch with a separate short stroke on the left, like \"จ\"/\"ก\" without closing"
+      }
+    },
+    {
+      "id": "hebr.het",
+      "kind": "letter",
+      "glyph": "ח",
+      "names": {
+        "he": "חֵית",
+        "romanized": "het"
+      },
+      "translit": "h (also kh / ẖ)",
+      "translitSystems": {
+        "academy_2006": "h (also kh / ẖ)",
+        "scholarly": "ḥ"
+      },
+      "sound": "[χ] (like כ without dagesh)",
+      "anchors": {
+        "sound": {
+          "en": "KH (Scottish loch)",
+          "es": "J (jamón)",
+          "fr": "R (gorge, approx.)"
+        },
+        "match": "approx",
+        "soundItem": "latin.h"
+      },
+      "confusables": ["hebr.he", "hebr.tav"],
+      "order": 13,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "milk",
+            "es": "leche",
+            "fr": "lait"
+          },
+          "translit": "halav",
+          "text": "חלב",
+          "vocalized": "חָלָב"
+        }
+      ],
+      "verify": true,
+      "notes": ["Modern Israeli: same sound as כ (khaf)."],
+      "extra": {
+        "alphabetIndex": 8,
+        "cursive": "a single rounded arch, like \"n\" mirrored (\"ภ\")"
+      }
+    },
+    {
+      "id": "hebr.tav",
+      "kind": "letter",
+      "glyph": "ת",
+      "names": {
+        "he": "תָּו",
+        "romanized": "tav"
+      },
+      "translit": "t",
+      "translitSystems": {
+        "academy_2006": "t",
+        "scholarly": "t / ṯ"
+      },
+      "sound": "[t]",
+      "anchors": {
+        "sound": {
+          "en": "T",
+          "es": "T",
+          "fr": "T"
+        },
+        "match": "exact",
+        "soundItem": "latin.t"
+      },
+      "confusables": ["hebr.he", "hebr.het"],
+      "order": 14,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "apple",
+            "es": "manzana",
+            "fr": "pomme"
+          },
+          "translit": "tapuah",
+          "text": "תפוח",
+          "vocalized": "תַּפּוּחַ"
+        }
+      ],
+      "verify": true,
+      "extra": {
+        "alphabetIndex": 22,
+        "cursive": "like a rounded \"ภ\" with a small loop at the bottom left"
+      }
+    },
+    {
+      "id": "hebr.alef",
+      "kind": "letter",
+      "glyph": "א",
+      "names": {
+        "he": "אָלֶף",
+        "romanized": "alef"
+      },
+      "translit": "' (often omitted)",
+      "translitSystems": {
+        "academy_2006": "' (often omitted)",
+        "scholarly": "ʾ"
+      },
+      "sound": "silent / [ʔ]",
+      "anchors": {
+        "sound": {
+          "en": "(silent vowel carrier)",
+          "es": "(muda, lleva la vocal)",
+          "fr": "(muet, porte la voyelle)"
+        },
+        "match": "none"
+      },
+      "confusables": [],
+      "order": 15,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "dad",
+            "es": "papá",
+            "fr": "papa"
+          },
+          "translit": "aba",
+          "text": "אבא",
+          "vocalized": "אַבָּא"
+        }
+      ],
+      "verify": false,
+      "notes": ["Silent in modern speech; carries a vowel sign."],
+      "extra": {
+        "alphabetIndex": 1,
+        "cursive": "like a rounded \"IC\" or a curly κ"
+      }
+    },
+    {
+      "id": "hebr.lamed",
+      "kind": "letter",
+      "glyph": "ל",
+      "names": {
+        "he": "לָמֶד",
+        "romanized": "lamed"
+      },
+      "translit": "l",
+      "translitSystems": {
+        "academy_2006": "l",
+        "scholarly": "l"
+      },
+      "sound": "[l]",
+      "anchors": {
+        "sound": {
+          "en": "L",
+          "es": "L",
+          "fr": "L"
+        },
+        "match": "exact",
+        "soundItem": "latin.l"
+      },
+      "confusables": [],
+      "order": 16,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "heart",
+            "es": "corazón",
+            "fr": "cœur"
+          },
+          "translit": "lev",
+          "text": "לב",
+          "vocalized": "לֵב"
+        }
+      ],
+      "verify": true,
+      "notes": ["The only letter that rises above the top line."],
+      "extra": {
+        "alphabetIndex": 12,
+        "cursive": "a loop that rises above the top line, like a script \"ℓ\" turned"
+      }
+    },
+    {
+      "id": "hebr.mem",
+      "kind": "letter",
+      "glyph": "מ",
+      "names": {
+        "he": "מֵם",
+        "romanized": "mem"
+      },
+      "translit": "m",
+      "translitSystems": {
+        "academy_2006": "m",
+        "scholarly": "m"
+      },
+      "sound": "[m]",
+      "anchors": {
+        "sound": {
+          "en": "M",
+          "es": "M",
+          "fr": "M"
+        },
+        "match": "exact",
+        "soundItem": "latin.m"
+      },
+      "confusables": ["hebr.tet"],
+      "order": 17,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "water",
+            "es": "agua",
+            "fr": "eau"
+          },
+          "translit": "mayim",
+          "text": "מים",
+          "vocalized": "מַיִם"
+        }
+      ],
+      "verify": true,
+      "extra": {
+        "alphabetIndex": 13,
+        "cursive": "a curly \"N\"-like shape"
+      }
+    },
+    {
+      "id": "hebr.final_mem",
+      "kind": "final",
+      "glyph": "ם",
+      "names": {
+        "he": "מֵם סוֹפִית",
+        "romanized": "mem sofit"
+      },
+      "translit": "m",
+      "translitSystems": {
+        "academy_2006": "m",
+        "scholarly": "m"
+      },
+      "sound": "[m]",
+      "anchors": {
+        "sound": {
+          "en": "M",
+          "es": "M",
+          "fr": "M"
+        },
+        "match": "exact",
+        "soundItem": "latin.m"
+      },
+      "finalFormOf": "hebr.mem",
+      "confusables": ["hebr.samekh"],
+      "order": 18,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "sea",
+            "es": "mar",
+            "fr": "mer"
+          },
+          "translit": "yam",
+          "text": "ים",
+          "vocalized": "יָם"
+        }
+      ],
+      "verify": true,
+      "notes": ["Used only at the end of a word; same sound as מ."],
+      "extra": {
+        "cursive": "a closed loop, like \"o\" with a small tail"
+      }
+    },
+    {
+      "id": "hebr.samekh",
+      "kind": "letter",
+      "glyph": "ס",
+      "names": {
+        "he": "סָמֶךְ",
+        "romanized": "samekh"
+      },
+      "translit": "s",
+      "translitSystems": {
+        "academy_2006": "s",
+        "scholarly": "s"
+      },
+      "sound": "[s]",
+      "anchors": {
+        "sound": {
+          "en": "S",
+          "es": "S",
+          "fr": "S"
+        },
+        "match": "exact",
+        "soundItem": "latin.s"
+      },
+      "confusables": ["hebr.final_mem"],
+      "order": 19,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "book",
+            "es": "libro",
+            "fr": "livre"
+          },
+          "translit": "sefer",
+          "text": "ספר",
+          "vocalized": "סֵפֶר"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "alphabetIndex": 15,
+        "cursive": "a closed circle, like \"o\""
+      }
+    },
+    {
+      "id": "hebr.pe",
+      "kind": "letter",
+      "glyph": "פ",
+      "names": {
+        "he": "פֵּא",
+        "romanized": "pe"
+      },
+      "translit": "p / f",
+      "translitSystems": {
+        "academy_2006": "p / f",
+        "scholarly": "p / p̄"
+      },
+      "sound": "[p] with dagesh, [f] without",
+      "anchors": {
+        "sound": {
+          "en": "P / F",
+          "es": "P / F",
+          "fr": "P / F"
+        },
+        "match": "exact",
+        "soundItem": "latin.p"
+      },
+      "confusables": ["hebr.bet", "hebr.kaf"],
+      "order": 20,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "flower",
+            "es": "flor",
+            "fr": "fleur"
+          },
+          "translit": "perah",
+          "text": "פרח",
+          "vocalized": "פֶּרַח"
+        }
+      ],
+      "variants": [
+        {
+          "glyph": "פּ",
+          "translit": "p",
+          "sound": "[p]",
+          "label": "pe (with dagesh)"
+        },
+        {
+          "glyph": "פ",
+          "translit": "f",
+          "sound": "[f]",
+          "label": "fe (no dagesh)"
+        }
+      ],
+      "verify": true,
+      "extra": {
+        "alphabetIndex": 17,
+        "cursive": "a backward c with an inner curl, like a mirrored \"∂\"/\"6\""
+      }
+    },
+    {
+      "id": "hebr.final_pe",
+      "kind": "final",
+      "glyph": "ף",
+      "names": {
+        "he": "פֵּא סוֹפִית",
+        "romanized": "pe sofit (fe sofit)"
+      },
+      "translit": "p / f",
+      "translitSystems": {
+        "academy_2006": "p / f",
+        "scholarly": "p / p̄"
+      },
+      "sound": "[p] with dagesh, [f] without",
+      "anchors": {
+        "sound": {
+          "en": "P / F",
+          "es": "P / F",
+          "fr": "P / F"
+        },
+        "match": "exact",
+        "soundItem": "latin.p"
+      },
+      "finalFormOf": "hebr.pe",
+      "confusables": [],
+      "order": 21,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "money / silver",
+            "es": "dinero / plata",
+            "fr": "argent"
+          },
+          "translit": "kesef",
+          "text": "כסף",
+          "vocalized": "כֶּסֶף"
+        }
+      ],
+      "verify": true,
+      "notes": ["Used only at the end of a word; same sound as פ."],
+      "extra": {
+        "cursive": "a hooked descender, like a mirrored \"ʄ\""
+      }
+    },
+    {
+      "id": "hebr.tsadi",
+      "kind": "letter",
+      "glyph": "צ",
+      "names": {
+        "he": "צָדִי",
+        "romanized": "tsadi"
+      },
+      "translit": "ts",
+      "translitSystems": {
+        "academy_2006": "ts",
+        "scholarly": "ṣ"
+      },
+      "sound": "[t͡s]",
+      "anchors": {
+        "sound": {
+          "en": "TS (cats)",
+          "es": "TS (aprox.)",
+          "fr": "TS (tsé-tsé)"
+        },
+        "match": "approx"
+      },
+      "confusables": ["hebr.ayin"],
+      "order": 22,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "turtle",
+            "es": "tortuga",
+            "fr": "tortue"
+          },
+          "translit": "tsav",
+          "text": "צב",
+          "vocalized": "צָב"
+        }
+      ],
+      "verify": false,
+      "notes": ["Also spelled tsadik / tzadi."],
+      "extra": {
+        "alphabetIndex": 18,
+        "cursive": "like a \"3\""
+      }
+    },
+    {
+      "id": "hebr.final_tsadi",
+      "kind": "final",
+      "glyph": "ץ",
+      "names": {
+        "he": "צָדִי סוֹפִית",
+        "romanized": "tsadi sofit"
+      },
+      "translit": "ts",
+      "translitSystems": {
+        "academy_2006": "ts",
+        "scholarly": "ṣ"
+      },
+      "sound": "[t͡s]",
+      "anchors": {
+        "sound": {
+          "en": "TS (cats)",
+          "es": "TS (aprox.)",
+          "fr": "TS (tsé-tsé)"
+        },
+        "match": "approx"
+      },
+      "finalFormOf": "hebr.tsadi",
+      "confusables": [],
+      "order": 23,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "tree",
+            "es": "árbol",
+            "fr": "arbre"
+          },
+          "translit": "ets",
+          "text": "עץ",
+          "vocalized": "עֵץ"
+        }
+      ],
+      "verify": false,
+      "notes": ["Used only at the end of a word; same sound as צ."],
+      "extra": {
+        "cursive": "like a \"3\" with a long tail descending below the line (ʒ)"
+      }
+    },
+    {
+      "id": "hebr.qof",
+      "kind": "letter",
+      "glyph": "ק",
+      "names": {
+        "he": "קוֹף",
+        "romanized": "qof"
+      },
+      "translit": "k",
+      "translitSystems": {
+        "academy_2006": "k",
+        "scholarly": "q"
+      },
+      "sound": "[k]",
+      "anchors": {
+        "sound": {
+          "en": "K",
+          "es": "K / QU",
+          "fr": "K / Q"
+        },
+        "match": "exact",
+        "soundItem": "latin.k"
+      },
+      "confusables": [],
+      "order": 24,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "monkey",
+            "es": "mono",
+            "fr": "singe"
+          },
+          "translit": "kof",
+          "text": "קוף",
+          "vocalized": "קוֹף"
+        }
+      ],
+      "verify": true,
+      "notes": ["Same sound as כּ in modern Hebrew; the letter name and the word \"monkey\" are spelled the same."],
+      "extra": {
+        "alphabetIndex": 19,
+        "cursive": "like a mirrored \"P\" whose stem drops below the line"
+      }
+    },
+    {
+      "id": "hebr.tet",
+      "kind": "letter",
+      "glyph": "ט",
+      "names": {
+        "he": "טֵית",
+        "romanized": "tet"
+      },
+      "translit": "t",
+      "translitSystems": {
+        "academy_2006": "t",
+        "scholarly": "ṭ"
+      },
+      "sound": "[t]",
+      "anchors": {
+        "sound": {
+          "en": "T",
+          "es": "T",
+          "fr": "T"
+        },
+        "match": "exact",
+        "soundItem": "latin.t"
+      },
+      "confusables": ["hebr.mem"],
+      "order": 25,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "telephone",
+            "es": "teléfono",
+            "fr": "téléphone"
+          },
+          "translit": "telefon",
+          "text": "טלפון",
+          "vocalized": "טֶלֶפוֹן"
+        }
+      ],
+      "verify": true,
+      "notes": ["Same sound as ת in modern Hebrew."],
+      "extra": {
+        "alphabetIndex": 9,
+        "cursive": "like a \"6\" or \"G\" opening upward"
+      }
+    },
+    {
+      "id": "hebr.ayin",
+      "kind": "letter",
+      "glyph": "ע",
+      "names": {
+        "he": "עַיִן",
+        "romanized": "ayin"
+      },
+      "translit": "' (often omitted)",
+      "translitSystems": {
+        "academy_2006": "' (often omitted)",
+        "scholarly": "ʿ"
+      },
+      "sound": "silent / [ʔ] (pharyngeal [ʕ] for some speakers)",
+      "anchors": {
+        "sound": {
+          "en": "(silent vowel carrier)",
+          "es": "(muda)",
+          "fr": "(muet)"
+        },
+        "match": "none"
+      },
+      "confusables": ["hebr.tsadi"],
+      "order": 26,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "eye",
+            "es": "ojo",
+            "fr": "œil"
+          },
+          "translit": "ayin",
+          "text": "עין",
+          "vocalized": "עַיִן"
+        }
+      ],
+      "verify": true,
+      "extra": {
+        "alphabetIndex": 16,
+        "cursive": "like a \"y\" or \"ɤ\" with the tail dipping below the line"
+      }
+    },
+    {
+      "id": "hebr.shin",
+      "kind": "letter",
+      "glyph": "ש",
+      "names": {
+        "he": "שִׁין",
+        "romanized": "shin"
+      },
+      "translit": "sh / s",
+      "translitSystems": {
+        "academy_2006": "sh / s",
+        "scholarly": "š / ś"
+      },
+      "sound": "[ʃ] with right dot (שׁ), [s] with left dot (שׂ)",
+      "anchors": {
+        "sound": {
+          "en": "SH / S",
+          "es": "SH / S",
+          "fr": "CH / S"
+        },
+        "match": "approx"
+      },
+      "confusables": [],
+      "order": 27,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "sun",
+            "es": "sol",
+            "fr": "soleil"
+          },
+          "translit": "shemesh",
+          "text": "שמש",
+          "vocalized": "שֶׁמֶשׁ"
+        }
+      ],
+      "variants": [
+        {
+          "glyph": "שׁ",
+          "translit": "sh",
+          "sound": "[ʃ]",
+          "label": "shin (dot top right)"
+        },
+        {
+          "glyph": "שׂ",
+          "translit": "s",
+          "sound": "[s]",
+          "label": "sin (dot top left)"
+        }
+      ],
+      "verify": true,
+      "extra": {
+        "alphabetIndex": 21,
+        "cursive": "a rounded \"e\"/\"C\"-like shape with an inner stroke"
+      }
+    }
+  ],
+  "teachingGroups": [
+    {
+      "id": "hebr.g.set1",
+      "label": "ו י ז ר ד",
+      "itemIds": ["hebr.vav", "hebr.yod", "hebr.zayin", "hebr.resh", "hebr.dalet"]
+    },
+    {
+      "id": "hebr.g.set2",
+      "label": "ב כ ך נ ן",
+      "itemIds": ["hebr.bet", "hebr.kaf", "hebr.final_kaf", "hebr.nun", "hebr.final_nun"]
+    },
+    {
+      "id": "hebr.g.set3",
+      "label": "ג ה ח ת א",
+      "itemIds": ["hebr.gimel", "hebr.he", "hebr.het", "hebr.tav", "hebr.alef"]
+    },
+    {
+      "id": "hebr.g.set4",
+      "label": "ל מ ם ס פ ף",
+      "itemIds": ["hebr.lamed", "hebr.mem", "hebr.final_mem", "hebr.samekh", "hebr.pe", "hebr.final_pe"]
+    },
+    {
+      "id": "hebr.g.set5",
+      "label": "צ ץ ק ט ע ש",
+      "itemIds": ["hebr.tsadi", "hebr.final_tsadi", "hebr.qof", "hebr.tet", "hebr.ayin", "hebr.shin"]
+    }
+  ]
+}

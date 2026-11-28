@@ -1,0 +1,299 @@
+/// Parses content-pack schema v1 JSON (pure Dart).
+library;
+
+import 'dart:convert';
+
+import 'model.dart';
+
+const int contentSchemaVersion = 1;
+
+/// Thrown when a pack does not match schema v1. The message names the pack
+/// and field.
+class ContentFormatException extends FormatException {
+  ContentFormatException(String pack, String field, String message) : super('$pack: $field: $message');
+}
+
+class _Reader {
+  _Reader(this.pack);
+  final String pack;
+
+  Never fail(String field, String msg) => throw ContentFormatException(pack, field, msg);
+
+  Map<String, Object?> map(Object? v, String field) {
+    if (v is Map) return v.cast<String, Object?>();
+    fail(field, 'expected an object');
+  }
+
+  Map<String, Object?> optMap(Object? v, String field) => v == null ? const {} : map(v, field);
+
+  List<Object?> list(Object? v, String field) {
+    if (v is List) return v;
+    fail(field, 'expected an array');
+  }
+
+  List<Object?> optList(Object? v, String field) => v == null ? const [] : list(v, field);
+
+  String str(Object? v, String field) {
+    if (v is String && v.isNotEmpty) return v;
+    fail(field, 'expected a non-empty string');
+  }
+
+  String? optStr(Object? v, String field) {
+    if (v == null) return null;
+    if (v is String) return v;
+    fail(field, 'expected a string');
+  }
+
+  int integer(Object? v, String field) {
+    if (v is int) return v;
+    fail(field, 'expected an integer');
+  }
+
+  int? optInt(Object? v, String field) => v == null ? null : integer(v, field);
+
+  bool flag(Object? v) => v == true;
+
+  Map<String, String> strMap(Object? v, String field) {
+    final m = optMap(v, field);
+    return {
+      for (final e in m.entries)
+        if (e.value is String) e.key: e.value as String,
+    };
+  }
+
+  Map<String, int> intMap(Object? v, String field) {
+    final m = optMap(v, field);
+    return {
+      for (final e in m.entries)
+        if (e.value is int) e.key: e.value as int,
+    };
+  }
+
+  List<String> strList(Object? v, String field) =>
+      [for (final (i, x) in optList(v, field).indexed) str(x, '$field[$i]')];
+
+  List<PackSource> sources(Object? v, String field) => [
+        for (final (i, s) in optList(v, field).indexed)
+          () {
+            final m = map(s, '$field[$i]');
+            return PackSource(
+              name: str(m['name'], '$field[$i].name'),
+              url: optStr(m['url'], '$field[$i].url'),
+              path: optStr(m['path'], '$field[$i].path'),
+              license: optStr(m['license'], '$field[$i].license'),
+            );
+          }(),
+      ];
+}
+
+Map<String, Object?> _decode(String source, String label) {
+  final Object? v;
+  try {
+    v = jsonDecode(source);
+  } on FormatException catch (e) {
+    throw ContentFormatException(label, '(file)', 'invalid JSON: ${e.message}');
+  }
+  if (v is! Map) throw ContentFormatException(label, '(file)', 'expected a JSON object');
+  final m = v.cast<String, Object?>();
+  if (m['schema'] != contentSchemaVersion) {
+    throw ContentFormatException(label, 'schema', 'unsupported schema ${m['schema']} (expected $contentSchemaVersion)');
+  }
+  return m;
+}
+
+/// Parses a script content pack from its JSON text.
+ContentPack parseContentPack(String source, {String label = 'pack'}) {
+  final root = _decode(source, label);
+  var r = _Reader(label);
+  final meta = r.map(root['pack'], 'pack');
+  final id = r.str(meta['id'], 'pack.id');
+  r = _Reader(id);
+  final scriptId = r.str(meta['scriptId'], 'pack.scriptId');
+  final iso = r.str(meta['script'], 'pack.script');
+  final licenses = r.strList(meta['licenses'], 'pack.licenses');
+  if (licenses.isEmpty) r.fail('pack.licenses', 'at least one licence required');
+
+  final items = <Item>[];
+  final canonicalOf = <String, String>{};
+  for (final (i, raw) in r.list(root['items'], 'items').indexed) {
+    final f = 'items[$i]';
+    final m = r.map(raw, f);
+    final localId = r.str(m['id'], '$f.id');
+    final sharedId = r.optStr(m['sharedId'], '$f.sharedId');
+    final canonical = sharedId ?? localId;
+    if (canonicalOf.containsKey(localId)) r.fail('$f.id', 'duplicate id $localId');
+    canonicalOf[localId] = canonical;
+    final anchors = r.optMap(m['anchors'], '$f.anchors');
+    items.add(Item(
+      id: canonical,
+      localIds: {localId},
+      packIds: {id},
+      scriptIds: {scriptId},
+      kind: r.optStr(m['kind'], '$f.kind') ?? 'letter',
+      glyph: r.str(m['glyph'], '$f.glyph'),
+      order: r.integer(m['order'], '$f.order'),
+      forms: r.strMap(m['forms'], '$f.forms'),
+      names: r.strMap(m['names'], '$f.names'),
+      meanings: r.strMap(m['meanings'], '$f.meanings'),
+      translit: r.optStr(m['translit'], '$f.translit'),
+      translitSystems: r.strMap(m['translitSystems'], '$f.translitSystems'),
+      sound: r.optStr(m['sound'], '$f.sound'),
+      anchors: anchors.isEmpty
+          ? Anchors.empty
+          : Anchors(
+              sound: r.strMap(anchors['sound'], '$f.anchors.sound'),
+              match: r.optStr(anchors['match'], '$f.anchors.match'),
+              relation: r.optStr(anchors['relation'], '$f.anchors.relation'),
+              shapeItem: r.optStr(anchors['shapeItem'], '$f.anchors.shapeItem'),
+              soundItem: r.optStr(anchors['soundItem'], '$f.anchors.soundItem'),
+            ),
+      falseFriendOf: r.optStr(m['falseFriendOf'], '$f.falseFriendOf'),
+      finalFormOf: r.optStr(m['finalFormOf'], '$f.finalFormOf'),
+      counterpart: r.optStr(m['counterpart'], '$f.counterpart'),
+      hanziLink: r.optStr(m['hanziLink'], '$f.hanziLink'),
+      confusables: r.strList(m['confusables'], '$f.confusables'),
+      strokeCount: r.optInt(m['strokeCount'], '$f.strokeCount'),
+      strokeCounts: r.intMap(m['strokeCounts'], '$f.strokeCounts'),
+      extended: r.flag(m['extended']),
+      verify: r.flag(m['verify']),
+      examples: [
+        for (final (j, e) in r.optList(m['examples'], '$f.examples').indexed)
+          () {
+            final em = r.map(e, '$f.examples[$j]');
+            return Example(
+              text: r.str(em['text'], '$f.examples[$j].text'),
+              translit: r.optStr(em['translit'], '$f.examples[$j].translit'),
+              reading: r.optStr(em['reading'], '$f.examples[$j].reading'),
+              vocalized: r.optStr(em['vocalized'], '$f.examples[$j].vocalized'),
+              lang: r.optStr(em['lang'], '$f.examples[$j].lang'),
+              script: r.optStr(em['script'], '$f.examples[$j].script'),
+              meanings: r.strMap(em['meanings'], '$f.examples[$j].meanings'),
+            );
+          }(),
+      ],
+      variants: [
+        for (final (j, v) in r.optList(m['variants'], '$f.variants').indexed)
+          () {
+            final vm = r.map(v, '$f.variants[$j]');
+            return Variant(
+              glyph: r.str(vm['glyph'], '$f.variants[$j].glyph'),
+              label: r.optStr(vm['label'], '$f.variants[$j].label'),
+              translit: r.optStr(vm['translit'], '$f.variants[$j].translit'),
+              sound: r.optStr(vm['sound'], '$f.variants[$j].sound'),
+              forms: r.strMap(vm['forms'], '$f.variants[$j].forms'),
+            );
+          }(),
+      ],
+      notes: r.strList(m['notes'], '$f.notes'),
+      extra: r.optMap(m['extra'], '$f.extra'),
+    ));
+  }
+
+  final groups = <TeachingGroup>[];
+  for (final (i, raw) in r.optList(root['teachingGroups'], 'teachingGroups').indexed) {
+    final f = 'teachingGroups[$i]';
+    final m = r.map(raw, f);
+    final ids = <String>[];
+    for (final (j, x) in r.list(m['itemIds'], '$f.itemIds').indexed) {
+      final local = r.str(x, '$f.itemIds[$j]');
+      final c = canonicalOf[local];
+      if (c == null) r.fail('$f.itemIds[$j]', 'unknown item $local');
+      ids.add(c);
+    }
+    groups.add(TeachingGroup(
+      id: r.str(m['id'], '$f.id'),
+      label: r.optStr(m['label'], '$f.label') ?? '',
+      packId: id,
+      itemIds: ids,
+    ));
+  }
+
+  return ContentPack(
+    id: id,
+    version: r.optInt(meta['version'], 'pack.version') ?? 1,
+    role: meta['role'] == 'reference' ? PackRole.reference : PackRole.target,
+    scriptId: scriptId,
+    script: iso,
+    lang: r.str(meta['lang'], 'pack.lang'),
+    languages: r.strList(meta['languages'], 'pack.languages'),
+    direction: parseDirection(r.str(meta['direction'], 'pack.direction')),
+    name: r.strMap(meta['name'], 'pack.name'),
+    nativeName: r.optStr(meta['nativeName'], 'pack.nativeName') ?? id,
+    scriptName: r.strMap(meta['scriptName'], 'pack.scriptName'),
+    scriptNativeName: r.optStr(meta['scriptNativeName'], 'pack.scriptNativeName') ?? scriptId,
+    sources: r.sources(meta['sources'], 'pack.sources'),
+    licenses: licenses,
+    items: items,
+    teachingGroups: groups,
+  );
+}
+
+/// Parses the interest-domains pack.
+DomainsPack parseDomainsPack(String source, {String label = 'domains'}) {
+  final root = _decode(source, label);
+  final r = _Reader(label);
+  final meta = r.map(root['pack'], 'pack');
+  final licenses = r.strList(meta['licenses'], 'pack.licenses');
+  if (licenses.isEmpty) r.fail('pack.licenses', 'at least one licence required');
+  final domains = <Domain>[];
+  for (final (i, raw) in r.list(root['domains'], 'domains').indexed) {
+    final f = 'domains[$i]';
+    final m = r.map(raw, f);
+    domains.add(Domain(
+      id: r.str(m['id'], '$f.id'),
+      kind: r.optStr(m['kind'], '$f.kind') ?? 'generic',
+      name: r.strMap(m['name'], '$f.name'),
+      words: [
+        for (final (j, w) in r.list(m['words'], '$f.words').indexed)
+          () {
+            final wm = r.map(w, '$f.words[$j]');
+            final sp = r.optMap(wm['spellings'], '$f.words[$j].spellings');
+            return DomainWord(
+              id: r.str(wm['id'], '$f.words[$j].id'),
+              meanings: r.strMap(wm['meanings'], '$f.words[$j].meanings'),
+              spellings: {for (final e in sp.entries) e.key: r.map(e.value, '$f.words[$j].spellings.${e.key}')},
+              letters: r.intMap(wm['letters'], '$f.words[$j].letters'),
+            );
+          }(),
+      ],
+    ));
+  }
+  final sw = r.optMap(root['shortWords'], 'shortWords');
+  return DomainsPack(
+    version: r.optInt(meta['version'], 'pack.version') ?? 1,
+    name: r.strMap(meta['name'], 'pack.name'),
+    sources: r.sources(meta['sources'], 'pack.sources'),
+    licenses: licenses,
+    domains: domains,
+    shortWords: {
+      for (final e in sw.entries)
+        e.key: [for (final (i, x) in r.list(e.value, 'shortWords.${e.key}').indexed) r.map(x, 'shortWords.${e.key}[$i]')],
+    },
+  );
+}
+
+/// Entry of `assets/content/index.json`.
+class PackIndexEntry {
+  const PackIndexEntry({required this.id, required this.file, required this.kind});
+  final String id;
+  final String file;
+
+  /// script | domains.
+  final String kind;
+}
+
+List<PackIndexEntry> parsePackIndex(String source) {
+  final root = _decode(source, 'index.json');
+  final r = _Reader('index.json');
+  return [
+    for (final (i, raw) in r.list(root['packs'], 'packs').indexed)
+      () {
+        final m = r.map(raw, 'packs[$i]');
+        return PackIndexEntry(
+          id: r.str(m['id'], 'packs[$i].id'),
+          file: r.str(m['file'], 'packs[$i].file'),
+          kind: r.optStr(m['kind'], 'packs[$i].kind') ?? 'script',
+        );
+      }(),
+  ];
+}

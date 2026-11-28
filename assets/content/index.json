@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "packs": [
+    {
+      "id": "latin",
+      "kind": "script",
+      "file": "latin.json"
+    },
+    {
+      "id": "cyrl-ru",
+      "kind": "script",
+      "file": "cyrl-ru.json"
+    },
+    {
+      "id": "arab",
+      "kind": "script",
+      "file": "arab.json"
+    },
+    {
+      "id": "hans",
+      "kind": "script",
+      "file": "hans.json"
+    },
+    {
+      "id": "hant",
+      "kind": "script",
+      "file": "hant.json"
+    },
+    {
+      "id": "hira",
+      "kind": "script",
+      "file": "hira.json"
+    },
+    {
+      "id": "kana",
+      "kind": "script",
+      "file": "kana.json"
+    },
+    {
+      "id": "jpan-kanji",
+      "kind": "script",
+      "file": "jpan-kanji.json"
+    },
+    {
+      "id": "hebr",
+      "kind": "script",
+      "file": "hebr.json"
+    },
+    {
+      "id": "deva-hi",
+      "kind": "script",
+      "file": "deva-hi.json"
+    },
+    {
+      "id": "domains",
+      "kind": "domains",
+      "file": "domains.json"
+    }
+  ]
+}

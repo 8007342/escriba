@@ -1,0 +1,1923 @@
+{
+  "schema": 1,
+  "pack": {
+    "id": "arab",
+    "version": 1,
+    "role": "target",
+    "scriptId": "arab",
+    "script": "Arab",
+    "lang": "ar",
+    "direction": "rtl",
+    "name": {
+      "en": "Arabic",
+      "es": "Árabe",
+      "fr": "Arabe"
+    },
+    "nativeName": "العربية",
+    "scriptName": {
+      "en": "Arabic",
+      "es": "Árabe",
+      "fr": "Arabe"
+    },
+    "scriptNativeName": "العربية",
+    "sources": [
+      {
+        "name": "escriba research content seed (original compilation)",
+        "license": "GPL-3.0-only",
+        "path": "docs/research/content-seed"
+      },
+      {
+        "name": "Unicode Character Database 16.0 (code points and names)",
+        "license": "Unicode-3.0",
+        "url": "https://www.unicode.org/ucd/"
+      },
+      {
+        "name": "DIN 31635"
+      }
+    ],
+    "licenses": ["GPL-3.0-only", "Unicode-3.0"]
+  },
+  "items": [
+    {
+      "id": "arab.alef",
+      "kind": "letter",
+      "glyph": "ا",
+      "forms": {
+        "final": "‍ا",
+        "isolated": "ا"
+      },
+      "names": {
+        "ar": "ألف",
+        "romanized": "alif"
+      },
+      "translit": "ā / a",
+      "translitSystems": {
+        "din31635": "ā",
+        "simple": "ā / a"
+      },
+      "sound": "/aː/ (also seat of hamza)",
+      "anchors": {
+        "sound": {
+          "en": "A",
+          "es": "a",
+          "fr": "a"
+        },
+        "match": "approx"
+      },
+      "confusables": [],
+      "order": 1,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "lion",
+            "es": "león",
+            "fr": "lion"
+          },
+          "translit": "asad",
+          "text": "أسد",
+          "vocalized": "أَسَد"
+        }
+      ],
+      "verify": false,
+      "notes": ["Long vowel /aː/ or a silent carrier for hamza (أ إ). Never joins to the following letter."],
+      "extra": {
+        "alphabetIndex": 1,
+        "connectsLeft": false,
+        "dots": {
+          "count": 0,
+          "position": "none"
+        },
+        "shapeFamily": "alif"
+      }
+    },
+    {
+      "id": "arab.beh",
+      "kind": "letter",
+      "glyph": "ب",
+      "forms": {
+        "final": "‍ب",
+        "initial": "ب‍",
+        "isolated": "ب",
+        "medial": "‍ب‍"
+      },
+      "names": {
+        "ar": "باء",
+        "romanized": "bāʾ"
+      },
+      "translit": "b",
+      "translitSystems": {
+        "din31635": "b",
+        "simple": "b"
+      },
+      "sound": "/b/",
+      "anchors": {
+        "sound": {
+          "en": "B",
+          "es": "b",
+          "fr": "b"
+        },
+        "match": "exact",
+        "soundItem": "latin.b"
+      },
+      "confusables": ["arab.teh", "arab.theh", "arab.noon", "arab.yeh"],
+      "order": 2,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "door",
+            "es": "puerta",
+            "fr": "porte"
+          },
+          "translit": "bāb",
+          "text": "باب",
+          "vocalized": "بَاب"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "alphabetIndex": 2,
+        "connectsLeft": true,
+        "dots": {
+          "count": 1,
+          "position": "below"
+        },
+        "shapeFamily": "ba"
+      }
+    },
+    {
+      "id": "arab.teh",
+      "kind": "letter",
+      "glyph": "ت",
+      "forms": {
+        "final": "‍ت",
+        "initial": "ت‍",
+        "isolated": "ت",
+        "medial": "‍ت‍"
+      },
+      "names": {
+        "ar": "تاء",
+        "romanized": "tāʾ"
+      },
+      "translit": "t",
+      "translitSystems": {
+        "din31635": "t",
+        "simple": "t"
+      },
+      "sound": "/t/",
+      "anchors": {
+        "sound": {
+          "en": "T",
+          "es": "t",
+          "fr": "t"
+        },
+        "match": "exact",
+        "soundItem": "latin.t"
+      },
+      "confusables": ["arab.beh", "arab.theh", "arab.noon", "arab.yeh"],
+      "order": 3,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "dates (fruit)",
+            "es": "dátiles",
+            "fr": "dattes"
+          },
+          "translit": "tamr",
+          "text": "تمر",
+          "vocalized": "تَمْر"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "alphabetIndex": 3,
+        "connectsLeft": true,
+        "dots": {
+          "count": 2,
+          "position": "above"
+        },
+        "shapeFamily": "ba"
+      }
+    },
+    {
+      "id": "arab.theh",
+      "kind": "letter",
+      "glyph": "ث",
+      "forms": {
+        "final": "‍ث",
+        "initial": "ث‍",
+        "isolated": "ث",
+        "medial": "‍ث‍"
+      },
+      "names": {
+        "ar": "ثاء",
+        "romanized": "thāʾ"
+      },
+      "translit": "th",
+      "translitSystems": {
+        "din31635": "ṯ",
+        "simple": "th"
+      },
+      "sound": "/θ/",
+      "anchors": {
+        "sound": {
+          "en": "TH (think)",
+          "es": "Z/C (castellano: zapato)",
+          "fr": "s (approx.)"
+        },
+        "match": "approx"
+      },
+      "confusables": ["arab.beh", "arab.teh", "arab.noon", "arab.yeh"],
+      "order": 4,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "fox",
+            "es": "zorro",
+            "fr": "renard"
+          },
+          "translit": "thaʿlab",
+          "text": "ثعلب",
+          "vocalized": "ثَعْلَب"
+        }
+      ],
+      "verify": false,
+      "notes": ["English \"th\" in \"think\"; Castilian Spanish z/ce/ci is the same sound."],
+      "extra": {
+        "alphabetIndex": 4,
+        "connectsLeft": true,
+        "dots": {
+          "count": 3,
+          "position": "above"
+        },
+        "shapeFamily": "ba"
+      }
+    },
+    {
+      "id": "arab.noon",
+      "kind": "letter",
+      "glyph": "ن",
+      "forms": {
+        "final": "‍ن",
+        "initial": "ن‍",
+        "isolated": "ن",
+        "medial": "‍ن‍"
+      },
+      "names": {
+        "ar": "نون",
+        "romanized": "nūn"
+      },
+      "translit": "n",
+      "translitSystems": {
+        "din31635": "n",
+        "simple": "n"
+      },
+      "sound": "/n/",
+      "anchors": {
+        "sound": {
+          "en": "N",
+          "es": "n",
+          "fr": "n"
+        },
+        "match": "exact",
+        "soundItem": "latin.n"
+      },
+      "confusables": ["arab.beh", "arab.teh", "arab.theh", "arab.yeh"],
+      "order": 5,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "fire",
+            "es": "fuego",
+            "fr": "feu"
+          },
+          "translit": "nār",
+          "text": "نار",
+          "vocalized": "نَار"
+        }
+      ],
+      "verify": false,
+      "notes": ["Initial/medial forms share the ba body; isolated/final is a deeper bowl."],
+      "extra": {
+        "alphabetIndex": 25,
+        "connectsLeft": true,
+        "dots": {
+          "count": 1,
+          "position": "above"
+        },
+        "shapeFamily": "ba"
+      }
+    },
+    {
+      "id": "arab.yeh",
+      "kind": "letter",
+      "glyph": "ي",
+      "forms": {
+        "final": "‍ي",
+        "initial": "ي‍",
+        "isolated": "ي",
+        "medial": "‍ي‍"
+      },
+      "names": {
+        "ar": "ياء",
+        "romanized": "yāʾ"
+      },
+      "translit": "y / ī",
+      "translitSystems": {
+        "din31635": "y / ī",
+        "simple": "y / ī"
+      },
+      "sound": "/j/, /iː/",
+      "anchors": {
+        "sound": {
+          "en": "Y",
+          "es": "Y / I",
+          "fr": "Y / I"
+        },
+        "match": "approx",
+        "soundItem": "latin.y"
+      },
+      "confusables": ["arab.beh", "arab.teh", "arab.theh", "arab.noon"],
+      "order": 6,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "hand",
+            "es": "mano",
+            "fr": "main"
+          },
+          "translit": "yad",
+          "text": "يد",
+          "vocalized": "يَد"
+        }
+      ],
+      "verify": false,
+      "notes": ["Initial/medial forms share the ba body (two dots below). Egyptian usage often drops the final dots (= ى)."],
+      "extra": {
+        "alphabetIndex": 28,
+        "connectsLeft": true,
+        "dots": {
+          "count": 2,
+          "position": "below"
+        },
+        "shapeFamily": "ba"
+      }
+    },
+    {
+      "id": "arab.dal",
+      "kind": "letter",
+      "glyph": "د",
+      "forms": {
+        "final": "‍د",
+        "isolated": "د"
+      },
+      "names": {
+        "ar": "دال",
+        "romanized": "dāl"
+      },
+      "translit": "d",
+      "translitSystems": {
+        "din31635": "d",
+        "simple": "d"
+      },
+      "sound": "/d/",
+      "anchors": {
+        "sound": {
+          "en": "D",
+          "es": "d",
+          "fr": "d"
+        },
+        "match": "exact",
+        "soundItem": "latin.d"
+      },
+      "confusables": ["arab.thal"],
+      "order": 7,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "bear",
+            "es": "oso",
+            "fr": "ours"
+          },
+          "translit": "dubb",
+          "text": "دب",
+          "vocalized": "دُبّ"
+        }
+      ],
+      "verify": false,
+      "notes": ["Non-connector."],
+      "extra": {
+        "alphabetIndex": 8,
+        "connectsLeft": false,
+        "dots": {
+          "count": 0,
+          "position": "none"
+        },
+        "shapeFamily": "dal"
+      }
+    },
+    {
+      "id": "arab.thal",
+      "kind": "letter",
+      "glyph": "ذ",
+      "forms": {
+        "final": "‍ذ",
+        "isolated": "ذ"
+      },
+      "names": {
+        "ar": "ذال",
+        "romanized": "dhāl"
+      },
+      "translit": "dh",
+      "translitSystems": {
+        "din31635": "ḏ",
+        "simple": "dh"
+      },
+      "sound": "/ð/",
+      "anchors": {
+        "sound": {
+          "en": "TH (this)",
+          "es": "D (nada, entre vocales)",
+          "fr": "z (approx.)"
+        },
+        "match": "approx"
+      },
+      "confusables": ["arab.dal"],
+      "order": 8,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "gold",
+            "es": "oro",
+            "fr": "or"
+          },
+          "translit": "dhahab",
+          "text": "ذهب",
+          "vocalized": "ذَهَب"
+        }
+      ],
+      "verify": false,
+      "notes": ["Non-connector. English \"th\" in \"this\"; Spanish intervocalic d."],
+      "extra": {
+        "alphabetIndex": 9,
+        "connectsLeft": false,
+        "dots": {
+          "count": 1,
+          "position": "above"
+        },
+        "shapeFamily": "dal"
+      }
+    },
+    {
+      "id": "arab.reh",
+      "kind": "letter",
+      "glyph": "ر",
+      "forms": {
+        "final": "‍ر",
+        "isolated": "ر"
+      },
+      "names": {
+        "ar": "راء",
+        "romanized": "rāʾ"
+      },
+      "translit": "r",
+      "translitSystems": {
+        "din31635": "r",
+        "simple": "r"
+      },
+      "sound": "/r/ (tap/trill)",
+      "anchors": {
+        "sound": {
+          "en": "R (rolled)",
+          "es": "R / RR",
+          "fr": "R (roulé)"
+        },
+        "match": "approx",
+        "soundItem": "latin.r"
+      },
+      "confusables": ["arab.zain"],
+      "order": 9,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "man",
+            "es": "hombre",
+            "fr": "homme"
+          },
+          "translit": "rajul",
+          "text": "رجل",
+          "vocalized": "رَجُل"
+        }
+      ],
+      "verify": false,
+      "notes": ["Non-connector. Spanish r is a near-exact match."],
+      "extra": {
+        "alphabetIndex": 10,
+        "connectsLeft": false,
+        "dots": {
+          "count": 0,
+          "position": "none"
+        },
+        "shapeFamily": "ra"
+      }
+    },
+    {
+      "id": "arab.zain",
+      "kind": "letter",
+      "glyph": "ز",
+      "forms": {
+        "final": "‍ز",
+        "isolated": "ز"
+      },
+      "names": {
+        "ar": "زاي",
+        "romanized": "zāy"
+      },
+      "translit": "z",
+      "translitSystems": {
+        "din31635": "z",
+        "simple": "z"
+      },
+      "sound": "/z/",
+      "anchors": {
+        "sound": {
+          "en": "Z",
+          "es": "Z (sonora, approx.)",
+          "fr": "z"
+        },
+        "match": "exact",
+        "soundItem": "latin.z"
+      },
+      "confusables": ["arab.reh"],
+      "order": 10,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "oil",
+            "es": "aceite",
+            "fr": "huile"
+          },
+          "translit": "zayt",
+          "text": "زيت",
+          "vocalized": "زَيْت"
+        }
+      ],
+      "verify": false,
+      "notes": ["Non-connector. Also called zayn."],
+      "extra": {
+        "alphabetIndex": 11,
+        "connectsLeft": false,
+        "dots": {
+          "count": 1,
+          "position": "above"
+        },
+        "shapeFamily": "ra"
+      }
+    },
+    {
+      "id": "arab.waw",
+      "kind": "letter",
+      "glyph": "و",
+      "forms": {
+        "final": "‍و",
+        "isolated": "و"
+      },
+      "names": {
+        "ar": "واو",
+        "romanized": "wāw"
+      },
+      "translit": "w / ū",
+      "translitSystems": {
+        "din31635": "w / ū",
+        "simple": "w / ū"
+      },
+      "sound": "/w/, /uː/",
+      "anchors": {
+        "sound": {
+          "en": "W",
+          "es": "U (hueso)",
+          "fr": "OU"
+        },
+        "match": "approx",
+        "soundItem": "latin.w"
+      },
+      "confusables": [],
+      "order": 11,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "rose (flower)",
+            "es": "rosa",
+            "fr": "rose"
+          },
+          "translit": "warda",
+          "text": "وردة",
+          "vocalized": "وَرْدَة"
+        }
+      ],
+      "verify": false,
+      "notes": ["Non-connector. Consonant /w/ or long vowel /uː/."],
+      "extra": {
+        "alphabetIndex": 27,
+        "connectsLeft": false,
+        "dots": {
+          "count": 0,
+          "position": "none"
+        },
+        "shapeFamily": "waw"
+      }
+    },
+    {
+      "id": "arab.jeem",
+      "kind": "letter",
+      "glyph": "ج",
+      "forms": {
+        "final": "‍ج",
+        "initial": "ج‍",
+        "isolated": "ج",
+        "medial": "‍ج‍"
+      },
+      "names": {
+        "ar": "جيم",
+        "romanized": "jīm"
+      },
+      "translit": "j",
+      "translitSystems": {
+        "din31635": "ǧ (ISO 233: ǧ; some: j)",
+        "simple": "j"
+      },
+      "sound": "/d͡ʒ/ (Egypt: /g/)",
+      "anchors": {
+        "sound": {
+          "en": "J (jam)",
+          "es": "Y/CH (aprox., \"yo\" enfático)",
+          "fr": "DJ (djinn)"
+        },
+        "match": "approx",
+        "soundItem": "latin.j"
+      },
+      "confusables": ["arab.hah", "arab.khah"],
+      "order": 12,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "camel",
+            "es": "camello",
+            "fr": "chameau"
+          },
+          "translit": "jamal",
+          "text": "جمل",
+          "vocalized": "جَمَل"
+        }
+      ],
+      "verify": false,
+      "notes": ["Pronounced /g/ in Egyptian Arabic, /ʒ/ in much of the Levant and Maghreb."],
+      "extra": {
+        "alphabetIndex": 5,
+        "connectsLeft": true,
+        "dots": {
+          "count": 1,
+          "position": "below"
+        },
+        "shapeFamily": "jim"
+      }
+    },
+    {
+      "id": "arab.hah",
+      "kind": "letter",
+      "glyph": "ح",
+      "forms": {
+        "final": "‍ح",
+        "initial": "ح‍",
+        "isolated": "ح",
+        "medial": "‍ح‍"
+      },
+      "names": {
+        "ar": "حاء",
+        "romanized": "ḥāʾ"
+      },
+      "translit": "ḥ (h)",
+      "translitSystems": {
+        "din31635": "ḥ",
+        "simple": "ḥ (h)"
+      },
+      "sound": "/ħ/",
+      "anchors": {
+        "sound": {
+          "en": "H (breathy)",
+          "es": "J (suave)",
+          "fr": "H (aspiré)"
+        },
+        "match": "none"
+      },
+      "confusables": ["arab.jeem", "arab.khah"],
+      "order": 13,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "milk",
+            "es": "leche",
+            "fr": "lait"
+          },
+          "translit": "ḥalīb",
+          "text": "حليب",
+          "vocalized": "حَلِيب"
+        }
+      ],
+      "verify": false,
+      "notes": ["Voiceless pharyngeal fricative; no Latin equivalent. Show H as the nearest anchor but mark as \"new sound\"."],
+      "extra": {
+        "alphabetIndex": 6,
+        "connectsLeft": true,
+        "dots": {
+          "count": 0,
+          "position": "none"
+        },
+        "shapeFamily": "jim"
+      }
+    },
+    {
+      "id": "arab.khah",
+      "kind": "letter",
+      "glyph": "خ",
+      "forms": {
+        "final": "‍خ",
+        "initial": "خ‍",
+        "isolated": "خ",
+        "medial": "‍خ‍"
+      },
+      "names": {
+        "ar": "خاء",
+        "romanized": "khāʾ"
+      },
+      "translit": "kh",
+      "translitSystems": {
+        "din31635": "ḫ",
+        "simple": "kh"
+      },
+      "sound": "/x/",
+      "anchors": {
+        "sound": {
+          "en": "KH (Scottish loch)",
+          "es": "J (jamón)",
+          "fr": "R (approx., gorge)"
+        },
+        "match": "approx"
+      },
+      "confusables": ["arab.jeem", "arab.hah"],
+      "order": 14,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "bread",
+            "es": "pan",
+            "fr": "pain"
+          },
+          "translit": "khubz",
+          "text": "خبز",
+          "vocalized": "خُبْز"
+        }
+      ],
+      "verify": false,
+      "notes": ["Spanish j/ge/gi is an excellent anchor."],
+      "extra": {
+        "alphabetIndex": 7,
+        "connectsLeft": true,
+        "dots": {
+          "count": 1,
+          "position": "above"
+        },
+        "shapeFamily": "jim"
+      }
+    },
+    {
+      "id": "arab.seen",
+      "kind": "letter",
+      "glyph": "س",
+      "forms": {
+        "final": "‍س",
+        "initial": "س‍",
+        "isolated": "س",
+        "medial": "‍س‍"
+      },
+      "names": {
+        "ar": "سين",
+        "romanized": "sīn"
+      },
+      "translit": "s",
+      "translitSystems": {
+        "din31635": "s",
+        "simple": "s"
+      },
+      "sound": "/s/",
+      "anchors": {
+        "sound": {
+          "en": "S",
+          "es": "s",
+          "fr": "s"
+        },
+        "match": "exact",
+        "soundItem": "latin.s"
+      },
+      "confusables": ["arab.sheen"],
+      "order": 15,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "fish",
+            "es": "pescado",
+            "fr": "poisson"
+          },
+          "translit": "samak",
+          "text": "سمك",
+          "vocalized": "سَمَك"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "alphabetIndex": 12,
+        "connectsLeft": true,
+        "dots": {
+          "count": 0,
+          "position": "none"
+        },
+        "shapeFamily": "sin"
+      }
+    },
+    {
+      "id": "arab.sheen",
+      "kind": "letter",
+      "glyph": "ش",
+      "forms": {
+        "final": "‍ش",
+        "initial": "ش‍",
+        "isolated": "ش",
+        "medial": "‍ش‍"
+      },
+      "names": {
+        "ar": "شين",
+        "romanized": "shīn"
+      },
+      "translit": "sh",
+      "translitSystems": {
+        "din31635": "š",
+        "simple": "sh"
+      },
+      "sound": "/ʃ/",
+      "anchors": {
+        "sound": {
+          "en": "SH",
+          "es": "SH (approx. CH)",
+          "fr": "CH (chat)"
+        },
+        "match": "approx"
+      },
+      "confusables": ["arab.seen"],
+      "order": 16,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "sun",
+            "es": "sol",
+            "fr": "soleil"
+          },
+          "translit": "shams",
+          "text": "شمس",
+          "vocalized": "شَمْس"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "alphabetIndex": 13,
+        "connectsLeft": true,
+        "dots": {
+          "count": 3,
+          "position": "above"
+        },
+        "shapeFamily": "sin"
+      }
+    },
+    {
+      "id": "arab.sad",
+      "kind": "letter",
+      "glyph": "ص",
+      "forms": {
+        "final": "‍ص",
+        "initial": "ص‍",
+        "isolated": "ص",
+        "medial": "‍ص‍"
+      },
+      "names": {
+        "ar": "صاد",
+        "romanized": "ṣād"
+      },
+      "translit": "ṣ",
+      "translitSystems": {
+        "din31635": "ṣ",
+        "simple": "ṣ"
+      },
+      "sound": "/sˤ/",
+      "anchors": {
+        "sound": {
+          "en": "S (emphatic)",
+          "es": "S (enfática)",
+          "fr": "S (emphatique)"
+        },
+        "match": "approx"
+      },
+      "confusables": ["arab.dad"],
+      "order": 17,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "falcon",
+            "es": "halcón",
+            "fr": "faucon"
+          },
+          "translit": "ṣaqr",
+          "text": "صقر",
+          "vocalized": "صَقْر"
+        }
+      ],
+      "verify": false,
+      "notes": ["Emphatic (pharyngealized) s; darkens neighbouring vowels."],
+      "extra": {
+        "alphabetIndex": 14,
+        "connectsLeft": true,
+        "dots": {
+          "count": 0,
+          "position": "none"
+        },
+        "shapeFamily": "sad"
+      }
+    },
+    {
+      "id": "arab.dad",
+      "kind": "letter",
+      "glyph": "ض",
+      "forms": {
+        "final": "‍ض",
+        "initial": "ض‍",
+        "isolated": "ض",
+        "medial": "‍ض‍"
+      },
+      "names": {
+        "ar": "ضاد",
+        "romanized": "ḍād"
+      },
+      "translit": "ḍ",
+      "translitSystems": {
+        "din31635": "ḍ",
+        "simple": "ḍ"
+      },
+      "sound": "/dˤ/",
+      "anchors": {
+        "sound": {
+          "en": "D (emphatic)",
+          "es": "D (enfática)",
+          "fr": "D (emphatique)"
+        },
+        "match": "approx"
+      },
+      "confusables": ["arab.sad"],
+      "order": 18,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "frog",
+            "es": "rana",
+            "fr": "grenouille"
+          },
+          "translit": "ḍifdaʿ",
+          "text": "ضفدع",
+          "vocalized": "ضِفْدَع"
+        }
+      ],
+      "verify": false,
+      "notes": ["Arabic is called \"the language of ḍād\"."],
+      "extra": {
+        "alphabetIndex": 15,
+        "connectsLeft": true,
+        "dots": {
+          "count": 1,
+          "position": "above"
+        },
+        "shapeFamily": "sad"
+      }
+    },
+    {
+      "id": "arab.tah",
+      "kind": "letter",
+      "glyph": "ط",
+      "forms": {
+        "final": "‍ط",
+        "initial": "ط‍",
+        "isolated": "ط",
+        "medial": "‍ط‍"
+      },
+      "names": {
+        "ar": "طاء",
+        "romanized": "ṭāʾ"
+      },
+      "translit": "ṭ",
+      "translitSystems": {
+        "din31635": "ṭ",
+        "simple": "ṭ"
+      },
+      "sound": "/tˤ/",
+      "anchors": {
+        "sound": {
+          "en": "T (emphatic)",
+          "es": "T (enfática)",
+          "fr": "T (emphatique)"
+        },
+        "match": "approx"
+      },
+      "confusables": ["arab.zah"],
+      "order": 19,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "doctor",
+            "es": "médico",
+            "fr": "médecin"
+          },
+          "translit": "ṭabīb",
+          "text": "طبيب",
+          "vocalized": "طَبِيب"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "alphabetIndex": 16,
+        "connectsLeft": true,
+        "dots": {
+          "count": 0,
+          "position": "none"
+        },
+        "shapeFamily": "ta"
+      }
+    },
+    {
+      "id": "arab.zah",
+      "kind": "letter",
+      "glyph": "ظ",
+      "forms": {
+        "final": "‍ظ",
+        "initial": "ظ‍",
+        "isolated": "ظ",
+        "medial": "‍ظ‍"
+      },
+      "names": {
+        "ar": "ظاء",
+        "romanized": "ẓāʾ"
+      },
+      "translit": "ẓ",
+      "translitSystems": {
+        "din31635": "ẓ (also ḏ̣)",
+        "simple": "ẓ"
+      },
+      "sound": "/ðˤ/ (often [zˤ])",
+      "anchors": {
+        "sound": {
+          "en": "TH/Z (emphatic)",
+          "es": "Z/D (enfática)",
+          "fr": "Z (emphatique)"
+        },
+        "match": "approx"
+      },
+      "confusables": ["arab.tah"],
+      "order": 20,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "envelope",
+            "es": "sobre",
+            "fr": "enveloppe"
+          },
+          "translit": "ẓarf",
+          "text": "ظرف",
+          "vocalized": "ظَرْف"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "alphabetIndex": 17,
+        "connectsLeft": true,
+        "dots": {
+          "count": 1,
+          "position": "above"
+        },
+        "shapeFamily": "ta"
+      }
+    },
+    {
+      "id": "arab.ain",
+      "kind": "letter",
+      "glyph": "ع",
+      "forms": {
+        "final": "‍ع",
+        "initial": "ع‍",
+        "isolated": "ع",
+        "medial": "‍ع‍"
+      },
+      "names": {
+        "ar": "عين",
+        "romanized": "ʿayn"
+      },
+      "translit": "ʿ (')",
+      "translitSystems": {
+        "din31635": "ʿ",
+        "simple": "ʿ (')"
+      },
+      "sound": "/ʕ/",
+      "anchors": {
+        "sound": {
+          "en": "(none)",
+          "es": "(ninguna)",
+          "fr": "(aucune)"
+        },
+        "match": "none"
+      },
+      "confusables": ["arab.ghain"],
+      "order": 21,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "eye",
+            "es": "ojo",
+            "fr": "œil"
+          },
+          "translit": "ʿayn",
+          "text": "عين",
+          "vocalized": "عَيْن"
+        }
+      ],
+      "verify": false,
+      "notes": ["Voiced pharyngeal; no Latin anchor. Teach as a new sound; the letter name itself means \"eye\"."],
+      "extra": {
+        "alphabetIndex": 18,
+        "connectsLeft": true,
+        "dots": {
+          "count": 0,
+          "position": "none"
+        },
+        "shapeFamily": "ayn"
+      }
+    },
+    {
+      "id": "arab.ghain",
+      "kind": "letter",
+      "glyph": "غ",
+      "forms": {
+        "final": "‍غ",
+        "initial": "غ‍",
+        "isolated": "غ",
+        "medial": "‍غ‍"
+      },
+      "names": {
+        "ar": "غين",
+        "romanized": "ghayn"
+      },
+      "translit": "gh",
+      "translitSystems": {
+        "din31635": "ġ",
+        "simple": "gh"
+      },
+      "sound": "/ɣ/",
+      "anchors": {
+        "sound": {
+          "en": "GH (approx. gargled R)",
+          "es": "G (lago, suave)",
+          "fr": "R (Paris)"
+        },
+        "match": "approx"
+      },
+      "confusables": ["arab.ain"],
+      "order": 22,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "gazelle",
+            "es": "gacela",
+            "fr": "gazelle"
+          },
+          "translit": "ghazāl",
+          "text": "غزال",
+          "vocalized": "غَزَال"
+        }
+      ],
+      "verify": false,
+      "notes": ["French uvular r is a good anchor."],
+      "extra": {
+        "alphabetIndex": 19,
+        "connectsLeft": true,
+        "dots": {
+          "count": 1,
+          "position": "above"
+        },
+        "shapeFamily": "ayn"
+      }
+    },
+    {
+      "id": "arab.feh",
+      "kind": "letter",
+      "glyph": "ف",
+      "forms": {
+        "final": "‍ف",
+        "initial": "ف‍",
+        "isolated": "ف",
+        "medial": "‍ف‍"
+      },
+      "names": {
+        "ar": "فاء",
+        "romanized": "fāʾ"
+      },
+      "translit": "f",
+      "translitSystems": {
+        "din31635": "f",
+        "simple": "f"
+      },
+      "sound": "/f/",
+      "anchors": {
+        "sound": {
+          "en": "F",
+          "es": "f",
+          "fr": "f"
+        },
+        "match": "exact",
+        "soundItem": "latin.f"
+      },
+      "confusables": ["arab.qaf"],
+      "order": 23,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "elephant",
+            "es": "elefante",
+            "fr": "éléphant"
+          },
+          "translit": "fīl",
+          "text": "فيل",
+          "vocalized": "فِيل"
+        }
+      ],
+      "verify": false,
+      "notes": ["Maghrebi script writes the dot below."],
+      "extra": {
+        "alphabetIndex": 20,
+        "connectsLeft": true,
+        "dots": {
+          "count": 1,
+          "position": "above"
+        },
+        "shapeFamily": "fa"
+      }
+    },
+    {
+      "id": "arab.qaf",
+      "kind": "letter",
+      "glyph": "ق",
+      "forms": {
+        "final": "‍ق",
+        "initial": "ق‍",
+        "isolated": "ق",
+        "medial": "‍ق‍"
+      },
+      "names": {
+        "ar": "قاف",
+        "romanized": "qāf"
+      },
+      "translit": "q",
+      "translitSystems": {
+        "din31635": "q",
+        "simple": "q"
+      },
+      "sound": "/q/",
+      "anchors": {
+        "sound": {
+          "en": "Q (deep K)",
+          "es": "K (profunda)",
+          "fr": "Q (K profond)"
+        },
+        "match": "approx",
+        "soundItem": "latin.q"
+      },
+      "confusables": ["arab.feh"],
+      "order": 24,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "moon",
+            "es": "luna",
+            "fr": "lune"
+          },
+          "translit": "qamar",
+          "text": "قمر",
+          "vocalized": "قَمَر"
+        }
+      ],
+      "verify": false,
+      "notes": ["Maghrebi script writes a single dot above."],
+      "extra": {
+        "alphabetIndex": 21,
+        "connectsLeft": true,
+        "dots": {
+          "count": 2,
+          "position": "above"
+        },
+        "shapeFamily": "fa"
+      }
+    },
+    {
+      "id": "arab.kaf",
+      "kind": "letter",
+      "glyph": "ك",
+      "forms": {
+        "final": "‍ك",
+        "initial": "ك‍",
+        "isolated": "ك",
+        "medial": "‍ك‍"
+      },
+      "names": {
+        "ar": "كاف",
+        "romanized": "kāf"
+      },
+      "translit": "k",
+      "translitSystems": {
+        "din31635": "k",
+        "simple": "k"
+      },
+      "sound": "/k/",
+      "anchors": {
+        "sound": {
+          "en": "K",
+          "es": "k / c",
+          "fr": "k / c"
+        },
+        "match": "exact",
+        "soundItem": "latin.k"
+      },
+      "confusables": [],
+      "order": 25,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "book",
+            "es": "libro",
+            "fr": "livre"
+          },
+          "translit": "kitāb",
+          "text": "كتاب",
+          "vocalized": "كِتَاب"
+        }
+      ],
+      "verify": false,
+      "notes": ["Isolated/final forms carry a small hamza-like mark (not a dot)."],
+      "extra": {
+        "alphabetIndex": 22,
+        "connectsLeft": true,
+        "dots": {
+          "count": 0,
+          "position": "none"
+        },
+        "shapeFamily": "kaf"
+      }
+    },
+    {
+      "id": "arab.lam",
+      "kind": "letter",
+      "glyph": "ل",
+      "forms": {
+        "final": "‍ل",
+        "initial": "ل‍",
+        "isolated": "ل",
+        "medial": "‍ل‍"
+      },
+      "names": {
+        "ar": "لام",
+        "romanized": "lām"
+      },
+      "translit": "l",
+      "translitSystems": {
+        "din31635": "l",
+        "simple": "l"
+      },
+      "sound": "/l/",
+      "anchors": {
+        "sound": {
+          "en": "L",
+          "es": "l",
+          "fr": "l"
+        },
+        "match": "exact",
+        "soundItem": "latin.l"
+      },
+      "confusables": [],
+      "order": 26,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "lemon",
+            "es": "limón",
+            "fr": "citron"
+          },
+          "translit": "laymūn",
+          "text": "ليمون",
+          "vocalized": "لَيْمُون"
+        }
+      ],
+      "verify": false,
+      "notes": ["لام + ألف must be written as the ligature لا."],
+      "extra": {
+        "alphabetIndex": 23,
+        "connectsLeft": true,
+        "dots": {
+          "count": 0,
+          "position": "none"
+        },
+        "shapeFamily": "lam"
+      }
+    },
+    {
+      "id": "arab.meem",
+      "kind": "letter",
+      "glyph": "م",
+      "forms": {
+        "final": "‍م",
+        "initial": "م‍",
+        "isolated": "م",
+        "medial": "‍م‍"
+      },
+      "names": {
+        "ar": "ميم",
+        "romanized": "mīm"
+      },
+      "translit": "m",
+      "translitSystems": {
+        "din31635": "m",
+        "simple": "m"
+      },
+      "sound": "/m/",
+      "anchors": {
+        "sound": {
+          "en": "M",
+          "es": "m",
+          "fr": "m"
+        },
+        "match": "exact",
+        "soundItem": "latin.m"
+      },
+      "confusables": [],
+      "order": 27,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "water",
+            "es": "agua",
+            "fr": "eau"
+          },
+          "translit": "māʾ",
+          "text": "ماء",
+          "vocalized": "مَاء"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "alphabetIndex": 24,
+        "connectsLeft": true,
+        "dots": {
+          "count": 0,
+          "position": "none"
+        },
+        "shapeFamily": "mim"
+      }
+    },
+    {
+      "id": "arab.heh",
+      "kind": "letter",
+      "glyph": "ه",
+      "forms": {
+        "final": "‍ه",
+        "initial": "ه‍",
+        "isolated": "ه",
+        "medial": "‍ه‍"
+      },
+      "names": {
+        "ar": "هاء",
+        "romanized": "hāʾ"
+      },
+      "translit": "h",
+      "translitSystems": {
+        "din31635": "h",
+        "simple": "h"
+      },
+      "sound": "/h/",
+      "anchors": {
+        "sound": {
+          "en": "H (hat)",
+          "es": "J (suave, approx.)",
+          "fr": "H (aspiré, approx.)"
+        },
+        "match": "approx",
+        "soundItem": "latin.h"
+      },
+      "confusables": [],
+      "order": 28,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "crescent moon",
+            "es": "luna creciente",
+            "fr": "croissant de lune"
+          },
+          "translit": "hilāl",
+          "text": "هلال",
+          "vocalized": "هِلَال"
+        }
+      ],
+      "verify": false,
+      "notes": ["Four quite different positional shapes; teach each form explicitly."],
+      "extra": {
+        "alphabetIndex": 26,
+        "connectsLeft": true,
+        "dots": {
+          "count": 0,
+          "position": "none"
+        },
+        "shapeFamily": "ha"
+      }
+    },
+    {
+      "id": "arab.hamza",
+      "kind": "extra",
+      "glyph": "ء",
+      "forms": {
+        "isolated": "ء"
+      },
+      "names": {
+        "ar": "همزة",
+        "romanized": "hamza"
+      },
+      "translit": "' (ʾ)",
+      "translitSystems": {
+        "din31635": "ʾ",
+        "simple": "' (ʾ)"
+      },
+      "sound": "/ʔ/ (glottal stop)",
+      "anchors": {
+        "sound": {
+          "en": "(uh-oh catch)",
+          "es": "(golpe glótico)",
+          "fr": "(coup de glotte)"
+        },
+        "match": "none"
+      },
+      "confusables": [],
+      "order": 29,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "sky",
+            "es": "cielo",
+            "fr": "ciel"
+          },
+          "translit": "samāʾ",
+          "text": "سماء",
+          "vocalized": "سَمَاء"
+        }
+      ],
+      "variants": [
+        {
+          "glyph": "أ",
+          "forms": {
+            "final": "‍أ",
+            "isolated": "أ"
+          },
+          "label": "hamza on alif (above)",
+          "connectsLeft": false
+        },
+        {
+          "glyph": "إ",
+          "forms": {
+            "final": "‍إ",
+            "isolated": "إ"
+          },
+          "label": "hamza on alif (below)",
+          "connectsLeft": false
+        },
+        {
+          "glyph": "آ",
+          "forms": {
+            "final": "‍آ",
+            "isolated": "آ"
+          },
+          "label": "alif madda (ʾā)",
+          "connectsLeft": false
+        },
+        {
+          "glyph": "ؤ",
+          "forms": {
+            "final": "‍ؤ",
+            "isolated": "ؤ"
+          },
+          "label": "hamza on wāw",
+          "connectsLeft": false
+        },
+        {
+          "glyph": "ئ",
+          "forms": {
+            "final": "‍ئ",
+            "initial": "ئ‍",
+            "isolated": "ئ",
+            "medial": "‍ئ‍"
+          },
+          "notes": ["Joins on both sides; written without dots."],
+          "label": "hamza on yāʾ seat (dotless)",
+          "connectsLeft": true
+        }
+      ],
+      "verify": false,
+      "notes": ["Not counted among the 28 letters. Stand-alone ء never joins; usually it sits on a carrier (seat)."],
+      "extra": {
+        "connectsLeft": false,
+        "dots": {
+          "count": 0,
+          "position": "none"
+        },
+        "shapeFamily": "hamza"
+      }
+    },
+    {
+      "id": "arab.taa-marbuta",
+      "kind": "extra",
+      "glyph": "ة",
+      "forms": {
+        "final": "‍ة",
+        "isolated": "ة"
+      },
+      "names": {
+        "ar": "تاء مربوطة",
+        "romanized": "tāʾ marbūṭa"
+      },
+      "translit": "a / at",
+      "translitSystems": {
+        "din31635": "a / at (ẗ)",
+        "simple": "a / at"
+      },
+      "sound": "/a/ (pausal), /at/ in construct",
+      "anchors": {
+        "sound": {
+          "en": "A (silent T)",
+          "es": "A",
+          "fr": "A"
+        },
+        "match": "approx",
+        "soundItem": "latin.a"
+      },
+      "confusables": [],
+      "order": 30,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "school",
+            "es": "escuela",
+            "fr": "école"
+          },
+          "translit": "madrasa",
+          "text": "مدرسة",
+          "vocalized": "مَدْرَسَة"
+        }
+      ],
+      "verify": false,
+      "notes": [
+        "Only word-final, so only isolated and final forms. Shape = hāʾ + the two dots of tāʾ. Usually marks feminine nouns."
+      ],
+      "extra": {
+        "connectsLeft": false,
+        "dots": {
+          "count": 2,
+          "position": "above"
+        },
+        "shapeFamily": "ha"
+      }
+    },
+    {
+      "id": "arab.alif-maqsura",
+      "kind": "extra",
+      "glyph": "ى",
+      "forms": {
+        "final": "‍ى",
+        "isolated": "ى"
+      },
+      "names": {
+        "ar": "ألف مقصورة",
+        "romanized": "alif maqṣūra"
+      },
+      "translit": "ā / á",
+      "translitSystems": {
+        "din31635": "ā (á)",
+        "simple": "ā / á"
+      },
+      "sound": "/aː/",
+      "anchors": {
+        "sound": {
+          "en": "A",
+          "es": "A",
+          "fr": "A"
+        },
+        "match": "approx"
+      },
+      "confusables": [],
+      "order": 31,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "café",
+            "es": "café",
+            "fr": "café"
+          },
+          "translit": "maqhā",
+          "text": "مقهى",
+          "vocalized": "مَقْهَى"
+        }
+      ],
+      "verify": false,
+      "notes": [
+        "Dotless yāʾ shape, word-final only in standard spelling (Unicode also defines initial/medial presentation forms U+FBE8/FBE9 for Uighur etc.; not listed here). Do not confuse with ي."
+      ],
+      "extra": {
+        "connectsLeft": true,
+        "dots": {
+          "count": 0,
+          "position": "none"
+        },
+        "shapeFamily": "ba"
+      }
+    },
+    {
+      "id": "arab.lam-alif",
+      "kind": "extra",
+      "glyph": "لا",
+      "forms": {
+        "final": "‍لا",
+        "isolated": "لا"
+      },
+      "names": {
+        "ar": "لام ألف",
+        "romanized": "lām-alif"
+      },
+      "translit": "lā",
+      "translitSystems": {
+        "din31635": "lā",
+        "simple": "lā"
+      },
+      "sound": "/laː/",
+      "anchors": {
+        "sound": {
+          "en": "LA",
+          "es": "LA",
+          "fr": "LA"
+        },
+        "match": "exact"
+      },
+      "confusables": [],
+      "order": 32,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "peace / hello",
+            "es": "paz / hola",
+            "fr": "paix / salut"
+          },
+          "translit": "salām",
+          "text": "سلام",
+          "vocalized": "سَلَام"
+        }
+      ],
+      "variants": [
+        {
+          "glyph": "لأ",
+          "forms": {
+            "final": "‍لأ",
+            "isolated": "لأ"
+          }
+        },
+        {
+          "glyph": "لإ",
+          "forms": {
+            "final": "‍لإ",
+            "isolated": "لإ"
+          }
+        },
+        {
+          "glyph": "لآ",
+          "forms": {
+            "final": "‍لآ",
+            "isolated": "لآ"
+          }
+        }
+      ],
+      "verify": false,
+      "notes": [
+        "Mandatory ligature: lām followed by alif is always written لا. It is two letters; type them as U+0644 U+0627 and let the font form the ligature. Presentation ligatures exist only in isolated and final forms (alif never joins left)."
+      ],
+      "extra": {
+        "connectsLeft": false,
+        "dots": {
+          "count": 0,
+          "position": "none"
+        },
+        "shapeFamily": "ligature"
+      }
+    }
+  ],
+  "teachingGroups": [
+    {
+      "id": "arab.g.alif-ba",
+      "label": "Letters ا ب ت ث ن ي",
+      "itemIds": ["arab.alef", "arab.beh", "arab.teh", "arab.theh", "arab.noon", "arab.yeh"]
+    },
+    {
+      "id": "arab.g.dal",
+      "label": "Letters د ذ",
+      "itemIds": ["arab.dal", "arab.thal"]
+    },
+    {
+      "id": "arab.g.ra-waw",
+      "label": "Letters ر ز و",
+      "itemIds": ["arab.reh", "arab.zain", "arab.waw"]
+    },
+    {
+      "id": "arab.g.jim",
+      "label": "Letters ج ح خ",
+      "itemIds": ["arab.jeem", "arab.hah", "arab.khah"]
+    },
+    {
+      "id": "arab.g.sin",
+      "label": "Letters س ش",
+      "itemIds": ["arab.seen", "arab.sheen"]
+    },
+    {
+      "id": "arab.g.sad",
+      "label": "Letters ص ض",
+      "itemIds": ["arab.sad", "arab.dad"]
+    },
+    {
+      "id": "arab.g.ta",
+      "label": "Letters ط ظ",
+      "itemIds": ["arab.tah", "arab.zah"]
+    },
+    {
+      "id": "arab.g.ayn",
+      "label": "Letters ع غ",
+      "itemIds": ["arab.ain", "arab.ghain"]
+    },
+    {
+      "id": "arab.g.fa-kaf",
+      "label": "Letters ف ق ك",
+      "itemIds": ["arab.feh", "arab.qaf", "arab.kaf"]
+    },
+    {
+      "id": "arab.g.lam-mim-ha",
+      "label": "Letters ل م ه",
+      "itemIds": ["arab.lam", "arab.meem", "arab.heh"]
+    },
+    {
+      "id": "arab.g.extras",
+      "label": "Hamza, tāʾ marbūṭa, alif maqṣūra, lām-alif",
+      "itemIds": ["arab.hamza", "arab.taa-marbuta", "arab.alif-maqsura", "arab.lam-alif"]
+    }
+  ]
+}

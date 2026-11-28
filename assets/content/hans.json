@@ -1,0 +1,4003 @@
+{
+  "schema": 1,
+  "pack": {
+    "id": "hans",
+    "version": 1,
+    "role": "target",
+    "scriptId": "hans",
+    "script": "Hans",
+    "lang": "zh-Hans",
+    "direction": "ltr",
+    "name": {
+      "en": "Simplified Chinese",
+      "es": "Chino simplificado",
+      "fr": "Chinois simplifié"
+    },
+    "nativeName": "简体中文",
+    "scriptName": {
+      "en": "Simplified Chinese",
+      "es": "Chino simplificado",
+      "fr": "Chinois simplifié"
+    },
+    "scriptNativeName": "简体中文",
+    "sources": [
+      {
+        "name": "escriba research content seed (original compilation)",
+        "license": "GPL-3.0-only",
+        "path": "docs/research/content-seed"
+      },
+      {
+        "name": "Unicode Character Database 16.0 (code points and names)",
+        "license": "Unicode-3.0",
+        "url": "https://www.unicode.org/ucd/"
+      },
+      {
+        "name": "Hanyu Pinyin"
+      },
+      {
+        "name": "HSK 1 vocabulary"
+      }
+    ],
+    "licenses": ["GPL-3.0-only", "Unicode-3.0"]
+  },
+  "items": [
+    {
+      "id": "hans.stroke-h",
+      "sharedId": "han.stroke-h",
+      "kind": "stroke",
+      "glyph": "㇐",
+      "names": {
+        "en": "horizontal",
+        "pinyin": "héng",
+        "zh-Hans": "横",
+        "zh-Hant": "橫"
+      },
+      "translit": "héng",
+      "confusables": [],
+      "order": 1,
+      "strokeCount": 1,
+      "extended": false,
+      "examples": [],
+      "verify": false,
+      "extra": {
+        "strokeCode": "H"
+      }
+    },
+    {
+      "id": "hans.stroke-s",
+      "sharedId": "han.stroke-s",
+      "kind": "stroke",
+      "glyph": "㇑",
+      "names": {
+        "en": "vertical",
+        "pinyin": "shù",
+        "zh-Hans": "竖",
+        "zh-Hant": "豎"
+      },
+      "translit": "shù",
+      "confusables": [],
+      "order": 2,
+      "strokeCount": 1,
+      "extended": false,
+      "examples": [],
+      "verify": false,
+      "extra": {
+        "strokeCode": "S"
+      }
+    },
+    {
+      "id": "hans.stroke-p",
+      "sharedId": "han.stroke-p",
+      "kind": "stroke",
+      "glyph": "㇒",
+      "names": {
+        "en": "left-falling",
+        "pinyin": "piě",
+        "zh-Hans": "撇",
+        "zh-Hant": "撇"
+      },
+      "translit": "piě",
+      "confusables": [],
+      "order": 3,
+      "strokeCount": 1,
+      "extended": false,
+      "examples": [],
+      "verify": false,
+      "extra": {
+        "strokeCode": "P"
+      }
+    },
+    {
+      "id": "hans.stroke-n",
+      "sharedId": "han.stroke-n",
+      "kind": "stroke",
+      "glyph": "㇏",
+      "names": {
+        "en": "right-falling",
+        "pinyin": "nà",
+        "zh-Hans": "捺",
+        "zh-Hant": "捺"
+      },
+      "translit": "nà",
+      "confusables": [],
+      "order": 4,
+      "strokeCount": 1,
+      "extended": false,
+      "examples": [],
+      "verify": false,
+      "extra": {
+        "strokeCode": "N"
+      }
+    },
+    {
+      "id": "hans.stroke-d",
+      "sharedId": "han.stroke-d",
+      "kind": "stroke",
+      "glyph": "㇔",
+      "names": {
+        "en": "dot",
+        "pinyin": "diǎn",
+        "zh-Hans": "点",
+        "zh-Hant": "點"
+      },
+      "translit": "diǎn",
+      "confusables": [],
+      "order": 5,
+      "strokeCount": 1,
+      "extended": false,
+      "examples": [],
+      "verify": false,
+      "extra": {
+        "strokeCode": "D"
+      }
+    },
+    {
+      "id": "hans.stroke-t",
+      "sharedId": "han.stroke-t",
+      "kind": "stroke",
+      "glyph": "㇀",
+      "names": {
+        "en": "rising",
+        "pinyin": "tí",
+        "zh-Hans": "提",
+        "zh-Hant": "提"
+      },
+      "translit": "tí",
+      "confusables": [],
+      "order": 6,
+      "strokeCount": 1,
+      "extended": false,
+      "examples": [],
+      "verify": false,
+      "extra": {
+        "strokeCode": "T"
+      }
+    },
+    {
+      "id": "hans.stroke-hz",
+      "sharedId": "han.stroke-hz",
+      "kind": "stroke",
+      "glyph": "㇕",
+      "names": {
+        "en": "horizontal-turn",
+        "pinyin": "héngzhé",
+        "zh-Hans": "横折",
+        "zh-Hant": "橫折"
+      },
+      "translit": "héngzhé",
+      "confusables": [],
+      "order": 7,
+      "strokeCount": 1,
+      "extended": false,
+      "examples": [],
+      "verify": false,
+      "extra": {
+        "strokeCode": "HZ"
+      }
+    },
+    {
+      "id": "hans.stroke-sz",
+      "sharedId": "han.stroke-sz",
+      "kind": "stroke",
+      "glyph": "㇗",
+      "names": {
+        "en": "vertical-turn",
+        "pinyin": "shùzhé",
+        "zh-Hans": "竖折",
+        "zh-Hant": "豎折"
+      },
+      "translit": "shùzhé",
+      "confusables": [],
+      "order": 8,
+      "strokeCount": 1,
+      "extended": false,
+      "examples": [],
+      "verify": false,
+      "extra": {
+        "strokeCode": "SZ"
+      }
+    },
+    {
+      "id": "hans.stroke-hg",
+      "sharedId": "han.stroke-hg",
+      "kind": "stroke",
+      "glyph": "㇖",
+      "names": {
+        "en": "horizontal-hook",
+        "pinyin": "hénggōu",
+        "zh-Hans": "横钩",
+        "zh-Hant": "橫鉤"
+      },
+      "translit": "hénggōu",
+      "confusables": [],
+      "order": 9,
+      "strokeCount": 1,
+      "extended": false,
+      "examples": [],
+      "verify": false,
+      "extra": {
+        "strokeCode": "HG"
+      }
+    },
+    {
+      "id": "hans.stroke-sg",
+      "sharedId": "han.stroke-sg",
+      "kind": "stroke",
+      "glyph": "㇚",
+      "names": {
+        "en": "vertical-hook",
+        "pinyin": "shùgōu",
+        "zh-Hans": "竖钩",
+        "zh-Hant": "豎鉤"
+      },
+      "translit": "shùgōu",
+      "confusables": [],
+      "order": 10,
+      "strokeCount": 1,
+      "extended": false,
+      "examples": [],
+      "verify": false,
+      "extra": {
+        "strokeCode": "SG"
+      }
+    },
+    {
+      "id": "hans.stroke-hzg",
+      "sharedId": "han.stroke-hzg",
+      "kind": "stroke",
+      "glyph": "㇆",
+      "names": {
+        "en": "horizontal-turn-hook",
+        "pinyin": "héngzhégōu",
+        "zh-Hans": "横折钩",
+        "zh-Hant": "橫折鉤"
+      },
+      "translit": "héngzhégōu",
+      "confusables": [],
+      "order": 11,
+      "strokeCount": 1,
+      "extended": false,
+      "examples": [],
+      "verify": false,
+      "extra": {
+        "strokeCode": "HZG"
+      }
+    },
+    {
+      "id": "hans.stroke-swg",
+      "sharedId": "han.stroke-swg",
+      "kind": "stroke",
+      "glyph": "㇟",
+      "names": {
+        "en": "vertical-bend-hook",
+        "pinyin": "shùwāngōu",
+        "zh-Hans": "竖弯钩",
+        "zh-Hant": "豎彎鉤"
+      },
+      "translit": "shùwāngōu",
+      "confusables": [],
+      "order": 12,
+      "strokeCount": 1,
+      "extended": false,
+      "examples": [],
+      "verify": false,
+      "extra": {
+        "strokeCode": "SWG"
+      }
+    },
+    {
+      "id": "hans.stroke-sp",
+      "sharedId": "han.stroke-sp",
+      "kind": "stroke",
+      "glyph": "㇓",
+      "names": {
+        "en": "vertical-left-falling",
+        "pinyin": "shùpiě",
+        "zh-Hans": "竖撇",
+        "zh-Hant": "豎撇"
+      },
+      "translit": "shùpiě",
+      "confusables": [],
+      "order": 13,
+      "strokeCount": 1,
+      "extended": true,
+      "examples": [],
+      "verify": false,
+      "extra": {
+        "strokeCode": "SP"
+      }
+    },
+    {
+      "id": "hans.stroke-hp",
+      "sharedId": "han.stroke-hp",
+      "kind": "stroke",
+      "glyph": "㇇",
+      "names": {
+        "en": "horizontal-left-falling",
+        "pinyin": "héngpiě",
+        "zh-Hans": "横撇",
+        "zh-Hant": "橫撇"
+      },
+      "translit": "héngpiě",
+      "confusables": [],
+      "order": 14,
+      "strokeCount": 1,
+      "extended": true,
+      "examples": [],
+      "verify": false,
+      "extra": {
+        "strokeCode": "HP"
+      }
+    },
+    {
+      "id": "hans.stroke-pz",
+      "sharedId": "han.stroke-pz",
+      "kind": "stroke",
+      "glyph": "㇜",
+      "names": {
+        "en": "left-falling-turn",
+        "pinyin": "piězhé",
+        "zh-Hans": "撇折",
+        "zh-Hant": "撇折"
+      },
+      "translit": "piězhé",
+      "confusables": [],
+      "order": 15,
+      "strokeCount": 1,
+      "extended": true,
+      "examples": [],
+      "verify": false,
+      "extra": {
+        "strokeCode": "PZ"
+      }
+    },
+    {
+      "id": "hans.stroke-pd",
+      "sharedId": "han.stroke-pd",
+      "kind": "stroke",
+      "glyph": "㇛",
+      "names": {
+        "en": "left-falling-dot",
+        "pinyin": "piědiǎn",
+        "zh-Hans": "撇点",
+        "zh-Hant": "撇點"
+      },
+      "translit": "piědiǎn",
+      "confusables": [],
+      "order": 16,
+      "strokeCount": 1,
+      "extended": true,
+      "examples": [],
+      "verify": false,
+      "extra": {
+        "strokeCode": "PD"
+      }
+    },
+    {
+      "id": "hans.stroke-sw",
+      "sharedId": "han.stroke-sw",
+      "kind": "stroke",
+      "glyph": "㇄",
+      "names": {
+        "en": "vertical-bend",
+        "pinyin": "shùwān",
+        "zh-Hans": "竖弯",
+        "zh-Hant": "豎彎"
+      },
+      "translit": "shùwān",
+      "confusables": [],
+      "order": 17,
+      "strokeCount": 1,
+      "extended": true,
+      "examples": [],
+      "verify": false,
+      "extra": {
+        "strokeCode": "SW"
+      }
+    },
+    {
+      "id": "hans.stroke-wg",
+      "sharedId": "han.stroke-wg",
+      "kind": "stroke",
+      "glyph": "㇁",
+      "names": {
+        "en": "bent hook",
+        "pinyin": "wāngōu",
+        "zh-Hans": "弯钩",
+        "zh-Hant": "彎鉤"
+      },
+      "translit": "wāngōu",
+      "confusables": [],
+      "order": 18,
+      "strokeCount": 1,
+      "extended": true,
+      "examples": [],
+      "verify": false,
+      "extra": {
+        "strokeCode": "WG"
+      }
+    },
+    {
+      "id": "hans.stroke-bxg",
+      "sharedId": "han.stroke-bxg",
+      "kind": "stroke",
+      "glyph": "㇃",
+      "names": {
+        "en": "lying hook",
+        "pinyin": "wògōu",
+        "zh-Hans": "卧钩",
+        "zh-Hant": "臥鉤"
+      },
+      "translit": "wògōu",
+      "confusables": [],
+      "order": 19,
+      "strokeCount": 1,
+      "extended": true,
+      "examples": [],
+      "verify": false,
+      "extra": {
+        "strokeCode": "BXG"
+      }
+    },
+    {
+      "id": "hans.stroke-xg",
+      "sharedId": "han.stroke-xg",
+      "kind": "stroke",
+      "glyph": "㇂",
+      "names": {
+        "en": "slanting hook",
+        "pinyin": "xiégōu",
+        "zh-Hans": "斜钩",
+        "zh-Hant": "斜鉤"
+      },
+      "translit": "xiégōu",
+      "confusables": [],
+      "order": 20,
+      "strokeCount": 1,
+      "extended": true,
+      "examples": [],
+      "verify": false,
+      "extra": {
+        "strokeCode": "XG"
+      }
+    },
+    {
+      "id": "hans.stroke-hzwg",
+      "sharedId": "han.stroke-hzwg",
+      "kind": "stroke",
+      "glyph": "㇈",
+      "names": {
+        "en": "horizontal-turn-bend-hook",
+        "pinyin": "héngzhéwāngōu",
+        "zh-Hans": "横折弯钩",
+        "zh-Hant": "橫折彎鉤"
+      },
+      "translit": "héngzhéwāngōu",
+      "confusables": [],
+      "order": 21,
+      "strokeCount": 1,
+      "extended": true,
+      "examples": [],
+      "verify": false,
+      "extra": {
+        "strokeCode": "HZWG"
+      }
+    },
+    {
+      "id": "hans.u4e00",
+      "sharedId": "han.u4e00",
+      "kind": "character",
+      "glyph": "一",
+      "forms": {
+        "simplified": "一",
+        "traditional": "一"
+      },
+      "names": {
+        "pinyin": "yī"
+      },
+      "meanings": {
+        "en": "one",
+        "es": "uno",
+        "fr": "un"
+      },
+      "translit": "yī",
+      "confusables": [],
+      "order": 22,
+      "strokeCount": 1,
+      "strokeCounts": {
+        "simplified": 1,
+        "traditional": 1
+      },
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "together",
+            "es": "juntos",
+            "fr": "ensemble"
+          },
+          "translit": "yìqǐ",
+          "text": "一起"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "radical": {
+          "kangxi": "一",
+          "simplifiedForm": "一"
+        },
+        "stage": 1,
+        "strokeSequence": ["H"]
+      }
+    },
+    {
+      "id": "hans.u4e8c",
+      "sharedId": "han.u4e8c",
+      "kind": "character",
+      "glyph": "二",
+      "forms": {
+        "simplified": "二",
+        "traditional": "二"
+      },
+      "names": {
+        "pinyin": "èr"
+      },
+      "meanings": {
+        "en": "two",
+        "es": "dos",
+        "fr": "deux"
+      },
+      "translit": "èr",
+      "confusables": [],
+      "order": 23,
+      "strokeCount": 2,
+      "strokeCounts": {
+        "simplified": 2,
+        "traditional": 2
+      },
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "twenty",
+            "es": "veinte",
+            "fr": "vingt"
+          },
+          "translit": "èrshí",
+          "text": "二十"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "radical": {
+          "kangxi": "二",
+          "simplifiedForm": "二"
+        },
+        "stage": 1,
+        "strokeSequence": ["H", "H"]
+      }
+    },
+    {
+      "id": "hans.u4e09",
+      "sharedId": "han.u4e09",
+      "kind": "character",
+      "glyph": "三",
+      "forms": {
+        "simplified": "三",
+        "traditional": "三"
+      },
+      "names": {
+        "pinyin": "sān"
+      },
+      "meanings": {
+        "en": "three",
+        "es": "tres",
+        "fr": "trois"
+      },
+      "translit": "sān",
+      "confusables": [],
+      "order": 24,
+      "strokeCount": 3,
+      "strokeCounts": {
+        "simplified": 3,
+        "traditional": 3
+      },
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "March",
+            "es": "marzo",
+            "fr": "mars"
+          },
+          "translit": "sānyuè",
+          "text": "三月"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "radical": {
+          "kangxi": "一",
+          "simplifiedForm": "一"
+        },
+        "stage": 2,
+        "strokeSequence": ["H", "H", "H"]
+      }
+    },
+    {
+      "id": "hans.u5341",
+      "sharedId": "han.u5341",
+      "kind": "character",
+      "glyph": "十",
+      "forms": {
+        "simplified": "十",
+        "traditional": "十"
+      },
+      "names": {
+        "pinyin": "shí"
+      },
+      "meanings": {
+        "en": "ten",
+        "es": "diez",
+        "fr": "dix"
+      },
+      "translit": "shí",
+      "confusables": [],
+      "order": 25,
+      "strokeCount": 2,
+      "strokeCounts": {
+        "simplified": 2,
+        "traditional": 2
+      },
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "October",
+            "es": "octubre",
+            "fr": "octobre"
+          },
+          "translit": "shíyuè",
+          "text": "十月"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "radical": {
+          "kangxi": "十",
+          "simplifiedForm": "十"
+        },
+        "stage": 1,
+        "strokeSequence": ["H", "S"]
+      }
+    },
+    {
+      "id": "hans.u4eba",
+      "sharedId": "han.u4eba",
+      "kind": "character",
+      "glyph": "人",
+      "forms": {
+        "simplified": "人",
+        "traditional": "人"
+      },
+      "names": {
+        "pinyin": "rén"
+      },
+      "meanings": {
+        "en": "person",
+        "es": "persona",
+        "fr": "personne"
+      },
+      "translit": "rén",
+      "confusables": [],
+      "order": 26,
+      "strokeCount": 2,
+      "strokeCounts": {
+        "simplified": 2,
+        "traditional": 2
+      },
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "population",
+            "es": "población",
+            "fr": "population"
+          },
+          "translit": "rénkǒu",
+          "text": "人口"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "radical": {
+          "kangxi": "人",
+          "simplifiedForm": "人"
+        },
+        "stage": 1,
+        "strokeSequence": ["P", "N"]
+      }
+    },
+    {
+      "id": "hans.u516b",
+      "sharedId": "han.u516b",
+      "kind": "character",
+      "glyph": "八",
+      "forms": {
+        "simplified": "八",
+        "traditional": "八"
+      },
+      "names": {
+        "pinyin": "bā"
+      },
+      "meanings": {
+        "en": "eight",
+        "es": "ocho",
+        "fr": "huit"
+      },
+      "translit": "bā",
+      "confusables": [],
+      "order": 27,
+      "strokeCount": 2,
+      "strokeCounts": {
+        "simplified": 2,
+        "traditional": 2
+      },
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "August",
+            "es": "agosto",
+            "fr": "août"
+          },
+          "translit": "bāyuè",
+          "text": "八月"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "radical": {
+          "kangxi": "八",
+          "simplifiedForm": "八"
+        },
+        "stage": 1,
+        "strokeSequence": ["P", "N"]
+      }
+    },
+    {
+      "id": "hans.u4e03",
+      "sharedId": "han.u4e03",
+      "kind": "character",
+      "glyph": "七",
+      "forms": {
+        "simplified": "七",
+        "traditional": "七"
+      },
+      "names": {
+        "pinyin": "qī"
+      },
+      "meanings": {
+        "en": "seven",
+        "es": "siete",
+        "fr": "sept"
+      },
+      "translit": "qī",
+      "confusables": [],
+      "order": 28,
+      "strokeCount": 2,
+      "strokeCounts": {
+        "simplified": 2,
+        "traditional": 2
+      },
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "seven days",
+            "es": "siete días",
+            "fr": "sept jours"
+          },
+          "translit": "qītiān",
+          "text": "七天"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "radical": {
+          "kangxi": "一",
+          "simplifiedForm": "一"
+        },
+        "stage": 1,
+        "strokeSequence": ["H", "SWG"]
+      }
+    },
+    {
+      "id": "hans.u513f",
+      "kind": "character",
+      "glyph": "儿",
+      "forms": {
+        "simplified": "儿",
+        "traditional": "兒"
+      },
+      "names": {
+        "pinyin": "ér"
+      },
+      "meanings": {
+        "en": "child, son",
+        "es": "niño, hijo",
+        "fr": "enfant, fils"
+      },
+      "translit": "ér",
+      "counterpart": "hant.u5152",
+      "confusables": [],
+      "order": 29,
+      "strokeCount": 2,
+      "strokeCounts": {
+        "simplified": 2,
+        "traditional": 8
+      },
+      "extended": false,
+      "examples": [
+        {
+          "script": "Hans",
+          "meanings": {
+            "en": "son",
+            "es": "hijo",
+            "fr": "fils"
+          },
+          "translit": "érzi",
+          "text": "儿子"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "radical": {
+          "kangxi": "儿",
+          "simplifiedForm": "儿"
+        },
+        "stage": 1,
+        "strokeSequence": ["SP", "SWG"]
+      }
+    },
+    {
+      "id": "hans.u529b",
+      "sharedId": "han.u529b",
+      "kind": "character",
+      "glyph": "力",
+      "forms": {
+        "simplified": "力",
+        "traditional": "力"
+      },
+      "names": {
+        "pinyin": "lì"
+      },
+      "meanings": {
+        "en": "strength",
+        "es": "fuerza",
+        "fr": "force"
+      },
+      "translit": "lì",
+      "confusables": [],
+      "order": 30,
+      "strokeCount": 2,
+      "strokeCounts": {
+        "simplified": 2,
+        "traditional": 2
+      },
+      "extended": false,
+      "examples": [
+        {
+          "script": "Hans",
+          "meanings": {
+            "en": "physical strength",
+            "es": "fuerza física",
+            "fr": "force physique"
+          },
+          "translit": "lìqi",
+          "text": "力气"
+        },
+        {
+          "script": "Hant",
+          "meanings": {
+            "en": "physical strength",
+            "es": "fuerza física",
+            "fr": "force physique"
+          },
+          "translit": "lìqi",
+          "text": "力氣"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "radical": {
+          "kangxi": "力",
+          "simplifiedForm": "力"
+        },
+        "stage": 1,
+        "strokeSequence": ["HZG", "P"]
+      }
+    },
+    {
+      "id": "hans.u53e3",
+      "sharedId": "han.u53e3",
+      "kind": "character",
+      "glyph": "口",
+      "forms": {
+        "simplified": "口",
+        "traditional": "口"
+      },
+      "names": {
+        "pinyin": "kǒu"
+      },
+      "meanings": {
+        "en": "mouth",
+        "es": "boca",
+        "fr": "bouche"
+      },
+      "translit": "kǒu",
+      "confusables": [],
+      "order": 31,
+      "strokeCount": 3,
+      "strokeCounts": {
+        "simplified": 3,
+        "traditional": 3
+      },
+      "extended": false,
+      "examples": [
+        {
+          "script": "Hans",
+          "meanings": {
+            "en": "doorway, entrance",
+            "es": "entrada, puerta",
+            "fr": "entrée, seuil"
+          },
+          "translit": "ménkǒu",
+          "text": "门口"
+        },
+        {
+          "script": "Hant",
+          "meanings": {
+            "en": "doorway, entrance",
+            "es": "entrada, puerta",
+            "fr": "entrée, seuil"
+          },
+          "translit": "ménkǒu",
+          "text": "門口"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "radical": {
+          "kangxi": "口",
+          "simplifiedForm": "口"
+        },
+        "stage": 2,
+        "strokeSequence": ["S", "HZ", "H"]
+      }
+    },
+    {
+      "id": "hans.u5c71",
+      "sharedId": "han.u5c71",
+      "kind": "character",
+      "glyph": "山",
+      "forms": {
+        "simplified": "山",
+        "traditional": "山"
+      },
+      "names": {
+        "pinyin": "shān"
+      },
+      "meanings": {
+        "en": "mountain",
+        "es": "montaña",
+        "fr": "montagne"
+      },
+      "translit": "shān",
+      "confusables": [],
+      "order": 32,
+      "strokeCount": 3,
+      "strokeCounts": {
+        "simplified": 3,
+        "traditional": 3
+      },
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "volcano",
+            "es": "volcán",
+            "fr": "volcan"
+          },
+          "translit": "huǒshān",
+          "text": "火山"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "radical": {
+          "kangxi": "山",
+          "simplifiedForm": "山"
+        },
+        "stage": 2,
+        "strokeSequence": ["S", "SZ", "S"]
+      }
+    },
+    {
+      "id": "hans.u5927",
+      "sharedId": "han.u5927",
+      "kind": "character",
+      "glyph": "大",
+      "forms": {
+        "simplified": "大",
+        "traditional": "大"
+      },
+      "names": {
+        "pinyin": "dà"
+      },
+      "meanings": {
+        "en": "big",
+        "es": "grande",
+        "fr": "grand"
+      },
+      "translit": "dà",
+      "confusables": [],
+      "order": 33,
+      "strokeCount": 3,
+      "strokeCounts": {
+        "simplified": 3,
+        "traditional": 3
+      },
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "everyone",
+            "es": "todos",
+            "fr": "tout le monde"
+          },
+          "translit": "dàjiā",
+          "text": "大家"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "radical": {
+          "kangxi": "大",
+          "simplifiedForm": "大"
+        },
+        "stage": 2,
+        "strokeSequence": ["H", "P", "N"]
+      }
+    },
+    {
+      "id": "hans.u5c0f",
+      "sharedId": "han.u5c0f",
+      "kind": "character",
+      "glyph": "小",
+      "forms": {
+        "simplified": "小",
+        "traditional": "小"
+      },
+      "names": {
+        "pinyin": "xiǎo"
+      },
+      "meanings": {
+        "en": "small",
+        "es": "pequeño",
+        "fr": "petit"
+      },
+      "translit": "xiǎo",
+      "confusables": [],
+      "order": 34,
+      "strokeCount": 3,
+      "strokeCounts": {
+        "simplified": 3,
+        "traditional": 3
+      },
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "be careful",
+            "es": "tener cuidado",
+            "fr": "faire attention"
+          },
+          "translit": "xiǎoxīn",
+          "text": "小心"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "radical": {
+          "kangxi": "小",
+          "simplifiedForm": "小"
+        },
+        "stage": 2,
+        "strokeSequence": ["SG", "D", "D"]
+      }
+    },
+    {
+      "id": "hans.u571f",
+      "sharedId": "han.u571f",
+      "kind": "character",
+      "glyph": "土",
+      "forms": {
+        "simplified": "土",
+        "traditional": "土"
+      },
+      "names": {
+        "pinyin": "tǔ"
+      },
+      "meanings": {
+        "en": "earth, soil",
+        "es": "tierra",
+        "fr": "terre"
+      },
+      "translit": "tǔ",
+      "confusables": [],
+      "order": 35,
+      "strokeCount": 3,
+      "strokeCounts": {
+        "simplified": 3,
+        "traditional": 3
+      },
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "land",
+            "es": "tierra, terreno",
+            "fr": "terre, terrain"
+          },
+          "translit": "tǔdì",
+          "text": "土地"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "radical": {
+          "kangxi": "土",
+          "simplifiedForm": "土"
+        },
+        "stage": 2,
+        "strokeSequence": ["H", "S", "H"]
+      }
+    },
+    {
+      "id": "hans.u5de5",
+      "sharedId": "han.u5de5",
+      "kind": "character",
+      "glyph": "工",
+      "forms": {
+        "simplified": "工",
+        "traditional": "工"
+      },
+      "names": {
+        "pinyin": "gōng"
+      },
+      "meanings": {
+        "en": "work",
+        "es": "trabajo",
+        "fr": "travail"
+      },
+      "translit": "gōng",
+      "confusables": [],
+      "order": 36,
+      "strokeCount": 3,
+      "strokeCounts": {
+        "simplified": 3,
+        "traditional": 3
+      },
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "worker",
+            "es": "obrero",
+            "fr": "ouvrier"
+          },
+          "translit": "gōngrén",
+          "text": "工人"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "radical": {
+          "kangxi": "工",
+          "simplifiedForm": "工"
+        },
+        "stage": 2,
+        "strokeSequence": ["H", "S", "H"]
+      }
+    },
+    {
+      "id": "hans.u4e0a",
+      "sharedId": "han.u4e0a",
+      "kind": "character",
+      "glyph": "上",
+      "forms": {
+        "simplified": "上",
+        "traditional": "上"
+      },
+      "names": {
+        "pinyin": "shàng"
+      },
+      "meanings": {
+        "en": "up, above",
+        "es": "arriba, encima",
+        "fr": "haut, dessus"
+      },
+      "translit": "shàng",
+      "confusables": [],
+      "order": 37,
+      "strokeCount": 3,
+      "strokeCounts": {
+        "simplified": 3,
+        "traditional": 3
+      },
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "morning (before noon)",
+            "es": "mañana (antes del mediodía)",
+            "fr": "matinée"
+          },
+          "translit": "shàngwǔ",
+          "text": "上午"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "radical": {
+          "kangxi": "一",
+          "simplifiedForm": "一"
+        },
+        "stage": 2,
+        "strokeSequence": ["S", "H", "H"]
+      }
+    },
+    {
+      "id": "hans.u4e0b",
+      "sharedId": "han.u4e0b",
+      "kind": "character",
+      "glyph": "下",
+      "forms": {
+        "simplified": "下",
+        "traditional": "下"
+      },
+      "names": {
+        "pinyin": "xià"
+      },
+      "meanings": {
+        "en": "down, below",
+        "es": "abajo, debajo",
+        "fr": "bas, dessous"
+      },
+      "translit": "xià",
+      "confusables": [],
+      "order": 38,
+      "strokeCount": 3,
+      "strokeCounts": {
+        "simplified": 3,
+        "traditional": 3
+      },
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "to rain",
+            "es": "llover",
+            "fr": "pleuvoir"
+          },
+          "translit": "xiàyǔ",
+          "text": "下雨"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "radical": {
+          "kangxi": "一",
+          "simplifiedForm": "一"
+        },
+        "stage": 2,
+        "strokeSequence": ["H", "S", "D"]
+      }
+    },
+    {
+      "id": "hans.u5973",
+      "sharedId": "han.u5973",
+      "kind": "character",
+      "glyph": "女",
+      "forms": {
+        "simplified": "女",
+        "traditional": "女"
+      },
+      "names": {
+        "pinyin": "nǚ"
+      },
+      "meanings": {
+        "en": "woman",
+        "es": "mujer",
+        "fr": "femme"
+      },
+      "translit": "nǚ",
+      "confusables": [],
+      "order": 39,
+      "strokeCount": 3,
+      "strokeCounts": {
+        "simplified": 3,
+        "traditional": 3
+      },
+      "extended": false,
+      "examples": [
+        {
+          "script": "Hans",
+          "meanings": {
+            "en": "daughter",
+            "es": "hija",
+            "fr": "fille (enfant)"
+          },
+          "translit": "nǚ'ér",
+          "text": "女儿"
+        },
+        {
+          "script": "Hant",
+          "meanings": {
+            "en": "daughter",
+            "es": "hija",
+            "fr": "fille (enfant)"
+          },
+          "translit": "nǚ'ér",
+          "text": "女兒"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "radical": {
+          "kangxi": "女",
+          "simplifiedForm": "女"
+        },
+        "stage": 2,
+        "strokeSequence": ["PD", "P", "H"]
+      }
+    },
+    {
+      "id": "hans.u95e8",
+      "kind": "character",
+      "glyph": "门",
+      "forms": {
+        "simplified": "门",
+        "traditional": "門"
+      },
+      "names": {
+        "pinyin": "mén"
+      },
+      "meanings": {
+        "en": "door",
+        "es": "puerta",
+        "fr": "porte"
+      },
+      "translit": "mén",
+      "counterpart": "hant.u9580",
+      "confusables": [],
+      "order": 40,
+      "strokeCount": 3,
+      "strokeCounts": {
+        "simplified": 3,
+        "traditional": 8
+      },
+      "extended": false,
+      "examples": [
+        {
+          "script": "Hans",
+          "meanings": {
+            "en": "open the door",
+            "es": "abrir la puerta",
+            "fr": "ouvrir la porte"
+          },
+          "translit": "kāimén",
+          "text": "开门"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "radical": {
+          "kangxi": "門",
+          "simplifiedForm": "门"
+        },
+        "stage": 2,
+        "strokeSequence": ["D", "S", "HZG"]
+      }
+    },
+    {
+      "id": "hans.u4e2a",
+      "kind": "character",
+      "glyph": "个",
+      "forms": {
+        "simplified": "个",
+        "traditional": "個"
+      },
+      "names": {
+        "pinyin": "gè"
+      },
+      "meanings": {
+        "en": "(general measure word)",
+        "es": "(clasificador general)",
+        "fr": "(classificateur général)"
+      },
+      "translit": "gè",
+      "counterpart": "hant.u500b",
+      "confusables": [],
+      "order": 41,
+      "strokeCount": 3,
+      "strokeCounts": {
+        "simplified": 3,
+        "traditional": 10
+      },
+      "extended": false,
+      "examples": [
+        {
+          "script": "Hans",
+          "meanings": {
+            "en": "one (of something)",
+            "es": "uno (de algo)",
+            "fr": "un (objet)"
+          },
+          "translit": "yí ge",
+          "text": "一个"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "radical": {
+          "kangxi": "人",
+          "note": "Simplified 个 is filed under 人; traditional 個 under 人 (亻).",
+          "simplifiedForm": "人"
+        },
+        "stage": 2,
+        "strokeSequence": ["P", "N", "S"]
+      }
+    },
+    {
+      "id": "hans.u65e5",
+      "sharedId": "han.u65e5",
+      "kind": "character",
+      "glyph": "日",
+      "forms": {
+        "simplified": "日",
+        "traditional": "日"
+      },
+      "names": {
+        "pinyin": "rì"
+      },
+      "meanings": {
+        "en": "sun, day",
+        "es": "sol, día",
+        "fr": "soleil, jour"
+      },
+      "translit": "rì",
+      "confusables": [],
+      "order": 42,
+      "strokeCount": 4,
+      "strokeCounts": {
+        "simplified": 4,
+        "traditional": 4
+      },
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "birthday",
+            "es": "cumpleaños",
+            "fr": "anniversaire"
+          },
+          "translit": "shēngrì",
+          "text": "生日"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "radical": {
+          "kangxi": "日",
+          "simplifiedForm": "日"
+        },
+        "stage": 3,
+        "strokeSequence": ["S", "HZ", "H", "H"]
+      }
+    },
+    {
+      "id": "hans.u6708",
+      "sharedId": "han.u6708",
+      "kind": "character",
+      "glyph": "月",
+      "forms": {
+        "simplified": "月",
+        "traditional": "月"
+      },
+      "names": {
+        "pinyin": "yuè"
+      },
+      "meanings": {
+        "en": "moon, month",
+        "es": "luna, mes",
+        "fr": "lune, mois"
+      },
+      "translit": "yuè",
+      "confusables": [],
+      "order": 43,
+      "strokeCount": 4,
+      "strokeCounts": {
+        "simplified": 4,
+        "traditional": 4
+      },
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "the moon",
+            "es": "la luna",
+            "fr": "la lune"
+          },
+          "translit": "yuèliang",
+          "text": "月亮"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "radical": {
+          "kangxi": "月",
+          "simplifiedForm": "月"
+        },
+        "stage": 3,
+        "strokeSequence": ["SP", "HZG", "H", "H"]
+      }
+    },
+    {
+      "id": "hans.u6c34",
+      "sharedId": "han.u6c34",
+      "kind": "character",
+      "glyph": "水",
+      "forms": {
+        "simplified": "水",
+        "traditional": "水"
+      },
+      "names": {
+        "pinyin": "shuǐ"
+      },
+      "meanings": {
+        "en": "water",
+        "es": "agua",
+        "fr": "eau"
+      },
+      "translit": "shuǐ",
+      "confusables": [],
+      "order": 44,
+      "strokeCount": 4,
+      "strokeCounts": {
+        "simplified": 4,
+        "traditional": 4
+      },
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "fruit",
+            "es": "fruta",
+            "fr": "fruit"
+          },
+          "translit": "shuǐguǒ",
+          "text": "水果"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "radical": {
+          "kangxi": "水",
+          "simplifiedForm": "水"
+        },
+        "stage": 3,
+        "strokeSequence": ["SG", "HP", "P", "N"]
+      }
+    },
+    {
+      "id": "hans.u706b",
+      "sharedId": "han.u706b",
+      "kind": "character",
+      "glyph": "火",
+      "forms": {
+        "simplified": "火",
+        "traditional": "火"
+      },
+      "names": {
+        "pinyin": "huǒ"
+      },
+      "meanings": {
+        "en": "fire",
+        "es": "fuego",
+        "fr": "feu"
+      },
+      "translit": "huǒ",
+      "confusables": [],
+      "order": 45,
+      "strokeCount": 4,
+      "strokeCounts": {
+        "simplified": 4,
+        "traditional": 4
+      },
+      "extended": false,
+      "examples": [
+        {
+          "script": "Hans",
+          "meanings": {
+            "en": "train",
+            "es": "tren",
+            "fr": "train"
+          },
+          "translit": "huǒchē",
+          "text": "火车"
+        },
+        {
+          "script": "Hant",
+          "meanings": {
+            "en": "train",
+            "es": "tren",
+            "fr": "train"
+          },
+          "translit": "huǒchē",
+          "text": "火車"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "radical": {
+          "kangxi": "火",
+          "simplifiedForm": "火"
+        },
+        "stage": 3,
+        "strokeSequence": ["D", "P", "P", "N"]
+      }
+    },
+    {
+      "id": "hans.u6728",
+      "sharedId": "han.u6728",
+      "kind": "character",
+      "glyph": "木",
+      "forms": {
+        "simplified": "木",
+        "traditional": "木"
+      },
+      "names": {
+        "pinyin": "mù"
+      },
+      "meanings": {
+        "en": "tree, wood",
+        "es": "árbol, madera",
+        "fr": "arbre, bois"
+      },
+      "translit": "mù",
+      "confusables": [],
+      "order": 46,
+      "strokeCount": 4,
+      "strokeCounts": {
+        "simplified": 4,
+        "traditional": 4
+      },
+      "extended": false,
+      "examples": [
+        {
+          "script": "Hans",
+          "meanings": {
+            "en": "wood",
+            "es": "madera",
+            "fr": "bois"
+          },
+          "translit": "mùtou",
+          "text": "木头"
+        },
+        {
+          "script": "Hant",
+          "meanings": {
+            "en": "wood",
+            "es": "madera",
+            "fr": "bois"
+          },
+          "translit": "mùtou",
+          "text": "木頭"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "radical": {
+          "kangxi": "木",
+          "simplifiedForm": "木"
+        },
+        "stage": 3,
+        "strokeSequence": ["H", "S", "P", "N"]
+      }
+    },
+    {
+      "id": "hans.u4e2d",
+      "sharedId": "han.u4e2d",
+      "kind": "character",
+      "glyph": "中",
+      "forms": {
+        "simplified": "中",
+        "traditional": "中"
+      },
+      "names": {
+        "pinyin": "zhōng"
+      },
+      "meanings": {
+        "en": "middle",
+        "es": "medio",
+        "fr": "milieu"
+      },
+      "translit": "zhōng",
+      "confusables": [],
+      "order": 47,
+      "strokeCount": 4,
+      "strokeCounts": {
+        "simplified": 4,
+        "traditional": 4
+      },
+      "extended": false,
+      "examples": [
+        {
+          "script": "Hans",
+          "meanings": {
+            "en": "China",
+            "es": "China",
+            "fr": "Chine"
+          },
+          "translit": "Zhōngguó",
+          "text": "中国"
+        },
+        {
+          "script": "Hant",
+          "meanings": {
+            "en": "China",
+            "es": "China",
+            "fr": "Chine"
+          },
+          "translit": "Zhōngguó",
+          "text": "中國"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "radical": {
+          "kangxi": "丨",
+          "simplifiedForm": "丨"
+        },
+        "stage": 3,
+        "strokeSequence": ["S", "HZ", "H", "S"]
+      }
+    },
+    {
+      "id": "hans.u5929",
+      "sharedId": "han.u5929",
+      "kind": "character",
+      "glyph": "天",
+      "forms": {
+        "simplified": "天",
+        "traditional": "天"
+      },
+      "names": {
+        "pinyin": "tiān"
+      },
+      "meanings": {
+        "en": "sky, day",
+        "es": "cielo, día",
+        "fr": "ciel, jour"
+      },
+      "translit": "tiān",
+      "confusables": [],
+      "order": 48,
+      "strokeCount": 4,
+      "strokeCounts": {
+        "simplified": 4,
+        "traditional": 4
+      },
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "today",
+            "es": "hoy",
+            "fr": "aujourd'hui"
+          },
+          "translit": "jīntiān",
+          "text": "今天"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "radical": {
+          "kangxi": "大",
+          "simplifiedForm": "大"
+        },
+        "stage": 3,
+        "strokeSequence": ["H", "H", "P", "N"]
+      }
+    },
+    {
+      "id": "hans.u5fc3",
+      "sharedId": "han.u5fc3",
+      "kind": "character",
+      "glyph": "心",
+      "forms": {
+        "simplified": "心",
+        "traditional": "心"
+      },
+      "names": {
+        "pinyin": "xīn"
+      },
+      "meanings": {
+        "en": "heart",
+        "es": "corazón",
+        "fr": "cœur"
+      },
+      "translit": "xīn",
+      "confusables": [],
+      "order": 49,
+      "strokeCount": 4,
+      "strokeCounts": {
+        "simplified": 4,
+        "traditional": 4
+      },
+      "extended": false,
+      "examples": [
+        {
+          "script": "Hans",
+          "meanings": {
+            "en": "happy",
+            "es": "contento",
+            "fr": "content"
+          },
+          "translit": "kāixīn",
+          "text": "开心"
+        },
+        {
+          "script": "Hant",
+          "meanings": {
+            "en": "happy",
+            "es": "contento",
+            "fr": "content"
+          },
+          "translit": "kāixīn",
+          "text": "開心"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "radical": {
+          "kangxi": "心",
+          "simplifiedForm": "心"
+        },
+        "stage": 3,
+        "strokeSequence": ["D", "BXG", "D", "D"]
+      }
+    },
+    {
+      "id": "hans.u624b",
+      "sharedId": "han.u624b",
+      "kind": "character",
+      "glyph": "手",
+      "forms": {
+        "simplified": "手",
+        "traditional": "手"
+      },
+      "names": {
+        "pinyin": "shǒu"
+      },
+      "meanings": {
+        "en": "hand",
+        "es": "mano",
+        "fr": "main"
+      },
+      "translit": "shǒu",
+      "confusables": [],
+      "order": 50,
+      "strokeCount": 4,
+      "strokeCounts": {
+        "simplified": 4,
+        "traditional": 4
+      },
+      "extended": false,
+      "examples": [
+        {
+          "script": "Hans",
+          "meanings": {
+            "en": "mobile phone",
+            "es": "teléfono móvil",
+            "fr": "téléphone portable"
+          },
+          "translit": "shǒujī",
+          "text": "手机"
+        },
+        {
+          "script": "Hant",
+          "meanings": {
+            "en": "mobile phone",
+            "es": "teléfono móvil",
+            "fr": "téléphone portable"
+          },
+          "translit": "shǒujī",
+          "text": "手機"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "radical": {
+          "kangxi": "手",
+          "simplifiedForm": "手"
+        },
+        "stage": 3,
+        "strokeSequence": ["P", "H", "H", "SG"]
+      }
+    },
+    {
+      "id": "hans.u4e94",
+      "sharedId": "han.u4e94",
+      "kind": "character",
+      "glyph": "五",
+      "forms": {
+        "simplified": "五",
+        "traditional": "五"
+      },
+      "names": {
+        "pinyin": "wǔ"
+      },
+      "meanings": {
+        "en": "five",
+        "es": "cinco",
+        "fr": "cinq"
+      },
+      "translit": "wǔ",
+      "confusables": [],
+      "order": 51,
+      "strokeCount": 4,
+      "strokeCounts": {
+        "simplified": 4,
+        "traditional": 4
+      },
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "May",
+            "es": "mayo",
+            "fr": "mai"
+          },
+          "translit": "wǔyuè",
+          "text": "五月"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "radical": {
+          "kangxi": "二",
+          "simplifiedForm": "二"
+        },
+        "stage": 3,
+        "strokeSequence": ["H", "S", "HZ", "H"]
+      }
+    },
+    {
+      "id": "hans.u516d",
+      "sharedId": "han.u516d",
+      "kind": "character",
+      "glyph": "六",
+      "forms": {
+        "simplified": "六",
+        "traditional": "六"
+      },
+      "names": {
+        "pinyin": "liù"
+      },
+      "meanings": {
+        "en": "six",
+        "es": "seis",
+        "fr": "six"
+      },
+      "translit": "liù",
+      "confusables": [],
+      "order": 52,
+      "strokeCount": 4,
+      "strokeCounts": {
+        "simplified": 4,
+        "traditional": 4
+      },
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "June",
+            "es": "junio",
+            "fr": "juin"
+          },
+          "translit": "liùyuè",
+          "text": "六月"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "radical": {
+          "kangxi": "八",
+          "simplifiedForm": "八"
+        },
+        "stage": 3,
+        "strokeSequence": ["D", "H", "P", "D"]
+      }
+    },
+    {
+      "id": "hans.u8f66",
+      "kind": "character",
+      "glyph": "车",
+      "forms": {
+        "simplified": "车",
+        "traditional": "車"
+      },
+      "names": {
+        "pinyin": "chē"
+      },
+      "meanings": {
+        "en": "vehicle",
+        "es": "vehículo",
+        "fr": "véhicule"
+      },
+      "translit": "chē",
+      "counterpart": "hant.u8eca",
+      "confusables": [],
+      "order": 53,
+      "strokeCount": 4,
+      "strokeCounts": {
+        "simplified": 4,
+        "traditional": 7
+      },
+      "extended": false,
+      "examples": [
+        {
+          "script": "Hans",
+          "meanings": {
+            "en": "car",
+            "es": "coche",
+            "fr": "voiture"
+          },
+          "translit": "qìchē",
+          "text": "汽车"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "radical": {
+          "kangxi": "車",
+          "simplifiedForm": "车"
+        },
+        "stage": 3,
+        "strokeSequence": ["H", "PZ", "H", "S"]
+      }
+    },
+    {
+      "id": "hans.u89c1",
+      "kind": "character",
+      "glyph": "见",
+      "forms": {
+        "simplified": "见",
+        "traditional": "見"
+      },
+      "names": {
+        "pinyin": "jiàn"
+      },
+      "meanings": {
+        "en": "to see",
+        "es": "ver",
+        "fr": "voir"
+      },
+      "translit": "jiàn",
+      "counterpart": "hant.u898b",
+      "confusables": [],
+      "order": 54,
+      "strokeCount": 4,
+      "strokeCounts": {
+        "simplified": 4,
+        "traditional": 7
+      },
+      "extended": false,
+      "examples": [
+        {
+          "script": "Hans",
+          "meanings": {
+            "en": "goodbye",
+            "es": "adiós",
+            "fr": "au revoir"
+          },
+          "translit": "zàijiàn",
+          "text": "再见"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "radical": {
+          "kangxi": "見",
+          "simplifiedForm": "见"
+        },
+        "stage": 3,
+        "strokeSequence": ["S", "HZ", "P", "SWG"]
+      }
+    },
+    {
+      "id": "hans.u4e0d",
+      "sharedId": "han.u4e0d",
+      "kind": "character",
+      "glyph": "不",
+      "forms": {
+        "simplified": "不",
+        "traditional": "不"
+      },
+      "names": {
+        "pinyin": "bù"
+      },
+      "meanings": {
+        "en": "not",
+        "es": "no",
+        "fr": "ne … pas"
+      },
+      "translit": "bù",
+      "confusables": [],
+      "order": 55,
+      "strokeCount": 4,
+      "strokeCounts": {
+        "simplified": 4,
+        "traditional": 4
+      },
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "don't; not want",
+            "es": "no; no querer",
+            "fr": "ne pas; ne pas vouloir"
+          },
+          "translit": "búyào",
+          "text": "不要"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "radical": {
+          "kangxi": "一",
+          "simplifiedForm": "一"
+        },
+        "stage": 3,
+        "strokeSequence": ["H", "P", "S", "D"]
+      }
+    },
+    {
+      "id": "hans.u6587",
+      "sharedId": "han.u6587",
+      "kind": "character",
+      "glyph": "文",
+      "forms": {
+        "simplified": "文",
+        "traditional": "文"
+      },
+      "names": {
+        "pinyin": "wén"
+      },
+      "meanings": {
+        "en": "writing, language",
+        "es": "escritura, lengua",
+        "fr": "écriture, langue"
+      },
+      "translit": "wén",
+      "confusables": [],
+      "order": 56,
+      "strokeCount": 4,
+      "strokeCounts": {
+        "simplified": 4,
+        "traditional": 4
+      },
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "Chinese (language)",
+            "es": "chino (idioma)",
+            "fr": "chinois (langue)"
+          },
+          "translit": "Zhōngwén",
+          "text": "中文"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "radical": {
+          "kangxi": "文",
+          "simplifiedForm": "文"
+        },
+        "stage": 3,
+        "strokeSequence": ["D", "H", "P", "N"]
+      }
+    },
+    {
+      "id": "hans.u725b",
+      "sharedId": "han.u725b",
+      "kind": "character",
+      "glyph": "牛",
+      "forms": {
+        "simplified": "牛",
+        "traditional": "牛"
+      },
+      "names": {
+        "pinyin": "niú"
+      },
+      "meanings": {
+        "en": "cow, ox",
+        "es": "vaca, buey",
+        "fr": "vache, bœuf"
+      },
+      "translit": "niú",
+      "confusables": [],
+      "order": 57,
+      "strokeCount": 4,
+      "strokeCounts": {
+        "simplified": 4,
+        "traditional": 4
+      },
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "milk",
+            "es": "leche",
+            "fr": "lait"
+          },
+          "translit": "niúnǎi",
+          "text": "牛奶"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "radical": {
+          "kangxi": "牛",
+          "simplifiedForm": "牛"
+        },
+        "stage": 3,
+        "strokeSequence": ["P", "H", "H", "S"]
+      }
+    },
+    {
+      "id": "hans.u751f",
+      "sharedId": "han.u751f",
+      "kind": "character",
+      "glyph": "生",
+      "forms": {
+        "simplified": "生",
+        "traditional": "生"
+      },
+      "names": {
+        "pinyin": "shēng"
+      },
+      "meanings": {
+        "en": "to be born, life",
+        "es": "nacer, vida",
+        "fr": "naître, vie"
+      },
+      "translit": "shēng",
+      "confusables": [],
+      "order": 58,
+      "strokeCount": 5,
+      "strokeCounts": {
+        "simplified": 5,
+        "traditional": 5
+      },
+      "extended": false,
+      "examples": [
+        {
+          "script": "Hans",
+          "meanings": {
+            "en": "student",
+            "es": "estudiante",
+            "fr": "élève, étudiant"
+          },
+          "translit": "xuésheng",
+          "text": "学生"
+        },
+        {
+          "script": "Hant",
+          "meanings": {
+            "en": "student",
+            "es": "estudiante",
+            "fr": "élève, étudiant"
+          },
+          "translit": "xuésheng",
+          "text": "學生"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "radical": {
+          "kangxi": "生",
+          "simplifiedForm": "生"
+        },
+        "stage": 4,
+        "strokeSequence": ["P", "H", "H", "S", "H"]
+      }
+    },
+    {
+      "id": "hans.u767d",
+      "sharedId": "han.u767d",
+      "kind": "character",
+      "glyph": "白",
+      "forms": {
+        "simplified": "白",
+        "traditional": "白"
+      },
+      "names": {
+        "pinyin": "bái"
+      },
+      "meanings": {
+        "en": "white",
+        "es": "blanco",
+        "fr": "blanc"
+      },
+      "translit": "bái",
+      "confusables": [],
+      "order": 59,
+      "strokeCount": 5,
+      "strokeCounts": {
+        "simplified": 5,
+        "traditional": 5
+      },
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "daytime",
+            "es": "de día",
+            "fr": "journée"
+          },
+          "translit": "báitiān",
+          "text": "白天"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "radical": {
+          "kangxi": "白",
+          "simplifiedForm": "白"
+        },
+        "stage": 4,
+        "strokeSequence": ["P", "S", "HZ", "H", "H"]
+      }
+    },
+    {
+      "id": "hans.u7530",
+      "sharedId": "han.u7530",
+      "kind": "character",
+      "glyph": "田",
+      "forms": {
+        "simplified": "田",
+        "traditional": "田"
+      },
+      "names": {
+        "pinyin": "tián"
+      },
+      "meanings": {
+        "en": "field",
+        "es": "campo",
+        "fr": "champ"
+      },
+      "translit": "tián",
+      "confusables": [],
+      "order": 60,
+      "strokeCount": 5,
+      "strokeCounts": {
+        "simplified": 5,
+        "traditional": 5
+      },
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "farmland",
+            "es": "tierra de cultivo",
+            "fr": "terres cultivées"
+          },
+          "translit": "tiándì",
+          "text": "田地"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "radical": {
+          "kangxi": "田",
+          "simplifiedForm": "田"
+        },
+        "stage": 4,
+        "strokeSequence": ["S", "HZ", "H", "S", "H"]
+      }
+    },
+    {
+      "id": "hans.u76ee",
+      "sharedId": "han.u76ee",
+      "kind": "character",
+      "glyph": "目",
+      "forms": {
+        "simplified": "目",
+        "traditional": "目"
+      },
+      "names": {
+        "pinyin": "mù"
+      },
+      "meanings": {
+        "en": "eye",
+        "es": "ojo",
+        "fr": "œil"
+      },
+      "translit": "mù",
+      "confusables": [],
+      "order": 61,
+      "strokeCount": 5,
+      "strokeCounts": {
+        "simplified": 5,
+        "traditional": 5
+      },
+      "extended": false,
+      "examples": [
+        {
+          "script": "Hans",
+          "meanings": {
+            "en": "title, exercise question",
+            "es": "título, enunciado",
+            "fr": "titre, sujet"
+          },
+          "translit": "tímù",
+          "text": "题目"
+        },
+        {
+          "script": "Hant",
+          "meanings": {
+            "en": "title, exercise question",
+            "es": "título, enunciado",
+            "fr": "titre, sujet"
+          },
+          "translit": "tímù",
+          "text": "題目"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "radical": {
+          "kangxi": "目",
+          "simplifiedForm": "目"
+        },
+        "stage": 4,
+        "strokeSequence": ["S", "HZ", "H", "H", "H"]
+      }
+    },
+    {
+      "id": "hans.u56db",
+      "sharedId": "han.u56db",
+      "kind": "character",
+      "glyph": "四",
+      "forms": {
+        "simplified": "四",
+        "traditional": "四"
+      },
+      "names": {
+        "pinyin": "sì"
+      },
+      "meanings": {
+        "en": "four",
+        "es": "cuatro",
+        "fr": "quatre"
+      },
+      "translit": "sì",
+      "confusables": [],
+      "order": 62,
+      "strokeCount": 5,
+      "strokeCounts": {
+        "simplified": 5,
+        "traditional": 5
+      },
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "April",
+            "es": "abril",
+            "fr": "avril"
+          },
+          "translit": "sìyuè",
+          "text": "四月"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "radical": {
+          "kangxi": "囗",
+          "simplifiedForm": "囗"
+        },
+        "stage": 4,
+        "strokeSequence": ["S", "HZ", "P", "SW", "H"]
+      }
+    },
+    {
+      "id": "hans.u672c",
+      "sharedId": "han.u672c",
+      "kind": "character",
+      "glyph": "本",
+      "forms": {
+        "simplified": "本",
+        "traditional": "本"
+      },
+      "names": {
+        "pinyin": "běn"
+      },
+      "meanings": {
+        "en": "root, origin; (measure word for books)",
+        "es": "raíz, origen; (clasificador de libros)",
+        "fr": "racine, origine; (classificateur des livres)"
+      },
+      "translit": "běn",
+      "confusables": [],
+      "order": 63,
+      "strokeCount": 5,
+      "strokeCounts": {
+        "simplified": 5,
+        "traditional": 5
+      },
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "Japan",
+            "es": "Japón",
+            "fr": "Japon"
+          },
+          "translit": "Rìběn",
+          "text": "日本"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "radical": {
+          "kangxi": "木",
+          "simplifiedForm": "木"
+        },
+        "stage": 4,
+        "strokeSequence": ["H", "S", "P", "N", "H"]
+      }
+    },
+    {
+      "id": "hans.u7535",
+      "kind": "character",
+      "glyph": "电",
+      "forms": {
+        "simplified": "电",
+        "traditional": "電"
+      },
+      "names": {
+        "pinyin": "diàn"
+      },
+      "meanings": {
+        "en": "electricity",
+        "es": "electricidad",
+        "fr": "électricité"
+      },
+      "translit": "diàn",
+      "counterpart": "hant.u96fb",
+      "confusables": [],
+      "order": 64,
+      "strokeCount": 5,
+      "strokeCounts": {
+        "simplified": 5,
+        "traditional": 13
+      },
+      "extended": false,
+      "examples": [
+        {
+          "script": "Hans",
+          "meanings": {
+            "en": "telephone",
+            "es": "teléfono",
+            "fr": "téléphone"
+          },
+          "translit": "diànhuà",
+          "text": "电话"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "radical": {
+          "kangxi": "雨",
+          "note": "Radical of simplified 电 varies by dictionary (田 or 乚); 雨 is the Kangxi radical of 電.",
+          "simplifiedForm": "雨"
+        },
+        "stage": 4,
+        "strokeSequence": ["S", "HZ", "H", "H", "SWG"]
+      }
+    },
+    {
+      "id": "hans.u77f3",
+      "sharedId": "han.u77f3",
+      "kind": "character",
+      "glyph": "石",
+      "forms": {
+        "simplified": "石",
+        "traditional": "石"
+      },
+      "names": {
+        "pinyin": "shí"
+      },
+      "meanings": {
+        "en": "stone",
+        "es": "piedra",
+        "fr": "pierre"
+      },
+      "translit": "shí",
+      "confusables": [],
+      "order": 65,
+      "strokeCount": 5,
+      "strokeCounts": {
+        "simplified": 5,
+        "traditional": 5
+      },
+      "extended": false,
+      "examples": [
+        {
+          "script": "Hans",
+          "meanings": {
+            "en": "stone, rock",
+            "es": "piedra",
+            "fr": "pierre"
+          },
+          "translit": "shítou",
+          "text": "石头"
+        },
+        {
+          "script": "Hant",
+          "meanings": {
+            "en": "stone, rock",
+            "es": "piedra",
+            "fr": "pierre"
+          },
+          "translit": "shítou",
+          "text": "石頭"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "radical": {
+          "kangxi": "石",
+          "simplifiedForm": "石"
+        },
+        "stage": 4,
+        "strokeSequence": ["H", "P", "S", "HZ", "H"]
+      }
+    },
+    {
+      "id": "hans.u4e1c",
+      "kind": "character",
+      "glyph": "东",
+      "forms": {
+        "simplified": "东",
+        "traditional": "東"
+      },
+      "names": {
+        "pinyin": "dōng"
+      },
+      "meanings": {
+        "en": "east",
+        "es": "este",
+        "fr": "est"
+      },
+      "translit": "dōng",
+      "counterpart": "hant.u6771",
+      "confusables": [],
+      "order": 66,
+      "strokeCount": 5,
+      "strokeCounts": {
+        "simplified": 5,
+        "traditional": 8
+      },
+      "extended": false,
+      "examples": [
+        {
+          "script": "Hans",
+          "meanings": {
+            "en": "thing, stuff",
+            "es": "cosa",
+            "fr": "chose"
+          },
+          "translit": "dōngxi",
+          "text": "东西"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "radical": {
+          "kangxi": "木",
+          "note": "Simplified 东 is usually filed under 一; 木 is the Kangxi radical of 東.",
+          "simplifiedForm": "木"
+        },
+        "stage": 4,
+        "strokeSequence": ["H", "PZ", "SG", "P", "D"]
+      }
+    },
+    {
+      "id": "hans.u7c73",
+      "sharedId": "han.u7c73",
+      "kind": "character",
+      "glyph": "米",
+      "forms": {
+        "simplified": "米",
+        "traditional": "米"
+      },
+      "names": {
+        "pinyin": "mǐ"
+      },
+      "meanings": {
+        "en": "rice (uncooked); metre",
+        "es": "arroz (crudo); metro",
+        "fr": "riz (cru); mètre"
+      },
+      "translit": "mǐ",
+      "confusables": [],
+      "order": 67,
+      "strokeCount": 6,
+      "strokeCounts": {
+        "simplified": 6,
+        "traditional": 6
+      },
+      "extended": false,
+      "examples": [
+        {
+          "script": "Hans",
+          "meanings": {
+            "en": "cooked rice",
+            "es": "arroz cocido",
+            "fr": "riz cuit"
+          },
+          "translit": "mǐfàn",
+          "text": "米饭"
+        },
+        {
+          "script": "Hant",
+          "meanings": {
+            "en": "cooked rice",
+            "es": "arroz cocido",
+            "fr": "riz cuit"
+          },
+          "translit": "mǐfàn",
+          "text": "米飯"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "radical": {
+          "kangxi": "米",
+          "simplifiedForm": "米"
+        },
+        "stage": 4,
+        "strokeSequence": ["D", "P", "H", "S", "P", "N"]
+      }
+    },
+    {
+      "id": "hans.u5e74",
+      "sharedId": "han.u5e74",
+      "kind": "character",
+      "glyph": "年",
+      "forms": {
+        "simplified": "年",
+        "traditional": "年"
+      },
+      "names": {
+        "pinyin": "nián"
+      },
+      "meanings": {
+        "en": "year",
+        "es": "año",
+        "fr": "année"
+      },
+      "translit": "nián",
+      "confusables": [],
+      "order": 68,
+      "strokeCount": 6,
+      "strokeCounts": {
+        "simplified": 6,
+        "traditional": 6
+      },
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "this year",
+            "es": "este año",
+            "fr": "cette année"
+          },
+          "translit": "jīnnián",
+          "text": "今年"
+        }
+      ],
+      "verify": true,
+      "extra": {
+        "radical": {
+          "kangxi": "干",
+          "simplifiedForm": "干"
+        },
+        "stage": 4,
+        "strokeSequence": ["P", "H", "H", "S", "H", "S"]
+      }
+    },
+    {
+      "id": "hans.u897f",
+      "sharedId": "han.u897f",
+      "kind": "character",
+      "glyph": "西",
+      "forms": {
+        "simplified": "西",
+        "traditional": "西"
+      },
+      "names": {
+        "pinyin": "xī"
+      },
+      "meanings": {
+        "en": "west",
+        "es": "oeste",
+        "fr": "ouest"
+      },
+      "translit": "xī",
+      "confusables": [],
+      "order": 69,
+      "strokeCount": 6,
+      "strokeCounts": {
+        "simplified": 6,
+        "traditional": 6
+      },
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "watermelon",
+            "es": "sandía",
+            "fr": "pastèque"
+          },
+          "translit": "xīguā",
+          "text": "西瓜"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "radical": {
+          "kangxi": "襾",
+          "simplifiedForm": "襾"
+        },
+        "stage": 4,
+        "strokeSequence": ["H", "S", "HZ", "P", "SW", "H"]
+      }
+    },
+    {
+      "id": "hans.u597d",
+      "sharedId": "han.u597d",
+      "kind": "character",
+      "glyph": "好",
+      "forms": {
+        "simplified": "好",
+        "traditional": "好"
+      },
+      "names": {
+        "pinyin": "hǎo"
+      },
+      "meanings": {
+        "en": "good",
+        "es": "bueno, bien",
+        "fr": "bon, bien"
+      },
+      "translit": "hǎo",
+      "confusables": [],
+      "order": 70,
+      "strokeCount": 6,
+      "strokeCounts": {
+        "simplified": 6,
+        "traditional": 6
+      },
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "hello",
+            "es": "hola",
+            "fr": "bonjour"
+          },
+          "translit": "nǐ hǎo",
+          "text": "你好"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "radical": {
+          "kangxi": "女",
+          "simplifiedForm": "女"
+        },
+        "stage": 4,
+        "strokeSequence": ["PD", "P", "T", "HP", "WG", "H"]
+      }
+    },
+    {
+      "id": "hans.u6709",
+      "sharedId": "han.u6709",
+      "kind": "character",
+      "glyph": "有",
+      "forms": {
+        "simplified": "有",
+        "traditional": "有"
+      },
+      "names": {
+        "pinyin": "yǒu"
+      },
+      "meanings": {
+        "en": "to have",
+        "es": "tener",
+        "fr": "avoir"
+      },
+      "translit": "yǒu",
+      "confusables": [],
+      "order": 71,
+      "strokeCount": 6,
+      "strokeCounts": {
+        "simplified": 6,
+        "traditional": 6
+      },
+      "extended": false,
+      "examples": [
+        {
+          "script": "Hans",
+          "meanings": {
+            "en": "not have",
+            "es": "no tener",
+            "fr": "ne pas avoir"
+          },
+          "translit": "méiyǒu",
+          "text": "没有"
+        },
+        {
+          "script": "Hant",
+          "meanings": {
+            "en": "not have",
+            "es": "no tener",
+            "fr": "ne pas avoir"
+          },
+          "translit": "méiyǒu",
+          "text": "沒有"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "radical": {
+          "kangxi": "月",
+          "simplifiedForm": "月"
+        },
+        "stage": 4,
+        "strokeSequence": ["H", "P", "S", "HZG", "H", "H"]
+      }
+    },
+    {
+      "id": "hans.u591a",
+      "sharedId": "han.u591a",
+      "kind": "character",
+      "glyph": "多",
+      "forms": {
+        "simplified": "多",
+        "traditional": "多"
+      },
+      "names": {
+        "pinyin": "duō"
+      },
+      "meanings": {
+        "en": "many, much",
+        "es": "mucho",
+        "fr": "beaucoup"
+      },
+      "translit": "duō",
+      "confusables": [],
+      "order": 72,
+      "strokeCount": 6,
+      "strokeCounts": {
+        "simplified": 6,
+        "traditional": 6
+      },
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "how many / how much",
+            "es": "cuánto",
+            "fr": "combien"
+          },
+          "translit": "duōshao",
+          "text": "多少"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "radical": {
+          "kangxi": "夕",
+          "simplifiedForm": "夕"
+        },
+        "stage": 4,
+        "strokeSequence": ["P", "HP", "D", "P", "HP", "D"]
+      }
+    },
+    {
+      "id": "hans.u5b57",
+      "sharedId": "han.u5b57",
+      "kind": "character",
+      "glyph": "字",
+      "forms": {
+        "simplified": "字",
+        "traditional": "字"
+      },
+      "names": {
+        "pinyin": "zì"
+      },
+      "meanings": {
+        "en": "character, word",
+        "es": "carácter, palabra",
+        "fr": "caractère, mot"
+      },
+      "translit": "zì",
+      "confusables": [],
+      "order": 73,
+      "strokeCount": 6,
+      "strokeCounts": {
+        "simplified": 6,
+        "traditional": 6
+      },
+      "extended": false,
+      "examples": [
+        {
+          "script": "Hans",
+          "meanings": {
+            "en": "Chinese character",
+            "es": "carácter chino",
+            "fr": "caractère chinois"
+          },
+          "translit": "hànzì",
+          "text": "汉字"
+        },
+        {
+          "script": "Hant",
+          "meanings": {
+            "en": "Chinese character",
+            "es": "carácter chino",
+            "fr": "caractère chinois"
+          },
+          "translit": "hànzì",
+          "text": "漢字"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "radical": {
+          "kangxi": "子",
+          "simplifiedForm": "子"
+        },
+        "stage": 4,
+        "strokeSequence": ["D", "D", "HG", "HP", "WG", "H"]
+      }
+    },
+    {
+      "id": "hans.u5403",
+      "sharedId": "han.u5403",
+      "kind": "character",
+      "glyph": "吃",
+      "forms": {
+        "simplified": "吃",
+        "traditional": "吃"
+      },
+      "names": {
+        "pinyin": "chī"
+      },
+      "meanings": {
+        "en": "to eat",
+        "es": "comer",
+        "fr": "manger"
+      },
+      "translit": "chī",
+      "confusables": [],
+      "order": 74,
+      "strokeCount": 6,
+      "strokeCounts": {
+        "simplified": 6,
+        "traditional": 6
+      },
+      "extended": false,
+      "examples": [
+        {
+          "script": "Hans",
+          "meanings": {
+            "en": "to have a meal",
+            "es": "comer (una comida)",
+            "fr": "prendre un repas"
+          },
+          "translit": "chīfàn",
+          "text": "吃饭"
+        },
+        {
+          "script": "Hant",
+          "meanings": {
+            "en": "to have a meal",
+            "es": "comer (una comida)",
+            "fr": "prendre un repas"
+          },
+          "translit": "chīfàn",
+          "text": "吃飯"
+        }
+      ],
+      "verify": true,
+      "extra": {
+        "radical": {
+          "kangxi": "口",
+          "simplifiedForm": "口"
+        },
+        "stage": 4,
+        "strokeSequence": ["S", "HZ", "H", "P", "H", "HZWG"]
+      }
+    },
+    {
+      "id": "hans.u4f60",
+      "sharedId": "han.u4f60",
+      "kind": "character",
+      "glyph": "你",
+      "forms": {
+        "simplified": "你",
+        "traditional": "你"
+      },
+      "names": {
+        "pinyin": "nǐ"
+      },
+      "meanings": {
+        "en": "you",
+        "es": "tú",
+        "fr": "tu, toi"
+      },
+      "translit": "nǐ",
+      "confusables": [],
+      "order": 75,
+      "strokeCount": 7,
+      "strokeCounts": {
+        "simplified": 7,
+        "traditional": 7
+      },
+      "extended": false,
+      "examples": [
+        {
+          "script": "Hans",
+          "meanings": {
+            "en": "you (plural)",
+            "es": "vosotros, ustedes",
+            "fr": "vous"
+          },
+          "translit": "nǐmen",
+          "text": "你们"
+        },
+        {
+          "script": "Hant",
+          "meanings": {
+            "en": "you (plural)",
+            "es": "vosotros, ustedes",
+            "fr": "vous"
+          },
+          "translit": "nǐmen",
+          "text": "你們"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "radical": {
+          "kangxi": "人",
+          "simplifiedForm": "人"
+        },
+        "stage": 5,
+        "strokeSequence": ["P", "S", "P", "HG", "SG", "P", "D"]
+      }
+    },
+    {
+      "id": "hans.u6211",
+      "sharedId": "han.u6211",
+      "kind": "character",
+      "glyph": "我",
+      "forms": {
+        "simplified": "我",
+        "traditional": "我"
+      },
+      "names": {
+        "pinyin": "wǒ"
+      },
+      "meanings": {
+        "en": "I, me",
+        "es": "yo",
+        "fr": "je, moi"
+      },
+      "translit": "wǒ",
+      "confusables": [],
+      "order": 76,
+      "strokeCount": 7,
+      "strokeCounts": {
+        "simplified": 7,
+        "traditional": 7
+      },
+      "extended": false,
+      "examples": [
+        {
+          "script": "Hans",
+          "meanings": {
+            "en": "we, us",
+            "es": "nosotros",
+            "fr": "nous"
+          },
+          "translit": "wǒmen",
+          "text": "我们"
+        },
+        {
+          "script": "Hant",
+          "meanings": {
+            "en": "we, us",
+            "es": "nosotros",
+            "fr": "nous"
+          },
+          "translit": "wǒmen",
+          "text": "我們"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "radical": {
+          "kangxi": "戈",
+          "simplifiedForm": "戈"
+        },
+        "stage": 5,
+        "strokeSequence": ["P", "H", "SG", "T", "XG", "P", "D"]
+      }
+    },
+    {
+      "id": "hans.u7537",
+      "sharedId": "han.u7537",
+      "kind": "character",
+      "glyph": "男",
+      "forms": {
+        "simplified": "男",
+        "traditional": "男"
+      },
+      "names": {
+        "pinyin": "nán"
+      },
+      "meanings": {
+        "en": "male, man",
+        "es": "hombre, varón",
+        "fr": "homme, masculin"
+      },
+      "translit": "nán",
+      "confusables": [],
+      "order": 77,
+      "strokeCount": 7,
+      "strokeCounts": {
+        "simplified": 7,
+        "traditional": 7
+      },
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "man",
+            "es": "hombre",
+            "fr": "homme"
+          },
+          "translit": "nánrén",
+          "text": "男人"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "radical": {
+          "kangxi": "田",
+          "simplifiedForm": "田"
+        },
+        "stage": 5,
+        "strokeSequence": ["S", "HZ", "H", "S", "H", "HZG", "P"]
+      }
+    },
+    {
+      "id": "hans.u6765",
+      "kind": "character",
+      "glyph": "来",
+      "forms": {
+        "simplified": "来",
+        "traditional": "來"
+      },
+      "names": {
+        "pinyin": "lái"
+      },
+      "meanings": {
+        "en": "to come",
+        "es": "venir",
+        "fr": "venir"
+      },
+      "translit": "lái",
+      "counterpart": "hant.u4f86",
+      "confusables": [],
+      "order": 78,
+      "strokeCount": 7,
+      "strokeCounts": {
+        "simplified": 7,
+        "traditional": 8
+      },
+      "extended": false,
+      "examples": [
+        {
+          "script": "Hans",
+          "meanings": {
+            "en": "to come back",
+            "es": "volver",
+            "fr": "revenir"
+          },
+          "translit": "huílai",
+          "text": "回来"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "radical": {
+          "kangxi": "人",
+          "note": "Simplified 来 is filed under 一 or 木 depending on the dictionary; 人 is the Kangxi radical of 來.",
+          "simplifiedForm": "人"
+        },
+        "stage": 5,
+        "strokeSequence": ["H", "D", "P", "H", "S", "P", "N"]
+      }
+    },
+    {
+      "id": "hans.u82b1",
+      "sharedId": "han.u82b1",
+      "kind": "character",
+      "glyph": "花",
+      "forms": {
+        "simplified": "花",
+        "traditional": "花"
+      },
+      "names": {
+        "pinyin": "huā"
+      },
+      "meanings": {
+        "en": "flower",
+        "es": "flor",
+        "fr": "fleur"
+      },
+      "translit": "huā",
+      "confusables": [],
+      "order": 79,
+      "strokeCount": 7,
+      "strokeCounts": {
+        "simplified": 7,
+        "traditional": 7
+      },
+      "extended": false,
+      "examples": [
+        {
+          "script": "Hans",
+          "meanings": {
+            "en": "garden",
+            "es": "jardín",
+            "fr": "jardin"
+          },
+          "translit": "huāyuán",
+          "text": "花园"
+        },
+        {
+          "script": "Hant",
+          "meanings": {
+            "en": "garden",
+            "es": "jardín",
+            "fr": "jardin"
+          },
+          "translit": "huāyuán",
+          "text": "花園"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "radical": {
+          "kangxi": "艸",
+          "simplifiedForm": "艹"
+        },
+        "stage": 5,
+        "strokeSequence": ["H", "S", "S", "P", "S", "P", "SWG"]
+      }
+    },
+    {
+      "id": "hans.u96e8",
+      "sharedId": "han.u96e8",
+      "kind": "character",
+      "glyph": "雨",
+      "forms": {
+        "simplified": "雨",
+        "traditional": "雨"
+      },
+      "names": {
+        "pinyin": "yǔ"
+      },
+      "meanings": {
+        "en": "rain",
+        "es": "lluvia",
+        "fr": "pluie"
+      },
+      "translit": "yǔ",
+      "confusables": [],
+      "order": 80,
+      "strokeCount": 8,
+      "strokeCounts": {
+        "simplified": 8,
+        "traditional": 8
+      },
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "rainy day",
+            "es": "día de lluvia",
+            "fr": "jour de pluie"
+          },
+          "translit": "yǔtiān",
+          "text": "雨天"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "radical": {
+          "kangxi": "雨",
+          "simplifiedForm": "雨"
+        },
+        "stage": 5,
+        "strokeSequence": ["H", "S", "HZG", "S", "D", "D", "D", "D"]
+      }
+    },
+    {
+      "id": "hans.u9c7c",
+      "kind": "character",
+      "glyph": "鱼",
+      "forms": {
+        "simplified": "鱼",
+        "traditional": "魚"
+      },
+      "names": {
+        "pinyin": "yú"
+      },
+      "meanings": {
+        "en": "fish",
+        "es": "pez",
+        "fr": "poisson"
+      },
+      "translit": "yú",
+      "counterpart": "hant.u9b5a",
+      "confusables": [],
+      "order": 81,
+      "strokeCount": 8,
+      "strokeCounts": {
+        "simplified": 8,
+        "traditional": 11
+      },
+      "extended": false,
+      "examples": [
+        {
+          "script": "Hans",
+          "meanings": {
+            "en": "goldfish",
+            "es": "pez dorado",
+            "fr": "poisson rouge"
+          },
+          "translit": "jīnyú",
+          "text": "金鱼"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "radical": {
+          "kangxi": "魚",
+          "simplifiedForm": "鱼"
+        },
+        "stage": 5,
+        "strokeSequence": ["P", "HP", "S", "HZ", "H", "S", "H", "H"]
+      }
+    },
+    {
+      "id": "hans.u660e",
+      "sharedId": "han.u660e",
+      "kind": "character",
+      "glyph": "明",
+      "forms": {
+        "simplified": "明",
+        "traditional": "明"
+      },
+      "names": {
+        "pinyin": "míng"
+      },
+      "meanings": {
+        "en": "bright",
+        "es": "claro, brillante",
+        "fr": "clair, lumineux"
+      },
+      "translit": "míng",
+      "confusables": [],
+      "order": 82,
+      "strokeCount": 8,
+      "strokeCounts": {
+        "simplified": 8,
+        "traditional": 8
+      },
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "tomorrow",
+            "es": "mañana",
+            "fr": "demain"
+          },
+          "translit": "míngtiān",
+          "text": "明天"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "radical": {
+          "kangxi": "日",
+          "simplifiedForm": "日"
+        },
+        "stage": 5,
+        "strokeSequence": ["S", "HZ", "H", "H", "SP", "HZG", "H", "H"]
+      }
+    },
+    {
+      "id": "hans.u6797",
+      "sharedId": "han.u6797",
+      "kind": "character",
+      "glyph": "林",
+      "forms": {
+        "simplified": "林",
+        "traditional": "林"
+      },
+      "names": {
+        "pinyin": "lín"
+      },
+      "meanings": {
+        "en": "woods, grove",
+        "es": "bosque, arboleda",
+        "fr": "bois, bosquet"
+      },
+      "translit": "lín",
+      "confusables": [],
+      "order": 83,
+      "strokeCount": 8,
+      "strokeCounts": {
+        "simplified": 8,
+        "traditional": 8
+      },
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "forest",
+            "es": "bosque",
+            "fr": "forêt"
+          },
+          "translit": "sēnlín",
+          "text": "森林"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "radical": {
+          "kangxi": "木",
+          "simplifiedForm": "木"
+        },
+        "stage": 5,
+        "strokeSequence": ["H", "S", "P", "D", "H", "S", "P", "N"]
+      }
+    },
+    {
+      "id": "hans.u56fd",
+      "kind": "character",
+      "glyph": "国",
+      "forms": {
+        "simplified": "国",
+        "traditional": "國"
+      },
+      "names": {
+        "pinyin": "guó"
+      },
+      "meanings": {
+        "en": "country",
+        "es": "país",
+        "fr": "pays"
+      },
+      "translit": "guó",
+      "counterpart": "hant.u570b",
+      "confusables": [],
+      "order": 84,
+      "strokeCount": 8,
+      "strokeCounts": {
+        "simplified": 8,
+        "traditional": 11
+      },
+      "extended": false,
+      "examples": [
+        {
+          "script": "Hans",
+          "meanings": {
+            "en": "country, state",
+            "es": "país, estado",
+            "fr": "pays, État"
+          },
+          "translit": "guójiā",
+          "text": "国家"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "radical": {
+          "kangxi": "囗",
+          "simplifiedForm": "囗"
+        },
+        "stage": 5,
+        "strokeSequence": ["S", "HZ", "H", "H", "S", "H", "D", "H"]
+      }
+    },
+    {
+      "id": "hans.u5b66",
+      "kind": "character",
+      "glyph": "学",
+      "forms": {
+        "simplified": "学",
+        "traditional": "學"
+      },
+      "names": {
+        "pinyin": "xué"
+      },
+      "meanings": {
+        "en": "to study",
+        "es": "estudiar",
+        "fr": "étudier"
+      },
+      "translit": "xué",
+      "counterpart": "hant.u5b78",
+      "confusables": [],
+      "order": 85,
+      "strokeCount": 8,
+      "strokeCounts": {
+        "simplified": 8,
+        "traditional": 16
+      },
+      "extended": false,
+      "examples": [
+        {
+          "script": "Hans",
+          "meanings": {
+            "en": "school",
+            "es": "escuela",
+            "fr": "école"
+          },
+          "translit": "xuéxiào",
+          "text": "学校"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "radical": {
+          "kangxi": "子",
+          "simplifiedForm": "子"
+        },
+        "stage": 5,
+        "strokeSequence": ["D", "D", "P", "D", "HG", "HP", "WG", "H"]
+      }
+    },
+    {
+      "id": "hans.u770b",
+      "sharedId": "han.u770b",
+      "kind": "character",
+      "glyph": "看",
+      "forms": {
+        "simplified": "看",
+        "traditional": "看"
+      },
+      "names": {
+        "pinyin": "kàn"
+      },
+      "meanings": {
+        "en": "to look, to watch",
+        "es": "mirar",
+        "fr": "regarder"
+      },
+      "translit": "kàn",
+      "confusables": [],
+      "order": 86,
+      "strokeCount": 9,
+      "strokeCounts": {
+        "simplified": 9,
+        "traditional": 9
+      },
+      "extended": false,
+      "examples": [
+        {
+          "script": "Hans",
+          "meanings": {
+            "en": "to see",
+            "es": "ver",
+            "fr": "voir"
+          },
+          "translit": "kànjiàn",
+          "text": "看见"
+        },
+        {
+          "script": "Hant",
+          "meanings": {
+            "en": "to see",
+            "es": "ver",
+            "fr": "voir"
+          },
+          "translit": "kànjiàn",
+          "text": "看見"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "radical": {
+          "kangxi": "目",
+          "simplifiedForm": "目"
+        },
+        "stage": 5,
+        "strokeSequence": ["P", "H", "H", "P", "S", "HZ", "H", "H", "H"]
+      }
+    },
+    {
+      "id": "hans.u661f",
+      "sharedId": "han.u661f",
+      "kind": "character",
+      "glyph": "星",
+      "forms": {
+        "simplified": "星",
+        "traditional": "星"
+      },
+      "names": {
+        "pinyin": "xīng"
+      },
+      "meanings": {
+        "en": "star",
+        "es": "estrella",
+        "fr": "étoile"
+      },
+      "translit": "xīng",
+      "confusables": [],
+      "order": 87,
+      "strokeCount": 9,
+      "strokeCounts": {
+        "simplified": 9,
+        "traditional": 9
+      },
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "star",
+            "es": "estrella",
+            "fr": "étoile"
+          },
+          "translit": "xīngxing",
+          "text": "星星"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "radical": {
+          "kangxi": "日",
+          "simplifiedForm": "日"
+        },
+        "stage": 5,
+        "strokeSequence": ["S", "HZ", "H", "H", "P", "H", "H", "S", "H"]
+      }
+    },
+    {
+      "id": "hans.u5bb6",
+      "sharedId": "han.u5bb6",
+      "kind": "character",
+      "glyph": "家",
+      "forms": {
+        "simplified": "家",
+        "traditional": "家"
+      },
+      "names": {
+        "pinyin": "jiā"
+      },
+      "meanings": {
+        "en": "home, family",
+        "es": "hogar, familia",
+        "fr": "maison, famille"
+      },
+      "translit": "jiā",
+      "confusables": [],
+      "order": 88,
+      "strokeCount": 10,
+      "strokeCounts": {
+        "simplified": 10,
+        "traditional": 10
+      },
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "family members",
+            "es": "familiares",
+            "fr": "membres de la famille"
+          },
+          "translit": "jiārén",
+          "text": "家人"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "radical": {
+          "kangxi": "宀",
+          "simplifiedForm": "宀"
+        },
+        "stage": 5,
+        "strokeSequence": ["D", "D", "HG", "H", "P", "WG", "P", "P", "P", "N"]
+      }
+    }
+  ],
+  "teachingGroups": [
+    {
+      "id": "hans.g.strokes-core",
+      "label": "Core basic strokes",
+      "itemIds": [
+        "hans.stroke-h",
+        "hans.stroke-s",
+        "hans.stroke-p",
+        "hans.stroke-n",
+        "hans.stroke-d",
+        "hans.stroke-t",
+        "hans.stroke-hz",
+        "hans.stroke-sz",
+        "hans.stroke-hg",
+        "hans.stroke-sg",
+        "hans.stroke-hzg",
+        "hans.stroke-swg"
+      ]
+    },
+    {
+      "id": "hans.g.strokes-more",
+      "label": "More basic strokes",
+      "itemIds": [
+        "hans.stroke-sp",
+        "hans.stroke-hp",
+        "hans.stroke-pz",
+        "hans.stroke-pd",
+        "hans.stroke-sw",
+        "hans.stroke-wg",
+        "hans.stroke-bxg",
+        "hans.stroke-xg",
+        "hans.stroke-hzwg"
+      ]
+    },
+    {
+      "id": "hans.g.stage1",
+      "label": "Starter characters: 1–2 strokes",
+      "itemIds": ["hans.u4e00", "hans.u4e8c", "hans.u5341", "hans.u4eba", "hans.u516b", "hans.u4e03", "hans.u513f", "hans.u529b"]
+    },
+    {
+      "id": "hans.g.stage2",
+      "label": "Starter characters: 3 strokes",
+      "itemIds": [
+        "hans.u4e09",
+        "hans.u53e3",
+        "hans.u5c71",
+        "hans.u5927",
+        "hans.u5c0f",
+        "hans.u571f",
+        "hans.u5de5",
+        "hans.u4e0a",
+        "hans.u4e0b",
+        "hans.u5973",
+        "hans.u95e8",
+        "hans.u4e2a"
+      ]
+    },
+    {
+      "id": "hans.g.stage3",
+      "label": "Starter characters: 4 strokes",
+      "itemIds": [
+        "hans.u65e5",
+        "hans.u6708",
+        "hans.u6c34",
+        "hans.u706b",
+        "hans.u6728",
+        "hans.u4e2d",
+        "hans.u5929",
+        "hans.u5fc3",
+        "hans.u624b",
+        "hans.u4e94",
+        "hans.u516d",
+        "hans.u8f66",
+        "hans.u89c1",
+        "hans.u4e0d",
+        "hans.u6587",
+        "hans.u725b"
+      ]
+    },
+    {
+      "id": "hans.g.stage4",
+      "label": "Starter characters: 5–6 strokes",
+      "itemIds": [
+        "hans.u751f",
+        "hans.u767d",
+        "hans.u7530",
+        "hans.u76ee",
+        "hans.u56db",
+        "hans.u672c",
+        "hans.u7535",
+        "hans.u77f3",
+        "hans.u4e1c",
+        "hans.u7c73",
+        "hans.u5e74",
+        "hans.u897f",
+        "hans.u597d",
+        "hans.u6709",
+        "hans.u591a",
+        "hans.u5b57",
+        "hans.u5403"
+      ]
+    },
+    {
+      "id": "hans.g.stage5",
+      "label": "Starter characters: 7+ strokes",
+      "itemIds": [
+        "hans.u4f60",
+        "hans.u6211",
+        "hans.u7537",
+        "hans.u6765",
+        "hans.u82b1",
+        "hans.u96e8",
+        "hans.u9c7c",
+        "hans.u660e",
+        "hans.u6797",
+        "hans.u56fd",
+        "hans.u5b66",
+        "hans.u770b",
+        "hans.u661f",
+        "hans.u5bb6"
+      ]
+    }
+  ]
+}
