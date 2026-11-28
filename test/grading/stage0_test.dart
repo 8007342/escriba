@@ -53,6 +53,13 @@ void main() {
       report('ت correct', taOk);
       expect(taOk.legible, isTrue);
 
+      final sw = Stopwatch()..start();
+      for (var k = 0; k < 10; k++) {
+        verifier.assess(skeletonToCanvasStrokes(ta, arabicFrame, perturb: jitter(k)), arabicFrame, ta, [ba, tha, nun, ya]);
+      }
+      // ignore: avoid_print
+      print('stage-0 with 4 confusables: ${(sw.elapsedMicroseconds / 10000).toStringAsFixed(1)} ms per attempt (JIT, incl. sample synthesis)');
+
       // 2. A tap.
       final tap = verifier.assess(canvasStrokes([
         [
