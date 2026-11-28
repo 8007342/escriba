@@ -1,0 +1,14 @@
+/// The learning engine: pacing, mastery, FSRS scheduling, session planning
+/// and content unlocks. Pure Dart.
+library;
+
+export 'assistance.dart';
+export 'baseline.dart';
+export 'item_state.dart';
+export 'mastery.dart';
+export 'models.dart';
+export 'pacing_config.dart';
+export 'scheduling.dart' hide cardFromJson, cardToJson;
+export 'session_planner.dart';
+export 'stats.dart';
+export 'unlocks.dart';
