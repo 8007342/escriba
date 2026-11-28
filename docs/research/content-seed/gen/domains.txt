@@ -1,0 +1,243 @@
+# fields: en | fr | es | ru | ar | ar_translit | zh-Hans | zh-Hant | pinyin | ja_written | ja_kana | ja_romaji | he | he_translit | hi | hi_rom
+@ people_family | generic | People & family | Personnes et famille | Personas y familia
+mother | mère | madre | мама | أم | umm | 妈妈 | 媽媽 | māma | お母さん | おかあさん | okāsan | אמא | ima | माँ | māṁ
+father | père | padre | папа | أب | ab | 爸爸 | 爸爸 | bàba | お父さん | おとうさん | otōsan | אבא | aba | पापा | pāpā
+brother | frère | hermano | брат | أخ | akh | 哥哥 | 哥哥 | gēge | 兄 | あに | ani | אח | ach | भाई | bhāī
+sister | sœur | hermana | сестра | أخت | ukht | 姐姐 | 姐姐 | jiějie | 姉 | あね | ane | אחות | achot | बहन | bahan
+son | fils | hijo | сын | ابن | ibn | 儿子 | 兒子 | érzi | 息子 | むすこ | musuko | בן | ben | बेटा | beṭā
+daughter | fille | hija | дочь | ابنة | ibna | 女儿 | 女兒 | nǚ'ér | 娘 | むすめ | musume | בת | bat | बेटी | beṭī
+friend | ami | amigo | друг | صديق | ṣadīq | 朋友 | 朋友 | péngyou | 友達 | ともだち | tomodachi | חבר | chaver | दोस्त | dost
+child | enfant | niño | ребёнок | طفل | ṭifl | 孩子 | 孩子 | háizi | 子供 | こども | kodomo | ילד | yeled | बच्चा | baccā
+man | homme | hombre | мужчина | رجل | rajul | 男人 | 男人 | nánrén | 男 | おとこ | otoko | איש | ish | आदमी | ādmī
+woman | femme | mujer | женщина | امرأة | imraʾa | 女人 | 女人 | nǚrén | 女 | おんな | onna | אישה | isha | औरत | aurat
+@ food | generic | Food & drink | Nourriture et boissons | Comida y bebida
+water | eau | agua | вода | ماء | māʾ | 水 | 水 | shuǐ | 水 | みず | mizu | מים | mayim | पानी | pānī
+bread | pain | pan | хлеб | خبز | khubz | 面包 | 麵包 | miànbāo | パン | パン | pan | לחם | lechem | रोटी | roṭī
+milk | lait | leche | молоко | حليب | ḥalīb | 牛奶 | 牛奶 | niúnǎi | 牛乳 | ぎゅうにゅう | gyūnyū | חלב | chalav | दूध | dūdh
+rice | riz | arroz | рис | أرز | aruzz | 米饭 | 米飯 | mǐfàn | ご飯 | ごはん | gohan | אורז | orez | चावल | cāval
+apple | pomme | manzana | яблоко | تفاحة | tuffāḥa | 苹果 | 蘋果 | píngguǒ | りんご | りんご | ringo | תפוח | tapuach | सेब | seb
+egg | œuf | huevo | яйцо | بيضة | bayḍa | 鸡蛋 | 雞蛋 | jīdàn | 卵 | たまご | tamago | ביצה | beitsa | अंडा | aṇḍā
+tea | thé | té | чай | شاي | shāy | 茶 | 茶 | chá | お茶 | おちゃ | ocha | תה | te | चाय | cāy
+soup | soupe | sopa | суп | حساء | ḥasāʾ | 汤 | 湯 | tāng | スープ | スープ | sūpu | מרק | marak | सूप | sūp
+meat | viande | carne | мясо | لحم | laḥm | 肉 | 肉 | ròu | 肉 | にく | niku | בשר | basar | मांस | māṁs
+salt | sel | sal | соль | ملح | milḥ | 盐 | 鹽 | yán | 塩 | しお | shio | מלח | melach | नमक | namak
+@ home | generic | Home | Maison | Hogar
+house | maison | casa | дом | بيت | bayt | 房子 | 房子 | fángzi | 家 | いえ | ie | בית | bayit | घर | ghar
+door | porte | puerta | дверь | باب | bāb | 门 | 門 | mén | ドア | ドア | doa | דלת | delet | दरवाज़ा | darvāzā
+window | fenêtre | ventana | окно | نافذة | nāfidha | 窗户 | 窗戶 | chuānghu | 窓 | まど | mado | חלון | chalon | खिड़की | khiṛkī
+table | table | mesa | стол | طاولة | ṭāwila | 桌子 | 桌子 | zhuōzi | テーブル | テーブル | tēburu | שולחן | shulchan | मेज़ | mez
+chair | chaise | silla | стул | كرسي | kursī | 椅子 | 椅子 | yǐzi | 椅子 | いす | isu | כיסא | kise | कुर्सी | kursī
+bed | lit | cama | кровать | سرير | sarīr | 床 | 床 | chuáng | ベッド | ベッド | beddo | מיטה | mita | बिस्तर | bistar
+kitchen | cuisine | cocina | кухня | مطبخ | maṭbakh | 厨房 | 廚房 | chúfáng | 台所 | だいどころ | daidokoro | מטבח | mitbach | रसोई | rasoī
+room | pièce | habitación | комната | غرفة | ghurfa | 房间 | 房間 | fángjiān | 部屋 | へや | heya | חדר | cheder | कमरा | kamrā
+key | clé | llave | ключ | مفتاح | miftāḥ | 钥匙 | 鑰匙 | yàoshi | 鍵 | かぎ | kagi | מפתח | mafteach | चाबी | cābī
+lamp | lampe | lámpara | лампа | مصباح | miṣbāḥ | 灯 | 燈 | dēng | ランプ | ランプ | ranpu | מנורה | menora | लैंप | laimp
+@ body_health | generic | Body & health | Corps et santé | Cuerpo y salud
+head | tête | cabeza | голова | رأس | raʾs | 头 | 頭 | tóu | 頭 | あたま | atama | ראש | rosh | सिर | sir
+eye | œil | ojo | глаз | عين | ʿayn | 眼睛 | 眼睛 | yǎnjing | 目 | め | me | עין | ayin | आँख | āṁkh
+ear | oreille | oreja | ухо | أذن | udhun | 耳朵 | 耳朵 | ěrduo | 耳 | みみ | mimi | אוזן | ozen | कान | kān
+nose | nez | nariz | нос | أنف | anf | 鼻子 | 鼻子 | bízi | 鼻 | はな | hana | אף | af | नाक | nāk
+mouth | bouche | boca | рот | فم | fam | 嘴 | 嘴 | zuǐ | 口 | くち | kuchi | פה | pe | मुँह | muṁh
+hand | main | mano | рука | يد | yad | 手 | 手 | shǒu | 手 | て | te | יד | yad | हाथ | hāth
+foot | pied | pie | нога | قدم | qadam | 脚 | 腳 | jiǎo | 足 | あし | ashi | רגל | regel | पैर | pair
+heart | cœur | corazón | сердце | قلب | qalb | 心脏 | 心臟 | xīnzàng | 心臓 | しんぞう | shinzō | לב | lev | दिल | dil
+doctor | médecin | médico | врач | طبيب | ṭabīb | 医生 | 醫生 | yīshēng | 医者 | いしゃ | isha | רופא | rofe | डॉक्टर | ḍŏkṭar
+medicine | médicament | medicina | лекарство | دواء | dawāʾ | 药 | 藥 | yào | 薬 | くすり | kusuri | תרופה | trufa | दवा | davā
+@ nature | generic | Nature | Nature | Naturaleza
+tree | arbre | árbol | дерево | شجرة | shajara | 树 | 樹 | shù | 木 | き | ki | עץ | ets | पेड़ | peṛ
+flower | fleur | flor | цветок | زهرة | zahra | 花 | 花 | huā | 花 | はな | hana | פרח | perach | फूल | phūl
+sun | soleil | sol | солнце | شمس | shams | 太阳 | 太陽 | tàiyáng | 太陽 | たいよう | taiyō | שמש | shemesh | सूरज | sūraj
+moon | lune | luna | луна | قمر | qamar | 月亮 | 月亮 | yuèliang | 月 | つき | tsuki | ירח | yareach | चाँद | cāṁd
+star | étoile | estrella | звезда | نجمة | najma | 星星 | 星星 | xīngxing | 星 | ほし | hoshi | כוכב | kochav | तारा | tārā
+mountain | montagne | montaña | гора | جبل | jabal | 山 | 山 | shān | 山 | やま | yama | הר | har | पहाड़ | pahāṛ
+river | rivière | río | река | نهر | nahr | 河 | 河 | hé | 川 | かわ | kawa | נהר | nahar | नदी | nadī
+sea | mer | mar | море | بحر | baḥr | 海 | 海 | hǎi | 海 | うみ | umi | ים | yam | समुद्र | samudr
+stone | pierre | piedra | камень | حجر | ḥajar | 石头 | 石頭 | shítou | 石 | いし | ishi | אבן | even | पत्थर | patthar
+sky | ciel | cielo | небо | سماء | samāʾ | 天空 | 天空 | tiānkōng | 空 | そら | sora | שמיים | shamayim | आसमान | āsmān
+@ animals | generic | Animals | Animaux | Animales
+dog | chien | perro | собака | كلب | kalb | 狗 | 狗 | gǒu | 犬 | いぬ | inu | כלב | kelev | कुत्ता | kuttā
+cat | chat | gato | кошка | قطة | qiṭṭa | 猫 | 貓 | māo | 猫 | ねこ | neko | חתול | chatul | बिल्ली | billī
+bird | oiseau | pájaro | птица | طائر | ṭāʾir | 鸟 | 鳥 | niǎo | 鳥 | とり | tori | ציפור | tsipor | चिड़िया | ciṛiyā
+fish | poisson | pez | рыба | سمكة | samaka | 鱼 | 魚 | yú | 魚 | さかな | sakana | דג | dag | मछली | machlī
+horse | cheval | caballo | лошадь | حصان | ḥiṣān | 马 | 馬 | mǎ | 馬 | うま | uma | סוס | sus | घोड़ा | ghoṛā
+cow | vache | vaca | корова | بقرة | baqara | 牛 | 牛 | niú | 牛 | うし | ushi | פרה | para | गाय | gāy
+sheep | mouton | oveja | овца | خروف | kharūf | 羊 | 羊 | yáng | 羊 | ひつじ | hitsuji | כבש | keves | भेड़ | bheṛ
+mouse | souris | ratón | мышь | فأر | faʾr | 老鼠 | 老鼠 | lǎoshǔ | ねずみ | ねずみ | nezumi | עכבר | achbar | चूहा | cūhā
+bear | ours | oso | медведь | دب | dubb | 熊 | 熊 | xióng | 熊 | くま | kuma | דוב | dov | भालू | bhālū
+lion | lion | león | лев | أسد | asad | 狮子 | 獅子 | shīzi | ライオン | ライオン | raion | אריה | arye | शेर | śer
+@ colors_shapes | generic | Colors & shapes | Couleurs et formes | Colores y formas
+red | rouge | rojo | красный | أحمر | aḥmar | 红色 | 紅色 | hóngsè | 赤 | あか | aka | אדום | adom | लाल | lāl
+blue | bleu | azul | синий | أزرق | azraq | 蓝色 | 藍色 | lánsè | 青 | あお | ao | כחול | kachol | नीला | nīlā
+green | vert | verde | зелёный | أخضر | akhḍar | 绿色 | 綠色 | lǜsè | 緑 | みどり | midori | ירוק | yarok | हरा | harā
+yellow | jaune | amarillo | жёлтый | أصفر | aṣfar | 黄色 | 黃色 | huángsè | 黄色 | きいろ | kiiro | צהוב | tsahov | पीला | pīlā
+white | blanc | blanco | белый | أبيض | abyaḍ | 白色 | 白色 | báisè | 白 | しろ | shiro | לבן | lavan | सफ़ेद | safed
+black | noir | negro | чёрный | أسود | aswad | 黑色 | 黑色 | hēisè | 黒 | くろ | kuro | שחור | shachor | काला | kālā
+circle | cercle | círculo | круг | دائرة | dāʾira | 圆 | 圓 | yuán | 丸 | まる | maru | עיגול | igul | गोला | golā
+square | carré | cuadrado | квадрат | مربع | murabbaʿ | 正方形 | 正方形 | zhèngfāngxíng | 四角 | しかく | shikaku | ריבוע | ribua | वर्ग | varg
+triangle | triangle | triángulo | треугольник | مثلث | muthallath | 三角形 | 三角形 | sānjiǎoxíng | 三角 | さんかく | sankaku | משולש | meshulash | त्रिभुज | tribhuj
+line | ligne | línea | линия | خط | khaṭṭ | 线 | 線 | xiàn | 線 | せん | sen | קו | kav | रेखा | rekhā
+@ numbers_math | generic | Numbers & math | Nombres et maths | Números y matemáticas
+zero | zéro | cero | ноль | صفر | ṣifr | 零 | 零 | líng | ゼロ | ゼロ | zero | אפס | efes | शून्य | śūnya
+one | un | uno | один | واحد | wāḥid | 一 | 一 | yī | 一 | いち | ichi | אחת | achat | एक | ek
+two | deux | dos | два | اثنان | ithnān | 二 | 二 | èr | 二 | に | ni | שתיים | shtayim | दो | do
+three | trois | tres | три | ثلاثة | thalātha | 三 | 三 | sān | 三 | さん | san | שלוש | shalosh | तीन | tīn
+four | quatre | cuatro | четыре | أربعة | arbaʿa | 四 | 四 | sì | 四 | よん | yon | ארבע | arba | चार | cār
+five | cinq | cinco | пять | خمسة | khamsa | 五 | 五 | wǔ | 五 | ご | go | חמש | chamesh | पाँच | pāṁc
+six | six | seis | шесть | ستة | sitta | 六 | 六 | liù | 六 | ろく | roku | שש | shesh | छह | chah
+seven | sept | siete | семь | سبعة | sabʿa | 七 | 七 | qī | 七 | なな | nana | שבע | sheva | सात | sāt
+eight | huit | ocho | восемь | ثمانية | thamāniya | 八 | 八 | bā | 八 | はち | hachi | שמונה | shmone | आठ | āṭh
+ten | dix | diez | десять | عشرة | ʿashara | 十 | 十 | shí | 十 | じゅう | jū | עשר | eser | दस | das
+@ time_calendar | generic | Time & calendar | Temps et calendrier | Tiempo y calendario
+day | jour | día | день | يوم | yawm | 天 | 天 | tiān | 日 | ひ | hi | יום | yom | दिन | din
+night | nuit | noche | ночь | ليل | layl | 晚上 | 晚上 | wǎnshang | 夜 | よる | yoru | לילה | layla | रात | rāt
+week | semaine | semana | неделя | أسبوع | usbūʿ | 星期 | 星期 | xīngqī | 週 | しゅう | shū | שבוע | shavua | हफ़्ता | haftā
+month | mois | mes | месяц | شهر | shahr | 月 | 月 | yuè | 月 | つき | tsuki | חודש | chodesh | महीना | mahīnā
+year | année | año | год | سنة | sana | 年 | 年 | nián | 年 | とし | toshi | שנה | shana | साल | sāl
+today | aujourd'hui | hoy | сегодня | اليوم | al-yawm | 今天 | 今天 | jīntiān | 今日 | きょう | kyō | היום | hayom | आज | āj
+tomorrow | demain | mañana | завтра | غدا | ghadan | 明天 | 明天 | míngtiān | 明日 | あした | ashita | מחר | machar | कल | kal
+morning | matin | mañana (madrugada) | утро | صباح | ṣabāḥ | 早上 | 早上 | zǎoshang | 朝 | あさ | asa | בוקר | boker | सुबह | subah
+hour | heure | hora | час | ساعة | sāʿa | 小时 | 小時 | xiǎoshí | 時間 | じかん | jikan | שעה | shaa | घंटा | ghaṇṭā
+calendar | calendrier | calendario | календарь | تقويم | taqwīm | 日历 | 日曆 | rìlì | カレンダー | カレンダー | karendā | לוח שנה | luach shana | कैलेंडर | kailenḍar
+@ travel_places | generic | Travel & places | Voyages et lieux | Viajes y lugares
+city | ville | ciudad | город | مدينة | madīna | 城市 | 城市 | chéngshì | 町 | まち | machi | עיר | ir | शहर | śahar
+street | rue | calle | улица | شارع | shāriʿ | 街 | 街 | jiē | 通り | とおり | tōri | רחוב | rechov | सड़क | saṛak
+car | voiture | coche | машина | سيارة | sayyāra | 汽车 | 汽車 | qìchē | 車 | くるま | kuruma | מכונית | mechonit | गाड़ी | gāṛī
+train | train | tren | поезд | قطار | qiṭār | 火车 | 火車 | huǒchē | 電車 | でんしゃ | densha | רכבת | rakevet | ट्रेन | ṭren
+plane | avion | avión | самолёт | طائرة | ṭāʾira | 飞机 | 飛機 | fēijī | 飛行機 | ひこうき | hikōki | מטוס | matos | हवाई जहाज़ | havāī jahāz
+map | carte | mapa | карта | خريطة | kharīṭa | 地图 | 地圖 | dìtú | 地図 | ちず | chizu | מפה | mapa | नक़्शा | naqśā
+hotel | hôtel | hotel | гостиница | فندق | funduq | 旅馆 | 旅館 | lǚguǎn | ホテル | ホテル | hoteru | מלון | malon | होटल | hoṭal
+airport | aéroport | aeropuerto | аэропорт | مطار | maṭār | 机场 | 機場 | jīchǎng | 空港 | くうこう | kūkō | שדה תעופה | sde teufa | हवाई अड्डा | havāī aḍḍā
+bridge | pont | puente | мост | جسر | jisr | 桥 | 橋 | qiáo | 橋 | はし | hashi | גשר | gesher | पुल | pul
+ticket | billet | billete | билет | تذكرة | tadhkira | 票 | 票 | piào | 切符 | きっぷ | kippu | כרטיס | kartis | टिकट | ṭikaṭ
+@ work | generic | Work | Travail | Trabajo
+work | travail | trabajo | работа | عمل | ʿamal | 工作 | 工作 | gōngzuò | 仕事 | しごと | shigoto | עבודה | avoda | काम | kām
+office | bureau | oficina | офис | مكتب | maktab | 办公室 | 辦公室 | bàngōngshì | 事務所 | じむしょ | jimusho | משרד | misrad | दफ़्तर | daftar
+money | argent | dinero | деньги | مال | māl | 钱 | 錢 | qián | お金 | おかね | okane | כסף | kesef | पैसा | paisā
+computer | ordinateur | ordenador | компьютер | حاسوب | ḥāsūb | 电脑 | 電腦 | diànnǎo | パソコン | パソコン | pasokon | מחשב | machshev | कंप्यूटर | kampyūṭar
+telephone | téléphone | teléfono | телефон | هاتف | hātif | 电话 | 電話 | diànhuà | 電話 | でんわ | denwa | טלפון | telefon | फ़ोन | fon
+meeting | réunion | reunión | встреча | اجتماع | ijtimāʿ | 会议 | 會議 | huìyì | 会議 | かいぎ | kaigi | פגישה | pgisha | बैठक | baiṭhak
+boss | chef | jefe | начальник | مدير | mudīr | 老板 | 老闆 | lǎobǎn | 上司 | じょうし | jōshi | בוס | bos | मालिक | mālik
+farmer | agriculteur | agricultor | фермер | مزارع | muzāriʿ | 农民 | 農民 | nóngmín | 農家 | のうか | nōka | חקלאי | chaklai | किसान | kisān
+shop | magasin | tienda | магазин | متجر | matjar | 商店 | 商店 | shāngdiàn | 店 | みせ | mise | חנות | chanut | दुकान | dukān
+paper | papier | papel | бумага | ورق | waraq | 纸 | 紙 | zhǐ | 紙 | かみ | kami | נייר | neyar | काग़ज़ | kāġaz
+@ school_science | generic | School & science | École et sciences | Escuela y ciencia
+school | école | escuela | школа | مدرسة | madrasa | 学校 | 學校 | xuéxiào | 学校 | がっこう | gakkō | בית ספר | beit sefer | स्कूल | skūl
+teacher | professeur | profesor | учитель | معلم | muʿallim | 老师 | 老師 | lǎoshī | 先生 | せんせい | sensei | מורה | more | शिक्षक | śikṣak
+student | élève | alumno | ученик | طالب | ṭālib | 学生 | 學生 | xuésheng | 学生 | がくせい | gakusei | תלמיד | talmid | छात्र | chātr
+book | livre | libro | книга | كتاب | kitāb | 书 | 書 | shū | 本 | ほん | hon | ספר | sefer | किताब | kitāb
+pen | stylo | bolígrafo | ручка | قلم | qalam | 笔 | 筆 | bǐ | ペン | ペン | pen | עט | et | क़लम | qalam
+letter (of the alphabet) | lettre | letra | буква | حرف | ḥarf | 字母 | 字母 | zìmǔ | 文字 | もじ | moji | אות | ot | अक्षर | akṣar
+number | nombre | número | число | رقم | raqm | 数字 | 數字 | shùzì | 数字 | すうじ | sūji | מספר | mispar | संख्या | saṅkhyā
+question | question | pregunta | вопрос | سؤال | suʾāl | 问题 | 問題 | wèntí | 質問 | しつもん | shitsumon | שאלה | sheela | सवाल | savāl
+science | science | ciencia | наука | علم | ʿilm | 科学 | 科學 | kēxué | 科学 | かがく | kagaku | מדע | mada | विज्ञान | vijñān
+lesson | leçon | lección | урок | درس | dars | 课 | 課 | kè | 授業 | じゅぎょう | jugyō | שיעור | shiur | पाठ | pāṭh
+@ feelings | generic | Feelings | Sentiments | Sentimientos
+happy | heureux | feliz | счастливый | سعيد | saʿīd | 高兴 | 高興 | gāoxìng | 嬉しい | うれしい | ureshii | שמח | sameach | ख़ुश | khuś
+sad | triste | triste | грустный | حزين | ḥazīn | 难过 | 難過 | nánguò | 悲しい | かなしい | kanashii | עצוב | atsuv | उदास | udās
+love | amour | amor | любовь | حب | ḥubb | 爱 | 愛 | ài | 愛 | あい | ai | אהבה | ahava | प्यार | pyār
+fear | peur | miedo | страх | خوف | khawf | 害怕 | 害怕 | hàipà | 恐怖 | きょうふ | kyōfu | פחד | pachad | डर | ḍar
+angry | en colère | enfadado | сердитый | غاضب | ghāḍib | 生气 | 生氣 | shēngqì | 怒った | おこった | okotta | כועס | koes | नाराज़ | nārāz
+tired | fatigué | cansado | усталый | متعب | mutʿab | 累 | 累 | lèi | 疲れた | つかれた | tsukareta | עייף | ayef | थका | thakā
+calm | calme | tranquilo | спокойный | هادئ | hādiʾ | 平静 | 平靜 | píngjìng | 静か | しずか | shizuka | רגוע | ragua | शांत | śānt
+surprise | surprise | sorpresa | сюрприз | مفاجأة | mufājaʾa | 惊喜 | 驚喜 | jīngxǐ | 驚き | おどろき | odoroki | הפתעה | hafta'a | आश्चर्य | āścarya
+hope | espoir | esperanza | надежда | أمل | amal | 希望 | 希望 | xīwàng | 希望 | きぼう | kibō | תקווה | tikva | आशा | āśā
+joy | joie | alegría | радость | فرح | faraḥ | 快乐 | 快樂 | kuàilè | 喜び | よろこび | yorokobi | שמחה | simcha | ख़ुशी | khuśī
+@ clothing | generic | Clothing | Vêtements | Ropa
+shirt | chemise | camisa | рубашка | قميص | qamīṣ | 衬衫 | 襯衫 | chènshān | シャツ | シャツ | shatsu | חולצה | chultsa | कमीज़ | kamīz
+dress | robe | vestido | платье | فستان | fustān | 连衣裙 | 連衣裙 | liányīqún | ワンピース | ワンピース | wanpīsu | שמלה | simla | पोशाक | pośāk
+shoe | chaussure | zapato | ботинок | حذاء | ḥidhāʾ | 鞋 | 鞋 | xié | 靴 | くつ | kutsu | נעל | naal | जूता | jūtā
+hat | chapeau | sombrero | шляпа | قبعة | qubbaʿa | 帽子 | 帽子 | màozi | 帽子 | ぼうし | bōshi | כובע | kova | टोपी | ṭopī
+coat | manteau | abrigo | пальто | معطف | miʿṭaf | 大衣 | 大衣 | dàyī | コート | コート | kōto | מעיל | meil | कोट | koṭ
+trousers | pantalon | pantalones | брюки | بنطلون | banṭalūn | 裤子 | 褲子 | kùzi | ズボン | ズボン | zubon | מכנסיים | michnasayim | पैंट | paiṇṭ
+sock | chaussette | calcetín | носок | جورب | jawrab | 袜子 | 襪子 | wàzi | 靴下 | くつした | kutsushita | גרב | gerev | मोज़ा | mozā
+scarf | écharpe | bufanda | шарф | وشاح | wishāḥ | 围巾 | 圍巾 | wéijīn | マフラー | マフラー | mafurā | צעיף | tsaif | मफ़लर | maflar
+glove | gant | guante | перчатка | قفاز | quffāz | 手套 | 手套 | shǒutào | 手袋 | てぶくろ | tebukuro | כפפה | kfafa | दस्ताना | dastānā
+button | bouton | botón | пуговица | زر | zirr | 扣子 | 扣子 | kòuzi | ボタン | ボタン | botan | כפתור | kaftor | बटन | baṭan
+@ weather | generic | Weather | Météo | Clima
+rain | pluie | lluvia | дождь | مطر | maṭar | 雨 | 雨 | yǔ | 雨 | あめ | ame | גשם | geshem | बारिश | bāriś
+snow | neige | nieve | снег | ثلج | thalj | 雪 | 雪 | xuě | 雪 | ゆき | yuki | שלג | sheleg | बर्फ़ | barf
+wind | vent | viento | ветер | ريح | rīḥ | 风 | 風 | fēng | 風 | かぜ | kaze | רוח | ruach | हवा | havā
+cloud | nuage | nube | облако | سحابة | saḥāba | 云 | 雲 | yún | 雲 | くも | kumo | ענן | anan | बादल | bādal
+hot | chaud | caluroso | жаркий | حار | ḥārr | 热 | 熱 | rè | 暑い | あつい | atsui | חם | cham | गरम | garam
+cold | froid | frío | холодный | بارد | bārid | 冷 | 冷 | lěng | 寒い | さむい | samui | קר | kar | ठंडा | ṭhaṇḍā
+storm | tempête | tormenta | буря | عاصفة | ʿāṣifa | 暴风雨 | 暴風雨 | bàofēngyǔ | 嵐 | あらし | arashi | סערה | seara | तूफ़ान | tūfān
+fog | brouillard | niebla | туман | ضباب | ḍabāb | 雾 | 霧 | wù | 霧 | きり | kiri | ערפל | arafel | कोहरा | koharā
+rainbow | arc-en-ciel | arcoíris | радуга | قوس قزح | qaws quzaḥ | 彩虹 | 彩虹 | cǎihóng | 虹 | にじ | niji | קשת | keshet | इंद्रधनुष | indradhanuṣ
+weather | temps (météo) | tiempo (clima) | погода | طقس | ṭaqs | 天气 | 天氣 | tiānqì | 天気 | てんき | tenki | מזג אוויר | mezeg avir | मौसम | mausam
+@ actions | generic | Everyday actions (verbs) | Actions quotidiennes (verbes) | Acciones cotidianas (verbos)
+to eat | manger | comer | есть | أكل | akala | 吃 | 吃 | chī | 食べる | たべる | taberu | לאכול | leechol | खाना | khānā
+to drink | boire | beber | пить | شرب | shariba | 喝 | 喝 | hē | 飲む | のむ | nomu | לשתות | lishtot | पीना | pīnā
+to sleep | dormir | dormir | спать | نام | nāma | 睡觉 | 睡覺 | shuìjiào | 寝る | ねる | neru | לישון | lishon | सोना | sonā
+to go | aller | ir | идти | ذهب | dhahaba | 去 | 去 | qù | 行く | いく | iku | ללכת | lalechet | जाना | jānā
+to come | venir | venir | приходить | جاء | jāʾa | 来 | 來 | lái | 来る | くる | kuru | לבוא | lavo | आना | ānā
+to see | voir | ver | видеть | رأى | raʾā | 看 | 看 | kàn | 見る | みる | miru | לראות | lirot | देखना | dekhnā
+to write | écrire | escribir | писать | كتب | kataba | 写 | 寫 | xiě | 書く | かく | kaku | לכתוב | lichtov | लिखना | likhnā
+to read | lire | leer | читать | قرأ | qaraʾa | 读 | 讀 | dú | 読む | よむ | yomu | לקרוא | likro | पढ़ना | paṛhnā
+to speak | parler | hablar | говорить | تكلم | takallama | 说 | 說 | shuō | 話す | はなす | hanasu | לדבר | ledaber | बोलना | bolnā
+to play | jouer | jugar | играть | لعب | laʿiba | 玩 | 玩 | wán | 遊ぶ | あそぶ | asobu | לשחק | lesachek | खेलना | khelnā
+@ gardening | hobby | Gardening | Jardinage | Jardinería
+garden | jardin | jardín | сад | حديقة | ḥadīqa | 花园 | 花園 | huāyuán | 庭 | にわ | niwa | גינה | gina | बग़ीचा | baġīcā
+seed | graine | semilla | семя | بذرة | bidhra | 种子 | 種子 | zhǒngzi | 種 | たね | tane | זרע | zera | बीज | bīj
+soil | terre | tierra | почва | تربة | turba | 土 | 土 | tǔ | 土 | つち | tsuchi | אדמה | adama | मिट्टी | miṭṭī
+leaf | feuille | hoja | лист | ورقة | waraqa | 叶子 | 葉子 | yèzi | 葉 | は | ha | עלה | ale | पत्ता | pattā
+root | racine | raíz | корень | جذر | jidhr | 根 | 根 | gēn | 根 | ね | ne | שורש | shoresh | जड़ | jaṛ
+rose | rose | rosa | роза | وردة | warda | 玫瑰 | 玫瑰 | méigui | バラ | バラ | bara | ורד | vered | गुलाब | gulāb
+grass | herbe | hierba | трава | عشب | ʿushb | 草 | 草 | cǎo | 草 | くさ | kusa | דשא | deshe | घास | ghās
+fruit | fruit | fruta | фрукт | فاكهة | fākiha | 水果 | 水果 | shuǐguǒ | 果物 | くだもの | kudamono | פרי | pri | फल | phal
+vegetable | légume | verdura | овощ | خضار | khuḍār | 蔬菜 | 蔬菜 | shūcài | 野菜 | やさい | yasai | ירק | yerek | सब्ज़ी | sabzī
+tomato | tomate | tomate | помидор | طماطم | ṭamāṭim | 番茄 | 番茄 | fānqié | トマト | トマト | tomato | עגבנייה | agvaniya | टमाटर | ṭamāṭar
+@ crochet_knitting | hobby | Crochet & knitting | Crochet et tricot | Ganchillo y punto
+yarn (wool) | laine | lana | пряжа | صوف | ṣūf | 毛线 | 毛線 | máoxiàn | 毛糸 | けいと | keito | צמר | tsemer | ऊन | ūn
+needle | aiguille | aguja | спица | إبرة | ibra | 针 | 針 | zhēn | 針 | はり | hari | מחט | machat | सुई | suī
+crochet hook | crochet | ganchillo (aguja) | крючок | صنارة | ṣinnāra | 钩针 | 鉤針 | gōuzhēn | かぎ針 | かぎばり | kagibari | מסרגה | masrega | क्रोशिया | krośiyā
+stitch | maille | punto | петля | غرزة | ghurza | 针脚 | 針腳 | zhēnjiǎo | 目 | め | me | לולאה | lulaa | टाँका | ṭāṁkā
+sweater | pull | jersey | свитер | كنزة | kanza | 毛衣 | 毛衣 | máoyī | セーター | セーター | sētā | סוודר | sveder | स्वेटर | sveṭar
+to knit | tricoter | tejer | вязать | حاك | ḥāka | 织 | 織 | zhī | 編む | あむ | amu | לסרוג | lisrog | बुनना | bunnā
+pattern | modèle | patrón | схема | نمط | namaṭ | 图案 | 圖案 | tú'àn | 編み図 | あみず | amizu | דוגמה | dugma | नमूना | namūnā
+thread | fil | hilo | нитка | خيط | khayṭ | 线 | 線 | xiàn | 糸 | いと | ito | חוט | chut | धागा | dhāgā
+scissors | ciseaux | tijeras | ножницы | مقص | miqaṣṣ | 剪刀 | 剪刀 | jiǎndāo | はさみ | はさみ | hasami | מספריים | misparayim | कैंची | kaiṁcī
+blanket | couverture | manta | одеяло | بطانية | baṭṭāniyya | 毯子 | 毯子 | tǎnzi | 毛布 | もうふ | mōfu | שמיכה | smicha | कंबल | kambal
+@ cooking | hobby | Cooking | Cuisine | Cocina
+to cook | cuisiner | cocinar | готовить | طبخ | ṭabakha | 做饭 | 做飯 | zuòfàn | 料理する | りょうりする | ryōri suru | לבשל | levashel | पकाना | pakānā
+pot | casserole | olla | кастрюля | قدر | qidr | 锅 | 鍋 | guō | 鍋 | なべ | nabe | סיר | sir | पतीला | patīlā
+knife | couteau | cuchillo | нож | سكين | sikkīn | 刀 | 刀 | dāo | 包丁 | ほうちょう | hōchō | סכין | sakin | चाकू | cākū
+spoon | cuillère | cuchara | ложка | ملعقة | milʿaqa | 勺子 | 勺子 | sháozi | スプーン | スプーン | supūn | כף | kaf | चम्मच | cammac
+fork | fourchette | tenedor | вилка | شوكة | shawka | 叉子 | 叉子 | chāzi | フォーク | フォーク | fōku | מזלג | mazleg | काँटा | kāṁṭā
+plate | assiette | plato | тарелка | صحن | ṣaḥn | 盘子 | 盤子 | pánzi | 皿 | さら | sara | צלחת | tsalachat | थाली | thālī
+oven | four | horno | духовка | فرن | furn | 烤箱 | 烤箱 | kǎoxiāng | オーブン | オーブン | ōbun | תנור | tanur | ओवन | ovan
+sugar | sucre | azúcar | сахар | سكر | sukkar | 糖 | 糖 | táng | 砂糖 | さとう | satō | סוכר | sukar | चीनी | cīnī
+oil | huile | aceite | масло | زيت | zayt | 油 | 油 | yóu | 油 | あぶら | abura | שמן | shemen | तेल | tel
+recipe | recette | receta | рецепт | وصفة | waṣfa | 食谱 | 食譜 | shípǔ | レシピ | レシピ | reshipi | מתכון | matkon | विधि | vidhi
+@ music | hobby | Music | Musique | Música
+music | musique | música | музыка | موسيقى | mūsīqā | 音乐 | 音樂 | yīnyuè | 音楽 | おんがく | ongaku | מוזיקה | muzika | संगीत | saṅgīt
+song | chanson | canción | песня | أغنية | ughniya | 歌 | 歌 | gē | 歌 | うた | uta | שיר | shir | गाना | gānā
+to sing | chanter | cantar | петь | غنى | ghannā | 唱歌 | 唱歌 | chànggē | 歌う | うたう | utau | לשיר | lashir | गाना | gānā
+drum | tambour | tambor | барабан | طبل | ṭabl | 鼓 | 鼓 | gǔ | 太鼓 | たいこ | taiko | תוף | tof | ढोल | ḍhol
+guitar | guitare | guitarra | гитара | غيتار | ghītār | 吉他 | 吉他 | jítā | ギター | ギター | gitā | גיטרה | gitara | गिटार | giṭār
+piano | piano | piano | пианино | بيانو | biyānū | 钢琴 | 鋼琴 | gāngqín | ピアノ | ピアノ | piano | פסנתר | psanter | पियानो | piyāno
+musical note | note | nota | нота | نغمة | naghma | 音符 | 音符 | yīnfú | 音符 | おんぷ | onpu | תו | tav | सुर | sur
+dance | danse | baile | танец | رقص | raqṣ | 舞蹈 | 舞蹈 | wǔdǎo | ダンス | ダンス | dansu | ריקוד | rikud | नाच | nāc
+voice | voix | voz | голос | صوت | ṣawt | 声音 | 聲音 | shēngyīn | 声 | こえ | koe | קול | kol | आवाज़ | āvāz
+flute | flûte | flauta | флейта | ناي | nāy | 笛子 | 笛子 | dízi | 笛 | ふえ | fue | חליל | chalil | बाँसुरी | bāṁsurī
+@ sports | hobby | Sports | Sports | Deportes
+ball | ballon | pelota | мяч | كرة | kura | 球 | 球 | qiú | ボール | ボール | bōru | כדור | kadur | गेंद | gend
+football (soccer) | football | fútbol | футбол | كرة القدم | kurat al-qadam | 足球 | 足球 | zúqiú | サッカー | サッカー | sakkā | כדורגל | kaduregel | फ़ुटबॉल | fuṭbŏl
+to run | courir | correr | бегать | ركض | rakaḍa | 跑步 | 跑步 | pǎobù | 走る | はしる | hashiru | לרוץ | larutz | दौड़ना | dauṛnā
+to swim | nager | nadar | плавать | سبح | sabaḥa | 游泳 | 游泳 | yóuyǒng | 泳ぐ | およぐ | oyogu | לשחות | lischot | तैरना | tairnā
+team | équipe | equipo | команда | فريق | farīq | 队 | 隊 | duì | チーム | チーム | chīmu | קבוצה | kvutsa | टीम | ṭīm
+match | match | partido | матч | مباراة | mubārāh | 比赛 | 比賽 | bǐsài | 試合 | しあい | shiai | משחק | mischak | मैच | maic
+to win | gagner | ganar | выиграть | فاز | fāza | 赢 | 贏 | yíng | 勝つ | かつ | katsu | לנצח | lenatseach | जीतना | jītnā
+bicycle | vélo | bicicleta | велосипед | دراجة | darrāja | 自行车 | 自行車 | zìxíngchē | 自転車 | じてんしゃ | jitensha | אופניים | ofanayim | साइकिल | sāikil
+to jump | sauter | saltar | прыгать | قفز | qafaza | 跳 | 跳 | tiào | 跳ぶ | とぶ | tobu | לקפוץ | likpots | कूदना | kūdnā
+goal | but | gol | гол | هدف | hadaf | 进球 | 進球 | jìnqiú | ゴール | ゴール | gōru | שער | shaar | गोल | gol
+@ astronomy | hobby | Astronomy | Astronomie | Astronomía
+planet | planète | planeta | планета | كوكب | kawkab | 行星 | 行星 | xíngxīng | 惑星 | わくせい | wakusei | כוכב לכת | kochav lechet | ग्रह | grah
+comet | comète | cometa | комета | مذنب | mudhannab | 彗星 | 彗星 | huìxīng | 彗星 | すいせい | suisei | שביט | shavit | धूमकेतु | dhūmketu
+galaxy | galaxie | galaxia | галактика | مجرة | majarra | 星系 | 星系 | xīngxì | 銀河 | ぎんが | ginga | גלקסיה | galaksya | आकाशगंगा | ākāśgaṅgā
+telescope | télescope | telescopio | телескоп | تلسكوب | tiliskūb | 望远镜 | 望遠鏡 | wàngyuǎnjìng | 望遠鏡 | ぼうえんきょう | bōenkyō | טלסקופ | teleskop | दूरबीन | dūrbīn
+space (outer) | espace | espacio | космос | فضاء | faḍāʾ | 太空 | 太空 | tàikōng | 宇宙 | うちゅう | uchū | חלל | chalal | अंतरिक्ष | antarikṣ
+Earth | Terre | Tierra | Земля | الأرض | al-arḍ | 地球 | 地球 | dìqiú | 地球 | ちきゅう | chikyū | כדור הארץ | kadur haarets | पृथ्वी | pṛthvī
+Mars | Mars | Marte | Марс | المريخ | al-mirrīkh | 火星 | 火星 | huǒxīng | 火星 | かせい | kasei | מאדים | maadim | मंगल | maṅgal
+orbit | orbite | órbita | орбита | مدار | madār | 轨道 | 軌道 | guǐdào | 軌道 | きどう | kidō | מסלול | maslul | कक्षा | kakṣā
+eclipse | éclipse | eclipse | затмение | كسوف | kusūf | 日食 | 日食 | rìshí | 日食 | にっしょく | nisshoku | ליקוי | likui | ग्रहण | grahaṇ
+constellation | constellation | constelación | созвездие | كوكبة | kawkaba | 星座 | 星座 | xīngzuò | 星座 | せいざ | seiza | קבוצת כוכבים | kvutsat kochavim | तारामंडल | tārāmaṇḍal
