@@ -14,6 +14,10 @@ library;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
+import '../learning/assistance.dart';
+
+export '../learning/assistance.dart' show Assistance;
+
 /// All view models the notebook needs, handed to `EscribaApp`.
 class NotebookViewModels {
   const NotebookViewModels({
@@ -34,15 +38,18 @@ class NotebookViewModels {
 // ---------------------------------------------------------------- practice
 
 /// Assistance ladder levels (practice-session spec), shown as a margin note.
-enum AssistanceLevel {
-  demo('watch'),
-  trace('trace'),
-  copy('copy'),
-  coverWriteCompare('cover & compare'),
-  recall('recall');
+/// The canonical enum is the learning engine's [Assistance].
+typedef AssistanceLevel = Assistance;
 
-  const AssistanceLevel(this.label);
-  final String label;
+extension AssistanceLabel on Assistance {
+  String get label => switch (this) {
+    Assistance.demo => 'watch',
+    Assistance.trace => 'trace',
+    Assistance.copy => 'copy',
+    Assistance.coverWriteCompare => 'cover & compare',
+    Assistance.recall => 'recall',
+    Assistance.free => 'free writing',
+  };
 }
 
 /// The glyph the learner already knows (reference script).

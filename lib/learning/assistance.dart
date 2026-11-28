@@ -1,6 +1,6 @@
 /// Assistance levels of the practice ladder (practice-session spec,
-/// "Assistance ladder"). The ink agent defines an identically named enum;
-/// the coordinator will unify the two.
+/// "Assistance ladder"). The single canonical enum: ink (`lib/ink/model.dart`)
+/// re-exports it and the notebook UI aliases it as `AssistanceLevel`.
 enum Assistance {
   /// Animated stroke order where data exists.
   demo,
