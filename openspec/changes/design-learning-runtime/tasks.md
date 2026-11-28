@@ -1,0 +1,76 @@
+# Tasks
+
+## 1. Research and content in the repo
+
+- [ ] 1.1 Commit the research reports to `docs/research/pedagogy.md` and `docs/research/stylus-and-grading.md`, and the raw content seed to `docs/research/content-seed/`; verify the files exist and the README links them
+- [ ] 1.2 Add dependencies `fsrs`, `perfect_freehand`, `idb_shim` (pinned versions at least two weeks old); verify `flutter pub get` and `flutter analyze` succeed
+- [ ] 1.3 Write `tool/content/normalize.lua` to convert the seed JSON into content-pack schema v1 (`assets/content/<pack>.json`: pack metadata, items, teachingGroups, confusables) with validation; verify it runs on all seed files and fails loudly on a deliberately broken file
+
+## 2. Content catalog (`lib/content`)
+
+- [ ] 2.1 Implement the catalog model (Script, Glyph/Item, forms, names, examples, anchors, false friends, confusables, teaching groups) and the pack loader; verify with unit tests that load every bundled pack
+- [ ] 2.2 Implement default selection (known: en/fr/es; targets: arab, hans, hant, cyrl/ru, jpan (hira/kana/kanji), hebr, deva/hi) and shared Simplified/Traditional item linking (D8); verify with tests that 人 is one shared item and 学/學 are two linked items
+- [ ] 2.3 Add an attributions model fed by pack sources and licences; verify by a test that every pack declares a licence
+
+## 3. Storage (`lib/storage`)
+
+- [ ] 3.1 Define the `Repository` interface and `MemoryRepository`; verify with repository contract tests
+- [ ] 3.2 Implement `IdbRepository` (idb_shim; stores profile/items/attempts/prefs; schema version and a migration hook; packed Float32 strokes); verify the same contract tests pass against the idb_shim memory factory
+- [ ] 3.3 Implement export (JSON) and erase-all with an in-page confirmation step; verify with a test that erase restores first-run defaults
+
+## 4. Ink capture (`lib/ink`)
+
+- [ ] 4.1 Implement the ink model (InkSample, InkStroke, Attempt, DeviceCaps, LessonFrame) and the packed codec; verify with round-trip codec tests
+- [ ] 4.2 Implement `ListenerInkSource`: pointer kind, normalised pressure (marked absent unless it varies), tilt, µs timestamps, hover tracking; plus sticky-pen palm rejection; verify with widget tests that synthesise stylus and touch pointer events (a palm touch during a pen stroke creates no ink)
+- [ ] 4.3 Implement the capability probe (sample rate, pressure varies, tilt, hover); verify with unit tests over synthetic sample streams
+- [ ] 4.4 Implement brushes (monoline, pressure pen via perfect_freehand with speed-simulated pressure, broad nib, pointed brush) and the display-only 1€ filter; verify with golden or geometry tests that broad-nib width varies with direction
+- [ ] 4.5 Replace the placeholder Flame canvas with the ink surface: a Flutter `Listener` feeding `InkController`, a Flame dry/wet layer, guides (ruled lines, box, baseline, 米字格 for Han, faint model for trace), undo and clear; verify with widget tests (undo leaves N−1 strokes) and a manual browser check that the page does not scroll while writing
+- [ ] 4.6 Add the iPadOS Scribble workaround and context-menu suppression in `web/index.html`; verify `flutter build web` succeeds and record the hardware check as pending in `docs/devices.md`
+
+## 5. Grading (`lib/grading`)
+
+- [ ] 5.1 Implement geometry utilities (resample, normalise, distance transform, chamfer, IoU, DTW, discrete Fréchet, Hungarian); verify with unit tests on known shapes
+- [ ] 5.2 Implement reference mask rendering from the style font into the lesson frame (PictureRecorder → 64×64 mask → skeleton) with a cache; verify with a widget test that renders ب and Ж masks with non-empty coverage
+- [ ] 5.3 Implement the stage-0 verifier (shape, proportion and position scores; confusable margin check; feedback keys; grader version); verify with an adversarial test set (tap, scribble, confusable ت vs ث, false friend, a correct synthetic sample drawn from the reference skeleton)
+- [ ] 5.4 Import Make Me a Hanzi / hanzi-writer-data medians for the starter Han characters and KanjiVG for the first kana rows (Lua tool → `assets/refs/`, licences alongside); verify that the reference count matches the starter list and the licence files are present
+- [ ] 5.5 Implement the stroke-order and direction matcher (DTW + Hungarian assignment, accepted orders, a port of hanzi-writer's stroke matcher); verify with tests: 十 written vertical-first gives an order error; a reversed stroke gives a direction error
+- [ ] 5.6 Implement stage-1 quality features and per-style expert weights; verify with tests that a half-height attempt scores low on proportion
+- [ ] 5.7 Implement the stage-2 preference model (L2-regularised logistic regression toward expert weights, trained on-device) gated by legibility; verify with a test that preference never flips an illegible verdict
+
+## 6. Learning engine (`lib/learning`)
+
+- [ ] 6.1 Implement `PacingConfig` with every threshold from the specs, and the baseline calibration computation (letters per minute, time per stroke); verify with unit tests
+- [ ] 6.2 Implement the mastery state machine (ladder progression, acquired / mastered / fluent rules, drop-back) as pure functions over attempt history; verify with scenario tests mirroring each `mastery-pacing` spec scenario
+- [ ] 6.3 Integrate FSRS (desired retention 0.90, grade mapping from D7, recall attempts only); verify that a failed review schedules sooner than a passed one
+- [ ] 6.4 Implement the session planner (reviews first, new-item limits and gates, script interleaving with at most two in a row, the 70% review share, the stop-new and end-on-a-win rule); verify with tests: 8 cards / 7 targets interleave; a backlog blocks new items; 60% accuracy stops new items
+- [ ] 6.5 Implement the content-unlock evaluation (words at 80% of the first teaching group; speed-based tiers); verify with tests
+
+## 7. Practice UI and first exercises
+
+- [ ] 7.1 Build the prompt card on the notepad page (known glyph + names + example; one target glyph with name, transliteration and example meaning; assistance-level badge; two writing slots, with RTL slots for Arabic and Hebrew); verify with widget tests for a Latin→Cyrillic card and a Latin→Arabic card
+- [ ] 7.2 Build the baseline calibration flow (a timed familiar-letter task) shown before the first practice; verify with a widget test that the first Practice visit shows calibration and stores a baseline
+- [ ] 7.3 Build the attempt feedback view (verdict, at most two hints, model overlay, time vs expected, thumbs up/down); verify with a widget test that a slow but legible attempt is shown as correct
+- [ ] 7.4 Build the stroke-order demo animation for glyphs with reference strokes; verify with a widget test that the demo runs for 十
+- [ ] 7.5 Wire the first exercises: starter teaching groups for Arabic, Russian print, hiragana and katakana first rows, Hebrew block letters, Devanagari vowels and first consonants, Han basic strokes and starter characters (Simplified and Traditional), and kanji starters; verify that a session starts for each pinned script in a widget test
+
+## 8. Other notepad pages
+
+- [ ] 8.1 Languages page: known languages, target script selection, interest domains; verify that deselecting a target removes it from planning but keeps its progress (test)
+- [ ] 8.2 Alphabets page: per-script glyph grid with mastery-state colouring, plus style previews with thumbs-up (style votes choose the model hand); verify with widget tests
+- [ ] 8.3 Progress page: per-script state counts and the tier lock map; Settings page: recalibrate, calligraphy feedback toggle, touch-writing toggle, export, erase, attributions; verify with widget tests
+
+## 9. Fonts and assets
+
+- [ ] 9.1 Subset the OFL fonts (Noto Sans, Amiri, LXGW WenKai / TC, Klee One, Noto Sans Hebrew, Noto Sans Devanagari) to the packs' glyphs with a build-time tool; commit the subsets and OFL licence texts; verify `flutter build web` succeeds and that `build/web` stays under 25 MB of assets (Workers static-asset limits per file are respected)
+
+## 10. Integration checks
+
+- [ ] 10.1 Run `flutter analyze` and the full `flutter test` through the host queue; verify both are clean
+- [ ] 10.2 Run `flutter build web --release` and `npx wrangler deploy --dry-run`; verify both succeed (no deploy)
+- [ ] 10.3 Run a local preview with a browser check (tablet landscape and phone portrait): complete the calibration and one card per script; record screenshots in the PR description
+
+## Workflow follow-up
+
+- Hardware validation on iPad + Pencil, a Windows pen device and an Android S Pen (pressure, palm rejection, Scribble).
+- Native-speaker review of the content entries flagged `verify`.
+- Open a PR `integration → main` when the operator wants to ship; archive the change after review.

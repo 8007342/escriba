@@ -1,0 +1,186 @@
+# Design
+
+## Context
+
+- **Existing scaffold** (`integration`): a Flutter 3.47 web app with Flame 1.38.
+  - The notepad and desk chrome are plain Flutter widgets (`lib/notepad/*`).
+  - The Practice page hosts a placeholder Flame `GameWidget` (`lib/ink/writing_canvas.dart`) that records drags through Flame's `DragCallbacks`, which lose the pointer kind, pressure and tilt.
+  - Deployment is Cloudflare Workers static assets (`wrangler.jsonc`, `scripts/cf-build.sh`).
+- **Research inputs**, committed under `docs/research/`:
+  - `pedagogy.md`: evidence, pacing numbers, teaching orders, ladder, domains, licensing.
+  - `stylus-and-grading.md`: what arabiya does, what Flutter web delivers, rendering, grading stages, datasets and fonts.
+- **Constraints**:
+  - Offline PWA; all data local (IndexedDB).
+  - Free-tier static hosting, so asset size matters.
+  - GPL-3.0 project. Arabiya (GPL-3.0) code may be reused.
+  - Adults first. Children's mode is designed for, but not tuned.
+- **Content seed**: the first content seed was produced as JSON for Latin, Cyrillic, Arabic, hanzi starters, kana, kanji starters, Hebrew, Devanagari and domains. Entries flagged `verify` need native-speaker review.
+
+## Goals / Non-Goals
+
+**Goals:**
+- A pure-Dart learning core (content model, pacing, scheduling, geometry and grading) that is testable without Flutter widgets or a browser.
+- One generic grading path that works for **every** script on day one, with no hand-authored stroke data. Stroke-order checks are added where open stroke data exists.
+- First playable letter exercises for all seven default target scripts.
+
+**Non-Goals:**
+- Trained neural classifiers (stage 3), handwriting data collection, or cloud sync.
+- Word and higher tiers beyond what the unlock logic needs. Quotes, verses and paragraphs come in later changes.
+- Children's-mode UI. The profile type and pacing limits exist; the visuals do not.
+- A native low-latency canvas (HtmlElementView). It is deferred until latency is measured on real devices.
+
+## Decisions
+
+### D1. Module layout: a pure core and a thin UI
+
+```
+lib/content/   catalog model, pack loader, item ids            (pure Dart)
+lib/learning/  mastery state machine, scheduler (FSRS), session/card planner, baseline   (pure Dart)
+lib/grading/   geometry (resample, normalise, chamfer, $Q, DTW, Hungarian), stage0, stroke-order, stage1, preference   (pure Dart)
+lib/ink/       input (Listener → samples), palm rejection, capability probe, brushes, ink surface (Flame)
+lib/storage/   repository interface + IndexedDB impl + in-memory impl
+lib/notepad/   existing chrome; pages become Practice/Alphabets/Languages/Progress/Settings
+```
+The pure modules import only `dart:math`, `dart:typed_data` and `package:fsrs`. That keeps unit tests fast, and it means we can later move grading into a Web Worker.
+*Alternative:* a feature-first layout. That would have mixed UI and logic, and the grading and pacing logic is the part that most needs heavy testing.
+
+### D2. Input: a Flutter `Listener` around the ink surface (arabiya's proven approach)
+
+A `Listener` wrapping the surface receives every `PointerEvent`. Flutter web already expands `getCoalescedEvents()`. From each event we take the kind (stylus/touch/mouse), pressure (normalised by `pressureMin`/`pressureMax`, and recorded as absent unless it varies within the stroke), tilt, position and timestamp.
+- **Palm rejection** (sticky pen mode): once a stylus has been seen, including hover, touches are ignored until the learner re-enables touch. A pen-down cancels any touch stroke in progress.
+- **Page hygiene**: an empty `GestureDetector` pan claims the gesture arena. The scaffold already sets `touch-action: none` and suppresses the context menu.
+- **Later**: a `dart:js_interop` side channel for altitude, azimuth, twist, eraser and predicted events sits behind an `InkInputSource` interface. It is a follow-up spike, not in this release.
+
+*Alternative:* Flame's `DragCallbacks`. They drop the pointer kind and pressure. *Alternative:* a native `<canvas>` with JS events. Lower latency, but it means a second rendering stack; deferred.
+
+### D3. Rendering: Flame draws, a model holds the ink
+
+The `InkController` (a ChangeNotifier) owns the attempt's strokes. A Flame `InkComponent` renders two layers:
+- a **dry layer**: finished strokes, cached as a `Picture`;
+- a **wet layer**: the active stroke, redrawn every frame.
+
+Flame also renders guides (rules, box, faint model, the 米字格 grid for Han) and the stroke-order demo animations. Those animations are the reason Flame stays.
+
+Brushes implement one interface:
+- **pressure pen**: a perfect-freehand-style outline, from the `perfect_freehand` package (MIT) or a small port;
+- **broad nib**: a swept rectangle with a fixed nib angle per style, for Arabic and Hebrew;
+- **pointed brush**: for Han and kana;
+- **monoline**: for Latin, Cyrillic and Devanagari defaults.
+
+Without real pressure, width comes from speed (simulated pressure). A display-only 1€ filter smooths the rendered stroke; raw samples are always stored.
+
+### D4. Stage-0 grading for all scripts: compare against the font glyph, then check confusables
+
+To grade any glyph without authored strokes:
+1. **Render the reference.** Draw the target glyph from the style's font into the same lesson frame (box and baseline) as the learner's slot, using a `PictureRecorder`, then `toImage` at 64×64, then a binary mask. Thin the mask to a skeleton. Cache the result per (glyph, style).
+2. **Rasterise the attempt.** Draw the learner's ink at matching stroke width into a 64×64 mask in the same frame.
+3. **Score shape and placement.** Compute:
+   - symmetric chamfer distance (via distance transforms);
+   - coverage of the reference skeleton by the ink, and the fraction of ink that is extra;
+   - an IoU of the dilated masks;
+   - the bounding-box proportion and the baseline offset in the lesson frame.
+
+   These combine into `shape`, `proportion` and `position` scores, with thresholds set per script.
+4. **Check confusables.** Score the same attempt against the glyph's confusable set: content-pack `confusables` (such as ت/ث, ب/ت/ث/ن/ي, シ/ツ, ソ/ン, ש/ע, ב/כ) plus false friends. The attempt is **legible** only if the target scores above threshold **and** beats every confusable by a margin. A confusable that wins produces feedback naming it ("looks like ث: check the dots").
+
+Cost: a few 64×64 distance transforms per attempt, well under 10 ms in Dart.
+*Alternatives:*
+- $P/$Q point clouds against font outlines. These are sensitive to how points are sampled from the outline. $Q is kept for later, using templates the learner has accepted.
+- Hand-authored strokes for all scripts. Too slow to start with; added gradually.
+
+### D5. Stroke order and direction where open data exists
+
+The `RefStroke` model holds medians, the stroke direction, `acceptedOrders` and a `mayMerge` flag. Reference sources:
+- **Han** (Simplified and Traditional): Make Me a Hanzi / hanzi-writer-data medians. Arphic Public License, shipped as separate data with `ARPHICPL.TXT`. Only the starter characters are bundled.
+- **Kana and kanji**: KanjiVG. CC BY-SA 3.0, with attribution; converted to medians.
+- **Arabic, Cyrillic, Hebrew and Devanagari**: no open data. Authored progressively in `assets/refs/<script>/`. Until a glyph has references, order is not graded (the spec allows this).
+
+The matcher assigns each learner stroke to a reference stroke with a Hungarian assignment. The cost of each pairing is the DTW distance between the learner stroke and the reference stroke, compared both forwards and reversed. From the result:
+- **Order errors** come from inversions in that assignment.
+- **Direction errors** are strokes where the reversed comparison fits better.
+- **Per-stroke acceptance** is a Dart port of hanzi-writer's matcher (MIT): Fréchet distance after rotation search, start and end distance, and length ratio. The same data drives the demo animation.
+
+### D6. Stage-1 quality and stage-2 preference
+
+- **Stage 1 (quality)**: features against the style's proportions:
+  - height, aspect and baseline from the lesson frame;
+  - slant from principal axes;
+  - smoothness: velocity peaks per stroke and log-dimensionless jerk;
+  - width rhythm, when pressure exists.
+
+  Features map to 0–1 scores through per-style ranges and combine into a `beauty` score using expert weights, held in content data.
+- **Stage 2 (preference)**: logistic regression over the stage-1 features, L2-regularised toward the expert weights, and trained on-device from thumbs-up and thumbs-down on the learner's own attempts. Style thumbs-ups pick the model hand separately (a counter per style).
+- **Legibility gate**: both stages run only after the legibility check passes. The preference model can never flip legibility.
+
+### D7. Pacing: our own state machine on top of FSRS
+
+- **Mastery states**: new → learning → acquired → mastered → fluent, with the rules and drop-back exactly as the `mastery-pacing` spec states. They live in `lib/learning/mastery.dart` as pure functions over an item's attempt history, so we can tune them without migrations.
+- **Scheduling**: FSRS from `package:fsrs` (open-spaced-repetition Dart port, MIT) at desired retention 0.90.
+  - Grade mapping: Again = illegible; Hard = legible but slower than 1.5× expected; Good = legible within 1.5×; Easy = within 1.0× and shape ≥ 0.9.
+  - Only recall-level attempts feed FSRS; trace and copy attempts feed the ladder.
+- **Session planner**:
+  - pulls due reviews first, then learning items, then new items (subject to the limits);
+  - interleaves target scripts round-robin with a no-more-than-two-in-a-row constraint;
+  - keeps at least 70% review when reviews are available;
+  - applies the stop-new-items rule when session accuracy falls below 70%.
+
+### D8. Chinese Simplified and Traditional, and kanji
+
+All three stay separate, selectable targets, per the operator's preselection.
+- A character that is identical in Simplified and Traditional (人, 口, 日) is **one shared item** with two script tags, so the learner practises it once.
+- A character that differs (学/學) becomes two linked items. Within a session, the Traditional variant is scheduled after the Simplified one has been acquired, when both targets are selected.
+- Kanji are separate items because their readings and examples differ. Where the form is identical, they reuse Han reference data.
+
+*Alternative:* the research's advice of one primary set, with the other as a variant layer after about 300 characters. That is better for focused Chinese learners, so it is offered as a setting ("primary Chinese set") for a later change.
+
+### D9. Content packs and fonts
+
+- **Content packs**: `assets/content/<pack>.json` with schema version 1:
+  - `pack`: id, version, script, direction, sources, licences;
+  - `items[]`: id, forms, names{lang}, translit, sound, anchors, confusables, order, strokeCount, examples[{text, translit, meanings{en,fr,es}}], verify;
+  - `teachingGroups[]`.
+
+  A Lua tool (`tool/content/normalize.lua`) converts the research seed JSON into this schema and validates it. That follows the forge rule of Lua over Python.
+- **Fonts**: OFL fonts, subsetted to the glyphs in the packs, shipped with their licence files:
+  - Latin and Cyrillic: Noto Sans, plus Playwrite or Bad Script for a cursive style;
+  - Arabic: Amiri (naskh), with Aref Ruqaa later;
+  - Simplified Chinese: LXGW WenKai;
+  - Traditional Chinese: LXGW WenKai TC;
+  - Japanese: Klee One;
+  - Hebrew: Noto Sans/Serif Hebrew;
+  - Devanagari: Noto Sans Devanagari.
+
+  Subsetting runs as a build-time tool, using fonttools `pyftsubset` because that library forces Python (allowed by the forge rule), or `hb-subset` if it is available. The subsetted fonts are committed, so the Cloudflare build needs no Python.
+
+### D10. Storage
+
+A `Repository` interface has two implementations:
+- `IdbRepository`, using `idb_shim` with IndexedDB on web;
+- `MemoryRepository`, for tests.
+
+Object stores:
+- `profile`: a single record holding the schema version, known languages, targets, age band and baseline;
+- `items`: per-item mastery and FSRS card;
+- `attempts`: metadata plus raw strokes as packed `Float32List`s of x, y, t, p (about 5 KB per letter);
+- `prefs`: preference weights and style votes.
+
+Export is a JSON download produced by a user gesture. Because artifacts and some sandboxes block downloads, the export uses the browser's normal save path in the deployed PWA. Erasing data deletes the database after an in-page confirmation step.
+
+## Risks / Trade-offs
+
+- [Font-glyph comparison penalises valid handwriting that differs from the font (for example a school-cursive д vs print д)] → Grade against the *style's* exemplar font, use tolerant dilation, and set thresholds per script from a small adversarial test set (scribble, tap, confusables, correct samples). Learners can thumbs-up their own accepted variant, which is then added as a template.
+- [Raster rendering of text in Flutter web is asynchronous and depends on the renderer] → Cache reference masks per glyph and style, and pre-render them while the card animates in. Test on the CanvasKit and skwasm renderers.
+- [Arphic PL and CC BY-SA data alongside GPL-3.0 code] → Ship them as separate data files with their licences, and list them on the attributions page. They are aggregation, not linking. Bundle only the starter subsets.
+- [iPadOS Scribble swallows fast Pencil strokes] → Apply the community workaround (prevent default on `touchmove` for pen pointers) in `web/index.html`, and validate it on hardware; this is listed as a manual check.
+- [Pacing thresholds are mostly heuristic] → Keep every threshold in one `PacingConfig`, and log the data needed to tune it later.
+- [Bundle size: CJK fonts] → Subset to the starter glyphs (a few hundred KB each). Load each script's font lazily on first use.
+- [Seed content accuracy] → Show `verify` entries with a small "needs review" marker in dev builds. Native-speaker review is a follow-up.
+
+## Migration Plan
+
+This is the first runtime release, so there is nothing to migrate. Storage schema v1 is introduced with the migration hook in place. The work lands on `integration` through `work/*` branches. Deployment stays manual (Cloudflare Git integration, on the operator's trigger).
+
+## Open Questions
+
+- Which exact Cyrillic cursive font to use (no OFL Russian school-cursive font was found). Print-first teaching makes this deferrable.
+- The default nib angle per Arabic and Hebrew style. Tunable data, not code.
