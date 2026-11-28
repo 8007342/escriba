@@ -4,19 +4,19 @@
 
 - [ ] 1.1 Commit the research reports to `docs/research/pedagogy.md` and `docs/research/stylus-and-grading.md`, and the raw content seed to `docs/research/content-seed/`; verify the files exist and the README links them
 - [ ] 1.2 Add dependencies `fsrs`, `perfect_freehand`, `idb_shim` (pinned versions at least two weeks old); verify `flutter pub get` and `flutter analyze` succeed
-- [ ] 1.3 Write `tool/content/normalize.lua` to convert the seed JSON into content-pack schema v1 (`assets/content/<pack>.json`: pack metadata, items, teachingGroups, confusables) with validation; verify it runs on all seed files and fails loudly on a deliberately broken file
+- [x] 1.3 Write `tool/content/normalize.lua` to convert the seed JSON into content-pack schema v1 (`assets/content/<pack>.json`: pack metadata, items, teachingGroups, confusables) with validation; verify it runs on all seed files and fails loudly on a deliberately broken file
 
 ## 2. Content catalog (`lib/content`)
 
-- [ ] 2.1 Implement the catalog model (Script, Glyph/Item, forms, names, examples, anchors, false friends, confusables, teaching groups) and the pack loader; verify with unit tests that load every bundled pack
-- [ ] 2.2 Implement default selection (known: en/fr/es; targets: arab, hans, hant, cyrl/ru, jpan (hira/kana/kanji), hebr, deva/hi) and shared Simplified/Traditional item linking (D8); verify with tests that 人 is one shared item and 学/學 are two linked items
-- [ ] 2.3 Add an attributions model fed by pack sources and licences; verify by a test that every pack declares a licence
+- [x] 2.1 Implement the catalog model (Script, Glyph/Item, forms, names, examples, anchors, false friends, confusables, teaching groups) and the pack loader; verify with unit tests that load every bundled pack
+- [x] 2.2 Implement default selection (known: en/fr/es; targets: arab, hans, hant, cyrl/ru, jpan (hira/kana/kanji), hebr, deva/hi) and shared Simplified/Traditional item linking (D8); verify with tests that 人 is one shared item and 学/學 are two linked items
+- [x] 2.3 Add an attributions model fed by pack sources and licences; verify by a test that every pack declares a licence
 
 ## 3. Storage (`lib/storage`)
 
-- [ ] 3.1 Define the `Repository` interface and `MemoryRepository`; verify with repository contract tests
-- [ ] 3.2 Implement `IdbRepository` (idb_shim; stores profile/items/attempts/prefs; schema version and a migration hook; packed Float32 strokes); verify the same contract tests pass against the idb_shim memory factory
-- [ ] 3.3 Implement export (JSON) and erase-all with an in-page confirmation step; verify with a test that erase restores first-run defaults
+- [x] 3.1 Define the `Repository` interface and `MemoryRepository`; verify with repository contract tests
+- [x] 3.2 Implement `IdbRepository` (idb_shim; stores profile/items/attempts/prefs; schema version and a migration hook; packed Float32 strokes); verify the same contract tests pass against the idb_shim memory factory
+- [x] 3.3 Implement export (JSON) and erase-all with an in-page confirmation step; verify with a test that erase restores first-run defaults (API: `Repository.exportJson` and `eraseAll`; the confirmation UI is part of 8.3)
 
 ## 4. Ink capture (`lib/ink`)
 
