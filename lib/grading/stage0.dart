@@ -79,7 +79,7 @@ class Stage0Verifier {
     final feedback = <String>[];
     String? confusedWith;
     if (!beatsConfusables && winnerMatch >= cmpT.match - t.confusableMargin && winnerMatch >= t.matchThreshold * 0.8) {
-      confusedWith = winner!.glyph;
+      confusedWith = winner.glyph;
       feedback.add(FeedbackKeys.confusable);
       if (winner.dots != target.dots) feedback.add(FeedbackKeys.confusableDots);
     }

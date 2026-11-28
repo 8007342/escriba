@@ -1,6 +1,5 @@
 import 'dart:io';
 import 'dart:math' as math;
-import 'dart:typed_data';
 
 import 'package:escriba/grading/geometry/geometry.dart';
 import 'package:escriba/grading/input.dart';

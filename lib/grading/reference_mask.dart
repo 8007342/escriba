@@ -64,6 +64,11 @@ class ReferenceMask {
 
   bool get isEmpty => mask.isEmpty;
 
+  List<P2>? _skeletonPoints;
+
+  /// Skeleton pixel centres (grid coordinates).
+  List<P2> get skeletonPoints => _skeletonPoints ??= skeleton.points;
+
   Mask? _hiSkeleton;
 
   /// Skeleton of [hiRes] (or [skeleton] when absent), for tracing demo or
