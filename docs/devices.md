@@ -4,7 +4,7 @@ Automated tests cover the ink pipeline with synthetic pointer events
 (`test/ink/`). This list is the manual check on real devices, which tests
 cannot replace. Record the date, browser version and result for each item.
 
-Status: **all items pending.** No hardware run has been done yet.
+Status: **all items pending.** No hardware run has been done yet. A release web build (`flutter build web --release`) with the `web/index.html` workarounds succeeded on 2026-11-28.
 
 ## How to check
 
