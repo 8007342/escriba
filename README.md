@@ -8,8 +8,12 @@ It is a Flutter web PWA (installable, offline-capable via Flutter's service
 worker) using the [Flame](https://flame-engine.org) engine for the writing
 canvas.
 
-Status: UI shell only. The desk, notepad and sticky-note menu are in place;
-exercises, stroke capture and lessons are placeholders.
+Status: first learning runtime. A baseline calibration, then interleaved
+letter practice across the default target scripts (Arabic, Russian Cyrillic,
+Simplified and Traditional Chinese, Japanese kana and kanji, Hebrew,
+Devanagari) with on-device grading, stroke-order demos, spaced repetition
+and progress, all stored locally (IndexedDB; in memory when unavailable).
+Screenshots: [docs/ux/](docs/ux/).
 
 ## Run it locally
 
@@ -25,10 +29,18 @@ Checks: `flutter analyze`, `flutter test`, `flutter build web --release`.
 ```
 lib/
   main.dart            entry point
-  app/                 app root, theme, sections (menu entries)
-  notepad/             UI shell: wood desk, notepad (paper, rules, spiral), sticky notes, pages
-  ink/                 writing canvas (Flame) — stroke capture placeholder
-  lessons/             lesson / alphabet models (placeholder data)
+  app/                 composition: startup, engine services, view models, adapters
+  notebook/            UI shell: wood desk, notebook (paper, rules, spiral), tabs, pages
+  notebook_ui/         notebook UI kit (ruled rows, ink checkboxes, red-pen marks)
+  content/             content catalog and pack loader (assets/content)
+  learning/            mastery, FSRS scheduling, session planner, unlocks
+  grading/             handwriting grader (legibility, stroke order, quality, preference)
+  ink/                 stroke capture (Listener input, palm rejection) and the Flame ink surface
+  storage/             local repository (IndexedDB / memory), export and erase
+tool/
+  content/ refs/       Lua tools that build the content packs and stroke references
+  fonts/               Lua glyph collector + subset script for the bundled fonts
+  ux_shots/            renders docs/ux screenshots
 ```
 
 ### Why Flame only for the canvas

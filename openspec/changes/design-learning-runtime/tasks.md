@@ -47,26 +47,26 @@
 
 ## 7. Practice UI and first exercises
 
-- [ ] 7.1 Build the prompt card on the notepad page (known glyph + names + example; one target glyph with name, transliteration and example meaning; assistance-level badge; two writing slots, with RTL slots for Arabic and Hebrew); verify with widget tests for a Latin→Cyrillic card and a Latin→Arabic card
-- [ ] 7.2 Build the baseline calibration flow (a timed familiar-letter task) shown before the first practice; verify with a widget test that the first Practice visit shows calibration and stores a baseline
-- [ ] 7.3 Build the attempt feedback view (verdict, at most two hints, model overlay, time vs expected, thumbs up/down); verify with a widget test that a slow but legible attempt is shown as correct
-- [ ] 7.4 Build the stroke-order demo animation for glyphs with reference strokes; verify with a widget test that the demo runs for 十
-- [ ] 7.5 Wire the first exercises: starter teaching groups for Arabic, Russian print, hiragana and katakana first rows, Hebrew block letters, Devanagari vowels and first consonants, Han basic strokes and starter characters (Simplified and Traditional), and kanji starters; verify that a session starts for each pinned script in a widget test
+- [x] 7.1 Build the prompt card on the notepad page (known glyph + names + example; one target glyph with name, transliteration and example meaning; assistance-level badge; two writing slots, with RTL slots for Arabic and Hebrew); verify with widget tests for a Latin→Cyrillic card and a Latin→Arabic card
+- [x] 7.2 Build the baseline calibration flow (a timed familiar-letter task) shown before the first practice; verify with a widget test that the first Practice visit shows calibration and stores a baseline
+- [x] 7.3 Build the attempt feedback view (verdict, at most two hints, model overlay, time vs expected, thumbs up/down); verify with a widget test that a slow but legible attempt is shown as correct
+- [x] 7.4 Build the stroke-order demo animation for glyphs with reference strokes; verify with a widget test that the demo runs for 十
+- [x] 7.5 Wire the first exercises: starter teaching groups for Arabic, Russian print, hiragana and katakana first rows, Hebrew block letters, Devanagari vowels and first consonants, Han basic strokes and starter characters (Simplified and Traditional), and kanji starters; verify that a session starts for each pinned script in a widget test
 
 ## 8. Other notepad pages
 
-- [ ] 8.1 Languages page: known languages, target script selection, interest domains; verify that deselecting a target removes it from planning but keeps its progress (test)
-- [ ] 8.2 Alphabets page: per-script glyph grid with mastery-state colouring, plus style previews with thumbs-up (style votes choose the model hand); verify with widget tests
-- [ ] 8.3 Progress page: per-script state counts and the tier lock map; Settings page: recalibrate, calligraphy feedback toggle, touch-writing toggle, export, erase, attributions; verify with widget tests
+- [x] 8.1 Languages page: known languages, target script selection, interest domains; verify that deselecting a target removes it from planning but keeps its progress (test)
+- [x] 8.2 Alphabets page: per-script glyph grid with mastery-state colouring, plus style previews with thumbs-up (style votes choose the model hand); verify with widget tests
+- [x] 8.3 Progress page: per-script state counts and the tier lock map; Settings page: recalibrate, calligraphy feedback toggle, touch-writing toggle, export, erase, attributions; verify with widget tests
 
 ## 9. Fonts and assets
 
-- [ ] 9.1 Subset the OFL fonts (Noto Sans, Amiri, LXGW WenKai / TC, Klee One, Noto Sans Hebrew, Noto Sans Devanagari) to the packs' glyphs with a build-time tool; commit the subsets and OFL licence texts; verify `flutter build web` succeeds and that `build/web` stays under 25 MB of assets (Workers static-asset limits per file are respected)
+- [x] 9.1 Subset the OFL fonts (Noto Sans, Amiri, LXGW WenKai / TC, Klee One, Noto Sans Hebrew, Noto Sans Devanagari) to the packs' glyphs with a build-time tool; commit the subsets and OFL licence texts; verify `flutter build web` succeeds and that `build/web` stays under 25 MB of assets (Workers static-asset limits per file are respected)
 
 ## 10. Integration checks
 
-- [ ] 10.1 Run `flutter analyze` and the full `flutter test` through the host queue; verify both are clean
-- [ ] 10.2 Run `flutter build web --release` and `npx wrangler deploy --dry-run`; verify both succeed (no deploy)
+- [x] 10.1 Run `flutter analyze` and the full `flutter test` through the host queue; verify both are clean
+- [x] 10.2 Run `flutter build web --release` and `npx wrangler deploy --dry-run`; verify both succeed (no deploy)
 - [ ] 10.3 Run a local preview with a browser check (tablet landscape and phone portrait): complete the calibration and one card per script; record screenshots in the PR description
 
 ## Workflow follow-up

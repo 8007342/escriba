@@ -3,7 +3,7 @@
 ## Context
 
 - **Existing scaffold** (`integration`): a Flutter 3.47 web app with Flame 1.38.
-  - The notepad and desk chrome are plain Flutter widgets (`lib/notepad/*`).
+  - The notepad and desk chrome are plain Flutter widgets (`lib/notebook/*`, UI kit in `lib/notebook_ui/*`).
   - The Practice page hosts a placeholder Flame `GameWidget` (`lib/ink/writing_canvas.dart`) that records drags through Flame's `DragCallbacks`, which lose the pointer kind, pressure and tilt.
   - Deployment is Cloudflare Workers static assets (`wrangler.jsonc`, `scripts/cf-build.sh`).
 - **Research inputs**, committed under `docs/research/`:
@@ -39,7 +39,7 @@ lib/learning/  mastery state machine, scheduler (FSRS), session/card planner, ba
 lib/grading/   geometry (resample, normalise, chamfer, $Q, DTW, Hungarian), stage0, stroke-order, stage1, preference   (pure Dart)
 lib/ink/       input (Listener → samples), palm rejection, capability probe, brushes, ink surface (Flame)
 lib/storage/   repository interface + IndexedDB impl + in-memory impl
-lib/notepad/   existing chrome; pages become Practice/Alphabets/Languages/Progress/Settings
+lib/notebook/  existing chrome; pages become Practice/Alphabets/Languages/Progress/Settings
 ```
 The pure modules import only `dart:math`, `dart:typed_data` and `package:fsrs`. That keeps unit tests fast, and it means we can later move grading into a Web Worker.
 *Alternative:* a feature-first layout. That would have mixed UI and logic, and the grading and pacing logic is the part that most needs heavy testing.
