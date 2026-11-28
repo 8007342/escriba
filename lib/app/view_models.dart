@@ -14,8 +14,10 @@ library;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
+import '../ink/ink_controller.dart';
 import '../learning/assistance.dart';
 
+export '../ink/ink_controller.dart' show InkController;
 export '../learning/assistance.dart' show Assistance;
 
 /// All view models the notebook needs, handed to `EscribaApp`.
@@ -81,6 +83,8 @@ class TargetGlyphView {
     required this.exampleTransliteration,
     required this.exampleMeaning,
     this.direction = TextDirection.ltr,
+    this.modelFontFamily,
+    this.squareCell = false,
   });
 
   /// e.g. "Б".
@@ -103,6 +107,13 @@ class TargetGlyphView {
 
   /// RTL for Arabic and Hebrew: the writing slot runs right to left.
   final TextDirection direction;
+
+  /// Font of the learner's model hand (trace guide, grading reference);
+  /// null = the script's default font.
+  final String? modelFontFamily;
+
+  /// Han/kana: a square 米字格 cell with the glyph centred.
+  final bool squareCell;
 }
 
 /// One prompt card.
@@ -165,7 +176,52 @@ class StyleSampleView {
   final bool? vote;
 }
 
+/// The two writing slots of a card.
+enum PracticeSlot { known, target }
+
+/// The baseline calibration task: timed familiar letters (practice-session
+/// spec, "Baseline calibration").
+@immutable
+class CalibrationView {
+  const CalibrationView({required this.letter, required this.index, required this.total});
+
+  /// The familiar letter to write now.
+  final String letter;
+  final int index;
+  final int total;
+}
+
+/// Reference strokes of the target glyph for the stroke-order demo:
+/// centrelines in a 0..1 box (y down), in writing order.
+@immutable
+class StrokeDemoView {
+  const StrokeDemoView({required this.glyph, required this.strokes});
+
+  final String glyph;
+  final List<List<Offset>> strokes;
+}
+
 abstract interface class PracticeViewModel implements Listenable {
+  /// Non-null while the baseline calibration runs (before the first
+  /// practice, or after "measure again").
+  CalibrationView? get calibration;
+
+  /// The calibration letter is written: time it and move on.
+  void calibrationNext();
+
+  /// Ink of a writing slot (calibration uses [PracticeSlot.target]).
+  InkController inkFor(PracticeSlot slot);
+
+  /// Stroke data for the demo animation, when the target glyph has some.
+  StrokeDemoView? get demo;
+
+  /// Grading in progress.
+  bool get busy;
+
+  /// The learner's thumbs on the graded attempt (null = none).
+  bool? get rating;
+  void rate(bool? up);
+
   /// The current card, or null when the session is over / not started.
   PromptCardView? get card;
 
@@ -355,6 +411,12 @@ abstract interface class SettingsViewModel implements Listenable {
 
   /// Saves profile + attempts as a file.
   void export();
+
+  /// Margin note when nothing is stored (IndexedDB unavailable).
+  String? get storageNote;
+
+  /// Result of the last export ("saved escriba-2026-11-28.json").
+  String? get exportNote;
 
   /// Erases all local data. Only called after the learner crossed the
   /// item out *and* ticked "yes, really".

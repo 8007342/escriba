@@ -61,6 +61,40 @@ class MockPractice extends ChangeNotifier implements PracticeViewModel {
 
   int _i = 0;
   AttemptFeedbackView? _feedback;
+  bool? _rating;
+  final Map<PracticeSlot, InkController> _ink = {};
+
+  @override
+  CalibrationView? get calibration => null;
+
+  @override
+  void calibrationNext() {}
+
+  @override
+  InkController inkFor(PracticeSlot slot) => _ink.putIfAbsent(slot, InkController.new);
+
+  @override
+  StrokeDemoView? get demo => null;
+
+  @override
+  bool get busy => false;
+
+  @override
+  bool? get rating => _rating;
+
+  @override
+  void rate(bool? up) {
+    _rating = up;
+    notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    for (final c in _ink.values) {
+      c.dispose();
+    }
+    super.dispose();
+  }
   final Map<String, bool?> _votes = {};
 
   @override
@@ -382,6 +416,12 @@ class MockSettings extends ChangeNotifier implements SettingsViewModel {
 
   @override
   void export() {}
+
+  @override
+  String? get storageNote => null;
+
+  @override
+  String? get exportNote => null;
 
   @override
   void eraseAll() {

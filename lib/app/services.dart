@@ -1,0 +1,264 @@
+/// The engines behind the notebook, opened once at startup and shared by
+/// every view model: content catalog, local repository, learner state,
+/// grader and preference model.
+library;
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/painting.dart';
+
+import '../content/catalog.dart';
+import '../grading/grading.dart';
+import '../learning/learning.dart' as learning;
+import '../storage/storage.dart';
+import 'adapters.dart';
+import 'script_info.dart';
+
+/// Grades one attempt (signature of `HandwritingGrader.grade`, so tests can
+/// pass a fake).
+typedef GradeFn =
+    Future<Assessment> Function({
+      required List<GradingStroke> strokes,
+      required GradingFrame frame,
+      required String glyph,
+      required TextStyle style,
+      List<String> confusables,
+      String? styleKey,
+      StyleProfile? profile,
+      RefGlyph? reference,
+    });
+
+/// Finds reference strokes for a glyph in the given sets (null: none).
+typedef RefFinder = Future<RefGlyph?> Function(String glyph, List<String> sets);
+
+/// Pref keys.
+abstract final class PrefKeys {
+  static const styleVoteState = 'styleVoteState';
+  static const preferenceModel = 'preferenceModel';
+  static const preferenceRatings = 'preferenceRatings';
+  static const attemptRatings = 'attemptRatings';
+  static const practiceDays = 'practiceDays';
+}
+
+/// Setting keys in `Profile.settings`.
+abstract final class SettingKeys {
+  static const touchWriting = 'touchWriting';
+  static const calligraphyFeedback = 'calligraphyFeedback';
+}
+
+class AppServices extends ChangeNotifier {
+  AppServices._({
+    required this.catalog,
+    required this.repo,
+    required this.persistent,
+    required GradeFn? grade,
+    required RefFinder? refs,
+    DateTime Function()? clock,
+  }) : clock = clock ?? DateTime.now {
+    final grader = HandwritingGrader();
+    _grader = grader;
+    this.grade = grade ?? grader.grade;
+    final loader = RefGlyphLoader();
+    this.refs = refs ?? loader.find;
+  }
+
+  /// Opens [repo] (already opened by the caller or not) and loads the
+  /// learner's state.
+  static Future<AppServices> open({
+    required Catalog catalog,
+    required Repository repo,
+    bool persistent = true,
+    GradeFn? grade,
+    RefFinder? refs,
+    DateTime Function()? clock,
+  }) async {
+    final s = AppServices._(
+      catalog: catalog,
+      repo: repo,
+      persistent: persistent,
+      grade: grade,
+      refs: refs,
+      clock: clock,
+    );
+    await s._load();
+    return s;
+  }
+
+  final Catalog catalog;
+  final Repository repo;
+
+  /// False when IndexedDB was unavailable and data lives in memory only.
+  final bool persistent;
+  final DateTime Function() clock;
+  late final GradeFn grade;
+  late final RefFinder refs;
+  HandwritingGrader? _grader;
+
+  Profile profile = Profile.defaults();
+  Map<String, learning.ItemState> states = {};
+  Map<String, bool?> styleVoteState = {};
+  late PreferenceModel preference;
+  List<PreferenceRating> ratings = [];
+  Set<String> practiceDays = {};
+
+  /// Set by Settings ("measure again"); Practice shows calibration.
+  bool recalibrationRequested = false;
+
+  final Map<String, List<learning.LearningItem>> _items = {};
+
+  Future<void> _load() async {
+    profile = await repo.loadProfile();
+    states = {
+      for (final e in (await repo.allItemStates()).entries)
+        e.key: learning.ItemState.fromJson(Map<String, dynamic>.from(e.value)),
+    };
+    final votes = await repo.pref(PrefKeys.styleVoteState);
+    styleVoteState = votes is Map ? {for (final e in votes.entries) e.key as String: e.value as bool?} : {};
+    final pm = await repo.pref(PrefKeys.preferenceModel);
+    preference = pm is Map
+        ? PreferenceModel.fromJson(Map<String, dynamic>.from(pm))
+        : PreferenceModel.fromStyle(StyleProfile.defaultFor('latn'));
+    final rs = await repo.pref(PrefKeys.preferenceRatings);
+    ratings = [
+      if (rs is List)
+        for (final r in rs.cast<Map>())
+          PreferenceRating(
+            {for (final e in (r['scores'] as Map).entries) e.key as String: (e.value as num).toDouble()},
+            liked: r['liked'] as bool,
+          ),
+    ];
+    final days = await repo.pref(PrefKeys.practiceDays);
+    practiceDays = days is List ? days.cast<String>().toSet() : {};
+    _grader?.preference = preference;
+  }
+
+  // ------------------------------------------------------------ catalog views
+
+  /// Learning items of a catalog script (cached).
+  List<learning.LearningItem> itemsFor(String scriptId) =>
+      _items.putIfAbsent(scriptId, () => learningItemsFor(catalog, scriptId));
+
+  /// Selected target scripts that exist in the catalog, in profile order.
+  List<String> get targets => [
+    for (final t in profile.targetScripts)
+      if (catalog.script(t) != null) t,
+  ];
+
+  learning.Baseline? get baseline => learningBaseline(profile.baseline);
+
+  bool get needsCalibration => recalibrationRequested || baseline == null;
+
+  bool get touchWriting => (profile.settings[SettingKeys.touchWriting] as bool?) ?? true;
+  bool get calligraphyFeedback => (profile.settings[SettingKeys.calligraphyFeedback] as bool?) ?? false;
+
+  /// The ISO code of the pack an item comes from inside [scriptId]
+  /// (`Hira` for a hiragana item in `jpan`).
+  String isoFor(String itemId, String scriptId) {
+    final it = catalog.item(itemId);
+    if (it != null) {
+      for (final pid in catalog.script(scriptId)?.packIds ?? const <String>[]) {
+        if (it.packIds.contains(pid)) return catalog.pack(pid)!.script;
+      }
+    }
+    return ScriptInfo.of(scriptId).iso;
+  }
+
+  /// The learner's model hand for [scriptId]: the thumbed-up style, else
+  /// the first style not thumbed down.
+  ScriptStyle modelStyle(String scriptId) {
+    final info = ScriptInfo.of(scriptId);
+    for (final s in info.styles) {
+      if (styleVoteState[s.id] == true) return s;
+    }
+    for (final s in info.styles) {
+      if (styleVoteState[s.id] != false) return s;
+    }
+    return info.styles.first;
+  }
+
+  // ------------------------------------------------------------ writes
+
+  Future<void> updateProfile(Profile p) async {
+    profile = p;
+    notifyListeners();
+    await repo.saveProfile(p);
+  }
+
+  Future<void> setSetting(String key, Object? value) =>
+      updateProfile(profile.copyWith(settings: {...profile.settings, key: value}));
+
+  Future<void> saveBaseline(learning.Baseline b) async {
+    recalibrationRequested = false;
+    await updateProfile(profile.copyWith(baseline: storageBaseline(b)));
+  }
+
+  void requestRecalibration() {
+    recalibrationRequested = true;
+    notifyListeners();
+  }
+
+  /// Stores an updated item state (under its state key).
+  Future<void> saveState(learning.ItemState s) async {
+    states[s.key] = s;
+    await repo.putItemState(s.key, s.toJson().cast<String, Object?>());
+  }
+
+  /// Stores an attempt and marks today as a practice day.
+  Future<int> addAttempt(StoredAttempt a) async {
+    final id = await repo.addAttempt(a);
+    final day = a.createdAt.toLocal().toIso8601String().substring(0, 10);
+    if (practiceDays.add(day)) await repo.putPref(PrefKeys.practiceDays, practiceDays.toList()..sort());
+    if (!await repo.hasProfile()) await repo.saveProfile(profile);
+    return id;
+  }
+
+  /// Thumbs on a style (true up, false down, null none). Up votes count
+  /// toward the model hand (repository counters and the preference model).
+  Future<void> voteStyle(String styleId, bool? up) async {
+    final before = styleVoteState[styleId];
+    styleVoteState[styleId] = up;
+    if (up == true && before != true) {
+      preference.voteStyle(styleId);
+      await repo.voteStyle(styleId);
+    } else if (up != true && before == true) {
+      await repo.voteStyle(styleId, delta: -1);
+      final n = (preference.styleVotes[styleId] ?? 1) - 1;
+      if (n <= 0) {
+        preference.styleVotes.remove(styleId);
+      } else {
+        preference.styleVotes[styleId] = n;
+      }
+    }
+    notifyListeners();
+    await repo.putPref(PrefKeys.styleVoteState, styleVoteState);
+    await repo.putPref(PrefKeys.preferenceModel, preference.toJson());
+  }
+
+  /// Thumbs on an attempt: retrains the preference model when the attempt
+  /// was legible and has quality scores, and stores the rating.
+  Future<void> rateAttempt(int? attemptId, Assessment a, bool? liked) async {
+    if (attemptId != null) {
+      final all = await repo.pref(PrefKeys.attemptRatings);
+      final map = all is Map ? Map<String, Object?>.from(all) : <String, Object?>{};
+      map['$attemptId'] = liked;
+      await repo.putPref(PrefKeys.attemptRatings, map);
+    }
+    final q = a.quality;
+    if (!a.legible || q == null || liked == null) return;
+    ratings.add(PreferenceRating(q.scores, liked: liked));
+    preference.train(ratings);
+    await repo.putPref(PrefKeys.preferenceRatings, [
+      for (final r in ratings) {'scores': r.scores, 'liked': r.liked},
+    ]);
+    await repo.putPref(PrefKeys.preferenceModel, preference.toJson());
+  }
+
+  Future<String> exportJson() => repo.exportJson(now: clock());
+
+  /// Erases every record and returns to first-run defaults.
+  Future<void> eraseAll() async {
+    await repo.eraseAll();
+    await _load();
+    recalibrationRequested = false;
+    notifyListeners();
+  }
+}
