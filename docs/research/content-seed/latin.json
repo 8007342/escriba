@@ -1,0 +1,1283 @@
+{
+  "meta": {
+    "languages": ["en", "fr", "es"],
+    "notes": "Base 26 letters plus French/Spanish accented letters and ligatures as extended:true entries. Accented letters are precomposed (NFC) code points. Spanish digraphs ch, ll, rr are no longer separate letters (RAE 2010) and are not listed. Examples: position \"start\" = word begins with the letter, \"contains\" = letter appears prominently. meaning_en is the English gloss.",
+    "script": "Latin",
+    "version": 1
+  },
+  "letters": [
+    {
+      "order": 1,
+      "lower": "a",
+      "upper": "A",
+      "lower_cp": "U+0061",
+      "upper_cp": "U+0041",
+      "extended": false,
+      "name": {
+        "en": "a",
+        "fr": "a",
+        "es": "a"
+      },
+      "example": {
+        "en": {
+          "word": "apple",
+          "meaning_en": "apple",
+          "position": "start"
+        },
+        "fr": {
+          "word": "arbre",
+          "meaning_en": "tree",
+          "position": "start"
+        },
+        "es": {
+          "word": "agua",
+          "meaning_en": "water",
+          "position": "start"
+        }
+      }
+    },
+    {
+      "order": 2,
+      "lower": "b",
+      "upper": "B",
+      "lower_cp": "U+0062",
+      "upper_cp": "U+0042",
+      "extended": false,
+      "name": {
+        "en": "bee",
+        "fr": "bé",
+        "es": "be"
+      },
+      "example": {
+        "en": {
+          "word": "ball",
+          "meaning_en": "ball",
+          "position": "start"
+        },
+        "fr": {
+          "word": "bateau",
+          "meaning_en": "boat",
+          "position": "start"
+        },
+        "es": {
+          "word": "barco",
+          "meaning_en": "boat",
+          "position": "start"
+        }
+      }
+    },
+    {
+      "order": 3,
+      "lower": "c",
+      "upper": "C",
+      "lower_cp": "U+0063",
+      "upper_cp": "U+0043",
+      "extended": false,
+      "name": {
+        "en": "cee",
+        "fr": "cé",
+        "es": "ce"
+      },
+      "example": {
+        "en": {
+          "word": "cat",
+          "meaning_en": "cat",
+          "position": "start"
+        },
+        "fr": {
+          "word": "canard",
+          "meaning_en": "duck",
+          "position": "start"
+        },
+        "es": {
+          "word": "casa",
+          "meaning_en": "house",
+          "position": "start"
+        }
+      }
+    },
+    {
+      "order": 4,
+      "lower": "d",
+      "upper": "D",
+      "lower_cp": "U+0064",
+      "upper_cp": "U+0044",
+      "extended": false,
+      "name": {
+        "en": "dee",
+        "fr": "dé",
+        "es": "de"
+      },
+      "example": {
+        "en": {
+          "word": "dog",
+          "meaning_en": "dog",
+          "position": "start"
+        },
+        "fr": {
+          "word": "dauphin",
+          "meaning_en": "dolphin",
+          "position": "start"
+        },
+        "es": {
+          "word": "dedo",
+          "meaning_en": "finger",
+          "position": "start"
+        }
+      }
+    },
+    {
+      "order": 5,
+      "lower": "e",
+      "upper": "E",
+      "lower_cp": "U+0065",
+      "upper_cp": "U+0045",
+      "extended": false,
+      "name": {
+        "en": "e",
+        "fr": "e",
+        "es": "e"
+      },
+      "example": {
+        "en": {
+          "word": "egg",
+          "meaning_en": "egg",
+          "position": "start"
+        },
+        "fr": {
+          "word": "escargot",
+          "meaning_en": "snail",
+          "position": "start"
+        },
+        "es": {
+          "word": "estrella",
+          "meaning_en": "star",
+          "position": "start"
+        }
+      }
+    },
+    {
+      "order": 6,
+      "lower": "f",
+      "upper": "F",
+      "lower_cp": "U+0066",
+      "upper_cp": "U+0046",
+      "extended": false,
+      "name": {
+        "en": "ef",
+        "fr": "effe",
+        "es": "efe"
+      },
+      "example": {
+        "en": {
+          "word": "fish",
+          "meaning_en": "fish",
+          "position": "start"
+        },
+        "fr": {
+          "word": "fleur",
+          "meaning_en": "flower",
+          "position": "start"
+        },
+        "es": {
+          "word": "flor",
+          "meaning_en": "flower",
+          "position": "start"
+        }
+      }
+    },
+    {
+      "order": 7,
+      "lower": "g",
+      "upper": "G",
+      "lower_cp": "U+0067",
+      "upper_cp": "U+0047",
+      "extended": false,
+      "name": {
+        "en": "gee",
+        "fr": "gé",
+        "es": "ge"
+      },
+      "example": {
+        "en": {
+          "word": "goat",
+          "meaning_en": "goat",
+          "position": "start"
+        },
+        "fr": {
+          "word": "gâteau",
+          "meaning_en": "cake",
+          "position": "start"
+        },
+        "es": {
+          "word": "gato",
+          "meaning_en": "cat",
+          "position": "start"
+        }
+      }
+    },
+    {
+      "order": 8,
+      "lower": "h",
+      "upper": "H",
+      "lower_cp": "U+0068",
+      "upper_cp": "U+0048",
+      "extended": false,
+      "name": {
+        "en": "aitch",
+        "fr": "ache",
+        "es": "hache"
+      },
+      "example": {
+        "en": {
+          "word": "house",
+          "meaning_en": "house",
+          "position": "start"
+        },
+        "fr": {
+          "word": "hibou",
+          "meaning_en": "owl",
+          "position": "start"
+        },
+        "es": {
+          "word": "helado",
+          "meaning_en": "ice cream",
+          "position": "start"
+        }
+      },
+      "note": "Silent in French and Spanish (hibou, helado)."
+    },
+    {
+      "order": 9,
+      "lower": "i",
+      "upper": "I",
+      "lower_cp": "U+0069",
+      "upper_cp": "U+0049",
+      "extended": false,
+      "name": {
+        "en": "i",
+        "fr": "i",
+        "es": "i"
+      },
+      "example": {
+        "en": {
+          "word": "ink",
+          "meaning_en": "ink",
+          "position": "start"
+        },
+        "fr": {
+          "word": "insecte",
+          "meaning_en": "insect",
+          "position": "start"
+        },
+        "es": {
+          "word": "isla",
+          "meaning_en": "island",
+          "position": "start"
+        }
+      }
+    },
+    {
+      "order": 10,
+      "lower": "j",
+      "upper": "J",
+      "lower_cp": "U+006A",
+      "upper_cp": "U+004A",
+      "extended": false,
+      "name": {
+        "en": "jay",
+        "fr": "ji",
+        "es": "jota"
+      },
+      "example": {
+        "en": {
+          "word": "jam",
+          "meaning_en": "jam",
+          "position": "start"
+        },
+        "fr": {
+          "word": "jardin",
+          "meaning_en": "garden",
+          "position": "start"
+        },
+        "es": {
+          "word": "jugo",
+          "meaning_en": "juice",
+          "position": "start"
+        }
+      },
+      "note": "Sound differs a lot: English /dʒ/, French /ʒ/, Spanish /x/."
+    },
+    {
+      "order": 11,
+      "lower": "k",
+      "upper": "K",
+      "lower_cp": "U+006B",
+      "upper_cp": "U+004B",
+      "extended": false,
+      "name": {
+        "en": "kay",
+        "fr": "ka",
+        "es": "ka"
+      },
+      "example": {
+        "en": {
+          "word": "kite",
+          "meaning_en": "kite",
+          "position": "start"
+        },
+        "fr": {
+          "word": "kangourou",
+          "meaning_en": "kangaroo",
+          "position": "start"
+        },
+        "es": {
+          "word": "koala",
+          "meaning_en": "koala",
+          "position": "start"
+        }
+      },
+      "note": "K and W occur almost only in loanwords in French and Spanish."
+    },
+    {
+      "order": 12,
+      "lower": "l",
+      "upper": "L",
+      "lower_cp": "U+006C",
+      "upper_cp": "U+004C",
+      "extended": false,
+      "name": {
+        "en": "el",
+        "fr": "elle",
+        "es": "ele"
+      },
+      "example": {
+        "en": {
+          "word": "lion",
+          "meaning_en": "lion",
+          "position": "start"
+        },
+        "fr": {
+          "word": "lune",
+          "meaning_en": "moon",
+          "position": "start"
+        },
+        "es": {
+          "word": "luna",
+          "meaning_en": "moon",
+          "position": "start"
+        }
+      }
+    },
+    {
+      "order": 13,
+      "lower": "m",
+      "upper": "M",
+      "lower_cp": "U+006D",
+      "upper_cp": "U+004D",
+      "extended": false,
+      "name": {
+        "en": "em",
+        "fr": "emme",
+        "es": "eme"
+      },
+      "example": {
+        "en": {
+          "word": "moon",
+          "meaning_en": "moon",
+          "position": "start"
+        },
+        "fr": {
+          "word": "main",
+          "meaning_en": "hand",
+          "position": "start"
+        },
+        "es": {
+          "word": "mano",
+          "meaning_en": "hand",
+          "position": "start"
+        }
+      }
+    },
+    {
+      "order": 14,
+      "lower": "n",
+      "upper": "N",
+      "lower_cp": "U+006E",
+      "upper_cp": "U+004E",
+      "extended": false,
+      "name": {
+        "en": "en",
+        "fr": "enne",
+        "es": "ene"
+      },
+      "example": {
+        "en": {
+          "word": "nose",
+          "meaning_en": "nose",
+          "position": "start"
+        },
+        "fr": {
+          "word": "nez",
+          "meaning_en": "nose",
+          "position": "start"
+        },
+        "es": {
+          "word": "nariz",
+          "meaning_en": "nose",
+          "position": "start"
+        }
+      }
+    },
+    {
+      "order": 15,
+      "lower": "o",
+      "upper": "O",
+      "lower_cp": "U+006F",
+      "upper_cp": "U+004F",
+      "extended": false,
+      "name": {
+        "en": "o",
+        "fr": "o",
+        "es": "o"
+      },
+      "example": {
+        "en": {
+          "word": "orange",
+          "meaning_en": "orange",
+          "position": "start"
+        },
+        "fr": {
+          "word": "oiseau",
+          "meaning_en": "bird",
+          "position": "start"
+        },
+        "es": {
+          "word": "oso",
+          "meaning_en": "bear",
+          "position": "start"
+        }
+      }
+    },
+    {
+      "order": 16,
+      "lower": "p",
+      "upper": "P",
+      "lower_cp": "U+0070",
+      "upper_cp": "U+0050",
+      "extended": false,
+      "name": {
+        "en": "pee",
+        "fr": "pé",
+        "es": "pe"
+      },
+      "example": {
+        "en": {
+          "word": "pig",
+          "meaning_en": "pig",
+          "position": "start"
+        },
+        "fr": {
+          "word": "pomme",
+          "meaning_en": "apple",
+          "position": "start"
+        },
+        "es": {
+          "word": "perro",
+          "meaning_en": "dog",
+          "position": "start"
+        }
+      }
+    },
+    {
+      "order": 17,
+      "lower": "q",
+      "upper": "Q",
+      "lower_cp": "U+0071",
+      "upper_cp": "U+0051",
+      "extended": false,
+      "name": {
+        "en": "cue",
+        "fr": "qu (ku)",
+        "es": "cu"
+      },
+      "example": {
+        "en": {
+          "word": "queen",
+          "meaning_en": "queen",
+          "position": "start"
+        },
+        "fr": {
+          "word": "quatre",
+          "meaning_en": "four",
+          "position": "start"
+        },
+        "es": {
+          "word": "queso",
+          "meaning_en": "cheese",
+          "position": "start"
+        }
+      }
+    },
+    {
+      "order": 18,
+      "lower": "r",
+      "upper": "R",
+      "lower_cp": "U+0072",
+      "upper_cp": "U+0052",
+      "extended": false,
+      "name": {
+        "en": "ar",
+        "fr": "erre",
+        "es": "erre"
+      },
+      "example": {
+        "en": {
+          "word": "rain",
+          "meaning_en": "rain",
+          "position": "start"
+        },
+        "fr": {
+          "word": "robe",
+          "meaning_en": "dress",
+          "position": "start"
+        },
+        "es": {
+          "word": "rosa",
+          "meaning_en": "rose",
+          "position": "start"
+        }
+      }
+    },
+    {
+      "order": 19,
+      "lower": "s",
+      "upper": "S",
+      "lower_cp": "U+0073",
+      "upper_cp": "U+0053",
+      "extended": false,
+      "name": {
+        "en": "ess",
+        "fr": "esse",
+        "es": "ese"
+      },
+      "example": {
+        "en": {
+          "word": "sun",
+          "meaning_en": "sun",
+          "position": "start"
+        },
+        "fr": {
+          "word": "soleil",
+          "meaning_en": "sun",
+          "position": "start"
+        },
+        "es": {
+          "word": "sol",
+          "meaning_en": "sun",
+          "position": "start"
+        }
+      }
+    },
+    {
+      "order": 20,
+      "lower": "t",
+      "upper": "T",
+      "lower_cp": "U+0074",
+      "upper_cp": "U+0054",
+      "extended": false,
+      "name": {
+        "en": "tee",
+        "fr": "té",
+        "es": "te"
+      },
+      "example": {
+        "en": {
+          "word": "tree",
+          "meaning_en": "tree",
+          "position": "start"
+        },
+        "fr": {
+          "word": "table",
+          "meaning_en": "table",
+          "position": "start"
+        },
+        "es": {
+          "word": "tomate",
+          "meaning_en": "tomato",
+          "position": "start"
+        }
+      }
+    },
+    {
+      "order": 21,
+      "lower": "u",
+      "upper": "U",
+      "lower_cp": "U+0075",
+      "upper_cp": "U+0055",
+      "extended": false,
+      "name": {
+        "en": "u",
+        "fr": "u",
+        "es": "u"
+      },
+      "example": {
+        "en": {
+          "word": "umbrella",
+          "meaning_en": "umbrella",
+          "position": "start"
+        },
+        "fr": {
+          "word": "uniforme",
+          "meaning_en": "uniform",
+          "position": "start"
+        },
+        "es": {
+          "word": "uva",
+          "meaning_en": "grape",
+          "position": "start"
+        }
+      }
+    },
+    {
+      "order": 22,
+      "lower": "v",
+      "upper": "V",
+      "lower_cp": "U+0076",
+      "upper_cp": "U+0056",
+      "extended": false,
+      "name": {
+        "en": "vee",
+        "fr": "vé",
+        "es": "uve"
+      },
+      "example": {
+        "en": {
+          "word": "violin",
+          "meaning_en": "violin",
+          "position": "start"
+        },
+        "fr": {
+          "word": "vache",
+          "meaning_en": "cow",
+          "position": "start"
+        },
+        "es": {
+          "word": "vaca",
+          "meaning_en": "cow",
+          "position": "start"
+        }
+      }
+    },
+    {
+      "order": 23,
+      "lower": "w",
+      "upper": "W",
+      "lower_cp": "U+0077",
+      "upper_cp": "U+0057",
+      "extended": false,
+      "name": {
+        "en": "double-u",
+        "fr": "double vé",
+        "es": "uve doble"
+      },
+      "example": {
+        "en": {
+          "word": "water",
+          "meaning_en": "water",
+          "position": "start"
+        },
+        "fr": {
+          "word": "wagon",
+          "meaning_en": "railway carriage",
+          "position": "start"
+        },
+        "es": {
+          "word": "kiwi",
+          "meaning_en": "kiwi",
+          "position": "contains"
+        }
+      },
+      "note": "K and W occur almost only in loanwords in French and Spanish."
+    },
+    {
+      "order": 24,
+      "lower": "x",
+      "upper": "X",
+      "lower_cp": "U+0078",
+      "upper_cp": "U+0058",
+      "extended": false,
+      "name": {
+        "en": "ex",
+        "fr": "ixe",
+        "es": "equis"
+      },
+      "example": {
+        "en": {
+          "word": "fox",
+          "meaning_en": "fox",
+          "position": "contains"
+        },
+        "fr": {
+          "word": "taxi",
+          "meaning_en": "taxi",
+          "position": "contains"
+        },
+        "es": {
+          "word": "taxi",
+          "meaning_en": "taxi",
+          "position": "contains"
+        }
+      }
+    },
+    {
+      "order": 25,
+      "lower": "y",
+      "upper": "Y",
+      "lower_cp": "U+0079",
+      "upper_cp": "U+0059",
+      "extended": false,
+      "name": {
+        "en": "wye",
+        "fr": "i grec",
+        "es": "ye (i griega)"
+      },
+      "example": {
+        "en": {
+          "word": "yellow",
+          "meaning_en": "yellow",
+          "position": "start"
+        },
+        "fr": {
+          "word": "yaourt",
+          "meaning_en": "yogurt",
+          "position": "start"
+        },
+        "es": {
+          "word": "yogur",
+          "meaning_en": "yogurt",
+          "position": "start"
+        }
+      }
+    },
+    {
+      "order": 26,
+      "lower": "z",
+      "upper": "Z",
+      "lower_cp": "U+007A",
+      "upper_cp": "U+005A",
+      "extended": false,
+      "name": {
+        "en": "zee (US) / zed (UK)",
+        "fr": "zède",
+        "es": "zeta"
+      },
+      "example": {
+        "en": {
+          "word": "zebra",
+          "meaning_en": "zebra",
+          "position": "start"
+        },
+        "fr": {
+          "word": "zèbre",
+          "meaning_en": "zebra",
+          "position": "start"
+        },
+        "es": {
+          "word": "zapato",
+          "meaning_en": "shoe",
+          "position": "start"
+        }
+      }
+    },
+    {
+      "order": 27,
+      "lower": "à",
+      "upper": "À",
+      "lower_cp": "U+00E0",
+      "upper_cp": "U+00C0",
+      "extended": true,
+      "languages": ["fr"],
+      "name": {
+        "en": "a grave",
+        "fr": "a accent grave",
+        "es": null
+      },
+      "example": {
+        "fr": {
+          "word": "là",
+          "meaning_en": "there",
+          "position": "contains"
+        }
+      }
+    },
+    {
+      "order": 28,
+      "lower": "â",
+      "upper": "Â",
+      "lower_cp": "U+00E2",
+      "upper_cp": "U+00C2",
+      "extended": true,
+      "languages": ["fr"],
+      "name": {
+        "en": "a circumflex",
+        "fr": "a accent circonflexe",
+        "es": null
+      },
+      "example": {
+        "fr": {
+          "word": "gâteau",
+          "meaning_en": "cake",
+          "position": "contains"
+        }
+      }
+    },
+    {
+      "order": 29,
+      "lower": "á",
+      "upper": "Á",
+      "lower_cp": "U+00E1",
+      "upper_cp": "U+00C1",
+      "extended": true,
+      "languages": ["es"],
+      "name": {
+        "en": "a acute",
+        "fr": null,
+        "es": "a con tilde"
+      },
+      "example": {
+        "es": {
+          "word": "árbol",
+          "meaning_en": "tree",
+          "position": "contains"
+        }
+      }
+    },
+    {
+      "order": 30,
+      "lower": "æ",
+      "upper": "Æ",
+      "lower_cp": "U+00E6",
+      "upper_cp": "U+00C6",
+      "extended": true,
+      "languages": ["fr"],
+      "name": {
+        "en": "ash (a-e ligature)",
+        "fr": "e dans l'a",
+        "es": null
+      },
+      "example": {
+        "fr": {
+          "word": "ex æquo",
+          "meaning_en": "tied (equal rank)",
+          "position": "contains"
+        }
+      },
+      "note": "Rare in French (Latin loanwords only)."
+    },
+    {
+      "order": 31,
+      "lower": "ç",
+      "upper": "Ç",
+      "lower_cp": "U+00E7",
+      "upper_cp": "U+00C7",
+      "extended": true,
+      "languages": ["fr"],
+      "name": {
+        "en": "c cedilla",
+        "fr": "c cédille",
+        "es": null
+      },
+      "example": {
+        "fr": {
+          "word": "garçon",
+          "meaning_en": "boy",
+          "position": "contains"
+        }
+      }
+    },
+    {
+      "order": 32,
+      "lower": "é",
+      "upper": "É",
+      "lower_cp": "U+00E9",
+      "upper_cp": "U+00C9",
+      "extended": true,
+      "languages": ["fr", "es"],
+      "name": {
+        "en": "e acute",
+        "fr": "e accent aigu",
+        "es": "e con tilde"
+      },
+      "example": {
+        "fr": {
+          "word": "école",
+          "meaning_en": "school",
+          "position": "contains"
+        },
+        "es": {
+          "word": "café",
+          "meaning_en": "coffee",
+          "position": "contains"
+        }
+      }
+    },
+    {
+      "order": 33,
+      "lower": "è",
+      "upper": "È",
+      "lower_cp": "U+00E8",
+      "upper_cp": "U+00C8",
+      "extended": true,
+      "languages": ["fr"],
+      "name": {
+        "en": "e grave",
+        "fr": "e accent grave",
+        "es": null
+      },
+      "example": {
+        "fr": {
+          "word": "mère",
+          "meaning_en": "mother",
+          "position": "contains"
+        }
+      }
+    },
+    {
+      "order": 34,
+      "lower": "ê",
+      "upper": "Ê",
+      "lower_cp": "U+00EA",
+      "upper_cp": "U+00CA",
+      "extended": true,
+      "languages": ["fr"],
+      "name": {
+        "en": "e circumflex",
+        "fr": "e accent circonflexe",
+        "es": null
+      },
+      "example": {
+        "fr": {
+          "word": "forêt",
+          "meaning_en": "forest",
+          "position": "contains"
+        }
+      }
+    },
+    {
+      "order": 35,
+      "lower": "ë",
+      "upper": "Ë",
+      "lower_cp": "U+00EB",
+      "upper_cp": "U+00CB",
+      "extended": true,
+      "languages": ["fr"],
+      "name": {
+        "en": "e diaeresis",
+        "fr": "e tréma",
+        "es": null
+      },
+      "example": {
+        "fr": {
+          "word": "Noël",
+          "meaning_en": "Christmas",
+          "position": "contains"
+        }
+      }
+    },
+    {
+      "order": 36,
+      "lower": "í",
+      "upper": "Í",
+      "lower_cp": "U+00ED",
+      "upper_cp": "U+00CD",
+      "extended": true,
+      "languages": ["es"],
+      "name": {
+        "en": "i acute",
+        "fr": null,
+        "es": "i con tilde"
+      },
+      "example": {
+        "es": {
+          "word": "país",
+          "meaning_en": "country",
+          "position": "contains"
+        }
+      }
+    },
+    {
+      "order": 37,
+      "lower": "î",
+      "upper": "Î",
+      "lower_cp": "U+00EE",
+      "upper_cp": "U+00CE",
+      "extended": true,
+      "languages": ["fr"],
+      "name": {
+        "en": "i circumflex",
+        "fr": "i accent circonflexe",
+        "es": null
+      },
+      "example": {
+        "fr": {
+          "word": "île",
+          "meaning_en": "island",
+          "position": "contains"
+        }
+      }
+    },
+    {
+      "order": 38,
+      "lower": "ï",
+      "upper": "Ï",
+      "lower_cp": "U+00EF",
+      "upper_cp": "U+00CF",
+      "extended": true,
+      "languages": ["fr"],
+      "name": {
+        "en": "i diaeresis",
+        "fr": "i tréma",
+        "es": null
+      },
+      "example": {
+        "fr": {
+          "word": "maïs",
+          "meaning_en": "corn (maize)",
+          "position": "contains"
+        }
+      }
+    },
+    {
+      "order": 39,
+      "lower": "ñ",
+      "upper": "Ñ",
+      "lower_cp": "U+00F1",
+      "upper_cp": "U+00D1",
+      "extended": true,
+      "languages": ["es"],
+      "name": {
+        "en": "n tilde (enye)",
+        "fr": null,
+        "es": "eñe"
+      },
+      "example": {
+        "es": {
+          "word": "niño",
+          "meaning_en": "child (boy)",
+          "position": "contains"
+        }
+      },
+      "note": "A separate letter of the Spanish alphabet (sorted after n)."
+    },
+    {
+      "order": 40,
+      "lower": "ó",
+      "upper": "Ó",
+      "lower_cp": "U+00F3",
+      "upper_cp": "U+00D3",
+      "extended": true,
+      "languages": ["es"],
+      "name": {
+        "en": "o acute",
+        "fr": null,
+        "es": "o con tilde"
+      },
+      "example": {
+        "es": {
+          "word": "corazón",
+          "meaning_en": "heart",
+          "position": "contains"
+        }
+      }
+    },
+    {
+      "order": 41,
+      "lower": "ô",
+      "upper": "Ô",
+      "lower_cp": "U+00F4",
+      "upper_cp": "U+00D4",
+      "extended": true,
+      "languages": ["fr"],
+      "name": {
+        "en": "o circumflex",
+        "fr": "o accent circonflexe",
+        "es": null
+      },
+      "example": {
+        "fr": {
+          "word": "hôpital",
+          "meaning_en": "hospital",
+          "position": "contains"
+        }
+      }
+    },
+    {
+      "order": 42,
+      "lower": "œ",
+      "upper": "Œ",
+      "lower_cp": "U+0153",
+      "upper_cp": "U+0152",
+      "extended": true,
+      "languages": ["fr"],
+      "name": {
+        "en": "o-e ligature",
+        "fr": "e dans l'o",
+        "es": null
+      },
+      "example": {
+        "fr": {
+          "word": "cœur",
+          "meaning_en": "heart",
+          "position": "contains"
+        }
+      }
+    },
+    {
+      "order": 43,
+      "lower": "ú",
+      "upper": "Ú",
+      "lower_cp": "U+00FA",
+      "upper_cp": "U+00DA",
+      "extended": true,
+      "languages": ["es"],
+      "name": {
+        "en": "u acute",
+        "fr": null,
+        "es": "u con tilde"
+      },
+      "example": {
+        "es": {
+          "word": "música",
+          "meaning_en": "music",
+          "position": "contains"
+        }
+      }
+    },
+    {
+      "order": 44,
+      "lower": "ù",
+      "upper": "Ù",
+      "lower_cp": "U+00F9",
+      "upper_cp": "U+00D9",
+      "extended": true,
+      "languages": ["fr"],
+      "name": {
+        "en": "u grave",
+        "fr": "u accent grave",
+        "es": null
+      },
+      "example": {
+        "fr": {
+          "word": "où",
+          "meaning_en": "where",
+          "position": "contains"
+        }
+      },
+      "note": "Only in the word \"où\"."
+    },
+    {
+      "order": 45,
+      "lower": "û",
+      "upper": "Û",
+      "lower_cp": "U+00FB",
+      "upper_cp": "U+00DB",
+      "extended": true,
+      "languages": ["fr"],
+      "name": {
+        "en": "u circumflex",
+        "fr": "u accent circonflexe",
+        "es": null
+      },
+      "example": {
+        "fr": {
+          "word": "flûte",
+          "meaning_en": "flute",
+          "position": "contains"
+        }
+      }
+    },
+    {
+      "order": 46,
+      "lower": "ü",
+      "upper": "Ü",
+      "lower_cp": "U+00FC",
+      "upper_cp": "U+00DC",
+      "extended": true,
+      "languages": ["es", "fr"],
+      "name": {
+        "en": "u diaeresis",
+        "fr": "u tréma",
+        "es": "u con diéresis"
+      },
+      "example": {
+        "fr": {
+          "word": "aigüe",
+          "meaning_en": "sharp (fem., 1990 spelling)",
+          "position": "contains"
+        },
+        "es": {
+          "word": "pingüino",
+          "meaning_en": "penguin",
+          "position": "contains"
+        }
+      },
+      "note": "Common in Spanish (güe, güi); rare in French."
+    },
+    {
+      "order": 47,
+      "lower": "ÿ",
+      "upper": "Ÿ",
+      "lower_cp": "U+00FF",
+      "upper_cp": "U+0178",
+      "extended": true,
+      "languages": ["fr"],
+      "name": {
+        "en": "y diaeresis",
+        "fr": "i grec tréma",
+        "es": null
+      },
+      "example": {
+        "fr": {
+          "word": "L'Haÿ-les-Roses",
+          "meaning_en": "(place name)",
+          "position": "contains"
+        }
+      },
+      "note": "Practically only in proper names; low priority."
+    }
+  ],
+  "child_formation_order": {
+    "families": [
+      {
+        "id": "curly_caterpillar",
+        "label": "anticlockwise \"c\" start",
+        "members": ["c", "a", "d", "g", "o", "q", "e", "s", "f"]
+      },
+      {
+        "id": "long_ladder",
+        "label": "straight down",
+        "members": ["l", "i", "t", "u", "j", "y"]
+      },
+      {
+        "id": "one_armed_robot",
+        "label": "down, back up and over",
+        "members": ["r", "n", "m", "h", "b", "p", "k"]
+      },
+      {
+        "id": "zigzag",
+        "label": "diagonal strokes",
+        "members": ["v", "w", "x", "z"]
+      }
+    ],
+    "source": "Lowercase \"letter families\" grouped by their starting movement, as used widely in UK primary handwriting teaching (e.g. Twinkl, Letter-join and similar schemes; the family nicknames are folk-pedagogy, membership varies slightly between schemes). Not a single authoritative standard.",
+    "alternatives": [
+      {
+        "id": "hwt_lowercase",
+        "members": ["c", "o", "s", "v", "w", "t", "a", "d", "g", "u", "i", "e", "l", "k", "y", "j", "p", "r", "n", "m", "h", "b", "f", "q", "x", "z"],
+        "source": "Handwriting Without Tears (Learning Without Tears) lowercase teaching order, as commonly cited",
+        "verify": true
+      }
+    ]
+  }
+}

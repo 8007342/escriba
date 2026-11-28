@@ -1,0 +1,2389 @@
+{
+  "meta": {
+    "order": "Ascending stroke count, numerals and pictographic components first.",
+    "readings": "on = Sino-Japanese reading (katakana), kun = native reading (hiragana); \".\" in kana separates the okurigana, shown in parentheses in romaji.",
+    "hanzi_link": "simplified/traditional = matching Chinese characters; shinjitai_differs = the Japanese form differs from at least one Chinese form; in_hanzi_starter = the simplified form is an entry (key: simplified) in hanzi_starter.json.",
+    "language": "ja",
+    "level": "JLPT N5 (unofficial lists; JLPT has published no official kanji list since 2010)",
+    "romanization": "Modified Hepburn.",
+    "stroke_counts": "Japanese school standard; usually equal to the Traditional Chinese count for the same form.",
+    "version": 1
+  },
+  "kanji_list": [
+    {
+      "order": 1,
+      "kanji": "一",
+      "cp": "U+4E00",
+      "jlpt": "N5",
+      "stroke_count": 1,
+      "readings": {
+        "on": [
+          {
+            "kana": "イチ",
+            "romaji": "ichi"
+          },
+          {
+            "kana": "イツ",
+            "romaji": "itsu"
+          }
+        ],
+        "kun": [
+          {
+            "kana": "ひと",
+            "romaji": "hito"
+          },
+          {
+            "kana": "ひと.つ",
+            "romaji": "hito(tsu)"
+          }
+        ]
+      },
+      "meaning": {
+        "en": "one",
+        "fr": "un",
+        "es": "uno"
+      },
+      "example": {
+        "kanji": "一つ",
+        "kana": "ひとつ",
+        "romaji": "hitotsu",
+        "meaning": {
+          "en": "one (thing)",
+          "fr": "un (objet)",
+          "es": "uno (cosa)"
+        }
+      },
+      "hanzi_link": {
+        "simplified": "一",
+        "traditional": "一",
+        "shinjitai_differs": false,
+        "in_hanzi_starter": true,
+        "note": "Same character in Japanese, Simplified and Traditional Chinese."
+      }
+    },
+    {
+      "order": 2,
+      "kanji": "二",
+      "cp": "U+4E8C",
+      "jlpt": "N5",
+      "stroke_count": 2,
+      "readings": {
+        "on": [
+          {
+            "kana": "ニ",
+            "romaji": "ni"
+          }
+        ],
+        "kun": [
+          {
+            "kana": "ふた",
+            "romaji": "futa"
+          },
+          {
+            "kana": "ふた.つ",
+            "romaji": "futa(tsu)"
+          }
+        ]
+      },
+      "meaning": {
+        "en": "two",
+        "fr": "deux",
+        "es": "dos"
+      },
+      "example": {
+        "kanji": "二月",
+        "kana": "にがつ",
+        "romaji": "nigatsu",
+        "meaning": {
+          "en": "February",
+          "fr": "février",
+          "es": "febrero"
+        }
+      },
+      "hanzi_link": {
+        "simplified": "二",
+        "traditional": "二",
+        "shinjitai_differs": false,
+        "in_hanzi_starter": true,
+        "note": "Same character in Japanese, Simplified and Traditional Chinese."
+      }
+    },
+    {
+      "order": 3,
+      "kanji": "三",
+      "cp": "U+4E09",
+      "jlpt": "N5",
+      "stroke_count": 3,
+      "readings": {
+        "on": [
+          {
+            "kana": "サン",
+            "romaji": "san"
+          }
+        ],
+        "kun": [
+          {
+            "kana": "み",
+            "romaji": "mi"
+          },
+          {
+            "kana": "みっ.つ",
+            "romaji": "mit(tsu)"
+          }
+        ]
+      },
+      "meaning": {
+        "en": "three",
+        "fr": "trois",
+        "es": "tres"
+      },
+      "example": {
+        "kanji": "三人",
+        "kana": "さんにん",
+        "romaji": "sannin",
+        "meaning": {
+          "en": "three people",
+          "fr": "trois personnes",
+          "es": "tres personas"
+        }
+      },
+      "hanzi_link": {
+        "simplified": "三",
+        "traditional": "三",
+        "shinjitai_differs": false,
+        "in_hanzi_starter": true,
+        "note": "Same character in Japanese, Simplified and Traditional Chinese."
+      }
+    },
+    {
+      "order": 4,
+      "kanji": "十",
+      "cp": "U+5341",
+      "jlpt": "N5",
+      "stroke_count": 2,
+      "readings": {
+        "on": [
+          {
+            "kana": "ジュウ",
+            "romaji": "jū"
+          },
+          {
+            "kana": "ジッ",
+            "romaji": "jit"
+          }
+        ],
+        "kun": [
+          {
+            "kana": "とお",
+            "romaji": "tō"
+          },
+          {
+            "kana": "と",
+            "romaji": "to"
+          }
+        ]
+      },
+      "meaning": {
+        "en": "ten",
+        "fr": "dix",
+        "es": "diez"
+      },
+      "example": {
+        "kanji": "十月",
+        "kana": "じゅうがつ",
+        "romaji": "jūgatsu",
+        "meaning": {
+          "en": "October",
+          "fr": "octobre",
+          "es": "octubre"
+        }
+      },
+      "hanzi_link": {
+        "simplified": "十",
+        "traditional": "十",
+        "shinjitai_differs": false,
+        "in_hanzi_starter": true,
+        "note": "Same character in Japanese, Simplified and Traditional Chinese."
+      }
+    },
+    {
+      "order": 5,
+      "kanji": "人",
+      "cp": "U+4EBA",
+      "jlpt": "N5",
+      "stroke_count": 2,
+      "readings": {
+        "on": [
+          {
+            "kana": "ジン",
+            "romaji": "jin"
+          },
+          {
+            "kana": "ニン",
+            "romaji": "nin"
+          }
+        ],
+        "kun": [
+          {
+            "kana": "ひと",
+            "romaji": "hito"
+          }
+        ]
+      },
+      "meaning": {
+        "en": "person",
+        "fr": "personne",
+        "es": "persona"
+      },
+      "example": {
+        "kanji": "日本人",
+        "kana": "にほんじん",
+        "romaji": "nihonjin",
+        "meaning": {
+          "en": "Japanese person",
+          "fr": "Japonais(e)",
+          "es": "japonés/japonesa"
+        }
+      },
+      "hanzi_link": {
+        "simplified": "人",
+        "traditional": "人",
+        "shinjitai_differs": false,
+        "in_hanzi_starter": true,
+        "note": "Same character in Japanese, Simplified and Traditional Chinese."
+      }
+    },
+    {
+      "order": 6,
+      "kanji": "八",
+      "cp": "U+516B",
+      "jlpt": "N5",
+      "stroke_count": 2,
+      "readings": {
+        "on": [
+          {
+            "kana": "ハチ",
+            "romaji": "hachi"
+          }
+        ],
+        "kun": [
+          {
+            "kana": "や",
+            "romaji": "ya"
+          },
+          {
+            "kana": "やっ.つ",
+            "romaji": "yat(tsu)"
+          },
+          {
+            "kana": "よう",
+            "romaji": "yō"
+          }
+        ]
+      },
+      "meaning": {
+        "en": "eight",
+        "fr": "huit",
+        "es": "ocho"
+      },
+      "example": {
+        "kanji": "八月",
+        "kana": "はちがつ",
+        "romaji": "hachigatsu",
+        "meaning": {
+          "en": "August",
+          "fr": "août",
+          "es": "agosto"
+        }
+      },
+      "hanzi_link": {
+        "simplified": "八",
+        "traditional": "八",
+        "shinjitai_differs": false,
+        "in_hanzi_starter": true,
+        "note": "Same character in Japanese, Simplified and Traditional Chinese."
+      }
+    },
+    {
+      "order": 7,
+      "kanji": "七",
+      "cp": "U+4E03",
+      "jlpt": "N5",
+      "stroke_count": 2,
+      "readings": {
+        "on": [
+          {
+            "kana": "シチ",
+            "romaji": "shichi"
+          }
+        ],
+        "kun": [
+          {
+            "kana": "なな",
+            "romaji": "nana"
+          },
+          {
+            "kana": "なな.つ",
+            "romaji": "nana(tsu)"
+          },
+          {
+            "kana": "なの",
+            "romaji": "nano"
+          }
+        ]
+      },
+      "meaning": {
+        "en": "seven",
+        "fr": "sept",
+        "es": "siete"
+      },
+      "example": {
+        "kanji": "七月",
+        "kana": "しちがつ",
+        "romaji": "shichigatsu",
+        "meaning": {
+          "en": "July",
+          "fr": "juillet",
+          "es": "julio"
+        }
+      },
+      "hanzi_link": {
+        "simplified": "七",
+        "traditional": "七",
+        "shinjitai_differs": false,
+        "in_hanzi_starter": true,
+        "note": "Same character in Japanese, Simplified and Traditional Chinese."
+      }
+    },
+    {
+      "order": 8,
+      "kanji": "九",
+      "cp": "U+4E5D",
+      "jlpt": "N5",
+      "stroke_count": 2,
+      "readings": {
+        "on": [
+          {
+            "kana": "キュウ",
+            "romaji": "kyū"
+          },
+          {
+            "kana": "ク",
+            "romaji": "ku"
+          }
+        ],
+        "kun": [
+          {
+            "kana": "ここの",
+            "romaji": "kokono"
+          },
+          {
+            "kana": "ここの.つ",
+            "romaji": "kokono(tsu)"
+          }
+        ]
+      },
+      "meaning": {
+        "en": "nine",
+        "fr": "neuf",
+        "es": "nueve"
+      },
+      "example": {
+        "kanji": "九時",
+        "kana": "くじ",
+        "romaji": "kuji",
+        "meaning": {
+          "en": "nine o’clock",
+          "fr": "neuf heures",
+          "es": "las nueve"
+        }
+      },
+      "hanzi_link": {
+        "simplified": "九",
+        "traditional": "九",
+        "shinjitai_differs": false,
+        "in_hanzi_starter": false,
+        "note": "Same character in Japanese, Simplified and Traditional Chinese."
+      }
+    },
+    {
+      "order": 9,
+      "kanji": "口",
+      "cp": "U+53E3",
+      "jlpt": "N5",
+      "stroke_count": 3,
+      "readings": {
+        "on": [
+          {
+            "kana": "コウ",
+            "romaji": "kō"
+          },
+          {
+            "kana": "ク",
+            "romaji": "ku"
+          }
+        ],
+        "kun": [
+          {
+            "kana": "くち",
+            "romaji": "kuchi"
+          }
+        ]
+      },
+      "meaning": {
+        "en": "mouth",
+        "fr": "bouche",
+        "es": "boca"
+      },
+      "example": {
+        "kanji": "入口",
+        "kana": "いりぐち",
+        "romaji": "iriguchi",
+        "meaning": {
+          "en": "entrance",
+          "fr": "entrée",
+          "es": "entrada"
+        }
+      },
+      "hanzi_link": {
+        "simplified": "口",
+        "traditional": "口",
+        "shinjitai_differs": false,
+        "in_hanzi_starter": true,
+        "note": "Same character in Japanese, Simplified and Traditional Chinese."
+      }
+    },
+    {
+      "order": 10,
+      "kanji": "山",
+      "cp": "U+5C71",
+      "jlpt": "N5",
+      "stroke_count": 3,
+      "readings": {
+        "on": [
+          {
+            "kana": "サン",
+            "romaji": "san"
+          }
+        ],
+        "kun": [
+          {
+            "kana": "やま",
+            "romaji": "yama"
+          }
+        ]
+      },
+      "meaning": {
+        "en": "mountain",
+        "fr": "montagne",
+        "es": "montaña"
+      },
+      "example": {
+        "kanji": "富士山",
+        "kana": "ふじさん",
+        "romaji": "Fujisan",
+        "meaning": {
+          "en": "Mount Fuji",
+          "fr": "mont Fuji",
+          "es": "monte Fuji"
+        }
+      },
+      "hanzi_link": {
+        "simplified": "山",
+        "traditional": "山",
+        "shinjitai_differs": false,
+        "in_hanzi_starter": true,
+        "note": "Same character in Japanese, Simplified and Traditional Chinese."
+      }
+    },
+    {
+      "order": 11,
+      "kanji": "川",
+      "cp": "U+5DDD",
+      "jlpt": "N5",
+      "stroke_count": 3,
+      "readings": {
+        "on": [
+          {
+            "kana": "セン",
+            "romaji": "sen"
+          }
+        ],
+        "kun": [
+          {
+            "kana": "かわ",
+            "romaji": "kawa"
+          }
+        ]
+      },
+      "meaning": {
+        "en": "river",
+        "fr": "rivière",
+        "es": "río"
+      },
+      "example": {
+        "kanji": "川口",
+        "kana": "かわぐち",
+        "romaji": "Kawaguchi",
+        "meaning": {
+          "en": "Kawaguchi (place/surname, “river mouth”)",
+          "fr": "Kawaguchi (nom propre)",
+          "es": "Kawaguchi (nombre propio)"
+        }
+      },
+      "hanzi_link": {
+        "simplified": "川",
+        "traditional": "川",
+        "shinjitai_differs": false,
+        "in_hanzi_starter": false,
+        "note": "Same character in Japanese, Simplified and Traditional Chinese."
+      }
+    },
+    {
+      "order": 12,
+      "kanji": "大",
+      "cp": "U+5927",
+      "jlpt": "N5",
+      "stroke_count": 3,
+      "readings": {
+        "on": [
+          {
+            "kana": "ダイ",
+            "romaji": "dai"
+          },
+          {
+            "kana": "タイ",
+            "romaji": "tai"
+          }
+        ],
+        "kun": [
+          {
+            "kana": "おお",
+            "romaji": "ō"
+          },
+          {
+            "kana": "おお.きい",
+            "romaji": "ō(kii)"
+          }
+        ]
+      },
+      "meaning": {
+        "en": "big",
+        "fr": "grand",
+        "es": "grande"
+      },
+      "example": {
+        "kanji": "大学",
+        "kana": "だいがく",
+        "romaji": "daigaku",
+        "meaning": {
+          "en": "university",
+          "fr": "université",
+          "es": "universidad"
+        }
+      },
+      "hanzi_link": {
+        "simplified": "大",
+        "traditional": "大",
+        "shinjitai_differs": false,
+        "in_hanzi_starter": true,
+        "note": "Same character in Japanese, Simplified and Traditional Chinese."
+      }
+    },
+    {
+      "order": 13,
+      "kanji": "小",
+      "cp": "U+5C0F",
+      "jlpt": "N5",
+      "stroke_count": 3,
+      "readings": {
+        "on": [
+          {
+            "kana": "ショウ",
+            "romaji": "shō"
+          }
+        ],
+        "kun": [
+          {
+            "kana": "ちい.さい",
+            "romaji": "chii(sai)"
+          },
+          {
+            "kana": "こ",
+            "romaji": "ko"
+          },
+          {
+            "kana": "お",
+            "romaji": "o"
+          }
+        ]
+      },
+      "meaning": {
+        "en": "small",
+        "fr": "petit",
+        "es": "pequeño"
+      },
+      "example": {
+        "kanji": "小学校",
+        "kana": "しょうがっこう",
+        "romaji": "shōgakkō",
+        "meaning": {
+          "en": "elementary school",
+          "fr": "école primaire",
+          "es": "escuela primaria"
+        }
+      },
+      "hanzi_link": {
+        "simplified": "小",
+        "traditional": "小",
+        "shinjitai_differs": false,
+        "in_hanzi_starter": true,
+        "note": "Same character in Japanese, Simplified and Traditional Chinese."
+      }
+    },
+    {
+      "order": 14,
+      "kanji": "上",
+      "cp": "U+4E0A",
+      "jlpt": "N5",
+      "stroke_count": 3,
+      "readings": {
+        "on": [
+          {
+            "kana": "ジョウ",
+            "romaji": "jō"
+          }
+        ],
+        "kun": [
+          {
+            "kana": "うえ",
+            "romaji": "ue"
+          },
+          {
+            "kana": "あ.がる",
+            "romaji": "a(garu)"
+          },
+          {
+            "kana": "のぼ.る",
+            "romaji": "nobo(ru)"
+          }
+        ]
+      },
+      "meaning": {
+        "en": "up, above",
+        "fr": "haut, dessus",
+        "es": "arriba, encima"
+      },
+      "example": {
+        "kanji": "上手",
+        "kana": "じょうず",
+        "romaji": "jōzu",
+        "meaning": {
+          "en": "skilful",
+          "fr": "doué",
+          "es": "hábil"
+        }
+      },
+      "hanzi_link": {
+        "simplified": "上",
+        "traditional": "上",
+        "shinjitai_differs": false,
+        "in_hanzi_starter": true,
+        "note": "Same character in Japanese, Simplified and Traditional Chinese."
+      }
+    },
+    {
+      "order": 15,
+      "kanji": "下",
+      "cp": "U+4E0B",
+      "jlpt": "N5",
+      "stroke_count": 3,
+      "readings": {
+        "on": [
+          {
+            "kana": "カ",
+            "romaji": "ka"
+          },
+          {
+            "kana": "ゲ",
+            "romaji": "ge"
+          }
+        ],
+        "kun": [
+          {
+            "kana": "した",
+            "romaji": "shita"
+          },
+          {
+            "kana": "さ.がる",
+            "romaji": "sa(garu)"
+          },
+          {
+            "kana": "くだ.さる",
+            "romaji": "kuda(saru)"
+          }
+        ]
+      },
+      "meaning": {
+        "en": "down, below",
+        "fr": "bas, dessous",
+        "es": "abajo, debajo"
+      },
+      "example": {
+        "kanji": "地下鉄",
+        "kana": "ちかてつ",
+        "romaji": "chikatetsu",
+        "meaning": {
+          "en": "subway",
+          "fr": "métro",
+          "es": "metro"
+        }
+      },
+      "hanzi_link": {
+        "simplified": "下",
+        "traditional": "下",
+        "shinjitai_differs": false,
+        "in_hanzi_starter": true,
+        "note": "Same character in Japanese, Simplified and Traditional Chinese."
+      }
+    },
+    {
+      "order": 16,
+      "kanji": "土",
+      "cp": "U+571F",
+      "jlpt": "N5",
+      "stroke_count": 3,
+      "readings": {
+        "on": [
+          {
+            "kana": "ド",
+            "romaji": "do"
+          },
+          {
+            "kana": "ト",
+            "romaji": "to"
+          }
+        ],
+        "kun": [
+          {
+            "kana": "つち",
+            "romaji": "tsuchi"
+          }
+        ]
+      },
+      "meaning": {
+        "en": "earth, soil",
+        "fr": "terre",
+        "es": "tierra"
+      },
+      "example": {
+        "kanji": "土曜日",
+        "kana": "どようび",
+        "romaji": "doyōbi",
+        "meaning": {
+          "en": "Saturday",
+          "fr": "samedi",
+          "es": "sábado"
+        }
+      },
+      "hanzi_link": {
+        "simplified": "土",
+        "traditional": "土",
+        "shinjitai_differs": false,
+        "in_hanzi_starter": true,
+        "note": "Same character in Japanese, Simplified and Traditional Chinese."
+      }
+    },
+    {
+      "order": 17,
+      "kanji": "女",
+      "cp": "U+5973",
+      "jlpt": "N5",
+      "stroke_count": 3,
+      "readings": {
+        "on": [
+          {
+            "kana": "ジョ",
+            "romaji": "jo"
+          },
+          {
+            "kana": "ニョ",
+            "romaji": "nyo"
+          }
+        ],
+        "kun": [
+          {
+            "kana": "おんな",
+            "romaji": "onna"
+          },
+          {
+            "kana": "め",
+            "romaji": "me"
+          }
+        ]
+      },
+      "meaning": {
+        "en": "woman",
+        "fr": "femme",
+        "es": "mujer"
+      },
+      "example": {
+        "kanji": "女の子",
+        "kana": "おんなのこ",
+        "romaji": "onna no ko",
+        "meaning": {
+          "en": "girl",
+          "fr": "fille",
+          "es": "niña"
+        }
+      },
+      "hanzi_link": {
+        "simplified": "女",
+        "traditional": "女",
+        "shinjitai_differs": false,
+        "in_hanzi_starter": true,
+        "note": "Same character in Japanese, Simplified and Traditional Chinese."
+      }
+    },
+    {
+      "order": 18,
+      "kanji": "子",
+      "cp": "U+5B50",
+      "jlpt": "N5",
+      "stroke_count": 3,
+      "readings": {
+        "on": [
+          {
+            "kana": "シ",
+            "romaji": "shi"
+          },
+          {
+            "kana": "ス",
+            "romaji": "su"
+          }
+        ],
+        "kun": [
+          {
+            "kana": "こ",
+            "romaji": "ko"
+          }
+        ]
+      },
+      "meaning": {
+        "en": "child",
+        "fr": "enfant",
+        "es": "niño"
+      },
+      "example": {
+        "kanji": "子供",
+        "kana": "こども",
+        "romaji": "kodomo",
+        "meaning": {
+          "en": "child",
+          "fr": "enfant",
+          "es": "niño"
+        }
+      },
+      "hanzi_link": {
+        "simplified": "子",
+        "traditional": "子",
+        "shinjitai_differs": false,
+        "in_hanzi_starter": false,
+        "note": "Same character in Japanese, Simplified and Traditional Chinese."
+      }
+    },
+    {
+      "order": 19,
+      "kanji": "日",
+      "cp": "U+65E5",
+      "jlpt": "N5",
+      "stroke_count": 4,
+      "readings": {
+        "on": [
+          {
+            "kana": "ニチ",
+            "romaji": "nichi"
+          },
+          {
+            "kana": "ジツ",
+            "romaji": "jitsu"
+          }
+        ],
+        "kun": [
+          {
+            "kana": "ひ",
+            "romaji": "hi"
+          },
+          {
+            "kana": "か",
+            "romaji": "ka"
+          }
+        ]
+      },
+      "meaning": {
+        "en": "sun, day",
+        "fr": "soleil, jour",
+        "es": "sol, día"
+      },
+      "example": {
+        "kanji": "日本",
+        "kana": "にほん",
+        "romaji": "Nihon",
+        "meaning": {
+          "en": "Japan",
+          "fr": "Japon",
+          "es": "Japón"
+        }
+      },
+      "hanzi_link": {
+        "simplified": "日",
+        "traditional": "日",
+        "shinjitai_differs": false,
+        "in_hanzi_starter": true,
+        "note": "Same character in Japanese, Simplified and Traditional Chinese."
+      }
+    },
+    {
+      "order": 20,
+      "kanji": "月",
+      "cp": "U+6708",
+      "jlpt": "N5",
+      "stroke_count": 4,
+      "readings": {
+        "on": [
+          {
+            "kana": "ゲツ",
+            "romaji": "getsu"
+          },
+          {
+            "kana": "ガツ",
+            "romaji": "gatsu"
+          }
+        ],
+        "kun": [
+          {
+            "kana": "つき",
+            "romaji": "tsuki"
+          }
+        ]
+      },
+      "meaning": {
+        "en": "moon, month",
+        "fr": "lune, mois",
+        "es": "luna, mes"
+      },
+      "example": {
+        "kanji": "月曜日",
+        "kana": "げつようび",
+        "romaji": "getsuyōbi",
+        "meaning": {
+          "en": "Monday",
+          "fr": "lundi",
+          "es": "lunes"
+        }
+      },
+      "hanzi_link": {
+        "simplified": "月",
+        "traditional": "月",
+        "shinjitai_differs": false,
+        "in_hanzi_starter": true,
+        "note": "Same character in Japanese, Simplified and Traditional Chinese."
+      }
+    },
+    {
+      "order": 21,
+      "kanji": "火",
+      "cp": "U+706B",
+      "jlpt": "N5",
+      "stroke_count": 4,
+      "readings": {
+        "on": [
+          {
+            "kana": "カ",
+            "romaji": "ka"
+          }
+        ],
+        "kun": [
+          {
+            "kana": "ひ",
+            "romaji": "hi"
+          }
+        ]
+      },
+      "meaning": {
+        "en": "fire",
+        "fr": "feu",
+        "es": "fuego"
+      },
+      "example": {
+        "kanji": "火曜日",
+        "kana": "かようび",
+        "romaji": "kayōbi",
+        "meaning": {
+          "en": "Tuesday",
+          "fr": "mardi",
+          "es": "martes"
+        }
+      },
+      "hanzi_link": {
+        "simplified": "火",
+        "traditional": "火",
+        "shinjitai_differs": false,
+        "in_hanzi_starter": true,
+        "note": "Same character in Japanese, Simplified and Traditional Chinese."
+      }
+    },
+    {
+      "order": 22,
+      "kanji": "水",
+      "cp": "U+6C34",
+      "jlpt": "N5",
+      "stroke_count": 4,
+      "readings": {
+        "on": [
+          {
+            "kana": "スイ",
+            "romaji": "sui"
+          }
+        ],
+        "kun": [
+          {
+            "kana": "みず",
+            "romaji": "mizu"
+          }
+        ]
+      },
+      "meaning": {
+        "en": "water",
+        "fr": "eau",
+        "es": "agua"
+      },
+      "example": {
+        "kanji": "水曜日",
+        "kana": "すいようび",
+        "romaji": "suiyōbi",
+        "meaning": {
+          "en": "Wednesday",
+          "fr": "mercredi",
+          "es": "miércoles"
+        }
+      },
+      "hanzi_link": {
+        "simplified": "水",
+        "traditional": "水",
+        "shinjitai_differs": false,
+        "in_hanzi_starter": true,
+        "note": "Same character in Japanese, Simplified and Traditional Chinese."
+      }
+    },
+    {
+      "order": 23,
+      "kanji": "木",
+      "cp": "U+6728",
+      "jlpt": "N5",
+      "stroke_count": 4,
+      "readings": {
+        "on": [
+          {
+            "kana": "モク",
+            "romaji": "moku"
+          },
+          {
+            "kana": "ボク",
+            "romaji": "boku"
+          }
+        ],
+        "kun": [
+          {
+            "kana": "き",
+            "romaji": "ki"
+          }
+        ]
+      },
+      "meaning": {
+        "en": "tree, wood",
+        "fr": "arbre, bois",
+        "es": "árbol, madera"
+      },
+      "example": {
+        "kanji": "木曜日",
+        "kana": "もくようび",
+        "romaji": "mokuyōbi",
+        "meaning": {
+          "en": "Thursday",
+          "fr": "jeudi",
+          "es": "jueves"
+        }
+      },
+      "hanzi_link": {
+        "simplified": "木",
+        "traditional": "木",
+        "shinjitai_differs": false,
+        "in_hanzi_starter": true,
+        "note": "Same character in Japanese, Simplified and Traditional Chinese."
+      }
+    },
+    {
+      "order": 24,
+      "kanji": "中",
+      "cp": "U+4E2D",
+      "jlpt": "N5",
+      "stroke_count": 4,
+      "readings": {
+        "on": [
+          {
+            "kana": "チュウ",
+            "romaji": "chū"
+          }
+        ],
+        "kun": [
+          {
+            "kana": "なか",
+            "romaji": "naka"
+          }
+        ]
+      },
+      "meaning": {
+        "en": "middle, inside",
+        "fr": "milieu, dedans",
+        "es": "medio, dentro"
+      },
+      "example": {
+        "kanji": "中国",
+        "kana": "ちゅうごく",
+        "romaji": "Chūgoku",
+        "meaning": {
+          "en": "China",
+          "fr": "Chine",
+          "es": "China"
+        }
+      },
+      "hanzi_link": {
+        "simplified": "中",
+        "traditional": "中",
+        "shinjitai_differs": false,
+        "in_hanzi_starter": true,
+        "note": "Same character in Japanese, Simplified and Traditional Chinese."
+      }
+    },
+    {
+      "order": 25,
+      "kanji": "手",
+      "cp": "U+624B",
+      "jlpt": "N5",
+      "stroke_count": 4,
+      "readings": {
+        "on": [
+          {
+            "kana": "シュ",
+            "romaji": "shu"
+          }
+        ],
+        "kun": [
+          {
+            "kana": "て",
+            "romaji": "te"
+          }
+        ]
+      },
+      "meaning": {
+        "en": "hand",
+        "fr": "main",
+        "es": "mano"
+      },
+      "example": {
+        "kanji": "手紙",
+        "kana": "てがみ",
+        "romaji": "tegami",
+        "meaning": {
+          "en": "letter (mail)",
+          "fr": "lettre",
+          "es": "carta"
+        }
+      },
+      "hanzi_link": {
+        "simplified": "手",
+        "traditional": "手",
+        "shinjitai_differs": false,
+        "in_hanzi_starter": true,
+        "note": "Same character in Japanese, Simplified and Traditional Chinese."
+      }
+    },
+    {
+      "order": 26,
+      "kanji": "五",
+      "cp": "U+4E94",
+      "jlpt": "N5",
+      "stroke_count": 4,
+      "readings": {
+        "on": [
+          {
+            "kana": "ゴ",
+            "romaji": "go"
+          }
+        ],
+        "kun": [
+          {
+            "kana": "いつ",
+            "romaji": "itsu"
+          },
+          {
+            "kana": "いつ.つ",
+            "romaji": "itsu(tsu)"
+          }
+        ]
+      },
+      "meaning": {
+        "en": "five",
+        "fr": "cinq",
+        "es": "cinco"
+      },
+      "example": {
+        "kanji": "五月",
+        "kana": "ごがつ",
+        "romaji": "gogatsu",
+        "meaning": {
+          "en": "May",
+          "fr": "mai",
+          "es": "mayo"
+        }
+      },
+      "hanzi_link": {
+        "simplified": "五",
+        "traditional": "五",
+        "shinjitai_differs": false,
+        "in_hanzi_starter": true,
+        "note": "Same character in Japanese, Simplified and Traditional Chinese."
+      }
+    },
+    {
+      "order": 27,
+      "kanji": "六",
+      "cp": "U+516D",
+      "jlpt": "N5",
+      "stroke_count": 4,
+      "readings": {
+        "on": [
+          {
+            "kana": "ロク",
+            "romaji": "roku"
+          }
+        ],
+        "kun": [
+          {
+            "kana": "む",
+            "romaji": "mu"
+          },
+          {
+            "kana": "むっ.つ",
+            "romaji": "mut(tsu)"
+          }
+        ]
+      },
+      "meaning": {
+        "en": "six",
+        "fr": "six",
+        "es": "seis"
+      },
+      "example": {
+        "kanji": "六時",
+        "kana": "ろくじ",
+        "romaji": "rokuji",
+        "meaning": {
+          "en": "six o’clock",
+          "fr": "six heures",
+          "es": "las seis"
+        }
+      },
+      "hanzi_link": {
+        "simplified": "六",
+        "traditional": "六",
+        "shinjitai_differs": false,
+        "in_hanzi_starter": true,
+        "note": "Same character in Japanese, Simplified and Traditional Chinese."
+      }
+    },
+    {
+      "order": 28,
+      "kanji": "今",
+      "cp": "U+4ECA",
+      "jlpt": "N5",
+      "stroke_count": 4,
+      "readings": {
+        "on": [
+          {
+            "kana": "コン",
+            "romaji": "kon"
+          },
+          {
+            "kana": "キン",
+            "romaji": "kin"
+          }
+        ],
+        "kun": [
+          {
+            "kana": "いま",
+            "romaji": "ima"
+          }
+        ]
+      },
+      "meaning": {
+        "en": "now",
+        "fr": "maintenant",
+        "es": "ahora"
+      },
+      "example": {
+        "kanji": "今日",
+        "kana": "きょう",
+        "romaji": "kyō",
+        "meaning": {
+          "en": "today",
+          "fr": "aujourd’hui",
+          "es": "hoy"
+        }
+      },
+      "hanzi_link": {
+        "simplified": "今",
+        "traditional": "今",
+        "shinjitai_differs": false,
+        "in_hanzi_starter": false,
+        "note": "Same character in Japanese, Simplified and Traditional Chinese."
+      }
+    },
+    {
+      "order": 29,
+      "kanji": "生",
+      "cp": "U+751F",
+      "jlpt": "N5",
+      "stroke_count": 5,
+      "readings": {
+        "on": [
+          {
+            "kana": "セイ",
+            "romaji": "sei"
+          },
+          {
+            "kana": "ショウ",
+            "romaji": "shō"
+          }
+        ],
+        "kun": [
+          {
+            "kana": "い.きる",
+            "romaji": "i(kiru)"
+          },
+          {
+            "kana": "う.まれる",
+            "romaji": "u(mareru)"
+          },
+          {
+            "kana": "なま",
+            "romaji": "nama"
+          }
+        ]
+      },
+      "meaning": {
+        "en": "life, birth",
+        "fr": "vie, naissance",
+        "es": "vida, nacer"
+      },
+      "example": {
+        "kanji": "先生",
+        "kana": "せんせい",
+        "romaji": "sensei",
+        "meaning": {
+          "en": "teacher",
+          "fr": "professeur",
+          "es": "profesor"
+        }
+      },
+      "hanzi_link": {
+        "simplified": "生",
+        "traditional": "生",
+        "shinjitai_differs": false,
+        "in_hanzi_starter": true,
+        "note": "Same character in Japanese, Simplified and Traditional Chinese."
+      }
+    },
+    {
+      "order": 30,
+      "kanji": "白",
+      "cp": "U+767D",
+      "jlpt": "N5",
+      "stroke_count": 5,
+      "readings": {
+        "on": [
+          {
+            "kana": "ハク",
+            "romaji": "haku"
+          },
+          {
+            "kana": "ビャク",
+            "romaji": "byaku"
+          }
+        ],
+        "kun": [
+          {
+            "kana": "しろ",
+            "romaji": "shiro"
+          },
+          {
+            "kana": "しろ.い",
+            "romaji": "shiro(i)"
+          }
+        ]
+      },
+      "meaning": {
+        "en": "white",
+        "fr": "blanc",
+        "es": "blanco"
+      },
+      "example": {
+        "kanji": "白い",
+        "kana": "しろい",
+        "romaji": "shiroi",
+        "meaning": {
+          "en": "white (adj.)",
+          "fr": "blanc",
+          "es": "blanco"
+        }
+      },
+      "hanzi_link": {
+        "simplified": "白",
+        "traditional": "白",
+        "shinjitai_differs": false,
+        "in_hanzi_starter": true,
+        "note": "Same character in Japanese, Simplified and Traditional Chinese."
+      }
+    },
+    {
+      "order": 31,
+      "kanji": "田",
+      "cp": "U+7530",
+      "jlpt": "N5",
+      "stroke_count": 5,
+      "readings": {
+        "on": [
+          {
+            "kana": "デン",
+            "romaji": "den"
+          }
+        ],
+        "kun": [
+          {
+            "kana": "た",
+            "romaji": "ta"
+          }
+        ]
+      },
+      "meaning": {
+        "en": "rice field",
+        "fr": "rizière",
+        "es": "arrozal"
+      },
+      "example": {
+        "kanji": "田中",
+        "kana": "たなか",
+        "romaji": "Tanaka",
+        "meaning": {
+          "en": "Tanaka (common surname)",
+          "fr": "Tanaka (nom de famille)",
+          "es": "Tanaka (apellido)"
+        }
+      },
+      "hanzi_link": {
+        "simplified": "田",
+        "traditional": "田",
+        "shinjitai_differs": false,
+        "in_hanzi_starter": true,
+        "note": "Same character in Japanese, Simplified and Traditional Chinese."
+      }
+    },
+    {
+      "order": 32,
+      "kanji": "目",
+      "cp": "U+76EE",
+      "jlpt": "N5",
+      "stroke_count": 5,
+      "readings": {
+        "on": [
+          {
+            "kana": "モク",
+            "romaji": "moku"
+          },
+          {
+            "kana": "ボク",
+            "romaji": "boku"
+          }
+        ],
+        "kun": [
+          {
+            "kana": "め",
+            "romaji": "me"
+          }
+        ]
+      },
+      "meaning": {
+        "en": "eye",
+        "fr": "œil",
+        "es": "ojo"
+      },
+      "example": {
+        "kanji": "目薬",
+        "kana": "めぐすり",
+        "romaji": "megusuri",
+        "meaning": {
+          "en": "eye drops",
+          "fr": "collyre",
+          "es": "colirio"
+        }
+      },
+      "hanzi_link": {
+        "simplified": "目",
+        "traditional": "目",
+        "shinjitai_differs": false,
+        "in_hanzi_starter": true,
+        "note": "Same character in Japanese, Simplified and Traditional Chinese."
+      }
+    },
+    {
+      "order": 33,
+      "kanji": "四",
+      "cp": "U+56DB",
+      "jlpt": "N5",
+      "stroke_count": 5,
+      "readings": {
+        "on": [
+          {
+            "kana": "シ",
+            "romaji": "shi"
+          }
+        ],
+        "kun": [
+          {
+            "kana": "よ",
+            "romaji": "yo"
+          },
+          {
+            "kana": "よっ.つ",
+            "romaji": "yot(tsu)"
+          },
+          {
+            "kana": "よん",
+            "romaji": "yon"
+          }
+        ]
+      },
+      "meaning": {
+        "en": "four",
+        "fr": "quatre",
+        "es": "cuatro"
+      },
+      "example": {
+        "kanji": "四月",
+        "kana": "しがつ",
+        "romaji": "shigatsu",
+        "meaning": {
+          "en": "April",
+          "fr": "avril",
+          "es": "abril"
+        }
+      },
+      "hanzi_link": {
+        "simplified": "四",
+        "traditional": "四",
+        "shinjitai_differs": false,
+        "in_hanzi_starter": true,
+        "note": "Same character in Japanese, Simplified and Traditional Chinese."
+      }
+    },
+    {
+      "order": 34,
+      "kanji": "本",
+      "cp": "U+672C",
+      "jlpt": "N5",
+      "stroke_count": 5,
+      "readings": {
+        "on": [
+          {
+            "kana": "ホン",
+            "romaji": "hon"
+          }
+        ],
+        "kun": [
+          {
+            "kana": "もと",
+            "romaji": "moto"
+          }
+        ]
+      },
+      "meaning": {
+        "en": "book, origin",
+        "fr": "livre, origine",
+        "es": "libro, origen"
+      },
+      "example": {
+        "kanji": "日本",
+        "kana": "にほん",
+        "romaji": "Nihon",
+        "meaning": {
+          "en": "Japan",
+          "fr": "Japon",
+          "es": "Japón"
+        }
+      },
+      "hanzi_link": {
+        "simplified": "本",
+        "traditional": "本",
+        "shinjitai_differs": false,
+        "in_hanzi_starter": true,
+        "note": "Same character in Japanese, Simplified and Traditional Chinese."
+      }
+    },
+    {
+      "order": 35,
+      "kanji": "出",
+      "cp": "U+51FA",
+      "jlpt": "N5",
+      "stroke_count": 5,
+      "readings": {
+        "on": [
+          {
+            "kana": "シュツ",
+            "romaji": "shutsu"
+          }
+        ],
+        "kun": [
+          {
+            "kana": "で.る",
+            "romaji": "de(ru)"
+          },
+          {
+            "kana": "だ.す",
+            "romaji": "da(su)"
+          }
+        ]
+      },
+      "meaning": {
+        "en": "go out, exit",
+        "fr": "sortir",
+        "es": "salir"
+      },
+      "example": {
+        "kanji": "出口",
+        "kana": "でぐち",
+        "romaji": "deguchi",
+        "meaning": {
+          "en": "exit",
+          "fr": "sortie",
+          "es": "salida"
+        }
+      },
+      "hanzi_link": {
+        "simplified": "出",
+        "traditional": "出",
+        "shinjitai_differs": false,
+        "in_hanzi_starter": false,
+        "note": "Same character in Japanese, Simplified and Traditional Chinese."
+      }
+    },
+    {
+      "order": 36,
+      "kanji": "年",
+      "cp": "U+5E74",
+      "jlpt": "N5",
+      "stroke_count": 6,
+      "readings": {
+        "on": [
+          {
+            "kana": "ネン",
+            "romaji": "nen"
+          }
+        ],
+        "kun": [
+          {
+            "kana": "とし",
+            "romaji": "toshi"
+          }
+        ]
+      },
+      "meaning": {
+        "en": "year",
+        "fr": "année",
+        "es": "año"
+      },
+      "example": {
+        "kanji": "今年",
+        "kana": "ことし",
+        "romaji": "kotoshi",
+        "meaning": {
+          "en": "this year",
+          "fr": "cette année",
+          "es": "este año"
+        }
+      },
+      "hanzi_link": {
+        "simplified": "年",
+        "traditional": "年",
+        "shinjitai_differs": false,
+        "in_hanzi_starter": true,
+        "note": "Same character in Japanese, Simplified and Traditional Chinese."
+      }
+    },
+    {
+      "order": 37,
+      "kanji": "名",
+      "cp": "U+540D",
+      "jlpt": "N5",
+      "stroke_count": 6,
+      "readings": {
+        "on": [
+          {
+            "kana": "メイ",
+            "romaji": "mei"
+          },
+          {
+            "kana": "ミョウ",
+            "romaji": "myō"
+          }
+        ],
+        "kun": [
+          {
+            "kana": "な",
+            "romaji": "na"
+          }
+        ]
+      },
+      "meaning": {
+        "en": "name",
+        "fr": "nom",
+        "es": "nombre"
+      },
+      "example": {
+        "kanji": "名前",
+        "kana": "なまえ",
+        "romaji": "namae",
+        "meaning": {
+          "en": "name",
+          "fr": "nom",
+          "es": "nombre"
+        }
+      },
+      "hanzi_link": {
+        "simplified": "名",
+        "traditional": "名",
+        "shinjitai_differs": false,
+        "in_hanzi_starter": false,
+        "note": "Same character in Japanese, Simplified and Traditional Chinese."
+      }
+    },
+    {
+      "order": 38,
+      "kanji": "休",
+      "cp": "U+4F11",
+      "jlpt": "N5",
+      "stroke_count": 6,
+      "readings": {
+        "on": [
+          {
+            "kana": "キュウ",
+            "romaji": "kyū"
+          }
+        ],
+        "kun": [
+          {
+            "kana": "やす.む",
+            "romaji": "yasu(mu)"
+          }
+        ]
+      },
+      "meaning": {
+        "en": "rest",
+        "fr": "repos",
+        "es": "descanso"
+      },
+      "example": {
+        "kanji": "休み",
+        "kana": "やすみ",
+        "romaji": "yasumi",
+        "meaning": {
+          "en": "holiday, rest",
+          "fr": "vacances, repos",
+          "es": "vacaciones, descanso"
+        }
+      },
+      "hanzi_link": {
+        "simplified": "休",
+        "traditional": "休",
+        "shinjitai_differs": false,
+        "in_hanzi_starter": false,
+        "note": "Same character in Japanese, Simplified and Traditional Chinese."
+      }
+    },
+    {
+      "order": 39,
+      "kanji": "気",
+      "cp": "U+6C17",
+      "jlpt": "N5",
+      "stroke_count": 6,
+      "readings": {
+        "on": [
+          {
+            "kana": "キ",
+            "romaji": "ki"
+          },
+          {
+            "kana": "ケ",
+            "romaji": "ke"
+          }
+        ],
+        "kun": []
+      },
+      "meaning": {
+        "en": "spirit, air",
+        "fr": "esprit, air",
+        "es": "espíritu, aire"
+      },
+      "example": {
+        "kanji": "天気",
+        "kana": "てんき",
+        "romaji": "tenki",
+        "meaning": {
+          "en": "weather",
+          "fr": "temps (météo)",
+          "es": "tiempo (clima)"
+        }
+      },
+      "hanzi_link": {
+        "simplified": "气",
+        "traditional": "氣",
+        "shinjitai_differs": true,
+        "in_hanzi_starter": false,
+        "note": "Japanese shinjitai 気 differs from both Chinese forms (simplified 气, traditional 氣)."
+      }
+    },
+    {
+      "order": 40,
+      "kanji": "男",
+      "cp": "U+7537",
+      "jlpt": "N5",
+      "stroke_count": 7,
+      "readings": {
+        "on": [
+          {
+            "kana": "ダン",
+            "romaji": "dan"
+          },
+          {
+            "kana": "ナン",
+            "romaji": "nan"
+          }
+        ],
+        "kun": [
+          {
+            "kana": "おとこ",
+            "romaji": "otoko"
+          }
+        ]
+      },
+      "meaning": {
+        "en": "man",
+        "fr": "homme",
+        "es": "hombre"
+      },
+      "example": {
+        "kanji": "男の子",
+        "kana": "おとこのこ",
+        "romaji": "otoko no ko",
+        "meaning": {
+          "en": "boy",
+          "fr": "garçon",
+          "es": "niño"
+        }
+      },
+      "hanzi_link": {
+        "simplified": "男",
+        "traditional": "男",
+        "shinjitai_differs": false,
+        "in_hanzi_starter": true,
+        "note": "Same character in Japanese, Simplified and Traditional Chinese."
+      }
+    },
+    {
+      "order": 41,
+      "kanji": "見",
+      "cp": "U+898B",
+      "jlpt": "N5",
+      "stroke_count": 7,
+      "readings": {
+        "on": [
+          {
+            "kana": "ケン",
+            "romaji": "ken"
+          }
+        ],
+        "kun": [
+          {
+            "kana": "み.る",
+            "romaji": "mi(ru)"
+          }
+        ]
+      },
+      "meaning": {
+        "en": "see",
+        "fr": "voir",
+        "es": "ver"
+      },
+      "example": {
+        "kanji": "見る",
+        "kana": "みる",
+        "romaji": "miru",
+        "meaning": {
+          "en": "to see",
+          "fr": "voir",
+          "es": "ver"
+        }
+      },
+      "hanzi_link": {
+        "simplified": "见",
+        "traditional": "見",
+        "shinjitai_differs": true,
+        "in_hanzi_starter": true,
+        "note": "Japanese uses the traditional form 見."
+      }
+    },
+    {
+      "order": 42,
+      "kanji": "来",
+      "cp": "U+6765",
+      "jlpt": "N5",
+      "stroke_count": 7,
+      "readings": {
+        "on": [
+          {
+            "kana": "ライ",
+            "romaji": "rai"
+          }
+        ],
+        "kun": [
+          {
+            "kana": "く.る",
+            "romaji": "ku(ru)"
+          }
+        ]
+      },
+      "meaning": {
+        "en": "come",
+        "fr": "venir",
+        "es": "venir"
+      },
+      "example": {
+        "kanji": "来年",
+        "kana": "らいねん",
+        "romaji": "rainen",
+        "meaning": {
+          "en": "next year",
+          "fr": "l’année prochaine",
+          "es": "el año que viene"
+        }
+      },
+      "hanzi_link": {
+        "simplified": "来",
+        "traditional": "來",
+        "shinjitai_differs": true,
+        "in_hanzi_starter": true,
+        "note": "Japanese shinjitai 来 matches simplified, not traditional 來."
+      }
+    },
+    {
+      "order": 43,
+      "kanji": "車",
+      "cp": "U+8ECA",
+      "jlpt": "N5",
+      "stroke_count": 7,
+      "readings": {
+        "on": [
+          {
+            "kana": "シャ",
+            "romaji": "sha"
+          }
+        ],
+        "kun": [
+          {
+            "kana": "くるま",
+            "romaji": "kuruma"
+          }
+        ]
+      },
+      "meaning": {
+        "en": "car, vehicle",
+        "fr": "voiture",
+        "es": "coche"
+      },
+      "example": {
+        "kanji": "電車",
+        "kana": "でんしゃ",
+        "romaji": "densha",
+        "meaning": {
+          "en": "train",
+          "fr": "train",
+          "es": "tren"
+        }
+      },
+      "hanzi_link": {
+        "simplified": "车",
+        "traditional": "車",
+        "shinjitai_differs": true,
+        "in_hanzi_starter": true,
+        "note": "Japanese uses the traditional form 車."
+      }
+    },
+    {
+      "order": 44,
+      "kanji": "雨",
+      "cp": "U+96E8",
+      "jlpt": "N5",
+      "stroke_count": 8,
+      "readings": {
+        "on": [
+          {
+            "kana": "ウ",
+            "romaji": "u"
+          }
+        ],
+        "kun": [
+          {
+            "kana": "あめ",
+            "romaji": "ame"
+          }
+        ]
+      },
+      "meaning": {
+        "en": "rain",
+        "fr": "pluie",
+        "es": "lluvia"
+      },
+      "example": {
+        "kanji": "大雨",
+        "kana": "おおあめ",
+        "romaji": "ōame",
+        "meaning": {
+          "en": "heavy rain",
+          "fr": "pluie forte",
+          "es": "lluvia fuerte"
+        }
+      },
+      "hanzi_link": {
+        "simplified": "雨",
+        "traditional": "雨",
+        "shinjitai_differs": false,
+        "in_hanzi_starter": true,
+        "note": "Same character in Japanese, Simplified and Traditional Chinese."
+      }
+    },
+    {
+      "order": 45,
+      "kanji": "金",
+      "cp": "U+91D1",
+      "jlpt": "N5",
+      "stroke_count": 8,
+      "readings": {
+        "on": [
+          {
+            "kana": "キン",
+            "romaji": "kin"
+          },
+          {
+            "kana": "コン",
+            "romaji": "kon"
+          }
+        ],
+        "kun": [
+          {
+            "kana": "かね",
+            "romaji": "kane"
+          }
+        ]
+      },
+      "meaning": {
+        "en": "gold, money",
+        "fr": "or, argent",
+        "es": "oro, dinero"
+      },
+      "example": {
+        "kanji": "お金",
+        "kana": "おかね",
+        "romaji": "okane",
+        "meaning": {
+          "en": "money",
+          "fr": "argent",
+          "es": "dinero"
+        }
+      },
+      "hanzi_link": {
+        "simplified": "金",
+        "traditional": "金",
+        "shinjitai_differs": false,
+        "in_hanzi_starter": false,
+        "note": "Same character in Japanese, Simplified and Traditional Chinese."
+      }
+    },
+    {
+      "order": 46,
+      "kanji": "東",
+      "cp": "U+6771",
+      "jlpt": "N5",
+      "stroke_count": 8,
+      "readings": {
+        "on": [
+          {
+            "kana": "トウ",
+            "romaji": "tō"
+          }
+        ],
+        "kun": [
+          {
+            "kana": "ひがし",
+            "romaji": "higashi"
+          }
+        ]
+      },
+      "meaning": {
+        "en": "east",
+        "fr": "est",
+        "es": "este"
+      },
+      "example": {
+        "kanji": "東京",
+        "kana": "とうきょう",
+        "romaji": "Tōkyō",
+        "meaning": {
+          "en": "Tokyo",
+          "fr": "Tokyo",
+          "es": "Tokio"
+        }
+      },
+      "hanzi_link": {
+        "simplified": "东",
+        "traditional": "東",
+        "shinjitai_differs": true,
+        "in_hanzi_starter": true,
+        "note": "Japanese uses the traditional form 東."
+      }
+    },
+    {
+      "order": 47,
+      "kanji": "学",
+      "cp": "U+5B66",
+      "jlpt": "N5",
+      "stroke_count": 8,
+      "readings": {
+        "on": [
+          {
+            "kana": "ガク",
+            "romaji": "gaku"
+          }
+        ],
+        "kun": [
+          {
+            "kana": "まな.ぶ",
+            "romaji": "mana(bu)"
+          }
+        ]
+      },
+      "meaning": {
+        "en": "study",
+        "fr": "étudier",
+        "es": "estudiar"
+      },
+      "example": {
+        "kanji": "学生",
+        "kana": "がくせい",
+        "romaji": "gakusei",
+        "meaning": {
+          "en": "student",
+          "fr": "étudiant",
+          "es": "estudiante"
+        }
+      },
+      "hanzi_link": {
+        "simplified": "学",
+        "traditional": "學",
+        "shinjitai_differs": true,
+        "in_hanzi_starter": true,
+        "note": "Japanese shinjitai 学 matches simplified, not traditional 學."
+      }
+    },
+    {
+      "order": 48,
+      "kanji": "国",
+      "cp": "U+56FD",
+      "jlpt": "N5",
+      "stroke_count": 8,
+      "readings": {
+        "on": [
+          {
+            "kana": "コク",
+            "romaji": "koku"
+          }
+        ],
+        "kun": [
+          {
+            "kana": "くに",
+            "romaji": "kuni"
+          }
+        ]
+      },
+      "meaning": {
+        "en": "country",
+        "fr": "pays",
+        "es": "país"
+      },
+      "example": {
+        "kanji": "外国",
+        "kana": "がいこく",
+        "romaji": "gaikoku",
+        "meaning": {
+          "en": "foreign country",
+          "fr": "pays étranger",
+          "es": "país extranjero"
+        }
+      },
+      "hanzi_link": {
+        "simplified": "国",
+        "traditional": "國",
+        "shinjitai_differs": true,
+        "in_hanzi_starter": true,
+        "note": "Japanese shinjitai 国 matches simplified, not traditional 國."
+      }
+    },
+    {
+      "order": 49,
+      "kanji": "食",
+      "cp": "U+98DF",
+      "jlpt": "N5",
+      "stroke_count": 9,
+      "readings": {
+        "on": [
+          {
+            "kana": "ショク",
+            "romaji": "shoku"
+          }
+        ],
+        "kun": [
+          {
+            "kana": "た.べる",
+            "romaji": "ta(beru)"
+          },
+          {
+            "kana": "く.う",
+            "romaji": "ku(u)"
+          }
+        ]
+      },
+      "meaning": {
+        "en": "eat",
+        "fr": "manger",
+        "es": "comer"
+      },
+      "example": {
+        "kanji": "食べ物",
+        "kana": "たべもの",
+        "romaji": "tabemono",
+        "meaning": {
+          "en": "food",
+          "fr": "nourriture",
+          "es": "comida"
+        }
+      },
+      "hanzi_link": {
+        "simplified": "食",
+        "traditional": "食",
+        "shinjitai_differs": false,
+        "in_hanzi_starter": false,
+        "note": "Same character everywhere; as a left-side component it is 飠 in Japanese/traditional but 饣 in simplified."
+      }
+    },
+    {
+      "order": 50,
+      "kanji": "電",
+      "cp": "U+96FB",
+      "jlpt": "N5",
+      "stroke_count": 13,
+      "readings": {
+        "on": [
+          {
+            "kana": "デン",
+            "romaji": "den"
+          }
+        ],
+        "kun": []
+      },
+      "meaning": {
+        "en": "electricity",
+        "fr": "électricité",
+        "es": "electricidad"
+      },
+      "example": {
+        "kanji": "電話",
+        "kana": "でんわ",
+        "romaji": "denwa",
+        "meaning": {
+          "en": "telephone",
+          "fr": "téléphone",
+          "es": "teléfono"
+        }
+      },
+      "hanzi_link": {
+        "simplified": "电",
+        "traditional": "電",
+        "shinjitai_differs": true,
+        "in_hanzi_starter": true,
+        "note": "Japanese uses the traditional form 電."
+      }
+    },
+    {
+      "order": 51,
+      "kanji": "語",
+      "cp": "U+8A9E",
+      "jlpt": "N5",
+      "stroke_count": 14,
+      "readings": {
+        "on": [
+          {
+            "kana": "ゴ",
+            "romaji": "go"
+          }
+        ],
+        "kun": [
+          {
+            "kana": "かた.る",
+            "romaji": "kata(ru)"
+          }
+        ]
+      },
+      "meaning": {
+        "en": "language, word",
+        "fr": "langue, mot",
+        "es": "idioma, palabra"
+      },
+      "example": {
+        "kanji": "日本語",
+        "kana": "にほんご",
+        "romaji": "nihongo",
+        "meaning": {
+          "en": "Japanese language",
+          "fr": "japonais",
+          "es": "japonés"
+        }
+      },
+      "hanzi_link": {
+        "simplified": "语",
+        "traditional": "語",
+        "shinjitai_differs": true,
+        "in_hanzi_starter": false,
+        "note": "Japanese uses the traditional form 語."
+      }
+    }
+  ]
+}

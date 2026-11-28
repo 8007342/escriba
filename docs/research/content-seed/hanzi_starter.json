@@ -1,0 +1,2509 @@
+{
+  "meta": {
+    "traditional": "traditional = Taiwan/Hong Kong standard form (identical:true when the same code point). Stroke counts for traditional forms are for the traditional character.",
+    "pinyin": "Hanyu Pinyin with tone marks; word pinyin shows tone sandhi of 一/不 and neutral tones as given in Xiandai Hanyu Cidian style.",
+    "languages": ["zh-Hans", "zh-Hant"],
+    "model": "For Chinese a \"letter\" is a starter character. The app should first drill basic_strokes (core:true ones first), then characters in `order`. `stage`: 1 = 1–2 strokes, 2 = 3, 3 = 4, 4 = 5–6, 5 = 7+.",
+    "script": "Han",
+    "stroke_codes": "Stroke codes are the abbreviations from the Unicode CJK STROKE names (U+31C0–U+31E5), checked programmatically. stroke_sequence follows the PRC simplified form; compound strokes are listed in basic_strokes with core:false. Some sources classify 竖撇 (SP) simply as 撇 (P).",
+    "version": 1
+  },
+  "basic_strokes": [
+    {
+      "order": 1,
+      "code": "H",
+      "char": "㇐",
+      "cp": "U+31D0",
+      "name": {
+        "pinyin": "héng",
+        "zh_hans": "横",
+        "zh_hant": "橫",
+        "en": "horizontal"
+      },
+      "core": true
+    },
+    {
+      "order": 2,
+      "code": "S",
+      "char": "㇑",
+      "cp": "U+31D1",
+      "name": {
+        "pinyin": "shù",
+        "zh_hans": "竖",
+        "zh_hant": "豎",
+        "en": "vertical"
+      },
+      "core": true
+    },
+    {
+      "order": 3,
+      "code": "P",
+      "char": "㇒",
+      "cp": "U+31D2",
+      "name": {
+        "pinyin": "piě",
+        "zh_hans": "撇",
+        "zh_hant": "撇",
+        "en": "left-falling"
+      },
+      "core": true
+    },
+    {
+      "order": 4,
+      "code": "N",
+      "char": "㇏",
+      "cp": "U+31CF",
+      "name": {
+        "pinyin": "nà",
+        "zh_hans": "捺",
+        "zh_hant": "捺",
+        "en": "right-falling"
+      },
+      "core": true
+    },
+    {
+      "order": 5,
+      "code": "D",
+      "char": "㇔",
+      "cp": "U+31D4",
+      "name": {
+        "pinyin": "diǎn",
+        "zh_hans": "点",
+        "zh_hant": "點",
+        "en": "dot"
+      },
+      "core": true
+    },
+    {
+      "order": 6,
+      "code": "T",
+      "char": "㇀",
+      "cp": "U+31C0",
+      "name": {
+        "pinyin": "tí",
+        "zh_hans": "提",
+        "zh_hant": "提",
+        "en": "rising"
+      },
+      "core": true
+    },
+    {
+      "order": 7,
+      "code": "HZ",
+      "char": "㇕",
+      "cp": "U+31D5",
+      "name": {
+        "pinyin": "héngzhé",
+        "zh_hans": "横折",
+        "zh_hant": "橫折",
+        "en": "horizontal-turn"
+      },
+      "core": true
+    },
+    {
+      "order": 8,
+      "code": "SZ",
+      "char": "㇗",
+      "cp": "U+31D7",
+      "name": {
+        "pinyin": "shùzhé",
+        "zh_hans": "竖折",
+        "zh_hant": "豎折",
+        "en": "vertical-turn"
+      },
+      "core": true
+    },
+    {
+      "order": 9,
+      "code": "HG",
+      "char": "㇖",
+      "cp": "U+31D6",
+      "name": {
+        "pinyin": "hénggōu",
+        "zh_hans": "横钩",
+        "zh_hant": "橫鉤",
+        "en": "horizontal-hook"
+      },
+      "core": true
+    },
+    {
+      "order": 10,
+      "code": "SG",
+      "char": "㇚",
+      "cp": "U+31DA",
+      "name": {
+        "pinyin": "shùgōu",
+        "zh_hans": "竖钩",
+        "zh_hant": "豎鉤",
+        "en": "vertical-hook"
+      },
+      "core": true
+    },
+    {
+      "order": 11,
+      "code": "HZG",
+      "char": "㇆",
+      "cp": "U+31C6",
+      "name": {
+        "pinyin": "héngzhégōu",
+        "zh_hans": "横折钩",
+        "zh_hant": "橫折鉤",
+        "en": "horizontal-turn-hook"
+      },
+      "core": true
+    },
+    {
+      "order": 12,
+      "code": "SWG",
+      "char": "㇟",
+      "cp": "U+31DF",
+      "name": {
+        "pinyin": "shùwāngōu",
+        "zh_hans": "竖弯钩",
+        "zh_hant": "豎彎鉤",
+        "en": "vertical-bend-hook"
+      },
+      "core": true
+    },
+    {
+      "order": 13,
+      "code": "SP",
+      "char": "㇓",
+      "cp": "U+31D3",
+      "name": {
+        "pinyin": "shùpiě",
+        "zh_hans": "竖撇",
+        "zh_hant": "豎撇",
+        "en": "vertical-left-falling"
+      },
+      "core": false
+    },
+    {
+      "order": 14,
+      "code": "HP",
+      "char": "㇇",
+      "cp": "U+31C7",
+      "name": {
+        "pinyin": "héngpiě",
+        "zh_hans": "横撇",
+        "zh_hant": "橫撇",
+        "en": "horizontal-left-falling"
+      },
+      "core": false
+    },
+    {
+      "order": 15,
+      "code": "PZ",
+      "char": "㇜",
+      "cp": "U+31DC",
+      "name": {
+        "pinyin": "piězhé",
+        "zh_hans": "撇折",
+        "zh_hant": "撇折",
+        "en": "left-falling-turn"
+      },
+      "core": false
+    },
+    {
+      "order": 16,
+      "code": "PD",
+      "char": "㇛",
+      "cp": "U+31DB",
+      "name": {
+        "pinyin": "piědiǎn",
+        "zh_hans": "撇点",
+        "zh_hant": "撇點",
+        "en": "left-falling-dot"
+      },
+      "core": false
+    },
+    {
+      "order": 17,
+      "code": "SW",
+      "char": "㇄",
+      "cp": "U+31C4",
+      "name": {
+        "pinyin": "shùwān",
+        "zh_hans": "竖弯",
+        "zh_hant": "豎彎",
+        "en": "vertical-bend"
+      },
+      "core": false
+    },
+    {
+      "order": 18,
+      "code": "WG",
+      "char": "㇁",
+      "cp": "U+31C1",
+      "name": {
+        "pinyin": "wāngōu",
+        "zh_hans": "弯钩",
+        "zh_hant": "彎鉤",
+        "en": "bent hook"
+      },
+      "core": false
+    },
+    {
+      "order": 19,
+      "code": "BXG",
+      "char": "㇃",
+      "cp": "U+31C3",
+      "name": {
+        "pinyin": "wògōu",
+        "zh_hans": "卧钩",
+        "zh_hant": "臥鉤",
+        "en": "lying hook"
+      },
+      "core": false
+    },
+    {
+      "order": 20,
+      "code": "XG",
+      "char": "㇂",
+      "cp": "U+31C2",
+      "name": {
+        "pinyin": "xiégōu",
+        "zh_hans": "斜钩",
+        "zh_hant": "斜鉤",
+        "en": "slanting hook"
+      },
+      "core": false
+    },
+    {
+      "order": 21,
+      "code": "HZWG",
+      "char": "㇈",
+      "cp": "U+31C8",
+      "name": {
+        "pinyin": "héngzhéwāngōu",
+        "zh_hans": "横折弯钩",
+        "zh_hant": "橫折彎鉤",
+        "en": "horizontal-turn-bend-hook"
+      },
+      "core": false
+    }
+  ],
+  "characters": [
+    {
+      "order": 1,
+      "simplified": "一",
+      "traditional": "一",
+      "identical": true,
+      "pinyin": "yī",
+      "strokes": {
+        "simplified": 1,
+        "traditional": 1
+      },
+      "radical": {
+        "kangxi": "一",
+        "simplified_form": "一"
+      },
+      "meaning": {
+        "en": "one",
+        "fr": "un",
+        "es": "uno"
+      },
+      "word": {
+        "simplified": "一起",
+        "traditional": "一起",
+        "pinyin": "yìqǐ",
+        "meaning": {
+          "en": "together",
+          "fr": "ensemble",
+          "es": "juntos"
+        }
+      },
+      "stroke_sequence": ["H"],
+      "strokes_used": ["H"],
+      "stage": 1,
+      "note": "Tone sandhi: yī alone; yí before a 4th tone, yì before 1st/2nd/3rd (一起 yìqǐ, 一个 yí ge)."
+    },
+    {
+      "order": 2,
+      "simplified": "二",
+      "traditional": "二",
+      "identical": true,
+      "pinyin": "èr",
+      "strokes": {
+        "simplified": 2,
+        "traditional": 2
+      },
+      "radical": {
+        "kangxi": "二",
+        "simplified_form": "二"
+      },
+      "meaning": {
+        "en": "two",
+        "fr": "deux",
+        "es": "dos"
+      },
+      "word": {
+        "simplified": "二十",
+        "traditional": "二十",
+        "pinyin": "èrshí",
+        "meaning": {
+          "en": "twenty",
+          "fr": "vingt",
+          "es": "veinte"
+        }
+      },
+      "stroke_sequence": ["H", "H"],
+      "strokes_used": ["H"],
+      "stage": 1
+    },
+    {
+      "order": 3,
+      "simplified": "三",
+      "traditional": "三",
+      "identical": true,
+      "pinyin": "sān",
+      "strokes": {
+        "simplified": 3,
+        "traditional": 3
+      },
+      "radical": {
+        "kangxi": "一",
+        "simplified_form": "一"
+      },
+      "meaning": {
+        "en": "three",
+        "fr": "trois",
+        "es": "tres"
+      },
+      "word": {
+        "simplified": "三月",
+        "traditional": "三月",
+        "pinyin": "sānyuè",
+        "meaning": {
+          "en": "March",
+          "fr": "mars",
+          "es": "marzo"
+        }
+      },
+      "stroke_sequence": ["H", "H", "H"],
+      "strokes_used": ["H"],
+      "stage": 2
+    },
+    {
+      "order": 4,
+      "simplified": "十",
+      "traditional": "十",
+      "identical": true,
+      "pinyin": "shí",
+      "strokes": {
+        "simplified": 2,
+        "traditional": 2
+      },
+      "radical": {
+        "kangxi": "十",
+        "simplified_form": "十"
+      },
+      "meaning": {
+        "en": "ten",
+        "fr": "dix",
+        "es": "diez"
+      },
+      "word": {
+        "simplified": "十月",
+        "traditional": "十月",
+        "pinyin": "shíyuè",
+        "meaning": {
+          "en": "October",
+          "fr": "octobre",
+          "es": "octubre"
+        }
+      },
+      "stroke_sequence": ["H", "S"],
+      "strokes_used": ["H", "S"],
+      "stage": 1
+    },
+    {
+      "order": 5,
+      "simplified": "人",
+      "traditional": "人",
+      "identical": true,
+      "pinyin": "rén",
+      "strokes": {
+        "simplified": 2,
+        "traditional": 2
+      },
+      "radical": {
+        "kangxi": "人",
+        "simplified_form": "人"
+      },
+      "meaning": {
+        "en": "person",
+        "fr": "personne",
+        "es": "persona"
+      },
+      "word": {
+        "simplified": "人口",
+        "traditional": "人口",
+        "pinyin": "rénkǒu",
+        "meaning": {
+          "en": "population",
+          "fr": "population",
+          "es": "población"
+        }
+      },
+      "stroke_sequence": ["P", "N"],
+      "strokes_used": ["P", "N"],
+      "stage": 1
+    },
+    {
+      "order": 6,
+      "simplified": "八",
+      "traditional": "八",
+      "identical": true,
+      "pinyin": "bā",
+      "strokes": {
+        "simplified": 2,
+        "traditional": 2
+      },
+      "radical": {
+        "kangxi": "八",
+        "simplified_form": "八"
+      },
+      "meaning": {
+        "en": "eight",
+        "fr": "huit",
+        "es": "ocho"
+      },
+      "word": {
+        "simplified": "八月",
+        "traditional": "八月",
+        "pinyin": "bāyuè",
+        "meaning": {
+          "en": "August",
+          "fr": "août",
+          "es": "agosto"
+        }
+      },
+      "stroke_sequence": ["P", "N"],
+      "strokes_used": ["P", "N"],
+      "stage": 1
+    },
+    {
+      "order": 7,
+      "simplified": "七",
+      "traditional": "七",
+      "identical": true,
+      "pinyin": "qī",
+      "strokes": {
+        "simplified": 2,
+        "traditional": 2
+      },
+      "radical": {
+        "kangxi": "一",
+        "simplified_form": "一"
+      },
+      "meaning": {
+        "en": "seven",
+        "fr": "sept",
+        "es": "siete"
+      },
+      "word": {
+        "simplified": "七天",
+        "traditional": "七天",
+        "pinyin": "qītiān",
+        "meaning": {
+          "en": "seven days",
+          "fr": "sept jours",
+          "es": "siete días"
+        }
+      },
+      "stroke_sequence": ["H", "SWG"],
+      "strokes_used": ["H", "SWG"],
+      "stage": 1
+    },
+    {
+      "order": 8,
+      "simplified": "儿",
+      "traditional": "兒",
+      "identical": false,
+      "pinyin": "ér",
+      "strokes": {
+        "simplified": 2,
+        "traditional": 8
+      },
+      "radical": {
+        "kangxi": "儿",
+        "simplified_form": "儿"
+      },
+      "meaning": {
+        "en": "child, son",
+        "fr": "enfant, fils",
+        "es": "niño, hijo"
+      },
+      "word": {
+        "simplified": "儿子",
+        "traditional": "兒子",
+        "pinyin": "érzi",
+        "meaning": {
+          "en": "son",
+          "fr": "fils",
+          "es": "hijo"
+        }
+      },
+      "stroke_sequence": ["SP", "SWG"],
+      "strokes_used": ["SP", "SWG"],
+      "stage": 1
+    },
+    {
+      "order": 9,
+      "simplified": "力",
+      "traditional": "力",
+      "identical": true,
+      "pinyin": "lì",
+      "strokes": {
+        "simplified": 2,
+        "traditional": 2
+      },
+      "radical": {
+        "kangxi": "力",
+        "simplified_form": "力"
+      },
+      "meaning": {
+        "en": "strength",
+        "fr": "force",
+        "es": "fuerza"
+      },
+      "word": {
+        "simplified": "力气",
+        "traditional": "力氣",
+        "pinyin": "lìqi",
+        "meaning": {
+          "en": "physical strength",
+          "fr": "force physique",
+          "es": "fuerza física"
+        }
+      },
+      "stroke_sequence": ["HZG", "P"],
+      "strokes_used": ["HZG", "P"],
+      "stage": 1
+    },
+    {
+      "order": 10,
+      "simplified": "口",
+      "traditional": "口",
+      "identical": true,
+      "pinyin": "kǒu",
+      "strokes": {
+        "simplified": 3,
+        "traditional": 3
+      },
+      "radical": {
+        "kangxi": "口",
+        "simplified_form": "口"
+      },
+      "meaning": {
+        "en": "mouth",
+        "fr": "bouche",
+        "es": "boca"
+      },
+      "word": {
+        "simplified": "门口",
+        "traditional": "門口",
+        "pinyin": "ménkǒu",
+        "meaning": {
+          "en": "doorway, entrance",
+          "fr": "entrée, seuil",
+          "es": "entrada, puerta"
+        }
+      },
+      "stroke_sequence": ["S", "HZ", "H"],
+      "strokes_used": ["S", "HZ", "H"],
+      "stage": 2
+    },
+    {
+      "order": 11,
+      "simplified": "山",
+      "traditional": "山",
+      "identical": true,
+      "pinyin": "shān",
+      "strokes": {
+        "simplified": 3,
+        "traditional": 3
+      },
+      "radical": {
+        "kangxi": "山",
+        "simplified_form": "山"
+      },
+      "meaning": {
+        "en": "mountain",
+        "fr": "montagne",
+        "es": "montaña"
+      },
+      "word": {
+        "simplified": "火山",
+        "traditional": "火山",
+        "pinyin": "huǒshān",
+        "meaning": {
+          "en": "volcano",
+          "fr": "volcan",
+          "es": "volcán"
+        }
+      },
+      "stroke_sequence": ["S", "SZ", "S"],
+      "strokes_used": ["S", "SZ"],
+      "stage": 2
+    },
+    {
+      "order": 12,
+      "simplified": "大",
+      "traditional": "大",
+      "identical": true,
+      "pinyin": "dà",
+      "strokes": {
+        "simplified": 3,
+        "traditional": 3
+      },
+      "radical": {
+        "kangxi": "大",
+        "simplified_form": "大"
+      },
+      "meaning": {
+        "en": "big",
+        "fr": "grand",
+        "es": "grande"
+      },
+      "word": {
+        "simplified": "大家",
+        "traditional": "大家",
+        "pinyin": "dàjiā",
+        "meaning": {
+          "en": "everyone",
+          "fr": "tout le monde",
+          "es": "todos"
+        }
+      },
+      "stroke_sequence": ["H", "P", "N"],
+      "strokes_used": ["H", "P", "N"],
+      "stage": 2
+    },
+    {
+      "order": 13,
+      "simplified": "小",
+      "traditional": "小",
+      "identical": true,
+      "pinyin": "xiǎo",
+      "strokes": {
+        "simplified": 3,
+        "traditional": 3
+      },
+      "radical": {
+        "kangxi": "小",
+        "simplified_form": "小"
+      },
+      "meaning": {
+        "en": "small",
+        "fr": "petit",
+        "es": "pequeño"
+      },
+      "word": {
+        "simplified": "小心",
+        "traditional": "小心",
+        "pinyin": "xiǎoxīn",
+        "meaning": {
+          "en": "be careful",
+          "fr": "faire attention",
+          "es": "tener cuidado"
+        }
+      },
+      "stroke_sequence": ["SG", "D", "D"],
+      "strokes_used": ["SG", "D"],
+      "stage": 2
+    },
+    {
+      "order": 14,
+      "simplified": "土",
+      "traditional": "土",
+      "identical": true,
+      "pinyin": "tǔ",
+      "strokes": {
+        "simplified": 3,
+        "traditional": 3
+      },
+      "radical": {
+        "kangxi": "土",
+        "simplified_form": "土"
+      },
+      "meaning": {
+        "en": "earth, soil",
+        "fr": "terre",
+        "es": "tierra"
+      },
+      "word": {
+        "simplified": "土地",
+        "traditional": "土地",
+        "pinyin": "tǔdì",
+        "meaning": {
+          "en": "land",
+          "fr": "terre, terrain",
+          "es": "tierra, terreno"
+        }
+      },
+      "stroke_sequence": ["H", "S", "H"],
+      "strokes_used": ["H", "S"],
+      "stage": 2
+    },
+    {
+      "order": 15,
+      "simplified": "工",
+      "traditional": "工",
+      "identical": true,
+      "pinyin": "gōng",
+      "strokes": {
+        "simplified": 3,
+        "traditional": 3
+      },
+      "radical": {
+        "kangxi": "工",
+        "simplified_form": "工"
+      },
+      "meaning": {
+        "en": "work",
+        "fr": "travail",
+        "es": "trabajo"
+      },
+      "word": {
+        "simplified": "工人",
+        "traditional": "工人",
+        "pinyin": "gōngrén",
+        "meaning": {
+          "en": "worker",
+          "fr": "ouvrier",
+          "es": "obrero"
+        }
+      },
+      "stroke_sequence": ["H", "S", "H"],
+      "strokes_used": ["H", "S"],
+      "stage": 2
+    },
+    {
+      "order": 16,
+      "simplified": "上",
+      "traditional": "上",
+      "identical": true,
+      "pinyin": "shàng",
+      "strokes": {
+        "simplified": 3,
+        "traditional": 3
+      },
+      "radical": {
+        "kangxi": "一",
+        "simplified_form": "一"
+      },
+      "meaning": {
+        "en": "up, above",
+        "fr": "haut, dessus",
+        "es": "arriba, encima"
+      },
+      "word": {
+        "simplified": "上午",
+        "traditional": "上午",
+        "pinyin": "shàngwǔ",
+        "meaning": {
+          "en": "morning (before noon)",
+          "fr": "matinée",
+          "es": "mañana (antes del mediodía)"
+        }
+      },
+      "stroke_sequence": ["S", "H", "H"],
+      "strokes_used": ["S", "H"],
+      "stage": 2
+    },
+    {
+      "order": 17,
+      "simplified": "下",
+      "traditional": "下",
+      "identical": true,
+      "pinyin": "xià",
+      "strokes": {
+        "simplified": 3,
+        "traditional": 3
+      },
+      "radical": {
+        "kangxi": "一",
+        "simplified_form": "一"
+      },
+      "meaning": {
+        "en": "down, below",
+        "fr": "bas, dessous",
+        "es": "abajo, debajo"
+      },
+      "word": {
+        "simplified": "下雨",
+        "traditional": "下雨",
+        "pinyin": "xiàyǔ",
+        "meaning": {
+          "en": "to rain",
+          "fr": "pleuvoir",
+          "es": "llover"
+        }
+      },
+      "stroke_sequence": ["H", "S", "D"],
+      "strokes_used": ["H", "S", "D"],
+      "stage": 2
+    },
+    {
+      "order": 18,
+      "simplified": "女",
+      "traditional": "女",
+      "identical": true,
+      "pinyin": "nǚ",
+      "strokes": {
+        "simplified": 3,
+        "traditional": 3
+      },
+      "radical": {
+        "kangxi": "女",
+        "simplified_form": "女"
+      },
+      "meaning": {
+        "en": "woman",
+        "fr": "femme",
+        "es": "mujer"
+      },
+      "word": {
+        "simplified": "女儿",
+        "traditional": "女兒",
+        "pinyin": "nǚ'ér",
+        "meaning": {
+          "en": "daughter",
+          "fr": "fille (enfant)",
+          "es": "hija"
+        }
+      },
+      "stroke_sequence": ["PD", "P", "H"],
+      "strokes_used": ["PD", "P", "H"],
+      "stage": 2
+    },
+    {
+      "order": 19,
+      "simplified": "门",
+      "traditional": "門",
+      "identical": false,
+      "pinyin": "mén",
+      "strokes": {
+        "simplified": 3,
+        "traditional": 8
+      },
+      "radical": {
+        "kangxi": "門",
+        "simplified_form": "门"
+      },
+      "meaning": {
+        "en": "door",
+        "fr": "porte",
+        "es": "puerta"
+      },
+      "word": {
+        "simplified": "开门",
+        "traditional": "開門",
+        "pinyin": "kāimén",
+        "meaning": {
+          "en": "open the door",
+          "fr": "ouvrir la porte",
+          "es": "abrir la puerta"
+        }
+      },
+      "stroke_sequence": ["D", "S", "HZG"],
+      "strokes_used": ["D", "S", "HZG"],
+      "stage": 2
+    },
+    {
+      "order": 20,
+      "simplified": "个",
+      "traditional": "個",
+      "identical": false,
+      "pinyin": "gè",
+      "strokes": {
+        "simplified": 3,
+        "traditional": 10
+      },
+      "radical": {
+        "kangxi": "人",
+        "simplified_form": "人",
+        "note": "Simplified 个 is filed under 人; traditional 個 under 人 (亻)."
+      },
+      "meaning": {
+        "en": "(general measure word)",
+        "fr": "(classificateur général)",
+        "es": "(clasificador general)"
+      },
+      "word": {
+        "simplified": "一个",
+        "traditional": "一個",
+        "pinyin": "yí ge",
+        "meaning": {
+          "en": "one (of something)",
+          "fr": "un (objet)",
+          "es": "uno (de algo)"
+        }
+      },
+      "stroke_sequence": ["P", "N", "S"],
+      "strokes_used": ["P", "N", "S"],
+      "stage": 2
+    },
+    {
+      "order": 21,
+      "simplified": "日",
+      "traditional": "日",
+      "identical": true,
+      "pinyin": "rì",
+      "strokes": {
+        "simplified": 4,
+        "traditional": 4
+      },
+      "radical": {
+        "kangxi": "日",
+        "simplified_form": "日"
+      },
+      "meaning": {
+        "en": "sun, day",
+        "fr": "soleil, jour",
+        "es": "sol, día"
+      },
+      "word": {
+        "simplified": "生日",
+        "traditional": "生日",
+        "pinyin": "shēngrì",
+        "meaning": {
+          "en": "birthday",
+          "fr": "anniversaire",
+          "es": "cumpleaños"
+        }
+      },
+      "stroke_sequence": ["S", "HZ", "H", "H"],
+      "strokes_used": ["S", "HZ", "H"],
+      "stage": 3
+    },
+    {
+      "order": 22,
+      "simplified": "月",
+      "traditional": "月",
+      "identical": true,
+      "pinyin": "yuè",
+      "strokes": {
+        "simplified": 4,
+        "traditional": 4
+      },
+      "radical": {
+        "kangxi": "月",
+        "simplified_form": "月"
+      },
+      "meaning": {
+        "en": "moon, month",
+        "fr": "lune, mois",
+        "es": "luna, mes"
+      },
+      "word": {
+        "simplified": "月亮",
+        "traditional": "月亮",
+        "pinyin": "yuèliang",
+        "meaning": {
+          "en": "the moon",
+          "fr": "la lune",
+          "es": "la luna"
+        }
+      },
+      "stroke_sequence": ["SP", "HZG", "H", "H"],
+      "strokes_used": ["SP", "HZG", "H"],
+      "stage": 3
+    },
+    {
+      "order": 23,
+      "simplified": "水",
+      "traditional": "水",
+      "identical": true,
+      "pinyin": "shuǐ",
+      "strokes": {
+        "simplified": 4,
+        "traditional": 4
+      },
+      "radical": {
+        "kangxi": "水",
+        "simplified_form": "水"
+      },
+      "meaning": {
+        "en": "water",
+        "fr": "eau",
+        "es": "agua"
+      },
+      "word": {
+        "simplified": "水果",
+        "traditional": "水果",
+        "pinyin": "shuǐguǒ",
+        "meaning": {
+          "en": "fruit",
+          "fr": "fruit",
+          "es": "fruta"
+        }
+      },
+      "stroke_sequence": ["SG", "HP", "P", "N"],
+      "strokes_used": ["SG", "HP", "P", "N"],
+      "stage": 3
+    },
+    {
+      "order": 24,
+      "simplified": "火",
+      "traditional": "火",
+      "identical": true,
+      "pinyin": "huǒ",
+      "strokes": {
+        "simplified": 4,
+        "traditional": 4
+      },
+      "radical": {
+        "kangxi": "火",
+        "simplified_form": "火"
+      },
+      "meaning": {
+        "en": "fire",
+        "fr": "feu",
+        "es": "fuego"
+      },
+      "word": {
+        "simplified": "火车",
+        "traditional": "火車",
+        "pinyin": "huǒchē",
+        "meaning": {
+          "en": "train",
+          "fr": "train",
+          "es": "tren"
+        }
+      },
+      "stroke_sequence": ["D", "P", "P", "N"],
+      "strokes_used": ["D", "P", "N"],
+      "stage": 3
+    },
+    {
+      "order": 25,
+      "simplified": "木",
+      "traditional": "木",
+      "identical": true,
+      "pinyin": "mù",
+      "strokes": {
+        "simplified": 4,
+        "traditional": 4
+      },
+      "radical": {
+        "kangxi": "木",
+        "simplified_form": "木"
+      },
+      "meaning": {
+        "en": "tree, wood",
+        "fr": "arbre, bois",
+        "es": "árbol, madera"
+      },
+      "word": {
+        "simplified": "木头",
+        "traditional": "木頭",
+        "pinyin": "mùtou",
+        "meaning": {
+          "en": "wood",
+          "fr": "bois",
+          "es": "madera"
+        }
+      },
+      "stroke_sequence": ["H", "S", "P", "N"],
+      "strokes_used": ["H", "S", "P", "N"],
+      "stage": 3
+    },
+    {
+      "order": 26,
+      "simplified": "中",
+      "traditional": "中",
+      "identical": true,
+      "pinyin": "zhōng",
+      "strokes": {
+        "simplified": 4,
+        "traditional": 4
+      },
+      "radical": {
+        "kangxi": "丨",
+        "simplified_form": "丨"
+      },
+      "meaning": {
+        "en": "middle",
+        "fr": "milieu",
+        "es": "medio"
+      },
+      "word": {
+        "simplified": "中国",
+        "traditional": "中國",
+        "pinyin": "Zhōngguó",
+        "meaning": {
+          "en": "China",
+          "fr": "Chine",
+          "es": "China"
+        }
+      },
+      "stroke_sequence": ["S", "HZ", "H", "S"],
+      "strokes_used": ["S", "HZ", "H"],
+      "stage": 3
+    },
+    {
+      "order": 27,
+      "simplified": "天",
+      "traditional": "天",
+      "identical": true,
+      "pinyin": "tiān",
+      "strokes": {
+        "simplified": 4,
+        "traditional": 4
+      },
+      "radical": {
+        "kangxi": "大",
+        "simplified_form": "大"
+      },
+      "meaning": {
+        "en": "sky, day",
+        "fr": "ciel, jour",
+        "es": "cielo, día"
+      },
+      "word": {
+        "simplified": "今天",
+        "traditional": "今天",
+        "pinyin": "jīntiān",
+        "meaning": {
+          "en": "today",
+          "fr": "aujourd'hui",
+          "es": "hoy"
+        }
+      },
+      "stroke_sequence": ["H", "H", "P", "N"],
+      "strokes_used": ["H", "P", "N"],
+      "stage": 3
+    },
+    {
+      "order": 28,
+      "simplified": "心",
+      "traditional": "心",
+      "identical": true,
+      "pinyin": "xīn",
+      "strokes": {
+        "simplified": 4,
+        "traditional": 4
+      },
+      "radical": {
+        "kangxi": "心",
+        "simplified_form": "心"
+      },
+      "meaning": {
+        "en": "heart",
+        "fr": "cœur",
+        "es": "corazón"
+      },
+      "word": {
+        "simplified": "开心",
+        "traditional": "開心",
+        "pinyin": "kāixīn",
+        "meaning": {
+          "en": "happy",
+          "fr": "content",
+          "es": "contento"
+        }
+      },
+      "stroke_sequence": ["D", "BXG", "D", "D"],
+      "strokes_used": ["D", "BXG"],
+      "stage": 3
+    },
+    {
+      "order": 29,
+      "simplified": "手",
+      "traditional": "手",
+      "identical": true,
+      "pinyin": "shǒu",
+      "strokes": {
+        "simplified": 4,
+        "traditional": 4
+      },
+      "radical": {
+        "kangxi": "手",
+        "simplified_form": "手"
+      },
+      "meaning": {
+        "en": "hand",
+        "fr": "main",
+        "es": "mano"
+      },
+      "word": {
+        "simplified": "手机",
+        "traditional": "手機",
+        "pinyin": "shǒujī",
+        "meaning": {
+          "en": "mobile phone",
+          "fr": "téléphone portable",
+          "es": "teléfono móvil"
+        }
+      },
+      "stroke_sequence": ["P", "H", "H", "SG"],
+      "strokes_used": ["P", "H", "SG"],
+      "stage": 3
+    },
+    {
+      "order": 30,
+      "simplified": "五",
+      "traditional": "五",
+      "identical": true,
+      "pinyin": "wǔ",
+      "strokes": {
+        "simplified": 4,
+        "traditional": 4
+      },
+      "radical": {
+        "kangxi": "二",
+        "simplified_form": "二"
+      },
+      "meaning": {
+        "en": "five",
+        "fr": "cinq",
+        "es": "cinco"
+      },
+      "word": {
+        "simplified": "五月",
+        "traditional": "五月",
+        "pinyin": "wǔyuè",
+        "meaning": {
+          "en": "May",
+          "fr": "mai",
+          "es": "mayo"
+        }
+      },
+      "stroke_sequence": ["H", "S", "HZ", "H"],
+      "strokes_used": ["H", "S", "HZ"],
+      "stage": 3
+    },
+    {
+      "order": 31,
+      "simplified": "六",
+      "traditional": "六",
+      "identical": true,
+      "pinyin": "liù",
+      "strokes": {
+        "simplified": 4,
+        "traditional": 4
+      },
+      "radical": {
+        "kangxi": "八",
+        "simplified_form": "八"
+      },
+      "meaning": {
+        "en": "six",
+        "fr": "six",
+        "es": "seis"
+      },
+      "word": {
+        "simplified": "六月",
+        "traditional": "六月",
+        "pinyin": "liùyuè",
+        "meaning": {
+          "en": "June",
+          "fr": "juin",
+          "es": "junio"
+        }
+      },
+      "stroke_sequence": ["D", "H", "P", "D"],
+      "strokes_used": ["D", "H", "P"],
+      "stage": 3
+    },
+    {
+      "order": 32,
+      "simplified": "车",
+      "traditional": "車",
+      "identical": false,
+      "pinyin": "chē",
+      "strokes": {
+        "simplified": 4,
+        "traditional": 7
+      },
+      "radical": {
+        "kangxi": "車",
+        "simplified_form": "车"
+      },
+      "meaning": {
+        "en": "vehicle",
+        "fr": "véhicule",
+        "es": "vehículo"
+      },
+      "word": {
+        "simplified": "汽车",
+        "traditional": "汽車",
+        "pinyin": "qìchē",
+        "meaning": {
+          "en": "car",
+          "fr": "voiture",
+          "es": "coche"
+        }
+      },
+      "stroke_sequence": ["H", "PZ", "H", "S"],
+      "strokes_used": ["H", "PZ", "S"],
+      "stage": 3
+    },
+    {
+      "order": 33,
+      "simplified": "见",
+      "traditional": "見",
+      "identical": false,
+      "pinyin": "jiàn",
+      "strokes": {
+        "simplified": 4,
+        "traditional": 7
+      },
+      "radical": {
+        "kangxi": "見",
+        "simplified_form": "见"
+      },
+      "meaning": {
+        "en": "to see",
+        "fr": "voir",
+        "es": "ver"
+      },
+      "word": {
+        "simplified": "再见",
+        "traditional": "再見",
+        "pinyin": "zàijiàn",
+        "meaning": {
+          "en": "goodbye",
+          "fr": "au revoir",
+          "es": "adiós"
+        }
+      },
+      "stroke_sequence": ["S", "HZ", "P", "SWG"],
+      "strokes_used": ["S", "HZ", "P", "SWG"],
+      "stage": 3
+    },
+    {
+      "order": 34,
+      "simplified": "不",
+      "traditional": "不",
+      "identical": true,
+      "pinyin": "bù",
+      "strokes": {
+        "simplified": 4,
+        "traditional": 4
+      },
+      "radical": {
+        "kangxi": "一",
+        "simplified_form": "一"
+      },
+      "meaning": {
+        "en": "not",
+        "fr": "ne … pas",
+        "es": "no"
+      },
+      "word": {
+        "simplified": "不要",
+        "traditional": "不要",
+        "pinyin": "búyào",
+        "meaning": {
+          "en": "don't; not want",
+          "fr": "ne pas; ne pas vouloir",
+          "es": "no; no querer"
+        }
+      },
+      "stroke_sequence": ["H", "P", "S", "D"],
+      "strokes_used": ["H", "P", "S", "D"],
+      "stage": 3,
+      "note": "Tone sandhi: bù becomes bú before a 4th tone (不要 búyào)."
+    },
+    {
+      "order": 35,
+      "simplified": "文",
+      "traditional": "文",
+      "identical": true,
+      "pinyin": "wén",
+      "strokes": {
+        "simplified": 4,
+        "traditional": 4
+      },
+      "radical": {
+        "kangxi": "文",
+        "simplified_form": "文"
+      },
+      "meaning": {
+        "en": "writing, language",
+        "fr": "écriture, langue",
+        "es": "escritura, lengua"
+      },
+      "word": {
+        "simplified": "中文",
+        "traditional": "中文",
+        "pinyin": "Zhōngwén",
+        "meaning": {
+          "en": "Chinese (language)",
+          "fr": "chinois (langue)",
+          "es": "chino (idioma)"
+        }
+      },
+      "stroke_sequence": ["D", "H", "P", "N"],
+      "strokes_used": ["D", "H", "P", "N"],
+      "stage": 3
+    },
+    {
+      "order": 36,
+      "simplified": "牛",
+      "traditional": "牛",
+      "identical": true,
+      "pinyin": "niú",
+      "strokes": {
+        "simplified": 4,
+        "traditional": 4
+      },
+      "radical": {
+        "kangxi": "牛",
+        "simplified_form": "牛"
+      },
+      "meaning": {
+        "en": "cow, ox",
+        "fr": "vache, bœuf",
+        "es": "vaca, buey"
+      },
+      "word": {
+        "simplified": "牛奶",
+        "traditional": "牛奶",
+        "pinyin": "niúnǎi",
+        "meaning": {
+          "en": "milk",
+          "fr": "lait",
+          "es": "leche"
+        }
+      },
+      "stroke_sequence": ["P", "H", "H", "S"],
+      "strokes_used": ["P", "H", "S"],
+      "stage": 3
+    },
+    {
+      "order": 37,
+      "simplified": "生",
+      "traditional": "生",
+      "identical": true,
+      "pinyin": "shēng",
+      "strokes": {
+        "simplified": 5,
+        "traditional": 5
+      },
+      "radical": {
+        "kangxi": "生",
+        "simplified_form": "生"
+      },
+      "meaning": {
+        "en": "to be born, life",
+        "fr": "naître, vie",
+        "es": "nacer, vida"
+      },
+      "word": {
+        "simplified": "学生",
+        "traditional": "學生",
+        "pinyin": "xuésheng",
+        "meaning": {
+          "en": "student",
+          "fr": "élève, étudiant",
+          "es": "estudiante"
+        }
+      },
+      "stroke_sequence": ["P", "H", "H", "S", "H"],
+      "strokes_used": ["P", "H", "S"],
+      "stage": 4
+    },
+    {
+      "order": 38,
+      "simplified": "白",
+      "traditional": "白",
+      "identical": true,
+      "pinyin": "bái",
+      "strokes": {
+        "simplified": 5,
+        "traditional": 5
+      },
+      "radical": {
+        "kangxi": "白",
+        "simplified_form": "白"
+      },
+      "meaning": {
+        "en": "white",
+        "fr": "blanc",
+        "es": "blanco"
+      },
+      "word": {
+        "simplified": "白天",
+        "traditional": "白天",
+        "pinyin": "báitiān",
+        "meaning": {
+          "en": "daytime",
+          "fr": "journée",
+          "es": "de día"
+        }
+      },
+      "stroke_sequence": ["P", "S", "HZ", "H", "H"],
+      "strokes_used": ["P", "S", "HZ", "H"],
+      "stage": 4
+    },
+    {
+      "order": 39,
+      "simplified": "田",
+      "traditional": "田",
+      "identical": true,
+      "pinyin": "tián",
+      "strokes": {
+        "simplified": 5,
+        "traditional": 5
+      },
+      "radical": {
+        "kangxi": "田",
+        "simplified_form": "田"
+      },
+      "meaning": {
+        "en": "field",
+        "fr": "champ",
+        "es": "campo"
+      },
+      "word": {
+        "simplified": "田地",
+        "traditional": "田地",
+        "pinyin": "tiándì",
+        "meaning": {
+          "en": "farmland",
+          "fr": "terres cultivées",
+          "es": "tierra de cultivo"
+        }
+      },
+      "stroke_sequence": ["S", "HZ", "H", "S", "H"],
+      "strokes_used": ["S", "HZ", "H"],
+      "stage": 4
+    },
+    {
+      "order": 40,
+      "simplified": "目",
+      "traditional": "目",
+      "identical": true,
+      "pinyin": "mù",
+      "strokes": {
+        "simplified": 5,
+        "traditional": 5
+      },
+      "radical": {
+        "kangxi": "目",
+        "simplified_form": "目"
+      },
+      "meaning": {
+        "en": "eye",
+        "fr": "œil",
+        "es": "ojo"
+      },
+      "word": {
+        "simplified": "题目",
+        "traditional": "題目",
+        "pinyin": "tímù",
+        "meaning": {
+          "en": "title, exercise question",
+          "fr": "titre, sujet",
+          "es": "título, enunciado"
+        }
+      },
+      "stroke_sequence": ["S", "HZ", "H", "H", "H"],
+      "strokes_used": ["S", "HZ", "H"],
+      "stage": 4
+    },
+    {
+      "order": 41,
+      "simplified": "四",
+      "traditional": "四",
+      "identical": true,
+      "pinyin": "sì",
+      "strokes": {
+        "simplified": 5,
+        "traditional": 5
+      },
+      "radical": {
+        "kangxi": "囗",
+        "simplified_form": "囗"
+      },
+      "meaning": {
+        "en": "four",
+        "fr": "quatre",
+        "es": "cuatro"
+      },
+      "word": {
+        "simplified": "四月",
+        "traditional": "四月",
+        "pinyin": "sìyuè",
+        "meaning": {
+          "en": "April",
+          "fr": "avril",
+          "es": "abril"
+        }
+      },
+      "stroke_sequence": ["S", "HZ", "P", "SW", "H"],
+      "strokes_used": ["S", "HZ", "P", "SW", "H"],
+      "stage": 4
+    },
+    {
+      "order": 42,
+      "simplified": "本",
+      "traditional": "本",
+      "identical": true,
+      "pinyin": "běn",
+      "strokes": {
+        "simplified": 5,
+        "traditional": 5
+      },
+      "radical": {
+        "kangxi": "木",
+        "simplified_form": "木"
+      },
+      "meaning": {
+        "en": "root, origin; (measure word for books)",
+        "fr": "racine, origine; (classificateur des livres)",
+        "es": "raíz, origen; (clasificador de libros)"
+      },
+      "word": {
+        "simplified": "日本",
+        "traditional": "日本",
+        "pinyin": "Rìběn",
+        "meaning": {
+          "en": "Japan",
+          "fr": "Japon",
+          "es": "Japón"
+        }
+      },
+      "stroke_sequence": ["H", "S", "P", "N", "H"],
+      "strokes_used": ["H", "S", "P", "N"],
+      "stage": 4
+    },
+    {
+      "order": 43,
+      "simplified": "电",
+      "traditional": "電",
+      "identical": false,
+      "pinyin": "diàn",
+      "strokes": {
+        "simplified": 5,
+        "traditional": 13
+      },
+      "radical": {
+        "kangxi": "雨",
+        "simplified_form": "雨",
+        "note": "Radical of simplified 电 varies by dictionary (田 or 乚); 雨 is the Kangxi radical of 電."
+      },
+      "meaning": {
+        "en": "electricity",
+        "fr": "électricité",
+        "es": "electricidad"
+      },
+      "word": {
+        "simplified": "电话",
+        "traditional": "電話",
+        "pinyin": "diànhuà",
+        "meaning": {
+          "en": "telephone",
+          "fr": "téléphone",
+          "es": "teléfono"
+        }
+      },
+      "stroke_sequence": ["S", "HZ", "H", "H", "SWG"],
+      "strokes_used": ["S", "HZ", "H", "SWG"],
+      "stage": 4
+    },
+    {
+      "order": 44,
+      "simplified": "石",
+      "traditional": "石",
+      "identical": true,
+      "pinyin": "shí",
+      "strokes": {
+        "simplified": 5,
+        "traditional": 5
+      },
+      "radical": {
+        "kangxi": "石",
+        "simplified_form": "石"
+      },
+      "meaning": {
+        "en": "stone",
+        "fr": "pierre",
+        "es": "piedra"
+      },
+      "word": {
+        "simplified": "石头",
+        "traditional": "石頭",
+        "pinyin": "shítou",
+        "meaning": {
+          "en": "stone, rock",
+          "fr": "pierre",
+          "es": "piedra"
+        }
+      },
+      "stroke_sequence": ["H", "P", "S", "HZ", "H"],
+      "strokes_used": ["H", "P", "S", "HZ"],
+      "stage": 4
+    },
+    {
+      "order": 45,
+      "simplified": "东",
+      "traditional": "東",
+      "identical": false,
+      "pinyin": "dōng",
+      "strokes": {
+        "simplified": 5,
+        "traditional": 8
+      },
+      "radical": {
+        "kangxi": "木",
+        "simplified_form": "木",
+        "note": "Simplified 东 is usually filed under 一; 木 is the Kangxi radical of 東."
+      },
+      "meaning": {
+        "en": "east",
+        "fr": "est",
+        "es": "este"
+      },
+      "word": {
+        "simplified": "东西",
+        "traditional": "東西",
+        "pinyin": "dōngxi",
+        "meaning": {
+          "en": "thing, stuff",
+          "fr": "chose",
+          "es": "cosa"
+        }
+      },
+      "stroke_sequence": ["H", "PZ", "SG", "P", "D"],
+      "strokes_used": ["H", "PZ", "SG", "P", "D"],
+      "stage": 4
+    },
+    {
+      "order": 46,
+      "simplified": "米",
+      "traditional": "米",
+      "identical": true,
+      "pinyin": "mǐ",
+      "strokes": {
+        "simplified": 6,
+        "traditional": 6
+      },
+      "radical": {
+        "kangxi": "米",
+        "simplified_form": "米"
+      },
+      "meaning": {
+        "en": "rice (uncooked); metre",
+        "fr": "riz (cru); mètre",
+        "es": "arroz (crudo); metro"
+      },
+      "word": {
+        "simplified": "米饭",
+        "traditional": "米飯",
+        "pinyin": "mǐfàn",
+        "meaning": {
+          "en": "cooked rice",
+          "fr": "riz cuit",
+          "es": "arroz cocido"
+        }
+      },
+      "stroke_sequence": ["D", "P", "H", "S", "P", "N"],
+      "strokes_used": ["D", "P", "H", "S", "N"],
+      "stage": 4
+    },
+    {
+      "order": 47,
+      "simplified": "年",
+      "traditional": "年",
+      "identical": true,
+      "pinyin": "nián",
+      "strokes": {
+        "simplified": 6,
+        "traditional": 6
+      },
+      "radical": {
+        "kangxi": "干",
+        "simplified_form": "干"
+      },
+      "meaning": {
+        "en": "year",
+        "fr": "année",
+        "es": "año"
+      },
+      "word": {
+        "simplified": "今年",
+        "traditional": "今年",
+        "pinyin": "jīnnián",
+        "meaning": {
+          "en": "this year",
+          "fr": "cette année",
+          "es": "este año"
+        }
+      },
+      "stroke_sequence": ["P", "H", "H", "S", "H", "S"],
+      "strokes_used": ["P", "H", "S"],
+      "stage": 4,
+      "verify": true,
+      "verify_note": "Stroke-type sequence (stroke count is certain) should be checked against GB 13000.1 stroke-order standard."
+    },
+    {
+      "order": 48,
+      "simplified": "西",
+      "traditional": "西",
+      "identical": true,
+      "pinyin": "xī",
+      "strokes": {
+        "simplified": 6,
+        "traditional": 6
+      },
+      "radical": {
+        "kangxi": "襾",
+        "simplified_form": "襾"
+      },
+      "meaning": {
+        "en": "west",
+        "fr": "ouest",
+        "es": "oeste"
+      },
+      "word": {
+        "simplified": "西瓜",
+        "traditional": "西瓜",
+        "pinyin": "xīguā",
+        "meaning": {
+          "en": "watermelon",
+          "fr": "pastèque",
+          "es": "sandía"
+        }
+      },
+      "stroke_sequence": ["H", "S", "HZ", "P", "SW", "H"],
+      "strokes_used": ["H", "S", "HZ", "P", "SW"],
+      "stage": 4
+    },
+    {
+      "order": 49,
+      "simplified": "好",
+      "traditional": "好",
+      "identical": true,
+      "pinyin": "hǎo",
+      "strokes": {
+        "simplified": 6,
+        "traditional": 6
+      },
+      "radical": {
+        "kangxi": "女",
+        "simplified_form": "女"
+      },
+      "meaning": {
+        "en": "good",
+        "fr": "bon, bien",
+        "es": "bueno, bien"
+      },
+      "word": {
+        "simplified": "你好",
+        "traditional": "你好",
+        "pinyin": "nǐ hǎo",
+        "meaning": {
+          "en": "hello",
+          "fr": "bonjour",
+          "es": "hola"
+        }
+      },
+      "stroke_sequence": ["PD", "P", "T", "HP", "WG", "H"],
+      "strokes_used": ["PD", "P", "T", "HP", "WG", "H"],
+      "stage": 4
+    },
+    {
+      "order": 50,
+      "simplified": "有",
+      "traditional": "有",
+      "identical": true,
+      "pinyin": "yǒu",
+      "strokes": {
+        "simplified": 6,
+        "traditional": 6
+      },
+      "radical": {
+        "kangxi": "月",
+        "simplified_form": "月"
+      },
+      "meaning": {
+        "en": "to have",
+        "fr": "avoir",
+        "es": "tener"
+      },
+      "word": {
+        "simplified": "没有",
+        "traditional": "沒有",
+        "pinyin": "méiyǒu",
+        "meaning": {
+          "en": "not have",
+          "fr": "ne pas avoir",
+          "es": "no tener"
+        }
+      },
+      "stroke_sequence": ["H", "P", "S", "HZG", "H", "H"],
+      "strokes_used": ["H", "P", "S", "HZG"],
+      "stage": 4
+    },
+    {
+      "order": 51,
+      "simplified": "多",
+      "traditional": "多",
+      "identical": true,
+      "pinyin": "duō",
+      "strokes": {
+        "simplified": 6,
+        "traditional": 6
+      },
+      "radical": {
+        "kangxi": "夕",
+        "simplified_form": "夕"
+      },
+      "meaning": {
+        "en": "many, much",
+        "fr": "beaucoup",
+        "es": "mucho"
+      },
+      "word": {
+        "simplified": "多少",
+        "traditional": "多少",
+        "pinyin": "duōshao",
+        "meaning": {
+          "en": "how many / how much",
+          "fr": "combien",
+          "es": "cuánto"
+        }
+      },
+      "stroke_sequence": ["P", "HP", "D", "P", "HP", "D"],
+      "strokes_used": ["P", "HP", "D"],
+      "stage": 4
+    },
+    {
+      "order": 52,
+      "simplified": "字",
+      "traditional": "字",
+      "identical": true,
+      "pinyin": "zì",
+      "strokes": {
+        "simplified": 6,
+        "traditional": 6
+      },
+      "radical": {
+        "kangxi": "子",
+        "simplified_form": "子"
+      },
+      "meaning": {
+        "en": "character, word",
+        "fr": "caractère, mot",
+        "es": "carácter, palabra"
+      },
+      "word": {
+        "simplified": "汉字",
+        "traditional": "漢字",
+        "pinyin": "hànzì",
+        "meaning": {
+          "en": "Chinese character",
+          "fr": "caractère chinois",
+          "es": "carácter chino"
+        }
+      },
+      "stroke_sequence": ["D", "D", "HG", "HP", "WG", "H"],
+      "strokes_used": ["D", "HG", "HP", "WG", "H"],
+      "stage": 4
+    },
+    {
+      "order": 53,
+      "simplified": "吃",
+      "traditional": "吃",
+      "identical": true,
+      "pinyin": "chī",
+      "strokes": {
+        "simplified": 6,
+        "traditional": 6
+      },
+      "radical": {
+        "kangxi": "口",
+        "simplified_form": "口"
+      },
+      "meaning": {
+        "en": "to eat",
+        "fr": "manger",
+        "es": "comer"
+      },
+      "word": {
+        "simplified": "吃饭",
+        "traditional": "吃飯",
+        "pinyin": "chīfàn",
+        "meaning": {
+          "en": "to have a meal",
+          "fr": "prendre un repas",
+          "es": "comer (una comida)"
+        }
+      },
+      "stroke_sequence": ["S", "HZ", "H", "P", "H", "HZWG"],
+      "strokes_used": ["S", "HZ", "H", "P", "HZWG"],
+      "stage": 4,
+      "verify": true,
+      "verify_note": "Stroke-type sequence (stroke count is certain) should be checked against GB 13000.1 stroke-order standard."
+    },
+    {
+      "order": 54,
+      "simplified": "你",
+      "traditional": "你",
+      "identical": true,
+      "pinyin": "nǐ",
+      "strokes": {
+        "simplified": 7,
+        "traditional": 7
+      },
+      "radical": {
+        "kangxi": "人",
+        "simplified_form": "人"
+      },
+      "meaning": {
+        "en": "you",
+        "fr": "tu, toi",
+        "es": "tú"
+      },
+      "word": {
+        "simplified": "你们",
+        "traditional": "你們",
+        "pinyin": "nǐmen",
+        "meaning": {
+          "en": "you (plural)",
+          "fr": "vous",
+          "es": "vosotros, ustedes"
+        }
+      },
+      "stroke_sequence": ["P", "S", "P", "HG", "SG", "P", "D"],
+      "strokes_used": ["P", "S", "HG", "SG", "D"],
+      "stage": 5
+    },
+    {
+      "order": 55,
+      "simplified": "我",
+      "traditional": "我",
+      "identical": true,
+      "pinyin": "wǒ",
+      "strokes": {
+        "simplified": 7,
+        "traditional": 7
+      },
+      "radical": {
+        "kangxi": "戈",
+        "simplified_form": "戈"
+      },
+      "meaning": {
+        "en": "I, me",
+        "fr": "je, moi",
+        "es": "yo"
+      },
+      "word": {
+        "simplified": "我们",
+        "traditional": "我們",
+        "pinyin": "wǒmen",
+        "meaning": {
+          "en": "we, us",
+          "fr": "nous",
+          "es": "nosotros"
+        }
+      },
+      "stroke_sequence": ["P", "H", "SG", "T", "XG", "P", "D"],
+      "strokes_used": ["P", "H", "SG", "T", "XG", "D"],
+      "stage": 5
+    },
+    {
+      "order": 56,
+      "simplified": "男",
+      "traditional": "男",
+      "identical": true,
+      "pinyin": "nán",
+      "strokes": {
+        "simplified": 7,
+        "traditional": 7
+      },
+      "radical": {
+        "kangxi": "田",
+        "simplified_form": "田"
+      },
+      "meaning": {
+        "en": "male, man",
+        "fr": "homme, masculin",
+        "es": "hombre, varón"
+      },
+      "word": {
+        "simplified": "男人",
+        "traditional": "男人",
+        "pinyin": "nánrén",
+        "meaning": {
+          "en": "man",
+          "fr": "homme",
+          "es": "hombre"
+        }
+      },
+      "stroke_sequence": ["S", "HZ", "H", "S", "H", "HZG", "P"],
+      "strokes_used": ["S", "HZ", "H", "HZG", "P"],
+      "stage": 5
+    },
+    {
+      "order": 57,
+      "simplified": "来",
+      "traditional": "來",
+      "identical": false,
+      "pinyin": "lái",
+      "strokes": {
+        "simplified": 7,
+        "traditional": 8
+      },
+      "radical": {
+        "kangxi": "人",
+        "simplified_form": "人",
+        "note": "Simplified 来 is filed under 一 or 木 depending on the dictionary; 人 is the Kangxi radical of 來."
+      },
+      "meaning": {
+        "en": "to come",
+        "fr": "venir",
+        "es": "venir"
+      },
+      "word": {
+        "simplified": "回来",
+        "traditional": "回來",
+        "pinyin": "huílai",
+        "meaning": {
+          "en": "to come back",
+          "fr": "revenir",
+          "es": "volver"
+        }
+      },
+      "stroke_sequence": ["H", "D", "P", "H", "S", "P", "N"],
+      "strokes_used": ["H", "D", "P", "S", "N"],
+      "stage": 5
+    },
+    {
+      "order": 58,
+      "simplified": "花",
+      "traditional": "花",
+      "identical": true,
+      "pinyin": "huā",
+      "strokes": {
+        "simplified": 7,
+        "traditional": 7
+      },
+      "radical": {
+        "kangxi": "艸",
+        "simplified_form": "艹"
+      },
+      "meaning": {
+        "en": "flower",
+        "fr": "fleur",
+        "es": "flor"
+      },
+      "word": {
+        "simplified": "花园",
+        "traditional": "花園",
+        "pinyin": "huāyuán",
+        "meaning": {
+          "en": "garden",
+          "fr": "jardin",
+          "es": "jardín"
+        }
+      },
+      "stroke_sequence": ["H", "S", "S", "P", "S", "P", "SWG"],
+      "strokes_used": ["H", "S", "P", "SWG"],
+      "stage": 5
+    },
+    {
+      "order": 59,
+      "simplified": "雨",
+      "traditional": "雨",
+      "identical": true,
+      "pinyin": "yǔ",
+      "strokes": {
+        "simplified": 8,
+        "traditional": 8
+      },
+      "radical": {
+        "kangxi": "雨",
+        "simplified_form": "雨"
+      },
+      "meaning": {
+        "en": "rain",
+        "fr": "pluie",
+        "es": "lluvia"
+      },
+      "word": {
+        "simplified": "雨天",
+        "traditional": "雨天",
+        "pinyin": "yǔtiān",
+        "meaning": {
+          "en": "rainy day",
+          "fr": "jour de pluie",
+          "es": "día de lluvia"
+        }
+      },
+      "stroke_sequence": ["H", "S", "HZG", "S", "D", "D", "D", "D"],
+      "strokes_used": ["H", "S", "HZG", "D"],
+      "stage": 5
+    },
+    {
+      "order": 60,
+      "simplified": "鱼",
+      "traditional": "魚",
+      "identical": false,
+      "pinyin": "yú",
+      "strokes": {
+        "simplified": 8,
+        "traditional": 11
+      },
+      "radical": {
+        "kangxi": "魚",
+        "simplified_form": "鱼"
+      },
+      "meaning": {
+        "en": "fish",
+        "fr": "poisson",
+        "es": "pez"
+      },
+      "word": {
+        "simplified": "金鱼",
+        "traditional": "金魚",
+        "pinyin": "jīnyú",
+        "meaning": {
+          "en": "goldfish",
+          "fr": "poisson rouge",
+          "es": "pez dorado"
+        }
+      },
+      "stroke_sequence": ["P", "HP", "S", "HZ", "H", "S", "H", "H"],
+      "strokes_used": ["P", "HP", "S", "HZ", "H"],
+      "stage": 5
+    },
+    {
+      "order": 61,
+      "simplified": "明",
+      "traditional": "明",
+      "identical": true,
+      "pinyin": "míng",
+      "strokes": {
+        "simplified": 8,
+        "traditional": 8
+      },
+      "radical": {
+        "kangxi": "日",
+        "simplified_form": "日"
+      },
+      "meaning": {
+        "en": "bright",
+        "fr": "clair, lumineux",
+        "es": "claro, brillante"
+      },
+      "word": {
+        "simplified": "明天",
+        "traditional": "明天",
+        "pinyin": "míngtiān",
+        "meaning": {
+          "en": "tomorrow",
+          "fr": "demain",
+          "es": "mañana"
+        }
+      },
+      "stroke_sequence": ["S", "HZ", "H", "H", "SP", "HZG", "H", "H"],
+      "strokes_used": ["S", "HZ", "H", "SP", "HZG"],
+      "stage": 5
+    },
+    {
+      "order": 62,
+      "simplified": "林",
+      "traditional": "林",
+      "identical": true,
+      "pinyin": "lín",
+      "strokes": {
+        "simplified": 8,
+        "traditional": 8
+      },
+      "radical": {
+        "kangxi": "木",
+        "simplified_form": "木"
+      },
+      "meaning": {
+        "en": "woods, grove",
+        "fr": "bois, bosquet",
+        "es": "bosque, arboleda"
+      },
+      "word": {
+        "simplified": "森林",
+        "traditional": "森林",
+        "pinyin": "sēnlín",
+        "meaning": {
+          "en": "forest",
+          "fr": "forêt",
+          "es": "bosque"
+        }
+      },
+      "stroke_sequence": ["H", "S", "P", "D", "H", "S", "P", "N"],
+      "strokes_used": ["H", "S", "P", "D", "N"],
+      "stage": 5
+    },
+    {
+      "order": 63,
+      "simplified": "国",
+      "traditional": "國",
+      "identical": false,
+      "pinyin": "guó",
+      "strokes": {
+        "simplified": 8,
+        "traditional": 11
+      },
+      "radical": {
+        "kangxi": "囗",
+        "simplified_form": "囗"
+      },
+      "meaning": {
+        "en": "country",
+        "fr": "pays",
+        "es": "país"
+      },
+      "word": {
+        "simplified": "国家",
+        "traditional": "國家",
+        "pinyin": "guójiā",
+        "meaning": {
+          "en": "country, state",
+          "fr": "pays, État",
+          "es": "país, estado"
+        }
+      },
+      "stroke_sequence": ["S", "HZ", "H", "H", "S", "H", "D", "H"],
+      "strokes_used": ["S", "HZ", "H", "D"],
+      "stage": 5
+    },
+    {
+      "order": 64,
+      "simplified": "学",
+      "traditional": "學",
+      "identical": false,
+      "pinyin": "xué",
+      "strokes": {
+        "simplified": 8,
+        "traditional": 16
+      },
+      "radical": {
+        "kangxi": "子",
+        "simplified_form": "子"
+      },
+      "meaning": {
+        "en": "to study",
+        "fr": "étudier",
+        "es": "estudiar"
+      },
+      "word": {
+        "simplified": "学校",
+        "traditional": "學校",
+        "pinyin": "xuéxiào",
+        "meaning": {
+          "en": "school",
+          "fr": "école",
+          "es": "escuela"
+        }
+      },
+      "stroke_sequence": ["D", "D", "P", "D", "HG", "HP", "WG", "H"],
+      "strokes_used": ["D", "P", "HG", "HP", "WG", "H"],
+      "stage": 5
+    },
+    {
+      "order": 65,
+      "simplified": "看",
+      "traditional": "看",
+      "identical": true,
+      "pinyin": "kàn",
+      "strokes": {
+        "simplified": 9,
+        "traditional": 9
+      },
+      "radical": {
+        "kangxi": "目",
+        "simplified_form": "目"
+      },
+      "meaning": {
+        "en": "to look, to watch",
+        "fr": "regarder",
+        "es": "mirar"
+      },
+      "word": {
+        "simplified": "看见",
+        "traditional": "看見",
+        "pinyin": "kànjiàn",
+        "meaning": {
+          "en": "to see",
+          "fr": "voir",
+          "es": "ver"
+        }
+      },
+      "stroke_sequence": ["P", "H", "H", "P", "S", "HZ", "H", "H", "H"],
+      "strokes_used": ["P", "H", "S", "HZ"],
+      "stage": 5
+    },
+    {
+      "order": 66,
+      "simplified": "星",
+      "traditional": "星",
+      "identical": true,
+      "pinyin": "xīng",
+      "strokes": {
+        "simplified": 9,
+        "traditional": 9
+      },
+      "radical": {
+        "kangxi": "日",
+        "simplified_form": "日"
+      },
+      "meaning": {
+        "en": "star",
+        "fr": "étoile",
+        "es": "estrella"
+      },
+      "word": {
+        "simplified": "星星",
+        "traditional": "星星",
+        "pinyin": "xīngxing",
+        "meaning": {
+          "en": "star",
+          "fr": "étoile",
+          "es": "estrella"
+        }
+      },
+      "stroke_sequence": ["S", "HZ", "H", "H", "P", "H", "H", "S", "H"],
+      "strokes_used": ["S", "HZ", "H", "P"],
+      "stage": 5
+    },
+    {
+      "order": 67,
+      "simplified": "家",
+      "traditional": "家",
+      "identical": true,
+      "pinyin": "jiā",
+      "strokes": {
+        "simplified": 10,
+        "traditional": 10
+      },
+      "radical": {
+        "kangxi": "宀",
+        "simplified_form": "宀"
+      },
+      "meaning": {
+        "en": "home, family",
+        "fr": "maison, famille",
+        "es": "hogar, familia"
+      },
+      "word": {
+        "simplified": "家人",
+        "traditional": "家人",
+        "pinyin": "jiārén",
+        "meaning": {
+          "en": "family members",
+          "fr": "membres de la famille",
+          "es": "familiares"
+        }
+      },
+      "stroke_sequence": ["D", "D", "HG", "H", "P", "WG", "P", "P", "P", "N"],
+      "strokes_used": ["D", "HG", "H", "P", "WG", "N"],
+      "stage": 5
+    }
+  ]
+}

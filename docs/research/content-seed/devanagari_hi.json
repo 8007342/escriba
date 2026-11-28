@@ -1,0 +1,2017 @@
+{
+  "meta": {
+    "counts": {
+      "vowels": 11,
+      "consonants": 33,
+      "extras": 12,
+      "conjuncts": 12
+    },
+    "direction": "ltr",
+    "language": "hi (Hindi)",
+    "rendering_advice": "Store text in logical order with base code points; conjuncts, half forms and i-mātrā reordering are produced by the font/shaper. Use ZWJ (U+200D) after virama to force a half form in a teaching display, ZWNJ (U+200C) to force a visible virama.",
+    "script": "Devanagari",
+    "script_type": "abugida: consonants carry an inherent \"a\" [ə]; other vowels attach as mātrā signs.",
+    "shirorekha_note": "The headline (शिरोरेखा shirorekhā) joins the letters of a word. Standard handwriting instruction: write each letter body (and its stem) first, then the vowel signs, and draw the headline LAST in one stroke across the word. Some letters have a break in the headline (ध vs घ, भ vs म): drawing the headline last keeps that gap visible. Letters hang from the headline; there is no baseline.",
+    "stroke_order_note": "Per letter: body top-left to right, then the right stem top to bottom, then marks (mātrā, nukta, anusvāra), then the headline.",
+    "teaching_order_rationale": "Vowels first with their mātrās demonstrated on क (standard Hindi primer order). Consonants then follow SHAPE families rather than varga: simple right-stem letters (ग न त म भ स), the प family, व/ब/क, looped stems (य थ ध घ), other stems, then stemless round letters (ट ठ ड ढ द ह र छ ङ). varga is kept on each consonant for the traditional order (alphabet_index).",
+    "transliteration": "iast = IAST (International Alphabet of Sanskrit Transliteration), applied to Hindi with final schwa dropped as pronounced (kamal, not kamala). hindi_rom = common informal Hindi romanization (aa/ee/oo, sh, chh); it does not distinguish dental from retroflex.",
+    "version": 1
+  },
+  "teaching_order": [
+    "ग",
+    "न",
+    "त",
+    "म",
+    "भ",
+    "स",
+    "प",
+    "ष",
+    "फ",
+    "व",
+    "ब",
+    "क",
+    "य",
+    "थ",
+    "ध",
+    "घ",
+    "च",
+    "ज",
+    "ख",
+    "ल",
+    "श",
+    "ण",
+    "झ",
+    "ञ",
+    "ट",
+    "ठ",
+    "ड",
+    "ढ",
+    "द",
+    "ह",
+    "र",
+    "छ",
+    "ङ"
+  ],
+  "shape_groups": {
+    "no_stem": "no full vertical stem; rounded body hanging from the headline",
+    "stem_center": "central vertical stem (क फ-like)",
+    "stem_right": "right vertical stem (पाई) with the body to its left",
+    "stem_right_loop": "right stem with a loop/closed body; headline may be broken (ध भ थ)"
+  },
+  "confusables": [
+    {
+      "letters": ["घ", "ध"],
+      "tip": "ध has a gap in the headline over its left part."
+    },
+    {
+      "letters": ["म", "भ"],
+      "tip": "भ has a gap in the headline over its left part."
+    },
+    {
+      "letters": ["ख", "रव"],
+      "tip": "ख is one letter joined at the bottom; रव is two letters."
+    },
+    {
+      "letters": ["ब", "व"],
+      "tip": "ब has a diagonal stroke inside the loop."
+    },
+    {
+      "letters": ["ड", "ड़"],
+      "tip": "The nukta dot changes [ɖ] to flapped [ɽ]."
+    },
+    {
+      "letters": ["प", "ष"],
+      "tip": "ष has a diagonal stroke across the body."
+    },
+    {
+      "letters": ["ड", "ङ"],
+      "tip": "ङ is ड with a dot on the right; ङ is rare and never word-initial."
+    }
+  ],
+  "vowels": [
+    {
+      "order": 1,
+      "char": "अ",
+      "cp": "U+0905",
+      "unicode_name": "DEVANAGARI LETTER A",
+      "iast": "a",
+      "hindi_rom": "a",
+      "sound_ipa": "[ə]",
+      "latin_anchor": {
+        "en": "u in \"but\"",
+        "fr": "e in \"le\" (approx.)",
+        "es": "a breve (approx.)",
+        "match": "approx"
+      },
+      "matra": null,
+      "example": {
+        "iast": "anār",
+        "hi": "अनार",
+        "romanized": "anaar",
+        "meaning": {
+          "en": "pomegranate",
+          "fr": "grenade",
+          "es": "granada"
+        }
+      },
+      "note": "Inherent vowel: every consonant without a mātrā or virama is read with this vowel (often silent at word end in Hindi: schwa deletion)."
+    },
+    {
+      "order": 2,
+      "char": "आ",
+      "cp": "U+0906",
+      "unicode_name": "DEVANAGARI LETTER AA",
+      "iast": "ā",
+      "hindi_rom": "aa",
+      "sound_ipa": "[aː]",
+      "latin_anchor": {
+        "en": "a in \"father\"",
+        "fr": "a (pâte)",
+        "es": "a",
+        "match": "exact"
+      },
+      "matra": {
+        "char": "ा",
+        "cp": "U+093E",
+        "unicode_name": "DEVANAGARI VOWEL SIGN AA",
+        "with_ka": "का",
+        "with_ka_seq": "U+0915 U+093E"
+      },
+      "example": {
+        "iast": "ām",
+        "hi": "आम",
+        "romanized": "aam",
+        "meaning": {
+          "en": "mango",
+          "fr": "mangue",
+          "es": "mango"
+        }
+      }
+    },
+    {
+      "order": 3,
+      "char": "इ",
+      "cp": "U+0907",
+      "unicode_name": "DEVANAGARI LETTER I",
+      "iast": "i",
+      "hindi_rom": "i",
+      "sound_ipa": "[ɪ]",
+      "latin_anchor": {
+        "en": "i in \"bit\"",
+        "fr": "i (bref)",
+        "es": "i",
+        "match": "approx"
+      },
+      "matra": {
+        "char": "ि",
+        "cp": "U+093F",
+        "unicode_name": "DEVANAGARI VOWEL SIGN I",
+        "with_ka": "कि",
+        "with_ka_seq": "U+0915 U+093F",
+        "note": "Written to the LEFT of the consonant but typed/stored AFTER it (logical order). Write the consonant first, then the i-mātrā, then the headline."
+      },
+      "example": {
+        "iast": "imlī",
+        "hi": "इमली",
+        "romanized": "imli",
+        "meaning": {
+          "en": "tamarind",
+          "fr": "tamarin",
+          "es": "tamarindo"
+        }
+      }
+    },
+    {
+      "order": 4,
+      "char": "ई",
+      "cp": "U+0908",
+      "unicode_name": "DEVANAGARI LETTER II",
+      "iast": "ī",
+      "hindi_rom": "ee / i",
+      "sound_ipa": "[iː]",
+      "latin_anchor": {
+        "en": "ee in \"see\"",
+        "fr": "i (long)",
+        "es": "i",
+        "match": "exact"
+      },
+      "matra": {
+        "char": "ी",
+        "cp": "U+0940",
+        "unicode_name": "DEVANAGARI VOWEL SIGN II",
+        "with_ka": "की",
+        "with_ka_seq": "U+0915 U+0940"
+      },
+      "example": {
+        "iast": "īkh",
+        "hi": "ईख",
+        "romanized": "eekh",
+        "meaning": {
+          "en": "sugarcane",
+          "fr": "canne à sucre",
+          "es": "caña de azúcar"
+        }
+      }
+    },
+    {
+      "order": 5,
+      "char": "उ",
+      "cp": "U+0909",
+      "unicode_name": "DEVANAGARI LETTER U",
+      "iast": "u",
+      "hindi_rom": "u",
+      "sound_ipa": "[ʊ]",
+      "latin_anchor": {
+        "en": "u in \"put\"",
+        "fr": "ou (bref)",
+        "es": "u",
+        "match": "approx"
+      },
+      "matra": {
+        "char": "ु",
+        "cp": "U+0941",
+        "unicode_name": "DEVANAGARI VOWEL SIGN U",
+        "with_ka": "कु",
+        "with_ka_seq": "U+0915 U+0941"
+      },
+      "example": {
+        "iast": "ullū",
+        "hi": "उल्लू",
+        "romanized": "ullu",
+        "meaning": {
+          "en": "owl",
+          "fr": "hibou",
+          "es": "búho"
+        }
+      }
+    },
+    {
+      "order": 6,
+      "char": "ऊ",
+      "cp": "U+090A",
+      "unicode_name": "DEVANAGARI LETTER UU",
+      "iast": "ū",
+      "hindi_rom": "oo / u",
+      "sound_ipa": "[uː]",
+      "latin_anchor": {
+        "en": "oo in \"food\"",
+        "fr": "ou",
+        "es": "u",
+        "match": "exact"
+      },
+      "matra": {
+        "char": "ू",
+        "cp": "U+0942",
+        "unicode_name": "DEVANAGARI VOWEL SIGN UU",
+        "with_ka": "कू",
+        "with_ka_seq": "U+0915 U+0942"
+      },
+      "example": {
+        "iast": "ūn",
+        "hi": "ऊन",
+        "romanized": "oon",
+        "meaning": {
+          "en": "wool",
+          "fr": "laine",
+          "es": "lana"
+        }
+      }
+    },
+    {
+      "order": 7,
+      "char": "ऋ",
+      "cp": "U+090B",
+      "unicode_name": "DEVANAGARI LETTER VOCALIC R",
+      "iast": "ṛ",
+      "hindi_rom": "ri",
+      "sound_ipa": "[rɪ]",
+      "latin_anchor": {
+        "en": "ri in \"rich\"",
+        "fr": "ri",
+        "es": "ri",
+        "match": "approx"
+      },
+      "matra": {
+        "char": "ृ",
+        "cp": "U+0943",
+        "unicode_name": "DEVANAGARI VOWEL SIGN VOCALIC R",
+        "with_ka": "कृ",
+        "with_ka_seq": "U+0915 U+0943"
+      },
+      "example": {
+        "iast": "ṛṣi",
+        "hi": "ऋषि",
+        "romanized": "rishi",
+        "meaning": {
+          "en": "sage",
+          "fr": "sage",
+          "es": "sabio"
+        }
+      }
+    },
+    {
+      "order": 8,
+      "char": "ए",
+      "cp": "U+090F",
+      "unicode_name": "DEVANAGARI LETTER E",
+      "iast": "e",
+      "hindi_rom": "e",
+      "sound_ipa": "[eː]",
+      "latin_anchor": {
+        "en": "a in \"cafe\" (no glide)",
+        "fr": "é",
+        "es": "e",
+        "match": "exact"
+      },
+      "matra": {
+        "char": "े",
+        "cp": "U+0947",
+        "unicode_name": "DEVANAGARI VOWEL SIGN E",
+        "with_ka": "के",
+        "with_ka_seq": "U+0915 U+0947"
+      },
+      "example": {
+        "iast": "ek",
+        "hi": "एक",
+        "romanized": "ek",
+        "meaning": {
+          "en": "one",
+          "fr": "un",
+          "es": "uno"
+        }
+      }
+    },
+    {
+      "order": 9,
+      "char": "ऐ",
+      "cp": "U+0910",
+      "unicode_name": "DEVANAGARI LETTER AI",
+      "iast": "ai",
+      "hindi_rom": "ai",
+      "sound_ipa": "[ɛː]",
+      "latin_anchor": {
+        "en": "e in \"bed\", held long",
+        "fr": "è",
+        "es": "e abierta",
+        "match": "approx"
+      },
+      "matra": {
+        "char": "ै",
+        "cp": "U+0948",
+        "unicode_name": "DEVANAGARI VOWEL SIGN AI",
+        "with_ka": "कै",
+        "with_ka_seq": "U+0915 U+0948"
+      },
+      "example": {
+        "iast": "ainak",
+        "hi": "ऐनक",
+        "romanized": "ainak",
+        "meaning": {
+          "en": "spectacles",
+          "fr": "lunettes",
+          "es": "gafas"
+        }
+      }
+    },
+    {
+      "order": 10,
+      "char": "ओ",
+      "cp": "U+0913",
+      "unicode_name": "DEVANAGARI LETTER O",
+      "iast": "o",
+      "hindi_rom": "o",
+      "sound_ipa": "[oː]",
+      "latin_anchor": {
+        "en": "o in \"go\" (no glide)",
+        "fr": "ô / eau",
+        "es": "o",
+        "match": "exact"
+      },
+      "matra": {
+        "char": "ो",
+        "cp": "U+094B",
+        "unicode_name": "DEVANAGARI VOWEL SIGN O",
+        "with_ka": "को",
+        "with_ka_seq": "U+0915 U+094B"
+      },
+      "example": {
+        "iast": "okhlī",
+        "hi": "ओखली",
+        "romanized": "okhli",
+        "meaning": {
+          "en": "mortar (for grinding)",
+          "fr": "mortier",
+          "es": "mortero"
+        }
+      }
+    },
+    {
+      "order": 11,
+      "char": "औ",
+      "cp": "U+0914",
+      "unicode_name": "DEVANAGARI LETTER AU",
+      "iast": "au",
+      "hindi_rom": "au",
+      "sound_ipa": "[ɔː]",
+      "latin_anchor": {
+        "en": "aw in \"law\"",
+        "fr": "o ouvert (or)",
+        "es": "o abierta",
+        "match": "approx"
+      },
+      "matra": {
+        "char": "ौ",
+        "cp": "U+094C",
+        "unicode_name": "DEVANAGARI VOWEL SIGN AU",
+        "with_ka": "कौ",
+        "with_ka_seq": "U+0915 U+094C"
+      },
+      "example": {
+        "iast": "aurat",
+        "hi": "औरत",
+        "romanized": "aurat",
+        "meaning": {
+          "en": "woman",
+          "fr": "femme",
+          "es": "mujer"
+        }
+      }
+    }
+  ],
+  "consonants": [
+    {
+      "alphabet_index": 1,
+      "order": 23,
+      "char": "क",
+      "cp": "U+0915",
+      "unicode_name": "DEVANAGARI LETTER KA",
+      "iast": "ka",
+      "hindi_rom": "ka",
+      "sound_ipa": "[k]",
+      "varga": "velar",
+      "latin_anchor": {
+        "en": "k (unaspirated, as in \"skin\")",
+        "fr": "k",
+        "es": "k",
+        "match": "exact"
+      },
+      "shape_group": "stem_center",
+      "half_form": "क्",
+      "half_form_seq": "U+0915 U+094D",
+      "example": {
+        "iast": "kamal",
+        "hi": "कमल",
+        "romanized": "kamal",
+        "meaning": {
+          "en": "lotus",
+          "fr": "lotus",
+          "es": "loto"
+        }
+      }
+    },
+    {
+      "alphabet_index": 2,
+      "order": 30,
+      "char": "ख",
+      "cp": "U+0916",
+      "unicode_name": "DEVANAGARI LETTER KHA",
+      "iast": "kha",
+      "hindi_rom": "kha",
+      "sound_ipa": "[kʰ]",
+      "varga": "velar",
+      "latin_anchor": {
+        "en": "k + puff of air (kh)",
+        "fr": "k aspiré",
+        "es": "k aspirada",
+        "match": "approx"
+      },
+      "shape_group": "stem_right_loop",
+      "half_form": "ख्",
+      "half_form_seq": "U+0916 U+094D",
+      "example": {
+        "iast": "khargoś",
+        "hi": "खरगोश",
+        "romanized": "khargosh",
+        "meaning": {
+          "en": "rabbit",
+          "fr": "lapin",
+          "es": "conejo"
+        }
+      }
+    },
+    {
+      "alphabet_index": 3,
+      "order": 12,
+      "char": "ग",
+      "cp": "U+0917",
+      "unicode_name": "DEVANAGARI LETTER GA",
+      "iast": "ga",
+      "hindi_rom": "ga",
+      "sound_ipa": "[ɡ]",
+      "varga": "velar",
+      "latin_anchor": {
+        "en": "g (go)",
+        "fr": "g (gare)",
+        "es": "g (gato)",
+        "match": "exact"
+      },
+      "shape_group": "stem_right",
+      "half_form": "ग्",
+      "half_form_seq": "U+0917 U+094D",
+      "example": {
+        "iast": "gamlā",
+        "hi": "गमला",
+        "romanized": "gamla",
+        "meaning": {
+          "en": "flowerpot",
+          "fr": "pot de fleurs",
+          "es": "maceta"
+        }
+      }
+    },
+    {
+      "alphabet_index": 4,
+      "order": 27,
+      "char": "घ",
+      "cp": "U+0918",
+      "unicode_name": "DEVANAGARI LETTER GHA",
+      "iast": "gha",
+      "hindi_rom": "gha",
+      "sound_ipa": "[ɡʱ]",
+      "varga": "velar",
+      "latin_anchor": {
+        "en": "g + breath (gh)",
+        "fr": "g aspiré",
+        "es": "g aspirada",
+        "match": "approx"
+      },
+      "shape_group": "stem_right_loop",
+      "half_form": "घ्",
+      "half_form_seq": "U+0918 U+094D",
+      "example": {
+        "iast": "ghar",
+        "hi": "घर",
+        "romanized": "ghar",
+        "meaning": {
+          "en": "house",
+          "fr": "maison",
+          "es": "casa"
+        }
+      }
+    },
+    {
+      "alphabet_index": 5,
+      "order": 44,
+      "char": "ङ",
+      "cp": "U+0919",
+      "unicode_name": "DEVANAGARI LETTER NGA",
+      "iast": "ṅa",
+      "hindi_rom": "nga",
+      "sound_ipa": "[ŋ]",
+      "varga": "velar",
+      "latin_anchor": {
+        "en": "ng in \"sing\"",
+        "fr": "ng (parking)",
+        "es": "n in \"tengo\"",
+        "match": "approx"
+      },
+      "shape_group": "no_stem",
+      "half_form": "ङ्",
+      "half_form_seq": "U+0919 U+094D",
+      "position": "medial",
+      "example": {
+        "iast": "gaṅgā",
+        "hi": "गङ्गा",
+        "romanized": "ganga",
+        "meaning": {
+          "en": "Ganges (river)",
+          "fr": "Gange",
+          "es": "Ganges"
+        }
+      },
+      "note": "Never word-initial; modern spelling usually uses anusvāra (गंगा)."
+    },
+    {
+      "alphabet_index": 6,
+      "order": 28,
+      "char": "च",
+      "cp": "U+091A",
+      "unicode_name": "DEVANAGARI LETTER CA",
+      "iast": "ca",
+      "hindi_rom": "cha",
+      "sound_ipa": "[t͡ʃ]",
+      "varga": "palatal",
+      "latin_anchor": {
+        "en": "ch (church)",
+        "fr": "tch",
+        "es": "ch",
+        "match": "approx"
+      },
+      "shape_group": "stem_right",
+      "half_form": "च्",
+      "half_form_seq": "U+091A U+094D",
+      "example": {
+        "iast": "cammac",
+        "hi": "चम्मच",
+        "romanized": "chammach",
+        "meaning": {
+          "en": "spoon",
+          "fr": "cuillère",
+          "es": "cuchara"
+        }
+      }
+    },
+    {
+      "alphabet_index": 7,
+      "order": 43,
+      "char": "छ",
+      "cp": "U+091B",
+      "unicode_name": "DEVANAGARI LETTER CHA",
+      "iast": "cha",
+      "hindi_rom": "chha",
+      "sound_ipa": "[t͡ʃʰ]",
+      "varga": "palatal",
+      "latin_anchor": {
+        "en": "ch + puff of air",
+        "fr": "tch aspiré",
+        "es": "ch aspirada",
+        "match": "approx"
+      },
+      "shape_group": "no_stem",
+      "half_form": "छ्",
+      "half_form_seq": "U+091B U+094D",
+      "example": {
+        "iast": "chatrī",
+        "hi": "छतरी",
+        "romanized": "chhatri",
+        "meaning": {
+          "en": "umbrella",
+          "fr": "parapluie",
+          "es": "paraguas"
+        }
+      }
+    },
+    {
+      "alphabet_index": 8,
+      "order": 29,
+      "char": "ज",
+      "cp": "U+091C",
+      "unicode_name": "DEVANAGARI LETTER JA",
+      "iast": "ja",
+      "hindi_rom": "ja",
+      "sound_ipa": "[d͡ʒ]",
+      "varga": "palatal",
+      "latin_anchor": {
+        "en": "j (jam)",
+        "fr": "dj",
+        "es": "y (aprox., \"yo\" enfático)",
+        "match": "approx"
+      },
+      "shape_group": "stem_right",
+      "half_form": "ज्",
+      "half_form_seq": "U+091C U+094D",
+      "example": {
+        "iast": "jahāz",
+        "hi": "जहाज़",
+        "romanized": "jahaaz",
+        "meaning": {
+          "en": "ship",
+          "fr": "navire",
+          "es": "barco"
+        }
+      }
+    },
+    {
+      "alphabet_index": 9,
+      "order": 34,
+      "char": "झ",
+      "cp": "U+091D",
+      "unicode_name": "DEVANAGARI LETTER JHA",
+      "iast": "jha",
+      "hindi_rom": "jha",
+      "sound_ipa": "[d͡ʒʱ]",
+      "varga": "palatal",
+      "latin_anchor": {
+        "en": "j + breath",
+        "fr": "dj aspiré",
+        "es": "y aspirada (aprox.)",
+        "match": "approx"
+      },
+      "shape_group": "stem_right",
+      "half_form": "झ्",
+      "half_form_seq": "U+091D U+094D",
+      "example": {
+        "iast": "jhaṇḍā",
+        "hi": "झंडा",
+        "romanized": "jhanda",
+        "meaning": {
+          "en": "flag",
+          "fr": "drapeau",
+          "es": "bandera"
+        }
+      }
+    },
+    {
+      "alphabet_index": 10,
+      "order": 35,
+      "char": "ञ",
+      "cp": "U+091E",
+      "unicode_name": "DEVANAGARI LETTER NYA",
+      "iast": "ña",
+      "hindi_rom": "nya",
+      "sound_ipa": "[ɲ]",
+      "varga": "palatal",
+      "latin_anchor": {
+        "en": "ny in \"canyon\"",
+        "fr": "gn (montagne)",
+        "es": "ñ",
+        "match": "exact"
+      },
+      "shape_group": "stem_right",
+      "half_form": "ञ्",
+      "half_form_seq": "U+091E U+094D",
+      "position": "medial",
+      "example": {
+        "iast": "vyañjan",
+        "hi": "व्यञ्जन",
+        "romanized": "vyanjan",
+        "meaning": {
+          "en": "consonant; dish",
+          "fr": "consonne ; plat",
+          "es": "consonante; plato"
+        }
+      },
+      "note": "Rare; modern spelling often uses anusvāra (व्यंजन)."
+    },
+    {
+      "alphabet_index": 11,
+      "order": 36,
+      "char": "ट",
+      "cp": "U+091F",
+      "unicode_name": "DEVANAGARI LETTER TTA",
+      "iast": "ṭa",
+      "hindi_rom": "ta (retroflex)",
+      "sound_ipa": "[ʈ]",
+      "varga": "retroflex",
+      "latin_anchor": {
+        "en": "t with tongue curled back",
+        "fr": "t rétroflexe",
+        "es": "t retrofleja",
+        "match": "approx"
+      },
+      "shape_group": "no_stem",
+      "half_form": "ट्",
+      "half_form_seq": "U+091F U+094D",
+      "example": {
+        "iast": "ṭamāṭar",
+        "hi": "टमाटर",
+        "romanized": "tamatar",
+        "meaning": {
+          "en": "tomato",
+          "fr": "tomate",
+          "es": "tomate"
+        }
+      }
+    },
+    {
+      "alphabet_index": 12,
+      "order": 37,
+      "char": "ठ",
+      "cp": "U+0920",
+      "unicode_name": "DEVANAGARI LETTER TTHA",
+      "iast": "ṭha",
+      "hindi_rom": "tha (retroflex)",
+      "sound_ipa": "[ʈʰ]",
+      "varga": "retroflex",
+      "latin_anchor": {
+        "en": "retroflex t + puff of air",
+        "fr": "t rétroflexe aspiré",
+        "es": "t retrofleja aspirada",
+        "match": "approx"
+      },
+      "shape_group": "no_stem",
+      "half_form": "ठ्",
+      "half_form_seq": "U+0920 U+094D",
+      "example": {
+        "iast": "ṭhaṇḍā",
+        "hi": "ठंडा",
+        "romanized": "thanda",
+        "meaning": {
+          "en": "cold",
+          "fr": "froid",
+          "es": "frío"
+        }
+      }
+    },
+    {
+      "alphabet_index": 13,
+      "order": 38,
+      "char": "ड",
+      "cp": "U+0921",
+      "unicode_name": "DEVANAGARI LETTER DDA",
+      "iast": "ḍa",
+      "hindi_rom": "da (retroflex)",
+      "sound_ipa": "[ɖ]",
+      "varga": "retroflex",
+      "latin_anchor": {
+        "en": "d with tongue curled back",
+        "fr": "d rétroflexe",
+        "es": "d retrofleja",
+        "match": "approx"
+      },
+      "shape_group": "no_stem",
+      "half_form": "ड्",
+      "half_form_seq": "U+0921 U+094D",
+      "example": {
+        "iast": "ḍākiyā",
+        "hi": "डाकिया",
+        "romanized": "dakiya",
+        "meaning": {
+          "en": "postman",
+          "fr": "facteur",
+          "es": "cartero"
+        }
+      }
+    },
+    {
+      "alphabet_index": 14,
+      "order": 39,
+      "char": "ढ",
+      "cp": "U+0922",
+      "unicode_name": "DEVANAGARI LETTER DDHA",
+      "iast": "ḍha",
+      "hindi_rom": "dha (retroflex)",
+      "sound_ipa": "[ɖʱ]",
+      "varga": "retroflex",
+      "latin_anchor": {
+        "en": "retroflex d + breath",
+        "fr": "d rétroflexe aspiré",
+        "es": "d retrofleja aspirada",
+        "match": "approx"
+      },
+      "shape_group": "no_stem",
+      "half_form": "ढ्",
+      "half_form_seq": "U+0922 U+094D",
+      "example": {
+        "iast": "ḍhol",
+        "hi": "ढोल",
+        "romanized": "dhol",
+        "meaning": {
+          "en": "drum",
+          "fr": "tambour",
+          "es": "tambor"
+        }
+      }
+    },
+    {
+      "alphabet_index": 15,
+      "order": 33,
+      "char": "ण",
+      "cp": "U+0923",
+      "unicode_name": "DEVANAGARI LETTER NNA",
+      "iast": "ṇa",
+      "hindi_rom": "na (retroflex)",
+      "sound_ipa": "[ɳ]",
+      "varga": "retroflex",
+      "latin_anchor": {
+        "en": "n with tongue curled back",
+        "fr": "n rétroflexe",
+        "es": "n retrofleja",
+        "match": "approx"
+      },
+      "shape_group": "stem_right",
+      "half_form": "ण्",
+      "half_form_seq": "U+0923 U+094D",
+      "position": "final",
+      "example": {
+        "iast": "bāṇ",
+        "hi": "बाण",
+        "romanized": "baan",
+        "meaning": {
+          "en": "arrow",
+          "fr": "flèche",
+          "es": "flecha"
+        }
+      },
+      "note": "Never word-initial in native words."
+    },
+    {
+      "alphabet_index": 16,
+      "order": 14,
+      "char": "त",
+      "cp": "U+0924",
+      "unicode_name": "DEVANAGARI LETTER TA",
+      "iast": "ta",
+      "hindi_rom": "ta",
+      "sound_ipa": "[t̪]",
+      "varga": "dental",
+      "latin_anchor": {
+        "en": "t (tongue on teeth)",
+        "fr": "t",
+        "es": "t",
+        "match": "exact"
+      },
+      "shape_group": "stem_right",
+      "half_form": "त्",
+      "half_form_seq": "U+0924 U+094D",
+      "example": {
+        "iast": "tarbūz",
+        "hi": "तरबूज़",
+        "romanized": "tarbooz",
+        "meaning": {
+          "en": "watermelon",
+          "fr": "pastèque",
+          "es": "sandía"
+        }
+      }
+    },
+    {
+      "alphabet_index": 17,
+      "order": 25,
+      "char": "थ",
+      "cp": "U+0925",
+      "unicode_name": "DEVANAGARI LETTER THA",
+      "iast": "tha",
+      "hindi_rom": "tha",
+      "sound_ipa": "[t̪ʰ]",
+      "varga": "dental",
+      "latin_anchor": {
+        "en": "dental t + puff of air (not \"th\" of \"think\")",
+        "fr": "t aspiré",
+        "es": "t aspirada",
+        "match": "approx"
+      },
+      "shape_group": "stem_right_loop",
+      "half_form": "थ्",
+      "half_form_seq": "U+0925 U+094D",
+      "example": {
+        "iast": "thālī",
+        "hi": "थाली",
+        "romanized": "thali",
+        "meaning": {
+          "en": "plate (meal platter)",
+          "fr": "plateau-repas",
+          "es": "bandeja"
+        }
+      }
+    },
+    {
+      "alphabet_index": 18,
+      "order": 40,
+      "char": "द",
+      "cp": "U+0926",
+      "unicode_name": "DEVANAGARI LETTER DA",
+      "iast": "da",
+      "hindi_rom": "da",
+      "sound_ipa": "[d̪]",
+      "varga": "dental",
+      "latin_anchor": {
+        "en": "d (tongue on teeth)",
+        "fr": "d",
+        "es": "d",
+        "match": "exact"
+      },
+      "shape_group": "no_stem",
+      "half_form": "द्",
+      "half_form_seq": "U+0926 U+094D",
+      "example": {
+        "iast": "davāī",
+        "hi": "दवाई",
+        "romanized": "davai",
+        "meaning": {
+          "en": "medicine",
+          "fr": "médicament",
+          "es": "medicina"
+        }
+      }
+    },
+    {
+      "alphabet_index": 19,
+      "order": 26,
+      "char": "ध",
+      "cp": "U+0927",
+      "unicode_name": "DEVANAGARI LETTER DHA",
+      "iast": "dha",
+      "hindi_rom": "dha",
+      "sound_ipa": "[d̪ʱ]",
+      "varga": "dental",
+      "latin_anchor": {
+        "en": "dental d + breath",
+        "fr": "d aspiré",
+        "es": "d aspirada",
+        "match": "approx"
+      },
+      "shape_group": "stem_right_loop",
+      "half_form": "ध्",
+      "half_form_seq": "U+0927 U+094D",
+      "example": {
+        "iast": "dhanuṣ",
+        "hi": "धनुष",
+        "romanized": "dhanush",
+        "meaning": {
+          "en": "bow (weapon)",
+          "fr": "arc",
+          "es": "arco"
+        }
+      }
+    },
+    {
+      "alphabet_index": 20,
+      "order": 13,
+      "char": "न",
+      "cp": "U+0928",
+      "unicode_name": "DEVANAGARI LETTER NA",
+      "iast": "na",
+      "hindi_rom": "na",
+      "sound_ipa": "[n]",
+      "varga": "dental",
+      "latin_anchor": {
+        "en": "n",
+        "fr": "n",
+        "es": "n",
+        "match": "exact"
+      },
+      "shape_group": "stem_right",
+      "half_form": "न्",
+      "half_form_seq": "U+0928 U+094D",
+      "example": {
+        "iast": "nal",
+        "hi": "नल",
+        "romanized": "nal",
+        "meaning": {
+          "en": "tap / faucet",
+          "fr": "robinet",
+          "es": "grifo"
+        }
+      }
+    },
+    {
+      "alphabet_index": 21,
+      "order": 18,
+      "char": "प",
+      "cp": "U+092A",
+      "unicode_name": "DEVANAGARI LETTER PA",
+      "iast": "pa",
+      "hindi_rom": "pa",
+      "sound_ipa": "[p]",
+      "varga": "labial",
+      "latin_anchor": {
+        "en": "p (unaspirated, as in \"spin\")",
+        "fr": "p",
+        "es": "p",
+        "match": "exact"
+      },
+      "shape_group": "stem_right",
+      "half_form": "प्",
+      "half_form_seq": "U+092A U+094D",
+      "example": {
+        "iast": "pataṅg",
+        "hi": "पतंग",
+        "romanized": "patang",
+        "meaning": {
+          "en": "kite (toy)",
+          "fr": "cerf-volant",
+          "es": "cometa"
+        }
+      }
+    },
+    {
+      "alphabet_index": 22,
+      "order": 20,
+      "char": "फ",
+      "cp": "U+092B",
+      "unicode_name": "DEVANAGARI LETTER PHA",
+      "iast": "pha",
+      "hindi_rom": "pha",
+      "sound_ipa": "[pʰ]",
+      "varga": "labial",
+      "latin_anchor": {
+        "en": "p + puff of air (often [f])",
+        "fr": "p aspiré",
+        "es": "p aspirada",
+        "match": "approx"
+      },
+      "shape_group": "stem_right",
+      "half_form": "फ्",
+      "half_form_seq": "U+092B U+094D",
+      "example": {
+        "iast": "phal",
+        "hi": "फल",
+        "romanized": "phal",
+        "meaning": {
+          "en": "fruit",
+          "fr": "fruit",
+          "es": "fruta"
+        }
+      }
+    },
+    {
+      "alphabet_index": 23,
+      "order": 22,
+      "char": "ब",
+      "cp": "U+092C",
+      "unicode_name": "DEVANAGARI LETTER BA",
+      "iast": "ba",
+      "hindi_rom": "ba",
+      "sound_ipa": "[b]",
+      "varga": "labial",
+      "latin_anchor": {
+        "en": "b",
+        "fr": "b",
+        "es": "b",
+        "match": "exact"
+      },
+      "shape_group": "stem_right",
+      "half_form": "ब्",
+      "half_form_seq": "U+092C U+094D",
+      "example": {
+        "iast": "battakh",
+        "hi": "बत्तख",
+        "romanized": "battakh",
+        "meaning": {
+          "en": "duck",
+          "fr": "canard",
+          "es": "pato"
+        }
+      }
+    },
+    {
+      "alphabet_index": 24,
+      "order": 16,
+      "char": "भ",
+      "cp": "U+092D",
+      "unicode_name": "DEVANAGARI LETTER BHA",
+      "iast": "bha",
+      "hindi_rom": "bha",
+      "sound_ipa": "[bʱ]",
+      "varga": "labial",
+      "latin_anchor": {
+        "en": "b + breath",
+        "fr": "b aspiré",
+        "es": "b aspirada",
+        "match": "approx"
+      },
+      "shape_group": "stem_right",
+      "half_form": "भ्",
+      "half_form_seq": "U+092D U+094D",
+      "example": {
+        "iast": "bhālū",
+        "hi": "भालू",
+        "romanized": "bhalu",
+        "meaning": {
+          "en": "bear",
+          "fr": "ours",
+          "es": "oso"
+        }
+      }
+    },
+    {
+      "alphabet_index": 25,
+      "order": 15,
+      "char": "म",
+      "cp": "U+092E",
+      "unicode_name": "DEVANAGARI LETTER MA",
+      "iast": "ma",
+      "hindi_rom": "ma",
+      "sound_ipa": "[m]",
+      "varga": "labial",
+      "latin_anchor": {
+        "en": "m",
+        "fr": "m",
+        "es": "m",
+        "match": "exact"
+      },
+      "shape_group": "stem_right",
+      "half_form": "म्",
+      "half_form_seq": "U+092E U+094D",
+      "example": {
+        "iast": "machlī",
+        "hi": "मछली",
+        "romanized": "machhli",
+        "meaning": {
+          "en": "fish",
+          "fr": "poisson",
+          "es": "pez"
+        }
+      }
+    },
+    {
+      "alphabet_index": 26,
+      "order": 24,
+      "char": "य",
+      "cp": "U+092F",
+      "unicode_name": "DEVANAGARI LETTER YA",
+      "iast": "ya",
+      "hindi_rom": "ya",
+      "sound_ipa": "[j]",
+      "varga": "semivowel",
+      "latin_anchor": {
+        "en": "y (yes)",
+        "fr": "y (yeux)",
+        "es": "y (yo)",
+        "match": "exact"
+      },
+      "shape_group": "stem_right_loop",
+      "half_form": "य्",
+      "half_form_seq": "U+092F U+094D",
+      "example": {
+        "iast": "yātrā",
+        "hi": "यात्रा",
+        "romanized": "yatra",
+        "meaning": {
+          "en": "journey",
+          "fr": "voyage",
+          "es": "viaje"
+        }
+      }
+    },
+    {
+      "alphabet_index": 27,
+      "order": 42,
+      "char": "र",
+      "cp": "U+0930",
+      "unicode_name": "DEVANAGARI LETTER RA",
+      "iast": "ra",
+      "hindi_rom": "ra",
+      "sound_ipa": "[ɾ]",
+      "varga": "semivowel",
+      "latin_anchor": {
+        "en": "r (tapped)",
+        "fr": "r roulé (un battement)",
+        "es": "r (pero)",
+        "match": "approx"
+      },
+      "shape_group": "no_stem",
+      "half_form": "र्",
+      "half_form_seq": "U+0930 U+094D",
+      "example": {
+        "iast": "rath",
+        "hi": "रथ",
+        "romanized": "rath",
+        "meaning": {
+          "en": "chariot",
+          "fr": "char",
+          "es": "carro"
+        }
+      }
+    },
+    {
+      "alphabet_index": 28,
+      "order": 31,
+      "char": "ल",
+      "cp": "U+0932",
+      "unicode_name": "DEVANAGARI LETTER LA",
+      "iast": "la",
+      "hindi_rom": "la",
+      "sound_ipa": "[l]",
+      "varga": "semivowel",
+      "latin_anchor": {
+        "en": "l",
+        "fr": "l",
+        "es": "l",
+        "match": "exact"
+      },
+      "shape_group": "stem_right",
+      "half_form": "ल्",
+      "half_form_seq": "U+0932 U+094D",
+      "example": {
+        "iast": "laṭṭū",
+        "hi": "लट्टू",
+        "romanized": "lattu",
+        "meaning": {
+          "en": "spinning top",
+          "fr": "toupie",
+          "es": "peonza"
+        }
+      }
+    },
+    {
+      "alphabet_index": 29,
+      "order": 21,
+      "char": "व",
+      "cp": "U+0935",
+      "unicode_name": "DEVANAGARI LETTER VA",
+      "iast": "va",
+      "hindi_rom": "va / wa",
+      "sound_ipa": "[ʋ]",
+      "varga": "semivowel",
+      "latin_anchor": {
+        "en": "between v and w",
+        "fr": "v / w",
+        "es": "b/v suave",
+        "match": "approx"
+      },
+      "shape_group": "stem_right",
+      "half_form": "व्",
+      "half_form_seq": "U+0935 U+094D",
+      "example": {
+        "iast": "van",
+        "hi": "वन",
+        "romanized": "van",
+        "meaning": {
+          "en": "forest",
+          "fr": "forêt",
+          "es": "bosque"
+        }
+      }
+    },
+    {
+      "alphabet_index": 30,
+      "order": 32,
+      "char": "श",
+      "cp": "U+0936",
+      "unicode_name": "DEVANAGARI LETTER SHA",
+      "iast": "śa",
+      "hindi_rom": "sha",
+      "sound_ipa": "[ʃ]",
+      "varga": "sibilant",
+      "latin_anchor": {
+        "en": "sh",
+        "fr": "ch (chat)",
+        "es": "sh (aprox.)",
+        "match": "approx"
+      },
+      "shape_group": "stem_right",
+      "half_form": "श्",
+      "half_form_seq": "U+0936 U+094D",
+      "example": {
+        "iast": "śahar",
+        "hi": "शहर",
+        "romanized": "shahar",
+        "meaning": {
+          "en": "city",
+          "fr": "ville",
+          "es": "ciudad"
+        }
+      }
+    },
+    {
+      "alphabet_index": 31,
+      "order": 19,
+      "char": "ष",
+      "cp": "U+0937",
+      "unicode_name": "DEVANAGARI LETTER SSA",
+      "iast": "ṣa",
+      "hindi_rom": "sha (retroflex)",
+      "sound_ipa": "[ʂ] (Hindi usually [ʃ])",
+      "varga": "sibilant",
+      "latin_anchor": {
+        "en": "sh",
+        "fr": "ch (chat)",
+        "es": "sh (aprox.)",
+        "match": "approx"
+      },
+      "shape_group": "stem_right",
+      "half_form": "ष्",
+      "half_form_seq": "U+0937 U+094D",
+      "example": {
+        "iast": "ṣaṭkoṇ",
+        "hi": "षट्कोण",
+        "romanized": "shatkon",
+        "meaning": {
+          "en": "hexagon",
+          "fr": "hexagone",
+          "es": "hexágono"
+        }
+      },
+      "note": "In Hindi pronounced like श; mostly in Sanskrit loanwords."
+    },
+    {
+      "alphabet_index": 32,
+      "order": 17,
+      "char": "स",
+      "cp": "U+0938",
+      "unicode_name": "DEVANAGARI LETTER SA",
+      "iast": "sa",
+      "hindi_rom": "sa",
+      "sound_ipa": "[s]",
+      "varga": "sibilant",
+      "latin_anchor": {
+        "en": "s",
+        "fr": "s",
+        "es": "s",
+        "match": "exact"
+      },
+      "shape_group": "stem_right",
+      "half_form": "स्",
+      "half_form_seq": "U+0938 U+094D",
+      "example": {
+        "iast": "seb",
+        "hi": "सेब",
+        "romanized": "seb",
+        "meaning": {
+          "en": "apple",
+          "fr": "pomme",
+          "es": "manzana"
+        }
+      }
+    },
+    {
+      "alphabet_index": 33,
+      "order": 41,
+      "char": "ह",
+      "cp": "U+0939",
+      "unicode_name": "DEVANAGARI LETTER HA",
+      "iast": "ha",
+      "hindi_rom": "ha",
+      "sound_ipa": "[ɦ]",
+      "varga": "glottal",
+      "latin_anchor": {
+        "en": "h (voiced, ahead)",
+        "fr": "h aspiré",
+        "es": "j suave",
+        "match": "approx"
+      },
+      "shape_group": "no_stem",
+      "half_form": "ह्",
+      "half_form_seq": "U+0939 U+094D",
+      "example": {
+        "iast": "hāthī",
+        "hi": "हाथी",
+        "romanized": "haathi",
+        "meaning": {
+          "en": "elephant",
+          "fr": "éléphant",
+          "es": "elefante"
+        }
+      }
+    }
+  ],
+  "extras": [
+    {
+      "id": "anusvara",
+      "order": 45,
+      "extended": true,
+      "char": "ं",
+      "display": "कं",
+      "seq": "U+0902",
+      "iast": "ṃ / ṁ",
+      "hindi_rom": "n / m",
+      "sound_ipa": "nasal [n]/[m]/[ŋ] (assimilates to next consonant) or nasalized vowel",
+      "latin_anchor": {
+        "en": "n / m (nasal)",
+        "fr": "n (nasal)",
+        "es": "n (nasal)",
+        "match": "approx"
+      },
+      "example": {
+        "iast": "aṃgūr",
+        "hi": "अंगूर",
+        "romanized": "angoor",
+        "meaning": {
+          "en": "grapes",
+          "fr": "raisin",
+          "es": "uvas"
+        }
+      },
+      "note": "Dot above the headline."
+    },
+    {
+      "id": "candrabindu",
+      "order": 46,
+      "extended": true,
+      "char": "ँ",
+      "display": "कँ",
+      "seq": "U+0901",
+      "iast": "m̐ / ̃",
+      "hindi_rom": "n (nasal)",
+      "sound_ipa": "nasalized vowel [ã]",
+      "latin_anchor": {
+        "en": "(nasal vowel)",
+        "fr": "an / on (voyelle nasale)",
+        "es": "(vocal nasal)",
+        "match": "approx"
+      },
+      "example": {
+        "iast": "cā̃d",
+        "hi": "चाँद",
+        "romanized": "chaand",
+        "meaning": {
+          "en": "moon",
+          "fr": "lune",
+          "es": "luna"
+        }
+      },
+      "note": "Moon + dot above the headline; replaced by anusvāra when a mātrā sits above the headline."
+    },
+    {
+      "id": "visarga",
+      "order": 47,
+      "extended": true,
+      "char": "ः",
+      "display": "कः",
+      "seq": "U+0903",
+      "iast": "ḥ",
+      "hindi_rom": "h",
+      "sound_ipa": "[h] echo after a vowel",
+      "latin_anchor": {
+        "en": "h (breath)",
+        "fr": "h",
+        "es": "j suave",
+        "match": "approx"
+      },
+      "example": {
+        "iast": "duḥkh",
+        "hi": "दुःख",
+        "romanized": "dukh",
+        "meaning": {
+          "en": "sorrow",
+          "fr": "chagrin",
+          "es": "pena"
+        }
+      },
+      "note": "Two dots, like a colon, after the letter; rare in Hindi (Sanskrit words)."
+    },
+    {
+      "id": "virama",
+      "order": 48,
+      "extended": true,
+      "char": "्",
+      "display": "क्",
+      "seq": "U+094D",
+      "iast": "(none)",
+      "hindi_rom": "(none)",
+      "sound_ipa": "removes the inherent a",
+      "latin_anchor": {
+        "en": "(no vowel)",
+        "fr": "(pas de voyelle)",
+        "es": "(sin vocal)",
+        "match": "none"
+      },
+      "example": {
+        "iast": "jagat",
+        "hi": "जगत्",
+        "romanized": "jagat",
+        "meaning": {
+          "en": "world",
+          "fr": "monde",
+          "es": "mundo"
+        }
+      },
+      "note": "Also called halant: a small slash below; between consonants it triggers half forms / conjuncts."
+    },
+    {
+      "id": "nukta",
+      "order": 49,
+      "extended": true,
+      "char": "़",
+      "display": "क़",
+      "seq": "U+093C",
+      "iast": "(modifier)",
+      "hindi_rom": "(modifier)",
+      "sound_ipa": "marks borrowed sounds (Persian/Arabic/English)",
+      "latin_anchor": {
+        "en": "(dot below)",
+        "fr": "(point souscrit)",
+        "es": "(punto debajo)",
+        "match": "none"
+      },
+      "example": {
+        "iast": "zamīn",
+        "hi": "ज़मीन",
+        "romanized": "zameen",
+        "meaning": {
+          "en": "land / ground",
+          "fr": "terre",
+          "es": "tierra"
+        }
+      },
+      "note": "A dot below a consonant; type it right after the consonant."
+    },
+    {
+      "id": "za",
+      "order": 50,
+      "extended": true,
+      "char": "ज़",
+      "display": "ज़",
+      "seq": "U+091C U+093C",
+      "iast": "za",
+      "hindi_rom": "za",
+      "sound_ipa": "[z]",
+      "latin_anchor": {
+        "en": "z",
+        "fr": "z",
+        "es": "z (sonora)",
+        "match": "exact"
+      },
+      "example": {
+        "iast": "zamīn",
+        "hi": "ज़मीन",
+        "romanized": "zameen",
+        "meaning": {
+          "en": "land / ground",
+          "fr": "terre",
+          "es": "tierra"
+        }
+      },
+      "note": "ज + nukta. Store decomposed (consonant + U+093C); the precomposed U+0958–U+095F are excluded from Unicode composition."
+    },
+    {
+      "id": "fa",
+      "order": 51,
+      "extended": true,
+      "char": "फ़",
+      "display": "फ़",
+      "seq": "U+092B U+093C",
+      "iast": "fa",
+      "hindi_rom": "fa",
+      "sound_ipa": "[f]",
+      "latin_anchor": {
+        "en": "f",
+        "fr": "f",
+        "es": "f",
+        "match": "exact"
+      },
+      "example": {
+        "iast": "fon",
+        "hi": "फ़ोन",
+        "romanized": "fon",
+        "meaning": {
+          "en": "phone",
+          "fr": "téléphone",
+          "es": "teléfono"
+        }
+      },
+      "note": "फ + nukta. Store decomposed (consonant + U+093C); the precomposed U+0958–U+095F are excluded from Unicode composition."
+    },
+    {
+      "id": "qa",
+      "order": 52,
+      "extended": true,
+      "char": "क़",
+      "display": "क़",
+      "seq": "U+0915 U+093C",
+      "iast": "qa",
+      "hindi_rom": "qa",
+      "sound_ipa": "[q]",
+      "latin_anchor": {
+        "en": "deep k",
+        "fr": "k profond",
+        "es": "k profunda",
+        "match": "approx"
+      },
+      "example": {
+        "iast": "qalam",
+        "hi": "क़लम",
+        "romanized": "qalam",
+        "meaning": {
+          "en": "pen",
+          "fr": "stylo",
+          "es": "bolígrafo"
+        }
+      },
+      "note": "क + nukta; many speakers say [k]. Store decomposed (consonant + U+093C); the precomposed U+0958–U+095F are excluded from Unicode composition."
+    },
+    {
+      "id": "kha_nukta",
+      "order": 53,
+      "extended": true,
+      "char": "ख़",
+      "display": "ख़",
+      "seq": "U+0916 U+093C",
+      "iast": "xa",
+      "hindi_rom": "kha",
+      "sound_ipa": "[x]",
+      "latin_anchor": {
+        "en": "ch in \"loch\"",
+        "fr": "r (gorge, approx.)",
+        "es": "j (jamón)",
+        "match": "approx"
+      },
+      "example": {
+        "iast": "xat",
+        "hi": "ख़त",
+        "romanized": "khat",
+        "meaning": {
+          "en": "letter (mail)",
+          "fr": "lettre",
+          "es": "carta"
+        }
+      },
+      "note": "ख + nukta; many speakers say [kʰ]. Store decomposed (consonant + U+093C); the precomposed U+0958–U+095F are excluded from Unicode composition."
+    },
+    {
+      "id": "gha_nukta",
+      "order": 54,
+      "extended": true,
+      "char": "ग़",
+      "display": "ग़",
+      "seq": "U+0917 U+093C",
+      "iast": "ġa",
+      "hindi_rom": "gha",
+      "sound_ipa": "[ɣ]",
+      "latin_anchor": {
+        "en": "gargled g",
+        "fr": "r (Paris)",
+        "es": "g (lago)",
+        "match": "approx"
+      },
+      "example": {
+        "iast": "ġazal",
+        "hi": "ग़ज़ल",
+        "romanized": "ghazal",
+        "meaning": {
+          "en": "ghazal (poem)",
+          "fr": "ghazal",
+          "es": "gazal"
+        }
+      },
+      "note": "ग + nukta; many speakers say [ɡ]. Store decomposed (consonant + U+093C); the precomposed U+0958–U+095F are excluded from Unicode composition."
+    },
+    {
+      "id": "rra",
+      "order": 55,
+      "extended": true,
+      "char": "ड़",
+      "display": "ड़",
+      "seq": "U+0921 U+093C",
+      "iast": "ṛa",
+      "hindi_rom": "ra (flapped)",
+      "sound_ipa": "[ɽ]",
+      "latin_anchor": {
+        "en": "flapped r with curled tongue",
+        "fr": "r battu rétroflexe",
+        "es": "r retrofleja",
+        "match": "approx"
+      },
+      "example": {
+        "iast": "peṛ",
+        "hi": "पेड़",
+        "romanized": "ped",
+        "meaning": {
+          "en": "tree",
+          "fr": "arbre",
+          "es": "árbol"
+        }
+      },
+      "note": "ड + nukta; a native Hindi sound, never word-initial. Store decomposed (consonant + U+093C); the precomposed U+0958–U+095F are excluded from Unicode composition."
+    },
+    {
+      "id": "rha",
+      "order": 56,
+      "extended": true,
+      "char": "ढ़",
+      "display": "ढ़",
+      "seq": "U+0922 U+093C",
+      "iast": "ṛha",
+      "hindi_rom": "rha",
+      "sound_ipa": "[ɽʱ]",
+      "latin_anchor": {
+        "en": "flapped retroflex r + breath",
+        "fr": "r rétroflexe aspiré",
+        "es": "r retrofleja aspirada",
+        "match": "approx"
+      },
+      "example": {
+        "iast": "paṛhnā",
+        "hi": "पढ़ना",
+        "romanized": "padhna",
+        "meaning": {
+          "en": "to read / study",
+          "fr": "lire / étudier",
+          "es": "leer / estudiar"
+        }
+      },
+      "note": "ढ + nukta; never word-initial. Store decomposed (consonant + U+093C); the precomposed U+0958–U+095F are excluded from Unicode composition."
+    }
+  ],
+  "conjuncts": [
+    {
+      "order": 57,
+      "extended": true,
+      "char": "क्ष",
+      "seq": "U+0915 U+094D U+0937",
+      "components": ["क", "ष"],
+      "iast": "kṣa",
+      "hindi_rom": "ksha",
+      "example": {
+        "iast": "kṣamā",
+        "hi": "क्षमा",
+        "romanized": "kshama",
+        "meaning": {
+          "en": "forgiveness",
+          "fr": "pardon",
+          "es": "perdón"
+        }
+      },
+      "note": "Shape is not built from क + ष; learn as a unit."
+    },
+    {
+      "order": 58,
+      "extended": true,
+      "char": "त्र",
+      "seq": "U+0924 U+094D U+0930",
+      "components": ["त", "र"],
+      "iast": "tra",
+      "hindi_rom": "tra",
+      "example": {
+        "iast": "trikoṇ",
+        "hi": "त्रिकोण",
+        "romanized": "trikon",
+        "meaning": {
+          "en": "triangle",
+          "fr": "triangle",
+          "es": "triángulo"
+        }
+      },
+      "note": "र after a consonant becomes a small slanted stroke at the foot."
+    },
+    {
+      "order": 59,
+      "extended": true,
+      "char": "ज्ञ",
+      "seq": "U+091C U+094D U+091E",
+      "components": ["ज", "ञ"],
+      "iast": "jña",
+      "hindi_rom": "gya",
+      "example": {
+        "iast": "jñān",
+        "hi": "ज्ञान",
+        "romanized": "gyaan",
+        "meaning": {
+          "en": "knowledge",
+          "fr": "savoir",
+          "es": "conocimiento"
+        }
+      },
+      "note": "Pronounced [ɡjə] in Hindi; learn as a unit."
+    },
+    {
+      "order": 60,
+      "extended": true,
+      "char": "श्र",
+      "seq": "U+0936 U+094D U+0930",
+      "components": ["श", "र"],
+      "iast": "śra",
+      "hindi_rom": "shra",
+      "example": {
+        "iast": "śram",
+        "hi": "श्रम",
+        "romanized": "shram",
+        "meaning": {
+          "en": "labour",
+          "fr": "travail",
+          "es": "trabajo"
+        }
+      },
+      "note": "श takes a special form before र."
+    },
+    {
+      "order": 61,
+      "extended": true,
+      "char": "स्त",
+      "seq": "U+0938 U+094D U+0924",
+      "components": ["स", "त"],
+      "iast": "sta",
+      "hindi_rom": "sta",
+      "example": {
+        "iast": "namaste",
+        "hi": "नमस्ते",
+        "romanized": "namaste",
+        "meaning": {
+          "en": "hello",
+          "fr": "bonjour",
+          "es": "hola"
+        }
+      },
+      "note": "Half स (stem dropped) + त."
+    },
+    {
+      "order": 62,
+      "extended": true,
+      "char": "प्र",
+      "seq": "U+092A U+094D U+0930",
+      "components": ["प", "र"],
+      "iast": "pra",
+      "hindi_rom": "pra",
+      "example": {
+        "iast": "prakāś",
+        "hi": "प्रकाश",
+        "romanized": "prakaash",
+        "meaning": {
+          "en": "light",
+          "fr": "lumière",
+          "es": "luz"
+        }
+      }
+    },
+    {
+      "order": 63,
+      "extended": true,
+      "char": "क्र",
+      "seq": "U+0915 U+094D U+0930",
+      "components": ["क", "र"],
+      "iast": "kra",
+      "hindi_rom": "kra",
+      "example": {
+        "iast": "kram",
+        "hi": "क्रम",
+        "romanized": "kram",
+        "meaning": {
+          "en": "order / sequence",
+          "fr": "ordre",
+          "es": "orden"
+        }
+      }
+    },
+    {
+      "order": 64,
+      "extended": true,
+      "char": "द्य",
+      "seq": "U+0926 U+094D U+092F",
+      "components": ["द", "य"],
+      "iast": "dya",
+      "hindi_rom": "dya",
+      "example": {
+        "iast": "vidyālay",
+        "hi": "विद्यालय",
+        "romanized": "vidyaalay",
+        "meaning": {
+          "en": "school",
+          "fr": "école",
+          "es": "escuela"
+        }
+      },
+      "note": "Often written as a stacked/ligated form; font-dependent."
+    },
+    {
+      "order": 65,
+      "extended": true,
+      "char": "द्ध",
+      "seq": "U+0926 U+094D U+0927",
+      "components": ["द", "ध"],
+      "iast": "ddha",
+      "hindi_rom": "ddha",
+      "example": {
+        "iast": "śuddh",
+        "hi": "शुद्ध",
+        "romanized": "shuddh",
+        "meaning": {
+          "en": "pure",
+          "fr": "pur",
+          "es": "puro"
+        }
+      },
+      "note": "Stacked form (ध below द) in most fonts."
+    },
+    {
+      "order": 66,
+      "extended": true,
+      "char": "न्ह",
+      "seq": "U+0928 U+094D U+0939",
+      "components": ["न", "ह"],
+      "iast": "nha",
+      "hindi_rom": "nha",
+      "example": {
+        "iast": "nanhā",
+        "hi": "नन्हा",
+        "romanized": "nanha",
+        "meaning": {
+          "en": "tiny",
+          "fr": "tout petit",
+          "es": "pequeñito"
+        }
+      }
+    },
+    {
+      "order": 67,
+      "extended": true,
+      "char": "ट्र",
+      "seq": "U+091F U+094D U+0930",
+      "components": ["ट", "र"],
+      "iast": "ṭra",
+      "hindi_rom": "tra (retroflex)",
+      "example": {
+        "iast": "ṭren",
+        "hi": "ट्रेन",
+        "romanized": "tren",
+        "meaning": {
+          "en": "train",
+          "fr": "train",
+          "es": "tren"
+        }
+      },
+      "note": "Under round letters (ट ड ठ ढ) र is a small caret (^) below."
+    },
+    {
+      "order": 68,
+      "extended": true,
+      "char": "र्म",
+      "seq": "U+0930 U+094D U+092E",
+      "components": ["र", "म"],
+      "iast": "rma",
+      "hindi_rom": "rma",
+      "example": {
+        "iast": "dharm",
+        "hi": "धर्म",
+        "romanized": "dharm",
+        "meaning": {
+          "en": "religion / duty",
+          "fr": "religion / devoir",
+          "es": "religión / deber"
+        }
+      },
+      "note": "Reph: र before a consonant becomes a small hook above the headline at the END of the syllable, written last."
+    }
+  ]
+}

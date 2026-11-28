@@ -1,0 +1,1250 @@
+{
+  "meta": {
+    "cursive_vs_print": "Russian schools teach joined cursive (пропись) from first grade and adults handwrite in cursive. Several cursive lowercase letters resemble DIFFERENT Latin letters: т≈m, и≈u, п≈n, д≈g, г≈s (reversed), ш≈w, б≈δ/6; л, м and я start with a small hook at the baseline. Recommendation: teach print first for recognition, then a separate cursive stage; per-letter `note` mentions the main cursive traps.",
+    "direction": "ltr",
+    "kinds": "true_friend = same shape and similar sound as a Latin letter; false_friend = Latin look-alike with a different sound (false_friend:true); new_shape = no Latin look-alike; sign = ъ ь, no sound of their own.",
+    "language": "ru",
+    "script": "Cyrillic",
+    "spelling": "Words are given without stress marks (normal Russian spelling); ё is written with its dots.",
+    "transliteration": "translit.bgn_pcgn = BGN/PCGN 1947 romanization (learner-friendly; the optional \"·\" separator is omitted); translit.iso9 = ISO 9:1995 (one-to-one, reversible). Both computed by gen/translit_ru.lua from the Cyrillic spelling.",
+    "version": 1
+  },
+  "teaching_order": [
+    "А",
+    "О",
+    "К",
+    "М",
+    "Т",
+    "Е",
+    "В",
+    "Н",
+    "Р",
+    "С",
+    "У",
+    "Х",
+    "Я",
+    "П",
+    "Г",
+    "Л",
+    "Д",
+    "Б",
+    "З",
+    "Э",
+    "И",
+    "Й",
+    "Ю",
+    "Ё",
+    "Ф",
+    "Ш",
+    "Щ",
+    "Ж",
+    "Ц",
+    "Ч",
+    "Ы",
+    "Ь",
+    "Ъ"
+  ],
+  "teaching_stages": [
+    {
+      "stage": "true friends",
+      "letters_in_stage": ["А", "О", "К", "М", "Т", "Е"]
+    },
+    {
+      "stage": "false friends",
+      "letters_in_stage": ["В", "Н", "Р", "С", "У", "Х", "Я"]
+    },
+    {
+      "stage": "new shapes (simple)",
+      "letters_in_stage": ["П", "Г", "Л", "Д", "Б", "З", "Э", "И", "Й"]
+    },
+    {
+      "stage": "iotated vowels",
+      "letters_in_stage": ["Ю", "Ё"]
+    },
+    {
+      "stage": "new shapes (complex)",
+      "letters_in_stage": ["Ф", "Ш", "Щ", "Ж", "Ц", "Ч", "Ы"]
+    },
+    {
+      "stage": "signs",
+      "letters_in_stage": ["Ь", "Ъ"]
+    }
+  ],
+  "letters": [
+    {
+      "alphabet_index": 1,
+      "order": 1,
+      "upper": "А",
+      "lower": "а",
+      "upper_cp": "U+0410",
+      "lower_cp": "U+0430",
+      "name": {
+        "ru": "а",
+        "romanized": "a"
+      },
+      "sound_ipa": "/a/",
+      "translit": {
+        "bgn_pcgn": "a",
+        "iso9": "a"
+      },
+      "latin_shape_anchor": "A",
+      "kind": "true_friend",
+      "false_friend": false,
+      "sound_anchor": {
+        "en": "A (father)",
+        "fr": "A",
+        "es": "A"
+      },
+      "example": {
+        "ru": "арбуз",
+        "bgn_pcgn": "arbuz",
+        "iso9": "arbuz",
+        "meaning": {
+          "en": "watermelon",
+          "fr": "pastèque",
+          "es": "sandía"
+        }
+      }
+    },
+    {
+      "alphabet_index": 2,
+      "order": 18,
+      "upper": "Б",
+      "lower": "б",
+      "upper_cp": "U+0411",
+      "lower_cp": "U+0431",
+      "name": {
+        "ru": "бэ",
+        "romanized": "be"
+      },
+      "sound_ipa": "/b/",
+      "translit": {
+        "bgn_pcgn": "b",
+        "iso9": "b"
+      },
+      "latin_shape_anchor": null,
+      "kind": "new_shape",
+      "false_friend": false,
+      "sound_anchor": {
+        "en": "B",
+        "fr": "B",
+        "es": "B"
+      },
+      "example": {
+        "ru": "банан",
+        "bgn_pcgn": "banan",
+        "iso9": "banan",
+        "meaning": {
+          "en": "banana",
+          "fr": "banane",
+          "es": "plátano"
+        }
+      },
+      "note": "Cursive б looks like a 6 / Greek δ."
+    },
+    {
+      "alphabet_index": 3,
+      "order": 7,
+      "upper": "В",
+      "lower": "в",
+      "upper_cp": "U+0412",
+      "lower_cp": "U+0432",
+      "name": {
+        "ru": "вэ",
+        "romanized": "ve"
+      },
+      "sound_ipa": "/v/",
+      "translit": {
+        "bgn_pcgn": "v",
+        "iso9": "v"
+      },
+      "latin_shape_anchor": "B",
+      "kind": "false_friend",
+      "false_friend": true,
+      "sound_anchor": {
+        "en": "V",
+        "fr": "V",
+        "es": "V (labiodental, not Spanish b)"
+      },
+      "example": {
+        "ru": "вода",
+        "bgn_pcgn": "voda",
+        "iso9": "voda",
+        "meaning": {
+          "en": "water",
+          "fr": "eau",
+          "es": "agua"
+        }
+      },
+      "note": "Lowercase print в is a small capital B shape."
+    },
+    {
+      "alphabet_index": 4,
+      "order": 15,
+      "upper": "Г",
+      "lower": "г",
+      "upper_cp": "U+0413",
+      "lower_cp": "U+0433",
+      "name": {
+        "ru": "гэ",
+        "romanized": "ge"
+      },
+      "sound_ipa": "/ɡ/",
+      "translit": {
+        "bgn_pcgn": "g",
+        "iso9": "g"
+      },
+      "latin_shape_anchor": null,
+      "kind": "new_shape",
+      "false_friend": false,
+      "sound_anchor": {
+        "en": "G (go)",
+        "fr": "G (gare)",
+        "es": "G (gato)"
+      },
+      "example": {
+        "ru": "гора",
+        "bgn_pcgn": "gora",
+        "iso9": "gora",
+        "meaning": {
+          "en": "mountain",
+          "fr": "montagne",
+          "es": "montaña"
+        }
+      },
+      "note": "Cursive г looks like a reversed s / small 2."
+    },
+    {
+      "alphabet_index": 5,
+      "order": 17,
+      "upper": "Д",
+      "lower": "д",
+      "upper_cp": "U+0414",
+      "lower_cp": "U+0434",
+      "name": {
+        "ru": "дэ",
+        "romanized": "de"
+      },
+      "sound_ipa": "/d/",
+      "translit": {
+        "bgn_pcgn": "d",
+        "iso9": "d"
+      },
+      "latin_shape_anchor": null,
+      "kind": "new_shape",
+      "false_friend": false,
+      "sound_anchor": {
+        "en": "D",
+        "fr": "D",
+        "es": "D"
+      },
+      "example": {
+        "ru": "дом",
+        "bgn_pcgn": "dom",
+        "iso9": "dom",
+        "meaning": {
+          "en": "house",
+          "fr": "maison",
+          "es": "casa"
+        }
+      },
+      "note": "Cursive lowercase д looks like Latin g (or ∂)."
+    },
+    {
+      "alphabet_index": 6,
+      "order": 6,
+      "upper": "Е",
+      "lower": "е",
+      "upper_cp": "U+0415",
+      "lower_cp": "U+0435",
+      "name": {
+        "ru": "е",
+        "romanized": "ye"
+      },
+      "sound_ipa": "/je/, /e/ after consonants",
+      "translit": {
+        "bgn_pcgn": "ye / e",
+        "iso9": "e"
+      },
+      "latin_shape_anchor": "E",
+      "kind": "true_friend",
+      "false_friend": false,
+      "sound_anchor": {
+        "en": "YE (yes)",
+        "fr": "IÉ",
+        "es": "YE (yema)"
+      },
+      "example": {
+        "ru": "ель",
+        "bgn_pcgn": "yel’",
+        "iso9": "elʹ",
+        "meaning": {
+          "en": "fir tree",
+          "fr": "sapin",
+          "es": "abeto"
+        }
+      },
+      "note": "Shape matches Latin E, but word-initially and after vowels it is pronounced \"ye\"."
+    },
+    {
+      "alphabet_index": 7,
+      "order": 24,
+      "upper": "Ё",
+      "lower": "ё",
+      "upper_cp": "U+0401",
+      "lower_cp": "U+0451",
+      "name": {
+        "ru": "ё",
+        "romanized": "yo"
+      },
+      "sound_ipa": "/jo/",
+      "translit": {
+        "bgn_pcgn": "yë / ë",
+        "iso9": "ë"
+      },
+      "latin_shape_anchor": "Ë",
+      "kind": "true_friend",
+      "false_friend": false,
+      "sound_anchor": {
+        "en": "YO (yonder)",
+        "fr": "IO",
+        "es": "YO"
+      },
+      "example": {
+        "ru": "ёж",
+        "bgn_pcgn": "yëzh",
+        "iso9": "ëž",
+        "meaning": {
+          "en": "hedgehog",
+          "fr": "hérisson",
+          "es": "erizo"
+        }
+      },
+      "note": "Always stressed. Often printed as е without dots in adult texts; children's and learner texts keep the dots."
+    },
+    {
+      "alphabet_index": 8,
+      "order": 28,
+      "upper": "Ж",
+      "lower": "ж",
+      "upper_cp": "U+0416",
+      "lower_cp": "U+0436",
+      "name": {
+        "ru": "жэ",
+        "romanized": "zhe"
+      },
+      "sound_ipa": "/ʐ/",
+      "translit": {
+        "bgn_pcgn": "zh",
+        "iso9": "ž"
+      },
+      "latin_shape_anchor": null,
+      "kind": "new_shape",
+      "false_friend": false,
+      "sound_anchor": {
+        "en": "S in \"measure\"",
+        "fr": "J (jour)",
+        "es": "(no equivalent; approx. Rioplatense y/ll)"
+      },
+      "example": {
+        "ru": "жук",
+        "bgn_pcgn": "zhuk",
+        "iso9": "žuk",
+        "meaning": {
+          "en": "beetle",
+          "fr": "scarabée",
+          "es": "escarabajo"
+        }
+      }
+    },
+    {
+      "alphabet_index": 9,
+      "order": 19,
+      "upper": "З",
+      "lower": "з",
+      "upper_cp": "U+0417",
+      "lower_cp": "U+0437",
+      "name": {
+        "ru": "зэ",
+        "romanized": "ze"
+      },
+      "sound_ipa": "/z/",
+      "translit": {
+        "bgn_pcgn": "z",
+        "iso9": "z"
+      },
+      "latin_shape_anchor": null,
+      "kind": "new_shape",
+      "false_friend": false,
+      "sound_anchor": {
+        "en": "Z",
+        "fr": "Z",
+        "es": "Z (sonora, approx.)"
+      },
+      "example": {
+        "ru": "зонт",
+        "bgn_pcgn": "zont",
+        "iso9": "zont",
+        "meaning": {
+          "en": "umbrella",
+          "fr": "parapluie",
+          "es": "paraguas"
+        }
+      },
+      "note": "Looks like the digit 3 — a deliberate contrast with Э."
+    },
+    {
+      "alphabet_index": 10,
+      "order": 21,
+      "upper": "И",
+      "lower": "и",
+      "upper_cp": "U+0418",
+      "lower_cp": "U+0438",
+      "name": {
+        "ru": "и",
+        "romanized": "i"
+      },
+      "sound_ipa": "/i/",
+      "translit": {
+        "bgn_pcgn": "i",
+        "iso9": "i"
+      },
+      "latin_shape_anchor": null,
+      "kind": "new_shape",
+      "false_friend": false,
+      "sound_anchor": {
+        "en": "EE (see)",
+        "fr": "I",
+        "es": "I"
+      },
+      "example": {
+        "ru": "игра",
+        "bgn_pcgn": "igra",
+        "iso9": "igra",
+        "meaning": {
+          "en": "game",
+          "fr": "jeu",
+          "es": "juego"
+        }
+      },
+      "note": "Looks like a mirrored N. Cursive и looks like Latin u."
+    },
+    {
+      "alphabet_index": 11,
+      "order": 22,
+      "upper": "Й",
+      "lower": "й",
+      "upper_cp": "U+0419",
+      "lower_cp": "U+0439",
+      "name": {
+        "ru": "и краткое",
+        "romanized": "i kratkoye"
+      },
+      "sound_ipa": "/j/",
+      "translit": {
+        "bgn_pcgn": "y",
+        "iso9": "j"
+      },
+      "latin_shape_anchor": null,
+      "kind": "new_shape",
+      "false_friend": false,
+      "sound_anchor": {
+        "en": "Y (boy)",
+        "fr": "Y / IL (paille)",
+        "es": "Y (rey)"
+      },
+      "example": {
+        "ru": "йогурт",
+        "bgn_pcgn": "yogurt",
+        "iso9": "jogurt",
+        "meaning": {
+          "en": "yogurt",
+          "fr": "yaourt",
+          "es": "yogur"
+        }
+      }
+    },
+    {
+      "alphabet_index": 12,
+      "order": 3,
+      "upper": "К",
+      "lower": "к",
+      "upper_cp": "U+041A",
+      "lower_cp": "U+043A",
+      "name": {
+        "ru": "ка",
+        "romanized": "ka"
+      },
+      "sound_ipa": "/k/",
+      "translit": {
+        "bgn_pcgn": "k",
+        "iso9": "k"
+      },
+      "latin_shape_anchor": "K",
+      "kind": "true_friend",
+      "false_friend": false,
+      "sound_anchor": {
+        "en": "K",
+        "fr": "K",
+        "es": "K / C"
+      },
+      "example": {
+        "ru": "кот",
+        "bgn_pcgn": "kot",
+        "iso9": "kot",
+        "meaning": {
+          "en": "cat (tomcat)",
+          "fr": "chat",
+          "es": "gato"
+        }
+      }
+    },
+    {
+      "alphabet_index": 13,
+      "order": 16,
+      "upper": "Л",
+      "lower": "л",
+      "upper_cp": "U+041B",
+      "lower_cp": "U+043B",
+      "name": {
+        "ru": "эль",
+        "romanized": "el’"
+      },
+      "sound_ipa": "/l/ (often dark [ɫ])",
+      "translit": {
+        "bgn_pcgn": "l",
+        "iso9": "l"
+      },
+      "latin_shape_anchor": null,
+      "kind": "new_shape",
+      "false_friend": false,
+      "sound_anchor": {
+        "en": "L",
+        "fr": "L",
+        "es": "L"
+      },
+      "example": {
+        "ru": "лампа",
+        "bgn_pcgn": "lampa",
+        "iso9": "lampa",
+        "meaning": {
+          "en": "lamp",
+          "fr": "lampe",
+          "es": "lámpara"
+        }
+      },
+      "note": "Cursive л starts with a small hook from the baseline."
+    },
+    {
+      "alphabet_index": 14,
+      "order": 4,
+      "upper": "М",
+      "lower": "м",
+      "upper_cp": "U+041C",
+      "lower_cp": "U+043C",
+      "name": {
+        "ru": "эм",
+        "romanized": "em"
+      },
+      "sound_ipa": "/m/",
+      "translit": {
+        "bgn_pcgn": "m",
+        "iso9": "m"
+      },
+      "latin_shape_anchor": "M",
+      "kind": "true_friend",
+      "false_friend": false,
+      "sound_anchor": {
+        "en": "M",
+        "fr": "M",
+        "es": "M"
+      },
+      "example": {
+        "ru": "мама",
+        "bgn_pcgn": "mama",
+        "iso9": "mama",
+        "meaning": {
+          "en": "mom",
+          "fr": "maman",
+          "es": "mamá"
+        }
+      },
+      "note": "Cursive м, like л, starts with a hook from the baseline."
+    },
+    {
+      "alphabet_index": 15,
+      "order": 8,
+      "upper": "Н",
+      "lower": "н",
+      "upper_cp": "U+041D",
+      "lower_cp": "U+043D",
+      "name": {
+        "ru": "эн",
+        "romanized": "en"
+      },
+      "sound_ipa": "/n/",
+      "translit": {
+        "bgn_pcgn": "n",
+        "iso9": "n"
+      },
+      "latin_shape_anchor": "H",
+      "kind": "false_friend",
+      "false_friend": true,
+      "sound_anchor": {
+        "en": "N",
+        "fr": "N",
+        "es": "N"
+      },
+      "example": {
+        "ru": "нос",
+        "bgn_pcgn": "nos",
+        "iso9": "nos",
+        "meaning": {
+          "en": "nose",
+          "fr": "nez",
+          "es": "nariz"
+        }
+      },
+      "note": "Lowercase print н is a small capital H."
+    },
+    {
+      "alphabet_index": 16,
+      "order": 2,
+      "upper": "О",
+      "lower": "о",
+      "upper_cp": "U+041E",
+      "lower_cp": "U+043E",
+      "name": {
+        "ru": "о",
+        "romanized": "o"
+      },
+      "sound_ipa": "/o/ (unstressed ≈ /a/)",
+      "translit": {
+        "bgn_pcgn": "o",
+        "iso9": "o"
+      },
+      "latin_shape_anchor": "O",
+      "kind": "true_friend",
+      "false_friend": false,
+      "sound_anchor": {
+        "en": "O",
+        "fr": "O",
+        "es": "O"
+      },
+      "example": {
+        "ru": "окно",
+        "bgn_pcgn": "okno",
+        "iso9": "okno",
+        "meaning": {
+          "en": "window",
+          "fr": "fenêtre",
+          "es": "ventana"
+        }
+      }
+    },
+    {
+      "alphabet_index": 17,
+      "order": 14,
+      "upper": "П",
+      "lower": "п",
+      "upper_cp": "U+041F",
+      "lower_cp": "U+043F",
+      "name": {
+        "ru": "пэ",
+        "romanized": "pe"
+      },
+      "sound_ipa": "/p/",
+      "translit": {
+        "bgn_pcgn": "p",
+        "iso9": "p"
+      },
+      "latin_shape_anchor": null,
+      "kind": "new_shape",
+      "false_friend": false,
+      "sound_anchor": {
+        "en": "P",
+        "fr": "P",
+        "es": "P"
+      },
+      "example": {
+        "ru": "папа",
+        "bgn_pcgn": "papa",
+        "iso9": "papa",
+        "meaning": {
+          "en": "dad",
+          "fr": "papa",
+          "es": "papá"
+        }
+      },
+      "note": "Looks like Greek π; cursive п looks like Latin n."
+    },
+    {
+      "alphabet_index": 18,
+      "order": 9,
+      "upper": "Р",
+      "lower": "р",
+      "upper_cp": "U+0420",
+      "lower_cp": "U+0440",
+      "name": {
+        "ru": "эр",
+        "romanized": "er"
+      },
+      "sound_ipa": "/r/ (trill)",
+      "translit": {
+        "bgn_pcgn": "r",
+        "iso9": "r"
+      },
+      "latin_shape_anchor": "P",
+      "kind": "false_friend",
+      "false_friend": true,
+      "sound_anchor": {
+        "en": "R (rolled)",
+        "fr": "R (roulé)",
+        "es": "R / RR"
+      },
+      "example": {
+        "ru": "рука",
+        "bgn_pcgn": "ruka",
+        "iso9": "ruka",
+        "meaning": {
+          "en": "hand / arm",
+          "fr": "main / bras",
+          "es": "mano / brazo"
+        }
+      }
+    },
+    {
+      "alphabet_index": 19,
+      "order": 10,
+      "upper": "С",
+      "lower": "с",
+      "upper_cp": "U+0421",
+      "lower_cp": "U+0441",
+      "name": {
+        "ru": "эс",
+        "romanized": "es"
+      },
+      "sound_ipa": "/s/",
+      "translit": {
+        "bgn_pcgn": "s",
+        "iso9": "s"
+      },
+      "latin_shape_anchor": "C",
+      "kind": "false_friend",
+      "false_friend": true,
+      "sound_anchor": {
+        "en": "S",
+        "fr": "S",
+        "es": "S"
+      },
+      "example": {
+        "ru": "сок",
+        "bgn_pcgn": "sok",
+        "iso9": "sok",
+        "meaning": {
+          "en": "juice",
+          "fr": "jus",
+          "es": "jugo / zumo"
+        }
+      }
+    },
+    {
+      "alphabet_index": 20,
+      "order": 5,
+      "upper": "Т",
+      "lower": "т",
+      "upper_cp": "U+0422",
+      "lower_cp": "U+0442",
+      "name": {
+        "ru": "тэ",
+        "romanized": "te"
+      },
+      "sound_ipa": "/t/",
+      "translit": {
+        "bgn_pcgn": "t",
+        "iso9": "t"
+      },
+      "latin_shape_anchor": "T",
+      "kind": "true_friend",
+      "false_friend": false,
+      "sound_anchor": {
+        "en": "T",
+        "fr": "T",
+        "es": "T"
+      },
+      "example": {
+        "ru": "торт",
+        "bgn_pcgn": "tort",
+        "iso9": "tort",
+        "meaning": {
+          "en": "cake",
+          "fr": "gâteau",
+          "es": "pastel / tarta"
+        }
+      },
+      "note": "Cursive т looks like Latin m (sometimes written with an overline to distinguish)."
+    },
+    {
+      "alphabet_index": 21,
+      "order": 11,
+      "upper": "У",
+      "lower": "у",
+      "upper_cp": "U+0423",
+      "lower_cp": "U+0443",
+      "name": {
+        "ru": "у",
+        "romanized": "u"
+      },
+      "sound_ipa": "/u/",
+      "translit": {
+        "bgn_pcgn": "u",
+        "iso9": "u"
+      },
+      "latin_shape_anchor": "Y",
+      "kind": "false_friend",
+      "false_friend": true,
+      "sound_anchor": {
+        "en": "OO (food)",
+        "fr": "OU",
+        "es": "U"
+      },
+      "example": {
+        "ru": "утка",
+        "bgn_pcgn": "utka",
+        "iso9": "utka",
+        "meaning": {
+          "en": "duck",
+          "fr": "canard",
+          "es": "pato"
+        }
+      }
+    },
+    {
+      "alphabet_index": 22,
+      "order": 25,
+      "upper": "Ф",
+      "lower": "ф",
+      "upper_cp": "U+0424",
+      "lower_cp": "U+0444",
+      "name": {
+        "ru": "эф",
+        "romanized": "ef"
+      },
+      "sound_ipa": "/f/",
+      "translit": {
+        "bgn_pcgn": "f",
+        "iso9": "f"
+      },
+      "latin_shape_anchor": null,
+      "kind": "new_shape",
+      "false_friend": false,
+      "sound_anchor": {
+        "en": "F",
+        "fr": "F",
+        "es": "F"
+      },
+      "example": {
+        "ru": "флаг",
+        "bgn_pcgn": "flag",
+        "iso9": "flag",
+        "meaning": {
+          "en": "flag",
+          "fr": "drapeau",
+          "es": "bandera"
+        }
+      }
+    },
+    {
+      "alphabet_index": 23,
+      "order": 12,
+      "upper": "Х",
+      "lower": "х",
+      "upper_cp": "U+0425",
+      "lower_cp": "U+0445",
+      "name": {
+        "ru": "ха",
+        "romanized": "kha"
+      },
+      "sound_ipa": "/x/",
+      "translit": {
+        "bgn_pcgn": "kh",
+        "iso9": "h"
+      },
+      "latin_shape_anchor": "X",
+      "kind": "false_friend",
+      "false_friend": true,
+      "sound_anchor": {
+        "en": "CH (loch)",
+        "fr": "R (approx., gorge)",
+        "es": "J (jamón)"
+      },
+      "example": {
+        "ru": "хлеб",
+        "bgn_pcgn": "khleb",
+        "iso9": "hleb",
+        "meaning": {
+          "en": "bread",
+          "fr": "pain",
+          "es": "pan"
+        }
+      }
+    },
+    {
+      "alphabet_index": 24,
+      "order": 29,
+      "upper": "Ц",
+      "lower": "ц",
+      "upper_cp": "U+0426",
+      "lower_cp": "U+0446",
+      "name": {
+        "ru": "цэ",
+        "romanized": "tse"
+      },
+      "sound_ipa": "/t͡s/",
+      "translit": {
+        "bgn_pcgn": "ts",
+        "iso9": "c"
+      },
+      "latin_shape_anchor": null,
+      "kind": "new_shape",
+      "false_friend": false,
+      "sound_anchor": {
+        "en": "TS (cats)",
+        "fr": "TS",
+        "es": "TS"
+      },
+      "example": {
+        "ru": "цирк",
+        "bgn_pcgn": "tsirk",
+        "iso9": "cirk",
+        "meaning": {
+          "en": "circus",
+          "fr": "cirque",
+          "es": "circo"
+        }
+      }
+    },
+    {
+      "alphabet_index": 25,
+      "order": 30,
+      "upper": "Ч",
+      "lower": "ч",
+      "upper_cp": "U+0427",
+      "lower_cp": "U+0447",
+      "name": {
+        "ru": "че",
+        "romanized": "che"
+      },
+      "sound_ipa": "/t͡ɕ/",
+      "translit": {
+        "bgn_pcgn": "ch",
+        "iso9": "č"
+      },
+      "latin_shape_anchor": null,
+      "kind": "new_shape",
+      "false_friend": false,
+      "sound_anchor": {
+        "en": "CH (cheese)",
+        "fr": "TCH",
+        "es": "CH"
+      },
+      "example": {
+        "ru": "чай",
+        "bgn_pcgn": "chay",
+        "iso9": "čaj",
+        "meaning": {
+          "en": "tea",
+          "fr": "thé",
+          "es": "té"
+        }
+      },
+      "note": "Looks like a digit 4."
+    },
+    {
+      "alphabet_index": 26,
+      "order": 26,
+      "upper": "Ш",
+      "lower": "ш",
+      "upper_cp": "U+0428",
+      "lower_cp": "U+0448",
+      "name": {
+        "ru": "ша",
+        "romanized": "sha"
+      },
+      "sound_ipa": "/ʂ/",
+      "translit": {
+        "bgn_pcgn": "sh",
+        "iso9": "š"
+      },
+      "latin_shape_anchor": null,
+      "kind": "new_shape",
+      "false_friend": false,
+      "sound_anchor": {
+        "en": "SH",
+        "fr": "CH (chat)",
+        "es": "SH (approx.)"
+      },
+      "example": {
+        "ru": "шапка",
+        "bgn_pcgn": "shapka",
+        "iso9": "šapka",
+        "meaning": {
+          "en": "hat (winter cap)",
+          "fr": "bonnet",
+          "es": "gorro"
+        }
+      },
+      "note": "Cursive ш looks like Latin w (sometimes underlined to distinguish from т)."
+    },
+    {
+      "alphabet_index": 27,
+      "order": 27,
+      "upper": "Щ",
+      "lower": "щ",
+      "upper_cp": "U+0429",
+      "lower_cp": "U+0449",
+      "name": {
+        "ru": "ща",
+        "romanized": "shcha"
+      },
+      "sound_ipa": "/ɕː/",
+      "translit": {
+        "bgn_pcgn": "shch",
+        "iso9": "ŝ"
+      },
+      "latin_shape_anchor": null,
+      "kind": "new_shape",
+      "false_friend": false,
+      "sound_anchor": {
+        "en": "long soft SH (fresh sheep)",
+        "fr": "CH long, doux",
+        "es": "SH larga, suave"
+      },
+      "example": {
+        "ru": "щука",
+        "bgn_pcgn": "shchuka",
+        "iso9": "ŝuka",
+        "meaning": {
+          "en": "pike (fish)",
+          "fr": "brochet",
+          "es": "lucio"
+        }
+      }
+    },
+    {
+      "alphabet_index": 28,
+      "order": 33,
+      "upper": "Ъ",
+      "lower": "ъ",
+      "upper_cp": "U+042A",
+      "lower_cp": "U+044A",
+      "name": {
+        "ru": "твёрдый знак",
+        "romanized": "tvyordyy znak"
+      },
+      "sound_ipa": "(no sound; separates)",
+      "translit": {
+        "bgn_pcgn": "”",
+        "iso9": "ʺ"
+      },
+      "latin_shape_anchor": null,
+      "kind": "sign",
+      "false_friend": false,
+      "sound_anchor": {
+        "en": "(silent)",
+        "fr": "(muet)",
+        "es": "(mudo)"
+      },
+      "example": {
+        "ru": "подъезд",
+        "bgn_pcgn": "pod”yezd",
+        "iso9": "podʺezd",
+        "meaning": {
+          "en": "building entrance",
+          "fr": "entrée d'immeuble",
+          "es": "portal (de un edificio)"
+        }
+      },
+      "note": "Never starts a word; the capital form exists but is practically unused."
+    },
+    {
+      "alphabet_index": 29,
+      "order": 31,
+      "upper": "Ы",
+      "lower": "ы",
+      "upper_cp": "U+042B",
+      "lower_cp": "U+044B",
+      "name": {
+        "ru": "ы",
+        "romanized": "y"
+      },
+      "sound_ipa": "/ɨ/",
+      "translit": {
+        "bgn_pcgn": "y",
+        "iso9": "y"
+      },
+      "latin_shape_anchor": null,
+      "kind": "new_shape",
+      "false_friend": false,
+      "sound_anchor": {
+        "en": "(none; i with tongue pulled back)",
+        "fr": "(aucun)",
+        "es": "(ninguno)"
+      },
+      "example": {
+        "ru": "сыр",
+        "bgn_pcgn": "syr",
+        "iso9": "syr",
+        "meaning": {
+          "en": "cheese",
+          "fr": "fromage",
+          "es": "queso"
+        }
+      },
+      "note": "Never starts a native word."
+    },
+    {
+      "alphabet_index": 30,
+      "order": 32,
+      "upper": "Ь",
+      "lower": "ь",
+      "upper_cp": "U+042C",
+      "lower_cp": "U+044C",
+      "name": {
+        "ru": "мягкий знак",
+        "romanized": "myagkiy znak"
+      },
+      "sound_ipa": "(no sound; softens previous consonant)",
+      "translit": {
+        "bgn_pcgn": "’",
+        "iso9": "ʹ"
+      },
+      "latin_shape_anchor": null,
+      "kind": "sign",
+      "false_friend": false,
+      "sound_anchor": {
+        "en": "(silent)",
+        "fr": "(muet)",
+        "es": "(mudo)"
+      },
+      "example": {
+        "ru": "соль",
+        "bgn_pcgn": "sol’",
+        "iso9": "solʹ",
+        "meaning": {
+          "en": "salt",
+          "fr": "sel",
+          "es": "sal"
+        }
+      },
+      "note": "Never starts a word. Looks like a lowercase b without the ascender: contrast with б and ы."
+    },
+    {
+      "alphabet_index": 31,
+      "order": 20,
+      "upper": "Э",
+      "lower": "э",
+      "upper_cp": "U+042D",
+      "lower_cp": "U+044D",
+      "name": {
+        "ru": "э",
+        "romanized": "e"
+      },
+      "sound_ipa": "/e/",
+      "translit": {
+        "bgn_pcgn": "e",
+        "iso9": "è"
+      },
+      "latin_shape_anchor": null,
+      "kind": "new_shape",
+      "false_friend": false,
+      "sound_anchor": {
+        "en": "E (bed)",
+        "fr": "È",
+        "es": "E"
+      },
+      "example": {
+        "ru": "эхо",
+        "bgn_pcgn": "ekho",
+        "iso9": "èho",
+        "meaning": {
+          "en": "echo",
+          "fr": "écho",
+          "es": "eco"
+        }
+      },
+      "note": "Mirror of З."
+    },
+    {
+      "alphabet_index": 32,
+      "order": 23,
+      "upper": "Ю",
+      "lower": "ю",
+      "upper_cp": "U+042E",
+      "lower_cp": "U+044E",
+      "name": {
+        "ru": "ю",
+        "romanized": "yu"
+      },
+      "sound_ipa": "/ju/",
+      "translit": {
+        "bgn_pcgn": "yu",
+        "iso9": "û"
+      },
+      "latin_shape_anchor": null,
+      "kind": "new_shape",
+      "false_friend": false,
+      "sound_anchor": {
+        "en": "YOU",
+        "fr": "IOU",
+        "es": "YU"
+      },
+      "example": {
+        "ru": "юбка",
+        "bgn_pcgn": "yubka",
+        "iso9": "ûbka",
+        "meaning": {
+          "en": "skirt",
+          "fr": "jupe",
+          "es": "falda"
+        }
+      }
+    },
+    {
+      "alphabet_index": 33,
+      "order": 13,
+      "upper": "Я",
+      "lower": "я",
+      "upper_cp": "U+042F",
+      "lower_cp": "U+044F",
+      "name": {
+        "ru": "я",
+        "romanized": "ya"
+      },
+      "sound_ipa": "/ja/",
+      "translit": {
+        "bgn_pcgn": "ya",
+        "iso9": "â"
+      },
+      "latin_shape_anchor": "R",
+      "kind": "false_friend",
+      "false_friend": true,
+      "sound_anchor": {
+        "en": "YA (yard)",
+        "fr": "IA",
+        "es": "YA"
+      },
+      "example": {
+        "ru": "яблоко",
+        "bgn_pcgn": "yabloko",
+        "iso9": "âbloko",
+        "meaning": {
+          "en": "apple",
+          "fr": "pomme",
+          "es": "manzana"
+        }
+      },
+      "note": "Looks like a mirrored R."
+    }
+  ]
+}

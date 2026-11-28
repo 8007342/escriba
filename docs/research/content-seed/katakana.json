@@ -1,0 +1,2880 @@
+{
+  "meta": {
+    "ref_sound": "Nearest sound for an English, French or Spanish speaker; approximate.",
+    "direction": "ltr (or vertical ttb)",
+    "language": "ja",
+    "romanization": "Modified Hepburn (macrons for long vowels: ō, ū). を = \"o\" (romaji_alt \"wo\"); ん = n.",
+    "script": "katakana",
+    "stroke_counts": "Standard Japanese school (kyōiku) counts. stroke_count_variant gives a common alternative where fonts/teachers differ. Yōon stroke counts are the sum of both kana (stroke_count_is_sum).",
+    "teaching_order": "Gojūon rows (a, ka, sa, ta, na, ha, ma, ya, ra, wa), then dakuten/handakuten, sokuon, then yōon.",
+    "usage": "Loanwords, foreign names, emphasis, onomatopoeia. Extended combinations for foreign sounds (ファ ティ ウィ ヴ …) are not included yet.",
+    "version": 1
+  },
+  "kana_list": [
+    {
+      "id": "katakana_a",
+      "order": 1,
+      "gojuon_index": 1,
+      "char": "ア",
+      "cp": "U+30A2",
+      "romaji": "a",
+      "row": "a",
+      "extended": false,
+      "stroke_count": 2,
+      "ref_sound": {
+        "en": "a (father)",
+        "fr": "a",
+        "es": "a"
+      },
+      "example": {
+        "romaji": "aisu",
+        "kana": "アイス",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "ice cream",
+          "fr": "glace",
+          "es": "helado"
+        }
+      },
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_i",
+      "order": 2,
+      "gojuon_index": 2,
+      "char": "イ",
+      "cp": "U+30A4",
+      "romaji": "i",
+      "row": "a",
+      "extended": false,
+      "stroke_count": 2,
+      "ref_sound": {
+        "en": "ee (see)",
+        "fr": "i",
+        "es": "i"
+      },
+      "example": {
+        "romaji": "inku",
+        "kana": "インク",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "ink",
+          "fr": "encre",
+          "es": "tinta"
+        }
+      },
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_u",
+      "order": 3,
+      "gojuon_index": 3,
+      "char": "ウ",
+      "cp": "U+30A6",
+      "romaji": "u",
+      "row": "a",
+      "extended": false,
+      "stroke_count": 3,
+      "ref_sound": {
+        "en": "oo (book), lips unrounded",
+        "fr": "ou",
+        "es": "u"
+      },
+      "example": {
+        "romaji": "ūru",
+        "kana": "ウール",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "wool",
+          "fr": "laine",
+          "es": "lana"
+        }
+      },
+      "confusable_with": ["ワ", "フ"]
+    },
+    {
+      "id": "katakana_e",
+      "order": 4,
+      "gojuon_index": 4,
+      "char": "エ",
+      "cp": "U+30A8",
+      "romaji": "e",
+      "row": "a",
+      "extended": false,
+      "stroke_count": 3,
+      "ref_sound": {
+        "en": "e (bed)",
+        "fr": "é",
+        "es": "e"
+      },
+      "example": {
+        "romaji": "eakon",
+        "kana": "エアコン",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "air conditioner",
+          "fr": "climatiseur",
+          "es": "aire acondicionado"
+        }
+      },
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_o",
+      "order": 5,
+      "gojuon_index": 5,
+      "char": "オ",
+      "cp": "U+30AA",
+      "romaji": "o",
+      "row": "a",
+      "extended": false,
+      "stroke_count": 3,
+      "ref_sound": {
+        "en": "o (more, short)",
+        "fr": "o",
+        "es": "o"
+      },
+      "example": {
+        "romaji": "orenji",
+        "kana": "オレンジ",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "orange",
+          "fr": "orange",
+          "es": "naranja"
+        }
+      },
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_ka",
+      "order": 6,
+      "gojuon_index": 6,
+      "char": "カ",
+      "cp": "U+30AB",
+      "romaji": "ka",
+      "row": "ka",
+      "extended": false,
+      "stroke_count": 2,
+      "ref_sound": {
+        "en": "k + a (father)",
+        "fr": "k + a",
+        "es": "k / c + a"
+      },
+      "example": {
+        "romaji": "kamera",
+        "kana": "カメラ",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "camera",
+          "fr": "appareil photo",
+          "es": "cámara"
+        }
+      },
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_ki",
+      "order": 7,
+      "gojuon_index": 7,
+      "char": "キ",
+      "cp": "U+30AD",
+      "romaji": "ki",
+      "row": "ka",
+      "extended": false,
+      "stroke_count": 3,
+      "ref_sound": {
+        "en": "k + ee (see)",
+        "fr": "k + i",
+        "es": "k / c + i"
+      },
+      "example": {
+        "romaji": "kiui",
+        "kana": "キウイ",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "kiwi",
+          "fr": "kiwi",
+          "es": "kiwi"
+        }
+      },
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_ku",
+      "order": 8,
+      "gojuon_index": 8,
+      "char": "ク",
+      "cp": "U+30AF",
+      "romaji": "ku",
+      "row": "ka",
+      "extended": false,
+      "stroke_count": 2,
+      "ref_sound": {
+        "en": "k + oo (book), lips unrounded",
+        "fr": "k + ou",
+        "es": "k / c + u"
+      },
+      "example": {
+        "romaji": "kurasu",
+        "kana": "クラス",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "class",
+          "fr": "classe",
+          "es": "clase"
+        }
+      },
+      "confusable_with": ["ケ", "タ"]
+    },
+    {
+      "id": "katakana_ke",
+      "order": 9,
+      "gojuon_index": 9,
+      "char": "ケ",
+      "cp": "U+30B1",
+      "romaji": "ke",
+      "row": "ka",
+      "extended": false,
+      "stroke_count": 3,
+      "ref_sound": {
+        "en": "k + e (bed)",
+        "fr": "k + é",
+        "es": "k / c + e"
+      },
+      "example": {
+        "romaji": "kēki",
+        "kana": "ケーキ",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "cake",
+          "fr": "gâteau",
+          "es": "pastel"
+        }
+      },
+      "confusable_with": ["ク", "タ"]
+    },
+    {
+      "id": "katakana_ko",
+      "order": 10,
+      "gojuon_index": 10,
+      "char": "コ",
+      "cp": "U+30B3",
+      "romaji": "ko",
+      "row": "ka",
+      "extended": false,
+      "stroke_count": 2,
+      "ref_sound": {
+        "en": "k + o (more, short)",
+        "fr": "k + o",
+        "es": "k / c + o"
+      },
+      "example": {
+        "romaji": "kōhī",
+        "kana": "コーヒー",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "coffee",
+          "fr": "café",
+          "es": "café"
+        }
+      },
+      "confusable_with": ["ユ", "ロ"]
+    },
+    {
+      "id": "katakana_sa",
+      "order": 11,
+      "gojuon_index": 11,
+      "char": "サ",
+      "cp": "U+30B5",
+      "romaji": "sa",
+      "row": "sa",
+      "extended": false,
+      "stroke_count": 3,
+      "ref_sound": {
+        "en": "s + a (father)",
+        "fr": "s + a",
+        "es": "s + a"
+      },
+      "example": {
+        "romaji": "sarada",
+        "kana": "サラダ",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "salad",
+          "fr": "salade",
+          "es": "ensalada"
+        }
+      },
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_shi",
+      "order": 12,
+      "gojuon_index": 12,
+      "char": "シ",
+      "cp": "U+30B7",
+      "romaji": "shi",
+      "row": "sa",
+      "extended": false,
+      "stroke_count": 3,
+      "ref_sound": {
+        "en": "sh + ee (see)",
+        "fr": "ch + i",
+        "es": "sh (≈ ch suave) + i"
+      },
+      "example": {
+        "romaji": "shatsu",
+        "kana": "シャツ",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "shirt",
+          "fr": "chemise",
+          "es": "camisa"
+        }
+      },
+      "confusable_with": ["ツ"]
+    },
+    {
+      "id": "katakana_su",
+      "order": 13,
+      "gojuon_index": 13,
+      "char": "ス",
+      "cp": "U+30B9",
+      "romaji": "su",
+      "row": "sa",
+      "extended": false,
+      "stroke_count": 2,
+      "ref_sound": {
+        "en": "s + oo (book), lips unrounded",
+        "fr": "s + ou",
+        "es": "s + u"
+      },
+      "example": {
+        "romaji": "sūpu",
+        "kana": "スープ",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "soup",
+          "fr": "soupe",
+          "es": "sopa"
+        }
+      },
+      "confusable_with": ["ヌ"]
+    },
+    {
+      "id": "katakana_se",
+      "order": 14,
+      "gojuon_index": 14,
+      "char": "セ",
+      "cp": "U+30BB",
+      "romaji": "se",
+      "row": "sa",
+      "extended": false,
+      "stroke_count": 2,
+      "ref_sound": {
+        "en": "s + e (bed)",
+        "fr": "s + é",
+        "es": "s + e"
+      },
+      "example": {
+        "romaji": "sētā",
+        "kana": "セーター",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "sweater",
+          "fr": "pull",
+          "es": "suéter"
+        }
+      },
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_so",
+      "order": 15,
+      "gojuon_index": 15,
+      "char": "ソ",
+      "cp": "U+30BD",
+      "romaji": "so",
+      "row": "sa",
+      "extended": false,
+      "stroke_count": 2,
+      "ref_sound": {
+        "en": "s + o (more, short)",
+        "fr": "s + o",
+        "es": "s + o"
+      },
+      "example": {
+        "romaji": "sofa",
+        "kana": "ソファ",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "sofa",
+          "fr": "canapé",
+          "es": "sofá"
+        }
+      },
+      "confusable_with": ["ン"]
+    },
+    {
+      "id": "katakana_ta",
+      "order": 16,
+      "gojuon_index": 16,
+      "char": "タ",
+      "cp": "U+30BF",
+      "romaji": "ta",
+      "row": "ta",
+      "extended": false,
+      "stroke_count": 3,
+      "ref_sound": {
+        "en": "t + a (father)",
+        "fr": "t + a",
+        "es": "t + a"
+      },
+      "example": {
+        "romaji": "takushī",
+        "kana": "タクシー",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "taxi",
+          "fr": "taxi",
+          "es": "taxi"
+        }
+      },
+      "confusable_with": ["ク", "ケ"]
+    },
+    {
+      "id": "katakana_chi",
+      "order": 17,
+      "gojuon_index": 17,
+      "char": "チ",
+      "cp": "U+30C1",
+      "romaji": "chi",
+      "row": "ta",
+      "extended": false,
+      "stroke_count": 3,
+      "ref_sound": {
+        "en": "ch + ee (see)",
+        "fr": "tch + i",
+        "es": "ch + i"
+      },
+      "example": {
+        "romaji": "chīzu",
+        "kana": "チーズ",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "cheese",
+          "fr": "fromage",
+          "es": "queso"
+        }
+      },
+      "confusable_with": ["テ"]
+    },
+    {
+      "id": "katakana_tsu",
+      "order": 18,
+      "gojuon_index": 18,
+      "char": "ツ",
+      "cp": "U+30C4",
+      "romaji": "tsu",
+      "row": "ta",
+      "extended": false,
+      "stroke_count": 3,
+      "ref_sound": {
+        "en": "ts (cats) + oo (book), lips unrounded",
+        "fr": "ts + ou",
+        "es": "ts + u"
+      },
+      "example": {
+        "romaji": "tsuā",
+        "kana": "ツアー",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "tour",
+          "fr": "circuit",
+          "es": "tour"
+        }
+      },
+      "confusable_with": ["シ"]
+    },
+    {
+      "id": "katakana_te",
+      "order": 19,
+      "gojuon_index": 19,
+      "char": "テ",
+      "cp": "U+30C6",
+      "romaji": "te",
+      "row": "ta",
+      "extended": false,
+      "stroke_count": 3,
+      "ref_sound": {
+        "en": "t + e (bed)",
+        "fr": "t + é",
+        "es": "t + e"
+      },
+      "example": {
+        "romaji": "terebi",
+        "kana": "テレビ",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "television",
+          "fr": "télévision",
+          "es": "televisión"
+        }
+      },
+      "confusable_with": ["チ"]
+    },
+    {
+      "id": "katakana_to",
+      "order": 20,
+      "gojuon_index": 20,
+      "char": "ト",
+      "cp": "U+30C8",
+      "romaji": "to",
+      "row": "ta",
+      "extended": false,
+      "stroke_count": 2,
+      "ref_sound": {
+        "en": "t + o (more, short)",
+        "fr": "t + o",
+        "es": "t + o"
+      },
+      "example": {
+        "romaji": "tomato",
+        "kana": "トマト",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "tomato",
+          "fr": "tomate",
+          "es": "tomate"
+        }
+      },
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_na",
+      "order": 21,
+      "gojuon_index": 21,
+      "char": "ナ",
+      "cp": "U+30CA",
+      "romaji": "na",
+      "row": "na",
+      "extended": false,
+      "stroke_count": 2,
+      "ref_sound": {
+        "en": "n + a (father)",
+        "fr": "n + a",
+        "es": "n + a"
+      },
+      "example": {
+        "romaji": "naifu",
+        "kana": "ナイフ",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "knife",
+          "fr": "couteau",
+          "es": "cuchillo"
+        }
+      },
+      "confusable_with": ["メ", "ノ"]
+    },
+    {
+      "id": "katakana_ni",
+      "order": 22,
+      "gojuon_index": 22,
+      "char": "ニ",
+      "cp": "U+30CB",
+      "romaji": "ni",
+      "row": "na",
+      "extended": false,
+      "stroke_count": 2,
+      "ref_sound": {
+        "en": "n + ee (see)",
+        "fr": "n + i",
+        "es": "n + i"
+      },
+      "example": {
+        "romaji": "tenisu",
+        "kana": "テニス",
+        "kanji": null,
+        "position": "contains",
+        "meaning": {
+          "en": "tennis",
+          "fr": "tennis",
+          "es": "tenis"
+        }
+      },
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_nu",
+      "order": 23,
+      "gojuon_index": 23,
+      "char": "ヌ",
+      "cp": "U+30CC",
+      "romaji": "nu",
+      "row": "na",
+      "extended": false,
+      "stroke_count": 2,
+      "ref_sound": {
+        "en": "n + oo (book), lips unrounded",
+        "fr": "n + ou",
+        "es": "n + u"
+      },
+      "example": {
+        "romaji": "kanū",
+        "kana": "カヌー",
+        "kanji": null,
+        "position": "contains",
+        "meaning": {
+          "en": "canoe",
+          "fr": "canoë",
+          "es": "canoa"
+        }
+      },
+      "confusable_with": ["ス"]
+    },
+    {
+      "id": "katakana_ne",
+      "order": 24,
+      "gojuon_index": 24,
+      "char": "ネ",
+      "cp": "U+30CD",
+      "romaji": "ne",
+      "row": "na",
+      "extended": false,
+      "stroke_count": 4,
+      "ref_sound": {
+        "en": "n + e (bed)",
+        "fr": "n + é",
+        "es": "n + e"
+      },
+      "example": {
+        "romaji": "nekutai",
+        "kana": "ネクタイ",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "necktie",
+          "fr": "cravate",
+          "es": "corbata"
+        }
+      },
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_no",
+      "order": 25,
+      "gojuon_index": 25,
+      "char": "ノ",
+      "cp": "U+30CE",
+      "romaji": "no",
+      "row": "na",
+      "extended": false,
+      "stroke_count": 1,
+      "ref_sound": {
+        "en": "n + o (more, short)",
+        "fr": "n + o",
+        "es": "n + o"
+      },
+      "example": {
+        "romaji": "nōto",
+        "kana": "ノート",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "notebook",
+          "fr": "cahier",
+          "es": "cuaderno"
+        }
+      },
+      "confusable_with": ["ナ", "メ"]
+    },
+    {
+      "id": "katakana_ha",
+      "order": 26,
+      "gojuon_index": 26,
+      "char": "ハ",
+      "cp": "U+30CF",
+      "romaji": "ha",
+      "row": "ha",
+      "extended": false,
+      "stroke_count": 2,
+      "ref_sound": {
+        "en": "h + a (father)",
+        "fr": "h (aspiré) + a",
+        "es": "j suave + a"
+      },
+      "example": {
+        "romaji": "hanbāgā",
+        "kana": "ハンバーガー",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "hamburger",
+          "fr": "hamburger",
+          "es": "hamburguesa"
+        }
+      },
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_hi",
+      "order": 27,
+      "gojuon_index": 27,
+      "char": "ヒ",
+      "cp": "U+30D2",
+      "romaji": "hi",
+      "row": "ha",
+      "extended": false,
+      "stroke_count": 2,
+      "ref_sound": {
+        "en": "h + ee (see)",
+        "fr": "h (aspiré) + i",
+        "es": "j suave + i"
+      },
+      "example": {
+        "romaji": "hītā",
+        "kana": "ヒーター",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "heater",
+          "fr": "radiateur",
+          "es": "calefactor"
+        }
+      },
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_fu",
+      "order": 28,
+      "gojuon_index": 28,
+      "char": "フ",
+      "cp": "U+30D5",
+      "romaji": "fu",
+      "row": "ha",
+      "extended": false,
+      "stroke_count": 1,
+      "ref_sound": {
+        "en": "soft f / h (lips barely touch) + oo (book), lips unrounded",
+        "fr": "f doux + ou",
+        "es": "f suave + u"
+      },
+      "example": {
+        "romaji": "fōku",
+        "kana": "フォーク",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "fork",
+          "fr": "fourchette",
+          "es": "tenedor"
+        }
+      },
+      "confusable_with": ["ウ", "ワ"],
+      "note": "Between English f and h: blow gently through barely-touching lips."
+    },
+    {
+      "id": "katakana_he",
+      "order": 29,
+      "gojuon_index": 29,
+      "char": "ヘ",
+      "cp": "U+30D8",
+      "romaji": "he",
+      "row": "ha",
+      "extended": false,
+      "stroke_count": 1,
+      "ref_sound": {
+        "en": "h + e (bed)",
+        "fr": "h (aspiré) + é",
+        "es": "j suave + e"
+      },
+      "example": {
+        "romaji": "herikoputā",
+        "kana": "ヘリコプター",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "helicopter",
+          "fr": "hélicoptère",
+          "es": "helicóptero"
+        }
+      },
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_ho",
+      "order": 30,
+      "gojuon_index": 30,
+      "char": "ホ",
+      "cp": "U+30DB",
+      "romaji": "ho",
+      "row": "ha",
+      "extended": false,
+      "stroke_count": 4,
+      "ref_sound": {
+        "en": "h + o (more, short)",
+        "fr": "h (aspiré) + o",
+        "es": "j suave + o"
+      },
+      "example": {
+        "romaji": "hoteru",
+        "kana": "ホテル",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "hotel",
+          "fr": "hôtel",
+          "es": "hotel"
+        }
+      },
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_ma",
+      "order": 31,
+      "gojuon_index": 31,
+      "char": "マ",
+      "cp": "U+30DE",
+      "romaji": "ma",
+      "row": "ma",
+      "extended": false,
+      "stroke_count": 2,
+      "ref_sound": {
+        "en": "m + a (father)",
+        "fr": "m + a",
+        "es": "m + a"
+      },
+      "example": {
+        "romaji": "masuku",
+        "kana": "マスク",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "mask",
+          "fr": "masque",
+          "es": "mascarilla"
+        }
+      },
+      "confusable_with": ["ム"]
+    },
+    {
+      "id": "katakana_mi",
+      "order": 32,
+      "gojuon_index": 32,
+      "char": "ミ",
+      "cp": "U+30DF",
+      "romaji": "mi",
+      "row": "ma",
+      "extended": false,
+      "stroke_count": 3,
+      "ref_sound": {
+        "en": "m + ee (see)",
+        "fr": "m + i",
+        "es": "m + i"
+      },
+      "example": {
+        "romaji": "miruku",
+        "kana": "ミルク",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "milk",
+          "fr": "lait",
+          "es": "leche"
+        }
+      },
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_mu",
+      "order": 33,
+      "gojuon_index": 33,
+      "char": "ム",
+      "cp": "U+30E0",
+      "romaji": "mu",
+      "row": "ma",
+      "extended": false,
+      "stroke_count": 2,
+      "ref_sound": {
+        "en": "m + oo (book), lips unrounded",
+        "fr": "m + ou",
+        "es": "m + u"
+      },
+      "example": {
+        "romaji": "gēmu",
+        "kana": "ゲーム",
+        "kanji": null,
+        "position": "contains",
+        "meaning": {
+          "en": "game",
+          "fr": "jeu",
+          "es": "juego"
+        }
+      },
+      "confusable_with": ["マ"]
+    },
+    {
+      "id": "katakana_me",
+      "order": 34,
+      "gojuon_index": 34,
+      "char": "メ",
+      "cp": "U+30E1",
+      "romaji": "me",
+      "row": "ma",
+      "extended": false,
+      "stroke_count": 2,
+      "ref_sound": {
+        "en": "m + e (bed)",
+        "fr": "m + é",
+        "es": "m + e"
+      },
+      "example": {
+        "romaji": "meron",
+        "kana": "メロン",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "melon",
+          "fr": "melon",
+          "es": "melón"
+        }
+      },
+      "confusable_with": ["ナ", "ノ"]
+    },
+    {
+      "id": "katakana_mo",
+      "order": 35,
+      "gojuon_index": 35,
+      "char": "モ",
+      "cp": "U+30E2",
+      "romaji": "mo",
+      "row": "ma",
+      "extended": false,
+      "stroke_count": 3,
+      "ref_sound": {
+        "en": "m + o (more, short)",
+        "fr": "m + o",
+        "es": "m + o"
+      },
+      "example": {
+        "romaji": "memo",
+        "kana": "メモ",
+        "kanji": null,
+        "position": "contains",
+        "meaning": {
+          "en": "memo, note",
+          "fr": "note",
+          "es": "nota"
+        }
+      },
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_ya",
+      "order": 36,
+      "gojuon_index": 36,
+      "char": "ヤ",
+      "cp": "U+30E4",
+      "romaji": "ya",
+      "row": "ya",
+      "extended": false,
+      "stroke_count": 2,
+      "ref_sound": {
+        "en": "y (yes) + a (father)",
+        "fr": "y / ill + a",
+        "es": "y + a"
+      },
+      "example": {
+        "romaji": "taiya",
+        "kana": "タイヤ",
+        "kanji": null,
+        "position": "contains",
+        "meaning": {
+          "en": "tyre",
+          "fr": "pneu",
+          "es": "neumático"
+        }
+      },
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_yu",
+      "order": 37,
+      "gojuon_index": 37,
+      "char": "ユ",
+      "cp": "U+30E6",
+      "romaji": "yu",
+      "row": "ya",
+      "extended": false,
+      "stroke_count": 2,
+      "ref_sound": {
+        "en": "y (yes) + oo (book), lips unrounded",
+        "fr": "y / ill + ou",
+        "es": "y + u"
+      },
+      "example": {
+        "romaji": "yunifōmu",
+        "kana": "ユニフォーム",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "uniform",
+          "fr": "uniforme",
+          "es": "uniforme"
+        }
+      },
+      "confusable_with": ["コ", "ロ"]
+    },
+    {
+      "id": "katakana_yo",
+      "order": 38,
+      "gojuon_index": 38,
+      "char": "ヨ",
+      "cp": "U+30E8",
+      "romaji": "yo",
+      "row": "ya",
+      "extended": false,
+      "stroke_count": 3,
+      "ref_sound": {
+        "en": "y (yes) + o (more, short)",
+        "fr": "y / ill + o",
+        "es": "y + o"
+      },
+      "example": {
+        "romaji": "yōguruto",
+        "kana": "ヨーグルト",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "yogurt",
+          "fr": "yaourt",
+          "es": "yogur"
+        }
+      },
+      "confusable_with": ["ヲ"]
+    },
+    {
+      "id": "katakana_ra",
+      "order": 39,
+      "gojuon_index": 39,
+      "char": "ラ",
+      "cp": "U+30E9",
+      "romaji": "ra",
+      "row": "ra",
+      "extended": false,
+      "stroke_count": 2,
+      "ref_sound": {
+        "en": "tapped r (US \"better\") + a (father)",
+        "fr": "r battu (≈ l/d) + a",
+        "es": "r simple (pero) + a"
+      },
+      "example": {
+        "romaji": "rajio",
+        "kana": "ラジオ",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "radio",
+          "fr": "radio",
+          "es": "radio"
+        }
+      },
+      "confusable_with": [],
+      "note": "Japanese r is a single tap, between English r, l and d."
+    },
+    {
+      "id": "katakana_ri",
+      "order": 40,
+      "gojuon_index": 40,
+      "char": "リ",
+      "cp": "U+30EA",
+      "romaji": "ri",
+      "row": "ra",
+      "extended": false,
+      "stroke_count": 2,
+      "ref_sound": {
+        "en": "tapped r (US \"better\") + ee (see)",
+        "fr": "r battu (≈ l/d) + i",
+        "es": "r simple (pero) + i"
+      },
+      "example": {
+        "romaji": "ribon",
+        "kana": "リボン",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "ribbon",
+          "fr": "ruban",
+          "es": "cinta"
+        }
+      },
+      "confusable_with": [],
+      "note": "Japanese r is a single tap, between English r, l and d."
+    },
+    {
+      "id": "katakana_ru",
+      "order": 41,
+      "gojuon_index": 41,
+      "char": "ル",
+      "cp": "U+30EB",
+      "romaji": "ru",
+      "row": "ra",
+      "extended": false,
+      "stroke_count": 2,
+      "ref_sound": {
+        "en": "tapped r (US \"better\") + oo (book), lips unrounded",
+        "fr": "r battu (≈ l/d) + ou",
+        "es": "r simple (pero) + u"
+      },
+      "example": {
+        "romaji": "rūru",
+        "kana": "ルール",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "rule",
+          "fr": "règle",
+          "es": "regla"
+        }
+      },
+      "confusable_with": [],
+      "note": "Japanese r is a single tap, between English r, l and d."
+    },
+    {
+      "id": "katakana_re",
+      "order": 42,
+      "gojuon_index": 42,
+      "char": "レ",
+      "cp": "U+30EC",
+      "romaji": "re",
+      "row": "ra",
+      "extended": false,
+      "stroke_count": 1,
+      "ref_sound": {
+        "en": "tapped r (US \"better\") + e (bed)",
+        "fr": "r battu (≈ l/d) + é",
+        "es": "r simple (pero) + e"
+      },
+      "example": {
+        "romaji": "remon",
+        "kana": "レモン",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "lemon",
+          "fr": "citron",
+          "es": "limón"
+        }
+      },
+      "confusable_with": [],
+      "note": "Japanese r is a single tap, between English r, l and d."
+    },
+    {
+      "id": "katakana_ro",
+      "order": 43,
+      "gojuon_index": 43,
+      "char": "ロ",
+      "cp": "U+30ED",
+      "romaji": "ro",
+      "row": "ra",
+      "extended": false,
+      "stroke_count": 3,
+      "ref_sound": {
+        "en": "tapped r (US \"better\") + o (more, short)",
+        "fr": "r battu (≈ l/d) + o",
+        "es": "r simple (pero) + o"
+      },
+      "example": {
+        "romaji": "robotto",
+        "kana": "ロボット",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "robot",
+          "fr": "robot",
+          "es": "robot"
+        }
+      },
+      "confusable_with": ["コ", "ユ"],
+      "note": "Japanese r is a single tap, between English r, l and d."
+    },
+    {
+      "id": "katakana_wa",
+      "order": 44,
+      "gojuon_index": 44,
+      "char": "ワ",
+      "cp": "U+30EF",
+      "romaji": "wa",
+      "row": "wa",
+      "extended": false,
+      "stroke_count": 2,
+      "ref_sound": {
+        "en": "w + a (father)",
+        "fr": "ou + a",
+        "es": "u (hueso) + a"
+      },
+      "example": {
+        "romaji": "wain",
+        "kana": "ワイン",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "wine",
+          "fr": "vin",
+          "es": "vino"
+        }
+      },
+      "confusable_with": ["ウ", "フ"]
+    },
+    {
+      "id": "katakana_o_wo",
+      "order": 45,
+      "gojuon_index": 45,
+      "char": "ヲ",
+      "cp": "U+30F2",
+      "romaji": "o",
+      "romaji_alt": "wo",
+      "row": "wa",
+      "extended": false,
+      "stroke_count": 3,
+      "ref_sound": {
+        "en": "w + o (more, short)",
+        "fr": "ou + o",
+        "es": "u (hueso) + o"
+      },
+      "example": null,
+      "confusable_with": ["ヨ"],
+      "note": "Very rare in modern katakana; taught for completeness only."
+    },
+    {
+      "id": "katakana_n",
+      "order": 46,
+      "gojuon_index": 46,
+      "char": "ン",
+      "cp": "U+30F3",
+      "romaji": "n",
+      "row": "na",
+      "extended": false,
+      "stroke_count": 2,
+      "ref_sound": {
+        "en": "n / ng (syllable-final)",
+        "fr": "n (nasale)",
+        "es": "n"
+      },
+      "example": {
+        "romaji": "pan",
+        "kana": "パン",
+        "kanji": null,
+        "position": "contains",
+        "meaning": {
+          "en": "bread",
+          "fr": "pain",
+          "es": "pan"
+        }
+      },
+      "confusable_with": ["ソ"],
+      "note": "Syllabic n; never starts a word. Romanised n' before a vowel or y (e.g. kin'en)."
+    },
+    {
+      "id": "katakana_ga",
+      "order": 47,
+      "char": "ガ",
+      "cp": "U+30AC",
+      "romaji": "ga",
+      "extended": true,
+      "base": "カ",
+      "diacritic": "dakuten",
+      "stroke_count": 4,
+      "ref_sound": {
+        "en": "g (go) + a (father)",
+        "fr": "g (gare) + a",
+        "es": "g (gato) + a"
+      },
+      "example": {
+        "romaji": "gamu",
+        "kana": "ガム",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "chewing gum",
+          "fr": "chewing-gum",
+          "es": "chicle"
+        }
+      },
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_gi",
+      "order": 48,
+      "char": "ギ",
+      "cp": "U+30AE",
+      "romaji": "gi",
+      "extended": true,
+      "base": "キ",
+      "diacritic": "dakuten",
+      "stroke_count": 5,
+      "ref_sound": {
+        "en": "g (go) + ee (see)",
+        "fr": "g (gare) + i",
+        "es": "g (gato) + i"
+      },
+      "example": {
+        "romaji": "gitā",
+        "kana": "ギター",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "guitar",
+          "fr": "guitare",
+          "es": "guitarra"
+        }
+      },
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_gu",
+      "order": 49,
+      "char": "グ",
+      "cp": "U+30B0",
+      "romaji": "gu",
+      "extended": true,
+      "base": "ク",
+      "diacritic": "dakuten",
+      "stroke_count": 4,
+      "ref_sound": {
+        "en": "g (go) + oo (book), lips unrounded",
+        "fr": "g (gare) + ou",
+        "es": "g (gato) + u"
+      },
+      "example": {
+        "romaji": "gurasu",
+        "kana": "グラス",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "(drinking) glass",
+          "fr": "verre",
+          "es": "vaso"
+        }
+      },
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_ge",
+      "order": 50,
+      "char": "ゲ",
+      "cp": "U+30B2",
+      "romaji": "ge",
+      "extended": true,
+      "base": "ケ",
+      "diacritic": "dakuten",
+      "stroke_count": 5,
+      "ref_sound": {
+        "en": "g (go) + e (bed)",
+        "fr": "g (gare) + é",
+        "es": "g (gato) + e"
+      },
+      "example": {
+        "romaji": "gēmu",
+        "kana": "ゲーム",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "game",
+          "fr": "jeu",
+          "es": "juego"
+        }
+      },
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_go",
+      "order": 51,
+      "char": "ゴ",
+      "cp": "U+30B4",
+      "romaji": "go",
+      "extended": true,
+      "base": "コ",
+      "diacritic": "dakuten",
+      "stroke_count": 4,
+      "ref_sound": {
+        "en": "g (go) + o (more, short)",
+        "fr": "g (gare) + o",
+        "es": "g (gato) + o"
+      },
+      "example": {
+        "romaji": "gorufu",
+        "kana": "ゴルフ",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "golf",
+          "fr": "golf",
+          "es": "golf"
+        }
+      },
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_za",
+      "order": 52,
+      "char": "ザ",
+      "cp": "U+30B6",
+      "romaji": "za",
+      "extended": true,
+      "base": "サ",
+      "diacritic": "dakuten",
+      "stroke_count": 5,
+      "ref_sound": {
+        "en": "z + a (father)",
+        "fr": "z + a",
+        "es": "s sonora + a"
+      },
+      "example": {
+        "romaji": "piza",
+        "kana": "ピザ",
+        "kanji": null,
+        "position": "contains",
+        "meaning": {
+          "en": "pizza",
+          "fr": "pizza",
+          "es": "pizza"
+        }
+      },
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_ji",
+      "order": 53,
+      "char": "ジ",
+      "cp": "U+30B8",
+      "romaji": "ji",
+      "extended": true,
+      "base": "シ",
+      "diacritic": "dakuten",
+      "stroke_count": 5,
+      "ref_sound": {
+        "en": "j + ee (see)",
+        "fr": "dj + i",
+        "es": "y / ch sonora + i"
+      },
+      "example": {
+        "romaji": "jūsu",
+        "kana": "ジュース",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "juice",
+          "fr": "jus",
+          "es": "jugo"
+        }
+      },
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_zu",
+      "order": 54,
+      "char": "ズ",
+      "cp": "U+30BA",
+      "romaji": "zu",
+      "extended": true,
+      "base": "ス",
+      "diacritic": "dakuten",
+      "stroke_count": 4,
+      "ref_sound": {
+        "en": "z + oo (book), lips unrounded",
+        "fr": "z + ou",
+        "es": "s sonora + u"
+      },
+      "example": {
+        "romaji": "chīzu",
+        "kana": "チーズ",
+        "kanji": null,
+        "position": "contains",
+        "meaning": {
+          "en": "cheese",
+          "fr": "fromage",
+          "es": "queso"
+        }
+      },
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_ze",
+      "order": 55,
+      "char": "ゼ",
+      "cp": "U+30BC",
+      "romaji": "ze",
+      "extended": true,
+      "base": "セ",
+      "diacritic": "dakuten",
+      "stroke_count": 4,
+      "ref_sound": {
+        "en": "z + e (bed)",
+        "fr": "z + é",
+        "es": "s sonora + e"
+      },
+      "example": {
+        "romaji": "zero",
+        "kana": "ゼロ",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "zero",
+          "fr": "zéro",
+          "es": "cero"
+        }
+      },
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_zo",
+      "order": 56,
+      "char": "ゾ",
+      "cp": "U+30BE",
+      "romaji": "zo",
+      "extended": true,
+      "base": "ソ",
+      "diacritic": "dakuten",
+      "stroke_count": 4,
+      "ref_sound": {
+        "en": "z + o (more, short)",
+        "fr": "z + o",
+        "es": "s sonora + o"
+      },
+      "example": {
+        "romaji": "zōn",
+        "kana": "ゾーン",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "zone",
+          "fr": "zone",
+          "es": "zona"
+        }
+      },
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_da",
+      "order": 57,
+      "char": "ダ",
+      "cp": "U+30C0",
+      "romaji": "da",
+      "extended": true,
+      "base": "タ",
+      "diacritic": "dakuten",
+      "stroke_count": 5,
+      "ref_sound": {
+        "en": "d + a (father)",
+        "fr": "d + a",
+        "es": "d + a"
+      },
+      "example": {
+        "romaji": "dansu",
+        "kana": "ダンス",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "dance",
+          "fr": "danse",
+          "es": "baile"
+        }
+      },
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_ji_d",
+      "order": 58,
+      "char": "ヂ",
+      "cp": "U+30C2",
+      "romaji": "ji",
+      "extended": true,
+      "base": "チ",
+      "diacritic": "dakuten",
+      "stroke_count": 5,
+      "ref_sound": {
+        "en": "j + ee (see)",
+        "fr": "dj + i",
+        "es": "y / ch sonora + i"
+      },
+      "example": null,
+      "confusable_with": [],
+      "note": "Sounds the same as ジ; used only in a few words (rendaku or repeated つ/ち)."
+    },
+    {
+      "id": "katakana_zu_d",
+      "order": 59,
+      "char": "ヅ",
+      "cp": "U+30C5",
+      "romaji": "zu",
+      "extended": true,
+      "base": "ツ",
+      "diacritic": "dakuten",
+      "stroke_count": 5,
+      "ref_sound": {
+        "en": "z + oo (book), lips unrounded",
+        "fr": "z + ou",
+        "es": "s sonora + u"
+      },
+      "example": null,
+      "confusable_with": [],
+      "note": "Sounds the same as ズ; used only in a few words (rendaku or repeated つ/ち)."
+    },
+    {
+      "id": "katakana_de",
+      "order": 60,
+      "char": "デ",
+      "cp": "U+30C7",
+      "romaji": "de",
+      "extended": true,
+      "base": "テ",
+      "diacritic": "dakuten",
+      "stroke_count": 5,
+      "ref_sound": {
+        "en": "d + e (bed)",
+        "fr": "d + é",
+        "es": "d + e"
+      },
+      "example": {
+        "romaji": "depāto",
+        "kana": "デパート",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "department store",
+          "fr": "grand magasin",
+          "es": "grandes almacenes"
+        }
+      },
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_do",
+      "order": 61,
+      "char": "ド",
+      "cp": "U+30C9",
+      "romaji": "do",
+      "extended": true,
+      "base": "ト",
+      "diacritic": "dakuten",
+      "stroke_count": 4,
+      "ref_sound": {
+        "en": "d + o (more, short)",
+        "fr": "d + o",
+        "es": "d + o"
+      },
+      "example": {
+        "romaji": "doa",
+        "kana": "ドア",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "door",
+          "fr": "porte",
+          "es": "puerta"
+        }
+      },
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_ba",
+      "order": 62,
+      "char": "バ",
+      "cp": "U+30D0",
+      "romaji": "ba",
+      "extended": true,
+      "base": "ハ",
+      "diacritic": "dakuten",
+      "stroke_count": 4,
+      "ref_sound": {
+        "en": "b + a (father)",
+        "fr": "b + a",
+        "es": "b + a"
+      },
+      "example": {
+        "romaji": "basu",
+        "kana": "バス",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "bus",
+          "fr": "bus",
+          "es": "autobús"
+        }
+      },
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_bi",
+      "order": 63,
+      "char": "ビ",
+      "cp": "U+30D3",
+      "romaji": "bi",
+      "extended": true,
+      "base": "ヒ",
+      "diacritic": "dakuten",
+      "stroke_count": 4,
+      "ref_sound": {
+        "en": "b + ee (see)",
+        "fr": "b + i",
+        "es": "b + i"
+      },
+      "example": {
+        "romaji": "bīru",
+        "kana": "ビール",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "beer",
+          "fr": "bière",
+          "es": "cerveza"
+        }
+      },
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_bu",
+      "order": 64,
+      "char": "ブ",
+      "cp": "U+30D6",
+      "romaji": "bu",
+      "extended": true,
+      "base": "フ",
+      "diacritic": "dakuten",
+      "stroke_count": 3,
+      "ref_sound": {
+        "en": "b + oo (book), lips unrounded",
+        "fr": "b + ou",
+        "es": "b + u"
+      },
+      "example": {
+        "romaji": "būtsu",
+        "kana": "ブーツ",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "boots",
+          "fr": "bottes",
+          "es": "botas"
+        }
+      },
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_be",
+      "order": 65,
+      "char": "ベ",
+      "cp": "U+30D9",
+      "romaji": "be",
+      "extended": true,
+      "base": "ヘ",
+      "diacritic": "dakuten",
+      "stroke_count": 3,
+      "ref_sound": {
+        "en": "b + e (bed)",
+        "fr": "b + é",
+        "es": "b + e"
+      },
+      "example": {
+        "romaji": "beddo",
+        "kana": "ベッド",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "bed",
+          "fr": "lit",
+          "es": "cama"
+        }
+      },
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_bo",
+      "order": 66,
+      "char": "ボ",
+      "cp": "U+30DC",
+      "romaji": "bo",
+      "extended": true,
+      "base": "ホ",
+      "diacritic": "dakuten",
+      "stroke_count": 6,
+      "ref_sound": {
+        "en": "b + o (more, short)",
+        "fr": "b + o",
+        "es": "b + o"
+      },
+      "example": {
+        "romaji": "bōru",
+        "kana": "ボール",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "ball",
+          "fr": "balle",
+          "es": "pelota"
+        }
+      },
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_pa",
+      "order": 67,
+      "char": "パ",
+      "cp": "U+30D1",
+      "romaji": "pa",
+      "extended": true,
+      "base": "ハ",
+      "diacritic": "handakuten",
+      "stroke_count": 3,
+      "ref_sound": {
+        "en": "p + a (father)",
+        "fr": "p + a",
+        "es": "p + a"
+      },
+      "example": {
+        "romaji": "pan",
+        "kana": "パン",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "bread",
+          "fr": "pain",
+          "es": "pan"
+        }
+      },
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_pi",
+      "order": 68,
+      "char": "ピ",
+      "cp": "U+30D4",
+      "romaji": "pi",
+      "extended": true,
+      "base": "ヒ",
+      "diacritic": "handakuten",
+      "stroke_count": 3,
+      "ref_sound": {
+        "en": "p + ee (see)",
+        "fr": "p + i",
+        "es": "p + i"
+      },
+      "example": {
+        "romaji": "piano",
+        "kana": "ピアノ",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "piano",
+          "fr": "piano",
+          "es": "piano"
+        }
+      },
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_pu",
+      "order": 69,
+      "char": "プ",
+      "cp": "U+30D7",
+      "romaji": "pu",
+      "extended": true,
+      "base": "フ",
+      "diacritic": "handakuten",
+      "stroke_count": 2,
+      "ref_sound": {
+        "en": "p + oo (book), lips unrounded",
+        "fr": "p + ou",
+        "es": "p + u"
+      },
+      "example": {
+        "romaji": "pūru",
+        "kana": "プール",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "swimming pool",
+          "fr": "piscine",
+          "es": "piscina"
+        }
+      },
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_pe",
+      "order": 70,
+      "char": "ペ",
+      "cp": "U+30DA",
+      "romaji": "pe",
+      "extended": true,
+      "base": "ヘ",
+      "diacritic": "handakuten",
+      "stroke_count": 2,
+      "ref_sound": {
+        "en": "p + e (bed)",
+        "fr": "p + é",
+        "es": "p + e"
+      },
+      "example": {
+        "romaji": "pen",
+        "kana": "ペン",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "pen",
+          "fr": "stylo",
+          "es": "bolígrafo"
+        }
+      },
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_po",
+      "order": 71,
+      "char": "ポ",
+      "cp": "U+30DD",
+      "romaji": "po",
+      "extended": true,
+      "base": "ホ",
+      "diacritic": "handakuten",
+      "stroke_count": 5,
+      "ref_sound": {
+        "en": "p + o (more, short)",
+        "fr": "p + o",
+        "es": "p + o"
+      },
+      "example": {
+        "romaji": "posuto",
+        "kana": "ポスト",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "postbox",
+          "fr": "boîte aux lettres",
+          "es": "buzón"
+        }
+      },
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_sokuon",
+      "order": 72,
+      "char": "ッ",
+      "cp": "U+30C3",
+      "romaji": "(doubles next consonant)",
+      "extended": true,
+      "stroke_count": 3,
+      "ref_sound": {
+        "en": "short pause before the next consonant (as in \"bookcase\")",
+        "fr": "courte pause, consonne doublée",
+        "es": "pausa breve, consonante doble"
+      },
+      "example": {
+        "romaji": "robotto",
+        "kana": "ロボット",
+        "kanji": null,
+        "position": "contains",
+        "meaning": {
+          "en": "robot",
+          "fr": "robot",
+          "es": "robot"
+        }
+      },
+      "confusable_with": [],
+      "note": "Written small, in the lower-left of the cell (horizontal text)."
+    },
+    {
+      "id": "katakana_choonpu",
+      "order": 73,
+      "char": "ー",
+      "cp": "U+30FC",
+      "romaji": "(lengthens previous vowel)",
+      "extended": true,
+      "stroke_count": 1,
+      "ref_sound": {
+        "en": "hold the vowel twice as long",
+        "fr": "voyelle allongée",
+        "es": "vocal alargada"
+      },
+      "example": {
+        "romaji": "kōhī",
+        "kana": "コーヒー",
+        "kanji": null,
+        "position": "contains",
+        "meaning": {
+          "en": "coffee",
+          "fr": "café",
+          "es": "café"
+        }
+      },
+      "confusable_with": [],
+      "note": "Horizontal bar in horizontal text, vertical bar in vertical text."
+    },
+    {
+      "id": "katakana_kya",
+      "order": 74,
+      "char": "キャ",
+      "romaji": "kya",
+      "extended": true,
+      "yoon": true,
+      "components": ["キ", "ャ"],
+      "stroke_count": 5,
+      "stroke_count_is_sum": true,
+      "ref_sound": {
+        "en": "k + y + a (father)",
+        "fr": "k + y + a",
+        "es": "k / c + y + a"
+      },
+      "example": {
+        "romaji": "kyabetsu",
+        "kana": "キャベツ",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "cabbage",
+          "fr": "chou",
+          "es": "col"
+        }
+      },
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_kyu",
+      "order": 75,
+      "char": "キュ",
+      "romaji": "kyu",
+      "extended": true,
+      "yoon": true,
+      "components": ["キ", "ュ"],
+      "stroke_count": 5,
+      "stroke_count_is_sum": true,
+      "ref_sound": {
+        "en": "k + y + oo (book), lips unrounded",
+        "fr": "k + y + ou",
+        "es": "k / c + y + u"
+      },
+      "example": {
+        "romaji": "kyūbu",
+        "kana": "キューブ",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "cube",
+          "fr": "cube",
+          "es": "cubo"
+        }
+      },
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_kyo",
+      "order": 76,
+      "char": "キョ",
+      "romaji": "kyo",
+      "extended": true,
+      "yoon": true,
+      "components": ["キ", "ョ"],
+      "stroke_count": 6,
+      "stroke_count_is_sum": true,
+      "ref_sound": {
+        "en": "k + y + o (more, short)",
+        "fr": "k + y + o",
+        "es": "k / c + y + o"
+      },
+      "example": null,
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_sha",
+      "order": 77,
+      "char": "シャ",
+      "romaji": "sha",
+      "extended": true,
+      "yoon": true,
+      "components": ["シ", "ャ"],
+      "stroke_count": 5,
+      "stroke_count_is_sum": true,
+      "ref_sound": {
+        "en": "sh + a (father)",
+        "fr": "ch + a",
+        "es": "sh (≈ ch suave) + a"
+      },
+      "example": {
+        "romaji": "shatsu",
+        "kana": "シャツ",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "shirt",
+          "fr": "chemise",
+          "es": "camisa"
+        }
+      },
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_shu",
+      "order": 78,
+      "char": "シュ",
+      "romaji": "shu",
+      "extended": true,
+      "yoon": true,
+      "components": ["シ", "ュ"],
+      "stroke_count": 5,
+      "stroke_count_is_sum": true,
+      "ref_sound": {
+        "en": "sh + oo (book), lips unrounded",
+        "fr": "ch + ou",
+        "es": "sh (≈ ch suave) + u"
+      },
+      "example": {
+        "romaji": "shūzu",
+        "kana": "シューズ",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "shoes",
+          "fr": "chaussures",
+          "es": "zapatos"
+        }
+      },
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_sho",
+      "order": 79,
+      "char": "ショ",
+      "romaji": "sho",
+      "extended": true,
+      "yoon": true,
+      "components": ["シ", "ョ"],
+      "stroke_count": 6,
+      "stroke_count_is_sum": true,
+      "ref_sound": {
+        "en": "sh + o (more, short)",
+        "fr": "ch + o",
+        "es": "sh (≈ ch suave) + o"
+      },
+      "example": {
+        "romaji": "shō",
+        "kana": "ショー",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "show",
+          "fr": "spectacle",
+          "es": "espectáculo"
+        }
+      },
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_cha",
+      "order": 80,
+      "char": "チャ",
+      "romaji": "cha",
+      "extended": true,
+      "yoon": true,
+      "components": ["チ", "ャ"],
+      "stroke_count": 5,
+      "stroke_count_is_sum": true,
+      "ref_sound": {
+        "en": "ch + a (father)",
+        "fr": "tch + a",
+        "es": "ch + a"
+      },
+      "example": {
+        "romaji": "chansu",
+        "kana": "チャンス",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "chance, opportunity",
+          "fr": "occasion",
+          "es": "oportunidad"
+        }
+      },
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_chu",
+      "order": 81,
+      "char": "チュ",
+      "romaji": "chu",
+      "extended": true,
+      "yoon": true,
+      "components": ["チ", "ュ"],
+      "stroke_count": 5,
+      "stroke_count_is_sum": true,
+      "ref_sound": {
+        "en": "ch + oo (book), lips unrounded",
+        "fr": "tch + ou",
+        "es": "ch + u"
+      },
+      "example": {
+        "romaji": "chūbu",
+        "kana": "チューブ",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "tube",
+          "fr": "tube",
+          "es": "tubo"
+        }
+      },
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_cho",
+      "order": 82,
+      "char": "チョ",
+      "romaji": "cho",
+      "extended": true,
+      "yoon": true,
+      "components": ["チ", "ョ"],
+      "stroke_count": 6,
+      "stroke_count_is_sum": true,
+      "ref_sound": {
+        "en": "ch + o (more, short)",
+        "fr": "tch + o",
+        "es": "ch + o"
+      },
+      "example": {
+        "romaji": "choko",
+        "kana": "チョコ",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "chocolate",
+          "fr": "chocolat",
+          "es": "chocolate"
+        }
+      },
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_nya",
+      "order": 83,
+      "char": "ニャ",
+      "romaji": "nya",
+      "extended": true,
+      "yoon": true,
+      "components": ["ニ", "ャ"],
+      "stroke_count": 4,
+      "stroke_count_is_sum": true,
+      "ref_sound": {
+        "en": "n + y + a (father)",
+        "fr": "n + y + a",
+        "es": "n + y + a"
+      },
+      "example": null,
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_nyu",
+      "order": 84,
+      "char": "ニュ",
+      "romaji": "nyu",
+      "extended": true,
+      "yoon": true,
+      "components": ["ニ", "ュ"],
+      "stroke_count": 4,
+      "stroke_count_is_sum": true,
+      "ref_sound": {
+        "en": "n + y + oo (book), lips unrounded",
+        "fr": "n + y + ou",
+        "es": "n + y + u"
+      },
+      "example": {
+        "romaji": "nyūsu",
+        "kana": "ニュース",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "news",
+          "fr": "informations",
+          "es": "noticias"
+        }
+      },
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_nyo",
+      "order": 85,
+      "char": "ニョ",
+      "romaji": "nyo",
+      "extended": true,
+      "yoon": true,
+      "components": ["ニ", "ョ"],
+      "stroke_count": 5,
+      "stroke_count_is_sum": true,
+      "ref_sound": {
+        "en": "n + y + o (more, short)",
+        "fr": "n + y + o",
+        "es": "n + y + o"
+      },
+      "example": null,
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_hya",
+      "order": 86,
+      "char": "ヒャ",
+      "romaji": "hya",
+      "extended": true,
+      "yoon": true,
+      "components": ["ヒ", "ャ"],
+      "stroke_count": 4,
+      "stroke_count_is_sum": true,
+      "ref_sound": {
+        "en": "h + y + a (father)",
+        "fr": "h (aspiré) + y + a",
+        "es": "j suave + y + a"
+      },
+      "example": null,
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_hyu",
+      "order": 87,
+      "char": "ヒュ",
+      "romaji": "hyu",
+      "extended": true,
+      "yoon": true,
+      "components": ["ヒ", "ュ"],
+      "stroke_count": 4,
+      "stroke_count_is_sum": true,
+      "ref_sound": {
+        "en": "h + y + oo (book), lips unrounded",
+        "fr": "h (aspiré) + y + ou",
+        "es": "j suave + y + u"
+      },
+      "example": null,
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_hyo",
+      "order": 88,
+      "char": "ヒョ",
+      "romaji": "hyo",
+      "extended": true,
+      "yoon": true,
+      "components": ["ヒ", "ョ"],
+      "stroke_count": 5,
+      "stroke_count_is_sum": true,
+      "ref_sound": {
+        "en": "h + y + o (more, short)",
+        "fr": "h (aspiré) + y + o",
+        "es": "j suave + y + o"
+      },
+      "example": null,
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_mya",
+      "order": 89,
+      "char": "ミャ",
+      "romaji": "mya",
+      "extended": true,
+      "yoon": true,
+      "components": ["ミ", "ャ"],
+      "stroke_count": 5,
+      "stroke_count_is_sum": true,
+      "ref_sound": {
+        "en": "m + y + a (father)",
+        "fr": "m + y + a",
+        "es": "m + y + a"
+      },
+      "example": null,
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_myu",
+      "order": 90,
+      "char": "ミュ",
+      "romaji": "myu",
+      "extended": true,
+      "yoon": true,
+      "components": ["ミ", "ュ"],
+      "stroke_count": 5,
+      "stroke_count_is_sum": true,
+      "ref_sound": {
+        "en": "m + y + oo (book), lips unrounded",
+        "fr": "m + y + ou",
+        "es": "m + y + u"
+      },
+      "example": {
+        "romaji": "myūjikku",
+        "kana": "ミュージック",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "music",
+          "fr": "musique",
+          "es": "música"
+        }
+      },
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_myo",
+      "order": 91,
+      "char": "ミョ",
+      "romaji": "myo",
+      "extended": true,
+      "yoon": true,
+      "components": ["ミ", "ョ"],
+      "stroke_count": 6,
+      "stroke_count_is_sum": true,
+      "ref_sound": {
+        "en": "m + y + o (more, short)",
+        "fr": "m + y + o",
+        "es": "m + y + o"
+      },
+      "example": null,
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_rya",
+      "order": 92,
+      "char": "リャ",
+      "romaji": "rya",
+      "extended": true,
+      "yoon": true,
+      "components": ["リ", "ャ"],
+      "stroke_count": 4,
+      "stroke_count_is_sum": true,
+      "ref_sound": {
+        "en": "tapped r (US \"better\") + y + a (father)",
+        "fr": "r battu (≈ l/d) + y + a",
+        "es": "r simple (pero) + y + a"
+      },
+      "example": null,
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_ryu",
+      "order": 93,
+      "char": "リュ",
+      "romaji": "ryu",
+      "extended": true,
+      "yoon": true,
+      "components": ["リ", "ュ"],
+      "stroke_count": 4,
+      "stroke_count_is_sum": true,
+      "ref_sound": {
+        "en": "tapped r (US \"better\") + y + oo (book), lips unrounded",
+        "fr": "r battu (≈ l/d) + y + ou",
+        "es": "r simple (pero) + y + u"
+      },
+      "example": {
+        "romaji": "ryukku",
+        "kana": "リュック",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "backpack",
+          "fr": "sac à dos",
+          "es": "mochila"
+        }
+      },
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_ryo",
+      "order": 94,
+      "char": "リョ",
+      "romaji": "ryo",
+      "extended": true,
+      "yoon": true,
+      "components": ["リ", "ョ"],
+      "stroke_count": 5,
+      "stroke_count_is_sum": true,
+      "ref_sound": {
+        "en": "tapped r (US \"better\") + y + o (more, short)",
+        "fr": "r battu (≈ l/d) + y + o",
+        "es": "r simple (pero) + y + o"
+      },
+      "example": null,
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_gya",
+      "order": 95,
+      "char": "ギャ",
+      "romaji": "gya",
+      "extended": true,
+      "yoon": true,
+      "components": ["ギ", "ャ"],
+      "stroke_count": 7,
+      "stroke_count_is_sum": true,
+      "ref_sound": {
+        "en": "g (go) + y + a (father)",
+        "fr": "g (gare) + y + a",
+        "es": "g (gato) + y + a"
+      },
+      "example": {
+        "romaji": "gyararī",
+        "kana": "ギャラリー",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "gallery",
+          "fr": "galerie",
+          "es": "galería"
+        }
+      },
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_gyu",
+      "order": 96,
+      "char": "ギュ",
+      "romaji": "gyu",
+      "extended": true,
+      "yoon": true,
+      "components": ["ギ", "ュ"],
+      "stroke_count": 7,
+      "stroke_count_is_sum": true,
+      "ref_sound": {
+        "en": "g (go) + y + oo (book), lips unrounded",
+        "fr": "g (gare) + y + ou",
+        "es": "g (gato) + y + u"
+      },
+      "example": null,
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_gyo",
+      "order": 97,
+      "char": "ギョ",
+      "romaji": "gyo",
+      "extended": true,
+      "yoon": true,
+      "components": ["ギ", "ョ"],
+      "stroke_count": 8,
+      "stroke_count_is_sum": true,
+      "ref_sound": {
+        "en": "g (go) + y + o (more, short)",
+        "fr": "g (gare) + y + o",
+        "es": "g (gato) + y + o"
+      },
+      "example": null,
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_ja",
+      "order": 98,
+      "char": "ジャ",
+      "romaji": "ja",
+      "extended": true,
+      "yoon": true,
+      "components": ["ジ", "ャ"],
+      "stroke_count": 7,
+      "stroke_count_is_sum": true,
+      "ref_sound": {
+        "en": "j + a (father)",
+        "fr": "dj + a",
+        "es": "y / ch sonora + a"
+      },
+      "example": {
+        "romaji": "jamu",
+        "kana": "ジャム",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "jam",
+          "fr": "confiture",
+          "es": "mermelada"
+        }
+      },
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_ju",
+      "order": 99,
+      "char": "ジュ",
+      "romaji": "ju",
+      "extended": true,
+      "yoon": true,
+      "components": ["ジ", "ュ"],
+      "stroke_count": 7,
+      "stroke_count_is_sum": true,
+      "ref_sound": {
+        "en": "j + oo (book), lips unrounded",
+        "fr": "dj + ou",
+        "es": "y / ch sonora + u"
+      },
+      "example": {
+        "romaji": "jūsu",
+        "kana": "ジュース",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "juice",
+          "fr": "jus",
+          "es": "jugo"
+        }
+      },
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_jo",
+      "order": 100,
+      "char": "ジョ",
+      "romaji": "jo",
+      "extended": true,
+      "yoon": true,
+      "components": ["ジ", "ョ"],
+      "stroke_count": 8,
+      "stroke_count_is_sum": true,
+      "ref_sound": {
+        "en": "j + o (more, short)",
+        "fr": "dj + o",
+        "es": "y / ch sonora + o"
+      },
+      "example": {
+        "romaji": "jogingu",
+        "kana": "ジョギング",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "jogging",
+          "fr": "jogging",
+          "es": "footing"
+        }
+      },
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_bya",
+      "order": 101,
+      "char": "ビャ",
+      "romaji": "bya",
+      "extended": true,
+      "yoon": true,
+      "components": ["ビ", "ャ"],
+      "stroke_count": 6,
+      "stroke_count_is_sum": true,
+      "ref_sound": {
+        "en": "b + y + a (father)",
+        "fr": "b + y + a",
+        "es": "b + y + a"
+      },
+      "example": null,
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_byu",
+      "order": 102,
+      "char": "ビュ",
+      "romaji": "byu",
+      "extended": true,
+      "yoon": true,
+      "components": ["ビ", "ュ"],
+      "stroke_count": 6,
+      "stroke_count_is_sum": true,
+      "ref_sound": {
+        "en": "b + y + oo (book), lips unrounded",
+        "fr": "b + y + ou",
+        "es": "b + y + u"
+      },
+      "example": {
+        "romaji": "byuffe",
+        "kana": "ビュッフェ",
+        "kanji": null,
+        "position": "start",
+        "meaning": {
+          "en": "buffet",
+          "fr": "buffet",
+          "es": "bufé"
+        },
+        "verify": true
+      },
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_byo",
+      "order": 103,
+      "char": "ビョ",
+      "romaji": "byo",
+      "extended": true,
+      "yoon": true,
+      "components": ["ビ", "ョ"],
+      "stroke_count": 7,
+      "stroke_count_is_sum": true,
+      "ref_sound": {
+        "en": "b + y + o (more, short)",
+        "fr": "b + y + o",
+        "es": "b + y + o"
+      },
+      "example": null,
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_pya",
+      "order": 104,
+      "char": "ピャ",
+      "romaji": "pya",
+      "extended": true,
+      "yoon": true,
+      "components": ["ピ", "ャ"],
+      "stroke_count": 5,
+      "stroke_count_is_sum": true,
+      "ref_sound": {
+        "en": "p + y + a (father)",
+        "fr": "p + y + a",
+        "es": "p + y + a"
+      },
+      "example": null,
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_pyu",
+      "order": 105,
+      "char": "ピュ",
+      "romaji": "pyu",
+      "extended": true,
+      "yoon": true,
+      "components": ["ピ", "ュ"],
+      "stroke_count": 5,
+      "stroke_count_is_sum": true,
+      "ref_sound": {
+        "en": "p + y + oo (book), lips unrounded",
+        "fr": "p + y + ou",
+        "es": "p + y + u"
+      },
+      "example": null,
+      "confusable_with": []
+    },
+    {
+      "id": "katakana_pyo",
+      "order": 106,
+      "char": "ピョ",
+      "romaji": "pyo",
+      "extended": true,
+      "yoon": true,
+      "components": ["ピ", "ョ"],
+      "stroke_count": 6,
+      "stroke_count_is_sum": true,
+      "ref_sound": {
+        "en": "p + y + o (more, short)",
+        "fr": "p + y + o",
+        "es": "p + y + o"
+      },
+      "example": null,
+      "confusable_with": []
+    }
+  ],
+  "confusables": {
+    "cross_script": [
+      {
+        "set": ["か", "カ"]
+      },
+      {
+        "set": ["き", "キ"]
+      },
+      {
+        "set": ["へ", "ヘ"],
+        "why": "nearly identical"
+      },
+      {
+        "set": ["り", "リ"]
+      },
+      {
+        "set": ["も", "モ"]
+      },
+      {
+        "set": ["せ", "セ"]
+      },
+      {
+        "set": ["や", "ヤ"]
+      },
+      {
+        "set": ["ろ", "ロ"]
+      },
+      {
+        "set": ["カ", "力"],
+        "why": "katakana ka vs kanji chikara (力)"
+      },
+      {
+        "set": ["ロ", "口"],
+        "why": "katakana ro vs kanji kuchi (口)"
+      },
+      {
+        "set": ["ニ", "二"],
+        "why": "katakana ni vs kanji ni (二)"
+      },
+      {
+        "set": ["エ", "工"],
+        "why": "katakana e vs kanji (工)"
+      }
+    ],
+    "within_script": [
+      {
+        "set": ["シ", "ツ"],
+        "why": "シ dots stacked on the left, last stroke rises from bottom-left; ツ dots side by side on top, last stroke falls from top-right"
+      },
+      {
+        "set": ["ソ", "ン"],
+        "why": "ソ: both strokes from the top, long one falls; ン: dot on the left, long one rises"
+      },
+      {
+        "set": ["ク", "ケ", "タ"],
+        "why": "same opening stroke"
+      },
+      {
+        "set": ["ウ", "ワ", "フ"],
+        "why": "same hook body"
+      },
+      {
+        "set": ["ス", "ヌ"],
+        "why": "ヌ has a crossing stroke"
+      },
+      {
+        "set": ["チ", "テ"],
+        "why": "top stroke slanted (チ) vs flat (テ)"
+      },
+      {
+        "set": ["コ", "ユ", "ロ"],
+        "why": "open/closed boxes"
+      },
+      {
+        "set": ["ナ", "メ", "ノ"],
+        "why": "crossing diagonals"
+      },
+      {
+        "set": ["マ", "ム"],
+        "why": "similar triangle"
+      },
+      {
+        "set": ["ヲ", "ヨ"],
+        "why": "three-stroke frames"
+      }
+    ]
+  }
+}

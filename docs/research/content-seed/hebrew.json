@@ -1,0 +1,1402 @@
+{
+  "meta": {
+    "counts": {
+      "letters": 22,
+      "final_forms": 5,
+      "niqqud": 14
+    },
+    "cursive_note": "cursive.note is a brief shape cue for the later cursive stage; entries with cursive.verify = true need checking against a cursive model chart before artwork is drawn.",
+    "direction": "rtl",
+    "language": "he (Modern Israeli Hebrew)",
+    "rtl_note": "Written and read right to left; letters do not join in block print. Store text in logical order; numbers inside Hebrew text still run left to right. Letters hang from an imaginary top line (only ל rises above it; ך ן ף ץ ק descend below).",
+    "script": "Hebrew",
+    "script_type": "abjad: 22 consonant letters; vowels are optional niqqud marks (used in children's books and learner material). Teach block print first; everyday handwriting uses the cursive (script) form.",
+    "sound_note": "Sounds are modern Israeli: ב/ו and ט/ת and כּ/ק and ח/כ and ס/שׂ pairs are homophones today.",
+    "teaching_order_rationale": "Block print, simple strokes first (ו י ז), then the rounded hook family (ר ד ב כ נ ג) with each final form right after its base letter, then the box/arch family (ה ח ת), then the remaining shapes, most complex last (ט ע ש).",
+    "transliteration": "translit.academy_2006 = Academy of the Hebrew Language simplified (general-purpose) rules, 2006, as used for modern pronunciation; translit.scholarly = SBL academic consonant transliteration. Example translits follow modern Israeli pronunciation in the simplified system (ח and כ = h/kh, צ = ts).",
+    "version": 1
+  },
+  "letters": [
+    {
+      "alphabet_index": 1,
+      "order": 15,
+      "char": "א",
+      "cp": "U+05D0",
+      "unicode_name": "HEBREW LETTER ALEF",
+      "name": {
+        "he": "אָלֶף",
+        "romanized": "alef"
+      },
+      "translit": {
+        "academy_2006": "' (often omitted)",
+        "scholarly": "ʾ"
+      },
+      "sound_ipa": "silent / [ʔ]",
+      "latin_anchor": {
+        "en": "(silent vowel carrier)",
+        "fr": "(muet, porte la voyelle)",
+        "es": "(muda, lleva la vocal)",
+        "match": "none"
+      },
+      "cursive": {
+        "note": "like a rounded \"IC\" or a curly κ"
+      },
+      "example": {
+        "he": "אבא",
+        "translit": "aba",
+        "vocalized": "אַבָּא",
+        "meaning": {
+          "en": "dad",
+          "fr": "papa",
+          "es": "papá"
+        }
+      },
+      "note": "Silent in modern speech; carries a vowel sign."
+    },
+    {
+      "alphabet_index": 2,
+      "order": 6,
+      "char": "ב",
+      "cp": "U+05D1",
+      "unicode_name": "HEBREW LETTER BET",
+      "name": {
+        "he": "בֵּית",
+        "romanized": "bet"
+      },
+      "translit": {
+        "academy_2006": "b / v",
+        "scholarly": "b / ḇ"
+      },
+      "sound_ipa": "[b] with dagesh, [v] without",
+      "latin_anchor": {
+        "en": "B / V",
+        "fr": "B / V",
+        "es": "B / V",
+        "match": "exact"
+      },
+      "variants": [
+        {
+          "char": "בּ",
+          "seq": "U+05D1 U+05BC",
+          "label": "bet (with dagesh)",
+          "translit": "b",
+          "sound_ipa": "[b]"
+        },
+        {
+          "char": "ב",
+          "seq": "U+05D1",
+          "label": "vet (no dagesh)",
+          "translit": "v",
+          "sound_ipa": "[v]"
+        }
+      ],
+      "cursive": {
+        "note": "rounded backward-c with a flat foot (ɔ on a base)",
+        "verify": true
+      },
+      "example": {
+        "he": "בית",
+        "translit": "bayit",
+        "vocalized": "בַּיִת",
+        "meaning": {
+          "en": "house",
+          "fr": "maison",
+          "es": "casa"
+        }
+      }
+    },
+    {
+      "alphabet_index": 3,
+      "order": 11,
+      "char": "ג",
+      "cp": "U+05D2",
+      "unicode_name": "HEBREW LETTER GIMEL",
+      "name": {
+        "he": "גִּימֶל",
+        "romanized": "gimel"
+      },
+      "translit": {
+        "academy_2006": "g",
+        "scholarly": "g"
+      },
+      "sound_ipa": "[g]",
+      "latin_anchor": {
+        "en": "G (go)",
+        "fr": "G (gare)",
+        "es": "G (gato)",
+        "match": "exact"
+      },
+      "cursive": {
+        "note": "small hooked stroke like a backward c with a tail below",
+        "verify": true
+      },
+      "example": {
+        "he": "גמל",
+        "translit": "gamal",
+        "vocalized": "גָּמָל",
+        "meaning": {
+          "en": "camel",
+          "fr": "chameau",
+          "es": "camello"
+        }
+      }
+    },
+    {
+      "alphabet_index": 4,
+      "order": 5,
+      "char": "ד",
+      "cp": "U+05D3",
+      "unicode_name": "HEBREW LETTER DALET",
+      "name": {
+        "he": "דָּלֶת",
+        "romanized": "dalet"
+      },
+      "translit": {
+        "academy_2006": "d",
+        "scholarly": "d"
+      },
+      "sound_ipa": "[d]",
+      "latin_anchor": {
+        "en": "D",
+        "fr": "D",
+        "es": "D",
+        "match": "exact"
+      },
+      "cursive": {
+        "note": "a backward-3-like hook; top stroke curls left",
+        "verify": true
+      },
+      "example": {
+        "he": "דג",
+        "translit": "dag",
+        "vocalized": "דָּג",
+        "meaning": {
+          "en": "fish",
+          "fr": "poisson",
+          "es": "pez"
+        }
+      }
+    },
+    {
+      "alphabet_index": 5,
+      "order": 12,
+      "char": "ה",
+      "cp": "U+05D4",
+      "unicode_name": "HEBREW LETTER HE",
+      "name": {
+        "he": "הֵא",
+        "romanized": "he"
+      },
+      "translit": {
+        "academy_2006": "h",
+        "scholarly": "h"
+      },
+      "sound_ipa": "[h] (often silent at word end)",
+      "latin_anchor": {
+        "en": "H (hat)",
+        "fr": "H (aspiré)",
+        "es": "J suave",
+        "match": "approx"
+      },
+      "cursive": {
+        "note": "rounded arch with a separate short stroke on the left, like \"จ\"/\"ก\" without closing",
+        "verify": true
+      },
+      "example": {
+        "he": "הר",
+        "translit": "har",
+        "vocalized": "הַר",
+        "meaning": {
+          "en": "mountain",
+          "fr": "montagne",
+          "es": "montaña"
+        }
+      },
+      "note": "Word-final ה is usually silent (a vowel letter)."
+    },
+    {
+      "alphabet_index": 6,
+      "order": 1,
+      "char": "ו",
+      "cp": "U+05D5",
+      "unicode_name": "HEBREW LETTER VAV",
+      "name": {
+        "he": "וָו",
+        "romanized": "vav"
+      },
+      "translit": {
+        "academy_2006": "v (o / u as vowel letter)",
+        "scholarly": "w"
+      },
+      "sound_ipa": "[v]; וֹ [o], וּ [u]",
+      "latin_anchor": {
+        "en": "V",
+        "fr": "V",
+        "es": "V (labiodental, approx.)",
+        "match": "approx"
+      },
+      "variants": [
+        {
+          "char": "וֹ",
+          "seq": "U+05D5 U+05B9",
+          "label": "holam male",
+          "translit": "o",
+          "sound_ipa": "[o]"
+        },
+        {
+          "char": "וּ",
+          "seq": "U+05D5 U+05BC",
+          "label": "shuruk",
+          "translit": "u",
+          "sound_ipa": "[u]"
+        }
+      ],
+      "cursive": {
+        "note": "a short vertical stroke, like \"ı\""
+      },
+      "example": {
+        "he": "ורד",
+        "translit": "vered",
+        "vocalized": "וֶרֶד",
+        "meaning": {
+          "en": "rose",
+          "fr": "rose",
+          "es": "rosa"
+        }
+      },
+      "note": "Also a vowel letter: וֹ = o, וּ = u."
+    },
+    {
+      "alphabet_index": 7,
+      "order": 3,
+      "char": "ז",
+      "cp": "U+05D6",
+      "unicode_name": "HEBREW LETTER ZAYIN",
+      "name": {
+        "he": "זַיִן",
+        "romanized": "zayin"
+      },
+      "translit": {
+        "academy_2006": "z",
+        "scholarly": "z"
+      },
+      "sound_ipa": "[z]",
+      "latin_anchor": {
+        "en": "Z",
+        "fr": "Z",
+        "es": "Z (sonora, approx.)",
+        "match": "exact"
+      },
+      "cursive": {
+        "note": "like a \"5\" without its top bar / a small \"ʒ\"",
+        "verify": true
+      },
+      "example": {
+        "he": "זאב",
+        "translit": "ze'ev",
+        "vocalized": "זְאֵב",
+        "meaning": {
+          "en": "wolf",
+          "fr": "loup",
+          "es": "lobo"
+        }
+      }
+    },
+    {
+      "alphabet_index": 8,
+      "order": 13,
+      "char": "ח",
+      "cp": "U+05D7",
+      "unicode_name": "HEBREW LETTER HET",
+      "name": {
+        "he": "חֵית",
+        "romanized": "het"
+      },
+      "translit": {
+        "academy_2006": "h (also kh / ẖ)",
+        "scholarly": "ḥ"
+      },
+      "sound_ipa": "[χ] (like כ without dagesh)",
+      "latin_anchor": {
+        "en": "KH (Scottish loch)",
+        "fr": "R (gorge, approx.)",
+        "es": "J (jamón)",
+        "match": "approx"
+      },
+      "cursive": {
+        "note": "a single rounded arch, like \"n\" mirrored (\"ภ\")",
+        "verify": true
+      },
+      "example": {
+        "he": "חלב",
+        "translit": "halav",
+        "vocalized": "חָלָב",
+        "meaning": {
+          "en": "milk",
+          "fr": "lait",
+          "es": "leche"
+        }
+      },
+      "note": "Modern Israeli: same sound as כ (khaf)."
+    },
+    {
+      "alphabet_index": 9,
+      "order": 25,
+      "char": "ט",
+      "cp": "U+05D8",
+      "unicode_name": "HEBREW LETTER TET",
+      "name": {
+        "he": "טֵית",
+        "romanized": "tet"
+      },
+      "translit": {
+        "academy_2006": "t",
+        "scholarly": "ṭ"
+      },
+      "sound_ipa": "[t]",
+      "latin_anchor": {
+        "en": "T",
+        "fr": "T",
+        "es": "T",
+        "match": "exact"
+      },
+      "cursive": {
+        "note": "like a \"6\" or \"G\" opening upward",
+        "verify": true
+      },
+      "example": {
+        "he": "טלפון",
+        "translit": "telefon",
+        "vocalized": "טֶלֶפוֹן",
+        "meaning": {
+          "en": "telephone",
+          "fr": "téléphone",
+          "es": "teléfono"
+        }
+      },
+      "note": "Same sound as ת in modern Hebrew."
+    },
+    {
+      "alphabet_index": 10,
+      "order": 2,
+      "char": "י",
+      "cp": "U+05D9",
+      "unicode_name": "HEBREW LETTER YOD",
+      "name": {
+        "he": "יוֹד",
+        "romanized": "yod"
+      },
+      "translit": {
+        "academy_2006": "y",
+        "scholarly": "y"
+      },
+      "sound_ipa": "[j]",
+      "latin_anchor": {
+        "en": "Y (yes)",
+        "fr": "Y / I (yeux)",
+        "es": "Y (yo)",
+        "match": "exact"
+      },
+      "cursive": {
+        "note": "a small comma-like stroke above the midline"
+      },
+      "example": {
+        "he": "יד",
+        "translit": "yad",
+        "vocalized": "יָד",
+        "meaning": {
+          "en": "hand",
+          "fr": "main",
+          "es": "mano"
+        }
+      },
+      "note": "The smallest letter; hangs from the top line."
+    },
+    {
+      "alphabet_index": 11,
+      "order": 7,
+      "char": "כ",
+      "cp": "U+05DB",
+      "unicode_name": "HEBREW LETTER KAF",
+      "has_final_form": "ך",
+      "name": {
+        "he": "כַּף",
+        "romanized": "kaf"
+      },
+      "translit": {
+        "academy_2006": "k / kh",
+        "scholarly": "k / ḵ"
+      },
+      "sound_ipa": "[k] with dagesh, [χ] without",
+      "latin_anchor": {
+        "en": "K / KH",
+        "fr": "K / R (approx.)",
+        "es": "K / J",
+        "match": "approx"
+      },
+      "variants": [
+        {
+          "char": "כּ",
+          "seq": "U+05DB U+05BC",
+          "label": "kaf (with dagesh)",
+          "translit": "k",
+          "sound_ipa": "[k]"
+        },
+        {
+          "char": "כ",
+          "seq": "U+05DB",
+          "label": "khaf (no dagesh)",
+          "translit": "kh",
+          "sound_ipa": "[χ]"
+        }
+      ],
+      "cursive": {
+        "note": "a backward c (\"ɔ\")"
+      },
+      "example": {
+        "he": "כלב",
+        "translit": "kelev",
+        "vocalized": "כֶּלֶב",
+        "meaning": {
+          "en": "dog",
+          "fr": "chien",
+          "es": "perro"
+        }
+      }
+    },
+    {
+      "alphabet_index": 12,
+      "order": 16,
+      "char": "ל",
+      "cp": "U+05DC",
+      "unicode_name": "HEBREW LETTER LAMED",
+      "name": {
+        "he": "לָמֶד",
+        "romanized": "lamed"
+      },
+      "translit": {
+        "academy_2006": "l",
+        "scholarly": "l"
+      },
+      "sound_ipa": "[l]",
+      "latin_anchor": {
+        "en": "L",
+        "fr": "L",
+        "es": "L",
+        "match": "exact"
+      },
+      "cursive": {
+        "note": "a loop that rises above the top line, like a script \"ℓ\" turned",
+        "verify": true
+      },
+      "example": {
+        "he": "לב",
+        "translit": "lev",
+        "vocalized": "לֵב",
+        "meaning": {
+          "en": "heart",
+          "fr": "cœur",
+          "es": "corazón"
+        }
+      },
+      "note": "The only letter that rises above the top line."
+    },
+    {
+      "alphabet_index": 13,
+      "order": 17,
+      "char": "מ",
+      "cp": "U+05DE",
+      "unicode_name": "HEBREW LETTER MEM",
+      "has_final_form": "ם",
+      "name": {
+        "he": "מֵם",
+        "romanized": "mem"
+      },
+      "translit": {
+        "academy_2006": "m",
+        "scholarly": "m"
+      },
+      "sound_ipa": "[m]",
+      "latin_anchor": {
+        "en": "M",
+        "fr": "M",
+        "es": "M",
+        "match": "exact"
+      },
+      "cursive": {
+        "note": "a curly \"N\"-like shape",
+        "verify": true
+      },
+      "example": {
+        "he": "מים",
+        "translit": "mayim",
+        "vocalized": "מַיִם",
+        "meaning": {
+          "en": "water",
+          "fr": "eau",
+          "es": "agua"
+        }
+      }
+    },
+    {
+      "alphabet_index": 14,
+      "order": 9,
+      "char": "נ",
+      "cp": "U+05E0",
+      "unicode_name": "HEBREW LETTER NUN",
+      "has_final_form": "ן",
+      "name": {
+        "he": "נוּן",
+        "romanized": "nun"
+      },
+      "translit": {
+        "academy_2006": "n",
+        "scholarly": "n"
+      },
+      "sound_ipa": "[n]",
+      "latin_anchor": {
+        "en": "N",
+        "fr": "N",
+        "es": "N",
+        "match": "exact"
+      },
+      "cursive": {
+        "note": "a short reversed-\"J\"-like stroke",
+        "verify": true
+      },
+      "example": {
+        "he": "נר",
+        "translit": "ner",
+        "vocalized": "נֵר",
+        "meaning": {
+          "en": "candle",
+          "fr": "bougie",
+          "es": "vela"
+        }
+      }
+    },
+    {
+      "alphabet_index": 15,
+      "order": 19,
+      "char": "ס",
+      "cp": "U+05E1",
+      "unicode_name": "HEBREW LETTER SAMEKH",
+      "name": {
+        "he": "סָמֶךְ",
+        "romanized": "samekh"
+      },
+      "translit": {
+        "academy_2006": "s",
+        "scholarly": "s"
+      },
+      "sound_ipa": "[s]",
+      "latin_anchor": {
+        "en": "S",
+        "fr": "S",
+        "es": "S",
+        "match": "exact"
+      },
+      "cursive": {
+        "note": "a closed circle, like \"o\""
+      },
+      "example": {
+        "he": "ספר",
+        "translit": "sefer",
+        "vocalized": "סֵפֶר",
+        "meaning": {
+          "en": "book",
+          "fr": "livre",
+          "es": "libro"
+        }
+      }
+    },
+    {
+      "alphabet_index": 16,
+      "order": 26,
+      "char": "ע",
+      "cp": "U+05E2",
+      "unicode_name": "HEBREW LETTER AYIN",
+      "name": {
+        "he": "עַיִן",
+        "romanized": "ayin"
+      },
+      "translit": {
+        "academy_2006": "' (often omitted)",
+        "scholarly": "ʿ"
+      },
+      "sound_ipa": "silent / [ʔ] (pharyngeal [ʕ] for some speakers)",
+      "latin_anchor": {
+        "en": "(silent vowel carrier)",
+        "fr": "(muet)",
+        "es": "(muda)",
+        "match": "none"
+      },
+      "cursive": {
+        "note": "like a \"y\" or \"ɤ\" with the tail dipping below the line",
+        "verify": true
+      },
+      "example": {
+        "he": "עין",
+        "translit": "ayin",
+        "vocalized": "עַיִן",
+        "meaning": {
+          "en": "eye",
+          "fr": "œil",
+          "es": "ojo"
+        }
+      }
+    },
+    {
+      "alphabet_index": 17,
+      "order": 20,
+      "char": "פ",
+      "cp": "U+05E4",
+      "unicode_name": "HEBREW LETTER PE",
+      "has_final_form": "ף",
+      "name": {
+        "he": "פֵּא",
+        "romanized": "pe"
+      },
+      "translit": {
+        "academy_2006": "p / f",
+        "scholarly": "p / p̄"
+      },
+      "sound_ipa": "[p] with dagesh, [f] without",
+      "latin_anchor": {
+        "en": "P / F",
+        "fr": "P / F",
+        "es": "P / F",
+        "match": "exact"
+      },
+      "variants": [
+        {
+          "char": "פּ",
+          "seq": "U+05E4 U+05BC",
+          "label": "pe (with dagesh)",
+          "translit": "p",
+          "sound_ipa": "[p]"
+        },
+        {
+          "char": "פ",
+          "seq": "U+05E4",
+          "label": "fe (no dagesh)",
+          "translit": "f",
+          "sound_ipa": "[f]"
+        }
+      ],
+      "cursive": {
+        "note": "a backward c with an inner curl, like a mirrored \"∂\"/\"6\"",
+        "verify": true
+      },
+      "example": {
+        "he": "פרח",
+        "translit": "perah",
+        "vocalized": "פֶּרַח",
+        "meaning": {
+          "en": "flower",
+          "fr": "fleur",
+          "es": "flor"
+        }
+      }
+    },
+    {
+      "alphabet_index": 18,
+      "order": 22,
+      "char": "צ",
+      "cp": "U+05E6",
+      "unicode_name": "HEBREW LETTER TSADI",
+      "has_final_form": "ץ",
+      "name": {
+        "he": "צָדִי",
+        "romanized": "tsadi"
+      },
+      "translit": {
+        "academy_2006": "ts",
+        "scholarly": "ṣ"
+      },
+      "sound_ipa": "[t͡s]",
+      "latin_anchor": {
+        "en": "TS (cats)",
+        "fr": "TS (tsé-tsé)",
+        "es": "TS (aprox.)",
+        "match": "approx"
+      },
+      "cursive": {
+        "note": "like a \"3\""
+      },
+      "example": {
+        "he": "צב",
+        "translit": "tsav",
+        "vocalized": "צָב",
+        "meaning": {
+          "en": "turtle",
+          "fr": "tortue",
+          "es": "tortuga"
+        }
+      },
+      "note": "Also spelled tsadik / tzadi."
+    },
+    {
+      "alphabet_index": 19,
+      "order": 24,
+      "char": "ק",
+      "cp": "U+05E7",
+      "unicode_name": "HEBREW LETTER QOF",
+      "name": {
+        "he": "קוֹף",
+        "romanized": "qof"
+      },
+      "translit": {
+        "academy_2006": "k",
+        "scholarly": "q"
+      },
+      "sound_ipa": "[k]",
+      "latin_anchor": {
+        "en": "K",
+        "fr": "K / Q",
+        "es": "K / QU",
+        "match": "exact"
+      },
+      "cursive": {
+        "note": "like a mirrored \"P\" whose stem drops below the line",
+        "verify": true
+      },
+      "example": {
+        "he": "קוף",
+        "translit": "kof",
+        "vocalized": "קוֹף",
+        "meaning": {
+          "en": "monkey",
+          "fr": "singe",
+          "es": "mono"
+        }
+      },
+      "note": "Same sound as כּ in modern Hebrew; the letter name and the word \"monkey\" are spelled the same."
+    },
+    {
+      "alphabet_index": 20,
+      "order": 4,
+      "char": "ר",
+      "cp": "U+05E8",
+      "unicode_name": "HEBREW LETTER RESH",
+      "name": {
+        "he": "רֵישׁ",
+        "romanized": "resh"
+      },
+      "translit": {
+        "academy_2006": "r",
+        "scholarly": "r"
+      },
+      "sound_ipa": "[ʁ] (uvular, like French r)",
+      "latin_anchor": {
+        "en": "R (approx.)",
+        "fr": "R (Paris)",
+        "es": "R (aprox.; no vibrante)",
+        "match": "approx"
+      },
+      "cursive": {
+        "note": "a larger backward c (\"ɔ\") without a foot",
+        "verify": true
+      },
+      "example": {
+        "he": "ראש",
+        "translit": "rosh",
+        "vocalized": "רֹאשׁ",
+        "meaning": {
+          "en": "head",
+          "fr": "tête",
+          "es": "cabeza"
+        }
+      },
+      "note": "French uvular r is the best anchor."
+    },
+    {
+      "alphabet_index": 21,
+      "order": 27,
+      "char": "ש",
+      "cp": "U+05E9",
+      "unicode_name": "HEBREW LETTER SHIN",
+      "name": {
+        "he": "שִׁין",
+        "romanized": "shin"
+      },
+      "translit": {
+        "academy_2006": "sh / s",
+        "scholarly": "š / ś"
+      },
+      "sound_ipa": "[ʃ] with right dot (שׁ), [s] with left dot (שׂ)",
+      "latin_anchor": {
+        "en": "SH / S",
+        "fr": "CH / S",
+        "es": "SH / S",
+        "match": "approx"
+      },
+      "variants": [
+        {
+          "char": "שׁ",
+          "seq": "U+05E9 U+05C1",
+          "label": "shin (dot top right)",
+          "translit": "sh",
+          "sound_ipa": "[ʃ]"
+        },
+        {
+          "char": "שׂ",
+          "seq": "U+05E9 U+05C2",
+          "label": "sin (dot top left)",
+          "translit": "s",
+          "sound_ipa": "[s]"
+        }
+      ],
+      "cursive": {
+        "note": "a rounded \"e\"/\"C\"-like shape with an inner stroke",
+        "verify": true
+      },
+      "example": {
+        "he": "שמש",
+        "translit": "shemesh",
+        "vocalized": "שֶׁמֶשׁ",
+        "meaning": {
+          "en": "sun",
+          "fr": "soleil",
+          "es": "sol"
+        }
+      }
+    },
+    {
+      "alphabet_index": 22,
+      "order": 14,
+      "char": "ת",
+      "cp": "U+05EA",
+      "unicode_name": "HEBREW LETTER TAV",
+      "name": {
+        "he": "תָּו",
+        "romanized": "tav"
+      },
+      "translit": {
+        "academy_2006": "t",
+        "scholarly": "t / ṯ"
+      },
+      "sound_ipa": "[t]",
+      "latin_anchor": {
+        "en": "T",
+        "fr": "T",
+        "es": "T",
+        "match": "exact"
+      },
+      "cursive": {
+        "note": "like a rounded \"ภ\" with a small loop at the bottom left",
+        "verify": true
+      },
+      "example": {
+        "he": "תפוח",
+        "translit": "tapuah",
+        "vocalized": "תַּפּוּחַ",
+        "meaning": {
+          "en": "apple",
+          "fr": "pomme",
+          "es": "manzana"
+        }
+      }
+    }
+  ],
+  "teaching_order": [
+    "ו",
+    "י",
+    "ז",
+    "ר",
+    "ד",
+    "ב",
+    "כ",
+    "ך",
+    "נ",
+    "ן",
+    "ג",
+    "ה",
+    "ח",
+    "ת",
+    "א",
+    "ל",
+    "מ",
+    "ם",
+    "ס",
+    "פ",
+    "ף",
+    "צ",
+    "ץ",
+    "ק",
+    "ט",
+    "ע",
+    "ש"
+  ],
+  "confusable_groups": [
+    {
+      "letters": ["ב", "כ", "פ"],
+      "tip": "ב has a foot that sticks out to the right; כ is rounded with no protruding foot; פ has an inner curl."
+    },
+    {
+      "letters": ["ד", "ר", "ך"],
+      "tip": "ד has a sharp corner with a small overhang; ר is rounded; ך descends below the line."
+    },
+    {
+      "letters": ["ה", "ח", "ת"],
+      "tip": "ה has a gap at the top left; ח is closed at the top; ת has a foot on the left leg."
+    },
+    {
+      "letters": ["ו", "ז", "ן"],
+      "tip": "ז has a head that overhangs both sides; ן descends below the line; ו stays on the line."
+    },
+    {
+      "letters": ["ס", "ם"],
+      "tip": "ס is round; ם is square-cornered (and only word-final)."
+    },
+    {
+      "letters": ["ג", "נ"],
+      "tip": "ג has a separate foot to the left; נ has a base stroke to the left."
+    },
+    {
+      "letters": ["ע", "צ"],
+      "tip": "Both have two arms; ע is V-like with a slanted tail, צ has a flat base."
+    },
+    {
+      "letters": ["י", "ו"],
+      "tip": "י is short (half height); ו is full height."
+    },
+    {
+      "letters": ["ט", "מ"],
+      "tip": "Similar width; ט opens at the top, מ has an opening at the bottom left."
+    }
+  ],
+  "final_forms": [
+    {
+      "order": 8,
+      "extended": true,
+      "char": "ך",
+      "cp": "U+05DA",
+      "unicode_name": "HEBREW LETTER FINAL KAF",
+      "final_form_of": "כ",
+      "name": {
+        "he": "כַּף סוֹפִית",
+        "romanized": "kaf sofit"
+      },
+      "cursive": {
+        "note": "a long straight stroke descending below the line"
+      },
+      "example": {
+        "he": "מלך",
+        "translit": "melekh",
+        "vocalized": "מֶלֶךְ",
+        "meaning": {
+          "en": "king",
+          "fr": "roi",
+          "es": "rey"
+        }
+      },
+      "note": "Used only at the end of a word; same sound as כ."
+    },
+    {
+      "order": 18,
+      "extended": true,
+      "char": "ם",
+      "cp": "U+05DD",
+      "unicode_name": "HEBREW LETTER FINAL MEM",
+      "final_form_of": "מ",
+      "name": {
+        "he": "מֵם סוֹפִית",
+        "romanized": "mem sofit"
+      },
+      "cursive": {
+        "note": "a closed loop, like \"o\" with a small tail",
+        "verify": true
+      },
+      "example": {
+        "he": "ים",
+        "translit": "yam",
+        "vocalized": "יָם",
+        "meaning": {
+          "en": "sea",
+          "fr": "mer",
+          "es": "mar"
+        }
+      },
+      "note": "Used only at the end of a word; same sound as מ."
+    },
+    {
+      "order": 10,
+      "extended": true,
+      "char": "ן",
+      "cp": "U+05DF",
+      "unicode_name": "HEBREW LETTER FINAL NUN",
+      "final_form_of": "נ",
+      "name": {
+        "he": "נוּן סוֹפִית",
+        "romanized": "nun sofit"
+      },
+      "cursive": {
+        "note": "a straight vertical stroke descending below the line"
+      },
+      "example": {
+        "he": "גן",
+        "translit": "gan",
+        "vocalized": "גַּן",
+        "meaning": {
+          "en": "garden",
+          "fr": "jardin",
+          "es": "jardín"
+        }
+      },
+      "note": "Used only at the end of a word; same sound as נ."
+    },
+    {
+      "order": 21,
+      "extended": true,
+      "char": "ף",
+      "cp": "U+05E3",
+      "unicode_name": "HEBREW LETTER FINAL PE",
+      "final_form_of": "פ",
+      "name": {
+        "he": "פֵּא סוֹפִית",
+        "romanized": "pe sofit (fe sofit)"
+      },
+      "cursive": {
+        "note": "a hooked descender, like a mirrored \"ʄ\"",
+        "verify": true
+      },
+      "example": {
+        "he": "כסף",
+        "translit": "kesef",
+        "vocalized": "כֶּסֶף",
+        "meaning": {
+          "en": "money / silver",
+          "fr": "argent",
+          "es": "dinero / plata"
+        }
+      },
+      "note": "Used only at the end of a word; same sound as פ."
+    },
+    {
+      "order": 23,
+      "extended": true,
+      "char": "ץ",
+      "cp": "U+05E5",
+      "unicode_name": "HEBREW LETTER FINAL TSADI",
+      "final_form_of": "צ",
+      "name": {
+        "he": "צָדִי סוֹפִית",
+        "romanized": "tsadi sofit"
+      },
+      "cursive": {
+        "note": "like a \"3\" with a long tail descending below the line (ʒ)"
+      },
+      "example": {
+        "he": "עץ",
+        "translit": "ets",
+        "vocalized": "עֵץ",
+        "meaning": {
+          "en": "tree",
+          "fr": "arbre",
+          "es": "árbol"
+        }
+      },
+      "note": "Used only at the end of a word; same sound as צ."
+    }
+  ],
+  "niqqud": [
+    {
+      "order": 1,
+      "mark": "ַ",
+      "display": "אַ",
+      "cp": "U+05B7",
+      "unicode_name": "HEBREW POINT PATAH",
+      "name": {
+        "he": "פַּתָח",
+        "romanized": "patah"
+      },
+      "sound_ipa": "[a]",
+      "example": {
+        "he": "בַּת",
+        "translit": "bat",
+        "meaning": {
+          "en": "daughter",
+          "fr": "fille",
+          "es": "hija"
+        }
+      }
+    },
+    {
+      "order": 2,
+      "mark": "ָ",
+      "display": "אָ",
+      "cp": "U+05B8",
+      "unicode_name": "HEBREW POINT QAMATS",
+      "name": {
+        "he": "קָמָץ",
+        "romanized": "qamats"
+      },
+      "sound_ipa": "[a] (qamats qatan: [o])",
+      "example": {
+        "he": "יָד",
+        "translit": "yad",
+        "meaning": {
+          "en": "hand",
+          "fr": "main",
+          "es": "mano"
+        }
+      }
+    },
+    {
+      "order": 3,
+      "mark": "ֵ",
+      "display": "אֵ",
+      "cp": "U+05B5",
+      "unicode_name": "HEBREW POINT TSERE",
+      "name": {
+        "he": "צֵירֵה",
+        "romanized": "tsere"
+      },
+      "sound_ipa": "[e]",
+      "example": {
+        "he": "לֵב",
+        "translit": "lev",
+        "meaning": {
+          "en": "heart",
+          "fr": "cœur",
+          "es": "corazón"
+        }
+      }
+    },
+    {
+      "order": 4,
+      "mark": "ֶ",
+      "display": "אֶ",
+      "cp": "U+05B6",
+      "unicode_name": "HEBREW POINT SEGOL",
+      "name": {
+        "he": "סֶגּוֹל",
+        "romanized": "segol"
+      },
+      "sound_ipa": "[e]",
+      "example": {
+        "he": "כֶּלֶב",
+        "translit": "kelev",
+        "meaning": {
+          "en": "dog",
+          "fr": "chien",
+          "es": "perro"
+        }
+      }
+    },
+    {
+      "order": 5,
+      "mark": "ִ",
+      "display": "אִ",
+      "cp": "U+05B4",
+      "unicode_name": "HEBREW POINT HIRIQ",
+      "name": {
+        "he": "חִירִיק",
+        "romanized": "hiriq"
+      },
+      "sound_ipa": "[i]",
+      "example": {
+        "he": "אִמָּא",
+        "translit": "ima",
+        "meaning": {
+          "en": "mom",
+          "fr": "maman",
+          "es": "mamá"
+        }
+      }
+    },
+    {
+      "order": 6,
+      "mark": "ֹ",
+      "display": "אֹ",
+      "cp": "U+05B9",
+      "unicode_name": "HEBREW POINT HOLAM",
+      "name": {
+        "he": "חוֹלָם",
+        "romanized": "holam"
+      },
+      "sound_ipa": "[o]",
+      "example": {
+        "he": "רֹאשׁ",
+        "translit": "rosh",
+        "meaning": {
+          "en": "head",
+          "fr": "tête",
+          "es": "cabeza"
+        }
+      },
+      "note": "With ו it is holam male (וֹ), as in שָׁלוֹם shalom."
+    },
+    {
+      "order": 7,
+      "mark": "ֻ",
+      "display": "אֻ",
+      "cp": "U+05BB",
+      "unicode_name": "HEBREW POINT QUBUTS",
+      "name": {
+        "he": "קֻבּוּץ",
+        "romanized": "qubuts"
+      },
+      "sound_ipa": "[u]",
+      "example": {
+        "he": "סֻכָּר",
+        "translit": "sukar",
+        "meaning": {
+          "en": "sugar",
+          "fr": "sucre",
+          "es": "azúcar"
+        }
+      }
+    },
+    {
+      "order": 8,
+      "mark": "ּ",
+      "display": "וּ",
+      "cp": "U+05BC",
+      "unicode_name": "HEBREW POINT DAGESH OR MAPIQ",
+      "name": {
+        "he": "שׁוּרוּק",
+        "romanized": "shuruk (dagesh in vav)"
+      },
+      "sound_ipa": "[u]",
+      "example": {
+        "he": "סוּס",
+        "translit": "sus",
+        "meaning": {
+          "en": "horse",
+          "fr": "cheval",
+          "es": "caballo"
+        }
+      },
+      "note": "The same mark inside other letters is dagesh (בּ כּ פּ change sound)."
+    },
+    {
+      "order": 9,
+      "mark": "ְ",
+      "display": "אְ",
+      "cp": "U+05B0",
+      "unicode_name": "HEBREW POINT SHEVA",
+      "name": {
+        "he": "שְׁוָא",
+        "romanized": "sheva"
+      },
+      "sound_ipa": "[e] or silent",
+      "example": {
+        "he": "זְאֵב",
+        "translit": "ze'ev",
+        "meaning": {
+          "en": "wolf",
+          "fr": "loup",
+          "es": "lobo"
+        }
+      }
+    },
+    {
+      "order": 10,
+      "mark": "ֲ",
+      "display": "אֲ",
+      "cp": "U+05B2",
+      "unicode_name": "HEBREW POINT HATAF PATAH",
+      "name": {
+        "he": "חֲטַף פַּתָח",
+        "romanized": "hataf patah"
+      },
+      "sound_ipa": "[a]",
+      "example": {
+        "he": "חֲתוּל",
+        "translit": "hatul",
+        "meaning": {
+          "en": "cat",
+          "fr": "chat",
+          "es": "gato"
+        }
+      }
+    },
+    {
+      "order": 11,
+      "mark": "ֱ",
+      "display": "אֱ",
+      "cp": "U+05B1",
+      "unicode_name": "HEBREW POINT HATAF SEGOL",
+      "name": {
+        "he": "חֲטַף סֶגּוֹל",
+        "romanized": "hataf segol"
+      },
+      "sound_ipa": "[e]",
+      "example": {
+        "he": "אֱמֶת",
+        "translit": "emet",
+        "meaning": {
+          "en": "truth",
+          "fr": "vérité",
+          "es": "verdad"
+        }
+      }
+    },
+    {
+      "order": 12,
+      "mark": "ֳ",
+      "display": "אֳ",
+      "cp": "U+05B3",
+      "unicode_name": "HEBREW POINT HATAF QAMATS",
+      "name": {
+        "he": "חֲטַף קָמָץ",
+        "romanized": "hataf qamats"
+      },
+      "sound_ipa": "[o]",
+      "example": {
+        "he": "צָהֳרַיִם",
+        "translit": "tsohorayim",
+        "meaning": {
+          "en": "noon",
+          "fr": "midi",
+          "es": "mediodía"
+        }
+      },
+      "verify": true
+    },
+    {
+      "order": 13,
+      "mark": "ׁ",
+      "display": "שׁ",
+      "cp": "U+05C1",
+      "unicode_name": "HEBREW POINT SHIN DOT",
+      "name": {
+        "he": "שִׁין יְמָנִית",
+        "romanized": "shin dot"
+      },
+      "sound_ipa": "makes ש = [ʃ]",
+      "example": {
+        "he": "שָׁלוֹם",
+        "translit": "shalom",
+        "meaning": {
+          "en": "peace / hello",
+          "fr": "paix / bonjour",
+          "es": "paz / hola"
+        }
+      }
+    },
+    {
+      "order": 14,
+      "mark": "ׂ",
+      "display": "שׂ",
+      "cp": "U+05C2",
+      "unicode_name": "HEBREW POINT SIN DOT",
+      "name": {
+        "he": "שִׂין שְׂמָאלִית",
+        "romanized": "sin dot"
+      },
+      "sound_ipa": "makes ש = [s]",
+      "example": {
+        "he": "שָׂמֵחַ",
+        "translit": "sameah",
+        "meaning": {
+          "en": "happy",
+          "fr": "heureux",
+          "es": "feliz"
+        }
+      }
+    }
+  ]
+}
