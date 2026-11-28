@@ -20,12 +20,12 @@
 
 ## 4. Ink capture (`lib/ink`)
 
-- [ ] 4.1 Implement the ink model (InkSample, InkStroke, Attempt, DeviceCaps, LessonFrame) and the packed codec; verify with round-trip codec tests
-- [ ] 4.2 Implement `ListenerInkSource`: pointer kind, normalised pressure (marked absent unless it varies), tilt, µs timestamps, hover tracking; plus sticky-pen palm rejection; verify with widget tests that synthesise stylus and touch pointer events (a palm touch during a pen stroke creates no ink)
-- [ ] 4.3 Implement the capability probe (sample rate, pressure varies, tilt, hover); verify with unit tests over synthetic sample streams
-- [ ] 4.4 Implement brushes (monoline, pressure pen via perfect_freehand with speed-simulated pressure, broad nib, pointed brush) and the display-only 1€ filter; verify with golden or geometry tests that broad-nib width varies with direction
-- [ ] 4.5 Replace the placeholder Flame canvas with the ink surface: a Flutter `Listener` feeding `InkController`, a Flame dry/wet layer, guides (ruled lines, box, baseline, 米字格 for Han, faint model for trace), undo and clear; verify with widget tests (undo leaves N−1 strokes) and a manual browser check that the page does not scroll while writing
-- [ ] 4.6 Add the iPadOS Scribble workaround and context-menu suppression in `web/index.html`; verify `flutter build web` succeeds and record the hardware check as pending in `docs/devices.md`
+- [x] 4.1 Implement the ink model (InkSample, InkStroke, Attempt, DeviceCaps, LessonFrame) and the packed codec; verify with round-trip codec tests
+- [x] 4.2 Implement `ListenerInkSource`: pointer kind, normalised pressure (marked absent unless it varies), tilt, µs timestamps, hover tracking; plus sticky-pen palm rejection; verify with widget tests that synthesise stylus and touch pointer events (a palm touch during a pen stroke creates no ink)
+- [x] 4.3 Implement the capability probe (sample rate, pressure varies, tilt, hover); verify with unit tests over synthetic sample streams
+- [x] 4.4 Implement brushes (monoline, pressure pen via perfect_freehand with speed-simulated pressure, broad nib, pointed brush) and the display-only 1€ filter; verify with golden or geometry tests that broad-nib width varies with direction
+- [x] 4.5 Replace the placeholder Flame canvas with the ink surface: a Flutter `Listener` feeding `InkController`, a Flame dry/wet layer, guides (ruled lines, box, baseline, 米字格 for Han, faint model for trace), undo and clear; verify with widget tests (undo leaves N−1 strokes) and a manual browser check that the page does not scroll while writing
+- [x] 4.6 Add the iPadOS Scribble workaround and context-menu suppression in `web/index.html`; verify `flutter build web` succeeds and record the hardware check as pending in `docs/devices.md`
 
 ## 5. Grading (`lib/grading`)
 
