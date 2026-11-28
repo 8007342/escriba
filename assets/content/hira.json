@@ -1,0 +1,3947 @@
+{
+  "schema": 1,
+  "pack": {
+    "id": "hira",
+    "version": 1,
+    "role": "target",
+    "scriptId": "jpan",
+    "script": "Hira",
+    "lang": "ja",
+    "direction": "ltr",
+    "name": {
+      "en": "Hiragana",
+      "es": "Hiragana",
+      "fr": "Hiragana"
+    },
+    "nativeName": "ひらがな",
+    "scriptName": {
+      "en": "Japanese",
+      "es": "Japonés",
+      "fr": "Japonais"
+    },
+    "scriptNativeName": "日本語",
+    "sources": [
+      {
+        "name": "escriba research content seed (original compilation)",
+        "license": "GPL-3.0-only",
+        "path": "docs/research/content-seed"
+      },
+      {
+        "name": "Unicode Character Database 16.0 (code points and names)",
+        "license": "Unicode-3.0",
+        "url": "https://www.unicode.org/ucd/"
+      },
+      {
+        "name": "Modified Hepburn romanization"
+      }
+    ],
+    "licenses": ["GPL-3.0-only", "Unicode-3.0"]
+  },
+  "items": [
+    {
+      "id": "hira.a",
+      "kind": "kana",
+      "glyph": "あ",
+      "names": {
+        "romaji": "a"
+      },
+      "translit": "a",
+      "anchors": {
+        "sound": {
+          "en": "a (father)",
+          "es": "a",
+          "fr": "a"
+        }
+      },
+      "confusables": ["hira.o", "hira.me"],
+      "order": 1,
+      "strokeCount": 3,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "rain",
+            "es": "lluvia",
+            "fr": "pluie"
+          },
+          "translit": "ame",
+          "text": "雨",
+          "reading": "あめ"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "row": "a"
+      }
+    },
+    {
+      "id": "hira.i",
+      "kind": "kana",
+      "glyph": "い",
+      "names": {
+        "romaji": "i"
+      },
+      "translit": "i",
+      "anchors": {
+        "sound": {
+          "en": "ee (see)",
+          "es": "i",
+          "fr": "i"
+        }
+      },
+      "confusables": ["hira.ko", "hira.ri"],
+      "order": 2,
+      "strokeCount": 2,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "dog",
+            "es": "perro",
+            "fr": "chien"
+          },
+          "translit": "inu",
+          "text": "犬",
+          "reading": "いぬ"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "row": "a"
+      }
+    },
+    {
+      "id": "hira.u",
+      "kind": "kana",
+      "glyph": "う",
+      "names": {
+        "romaji": "u"
+      },
+      "translit": "u",
+      "anchors": {
+        "sound": {
+          "en": "oo (book), lips unrounded",
+          "es": "u",
+          "fr": "ou"
+        }
+      },
+      "confusables": ["hira.ra", "hira.tsu"],
+      "order": 3,
+      "strokeCount": 2,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "sea",
+            "es": "mar",
+            "fr": "mer"
+          },
+          "translit": "umi",
+          "text": "海",
+          "reading": "うみ"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "row": "a"
+      }
+    },
+    {
+      "id": "hira.e",
+      "kind": "kana",
+      "glyph": "え",
+      "names": {
+        "romaji": "e"
+      },
+      "translit": "e",
+      "anchors": {
+        "sound": {
+          "en": "e (bed)",
+          "es": "e",
+          "fr": "é"
+        }
+      },
+      "confusables": [],
+      "order": 4,
+      "strokeCount": 2,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "station",
+            "es": "estación",
+            "fr": "gare"
+          },
+          "translit": "eki",
+          "text": "駅",
+          "reading": "えき"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "row": "a"
+      }
+    },
+    {
+      "id": "hira.o",
+      "kind": "kana",
+      "glyph": "お",
+      "names": {
+        "romaji": "o"
+      },
+      "translit": "o",
+      "anchors": {
+        "sound": {
+          "en": "o (more, short)",
+          "es": "o",
+          "fr": "o"
+        }
+      },
+      "confusables": ["hira.a", "hira.me"],
+      "order": 5,
+      "strokeCount": 3,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "(green) tea",
+            "es": "té",
+            "fr": "thé"
+          },
+          "translit": "ocha",
+          "text": "お茶",
+          "reading": "おちゃ"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "row": "a"
+      }
+    },
+    {
+      "id": "hira.ka",
+      "kind": "kana",
+      "glyph": "か",
+      "names": {
+        "romaji": "ka"
+      },
+      "translit": "ka",
+      "anchors": {
+        "sound": {
+          "en": "k + a (father)",
+          "es": "k / c + a",
+          "fr": "k + a"
+        }
+      },
+      "confusables": ["kana.ka"],
+      "order": 6,
+      "strokeCount": 3,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "umbrella",
+            "es": "paraguas",
+            "fr": "parapluie"
+          },
+          "translit": "kasa",
+          "text": "傘",
+          "reading": "かさ"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "row": "ka"
+      }
+    },
+    {
+      "id": "hira.ki",
+      "kind": "kana",
+      "glyph": "き",
+      "names": {
+        "romaji": "ki"
+      },
+      "translit": "ki",
+      "anchors": {
+        "sound": {
+          "en": "k + ee (see)",
+          "es": "k / c + i",
+          "fr": "k + i"
+        }
+      },
+      "confusables": ["hira.sa", "kana.ki"],
+      "order": 7,
+      "strokeCount": 4,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "tree",
+            "es": "árbol",
+            "fr": "arbre"
+          },
+          "translit": "ki",
+          "text": "木",
+          "reading": "き"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "row": "ka",
+        "strokeCountVariant": 3
+      }
+    },
+    {
+      "id": "hira.ku",
+      "kind": "kana",
+      "glyph": "く",
+      "names": {
+        "romaji": "ku"
+      },
+      "translit": "ku",
+      "anchors": {
+        "sound": {
+          "en": "k + oo (book), lips unrounded",
+          "es": "k / c + u",
+          "fr": "k + ou"
+        }
+      },
+      "confusables": [],
+      "order": 8,
+      "strokeCount": 1,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "mouth",
+            "es": "boca",
+            "fr": "bouche"
+          },
+          "translit": "kuchi",
+          "text": "口",
+          "reading": "くち"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "row": "ka"
+      }
+    },
+    {
+      "id": "hira.ke",
+      "kind": "kana",
+      "glyph": "け",
+      "names": {
+        "romaji": "ke"
+      },
+      "translit": "ke",
+      "anchors": {
+        "sound": {
+          "en": "k + e (bed)",
+          "es": "k / c + e",
+          "fr": "k + é"
+        }
+      },
+      "confusables": ["hira.ha", "hira.ho"],
+      "order": 9,
+      "strokeCount": 3,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "smoke",
+            "es": "humo",
+            "fr": "fumée"
+          },
+          "translit": "kemuri",
+          "text": "煙",
+          "reading": "けむり"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "row": "ka"
+      }
+    },
+    {
+      "id": "hira.ko",
+      "kind": "kana",
+      "glyph": "こ",
+      "names": {
+        "romaji": "ko"
+      },
+      "translit": "ko",
+      "anchors": {
+        "sound": {
+          "en": "k + o (more, short)",
+          "es": "k / c + o",
+          "fr": "k + o"
+        }
+      },
+      "confusables": ["hira.i", "hira.ri"],
+      "order": 10,
+      "strokeCount": 2,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "child",
+            "es": "niño",
+            "fr": "enfant"
+          },
+          "translit": "kodomo",
+          "text": "子供",
+          "reading": "こども"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "row": "ka"
+      }
+    },
+    {
+      "id": "hira.sa",
+      "kind": "kana",
+      "glyph": "さ",
+      "names": {
+        "romaji": "sa"
+      },
+      "translit": "sa",
+      "anchors": {
+        "sound": {
+          "en": "s + a (father)",
+          "es": "s + a",
+          "fr": "s + a"
+        }
+      },
+      "confusables": ["hira.chi", "hira.ki"],
+      "order": 11,
+      "strokeCount": 3,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "fish",
+            "es": "pez",
+            "fr": "poisson"
+          },
+          "translit": "sakana",
+          "text": "魚",
+          "reading": "さかな"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "row": "sa",
+        "strokeCountVariant": 2
+      }
+    },
+    {
+      "id": "hira.shi",
+      "kind": "kana",
+      "glyph": "し",
+      "names": {
+        "romaji": "shi"
+      },
+      "translit": "shi",
+      "anchors": {
+        "sound": {
+          "en": "sh + ee (see)",
+          "es": "sh (≈ ch suave) + i",
+          "fr": "ch + i"
+        }
+      },
+      "confusables": [],
+      "order": 12,
+      "strokeCount": 1,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "salt",
+            "es": "sal",
+            "fr": "sel"
+          },
+          "translit": "shio",
+          "text": "塩",
+          "reading": "しお"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "row": "sa"
+      }
+    },
+    {
+      "id": "hira.su",
+      "kind": "kana",
+      "glyph": "す",
+      "names": {
+        "romaji": "su"
+      },
+      "translit": "su",
+      "anchors": {
+        "sound": {
+          "en": "s + oo (book), lips unrounded",
+          "es": "s + u",
+          "fr": "s + ou"
+        }
+      },
+      "confusables": [],
+      "order": 13,
+      "strokeCount": 2,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "sushi",
+            "es": "sushi",
+            "fr": "sushi"
+          },
+          "translit": "sushi",
+          "text": "寿司",
+          "reading": "すし"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "row": "sa"
+      }
+    },
+    {
+      "id": "hira.se",
+      "kind": "kana",
+      "glyph": "せ",
+      "names": {
+        "romaji": "se"
+      },
+      "translit": "se",
+      "anchors": {
+        "sound": {
+          "en": "s + e (bed)",
+          "es": "s + e",
+          "fr": "s + é"
+        }
+      },
+      "confusables": ["kana.se"],
+      "order": 14,
+      "strokeCount": 3,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "world",
+            "es": "mundo",
+            "fr": "monde"
+          },
+          "translit": "sekai",
+          "text": "世界",
+          "reading": "せかい"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "row": "sa"
+      }
+    },
+    {
+      "id": "hira.so",
+      "kind": "kana",
+      "glyph": "そ",
+      "names": {
+        "romaji": "so"
+      },
+      "translit": "so",
+      "anchors": {
+        "sound": {
+          "en": "s + o (more, short)",
+          "es": "s + o",
+          "fr": "s + o"
+        }
+      },
+      "confusables": [],
+      "order": 15,
+      "strokeCount": 1,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "sky",
+            "es": "cielo",
+            "fr": "ciel"
+          },
+          "translit": "sora",
+          "text": "空",
+          "reading": "そら"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "row": "sa",
+        "strokeCountVariant": 2
+      }
+    },
+    {
+      "id": "hira.ta",
+      "kind": "kana",
+      "glyph": "た",
+      "names": {
+        "romaji": "ta"
+      },
+      "translit": "ta",
+      "anchors": {
+        "sound": {
+          "en": "t + a (father)",
+          "es": "t + a",
+          "fr": "t + a"
+        }
+      },
+      "confusables": [],
+      "order": 16,
+      "strokeCount": 4,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "egg",
+            "es": "huevo",
+            "fr": "œuf"
+          },
+          "translit": "tamago",
+          "text": "卵",
+          "reading": "たまご"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "row": "ta"
+      }
+    },
+    {
+      "id": "hira.chi",
+      "kind": "kana",
+      "glyph": "ち",
+      "names": {
+        "romaji": "chi"
+      },
+      "translit": "chi",
+      "anchors": {
+        "sound": {
+          "en": "ch + ee (see)",
+          "es": "ch + i",
+          "fr": "tch + i"
+        }
+      },
+      "confusables": ["hira.sa"],
+      "order": 17,
+      "strokeCount": 2,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "map",
+            "es": "mapa",
+            "fr": "carte"
+          },
+          "translit": "chizu",
+          "text": "地図",
+          "reading": "ちず"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "row": "ta"
+      }
+    },
+    {
+      "id": "hira.tsu",
+      "kind": "kana",
+      "glyph": "つ",
+      "names": {
+        "romaji": "tsu"
+      },
+      "translit": "tsu",
+      "anchors": {
+        "sound": {
+          "en": "ts (cats) + oo (book), lips unrounded",
+          "es": "ts + u",
+          "fr": "ts + ou"
+        }
+      },
+      "confusables": ["hira.u", "hira.ra"],
+      "order": 18,
+      "strokeCount": 1,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "moon",
+            "es": "luna",
+            "fr": "lune"
+          },
+          "translit": "tsuki",
+          "text": "月",
+          "reading": "つき"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "row": "ta"
+      }
+    },
+    {
+      "id": "hira.te",
+      "kind": "kana",
+      "glyph": "て",
+      "names": {
+        "romaji": "te"
+      },
+      "translit": "te",
+      "anchors": {
+        "sound": {
+          "en": "t + e (bed)",
+          "es": "t + e",
+          "fr": "t + é"
+        }
+      },
+      "confusables": [],
+      "order": 19,
+      "strokeCount": 1,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "hand",
+            "es": "mano",
+            "fr": "main"
+          },
+          "translit": "te",
+          "text": "手",
+          "reading": "て"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "row": "ta"
+      }
+    },
+    {
+      "id": "hira.to",
+      "kind": "kana",
+      "glyph": "と",
+      "names": {
+        "romaji": "to"
+      },
+      "translit": "to",
+      "anchors": {
+        "sound": {
+          "en": "t + o (more, short)",
+          "es": "t + o",
+          "fr": "t + o"
+        }
+      },
+      "confusables": [],
+      "order": 20,
+      "strokeCount": 2,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "bird",
+            "es": "pájaro",
+            "fr": "oiseau"
+          },
+          "translit": "tori",
+          "text": "鳥",
+          "reading": "とり"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "row": "ta"
+      }
+    },
+    {
+      "id": "hira.na",
+      "kind": "kana",
+      "glyph": "な",
+      "names": {
+        "romaji": "na"
+      },
+      "translit": "na",
+      "anchors": {
+        "sound": {
+          "en": "n + a (father)",
+          "es": "n + a",
+          "fr": "n + a"
+        }
+      },
+      "confusables": [],
+      "order": 21,
+      "strokeCount": 4,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "summer",
+            "es": "verano",
+            "fr": "été"
+          },
+          "translit": "natsu",
+          "text": "夏",
+          "reading": "なつ"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "row": "na"
+      }
+    },
+    {
+      "id": "hira.ni",
+      "kind": "kana",
+      "glyph": "に",
+      "names": {
+        "romaji": "ni"
+      },
+      "translit": "ni",
+      "anchors": {
+        "sound": {
+          "en": "n + ee (see)",
+          "es": "n + i",
+          "fr": "n + i"
+        }
+      },
+      "confusables": [],
+      "order": 22,
+      "strokeCount": 3,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "meat",
+            "es": "carne",
+            "fr": "viande"
+          },
+          "translit": "niku",
+          "text": "肉",
+          "reading": "にく"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "row": "na"
+      }
+    },
+    {
+      "id": "hira.nu",
+      "kind": "kana",
+      "glyph": "ぬ",
+      "names": {
+        "romaji": "nu"
+      },
+      "translit": "nu",
+      "anchors": {
+        "sound": {
+          "en": "n + oo (book), lips unrounded",
+          "es": "n + u",
+          "fr": "n + ou"
+        }
+      },
+      "confusables": ["hira.me"],
+      "order": 23,
+      "strokeCount": 2,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "cloth",
+            "es": "tela",
+            "fr": "tissu"
+          },
+          "translit": "nuno",
+          "text": "布",
+          "reading": "ぬの"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "row": "na"
+      }
+    },
+    {
+      "id": "hira.ne",
+      "kind": "kana",
+      "glyph": "ね",
+      "names": {
+        "romaji": "ne"
+      },
+      "translit": "ne",
+      "anchors": {
+        "sound": {
+          "en": "n + e (bed)",
+          "es": "n + e",
+          "fr": "n + é"
+        }
+      },
+      "confusables": ["hira.wa", "hira.re"],
+      "order": 24,
+      "strokeCount": 2,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "cat",
+            "es": "gato",
+            "fr": "chat"
+          },
+          "translit": "neko",
+          "text": "猫",
+          "reading": "ねこ"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "row": "na"
+      }
+    },
+    {
+      "id": "hira.no",
+      "kind": "kana",
+      "glyph": "の",
+      "names": {
+        "romaji": "no"
+      },
+      "translit": "no",
+      "anchors": {
+        "sound": {
+          "en": "n + o (more, short)",
+          "es": "n + o",
+          "fr": "n + o"
+        }
+      },
+      "confusables": [],
+      "order": 25,
+      "strokeCount": 1,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "nori seaweed",
+            "es": "alga nori",
+            "fr": "algue nori"
+          },
+          "translit": "nori",
+          "text": "海苔",
+          "reading": "のり"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "row": "na"
+      }
+    },
+    {
+      "id": "hira.ha",
+      "kind": "kana",
+      "glyph": "は",
+      "names": {
+        "romaji": "ha"
+      },
+      "translit": "ha",
+      "anchors": {
+        "sound": {
+          "en": "h + a (father)",
+          "es": "j suave + a",
+          "fr": "h (aspiré) + a"
+        }
+      },
+      "confusables": ["hira.ho", "hira.ke"],
+      "order": 26,
+      "strokeCount": 3,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "flower",
+            "es": "flor",
+            "fr": "fleur"
+          },
+          "translit": "hana",
+          "text": "花",
+          "reading": "はな"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "row": "ha"
+      }
+    },
+    {
+      "id": "hira.hi",
+      "kind": "kana",
+      "glyph": "ひ",
+      "names": {
+        "romaji": "hi"
+      },
+      "translit": "hi",
+      "anchors": {
+        "sound": {
+          "en": "h + ee (see)",
+          "es": "j suave + i",
+          "fr": "h (aspiré) + i"
+        }
+      },
+      "confusables": [],
+      "order": 27,
+      "strokeCount": 1,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "fire",
+            "es": "fuego",
+            "fr": "feu"
+          },
+          "translit": "hi",
+          "text": "火",
+          "reading": "ひ"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "row": "ha"
+      }
+    },
+    {
+      "id": "hira.fu",
+      "kind": "kana",
+      "glyph": "ふ",
+      "names": {
+        "romaji": "fu"
+      },
+      "translit": "fu",
+      "anchors": {
+        "sound": {
+          "en": "soft f / h (lips barely touch) + oo (book), lips unrounded",
+          "es": "f suave + u",
+          "fr": "f doux + ou"
+        }
+      },
+      "confusables": [],
+      "order": 28,
+      "strokeCount": 4,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "ship",
+            "es": "barco",
+            "fr": "bateau"
+          },
+          "translit": "fune",
+          "text": "船",
+          "reading": "ふね"
+        }
+      ],
+      "verify": false,
+      "notes": ["Between English f and h: blow gently through barely-touching lips."],
+      "extra": {
+        "row": "ha"
+      }
+    },
+    {
+      "id": "hira.he",
+      "kind": "kana",
+      "glyph": "へ",
+      "names": {
+        "romaji": "he"
+      },
+      "translit": "he",
+      "anchors": {
+        "sound": {
+          "en": "h + e (bed)",
+          "es": "j suave + e",
+          "fr": "h (aspiré) + é"
+        }
+      },
+      "confusables": ["kana.he"],
+      "order": 29,
+      "strokeCount": 1,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "room",
+            "es": "habitación",
+            "fr": "chambre"
+          },
+          "translit": "heya",
+          "text": "部屋",
+          "reading": "へや"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "row": "ha"
+      }
+    },
+    {
+      "id": "hira.ho",
+      "kind": "kana",
+      "glyph": "ほ",
+      "names": {
+        "romaji": "ho"
+      },
+      "translit": "ho",
+      "anchors": {
+        "sound": {
+          "en": "h + o (more, short)",
+          "es": "j suave + o",
+          "fr": "h (aspiré) + o"
+        }
+      },
+      "confusables": ["hira.ha", "hira.ke"],
+      "order": 30,
+      "strokeCount": 4,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "star",
+            "es": "estrella",
+            "fr": "étoile"
+          },
+          "translit": "hoshi",
+          "text": "星",
+          "reading": "ほし"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "row": "ha"
+      }
+    },
+    {
+      "id": "hira.ma",
+      "kind": "kana",
+      "glyph": "ま",
+      "names": {
+        "romaji": "ma"
+      },
+      "translit": "ma",
+      "anchors": {
+        "sound": {
+          "en": "m + a (father)",
+          "es": "m + a",
+          "fr": "m + a"
+        }
+      },
+      "confusables": [],
+      "order": 31,
+      "strokeCount": 3,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "window",
+            "es": "ventana",
+            "fr": "fenêtre"
+          },
+          "translit": "mado",
+          "text": "窓",
+          "reading": "まど"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "row": "ma"
+      }
+    },
+    {
+      "id": "hira.mi",
+      "kind": "kana",
+      "glyph": "み",
+      "names": {
+        "romaji": "mi"
+      },
+      "translit": "mi",
+      "anchors": {
+        "sound": {
+          "en": "m + ee (see)",
+          "es": "m + i",
+          "fr": "m + i"
+        }
+      },
+      "confusables": [],
+      "order": 32,
+      "strokeCount": 2,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "water",
+            "es": "agua",
+            "fr": "eau"
+          },
+          "translit": "mizu",
+          "text": "水",
+          "reading": "みず"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "row": "ma"
+      }
+    },
+    {
+      "id": "hira.mu",
+      "kind": "kana",
+      "glyph": "む",
+      "names": {
+        "romaji": "mu"
+      },
+      "translit": "mu",
+      "anchors": {
+        "sound": {
+          "en": "m + oo (book), lips unrounded",
+          "es": "m + u",
+          "fr": "m + ou"
+        }
+      },
+      "confusables": [],
+      "order": 33,
+      "strokeCount": 3,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "insect",
+            "es": "insecto",
+            "fr": "insecte"
+          },
+          "translit": "mushi",
+          "text": "虫",
+          "reading": "むし"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "row": "ma"
+      }
+    },
+    {
+      "id": "hira.me",
+      "kind": "kana",
+      "glyph": "め",
+      "names": {
+        "romaji": "me"
+      },
+      "translit": "me",
+      "anchors": {
+        "sound": {
+          "en": "m + e (bed)",
+          "es": "m + e",
+          "fr": "m + é"
+        }
+      },
+      "confusables": ["hira.nu", "hira.a", "hira.o"],
+      "order": 34,
+      "strokeCount": 2,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "eye",
+            "es": "ojo",
+            "fr": "œil"
+          },
+          "translit": "me",
+          "text": "目",
+          "reading": "め"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "row": "ma"
+      }
+    },
+    {
+      "id": "hira.mo",
+      "kind": "kana",
+      "glyph": "も",
+      "names": {
+        "romaji": "mo"
+      },
+      "translit": "mo",
+      "anchors": {
+        "sound": {
+          "en": "m + o (more, short)",
+          "es": "m + o",
+          "fr": "m + o"
+        }
+      },
+      "confusables": ["kana.mo"],
+      "order": 35,
+      "strokeCount": 3,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "forest",
+            "es": "bosque",
+            "fr": "forêt"
+          },
+          "translit": "mori",
+          "text": "森",
+          "reading": "もり"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "row": "ma"
+      }
+    },
+    {
+      "id": "hira.ya",
+      "kind": "kana",
+      "glyph": "や",
+      "names": {
+        "romaji": "ya"
+      },
+      "translit": "ya",
+      "anchors": {
+        "sound": {
+          "en": "y (yes) + a (father)",
+          "es": "y + a",
+          "fr": "y / ill + a"
+        }
+      },
+      "confusables": ["kana.ya"],
+      "order": 36,
+      "strokeCount": 3,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "mountain",
+            "es": "montaña",
+            "fr": "montagne"
+          },
+          "translit": "yama",
+          "text": "山",
+          "reading": "やま"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "row": "ya"
+      }
+    },
+    {
+      "id": "hira.yu",
+      "kind": "kana",
+      "glyph": "ゆ",
+      "names": {
+        "romaji": "yu"
+      },
+      "translit": "yu",
+      "anchors": {
+        "sound": {
+          "en": "y (yes) + oo (book), lips unrounded",
+          "es": "y + u",
+          "fr": "y / ill + ou"
+        }
+      },
+      "confusables": [],
+      "order": 37,
+      "strokeCount": 2,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "snow",
+            "es": "nieve",
+            "fr": "neige"
+          },
+          "translit": "yuki",
+          "text": "雪",
+          "reading": "ゆき"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "row": "ya"
+      }
+    },
+    {
+      "id": "hira.yo",
+      "kind": "kana",
+      "glyph": "よ",
+      "names": {
+        "romaji": "yo"
+      },
+      "translit": "yo",
+      "anchors": {
+        "sound": {
+          "en": "y (yes) + o (more, short)",
+          "es": "y + o",
+          "fr": "y / ill + o"
+        }
+      },
+      "confusables": [],
+      "order": 38,
+      "strokeCount": 2,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "night",
+            "es": "noche",
+            "fr": "nuit"
+          },
+          "translit": "yoru",
+          "text": "夜",
+          "reading": "よる"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "row": "ya"
+      }
+    },
+    {
+      "id": "hira.ra",
+      "kind": "kana",
+      "glyph": "ら",
+      "names": {
+        "romaji": "ra"
+      },
+      "translit": "ra",
+      "anchors": {
+        "sound": {
+          "en": "tapped r (US \"better\") + a (father)",
+          "es": "r simple (pero) + a",
+          "fr": "r battu (≈ l/d) + a"
+        }
+      },
+      "confusables": ["hira.u", "hira.tsu"],
+      "order": 39,
+      "strokeCount": 2,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "cherry blossom",
+            "es": "flor de cerezo",
+            "fr": "fleur de cerisier"
+          },
+          "translit": "sakura",
+          "text": "桜",
+          "reading": "さくら"
+        }
+      ],
+      "verify": false,
+      "notes": ["Japanese r is a single tap, between English r, l and d."],
+      "extra": {
+        "row": "ra"
+      }
+    },
+    {
+      "id": "hira.ri",
+      "kind": "kana",
+      "glyph": "り",
+      "names": {
+        "romaji": "ri"
+      },
+      "translit": "ri",
+      "anchors": {
+        "sound": {
+          "en": "tapped r (US \"better\") + ee (see)",
+          "es": "r simple (pero) + i",
+          "fr": "r battu (≈ l/d) + i"
+        }
+      },
+      "confusables": ["hira.i", "hira.ko", "kana.ri"],
+      "order": 40,
+      "strokeCount": 2,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "apple",
+            "es": "manzana",
+            "fr": "pomme"
+          },
+          "translit": "ringo",
+          "text": "林檎",
+          "reading": "りんご"
+        }
+      ],
+      "verify": false,
+      "notes": ["Japanese r is a single tap, between English r, l and d."],
+      "extra": {
+        "row": "ra",
+        "strokeCountVariant": 1
+      }
+    },
+    {
+      "id": "hira.ru",
+      "kind": "kana",
+      "glyph": "る",
+      "names": {
+        "romaji": "ru"
+      },
+      "translit": "ru",
+      "anchors": {
+        "sound": {
+          "en": "tapped r (US \"better\") + oo (book), lips unrounded",
+          "es": "r simple (pero) + u",
+          "fr": "r battu (≈ l/d) + ou"
+        }
+      },
+      "confusables": ["hira.ro"],
+      "order": 41,
+      "strokeCount": 1,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "spring (season)",
+            "es": "primavera",
+            "fr": "printemps"
+          },
+          "translit": "haru",
+          "text": "春",
+          "reading": "はる"
+        }
+      ],
+      "verify": false,
+      "notes": ["Japanese r is a single tap, between English r, l and d."],
+      "extra": {
+        "row": "ra"
+      }
+    },
+    {
+      "id": "hira.re",
+      "kind": "kana",
+      "glyph": "れ",
+      "names": {
+        "romaji": "re"
+      },
+      "translit": "re",
+      "anchors": {
+        "sound": {
+          "en": "tapped r (US \"better\") + e (bed)",
+          "es": "r simple (pero) + e",
+          "fr": "r battu (≈ l/d) + é"
+        }
+      },
+      "confusables": ["hira.wa", "hira.ne"],
+      "order": 42,
+      "strokeCount": 2,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "history",
+            "es": "historia",
+            "fr": "histoire"
+          },
+          "translit": "rekishi",
+          "text": "歴史",
+          "reading": "れきし"
+        }
+      ],
+      "verify": false,
+      "notes": ["Japanese r is a single tap, between English r, l and d."],
+      "extra": {
+        "row": "ra"
+      }
+    },
+    {
+      "id": "hira.ro",
+      "kind": "kana",
+      "glyph": "ろ",
+      "names": {
+        "romaji": "ro"
+      },
+      "translit": "ro",
+      "anchors": {
+        "sound": {
+          "en": "tapped r (US \"better\") + o (more, short)",
+          "es": "r simple (pero) + o",
+          "fr": "r battu (≈ l/d) + o"
+        }
+      },
+      "confusables": ["hira.ru", "kana.ro"],
+      "order": 43,
+      "strokeCount": 1,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "candle",
+            "es": "vela",
+            "fr": "bougie"
+          },
+          "translit": "rōsoku",
+          "text": "蝋燭",
+          "reading": "ろうそく"
+        }
+      ],
+      "verify": false,
+      "notes": ["Japanese r is a single tap, between English r, l and d."],
+      "extra": {
+        "row": "ra"
+      }
+    },
+    {
+      "id": "hira.wa",
+      "kind": "kana",
+      "glyph": "わ",
+      "names": {
+        "romaji": "wa"
+      },
+      "translit": "wa",
+      "anchors": {
+        "sound": {
+          "en": "w + a (father)",
+          "es": "u (hueso) + a",
+          "fr": "ou + a"
+        }
+      },
+      "confusables": ["hira.ne", "hira.re"],
+      "order": 44,
+      "strokeCount": 2,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "I, me",
+            "es": "yo",
+            "fr": "je, moi"
+          },
+          "translit": "watashi",
+          "text": "私",
+          "reading": "わたし"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "row": "wa"
+      }
+    },
+    {
+      "id": "hira.o-wo",
+      "kind": "kana",
+      "glyph": "を",
+      "names": {
+        "romaji": "o"
+      },
+      "translit": "o",
+      "translitSystems": {
+        "alt": "wo",
+        "hepburn": "o"
+      },
+      "anchors": {
+        "sound": {
+          "en": "w + o (more, short)",
+          "es": "u (hueso) + o",
+          "fr": "ou + o"
+        }
+      },
+      "confusables": [],
+      "order": 45,
+      "strokeCount": 3,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "to read a book",
+            "es": "leer un libro",
+            "fr": "lire un livre"
+          },
+          "translit": "hon o yomu",
+          "text": "本を読む",
+          "reading": "ほんをよむ"
+        }
+      ],
+      "verify": false,
+      "notes": ["Pronounced \"o\"; used almost only as the object particle. Typed \"wo\" on keyboards."],
+      "extra": {
+        "row": "wa"
+      }
+    },
+    {
+      "id": "hira.n",
+      "kind": "kana",
+      "glyph": "ん",
+      "names": {
+        "romaji": "n"
+      },
+      "translit": "n",
+      "anchors": {
+        "sound": {
+          "en": "n / ng (syllable-final)",
+          "es": "n",
+          "fr": "n (nasale)"
+        }
+      },
+      "confusables": [],
+      "order": 46,
+      "strokeCount": 1,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "book",
+            "es": "libro",
+            "fr": "livre"
+          },
+          "translit": "hon",
+          "text": "本",
+          "reading": "ほん"
+        }
+      ],
+      "verify": false,
+      "notes": ["Syllabic n; never starts a word. Romanised n' before a vowel or y (e.g. kin'en)."],
+      "extra": {
+        "row": "na"
+      }
+    },
+    {
+      "id": "hira.ga",
+      "kind": "kana",
+      "glyph": "が",
+      "names": {
+        "romaji": "ga"
+      },
+      "translit": "ga",
+      "anchors": {
+        "sound": {
+          "en": "g (go) + a (father)",
+          "es": "g (gato) + a",
+          "fr": "g (gare) + a"
+        }
+      },
+      "confusables": [],
+      "order": 47,
+      "strokeCount": 5,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "school",
+            "es": "escuela",
+            "fr": "école"
+          },
+          "translit": "gakkō",
+          "text": "学校",
+          "reading": "がっこう"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "base": "か",
+        "diacritic": "dakuten"
+      }
+    },
+    {
+      "id": "hira.gi",
+      "kind": "kana",
+      "glyph": "ぎ",
+      "names": {
+        "romaji": "gi"
+      },
+      "translit": "gi",
+      "anchors": {
+        "sound": {
+          "en": "g (go) + ee (see)",
+          "es": "g (gato) + i",
+          "fr": "g (gare) + i"
+        }
+      },
+      "confusables": [],
+      "order": 48,
+      "strokeCount": 6,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "bank",
+            "es": "banco",
+            "fr": "banque"
+          },
+          "translit": "ginkō",
+          "text": "銀行",
+          "reading": "ぎんこう"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "base": "き",
+        "diacritic": "dakuten"
+      }
+    },
+    {
+      "id": "hira.gu",
+      "kind": "kana",
+      "glyph": "ぐ",
+      "names": {
+        "romaji": "gu"
+      },
+      "translit": "gu",
+      "anchors": {
+        "sound": {
+          "en": "g (go) + oo (book), lips unrounded",
+          "es": "g (gato) + u",
+          "fr": "g (gare) + ou"
+        }
+      },
+      "confusables": [],
+      "order": 49,
+      "strokeCount": 3,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "furniture",
+            "es": "muebles",
+            "fr": "meubles"
+          },
+          "translit": "kagu",
+          "text": "家具",
+          "reading": "かぐ"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "base": "く",
+        "diacritic": "dakuten"
+      }
+    },
+    {
+      "id": "hira.ge",
+      "kind": "kana",
+      "glyph": "げ",
+      "names": {
+        "romaji": "ge"
+      },
+      "translit": "ge",
+      "anchors": {
+        "sound": {
+          "en": "g (go) + e (bed)",
+          "es": "g (gato) + e",
+          "fr": "g (gare) + é"
+        }
+      },
+      "confusables": [],
+      "order": 50,
+      "strokeCount": 5,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "well, energetic",
+            "es": "sano, con energía",
+            "fr": "en forme"
+          },
+          "translit": "genki",
+          "text": "元気",
+          "reading": "げんき"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "base": "け",
+        "diacritic": "dakuten"
+      }
+    },
+    {
+      "id": "hira.go",
+      "kind": "kana",
+      "glyph": "ご",
+      "names": {
+        "romaji": "go"
+      },
+      "translit": "go",
+      "anchors": {
+        "sound": {
+          "en": "g (go) + o (more, short)",
+          "es": "g (gato) + o",
+          "fr": "g (gare) + o"
+        }
+      },
+      "confusables": [],
+      "order": 51,
+      "strokeCount": 4,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "cooked rice, meal",
+            "es": "arroz, comida",
+            "fr": "riz, repas"
+          },
+          "translit": "gohan",
+          "text": "ご飯",
+          "reading": "ごはん"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "base": "こ",
+        "diacritic": "dakuten"
+      }
+    },
+    {
+      "id": "hira.za",
+      "kind": "kana",
+      "glyph": "ざ",
+      "names": {
+        "romaji": "za"
+      },
+      "translit": "za",
+      "anchors": {
+        "sound": {
+          "en": "z + a (father)",
+          "es": "s sonora + a",
+          "fr": "z + a"
+        }
+      },
+      "confusables": [],
+      "order": 52,
+      "strokeCount": 5,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "magazine",
+            "es": "revista",
+            "fr": "magazine"
+          },
+          "translit": "zasshi",
+          "text": "雑誌",
+          "reading": "ざっし"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "base": "さ",
+        "diacritic": "dakuten"
+      }
+    },
+    {
+      "id": "hira.ji",
+      "kind": "kana",
+      "glyph": "じ",
+      "names": {
+        "romaji": "ji"
+      },
+      "translit": "ji",
+      "anchors": {
+        "sound": {
+          "en": "j + ee (see)",
+          "es": "y / ch sonora + i",
+          "fr": "dj + i"
+        }
+      },
+      "confusables": [],
+      "order": 53,
+      "strokeCount": 3,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "dictionary",
+            "es": "diccionario",
+            "fr": "dictionnaire"
+          },
+          "translit": "jisho",
+          "text": "辞書",
+          "reading": "じしょ"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "base": "し",
+        "diacritic": "dakuten"
+      }
+    },
+    {
+      "id": "hira.zu",
+      "kind": "kana",
+      "glyph": "ず",
+      "names": {
+        "romaji": "zu"
+      },
+      "translit": "zu",
+      "anchors": {
+        "sound": {
+          "en": "z + oo (book), lips unrounded",
+          "es": "s sonora + u",
+          "fr": "z + ou"
+        }
+      },
+      "confusables": [],
+      "order": 54,
+      "strokeCount": 4,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "water",
+            "es": "agua",
+            "fr": "eau"
+          },
+          "translit": "mizu",
+          "text": "水",
+          "reading": "みず"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "base": "す",
+        "diacritic": "dakuten"
+      }
+    },
+    {
+      "id": "hira.ze",
+      "kind": "kana",
+      "glyph": "ぜ",
+      "names": {
+        "romaji": "ze"
+      },
+      "translit": "ze",
+      "anchors": {
+        "sound": {
+          "en": "z + e (bed)",
+          "es": "s sonora + e",
+          "fr": "z + é"
+        }
+      },
+      "confusables": [],
+      "order": 55,
+      "strokeCount": 5,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "wind",
+            "es": "viento",
+            "fr": "vent"
+          },
+          "translit": "kaze",
+          "text": "風",
+          "reading": "かぜ"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "base": "せ",
+        "diacritic": "dakuten"
+      }
+    },
+    {
+      "id": "hira.zo",
+      "kind": "kana",
+      "glyph": "ぞ",
+      "names": {
+        "romaji": "zo"
+      },
+      "translit": "zo",
+      "anchors": {
+        "sound": {
+          "en": "z + o (more, short)",
+          "es": "s sonora + o",
+          "fr": "z + o"
+        }
+      },
+      "confusables": [],
+      "order": 56,
+      "strokeCount": 3,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "elephant",
+            "es": "elefante",
+            "fr": "éléphant"
+          },
+          "translit": "zō",
+          "text": "象",
+          "reading": "ぞう"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "base": "そ",
+        "diacritic": "dakuten"
+      }
+    },
+    {
+      "id": "hira.da",
+      "kind": "kana",
+      "glyph": "だ",
+      "names": {
+        "romaji": "da"
+      },
+      "translit": "da",
+      "anchors": {
+        "sound": {
+          "en": "d + a (father)",
+          "es": "d + a",
+          "fr": "d + a"
+        }
+      },
+      "confusables": [],
+      "order": 57,
+      "strokeCount": 6,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "university",
+            "es": "universidad",
+            "fr": "université"
+          },
+          "translit": "daigaku",
+          "text": "大学",
+          "reading": "だいがく"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "base": "た",
+        "diacritic": "dakuten"
+      }
+    },
+    {
+      "id": "hira.ji-d",
+      "kind": "kana",
+      "glyph": "ぢ",
+      "names": {
+        "romaji": "ji"
+      },
+      "translit": "ji",
+      "anchors": {
+        "sound": {
+          "en": "j + ee (see)",
+          "es": "y / ch sonora + i",
+          "fr": "dj + i"
+        }
+      },
+      "confusables": [],
+      "order": 58,
+      "strokeCount": 4,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "nosebleed",
+            "es": "hemorragia nasal",
+            "fr": "saignement de nez"
+          },
+          "translit": "hanaji",
+          "text": "鼻血",
+          "reading": "はなぢ"
+        }
+      ],
+      "verify": false,
+      "notes": ["Sounds the same as じ; used only in a few words (rendaku or repeated つ/ち)."],
+      "extra": {
+        "base": "ち",
+        "diacritic": "dakuten"
+      }
+    },
+    {
+      "id": "hira.zu-d",
+      "kind": "kana",
+      "glyph": "づ",
+      "names": {
+        "romaji": "zu"
+      },
+      "translit": "zu",
+      "anchors": {
+        "sound": {
+          "en": "z + oo (book), lips unrounded",
+          "es": "s sonora + u",
+          "fr": "z + ou"
+        }
+      },
+      "confusables": [],
+      "order": 59,
+      "strokeCount": 3,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "to continue",
+            "es": "continuar",
+            "fr": "continuer"
+          },
+          "translit": "tsuzuku",
+          "text": "続く",
+          "reading": "つづく"
+        }
+      ],
+      "verify": false,
+      "notes": ["Sounds the same as ず; used only in a few words (rendaku or repeated つ/ち)."],
+      "extra": {
+        "base": "つ",
+        "diacritic": "dakuten"
+      }
+    },
+    {
+      "id": "hira.de",
+      "kind": "kana",
+      "glyph": "で",
+      "names": {
+        "romaji": "de"
+      },
+      "translit": "de",
+      "anchors": {
+        "sound": {
+          "en": "d + e (bed)",
+          "es": "d + e",
+          "fr": "d + é"
+        }
+      },
+      "confusables": [],
+      "order": 60,
+      "strokeCount": 3,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "train",
+            "es": "tren",
+            "fr": "train"
+          },
+          "translit": "densha",
+          "text": "電車",
+          "reading": "でんしゃ"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "base": "て",
+        "diacritic": "dakuten"
+      }
+    },
+    {
+      "id": "hira.do",
+      "kind": "kana",
+      "glyph": "ど",
+      "names": {
+        "romaji": "do"
+      },
+      "translit": "do",
+      "anchors": {
+        "sound": {
+          "en": "d + o (more, short)",
+          "es": "d + o",
+          "fr": "d + o"
+        }
+      },
+      "confusables": [],
+      "order": 61,
+      "strokeCount": 4,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "animal",
+            "es": "animal",
+            "fr": "animal"
+          },
+          "translit": "dōbutsu",
+          "text": "動物",
+          "reading": "どうぶつ"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "base": "と",
+        "diacritic": "dakuten"
+      }
+    },
+    {
+      "id": "hira.ba",
+      "kind": "kana",
+      "glyph": "ば",
+      "names": {
+        "romaji": "ba"
+      },
+      "translit": "ba",
+      "anchors": {
+        "sound": {
+          "en": "b + a (father)",
+          "es": "b + a",
+          "fr": "b + a"
+        }
+      },
+      "confusables": [],
+      "order": 62,
+      "strokeCount": 5,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "place",
+            "es": "lugar",
+            "fr": "lieu"
+          },
+          "translit": "basho",
+          "text": "場所",
+          "reading": "ばしょ"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "base": "は",
+        "diacritic": "dakuten"
+      }
+    },
+    {
+      "id": "hira.bi",
+      "kind": "kana",
+      "glyph": "び",
+      "names": {
+        "romaji": "bi"
+      },
+      "translit": "bi",
+      "anchors": {
+        "sound": {
+          "en": "b + ee (see)",
+          "es": "b + i",
+          "fr": "b + i"
+        }
+      },
+      "confusables": [],
+      "order": 63,
+      "strokeCount": 3,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "shrimp",
+            "es": "gamba",
+            "fr": "crevette"
+          },
+          "translit": "ebi",
+          "text": "海老",
+          "reading": "えび"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "base": "ひ",
+        "diacritic": "dakuten"
+      }
+    },
+    {
+      "id": "hira.bu",
+      "kind": "kana",
+      "glyph": "ぶ",
+      "names": {
+        "romaji": "bu"
+      },
+      "translit": "bu",
+      "anchors": {
+        "sound": {
+          "en": "b + oo (book), lips unrounded",
+          "es": "b + u",
+          "fr": "b + ou"
+        }
+      },
+      "confusables": [],
+      "order": 64,
+      "strokeCount": 6,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "pig",
+            "es": "cerdo",
+            "fr": "cochon"
+          },
+          "translit": "buta",
+          "text": "豚",
+          "reading": "ぶた"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "base": "ふ",
+        "diacritic": "dakuten"
+      }
+    },
+    {
+      "id": "hira.be",
+      "kind": "kana",
+      "glyph": "べ",
+      "names": {
+        "romaji": "be"
+      },
+      "translit": "be",
+      "anchors": {
+        "sound": {
+          "en": "b + e (bed)",
+          "es": "b + e",
+          "fr": "b + é"
+        }
+      },
+      "confusables": [],
+      "order": 65,
+      "strokeCount": 3,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "study",
+            "es": "estudio",
+            "fr": "étude"
+          },
+          "translit": "benkyō",
+          "text": "勉強",
+          "reading": "べんきょう"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "base": "へ",
+        "diacritic": "dakuten"
+      }
+    },
+    {
+      "id": "hira.bo",
+      "kind": "kana",
+      "glyph": "ぼ",
+      "names": {
+        "romaji": "bo"
+      },
+      "translit": "bo",
+      "anchors": {
+        "sound": {
+          "en": "b + o (more, short)",
+          "es": "b + o",
+          "fr": "b + o"
+        }
+      },
+      "confusables": [],
+      "order": 66,
+      "strokeCount": 6,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "hat",
+            "es": "sombrero",
+            "fr": "chapeau"
+          },
+          "translit": "bōshi",
+          "text": "帽子",
+          "reading": "ぼうし"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "base": "ほ",
+        "diacritic": "dakuten"
+      }
+    },
+    {
+      "id": "hira.pa",
+      "kind": "kana",
+      "glyph": "ぱ",
+      "names": {
+        "romaji": "pa"
+      },
+      "translit": "pa",
+      "anchors": {
+        "sound": {
+          "en": "p + a (father)",
+          "es": "p + a",
+          "fr": "p + a"
+        }
+      },
+      "confusables": [],
+      "order": 67,
+      "strokeCount": 4,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "cheers!",
+            "es": "¡salud!",
+            "fr": "santé !"
+          },
+          "translit": "kanpai",
+          "text": "乾杯",
+          "reading": "かんぱい"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "base": "は",
+        "diacritic": "handakuten"
+      }
+    },
+    {
+      "id": "hira.pi",
+      "kind": "kana",
+      "glyph": "ぴ",
+      "names": {
+        "romaji": "pi"
+      },
+      "translit": "pi",
+      "anchors": {
+        "sound": {
+          "en": "p + ee (see)",
+          "es": "p + i",
+          "fr": "p + i"
+        }
+      },
+      "confusables": [],
+      "order": 68,
+      "strokeCount": 2,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "pencil",
+            "es": "lápiz",
+            "fr": "crayon"
+          },
+          "translit": "enpitsu",
+          "text": "鉛筆",
+          "reading": "えんぴつ"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "base": "ひ",
+        "diacritic": "handakuten"
+      }
+    },
+    {
+      "id": "hira.pu",
+      "kind": "kana",
+      "glyph": "ぷ",
+      "names": {
+        "romaji": "pu"
+      },
+      "translit": "pu",
+      "anchors": {
+        "sound": {
+          "en": "p + oo (book), lips unrounded",
+          "es": "p + u",
+          "fr": "p + ou"
+        }
+      },
+      "confusables": [],
+      "order": 69,
+      "strokeCount": 5,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "tempura",
+            "es": "tempura",
+            "fr": "tempura"
+          },
+          "translit": "tenpura",
+          "text": "天ぷら",
+          "reading": "てんぷら"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "base": "ふ",
+        "diacritic": "handakuten"
+      }
+    },
+    {
+      "id": "hira.pe",
+      "kind": "kana",
+      "glyph": "ぺ",
+      "names": {
+        "romaji": "pe"
+      },
+      "translit": "pe",
+      "anchors": {
+        "sound": {
+          "en": "p + e (bed)",
+          "es": "p + e",
+          "fr": "p + é"
+        }
+      },
+      "confusables": [],
+      "order": 70,
+      "strokeCount": 2,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "starving (hungry)",
+            "es": "hambriento",
+            "fr": "affamé"
+          },
+          "translit": "pekopeko",
+          "text": "ぺこぺこ",
+          "reading": "ぺこぺこ"
+        }
+      ],
+      "verify": true,
+      "extra": {
+        "base": "へ",
+        "diacritic": "handakuten"
+      }
+    },
+    {
+      "id": "hira.po",
+      "kind": "kana",
+      "glyph": "ぽ",
+      "names": {
+        "romaji": "po"
+      },
+      "translit": "po",
+      "anchors": {
+        "sound": {
+          "en": "p + o (more, short)",
+          "es": "p + o",
+          "fr": "p + o"
+        }
+      },
+      "confusables": [],
+      "order": 71,
+      "strokeCount": 5,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "walk, stroll",
+            "es": "paseo",
+            "fr": "promenade"
+          },
+          "translit": "sanpo",
+          "text": "散歩",
+          "reading": "さんぽ"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "base": "ほ",
+        "diacritic": "handakuten"
+      }
+    },
+    {
+      "id": "hira.sokuon",
+      "kind": "kana",
+      "glyph": "っ",
+      "names": {
+        "romaji": "(doubles next consonant)"
+      },
+      "translit": "(doubles next consonant)",
+      "anchors": {
+        "sound": {
+          "en": "short pause before the next consonant (as in \"bookcase\")",
+          "es": "pausa breve, consonante doble",
+          "fr": "courte pause, consonne doublée"
+        }
+      },
+      "confusables": [],
+      "order": 72,
+      "strokeCount": 1,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "postage stamp",
+            "es": "sello",
+            "fr": "timbre"
+          },
+          "translit": "kitte",
+          "text": "切手",
+          "reading": "きって"
+        }
+      ],
+      "verify": false,
+      "notes": ["Written small, in the lower-left of the cell (horizontal text)."],
+      "extra": {}
+    },
+    {
+      "id": "hira.kya",
+      "kind": "yoon",
+      "glyph": "きゃ",
+      "names": {
+        "romaji": "kya"
+      },
+      "translit": "kya",
+      "anchors": {
+        "sound": {
+          "en": "k + y + a (father)",
+          "es": "k / c + y + a",
+          "fr": "k + y + a"
+        }
+      },
+      "confusables": [],
+      "order": 73,
+      "strokeCount": 7,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "guest, customer",
+            "es": "invitado, cliente",
+            "fr": "invité, client"
+          },
+          "translit": "kyaku",
+          "text": "客",
+          "reading": "きゃく"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "components": ["き", "ゃ"],
+        "strokeCountIsSum": true
+      }
+    },
+    {
+      "id": "hira.kyu",
+      "kind": "yoon",
+      "glyph": "きゅ",
+      "names": {
+        "romaji": "kyu"
+      },
+      "translit": "kyu",
+      "anchors": {
+        "sound": {
+          "en": "k + y + oo (book), lips unrounded",
+          "es": "k / c + y + u",
+          "fr": "k + y + ou"
+        }
+      },
+      "confusables": [],
+      "order": 74,
+      "strokeCount": 6,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "cucumber",
+            "es": "pepino",
+            "fr": "concombre"
+          },
+          "translit": "kyūri",
+          "text": "胡瓜",
+          "reading": "きゅうり"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "components": ["き", "ゅ"],
+        "strokeCountIsSum": true
+      }
+    },
+    {
+      "id": "hira.kyo",
+      "kind": "yoon",
+      "glyph": "きょ",
+      "names": {
+        "romaji": "kyo"
+      },
+      "translit": "kyo",
+      "anchors": {
+        "sound": {
+          "en": "k + y + o (more, short)",
+          "es": "k / c + y + o",
+          "fr": "k + y + o"
+        }
+      },
+      "confusables": [],
+      "order": 75,
+      "strokeCount": 6,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "today",
+            "es": "hoy",
+            "fr": "aujourd’hui"
+          },
+          "translit": "kyō",
+          "text": "今日",
+          "reading": "きょう"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "components": ["き", "ょ"],
+        "strokeCountIsSum": true
+      }
+    },
+    {
+      "id": "hira.sha",
+      "kind": "yoon",
+      "glyph": "しゃ",
+      "names": {
+        "romaji": "sha"
+      },
+      "translit": "sha",
+      "anchors": {
+        "sound": {
+          "en": "sh + a (father)",
+          "es": "sh (≈ ch suave) + a",
+          "fr": "ch + a"
+        }
+      },
+      "confusables": [],
+      "order": 76,
+      "strokeCount": 4,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "photograph",
+            "es": "foto",
+            "fr": "photo"
+          },
+          "translit": "shashin",
+          "text": "写真",
+          "reading": "しゃしん"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "components": ["し", "ゃ"],
+        "strokeCountIsSum": true
+      }
+    },
+    {
+      "id": "hira.shu",
+      "kind": "yoon",
+      "glyph": "しゅ",
+      "names": {
+        "romaji": "shu"
+      },
+      "translit": "shu",
+      "anchors": {
+        "sound": {
+          "en": "sh + oo (book), lips unrounded",
+          "es": "sh (≈ ch suave) + u",
+          "fr": "ch + ou"
+        }
+      },
+      "confusables": [],
+      "order": 77,
+      "strokeCount": 3,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "homework",
+            "es": "tarea",
+            "fr": "devoirs"
+          },
+          "translit": "shukudai",
+          "text": "宿題",
+          "reading": "しゅくだい"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "components": ["し", "ゅ"],
+        "strokeCountIsSum": true
+      }
+    },
+    {
+      "id": "hira.sho",
+      "kind": "yoon",
+      "glyph": "しょ",
+      "names": {
+        "romaji": "sho"
+      },
+      "translit": "sho",
+      "anchors": {
+        "sound": {
+          "en": "sh + o (more, short)",
+          "es": "sh (≈ ch suave) + o",
+          "fr": "ch + o"
+        }
+      },
+      "confusables": [],
+      "order": 78,
+      "strokeCount": 3,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "library",
+            "es": "biblioteca",
+            "fr": "bibliothèque"
+          },
+          "translit": "toshokan",
+          "text": "図書館",
+          "reading": "としょかん"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "components": ["し", "ょ"],
+        "strokeCountIsSum": true
+      }
+    },
+    {
+      "id": "hira.cha",
+      "kind": "yoon",
+      "glyph": "ちゃ",
+      "names": {
+        "romaji": "cha"
+      },
+      "translit": "cha",
+      "anchors": {
+        "sound": {
+          "en": "ch + a (father)",
+          "es": "ch + a",
+          "fr": "tch + a"
+        }
+      },
+      "confusables": [],
+      "order": 79,
+      "strokeCount": 5,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "(green) tea",
+            "es": "té",
+            "fr": "thé"
+          },
+          "translit": "ocha",
+          "text": "お茶",
+          "reading": "おちゃ"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "components": ["ち", "ゃ"],
+        "strokeCountIsSum": true
+      }
+    },
+    {
+      "id": "hira.chu",
+      "kind": "yoon",
+      "glyph": "ちゅ",
+      "names": {
+        "romaji": "chu"
+      },
+      "translit": "chu",
+      "anchors": {
+        "sound": {
+          "en": "ch + oo (book), lips unrounded",
+          "es": "ch + u",
+          "fr": "tch + ou"
+        }
+      },
+      "confusables": [],
+      "order": 80,
+      "strokeCount": 4,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "China",
+            "es": "China",
+            "fr": "Chine"
+          },
+          "translit": "Chūgoku",
+          "text": "中国",
+          "reading": "ちゅうごく"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "components": ["ち", "ゅ"],
+        "strokeCountIsSum": true
+      }
+    },
+    {
+      "id": "hira.cho",
+      "kind": "yoon",
+      "glyph": "ちょ",
+      "names": {
+        "romaji": "cho"
+      },
+      "translit": "cho",
+      "anchors": {
+        "sound": {
+          "en": "ch + o (more, short)",
+          "es": "ch + o",
+          "fr": "tch + o"
+        }
+      },
+      "confusables": [],
+      "order": 81,
+      "strokeCount": 4,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "a little",
+            "es": "un poco",
+            "fr": "un peu"
+          },
+          "translit": "chotto",
+          "text": "ちょっと",
+          "reading": "ちょっと"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "components": ["ち", "ょ"],
+        "strokeCountIsSum": true
+      }
+    },
+    {
+      "id": "hira.nya",
+      "kind": "yoon",
+      "glyph": "にゃ",
+      "names": {
+        "romaji": "nya"
+      },
+      "translit": "nya",
+      "anchors": {
+        "sound": {
+          "en": "n + y + a (father)",
+          "es": "n + y + a",
+          "fr": "n + y + a"
+        }
+      },
+      "confusables": [],
+      "order": 82,
+      "strokeCount": 6,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "meow",
+            "es": "miau",
+            "fr": "miaou"
+          },
+          "translit": "nyā",
+          "text": "にゃあ",
+          "reading": "にゃあ"
+        }
+      ],
+      "verify": true,
+      "extra": {
+        "components": ["に", "ゃ"],
+        "strokeCountIsSum": true
+      }
+    },
+    {
+      "id": "hira.nyu",
+      "kind": "yoon",
+      "glyph": "にゅ",
+      "names": {
+        "romaji": "nyu"
+      },
+      "translit": "nyu",
+      "anchors": {
+        "sound": {
+          "en": "n + y + oo (book), lips unrounded",
+          "es": "n + y + u",
+          "fr": "n + y + ou"
+        }
+      },
+      "confusables": [],
+      "order": 83,
+      "strokeCount": 5,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "milk",
+            "es": "leche",
+            "fr": "lait"
+          },
+          "translit": "gyūnyū",
+          "text": "牛乳",
+          "reading": "ぎゅうにゅう"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "components": ["に", "ゅ"],
+        "strokeCountIsSum": true
+      }
+    },
+    {
+      "id": "hira.nyo",
+      "kind": "yoon",
+      "glyph": "にょ",
+      "names": {
+        "romaji": "nyo"
+      },
+      "translit": "nyo",
+      "anchors": {
+        "sound": {
+          "en": "n + y + o (more, short)",
+          "es": "n + y + o",
+          "fr": "n + y + o"
+        }
+      },
+      "confusables": [],
+      "order": 84,
+      "strokeCount": 5,
+      "extended": true,
+      "examples": [],
+      "verify": false,
+      "extra": {
+        "components": ["に", "ょ"],
+        "strokeCountIsSum": true
+      }
+    },
+    {
+      "id": "hira.hya",
+      "kind": "yoon",
+      "glyph": "ひゃ",
+      "names": {
+        "romaji": "hya"
+      },
+      "translit": "hya",
+      "anchors": {
+        "sound": {
+          "en": "h + y + a (father)",
+          "es": "j suave + y + a",
+          "fr": "h (aspiré) + y + a"
+        }
+      },
+      "confusables": [],
+      "order": 85,
+      "strokeCount": 4,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "hundred",
+            "es": "cien",
+            "fr": "cent"
+          },
+          "translit": "hyaku",
+          "text": "百",
+          "reading": "ひゃく"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "components": ["ひ", "ゃ"],
+        "strokeCountIsSum": true
+      }
+    },
+    {
+      "id": "hira.hyu",
+      "kind": "yoon",
+      "glyph": "ひゅ",
+      "names": {
+        "romaji": "hyu"
+      },
+      "translit": "hyu",
+      "anchors": {
+        "sound": {
+          "en": "h + y + oo (book), lips unrounded",
+          "es": "j suave + y + u",
+          "fr": "h (aspiré) + y + ou"
+        }
+      },
+      "confusables": [],
+      "order": 86,
+      "strokeCount": 3,
+      "extended": true,
+      "examples": [],
+      "verify": false,
+      "extra": {
+        "components": ["ひ", "ゅ"],
+        "strokeCountIsSum": true
+      }
+    },
+    {
+      "id": "hira.hyo",
+      "kind": "yoon",
+      "glyph": "ひょ",
+      "names": {
+        "romaji": "hyo"
+      },
+      "translit": "hyo",
+      "anchors": {
+        "sound": {
+          "en": "h + y + o (more, short)",
+          "es": "j suave + y + o",
+          "fr": "h (aspiré) + y + o"
+        }
+      },
+      "confusables": [],
+      "order": 87,
+      "strokeCount": 3,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "table, chart",
+            "es": "tabla",
+            "fr": "tableau"
+          },
+          "translit": "hyō",
+          "text": "表",
+          "reading": "ひょう"
+        }
+      ],
+      "verify": true,
+      "extra": {
+        "components": ["ひ", "ょ"],
+        "strokeCountIsSum": true
+      }
+    },
+    {
+      "id": "hira.mya",
+      "kind": "yoon",
+      "glyph": "みゃ",
+      "names": {
+        "romaji": "mya"
+      },
+      "translit": "mya",
+      "anchors": {
+        "sound": {
+          "en": "m + y + a (father)",
+          "es": "m + y + a",
+          "fr": "m + y + a"
+        }
+      },
+      "confusables": [],
+      "order": 88,
+      "strokeCount": 5,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "pulse",
+            "es": "pulso",
+            "fr": "pouls"
+          },
+          "translit": "myaku",
+          "text": "脈",
+          "reading": "みゃく"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "components": ["み", "ゃ"],
+        "strokeCountIsSum": true
+      }
+    },
+    {
+      "id": "hira.myu",
+      "kind": "yoon",
+      "glyph": "みゅ",
+      "names": {
+        "romaji": "myu"
+      },
+      "translit": "myu",
+      "anchors": {
+        "sound": {
+          "en": "m + y + oo (book), lips unrounded",
+          "es": "m + y + u",
+          "fr": "m + y + ou"
+        }
+      },
+      "confusables": [],
+      "order": 89,
+      "strokeCount": 4,
+      "extended": true,
+      "examples": [],
+      "verify": false,
+      "extra": {
+        "components": ["み", "ゅ"],
+        "strokeCountIsSum": true
+      }
+    },
+    {
+      "id": "hira.myo",
+      "kind": "yoon",
+      "glyph": "みょ",
+      "names": {
+        "romaji": "myo"
+      },
+      "translit": "myo",
+      "anchors": {
+        "sound": {
+          "en": "m + y + o (more, short)",
+          "es": "m + y + o",
+          "fr": "m + y + o"
+        }
+      },
+      "confusables": [],
+      "order": 90,
+      "strokeCount": 4,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "surname",
+            "es": "apellido",
+            "fr": "nom de famille"
+          },
+          "translit": "myōji",
+          "text": "名字",
+          "reading": "みょうじ"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "components": ["み", "ょ"],
+        "strokeCountIsSum": true
+      }
+    },
+    {
+      "id": "hira.rya",
+      "kind": "yoon",
+      "glyph": "りゃ",
+      "names": {
+        "romaji": "rya"
+      },
+      "translit": "rya",
+      "anchors": {
+        "sound": {
+          "en": "tapped r (US \"better\") + y + a (father)",
+          "es": "r simple (pero) + y + a",
+          "fr": "r battu (≈ l/d) + y + a"
+        }
+      },
+      "confusables": [],
+      "order": 91,
+      "strokeCount": 5,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "abbreviation",
+            "es": "abreviatura",
+            "fr": "abréviation"
+          },
+          "translit": "ryaku",
+          "text": "略",
+          "reading": "りゃく"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "components": ["り", "ゃ"],
+        "strokeCountIsSum": true
+      }
+    },
+    {
+      "id": "hira.ryu",
+      "kind": "yoon",
+      "glyph": "りゅ",
+      "names": {
+        "romaji": "ryu"
+      },
+      "translit": "ryu",
+      "anchors": {
+        "sound": {
+          "en": "tapped r (US \"better\") + y + oo (book), lips unrounded",
+          "es": "r simple (pero) + y + u",
+          "fr": "r battu (≈ l/d) + y + ou"
+        }
+      },
+      "confusables": [],
+      "order": 92,
+      "strokeCount": 4,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "dragon",
+            "es": "dragón",
+            "fr": "dragon"
+          },
+          "translit": "ryū",
+          "text": "竜",
+          "reading": "りゅう"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "components": ["り", "ゅ"],
+        "strokeCountIsSum": true
+      }
+    },
+    {
+      "id": "hira.ryo",
+      "kind": "yoon",
+      "glyph": "りょ",
+      "names": {
+        "romaji": "ryo"
+      },
+      "translit": "ryo",
+      "anchors": {
+        "sound": {
+          "en": "tapped r (US \"better\") + y + o (more, short)",
+          "es": "r simple (pero) + y + o",
+          "fr": "r battu (≈ l/d) + y + o"
+        }
+      },
+      "confusables": [],
+      "order": 93,
+      "strokeCount": 4,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "trip, travel",
+            "es": "viaje",
+            "fr": "voyage"
+          },
+          "translit": "ryokō",
+          "text": "旅行",
+          "reading": "りょこう"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "components": ["り", "ょ"],
+        "strokeCountIsSum": true
+      }
+    },
+    {
+      "id": "hira.gya",
+      "kind": "yoon",
+      "glyph": "ぎゃ",
+      "names": {
+        "romaji": "gya"
+      },
+      "translit": "gya",
+      "anchors": {
+        "sound": {
+          "en": "g (go) + y + a (father)",
+          "es": "g (gato) + y + a",
+          "fr": "g (gare) + y + a"
+        }
+      },
+      "confusables": [],
+      "order": 94,
+      "strokeCount": 9,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "reverse, opposite",
+            "es": "inverso",
+            "fr": "inverse"
+          },
+          "translit": "gyaku",
+          "text": "逆",
+          "reading": "ぎゃく"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "components": ["ぎ", "ゃ"],
+        "strokeCountIsSum": true
+      }
+    },
+    {
+      "id": "hira.gyu",
+      "kind": "yoon",
+      "glyph": "ぎゅ",
+      "names": {
+        "romaji": "gyu"
+      },
+      "translit": "gyu",
+      "anchors": {
+        "sound": {
+          "en": "g (go) + y + oo (book), lips unrounded",
+          "es": "g (gato) + y + u",
+          "fr": "g (gare) + y + ou"
+        }
+      },
+      "confusables": [],
+      "order": 95,
+      "strokeCount": 8,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "milk",
+            "es": "leche",
+            "fr": "lait"
+          },
+          "translit": "gyūnyū",
+          "text": "牛乳",
+          "reading": "ぎゅうにゅう"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "components": ["ぎ", "ゅ"],
+        "strokeCountIsSum": true
+      }
+    },
+    {
+      "id": "hira.gyo",
+      "kind": "yoon",
+      "glyph": "ぎょ",
+      "names": {
+        "romaji": "gyo"
+      },
+      "translit": "gyo",
+      "anchors": {
+        "sound": {
+          "en": "g (go) + y + o (more, short)",
+          "es": "g (gato) + y + o",
+          "fr": "g (gare) + y + o"
+        }
+      },
+      "confusables": [],
+      "order": 96,
+      "strokeCount": 8,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "goldfish",
+            "es": "pez dorado",
+            "fr": "poisson rouge"
+          },
+          "translit": "kingyo",
+          "text": "金魚",
+          "reading": "きんぎょ"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "components": ["ぎ", "ょ"],
+        "strokeCountIsSum": true
+      }
+    },
+    {
+      "id": "hira.ja",
+      "kind": "yoon",
+      "glyph": "じゃ",
+      "names": {
+        "romaji": "ja"
+      },
+      "translit": "ja",
+      "anchors": {
+        "sound": {
+          "en": "j + a (father)",
+          "es": "y / ch sonora + a",
+          "fr": "dj + a"
+        }
+      },
+      "confusables": [],
+      "order": 97,
+      "strokeCount": 6,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "hindrance, nuisance",
+            "es": "estorbo",
+            "fr": "gêne"
+          },
+          "translit": "jama",
+          "text": "邪魔",
+          "reading": "じゃま"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "components": ["じ", "ゃ"],
+        "strokeCountIsSum": true
+      }
+    },
+    {
+      "id": "hira.ju",
+      "kind": "yoon",
+      "glyph": "じゅ",
+      "names": {
+        "romaji": "ju"
+      },
+      "translit": "ju",
+      "anchors": {
+        "sound": {
+          "en": "j + oo (book), lips unrounded",
+          "es": "y / ch sonora + u",
+          "fr": "dj + ou"
+        }
+      },
+      "confusables": [],
+      "order": 98,
+      "strokeCount": 5,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "class, lesson",
+            "es": "clase",
+            "fr": "cours"
+          },
+          "translit": "jugyō",
+          "text": "授業",
+          "reading": "じゅぎょう"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "components": ["じ", "ゅ"],
+        "strokeCountIsSum": true
+      }
+    },
+    {
+      "id": "hira.jo",
+      "kind": "yoon",
+      "glyph": "じょ",
+      "names": {
+        "romaji": "jo"
+      },
+      "translit": "jo",
+      "anchors": {
+        "sound": {
+          "en": "j + o (more, short)",
+          "es": "y / ch sonora + o",
+          "fr": "dj + o"
+        }
+      },
+      "confusables": [],
+      "order": 99,
+      "strokeCount": 5,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "skilful",
+            "es": "hábil",
+            "fr": "doué"
+          },
+          "translit": "jōzu",
+          "text": "上手",
+          "reading": "じょうず"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "components": ["じ", "ょ"],
+        "strokeCountIsSum": true
+      }
+    },
+    {
+      "id": "hira.bya",
+      "kind": "yoon",
+      "glyph": "びゃ",
+      "names": {
+        "romaji": "bya"
+      },
+      "translit": "bya",
+      "anchors": {
+        "sound": {
+          "en": "b + y + a (father)",
+          "es": "b + y + a",
+          "fr": "b + y + a"
+        }
+      },
+      "confusables": [],
+      "order": 100,
+      "strokeCount": 6,
+      "extended": true,
+      "examples": [],
+      "verify": false,
+      "extra": {
+        "components": ["び", "ゃ"],
+        "strokeCountIsSum": true
+      }
+    },
+    {
+      "id": "hira.byu",
+      "kind": "yoon",
+      "glyph": "びゅ",
+      "names": {
+        "romaji": "byu"
+      },
+      "translit": "byu",
+      "anchors": {
+        "sound": {
+          "en": "b + y + oo (book), lips unrounded",
+          "es": "b + y + u",
+          "fr": "b + y + ou"
+        }
+      },
+      "confusables": [],
+      "order": 101,
+      "strokeCount": 5,
+      "extended": true,
+      "examples": [],
+      "verify": false,
+      "extra": {
+        "components": ["び", "ゅ"],
+        "strokeCountIsSum": true
+      }
+    },
+    {
+      "id": "hira.byo",
+      "kind": "yoon",
+      "glyph": "びょ",
+      "names": {
+        "romaji": "byo"
+      },
+      "translit": "byo",
+      "anchors": {
+        "sound": {
+          "en": "b + y + o (more, short)",
+          "es": "b + y + o",
+          "fr": "b + y + o"
+        }
+      },
+      "confusables": [],
+      "order": 102,
+      "strokeCount": 5,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "hospital",
+            "es": "hospital",
+            "fr": "hôpital"
+          },
+          "translit": "byōin",
+          "text": "病院",
+          "reading": "びょういん"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "components": ["び", "ょ"],
+        "strokeCountIsSum": true
+      }
+    },
+    {
+      "id": "hira.pya",
+      "kind": "yoon",
+      "glyph": "ぴゃ",
+      "names": {
+        "romaji": "pya"
+      },
+      "translit": "pya",
+      "anchors": {
+        "sound": {
+          "en": "p + y + a (father)",
+          "es": "p + y + a",
+          "fr": "p + y + a"
+        }
+      },
+      "confusables": [],
+      "order": 103,
+      "strokeCount": 5,
+      "extended": true,
+      "examples": [],
+      "verify": false,
+      "extra": {
+        "components": ["ぴ", "ゃ"],
+        "strokeCountIsSum": true
+      }
+    },
+    {
+      "id": "hira.pyu",
+      "kind": "yoon",
+      "glyph": "ぴゅ",
+      "names": {
+        "romaji": "pyu"
+      },
+      "translit": "pyu",
+      "anchors": {
+        "sound": {
+          "en": "p + y + oo (book), lips unrounded",
+          "es": "p + y + u",
+          "fr": "p + y + ou"
+        }
+      },
+      "confusables": [],
+      "order": 104,
+      "strokeCount": 4,
+      "extended": true,
+      "examples": [],
+      "verify": false,
+      "extra": {
+        "components": ["ぴ", "ゅ"],
+        "strokeCountIsSum": true
+      }
+    },
+    {
+      "id": "hira.pyo",
+      "kind": "yoon",
+      "glyph": "ぴょ",
+      "names": {
+        "romaji": "pyo"
+      },
+      "translit": "pyo",
+      "anchors": {
+        "sound": {
+          "en": "p + y + o (more, short)",
+          "es": "p + y + o",
+          "fr": "p + y + o"
+        }
+      },
+      "confusables": [],
+      "order": 105,
+      "strokeCount": 4,
+      "extended": true,
+      "examples": [
+        {
+          "meanings": {
+            "en": "presentation",
+            "es": "presentación",
+            "fr": "présentation"
+          },
+          "translit": "happyō",
+          "text": "発表",
+          "reading": "はっぴょう"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "components": ["ぴ", "ょ"],
+        "strokeCountIsSum": true
+      }
+    }
+  ],
+  "teachingGroups": [
+    {
+      "id": "hira.g.row-a",
+      "label": "a row",
+      "itemIds": ["hira.a", "hira.i", "hira.u", "hira.e", "hira.o"]
+    },
+    {
+      "id": "hira.g.row-ka",
+      "label": "ka row",
+      "itemIds": ["hira.ka", "hira.ki", "hira.ku", "hira.ke", "hira.ko"]
+    },
+    {
+      "id": "hira.g.row-sa",
+      "label": "sa row",
+      "itemIds": ["hira.sa", "hira.shi", "hira.su", "hira.se", "hira.so"]
+    },
+    {
+      "id": "hira.g.row-ta",
+      "label": "ta row",
+      "itemIds": ["hira.ta", "hira.chi", "hira.tsu", "hira.te", "hira.to"]
+    },
+    {
+      "id": "hira.g.row-na",
+      "label": "na row",
+      "itemIds": ["hira.na", "hira.ni", "hira.nu", "hira.ne", "hira.no", "hira.n"]
+    },
+    {
+      "id": "hira.g.row-ha",
+      "label": "ha row",
+      "itemIds": ["hira.ha", "hira.hi", "hira.fu", "hira.he", "hira.ho"]
+    },
+    {
+      "id": "hira.g.row-ma",
+      "label": "ma row",
+      "itemIds": ["hira.ma", "hira.mi", "hira.mu", "hira.me", "hira.mo"]
+    },
+    {
+      "id": "hira.g.row-ya",
+      "label": "ya row",
+      "itemIds": ["hira.ya", "hira.yu", "hira.yo"]
+    },
+    {
+      "id": "hira.g.row-ra",
+      "label": "ra row",
+      "itemIds": ["hira.ra", "hira.ri", "hira.ru", "hira.re", "hira.ro"]
+    },
+    {
+      "id": "hira.g.row-wa",
+      "label": "wa row",
+      "itemIds": ["hira.wa", "hira.o-wo"]
+    },
+    {
+      "id": "hira.g.dakuten",
+      "label": "Dakuten and handakuten",
+      "itemIds": [
+        "hira.ga",
+        "hira.gi",
+        "hira.gu",
+        "hira.ge",
+        "hira.go",
+        "hira.za",
+        "hira.ji",
+        "hira.zu",
+        "hira.ze",
+        "hira.zo",
+        "hira.da",
+        "hira.ji-d",
+        "hira.zu-d",
+        "hira.de",
+        "hira.do",
+        "hira.ba",
+        "hira.bi",
+        "hira.bu",
+        "hira.be",
+        "hira.bo",
+        "hira.pa",
+        "hira.pi",
+        "hira.pu",
+        "hira.pe",
+        "hira.po"
+      ]
+    },
+    {
+      "id": "hira.g.small",
+      "label": "Small and special marks",
+      "itemIds": ["hira.sokuon"]
+    },
+    {
+      "id": "hira.g.yoon",
+      "label": "Yōon (combined sounds)",
+      "itemIds": [
+        "hira.kya",
+        "hira.kyu",
+        "hira.kyo",
+        "hira.sha",
+        "hira.shu",
+        "hira.sho",
+        "hira.cha",
+        "hira.chu",
+        "hira.cho",
+        "hira.nya",
+        "hira.nyu",
+        "hira.nyo",
+        "hira.hya",
+        "hira.hyu",
+        "hira.hyo",
+        "hira.mya",
+        "hira.myu",
+        "hira.myo",
+        "hira.rya",
+        "hira.ryu",
+        "hira.ryo",
+        "hira.gya",
+        "hira.gyu",
+        "hira.gyo",
+        "hira.ja",
+        "hira.ju",
+        "hira.jo",
+        "hira.bya",
+        "hira.byu",
+        "hira.byo",
+        "hira.pya",
+        "hira.pyu",
+        "hira.pyo"
+      ]
+    }
+  ]
+}
