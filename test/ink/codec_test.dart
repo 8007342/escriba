@@ -35,13 +35,13 @@ void _expectStrokesEqual(List<InkStroke> a, List<InkStroke> b) {
 void main() {
   final strokes = [
     InkStroke(InkPointerKind.pen,
-        hoverBefore: [_s(1, 1, 100, tilt: 0.5, az: 1.25), _s(2, 2, 4200, tilt: 0.5)],
+        hoverBefore: [_s(1, 1, 100), _s(2, 2, 4200)], // hover keeps x, y, t only
         samples: [
           _s(3.5, 4.25, 8300, p: 0.25, tilt: 0.5, az: 1.25),
           _s(10, 12, 12467, p: 0.75, tilt: 0.25),
           _s(11, 13, 16634, p: 0.5, buttons: 32),
         ]),
-    InkStroke(InkPointerKind.touch, cancelled: true, samples: [_s(50, 60, 20000000), _s(51, 61, 20000001)]),
+    InkStroke(InkPointerKind.touch, cancelled: true, samples: [_s(50, 60, 20000000), _s(51, 61, 20004000)]),
     InkStroke(InkPointerKind.mouse, samples: [_s(0, 0, 25000000)]),
     InkStroke(InkPointerKind.eraser),
   ];
@@ -49,24 +49,33 @@ void main() {
   test('strokes round-trip through Float32List + Int32List', () {
     final packed = InkCodec.packStrokes(strokes);
     expect(packed.samples, isA<Float32List>());
-    expect(packed.offsets, [0, 5, 7, 8, 8]);
-    expect(packed.meta['channels'], ['x', 'y', 't', 'p', 'tilt', 'azimuth', 'buttons']);
-    expect(packed.samples[3].isNaN, isTrue, reason: 'hover pressure absent → NaN');
+    // StoredAttempt layout: 4 floats (x, y, t ms, p) per contact sample,
+    // offsets in sample indices.
+    expect(packed.samples.length, 6 * 4);
+    expect(packed.offsets, [0, 3, 5, 6, 6]);
+    expect(packed.samples.sublist(0, 4), [3.5, 4.25, Float32List.fromList([8.3])[0], 0.25]);
+    expect(packed.samples[3 * 4 + 3].isNaN, isTrue, reason: 'absent pressure → NaN');
+    expect(packed.samples[5 * 4 + 2], 25000, reason: 't is milliseconds');
     _expectStrokesEqual(InkCodec.unpackStrokes(packed), strokes);
   });
 
-  test('stride is 4 (x,y,t,p) when no optional channel is present', () {
+  test('no side channels in meta when samples carry none', () {
     final plain = [InkStroke(InkPointerKind.touch, samples: [_s(1, 2, 3), _s(4, 5, 6, p: .5)])];
     final packed = InkCodec.packStrokes(plain);
-    expect(packed.meta['stride'], 4);
+    final ink = packed.meta['ink'] as Map;
+    expect(ink.containsKey('tilt') || ink.containsKey('azimuth') || ink.containsKey('buttons'), isFalse);
     expect(packed.samples.length, 8);
     _expectStrokesEqual(InkCodec.unpackStrokes(packed), plain);
   });
 
-  test('long attempts keep microsecond timestamps exact', () {
-    final late = [InkStroke(InkPointerKind.pen, samples: [_s(0, 0, 600000001), _s(1, 1, 600004168)])];
-    final back = InkCodec.unpackStrokes(InkCodec.packStrokes(late));
-    expect(back.single.samples.map((s) => s.tMicros), [600000001, 600004168]);
+  test('timestamps: µs-exact early, float32-ms precision later', () {
+    final early = [InkStroke(InkPointerKind.pen, samples: [_s(0, 0, 1), _s(1, 1, 4167), _s(2, 2, 3999999)])];
+    expect(InkCodec.unpackStrokes(InkCodec.packStrokes(early)).single.samples.map((s) => s.tMicros),
+        [1, 4167, 3999999]);
+    final late = [InkStroke(InkPointerKind.pen, samples: [_s(0, 0, 60000001), _s(1, 1, 60004168)])];
+    final back = InkCodec.unpackStrokes(InkCodec.packStrokes(late)).single.samples;
+    expect(back[0].tMicros, closeTo(60000001, 8));
+    expect(back[1].tMicros, closeTo(60004168, 8));
   });
 
   test('positions are rounded to float32', () {

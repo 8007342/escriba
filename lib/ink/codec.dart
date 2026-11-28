@@ -1,19 +1,19 @@
 // Packed codec for ink: what storage persists and export emits.
 //
-// Layout (schema 1):
-// - `samples`: Float32List, row-major, `stride` floats per sample row. The
-//   channels are listed in `meta['channels']`; the first four are always
-//   x, y, t, p. Optional channels follow: tilt, azimuth, buttons — present
-//   only when some sample in the attempt carries them. Absent values are NaN.
-// - `offsets`: Int32List of length strokes + 1. Stroke i owns sample rows
-//   offsets[i] .. offsets[i+1]-1: first its hover rows, then its contact rows.
-// - `meta`: JSON-safe map. `meta['strokes'][i]` holds the stroke's kind,
-//   cancelled flag, hover row count and `t0`, the stroke's base time in µs.
-//   The t channel stores `tMicros - t0` so float32 stays exact (to 1 µs) for
-//   strokes up to ~16.7 s. Attempt metadata sits beside it.
+// Layout (schema 1), matching lib/storage's StoredAttempt:
+// - `samples`: Float32List, 4 floats per contact sample: x, y, t, p.
+//   t is MILLISECONDS since the attempt's timeline origin (float32: exact to
+//   1 µs only for the first ~4 s, ~7 µs at 60 s); p is NaN when absent.
+// - `offsets`: Int32List of strokeCount + 1 sample indices (not floats);
+//   stroke i covers samples offsets[i] .. offsets[i+1]-1.
+// - `meta['ink']`: JSON-safe side data that does not fit the 4 floats:
+//   per-stroke kind and cancelled flag, hover samples before each stroke
+//   (flat [x, y, tMicros, ...]; hover pressure/tilt are not kept), and optional per-sample channels `tilt`,
+//   `azimuth` (null = absent) and `buttons`, flat over all samples, present
+//   only when some sample carries them.
 //
-// x, y, p, tilt and azimuth are float32: decoding returns them rounded to
-// float32 precision. Times round-trip exactly.
+// x, y, p, tilt and azimuth decode rounded to float32 precision; tMicros
+// decodes rounded to the nearest microsecond of the float32 ms value.
 
 import 'dart:typed_data';
 
@@ -22,8 +22,13 @@ import 'model.dart';
 class PackedInk {
   const PackedInk({required this.samples, required this.offsets, required this.meta});
 
+  /// x, y, tMs, p per sample (StoredAttempt.samples).
   final Float32List samples;
+
+  /// StoredAttempt.strokeOffsets.
   final Int32List offsets;
+
+  /// JSON-safe; ink side data under `meta['ink']`.
   final Map<String, Object?> meta;
 
   int get strokeCount => offsets.isEmpty ? 0 : offsets.length - 1;
@@ -31,98 +36,85 @@ class PackedInk {
 
 abstract final class InkCodec {
   static const schema = 1;
-  static const _base = ['x', 'y', 't', 'p'];
+  static const floatsPerSample = 4;
+
+  static double _f32(double v) => (Float32List(1)..[0] = v)[0];
 
   /// Packs [strokes] (with their hover samples) into typed arrays.
   static PackedInk packStrokes(List<InkStroke> strokes) {
-    bool any(bool Function(InkSample) f) =>
-        strokes.any((s) => s.hoverBefore.any(f) || s.samples.any(f));
-    final channels = [
-      ..._base,
-      if (any((s) => s.tilt != null)) 'tilt',
-      if (any((s) => s.azimuth != null)) 'azimuth',
-      if (any((s) => s.buttons != 0)) 'buttons',
-    ];
-    final stride = channels.length;
-    final iTilt = channels.indexOf('tilt');
-    final iAz = channels.indexOf('azimuth');
-    final iBtn = channels.indexOf('buttons');
-
-    final rows = strokes.fold<int>(0, (a, s) => a + s.hoverBefore.length + s.samples.length);
-    final data = Float32List(rows * stride);
+    final all = [for (final s in strokes) ...s.samples];
+    final data = Float32List(all.length * floatsPerSample);
     final offsets = Int32List(strokes.length + 1);
-    final strokeMeta = <Map<String, Object?>>[];
     var row = 0;
     for (var i = 0; i < strokes.length; i++) {
-      final s = strokes[i];
       offsets[i] = row;
-      final all = [...s.hoverBefore, ...s.samples];
-      final t0 = all.isEmpty ? 0 : all.first.tMicros;
-      strokeMeta.add({
-        'kind': s.kind.name,
-        'cancelled': s.cancelled,
-        'hover': s.hoverBefore.length,
-        't0': t0,
-      });
-      for (final p in all) {
-        final o = row * stride;
+      for (final p in strokes[i].samples) {
+        final o = row * floatsPerSample;
         data[o] = p.x;
         data[o + 1] = p.y;
-        data[o + 2] = (p.tMicros - t0).toDouble();
+        data[o + 2] = p.tMicros / 1000.0;
         data[o + 3] = p.pressure ?? double.nan;
-        if (iTilt >= 0) data[o + iTilt] = p.tilt ?? double.nan;
-        if (iAz >= 0) data[o + iAz] = p.azimuth ?? double.nan;
-        if (iBtn >= 0) data[o + iBtn] = p.buttons.toDouble();
         row++;
       }
     }
     offsets[strokes.length] = row;
-    return PackedInk(samples: data, offsets: offsets, meta: {
+    final ink = <String, Object?>{
       'schema': schema,
-      'channels': channels,
-      'stride': stride,
-      'strokes': strokeMeta,
-    });
+      'strokes': [
+        for (final s in strokes)
+          {
+            'kind': s.kind.name,
+            if (s.cancelled) 'cancelled': true,
+            if (s.hoverBefore.isNotEmpty)
+              'hover': [
+                for (final h in s.hoverBefore) ...[_f32(h.x), _f32(h.y), h.tMicros],
+              ],
+          },
+      ],
+      if (all.any((s) => s.tilt != null)) 'tilt': [for (final s in all) s.tilt == null ? null : _f32(s.tilt!)],
+      if (all.any((s) => s.azimuth != null))
+        'azimuth': [for (final s in all) s.azimuth == null ? null : _f32(s.azimuth!)],
+      if (all.any((s) => s.buttons != 0)) 'buttons': [for (final s in all) s.buttons],
+    };
+    return PackedInk(samples: data, offsets: offsets, meta: {'ink': ink});
   }
 
-  /// Inverse of [packStrokes].
+  /// Inverse of [packStrokes]. A `meta` without `ink` decodes every stroke
+  /// as a pen stroke without side data.
   static List<InkStroke> unpackStrokes(PackedInk packed) {
-    final meta = packed.meta;
-    final channels = (meta['channels'] as List).cast<String>();
-    final stride = (meta['stride'] as num?)?.toInt() ?? channels.length;
-    final iTilt = channels.indexOf('tilt');
-    final iAz = channels.indexOf('azimuth');
-    final iBtn = channels.indexOf('buttons');
-    final strokeMeta = (meta['strokes'] as List).cast<Map>();
+    final ink = (packed.meta['ink'] as Map?)?.cast<String, Object?>() ?? const {};
+    final strokeMeta = (ink['strokes'] as List?)?.cast<Map>() ?? const [];
+    final tilt = ink['tilt'] as List?;
+    final az = ink['azimuth'] as List?;
+    final btn = ink['buttons'] as List?;
+    double? opt(List? l, int r) => (l == null || l[r] == null) ? null : (l[r] as num).toDouble();
     final d = packed.samples;
-    double? opt(int o, int i) {
-      if (i < 0) return null;
-      final v = d[o + i];
-      return v.isNaN ? null : v;
-    }
-
     final out = <InkStroke>[];
     for (var i = 0; i < packed.strokeCount; i++) {
-      final m = strokeMeta[i];
-      final t0 = (m['t0'] as num?)?.toInt() ?? 0;
-      final hover = (m['hover'] as num?)?.toInt() ?? 0;
-      final rows = <InkSample>[];
+      final m = i < strokeMeta.length ? strokeMeta[i] : const {};
+      final samples = <InkSample>[];
       for (var r = packed.offsets[i]; r < packed.offsets[i + 1]; r++) {
-        final o = r * stride;
-        rows.add(InkSample(
+        final o = r * floatsPerSample;
+        final p = d[o + 3];
+        samples.add(InkSample(
           x: d[o],
           y: d[o + 1],
-          tMicros: t0 + d[o + 2].round(),
-          pressure: opt(o, 3),
-          tilt: opt(o, iTilt),
-          azimuth: opt(o, iAz),
-          buttons: iBtn < 0 ? 0 : d[o + iBtn].round(),
+          tMicros: (d[o + 2] * 1000).round(),
+          pressure: p.isNaN || p < 0 ? null : p,
+          tilt: opt(tilt, r),
+          azimuth: opt(az, r),
+          buttons: btn == null ? 0 : (btn[r] as num).toInt(),
         ));
       }
+      final h = (m['hover'] as List?) ?? const [];
+      final hover = [
+        for (var k = 0; k + 2 < h.length; k += 3)
+          InkSample(x: (h[k] as num).toDouble(), y: (h[k + 1] as num).toDouble(), tMicros: (h[k + 2] as num).toInt()),
+      ];
       out.add(InkStroke(
-        InkPointerKind.values.byName(m['kind'] as String),
-        hoverBefore: rows.sublist(0, hover),
-        samples: rows.sublist(hover),
+        InkPointerKind.values.byName((m['kind'] as String?) ?? 'pen'),
+        samples: samples,
+        hoverBefore: hover,
         cancelled: m['cancelled'] == true,
       ));
     }
