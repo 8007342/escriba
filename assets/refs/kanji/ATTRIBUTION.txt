@@ -1,0 +1,7 @@
+Stroke data in this directory is derived from KanjiVG r20250816
+(https://kanjivg.tagaini.net, https://github.com/KanjiVG/kanjivg),
+Copyright (C) 2009-2025 Ulrich Apel and the KanjiVG contributors.
+Licensed under the Creative Commons Attribution-Share Alike 3.0 licence
+(https://creativecommons.org/licenses/by-sa/3.0/; full text in KANJIVG-COPYING.txt).
+Modification: SVG stroke paths flattened to polylines, resampled to 24 points and
+re-scaled to a 0..1 box (y down). This derived data is shared under the same licence.
