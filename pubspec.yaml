@@ -61,6 +61,16 @@ flutter:
   # the material Icons class.
   uses-material-design: true
 
+  # Handwriting UI fonts (OFL, subsetted; see assets/fonts/ui/SOURCES.txt).
+  fonts:
+    - family: Kalam
+      fonts:
+        - asset: assets/fonts/ui/Kalam-Regular.ttf
+    - family: Caveat
+      fonts:
+        - asset: assets/fonts/ui/Caveat-Bold.ttf
+          weight: 700
+
   # To add assets to your application, add an assets section, like this:
   # assets:
   #   - images/a_dot_burr.jpeg

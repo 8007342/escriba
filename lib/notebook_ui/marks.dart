@@ -1,0 +1,588 @@
+import 'dart:math' as math;
+
+import 'package:flutter/rendering.dart';
+import 'package:flutter/widgets.dart';
+
+import 'gestures.dart';
+import 'ruled.dart';
+import 'sketch.dart';
+import 'theme.dart';
+
+/// A highlighter-marker swash behind [child] (multiply blend, so it tints
+/// the paper and the ink shows through).
+class Highlighter extends StatelessWidget {
+  const Highlighter({super.key, required this.child, this.color = NotebookPalette.yellow, this.seed = 'hl'});
+
+  final Widget child;
+  final Color color;
+  final String seed;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = stableSeed(seed);
+    return CustomPaint(
+      painter: SketchPainter(
+        build: (size) => Hand(s).swash(Offset.zero & size),
+        color: color.withValues(alpha: 0.7),
+        fill: true,
+        blendMode: BlendMode.multiply,
+        repaintKey: s,
+      ),
+      child: child,
+    );
+  }
+}
+
+/// A wavy hand-drawn underline under [child].
+class HandUnderline extends StatelessWidget {
+  const HandUnderline({super.key, required this.child, this.color = NotebookPalette.ink, this.seed = 'ul'});
+
+  final Widget child;
+  final Color color;
+  final String seed;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = stableSeed(seed);
+    return CustomPaint(
+      foregroundPainter: SketchPainter(
+        build: (size) => Hand(s).underline(Offset.zero & size),
+        color: color.withValues(alpha: 0.8),
+        width: 1.6,
+        repaintKey: s,
+      ),
+      child: child,
+    );
+  }
+}
+
+/// A short note written in the red-margin column (pencil or red pen),
+/// slightly rotated, like a note to self.
+class MarginNote extends StatelessWidget {
+  const MarginNote(this.text, {super.key, this.color = NotebookPalette.redPen, this.angle = -0.06});
+
+  final String text;
+  final Color color;
+  final double angle;
+
+  @override
+  Widget build(BuildContext context) {
+    final m = PageMetrics.of(context);
+    return OnRules(
+      child: Transform.rotate(
+        angle: angle,
+        alignment: Alignment.centerLeft,
+        child: Text(
+          text,
+          maxLines: 2,
+          softWrap: true,
+          textAlign: TextAlign.right,
+          style: HandStyles.small(m, color: color).copyWith(height: 1.05),
+        ),
+      ),
+    );
+  }
+}
+
+/// A choice you pick by drawing a circle around it (or tapping it). The
+/// selected choice is circled by hand, with an animated stroke.
+class Circled extends StatefulWidget {
+  const Circled({
+    super.key,
+    required this.selected,
+    required this.onSelected,
+    required this.child,
+    this.seed = 'circle',
+    this.color = NotebookPalette.ink,
+    this.semanticLabel,
+  });
+
+  final bool selected;
+  final VoidCallback? onSelected;
+  final Widget child;
+  final String seed;
+  final Color color;
+  final String? semanticLabel;
+
+  @override
+  State<Circled> createState() => _CircledState();
+}
+
+class _CircledState extends State<Circled> with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 380),
+    value: widget.selected ? 1 : 0,
+  );
+
+  @override
+  void didUpdateWidget(Circled old) {
+    super.didUpdateWidget(old);
+    if (old.selected != widget.selected) {
+      if (reduceMotion(context)) {
+        _c.value = widget.selected ? 1 : 0;
+      } else if (widget.selected) {
+        _c.forward(from: 0);
+      } else {
+        _c.value = 0;
+      }
+    }
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = stableSeed(widget.seed);
+    return Semantics(
+      selected: widget.selected,
+      button: true,
+      label: widget.semanticLabel,
+      onTap: widget.onSelected,
+      child: MarkArea(
+        onMark: (pts, size) {
+          final k = classifyCircleMark(pts, Offset.zero & size);
+          if (k != MarkKind.none) widget.onSelected?.call();
+        },
+        child: AnimatedBuilder(
+          animation: _c,
+          builder: (context, child) => CustomPaint(
+            foregroundPainter: _c.value > 0
+                ? SketchPainter(
+                    build: (size) => Hand(s).loop(Offset.zero & size),
+                    color: widget.color,
+                    width: 1.8,
+                    progress: _c.value,
+                    repaintKey: s,
+                  )
+                : null,
+            child: child,
+          ),
+          child: Padding(padding: const EdgeInsets.symmetric(horizontal: 6), child: widget.child),
+        ),
+      ),
+    );
+  }
+}
+
+/// A handwritten action: a word with an arrow and an underline, e.g.
+/// "check it →". Tapping (or drawing over it) runs [onPressed].
+class ScribbleButton extends StatelessWidget {
+  const ScribbleButton({
+    super.key,
+    required this.label,
+    required this.onPressed,
+    this.color = NotebookPalette.ink,
+    this.arrow = true,
+    this.size,
+  });
+
+  final String label;
+  final VoidCallback? onPressed;
+  final Color color;
+  final bool arrow;
+  final double? size;
+
+  @override
+  Widget build(BuildContext context) {
+    final m = PageMetrics.of(context);
+    final enabled = onPressed != null;
+    final c = enabled ? color : NotebookPalette.pencil;
+    final text = arrow ? '$label →' : label;
+    return Semantics(
+      button: true,
+      enabled: enabled,
+      label: label,
+      excludeSemantics: true,
+      onTap: onPressed,
+      child: MarkArea(
+        showInk: false,
+        onMark: (pts, size) {
+          if (enabled) onPressed!();
+        },
+        child: HandUnderline(
+          seed: label,
+          color: c,
+          child: Text(
+            text,
+            style: HandStyles.title(m, color: c).copyWith(fontSize: size ?? m.lineSpacing * 0.95),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A page number written at the foot of the page: "— 12 —".
+class PageFooter extends StatelessWidget {
+  const PageFooter({super.key, required this.number, this.alignment = Alignment.bottomCenter});
+
+  final int number;
+  final Alignment alignment;
+
+  @override
+  Widget build(BuildContext context) {
+    final m = PageMetrics.of(context);
+    return IgnorePointer(
+      child: Align(
+        alignment: alignment,
+        child: Padding(
+          padding: EdgeInsets.only(bottom: m.lineSpacing * 0.15),
+          child: Text('— $number —', style: HandStyles.small(m)),
+        ),
+      ),
+    );
+  }
+}
+
+/// Which page corner a [DogEar] folds.
+enum DogEarCorner { bottomRight, bottomLeft }
+
+/// A folded ("dog-eared") page corner. Tapping it turns to the next page
+/// (bottom right) or back (bottom left).
+class DogEar extends StatelessWidget {
+  const DogEar({super.key, required this.corner, required this.onTap, this.size = 34, this.label});
+
+  final DogEarCorner corner;
+  final VoidCallback? onTap;
+  final double size;
+  final String? label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      label: label ?? (corner == DogEarCorner.bottomRight ? 'next page' : 'previous page'),
+      child: GestureDetector(
+        onTap: onTap,
+        behavior: HitTestBehavior.opaque,
+        child: SizedBox.square(
+          dimension: size * 1.4,
+          child: CustomPaint(painter: _DogEarPainter(corner, size)),
+        ),
+      ),
+    );
+  }
+}
+
+class _DogEarPainter extends CustomPainter {
+  _DogEarPainter(this.corner, this.fold);
+
+  final DogEarCorner corner;
+  final double fold;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (corner == DogEarCorner.bottomLeft) {
+      canvas.translate(size.width, 0);
+      canvas.scale(-1, 1);
+    }
+    final w = size.width, h = size.height;
+    final a = Offset(w - fold, h);
+    final b = Offset(w, h - fold);
+    // The desk/cover showing where the corner folded away.
+    final gone = Path()
+      ..moveTo(a.dx, a.dy)
+      ..lineTo(w, h)
+      ..lineTo(b.dx, b.dy)
+      ..close();
+    canvas.drawPath(gone, Paint()..color = NotebookPalette.cover);
+    // Folded flap (the back of the page), with a soft shadow.
+    final flap = Path()
+      ..moveTo(a.dx, a.dy)
+      ..lineTo(b.dx, b.dy)
+      ..lineTo(w - fold * 0.92, h - fold * 0.92)
+      ..close();
+    canvas.drawShadow(flap, const Color(0xFF000000), 3, false);
+    canvas.drawPath(
+      flap,
+      Paint()
+        ..shader = const LinearGradient(
+          colors: [Color(0xFFE9E4DA), Color(0xFFFFFDF8)],
+        ).createShader(Rect.fromPoints(a, b)),
+    );
+    canvas.drawPath(
+      flap,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 0.6
+        ..color = const Color(0x33000000),
+    );
+  }
+
+  @override
+  bool shouldRepaint(_DogEarPainter old) => old.corner != corner || old.fold != fold;
+}
+
+/// Small doodled thumb (up or down) drawn in pen, toggled by tapping or
+/// drawing on it. [value]: true = up chosen, false = down chosen, null = none.
+class ThumbDoodle extends StatelessWidget {
+  const ThumbDoodle({super.key, required this.up, required this.chosen, required this.onTap, this.size = 26});
+
+  final bool up;
+  final bool chosen;
+  final VoidCallback? onTap;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = chosen ? (up ? const Color(0xFF2E7D32) : NotebookPalette.redPen) : NotebookPalette.pencil;
+    return Semantics(
+      button: true,
+      selected: chosen,
+      label: up ? 'thumbs up' : 'thumbs down',
+      onTap: onTap,
+      child: MarkArea(
+        showInk: false,
+        onMark: (_, _) => onTap?.call(),
+        child: SizedBox.square(
+          dimension: size,
+          child: CustomPaint(painter: _ThumbPainter(up: up, color: color, chosen: chosen)),
+        ),
+      ),
+    );
+  }
+}
+
+class _ThumbPainter extends CustomPainter {
+  _ThumbPainter({required this.up, required this.color, required this.chosen});
+
+  final bool up;
+  final Color color;
+  final bool chosen;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (!up) {
+      canvas.translate(size.width, size.height);
+      canvas.rotate(math.pi);
+    }
+    final w = size.width, h = size.height;
+    final hand = Hand(up ? 11 : 12);
+    final pen = penPaint(color, width: chosen ? 2 : 1.5);
+    // Cuff.
+    canvas.drawPath(hand.box(Rect.fromLTWH(w * 0.08, h * 0.45, w * 0.2, h * 0.47), wobble: 0.5), pen);
+    // Fist and thumb.
+    final p = Path()
+      ..moveTo(w * 0.3, h * 0.5)
+      ..quadraticBezierTo(w * 0.42, h * 0.42, w * 0.46, h * 0.2)
+      ..quadraticBezierTo(w * 0.5, h * 0.04, w * 0.6, h * 0.1)
+      ..quadraticBezierTo(w * 0.66, h * 0.2, w * 0.6, h * 0.4)
+      ..lineTo(w * 0.86, h * 0.42)
+      ..quadraticBezierTo(w * 0.96, h * 0.46, w * 0.88, h * 0.56)
+      ..quadraticBezierTo(w * 0.94, h * 0.64, w * 0.84, h * 0.7)
+      ..quadraticBezierTo(w * 0.9, h * 0.78, w * 0.8, h * 0.82)
+      ..quadraticBezierTo(w * 0.84, h * 0.92, w * 0.72, h * 0.92)
+      ..lineTo(w * 0.3, h * 0.9);
+    if (chosen) {
+      canvas.drawPath(
+          Path.from(p)..close(),
+          Paint()
+            ..color = color.withValues(alpha: 0.18)
+            ..blendMode = BlendMode.multiply);
+    }
+    canvas.drawPath(p, pen);
+  }
+
+  @override
+  bool shouldRepaint(_ThumbPainter old) => old.up != up || old.color != color || old.chosen != chosen;
+}
+
+/// Tally marks (𝍸 groups of five) for counts, drawn in pen.
+class TallyMarks extends StatelessWidget {
+  const TallyMarks({super.key, required this.count, this.color = NotebookPalette.ink, this.height});
+
+  final int count;
+  final Color color;
+  final double? height;
+
+  @override
+  Widget build(BuildContext context) {
+    final m = PageMetrics.of(context);
+    final h = height ?? m.lineSpacing * 0.62;
+    final groups = (count / 5).ceil();
+    final w = groups * h * 1.05 + 2;
+    return Semantics(
+      label: '$count',
+      child: SizedBox(
+        width: math.max(w, 2),
+        height: h,
+        child: CustomPaint(painter: _TallyPainter(count, color)),
+      ),
+    );
+  }
+}
+
+class _TallyPainter extends CustomPainter {
+  _TallyPainter(this.count, this.color);
+
+  final int count;
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final h = size.height;
+    final step = h * 0.17;
+    final hand = Hand(count * 7 + 3);
+    final pen = penPaint(color, width: 1.6);
+    final p = Path();
+    for (var i = 0; i < count; i++) {
+      final g = i ~/ 5, k = i % 5;
+      final x0 = g * h * 1.05 + 2;
+      if (k < 4) {
+        final x = x0 + k * step;
+        hand.line(p, Offset(x, 1), Offset(x + hand.j(1), h - 1), wobble: 0.6, overshoot: 1);
+      } else {
+        hand.line(p, Offset(x0 - 2, h * 0.75), Offset(x0 + 4 * step, h * 0.2), wobble: 0.6, overshoot: 1);
+      }
+    }
+    canvas.drawPath(p, pen);
+  }
+
+  @override
+  bool shouldRepaint(_TallyPainter old) => old.count != count || old.color != color;
+}
+
+/// A hand-hatched horizontal bar (a bar chart drawn in a notebook): an
+/// outline box and highlighter fill for [fraction] of [width].
+class HandBar extends StatelessWidget {
+  const HandBar({
+    super.key,
+    required this.fraction,
+    required this.width,
+    this.color = NotebookPalette.lime,
+    this.seed = 'bar',
+  });
+
+  final double fraction;
+  final double width;
+  final Color color;
+  final String seed;
+
+  @override
+  Widget build(BuildContext context) {
+    final m = PageMetrics.of(context);
+    return SizedBox(
+      width: width,
+      height: m.lineSpacing * 0.5,
+      child: CustomPaint(painter: _BarPainter(fraction.clamp(0, 1), color, stableSeed(seed))),
+    );
+  }
+}
+
+class _BarPainter extends CustomPainter {
+  _BarPainter(this.fraction, this.color, this.seed);
+
+  final double fraction;
+  final Color color;
+  final int seed;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final r = (Offset.zero & size).deflate(1);
+    final hand = Hand(seed);
+    if (fraction > 0) {
+      final fill = Rect.fromLTWH(r.left, r.top, r.width * fraction, r.height);
+      canvas.drawPath(
+          hand.swash(fill),
+          Paint()
+            ..color = color.withValues(alpha: 0.8)
+            ..blendMode = BlendMode.multiply);
+      // Hatching.
+      final hatch = Path();
+      for (var x = fill.left + 4; x < fill.right; x += 6) {
+        hand.line(hatch, Offset(x, fill.bottom - 1), Offset(x + 4, fill.top + 1), wobble: 0.3, overshoot: 0.5);
+      }
+      canvas.drawPath(hatch, penPaint(NotebookPalette.ink.withValues(alpha: 0.35), width: 0.8));
+    }
+    canvas.drawPath(hand.box(r, wobble: 0.6), penPaint(NotebookPalette.ink.withValues(alpha: 0.8), width: 1.2));
+  }
+
+  @override
+  bool shouldRepaint(_BarPainter old) => old.fraction != fraction || old.color != color || old.seed != seed;
+}
+
+/// Teacher's red-pen mark: a big ✓ or ✗, drawn with an animated stroke.
+class RedPenMark extends StatefulWidget {
+  const RedPenMark({super.key, required this.correct, this.size = 40});
+
+  final bool correct;
+  final double size;
+
+  @override
+  State<RedPenMark> createState() => _RedPenMarkState();
+}
+
+class _RedPenMarkState extends State<RedPenMark> with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 420));
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (reduceMotion(context)) {
+      _c.value = 1;
+    } else if (_c.value == 0 && !_c.isAnimating) {
+      _c.forward();
+    }
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      label: widget.correct ? 'correct' : 'not yet',
+      child: SizedBox.square(
+        dimension: widget.size,
+        child: AnimatedBuilder(
+          animation: _c,
+          builder: (context, _) => CustomPaint(
+            painter: SketchPainter(
+              build: (s) {
+                final r = (Offset.zero & s).deflate(s.width * 0.12);
+                return widget.correct ? Hand(21).tick(r) : Hand(22).cross(r);
+              },
+              color: NotebookPalette.redPen,
+              width: 3,
+              progress: _c.value,
+              repaintKey: widget.correct,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Makes text a hand-circled red-pen hint: "(stroke 2 starts at the top)".
+class RedPenNote extends StatelessWidget {
+  const RedPenNote(this.text, {super.key, this.circled = false});
+
+  final String text;
+  final bool circled;
+
+  @override
+  Widget build(BuildContext context) {
+    final m = PageMetrics.of(context);
+    final t = Text(text, style: HandStyles.body(m, color: NotebookPalette.redPen));
+    if (!circled) return t;
+    final s = stableSeed(text);
+    return CustomPaint(
+      foregroundPainter: SketchPainter(
+        build: (size) => Hand(s).loop(Offset.zero & size, sweep: 2.1 * math.pi),
+        color: NotebookPalette.redPen.withValues(alpha: 0.85),
+        width: 1.5,
+        repaintKey: s,
+      ),
+      child: Padding(padding: const EdgeInsets.symmetric(horizontal: 4), child: t),
+    );
+  }
+}
