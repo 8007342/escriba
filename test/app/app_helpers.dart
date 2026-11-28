@@ -11,7 +11,6 @@ import 'package:escriba/grading/grading_core.dart';
 import 'package:escriba/learning/learning.dart' as learning;
 import 'package:escriba/storage/storage.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/painting.dart';
 import 'package:flutter/widgets.dart' hide Baseline;
 import 'package:flutter_test/flutter_test.dart';
 
