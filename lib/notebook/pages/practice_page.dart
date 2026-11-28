@@ -3,11 +3,14 @@ import 'dart:math' as math;
 import 'package:flutter/widgets.dart';
 
 import '../../app/view_models.dart';
+import '../../ink/ink_surface.dart' show GuideKind;
+import '../../ink/model.dart' show LessonFrame;
 import '../../ink/writing_canvas.dart';
 import '../../notebook_ui/notebook_ui.dart';
 import '../paper_painter.dart';
 import 'common.dart';
 import 'pages.dart';
+import 'stroke_demo.dart';
 
 /// The practice spread. Landscape: the prompt card on the left page, the
 /// two writing slots and the teacher's red-pen feedback on the right.
@@ -23,6 +26,14 @@ class PracticePage extends StatelessWidget {
     return Listen(
       listenable: vm,
       builder: (context) {
+        final cal = vm.calibration;
+        if (cal != null) {
+          return switch (side) {
+            PageSide.left => const RuledPage(children: _calibrationIntro),
+            PageSide.right => _CalibrationPage(vm: vm, cal: cal, intro: false),
+            PageSide.single => _CalibrationPage(vm: vm, cal: cal, intro: true),
+          };
+        }
         final card = vm.card;
         if (card == null) {
           return const RuledPage(children: [PageTitle('Practice'), PencilLine('nothing due today: well done!')]);
@@ -48,7 +59,7 @@ class PracticePage extends StatelessWidget {
           scriptCode: k.scriptCode,
           lines: [
             _Line(k.names.join(' · '), key: const Key('known-names')),
-            _Line.highlighted(k.exampleWord, k.glyph, NotebookPalette.yellow),
+            if (k.exampleWord.isNotEmpty) _Line.highlighted(k.exampleWord, k.glyph, NotebookPalette.yellow),
           ],
         ),
       ),
@@ -63,8 +74,13 @@ class PracticePage extends StatelessWidget {
           lines: [
             _Line(t.name, scriptCode: t.scriptCode),
             _Line('sounds like “${t.transliteration}”'),
-            _Line('${t.exampleWord}  (${t.exampleTransliteration})', scriptCode: t.scriptCode, direction: t.direction),
-            _Line('= ${t.exampleMeaning}', pencil: true),
+            if (t.exampleWord.isNotEmpty)
+              _Line(
+                t.exampleTransliteration.isEmpty ? t.exampleWord : '${t.exampleWord}  (${t.exampleTransliteration})',
+                scriptCode: t.scriptCode,
+                direction: t.direction,
+              ),
+            if (t.exampleMeaning.isNotEmpty) _Line('= ${t.exampleMeaning}', pencil: true),
           ],
         ),
       ),
@@ -214,7 +230,7 @@ class _StyleVote extends StatelessWidget {
 /// The writing page: two labelled slots on the rules (known script, then
 /// target script; RTL slots for Arabic/Hebrew), red-pen feedback, and the
 /// handwritten "check" / "next" actions. Never scrolls: the pen owns it.
-class _WritingPage extends StatelessWidget {
+class _WritingPage extends StatefulWidget {
   const _WritingPage({required this.vm, required this.card, required this.compactPrompt});
 
   final PracticeViewModel vm;
@@ -222,11 +238,29 @@ class _WritingPage extends StatelessWidget {
   final bool compactPrompt;
 
   @override
+  State<_WritingPage> createState() => _WritingPageState();
+}
+
+class _WritingPageState extends State<_WritingPage> {
+  /// Times the learner asked for the demo on this card.
+  int _demoRuns = 0;
+  String? _demoFor;
+
+  PromptCardView get card => widget.card;
+
+  @override
   Widget build(BuildContext context) {
+    final vm = widget.vm;
     final m = RulesScope.of(context);
     final k = card.known, t = card.target;
     final fb = vm.feedback;
     final rtl = t.direction == TextDirection.rtl;
+    if (_demoFor != t.glyph) {
+      _demoFor = t.glyph;
+      _demoRuns = 0;
+    }
+    final demo = vm.demo;
+    final showDemo = demo != null && demo.glyph == t.glyph && (card.level == Assistance.demo || _demoRuns > 0);
     Widget label(String s) => SizedBox(height: m.lineSpacing, child: PencilLine(s, maxLines: 1));
     // The slots take what is left, in whole lines, so every row below
     // them stays on the rules.
@@ -240,8 +274,9 @@ class _WritingPage extends StatelessWidget {
             label('1. write ${k.glyph}  (${card.knownScriptName})'),
             SizedBox(
               height: slot,
-              child: _Slot(
+              child: PracticeSlotView(
                 key: const Key('slot-known'),
+                ink: vm.inkFor(PracticeSlot.known),
                 direction: TextDirection.ltr,
                 guide: k.glyph,
                 guideScript: k.scriptCode,
@@ -255,12 +290,17 @@ class _WritingPage extends StatelessWidget {
             ),
             SizedBox(
               height: slot,
-              child: _Slot(
+              child: PracticeSlotView(
                 key: Key(rtl ? 'slot-target-rtl' : 'slot-target'),
+                ink: vm.inkFor(PracticeSlot.target),
                 direction: t.direction,
                 guide: t.glyph,
                 guideScript: t.scriptCode,
+                modelFont: t.modelFontFamily,
+                square: t.squareCell,
                 level: card.level,
+                demo: showDemo ? demo : null,
+                demoRun: _demoRuns,
               ),
             ),
           ],
@@ -271,11 +311,11 @@ class _WritingPage extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (compactPrompt) ..._compactPrompt(context) else const BlankLine(),
+          if (widget.compactPrompt) ..._compactPrompt(context) else const BlankLine(),
           Expanded(child: slots),
           SizedBox(
             height: 2 * m.lineSpacing,
-            child: fb == null ? null : _Feedback(fb: fb),
+            child: fb == null ? null : _Feedback(fb: fb, vm: vm),
           ),
           PageRow(
             child: SizedBox(
@@ -289,11 +329,21 @@ class _WritingPage extends StatelessWidget {
                   children: [
                     ScribbleButton(
                       key: const Key('practice-check'),
-                      label: 'check',
-                      onPressed: fb == null ? vm.submit : null,
+                      label: vm.busy ? 'checking…' : 'check',
+                      onPressed: fb == null && !vm.busy ? vm.submit : null,
                     ),
                     SizedBox(width: m.lineSpacing),
-                    ScribbleButton(key: const Key('practice-next'), label: 'next', onPressed: vm.next),
+                    ScribbleButton(key: const Key('practice-next'), label: 'next', onPressed: vm.busy ? null : vm.next),
+                    if (demo != null && demo.glyph == t.glyph) ...[
+                      SizedBox(width: m.lineSpacing),
+                      ScribbleButton(
+                        key: const Key('practice-demo'),
+                        label: 'show me',
+                        arrow: false,
+                        color: NotebookPalette.redPen,
+                        onPressed: () => setState(() => _demoRuns++),
+                      ),
+                    ],
                     SizedBox(width: m.lineSpacing),
                     Text('${vm.done} / ${vm.planned}', style: HandStyles.small(m)),
                   ],
@@ -347,100 +397,151 @@ class _WritingPage extends StatelessWidget {
       ], 2),
       block(KeyedSubtree(key: const Key('target-glyph'), child: glyph(t.glyph, t.scriptCode, t.direction)), [
         line('${t.name}   “${t.transliteration}”', script: t.scriptCode),
-        line('${t.exampleWord} (${t.exampleTransliteration}) = ${t.exampleMeaning}', script: t.scriptCode),
+        line(
+          [
+            if (t.exampleWord.isNotEmpty) t.exampleWord,
+            if (t.exampleTransliteration.isNotEmpty) '(${t.exampleTransliteration})',
+            if (t.exampleMeaning.isNotEmpty) '= ${t.exampleMeaning}',
+          ].join(' '),
+          script: t.scriptCode,
+        ),
       ], 2),
     ];
   }
 }
 
-/// One writing slot: the ink canvas over the rules, with a faint model to
-/// trace (trace level), the model in the margin (copy level), and a start
-/// arrow on the right for right-to-left scripts.
-class _Slot extends StatelessWidget {
-  const _Slot({
+/// The lesson box of a writing slot of [size]: a square at the start side
+/// (right for RTL scripts). [square]: Han/kana cell, glyph centred, CJK
+/// baseline (≈ 0.88 em below the em top).
+LessonFrame slotFrame(Size size, {bool rtl = false, bool square = false}) {
+  final pad = size.height * 0.05;
+  final side = math.max(1.0, math.min(size.height - 2 * pad, size.width - 2 * pad));
+  final top = (size.height - side) / 2;
+  final left = rtl ? math.max(0.0, size.width - side - pad * 2) : pad * 2;
+  final unit = side * 0.8;
+  return LessonFrame(
+    left: left,
+    top: top,
+    width: side,
+    height: side,
+    baselineY: square ? top + side * 0.1 + unit * 0.88 : top + side * 0.75,
+    unit: unit,
+  );
+}
+
+/// One writing slot: the ink surface over the rules, with a faint model to
+/// trace (demo/trace levels), the model in the margin (copy level), the
+/// stroke-order demo when asked, and a start arrow for right-to-left scripts.
+class PracticeSlotView extends StatelessWidget {
+  const PracticeSlotView({
     super.key,
+    required this.ink,
     required this.direction,
     required this.guide,
     required this.guideScript,
     required this.level,
+    this.modelFont,
+    this.square = false,
+    this.demo,
+    this.demoRun = 0,
   });
 
+  final InkController ink;
   final TextDirection direction;
   final String guide;
   final String guideScript;
   final AssistanceLevel level;
+  final String? modelFont;
+  final bool square;
+  final StrokeDemoView? demo;
+  final int demoRun;
 
   @override
   Widget build(BuildContext context) {
     final m = RulesScope.of(context);
     final rtl = direction == TextDirection.rtl;
     final guideSize = m.lineSpacing * 1.8;
+    final font = modelFont ?? fontFamilyFor(guideScript);
+    final trace = level == Assistance.trace || level == Assistance.demo;
     return PageRow(
-      margin: level == AssistanceLevel.copy
+      margin: level == Assistance.copy
           ? Align(
               alignment: Alignment.topRight,
               child: Padding(
                 padding: const EdgeInsets.only(right: 6),
                 child: Text(
                   guide,
-                  style: HandStyles.script(guideScript, guideSize * 0.8, color: NotebookPalette.pencil),
+                  key: const Key('copy-model'),
+                  style: HandStyles.script(
+                    guideScript,
+                    guideSize * 0.8,
+                    color: NotebookPalette.pencil,
+                  ).copyWith(fontFamily: font),
                 ),
               ),
             )
           : null,
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          if (level == AssistanceLevel.trace)
-            IgnorePointer(
-              child: Align(
-                alignment: rtl ? Alignment.topRight : Alignment.topLeft,
-                child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: m.lineSpacing * 0.4),
-                  child: Text(
-                    guide,
-                    style: HandStyles.script(
-                      guideScript,
-                      guideSize,
-                      color: NotebookPalette.ink.withValues(alpha: 0.13),
+      child: LayoutBuilder(
+        builder: (context, c) {
+          final frame = slotFrame(c.biggest, rtl: rtl, square: square);
+          final box = Rect.fromLTWH(frame.left, frame.top, frame.width, frame.height);
+          return Stack(
+            fit: StackFit.expand,
+            children: [
+              WritingCanvas(
+                controller: ink,
+                guide: square ? GuideKind.miZiGe : GuideKind.box,
+                frame: frame,
+                traceGlyph: trace ? guide : null,
+                glyphDirection: direction,
+                glyphStyle: TextStyle(
+                  fontFamily: font,
+                  fontFamilyFallback: NotebookFonts.fallback,
+                  fontSize: frame.unit,
+                  height: 1.0,
+                ),
+              ),
+              if (demo != null) StrokeOrderDemo(key: ValueKey('stroke-demo-$demoRun'), demo: demo!, box: box),
+              if (rtl)
+                IgnorePointer(
+                  child: Align(
+                    alignment: Alignment.topRight,
+                    child: Padding(
+                      padding: const EdgeInsets.all(4),
+                      child: Text('←', style: HandStyles.small(m)),
                     ),
                   ),
                 ),
-              ),
-            ),
-          const WritingCanvas(),
-          if (rtl)
-            IgnorePointer(
-              child: Align(
-                alignment: Alignment.topRight,
-                child: Padding(
-                  padding: const EdgeInsets.all(4),
-                  child: Text('←', style: HandStyles.small(m)),
-                ),
-              ),
-            ),
-        ],
+            ],
+          );
+        },
       ),
     );
   }
 }
 
-/// The teacher's red pen: ✓ / ✗, pace, at most two circled hints.
+/// The teacher's red pen: ✓ / ✗, pace, at most two circled hints, and the
+/// learner's thumbs on how the attempt looks (trains the preference model).
 class _Feedback extends StatelessWidget {
-  const _Feedback({required this.fb});
+  const _Feedback({required this.fb, required this.vm});
 
   final AttemptFeedbackView fb;
+  final PracticeViewModel vm;
 
   @override
   Widget build(BuildContext context) {
     final m = RulesScope.of(context);
-    final pace = fb.paceRatio == null ? null : '${fb.paceRatio!.toStringAsFixed(1)}× your pace';
+    final pace = fb.paceRatio == null ? null : '${fb.paceRatio!.toStringAsFixed(1)}× the expected time';
     return PageRow(
       key: const Key('feedback'),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          RedPenMark(correct: fb.legible, size: m.lineSpacing * 1.6),
+          RedPenMark(
+            key: Key(fb.legible ? 'verdict-correct' : 'verdict-wrong'),
+            correct: fb.legible,
+            size: m.lineSpacing * 1.6,
+          ),
           SizedBox(width: m.lineSpacing * 0.3),
           Expanded(
             child: Column(
@@ -449,6 +550,7 @@ class _Feedback extends StatelessWidget {
                 OnRules(
                   child: Text(
                     [if (fb.legible) 'good!' else 'not yet', ?pace, ?fb.paceNote].join(' · '),
+                    key: const Key('feedback-verdict'),
                     maxLines: 1,
                     overflow: TextOverflow.fade,
                     softWrap: false,
@@ -459,6 +561,106 @@ class _Feedback extends StatelessWidget {
                   child: Wrap(spacing: 8, children: [for (final h in fb.hints.take(2)) RedPenNote(h, circled: true)]),
                 ),
               ],
+            ),
+          ),
+          if (fb.legible) ...[
+            ThumbDoodle(
+              key: const Key('rate-up'),
+              up: true,
+              chosen: vm.rating == true,
+              size: m.lineSpacing * 0.8,
+              onTap: () => vm.rate(vm.rating == true ? null : true),
+            ),
+            SizedBox(width: m.lineSpacing * 0.2),
+            ThumbDoodle(
+              key: const Key('rate-down'),
+              up: false,
+              chosen: vm.rating == false,
+              size: m.lineSpacing * 0.8,
+              onTap: () => vm.rate(vm.rating == false ? null : false),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+// ------------------------------------------------------------ calibration
+
+const _calibrationIntro = <Widget>[
+  PageTitle('Practice', margin: MarginNote('first!')),
+  Heading('My pace', highlight: NotebookPalette.yellow),
+  PencilLine('before the first lesson, write a few letters you know, at your normal speed.'),
+  PencilLine('this sets how long a new letter should take you: nobody is timed against anyone else.'),
+];
+
+/// The calibration task: one familiar letter at a time in a writing slot,
+/// "done" after each (practice-session spec, "Baseline calibration").
+class _CalibrationPage extends StatelessWidget {
+  const _CalibrationPage({required this.vm, required this.cal, required this.intro});
+
+  final PracticeViewModel vm;
+  final CalibrationView cal;
+  final bool intro;
+
+  @override
+  Widget build(BuildContext context) {
+    final m = RulesScope.of(context);
+    return RuledSheet(
+      child: Column(
+        key: const Key('calibration'),
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (intro) ...[
+            const PageTitle('Practice', margin: MarginNote('first!')),
+            const PencilLine('write each letter you know, at your normal speed'),
+          ] else ...[
+            const BlankLine(),
+            const Heading('Measure my pace', highlight: NotebookPalette.yellow),
+          ],
+          PageRow(
+            margin: MarginNote('${cal.index + 1}/${cal.total}', color: NotebookPalette.pencil),
+            child: OnRules(
+              child: Text(
+                'write  ${cal.letter}',
+                key: const Key('calibration-letter'),
+                style: HandStyles.body(m).copyWith(fontSize: m.lineSpacing * 0.9),
+              ),
+            ),
+          ),
+          Expanded(
+            child: LayoutBuilder(
+              builder: (context, c) {
+                final lines = math.max(2, (c.maxHeight / m.lineSpacing).floor() - 1);
+                return Align(
+                  alignment: Alignment.topCenter,
+                  child: SizedBox(
+                    height: math.min(lines, 5) * m.lineSpacing,
+                    child: PracticeSlotView(
+                      key: const Key('slot-calibration'),
+                      ink: vm.inkFor(PracticeSlot.target),
+                      direction: TextDirection.ltr,
+                      guide: cal.letter,
+                      guideScript: 'Latn',
+                      level: Assistance.recall,
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+          PageRow(
+            child: SizedBox(
+              height: m.lineSpacing,
+              child: Align(
+                alignment: AlignmentDirectional.bottomStart,
+                child: ScribbleButton(
+                  key: const Key('calibration-done'),
+                  label: cal.index + 1 == cal.total ? 'done: start!' : 'done',
+                  onPressed: vm.calibrationNext,
+                ),
+              ),
             ),
           ),
         ],

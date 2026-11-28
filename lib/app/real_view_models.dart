@@ -93,9 +93,7 @@ class RealLanguages extends _ServicesVm implements LanguagesViewModel {
   }
 
   @override
-  List<LanguageOption> get learning => [
-    for (final id in _targetOrder) _option(id),
-  ];
+  List<LanguageOption> get learning => [for (final id in _targetOrder) _option(id)];
 
   LanguageOption _option(String scriptId) {
     final script = s.catalog.script(scriptId)!;
@@ -267,11 +265,7 @@ class RealProgress extends _ServicesVm implements ProgressViewModel {
   @override
   List<ScriptProgressView> get scripts => [
     for (final t in s.targets)
-      ScriptProgressView(
-        name: _name(t),
-        counts: _counts(t),
-        total: {for (final i in s.itemsFor(t)) i.stateKey}.length,
-      ),
+      ScriptProgressView(name: _name(t), counts: _counts(t), total: {for (final i in s.itemsFor(t)) i.stateKey}.length),
   ];
 
   /// The target with the most items seen (the first target when none).
@@ -339,11 +333,19 @@ class RealProgress extends _ServicesVm implements ProgressViewModel {
 const bundledAttributions = <Attribution>[
   Attribution(work: 'Kalam (UI font)', author: 'Indian Type Foundry', licence: 'SIL OFL 1.1'),
   Attribution(work: 'Caveat (UI font)', author: 'The Caveat Project Authors', licence: 'SIL OFL 1.1'),
-  Attribution(work: 'Noto Sans, Noto Sans Hebrew, Noto Sans Devanagari', author: 'The Noto Project Authors', licence: 'SIL OFL 1.1'),
+  Attribution(
+    work: 'Noto Sans, Noto Sans Hebrew, Noto Sans Devanagari',
+    author: 'The Noto Project Authors',
+    licence: 'SIL OFL 1.1',
+  ),
   Attribution(work: 'Amiri', author: 'The Amiri Project Authors', licence: 'SIL OFL 1.1'),
   Attribution(work: 'LXGW WenKai, LXGW WenKai TC', author: 'LXGW', licence: 'SIL OFL 1.1'),
   Attribution(work: 'Klee One', author: 'Fontworks Inc.', licence: 'SIL OFL 1.1'),
-  Attribution(work: 'Make Me a Hanzi stroke data', author: 'Shaunak Kishore; Arphic Technology', licence: 'Arphic Public License'),
+  Attribution(
+    work: 'Make Me a Hanzi stroke data',
+    author: 'Shaunak Kishore; Arphic Technology',
+    licence: 'Arphic Public License',
+  ),
   Attribution(work: 'KanjiVG stroke data', author: 'Ulrich Apel', licence: 'CC BY-SA 3.0'),
   Attribution(work: 'Flutter, Flame', author: 'Google, Blue Fire', licence: 'BSD-3 / MIT'),
 ];

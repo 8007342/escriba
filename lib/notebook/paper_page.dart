@@ -7,6 +7,9 @@ import 'paper_painter.dart';
 /// Room kept free next to the binding for the punched holes.
 const double kSpineZone = 24;
 
+/// Room kept free at the page edge where the section tabs are tucked in.
+const double kTabEdgeZone = 10;
+
 /// One sheet of paper with its content laid out on the rule grid.
 ///
 /// Sizes the ruling to the page ([RuleMetrics.forPage]) and provides it to
@@ -26,6 +29,8 @@ class PaperPage extends StatelessWidget {
       builder: (context, c) {
         final m = RuleMetrics.forPage(c.biggest, spiralEdge: side != PageSide.left);
         final inner = side == PageSide.left ? kSpineZone : 0.0;
+        // Pages carrying the section tabs keep text clear of their tucked edge.
+        final tabs = side == PageSide.left ? 0.0 : kTabEdgeZone;
         return RulesScope(
           metrics: m,
           child: ClipRect(
@@ -33,7 +38,7 @@ class PaperPage extends StatelessWidget {
               painter: PaperPainter(side: side, marginX: m.marginX),
               child: Stack(
                 children: [
-                  Positioned.fill(top: m.lineSpacing * 0.5, bottom: m.lineSpacing * 1.1, right: inner, child: child),
+                  Positioned.fill(top: m.lineSpacing * 0.5, bottom: m.lineSpacing * 1.1, right: inner + tabs, child: child),
                   Positioned(
                     left: 0,
                     right: inner,

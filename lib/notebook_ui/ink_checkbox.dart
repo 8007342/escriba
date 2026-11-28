@@ -192,9 +192,15 @@ class CheckLine extends StatelessWidget {
             if (detail != null) TextSpan(text: '  $detail', style: HandStyles.small(m)),
           ],
         ),
-        maxLines: 1,
-        overflow: TextOverflow.fade,
-        softWrap: false,
+        // Long labels wrap onto the next rules (narrow portrait pages)
+        // instead of running under the section tabs.
+        strutStyle: StrutStyle(
+          fontFamily: labelStyle.fontFamily,
+          fontSize: labelStyle.fontSize,
+          height: m.lineSpacing / labelStyle.fontSize!,
+          leading: 0,
+          forceStrutHeight: true,
+        ),
         textDirection: textDirection,
       ),
     );

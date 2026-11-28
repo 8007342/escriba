@@ -74,7 +74,10 @@ class _SettingsPageState extends State<SettingsPage> {
         ];
         final right = <Widget>[
           const Heading('My data', highlight: NotebookPalette.lime),
-          const PencilLine('everything stays on this device'),
+          if (vm.storageNote == null)
+            const PencilLine('everything stays on this device')
+          else
+            PencilLine(vm.storageNote!, key: const Key('storage-note'), margin: const MarginNote('not saved!')),
           PageRow(
             child: OnRules(
               child: Align(
@@ -84,6 +87,7 @@ class _SettingsPageState extends State<SettingsPage> {
               ),
             ),
           ),
+          if (vm.exportNote != null) PencilLine(vm.exportNote!, key: const Key('export-note')),
           PageRow(
             margin: const MarginNote('careful!'),
             child: OnRules(

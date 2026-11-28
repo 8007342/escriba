@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import 'ink_controller.dart';
 import 'ink_surface.dart';
+import 'model.dart';
 import 'render/brushes.dart';
 
 /// The writing area on the Practice page: an [InkSurface] in a bordered,
@@ -22,6 +23,8 @@ class WritingCanvas extends StatefulWidget {
     this.guide = GuideKind.ruled,
     this.traceGlyph,
     this.glyphStyle,
+    this.glyphDirection,
+    this.frame,
   });
 
   final InkController? controller;
@@ -29,6 +32,10 @@ class WritingCanvas extends StatefulWidget {
   final GuideKind guide;
   final String? traceGlyph;
   final TextStyle? glyphStyle;
+  final TextDirection? glyphDirection;
+
+  /// The lesson box (null: a centred square); grading uses the same frame.
+  final LessonFrame? frame;
 
   @override
   State<WritingCanvas> createState() => _WritingCanvasState();
@@ -61,6 +68,8 @@ class _WritingCanvasState extends State<WritingCanvas> {
           guide: widget.guide,
           traceGlyph: widget.traceGlyph,
           glyphStyle: widget.glyphStyle,
+          glyphDirection: widget.glyphDirection,
+          frame: widget.frame,
         ),
       ),
     );

@@ -95,6 +95,7 @@ class MockPractice extends ChangeNotifier implements PracticeViewModel {
     }
     super.dispose();
   }
+
   final Map<String, bool?> _votes = {};
 
   @override

@@ -135,7 +135,9 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     final scripts = pinned != null ? [pinned] : s.targets;
     if (scripts.isEmpty) return;
     _planner = learning.SessionPlanner(
-      itemsByScript: {for (final t in {...s.targets, ...scripts}) t: s.itemsFor(t)},
+      itemsByScript: {
+        for (final t in {...s.targets, ...scripts}) t: s.itemsFor(t),
+      },
       states: s.states,
       targets: s.targets.isEmpty ? scripts : s.targets,
       pinnedScript: pinned,
@@ -220,7 +222,9 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     final pack = cat.pack(item.packIds.firstWhere(script.packIds.contains, orElse: () => item.packIds.first))!;
     final native = pick(item.names, [pack.lang, 'kana', if (c.script == 'hant') 'zh-Hant' else 'zh-Hans', 'he', 'ar']);
     final roman = pick(item.names, ['romanized', 'romaji', 'pinyin', 'iast', 'en']);
-    final name = native == null ? (roman ?? item.glyph) : (roman == null || roman == native ? native : '$native ($roman)');
+    final name = native == null
+        ? (roman ?? item.glyph)
+        : (roman == null || roman == native ? native : '$native ($roman)');
     final ex = item.examplesFor(iso).firstOrNull ?? item.examples.firstOrNull;
     final meaning = ex == null
         ? (pick(item.meanings, [...langs, 'en']) ?? pick(item.names, ['en']) ?? '')
@@ -345,7 +349,14 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
       if (!identical(c, _card)) return;
       final now = s.clock();
       final duration = writingTime(ink);
-      final outcome = attemptOutcome(a, itemId: c.itemId, script: c.script, level: c.assistance, duration: duration, at: now);
+      final outcome = attemptOutcome(
+        a,
+        itemId: c.itemId,
+        script: c.script,
+        level: c.assistance,
+        duration: duration,
+        at: now,
+      );
       final updated = planner.recordOutcome(outcome);
       final expected = updated.recent.isEmpty ? null : updated.recent.last.expected;
       final ratio = expected == null || expected.inMicroseconds <= 0

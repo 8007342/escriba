@@ -15,17 +15,16 @@ import 'script_info.dart';
 
 /// Grades one attempt (signature of `HandwritingGrader.grade`, so tests can
 /// pass a fake).
-typedef GradeFn =
-    Future<Assessment> Function({
-      required List<GradingStroke> strokes,
-      required GradingFrame frame,
-      required String glyph,
-      required TextStyle style,
-      List<String> confusables,
-      String? styleKey,
-      StyleProfile? profile,
-      RefGlyph? reference,
-    });
+typedef GradeFn = Future<Assessment> Function({
+  required List<GradingStroke> strokes,
+  required GradingFrame frame,
+  required String glyph,
+  required TextStyle style,
+  List<String> confusables,
+  String? styleKey,
+  StyleProfile? profile,
+  RefGlyph? reference,
+});
 
 /// Finds reference strokes for a glyph in the given sets (null: none).
 typedef RefFinder = Future<RefGlyph?> Function(String glyph, List<String> sets);
@@ -121,10 +120,9 @@ class AppServices extends ChangeNotifier {
     ratings = [
       if (rs is List)
         for (final r in rs.cast<Map>())
-          PreferenceRating(
-            {for (final e in (r['scores'] as Map).entries) e.key as String: (e.value as num).toDouble()},
-            liked: r['liked'] as bool,
-          ),
+          PreferenceRating({
+            for (final e in (r['scores'] as Map).entries) e.key as String: (e.value as num).toDouble(),
+          }, liked: r['liked'] as bool),
     ];
     final days = await repo.pref(PrefKeys.practiceDays);
     practiceDays = days is List ? days.cast<String>().toSet() : {};
