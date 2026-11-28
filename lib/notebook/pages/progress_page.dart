@@ -68,7 +68,7 @@ class ProgressPage extends StatelessWidget {
         child: OnRules(
           child: LayoutBuilder(
             builder: (context, box) {
-              final barW = (box.maxWidth * 0.45).clamp(60.0, 220.0);
+              final barW = (box.maxWidth * 0.38).clamp(60.0, 220.0);
               return Row(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
@@ -103,7 +103,7 @@ class ProgressPage extends StatelessWidget {
           ),
         ),
       ),
-      PencilLine('seen $seen · mastered $strong · of ${s.total}'),
+      PencilLine('$seen seen · $strong mastered / ${s.total}'),
     ];
   }
 }

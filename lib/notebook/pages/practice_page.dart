@@ -78,7 +78,8 @@ class PracticePage extends StatelessWidget {
               _Line(
                 t.exampleTransliteration.isEmpty ? t.exampleWord : '${t.exampleWord}  (${t.exampleTransliteration})',
                 scriptCode: t.scriptCode,
-                direction: t.direction,
+                // The note reads left to right; the word itself stays RTL.
+                direction: TextDirection.ltr,
               ),
             if (t.exampleMeaning.isNotEmpty) _Line('= ${t.exampleMeaning}', pencil: true),
           ],

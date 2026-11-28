@@ -38,9 +38,20 @@ abstract final class NotebookFonts {
   /// Titles, tab labels: Caveat Bold (Latin + Cyrillic).
   static const title = 'Caveat';
 
-  /// Tried in order for characters the primary family lacks; the platform's
-  /// own fonts come last.
-  static const fallback = <String>['Kalam', 'Caveat'];
+  /// Tried in order for characters the primary family lacks (then the
+  /// bundled script fonts, so a native glyph inside a handwritten note still
+  /// renders); the platform's own fonts come last.
+  static const fallback = <String>[
+    'Kalam',
+    'Caveat',
+    'NotoSans',
+    'Amiri',
+    'NotoSansHebrew',
+    'NotoSansDevanagari',
+    'KleeOne',
+    'LXGWWenKai',
+    'LXGWWenKaiTC',
+  ];
 }
 
 /// Maps an ISO 15924 script code ('Latn', 'Cyrl', 'Arab', 'Hebr', 'Deva',
