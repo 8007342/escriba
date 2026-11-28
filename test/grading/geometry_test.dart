@@ -41,10 +41,10 @@ void main() {
       expect(dt[8 * 16 + 9], closeTo(5, 1e-9)); // (4,3) away
     });
     test('chamfer: identical masks 0, shifted line ≈ shift', () {
-      final a = rasterizeStrokes([line(const P2(10, 10), const P2(50, 10), 2)], penWidth: 1);
-      final b = rasterizeStrokes([line(const P2(10, 14), const P2(50, 14), 2)], penWidth: 1);
+      final a = rasterizeStrokes([line(const P2(10, 10.5), const P2(50, 10.5), 2)], penWidth: 1);
+      final b = rasterizeStrokes([line(const P2(10, 14.5), const P2(50, 14.5), 2)], penWidth: 1);
       expect(chamferDistance(a, a), 0);
-      expect(chamferDistance(a, b), closeTo(4, 0.3));
+      expect(chamferDistance(a, b), closeTo(4, 1e-9));
     });
     test('IoU of a square with its half', () {
       final a = Mask(10, 10), b = Mask(10, 10);
@@ -91,7 +91,7 @@ void main() {
       expect(dtw(a, a.reversed.toList()), greaterThan(3));
     });
     test('discrete Fréchet', () {
-      expect(frechet(a, b), closeTo(2, 1e-9));
+      expect(frechet(a, b), closeTo(math.sqrt(4.25), 1e-9)); // odd samples of b sit between a's
       expect(frechet(a, a.reversed.toList()), closeTo(10, 1e-9));
     });
   });
