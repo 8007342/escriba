@@ -1,0 +1,172 @@
+import 'package:escriba/app/practice_controller.dart';
+import 'package:escriba/app/view_models.dart';
+import 'package:escriba/grading/grading_core.dart';
+import 'package:escriba/notebook/pages/stroke_demo.dart';
+import 'package:flutter/widgets.dart' hide Baseline;
+import 'package:flutter_test/flutter_test.dart';
+
+import '../helpers.dart' show loadUiFonts, openTab;
+import 'app_helpers.dart';
+
+const ipad = Size(1366, 1024);
+const phone = Size(390, 844);
+
+void main() {
+  late Map<String, RefGlyph> refs;
+  setUpAll(() async {
+    await loadUiFonts();
+    await testCatalog();
+    refs = {...loadRefs(['十', '一', '人']), ...loadRefs(['あ'], set: 'kana')};
+  });
+
+  testWidgets('7.2 the first Practice visit shows calibration and stores a baseline', (tester) async {
+    final s = await testServices();
+    await pumpReal(tester, ipad, s);
+    expect(find.byKey(const Key('calibration')), findsOneWidget);
+    expect(find.byKey(const Key('slot-known')), findsNothing);
+
+    var t = Duration.zero;
+    for (var i = 0; i < calibrationLetters.length; i++) {
+      expect(find.text('write  ${calibrationLetters[i]}'), findsOneWidget);
+      // Two strokes per letter, 5 samples 50 ms apart each.
+      for (var k = 0; k < 2; k++) {
+        await writeStroke(tester, strokeIn(tester, const Key('slot-calibration')).take(5).toList(), start: t, ms: 50);
+        t += const Duration(milliseconds: 400);
+      }
+      t += const Duration(seconds: 1);
+      await tester.tap(find.byKey(const Key('calibration-done')));
+      await tester.pump(const Duration(milliseconds: 200));
+    }
+    await tester.pump(const Duration(milliseconds: 200));
+    final stored = (await s.repo.loadProfile()).baseline;
+    expect(stored, isNotNull);
+    expect(stored!.secondsPerStroke, greaterThan(0));
+    expect(stored.lettersPerMinute, greaterThan(0));
+    expect(find.byKey(const Key('calibration')), findsNothing);
+    expect(find.byKey(const Key('slot-known')), findsOneWidget, reason: 'the first card follows');
+  });
+
+  testWidgets('7.1 Latin → Cyrillic card', (tester) async {
+    final s = await testServices(profile: calibratedProfile(targets: ['cyrl']));
+    await pumpReal(tester, ipad, s);
+    expect(find.byKey(const Key('target-glyph')), findsOneWidget);
+    expect(find.text('а'), findsWidgets);
+    expect(find.text('a · a · a'), findsOneWidget, reason: 'known letter names in en/fr/es');
+    expect(find.textContaining('(Cyrillic)'), findsWidgets);
+    expect(find.byKey(const Key('slot-target')), findsOneWidget);
+    expect(find.byKey(const Key('assistance-level')), findsOneWidget);
+    expect(find.text('watch'), findsOneWidget, reason: 'new items start at the demo level');
+  });
+
+  testWidgets('7.1 Latin → Arabic card has a right-to-left slot', (tester) async {
+    final s = await testServices(profile: calibratedProfile(targets: ['arab']));
+    await pumpReal(tester, ipad, s);
+    expect(find.byKey(const Key('slot-target-rtl')), findsOneWidget);
+    expect(find.text('ا'), findsWidgets);
+    expect(find.textContaining('right to left'), findsOneWidget);
+  });
+
+  testWidgets('7.3 a slow but legible attempt is shown as correct, with pace and hints', (tester) async {
+    final grader = FakeGrader(feedbackKeys: [FeedbackKeys.baseline, FeedbackKeys.slant]);
+    final s = await testServices(grader: grader, profile: calibratedProfile(targets: ['cyrl']));
+    final vms = await pumpReal(tester, ipad, s);
+    // A very slow stroke: 6 samples 2 s apart (expected ≈ 1 s).
+    await writeStroke(tester, strokeIn(tester, const Key('slot-target')), start: Duration.zero, ms: 2000);
+    await tester.tap(find.byKey(const Key('practice-check')));
+    for (var i = 0; i < 5; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(grader.calls, 1);
+    expect(grader.lastGlyph, 'а');
+    expect(find.byKey(const Key('verdict-correct')), findsOneWidget);
+    expect(find.textContaining('good!'), findsOneWidget);
+    expect(vms.practice.feedback!.paceRatio, greaterThan(1.5));
+    expect(find.textContaining('speed comes with practice'), findsOneWidget);
+    expect(find.text('sit it on the line'), findsOneWidget);
+    expect(find.text('keep it upright'), findsNothing, reason: 'calligraphy notes are off');
+
+    // Persisted: item state and the attempt with its assessment.
+    expect(await s.repo.attemptCount(), 1);
+    final a = (await s.repo.attempts()).single;
+    expect(a.itemId, 'cyrl-ru.a');
+    expect((a.meta['assessment'] as Map)['legible'], isTrue);
+    expect(a.strokeCount, 1);
+    expect(await s.repo.itemState('cyrl-ru.a'), isNotNull);
+
+    // Thumbs up trains the preference model and stores the rating.
+    await tester.tap(find.byKey(const Key('rate-up')));
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(vms.practice.rating, isTrue);
+    expect(s.preference.ratingCount, 1);
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(((await s.repo.pref('attemptRatings')) as Map).values.single, isTrue);
+
+    await tester.tap(find.byKey(const Key('practice-next')));
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(find.byKey(const Key('feedback')), findsNothing);
+    expect(vms.practice.done, 1);
+  });
+
+  testWidgets('7.4 the stroke-order demo runs for 十', (tester) async {
+    final r = refs['十']!;
+    final demo = StrokeDemoView(
+      glyph: '十',
+      strokes: [
+        for (final s in r.strokes) [for (final p in s.median) Offset(p.x, p.y)],
+      ],
+    );
+    expect(demo.strokes, hasLength(2));
+    await tester.pumpWidget(
+      Directionality(
+        textDirection: TextDirection.ltr,
+        child: StrokeOrderDemo(key: const Key('demo'), demo: demo, box: const Rect.fromLTWH(0, 0, 200, 200)),
+      ),
+    );
+    final st = tester.state<StrokeOrderDemoState>(find.byKey(const Key('demo')));
+    expect(st.progress, 0);
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(st.progress, inExclusiveRange(0, 0.5), reason: 'first stroke (horizontal) being drawn');
+    await tester.pump(const Duration(milliseconds: 1000));
+    expect(st.finished, isTrue);
+  });
+
+  testWidgets('7.4 a new kana card plays the demo from bundled strokes', (tester) async {
+    final s = await testServices(refs: refs, profile: calibratedProfile(targets: ['jpan']));
+    final vms = await pumpReal(tester, ipad, s);
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(vms.practice.card!.target.glyph, 'あ');
+    expect(vms.practice.card!.level, Assistance.demo);
+    expect(vms.practice.demo, isNotNull);
+    expect(find.byKey(const Key('practice-demo')), findsOneWidget);
+    expect(find.byType(StrokeOrderDemo), findsOneWidget, reason: 'the demo level plays it at once');
+    await tester.tap(find.byKey(const Key('practice-demo')));
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(find.byKey(const ValueKey('stroke-demo-1')), findsOneWidget, reason: '"show me" replays it');
+    (vms.practice as PracticeController).pin('hans');
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(find.byKey(const Key('slot-target')), findsOneWidget);
+  });
+
+  testWidgets('8.x real pages render: languages, alphabets, progress, settings (portrait)', (tester) async {
+    final s = await testServices(profile: calibratedProfile());
+    await pumpReal(tester, phone, s);
+    await openTab(tester, 'languages');
+    expect(find.byKey(const Key('learning-box-arab')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('learning-box-arab')));
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(s.targets, isNot(contains('arab')));
+
+    await openTab(tester, 'alphabets');
+    expect(find.byKey(const Key('script-cyrl-ru')), findsOneWidget);
+    expect(find.byKey(const Key('glyph-hans.stroke-h')), findsNothing);
+
+    await openTab(tester, 'progress');
+    expect(find.byKey(const Key('tier-1')), findsOneWidget);
+
+    await openTab(tester, 'settings');
+    expect(find.text('about 40 letters/min'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('setting-touch-box')));
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(s.touchWriting, isFalse);
+  });
+}
