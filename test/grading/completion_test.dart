@@ -154,7 +154,7 @@ void main() {
       expect(d.checkNow(), isNull, reason: 'already committed');
     });
 
-    test('pen-down within the grace window reopens; after it, a retry', () {
+    test('pen-down within the grace window reopens; undo after it, a retry', () {
       d.penDown();
       d.penUp(complete);
       runUntilAction(d, clock);
@@ -169,8 +169,11 @@ void main() {
       expect(r, isA<RecordAction>());
       expect(took, const Duration(milliseconds: 1000));
       expect(d.phase, CheckPhase.recorded);
-      expect(d.penDown(), isA<RetryAction>());
+      expect(d.penDown(), isNull, reason: 'more ink leaves the recorded verdict standing');
+      expect(d.phase, CheckPhase.recorded);
+      expect(d.undo(plausible), isA<RetryAction>());
       expect(d.retry, isTrue);
+      expect(d.phase, CheckPhase.pending);
     });
 
     test('undo during the grace window reopens', () {

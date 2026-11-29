@@ -57,6 +57,36 @@ class _SettingsPageState extends State<SettingsPage> {
             onChanged: (v) => vm.calligraphyFeedback = v,
           ),
           const PencilLine("(only style notes: it never changes what counts as right)"),
+          CheckLine(
+            key: const Key('setting-autocheck'),
+            boxKey: const Key('setting-autocheck-box'),
+            label: 'check each letter when it looks finished',
+            value: vm.autoCheck,
+            onChanged: (v) => vm.autoCheck = v,
+          ),
+          PageRow(
+            child: OnRules(
+              child: Wrap(
+                spacing: m.lineSpacing * 0.2,
+                crossAxisAlignment: WrapCrossAlignment.end,
+                children: [
+                  Text(
+                    'wait:',
+                    style: HandStyles.body(m, color: vm.autoCheck ? NotebookPalette.ink : NotebookPalette.pencil),
+                  ),
+                  for (final p in CheckPaceOption.values)
+                    Circled(
+                      key: Key('check-pace-${p.name}'),
+                      selected: vm.checkPace == p,
+                      seed: 'pace-${p.name}',
+                      semanticLabel: 'check pace ${p.name}',
+                      onSelected: () => vm.checkPace = p,
+                      child: Text(p.name, style: HandStyles.body(m)),
+                    ),
+                ],
+              ),
+            ),
+          ),
           const BlankLine(),
           const Heading('My speed', highlight: NotebookPalette.blue),
           PageRow(

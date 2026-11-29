@@ -7,6 +7,7 @@ import 'package:flutter/painting.dart';
 import '../content/catalog.dart';
 import '../content/model.dart' as content;
 import '../learning/learning.dart' as learning;
+import 'adapters.dart' show fallbackBaseline;
 import 'practice_controller.dart';
 import 'script_info.dart';
 import 'services.dart';
@@ -324,6 +325,27 @@ class RealProgress extends _ServicesVm implements ProgressViewModel {
 
   @override
   int get sessions => s.practiceDays.length;
+
+  @override
+  FluencyView? get fluency {
+    final t = _tierScript;
+    if (t == null) return null;
+    final f = learning.scriptFluency(
+      {for (final i in s.itemsFor(t)) i.stateKey},
+      s.states,
+      s.baseline ?? fallbackBaseline,
+      window: config.recentSpeedWindow,
+    );
+    if (f == null) return null;
+    return FluencyView(
+      accuracy: f.meanAccuracy,
+      speed: f.medianSpeed,
+      proficiency: f.proficiency,
+      lettersPerMinute: f.correctUnitsPerMinute,
+      relative: f.relative,
+      speedCounts: f.speedCounts,
+    );
+  }
 }
 
 // ---------------------------------------------------------------- settings
@@ -365,6 +387,16 @@ class RealSettings extends _ServicesVm implements SettingsViewModel {
   bool get calligraphyFeedback => s.calligraphyFeedback;
   @override
   set calligraphyFeedback(bool v) => s.setSetting(SettingKeys.calligraphyFeedback, v);
+
+  @override
+  bool get autoCheck => s.autoCheck;
+  @override
+  set autoCheck(bool v) => s.setSetting(SettingKeys.autoCheck, v);
+
+  @override
+  CheckPaceOption get checkPace => CheckPaceOption.values.byName(s.checkPace.name);
+  @override
+  set checkPace(CheckPaceOption v) => s.setSetting(SettingKeys.checkPace, v.name);
 
   @override
   String? get baseline {

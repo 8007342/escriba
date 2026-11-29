@@ -583,7 +583,7 @@ class ReopenAction extends CheckAction {
   const ReopenAction();
 }
 
-/// New ink, undo or erase after the attempt was recorded: a retry.
+/// Undo or erase after the attempt was recorded: a retry.
 class RetryAction extends CheckAction {
   const RetryAction();
 }
@@ -696,10 +696,9 @@ class CompletionDetector {
         reopens++;
         return const ReopenAction();
       case CheckPhase.recorded:
-        _phase = CheckPhase.writing;
-        _retry = true;
-        _lastUp = null;
-        return const RetryAction();
+        // More ink after the verdict is recorded leaves it standing; an
+        // undo or erase starts a retry.
+        return null;
       case CheckPhase.pending || CheckPhase.writing:
         if (_lastUp != null && !_afterUndo) _newGaps.add(now.difference(_lastUp!));
       case CheckPhase.empty:
@@ -711,10 +710,11 @@ class CompletionDetector {
     return null;
   }
 
-  /// Pen-up in this slot, with the estimate of the ink so far.
-  void penUp(CompletionEstimate e) {
+  /// Pen-up in this slot, with the estimate of the ink so far. [at]: when
+  /// the pen lifted (the estimate may arrive a little later).
+  void penUp(CompletionEstimate e, {DateTime? at}) {
     if (_phase == CheckPhase.committed || _phase == CheckPhase.recorded) return;
-    _lastUp = clock();
+    _lastUp = at ?? clock();
     _estimate = e;
     _schedule(timing.forClass(e.completeness, gap));
   }

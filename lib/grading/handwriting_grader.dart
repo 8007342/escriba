@@ -4,6 +4,7 @@ import 'package:flutter/painting.dart';
 import 'package:flutter/services.dart';
 
 import 'assessment.dart';
+import 'completion.dart';
 import 'config.dart';
 import 'input.dart';
 import 'pipeline.dart';
@@ -56,6 +57,31 @@ class HandwritingGrader {
       reference: reference,
       preference: preference,
     );
+  }
+
+  /// Completion estimate after a pen-up (design D11): stroke matching when
+  /// [reference] strokes exist (no rendering), else stage-0 evidence against
+  /// the cached target and confusable masks.
+  Future<CompletionEstimate> estimate({
+    required List<GradingStroke> strokes,
+    required GradingFrame frame,
+    required String glyph,
+    required TextStyle style,
+    List<String> confusables = const [],
+    String? styleKey,
+    String? script,
+    RefGlyph? reference,
+  }) async {
+    final estimator = CompletionEstimator(config: config);
+    if (reference != null && reference.strokes.isNotEmpty) {
+      return estimator.glyph(strokes: strokes, frame: frame, reference: reference, script: script);
+    }
+    final target = await renderer.render(glyph, style, frame, styleKey: styleKey);
+    final confs = await Future.wait([
+      for (final c in confusables)
+        if (c != glyph) renderer.render(c, style, frame, styleKey: styleKey),
+    ]);
+    return estimator.glyph(strokes: strokes, frame: frame, target: target, confusables: confs, script: script);
   }
 
   /// Pre-renders references (call while a card animates in).

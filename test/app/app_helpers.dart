@@ -29,13 +29,33 @@ Map<String, RefGlyph> loadRefs(List<String> glyphs, {String set = 'han'}) => {
 };
 
 /// A grader stub: every attempt is legible unless [legible] is false.
+///
+/// Completion estimates use the real (pure) stroke matcher when reference
+/// strokes exist, else [completeness].
 class FakeGrader {
-  FakeGrader({this.legible = true, this.feedbackKeys = const []});
+  FakeGrader({this.legible = true, this.feedbackKeys = const [], this.completeness = Completeness.plausible});
 
   bool legible;
   List<String> feedbackKeys;
+  Completeness completeness;
   int calls = 0;
+  int estimates = 0;
   String? lastGlyph;
+
+  Future<CompletionEstimate> estimate({
+    required List<GradingStroke> strokes,
+    required GradingFrame frame,
+    required String glyph,
+    required TextStyle style,
+    List<String> confusables = const [],
+    String? styleKey,
+    String? script,
+    RefGlyph? reference,
+  }) async {
+    estimates++;
+    if (reference != null) return CompletionEstimator.fromStrokes(strokes, frame, reference);
+    return CompletionEstimate(completeness);
+  }
 
   Future<Assessment> grade({
     required List<GradingStroke> strokes,
@@ -77,11 +97,13 @@ Future<AppServices> testServices({
   final r = repo ?? MemoryRepository();
   await r.open();
   if (profile != null) await r.saveProfile(profile);
+  final g = grader ?? FakeGrader();
   return AppServices.open(
     catalog: await testCatalog(),
     repo: r,
     persistent: persistent,
-    grade: (grader ?? FakeGrader()).grade,
+    grade: g.grade,
+    estimate: g.estimate,
     refs: refFinder ?? (glyph, sets) async => refs[glyph],
   );
 }

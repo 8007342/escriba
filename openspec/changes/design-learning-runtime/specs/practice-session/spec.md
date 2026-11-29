@@ -103,7 +103,7 @@ A pen-down in another slot of the card SHALL commit the slot just written at onc
 - **THEN** the target slot is checked at once
 
 ### Requirement: Undo and erase before and after the check
-Undo or a partial erase before the commit SHALL cancel the wait, re-estimate the remaining ink and wait at least 1200 ms; the attempt clock keeps running and undos are counted in the attempt record. Erasing everything before the commit SHALL return the slot to empty and restart the attempt clock. Undo or erase during the grace window SHALL reopen the attempt. Undo, erase or new ink after the attempt is recorded SHALL start a retry on the same card.
+Undo or a partial erase before the commit SHALL cancel the wait, re-estimate the remaining ink and wait at least 1200 ms; the attempt clock keeps running and undos are counted in the attempt record. Erasing everything before the commit SHALL return the slot to empty and restart the attempt clock. Undo or erase during the grace window SHALL reopen the attempt. Undo or erase after the attempt is recorded SHALL start a retry on the same card; more ink alone SHALL leave the recorded verdict standing until "next".
 
 #### Scenario: Undo restarts the wait
 - **WHEN** the learner writes a complete letter, undoes its last stroke and stops
@@ -120,7 +120,7 @@ After an automatic commit the verdict SHALL be shown at once but recorded (plann
 Only the first recorded attempt on a card SHALL feed the planner, scheduling and mastery. A retry on the same card SHALL be graded and shown, and stored as a separate attempt marked as a retry, which counts only as practice.
 
 #### Scenario: Retry after a wrong verdict
-- **WHEN** an attempt is recorded as not legible and the learner adds the missing stroke
+- **WHEN** an attempt is recorded as not legible and the learner undoes its last stroke and writes it again
 - **THEN** the retry is graded and shown, stored with `retry: true`, and the item's mastery and schedule reflect only the first attempt
 
 ### Requirement: Check tick as "check now"

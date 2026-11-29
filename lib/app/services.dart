@@ -26,6 +26,19 @@ typedef GradeFn = Future<Assessment> Function({
   RefGlyph? reference,
 });
 
+/// Estimates whether an attempt is complete after a pen-up (signature of
+/// `HandwritingGrader.estimate`, so tests can pass a fake).
+typedef EstimateFn = Future<CompletionEstimate> Function({
+  required List<GradingStroke> strokes,
+  required GradingFrame frame,
+  required String glyph,
+  required TextStyle style,
+  List<String> confusables,
+  String? styleKey,
+  String? script,
+  RefGlyph? reference,
+});
+
 /// Finds reference strokes for a glyph in the given sets (null: none).
 typedef RefFinder = Future<RefGlyph?> Function(String glyph, List<String> sets);
 
@@ -36,6 +49,9 @@ abstract final class PrefKeys {
   static const preferenceRatings = 'preferenceRatings';
   static const attemptRatings = 'attemptRatings';
   static const practiceDays = 'practiceDays';
+
+  /// In-attempt inter-stroke gaps (ms) per `script|group`, for ĝ.
+  static const inkGaps = 'inkGaps';
 }
 
 /// Setting keys in `Profile.settings`.
@@ -46,6 +62,12 @@ abstract final class SettingKeys {
   /// True when the last calibration looked unusual (slow letters dropped,
   /// or the pace clamped to the plausible range).
   static const calibrationUnusual = 'calibrationUnusual';
+
+  /// "check automatically" (default on).
+  static const autoCheck = 'autoCheck';
+
+  /// Checking pace: `quick`, `normal` or `patient` (`CheckPace`).
+  static const checkPace = 'checkPace';
 }
 
 class AppServices extends ChangeNotifier {
@@ -55,11 +77,13 @@ class AppServices extends ChangeNotifier {
     required this.persistent,
     required GradeFn? grade,
     required RefFinder? refs,
+    EstimateFn? estimate,
     DateTime Function()? clock,
   }) : clock = clock ?? DateTime.now {
     final grader = HandwritingGrader();
     _grader = grader;
     this.grade = grade ?? grader.grade;
+    this.estimate = estimate ?? grader.estimate;
     final loader = RefGlyphLoader();
     this.refs = refs ?? loader.find;
   }
@@ -72,6 +96,7 @@ class AppServices extends ChangeNotifier {
     bool persistent = true,
     GradeFn? grade,
     RefFinder? refs,
+    EstimateFn? estimate,
     DateTime Function()? clock,
   }) async {
     final s = AppServices._(
@@ -80,6 +105,7 @@ class AppServices extends ChangeNotifier {
       persistent: persistent,
       grade: grade,
       refs: refs,
+      estimate: estimate,
       clock: clock,
     );
     await s._load();
@@ -93,6 +119,7 @@ class AppServices extends ChangeNotifier {
   final bool persistent;
   final DateTime Function() clock;
   late final GradeFn grade;
+  late final EstimateFn estimate;
   late final RefFinder refs;
   HandwritingGrader? _grader;
 
@@ -102,6 +129,7 @@ class AppServices extends ChangeNotifier {
   late PreferenceModel preference;
   List<PreferenceRating> ratings = [];
   Set<String> practiceDays = {};
+  final Map<String, GapEstimator> _gaps = {};
 
   /// Set by Settings ("measure again"); Practice shows calibration.
   bool recalibrationRequested = false;
@@ -130,6 +158,20 @@ class AppServices extends ChangeNotifier {
     ];
     final days = await repo.pref(PrefKeys.practiceDays);
     practiceDays = days is List ? days.cast<String>().toSet() : {};
+    _gaps.clear();
+    final gaps = await repo.pref(PrefKeys.inkGaps);
+    if (gaps is Map) {
+      for (final e in gaps.entries) {
+        final parts = (e.key as String).split('|');
+        if (parts.length != 2) continue;
+        final group = GapGroup.values.where((g) => g.name == parts[1]).firstOrNull;
+        if (group == null || e.value is! List) continue;
+        _gaps[e.key as String] = GapEstimator(
+          coldStart: GapEstimator.coldStartFor(group, child: isChild),
+          gaps: [for (final ms in (e.value as List).cast<num>()) Duration(milliseconds: ms.round())],
+        );
+      }
+    }
     _grader?.preference = preference;
   }
 
@@ -152,6 +194,33 @@ class AppServices extends ChangeNotifier {
   bool get touchWriting => (profile.settings[SettingKeys.touchWriting] as bool?) ?? true;
   bool get calligraphyFeedback => (profile.settings[SettingKeys.calligraphyFeedback] as bool?) ?? false;
   bool get calibrationUnusual => (profile.settings[SettingKeys.calibrationUnusual] as bool?) ?? false;
+  bool get isChild => profile.ageBand.name == 'child';
+
+  /// "check automatically" (learner-profile spec, "Checking settings").
+  bool get autoCheck => (profile.settings[SettingKeys.autoCheck] as bool?) ?? true;
+
+  /// The checking pace; children default to patient.
+  CheckPace get checkPace =>
+      CheckPace.byName(profile.settings[SettingKeys.checkPace] as String?) ??
+      (isChild ? CheckPace.patient : CheckPace.normal);
+
+  /// The learner's inter-stroke gap estimator for [scriptId] and [group].
+  GapEstimator gapEstimator(String scriptId, GapGroup group) => _gaps.putIfAbsent(
+    '$scriptId|${group.name}',
+    () => GapEstimator(coldStart: GapEstimator.coldStartFor(group, child: isChild)),
+  );
+
+  /// Adds measured in-attempt gaps and stores them.
+  Future<void> addGaps(String scriptId, GapGroup group, List<Duration> gaps) async {
+    if (gaps.isEmpty) return;
+    final g = gapEstimator(scriptId, group);
+    for (final d in gaps) {
+      g.add(d);
+    }
+    await repo.putPref(PrefKeys.inkGaps, {
+      for (final e in _gaps.entries) e.key: [for (final d in e.value.gaps) d.inMilliseconds],
+    });
+  }
 
   /// The ISO code of the pack an item comes from inside [scriptId]
   /// (`Hira` for a hiragana item in `jpan`).
