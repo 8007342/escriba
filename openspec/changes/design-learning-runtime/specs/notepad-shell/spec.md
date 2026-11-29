@@ -21,11 +21,26 @@ In landscape the notebook SHALL lie open on a two-page spread, with the metal sp
 - **THEN** two pages are shown side by side and the spiral is centred on the line where they meet
 
 ### Requirement: Portrait single page with a left spiral
-In portrait the notebook SHALL show one page, with the spiral running down its left edge.
+In portrait the notebook SHALL be shown folded back on itself, not as a rotated or shrunk landscape spread: one page, with the spiral running down its left edge, and a hint of the folded-under back half (its last page and the cover edge) peeking out behind the page's right and bottom edges. The section tabs SHALL stay slim, with labels running along the page edge.
 
 #### Scenario: Phone portrait
 - **WHEN** the app runs at 360×640
 - **THEN** exactly one page is shown and the spiral sits on its left edge
+
+#### Scenario: Tablet portrait
+- **WHEN** the app runs at 800×1280
+- **THEN** one page fills the screen, the spiral wraps round its left edge, and the folded-under back half shows just beyond its right and bottom edges
+
+### Requirement: The notebook fills the screen
+The desk, notebook and tabs SHALL scale to fill the available viewport at any size and aspect ratio, with no fixed-size or letterboxed notebook. The desk SHALL show only as a thin margin, just wide enough for the sticky tabs and the cover edge. The ruling SHALL grow with the page (about 21 lines per page, 24–60 px apart, and never wider than about a tenth of the page width), and the text, tabs and dog-ears SHALL grow with it.
+
+#### Scenario: Laptop landscape
+- **WHEN** the app runs at 1280×720 or 1920×1080
+- **THEN** the two-page spread reaches within a thin margin of the left, top and bottom screen edges, and on the right leaves only the room of the sticky tabs, all of which are fully on screen
+
+#### Scenario: Ultra-wide screen
+- **WHEN** the app runs at 2560×1080
+- **THEN** the spread is as wide as the screen allows, with no desk bands left and right of a fixed-ratio notebook
 
 ### Requirement: Sticky-tab navigation with page flips
 Each top-level section (Practice, Alphabets, Languages, Progress, Settings) SHALL have a pastel sticky tab with a handwritten label on the page edge, partly tucked under the page. The current section's tab SHALL stick out further and look brighter. Choosing a tab or a dog-eared corner SHALL turn the page with a page-flip animation, which is skipped when the platform asks for reduced motion.
@@ -75,7 +90,7 @@ A destructive action, such as erasing all local data, SHALL require two notebook
 - **THEN** nothing is erased and the "yes, really" box is shown
 
 ### Requirement: Orientation-aware layout without overflow
-No page SHALL overflow at 1024×600, 1366×1024, 360×640 or 800×360, or at any width of 360 logical pixels or more. Long pages SHALL scroll with their rules; the practice writing page SHALL NOT scroll.
+No page SHALL overflow at 1024×600, 1366×1024, 1280×720, 1920×1080, 800×1280, 390×844, 360×640 or 800×360, or at any width of 360 logical pixels or more. Long pages SHALL scroll with their rules; the practice writing page SHALL NOT scroll.
 
 #### Scenario: Small landscape phone
 - **WHEN** the app runs at 800×360 and every section is opened
