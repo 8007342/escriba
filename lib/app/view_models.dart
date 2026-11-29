@@ -406,6 +406,10 @@ abstract interface class SettingsViewModel implements Listenable {
   /// Baseline speed, e.g. "38 letters/min"; null before calibration.
   String? get baseline;
 
+  /// Margin note beside the speed when the last calibration looked
+  /// unusual ("pace looked unusual — measure again later"), else null.
+  String? get baselineNote;
+
   /// Starts the baseline calibration again.
   void recalibrate();
 

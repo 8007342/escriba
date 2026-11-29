@@ -47,6 +47,52 @@ void main() {
     expect(find.byKey(const Key('slot-known')), findsOneWidget, reason: 'the first card follows');
   });
 
+  /// Writes the six calibration letters, each taking [letter] of pen time.
+  Future<void> calibrate(WidgetTester tester, Duration letter, {Duration start = Duration.zero}) async {
+    var t = start;
+    for (var i = 0; i < calibrationLetters.length; i++) {
+      // Two strokes; the letter's writing time is first pen-down to last pen-up.
+      final half = letter.inMilliseconds ~/ 2;
+      for (var k = 0; k < 2; k++) {
+        await writeStroke(
+          tester,
+          strokeIn(tester, const Key('slot-calibration')).take(5).toList(),
+          start: t + Duration(milliseconds: k * half),
+          ms: (half - 40) ~/ 4,
+        );
+      }
+      t += letter + const Duration(seconds: 2);
+      await tester.tap(find.byKey(const Key('calibration-done')));
+      await tester.pump(const Duration(milliseconds: 200));
+    }
+    await tester.pump(const Duration(milliseconds: 200));
+  }
+
+  testWidgets('7.2 a very slow calibration is clamped and Settings suggests measuring again', (tester) async {
+    final s = await testServices();
+    await pumpReal(tester, ipad, s);
+    await calibrate(tester, const Duration(seconds: 12));
+    final stored = (await s.repo.loadProfile()).baseline!;
+    expect(stored.lettersPerMinute, 10, reason: '12 s per letter (5 lpm) is clamped to the adult minimum');
+    expect(stored.secondsPerStroke, closeTo(3.0, 0.05), reason: 'scaled with the clamp: 6 s per 2-stroke letter');
+    expect(s.calibrationUnusual, isTrue);
+
+    await openTab(tester, 'settings');
+    expect(find.text('about 10 letters/min'), findsOneWidget);
+    expect(find.byKey(const Key('baseline-note')), findsOneWidget);
+    expect(find.text('pace looked unusual — measure again later'), findsOneWidget);
+
+    // Measuring again at a normal pace clears the note.
+    await tester.tap(find.byKey(const Key('recalibrate')));
+    await tester.pump(const Duration(milliseconds: 100));
+    await openTab(tester, 'practice');
+    await calibrate(tester, const Duration(milliseconds: 1500), start: const Duration(minutes: 5));
+    expect(s.calibrationUnusual, isFalse);
+    expect((await s.repo.loadProfile()).baseline!.lettersPerMinute, closeTo(40, 2));
+    await openTab(tester, 'settings');
+    expect(find.byKey(const Key('baseline-note')), findsNothing);
+  });
+
   testWidgets('7.1 Latin → Cyrillic card', (tester) async {
     final s = await testServices(profile: calibratedProfile(targets: ['cyrl']));
     await pumpReal(tester, ipad, s);

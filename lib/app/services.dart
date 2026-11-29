@@ -42,6 +42,10 @@ abstract final class PrefKeys {
 abstract final class SettingKeys {
   static const touchWriting = 'touchWriting';
   static const calligraphyFeedback = 'calligraphyFeedback';
+
+  /// True when the last calibration looked unusual (slow letters dropped,
+  /// or the pace clamped to the plausible range).
+  static const calibrationUnusual = 'calibrationUnusual';
 }
 
 class AppServices extends ChangeNotifier {
@@ -147,6 +151,7 @@ class AppServices extends ChangeNotifier {
 
   bool get touchWriting => (profile.settings[SettingKeys.touchWriting] as bool?) ?? true;
   bool get calligraphyFeedback => (profile.settings[SettingKeys.calligraphyFeedback] as bool?) ?? false;
+  bool get calibrationUnusual => (profile.settings[SettingKeys.calibrationUnusual] as bool?) ?? false;
 
   /// The ISO code of the pack an item comes from inside [scriptId]
   /// (`Hira` for a hiragana item in `jpan`).
@@ -184,9 +189,16 @@ class AppServices extends ChangeNotifier {
   Future<void> setSetting(String key, Object? value) =>
       updateProfile(profile.copyWith(settings: {...profile.settings, key: value}));
 
-  Future<void> saveBaseline(learning.Baseline b) async {
+  /// Stores a calibrated baseline; [unusual] keeps the "measure again
+  /// later" note in Settings until the next calibration.
+  Future<void> saveBaseline(learning.Baseline b, {bool unusual = false}) async {
     recalibrationRequested = false;
-    await updateProfile(profile.copyWith(baseline: storageBaseline(b)));
+    await updateProfile(
+      profile.copyWith(
+        baseline: storageBaseline(b),
+        settings: {...profile.settings, SettingKeys.calibrationUnusual: unusual},
+      ),
+    );
   }
 
   void requestRecalibration() {

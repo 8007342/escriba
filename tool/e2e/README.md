@@ -31,7 +31,7 @@ Use a fresh profile (or clear site data) so calibration shows.
 | `escriba:e2e repository opened idb` (or `memory`) | storage ready (`memory` = IndexedDB unavailable) |
 | `escriba:e2e calibration shown letters=6` | first visit, no baseline |
 | `escriba:e2e calibration letter done <i>/6` | after each "done" |
-| `escriba:e2e calibration stored lpm=<x> sps=<y>` | baseline saved |
+| `escriba:e2e calibration stored lpm=<x> sps=<y>` | baseline saved (`… unusual raw=<lpm> dropped=<n>` when letters over 8 s were dropped or the pace was clamped to 10–120 lpm; Settings then says "pace looked unusual — measure again later") |
 | `escriba:e2e card shown <script>:<itemId> level=<level> planned=<n>` | each card |
 | `escriba:e2e attempt graded legible=<bool> <script>:<itemId>` | after "check" |
 | `escriba:e2e session finished done=<n>` | no more cards |

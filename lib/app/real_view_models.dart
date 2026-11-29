@@ -373,6 +373,10 @@ class RealSettings extends _ServicesVm implements SettingsViewModel {
   }
 
   @override
+  String? get baselineNote =>
+      s.baseline != null && s.calibrationUnusual ? 'pace looked unusual — measure again later' : null;
+
+  @override
   void recalibrate() => s.requestRecalibration();
 
   @override

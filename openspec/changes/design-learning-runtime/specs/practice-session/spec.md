@@ -7,11 +7,15 @@ Runs the learner's writing practice: it calibrates their personal writing speed,
 ## ADDED Requirements
 
 ### Requirement: Baseline calibration
-Before the first target-script practice, the session SHALL measure the learner's writing speed in a known script. It SHALL use a timed alphabet-writing task of up to 60 seconds and up to 10 timed familiar letters, and SHALL store letters per minute and mean time per stroke. The learner SHALL be able to recalibrate from Settings.
+Before the first target-script practice, the session SHALL measure the learner's writing speed in a known script. It SHALL use a timed alphabet-writing task of up to 60 seconds and up to 10 timed familiar letters, and SHALL store letters per minute and mean time per stroke. The learner SHALL be able to recalibrate from Settings. A letter taking over 8 s SHALL be discarded and the speed clamped to 10–120 letters per minute (adults), with a Settings note to measure again.
 
 #### Scenario: First practice
 - **WHEN** a new learner opens Practice for the first time
 - **THEN** they are asked to write familiar letters before any foreign glyph appears, and a baseline is stored
+
+#### Scenario: Unusually slow calibration
+- **WHEN** every calibration letter takes about 12 seconds
+- **THEN** the stored speed is 10 letters per minute and Settings notes that the pace looked unusual and suggests measuring again later
 
 ### Requirement: Prompt card
 Each prompt card SHALL show, at the top of the notepad page:

@@ -410,6 +410,9 @@ class MockSettings extends ChangeNotifier implements SettingsViewModel {
   String? get baseline => '38 letters/min';
 
   @override
+  String? get baselineNote => null;
+
+  @override
   void recalibrate() {
     recalibrated++;
     notifyListeners();

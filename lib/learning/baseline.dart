@@ -62,6 +62,50 @@ class Baseline {
         lettersPerMinute: lpm, secondsPerStroke: sps, measuredAt: measuredAt);
   }
 
+  /// [Baseline.fromCalibration] with a sanity check for the copy task
+  /// alone (no alphabet task), so one slow run cannot skew every expected
+  /// time that follows:
+  ///
+  /// 1. samples slower than [maxLetterTime] for one familiar letter are
+  ///    discarded (the learner paused, or the device lagged); if every
+  ///    sample is that slow, all are kept and step 2 applies;
+  /// 2. letters per minute is clamped to [minLpm]..[maxLpm] (adults:
+  ///    10–120), and seconds per stroke is scaled by the same factor so the
+  ///    two stay consistent.
+  ///
+  /// [CalibrationResult.unusual] is true when either step changed anything
+  /// (the app suggests measuring again later).
+  static CalibrationResult calibrate({
+    required List<CalibrationSample> samples,
+    DateTime? measuredAt,
+    Duration maxLetterTime = const Duration(seconds: 8),
+    double minLpm = 10,
+    double maxLpm = 120,
+    int maxSamples = 10,
+  }) {
+    final usable = samples.take(maxSamples).where((s) => s.strokes > 0).toList();
+    if (usable.isEmpty) {
+      throw ArgumentError('Calibration needs at least one timed letter');
+    }
+    final kept = usable.where((s) => s.duration <= maxLetterTime).toList();
+    final used = kept.isEmpty ? usable : kept;
+    final raw = Baseline.fromCalibration(samples: used, measuredAt: measuredAt, maxSamples: maxSamples);
+    final lpm = raw.lettersPerMinute.clamp(minLpm, maxLpm).toDouble();
+    final clamped = lpm != raw.lettersPerMinute;
+    final b = clamped
+        ? Baseline(
+            lettersPerMinute: lpm,
+            secondsPerStroke: raw.secondsPerStroke * raw.lettersPerMinute / lpm,
+            measuredAt: measuredAt)
+        : raw;
+    return CalibrationResult(
+      baseline: b,
+      raw: raw,
+      discarded: usable.length - used.length,
+      clamped: clamped,
+    );
+  }
+
   Map<String, dynamic> toJson() => {
         'lpm': lettersPerMinute,
         'secondsPerStroke': secondsPerStroke,
@@ -75,6 +119,31 @@ class Baseline {
             ? null
             : DateTime.parse(j['measuredAt'] as String),
       );
+}
+
+/// A sanity-checked calibration (see [Baseline.calibrate]).
+class CalibrationResult {
+  const CalibrationResult({
+    required this.baseline,
+    required this.raw,
+    required this.discarded,
+    required this.clamped,
+  });
+
+  /// The baseline to store.
+  final Baseline baseline;
+
+  /// The baseline as measured from the kept samples, before clamping.
+  final Baseline raw;
+
+  /// Samples dropped as too slow.
+  final int discarded;
+
+  /// Whether letters per minute was outside the plausible range.
+  final bool clamped;
+
+  /// The pace looked unusual: measure again later.
+  bool get unusual => discarded > 0 || clamped;
 }
 
 /// Expected writing time: strokes × baseline seconds per stroke × novelty.

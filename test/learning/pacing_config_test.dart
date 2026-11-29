@@ -95,6 +95,56 @@ void main() {
       expect(b.secondsPerStroke, closeTo(1.5, 1e-9));
     });
 
+    group('sanity check (calibrate)', () {
+      CalibrationSample letter(double seconds, {int strokes = 2}) =>
+          CalibrationSample(
+              strokes: strokes,
+              duration: Duration(microseconds: (seconds * 1e6).round()));
+
+      test('a normal run is stored as measured', () {
+        final r = Baseline.calibrate(
+            samples: [letter(1.5), letter(2.0), letter(1.0)]);
+        expect(r.unusual, isFalse);
+        expect(r.baseline.lettersPerMinute, closeTo(40, 1e-9));
+        expect(r.baseline.secondsPerStroke, closeTo(0.75, 1e-9));
+      });
+
+      test('letters slower than 8 s are discarded', () {
+        final r = Baseline.calibrate(
+            samples: [letter(1.5), letter(12), letter(1.5), letter(30)]);
+        expect(r.discarded, 2);
+        expect(r.unusual, isTrue);
+        expect(r.baseline.lettersPerMinute, closeTo(40, 1e-9));
+      });
+
+      test('the e2e run (every letter ~12 s) is clamped to 10 lpm', () {
+        // 6 letters at 11.7 s, 2 strokes each: raw 5.1 lpm.
+        final r = Baseline.calibrate(
+            samples: [for (var i = 0; i < 6; i++) letter(11.7)]);
+        expect(r.discarded, 0, reason: 'all too slow: kept, then clamped');
+        expect(r.clamped, isTrue);
+        expect(r.unusual, isTrue);
+        expect(r.raw.lettersPerMinute, closeTo(5.13, 0.01));
+        expect(r.baseline.lettersPerMinute, 10);
+        // Seconds per stroke scaled with it: 6 s per letter, 2 strokes.
+        expect(r.baseline.secondsPerStroke, closeTo(3.0, 1e-9));
+      });
+
+      test('implausibly fast runs are clamped to 120 lpm', () {
+        final r = Baseline.calibrate(samples: [letter(0.1), letter(0.1)]);
+        expect(r.baseline.lettersPerMinute, 120);
+        expect(r.baseline.secondsPerStroke, closeTo(0.25, 1e-9));
+        expect(r.unusual, isTrue);
+      });
+
+      test('a custom range (children)', () {
+        final r = Baseline.calibrate(
+            samples: [letter(7)], minLpm: 5, maxLpm: 60);
+        expect(r.unusual, isFalse);
+        expect(r.baseline.lettersPerMinute, closeTo(60 / 7, 1e-9));
+      });
+    });
+
     test('rejects an empty calibration', () {
       expect(() => Baseline.fromCalibration(samples: const []),
           throwsArgumentError);

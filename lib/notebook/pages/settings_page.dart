@@ -71,6 +71,8 @@ class _SettingsPageState extends State<SettingsPage> {
               ),
             ),
           ),
+          if (vm.baselineNote != null)
+            PencilLine(vm.baselineNote!, key: const Key('baseline-note'), margin: const MarginNote('hmm')),
         ];
         final right = <Widget>[
           const Heading('My data', highlight: NotebookPalette.lime),

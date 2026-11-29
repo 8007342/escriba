@@ -21,6 +21,12 @@ import 'view_models.dart';
 /// Familiar letters timed by the calibration task (copied, one per slot).
 const calibrationLetters = ['a', 'n', 'd', 'm', 'e', 's'];
 
+/// Sanity check for a calibration run: one familiar letter slower than the
+/// cap is dropped; letters per minute is clamped to the plausible range.
+({Duration maxLetterTime, double minLpm, double maxLpm}) calibrationLimits({required bool child}) => child
+    ? (maxLetterTime: const Duration(seconds: 15), minLpm: 3, maxLpm: 60)
+    : (maxLetterTime: const Duration(seconds: 8), minLpm: 10, maxLpm: 120);
+
 /// Short red-pen notes for grader feedback keys.
 String hintFor(String key, {String? confusedWith}) => switch (key) {
   FeedbackKeys.tooLittleInk => 'write a bit more',
@@ -290,15 +296,24 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     E2e.log('calibration letter done $_calIndex/${calibrationLetters.length}');
     _target.startAttempt(presentedAt: s.clock());
     if (_calIndex >= calibrationLetters.length) {
-      final b = learning.Baseline.fromCalibration(samples: _calSamples, measuredAt: s.clock());
+      final lim = calibrationLimits(child: s.profile.ageBand.name == 'child');
+      final r = learning.Baseline.calibrate(
+        samples: _calSamples,
+        measuredAt: s.clock(),
+        maxLetterTime: lim.maxLetterTime,
+        minLpm: lim.minLpm,
+        maxLpm: lim.maxLpm,
+      );
+      final b = r.baseline;
       _calIndex = 0;
       _calSamples.clear();
       // Notifies: the session starts.
       s
-          .saveBaseline(b)
+          .saveBaseline(b, unusual: r.unusual)
           .then(
             (_) => E2e.log(
-              'calibration stored lpm=${b.lettersPerMinute.toStringAsFixed(1)} sps=${b.secondsPerStroke.toStringAsFixed(2)}',
+              'calibration stored lpm=${b.lettersPerMinute.toStringAsFixed(1)} sps=${b.secondsPerStroke.toStringAsFixed(2)}'
+              '${r.unusual ? ' unusual raw=${r.raw.lettersPerMinute.toStringAsFixed(1)} dropped=${r.discarded}' : ''}',
             ),
           );
       return;
