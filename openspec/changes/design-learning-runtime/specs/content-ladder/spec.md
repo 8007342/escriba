@@ -32,6 +32,20 @@ Word-level and higher prompts SHALL use only glyphs the learner has acquired in 
 - **WHEN** the learner has acquired only ا ب ت ن ي in Arabic
 - **THEN** every Arabic word prompt is spelled with those letters only
 
+### Requirement: Words as practice items
+Word practice items SHALL be built from the bundled content: the domains pack's short words and domain words per language, and each letter's example words. A word SHALL be kept only when it splits entirely into letters the script's packs teach (longest match first, so ligatures and kana digraphs count as one letter), with 2–7 letters. Words SHALL be ordered shortest first, the learner's interest domains before other domains.
+
+#### Scenario: Untaught letter
+- **WHEN** a Hindi word needs a vowel sign that the Devanagari pack does not teach
+- **THEN** that word is not offered
+
+### Requirement: Word spellings per script
+Japanese words SHALL use their kana spelling (and kanji where those are taught); Chinese words their Simplified or Traditional spelling for the matching target.
+
+#### Scenario: Japanese words in kana
+- **WHEN** the learner practises Japanese
+- **THEN** word cards ask for kana words of 2–7 kana, only once those kana are acquired
+
 ### Requirement: Topic domains
 The system SHALL offer at least 18 general vocabulary domains and a set of hobby domains, and the learner SHALL be able to pick the domains they want to learn about.
 

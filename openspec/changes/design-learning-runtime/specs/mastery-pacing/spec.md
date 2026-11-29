@@ -42,15 +42,129 @@ Review timing SHALL use a spaced-repetition algorithm (FSRS) with a target reten
 - **THEN** its next review is scheduled sooner than if it had passed
 
 ### Requirement: New-item limits
-A session SHALL introduce at most 4 new items for adult profiles (configurable 3–5) and 2–3 for child profiles. New items SHALL be introduced only when the previous new batch is acquired, recent recall accuracy is at least 85%, and no overdue reviews remain. The slots SHALL be spread over the target scripts one at a time, fewest items introduced first, so that with more targets than slots the scripts left out get the next session's new items.
+New items SHALL come in batches: 4 for adult profiles (configurable 3–5), 2 for child profiles. Batches SHALL chain within a session: when a batch is acquired and the gates hold, the next batch opens, up to 12 new items per session for adults and 4 for children. The slots SHALL be spread over the target scripts one at a time, fewest items introduced first, so that the scripts left out get the next batch's new items.
 
 #### Scenario: Backlog blocks new items
 - **WHEN** the learner has overdue reviews
 - **THEN** the session presents reviews and no new items
 
 #### Scenario: More targets than new-item slots
-- **WHEN** an adult with seven targets finishes a first session that introduced one item in four scripts
-- **THEN** the next session introduces its first new items in the three scripts left out
+- **WHEN** an adult with seven targets acquires a first batch that introduced one item in four scripts
+- **THEN** the next batch introduces its first new items in the three scripts left out
+
+#### Scenario: Batches chain within a session
+- **WHEN** an adult acquires the four letters of the first batch
+- **THEN** the next batch opens in the same session, and practice does not stop
+
+### Requirement: Adaptive batch size
+A batch SHALL grow by one (adults at most 6, children at most 3) after a batch whose first tries were all legible (at least 95%), and shrink by one (adults at least 3) after a batch with a drop-back.
+
+#### Scenario: Fast learner
+- **WHEN** an adult's first tries in a batch of 4 are all legible
+- **THEN** the next batch has 5 new items
+
+### Requirement: New-item gates
+A new batch SHALL open only when the previous batch is acquired, every item still learning at the start of the session is acquired, no reviews are due, and recent recall accuracy is at least 85%. Recent recall accuracy SHALL be computed over the last 20 review and probe recalls (recalls of items already acquired, placement probes and probe-first introductions); acquisition-ladder recalls SHALL NOT count. The gate SHALL block only once at least 8 such recalls exist.
+
+#### Scenario: Shaky first recalls do not lock new letters
+- **WHEN** a learner's first recall of each of four new letters was illegible but each letter was then acquired
+- **THEN** those ladder recalls do not count toward the 85% gate, and new letters are offered when Practice is opened again
+
+#### Scenario: Too few recalls to judge
+- **WHEN** a learner has five review recalls, two of them legible
+- **THEN** the accuracy gate does not block new items
+
+### Requirement: Proficiency estimate
+Each learner SHALL have a proficiency estimate per target script, next to the per-item spaced-repetition state: an Elo-style ability θ on the script's letters and an offset δ for its word tier. FSRS SHALL keep deciding when an item is reviewed; the estimate SHALL decide placement, which new items are introduced probe-first, and how many word cards are offered. The chance of an unaided legible attempt SHALL be `P = σ(θ (+ δ for words) − b)`.
+
+#### Scenario: Two models
+- **WHEN** a learner's θ rises after many legible recalls
+- **THEN** new letters are introduced probe-first, while each acquired letter's review date still comes from FSRS
+
+### Requirement: Item difficulty priors
+Item difficulty b SHALL come from the content: `b = −2 + 6·pos`, with letters at positions 0–0.6 in teaching order and words at 0.6–0.85 by length; +0.3 per stroke above the script's median, −1.0 for letters that look and sound like Latin, +0.5 for false friends.
+
+#### Scenario: Look-alike letters are easy
+- **WHEN** the Cyrillic а and ж are compared
+- **THEN** а has the lower difficulty
+
+### Requirement: Attempt score
+Each graded attempt SHALL score s for the proficiency estimate: 0 when illegible; when legible, 1.0 up to 1.2× the expected time, falling linearly to 0.7 at 2.5×, and never below 0.6. Speed SHALL only ever raise the score of a legible attempt. This score is separate from the fluency proficiency P stored with each attempt.
+
+#### Scenario: Slow but right still counts
+- **WHEN** a learner writes a letter legibly at 3× the expected time
+- **THEN** the attempt scores 0.6
+
+#### Scenario: Speed cannot buy a pass
+- **WHEN** an attempt is illegible but fast
+- **THEN** it scores 0
+
+### Requirement: Proficiency update
+After each attempt `θ ← θ + w·K·(s − P)`, with `K = max(0.15, 1/(1 + 0.05·n))` for n graded attempts in the script and K = 1.2 during a placement probe. The evidence weight w SHALL be 1.0 for recall and probes, 0.5 for cover-write-compare, 0.25 for copy, 0.1 for trace and 0 for the demo. A word attempt SHALL move δ with K = 0.3 and θ at half weight. Two lapses of placed items in one teaching group SHALL lower θ by 0.7.
+
+#### Scenario: A demo says nothing
+- **WHEN** the learner watches a demo card
+- **THEN** θ does not change
+
+### Requirement: Placement
+A learner with no proficiency record and no practice in a target script (a new, wiped or anonymous profile) SHALL be placed in that script, so that a proficient writer reaches their level within about 10 cards per script. A learner who already practised a script without a record SHALL get a record from their item states, with no placement.
+
+#### Scenario: Wiped progress
+- **WHEN** a learner erases all their data and opens Practice again
+- **THEN** after the calibration they are asked where they start in each target script and placed again
+
+### Requirement: Placement self-report
+Practice SHALL first ask, on one notebook page and with no cards, how well the learner writes each unplaced script: "never written it", "a little" or "I can write it", circled by hand, then a ticked "start writing". Leaving a script blank SHALL be allowed. Priors: θ = −2.5, −0.5, +2.0; blank −1.5. "never written it" SHALL start the ladder at the first group with no probe. Children SHALL skip the page.
+
+#### Scenario: Beginner
+- **WHEN** a learner circles "never written it" for Arabic
+- **THEN** no probe card is shown and the first Arabic card is a demo of the first letter
+
+### Requirement: Placement probe
+For "a little" and "I can write it" the session SHALL start with a probe of 3–8 recall cards (children at most 5) over the script's teaching groups in order, then two word bands (2–3 and 4–7 letters). It SHALL gallop upward from the second group ("a little") or the first word band ("I can write it") while the learner passes (s ≥ 0.7), then bisect between the last pass and the first failure.
+
+#### Scenario: Proficient learner says "I can write it"
+- **WHEN** a learner who writes Russian circles "I can write it" for Cyrillic
+- **THEN** after at most 8 probe cards every passed group is placed, and word cards follow within 10 cards
+
+#### Scenario: "I don't know"
+- **WHEN** a learner who circled "a little" answers "I don't know this one" to every probe card
+- **THEN** the probe ends after at most 4 cards, nothing is placed, and the next card teaches the first letter from its demo
+
+### Requirement: Probe re-test
+A slow but legible probe pass (0.6 ≤ s < 0.7) and the probe's first failure SHALL be re-tested with a second item of the same position; the re-test decides, and a legible re-test passes.
+
+#### Scenario: One slip
+- **WHEN** a learner fails the first probe card of a group they know and writes its second item legibly
+- **THEN** the group counts as passed
+
+### Requirement: Placement credit
+When a probe ends, every letter in the groups at or below the level found SHALL become acquired (placed), with a spaced-repetition card rated Good when the probe score was at least 0.85 (Hard otherwise) and its first review due within 2 days. A placed item that lapses on that first review SHALL drop to cover-write-compare.
+
+#### Scenario: Trust but verify
+- **WHEN** a probe places the first two Russian groups
+- **THEN** every letter in them is due for review within 2 days
+
+### Requirement: Silent placement
+With no self-report, a script's first new letters SHALL be introduced probe-first. Two legible probe-first recalls in a row SHALL start the probe inline (from the next group); one failure SHALL leave the learner on the ordinary ladder.
+
+#### Scenario: Anonymous learner jumps in
+- **WHEN** a proficient writer leaves every script blank and starts writing
+- **THEN** they are placed and practising words within 10 cards per script
+
+### Requirement: Accelerated acquisition
+A new item the learner probably writes (P ≥ 0.6), or an item of the first group after a placement, SHALL be introduced probe-first at recall. Two legible recalls, at least one interleaved, SHALL acquire it; a failure or "I don't know" SHALL send it to the demo and the ordinary ladder. A learner who said "never written it" SHALL first give 5 graded attempts of evidence.
+
+#### Scenario: Known letter
+- **WHEN** a learner whose θ makes a new letter 70% likely writes it legibly from memory, and again after another card
+- **THEN** the letter is acquired after those two cards
+
+### Requirement: Rung skipping
+A first-try trace or copy with a shape score of at least 0.9 within 1.2× the expected time SHALL move up two rungs (trace → cover-write-compare, copy → recall); for children one. An item still learning in a later session SHALL resume one rung below the rung it reached (trace when its last attempt at that rung failed), not at trace.
+
+#### Scenario: Confident first trace
+- **WHEN** an adult's first trace of a new letter is excellent and on time
+- **THEN** the next card for that letter is at cover-write-compare
 
 ### Requirement: Drop back
 Two consecutive illegible recalls of an item SHALL return it to the cover-write-compare level. Three failures within 7 days SHALL return it to the copy level.
@@ -74,10 +188,15 @@ New items SHALL be introduced in the order the script's content pack declares, w
 
 ### Requirement: Content unlocks
 A content tier SHALL unlock in each target script only when its prerequisites are met:
-- **Words**: at least 80% of the glyphs in the script's first teaching group acquired.
+- **Short words (2–3 glyphs)**: at least 3 acquired letters in the script, the words spelled only with acquired letters.
+- **Words**: at least 80% of the glyphs in the script's first teaching group acquired (placed letters count).
 - **Sentence-level tiers**: recent writing speed of at least 50% of the learner's baseline letters per minute.
 - **Paragraph tiers**: at least 70%.
 
 #### Scenario: Words unlock
 - **WHEN** the learner acquires 5 of the 6 glyphs in Arabic's first family
-- **THEN** 2–3 letter Arabic words built only from acquired glyphs become available
+- **THEN** Arabic words built only from acquired glyphs become available
+
+#### Scenario: Short words early
+- **WHEN** the learner has acquired м, а and т in Russian
+- **THEN** 2–3 letter words spelled only with those letters may be offered

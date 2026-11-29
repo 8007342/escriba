@@ -306,6 +306,7 @@ class RealProgress extends _ServicesVm implements ProgressViewModel {
     final group = s.catalog.teachingGroups(t).isEmpty ? null : s.catalog.teachingGroups(t).first.label;
     String? hint(learning.ContentTier tier) => switch (learning.gateFor(tier)) {
       learning.UnlockGate.none => null,
+      learning.UnlockGate.knownLetters => '${config.wordsMinAcquiredLetters} letters learned',
       learning.UnlockGate.firstGroup =>
         '${(config.wordsUnlockAcquiredShare * 100).round()}% of ${group == null ? 'the first letters' : '“$group”'}',
       learning.UnlockGate.sentenceSpeed => '${(config.sentenceUnlockSpeedShare * 100).round()}% of your speed',

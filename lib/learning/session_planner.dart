@@ -90,7 +90,7 @@ class _Cand {
 /// Plans one practice session (practice-session "Session shape",
 /// "Interleaved target scripts", "Never-empty practice queue";
 /// mastery-pacing "New-item limits", "Placement", "Accelerated
-/// acquisition"; D7, D8, D11).
+/// acquisition"; D7, D8, D13).
 ///
 /// Call [next] (or iterate [cards], which is lazy) for the next card, and
 /// [recordOutcome] after each attempt; the next card depends on outcomes.
@@ -749,8 +749,14 @@ class SessionPlanner {
     final words = _words[script];
     if (words == null || words.isEmpty) return;
     if (acquiredCount(script) < config.wordsMinAcquiredLetters) return;
+    // 2–3 letter words from 3 acquired letters; longer ones once 80% of
+    // the first teaching group is acquired (content unlocks).
+    final first = (_groups[script] ?? const <List<LearningItem>>[]).firstOrNull ?? const <LearningItem>[];
+    final firstAcquired = first.where((i) => _states[i.stateKey]?.state.isAcquiredOrBetter ?? false).length;
+    final longOk = first.isNotEmpty && firstAcquired / first.length >= config.wordsUnlockAcquiredShare;
     var fresh = 0;
     for (final w in words) {
+      if (w.components.length > 3 && !longOk) continue;
       if (!seen.add(w.stateKey)) continue;
       if (!w.components.every((k) => _states[k]?.state.isAcquiredOrBetter ?? false)) continue;
       final st = _states[w.stateKey];

@@ -191,6 +191,55 @@ Each committed attempt SHALL store an accuracy score A (0 when illegible) and a 
 - **WHEN** an illegible attempt is written faster than expected
 - **THEN** its P is 0
 
+### Requirement: Never-empty practice queue
+Practice SHALL always offer a card at the learner's level while the target scripts have content, choosing each card by priority: placement probes; due reviews, most overdue first; learning items; new items when a batch may open; words from acquired letters; early reviews of the weakest acquired items; as a last resort, the next new item even with the accuracy gate closed. Interleaving and the 70% review share SHALL still apply. Practice SHALL NOT show "nothing due".
+
+#### Scenario: All exercises of the first letters passed
+- **WHEN** a learner has acquired the first four letters of every target and none is due for days
+- **THEN** Practice offers new letters, words from the acquired letters or early reviews, and never stops
+
+### Requirement: Early reviews
+When nothing above them is left, the queue SHALL offer recall cards of the weakest acquired items (lowest retrievability, recent failures first). They SHALL feed spaced repetition and the recall-accuracy gate, so a closed gate reopens by practising. A session SHALL end only at its 80-card cap, after a struggling session's closing run, or when the scripts have no content.
+
+#### Scenario: Gate closed
+- **WHEN** recent review accuracy is below 85% and nothing is due
+- **THEN** the next cards are early reviews of the weakest known items, not an empty page
+
+### Requirement: Word share
+Once a script has at least 3 acquired letters, words spelled only with acquired letters SHALL take up to a quarter of the cards, and up to half for a learner whose word-tier proficiency is above the first words, ahead of ladder cards, shortest first.
+
+#### Scenario: Proficient learner
+- **WHEN** a placed learner's word tier is likely to pass short words
+- **THEN** about half of their cards are words
+
+### Requirement: Rounds
+Practice SHALL run in rounds of 30 cards for adults (12 for children). At the end of a round, or when a session ends, the page SHALL show what was done (cards written, letters learned, words written) and a hand-drawn "another round" box; ticking it SHALL start the next round at once, continuing the session (or a new session when it ended). No conventional button SHALL be used. The card tally SHALL count the round.
+
+#### Scenario: Another round
+- **WHEN** a learner finishes a round of 30 cards
+- **THEN** the page shows the round's summary and an "another round" box, and ticking it shows the next card
+
+### Requirement: Word cards
+A word card SHALL ask the learner to write a short word in the target script: the known slot takes its sound in Latin letters and the target slot the word, in a box as wide as the word needs. A new word SHALL be written from its sound and meaning first; a failure SHALL fall back to copying it, then the ordinary ladder. Two legible recalls, at least one interleaved, SHALL acquire a word, which then gets its own reviews.
+
+#### Scenario: Words from known letters
+- **WHEN** a Russian learner has acquired м and а
+- **THEN** a word card may ask for "mama" = mother, written мама
+
+### Requirement: Word grading
+A word SHALL be graded against the font rendering of the whole word, and again in square windows sliding along it at half a window's step after stretching the ink onto the word's extent, so each letter is checked at about the resolution of a single-letter card. It is legible only when the whole and every window are. Its completion SHALL be estimated with the automatic check's word estimator.
+
+#### Scenario: A wrong letter in a word
+- **WHEN** the learner writes мина for мама
+- **THEN** the word is graded as not legible
+
+### Requirement: Recall from memory
+At the recall level (and on probe and word cards at recall) the card SHALL hide the target model, its example word and the style samples until the attempt is checked, showing its name, sound and meaning only. Probe cards SHALL offer a handwritten "I don't know this one".
+
+#### Scenario: Probe card
+- **WHEN** a placement probe card for Ж appears
+- **THEN** the card shows "?" in place of Ж with its sound, and "I don't know this one"
+
 ### Requirement: Session shape
 A session SHALL consist mostly of review items (at least 70% when reviews are available). When accuracy within the session drops below 70%, the session SHALL stop introducing new items and SHALL end on an item the learner is likely to get right.
 

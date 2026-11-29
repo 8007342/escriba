@@ -29,10 +29,18 @@ void main() {
       expect(tiers, containsAll([ContentTier.shortWords, ContentTier.words]));
     });
 
-    test('4 of 6 (67%) keeps words locked', () {
+    test('4 of 6 (67%): short words from the known letters, longer words locked', () {
       final tiers = evaluator.unlockedTiers(
           scriptItems: arabic,
           states: acquire(arabic.take(4)),
+          baseline: baseline);
+      expect(tiers, {ContentTier.strokes, ContentTier.glyphs, ContentTier.shortWords});
+    });
+
+    test('2 letters: no words yet', () {
+      final tiers = evaluator.unlockedTiers(
+          scriptItems: arabic,
+          states: acquire(arabic.take(2)),
           baseline: baseline);
       expect(tiers, {ContentTier.strokes, ContentTier.glyphs});
     });

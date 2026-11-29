@@ -24,17 +24,21 @@ enum ContentTier {
 enum TierStatus { locked, available, inProgress }
 
 /// Which gate a tier needs.
-enum UnlockGate { none, firstGroup, sentenceSpeed, paragraphSpeed }
+enum UnlockGate { none, knownLetters, firstGroup, sentenceSpeed, paragraphSpeed }
 
-/// Gates per tier. Tiers are cumulative: each needs every earlier gate.
+/// Gates per tier. Tiers are cumulative (each needs every earlier gate),
+/// except short words, which come early:
 /// - strokes, glyphs: always available;
-/// - formsInContext, shortWords, words, phrases: ≥ 80% of the script's first
-///   teaching group acquired;
+/// - shortWords (2–3 glyphs): at least 3 acquired letters, the words spelled
+///   with them (mastery-pacing "Content unlocks");
+/// - formsInContext, words, phrases: ≥ 80% of the script's first teaching
+///   group acquired;
 /// - sentences, quotes, verses: recent speed ≥ 50% of baseline letters per
 ///   minute;
 /// - shortParagraphs, domainParagraphs, freeWriting: ≥ 70%.
 UnlockGate gateFor(ContentTier t) {
   if (t.index <= ContentTier.glyphs.index) return UnlockGate.none;
+  if (t == ContentTier.shortWords) return UnlockGate.knownLetters;
   if (t.index <= ContentTier.phrases.index) return UnlockGate.firstGroup;
   if (t.index <= ContentTier.verses.index) return UnlockGate.sentenceSpeed;
   return UnlockGate.paragraphSpeed;
@@ -85,6 +89,10 @@ class UnlockEvaluator {
   }) {
     final groupOk = firstGroupAcquiredShare(scriptItems, states) >=
         config.wordsUnlockAcquiredShare;
+    final known = {
+      for (final i in scriptItems)
+        if (states[i.stateKey]?.state.isAcquiredOrBetter ?? false) i.stateKey
+    }.length;
     final double speedShare;
     if (recentLettersPerMinute != null) {
       final ok = recentAccuracy == null || recentAccuracy >= fluencyMinAccuracy;
@@ -101,6 +109,7 @@ class UnlockEvaluator {
     for (final t in ContentTier.values) {
       final ok = switch (gateFor(t)) {
         UnlockGate.none => true,
+        UnlockGate.knownLetters => known >= config.wordsMinAcquiredLetters,
         UnlockGate.firstGroup => groupOk,
         UnlockGate.sentenceSpeed =>
           groupOk && speedShare >= config.sentenceUnlockSpeedShare,

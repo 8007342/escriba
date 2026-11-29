@@ -85,6 +85,14 @@
 - [x] 12.5 Fluency metrics (`lib/learning/fluency.dart`): speed score S, accuracy A, proficiency P per tier, CUPM and F feeding the speed unlocks only while accuracy is at least 85 percent; store S, A, P and the detector log (commit reason, class, wait, ĝ, reopens, undos, hover) in each attempt; verify with unit tests
 - [x] 12.6 Headless e2e: a `waitForVerdict` helper in `tool/e2e/strokes.js`
 
+## 13. Placement, fast progression and a never-empty Practice tab
+
+- [x] 13.1 Specs: proficiency estimate (Elo θ per script, word offset, difficulty priors, attempt score with speed), placement (self-report, probe, re-test, credit, silent placement), accelerated acquisition and rung skipping, new-item batches and gates (85% over review and probe recalls, min 8), never-empty queue, early reviews, word share, rounds, word cards and grading, recall from memory, proficiency records; design D12 and D13; verify `openspec validate design-learning-runtime --strict`
+- [x] 13.2 `lib/learning`: `proficiency.dart`, `placement.dart`, planner priorities (placement → reviews → learning → new → words → early reviews → last resort), chained adaptive batches, probe-first fast-track acquisition, rung skips, resumed ladders, placed items; verify the un-skipped stall tests and the placement tests (a proficient learner reaches words in ≤ 10 cards per script, a novice stays at letters)
+- [x] 13.3 Words: `wordEntriesFor` from `domains.json` and example words (letters split by longest match), `WordGrader` (whole word + sliding windows), the word estimator for the automatic check, a wide word box; verify that every default target has words spelled only with its letters and that мина is not accepted for мама
+- [x] 13.4 App: self-report page (circled choices, "start writing" tick), probe cards with "I don't know this one", recall hides the model, rounds with an "another round" tick, proficiency stored in prefs (erase clears it; re-placement after a wipe); verify with widget and controller tests on tablet and phone
+- [ ] 13.5 Device check on a stylus tablet: placement as "I can write it" in Russian, word cards graded fairly, word thresholds tuned from real attempts
+
 ## Workflow follow-up
 
 - Hardware validation on iPad + Pencil, a Windows pen device and an Android S Pen (pressure, palm rejection, Scribble).

@@ -25,7 +25,18 @@ The learner SHALL be able to export their profile and attempts as a file and to 
 
 #### Scenario: Erase
 - **WHEN** the learner confirms "Erase all my data" in Settings
-- **THEN** all stored data is removed and the app returns to first-run defaults
+- **THEN** all stored data is removed, proficiency records included, and the app returns to first-run defaults
+
+#### Scenario: Placed again after an erase
+- **WHEN** the learner practises again after erasing their data
+- **THEN** Practice places them again in each target script (mastery-pacing "Placement")
+
+### Requirement: Proficiency records
+The per-script proficiency estimate (θ, word offset, attempt count, self-report, placement time and level, lapses of placed items) SHALL be stored locally next to the item states. Records stored by an older version without it SHALL keep working: a script with practice but no record SHALL get one derived from its item states, with no placement.
+
+#### Scenario: Upgrade without records
+- **WHEN** a learner who practised before this version opens Practice
+- **THEN** they continue where they were, without a self-report page or probe
 
 ### Requirement: Profile type
 The profile SHALL record whether the learner is an adult or a child (age band). Pacing limits SHALL follow the profile type. Adult is the default in this release.
