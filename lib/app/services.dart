@@ -36,6 +36,9 @@ abstract final class PrefKeys {
   static const preferenceRatings = 'preferenceRatings';
   static const attemptRatings = 'attemptRatings';
   static const practiceDays = 'practiceDays';
+
+  /// Per-script proficiency records (Elo θ, placement), keyed by script.
+  static const proficiency = 'proficiency';
 }
 
 /// Setting keys in `Profile.settings`.
@@ -103,6 +106,10 @@ class AppServices extends ChangeNotifier {
   List<PreferenceRating> ratings = [];
   Set<String> practiceDays = {};
 
+  /// Per-script proficiency (Elo θ and placement), by script id. Missing
+  /// for a script the learner has not been placed in.
+  Map<String, learning.ScriptProficiency> proficiency = {};
+
   /// Set by Settings ("measure again"); Practice shows calibration.
   bool recalibrationRequested = false;
 
@@ -130,6 +137,12 @@ class AppServices extends ChangeNotifier {
     ];
     final days = await repo.pref(PrefKeys.practiceDays);
     practiceDays = days is List ? days.cast<String>().toSet() : {};
+    final prof = await repo.pref(PrefKeys.proficiency);
+    proficiency = {
+      if (prof is Map)
+        for (final e in prof.entries)
+          if (e.value is Map) '${e.key}': learning.ScriptProficiency.fromJson(Map<String, dynamic>.from(e.value as Map)),
+    };
     _grader?.preference = preference;
   }
 
@@ -138,6 +151,46 @@ class AppServices extends ChangeNotifier {
   /// Learning items of a catalog script (cached).
   List<learning.LearningItem> itemsFor(String scriptId) =>
       _items.putIfAbsent(scriptId, () => learningItemsFor(catalog, scriptId));
+
+  final Map<String, List<WordEntry>> _words = {};
+  final Map<String, WordEntry> _wordById = {};
+  String _wordInterests = '';
+
+  /// Practice words of a script (spelled with its letters; the learner's
+  /// interests first). Cached until the interests change.
+  List<WordEntry> wordsFor(String scriptId) {
+    final key = profile.interests.join(',');
+    if (key != _wordInterests) {
+      _words.clear();
+      _wordById.clear();
+      _wordInterests = key;
+    }
+    return _words.putIfAbsent(scriptId, () {
+      final l = wordEntriesFor(catalog, scriptId, itemsFor(scriptId), interests: profile.interests);
+      for (final w in l) {
+        _wordById[w.item.id] = w;
+      }
+      return l;
+    });
+  }
+
+  /// The word with planner item id [id] (null: not a word).
+  WordEntry? wordEntry(String id) => _wordById[id];
+
+  /// Target scripts the learner has never practised and has no
+  /// proficiency record for: a fresh, wiped or anonymous profile, to place.
+  List<String> get unplacedTargets => [
+    for (final t in targets)
+      if (!proficiency.containsKey(t) && !itemsFor(t).any((i) => states.containsKey(i.stateKey))) t,
+  ];
+
+  /// Stores proficiency records.
+  Future<void> saveProficiency(Iterable<learning.ScriptProficiency> records) async {
+    for (final r in records) {
+      proficiency[r.script] = r;
+    }
+    await repo.putPref(PrefKeys.proficiency, {for (final e in proficiency.entries) e.key: e.value.toJson()});
+  }
 
   /// Selected target scripts that exist in the catalog, in profile order.
   List<String> get targets => [

@@ -16,9 +16,11 @@ import 'package:flutter/painting.dart';
 
 import '../ink/ink_controller.dart';
 import '../learning/assistance.dart';
+import '../learning/proficiency.dart' show SelfReport;
 
 export '../ink/ink_controller.dart' show InkController;
 export '../learning/assistance.dart' show Assistance;
+export '../learning/proficiency.dart' show SelfReport;
 
 /// All view models the notebook needs, handed to `EscribaApp`.
 class NotebookViewModels {
@@ -124,12 +126,78 @@ class PromptCardView {
     required this.target,
     required this.level,
     this.knownScriptName = 'Latin',
+    this.isWord = false,
+    this.isProbe = false,
   });
 
   final KnownGlyphView known;
   final TargetGlyphView target;
   final AssistanceLevel level;
   final String knownScriptName;
+
+  /// A word card: [target] holds the word (its `glyph`), [known] its
+  /// sound in Latin letters.
+  final bool isWord;
+
+  /// A placement or probe-first card: written unaided, with "I don't know
+  /// this one" offered.
+  final bool isProbe;
+
+  /// Recall: the target is written from its name, sound and meaning, so
+  /// the page hides its model until the attempt is checked.
+  bool get hidesModel => level == AssistanceLevel.recall;
+}
+
+/// One target script on the "where do you start?" page.
+@immutable
+class PlacementScriptView {
+  const PlacementScriptView({
+    required this.id,
+    required this.name,
+    required this.sample,
+    required this.scriptCode,
+    this.choice,
+  });
+
+  final String id;
+
+  /// e.g. "Cyrillic".
+  final String name;
+
+  /// A few letters of the script, e.g. "абв".
+  final String sample;
+  final String scriptCode;
+
+  /// What the learner circled (null: nothing yet).
+  final SelfReport? choice;
+}
+
+/// The self-report before placement: for each script the learner circles
+/// "never written it", "a little" or "I can write it", then ticks "start".
+/// Nothing circled is fine: practice then finds their level by itself.
+@immutable
+class PlacementView {
+  const PlacementView({required this.scripts});
+  final List<PlacementScriptView> scripts;
+}
+
+/// The end of a round of practice, with the handwritten "another round"
+/// box.
+@immutable
+class RoundEndView {
+  const RoundEndView({required this.cards, required this.learned, required this.words, this.note});
+
+  /// Cards written this round.
+  final int cards;
+
+  /// Letters acquired this round (placed ones included).
+  final int learned;
+
+  /// Words written this round.
+  final int words;
+
+  /// A pencil note, e.g. "tomorrow: 6 reviews".
+  final String? note;
 }
 
 /// Feedback on the last attempt (immediate-feedback requirement).
@@ -240,6 +308,26 @@ abstract interface class PracticeViewModel implements Listenable {
 
   /// Votes on how the target glyph looks in a style (thumbs up/down).
   void vote(String styleId, bool? up);
+
+  /// Non-null while the learner can say where they start in each new
+  /// script (fresh, wiped or anonymous profile), before the first card.
+  PlacementView? get placement;
+
+  /// Circles (or clears, with null) a starting point for [scriptId].
+  void choosePlacement(String scriptId, SelfReport? choice);
+
+  /// Ends the self-report; scripts left blank are placed silently.
+  void startPractice();
+
+  /// Non-null at the end of a round: the page offers "another round".
+  RoundEndView? get roundEnd;
+
+  /// Starts the next round (never "nothing due": there is always more).
+  void anotherRound();
+
+  /// "I don't know this one" on a probe card: counted as not written, and
+  /// the item is taught from its demo.
+  void dontKnow();
 
   /// Styles of the current target script.
   List<StyleSampleView> get styles;

@@ -65,6 +65,10 @@ const testBaseline = Baseline(lettersPerMinute: 40, secondsPerStroke: 0.5);
 
 /// Services over the bundled catalog and a fresh [MemoryRepository]
 /// ([refFinder]: a real reference loader instead of the [refs] map).
+///
+/// [placed]: the profile's targets already have a "never written it"
+/// proficiency record, so Practice starts with letter cards instead of the
+/// "where do you start?" page.
 Future<AppServices> testServices({
   FakeGrader? grader,
   Map<String, RefGlyph> refs = const {},
@@ -72,11 +76,18 @@ Future<AppServices> testServices({
   Repository? repo,
   bool persistent = true,
   RefFinder? refFinder,
+  bool placed = true,
 }) async {
   installScriptFonts();
   final r = repo ?? MemoryRepository();
   await r.open();
   if (profile != null) await r.saveProfile(profile);
+  if (placed && repo == null) {
+    await r.putPref(PrefKeys.proficiency, {
+      for (final t in (profile ?? Profile.defaults()).targetScripts)
+        t: learning.ScriptProficiency.fromReport(t, learning.SelfReport.never).toJson(),
+    });
+  }
   return AppServices.open(
     catalog: await testCatalog(),
     repo: r,

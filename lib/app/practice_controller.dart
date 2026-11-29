@@ -3,6 +3,7 @@
 library;
 
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
@@ -75,6 +76,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   learning.SessionPlanner? _planner;
   learning.Card? _card;
   content.Item? _item;
+  WordEntry? _word;
   PromptCardView? _view;
   AttemptFeedbackView? _feedback;
   Assessment? _assessment;
@@ -85,6 +87,15 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   int _done = 0;
   String? _pinned;
   late String _signature;
+
+  // Placement self-report (fresh, wiped or anonymous profile).
+  bool _placing = false;
+  final Map<String, learning.SelfReport?> _choices = {};
+
+  // Rounds: after [roundCards] cards the page offers "another round".
+  RoundEndView? _roundEnd;
+  int _roundLearned0 = 0;
+  int _roundWords = 0;
 
   final List<learning.CalibrationSample> _calSamples = [];
   int _calIndex = 0;
@@ -128,38 +139,179 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   /// The current planner card (for tests and diagnostics).
   learning.Card? get plannerCard => _card;
 
+  bool get _child => s.profile.ageBand.name == 'child';
+  learning.LearnerProfile get _learnerProfile => _child ? learning.LearnerProfile.child : learning.LearnerProfile.adult;
+
+  /// Cards per round (adult 30, child 12).
+  int get roundCards => config.roundCards(_learnerProfile);
+
   void _start() {
     _calSamples.clear();
     _calIndex = 0;
     _done = 0;
+    _roundEnd = null;
     _clearCard();
     _planner = null;
+    _placing = false;
     if (s.needsCalibration) {
       _target.startAttempt(presentedAt: s.clock());
       E2e.log('calibration shown letters=${calibrationLetters.length}');
       return;
     }
+    final unplaced = s.unplacedTargets;
+    if (unplaced.isNotEmpty) {
+      if (_child) {
+        // No self-report for children: practice finds their level.
+        unawaited(s.saveProficiency([for (final t in unplaced) learning.ScriptProficiency.fromReport(t, null)]));
+      } else {
+        _placing = true;
+        _choices.removeWhere((k, _) => !unplaced.contains(k));
+        E2e.log('placement shown scripts=${unplaced.join(',')}');
+        return;
+      }
+    }
+    _newPlanner();
+    _advance();
+  }
+
+  void _newPlanner() {
     final pinned = _pinned != null && s.catalog.script(_pinned!) != null ? _pinned : null;
     final scripts = pinned != null ? [pinned] : s.targets;
     if (scripts.isEmpty) return;
+    final all = {...s.targets, ...scripts};
     _planner = learning.SessionPlanner(
-      itemsByScript: {
-        for (final t in {...s.targets, ...scripts}) t: s.itemsFor(t),
+      itemsByScript: {for (final t in all) t: s.itemsFor(t)},
+      wordsByScript: {
+        for (final t in all) t: [for (final w in s.wordsFor(t)) w.item],
       },
+      proficiency: s.proficiency,
       states: s.states,
       targets: s.targets.isEmpty ? scripts : s.targets,
       pinnedScript: pinned,
       baseline: s.baseline ?? fallbackBaseline,
       config: config,
       now: s.clock,
-      profile: s.profile.ageBand.name == 'child' ? learning.LearnerProfile.child : learning.LearnerProfile.adult,
+      profile: _learnerProfile,
     );
+    _roundLearned0 = _acquiredLetters();
+    _roundWords = 0;
+    unawaited(_persist(_planner!));
+  }
+
+  int _acquiredLetters() => {
+    for (final t in s.targets)
+      for (final i in s.itemsFor(t))
+        if (s.states[i.stateKey]?.state.isAcquiredOrBetter ?? false) i.stateKey,
+  }.length;
+
+  /// Stores every state and proficiency record the planner changed.
+  Future<void> _persist(learning.SessionPlanner p) async {
+    for (final k in p.takeChanged()) {
+      final st = p.states[k];
+      if (st != null) await s.saveState(st);
+    }
+    final scripts = p.takeProficiencyChanged();
+    if (scripts.isNotEmpty) {
+      await s.saveProficiency([
+        for (final sc in scripts) ?p.proficiency[sc],
+      ]);
+    }
+  }
+
+  // ------------------------------------------------------------ placement and rounds
+
+  @override
+  PlacementView? get placement {
+    if (!_placing || s.needsCalibration) return null;
+    return PlacementView(
+      scripts: [
+        for (final t in s.unplacedTargets)
+          PlacementScriptView(
+            id: t,
+            name: _scriptName(t),
+            sample: s.itemsFor(t).take(3).map((i) => s.catalog.item(i.id)?.glyph ?? '').join(),
+            scriptCode: ScriptInfo.of(t).iso,
+            choice: _choices[t],
+          ),
+      ],
+    );
+  }
+
+  String _scriptName(String scriptId) {
+    final script = s.catalog.script(scriptId);
+    if (script == null) return scriptId;
+    if (script.packIds.length > 1) return script.nameIn('en');
+    return s.catalog.pack(script.packIds.first)?.scriptName['en'] ?? script.nameIn('en');
+  }
+
+  @override
+  void choosePlacement(String scriptId, learning.SelfReport? choice) {
+    _choices[scriptId] = choice;
+    notifyListeners();
+  }
+
+  @override
+  void startPractice() {
+    if (!_placing) return;
+    final records = [for (final t in s.unplacedTargets) learning.ScriptProficiency.fromReport(t, _choices[t])];
+    E2e.log('placement chosen ${[for (final r in records) '${r.script}=${r.selfReport?.jsonName ?? 'none'}'].join(' ')}');
+    _placing = false;
+    s.saveProficiency(records).then((_) {
+      _start();
+      notifyListeners();
+    });
+  }
+
+  @override
+  RoundEndView? get roundEnd => calibration == null && placement == null ? _roundEnd : null;
+
+  void _endRound() {
+    _clearCard();
+    _roundEnd = RoundEndView(
+      cards: _done,
+      learned: math.max(0, _acquiredLetters() - _roundLearned0),
+      words: _roundWords,
+    );
+    E2e.log('round finished done=$_done');
+  }
+
+  @override
+  void anotherRound() {
+    if (_roundEnd == null) return;
+    _roundEnd = null;
+    _done = 0;
+    _roundLearned0 = _acquiredLetters();
+    _roundWords = 0;
+    if (_planner == null || _planner!.isFinished) _newPlanner();
     _advance();
+    notifyListeners();
+  }
+
+  @override
+  void dontKnow() {
+    final c = _card, planner = _planner;
+    if (c == null || planner == null || _busy || _feedback != null) return;
+    final now = s.clock();
+    planner.recordOutcome(learning.AttemptOutcome(
+      itemId: c.itemId,
+      script: c.script,
+      level: c.assistance,
+      legible: false,
+      shapeScore: 0,
+      duration: const Duration(seconds: 1),
+      at: now,
+    ));
+    E2e.log('dont know ${c.script}:${c.itemId}');
+    unawaited(_persist(planner));
+    _done++;
+    _advance();
+    notifyListeners();
   }
 
   void _clearCard() {
     _card = null;
     _item = null;
+    _word = null;
     _view = null;
     _feedback = null;
     _assessment = null;
@@ -168,7 +320,14 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     _demo = null;
   }
 
-  void _advance() => _show(_planner?.next());
+  void _advance() {
+    final p = _planner;
+    if (p == null) return _show(null);
+    if (_done >= roundCards) return _endRound();
+    final c = p.next();
+    if (c == null) return _endRound();
+    _show(c);
+  }
 
   /// Shows [c] as the current card (tests: present any catalog item).
   @visibleForTesting
@@ -181,8 +340,13 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     _clearCard();
     if (c != null) {
       _card = c;
-      _item = s.catalog.item(c.itemId);
-      _view = _item == null ? null : buildCard(c, _item!);
+      _word = c.isWord ? s.wordEntry(c.itemId) : null;
+      _item = _word == null ? s.catalog.item(c.itemId) : null;
+      _view = _word != null
+          ? buildWordCard(c, _word!)
+          : _item == null
+          ? null
+          : buildCard(c, _item!);
       _loadDemo(c, _item);
       E2e.log('card shown ${c.script}:${c.itemId} level=${c.assistance.name} planned=$planned');
     } else if (_planner != null) {
@@ -212,6 +376,44 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   RefGlyph? _refStrokes;
 
   // ------------------------------------------------------------ cards
+
+  /// Builds the card of a word: the learner writes its sound in Latin
+  /// letters, then the word in the target script (from its sound and
+  /// meaning at recall; with the model at copy).
+  PromptCardView buildWordCard(learning.Card c, WordEntry w) {
+    final langs = s.profile.knownLanguages.isEmpty ? const ['en'] : s.profile.knownLanguages;
+    String meaning = '';
+    for (final l in [...langs, 'en']) {
+      final m = w.meanings[l];
+      if (m != null && m.isNotEmpty) {
+        meaning = m;
+        break;
+      }
+    }
+    final script = s.catalog.script(c.script)!;
+    final info = ScriptInfo.of(c.script);
+    final style = s.modelStyle(c.script);
+    final sound = w.translit.isEmpty ? meaning : w.translit;
+    return PromptCardView(
+      known: KnownGlyphView(glyph: sound, scriptCode: 'Latn', names: [if (meaning.isNotEmpty) meaning], exampleWord: ''),
+      target: TargetGlyphView(
+        glyph: w.text,
+        scriptCode: info.iso,
+        scriptName: _scriptName(c.script),
+        name: meaning,
+        transliteration: w.translit,
+        exampleWord: '',
+        exampleTransliteration: '',
+        exampleMeaning: meaning,
+        direction: script.direction == content.ScriptDirection.rtl ? TextDirection.rtl : TextDirection.ltr,
+        modelFontFamily: style.fontFamily,
+        squareCell: info.cjk,
+      ),
+      level: c.assistance,
+      isWord: true,
+      isProbe: c.isProbe,
+    );
+  }
 
   /// Builds the prompt card for a planner card.
   PromptCardView buildCard(learning.Card c, content.Item item) {
@@ -272,6 +474,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         squareCell: info.cjk,
       ),
       level: c.assistance,
+      isProbe: c.isProbe,
     );
   }
 
@@ -325,7 +528,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   InkController inkFor(PracticeSlot slot) => slot == PracticeSlot.known ? _known : _target;
 
   @override
-  PromptCardView? get card => calibration == null ? _view : null;
+  PromptCardView? get card => calibration == null && placement == null && _roundEnd == null ? _view : null;
 
   @override
   AttemptFeedbackView? get feedback => _feedback;
@@ -342,8 +545,10 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   @override
   int get done => _done;
 
+  /// The round's length: the queue never runs dry, so a round is a fixed
+  /// number of cards, then "another round".
   @override
-  int get planned => _planner?.plannedCards ?? 0;
+  int get planned => _planner == null ? 0 : roundCards;
 
   @override
   void submit() {
@@ -352,8 +557,8 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
 
   /// Grades the target slot, records the outcome and the attempt.
   Future<void> submitAttempt() async {
-    final c = _card, item = _item, planner = _planner;
-    if (c == null || item == null || planner == null || _busy || _feedback != null && _assessment != null) return;
+    final c = _card, item = _item, word = _word, planner = _planner;
+    if (c == null || (item == null && word == null) || planner == null || _busy || _feedback != null && _assessment != null) return;
     final ink = _target.inkStrokes;
     if (ink.isEmpty) {
       _feedback = const AttemptFeedbackView(legible: false, hints: ['write it in box 2 first']);
@@ -367,15 +572,20 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
       final info = ScriptInfo.of(c.script);
       final style = s.modelStyle(c.script);
       final frame = _target.frame ?? LessonFrame.fitted(_target.surfaceWidth, _target.surfaceHeight);
-      final confusables = <String>[
-        for (final x in s.catalog.confusablesOf(item)) x.glyph,
-        ?s.catalog.falseFriendOf(item)?.glyph,
-      ];
-      final ref = _refStrokes?.glyph == item.glyph ? _refStrokes : null;
+      // A word is graded as one shape against the font rendering of the
+      // whole word (design D12): no confusables, no stroke order.
+      final glyph = item?.glyph ?? word!.text;
+      final confusables = item == null
+          ? const <String>[]
+          : <String>[
+              for (final x in s.catalog.confusablesOf(item)) x.glyph,
+              ?s.catalog.falseFriendOf(item)?.glyph,
+            ];
+      final ref = item != null && _refStrokes?.glyph == item.glyph ? _refStrokes : null;
       final a = await s.grade(
         strokes: gradingStrokes(ink),
         frame: gradingFrame(frame),
-        glyph: item.glyph,
+        glyph: glyph,
         style: TextStyle(fontFamily: style.fontFamily, fontSize: frame.unit),
         confusables: confusables,
         styleKey: style.id,
@@ -410,9 +620,10 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         paceNote: ratio == null ? null : paceNoteFor(ratio),
       );
       _done++;
+      if (c.isWord) _roundWords++;
       E2e.log('attempt graded legible=${a.legible} ${c.script}:${c.itemId}');
       notifyListeners();
-      await s.saveState(updated);
+      await _persist(planner);
       final attempt = _target.toAttempt(
         id: '${planner.sessionId}-$_done',
         itemId: c.itemId,

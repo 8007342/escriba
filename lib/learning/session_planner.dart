@@ -629,12 +629,16 @@ class SessionPlanner {
     return ItemState(key: item.stateKey);
   }
 
-  /// Whether a new item is introduced probe-first.
+  /// Whether a new item is introduced probe-first: the first group after
+  /// a placement, or an item the learner probably writes (Elo chance ≥
+  /// 0.6). A learner who said "never written it" first sees a few
+  /// attempts' evidence before any probe-first card.
   bool _probeFirst(LearningItem item) {
     final p = _prof[item.script];
     if (p == null) return false;
     final placed = p.placedLevel;
     if (placed != null && placed >= 0 && _groupIndex[item.stateKey] == placed + 1) return true;
+    if (p.selfReport == SelfReport.never && p.attempts < config.minAttemptsForStopNew) return false;
     return chanceOf(item) >= config.probeFirstChance;
   }
 

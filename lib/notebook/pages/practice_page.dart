@@ -34,12 +34,18 @@ class PracticePage extends StatelessWidget {
             PageSide.single => _CalibrationPage(vm: vm, cal: cal, intro: true),
           };
         }
+        final placement = vm.placement;
+        if (placement != null) return _PlacementPage(vm: vm, view: placement, side: side);
+        final round = vm.roundEnd;
+        if (round != null) return _RoundEndPage(vm: vm, view: round, side: side);
         final card = vm.card;
         if (card == null) {
-          return const RuledPage(children: [PageTitle('Practice'), PencilLine('nothing due today: well done!')]);
+          return const RuledPage(
+            children: [PageTitle('Practice'), PencilLine('tick a script to learn on the Languages page')],
+          );
         }
         return switch (side) {
-          PageSide.left => RuledPage(children: _promptRows(context, card)),
+          PageSide.left => RuledPage(children: _promptRows(context, card, hide: card.hidesModel && vm.feedback == null)),
           PageSide.right => _WritingPage(vm: vm, card: card, compactPrompt: false),
           PageSide.single => _WritingPage(vm: vm, card: card, compactPrompt: true),
         };
@@ -47,9 +53,10 @@ class PracticePage extends StatelessWidget {
     );
   }
 
-  List<Widget> _promptRows(BuildContext context, PromptCardView card) {
+  List<Widget> _promptRows(BuildContext context, PromptCardView card, {bool hide = false}) {
     final m = RulesScope.of(context);
     final k = card.known, t = card.target;
+    final what = card.isWord ? 'new word' : 'new letter';
     return [
       PageTitle('Practice', margin: MarginNote(card.level.label, key: const Key('assistance-level'))),
       PencilLine('you know  (${card.knownScriptName})'),
@@ -64,17 +71,20 @@ class PracticePage extends StatelessWidget {
         ),
       ),
       const BlankLine(),
-      PencilLine('new letter  (${t.scriptName})', margin: MarginNote(t.scriptName, color: NotebookPalette.pencil)),
+      PencilLine(
+        hide ? 'from memory  (${t.scriptName})' : '$what  (${t.scriptName})',
+        margin: MarginNote(t.scriptName, color: NotebookPalette.pencil),
+      ),
       PageRow(
         child: _GlyphBlock(
           key: const Key('target-glyph'),
-          glyph: t.glyph,
+          glyph: hide ? '?' : t.glyph,
           scriptCode: t.scriptCode,
           direction: t.direction,
           lines: [
-            _Line(t.name, scriptCode: t.scriptCode),
-            _Line('sounds like “${t.transliteration}”'),
-            if (t.exampleWord.isNotEmpty)
+            if (!card.isWord) _Line(t.name, scriptCode: t.scriptCode),
+            if (t.transliteration.isNotEmpty) _Line('sounds like “${t.transliteration}”'),
+            if (t.exampleWord.isNotEmpty && !hide)
               _Line(
                 t.exampleTransliteration.isEmpty ? t.exampleWord : '${t.exampleWord}  (${t.exampleTransliteration})',
                 scriptCode: t.scriptCode,
@@ -128,9 +138,13 @@ class _GlyphBlock extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         SizedBox(
-          width: big * 1.25,
+          width: big * (glyph.runes.length > 1 ? 2.6 : 1.25),
           child: OnRules(
-            child: Text(glyph, textDirection: direction, style: HandStyles.script(scriptCode, big)),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: AlignmentDirectional.centerStart,
+              child: Text(glyph, textDirection: direction, style: HandStyles.script(scriptCode, big)),
+            ),
           ),
         ),
         SizedBox(width: m.lineSpacing * 0.3),
@@ -262,6 +276,9 @@ class _WritingPageState extends State<_WritingPage> {
     }
     final demo = vm.demo;
     final showDemo = demo != null && demo.glyph == t.glyph && (card.level == Assistance.demo || _demoRuns > 0);
+    // Recall: the target is written from memory; it shows once checked.
+    final hide = card.hidesModel && fb == null;
+    final shown = hide ? 'it' : t.glyph;
     Widget label(String s) => SizedBox(height: m.lineSpacing, child: PencilLine(s, maxLines: 1));
     // The slots take what is left, in whole lines, so every row below
     // them stays on the rules.
@@ -286,8 +303,8 @@ class _WritingPageState extends State<_WritingPage> {
             ),
             label(
               rtl
-                  ? '2. write ${t.glyph}  (${t.scriptName}, ← right to left)'
-                  : '2. write ${t.glyph}  (${t.scriptName})',
+                  ? '2. write $shown  (${t.scriptName}, ← right to left)'
+                  : '2. write $shown  (${t.scriptName})',
             ),
             SizedBox(
               height: slot,
@@ -335,6 +352,16 @@ class _WritingPageState extends State<_WritingPage> {
                     ),
                     SizedBox(width: m.lineSpacing),
                     ScribbleButton(key: const Key('practice-next'), label: 'next', onPressed: vm.busy ? null : vm.next),
+                    if (card.isProbe && fb == null) ...[
+                      SizedBox(width: m.lineSpacing),
+                      ScribbleButton(
+                        key: const Key('practice-dont-know'),
+                        label: "I don't know this one",
+                        arrow: false,
+                        color: NotebookPalette.pencil,
+                        onPressed: vm.busy ? null : vm.dontKnow,
+                      ),
+                    ],
                     if (demo != null && demo.glyph == t.glyph) ...[
                       SizedBox(width: m.lineSpacing),
                       ScribbleButton(
@@ -360,6 +387,7 @@ class _WritingPageState extends State<_WritingPage> {
   List<Widget> _compactPrompt(BuildContext context) {
     final m = RulesScope.of(context);
     final k = card.known, t = card.target;
+    final hide = card.hidesModel && widget.vm.feedback == null;
     final big = m.lineSpacing * 1.55;
     Widget glyph(String g, String script, TextDirection? d) => OnRules(
       child: Text(g, textDirection: d, style: HandStyles.script(script, big)),
@@ -396,11 +424,11 @@ class _WritingPageState extends State<_WritingPage> {
         line(k.names.join(' · ')),
         line(k.exampleWord, color: NotebookPalette.pencil),
       ], 2),
-      block(KeyedSubtree(key: const Key('target-glyph'), child: glyph(t.glyph, t.scriptCode, t.direction)), [
-        line('${t.name}   “${t.transliteration}”', script: t.scriptCode),
+      block(KeyedSubtree(key: const Key('target-glyph'), child: glyph(hide ? '?' : t.glyph, t.scriptCode, t.direction)), [
+        line(card.isWord ? '“${t.transliteration}”' : '${t.name}   “${t.transliteration}”', script: t.scriptCode),
         line(
           [
-            if (t.exampleWord.isNotEmpty) t.exampleWord,
+            if (t.exampleWord.isNotEmpty && !hide) t.exampleWord,
             if (t.exampleTransliteration.isNotEmpty) '(${t.exampleTransliteration})',
             if (t.exampleMeaning.isNotEmpty) '= ${t.exampleMeaning}',
           ].join(' '),
@@ -414,9 +442,34 @@ class _WritingPageState extends State<_WritingPage> {
 /// The lesson box of a writing slot of [size]: a square at the start side
 /// (right for RTL scripts). [square]: Han/kana cell, glyph centred, CJK
 /// baseline (≈ 0.88 em below the em top).
-LessonFrame slotFrame(Size size, {bool rtl = false, bool square = false}) {
+///
+/// A word ([chars] > 1) gets a box as wide as the word needs (about 0.6 em
+/// a letter, 1 em for Han and kana), shrunk to fit the slot: the grader
+/// renders the whole word into the same frame.
+LessonFrame slotFrame(Size size, {bool rtl = false, bool square = false, int chars = 1}) {
   final pad = size.height * 0.05;
   final side = math.max(1.0, math.min(size.height - 2 * pad, size.width - 2 * pad));
+  if (chars > 1) {
+    final em = square ? 1.0 : 0.6;
+    var unit = side * 0.8;
+    var width = chars * em * unit + unit * 0.5;
+    final maxWidth = math.max(side, size.width - 4 * pad);
+    if (width > maxWidth) {
+      unit *= maxWidth / width;
+      width = maxWidth;
+    }
+    width = math.max(width, side);
+    final top = (size.height - side) / 2;
+    final left = rtl ? math.max(0.0, size.width - width - pad * 2) : pad * 2;
+    return LessonFrame(
+      left: left,
+      top: top,
+      width: width,
+      height: side,
+      baselineY: square ? top + (side - unit) / 2 + unit * 0.88 : top + side * 0.75,
+      unit: unit,
+    );
+  }
   final top = (size.height - side) / 2;
   final left = rtl ? math.max(0.0, size.width - side - pad * 2) : pad * 2;
   final unit = side * 0.8;
@@ -484,7 +537,7 @@ class PracticeSlotView extends StatelessWidget {
           : null,
       child: LayoutBuilder(
         builder: (context, c) {
-          final frame = slotFrame(c.biggest, rtl: rtl, square: square);
+          final frame = slotFrame(c.biggest, rtl: rtl, square: square, chars: guide.runes.length);
           final box = Rect.fromLTWH(frame.left, frame.top, frame.width, frame.height);
           return Stack(
             fit: StackFit.expand,
@@ -599,6 +652,120 @@ class _Feedback extends StatelessWidget {
         ],
       ),
     );
+  }
+}
+
+// ------------------------------------------------------------ placement and rounds
+
+/// "Where do you start?": for each new script the learner circles "never
+/// written it", "a little" or "I can write it", then ticks "start writing".
+/// Nothing circled is fine: the first cards find the level.
+class _PlacementPage extends StatelessWidget {
+  const _PlacementPage({required this.vm, required this.view, required this.side});
+
+  final PracticeViewModel vm;
+  final PlacementView view;
+  final PageSide side;
+
+  static const _choices = [
+    (SelfReport.never, 'never written it'),
+    (SelfReport.little, 'a little'),
+    (SelfReport.fluent, 'I can write it'),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final intro = <Widget>[
+      const PageTitle('Practice', margin: MarginNote('new!')),
+      const Heading('Where do you start?', highlight: NotebookPalette.yellow),
+      const PencilLine('circle how well you write each script; a few letters will check it.'),
+      const PencilLine('not sure? just start: the first cards find your level.'),
+    ];
+    final start = CheckLine(
+      key: const Key('placement-start'),
+      boxKey: const Key('placement-start-box'),
+      label: 'start writing',
+      value: false,
+      onChanged: (_) => vm.startPractice(),
+    );
+    final rows = <Widget>[
+      for (final s in view.scripts) ...[
+        PageRow(
+          child: OnRules(
+            child: Text.rich(
+              TextSpan(
+                children: [
+                  TextSpan(text: s.name, style: HandStyles.body(RulesScope.of(context))),
+                  TextSpan(
+                    text: '   ${s.sample}',
+                    style: HandStyles.script(s.scriptCode, RulesScope.of(context).bodySize, color: NotebookPalette.pencil),
+                  ),
+                ],
+              ),
+              maxLines: 1,
+            ),
+          ),
+        ),
+        InlineRow(
+          children: [
+            for (final (r, label) in _choices)
+              Circled(
+                key: Key('placement-${s.id}-${r.jsonName}'),
+                seed: '${s.id}$label',
+                selected: s.choice == r,
+                semanticLabel: '${s.name}: $label',
+                onSelected: () => vm.choosePlacement(s.id, s.choice == r ? null : r),
+                child: Text(label, style: HandStyles.small(RulesScope.of(context))),
+              ),
+          ],
+        ),
+      ],
+      const BlankLine(),
+      start,
+    ];
+    return switch (side) {
+      PageSide.left => RuledPage(children: intro),
+      PageSide.right => RuledPage(key: const Key('placement'), children: [const BlankLine(), ...rows]),
+      PageSide.single => RuledPage(key: const Key('placement'), children: [...intro, ...rows]),
+    };
+  }
+}
+
+/// The end of a round: what was done, and a box to tick for another round
+/// (practice never runs dry).
+class _RoundEndPage extends StatelessWidget {
+  const _RoundEndPage({required this.vm, required this.view, required this.side});
+
+  final PracticeViewModel vm;
+  final RoundEndView view;
+  final PageSide side;
+
+  @override
+  Widget build(BuildContext context) {
+    final summary = <Widget>[
+      const PageTitle('Practice', margin: MarginNote('well done!')),
+      const Heading('Round done', highlight: NotebookPalette.lime),
+      PencilLine('${view.cards} cards written', key: const Key('round-cards')),
+      if (view.learned > 0) PencilLine('${view.learned} new letters learned'),
+      if (view.words > 0) PencilLine('${view.words} words written'),
+      if (view.note != null) PencilLine(view.note!),
+    ];
+    final more = <Widget>[
+      const BlankLine(),
+      CheckLine(
+        key: const Key('another-round'),
+        boxKey: const Key('another-round-box'),
+        label: 'another round',
+        value: false,
+        onChanged: (_) => vm.anotherRound(),
+      ),
+      const PencilLine('or turn to another page: your progress is saved'),
+    ];
+    return switch (side) {
+      PageSide.left => RuledPage(children: summary),
+      PageSide.right => RuledPage(key: const Key('round-end'), children: more),
+      PageSide.single => RuledPage(key: const Key('round-end'), children: [...summary, ...more]),
+    };
   }
 }
 

@@ -155,6 +155,24 @@ class MockPractice extends ChangeNotifier implements PracticeViewModel {
     _votes[styleId] = up;
     notifyListeners();
   }
+
+  @override
+  PlacementView? get placement => null;
+
+  @override
+  void choosePlacement(String scriptId, SelfReport? choice) {}
+
+  @override
+  void startPractice() {}
+
+  @override
+  RoundEndView? get roundEnd => null;
+
+  @override
+  void anotherRound() {}
+
+  @override
+  void dontKnow() => next();
 }
 
 class MockLanguages extends ChangeNotifier implements LanguagesViewModel {
