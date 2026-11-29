@@ -69,8 +69,22 @@ void main() {
     await pumpReal(tester, ipad, s);
     await expectIdle(tester, 'card');
     await writeStroke(tester, strokeIn(tester, const Key('slot-target')), start: Duration.zero);
-    await expectIdle(tester, 'after a stroke');
+    // A check is pending (the tick's arc fills): tap it now.
     await tester.tap(find.byKey(const Key('practice-check')));
     await expectIdle(tester, 'after grading');
+  });
+
+  testWidgets('an automatic check leaves the page idle once recorded', (tester) async {
+    final s = await testServices(grader: FakeGrader(), profile: calibratedProfile(targets: ['cyrl']));
+    await pumpReal(tester, ipad, s);
+    await writeStroke(tester, strokeIn(tester, const Key('slot-target')), start: Duration.zero);
+    expect(find.byKey(const Key('practice-check-arc')), findsOneWidget, reason: 'the arc fills while pending');
+    // Plausible wait (at most 2.5 s) and grace window (at most 2 s).
+    for (var i = 0; i < 50; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(find.byKey(const Key('feedback')), findsOneWidget);
+    expect(find.byKey(const Key('practice-check-arc')), findsNothing);
+    await expectIdle(tester, 'after the automatic check');
   });
 }

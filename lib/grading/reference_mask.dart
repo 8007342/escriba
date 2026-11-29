@@ -23,13 +23,19 @@ class ReferenceMask {
     final comps = connectedComponents(src, eight: false);
     final total = comps.fold<int>(0, (s, c) => s + c.length);
     var n = 0;
+    var body = 0;
     for (final c in comps) {
-      if (comps.length < 2 || c.length > total * 0.2 || c.length > 60 * f * f) continue;
+      if (comps.length < 2 || c.length > total * 0.2 || c.length > 60 * f * f) {
+        // Specks from anti-aliasing are not parts the learner must write.
+        if (c.length > 2 * f * f) body++;
+        continue;
+      }
       final k = dotsInComponent([for (final i in c) P2(i % src.width + 0.5, i ~/ src.width + 0.5)]);
       dotComponents.add(DotComponent(c, k, src.width));
       n += k;
     }
     dots = n;
+    bodyComponents = math.max(1, body);
   }
 
   /// Builds the reference from a binary 64² glyph mask (thinned here), and
@@ -54,6 +60,10 @@ class ReferenceMask {
   /// Number of dots (nuqta, dakuten …). Fonts often draw a dot pair as one
   /// shape, so each small component is counted by [dotsInComponent].
   late final int dots;
+
+  /// Connected non-dot components (Ы: 2, ب: 1): each needs at least one
+  /// stroke, since a learner cannot draw two disconnected pieces at once.
+  late final int bodyComponents;
 
   /// The small components (in [hiRes] pixels when present) and their dot counts.
   final List<DotComponent> dotComponents = [];

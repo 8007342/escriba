@@ -18,7 +18,7 @@ import '../ink/ink_controller.dart';
 import '../learning/assistance.dart';
 import '../notebook_ui/theme.dart' show FeedbackTone;
 
-export '../ink/ink_controller.dart' show InkController;
+export '../ink/ink_controller.dart' show InkController, InkEvent;
 export '../learning/assistance.dart' show Assistance;
 export '../notebook_ui/theme.dart' show FeedbackTone;
 
@@ -224,6 +224,40 @@ class StyleSampleView {
 /// The two writing slots of a card.
 enum PracticeSlot { known, target }
 
+/// A pending automatic check: the check tick's pencil arc fills from
+/// [since] over [wait] (practice-session spec, "Check tick as check now").
+@immutable
+class AutoCheckView {
+  const AutoCheckView({required this.since, required this.wait, this.held = false});
+
+  final DateTime since;
+  final Duration wait;
+
+  /// A hovering pen holds the check (the arc stops filling).
+  final bool held;
+
+  @override
+  bool operator ==(Object other) =>
+      other is AutoCheckView && other.since == since && other.wait == wait && other.held == held;
+
+  @override
+  int get hashCode => Object.hash(since, wait, held);
+}
+
+/// Trace-level stroke-order hint: the expected next stroke, highlighted
+/// after two strokes in a row matched none (practice-session spec,
+/// "Silent while writing").
+@immutable
+class StrokeHintView {
+  const StrokeHintView({required this.glyph, required this.index, required this.median});
+
+  final String glyph;
+  final int index;
+
+  /// The stroke's centreline in the 0..1 lesson box.
+  final List<Offset> median;
+}
+
 /// The baseline calibration task: timed familiar letters (practice-session
 /// spec, "Baseline calibration").
 @immutable
@@ -262,6 +296,12 @@ abstract interface class PracticeViewModel implements Listenable {
 
   /// Grading in progress.
   bool get busy;
+
+  /// A pending automatic check (null: none pending).
+  AutoCheckView? get autoCheck;
+
+  /// The trace-level stroke-order hint, when one is shown.
+  StrokeHintView? get strokeHint;
 
   /// The learner's thumbs on the graded attempt (null = none).
   bool? get rating;
@@ -426,9 +466,47 @@ abstract interface class ProgressViewModel implements Listenable {
 
   /// Practice days so far (tally marks).
   int get sessions;
+
+  /// Accuracy and speed of the tier script's recent recalls (null: none).
+  FluencyView? get fluency;
+}
+
+/// Accuracy and speed shown separately, with proficiency as the headline
+/// (practice-session spec, "Proficiency display").
+@immutable
+class FluencyView {
+  const FluencyView({
+    required this.accuracy,
+    required this.speed,
+    required this.proficiency,
+    required this.lettersPerMinute,
+    required this.relative,
+    required this.speedCounts,
+  });
+
+  /// Mean accuracy A, 0..1.
+  final double accuracy;
+
+  /// Median speed score S, 0..1 (null: no timed attempts yet).
+  final double? speed;
+
+  /// Mean proficiency P, 0..1.
+  final double proficiency;
+
+  /// Correct letters per minute.
+  final double lettersPerMinute;
+
+  /// Share of the learner's baseline speed.
+  final double relative;
+
+  /// False when accuracy is below 85% (speed is not credited).
+  final bool speedCounts;
 }
 
 // ---------------------------------------------------------------- settings
+
+/// Checking pace choices (waits × 0.7 / 1.0 / 1.5).
+enum CheckPaceOption { quick, normal, patient }
 
 @immutable
 class Attribution {
@@ -447,6 +525,14 @@ abstract interface class SettingsViewModel implements Listenable {
   /// Optional calligraphy feedback (does not affect mastery).
   bool get calligraphyFeedback;
   set calligraphyFeedback(bool v);
+
+  /// Grade automatically when a letter looks finished.
+  bool get autoCheck;
+  set autoCheck(bool v);
+
+  /// How long automatic checks wait.
+  CheckPaceOption get checkPace;
+  set checkPace(CheckPaceOption v);
 
   /// Baseline speed, e.g. "38 letters/min"; null before calibration.
   String? get baseline;

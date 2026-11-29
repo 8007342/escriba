@@ -166,6 +166,10 @@ Object stores:
 
 Export is a JSON download produced by a user gesture. Because artifacts and some sandboxes block downloads, the export uses the browser's normal save path in the deployed PWA. Erasing data deletes the database after an in-page confirmation step.
 
+### D11. Automatic check: estimate on every pen-up, commit after an adaptive wait
+
+From `docs/research/auto-evaluation.md`. A pure-Dart `CompletionDetector` (`lib/grading/completion.dart`) holds the per-card state machine EMPTY → WRITING → PENDING(W) → COMMITTED → RECORDED, with an injectable clock and no timers of its own: it tells the practice controller when to wake next. On each pen-up a cheap completion estimate (stroke matching for glyphs with reference strokes; stage-0 dots, components, coverage and the Devanagari headline otherwise; extent and dots for words) picks the class and so the wait W from the learner's inter-stroke gap ĝ (p90 of the last 40 gaps). Pen-down cancels; hover holds; a pen-down in another slot commits at once; the check tick commits now. After an automatic commit the verdict shows at once but is recorded only after a grace window, so a late dot reopens the attempt without leaving a bogus outcome in FSRS. Word cards pass the target as a glyph sequence, so the same detector serves them. Speed enters proficiency through `S = clamp(1 − ln(T/T_exp)/ln 3, 0, 1)` multiplied by accuracy (`lib/learning/fluency.dart`); it never changes a verdict.
+
 ## Risks / Trade-offs
 
 - [Font-glyph comparison penalises valid handwriting that differs from the font (for example a school-cursive д vs print д)] → Grade against the *style's* exemplar font, use tolerant dilation, and set thresholds per script from a small adversarial test set (scribble, tap, confusables, correct samples). Learners can thumbs-up their own accepted variant, which is then added as a template.

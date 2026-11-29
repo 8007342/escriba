@@ -303,6 +303,7 @@ class _WritingPageState extends State<_WritingPage> {
                 demo: showDemo ? demo : null,
                 demoRun: _demoRuns,
                 mark: fb,
+                strokeHint: vm.strokeHint?.glyph == t.glyph ? vm.strokeHint : null,
               ),
             ),
           ],
@@ -329,10 +330,13 @@ class _WritingPageState extends State<_WritingPage> {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
-                    ScribbleButton(
-                      key: const Key('practice-check'),
-                      label: vm.busy ? 'checking…' : 'check',
-                      onPressed: fb == null && !vm.busy ? vm.submit : null,
+                    PendingCheckArc(
+                      pending: vm.autoCheck,
+                      child: ScribbleButton(
+                        key: const Key('practice-check'),
+                        label: vm.busy ? 'checking…' : 'check',
+                        onPressed: fb == null && !vm.busy ? vm.submit : null,
+                      ),
                     ),
                     SizedBox(width: m.lineSpacing),
                     ScribbleButton(key: const Key('practice-next'), label: 'next', onPressed: vm.busy ? null : vm.next),
@@ -447,6 +451,7 @@ class PracticeSlotView extends StatelessWidget {
     this.demo,
     this.demoRun = 0,
     this.mark,
+    this.strokeHint,
   });
 
   final InkController ink;
@@ -463,6 +468,8 @@ class PracticeSlotView extends StatelessWidget {
   /// attempt itself, at the outer top corner of the lesson box, in the
   /// verdict's pen.
   final AttemptFeedbackView? mark;
+  /// Trace-level hint: the expected next stroke, in pencil.
+  final StrokeHintView? strokeHint;
 
   @override
   Widget build(BuildContext context) {
@@ -511,6 +518,14 @@ class PracticeSlotView extends StatelessWidget {
                 ),
               ),
               if (demo != null) StrokeOrderDemo(key: ValueKey('stroke-demo-$demoRun'), demo: demo!, box: box),
+              if (strokeHint != null)
+                IgnorePointer(
+                  child: CustomPaint(
+                    key: Key('stroke-hint-${strokeHint!.index}'),
+                    painter: StrokeHintPainter(strokeHint!.median, box),
+                    size: Size.infinite,
+                  ),
+                ),
               if (mark case final fb?)
                 Positioned(
                   left: rtl ? box.left - box.height * 0.3 : box.right - box.height * 0.1,
@@ -735,4 +750,103 @@ class _CalibrationPage extends StatelessWidget {
       ),
     );
   }
+}
+
+/// The check tick while an automatic check is pending: a thin pencil arc
+/// around it fills over the wait (practice-session spec, "Check tick as
+/// check now"). Nothing animates when no check is pending.
+class PendingCheckArc extends StatelessWidget {
+  const PendingCheckArc({super.key, required this.pending, required this.child});
+
+  final AutoCheckView? pending;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = pending;
+    if (p == null) return child;
+    if (p.held || p.wait <= Duration.zero) {
+      return CustomPaint(foregroundPainter: PencilArcPainter(p.held ? 0.15 : 1), child: child);
+    }
+    return TweenAnimationBuilder<double>(
+      key: ValueKey(p),
+      tween: Tween(begin: 0, end: 1),
+      duration: p.wait,
+      builder: (context, v, child) =>
+          CustomPaint(key: const Key('practice-check-arc'), foregroundPainter: PencilArcPainter(v), child: child),
+      child: child,
+    );
+  }
+}
+
+/// A thin pencil arc, [progress] of a loop around the child (clockwise from
+/// the top left, as a pencil would circle a word).
+class PencilArcPainter extends CustomPainter {
+  PencilArcPainter(this.progress);
+
+  final double progress;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (progress <= 0) return;
+    final r = Rect.fromLTWH(-4, -2, size.width + 8, size.height + 4);
+    final paint = Paint()
+      ..color = NotebookPalette.pencil
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.3
+      ..strokeCap = StrokeCap.round;
+    canvas.drawArc(r, -math.pi * 0.8, 2 * math.pi * progress.clamp(0.0, 1.0), false, paint);
+  }
+
+  @override
+  bool shouldRepaint(PencilArcPainter old) => old.progress != progress;
+}
+
+/// The expected next stroke of the trace-level hint, in [box]: a graphite
+/// pencil line over the "maybe" highlighter swash (the same amber marker as
+/// a maybe note), with the pen-down point dotted in the amber pen.
+class StrokeHintPainter extends CustomPainter {
+  StrokeHintPainter(this.median, this.box);
+
+  final List<Offset> median;
+  final Rect box;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (median.length < 2) return;
+    final path = Path();
+    Offset map(Offset p) => Offset(box.left + p.dx * box.width, box.top + p.dy * box.height);
+    path.moveTo(map(median.first).dx, map(median.first).dy);
+    for (final p in median.skip(1)) {
+      final q = map(p);
+      path.lineTo(q.dx, q.dy);
+    }
+    final w = math.max(3.0, box.width * 0.05);
+    final swash = FeedbackInk.highlightOf(FeedbackTone.maybe);
+    if (swash != null) {
+      canvas.drawPath(
+        path,
+        Paint()
+          ..color = swash.withValues(alpha: 0.45)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = w * 2.4
+          ..strokeCap = StrokeCap.round
+          ..strokeJoin = StrokeJoin.round,
+      );
+    }
+    canvas.drawPath(
+      path,
+      Paint()
+        ..color = NotebookPalette.pencil.withValues(alpha: 0.7)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = w
+        ..strokeCap = StrokeCap.round
+        ..strokeJoin = StrokeJoin.round,
+    );
+    // The start, where the pen goes down.
+    canvas.drawCircle(map(median.first), math.max(3, box.width * 0.035), Paint()..color = FeedbackInk.of(FeedbackTone.maybe));
+  }
+
+  @override
+  bool shouldRepaint(StrokeHintPainter old) => old.median != median || old.box != box;
 }

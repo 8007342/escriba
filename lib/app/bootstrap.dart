@@ -41,13 +41,21 @@ Future<NotebookViewModels> startEngines({
   Repository Function()? repository,
   GradeFn? grade,
   RefFinder? refs,
+  EstimateFn? estimate,
 }) async {
   installScriptFonts();
   final cat = await (catalog ?? loadBundledCatalog)();
   E2e.log('catalog loaded scripts=${cat.scripts.length}');
   final (repo, persistent) = await openRepository(repository ?? createDefaultRepository);
   E2e.log('repository opened ${persistent ? 'idb' : 'memory'}');
-  final services = await AppServices.open(catalog: cat, repo: repo, persistent: persistent, grade: grade, refs: refs);
+  final services = await AppServices.open(
+    catalog: cat,
+    repo: repo,
+    persistent: persistent,
+    grade: grade,
+    refs: refs,
+    estimate: estimate,
+  );
   return realViewModels(services);
 }
 

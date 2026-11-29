@@ -65,7 +65,8 @@ void main() {
     await writeStroke(tester, strokeIn(tester, Key(key)), start: t);
     await tester.tap(find.bySemanticsIdentifier('practice-check'));
     await tester.pumpAndSettle();
-    expect(lines.last, startsWith('escriba:e2e attempt graded legible=true '));
+    expect(lines.where((l) => l.startsWith('escriba:e2e attempt graded legible=true ')), hasLength(1));
+    expect(lines.last, startsWith('escriba:e2e attempt recorded '));
     handle.dispose();
   });
 }

@@ -73,6 +73,29 @@ void main() {
       expect(fb.paceNote, 'speed comes with practice');
       expect(fb.paceTone, FeedbackTone.maybe);
     });
+
+    test('an auto-checked unfinished attempt leads with an amber "unfinished?", keeps two notes', () {
+      final fb = toneFeedback(
+        legible: true,
+        keys: [FeedbackKeys.slant, FeedbackKeys.baseline],
+        beauty: 0.9,
+        unfinished: true,
+      );
+      expect(fb.verdictTone, FeedbackTone.good);
+      expect(fb.hints, [
+        const FeedbackNote(unfinishedHint, FeedbackTone.maybe),
+        const FeedbackNote('keep it upright', FeedbackTone.maybe),
+      ]);
+
+      final clean = toneFeedback(legible: true, keys: const [], beauty: 0.9, unfinished: true);
+      expect(clean.verdictTone, FeedbackTone.good, reason: 'an unfinished attempt is never excellent');
+      expect(clean.hints, [const FeedbackNote(unfinishedHint, FeedbackTone.maybe)]);
+
+      final bad = toneFeedback(legible: false, keys: [FeedbackKeys.strokeCount], unfinished: true);
+      expect(bad.verdictTone, FeedbackTone.problem);
+      expect(bad.hints.first, const FeedbackNote(unfinishedHint, FeedbackTone.maybe));
+      expect(bad.hints.last.tone, FeedbackTone.problem);
+    });
   });
 
   test('each tone has its own pen; the amber maybe sits on a yellow highlighter', () {
