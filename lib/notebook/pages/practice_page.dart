@@ -302,6 +302,7 @@ class _WritingPageState extends State<_WritingPage> {
                 level: card.level,
                 demo: showDemo ? demo : null,
                 demoRun: _demoRuns,
+                mark: fb,
               ),
             ),
           ],
@@ -445,6 +446,7 @@ class PracticeSlotView extends StatelessWidget {
     this.square = false,
     this.demo,
     this.demoRun = 0,
+    this.mark,
   });
 
   final InkController ink;
@@ -456,6 +458,11 @@ class PracticeSlotView extends StatelessWidget {
   final bool square;
   final StrokeDemoView? demo;
   final int demoRun;
+
+  /// Feedback on the attempt in this slot: its ✓ / ✗ is marked on the
+  /// attempt itself, at the outer top corner of the lesson box, in the
+  /// verdict's pen.
+  final AttemptFeedbackView? mark;
 
   @override
   Widget build(BuildContext context) {
@@ -504,6 +511,21 @@ class PracticeSlotView extends StatelessWidget {
                 ),
               ),
               if (demo != null) StrokeOrderDemo(key: ValueKey('stroke-demo-$demoRun'), demo: demo!, box: box),
+              if (mark case final fb?)
+                Positioned(
+                  left: rtl ? box.left - box.height * 0.3 : box.right - box.height * 0.1,
+                  top: box.top,
+                  width: box.height * 0.4,
+                  height: box.height * 0.4,
+                  child: IgnorePointer(
+                    child: PenMark(
+                      key: const Key('attempt-mark'),
+                      correct: fb.legible,
+                      tone: fb.verdictTone,
+                      size: box.height * 0.4,
+                    ),
+                  ),
+                ),
               if (rtl)
                 IgnorePointer(
                   child: Align(
@@ -522,8 +544,12 @@ class PracticeSlotView extends StatelessWidget {
   }
 }
 
-/// The teacher's red pen: ✓ / ✗, pace, at most two circled hints, and the
-/// learner's thumbs on how the attempt looks (trains the preference model).
+/// The teacher's coloured pens: ✓ / ✗ and the verdict, the pace, at most
+/// two notes, and the learner's thumbs on how the attempt looks (trains the
+/// preference model). Each item is written in the pen of its tone: red
+/// mistakes, amber maybes on a highlighter swash, green good, blue
+/// excellent. The verdict line has the full width; the thumbs sit at the
+/// end of the notes line, and both lines shrink to fit rather than clip.
 class _Feedback extends StatelessWidget {
   const _Feedback({required this.fb, required this.vm});
 
@@ -534,68 +560,89 @@ class _Feedback extends StatelessWidget {
   Widget build(BuildContext context) {
     final m = RulesScope.of(context);
     final pace = fb.paceRatio == null ? null : '${fb.paceRatio!.toStringAsFixed(1)}× the expected time';
+    final paceText = [?pace, ?fb.paceNote].join(' · ');
+    TextStyle pen(FeedbackTone t) => HandStyles.body(m, color: FeedbackInk.of(t));
+    Widget fit(Widget child) => FittedBox(
+      fit: BoxFit.scaleDown,
+      alignment: AlignmentDirectional.centerStart,
+      child: child,
+    );
     return PageRow(
       key: const Key('feedback'),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          RedPenMark(
+          PenMark(
             key: Key(fb.legible ? 'verdict-correct' : 'verdict-wrong'),
             correct: fb.legible,
+            tone: fb.verdictTone,
             size: m.lineSpacing * 1.6,
           ),
           SizedBox(width: m.lineSpacing * 0.3),
           Expanded(
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 OnRules(
-                  child: Text(
-                    [if (fb.legible) 'good!' else 'not yet', ?pace, ?fb.paceNote].join(' · '),
-                    key: const Key('feedback-verdict'),
-                    maxLines: 1,
-                    overflow: TextOverflow.fade,
-                    softWrap: false,
-                    style: HandStyles.body(m, color: NotebookPalette.redPen),
+                  child: fit(
+                    Text.rich(
+                      TextSpan(
+                        children: [
+                          TextSpan(text: fb.verdictWord, style: pen(fb.verdictTone)),
+                          if (paceText.isNotEmpty) ...[
+                            TextSpan(text: ' · ', style: HandStyles.body(m, color: NotebookPalette.pencil)),
+                            TextSpan(text: paceText, style: pen(fb.paceTone)),
+                          ],
+                        ],
+                      ),
+                      key: const Key('feedback-verdict'),
+                      maxLines: 1,
+                      softWrap: false,
+                    ),
                   ),
                 ),
                 // One line, shrunk to fit: the feedback box is two lines
                 // high, and wrapped notes would be clipped on a phone.
                 OnRules(
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    alignment: AlignmentDirectional.centerStart,
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        for (final (i, h) in fb.hints.take(2).indexed) ...[
-                          if (i > 0) const SizedBox(width: 8),
-                          RedPenNote(h, circled: true),
-                        ],
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: fit(
+                          Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              for (final (i, h) in fb.hints.take(2).indexed) ...[
+                                if (i > 0) const SizedBox(width: 8),
+                                PenNote(h.text, key: Key('feedback-note-$i'), tone: h.tone, circled: true),
+                              ],
+                            ],
+                          ),
+                        ),
+                      ),
+                      if (fb.legible) ...[
+                        SizedBox(width: m.lineSpacing * 0.3),
+                        ThumbDoodle(
+                          key: const Key('rate-up'),
+                          up: true,
+                          chosen: vm.rating == true,
+                          size: m.lineSpacing * 0.8,
+                          onTap: () => vm.rate(vm.rating == true ? null : true),
+                        ),
+                        SizedBox(width: m.lineSpacing * 0.2),
+                        ThumbDoodle(
+                          key: const Key('rate-down'),
+                          up: false,
+                          chosen: vm.rating == false,
+                          size: m.lineSpacing * 0.8,
+                          onTap: () => vm.rate(vm.rating == false ? null : false),
+                        ),
                       ],
-                    ),
+                    ],
                   ),
                 ),
               ],
             ),
           ),
-          if (fb.legible) ...[
-            ThumbDoodle(
-              key: const Key('rate-up'),
-              up: true,
-              chosen: vm.rating == true,
-              size: m.lineSpacing * 0.8,
-              onTap: () => vm.rate(vm.rating == true ? null : true),
-            ),
-            SizedBox(width: m.lineSpacing * 0.2),
-            ThumbDoodle(
-              key: const Key('rate-down'),
-              up: false,
-              chosen: vm.rating == false,
-              size: m.lineSpacing * 0.8,
-              onTap: () => vm.rate(vm.rating == false ? null : false),
-            ),
-          ],
         ],
       ),
     );

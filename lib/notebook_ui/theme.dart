@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/widgets.dart';
 
 /// Colours of the notebook, the pens and the highlighters.
@@ -28,6 +30,50 @@ abstract final class NotebookPalette {
   static const orange = Color(0xFFFFC98A);
 
   static const tabColors = [yellow, pink, blue, lime, purple, orange];
+}
+
+/// How a feedback item reads: a mistake, something that could be better,
+/// a good result or an excellent one. Each tone has its own pen colour, so
+/// a learner sees at a glance whether a note is praise or a correction.
+enum FeedbackTone {
+  /// A mistake (illegible, wrong stroke order): red pen.
+  problem,
+
+  /// Legible, but could be improved (shape, size, slant): amber ink on a
+  /// yellow highlighter swash.
+  maybe,
+
+  /// Correct and legible: green pen.
+  good,
+
+  /// High quality or quick: blue fountain pen.
+  excellent,
+}
+
+/// The coloured pens and highlighters of the teacher's feedback.
+abstract final class FeedbackInk {
+  static const red = NotebookPalette.redPen;
+
+  /// Dark amber: a yellow that stays legible on white paper.
+  static const amber = Color(0xFFA35A00);
+
+  /// Yellow highlighter swash under amber notes.
+  static const amberHighlight = Color(0xFFFFE45C);
+
+  static const green = Color(0xFF2E7D32);
+
+  /// Royal-blue fountain-pen ink (brighter than the blue-black writing ink).
+  static const blue = Color(0xFF1565C0);
+
+  static Color of(FeedbackTone tone) => switch (tone) {
+    FeedbackTone.problem => red,
+    FeedbackTone.maybe => amber,
+    FeedbackTone.good => green,
+    FeedbackTone.excellent => blue,
+  };
+
+  /// Highlighter colour behind a note of [tone] (only "maybe" notes).
+  static Color? highlightOf(FeedbackTone tone) => tone == FeedbackTone.maybe ? amberHighlight : null;
 }
 
 /// Handwriting UI fonts bundled under `assets/fonts/ui/` (OFL).
@@ -88,9 +134,13 @@ class RuleMetrics {
   /// Sizes the ruling to a page: about 20 lines per page, 24–36 px apart.
   /// [spiralEdge]: the spiral runs down the left edge (portrait), so the
   /// margin moves right to clear the coils.
+  /// The spacing grows with the page (up to 60 px on large screens), so the
+  /// content scales with a notebook that fills the screen, but never gets
+  /// wider than about a tenth of the page width (narrow pages keep room
+  /// for a line of text).
   factory RuleMetrics.forPage(Size page, {bool spiralEdge = false}) {
-    final spacing = (page.height / 21).clamp(24.0, 36.0);
-    final margin = (page.width * 0.11).clamp(40.0, 76.0) + (spiralEdge ? 16 : 0);
+    final spacing = math.min(page.height / 21, math.max(24.0, page.width / 9.5)).clamp(24.0, 60.0);
+    final margin = (page.width * 0.11).clamp(40.0, 96.0) + (spiralEdge ? 16 : 0);
     return RuleMetrics(lineSpacing: spacing.roundToDouble(), marginX: margin.roundToDouble());
   }
 

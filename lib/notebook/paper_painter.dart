@@ -108,7 +108,19 @@ class PaperBackPainter extends CustomPainter {
 /// The notebook cover (dark navy, peeking out around the pages) and the
 /// page-stack thickness along the outer edges.
 class CoverPainter extends CustomPainter {
-  const CoverPainter({required this.cover, required this.pages, required this.stackRight, this.stackLeft = false});
+  const CoverPainter({
+    required this.cover,
+    required this.pages,
+    required this.stackRight,
+    this.stackLeft = false,
+    this.foldedBack,
+  });
+
+  /// Portrait, notebook folded back on itself: the back half's last page,
+  /// showing a little below and right of the front page (with the sheet
+  /// edges between them). The cover is then the front cover folded round
+  /// behind everything.
+  final Rect? foldedBack;
 
   /// Cover rectangle (painter coordinates).
   final Rect cover;
@@ -181,6 +193,33 @@ class CoverPainter extends CustomPainter {
         canvas.drawLine(r.bottomLeft, r.bottomRight, line);
       }
     }
+    final back = foldedBack;
+    if (back != null && pages.isNotEmpty) {
+      final p = pages.first;
+      // The folded-under back half: its last page, the sheet edges between
+      // it and the front page, and a shadow where the halves meet.
+      canvas.drawRect(
+        back.shift(const Offset(0.5, 1)),
+        Paint()
+          ..color = const Color(0x55000000)
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 2.5),
+      );
+      canvas.drawRect(back, Paint()..color = NotebookPalette.paperBack);
+      canvas.drawLine(back.topRight, back.bottomRight, line);
+      canvas.drawLine(back.bottomLeft, back.bottomRight, line);
+      for (var i = 3; i >= 1; i--) {
+        final t = i / 4;
+        final r = Rect.fromLTRB(
+          p.left + 2,
+          p.top + (back.top - p.top) * t,
+          p.right + (back.right - p.right) * t,
+          p.bottom + (back.bottom - p.bottom) * t,
+        );
+        canvas.drawRect(r, edge);
+        canvas.drawLine(r.topRight, r.bottomRight, line);
+        canvas.drawLine(r.bottomLeft, r.bottomRight, line);
+      }
+    }
     // Contact shadow of the pages on the cover.
     for (final p in pages) {
       canvas.drawRect(
@@ -194,7 +233,8 @@ class CoverPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(CoverPainter old) =>
-      old.cover != cover || old.stackRight != stackRight || old.stackLeft != stackLeft || !_same(old.pages, pages);
+      old.cover != cover || old.stackRight != stackRight || old.stackLeft != stackLeft ||
+      old.foldedBack != foldedBack || !_same(old.pages, pages);
 
   static bool _same(List<Rect> a, List<Rect> b) {
     if (a.length != b.length) return false;
