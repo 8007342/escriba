@@ -162,8 +162,7 @@ class DryInkCache {
     final strokes = controller.inkStrokes;
     final recorder = ui.PictureRecorder();
     final canvas = Canvas(recorder);
-    final appendOnly =
-        !dirty &&
+    final appendOnly = !dirty &&
         _picture != null &&
         strokes.length >= _cached.length &&
         Iterable<int>.generate(_cached.length).every((i) => identical(strokes[i], _cached[i]));

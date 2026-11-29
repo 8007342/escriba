@@ -21,8 +21,8 @@ class IdbRepository extends Repository {
   /// versions above 1 (keyed by the version they upgrade to); version 1
   /// (store creation) is built in.
   IdbRepository(this.factory, {this.dbName = 'escriba', int? version, Map<int, IdbUpgradeStep> upgrades = const {}})
-    : _version = version ?? storageSchemaVersion,
-      _upgrades = {1: _createV1, ...upgrades};
+      : _version = version ?? storageSchemaVersion,
+        _upgrades = {1: _createV1, ...upgrades};
 
   final IdbFactory factory;
   final String dbName;
@@ -51,17 +51,13 @@ class IdbRepository extends Repository {
   @override
   Future<void> open() async {
     if (_db != null) return;
-    _db = await factory.open(
-      dbName,
-      version: _version,
-      onUpgradeNeeded: (e) async {
-        for (var v = e.oldVersion + 1; v <= e.newVersion; v++) {
-          final step = _upgrades[v];
-          if (step == null) throw StateError('no storage upgrade step to version $v');
-          await step(e);
-        }
-      },
-    );
+    _db = await factory.open(dbName, version: _version, onUpgradeNeeded: (e) async {
+      for (var v = e.oldVersion + 1; v <= e.newVersion; v++) {
+        final step = _upgrades[v];
+        if (step == null) throw StateError('no storage upgrade step to version $v');
+        await step(e);
+      }
+    });
   }
 
   @override
@@ -86,9 +82,9 @@ class IdbRepository extends Repository {
 
   @override
   Future<Profile> loadProfile() => _run(storeProfile, idbModeReadOnly, (s) async {
-    final v = await s.getObject(_profileKey);
-    return v is Map ? Profile.fromJson(jsonCopyMap(v)) : Profile.defaults();
-  });
+        final v = await s.getObject(_profileKey);
+        return v is Map ? Profile.fromJson(jsonCopyMap(v)) : Profile.defaults();
+      });
 
   @override
   Future<void> saveProfile(Profile profile) =>
@@ -97,18 +93,18 @@ class IdbRepository extends Repository {
   // ---- item states
   @override
   Future<Map<String, Object?>?> itemState(String itemId) => _run(storeItems, idbModeReadOnly, (s) async {
-    final v = await s.getObject(itemId);
-    return v is Map ? jsonCopyMap(v) : null;
-  });
+        final v = await s.getObject(itemId);
+        return v is Map ? jsonCopyMap(v) : null;
+      });
 
   @override
   Future<Map<String, Map<String, Object?>>> allItemStates() => _run(storeItems, idbModeReadOnly, (s) async {
-    final out = <String, Map<String, Object?>>{};
-    await for (final c in s.openCursor(autoAdvance: true)) {
-      out[c.key as String] = jsonCopyMap(c.value as Map);
-    }
-    return out;
-  });
+        final out = <String, Map<String, Object?>>{};
+        await for (final c in s.openCursor(autoAdvance: true)) {
+          out[c.key as String] = jsonCopyMap(c.value as Map);
+        }
+        return out;
+      });
 
   @override
   Future<void> putItemState(String itemId, Map<String, Object?> state) =>
@@ -129,13 +125,13 @@ class IdbRepository extends Repository {
 
   // ---- attempts
   static Map<String, Object?> _encodeAttempt(StoredAttempt a) => {
-    'itemId': a.itemId,
-    'createdAt': a.createdAt.toUtc().millisecondsSinceEpoch,
-    'meta': jsonCopyMap(a.meta),
-    // host-endian bytes; export re-encodes little-endian
-    'samples': Uint8List.fromList(Uint8List.sublistView(a.samples)),
-    'strokeOffsets': Uint8List.fromList(Uint8List.sublistView(a.strokeOffsets)),
-  };
+        'itemId': a.itemId,
+        'createdAt': a.createdAt.toUtc().millisecondsSinceEpoch,
+        'meta': jsonCopyMap(a.meta),
+        // host-endian bytes; export re-encodes little-endian
+        'samples': Uint8List.fromList(Uint8List.sublistView(a.samples)),
+        'strokeOffsets': Uint8List.fromList(Uint8List.sublistView(a.strokeOffsets)),
+      };
 
   static StoredAttempt _decodeAttempt(int id, Map v) {
     Uint8List bytes(Object? x) => x is Uint8List ? Uint8List.fromList(x) : Uint8List(0);
@@ -159,23 +155,24 @@ class IdbRepository extends Repository {
 
   @override
   Future<StoredAttempt?> attempt(int id) => _run(storeAttempts, idbModeReadOnly, (s) async {
-    final v = await s.getObject(id);
-    return v is Map ? _decodeAttempt(id, v) : null;
-  });
+        final v = await s.getObject(id);
+        return v is Map ? _decodeAttempt(id, v) : null;
+      });
 
   @override
-  Future<List<StoredAttempt>> attempts({String? itemId, int? limit}) => _run(storeAttempts, idbModeReadOnly, (s) async {
-    final out = <StoredAttempt>[];
-    final cursor = itemId == null
-        ? s.openCursor(autoAdvance: true)
-        : s.index('itemId').openCursor(key: itemId, autoAdvance: true);
-    await for (final c in cursor) {
-      out.add(_decodeAttempt(c.primaryKey as int, c.value as Map));
-    }
-    out.sort((a, b) => a.id!.compareTo(b.id!));
-    if (limit != null && out.length > limit) return out.sublist(out.length - limit);
-    return out;
-  });
+  Future<List<StoredAttempt>> attempts({String? itemId, int? limit}) =>
+      _run(storeAttempts, idbModeReadOnly, (s) async {
+        final out = <StoredAttempt>[];
+        final cursor = itemId == null
+            ? s.openCursor(autoAdvance: true)
+            : s.index('itemId').openCursor(key: itemId, autoAdvance: true);
+        await for (final c in cursor) {
+          out.add(_decodeAttempt(c.primaryKey as int, c.value as Map));
+        }
+        out.sort((a, b) => a.id!.compareTo(b.id!));
+        if (limit != null && out.length > limit) return out.sublist(out.length - limit);
+        return out;
+      });
 
   @override
   Future<int> attemptCount() => _run(storeAttempts, idbModeReadOnly, (s) => s.count());
@@ -183,27 +180,27 @@ class IdbRepository extends Repository {
   // ---- prefs
   @override
   Future<Object?> pref(String key) => _run(storePrefs, idbModeReadOnly, (s) async {
-    final v = await s.getObject(key);
-    return v == null ? null : jsonCopy<Object?>(v);
-  });
+        final v = await s.getObject(key);
+        return v == null ? null : jsonCopy<Object?>(v);
+      });
 
   @override
   Future<void> putPref(String key, Object? value) => _run(storePrefs, idbModeReadWrite, (s) async {
-    if (value == null) {
-      await s.delete(key);
-    } else {
-      await s.put(jsonCopy<Object?>(value)!, key);
-    }
-  });
+        if (value == null) {
+          await s.delete(key);
+        } else {
+          await s.put(jsonCopy<Object?>(value)!, key);
+        }
+      });
 
   @override
   Future<Map<String, Object?>> allPrefs() => _run(storePrefs, idbModeReadOnly, (s) async {
-    final out = <String, Object?>{};
-    await for (final c in s.openCursor(autoAdvance: true)) {
-      out[c.key as String] = jsonCopy<Object?>(c.value);
-    }
-    return out;
-  });
+        final out = <String, Object?>{};
+        await for (final c in s.openCursor(autoAdvance: true)) {
+          out[c.key as String] = jsonCopy<Object?>(c.value);
+        }
+        return out;
+      });
 
   @override
   Future<Map<String, int>> styleVotes() async {
@@ -213,13 +210,13 @@ class IdbRepository extends Repository {
 
   @override
   Future<int> voteStyle(String styleId, {int delta = 1}) => _run(storePrefs, idbModeReadWrite, (s) async {
-    final v = await s.getObject(styleVotesPrefKey);
-    final votes = v is Map ? {for (final e in v.entries) e.key as String: (e.value as num).toInt()} : <String, int>{};
-    final n = (votes[styleId] ?? 0) + delta;
-    votes[styleId] = n;
-    await s.put(votes, styleVotesPrefKey);
-    return n;
-  });
+        final v = await s.getObject(styleVotesPrefKey);
+        final votes = v is Map ? {for (final e in v.entries) e.key as String: (e.value as num).toInt()} : <String, int>{};
+        final n = (votes[styleId] ?? 0) + delta;
+        votes[styleId] = n;
+        await s.put(votes, styleVotesPrefKey);
+        return n;
+      });
 
   // ---- erase
   @override

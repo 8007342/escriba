@@ -53,7 +53,8 @@ class ListenerInkSource implements InkInputSource {
     }
   }
 
-  static bool isPen(PointerEvent e) => e.kind == PointerDeviceKind.stylus || e.kind == PointerDeviceKind.invertedStylus;
+  static bool isPen(PointerEvent e) =>
+      e.kind == PointerDeviceKind.stylus || e.kind == PointerDeviceKind.invertedStylus;
 
   /// Converts [e] to a raw sample on the controller's timeline. Pressure is
   /// normalised by the reported range, null when there is no range.
@@ -159,20 +160,20 @@ class ListenerInkSource implements InkInputSource {
 
   @override
   Widget wrap(Widget child) => Listener(
-    behavior: HitTestBehavior.opaque,
-    onPointerDown: handle,
-    onPointerMove: handle,
-    onPointerUp: handle,
-    onPointerCancel: handle,
-    onPointerHover: handle,
-    // Empty pan handlers claim the gesture arena so an ancestor
-    // scrollable cannot steal the drag while the learner writes.
-    child: GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onPanStart: (_) {},
-      onPanUpdate: (_) {},
-      onPanEnd: (_) {},
-      child: child,
-    ),
-  );
+        behavior: HitTestBehavior.opaque,
+        onPointerDown: handle,
+        onPointerMove: handle,
+        onPointerUp: handle,
+        onPointerCancel: handle,
+        onPointerHover: handle,
+        // Empty pan handlers claim the gesture arena so an ancestor
+        // scrollable cannot steal the drag while the learner writes.
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onPanStart: (_) {},
+          onPanUpdate: (_) {},
+          onPanEnd: (_) {},
+          child: child,
+        ),
+      );
 }

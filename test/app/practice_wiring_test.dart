@@ -17,10 +17,7 @@ void main() {
   setUpAll(() async {
     await loadUiFonts();
     await testCatalog();
-    refs = {
-      ...loadRefs(['十', '一', '人']),
-      ...loadRefs(['あ'], set: 'kana'),
-    };
+    refs = {...loadRefs(['十', '一', '人']), ...loadRefs(['あ'], set: 'kana')};
   });
 
   testWidgets('7.2 the first Practice visit shows calibration and stores a baseline', (tester) async {
@@ -118,10 +115,7 @@ void main() {
 
   testWidgets('7.3 a slow but legible attempt is shown as correct, with pace and hints', (tester) async {
     final grader = FakeGrader(feedbackKeys: [FeedbackKeys.baseline, FeedbackKeys.slant]);
-    final s = await testServices(
-      grader: grader,
-      profile: calibratedProfile(targets: ['cyrl']),
-    );
+    final s = await testServices(grader: grader, profile: calibratedProfile(targets: ['cyrl']));
     final vms = await pumpReal(tester, ipad, s);
     // A very slow stroke: 6 samples 2 s apart (expected ≈ 1 s).
     await writeStroke(tester, strokeIn(tester, const Key('slot-target')), start: Duration.zero, ms: 2000);
@@ -163,11 +157,7 @@ void main() {
   for (final (label, size) in [('tablet', ipad), ('phone', phone)]) {
     testWidgets('7.3 red-pen feedback appears after check and stays until next ($label)', (tester) async {
       final grader = FakeGrader(legible: false, feedbackKeys: [FeedbackKeys.shape, FeedbackKeys.writeLarger]);
-      final s = await testServices(
-        grader: grader,
-        refs: refs,
-        profile: calibratedProfile(targets: ['hans']),
-      );
+      final s = await testServices(grader: grader, refs: refs, profile: calibratedProfile(targets: ['hans']));
       final vms = await pumpReal(tester, size, s);
       await tester.pump(const Duration(milliseconds: 100));
       expect(vms.practice.card!.target.glyph, '㇐', reason: 'the Han first card is the basic stroke 横');
@@ -187,11 +177,8 @@ void main() {
         // On screen, not clipped away.
         final r = tester.getRect(find.byKey(const Key('feedback')));
         final screen = Offset.zero & size;
-        expect(
-          screen.contains(r.topLeft) && screen.contains(r.bottomRight - const Offset(1, 1)),
-          isTrue,
-          reason: '$when: feedback at $r inside $screen',
-        );
+        expect(screen.contains(r.topLeft) && screen.contains(r.bottomRight - const Offset(1, 1)), isTrue,
+            reason: '$when: feedback at $r inside $screen');
         expect(tester.getSize(find.text('write it larger')).height, greaterThan(0));
       }
 
@@ -240,10 +227,7 @@ void main() {
   });
 
   testWidgets('7.4 a new kana card plays the demo from bundled strokes', (tester) async {
-    final s = await testServices(
-      refs: refs,
-      profile: calibratedProfile(targets: ['jpan']),
-    );
+    final s = await testServices(refs: refs, profile: calibratedProfile(targets: ['jpan']));
     final vms = await pumpReal(tester, ipad, s);
     await tester.pump(const Duration(milliseconds: 100));
     expect(vms.practice.card!.target.glyph, 'あ');

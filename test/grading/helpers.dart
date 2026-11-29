@@ -31,7 +31,10 @@ const arabicFrame = GradingFrame(box: GRect.fromLTWH(0, 0, 200, 200), baselineY:
 List<GradingStroke> canvasStrokes(List<List<List<double>>> polys) {
   var t = 0;
   return [
-    for (final poly in polys) GradingStroke([for (final p in poly) GPoint(p[0], p[1], tMicros: (t += 8000))]),
+    for (final poly in polys)
+      GradingStroke([
+        for (final p in poly) GPoint(p[0], p[1], tMicros: (t += 8000)),
+      ]),
   ];
 }
 

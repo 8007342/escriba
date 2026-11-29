@@ -115,12 +115,9 @@ void main() {
       expect(r, [0, 1, -1]);
     });
     test('rectangular: more columns than rows', () {
-      expect(
-        hungarian([
-          [9.0, 1, 9],
-        ]),
-        [1],
-      );
+      expect(hungarian([
+        [9.0, 1, 9],
+      ]), [1]);
     });
   });
 }

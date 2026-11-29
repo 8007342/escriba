@@ -14,12 +14,7 @@ Future<void> _frames(WidgetTester tester) async {
   await tester.pumpAndSettle();
 }
 
-Future<void> _write(
-  WidgetTester tester,
-  Offset at, {
-  PointerDeviceKind kind = PointerDeviceKind.stylus,
-  Offset delta = const Offset(40, 30),
-}) async {
+Future<void> _write(WidgetTester tester, Offset at, {PointerDeviceKind kind = PointerDeviceKind.stylus, Offset delta = const Offset(40, 30)}) async {
   final g = await tester.createGesture(kind: kind);
   await g.down(at);
   for (var i = 1; i <= 6; i++) {
@@ -35,17 +30,9 @@ DryInkCache _dry(WidgetTester tester) => tester.state<InkSurfaceState>(find.byTy
 void main() {
   testWidgets('three strokes, undo leaves two, and the undo is logged', (tester) async {
     final c = InkController();
-    await tester.pumpWidget(
-      _host(
-        Center(
-          child: SizedBox(
-            width: 400,
-            height: 300,
-            child: InkSurface(controller: c, guide: GuideKind.ruled),
-          ),
-        ),
-      ),
-    );
+    await tester.pumpWidget(_host(Center(
+      child: SizedBox(width: 400, height: 300, child: InkSurface(controller: c, guide: GuideKind.ruled)),
+    )));
     await _frames(tester);
     final origin = tester.getTopLeft(find.byType(InkSurface));
     for (var i = 0; i < 3; i++) {
@@ -72,13 +59,9 @@ void main() {
 
   testWidgets('the surface publishes its frame and size to the controller', (tester) async {
     final c = InkController();
-    await tester.pumpWidget(
-      _host(
-        Center(
-          child: SizedBox(width: 400, height: 300, child: InkSurface(controller: c)),
-        ),
-      ),
-    );
+    await tester.pumpWidget(_host(Center(
+      child: SizedBox(width: 400, height: 300, child: InkSurface(controller: c)),
+    )));
     await _frames(tester);
     expect(c.surfaceWidth, 400);
     expect(c.surfaceHeight, 300);
@@ -90,18 +73,11 @@ void main() {
   testWidgets('writing inside a scrollable does not scroll the page', (tester) async {
     final c = InkController();
     final scroll = ScrollController();
-    await tester.pumpWidget(
-      _host(
-        ListView(
-          controller: scroll,
-          children: [
-            const SizedBox(height: 100),
-            SizedBox(height: 400, child: InkSurface(controller: c)),
-            const SizedBox(height: 2000),
-          ],
-        ),
-      ),
-    );
+    await tester.pumpWidget(_host(ListView(controller: scroll, children: [
+      const SizedBox(height: 100),
+      SizedBox(height: 400, child: InkSurface(controller: c)),
+      const SizedBox(height: 2000),
+    ])));
     await _frames(tester);
     final origin = tester.getTopLeft(find.byType(InkSurface));
     // A fast vertical finger stroke: exactly what a scroll view wants.
@@ -114,21 +90,17 @@ void main() {
   for (final guide in GuideKind.values) {
     testWidgets('guide $guide with a trace glyph renders', (tester) async {
       final c = InkController();
-      await tester.pumpWidget(
-        _host(
-          SizedBox(
-            width: 300,
-            height: 300,
-            child: InkSurface(
-              controller: c,
-              guide: guide,
-              brush: const BroadNibBrush(),
-              traceGlyph: guide == GuideKind.miZiGe ? '永' : 'ب',
-              glyphStyle: const TextStyle(color: Color(0x22000000)),
-            ),
-          ),
+      await tester.pumpWidget(_host(SizedBox(
+        width: 300,
+        height: 300,
+        child: InkSurface(
+          controller: c,
+          guide: guide,
+          brush: const BroadNibBrush(),
+          traceGlyph: guide == GuideKind.miZiGe ? '永' : 'ب',
+          glyphStyle: const TextStyle(color: Color(0x22000000)),
         ),
-      );
+      )));
       await _frames(tester);
       await _write(tester, tester.getCenter(find.byType(InkSurface)));
       await _frames(tester);

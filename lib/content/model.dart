@@ -6,7 +6,8 @@ library;
 /// Writing direction of a script.
 enum ScriptDirection { ltr, rtl }
 
-ScriptDirection parseDirection(String s) => s == 'rtl' ? ScriptDirection.rtl : ScriptDirection.ltr;
+ScriptDirection parseDirection(String s) =>
+    s == 'rtl' ? ScriptDirection.rtl : ScriptDirection.ltr;
 
 /// Whether a pack is a reference script (the learner already knows it) or a
 /// target script (taught).
@@ -242,40 +243,38 @@ class Item {
   bool? get connectsLeft => extra['connectsLeft'] as bool?;
 
   /// Examples that apply to [script] (ISO 15924 code, e.g. 'Hant').
-  List<Example> examplesFor(String? script) => [
-    for (final e in examples)
-      if (e.script == null || script == null || e.script == script) e,
-  ];
+  List<Example> examplesFor(String? script) =>
+      [for (final e in examples) if (e.script == null || script == null || e.script == script) e];
 
   Item merged(Item other) => Item(
-    id: id,
-    localIds: {...localIds, ...other.localIds},
-    packIds: {...packIds, ...other.packIds},
-    scriptIds: {...scriptIds, ...other.scriptIds},
-    kind: kind,
-    glyph: glyph,
-    order: order,
-    forms: forms,
-    names: names,
-    meanings: meanings,
-    translit: translit,
-    translitSystems: translitSystems,
-    sound: sound,
-    anchors: anchors,
-    falseFriendOf: falseFriendOf,
-    finalFormOf: finalFormOf,
-    counterpart: counterpart,
-    hanziLink: hanziLink,
-    confusables: confusables,
-    strokeCount: strokeCount,
-    strokeCounts: strokeCounts,
-    extended: extended,
-    verify: verify,
-    examples: examples,
-    variants: variants,
-    notes: notes,
-    extra: extra,
-  );
+        id: id,
+        localIds: {...localIds, ...other.localIds},
+        packIds: {...packIds, ...other.packIds},
+        scriptIds: {...scriptIds, ...other.scriptIds},
+        kind: kind,
+        glyph: glyph,
+        order: order,
+        forms: forms,
+        names: names,
+        meanings: meanings,
+        translit: translit,
+        translitSystems: translitSystems,
+        sound: sound,
+        anchors: anchors,
+        falseFriendOf: falseFriendOf,
+        finalFormOf: finalFormOf,
+        counterpart: counterpart,
+        hanziLink: hanziLink,
+        confusables: confusables,
+        strokeCount: strokeCount,
+        strokeCounts: strokeCounts,
+        extended: extended,
+        verify: verify,
+        examples: examples,
+        variants: variants,
+        notes: notes,
+        extra: extra,
+      );
 
   @override
   String toString() => 'Item($id $glyph)';

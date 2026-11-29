@@ -64,13 +64,9 @@ void main() {
   });
 
   test('an accepted alternative order is not an error', () {
-    final alt = RefGlyph(
-      glyph: '十',
-      strokes: shi.strokes,
-      acceptedOrders: const [
-        [1, 0],
-      ],
-    );
+    final alt = RefGlyph(glyph: '十', strokes: shi.strokes, acceptedOrders: const [
+      [1, 0],
+    ]);
     final r = matcher.match(write(alt, order: [1, 0]), frame, alt);
     expect(r.orderErrors, isEmpty);
     expect(r.matchedOrder, 1);

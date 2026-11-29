@@ -38,12 +38,7 @@ class PaperPage extends StatelessWidget {
               painter: PaperPainter(side: side, marginX: m.marginX),
               child: Stack(
                 children: [
-                  Positioned.fill(
-                    top: m.lineSpacing * 0.5,
-                    bottom: m.lineSpacing * 1.1,
-                    right: inner + tabs,
-                    child: child,
-                  ),
+                  Positioned.fill(top: m.lineSpacing * 0.5, bottom: m.lineSpacing * 1.1, right: inner + tabs, child: child),
                   Positioned(
                     left: 0,
                     right: inner,

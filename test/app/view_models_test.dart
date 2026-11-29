@@ -85,10 +85,7 @@ void main() {
       a.select('cyrl-ru');
       final first = s.catalog.itemsForPack('cyrl-ru').first;
       await s.saveState(
-        learning.ItemState(
-          key: first.id,
-          progress: const learning.MasteryProgress(state: learning.MasteryState.acquired),
-        ),
+        learning.ItemState(key: first.id, progress: const learning.MasteryProgress(state: learning.MasteryState.acquired)),
       );
       expect(a.glyphs.first.state, MasteryState.acquired);
       expect(a.glyphs.last.state, MasteryState.unseen);
@@ -111,10 +108,7 @@ void main() {
       final group = s.catalog.teachingGroups('cyrl').first;
       for (final id in group.itemIds) {
         await s.saveState(
-          learning.ItemState(
-            key: id,
-            progress: const learning.MasteryProgress(state: learning.MasteryState.acquired),
-          ),
+          learning.ItemState(key: id, progress: const learning.MasteryProgress(state: learning.MasteryState.acquired)),
         );
       }
       final p = RealProgress(s);
@@ -132,13 +126,10 @@ void main() {
     test('settings: toggles persist, touch toggle reaches the ink, export, erase', () async {
       final s = await testServices(profile: calibratedProfile());
       String? saved;
-      final settings = RealSettings(
-        s,
-        save: (name, text) async {
-          saved = text;
-          return true;
-        },
-      );
+      final settings = RealSettings(s, save: (name, text) async {
+        saved = text;
+        return true;
+      });
       final practice = PracticeController(s);
       expect(practice.inkFor(PracticeSlot.target).allowTouch, isTrue);
       settings.touchWriting = false;

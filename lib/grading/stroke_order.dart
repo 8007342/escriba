@@ -51,10 +51,7 @@ class StrokeOrderMatcher {
     }
 
     // Order against the closest accepted order.
-    final seqIdx = [
-      for (var i = 0; i < m; i++)
-        if (assignment[i] >= 0) i,
-    ];
+    final seqIdx = [for (var i = 0; i < m; i++) if (assignment[i] >= 0) i];
     final seq = [for (final i in seqIdx) assignment[i]];
     var bestErrors = <int>[];
     var bestInv = -1;
@@ -111,8 +108,7 @@ class StrokeOrderMatcher {
     final s = math.max(b.width, b.height);
     final boxed = [
       for (final st in strokes)
-        if (st.points.isNotEmpty)
-          [for (final p in st.points) P2((p.x - b.centerX) / s + 0.5, (p.y - b.centerY) / s + 0.5)],
+        if (st.points.isNotEmpty) [for (final p in st.points) P2((p.x - b.centerX) / s + 0.5, (p.y - b.centerY) / s + 0.5)],
     ];
     final from = Bounds.of(boxed.expand((x) => x));
     final to = Bounds.of(ref.strokes.expand((x) => x.median));
@@ -156,8 +152,7 @@ StrokeMatch strokeMatches(List<P2> points, List<P2> median, StrokeOrderThreshold
   final direction = _directionMatches(pts, median, t.cosine);
   final fr = _shapeFit(pts, median);
   final shape = fr <= t.frechet * t.leniency;
-  final lengthOk =
-      t.leniency * (pathLength(pts) + t.lengthPad) / (pathLength(median) + t.lengthPad) >= t.minLengthRatio;
+  final lengthOk = t.leniency * (pathLength(pts) + t.lengthPad) / (pathLength(median) + t.lengthPad) >= t.minLengthRatio;
   return StrokeMatch(
     isMatch: startEnd && direction && shape && lengthOk,
     avgDistance: avgDist,

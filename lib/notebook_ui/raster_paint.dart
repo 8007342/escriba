@@ -39,8 +39,7 @@ class _RasterizedPaintState extends State<RasterizedPaint> {
   ui.Image? _imageFor(Size size, double dpr) {
     if (size.isEmpty || !size.isFinite) return null;
     final p = _painter;
-    final stale =
-        _image == null ||
+    final stale = _image == null ||
         size != _size ||
         dpr != _dpr ||
         p == null ||

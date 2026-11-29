@@ -49,8 +49,10 @@ class Profile {
   });
 
   /// First-run defaults: en/fr/es known, the seven default targets, adult.
-  factory Profile.defaults() =>
-      const Profile(knownLanguages: DefaultSelection.knownLanguages, targetScripts: DefaultSelection.targetScripts);
+  factory Profile.defaults() => const Profile(
+        knownLanguages: DefaultSelection.knownLanguages,
+        targetScripts: DefaultSelection.targetScripts,
+      );
 
   final int schemaVersion;
 
@@ -79,25 +81,26 @@ class Profile {
     Object? baseline = _unset,
     List<String>? interests,
     Map<String, Object?>? settings,
-  }) => Profile(
-    schemaVersion: schemaVersion,
-    knownLanguages: knownLanguages ?? this.knownLanguages,
-    targetScripts: targetScripts ?? this.targetScripts,
-    ageBand: ageBand ?? this.ageBand,
-    baseline: identical(baseline, _unset) ? this.baseline : baseline as Baseline?,
-    interests: interests ?? this.interests,
-    settings: settings ?? this.settings,
-  );
+  }) =>
+      Profile(
+        schemaVersion: schemaVersion,
+        knownLanguages: knownLanguages ?? this.knownLanguages,
+        targetScripts: targetScripts ?? this.targetScripts,
+        ageBand: ageBand ?? this.ageBand,
+        baseline: identical(baseline, _unset) ? this.baseline : baseline as Baseline?,
+        interests: interests ?? this.interests,
+        settings: settings ?? this.settings,
+      );
 
   Map<String, Object?> toJson() => {
-    'schemaVersion': schemaVersion,
-    'knownLanguages': knownLanguages,
-    'targetScripts': targetScripts,
-    'ageBand': ageBand.name,
-    'baseline': baseline?.toJson(),
-    'interests': interests,
-    'settings': settings,
-  };
+        'schemaVersion': schemaVersion,
+        'knownLanguages': knownLanguages,
+        'targetScripts': targetScripts,
+        'ageBand': ageBand.name,
+        'baseline': baseline?.toJson(),
+        'interests': interests,
+        'settings': settings,
+      };
 
   /// Migration hook for older profile records; returns a current-version map.
   static Map<String, Object?> migrateJson(Map<String, Object?> json) {
@@ -149,8 +152,8 @@ class StoredAttempt {
     this.meta = const {},
     Float32List? samples,
     Int32List? strokeOffsets,
-  }) : samples = samples ?? Float32List(0),
-       strokeOffsets = strokeOffsets ?? Int32List.fromList(const [0]) {
+  })  : samples = samples ?? Float32List(0),
+        strokeOffsets = strokeOffsets ?? Int32List.fromList(const [0]) {
     if (this.samples.length % 4 != 0) {
       throw ArgumentError.value(this.samples.length, 'samples', 'length must be a multiple of 4 (x, y, t, p)');
     }
@@ -174,8 +177,8 @@ class StoredAttempt {
   int get strokeCount => strokeOffsets.isEmpty ? 0 : strokeOffsets.length - 1;
 
   /// The floats of stroke [i] (a view, 4 per sample).
-  Float32List strokeSamples(int i) =>
-      Float32List.sublistView(samples, strokeOffsets[i] * floatsPerSample, strokeOffsets[i + 1] * floatsPerSample);
+  Float32List strokeSamples(int i) => Float32List.sublistView(
+      samples, strokeOffsets[i] * floatsPerSample, strokeOffsets[i + 1] * floatsPerSample);
 
   /// Builds an attempt from per-stroke float lists (each x,y,t,p...).
   factory StoredAttempt.fromStrokes({
@@ -202,23 +205,17 @@ class StoredAttempt {
   }
 
   StoredAttempt withId(int newId) => StoredAttempt(
-    id: newId,
-    itemId: itemId,
-    createdAt: createdAt,
-    meta: meta,
-    samples: samples,
-    strokeOffsets: strokeOffsets,
-  );
+      id: newId, itemId: itemId, createdAt: createdAt, meta: meta, samples: samples, strokeOffsets: strokeOffsets);
 
   /// Portable JSON (little-endian bytes, base64) used by export.
   Map<String, Object?> toJson() => {
-    'id': id,
-    'itemId': itemId,
-    'createdAt': createdAt.toUtc().toIso8601String(),
-    'meta': meta,
-    'samples': base64Encode(_le32(samples.length, (b, i) => b.setFloat32(i * 4, samples[i], Endian.little))),
-    'strokeOffsets': strokeOffsets.toList(),
-  };
+        'id': id,
+        'itemId': itemId,
+        'createdAt': createdAt.toUtc().toIso8601String(),
+        'meta': meta,
+        'samples': base64Encode(_le32(samples.length, (b, i) => b.setFloat32(i * 4, samples[i], Endian.little))),
+        'strokeOffsets': strokeOffsets.toList(),
+      };
 
   factory StoredAttempt.fromJson(Map<String, Object?> json) {
     final bytes = base64Decode(json['samples'] as String? ?? '');

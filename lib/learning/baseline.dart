@@ -9,7 +9,11 @@ class CalibrationSample {
 
 /// The learner's personal writing speed in a known script.
 class Baseline {
-  const Baseline({required this.lettersPerMinute, required this.secondsPerStroke, this.measuredAt});
+  const Baseline({
+    required this.lettersPerMinute,
+    required this.secondsPerStroke,
+    this.measuredAt,
+  });
 
   /// Known-script alphabet-task letters per minute (`ALPM_known`).
   final double lettersPerMinute;
@@ -40,7 +44,8 @@ class Baseline {
       throw ArgumentError('Calibration needs at least one timed letter');
     }
     final totalStrokes = used.fold<int>(0, (a, s) => a + s.strokes);
-    final totalSeconds = used.fold<double>(0, (a, s) => a + s.duration.inMicroseconds / 1e6);
+    final totalSeconds =
+        used.fold<double>(0, (a, s) => a + s.duration.inMicroseconds / 1e6);
     final sps = totalSeconds / totalStrokes;
 
     double lpm;
@@ -53,7 +58,8 @@ class Baseline {
     } else {
       lpm = 60 / (totalSeconds / used.length);
     }
-    return Baseline(lettersPerMinute: lpm, secondsPerStroke: sps, measuredAt: measuredAt);
+    return Baseline(
+        lettersPerMinute: lpm, secondsPerStroke: sps, measuredAt: measuredAt);
   }
 
   /// [Baseline.fromCalibration] with a sanity check for the copy task
@@ -90,28 +96,39 @@ class Baseline {
         ? Baseline(
             lettersPerMinute: lpm,
             secondsPerStroke: raw.secondsPerStroke * raw.lettersPerMinute / lpm,
-            measuredAt: measuredAt,
-          )
+            measuredAt: measuredAt)
         : raw;
-    return CalibrationResult(baseline: b, raw: raw, discarded: usable.length - used.length, clamped: clamped);
+    return CalibrationResult(
+      baseline: b,
+      raw: raw,
+      discarded: usable.length - used.length,
+      clamped: clamped,
+    );
   }
 
   Map<String, dynamic> toJson() => {
-    'lpm': lettersPerMinute,
-    'secondsPerStroke': secondsPerStroke,
-    if (measuredAt != null) 'measuredAt': measuredAt!.toIso8601String(),
-  };
+        'lpm': lettersPerMinute,
+        'secondsPerStroke': secondsPerStroke,
+        if (measuredAt != null) 'measuredAt': measuredAt!.toIso8601String(),
+      };
 
   factory Baseline.fromJson(Map<String, dynamic> j) => Baseline(
-    lettersPerMinute: (j['lpm'] as num).toDouble(),
-    secondsPerStroke: (j['secondsPerStroke'] as num).toDouble(),
-    measuredAt: j['measuredAt'] == null ? null : DateTime.parse(j['measuredAt'] as String),
-  );
+        lettersPerMinute: (j['lpm'] as num).toDouble(),
+        secondsPerStroke: (j['secondsPerStroke'] as num).toDouble(),
+        measuredAt: j['measuredAt'] == null
+            ? null
+            : DateTime.parse(j['measuredAt'] as String),
+      );
 }
 
 /// A sanity-checked calibration (see [Baseline.calibrate]).
 class CalibrationResult {
-  const CalibrationResult({required this.baseline, required this.raw, required this.discarded, required this.clamped});
+  const CalibrationResult({
+    required this.baseline,
+    required this.raw,
+    required this.discarded,
+    required this.clamped,
+  });
 
   /// The baseline to store.
   final Baseline baseline;
@@ -130,7 +147,8 @@ class CalibrationResult {
 }
 
 /// Expected writing time: strokes × baseline seconds per stroke × novelty.
-Duration expectedTime(LearningItem item, Baseline baseline, double noveltyFactor) {
+Duration expectedTime(
+    LearningItem item, Baseline baseline, double noveltyFactor) {
   final strokes = item.strokeCount < 1 ? 1 : item.strokeCount;
   final seconds = strokes * baseline.secondsPerStroke * noveltyFactor;
   return Duration(microseconds: (seconds * 1e6).round());

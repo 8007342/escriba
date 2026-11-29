@@ -10,32 +10,23 @@ const _origin = Offset(100, 100); // top-left of the 400x400 surface
 Future<InkController> _pump(WidgetTester tester) async {
   final controller = InkController();
   final source = ListenerInkSource(controller);
-  await tester.pumpWidget(
-    Directionality(
-      textDirection: TextDirection.ltr,
-      child: Align(
-        alignment: Alignment.topLeft,
-        child: Padding(
-          padding: const EdgeInsets.only(left: 100, top: 100),
-          child: SizedBox(width: 400, height: 400, child: source.wrap(const SizedBox.expand())),
-        ),
+  await tester.pumpWidget(Directionality(
+    textDirection: TextDirection.ltr,
+    child: Align(
+      alignment: Alignment.topLeft,
+      child: Padding(
+        padding: const EdgeInsets.only(left: 100, top: 100),
+        child: SizedBox(width: 400, height: 400, child: source.wrap(const SizedBox.expand())),
       ),
     ),
-  );
+  ));
   return controller;
 }
 
 Duration _ms(num ms) => Duration(microseconds: (ms * 1000).round());
 
-Future<void> _stroke(
-  WidgetTester tester,
-  PointerDeviceKind kind,
-  Offset from,
-  Offset to, {
-  int buttons = kPrimaryButton,
-  int steps = 5,
-  double t0 = 0,
-}) async {
+Future<void> _stroke(WidgetTester tester, PointerDeviceKind kind, Offset from, Offset to,
+    {int buttons = kPrimaryButton, int steps = 5, double t0 = 0}) async {
   final g = await tester.createGesture(kind: kind, buttons: buttons);
   await g.down(_origin + from, timeStamp: _ms(t0));
   for (var i = 1; i <= steps; i++) {
@@ -62,58 +53,15 @@ void main() {
   testWidgets('varying pen pressure is normalised by pressureMin/Max and kept', (tester) async {
     final c = await _pump(tester);
     const k = PointerDeviceKind.stylus;
-    tester.binding.handlePointerEvent(
-      const PointerAddedEvent(pointer: 7, device: 3, kind: k, position: Offset(110, 110)),
-    );
-    tester.binding.handlePointerEvent(
-      const PointerDownEvent(
-        pointer: 7,
-        device: 3,
-        kind: k,
-        position: Offset(110, 110),
-        pressure: 0.5,
-        pressureMin: 0,
-        pressureMax: 2,
-        tilt: 0.3,
-      ),
-    );
-    tester.binding.handlePointerEvent(
-      PointerMoveEvent(
-        pointer: 7,
-        device: 3,
-        kind: k,
-        position: const Offset(120, 110),
-        timeStamp: _ms(4),
-        pressure: 1.0,
-        pressureMin: 0,
-        pressureMax: 2,
-        tilt: 0.3,
-      ),
-    );
-    tester.binding.handlePointerEvent(
-      PointerMoveEvent(
-        pointer: 7,
-        device: 3,
-        kind: k,
-        position: const Offset(130, 110),
-        timeStamp: _ms(8),
-        pressure: 1.6,
-        pressureMin: 0,
-        pressureMax: 2,
-        tilt: 0.3,
-      ),
-    );
-    tester.binding.handlePointerEvent(
-      PointerUpEvent(
-        pointer: 7,
-        device: 3,
-        kind: k,
-        position: const Offset(130, 110),
-        timeStamp: _ms(9),
-        pressureMin: 0,
-        pressureMax: 2,
-      ),
-    );
+    tester.binding.handlePointerEvent(const PointerAddedEvent(pointer: 7, device: 3, kind: k, position: Offset(110, 110)));
+    tester.binding.handlePointerEvent(const PointerDownEvent(
+        pointer: 7, device: 3, kind: k, position: Offset(110, 110), pressure: 0.5, pressureMin: 0, pressureMax: 2, tilt: 0.3));
+    tester.binding.handlePointerEvent(PointerMoveEvent(
+        pointer: 7, device: 3, kind: k, position: const Offset(120, 110), timeStamp: _ms(4), pressure: 1.0, pressureMin: 0, pressureMax: 2, tilt: 0.3));
+    tester.binding.handlePointerEvent(PointerMoveEvent(
+        pointer: 7, device: 3, kind: k, position: const Offset(130, 110), timeStamp: _ms(8), pressure: 1.6, pressureMin: 0, pressureMax: 2, tilt: 0.3));
+    tester.binding.handlePointerEvent(PointerUpEvent(
+        pointer: 7, device: 3, kind: k, position: const Offset(130, 110), timeStamp: _ms(9), pressureMin: 0, pressureMax: 2));
     await tester.pump();
     final s = c.inkStrokes.single;
     expect(s.samples.map((e) => e.pressure).take(3), [0.25, 0.5, 0.8]);
@@ -186,28 +134,18 @@ void main() {
 
   testWidgets('very large touch contacts (palms) are rejected', (tester) async {
     final c = await _pump(tester);
-    tester.binding.handlePointerEvent(
-      const PointerDownEvent(pointer: 9, kind: PointerDeviceKind.touch, position: Offset(200, 200), radiusMajor: 40),
-    );
-    tester.binding.handlePointerEvent(
-      const PointerMoveEvent(pointer: 9, kind: PointerDeviceKind.touch, position: Offset(210, 210), radiusMajor: 40),
-    );
-    tester.binding.handlePointerEvent(
-      const PointerUpEvent(pointer: 9, kind: PointerDeviceKind.touch, position: Offset(210, 210)),
-    );
+    tester.binding.handlePointerEvent(const PointerDownEvent(
+        pointer: 9, kind: PointerDeviceKind.touch, position: Offset(200, 200), radiusMajor: 40));
+    tester.binding.handlePointerEvent(const PointerMoveEvent(
+        pointer: 9, kind: PointerDeviceKind.touch, position: Offset(210, 210), radiusMajor: 40));
+    tester.binding.handlePointerEvent(const PointerUpEvent(pointer: 9, kind: PointerDeviceKind.touch, position: Offset(210, 210)));
     await tester.pump();
     expect(c.strokes, isEmpty);
   });
 
   testWidgets('mouse: only the primary button inks', (tester) async {
     final c = await _pump(tester);
-    await _stroke(
-      tester,
-      PointerDeviceKind.mouse,
-      const Offset(10, 10),
-      const Offset(50, 10),
-      buttons: kSecondaryButton,
-    );
+    await _stroke(tester, PointerDeviceKind.mouse, const Offset(10, 10), const Offset(50, 10), buttons: kSecondaryButton);
     expect(c.strokes, isEmpty);
     await _stroke(tester, PointerDeviceKind.mouse, const Offset(10, 10), const Offset(50, 10));
     expect(c.inkStrokes.single.kind, InkPointerKind.mouse);
@@ -217,13 +155,8 @@ void main() {
     final c = await _pump(tester);
     await _stroke(tester, PointerDeviceKind.stylus, const Offset(10, 10), const Offset(50, 10));
     await _stroke(tester, PointerDeviceKind.stylus, const Offset(10, 50), const Offset(50, 50));
-    await _stroke(
-      tester,
-      PointerDeviceKind.stylus,
-      const Offset(10, 90),
-      const Offset(50, 90),
-      buttons: kPrimaryButton | kEraserButtonBit,
-    );
+    await _stroke(tester, PointerDeviceKind.stylus, const Offset(10, 90), const Offset(50, 90),
+        buttons: kPrimaryButton | kEraserButtonBit);
     expect(c.inkStrokes, hasLength(1));
     expect(c.undoLog.single.action, UndoAction.undo);
   });

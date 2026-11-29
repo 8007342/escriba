@@ -107,8 +107,9 @@ class StrokeOrderResult {
   /// Index into the reference's accepted orders that fitted best (0 = canonical).
   final int matchedOrder;
 
-  double get countScore =>
-      expectedCount == 0 ? 1 : (1 - (expectedCount - actualCount).abs() / expectedCount).clamp(0.0, 1.0);
+  double get countScore => expectedCount == 0
+      ? 1
+      : (1 - (expectedCount - actualCount).abs() / expectedCount).clamp(0.0, 1.0);
 
   double get orderScore {
     final n = assignment.where((a) => a >= 0).length;
@@ -150,12 +151,7 @@ class QualityResult {
   final double beauty;
   final List<String> feedbackKeys;
 
-  Map<String, Object> toJson() => {
-    'features': features,
-    'scores': scores,
-    'beauty': beauty,
-    'feedbackKeys': feedbackKeys,
-  };
+  Map<String, Object> toJson() => {'features': features, 'scores': scores, 'beauty': beauty, 'feedbackKeys': feedbackKeys};
 }
 
 /// The full assessment of one attempt.

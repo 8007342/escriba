@@ -50,9 +50,7 @@ class PreferenceModel {
       bias: (j['bias'] as num).toDouble(),
       lambda: (j['lambda'] as num).toDouble(),
       ratingCount: (j['ratingCount'] as num?)?.toInt() ?? 0,
-      styleVotes: {
-        for (final e in ((j['styleVotes'] as Map?) ?? const {}).entries) e.key as String: (e.value as num).toInt(),
-      },
+      styleVotes: {for (final e in ((j['styleVotes'] as Map?) ?? const {}).entries) e.key as String: (e.value as num).toInt()},
     );
   }
 
@@ -87,9 +85,7 @@ class PreferenceModel {
     final k = features.length + 1;
     final theta = [...weights, bias];
     final theta0 = [...prior, priorBias];
-    final xs = [
-      for (final r in ratings) [..._x(r.scores), 1.0],
-    ];
+    final xs = [for (final r in ratings) [..._x(r.scores), 1.0]];
     final ys = [for (final r in ratings) r.liked ? 1.0 : 0.0];
     for (var it = 0; it < iterations; it++) {
       final g = List<double>.generate(k, (i) => lambda * (theta[i] - theta0[i]));
@@ -152,9 +148,7 @@ class PreferenceModel {
 /// Solves A·x = b by Gaussian elimination with partial pivoting (A is SPD here).
 List<double> _solve(List<List<double>> a0, List<double> b0) {
   final n = b0.length;
-  final a = [
-    for (final r in a0) [...r],
-  ];
+  final a = [for (final r in a0) [...r]];
   final b = [...b0];
   for (var c = 0; c < n; c++) {
     var p = c;

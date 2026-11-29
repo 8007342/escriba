@@ -121,33 +121,28 @@ class InkSurfaceState extends State<InkSurface> {
               (_) {},
             ),
           },
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              _publish(constraints.biggest);
-              return Stack(
-                fit: StackFit.expand,
-                children: [
-                  RepaintBoundary(
-                    child: CustomPaint(
-                      painter: GuidePainter(
-                        guide: widget.guide,
-                        guideColor: widget.guideColor,
-                        frame: widget.frame,
-                        traceGlyph: widget.traceGlyph,
-                        glyphStyle: widget.glyphStyle,
-                        glyphDirection: direction,
-                      ),
-                    ),
+          child: LayoutBuilder(builder: (context, constraints) {
+            _publish(constraints.biggest);
+            return Stack(fit: StackFit.expand, children: [
+              RepaintBoundary(
+                child: CustomPaint(
+                  painter: GuidePainter(
+                    guide: widget.guide,
+                    guideColor: widget.guideColor,
+                    frame: widget.frame,
+                    traceGlyph: widget.traceGlyph,
+                    glyphStyle: widget.glyphStyle,
+                    glyphDirection: direction,
                   ),
-                  RepaintBoundary(
-                    child: CustomPaint(
-                      painter: InkPainter(controller: widget.controller, brush: widget.brush, cache: _dry),
-                    ),
-                  ),
-                ],
-              );
-            },
-          ),
+                ),
+              ),
+              RepaintBoundary(
+                child: CustomPaint(
+                  painter: InkPainter(controller: widget.controller, brush: widget.brush, cache: _dry),
+                ),
+              ),
+            ]);
+          }),
         ),
       ),
     );

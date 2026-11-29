@@ -118,15 +118,7 @@ class Stage0Verifier {
     final aBounds = Bounds.of(grid.expand((s) => s));
     final rBounds = ref.skeletonBounds;
     if (aBounds == null || rBounds == null) {
-      return const ShapeComparison(
-        shape: 0,
-        coverage: 0,
-        extraInk: 1,
-        iou: 0,
-        chamfer: double.infinity,
-        dotsMatch: false,
-        match: 0,
-      );
+      return const ShapeComparison(shape: 0, coverage: 0, extraInk: 1, iou: 0, chamfer: double.infinity, dotsMatch: false, match: 0);
     }
     // Skeleton bounds are cell bounds; centreline bounds use pixel centres.
     final rCentres = Bounds(rBounds.minX + 0.5, rBounds.minY + 0.5, rBounds.maxX - 0.5, rBounds.maxY - 0.5);
@@ -144,15 +136,7 @@ class Stage0Verifier {
     final dotsMatch = countStrokeDots(fitted, math.max(1.0, ref.strokeWidth * 0.5)) == ref.dots;
     var match = 0.5 * shape + 0.3 * coverage + 0.2 * (1 - extra);
     if (!dotsMatch) match *= t.dotMismatchFactor;
-    return ShapeComparison(
-      shape: shape,
-      coverage: coverage,
-      extraInk: extra,
-      iou: i,
-      chamfer: chamfer,
-      dotsMatch: dotsMatch,
-      match: match,
-    );
+    return ShapeComparison(shape: shape, coverage: coverage, extraInk: extra, iou: i, chamfer: chamfer, dotsMatch: dotsMatch, match: match);
   }
 
   bool _indistinct(ReferenceMask a, ReferenceMask b, Stage0Thresholds t) {

@@ -17,11 +17,7 @@ const phone = Size(390, 844);
 
 /// Settles, then checks nothing more is scheduled and nothing repaints.
 Future<void> expectIdle(WidgetTester tester, String where) async {
-  await tester.pumpAndSettle(
-    const Duration(milliseconds: 100),
-    EnginePhase.sendSemanticsUpdate,
-    const Duration(seconds: 20),
-  );
+  await tester.pumpAndSettle(const Duration(milliseconds: 100), EnginePhase.sendSemanticsUpdate, const Duration(seconds: 20));
   expect(SchedulerBinding.instance.hasScheduledFrame, isFalse, reason: '$where: a frame is still scheduled');
   expect(SchedulerBinding.instance.transientCallbackCount, 0, reason: '$where: a ticker is still running');
   // Nothing repaints on an idle frame.
@@ -40,11 +36,7 @@ Future<void> expectIdle(WidgetTester tester, String where) async {
 
 Future<void> openSection(WidgetTester tester, Section s) async {
   await tester.tap(find.byKey(Key('tab-${s.name}')));
-  await tester.pumpAndSettle(
-    const Duration(milliseconds: 100),
-    EnginePhase.sendSemanticsUpdate,
-    const Duration(seconds: 20),
-  );
+  await tester.pumpAndSettle(const Duration(milliseconds: 100), EnginePhase.sendSemanticsUpdate, const Duration(seconds: 20));
 }
 
 void main() {
@@ -62,10 +54,7 @@ void main() {
     });
 
     testWidgets('every section is idle once settled at $size', (tester) async {
-      final s = await testServices(
-        grader: FakeGrader(),
-        profile: calibratedProfile(targets: ['cyrl', 'arab']),
-      );
+      final s = await testServices(grader: FakeGrader(), profile: calibratedProfile(targets: ['cyrl', 'arab']));
       await pumpReal(tester, size, s);
       await expectIdle(tester, 'practice card');
       for (final sec in [...Section.values.skip(1), Section.practice]) {
@@ -76,10 +65,7 @@ void main() {
   }
 
   testWidgets('a graded attempt leaves the page idle', (tester) async {
-    final s = await testServices(
-      grader: FakeGrader(),
-      profile: calibratedProfile(targets: ['cyrl']),
-    );
+    final s = await testServices(grader: FakeGrader(), profile: calibratedProfile(targets: ['cyrl']));
     await pumpReal(tester, ipad, s);
     await expectIdle(tester, 'card');
     await writeStroke(tester, strokeIn(tester, const Key('slot-target')), start: Duration.zero);

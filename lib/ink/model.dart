@@ -64,15 +64,16 @@ class InkSample {
   /// Radians from the surface plane (π/2 = perpendicular), derived from [tilt].
   double? get altitude => tilt == null ? null : math.pi / 2 - tilt!;
 
-  InkSample copyWith({double? x, double? y, int? tMicros, double? pressure, bool clearPressure = false}) => InkSample(
-    x: x ?? this.x,
-    y: y ?? this.y,
-    tMicros: tMicros ?? this.tMicros,
-    pressure: clearPressure ? null : (pressure ?? this.pressure),
-    tilt: tilt,
-    azimuth: azimuth,
-    buttons: buttons,
-  );
+  InkSample copyWith({double? x, double? y, int? tMicros, double? pressure, bool clearPressure = false}) =>
+      InkSample(
+        x: x ?? this.x,
+        y: y ?? this.y,
+        tMicros: tMicros ?? this.tMicros,
+        pressure: clearPressure ? null : (pressure ?? this.pressure),
+        tilt: tilt,
+        azimuth: azimuth,
+        buttons: buttons,
+      );
 
   @override
   bool operator ==(Object other) =>
@@ -94,9 +95,13 @@ class InkSample {
 
 /// One pen-down..pen-up trace.
 class InkStroke {
-  InkStroke(this.kind, {List<InkSample>? samples, List<InkSample>? hoverBefore, this.cancelled = false})
-    : samples = samples ?? <InkSample>[],
-      hoverBefore = hoverBefore ?? <InkSample>[];
+  InkStroke(
+    this.kind, {
+    List<InkSample>? samples,
+    List<InkSample>? hoverBefore,
+    this.cancelled = false,
+  })  : samples = samples ?? <InkSample>[],
+        hoverBefore = hoverBefore ?? <InkSample>[];
 
   final InkPointerKind kind;
 
@@ -153,8 +158,8 @@ class InkStroke {
     }
   }
 
-  InkStroke copy() =>
-      InkStroke(kind, samples: List.of(samples), hoverBefore: List.of(hoverBefore), cancelled: cancelled);
+  InkStroke copy() => InkStroke(kind,
+      samples: List.of(samples), hoverBefore: List.of(hoverBefore), cancelled: cancelled);
 }
 
 /// A snapshot of what the input device delivered during an attempt.
@@ -198,50 +203,52 @@ class DeviceCaps {
     double? surfaceHeight,
     String? userAgent,
     String? renderer,
-  }) => DeviceCaps(
-    sampleRateHz: sampleRateHz,
-    hasPressure: hasPressure,
-    pressureVaries: pressureVaries,
-    hasTilt: hasTilt,
-    hasHover: hasHover,
-    hasCoalesced: hasCoalesced,
-    devicePixelRatio: devicePixelRatio ?? this.devicePixelRatio,
-    surfaceWidth: surfaceWidth ?? this.surfaceWidth,
-    surfaceHeight: surfaceHeight ?? this.surfaceHeight,
-    userAgent: userAgent ?? this.userAgent,
-    renderer: renderer ?? this.renderer,
-  );
+  }) =>
+      DeviceCaps(
+        sampleRateHz: sampleRateHz,
+        hasPressure: hasPressure,
+        pressureVaries: pressureVaries,
+        hasTilt: hasTilt,
+        hasHover: hasHover,
+        hasCoalesced: hasCoalesced,
+        devicePixelRatio: devicePixelRatio ?? this.devicePixelRatio,
+        surfaceWidth: surfaceWidth ?? this.surfaceWidth,
+        surfaceHeight: surfaceHeight ?? this.surfaceHeight,
+        userAgent: userAgent ?? this.userAgent,
+        renderer: renderer ?? this.renderer,
+      );
 
   Map<String, Object?> toJson() => {
-    'sampleRateHz': sampleRateHz,
-    'hasPressure': hasPressure,
-    'pressureVaries': pressureVaries,
-    'hasTilt': hasTilt,
-    'hasHover': hasHover,
-    'hasCoalesced': hasCoalesced,
-    'devicePixelRatio': devicePixelRatio,
-    'surfaceWidth': surfaceWidth,
-    'surfaceHeight': surfaceHeight,
-    'userAgent': userAgent,
-    'renderer': renderer,
-  };
+        'sampleRateHz': sampleRateHz,
+        'hasPressure': hasPressure,
+        'pressureVaries': pressureVaries,
+        'hasTilt': hasTilt,
+        'hasHover': hasHover,
+        'hasCoalesced': hasCoalesced,
+        'devicePixelRatio': devicePixelRatio,
+        'surfaceWidth': surfaceWidth,
+        'surfaceHeight': surfaceHeight,
+        'userAgent': userAgent,
+        'renderer': renderer,
+      };
 
   factory DeviceCaps.fromJson(Map<String, Object?> j) => DeviceCaps(
-    sampleRateHz: _d(j['sampleRateHz']),
-    hasPressure: j['hasPressure'] == true,
-    pressureVaries: j['pressureVaries'] == true,
-    hasTilt: j['hasTilt'] == true,
-    hasHover: j['hasHover'] == true,
-    hasCoalesced: j['hasCoalesced'] == true,
-    devicePixelRatio: _d(j['devicePixelRatio'], 1),
-    surfaceWidth: _d(j['surfaceWidth']),
-    surfaceHeight: _d(j['surfaceHeight']),
-    userAgent: (j['userAgent'] as String?) ?? '',
-    renderer: (j['renderer'] as String?) ?? '',
-  );
+        sampleRateHz: _d(j['sampleRateHz']),
+        hasPressure: j['hasPressure'] == true,
+        pressureVaries: j['pressureVaries'] == true,
+        hasTilt: j['hasTilt'] == true,
+        hasHover: j['hasHover'] == true,
+        hasCoalesced: j['hasCoalesced'] == true,
+        devicePixelRatio: _d(j['devicePixelRatio'], 1),
+        surfaceWidth: _d(j['surfaceWidth']),
+        surfaceHeight: _d(j['surfaceHeight']),
+        userAgent: (j['userAgent'] as String?) ?? '',
+        renderer: (j['renderer'] as String?) ?? '',
+      );
 
   @override
-  bool operator ==(Object other) => other is DeviceCaps && _mapEq(other.toJson(), toJson());
+  bool operator ==(Object other) =>
+      other is DeviceCaps && _mapEq(other.toJson(), toJson());
 
   @override
   int get hashCode => Object.hashAll(toJson().values);
@@ -280,26 +287,33 @@ class LessonFrame {
     final side = math.max(0.0, math.min(surfaceWidth, surfaceHeight) * (1 - 2 * margin));
     final left = (surfaceWidth - side) / 2;
     final top = (surfaceHeight - side) / 2;
-    return LessonFrame(left: left, top: top, width: side, height: side, baselineY: top + side * 0.75, unit: side / 4);
+    return LessonFrame(
+      left: left,
+      top: top,
+      width: side,
+      height: side,
+      baselineY: top + side * 0.75,
+      unit: side / 4,
+    );
   }
 
   Map<String, Object?> toJson() => {
-    'left': left,
-    'top': top,
-    'width': width,
-    'height': height,
-    'baselineY': baselineY,
-    'unit': unit,
-  };
+        'left': left,
+        'top': top,
+        'width': width,
+        'height': height,
+        'baselineY': baselineY,
+        'unit': unit,
+      };
 
   factory LessonFrame.fromJson(Map<String, Object?> j) => LessonFrame(
-    left: _d(j['left']),
-    top: _d(j['top']),
-    width: _d(j['width']),
-    height: _d(j['height']),
-    baselineY: _d(j['baselineY']),
-    unit: _d(j['unit'], 1),
-  );
+        left: _d(j['left']),
+        top: _d(j['top']),
+        width: _d(j['width']),
+        height: _d(j['height']),
+        baselineY: _d(j['baselineY']),
+        unit: _d(j['unit'], 1),
+      );
 
   @override
   bool operator ==(Object other) => other is LessonFrame && _mapEq(other.toJson(), toJson());
@@ -328,10 +342,10 @@ class UndoEvent {
   Map<String, Object?> toJson() => {'action': action.name, 't': tMicros, 'removed': strokesRemoved};
 
   factory UndoEvent.fromJson(Map<String, Object?> j) => UndoEvent(
-    UndoAction.values.byName(j['action'] as String),
-    (j['t'] as num).toInt(),
-    (j['removed'] as num?)?.toInt() ?? 0,
-  );
+        UndoAction.values.byName(j['action'] as String),
+        (j['t'] as num).toInt(),
+        (j['removed'] as num?)?.toInt() ?? 0,
+      );
 
   @override
   bool operator ==(Object other) =>
@@ -360,9 +374,9 @@ class Attempt {
     this.caps = DeviceCaps.unknown,
     List<InkStroke>? strokes,
     List<UndoEvent>? undoLog,
-  }) : originAt = originAt ?? presentedAt,
-       strokes = strokes ?? <InkStroke>[],
-       undoLog = undoLog ?? <UndoEvent>[];
+  })  : originAt = originAt ?? presentedAt,
+        strokes = strokes ?? <InkStroke>[],
+        undoLog = undoLog ?? <UndoEvent>[];
 
   final String id;
 

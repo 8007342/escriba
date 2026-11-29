@@ -38,12 +38,7 @@ void main() {
     for (final pack in ['cyrl-ru', 'arab']) {
       final items = s.catalog.itemsForPack(pack);
       for (var i = 0; i < states.length; i++) {
-        await s.saveState(
-          learning.ItemState(
-            key: items[i].id,
-            progress: learning.MasteryProgress(state: states[i]),
-          ),
-        );
+        await s.saveState(learning.ItemState(key: items[i].id, progress: learning.MasteryProgress(state: states[i])));
       }
     }
     s.practiceDays.addAll(['2026-11-20', '2026-11-21', '2026-11-23', '2026-11-24', '2026-11-26', '2026-11-27']);

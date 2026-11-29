@@ -7,7 +7,8 @@ import 'pacing_config.dart';
 /// FSRS grade mapping (design D7):
 /// Again = illegible; Easy = within 1.0× expected and shape ≥ 0.9;
 /// Good = legible within 1.5×; Hard = legible but slower than 1.5×.
-fsrs.Rating gradeFor(AttemptRecord r, {PacingConfig config = const PacingConfig()}) {
+fsrs.Rating gradeFor(AttemptRecord r,
+    {PacingConfig config = const PacingConfig()}) {
   if (!r.legible) return fsrs.Rating.again;
   final ratio = r.timeRatio;
   if (ratio <= config.easyTimeRatio && r.shapeScore >= config.easyShapeScore) {
@@ -27,12 +28,12 @@ class ReviewScheduler {
     this.config = const PacingConfig(),
     bool enableFuzzing = true,
     List<Duration> relearningSteps = const [Duration(minutes: 10)],
-  }) : _scheduler = fsrs.Scheduler(
-         desiredRetention: config.desiredRetention,
-         learningSteps: const [],
-         relearningSteps: relearningSteps,
-         enableFuzzing: enableFuzzing,
-       );
+  })  : _scheduler = fsrs.Scheduler(
+          desiredRetention: config.desiredRetention,
+          learningSteps: const [],
+          relearningSteps: relearningSteps,
+          enableFuzzing: enableFuzzing,
+        );
 
   final PacingConfig config;
   final fsrs.Scheduler _scheduler;
@@ -41,16 +42,14 @@ class ReviewScheduler {
   static bool feedsFsrs(AttemptRecord r) => r.level == Assistance.recall;
 
   /// Creates a new card for [stateKey] (stable id derived from the key).
-  fsrs.Card newCard(String stateKey, DateTime at) => fsrs.Card(cardId: stableCardId(stateKey), due: at.toUtc());
+  fsrs.Card newCard(String stateKey, DateTime at) => fsrs.Card(
+      cardId: stableCardId(stateKey), due: at.toUtc());
 
   /// Reviews [card] (or a new card) with the grade of [r].
   fsrs.Card review(fsrs.Card card, AttemptRecord r) => _scheduler
-      .reviewCard(
-        card,
-        gradeFor(r, config: config),
-        reviewDateTime: r.at.toUtc(),
-        reviewDuration: r.duration.inMilliseconds,
-      )
+      .reviewCard(card, gradeFor(r, config: config),
+          reviewDateTime: r.at.toUtc(),
+          reviewDuration: r.duration.inMilliseconds)
       .card;
 
   double retrievability(fsrs.Card card, DateTime now) =>
@@ -78,11 +77,13 @@ int stableCardId(String key) {
 Map<String, dynamic> cardToJson(fsrs.Card c) => c.toMap();
 
 fsrs.Card cardFromJson(Map<String, dynamic> j) => fsrs.Card(
-  cardId: (j['cardId'] as num).toInt(),
-  state: fsrs.State.fromValue((j['state'] as num).toInt()),
-  step: (j['step'] as num?)?.toInt(),
-  stability: (j['stability'] as num?)?.toDouble(),
-  difficulty: (j['difficulty'] as num?)?.toDouble(),
-  due: DateTime.parse(j['due'] as String),
-  lastReview: j['lastReview'] == null ? null : DateTime.parse(j['lastReview'] as String),
-);
+      cardId: (j['cardId'] as num).toInt(),
+      state: fsrs.State.fromValue((j['state'] as num).toInt()),
+      step: (j['step'] as num?)?.toInt(),
+      stability: (j['stability'] as num?)?.toDouble(),
+      difficulty: (j['difficulty'] as num?)?.toDouble(),
+      due: DateTime.parse(j['due'] as String),
+      lastReview: j['lastReview'] == null
+          ? null
+          : DateTime.parse(j['lastReview'] as String),
+    );

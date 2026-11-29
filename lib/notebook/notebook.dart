@@ -57,12 +57,7 @@ class NotebookLayout {
       return NotebookLayout._(
         landscape: true,
         pages: [l, r],
-        cover: Rect.fromLTRB(
-          spread.left - coverX,
-          spread.top - coverY,
-          spread.right + coverX,
-          spread.bottom + coverY * 1.25,
-        ),
+        cover: Rect.fromLTRB(spread.left - coverX, spread.top - coverY, spread.right + coverX, spread.bottom + coverY * 1.25),
         tabProtrude: protrude,
         verticalTabLabels: false,
       );
@@ -81,12 +76,7 @@ class NotebookLayout {
       // The front cover is folded round behind the back: only its edge
       // shows, a little below and right of the folded-under pages.
       cover: Rect.fromLTRB(page.left + 4, page.top + fold * 0.6, page.right + fold * 1.6, page.bottom + fold * 1.6),
-      foldedBack: Rect.fromLTRB(
-        page.left + 2,
-        page.top + fold * 0.3,
-        page.right + fold * 0.8,
-        page.bottom + fold * 0.8,
-      ),
+      foldedBack: Rect.fromLTRB(page.left + 2, page.top + fold * 0.3, page.right + fold * 0.8, page.bottom + fold * 0.8),
       tabProtrude: protrude,
       verticalTabLabels: vertical,
     );
@@ -277,10 +267,7 @@ class NotebookState extends State<Notebook> with SingleTickerProviderStateMixin 
     final band = page.height * 0.8;
     final slot = band / math.max(n, 5);
     // Tabs grow with the page on large screens.
-    final h = math.min(
-      slot - 6,
-      layout.verticalTabLabels ? math.max(96.0, page.height * 0.1) : math.max(60.0, page.height * 0.085),
-    );
+    final h = math.min(slot - 6, layout.verticalTabLabels ? math.max(96.0, page.height * 0.1) : math.max(60.0, page.height * 0.085));
     final top0 = page.top + page.height * 0.08;
     const underlap = 18.0;
     final out = <Widget>[];
@@ -303,9 +290,7 @@ class NotebookState extends State<Notebook> with SingleTickerProviderStateMixin 
               active: active,
               verticalLabel: layout.verticalTabLabels,
               // The longest label ("Languages") must fit the protruding part.
-              labelSize: layout.verticalTabLabels
-                  ? (layout.tabProtrude * 0.4).clamp(15.0, 20.0)
-                  : math.min(h * 0.42, layout.tabProtrude / 4.9).clamp(12.0, 28.0),
+              labelSize: layout.verticalTabLabels ? (layout.tabProtrude * 0.4).clamp(15.0, 20.0) : math.min(h * 0.42, layout.tabProtrude / 4.9).clamp(12.0, 28.0),
               seed: s.name,
               onTap: () => goTo(s),
             ),

@@ -15,22 +15,9 @@ void main() {
   group('bundled packs', () {
     test('every pack listed in index.json loads', () async {
       final index = parsePackIndex(await _read('index.json'));
-      expect(
-        index.map((e) => e.id),
-        containsAll(<String>[
-          'latin',
-          'cyrl-ru',
-          'arab',
-          'hans',
-          'hant',
-          'hira',
-          'kana',
-          'jpan-kanji',
-          'hebr',
-          'deva-hi',
-          'domains',
-        ]),
-      );
+      expect(index.map((e) => e.id), containsAll(<String>[
+        'latin', 'cyrl-ru', 'arab', 'hans', 'hant', 'hira', 'kana', 'jpan-kanji', 'hebr', 'deva-hi', 'domains',
+      ]));
       for (final e in index) {
         final text = await _read(e.file);
         if (e.kind == 'domains') {
@@ -170,28 +157,21 @@ void main() {
 
   group('parser errors name pack and field', () {
     test('missing licence', () {
-      const src =
-          '{"schema":1,"pack":{"id":"x","scriptId":"x","script":"Latn","lang":"en","direction":"ltr",'
+      const src = '{"schema":1,"pack":{"id":"x","scriptId":"x","script":"Latn","lang":"en","direction":"ltr",'
           '"licenses":[]},"items":[]}';
-      expect(
-        () => parseContentPack(src),
-        throwsA(isA<ContentFormatException>().having((e) => e.message, 'message', contains('x: pack.licenses'))),
-      );
+      expect(() => parseContentPack(src),
+          throwsA(isA<ContentFormatException>().having((e) => e.message, 'message', contains('x: pack.licenses'))));
     });
 
     test('item without glyph', () {
-      const src =
-          '{"schema":1,"pack":{"id":"x","scriptId":"x","script":"Latn","lang":"en","direction":"ltr",'
+      const src = '{"schema":1,"pack":{"id":"x","scriptId":"x","script":"Latn","lang":"en","direction":"ltr",'
           '"licenses":["CC0-1.0"]},"items":[{"id":"x.a","order":1}]}';
-      expect(
-        () => parseContentPack(src),
-        throwsA(isA<ContentFormatException>().having((e) => e.message, 'message', contains('items[0].glyph'))),
-      );
+      expect(() => parseContentPack(src),
+          throwsA(isA<ContentFormatException>().having((e) => e.message, 'message', contains('items[0].glyph'))));
     });
 
     test('unknown confusable fails the catalog', () {
-      const src =
-          '{"schema":1,"pack":{"id":"x","scriptId":"x","script":"Latn","lang":"en","direction":"ltr",'
+      const src = '{"schema":1,"pack":{"id":"x","scriptId":"x","script":"Latn","lang":"en","direction":"ltr",'
           '"licenses":["CC0-1.0"]},"items":[{"id":"x.a","glyph":"a","order":1,"names":{"en":"a"},'
           '"confusables":["x.nope"]}]}';
       expect(() => Catalog.fromPacks([parseContentPack(src)]), throwsA(isA<CatalogException>()));

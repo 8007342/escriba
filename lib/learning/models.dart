@@ -96,17 +96,18 @@ class AttemptRecord {
     required String sessionId,
     required Duration expected,
     int? gap,
-  }) => AttemptRecord(
-    level: o.level,
-    legible: o.legible,
-    shapeScore: o.shapeScore,
-    orderCorrect: o.orderCorrect,
-    duration: o.duration,
-    at: o.at,
-    sessionId: sessionId,
-    gap: gap,
-    expected: expected,
-  );
+  }) =>
+      AttemptRecord(
+        level: o.level,
+        legible: o.legible,
+        shapeScore: o.shapeScore,
+        orderCorrect: o.orderCorrect,
+        duration: o.duration,
+        at: o.at,
+        sessionId: sessionId,
+        gap: gap,
+        expected: expected,
+      );
 
   final Assistance level;
   final bool legible;
@@ -128,44 +129,46 @@ class AttemptRecord {
   final double? intervalDays;
 
   /// Attempt time divided by expected time.
-  double get timeRatio => expected.inMicroseconds <= 0 ? 1.0 : duration.inMicroseconds / expected.inMicroseconds;
+  double get timeRatio => expected.inMicroseconds <= 0
+      ? 1.0
+      : duration.inMicroseconds / expected.inMicroseconds;
 
   AttemptRecord withInterval(double? days) => AttemptRecord(
-    level: level,
-    legible: legible,
-    shapeScore: shapeScore,
-    orderCorrect: orderCorrect,
-    duration: duration,
-    at: at,
-    sessionId: sessionId,
-    gap: gap,
-    expected: expected,
-    intervalDays: days,
-  );
+        level: level,
+        legible: legible,
+        shapeScore: shapeScore,
+        orderCorrect: orderCorrect,
+        duration: duration,
+        at: at,
+        sessionId: sessionId,
+        gap: gap,
+        expected: expected,
+        intervalDays: days,
+      );
 
   Map<String, dynamic> toJson() => {
-    'level': level.toJson(),
-    'legible': legible,
-    'shape': shapeScore,
-    if (orderCorrect != null) 'order': orderCorrect,
-    'ms': duration.inMilliseconds,
-    'at': at.toIso8601String(),
-    'session': sessionId,
-    if (gap != null) 'gap': gap,
-    'expectedMs': expected.inMilliseconds,
-    if (intervalDays != null) 'intervalDays': intervalDays,
-  };
+        'level': level.toJson(),
+        'legible': legible,
+        'shape': shapeScore,
+        if (orderCorrect != null) 'order': orderCorrect,
+        'ms': duration.inMilliseconds,
+        'at': at.toIso8601String(),
+        'session': sessionId,
+        if (gap != null) 'gap': gap,
+        'expectedMs': expected.inMilliseconds,
+        if (intervalDays != null) 'intervalDays': intervalDays,
+      };
 
   factory AttemptRecord.fromJson(Map<String, dynamic> j) => AttemptRecord(
-    level: Assistance.fromJson(j['level'] as String),
-    legible: j['legible'] as bool,
-    shapeScore: (j['shape'] as num).toDouble(),
-    orderCorrect: j['order'] as bool?,
-    duration: Duration(milliseconds: (j['ms'] as num).toInt()),
-    at: DateTime.parse(j['at'] as String),
-    sessionId: j['session'] as String,
-    gap: (j['gap'] as num?)?.toInt(),
-    expected: Duration(milliseconds: (j['expectedMs'] as num).toInt()),
-    intervalDays: (j['intervalDays'] as num?)?.toDouble(),
-  );
+        level: Assistance.fromJson(j['level'] as String),
+        legible: j['legible'] as bool,
+        shapeScore: (j['shape'] as num).toDouble(),
+        orderCorrect: j['order'] as bool?,
+        duration: Duration(milliseconds: (j['ms'] as num).toInt()),
+        at: DateTime.parse(j['at'] as String),
+        sessionId: j['session'] as String,
+        gap: (j['gap'] as num?)?.toInt(),
+        expected: Duration(milliseconds: (j['expectedMs'] as num).toInt()),
+        intervalDays: (j['intervalDays'] as num?)?.toDouble(),
+      );
 }

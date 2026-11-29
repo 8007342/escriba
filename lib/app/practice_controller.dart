@@ -92,8 +92,7 @@ AttemptFeedbackView toneFeedback({
   double? paceRatio,
 }) {
   final hints = [
-    for (final k in keys.take(2))
-      FeedbackNote(hintFor(k, confusedWith: confusedWith), feedbackToneFor(k, legible: legible)),
+    for (final k in keys.take(2)) FeedbackNote(hintFor(k, confusedWith: confusedWith), feedbackToneFor(k, legible: legible)),
   ];
   final clean = legible && hints.isEmpty;
   final excellent = clean && (beauty ?? 0) >= excellentBeauty;
@@ -103,11 +102,7 @@ AttemptFeedbackView toneFeedback({
       ? FeedbackTone.excellent
       : FeedbackTone.good;
   if (clean) {
-    hints.add(
-      excellent
-          ? const FeedbackNote('lovely shape', FeedbackTone.excellent)
-          : const FeedbackNote('easy to read', FeedbackTone.good),
-    );
+    hints.add(excellent ? const FeedbackNote('lovely shape', FeedbackTone.excellent) : const FeedbackNote('easy to read', FeedbackTone.good));
   }
   return AttemptFeedbackView(
     legible: legible,

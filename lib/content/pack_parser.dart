@@ -69,22 +69,21 @@ class _Reader {
     };
   }
 
-  List<String> strList(Object? v, String field) => [
-    for (final (i, x) in optList(v, field).indexed) str(x, '$field[$i]'),
-  ];
+  List<String> strList(Object? v, String field) =>
+      [for (final (i, x) in optList(v, field).indexed) str(x, '$field[$i]')];
 
   List<PackSource> sources(Object? v, String field) => [
-    for (final (i, s) in optList(v, field).indexed)
-      () {
-        final m = map(s, '$field[$i]');
-        return PackSource(
-          name: str(m['name'], '$field[$i].name'),
-          url: optStr(m['url'], '$field[$i].url'),
-          path: optStr(m['path'], '$field[$i].path'),
-          license: optStr(m['license'], '$field[$i].license'),
-        );
-      }(),
-  ];
+        for (final (i, s) in optList(v, field).indexed)
+          () {
+            final m = map(s, '$field[$i]');
+            return PackSource(
+              name: str(m['name'], '$field[$i].name'),
+              url: optStr(m['url'], '$field[$i].url'),
+              path: optStr(m['path'], '$field[$i].path'),
+              license: optStr(m['license'], '$field[$i].license'),
+            );
+          }(),
+      ];
 }
 
 Map<String, Object?> _decode(String source, String label) {
@@ -125,71 +124,69 @@ ContentPack parseContentPack(String source, {String label = 'pack'}) {
     if (canonicalOf.containsKey(localId)) r.fail('$f.id', 'duplicate id $localId');
     canonicalOf[localId] = canonical;
     final anchors = r.optMap(m['anchors'], '$f.anchors');
-    items.add(
-      Item(
-        id: canonical,
-        localIds: {localId},
-        packIds: {id},
-        scriptIds: {scriptId},
-        kind: r.optStr(m['kind'], '$f.kind') ?? 'letter',
-        glyph: r.str(m['glyph'], '$f.glyph'),
-        order: r.integer(m['order'], '$f.order'),
-        forms: r.strMap(m['forms'], '$f.forms'),
-        names: r.strMap(m['names'], '$f.names'),
-        meanings: r.strMap(m['meanings'], '$f.meanings'),
-        translit: r.optStr(m['translit'], '$f.translit'),
-        translitSystems: r.strMap(m['translitSystems'], '$f.translitSystems'),
-        sound: r.optStr(m['sound'], '$f.sound'),
-        anchors: anchors.isEmpty
-            ? Anchors.empty
-            : Anchors(
-                sound: r.strMap(anchors['sound'], '$f.anchors.sound'),
-                match: r.optStr(anchors['match'], '$f.anchors.match'),
-                relation: r.optStr(anchors['relation'], '$f.anchors.relation'),
-                shapeItem: r.optStr(anchors['shapeItem'], '$f.anchors.shapeItem'),
-                soundItem: r.optStr(anchors['soundItem'], '$f.anchors.soundItem'),
-              ),
-        falseFriendOf: r.optStr(m['falseFriendOf'], '$f.falseFriendOf'),
-        finalFormOf: r.optStr(m['finalFormOf'], '$f.finalFormOf'),
-        counterpart: r.optStr(m['counterpart'], '$f.counterpart'),
-        hanziLink: r.optStr(m['hanziLink'], '$f.hanziLink'),
-        confusables: r.strList(m['confusables'], '$f.confusables'),
-        strokeCount: r.optInt(m['strokeCount'], '$f.strokeCount'),
-        strokeCounts: r.intMap(m['strokeCounts'], '$f.strokeCounts'),
-        extended: r.flag(m['extended']),
-        verify: r.flag(m['verify']),
-        examples: [
-          for (final (j, e) in r.optList(m['examples'], '$f.examples').indexed)
-            () {
-              final em = r.map(e, '$f.examples[$j]');
-              return Example(
-                text: r.str(em['text'], '$f.examples[$j].text'),
-                translit: r.optStr(em['translit'], '$f.examples[$j].translit'),
-                reading: r.optStr(em['reading'], '$f.examples[$j].reading'),
-                vocalized: r.optStr(em['vocalized'], '$f.examples[$j].vocalized'),
-                lang: r.optStr(em['lang'], '$f.examples[$j].lang'),
-                script: r.optStr(em['script'], '$f.examples[$j].script'),
-                meanings: r.strMap(em['meanings'], '$f.examples[$j].meanings'),
-              );
-            }(),
-        ],
-        variants: [
-          for (final (j, v) in r.optList(m['variants'], '$f.variants').indexed)
-            () {
-              final vm = r.map(v, '$f.variants[$j]');
-              return Variant(
-                glyph: r.str(vm['glyph'], '$f.variants[$j].glyph'),
-                label: r.optStr(vm['label'], '$f.variants[$j].label'),
-                translit: r.optStr(vm['translit'], '$f.variants[$j].translit'),
-                sound: r.optStr(vm['sound'], '$f.variants[$j].sound'),
-                forms: r.strMap(vm['forms'], '$f.variants[$j].forms'),
-              );
-            }(),
-        ],
-        notes: r.strList(m['notes'], '$f.notes'),
-        extra: r.optMap(m['extra'], '$f.extra'),
-      ),
-    );
+    items.add(Item(
+      id: canonical,
+      localIds: {localId},
+      packIds: {id},
+      scriptIds: {scriptId},
+      kind: r.optStr(m['kind'], '$f.kind') ?? 'letter',
+      glyph: r.str(m['glyph'], '$f.glyph'),
+      order: r.integer(m['order'], '$f.order'),
+      forms: r.strMap(m['forms'], '$f.forms'),
+      names: r.strMap(m['names'], '$f.names'),
+      meanings: r.strMap(m['meanings'], '$f.meanings'),
+      translit: r.optStr(m['translit'], '$f.translit'),
+      translitSystems: r.strMap(m['translitSystems'], '$f.translitSystems'),
+      sound: r.optStr(m['sound'], '$f.sound'),
+      anchors: anchors.isEmpty
+          ? Anchors.empty
+          : Anchors(
+              sound: r.strMap(anchors['sound'], '$f.anchors.sound'),
+              match: r.optStr(anchors['match'], '$f.anchors.match'),
+              relation: r.optStr(anchors['relation'], '$f.anchors.relation'),
+              shapeItem: r.optStr(anchors['shapeItem'], '$f.anchors.shapeItem'),
+              soundItem: r.optStr(anchors['soundItem'], '$f.anchors.soundItem'),
+            ),
+      falseFriendOf: r.optStr(m['falseFriendOf'], '$f.falseFriendOf'),
+      finalFormOf: r.optStr(m['finalFormOf'], '$f.finalFormOf'),
+      counterpart: r.optStr(m['counterpart'], '$f.counterpart'),
+      hanziLink: r.optStr(m['hanziLink'], '$f.hanziLink'),
+      confusables: r.strList(m['confusables'], '$f.confusables'),
+      strokeCount: r.optInt(m['strokeCount'], '$f.strokeCount'),
+      strokeCounts: r.intMap(m['strokeCounts'], '$f.strokeCounts'),
+      extended: r.flag(m['extended']),
+      verify: r.flag(m['verify']),
+      examples: [
+        for (final (j, e) in r.optList(m['examples'], '$f.examples').indexed)
+          () {
+            final em = r.map(e, '$f.examples[$j]');
+            return Example(
+              text: r.str(em['text'], '$f.examples[$j].text'),
+              translit: r.optStr(em['translit'], '$f.examples[$j].translit'),
+              reading: r.optStr(em['reading'], '$f.examples[$j].reading'),
+              vocalized: r.optStr(em['vocalized'], '$f.examples[$j].vocalized'),
+              lang: r.optStr(em['lang'], '$f.examples[$j].lang'),
+              script: r.optStr(em['script'], '$f.examples[$j].script'),
+              meanings: r.strMap(em['meanings'], '$f.examples[$j].meanings'),
+            );
+          }(),
+      ],
+      variants: [
+        for (final (j, v) in r.optList(m['variants'], '$f.variants').indexed)
+          () {
+            final vm = r.map(v, '$f.variants[$j]');
+            return Variant(
+              glyph: r.str(vm['glyph'], '$f.variants[$j].glyph'),
+              label: r.optStr(vm['label'], '$f.variants[$j].label'),
+              translit: r.optStr(vm['translit'], '$f.variants[$j].translit'),
+              sound: r.optStr(vm['sound'], '$f.variants[$j].sound'),
+              forms: r.strMap(vm['forms'], '$f.variants[$j].forms'),
+            );
+          }(),
+      ],
+      notes: r.strList(m['notes'], '$f.notes'),
+      extra: r.optMap(m['extra'], '$f.extra'),
+    ));
   }
 
   final groups = <TeachingGroup>[];
@@ -203,14 +200,12 @@ ContentPack parseContentPack(String source, {String label = 'pack'}) {
       if (c == null) r.fail('$f.itemIds[$j]', 'unknown item $local');
       ids.add(c);
     }
-    groups.add(
-      TeachingGroup(
-        id: r.str(m['id'], '$f.id'),
-        label: r.optStr(m['label'], '$f.label') ?? '',
-        packId: id,
-        itemIds: ids,
-      ),
-    );
+    groups.add(TeachingGroup(
+      id: r.str(m['id'], '$f.id'),
+      label: r.optStr(m['label'], '$f.label') ?? '',
+      packId: id,
+      itemIds: ids,
+    ));
   }
 
   return ContentPack(
@@ -244,26 +239,24 @@ DomainsPack parseDomainsPack(String source, {String label = 'domains'}) {
   for (final (i, raw) in r.list(root['domains'], 'domains').indexed) {
     final f = 'domains[$i]';
     final m = r.map(raw, f);
-    domains.add(
-      Domain(
-        id: r.str(m['id'], '$f.id'),
-        kind: r.optStr(m['kind'], '$f.kind') ?? 'generic',
-        name: r.strMap(m['name'], '$f.name'),
-        words: [
-          for (final (j, w) in r.list(m['words'], '$f.words').indexed)
-            () {
-              final wm = r.map(w, '$f.words[$j]');
-              final sp = r.optMap(wm['spellings'], '$f.words[$j].spellings');
-              return DomainWord(
-                id: r.str(wm['id'], '$f.words[$j].id'),
-                meanings: r.strMap(wm['meanings'], '$f.words[$j].meanings'),
-                spellings: {for (final e in sp.entries) e.key: r.map(e.value, '$f.words[$j].spellings.${e.key}')},
-                letters: r.intMap(wm['letters'], '$f.words[$j].letters'),
-              );
-            }(),
-        ],
-      ),
-    );
+    domains.add(Domain(
+      id: r.str(m['id'], '$f.id'),
+      kind: r.optStr(m['kind'], '$f.kind') ?? 'generic',
+      name: r.strMap(m['name'], '$f.name'),
+      words: [
+        for (final (j, w) in r.list(m['words'], '$f.words').indexed)
+          () {
+            final wm = r.map(w, '$f.words[$j]');
+            final sp = r.optMap(wm['spellings'], '$f.words[$j].spellings');
+            return DomainWord(
+              id: r.str(wm['id'], '$f.words[$j].id'),
+              meanings: r.strMap(wm['meanings'], '$f.words[$j].meanings'),
+              spellings: {for (final e in sp.entries) e.key: r.map(e.value, '$f.words[$j].spellings.${e.key}')},
+              letters: r.intMap(wm['letters'], '$f.words[$j].letters'),
+            );
+          }(),
+      ],
+    ));
   }
   final sw = r.optMap(root['shortWords'], 'shortWords');
   return DomainsPack(
@@ -274,9 +267,7 @@ DomainsPack parseDomainsPack(String source, {String label = 'domains'}) {
     domains: domains,
     shortWords: {
       for (final e in sw.entries)
-        e.key: [
-          for (final (i, x) in r.list(e.value, 'shortWords.${e.key}').indexed) r.map(x, 'shortWords.${e.key}[$i]'),
-        ],
+        e.key: [for (final (i, x) in r.list(e.value, 'shortWords.${e.key}').indexed) r.map(x, 'shortWords.${e.key}[$i]')],
     },
   );
 }
