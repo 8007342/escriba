@@ -154,6 +154,55 @@ void main() {
     expect(vms.practice.done, 1);
   });
 
+  for (final (label, size) in [('tablet', ipad), ('phone', phone)]) {
+    testWidgets('7.3 red-pen feedback appears after check and stays until next ($label)', (tester) async {
+      final grader = FakeGrader(legible: false, feedbackKeys: [FeedbackKeys.shape, FeedbackKeys.writeLarger]);
+      final s = await testServices(grader: grader, refs: refs, profile: calibratedProfile(targets: ['hans']));
+      final vms = await pumpReal(tester, size, s);
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(vms.practice.card!.target.glyph, '㇐', reason: 'the Han first card is the basic stroke 横');
+      expect(find.byKey(const Key('feedback')), findsNothing, reason: 'no feedback before check');
+
+      await writeStroke(tester, strokeIn(tester, const Key('slot-target')), start: Duration.zero);
+      await tester.tap(find.byKey(const Key('practice-check')));
+      await tester.pump(const Duration(milliseconds: 100));
+      await tester.pump(const Duration(milliseconds: 100));
+
+      void expectFeedbackShown(String when) {
+        expect(find.byKey(const Key('feedback')), findsOneWidget, reason: when);
+        expect(find.byKey(const Key('verdict-wrong')), findsOneWidget, reason: when);
+        expect(find.text('look at the model again'), findsOneWidget, reason: when);
+        expect(find.text('write it larger'), findsOneWidget, reason: when);
+        expect(find.textContaining('not yet'), findsOneWidget, reason: when);
+        // On screen, not clipped away.
+        final r = tester.getRect(find.byKey(const Key('feedback')));
+        final screen = Offset.zero & size;
+        expect(screen.contains(r.topLeft) && screen.contains(r.bottomRight - const Offset(1, 1)), isTrue,
+            reason: '$when: feedback at $r inside $screen');
+        expect(tester.getSize(find.text('write it larger')).height, greaterThan(0));
+      }
+
+      expectFeedbackShown('right after check');
+      expect(grader.calls, 1);
+      // Time passes (demo animation, storage writes): it stays.
+      for (var i = 0; i < 30; i++) {
+        await tester.pump(const Duration(milliseconds: 200));
+      }
+      expectFeedbackShown('6 s later');
+      // More ink, or a second tap on "check", do not clear or re-grade it.
+      await writeStroke(tester, strokeIn(tester, const Key('slot-target')), start: const Duration(seconds: 10));
+      await tester.tap(find.byKey(const Key('practice-check')), warnIfMissed: false);
+      await tester.pump(const Duration(milliseconds: 200));
+      expectFeedbackShown('after more ink');
+      expect(grader.calls, 1);
+
+      await tester.tap(find.byKey(const Key('practice-next')));
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(find.byKey(const Key('feedback')), findsNothing, reason: '"next" clears it');
+      expect(vms.practice.feedback, isNull);
+    });
+  }
+
   testWidgets('7.4 the stroke-order demo runs for 十', (tester) async {
     final r = refs['十']!;
     final demo = StrokeDemoView(

@@ -559,8 +559,22 @@ class _Feedback extends StatelessWidget {
                     style: HandStyles.body(m, color: NotebookPalette.redPen),
                   ),
                 ),
+                // One line, shrunk to fit: the feedback box is two lines
+                // high, and wrapped notes would be clipped on a phone.
                 OnRules(
-                  child: Wrap(spacing: 8, children: [for (final h in fb.hints.take(2)) RedPenNote(h, circled: true)]),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: AlignmentDirectional.centerStart,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        for (final (i, h) in fb.hints.take(2).indexed) ...[
+                          if (i > 0) const SizedBox(width: 8),
+                          RedPenNote(h, circled: true),
+                        ],
+                      ],
+                    ),
+                  ),
                 ),
               ],
             ),
