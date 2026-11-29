@@ -369,8 +369,9 @@ class CompletionEstimator {
           [for (final p in st.points) P2((p.x - b.centerX) / side + 0.5, (p.y - b.centerY) / side + 0.5)],
     ].where((s) => pathLength(s) > 0.01).toList();
     final n = ref.strokes.length, m = learner.length;
-    if (m == 0)
+    if (m == 0) {
       return CompletionEstimate(Completeness.incomplete, missing: const {MissingKeys.strokes}, expectedNextStroke: 0);
+    }
     if (m > n) return const CompletionEstimate(Completeness.overfull);
 
     var assignment = _assign(learner, ref, t);
