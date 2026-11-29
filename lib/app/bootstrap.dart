@@ -94,7 +94,7 @@ class LoadingNotebook extends StatelessWidget {
       style: const TextStyle(fontFamily: NotebookFonts.hand, color: NotebookPalette.ink, fontSize: 18),
       child: Stack(
         children: [
-          const Positioned.fill(child: CustomPaint(painter: WoodPainter())),
+          const Positioned.fill(child: RasterizedPaint(painter: WoodPainter())),
           Center(
             child: SizedBox(
               width: 340,

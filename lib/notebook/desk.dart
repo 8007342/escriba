@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import '../app/section.dart';
 import '../app/view_models.dart';
+import '../notebook_ui/raster_paint.dart';
 import 'notebook.dart';
 import 'wood_painter.dart';
 
@@ -18,7 +19,7 @@ class Desk extends StatelessWidget {
     return Stack(
       children: [
         const Positioned.fill(
-          child: RepaintBoundary(child: CustomPaint(painter: WoodPainter())),
+          child: RasterizedPaint(painter: WoodPainter()),
         ),
         SafeArea(
           child: Notebook(key: notebookKey, viewModels: viewModels, initial: initial),

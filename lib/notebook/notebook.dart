@@ -6,6 +6,7 @@ import '../app/section.dart';
 import '../app/view_models.dart';
 import '../notebook_ui/marker_tab.dart';
 import '../notebook_ui/marks.dart';
+import '../notebook_ui/raster_paint.dart';
 import '../notebook_ui/theme.dart';
 import 'page_flip.dart';
 import 'paper_page.dart';
@@ -342,9 +343,7 @@ class NotebookState extends State<Notebook> with SingleTickerProviderStateMixin 
         key: const Key('spiral'),
         rect: r,
         child: const IgnorePointer(
-          child: RepaintBoundary(
-            child: CustomPaint(painter: SpiralPainter(mode: SpiralMode.center)),
-          ),
+          child: RasterizedPaint(painter: SpiralPainter(mode: SpiralMode.center)),
         ),
       );
     }
@@ -354,10 +353,8 @@ class NotebookState extends State<Notebook> with SingleTickerProviderStateMixin 
       key: const Key('spiral'),
       rect: Rect.fromLTRB(p.left - over, p.top, p.left + 30, p.bottom),
       child: const IgnorePointer(
-        child: RepaintBoundary(
-          child: CustomPaint(
-            painter: SpiralPainter(mode: SpiralMode.left, paperEdgeX: over, holeInset: 11),
-          ),
+        child: RasterizedPaint(
+          painter: SpiralPainter(mode: SpiralMode.left, paperEdgeX: over, holeInset: 11),
         ),
       ),
     );

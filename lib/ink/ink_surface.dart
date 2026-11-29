@@ -3,7 +3,6 @@
 // sits in its own RepaintBoundary and repaints only on change, so an idle
 // surface costs no frames.
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/widgets.dart';
 
@@ -74,9 +73,9 @@ class InkSurfaceState extends State<InkSurface> {
   }
 
   @override
-  void didUpdateWidget(InkSurface old) {
-    super.didUpdateWidget(old);
-    if (old.controller != widget.controller || old.palmRadius != widget.palmRadius) {
+  void didUpdateWidget(InkSurface oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.controller != widget.controller || oldWidget.palmRadius != widget.palmRadius) {
       _source = ListenerInkSource(widget.controller, palmRadius: widget.palmRadius);
     }
     _source.enabled = widget.enabled;

@@ -6,7 +6,6 @@
 import 'package:escriba/app/section.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/scheduler.dart';
-import 'package:flutter/widgets.dart' hide Baseline;
 import 'package:flutter_test/flutter_test.dart';
 
 import '../app/app_helpers.dart';

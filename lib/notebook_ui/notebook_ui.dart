@@ -16,6 +16,7 @@ export 'gestures.dart';
 export 'ink_checkbox.dart';
 export 'marker_tab.dart';
 export 'marks.dart';
+export 'raster_paint.dart';
 export 'ruled.dart';
 export 'sketch.dart';
 export 'theme.dart';
