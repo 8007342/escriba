@@ -1,59 +1,248 @@
-// Repro of the field report "once I passed all the exercises for the first
-// few letters the Practice tab stopped" (docs/research/placement-and-
-// progression.md §1). These tests state the WANTED behaviour (a practice
-// queue that never runs dry while unpractised content remains) and fail on
-// the current SessionPlanner, so they are skipped until the never-empty
-// queue lands. Run them with `flutter test --run-skipped
-// test/learning/practice_stall_test.dart` to see the stall.
+// The field report "once I passed all the exercises for the first few
+// letters the Practice tab stopped" (docs/research/placement-and-
+// progression.md §1): the practice queue must not run dry while content
+// remains, and a learner who already writes a script must reach words
+// quickly.
 import 'package:escriba/learning/learning.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'helpers.dart';
 
-const _skip = 'repro of the practice stall; fails until the never-empty queue lands';
-
 void main() {
   final start = DateTime.utc(2026, 4, 1, 9);
   // One script, 30 letters in 5 teaching groups of 6.
-  final items = {
+  final letters = [for (var i = 0; i < 30; i++) item('cyrl-$i', 'cyrl', order: i, group: 'g${i ~/ 6}')];
+  final items = {'cyrl': letters};
+  // Words spelled with the letters: 2–3 letters (short band), 4–5 (long band).
+  final words = {
     'cyrl': [
-      for (var i = 0; i < 30; i++) item('cyrl-$i', 'cyrl', order: i, group: 'g${i ~/ 6}')
+      for (var i = 0; i < 20; i++)
+        LearningItem(
+          id: 'word.cyrl.$i',
+          script: 'cyrl',
+          strokeCount: 2 * (2 + i % 4),
+          order: (2 + i % 4) * 100 + i,
+          text: 'w$i',
+          components: [for (var k = 0; k < 2 + i % 4; k++) 'cyrl-${(i + k * 3) % 30}'],
+        ),
     ],
   };
 
-  SessionPlanner planner(Clock clock, Map<String, ItemState> states, String id) => SessionPlanner(
+  SessionPlanner planner(Clock clock, Map<String, ItemState> states, String id,
+          {Map<String, ScriptProficiency> proficiency = const {}, LearnerProfile profile = LearnerProfile.adult}) =>
+      SessionPlanner(
         itemsByScript: items,
+        wordsByScript: words,
         states: states,
         targets: const ['cyrl'],
         baseline: baseline,
         now: clock.now,
         sessionId: id,
         scheduler: testScheduler(),
+        proficiency: proficiency,
+        profile: profile,
       );
 
   test('a perfect learner is not left without cards after four letters', () {
     final clock = Clock(start);
     final p = planner(clock, const {}, 's1');
     final cards = simulate(p, clock, 200);
-    // Today: 4 letters × 10 rungs = 40 cards, then next() == null although
-    // 26 letters were never shown and the 80-card cap was not reached.
-    expect(p.introducedCount, 4);
-    expect(cards.length, lessThan(PacingConfig().maxSessionCards));
-    expect(p.isFinished, isFalse, reason: 'practice should continue: 26 letters left, nothing failing');
-  }, skip: _skip);
+    expect(cards.length, PacingConfig().maxSessionCards, reason: 'never empty before the cap');
+    expect(p.introducedCount, greaterThan(4), reason: 'batches chain within the session');
+    // A new session (as after the cap or a reload) carries on.
+    clock.advance(const Duration(minutes: 5));
+    final p2 = planner(clock, p.states, 's2');
+    expect(p2.next(), isNotNull);
+  });
 
-  test('one shaky first recall per letter locks new letters until reviews fall due', () {
+  test('one shaky first recall per letter no longer locks new letters', () {
     final clock = Clock(start);
     final p1 = planner(clock, const {}, 's1');
     final firstRecall = <String>{};
-    simulate(p1, clock, 200, legible: (c, _) => c.assistance != Assistance.recall || !firstRecall.add(c.itemId));
-    // 4 letters acquired, 4 of 16 recalls illegible: recent recall
-    // accuracy 75% < 85% gate.
-    expect(recentRecallAccuracy(p1.states.values), lessThan(0.85));
+    simulate(p1, clock, 60,
+        legible: (c, _) => c.assistance != Assistance.recall || c.isWord || !firstRecall.add(c.itemId));
+    // Acquisition-ladder recalls do not count toward the gate.
+    expect(recentRecallAccuracy(p1.states.values, minRecalls: 8), isNull);
 
-    // Open Practice again an hour later (a fresh planner, as a reload does).
     clock.advance(const Duration(hours: 1));
     final p2 = planner(clock, p1.states, 's2');
-    expect(p2.next(), isNotNull, reason: 'practice should offer something: 26 letters left');
-  }, skip: _skip);
+    final cards = simulate(p2, clock, 40);
+    expect(cards, hasLength(40));
+    expect(cards.any((c) => c.isNew), isTrue, reason: 'new letters keep coming');
+  });
+
+  test('the queue never runs dry: when every letter is acquired, words and early reviews follow', () {
+    final clock = Clock(start);
+    final states = {for (final l in letters) l.stateKey: acquiredState(l.stateKey, start.subtract(const Duration(hours: 2)))};
+    final p = planner(clock, states, 's1');
+    final cards = simulate(p, clock, 80);
+    expect(cards, hasLength(80));
+    expect(cards.where((c) => c.isWord), isNotEmpty);
+    // Without words too.
+    final p2 = SessionPlanner(
+        itemsByScript: items,
+        states: states,
+        targets: const ['cyrl'],
+        baseline: baseline,
+        now: clock.now,
+        sessionId: 's2',
+        scheduler: testScheduler());
+    final c2 = simulate(p2, clock, 30);
+    expect(c2, hasLength(30));
+    expect(c2.every((c) => c.purpose == CardPurpose.consolidation || c.isReview), isTrue);
+  });
+
+  test('words come once 3 letters are acquired, built only from acquired letters', () {
+    final clock = Clock(start);
+    final p = planner(clock, const {}, 's1');
+    for (var i = 0; i < 80; i++) {
+      final c = p.next();
+      if (c == null) break;
+      if (c.isWord) {
+        final w = words['cyrl']!.firstWhere((w) => w.id == c.itemId);
+        expect(p.acquiredCount('cyrl'), greaterThanOrEqualTo(3));
+        for (final k in w.components) {
+          expect(p.states[k]?.state.isAcquiredOrBetter, isTrue, reason: '${c.itemId} uses $k');
+        }
+      }
+      clock.advance(const Duration(seconds: 20));
+      p.recordOutcome(AttemptOutcome(
+          itemId: c.itemId,
+          script: c.script,
+          level: c.assistance,
+          legible: true,
+          shapeScore: 0.9,
+          duration: const Duration(milliseconds: 1500),
+          at: clock.t));
+    }
+  });
+
+  group('placement', () {
+    /// Cards until the first non-placement word card, answering as a
+    /// learner who writes everything up to [knows] letters (and words when
+    /// [knows] is null).
+    (int, SessionPlanner) cardsToWords(SelfReport? report, {int? knows, int limit = 40}) {
+      final clock = Clock(start);
+      final p = planner(clock, const {}, 's1', proficiency: {'cyrl': ScriptProficiency.fromReport('cyrl', report)});
+      bool writes(Card c) {
+        if (knows == null) return true;
+        if (c.isWord) return false;
+        return int.parse(c.itemId.split('-').last) < knows || p.states[c.itemId]?.progress.fastTrack == false;
+      }
+
+      for (var i = 0; i < limit; i++) {
+        final c = p.next();
+        if (c == null) break;
+        if (c.isWord && c.purpose != CardPurpose.placement) return (i + 1, p);
+        clock.advance(const Duration(seconds: 20));
+        final legible = knows == null || c.purpose != CardPurpose.placement && c.purpose != CardPurpose.probeFirst
+            ? true
+            : writes(c);
+        p.recordOutcome(AttemptOutcome(
+            itemId: c.itemId,
+            script: c.script,
+            level: c.assistance,
+            legible: legible,
+            shapeScore: 0.9,
+            duration: const Duration(milliseconds: 1500),
+            at: clock.t));
+      }
+      return (limit + 1, p);
+    }
+
+    test('"I can write it": a proficient learner is at words within 10 cards', () {
+      final (n, p) = cardsToWords(SelfReport.fluent);
+      expect(n, lessThanOrEqualTo(10));
+      expect(p.acquiredCount('cyrl'), 30, reason: 'every group placed');
+      final placed = p.states.values.where((s) => s.progress.placed);
+      expect(placed, isNotEmpty);
+      for (final s in placed) {
+        expect(s.due!.difference(start).inHours, lessThanOrEqualTo(48), reason: 'verified within 2 days');
+      }
+    });
+
+    test('"a little": a proficient learner still reaches words within 10 cards', () {
+      final (n, _) = cardsToWords(SelfReport.little);
+      expect(n, lessThanOrEqualTo(10));
+    });
+
+    test('no self-report (anonymous): silent placement reaches words within 10 cards', () {
+      final (n, p) = cardsToWords(null);
+      expect(n, lessThanOrEqualTo(10));
+      expect(p.proficiency['cyrl']!.placedAt, isNotNull);
+    });
+
+    test('a learner who knows the first two groups is placed there, not higher', () {
+      final clock = Clock(start);
+      final p = planner(clock, const {}, 's1',
+          proficiency: {'cyrl': ScriptProficiency.fromReport('cyrl', SelfReport.little)});
+      var probes = 0;
+      while (p.isPlacing('cyrl')) {
+        final c = p.next()!;
+        expect(c.purpose, CardPurpose.placement);
+        probes++;
+        final n = c.isWord ? 99 : int.parse(c.itemId.split('-').last);
+        clock.advance(const Duration(seconds: 20));
+        p.recordOutcome(AttemptOutcome(
+            itemId: c.itemId,
+            script: c.script,
+            level: c.assistance,
+            legible: n < 12,
+            shapeScore: 0.9,
+            duration: const Duration(milliseconds: 1500),
+            at: clock.t));
+      }
+      expect(probes, inInclusiveRange(3, 8));
+      expect(p.proficiency['cyrl']!.placedLevel, 1);
+      expect(p.acquiredCount('cyrl'), 12);
+      final next = p.next()!;
+      expect(next.isWord || int.parse(next.itemId.split('-').last) >= 12, isTrue);
+    });
+
+    test('a novice stays at letters: "never" probes nothing, anonymous costs one card', () {
+      for (final report in [SelfReport.never, null]) {
+        final clock = Clock(start);
+        final p = planner(clock, const {}, 's1', proficiency: {'cyrl': ScriptProficiency.fromReport('cyrl', report)});
+        var probeCards = 0;
+        final cards = <Card>[];
+        for (var i = 0; i < 20; i++) {
+          final c = p.next()!;
+          cards.add(c);
+          if (c.isProbe) probeCards++;
+          clock.advance(const Duration(seconds: 20));
+          // Writes from a model, cannot yet write unaided.
+          p.recordOutcome(AttemptOutcome(
+              itemId: c.itemId,
+              script: c.script,
+              level: c.assistance,
+              legible: c.assistance != Assistance.recall || p.states[c.itemId]?.state == MasteryState.learning && !c.isProbe,
+              shapeScore: 0.8,
+              duration: const Duration(milliseconds: 3000),
+              at: clock.t));
+        }
+        expect(probeCards, lessThanOrEqualTo(report == null ? 1 : 0), reason: '$report');
+        expect(cards.any((c) => c.isWord), isFalse, reason: 'letters first ($report)');
+        expect(p.states.values.any((s) => s.progress.placed), isFalse);
+        expect(cards.where((c) => c.assistance == Assistance.demo), isNotEmpty);
+      }
+    });
+
+    test('a wiped profile is placed again from its probe, not from scratch', () {
+      // Yesterday's learner, now with no states and a fresh "I can write it".
+      final (n, _) = cardsToWords(SelfReport.fluent);
+      final (beginner, _) = cardsToWords(SelfReport.never, knows: 0, limit: 30);
+      expect(n, lessThan(beginner));
+    });
+  });
+
+  test('a fast learner is accelerated: rung skips and probe-first new letters', () {
+    final clock = Clock(start);
+    final p = planner(clock, const {}, 's1');
+    final cards = simulate(p, clock, 80);
+    expect(cards.where((c) => c.assistance == Assistance.copy && !c.isWord), isEmpty,
+        reason: 'excellent first traces skip the copy rung');
+    expect(cards.where((c) => c.purpose == CardPurpose.probeFirst), isNotEmpty,
+        reason: 'once θ is high, new letters are probed first');
+    expect(p.introducedCount, greaterThanOrEqualTo(8));
+  });
 }
