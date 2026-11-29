@@ -40,3 +40,14 @@ Stored data SHALL carry a schema version, and the app SHALL migrate older versio
 #### Scenario: Upgrade
 - **WHEN** an app update changes the storage schema
 - **THEN** existing progress is migrated and remains visible
+
+### Requirement: Checking settings
+Settings SHALL offer "check automatically" (on by default) and a checking pace of quick, normal or patient, which scales every automatic-check wait by 0.7, 1.0 or 1.5. The pace SHALL default to normal for adults and patient for children. Both SHALL be stored in the profile with the other settings.
+
+#### Scenario: Quick pace
+- **WHEN** the learner chooses the quick pace
+- **THEN** every automatic-check wait is 0.7 of its normal length, and the choice survives a reload
+
+#### Scenario: Child profile
+- **WHEN** a child profile has not chosen a pace
+- **THEN** automatic checks use the patient pace

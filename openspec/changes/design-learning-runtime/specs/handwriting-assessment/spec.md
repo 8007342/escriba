@@ -63,3 +63,46 @@ Each assessment SHALL record the grader version that produced it, so that stored
 #### Scenario: Re-grading
 - **WHEN** a new grader version ships
 - **THEN** stored attempts keep their original assessment and can be re-assessed with the new version
+
+### Requirement: Completion estimate
+After each pen-up the grader SHALL estimate, cheaply and without producing a verdict, whether the attempt is complete, as one of the classes complete, plausible, incomplete or overfull. An estimate SHALL never be a verdict: it only chooses how long the practice card waits before grading.
+
+#### Scenario: Estimate is not a verdict
+- **WHEN** an estimate says complete but the grader later finds the attempt illegible
+- **THEN** the attempt is reported as not legible
+
+### Requirement: Completion of glyphs with reference strokes
+For Han, kana and kanji glyphs with reference strokes, the estimate SHALL be complete when every reference stroke is assigned to a learner stroke that passes the stroke matcher (or is covered by a declared merge) and the stroke count reaches the expected count less the merges used; incomplete when fewer strokes than the expected count less the mergeable strokes are written; overfull when more strokes than expected are written; plausible otherwise.
+
+#### Scenario: Three-stroke kanji
+- **WHEN** the learner writes the three strokes of 川 and each matches its reference stroke
+- **THEN** the estimate is incomplete after the first and second strokes and complete after the third
+
+### Requirement: Missing parts of glyphs without reference strokes
+For Arabic, Cyrillic, Hebrew, Devanagari and Latin glyphs the estimate SHALL be incomplete when fewer non-dot strokes are written than the reference has connected components, when the attempt has fewer dots than the reference, when coverage is below half the minimum, or, for Devanagari glyphs with a headline, when the top band of the box is covered below 0.6.
+
+#### Scenario: ب without its dot
+- **WHEN** the learner has written the body of ب and no dot
+- **THEN** the estimate is incomplete, however well the body matches
+
+#### Scenario: i before its dot
+- **WHEN** the learner has written the stem of i and no dot
+- **THEN** the estimate is incomplete
+
+#### Scenario: Devanagari headline written last
+- **WHEN** the learner has written the body of क without its headline
+- **THEN** the estimate is incomplete
+
+### Requirement: Matching shape of glyphs without reference strokes
+For glyphs without reference strokes the estimate SHALL be overfull when the attempt has more dots than the reference or too much extra ink; complete when the shape passes the legibility thresholds with the same dot count and no confusable is a superset of the target (more dots or components); plausible when such a superset confusable exists or the match reaches 0.6 of the threshold; incomplete otherwise.
+
+#### Scenario: Superset confusable
+- **WHEN** the learner has written a matching ب with its dot and the confusable ت (ب with more dots) exists
+- **THEN** the estimate is plausible, not complete
+
+### Requirement: Completion of words
+For a word card, whose target is a sequence of glyphs, the estimate SHALL be incomplete when the ink spans less than 0.85 of the reference word's extent along the writing direction or has fewer dots than the reference word; complete when it spans at least 0.9, matches the word and has the same dots; plausible otherwise. Pen-ups between the letters of a word SHALL therefore not commit it.
+
+#### Scenario: Half a word
+- **WHEN** the learner has written the first two letters of a four-letter word and pauses
+- **THEN** the estimate is incomplete
