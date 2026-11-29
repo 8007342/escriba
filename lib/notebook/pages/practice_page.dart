@@ -319,6 +319,8 @@ class _WritingPageState extends State<_WritingPage> {
                 level: card.level,
                 demo: showDemo ? demo : null,
                 demoRun: _demoRuns,
+                mark: fb,
+                strokeHint: vm.strokeHint?.glyph == t.glyph ? vm.strokeHint : null,
               ),
             ),
           ],
@@ -345,10 +347,13 @@ class _WritingPageState extends State<_WritingPage> {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
-                    ScribbleButton(
-                      key: const Key('practice-check'),
-                      label: vm.busy ? 'checking…' : 'check',
-                      onPressed: fb == null && !vm.busy ? vm.submit : null,
+                    PendingCheckArc(
+                      pending: vm.autoCheck,
+                      child: ScribbleButton(
+                        key: const Key('practice-check'),
+                        label: vm.busy ? 'checking…' : 'check',
+                        onPressed: fb == null && !vm.busy ? vm.submit : null,
+                      ),
                     ),
                     SizedBox(width: m.lineSpacing),
                     ScribbleButton(key: const Key('practice-next'), label: 'next', onPressed: vm.busy ? null : vm.next),
@@ -498,6 +503,8 @@ class PracticeSlotView extends StatelessWidget {
     this.square = false,
     this.demo,
     this.demoRun = 0,
+    this.mark,
+    this.strokeHint,
   });
 
   final InkController ink;
@@ -509,6 +516,13 @@ class PracticeSlotView extends StatelessWidget {
   final bool square;
   final StrokeDemoView? demo;
   final int demoRun;
+
+  /// Feedback on the attempt in this slot: its ✓ / ✗ is marked on the
+  /// attempt itself, at the outer top corner of the lesson box, in the
+  /// verdict's pen.
+  final AttemptFeedbackView? mark;
+  /// Trace-level hint: the expected next stroke, in pencil.
+  final StrokeHintView? strokeHint;
 
   @override
   Widget build(BuildContext context) {
@@ -557,6 +571,29 @@ class PracticeSlotView extends StatelessWidget {
                 ),
               ),
               if (demo != null) StrokeOrderDemo(key: ValueKey('stroke-demo-$demoRun'), demo: demo!, box: box),
+              if (strokeHint != null)
+                IgnorePointer(
+                  child: CustomPaint(
+                    key: Key('stroke-hint-${strokeHint!.index}'),
+                    painter: StrokeHintPainter(strokeHint!.median, box),
+                    size: Size.infinite,
+                  ),
+                ),
+              if (mark case final fb?)
+                Positioned(
+                  left: rtl ? box.left - box.height * 0.3 : box.right - box.height * 0.1,
+                  top: box.top,
+                  width: box.height * 0.4,
+                  height: box.height * 0.4,
+                  child: IgnorePointer(
+                    child: PenMark(
+                      key: const Key('attempt-mark'),
+                      correct: fb.legible,
+                      tone: fb.verdictTone,
+                      size: box.height * 0.4,
+                    ),
+                  ),
+                ),
               if (rtl)
                 IgnorePointer(
                   child: Align(
@@ -575,8 +612,12 @@ class PracticeSlotView extends StatelessWidget {
   }
 }
 
-/// The teacher's red pen: ✓ / ✗, pace, at most two circled hints, and the
-/// learner's thumbs on how the attempt looks (trains the preference model).
+/// The teacher's coloured pens: ✓ / ✗ and the verdict, the pace, at most
+/// two notes, and the learner's thumbs on how the attempt looks (trains the
+/// preference model). Each item is written in the pen of its tone: red
+/// mistakes, amber maybes on a highlighter swash, green good, blue
+/// excellent. The verdict line has the full width; the thumbs sit at the
+/// end of the notes line, and both lines shrink to fit rather than clip.
 class _Feedback extends StatelessWidget {
   const _Feedback({required this.fb, required this.vm});
 
@@ -587,68 +628,89 @@ class _Feedback extends StatelessWidget {
   Widget build(BuildContext context) {
     final m = RulesScope.of(context);
     final pace = fb.paceRatio == null ? null : '${fb.paceRatio!.toStringAsFixed(1)}× the expected time';
+    final paceText = [?pace, ?fb.paceNote].join(' · ');
+    TextStyle pen(FeedbackTone t) => HandStyles.body(m, color: FeedbackInk.of(t));
+    Widget fit(Widget child) => FittedBox(
+      fit: BoxFit.scaleDown,
+      alignment: AlignmentDirectional.centerStart,
+      child: child,
+    );
     return PageRow(
       key: const Key('feedback'),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          RedPenMark(
+          PenMark(
             key: Key(fb.legible ? 'verdict-correct' : 'verdict-wrong'),
             correct: fb.legible,
+            tone: fb.verdictTone,
             size: m.lineSpacing * 1.6,
           ),
           SizedBox(width: m.lineSpacing * 0.3),
           Expanded(
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 OnRules(
-                  child: Text(
-                    [if (fb.legible) 'good!' else 'not yet', ?pace, ?fb.paceNote].join(' · '),
-                    key: const Key('feedback-verdict'),
-                    maxLines: 1,
-                    overflow: TextOverflow.fade,
-                    softWrap: false,
-                    style: HandStyles.body(m, color: NotebookPalette.redPen),
+                  child: fit(
+                    Text.rich(
+                      TextSpan(
+                        children: [
+                          TextSpan(text: fb.verdictWord, style: pen(fb.verdictTone)),
+                          if (paceText.isNotEmpty) ...[
+                            TextSpan(text: ' · ', style: HandStyles.body(m, color: NotebookPalette.pencil)),
+                            TextSpan(text: paceText, style: pen(fb.paceTone)),
+                          ],
+                        ],
+                      ),
+                      key: const Key('feedback-verdict'),
+                      maxLines: 1,
+                      softWrap: false,
+                    ),
                   ),
                 ),
                 // One line, shrunk to fit: the feedback box is two lines
                 // high, and wrapped notes would be clipped on a phone.
                 OnRules(
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    alignment: AlignmentDirectional.centerStart,
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        for (final (i, h) in fb.hints.take(2).indexed) ...[
-                          if (i > 0) const SizedBox(width: 8),
-                          RedPenNote(h, circled: true),
-                        ],
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: fit(
+                          Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              for (final (i, h) in fb.hints.take(2).indexed) ...[
+                                if (i > 0) SizedBox(width: m.lineSpacing * 0.6),
+                                PenNote(h.text, key: Key('feedback-note-$i'), tone: h.tone, circled: true),
+                              ],
+                            ],
+                          ),
+                        ),
+                      ),
+                      if (fb.legible) ...[
+                        SizedBox(width: m.lineSpacing * 0.3),
+                        ThumbDoodle(
+                          key: const Key('rate-up'),
+                          up: true,
+                          chosen: vm.rating == true,
+                          size: m.lineSpacing * 0.8,
+                          onTap: () => vm.rate(vm.rating == true ? null : true),
+                        ),
+                        SizedBox(width: m.lineSpacing * 0.2),
+                        ThumbDoodle(
+                          key: const Key('rate-down'),
+                          up: false,
+                          chosen: vm.rating == false,
+                          size: m.lineSpacing * 0.8,
+                          onTap: () => vm.rate(vm.rating == false ? null : false),
+                        ),
                       ],
-                    ),
+                    ],
                   ),
                 ),
               ],
             ),
           ),
-          if (fb.legible) ...[
-            ThumbDoodle(
-              key: const Key('rate-up'),
-              up: true,
-              chosen: vm.rating == true,
-              size: m.lineSpacing * 0.8,
-              onTap: () => vm.rate(vm.rating == true ? null : true),
-            ),
-            SizedBox(width: m.lineSpacing * 0.2),
-            ThumbDoodle(
-              key: const Key('rate-down'),
-              up: false,
-              chosen: vm.rating == false,
-              size: m.lineSpacing * 0.8,
-              onTap: () => vm.rate(vm.rating == false ? null : false),
-            ),
-          ],
         ],
       ),
     );
@@ -855,4 +917,103 @@ class _CalibrationPage extends StatelessWidget {
       ),
     );
   }
+}
+
+/// The check tick while an automatic check is pending: a thin pencil arc
+/// around it fills over the wait (practice-session spec, "Check tick as
+/// check now"). Nothing animates when no check is pending.
+class PendingCheckArc extends StatelessWidget {
+  const PendingCheckArc({super.key, required this.pending, required this.child});
+
+  final AutoCheckView? pending;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = pending;
+    if (p == null) return child;
+    if (p.held || p.wait <= Duration.zero) {
+      return CustomPaint(foregroundPainter: PencilArcPainter(p.held ? 0.15 : 1), child: child);
+    }
+    return TweenAnimationBuilder<double>(
+      key: ValueKey(p),
+      tween: Tween(begin: 0, end: 1),
+      duration: p.wait,
+      builder: (context, v, child) =>
+          CustomPaint(key: const Key('practice-check-arc'), foregroundPainter: PencilArcPainter(v), child: child),
+      child: child,
+    );
+  }
+}
+
+/// A thin pencil arc, [progress] of a loop around the child (clockwise from
+/// the top left, as a pencil would circle a word).
+class PencilArcPainter extends CustomPainter {
+  PencilArcPainter(this.progress);
+
+  final double progress;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (progress <= 0) return;
+    final r = Rect.fromLTWH(-4, -2, size.width + 8, size.height + 4);
+    final paint = Paint()
+      ..color = NotebookPalette.pencil
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.3
+      ..strokeCap = StrokeCap.round;
+    canvas.drawArc(r, -math.pi * 0.8, 2 * math.pi * progress.clamp(0.0, 1.0), false, paint);
+  }
+
+  @override
+  bool shouldRepaint(PencilArcPainter old) => old.progress != progress;
+}
+
+/// The expected next stroke of the trace-level hint, in [box]: a graphite
+/// pencil line over the "maybe" highlighter swash (the same amber marker as
+/// a maybe note), with the pen-down point dotted in the amber pen.
+class StrokeHintPainter extends CustomPainter {
+  StrokeHintPainter(this.median, this.box);
+
+  final List<Offset> median;
+  final Rect box;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (median.length < 2) return;
+    final path = Path();
+    Offset map(Offset p) => Offset(box.left + p.dx * box.width, box.top + p.dy * box.height);
+    path.moveTo(map(median.first).dx, map(median.first).dy);
+    for (final p in median.skip(1)) {
+      final q = map(p);
+      path.lineTo(q.dx, q.dy);
+    }
+    final w = math.max(3.0, box.width * 0.05);
+    final swash = FeedbackInk.highlightOf(FeedbackTone.maybe);
+    if (swash != null) {
+      canvas.drawPath(
+        path,
+        Paint()
+          ..color = swash.withValues(alpha: 0.45)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = w * 2.4
+          ..strokeCap = StrokeCap.round
+          ..strokeJoin = StrokeJoin.round,
+      );
+    }
+    canvas.drawPath(
+      path,
+      Paint()
+        ..color = NotebookPalette.pencil.withValues(alpha: 0.7)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = w
+        ..strokeCap = StrokeCap.round
+        ..strokeJoin = StrokeJoin.round,
+    );
+    // The start, where the pen goes down.
+    canvas.drawCircle(map(median.first), math.max(3, box.width * 0.035), Paint()..color = FeedbackInk.of(FeedbackTone.maybe));
+  }
+
+  @override
+  bool shouldRepaint(StrokeHintPainter old) => old.median != median || old.box != box;
 }

@@ -11,5 +11,5 @@ Build: `integration` @ 542968b, `flutter build web --release`, served by the loc
 | Correct alif (one vertical stroke) | graded `legible=true`; red-pen ✓, pace note, one circled hint |
 
 Not covered yet (task 10.3 stays open): phone portrait run, a card from every one of the 7 scripts in one session (hant, hebr and deva arrive in the second session by design), and real pen hardware (`docs/devices.md`).
-Small UI issue seen: on 1280×720 the feedback line is clipped under the thumbs doodles ("nice and qu…").
+Small UI issue seen: on 1280×720 the feedback line is clipped under the thumbs doodles ("nice and qu…"). Fixed since (task 11.1): the verdict line has the full width and shrinks to fit.
 Performance note: software rendering costs ~0.3 s per frame, so each pen sample is slow here; idle pages render no frames.

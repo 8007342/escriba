@@ -55,11 +55,141 @@ The current level SHALL be visible on the card.
 - **THEN** the next card for that glyph is at the copy level
 
 ### Requirement: Immediate feedback
-After each submitted attempt the card SHALL show the legibility verdict, at most two improvement hints, the model overlaid on the attempt, and the attempt's time compared with the learner's expected time. Slow but correct attempts SHALL be presented as correct.
+After each committed attempt (completion detected automatically, the pen moving to another slot, or the check tick tapped) the card SHALL show the legibility verdict, at most two improvement hints, the model overlaid on the attempt, and the attempt's time compared with the learner's expected time. Slow but correct attempts SHALL be presented as correct.
+
+The verdict and pace line SHALL be shown whole (shrunk to fit if needed), never clipped under the rating thumbs.
 
 #### Scenario: Correct but slow
 - **WHEN** a legible attempt takes 3× the expected time
 - **THEN** it is shown as correct, with a note that speed will come with practice
+
+#### Scenario: Feedback on a laptop screen
+- **WHEN** feedback with a pace note is shown at 1280×720
+- **THEN** the whole verdict and pace line is visible and does not run under the thumbs
+
+### Requirement: Feedback tones
+Every feedback item (verdict, mark on the attempt, notes, pace) SHALL be drawn in the pen of its tone: red for a problem (illegible, or wrong stroke count, order or direction), amber on a yellow highlighter for a maybe (legible but could improve, or slow), green for good (legible), blue for excellent (clean, legible and high quality, or quick). Speed SHALL NOT be praised on an illegible attempt.
+
+#### Scenario: Legible, could be better
+- **WHEN** a legible attempt gets the hints "sit it on the line" and "keep it upright"
+- **THEN** the ✓ and "good!" are green and both hints are amber on a yellow highlighter
+
+#### Scenario: Wrong stroke order
+- **WHEN** an attempt is illegible with the hints "stroke order: watch the demo" and "look at the model again"
+- **THEN** the ✗, "not yet" and both circled hints are red
+
+#### Scenario: Excellent attempt
+- **WHEN** a legible attempt has no hints and a high quality score
+- **THEN** the ✓ has a star and, like "excellent!" and the note "lovely shape", is drawn in blue
+
+#### Scenario: Automatically checked, unfinished
+- **WHEN** an attempt is graded automatically after the incomplete wait ran out, legible with the hint "sit it on the line"
+- **THEN** the verdict is toned as any other (green ✓ and "good!"), and "unfinished?" leads the notes in amber on a yellow highlighter, followed by the one grader hint left room for
+
+### Requirement: Automatic check
+With "check automatically" on (the default), the card SHALL analyse the target slot after every pen-up with the completion estimate (handwriting-assessment spec) and SHALL commit the attempt for grading only after a wait chosen from the estimate's class. A pen-down in the slot SHALL cancel the wait. The wait SHALL never count as writing time: the attempt time stays first pen-down to last pen-up. Calibration keeps its explicit "done".
+
+#### Scenario: A complete letter is checked without a tap
+- **WHEN** the learner writes a recognisable Ж and lifts the pen, with a gap estimate of 600 ms
+- **THEN** the verdict appears about 480 ms later without the learner tapping check
+
+#### Scenario: Pausing mid-letter
+- **WHEN** the learner writes the body of ب, lifts the pen and pauses for two seconds before adding the dot
+- **THEN** nothing is graded during the pause, and the attempt is graded after the dot
+
+#### Scenario: Automatic check turned off
+- **WHEN** the learner turns "check automatically" off in Settings
+- **THEN** attempts are graded only when the check tick is tapped
+
+### Requirement: Check waits
+The wait before an automatic commit SHALL be, from the learner's inter-stroke gap ĝ:
+- complete: `clamp(0.8·ĝ, 300, 900)` ms;
+- plausible or overfull: `clamp(2·ĝ, 900, 2500)` ms;
+- incomplete: `clamp(5·ĝ, 3000, 8000)` ms, after which the attempt is graded anyway with the hint "unfinished?".
+
+Every wait SHALL be multiplied by the Settings pace (quick 0.7, normal 1.0, patient 1.5) and by 1.25 for word cards.
+
+#### Scenario: Unfinished letter
+- **WHEN** the learner writes two of the three strokes of a three-stroke kanji and stops writing
+- **THEN** after the incomplete wait (at least 3 s) the attempt is graded and the feedback includes "unfinished?"
+
+### Requirement: Inter-stroke gap estimate
+ĝ SHALL be the 90th percentile of the last 40 in-attempt gaps (pen-up to the next pen-down in the same slot, each clamped to 50 ms–8 s, excluding the gap before the first stroke and gaps after an undo), clamped to 250–2500 ms, kept per script and per assistance group (demo/trace/copy, cover/recall). Before any gap is measured ĝ SHALL be 600 ms for cover/recall and 900 ms for demo/trace/copy, × 1.5 for children.
+
+#### Scenario: A slow, careful learner
+- **WHEN** the learner's last 40 gaps in recall are mostly around 1.5 s
+- **THEN** ĝ is about 1.5 s and a plausible attempt waits about 2.5 s before it is checked
+
+### Requirement: Moving on checks at once
+A pen-down in another slot of the card SHALL commit the slot just written at once, without waiting.
+
+#### Scenario: Moving to the other slot
+- **WHEN** the learner has written the target glyph and puts the pen down in the known-script slot
+- **THEN** the target slot is checked at once
+
+### Requirement: Undo and erase before the check
+Undo or a partial erase before the commit SHALL cancel the wait, re-estimate the remaining ink and wait at least 1200 ms; the attempt clock keeps running and undos are counted in the attempt record. Erasing everything before the commit SHALL return the slot to empty.
+
+#### Scenario: Undo restarts the wait
+- **WHEN** the learner writes a complete letter, undoes its last stroke and stops
+- **THEN** no grade appears for at least 1.2 s after the undo
+
+### Requirement: Undo and erase after the check
+Undo or erase during the grace window SHALL reopen the attempt. Undo or erase after the attempt is recorded SHALL start a retry on the same card; more ink alone SHALL leave the recorded verdict standing until "next".
+
+#### Scenario: More ink after the verdict
+- **WHEN** the verdict is recorded and the learner writes another stroke in the slot
+- **THEN** the verdict stays and nothing is graded again until "next" or an undo
+
+### Requirement: Grace window to reopen
+After an automatic commit the verdict SHALL be shown at once but recorded (planner, scheduling, stored attempt) only when a grace window of `clamp(1.5·ĝ, 1000, 2000)` ms ends or the learner moves to the next card. A pen-down in the same slot within the grace window SHALL hide the verdict, record nothing and continue the attempt; the reopen SHALL be counted in the attempt record. A commit from the check tick SHALL be recorded at once.
+
+#### Scenario: A late dot reopens the attempt
+- **WHEN** the verdict for ب appears and the learner adds a dot 0.5 s later
+- **THEN** the verdict disappears, nothing is recorded, and the attempt is graded again after the dot
+
+### Requirement: Only the first attempt counts
+Only the first recorded attempt on a card SHALL feed the planner, scheduling and mastery. A retry on the same card SHALL be graded and shown, and stored as a separate attempt marked as a retry, which counts only as practice.
+
+#### Scenario: Retry after a wrong verdict
+- **WHEN** an attempt is recorded as not legible and the learner undoes its last stroke and writes it again
+- **THEN** the retry is graded and shown, stored with `retry: true`, and the item's mastery and schedule reflect only the first attempt
+
+### Requirement: Check tick as "check now"
+The hand-drawn check tick SHALL stay on the card in automatic mode and SHALL commit the attempt immediately from any state with ink. While a check is pending the tick SHALL draw a thin pencil arc that fills over the wait; nothing SHALL animate once the attempt is committed. The tick SHALL keep the semantics identifier `practice-check`.
+
+#### Scenario: Learner wants feedback now
+- **WHEN** the arc is filling after a pen-up and the learner taps the tick
+- **THEN** the attempt is graded at once and recorded without a grace window
+
+### Requirement: Silent while writing
+While the learner writes, the card SHALL show no verdict, hint or mark, with one exception: at the demo and trace levels, for glyphs with reference strokes, after two consecutive strokes that match no expected stroke the expected next stroke SHALL be gently highlighted. All other feedback SHALL appear only after the commit.
+
+#### Scenario: Wrong strokes while tracing 十
+- **WHEN** the learner traces 十 and two strokes in a row match no reference stroke
+- **THEN** the expected next stroke is highlighted in pencil over the amber "maybe" highlighter, with its starting point dotted in the amber pen, and no verdict is shown until the commit
+
+### Requirement: Speed score
+Each committed attempt SHALL store a speed score `S = clamp(1 − ln(T/T_exp)/ln 3, 0, 1)`, where T is the writing time and T_exp the expected time. S SHALL be null, and the attempt left out of speed statistics, when T > 6·T_exp or a pause inside the attempt exceeds 10 s. Speed SHALL never fail an attempt.
+
+#### Scenario: Speed score values
+- **WHEN** attempts take 1×, 1.5×, 2× and 3× the expected time
+- **THEN** their speed scores are 1, about 0.63, about 0.37 and 0
+
+#### Scenario: Distracted learner
+- **WHEN** the learner pauses 12 s in the middle of an attempt
+- **THEN** the attempt has no speed score, and its accuracy still counts
+
+### Requirement: Proficiency display
+Each committed attempt SHALL store an accuracy score A (0 when illegible) and a proficiency `P = A·(1−w) + A·S·w`, with speed weight w = 0.25 for letters, 0.35 for words and 0.5 for sentences. The verdict SHALL stay the legibility verdict; P is never a verdict. Progress SHALL show accuracy and speed separately, with P as the fluency headline.
+
+#### Scenario: Speed weighs more for sentences
+- **WHEN** a letter and a sentence are both written with A = 1 at twice the expected time
+- **THEN** the letter's P is about 0.84 and the sentence's about 0.68, and both are shown as correct
+
+#### Scenario: Speed cannot buy accuracy
+- **WHEN** an illegible attempt is written faster than expected
+- **THEN** its P is 0
 
 ### Requirement: Session shape
 A session SHALL consist mostly of review items (at least 70% when reviews are available). When accuracy within the session drops below 70%, the session SHALL stop introducing new items and SHALL end on an item the learner is likely to get right.
@@ -80,3 +210,14 @@ This release SHALL provide letter-level practice for every default target script
 #### Scenario: Practice available per script
 - **WHEN** the learner pins any one default target script
 - **THEN** a session can be started that presents glyphs from that script's starter set
+
+### Requirement: Fluency per tier
+For each target script and tier (letters, words, sentences) the app SHALL compute the correct units per minute over the last 20 recall-level attempts, `CUPM = 60 × legible units / Σ T` (units: letters, or characters for Han and kanji), and the relative fluency `F = CUPM / baseline letters per minute`. The sentence-tier (50%) and paragraph-tier (70%) speed unlocks of the mastery-pacing spec SHALL use F, and SHALL count it only while the accuracy over the same window is at least 85%.
+
+#### Scenario: Fast but sloppy
+- **WHEN** the last 20 recalls run at 60% of baseline speed but only 80% of them are legible
+- **THEN** the sentence tiers stay locked, and the Progress page shows the speed and the accuracy separately
+
+#### Scenario: Fast and accurate
+- **WHEN** the last 20 recalls are 90% legible at 55% of baseline speed
+- **THEN** the sentence tiers unlock

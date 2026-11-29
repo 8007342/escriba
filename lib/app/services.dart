@@ -36,6 +36,30 @@ typedef GradeWordFn = Future<Assessment> Function({
   String? script,
 });
 
+/// Estimates whether an attempt is complete after a pen-up (signature of
+/// `HandwritingGrader.estimate`, so tests can pass a fake).
+typedef EstimateFn = Future<CompletionEstimate> Function({
+  required List<GradingStroke> strokes,
+  required GradingFrame frame,
+  required String glyph,
+  required TextStyle style,
+  List<String> confusables,
+  String? styleKey,
+  String? script,
+  RefGlyph? reference,
+});
+
+/// Completion estimate of a written word (signature of
+/// `HandwritingGrader.estimateWord`).
+typedef EstimateWordFn = Future<CompletionEstimate> Function({
+  required List<GradingStroke> strokes,
+  required GradingFrame frame,
+  required String word,
+  required TextStyle style,
+  String? styleKey,
+  String? script,
+});
+
 /// Finds reference strokes for a glyph in the given sets (null: none).
 typedef RefFinder = Future<RefGlyph?> Function(String glyph, List<String> sets);
 
@@ -49,6 +73,8 @@ abstract final class PrefKeys {
 
   /// Per-script proficiency records (Elo θ, placement), keyed by script.
   static const proficiency = 'proficiency';
+  /// In-attempt inter-stroke gaps (ms) per `script|group`, for ĝ.
+  static const inkGaps = 'inkGaps';
 }
 
 /// Setting keys in `Profile.settings`.
@@ -59,6 +85,12 @@ abstract final class SettingKeys {
   /// True when the last calibration looked unusual (slow letters dropped,
   /// or the pace clamped to the plausible range).
   static const calibrationUnusual = 'calibrationUnusual';
+
+  /// "check automatically" (default on).
+  static const autoCheck = 'autoCheck';
+
+  /// Checking pace: `quick`, `normal` or `patient` (`CheckPace`).
+  static const checkPace = 'checkPace';
 }
 
 class AppServices extends ChangeNotifier {
@@ -69,12 +101,16 @@ class AppServices extends ChangeNotifier {
     required GradeFn? grade,
     required RefFinder? refs,
     GradeWordFn? gradeWord,
+    EstimateWordFn? estimateWord,
+    EstimateFn? estimate,
     DateTime Function()? clock,
   }) : clock = clock ?? DateTime.now {
     final grader = HandwritingGrader();
     _grader = grader;
     this.grade = grade ?? grader.grade;
     this.gradeWord = gradeWord ?? WordGrader(renderer: grader.renderer, config: grader.config).grade;
+    this.estimate = estimate ?? grader.estimate;
+    this.estimateWord = estimateWord ?? grader.estimateWord;
     final loader = RefGlyphLoader();
     this.refs = refs ?? loader.find;
   }
@@ -88,6 +124,8 @@ class AppServices extends ChangeNotifier {
     GradeFn? grade,
     RefFinder? refs,
     GradeWordFn? gradeWord,
+    EstimateWordFn? estimateWord,
+    EstimateFn? estimate,
     DateTime Function()? clock,
   }) async {
     final s = AppServices._(
@@ -97,6 +135,8 @@ class AppServices extends ChangeNotifier {
       grade: grade,
       refs: refs,
       gradeWord: gradeWord,
+      estimateWord: estimateWord,
+      estimate: estimate,
       clock: clock,
     );
     await s._load();
@@ -111,6 +151,11 @@ class AppServices extends ChangeNotifier {
   final DateTime Function() clock;
   late final GradeFn grade;
   late final GradeWordFn gradeWord;
+
+  /// Completion estimate of a written word (the detector's word
+  /// estimator over the rendered word).
+  late final EstimateWordFn estimateWord;
+  late final EstimateFn estimate;
   late final RefFinder refs;
   HandwritingGrader? _grader;
 
@@ -120,6 +165,7 @@ class AppServices extends ChangeNotifier {
   late PreferenceModel preference;
   List<PreferenceRating> ratings = [];
   Set<String> practiceDays = {};
+  final Map<String, GapEstimator> _gaps = {};
 
   /// Per-script proficiency (Elo θ and placement), by script id. Missing
   /// for a script the learner has not been placed in.
@@ -158,6 +204,20 @@ class AppServices extends ChangeNotifier {
         for (final e in prof.entries)
           if (e.value is Map) '${e.key}': learning.ScriptProficiency.fromJson(Map<String, dynamic>.from(e.value as Map)),
     };
+    _gaps.clear();
+    final gaps = await repo.pref(PrefKeys.inkGaps);
+    if (gaps is Map) {
+      for (final e in gaps.entries) {
+        final parts = (e.key as String).split('|');
+        if (parts.length != 2) continue;
+        final group = GapGroup.values.where((g) => g.name == parts[1]).firstOrNull;
+        if (group == null || e.value is! List) continue;
+        _gaps[e.key as String] = GapEstimator(
+          coldStart: GapEstimator.coldStartFor(group, child: isChild),
+          gaps: [for (final ms in (e.value as List).cast<num>()) Duration(milliseconds: ms.round())],
+        );
+      }
+    }
     _grader?.preference = preference;
   }
 
@@ -220,6 +280,33 @@ class AppServices extends ChangeNotifier {
   bool get touchWriting => (profile.settings[SettingKeys.touchWriting] as bool?) ?? true;
   bool get calligraphyFeedback => (profile.settings[SettingKeys.calligraphyFeedback] as bool?) ?? false;
   bool get calibrationUnusual => (profile.settings[SettingKeys.calibrationUnusual] as bool?) ?? false;
+  bool get isChild => profile.ageBand.name == 'child';
+
+  /// "check automatically" (learner-profile spec, "Checking settings").
+  bool get autoCheck => (profile.settings[SettingKeys.autoCheck] as bool?) ?? true;
+
+  /// The checking pace; children default to patient.
+  CheckPace get checkPace =>
+      CheckPace.byName(profile.settings[SettingKeys.checkPace] as String?) ??
+      (isChild ? CheckPace.patient : CheckPace.normal);
+
+  /// The learner's inter-stroke gap estimator for [scriptId] and [group].
+  GapEstimator gapEstimator(String scriptId, GapGroup group) => _gaps.putIfAbsent(
+    '$scriptId|${group.name}',
+    () => GapEstimator(coldStart: GapEstimator.coldStartFor(group, child: isChild)),
+  );
+
+  /// Adds measured in-attempt gaps and stores them.
+  Future<void> addGaps(String scriptId, GapGroup group, List<Duration> gaps) async {
+    if (gaps.isEmpty) return;
+    final g = gapEstimator(scriptId, group);
+    for (final d in gaps) {
+      g.add(d);
+    }
+    await repo.putPref(PrefKeys.inkGaps, {
+      for (final e in _gaps.entries) e.key: [for (final d in e.value.gaps) d.inMilliseconds],
+    });
+  }
 
   /// The ISO code of the pack an item comes from inside [scriptId]
   /// (`Hira` for a hiragana item in `jpan`).

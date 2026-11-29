@@ -534,18 +534,25 @@ class _BarPainter extends CustomPainter {
   bool shouldRepaint(_BarPainter old) => old.fraction != fraction || old.color != color || old.seed != seed;
 }
 
-/// Teacher's red-pen mark: a big ✓ or ✗, drawn with an animated stroke.
-class RedPenMark extends StatefulWidget {
-  const RedPenMark({super.key, required this.correct, this.size = 40});
+/// The teacher's mark on an attempt: a big ✓ (or a ✓ with a star for an
+/// excellent attempt) or ✗, drawn with an animated stroke in the pen of its
+/// [tone] (red mistake, amber maybe, green good, blue excellent).
+class PenMark extends StatefulWidget {
+  const PenMark({super.key, required this.correct, this.size = 40, FeedbackTone? tone})
+    : tone = tone ?? (correct ? FeedbackTone.good : FeedbackTone.problem);
 
   final bool correct;
   final double size;
+  final FeedbackTone tone;
 
   @override
-  State<RedPenMark> createState() => _RedPenMarkState();
+  State<PenMark> createState() => _PenMarkState();
 }
 
-class _RedPenMarkState extends State<RedPenMark> with SingleTickerProviderStateMixin {
+/// The original red-pen name; the colour now follows the tone.
+typedef RedPenMark = PenMark;
+
+class _PenMarkState extends State<PenMark> with SingleTickerProviderStateMixin {
   late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 420));
 
   @override
@@ -566,8 +573,9 @@ class _RedPenMarkState extends State<RedPenMark> with SingleTickerProviderStateM
 
   @override
   Widget build(BuildContext context) {
+    final star = widget.correct && widget.tone == FeedbackTone.excellent;
     return Semantics(
-      label: widget.correct ? 'correct' : 'not yet',
+      label: widget.correct ? (star ? 'excellent' : 'correct') : 'not yet',
       child: SizedBox.square(
         dimension: widget.size,
         child: AnimatedBuilder(
@@ -576,12 +584,18 @@ class _RedPenMarkState extends State<RedPenMark> with SingleTickerProviderStateM
             painter: SketchPainter(
               build: (s) {
                 final r = (Offset.zero & s).deflate(s.width * 0.12);
-                return widget.correct ? Hand(21).tick(r) : Hand(22).cross(r);
+                if (!widget.correct) return Hand(22).cross(r);
+                final p = Hand(21).tick(r);
+                if (star) {
+                  final c = Offset(r.right - r.width * 0.05, r.top + r.height * 0.12);
+                  p.addPath(handStar(Hand(23), c, r.width * 0.16), Offset.zero);
+                }
+                return p;
               },
-              color: NotebookPalette.redPen,
+              color: FeedbackInk.of(widget.tone),
               width: 3,
               progress: _c.value,
-              repaintKey: widget.correct,
+              repaintKey: (widget.correct, widget.tone),
             ),
           ),
         ),
@@ -590,27 +604,85 @@ class _RedPenMarkState extends State<RedPenMark> with SingleTickerProviderStateM
   }
 }
 
-/// Makes text a hand-circled red-pen hint: "(stroke 2 starts at the top)".
-class RedPenNote extends StatelessWidget {
-  const RedPenNote(this.text, {super.key, this.circled = false});
+/// A small hand-drawn five-pointed star centred on [c].
+Path handStar(Hand hand, Offset c, double radius) {
+  final p = Path();
+  final pts = [
+    for (var i = 0; i < 5; i++)
+      c + Offset(math.cos(-math.pi / 2 + i * 4 * math.pi / 5), math.sin(-math.pi / 2 + i * 4 * math.pi / 5)) * radius,
+  ];
+  for (var i = 0; i < 5; i++) {
+    hand.line(p, pts[i], pts[(i + 1) % 5], wobble: 0.3, overshoot: 0.4);
+  }
+  return p;
+}
+
+/// A teacher's note in the pen of its [tone]:
+/// * problem: red, circled by hand ("(a stroke runs the wrong way)");
+/// * maybe: amber ink on a yellow highlighter swash;
+/// * good: green, with a small tick after it;
+/// * excellent: blue, with a small star after it.
+///
+/// [circled] circles a red note (the other tones have their own mark).
+class PenNote extends StatelessWidget {
+  const PenNote(this.text, {super.key, this.circled = false, this.tone = FeedbackTone.problem});
 
   final String text;
   final bool circled;
+  final FeedbackTone tone;
 
   @override
   Widget build(BuildContext context) {
     final m = RulesScope.of(context);
-    final t = Text(text, style: HandStyles.body(m, color: NotebookPalette.redPen));
-    if (!circled) return t;
+    final color = FeedbackInk.of(tone);
+    final t = Text(text, style: HandStyles.body(m, color: color));
     final s = stableSeed(text);
-    return CustomPaint(
-      foregroundPainter: SketchPainter(
-        build: (size) => Hand(s).loop(Offset.zero & size, sweep: 2.1 * math.pi),
-        color: NotebookPalette.redPen.withValues(alpha: 0.85),
-        width: 1.5,
-        repaintKey: s,
-      ),
-      child: Padding(padding: const EdgeInsets.symmetric(horizontal: 4), child: t),
-    );
+    switch (tone) {
+      case FeedbackTone.problem:
+        if (!circled) return t;
+        return CustomPaint(
+          foregroundPainter: SketchPainter(
+            build: (size) => Hand(s).loop(Offset.zero & size, sweep: 2.1 * math.pi),
+            color: color.withValues(alpha: 0.85),
+            width: 1.5,
+            repaintKey: s,
+          ),
+          child: Padding(padding: const EdgeInsets.symmetric(horizontal: 4), child: t),
+        );
+      case FeedbackTone.maybe:
+        return Highlighter(
+          color: FeedbackInk.highlightOf(tone)!,
+          seed: text,
+          child: Padding(padding: const EdgeInsets.symmetric(horizontal: 3), child: t),
+        );
+      case FeedbackTone.good:
+      case FeedbackTone.excellent:
+        final d = m.bodySize * 0.75;
+        final excellent = tone == FeedbackTone.excellent;
+        return Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            t,
+            SizedBox(width: d * 0.25),
+            SizedBox.square(
+              dimension: d,
+              child: CustomPaint(
+                painter: SketchPainter(
+                  build: (size) {
+                    final r = (Offset.zero & size).deflate(size.width * 0.08);
+                    return excellent ? handStar(Hand(s), r.center, r.width / 2) : Hand(s).tick(r);
+                  },
+                  color: color,
+                  width: 1.8,
+                  repaintKey: (s, tone),
+                ),
+              ),
+            ),
+          ],
+        );
+    }
   }
 }
+
+/// The original red-pen name; the colour now follows the tone.
+typedef RedPenNote = PenNote;

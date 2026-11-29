@@ -17,10 +17,12 @@ import 'package:flutter/painting.dart';
 import '../ink/ink_controller.dart';
 import '../learning/assistance.dart';
 import '../learning/proficiency.dart' show SelfReport;
+import '../notebook_ui/theme.dart' show FeedbackTone;
 
-export '../ink/ink_controller.dart' show InkController;
+export '../ink/ink_controller.dart' show InkController, InkEvent;
 export '../learning/assistance.dart' show Assistance;
 export '../learning/proficiency.dart' show SelfReport;
+export '../notebook_ui/theme.dart' show FeedbackTone;
 
 /// All view models the notebook needs, handed to `EscribaApp`.
 class NotebookViewModels {
@@ -200,22 +202,65 @@ class RoundEndView {
   final String? note;
 }
 
-/// Feedback on the last attempt (immediate-feedback requirement).
+/// One teacher's note with its tone (pen colour).
+@immutable
+class FeedbackNote {
+  const FeedbackNote(this.text, this.tone);
+
+  final String text;
+  final FeedbackTone tone;
+
+  @override
+  bool operator ==(Object other) => other is FeedbackNote && other.text == text && other.tone == tone;
+
+  @override
+  int get hashCode => Object.hash(text, tone);
+
+  @override
+  String toString() => '$text (${tone.name})';
+}
+
+/// Feedback on the last attempt (immediate-feedback requirement). Every
+/// item has a [FeedbackTone]: red mistakes, amber maybes, green good,
+/// blue excellent.
 @immutable
 class AttemptFeedbackView {
-  const AttemptFeedbackView({required this.legible, this.hints = const [], this.paceRatio, this.paceNote});
+  const AttemptFeedbackView({
+    required this.legible,
+    this.hints = const [],
+    this.paceRatio,
+    this.paceNote,
+    FeedbackTone? verdictTone,
+    FeedbackTone? paceTone,
+  }) : verdictTone = verdictTone ?? (legible ? FeedbackTone.good : FeedbackTone.problem),
+       paceTone = paceTone ?? FeedbackTone.good;
 
   /// Verdict; slow but legible attempts are legible.
   final bool legible;
 
-  /// At most two short hints, e.g. "start stroke 2 at the top".
-  final List<String> hints;
+  /// Tone of the verdict mark and word: problem (✗ "not yet"), good
+  /// (✓ "good!") or excellent (✓ with a star, "excellent!").
+  final FeedbackTone verdictTone;
+
+  /// At most two short notes, e.g. "start stroke 2 at the top" (problem) or
+  /// "easy to read" (good).
+  final List<FeedbackNote> hints;
 
   /// Attempt time ÷ expected time, e.g. 1.4.
   final double? paceRatio;
 
-  /// e.g. "speed will come with practice".
+  /// e.g. "speed comes with practice".
   final String? paceNote;
+
+  /// Tone of the pace ratio and note: quick is excellent, slow is a maybe.
+  final FeedbackTone paceTone;
+
+  /// The verdict word in the verdict's tone.
+  String get verdictWord => switch (verdictTone) {
+    FeedbackTone.excellent => 'excellent!',
+    _ when legible => 'good!',
+    _ => 'not yet',
+  };
 }
 
 /// A style the target glyph can be shown in, with the learner's vote.
@@ -246,6 +291,40 @@ class StyleSampleView {
 
 /// The two writing slots of a card.
 enum PracticeSlot { known, target }
+
+/// A pending automatic check: the check tick's pencil arc fills from
+/// [since] over [wait] (practice-session spec, "Check tick as check now").
+@immutable
+class AutoCheckView {
+  const AutoCheckView({required this.since, required this.wait, this.held = false});
+
+  final DateTime since;
+  final Duration wait;
+
+  /// A hovering pen holds the check (the arc stops filling).
+  final bool held;
+
+  @override
+  bool operator ==(Object other) =>
+      other is AutoCheckView && other.since == since && other.wait == wait && other.held == held;
+
+  @override
+  int get hashCode => Object.hash(since, wait, held);
+}
+
+/// Trace-level stroke-order hint: the expected next stroke, highlighted
+/// after two strokes in a row matched none (practice-session spec,
+/// "Silent while writing").
+@immutable
+class StrokeHintView {
+  const StrokeHintView({required this.glyph, required this.index, required this.median});
+
+  final String glyph;
+  final int index;
+
+  /// The stroke's centreline in the 0..1 lesson box.
+  final List<Offset> median;
+}
 
 /// The baseline calibration task: timed familiar letters (practice-session
 /// spec, "Baseline calibration").
@@ -285,6 +364,12 @@ abstract interface class PracticeViewModel implements Listenable {
 
   /// Grading in progress.
   bool get busy;
+
+  /// A pending automatic check (null: none pending).
+  AutoCheckView? get autoCheck;
+
+  /// The trace-level stroke-order hint, when one is shown.
+  StrokeHintView? get strokeHint;
 
   /// The learner's thumbs on the graded attempt (null = none).
   bool? get rating;
@@ -469,9 +554,47 @@ abstract interface class ProgressViewModel implements Listenable {
 
   /// Practice days so far (tally marks).
   int get sessions;
+
+  /// Accuracy and speed of the tier script's recent recalls (null: none).
+  FluencyView? get fluency;
+}
+
+/// Accuracy and speed shown separately, with proficiency as the headline
+/// (practice-session spec, "Proficiency display").
+@immutable
+class FluencyView {
+  const FluencyView({
+    required this.accuracy,
+    required this.speed,
+    required this.proficiency,
+    required this.lettersPerMinute,
+    required this.relative,
+    required this.speedCounts,
+  });
+
+  /// Mean accuracy A, 0..1.
+  final double accuracy;
+
+  /// Median speed score S, 0..1 (null: no timed attempts yet).
+  final double? speed;
+
+  /// Mean proficiency P, 0..1.
+  final double proficiency;
+
+  /// Correct letters per minute.
+  final double lettersPerMinute;
+
+  /// Share of the learner's baseline speed.
+  final double relative;
+
+  /// False when accuracy is below 85% (speed is not credited).
+  final bool speedCounts;
 }
 
 // ---------------------------------------------------------------- settings
+
+/// Checking pace choices (waits × 0.7 / 1.0 / 1.5).
+enum CheckPaceOption { quick, normal, patient }
 
 @immutable
 class Attribution {
@@ -490,6 +613,14 @@ abstract interface class SettingsViewModel implements Listenable {
   /// Optional calligraphy feedback (does not affect mastery).
   bool get calligraphyFeedback;
   set calligraphyFeedback(bool v);
+
+  /// Grade automatically when a letter looks finished.
+  bool get autoCheck;
+  set autoCheck(bool v);
+
+  /// How long automatic checks wait.
+  CheckPaceOption get checkPace;
+  set checkPace(CheckPaceOption v);
 
   /// Baseline speed, e.g. "38 letters/min"; null before calibration.
   String? get baseline;

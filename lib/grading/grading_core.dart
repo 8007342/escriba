@@ -2,6 +2,7 @@
 library;
 
 export 'assessment.dart';
+export 'completion.dart';
 export 'config.dart';
 export 'geometry/geometry.dart';
 export 'input.dart';

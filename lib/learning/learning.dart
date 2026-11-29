@@ -4,6 +4,7 @@ library;
 
 export 'assistance.dart';
 export 'baseline.dart';
+export 'fluency.dart';
 export 'item_state.dart';
 export 'mastery.dart';
 export 'models.dart';

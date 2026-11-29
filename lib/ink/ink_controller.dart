@@ -10,6 +10,10 @@ import 'package:flutter/foundation.dart';
 import 'input/capability_probe.dart';
 import 'model.dart';
 
+/// Writing activity in a slot (ink-capture spec, "Writing activity
+/// events"), reported as it happens for automatic checking.
+enum InkEvent { penDown, penUp, cancel, undo, clear, hover }
+
 class InkController extends ChangeNotifier {
   InkController({DateTime? presentedAt, DateTime Function()? clock})
       : _clock = clock ?? DateTime.now {
@@ -36,6 +40,9 @@ class InkController extends ChangeNotifier {
   bool _hoverSeen = false;
   int _revision = 0;
   int _dryRevision = 0;
+
+  /// Called on every pen-down, pen-up, cancel, undo, clear and pen hover.
+  void Function(InkEvent e)? onEvent;
 
   /// Effective lesson frame and surface size, published by the surface.
   LessonFrame? frame;
@@ -121,6 +128,7 @@ class InkController extends ChangeNotifier {
     }
     if (_hover.length - drop > hoverMaxSamples) drop = _hover.length - hoverMaxSamples;
     if (drop > 0) _hover.removeRange(0, drop);
+    onEvent?.call(InkEvent.hover);
   }
 
   /// Starts a stroke. Any active stroke is finished first.
@@ -130,6 +138,7 @@ class InkController extends ChangeNotifier {
     _hover.clear();
     _active = InkStroke(kind, samples: [first], hoverBefore: hover);
     _changed();
+    onEvent?.call(InkEvent.penDown);
     return _active!;
   }
 
@@ -155,6 +164,7 @@ class InkController extends ChangeNotifier {
     _active = null;
     _dryRevision++;
     _changed();
+    onEvent?.call(InkEvent.penUp);
   }
 
   /// Cancels the active stroke (palm rejection, pointer cancel). It is kept
@@ -166,6 +176,7 @@ class InkController extends ChangeNotifier {
     _strokes.add(a);
     _active = null;
     _changed();
+    onEvent?.call(InkEvent.cancel);
   }
 
   /// Removes the last ink stroke; returns whether one was removed.
@@ -176,6 +187,7 @@ class InkController extends ChangeNotifier {
     _undoLog.add(UndoEvent(UndoAction.undo, _nowMicros(), 1));
     _dryRevision++;
     _changed();
+    onEvent?.call(InkEvent.undo);
     return true;
   }
 
@@ -187,6 +199,7 @@ class InkController extends ChangeNotifier {
     _undoLog.add(UndoEvent(UndoAction.clear, _nowMicros(), removed));
     _dryRevision++;
     _changed();
+    onEvent?.call(InkEvent.clear);
   }
 
   /// Starts a new attempt: drops all strokes, the log and the timeline.

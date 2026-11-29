@@ -5,6 +5,7 @@ library;
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:clock/clock.dart' as pkg_clock;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
@@ -52,6 +53,97 @@ String hintFor(String key, {String? confusedWith}) => switch (key) {
   _ => key,
 };
 
+/// Tone of a grader feedback key for an attempt that was [legible] or not.
+///
+/// * problem (red): illegible marks, wrong stroke count, order or direction,
+///   and shape faults that made the attempt illegible;
+/// * maybe (amber): the attempt is legible but its shape, size, position or
+///   calligraphy could be better.
+FeedbackTone feedbackToneFor(String key, {required bool legible}) => switch (key) {
+  FeedbackKeys.tooLittleInk ||
+  FeedbackKeys.scribble ||
+  FeedbackKeys.strokeCount ||
+  FeedbackKeys.strokeOrder ||
+  FeedbackKeys.strokeDirection => FeedbackTone.problem,
+  FeedbackKeys.shape ||
+  FeedbackKeys.missingParts ||
+  FeedbackKeys.extraInk ||
+  FeedbackKeys.confusable ||
+  FeedbackKeys.confusableDots => legible ? FeedbackTone.maybe : FeedbackTone.problem,
+  FeedbackKeys.writeLarger ||
+  FeedbackKeys.writeSmaller ||
+  FeedbackKeys.aspect ||
+  FeedbackKeys.baseline ||
+  FeedbackKeys.moveIntoBox => FeedbackTone.maybe,
+  _ when key.startsWith('grading.quality.') => FeedbackTone.maybe,
+  _ => legible ? FeedbackTone.maybe : FeedbackTone.problem,
+};
+
+/// Beauty score from which a clean, legible attempt counts as excellent.
+const excellentBeauty = 0.75;
+
+/// The toned feedback for an attempt: the verdict, at most two notes and
+/// the pace. A legible attempt with nothing to improve gets a positive
+/// note instead: green "easy to read", or blue "lovely shape" when its
+/// beauty score is high. An attempt graded while it still looked
+/// [unfinished] leads with an amber "unfinished?" note.
+AttemptFeedbackView toneFeedback({
+  required bool legible,
+  required List<String> keys,
+  String? confusedWith,
+  double? beauty,
+  bool unfinished = false,
+  double? paceRatio,
+}) {
+  final hints = [
+    if (unfinished) const FeedbackNote(unfinishedHint, FeedbackTone.maybe),
+    for (final k in keys.take(unfinished ? 1 : 2)) FeedbackNote(hintFor(k, confusedWith: confusedWith), feedbackToneFor(k, legible: legible)),
+  ];
+  final clean = legible && hints.isEmpty;
+  final excellent = clean && (beauty ?? 0) >= excellentBeauty;
+  final verdict = !legible
+      ? FeedbackTone.problem
+      : excellent
+      ? FeedbackTone.excellent
+      : FeedbackTone.good;
+  if (clean) {
+    hints.add(excellent ? const FeedbackNote('lovely shape', FeedbackTone.excellent) : const FeedbackNote('easy to read', FeedbackTone.good));
+  }
+  return AttemptFeedbackView(
+    legible: legible,
+    verdictTone: verdict,
+    hints: hints,
+    paceRatio: paceRatio,
+    paceNote: paceRatio == null || (!legible && paceRatio < 0.8) ? null : paceNoteFor(paceRatio),
+    paceTone: paceRatio == null ? FeedbackTone.good : paceToneFor(paceRatio, legible: legible),
+  );
+}
+
+/// Tone of the pace: quick is excellent, slow a maybe ("speed comes with
+/// practice"), the rest good. Speed is not praised on an illegible attempt:
+/// its pace is written in the verdict's red.
+FeedbackTone paceToneFor(double ratio, {bool legible = true}) {
+  if (ratio > 1.5) return FeedbackTone.maybe;
+  if (!legible) return FeedbackTone.problem;
+  if (ratio < 0.8) return FeedbackTone.excellent;
+  return FeedbackTone.good;
+}
+
+/// The hint added when an attempt was graded while it still looked
+/// unfinished (the incomplete wait ran out).
+const unfinishedHint = 'unfinished?';
+
+/// Longest pause between strokes of [strokes] (null: fewer than two).
+Duration? longestPause(List<InkStroke> strokes) {
+  final s = [...strokes]..sort((a, b) => a.downT.compareTo(b.downT));
+  Duration? best;
+  for (var i = 1; i < s.length; i++) {
+    final g = Duration(microseconds: s[i].downT - s[i - 1].upT);
+    if (best == null || g > best) best = g;
+  }
+  return best;
+}
+
 /// Pace note for an attempt time ÷ expected time.
 String? paceNoteFor(double ratio) {
   if (ratio > 1.5) return 'speed comes with practice';
@@ -60,15 +152,33 @@ String? paceNoteFor(double ratio) {
 }
 
 class PracticeController extends ChangeNotifier implements PracticeViewModel {
-  PracticeController(this.s, {this.config = const learning.PacingConfig()}) {
+  PracticeController(this.s, {this.config = const learning.PacingConfig(), DateTime Function()? checkClock})
+    : _checkClock = checkClock ?? pkg_clock.clock.now {
     s.addListener(_servicesChanged);
     _signature = _sig();
     _syncTouch();
+    _target.onEvent = _targetEvent;
+    _known.onEvent = _knownEvent;
     _start();
   }
 
   final AppServices s;
   final learning.PacingConfig config;
+
+  /// Times automatic checks (package:clock, so widget tests' fake time
+  /// drives both the timers and the detector).
+  final DateTime Function() _checkClock;
+  late final CompletionDetector _detector = CompletionDetector(clock: _checkClock);
+  Timer? _timer;
+  int _estimateSeq = 0;
+
+  /// The verdict is shown; recording waits for the grace window.
+  Future<void> Function()? _pendingRecord;
+
+  /// Expected time of the card's first attempt (retries reuse it).
+  Duration? _firstExpected;
+  bool _firstRecorded = false;
+  StrokeHintView? _strokeHint;
 
   final InkController _known = InkController();
   final InkController _target = InkController();
@@ -111,6 +221,9 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
 
   void _servicesChanged() {
     _syncTouch();
+    _detector
+      ..auto = s.autoCheck
+      ..pace = s.checkPace;
     final sig = _sig();
     if (sig != _signature || (s.needsCalibration && calibration == null)) {
       _signature = sig;
@@ -121,6 +234,10 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
 
   @override
   void dispose() {
+    _timer?.cancel();
+    _timer = null;
+    _target.onEvent = null;
+    _known.onEvent = null;
     s.removeListener(_servicesChanged);
     _known.dispose();
     _target.dispose();
@@ -330,6 +447,14 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   }
 
   void _clearCard() {
+    _timer?.cancel();
+    _timer = null;
+    _estimateSeq++;
+    _pendingRecord = null;
+    _firstExpected = null;
+    _firstRecorded = false;
+    _strokeHint = null;
+    _detector.reset();
     _card = null;
     _item = null;
     _word = null;
@@ -370,6 +495,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
           : buildCard(c, _item!);
       _loadDemo(c, _item);
       E2e.log('card shown ${c.script}:${c.itemId} level=${c.assistance.name} planned=$planned');
+      _configureDetector(c);
     } else if (_planner != null) {
       E2e.log('session finished done=$_done');
     }
@@ -572,42 +698,255 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   int get planned => _planner == null ? 0 : roundCards;
 
   @override
-  void submit() {
-    unawaited(submitAttempt());
+  AutoCheckView? get autoCheck {
+    final since = _detector.pendingSince, until = _detector.deadline;
+    if (_detector.phase != CheckPhase.pending || since == null || until == null || calibration != null) return null;
+    return AutoCheckView(since: since, wait: until.difference(since), held: _detector.held);
   }
 
-  /// Grades the target slot, records the outcome and the attempt.
-  Future<void> submitAttempt() async {
-    final c = _card, item = _item, word = _word, planner = _planner;
-    if (c == null || (item == null && word == null) || planner == null || _busy || _feedback != null && _assessment != null) return;
+  @override
+  StrokeHintView? get strokeHint => calibration == null ? _strokeHint : null;
+
+  /// The detector of the current card (tests and diagnostics).
+  @visibleForTesting
+  CompletionDetector get detector => _detector;
+
+  static GapGroup _groupOf(learning.Assistance a) => switch (a) {
+    learning.Assistance.demo || learning.Assistance.trace || learning.Assistance.copy => GapGroup.model,
+    _ => GapGroup.memory,
+  };
+
+  void _configureDetector(learning.Card c) {
+    _detector
+      ..auto = s.autoCheck
+      ..pace = s.checkPace
+      ..gap = s.gapEstimator(c.script, _groupOf(c.assistance)).estimate;
+  }
+
+  // ------------------------------------------------------------ automatic check
+
+  bool get _checking => _card != null && (_item != null || _word != null) && _planner != null && calibration == null;
+
+  void _knownEvent(InkEvent e) {
+    if (e != InkEvent.penDown || !_checking) return;
+    // Moving on to the other slot checks the target at once.
+    if (_target.inkStrokes.isEmpty) return;
+    final a = _detector.otherSlot();
+    if (a != null) _handle(a);
+    _reschedule();
+  }
+
+  void _targetEvent(InkEvent e) {
+    if (!_checking) return;
+    final c = _card!;
+    switch (e) {
+      case InkEvent.penDown:
+        final a = _detector.penDown();
+        unawaited(s.addGaps(c.script, _groupOf(c.assistance), _detector.takeGaps()));
+        if (a != null) _handle(a);
+        _reschedule();
+      case InkEvent.penUp || InkEvent.cancel:
+        final at = _checkClock();
+        _estimateThen((est) => _detector.penUp(est, at: at));
+      case InkEvent.undo:
+        if (_target.inkStrokes.isEmpty) {
+          final a = _detector.undo(null);
+          if (a != null) _handle(a);
+          _reschedule();
+        } else {
+          _estimateThen((est) {
+            final a = _detector.undo(est);
+            if (a != null) _handle(a);
+          });
+        }
+      case InkEvent.clear:
+        final a = _detector.clear();
+        _strokeHint = null;
+        if (a != null) _handle(a);
+        _reschedule();
+      case InkEvent.hover:
+        final wasHeld = _detector.held;
+        _detector.hover();
+        if (_detector.held != wasHeld) {
+          _reschedule();
+          notifyListeners();
+        }
+    }
+  }
+
+  /// Estimates the target ink, then runs [then] unless the pen came down
+  /// again or the card changed meanwhile.
+  void _estimateThen(void Function(CompletionEstimate e) then) {
+    final c = _card, item = _item, word = _word;
+    if (c == null || (item == null && word == null)) return;
+    final seq = ++_estimateSeq;
     final ink = _target.inkStrokes;
-    if (ink.isEmpty) {
-      _feedback = const AttemptFeedbackView(legible: false, hints: ['write it in box 2 first']);
+    final frame = _target.frame ?? LessonFrame.fitted(_target.surfaceWidth, _target.surfaceHeight);
+    final style = s.modelStyle(c.script);
+    final ref = item != null && _refStrokes?.glyph == item.glyph ? _refStrokes : null;
+    final Future<CompletionEstimate> f = ink.isEmpty
+        ? Future.value(CompletionEstimate.empty)
+        : word != null
+        // Word cards: the detector's word estimator (ink extent along the
+        // line, overall match, dots) against the rendered word.
+        ? s.estimateWord(
+            strokes: gradingStrokes(ink),
+            frame: gradingFrame(frame),
+            word: word.text,
+            style: TextStyle(fontFamily: style.fontFamily, fontSize: frame.unit),
+            styleKey: style.id,
+            script: ScriptInfo.of(c.script).gradingKey,
+          )
+        : s.estimate(
+            strokes: gradingStrokes(ink),
+            frame: gradingFrame(frame),
+            glyph: item!.glyph,
+            style: TextStyle(fontFamily: style.fontFamily, fontSize: frame.unit),
+            confusables: _confusables(item),
+            styleKey: style.id,
+            script: ScriptInfo.of(c.script).gradingKey,
+            reference: ref,
+          );
+    f.then(
+      (est) {
+        if (seq != _estimateSeq || !identical(c, _card) || _target.activeStroke != null) return;
+        if (item != null && _detector.phase != CheckPhase.committed && _detector.phase != CheckPhase.recorded) {
+          _updateStrokeHint(c, item, est);
+        }
+        then(est);
+        _reschedule();
+        notifyListeners();
+      },
+      onError: (Object err) {
+        // An estimate that fails leaves the check to the tick or the stall.
+        if (seq != _estimateSeq || !identical(c, _card)) return;
+        then(const CompletionEstimate(Completeness.plausible));
+        _reschedule();
+        notifyListeners();
+      },
+    );
+  }
+
+  void _updateStrokeHint(learning.Card c, content.Item item, CompletionEstimate est) {
+    final ref = _refStrokes;
+    final traceLevel = c.assistance == learning.Assistance.demo || c.assistance == learning.Assistance.trace;
+    final i = est.expectedNextStroke;
+    if (!traceLevel || ref == null || ref.glyph != item.glyph || i == null || i >= ref.strokes.length) {
+      _strokeHint = null;
+      return;
+    }
+    if (est.missedInARow >= 2) {
+      _strokeHint = StrokeHintView(
+        glyph: item.glyph,
+        index: i,
+        median: [for (final p in ref.strokes[i].median) Offset(p.x, p.y)],
+      );
+    } else if (est.missedInARow == 0) {
+      _strokeHint = null;
+    }
+  }
+
+  void _reschedule() {
+    _timer?.cancel();
+    _timer = null;
+    final w = _detector.nextWake;
+    if (w == null) return;
+    _timer = Timer(w, () {
+      _timer = null;
+      final a = _detector.tick();
+      if (a != null) _handle(a);
+      _reschedule();
+      notifyListeners();
+    });
+  }
+
+  void _handle(CheckAction a) {
+    switch (a) {
+      case CommitAction():
+        _strokeHint = null;
+        E2e.log('auto-check commit reason=${a.reason.name} class=${a.estimate.completeness.name}');
+        unawaited(_commitAttempt(a));
+      case RecordAction():
+        final r = _pendingRecord;
+        _pendingRecord = null;
+        if (r != null) unawaited(r());
+      case ReopenAction():
+        // Within the grace window: hide the verdict, record nothing.
+        _pendingRecord = null;
+        _feedback = null;
+        _assessment = null;
+        _rating = null;
+        E2e.log('auto-check reopened');
+      case RetryAction():
+        _feedback = null;
+        _assessment = null;
+        _rating = null;
+        _attemptId = null;
+        E2e.log('auto-check retry');
+    }
+    notifyListeners();
+  }
+
+  List<String> _confusables(content.Item item) => <String>[
+    for (final x in s.catalog.confusablesOf(item)) x.glyph,
+    ?s.catalog.falseFriendOf(item)?.glyph,
+  ];
+
+  // ------------------------------------------------------------ grading
+
+  /// The check tick: grade now ("check now").
+  @override
+  void submit() {
+    if (_card == null || _busy || _feedback != null && _assessment != null) return;
+    if (_target.inkStrokes.isEmpty) {
+      _feedback = const AttemptFeedbackView(legible: false, hints: [FeedbackNote('write it in box 2 first', FeedbackTone.maybe)]);
       _assessment = null;
       notifyListeners();
       return;
     }
+    // Ink written before the detector knew of it (tests, or a card shown
+    // while writing): treat it as written.
+    if (_detector.phase == CheckPhase.empty) _detector.penDown();
+    final a = _detector.checkNow();
+    _reschedule();
+    if (a != null) {
+      _strokeHint = null;
+      unawaited(_commitAttempt(a));
+    }
+  }
+
+  /// Grades the target slot and records the outcome and the attempt (the
+  /// check tick, at once).
+  Future<void> submitAttempt() async {
+    if (_card == null || _busy || _feedback != null && _assessment != null) return;
+    if (_target.inkStrokes.isEmpty) return submit();
+    if (_detector.phase == CheckPhase.empty) _detector.penDown();
+    final a = _detector.checkNow();
+    _reschedule();
+    if (a != null) await _commitAttempt(a);
+  }
+
+  /// Grades the target slot and shows the verdict. Records it at once for
+  /// a check-tick commit, else after the grace window (or on "next").
+  Future<void> _commitAttempt(CommitAction commit) async {
+    final c = _card, item = _item, word = _word, planner = _planner;
+    if (c == null || (item == null && word == null) || planner == null) return;
+    final ink = _target.inkStrokes;
+    if (ink.isEmpty) return;
     _busy = true;
     notifyListeners();
     try {
       final info = ScriptInfo.of(c.script);
       final style = s.modelStyle(c.script);
       final frame = _target.frame ?? LessonFrame.fitted(_target.surfaceWidth, _target.surfaceHeight);
-      // A word is graded as one shape against the font rendering of the
-      // whole word (design D12): no confusables, no stroke order.
-      final glyph = item?.glyph ?? word!.text;
-      final confusables = item == null
-          ? const <String>[]
-          : <String>[
-              for (final x in s.catalog.confusablesOf(item)) x.glyph,
-              ?s.catalog.falseFriendOf(item)?.glyph,
-            ];
+      // A word is graded against the font rendering of the whole word, and
+      // in windows along it (design D12): no confusables, no stroke order.
       final ref = item != null && _refStrokes?.glyph == item.glyph ? _refStrokes : null;
       final a = word != null
           ? await s.gradeWord(
               strokes: gradingStrokes(ink),
               frame: gradingFrame(frame),
-              word: glyph,
+              word: word.text,
               style: TextStyle(fontFamily: style.fontFamily, fontSize: frame.unit),
               styleKey: style.id,
               script: StyleProfile.defaultFor(info.gradingKey).script,
@@ -615,26 +954,21 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
           : await s.grade(
               strokes: gradingStrokes(ink),
               frame: gradingFrame(frame),
-              glyph: glyph,
+              glyph: item!.glyph,
               style: TextStyle(fontFamily: style.fontFamily, fontSize: frame.unit),
-              confusables: confusables,
+              confusables: _confusables(item),
               styleKey: style.id,
               profile: StyleProfile.defaultFor(info.gradingKey),
               reference: ref,
             );
-      if (!identical(c, _card)) return;
+      // Reopened (or moved on) while grading: drop this verdict.
+      if (!identical(c, _card) || _detector.phase != CheckPhase.committed && _detector.phase != CheckPhase.recorded) {
+        return;
+      }
       final now = s.clock();
       final duration = writingTime(ink);
-      final outcome = attemptOutcome(
-        a,
-        itemId: c.itemId,
-        script: c.script,
-        level: c.assistance,
-        duration: duration,
-        at: now,
-      );
-      final updated = planner.recordOutcome(outcome);
-      final expected = updated.recent.isEmpty ? null : updated.recent.last.expected;
+      final retry = _detector.retry || _firstRecorded;
+      final expected = _firstExpected ?? _expectedFor(c, planner);
       final ratio = expected == null || expected.inMicroseconds <= 0
           ? null
           : duration.inMicroseconds / expected.inMicroseconds;
@@ -643,45 +977,156 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
           if (s.calligraphyFeedback || !k.startsWith('grading.quality.')) k,
       ];
       _assessment = a;
-      _feedback = AttemptFeedbackView(
+      _feedback = toneFeedback(
         legible: a.legible,
-        hints: [for (final k in keys.take(2)) hintFor(k, confusedWith: a.confusedWith)],
+        keys: keys,
+        confusedWith: a.confusedWith,
+        beauty: a.beauty,
+        unfinished: commit.unfinished,
         paceRatio: ratio,
-        paceNote: ratio == null ? null : paceNoteFor(ratio),
       );
-      _done++;
-      if (c.isWord) _roundWords++;
-      E2e.log('attempt graded legible=${a.legible} ${c.script}:${c.itemId}');
-      notifyListeners();
-      await _persist(planner);
-      final attempt = _target.toAttempt(
-        id: '${planner.sessionId}-$_done',
+      E2e.log(
+        'attempt graded legible=${a.legible} ${c.script}:${c.itemId} reason=${commit.reason.name}${retry ? ' retry' : ''}',
+      );
+
+      final snapshot = _target.toAttempt(
+        id: '${planner.sessionId}-${_done + 1}${retry ? '-retry' : ''}',
         itemId: c.itemId,
         script: c.script,
         styleId: style.id,
         assistance: c.assistance,
         frame: frame,
       );
-      _attemptId = await s.addAttempt(
-        storedAttempt(
-          attempt,
-          itemId: updated.key,
-          extraMeta: {
-            'session': planner.sessionId,
-            'durationMs': duration.inMilliseconds,
-            if (expected != null) 'expectedMs': expected.inMilliseconds,
-            'assessment': a.toJson(),
-          },
-        ),
-      );
+      final meta = <String, Object?>{
+        'session': planner.sessionId,
+        'durationMs': duration.inMilliseconds,
+        'assessment': a.toJson(),
+        'retry': retry,
+        ..._checkMeta(commit, a, duration, expected, ink, snapshot),
+      };
+      Future<void> record() async {
+        if (!identical(c, _card)) return;
+        if (!retry) {
+          final outcome = attemptOutcome(
+            a,
+            itemId: c.itemId,
+            script: c.script,
+            level: c.assistance,
+            duration: duration,
+            at: now,
+          );
+          final updated = planner.recordOutcome(outcome);
+          final exp = updated.recent.isEmpty ? null : updated.recent.last.expected;
+          _firstExpected = exp;
+          _firstRecorded = true;
+          _done++;
+          if (c.isWord) _roundWords++;
+          notifyListeners();
+          await _persist(planner);
+          _attemptId = await s.addAttempt(
+            storedAttempt(
+              snapshot,
+              itemId: updated.key,
+              extraMeta: {...meta, if (exp != null) 'expectedMs': exp.inMilliseconds},
+            ),
+          );
+        } else {
+          // Only the first attempt counts: a retry is practice only.
+          final key = _learningItem(c)?.stateKey ?? c.itemId;
+          _attemptId = await s.addAttempt(
+            storedAttempt(
+              snapshot,
+              itemId: key,
+              extraMeta: {...meta, if (expected != null) 'expectedMs': expected.inMilliseconds},
+            ),
+          );
+        }
+        E2e.log('attempt recorded ${c.script}:${c.itemId}${retry ? ' retry' : ''}');
+      }
+
+      if (commit.grace == null) {
+        _detector.markRecorded();
+        _busy = false;
+        notifyListeners();
+        await record();
+      } else {
+        _pendingRecord = record;
+        notifyListeners();
+      }
     } finally {
       _busy = false;
       notifyListeners();
     }
   }
 
+  /// Expected time for [c] before its first attempt is recorded.
+  /// The planner's item behind [c] (a letter, or a word).
+  learning.LearningItem? _learningItem(learning.Card c) =>
+      s.wordEntry(c.itemId)?.item ?? s.itemsFor(c.script).where((i) => i.id == c.itemId).firstOrNull;
+
+  Duration? _expectedFor(learning.Card c, learning.SessionPlanner planner) {
+    final li = _learningItem(c);
+    if (li == null) return null;
+    final mastered = s.states.values.where((st) => st.state.index >= learning.MasteryState.mastered.index).length;
+    return learning.expectedTime(li, s.baseline ?? fallbackBaseline, config.noveltyFactor(mastered));
+  }
+
+  /// Speed, accuracy, proficiency and the automatic-check log (research
+  /// §4.9, §6) stored with the attempt.
+  Map<String, Object?> _checkMeta(
+    CommitAction commit,
+    Assessment a,
+    Duration duration,
+    Duration? expected,
+    List<InkStroke> ink,
+    Attempt snapshot,
+  ) {
+    final speed = expected == null ? null : learning.speedScore(duration, expected, longestPause: longestPause(ink));
+    final o = a.order;
+    final accuracy = learning.accuracyScore(
+      legible: a.legible,
+      shape: a.scores.match > 0 ? a.scores.match : a.scores.shape,
+      proportion: a.scores.proportion,
+      position: a.scores.position,
+      orderCorrect: o == null ? null : o.countOk && o.orderErrors.isEmpty && o.directionErrors.isEmpty,
+    );
+    final first = ink.isEmpty ? null : ink.map((st) => st.downT).reduce((x, y) => x < y ? x : y);
+    return {
+      'fluency': {
+        'tier': (_word != null ? learning.FluencyTier.words : learning.FluencyTier.letters).name,
+        'speed': speed,
+        'accuracy': accuracy,
+        'proficiency': learning.proficiency(
+          accuracy,
+          speed,
+          _word != null ? learning.FluencyTier.words : learning.FluencyTier.letters,
+        ),
+      },
+      'autoCheck': {
+        'commitReason': commit.reason.name,
+        'class': commit.estimate.completeness.name,
+        'missing': commit.estimate.missing.toList(),
+        'waitMs': commit.wait.inMilliseconds,
+        'gapMs': _detector.gap.inMilliseconds,
+        'pace': _detector.pace.name,
+        'auto': _detector.auto,
+        'reopened': _detector.reopens,
+        'undos': _detector.undos,
+        'hoverAvailable': _detector.hoverSeen || _target.hoverSeen,
+      },
+      // Latency to first ink (retrieval), kept apart from motor speed.
+      if (first != null) 'latencyMs': snapshot.originAt.difference(snapshot.presentedAt).inMilliseconds + first ~/ 1000,
+    };
+  }
+
   @override
   void next() {
+    final r = _pendingRecord;
+    _pendingRecord = null;
+    if (r != null) {
+      _detector.markRecorded();
+      unawaited(r());
+    }
     _done = _feedback == null || _assessment == null ? _done + 1 : _done;
     _advance();
     notifyListeners();

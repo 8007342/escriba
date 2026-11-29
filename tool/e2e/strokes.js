@@ -8,7 +8,8 @@
 //   await escribaE2E.write('slot-calibration', 'o')
 //   await escribaE2E.tap('calibration-done')
 //   await escribaE2E.write('slot-target', 'cross')
-//   await escribaE2E.tap('practice-check')
+//   await escribaE2E.waitForVerdict()             // checked automatically
+//   await escribaE2E.tap('practice-check')        // or: check now
 //
 // Strokes are PointerEvents (pointerType 'pen', varying pressure and tilt,
 // real time between samples, so the app measures a plausible pace)
@@ -17,6 +18,18 @@
 // geometry as slotFrame() in lib/notebook/pages/practice_page.dart).
 (() => {
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+  // The app's `escriba:e2e` console lines, kept for waitForVerdict().
+  const lines = window.__escribaE2ELines || (window.__escribaE2ELines = []);
+  if (!window.__escribaE2EConsole) {
+    const orig = console.log.bind(console);
+    window.__escribaE2EConsole = orig;
+    console.log = (...args) => {
+      const s = args.map(String).join(' ');
+      if (s.startsWith('escriba:e2e ')) lines.push(s);
+      orig(...args);
+    };
+  }
 
   /** querySelector that also looks inside open shadow roots. */
   function deepQuery(selector, root = document) {
@@ -175,6 +188,22 @@
     return deepQueryAll('[flt-semantics-identifier]').map((e) => e.getAttribute('flt-semantics-identifier'));
   }
 
-  window.escribaE2E = { ids, find, rectOf, lessonBox, stroke, write, tap, shapes, sleep };
+  /**
+   * Waits for the next `attempt graded` line after this call (the automatic
+   * check fires after a wait that depends on how finished the glyph looks:
+   * about 0.3–0.9 s when complete, up to 8 s when it looks unfinished).
+   * Resolves with the line; rejects after `timeoutMs`.
+   */
+  async function waitForVerdict({ timeoutMs = 12000, since = lines.length } = {}) {
+    const t0 = Date.now();
+    while (Date.now() - t0 < timeoutMs) {
+      const hit = lines.slice(since).find((l) => l.startsWith('escriba:e2e attempt graded '));
+      if (hit) return hit;
+      await sleep(100);
+    }
+    throw new Error(`no verdict within ${timeoutMs} ms (last line: ${lines[lines.length - 1]})`);
+  }
+
+  window.escribaE2E = { ids, find, rectOf, lessonBox, stroke, write, tap, shapes, sleep, waitForVerdict, lines };
   return Object.keys(window.escribaE2E);
 })();

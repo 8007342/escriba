@@ -80,6 +80,12 @@ class MockPractice extends ChangeNotifier implements PracticeViewModel {
   bool get busy => false;
 
   @override
+  AutoCheckView? get autoCheck => null;
+
+  @override
+  StrokeHintView? get strokeHint => null;
+
+  @override
   bool? get rating => _rating;
 
   @override
@@ -114,9 +120,10 @@ class MockPractice extends ChangeNotifier implements PracticeViewModel {
   void submit() {
     _feedback = const AttemptFeedbackView(
       legible: true,
-      hints: ['close the bowl at the baseline'],
+      hints: [FeedbackNote('close the bowl at the baseline', FeedbackTone.maybe)],
       paceRatio: 1.4,
       paceNote: 'speed comes with practice',
+      paceTone: FeedbackTone.good,
     );
     notifyListeners();
   }
@@ -400,6 +407,16 @@ class MockProgress extends ChangeNotifier implements ProgressViewModel {
 
   @override
   int get sessions => 13;
+
+  @override
+  FluencyView? get fluency => const FluencyView(
+    accuracy: 0.92,
+    speed: 0.64,
+    proficiency: 0.84,
+    lettersPerMinute: 21,
+    relative: 0.55,
+    speedCounts: true,
+  );
 }
 
 class MockSettings extends ChangeNotifier implements SettingsViewModel {
@@ -421,6 +438,25 @@ class MockSettings extends ChangeNotifier implements SettingsViewModel {
   @override
   set calligraphyFeedback(bool v) {
     _callig = v;
+    notifyListeners();
+  }
+
+  bool _auto = true;
+  CheckPaceOption _pace = CheckPaceOption.normal;
+
+  @override
+  bool get autoCheck => _auto;
+  @override
+  set autoCheck(bool v) {
+    _auto = v;
+    notifyListeners();
+  }
+
+  @override
+  CheckPaceOption get checkPace => _pace;
+  @override
+  set checkPace(CheckPaceOption v) {
+    _pace = v;
     notifyListeners();
   }
 

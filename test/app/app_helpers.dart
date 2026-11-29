@@ -29,13 +29,41 @@ Map<String, RefGlyph> loadRefs(List<String> glyphs, {String set = 'han'}) => {
 };
 
 /// A grader stub: every attempt is legible unless [legible] is false.
+///
+/// Completion estimates use the real (pure) stroke matcher when reference
+/// strokes exist, else [completeness].
 class FakeGrader {
-  FakeGrader({this.legible = true, this.feedbackKeys = const []});
+  FakeGrader({
+    this.legible = true,
+    this.feedbackKeys = const [],
+    this.beauty,
+    this.completeness = Completeness.plausible,
+  });
 
   bool legible;
   List<String> feedbackKeys;
+
+  /// Final beauty score of legible attempts (null: none).
+  double? beauty;
+  Completeness completeness;
   int calls = 0;
+  int estimates = 0;
   String? lastGlyph;
+
+  Future<CompletionEstimate> estimate({
+    required List<GradingStroke> strokes,
+    required GradingFrame frame,
+    required String glyph,
+    required TextStyle style,
+    List<String> confusables = const [],
+    String? styleKey,
+    String? script,
+    RefGlyph? reference,
+  }) async {
+    estimates++;
+    if (reference != null) return CompletionEstimator.fromStrokes(strokes, frame, reference);
+    return CompletionEstimate(completeness);
+  }
 
   Future<Assessment> grade({
     required List<GradingStroke> strokes,
@@ -57,6 +85,7 @@ class FakeGrader {
       quality: legible
           ? const QualityResult(features: {}, scores: {'size': .8, 'slant': .6}, beauty: .7, feedbackKeys: [])
           : null,
+      beauty: legible ? beauty : null,
     );
   }
 }
@@ -96,6 +125,9 @@ Future<AppServices> testServices({
     grade: g.grade,
     gradeWord: ({required strokes, required frame, required word, required style, styleKey, script}) =>
         g.grade(strokes: strokes, frame: frame, glyph: word, style: style, styleKey: styleKey),
+    estimate: g.estimate,
+    estimateWord: ({required strokes, required frame, required word, required style, styleKey, script}) =>
+        g.estimate(strokes: strokes, frame: frame, glyph: word, style: style, styleKey: styleKey, script: script),
     refs: refFinder ?? (glyph, sets) async => refs[glyph],
   );
 }

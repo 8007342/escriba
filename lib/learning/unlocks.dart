@@ -1,8 +1,8 @@
 import 'baseline.dart';
+import 'fluency.dart';
 import 'item_state.dart';
 import 'models.dart';
 import 'pacing_config.dart';
-import 'stats.dart';
 
 /// Content tiers, in order (content-ladder spec, "Progression tiers").
 enum ContentTier {
@@ -72,21 +72,31 @@ class UnlockEvaluator {
 
   /// Tiers unlocked for the script of [scriptItems].
   ///
-  /// [recentLettersPerMinute] defaults to the speed of the script's recent
-  /// legible recalls (see `recentLettersPerMinute` in stats.dart).
+  /// Speed is the relative fluency F of the script's recent recalls
+  /// (correct letters per minute ÷ baseline, `tierFluency` in fluency.dart),
+  /// credited only while their accuracy is at least 85%.
+  /// [recentLettersPerMinute] (with [recentAccuracy]) overrides it.
   Set<ContentTier> unlockedTiers({
     required List<LearningItem> scriptItems,
     required Map<String, ItemState> states,
     required Baseline baseline,
     double? recentLettersPerMinute,
+    double? recentAccuracy,
   }) {
     final groupOk = firstGroupAcquiredShare(scriptItems, states) >=
         config.wordsUnlockAcquiredShare;
-    final lpm = recentLettersPerMinute ??
-        _recentLpm(scriptItems, states) ??
-        0;
-    final speedShare =
-        baseline.lettersPerMinute <= 0 ? 0 : lpm / baseline.lettersPerMinute;
+    final double speedShare;
+    if (recentLettersPerMinute != null) {
+      final ok = recentAccuracy == null || recentAccuracy >= fluencyMinAccuracy;
+      speedShare = !ok || baseline.lettersPerMinute <= 0
+          ? 0
+          : recentLettersPerMinute / baseline.lettersPerMinute;
+    } else {
+      speedShare = scriptFluency({for (final i in scriptItems) i.stateKey}, states, baseline,
+                  window: config.recentSpeedWindow)
+              ?.creditedRelative ??
+          0;
+    }
     final out = <ContentTier>{};
     for (final t in ContentTier.values) {
       final ok = switch (gateFor(t)) {
@@ -109,13 +119,15 @@ class UnlockEvaluator {
     required Map<String, ItemState> states,
     required Baseline baseline,
     double? recentLettersPerMinute,
+    double? recentAccuracy,
     Set<ContentTier> inProgress = const {},
   }) {
     final unlocked = unlockedTiers(
         scriptItems: scriptItems,
         states: states,
         baseline: baseline,
-        recentLettersPerMinute: recentLettersPerMinute);
+        recentLettersPerMinute: recentLettersPerMinute,
+        recentAccuracy: recentAccuracy);
     return {
       for (final t in ContentTier.values)
         t: !unlocked.contains(t)
@@ -126,8 +138,4 @@ class UnlockEvaluator {
     };
   }
 
-  double? _recentLpm(
-          List<LearningItem> scriptItems, Map<String, ItemState> states) =>
-      recentLettersPerMinute(scriptItems, states,
-          window: config.recentSpeedWindow);
 }

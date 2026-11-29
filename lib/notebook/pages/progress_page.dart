@@ -37,6 +37,7 @@ class ProgressPage extends StatelessWidget {
           for (final s in vm.scripts) ..._script(context, s),
         ];
         final right = <Widget>[
+          ..._fluency(context, vm.fluency),
           Heading('${vm.tierScriptName}: the road ahead', highlight: NotebookPalette.lime),
           for (final t in vm.tiers)
             CheckLine(
@@ -55,6 +56,47 @@ class ProgressPage extends StatelessWidget {
         };
       },
     );
+  }
+
+  /// Accuracy and speed as two separate bars, fluency as the headline
+  /// (practice-session spec, "Proficiency display").
+  List<Widget> _fluency(BuildContext context, FluencyView? f) {
+    if (f == null) return const [];
+    final m = RulesScope.of(context);
+    String pct(double v) => '${(v * 100).round()}%';
+    Widget bar(String label, double? v, Color color, Key key) => PageRow(
+      key: key,
+      child: OnRules(
+        child: LayoutBuilder(
+          builder: (context, box) => Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Expanded(
+                child: Text(
+                  '$label  ${v == null ? '—' : pct(v)}',
+                  style: HandStyles.body(m),
+                  maxLines: 1,
+                  overflow: TextOverflow.fade,
+                  softWrap: false,
+                ),
+              ),
+              HandBar(fraction: v ?? 0, width: (box.maxWidth * 0.38).clamp(60.0, 220.0), color: color, seed: label),
+            ],
+          ),
+        ),
+      ),
+    );
+    return [
+      Heading('${vm.tierScriptName}: fluency ${pct(f.proficiency)}', highlight: NotebookPalette.yellow),
+      bar('accuracy', f.accuracy, NotebookPalette.lime, const Key('fluency-accuracy')),
+      bar('speed', f.speed, NotebookPalette.blue, const Key('fluency-speed')),
+      PencilLine(
+        '${f.lettersPerMinute.toStringAsFixed(f.lettersPerMinute < 10 ? 1 : 0)} correct letters/min'
+        ' · ${pct(f.relative)} of my pace${f.speedCounts ? '' : ' (accuracy first: speed counts from 85%)'}',
+        key: const Key('fluency-rate'),
+      ),
+      const BlankLine(),
+    ];
   }
 
   List<Widget> _script(BuildContext context, ScriptProgressView s) {
