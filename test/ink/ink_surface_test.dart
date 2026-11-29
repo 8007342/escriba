@@ -2,9 +2,8 @@ import 'package:escriba/ink/ink_controller.dart';
 import 'package:escriba/ink/ink_surface.dart';
 import 'package:escriba/ink/model.dart';
 import 'package:escriba/ink/render/brushes.dart';
-import 'package:escriba/ink/render/ink_game.dart';
+import 'package:escriba/ink/render/ink_painters.dart';
 import 'package:escriba/ink/writing_canvas.dart';
-import 'package:flame/game.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -12,10 +11,7 @@ import 'package:flutter_test/flutter_test.dart';
 Widget _host(Widget child) => MaterialApp(home: Scaffold(body: child));
 
 Future<void> _frames(WidgetTester tester) async {
-  // The Flame loop never settles; pump a few fixed frames.
-  for (var i = 0; i < 3; i++) {
-    await tester.pump(const Duration(milliseconds: 16));
-  }
+  await tester.pumpAndSettle();
 }
 
 Future<void> _write(WidgetTester tester, Offset at, {PointerDeviceKind kind = PointerDeviceKind.stylus, Offset delta = const Offset(40, 30)}) async {
@@ -29,7 +25,7 @@ Future<void> _write(WidgetTester tester, Offset at, {PointerDeviceKind kind = Po
   await tester.pump();
 }
 
-InkGame _game(WidgetTester tester) => tester.widget<GameWidget<InkGame>>(find.byType(GameWidget<InkGame>)).game!;
+DryInkCache _dry(WidgetTester tester) => tester.state<InkSurfaceState>(find.byType(InkSurface)).dryInk;
 
 void main() {
   testWidgets('three strokes, undo leaves two, and the undo is logged', (tester) async {
@@ -44,14 +40,14 @@ void main() {
     }
     await _frames(tester);
     expect(c.inkStrokes, hasLength(3));
-    expect(_game(tester).ink.dryStrokeCount, 3);
-    expect(_game(tester).ink.fullRebuilds, 1, reason: 'finished strokes append to the cached picture');
+    expect(_dry(tester).dryStrokeCount, 3);
+    expect(_dry(tester).fullRebuilds, 1, reason: 'finished strokes append to the cached picture');
 
     c.undo();
     await _frames(tester);
     expect(c.inkStrokes, hasLength(2));
     expect(c.undoLog.single.action, UndoAction.undo);
-    expect(_game(tester).ink.dryStrokeCount, 2);
+    expect(_dry(tester).dryStrokeCount, 2);
 
     c.clear();
     await _frames(tester);
@@ -118,7 +114,7 @@ void main() {
     await _frames(tester);
     await _write(tester, tester.getCenter(find.byType(WritingCanvas)));
     await _frames(tester);
-    expect(_game(tester).controller.inkStrokes, hasLength(1));
+    expect(tester.widget<InkSurface>(find.byType(InkSurface)).controller.inkStrokes, hasLength(1));
   });
 
   testWidgets('a disabled surface ignores input', (tester) async {

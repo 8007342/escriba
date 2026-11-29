@@ -1,7 +1,9 @@
-// The writing surface: a Flutter Listener (input) around a Flame GameWidget
-// (guides + dry/wet ink), per design decisions D2 and D3.
+// The writing surface: a Flutter Listener (input) around two CustomPaint
+// layers (guides; dry + wet ink), per design decisions D2 and D3. Each layer
+// sits in its own RepaintBoundary and repaints only on change, so an idle
+// surface costs no frames.
 
-import 'package:flame/game.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/widgets.dart';
 
@@ -9,9 +11,9 @@ import 'ink_controller.dart';
 import 'input/listener_ink_source.dart';
 import 'model.dart';
 import 'render/brushes.dart';
-import 'render/ink_game.dart';
+import 'render/ink_painters.dart';
 
-export 'render/ink_game.dart' show GuideKind;
+export 'render/ink_painters.dart' show GuideKind;
 
 class InkSurface extends StatefulWidget {
   const InkSurface({
@@ -54,19 +56,21 @@ class InkSurface extends StatefulWidget {
   final String semanticsLabel;
 
   @override
-  State<InkSurface> createState() => _InkSurfaceState();
+  State<InkSurface> createState() => InkSurfaceState();
 }
 
-class _InkSurfaceState extends State<InkSurface> {
+class InkSurfaceState extends State<InkSurface> {
   late ListenerInkSource _source;
-  late InkGame _game;
+  final DryInkCache _dry = DryInkCache();
+
+  /// The dry ink layer (diagnostics and tests).
+  @visibleForTesting
+  DryInkCache get dryInk => _dry;
 
   @override
   void initState() {
     super.initState();
     _source = ListenerInkSource(widget.controller, palmRadius: widget.palmRadius, enabled: widget.enabled);
-    _game = InkGame(controller: widget.controller, brush: widget.brush);
-    _sync();
   }
 
   @override
@@ -74,28 +78,28 @@ class _InkSurfaceState extends State<InkSurface> {
     super.didUpdateWidget(old);
     if (old.controller != widget.controller || old.palmRadius != widget.palmRadius) {
       _source = ListenerInkSource(widget.controller, palmRadius: widget.palmRadius);
-      if (old.controller != widget.controller) {
-        _game = InkGame(controller: widget.controller, brush: widget.brush);
-      }
     }
-    _sync();
+    _source.enabled = widget.enabled;
   }
 
-  void _sync() {
-    _source.enabled = widget.enabled;
-    _game
-      ..brush = widget.brush
-      ..guide = widget.guide
-      ..guideColor = widget.guideColor
-      ..frame = widget.frame
-      ..traceGlyph = widget.traceGlyph
-      ..glyphStyle = widget.glyphStyle;
-    if (widget.frame != null) widget.controller.frame = widget.frame;
+  @override
+  void dispose() {
+    _dry.dispose();
+    super.dispose();
+  }
+
+  /// Publishes the surface size and the frame in effect to the controller
+  /// (grading and the capability probe read them).
+  void _publish(Size size) {
+    widget.controller
+      ..surfaceWidth = size.width
+      ..surfaceHeight = size.height
+      ..frame = widget.frame ?? LessonFrame.fitted(size.width, size.height);
   }
 
   @override
   Widget build(BuildContext context) {
-    _game.glyphDirection = widget.glyphDirection ?? Directionality.maybeOf(context) ?? TextDirection.ltr;
+    final direction = widget.glyphDirection ?? Directionality.maybeOf(context) ?? TextDirection.ltr;
     return Semantics(
       label: widget.semanticsLabel,
       container: true,
@@ -111,7 +115,28 @@ class _InkSurfaceState extends State<InkSurface> {
               (_) {},
             ),
           },
-          child: RepaintBoundary(child: GameWidget<InkGame>(game: _game)),
+          child: LayoutBuilder(builder: (context, constraints) {
+            _publish(constraints.biggest);
+            return Stack(fit: StackFit.expand, children: [
+              RepaintBoundary(
+                child: CustomPaint(
+                  painter: GuidePainter(
+                    guide: widget.guide,
+                    guideColor: widget.guideColor,
+                    frame: widget.frame,
+                    traceGlyph: widget.traceGlyph,
+                    glyphStyle: widget.glyphStyle,
+                    glyphDirection: direction,
+                  ),
+                ),
+              ),
+              RepaintBoundary(
+                child: CustomPaint(
+                  painter: InkPainter(controller: widget.controller, brush: widget.brush, cache: _dry),
+                ),
+              ),
+            ]);
+          }),
         ),
       ),
     );

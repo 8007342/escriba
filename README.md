@@ -5,8 +5,9 @@ escriba.tlatoani.net
 A web application to learn to write using 2-in-1 tablets and stylus input:
 practice handwriting in foreign alphabets on a notepad lying on a wooden desk.
 It is a Flutter web PWA (installable, offline-capable via Flutter's service
-worker) using the [Flame](https://flame-engine.org) engine for the writing
-canvas.
+worker). Everything, the writing surface included, is painted with
+Flutter `CustomPainter`s that repaint only on change, so an idle page renders
+no frames.
 
 Status: first learning runtime. A baseline calibration, then interleaved
 letter practice across the default target scripts (Arabic, Russian Cyrillic,
@@ -35,7 +36,7 @@ lib/
   content/             content catalog and pack loader (assets/content)
   learning/            mastery, FSRS scheduling, session planner, unlocks
   grading/             handwriting grader (legibility, stroke order, quality, preference)
-  ink/                 stroke capture (Listener input, palm rejection) and the Flame ink surface
+  ink/                 stroke capture (Listener input, palm rejection) and the ink surface (CustomPaint layers)
   storage/             local repository (IndexedDB / memory), export and erase
 tool/
   content/ refs/       Lua tools that build the content packs and stroke references
@@ -43,14 +44,18 @@ tool/
   ux_shots/            renders docs/ux screenshots
 ```
 
-### Why Flame only for the canvas
+### Why no game loop
 
-The writing surface will become a real-time scene (live ink with pressure,
-guide glyphs, stroke-order animation, feedback effects), which suits Flame's
-game loop and component tree. The chrome around it (desk, notepad, sticky
-notes) is static layout, so it stays plain Flutter widgets with
+The writing surface was first a Flame game, but a game loop renders every
+frame even when nothing moves; with several writing slots on a page a
+software-rendered browser fell to about 1 fps. The surface is now two
+`CustomPaint` layers in `RepaintBoundary`s: guides that repaint only when
+their settings change, and ink (a cached `Picture` of finished strokes plus
+the wet stroke) that repaints only when the `InkController` notifies. The
+chrome around it (desk, notepad, sticky notes) is plain Flutter widgets with
 `CustomPainter`s: simpler, responsive, and accessible (the notes are semantic
-buttons). Everything is painted procedurally; there are no image assets.
+buttons). `test/perf/idle_frames_test.dart` checks that every section settles
+to zero scheduled frames. Everything is painted procedurally; there are no image assets.
 
 ## Deploy
 

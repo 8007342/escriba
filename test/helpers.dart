@@ -19,7 +19,7 @@ Future<NotebookViewModels> pumpApp(WidgetTester tester, Size size, {bool reduceM
   }
   final vms = mockViewModels();
   await tester.pumpWidget(EscribaApp(viewModels: vms));
-  // The Flame game loop never settles, so pump fixed frames.
+  // A short fixed pump; tests that need it call pumpAndSettle.
   await tester.pump(const Duration(milliseconds: 100));
   return vms;
 }

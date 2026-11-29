@@ -53,13 +53,13 @@ A `Listener` wrapping the surface receives every `PointerEvent`. Flutter web alr
 
 *Alternative:* Flame's `DragCallbacks`. They drop the pointer kind and pressure. *Alternative:* a native `<canvas>` with JS events. Lower latency, but it means a second rendering stack; deferred.
 
-### D3. Rendering: Flame draws, a model holds the ink
+### D3. Rendering: painters draw, a model holds the ink
 
-The `InkController` (a ChangeNotifier) owns the attempt's strokes. A Flame `InkComponent` renders two layers:
+The `InkController` (a ChangeNotifier) owns the attempt's strokes. An `InkPainter` (a `CustomPainter` with `repaint: controller`) renders two layers:
 - a **dry layer**: finished strokes, cached as a `Picture`;
-- a **wet layer**: the active stroke, redrawn every frame.
+- a **wet layer**: the active stroke, redrawn on every new sample.
 
-Flame also renders guides (rules, box, faint model, the 米字格 grid for Han) and the stroke-order demo animations. Those animations are the reason Flame stays.
+A separate `GuidePainter` renders the guides (rules, box, faint model, the 米字格 grid for Han); the stroke-order demo is a `CustomPainter` driven by an `AnimationController`. *Revised:* the first version used a Flame `GameWidget` per slot; its game loop rendered every frame even when idle, which dropped a software-rendered browser to ~1 fps. Nothing renders unless input or an animation is active (regression test: `test/perf/idle_frames_test.dart`).
 
 Brushes implement one interface:
 - **pressure pen**: a perfect-freehand-style outline, from the `perfect_freehand` package (MIT) or a small port;

@@ -1,0 +1,77 @@
+// Regression: once the app settles, no frames stay scheduled (idle = zero
+// frames). Before the fix every writing slot was a Flame GameWidget whose
+// game loop ticked forever, so pumpAndSettle timed out and a software-
+// rendered browser repainted the whole notebook every frame (~1 fps).
+
+import 'package:escriba/app/section.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/scheduler.dart';
+import 'package:flutter/widgets.dart' hide Baseline;
+import 'package:flutter_test/flutter_test.dart';
+
+import '../app/app_helpers.dart';
+import '../helpers.dart' show loadUiFonts;
+
+const ipad = Size(1366, 1024);
+const ipadAir = Size(1194, 834);
+const phone = Size(390, 844);
+
+/// Settles, then checks nothing more is scheduled and nothing repaints.
+Future<void> expectIdle(WidgetTester tester, String where) async {
+  await tester.pumpAndSettle(const Duration(milliseconds: 100), EnginePhase.sendSemanticsUpdate, const Duration(seconds: 20));
+  expect(SchedulerBinding.instance.hasScheduledFrame, isFalse, reason: '$where: a frame is still scheduled');
+  expect(SchedulerBinding.instance.transientCallbackCount, 0, reason: '$where: a ticker is still running');
+  // Nothing repaints on an idle frame.
+  var paints = 0;
+  debugOnProfilePaint = (_) => paints++;
+  debugProfilePaintsEnabled = true;
+  try {
+    tester.binding.scheduleFrame();
+    await tester.pump(const Duration(milliseconds: 16));
+  } finally {
+    debugProfilePaintsEnabled = false;
+    debugOnProfilePaint = null;
+  }
+  expect(paints, 0, reason: '$where: $paints render objects repainted on an idle frame');
+}
+
+Future<void> openSection(WidgetTester tester, Section s) async {
+  await tester.tap(find.byKey(Key('tab-${s.name}')));
+  await tester.pumpAndSettle(const Duration(milliseconds: 100), EnginePhase.sendSemanticsUpdate, const Duration(seconds: 20));
+}
+
+void main() {
+  setUpAll(() async {
+    await loadUiFonts();
+    await testCatalog();
+  });
+
+  for (final size in [ipad, ipadAir, phone]) {
+    testWidgets('idle calibration page schedules no frames at $size', (tester) async {
+      final s = await testServices(grader: FakeGrader());
+      await pumpReal(tester, size, s);
+      expect(find.byKey(const Key('calibration')), findsOneWidget);
+      await expectIdle(tester, 'calibration');
+    });
+
+    testWidgets('every section is idle once settled at $size', (tester) async {
+      final s = await testServices(grader: FakeGrader(), profile: calibratedProfile(targets: ['cyrl', 'arab']));
+      await pumpReal(tester, size, s);
+      await expectIdle(tester, 'practice card');
+      for (final sec in [...Section.values.skip(1), Section.practice]) {
+        await openSection(tester, sec);
+        await expectIdle(tester, sec.name);
+      }
+    });
+  }
+
+  testWidgets('a graded attempt leaves the page idle', (tester) async {
+    final s = await testServices(grader: FakeGrader(), profile: calibratedProfile(targets: ['cyrl']));
+    await pumpReal(tester, ipad, s);
+    await expectIdle(tester, 'card');
+    await writeStroke(tester, strokeIn(tester, const Key('slot-target')), start: Duration.zero);
+    await expectIdle(tester, 'after a stroke');
+    await tester.tap(find.byKey(const Key('practice-check')));
+    await expectIdle(tester, 'after grading');
+  });
+}

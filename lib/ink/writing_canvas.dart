@@ -8,10 +8,8 @@ import 'render/brushes.dart';
 /// The writing area on the Practice page: an [InkSurface] in a bordered,
 /// rounded frame.
 ///
-/// Why Flame here (and only here): the writing surface is a real-time scene
-/// (live ink, guide glyphs, stroke-order animations, feedback effects),
-/// which is what a game loop and component tree are good at. The
-/// surrounding chrome stays plain Flutter widgets.
+/// The surface paints with CustomPainters that repaint only when the ink
+/// or the guides change (no game loop), so an idle page renders no frames.
 ///
 /// Pass a [controller] to read the strokes or wire Undo/Clear buttons;
 /// without one the canvas owns a private controller.
