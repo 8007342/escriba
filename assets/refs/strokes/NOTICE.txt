@@ -1,0 +1,2 @@
+Reference medians for the Han basic strokes, drawn for escriba by
+tool/refs/basic_strokes.lua (no upstream data). Same licence as escriba.

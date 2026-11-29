@@ -162,9 +162,17 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     _demo = null;
   }
 
-  void _advance() {
+  void _advance() => _show(_planner?.next());
+
+  /// Shows [c] as the current card (tests: present any catalog item).
+  @visibleForTesting
+  void present(learning.Card c) {
+    _show(c);
+    notifyListeners();
+  }
+
+  void _show(learning.Card? c) {
     _clearCard();
-    final c = _planner?.next();
     if (c != null) {
       _card = c;
       _item = s.catalog.item(c.itemId);
@@ -286,11 +294,13 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
       _calIndex = 0;
       _calSamples.clear();
       // Notifies: the session starts.
-      s.saveBaseline(b).then(
-        (_) => E2e.log(
-          'calibration stored lpm=${b.lettersPerMinute.toStringAsFixed(1)} sps=${b.secondsPerStroke.toStringAsFixed(2)}',
-        ),
-      );
+      s
+          .saveBaseline(b)
+          .then(
+            (_) => E2e.log(
+              'calibration stored lpm=${b.lettersPerMinute.toStringAsFixed(1)} sps=${b.secondsPerStroke.toStringAsFixed(2)}',
+            ),
+          );
       return;
     }
     notifyListeners();

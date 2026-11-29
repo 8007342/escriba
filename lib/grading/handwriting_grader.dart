@@ -65,25 +65,49 @@ class HandwritingGrader {
 }
 
 /// Loads bundled reference strokes from `assets/refs/<set>/<codepoint>.json`
-/// (sets: `han` = Make Me a Hanzi, `kanji` and `kana` = KanjiVG).
+/// (sets: `han` = Make Me a Hanzi, `kanji` and `kana` = KanjiVG, `strokes` =
+/// the Han basic strokes).
+///
+/// Each set's `index.json` lists its glyphs; a glyph not listed there is not
+/// requested at all. Any failure (missing file, a server answering a missing
+/// path with an HTML page, malformed JSON) means "no reference", never an
+/// error: on the web a missing asset can come back as a 200 page whose
+/// decoding throws a FormatException, not a FlutterError.
 class RefGlyphLoader {
   RefGlyphLoader({AssetBundle? bundle}) : _bundle = bundle ?? rootBundle;
 
   final AssetBundle _bundle;
   final Map<String, RefGlyph?> _cache = {};
+  final Map<String, Future<Set<String>?>> _index = {};
 
   static String assetPath(String set, String glyph) =>
       'assets/refs/$set/${glyph.runes.first.toRadixString(16).padLeft(4, '0')}.json';
+
+  /// Glyphs listed in the set's index (null: no readable index).
+  Future<Set<String>?> _glyphs(String set) => _index.putIfAbsent(set, () async {
+    try {
+      final j = jsonDecode(await _bundle.loadString('assets/refs/$set/index.json', cache: false));
+      return {for (final g in (j as Map)['glyphs'] as List) g as String};
+    } catch (_) {
+      return null;
+    }
+  });
 
   /// Returns null when no reference exists (order is then not graded).
   Future<RefGlyph?> load(String set, String glyph) async {
     final key = '$set/$glyph';
     if (_cache.containsKey(key)) return _cache[key];
+    if (glyph.isEmpty) return null;
     RefGlyph? ref;
-    try {
-      ref = RefGlyph.fromJson(jsonDecode(await _bundle.loadString(assetPath(set, glyph))) as Map<String, dynamic>);
-    } on FlutterError {
-      ref = null;
+    final listed = await _glyphs(set);
+    if (listed == null || listed.contains(glyph)) {
+      try {
+        final j = jsonDecode(await _bundle.loadString(assetPath(set, glyph), cache: false));
+        ref = RefGlyph.fromJson(j as Map<String, dynamic>);
+        if (ref.glyph != glyph || ref.strokes.isEmpty) ref = null;
+      } catch (_) {
+        ref = null;
+      }
     }
     return _cache[key] = ref;
   }

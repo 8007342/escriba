@@ -17,8 +17,7 @@ import 'package:flutter_test/flutter_test.dart';
 Catalog? _catalog;
 
 /// The bundled catalog, read from disk (call from setUpAll).
-Future<Catalog> testCatalog() async =>
-    _catalog ??= await Catalog.load((f) => File('assets/content/$f').readAsString());
+Future<Catalog> testCatalog() async => _catalog ??= await Catalog.load((f) => File('assets/content/$f').readAsString());
 
 /// Reference strokes read from disk for [glyphs] (call from setUpAll).
 Map<String, RefGlyph> loadRefs(List<String> glyphs, {String set = 'han'}) => {
@@ -64,13 +63,15 @@ class FakeGrader {
 
 const testBaseline = Baseline(lettersPerMinute: 40, secondsPerStroke: 0.5);
 
-/// Services over the bundled catalog and a fresh [MemoryRepository].
+/// Services over the bundled catalog and a fresh [MemoryRepository]
+/// ([refFinder]: a real reference loader instead of the [refs] map).
 Future<AppServices> testServices({
   FakeGrader? grader,
   Map<String, RefGlyph> refs = const {},
   Profile? profile,
   Repository? repo,
   bool persistent = true,
+  RefFinder? refFinder,
 }) async {
   installScriptFonts();
   final r = repo ?? MemoryRepository();
@@ -81,7 +82,7 @@ Future<AppServices> testServices({
     repo: r,
     persistent: persistent,
     grade: (grader ?? FakeGrader()).grade,
-    refs: (glyph, sets) async => refs[glyph],
+    refs: refFinder ?? (glyph, sets) async => refs[glyph],
   );
 }
 

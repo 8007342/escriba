@@ -67,6 +67,7 @@ flutter:
     - assets/refs/han/
     - assets/refs/kanji/
     - assets/refs/kana/
+    - assets/refs/strokes/
   # Handwriting UI fonts (OFL, subsetted; see assets/fonts/ui/SOURCES.txt).
   fonts:
     - family: Kalam
