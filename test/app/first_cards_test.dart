@@ -57,6 +57,20 @@ void main() {
     });
   }
 
+  testWidgets('a fresh session with the seven default targets introduces four scripts in turn', (tester) async {
+    final s = await testServices(refFinder: webLoader().find, profile: calibratedProfile());
+    final vms = await pumpReal(tester, ipad, s);
+    final p = vms.practice as PracticeController;
+    final scripts = <String>[];
+    for (var i = 0; i < 8; i++) {
+      scripts.add(p.plannerCard!.script);
+      p.next();
+      await settle(tester, 'card $i');
+    }
+    expect(scripts.take(4).toSet(), hasLength(4), reason: '$scripts');
+    expect(scripts.toSet(), hasLength(4), reason: 'the adult limit admits 4 scripts: $scripts');
+  });
+
   testWidgets('the first three items of every pack show without exceptions', (tester) async {
     final s = await testServices(refFinder: webLoader().find, profile: calibratedProfile());
     final vms = await pumpReal(tester, ipad, s);

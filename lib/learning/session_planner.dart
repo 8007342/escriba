@@ -66,9 +66,19 @@ class _Cand {
 /// 3. New items need: fewer than the per-session limit introduced, every
 ///    item still learning at session start now acquired, recent recall
 ///    accuracy ≥ 85%, no due reviews left, and the stop-new rule not hit.
+///    The remaining new-item slots are spread over the active scripts one
+///    at a time, the script with the fewest items introduced so far (ever,
+///    this session included) first, ties in target order. With fewer slots
+///    than scripts, each script gets at most one new item and the scripts
+///    left out come first in the next session, so new items rotate through
+///    all targets across sessions.
 /// 4. Scripts rotate round-robin; no script gets a third consecutive card
-///    while another script has a candidate. A learning item waits for
-///    other cards in between (2 before a recall, so recalls interleave).
+///    while another script has a candidate. Without due reviews the
+///    rotation is over scripts, not kinds: each script in turn gives its
+///    next learning card, else its new item, so every script with a card
+///    available takes part instead of the first introduced ones cycling
+///    their ladders. A learning item waits for other cards in between (2
+///    before a recall, so recalls interleave).
 /// 5. Once ≥ 5 graded attempts are in and session accuracy is below 70%,
 ///    new items stop and the session switches to a closing run of the
 ///    easiest known items, ending after a legible one.
@@ -330,19 +340,50 @@ class SessionPlanner {
     if (forPlan ? !_gatesOpen(assumeProgress: true) : hasReviews || !_gatesOpen()) {
       out.removeWhere((c) => c.kind == _Kind.fresh);
     } else {
-      // Per script, only the next items in teaching order, up to the
-      // remaining limit.
-      final room = config.newItemsPerSession(profile) - _introduced.length;
-      final perScript = <String, int>{};
-      out.removeWhere((c) {
-        if (c.kind != _Kind.fresh) return false;
-        final n = (perScript[c.item.script] ?? 0) + 1;
-        perScript[c.item.script] = n;
-        return n > room;
-      });
+      final keep = _freshAllowed(out.where((c) => c.kind == _Kind.fresh));
+      out.removeWhere((c) => c.kind == _Kind.fresh && !keep.contains(c));
     }
     return out;
   }
+
+  /// The new items the remaining slots go to: one slot at a time to the
+  /// script with the fewest introduced items (ties: target order), each
+  /// taking its next item in teaching order.
+  Set<_Cand> _freshAllowed(Iterable<_Cand> fresh) {
+    final room = config.newItemsPerSession(profile) - _introduced.length;
+    final queues = <String, List<_Cand>>{};
+    for (final c in fresh) {
+      (queues[c.item.script] ??= []).add(c);
+    }
+    final active = _activeScripts;
+    final count = {for (final s in queues.keys) s: introducedIn(s)};
+    final keep = <_Cand>{};
+    for (var k = 0; k < room; k++) {
+      String? best;
+      for (final s in queues.keys) {
+        if (queues[s]!.isEmpty) continue;
+        if (best == null ||
+            count[s]! < count[best]! ||
+            count[s] == count[best] && active.indexOf(s) < active.indexOf(best)) {
+          best = s;
+        }
+      }
+      if (best == null) break;
+      keep.add(queues[best]!.removeAt(0));
+      count[best] = count[best]! + 1;
+    }
+    return keep;
+  }
+
+  /// Items of [script] introduced so far: with a state past new, or
+  /// introduced this session.
+  int introducedIn(String script) => {
+        for (final i in _byScript[script] ?? const <LearningItem>[])
+          if (_introduced.contains(i.stateKey) ||
+              (_states[i.stateKey]?.state ?? MasteryState.newItem) !=
+                  MasteryState.newItem)
+            i.stateKey
+      }.length;
 
   int _cardsSince(String key) {
     final i = _issuedKeys.lastIndexOf(key);
@@ -376,6 +417,14 @@ class SessionPlanner {
 
     // Passes: strict, then relax readiness, then relax interleaving.
     for (final pass in [0, 1, 2]) {
+      if (!hasReview) {
+        // Script-major: each script in turn, its learning card before its
+        // new item.
+        final pick = _pickRoundRobin(
+            cands.where((c) => pass >= 1 || _ready(c)), pass >= 2);
+        if (pick != null) return _toCard(pick);
+        continue;
+      }
       for (final kind in order) {
         final pick = _pickRoundRobin(cands.where((c) =>
             c.kind == kind && (pass >= 1 || _ready(c))), pass >= 2);
@@ -403,6 +452,7 @@ class SessionPlanner {
 
   _Cand _best(List<_Cand> l) {
     int cmp(_Cand a, _Cand b) {
+      if (a.kind != b.kind) return a.kind.index.compareTo(b.kind.index);
       switch (a.kind) {
         case _Kind.review:
           final da = _states[a.item.stateKey]!.due!;

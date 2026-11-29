@@ -42,11 +42,15 @@ Review timing SHALL use a spaced-repetition algorithm (FSRS) with a target reten
 - **THEN** its next review is scheduled sooner than if it had passed
 
 ### Requirement: New-item limits
-A session SHALL introduce at most 4 new items for adult profiles (configurable 3–5) and 2–3 for child profiles. New items SHALL be introduced only when the previous new batch is acquired, recent recall accuracy is at least 85%, and no overdue reviews remain.
+A session SHALL introduce at most 4 new items for adult profiles (configurable 3–5) and 2–3 for child profiles. New items SHALL be introduced only when the previous new batch is acquired, recent recall accuracy is at least 85%, and no overdue reviews remain. The slots SHALL be spread over the target scripts one at a time, fewest items introduced first, so that with more targets than slots the scripts left out get the next session's new items.
 
 #### Scenario: Backlog blocks new items
 - **WHEN** the learner has overdue reviews
 - **THEN** the session presents reviews and no new items
+
+#### Scenario: More targets than new-item slots
+- **WHEN** an adult with seven targets finishes a first session that introduced one item in four scripts
+- **THEN** the next session introduces its first new items in the three scripts left out
 
 ### Requirement: Drop back
 Two consecutive illegible recalls of an item SHALL return it to the cover-write-compare level. Three failures within 7 days SHALL return it to the copy level.

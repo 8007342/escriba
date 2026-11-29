@@ -26,11 +26,15 @@ The learner SHALL write the known glyph and then the target glyph on the ruled l
 - **AND** it shows two writing slots, labelled for Latin and for Cyrillic
 
 ### Requirement: Interleaved target scripts
-Consecutive cards SHALL rotate among the selected target scripts, so that a session interleaves scripts and does not block on one, unless the learner pins a single script.
+Consecutive cards SHALL rotate among the selected target scripts, so that a session interleaves scripts and does not block on one, unless the learner pins a single script. The rotation SHALL be over every script that has a card available (a learning item or a new item it may introduce), not only over the scripts whose items were introduced first.
 
 #### Scenario: Seven targets selected
 - **WHEN** a session presents eight cards with seven targets selected
 - **THEN** no target script appears on more than two consecutive cards
+
+#### Scenario: Fresh learner with seven targets
+- **WHEN** a new adult learner with seven targets starts the first session
+- **THEN** the first four cards introduce one item in each of four different scripts, and the session keeps rotating among those four
 
 ### Requirement: Assistance ladder
 A new glyph SHALL progress through the assistance levels demo → trace → copy → cover-write-compare → recall:

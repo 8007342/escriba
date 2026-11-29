@@ -120,7 +120,7 @@ The matcher assigns each learner stroke to a reference stroke with a Hungarian a
   - Only recall-level attempts feed FSRS; trace and copy attempts feed the ladder.
 - **Session planner**:
   - pulls due reviews first, then learning items, then new items (subject to the limits);
-  - interleaves target scripts round-robin with a no-more-than-two-in-a-row constraint;
+  - interleaves target scripts round-robin over every script with a card available (learning before new within a script), with a no-more-than-two-in-a-row constraint, and spreads new-item slots one per script, fewest introduced first, so targets left out get the next session's new items;
   - keeps at least 70% review when reviews are available;
   - applies the stop-new-items rule when session accuracy falls below 70%.
 
