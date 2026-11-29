@@ -5,3 +5,4 @@ library;
 export 'grading_core.dart';
 export 'handwriting_grader.dart';
 export 'render/reference_renderer.dart';
+export 'word_grader.dart';

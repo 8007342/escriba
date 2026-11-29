@@ -88,11 +88,14 @@ Future<AppServices> testServices({
         t: learning.ScriptProficiency.fromReport(t, learning.SelfReport.never).toJson(),
     });
   }
+  final g = grader ?? FakeGrader();
   return AppServices.open(
     catalog: await testCatalog(),
     repo: r,
     persistent: persistent,
-    grade: (grader ?? FakeGrader()).grade,
+    grade: g.grade,
+    gradeWord: ({required strokes, required frame, required word, required style, styleKey, script}) =>
+        g.grade(strokes: strokes, frame: frame, glyph: word, style: style, styleKey: styleKey),
     refs: refFinder ?? (glyph, sets) async => refs[glyph],
   );
 }

@@ -287,6 +287,27 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     notifyListeners();
   }
 
+  /// Tests: records [c] as written (legible or not) at a quick pace and
+  /// moves on, as a checked attempt followed by "next" would.
+  @visibleForTesting
+  void recordForTest(learning.Card c, {required bool legible}) {
+    final planner = _planner!;
+    planner.recordOutcome(learning.AttemptOutcome(
+      itemId: c.itemId,
+      script: c.script,
+      level: c.assistance,
+      legible: legible,
+      shapeScore: 0.9,
+      duration: const Duration(milliseconds: 800),
+      at: s.clock(),
+    ));
+    unawaited(_persist(planner));
+    _done++;
+    if (c.isWord) _roundWords++;
+    _advance();
+    notifyListeners();
+  }
+
   @override
   void dontKnow() {
     final c = _card, planner = _planner;
@@ -582,16 +603,25 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
               ?s.catalog.falseFriendOf(item)?.glyph,
             ];
       final ref = item != null && _refStrokes?.glyph == item.glyph ? _refStrokes : null;
-      final a = await s.grade(
-        strokes: gradingStrokes(ink),
-        frame: gradingFrame(frame),
-        glyph: glyph,
-        style: TextStyle(fontFamily: style.fontFamily, fontSize: frame.unit),
-        confusables: confusables,
-        styleKey: style.id,
-        profile: StyleProfile.defaultFor(info.gradingKey),
-        reference: ref,
-      );
+      final a = word != null
+          ? await s.gradeWord(
+              strokes: gradingStrokes(ink),
+              frame: gradingFrame(frame),
+              word: glyph,
+              style: TextStyle(fontFamily: style.fontFamily, fontSize: frame.unit),
+              styleKey: style.id,
+              script: StyleProfile.defaultFor(info.gradingKey).script,
+            )
+          : await s.grade(
+              strokes: gradingStrokes(ink),
+              frame: gradingFrame(frame),
+              glyph: glyph,
+              style: TextStyle(fontFamily: style.fontFamily, fontSize: frame.unit),
+              confusables: confusables,
+              styleKey: style.id,
+              profile: StyleProfile.defaultFor(info.gradingKey),
+              reference: ref,
+            );
       if (!identical(c, _card)) return;
       final now = s.clock();
       final duration = writingTime(ink);
@@ -668,7 +698,9 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   @override
   List<StyleSampleView> get styles {
     final c = _card;
-    if (c == null) return const [];
+    if (c == null || _view == null) return const [];
+    // Recall: the samples would show the answer before it is written.
+    if (_view!.hidesModel && _feedback == null) return const [];
     final t = _view!.target;
     return [
       for (final st in ScriptInfo.of(c.script).styles)

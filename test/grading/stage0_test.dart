@@ -6,6 +6,7 @@ import 'package:escriba/grading/input.dart';
 import 'package:escriba/grading/reference_mask.dart';
 import 'package:escriba/grading/render/reference_renderer.dart';
 import 'package:escriba/grading/stage0.dart';
+import 'package:escriba/grading/word_grader.dart';
 import 'package:flutter/painting.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -115,6 +116,44 @@ void main() {
       final other = verifier.assess(skeletonToCanvasStrokes(i, latinFrame), latinFrame, zhe, []);
       report('Ж target, И written', other);
       expect(other.legible, isFalse);
+    });
+  });
+
+  testWidgets('words are graded as one shape in a wide frame (design D12)', (tester) async {
+    await tester.runAsync(() async {
+      await loadGradingFonts();
+      // The word slot's frame: as wide as the word needs, one em high.
+      const frame = GradingFrame(box: GRect.fromLTWH(0, 0, 420, 160), baselineY: 120, unit: 112);
+      Future<ReferenceMask> word(String w) =>
+          renderer.render(w, const TextStyle(fontFamily: latinCyrillicFamily), frame);
+      final words = WordGrader(renderer: renderer);
+      const style = TextStyle(fontFamily: latinCyrillicFamily);
+      Future<Assessment> grade(List<GradingStroke> s, String target) =>
+          words.grade(strokes: s, frame: frame, word: target, style: style, script: 'cyrl');
+      final mama = await word('мама');
+      for (var seed = 0; seed < 3; seed++) {
+        final a = await grade(skeletonToCanvasStrokes(mama, frame, perturb: jitter(seed, amount: 0.3)), 'мама');
+        report('мама correct #$seed', a);
+        expect(a.legible, isTrue);
+      }
+      // Written a little narrower than the font: stretched onto it.
+      final narrow = await grade(
+          skeletonToCanvasStrokes(mama, frame, perturb: jitter(4, scale: 0.9, amount: 0.3)), 'мама');
+      report('мама narrower', narrow);
+      expect(narrow.legible, isTrue);
+      for (final other in ['ЖИЖИ', 'мина', 'нама', 'мам']) {
+        final o = await word(other);
+        final wrong = await grade(skeletonToCanvasStrokes(o, frame), 'мама');
+        report('мама target, $other written', wrong);
+        expect(wrong.legible, isFalse, reason: other);
+      }
+      final rnd = math.Random(7);
+      final scribble = await grade(
+          canvasStrokes([
+            [for (var k = 0; k < 80; k++) [20 + rnd.nextDouble() * 380, 50 + rnd.nextDouble() * 80]],
+          ]),
+          'мама');
+      expect(scribble.legible, isFalse);
     });
   });
 

@@ -26,6 +26,16 @@ typedef GradeFn = Future<Assessment> Function({
   RefGlyph? reference,
 });
 
+/// Grades a written word (signature of `WordGrader.grade`).
+typedef GradeWordFn = Future<Assessment> Function({
+  required List<GradingStroke> strokes,
+  required GradingFrame frame,
+  required String word,
+  required TextStyle style,
+  String? styleKey,
+  String? script,
+});
+
 /// Finds reference strokes for a glyph in the given sets (null: none).
 typedef RefFinder = Future<RefGlyph?> Function(String glyph, List<String> sets);
 
@@ -58,11 +68,13 @@ class AppServices extends ChangeNotifier {
     required this.persistent,
     required GradeFn? grade,
     required RefFinder? refs,
+    GradeWordFn? gradeWord,
     DateTime Function()? clock,
   }) : clock = clock ?? DateTime.now {
     final grader = HandwritingGrader();
     _grader = grader;
     this.grade = grade ?? grader.grade;
+    this.gradeWord = gradeWord ?? WordGrader(renderer: grader.renderer, config: grader.config).grade;
     final loader = RefGlyphLoader();
     this.refs = refs ?? loader.find;
   }
@@ -75,6 +87,7 @@ class AppServices extends ChangeNotifier {
     bool persistent = true,
     GradeFn? grade,
     RefFinder? refs,
+    GradeWordFn? gradeWord,
     DateTime Function()? clock,
   }) async {
     final s = AppServices._(
@@ -83,6 +96,7 @@ class AppServices extends ChangeNotifier {
       persistent: persistent,
       grade: grade,
       refs: refs,
+      gradeWord: gradeWord,
       clock: clock,
     );
     await s._load();
@@ -96,6 +110,7 @@ class AppServices extends ChangeNotifier {
   final bool persistent;
   final DateTime Function() clock;
   late final GradeFn grade;
+  late final GradeWordFn gradeWord;
   late final RefFinder refs;
   HandwritingGrader? _grader;
 

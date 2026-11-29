@@ -24,32 +24,38 @@ class ReferenceMaskRenderer {
 
   /// The cache key: frame geometry is expressed relative to the grid so
   /// equivalent frames at different canvas sizes share an entry.
-  static String cacheKey(String glyph, String styleKey, GradingFrame frame) {
+  static String cacheKey(String glyph, String styleKey, GradingFrame frame, {GRect? layoutBox}) {
     final m = GridMapping(frame);
     String r(double v) => v.toStringAsFixed(2);
+    final layout = layoutBox == null ? '' : '|${r(m.gx(layoutBox.centerX))}';
     return '$glyph|$styleKey|${r(frame.unit * m.scale)}|${r(m.gy(frame.baselineY))}|'
-        '${r(frame.box.width * m.scale)}x${r(frame.box.height * m.scale)}';
+        '${r(frame.box.width * m.scale)}x${r(frame.box.height * m.scale)}$layout';
   }
 
   /// Returns the cached reference or renders it. [style] supplies the font
   /// family (and weight); its size is replaced by `frame.unit`.
-  Future<ReferenceMask> render(String glyph, TextStyle style, GradingFrame frame, {String? styleKey}) {
-    final key = cacheKey(glyph, styleKey ?? style.fontFamily ?? 'default', frame);
+  ///
+  /// [layoutBox]: the text is centred in this box instead of `frame.box`
+  /// (a window of a word: the grid covers [frame], the word sits where the
+  /// whole word's frame puts it).
+  Future<ReferenceMask> render(String glyph, TextStyle style, GradingFrame frame, {String? styleKey, GRect? layoutBox}) {
+    final key = cacheKey(glyph, styleKey ?? style.fontFamily ?? 'default', frame, layoutBox: layoutBox);
     final hit = _cache.remove(key);
     if (hit != null) {
       _cache[key] = hit; // LRU: move to the end
       return hit;
     }
     if (_cache.length >= maxEntries) _cache.remove(_cache.keys.first);
-    final f = _render(glyph, style, frame, styleKey ?? style.fontFamily ?? 'default');
+    final f = _render(glyph, style, frame, styleKey ?? style.fontFamily ?? 'default', layoutBox);
     _cache[key] = f;
     return f;
   }
 
   void clear() => _cache.clear();
 
-  Future<ReferenceMask> _render(String glyph, TextStyle style, GradingFrame frame, String styleKey) async {
-    final hi = await renderGlyphMask(glyph, style, frame, alphaThreshold: alphaThreshold, factor: kHiResFactor);
+  Future<ReferenceMask> _render(String glyph, TextStyle style, GradingFrame frame, String styleKey, GRect? layoutBox) async {
+    final hi = await renderGlyphMask(glyph, style, frame,
+        alphaThreshold: alphaThreshold, factor: kHiResFactor, layoutBox: layoutBox);
     return ReferenceMask.fromMask(glyph, styleKey, downsample(hi, kHiResFactor), hiRes: hi);
   }
 }
@@ -63,6 +69,7 @@ Future<Mask> renderGlyphMask(
   GradingFrame frame, {
   int alphaThreshold = 100,
   int factor = 1,
+  GRect? layoutBox,
 }) async {
   final m = GridMapping(frame, size: kGridSize * factor);
   final recorder = ui.PictureRecorder();
@@ -77,7 +84,7 @@ Future<Mask> renderGlyphMask(
     textDirection: _direction(glyph),
   )..layout();
   final baseline = painter.computeDistanceToActualBaseline(TextBaseline.alphabetic);
-  painter.paint(canvas, Offset(frame.box.centerX - painter.width / 2, frame.baselineY - baseline));
+  painter.paint(canvas, Offset((layoutBox ?? frame.box).centerX - painter.width / 2, frame.baselineY - baseline));
   painter.dispose();
   final picture = recorder.endRecording();
   final image = await picture.toImage(m.size, m.size);
