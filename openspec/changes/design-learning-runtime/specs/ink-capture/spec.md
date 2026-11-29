@@ -68,7 +68,7 @@ The learner SHALL be able to undo the last stroke and clear the attempt before s
 - **THEN** two strokes remain, and the undo is recorded in the attempt log
 
 ### Requirement: Writing activity events
-The ink surface SHALL report each pen-down, pen-up, undo, clear and pen hover in its slot to the practice card as it happens, so that automatic checking can wait while the learner is still writing. While a pen hovers over the slot the pending check SHALL be held; when hover stops, the wait SHALL resume at no more than the complete wait. Devices without hover SHALL rely on the timers alone.
+The ink surface SHALL report each pen-down, pen-up, undo, clear and pen hover in its slot to the practice card as it happens, so that automatic checking can wait while the learner is still writing. While a pen hovers over the slot the pending check SHALL be held; when hover stops, the wait SHALL resume with the time it had left, and never less than the complete wait. Devices without hover SHALL rely on the timers alone.
 
 #### Scenario: Hovering pen holds the check
 - **WHEN** the learner lifts the pen after a stroke and keeps it hovering over the slot for three seconds while thinking
