@@ -75,12 +75,12 @@ void main() {
       final p = planner(clock, items: items);
       final cards = simulate(p, clock, 80);
       final news = cards.where((c) => c.isNew).toList();
-      expect(news.map((c) => c.itemId), [
+      expect(news.take(4).map((c) => c.itemId), [
         'arab-0',
         'cyrl-0',
         'hira-0',
         'kana-0',
-      ], reason: 'the 4 slots go to 4 scripts, first ones in target order');
+      ], reason: 'the first batch\'s 4 slots go to 4 scripts, first ones in target order');
       expect(
         cards.take(4).every((c) => c.isNew),
         isTrue,
@@ -88,7 +88,7 @@ void main() {
       );
       // Every introduced script keeps coming back: in each window of 6
       // cards, all four appear while their ladders last.
-      for (var i = 0; i + 6 <= 24; i++) {
+      for (var i = 0; i + 6 <= 18; i++) {
         expect(cards.skip(i).take(6).map((c) => c.script).toSet(), {
           'arab',
           'cyrl',
@@ -99,11 +99,21 @@ void main() {
       expect(maxConsecutiveSameScript(cards), lessThanOrEqualTo(2));
     });
 
-    test('the next session gives the new items to the scripts left out', () {
+    test('the next batch gives the new items to the scripts left out', () {
       final items = itemsFor(sevenTargets, 6);
       final clock = Clock(start);
       final p1 = planner(clock, items: items);
-      simulate(p1, clock, 80);
+      final news = simulate(p1, clock, 80).where((c) => c.isNew).map((c) => c.itemId).toList();
+      expect(news.length, greaterThan(4), reason: 'batches chain within the session');
+      expect(news.skip(4).take(3).toSet(), {
+        'hebr-0',
+        'deva-0',
+        'hans-0',
+      }, reason: 'fewest introduced first (0 for hebr/deva/hans), then target order');
+      expect(p1.states.keys.map((k) => k.split('-').first).toSet(), sevenTargets.toSet(),
+          reason: 'one session reaches all seven targets');
+
+      // A later session carries on with the scripts that have the fewest.
       clock.advance(const Duration(hours: 20));
       final p2 = SessionPlanner(
         itemsByScript: items,
@@ -114,18 +124,7 @@ void main() {
         sessionId: 'tomorrow',
         scheduler: testScheduler(),
       );
-      final news = simulate(p2, clock, 80).where((c) => c.isNew).map((c) => c.itemId).toSet();
-      expect(news, {
-        'hebr-0',
-        'deva-0',
-        'hans-0',
-        'arab-1',
-      }, reason: 'fewest introduced first (0 for hebr/deva/hans), then target order');
-      expect(
-        {...p1.states.keys, ...p2.states.keys}.map((k) => k.split('-').first).toSet(),
-        sevenTargets.toSet(),
-        reason: 'two sessions reach all seven targets',
-      );
+      expect(p2.next(), isNotNull);
     });
 
     test('two scripts and four slots: two new items each, alternating', () {
@@ -133,7 +132,7 @@ void main() {
       final clock = Clock(start);
       final p = planner(clock, items: items);
       final news = simulate(p, clock, 80).where((c) => c.isNew).map((c) => c.itemId).toList();
-      expect(news.toSet(), {'arab-0', 'arab-1', 'cyrl-0', 'cyrl-1'});
+      expect(news.take(4).toSet(), {'arab-0', 'arab-1', 'cyrl-0', 'cyrl-1'});
     });
 
     test('a pinned script gets every card', () {
@@ -146,22 +145,60 @@ void main() {
   });
 
   group('new items', () {
-    test('a fresh session introduces at most 4 new items (adult)', () {
+    /// Runs [n] all-legible cards; for every new card, the keys that were
+    /// introduced before it and not yet acquired.
+    List<(Card, Set<String>)> withOpenItems(SessionPlanner p, Clock clock, int n) {
+      final out = <(Card, Set<String>)>[];
+      final introduced = <String>{};
+      for (var i = 0; i < n; i++) {
+        final c = p.next();
+        if (c == null) break;
+        if (c.isNew) {
+          out.add((c, {for (final k in introduced) if (!(p.states[k]?.state.isAcquiredOrBetter ?? false)) k}));
+          introduced.add(c.itemId);
+        }
+        clock.advance(const Duration(seconds: 20));
+        p.recordOutcome(AttemptOutcome(
+            itemId: c.itemId,
+            script: c.script,
+            level: c.assistance,
+            legible: true,
+            shapeScore: 0.9,
+            duration: const Duration(milliseconds: 1500),
+            at: clock.t));
+      }
+      return out;
+    }
+
+    test('new items come in batches of 4 (adult); the next opens once they are acquired', () {
       final items = itemsFor(['arab', 'cyrl'], 10);
       final clock = Clock(start);
       final p = planner(clock, items: items);
-      final cards = simulate(p, clock, 80);
-      expect(cards.where((c) => c.isNew).length, 4);
-      expect(cards.first.isNew, isTrue);
-      expect(cards.first.assistance, Assistance.demo);
+      final news = withOpenItems(p, clock, 80);
+      expect(news.first.$1.assistance, Assistance.demo);
+      expect(news.take(4).every((e) => e.$2.length < 4), isTrue);
+      expect(news.length, greaterThan(4), reason: 'batches chain within a session');
+      expect(news[4].$2, isEmpty, reason: 'the second batch waits until the first is acquired');
+      expect(news.length, lessThanOrEqualTo(config.sessionNewItemsAdult));
     });
 
-    test('children get at most 2', () {
+    test('children: batches of 2, at most 4 new items per session', () {
       final items = itemsFor(['arab'], 10);
       final clock = Clock(start);
       final p = planner(clock, items: items, profile: LearnerProfile.child);
-      final cards = simulate(p, clock, 80);
-      expect(cards.where((c) => c.isNew).length, 2);
+      final news = withOpenItems(p, clock, 80);
+      expect(news.length, 4);
+      expect(news[2].$2, isEmpty);
+    });
+
+    test('a batch acquired with every first try legible grows by one', () {
+      final items = itemsFor(['arab'], 20);
+      final clock = Clock(start);
+      final p = planner(clock, items: items);
+      expect(p.batchSize, 4);
+      final news = withOpenItems(p, clock, 80);
+      expect(p.batchSize, greaterThan(4));
+      expect(news.length, greaterThan(8));
     });
 
     test('new items follow the teaching order', () {
@@ -169,7 +206,8 @@ void main() {
       final clock = Clock(start);
       final p = planner(clock, items: items);
       final news = simulate(p, clock, 80).where((c) => c.isNew).toList();
-      expect(news.map((c) => c.itemId), ['arab-0', 'arab-1', 'arab-2', 'arab-3']);
+      expect(news.map((c) => c.itemId), [for (var i = 0; i < news.length; i++) 'arab-$i']);
+      expect(news.length, greaterThanOrEqualTo(4));
     });
 
     test('a batch learned through the planner is acquired in the session', () {
@@ -181,7 +219,7 @@ void main() {
           .where((s) => s.state.isAcquiredOrBetter)
           .map((s) => s.key)
           .toSet();
-      expect(acquired, {'arab-0', 'arab-1', 'arab-2', 'arab-3'});
+      expect(acquired, containsAll({'arab-0', 'arab-1', 'arab-2', 'arab-3'}));
     });
 
     test('Scenario: a backlog blocks new items', () {
@@ -221,20 +259,35 @@ void main() {
 
     test('recent recall accuracy below 85% blocks new items', () {
       final items = itemsFor(['arab', 'cyrl'], 10);
-      // Recent recalls (in a script not practised today, so nothing is due
-      // in the session) are mostly illegible: 1 of 4.
-      var s = acquiredState('cyrl-0', start.subtract(const Duration(days: 20)));
-      for (var i = 0; i < 4; i++) {
-        s = s.record(
-            rec(Assistance.recall, start.subtract(Duration(days: 10 - i)),
-                legible: i == 0),
-            scheduler: testScheduler());
+      // Recent review recalls (in a script not practised today, so nothing
+      // is due in the session) are mostly illegible: 2 of 10.
+      ItemState reviews(int n) {
+        var s = acquiredState('cyrl-0', start.subtract(const Duration(days: 20)));
+        for (var i = 0; i < n; i++) {
+          s = s.record(
+              rec(Assistance.recall, start.subtract(Duration(days: 12 - i)),
+                  legible: i < 2),
+              scheduler: testScheduler());
+        }
+        return s;
       }
-      final states = {'cyrl-0': s};
+
+      // arab-0 was acquired yesterday: not due, so it can be practised early.
+      final known = acquiredState('arab-0', start.subtract(const Duration(days: 1)));
+      final states = {'cyrl-0': reviews(10), 'arab-0': known};
       expect(recentRecallAccuracy(states.values), lessThan(0.85));
       final clock = Clock(start);
       final p = planner(clock, items: items, states: states, targets: ['arab']);
-      expect(p.next(), isNull, reason: 'nothing due, new items gated');
+      final first = p.next()!;
+      expect(first.isNew, isFalse, reason: 'new items gated');
+      expect(first.purpose, CardPurpose.consolidation,
+          reason: 'practising known items (early reviews) is what reopens the gate');
+
+      // Fewer than 8 review recalls never block.
+      final few = {'cyrl-0': reviews(5)};
+      expect(recentRecallAccuracy(few.values, minRecalls: config.minRecallsForGate), isNull);
+      final p3 = planner(Clock(start), items: items, states: few, targets: ['arab']);
+      expect(p3.next()!.isNew, isTrue);
 
       // The same learner with good recent accuracy gets new items.
       final good = acquiredState('cyrl-0', start.subtract(const Duration(days: 1)));
@@ -393,16 +446,17 @@ void main() {
   });
 
   group('planned cards', () {
-    test('an all-legible session takes the planned number of cards', () {
+    test('the plan is the ladder work ahead; the queue goes on past it', () {
       for (final (scripts, acquired) in [(['cyrl'], 0), (['cyrl', 'arab'], 0), (['cyrl', 'arab'], 2), (sevenTargets, 2)]) {
         final items = itemsFor(scripts, 8);
         final clock = Clock(start);
         final p = planner(clock, items: items, states: dueStates(items, acquired));
         final planned = p.plannedCards;
-        expect(planned, lessThanOrEqualTo(config.maxSessionCards));
+        expect(planned, greaterThan(0));
         expect(planned, lessThan(config.maxSessionCards), reason: 'a short session is not shown as the cap');
         final cards = simulate(p, clock, 200);
-        expect(cards.length, planned, reason: '$scripts with $acquired due per script');
+        expect(cards.length, config.maxSessionCards,
+            reason: '$scripts with $acquired due per script: never empty before the cap');
         expect(p.plannedCards, cards.length);
       }
     });

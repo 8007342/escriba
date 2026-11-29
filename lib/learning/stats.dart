@@ -2,15 +2,18 @@ import 'assistance.dart';
 import 'item_state.dart';
 import 'models.dart';
 
-/// Legible share of the most recent [window] graded recalls across
-/// [states]; null when there are none yet.
-double? recentRecallAccuracy(Iterable<ItemState> states, {int window = 20}) {
+/// Legible share of the most recent [window] review and probe recalls
+/// across [states] (records flagged [AttemptRecord.gate]; acquisition-
+/// ladder recalls are left out); null while fewer than [minRecalls] are
+/// in.
+double? recentRecallAccuracy(Iterable<ItemState> states,
+    {int window = 20, int minRecalls = 1}) {
   final recalls = [
     for (final s in states)
       for (final r in s.recent)
-        if (r.level == Assistance.recall) r
+        if (r.level == Assistance.recall && r.gate) r
   ]..sort((a, b) => a.at.compareTo(b.at));
-  if (recalls.isEmpty) return null;
+  if (recalls.isEmpty || recalls.length < minRecalls) return null;
   final last = recalls.length <= window
       ? recalls
       : recalls.sublist(recalls.length - window);

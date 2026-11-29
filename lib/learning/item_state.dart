@@ -34,22 +34,50 @@ class ItemState {
 
   bool isDue(DateTime now) => card != null && !card!.due.isAfter(now.toUtc());
 
+  /// An item credited by the placement probe: acquired (placed), at recall,
+  /// with an FSRS card rated Good when the probe score was at least
+  /// [PacingConfig.placedGoodScore] (Hard otherwise) and due within
+  /// [PacingConfig.placedMaxDueDays].
+  factory ItemState.placed(String key, DateTime at,
+      {required double score,
+      required ReviewScheduler scheduler,
+      PacingConfig config = const PacingConfig()}) =>
+      ItemState(
+        key: key,
+        progress: MasteryProgress(
+            state: MasteryState.acquired,
+            level: Assistance.recall,
+            acquiredAt: at,
+            placed: true),
+        card: scheduler.placedCard(key, at,
+            good: score >= config.placedGoodScore,
+            maxDue: Duration(days: config.placedMaxDueDays)),
+      );
+
   /// Applies one attempt: updates the FSRS card when the attempt is a
   /// recall on an acquired (or just-acquired) item, then folds the attempt
   /// into the mastery state. Pure: returns a new state.
+  ///
+  /// The stored record is flagged for the recall-accuracy gate when it is
+  /// a recall of an item that was already acquired (a review) or a [probe].
   ItemState record(AttemptRecord r,
       {required ReviewScheduler scheduler,
-      PacingConfig config = const PacingConfig()}) {
-    var rec = r;
+      PacingConfig config = const PacingConfig(),
+      int rungSkip = 0,
+      bool probe = false}) {
+    var rec = r.level == Assistance.recall &&
+            (probe || progress.state.isAcquiredOrBetter)
+        ? r.withGate(true)
+        : r;
     var newCard = card;
     if (ReviewScheduler.feedsFsrs(r)) {
-      final tentative = stepMastery(progress, r, config: config);
+      final tentative = stepMastery(progress, rec, config: config, rungSkip: rungSkip);
       if (tentative.state.isAcquiredOrBetter) {
         newCard = scheduler.review(card ?? scheduler.newCard(key, r.at), r);
-        rec = r.withInterval(intervalDays(newCard));
+        rec = rec.withInterval(intervalDays(newCard));
       }
     }
-    final p = stepMastery(progress, rec, config: config);
+    final p = stepMastery(progress, rec, config: config, rungSkip: rungSkip);
     final keep = [...recent, rec];
     return ItemState(
       key: key,

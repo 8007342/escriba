@@ -55,9 +55,26 @@ class MasteryProgress {
     this.lastRecallRatios = const [],
     this.attempts = 0,
     this.legibleAttempts = 0,
+    this.rungFails = 0,
+    this.fastTrack = false,
+    this.fallback = Assistance.demo,
+    this.placed = false,
   });
 
   static const initial = MasteryProgress();
+
+  /// A new item introduced probe-first (mastery-pacing "Accelerated
+  /// acquisition"): it starts at recall and is acquired after
+  /// [PacingConfig.fastTrackRecalls] legible recalls; the first failure
+  /// sends it to [fallback] (demo for letters, copy for words) and the
+  /// normal ladder.
+  static MasteryProgress probeFirst({Assistance fallback = Assistance.demo}) =>
+      MasteryProgress(level: Assistance.recall, fastTrack: true, fallback: fallback);
+
+  /// A new word: written from its sound and meaning first (its letters are
+  /// acquired); a failure falls back to copying it.
+  static const wordStart = MasteryProgress(
+      level: Assistance.recall, fastTrack: true, fallback: Assistance.copy);
 
   final MasteryState state;
 
@@ -90,6 +107,20 @@ class MasteryProgress {
   final int attempts;
   final int legibleAttempts;
 
+  /// Illegible attempts at the current rung (reset on each rung change):
+  /// a rung skip needs a first-try pass.
+  final int rungFails;
+
+  /// Probe-first introduction in progress (see [probeFirst]).
+  final bool fastTrack;
+
+  /// Where a failed fast-track recall goes.
+  final Assistance fallback;
+
+  /// Acquired by placement and not yet verified by a review: a lapse on
+  /// that first review drops it to cover-write-compare at once.
+  final bool placed;
+
   MasteryProgress copyWith({
     MasteryState? state,
     Assistance? level,
@@ -107,6 +138,10 @@ class MasteryProgress {
     List<double>? lastRecallRatios,
     int? attempts,
     int? legibleAttempts,
+    int? rungFails,
+    bool? fastTrack,
+    Assistance? fallback,
+    bool? placed,
   }) =>
       MasteryProgress(
         state: state ?? this.state,
@@ -126,21 +161,35 @@ class MasteryProgress {
         lastRecallRatios: lastRecallRatios ?? this.lastRecallRatios,
         attempts: attempts ?? this.attempts,
         legibleAttempts: legibleAttempts ?? this.legibleAttempts,
+        rungFails: rungFails ?? this.rungFails,
+        fastTrack: fastTrack ?? this.fastTrack,
+        fallback: fallback ?? this.fallback,
+        placed: placed ?? this.placed,
       );
 
   /// Level of the next card in session [sessionId]: an item still learning
-  /// from an earlier session restarts its ladder at trace (acquisition
-  /// happens within one session), matching what [stepMastery] will do.
+  /// from an earlier session resumes one rung below the one it reached
+  /// (trace at the lowest, or trace when its last attempt at that rung
+  /// failed); the demo is not repeated and recall counts restart, matching
+  /// what [stepMastery] will do. A fast-track item stays at recall.
   Assistance levelForSession(String sessionId) =>
-      state == MasteryState.learning &&
-              ladderSession != sessionId &&
-              level != Assistance.demo
-          ? Assistance.trace
+      state == MasteryState.learning && ladderSession != sessionId
+          ? _resumeLevel
           : level;
+
+  Assistance get _resumeLevel {
+    if (level == Assistance.demo || fastTrack) return level;
+    if (rungFails > 0) return Assistance.trace;
+    return switch (level) {
+      Assistance.recall => Assistance.coverWriteCompare,
+      Assistance.coverWriteCompare => Assistance.copy,
+      _ => Assistance.trace,
+    };
+  }
 
   /// Resets the rung counters and moves to [level].
   MasteryProgress _rung(Assistance level) => copyWith(
-      level: level, traces: 0, copies: 0, coverWriteCompares: 0);
+      level: level, traces: 0, copies: 0, coverWriteCompares: 0, rungFails: 0);
 
   Map<String, dynamic> toJson() => {
         'state': state.jsonName,
@@ -160,6 +209,10 @@ class MasteryProgress {
         'lastRecallRatios': lastRecallRatios,
         'attempts': attempts,
         'legibleAttempts': legibleAttempts,
+        if (rungFails > 0) 'rungFails': rungFails,
+        if (fastTrack) 'fastTrack': true,
+        if (fastTrack) 'fallback': fallback.toJson(),
+        if (placed) 'placed': true,
       };
 
   factory MasteryProgress.fromJson(Map<String, dynamic> j) {
@@ -191,6 +244,12 @@ class MasteryProgress {
       ],
       attempts: n('attempts'),
       legibleAttempts: n('legibleAttempts'),
+      rungFails: n('rungFails'),
+      fastTrack: j['fastTrack'] as bool? ?? false,
+      fallback: j['fallback'] == null
+          ? Assistance.demo
+          : Assistance.fromJson(j['fallback'] as String),
+      placed: j['placed'] as bool? ?? false,
     );
   }
 }
@@ -198,10 +257,11 @@ class MasteryProgress {
 /// Replays an item's attempt history through the state machine.
 MasteryProgress replayMastery(Iterable<AttemptRecord> history,
     {PacingConfig config = const PacingConfig(),
-    MasteryProgress from = MasteryProgress.initial}) {
+    MasteryProgress from = MasteryProgress.initial,
+    int rungSkip = 0}) {
   var p = from;
   for (final r in history) {
-    p = stepMastery(p, r, config: config);
+    p = stepMastery(p, r, config: config, rungSkip: rungSkip);
   }
   return p;
 }
@@ -225,9 +285,18 @@ MasteryProgress replayMastery(Iterable<AttemptRecord> history,
 ///   ≤ 1.2, and the FSRS interval after the attempt ≥ 21 days. A fluent item
 ///   whose interval falls below 21 days (a lapse) returns to mastered.
 /// - **Drop back**: 2 consecutive illegible recalls → cover-write-compare;
-///   3 illegible recalls within 7 days → copy (takes precedence).
+///   3 illegible recalls within 7 days → copy (takes precedence). A placed
+///   item (acquired by the placement probe) drops to cover-write-compare on
+///   its first lapse.
+/// - **Accelerated acquisition** (mastery-pacing): with [rungSkip] > 0, a
+///   first-try trace or copy with shape ≥ 0.9 within 1.2× expected moves
+///   up [rungSkip] rungs at once (adults 2: trace → cover-write-
+///   compare, copy → recall; children 1: after one attempt). A fast-track item (introduced
+///   probe-first) is acquired after 2 legible recalls, 1 interleaved; its
+///   first failure sends it to its fallback rung. A ladder resumed in a
+///   later session starts one rung below the one reached.
 MasteryProgress stepMastery(MasteryProgress p, AttemptRecord r,
-    {PacingConfig config = const PacingConfig()}) {
+    {PacingConfig config = const PacingConfig(), int rungSkip = 0}) {
   if (r.level == Assistance.free) {
     return p.copyWith(
         attempts: p.attempts + 1,
@@ -243,28 +312,51 @@ MasteryProgress stepMastery(MasteryProgress p, AttemptRecord r,
     p = p.copyWith(state: MasteryState.learning, ladderSession: r.sessionId);
   } else if (p.state == MasteryState.learning &&
       p.ladderSession != r.sessionId) {
-    p = p
-        ._rung(p.level == Assistance.demo ? Assistance.demo : Assistance.trace)
-        .copyWith(
-            ladderSession: r.sessionId,
-            recalls: 0,
-            interleavedRecalls: 0,
-            consecutiveRecallFails: 0);
+    p = p._rung(p._resumeLevel).copyWith(
+        ladderSession: r.sessionId,
+        recalls: 0,
+        interleavedRecalls: 0,
+        consecutiveRecallFails: 0);
   }
 
   final atLevel = r.level == p.level;
+  final skip = rungSkip > 0 &&
+      atLevel &&
+      r.legible &&
+      p.rungFails == 0 &&
+      r.shapeScore >= config.rungSkipShape &&
+      r.timeRatio <= config.rungSkipTimeRatio;
+  Assistance up(Assistance from) {
+    const ladder = [
+      Assistance.trace,
+      Assistance.copy,
+      Assistance.coverWriteCompare,
+      Assistance.recall,
+    ];
+    final i = ladder.indexOf(from) + rungSkip;
+    return ladder[i.clamp(0, ladder.length - 1)];
+  }
+
+  if (atLevel && !r.legible && r.level != Assistance.demo &&
+      r.level != Assistance.recall) {
+    p = p.copyWith(rungFails: p.rungFails + 1);
+  }
   switch (r.level) {
     case Assistance.demo:
       if (atLevel) p = p._rung(Assistance.trace);
     case Assistance.trace:
-      if (atLevel && r.legible) {
+      if (skip && p.traces == 0) {
+        p = p._rung(up(Assistance.trace));
+      } else if (atLevel && r.legible) {
         final t = p.traces + 1;
         p = t >= config.tracesToAdvance
             ? p._rung(Assistance.copy)
             : p.copyWith(traces: t);
       }
     case Assistance.copy:
-      if (atLevel && r.legible) {
+      if (skip && p.copies == 0) {
+        p = p._rung(up(Assistance.copy));
+      } else if (atLevel && r.legible) {
         final c = p.copies + 1;
         p = c >= config.copiesToAdvance
             ? p._rung(Assistance.coverWriteCompare)
@@ -287,6 +379,37 @@ MasteryProgress stepMastery(MasteryProgress p, AttemptRecord r,
 
 MasteryProgress _stepRecall(
     MasteryProgress p, AttemptRecord r, bool atLevel, PacingConfig config) {
+  if (p.fastTrack && p.state == MasteryState.learning && atLevel) {
+    if (!r.legible) {
+      // "I don't know" or illegible: back to the ordinary ladder.
+      return p._rung(p.fallback).copyWith(
+          fastTrack: false, recalls: 0, interleavedRecalls: 0);
+    }
+    final recalls = p.recalls + 1;
+    final interleaved = p.interleavedRecalls +
+        ((r.gap ?? 0) >= config.interleaveMinGap ? 1 : 0);
+    p = p.copyWith(
+        recalls: recalls,
+        interleavedRecalls: interleaved,
+        lastRecallRatios: _keepLast(
+            [...p.lastRecallRatios, r.timeRatio], config.fluentRecallWindow));
+    if (recalls < config.fastTrackRecalls ||
+        interleaved < config.fastTrackInterleaved) {
+      return p;
+    }
+    p = p.copyWith(
+        state: MasteryState.acquired, acquiredAt: r.at, fastTrack: false);
+    return _afterLegibleRecall(p, r, config);
+  }
+  if (p.placed && p.state.isAcquiredOrBetter) {
+    p = p.copyWith(placed: false);
+    if (!r.legible) {
+      return p._rung(Assistance.coverWriteCompare).copyWith(
+          masteryRun: const [],
+          recentFailures: [...p.recentFailures, r.at],
+          consecutiveRecallFails: 0);
+    }
+  }
   if (!r.legible) {
     final cutoff = r.at.subtract(config.dropToCopyWindow);
     final failures = [
@@ -334,7 +457,13 @@ MasteryProgress _stepRecall(
       return p;
     }
   }
+  return _afterLegibleRecall(p, r, config);
+}
 
+/// Mastery and fluency bookkeeping after a legible recall of an acquired
+/// (or just-acquired) item.
+MasteryProgress _afterLegibleRecall(
+    MasteryProgress p, AttemptRecord r, PacingConfig config) {
   // Mastery day run (the acquiring recall itself may count).
   final qualifies = r.shapeScore >= config.masteryShapeScore &&
       r.orderCorrect != false;

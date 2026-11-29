@@ -50,13 +50,25 @@ void main() {
       expect(replayMastery(r.take(7)).level, Assistance.recall);
     });
 
-    test('a new session before acquisition restarts at trace', () {
-      final first = ladder(day1).take(8); // one recall done
+    test('a new session before acquisition resumes one rung lower', () {
+      final first = ladder(day1).take(8); // at recall, one recall done
+      expect(replayMastery(first).levelForSession('s2'), Assistance.coverWriteCompare);
       final p = replayMastery(
           [...first, rec(Assistance.recall, onDay(2), session: 's2')]);
       expect(p.state, MasteryState.learning);
-      expect(p.level, Assistance.trace);
+      expect(p.level, Assistance.coverWriteCompare,
+          reason: 'one rung below recall; the off-level recall does not count');
       expect(p.recalls, 0);
+    });
+
+    test('a resumed ladder whose rung had a failure restarts at trace', () {
+      final first = [
+        ...ladder(day1).take(4), // at copy, one legible copy
+        rec(Assistance.copy, day1, legible: false),
+      ];
+      final p = replayMastery(first);
+      expect(p.level, Assistance.copy);
+      expect(p.levelForSession('s2'), Assistance.trace);
     });
   });
 
@@ -170,6 +182,66 @@ void main() {
       expect(f.state, MasteryState.fluent);
       expect(stepMastery(f, rec(Assistance.recall, onDay(30), legible: false))
           .state, MasteryState.mastered);
+    });
+  });
+
+  group('Accelerated acquisition', () {
+    test('a first-try excellent trace skips two rungs (adult), one (child)', () {
+      final h = [rec(Assistance.demo, day1), rec(Assistance.trace, day1, shape: 0.95, ratio: 1.0)];
+      expect(replayMastery(h, rungSkip: 2).level, Assistance.coverWriteCompare);
+      expect(replayMastery(h, rungSkip: 1).level, Assistance.copy);
+      expect(replayMastery(h).level, Assistance.trace, reason: 'no skipping unless asked');
+    });
+
+    test('a first-try excellent copy goes straight to recall', () {
+      final h = [
+        rec(Assistance.demo, day1),
+        rec(Assistance.trace, day1, shape: 0.8),
+        rec(Assistance.trace, day1, shape: 0.8),
+        rec(Assistance.copy, day1, shape: 0.92, ratio: 1.1),
+      ];
+      expect(replayMastery(h, rungSkip: 2).level, Assistance.recall);
+    });
+
+    test('no skip when slow, rough, or not the first try', () {
+      AttemptRecord t({double shape = 0.95, double ratio = 1.0, bool legible = true}) =>
+          rec(Assistance.trace, day1, shape: shape, ratio: ratio, legible: legible);
+      final demo = rec(Assistance.demo, day1);
+      expect(replayMastery([demo, t(ratio: 1.5)], rungSkip: 2).level, Assistance.trace);
+      expect(replayMastery([demo, t(shape: 0.85)], rungSkip: 2).level, Assistance.trace);
+      expect(replayMastery([demo, t(legible: false), t()], rungSkip: 2).level, Assistance.trace,
+          reason: 'a failure at the rung rules out the skip');
+    });
+
+    test('probe-first: two legible recalls (one interleaved) acquire', () {
+      var p = MasteryProgress.probeFirst();
+      p = stepMastery(p, rec(Assistance.recall, day1, gap: null));
+      expect(p.state, MasteryState.learning);
+      expect(p.level, Assistance.recall);
+      p = stepMastery(p, rec(Assistance.recall, day1, gap: 2));
+      expect(p.state, MasteryState.acquired);
+      expect(p.fastTrack, isFalse);
+    });
+
+    test('probe-first: "I don\'t know" falls back to the demo ladder; a word to copy', () {
+      final p = stepMastery(MasteryProgress.probeFirst(), rec(Assistance.recall, day1, legible: false));
+      expect(p.state, MasteryState.learning);
+      expect(p.level, Assistance.demo);
+      expect(p.fastTrack, isFalse);
+      final w = stepMastery(MasteryProgress.wordStart, rec(Assistance.recall, day1, legible: false));
+      expect(w.level, Assistance.copy);
+    });
+
+    test('a placed item that lapses on its first review drops to cover-write-compare', () {
+      final s = ItemState.placed('cyrl-ru.zhe', day1, score: 0.9, scheduler: testScheduler());
+      expect(s.state, MasteryState.acquired);
+      expect(s.card!.due.difference(day1.toUtc()).inHours, lessThanOrEqualTo(48));
+      final after = s.record(rec(Assistance.recall, onDay(2), legible: false), scheduler: testScheduler());
+      expect(after.level, Assistance.coverWriteCompare);
+      expect(after.progress.placed, isFalse);
+      final ok = s.record(rec(Assistance.recall, onDay(2)), scheduler: testScheduler());
+      expect(ok.level, Assistance.recall);
+      expect(ok.progress.placed, isFalse, reason: 'verified');
     });
   });
 

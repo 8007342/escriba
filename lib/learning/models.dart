@@ -12,6 +12,9 @@ class LearningItem {
     this.teachingGroup,
     this.sharedId,
     this.variantOf,
+    this.components = const [],
+    this.text,
+    this.lookalike = Lookalike.none,
   });
 
   /// Unique item id.
@@ -39,6 +42,21 @@ class LearningItem {
   /// selected targets.
   final String? variantOf;
 
+  /// Word items: the state keys of the letters it is spelled with, in
+  /// writing order (empty for glyph items). A word is offered only when
+  /// every one of them is acquired.
+  final List<String> components;
+
+  /// Word items: the text the learner writes.
+  final String? text;
+
+  /// Cyrillic letters that look (and sound) like Latin ones are easier;
+  /// false friends harder (Elo difficulty prior, placement probe choice).
+  final Lookalike lookalike;
+
+  /// A word (or phrase) built from glyph items.
+  bool get isWord => components.isNotEmpty;
+
   /// Key under which this item's state is stored: [sharedId] when the item
   /// is shared across scripts, otherwise [id].
   String get stateKey => sharedId ?? id;
@@ -46,6 +64,9 @@ class LearningItem {
   @override
   String toString() => 'LearningItem($id, $script)';
 }
+
+/// How a glyph relates to the Latin letter it resembles.
+enum Lookalike { none, trueFriend, falseFriend }
 
 /// The graded result of one attempt, as reported by grading/UX.
 class AttemptOutcome {
@@ -89,6 +110,7 @@ class AttemptRecord {
     this.gap,
     required this.expected,
     this.intervalDays,
+    this.gate = false,
   });
 
   factory AttemptRecord.fromOutcome(
@@ -96,6 +118,7 @@ class AttemptRecord {
     required String sessionId,
     required Duration expected,
     int? gap,
+    bool gate = false,
   }) =>
       AttemptRecord(
         level: o.level,
@@ -107,6 +130,7 @@ class AttemptRecord {
         sessionId: sessionId,
         gap: gap,
         expected: expected,
+        gate: gate,
       );
 
   final Assistance level;
@@ -128,6 +152,12 @@ class AttemptRecord {
   /// updated the card.
   final double? intervalDays;
 
+  /// Whether this recall counts toward "recent recall accuracy" (the
+  /// new-item gate): a review of an item that was already acquired, or a
+  /// placement / probe-first recall. Acquisition-ladder recalls do not
+  /// count. Absent in records stored before the flag existed (false).
+  final bool gate;
+
   /// Attempt time divided by expected time.
   double get timeRatio => expected.inMicroseconds <= 0
       ? 1.0
@@ -144,6 +174,21 @@ class AttemptRecord {
         gap: gap,
         expected: expected,
         intervalDays: days,
+        gate: gate,
+      );
+
+  AttemptRecord withGate(bool g) => AttemptRecord(
+        level: level,
+        legible: legible,
+        shapeScore: shapeScore,
+        orderCorrect: orderCorrect,
+        duration: duration,
+        at: at,
+        sessionId: sessionId,
+        gap: gap,
+        expected: expected,
+        intervalDays: intervalDays,
+        gate: g,
       );
 
   Map<String, dynamic> toJson() => {
@@ -157,6 +202,7 @@ class AttemptRecord {
         if (gap != null) 'gap': gap,
         'expectedMs': expected.inMilliseconds,
         if (intervalDays != null) 'intervalDays': intervalDays,
+        if (gate) 'gate': true,
       };
 
   factory AttemptRecord.fromJson(Map<String, dynamic> j) => AttemptRecord(
@@ -170,5 +216,6 @@ class AttemptRecord {
         gap: (j['gap'] as num?)?.toInt(),
         expected: Duration(milliseconds: (j['expectedMs'] as num).toInt()),
         intervalDays: (j['intervalDays'] as num?)?.toDouble(),
+        gate: j['gate'] as bool? ?? false,
       );
 }

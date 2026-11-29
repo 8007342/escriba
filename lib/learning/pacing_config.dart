@@ -44,6 +44,32 @@ class PacingConfig {
     this.paragraphUnlockSpeedShare = 0.70,
     this.defaultFirstGroupSize = 6,
     this.recentSpeedWindow = 20,
+    this.minRecallsForGate = 8,
+    this.batchMaxAdult = 6,
+    this.batchMinAdult = 3,
+    this.batchMaxChild = 3,
+    this.batchGrowAccuracy = 0.95,
+    this.sessionNewItemsAdult = 12,
+    this.sessionNewItemsChild = 4,
+    this.roundCardsAdult = 30,
+    this.roundCardsChild = 12,
+    this.rungSkipAdult = 2,
+    this.rungSkipChild = 1,
+    this.rungSkipShape = 0.9,
+    this.rungSkipTimeRatio = 1.2,
+    this.fastTrackRecalls = 2,
+    this.fastTrackInterleaved = 1,
+    this.probeFirstChance = 0.6,
+    this.wordsMinAcquiredLetters = 3,
+    this.wordShare = 0.25,
+    this.wordShareProficient = 0.5,
+    this.probeMaxCardsAdult = 8,
+    this.probeMaxCardsChild = 5,
+    this.probePassScore = 0.7,
+    this.probeBorderlineScore = 0.6,
+    this.placedGoodScore = 0.85,
+    this.placedMaxDueDays = 2,
+    this.silentProbeAfter = 2,
   })  : assert(newItemsAdult >= 3 && newItemsAdult <= 5),
         assert(newItemsChild >= 2 && newItemsChild <= 3);
 
@@ -140,8 +166,82 @@ class PacingConfig {
   /// Legible recalls considered for "recent writing speed".
   final int recentSpeedWindow;
 
+  // --- Never-empty queue, batches and rounds -------------------------------
+  /// The recall-accuracy gate blocks new items only once this many review
+  /// or probe recalls are in its window.
+  final int minRecallsForGate;
+
+  /// Adaptive batch size bounds: +1 after a batch acquired with at least
+  /// [batchGrowAccuracy] first-try accuracy, −1 after a batch with a
+  /// drop-back.
+  final int batchMaxAdult;
+  final int batchMinAdult;
+  final int batchMaxChild;
+  final double batchGrowAccuracy;
+
+  /// New items one session may introduce over its chained batches.
+  final int sessionNewItemsAdult;
+  final int sessionNewItemsChild;
+
+  /// Cards per round; after a round the page offers "another round".
+  final int roundCardsAdult;
+  final int roundCardsChild;
+
+  // --- Accelerated acquisition --------------------------------------------
+  /// Extra rungs a first-try excellent trace or copy skips.
+  final int rungSkipAdult;
+  final int rungSkipChild;
+  final double rungSkipShape;
+  final double rungSkipTimeRatio;
+
+  /// Legible recalls (of which interleaved) that acquire a probe-first item.
+  final int fastTrackRecalls;
+  final int fastTrackInterleaved;
+
+  /// A new item is introduced probe-first when the learner's estimated
+  /// chance of writing it (Elo) is at least this.
+  final double probeFirstChance;
+
+  // --- Words ---------------------------------------------------------------
+  /// Acquired letters a script needs before word cards are offered.
+  final int wordsMinAcquiredLetters;
+
+  /// Target share of word cards once words are available, and for a
+  /// learner whose word-tier proficiency is above the first words.
+  final double wordShare;
+  final double wordShareProficient;
+
+  // --- Placement probe ------------------------------------------------------
+  final int probeMaxCardsAdult;
+  final int probeMaxCardsChild;
+
+  /// Probe pass: score ≥ this (legible within 2.5× expected).
+  final double probePassScore;
+
+  /// Scores from this up to [probePassScore] are re-tested.
+  final double probeBorderlineScore;
+
+  /// Placed items get a Good first rating at or above this probe score,
+  /// Hard below; their first review is due within [placedMaxDueDays].
+  final double placedGoodScore;
+  final int placedMaxDueDays;
+
+  /// Legible probe-first recalls in a row that start a silent placement
+  /// probe for a learner who gave no self-report.
+  final int silentProbeAfter;
+
+  /// First batch size (the adaptive batch starts here).
   int newItemsPerSession(LearnerProfile profile) =>
       profile == LearnerProfile.adult ? newItemsAdult : newItemsChild;
+
+  int batchMin(LearnerProfile p) => p == LearnerProfile.adult ? batchMinAdult : newItemsChild;
+  int batchMax(LearnerProfile p) => p == LearnerProfile.adult ? batchMaxAdult : batchMaxChild;
+  int sessionNewItems(LearnerProfile p) =>
+      p == LearnerProfile.adult ? sessionNewItemsAdult : sessionNewItemsChild;
+  int roundCards(LearnerProfile p) => p == LearnerProfile.adult ? roundCardsAdult : roundCardsChild;
+  int rungSkip(LearnerProfile p) => p == LearnerProfile.adult ? rungSkipAdult : rungSkipChild;
+  int probeMaxCards(LearnerProfile p) =>
+      p == LearnerProfile.adult ? probeMaxCardsAdult : probeMaxCardsChild;
 
   /// Novelty factor for a script in which the learner has mastered
   /// [masteredInScript] items.

@@ -52,6 +52,28 @@ class ReviewScheduler {
           reviewDuration: r.duration.inMilliseconds)
       .card;
 
+  /// The card of an item credited by placement: reviewed once as Good
+  /// ([good]) or Hard at [at], its due date clamped to at most [maxDue]
+  /// later so a real review verifies the placement soon.
+  fsrs.Card placedCard(String stateKey, DateTime at,
+      {required bool good, required Duration maxDue}) {
+    final c = _scheduler
+        .reviewCard(newCard(stateKey, at), good ? fsrs.Rating.good : fsrs.Rating.hard,
+            reviewDateTime: at.toUtc())
+        .card;
+    final latest = at.toUtc().add(maxDue);
+    if (!c.due.isAfter(latest)) return c;
+    return fsrs.Card(
+      cardId: c.cardId,
+      state: c.state,
+      step: c.step,
+      stability: c.stability,
+      difficulty: c.difficulty,
+      due: latest,
+      lastReview: c.lastReview,
+    );
+  }
+
   double retrievability(fsrs.Card card, DateTime now) =>
       _scheduler.getCardRetrievability(card, currentDateTime: now.toUtc());
 }
