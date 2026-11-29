@@ -172,3 +172,8 @@ abstract final class HandStyles {
 
 /// Whether animations should be skipped (platform "reduce motion").
 bool reduceMotion(BuildContext context) => MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+
+/// A semantics identifier taken from a widget's string key, so browser
+/// end-to-end scripts can find the control in the DOM (Flutter web renders
+/// it as `flt-semantics-identifier` while semantics are on).
+String? semanticsIdOf(Key? key) => key is ValueKey<String> ? key.value : null;

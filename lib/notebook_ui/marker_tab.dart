@@ -66,6 +66,7 @@ class MarkerTab extends StatelessWidget {
     );
     if (onTap == null) return IgnorePointer(child: tab);
     return Semantics(
+      identifier: semanticsIdOf(key),
       button: true,
       selected: active,
       label: label,

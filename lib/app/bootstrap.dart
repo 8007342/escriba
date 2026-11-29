@@ -15,6 +15,7 @@ import '../notebook_ui/notebook_ui.dart';
 import '../storage/storage.dart';
 import '../storage/default_repository.dart';
 import 'app.dart';
+import 'e2e.dart';
 import 'real_view_models.dart';
 import 'script_info.dart';
 import 'services.dart';
@@ -43,7 +44,9 @@ Future<NotebookViewModels> startEngines({
 }) async {
   installScriptFonts();
   final cat = await (catalog ?? loadBundledCatalog)();
+  E2e.log('catalog loaded scripts=${cat.scripts.length}');
   final (repo, persistent) = await openRepository(repository ?? createDefaultRepository);
+  E2e.log('repository opened ${persistent ? 'idb' : 'memory'}');
   final services = await AppServices.open(catalog: cat, repo: repo, persistent: persistent, grade: grade, refs: refs);
   return realViewModels(services);
 }

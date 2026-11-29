@@ -464,7 +464,7 @@ class PracticeSlotView extends StatelessWidget {
     final guideSize = m.lineSpacing * 1.8;
     final font = modelFont ?? fontFamilyFor(guideScript);
     final trace = level == Assistance.trace || level == Assistance.demo;
-    return PageRow(
+    final row = PageRow(
       margin: level == Assistance.copy
           ? Align(
               alignment: Alignment.topRight,
@@ -518,6 +518,8 @@ class PracticeSlotView extends StatelessWidget {
         },
       ),
     );
+    final id = semanticsIdOf(key);
+    return id == null ? row : Semantics(identifier: id, container: true, child: row);
   }
 }
 

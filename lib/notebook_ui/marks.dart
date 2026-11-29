@@ -214,6 +214,7 @@ class ScribbleButton extends StatelessWidget {
     final c = enabled ? color : NotebookPalette.pencil;
     final text = label;
     return Semantics(
+      identifier: semanticsIdOf(key),
       button: true,
       enabled: enabled,
       label: label,

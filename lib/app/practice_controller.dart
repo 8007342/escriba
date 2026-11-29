@@ -12,6 +12,7 @@ import '../grading/grading_core.dart';
 import '../ink/model.dart';
 import '../learning/learning.dart' as learning;
 import 'adapters.dart';
+import 'e2e.dart';
 import 'real_view_models.dart' show knownLanguageNames;
 import 'script_info.dart';
 import 'services.dart';
@@ -129,6 +130,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     _planner = null;
     if (s.needsCalibration) {
       _target.startAttempt(presentedAt: s.clock());
+      E2e.log('calibration shown letters=${calibrationLetters.length}');
       return;
     }
     final pinned = _pinned != null && s.catalog.script(_pinned!) != null ? _pinned : null;
@@ -168,6 +170,9 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
       _item = s.catalog.item(c.itemId);
       _view = _item == null ? null : buildCard(c, _item!);
       _loadDemo(c, _item);
+      E2e.log('card shown ${c.script}:${c.itemId} level=${c.assistance.name} planned=$planned');
+    } else if (_planner != null) {
+      E2e.log('session finished done=$_done');
     }
     final now = s.clock();
     _known.startAttempt(presentedAt: now);
@@ -274,12 +279,18 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     if (ink.isEmpty) return; // write the letter first
     _calSamples.add(learning.CalibrationSample(strokes: ink.length, duration: writingTime(ink)));
     _calIndex++;
+    E2e.log('calibration letter done $_calIndex/${calibrationLetters.length}');
     _target.startAttempt(presentedAt: s.clock());
     if (_calIndex >= calibrationLetters.length) {
       final b = learning.Baseline.fromCalibration(samples: _calSamples, measuredAt: s.clock());
       _calIndex = 0;
       _calSamples.clear();
-      s.saveBaseline(b); // notifies: the session starts
+      // Notifies: the session starts.
+      s.saveBaseline(b).then(
+        (_) => E2e.log(
+          'calibration stored lpm=${b.lettersPerMinute.toStringAsFixed(1)} sps=${b.secondsPerStroke.toStringAsFixed(2)}',
+        ),
+      );
       return;
     }
     notifyListeners();
@@ -374,6 +385,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         paceNote: ratio == null ? null : paceNoteFor(ratio),
       );
       _done++;
+      E2e.log('attempt graded legible=${a.legible} ${c.script}:${c.itemId}');
       notifyListeners();
       await s.saveState(updated);
       final attempt = _target.toAttempt(
