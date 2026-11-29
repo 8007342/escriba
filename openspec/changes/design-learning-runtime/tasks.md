@@ -2,8 +2,8 @@
 
 ## 1. Research and content in the repo
 
-- [ ] 1.1 Commit the research reports to `docs/research/pedagogy.md` and `docs/research/stylus-and-grading.md`, and the raw content seed to `docs/research/content-seed/`; verify the files exist and the README links them
-- [ ] 1.2 Add dependencies `fsrs`, `perfect_freehand`, `idb_shim` (pinned versions at least two weeks old); verify `flutter pub get` and `flutter analyze` succeed
+- [x] 1.1 Commit the research reports to `docs/research/pedagogy.md` and `docs/research/stylus-and-grading.md`, and the raw content seed to `docs/research/content-seed/`; verify the files exist and the README links them
+- [x] 1.2 Add dependencies `fsrs`, `perfect_freehand`, `idb_shim` (pinned versions at least two weeks old); verify `flutter pub get` and `flutter analyze` succeed
 - [x] 1.3 Write `tool/content/normalize.lua` to convert the seed JSON into content-pack schema v1 (`assets/content/<pack>.json`: pack metadata, items, teachingGroups, confusables) with validation; verify it runs on all seed files and fails loudly on a deliberately broken file
 
 ## 2. Content catalog (`lib/content`)

@@ -57,6 +57,13 @@ chrome around it (desk, notepad, sticky notes) is plain Flutter widgets with
 buttons). `test/perf/idle_frames_test.dart` checks that every section settles
 to zero scheduled frames. Everything is painted procedurally; there are no image assets.
 
+## Research
+
+- [Handwriting pedagogy](docs/research/pedagogy.md)
+- [Stylus input and grading](docs/research/stylus-and-grading.md)
+- [Content seed](docs/research/content-seed/)
+- [Headless browser run](docs/e2e/2026-11-29-headless-chromium.md)
+
 ## Deploy
 
 Cloudflare Workers (static assets, free tier) through Workers Builds connected
