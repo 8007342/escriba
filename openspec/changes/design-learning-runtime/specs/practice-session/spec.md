@@ -102,12 +102,19 @@ A pen-down in another slot of the card SHALL commit the slot just written at onc
 - **WHEN** the learner has written the target glyph and puts the pen down in the known-script slot
 - **THEN** the target slot is checked at once
 
-### Requirement: Undo and erase before and after the check
-Undo or a partial erase before the commit SHALL cancel the wait, re-estimate the remaining ink and wait at least 1200 ms; the attempt clock keeps running and undos are counted in the attempt record. Erasing everything before the commit SHALL return the slot to empty and restart the attempt clock. Undo or erase during the grace window SHALL reopen the attempt. Undo or erase after the attempt is recorded SHALL start a retry on the same card; more ink alone SHALL leave the recorded verdict standing until "next".
+### Requirement: Undo and erase before the check
+Undo or a partial erase before the commit SHALL cancel the wait, re-estimate the remaining ink and wait at least 1200 ms; the attempt clock keeps running and undos are counted in the attempt record. Erasing everything before the commit SHALL return the slot to empty.
 
 #### Scenario: Undo restarts the wait
 - **WHEN** the learner writes a complete letter, undoes its last stroke and stops
 - **THEN** no grade appears for at least 1.2 s after the undo
+
+### Requirement: Undo and erase after the check
+Undo or erase during the grace window SHALL reopen the attempt. Undo or erase after the attempt is recorded SHALL start a retry on the same card; more ink alone SHALL leave the recorded verdict standing until "next".
+
+#### Scenario: More ink after the verdict
+- **WHEN** the verdict is recorded and the learner writes another stroke in the slot
+- **THEN** the verdict stays and nothing is graded again until "next" or an undo
 
 ### Requirement: Grace window to reopen
 After an automatic commit the verdict SHALL be shown at once but recorded (planner, scheduling, stored attempt) only when a grace window of `clamp(1.5·ĝ, 1000, 2000)` ms ends or the learner moves to the next card. A pen-down in the same slot within the grace window SHALL hide the verdict, record nothing and continue the attempt; the reopen SHALL be counted in the attempt record. A commit from the check tick SHALL be recorded at once.

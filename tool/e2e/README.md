@@ -33,7 +33,10 @@ Use a fresh profile (or clear site data) so calibration shows.
 | `escriba:e2e calibration letter done <i>/6` | after each "done" |
 | `escriba:e2e calibration stored lpm=<x> sps=<y>` | baseline saved (`… unusual raw=<lpm> dropped=<n>` when letters over 8 s were dropped or the pace was clamped to 10–120 lpm; Settings then says "pace looked unusual — measure again later") |
 | `escriba:e2e card shown <script>:<itemId> level=<level> planned=<n>` | each card |
-| `escriba:e2e attempt graded legible=<bool> <script>:<itemId>` | after "check" |
+| `escriba:e2e auto-check commit reason=<complete\|idle\|stall\|manual\|slotChange> class=<complete\|plausible\|incomplete\|overfull>` | the attempt is committed for grading |
+| `escriba:e2e attempt graded legible=<bool> <script>:<itemId> reason=<reason>[ retry]` | after the automatic check or "check" |
+| `escriba:e2e attempt recorded <script>:<itemId>[ retry]` | stored (after the grace window for automatic checks, at once for "check") |
+| `escriba:e2e auto-check reopened` | pen-down or undo within the grace window |
 | `escriba:e2e session finished done=<n>` | no more cards |
 
 ## 2. Drive it
@@ -53,8 +56,8 @@ for (let i = 0; i < 6; i++) {
 // One card per target script (default targets: Arabic, Cyrillic, ...):
 await escribaE2E.write('slot-known', 'o');       // box 1: the known letter
 await escribaE2E.write('slot-target', 'cross');  // box 2 ('slot-target' matches -rtl too)
-await escribaE2E.tap('practice-check');
-await escribaE2E.sleep(1500);                    // grading
+await escribaE2E.waitForVerdict();               // checked automatically (≤ 8 s)
+// or, to check at once: await escribaE2E.tap('practice-check');
 await escribaE2E.tap('practice-next');
 // repeat until a card for every target script was shown
 ```

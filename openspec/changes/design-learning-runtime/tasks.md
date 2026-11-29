@@ -71,12 +71,12 @@
 
 ## 11. Automatic check and fluency
 
-- [ ] 11.1 Specs: automatic check (completion classes, adaptive waits from ĝ, slot change, hover hold, undo/erase, grace window, first attempt counts, check tick with a filling arc, silent writing), completion estimate per script, writing activity events, checking settings, speed score and fluency per tier; verify `openspec validate design-learning-runtime --strict`
-- [ ] 11.2 Implement the pure-Dart `CompletionDetector` and completion estimators (`lib/grading/completion.dart`) with an injectable clock; verify with unit tests: ب without its dot never completes, i without its dot is incomplete, a three-stroke kanji completes on the third matched stroke, an idle timeout grades incomplete with "unfinished?", undo restarts the wait, hover holds it
-- [ ] 11.3 Report pen-down, pen-up, undo, clear and hover from `InkController`; wire the detector into `PracticeController` and the practice page (auto-check, grace window, retries, check-now tick with a pencil arc, the trace-level stroke hint); verify with a widget test that writing a full glyph produces a verdict without tapping check
-- [ ] 11.4 Settings: "check automatically" and quick/normal/patient pace; verify with a widget test
-- [ ] 11.5 Fluency metrics (`lib/learning/fluency.dart`): speed score S, accuracy A, proficiency P per tier, CUPM and F feeding the speed unlocks only while accuracy is at least 85 percent; store S, A, P and the detector log (commit reason, class, wait, ĝ, reopens, undos, hover) in each attempt; verify with unit tests
-- [ ] 11.6 Headless e2e: a `waitForVerdict` helper in `tool/e2e/strokes.js`
+- [x] 11.1 Specs: automatic check (completion classes, adaptive waits from ĝ, slot change, hover hold, undo/erase, grace window, first attempt counts, check tick with a filling arc, silent writing), completion estimate per script, writing activity events, checking settings, speed score and fluency per tier; verify `openspec validate design-learning-runtime --strict`
+- [x] 11.2 Implement the pure-Dart `CompletionDetector` and completion estimators (`lib/grading/completion.dart`) with an injectable clock; verify with unit tests: ب without its dot never completes, i without its dot is incomplete, a three-stroke kanji completes on the third matched stroke, an idle timeout grades incomplete with "unfinished?", undo restarts the wait, hover holds it
+- [x] 11.3 Report pen-down, pen-up, undo, clear and hover from `InkController`; wire the detector into `PracticeController` and the practice page (auto-check, grace window, retries, check-now tick with a pencil arc, the trace-level stroke hint); verify with a widget test that writing a full glyph produces a verdict without tapping check
+- [x] 11.4 Settings: "check automatically" and quick/normal/patient pace; verify with a widget test
+- [x] 11.5 Fluency metrics (`lib/learning/fluency.dart`): speed score S, accuracy A, proficiency P per tier, CUPM and F feeding the speed unlocks only while accuracy is at least 85 percent; store S, A, P and the detector log (commit reason, class, wait, ĝ, reopens, undos, hover) in each attempt; verify with unit tests
+- [x] 11.6 Headless e2e: a `waitForVerdict` helper in `tool/e2e/strokes.js`
 
 ## Workflow follow-up
 
