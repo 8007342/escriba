@@ -324,4 +324,30 @@ void main() {
       expect(p.next()!.itemId, 'hant-xue');
     });
   });
+
+  group('planned cards', () {
+    test('an all-legible session takes the planned number of cards', () {
+      for (final (scripts, acquired) in [(['cyrl'], 0), (['cyrl', 'arab'], 0), (['cyrl', 'arab'], 2), (sevenTargets, 2)]) {
+        final items = itemsFor(scripts, 8);
+        final clock = Clock(start);
+        final p = planner(clock, items: items, states: dueStates(items, acquired));
+        final planned = p.plannedCards;
+        expect(planned, lessThanOrEqualTo(config.maxSessionCards));
+        expect(planned, lessThan(config.maxSessionCards), reason: 'a short session is not shown as the cap');
+        final cards = simulate(p, clock, 200);
+        expect(cards.length, planned, reason: '$scripts with $acquired due per script');
+        expect(p.plannedCards, cards.length);
+      }
+    });
+
+    test('failures add cards to the plan, never below those issued', () {
+      final items = itemsFor(['cyrl'], 8);
+      final clock = Clock(start);
+      final p = planner(clock, items: items);
+      final before = p.plannedCards;
+      simulate(p, clock, 3, legible: (c, i) => i == 0);
+      expect(p.plannedCards, greaterThan(before));
+      expect(p.plannedCards, greaterThanOrEqualTo(p.issued.length));
+    });
+  });
 }

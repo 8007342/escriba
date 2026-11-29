@@ -307,7 +307,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   int get done => _done;
 
   @override
-  int get planned => config.maxSessionCards;
+  int get planned => _planner?.plannedCards ?? 0;
 
   @override
   void submit() {

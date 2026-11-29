@@ -1,5 +1,6 @@
 import 'package:escriba/app/practice_controller.dart';
 import 'package:escriba/app/view_models.dart';
+import 'package:escriba/ink/ink_surface.dart';
 import 'package:escriba/grading/grading_core.dart';
 import 'package:escriba/notebook/pages/stroke_demo.dart';
 import 'package:flutter/widgets.dart' hide Baseline;
@@ -168,5 +169,31 @@ void main() {
     await tester.tap(find.byKey(const Key('setting-touch-box')));
     await tester.pump(const Duration(milliseconds: 400));
     expect(s.touchWriting, isFalse);
+  });
+
+  for (final size in const [Size(1194, 834), Size(1280, 720), ipad, phone, Size(820, 1180)]) {
+    testWidgets('the calibration writing box is a sensible size at $size', (tester) async {
+      final s = await testServices();
+      await pumpReal(tester, size, s);
+      final slot = tester.getRect(find.byKey(const Key('slot-calibration')));
+      final box = tester.widget<InkSurface>(find.byType(InkSurface)).controller.frame!;
+      final page = tester.getRect(find.byKey(const Key('calibration')));
+      // At least three ruled lines tall (a line is ≥ 30 px on these pages).
+      expect(slot.height, greaterThanOrEqualTo(90));
+      // A square lesson box filling the slot and a good share of the page.
+      expect(box.width, box.height);
+      expect(box.width, greaterThanOrEqualTo(slot.height * 0.85));
+      expect(box.width, greaterThanOrEqualTo(page.width * 0.55), reason: 'box ${box.width} on a ${page.width} page');
+      if (size.shortestSide >= 700) expect(box.width, greaterThanOrEqualTo(300), reason: 'larger on tablets');
+    });
+  }
+
+  testWidgets('the practice tally shows the planned count, not the session cap', (tester) async {
+    final s = await testServices(profile: calibratedProfile(targets: ['cyrl']));
+    final vms = await pumpReal(tester, ipad, s);
+    final planned = vms.practice.planned;
+    expect(planned, greaterThan(0));
+    expect(planned, lessThan(80));
+    expect(tester.widget<Text>(find.byKey(const Key('practice-tally'))).data, '0 / $planned');
   });
 }

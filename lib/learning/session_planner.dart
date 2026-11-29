@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'assistance.dart';
 import 'baseline.dart';
 import 'item_state.dart';
@@ -153,6 +155,53 @@ class SessionPlanner {
   /// Number of new items introduced this session.
   int get introducedCount => _introduced.length;
 
+  /// Cards this session is expected to take: those issued so far plus an
+  /// estimate of what is left if every attempt from now on is legible (one
+  /// card per due review; the remaining ladder rungs for each learning
+  /// item and for the new items that will be introduced), capped at
+  /// [PacingConfig.maxSessionCards]. Failed attempts add cards, so the
+  /// estimate can grow during the session; it never falls below the cards
+  /// issued.
+  int get plannedCards {
+    if (_ended) return _issued.length;
+    var left = 0;
+    if (_closing) {
+      left = math.max(1, _closingTarget - _closingDone);
+    } else {
+      final cands = _candidates(forPlan: true);
+      final room = math.max(0, config.newItemsPerSession(profile) - _introduced.length);
+      var fresh = 0;
+      for (final c in cands) {
+        switch (c.kind) {
+          case _Kind.review:
+            left += 1;
+          case _Kind.learning:
+            left += _rungsLeft(c);
+          case _Kind.fresh:
+            if (fresh++ < room) left += _rungsLeft(c);
+        }
+      }
+    }
+    return math.min(config.maxSessionCards, _issued.length + left);
+  }
+
+  /// Legible cards an item still needs before it is acquired.
+  int _rungsLeft(_Cand c) {
+    final p = _states[c.item.stateKey]?.progress;
+    final sameRun = p != null && p.ladderSession == sessionId;
+    int left(int need, int have) => math.max(0, need - (sameRun ? have : 0));
+    final recalls = left(config.recallsToAcquire, p?.recalls ?? 0);
+    final cover = config.coverWriteComparesToAdvance;
+    final copies = config.copiesToAdvance;
+    return switch (c.assistance) {
+      Assistance.demo => 1 + config.tracesToAdvance + copies + cover + config.recallsToAcquire,
+      Assistance.trace => left(config.tracesToAdvance, p?.traces ?? 0) + copies + cover + recalls,
+      Assistance.copy => left(copies, p?.copies ?? 0) + cover + recalls,
+      Assistance.coverWriteCompare => left(cover, p?.coverWriteCompares ?? 0) + recalls,
+      Assistance.recall || Assistance.free => math.max(1, recalls),
+    };
+  }
+
   /// The session's cards, produced lazily: each element is computed when
   /// requested, so outcomes recorded between elements shape what follows.
   Iterable<Card> get cards sync* {
@@ -228,10 +277,14 @@ class SessionPlanner {
 
   /// Whether new items may be introduced right now, ignoring the limit
   /// and due reviews.
-  bool get _gatesOpen {
+  ///
+  /// With [assumeProgress] (for [plannedCards]), learning items are assumed
+  /// to get acquired during the session, so only the limit, the stop-new
+  /// rule and the recall accuracy gate count.
+  bool _gatesOpen({bool assumeProgress = false}) {
     if (_stopNew) return false;
     if (_introduced.length >= config.newItemsPerSession(profile)) return false;
-    for (final k in _carriedLearning) {
+    for (final k in assumeProgress ? const <String>[] : _carriedLearning) {
       if (!(_states[k]?.state.isAcquiredOrBetter ?? false)) return false;
     }
     final acc = recentRecallAccuracy(_states.values,
@@ -240,7 +293,9 @@ class SessionPlanner {
     return true;
   }
 
-  List<_Cand> _candidates() {
+  /// [forPlan]: as [plannedCards] sees them, with the new items that will
+  /// be introduced once due reviews and learning items are done.
+  List<_Cand> _candidates({bool forPlan = false}) {
     final now = _now();
     final seen = <String>{};
     final out = <_Cand>[];
@@ -272,7 +327,7 @@ class SessionPlanner {
       }
     }
     final hasReviews = out.any((c) => c.kind == _Kind.review);
-    if (hasReviews || !_gatesOpen) {
+    if (forPlan ? !_gatesOpen(assumeProgress: true) : hasReviews || !_gatesOpen()) {
       out.removeWhere((c) => c.kind == _Kind.fresh);
     } else {
       // Per script, only the next items in teaching order, up to the

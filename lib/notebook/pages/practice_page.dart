@@ -346,7 +346,7 @@ class _WritingPageState extends State<_WritingPage> {
                       ),
                     ],
                     SizedBox(width: m.lineSpacing),
-                    Text('${vm.done} / ${vm.planned}', style: HandStyles.small(m)),
+                    Text('${vm.done} / ${vm.planned}', key: const Key('practice-tally'), style: HandStyles.small(m)),
                   ],
                 ),
               ),
@@ -633,11 +633,16 @@ class _CalibrationPage extends StatelessWidget {
           Expanded(
             child: LayoutBuilder(
               builder: (context, c) {
-                final lines = math.max(2, (c.maxHeight / m.lineSpacing).floor() - 1);
+                // A roughly square writing box: as tall as about three
+                // quarters of the width allows (so it grows on tablets), at
+                // least three lines, in whole lines so the rows below stay
+                // on the rules, and never more than the page has left.
+                final room = math.max(2, (c.maxHeight / m.lineSpacing).floor() - 1);
+                final wanted = math.max(3, (c.maxWidth * 0.75 / m.lineSpacing).floor());
                 return Align(
                   alignment: Alignment.topCenter,
                   child: SizedBox(
-                    height: math.min(lines, 5) * m.lineSpacing,
+                    height: math.min(room, wanted) * m.lineSpacing,
                     child: PracticeSlotView(
                       key: const Key('slot-calibration'),
                       ink: vm.inkFor(PracticeSlot.target),
