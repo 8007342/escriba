@@ -92,7 +92,8 @@ AttemptFeedbackView toneFeedback({
   double? paceRatio,
 }) {
   final hints = [
-    for (final k in keys.take(2)) FeedbackNote(hintFor(k, confusedWith: confusedWith), feedbackToneFor(k, legible: legible)),
+    for (final k in keys.take(2))
+      FeedbackNote(hintFor(k, confusedWith: confusedWith), feedbackToneFor(k, legible: legible)),
   ];
   final clean = legible && hints.isEmpty;
   final excellent = clean && (beauty ?? 0) >= excellentBeauty;
@@ -102,22 +103,28 @@ AttemptFeedbackView toneFeedback({
       ? FeedbackTone.excellent
       : FeedbackTone.good;
   if (clean) {
-    hints.add(excellent ? const FeedbackNote('lovely shape', FeedbackTone.excellent) : const FeedbackNote('easy to read', FeedbackTone.good));
+    hints.add(
+      excellent
+          ? const FeedbackNote('lovely shape', FeedbackTone.excellent)
+          : const FeedbackNote('easy to read', FeedbackTone.good),
+    );
   }
   return AttemptFeedbackView(
     legible: legible,
     verdictTone: verdict,
     hints: hints,
     paceRatio: paceRatio,
-    paceNote: paceRatio == null ? null : paceNoteFor(paceRatio),
-    paceTone: paceRatio == null ? FeedbackTone.good : paceToneFor(paceRatio),
+    paceNote: paceRatio == null || (!legible && paceRatio < 0.8) ? null : paceNoteFor(paceRatio),
+    paceTone: paceRatio == null ? FeedbackTone.good : paceToneFor(paceRatio, legible: legible),
   );
 }
 
 /// Tone of the pace: quick is excellent, slow a maybe ("speed comes with
-/// practice"), the rest good.
-FeedbackTone paceToneFor(double ratio) {
+/// practice"), the rest good. Speed is not praised on an illegible attempt:
+/// its pace is written in the verdict's red.
+FeedbackTone paceToneFor(double ratio, {bool legible = true}) {
   if (ratio > 1.5) return FeedbackTone.maybe;
+  if (!legible) return FeedbackTone.problem;
   if (ratio < 0.8) return FeedbackTone.excellent;
   return FeedbackTone.good;
 }

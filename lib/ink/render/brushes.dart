@@ -38,10 +38,13 @@ abstract class Brush {
   void paintStroke(Canvas canvas, List<InkSample> samples, {bool complete = true}) {
     if (samples.isEmpty) return;
     final path = outline(displayPoints(samples, smooth: smooth), complete: complete);
-    canvas.drawPath(path, Paint()
-      ..color = color
-      ..style = PaintingStyle.fill
-      ..isAntiAlias = true);
+    canvas.drawPath(
+      path,
+      Paint()
+        ..color = color
+        ..style = PaintingStyle.fill
+        ..isAntiAlias = true,
+    );
   }
 }
 
@@ -67,13 +70,13 @@ class MonolineBrush extends _FreehandBrush {
 
   @override
   StrokeOptions options(bool complete) => StrokeOptions(
-        size: size,
-        thinning: 0,
-        smoothing: 0.5,
-        streamline: 0.2,
-        simulatePressure: false,
-        isComplete: complete,
-      );
+    size: size,
+    thinning: 0,
+    smoothing: 0.5,
+    streamline: 0.2,
+    simulatePressure: false,
+    isComplete: complete,
+  );
 }
 
 class PressurePenBrush extends _FreehandBrush {
@@ -93,39 +96,34 @@ class PressurePenBrush extends _FreehandBrush {
 
   @override
   StrokeOptions options(bool complete) => StrokeOptions(
-        size: size,
-        thinning: thinning,
-        smoothing: 0.5,
-        streamline: 0.2,
-        // Pressure is real, or simulated from speed by displayPoints.
-        simulatePressure: false,
-        easing: (p) => math.pow(p.clamp(0.0, 1.0), gamma).toDouble(),
-        isComplete: complete,
-      );
+    size: size,
+    thinning: thinning,
+    smoothing: 0.5,
+    streamline: 0.2,
+    // Pressure is real, or simulated from speed by displayPoints.
+    simulatePressure: false,
+    easing: (p) => math.pow(p.clamp(0.0, 1.0), gamma).toDouble(),
+    isComplete: complete,
+  );
 }
 
 class PointedBrush extends _FreehandBrush {
-  const PointedBrush({
-    super.color = const Color(0xFF111111),
-    super.size = 12,
-    super.smooth,
-    this.thinning = 0.8,
-  });
+  const PointedBrush({super.color = const Color(0xFF111111), super.size = 12, super.smooth, this.thinning = 0.8});
 
   final double thinning;
 
   @override
   StrokeOptions options(bool complete) => StrokeOptions(
-        size: size,
-        thinning: thinning,
-        smoothing: 0.6,
-        streamline: 0.25,
-        simulatePressure: false,
-        easing: (p) => math.sin(p.clamp(0.0, 1.0) * math.pi / 2),
-        start: StrokeEndOptions.start(taperEnabled: true, customTaper: size * 0.8),
-        end: StrokeEndOptions.end(taperEnabled: complete, customTaper: complete ? size * 2.5 : 0),
-        isComplete: complete,
-      );
+    size: size,
+    thinning: thinning,
+    smoothing: 0.6,
+    streamline: 0.25,
+    simulatePressure: false,
+    easing: (p) => math.sin(p.clamp(0.0, 1.0) * math.pi / 2),
+    start: StrokeEndOptions.start(taperEnabled: true, customTaper: size * 0.8),
+    end: StrokeEndOptions.end(taperEnabled: complete, customTaper: complete ? size * 2.5 : 0),
+    isComplete: complete,
+  );
 }
 
 class BroadNibBrush extends Brush {
@@ -225,7 +223,10 @@ Brush brushFor(BrushKind kind, {Color? color, double? size, double? nibAngle}) {
       return PressurePenBrush(color: color ?? const Color(0xFF1A2F6B), size: size ?? 6);
     case BrushKind.broadNib:
       return BroadNibBrush(
-          color: color ?? const Color(0xFF111111), size: size ?? 12, nibAngle: nibAngle ?? math.pi / 4);
+        color: color ?? const Color(0xFF111111),
+        size: size ?? 12,
+        nibAngle: nibAngle ?? math.pi / 4,
+      );
     case BrushKind.pointedBrush:
       return PointedBrush(color: color ?? const Color(0xFF111111), size: size ?? 12);
   }

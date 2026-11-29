@@ -96,27 +96,31 @@ abstract final class InkCodec {
       for (var r = packed.offsets[i]; r < packed.offsets[i + 1]; r++) {
         final o = r * floatsPerSample;
         final p = d[o + 3];
-        samples.add(InkSample(
-          x: d[o],
-          y: d[o + 1],
-          tMicros: (d[o + 2] * 1000).round(),
-          pressure: p.isNaN || p < 0 ? null : p,
-          tilt: opt(tilt, r),
-          azimuth: opt(az, r),
-          buttons: btn == null ? 0 : (btn[r] as num).toInt(),
-        ));
+        samples.add(
+          InkSample(
+            x: d[o],
+            y: d[o + 1],
+            tMicros: (d[o + 2] * 1000).round(),
+            pressure: p.isNaN || p < 0 ? null : p,
+            tilt: opt(tilt, r),
+            azimuth: opt(az, r),
+            buttons: btn == null ? 0 : (btn[r] as num).toInt(),
+          ),
+        );
       }
       final h = (m['hover'] as List?) ?? const [];
       final hover = [
         for (var k = 0; k + 2 < h.length; k += 3)
           InkSample(x: (h[k] as num).toDouble(), y: (h[k + 1] as num).toDouble(), tMicros: (h[k + 2] as num).toInt()),
       ];
-      out.add(InkStroke(
-        InkPointerKind.values.byName((m['kind'] as String?) ?? 'pen'),
-        samples: samples,
-        hoverBefore: hover,
-        cancelled: m['cancelled'] == true,
-      ));
+      out.add(
+        InkStroke(
+          InkPointerKind.values.byName((m['kind'] as String?) ?? 'pen'),
+          samples: samples,
+          hoverBefore: hover,
+          cancelled: m['cancelled'] == true,
+        ),
+      );
     }
     return out;
   }
@@ -124,44 +128,44 @@ abstract final class InkCodec {
   /// Packs a whole attempt: strokes as typed arrays, the rest in `meta`.
   static PackedInk encodeAttempt(Attempt a) {
     final p = packStrokes(a.strokes);
-    return PackedInk(samples: p.samples, offsets: p.offsets, meta: {
-      ...p.meta,
-      'attemptSchema': Attempt.schema,
-      ...attemptMetaToJson(a),
-    });
+    return PackedInk(
+      samples: p.samples,
+      offsets: p.offsets,
+      meta: {...p.meta, 'attemptSchema': Attempt.schema, ...attemptMetaToJson(a)},
+    );
   }
 
   static Attempt decodeAttempt(PackedInk p) => attemptFromMeta(p.meta, unpackStrokes(p));
 
   /// Attempt fields other than strokes, JSON-safe.
   static Map<String, Object?> attemptMetaToJson(Attempt a) => {
-        'id': a.id,
-        'itemId': a.itemId,
-        'script': a.script,
-        'styleId': a.styleId,
-        'assistance': a.assistance.name,
-        'presentedAt': a.presentedAt.toUtc().toIso8601String(),
-        'originAt': a.originAt.toUtc().toIso8601String(),
-        'frame': a.frame.toJson(),
-        'caps': a.caps.toJson(),
-        'undoLog': [for (final u in a.undoLog) u.toJson()],
-      };
+    'id': a.id,
+    'itemId': a.itemId,
+    'script': a.script,
+    'styleId': a.styleId,
+    'assistance': a.assistance.name,
+    'presentedAt': a.presentedAt.toUtc().toIso8601String(),
+    'originAt': a.originAt.toUtc().toIso8601String(),
+    'frame': a.frame.toJson(),
+    'caps': a.caps.toJson(),
+    'undoLog': [for (final u in a.undoLog) u.toJson()],
+  };
 
   static Attempt attemptFromMeta(Map<String, Object?> m, List<InkStroke> strokes) => Attempt(
-        id: m['id'] as String,
-        itemId: m['itemId'] as String,
-        script: m['script'] as String,
-        styleId: m['styleId'] as String,
-        assistance: Assistance.values.byName(m['assistance'] as String),
-        presentedAt: DateTime.parse(m['presentedAt'] as String),
-        originAt: DateTime.parse(m['originAt'] as String),
-        frame: LessonFrame.fromJson((m['frame'] as Map).cast<String, Object?>()),
-        caps: DeviceCaps.fromJson((m['caps'] as Map).cast<String, Object?>()),
-        strokes: strokes,
-        undoLog: [
-          for (final u in (m['undoLog'] as List? ?? const [])) UndoEvent.fromJson((u as Map).cast<String, Object?>())
-        ],
-      );
+    id: m['id'] as String,
+    itemId: m['itemId'] as String,
+    script: m['script'] as String,
+    styleId: m['styleId'] as String,
+    assistance: Assistance.values.byName(m['assistance'] as String),
+    presentedAt: DateTime.parse(m['presentedAt'] as String),
+    originAt: DateTime.parse(m['originAt'] as String),
+    frame: LessonFrame.fromJson((m['frame'] as Map).cast<String, Object?>()),
+    caps: DeviceCaps.fromJson((m['caps'] as Map).cast<String, Object?>()),
+    strokes: strokes,
+    undoLog: [
+      for (final u in (m['undoLog'] as List? ?? const [])) UndoEvent.fromJson((u as Map).cast<String, Object?>()),
+    ],
+  );
 
   /// Plain-JSON form for export (no typed arrays): meta plus
   /// `samples`/`offsets` as number lists (NaN written as null).

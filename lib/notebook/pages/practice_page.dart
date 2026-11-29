@@ -562,11 +562,8 @@ class _Feedback extends StatelessWidget {
     final pace = fb.paceRatio == null ? null : '${fb.paceRatio!.toStringAsFixed(1)}× the expected time';
     final paceText = [?pace, ?fb.paceNote].join(' · ');
     TextStyle pen(FeedbackTone t) => HandStyles.body(m, color: FeedbackInk.of(t));
-    Widget fit(Widget child) => FittedBox(
-      fit: BoxFit.scaleDown,
-      alignment: AlignmentDirectional.centerStart,
-      child: child,
-    );
+    Widget fit(Widget child) =>
+        FittedBox(fit: BoxFit.scaleDown, alignment: AlignmentDirectional.centerStart, child: child);
     return PageRow(
       key: const Key('feedback'),
       child: Row(
@@ -590,7 +587,10 @@ class _Feedback extends StatelessWidget {
                         children: [
                           TextSpan(text: fb.verdictWord, style: pen(fb.verdictTone)),
                           if (paceText.isNotEmpty) ...[
-                            TextSpan(text: ' · ', style: HandStyles.body(m, color: NotebookPalette.pencil)),
+                            TextSpan(
+                              text: ' · ',
+                              style: HandStyles.body(m, color: NotebookPalette.pencil),
+                            ),
                             TextSpan(text: paceText, style: pen(fb.paceTone)),
                           ],
                         ],
@@ -612,7 +612,7 @@ class _Feedback extends StatelessWidget {
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               for (final (i, h) in fb.hints.take(2).indexed) ...[
-                                if (i > 0) const SizedBox(width: 8),
+                                if (i > 0) SizedBox(width: m.lineSpacing * 0.6),
                                 PenNote(h.text, key: Key('feedback-note-$i'), tone: h.tone, circled: true),
                               ],
                             ],

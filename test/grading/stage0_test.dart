@@ -15,9 +15,11 @@ const verifier = Stage0Verifier();
 
 void report(String label, Assessment a) {
   // ignore: avoid_print
-  print('$label: legible=${a.legible} ${a.scores.toJson().map((k, v) => MapEntry(k, v.toStringAsFixed(3)))} '
-      'conf=${a.confusableMatches.map((k, v) => MapEntry(k, v.toStringAsFixed(3)))} '
-      'confusedWith=${a.confusedWith} fb=${a.feedbackKeys}');
+  print(
+    '$label: legible=${a.legible} ${a.scores.toJson().map((k, v) => MapEntry(k, v.toStringAsFixed(3)))} '
+    'conf=${a.confusableMatches.map((k, v) => MapEntry(k, v.toStringAsFixed(3)))} '
+    'confusedWith=${a.confusedWith} fb=${a.feedbackKeys}',
+  );
 }
 
 void main() {
@@ -37,36 +39,61 @@ void main() {
 
       // 1. Correct synthetic samples drawn from the skeleton pass.
       for (var seed = 0; seed < 3; seed++) {
-        final a = verifier.assess(skeletonToCanvasStrokes(zhe, latinFrame, perturb: jitter(seed)), latinFrame, zhe, [],
-            script: 'cyrl');
+        final a = verifier.assess(
+          skeletonToCanvasStrokes(zhe, latinFrame, perturb: jitter(seed)),
+          latinFrame,
+          zhe,
+          [],
+          script: 'cyrl',
+        );
         report('Ж correct #$seed', a);
         expect(a.legible, isTrue);
         expect(a.graderVersion, kGraderVersion);
       }
-      final baOk = verifier.assess(skeletonToCanvasStrokes(ba, arabicFrame, perturb: jitter(7)), arabicFrame, ba,
-          [ta, tha, nun, ya], script: 'arab');
+      final baOk = verifier.assess(skeletonToCanvasStrokes(ba, arabicFrame, perturb: jitter(7)), arabicFrame, ba, [
+        ta,
+        tha,
+        nun,
+        ya,
+      ], script: 'arab');
       report('ب correct', baOk);
       expect(baOk.legible, isTrue);
 
-      final taOk = verifier.assess(skeletonToCanvasStrokes(ta, arabicFrame, perturb: jitter(3)), arabicFrame, ta,
-          [ba, tha, nun, ya], script: 'arab');
+      final taOk = verifier.assess(skeletonToCanvasStrokes(ta, arabicFrame, perturb: jitter(3)), arabicFrame, ta, [
+        ba,
+        tha,
+        nun,
+        ya,
+      ], script: 'arab');
       report('ت correct', taOk);
       expect(taOk.legible, isTrue);
 
       final sw = Stopwatch()..start();
       for (var k = 0; k < 10; k++) {
-        verifier.assess(skeletonToCanvasStrokes(ta, arabicFrame, perturb: jitter(k)), arabicFrame, ta, [ba, tha, nun, ya]);
+        verifier.assess(skeletonToCanvasStrokes(ta, arabicFrame, perturb: jitter(k)), arabicFrame, ta, [
+          ba,
+          tha,
+          nun,
+          ya,
+        ]);
       }
       // ignore: avoid_print
-      print('stage-0 with 4 confusables: ${(sw.elapsedMicroseconds / 10000).toStringAsFixed(1)} ms per attempt (JIT, incl. sample synthesis)');
+      print(
+        'stage-0 with 4 confusables: ${(sw.elapsedMicroseconds / 10000).toStringAsFixed(1)} ms per attempt (JIT, incl. sample synthesis)',
+      );
 
       // 2. A tap.
-      final tap = verifier.assess(canvasStrokes([
-        [
-          [100, 100],
-          [100.5, 100.2],
-        ],
-      ]), latinFrame, zhe, []);
+      final tap = verifier.assess(
+        canvasStrokes([
+          [
+            [100, 100],
+            [100.5, 100.2],
+          ],
+        ]),
+        latinFrame,
+        zhe,
+        [],
+      );
       report('tap', tap);
       expect(tap.legible, isFalse);
       expect(tap.feedbackKeys, contains(FeedbackKeys.tooLittleInk));
@@ -74,27 +101,36 @@ void main() {
       // 3. A scribble over the box.
       final rnd = math.Random(42);
       final scribble = canvasStrokes([
-        [for (var k = 0; k < 60; k++) [40 + rnd.nextDouble() * 120, 40 + rnd.nextDouble() * 120]],
+        [
+          for (var k = 0; k < 60; k++) [40 + rnd.nextDouble() * 120, 40 + rnd.nextDouble() * 120],
+        ],
       ]);
       final sc = verifier.assess(scribble, latinFrame, zhe, []);
       report('scribble', sc);
       expect(sc.legible, isFalse);
 
       // 4. Confusable: target ت, learner writes ث.
-      final wrongDots = verifier.assess(skeletonToCanvasStrokes(tha, arabicFrame, perturb: jitter(5)), arabicFrame, ta,
-          [ba, tha, nun, ya], script: 'arab');
+      final wrongDots = verifier.assess(
+        skeletonToCanvasStrokes(tha, arabicFrame, perturb: jitter(5)),
+        arabicFrame,
+        ta,
+        [ba, tha, nun, ya],
+        script: 'arab',
+      );
       report('ت target, ث written', wrongDots);
       expect(wrongDots.legible, isFalse);
       expect(wrongDots.confusedWith, 'ث');
       expect(wrongDots.feedbackKeys, contains(FeedbackKeys.confusableDots));
 
       // 5. Cyrillic false friend: target И, learner writes Latin N.
-      final iOk = verifier.assess(skeletonToCanvasStrokes(i, latinFrame, perturb: jitter(1)), latinFrame, i, [n],
-          script: 'cyrl');
+      final iOk = verifier.assess(skeletonToCanvasStrokes(i, latinFrame, perturb: jitter(1)), latinFrame, i, [
+        n,
+      ], script: 'cyrl');
       report('И correct', iOk);
       expect(iOk.legible, isTrue);
-      final ff = verifier.assess(skeletonToCanvasStrokes(n, latinFrame, perturb: jitter(2)), latinFrame, i, [n],
-          script: 'cyrl');
+      final ff = verifier.assess(skeletonToCanvasStrokes(n, latinFrame, perturb: jitter(2)), latinFrame, i, [
+        n,
+      ], script: 'cyrl');
       report('И target, N written', ff);
       expect(ff.legible, isFalse);
       expect(ff.confusedWith, 'N');
@@ -119,9 +155,13 @@ void main() {
   });
 
   test('empty input is illegible', () {
-    final ref = ReferenceMask.fromMask('x', 'k', rasterizeStrokes([
-      [const P2(10, 10), const P2(50, 50)],
-    ], penWidth: 4));
+    final ref = ReferenceMask.fromMask(
+      'x',
+      'k',
+      rasterizeStrokes([
+        [const P2(10, 10), const P2(50, 50)],
+      ], penWidth: 4),
+    );
     expect(verifier.assess(const <GradingStroke>[], latinFrame, ref, []).legible, isFalse);
   });
 }

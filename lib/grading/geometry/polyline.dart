@@ -84,9 +84,7 @@ List<List<P2>> fitBounds(List<List<P2>> strokes, Bounds from, Bounds to) {
   final k = sFrom > 1e-9 ? sTo / sFrom : 1.0;
   return [
     for (final s in strokes)
-      [
-        for (final p in s) P2(to.centerX + (p.x - from.centerX) * k, to.centerY + (p.y - from.centerY) * k),
-      ],
+      [for (final p in s) P2(to.centerX + (p.x - from.centerX) * k, to.centerY + (p.y - from.centerY) * k)],
   ];
 }
 

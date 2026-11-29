@@ -94,12 +94,11 @@ class SessionPlanner {
     DateTime Function()? now,
     String? sessionId,
     ReviewScheduler? scheduler,
-  })  : _now = now ?? DateTime.now,
-        _scheduler = scheduler ?? ReviewScheduler(config: config),
-        _states = Map.of(states),
-        targets = List.unmodifiable(targets) {
-    this.sessionId =
-        sessionId ?? 'session-${_now().toUtc().microsecondsSinceEpoch}';
+  }) : _now = now ?? DateTime.now,
+       _scheduler = scheduler ?? ReviewScheduler(config: config),
+       _states = Map.of(states),
+       targets = List.unmodifiable(targets) {
+    this.sessionId = sessionId ?? 'session-${_now().toUtc().microsecondsSinceEpoch}';
     for (final entry in itemsByScript.entries) {
       final list = [...entry.value]..sort((a, b) => a.order.compareTo(b.order));
       _byScript[entry.key] = list;
@@ -109,9 +108,7 @@ class SessionPlanner {
     }
     _carriedLearning = {
       for (final i in _items.values)
-        if (_activeScripts.contains(i.script) &&
-            _states[i.stateKey]?.state == MasteryState.learning)
-          i.stateKey
+        if (_activeScripts.contains(i.script) && _states[i.stateKey]?.state == MasteryState.learning) i.stateKey,
     };
   }
 
@@ -142,8 +139,7 @@ class SessionPlanner {
   int _closingDone = 0;
   bool _ended = false;
 
-  List<String> get _activeScripts =>
-      pinnedScript != null ? [pinnedScript!] : targets;
+  List<String> get _activeScripts => pinnedScript != null ? [pinnedScript!] : targets;
 
   /// Current item states, keyed by `LearningItem.stateKey`.
   Map<String, ItemState> get states => Map.unmodifiable(_states);
@@ -241,17 +237,13 @@ class SessionPlanner {
   /// Records an attempt's outcome and returns the item's updated state
   /// (for storage under `item.stateKey`).
   ItemState recordOutcome(AttemptOutcome o) {
-    final item = _items[o.itemId] ??
-        (throw ArgumentError('Unknown item ${o.itemId}'));
+    final item = _items[o.itemId] ?? (throw ArgumentError('Unknown item ${o.itemId}'));
     final key = item.stateKey;
     final last = _outcomeKeys.lastIndexOf(key);
     final gap = last < 0 ? null : _outcomeKeys.length - 1 - last;
-    final expected = expectedTime(
-        item, baseline, config.noveltyFactor(masteredCount(item.script)));
-    final record = AttemptRecord.fromOutcome(o,
-        sessionId: sessionId, expected: expected, gap: gap);
-    final updated = (_states[key] ?? ItemState(key: key))
-        .record(record, scheduler: _scheduler, config: config);
+    final expected = expectedTime(item, baseline, config.noveltyFactor(masteredCount(item.script)));
+    final record = AttemptRecord.fromOutcome(o, sessionId: sessionId, expected: expected, gap: gap);
+    final updated = (_states[key] ?? ItemState(key: key)).record(record, scheduler: _scheduler, config: config);
     _states[key] = updated;
     _outcomeKeys.add(key);
 
@@ -259,17 +251,13 @@ class SessionPlanner {
       _graded++;
       if (o.legible) _legible++;
     }
-    final wasClosingCard = _issued.isNotEmpty &&
-        _issued.last.isClosing &&
-        _issuedKeys.last == key;
+    final wasClosingCard = _issued.isNotEmpty && _issued.last.isClosing && _issuedKeys.last == key;
     if (wasClosingCard) {
       _closingDone++;
       if (o.legible && _closingDone >= _closingTarget) _ended = true;
       if (_closingDone >= _closingTarget * 2) _ended = true;
     }
-    if (!_stopNew &&
-        _graded >= config.minAttemptsForStopNew &&
-        sessionAccuracy < config.stopNewBelowAccuracy) {
+    if (!_stopNew && _graded >= config.minAttemptsForStopNew && sessionAccuracy < config.stopNewBelowAccuracy) {
       _stopNew = true;
       _closing = true;
     }
@@ -279,10 +267,7 @@ class SessionPlanner {
   /// Mastered-or-fluent items in [script] (drives the novelty factor).
   int masteredCount(String script) {
     final keys = {for (final i in _byScript[script] ?? const []) i.stateKey};
-    return keys
-        .where((k) =>
-            (_states[k]?.state.index ?? 0) >= MasteryState.mastered.index)
-        .length;
+    return keys.where((k) => (_states[k]?.state.index ?? 0) >= MasteryState.mastered.index).length;
   }
 
   /// Whether new items may be introduced right now, ignoring the limit
@@ -297,8 +282,7 @@ class SessionPlanner {
     for (final k in assumeProgress ? const <String>[] : _carriedLearning) {
       if (!(_states[k]?.state.isAcquiredOrBetter ?? false)) return false;
     }
-    final acc = recentRecallAccuracy(_states.values,
-        window: config.recentRecallWindow);
+    final acc = recentRecallAccuracy(_states.values, window: config.recentRecallWindow);
     if (acc != null && acc < config.recallAccuracyGate) return false;
     return true;
   }
@@ -329,8 +313,7 @@ class SessionPlanner {
             out.add(_Cand(item, _Kind.fresh, st?.level ?? Assistance.demo));
           }
         } else if (state == MasteryState.learning) {
-          out.add(_Cand(
-              item, _Kind.learning, st!.progress.levelForSession(sessionId)));
+          out.add(_Cand(item, _Kind.learning, st!.progress.levelForSession(sessionId)));
         } else if (st!.isDue(now)) {
           out.add(_Cand(item, _Kind.review, st.level));
         }
@@ -378,12 +361,11 @@ class SessionPlanner {
   /// Items of [script] introduced so far: with a state past new, or
   /// introduced this session.
   int introducedIn(String script) => {
-        for (final i in _byScript[script] ?? const <LearningItem>[])
-          if (_introduced.contains(i.stateKey) ||
-              (_states[i.stateKey]?.state ?? MasteryState.newItem) !=
-                  MasteryState.newItem)
-            i.stateKey
-      }.length;
+    for (final i in _byScript[script] ?? const <LearningItem>[])
+      if (_introduced.contains(i.stateKey) ||
+          (_states[i.stateKey]?.state ?? MasteryState.newItem) != MasteryState.newItem)
+        i.stateKey,
+  }.length;
 
   int _cardsSince(String key) {
     final i = _issuedKeys.lastIndexOf(key);
@@ -391,9 +373,7 @@ class SessionPlanner {
   }
 
   bool _ready(_Cand c) {
-    final need = c.kind == _Kind.learning && c.assistance == Assistance.recall
-        ? config.interleaveMinGap
-        : 1;
+    final need = c.kind == _Kind.learning && c.assistance == Assistance.recall ? config.interleaveMinGap : 1;
     return _cardsSince(c.item.stateKey) >= need;
   }
 
@@ -407,12 +387,9 @@ class SessionPlanner {
     final cands = _candidates();
     if (cands.isEmpty) return null;
     final hasReview = cands.any((c) => c.kind == _Kind.review);
-    final shareAfterLearning =
-        _reviewCards / (_issued.length + 1); // if this card is not a review
+    final shareAfterLearning = _reviewCards / (_issued.length + 1); // if this card is not a review
     final order = hasReview
-        ? (shareAfterLearning >= config.reviewShare
-            ? [_Kind.learning, _Kind.review]
-            : [_Kind.review, _Kind.learning])
+        ? (shareAfterLearning >= config.reviewShare ? [_Kind.learning, _Kind.review] : [_Kind.review, _Kind.learning])
         : [_Kind.learning, _Kind.fresh];
 
     // Passes: strict, then relax readiness, then relax interleaving.
@@ -420,14 +397,12 @@ class SessionPlanner {
       if (!hasReview) {
         // Script-major: each script in turn, its learning card before its
         // new item.
-        final pick = _pickRoundRobin(
-            cands.where((c) => pass >= 1 || _ready(c)), pass >= 2);
+        final pick = _pickRoundRobin(cands.where((c) => pass >= 1 || _ready(c)), pass >= 2);
         if (pick != null) return _toCard(pick);
         continue;
       }
       for (final kind in order) {
-        final pick = _pickRoundRobin(cands.where((c) =>
-            c.kind == kind && (pass >= 1 || _ready(c))), pass >= 2);
+        final pick = _pickRoundRobin(cands.where((c) => c.kind == kind && (pass >= 1 || _ready(c))), pass >= 2);
         if (pick != null) return _toCard(pick);
       }
     }
@@ -460,8 +435,7 @@ class SessionPlanner {
           final c = da.compareTo(db);
           return c != 0 ? c : a.item.order.compareTo(b.item.order);
         case _Kind.learning:
-          final c =
-              _cardsSince(b.item.stateKey).compareTo(_cardsSince(a.item.stateKey));
+          final c = _cardsSince(b.item.stateKey).compareTo(_cardsSince(a.item.stateKey));
           return c != 0 ? c : a.item.order.compareTo(b.item.order);
         case _Kind.fresh:
           return a.item.order.compareTo(b.item.order);
@@ -473,12 +447,12 @@ class SessionPlanner {
   }
 
   Card _toCard(_Cand c) => Card(
-        itemId: c.item.id,
-        script: c.item.script,
-        assistance: c.assistance,
-        isNew: c.kind == _Kind.fresh,
-        isReview: c.kind == _Kind.review,
-      );
+    itemId: c.item.id,
+    script: c.item.script,
+    assistance: c.assistance,
+    isNew: c.kind == _Kind.fresh,
+    isReview: c.kind == _Kind.review,
+  );
 
   void _issue(Card card) {
     final key = _items[card.itemId]!.stateKey;
@@ -516,12 +490,13 @@ class SessionPlanner {
       final pick = _rotate(top);
       final st = _states[pick.stateKey]!;
       return Card(
-          itemId: pick.id,
-          script: pick.script,
-          assistance: st.level,
-          isNew: false,
-          isReview: st.isDue(now),
-          isClosing: true);
+        itemId: pick.id,
+        script: pick.script,
+        assistance: st.level,
+        isNew: false,
+        isReview: st.isDue(now),
+        isClosing: true,
+      );
     }
 
     final practised = <LearningItem>[];
@@ -539,13 +514,13 @@ class SessionPlanner {
     final pick = _rotate(practised.take(_closingTarget).toList());
     final level = _states[pick.stateKey]!.level;
     return Card(
-        itemId: pick.id,
-        script: pick.script,
-        assistance:
-            level.index < Assistance.copy.index ? level : Assistance.copy,
-        isNew: false,
-        isReview: false,
-        isClosing: true);
+      itemId: pick.id,
+      script: pick.script,
+      assistance: level.index < Assistance.copy.index ? level : Assistance.copy,
+      isNew: false,
+      isReview: false,
+      isClosing: true,
+    );
   }
 
   /// Picks from [top] in turn, avoiding the item and (if possible) the

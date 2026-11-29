@@ -52,8 +52,7 @@ List<AttemptRecord> ladder(DateTime start, {String session = 's1'}) {
   ];
 }
 
-ItemState applyAll(ItemState s, Iterable<AttemptRecord> rs,
-    {ReviewScheduler? scheduler}) {
+ItemState applyAll(ItemState s, Iterable<AttemptRecord> rs, {ReviewScheduler? scheduler}) {
   final sch = scheduler ?? testScheduler();
   for (final r in rs) {
     s = s.record(r, scheduler: sch);
@@ -62,23 +61,25 @@ ItemState applyAll(ItemState s, Iterable<AttemptRecord> rs,
 }
 
 /// An item state acquired at [at] (card due a few days later).
-ItemState acquiredState(String key, DateTime at) =>
-    applyAll(ItemState(key: key), ladder(at, session: 'old-$key'));
+ItemState acquiredState(String key, DateTime at) => applyAll(ItemState(key: key), ladder(at, session: 'old-$key'));
 
-LearningItem item(String id, String script,
-        {int order = 0,
-        int strokes = 2,
-        String? group,
-        String? sharedId,
-        String? variantOf}) =>
-    LearningItem(
-        id: id,
-        script: script,
-        strokeCount: strokes,
-        order: order,
-        teachingGroup: group,
-        sharedId: sharedId,
-        variantOf: variantOf);
+LearningItem item(
+  String id,
+  String script, {
+  int order = 0,
+  int strokes = 2,
+  String? group,
+  String? sharedId,
+  String? variantOf,
+}) => LearningItem(
+  id: id,
+  script: script,
+  strokeCount: strokes,
+  order: order,
+  teachingGroup: group,
+  sharedId: sharedId,
+  variantOf: variantOf,
+);
 
 const baseline = Baseline(lettersPerMinute: 60, secondsPerStroke: 0.5);
 
@@ -92,23 +93,24 @@ class Clock {
 
 /// Runs up to [n] cards through [planner], answering each with
 /// [legible] (default: always legible) at expected speed.
-List<Card> simulate(SessionPlanner planner, Clock clock, int n,
-    {bool Function(Card card, int index)? legible}) {
+List<Card> simulate(SessionPlanner planner, Clock clock, int n, {bool Function(Card card, int index)? legible}) {
   final out = <Card>[];
   for (var i = 0; i < n; i++) {
     final c = planner.next();
     if (c == null) break;
     out.add(c);
     clock.advance(const Duration(seconds: 20));
-    planner.recordOutcome(AttemptOutcome(
-      itemId: c.itemId,
-      script: c.script,
-      level: c.assistance,
-      legible: legible?.call(c, i) ?? true,
-      shapeScore: 0.9,
-      duration: const Duration(milliseconds: 1500),
-      at: clock.t,
-    ));
+    planner.recordOutcome(
+      AttemptOutcome(
+        itemId: c.itemId,
+        script: c.script,
+        level: c.assistance,
+        legible: legible?.call(c, i) ?? true,
+        shapeScore: 0.9,
+        duration: const Duration(milliseconds: 1500),
+        at: clock.t,
+      ),
+    );
   }
   return out;
 }

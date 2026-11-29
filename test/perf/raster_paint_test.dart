@@ -18,7 +18,13 @@ class _Counting extends CustomPainter {
 
 Widget _host(double w, int tone) => Directionality(
   textDirection: TextDirection.ltr,
-  child: Center(child: SizedBox(width: w, height: 100, child: RasterizedPaint(painter: _Counting(tone)))),
+  child: Center(
+    child: SizedBox(
+      width: w,
+      height: 100,
+      child: RasterizedPaint(painter: _Counting(tone)),
+    ),
+  ),
 );
 
 void main() {

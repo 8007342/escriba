@@ -14,12 +14,7 @@ void main() {
       expect(c.recallAccuracyGate, 0.85);
       expect(c.reviewShare, 0.70);
       expect(c.stopNewBelowAccuracy, 0.70);
-      expect([
-        c.tracesToAdvance,
-        c.copiesToAdvance,
-        c.coverWriteComparesToAdvance,
-        c.recallsToAcquire
-      ], [2, 2, 2, 3]);
+      expect([c.tracesToAdvance, c.copiesToAdvance, c.coverWriteComparesToAdvance, c.recallsToAcquire], [2, 2, 2, 3]);
       expect(c.interleavedRecallsToAcquire, 2);
       expect(c.masteryDays, 3);
       expect(c.masteryMinDaysAfterAcquisition, 3);
@@ -76,9 +71,7 @@ void main() {
         alphabetLetters: 60,
         alphabetDuration: const Duration(seconds: 90),
         samples: [
-          for (var i = 0; i < 10; i++)
-            const CalibrationSample(
-                strokes: 1, duration: Duration(milliseconds: 500)),
+          for (var i = 0; i < 10; i++) const CalibrationSample(strokes: 1, duration: Duration(milliseconds: 500)),
           const CalibrationSample(strokes: 1, duration: Duration(seconds: 50)),
         ],
       );
@@ -87,31 +80,31 @@ void main() {
     });
 
     test('children without an alphabet task: lpm from the samples', () {
-      final b = Baseline.fromCalibration(samples: const [
-        CalibrationSample(strokes: 2, duration: Duration(seconds: 2)),
-        CalibrationSample(strokes: 2, duration: Duration(seconds: 4)),
-      ]);
+      final b = Baseline.fromCalibration(
+        samples: const [
+          CalibrationSample(strokes: 2, duration: Duration(seconds: 2)),
+          CalibrationSample(strokes: 2, duration: Duration(seconds: 4)),
+        ],
+      );
       expect(b.lettersPerMinute, closeTo(20, 1e-9));
       expect(b.secondsPerStroke, closeTo(1.5, 1e-9));
     });
 
     group('sanity check (calibrate)', () {
-      CalibrationSample letter(double seconds, {int strokes = 2}) =>
-          CalibrationSample(
-              strokes: strokes,
-              duration: Duration(microseconds: (seconds * 1e6).round()));
+      CalibrationSample letter(double seconds, {int strokes = 2}) => CalibrationSample(
+        strokes: strokes,
+        duration: Duration(microseconds: (seconds * 1e6).round()),
+      );
 
       test('a normal run is stored as measured', () {
-        final r = Baseline.calibrate(
-            samples: [letter(1.5), letter(2.0), letter(1.0)]);
+        final r = Baseline.calibrate(samples: [letter(1.5), letter(2.0), letter(1.0)]);
         expect(r.unusual, isFalse);
         expect(r.baseline.lettersPerMinute, closeTo(40, 1e-9));
         expect(r.baseline.secondsPerStroke, closeTo(0.75, 1e-9));
       });
 
       test('letters slower than 8 s are discarded', () {
-        final r = Baseline.calibrate(
-            samples: [letter(1.5), letter(12), letter(1.5), letter(30)]);
+        final r = Baseline.calibrate(samples: [letter(1.5), letter(12), letter(1.5), letter(30)]);
         expect(r.discarded, 2);
         expect(r.unusual, isTrue);
         expect(r.baseline.lettersPerMinute, closeTo(40, 1e-9));
@@ -119,8 +112,7 @@ void main() {
 
       test('the e2e run (every letter ~12 s) is clamped to 10 lpm', () {
         // 6 letters at 11.7 s, 2 strokes each: raw 5.1 lpm.
-        final r = Baseline.calibrate(
-            samples: [for (var i = 0; i < 6; i++) letter(11.7)]);
+        final r = Baseline.calibrate(samples: [for (var i = 0; i < 6; i++) letter(11.7)]);
         expect(r.discarded, 0, reason: 'all too slow: kept, then clamped');
         expect(r.clamped, isTrue);
         expect(r.unusual, isTrue);
@@ -138,23 +130,18 @@ void main() {
       });
 
       test('a custom range (children)', () {
-        final r = Baseline.calibrate(
-            samples: [letter(7)], minLpm: 5, maxLpm: 60);
+        final r = Baseline.calibrate(samples: [letter(7)], minLpm: 5, maxLpm: 60);
         expect(r.unusual, isFalse);
         expect(r.baseline.lettersPerMinute, closeTo(60 / 7, 1e-9));
       });
     });
 
     test('rejects an empty calibration', () {
-      expect(() => Baseline.fromCalibration(samples: const []),
-          throwsArgumentError);
+      expect(() => Baseline.fromCalibration(samples: const []), throwsArgumentError);
     });
 
     test('JSON round trip', () {
-      final b = Baseline(
-          lettersPerMinute: 72.5,
-          secondsPerStroke: 0.42,
-          measuredAt: DateTime.utc(2026, 1, 2));
+      final b = Baseline(lettersPerMinute: 72.5, secondsPerStroke: 0.42, measuredAt: DateTime.utc(2026, 1, 2));
       final c = Baseline.fromJson(b.toJson());
       expect(c.lettersPerMinute, 72.5);
       expect(c.secondsPerStroke, 0.42);

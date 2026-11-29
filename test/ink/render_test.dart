@@ -6,12 +6,12 @@ import 'package:escriba/ink/render/filters.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 List<InkPoint> _line(double x0, double y0, double x1, double y1, {int n = 20, double p = 0.5}) => [
-      for (var i = 0; i <= n; i++) InkPoint(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n, i * 4167, p),
-    ];
+  for (var i = 0; i <= n; i++) InkPoint(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n, i * 4167, p),
+];
 
 List<InkSample> _samples(double length, int dtMicros, {int n = 30}) => [
-      for (var i = 0; i <= n; i++) InkSample(x: length * i / n, y: 100, tMicros: i * dtMicros),
-    ];
+  for (var i = 0; i <= n; i++) InkSample(x: length * i / n, y: 100, tMicros: i * dtMicros),
+];
 
 void main() {
   group('broad nib', () {
@@ -54,7 +54,14 @@ void main() {
   });
 
   test('convexHull returns the extreme points', () {
-    final hull = convexHull(const [Offset(0, 0), Offset(2, 0), Offset(1, 1), Offset(2, 2), Offset(0, 2), Offset(1, .5)]);
+    final hull = convexHull(const [
+      Offset(0, 0),
+      Offset(2, 0),
+      Offset(1, 1),
+      Offset(2, 2),
+      Offset(0, 2),
+      Offset(1, .5),
+    ]);
     expect(hull.toSet(), {const Offset(0, 0), const Offset(2, 0), const Offset(2, 2), const Offset(0, 2)});
   });
 
@@ -110,6 +117,7 @@ void main() {
         final m = v.reduce((a, b) => a + b) / v.length;
         return math.sqrt(v.map((x) => (x - m) * (x - m)).reduce((a, b) => a + b) / v.length);
       }
+
       expect(sd(out.sublist(50)), lessThan(0.577 / 2), reason: 'raw sd of U(-1,1) ≈ 0.577');
       final g = OneEuroFilter();
       for (var i = 0; i < 10; i++) {
@@ -119,7 +127,8 @@ void main() {
 
     test('displayPoints keep raw samples untouched and end at the raw lift point', () {
       final raw = [
-        for (var i = 0; i < 10; i++) InkSample(x: i * 10.0 + (i.isEven ? 1 : -1), y: 0, tMicros: i * 4167, pressure: .5),
+        for (var i = 0; i < 10; i++)
+          InkSample(x: i * 10.0 + (i.isEven ? 1 : -1), y: 0, tMicros: i * 4167, pressure: .5),
       ];
       final copy = List.of(raw);
       final pts = displayPoints(raw);

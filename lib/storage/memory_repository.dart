@@ -76,13 +76,13 @@ class MemoryRepository extends Repository {
   }
 
   StoredAttempt _copy(StoredAttempt a, int id) => StoredAttempt(
-        id: id,
-        itemId: a.itemId,
-        createdAt: a.createdAt,
-        meta: jsonCopyMap(a.meta),
-        samples: Float32List.fromList(a.samples),
-        strokeOffsets: Int32List.fromList(a.strokeOffsets),
-      );
+    id: id,
+    itemId: a.itemId,
+    createdAt: a.createdAt,
+    meta: jsonCopyMap(a.meta),
+    samples: Float32List.fromList(a.samples),
+    strokeOffsets: Int32List.fromList(a.strokeOffsets),
+  );
 
   @override
   Future<int> addAttempt(StoredAttempt attempt) async {

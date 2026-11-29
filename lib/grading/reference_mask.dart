@@ -117,7 +117,9 @@ class DotComponent {
 /// [kHiResFactor]× with a pen of [penWidth] grid pixels.
 int countStrokeDots(List<List<P2>> grid, double penWidth) {
   final hi = rasterizeStrokes(
-    [for (final s in grid) [for (final p in s) p * kHiResFactor.toDouble()]],
+    [
+      for (final s in grid) [for (final p in s) p * kHiResFactor.toDouble()],
+    ],
     penWidth: penWidth * kHiResFactor,
     size: kGridSize * kHiResFactor,
   );

@@ -233,8 +233,11 @@ class CoverPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(CoverPainter old) =>
-      old.cover != cover || old.stackRight != stackRight || old.stackLeft != stackLeft ||
-      old.foldedBack != foldedBack || !_same(old.pages, pages);
+      old.cover != cover ||
+      old.stackRight != stackRight ||
+      old.stackLeft != stackLeft ||
+      old.foldedBack != foldedBack ||
+      !_same(old.pages, pages);
 
   static bool _same(List<Rect> a, List<Rect> b) {
     if (a.length != b.length) return false;

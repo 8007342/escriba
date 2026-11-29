@@ -15,9 +15,10 @@ enum MasteryState {
 
   bool get isAcquiredOrBetter => index >= MasteryState.acquired.index;
 
-  static MasteryState fromJson(String v) =>
-      MasteryState.values.firstWhere((s) => s.jsonName == v,
-          orElse: () => throw ArgumentError('Unknown mastery state: $v'));
+  static MasteryState fromJson(String v) => MasteryState.values.firstWhere(
+    (s) => s.jsonName == v,
+    orElse: () => throw ArgumentError('Unknown mastery state: $v'),
+  );
 }
 
 /// One calendar day's qualifying recall toward mastery.
@@ -28,10 +29,9 @@ class MasteryDay {
   final DateTime day;
   final double timeRatio;
 
-  Map<String, dynamic> toJson() =>
-      {'day': _dayString(day), 'ratio': timeRatio};
-  factory MasteryDay.fromJson(Map<String, dynamic> j) => MasteryDay(
-      DateTime.parse('${j['day']}T00:00:00Z'), (j['ratio'] as num).toDouble());
+  Map<String, dynamic> toJson() => {'day': _dayString(day), 'ratio': timeRatio};
+  factory MasteryDay.fromJson(Map<String, dynamic> j) =>
+      MasteryDay(DateTime.parse('${j['day']}T00:00:00Z'), (j['ratio'] as num).toDouble());
 }
 
 /// The fold accumulator of the mastery state machine. Everything the rules
@@ -107,60 +107,54 @@ class MasteryProgress {
     List<double>? lastRecallRatios,
     int? attempts,
     int? legibleAttempts,
-  }) =>
-      MasteryProgress(
-        state: state ?? this.state,
-        level: level ?? this.level,
-        ladderSession: ladderSession ?? this.ladderSession,
-        traces: traces ?? this.traces,
-        copies: copies ?? this.copies,
-        coverWriteCompares: coverWriteCompares ?? this.coverWriteCompares,
-        recalls: recalls ?? this.recalls,
-        interleavedRecalls: interleavedRecalls ?? this.interleavedRecalls,
-        consecutiveRecallFails:
-            consecutiveRecallFails ?? this.consecutiveRecallFails,
-        recentFailures: recentFailures ?? this.recentFailures,
-        acquiredAt: acquiredAt ?? this.acquiredAt,
-        masteredAt: masteredAt ?? this.masteredAt,
-        masteryRun: masteryRun ?? this.masteryRun,
-        lastRecallRatios: lastRecallRatios ?? this.lastRecallRatios,
-        attempts: attempts ?? this.attempts,
-        legibleAttempts: legibleAttempts ?? this.legibleAttempts,
-      );
+  }) => MasteryProgress(
+    state: state ?? this.state,
+    level: level ?? this.level,
+    ladderSession: ladderSession ?? this.ladderSession,
+    traces: traces ?? this.traces,
+    copies: copies ?? this.copies,
+    coverWriteCompares: coverWriteCompares ?? this.coverWriteCompares,
+    recalls: recalls ?? this.recalls,
+    interleavedRecalls: interleavedRecalls ?? this.interleavedRecalls,
+    consecutiveRecallFails: consecutiveRecallFails ?? this.consecutiveRecallFails,
+    recentFailures: recentFailures ?? this.recentFailures,
+    acquiredAt: acquiredAt ?? this.acquiredAt,
+    masteredAt: masteredAt ?? this.masteredAt,
+    masteryRun: masteryRun ?? this.masteryRun,
+    lastRecallRatios: lastRecallRatios ?? this.lastRecallRatios,
+    attempts: attempts ?? this.attempts,
+    legibleAttempts: legibleAttempts ?? this.legibleAttempts,
+  );
 
   /// Level of the next card in session [sessionId]: an item still learning
   /// from an earlier session restarts its ladder at trace (acquisition
   /// happens within one session), matching what [stepMastery] will do.
   Assistance levelForSession(String sessionId) =>
-      state == MasteryState.learning &&
-              ladderSession != sessionId &&
-              level != Assistance.demo
-          ? Assistance.trace
-          : level;
+      state == MasteryState.learning && ladderSession != sessionId && level != Assistance.demo
+      ? Assistance.trace
+      : level;
 
   /// Resets the rung counters and moves to [level].
-  MasteryProgress _rung(Assistance level) => copyWith(
-      level: level, traces: 0, copies: 0, coverWriteCompares: 0);
+  MasteryProgress _rung(Assistance level) => copyWith(level: level, traces: 0, copies: 0, coverWriteCompares: 0);
 
   Map<String, dynamic> toJson() => {
-        'state': state.jsonName,
-        'level': level.toJson(),
-        if (ladderSession != null) 'ladderSession': ladderSession,
-        'traces': traces,
-        'copies': copies,
-        'cwc': coverWriteCompares,
-        'recalls': recalls,
-        'interleavedRecalls': interleavedRecalls,
-        'consecutiveRecallFails': consecutiveRecallFails,
-        'recentFailures':
-            recentFailures.map((d) => d.toIso8601String()).toList(),
-        if (acquiredAt != null) 'acquiredAt': acquiredAt!.toIso8601String(),
-        if (masteredAt != null) 'masteredAt': masteredAt!.toIso8601String(),
-        'masteryRun': masteryRun.map((d) => d.toJson()).toList(),
-        'lastRecallRatios': lastRecallRatios,
-        'attempts': attempts,
-        'legibleAttempts': legibleAttempts,
-      };
+    'state': state.jsonName,
+    'level': level.toJson(),
+    if (ladderSession != null) 'ladderSession': ladderSession,
+    'traces': traces,
+    'copies': copies,
+    'cwc': coverWriteCompares,
+    'recalls': recalls,
+    'interleavedRecalls': interleavedRecalls,
+    'consecutiveRecallFails': consecutiveRecallFails,
+    'recentFailures': recentFailures.map((d) => d.toIso8601String()).toList(),
+    if (acquiredAt != null) 'acquiredAt': acquiredAt!.toIso8601String(),
+    if (masteredAt != null) 'masteredAt': masteredAt!.toIso8601String(),
+    'masteryRun': masteryRun.map((d) => d.toJson()).toList(),
+    'lastRecallRatios': lastRecallRatios,
+    'attempts': attempts,
+    'legibleAttempts': legibleAttempts,
+  };
 
   factory MasteryProgress.fromJson(Map<String, dynamic> j) {
     DateTime? date(Object? v) => v == null ? null : DateTime.parse(v as String);
@@ -175,20 +169,14 @@ class MasteryProgress {
       recalls: n('recalls'),
       interleavedRecalls: n('interleavedRecalls'),
       consecutiveRecallFails: n('consecutiveRecallFails'),
-      recentFailures: [
-        for (final v in (j['recentFailures'] as List? ?? const []))
-          DateTime.parse(v as String)
-      ],
+      recentFailures: [for (final v in (j['recentFailures'] as List? ?? const [])) DateTime.parse(v as String)],
       acquiredAt: date(j['acquiredAt']),
       masteredAt: date(j['masteredAt']),
       masteryRun: [
         for (final v in (j['masteryRun'] as List? ?? const []))
-          MasteryDay.fromJson(Map<String, dynamic>.from(v as Map))
+          MasteryDay.fromJson(Map<String, dynamic>.from(v as Map)),
       ],
-      lastRecallRatios: [
-        for (final v in (j['lastRecallRatios'] as List? ?? const []))
-          (v as num).toDouble()
-      ],
+      lastRecallRatios: [for (final v in (j['lastRecallRatios'] as List? ?? const [])) (v as num).toDouble()],
       attempts: n('attempts'),
       legibleAttempts: n('legibleAttempts'),
     );
@@ -196,9 +184,11 @@ class MasteryProgress {
 }
 
 /// Replays an item's attempt history through the state machine.
-MasteryProgress replayMastery(Iterable<AttemptRecord> history,
-    {PacingConfig config = const PacingConfig(),
-    MasteryProgress from = MasteryProgress.initial}) {
+MasteryProgress replayMastery(
+  Iterable<AttemptRecord> history, {
+  PacingConfig config = const PacingConfig(),
+  MasteryProgress from = MasteryProgress.initial,
+}) {
   var p = from;
   for (final r in history) {
     p = stepMastery(p, r, config: config);
@@ -226,30 +216,22 @@ MasteryProgress replayMastery(Iterable<AttemptRecord> history,
 ///   whose interval falls below 21 days (a lapse) returns to mastered.
 /// - **Drop back**: 2 consecutive illegible recalls → cover-write-compare;
 ///   3 illegible recalls within 7 days → copy (takes precedence).
-MasteryProgress stepMastery(MasteryProgress p, AttemptRecord r,
-    {PacingConfig config = const PacingConfig()}) {
+MasteryProgress stepMastery(MasteryProgress p, AttemptRecord r, {PacingConfig config = const PacingConfig()}) {
   if (r.level == Assistance.free) {
-    return p.copyWith(
-        attempts: p.attempts + 1,
-        legibleAttempts: p.legibleAttempts + (r.legible ? 1 : 0));
+    return p.copyWith(attempts: p.attempts + 1, legibleAttempts: p.legibleAttempts + (r.legible ? 1 : 0));
   }
   p = p.copyWith(
-      attempts: p.attempts + (r.level == Assistance.demo ? 0 : 1),
-      legibleAttempts: p.legibleAttempts +
-          (r.level != Assistance.demo && r.legible ? 1 : 0));
+    attempts: p.attempts + (r.level == Assistance.demo ? 0 : 1),
+    legibleAttempts: p.legibleAttempts + (r.level != Assistance.demo && r.legible ? 1 : 0),
+  );
 
   // Introduction and session restarts of the pre-acquisition ladder.
   if (p.state == MasteryState.newItem) {
     p = p.copyWith(state: MasteryState.learning, ladderSession: r.sessionId);
-  } else if (p.state == MasteryState.learning &&
-      p.ladderSession != r.sessionId) {
+  } else if (p.state == MasteryState.learning && p.ladderSession != r.sessionId) {
     p = p
         ._rung(p.level == Assistance.demo ? Assistance.demo : Assistance.trace)
-        .copyWith(
-            ladderSession: r.sessionId,
-            recalls: 0,
-            interleavedRecalls: 0,
-            consecutiveRecallFails: 0);
+        .copyWith(ladderSession: r.sessionId, recalls: 0, interleavedRecalls: 0, consecutiveRecallFails: 0);
   }
 
   final atLevel = r.level == p.level;
@@ -259,23 +241,17 @@ MasteryProgress stepMastery(MasteryProgress p, AttemptRecord r,
     case Assistance.trace:
       if (atLevel && r.legible) {
         final t = p.traces + 1;
-        p = t >= config.tracesToAdvance
-            ? p._rung(Assistance.copy)
-            : p.copyWith(traces: t);
+        p = t >= config.tracesToAdvance ? p._rung(Assistance.copy) : p.copyWith(traces: t);
       }
     case Assistance.copy:
       if (atLevel && r.legible) {
         final c = p.copies + 1;
-        p = c >= config.copiesToAdvance
-            ? p._rung(Assistance.coverWriteCompare)
-            : p.copyWith(copies: c);
+        p = c >= config.copiesToAdvance ? p._rung(Assistance.coverWriteCompare) : p.copyWith(copies: c);
       }
     case Assistance.coverWriteCompare:
       if (atLevel && r.legible) {
         final c = p.coverWriteCompares + 1;
-        p = c >= config.coverWriteComparesToAdvance
-            ? p._rung(Assistance.recall)
-            : p.copyWith(coverWriteCompares: c);
+        p = c >= config.coverWriteComparesToAdvance ? p._rung(Assistance.recall) : p.copyWith(coverWriteCompares: c);
       }
     case Assistance.recall:
       p = _stepRecall(p, r, atLevel, config);
@@ -285,50 +261,36 @@ MasteryProgress stepMastery(MasteryProgress p, AttemptRecord r,
   return p;
 }
 
-MasteryProgress _stepRecall(
-    MasteryProgress p, AttemptRecord r, bool atLevel, PacingConfig config) {
+MasteryProgress _stepRecall(MasteryProgress p, AttemptRecord r, bool atLevel, PacingConfig config) {
   if (!r.legible) {
     final cutoff = r.at.subtract(config.dropToCopyWindow);
-    final failures = [
-      ...p.recentFailures.where((d) => d.isAfter(cutoff)),
-      r.at,
-    ];
+    final failures = [...p.recentFailures.where((d) => d.isAfter(cutoff)), r.at];
     final consecutive = p.consecutiveRecallFails + 1;
-    p = p.copyWith(
-        consecutiveRecallFails: consecutive,
-        recentFailures: failures,
-        masteryRun: const []);
+    p = p.copyWith(consecutiveRecallFails: consecutive, recentFailures: failures, masteryRun: const []);
     if (p.state == MasteryState.fluent) {
       p = p.copyWith(state: MasteryState.mastered);
     }
     if (failures.length >= config.dropToCopyFails) {
       // Clear the window so the drop is not re-triggered by the same failures.
-      p = p
-          ._rung(Assistance.copy)
-          .copyWith(recentFailures: const [], consecutiveRecallFails: 0);
+      p = p._rung(Assistance.copy).copyWith(recentFailures: const [], consecutiveRecallFails: 0);
     } else if (consecutive >= config.dropBackConsecutiveFails) {
-      p = p
-          ._rung(Assistance.coverWriteCompare)
-          .copyWith(consecutiveRecallFails: 0);
+      p = p._rung(Assistance.coverWriteCompare).copyWith(consecutiveRecallFails: 0);
     }
     return p;
   }
 
   p = p.copyWith(
     consecutiveRecallFails: 0,
-    lastRecallRatios: _keepLast(
-        [...p.lastRecallRatios, r.timeRatio], config.fluentRecallWindow),
+    lastRecallRatios: _keepLast([...p.lastRecallRatios, r.timeRatio], config.fluentRecallWindow),
   );
 
   // Acquisition.
   if (p.state == MasteryState.learning) {
     if (!atLevel) return p;
     final recalls = p.recalls + 1;
-    final interleaved = p.interleavedRecalls +
-        ((r.gap ?? 0) >= config.interleaveMinGap ? 1 : 0);
+    final interleaved = p.interleavedRecalls + ((r.gap ?? 0) >= config.interleaveMinGap ? 1 : 0);
     p = p.copyWith(recalls: recalls, interleavedRecalls: interleaved);
-    if (recalls >= config.recallsToAcquire &&
-        interleaved >= config.interleavedRecallsToAcquire) {
+    if (recalls >= config.recallsToAcquire && interleaved >= config.interleavedRecallsToAcquire) {
       p = p.copyWith(state: MasteryState.acquired, acquiredAt: r.at);
     } else {
       return p;
@@ -336,8 +298,7 @@ MasteryProgress _stepRecall(
   }
 
   // Mastery day run (the acquiring recall itself may count).
-  final qualifies = r.shapeScore >= config.masteryShapeScore &&
-      r.orderCorrect != false;
+  final qualifies = r.shapeScore >= config.masteryShapeScore && r.orderCorrect != false;
   if (qualifies && p.acquiredAt != null) {
     final day = calendarDay(r.at);
     final run = [...p.masteryRun];
@@ -349,13 +310,11 @@ MasteryProgress _stepRecall(
     p = p.copyWith(masteryRun: _keepLast(run, config.masteryDays));
   }
 
-  if (p.state == MasteryState.acquired &&
-      p.masteryRun.length >= config.masteryDays) {
+  if (p.state == MasteryState.acquired && p.masteryRun.length >= config.masteryDays) {
     final last = p.masteryRun.last.day;
     final sinceAcq = last.difference(calendarDay(p.acquiredAt!)).inDays;
     final med = median(p.masteryRun.map((d) => d.timeRatio));
-    if (sinceAcq >= config.masteryMinDaysAfterAcquisition &&
-        med <= config.masteryTimeRatio) {
+    if (sinceAcq >= config.masteryMinDaysAfterAcquisition && med <= config.masteryTimeRatio) {
       p = p.copyWith(state: MasteryState.mastered, masteredAt: r.at);
     }
   }
@@ -364,18 +323,17 @@ MasteryProgress _stepRecall(
   if (p.state == MasteryState.mastered || p.state == MasteryState.fluent) {
     final interval = r.intervalDays;
     if (interval != null) {
-      final fluentNow = p.lastRecallRatios.length >= config.fluentRecallWindow &&
+      final fluentNow =
+          p.lastRecallRatios.length >= config.fluentRecallWindow &&
           median(p.lastRecallRatios) <= config.fluentTimeRatio &&
           interval >= config.fluentMinIntervalDays;
-      p = p.copyWith(
-          state: fluentNow ? MasteryState.fluent : MasteryState.mastered);
+      p = p.copyWith(state: fluentNow ? MasteryState.fluent : MasteryState.mastered);
     }
   }
   return p;
 }
 
-List<T> _keepLast<T>(List<T> l, int n) =>
-    l.length <= n ? l : l.sublist(l.length - n);
+List<T> _keepLast<T>(List<T> l, int n) => l.length <= n ? l : l.sublist(l.length - n);
 
 /// Calendar day of [t] in its own time zone, as a UTC-midnight DateTime.
 DateTime calendarDay(DateTime t) => DateTime.utc(t.year, t.month, t.day);

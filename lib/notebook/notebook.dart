@@ -43,7 +43,7 @@ class NotebookLayout {
     // Room for the bookmarks sticking out of the top and bottom edges.
     final edgeTab = (shortest * 0.024).clamp(10.0, 22.0);
     if (landscape) {
-      final protrude = (s.width * 0.075).clamp(56.0, 124.0);
+      final protrude = (s.width * 0.085).clamp(60.0, 132.0);
       final coverX = (s.width * 0.01).clamp(6.0, 16.0);
       final coverY = (s.height * 0.014).clamp(6.0, 16.0);
       final top = edgeTab + coverY;
@@ -57,13 +57,19 @@ class NotebookLayout {
       return NotebookLayout._(
         landscape: true,
         pages: [l, r],
-        cover: Rect.fromLTRB(spread.left - coverX, spread.top - coverY, spread.right + coverX, spread.bottom + coverY * 1.25),
+        cover: Rect.fromLTRB(
+          spread.left - coverX,
+          spread.top - coverY,
+          spread.right + coverX,
+          spread.bottom + coverY * 1.25,
+        ),
         tabProtrude: protrude,
         verticalTabLabels: false,
       );
     }
-    final vertical = s.width < 700;
-    final protrude = vertical ? (s.width * 0.08).clamp(26.0, 40.0) : (s.width * 0.09).clamp(60.0, 100.0);
+    // A portrait page is narrow: the tabs stay slim, labels run along the edge.
+    const vertical = true;
+    final protrude = (s.width * 0.065).clamp(26.0, 52.0);
     // The coils wrap round the left edge of the page.
     const spiral = 18.0;
     final fold = (s.width * 0.008).clamp(3.0, 7.0);
@@ -75,7 +81,12 @@ class NotebookLayout {
       // The front cover is folded round behind the back: only its edge
       // shows, a little below and right of the folded-under pages.
       cover: Rect.fromLTRB(page.left + 4, page.top + fold * 0.6, page.right + fold * 1.6, page.bottom + fold * 1.6),
-      foldedBack: Rect.fromLTRB(page.left + 2, page.top + fold * 0.3, page.right + fold * 0.8, page.bottom + fold * 0.8),
+      foldedBack: Rect.fromLTRB(
+        page.left + 2,
+        page.top + fold * 0.3,
+        page.right + fold * 0.8,
+        page.bottom + fold * 0.8,
+      ),
       tabProtrude: protrude,
       verticalTabLabels: vertical,
     );
@@ -266,7 +277,10 @@ class NotebookState extends State<Notebook> with SingleTickerProviderStateMixin 
     final band = page.height * 0.8;
     final slot = band / math.max(n, 5);
     // Tabs grow with the page on large screens.
-    final h = math.min(slot - 6, layout.verticalTabLabels ? 96.0 : math.max(60.0, page.height * 0.085));
+    final h = math.min(
+      slot - 6,
+      layout.verticalTabLabels ? math.max(96.0, page.height * 0.1) : math.max(60.0, page.height * 0.085),
+    );
     final top0 = page.top + page.height * 0.08;
     const underlap = 18.0;
     final out = <Widget>[];
@@ -288,7 +302,10 @@ class NotebookState extends State<Notebook> with SingleTickerProviderStateMixin 
               edge: TabEdge.right,
               active: active,
               verticalLabel: layout.verticalTabLabels,
-              labelSize: layout.verticalTabLabels ? 15 : (h * 0.42).clamp(14.0, 28.0),
+              // The longest label ("Languages") must fit the protruding part.
+              labelSize: layout.verticalTabLabels
+                  ? (layout.tabProtrude * 0.4).clamp(15.0, 20.0)
+                  : math.min(h * 0.42, layout.tabProtrude / 4.9).clamp(12.0, 28.0),
               seed: s.name,
               onTap: () => goTo(s),
             ),

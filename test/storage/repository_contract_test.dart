@@ -33,7 +33,10 @@ void repositoryContract(String name, Repository Function() create) {
         targetScripts: ['arab', 'jpan'],
         baseline: const Baseline(lettersPerMinute: 62.5, secondsPerStroke: 0.4),
         interests: ['food', 'music'],
-        settings: {'touchWriting': true, 'nested': {'a': 1}},
+        settings: {
+          'touchWriting': true,
+          'nested': {'a': 1},
+        },
       );
       await repo.saveProfile(p);
       expect(await repo.hasProfile(), isTrue);
@@ -45,7 +48,10 @@ void repositoryContract(String name, Repository Function() create) {
 
     test('item states are JSON maps keyed by item id', () async {
       expect(await repo.itemState('arab.beh'), isNull);
-      await repo.putItemState('arab.beh', {'state': 'learning', 'fsrs': {'due': '2026-12-01', 'stability': 1.5}});
+      await repo.putItemState('arab.beh', {
+        'state': 'learning',
+        'fsrs': {'due': '2026-12-01', 'stability': 1.5},
+      });
       await repo.putItemStates({
         'han.u4eba': {'state': 'new'},
         'hans.u5b66': {'state': 'acquired'},
@@ -73,7 +79,11 @@ void repositoryContract(String name, Repository Function() create) {
       final a = StoredAttempt.fromStrokes(
         itemId: 'arab.beh',
         createdAt: DateTime.utc(2026, 11, 28, 12),
-        meta: {'mode': 'trace', 'legible': true, 'scores': {'shape': 0.8}},
+        meta: {
+          'mode': 'trace',
+          'legible': true,
+          'scores': {'shape': 0.8},
+        },
         strokes: [
           [0.1, 0.2, 0, 0.5, 0.15, 0.25, 8.25, 0.6],
           [0.5, 0.5, 120.5, double.nan],
@@ -99,8 +109,9 @@ void repositoryContract(String name, Repository Function() create) {
 
     test('attempts filter by item and limit to the most recent', () async {
       for (var i = 0; i < 5; i++) {
-        await repo.addAttempt(StoredAttempt(
-            itemId: i.isEven ? 'a' : 'b', createdAt: DateTime.utc(2026, 1, 1, i), meta: {'i': i}));
+        await repo.addAttempt(
+          StoredAttempt(itemId: i.isEven ? 'a' : 'b', createdAt: DateTime.utc(2026, 1, 1, i), meta: {'i': i}),
+        );
       }
       expect((await repo.attempts()).map((a) => a.meta['i']), [0, 1, 2, 3, 4]);
       expect((await repo.attempts(itemId: 'a')).map((a) => a.meta['i']), [0, 2, 4]);
@@ -127,14 +138,23 @@ void repositoryContract(String name, Repository Function() create) {
     test('export is JSON with every section', () async {
       await repo.saveProfile(Profile.defaults().copyWith(interests: ['food']));
       await repo.putItemState('arab.beh', {'state': 'learning'});
-      await repo.addAttempt(StoredAttempt.fromStrokes(
-          itemId: 'arab.beh', createdAt: DateTime.utc(2026, 11, 28), strokes: [[1, 2, 3, 4]]));
+      await repo.addAttempt(
+        StoredAttempt.fromStrokes(
+          itemId: 'arab.beh',
+          createdAt: DateTime.utc(2026, 11, 28),
+          strokes: [
+            [1, 2, 3, 4],
+          ],
+        ),
+      );
       await repo.voteStyle('s');
       final doc = jsonDecode(await repo.exportJson(now: DateTime.utc(2026, 11, 28))) as Map<String, dynamic>;
       expect(doc['format'], 'escriba-export');
       expect(doc['schemaVersion'], storageSchemaVersion);
       expect(doc['profile']['interests'], ['food']);
-      expect(doc['items'], {'arab.beh': {'state': 'learning'}});
+      expect(doc['items'], {
+        'arab.beh': {'state': 'learning'},
+      });
       expect(doc['prefs'][styleVotesPrefKey], {'s': 1});
       final att = StoredAttempt.fromJson((doc['attempts'] as List).single as Map<String, Object?>);
       expect(att.samples.toList(), [1, 2, 3, 4]);
@@ -179,8 +199,15 @@ void main() {
       await a.open();
       await a.saveProfile(Profile.defaults().copyWith(targetScripts: ['deva']));
       await a.putItemState('deva-hi.ka', {'state': 'acquired'});
-      await a.addAttempt(StoredAttempt.fromStrokes(
-          itemId: 'deva-hi.ka', createdAt: DateTime.utc(2026), strokes: [[0.25, 0.5, 1, 0.75]]));
+      await a.addAttempt(
+        StoredAttempt.fromStrokes(
+          itemId: 'deva-hi.ka',
+          createdAt: DateTime.utc(2026),
+          strokes: [
+            [0.25, 0.5, 1, 0.75],
+          ],
+        ),
+      );
       await a.close();
 
       final b = IdbRepository(factory, dbName: 'p');
@@ -200,14 +227,19 @@ void main() {
       await v1.close();
 
       final seen = <int>[];
-      final v2 = IdbRepository(factory, dbName: 'm', version: 2, upgrades: {
-        2: (e) async {
-          seen.add(e.oldVersion);
-          final items = e.transaction.objectStore(IdbRepository.storeItems);
-          final old = await items.getObject('arab.beh') as Map;
-          await items.put({...old, 'migrated': true}, 'arab.beh');
+      final v2 = IdbRepository(
+        factory,
+        dbName: 'm',
+        version: 2,
+        upgrades: {
+          2: (e) async {
+            seen.add(e.oldVersion);
+            final items = e.transaction.objectStore(IdbRepository.storeItems);
+            final old = await items.getObject('arab.beh') as Map;
+            await items.put({...old, 'migrated': true}, 'arab.beh');
+          },
         },
-      });
+      );
       await v2.open();
       expect(seen, [1]);
       expect(v2.schemaVersion, 2);
@@ -223,7 +255,9 @@ void main() {
   });
 
   test('older profile JSON is migrated by Profile.fromJson', () {
-    final p = Profile.fromJson({'interests': ['food']});
+    final p = Profile.fromJson({
+      'interests': ['food'],
+    });
     expect(p.schemaVersion, storageSchemaVersion);
     expect(p.knownLanguages, ['en', 'fr', 'es']);
     expect(p.ageBand, AgeBand.adult);
@@ -231,7 +265,9 @@ void main() {
   });
 
   test('StoredAttempt rejects a sample buffer that is not x,y,t,p', () {
-    expect(() => StoredAttempt(itemId: 'a', createdAt: DateTime.utc(2026), samples: Float32List(3)),
-        throwsArgumentError);
+    expect(
+      () => StoredAttempt(itemId: 'a', createdAt: DateTime.utc(2026), samples: Float32List(3)),
+      throwsArgumentError,
+    );
   });
 }

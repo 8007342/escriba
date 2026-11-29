@@ -60,13 +60,10 @@ class UnlockEvaluator {
   }
 
   /// Share of the first teaching group that is acquired or better.
-  double firstGroupAcquiredShare(
-      List<LearningItem> scriptItems, Map<String, ItemState> states) {
+  double firstGroupAcquiredShare(List<LearningItem> scriptItems, Map<String, ItemState> states) {
     final group = firstTeachingGroup(scriptItems);
     if (group.isEmpty) return 0;
-    final acquired = group
-        .where((i) => states[i.stateKey]?.state.isAcquiredOrBetter ?? false)
-        .length;
+    final acquired = group.where((i) => states[i.stateKey]?.state.isAcquiredOrBetter ?? false).length;
     return acquired / group.length;
   }
 
@@ -80,22 +77,16 @@ class UnlockEvaluator {
     required Baseline baseline,
     double? recentLettersPerMinute,
   }) {
-    final groupOk = firstGroupAcquiredShare(scriptItems, states) >=
-        config.wordsUnlockAcquiredShare;
-    final lpm = recentLettersPerMinute ??
-        _recentLpm(scriptItems, states) ??
-        0;
-    final speedShare =
-        baseline.lettersPerMinute <= 0 ? 0 : lpm / baseline.lettersPerMinute;
+    final groupOk = firstGroupAcquiredShare(scriptItems, states) >= config.wordsUnlockAcquiredShare;
+    final lpm = recentLettersPerMinute ?? _recentLpm(scriptItems, states) ?? 0;
+    final speedShare = baseline.lettersPerMinute <= 0 ? 0 : lpm / baseline.lettersPerMinute;
     final out = <ContentTier>{};
     for (final t in ContentTier.values) {
       final ok = switch (gateFor(t)) {
         UnlockGate.none => true,
         UnlockGate.firstGroup => groupOk,
-        UnlockGate.sentenceSpeed =>
-          groupOk && speedShare >= config.sentenceUnlockSpeedShare,
-        UnlockGate.paragraphSpeed =>
-          groupOk && speedShare >= config.paragraphUnlockSpeedShare,
+        UnlockGate.sentenceSpeed => groupOk && speedShare >= config.sentenceUnlockSpeedShare,
+        UnlockGate.paragraphSpeed => groupOk && speedShare >= config.paragraphUnlockSpeedShare,
       };
       if (ok) out.add(t);
     }
@@ -112,22 +103,21 @@ class UnlockEvaluator {
     Set<ContentTier> inProgress = const {},
   }) {
     final unlocked = unlockedTiers(
-        scriptItems: scriptItems,
-        states: states,
-        baseline: baseline,
-        recentLettersPerMinute: recentLettersPerMinute);
+      scriptItems: scriptItems,
+      states: states,
+      baseline: baseline,
+      recentLettersPerMinute: recentLettersPerMinute,
+    );
     return {
       for (final t in ContentTier.values)
         t: !unlocked.contains(t)
             ? TierStatus.locked
             : inProgress.contains(t)
-                ? TierStatus.inProgress
-                : TierStatus.available,
+            ? TierStatus.inProgress
+            : TierStatus.available,
     };
   }
 
-  double? _recentLpm(
-          List<LearningItem> scriptItems, Map<String, ItemState> states) =>
-      recentLettersPerMinute(scriptItems, states,
-          window: config.recentSpeedWindow);
+  double? _recentLpm(List<LearningItem> scriptItems, Map<String, ItemState> states) =>
+      recentLettersPerMinute(scriptItems, states, window: config.recentSpeedWindow);
 }

@@ -44,8 +44,8 @@ class PacingConfig {
     this.paragraphUnlockSpeedShare = 0.70,
     this.defaultFirstGroupSize = 6,
     this.recentSpeedWindow = 20,
-  })  : assert(newItemsAdult >= 3 && newItemsAdult <= 5),
-        assert(newItemsChild >= 2 && newItemsChild <= 3);
+  }) : assert(newItemsAdult >= 3 && newItemsAdult <= 5),
+       assert(newItemsChild >= 2 && newItemsChild <= 3);
 
   // --- Personal expected time ---------------------------------------------
   /// Novelty factor for a script with no mastered items.
@@ -140,8 +140,7 @@ class PacingConfig {
   /// Legible recalls considered for "recent writing speed".
   final int recentSpeedWindow;
 
-  int newItemsPerSession(LearnerProfile profile) =>
-      profile == LearnerProfile.adult ? newItemsAdult : newItemsChild;
+  int newItemsPerSession(LearnerProfile profile) => profile == LearnerProfile.adult ? newItemsAdult : newItemsChild;
 
   /// Novelty factor for a script in which the learner has mastered
   /// [masteredInScript] items.
@@ -152,8 +151,6 @@ class PacingConfig {
   /// monotonically decreasing and never below [noveltyEnd].
   double noveltyFactor(int masteredInScript) {
     final m = math.max(0, masteredInScript);
-    return noveltyEnd +
-        (noveltyStart - noveltyEnd) *
-            math.pow(0.5, m / noveltyHalfLifeMastered).toDouble();
+    return noveltyEnd + (noveltyStart - noveltyEnd) * math.pow(0.5, m / noveltyHalfLifeMastered).toDouble();
   }
 }

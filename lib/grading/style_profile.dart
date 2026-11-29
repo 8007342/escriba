@@ -57,7 +57,15 @@ class StyleProfile {
     'arab' => const StyleProfile(
       id: 'arab-naskh',
       script: 'arab',
-      weights: {'size': .15, 'aspect': .15, 'baseline': .25, 'slant': .05, 'fluency': .15, 'smoothness': .15, 'width': .10},
+      weights: {
+        'size': .15,
+        'aspect': .15,
+        'baseline': .25,
+        'slant': .05,
+        'fluency': .15,
+        'smoothness': .15,
+        'width': .10,
+      },
       baselineSigma: 0.1,
       widthCvTarget: 0.3,
     ),
@@ -70,19 +78,43 @@ class StyleProfile {
     'hani' || 'jpan' => StyleProfile(
       id: '$script-kai',
       script: script,
-      weights: const {'size': .2, 'aspect': .2, 'baseline': .1, 'slant': .05, 'fluency': .15, 'smoothness': .15, 'width': .15},
+      weights: const {
+        'size': .2,
+        'aspect': .2,
+        'baseline': .1,
+        'slant': .05,
+        'fluency': .15,
+        'smoothness': .15,
+        'width': .15,
+      },
       expectedPeaksPerStroke: 2.5,
       widthCvTarget: 0.25,
     ),
     'deva' => const StyleProfile(
       id: 'deva-print',
       script: 'deva',
-      weights: {'size': .2, 'aspect': .15, 'baseline': .2, 'slant': .1, 'fluency': .15, 'smoothness': .15, 'width': .05},
+      weights: {
+        'size': .2,
+        'aspect': .15,
+        'baseline': .2,
+        'slant': .1,
+        'fluency': .15,
+        'smoothness': .15,
+        'width': .05,
+      },
     ),
     _ => StyleProfile(
       id: '$script-print',
       script: script,
-      weights: const {'size': .25, 'aspect': .15, 'baseline': .2, 'slant': .1, 'fluency': .15, 'smoothness': .15, 'width': 0},
+      weights: const {
+        'size': .25,
+        'aspect': .15,
+        'baseline': .2,
+        'slant': .1,
+        'fluency': .15,
+        'smoothness': .15,
+        'width': 0,
+      },
     ),
   };
 

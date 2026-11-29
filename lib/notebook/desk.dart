@@ -18,9 +18,7 @@ class Desk extends StatelessWidget {
   Widget build(BuildContext context) {
     return Stack(
       children: [
-        const Positioned.fill(
-          child: RasterizedPaint(painter: WoodPainter()),
-        ),
+        const Positioned.fill(child: RasterizedPaint(painter: WoodPainter())),
         SafeArea(
           child: Notebook(key: notebookKey, viewModels: viewModels, initial: initial),
         ),

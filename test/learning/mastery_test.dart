@@ -7,8 +7,7 @@ import 'helpers.dart';
 
 void main() {
   final day1 = DateTime(2026, 3, 1, 9);
-  DateTime onDay(int d, [int hour = 18]) =>
-      DateTime(2026, 3, d, hour);
+  DateTime onDay(int d, [int hour = 18]) => DateTime(2026, 3, d, hour);
 
   group('Mastery states', () {
     test('Scenario: progress view distinguishes seen from mastered', () {
@@ -16,8 +15,7 @@ void main() {
       expect(seen.state, MasteryState.learning);
       expect(MasteryProgress.initial.state, MasteryState.newItem);
       expect(seen.state.isAcquiredOrBetter, isFalse);
-      expect(MasteryState.values.map((s) => s.jsonName),
-          ['new', 'learning', 'acquired', 'mastered', 'fluent']);
+      expect(MasteryState.values.map((s) => s.jsonName), ['new', 'learning', 'acquired', 'mastered', 'fluent']);
     });
   });
 
@@ -27,11 +25,7 @@ void main() {
     });
 
     test('Scenario: fading support — two legible traces → copy', () {
-      final p = replayMastery([
-        rec(Assistance.demo, day1),
-        rec(Assistance.trace, day1),
-        rec(Assistance.trace, day1),
-      ]);
+      final p = replayMastery([rec(Assistance.demo, day1), rec(Assistance.trace, day1), rec(Assistance.trace, day1)]);
       expect(p.level, Assistance.copy);
     });
 
@@ -52,8 +46,7 @@ void main() {
 
     test('a new session before acquisition restarts at trace', () {
       final first = ladder(day1).take(8); // one recall done
-      final p = replayMastery(
-          [...first, rec(Assistance.recall, onDay(2), session: 's2')]);
+      final p = replayMastery([...first, rec(Assistance.recall, onDay(2), session: 's2')]);
       expect(p.state, MasteryState.learning);
       expect(p.level, Assistance.trace);
       expect(p.recalls, 0);
@@ -66,8 +59,7 @@ void main() {
       expect(s.state, MasteryState.acquired);
       expect(s.progress.acquiredAt, isNotNull);
       expect(s.card, isNotNull, reason: 'enters spaced repetition');
-      expect(s.due!.isAfter(s.progress.acquiredAt!.toUtc()), isTrue,
-          reason: 'receives a review due date');
+      expect(s.due!.isAfter(s.progress.acquiredAt!.toUtc()), isTrue, reason: 'receives a review due date');
     });
 
     test('recalls without other items in between do not acquire', () {
@@ -81,8 +73,7 @@ void main() {
       ]);
       expect(p.state, MasteryState.learning);
       final p2 = stepMastery(p, rec(Assistance.recall, t, gap: 2));
-      expect(p2.state, MasteryState.acquired,
-          reason: '4 legible recalls, 2 interleaved');
+      expect(p2.state, MasteryState.acquired, reason: '4 legible recalls, 2 interleaved');
     });
   });
 
@@ -102,15 +93,10 @@ void main() {
     });
 
     test('last day must be at least 3 days after acquisition', () {
-      final p = replayMastery([
-        ...acquireOnDay1(),
-        rec(Assistance.recall, onDay(2)),
-        rec(Assistance.recall, onDay(3)),
-      ]);
+      final p = replayMastery([...acquireOnDay1(), rec(Assistance.recall, onDay(2)), rec(Assistance.recall, onDay(3))]);
       expect(p.masteryRun.length, 3);
       expect(p.state, MasteryState.acquired);
-      expect(stepMastery(p, rec(Assistance.recall, onDay(4))).state,
-          MasteryState.mastered);
+      expect(stepMastery(p, rec(Assistance.recall, onDay(4))).state, MasteryState.mastered);
     });
 
     test('low shape score or wrong stroke order do not count', () {
@@ -143,44 +129,35 @@ void main() {
       expect(p.masteryRun.length, 1);
     });
 
-    MasteryProgress mastered() => replayMastery([
-          ...acquireOnDay1(),
-          rec(Assistance.recall, onDay(3)),
-          rec(Assistance.recall, onDay(5)),
-        ]);
+    MasteryProgress mastered() =>
+        replayMastery([...acquireOnDay1(), rec(Assistance.recall, onDay(3)), rec(Assistance.recall, onDay(5))]);
 
     test('fluent: median ≤ 1.2× and interval ≥ 21 days', () {
       expect(mastered().state, MasteryState.mastered);
-      final f = stepMastery(mastered(),
-          rec(Assistance.recall, onDay(9), ratio: 1.1, intervalDays: 25));
+      final f = stepMastery(mastered(), rec(Assistance.recall, onDay(9), ratio: 1.1, intervalDays: 25));
       expect(f.state, MasteryState.fluent);
-      final notYet = stepMastery(mastered(),
-          rec(Assistance.recall, onDay(9), ratio: 1.1, intervalDays: 10));
+      final notYet = stepMastery(mastered(), rec(Assistance.recall, onDay(9), ratio: 1.1, intervalDays: 10));
       expect(notYet.state, MasteryState.mastered);
       final slow = stepMastery(
-          stepMastery(mastered(),
-              rec(Assistance.recall, onDay(9), ratio: 1.4, intervalDays: 25)),
-          rec(Assistance.recall, onDay(10), ratio: 1.4, intervalDays: 25));
+        stepMastery(mastered(), rec(Assistance.recall, onDay(9), ratio: 1.4, intervalDays: 25)),
+        rec(Assistance.recall, onDay(10), ratio: 1.4, intervalDays: 25),
+      );
       expect(slow.state, MasteryState.mastered);
     });
 
     test('a lapse takes a fluent item back to mastered', () {
-      final f = stepMastery(mastered(),
-          rec(Assistance.recall, onDay(9), ratio: 1.0, intervalDays: 25));
+      final f = stepMastery(mastered(), rec(Assistance.recall, onDay(9), ratio: 1.0, intervalDays: 25));
       expect(f.state, MasteryState.fluent);
-      expect(stepMastery(f, rec(Assistance.recall, onDay(30), legible: false))
-          .state, MasteryState.mastered);
+      expect(stepMastery(f, rec(Assistance.recall, onDay(30), legible: false)).state, MasteryState.mastered);
     });
   });
 
   group('Drop back', () {
     test('Scenario: repeated failure — Ж failed twice → cover-write-compare', () {
       final acquired = replayMastery(ladder(day1));
-      final once = stepMastery(
-          acquired, rec(Assistance.recall, onDay(4), legible: false));
+      final once = stepMastery(acquired, rec(Assistance.recall, onDay(4), legible: false));
       expect(once.level, Assistance.recall);
-      final twice = stepMastery(
-          once, rec(Assistance.recall, onDay(4, 19), legible: false));
+      final twice = stepMastery(once, rec(Assistance.recall, onDay(4, 19), legible: false));
       expect(twice.level, Assistance.coverWriteCompare);
       expect(twice.state, MasteryState.acquired, reason: 'state is kept');
       // Two legible cover-write-compares lead back to recall.
@@ -227,21 +204,16 @@ void main() {
       ];
       var p = MasteryProgress.initial;
       for (final r in history) {
-        p = MasteryProgress.fromJson(stepMastery(
-                MasteryProgress.fromJson(p.toJson()),
-                AttemptRecord.fromJson(r.toJson()))
-            .toJson());
+        p = MasteryProgress.fromJson(
+          stepMastery(MasteryProgress.fromJson(p.toJson()), AttemptRecord.fromJson(r.toJson())).toJson(),
+        );
       }
       expect(p.toJson(), replayMastery(history).toJson());
     });
 
     test('ItemState JSON round trip', () {
-      final s = applyAll(const ItemState(key: 'k'), [
-        ...ladder(day1),
-        rec(Assistance.recall, onDay(4)),
-      ]);
-      final back = ItemState.fromJson(
-          jsonDecode(jsonEncode(s.toJson())) as Map<String, dynamic>);
+      final s = applyAll(const ItemState(key: 'k'), [...ladder(day1), rec(Assistance.recall, onDay(4))]);
+      final back = ItemState.fromJson(jsonDecode(jsonEncode(s.toJson())) as Map<String, dynamic>);
       expect(back.toJson(), s.toJson());
       expect(back.recent.length, s.recent.length);
     });

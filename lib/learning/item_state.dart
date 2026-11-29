@@ -9,12 +9,7 @@ import 'scheduling.dart';
 /// A learner's state for one item, stored by `lib/storage` as a JSON map
 /// keyed by [key] (`LearningItem.stateKey`: `sharedId ?? id`).
 class ItemState {
-  const ItemState({
-    required this.key,
-    this.progress = MasteryProgress.initial,
-    this.card,
-    this.recent = const [],
-  });
+  const ItemState({required this.key, this.progress = MasteryProgress.initial, this.card, this.recent = const []});
 
   /// Number of recent attempts kept for accuracy/speed statistics.
   static const recentLimit = 20;
@@ -37,9 +32,7 @@ class ItemState {
   /// Applies one attempt: updates the FSRS card when the attempt is a
   /// recall on an acquired (or just-acquired) item, then folds the attempt
   /// into the mastery state. Pure: returns a new state.
-  ItemState record(AttemptRecord r,
-      {required ReviewScheduler scheduler,
-      PacingConfig config = const PacingConfig()}) {
+  ItemState record(AttemptRecord r, {required ReviewScheduler scheduler, PacingConfig config = const PacingConfig()}) {
     var rec = r;
     var newCard = card;
     if (ReviewScheduler.feedsFsrs(r)) {
@@ -55,30 +48,24 @@ class ItemState {
       key: key,
       progress: p,
       card: newCard,
-      recent: keep.length <= recentLimit
-          ? keep
-          : keep.sublist(keep.length - recentLimit),
+      recent: keep.length <= recentLimit ? keep : keep.sublist(keep.length - recentLimit),
     );
   }
 
   Map<String, dynamic> toJson() => {
-        'v': 1,
-        'key': key,
-        'progress': progress.toJson(),
-        if (card != null) 'card': cardToJson(card!),
-        'recent': recent.map((r) => r.toJson()).toList(),
-      };
+    'v': 1,
+    'key': key,
+    'progress': progress.toJson(),
+    if (card != null) 'card': cardToJson(card!),
+    'recent': recent.map((r) => r.toJson()).toList(),
+  };
 
   factory ItemState.fromJson(Map<String, dynamic> j) => ItemState(
-        key: j['key'] as String,
-        progress: MasteryProgress.fromJson(
-            Map<String, dynamic>.from(j['progress'] as Map)),
-        card: j['card'] == null
-            ? null
-            : cardFromJson(Map<String, dynamic>.from(j['card'] as Map)),
-        recent: [
-          for (final r in (j['recent'] as List? ?? const []))
-            AttemptRecord.fromJson(Map<String, dynamic>.from(r as Map))
-        ],
-      );
+    key: j['key'] as String,
+    progress: MasteryProgress.fromJson(Map<String, dynamic>.from(j['progress'] as Map)),
+    card: j['card'] == null ? null : cardFromJson(Map<String, dynamic>.from(j['card'] as Map)),
+    recent: [
+      for (final r in (j['recent'] as List? ?? const [])) AttemptRecord.fromJson(Map<String, dynamic>.from(r as Map)),
+    ],
+  );
 }

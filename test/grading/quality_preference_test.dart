@@ -15,7 +15,14 @@ GradingStroke timedLine(P2 a, P2 b, {bool jerky = false, int n = 60, double? pre
     var s = 10 * math.pow(tau, 3) - 15 * math.pow(tau, 4) + 6 * math.pow(tau, 5);
     if (jerky) s = (s + 0.08 * math.sin(tau * math.pi * 12)).clamp(0.0, 1.0);
     final p = a + (b - a) * s.toDouble();
-    pts.add(GPoint(p.x, p.y, tMicros: i * 8000, pressure: pressureSwing == null ? null : 0.5 + pressureSwing * math.sin(tau * math.pi)));
+    pts.add(
+      GPoint(
+        p.x,
+        p.y,
+        tMicros: i * 8000,
+        pressure: pressureSwing == null ? null : 0.5 + pressureSwing * math.sin(tau * math.pi),
+      ),
+    );
   }
   return GradingStroke(pts);
 }
@@ -56,7 +63,8 @@ void main() {
       final before = m.probability(hi) - m.probability(lo);
       final rnd = math.Random(3);
       final ratings = <PreferenceRating>[
-        for (var i = 0; i < 20; i++) PreferenceRating(scores(0.8 + 0.2 * rnd.nextDouble(), rnd.nextDouble()), liked: true),
+        for (var i = 0; i < 20; i++)
+          PreferenceRating(scores(0.8 + 0.2 * rnd.nextDouble(), rnd.nextDouble()), liked: true),
         for (var i = 0; i < 20; i++) PreferenceRating(scores(0.3 * rnd.nextDouble(), rnd.nextDouble()), liked: false),
       ];
       m.train(ratings);
@@ -96,7 +104,11 @@ void main() {
       const style = TextStyle(fontFamily: latinCyrillicFamily);
       final zhe = await grader.renderer.render('Ж', style, latinFrame);
       final full = skeletonToCanvasStrokes(zhe, latinFrame, perturb: jitter(4));
-      final half = skeletonToCanvasStrokes(zhe, latinFrame, perturb: jitter(4, scale: 0.5, amount: 0.2, shift: const P2(0, 8)));
+      final half = skeletonToCanvasStrokes(
+        zhe,
+        latinFrame,
+        perturb: jitter(4, scale: 0.5, amount: 0.2, shift: const P2(0, 8)),
+      );
       final profile = StyleProfile.defaultFor('cyrl');
       final a = await grader.grade(strokes: full, frame: latinFrame, glyph: 'Ж', style: style, profile: profile);
       final b = await grader.grade(strokes: half, frame: latinFrame, glyph: 'Ж', style: style, profile: profile);
@@ -123,7 +135,9 @@ void main() {
       const style = TextStyle(fontFamily: latinCyrillicFamily);
       final rnd = math.Random(9);
       final scribble = canvasStrokes([
-        [for (var k = 0; k < 60; k++) [40 + rnd.nextDouble() * 120, 40 + rnd.nextDouble() * 120]],
+        [
+          for (var k = 0; k < 60; k++) [40 + rnd.nextDouble() * 120, 40 + rnd.nextDouble() * 120],
+        ],
       ]);
       final a = await grader.grade(strokes: scribble, frame: latinFrame, glyph: 'Ж', style: style);
       expect(a.legible, isFalse);
@@ -157,7 +171,11 @@ void main() {
       const frame = GradingFrame(box: GRect.fromLTWH(0, 0, 200, 200), baselineY: 176, unit: 200);
       final grid = GridMapping(frame);
       List<P2> toGrid(List<P2> m) => [for (final p in m) grid.toGrid(p.x * 200, p.y * 200)];
-      final refMask = ReferenceMask.fromMask('十', 'mmah', rasterizeStrokes([for (final s in han.strokes) toGrid(s.median)], penWidth: 4));
+      final refMask = ReferenceMask.fromMask(
+        '十',
+        'mmah',
+        rasterizeStrokes([for (final s in han.strokes) toGrid(s.median)], penWidth: 4),
+      );
       List<GradingStroke> write(List<int> order) => [
         for (final j in order)
           GradingStroke([
@@ -165,7 +183,13 @@ void main() {
           ]),
       ];
       const pipeline = GradingPipeline();
-      final a = pipeline.run(strokes: write([1, 0]), frame: frame, target: refMask, reference: han, profile: StyleProfile.defaultFor('hani'));
+      final a = pipeline.run(
+        strokes: write([1, 0]),
+        frame: frame,
+        target: refMask,
+        reference: han,
+        profile: StyleProfile.defaultFor('hani'),
+      );
       expect(a.legible, isTrue);
       expect(a.order!.orderErrors.first, 0);
       expect(a.feedbackKeys.first, FeedbackKeys.strokeOrder);

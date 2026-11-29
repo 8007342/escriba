@@ -5,14 +5,10 @@ import 'helpers.dart';
 
 const sevenTargets = ['arab', 'cyrl', 'hira', 'kana', 'hebr', 'deva', 'hans'];
 
-Map<String, List<LearningItem>> itemsFor(List<String> scripts, int perScript) =>
-    {
-      for (final s in scripts)
-        s: [
-          for (var i = 0; i < perScript; i++)
-            item('$s-$i', s, order: i, group: i < 6 ? 'g1' : 'g2')
-        ]
-    };
+Map<String, List<LearningItem>> itemsFor(List<String> scripts, int perScript) => {
+  for (final s in scripts)
+    s: [for (var i = 0; i < perScript; i++) item('$s-$i', s, order: i, group: i < 6 ? 'g1' : 'g2')],
+};
 
 void main() {
   final start = DateTime.utc(2026, 4, 1, 9);
@@ -20,8 +16,10 @@ void main() {
   /// States where the first [acquired] items of each script were acquired
   /// 30 days before [start], so they are now due.
   Map<String, ItemState> dueStates(
-      Map<String, List<LearningItem>> items, int acquired,
-      {Duration ago = const Duration(days: 30)}) {
+    Map<String, List<LearningItem>> items,
+    int acquired, {
+    Duration ago = const Duration(days: 30),
+  }) {
     final out = <String, ItemState>{};
     for (final list in items.values) {
       for (final i in list.take(acquired)) {
@@ -31,23 +29,24 @@ void main() {
     return out;
   }
 
-  SessionPlanner planner(Clock clock,
-          {required Map<String, List<LearningItem>> items,
-          Map<String, ItemState> states = const {},
-          List<String>? targets,
-          String? pinned,
-          LearnerProfile profile = LearnerProfile.adult}) =>
-      SessionPlanner(
-        itemsByScript: items,
-        states: states,
-        targets: targets ?? items.keys.toList(),
-        pinnedScript: pinned,
-        baseline: baseline,
-        profile: profile,
-        now: clock.now,
-        sessionId: 'today',
-        scheduler: testScheduler(),
-      );
+  SessionPlanner planner(
+    Clock clock, {
+    required Map<String, List<LearningItem>> items,
+    Map<String, ItemState> states = const {},
+    List<String>? targets,
+    String? pinned,
+    LearnerProfile profile = LearnerProfile.adult,
+  }) => SessionPlanner(
+    itemsByScript: items,
+    states: states,
+    targets: targets ?? items.keys.toList(),
+    pinnedScript: pinned,
+    baseline: baseline,
+    profile: profile,
+    now: clock.now,
+    sessionId: 'today',
+    scheduler: testScheduler(),
+  );
 
   group('interleaving', () {
     test('Scenario: eight cards with seven targets interleave', () {
@@ -177,10 +176,7 @@ void main() {
       final clock = Clock(start);
       final p = planner(clock, items: items, pinned: 'arab');
       simulate(p, clock, 80);
-      final acquired = p.states.values
-          .where((s) => s.state.isAcquiredOrBetter)
-          .map((s) => s.key)
-          .toSet();
+      final acquired = p.states.values.where((s) => s.state.isAcquiredOrBetter).map((s) => s.key).toSet();
       expect(acquired, {'arab-0', 'arab-1', 'arab-2', 'arab-3'});
     });
 
@@ -199,15 +195,16 @@ void main() {
       final clock = Clock(start);
       final p = planner(clock, items: items, states: states);
       // Every review fails, so reviews stay due (relearning) or drop back.
-      final cards = simulate(p, clock, 30,
-          legible: (c, _) => !c.isReview && c.assistance != Assistance.recall);
+      final cards = simulate(p, clock, 30, legible: (c, _) => !c.isReview && c.assistance != Assistance.recall);
       expect(cards.any((c) => c.isNew), isFalse);
     });
 
     test('an unacquired batch from an earlier session blocks new items', () {
       final items = itemsFor(['arab'], 10);
-      final learning = applyAll(const ItemState(key: 'arab-0'),
-          ladder(start.subtract(const Duration(days: 1)), session: 'y').take(4));
+      final learning = applyAll(
+        const ItemState(key: 'arab-0'),
+        ladder(start.subtract(const Duration(days: 1)), session: 'y').take(4),
+      );
       expect(learning.state, MasteryState.learning);
       final clock = Clock(start);
       final p = planner(clock, items: items, states: {'arab-0': learning});
@@ -215,8 +212,7 @@ void main() {
       final first = p.next()!;
       expect(first.itemId, 'arab-0');
       expect(first.isNew, isFalse);
-      expect(first.assistance, Assistance.trace,
-          reason: 'new session restarts the ladder at trace');
+      expect(first.assistance, Assistance.trace, reason: 'new session restarts the ladder at trace');
     });
 
     test('recent recall accuracy below 85% blocks new items', () {
@@ -226,9 +222,9 @@ void main() {
       var s = acquiredState('cyrl-0', start.subtract(const Duration(days: 20)));
       for (var i = 0; i < 4; i++) {
         s = s.record(
-            rec(Assistance.recall, start.subtract(Duration(days: 10 - i)),
-                legible: i == 0),
-            scheduler: testScheduler());
+          rec(Assistance.recall, start.subtract(Duration(days: 10 - i)), legible: i == 0),
+          scheduler: testScheduler(),
+        );
       }
       final states = {'cyrl-0': s};
       expect(recentRecallAccuracy(states.values), lessThan(0.85));
@@ -238,8 +234,7 @@ void main() {
 
       // The same learner with good recent accuracy gets new items.
       final good = acquiredState('cyrl-0', start.subtract(const Duration(days: 1)));
-      final p2 = planner(Clock(start),
-          items: items, states: {'cyrl-0': good}, targets: ['arab']);
+      final p2 = planner(Clock(start), items: items, states: {'cyrl-0': good}, targets: ['arab']);
       expect(p2.next()!.isNew, isTrue);
     });
   });
@@ -250,20 +245,17 @@ void main() {
       final states = dueStates(items, 8); // 24 due reviews
       // Two items carried over in learning.
       for (final k in ['arab-10', 'cyrl-10']) {
-        states[k] = applyAll(ItemState(key: k),
-            ladder(start.subtract(const Duration(days: 1)), session: 'y').take(3));
+        states[k] = applyAll(ItemState(key: k), ladder(start.subtract(const Duration(days: 1)), session: 'y').take(3));
       }
       final clock = Clock(start);
       final p = planner(clock, items: items, states: states);
       final cards = simulate(p, clock, 20);
       final share = cards.where((c) => c.isReview).length / cards.length;
       expect(share, greaterThanOrEqualTo(0.7));
-      expect(cards.any((c) => !c.isReview), isTrue,
-          reason: 'learning items are interleaved within the 30%');
+      expect(cards.any((c) => !c.isReview), isTrue, reason: 'learning items are interleaved within the 30%');
     });
 
-    test('Scenario: struggling learner — 60% stops new items, ends on a win',
-        () {
+    test('Scenario: struggling learner — 60% stops new items, ends on a win', () {
       final items = itemsFor(['arab', 'cyrl'], 10);
       // Known, not-due items exist (acquired yesterday).
       final states = dueStates(items, 2, ago: const Duration(days: 1));
@@ -282,14 +274,17 @@ void main() {
           legible = graded % 10 < 6;
           graded++;
         }
-        p.recordOutcome(AttemptOutcome(
+        p.recordOutcome(
+          AttemptOutcome(
             itemId: c.itemId,
             script: c.script,
             level: c.assistance,
             legible: legible,
             shapeScore: 0.9,
             duration: const Duration(milliseconds: 1500),
-            at: clock.t));
+            at: clock.t,
+          ),
+        );
         if (cards.length > 200) fail('session did not end');
       }
       expect(p.newItemsStopped, isTrue);
@@ -298,8 +293,7 @@ void main() {
       expect(cards.skip(stopAt).any((c) => c.isNew), isFalse);
       expect(cards.last.isClosing, isTrue);
       final lastState = p.states[cards.last.itemId]!;
-      expect(lastState.state.isAcquiredOrBetter, isTrue,
-          reason: 'the last card is a well-known glyph');
+      expect(lastState.state.isAcquiredOrBetter, isTrue, reason: 'the last card is a well-known glyph');
       expect(p.isFinished, isTrue);
     });
 
@@ -369,14 +363,17 @@ void main() {
           expect(p.states['hans-xue']?.state.isAcquiredOrBetter, isTrue);
         }
         clock.advance(const Duration(seconds: 20));
-        p.recordOutcome(AttemptOutcome(
+        p.recordOutcome(
+          AttemptOutcome(
             itemId: c.itemId,
             script: c.script,
             level: c.assistance,
             legible: true,
             shapeScore: 0.9,
             duration: const Duration(milliseconds: 1500),
-            at: clock.t));
+            at: clock.t,
+          ),
+        );
       }
       expect(sawTrad, isTrue);
     });
@@ -394,7 +391,12 @@ void main() {
 
   group('planned cards', () {
     test('an all-legible session takes the planned number of cards', () {
-      for (final (scripts, acquired) in [(['cyrl'], 0), (['cyrl', 'arab'], 0), (['cyrl', 'arab'], 2), (sevenTargets, 2)]) {
+      for (final (scripts, acquired) in [
+        (['cyrl'], 0),
+        (['cyrl', 'arab'], 0),
+        (['cyrl', 'arab'], 2),
+        (sevenTargets, 2),
+      ]) {
         final items = itemsFor(scripts, 8);
         final clock = Clock(start);
         final p = planner(clock, items: items, states: dueStates(items, acquired));

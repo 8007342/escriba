@@ -11,8 +11,7 @@ import 'input/capability_probe.dart';
 import 'model.dart';
 
 class InkController extends ChangeNotifier {
-  InkController({DateTime? presentedAt, DateTime Function()? clock})
-      : _clock = clock ?? DateTime.now {
+  InkController({DateTime? presentedAt, DateTime Function()? clock}) : _clock = clock ?? DateTime.now {
     _presentedAt = presentedAt ?? _clock();
   }
 
@@ -106,8 +105,7 @@ class InkController extends ChangeNotifier {
 
   /// Current time on the attempt timeline, for events without a pointer
   /// timestamp (undo/clear buttons). Uses the wall clock relative to origin.
-  int _nowMicros() =>
-      _originAt == null ? 0 : _clock().difference(_originAt!).inMicroseconds;
+  int _nowMicros() => _originAt == null ? 0 : _clock().difference(_originAt!).inMicroseconds;
 
   // ---- write side (called by an InkInputSource) -----------------------
 
@@ -224,9 +222,7 @@ class InkController extends ChangeNotifier {
       assistance: assistance,
       presentedAt: _presentedAt,
       originAt: _originAt ?? _presentedAt,
-      frame: frame ??
-          this.frame ??
-          LessonFrame.fitted(surfaceWidth, surfaceHeight),
+      frame: frame ?? this.frame ?? LessonFrame.fitted(surfaceWidth, surfaceHeight),
       caps: CapabilityProbe.measure(
         strokes,
         hoverSeen: _hoverSeen,

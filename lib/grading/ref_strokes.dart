@@ -35,17 +35,11 @@ class RefGlyph {
     license: (j['license'] as String?) ?? '',
     strokes: [
       for (final s in (j['strokes'] as List).cast<Map<String, dynamic>>())
-        RefStroke(
-          [
-            for (final p in (s['median'] as List).cast<List>())
-              P2((p[0] as num).toDouble(), (p[1] as num).toDouble()),
-          ],
-          mayMerge: (s['mayMerge'] as bool?) ?? false,
-        ),
+        RefStroke([
+          for (final p in (s['median'] as List).cast<List>()) P2((p[0] as num).toDouble(), (p[1] as num).toDouble()),
+        ], mayMerge: (s['mayMerge'] as bool?) ?? false),
     ],
-    acceptedOrders: [
-      for (final o in ((j['acceptedOrders'] as List?) ?? const []).cast<List>()) o.cast<int>().toList(),
-    ],
+    acceptedOrders: [for (final o in ((j['acceptedOrders'] as List?) ?? const []).cast<List>()) o.cast<int>().toList()],
   );
 
   final String glyph;

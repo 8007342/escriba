@@ -123,16 +123,22 @@ class Catalog {
   Script? script(String id) => _scripts[id];
 
   /// Reference scripts (Latin).
-  List<Script> get referenceScripts => [for (final s in _scripts.values) if (s.role == PackRole.reference) s];
+  List<Script> get referenceScripts => [
+    for (final s in _scripts.values)
+      if (s.role == PackRole.reference) s,
+  ];
 
   /// Target scripts.
-  List<Script> get targetScripts => [for (final s in _scripts.values) if (s.role == PackRole.target) s];
+  List<Script> get targetScripts => [
+    for (final s in _scripts.values)
+      if (s.role == PackRole.target) s,
+  ];
 
   /// Default first-run target scripts, resolved.
   List<Script> get defaultTargets => [
-        for (final id in DefaultSelection.targetScripts)
-          if (_scripts[id] != null) _scripts[id]!,
-      ];
+    for (final id in DefaultSelection.targetScripts)
+      if (_scripts[id] != null) _scripts[id]!,
+  ];
 
   ContentPack? pack(String id) {
     for (final p in packs) {
@@ -187,9 +193,9 @@ class Catalog {
 
   /// Resolved confusables of [item].
   List<Item> confusablesOf(Item item) => [
-        for (final c in item.confusables)
-          if (this.item(c) != null) this.item(c)!,
-      ];
+    for (final c in item.confusables)
+      if (this.item(c) != null) this.item(c)!,
+  ];
 
   /// The reference glyph [item] looks like but does not sound like.
   Item? falseFriendOf(Item item) => item.falseFriendOf == null ? null : this.item(item.falseFriendOf!);
@@ -208,7 +214,7 @@ class Catalog {
 
   /// Attributions of every pack, for the attributions page.
   List<Attribution> get attributions => [
-        for (final p in packs) p.attribution,
-        if (domains != null) domains!.attribution,
-      ];
+    for (final p in packs) p.attribution,
+    if (domains != null) domains!.attribution,
+  ];
 }

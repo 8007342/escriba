@@ -24,7 +24,8 @@ enum Assistance {
   /// Stable JSON name.
   String toJson() => name;
 
-  static Assistance fromJson(String value) =>
-      Assistance.values.firstWhere((a) => a.name == value,
-          orElse: () => throw ArgumentError('Unknown assistance: $value'));
+  static Assistance fromJson(String value) => Assistance.values.firstWhere(
+    (a) => a.name == value,
+    orElse: () => throw ArgumentError('Unknown assistance: $value'),
+  );
 }
