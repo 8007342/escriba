@@ -23,6 +23,7 @@ class WritingCanvas extends StatefulWidget {
     this.glyphStyle,
     this.glyphDirection,
     this.frame,
+    this.semanticsIdentifier,
   });
 
   final InkController? controller;
@@ -34,6 +35,9 @@ class WritingCanvas extends StatefulWidget {
 
   /// The lesson box (null: a centred square); grading uses the same frame.
   final LessonFrame? frame;
+
+  /// See [InkSurface.semanticsIdentifier].
+  final String? semanticsIdentifier;
 
   @override
   State<WritingCanvas> createState() => _WritingCanvasState();
@@ -68,6 +72,7 @@ class _WritingCanvasState extends State<WritingCanvas> {
           glyphStyle: widget.glyphStyle,
           glyphDirection: widget.glyphDirection,
           frame: widget.frame,
+          semanticsIdentifier: widget.semanticsIdentifier,
         ),
       ),
     );

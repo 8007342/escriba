@@ -28,6 +28,7 @@ class InkSurface extends StatefulWidget {
     this.palmRadius = 24,
     this.enabled = true,
     this.semanticsLabel = 'Writing area. Write with a pen, a finger or a mouse.',
+    this.semanticsIdentifier,
   });
 
   final InkController controller;
@@ -53,6 +54,11 @@ class InkSurface extends StatefulWidget {
   /// When false, input is ignored (e.g. during a demonstration).
   final bool enabled;
   final String semanticsLabel;
+
+  /// Stable id for browser end-to-end scripts (on the web it becomes the
+  /// `flt-semantics-identifier` attribute of this surface's node, whose
+  /// rect is exactly the writing surface).
+  final String? semanticsIdentifier;
 
   @override
   State<InkSurface> createState() => InkSurfaceState();
@@ -101,6 +107,7 @@ class InkSurfaceState extends State<InkSurface> {
     final direction = widget.glyphDirection ?? Directionality.maybeOf(context) ?? TextDirection.ltr;
     return Semantics(
       label: widget.semanticsLabel,
+      identifier: widget.semanticsIdentifier,
       container: true,
       child: _source.wrap(
         // An eager recognizer wins the gesture arena on pointer-down, so an
