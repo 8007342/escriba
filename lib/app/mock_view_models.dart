@@ -114,9 +114,10 @@ class MockPractice extends ChangeNotifier implements PracticeViewModel {
   void submit() {
     _feedback = const AttemptFeedbackView(
       legible: true,
-      hints: ['close the bowl at the baseline'],
+      hints: [FeedbackNote('close the bowl at the baseline', FeedbackTone.maybe)],
       paceRatio: 1.4,
       paceNote: 'speed comes with practice',
+      paceTone: FeedbackTone.good,
     );
     notifyListeners();
   }

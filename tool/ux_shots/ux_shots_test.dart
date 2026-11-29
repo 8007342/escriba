@@ -19,9 +19,9 @@ void main() {
   });
 
   /// Calibrated learner with a few days of progress in Cyrillic and Arabic.
-  Future<AppServices> learner({bool calibrated = true}) async {
+  Future<AppServices> learner({bool calibrated = true, FakeGrader? grader}) async {
     final s = await testServices(
-      grader: FakeGrader(feedbackKeys: ['grading.baseline']),
+      grader: grader ?? FakeGrader(feedbackKeys: ['grading.baseline']),
       profile: calibrated ? calibratedProfile() : null,
     );
     if (!calibrated) return s;
@@ -52,14 +52,16 @@ void main() {
     String? tab,
     bool calibrated = true,
     bool write = false,
+    FakeGrader? grader,
+    int strokeMs = 120,
   }) async {
-    final s = await learner(calibrated: calibrated);
+    final s = await learner(calibrated: calibrated, grader: grader);
     await pumpReal(tester, size, s);
     if (write) {
       final key = find.byKey(const Key('slot-target')).evaluate().isEmpty
           ? const Key('slot-target-rtl')
           : const Key('slot-target');
-      await writeStroke(tester, strokeIn(tester, key), start: Duration.zero, ms: 120);
+      await writeStroke(tester, strokeIn(tester, key), start: Duration.zero, ms: strokeMs);
       await tester.tap(find.byKey(const Key('practice-check')));
       for (var i = 0; i < 6; i++) {
         await tester.pump(const Duration(milliseconds: 100));
@@ -81,4 +83,37 @@ void main() {
   testWidgets('phone practice', (t) => shot(t, phone, 'phone-portrait-practice'));
   testWidgets('phone languages', (t) => shot(t, phone, 'phone-portrait-languages', tab: 'languages'));
   testWidgets('phone settings', (t) => shot(t, phone, 'phone-portrait-settings', tab: 'settings'));
+
+  // Fill the screen at common sizes, and the feedback tones.
+  FakeGrader g({bool legible = true, List<String> keys = const [], double? beauty}) =>
+      FakeGrader(legible: legible, feedbackKeys: keys, beauty: beauty);
+  testWidgets(
+    '1280x720 maybe',
+    (t) => shot(
+      t,
+      const Size(1280, 720),
+      'laptop-1280x720-feedback-maybe',
+      write: true,
+      strokeMs: 600,
+      grader: g(keys: ['grading.baseline', 'grading.quality.slant']),
+    ),
+  );
+  testWidgets(
+    '1920x1080 excellent',
+    (t) => shot(t, const Size(1920, 1080), 'desktop-1920x1080-feedback-excellent', write: true, grader: g(beauty: 0.9)),
+  );
+  testWidgets(
+    '800x1280 problem',
+    (t) => shot(
+      t,
+      const Size(800, 1280),
+      'tablet-portrait-800x1280-feedback-problem',
+      write: true,
+      grader: g(legible: false, keys: ['grading.order.sequence', 'grading.shape']),
+    ),
+  );
+  testWidgets(
+    'phone good',
+    (t) => shot(t, phone, 'phone-portrait-feedback-good', write: true, strokeMs: 250, grader: g()),
+  );
 }

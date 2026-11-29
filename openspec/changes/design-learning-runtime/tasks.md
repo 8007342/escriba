@@ -69,6 +69,13 @@
 - [x] 10.2 Run `flutter build web --release` and `npx wrangler deploy --dry-run`; verify both succeed (no deploy)
 - [ ] 10.3 Run a local preview with a browser check (tablet landscape and phone portrait): complete the calibration and one card per script; record screenshots in the PR description
 
+## 11. UX after the first stylus test
+
+- [x] 11.1 Feedback tones: `FeedbackTone { problem, maybe, good, excellent }` on the verdict, the mark on the attempt, each note and the pace (red / amber on a yellow highlighter / green / blue pens), classified from the grader's feedback keys (`feedbackToneFor`, `toneFeedback`); positive notes for clean attempts; verdict line no longer clipped under the thumbs at 1280×720; verify with unit tests of the classification and widget tests at 1280×720, 1920×1080, 800×1280 and 390×844
+- [x] 11.2 Fill the screen: the notebook, desk margin and tabs scale to any viewport (no letterboxing), ruling grows with the page (24–60 px); verify with layout tests at 1024×600, 1280×720, 1920×1080 and 2560×1080 and no-overflow tests at the new sizes
+- [x] 11.3 Portrait as a folded-back notebook: one page with the spiral on its left edge, the folded-under back half peeking out, slim vertical-label tabs; verify with layout tests at 800×1280, 768×1024 and 390×844
+- [x] 11.4 Specs (notepad-shell fill and folded portrait; practice-session feedback tones) and UX screenshots regenerated with `tool/ux_shots` (new: 1280×720, 1920×1080, 800×1280 and phone feedback in each tone)
+
 ## Workflow follow-up
 
 - Hardware validation on iPad + Pencil, a Windows pen device and an Android S Pen (pressure, palm rejection, Scribble).

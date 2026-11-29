@@ -51,6 +51,79 @@ String hintFor(String key, {String? confusedWith}) => switch (key) {
   _ => key,
 };
 
+/// Tone of a grader feedback key for an attempt that was [legible] or not.
+///
+/// * problem (red): illegible marks, wrong stroke count, order or direction,
+///   and shape faults that made the attempt illegible;
+/// * maybe (amber): the attempt is legible but its shape, size, position or
+///   calligraphy could be better.
+FeedbackTone feedbackToneFor(String key, {required bool legible}) => switch (key) {
+  FeedbackKeys.tooLittleInk ||
+  FeedbackKeys.scribble ||
+  FeedbackKeys.strokeCount ||
+  FeedbackKeys.strokeOrder ||
+  FeedbackKeys.strokeDirection => FeedbackTone.problem,
+  FeedbackKeys.shape ||
+  FeedbackKeys.missingParts ||
+  FeedbackKeys.extraInk ||
+  FeedbackKeys.confusable ||
+  FeedbackKeys.confusableDots => legible ? FeedbackTone.maybe : FeedbackTone.problem,
+  FeedbackKeys.writeLarger ||
+  FeedbackKeys.writeSmaller ||
+  FeedbackKeys.aspect ||
+  FeedbackKeys.baseline ||
+  FeedbackKeys.moveIntoBox => FeedbackTone.maybe,
+  _ when key.startsWith('grading.quality.') => FeedbackTone.maybe,
+  _ => legible ? FeedbackTone.maybe : FeedbackTone.problem,
+};
+
+/// Beauty score from which a clean, legible attempt counts as excellent.
+const excellentBeauty = 0.75;
+
+/// The toned feedback for an attempt: the verdict, at most two notes and
+/// the pace. A legible attempt with nothing to improve gets a positive
+/// note instead: green "easy to read", or blue "lovely shape" when its
+/// beauty score is high.
+AttemptFeedbackView toneFeedback({
+  required bool legible,
+  required List<String> keys,
+  String? confusedWith,
+  double? beauty,
+  double? paceRatio,
+}) {
+  final hints = [
+    for (final k in keys.take(2)) FeedbackNote(hintFor(k, confusedWith: confusedWith), feedbackToneFor(k, legible: legible)),
+  ];
+  final clean = legible && hints.isEmpty;
+  final excellent = clean && (beauty ?? 0) >= excellentBeauty;
+  final verdict = !legible
+      ? FeedbackTone.problem
+      : excellent
+      ? FeedbackTone.excellent
+      : FeedbackTone.good;
+  if (clean) {
+    hints.add(excellent ? const FeedbackNote('lovely shape', FeedbackTone.excellent) : const FeedbackNote('easy to read', FeedbackTone.good));
+  }
+  return AttemptFeedbackView(
+    legible: legible,
+    verdictTone: verdict,
+    hints: hints,
+    paceRatio: paceRatio,
+    paceNote: paceRatio == null || (!legible && paceRatio < 0.8) ? null : paceNoteFor(paceRatio),
+    paceTone: paceRatio == null ? FeedbackTone.good : paceToneFor(paceRatio, legible: legible),
+  );
+}
+
+/// Tone of the pace: quick is excellent, slow a maybe ("speed comes with
+/// practice"), the rest good. Speed is not praised on an illegible attempt:
+/// its pace is written in the verdict's red.
+FeedbackTone paceToneFor(double ratio, {bool legible = true}) {
+  if (ratio > 1.5) return FeedbackTone.maybe;
+  if (!legible) return FeedbackTone.problem;
+  if (ratio < 0.8) return FeedbackTone.excellent;
+  return FeedbackTone.good;
+}
+
 /// Pace note for an attempt time ÷ expected time.
 String? paceNoteFor(double ratio) {
   if (ratio > 1.5) return 'speed comes with practice';
@@ -356,7 +429,10 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     if (c == null || item == null || planner == null || _busy || _feedback != null && _assessment != null) return;
     final ink = _target.inkStrokes;
     if (ink.isEmpty) {
-      _feedback = const AttemptFeedbackView(legible: false, hints: ['write it in box 2 first']);
+      _feedback = const AttemptFeedbackView(
+        legible: false,
+        hints: [FeedbackNote('write it in box 2 first', FeedbackTone.maybe)],
+      );
       _assessment = null;
       notifyListeners();
       return;
@@ -403,11 +479,12 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
           if (s.calligraphyFeedback || !k.startsWith('grading.quality.')) k,
       ];
       _assessment = a;
-      _feedback = AttemptFeedbackView(
+      _feedback = toneFeedback(
         legible: a.legible,
-        hints: [for (final k in keys.take(2)) hintFor(k, confusedWith: a.confusedWith)],
+        keys: keys,
+        confusedWith: a.confusedWith,
+        beauty: a.beauty,
         paceRatio: ratio,
-        paceNote: ratio == null ? null : paceNoteFor(ratio),
       );
       _done++;
       E2e.log('attempt graded legible=${a.legible} ${c.script}:${c.itemId}');

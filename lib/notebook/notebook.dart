@@ -14,7 +14,13 @@ import 'paper_painter.dart';
 import 'pages/pages.dart';
 import 'spiral_painter.dart';
 
-/// Geometry of the open notebook for one screen size.
+/// Geometry of the notebook for one screen size.
+///
+/// The notebook fills the screen: the desk shows only as a thin margin,
+/// just wide enough for the sticky tabs (section tabs on the right edge,
+/// bookmarks on the top and bottom edges) and the cover around the pages.
+/// There is no fixed aspect ratio, so nothing is letterboxed; the ruling
+/// ([RuleMetrics.forPage]) grows with the page.
 @immutable
 class NotebookLayout {
   const NotebookLayout._({
@@ -23,52 +29,54 @@ class NotebookLayout {
     required this.cover,
     required this.tabProtrude,
     required this.verticalTabLabels,
+    this.foldedBack,
   });
 
-  /// Landscape: two-page spread, spiral down the middle. Portrait: one page,
-  /// spiral on its left edge.
+  /// Landscape: two-page spread, spiral down the middle. Portrait: the
+  /// notebook folded back on itself, one page with the spiral on its left
+  /// edge and the folded-under back half peeking out behind it.
   factory NotebookLayout.of(Size s) {
     final landscape = s.width >= s.height;
-    final pad = (math.min(s.width, s.height) * 0.03).clamp(8.0, 28.0);
-    final edgeTab = (s.height * 0.028).clamp(9.0, 20.0);
+    final shortest = math.min(s.width, s.height);
+    // Desk margin on the edges without tabs.
+    final pad = (shortest * 0.012).clamp(4.0, 12.0);
+    // Room for the bookmarks sticking out of the top and bottom edges.
+    final edgeTab = (shortest * 0.024).clamp(10.0, 22.0);
     if (landscape) {
-      final protrude = (s.width * 0.085).clamp(60.0, 112.0);
-      final top = pad + edgeTab;
-      final h = s.height - 2 * top;
-      final availW = s.width - 2 * pad - protrude;
-      final spreadW = math.min(availW, h * 2 * 0.95);
-      final left = pad + (availW - spreadW) / 2;
-      final pw = spreadW / 2;
-      final l = Rect.fromLTWH(left, top, pw, h);
-      final r = Rect.fromLTWH(left + pw, top, pw, h);
+      final protrude = (s.width * 0.085).clamp(60.0, 132.0);
+      final coverX = (s.width * 0.01).clamp(6.0, 16.0);
+      final coverY = (s.height * 0.014).clamp(6.0, 16.0);
+      final top = edgeTab + coverY;
+      final bottom = s.height - edgeTab - coverY * 1.25;
+      final left = pad + coverX;
+      final right = s.width - pad - protrude;
+      final pw = (right - left) / 2;
+      final l = Rect.fromLTRB(left, top, left + pw, bottom);
+      final r = Rect.fromLTRB(left + pw, top, right, bottom);
       final spread = l.expandToInclude(r);
       return NotebookLayout._(
         landscape: true,
         pages: [l, r],
-        cover: Rect.fromLTRB(
-          spread.left - spread.width * 0.012,
-          spread.top - spread.height * 0.016,
-          spread.right + spread.width * 0.012,
-          spread.bottom + spread.height * 0.02,
-        ),
+        cover: Rect.fromLTRB(spread.left - coverX, spread.top - coverY, spread.right + coverX, spread.bottom + coverY * 1.25),
         tabProtrude: protrude,
         verticalTabLabels: false,
       );
     }
-    final vertical = s.width < 700;
-    final protrude = vertical ? (s.width * 0.08).clamp(26.0, 40.0) : (s.width * 0.1).clamp(60.0, 100.0);
-    const spiral = 16.0;
-    final top = pad + edgeTab;
-    final page = Rect.fromLTRB(pad + spiral, top, s.width - pad - protrude, s.height - top);
+    // A portrait page is narrow: the tabs stay slim, labels run along the edge.
+    const vertical = true;
+    final protrude = (s.width * 0.065).clamp(26.0, 52.0);
+    // The coils wrap round the left edge of the page.
+    const spiral = 18.0;
+    final fold = (s.width * 0.008).clamp(3.0, 7.0);
+    final top = edgeTab + fold;
+    final page = Rect.fromLTRB(pad + spiral, top, s.width - pad - protrude, s.height - edgeTab - fold * 1.6);
     return NotebookLayout._(
       landscape: false,
       pages: [page],
-      cover: Rect.fromLTRB(
-        page.left + 4,
-        page.top - page.height * 0.008,
-        page.right + page.width * 0.018,
-        page.bottom + page.height * 0.012,
-      ),
+      // The front cover is folded round behind the back: only its edge
+      // shows, a little below and right of the folded-under pages.
+      cover: Rect.fromLTRB(page.left + 4, page.top + fold * 0.6, page.right + fold * 1.6, page.bottom + fold * 1.6),
+      foldedBack: Rect.fromLTRB(page.left + 2, page.top + fold * 0.3, page.right + fold * 0.8, page.bottom + fold * 0.8),
       tabProtrude: protrude,
       verticalTabLabels: vertical,
     );
@@ -81,6 +89,12 @@ class NotebookLayout {
   final Rect cover;
   final double tabProtrude;
   final bool verticalTabLabels;
+
+  /// Portrait: the folded-under back half of the notebook (its last page),
+  /// peeking out between the front page and the cover. Null in landscape.
+  final Rect? foldedBack;
+
+  bool get folded => foldedBack != null;
 
   Rect get spread => pages.length == 1 ? pages.first : pages.first.expandToInclude(pages.last);
 
@@ -160,13 +174,14 @@ class NotebookState extends State<Notebook> with SingleTickerProviderStateMixin 
                     painter: CoverPainter(
                       cover: layout.cover,
                       pages: layout.pages,
-                      stackRight: true,
+                      stackRight: !layout.folded,
                       stackLeft: layout.landscape,
+                      foldedBack: layout.foldedBack,
                     ),
                   ),
                 ),
               ),
-              ..._decorTabs(layout),
+              ..._decorTabs(layout, c.biggest),
               ..._sectionTabs(layout, under: true),
               ..._pages(layout),
               if (_from == null) ..._sectionTabs(layout, under: false),
@@ -251,7 +266,8 @@ class NotebookState extends State<Notebook> with SingleTickerProviderStateMixin 
     final n = Section.values.length;
     final band = page.height * 0.8;
     final slot = band / math.max(n, 5);
-    final h = math.min(slot - 6, layout.verticalTabLabels ? 96.0 : 60.0);
+    // Tabs grow with the page on large screens.
+    final h = math.min(slot - 6, layout.verticalTabLabels ? math.max(96.0, page.height * 0.1) : math.max(60.0, page.height * 0.085));
     final top0 = page.top + page.height * 0.08;
     const underlap = 18.0;
     final out = <Widget>[];
@@ -273,7 +289,8 @@ class NotebookState extends State<Notebook> with SingleTickerProviderStateMixin 
               edge: TabEdge.right,
               active: active,
               verticalLabel: layout.verticalTabLabels,
-              labelSize: layout.verticalTabLabels ? 15 : (h * 0.42).clamp(14.0, 22.0),
+              // The longest label ("Languages") must fit the protruding part.
+              labelSize: layout.verticalTabLabels ? (layout.tabProtrude * 0.4).clamp(15.0, 20.0) : math.min(h * 0.42, layout.tabProtrude / 4.9).clamp(12.0, 28.0),
               seed: s.name,
               onTap: () => goTo(s),
             ),
@@ -296,11 +313,13 @@ class NotebookState extends State<Notebook> with SingleTickerProviderStateMixin 
 
   /// Unlabelled page markers on the top and bottom edges (decoration, like
   /// the bookmarks in a well-used notebook).
-  List<Widget> _decorTabs(NotebookLayout layout) {
+  List<Widget> _decorTabs(NotebookLayout layout, Size screen) {
     final top = layout.pages.last;
     final bottom = layout.pages.first;
     final w = math.min(top.width * 0.1, 46.0);
-    final stick = (layout.spread.top - layout.cover.top) + 12;
+    // They stick out into the desk margin, stopping just short of the
+    // screen edge.
+    final stick = math.max(8.0, math.min(layout.spread.top, screen.height - layout.spread.bottom) - 3);
     Widget tab(Rect r, Color c, TabEdge e, String seed) => Positioned.fromRect(
       rect: r,
       child: MarkerTab(color: c, edge: e, seed: seed),
@@ -367,7 +386,7 @@ class NotebookState extends State<Notebook> with SingleTickerProviderStateMixin 
     final i = _section.index;
     final prev = i > 0 ? Section.values[i - 1] : null;
     final next = i < Section.values.length - 1 ? Section.values[i + 1] : null;
-    const s = 30.0;
+    final s = (layout.tabPage.height * 0.04).clamp(30.0, 48.0);
     final out = <Widget>[];
     if (next != null) {
       final p = layout.pages.last;

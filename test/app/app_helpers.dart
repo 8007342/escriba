@@ -30,10 +30,13 @@ Map<String, RefGlyph> loadRefs(List<String> glyphs, {String set = 'han'}) => {
 
 /// A grader stub: every attempt is legible unless [legible] is false.
 class FakeGrader {
-  FakeGrader({this.legible = true, this.feedbackKeys = const []});
+  FakeGrader({this.legible = true, this.feedbackKeys = const [], this.beauty});
 
   bool legible;
   List<String> feedbackKeys;
+
+  /// Final beauty score of legible attempts (null: none).
+  double? beauty;
   int calls = 0;
   String? lastGlyph;
 
@@ -57,6 +60,7 @@ class FakeGrader {
       quality: legible
           ? const QualityResult(features: {}, scores: {'size': .8, 'slant': .6}, beauty: .7, feedbackKeys: [])
           : null,
+      beauty: legible ? beauty : null,
     );
   }
 }

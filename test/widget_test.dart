@@ -1,4 +1,7 @@
 import 'package:escriba/app/section.dart';
+import 'package:escriba/notebook/notebook.dart';
+import 'package:escriba/notebook/paper_painter.dart';
+import 'package:escriba/notebook_ui/theme.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -81,7 +84,68 @@ void main() {
     expect(pageTitle(tester), 'Progress');
   });
 
-  for (final size in const [Size(1024, 600), Size(1366, 1024), Size(360, 640), Size(800, 360)]) {
+  // Fill the screen: only a thin desk margin, room for the sticky tabs.
+  for (final size in const [Size(1280, 720), Size(1920, 1080), Size(2560, 1080), Size(1024, 600)]) {
+    testWidgets('landscape fills the screen at $size', (tester) async {
+      await pumpApp(tester, size);
+      final l = tester.getRect(find.byKey(const Key('page-left')));
+      final r = tester.getRect(find.byKey(const Key('page-right')));
+      final layout = NotebookLayout.of(size);
+      expect(l.left, lessThanOrEqualTo(28), reason: 'thin desk margin and cover edge on the left');
+      expect(size.width - r.right, lessThanOrEqualTo(layout.tabProtrude + 14), reason: 'only the tabs on the right');
+      expect(l.top, lessThan(42));
+      expect(size.height - l.bottom, lessThan(48));
+      expect((l.width - r.width).abs(), lessThan(1));
+      // Every tab is fully on screen, and the ruling scales with the page.
+      for (final s in Section.values) {
+        final tab = tester.getRect(find.byKey(Key('tab-${s.name}')));
+        expect(tab.right, lessThanOrEqualTo(size.width), reason: s.name);
+      }
+      final m = RuleMetrics.forPage(r.size);
+      expect(r.height / m.lineSpacing, inInclusiveRange(18, 23), reason: 'about 21 lines a page');
+    });
+  }
+
+  for (final size in const [Size(800, 1280), Size(390, 844), Size(768, 1024)]) {
+    testWidgets('portrait at $size: a notebook folded back, one page filling the screen', (tester) async {
+      await pumpApp(tester, size);
+      expect(find.byKey(const Key('page-single')), findsOneWidget);
+      expect(find.byKey(const Key('page-left')), findsNothing);
+      final page = tester.getRect(find.byKey(const Key('page-single')));
+      final spiral = tester.getRect(find.byKey(const Key('spiral')));
+      expect(spiral.left, lessThan(page.left), reason: 'the spiral wraps round the left edge');
+      expect(spiral.left, greaterThanOrEqualTo(0));
+      expect(page.left, lessThan(36));
+      expect(page.width, greaterThan(size.width * 0.82));
+      expect(page.height, greaterThan(size.height * 0.92));
+      // The folded-under back half peeks out below and right of the page.
+      final cover = tester
+          .widgetList<CustomPaint>(find.byType(CustomPaint))
+          .map((c) => c.painter)
+          .whereType<CoverPainter>()
+          .single;
+      final back = cover.foldedBack!;
+      expect(back.right, greaterThan(page.right));
+      expect(back.bottom, greaterThan(page.bottom));
+      expect(cover.stackRight, isFalse, reason: 'no open-book page stack when folded');
+      for (final s in Section.values) {
+        final tab = tester.getRect(find.byKey(Key('tab-${s.name}')));
+        expect(tab.right, lessThanOrEqualTo(size.width), reason: s.name);
+        expect(tab.left, lessThan(page.right), reason: '${s.name} tucked under the page');
+      }
+    });
+  }
+
+  for (final size in const [
+    Size(1024, 600),
+    Size(1366, 1024),
+    Size(360, 640),
+    Size(800, 360),
+    Size(1280, 720),
+    Size(1920, 1080),
+    Size(800, 1280),
+    Size(390, 844),
+  ]) {
     testWidgets('no overflow on any page at $size', (tester) async {
       await pumpApp(tester, size);
       expect(tester.takeException(), isNull);

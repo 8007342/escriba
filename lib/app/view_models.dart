@@ -16,9 +16,11 @@ import 'package:flutter/painting.dart';
 
 import '../ink/ink_controller.dart';
 import '../learning/assistance.dart';
+import '../notebook_ui/theme.dart' show FeedbackTone;
 
 export '../ink/ink_controller.dart' show InkController;
 export '../learning/assistance.dart' show Assistance;
+export '../notebook_ui/theme.dart' show FeedbackTone;
 
 /// All view models the notebook needs, handed to `EscribaApp`.
 class NotebookViewModels {
@@ -132,22 +134,65 @@ class PromptCardView {
   final String knownScriptName;
 }
 
-/// Feedback on the last attempt (immediate-feedback requirement).
+/// One teacher's note with its tone (pen colour).
+@immutable
+class FeedbackNote {
+  const FeedbackNote(this.text, this.tone);
+
+  final String text;
+  final FeedbackTone tone;
+
+  @override
+  bool operator ==(Object other) => other is FeedbackNote && other.text == text && other.tone == tone;
+
+  @override
+  int get hashCode => Object.hash(text, tone);
+
+  @override
+  String toString() => '$text (${tone.name})';
+}
+
+/// Feedback on the last attempt (immediate-feedback requirement). Every
+/// item has a [FeedbackTone]: red mistakes, amber maybes, green good,
+/// blue excellent.
 @immutable
 class AttemptFeedbackView {
-  const AttemptFeedbackView({required this.legible, this.hints = const [], this.paceRatio, this.paceNote});
+  const AttemptFeedbackView({
+    required this.legible,
+    this.hints = const [],
+    this.paceRatio,
+    this.paceNote,
+    FeedbackTone? verdictTone,
+    FeedbackTone? paceTone,
+  }) : verdictTone = verdictTone ?? (legible ? FeedbackTone.good : FeedbackTone.problem),
+       paceTone = paceTone ?? FeedbackTone.good;
 
   /// Verdict; slow but legible attempts are legible.
   final bool legible;
 
-  /// At most two short hints, e.g. "start stroke 2 at the top".
-  final List<String> hints;
+  /// Tone of the verdict mark and word: problem (✗ "not yet"), good
+  /// (✓ "good!") or excellent (✓ with a star, "excellent!").
+  final FeedbackTone verdictTone;
+
+  /// At most two short notes, e.g. "start stroke 2 at the top" (problem) or
+  /// "easy to read" (good).
+  final List<FeedbackNote> hints;
 
   /// Attempt time ÷ expected time, e.g. 1.4.
   final double? paceRatio;
 
-  /// e.g. "speed will come with practice".
+  /// e.g. "speed comes with practice".
   final String? paceNote;
+
+  /// Tone of the pace ratio and note: quick is excellent, slow is a maybe.
+  final FeedbackTone paceTone;
+
+  /// The verdict word in the verdict's tone.
+  String get verdictWord => switch (verdictTone) {
+    FeedbackTone.excellent => 'excellent!',
+    _ when legible => 'good!',
+    _ => 'not yet',
+  };
 }
 
 /// A style the target glyph can be shown in, with the learner's vote.

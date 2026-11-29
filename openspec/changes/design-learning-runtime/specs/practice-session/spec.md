@@ -57,9 +57,30 @@ The current level SHALL be visible on the card.
 ### Requirement: Immediate feedback
 After each submitted attempt the card SHALL show the legibility verdict, at most two improvement hints, the model overlaid on the attempt, and the attempt's time compared with the learner's expected time. Slow but correct attempts SHALL be presented as correct.
 
+The verdict and pace line SHALL be shown whole (shrunk to fit if needed), never clipped under the rating thumbs.
+
 #### Scenario: Correct but slow
 - **WHEN** a legible attempt takes 3× the expected time
 - **THEN** it is shown as correct, with a note that speed will come with practice
+
+#### Scenario: Feedback on a laptop screen
+- **WHEN** feedback with a pace note is shown at 1280×720
+- **THEN** the whole verdict and pace line is visible and does not run under the thumbs
+
+### Requirement: Feedback tones
+Every feedback item (verdict, mark on the attempt, notes, pace) SHALL be drawn in the pen of its tone: red for a problem (illegible, or wrong stroke count, order or direction), amber on a yellow highlighter for a maybe (legible but could improve, or slow), green for good (legible), blue for excellent (clean, legible and high quality, or quick). Speed SHALL NOT be praised on an illegible attempt.
+
+#### Scenario: Legible, could be better
+- **WHEN** a legible attempt gets the hints "sit it on the line" and "keep it upright"
+- **THEN** the ✓ and "good!" are green and both hints are amber on a yellow highlighter
+
+#### Scenario: Wrong stroke order
+- **WHEN** an attempt is illegible with the hints "stroke order: watch the demo" and "look at the model again"
+- **THEN** the ✗, "not yet" and both circled hints are red
+
+#### Scenario: Excellent attempt
+- **WHEN** a legible attempt has no hints and a high quality score
+- **THEN** the ✓ has a star and, like "excellent!" and the note "lovely shape", is drawn in blue
 
 ### Requirement: Session shape
 A session SHALL consist mostly of review items (at least 70% when reviews are available). When accuracy within the session drops below 70%, the session SHALL stop introducing new items and SHALL end on an item the learner is likely to get right.
