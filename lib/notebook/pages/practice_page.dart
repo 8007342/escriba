@@ -9,6 +9,7 @@ import '../../ink/writing_canvas.dart';
 import '../../notebook_ui/notebook_ui.dart';
 import '../paper_painter.dart';
 import 'common.dart';
+import 'error_highlight.dart';
 import 'pages.dart';
 import 'stroke_demo.dart';
 
@@ -261,6 +262,11 @@ class _WritingPageState extends State<_WritingPage> {
   int _demoRuns = 0;
   String? _demoFor;
 
+  /// The learner's "show / hide model" choice for [_modelFor] (by default
+  /// the model shows on a not-legible attempt only).
+  bool? _modelChoice;
+  AttemptFeedbackView? _modelFor;
+
   PromptCardView get card => widget.card;
 
   @override
@@ -274,6 +280,12 @@ class _WritingPageState extends State<_WritingPage> {
       _demoFor = t.glyph;
       _demoRuns = 0;
     }
+    if (!identical(_modelFor, fb)) {
+      _modelFor = fb;
+      _modelChoice = null;
+    }
+    final highlight = fb?.highlight;
+    final showModel = highlight != null && highlight.hasModel && (_modelChoice ?? !fb!.legible);
     final demo = vm.demo;
     final showDemo = demo != null && demo.glyph == t.glyph && (card.level == Assistance.demo || _demoRuns > 0);
     // Recall: the target is written from memory; it shows once checked.
@@ -320,6 +332,7 @@ class _WritingPageState extends State<_WritingPage> {
                 demo: showDemo ? demo : null,
                 demoRun: _demoRuns,
                 mark: fb,
+                showModel: showModel,
                 strokeHint: vm.strokeHint?.glyph == t.glyph ? vm.strokeHint : null,
               ),
             ),
@@ -365,6 +378,16 @@ class _WritingPageState extends State<_WritingPage> {
                         arrow: false,
                         color: NotebookPalette.pencil,
                         onPressed: vm.busy ? null : vm.dontKnow,
+                      ),
+                    ],
+                    if (highlight != null && highlight.hasModel) ...[
+                      SizedBox(width: m.lineSpacing),
+                      ScribbleButton(
+                        key: const Key('practice-model'),
+                        label: showModel ? 'hide model' : 'compare with model',
+                        arrow: false,
+                        color: FeedbackInk.green,
+                        onPressed: () => setState(() => _modelChoice = !showModel),
                       ),
                     ],
                     if (demo != null && demo.glyph == t.glyph) ...[
@@ -505,6 +528,7 @@ class PracticeSlotView extends StatelessWidget {
     this.demoRun = 0,
     this.mark,
     this.strokeHint,
+    this.showModel = false,
   });
 
   final InkController ink;
@@ -523,6 +547,9 @@ class PracticeSlotView extends StatelessWidget {
   final AttemptFeedbackView? mark;
   /// Trace-level hint: the expected next stroke, in pencil.
   final StrokeHintView? strokeHint;
+
+  /// Show the model placed on the checked attempt ([mark]'s highlight).
+  final bool showModel;
 
   @override
   Widget build(BuildContext context) {
@@ -570,6 +597,24 @@ class PracticeSlotView extends StatelessWidget {
                   height: 1.0,
                 ),
               ),
+              if (mark?.highlight case final h? when h.hasErrors || showModel && h.hasModel)
+                IgnorePointer(
+                  child: RepaintBoundary(
+                    child: CustomPaint(
+                      key: const Key('error-highlight'),
+                      painter: ErrorHighlightPainter(
+                        highlight: h,
+                        box: box,
+                        unit: frame.unit,
+                        baselineY: frame.baselineY,
+                        showModel: showModel,
+                        modelFont: font,
+                        direction: direction,
+                      ),
+                      size: Size.infinite,
+                    ),
+                  ),
+                ),
               if (demo != null) StrokeOrderDemo(key: ValueKey('stroke-demo-$demoRun'), demo: demo!, box: box),
               if (strokeHint != null)
                 IgnorePointer(

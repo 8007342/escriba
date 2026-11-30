@@ -21,6 +21,7 @@ typedef GradeFn = Future<Assessment> Function({
   required String glyph,
   required TextStyle style,
   List<String> confusables,
+  List<String> competitors,
   String? styleKey,
   StyleProfile? profile,
   RefGlyph? reference,

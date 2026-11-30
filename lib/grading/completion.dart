@@ -199,8 +199,9 @@ class CompletionEstimator {
     final t = config.stage0For(script);
     final grid = GridMapping(frame).strokes(strokes).where((s) => s.isNotEmpty).toList();
     final dotStrokes = <List<P2>>[], body = <List<P2>>[];
+    final dotLimit = dotExtentFor(target);
     for (final s in grid) {
-      (isDotStroke(s) ? dotStrokes : body).add(s);
+      (isDotStroke(s, maxExtent: dotLimit) ? dotStrokes : body).add(s);
     }
     final dots = _dotsOfStrokes(dotStrokes, target.strokeWidth);
     final cmp = grid.isEmpty || target.isEmpty ? null : const Stage0Verifier().compare(grid, target, t);
@@ -224,11 +225,21 @@ class CompletionEstimator {
   }
 
   /// A short stroke (tap or tiny dash) counts as a dot.
-  static bool isDotStroke(List<P2> grid) {
+  static bool isDotStroke(List<P2> grid, {double maxExtent = kGridSize * dotStrokeExtent}) {
     final b = Bounds.of(grid);
     if (b == null) return false;
-    return math.max(b.width, b.height) < kGridSize * dotStrokeExtent;
+    return math.max(b.width, b.height) < maxExtent;
   }
+
+  /// Longest extent (grid pixels) of a learner stroke counted as a dot for
+  /// [ref]. A reference with dots (ب, ё, i) takes dashes up to
+  /// [dotStrokeExtent] of the grid; one without (g, т, अ) only taps: a
+  /// short tick, a crossbar or the ear of a g is part of the body, and
+  /// counting it as a dot made a finished letter look overfull and wait.
+  static double dotExtentFor(ReferenceMask ref) => ref.dots > 0 ? kGridSize * dotStrokeExtent : tapExtent;
+
+  /// A tap: under this extent (grid pixels) a stroke is a dot for any reference.
+  static const tapExtent = 2.5;
 
   /// Dots in the learner's dot strokes: one per tap, two or three for a
   /// dash standing for a dot pair or triple (by its length in dot sizes).
@@ -301,7 +312,7 @@ class CompletionEstimator {
     final ink = Bounds.of(grid.expand((s) => s));
     final ref = word.skeletonBounds;
     final extent = ink == null || ref == null || ref.width <= 0 ? 0.0 : (ink.width + 1) / (ref.width + 1);
-    final dotStrokes = grid.where(isDotStroke).toList();
+    final dotStrokes = grid.where((s) => isDotStroke(s, maxExtent: dotExtentFor(word))).toList();
     final cmp = grid.isEmpty || word.isEmpty ? null : const Stage0Verifier().compare(grid, word, t);
     final headline = script == 'deva' ? headlineOf(word) : null;
     return WordEvidence(
@@ -313,7 +324,7 @@ class CompletionEstimator {
       headline: headline != null,
       headlineCoverage: headline == null
           ? 1
-          : headlineCoverageOf(grid.where((s) => !isDotStroke(s)).toList(), headline),
+          : headlineCoverageOf(grid.where((s) => !isDotStroke(s, maxExtent: dotExtentFor(word))).toList(), headline),
     );
   }
 

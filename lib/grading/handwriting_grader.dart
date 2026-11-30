@@ -31,14 +31,17 @@ class HandwritingGrader {
   /// Grades [strokes] written in [frame] for [glyph] in the font of [style].
   ///
   /// [confusables] are glyph strings rendered in the same style (content-pack
-  /// confusables and false friends). [reference] enables stroke order and
-  /// direction checks; without it they are not graded.
+  /// confusables and false friends). [competitors] are the script's other
+  /// letters: they reject only an attempt one of them fits clearly better
+  /// (rendered on first use, then cached). [reference] enables stroke order
+  /// and direction checks, and is a second valid shape of the glyph.
   Future<Assessment> grade({
     required List<GradingStroke> strokes,
     required GradingFrame frame,
     required String glyph,
     required TextStyle style,
     List<String> confusables = const [],
+    List<String> competitors = const [],
     String? styleKey,
     StyleProfile? profile,
     RefGlyph? reference,
@@ -48,11 +51,16 @@ class HandwritingGrader {
       for (final c in confusables)
         if (c != glyph) renderer.render(c, style, frame, styleKey: styleKey),
     ]);
+    final comps = await Future.wait([
+      for (final c in competitors)
+        if (c != glyph && !confusables.contains(c)) renderer.render(c, style, frame, styleKey: styleKey),
+    ]);
     return GradingPipeline(config: config).run(
       strokes: strokes,
       frame: frame,
       target: target,
       confusables: confs,
+      competitors: comps,
       profile: profile,
       reference: reference,
       preference: preference,

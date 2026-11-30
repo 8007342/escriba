@@ -5,6 +5,7 @@ export 'assessment.dart';
 export 'completion.dart';
 export 'config.dart';
 export 'geometry/geometry.dart';
+export 'highlight.dart';
 export 'input.dart';
 export 'pipeline.dart';
 export 'preference.dart';

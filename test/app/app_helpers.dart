@@ -71,6 +71,7 @@ class FakeGrader {
     required String glyph,
     required TextStyle style,
     List<String> confusables = const [],
+    List<String> competitors = const [],
     String? styleKey,
     StyleProfile? profile,
     RefGlyph? reference,

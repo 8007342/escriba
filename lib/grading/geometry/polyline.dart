@@ -105,3 +105,17 @@ double? principalAxisAngle(List<P2> pts) {
   if (sxx + syy < 1e-12) return null;
   return 0.5 * math.atan2(2 * sxy, sxx - syy);
 }
+
+/// A 3-point moving average (ends kept), to take the pixel steps out of a
+/// traced skeleton.
+List<P2> smoothPolyline(List<P2> pts, {int passes = 2}) {
+  var cur = pts;
+  for (var k = 0; k < passes && cur.length > 2; k++) {
+    cur = [
+      cur.first,
+      for (var i = 1; i < cur.length - 1; i++) (cur[i - 1] + cur[i] * 2 + cur[i + 1]) * 0.25,
+      cur.last,
+    ];
+  }
+  return cur;
+}

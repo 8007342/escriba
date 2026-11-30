@@ -220,6 +220,49 @@ class FeedbackNote {
   String toString() => '$text (${tone.name})';
 }
 
+/// The error highlight on a checked attempt, in the writing slot's
+/// coordinates (practice-session spec, "Error highlight"): the learner's
+/// own ink stays as written; the teacher marks it.
+@immutable
+class InkHighlightView {
+  const InkHighlightView({
+    this.extra = const [],
+    this.missing = const [],
+    this.strokes = const [],
+    this.model = const [],
+    this.modelGlyph,
+    this.modelTransform,
+    this.showErrors = true,
+  });
+
+  /// Learner ink far from the model: a neon pink highlighter swash over it.
+  final List<List<Offset>> extra;
+
+  /// Model parts with no ink near them: dashed red ghost lines.
+  final List<List<Offset>> missing;
+
+  /// Whole learner strokes the stroke matcher rejected (wrong direction,
+  /// no matching stroke): a yellow highlighter swash.
+  final List<List<Offset>> strokes;
+
+  /// The model's centrelines placed on the ink (used when there is no
+  /// [modelGlyph] placement, e.g. reference strokes).
+  final List<List<Offset>> model;
+
+  /// The model glyph, drawn in the style font as laid out in the lesson
+  /// frame and mapped by [modelTransform] onto the ink.
+  final String? modelGlyph;
+
+  /// `(sx, kx, sy, dx, dy)`: x' = sx·x + kx·y + dx, y' = sy·y + dy.
+  final (double, double, double, double, double)? modelTransform;
+
+  /// Highlight the errors (not-legible attempts); else only the model.
+  final bool showErrors;
+
+  bool get hasErrors => showErrors && (extra.isNotEmpty || missing.isNotEmpty || strokes.isNotEmpty);
+  bool get hasModel => modelGlyph != null && modelTransform != null || model.isNotEmpty;
+}
+
 /// Feedback on the last attempt (immediate-feedback requirement). Every
 /// item has a [FeedbackTone]: red mistakes, amber maybes, green good,
 /// blue excellent.
@@ -232,6 +275,7 @@ class AttemptFeedbackView {
     this.paceNote,
     FeedbackTone? verdictTone,
     FeedbackTone? paceTone,
+    this.highlight,
   }) : verdictTone = verdictTone ?? (legible ? FeedbackTone.good : FeedbackTone.problem),
        paceTone = paceTone ?? FeedbackTone.good;
 
@@ -254,6 +298,20 @@ class AttemptFeedbackView {
 
   /// Tone of the pace ratio and note: quick is excellent, slow is a maybe.
   final FeedbackTone paceTone;
+
+  /// Where the attempt went wrong, marked on the ink, and the model placed
+  /// on it (null: nothing to show).
+  final InkHighlightView? highlight;
+
+  AttemptFeedbackView withHighlight(InkHighlightView? h) => AttemptFeedbackView(
+    legible: legible,
+    hints: hints,
+    paceRatio: paceRatio,
+    paceNote: paceNote,
+    verdictTone: verdictTone,
+    paceTone: paceTone,
+    highlight: h,
+  );
 
   /// The verdict word in the verdict's tone.
   String get verdictWord => switch (verdictTone) {

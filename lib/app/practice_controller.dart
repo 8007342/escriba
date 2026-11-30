@@ -119,6 +119,29 @@ AttemptFeedbackView toneFeedback({
   );
 }
 
+/// The error highlight of assessment [a] of [strokes] (the graded ink,
+/// slot coordinates) for [glyph]: the regions only on a not-legible attempt,
+/// the strokes the stroke matcher rejected on any attempt, and the model
+/// placed on the ink (null: nothing to show).
+InkHighlightView? highlightView(Assessment a, List<GradingStroke> strokes, String glyph) {
+  final h = a.highlight;
+  List<Offset> line(List<P2> l) => [for (final p in l) Offset(p.x, p.y)];
+  final t = h.fontTransform;
+  final view = InkHighlightView(
+    extra: a.legible ? const [] : [for (final l in h.extra) line(l)],
+    missing: a.legible ? const [] : [for (final l in h.missing) line(l)],
+    strokes: [
+      for (final i in h.strokes)
+        if (i < strokes.length) [for (final p in strokes[i].points) Offset(p.x, p.y)],
+    ],
+    model: t == null ? [for (final l in h.model) line(l)] : const [],
+    modelGlyph: t == null ? null : glyph,
+    modelTransform: t == null ? null : (t.sx, t.kx, t.sy, t.dx, t.dy),
+    showErrors: !a.legible,
+  );
+  return view.hasErrors || view.hasModel ? view : null;
+}
+
 /// Tone of the pace: quick is excellent, slow a maybe ("speed comes with
 /// practice"), the rest good. Speed is not praised on an illegible attempt:
 /// its pace is written in the verdict's red.
@@ -887,6 +910,24 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     notifyListeners();
   }
 
+  /// The script's letters a learner may write instead of [item]: up to
+  /// [maxCompetitors] single glyphs of the same kind family nearest to it in
+  /// teaching order (the ones met before it first).
+  List<String> _competitors(String script, content.Item item) {
+    final all = [
+      for (final it in s.catalog.itemsForScript(script))
+        if (it.glyph.runes.length == 1 && it.glyph != item.glyph && it.kind == item.kind) it,
+    ];
+    final at = s.catalog.itemsForScript(script).indexOf(item);
+    all.sort((a, b) {
+      final ia = s.catalog.itemsForScript(script).indexOf(a), ib = s.catalog.itemsForScript(script).indexOf(b);
+      return (ia - at).abs().compareTo((ib - at).abs());
+    });
+    return [for (final it in all.take(maxCompetitors)) it.glyph];
+  }
+
+  static const maxCompetitors = 24;
+
   List<String> _confusables(content.Item item) => <String>[
     for (final x in s.catalog.confusablesOf(item)) x.glyph,
     ?s.catalog.falseFriendOf(item)?.glyph,
@@ -957,6 +998,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
               glyph: item!.glyph,
               style: TextStyle(fontFamily: style.fontFamily, fontSize: frame.unit),
               confusables: _confusables(item),
+              competitors: _competitors(c.script, item),
               styleKey: style.id,
               profile: StyleProfile.defaultFor(info.gradingKey),
               reference: ref,
@@ -984,7 +1026,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         beauty: a.beauty,
         unfinished: commit.unfinished,
         paceRatio: ratio,
-      );
+      ).withHighlight(highlightView(a, gradingStrokes(ink), item?.glyph ?? word!.text));
       E2e.log(
         'attempt graded legible=${a.legible} ${c.script}:${c.itemId} reason=${commit.reason.name}${retry ? ' retry' : ''}',
       );
