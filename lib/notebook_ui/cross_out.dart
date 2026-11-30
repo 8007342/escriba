@@ -82,6 +82,7 @@ class _CrossOutItemState extends State<CrossOutItem> with SingleTickerProviderSt
   Widget build(BuildContext context) {
     final seed = stableSeed(widget.seed);
     return Semantics(
+      identifier: semanticsIdOf(widget.key),
       label: widget.semanticLabel,
       value: widget.crossedOut ? 'crossed out' : null,
       onTap: widget.onChanged == null ? null : () => widget.onChanged!(!widget.crossedOut),

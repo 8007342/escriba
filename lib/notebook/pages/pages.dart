@@ -1,28 +1,47 @@
 import 'package:flutter/widgets.dart';
 
 import '../../app/section.dart';
+export '../../app/section.dart' show PracticeLeaf;
 import '../../app/view_models.dart';
 import '../paper_painter.dart';
 import 'alphabets_page.dart';
 import 'languages_page.dart';
 import 'practice_page.dart';
 import 'progress_page.dart';
+import 'run_pages.dart';
 import 'settings_page.dart';
 
 /// The content of one page of a section: the left or right page of its
 /// spread (landscape), or its single page (portrait).
 class SectionPage extends StatelessWidget {
-  const SectionPage({super.key, required this.section, required this.side, required this.viewModels});
+  const SectionPage({
+    super.key,
+    required this.section,
+    required this.side,
+    required this.viewModels,
+    this.practiceLeaf = PracticeLeaf.now,
+    this.onPracticeLeaf,
+  });
 
   final Section section;
   final PageSide side;
   final NotebookViewModels viewModels;
 
+  /// Practice: which of the run's pages this is.
+  final PracticeLeaf practiceLeaf;
+
+  /// Practice: turns to another of the run's pages.
+  final ValueChanged<PracticeLeaf>? onPracticeLeaf;
+
   @override
   Widget build(BuildContext context) {
     final vm = viewModels;
     return switch (section) {
-      Section.practice => PracticePage(vm: vm.practice, side: side),
+      Section.practice => switch (practiceLeaf) {
+        PracticeLeaf.now => PracticePage(vm: vm.practice, side: side),
+        PracticeLeaf.start => RunStartPage(vm: vm.practice, side: side, onLeaf: onPracticeLeaf),
+        PracticeLeaf.overview => RunOverviewPage(vm: vm.practice, side: side, onLeaf: onPracticeLeaf),
+      },
       Section.alphabets => AlphabetsPage(vm: vm.alphabets, side: side),
       Section.languages => LanguagesPage(vm: vm.languages, side: side),
       Section.progress => ProgressPage(vm: vm.progress, side: side),

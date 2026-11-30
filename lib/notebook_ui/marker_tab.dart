@@ -25,6 +25,7 @@ class MarkerTab extends StatelessWidget {
     this.verticalLabel = false,
     this.labelSize = 18,
     this.seed = 'tab',
+    this.underlap = 0,
   });
 
   final Color color;
@@ -37,6 +38,10 @@ class MarkerTab extends StatelessWidget {
   final bool verticalLabel;
   final double labelSize;
   final String seed;
+
+  /// Pixels of the tab tucked under the page (on the page side): the label
+  /// is centred in the part that shows.
+  final double underlap;
 
   @override
   Widget build(BuildContext context) {
@@ -76,15 +81,16 @@ class MarkerTab extends StatelessWidget {
   }
 
   EdgeInsets _labelPadding() {
+    final u = underlap;
     switch (edge) {
       case TabEdge.right:
-        return const EdgeInsets.fromLTRB(4, 3, 8, 3);
+        return EdgeInsets.fromLTRB(4 + u, 3, 8, 3);
       case TabEdge.left:
-        return const EdgeInsets.fromLTRB(8, 3, 4, 3);
+        return EdgeInsets.fromLTRB(8, 3, 4 + u, 3);
       case TabEdge.top:
-        return const EdgeInsets.fromLTRB(4, 6, 4, 2);
+        return EdgeInsets.fromLTRB(4, 3, 4, 1 + u);
       case TabEdge.bottom:
-        return const EdgeInsets.fromLTRB(4, 2, 4, 6);
+        return EdgeInsets.fromLTRB(4, 1 + u, 4, 3);
     }
   }
 }

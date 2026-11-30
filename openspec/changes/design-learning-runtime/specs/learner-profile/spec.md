@@ -53,11 +53,15 @@ Stored data SHALL carry a schema version, and the app SHALL migrate older versio
 - **THEN** existing progress is migrated and remains visible
 
 ### Requirement: Checking settings
-Settings SHALL offer "check automatically" (on by default) and a checking pace of quick, normal or patient, which scales every automatic-check wait by 0.7, 1.0 or 1.5. The pace SHALL default to normal for adults and patient for children. Both SHALL be stored in the profile with the other settings.
+Settings SHALL offer "check automatically" (on by default) and a checking pace of quick, normal or patient, which scales every automatic-check wait by 0.7, 1.0 or 1.5. The pace SHALL default to quick for adults and patient for children. Both SHALL be stored in the profile with the other settings only once the learner changes them, so a profile that never chose follows the defaults (existing profiles included).
 
 #### Scenario: Quick pace
 - **WHEN** the learner chooses the quick pace
 - **THEN** every automatic-check wait is 0.7 of its normal length, and the choice survives a reload
+
+#### Scenario: Default pace
+- **WHEN** an adult profile, new or existing, has never chosen a pace
+- **THEN** automatic checks use the quick pace
 
 #### Scenario: Child profile
 - **WHEN** a child profile has not chosen a pace

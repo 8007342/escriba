@@ -34,6 +34,8 @@ void main() {
       profile: calibratedProfile(targets: ['hans']),
     );
     if (!auto) await s.setSetting(SettingKeys.autoCheck, false);
+    // The waits below are the normal pace's (adults default to quick).
+    await s.setSetting(SettingKeys.checkPace, 'normal');
     final vms = await pumpReal(tester, ipad, s);
     final p = vms.practice as PracticeController;
     final item = s.catalog.itemsForScript('hans').firstWhere((i) => i.glyph == '十');
@@ -182,13 +184,13 @@ void main() {
     final s = await testServices(profile: calibratedProfile(targets: ['hans']));
     final vms = await pumpReal(tester, ipad, s);
     expect(s.autoCheck, isTrue);
-    expect(s.checkPace, CheckPace.normal);
-    vms.settings.checkPace = CheckPaceOption.quick;
+    expect(s.checkPace, CheckPace.quick, reason: 'quick by default for adults');
+    vms.settings.checkPace = CheckPaceOption.normal;
     vms.settings.autoCheck = false;
     await tester.pump();
-    expect(s.checkPace, CheckPace.quick);
+    expect(s.checkPace, CheckPace.normal);
     expect(s.autoCheck, isFalse);
-    expect((await s.repo.loadProfile()).settings[SettingKeys.checkPace], 'quick');
-    expect((vms.practice as PracticeController).detector.pace, CheckPace.quick);
+    expect((await s.repo.loadProfile()).settings[SettingKeys.checkPace], 'normal');
+    expect((vms.practice as PracticeController).detector.pace, CheckPace.normal);
   });
 }

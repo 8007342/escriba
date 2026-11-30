@@ -219,6 +219,52 @@ Practice SHALL run in rounds of 30 cards for adults (12 for children). At the en
 - **WHEN** a learner finishes a round of 30 cards
 - **THEN** the page shows the round's summary and an "another round" box, and ticking it shows the next card
 
+### Requirement: Practice run
+A practice run SHALL last from its first card until the learner starts it over, the targets change or the app restarts, its rounds included. It SHALL keep a tally of its cards: script, kind, verdict and pace.
+
+#### Scenario: Rounds in one run
+- **WHEN** the learner ticks "another round"
+- **THEN** the run goes on with round 2 and its tally keeps the first round's cards
+
+### Requirement: Run start page
+The run's first page SHALL list its settings: the scripts it practises (in turn, or the pinned one), where the learner started in each (the "Where do you start?" choice and what placement found), the round length with the round in progress and the cards so far, and how attempts are checked (automatically with its pace, or by the tick).
+
+#### Scenario: Settings shown
+- **WHEN** a learner practising Cyrillic and Arabic opens "start"
+- **THEN** the page lists both scripts, their starting points, "rounds of 30 cards" and the checking pace
+
+### Requirement: Starting a run over
+The run's first page SHALL offer "start this run over", a destructive action under the notepad-shell rule: cross it out, then tick "yes, really". It SHALL begin a new session at round 1 with an empty tally and turn to its first card, keeping learned items, reviews, proficiency and preferences.
+
+#### Scenario: Starting over
+- **WHEN** the learner crosses out "start this run over" and ticks "yes, really: start over"
+- **THEN** a new run starts at round 1 with 0 cards and the notebook turns to its first card
+
+#### Scenario: Cross-out alone
+- **WHEN** the learner only crosses out "start this run over"
+- **THEN** the run goes on and the "yes, really" box is shown
+
+### Requirement: Run overview
+The run overview SHALL show the run's cards in total, per script and per kind (letters, words, reviews, new letters; a card may count as a letter and a review), each with its accuracy (legible share of checked cards) and pace (median time ÷ expected time).
+
+#### Scenario: Three cards
+- **WHEN** three legible cards were written at 0.8× the expected time
+- **THEN** the overview reads "round 1 · 3 cards · 100% right · 0.8× the time"
+
+### Requirement: More of a script or kind
+Each script and kind row of the overview SHALL have a "more" to circle (or tap) to ask for more of it, and circle again to stop. The choices SHALL take effect from the next card and SHALL be stored per profile (prefs key `practicePreferences`; no record means no preference, so older databases load unchanged).
+
+#### Scenario: More Arabic
+- **WHEN** the learner circles "more" beside Arabic
+- **THEN** the choice is stored, and the next cards include Arabic more often while due reviews still come first
+
+### Requirement: The card waits
+While the run's start page or overview is open (or another section), the active card SHALL keep its ink and an automatic check SHALL wait until the card is shown again.
+
+#### Scenario: Card waits
+- **WHEN** the learner writes a letter and turns to "so far" before it is checked
+- **THEN** nothing is checked while they are away, and "now" shows the card with the letter still written
+
 ### Requirement: Word cards
 A word card SHALL ask the learner to write a short word in the target script: the known slot takes its sound in Latin letters and the target slot the word, in a box as wide as the word needs. A new word SHALL be written from its sound and meaning first; a failure SHALL fall back to copying it, then the ordinary ladder. Two legible recalls, at least one interleaved, SHALL acquire a word, which then gets its own reviews.
 
@@ -234,11 +280,44 @@ A word SHALL be graded against the font rendering of the whole word, and again i
 - **THEN** the word is graded as not legible
 
 ### Requirement: Recall from memory
-At the recall level (and on probe and word cards at recall) the card SHALL hide the target model, its example word and the style samples until the attempt is checked, showing its name, sound and meaning only. Probe cards SHALL offer a handwritten "I don't know this one".
+At the recall level (and on probe and word cards at recall) the card SHALL hide the target model, its example word and the style samples until the attempt is checked, showing its name, sound and meaning only. The hidden model SHALL read as a question, not as a missing glyph: a pencilled "?" in the handwriting font, a "write this letter (word) from memory" note and a slot labelled "write it from memory". Cards below recall SHALL always show the target.
 
 #### Scenario: Probe card
 - **WHEN** a placement probe card for Ж appears
-- **THEN** the card shows "?" in place of Ж with its sound, and "I don't know this one"
+- **THEN** the card shows a pencilled "?" in place of Ж with its sound and "from memory", and "I don't know this one"
+
+#### Scenario: Demo, trace and copy show the model
+- **WHEN** a card is at the demo, trace or copy level
+- **THEN** its target glyph is shown on the first card, with no "?"
+
+### Requirement: Giving up on a hidden card
+Every card that hides its model (placement probes, probe-first letters, new words, reviews) SHALL offer a handwritten "I don't know this one". It SHALL count as an illegible attempt and move on, so the item comes back at its fallback level with its model shown.
+
+#### Scenario: A new word on its first card
+- **WHEN** the word мама is introduced (recall, from its sound "mama" and meaning "mother")
+- **THEN** the card shows a pencilled "?", "write this word from memory", "mama" and "= mother", and "I don't know this one"
+- **AND** after "I don't know this one" the word's next card is at the copy level, with мама shown
+
+### Requirement: Glyphs drawn once their fonts are there
+Native-script text SHALL be drawn in its bundled script font from the first card of a session, on a cold cache too: the script fonts are declared in the app's font manifest, which the web engine downloads before the first frame. Text painted outside the widget tree (the trace model in a writing slot, the grader's reference renderings) SHALL be painted again when the platform reports a font change, so a glyph first drawn with a fallback font is never kept.
+
+#### Scenario: A font arrives late
+- **WHEN** a writing slot paints its trace glyph before the glyph's font has loaded, and the font then loads
+- **THEN** the trace glyph is painted again in that font, and cached reference renderings are dropped
+
+### Requirement: Prompt stays in the text area
+The prompt header (the known glyph or sound, the target glyph or word, their notes and the style samples) SHALL stay within the page's text area, right of the red margin and inside the page, at any size: long words, right-to-left words, wide glyphs and narrow pages shrink to fit on one line instead of wrapping or spilling into the margin. Only the copy-level model sits in the margin on purpose, shrunk to the margin's width.
+
+#### Scenario: Long words in portrait and landscape
+- **WHEN** a word card for الاستقلالية, אוניברסיטאות, विश्वविद्यालय or 图书馆管理员 is shown at 390×844, 800×1280 or 1280×720
+- **THEN** every line of the prompt holding the word or its sound fits on one line right of the red margin
+
+### Requirement: Word box measured in its font
+A word's writing box SHALL be as wide as the word measured in its model font (shrunk to the slot), so its trace model and the grader's reference fit inside it.
+
+#### Scenario: A wide word
+- **WHEN** a trace card shows विश्वविद्यालय on a phone
+- **THEN** the word's box lies inside the slot and the word, in its model font, fits inside the box
 
 ### Requirement: Session shape
 A session SHALL consist mostly of review items (at least 70% when reviews are available). When accuracy within the session drops below 70%, the session SHALL stop introducing new items and SHALL end on an item the learner is likely to get right.

@@ -16,11 +16,13 @@ import 'package:flutter/painting.dart';
 
 import '../ink/ink_controller.dart';
 import '../learning/assistance.dart';
+import '../learning/practice_preferences.dart' show CardKind;
 import '../learning/proficiency.dart' show SelfReport;
 import '../notebook_ui/theme.dart' show FeedbackTone;
 
 export '../ink/ink_controller.dart' show InkController, InkEvent;
 export '../learning/assistance.dart' show Assistance;
+export '../learning/practice_preferences.dart' show CardKind;
 export '../learning/proficiency.dart' show SelfReport;
 export '../notebook_ui/theme.dart' show FeedbackTone;
 
@@ -200,6 +202,122 @@ class RoundEndView {
 
   /// A pencil note, e.g. "tomorrow: 6 reviews".
   final String? note;
+}
+
+/// One target script on the run's first page: where the learner started.
+@immutable
+class RunScriptSettingView {
+  const RunScriptSettingView({
+    required this.id,
+    required this.name,
+    required this.scriptCode,
+    this.selfReport,
+    this.placement = '',
+  });
+
+  final String id;
+  final String name;
+  final String scriptCode;
+
+  /// What the learner circled on "Where do you start?" (null: nothing).
+  final SelfReport? selfReport;
+
+  /// Where placement put them, e.g. "finding your level" or "placed past
+  /// 2 letter groups".
+  final String placement;
+}
+
+/// The practice run's first page: its settings (practice-session "Run
+/// start page").
+@immutable
+class RunSettingsView {
+  const RunSettingsView({
+    required this.scripts,
+    required this.roundCards,
+    required this.round,
+    required this.cards,
+    required this.autoCheck,
+    required this.checkPace,
+    this.pinnedName,
+  });
+
+  /// The scripts this run practises (the targets, or the pinned one).
+  final List<RunScriptSettingView> scripts;
+
+  /// The pinned script's name (null: every target, interleaved).
+  final String? pinnedName;
+
+  /// Cards per round.
+  final int roundCards;
+
+  /// The round in progress (1-based).
+  final int round;
+
+  /// Cards written in this run so far (every round).
+  final int cards;
+
+  final bool autoCheck;
+  final CheckPaceOption checkPace;
+}
+
+/// One row of the run overview: a script or a kind of card, with the
+/// learner's "more of" choice.
+@immutable
+class RunTallyView {
+  const RunTallyView({
+    required this.label,
+    required this.cards,
+    this.checked = 0,
+    this.legible = 0,
+    this.pace,
+    this.more = false,
+    this.scriptId,
+    this.scriptCode,
+    this.kind,
+  });
+
+  final String label;
+
+  /// Cards written (checked or not).
+  final int cards;
+
+  /// Cards checked, and how many of them were legible.
+  final int checked;
+  final int legible;
+
+  /// Median time ÷ expected time of the checked cards (null: none timed).
+  final double? pace;
+
+  /// The learner circled "more" for this row.
+  final bool more;
+
+  /// Set on a script row.
+  final String? scriptId;
+  final String? scriptCode;
+
+  /// Set on a kind row.
+  final CardKind? kind;
+
+  /// Legible share of the checked cards (null: none checked).
+  double? get accuracy => checked == 0 ? null : legible / checked;
+}
+
+/// The run so far (practice-session "Run overview and preferences").
+@immutable
+class RunOverviewView {
+  const RunOverviewView({required this.round, required this.total, required this.scripts, required this.kinds});
+
+  final int round;
+
+  /// Every card of the run.
+  final RunTallyView total;
+
+  /// Per script, in target order.
+  final List<RunTallyView> scripts;
+
+  /// Per kind: letters, words, reviews, new letters (a card can be a
+  /// letter and a review).
+  final List<RunTallyView> kinds;
 }
 
 /// One teacher's note with its tone (pen colour).
@@ -474,6 +592,27 @@ abstract interface class PracticeViewModel implements Listenable {
 
   /// Styles of the current target script.
   List<StyleSampleView> get styles;
+
+  /// The run's first page: its settings.
+  RunSettingsView get runSettings;
+
+  /// The run so far, with the "more of" choices.
+  RunOverviewView get runOverview;
+
+  /// Asks for more (or no longer more) of a script; stored per profile.
+  void moreOfScript(String scriptId, bool more);
+
+  /// Asks for more (or no longer more) of a kind of card.
+  void moreOfKind(CardKind kind, bool more);
+
+  /// Starts the run over (a new session: round 1, an empty tally). Only
+  /// called after "start over" was crossed out *and* "yes, really" ticked.
+  /// Progress (learned letters, reviews) is kept.
+  void restartRun();
+
+  /// Whether the current card is on screen; while it is not, an automatic
+  /// check waits (the card keeps its ink).
+  void setCardShown(bool shown);
 }
 
 // --------------------------------------------------------------- languages

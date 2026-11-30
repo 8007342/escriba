@@ -76,6 +76,10 @@ abstract final class PrefKeys {
   static const proficiency = 'proficiency';
   /// In-attempt inter-stroke gaps (ms) per `script|group`, for ĝ.
   static const inkGaps = 'inkGaps';
+
+  /// "More of …" choices of the practice run overview
+  /// (`PracticePreferences`: scripts and kinds of card).
+  static const practicePreferences = 'practicePreferences';
 }
 
 /// Setting keys in `Profile.settings`.
@@ -160,6 +164,11 @@ class AppServices extends ChangeNotifier {
   late final RefFinder refs;
   HandwritingGrader? _grader;
 
+  /// Fonts changed (a font finished loading after the first frame): the
+  /// cached reference renderings may have been drawn with a fallback or
+  /// blank glyph, so they are dropped and rendered again on next use.
+  void fontsChanged() => _grader?.renderer.clear();
+
   Profile profile = Profile.defaults();
   Map<String, learning.ItemState> states = {};
   Map<String, bool?> styleVoteState = {};
@@ -171,6 +180,10 @@ class AppServices extends ChangeNotifier {
   /// Per-script proficiency (Elo θ and placement), by script id. Missing
   /// for a script the learner has not been placed in.
   Map<String, learning.ScriptProficiency> proficiency = {};
+
+  /// What the learner asked for more of (empty when never set: older
+  /// databases load unchanged).
+  learning.PracticePreferences practicePreferences = learning.PracticePreferences.none;
 
   /// Set by Settings ("measure again"); Practice shows calibration.
   bool recalibrationRequested = false;
@@ -205,6 +218,7 @@ class AppServices extends ChangeNotifier {
         for (final e in prof.entries)
           if (e.value is Map) '${e.key}': learning.ScriptProficiency.fromJson(Map<String, dynamic>.from(e.value as Map)),
     };
+    practicePreferences = learning.PracticePreferences.fromJson(await repo.pref(PrefKeys.practicePreferences));
     _gaps.clear();
     final gaps = await repo.pref(PrefKeys.inkGaps);
     if (gaps is Map) {
@@ -268,6 +282,12 @@ class AppServices extends ChangeNotifier {
     await repo.putPref(PrefKeys.proficiency, {for (final e in proficiency.entries) e.key: e.value.toJson()});
   }
 
+  /// Stores the "more of …" choices.
+  Future<void> savePracticePreferences(learning.PracticePreferences p) async {
+    practicePreferences = p;
+    await repo.putPref(PrefKeys.practicePreferences, p.toJson());
+  }
+
   /// Selected target scripts that exist in the catalog, in profile order.
   List<String> get targets => [
     for (final t in profile.targetScripts)
@@ -279,17 +299,19 @@ class AppServices extends ChangeNotifier {
   bool get needsCalibration => recalibrationRequested || baseline == null;
 
   bool get touchWriting => (profile.settings[SettingKeys.touchWriting] as bool?) ?? true;
-  bool get calligraphyFeedback => (profile.settings[SettingKeys.calligraphyFeedback] as bool?) ?? false;
+  /// Calligraphy notes: on unless the learner turned them off.
+  bool get calligraphyFeedback => (profile.settings[SettingKeys.calligraphyFeedback] as bool?) ?? true;
   bool get calibrationUnusual => (profile.settings[SettingKeys.calibrationUnusual] as bool?) ?? false;
   bool get isChild => profile.ageBand.name == 'child';
 
   /// "check automatically" (learner-profile spec, "Checking settings").
   bool get autoCheck => (profile.settings[SettingKeys.autoCheck] as bool?) ?? true;
 
-  /// The checking pace; children default to patient.
+  /// The checking pace until the learner picks one: quick for adults,
+  /// patient for children.
   CheckPace get checkPace =>
       CheckPace.byName(profile.settings[SettingKeys.checkPace] as String?) ??
-      (isChild ? CheckPace.patient : CheckPace.normal);
+      (isChild ? CheckPace.patient : CheckPace.quick);
 
   /// The learner's inter-stroke gap estimator for [scriptId] and [group].
   GapEstimator gapEstimator(String scriptId, GapGroup group) => _gaps.putIfAbsent(

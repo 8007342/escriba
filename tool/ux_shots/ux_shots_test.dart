@@ -84,6 +84,11 @@ void main() {
   testWidgets('phone languages', (t) => shot(t, phone, 'phone-portrait-languages', tab: 'languages'));
   testWidgets('phone settings', (t) => shot(t, phone, 'phone-portrait-settings', tab: 'settings'));
 
+  // Practice bookmarks: the run's first page and the run so far.
+  testWidgets('tablet run start', (t) => shot(t, tablet, 'tablet-landscape-run-start', tab: 'practice-start'));
+  testWidgets('tablet run so far', (t) => shot(t, tablet, 'tablet-landscape-run-sofar', write: true, tab: 'practice-sofar'));
+  testWidgets('phone run so far', (t) => shot(t, phone, 'phone-portrait-run-sofar', write: true, tab: 'practice-sofar'));
+
   // Fill the screen at common sizes, and the feedback tones.
   FakeGrader g({bool legible = true, List<String> keys = const [], double? beauty}) =>
       FakeGrader(legible: legible, feedbackKeys: keys, beauty: beauty);

@@ -101,7 +101,7 @@ void main() {
     final settings = vms.settings as MockSettings;
     await tester.tap(find.byKey(const Key('setting-calligraphy-box')));
     await tester.pump(const Duration(milliseconds: 400));
-    expect(settings.calligraphyFeedback, isTrue);
+    expect(settings.calligraphyFeedback, isFalse, reason: 'on by default; the tick turns it off');
     await tester.tap(find.byKey(const Key('recalibrate')));
     await tester.pump();
     expect(settings.recalibrated, 1);
