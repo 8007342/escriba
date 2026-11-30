@@ -10,6 +10,7 @@ LXGWWenKaiTC-Regular.ttf          LXGWWenKaiTC         Traditional Chinese (kai)
 KleeOne-Regular.ttf               KleeOne              Japanese (kana, kanji)           github.com/google/fonts ofl/kleeone  KleeOne-Regular.ttf
 NotoSansHebrew-Regular.ttf        NotoSansHebrew       Hebrew block                     github.com/google/fonts ofl/notosanshebrew  NotoSansHebrew[wdth,wght].ttf (instanced)
 NotoSansDevanagari-Regular.ttf    NotoSansDevanagari   Devanagari print                 github.com/google/fonts ofl/notosansdevanagari  NotoSansDevanagari[wdth,wght].ttf (instanced)
+GowunDodum-Regular.ttf            GowunDodum           Korean Hangul (handwriting-style) github.com/google/fonts ofl/gowundodum  GowunDodum-Regular.ttf (Yanghee Ryu, 2021)
 
 Rebuild (fonttools 4.69, lua 5.4 with lfs), after adding content or UI strings:
   1. download the files above (and each family's OFL.txt as OFL-<Family>.txt) into one directory
@@ -20,5 +21,7 @@ Rebuild (fonttools 4.69, lua 5.4 with lfs), after adding content or UI strings:
        (CJK fonts: fonttools' default layout features instead of '*')
 
 Sizes (bytes) at the time of writing: NotoSans 215708, Amiri 138640, LXGWWenKai 398120,
-LXGWWenKaiTC 461016, KleeOne 493600, NotoSansHebrew 34708, NotoSansDevanagari 152636
-(total 1894428; with the UI fonts Kalam + Caveat 2339424).
+LXGWWenKaiTC 461016, KleeOne 493600, NotoSansHebrew 34708, NotoSansDevanagari 152636,
+GowunDodum 160036 (total 2054464; with the UI fonts Kalam + Caveat 2499460).
+The Hangul stroke references (assets/refs/hangul) are fitted to GowunDodum's outlines by
+tool/refs/hangul.lua (ttx dump of the subset font); rerun it after re-subsetting.
