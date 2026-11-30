@@ -270,3 +270,36 @@ For each target script and tier (letters, words, sentences) the app SHALL comput
 #### Scenario: Fast and accurate
 - **WHEN** the last 20 recalls are 90% legible at 55% of baseline speed
 - **THEN** the sentence tiers unlock
+
+### Requirement: Error highlight
+After a check of a not-legible attempt, the writing slot SHALL mark where it went wrong on the learner's own ink, which stays as written: a translucent neon pink highlighter swash over ink that strays from the model, and dashed red-pen ghost lines where the model has no ink. The marks SHALL be a static layer: an idle page showing them SHALL schedule no frames.
+
+#### Scenario: Wrong shape
+- **WHEN** an attempt is graded not legible with stray ink and a missing part
+- **THEN** the stray ink is under a pink highlighter and the missing part is a dashed red line where it belongs
+
+#### Scenario: Legible attempt
+- **WHEN** an attempt is graded legible
+- **THEN** no pink highlighter or red ghost is drawn on it
+
+#### Scenario: Idle with marks
+- **WHEN** the marks are shown and nothing moves
+- **THEN** no frame is scheduled and nothing repaints
+
+### Requirement: Rejected strokes highlighted
+After a check of any attempt of a glyph with reference strokes, the strokes the stroke matcher rejected (wrong direction, no matching stroke) SHALL be under a yellow highlighter swash.
+
+#### Scenario: Reversed stroke
+- **WHEN** a legible 十 has its horizontal stroke written right to left
+- **THEN** that stroke is under a yellow highlighter
+
+### Requirement: Model on the attempt
+After a check, the model SHALL be drawable over the attempt in faint green pen, placed on the learner's ink, so the learner sees what the letter should look like where they wrote it. It SHALL show at once on a not-legible attempt and on request on a legible one; a "compare with model" / "hide model" tick toggles it.
+
+#### Scenario: Not legible
+- **WHEN** an attempt is graded not legible
+- **THEN** the model is drawn on it in faint green and "hide model" hides it, leaving the error marks
+
+#### Scenario: Legible
+- **WHEN** an attempt is graded legible and the learner taps "compare with model"
+- **THEN** the model is drawn on it

@@ -38,7 +38,11 @@ class FakeGrader {
     this.feedbackKeys = const [],
     this.beauty,
     this.completeness = Completeness.plausible,
+    this.highlight,
   });
+
+  /// Builds the error highlight from the graded strokes (null: none).
+  InkHighlight Function(List<GradingStroke> strokes)? highlight;
 
   bool legible;
   List<String> feedbackKeys;
@@ -87,6 +91,7 @@ class FakeGrader {
           ? const QualityResult(features: {}, scores: {'size': .8, 'slant': .6}, beauty: .7, feedbackKeys: [])
           : null,
       beauty: legible ? beauty : null,
+      highlight: highlight?.call(strokes) ?? InkHighlight.none,
     );
   }
 }

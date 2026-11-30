@@ -19,6 +19,7 @@ class Stage0Thresholds {
     this.competitorLead = 0.05,
     this.slants = const [-0.15, 0.15],
     this.placementWeight = 0.15,
+    this.requireDots = true,
   });
 
   /// Total centreline length below which the attempt is "too little ink" (a tap).
@@ -67,6 +68,11 @@ class Stage0Thresholds {
   /// ו and ן, ר and ך, o and ° share a shape and differ in placement.
   final double placementWeight;
 
+  /// A reference with dots (ب, ё, ぶ) is legible only with the same number
+  /// of dots: the dots carry the letter's identity (ب ت ث ن ي differ only in
+  /// them), whether or not the letter they would make is a listed confusable.
+  final bool requireDots;
+
   /// Confusables whose own skeleton chamfer to the target is below this are
   /// treated as indistinguishable by shape (for example へ/ヘ) and skipped.
   final double indistinctChamfer;
@@ -94,6 +100,7 @@ class Stage0Thresholds {
     double? competitorLead,
     List<double>? slants,
     double? placementWeight,
+    bool? requireDots,
   }) => Stage0Thresholds(
     minInkLength: minInkLength,
     matchThreshold: matchThreshold ?? this.matchThreshold,
@@ -110,6 +117,7 @@ class Stage0Thresholds {
     competitorLead: competitorLead ?? this.competitorLead,
     slants: slants ?? this.slants,
     placementWeight: placementWeight ?? this.placementWeight,
+    requireDots: requireDots ?? this.requireDots,
   );
 }
 

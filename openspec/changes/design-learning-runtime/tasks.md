@@ -93,6 +93,15 @@
 - [x] 13.4 App: self-report page (circled choices, "start writing" tick), probe cards with "I don't know this one", recall hides the model, rounds with an "another round" tick, proficiency stored in prefs (erase clears it; re-placement after a wipe); verify with widget and controller tests on tablet and phone
 - [ ] 13.5 Device check on a stylus tablet: placement as "I can write it" in Russian, word cards graded fairly, word thresholds tuned from real attempts
 
+## 14. Fair grading and error highlighting
+
+- [x] 14.1 Research (`docs/research/error-highlighting.md`): how tutors show errors after a check (hanzi-writer, Skritter, Ringotan, terminal vs concurrent feedback) and matching tolerant of natural variation (size and aspect normalisation, deslanting, skeletons, robust chamfer, allographs, relative confusable margins)
+- [x] 14.2 Variant harness (`test/grading/variant_harness.dart`): correct variants (size, aspect, slant, rotation, offset, wobble, proportions, dots moved, dots as dashes, a dot pair as one dash, natural mixes, other fonts as other hands) and wrong attempts (listed confusables, other letters, a missing or an extra dot) over the app's fonts, frames and grader for Latin, Cyrillic, Arabic, Hebrew, Devanagari, kana and Han; verify the false-reject rate is at most 2% overall and 5% per script, other letters accepted at most 2%, with the before/after table in the research note
+- [x] 14.3 Stage 0: a shape frame relative to the letter's size, a half-free aspect fit, a slant search, reference strokes as a second model, listed confusables by the better fit with placement, the script's nearby letters as competitors, dots counted from ink or taps and required; completion counts short strokes as dots only for references with dots; verify with the harness and the existing grading tests
+- [x] 14.4 Error regions (`lib/grading/highlight.dart`): stray ink runs, missing model parts and the model's placement on the ink from the stage-0 fit, rejected strokes from the stroke matcher; verify with unit tests (a missing leg of П, an extra diagonal, Ж written small and off-centre)
+- [x] 14.5 Practice page: neon pink highlighter on stray ink, dashed red ghosts on missing parts, yellow highlighter on rejected strokes, the model in faint green pen on the ink with a "compare with model" / "hide model" tick; verify with widget tests and the idle-frames test
+- [ ] 14.6 Device check on a stylus tablet: the highlight reads well on real ink; collect false rejects from real attempts into the harness
+
 ## Workflow follow-up
 
 - Hardware validation on iPad + Pencil, a Windows pen device and an Android S Pen (pressure, palm rejection, Scribble).

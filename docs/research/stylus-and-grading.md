@@ -317,6 +317,12 @@ Cost: all O(strokes² · N²) DTW on ≤ 30 strokes × 64 points, well under 10 
 isolate via `compute` doesn't give real threads on web; use a JS Worker with a dart2js/dart2wasm-compiled worker
 entry) only if profiling shows jank.
 
+**Update 2026-11-30.** The shipped stage 0 compares against the style font's skeleton (design D4). A variant harness
+found it rejected correct letters (slant, aspect, near-identical confusables, the kai font vs the stroke data) and
+accepted other letters (tolerances were a share of the box, not of the letter). The tolerant comparison, the variant
+harness with before/after rates, and the error highlight shown after a check are in
+[error-highlighting.md](error-highlighting.md).
+
 ### 4.3 Stage-1 "beauty" / calligraphy quality (deterministic features vs a chosen exemplar)
 
 Per style exemplar (rendered from a licensed font or authored reference strokes):

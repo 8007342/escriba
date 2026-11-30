@@ -65,6 +65,7 @@ to zero scheduled frames. Everything is painted procedurally; there are no image
 
 - [Handwriting pedagogy](docs/research/pedagogy.md)
 - [Stylus input and grading](docs/research/stylus-and-grading.md)
+- [Fair grading and error highlighting](docs/research/error-highlighting.md)
 - [Placement and progression](docs/research/placement-and-progression.md)
 - [Content seed](docs/research/content-seed/)
 - [Headless browser run](docs/e2e/2026-11-29-headless-chromium.md)

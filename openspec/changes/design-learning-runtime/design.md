@@ -186,6 +186,12 @@ The planner (`lib/learning/session_planner.dart`) never returns null before the 
 
 Root cause recap (research §1): a per-session cap of 4 new items, no learning steps in FSRS and no restart of a session left the queue empty after 40 cards, and acquisition recalls in the 85% window could lock new items until reviews fell due days later.
 
+### D14. Fair stage 0 and the error highlight
+
+From `docs/research/error-highlighting.md`. A device test found correct-looking letters that the automatic check kept waiting on and then graded wrong: the estimate and the verdict share stage 0's match, so a false reject shows first as a long wait. A variant harness (`test/grading/variant_harness.dart`: correct variants in size, aspect, slant, rotation, offset, wobble, proportions and dot handling, plus listed confusables, other letters and wrong dots, over the app's fonts and frames for seven scripts) measured the false-reject and false-accept rates and drove these changes to D4: shapes are compared in a frame relative to the letter's size; the attempt's aspect is fitted half way and small slants are tried; glyphs with reference strokes are also graded against the strokes' own shape; a listed confusable rejects only when it fits at least as well, weighed with where the ink sits in the box; the script's nearby letters reject only when one fits clearly better; dots are counted from the ink or from taps and dashes and must match. The completion estimate counts short strokes as dots only for references with dots.
+
+The comparison that decides the verdict also yields the error regions (`lib/grading/highlight.dart`): stray ink runs, missing model parts mapped back through the inverse fit, rejected strokes from the stroke matcher, and the model's placement on the ink. The practice slot draws them once, as a static layer over the learner's untouched ink: neon pink highlighter on stray ink, dashed red ghosts for missing parts, yellow highlighter on rejected strokes, and the font model in faint green pen on the ink (shown at once when not legible, on request when legible). Regions are not stored; the grader version is 1.1.0.
+
 ## Risks / Trade-offs
 
 - [Word windows at the word's height assume the word is written on one line at roughly even spacing] → The ink is stretched onto the reference extent first; thresholds for words are the single-glyph ones and need tuning on device data (the window match of a correct synthetic word is ~0.83, of a one-letter substitution ~0.65).

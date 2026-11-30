@@ -24,6 +24,7 @@ import 'package:escriba/grading/ref_strokes.dart';
 import 'package:escriba/grading/reference_mask.dart';
 import 'package:escriba/grading/render/reference_renderer.dart';
 import 'package:escriba/grading/pipeline.dart';
+import 'package:escriba/grading/stage0.dart';
 import 'package:escriba/grading/style_profile.dart';
 import 'package:flutter/painting.dart';
 
@@ -38,11 +39,14 @@ GradingFrame harnessFrame({bool square = false}) => GradingFrame(
 typedef Warp = P2 Function(P2 p, P2 c);
 
 class Variant {
-  const Variant(this.name, this.warp, {this.dotShift = _noShift, this.dotDash = false});
+  const Variant(this.name, this.warp, {this.dotShift = _noShift, this.dotDash = false, this.dotJoin = false});
   final String name;
   final Warp warp;
   final P2 dotShift;
   final bool dotDash;
+
+  /// Each group of touching dots (a pair, a triple) written as one dash.
+  final bool dotJoin;
 }
 
 const _noShift = P2(0, 0);
@@ -113,6 +117,7 @@ final correctVariants = <Variant>[
   Variant('proportions', _proportion(0.8)),
   Variant('dots moved', _id, dotShift: const P2(1.6, -1.4)),
   Variant('dots as dashes', _id, dotDash: true),
+  Variant('dot pairs as one dash', natural(5), dotJoin: true),
   for (var s = 0; s < 4; s++) Variant('natural $s', natural(s)),
 ];
 
@@ -124,7 +129,7 @@ const variantGroups = {
   'offset': ['offset'],
   'wobble': ['wobble'],
   'proportions': ['proportions'],
-  'dots': ['dots moved', 'dots as dashes'],
+  'dots': ['dots moved', 'dots as dashes', 'dot pairs as one dash'],
   'natural': ['natural 0', 'natural 1', 'natural 2', 'natural 3'],
 };
 
@@ -136,7 +141,10 @@ List<GradingStroke> strokesFromMask(ReferenceMask ref, GradingFrame frame, Varia
   final k = ref.detailScale;
   final body = ref.detailSkeleton.copy();
   final dots = <P2>[];
+  final groups = <List<P2>>[];
   for (final d in ref.dotComponents) {
+    final group = <P2>[];
+    groups.add(group);
     for (final i in d.pixels) {
       body.data[i] = 0;
     }
@@ -151,7 +159,9 @@ List<GradingStroke> strokesFromMask(ReferenceMask ref, GradingFrame frame, Varia
       hi = math.max(hi, t);
     }
     for (var j = 0; j < d.count; j++) {
-      dots.add((c + dir * (lo + (hi - lo) * (j + 0.5) / d.count)) * k);
+      final q = (c + dir * (lo + (hi - lo) * (j + 0.5) / d.count)) * k;
+      dots.add(q);
+      group.add(q);
     }
   }
   final bodies = [
@@ -168,7 +178,13 @@ List<GradingStroke> strokesFromMask(ReferenceMask ref, GradingFrame frame, Varia
   }
   final polys = <List<P2>>[
     for (final s in bodies) [for (final p in s) v.warp(p, c)],
-    if (!dropDots)
+    if (!dropDots && v.dotJoin)
+      for (final g in groups)
+        if (g.length == 1)
+          [v.warp(g.first, c) - const P2(0.15, 0), v.warp(g.first, c) + const P2(0.15, 0)]
+        else
+          [v.warp(g.first, c), v.warp(g.last, c)],
+    if (!dropDots && !v.dotJoin)
       for (final d in dots)
         () {
           final q = v.warp(d, c) + v.dotShift;
@@ -341,7 +357,8 @@ Future<Map<String, ScriptRates>> runHarness(
 
       List<GradingStroke> correct(Variant v) => ref != null ? strokesFromRef(ref, frame, v) : strokesFromMask(target, frame, v);
       for (final v in correctVariants) {
-        if ((v.dotShift != _noShift || v.dotDash) && (target.dots == 0 || ref != null)) continue;
+        if ((v.dotShift != _noShift || v.dotDash || v.dotJoin) && (target.dots == 0 || ref != null)) continue;
+        if (v.dotJoin && !target.dotComponents.any((d) => d.count > 1)) continue;
         grade('correct', v.name, correct(v));
       }
       // Other hands: the same letter in another font.
@@ -356,7 +373,8 @@ Future<Map<String, ScriptRates>> runHarness(
         for (var s = 0; s < 2; s++) {
           final cv = Variant('natural', natural(20 + s + i));
           final cref = ref == null ? null : loadRef(c.glyph, script == 'jpan' ? ['kana', 'kanji', 'han'] : info.refSets);
-          grade('confusable', c.glyph, cref != null ? strokesFromRef(cref, frame, cv) : strokesFromMask(c, frame, cv));
+          final same = Stage0Verifier(config).indistinct(target, c, config.stage0For(info.gradingKey));
+          grade(same ? 'look-alike' : 'confusable', c.glyph, cref != null ? strokesFromRef(cref, frame, cv) : strokesFromMask(c, frame, cv));
         }
       }
       final rnd = math.Random(it.glyph.runes.first);
@@ -380,8 +398,8 @@ Future<Map<String, ScriptRates>> runHarness(
 String harnessTable(Map<String, ScriptRates> rates) {
   String pct(double v) => '${(v * 100).toStringAsFixed(1)}%';
   final sb = StringBuffer()
-    ..writeln('| script | correct | false reject | delayed (not complete) | other hands rejected | confusables accepted | other letters accepted | missing dot accepted | extra dot accepted |')
-    ..writeln('|---|---|---|---|---|---|---|---|---|');
+    ..writeln('| script | correct | false reject | delayed (not complete) | other hands rejected | confusables accepted | look-alikes accepted | other letters accepted | missing dot accepted | extra dot accepted |')
+    ..writeln('|---|---|---|---|---|---|---|---|---|---|');
   final all = ScriptRates('all');
   for (final r in rates.values) {
     all.trials.addAll(r.trials);
@@ -389,6 +407,7 @@ String harnessTable(Map<String, ScriptRates> rates) {
   for (final r in [...rates.values, all]) {
     sb.writeln('| ${r.script} | ${r.count('correct')} | ${pct(r.falseReject)} | ${pct(r.delayed)} | '
         '${r.count('allograph') == 0 ? '–' : pct(r.allographReject)} | ${pct(r.falseAccept('confusable'))} | '
+        '${r.count('look-alike') == 0 ? '–' : pct(r.falseAccept('look-alike'))} | '
         '${pct(r.falseAccept('other'))} | ${r.count('missing dot') == 0 ? '–' : pct(r.falseAccept('missing dot'))} | '
         '${r.count('extra dot') == 0 ? '–' : pct(r.falseAccept('extra dot'))} |');
   }

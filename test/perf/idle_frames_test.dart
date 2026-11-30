@@ -4,11 +4,13 @@
 // rendered browser repainted the whole notebook every frame (~1 fps).
 
 import 'package:escriba/app/section.dart';
+import 'package:escriba/grading/grading_core.dart' show FeedbackKeys;
 import 'package:flutter/rendering.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../app/app_helpers.dart';
+import '../app/error_highlight_test.dart' show fakeHighlight;
 import '../helpers.dart' show loadUiFonts;
 
 const ipad = Size(1366, 1024);
@@ -72,6 +74,20 @@ void main() {
     // A check is pending (the tick's arc fills): tap it now.
     await tester.tap(find.byKey(const Key('practice-check')));
     await expectIdle(tester, 'after grading');
+  });
+
+  testWidgets('an error highlight and the model on the ink leave the page idle', (tester) async {
+    final s = await testServices(
+      grader: FakeGrader(legible: false, feedbackKeys: [FeedbackKeys.shape], highlight: fakeHighlight),
+      profile: calibratedProfile(targets: ['cyrl']),
+    );
+    await pumpReal(tester, ipad, s);
+    await writeStroke(tester, strokeIn(tester, const Key('slot-target')), start: Duration.zero);
+    await tester.tap(find.byKey(const Key('practice-check')));
+    await expectIdle(tester, 'highlight shown');
+    expect(find.byKey(const Key('error-highlight')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('practice-model')));
+    await expectIdle(tester, 'model hidden');
   });
 
   testWidgets('an automatic check leaves the page idle once recorded', (tester) async {

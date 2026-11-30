@@ -144,7 +144,7 @@ class Stage0Verifier {
     var winnerMatch = -1.0, winnerScore = -1.0;
     for (final c in confusables) {
       if (c.isEmpty || c.glyph == target.glyph) continue;
-      if (_indistinct(target, c, t)) continue;
+      if (indistinct(target, c, t)) continue;
       final m = compare(grid, c, t).match;
       matches[c.glyph] = m;
       final sc = placed(c, m);
@@ -155,13 +155,15 @@ class Stage0Verifier {
       }
     }
 
-    final passes = cmpT.match >= t.matchThreshold && cmpT.coverage >= t.minCoverage && cmpT.extraInk <= t.maxExtraInk;
+    final dotsOk = !t.requireDots || target.dots == 0 || cmpT.dotsMatch;
+    final passes =
+        cmpT.match >= t.matchThreshold && cmpT.coverage >= t.minCoverage && cmpT.extraInk <= t.maxExtraInk && dotsOk;
     var beatsConfusables = winner == null || winnerScore <= targetScore + t.confusableMargin;
     // The script's other letters, only for an attempt that passes so far.
     if (passes && beatsConfusables) {
       for (final c in competitors) {
         if (c.isEmpty || c.glyph == target.glyph || matches.containsKey(c.glyph)) continue;
-        if (_indistinct(target, c, t)) continue;
+        if (indistinct(target, c, t)) continue;
         final m = compare(grid, c, t).match;
         final sc = placed(c, m);
         if (sc > targetScore + t.competitorLead && sc > winnerScore) {
@@ -182,6 +184,7 @@ class Stage0Verifier {
       feedback.add(FeedbackKeys.confusable);
       if (winner.dots != target.dots) feedback.add(FeedbackKeys.confusableDots);
     }
+    if (!dotsOk && !feedback.contains(FeedbackKeys.confusableDots)) feedback.add(FeedbackKeys.confusableDots);
     if (!passes) {
       if (cmpT.extraInk > t.scribbleExtraInk && cmpT.coverage >= t.minCoverage) {
         feedback.add(FeedbackKeys.scribble);
@@ -293,7 +296,10 @@ class Stage0Verifier {
     return math.exp(-math.pow(d / 0.5, 2));
   }
 
-  bool _indistinct(ReferenceMask a, ReferenceMask b, Stage0Thresholds t) {
+  /// [a] and [b] have the same shape (skeleton chamfer under the
+  /// thresholds' `indistinctChamfer`, same dots): no shape grader can tell
+  /// them apart, so neither rejects the other (Cyrillic а and Latin a).
+  bool indistinct(ReferenceMask a, ReferenceMask b, Stage0Thresholds t) {
     final key = '${a.glyph}|${b.glyph}|${a.styleKey}';
     return _indistinctCache.putIfAbsent(key, () {
       final sa = traceSkeleton(a.skeleton);
