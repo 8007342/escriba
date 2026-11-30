@@ -93,6 +93,14 @@
 - [x] 13.4 App: self-report page (circled choices, "start writing" tick), probe cards with "I don't know this one", recall hides the model, rounds with an "another round" tick, proficiency stored in prefs (erase clears it; re-placement after a wipe); verify with widget and controller tests on tablet and phone
 - [ ] 13.5 Device check on a stylus tablet: placement as "I can write it" in Russian, word cards graded fairly, word thresholds tuned from real attempts
 
+## 14. First-card glyphs, prompt layout and default settings (device report)
+
+- [x] 14.1 Root cause of "a character is missing or a question mark on its first card": new words, probe-first letters and placement probes start at recall, which hides the model until the attempt is checked; the bundled script fonts are not the cause (the web engine downloads the font manifest before the first frame). Specs: practice-session "Recall from memory" (pencilled "?", "from memory" note and slot label, "I don't know this one" on every hidden card), "Glyphs drawn once their fonts are there", "Prompt stays in the text area"; verify `openspec validate design-learning-runtime --strict`
+- [x] 14.2 Recall cards read as a question: pencilled "?" in the handwriting font, "write this letter/word from memory", slot label "write it from memory", "I don't know this one" on every card that hides its model; verify with widget tests on tablet and phone (a new word at recall, then at copy after "I don't know"; demo/trace/copy never show "?")
+- [x] 14.3 Late fonts: the writing slot's guide layer repaints on `systemFonts` changes and the grader's reference-mask cache is cleared on them; verify with a widget test that loads the trace glyph's font after the first frame
+- [x] 14.4 Prompt layout: the known/target glyph or word and the style samples shrink to fit one line right of the red margin (`FitLine`), the copy model shrinks to the margin, and a word's writing box is measured in its model font (`slotFrame(ems:)`); verify with widget tests at 390×844, 800×1280 and 1280×720 for long Arabic, Hebrew, Devanagari and Han words at copy, trace and recall
+- [x] 14.5 Defaults: calligraphy notes on, checking pace quick for adults (children stay patient); stored only when changed, so existing profiles that never chose follow the new defaults; specs calligraphy-styles and learner-profile; verify with widget and controller tests
+
 ## Workflow follow-up
 
 - Hardware validation on iPad + Pencil, a Windows pen device and an Android S Pen (pressure, palm rejection, Scribble).

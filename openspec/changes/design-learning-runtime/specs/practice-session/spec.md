@@ -234,11 +234,44 @@ A word SHALL be graded against the font rendering of the whole word, and again i
 - **THEN** the word is graded as not legible
 
 ### Requirement: Recall from memory
-At the recall level (and on probe and word cards at recall) the card SHALL hide the target model, its example word and the style samples until the attempt is checked, showing its name, sound and meaning only. Probe cards SHALL offer a handwritten "I don't know this one".
+At the recall level (and on probe and word cards at recall) the card SHALL hide the target model, its example word and the style samples until the attempt is checked, showing its name, sound and meaning only. The hidden model SHALL read as a question, not as a missing glyph: a pencilled "?" in the handwriting font, a "write this letter (word) from memory" note and a slot labelled "write it from memory". Cards below recall SHALL always show the target.
 
 #### Scenario: Probe card
 - **WHEN** a placement probe card for Ж appears
-- **THEN** the card shows "?" in place of Ж with its sound, and "I don't know this one"
+- **THEN** the card shows a pencilled "?" in place of Ж with its sound and "from memory", and "I don't know this one"
+
+#### Scenario: Demo, trace and copy show the model
+- **WHEN** a card is at the demo, trace or copy level
+- **THEN** its target glyph is shown on the first card, with no "?"
+
+### Requirement: Giving up on a hidden card
+Every card that hides its model (placement probes, probe-first letters, new words, reviews) SHALL offer a handwritten "I don't know this one". It SHALL count as an illegible attempt and move on, so the item comes back at its fallback level with its model shown.
+
+#### Scenario: A new word on its first card
+- **WHEN** the word мама is introduced (recall, from its sound "mama" and meaning "mother")
+- **THEN** the card shows a pencilled "?", "write this word from memory", "mama" and "= mother", and "I don't know this one"
+- **AND** after "I don't know this one" the word's next card is at the copy level, with мама shown
+
+### Requirement: Glyphs drawn once their fonts are there
+Native-script text SHALL be drawn in its bundled script font from the first card of a session, on a cold cache too: the script fonts are declared in the app's font manifest, which the web engine downloads before the first frame. Text painted outside the widget tree (the trace model in a writing slot, the grader's reference renderings) SHALL be painted again when the platform reports a font change, so a glyph first drawn with a fallback font is never kept.
+
+#### Scenario: A font arrives late
+- **WHEN** a writing slot paints its trace glyph before the glyph's font has loaded, and the font then loads
+- **THEN** the trace glyph is painted again in that font, and cached reference renderings are dropped
+
+### Requirement: Prompt stays in the text area
+The prompt header (the known glyph or sound, the target glyph or word, their notes and the style samples) SHALL stay within the page's text area, right of the red margin and inside the page, at any size: long words, right-to-left words, wide glyphs and narrow pages shrink to fit on one line instead of wrapping or spilling into the margin. Only the copy-level model sits in the margin on purpose, shrunk to the margin's width.
+
+#### Scenario: Long words in portrait and landscape
+- **WHEN** a word card for الاستقلالية, אוניברסיטאות, विश्वविद्यालय or 图书馆管理员 is shown at 390×844, 800×1280 or 1280×720
+- **THEN** every line of the prompt holding the word or its sound fits on one line right of the red margin
+
+### Requirement: Word box measured in its font
+A word's writing box SHALL be as wide as the word measured in its model font (shrunk to the slot), so its trace model and the grader's reference fit inside it.
+
+#### Scenario: A wide word
+- **WHEN** a trace card shows विश्वविद्यालय on a phone
+- **THEN** the word's box lies inside the slot and the word, in its model font, fits inside the box
 
 ### Requirement: Session shape
 A session SHALL consist mostly of review items (at least 70% when reviews are available). When accuracy within the session drops below 70%, the session SHALL stop introducing new items and SHALL end on an item the learner is likely to get right.

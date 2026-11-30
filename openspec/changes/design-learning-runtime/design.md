@@ -186,6 +186,12 @@ The planner (`lib/learning/session_planner.dart`) never returns null before the 
 
 Root cause recap (research §1): a per-session cap of 4 new items, no learning steps in FSRS and no restart of a session left the queue empty after 40 cards, and acquisition recalls in the 85% window could lock new items until reviews fell due days later.
 
+### D14. First cards from memory, late fonts and text that fits
+
+A device report ("the first time a character loads it is missing or a question mark; it shows from the second round") traced to D13's fast track, not to fonts: new words and probe-first letters start at recall, which hides the model, and a failure drops them to copy or demo, where the model shows. Flutter web awaits the font manifest (all bundled script fonts) in engine initialisation before `main` runs, and every content code point is covered by the bundled subsets. The fix keeps the fast track and makes the card read as a question: a pencilled "?" in the handwriting font, "from memory" notes, and "I don't know this one" on every hidden card. Defence in depth for fonts that do arrive late (a platform fallback font, a font re-registered at run time): `GuidePainter` takes `PaintingBinding.systemFonts` as its repaint listenable, and `AppServices.fontsChanged` drops cached reference masks; `Text` widgets already re-lay out on that notification.
+
+Long words used to wrap letter by letter in fixed-width glyph cells (portrait) and spill over the red margin, right-to-left ones leftwards; a word's writing box was sized at 0.6 em a letter, so wide words overflowed it and their trace ran into the margin. Text in the prompt is now laid out on one line and shrunk to its cell (`FitLine`), and the word box uses the word's width measured in its model font.
+
 ## Risks / Trade-offs
 
 - [Word windows at the word's height assume the word is written on one line at roughly even spacing] → The ink is stretched onto the reference extent first; thresholds for words are the single-glyph ones and need tuning on device data (the window match of a correct synthetic word is ~0.83, of a one-letter substitution ~0.65).
