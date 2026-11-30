@@ -62,6 +62,15 @@ void main() {
         await expectIdle(tester, sec.name);
       }
     });
+
+    testWidgets('the practice run pages are idle once settled at $size', (tester) async {
+      final s = await testServices(grader: FakeGrader(), profile: calibratedProfile(targets: ['cyrl', 'arab']));
+      await pumpReal(tester, size, s);
+      for (final id in ['tab-practice-start', 'tab-practice-sofar', 'tab-practice-now']) {
+        await tester.tap(find.byKey(Key(id)));
+        await expectIdle(tester, id);
+      }
+    });
   }
 
   testWidgets('a graded attempt leaves the page idle', (tester) async {
