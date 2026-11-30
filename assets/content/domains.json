@@ -5,7 +5,7 @@
     "kind": "domains",
     "version": 1,
     "lang": "mul",
-    "languages": ["en", "fr", "es", "ru", "ar", "zh-Hans", "zh-Hant", "ja", "he", "hi"],
+    "languages": ["en", "fr", "es", "ru", "ar", "zh-Hans", "zh-Hant", "ja", "he", "hi", "ko"],
     "name": {
       "en": "Interest domains",
       "es": "Temas de interés",
@@ -60,6 +60,10 @@
               "kana": "おかあさん",
               "romaji": "okāsan"
             },
+            "ko": {
+              "text": "어머니",
+              "romanized": "eomeoni"
+            },
             "ru": {
               "translit": "mama",
               "text": "мама"
@@ -79,6 +83,7 @@
             "he": 3,
             "hi": 1,
             "ja_kana": 5,
+            "ko": 3,
             "ru": 4,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -109,6 +114,10 @@
               "kana": "おとうさん",
               "romaji": "otōsan"
             },
+            "ko": {
+              "text": "아버지",
+              "romanized": "abeoji"
+            },
             "ru": {
               "translit": "papa",
               "text": "папа"
@@ -127,6 +136,7 @@
             "he": 3,
             "hi": 2,
             "ja_kana": 5,
+            "ko": 3,
             "ru": 4,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -157,6 +167,10 @@
               "kana": "あに",
               "romaji": "ani"
             },
+            "ko": {
+              "text": "형제",
+              "romanized": "hyeongje"
+            },
             "ru": {
               "translit": "brat",
               "text": "брат"
@@ -175,6 +189,7 @@
             "he": 2,
             "hi": 2,
             "ja_kana": 2,
+            "ko": 2,
             "ru": 4,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -205,6 +220,10 @@
               "kana": "あね",
               "romaji": "ane"
             },
+            "ko": {
+              "text": "자매",
+              "romanized": "jamae"
+            },
             "ru": {
               "translit": "sestra",
               "text": "сестра"
@@ -223,6 +242,7 @@
             "he": 4,
             "hi": 3,
             "ja_kana": 2,
+            "ko": 2,
             "ru": 6,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -253,6 +273,10 @@
               "kana": "むすこ",
               "romaji": "musuko"
             },
+            "ko": {
+              "text": "아들",
+              "romanized": "adeul"
+            },
             "ru": {
               "translit": "syn",
               "text": "сын"
@@ -272,6 +296,7 @@
             "he": 2,
             "hi": 2,
             "ja_kana": 3,
+            "ko": 2,
             "ru": 3,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -302,6 +327,10 @@
               "kana": "むすめ",
               "romaji": "musume"
             },
+            "ko": {
+              "text": "딸",
+              "romanized": "ttal"
+            },
             "ru": {
               "translit": "doch’",
               "text": "дочь"
@@ -321,6 +350,7 @@
             "he": 2,
             "hi": 2,
             "ja_kana": 3,
+            "ko": 1,
             "ru": 4,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -351,6 +381,10 @@
               "kana": "ともだち",
               "romaji": "tomodachi"
             },
+            "ko": {
+              "text": "친구",
+              "romanized": "chingu"
+            },
             "ru": {
               "translit": "drug",
               "text": "друг"
@@ -369,6 +403,7 @@
             "he": 3,
             "hi": 2,
             "ja_kana": 4,
+            "ko": 2,
             "ru": 4,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -399,6 +434,10 @@
               "kana": "こども",
               "romaji": "kodomo"
             },
+            "ko": {
+              "text": "아이",
+              "romanized": "ai"
+            },
             "ru": {
               "translit": "rebënok",
               "text": "ребёнок"
@@ -417,6 +456,7 @@
             "he": 3,
             "hi": 2,
             "ja_kana": 3,
+            "ko": 2,
             "ru": 7,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -447,6 +487,10 @@
               "kana": "おとこ",
               "romaji": "otoko"
             },
+            "ko": {
+              "text": "남자",
+              "romanized": "namja"
+            },
             "ru": {
               "translit": "muzhchina",
               "text": "мужчина"
@@ -465,6 +509,7 @@
             "he": 3,
             "hi": 3,
             "ja_kana": 3,
+            "ko": 2,
             "ru": 7,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -495,6 +540,10 @@
               "kana": "おんな",
               "romaji": "onna"
             },
+            "ko": {
+              "text": "여자",
+              "romanized": "yeoja"
+            },
             "ru": {
               "translit": "zhenshchina",
               "text": "женщина"
@@ -513,6 +562,7 @@
             "he": 4,
             "hi": 3,
             "ja_kana": 3,
+            "ko": 2,
             "ru": 7,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -554,6 +604,10 @@
               "kana": "みず",
               "romaji": "mizu"
             },
+            "ko": {
+              "text": "물",
+              "romanized": "mul"
+            },
             "ru": {
               "translit": "voda",
               "text": "вода"
@@ -572,6 +626,7 @@
             "he": 3,
             "hi": 2,
             "ja_kana": 2,
+            "ko": 1,
             "ru": 4,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -602,6 +657,10 @@
               "kana": "パン",
               "romaji": "pan"
             },
+            "ko": {
+              "text": "빵",
+              "romanized": "ppang"
+            },
             "ru": {
               "translit": "khleb",
               "text": "хлеб"
@@ -621,6 +680,7 @@
             "he": 3,
             "hi": 2,
             "ja_kana": 2,
+            "ko": 1,
             "ru": 4,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -651,6 +711,10 @@
               "kana": "ぎゅうにゅう",
               "romaji": "gyūnyū"
             },
+            "ko": {
+              "text": "우유",
+              "romanized": "uyu"
+            },
             "ru": {
               "translit": "moloko",
               "text": "молоко"
@@ -669,6 +733,7 @@
             "he": 3,
             "hi": 2,
             "ja_kana": 6,
+            "ko": 2,
             "ru": 6,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -699,6 +764,10 @@
               "kana": "ごはん",
               "romaji": "gohan"
             },
+            "ko": {
+              "text": "밥",
+              "romanized": "bap"
+            },
             "ru": {
               "translit": "ris",
               "text": "рис"
@@ -718,6 +787,7 @@
             "he": 4,
             "hi": 3,
             "ja_kana": 3,
+            "ko": 1,
             "ru": 3,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -748,6 +818,10 @@
               "kana": "りんご",
               "romaji": "ringo"
             },
+            "ko": {
+              "text": "사과",
+              "romanized": "sagwa"
+            },
             "ru": {
               "translit": "yabloko",
               "text": "яблоко"
@@ -767,6 +841,7 @@
             "he": 4,
             "hi": 2,
             "ja_kana": 3,
+            "ko": 2,
             "ru": 6,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -797,6 +872,10 @@
               "kana": "たまご",
               "romaji": "tamago"
             },
+            "ko": {
+              "text": "달걀",
+              "romanized": "dalgyal"
+            },
             "ru": {
               "translit": "yaytso",
               "text": "яйцо"
@@ -816,6 +895,7 @@
             "he": 4,
             "hi": 2,
             "ja_kana": 3,
+            "ko": 2,
             "ru": 4,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -846,6 +926,10 @@
               "kana": "おちゃ",
               "romaji": "ocha"
             },
+            "ko": {
+              "text": "차",
+              "romanized": "cha"
+            },
             "ru": {
               "translit": "chay",
               "text": "чай"
@@ -864,6 +948,7 @@
             "he": 2,
             "hi": 2,
             "ja_kana": 3,
+            "ko": 1,
             "ru": 3,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -894,6 +979,10 @@
               "kana": "スープ",
               "romaji": "sūpu"
             },
+            "ko": {
+              "text": "국",
+              "romanized": "guk"
+            },
             "ru": {
               "translit": "sup",
               "text": "суп"
@@ -913,6 +1002,7 @@
             "he": 3,
             "hi": 2,
             "ja_kana": 3,
+            "ko": 1,
             "ru": 3,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -943,6 +1033,10 @@
               "kana": "にく",
               "romaji": "niku"
             },
+            "ko": {
+              "text": "고기",
+              "romanized": "gogi"
+            },
             "ru": {
               "translit": "myaso",
               "text": "мясо"
@@ -961,6 +1055,7 @@
             "he": 3,
             "hi": 2,
             "ja_kana": 2,
+            "ko": 2,
             "ru": 4,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -991,6 +1086,10 @@
               "kana": "しお",
               "romaji": "shio"
             },
+            "ko": {
+              "text": "소금",
+              "romanized": "sogeum"
+            },
             "ru": {
               "translit": "sol’",
               "text": "соль"
@@ -1010,6 +1109,7 @@
             "he": 3,
             "hi": 3,
             "ja_kana": 2,
+            "ko": 2,
             "ru": 4,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -1051,6 +1151,10 @@
               "kana": "いえ",
               "romaji": "ie"
             },
+            "ko": {
+              "text": "집",
+              "romanized": "jip"
+            },
             "ru": {
               "translit": "dom",
               "text": "дом"
@@ -1069,6 +1173,7 @@
             "he": 3,
             "hi": 2,
             "ja_kana": 2,
+            "ko": 1,
             "ru": 3,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -1099,6 +1204,10 @@
               "kana": "ドア",
               "romaji": "doa"
             },
+            "ko": {
+              "text": "문",
+              "romanized": "mun"
+            },
             "ru": {
               "translit": "dver’",
               "text": "дверь"
@@ -1118,6 +1227,7 @@
             "he": 3,
             "hi": 4,
             "ja_kana": 2,
+            "ko": 1,
             "ru": 5,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -1148,6 +1258,10 @@
               "kana": "まど",
               "romaji": "mado"
             },
+            "ko": {
+              "text": "창문",
+              "romanized": "changmun"
+            },
             "ru": {
               "translit": "okno",
               "text": "окно"
@@ -1167,6 +1281,7 @@
             "he": 4,
             "hi": 3,
             "ja_kana": 2,
+            "ko": 2,
             "ru": 4,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -1197,6 +1312,10 @@
               "kana": "テーブル",
               "romaji": "tēburu"
             },
+            "ko": {
+              "text": "탁자",
+              "romanized": "takja"
+            },
             "ru": {
               "translit": "stol",
               "text": "стол"
@@ -1215,6 +1334,7 @@
             "he": 5,
             "hi": 2,
             "ja_kana": 4,
+            "ko": 2,
             "ru": 4,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -1245,6 +1365,10 @@
               "kana": "いす",
               "romaji": "isu"
             },
+            "ko": {
+              "text": "의자",
+              "romanized": "uija"
+            },
             "ru": {
               "translit": "stul",
               "text": "стул"
@@ -1263,6 +1387,7 @@
             "he": 4,
             "hi": 2,
             "ja_kana": 2,
+            "ko": 2,
             "ru": 4,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -1293,6 +1418,10 @@
               "kana": "ベッド",
               "romaji": "beddo"
             },
+            "ko": {
+              "text": "침대",
+              "romanized": "chimdae"
+            },
             "ru": {
               "translit": "krovat’",
               "text": "кровать"
@@ -1311,6 +1440,7 @@
             "he": 4,
             "hi": 3,
             "ja_kana": 3,
+            "ko": 2,
             "ru": 7,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -1341,6 +1471,10 @@
               "kana": "だいどころ",
               "romaji": "daidokoro"
             },
+            "ko": {
+              "text": "부엌",
+              "romanized": "bueok"
+            },
             "ru": {
               "translit": "kukhnya",
               "text": "кухня"
@@ -1360,6 +1494,7 @@
             "he": 4,
             "hi": 3,
             "ja_kana": 5,
+            "ko": 2,
             "ru": 5,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -1390,6 +1525,10 @@
               "kana": "へや",
               "romaji": "heya"
             },
+            "ko": {
+              "text": "방",
+              "romanized": "bang"
+            },
             "ru": {
               "translit": "komnata",
               "text": "комната"
@@ -1409,6 +1548,7 @@
             "he": 3,
             "hi": 3,
             "ja_kana": 2,
+            "ko": 1,
             "ru": 7,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -1439,6 +1579,10 @@
               "kana": "かぎ",
               "romaji": "kagi"
             },
+            "ko": {
+              "text": "열쇠",
+              "romanized": "yeolsoe"
+            },
             "ru": {
               "translit": "klyuch",
               "text": "ключ"
@@ -1458,6 +1602,7 @@
             "he": 4,
             "hi": 2,
             "ja_kana": 2,
+            "ko": 2,
             "ru": 4,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -1488,6 +1633,10 @@
               "kana": "ランプ",
               "romaji": "ranpu"
             },
+            "ko": {
+              "text": "램프",
+              "romanized": "raempeu"
+            },
             "ru": {
               "translit": "lampa",
               "text": "лампа"
@@ -1507,6 +1656,7 @@
             "he": 5,
             "hi": 2,
             "ja_kana": 3,
+            "ko": 2,
             "ru": 5,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -1548,6 +1698,10 @@
               "kana": "あたま",
               "romaji": "atama"
             },
+            "ko": {
+              "text": "머리",
+              "romanized": "meori"
+            },
             "ru": {
               "translit": "golova",
               "text": "голова"
@@ -1567,6 +1721,7 @@
             "he": 3,
             "hi": 2,
             "ja_kana": 3,
+            "ko": 2,
             "ru": 6,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -1597,6 +1752,10 @@
               "kana": "め",
               "romaji": "me"
             },
+            "ko": {
+              "text": "눈",
+              "romanized": "nun"
+            },
             "ru": {
               "translit": "glaz",
               "text": "глаз"
@@ -1615,6 +1774,7 @@
             "he": 3,
             "hi": 2,
             "ja_kana": 1,
+            "ko": 1,
             "ru": 4,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -1645,6 +1805,10 @@
               "kana": "みみ",
               "romaji": "mimi"
             },
+            "ko": {
+              "text": "귀",
+              "romanized": "gwi"
+            },
             "ru": {
               "translit": "ukho",
               "text": "ухо"
@@ -1663,6 +1827,7 @@
             "he": 4,
             "hi": 2,
             "ja_kana": 2,
+            "ko": 1,
             "ru": 3,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -1693,6 +1858,10 @@
               "kana": "はな",
               "romaji": "hana"
             },
+            "ko": {
+              "text": "코",
+              "romanized": "ko"
+            },
             "ru": {
               "translit": "nos",
               "text": "нос"
@@ -1711,6 +1880,7 @@
             "he": 2,
             "hi": 2,
             "ja_kana": 2,
+            "ko": 1,
             "ru": 3,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -1741,6 +1911,10 @@
               "kana": "くち",
               "romaji": "kuchi"
             },
+            "ko": {
+              "text": "입",
+              "romanized": "ip"
+            },
             "ru": {
               "translit": "rot",
               "text": "рот"
@@ -1759,6 +1933,7 @@
             "he": 2,
             "hi": 2,
             "ja_kana": 2,
+            "ko": 1,
             "ru": 3,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -1789,6 +1964,10 @@
               "kana": "て",
               "romaji": "te"
             },
+            "ko": {
+              "text": "손",
+              "romanized": "son"
+            },
             "ru": {
               "translit": "ruka",
               "text": "рука"
@@ -1807,6 +1986,7 @@
             "he": 2,
             "hi": 2,
             "ja_kana": 1,
+            "ko": 1,
             "ru": 4,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -1837,6 +2017,10 @@
               "kana": "あし",
               "romaji": "ashi"
             },
+            "ko": {
+              "text": "발",
+              "romanized": "bal"
+            },
             "ru": {
               "translit": "noga",
               "text": "нога"
@@ -1856,6 +2040,7 @@
             "he": 3,
             "hi": 2,
             "ja_kana": 2,
+            "ko": 1,
             "ru": 4,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -1886,6 +2071,10 @@
               "kana": "しんぞう",
               "romaji": "shinzō"
             },
+            "ko": {
+              "text": "심장",
+              "romanized": "simjang"
+            },
             "ru": {
               "translit": "serdtse",
               "text": "сердце"
@@ -1905,6 +2094,7 @@
             "he": 2,
             "hi": 2,
             "ja_kana": 4,
+            "ko": 2,
             "ru": 6,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -1935,6 +2125,10 @@
               "kana": "いしゃ",
               "romaji": "isha"
             },
+            "ko": {
+              "text": "의사",
+              "romanized": "uisa"
+            },
             "ru": {
               "translit": "vrach",
               "text": "врач"
@@ -1954,6 +2148,7 @@
             "he": 4,
             "hi": 3,
             "ja_kana": 3,
+            "ko": 2,
             "ru": 4,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -1984,6 +2179,10 @@
               "kana": "くすり",
               "romaji": "kusuri"
             },
+            "ko": {
+              "text": "약",
+              "romanized": "yak"
+            },
             "ru": {
               "translit": "lekarstvo",
               "text": "лекарство"
@@ -2003,6 +2202,7 @@
             "he": 5,
             "hi": 2,
             "ja_kana": 3,
+            "ko": 1,
             "ru": 9,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -2044,6 +2244,10 @@
               "kana": "き",
               "romaji": "ki"
             },
+            "ko": {
+              "text": "나무",
+              "romanized": "namu"
+            },
             "ru": {
               "translit": "derevo",
               "text": "дерево"
@@ -2063,6 +2267,7 @@
             "he": 2,
             "hi": 2,
             "ja_kana": 1,
+            "ko": 2,
             "ru": 6,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -2093,6 +2298,10 @@
               "kana": "はな",
               "romaji": "hana"
             },
+            "ko": {
+              "text": "꽃",
+              "romanized": "kkot"
+            },
             "ru": {
               "translit": "tsvetok",
               "text": "цветок"
@@ -2111,6 +2320,7 @@
             "he": 3,
             "hi": 2,
             "ja_kana": 2,
+            "ko": 1,
             "ru": 6,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -2141,6 +2351,10 @@
               "kana": "たいよう",
               "romaji": "taiyō"
             },
+            "ko": {
+              "text": "해",
+              "romanized": "hae"
+            },
             "ru": {
               "translit": "solntse",
               "text": "солнце"
@@ -2160,6 +2374,7 @@
             "he": 3,
             "hi": 3,
             "ja_kana": 4,
+            "ko": 1,
             "ru": 6,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -2190,6 +2405,10 @@
               "kana": "つき",
               "romaji": "tsuki"
             },
+            "ko": {
+              "text": "달",
+              "romanized": "dal"
+            },
             "ru": {
               "translit": "luna",
               "text": "луна"
@@ -2208,6 +2427,7 @@
             "he": 3,
             "hi": 2,
             "ja_kana": 2,
+            "ko": 1,
             "ru": 4,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -2238,6 +2458,10 @@
               "kana": "ほし",
               "romaji": "hoshi"
             },
+            "ko": {
+              "text": "별",
+              "romanized": "byeol"
+            },
             "ru": {
               "translit": "zvezda",
               "text": "звезда"
@@ -2256,6 +2480,7 @@
             "he": 4,
             "hi": 2,
             "ja_kana": 2,
+            "ko": 1,
             "ru": 6,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -2286,6 +2511,10 @@
               "kana": "やま",
               "romaji": "yama"
             },
+            "ko": {
+              "text": "산",
+              "romanized": "san"
+            },
             "ru": {
               "translit": "gora",
               "text": "гора"
@@ -2304,6 +2533,7 @@
             "he": 2,
             "hi": 3,
             "ja_kana": 2,
+            "ko": 1,
             "ru": 4,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -2334,6 +2564,10 @@
               "kana": "かわ",
               "romaji": "kawa"
             },
+            "ko": {
+              "text": "강",
+              "romanized": "gang"
+            },
             "ru": {
               "translit": "reka",
               "text": "река"
@@ -2352,6 +2586,7 @@
             "he": 3,
             "hi": 2,
             "ja_kana": 2,
+            "ko": 1,
             "ru": 4,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -2382,6 +2617,10 @@
               "kana": "うみ",
               "romaji": "umi"
             },
+            "ko": {
+              "text": "바다",
+              "romanized": "bada"
+            },
             "ru": {
               "translit": "more",
               "text": "море"
@@ -2400,6 +2639,7 @@
             "he": 2,
             "hi": 3,
             "ja_kana": 2,
+            "ko": 2,
             "ru": 4,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -2430,6 +2670,10 @@
               "kana": "いし",
               "romaji": "ishi"
             },
+            "ko": {
+              "text": "돌",
+              "romanized": "dol"
+            },
             "ru": {
               "translit": "kamen’",
               "text": "камень"
@@ -2449,6 +2693,7 @@
             "he": 3,
             "hi": 3,
             "ja_kana": 2,
+            "ko": 1,
             "ru": 6,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -2479,6 +2724,10 @@
               "kana": "そら",
               "romaji": "sora"
             },
+            "ko": {
+              "text": "하늘",
+              "romanized": "haneul"
+            },
             "ru": {
               "translit": "nebo",
               "text": "небо"
@@ -2497,6 +2746,7 @@
             "he": 5,
             "hi": 4,
             "ja_kana": 2,
+            "ko": 2,
             "ru": 4,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -2538,6 +2788,10 @@
               "kana": "いぬ",
               "romaji": "inu"
             },
+            "ko": {
+              "text": "개",
+              "romanized": "gae"
+            },
             "ru": {
               "translit": "sobaka",
               "text": "собака"
@@ -2556,6 +2810,7 @@
             "he": 3,
             "hi": 2,
             "ja_kana": 2,
+            "ko": 1,
             "ru": 6,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -2586,6 +2841,10 @@
               "kana": "ねこ",
               "romaji": "neko"
             },
+            "ko": {
+              "text": "고양이",
+              "romanized": "goyangi"
+            },
             "ru": {
               "translit": "koshka",
               "text": "кошка"
@@ -2605,6 +2864,7 @@
             "he": 4,
             "hi": 2,
             "ja_kana": 2,
+            "ko": 3,
             "ru": 5,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -2635,6 +2895,10 @@
               "kana": "とり",
               "romaji": "tori"
             },
+            "ko": {
+              "text": "새",
+              "romanized": "sae"
+            },
             "ru": {
               "translit": "ptitsa",
               "text": "птица"
@@ -2654,6 +2918,7 @@
             "he": 5,
             "hi": 3,
             "ja_kana": 2,
+            "ko": 1,
             "ru": 5,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -2684,6 +2949,10 @@
               "kana": "さかな",
               "romaji": "sakana"
             },
+            "ko": {
+              "text": "물고기",
+              "romanized": "mulgogi"
+            },
             "ru": {
               "translit": "ryba",
               "text": "рыба"
@@ -2703,6 +2972,7 @@
             "he": 2,
             "hi": 3,
             "ja_kana": 3,
+            "ko": 3,
             "ru": 4,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -2733,6 +3003,10 @@
               "kana": "うま",
               "romaji": "uma"
             },
+            "ko": {
+              "text": "말",
+              "romanized": "mal"
+            },
             "ru": {
               "translit": "loshad’",
               "text": "лошадь"
@@ -2752,6 +3026,7 @@
             "he": 3,
             "hi": 2,
             "ja_kana": 2,
+            "ko": 1,
             "ru": 6,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -2782,6 +3057,10 @@
               "kana": "うし",
               "romaji": "ushi"
             },
+            "ko": {
+              "text": "소",
+              "romanized": "so"
+            },
             "ru": {
               "translit": "korova",
               "text": "корова"
@@ -2800,6 +3079,7 @@
             "he": 3,
             "hi": 2,
             "ja_kana": 2,
+            "ko": 1,
             "ru": 6,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -2830,6 +3110,10 @@
               "kana": "ひつじ",
               "romaji": "hitsuji"
             },
+            "ko": {
+              "text": "양",
+              "romanized": "yang"
+            },
             "ru": {
               "translit": "ovtsa",
               "text": "овца"
@@ -2848,6 +3132,7 @@
             "he": 3,
             "hi": 2,
             "ja_kana": 3,
+            "ko": 1,
             "ru": 4,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -2878,6 +3163,10 @@
               "kana": "ねずみ",
               "romaji": "nezumi"
             },
+            "ko": {
+              "text": "쥐",
+              "romanized": "jwi"
+            },
             "ru": {
               "translit": "mysh’",
               "text": "мышь"
@@ -2896,6 +3185,7 @@
             "he": 4,
             "hi": 2,
             "ja_kana": 3,
+            "ko": 1,
             "ru": 4,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -2926,6 +3216,10 @@
               "kana": "くま",
               "romaji": "kuma"
             },
+            "ko": {
+              "text": "곰",
+              "romanized": "gom"
+            },
             "ru": {
               "translit": "medved’",
               "text": "медведь"
@@ -2944,6 +3238,7 @@
             "he": 3,
             "hi": 2,
             "ja_kana": 2,
+            "ko": 1,
             "ru": 7,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -2974,6 +3269,10 @@
               "kana": "ライオン",
               "romaji": "raion"
             },
+            "ko": {
+              "text": "사자",
+              "romanized": "saja"
+            },
             "ru": {
               "translit": "lev",
               "text": "лев"
@@ -2993,6 +3292,7 @@
             "he": 4,
             "hi": 2,
             "ja_kana": 4,
+            "ko": 2,
             "ru": 3,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -3034,6 +3334,10 @@
               "kana": "あか",
               "romaji": "aka"
             },
+            "ko": {
+              "text": "빨간색",
+              "romanized": "ppalgansaek"
+            },
             "ru": {
               "translit": "krasnyy",
               "text": "красный"
@@ -3053,6 +3357,7 @@
             "he": 4,
             "hi": 2,
             "ja_kana": 2,
+            "ko": 3,
             "ru": 7,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -3083,6 +3388,10 @@
               "kana": "あお",
               "romaji": "ao"
             },
+            "ko": {
+              "text": "파란색",
+              "romanized": "paransaek"
+            },
             "ru": {
               "translit": "siniy",
               "text": "синий"
@@ -3102,6 +3411,7 @@
             "he": 4,
             "hi": 2,
             "ja_kana": 2,
+            "ko": 3,
             "ru": 5,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -3132,6 +3442,10 @@
               "kana": "みどり",
               "romaji": "midori"
             },
+            "ko": {
+              "text": "초록색",
+              "romanized": "choroksaek"
+            },
             "ru": {
               "translit": "zelënyy",
               "text": "зелёный"
@@ -3151,6 +3465,7 @@
             "he": 4,
             "hi": 2,
             "ja_kana": 3,
+            "ko": 3,
             "ru": 7,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -3181,6 +3496,10 @@
               "kana": "きいろ",
               "romaji": "kiiro"
             },
+            "ko": {
+              "text": "노란색",
+              "romanized": "noransaek"
+            },
             "ru": {
               "translit": "zhëltyy",
               "text": "жёлтый"
@@ -3200,6 +3519,7 @@
             "he": 4,
             "hi": 2,
             "ja_kana": 3,
+            "ko": 3,
             "ru": 6,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -3230,6 +3550,10 @@
               "kana": "しろ",
               "romaji": "shiro"
             },
+            "ko": {
+              "text": "흰색",
+              "romanized": "huinsaek"
+            },
             "ru": {
               "translit": "belyy",
               "text": "белый"
@@ -3248,6 +3572,7 @@
             "he": 3,
             "hi": 3,
             "ja_kana": 2,
+            "ko": 2,
             "ru": 5,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -3278,6 +3603,10 @@
               "kana": "くろ",
               "romaji": "kuro"
             },
+            "ko": {
+              "text": "검은색",
+              "romanized": "geomeunsaek"
+            },
             "ru": {
               "translit": "chërnyy",
               "text": "чёрный"
@@ -3296,6 +3625,7 @@
             "he": 4,
             "hi": 2,
             "ja_kana": 2,
+            "ko": 3,
             "ru": 6,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -3326,6 +3656,10 @@
               "kana": "まる",
               "romaji": "maru"
             },
+            "ko": {
+              "text": "동그라미",
+              "romanized": "donggeurami"
+            },
             "ru": {
               "translit": "krug",
               "text": "круг"
@@ -3345,6 +3679,7 @@
             "he": 5,
             "hi": 2,
             "ja_kana": 2,
+            "ko": 4,
             "ru": 4,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -3375,6 +3710,10 @@
               "kana": "しかく",
               "romaji": "shikaku"
             },
+            "ko": {
+              "text": "네모",
+              "romanized": "nemo"
+            },
             "ru": {
               "translit": "kvadrat",
               "text": "квадрат"
@@ -3393,6 +3732,7 @@
             "he": 5,
             "hi": 2,
             "ja_kana": 3,
+            "ko": 2,
             "ru": 7,
             "zh-Hans": 3,
             "zh-Hant": 3
@@ -3423,6 +3763,10 @@
               "kana": "さんかく",
               "romaji": "sankaku"
             },
+            "ko": {
+              "text": "세모",
+              "romanized": "semo"
+            },
             "ru": {
               "translit": "treugol’nik",
               "text": "треугольник"
@@ -3441,6 +3785,7 @@
             "he": 5,
             "hi": 3,
             "ja_kana": 4,
+            "ko": 2,
             "ru": 11,
             "zh-Hans": 3,
             "zh-Hant": 3
@@ -3471,6 +3816,10 @@
               "kana": "せん",
               "romaji": "sen"
             },
+            "ko": {
+              "text": "선",
+              "romanized": "seon"
+            },
             "ru": {
               "translit": "liniya",
               "text": "линия"
@@ -3490,6 +3839,7 @@
             "he": 2,
             "hi": 2,
             "ja_kana": 2,
+            "ko": 1,
             "ru": 5,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -3531,6 +3881,10 @@
               "kana": "ゼロ",
               "romaji": "zero"
             },
+            "ko": {
+              "text": "영",
+              "romanized": "yeong"
+            },
             "ru": {
               "translit": "nol’",
               "text": "ноль"
@@ -3549,6 +3903,7 @@
             "he": 3,
             "hi": 2,
             "ja_kana": 2,
+            "ko": 1,
             "ru": 4,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -3579,6 +3934,10 @@
               "kana": "いち",
               "romaji": "ichi"
             },
+            "ko": {
+              "text": "하나",
+              "romanized": "hana"
+            },
             "ru": {
               "translit": "odin",
               "text": "один"
@@ -3597,6 +3956,7 @@
             "he": 3,
             "hi": 2,
             "ja_kana": 2,
+            "ko": 2,
             "ru": 4,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -3627,6 +3987,10 @@
               "kana": "に",
               "romaji": "ni"
             },
+            "ko": {
+              "text": "둘",
+              "romanized": "dul"
+            },
             "ru": {
               "translit": "dva",
               "text": "два"
@@ -3645,6 +4009,7 @@
             "he": 5,
             "hi": 1,
             "ja_kana": 1,
+            "ko": 1,
             "ru": 3,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -3675,6 +4040,10 @@
               "kana": "さん",
               "romaji": "san"
             },
+            "ko": {
+              "text": "셋",
+              "romanized": "set"
+            },
             "ru": {
               "translit": "tri",
               "text": "три"
@@ -3693,6 +4062,7 @@
             "he": 4,
             "hi": 2,
             "ja_kana": 2,
+            "ko": 1,
             "ru": 3,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -3723,6 +4093,10 @@
               "kana": "よん",
               "romaji": "yon"
             },
+            "ko": {
+              "text": "넷",
+              "romanized": "net"
+            },
             "ru": {
               "translit": "chetyre",
               "text": "четыре"
@@ -3741,6 +4115,7 @@
             "he": 4,
             "hi": 2,
             "ja_kana": 2,
+            "ko": 1,
             "ru": 6,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -3771,6 +4146,10 @@
               "kana": "ご",
               "romaji": "go"
             },
+            "ko": {
+              "text": "다섯",
+              "romanized": "daseot"
+            },
             "ru": {
               "translit": "pyat’",
               "text": "пять"
@@ -3789,6 +4168,7 @@
             "he": 3,
             "hi": 2,
             "ja_kana": 1,
+            "ko": 2,
             "ru": 4,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -3819,6 +4199,10 @@
               "kana": "ろく",
               "romaji": "roku"
             },
+            "ko": {
+              "text": "여섯",
+              "romanized": "yeoseot"
+            },
             "ru": {
               "translit": "shest’",
               "text": "шесть"
@@ -3837,6 +4221,7 @@
             "he": 2,
             "hi": 2,
             "ja_kana": 2,
+            "ko": 2,
             "ru": 5,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -3867,6 +4252,10 @@
               "kana": "なな",
               "romaji": "nana"
             },
+            "ko": {
+              "text": "일곱",
+              "romanized": "ilgop"
+            },
             "ru": {
               "translit": "sem’",
               "text": "семь"
@@ -3885,6 +4274,7 @@
             "he": 3,
             "hi": 2,
             "ja_kana": 2,
+            "ko": 2,
             "ru": 4,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -3915,6 +4305,10 @@
               "kana": "はち",
               "romaji": "hachi"
             },
+            "ko": {
+              "text": "여덟",
+              "romanized": "yeodeol"
+            },
             "ru": {
               "translit": "vosem’",
               "text": "восемь"
@@ -3933,6 +4327,7 @@
             "he": 5,
             "hi": 2,
             "ja_kana": 2,
+            "ko": 2,
             "ru": 6,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -3963,6 +4358,10 @@
               "kana": "じゅう",
               "romaji": "jū"
             },
+            "ko": {
+              "text": "열",
+              "romanized": "yeol"
+            },
             "ru": {
               "translit": "desyat’",
               "text": "десять"
@@ -3981,6 +4380,7 @@
             "he": 3,
             "hi": 2,
             "ja_kana": 3,
+            "ko": 1,
             "ru": 6,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -4022,6 +4422,10 @@
               "kana": "ひ",
               "romaji": "hi"
             },
+            "ko": {
+              "text": "날",
+              "romanized": "nal"
+            },
             "ru": {
               "translit": "den’",
               "text": "день"
@@ -4040,6 +4444,7 @@
             "he": 3,
             "hi": 2,
             "ja_kana": 1,
+            "ko": 1,
             "ru": 4,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -4070,6 +4475,10 @@
               "kana": "よる",
               "romaji": "yoru"
             },
+            "ko": {
+              "text": "밤",
+              "romanized": "bam"
+            },
             "ru": {
               "translit": "noch’",
               "text": "ночь"
@@ -4088,6 +4497,7 @@
             "he": 4,
             "hi": 2,
             "ja_kana": 2,
+            "ko": 1,
             "ru": 4,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -4118,6 +4528,10 @@
               "kana": "しゅう",
               "romaji": "shū"
             },
+            "ko": {
+              "text": "주",
+              "romanized": "ju"
+            },
             "ru": {
               "translit": "nedelya",
               "text": "неделя"
@@ -4136,6 +4550,7 @@
             "he": 4,
             "hi": 2,
             "ja_kana": 3,
+            "ko": 1,
             "ru": 6,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -4166,6 +4581,10 @@
               "kana": "つき",
               "romaji": "tsuki"
             },
+            "ko": {
+              "text": "달",
+              "romanized": "dal"
+            },
             "ru": {
               "translit": "mesyats",
               "text": "месяц"
@@ -4184,6 +4603,7 @@
             "he": 4,
             "hi": 3,
             "ja_kana": 2,
+            "ko": 1,
             "ru": 5,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -4214,6 +4634,10 @@
               "kana": "とし",
               "romaji": "toshi"
             },
+            "ko": {
+              "text": "해",
+              "romanized": "hae"
+            },
             "ru": {
               "translit": "god",
               "text": "год"
@@ -4232,6 +4656,7 @@
             "he": 3,
             "hi": 2,
             "ja_kana": 2,
+            "ko": 1,
             "ru": 3,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -4262,6 +4687,10 @@
               "kana": "きょう",
               "romaji": "kyō"
             },
+            "ko": {
+              "text": "오늘",
+              "romanized": "oneul"
+            },
             "ru": {
               "translit": "segodnya",
               "text": "сегодня"
@@ -4280,6 +4709,7 @@
             "he": 4,
             "hi": 2,
             "ja_kana": 3,
+            "ko": 2,
             "ru": 7,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -4310,6 +4740,10 @@
               "kana": "あした",
               "romaji": "ashita"
             },
+            "ko": {
+              "text": "내일",
+              "romanized": "naeil"
+            },
             "ru": {
               "translit": "zavtra",
               "text": "завтра"
@@ -4328,6 +4762,7 @@
             "he": 3,
             "hi": 2,
             "ja_kana": 3,
+            "ko": 2,
             "ru": 6,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -4358,6 +4793,10 @@
               "kana": "あさ",
               "romaji": "asa"
             },
+            "ko": {
+              "text": "아침",
+              "romanized": "achim"
+            },
             "ru": {
               "translit": "utro",
               "text": "утро"
@@ -4376,6 +4815,7 @@
             "he": 4,
             "hi": 3,
             "ja_kana": 2,
+            "ko": 2,
             "ru": 4,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -4406,6 +4846,10 @@
               "kana": "じかん",
               "romaji": "jikan"
             },
+            "ko": {
+              "text": "시간",
+              "romanized": "sigan"
+            },
             "ru": {
               "translit": "chas",
               "text": "час"
@@ -4425,6 +4869,7 @@
             "he": 3,
             "hi": 2,
             "ja_kana": 3,
+            "ko": 2,
             "ru": 3,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -4455,6 +4900,10 @@
               "kana": "カレンダー",
               "romaji": "karendā"
             },
+            "ko": {
+              "text": "달력",
+              "romanized": "dallyeok"
+            },
             "ru": {
               "translit": "kalendar’",
               "text": "календарь"
@@ -4474,6 +4923,7 @@
             "he": 6,
             "hi": 4,
             "ja_kana": 5,
+            "ko": 2,
             "ru": 9,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -4515,6 +4965,10 @@
               "kana": "まち",
               "romaji": "machi"
             },
+            "ko": {
+              "text": "도시",
+              "romanized": "dosi"
+            },
             "ru": {
               "translit": "gorod",
               "text": "город"
@@ -4533,6 +4987,7 @@
             "he": 3,
             "hi": 3,
             "ja_kana": 2,
+            "ko": 2,
             "ru": 5,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -4563,6 +5018,10 @@
               "kana": "とおり",
               "romaji": "tōri"
             },
+            "ko": {
+              "text": "거리",
+              "romanized": "geori"
+            },
             "ru": {
               "translit": "ulitsa",
               "text": "улица"
@@ -4581,6 +5040,7 @@
             "he": 4,
             "hi": 3,
             "ja_kana": 3,
+            "ko": 2,
             "ru": 5,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -4611,6 +5071,10 @@
               "kana": "くるま",
               "romaji": "kuruma"
             },
+            "ko": {
+              "text": "자동차",
+              "romanized": "jadongcha"
+            },
             "ru": {
               "translit": "mashina",
               "text": "машина"
@@ -4630,6 +5094,7 @@
             "he": 6,
             "hi": 2,
             "ja_kana": 3,
+            "ko": 3,
             "ru": 6,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -4660,6 +5125,10 @@
               "kana": "でんしゃ",
               "romaji": "densha"
             },
+            "ko": {
+              "text": "기차",
+              "romanized": "gicha"
+            },
             "ru": {
               "translit": "poyezd",
               "text": "поезд"
@@ -4679,6 +5148,7 @@
             "he": 4,
             "hi": 2,
             "ja_kana": 4,
+            "ko": 2,
             "ru": 5,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -4709,6 +5179,10 @@
               "kana": "ひこうき",
               "romaji": "hikōki"
             },
+            "ko": {
+              "text": "비행기",
+              "romanized": "bihaenggi"
+            },
             "ru": {
               "translit": "samolët",
               "text": "самолёт"
@@ -4728,6 +5202,7 @@
             "he": 4,
             "hi": 6,
             "ja_kana": 4,
+            "ko": 3,
             "ru": 7,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -4758,6 +5233,10 @@
               "kana": "ちず",
               "romaji": "chizu"
             },
+            "ko": {
+              "text": "지도",
+              "romanized": "jido"
+            },
             "ru": {
               "translit": "karta",
               "text": "карта"
@@ -4777,6 +5256,7 @@
             "he": 3,
             "hi": 2,
             "ja_kana": 2,
+            "ko": 2,
             "ru": 5,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -4807,6 +5287,10 @@
               "kana": "ホテル",
               "romaji": "hoteru"
             },
+            "ko": {
+              "text": "호텔",
+              "romanized": "hotel"
+            },
             "ru": {
               "translit": "gostinitsa",
               "text": "гостиница"
@@ -4826,6 +5310,7 @@
             "he": 4,
             "hi": 3,
             "ja_kana": 3,
+            "ko": 2,
             "ru": 9,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -4856,6 +5341,10 @@
               "kana": "くうこう",
               "romaji": "kūkō"
             },
+            "ko": {
+              "text": "공항",
+              "romanized": "gonghang"
+            },
             "ru": {
               "translit": "aeroport",
               "text": "аэропорт"
@@ -4875,6 +5364,7 @@
             "he": 8,
             "hi": 5,
             "ja_kana": 4,
+            "ko": 2,
             "ru": 8,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -4905,6 +5395,10 @@
               "kana": "はし",
               "romaji": "hashi"
             },
+            "ko": {
+              "text": "다리",
+              "romanized": "dari"
+            },
             "ru": {
               "translit": "most",
               "text": "мост"
@@ -4924,6 +5418,7 @@
             "he": 3,
             "hi": 2,
             "ja_kana": 2,
+            "ko": 2,
             "ru": 4,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -4954,6 +5449,10 @@
               "kana": "きっぷ",
               "romaji": "kippu"
             },
+            "ko": {
+              "text": "표",
+              "romanized": "pyo"
+            },
             "ru": {
               "translit": "bilet",
               "text": "билет"
@@ -4972,6 +5471,7 @@
             "he": 5,
             "hi": 3,
             "ja_kana": 3,
+            "ko": 1,
             "ru": 5,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -5013,6 +5513,10 @@
               "kana": "しごと",
               "romaji": "shigoto"
             },
+            "ko": {
+              "text": "일",
+              "romanized": "il"
+            },
             "ru": {
               "translit": "rabota",
               "text": "работа"
@@ -5031,6 +5535,7 @@
             "he": 5,
             "hi": 2,
             "ja_kana": 3,
+            "ko": 1,
             "ru": 6,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -5061,6 +5566,10 @@
               "kana": "じむしょ",
               "romaji": "jimusho"
             },
+            "ko": {
+              "text": "사무실",
+              "romanized": "samusil"
+            },
             "ru": {
               "translit": "ofis",
               "text": "офис"
@@ -5080,6 +5589,7 @@
             "he": 4,
             "hi": 3,
             "ja_kana": 4,
+            "ko": 3,
             "ru": 4,
             "zh-Hans": 3,
             "zh-Hant": 3
@@ -5110,6 +5620,10 @@
               "kana": "おかね",
               "romaji": "okane"
             },
+            "ko": {
+              "text": "돈",
+              "romanized": "don"
+            },
             "ru": {
               "translit": "den’gi",
               "text": "деньги"
@@ -5129,6 +5643,7 @@
             "he": 3,
             "hi": 2,
             "ja_kana": 3,
+            "ko": 1,
             "ru": 6,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -5159,6 +5674,10 @@
               "kana": "パソコン",
               "romaji": "pasokon"
             },
+            "ko": {
+              "text": "컴퓨터",
+              "romanized": "keompyuteo"
+            },
             "ru": {
               "translit": "komp’yuter",
               "text": "компьютер"
@@ -5178,6 +5697,7 @@
             "he": 4,
             "hi": 4,
             "ja_kana": 4,
+            "ko": 3,
             "ru": 9,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -5208,6 +5728,10 @@
               "kana": "でんわ",
               "romaji": "denwa"
             },
+            "ko": {
+              "text": "전화",
+              "romanized": "jeonhwa"
+            },
             "ru": {
               "translit": "telefon",
               "text": "телефон"
@@ -5227,6 +5751,7 @@
             "he": 5,
             "hi": 2,
             "ja_kana": 3,
+            "ko": 2,
             "ru": 7,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -5257,6 +5782,10 @@
               "kana": "かいぎ",
               "romaji": "kaigi"
             },
+            "ko": {
+              "text": "회의",
+              "romanized": "hoeui"
+            },
             "ru": {
               "translit": "vstrecha",
               "text": "встреча"
@@ -5276,6 +5805,7 @@
             "he": 5,
             "hi": 3,
             "ja_kana": 3,
+            "ko": 2,
             "ru": 7,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -5306,6 +5836,10 @@
               "kana": "じょうし",
               "romaji": "jōshi"
             },
+            "ko": {
+              "text": "상사",
+              "romanized": "sangsa"
+            },
             "ru": {
               "translit": "nachal’nik",
               "text": "начальник"
@@ -5325,6 +5859,7 @@
             "he": 3,
             "hi": 3,
             "ja_kana": 4,
+            "ko": 2,
             "ru": 9,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -5355,6 +5890,10 @@
               "kana": "のうか",
               "romaji": "nōka"
             },
+            "ko": {
+              "text": "농부",
+              "romanized": "nongbu"
+            },
             "ru": {
               "translit": "fermer",
               "text": "фермер"
@@ -5374,6 +5913,7 @@
             "he": 5,
             "hi": 3,
             "ja_kana": 3,
+            "ko": 2,
             "ru": 6,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -5404,6 +5944,10 @@
               "kana": "みせ",
               "romaji": "mise"
             },
+            "ko": {
+              "text": "가게",
+              "romanized": "gage"
+            },
             "ru": {
               "translit": "magazin",
               "text": "магазин"
@@ -5422,6 +5966,7 @@
             "he": 4,
             "hi": 3,
             "ja_kana": 2,
+            "ko": 2,
             "ru": 7,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -5452,6 +5997,10 @@
               "kana": "かみ",
               "romaji": "kami"
             },
+            "ko": {
+              "text": "종이",
+              "romanized": "jongi"
+            },
             "ru": {
               "translit": "bumaga",
               "text": "бумага"
@@ -5471,6 +6020,7 @@
             "he": 4,
             "hi": 3,
             "ja_kana": 2,
+            "ko": 2,
             "ru": 6,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -5512,6 +6062,10 @@
               "kana": "がっこう",
               "romaji": "gakkō"
             },
+            "ko": {
+              "text": "학교",
+              "romanized": "hakgyo"
+            },
             "ru": {
               "translit": "shkola",
               "text": "школа"
@@ -5531,6 +6085,7 @@
             "he": 6,
             "hi": 2,
             "ja_kana": 4,
+            "ko": 2,
             "ru": 5,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -5561,6 +6116,10 @@
               "kana": "せんせい",
               "romaji": "sensei"
             },
+            "ko": {
+              "text": "선생님",
+              "romanized": "seonsaengnim"
+            },
             "ru": {
               "translit": "uchitel’",
               "text": "учитель"
@@ -5580,6 +6139,7 @@
             "he": 4,
             "hi": 3,
             "ja_kana": 4,
+            "ko": 3,
             "ru": 7,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -5610,6 +6170,10 @@
               "kana": "がくせい",
               "romaji": "gakusei"
             },
+            "ko": {
+              "text": "학생",
+              "romanized": "haksaeng"
+            },
             "ru": {
               "translit": "uchenik",
               "text": "ученик"
@@ -5629,6 +6193,7 @@
             "he": 5,
             "hi": 2,
             "ja_kana": 4,
+            "ko": 2,
             "ru": 6,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -5659,6 +6224,10 @@
               "kana": "ほん",
               "romaji": "hon"
             },
+            "ko": {
+              "text": "책",
+              "romanized": "chaek"
+            },
             "ru": {
               "translit": "kniga",
               "text": "книга"
@@ -5678,6 +6247,7 @@
             "he": 3,
             "hi": 3,
             "ja_kana": 2,
+            "ko": 1,
             "ru": 5,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -5708,6 +6278,10 @@
               "kana": "ペン",
               "romaji": "pen"
             },
+            "ko": {
+              "text": "펜",
+              "romanized": "pen"
+            },
             "ru": {
               "translit": "ruchka",
               "text": "ручка"
@@ -5727,6 +6301,7 @@
             "he": 2,
             "hi": 3,
             "ja_kana": 2,
+            "ko": 1,
             "ru": 5,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -5757,6 +6332,10 @@
               "kana": "もじ",
               "romaji": "moji"
             },
+            "ko": {
+              "text": "글자",
+              "romanized": "geulja"
+            },
             "ru": {
               "translit": "bukva",
               "text": "буква"
@@ -5775,6 +6354,7 @@
             "he": 3,
             "hi": 3,
             "ja_kana": 2,
+            "ko": 2,
             "ru": 5,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -5805,6 +6385,10 @@
               "kana": "すうじ",
               "romaji": "sūji"
             },
+            "ko": {
+              "text": "숫자",
+              "romanized": "sutja"
+            },
             "ru": {
               "translit": "chislo",
               "text": "число"
@@ -5824,6 +6408,7 @@
             "he": 4,
             "hi": 2,
             "ja_kana": 3,
+            "ko": 2,
             "ru": 5,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -5854,6 +6439,10 @@
               "kana": "しつもん",
               "romaji": "shitsumon"
             },
+            "ko": {
+              "text": "질문",
+              "romanized": "jilmun"
+            },
             "ru": {
               "translit": "vopros",
               "text": "вопрос"
@@ -5873,6 +6462,7 @@
             "he": 4,
             "hi": 3,
             "ja_kana": 4,
+            "ko": 2,
             "ru": 6,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -5903,6 +6493,10 @@
               "kana": "かがく",
               "romaji": "kagaku"
             },
+            "ko": {
+              "text": "과학",
+              "romanized": "gwahak"
+            },
             "ru": {
               "translit": "nauka",
               "text": "наука"
@@ -5922,6 +6516,7 @@
             "he": 3,
             "hi": 3,
             "ja_kana": 3,
+            "ko": 2,
             "ru": 5,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -5952,6 +6547,10 @@
               "kana": "じゅぎょう",
               "romaji": "jugyō"
             },
+            "ko": {
+              "text": "수업",
+              "romanized": "sueop"
+            },
             "ru": {
               "translit": "urok",
               "text": "урок"
@@ -5971,6 +6570,7 @@
             "he": 5,
             "hi": 2,
             "ja_kana": 5,
+            "ko": 2,
             "ru": 4,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -6012,6 +6612,10 @@
               "kana": "うれしい",
               "romaji": "ureshii"
             },
+            "ko": {
+              "text": "행복하다",
+              "romanized": "haengbokada"
+            },
             "ru": {
               "translit": "schastlivyy",
               "text": "счастливый"
@@ -6031,6 +6635,7 @@
             "he": 3,
             "hi": 2,
             "ja_kana": 4,
+            "ko": 4,
             "ru": 10,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -6061,6 +6666,10 @@
               "kana": "かなしい",
               "romaji": "kanashii"
             },
+            "ko": {
+              "text": "슬프다",
+              "romanized": "seulpeuda"
+            },
             "ru": {
               "translit": "grustnyy",
               "text": "грустный"
@@ -6080,6 +6689,7 @@
             "he": 4,
             "hi": 3,
             "ja_kana": 4,
+            "ko": 3,
             "ru": 8,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -6110,6 +6720,10 @@
               "kana": "あい",
               "romaji": "ai"
             },
+            "ko": {
+              "text": "사랑",
+              "romanized": "sarang"
+            },
             "ru": {
               "translit": "lyubov’",
               "text": "любовь"
@@ -6129,6 +6743,7 @@
             "he": 4,
             "hi": 2,
             "ja_kana": 2,
+            "ko": 2,
             "ru": 6,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -6159,6 +6774,10 @@
               "kana": "きょうふ",
               "romaji": "kyōfu"
             },
+            "ko": {
+              "text": "두려움",
+              "romanized": "duryeoum"
+            },
             "ru": {
               "translit": "strakh",
               "text": "страх"
@@ -6177,6 +6796,7 @@
             "he": 3,
             "hi": 2,
             "ja_kana": 4,
+            "ko": 3,
             "ru": 5,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -6207,6 +6827,10 @@
               "kana": "おこった",
               "romaji": "okotta"
             },
+            "ko": {
+              "text": "화나다",
+              "romanized": "hwanada"
+            },
             "ru": {
               "translit": "serdityy",
               "text": "сердитый"
@@ -6226,6 +6850,7 @@
             "he": 4,
             "hi": 3,
             "ja_kana": 4,
+            "ko": 3,
             "ru": 8,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -6256,6 +6881,10 @@
               "kana": "つかれた",
               "romaji": "tsukareta"
             },
+            "ko": {
+              "text": "피곤하다",
+              "romanized": "pigonhada"
+            },
             "ru": {
               "translit": "ustalyy",
               "text": "усталый"
@@ -6274,6 +6903,7 @@
             "he": 4,
             "hi": 2,
             "ja_kana": 4,
+            "ko": 4,
             "ru": 7,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -6304,6 +6934,10 @@
               "kana": "しずか",
               "romaji": "shizuka"
             },
+            "ko": {
+              "text": "차분하다",
+              "romanized": "chabunhada"
+            },
             "ru": {
               "translit": "spokoynyy",
               "text": "спокойный"
@@ -6323,6 +6957,7 @@
             "he": 4,
             "hi": 2,
             "ja_kana": 3,
+            "ko": 4,
             "ru": 9,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -6353,6 +6988,10 @@
               "kana": "おどろき",
               "romaji": "odoroki"
             },
+            "ko": {
+              "text": "놀람",
+              "romanized": "nollam"
+            },
             "ru": {
               "translit": "syurpriz",
               "text": "сюрприз"
@@ -6372,6 +7011,7 @@
             "he": 5,
             "hi": 3,
             "ja_kana": 4,
+            "ko": 2,
             "ru": 7,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -6402,6 +7042,10 @@
               "kana": "きぼう",
               "romaji": "kibō"
             },
+            "ko": {
+              "text": "희망",
+              "romanized": "huimang"
+            },
             "ru": {
               "translit": "nadezhda",
               "text": "надежда"
@@ -6420,6 +7064,7 @@
             "he": 5,
             "hi": 2,
             "ja_kana": 3,
+            "ko": 2,
             "ru": 7,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -6450,6 +7095,10 @@
               "kana": "よろこび",
               "romaji": "yorokobi"
             },
+            "ko": {
+              "text": "기쁨",
+              "romanized": "gippeum"
+            },
             "ru": {
               "translit": "radost’",
               "text": "радость"
@@ -6469,6 +7118,7 @@
             "he": 4,
             "hi": 2,
             "ja_kana": 4,
+            "ko": 2,
             "ru": 7,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -6510,6 +7160,10 @@
               "kana": "シャツ",
               "romaji": "shatsu"
             },
+            "ko": {
+              "text": "셔츠",
+              "romanized": "syeocheu"
+            },
             "ru": {
               "translit": "rubashka",
               "text": "рубашка"
@@ -6529,6 +7183,7 @@
             "he": 5,
             "hi": 3,
             "ja_kana": 3,
+            "ko": 2,
             "ru": 7,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -6559,6 +7214,10 @@
               "kana": "ワンピース",
               "romaji": "wanpīsu"
             },
+            "ko": {
+              "text": "원피스",
+              "romanized": "wonpiseu"
+            },
             "ru": {
               "translit": "plat’ye",
               "text": "платье"
@@ -6578,6 +7237,7 @@
             "he": 4,
             "hi": 3,
             "ja_kana": 5,
+            "ko": 3,
             "ru": 6,
             "zh-Hans": 3,
             "zh-Hant": 3
@@ -6608,6 +7268,10 @@
               "kana": "くつ",
               "romaji": "kutsu"
             },
+            "ko": {
+              "text": "신발",
+              "romanized": "sinbal"
+            },
             "ru": {
               "translit": "botinok",
               "text": "ботинок"
@@ -6626,6 +7290,7 @@
             "he": 3,
             "hi": 2,
             "ja_kana": 2,
+            "ko": 2,
             "ru": 7,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -6656,6 +7321,10 @@
               "kana": "ぼうし",
               "romaji": "bōshi"
             },
+            "ko": {
+              "text": "모자",
+              "romanized": "moja"
+            },
             "ru": {
               "translit": "shlyapa",
               "text": "шляпа"
@@ -6674,6 +7343,7 @@
             "he": 4,
             "hi": 2,
             "ja_kana": 3,
+            "ko": 2,
             "ru": 5,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -6704,6 +7374,10 @@
               "kana": "コート",
               "romaji": "kōto"
             },
+            "ko": {
+              "text": "코트",
+              "romanized": "koteu"
+            },
             "ru": {
               "translit": "pal’to",
               "text": "пальто"
@@ -6722,6 +7396,7 @@
             "he": 4,
             "hi": 2,
             "ja_kana": 3,
+            "ko": 2,
             "ru": 6,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -6752,6 +7427,10 @@
               "kana": "ズボン",
               "romaji": "zubon"
             },
+            "ko": {
+              "text": "바지",
+              "romanized": "baji"
+            },
             "ru": {
               "translit": "bryuki",
               "text": "брюки"
@@ -6771,6 +7450,7 @@
             "he": 7,
             "hi": 2,
             "ja_kana": 3,
+            "ko": 2,
             "ru": 5,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -6801,6 +7481,10 @@
               "kana": "くつした",
               "romaji": "kutsushita"
             },
+            "ko": {
+              "text": "양말",
+              "romanized": "yangmal"
+            },
             "ru": {
               "translit": "nosok",
               "text": "носок"
@@ -6820,6 +7504,7 @@
             "he": 3,
             "hi": 2,
             "ja_kana": 4,
+            "ko": 2,
             "ru": 5,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -6850,6 +7535,10 @@
               "kana": "マフラー",
               "romaji": "mafurā"
             },
+            "ko": {
+              "text": "목도리",
+              "romanized": "mokdori"
+            },
             "ru": {
               "translit": "sharf",
               "text": "шарф"
@@ -6869,6 +7558,7 @@
             "he": 4,
             "hi": 4,
             "ja_kana": 4,
+            "ko": 3,
             "ru": 4,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -6899,6 +7589,10 @@
               "kana": "てぶくろ",
               "romaji": "tebukuro"
             },
+            "ko": {
+              "text": "장갑",
+              "romanized": "janggap"
+            },
             "ru": {
               "translit": "perchatka",
               "text": "перчатка"
@@ -6917,6 +7611,7 @@
             "he": 4,
             "hi": 3,
             "ja_kana": 4,
+            "ko": 2,
             "ru": 8,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -6947,6 +7642,10 @@
               "kana": "ボタン",
               "romaji": "botan"
             },
+            "ko": {
+              "text": "단추",
+              "romanized": "danchu"
+            },
             "ru": {
               "translit": "pugovitsa",
               "text": "пуговица"
@@ -6965,6 +7664,7 @@
             "he": 5,
             "hi": 3,
             "ja_kana": 3,
+            "ko": 2,
             "ru": 8,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -7006,6 +7706,10 @@
               "kana": "あめ",
               "romaji": "ame"
             },
+            "ko": {
+              "text": "비",
+              "romanized": "bi"
+            },
             "ru": {
               "translit": "dozhd’",
               "text": "дождь"
@@ -7024,6 +7728,7 @@
             "he": 3,
             "hi": 3,
             "ja_kana": 2,
+            "ko": 1,
             "ru": 5,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -7054,6 +7759,10 @@
               "kana": "ゆき",
               "romaji": "yuki"
             },
+            "ko": {
+              "text": "눈",
+              "romanized": "nun"
+            },
             "ru": {
               "translit": "sneg",
               "text": "снег"
@@ -7072,6 +7781,7 @@
             "he": 3,
             "hi": 2,
             "ja_kana": 2,
+            "ko": 1,
             "ru": 4,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -7102,6 +7812,10 @@
               "kana": "かぜ",
               "romaji": "kaze"
             },
+            "ko": {
+              "text": "바람",
+              "romanized": "baram"
+            },
             "ru": {
               "translit": "veter",
               "text": "ветер"
@@ -7121,6 +7835,7 @@
             "he": 3,
             "hi": 2,
             "ja_kana": 2,
+            "ko": 2,
             "ru": 5,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -7151,6 +7866,10 @@
               "kana": "くも",
               "romaji": "kumo"
             },
+            "ko": {
+              "text": "구름",
+              "romanized": "gureum"
+            },
             "ru": {
               "translit": "oblako",
               "text": "облако"
@@ -7170,6 +7889,7 @@
             "he": 3,
             "hi": 3,
             "ja_kana": 2,
+            "ko": 2,
             "ru": 6,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -7200,6 +7920,10 @@
               "kana": "あつい",
               "romaji": "atsui"
             },
+            "ko": {
+              "text": "덥다",
+              "romanized": "deopda"
+            },
             "ru": {
               "translit": "zharkiy",
               "text": "жаркий"
@@ -7219,6 +7943,7 @@
             "he": 2,
             "hi": 3,
             "ja_kana": 3,
+            "ko": 2,
             "ru": 6,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -7249,6 +7974,10 @@
               "kana": "さむい",
               "romaji": "samui"
             },
+            "ko": {
+              "text": "춥다",
+              "romanized": "chupda"
+            },
             "ru": {
               "translit": "kholodnyy",
               "text": "холодный"
@@ -7267,6 +7996,7 @@
             "he": 2,
             "hi": 2,
             "ja_kana": 3,
+            "ko": 2,
             "ru": 8,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -7297,6 +8027,10 @@
               "kana": "あらし",
               "romaji": "arashi"
             },
+            "ko": {
+              "text": "폭풍",
+              "romanized": "pokpung"
+            },
             "ru": {
               "translit": "burya",
               "text": "буря"
@@ -7316,6 +8050,7 @@
             "he": 4,
             "hi": 3,
             "ja_kana": 3,
+            "ko": 2,
             "ru": 4,
             "zh-Hans": 3,
             "zh-Hant": 3
@@ -7346,6 +8081,10 @@
               "kana": "きり",
               "romaji": "kiri"
             },
+            "ko": {
+              "text": "안개",
+              "romanized": "angae"
+            },
             "ru": {
               "translit": "tuman",
               "text": "туман"
@@ -7365,6 +8104,7 @@
             "he": 4,
             "hi": 3,
             "ja_kana": 2,
+            "ko": 2,
             "ru": 5,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -7395,6 +8135,10 @@
               "kana": "にじ",
               "romaji": "niji"
             },
+            "ko": {
+              "text": "무지개",
+              "romanized": "mujigae"
+            },
             "ru": {
               "translit": "raduga",
               "text": "радуга"
@@ -7413,6 +8157,7 @@
             "he": 3,
             "hi": 5,
             "ja_kana": 2,
+            "ko": 3,
             "ru": 6,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -7443,6 +8188,10 @@
               "kana": "てんき",
               "romaji": "tenki"
             },
+            "ko": {
+              "text": "날씨",
+              "romanized": "nalssi"
+            },
             "ru": {
               "translit": "pogoda",
               "text": "погода"
@@ -7462,6 +8211,7 @@
             "he": 8,
             "hi": 3,
             "ja_kana": 3,
+            "ko": 2,
             "ru": 6,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -7503,6 +8253,10 @@
               "kana": "たべる",
               "romaji": "taberu"
             },
+            "ko": {
+              "text": "먹다",
+              "romanized": "meokda"
+            },
             "ru": {
               "translit": "yest’",
               "text": "есть"
@@ -7521,6 +8275,7 @@
             "he": 5,
             "hi": 2,
             "ja_kana": 3,
+            "ko": 2,
             "ru": 4,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -7551,6 +8306,10 @@
               "kana": "のむ",
               "romaji": "nomu"
             },
+            "ko": {
+              "text": "마시다",
+              "romanized": "masida"
+            },
             "ru": {
               "translit": "pit’",
               "text": "пить"
@@ -7569,6 +8328,7 @@
             "he": 5,
             "hi": 2,
             "ja_kana": 2,
+            "ko": 3,
             "ru": 4,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -7599,6 +8359,10 @@
               "kana": "ねる",
               "romaji": "neru"
             },
+            "ko": {
+              "text": "자다",
+              "romanized": "jada"
+            },
             "ru": {
               "translit": "spat’",
               "text": "спать"
@@ -7618,6 +8382,7 @@
             "he": 5,
             "hi": 2,
             "ja_kana": 2,
+            "ko": 2,
             "ru": 5,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -7648,6 +8413,10 @@
               "kana": "いく",
               "romaji": "iku"
             },
+            "ko": {
+              "text": "가다",
+              "romanized": "gada"
+            },
             "ru": {
               "translit": "idti",
               "text": "идти"
@@ -7666,6 +8435,7 @@
             "he": 4,
             "hi": 2,
             "ja_kana": 2,
+            "ko": 2,
             "ru": 4,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -7696,6 +8466,10 @@
               "kana": "くる",
               "romaji": "kuru"
             },
+            "ko": {
+              "text": "오다",
+              "romanized": "oda"
+            },
             "ru": {
               "translit": "prikhodit’",
               "text": "приходить"
@@ -7715,6 +8489,7 @@
             "he": 4,
             "hi": 2,
             "ja_kana": 2,
+            "ko": 2,
             "ru": 9,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -7745,6 +8520,10 @@
               "kana": "みる",
               "romaji": "miru"
             },
+            "ko": {
+              "text": "보다",
+              "romanized": "boda"
+            },
             "ru": {
               "translit": "videt’",
               "text": "видеть"
@@ -7763,6 +8542,7 @@
             "he": 5,
             "hi": 3,
             "ja_kana": 2,
+            "ko": 2,
             "ru": 6,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -7793,6 +8573,10 @@
               "kana": "かく",
               "romaji": "kaku"
             },
+            "ko": {
+              "text": "쓰다",
+              "romanized": "sseuda"
+            },
             "ru": {
               "translit": "pisat’",
               "text": "писать"
@@ -7812,6 +8596,7 @@
             "he": 5,
             "hi": 3,
             "ja_kana": 2,
+            "ko": 2,
             "ru": 6,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -7842,6 +8627,10 @@
               "kana": "よむ",
               "romaji": "yomu"
             },
+            "ko": {
+              "text": "읽다",
+              "romanized": "ikda"
+            },
             "ru": {
               "translit": "chitat’",
               "text": "читать"
@@ -7861,6 +8650,7 @@
             "he": 5,
             "hi": 3,
             "ja_kana": 2,
+            "ko": 2,
             "ru": 6,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -7891,6 +8681,10 @@
               "kana": "はなす",
               "romaji": "hanasu"
             },
+            "ko": {
+              "text": "말하다",
+              "romanized": "malhada"
+            },
             "ru": {
               "translit": "govorit’",
               "text": "говорить"
@@ -7910,6 +8704,7 @@
             "he": 4,
             "hi": 3,
             "ja_kana": 3,
+            "ko": 3,
             "ru": 8,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -7940,6 +8735,10 @@
               "kana": "あそぶ",
               "romaji": "asobu"
             },
+            "ko": {
+              "text": "놀다",
+              "romanized": "nolda"
+            },
             "ru": {
               "translit": "igrat’",
               "text": "играть"
@@ -7958,6 +8757,7 @@
             "he": 4,
             "hi": 3,
             "ja_kana": 3,
+            "ko": 2,
             "ru": 6,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -7999,6 +8799,10 @@
               "kana": "にわ",
               "romaji": "niwa"
             },
+            "ko": {
+              "text": "정원",
+              "romanized": "jeongwon"
+            },
             "ru": {
               "translit": "sad",
               "text": "сад"
@@ -8018,6 +8822,7 @@
             "he": 4,
             "hi": 3,
             "ja_kana": 2,
+            "ko": 2,
             "ru": 3,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -8048,6 +8853,10 @@
               "kana": "たね",
               "romaji": "tane"
             },
+            "ko": {
+              "text": "씨앗",
+              "romanized": "ssiat"
+            },
             "ru": {
               "translit": "semya",
               "text": "семя"
@@ -8067,6 +8876,7 @@
             "he": 3,
             "hi": 2,
             "ja_kana": 2,
+            "ko": 2,
             "ru": 4,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -8097,6 +8907,10 @@
               "kana": "つち",
               "romaji": "tsuchi"
             },
+            "ko": {
+              "text": "흙",
+              "romanized": "heuk"
+            },
             "ru": {
               "translit": "pochva",
               "text": "почва"
@@ -8115,6 +8929,7 @@
             "he": 4,
             "hi": 2,
             "ja_kana": 2,
+            "ko": 1,
             "ru": 5,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -8145,6 +8960,10 @@
               "kana": "は",
               "romaji": "ha"
             },
+            "ko": {
+              "text": "잎",
+              "romanized": "ip"
+            },
             "ru": {
               "translit": "list",
               "text": "лист"
@@ -8164,6 +8983,7 @@
             "he": 3,
             "hi": 2,
             "ja_kana": 1,
+            "ko": 1,
             "ru": 4,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -8194,6 +9014,10 @@
               "kana": "ね",
               "romaji": "ne"
             },
+            "ko": {
+              "text": "뿌리",
+              "romanized": "ppuri"
+            },
             "ru": {
               "translit": "koren’",
               "text": "корень"
@@ -8212,6 +9036,7 @@
             "he": 4,
             "hi": 2,
             "ja_kana": 1,
+            "ko": 2,
             "ru": 6,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -8242,6 +9067,10 @@
               "kana": "バラ",
               "romaji": "bara"
             },
+            "ko": {
+              "text": "장미",
+              "romanized": "jangmi"
+            },
             "ru": {
               "translit": "roza",
               "text": "роза"
@@ -8260,6 +9089,7 @@
             "he": 3,
             "hi": 3,
             "ja_kana": 2,
+            "ko": 2,
             "ru": 4,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -8290,6 +9120,10 @@
               "kana": "くさ",
               "romaji": "kusa"
             },
+            "ko": {
+              "text": "풀",
+              "romanized": "pul"
+            },
             "ru": {
               "translit": "trava",
               "text": "трава"
@@ -8308,6 +9142,7 @@
             "he": 3,
             "hi": 2,
             "ja_kana": 2,
+            "ko": 1,
             "ru": 5,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -8338,6 +9173,10 @@
               "kana": "くだもの",
               "romaji": "kudamono"
             },
+            "ko": {
+              "text": "과일",
+              "romanized": "gwail"
+            },
             "ru": {
               "translit": "frukt",
               "text": "фрукт"
@@ -8356,6 +9195,7 @@
             "he": 3,
             "hi": 2,
             "ja_kana": 4,
+            "ko": 2,
             "ru": 5,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -8386,6 +9226,10 @@
               "kana": "やさい",
               "romaji": "yasai"
             },
+            "ko": {
+              "text": "채소",
+              "romanized": "chaeso"
+            },
             "ru": {
               "translit": "ovoshch",
               "text": "овощ"
@@ -8404,6 +9248,7 @@
             "he": 3,
             "hi": 2,
             "ja_kana": 3,
+            "ko": 2,
             "ru": 4,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -8434,6 +9279,10 @@
               "kana": "トマト",
               "romaji": "tomato"
             },
+            "ko": {
+              "text": "토마토",
+              "romanized": "tomato"
+            },
             "ru": {
               "translit": "pomidor",
               "text": "помидор"
@@ -8452,6 +9301,7 @@
             "he": 7,
             "hi": 4,
             "ja_kana": 3,
+            "ko": 3,
             "ru": 7,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -8493,6 +9343,10 @@
               "kana": "けいと",
               "romaji": "keito"
             },
+            "ko": {
+              "text": "털실",
+              "romanized": "teolsil"
+            },
             "ru": {
               "translit": "pryazha",
               "text": "пряжа"
@@ -8512,6 +9366,7 @@
             "he": 3,
             "hi": 2,
             "ja_kana": 3,
+            "ko": 2,
             "ru": 5,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -8542,6 +9397,10 @@
               "kana": "はり",
               "romaji": "hari"
             },
+            "ko": {
+              "text": "바늘",
+              "romanized": "baneul"
+            },
             "ru": {
               "translit": "spitsa",
               "text": "спица"
@@ -8561,6 +9420,7 @@
             "he": 3,
             "hi": 2,
             "ja_kana": 2,
+            "ko": 2,
             "ru": 5,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -8591,6 +9451,10 @@
               "kana": "かぎばり",
               "romaji": "kagibari"
             },
+            "ko": {
+              "text": "코바늘",
+              "romanized": "kobaneul"
+            },
             "ru": {
               "translit": "kryuchok",
               "text": "крючок"
@@ -8610,6 +9474,7 @@
             "he": 5,
             "hi": 3,
             "ja_kana": 4,
+            "ko": 3,
             "ru": 6,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -8640,6 +9505,10 @@
               "kana": "め",
               "romaji": "me"
             },
+            "ko": {
+              "text": "코",
+              "romanized": "ko"
+            },
             "ru": {
               "translit": "petlya",
               "text": "петля"
@@ -8659,6 +9528,7 @@
             "he": 5,
             "hi": 2,
             "ja_kana": 1,
+            "ko": 1,
             "ru": 5,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -8689,6 +9559,10 @@
               "kana": "セーター",
               "romaji": "sētā"
             },
+            "ko": {
+              "text": "스웨터",
+              "romanized": "seuweteo"
+            },
             "ru": {
               "translit": "sviter",
               "text": "свитер"
@@ -8707,6 +9581,7 @@
             "he": 5,
             "hi": 3,
             "ja_kana": 4,
+            "ko": 3,
             "ru": 6,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -8737,6 +9612,10 @@
               "kana": "あむ",
               "romaji": "amu"
             },
+            "ko": {
+              "text": "뜨다",
+              "romanized": "tteuda"
+            },
             "ru": {
               "translit": "vyazat’",
               "text": "вязать"
@@ -8756,6 +9635,7 @@
             "he": 5,
             "hi": 3,
             "ja_kana": 2,
+            "ko": 2,
             "ru": 6,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -8786,6 +9666,10 @@
               "kana": "あみず",
               "romaji": "amizu"
             },
+            "ko": {
+              "text": "도안",
+              "romanized": "doan"
+            },
             "ru": {
               "translit": "skhema",
               "text": "схема"
@@ -8805,6 +9689,7 @@
             "he": 5,
             "hi": 3,
             "ja_kana": 3,
+            "ko": 2,
             "ru": 5,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -8835,6 +9720,10 @@
               "kana": "いと",
               "romaji": "ito"
             },
+            "ko": {
+              "text": "실",
+              "romanized": "sil"
+            },
             "ru": {
               "translit": "nitka",
               "text": "нитка"
@@ -8854,6 +9743,7 @@
             "he": 3,
             "hi": 2,
             "ja_kana": 2,
+            "ko": 1,
             "ru": 5,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -8884,6 +9774,10 @@
               "kana": "はさみ",
               "romaji": "hasami"
             },
+            "ko": {
+              "text": "가위",
+              "romanized": "gawi"
+            },
             "ru": {
               "translit": "nozhnitsy",
               "text": "ножницы"
@@ -8902,6 +9796,7 @@
             "he": 7,
             "hi": 2,
             "ja_kana": 3,
+            "ko": 2,
             "ru": 7,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -8932,6 +9827,10 @@
               "kana": "もうふ",
               "romaji": "mōfu"
             },
+            "ko": {
+              "text": "담요",
+              "romanized": "damyo"
+            },
             "ru": {
               "translit": "odeyalo",
               "text": "одеяло"
@@ -8950,6 +9849,7 @@
             "he": 5,
             "hi": 3,
             "ja_kana": 3,
+            "ko": 2,
             "ru": 6,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -8991,6 +9891,10 @@
               "kana": "りょうりする",
               "romaji": "ryōri suru"
             },
+            "ko": {
+              "text": "요리하다",
+              "romanized": "yorihada"
+            },
             "ru": {
               "translit": "gotovit’",
               "text": "готовить"
@@ -9010,6 +9914,7 @@
             "he": 4,
             "hi": 3,
             "ja_kana": 6,
+            "ko": 4,
             "ru": 8,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -9040,6 +9945,10 @@
               "kana": "なべ",
               "romaji": "nabe"
             },
+            "ko": {
+              "text": "냄비",
+              "romanized": "naembi"
+            },
             "ru": {
               "translit": "kastryulya",
               "text": "кастрюля"
@@ -9059,6 +9968,7 @@
             "he": 3,
             "hi": 3,
             "ja_kana": 2,
+            "ko": 2,
             "ru": 8,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -9089,6 +9999,10 @@
               "kana": "ほうちょう",
               "romaji": "hōchō"
             },
+            "ko": {
+              "text": "칼",
+              "romanized": "kal"
+            },
             "ru": {
               "translit": "nozh",
               "text": "нож"
@@ -9107,6 +10021,7 @@
             "he": 4,
             "hi": 2,
             "ja_kana": 5,
+            "ko": 1,
             "ru": 3,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -9137,6 +10052,10 @@
               "kana": "スプーン",
               "romaji": "supūn"
             },
+            "ko": {
+              "text": "숟가락",
+              "romanized": "sutgarak"
+            },
             "ru": {
               "translit": "lozhka",
               "text": "ложка"
@@ -9155,6 +10074,7 @@
             "he": 2,
             "hi": 3,
             "ja_kana": 4,
+            "ko": 3,
             "ru": 5,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -9185,6 +10105,10 @@
               "kana": "フォーク",
               "romaji": "fōku"
             },
+            "ko": {
+              "text": "포크",
+              "romanized": "pokeu"
+            },
             "ru": {
               "translit": "vilka",
               "text": "вилка"
@@ -9203,6 +10127,7 @@
             "he": 4,
             "hi": 2,
             "ja_kana": 4,
+            "ko": 2,
             "ru": 5,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -9233,6 +10158,10 @@
               "kana": "さら",
               "romaji": "sara"
             },
+            "ko": {
+              "text": "접시",
+              "romanized": "jeopsi"
+            },
             "ru": {
               "translit": "tarelka",
               "text": "тарелка"
@@ -9252,6 +10181,7 @@
             "he": 4,
             "hi": 2,
             "ja_kana": 2,
+            "ko": 2,
             "ru": 7,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -9282,6 +10212,10 @@
               "kana": "オーブン",
               "romaji": "ōbun"
             },
+            "ko": {
+              "text": "오븐",
+              "romanized": "obeun"
+            },
             "ru": {
               "translit": "dukhovka",
               "text": "духовка"
@@ -9300,6 +10234,7 @@
             "he": 4,
             "hi": 3,
             "ja_kana": 4,
+            "ko": 2,
             "ru": 7,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -9330,6 +10265,10 @@
               "kana": "さとう",
               "romaji": "satō"
             },
+            "ko": {
+              "text": "설탕",
+              "romanized": "seoltang"
+            },
             "ru": {
               "translit": "sakhar",
               "text": "сахар"
@@ -9348,6 +10287,7 @@
             "he": 4,
             "hi": 2,
             "ja_kana": 3,
+            "ko": 2,
             "ru": 5,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -9378,6 +10318,10 @@
               "kana": "あぶら",
               "romaji": "abura"
             },
+            "ko": {
+              "text": "기름",
+              "romanized": "gireum"
+            },
             "ru": {
               "translit": "maslo",
               "text": "масло"
@@ -9396,6 +10340,7 @@
             "he": 3,
             "hi": 2,
             "ja_kana": 3,
+            "ko": 2,
             "ru": 5,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -9426,6 +10371,10 @@
               "kana": "レシピ",
               "romaji": "reshipi"
             },
+            "ko": {
+              "text": "요리법",
+              "romanized": "yoribeop"
+            },
             "ru": {
               "translit": "retsept",
               "text": "рецепт"
@@ -9445,6 +10394,7 @@
             "he": 5,
             "hi": 2,
             "ja_kana": 3,
+            "ko": 3,
             "ru": 6,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -9486,6 +10436,10 @@
               "kana": "おんがく",
               "romaji": "ongaku"
             },
+            "ko": {
+              "text": "음악",
+              "romanized": "eumak"
+            },
             "ru": {
               "translit": "muzyka",
               "text": "музыка"
@@ -9505,6 +10459,7 @@
             "he": 6,
             "hi": 3,
             "ja_kana": 4,
+            "ko": 2,
             "ru": 6,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -9535,6 +10490,10 @@
               "kana": "うた",
               "romaji": "uta"
             },
+            "ko": {
+              "text": "노래",
+              "romanized": "norae"
+            },
             "ru": {
               "translit": "pesnya",
               "text": "песня"
@@ -9553,6 +10512,7 @@
             "he": 3,
             "hi": 2,
             "ja_kana": 2,
+            "ko": 2,
             "ru": 5,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -9583,6 +10543,10 @@
               "kana": "うたう",
               "romaji": "utau"
             },
+            "ko": {
+              "text": "노래하다",
+              "romanized": "noraehada"
+            },
             "ru": {
               "translit": "pet’",
               "text": "петь"
@@ -9601,6 +10565,7 @@
             "he": 4,
             "hi": 2,
             "ja_kana": 3,
+            "ko": 4,
             "ru": 4,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -9631,6 +10596,10 @@
               "kana": "たいこ",
               "romaji": "taiko"
             },
+            "ko": {
+              "text": "북",
+              "romanized": "buk"
+            },
             "ru": {
               "translit": "baraban",
               "text": "барабан"
@@ -9649,6 +10618,7 @@
             "he": 3,
             "hi": 2,
             "ja_kana": 3,
+            "ko": 1,
             "ru": 7,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -9679,6 +10649,10 @@
               "kana": "ギター",
               "romaji": "gitā"
             },
+            "ko": {
+              "text": "기타",
+              "romanized": "gita"
+            },
             "ru": {
               "translit": "gitara",
               "text": "гитара"
@@ -9697,6 +10671,7 @@
             "he": 5,
             "hi": 3,
             "ja_kana": 3,
+            "ko": 2,
             "ru": 6,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -9727,6 +10702,10 @@
               "kana": "ピアノ",
               "romaji": "piano"
             },
+            "ko": {
+              "text": "피아노",
+              "romanized": "piano"
+            },
             "ru": {
               "translit": "pianino",
               "text": "пианино"
@@ -9746,6 +10725,7 @@
             "he": 5,
             "hi": 3,
             "ja_kana": 3,
+            "ko": 3,
             "ru": 7,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -9776,6 +10756,10 @@
               "kana": "おんぷ",
               "romaji": "onpu"
             },
+            "ko": {
+              "text": "음표",
+              "romanized": "eumpyo"
+            },
             "ru": {
               "translit": "nota",
               "text": "нота"
@@ -9794,6 +10778,7 @@
             "he": 2,
             "hi": 2,
             "ja_kana": 3,
+            "ko": 2,
             "ru": 4,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -9824,6 +10809,10 @@
               "kana": "ダンス",
               "romaji": "dansu"
             },
+            "ko": {
+              "text": "춤",
+              "romanized": "chum"
+            },
             "ru": {
               "translit": "tanets",
               "text": "танец"
@@ -9842,6 +10831,7 @@
             "he": 5,
             "hi": 2,
             "ja_kana": 3,
+            "ko": 1,
             "ru": 5,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -9872,6 +10862,10 @@
               "kana": "こえ",
               "romaji": "koe"
             },
+            "ko": {
+              "text": "목소리",
+              "romanized": "moksori"
+            },
             "ru": {
               "translit": "golos",
               "text": "голос"
@@ -9891,6 +10885,7 @@
             "he": 3,
             "hi": 3,
             "ja_kana": 2,
+            "ko": 3,
             "ru": 5,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -9921,6 +10916,10 @@
               "kana": "ふえ",
               "romaji": "fue"
             },
+            "ko": {
+              "text": "플루트",
+              "romanized": "peulluteu"
+            },
             "ru": {
               "translit": "fleyta",
               "text": "флейта"
@@ -9939,6 +10938,7 @@
             "he": 4,
             "hi": 3,
             "ja_kana": 2,
+            "ko": 3,
             "ru": 6,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -9980,6 +10980,10 @@
               "kana": "ボール",
               "romaji": "bōru"
             },
+            "ko": {
+              "text": "공",
+              "romanized": "gong"
+            },
             "ru": {
               "translit": "myach",
               "text": "мяч"
@@ -9998,6 +11002,7 @@
             "he": 4,
             "hi": 2,
             "ja_kana": 3,
+            "ko": 1,
             "ru": 3,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -10028,6 +11033,10 @@
               "kana": "サッカー",
               "romaji": "sakkā"
             },
+            "ko": {
+              "text": "축구",
+              "romanized": "chukgu"
+            },
             "ru": {
               "translit": "futbol",
               "text": "футбол"
@@ -10046,6 +11055,7 @@
             "he": 6,
             "hi": 4,
             "ja_kana": 4,
+            "ko": 2,
             "ru": 6,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -10076,6 +11086,10 @@
               "kana": "はしる",
               "romaji": "hashiru"
             },
+            "ko": {
+              "text": "달리다",
+              "romanized": "dallida"
+            },
             "ru": {
               "translit": "begat’",
               "text": "бегать"
@@ -10094,6 +11108,7 @@
             "he": 4,
             "hi": 3,
             "ja_kana": 3,
+            "ko": 3,
             "ru": 6,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -10124,6 +11139,10 @@
               "kana": "およぐ",
               "romaji": "oyogu"
             },
+            "ko": {
+              "text": "수영하다",
+              "romanized": "suyeonghada"
+            },
             "ru": {
               "translit": "plavat’",
               "text": "плавать"
@@ -10142,6 +11161,7 @@
             "he": 5,
             "hi": 3,
             "ja_kana": 3,
+            "ko": 4,
             "ru": 7,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -10172,6 +11192,10 @@
               "kana": "チーム",
               "romaji": "chīmu"
             },
+            "ko": {
+              "text": "팀",
+              "romanized": "tim"
+            },
             "ru": {
               "translit": "komanda",
               "text": "команда"
@@ -10191,6 +11215,7 @@
             "he": 5,
             "hi": 2,
             "ja_kana": 3,
+            "ko": 1,
             "ru": 7,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -10221,6 +11246,10 @@
               "kana": "しあい",
               "romaji": "shiai"
             },
+            "ko": {
+              "text": "경기",
+              "romanized": "gyeonggi"
+            },
             "ru": {
               "translit": "match",
               "text": "матч"
@@ -10240,6 +11269,7 @@
             "he": 4,
             "hi": 2,
             "ja_kana": 3,
+            "ko": 2,
             "ru": 4,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -10270,6 +11300,10 @@
               "kana": "かつ",
               "romaji": "katsu"
             },
+            "ko": {
+              "text": "이기다",
+              "romanized": "igida"
+            },
             "ru": {
               "translit": "vyigrat’",
               "text": "выиграть"
@@ -10289,6 +11323,7 @@
             "he": 4,
             "hi": 3,
             "ja_kana": 2,
+            "ko": 3,
             "ru": 8,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -10319,6 +11354,10 @@
               "kana": "じてんしゃ",
               "romaji": "jitensha"
             },
+            "ko": {
+              "text": "자전거",
+              "romanized": "jajeongeo"
+            },
             "ru": {
               "translit": "velosiped",
               "text": "велосипед"
@@ -10338,6 +11377,7 @@
             "he": 7,
             "hi": 4,
             "ja_kana": 5,
+            "ko": 3,
             "ru": 9,
             "zh-Hans": 3,
             "zh-Hant": 3
@@ -10368,6 +11408,10 @@
               "kana": "とぶ",
               "romaji": "tobu"
             },
+            "ko": {
+              "text": "뛰다",
+              "romanized": "ttwida"
+            },
             "ru": {
               "translit": "prygat’",
               "text": "прыгать"
@@ -10386,6 +11430,7 @@
             "he": 5,
             "hi": 3,
             "ja_kana": 2,
+            "ko": 2,
             "ru": 7,
             "zh-Hans": 1,
             "zh-Hant": 1
@@ -10416,6 +11461,10 @@
               "kana": "ゴール",
               "romaji": "gōru"
             },
+            "ko": {
+              "text": "골",
+              "romanized": "gol"
+            },
             "ru": {
               "translit": "gol",
               "text": "гол"
@@ -10435,6 +11484,7 @@
             "he": 3,
             "hi": 2,
             "ja_kana": 3,
+            "ko": 1,
             "ru": 3,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -10476,6 +11526,10 @@
               "kana": "わくせい",
               "romaji": "wakusei"
             },
+            "ko": {
+              "text": "행성",
+              "romanized": "haengseong"
+            },
             "ru": {
               "translit": "planeta",
               "text": "планета"
@@ -10494,6 +11548,7 @@
             "he": 7,
             "hi": 2,
             "ja_kana": 4,
+            "ko": 2,
             "ru": 7,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -10524,6 +11579,10 @@
               "kana": "すいせい",
               "romaji": "suisei"
             },
+            "ko": {
+              "text": "혜성",
+              "romanized": "hyeseong"
+            },
             "ru": {
               "translit": "kometa",
               "text": "комета"
@@ -10542,6 +11601,7 @@
             "he": 4,
             "hi": 4,
             "ja_kana": 4,
+            "ko": 2,
             "ru": 6,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -10572,6 +11632,10 @@
               "kana": "ぎんが",
               "romaji": "ginga"
             },
+            "ko": {
+              "text": "은하",
+              "romanized": "eunha"
+            },
             "ru": {
               "translit": "galaktika",
               "text": "галактика"
@@ -10590,6 +11654,7 @@
             "he": 6,
             "hi": 5,
             "ja_kana": 3,
+            "ko": 2,
             "ru": 9,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -10620,6 +11685,10 @@
               "kana": "ぼうえんきょう",
               "romaji": "bōenkyō"
             },
+            "ko": {
+              "text": "망원경",
+              "romanized": "mangwongyeong"
+            },
             "ru": {
               "translit": "teleskop",
               "text": "телескоп"
@@ -10639,6 +11708,7 @@
             "he": 6,
             "hi": 4,
             "ja_kana": 7,
+            "ko": 3,
             "ru": 8,
             "zh-Hans": 3,
             "zh-Hant": 3
@@ -10669,6 +11739,10 @@
               "kana": "うちゅう",
               "romaji": "uchū"
             },
+            "ko": {
+              "text": "우주",
+              "romanized": "uju"
+            },
             "ru": {
               "translit": "kosmos",
               "text": "космос"
@@ -10687,6 +11761,7 @@
             "he": 3,
             "hi": 4,
             "ja_kana": 4,
+            "ko": 2,
             "ru": 6,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -10717,6 +11792,10 @@
               "kana": "ちきゅう",
               "romaji": "chikyū"
             },
+            "ko": {
+              "text": "지구",
+              "romanized": "jigu"
+            },
             "ru": {
               "translit": "Zemlya",
               "text": "Земля"
@@ -10735,6 +11814,7 @@
             "he": 8,
             "hi": 2,
             "ja_kana": 4,
+            "ko": 2,
             "ru": 5,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -10765,6 +11845,10 @@
               "kana": "かせい",
               "romaji": "kasei"
             },
+            "ko": {
+              "text": "화성",
+              "romanized": "hwaseong"
+            },
             "ru": {
               "translit": "Mars",
               "text": "Марс"
@@ -10783,6 +11867,7 @@
             "he": 5,
             "hi": 3,
             "ja_kana": 3,
+            "ko": 2,
             "ru": 4,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -10813,6 +11898,10 @@
               "kana": "きどう",
               "romaji": "kidō"
             },
+            "ko": {
+              "text": "궤도",
+              "romanized": "gwedo"
+            },
             "ru": {
               "translit": "orbita",
               "text": "орбита"
@@ -10832,6 +11921,7 @@
             "he": 5,
             "hi": 2,
             "ja_kana": 3,
+            "ko": 2,
             "ru": 6,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -10862,6 +11952,10 @@
               "kana": "にっしょく",
               "romaji": "nisshoku"
             },
+            "ko": {
+              "text": "일식",
+              "romanized": "ilsik"
+            },
             "ru": {
               "translit": "zatmeniye",
               "text": "затмение"
@@ -10880,6 +11974,7 @@
             "he": 5,
             "hi": 3,
             "ja_kana": 5,
+            "ko": 2,
             "ru": 8,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -10910,6 +12005,10 @@
               "kana": "せいざ",
               "romaji": "seiza"
             },
+            "ko": {
+              "text": "별자리",
+              "romanized": "byeoljari"
+            },
             "ru": {
               "translit": "sozvezdiye",
               "text": "созвездие"
@@ -10928,6 +12027,7 @@
             "he": 11,
             "hi": 5,
             "ja_kana": 3,
+            "ko": 3,
             "ru": 9,
             "zh-Hans": 2,
             "zh-Hant": 2
@@ -12142,6 +13242,578 @@
           "fr": "poisson"
         },
         "romaji": "sakana"
+      }
+    ],
+    "ko": [
+      {
+        "text": "아이",
+        "letters": 2,
+        "meaning": {
+          "en": "child",
+          "es": "niño",
+          "fr": "enfant"
+        },
+        "romanized": "ai"
+      },
+      {
+        "text": "야구",
+        "letters": 2,
+        "meaning": {
+          "en": "baseball",
+          "es": "béisbol",
+          "fr": "baseball"
+        },
+        "romanized": "yagu"
+      },
+      {
+        "text": "회사",
+        "letters": 2,
+        "meaning": {
+          "en": "company",
+          "es": "empresa",
+          "fr": "entreprise"
+        },
+        "romanized": "hoesa"
+      },
+      {
+        "text": "요리",
+        "letters": 2,
+        "meaning": {
+          "en": "cooking",
+          "es": "cocina",
+          "fr": "cuisine"
+        },
+        "romanized": "yori"
+      },
+      {
+        "text": "개미",
+        "letters": 2,
+        "meaning": {
+          "en": "ant",
+          "es": "hormiga",
+          "fr": "fourmi"
+        },
+        "romanized": "gaemi"
+      },
+      {
+        "text": "노래",
+        "letters": 2,
+        "meaning": {
+          "en": "song",
+          "es": "canción",
+          "fr": "chanson"
+        },
+        "romanized": "norae"
+      },
+      {
+        "text": "돼지",
+        "letters": 2,
+        "meaning": {
+          "en": "pig",
+          "es": "cerdo",
+          "fr": "cochon"
+        },
+        "romanized": "dwaeji"
+      },
+      {
+        "text": "시계",
+        "letters": 2,
+        "meaning": {
+          "en": "clock, watch",
+          "es": "reloj",
+          "fr": "horloge, montre"
+        },
+        "romanized": "sigye"
+      },
+      {
+        "text": "구두",
+        "letters": 2,
+        "meaning": {
+          "en": "(leather) shoes",
+          "es": "zapatos",
+          "fr": "chaussures (de ville)"
+        },
+        "romanized": "gudu"
+      },
+      {
+        "text": "의자",
+        "letters": 2,
+        "meaning": {
+          "en": "chair",
+          "es": "silla",
+          "fr": "chaise"
+        },
+        "romanized": "uija"
+      },
+      {
+        "text": "사람",
+        "letters": 2,
+        "meaning": {
+          "en": "person",
+          "es": "persona",
+          "fr": "personne"
+        },
+        "romanized": "saram"
+      },
+      {
+        "text": "사과",
+        "letters": 2,
+        "meaning": {
+          "en": "apple",
+          "es": "manzana",
+          "fr": "pomme"
+        },
+        "romanized": "sagwa"
+      },
+      {
+        "text": "두부",
+        "letters": 2,
+        "meaning": {
+          "en": "tofu",
+          "es": "tofu",
+          "fr": "tofu"
+        },
+        "romanized": "dubu"
+      },
+      {
+        "text": "아빠",
+        "letters": 2,
+        "meaning": {
+          "en": "dad",
+          "es": "papá",
+          "fr": "papa"
+        },
+        "romanized": "appa"
+      },
+      {
+        "text": "오빠",
+        "letters": 2,
+        "meaning": {
+          "en": "older brother (of a girl)",
+          "es": "hermano mayor (de una chica)",
+          "fr": "grand frère (d'une fille)"
+        },
+        "romanized": "oppa"
+      },
+      {
+        "text": "수박",
+        "letters": 2,
+        "meaning": {
+          "en": "watermelon",
+          "es": "sandía",
+          "fr": "pastèque"
+        },
+        "romanized": "subak"
+      },
+      {
+        "text": "친구",
+        "letters": 2,
+        "meaning": {
+          "en": "friend",
+          "es": "amigo",
+          "fr": "ami"
+        },
+        "romanized": "chingu"
+      },
+      {
+        "text": "김치",
+        "letters": 2,
+        "meaning": {
+          "en": "kimchi",
+          "es": "kimchi",
+          "fr": "kimchi"
+        },
+        "romanized": "gimchi"
+      },
+      {
+        "text": "이름",
+        "letters": 2,
+        "meaning": {
+          "en": "name",
+          "es": "nombre",
+          "fr": "nom"
+        },
+        "romanized": "ireum"
+      },
+      {
+        "text": "토끼",
+        "letters": 2,
+        "meaning": {
+          "en": "rabbit",
+          "es": "conejo",
+          "fr": "lapin"
+        },
+        "romanized": "tokki"
+      },
+      {
+        "text": "가방",
+        "letters": 2,
+        "meaning": {
+          "en": "bag",
+          "es": "bolso",
+          "fr": "sac"
+        },
+        "romanized": "gabang"
+      },
+      {
+        "text": "한국",
+        "letters": 2,
+        "meaning": {
+          "en": "Korea",
+          "es": "Corea",
+          "fr": "Corée"
+        },
+        "romanized": "hanguk"
+      },
+      {
+        "text": "사랑",
+        "letters": 2,
+        "meaning": {
+          "en": "love",
+          "es": "amor",
+          "fr": "amour"
+        },
+        "romanized": "sarang"
+      },
+      {
+        "text": "찌개",
+        "letters": 2,
+        "meaning": {
+          "en": "stew",
+          "es": "guiso",
+          "fr": "ragoût"
+        },
+        "romanized": "jjigae"
+      },
+      {
+        "text": "학교",
+        "letters": 2,
+        "meaning": {
+          "en": "school",
+          "es": "escuela",
+          "fr": "école"
+        },
+        "romanized": "hakgyo"
+      },
+      {
+        "text": "나비",
+        "letters": 2,
+        "meaning": {
+          "en": "butterfly",
+          "es": "mariposa",
+          "fr": "papillon"
+        },
+        "romanized": "nabi"
+      },
+      {
+        "text": "거미",
+        "letters": 2,
+        "meaning": {
+          "en": "spider",
+          "es": "araña",
+          "fr": "araignée"
+        },
+        "romanized": "geomi"
+      },
+      {
+        "text": "피자",
+        "letters": 2,
+        "meaning": {
+          "en": "pizza",
+          "es": "pizza",
+          "fr": "pizza"
+        },
+        "romanized": "pija"
+      },
+      {
+        "text": "머리",
+        "letters": 2,
+        "meaning": {
+          "en": "head; hair",
+          "es": "cabeza; pelo",
+          "fr": "tête ; cheveux"
+        },
+        "romanized": "meori"
+      },
+      {
+        "text": "고기",
+        "letters": 2,
+        "meaning": {
+          "en": "meat",
+          "es": "carne",
+          "fr": "viande"
+        },
+        "romanized": "gogi"
+      },
+      {
+        "text": "모자",
+        "letters": 2,
+        "meaning": {
+          "en": "hat",
+          "es": "sombrero",
+          "fr": "chapeau"
+        },
+        "romanized": "moja"
+      },
+      {
+        "text": "사자",
+        "letters": 2,
+        "meaning": {
+          "en": "lion",
+          "es": "león",
+          "fr": "lion"
+        },
+        "romanized": "saja"
+      },
+      {
+        "text": "바지",
+        "letters": 2,
+        "meaning": {
+          "en": "trousers",
+          "es": "pantalón",
+          "fr": "pantalon"
+        },
+        "romanized": "baji"
+      },
+      {
+        "text": "아기",
+        "letters": 2,
+        "meaning": {
+          "en": "baby",
+          "es": "bebé",
+          "fr": "bébé"
+        },
+        "romanized": "agi"
+      },
+      {
+        "text": "가구",
+        "letters": 2,
+        "meaning": {
+          "en": "furniture",
+          "es": "muebles",
+          "fr": "meubles"
+        },
+        "romanized": "gagu"
+      },
+      {
+        "text": "나라",
+        "letters": 2,
+        "meaning": {
+          "en": "country",
+          "es": "país",
+          "fr": "pays"
+        },
+        "romanized": "nara"
+      },
+      {
+        "text": "오이",
+        "letters": 2,
+        "meaning": {
+          "en": "cucumber",
+          "es": "pepino",
+          "fr": "concombre"
+        },
+        "romanized": "oi"
+      },
+      {
+        "text": "바다",
+        "letters": 2,
+        "meaning": {
+          "en": "sea",
+          "es": "mar",
+          "fr": "mer"
+        },
+        "romanized": "bada"
+      },
+      {
+        "text": "우유",
+        "letters": 2,
+        "meaning": {
+          "en": "milk",
+          "es": "leche",
+          "fr": "lait"
+        },
+        "romanized": "uyu"
+      },
+      {
+        "text": "나무",
+        "letters": 2,
+        "meaning": {
+          "en": "tree",
+          "es": "árbol",
+          "fr": "arbre"
+        },
+        "romanized": "namu"
+      },
+      {
+        "text": "우리",
+        "letters": 2,
+        "meaning": {
+          "en": "we",
+          "es": "nosotros",
+          "fr": "nous"
+        },
+        "romanized": "uri"
+      },
+      {
+        "text": "여자",
+        "letters": 2,
+        "meaning": {
+          "en": "woman",
+          "es": "mujer",
+          "fr": "femme"
+        },
+        "romanized": "yeoja"
+      },
+      {
+        "text": "하나",
+        "letters": 2,
+        "meaning": {
+          "en": "one",
+          "es": "uno",
+          "fr": "un"
+        },
+        "romanized": "hana"
+      },
+      {
+        "text": "포도",
+        "letters": 2,
+        "meaning": {
+          "en": "grapes",
+          "es": "uvas",
+          "fr": "raisin"
+        },
+        "romanized": "podo"
+      },
+      {
+        "text": "지도",
+        "letters": 2,
+        "meaning": {
+          "en": "map",
+          "es": "mapa",
+          "fr": "carte"
+        },
+        "romanized": "jido"
+      },
+      {
+        "text": "치마",
+        "letters": 2,
+        "meaning": {
+          "en": "skirt",
+          "es": "falda",
+          "fr": "jupe"
+        },
+        "romanized": "chima"
+      },
+      {
+        "text": "커피",
+        "letters": 2,
+        "meaning": {
+          "en": "coffee",
+          "es": "café",
+          "fr": "café"
+        },
+        "romanized": "keopi"
+      },
+      {
+        "text": "기차",
+        "letters": 2,
+        "meaning": {
+          "en": "train",
+          "es": "tren",
+          "fr": "train"
+        },
+        "romanized": "gicha"
+      },
+      {
+        "text": "누나",
+        "letters": 2,
+        "meaning": {
+          "en": "older sister (of a boy)",
+          "es": "hermana mayor (de un chico)",
+          "fr": "grande sœur (d'un garçon)"
+        },
+        "romanized": "nuna"
+      },
+      {
+        "text": "그림",
+        "letters": 2,
+        "meaning": {
+          "en": "picture, drawing",
+          "es": "dibujo, imagen",
+          "fr": "dessin, image"
+        },
+        "romanized": "geurim"
+      },
+      {
+        "text": "오리",
+        "letters": 2,
+        "meaning": {
+          "en": "duck",
+          "es": "pato",
+          "fr": "canard"
+        },
+        "romanized": "ori"
+      },
+      {
+        "text": "토마토",
+        "letters": 3,
+        "meaning": {
+          "en": "tomato",
+          "es": "tomate",
+          "fr": "tomate"
+        },
+        "romanized": "tomato"
+      },
+      {
+        "text": "바나나",
+        "letters": 3,
+        "meaning": {
+          "en": "banana",
+          "es": "plátano",
+          "fr": "banane"
+        },
+        "romanized": "banana"
+      },
+      {
+        "text": "어머니",
+        "letters": 3,
+        "meaning": {
+          "en": "mother",
+          "es": "madre",
+          "fr": "mère"
+        },
+        "romanized": "eomeoni"
+      },
+      {
+        "text": "비싸다",
+        "letters": 3,
+        "meaning": {
+          "en": "expensive",
+          "es": "caro",
+          "fr": "cher"
+        },
+        "romanized": "bissada"
+      },
+      {
+        "text": "아버지",
+        "letters": 3,
+        "meaning": {
+          "en": "father",
+          "es": "padre",
+          "fr": "père"
+        },
+        "romanized": "abeoji"
+      },
+      {
+        "text": "고구마",
+        "letters": 3,
+        "meaning": {
+          "en": "sweet potato",
+          "es": "batata",
+          "fr": "patate douce"
+        },
+        "romanized": "goguma"
       }
     ],
     "ru": [

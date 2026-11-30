@@ -48,7 +48,7 @@ class Profile {
     this.settings = const {},
   });
 
-  /// First-run defaults: en/fr/es known, the seven default targets, adult.
+  /// First-run defaults: en/fr/es known, the eight default targets, adult.
   factory Profile.defaults() => const Profile(
         knownLanguages: DefaultSelection.knownLanguages,
         targetScripts: DefaultSelection.targetScripts,

@@ -1,0 +1,35 @@
+-- Korean short words (2–3 syllable blocks) for the word tier, shared by
+-- gen/hangul.lua (their blocks become items) and gen/domains.lua (short_words.ko).
+-- word, Revised Romanization (pronunciation-based: 학교 hakgyo), meaning.
+local function M(en, fr, es) return { en = en, fr = fr, es = es } end
+return {
+ {'아이','ai',M('child','enfant','niño')},{'오이','oi',M('cucumber','concombre','pepino')},
+ {'우유','uyu',M('milk','lait','leche')},{'나무','namu',M('tree','arbre','árbol')},
+ {'나라','nara',M('country','pays','país')},{'바다','bada',M('sea','mer','mar')},
+ {'가구','gagu',M('furniture','meubles','muebles')},{'고기','gogi',M('meat','viande','carne')},
+ {'머리','meori',M('head; hair','tête ; cheveux','cabeza; pelo')},{'모자','moja',M('hat','chapeau','sombrero')},
+ {'바지','baji',M('trousers','pantalon','pantalón')},{'사자','saja',M('lion','lion','león')},
+ {'아기','agi',M('baby','bébé','bebé')},{'여자','yeoja',M('woman','femme','mujer')},
+ {'지도','jido',M('map','carte','mapa')},{'하나','hana',M('one','un','uno')},
+ {'누나','nuna',M('older sister (of a boy)','grande sœur (d\'un garçon)','hermana mayor (de un chico)')},
+ {'오리','ori',M('duck','canard','pato')},{'기차','gicha',M('train','train','tren')},
+ {'치마','chima',M('skirt','jupe','falda')},{'포도','podo',M('grapes','raisin','uvas')},
+ {'커피','keopi',M('coffee','café','café')},{'토마토','tomato',M('tomato','tomate','tomate')},
+ {'피자','pija',M('pizza','pizza','pizza')},{'우리','uri',M('we','nous','nosotros')},
+ {'나비','nabi',M('butterfly','papillon','mariposa')},{'두부','dubu',M('tofu','tofu','tofu')},
+ {'구두','gudu',M('(leather) shoes','chaussures (de ville)','zapatos')},{'거미','geomi',M('spider','araignée','araña')},
+ {'어머니','eomeoni',M('mother','mère','madre')},{'아버지','abeoji',M('father','père','padre')},
+ {'고구마','goguma',M('sweet potato','patate douce','batata')},{'바나나','banana',M('banana','banane','plátano')},
+ {'사과','sagwa',M('apple','pomme','manzana')},{'시계','sigye',M('clock, watch','horloge, montre','reloj')},
+ {'의자','uija',M('chair','chaise','silla')},{'돼지','dwaeji',M('pig','cochon','cerdo')},
+ {'회사','hoesa',M('company','entreprise','empresa')},{'야구','yagu',M('baseball','baseball','béisbol')},
+ {'요리','yori',M('cooking','cuisine','cocina')},{'개미','gaemi',M('ant','fourmi','hormiga')},
+ {'노래','norae',M('song','chanson','canción')},{'아빠','appa',M('dad','papa','papá')},
+ {'토끼','tokki',M('rabbit','lapin','conejo')},{'오빠','oppa',M('older brother (of a girl)','grand frère (d\'une fille)','hermano mayor (de una chica)')},
+ {'찌개','jjigae',M('stew','ragoût','guiso')},{'비싸다','bissada',M('expensive','cher','caro')},
+ {'학교','hakgyo',M('school','école','escuela')},{'한국','hanguk',M('Korea','Corée','Corea')},
+ {'사랑','sarang',M('love','amour','amor')},{'가방','gabang',M('bag','sac','bolso')},
+ {'친구','chingu',M('friend','ami','amigo')},{'수박','subak',M('watermelon','pastèque','sandía')},
+ {'김치','gimchi',M('kimchi','kimchi','kimchi')},{'이름','ireum',M('name','nom','nombre')},
+ {'사람','saram',M('person','personne','persona')},{'그림','geurim',M('picture, drawing','dessin, image','dibujo, imagen')},
+}

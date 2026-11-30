@@ -52,6 +52,11 @@
       "file": "deva-hi.json"
     },
     {
+      "id": "hang-ko",
+      "kind": "script",
+      "file": "hang-ko.json"
+    },
+    {
       "id": "domains",
       "kind": "domains",
       "file": "domains.json"
