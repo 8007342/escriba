@@ -159,6 +159,7 @@ class _CircledState extends State<Circled> with SingleTickerProviderStateMixin {
   Widget build(BuildContext context) {
     final s = stableSeed(widget.seed);
     return Semantics(
+      identifier: semanticsIdOf(widget.key),
       selected: widget.selected,
       button: true,
       label: widget.semanticLabel,

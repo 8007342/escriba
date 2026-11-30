@@ -219,6 +219,52 @@ Practice SHALL run in rounds of 30 cards for adults (12 for children). At the en
 - **WHEN** a learner finishes a round of 30 cards
 - **THEN** the page shows the round's summary and an "another round" box, and ticking it shows the next card
 
+### Requirement: Practice run
+A practice run SHALL last from its first card until the learner starts it over, the targets change or the app restarts, its rounds included. It SHALL keep a tally of its cards: script, kind, verdict and pace.
+
+#### Scenario: Rounds in one run
+- **WHEN** the learner ticks "another round"
+- **THEN** the run goes on with round 2 and its tally keeps the first round's cards
+
+### Requirement: Run start page
+The run's first page SHALL list its settings: the scripts it practises (in turn, or the pinned one), where the learner started in each (the "Where do you start?" choice and what placement found), the round length with the round in progress and the cards so far, and how attempts are checked (automatically with its pace, or by the tick).
+
+#### Scenario: Settings shown
+- **WHEN** a learner practising Cyrillic and Arabic opens "start"
+- **THEN** the page lists both scripts, their starting points, "rounds of 30 cards" and the checking pace
+
+### Requirement: Starting a run over
+The run's first page SHALL offer "start this run over", a destructive action under the notepad-shell rule: cross it out, then tick "yes, really". It SHALL begin a new session at round 1 with an empty tally and turn to its first card, keeping learned items, reviews, proficiency and preferences.
+
+#### Scenario: Starting over
+- **WHEN** the learner crosses out "start this run over" and ticks "yes, really: start over"
+- **THEN** a new run starts at round 1 with 0 cards and the notebook turns to its first card
+
+#### Scenario: Cross-out alone
+- **WHEN** the learner only crosses out "start this run over"
+- **THEN** the run goes on and the "yes, really" box is shown
+
+### Requirement: Run overview
+The run overview SHALL show the run's cards in total, per script and per kind (letters, words, reviews, new letters; a card may count as a letter and a review), each with its accuracy (legible share of checked cards) and pace (median time ÷ expected time).
+
+#### Scenario: Three cards
+- **WHEN** three legible cards were written at 0.8× the expected time
+- **THEN** the overview reads "round 1 · 3 cards · 100% right · 0.8× the time"
+
+### Requirement: More of a script or kind
+Each script and kind row of the overview SHALL have a "more" to circle (or tap) to ask for more of it, and circle again to stop. The choices SHALL take effect from the next card and SHALL be stored per profile (prefs key `practicePreferences`; no record means no preference, so older databases load unchanged).
+
+#### Scenario: More Arabic
+- **WHEN** the learner circles "more" beside Arabic
+- **THEN** the choice is stored, and the next cards include Arabic more often while due reviews still come first
+
+### Requirement: The card waits
+While the run's start page or overview is open (or another section), the active card SHALL keep its ink and an automatic check SHALL wait until the card is shown again.
+
+#### Scenario: Card waits
+- **WHEN** the learner writes a letter and turns to "so far" before it is checked
+- **THEN** nothing is checked while they are away, and "now" shows the card with the letter still written
+
 ### Requirement: Word cards
 A word card SHALL ask the learner to write a short word in the target script: the known slot takes its sound in Latin letters and the target slot the word, in a box as wide as the word needs. A new word SHALL be written from its sound and meaning first; a failure SHALL fall back to copying it, then the ordinary ladder. Two legible recalls, at least one interleaved, SHALL acquire a word, which then gets its own reviews.
 

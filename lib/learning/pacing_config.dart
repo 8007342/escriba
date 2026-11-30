@@ -70,6 +70,9 @@ class PacingConfig {
     this.placedGoodScore = 0.85,
     this.placedMaxDueDays = 2,
     this.silentProbeAfter = 2,
+    this.preferredScriptTurns = 2,
+    this.preferredWordShare = 0.6,
+    this.preferredReviewShare = 0.35,
   })  : assert(newItemsAdult >= 3 && newItemsAdult <= 5),
         assert(newItemsChild >= 2 && newItemsChild <= 3);
 
@@ -229,6 +232,18 @@ class PacingConfig {
   /// Legible probe-first recalls in a row that start a silent placement
   /// probe for a learner who gave no self-report.
   final int silentProbeAfter;
+
+  // --- Practice preferences ("more of …") ---------------------------------
+  /// Turns a preferred script gets in each rotation of the active scripts
+  /// (others get one), and its weight for new-item slots.
+  final int preferredScriptTurns;
+
+  /// Word share when the learner asks for more words (cap).
+  final double preferredWordShare;
+
+  /// Share of review cards (due and early) up to which "more reviews" mixes
+  /// early reviews of the weakest items in ahead of new items and words.
+  final double preferredReviewShare;
 
   /// First batch size (the adaptive batch starts here).
   int newItemsPerSession(LearnerProfile profile) =>

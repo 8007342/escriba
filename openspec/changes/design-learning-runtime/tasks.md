@@ -101,6 +101,12 @@
 - [x] 14.4 Prompt layout: the known/target glyph or word and the style samples shrink to fit one line right of the red margin (`FitLine`), the copy model shrinks to the margin, and a word's writing box is measured in its model font (`slotFrame(ems:)`); verify with widget tests at 390×844, 800×1280 and 1280×720 for long Arabic, Hebrew, Devanagari and Han words at copy, trace and recall
 - [x] 14.5 Defaults: calligraphy notes on, checking pace quick for adults (children stay patient); stored only when changed, so existing profiles that never chose follow the new defaults; specs calligraphy-styles and learner-profile; verify with widget and controller tests
 
+## 15. Practice bookmarks: the run's start, its overview and "more of"
+
+- [x] 15.1 Specs: notepad-shell "Practice bookmarks" (top notes "start" and "so far", bottom note "now"; decoration elsewhere), practice-session "Run start page" (settings, start over by cross-out and tick) and "Run overview and preferences" (tallies per script and kind, circled "more", stored per profile, the card waits while away), mastery-pacing "Practice preferences"; design D15; verify `openspec validate design-learning-runtime --strict`
+- [x] 15.2 `lib/learning/practice_preferences.dart` and planner weighting (rotation with extra turns, weighted new-item slots, word share, one more batch slot, early reviews mixed in), hard rules kept; verify with unit tests (preferred script about twice the cards and never three in a row, word share up and down, early reviews, due reviews first, new-item caps, a change applies from the next card)
+- [x] 15.3 App: `PracticeLeaf` navigation in the notebook (flip order start → so far → now, labelled edge notes in Practice, taller edge margin), `RunStartPage` and `RunOverviewPage`, run tally and restart in `PracticeController`, automatic check held while the card is away, `practicePreferences` pref; verify with widget tests at 1280×720, 1920×1080, 800×1280 and 390×844 (navigation, ink kept, start-over confirmation, preferences stored and reloaded) and the idle-frames test on the run pages
+
 ## Workflow follow-up
 
 - Hardware validation on iPad + Pencil, a Windows pen device and an Android S Pen (pressure, palm rejection, Scribble).

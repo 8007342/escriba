@@ -53,6 +53,34 @@ Each top-level section (Practice, Alphabets, Languages, Progress, Settings) SHAL
 - **WHEN** reduce motion is on and the learner taps the "Progress" tab
 - **THEN** the Progress page appears without a page-flip animation
 
+### Requirement: Practice bookmarks
+While Practice is open, the sticky notes on the top and bottom edges SHALL navigate the practice run, each with a handwritten label: "start" (top edge) turns to the run's first page, "so far" (top edge) to the run overview, and "now" (bottom edge) back to the active card, each with a page flip (skipped for reduced motion). The note of the open page SHALL stick out further.
+
+#### Scenario: Looking back at the run
+- **WHEN** the learner, writing a card, taps the "start" note
+- **THEN** a page turns to the run's first page, and tapping "now" turns to the same card with its ink as it was
+
+### Requirement: Run page order
+The run's pages SHALL lie in the order start, so far, now: turning to "start" flips backward and to "now" forward. The Practice section tab SHALL always land on "now".
+
+#### Scenario: Practice tab
+- **WHEN** the run overview is open and the learner taps the Practice tab
+- **THEN** the notebook turns to the active card
+
+### Requirement: Bookmarks outside Practice
+Outside Practice the top and bottom sticky notes SHALL stay unlabelled decoration that does nothing when tapped.
+
+#### Scenario: Other sections
+- **WHEN** the Alphabets page is open
+- **THEN** the top and bottom notes carry no labels
+
+### Requirement: Bookmarks in portrait
+In portrait the practice bookmarks SHALL stay on the top and bottom edges of the single page, fully on screen and not overlapping. Each SHALL be a semantic button identified as `tab-practice-start`, `tab-practice-sofar` or `tab-practice-now`.
+
+#### Scenario: Phone portrait
+- **WHEN** Practice is open at 390×844
+- **THEN** "start", "so far" and "now" are on screen, apart, and every run page opens without overflow
+
 ### Requirement: Handwritten text on the rules
 Interface text SHALL be set in a bundled handwriting font (SIL OFL, subsetted, licence shipped) with a legible fallback, and SHALL sit on the ruled lines: baselines on rules, wrapped lines on the following rules. Native-script text SHALL use a configurable font for its script.
 
