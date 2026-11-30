@@ -19,7 +19,7 @@ void main() {
   group('words from the content', () {
     test('every default target script has practice words spelled with its own letters', () async {
       final cat = await testCatalog();
-      for (final script in ['arab', 'cyrl', 'hans', 'hant', 'jpan', 'hebr', 'deva']) {
+      for (final script in ['arab', 'cyrl', 'hans', 'hant', 'jpan', 'hebr', 'deva', 'hang']) {
         final letters = learningItemsFor(cat, script);
         final keys = {for (final l in letters) l.stateKey};
         final words = wordEntriesFor(cat, script, letters);
@@ -42,6 +42,17 @@ void main() {
       expect(mama.item.components, ['cyrl-ru.em', 'cyrl-ru.a', 'cyrl-ru.em', 'cyrl-ru.a']);
       expect(mama.meanings['en'], 'mother');
       expect(mama.translit, 'mama');
+    });
+
+    test('Korean 나무 is spelled with the blocks 나 and 무 and means tree', () async {
+      final cat = await testCatalog();
+      final letters = learningItemsFor(cat, 'hang');
+      final words = wordEntriesFor(cat, 'hang', letters);
+      final namu = words.firstWhere((w) => w.text == '나무');
+      expect(namu.item.components, ['hang-ko.ub098', 'hang-ko.ubb34']);
+      expect(namu.meanings['en'], 'tree');
+      expect(namu.translit, 'namu');
+      expect(words.length, greaterThanOrEqualTo(40));
     });
   });
 

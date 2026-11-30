@@ -58,6 +58,7 @@ const _targetNames = <String, (String, String)>{
   'ja': ('日本語', 'Japanese'),
   'he': ('עברית', 'Hebrew'),
   'hi': ('हिन्दी', 'Hindi'),
+  'ko': ('한국어', 'Korean'),
 };
 
 /// Known (reference) languages the Latin pack has names and examples for.
@@ -364,6 +365,7 @@ const bundledAttributions = <Attribution>[
   Attribution(work: 'Amiri', author: 'The Amiri Project Authors', licence: 'SIL OFL 1.1'),
   Attribution(work: 'LXGW WenKai, LXGW WenKai TC', author: 'LXGW', licence: 'SIL OFL 1.1'),
   Attribution(work: 'Klee One', author: 'Fontworks Inc.', licence: 'SIL OFL 1.1'),
+  Attribution(work: 'Gowun Dodum', author: 'The Gowun Dodum Project Authors (Yanghee Ryu)', licence: 'SIL OFL 1.1'),
   Attribution(
     work: 'Make Me a Hanzi stroke data',
     author: 'Shaunak Kishore; Arphic Technology',

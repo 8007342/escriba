@@ -27,7 +27,7 @@ class Script {
     required this.iso15924,
   });
 
-  /// Lowercase id: latn, cyrl, arab, hans, hant, jpan, hebr, deva.
+  /// Lowercase id: latn, cyrl, arab, hans, hant, jpan, hebr, deva, hang.
   final String id;
 
   /// Localised name by language code (en, fr, es).
@@ -316,7 +316,7 @@ class ContentPack {
   final int version;
   final PackRole role;
 
-  /// Catalog script id (latn, cyrl, arab, hans, hant, jpan, hebr, deva).
+  /// Catalog script id (latn, cyrl, arab, hans, hant, jpan, hebr, deva, hang).
   final String scriptId;
 
   /// ISO 15924 code.

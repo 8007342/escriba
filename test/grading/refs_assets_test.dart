@@ -55,6 +55,29 @@ void main() {
     expect(mismatches, isEmpty);
   });
 
+  test('hangul references cover every item of the hang-ko pack, with its stroke count', () {
+    final items = (readJson('assets/content/hang-ko.json')['items'] as List).cast<Map<String, dynamic>>();
+    final index = (readJson('assets/refs/hangul/index.json')['glyphs'] as List).cast<String>().toSet();
+    expect(index, {for (final it in items) it['glyph'] as String});
+    final mismatches = <String>[];
+    for (final it in items) {
+      final g = it['glyph'] as String;
+      final cp = g.runes.first.toRadixString(16).padLeft(4, '0');
+      final ref = RefGlyph.fromJson(readJson('assets/refs/hangul/$cp.json'));
+      expect(ref.glyph, g);
+      for (final s in ref.strokes) {
+        expect(s.median.length, greaterThanOrEqualTo(2), reason: g);
+        for (final p in s.median) {
+          expect(p.x, inInclusiveRange(0, 1), reason: g);
+          expect(p.y, inInclusiveRange(0, 1), reason: g);
+        }
+      }
+      if (ref.strokes.length != it['strokeCount']) mismatches.add('$g:${ref.strokes.length}');
+    }
+    expect(mismatches, isEmpty);
+    expect(File('assets/refs/hangul/NOTICE.txt').readAsStringSync(), contains('original work'));
+  });
+
   test('licence files are present', () {
     for (final f in [
       'assets/refs/han/ARPHICPL.TXT',

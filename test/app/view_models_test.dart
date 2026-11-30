@@ -177,7 +177,7 @@ void main() {
     test('a session starts for each pinned default target script', () async {
       final s = await testServices(profile: calibratedProfile());
       final practice = PracticeController(s);
-      for (final script in ['arab', 'cyrl', 'jpan', 'hebr', 'deva', 'hans', 'hant']) {
+      for (final script in ['arab', 'cyrl', 'jpan', 'hebr', 'deva', 'hans', 'hant', 'hang']) {
         practice.pin(script);
         final c = practice.plannerCard;
         expect(c, isNotNull, reason: script);
