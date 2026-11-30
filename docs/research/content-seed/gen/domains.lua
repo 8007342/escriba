@@ -65,6 +65,29 @@ for line in io.lines(DIR .. 'domains.txt') do
 end
 for _, d in ipairs(domains) do assert(#d.words == 10, d.id .. ' has ' .. #d.words) end
 
+-- Korean spellings (gen/domains_ko.txt): ko = {text, romanized}; letters.ko
+-- counts syllable blocks (each block is written in one square cell).
+do
+  local ko = {}
+  for line in io.lines(DIR .. 'domains_ko.txt') do
+    if not line:match('^#') and not line:match('^%s*$') then
+      local f = split(line)
+      assert(#f == 3, 'bad Korean line: ' .. line)
+      assert(not ko[f[1]], 'duplicate Korean id ' .. f[1])
+      ko[f[1]] = { text = f[2], romanized = f[3] }
+    end
+  end
+  for _, d in ipairs(domains) do
+    for _, w in ipairs(d.words) do
+      local k = assert(ko[w.id], 'no Korean spelling for ' .. w.id)
+      w.ko = k
+      w.letters.ko = utf8.len(k.text)
+      ko[w.id] = nil
+    end
+  end
+  assert(next(ko) == nil, 'Korean spelling for unknown word ' .. tostring(next(ko)))
+end
+
 -- ---------- short words ----------
 local function M(en, fr, es) return { en = en, fr = fr, es = es } end
 local RU = {
@@ -149,7 +172,7 @@ local JA = {
  {'さかな','魚','sakana',M('fish','poisson','pez')},
 }
 
-local short = { ru = {}, ar = {}, zh = {}, he = {}, hi = {}, ja = {} }
+local short = { ru = {}, ar = {}, zh = {}, he = {}, hi = {}, ja = {}, ko = {} }
 for _, r in ipairs(RU) do short.ru[#short.ru + 1] = { text = r[1], translit = T.bgn(r[1]), letters = L.ru(r[1]), meaning = r[2] } end
 for _, r in ipairs(AR) do
   assert(L.ar(r[1]) == L.ar(r[2]), 'harakat mismatch ' .. r[1])
@@ -162,19 +185,20 @@ for _, r in ipairs(HE) do
 end
 for _, r in ipairs(HI) do short.hi[#short.hi + 1] = { text = r[1], romanized = r[2], aksharas = L.hi(r[1]), meaning = r[3] } end
 for _, r in ipairs(JA) do short.ja[#short.ja + 1] = { kana = r[1], kanji = r[2], romaji = r[3], letters = L.ja(r[1]), meaning = r[4] } end
+for _, r in ipairs(require 'hangul_words') do short.ko[#short.ko + 1] = { text = r[1], romanized = r[2], letters = utf8.len(r[1]), meaning = r[3] } end
 -- sort by length so the app can take the shortest first
-for _, k in ipairs { 'ru', 'ar', 'he', 'ja' } do
+for _, k in ipairs { 'ru', 'ar', 'he', 'ja', 'ko' } do
   table.sort(short[k], function(a, b) return a.letters < b.letters end)
 end
 
 J.order { 'meta', 'domains', 'short_words', 'id', 'kind', 'name', 'words', 'en', 'fr', 'es', 'ru', 'ar', 'zh-Hans', 'zh-Hant',
-  'ja', 'he', 'hi', 'text', 'simplified', 'traditional', 'identical', 'differs', 'vocalized', 'pointed', 'kana', 'kanji',
+  'ja', 'he', 'hi', 'ko', 'text', 'simplified', 'traditional', 'identical', 'differs', 'vocalized', 'pointed', 'kana', 'kanji',
   'translit', 'pinyin', 'romaji', 'romanized', 'letters', 'ja_kana', 'aksharas', 'meaning', 'zh' }
 
 J.write(J.OUT .. 'domains.json', {
   meta = {
     version = 1,
-    languages = { 'en', 'fr', 'es', 'ru', 'ar', 'zh-Hans', 'zh-Hant', 'ja', 'he', 'hi' },
+    languages = { 'en', 'fr', 'es', 'ru', 'ar', 'zh-Hans', 'zh-Hant', 'ja', 'he', 'hi', 'ko' },
     notes = {
       'Each domain has 10 starter words. kind = generic | hobby.',
       'letters = characters the learner writes in each target spelling (computed by gen/domains.lua): Arabic/Hebrew count letters only (no vowel marks), Japanese counts kana of the kana spelling (ja_kana), Hindi counts aksharas (a conjunct cluster = 1).',
@@ -182,12 +206,13 @@ J.write(J.OUT .. 'domains.json', {
       'Arabic words are unvocalized; Hebrew words are unpointed (ktiv male). Russian translit = BGN/PCGN (computed). Arabic translit = simple scholarly style with macrons (ʿ = ʿayn, ʾ = hamza). Hebrew translit = simplified modern Israeli (ch = ח/כ, ts = צ). Hindi romanization = IAST-based with schwa deletion (ghar, not ghara; ṁ = anusvāra/candrabindu).',
       'zh-Hant.differs = true when the traditional spelling differs from simplified. Chinese words are Mainland vocabulary written in traditional characters; Taiwan sometimes prefers other words (e.g. 公車 for bus, 番茄 also used on the Mainland).',
       'Japanese: text = usual written form (kanji or katakana), kana = reading, romaji = modified Hepburn.',
+      'Korean: text = Hangul, romanized = Revised Romanization (pronunciation-based, e.g. 학교 hakgyo); letters.ko counts syllable blocks. Kin terms use the neutral 형제 / 자매.',
     },
   },
   domains = domains,
   short_words = {
-    ru = short.ru, ar = short.ar, zh = short.zh, he = short.he, hi = short.hi, ja = short.ja,
+    ru = short.ru, ar = short.ar, zh = short.zh, he = short.he, hi = short.hi, ja = short.ja, ko = short.ko,
   },
 })
 local nw = 0 for _, d in ipairs(domains) do nw = nw + #d.words end
-print(('domains.json: %d domains, %d words; short ru %d ar %d zh %d he %d hi %d ja %d'):format(#domains, nw, #short.ru, #short.ar, #short.zh, #short.he, #short.hi, #short.ja))
+print(('domains.json: %d domains, %d words; short ru %d ar %d zh %d he %d hi %d ja %d ko %d'):format(#domains, nw, #short.ru, #short.ar, #short.zh, #short.he, #short.hi, #short.ja, #short.ko))
