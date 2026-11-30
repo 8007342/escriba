@@ -159,6 +159,11 @@ class AppServices extends ChangeNotifier {
   late final RefFinder refs;
   HandwritingGrader? _grader;
 
+  /// Fonts changed (a font finished loading after the first frame): the
+  /// cached reference renderings may have been drawn with a fallback or
+  /// blank glyph, so they are dropped and rendered again on next use.
+  void fontsChanged() => _grader?.renderer.clear();
+
   Profile profile = Profile.defaults();
   Map<String, learning.ItemState> states = {};
   Map<String, bool?> styleVoteState = {};
@@ -278,17 +283,19 @@ class AppServices extends ChangeNotifier {
   bool get needsCalibration => recalibrationRequested || baseline == null;
 
   bool get touchWriting => (profile.settings[SettingKeys.touchWriting] as bool?) ?? true;
-  bool get calligraphyFeedback => (profile.settings[SettingKeys.calligraphyFeedback] as bool?) ?? false;
+  /// Calligraphy notes: on unless the learner turned them off.
+  bool get calligraphyFeedback => (profile.settings[SettingKeys.calligraphyFeedback] as bool?) ?? true;
   bool get calibrationUnusual => (profile.settings[SettingKeys.calibrationUnusual] as bool?) ?? false;
   bool get isChild => profile.ageBand.name == 'child';
 
   /// "check automatically" (learner-profile spec, "Checking settings").
   bool get autoCheck => (profile.settings[SettingKeys.autoCheck] as bool?) ?? true;
 
-  /// The checking pace; children default to patient.
+  /// The checking pace until the learner picks one: quick for adults,
+  /// patient for children.
   CheckPace get checkPace =>
       CheckPace.byName(profile.settings[SettingKeys.checkPace] as String?) ??
-      (isChild ? CheckPace.patient : CheckPace.normal);
+      (isChild ? CheckPace.patient : CheckPace.quick);
 
   /// The learner's inter-stroke gap estimator for [scriptId] and [group].
   GapEstimator gapEstimator(String scriptId, GapGroup group) => _gaps.putIfAbsent(

@@ -79,9 +79,11 @@ class PracticePage extends StatelessWidget {
         child: _GlyphBlock(
           key: const Key('target-glyph'),
           glyph: hide ? '?' : t.glyph,
+          hidden: hide,
           scriptCode: t.scriptCode,
           direction: t.direction,
           lines: [
+            if (hide) _Line(recallPrompt(card), pencil: true, key: const Key('recall-prompt')),
             if (!card.isWord) _Line(t.name, scriptCode: t.scriptCode),
             if (t.transliteration.isNotEmpty) _Line('sounds like “${t.transliteration}”'),
             if (t.exampleWord.isNotEmpty && !hide)
@@ -121,40 +123,104 @@ class _Line {
   final Key? key;
 }
 
+/// What a card that hides its model asks for, in pencil beside the "?".
+String recallPrompt(PromptCardView card) => card.isWord ? 'write this word from memory' : 'write this letter from memory';
+
+/// The "?" of a card that hides its model: a pencilled question mark in the
+/// handwriting font, so it reads as a question, not as a missing glyph.
+Widget recallMark(RuleMetrics m, double size) => Text(
+  '?',
+  key: const Key('recall-mark'),
+  style: HandStyles.title(m, color: NotebookPalette.pencil).copyWith(fontSize: size),
+);
+
+/// [text] on one line in [style], shrunk (never wrapped or clipped) to the
+/// width it is given, so a long word, a wide glyph or a right-to-left word
+/// stays inside its cell right of the red margin; its baseline stays on
+/// the rule.
+class FitLine extends StatelessWidget {
+  const FitLine(this.text, {super.key, required this.style, this.direction});
+
+  final String text;
+  final TextStyle style;
+  final TextDirection? direction;
+
+  /// [text]'s width in [style] (one line).
+  static double widthOf(String text, TextStyle style, TextDirection direction) {
+    final tp = TextPainter(
+      text: TextSpan(text: text, style: style),
+      textDirection: direction,
+      maxLines: 1,
+    )..layout();
+    final w = tp.width;
+    tp.dispose();
+    return w;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, c) {
+        var s = style;
+        if (c.hasBoundedWidth) {
+          final w = widthOf(text, style, direction ?? Directionality.of(context));
+          if (w > c.maxWidth && w > 0) s = style.copyWith(fontSize: style.fontSize! * c.maxWidth / w * 0.98);
+        }
+        return OnRules(
+          child: Text(text, textDirection: direction, style: s, maxLines: 1, softWrap: false),
+        );
+      },
+    );
+  }
+}
+
 /// A big glyph with its notes on the rules beside it.
 class _GlyphBlock extends StatelessWidget {
-  const _GlyphBlock({super.key, required this.glyph, required this.scriptCode, required this.lines, this.direction});
+  const _GlyphBlock({
+    super.key,
+    required this.glyph,
+    required this.scriptCode,
+    required this.lines,
+    this.direction,
+    this.hidden = false,
+  });
 
   final String glyph;
   final String scriptCode;
   final List<_Line> lines;
   final TextDirection? direction;
 
+  /// The model is hidden (recall): [glyph] is the pencilled "?".
+  final bool hidden;
+
   @override
   Widget build(BuildContext context) {
     final m = RulesScope.of(context);
     final big = m.lineSpacing * 2.4;
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        SizedBox(
-          width: big * (glyph.runes.length > 1 ? 2.6 : 1.25),
-          child: OnRules(
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              alignment: AlignmentDirectional.centerStart,
-              child: Text(glyph, textDirection: direction, style: HandStyles.script(scriptCode, big)),
+    return LayoutBuilder(
+      builder: (context, c) {
+        // A word gets up to half of the row; the notes keep the rest.
+        final want = big * (glyph.runes.length > 1 ? 2.6 : 1.25);
+        final width = c.hasBoundedWidth ? math.min(want, c.maxWidth * 0.5) : want;
+        return Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SizedBox(
+              width: width,
+              child: hidden
+                  ? OnRules(child: recallMark(m, big))
+                  : FitLine(glyph, direction: direction, style: HandStyles.script(scriptCode, big)),
             ),
-          ),
-        ),
-        SizedBox(width: m.lineSpacing * 0.3),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [for (final l in lines) _line(context, l)],
-          ),
-        ),
-      ],
+            SizedBox(width: m.lineSpacing * 0.3),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [for (final l in lines) _line(context, l)],
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 
@@ -213,14 +279,22 @@ class _StyleVote extends StatelessWidget {
               width: m.lineSpacing * 3.6,
               child: Text(style.name, style: HandStyles.small(m), maxLines: 1),
             ),
-            Text(
-              style.sample,
-              style: HandStyles.script(
-                style.scriptCode,
-                size,
-              ).copyWith(fontFamily: style.fontFamily ?? fontFamilyFor(style.scriptCode)),
+            // A long word shrinks to fit between the name and the thumbs.
+            Expanded(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: AlignmentDirectional.centerStart,
+                child: Text(
+                  style.sample,
+                  maxLines: 1,
+                  softWrap: false,
+                  style: HandStyles.script(
+                    style.scriptCode,
+                    size,
+                  ).copyWith(fontFamily: style.fontFamily ?? fontFamilyFor(style.scriptCode)),
+                ),
+              ),
             ),
-            const Spacer(),
             ThumbDoodle(
               key: Key('practice-vote-up-${style.id}'),
               up: true,
@@ -278,7 +352,7 @@ class _WritingPageState extends State<_WritingPage> {
     final showDemo = demo != null && demo.glyph == t.glyph && (card.level == Assistance.demo || _demoRuns > 0);
     // Recall: the target is written from memory; it shows once checked.
     final hide = card.hidesModel && fb == null;
-    final shown = hide ? 'it' : t.glyph;
+    final shown = hide ? 'it from memory' : t.glyph;
     Widget label(String s) => SizedBox(height: m.lineSpacing, child: PencilLine(s, maxLines: 1));
     // The slots take what is left, in whole lines, so every row below
     // them stays on the rules.
@@ -357,7 +431,9 @@ class _WritingPageState extends State<_WritingPage> {
                     ),
                     SizedBox(width: m.lineSpacing),
                     ScribbleButton(key: const Key('practice-next'), label: 'next', onPressed: vm.busy ? null : vm.next),
-                    if (card.isProbe && fb == null) ...[
+                    // Every card that hides its model (probes, new words and
+                    // letters written from memory, reviews) can be given up.
+                    if ((card.isProbe || hide) && fb == null) ...[
                       SizedBox(width: m.lineSpacing),
                       ScribbleButton(
                         key: const Key('practice-dont-know'),
@@ -394,9 +470,8 @@ class _WritingPageState extends State<_WritingPage> {
     final k = card.known, t = card.target;
     final hide = card.hidesModel && widget.vm.feedback == null;
     final big = m.lineSpacing * 1.55;
-    Widget glyph(String g, String script, TextDirection? d) => OnRules(
-      child: Text(g, textDirection: d, style: HandStyles.script(script, big)),
-    );
+    Widget glyph(String g, String script, TextDirection? d) =>
+        FitLine(g, direction: d, style: HandStyles.script(script, big));
     Widget line(String s, {String? script, Color? color}) => OnRules(
       child: Text(
         s,
@@ -408,38 +483,58 @@ class _WritingPageState extends State<_WritingPage> {
             : HandStyles.body(m).merge(HandStyles.script(script, m.bodySize * 1.05)),
       ),
     );
-    Widget block(Widget g, List<Widget> lines, int height) => PageRow(
+    // The glyph cell: one letter's width, or as wide as a word needs up to
+    // 45% of the row (a longer word shrinks to fit), so nothing spills over
+    // the red margin or under the notes.
+    Widget block(Widget g, String text, TextStyle style, TextDirection? d, List<Widget> lines, int height) => PageRow(
       child: SizedBox(
         height: m.lineSpacing * height,
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            SizedBox(width: big * 1.15, child: g),
-            SizedBox(width: m.lineSpacing * 0.25),
-            Expanded(
-              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: lines),
-            ),
-          ],
+        child: LayoutBuilder(
+          builder: (context, c) {
+            final need = FitLine.widthOf(text, style, d ?? Directionality.of(context)) * 1.05;
+            final width = math.max(big * 1.15, math.min(need, c.maxWidth * 0.45));
+            return Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SizedBox(width: width, child: g),
+                SizedBox(width: m.lineSpacing * 0.25),
+                Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: lines),
+                ),
+              ],
+            );
+          },
         ),
       ),
     );
     return [
       PageTitle('Practice', margin: MarginNote(card.level.label, key: const Key('assistance-level'))),
-      block(glyph(k.glyph, k.scriptCode, null), [
+      block(glyph(k.glyph, k.scriptCode, null), k.glyph, HandStyles.script(k.scriptCode, big), null, [
         line(k.names.join(' · ')),
         line(k.exampleWord, color: NotebookPalette.pencil),
       ], 2),
-      block(KeyedSubtree(key: const Key('target-glyph'), child: glyph(hide ? '?' : t.glyph, t.scriptCode, t.direction)), [
-        line(card.isWord ? '“${t.transliteration}”' : '${t.name}   “${t.transliteration}”', script: t.scriptCode),
-        line(
-          [
-            if (t.exampleWord.isNotEmpty && !hide) t.exampleWord,
-            if (t.exampleTransliteration.isNotEmpty) '(${t.exampleTransliteration})',
-            if (t.exampleMeaning.isNotEmpty) '= ${t.exampleMeaning}',
-          ].join(' '),
-          script: t.scriptCode,
+      block(
+        KeyedSubtree(
+          key: const Key('target-glyph'),
+          child: hide ? OnRules(child: recallMark(m, big)) : glyph(t.glyph, t.scriptCode, t.direction),
         ),
-      ], 2),
+        hide ? '?' : t.glyph,
+        HandStyles.script(t.scriptCode, big),
+        t.direction,
+        [
+          line(card.isWord ? '“${t.transliteration}”' : '${t.name}   “${t.transliteration}”', script: t.scriptCode),
+          line(
+            [
+              if (hide) 'from memory',
+              if (t.exampleWord.isNotEmpty && !hide) t.exampleWord,
+              if (t.exampleTransliteration.isNotEmpty && !hide) '(${t.exampleTransliteration})',
+              if (t.exampleMeaning.isNotEmpty) '= ${t.exampleMeaning}',
+            ].join(' '),
+            script: t.scriptCode,
+          ),
+        ],
+        2,
+      ),
     ];
   }
 }
@@ -448,16 +543,19 @@ class _WritingPageState extends State<_WritingPage> {
 /// (right for RTL scripts). [square]: Han/kana cell, glyph centred, CJK
 /// baseline (≈ 0.88 em below the em top).
 ///
-/// A word ([chars] > 1) gets a box as wide as the word needs (about 0.6 em
-/// a letter, 1 em for Han and kana), shrunk to fit the slot: the grader
-/// renders the whole word into the same frame.
-LessonFrame slotFrame(Size size, {bool rtl = false, bool square = false, int chars = 1}) {
+/// A word ([chars] > 1) gets a box as wide as the word needs, shrunk to
+/// fit the slot: the grader renders the whole word into the same frame.
+/// [ems]: the word's measured width in its model font, in em (the trace
+/// and the grader's reference then stay inside the box, whatever the
+/// letters' widths); without it about 0.6 em a letter, 1 em for Han and
+/// kana.
+LessonFrame slotFrame(Size size, {bool rtl = false, bool square = false, int chars = 1, double? ems}) {
   final pad = size.height * 0.05;
   final side = math.max(1.0, math.min(size.height - 2 * pad, size.width - 2 * pad));
   if (chars > 1) {
     final em = square ? 1.0 : 0.6;
     var unit = side * 0.8;
-    var width = chars * em * unit + unit * 0.5;
+    var width = (ems ?? chars * em) * unit + unit * 0.5;
     final maxWidth = math.max(side, size.width - 4 * pad);
     if (width > maxWidth) {
       unit *= maxWidth / width;
@@ -531,27 +629,40 @@ class PracticeSlotView extends StatelessWidget {
     final guideSize = m.lineSpacing * 1.8;
     final font = modelFont ?? fontFamilyFor(guideScript);
     final trace = level == Assistance.trace || level == Assistance.demo;
+    final glyphStyle = TextStyle(fontFamily: font, fontFamilyFallback: NotebookFonts.fallback, height: 1.0);
+    final chars = guide.runes.length;
+    // A word's box is measured in its model font (at 100 px: em = w / 100).
+    final ems = chars > 1 ? FitLine.widthOf(guide, glyphStyle.copyWith(fontSize: 100), direction) / 100 : null;
     return PageRow(
       margin: level == Assistance.copy
           ? Align(
               alignment: Alignment.topRight,
               child: Padding(
                 padding: const EdgeInsets.only(right: 6),
-                child: Text(
-                  guide,
-                  key: const Key('copy-model'),
-                  style: HandStyles.script(
-                    guideScript,
-                    guideSize * 0.8,
-                    color: NotebookPalette.pencil,
-                  ).copyWith(fontFamily: font),
+                // A word shrinks to the margin's width instead of wrapping
+                // down the page.
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.topRight,
+                  child: Text(
+                    guide,
+                    key: const Key('copy-model'),
+                    textDirection: direction,
+                    maxLines: 1,
+                    softWrap: false,
+                    style: HandStyles.script(
+                      guideScript,
+                      guideSize * 0.8,
+                      color: NotebookPalette.pencil,
+                    ).copyWith(fontFamily: font),
+                  ),
                 ),
               ),
             )
           : null,
       child: LayoutBuilder(
         builder: (context, c) {
-          final frame = slotFrame(c.biggest, rtl: rtl, square: square, chars: guide.runes.length);
+          final frame = slotFrame(c.biggest, rtl: rtl, square: square, chars: chars, ems: ems);
           final box = Rect.fromLTWH(frame.left, frame.top, frame.width, frame.height);
           return Stack(
             fit: StackFit.expand,
@@ -563,12 +674,7 @@ class PracticeSlotView extends StatelessWidget {
                 semanticsIdentifier: semanticsIdOf(key),
                 traceGlyph: trace ? guide : null,
                 glyphDirection: direction,
-                glyphStyle: TextStyle(
-                  fontFamily: font,
-                  fontFamilyFallback: NotebookFonts.fallback,
-                  fontSize: frame.unit,
-                  height: 1.0,
-                ),
+                glyphStyle: glyphStyle.copyWith(fontSize: frame.unit),
               ),
               if (demo != null) StrokeOrderDemo(key: ValueKey('stroke-demo-$demoRun'), demo: demo!, box: box),
               if (strokeHint != null)

@@ -421,7 +421,7 @@ class MockProgress extends ChangeNotifier implements ProgressViewModel {
 
 class MockSettings extends ChangeNotifier implements SettingsViewModel {
   bool _touch = true;
-  bool _callig = false;
+  bool _callig = true;
   int erased = 0;
   int recalibrated = 0;
 
@@ -442,7 +442,7 @@ class MockSettings extends ChangeNotifier implements SettingsViewModel {
   }
 
   bool _auto = true;
-  CheckPaceOption _pace = CheckPaceOption.normal;
+  CheckPaceOption _pace = CheckPaceOption.quick;
 
   @override
   bool get autoCheck => _auto;
