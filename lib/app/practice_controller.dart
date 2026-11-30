@@ -207,6 +207,14 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   int _roundLearned0 = 0;
   int _roundWords = 0;
 
+  // The run (the practice's first page and its overview): rounds so far
+  // and a tally of every card written since the run started.
+  int _round = 1;
+  final List<_RunEntry> _runLog = [];
+
+  /// False while the learner looks at another page: automatic checks wait.
+  bool _cardShown = true;
+
   final List<learning.CalibrationSample> _calSamples = [];
   int _calIndex = 0;
 
@@ -266,6 +274,8 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     _calSamples.clear();
     _calIndex = 0;
     _done = 0;
+    _round = 1;
+    _runLog.clear();
     _roundEnd = null;
     _clearCard();
     _planner = null;
@@ -309,6 +319,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
       config: config,
       now: s.clock,
       profile: _learnerProfile,
+      preferences: s.practicePreferences,
     );
     _roundLearned0 = _acquiredLetters();
     _roundWords = 0;
@@ -397,6 +408,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     if (_roundEnd == null) return;
     _roundEnd = null;
     _done = 0;
+    _round++;
     _roundLearned0 = _acquiredLetters();
     _roundWords = 0;
     if (_planner == null || _planner!.isFinished) _newPlanner();
@@ -419,6 +431,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
       at: s.clock(),
     ));
     unawaited(_persist(planner));
+    _log(c, legible: legible, ratio: 0.8);
     _done++;
     if (c.isWord) _roundWords++;
     _advance();
@@ -441,6 +454,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     ));
     E2e.log('dont know ${c.script}:${c.itemId}');
     unawaited(_persist(planner));
+    _log(c, legible: false);
     _done++;
     _advance();
     notifyListeners();
@@ -849,6 +863,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   void _reschedule() {
     _timer?.cancel();
     _timer = null;
+    if (!_cardShown) return;
     final w = _detector.nextWake;
     if (w == null) return;
     _timer = Timer(w, () {
@@ -1019,6 +1034,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
           final exp = updated.recent.isEmpty ? null : updated.recent.last.expected;
           _firstExpected = exp;
           _firstRecorded = true;
+          _log(c, legible: a.legible, ratio: ratio);
           _done++;
           if (c.isWord) _roundWords++;
           notifyListeners();
@@ -1127,7 +1143,10 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
       _detector.markRecorded();
       unawaited(r());
     }
-    _done = _feedback == null || _assessment == null ? _done + 1 : _done;
+    final skipped = _feedback == null || _assessment == null;
+    final c = _card;
+    if (skipped && c != null) _log(c);
+    _done = skipped ? _done + 1 : _done;
     _advance();
     notifyListeners();
   }
@@ -1139,6 +1158,132 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     if (a != null) s.rateAttempt(_attemptId, a, up);
     notifyListeners();
   }
+
+  // ------------------------------------------------------------ the run
+
+  void _log(learning.Card c, {bool? legible, double? ratio}) => _runLog.add(
+    _RunEntry(
+      script: c.script,
+      word: c.isWord,
+      review: c.isReview || c.purpose == learning.CardPurpose.consolidation,
+      fresh: c.isNew,
+      legible: legible,
+      ratio: ratio,
+    ),
+  );
+
+  List<String> get _runScripts {
+    final p = _pinned;
+    if (p != null && s.catalog.script(p) != null) return [p];
+    return s.targets;
+  }
+
+  String _placementNote(String t) {
+    final p = _planner;
+    if (p != null && p.isPlacing(t)) return 'finding your level';
+    final r = p?.proficiency[t] ?? s.proficiency[t];
+    if (r == null) return _placing ? 'not placed yet' : 'from the first letters';
+    final lvl = r.placedLevel;
+    if (r.placedAt == null || lvl == null) return r.silent ? 'the first cards find your level' : 'from the first letters';
+    if (lvl < 0) return 'carrying on where you were';
+    final groups = p?.groupsOf(t).length ?? 0;
+    if (groups > 0 && lvl >= groups) return 'placed at words';
+    return 'placed past ${lvl + 1} letter group${lvl == 0 ? '' : 's'}';
+  }
+
+  @override
+  RunSettingsView get runSettings {
+    final pinned = _runScripts.length == 1 && _pinned != null ? _runScripts.first : null;
+    return RunSettingsView(
+      scripts: [
+        for (final t in _runScripts)
+          RunScriptSettingView(
+            id: t,
+            name: _scriptName(t),
+            scriptCode: ScriptInfo.of(t).iso,
+            selfReport: (_planner?.proficiency[t] ?? s.proficiency[t])?.selfReport ?? _choices[t],
+            placement: _placementNote(t),
+          ),
+      ],
+      pinnedName: pinned == null ? null : _scriptName(pinned),
+      roundCards: roundCards,
+      round: _round,
+      cards: _runLog.length,
+      autoCheck: s.autoCheck,
+      checkPace: CheckPaceOption.values.byName(s.checkPace.name),
+    );
+  }
+
+  RunTallyView _tally(String label, Iterable<_RunEntry> entries, {bool more = false, String? scriptId, learning.CardKind? kind}) {
+    final l = entries.toList();
+    final checked = l.where((e) => e.legible != null).toList();
+    final ratios = [for (final e in checked) ?e.ratio]..sort();
+    return RunTallyView(
+      label: label,
+      cards: l.length,
+      checked: checked.length,
+      legible: checked.where((e) => e.legible!).length,
+      pace: ratios.isEmpty ? null : ratios[ratios.length ~/ 2],
+      more: more,
+      scriptId: scriptId,
+      scriptCode: scriptId == null ? null : ScriptInfo.of(scriptId).iso,
+      kind: kind,
+    );
+  }
+
+  @override
+  RunOverviewView get runOverview {
+    final prefs = s.practicePreferences;
+    bool Function(_RunEntry) of(learning.CardKind k) => switch (k) {
+      learning.CardKind.letters => (e) => !e.word,
+      learning.CardKind.words => (e) => e.word,
+      learning.CardKind.reviews => (e) => e.review,
+      learning.CardKind.newLetters => (e) => e.fresh,
+    };
+    return RunOverviewView(
+      round: _round,
+      total: _tally('all cards', _runLog),
+      scripts: [
+        for (final t in _runScripts)
+          _tally(_scriptName(t), _runLog.where((e) => e.script == t), more: prefs.prefersScript(t), scriptId: t),
+      ],
+      kinds: [
+        for (final k in learning.CardKind.values)
+          _tally(kindLabel(k), _runLog.where(of(k)), more: prefs.prefers(k), kind: k),
+      ],
+    );
+  }
+
+  void _setPreferences(learning.PracticePreferences p) {
+    _planner?.preferences = p;
+    E2e.log('practice preferences $p');
+    unawaited(s.savePracticePreferences(p));
+    notifyListeners();
+  }
+
+  @override
+  void moreOfScript(String scriptId, bool more) => _setPreferences(s.practicePreferences.withScript(scriptId, more));
+
+  @override
+  void moreOfKind(learning.CardKind kind, bool more) => _setPreferences(s.practicePreferences.withKind(kind, more));
+
+  @override
+  void restartRun() {
+    E2e.log('run restarted');
+    _start();
+    notifyListeners();
+  }
+
+  @override
+  void setCardShown(bool shown) {
+    if (shown == _cardShown) return;
+    _cardShown = shown;
+    _reschedule();
+  }
+
+  /// Whether the current card is on screen (tests).
+  @visibleForTesting
+  bool get cardShown => _cardShown;
 
   @override
   List<StyleSampleView> get styles {
@@ -1167,6 +1312,35 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     if (c != null && item != null) _view = buildCard(c, item);
     notifyListeners();
   }
+}
+
+/// The label of a kind of card on the run overview.
+String kindLabel(learning.CardKind k) => switch (k) {
+  learning.CardKind.letters => 'letters',
+  learning.CardKind.words => 'words',
+  learning.CardKind.reviews => 'reviews',
+  learning.CardKind.newLetters => 'new letters',
+};
+
+/// One card of the run, for the overview.
+class _RunEntry {
+  const _RunEntry({
+    required this.script,
+    required this.word,
+    required this.review,
+    required this.fresh,
+    this.legible,
+    this.ratio,
+  });
+
+  final String script;
+  final bool word;
+  final bool review;
+  final bool fresh;
+
+  /// Null: moved on without a check.
+  final bool? legible;
+  final double? ratio;
 }
 
 extension on String {

@@ -180,6 +180,103 @@ class MockPractice extends ChangeNotifier implements PracticeViewModel {
 
   @override
   void dontKnow() => next();
+
+  final Set<String> _moreScripts = {};
+  final Set<CardKind> _moreKinds = {};
+
+  /// Whether the card page is on screen (tests).
+  bool cardShown = true;
+
+  /// Times the run was started over (tests).
+  int restarts = 0;
+
+  static const _scripts = [
+    ('cyrl', 'Cyrillic', 'Cyrl', 5, 4, 1.1),
+    ('arab', 'Arabic', 'Arab', 4, 3, 1.4),
+    ('deva', 'Devanagari', 'Deva', 3, 2, 1.7),
+  ];
+
+  @override
+  RunSettingsView get runSettings => RunSettingsView(
+    scripts: const [
+      RunScriptSettingView(
+        id: 'cyrl',
+        name: 'Cyrillic',
+        scriptCode: 'Cyrl',
+        selfReport: SelfReport.little,
+        placement: 'placed past 1 letter group',
+      ),
+      RunScriptSettingView(
+        id: 'arab',
+        name: 'Arabic',
+        scriptCode: 'Arab',
+        selfReport: SelfReport.never,
+        placement: 'from the first letters',
+      ),
+      RunScriptSettingView(id: 'deva', name: 'Devanagari', scriptCode: 'Deva', placement: 'the first cards find your level'),
+    ],
+    roundCards: planned,
+    round: 1,
+    cards: _i,
+    autoCheck: true,
+    checkPace: CheckPaceOption.normal,
+  );
+
+  @override
+  RunOverviewView get runOverview {
+    final scripts = [
+      for (final (id, name, code, cards, legible, pace) in _scripts)
+        RunTallyView(
+          label: name,
+          cards: cards,
+          checked: cards,
+          legible: legible,
+          pace: pace,
+          more: _moreScripts.contains(id),
+          scriptId: id,
+          scriptCode: code,
+        ),
+    ];
+    const counts = {CardKind.letters: 10, CardKind.words: 2, CardKind.reviews: 4, CardKind.newLetters: 3};
+    const labels = {
+      CardKind.letters: 'letters',
+      CardKind.words: 'words',
+      CardKind.reviews: 'reviews',
+      CardKind.newLetters: 'new letters',
+    };
+    return RunOverviewView(
+      round: 1,
+      total: const RunTallyView(label: 'all cards', cards: 12, checked: 12, legible: 9, pace: 1.3),
+      scripts: scripts,
+      kinds: [
+        for (final k in CardKind.values)
+          RunTallyView(label: labels[k]!, cards: counts[k]!, checked: counts[k]!, legible: counts[k]! - 1, more: _moreKinds.contains(k), kind: k),
+      ],
+    );
+  }
+
+  @override
+  void moreOfScript(String scriptId, bool more) {
+    more ? _moreScripts.add(scriptId) : _moreScripts.remove(scriptId);
+    notifyListeners();
+  }
+
+  @override
+  void moreOfKind(CardKind kind, bool more) {
+    more ? _moreKinds.add(kind) : _moreKinds.remove(kind);
+    notifyListeners();
+  }
+
+  @override
+  void restartRun() {
+    restarts++;
+    _i = 0;
+    _feedback = null;
+    notifyListeners();
+  }
+
+  @override
+  void setCardShown(bool shown) => cardShown = shown;
 }
 
 class MockLanguages extends ChangeNotifier implements LanguagesViewModel {

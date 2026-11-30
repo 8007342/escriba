@@ -7,6 +7,7 @@ import 'mastery.dart';
 import 'models.dart';
 import 'pacing_config.dart';
 import 'placement.dart';
+import 'practice_preferences.dart';
 import 'proficiency.dart';
 import 'scheduling.dart';
 import 'stats.dart';
@@ -134,6 +135,18 @@ class _Cand {
 ///    new items stop and the session switches to a closing run of the
 ///    easiest known items, ending after a legible one. Placement and
 ///    probe-first cards do not count toward session accuracy.
+/// 6. [preferences] ("more of …", mastery-pacing "Practice preferences")
+///    only weight choices left open by the rules above: a preferred script
+///    takes [PacingConfig.preferredScriptTurns] turns in the rotation and
+///    as many shares of the new-item slots; more words raises the word
+///    share (to [PacingConfig.preferredWordShare]), more letters halves it;
+///    more new letters lets a batch hold one more item (never past the
+///    batch maximum or the session cap, and only through the same gates)
+///    and puts new letters ahead of words; more reviews mixes early
+///    reviews of the weakest items in ahead of new items and words, up to
+///    [PacingConfig.preferredReviewShare] of the cards. Placement probes,
+///    due reviews first, the 70% review share, the new-item caps and gates,
+///    the stop-new rule and at most two cards in a row per script hold.
 class SessionPlanner {
   SessionPlanner({
     required Map<String, List<LearningItem>> itemsByScript,
@@ -148,6 +161,7 @@ class SessionPlanner {
     ReviewScheduler? scheduler,
     Map<String, List<LearningItem>> wordsByScript = const {},
     Map<String, ScriptProficiency> proficiency = const {},
+    this.preferences = PracticePreferences.none,
   })  : _now = now ?? DateTime.now,
         _scheduler = scheduler ?? ReviewScheduler(config: config),
         _states = Map.of(states),
@@ -204,6 +218,10 @@ class SessionPlanner {
   final LearnerProfile profile;
   late final String sessionId;
 
+  /// The learner's "more of …" choices; change them at any time, the next
+  /// card honours them.
+  PracticePreferences preferences;
+
   final DateTime Function() _now;
   final ReviewScheduler _scheduler;
   final Map<String, ItemState> _states;
@@ -229,6 +247,7 @@ class SessionPlanner {
   bool _batchDropBack = false;
   late int _batchSize;
   int _reviewCards = 0;
+  int _extraCards = 0;
   int _wordCards = 0;
   int _rr = 0;
   int _graded = 0;
@@ -240,6 +259,24 @@ class SessionPlanner {
 
   List<String> get _activeScripts =>
       pinnedScript != null ? [pinnedScript!] : targets;
+
+  /// The round-robin order: every active script once, then the preferred
+  /// ones again (extra turns), so [a, b, c] with b preferred is [a, b, c, b].
+  List<String> get _rotation {
+    final active = _activeScripts;
+    final more = active.where(preferences.prefersScript).toList();
+    if (active.length < 2 || more.isEmpty || more.length == active.length) return active;
+    return [
+      ...active,
+      for (var t = 1; t < config.preferredScriptTurns; t++) ...more,
+    ];
+  }
+
+  /// The batch size in effect: one more with "more new letters", within
+  /// the batch maximum.
+  int get _batchCap => preferences.prefers(CardKind.newLetters)
+      ? math.max(_batchSize, math.min(config.batchMax(profile), _batchSize + 1))
+      : _batchSize;
 
   /// Current item states, keyed by `LearningItem.stateKey`.
   Map<String, ItemState> get states => Map.unmodifiable(_states);
@@ -604,7 +641,8 @@ class SessionPlanner {
           _credit(s, p);
           return _nextPlacement();
         }
-        _rr = (_activeScripts.indexOf(s) + 1) % _activeScripts.length;
+        final rot = _rotation;
+        _rr = (rot.indexOf(s) + 1) % rot.length;
         return Card(
           itemId: item.id,
           script: s,
@@ -646,7 +684,7 @@ class SessionPlanner {
 
   int _freshRoom() => math.max(
       0,
-      math.min(_batchSize - _batch.length,
+      math.min(_batchCap - _batch.length,
           config.sessionNewItems(profile) - _introduced.length));
 
   bool get _batchAcquired => _batch.every((k) => _states[k]?.state.isAcquiredOrBetter ?? false);
@@ -655,7 +693,7 @@ class SessionPlanner {
   /// its size: +1 when every first try was legible (≥ 95%), −1 after a
   /// drop-back.
   void _maybeRollBatch() {
-    if (_batch.isEmpty || _batch.length < _batchSize || !_batchAcquired) return;
+    if (_batch.isEmpty || _batch.length < _batchCap || !_batchAcquired) return;
     final tries = [for (final k in _batch) _firstTry[k] ?? true];
     final acc = tries.where((t) => t).length / tries.length;
     if (_batchDropBack) {
@@ -679,7 +717,7 @@ class SessionPlanner {
     for (final k in assumeProgress ? const <String>[] : _carriedLearning) {
       if (!(_states[k]?.state.isAcquiredOrBetter ?? false)) return false;
     }
-    if (!assumeProgress && _batch.length >= _batchSize) return false;
+    if (!assumeProgress && _batch.length >= _batchCap) return false;
     final acc = recentRecallAccuracy(_states.values,
         window: config.recentRecallWindow, minRecalls: config.minRecallsForGate);
     if (acc != null && acc < config.recallAccuracyGate) return false;
@@ -794,7 +832,8 @@ class SessionPlanner {
 
   /// The new items the [room] slots go to: one slot at a time to the
   /// script with the fewest introduced items (ties: target order), each
-  /// taking its next item in teaching order.
+  /// taking its next item in teaching order. A preferred script counts its
+  /// items divided by [PacingConfig.preferredScriptTurns].
   Set<_Cand> _freshAllowed(Iterable<_Cand> fresh, int room) {
     final queues = <String, List<_Cand>>{};
     for (final c in fresh) {
@@ -802,14 +841,16 @@ class SessionPlanner {
     }
     final active = _activeScripts;
     final count = {for (final s in queues.keys) s: introducedIn(s)};
+    double weighted(String s) =>
+        count[s]! / (preferences.prefersScript(s) ? config.preferredScriptTurns : 1);
     final keep = <_Cand>{};
     for (var k = 0; k < room; k++) {
       String? best;
       for (final s in queues.keys) {
         if (queues[s]!.isEmpty) continue;
         if (best == null ||
-            count[s]! < count[best]! ||
-            count[s] == count[best] && active.indexOf(s) < active.indexOf(best)) {
+            weighted(s) < weighted(best) ||
+            weighted(s) == weighted(best) && active.indexOf(s) < active.indexOf(best)) {
           best = s;
         }
       }
@@ -851,20 +892,35 @@ class SessionPlanner {
   }
 
   /// Word cards wanted now: below the target share (a quarter of the
-  /// cards; half when the learner's word tier is above the first words).
+  /// cards; half when the learner's word tier is above the first words;
+  /// raised by "more words", halved by "more letters"; none ahead of new
+  /// letters with "more new letters").
   bool _wantWord(String script) {
     final words = _words[script];
     if (words == null || words.isEmpty) return false;
+    final pr = preferences;
+    if (pr.prefers(CardKind.newLetters) && !pr.prefers(CardKind.words)) return false;
     final p = _prof[script];
     final proficient = p != null && p.chance(wordDifficulty(2), word: true) >= config.probeFirstChance;
-    final target = proficient ? config.wordShareProficient : config.wordShare;
+    var target = proficient ? config.wordShareProficient : config.wordShare;
+    if (pr.moreWords) target = math.max(target, config.preferredWordShare);
+    if (pr.moreLetters) target /= 2;
     return _wordCards < target * (_issued.length + 1);
   }
+
+  /// "More reviews": early reviews join the main candidates while review
+  /// cards (due and early) are below [PacingConfig.preferredReviewShare].
+  bool get _wantExtraReviews =>
+      preferences.prefers(CardKind.reviews) &&
+      (_reviewCards + _extraCards) < config.preferredReviewShare * (_issued.length + 1);
 
   Card? _nextRegular() {
     _maybeRollBatch();
     var cands = _candidates();
     var main = cands.where((c) => c.kind != _Kind.extra).toList();
+    if (main.isNotEmpty && !main.any((c) => c.kind == _Kind.review) && _wantExtraReviews) {
+      main = [...main, ..._extraCandidates()];
+    }
     if (main.isEmpty) main = _extraCandidates();
     if (main.isEmpty) main = _candidates(relaxed: true);
     if (main.isEmpty) return null;
@@ -897,7 +953,7 @@ class SessionPlanner {
   _Cand? _pickRoundRobin(Iterable<_Cand> pool, bool ignoreInterleave) {
     final list = pool.toList();
     if (list.isEmpty) return null;
-    final scripts = _activeScripts;
+    final scripts = _rotation;
     for (var k = 0; k < scripts.length; k++) {
       final idx = (_rr + k) % scripts.length;
       final s = scripts[idx];
@@ -911,7 +967,13 @@ class SessionPlanner {
   }
 
   _Cand _best(List<_Cand> l, {bool preferWords = false}) {
-    double rank(_Kind k) => k == _Kind.word && preferWords ? 0.5 : k.index.toDouble();
+    final moreReviews = _wantExtraReviews;
+    double rank(_Kind k) => switch (k) {
+          _Kind.word when preferWords => 0.5,
+          // Early reviews after learning items, ahead of new items.
+          _Kind.extra when moreReviews => 1.5,
+          _ => k.index.toDouble(),
+        };
     int cmp(_Cand a, _Cand b) {
       if (a.kind != b.kind) return rank(a.kind).compareTo(rank(b.kind));
       switch (a.kind) {
@@ -958,6 +1020,7 @@ class SessionPlanner {
       _batch.add(key);
     }
     if (card.isReview) _reviewCards++;
+    if (card.purpose == CardPurpose.consolidation) _extraCards++;
     if (card.isWord) _wordCards++;
     _issued.add(card);
     _issuedKeys.add(key);

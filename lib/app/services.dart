@@ -75,6 +75,10 @@ abstract final class PrefKeys {
   static const proficiency = 'proficiency';
   /// In-attempt inter-stroke gaps (ms) per `script|group`, for ĝ.
   static const inkGaps = 'inkGaps';
+
+  /// "More of …" choices of the practice run overview
+  /// (`PracticePreferences`: scripts and kinds of card).
+  static const practicePreferences = 'practicePreferences';
 }
 
 /// Setting keys in `Profile.settings`.
@@ -171,6 +175,10 @@ class AppServices extends ChangeNotifier {
   /// for a script the learner has not been placed in.
   Map<String, learning.ScriptProficiency> proficiency = {};
 
+  /// What the learner asked for more of (empty when never set: older
+  /// databases load unchanged).
+  learning.PracticePreferences practicePreferences = learning.PracticePreferences.none;
+
   /// Set by Settings ("measure again"); Practice shows calibration.
   bool recalibrationRequested = false;
 
@@ -204,6 +212,7 @@ class AppServices extends ChangeNotifier {
         for (final e in prof.entries)
           if (e.value is Map) '${e.key}': learning.ScriptProficiency.fromJson(Map<String, dynamic>.from(e.value as Map)),
     };
+    practicePreferences = learning.PracticePreferences.fromJson(await repo.pref(PrefKeys.practicePreferences));
     _gaps.clear();
     final gaps = await repo.pref(PrefKeys.inkGaps);
     if (gaps is Map) {
@@ -265,6 +274,12 @@ class AppServices extends ChangeNotifier {
       proficiency[r.script] = r;
     }
     await repo.putPref(PrefKeys.proficiency, {for (final e in proficiency.entries) e.key: e.value.toJson()});
+  }
+
+  /// Stores the "more of …" choices.
+  Future<void> savePracticePreferences(learning.PracticePreferences p) async {
+    practicePreferences = p;
+    await repo.putPref(PrefKeys.practicePreferences, p.toJson());
   }
 
   /// Selected target scripts that exist in the catalog, in profile order.
