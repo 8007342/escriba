@@ -1,4 +1,5 @@
 import 'package:escriba/app/practice_controller.dart';
+import 'package:escriba/app/services.dart' show SettingKeys;
 import 'package:escriba/app/view_models.dart';
 import 'package:escriba/ink/ink_surface.dart';
 import 'package:escriba/grading/grading_core.dart';
@@ -116,6 +117,7 @@ void main() {
   testWidgets('7.3 a slow but legible attempt is shown as correct, with pace and hints', (tester) async {
     final grader = FakeGrader(feedbackKeys: [FeedbackKeys.baseline, FeedbackKeys.slant]);
     final s = await testServices(grader: grader, profile: calibratedProfile(targets: ['cyrl']));
+    await s.setSetting(SettingKeys.calligraphyFeedback, false); // on by default
     final vms = await pumpReal(tester, ipad, s);
     // A very slow stroke: 6 samples 2 s apart (expected ≈ 1 s).
     await writeStroke(tester, strokeIn(tester, const Key('slot-target')), start: Duration.zero, ms: 2000);

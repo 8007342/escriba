@@ -34,6 +34,8 @@ void main() {
       profile: calibratedProfile(targets: ['hans']),
     );
     if (!auto) await s.setSetting(SettingKeys.autoCheck, false);
+    // The waits below are the normal pace's (adults default to quick).
+    await s.setSetting(SettingKeys.checkPace, 'normal');
     final vms = await pumpReal(tester, ipad, s);
     final p = vms.practice as PracticeController;
     final item = s.catalog.itemsForScript('hans').firstWhere((i) => i.glyph == '十');
