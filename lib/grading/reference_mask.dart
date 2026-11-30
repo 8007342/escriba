@@ -94,6 +94,18 @@ class ReferenceMask {
 
   /// The small components (in [hiRes] pixels when present) and their dot counts.
   final List<DotComponent> dotComponents = [];
+
+  /// Longest extent (grid pixels) of a learner stroke that can stand for
+  /// one of this reference's marks: 12% of the grid, or 1.3× its largest
+  /// mark (Amiri's dot pair is a dash longer than 12% of the grid).
+  late final double markExtent = () {
+    var m = 0.0;
+    for (final d in dotComponents) {
+      final b = Bounds.of(d.points);
+      if (b != null) m = math.max(m, (math.max(b.width, b.height) + 1) * detailScale);
+    }
+    return math.max(kGridSize * 0.12, 1.3 * m);
+  }();
   final Bounds? skeletonBounds;
 
   /// Estimated stroke thickness in grid pixels (ink area / skeleton length).
@@ -211,14 +223,25 @@ class ShapeFrame {
 /// Dots among attempt strokes (grid coordinates): each stroke under 12% of
 /// the grid is a tap or a short dash, one dot per tap and two or three for
 /// a dash standing for a pair or a triple (by its length in [dotSize]s).
-int dotsOfStrokes(List<List<P2>> grid, double dotSize) {
+int dotsOfStrokes(List<List<P2>> grid, double dotSize, {double maxExtent = kGridSize * 0.12}) {
   var n = 0;
   final d = math.max(2.0, dotSize);
   for (final s in grid) {
     final b = Bounds.of(s);
-    if (b == null || math.max(b.width, b.height) >= kGridSize * 0.12) continue;
+    if (b == null || math.max(b.width, b.height) >= maxExtent) continue;
     final l = pathLength(s);
     n += l <= d * 1.2 ? 1 : (l <= d * 3 ? 2 : 3);
+  }
+  return n;
+}
+
+/// Small marks among attempt strokes (grid coordinates): strokes under 12%
+/// of the grid, one mark each (an accent, a tick, a dot, a dash for a pair).
+int marksOfStrokes(List<List<P2>> grid, {double maxExtent = kGridSize * 0.12}) {
+  var n = 0;
+  for (final s in grid) {
+    final b = Bounds.of(s);
+    if (b != null && math.max(b.width, b.height) < maxExtent) n++;
   }
   return n;
 }

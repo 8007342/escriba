@@ -84,7 +84,16 @@ class GlyphEvidence {
     this.supersetConfusable = false,
     this.headline = false,
     this.headlineCoverage = 1,
-  });
+    int? attemptMarks,
+    int? refMarks,
+  }) : attemptMarks = attemptMarks ?? attemptDots,
+       refMarks = refMarks ?? refDots;
+
+  /// The learner's dot strokes, one per stroke, and the reference's small
+  /// components: an accent or a dakuten tick is one mark however many dots
+  /// its shape reads as.
+  final int attemptMarks;
+  final int refMarks;
 
   /// Learner strokes that are not dots.
   final int bodyStrokes;
@@ -156,13 +165,13 @@ class CompletionEstimator {
     final t = e.thresholds;
     final missing = <String>{
       if (e.bodyStrokes < e.refComponents) MissingKeys.strokes,
-      if (e.attemptDots < e.refDots) MissingKeys.dots,
+      if (e.attemptDots < e.refDots && e.attemptMarks < e.refMarks) MissingKeys.dots,
       if (e.coverage < 0.5 * t.minCoverage) MissingKeys.coverage,
       if (e.headline && e.headlineCoverage < headlineMin) MissingKeys.headline,
     };
     // Missing dots are the key rule: ب before its dot is never complete.
     if (missing.isNotEmpty) return CompletionEstimate(Completeness.incomplete, missing: missing);
-    if (e.attemptDots > e.refDots || e.extraInk > t.maxExtraInk) {
+    if (e.attemptDots > e.refDots && e.attemptMarks > e.refMarks || e.extraInk > t.maxExtraInk) {
       return const CompletionEstimate(Completeness.overfull);
     }
     final passes = e.match >= t.matchThreshold && e.coverage >= t.minCoverage;
@@ -210,6 +219,8 @@ class CompletionEstimator {
       bodyStrokes: body.length,
       attemptDots: dots,
       refDots: target.dots,
+      attemptMarks: dotStrokes.length,
+      refMarks: target.dotComponents.length,
       refComponents: target.bodyComponents,
       match: cmp?.match ?? 0,
       coverage: cmp?.coverage ?? 0,

@@ -129,7 +129,7 @@ For glyphs with reference strokes, the shape the reference strokes draw SHALL co
 A listed confusable SHALL make an attempt illegible only when it fits the attempt at least as well as the target. The fit SHALL also weigh where the ink sits in the box (its top and bottom against each reference's), so that letters which share a shape and differ in placement (ו and ן) are told apart, while a pair within a hand's natural variation (ר and ד) does not reject a correct letter.
 
 #### Scenario: Near-identical pair
-- **WHEN** the target is ר and the learner writes it with natural variation
+- **WHEN** the target is ר and the learner writes ר as shown, which ד matches almost as well
 - **THEN** the verdict is legible
 
 #### Scenario: Confusables on the variant harness
@@ -148,7 +148,7 @@ Grading SHALL also weigh the attempt against the script's other letters near the
 - **THEN** at most 2% of them are graded legible
 
 ### Requirement: Dots carry the letter
-For a reference with dots (nuqta, the dots of ё, i's tittle, dakuten), a legible attempt SHALL have the same number of dots, counted from the ink or from the learner's taps and short dashes (a dot touching the body; a dash two or three dots long counts as a pair or a triple). A wrong number of dots SHALL fail with the "check the dots" feedback.
+For an Arabic or kana reference with dots (nuqta, dakuten) and no reference strokes, a legible attempt SHALL have the same number of dots, counted from the ink, from the learner's taps and short dashes (a dash two or three dots long is a pair or a triple), or as one learner mark per reference mark. A wrong number SHALL fail with "check the dots".
 
 #### Scenario: An extra dot
 - **WHEN** the target is ب and the learner writes the body with two dots below

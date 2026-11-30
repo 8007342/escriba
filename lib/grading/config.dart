@@ -8,7 +8,7 @@ class Stage0Thresholds {
     this.matchThreshold = 0.7,
     this.minCoverage = 0.65,
     this.maxExtraInk = 0.3,
-    this.confusableMargin = -0.03,
+    this.confusableMargin = 0,
     this.indistinctChamfer = 0.8,
     this.chamferScale = 6,
     this.tolerance = 3,
@@ -19,7 +19,7 @@ class Stage0Thresholds {
     this.competitorLead = 0.05,
     this.slants = const [-0.15, 0.15],
     this.placementWeight = 0.15,
-    this.requireDots = true,
+    this.requireDots = false,
   });
 
   /// Total centreline length below which the attempt is "too little ink" (a tap).
@@ -68,9 +68,11 @@ class Stage0Thresholds {
   /// ו and ן, ר and ך, o and ° share a shape and differ in placement.
   final double placementWeight;
 
-  /// A reference with dots (ب, ё, ぶ) is legible only with the same number
-  /// of dots: the dots carry the letter's identity (ب ت ث ن ي differ only in
-  /// them), whether or not the letter they would make is a listed confusable.
+  /// A reference with dots is legible only with the same number of dots:
+  /// in Arabic the dots carry the letter's identity (ب ت ث ن ي differ only
+  /// in them), whether or not the letter they would make is a listed
+  /// confusable. On by default for Arabic only: elsewhere small marks are
+  /// accents and ticks whose dot count the font does not tell reliably.
   final bool requireDots;
 
   /// Confusables whose own skeleton chamfer to the target is below this are
@@ -155,7 +157,7 @@ class StrokeOrderThresholds {
 class GradingConfig {
   const GradingConfig({
     this.stage0 = const Stage0Thresholds(),
-    this.stage0PerScript = const {},
+    this.stage0PerScript = const {'arab': Stage0Thresholds(requireDots: true), 'jpan': Stage0Thresholds(requireDots: true)},
     this.strokeOrder = const StrokeOrderThresholds(),
     this.preferenceBlend = 0.35,
     this.maxFeedback = 2,

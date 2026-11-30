@@ -109,6 +109,8 @@ class Stage0Verifier {
   /// strokes, another hand): the best fitting one is graded. [competitors]
   /// are the script's other letters; they reject only an attempt that one
   /// of them fits clearly better. [script] selects per-script thresholds.
+  /// [requireDots] overrides the thresholds' rule (off for glyphs with
+  /// reference strokes: a Han dot is a stroke the stroke matcher checks).
   Assessment assess(
     List<GradingStroke> strokes,
     GradingFrame frame,
@@ -117,6 +119,7 @@ class Stage0Verifier {
     String? script,
     List<ReferenceMask> alternates = const [],
     List<ReferenceMask> competitors = const [],
+    bool? requireDots,
   }) {
     final t = config.stage0For(script);
     final mapping = GridMapping(frame);
@@ -155,7 +158,7 @@ class Stage0Verifier {
       }
     }
 
-    final dotsOk = !t.requireDots || target.dots == 0 || cmpT.dotsMatch;
+    final dotsOk = !(requireDots ?? t.requireDots) || target.dots == 0 || cmpT.dotsMatch;
     final passes =
         cmpT.match >= t.matchThreshold && cmpT.coverage >= t.minCoverage && cmpT.extraInk <= t.maxExtraInk && dotsOk;
     var beatsConfusables = winner == null || winnerScore <= targetScore + t.confusableMargin;
@@ -204,7 +207,7 @@ class Stage0Verifier {
         position: placement.position,
         coverage: cmpT.coverage,
         extraInk: cmpT.extraInk,
-        iou: cmpT.iou,
+        iou: iouOf(grid, cmpT),
         match: cmpT.match,
       ),
       feedbackKeys: feedback.take(config.maxFeedback).toList(),
@@ -229,13 +232,48 @@ class Stage0Verifier {
       final sheared = [
         for (final s in grid) [for (final p in s) P2(p.x + k * (b.centerY - p.y), p.y)],
       ];
-      final c = _compare(sheared, ref, t, shear: k, shearY: b.centerY);
+      final c = _compare(sheared, ref, t, shear: k, shearY: b.centerY, written: grid);
       if (c.match > best.match) best = c;
     }
     return best;
   }
 
-  ShapeComparison _compare(List<List<P2>> grid, ReferenceMask ref, Stage0Thresholds t, {double shear = 0, double shearY = 0}) {
+  /// Attempt size over reference size (larger sides).
+  static double aScale(Bounds a, Bounds r) {
+    final la = math.max(a.width, a.height), lr = math.max(r.width, r.height);
+    return lr <= 0 ? 1 : (la / lr).clamp(0.25, 4.0);
+  }
+
+  static final Expando<Map<double, int>> _dotCache = Expando();
+
+  /// Raster dot count of the attempt with a pen of half the reference's
+  /// stroke width, cached on the attempt's point lists.
+  static int _rasterDots(List<List<P2>> grid, double strokeWidth) {
+    final pen = (math.max(1.0, strokeWidth * 0.5) * 4).round() / 4;
+    final cache = _dotCache[grid] ??= {};
+    return cache.putIfAbsent(pen, () => countStrokeDots(grid, pen));
+  }
+
+  /// Ink overlap (IoU of the dilated masks) of the attempt as fitted in
+  /// [c], at the reference's own size (reported, not used in the match).
+  double iouOf(List<List<P2>> grid, ShapeComparison c) {
+    final ref = c.ref, sf = c.frame;
+    if (ref == null || sf == null || c.fit == null) return 0;
+    final inGrid = [
+      for (final s in grid) [for (final p in s) sf.toGrid(c.toShape(p))],
+    ];
+    final inked = rasterizeStrokes(inGrid, penWidth: math.max(1.5, ref.strokeWidth));
+    return iou(dilate(inked, 1), dilate(ref.mask, 1, dt: ref.maskDt));
+  }
+
+  ShapeComparison _compare(
+    List<List<P2>> grid,
+    ReferenceMask ref,
+    Stage0Thresholds t, {
+    double shear = 0,
+    double shearY = 0,
+    List<List<P2>>? written,
+  }) {
     final aBounds = Bounds.of(grid.expand((s) => s));
     final rBounds = ref.skeletonBounds;
     if (aBounds == null || rBounds == null) return ShapeComparison.none;
@@ -255,25 +293,25 @@ class Stage0Verifier {
     final shape = (1 - chamfer / t.chamferScale).clamp(0.0, 1.0);
     final coverage = fractionWithin(sf.skeleton, dtA, t.tolerance);
     final extra = 1 - fractionWithin(centre, sf.dt, t.tolerance);
-    // Ink overlap and dots in the grid, at the reference's own size.
-    final inGrid = sf.k == 1
-        ? fitted
-        : [
-            for (final s in fitted) [for (final p in s) sf.toGrid(p)],
-          ];
-    final inked = rasterizeStrokes(inGrid, penWidth: math.max(1.5, ref.strokeWidth));
-    final i = iou(dilate(inked, 1), dilate(ref.mask, 1, dt: ref.maskDt));
     // Dots by raster, or by the learner's taps and short dashes (a dot
-    // written touching the body merges with it in the raster).
-    final dotsMatch = countStrokeDots(inGrid, math.max(1.0, ref.strokeWidth * 0.5)) == ref.dots ||
-        ref.dots > 0 && dotsOfStrokes(inGrid, ref.strokeWidth) == ref.dots;
+    // written touching the body merges with it in the raster). Counted on
+    // the attempt as written (once per attempt and pen width).
+    final w = written ?? grid;
+    final sc = aScale(aBounds, rBounds);
+    // A reference's small marks are counted as dots by their shape, which
+    // reads an accent or a dakuten tick as several: one learner mark per
+    // reference mark matches too.
+    final dotsMatch = _rasterDots(w, ref.strokeWidth) == ref.dots ||
+        ref.dots > 0 &&
+            (dotsOfStrokes(w, ref.strokeWidth * sc, maxExtent: ref.markExtent * sc) == ref.dots ||
+                marksOfStrokes(w, maxExtent: ref.markExtent * sc) == ref.dotComponents.length);
     var match = 0.5 * shape + 0.3 * coverage + 0.2 * (1 - extra);
     if (!dotsMatch) match *= t.dotMismatchFactor;
     return ShapeComparison(
       shape: shape,
       coverage: coverage,
       extraInk: extra,
-      iou: i,
+      iou: 0,
       chamfer: chamfer,
       dotsMatch: dotsMatch,
       match: match,

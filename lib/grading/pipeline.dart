@@ -50,6 +50,7 @@ class GradingPipeline {
       script: style.script,
       alternates: alternates,
       competitors: competitors,
+      requireDots: hasRef ? false : null,
     );
     final order = (hasRef && strokes.isNotEmpty) ? StrokeOrderMatcher(config.strokeOrder).match(strokes, frame, reference) : null;
     final flagged = order == null

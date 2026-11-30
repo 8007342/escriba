@@ -106,7 +106,24 @@ The completion estimate after the last stroke is recorded too: "delayed" is a co
 
 ### 3.2 Before
 
-RESULTS_BEFORE
+Grader 1.0.0 (`origin/integration` at dda0ba9), same harness:
+
+| script | correct | false reject | delayed (not complete) | other hands rejected | confusables accepted | look-alikes accepted | other letters accepted | missing dot accepted | extra dot accepted |
+|---|---|---|---|---|---|---|---|---|---|
+| latn | 262 | 0.0% | 26.0% | 22.6% | 0.0% | – | 25.0% | 0.0% | 0.0% |
+| cyrl | 256 | 0.0% | 23.4% | 71.9% | 0.0% | 100.0% | 27.1% | – | – |
+| arab | 286 | 2.1% | 57.0% | – | 0.0% | – | 6.3% | 0.0% | 70.0% |
+| hebr | 256 | 18.0% | 26.2% | – | 2.3% | 62.5% | 16.7% | – | – |
+| deva | 256 | 0.0% | 41.8% | 28.1% | 0.0% | 100.0% | 37.5% | – | – |
+| jpan | 271 | 10.3% | 18.8% | 0.0% | 0.0% | – | 0.0% | 20.0% | 80.0% |
+| hans | 256 | 31.3% | 0.0% | 0.0% | 0.0% | – | 0.0% | – | – |
+| **all** | 1843 | **8.7%** | **28.0%** | 25.8% | 0.7% | 81.3% | **16.1%** | 5.9% | **64.7%** |
+
+False rejects by variant group: size 5.8%, aspect 9.5%, slant/rotation 10.1%, offset 6.3%, wobble 8.0%,
+proportions 8.0%, dots 21.6%, natural mixes 8.5%.
+
+"Look-alikes" are listed confusables with the same shape as the target (Cyrillic а and Latin a, false friends):
+no shape grader can tell them apart, and both versions skip them on purpose.
 
 ### 3.3 Causes found
 
@@ -145,19 +162,53 @@ RESULTS_BEFORE
   confusables alike.
 - **Reference strokes as a second model**: for glyphs with stroke data the medians are rendered as a reference
   (`ReferenceMask.fromStrokes`) and the attempt is graded against whichever model fits best.
-- **Listed confusables by the better fit** (`confusableMargin` CONF_MARGIN): a confusable rejects only when it fits at
+- **Listed confusables by the better fit** (`confusableMargin` 0): a confusable rejects only when it fits at
   least as well as the target; the fit is weighed with where the ink sits in the box (`placementWeight` 0.15), which
   separates ו/ן and ר/ך.
 - **The script's other letters as competitors** (`competitorLead` 0.05): up to 24 letters of the same kind nearest the
   target in teaching order; one rejects only when it fits clearly better, and is named in the feedback.
-- **Dots** (`requireDots`): counted from the raster or from the learner's taps and short dashes (a dash 2–3 dots long is
-  a pair or a triple); a reference with dots needs the same count ("check the dots").
+- **Dots** (`requireDots`, on for Arabic and kana): counted from the raster, from the learner's taps and short dashes
+  (a dash 2–3 dots long is a pair or a triple, up to 1.3× the reference's largest mark), or one learner mark per
+  reference mark (an accent or a dakuten tick is one mark however many dots the font's shape reads as); a reference
+  with dots needs the same count ("check the dots"). Off where reference strokes exist (a Han dot is a stroke the
+  stroke matcher checks) and for scripts whose small marks are accents.
 - **Completion**: a short stroke counts as a dot only when the reference has dots, or when it is a tap (under 2.5 grid
   pixels).
 
 ### 3.5 After
 
-RESULTS_AFTER
+Grader 1.1.0 (this change), same harness (`variant_harness_test.dart` asserts the targets):
+
+| script | correct | false reject | delayed (not complete) | other hands rejected | confusables accepted | look-alikes accepted | other letters accepted | missing dot accepted | extra dot accepted |
+|---|---|---|---|---|---|---|---|---|---|
+| latn | 262 | 0.0% | 12.6% | 22.6% | 0.0% | – | 0.0% | 0.0% | 0.0% |
+| cyrl | 256 | 0.0% | 0.0% | 78.1% | 0.0% | 100.0% | 2.1% | – | – |
+| arab | 286 | 0.7% | 54.9% | – | 0.0% | – | 0.0% | 0.0% | 0.0% |
+| hebr | 256 | 4.7% | 12.5% | – | 2.3% | 75.0% | 0.0% | – | – |
+| deva | 256 | 0.0% | 12.5% | 31.3% | 0.0% | 100.0% | 0.0% | – | – |
+| jpan | 271 | 0.7% | 1.8% | 6.3% | 0.0% | – | 0.0% | 0.0% | 0.0% |
+| hans | 256 | 0.0% | 0.0% | 0.0% | 0.0% | – | 2.1% | – | – |
+| **all** | 1843 | **0.9%** | **14.1%** | 28.7% | 0.7% | 87.5% | **0.6%** | 0.0% | **0.0%** |
+
+False rejects by variant group: size 0.4%, aspect 0.6%, slant/rotation 0.3%, offset 2.7%, wobble 0.9%,
+proportions 0.0%, dots 7.8%, natural mixes 0.9%.
+
+Reading it:
+- False rejects fell from 8.7% to 0.9% (Han 31% → 0, kana 10% → 0.7%, Hebrew 18% → 4.7%), while other letters
+  accepted fell from 16% to 0.6% and wrong dots from 65% to 0 (Arabic, kana).
+- Delayed estimates fell from 28% to 14%. What is left is mostly Arabic's superset rule (cause 8, by design: it ends
+  legible), Devanagari ऐ's headline and Latin i, where the harness's traced strokes split a stroke a hand would write
+  whole.
+- Hebrew's remaining rejects are ר/ד against ך and ז against ו under offsets and narrowing: pairs that differ by a
+  descender or a head a few pixels wide. They are within the 5% target; real attempts will tell whether the
+  placement weight needs another notch.
+- "Other hands" rejected rose a little (26% → 29%): with tolerances relative to the letter, small letters are judged as
+  strictly as capitals, so a true allograph (Caveat's cursive Cyrillic т, Kalam's single-storey forms) fails as it
+  should under a print model. Learners who write cursive pick the handwritten model hand (`cyrl-hand`, `deva-hand`).
+- Tuning (16 letters per script, false reject / confusables accepted): margin −0.03 (target must lead) 3.9% / 0%,
+  Hebrew 10.6%; margin 0 2.9% / 1.5%, Hebrew 3.8%; margin 0 without placement 3.6%, Hebrew 8.8%; placement 0.3 no
+  better than 0.15. Before the Han fix (dots not required where reference strokes exist) these runs included 10% Han
+  rejects.
 
 ## 4. The error highlight
 

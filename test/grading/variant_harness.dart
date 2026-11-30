@@ -45,7 +45,8 @@ class Variant {
   final P2 dotShift;
   final bool dotDash;
 
-  /// Each group of touching dots (a pair, a triple) written as one dash.
+  /// Each small mark of the reference (an accent, a tick, a group of
+  /// touching dots) written as one short stroke along its length.
   final bool dotJoin;
 }
 
@@ -117,7 +118,7 @@ final correctVariants = <Variant>[
   Variant('proportions', _proportion(0.8)),
   Variant('dots moved', _id, dotShift: const P2(1.6, -1.4)),
   Variant('dots as dashes', _id, dotDash: true),
-  Variant('dot pairs as one dash', natural(5), dotJoin: true),
+  Variant('marks as one stroke each', natural(5), dotJoin: true),
   for (var s = 0; s < 4; s++) Variant('natural $s', natural(s)),
 ];
 
@@ -129,7 +130,7 @@ const variantGroups = {
   'offset': ['offset'],
   'wobble': ['wobble'],
   'proportions': ['proportions'],
-  'dots': ['dots moved', 'dots as dashes', 'dot pairs as one dash'],
+  'dots': ['dots moved', 'dots as dashes', 'marks as one stroke each'],
   'natural': ['natural 0', 'natural 1', 'natural 2', 'natural 3'],
 };
 
@@ -159,10 +160,11 @@ List<GradingStroke> strokesFromMask(ReferenceMask ref, GradingFrame frame, Varia
       hi = math.max(hi, t);
     }
     for (var j = 0; j < d.count; j++) {
-      final q = (c + dir * (lo + (hi - lo) * (j + 0.5) / d.count)) * k;
-      dots.add(q);
-      group.add(q);
+      dots.add((c + dir * (lo + (hi - lo) * (j + 0.5) / d.count)) * k);
     }
+    // The mark as one stroke along its length (an accent, a dakuten tick,
+    // a dot pair as one dash).
+    group.addAll([(c + dir * lo) * k, (c + dir * hi) * k]);
   }
   final bodies = [
     for (final s in traceSkeleton(body))
@@ -180,10 +182,7 @@ List<GradingStroke> strokesFromMask(ReferenceMask ref, GradingFrame frame, Varia
     for (final s in bodies) [for (final p in s) v.warp(p, c)],
     if (!dropDots && v.dotJoin)
       for (final g in groups)
-        if (g.length == 1)
-          [v.warp(g.first, c) - const P2(0.15, 0), v.warp(g.first, c) + const P2(0.15, 0)]
-        else
-          [v.warp(g.first, c), v.warp(g.last, c)],
+        [v.warp(g.first, c), v.warp(g.last, c)],
     if (!dropDots && !v.dotJoin)
       for (final d in dots)
         () {
@@ -346,7 +345,7 @@ Future<Map<String, ScriptRates>> runHarness(
         );
         rates.trials.add(Trial(script, it.glyph, kind, variant, a.legible, e.completeness, a.scores.match));
         if (log != null && (kind == 'correct' || kind == 'allograph') && (!a.legible || e.completeness != Completeness.complete)) {
-          log('$script ${it.glyph} $kind/$variant legible=${a.legible} est=${e.completeness.name} '
+          log('$script ${it.glyph} $kind/$variant legible=${a.legible} est=${e.completeness.name}${e.missing} '
               'match=${a.scores.match.toStringAsFixed(2)} cov=${a.scores.coverage.toStringAsFixed(2)} '
               'extra=${a.scores.extraInk.toStringAsFixed(2)} fb=${a.feedbackKeys} conf=${a.confusedWith ?? ''}');
         }
@@ -358,7 +357,6 @@ Future<Map<String, ScriptRates>> runHarness(
       List<GradingStroke> correct(Variant v) => ref != null ? strokesFromRef(ref, frame, v) : strokesFromMask(target, frame, v);
       for (final v in correctVariants) {
         if ((v.dotShift != _noShift || v.dotDash || v.dotJoin) && (target.dots == 0 || ref != null)) continue;
-        if (v.dotJoin && !target.dotComponents.any((d) => d.count > 1)) continue;
         grade('correct', v.name, correct(v));
       }
       // Other hands: the same letter in another font.
