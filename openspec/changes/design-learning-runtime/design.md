@@ -186,6 +186,14 @@ The planner (`lib/learning/session_planner.dart`) never returns null before the 
 
 Root cause recap (research §1): a per-session cap of 4 new items, no learning steps in FSRS and no restart of a session left the queue empty after 40 cards, and acquisition recalls in the 85% window could lock new items until reviews fell due days later.
 
+### D14. Practice bookmarks: the run's pages behind the top and bottom notes
+
+The top and bottom sticky notes were decoration; in Practice they now navigate the practice run, which gets two pages of its own before the active card. Mapping: the **top** edge holds the run's front pages, like bookmarks at the head of a notebook: "start" (lime) → the run's first page (its settings and "start over"), "so far" (pink) → the run overview; the **bottom** edge, nearest the writing hand, holds "now" (yellow, the Practice colour) → back to the active card. The fourth note (blue, bottom) stays decoration. The page order is start → so far → now, so turning to "start" flips backward and "now" forward. Outside Practice the notes stay unlabelled decoration (labels that do nothing would mislead), and the Practice section tab always lands on "now".
+
+The navigation state lives in `NotebookState` (a place is a section plus a `PracticeLeaf`; each place keeps its own page keys so a page keeps its state across flips). The card's ink is held by `PracticeController`'s ink controllers, so it survives the card page leaving the tree; while the card is away (`setCardShown(false)`) the automatic-check timer is not armed, so a letter is never graded unseen, and the check resumes on return. The edge margin grows a little (landscape 14–26 px, portrait 18–30 px) so a labelled note is about a fingertip high; the pages still fill the screen within the fill-screen limits.
+
+Preferences ("more of") are pure planner weights (`PracticePreferences`, `lib/learning`): extra rotation turns for a preferred script, word share up (60%) or down (half), one more batch slot for new letters, early reviews mixed in up to 35% of the cards. They never reorder the hard rules (placement, due reviews and the 70% review share, caps and gates, stop-new, interleaving). They are stored as prefs key `practicePreferences` next to the existing records; a missing record means none, so older databases need no migration. Starting the run over is destructive only for the run's tally, but still follows the cross-out-and-tick rule so a stray strike cannot lose a round.
+
 ## Risks / Trade-offs
 
 - [Word windows at the word's height assume the word is written on one line at roughly even spacing] → The ink is stretched onto the reference extent first; thresholds for words are the single-glyph ones and need tuning on device data (the window match of a correct synthetic word is ~0.83, of a one-letter substitution ~0.65).

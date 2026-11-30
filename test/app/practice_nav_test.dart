@@ -159,7 +159,7 @@ void main() {
       }
       await tester.pump();
       await tapTab(tester, 'tab-practice-sofar');
-      expect(find.text('round 1: 3 cards · 100% right · 0.8× the time'), findsOneWidget);
+      expect(find.text('round 1 · 3 cards · 100% right · 0.8× the time'), findsOneWidget);
       await tester.tap(find.byKey(const Key('more-script-arab')));
       await tester.tap(find.byKey(const Key('more-kind-words')));
       await tester.pump(const Duration(milliseconds: 500));

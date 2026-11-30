@@ -18,6 +18,11 @@ Practice never runs dry: a short placement (self-report plus a few probe
 cards) puts learners at their level in each script, letters come in chained
 batches with fast tracks for proficient writers, and words spelled with the
 letters already learned follow from the third letter on.
+In Practice, the sticky notes on the top and bottom edges of the notebook
+turn to the run's first page ("start": its settings and a crossed-out "start
+over"), the run so far ("so far": cards per script and kind; circle "more" to
+get more of a script, words, reviews or new letters) and back to the card
+("now").
 Screenshots: [docs/ux/](docs/ux/).
 
 ## Run it locally

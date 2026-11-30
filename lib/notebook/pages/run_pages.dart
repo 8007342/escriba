@@ -75,15 +75,16 @@ class _RunStartPageState extends State<RunStartPage> {
             ),
           ),
           const PencilLine('(the checking pace is on the Settings page)'),
-        ];
-        final right = <Widget>[
           const Heading('Where you started', highlight: NotebookPalette.yellow),
           for (final s in run.scripts)
-            PageRow(
+            _NoteRow(
               key: Key('run-start-${s.id}'),
-              child: HandText('${s.name}: ${_selfReportLabel(s.selfReport)}, ${s.placement}'),
+              label: s.name,
+              note: '${_selfReportLabel(s.selfReport)} · ${s.placement}',
             ),
-          const BlankLine(),
+        ];
+        final right = <Widget>[
+          const Heading('Start over', highlight: NotebookPalette.pink),
           PageRow(
             margin: const MarginNote('careful!'),
             child: OnRules(
@@ -133,11 +134,12 @@ class RunOverviewPage extends StatelessWidget {
   final PageSide side;
   final ValueChanged<PracticeLeaf>? onLeaf;
 
-  static String stats(RunTallyView t) {
+  /// "3 cards · 100% right · 0.8× the time" ([short]: "3 cards · 100% · 0.8×").
+  static String stats(RunTallyView t, {bool short = false}) {
     final parts = ['${t.cards} card${t.cards == 1 ? '' : 's'}'];
     final a = t.accuracy;
-    if (a != null) parts.add('${(a * 100).round()}% right');
-    if (t.pace != null) parts.add('${t.pace!.toStringAsFixed(1)}× the time');
+    if (a != null) parts.add('${(a * 100).round()}%${short ? '' : ' right'}');
+    if (t.pace != null) parts.add('${t.pace!.toStringAsFixed(1)}×${short ? '' : ' the time'}');
     return parts.join(' · ');
   }
 
@@ -150,7 +152,7 @@ class RunOverviewPage extends StatelessWidget {
         final left = <Widget>[
           const PageTitle('Practice', margin: MarginNote('so far')),
           const Heading('This run so far', highlight: NotebookPalette.pink),
-          PageRow(child: HandText('round ${o.round}: ${stats(o.total)}', key: const Key('run-total'), maxLines: 1)),
+          PageRow(child: HandText('round ${o.round} · ${stats(o.total)}', key: const Key('run-total'))),
           const BlankLine(),
           const PencilLine('scripts: circle "more" for more of one'),
           for (final s in o.scripts)
@@ -194,37 +196,99 @@ class _TallyRow extends StatelessWidget implements RuledRow {
   @override
   Widget build(BuildContext context) {
     final m = RulesScope.of(context);
+    Text label() =>
+        Text(tally.label, style: HandStyles.body(m), maxLines: 1, softWrap: false, overflow: TextOverflow.ellipsis);
+    Text stats() => Text(
+      RunOverviewPage.stats(tally, short: true),
+      style: HandStyles.small(m),
+      maxLines: 1,
+      softWrap: false,
+      overflow: TextOverflow.fade,
+    );
+    final more = Circled(
+      key: moreKey,
+      seed: 'more-${tally.label}',
+      selected: tally.more,
+      semanticLabel: 'more ${tally.label}',
+      onSelected: onMore,
+      child: Text('more', style: HandStyles.small(m, color: NotebookPalette.ink)),
+    );
     return PageRow(
-      child: SizedBox(
-        height: m.lineSpacing,
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.end,
-          children: [
-            Expanded(
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: AlignmentDirectional.bottomStart,
-                child: Text.rich(
-                  TextSpan(
-                    children: [
-                      TextSpan(text: tally.label, style: HandStyles.body(m)),
-                      TextSpan(text: '   ${RunOverviewPage.stats(tally)}', style: HandStyles.small(m)),
-                    ],
+      child: LayoutBuilder(
+        builder: (context, c) {
+          // Narrow pages (phone portrait): the numbers go on the next rule.
+          final narrow = c.maxWidth < m.lineSpacing * 11;
+          final first = SizedBox(
+            height: m.lineSpacing,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Expanded(
+                  child: OnRules(
+                    child: narrow
+                        ? label()
+                        : Row(
+                            crossAxisAlignment: CrossAxisAlignment.baseline,
+                            textBaseline: TextBaseline.alphabetic,
+                            children: [
+                              Flexible(child: label()),
+                              SizedBox(width: m.lineSpacing * 0.3),
+                              Flexible(child: stats()),
+                            ],
+                          ),
                   ),
-                  maxLines: 1,
-                  softWrap: false,
+                ),
+                more,
+              ],
+            ),
+          );
+          if (!narrow) return first;
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              first,
+              SizedBox(
+                height: m.lineSpacing,
+                child: Padding(
+                  padding: EdgeInsetsDirectional.only(start: m.lineSpacing * 0.5),
+                  child: OnRules(child: stats()),
                 ),
               ),
-            ),
-            Circled(
-              key: moreKey,
-              seed: 'more-${tally.label}',
-              selected: tally.more,
-              semanticLabel: 'more ${tally.label}',
-              onSelected: onMore,
-              child: Text('more', style: HandStyles.small(m, color: NotebookPalette.ink)),
-            ),
-          ],
+            ],
+          );
+        },
+      ),
+    );
+  }
+}
+
+/// A label in pen and a note in pencil after it, wrapping onto the rules.
+class _NoteRow extends StatelessWidget implements RuledRow {
+  const _NoteRow({super.key, required this.label, required this.note});
+
+  final String label;
+  final String note;
+
+  @override
+  Widget build(BuildContext context) {
+    final m = RulesScope.of(context);
+    final body = HandStyles.body(m);
+    return PageRow(
+      child: OnRules(
+        child: Text.rich(
+          TextSpan(
+            children: [
+              TextSpan(text: label, style: body),
+              TextSpan(text: '  $note', style: HandStyles.small(m)),
+            ],
+          ),
+          strutStyle: StrutStyle(
+            fontFamily: body.fontFamily,
+            fontSize: body.fontSize,
+            height: m.lineSpacing / body.fontSize!,
+            leading: 0,
+            forceStrutHeight: true,
+          ),
         ),
       ),
     );

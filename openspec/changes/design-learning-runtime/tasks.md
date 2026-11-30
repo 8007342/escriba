@@ -93,6 +93,12 @@
 - [x] 13.4 App: self-report page (circled choices, "start writing" tick), probe cards with "I don't know this one", recall hides the model, rounds with an "another round" tick, proficiency stored in prefs (erase clears it; re-placement after a wipe); verify with widget and controller tests on tablet and phone
 - [ ] 13.5 Device check on a stylus tablet: placement as "I can write it" in Russian, word cards graded fairly, word thresholds tuned from real attempts
 
+## 14. Practice bookmarks: the run's start, its overview and "more of"
+
+- [x] 14.1 Specs: notepad-shell "Practice bookmarks" (top notes "start" and "so far", bottom note "now"; decoration elsewhere), practice-session "Run start page" (settings, start over by cross-out and tick) and "Run overview and preferences" (tallies per script and kind, circled "more", stored per profile, the card waits while away), mastery-pacing "Practice preferences"; design D14; verify `openspec validate design-learning-runtime --strict`
+- [x] 14.2 `lib/learning/practice_preferences.dart` and planner weighting (rotation with extra turns, weighted new-item slots, word share, one more batch slot, early reviews mixed in), hard rules kept; verify with unit tests (preferred script about twice the cards and never three in a row, word share up and down, early reviews, due reviews first, new-item caps, a change applies from the next card)
+- [x] 14.3 App: `PracticeLeaf` navigation in the notebook (flip order start → so far → now, labelled edge notes in Practice, taller edge margin), `RunStartPage` and `RunOverviewPage`, run tally and restart in `PracticeController`, automatic check held while the card is away, `practicePreferences` pref; verify with widget tests at 1280×720, 1920×1080, 800×1280 and 390×844 (navigation, ink kept, start-over confirmation, preferences stored and reloaded) and the idle-frames test on the run pages
+
 ## Workflow follow-up
 
 - Hardware validation on iPad + Pencil, a Windows pen device and an Android S Pen (pressure, palm rejection, Scribble).
