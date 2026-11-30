@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'helpers.dart';
 
-const sevenTargets = ['arab', 'cyrl', 'hira', 'kana', 'hebr', 'deva', 'hans'];
+const eightTargets = ['arab', 'cyrl', 'hira', 'kana', 'hebr', 'deva', 'hans', 'hang'];
 
 Map<String, List<LearningItem>> itemsFor(List<String> scripts, int perScript) =>
     {
@@ -50,8 +50,8 @@ void main() {
       );
 
   group('interleaving', () {
-    test('Scenario: eight cards with seven targets interleave', () {
-      final items = itemsFor(sevenTargets, 6);
+    test('Scenario: eight cards with eight targets interleave', () {
+      final items = itemsFor(eightTargets, 6);
       final clock = Clock(start);
       final p = planner(clock, items: items, states: dueStates(items, 2));
       final cards = simulate(p, clock, 8);
@@ -60,8 +60,8 @@ void main() {
       expect(cards.map((c) => c.script).toSet().length, greaterThan(1));
     });
 
-    test('fresh learner, seven targets, whole session never 3 in a row', () {
-      final items = itemsFor(sevenTargets, 6);
+    test('fresh learner, eight targets, whole session never 3 in a row', () {
+      final items = itemsFor(eightTargets, 6);
       final clock = Clock(start);
       final p = planner(clock, items: items);
       final cards = simulate(p, clock, 60);
@@ -69,8 +69,8 @@ void main() {
       expect(maxConsecutiveSameScript(cards), lessThanOrEqualTo(2));
     });
 
-    test('fresh learner, seven targets: one new item per script, all of them rotate', () {
-      final items = itemsFor(sevenTargets, 6);
+    test('fresh learner, eight targets: one new item per script, all of them rotate', () {
+      final items = itemsFor(eightTargets, 6);
       final clock = Clock(start);
       final p = planner(clock, items: items);
       final cards = simulate(p, clock, 80);
@@ -100,25 +100,26 @@ void main() {
     });
 
     test('the next batch gives the new items to the scripts left out', () {
-      final items = itemsFor(sevenTargets, 6);
+      final items = itemsFor(eightTargets, 6);
       final clock = Clock(start);
       final p1 = planner(clock, items: items);
       final news = simulate(p1, clock, 80).where((c) => c.isNew).map((c) => c.itemId).toList();
       expect(news.length, greaterThan(4), reason: 'batches chain within the session');
-      expect(news.skip(4).take(3).toSet(), {
+      expect(news.skip(4).take(4).toSet(), {
         'hebr-0',
         'deva-0',
         'hans-0',
-      }, reason: 'fewest introduced first (0 for hebr/deva/hans), then target order');
-      expect(p1.states.keys.map((k) => k.split('-').first).toSet(), sevenTargets.toSet(),
-          reason: 'one session reaches all seven targets');
+        'hang-0',
+      }, reason: 'fewest introduced first (0 for hebr/deva/hans/hang), then target order');
+      expect(p1.states.keys.map((k) => k.split('-').first).toSet(), eightTargets.toSet(),
+          reason: 'one session reaches all eight targets');
 
       // A later session carries on with the scripts that have the fewest.
       clock.advance(const Duration(hours: 20));
       final p2 = SessionPlanner(
         itemsByScript: items,
         states: p1.states,
-        targets: sevenTargets,
+        targets: eightTargets,
         baseline: baseline,
         now: clock.now,
         sessionId: 'tomorrow',
@@ -136,7 +137,7 @@ void main() {
     });
 
     test('a pinned script gets every card', () {
-      final items = itemsFor(sevenTargets, 6);
+      final items = itemsFor(eightTargets, 6);
       final clock = Clock(start);
       final p = planner(clock, items: items, pinned: 'hebr');
       final cards = simulate(p, clock, 20);
@@ -447,7 +448,7 @@ void main() {
 
   group('planned cards', () {
     test('the plan is the ladder work ahead; the queue goes on past it', () {
-      for (final (scripts, acquired) in [(['cyrl'], 0), (['cyrl', 'arab'], 0), (['cyrl', 'arab'], 2), (sevenTargets, 2)]) {
+      for (final (scripts, acquired) in [(['cyrl'], 0), (['cyrl', 'arab'], 0), (['cyrl', 'arab'], 2), (eightTargets, 2)]) {
         final items = itemsFor(scripts, 8);
         final clock = Clock(start);
         final p = planner(clock, items: items, states: dueStates(items, acquired));

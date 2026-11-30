@@ -18,18 +18,22 @@ Each teachable item SHALL be a glyph in one script, with a stable id. It SHALL c
 - **THEN** it exposes simplified 学, traditional 學, pinyin xué, the stroke count of each form, and meanings in en/fr/es
 
 ### Requirement: Supported scripts
-The catalog SHALL support at least: Latin (en, fr, es, including accented letters), Arabic, Cyrillic (Russian), Han Simplified, Han Traditional, Japanese hiragana, katakana and kanji, Hebrew, and Devanagari (Hindi).
+The catalog SHALL support at least: Latin (en, fr, es, including accented letters), Arabic, Cyrillic (Russian), Han Simplified, Han Traditional, Japanese hiragana, katakana and kanji, Hebrew, Devanagari (Hindi), and Korean Hangul (jamo and syllable blocks).
 
 #### Scenario: Script list
 - **WHEN** the learner opens the Alphabets page
 - **THEN** every script above is listed, with its native name and direction (LTR or RTL)
 
+#### Scenario: Hangul jamo and blocks
+- **WHEN** the catalog loads the Korean consonant ㄱ and the syllable block 가
+- **THEN** ㄱ exposes its name 기역 (giyeok), its Revised Romanization "g / k", its stroke count 1 and an example word with English, French and Spanish meanings, and 가 exposes its jamo ㄱ + ㅏ, its romanization "ga" and its stroke count 3
+
 ### Requirement: Default selection
-On first run the known (reference) languages SHALL default to English, French and Spanish. The target scripts SHALL default to Arabic, Simplified Chinese, Traditional Chinese, Russian, Japanese, Hebrew and Hindi. The learner SHALL be able to change both.
+On first run the known (reference) languages SHALL default to English, French and Spanish. The target scripts SHALL default to Arabic, Simplified Chinese, Traditional Chinese, Russian, Japanese, Hebrew, Hindi and Korean (Hangul). The learner SHALL be able to change both.
 
 #### Scenario: Fresh install
 - **WHEN** the app starts with no stored profile
-- **THEN** the known languages are en, fr and es, and the seven target scripts above are selected
+- **THEN** the known languages are en, fr and es, and the eight target scripts above are selected
 
 #### Scenario: Deselecting a target
 - **WHEN** the learner deselects Hebrew on the Languages page

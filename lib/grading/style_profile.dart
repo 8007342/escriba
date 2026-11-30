@@ -52,7 +52,7 @@ class StyleProfile {
     );
   }
 
-  /// Defaults per script id (`latn`, `cyrl`, `arab`, `hebr`, `hani`, `jpan`, `deva`).
+  /// Defaults per script id (`latn`, `cyrl`, `arab`, `hebr`, `hani`, `jpan`, `deva`, `hang`).
   factory StyleProfile.defaultFor(String script) => switch (script) {
     'arab' => const StyleProfile(
       id: 'arab-naskh',
@@ -73,6 +73,11 @@ class StyleProfile {
       weights: const {'size': .2, 'aspect': .2, 'baseline': .1, 'slant': .05, 'fluency': .15, 'smoothness': .15, 'width': .15},
       expectedPeaksPerStroke: 2.5,
       widthCvTarget: 0.25,
+    ),
+    'hang' => const StyleProfile(
+      id: 'hang-print',
+      script: 'hang',
+      weights: {'size': .2, 'aspect': .2, 'baseline': .1, 'slant': .1, 'fluency': .15, 'smoothness': .15, 'width': .1},
     ),
     'deva' => const StyleProfile(
       id: 'deva-print',

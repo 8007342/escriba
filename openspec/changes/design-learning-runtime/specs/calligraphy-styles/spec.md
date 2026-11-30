@@ -13,7 +13,8 @@ Each script SHALL offer at least one exemplar style, and the system SHALL suppor
 - Russian: print, then school cursive;
 - Hebrew: block, then cursive;
 - Japanese: textbook kana;
-- Devanagari: a standard book hand.
+- Devanagari: a standard book hand;
+- Korean: a handwriting-style print (Gowun Dodum).
 
 #### Scenario: Style metadata
 - **WHEN** a style is loaded

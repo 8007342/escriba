@@ -107,6 +107,14 @@
 - [x] 15.2 `lib/learning/practice_preferences.dart` and planner weighting (rotation with extra turns, weighted new-item slots, word share, one more batch slot, early reviews mixed in), hard rules kept; verify with unit tests (preferred script about twice the cards and never three in a row, word share up and down, early reviews, due reviews first, new-item caps, a change applies from the next card)
 - [x] 15.3 App: `PracticeLeaf` navigation in the notebook (flip order start → so far → now, labelled edge notes in Practice, taller edge margin), `RunStartPage` and `RunOverviewPage`, run tally and restart in `PracticeController`, automatic check held while the card is away, `practicePreferences` pref; verify with widget tests at 1280×720, 1920×1080, 800×1280 and 390×844 (navigation, ink kept, start-over confirmation, preferences stored and reloaded) and the idle-frames test on the run pages
 
+## 16. Korean Hangul
+
+- [x] 16.1 Research (`docs/research/hangul.md`): teaching order, block composition, stroke order rules, learner confusions, Revised Romanization, open stroke data and licences, model font
+- [x] 16.2 Content: `gen/hangul.lua` seed (19 consonants, 21 vowels, the 68 syllable blocks of the Korean short words, 9 teaching stages, confusables), Korean domain words and short words (`gen/domains_ko.txt`, `gen/hangul_words.lua`), the `hang-ko` pack via `normalize.lua`
+- [x] 16.3 Stroke references: `tool/refs/hangul.lua` (original jamo medians, blocks composed and fitted to Gowun Dodum) → `assets/refs/hangul/`; Gowun Dodum subsetted (`tool/fonts/subset.sh`, SOURCES.txt, OFL)
+- [x] 16.4 Register `hang`: default target (preselected), script info (font, refs, square cells), word keys, Korean names, attributions; specs updated for eight default targets; verify the pack, word, stroke-order, completion and grading tests and the eight-target rotation tests
+- [ ] 16.5 Native-speaker review of the Hangul `verify` entries, the Korean domain words and the composed block references
+
 ## Workflow follow-up
 
 - Hardware validation on iPad + Pencil, a Windows pen device and an Android S Pen (pressure, palm rejection, Scribble).

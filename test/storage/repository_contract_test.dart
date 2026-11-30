@@ -22,7 +22,7 @@ void repositoryContract(String name, Repository Function() create) {
       final p = await repo.loadProfile();
       expect(p, Profile.defaults());
       expect(p.knownLanguages, ['en', 'fr', 'es']);
-      expect(p.targetScripts, ['arab', 'hans', 'hant', 'cyrl', 'jpan', 'hebr', 'deva']);
+      expect(p.targetScripts, ['arab', 'hans', 'hant', 'cyrl', 'jpan', 'hebr', 'deva', 'hang']);
       expect(p.ageBand, AgeBand.adult);
       expect(p.baseline, isNull);
       expect(p.schemaVersion, storageSchemaVersion);

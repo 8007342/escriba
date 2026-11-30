@@ -669,6 +669,87 @@ do
   add_group(p, 'conjuncts', 'Common conjuncts', cj)
 end
 
+---------------------------------------------------------------- Hangul (Korean)
+do
+  local d, file = read_seed('hangul_ko.json')
+  local p = new_pack(file, {
+    id = 'hang-ko', scriptId = 'hang', script = 'Hang', lang = 'ko', direction = 'ltr', role = 'target',
+    name = { en = 'Korean (Hangul)', fr = 'Coréen (hangeul)', es = 'Coreano (hangul)' }, nativeName = '한국어',
+    scriptName = { en = 'Hangul', fr = 'Hangeul', es = 'Hangul' }, scriptNativeName = '한글',
+    standards = { 'Revised Romanization of Korean (2000)' },
+  })
+  local id_of = {}
+  local function example(ex)
+    ex = v(ex)
+    return ex and arr({ { text = ex.ko, translit = ex.rr, meanings = meanings(ex.meaning) } }) or nil
+  end
+  local function jamo(l, kind, translit, systems, extra)
+    local la = v(l.latin_anchor) or {}
+    local it = add_item(p, compact({
+      id = 'hang-ko.' .. slug(l.name.romanized ~= '' and (kind == 'vowel' and l.rr or l.name.romanized) or cp_id(l.char)),
+      kind = kind, glyph = l.char, names = { ko = l.name.ko, romanized = l.name.romanized },
+      translit = translit, translitSystems = systems, sound = v(l.sound_ipa), order = l.order,
+      strokeCount = l.stroke_count,
+      anchors = { sound = meanings(la), match = v(la.match) },
+      examples = example(l.example), verify = v(l.verify) or false,
+      notes = v(l.note) and arr({ l.note }) or nil, extra = extra,
+    }))
+    id_of[l.char] = it.id
+    if v(l.latin_sound) then defer(p, it, 'soundItem', 'latin', l.latin_sound, true) end
+    for _, c in ipairs(v(l.confusable_with) or {}) do defer(p, it, 'confusable', 'hang-ko', c) end
+    return it
+  end
+  for _, c in ipairs(d.consonants) do
+    local fin = v(c.rr.final)
+    local tr = (c.rr.initial == '' and '–' or c.rr.initial) .. ((fin and fin ~= c.rr.initial) and (' / ' .. fin) or '')
+    local it = jamo(c, 'consonant', tr, { rr_initial = c.rr.initial, rr_final = fin },
+      { alphabetIndex = c.alphabet_index, consonantKind = c.kind, stage = c.stage })
+    if c.char == 'ㅇ' then -- looks like Latin o, but is silent / ng
+      it.anchors.relation = 'false_friend'
+      defer(p, it, 'shapeItem', 'latin', 'o', true)
+      defer(p, it, 'falseFriendOf', 'latin', 'o')
+    end
+  end
+  for _, c in ipairs(d.vowels) do
+    jamo(c, 'vowel', c.rr, nil, {
+      alphabetIndex = c.alphabet_index, layout = c.layout, stage = c.stage,
+      components = v(c.components) and arr(c.components) or nil,
+    })
+  end
+  for _, s in ipairs(d.syllables) do
+    local j = s.jamo
+    local it = add_item(p, compact({
+      id = 'hang-ko.' .. cp_id(s.char), kind = 'syllable', glyph = s.char,
+      names = { ko = s.char, romanized = s.rr }, translit = s.rr, order = s.order, strokeCount = s.stroke_count,
+      examples = example(s.example), verify = false,
+      extra = { layout = s.layout, stage = s.stage,
+        jamo = { initial = j.initial, medial = j.medial, final = v(j.final) } },
+    }))
+    id_of[s.char] = it.id
+    for _, c in ipairs(s.confusable_with) do defer(p, it, 'confusable', 'hang-ko', c) end
+    for _, x in ipairs({ j.initial, j.medial, v(j.final) }) do
+      if x and not id_of[x] then err(file, it.id .. '.jamo', 'unknown jamo ' .. x) end
+    end
+  end
+  for _, g in ipairs(d.teaching_order) do
+    local ids = {}
+    for _, c in ipairs(g.items) do
+      if id_of[c] then ids[#ids + 1] = id_of[c] else err(file, 'teaching_order.' .. g.id, 'unknown glyph ' .. c) end
+    end
+    if g.kind == 'syllables' then
+      local parts = chunk(ids, 6)
+      for i, part in ipairs(parts) do
+        local glyphs = {}
+        for _, id in ipairs(part) do for ch, x in pairs(id_of) do if x == id then glyphs[#glyphs + 1] = ch end end end
+        table.sort(glyphs, function(a, b) return p.by_glyph[a].order < p.by_glyph[b].order end)
+        add_group(p, g.id .. (#parts > 1 and ('-' .. i) or ''), 'Syllable blocks: ' .. table.concat(glyphs, ' '), part)
+      end
+    else
+      add_group(p, g.id, g.label.en .. ': ' .. table.concat(g.items, ' '), ids)
+    end
+  end
+end
+
 ---------------------------------------------------------------- reference resolution
 local all_ids, shared_ids = {}, {}
 for _, p in ipairs(packs) do

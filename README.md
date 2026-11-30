@@ -12,7 +12,7 @@ no frames.
 Status: first learning runtime. A baseline calibration, then interleaved
 letter practice across the default target scripts (Arabic, Russian Cyrillic,
 Simplified and Traditional Chinese, Japanese kana and kanji, Hebrew,
-Devanagari) with on-device grading, stroke-order demos, spaced repetition
+Devanagari, Korean Hangul) with on-device grading, stroke-order demos, spaced repetition
 and progress, all stored locally (IndexedDB; in memory when unavailable).
 Practice never runs dry: a short placement (self-report plus a few probe
 cards) puts learners at their level in each script, letters come in chained
@@ -71,6 +71,7 @@ to zero scheduled frames. Everything is painted procedurally; there are no image
 - [Handwriting pedagogy](docs/research/pedagogy.md)
 - [Stylus input and grading](docs/research/stylus-and-grading.md)
 - [Placement and progression](docs/research/placement-and-progression.md)
+- [Korean Hangul](docs/research/hangul.md)
 - [Content seed](docs/research/content-seed/)
 - [Headless browser run](docs/e2e/2026-11-29-headless-chromium.md)
 

@@ -16,6 +16,7 @@ abstract final class ScriptFontFamilies {
   static const kleeOne = 'KleeOne';
   static const notoSansHebrew = 'NotoSansHebrew';
   static const notoSansDevanagari = 'NotoSansDevanagari';
+  static const gowunDodum = 'GowunDodum';
 }
 
 /// The resolver installed at startup: ISO 15924 code → font family.
@@ -28,6 +29,7 @@ String? scriptFontResolver(String iso) => switch (iso) {
   'Jpan' || 'Hira' || 'Kana' => ScriptFontFamilies.kleeOne,
   'Hebr' => ScriptFontFamilies.notoSansHebrew,
   'Deva' => ScriptFontFamilies.notoSansDevanagari,
+  'Hang' || 'Kore' => ScriptFontFamilies.gowunDodum,
   _ => null,
 };
 
@@ -132,6 +134,14 @@ class ScriptInfo {
         ScriptStyle('deva-print', 'print', ScriptFontFamilies.notoSansDevanagari),
         ScriptStyle('deva-hand', 'handwritten', NotebookFonts.hand),
       ],
+    ),
+    // Hangul blocks are square: one block per cell, like Han and kana.
+    'hang': ScriptInfo(
+      id: 'hang',
+      iso: 'Hang',
+      styles: [ScriptStyle('hang-print', 'handwritten print', ScriptFontFamilies.gowunDodum)],
+      refSets: ['hangul'],
+      cjk: true,
     ),
   };
 

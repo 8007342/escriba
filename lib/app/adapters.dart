@@ -111,6 +111,7 @@ class WordEntry {
   'hans' => (spelling: 'zh-Hans', short: 'zh', shortText: ['simplified']),
   'hant' => (spelling: 'zh-Hant', short: 'zh', shortText: ['traditional']),
   'jpan' => (spelling: 'ja', short: 'ja', shortText: ['kana', 'kanji']),
+  'hang' => (spelling: 'ko', short: 'ko', shortText: ['text']),
   _ => null,
 };
 

@@ -1,0 +1,4183 @@
+{
+  "schema": 1,
+  "pack": {
+    "id": "hang-ko",
+    "version": 1,
+    "role": "target",
+    "scriptId": "hang",
+    "script": "Hang",
+    "lang": "ko",
+    "direction": "ltr",
+    "name": {
+      "en": "Korean (Hangul)",
+      "es": "Coreano (hangul)",
+      "fr": "Coréen (hangeul)"
+    },
+    "nativeName": "한국어",
+    "scriptName": {
+      "en": "Hangul",
+      "es": "Hangul",
+      "fr": "Hangeul"
+    },
+    "scriptNativeName": "한글",
+    "sources": [
+      {
+        "name": "escriba research content seed (original compilation)",
+        "license": "GPL-3.0-only",
+        "path": "docs/research/content-seed"
+      },
+      {
+        "name": "Unicode Character Database 16.0 (code points and names)",
+        "license": "Unicode-3.0",
+        "url": "https://www.unicode.org/ucd/"
+      },
+      {
+        "name": "Revised Romanization of Korean (2000)"
+      }
+    ],
+    "licenses": ["GPL-3.0-only", "Unicode-3.0"]
+  },
+  "items": [
+    {
+      "id": "hang-ko.a",
+      "kind": "vowel",
+      "glyph": "ㅏ",
+      "names": {
+        "ko": "아",
+        "romanized": "a"
+      },
+      "translit": "a",
+      "sound": "[a]",
+      "anchors": {
+        "sound": {
+          "en": "A (father)",
+          "es": "A (casa)",
+          "fr": "A (papa)"
+        },
+        "match": "exact",
+        "soundItem": "latin.a"
+      },
+      "confusables": ["hang-ko.eo", "hang-ko.ya"],
+      "order": 1,
+      "strokeCount": 2,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "baby",
+            "es": "bebé",
+            "fr": "bébé"
+          },
+          "translit": "agi",
+          "text": "아기"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "alphabetIndex": 1,
+        "layout": "vertical",
+        "stage": "vowels1"
+      }
+    },
+    {
+      "id": "hang-ko.eo",
+      "kind": "vowel",
+      "glyph": "ㅓ",
+      "names": {
+        "ko": "어",
+        "romanized": "eo"
+      },
+      "translit": "eo",
+      "sound": "[ʌ]",
+      "anchors": {
+        "sound": {
+          "en": "U in \"cup\", O in \"son\" (approx.)",
+          "es": "O abierta, sin redondear los labios",
+          "fr": "O ouvert (or), lèvres non arrondies"
+        },
+        "match": "approx"
+      },
+      "confusables": ["hang-ko.a", "hang-ko.yeo"],
+      "order": 2,
+      "strokeCount": 2,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "mother",
+            "es": "madre",
+            "fr": "mère"
+          },
+          "translit": "eomeoni",
+          "text": "어머니"
+        }
+      ],
+      "verify": true,
+      "notes": ["Mirror image of ㅏ: the short stroke points left, towards the consonant."],
+      "extra": {
+        "alphabetIndex": 3,
+        "layout": "vertical",
+        "stage": "vowels1"
+      }
+    },
+    {
+      "id": "hang-ko.o",
+      "kind": "vowel",
+      "glyph": "ㅗ",
+      "names": {
+        "ko": "오",
+        "romanized": "o"
+      },
+      "translit": "o",
+      "sound": "[o]",
+      "anchors": {
+        "sound": {
+          "en": "O (more rounded than \"go\")",
+          "es": "O (oso)",
+          "fr": "O (eau)"
+        },
+        "match": "exact",
+        "soundItem": "latin.o"
+      },
+      "confusables": ["hang-ko.u", "hang-ko.yo"],
+      "order": 3,
+      "strokeCount": 2,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "cucumber",
+            "es": "pepino",
+            "fr": "concombre"
+          },
+          "translit": "oi",
+          "text": "오이"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "alphabetIndex": 5,
+        "layout": "horizontal",
+        "stage": "vowels1"
+      }
+    },
+    {
+      "id": "hang-ko.u",
+      "kind": "vowel",
+      "glyph": "ㅜ",
+      "names": {
+        "ko": "우",
+        "romanized": "u"
+      },
+      "translit": "u",
+      "sound": "[u]",
+      "anchors": {
+        "sound": {
+          "en": "OO (moon)",
+          "es": "U (luna)",
+          "fr": "OU (loup)"
+        },
+        "match": "exact",
+        "soundItem": "latin.u"
+      },
+      "confusables": ["hang-ko.o", "hang-ko.yu"],
+      "order": 4,
+      "strokeCount": 2,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "milk",
+            "es": "leche",
+            "fr": "lait"
+          },
+          "translit": "uyu",
+          "text": "우유"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "alphabetIndex": 7,
+        "layout": "horizontal",
+        "stage": "vowels1"
+      }
+    },
+    {
+      "id": "hang-ko.eu",
+      "kind": "vowel",
+      "glyph": "ㅡ",
+      "names": {
+        "ko": "으",
+        "romanized": "eu"
+      },
+      "translit": "eu",
+      "sound": "[ɯ]",
+      "anchors": {
+        "sound": {
+          "en": "OO with spread lips (no English equivalent)",
+          "es": "U sin redondear los labios",
+          "fr": "OU sans arrondir les lèvres"
+        },
+        "match": "none"
+      },
+      "confusables": ["hang-ko.ui"],
+      "order": 5,
+      "strokeCount": 1,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "picture, drawing",
+            "es": "dibujo, imagen",
+            "fr": "dessin, image"
+          },
+          "translit": "geurim",
+          "text": "그림"
+        }
+      ],
+      "verify": true,
+      "extra": {
+        "alphabetIndex": 9,
+        "layout": "horizontal",
+        "stage": "vowels1"
+      }
+    },
+    {
+      "id": "hang-ko.i",
+      "kind": "vowel",
+      "glyph": "ㅣ",
+      "names": {
+        "ko": "이",
+        "romanized": "i"
+      },
+      "translit": "i",
+      "sound": "[i]",
+      "anchors": {
+        "sound": {
+          "en": "EE (see)",
+          "es": "I (sí)",
+          "fr": "I (lit)"
+        },
+        "match": "exact",
+        "soundItem": "latin.i"
+      },
+      "confusables": [],
+      "order": 6,
+      "strokeCount": 1,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "name",
+            "es": "nombre",
+            "fr": "nom"
+          },
+          "translit": "ireum",
+          "text": "이름"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "alphabetIndex": 10,
+        "layout": "vertical",
+        "stage": "vowels1"
+      }
+    },
+    {
+      "id": "hang-ko.giyeok",
+      "kind": "consonant",
+      "glyph": "ㄱ",
+      "names": {
+        "ko": "기역",
+        "romanized": "giyeok"
+      },
+      "translit": "g / k",
+      "translitSystems": {
+        "rr_final": "k",
+        "rr_initial": "g"
+      },
+      "sound": "[k] ~ [g]",
+      "anchors": {
+        "sound": {
+          "en": "G (go), between g and k",
+          "es": "G (gato), entre g y k",
+          "fr": "G (gare), entre g et k"
+        },
+        "match": "approx",
+        "soundItem": "latin.g"
+      },
+      "confusables": ["hang-ko.kieuk", "hang-ko.ssanggiyeok", "hang-ko.nieun"],
+      "order": 7,
+      "strokeCount": 1,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "bag",
+            "es": "bolso",
+            "fr": "sac"
+          },
+          "translit": "gabang",
+          "text": "가방"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "alphabetIndex": 1,
+        "consonantKind": "basic",
+        "stage": "consonants1"
+      }
+    },
+    {
+      "id": "hang-ko.nieun",
+      "kind": "consonant",
+      "glyph": "ㄴ",
+      "names": {
+        "ko": "니은",
+        "romanized": "nieun"
+      },
+      "translit": "n",
+      "translitSystems": {
+        "rr_final": "n",
+        "rr_initial": "n"
+      },
+      "sound": "[n]",
+      "anchors": {
+        "sound": {
+          "en": "N",
+          "es": "N",
+          "fr": "N"
+        },
+        "match": "exact",
+        "soundItem": "latin.n"
+      },
+      "confusables": ["hang-ko.giyeok"],
+      "order": 8,
+      "strokeCount": 1,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "tree",
+            "es": "árbol",
+            "fr": "arbre"
+          },
+          "translit": "namu",
+          "text": "나무"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "alphabetIndex": 2,
+        "consonantKind": "basic",
+        "stage": "consonants1"
+      }
+    },
+    {
+      "id": "hang-ko.digeut",
+      "kind": "consonant",
+      "glyph": "ㄷ",
+      "names": {
+        "ko": "디귿",
+        "romanized": "digeut"
+      },
+      "translit": "d / t",
+      "translitSystems": {
+        "rr_final": "t",
+        "rr_initial": "d"
+      },
+      "sound": "[t] ~ [d]",
+      "anchors": {
+        "sound": {
+          "en": "D, between d and t",
+          "es": "D, entre d y t",
+          "fr": "D, entre d et t"
+        },
+        "match": "approx",
+        "soundItem": "latin.d"
+      },
+      "confusables": ["hang-ko.tieut", "hang-ko.ssangdigeut", "hang-ko.rieul"],
+      "order": 9,
+      "strokeCount": 2,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "city",
+            "es": "ciudad",
+            "fr": "ville"
+          },
+          "translit": "dosi",
+          "text": "도시"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "alphabetIndex": 3,
+        "consonantKind": "basic",
+        "stage": "consonants1"
+      }
+    },
+    {
+      "id": "hang-ko.mieum",
+      "kind": "consonant",
+      "glyph": "ㅁ",
+      "names": {
+        "ko": "미음",
+        "romanized": "mieum"
+      },
+      "translit": "m",
+      "translitSystems": {
+        "rr_final": "m",
+        "rr_initial": "m"
+      },
+      "sound": "[m]",
+      "anchors": {
+        "sound": {
+          "en": "M",
+          "es": "M",
+          "fr": "M"
+        },
+        "match": "exact",
+        "soundItem": "latin.m"
+      },
+      "confusables": ["hang-ko.bieup"],
+      "order": 10,
+      "strokeCount": 3,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "head",
+            "es": "cabeza",
+            "fr": "tête"
+          },
+          "translit": "meori",
+          "text": "머리"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "alphabetIndex": 5,
+        "consonantKind": "basic",
+        "stage": "consonants1"
+      }
+    },
+    {
+      "id": "hang-ko.ieung",
+      "kind": "consonant",
+      "glyph": "ㅇ",
+      "names": {
+        "ko": "이응",
+        "romanized": "ieung"
+      },
+      "translit": "– / ng",
+      "translitSystems": {
+        "rr_final": "ng",
+        "rr_initial": ""
+      },
+      "sound": "silent at the start; [ŋ] at the end",
+      "anchors": {
+        "sound": {
+          "en": "silent at the start; NG (sing) at the end",
+          "es": "muda al principio; NG (inglés \"sing\") al final",
+          "fr": "muet au début ; NG (parking) à la fin"
+        },
+        "match": "none",
+        "relation": "false_friend",
+        "shapeItem": "latin.o"
+      },
+      "falseFriendOf": "latin.o",
+      "confusables": ["hang-ko.hieut"],
+      "order": 11,
+      "strokeCount": 1,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "child",
+            "es": "niño",
+            "fr": "enfant"
+          },
+          "translit": "ai",
+          "text": "아이"
+        }
+      ],
+      "verify": false,
+      "notes": [
+        "Silent as a first consonant (it fills the empty place of a block that starts with a vowel); ng as a final consonant."
+      ],
+      "extra": {
+        "alphabetIndex": 8,
+        "consonantKind": "basic",
+        "stage": "consonants1"
+      }
+    },
+    {
+      "id": "hang-ko.uc544",
+      "kind": "syllable",
+      "glyph": "아",
+      "names": {
+        "ko": "아",
+        "romanized": "a"
+      },
+      "translit": "a",
+      "confusables": ["hang-ko.ud558", "hang-ko.uc5b4", "hang-ko.uc57c"],
+      "order": 12,
+      "strokeCount": 3,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "child",
+            "es": "niño",
+            "fr": "enfant"
+          },
+          "translit": "ai",
+          "text": "아이"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "jamo": {
+          "initial": "ㅇ",
+          "medial": "ㅏ"
+        },
+        "layout": "vertical",
+        "stage": "consonants1"
+      }
+    },
+    {
+      "id": "hang-ko.uc774",
+      "kind": "syllable",
+      "glyph": "이",
+      "names": {
+        "ko": "이",
+        "romanized": "i"
+      },
+      "translit": "i",
+      "confusables": [],
+      "order": 13,
+      "strokeCount": 2,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "child",
+            "es": "niño",
+            "fr": "enfant"
+          },
+          "translit": "ai",
+          "text": "아이"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "jamo": {
+          "initial": "ㅇ",
+          "medial": "ㅣ"
+        },
+        "layout": "vertical",
+        "stage": "consonants1"
+      }
+    },
+    {
+      "id": "hang-ko.ub098",
+      "kind": "syllable",
+      "glyph": "나",
+      "names": {
+        "ko": "나",
+        "romanized": "na"
+      },
+      "translit": "na",
+      "confusables": ["hang-ko.uac00"],
+      "order": 14,
+      "strokeCount": 3,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "tree",
+            "es": "árbol",
+            "fr": "arbre"
+          },
+          "translit": "namu",
+          "text": "나무"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "jamo": {
+          "initial": "ㄴ",
+          "medial": "ㅏ"
+        },
+        "layout": "vertical",
+        "stage": "consonants1"
+      }
+    },
+    {
+      "id": "hang-ko.ub2e4",
+      "kind": "syllable",
+      "glyph": "다",
+      "names": {
+        "ko": "다",
+        "romanized": "da"
+      },
+      "translit": "da",
+      "confusables": ["hang-ko.ub77c"],
+      "order": 15,
+      "strokeCount": 4,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "sea",
+            "es": "mar",
+            "fr": "mer"
+          },
+          "translit": "bada",
+          "text": "바다"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "jamo": {
+          "initial": "ㄷ",
+          "medial": "ㅏ"
+        },
+        "layout": "vertical",
+        "stage": "consonants1"
+      }
+    },
+    {
+      "id": "hang-ko.uac00",
+      "kind": "syllable",
+      "glyph": "가",
+      "names": {
+        "ko": "가",
+        "romanized": "ga"
+      },
+      "translit": "ga",
+      "confusables": ["hang-ko.ub098", "hang-ko.uac70"],
+      "order": 16,
+      "strokeCount": 3,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "furniture",
+            "es": "muebles",
+            "fr": "meubles"
+          },
+          "translit": "gagu",
+          "text": "가구"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "jamo": {
+          "initial": "ㄱ",
+          "medial": "ㅏ"
+        },
+        "layout": "vertical",
+        "stage": "consonants1"
+      }
+    },
+    {
+      "id": "hang-ko.uae30",
+      "kind": "syllable",
+      "glyph": "기",
+      "names": {
+        "ko": "기",
+        "romanized": "gi"
+      },
+      "translit": "gi",
+      "confusables": ["hang-ko.ub07c", "hang-ko.ub2c8"],
+      "order": 17,
+      "strokeCount": 2,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "meat",
+            "es": "carne",
+            "fr": "viande"
+          },
+          "translit": "gogi",
+          "text": "고기"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "jamo": {
+          "initial": "ㄱ",
+          "medial": "ㅣ"
+        },
+        "layout": "vertical",
+        "stage": "consonants1"
+      }
+    },
+    {
+      "id": "hang-ko.uba38",
+      "kind": "syllable",
+      "glyph": "머",
+      "names": {
+        "ko": "머",
+        "romanized": "meo"
+      },
+      "translit": "meo",
+      "confusables": ["hang-ko.ubc84", "hang-ko.ub9c8"],
+      "order": 18,
+      "strokeCount": 5,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "head; hair",
+            "es": "cabeza; pelo",
+            "fr": "tête ; cheveux"
+          },
+          "translit": "meori",
+          "text": "머리"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "jamo": {
+          "initial": "ㅁ",
+          "medial": "ㅓ"
+        },
+        "layout": "vertical",
+        "stage": "consonants1"
+      }
+    },
+    {
+      "id": "hang-ko.ub9c8",
+      "kind": "syllable",
+      "glyph": "마",
+      "names": {
+        "ko": "마",
+        "romanized": "ma"
+      },
+      "translit": "ma",
+      "confusables": ["hang-ko.ubc14", "hang-ko.uba38"],
+      "order": 19,
+      "strokeCount": 5,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "skirt",
+            "es": "falda",
+            "fr": "jupe"
+          },
+          "translit": "chima",
+          "text": "치마"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "jamo": {
+          "initial": "ㅁ",
+          "medial": "ㅏ"
+        },
+        "layout": "vertical",
+        "stage": "consonants1"
+      }
+    },
+    {
+      "id": "hang-ko.uac70",
+      "kind": "syllable",
+      "glyph": "거",
+      "names": {
+        "ko": "거",
+        "romanized": "geo"
+      },
+      "translit": "geo",
+      "confusables": ["hang-ko.ucee4", "hang-ko.uac00"],
+      "order": 20,
+      "strokeCount": 3,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "spider",
+            "es": "araña",
+            "fr": "araignée"
+          },
+          "translit": "geomi",
+          "text": "거미"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "jamo": {
+          "initial": "ㄱ",
+          "medial": "ㅓ"
+        },
+        "layout": "vertical",
+        "stage": "consonants1"
+      }
+    },
+    {
+      "id": "hang-ko.ubbf8",
+      "kind": "syllable",
+      "glyph": "미",
+      "names": {
+        "ko": "미",
+        "romanized": "mi"
+      },
+      "translit": "mi",
+      "confusables": ["hang-ko.ube44"],
+      "order": 21,
+      "strokeCount": 4,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "spider",
+            "es": "araña",
+            "fr": "araignée"
+          },
+          "translit": "geomi",
+          "text": "거미"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "jamo": {
+          "initial": "ㅁ",
+          "medial": "ㅣ"
+        },
+        "layout": "vertical",
+        "stage": "consonants1"
+      }
+    },
+    {
+      "id": "hang-ko.uc5b4",
+      "kind": "syllable",
+      "glyph": "어",
+      "names": {
+        "ko": "어",
+        "romanized": "eo"
+      },
+      "translit": "eo",
+      "confusables": ["hang-ko.uc544", "hang-ko.uc5ec"],
+      "order": 22,
+      "strokeCount": 3,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "mother",
+            "es": "madre",
+            "fr": "mère"
+          },
+          "translit": "eomeoni",
+          "text": "어머니"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "jamo": {
+          "initial": "ㅇ",
+          "medial": "ㅓ"
+        },
+        "layout": "vertical",
+        "stage": "consonants1"
+      }
+    },
+    {
+      "id": "hang-ko.ub2c8",
+      "kind": "syllable",
+      "glyph": "니",
+      "names": {
+        "ko": "니",
+        "romanized": "ni"
+      },
+      "translit": "ni",
+      "confusables": ["hang-ko.uae30"],
+      "order": 23,
+      "strokeCount": 2,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "mother",
+            "es": "madre",
+            "fr": "mère"
+          },
+          "translit": "eomeoni",
+          "text": "어머니"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "jamo": {
+          "initial": "ㄴ",
+          "medial": "ㅣ"
+        },
+        "layout": "vertical",
+        "stage": "consonants1"
+      }
+    },
+    {
+      "id": "hang-ko.uc624",
+      "kind": "syllable",
+      "glyph": "오",
+      "names": {
+        "ko": "오",
+        "romanized": "o"
+      },
+      "translit": "o",
+      "confusables": ["hang-ko.uc6b0", "hang-ko.uc694"],
+      "order": 24,
+      "strokeCount": 3,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "cucumber",
+            "es": "pepino",
+            "fr": "concombre"
+          },
+          "translit": "oi",
+          "text": "오이"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "jamo": {
+          "initial": "ㅇ",
+          "medial": "ㅗ"
+        },
+        "layout": "horizontal",
+        "stage": "consonants1"
+      }
+    },
+    {
+      "id": "hang-ko.uc6b0",
+      "kind": "syllable",
+      "glyph": "우",
+      "names": {
+        "ko": "우",
+        "romanized": "u"
+      },
+      "translit": "u",
+      "confusables": ["hang-ko.uc624", "hang-ko.uc720"],
+      "order": 25,
+      "strokeCount": 3,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "milk",
+            "es": "leche",
+            "fr": "lait"
+          },
+          "translit": "uyu",
+          "text": "우유"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "jamo": {
+          "initial": "ㅇ",
+          "medial": "ㅜ"
+        },
+        "layout": "horizontal",
+        "stage": "consonants1"
+      }
+    },
+    {
+      "id": "hang-ko.ubb34",
+      "kind": "syllable",
+      "glyph": "무",
+      "names": {
+        "ko": "무",
+        "romanized": "mu"
+      },
+      "translit": "mu",
+      "confusables": ["hang-ko.ubd80", "hang-ko.ubaa8"],
+      "order": 26,
+      "strokeCount": 5,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "tree",
+            "es": "árbol",
+            "fr": "arbre"
+          },
+          "translit": "namu",
+          "text": "나무"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "jamo": {
+          "initial": "ㅁ",
+          "medial": "ㅜ"
+        },
+        "layout": "horizontal",
+        "stage": "consonants1"
+      }
+    },
+    {
+      "id": "hang-ko.uad6c",
+      "kind": "syllable",
+      "glyph": "구",
+      "names": {
+        "ko": "구",
+        "romanized": "gu"
+      },
+      "translit": "gu",
+      "confusables": ["hang-ko.ub204", "hang-ko.uace0"],
+      "order": 27,
+      "strokeCount": 3,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "furniture",
+            "es": "muebles",
+            "fr": "meubles"
+          },
+          "translit": "gagu",
+          "text": "가구"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "jamo": {
+          "initial": "ㄱ",
+          "medial": "ㅜ"
+        },
+        "layout": "horizontal",
+        "stage": "consonants1"
+      }
+    },
+    {
+      "id": "hang-ko.uace0",
+      "kind": "syllable",
+      "glyph": "고",
+      "names": {
+        "ko": "고",
+        "romanized": "go"
+      },
+      "translit": "go",
+      "confusables": ["hang-ko.ub178", "hang-ko.uad6c", "hang-ko.uad50"],
+      "order": 28,
+      "strokeCount": 3,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "meat",
+            "es": "carne",
+            "fr": "viande"
+          },
+          "translit": "gogi",
+          "text": "고기"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "jamo": {
+          "initial": "ㄱ",
+          "medial": "ㅗ"
+        },
+        "layout": "horizontal",
+        "stage": "consonants1"
+      }
+    },
+    {
+      "id": "hang-ko.ubaa8",
+      "kind": "syllable",
+      "glyph": "모",
+      "names": {
+        "ko": "모",
+        "romanized": "mo"
+      },
+      "translit": "mo",
+      "confusables": ["hang-ko.ubb34"],
+      "order": 29,
+      "strokeCount": 5,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "hat",
+            "es": "sombrero",
+            "fr": "chapeau"
+          },
+          "translit": "moja",
+          "text": "모자"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "jamo": {
+          "initial": "ㅁ",
+          "medial": "ㅗ"
+        },
+        "layout": "horizontal",
+        "stage": "consonants1"
+      }
+    },
+    {
+      "id": "hang-ko.ub3c4",
+      "kind": "syllable",
+      "glyph": "도",
+      "names": {
+        "ko": "도",
+        "romanized": "do"
+      },
+      "translit": "do",
+      "confusables": ["hang-ko.ud1a0", "hang-ko.ub450"],
+      "order": 30,
+      "strokeCount": 4,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "map",
+            "es": "mapa",
+            "fr": "carte"
+          },
+          "translit": "jido",
+          "text": "지도"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "jamo": {
+          "initial": "ㄷ",
+          "medial": "ㅗ"
+        },
+        "layout": "horizontal",
+        "stage": "consonants1"
+      }
+    },
+    {
+      "id": "hang-ko.ub204",
+      "kind": "syllable",
+      "glyph": "누",
+      "names": {
+        "ko": "누",
+        "romanized": "nu"
+      },
+      "translit": "nu",
+      "confusables": ["hang-ko.uad6c", "hang-ko.ub178"],
+      "order": 31,
+      "strokeCount": 3,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "older sister (of a boy)",
+            "es": "hermana mayor (de un chico)",
+            "fr": "grande sœur (d'un garçon)"
+          },
+          "translit": "nuna",
+          "text": "누나"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "jamo": {
+          "initial": "ㄴ",
+          "medial": "ㅜ"
+        },
+        "layout": "horizontal",
+        "stage": "consonants1"
+      }
+    },
+    {
+      "id": "hang-ko.ub450",
+      "kind": "syllable",
+      "glyph": "두",
+      "names": {
+        "ko": "두",
+        "romanized": "du"
+      },
+      "translit": "du",
+      "confusables": ["hang-ko.ub3c4"],
+      "order": 32,
+      "strokeCount": 4,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "tofu",
+            "es": "tofu",
+            "fr": "tofu"
+          },
+          "translit": "dubu",
+          "text": "두부"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "jamo": {
+          "initial": "ㄷ",
+          "medial": "ㅜ"
+        },
+        "layout": "horizontal",
+        "stage": "consonants1"
+      }
+    },
+    {
+      "id": "hang-ko.ub178",
+      "kind": "syllable",
+      "glyph": "노",
+      "names": {
+        "ko": "노",
+        "romanized": "no"
+      },
+      "translit": "no",
+      "confusables": ["hang-ko.uace0", "hang-ko.ub204"],
+      "order": 33,
+      "strokeCount": 3,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "song",
+            "es": "canción",
+            "fr": "chanson"
+          },
+          "translit": "norae",
+          "text": "노래"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "jamo": {
+          "initial": "ㄴ",
+          "medial": "ㅗ"
+        },
+        "layout": "horizontal",
+        "stage": "consonants1"
+      }
+    },
+    {
+      "id": "hang-ko.uadf8",
+      "kind": "syllable",
+      "glyph": "그",
+      "names": {
+        "ko": "그",
+        "romanized": "geu"
+      },
+      "translit": "geu",
+      "confusables": [],
+      "order": 34,
+      "strokeCount": 2,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "picture, drawing",
+            "es": "dibujo, imagen",
+            "fr": "dessin, image"
+          },
+          "translit": "geurim",
+          "text": "그림"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "jamo": {
+          "initial": "ㄱ",
+          "medial": "ㅡ"
+        },
+        "layout": "horizontal",
+        "stage": "consonants1"
+      }
+    },
+    {
+      "id": "hang-ko.rieul",
+      "kind": "consonant",
+      "glyph": "ㄹ",
+      "names": {
+        "ko": "리을",
+        "romanized": "rieul"
+      },
+      "translit": "r / l",
+      "translitSystems": {
+        "rr_final": "l",
+        "rr_initial": "r"
+      },
+      "sound": "[ɾ] ~ [l]",
+      "anchors": {
+        "sound": {
+          "en": "R (flapped, as in \"butter\") / L at the end",
+          "es": "R suave (pero) / L al final",
+          "fr": "R roulé bref / L en fin de syllabe"
+        },
+        "match": "approx",
+        "soundItem": "latin.r"
+      },
+      "confusables": ["hang-ko.digeut"],
+      "order": 35,
+      "strokeCount": 3,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "love",
+            "es": "amor",
+            "fr": "amour"
+          },
+          "translit": "sarang",
+          "text": "사랑"
+        }
+      ],
+      "verify": false,
+      "notes": ["One letter for two sounds: a flap [ɾ] between vowels, [l] at the end of a syllable."],
+      "extra": {
+        "alphabetIndex": 4,
+        "consonantKind": "basic",
+        "stage": "consonants2"
+      }
+    },
+    {
+      "id": "hang-ko.bieup",
+      "kind": "consonant",
+      "glyph": "ㅂ",
+      "names": {
+        "ko": "비읍",
+        "romanized": "bieup"
+      },
+      "translit": "b / p",
+      "translitSystems": {
+        "rr_final": "p",
+        "rr_initial": "b"
+      },
+      "sound": "[p] ~ [b]",
+      "anchors": {
+        "sound": {
+          "en": "B, between b and p",
+          "es": "B, entre b y p",
+          "fr": "B, entre b et p"
+        },
+        "match": "approx",
+        "soundItem": "latin.b"
+      },
+      "confusables": ["hang-ko.pieup", "hang-ko.ssangbieup", "hang-ko.mieum"],
+      "order": 36,
+      "strokeCount": 4,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "sea",
+            "es": "mar",
+            "fr": "mer"
+          },
+          "translit": "bada",
+          "text": "바다"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "alphabetIndex": 6,
+        "consonantKind": "basic",
+        "stage": "consonants2"
+      }
+    },
+    {
+      "id": "hang-ko.siot",
+      "kind": "consonant",
+      "glyph": "ㅅ",
+      "names": {
+        "ko": "시옷",
+        "romanized": "siot"
+      },
+      "translit": "s / t",
+      "translitSystems": {
+        "rr_final": "t",
+        "rr_initial": "s"
+      },
+      "sound": "[s]; [ɕ] before i",
+      "anchors": {
+        "sound": {
+          "en": "S (sun); SH before i",
+          "es": "S (sol)",
+          "fr": "S (sol); CH léger devant i"
+        },
+        "match": "approx",
+        "soundItem": "latin.s"
+      },
+      "confusables": ["hang-ko.ssangsiot", "hang-ko.jieut"],
+      "order": 37,
+      "strokeCount": 2,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "apple",
+            "es": "manzana",
+            "fr": "pomme"
+          },
+          "translit": "sagwa",
+          "text": "사과"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "alphabetIndex": 7,
+        "consonantKind": "basic",
+        "stage": "consonants2"
+      }
+    },
+    {
+      "id": "hang-ko.jieut",
+      "kind": "consonant",
+      "glyph": "ㅈ",
+      "names": {
+        "ko": "지읒",
+        "romanized": "jieut"
+      },
+      "translit": "j / t",
+      "translitSystems": {
+        "rr_final": "t",
+        "rr_initial": "j"
+      },
+      "sound": "[tɕ] ~ [dʑ]",
+      "anchors": {
+        "sound": {
+          "en": "J (jeans), soft",
+          "es": "Y (yo, rioplatense) / CH suave",
+          "fr": "DJ (djinn), doux"
+        },
+        "match": "approx",
+        "soundItem": "latin.j"
+      },
+      "confusables": ["hang-ko.chieut", "hang-ko.ssangjieut", "hang-ko.siot", "hang-ko.ssangsiot"],
+      "order": 38,
+      "strokeCount": 2,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "map",
+            "es": "mapa",
+            "fr": "carte"
+          },
+          "translit": "jido",
+          "text": "지도"
+        }
+      ],
+      "verify": true,
+      "extra": {
+        "alphabetIndex": 9,
+        "consonantKind": "basic",
+        "stage": "consonants2"
+      }
+    },
+    {
+      "id": "hang-ko.hieut",
+      "kind": "consonant",
+      "glyph": "ㅎ",
+      "names": {
+        "ko": "히읗",
+        "romanized": "hieut"
+      },
+      "translit": "h / t",
+      "translitSystems": {
+        "rr_final": "t",
+        "rr_initial": "h"
+      },
+      "sound": "[h]",
+      "anchors": {
+        "sound": {
+          "en": "H (hat)",
+          "es": "J suave (jamón, aspirada)",
+          "fr": "H aspiré (anglais \"hat\")"
+        },
+        "match": "approx",
+        "soundItem": "latin.h"
+      },
+      "confusables": ["hang-ko.ieung"],
+      "order": 39,
+      "strokeCount": 3,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "one",
+            "es": "uno",
+            "fr": "un"
+          },
+          "translit": "hana",
+          "text": "하나"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "alphabetIndex": 14,
+        "consonantKind": "basic",
+        "stage": "consonants2"
+      }
+    },
+    {
+      "id": "hang-ko.ub77c",
+      "kind": "syllable",
+      "glyph": "라",
+      "names": {
+        "ko": "라",
+        "romanized": "ra"
+      },
+      "translit": "ra",
+      "confusables": ["hang-ko.ub2e4"],
+      "order": 40,
+      "strokeCount": 5,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "country",
+            "es": "país",
+            "fr": "pays"
+          },
+          "translit": "nara",
+          "text": "나라"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "jamo": {
+          "initial": "ㄹ",
+          "medial": "ㅏ"
+        },
+        "layout": "vertical",
+        "stage": "consonants2"
+      }
+    },
+    {
+      "id": "hang-ko.ubc14",
+      "kind": "syllable",
+      "glyph": "바",
+      "names": {
+        "ko": "바",
+        "romanized": "ba"
+      },
+      "translit": "ba",
+      "confusables": ["hang-ko.ube60", "hang-ko.ub9c8", "hang-ko.ubc84"],
+      "order": 41,
+      "strokeCount": 6,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "sea",
+            "es": "mar",
+            "fr": "mer"
+          },
+          "translit": "bada",
+          "text": "바다"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "jamo": {
+          "initial": "ㅂ",
+          "medial": "ㅏ"
+        },
+        "layout": "vertical",
+        "stage": "consonants2"
+      }
+    },
+    {
+      "id": "hang-ko.ub9ac",
+      "kind": "syllable",
+      "glyph": "리",
+      "names": {
+        "ko": "리",
+        "romanized": "ri"
+      },
+      "translit": "ri",
+      "confusables": [],
+      "order": 42,
+      "strokeCount": 4,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "head; hair",
+            "es": "cabeza; pelo",
+            "fr": "tête ; cheveux"
+          },
+          "translit": "meori",
+          "text": "머리"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "jamo": {
+          "initial": "ㄹ",
+          "medial": "ㅣ"
+        },
+        "layout": "vertical",
+        "stage": "consonants2"
+      }
+    },
+    {
+      "id": "hang-ko.uc790",
+      "kind": "syllable",
+      "glyph": "자",
+      "names": {
+        "ko": "자",
+        "romanized": "ja"
+      },
+      "translit": "ja",
+      "confusables": ["hang-ko.ucc28", "hang-ko.uc0ac", "hang-ko.uc2f8"],
+      "order": 43,
+      "strokeCount": 4,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "hat",
+            "es": "sombrero",
+            "fr": "chapeau"
+          },
+          "translit": "moja",
+          "text": "모자"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "jamo": {
+          "initial": "ㅈ",
+          "medial": "ㅏ"
+        },
+        "layout": "vertical",
+        "stage": "consonants2"
+      }
+    },
+    {
+      "id": "hang-ko.uc9c0",
+      "kind": "syllable",
+      "glyph": "지",
+      "names": {
+        "ko": "지",
+        "romanized": "ji"
+      },
+      "translit": "ji",
+      "confusables": ["hang-ko.uce58", "hang-ko.ucc0c", "hang-ko.uc2dc"],
+      "order": 44,
+      "strokeCount": 3,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "trousers",
+            "es": "pantalón",
+            "fr": "pantalon"
+          },
+          "translit": "baji",
+          "text": "바지"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "jamo": {
+          "initial": "ㅈ",
+          "medial": "ㅣ"
+        },
+        "layout": "vertical",
+        "stage": "consonants2"
+      }
+    },
+    {
+      "id": "hang-ko.uc0ac",
+      "kind": "syllable",
+      "glyph": "사",
+      "names": {
+        "ko": "사",
+        "romanized": "sa"
+      },
+      "translit": "sa",
+      "confusables": ["hang-ko.uc2f8", "hang-ko.uc790"],
+      "order": 45,
+      "strokeCount": 4,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "lion",
+            "es": "león",
+            "fr": "lion"
+          },
+          "translit": "saja",
+          "text": "사자"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "jamo": {
+          "initial": "ㅅ",
+          "medial": "ㅏ"
+        },
+        "layout": "vertical",
+        "stage": "consonants2"
+      }
+    },
+    {
+      "id": "hang-ko.ud558",
+      "kind": "syllable",
+      "glyph": "하",
+      "names": {
+        "ko": "하",
+        "romanized": "ha"
+      },
+      "translit": "ha",
+      "confusables": ["hang-ko.uc544"],
+      "order": 46,
+      "strokeCount": 5,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "one",
+            "es": "uno",
+            "fr": "un"
+          },
+          "translit": "hana",
+          "text": "하나"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "jamo": {
+          "initial": "ㅎ",
+          "medial": "ㅏ"
+        },
+        "layout": "vertical",
+        "stage": "consonants2"
+      }
+    },
+    {
+      "id": "hang-ko.ube44",
+      "kind": "syllable",
+      "glyph": "비",
+      "names": {
+        "ko": "비",
+        "romanized": "bi"
+      },
+      "translit": "bi",
+      "confusables": ["hang-ko.ud53c", "hang-ko.ubbf8"],
+      "order": 47,
+      "strokeCount": 5,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "butterfly",
+            "es": "mariposa",
+            "fr": "papillon"
+          },
+          "translit": "nabi",
+          "text": "나비"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "jamo": {
+          "initial": "ㅂ",
+          "medial": "ㅣ"
+        },
+        "layout": "vertical",
+        "stage": "consonants2"
+      }
+    },
+    {
+      "id": "hang-ko.ubc84",
+      "kind": "syllable",
+      "glyph": "버",
+      "names": {
+        "ko": "버",
+        "romanized": "beo"
+      },
+      "translit": "beo",
+      "confusables": ["hang-ko.uba38", "hang-ko.ubc14"],
+      "order": 48,
+      "strokeCount": 6,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "father",
+            "es": "padre",
+            "fr": "père"
+          },
+          "translit": "abeoji",
+          "text": "아버지"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "jamo": {
+          "initial": "ㅂ",
+          "medial": "ㅓ"
+        },
+        "layout": "vertical",
+        "stage": "consonants2"
+      }
+    },
+    {
+      "id": "hang-ko.uc2dc",
+      "kind": "syllable",
+      "glyph": "시",
+      "names": {
+        "ko": "시",
+        "romanized": "si"
+      },
+      "translit": "si",
+      "confusables": ["hang-ko.uc9c0"],
+      "order": 49,
+      "strokeCount": 3,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "clock, watch",
+            "es": "reloj",
+            "fr": "horloge, montre"
+          },
+          "translit": "sigye",
+          "text": "시계"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "jamo": {
+          "initial": "ㅅ",
+          "medial": "ㅣ"
+        },
+        "layout": "vertical",
+        "stage": "consonants2"
+      }
+    },
+    {
+      "id": "hang-ko.ubd80",
+      "kind": "syllable",
+      "glyph": "부",
+      "names": {
+        "ko": "부",
+        "romanized": "bu"
+      },
+      "translit": "bu",
+      "confusables": ["hang-ko.ubb34"],
+      "order": 50,
+      "strokeCount": 6,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "tofu",
+            "es": "tofu",
+            "fr": "tofu"
+          },
+          "translit": "dubu",
+          "text": "두부"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "jamo": {
+          "initial": "ㅂ",
+          "medial": "ㅜ"
+        },
+        "layout": "horizontal",
+        "stage": "consonants2"
+      }
+    },
+    {
+      "id": "hang-ko.uc218",
+      "kind": "syllable",
+      "glyph": "수",
+      "names": {
+        "ko": "수",
+        "romanized": "su"
+      },
+      "translit": "su",
+      "confusables": [],
+      "order": 51,
+      "strokeCount": 4,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "watermelon",
+            "es": "sandía",
+            "fr": "pastèque"
+          },
+          "translit": "subak",
+          "text": "수박"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "jamo": {
+          "initial": "ㅅ",
+          "medial": "ㅜ"
+        },
+        "layout": "horizontal",
+        "stage": "consonants2"
+      }
+    },
+    {
+      "id": "hang-ko.chieut",
+      "kind": "consonant",
+      "glyph": "ㅊ",
+      "names": {
+        "ko": "치읓",
+        "romanized": "chieut"
+      },
+      "translit": "ch / t",
+      "translitSystems": {
+        "rr_final": "t",
+        "rr_initial": "ch"
+      },
+      "sound": "[tɕʰ]",
+      "anchors": {
+        "sound": {
+          "en": "CH (church) with a puff of air",
+          "es": "CH (chico) con aire",
+          "fr": "TCH (tchèque) avec un souffle"
+        },
+        "match": "approx"
+      },
+      "confusables": ["hang-ko.jieut", "hang-ko.ssangjieut"],
+      "order": 52,
+      "strokeCount": 3,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "friend",
+            "es": "amigo",
+            "fr": "ami"
+          },
+          "translit": "chingu",
+          "text": "친구"
+        }
+      ],
+      "verify": true,
+      "extra": {
+        "alphabetIndex": 10,
+        "consonantKind": "aspirated",
+        "stage": "aspirated"
+      }
+    },
+    {
+      "id": "hang-ko.kieuk",
+      "kind": "consonant",
+      "glyph": "ㅋ",
+      "names": {
+        "ko": "키읔",
+        "romanized": "kieuk"
+      },
+      "translit": "k",
+      "translitSystems": {
+        "rr_final": "k",
+        "rr_initial": "k"
+      },
+      "sound": "[kʰ]",
+      "anchors": {
+        "sound": {
+          "en": "K (kite) with a puff of air",
+          "es": "K con aire",
+          "fr": "K avec un souffle"
+        },
+        "match": "approx",
+        "soundItem": "latin.k"
+      },
+      "confusables": ["hang-ko.giyeok", "hang-ko.ssanggiyeok"],
+      "order": 53,
+      "strokeCount": 2,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "nose",
+            "es": "nariz",
+            "fr": "nez"
+          },
+          "translit": "ko",
+          "text": "코"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "alphabetIndex": 11,
+        "consonantKind": "aspirated",
+        "stage": "aspirated"
+      }
+    },
+    {
+      "id": "hang-ko.tieut",
+      "kind": "consonant",
+      "glyph": "ㅌ",
+      "names": {
+        "ko": "티읕",
+        "romanized": "tieut"
+      },
+      "translit": "t",
+      "translitSystems": {
+        "rr_final": "t",
+        "rr_initial": "t"
+      },
+      "sound": "[tʰ]",
+      "anchors": {
+        "sound": {
+          "en": "T (top) with a puff of air",
+          "es": "T con aire",
+          "fr": "T avec un souffle"
+        },
+        "match": "approx",
+        "soundItem": "latin.t"
+      },
+      "confusables": ["hang-ko.digeut", "hang-ko.ssangdigeut"],
+      "order": 54,
+      "strokeCount": 3,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "tomato",
+            "es": "tomate",
+            "fr": "tomate"
+          },
+          "translit": "tomato",
+          "text": "토마토"
+        }
+      ],
+      "verify": true,
+      "extra": {
+        "alphabetIndex": 12,
+        "consonantKind": "aspirated",
+        "stage": "aspirated"
+      }
+    },
+    {
+      "id": "hang-ko.pieup",
+      "kind": "consonant",
+      "glyph": "ㅍ",
+      "names": {
+        "ko": "피읖",
+        "romanized": "pieup"
+      },
+      "translit": "p",
+      "translitSystems": {
+        "rr_final": "p",
+        "rr_initial": "p"
+      },
+      "sound": "[pʰ]",
+      "anchors": {
+        "sound": {
+          "en": "P (pie) with a puff of air",
+          "es": "P con aire",
+          "fr": "P avec un souffle"
+        },
+        "match": "approx",
+        "soundItem": "latin.p"
+      },
+      "confusables": ["hang-ko.bieup", "hang-ko.ssangbieup"],
+      "order": 55,
+      "strokeCount": 4,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "grapes",
+            "es": "uvas",
+            "fr": "raisin"
+          },
+          "translit": "podo",
+          "text": "포도"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "alphabetIndex": 13,
+        "consonantKind": "aspirated",
+        "stage": "aspirated"
+      }
+    },
+    {
+      "id": "hang-ko.ucc28",
+      "kind": "syllable",
+      "glyph": "차",
+      "names": {
+        "ko": "차",
+        "romanized": "cha"
+      },
+      "translit": "cha",
+      "confusables": ["hang-ko.uc790"],
+      "order": 56,
+      "strokeCount": 5,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "train",
+            "es": "tren",
+            "fr": "train"
+          },
+          "translit": "gicha",
+          "text": "기차"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "jamo": {
+          "initial": "ㅊ",
+          "medial": "ㅏ"
+        },
+        "layout": "vertical",
+        "stage": "aspirated"
+      }
+    },
+    {
+      "id": "hang-ko.uce58",
+      "kind": "syllable",
+      "glyph": "치",
+      "names": {
+        "ko": "치",
+        "romanized": "chi"
+      },
+      "translit": "chi",
+      "confusables": ["hang-ko.uc9c0", "hang-ko.ucc0c"],
+      "order": 57,
+      "strokeCount": 4,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "skirt",
+            "es": "falda",
+            "fr": "jupe"
+          },
+          "translit": "chima",
+          "text": "치마"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "jamo": {
+          "initial": "ㅊ",
+          "medial": "ㅣ"
+        },
+        "layout": "vertical",
+        "stage": "aspirated"
+      }
+    },
+    {
+      "id": "hang-ko.ucee4",
+      "kind": "syllable",
+      "glyph": "커",
+      "names": {
+        "ko": "커",
+        "romanized": "keo"
+      },
+      "translit": "keo",
+      "confusables": ["hang-ko.uac70"],
+      "order": 58,
+      "strokeCount": 4,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "coffee",
+            "es": "café",
+            "fr": "café"
+          },
+          "translit": "keopi",
+          "text": "커피"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "jamo": {
+          "initial": "ㅋ",
+          "medial": "ㅓ"
+        },
+        "layout": "vertical",
+        "stage": "aspirated"
+      }
+    },
+    {
+      "id": "hang-ko.ud53c",
+      "kind": "syllable",
+      "glyph": "피",
+      "names": {
+        "ko": "피",
+        "romanized": "pi"
+      },
+      "translit": "pi",
+      "confusables": ["hang-ko.ube44"],
+      "order": 59,
+      "strokeCount": 5,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "coffee",
+            "es": "café",
+            "fr": "café"
+          },
+          "translit": "keopi",
+          "text": "커피"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "jamo": {
+          "initial": "ㅍ",
+          "medial": "ㅣ"
+        },
+        "layout": "vertical",
+        "stage": "aspirated"
+      }
+    },
+    {
+      "id": "hang-ko.ud3ec",
+      "kind": "syllable",
+      "glyph": "포",
+      "names": {
+        "ko": "포",
+        "romanized": "po"
+      },
+      "translit": "po",
+      "confusables": [],
+      "order": 60,
+      "strokeCount": 6,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "grapes",
+            "es": "uvas",
+            "fr": "raisin"
+          },
+          "translit": "podo",
+          "text": "포도"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "jamo": {
+          "initial": "ㅍ",
+          "medial": "ㅗ"
+        },
+        "layout": "horizontal",
+        "stage": "aspirated"
+      }
+    },
+    {
+      "id": "hang-ko.ud1a0",
+      "kind": "syllable",
+      "glyph": "토",
+      "names": {
+        "ko": "토",
+        "romanized": "to"
+      },
+      "translit": "to",
+      "confusables": ["hang-ko.ub3c4"],
+      "order": 61,
+      "strokeCount": 5,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "tomato",
+            "es": "tomate",
+            "fr": "tomate"
+          },
+          "translit": "tomato",
+          "text": "토마토"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "jamo": {
+          "initial": "ㅌ",
+          "medial": "ㅗ"
+        },
+        "layout": "horizontal",
+        "stage": "aspirated"
+      }
+    },
+    {
+      "id": "hang-ko.ya",
+      "kind": "vowel",
+      "glyph": "ㅑ",
+      "names": {
+        "ko": "야",
+        "romanized": "ya"
+      },
+      "translit": "ya",
+      "sound": "[ja]",
+      "anchors": {
+        "sound": {
+          "en": "YA (yard)",
+          "es": "YA (ya)",
+          "fr": "YA (yaourt)"
+        },
+        "match": "exact"
+      },
+      "confusables": ["hang-ko.yeo", "hang-ko.a"],
+      "order": 62,
+      "strokeCount": 3,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "baseball",
+            "es": "béisbol",
+            "fr": "baseball"
+          },
+          "translit": "yagu",
+          "text": "야구"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "alphabetIndex": 2,
+        "layout": "vertical",
+        "stage": "yvowels"
+      }
+    },
+    {
+      "id": "hang-ko.yeo",
+      "kind": "vowel",
+      "glyph": "ㅕ",
+      "names": {
+        "ko": "여",
+        "romanized": "yeo"
+      },
+      "translit": "yeo",
+      "sound": "[jʌ]",
+      "anchors": {
+        "sound": {
+          "en": "YU in \"young\" (approx.)",
+          "es": "YO abierta",
+          "fr": "YO ouvert (yod + o ouvert)"
+        },
+        "match": "approx"
+      },
+      "confusables": ["hang-ko.ya", "hang-ko.eo"],
+      "order": 63,
+      "strokeCount": 3,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "woman",
+            "es": "mujer",
+            "fr": "femme"
+          },
+          "translit": "yeoja",
+          "text": "여자"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "alphabetIndex": 4,
+        "layout": "vertical",
+        "stage": "yvowels"
+      }
+    },
+    {
+      "id": "hang-ko.yo",
+      "kind": "vowel",
+      "glyph": "ㅛ",
+      "names": {
+        "ko": "요",
+        "romanized": "yo"
+      },
+      "translit": "yo",
+      "sound": "[jo]",
+      "anchors": {
+        "sound": {
+          "en": "YO (yoga)",
+          "es": "YO (yoga)",
+          "fr": "YO (yoga)"
+        },
+        "match": "exact"
+      },
+      "confusables": ["hang-ko.yu", "hang-ko.o"],
+      "order": 64,
+      "strokeCount": 3,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "cooking",
+            "es": "cocina",
+            "fr": "cuisine"
+          },
+          "translit": "yori",
+          "text": "요리"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "alphabetIndex": 6,
+        "layout": "horizontal",
+        "stage": "yvowels"
+      }
+    },
+    {
+      "id": "hang-ko.yu",
+      "kind": "vowel",
+      "glyph": "ㅠ",
+      "names": {
+        "ko": "유",
+        "romanized": "yu"
+      },
+      "translit": "yu",
+      "sound": "[ju]",
+      "anchors": {
+        "sound": {
+          "en": "YOU (you)",
+          "es": "YU (yuca)",
+          "fr": "IOU (you anglais)"
+        },
+        "match": "exact"
+      },
+      "confusables": ["hang-ko.yo", "hang-ko.u"],
+      "order": 65,
+      "strokeCount": 3,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "glass",
+            "es": "vidrio",
+            "fr": "verre"
+          },
+          "translit": "yuri",
+          "text": "유리"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "alphabetIndex": 8,
+        "layout": "horizontal",
+        "stage": "yvowels"
+      }
+    },
+    {
+      "id": "hang-ko.uc5ec",
+      "kind": "syllable",
+      "glyph": "여",
+      "names": {
+        "ko": "여",
+        "romanized": "yeo"
+      },
+      "translit": "yeo",
+      "confusables": ["hang-ko.uc57c", "hang-ko.uc5b4"],
+      "order": 66,
+      "strokeCount": 4,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "woman",
+            "es": "mujer",
+            "fr": "femme"
+          },
+          "translit": "yeoja",
+          "text": "여자"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "jamo": {
+          "initial": "ㅇ",
+          "medial": "ㅕ"
+        },
+        "layout": "vertical",
+        "stage": "yvowels"
+      }
+    },
+    {
+      "id": "hang-ko.uc57c",
+      "kind": "syllable",
+      "glyph": "야",
+      "names": {
+        "ko": "야",
+        "romanized": "ya"
+      },
+      "translit": "ya",
+      "confusables": ["hang-ko.uc5ec", "hang-ko.uc544"],
+      "order": 67,
+      "strokeCount": 4,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "baseball",
+            "es": "béisbol",
+            "fr": "baseball"
+          },
+          "translit": "yagu",
+          "text": "야구"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "jamo": {
+          "initial": "ㅇ",
+          "medial": "ㅑ"
+        },
+        "layout": "vertical",
+        "stage": "yvowels"
+      }
+    },
+    {
+      "id": "hang-ko.uc720",
+      "kind": "syllable",
+      "glyph": "유",
+      "names": {
+        "ko": "유",
+        "romanized": "yu"
+      },
+      "translit": "yu",
+      "confusables": ["hang-ko.uc694", "hang-ko.uc6b0"],
+      "order": 68,
+      "strokeCount": 4,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "milk",
+            "es": "leche",
+            "fr": "lait"
+          },
+          "translit": "uyu",
+          "text": "우유"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "jamo": {
+          "initial": "ㅇ",
+          "medial": "ㅠ"
+        },
+        "layout": "horizontal",
+        "stage": "yvowels"
+      }
+    },
+    {
+      "id": "hang-ko.uc694",
+      "kind": "syllable",
+      "glyph": "요",
+      "names": {
+        "ko": "요",
+        "romanized": "yo"
+      },
+      "translit": "yo",
+      "confusables": ["hang-ko.uc720", "hang-ko.uc624"],
+      "order": 69,
+      "strokeCount": 4,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "cooking",
+            "es": "cocina",
+            "fr": "cuisine"
+          },
+          "translit": "yori",
+          "text": "요리"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "jamo": {
+          "initial": "ㅇ",
+          "medial": "ㅛ"
+        },
+        "layout": "horizontal",
+        "stage": "yvowels"
+      }
+    },
+    {
+      "id": "hang-ko.uad50",
+      "kind": "syllable",
+      "glyph": "교",
+      "names": {
+        "ko": "교",
+        "romanized": "gyo"
+      },
+      "translit": "gyo",
+      "confusables": ["hang-ko.uace0"],
+      "order": 70,
+      "strokeCount": 4,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "school",
+            "es": "escuela",
+            "fr": "école"
+          },
+          "translit": "hakgyo",
+          "text": "학교"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "jamo": {
+          "initial": "ㄱ",
+          "medial": "ㅛ"
+        },
+        "layout": "horizontal",
+        "stage": "yvowels"
+      }
+    },
+    {
+      "id": "hang-ko.ae",
+      "kind": "vowel",
+      "glyph": "ㅐ",
+      "names": {
+        "ko": "애",
+        "romanized": "ae"
+      },
+      "translit": "ae",
+      "sound": "[ɛ]",
+      "anchors": {
+        "sound": {
+          "en": "E (bed)",
+          "es": "E abierta",
+          "fr": "È (mère)"
+        },
+        "match": "approx",
+        "soundItem": "latin.e"
+      },
+      "confusables": ["hang-ko.e"],
+      "order": 71,
+      "strokeCount": 3,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "dog",
+            "es": "perro",
+            "fr": "chien"
+          },
+          "translit": "gae",
+          "text": "개"
+        }
+      ],
+      "verify": false,
+      "notes": ["ㅐ and ㅔ sound the same for most speakers today; spelling tells them apart."],
+      "extra": {
+        "alphabetIndex": 11,
+        "components": ["ㅏ", "ㅣ"],
+        "layout": "vertical",
+        "stage": "vowels2"
+      }
+    },
+    {
+      "id": "hang-ko.e",
+      "kind": "vowel",
+      "glyph": "ㅔ",
+      "names": {
+        "ko": "에",
+        "romanized": "e"
+      },
+      "translit": "e",
+      "sound": "[e]",
+      "anchors": {
+        "sound": {
+          "en": "E (bed)",
+          "es": "E (mesa)",
+          "fr": "É (été)"
+        },
+        "match": "approx",
+        "soundItem": "latin.e"
+      },
+      "confusables": ["hang-ko.ae"],
+      "order": 72,
+      "strokeCount": 3,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "crab",
+            "es": "cangrejo",
+            "fr": "crabe"
+          },
+          "translit": "ge",
+          "text": "게"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "alphabetIndex": 13,
+        "components": ["ㅓ", "ㅣ"],
+        "layout": "vertical",
+        "stage": "vowels2"
+      }
+    },
+    {
+      "id": "hang-ko.yae",
+      "kind": "vowel",
+      "glyph": "ㅒ",
+      "names": {
+        "ko": "얘",
+        "romanized": "yae"
+      },
+      "translit": "yae",
+      "sound": "[jɛ]",
+      "anchors": {
+        "sound": {
+          "en": "YE (yes)",
+          "es": "YE",
+          "fr": "YÈ"
+        },
+        "match": "approx"
+      },
+      "confusables": ["hang-ko.ye"],
+      "order": 73,
+      "strokeCount": 4,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "talk, story",
+            "es": "charla, historia",
+            "fr": "histoire, conversation"
+          },
+          "translit": "yaegi",
+          "text": "얘기"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "alphabetIndex": 12,
+        "components": ["ㅑ", "ㅣ"],
+        "layout": "vertical",
+        "stage": "vowels2"
+      }
+    },
+    {
+      "id": "hang-ko.ye",
+      "kind": "vowel",
+      "glyph": "ㅖ",
+      "names": {
+        "ko": "예",
+        "romanized": "ye"
+      },
+      "translit": "ye",
+      "sound": "[je]",
+      "anchors": {
+        "sound": {
+          "en": "YE (yes)",
+          "es": "YE (yeso)",
+          "fr": "YÉ"
+        },
+        "match": "approx"
+      },
+      "confusables": ["hang-ko.yae"],
+      "order": 74,
+      "strokeCount": 4,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "clock, watch",
+            "es": "reloj",
+            "fr": "horloge, montre"
+          },
+          "translit": "sigye",
+          "text": "시계"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "alphabetIndex": 14,
+        "components": ["ㅕ", "ㅣ"],
+        "layout": "vertical",
+        "stage": "vowels2"
+      }
+    },
+    {
+      "id": "hang-ko.uacc4",
+      "kind": "syllable",
+      "glyph": "계",
+      "names": {
+        "ko": "계",
+        "romanized": "gye"
+      },
+      "translit": "gye",
+      "confusables": [],
+      "order": 75,
+      "strokeCount": 5,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "clock, watch",
+            "es": "reloj",
+            "fr": "horloge, montre"
+          },
+          "translit": "sigye",
+          "text": "시계"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "jamo": {
+          "initial": "ㄱ",
+          "medial": "ㅖ"
+        },
+        "layout": "vertical",
+        "stage": "vowels2"
+      }
+    },
+    {
+      "id": "hang-ko.uac1c",
+      "kind": "syllable",
+      "glyph": "개",
+      "names": {
+        "ko": "개",
+        "romanized": "gae"
+      },
+      "translit": "gae",
+      "confusables": [],
+      "order": 76,
+      "strokeCount": 4,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "ant",
+            "es": "hormiga",
+            "fr": "fourmi"
+          },
+          "translit": "gaemi",
+          "text": "개미"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "jamo": {
+          "initial": "ㄱ",
+          "medial": "ㅐ"
+        },
+        "layout": "vertical",
+        "stage": "vowels2"
+      }
+    },
+    {
+      "id": "hang-ko.ub798",
+      "kind": "syllable",
+      "glyph": "래",
+      "names": {
+        "ko": "래",
+        "romanized": "rae"
+      },
+      "translit": "rae",
+      "confusables": [],
+      "order": 77,
+      "strokeCount": 6,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "song",
+            "es": "canción",
+            "fr": "chanson"
+          },
+          "translit": "norae",
+          "text": "노래"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "jamo": {
+          "initial": "ㄹ",
+          "medial": "ㅐ"
+        },
+        "layout": "vertical",
+        "stage": "vowels2"
+      }
+    },
+    {
+      "id": "hang-ko.wa",
+      "kind": "vowel",
+      "glyph": "ㅘ",
+      "names": {
+        "ko": "와",
+        "romanized": "wa"
+      },
+      "translit": "wa",
+      "sound": "[wa]",
+      "anchors": {
+        "sound": {
+          "en": "WA (wander)",
+          "es": "UA (agua)",
+          "fr": "OUA (quoi)"
+        },
+        "match": "exact"
+      },
+      "confusables": ["hang-ko.wo"],
+      "order": 78,
+      "strokeCount": 4,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "snack, biscuit",
+            "es": "galleta, aperitivo",
+            "fr": "biscuit, gâteau sec"
+          },
+          "translit": "gwaja",
+          "text": "과자"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "alphabetIndex": 15,
+        "components": ["ㅗ", "ㅏ"],
+        "layout": "compound",
+        "stage": "wvowels"
+      }
+    },
+    {
+      "id": "hang-ko.wo",
+      "kind": "vowel",
+      "glyph": "ㅝ",
+      "names": {
+        "ko": "워",
+        "romanized": "wo"
+      },
+      "translit": "wo",
+      "sound": "[wʌ]",
+      "anchors": {
+        "sound": {
+          "en": "WO (won), with an open o",
+          "es": "UO (cuota), o abierta",
+          "fr": "OUO (ouah), o ouvert"
+        },
+        "match": "approx"
+      },
+      "confusables": ["hang-ko.wa"],
+      "order": 79,
+      "strokeCount": 4,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "hospital",
+            "es": "hospital",
+            "fr": "hôpital"
+          },
+          "translit": "byeongwon",
+          "text": "병원"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "alphabetIndex": 18,
+        "components": ["ㅜ", "ㅓ"],
+        "layout": "compound",
+        "stage": "wvowels"
+      }
+    },
+    {
+      "id": "hang-ko.oe",
+      "kind": "vowel",
+      "glyph": "ㅚ",
+      "names": {
+        "ko": "외",
+        "romanized": "oe"
+      },
+      "translit": "oe",
+      "sound": "[we] (older [ø])",
+      "anchors": {
+        "sound": {
+          "en": "WE (wet)",
+          "es": "UE (fuego)",
+          "fr": "OUÈ (ouest)"
+        },
+        "match": "approx"
+      },
+      "confusables": ["hang-ko.wi"],
+      "order": 80,
+      "strokeCount": 3,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "company",
+            "es": "empresa",
+            "fr": "entreprise"
+          },
+          "translit": "hoesa",
+          "text": "회사"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "alphabetIndex": 17,
+        "components": ["ㅗ", "ㅣ"],
+        "layout": "compound",
+        "stage": "wvowels"
+      }
+    },
+    {
+      "id": "hang-ko.wi",
+      "kind": "vowel",
+      "glyph": "ㅟ",
+      "names": {
+        "ko": "위",
+        "romanized": "wi"
+      },
+      "translit": "wi",
+      "sound": "[wi]",
+      "anchors": {
+        "sound": {
+          "en": "WEE (week)",
+          "es": "UI (fui)",
+          "fr": "OUI (oui)"
+        },
+        "match": "exact"
+      },
+      "confusables": ["hang-ko.oe"],
+      "order": 81,
+      "strokeCount": 3,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "ear",
+            "es": "oreja",
+            "fr": "oreille"
+          },
+          "translit": "gwi",
+          "text": "귀"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "alphabetIndex": 20,
+        "components": ["ㅜ", "ㅣ"],
+        "layout": "compound",
+        "stage": "wvowels"
+      }
+    },
+    {
+      "id": "hang-ko.ui",
+      "kind": "vowel",
+      "glyph": "ㅢ",
+      "names": {
+        "ko": "의",
+        "romanized": "ui"
+      },
+      "translit": "ui",
+      "sound": "[ɰi]",
+      "anchors": {
+        "sound": {
+          "en": "EU-EE glided (no English equivalent)",
+          "es": "U sin redondear + I, unidas",
+          "fr": "OU non arrondi + I, liés"
+        },
+        "match": "none"
+      },
+      "confusables": ["hang-ko.eu"],
+      "order": 82,
+      "strokeCount": 2,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "doctor",
+            "es": "médico",
+            "fr": "médecin"
+          },
+          "translit": "uisa",
+          "text": "의사"
+        }
+      ],
+      "verify": true,
+      "extra": {
+        "alphabetIndex": 21,
+        "components": ["ㅡ", "ㅣ"],
+        "layout": "compound",
+        "stage": "wvowels"
+      }
+    },
+    {
+      "id": "hang-ko.wae",
+      "kind": "vowel",
+      "glyph": "ㅙ",
+      "names": {
+        "ko": "왜",
+        "romanized": "wae"
+      },
+      "translit": "wae",
+      "sound": "[wɛ]",
+      "anchors": {
+        "sound": {
+          "en": "WE (wet)",
+          "es": "UE (fuego)",
+          "fr": "OUÈ (ouais)"
+        },
+        "match": "approx"
+      },
+      "confusables": ["hang-ko.we"],
+      "order": 83,
+      "strokeCount": 5,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "pig",
+            "es": "cerdo",
+            "fr": "cochon"
+          },
+          "translit": "dwaeji",
+          "text": "돼지"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "alphabetIndex": 16,
+        "components": ["ㅗ", "ㅐ"],
+        "layout": "compound",
+        "stage": "wvowels"
+      }
+    },
+    {
+      "id": "hang-ko.we",
+      "kind": "vowel",
+      "glyph": "ㅞ",
+      "names": {
+        "ko": "웨",
+        "romanized": "we"
+      },
+      "translit": "we",
+      "sound": "[we]",
+      "anchors": {
+        "sound": {
+          "en": "WE (wet)",
+          "es": "UE (fuego)",
+          "fr": "OUÉ (ouest)"
+        },
+        "match": "approx"
+      },
+      "confusables": ["hang-ko.wae"],
+      "order": 84,
+      "strokeCount": 5,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "waiter",
+            "es": "camarero",
+            "fr": "serveur"
+          },
+          "translit": "weiteo",
+          "text": "웨이터"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "alphabetIndex": 19,
+        "components": ["ㅜ", "ㅔ"],
+        "layout": "compound",
+        "stage": "wvowels"
+      }
+    },
+    {
+      "id": "hang-ko.uacfc",
+      "kind": "syllable",
+      "glyph": "과",
+      "names": {
+        "ko": "과",
+        "romanized": "gwa"
+      },
+      "translit": "gwa",
+      "confusables": [],
+      "order": 85,
+      "strokeCount": 5,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "apple",
+            "es": "manzana",
+            "fr": "pomme"
+          },
+          "translit": "sagwa",
+          "text": "사과"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "jamo": {
+          "initial": "ㄱ",
+          "medial": "ㅘ"
+        },
+        "layout": "compound",
+        "stage": "wvowels"
+      }
+    },
+    {
+      "id": "hang-ko.uc758",
+      "kind": "syllable",
+      "glyph": "의",
+      "names": {
+        "ko": "의",
+        "romanized": "ui"
+      },
+      "translit": "ui",
+      "confusables": [],
+      "order": 86,
+      "strokeCount": 3,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "chair",
+            "es": "silla",
+            "fr": "chaise"
+          },
+          "translit": "uija",
+          "text": "의자"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "jamo": {
+          "initial": "ㅇ",
+          "medial": "ㅢ"
+        },
+        "layout": "compound",
+        "stage": "wvowels"
+      }
+    },
+    {
+      "id": "hang-ko.ub3fc",
+      "kind": "syllable",
+      "glyph": "돼",
+      "names": {
+        "ko": "돼",
+        "romanized": "dwae"
+      },
+      "translit": "dwae",
+      "confusables": [],
+      "order": 87,
+      "strokeCount": 7,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "pig",
+            "es": "cerdo",
+            "fr": "cochon"
+          },
+          "translit": "dwaeji",
+          "text": "돼지"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "jamo": {
+          "initial": "ㄷ",
+          "medial": "ㅙ"
+        },
+        "layout": "compound",
+        "stage": "wvowels"
+      }
+    },
+    {
+      "id": "hang-ko.ud68c",
+      "kind": "syllable",
+      "glyph": "회",
+      "names": {
+        "ko": "회",
+        "romanized": "hoe"
+      },
+      "translit": "hoe",
+      "confusables": [],
+      "order": 88,
+      "strokeCount": 6,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "company",
+            "es": "empresa",
+            "fr": "entreprise"
+          },
+          "translit": "hoesa",
+          "text": "회사"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "jamo": {
+          "initial": "ㅎ",
+          "medial": "ㅚ"
+        },
+        "layout": "compound",
+        "stage": "wvowels"
+      }
+    },
+    {
+      "id": "hang-ko.ssanggiyeok",
+      "kind": "consonant",
+      "glyph": "ㄲ",
+      "names": {
+        "ko": "쌍기역",
+        "romanized": "ssanggiyeok"
+      },
+      "translit": "kk / k",
+      "translitSystems": {
+        "rr_final": "k",
+        "rr_initial": "kk"
+      },
+      "sound": "[k͈] (tense)",
+      "anchors": {
+        "sound": {
+          "en": "tense K (as in \"sky\")",
+          "es": "K tensa, sin aire",
+          "fr": "K tendu, sans souffle"
+        },
+        "match": "approx"
+      },
+      "confusables": ["hang-ko.giyeok", "hang-ko.kieuk"],
+      "order": 89,
+      "strokeCount": 2,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "flower",
+            "es": "flor",
+            "fr": "fleur"
+          },
+          "translit": "kkot",
+          "text": "꽃"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "alphabetIndex": 15,
+        "consonantKind": "tense",
+        "stage": "tense"
+      }
+    },
+    {
+      "id": "hang-ko.ssangdigeut",
+      "kind": "consonant",
+      "glyph": "ㄸ",
+      "names": {
+        "ko": "쌍디귿",
+        "romanized": "ssangdigeut"
+      },
+      "translit": "tt",
+      "translitSystems": {
+        "rr_initial": "tt"
+      },
+      "sound": "[t͈] (tense)",
+      "anchors": {
+        "sound": {
+          "en": "tense T (as in \"stop\")",
+          "es": "T tensa, sin aire",
+          "fr": "T tendu, sans souffle"
+        },
+        "match": "approx"
+      },
+      "confusables": ["hang-ko.digeut", "hang-ko.tieut"],
+      "order": 90,
+      "strokeCount": 4,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "daughter",
+            "es": "hija",
+            "fr": "fille"
+          },
+          "translit": "ttal",
+          "text": "딸"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "alphabetIndex": 16,
+        "consonantKind": "tense",
+        "stage": "tense"
+      }
+    },
+    {
+      "id": "hang-ko.ssangbieup",
+      "kind": "consonant",
+      "glyph": "ㅃ",
+      "names": {
+        "ko": "쌍비읍",
+        "romanized": "ssangbieup"
+      },
+      "translit": "pp",
+      "translitSystems": {
+        "rr_initial": "pp"
+      },
+      "sound": "[p͈] (tense)",
+      "anchors": {
+        "sound": {
+          "en": "tense P (as in \"spin\")",
+          "es": "P tensa, sin aire",
+          "fr": "P tendu, sans souffle"
+        },
+        "match": "approx"
+      },
+      "confusables": ["hang-ko.bieup", "hang-ko.pieup"],
+      "order": 91,
+      "strokeCount": 8,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "bread",
+            "es": "pan",
+            "fr": "pain"
+          },
+          "translit": "ppang",
+          "text": "빵"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "alphabetIndex": 17,
+        "consonantKind": "tense",
+        "stage": "tense"
+      }
+    },
+    {
+      "id": "hang-ko.ssangsiot",
+      "kind": "consonant",
+      "glyph": "ㅆ",
+      "names": {
+        "ko": "쌍시옷",
+        "romanized": "ssangsiot"
+      },
+      "translit": "ss / t",
+      "translitSystems": {
+        "rr_final": "t",
+        "rr_initial": "ss"
+      },
+      "sound": "[s͈] (tense)",
+      "anchors": {
+        "sound": {
+          "en": "tense, hissing S",
+          "es": "S tensa",
+          "fr": "S tendu"
+        },
+        "match": "approx"
+      },
+      "confusables": ["hang-ko.siot", "hang-ko.jieut"],
+      "order": 92,
+      "strokeCount": 4,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "rice (uncooked)",
+            "es": "arroz (crudo)",
+            "fr": "riz (cru)"
+          },
+          "translit": "ssal",
+          "text": "쌀"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "alphabetIndex": 18,
+        "consonantKind": "tense",
+        "stage": "tense"
+      }
+    },
+    {
+      "id": "hang-ko.ssangjieut",
+      "kind": "consonant",
+      "glyph": "ㅉ",
+      "names": {
+        "ko": "쌍지읒",
+        "romanized": "ssangjieut"
+      },
+      "translit": "jj",
+      "translitSystems": {
+        "rr_initial": "jj"
+      },
+      "sound": "[t͈ɕ] (tense)",
+      "anchors": {
+        "sound": {
+          "en": "tense J / CH, no puff",
+          "es": "CH tensa, sin aire",
+          "fr": "TCH tendu, sans souffle"
+        },
+        "match": "approx"
+      },
+      "confusables": ["hang-ko.jieut", "hang-ko.chieut"],
+      "order": 93,
+      "strokeCount": 4,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "stew",
+            "es": "guiso",
+            "fr": "ragoût"
+          },
+          "translit": "jjigae",
+          "text": "찌개"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "alphabetIndex": 19,
+        "consonantKind": "tense",
+        "stage": "tense"
+      }
+    },
+    {
+      "id": "hang-ko.ube60",
+      "kind": "syllable",
+      "glyph": "빠",
+      "names": {
+        "ko": "빠",
+        "romanized": "ppa"
+      },
+      "translit": "ppa",
+      "confusables": ["hang-ko.ubc14"],
+      "order": 94,
+      "strokeCount": 10,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "dad",
+            "es": "papá",
+            "fr": "papa"
+          },
+          "translit": "appa",
+          "text": "아빠"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "jamo": {
+          "initial": "ㅃ",
+          "medial": "ㅏ"
+        },
+        "layout": "vertical",
+        "stage": "tense"
+      }
+    },
+    {
+      "id": "hang-ko.ub07c",
+      "kind": "syllable",
+      "glyph": "끼",
+      "names": {
+        "ko": "끼",
+        "romanized": "kki"
+      },
+      "translit": "kki",
+      "confusables": ["hang-ko.uae30"],
+      "order": 95,
+      "strokeCount": 3,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "rabbit",
+            "es": "conejo",
+            "fr": "lapin"
+          },
+          "translit": "tokki",
+          "text": "토끼"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "jamo": {
+          "initial": "ㄲ",
+          "medial": "ㅣ"
+        },
+        "layout": "vertical",
+        "stage": "tense"
+      }
+    },
+    {
+      "id": "hang-ko.ucc0c",
+      "kind": "syllable",
+      "glyph": "찌",
+      "names": {
+        "ko": "찌",
+        "romanized": "jji"
+      },
+      "translit": "jji",
+      "confusables": ["hang-ko.uc9c0", "hang-ko.uce58"],
+      "order": 96,
+      "strokeCount": 5,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "stew",
+            "es": "guiso",
+            "fr": "ragoût"
+          },
+          "translit": "jjigae",
+          "text": "찌개"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "jamo": {
+          "initial": "ㅉ",
+          "medial": "ㅣ"
+        },
+        "layout": "vertical",
+        "stage": "tense"
+      }
+    },
+    {
+      "id": "hang-ko.uc2f8",
+      "kind": "syllable",
+      "glyph": "싸",
+      "names": {
+        "ko": "싸",
+        "romanized": "ssa"
+      },
+      "translit": "ssa",
+      "confusables": ["hang-ko.uc0ac", "hang-ko.uc790"],
+      "order": 97,
+      "strokeCount": 6,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "expensive",
+            "es": "caro",
+            "fr": "cher"
+          },
+          "translit": "bissada",
+          "text": "비싸다"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "jamo": {
+          "initial": "ㅆ",
+          "medial": "ㅏ"
+        },
+        "layout": "vertical",
+        "stage": "tense"
+      }
+    },
+    {
+      "id": "hang-ko.ud559",
+      "kind": "syllable",
+      "glyph": "학",
+      "names": {
+        "ko": "학",
+        "romanized": "hak"
+      },
+      "translit": "hak",
+      "confusables": [],
+      "order": 98,
+      "strokeCount": 6,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "school",
+            "es": "escuela",
+            "fr": "école"
+          },
+          "translit": "hakgyo",
+          "text": "학교"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "jamo": {
+          "final": "ㄱ",
+          "initial": "ㅎ",
+          "medial": "ㅏ"
+        },
+        "layout": "vertical+final",
+        "stage": "batchim"
+      }
+    },
+    {
+      "id": "hang-ko.ud55c",
+      "kind": "syllable",
+      "glyph": "한",
+      "names": {
+        "ko": "한",
+        "romanized": "han"
+      },
+      "translit": "han",
+      "confusables": [],
+      "order": 99,
+      "strokeCount": 6,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "Korea",
+            "es": "Corea",
+            "fr": "Corée"
+          },
+          "translit": "hanguk",
+          "text": "한국"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "jamo": {
+          "final": "ㄴ",
+          "initial": "ㅎ",
+          "medial": "ㅏ"
+        },
+        "layout": "vertical+final",
+        "stage": "batchim"
+      }
+    },
+    {
+      "id": "hang-ko.ub791",
+      "kind": "syllable",
+      "glyph": "랑",
+      "names": {
+        "ko": "랑",
+        "romanized": "rang"
+      },
+      "translit": "rang",
+      "confusables": [],
+      "order": 100,
+      "strokeCount": 6,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "love",
+            "es": "amor",
+            "fr": "amour"
+          },
+          "translit": "sarang",
+          "text": "사랑"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "jamo": {
+          "final": "ㅇ",
+          "initial": "ㄹ",
+          "medial": "ㅏ"
+        },
+        "layout": "vertical+final",
+        "stage": "batchim"
+      }
+    },
+    {
+      "id": "hang-ko.ubc29",
+      "kind": "syllable",
+      "glyph": "방",
+      "names": {
+        "ko": "방",
+        "romanized": "bang"
+      },
+      "translit": "bang",
+      "confusables": [],
+      "order": 101,
+      "strokeCount": 7,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "bag",
+            "es": "bolso",
+            "fr": "sac"
+          },
+          "translit": "gabang",
+          "text": "가방"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "jamo": {
+          "final": "ㅇ",
+          "initial": "ㅂ",
+          "medial": "ㅏ"
+        },
+        "layout": "vertical+final",
+        "stage": "batchim"
+      }
+    },
+    {
+      "id": "hang-ko.uce5c",
+      "kind": "syllable",
+      "glyph": "친",
+      "names": {
+        "ko": "친",
+        "romanized": "chin"
+      },
+      "translit": "chin",
+      "confusables": [],
+      "order": 102,
+      "strokeCount": 5,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "friend",
+            "es": "amigo",
+            "fr": "ami"
+          },
+          "translit": "chingu",
+          "text": "친구"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "jamo": {
+          "final": "ㄴ",
+          "initial": "ㅊ",
+          "medial": "ㅣ"
+        },
+        "layout": "vertical+final",
+        "stage": "batchim"
+      }
+    },
+    {
+      "id": "hang-ko.ubc15",
+      "kind": "syllable",
+      "glyph": "박",
+      "names": {
+        "ko": "박",
+        "romanized": "bak"
+      },
+      "translit": "bak",
+      "confusables": [],
+      "order": 103,
+      "strokeCount": 7,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "watermelon",
+            "es": "sandía",
+            "fr": "pastèque"
+          },
+          "translit": "subak",
+          "text": "수박"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "jamo": {
+          "final": "ㄱ",
+          "initial": "ㅂ",
+          "medial": "ㅏ"
+        },
+        "layout": "vertical+final",
+        "stage": "batchim"
+      }
+    },
+    {
+      "id": "hang-ko.uae40",
+      "kind": "syllable",
+      "glyph": "김",
+      "names": {
+        "ko": "김",
+        "romanized": "gim"
+      },
+      "translit": "gim",
+      "confusables": [],
+      "order": 104,
+      "strokeCount": 5,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "kimchi",
+            "es": "kimchi",
+            "fr": "kimchi"
+          },
+          "translit": "gimchi",
+          "text": "김치"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "jamo": {
+          "final": "ㅁ",
+          "initial": "ㄱ",
+          "medial": "ㅣ"
+        },
+        "layout": "vertical+final",
+        "stage": "batchim"
+      }
+    },
+    {
+      "id": "hang-ko.ub78c",
+      "kind": "syllable",
+      "glyph": "람",
+      "names": {
+        "ko": "람",
+        "romanized": "ram"
+      },
+      "translit": "ram",
+      "confusables": [],
+      "order": 105,
+      "strokeCount": 8,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "person",
+            "es": "persona",
+            "fr": "personne"
+          },
+          "translit": "saram",
+          "text": "사람"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "jamo": {
+          "final": "ㅁ",
+          "initial": "ㄹ",
+          "medial": "ㅏ"
+        },
+        "layout": "vertical+final",
+        "stage": "batchim"
+      }
+    },
+    {
+      "id": "hang-ko.ub9bc",
+      "kind": "syllable",
+      "glyph": "림",
+      "names": {
+        "ko": "림",
+        "romanized": "rim"
+      },
+      "translit": "rim",
+      "confusables": [],
+      "order": 106,
+      "strokeCount": 7,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "picture, drawing",
+            "es": "dibujo, imagen",
+            "fr": "dessin, image"
+          },
+          "translit": "geurim",
+          "text": "그림"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "jamo": {
+          "final": "ㅁ",
+          "initial": "ㄹ",
+          "medial": "ㅣ"
+        },
+        "layout": "vertical+final",
+        "stage": "batchim"
+      }
+    },
+    {
+      "id": "hang-ko.uad6d",
+      "kind": "syllable",
+      "glyph": "국",
+      "names": {
+        "ko": "국",
+        "romanized": "guk"
+      },
+      "translit": "guk",
+      "confusables": [],
+      "order": 107,
+      "strokeCount": 4,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "Korea",
+            "es": "Corea",
+            "fr": "Corée"
+          },
+          "translit": "hanguk",
+          "text": "한국"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "jamo": {
+          "final": "ㄱ",
+          "initial": "ㄱ",
+          "medial": "ㅜ"
+        },
+        "layout": "horizontal+final",
+        "stage": "batchim"
+      }
+    },
+    {
+      "id": "hang-ko.ub984",
+      "kind": "syllable",
+      "glyph": "름",
+      "names": {
+        "ko": "름",
+        "romanized": "reum"
+      },
+      "translit": "reum",
+      "confusables": [],
+      "order": 108,
+      "strokeCount": 7,
+      "extended": false,
+      "examples": [
+        {
+          "meanings": {
+            "en": "name",
+            "es": "nombre",
+            "fr": "nom"
+          },
+          "translit": "ireum",
+          "text": "이름"
+        }
+      ],
+      "verify": false,
+      "extra": {
+        "jamo": {
+          "final": "ㅁ",
+          "initial": "ㄹ",
+          "medial": "ㅡ"
+        },
+        "layout": "horizontal+final",
+        "stage": "batchim"
+      }
+    }
+  ],
+  "teachingGroups": [
+    {
+      "id": "hang-ko.g.vowels1",
+      "label": "Basic vowels: ㅏ ㅓ ㅗ ㅜ ㅡ ㅣ",
+      "itemIds": ["hang-ko.a", "hang-ko.eo", "hang-ko.o", "hang-ko.u", "hang-ko.eu", "hang-ko.i"]
+    },
+    {
+      "id": "hang-ko.g.consonants1",
+      "label": "First consonants: ㄱ ㄴ ㄷ ㅁ ㅇ",
+      "itemIds": ["hang-ko.giyeok", "hang-ko.nieun", "hang-ko.digeut", "hang-ko.mieum", "hang-ko.ieung"]
+    },
+    {
+      "id": "hang-ko.g.blocks-consonants1-1",
+      "label": "Syllable blocks: 아 이 나 다 가 기",
+      "itemIds": ["hang-ko.uc544", "hang-ko.uc774", "hang-ko.ub098", "hang-ko.ub2e4", "hang-ko.uac00", "hang-ko.uae30"]
+    },
+    {
+      "id": "hang-ko.g.blocks-consonants1-2",
+      "label": "Syllable blocks: 머 마 거 미 어 니",
+      "itemIds": ["hang-ko.uba38", "hang-ko.ub9c8", "hang-ko.uac70", "hang-ko.ubbf8", "hang-ko.uc5b4", "hang-ko.ub2c8"]
+    },
+    {
+      "id": "hang-ko.g.blocks-consonants1-3",
+      "label": "Syllable blocks: 오 우 무 구 고 모",
+      "itemIds": ["hang-ko.uc624", "hang-ko.uc6b0", "hang-ko.ubb34", "hang-ko.uad6c", "hang-ko.uace0", "hang-ko.ubaa8"]
+    },
+    {
+      "id": "hang-ko.g.blocks-consonants1-4",
+      "label": "Syllable blocks: 도 누 두 노 그",
+      "itemIds": ["hang-ko.ub3c4", "hang-ko.ub204", "hang-ko.ub450", "hang-ko.ub178", "hang-ko.uadf8"]
+    },
+    {
+      "id": "hang-ko.g.consonants2",
+      "label": "More consonants: ㄹ ㅂ ㅅ ㅈ ㅎ",
+      "itemIds": ["hang-ko.rieul", "hang-ko.bieup", "hang-ko.siot", "hang-ko.jieut", "hang-ko.hieut"]
+    },
+    {
+      "id": "hang-ko.g.blocks-consonants2-1",
+      "label": "Syllable blocks: 라 바 리 자 지 사",
+      "itemIds": ["hang-ko.ub77c", "hang-ko.ubc14", "hang-ko.ub9ac", "hang-ko.uc790", "hang-ko.uc9c0", "hang-ko.uc0ac"]
+    },
+    {
+      "id": "hang-ko.g.blocks-consonants2-2",
+      "label": "Syllable blocks: 하 비 버 시 부 수",
+      "itemIds": ["hang-ko.ud558", "hang-ko.ube44", "hang-ko.ubc84", "hang-ko.uc2dc", "hang-ko.ubd80", "hang-ko.uc218"]
+    },
+    {
+      "id": "hang-ko.g.aspirated",
+      "label": "Aspirated consonants: ㅊ ㅋ ㅌ ㅍ",
+      "itemIds": ["hang-ko.chieut", "hang-ko.kieuk", "hang-ko.tieut", "hang-ko.pieup"]
+    },
+    {
+      "id": "hang-ko.g.blocks-aspirated",
+      "label": "Syllable blocks: 차 치 커 피 포 토",
+      "itemIds": ["hang-ko.ucc28", "hang-ko.uce58", "hang-ko.ucee4", "hang-ko.ud53c", "hang-ko.ud3ec", "hang-ko.ud1a0"]
+    },
+    {
+      "id": "hang-ko.g.yvowels",
+      "label": "Y-vowels: ㅑ ㅕ ㅛ ㅠ",
+      "itemIds": ["hang-ko.ya", "hang-ko.yeo", "hang-ko.yo", "hang-ko.yu"]
+    },
+    {
+      "id": "hang-ko.g.blocks-yvowels",
+      "label": "Syllable blocks: 여 야 유 요 교",
+      "itemIds": ["hang-ko.uc5ec", "hang-ko.uc57c", "hang-ko.uc720", "hang-ko.uc694", "hang-ko.uad50"]
+    },
+    {
+      "id": "hang-ko.g.vowels2",
+      "label": "Vowels ㅐ ㅔ: ㅐ ㅔ ㅒ ㅖ",
+      "itemIds": ["hang-ko.ae", "hang-ko.e", "hang-ko.yae", "hang-ko.ye"]
+    },
+    {
+      "id": "hang-ko.g.blocks-vowels2",
+      "label": "Syllable blocks: 계 개 래",
+      "itemIds": ["hang-ko.uacc4", "hang-ko.uac1c", "hang-ko.ub798"]
+    },
+    {
+      "id": "hang-ko.g.wvowels",
+      "label": "Compound vowels: ㅘ ㅝ ㅚ ㅟ ㅢ ㅙ ㅞ",
+      "itemIds": ["hang-ko.wa", "hang-ko.wo", "hang-ko.oe", "hang-ko.wi", "hang-ko.ui", "hang-ko.wae", "hang-ko.we"]
+    },
+    {
+      "id": "hang-ko.g.blocks-wvowels",
+      "label": "Syllable blocks: 과 의 돼 회",
+      "itemIds": ["hang-ko.uacfc", "hang-ko.uc758", "hang-ko.ub3fc", "hang-ko.ud68c"]
+    },
+    {
+      "id": "hang-ko.g.tense",
+      "label": "Tense consonants: ㄲ ㄸ ㅃ ㅆ ㅉ",
+      "itemIds": ["hang-ko.ssanggiyeok", "hang-ko.ssangdigeut", "hang-ko.ssangbieup", "hang-ko.ssangsiot", "hang-ko.ssangjieut"]
+    },
+    {
+      "id": "hang-ko.g.blocks-tense",
+      "label": "Syllable blocks: 빠 끼 찌 싸",
+      "itemIds": ["hang-ko.ube60", "hang-ko.ub07c", "hang-ko.ucc0c", "hang-ko.uc2f8"]
+    },
+    {
+      "id": "hang-ko.g.blocks-batchim-1",
+      "label": "Syllable blocks: 학 한 랑 방 친 박",
+      "itemIds": ["hang-ko.ud559", "hang-ko.ud55c", "hang-ko.ub791", "hang-ko.ubc29", "hang-ko.uce5c", "hang-ko.ubc15"]
+    },
+    {
+      "id": "hang-ko.g.blocks-batchim-2",
+      "label": "Syllable blocks: 김 람 림 국 름",
+      "itemIds": ["hang-ko.uae40", "hang-ko.ub78c", "hang-ko.ub9bc", "hang-ko.uad6d", "hang-ko.ub984"]
+    }
+  ]
+}
