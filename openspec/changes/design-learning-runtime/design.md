@@ -21,7 +21,7 @@
 **Goals:**
 - A pure-Dart learning core (content model, pacing, scheduling, geometry and grading) that is testable without Flutter widgets or a browser.
 - One generic grading path that works for **every** script on day one, with no hand-authored stroke data. Stroke-order checks are added where open stroke data exists.
-- First playable letter exercises for all seven default target scripts.
+- First playable letter exercises for all eight default target scripts.
 
 **Non-Goals:**
 - Trained neural classifiers (stage 3), handwriting data collection, or cloud sync.
@@ -93,6 +93,7 @@ Cost: a few 64×64 distance transforms per attempt, well under 10 ms in Dart.
 The `RefStroke` model holds medians, the stroke direction, `acceptedOrders` and a `mayMerge` flag. Reference sources:
 - **Han** (Simplified and Traditional): Make Me a Hanzi / hanzi-writer-data medians. Arphic Public License, shipped as separate data with `ARPHICPL.TXT`. Only the starter characters are bundled.
 - **Kana and kanji**: KanjiVG. CC BY-SA 3.0, with attribution; converted to medians.
+- **Hangul**: no open median data under an accepted licence (see `docs/research/hangul.md`). Original jamo medians in `tool/refs/hangul.lua`; syllable blocks are composed from their jamo (initial, vowel, final in their block positions) and snapped onto the Gowun Dodum outlines. Written to `assets/refs/hangul/`.
 - **Arabic, Cyrillic, Hebrew and Devanagari**: no open data. Authored progressively in `assets/refs/<script>/`. Until a glyph has references, order is not graded (the spec allows this).
 
 The matcher assigns each learner stroke to a reference stroke with a Hungarian assignment. The cost of each pairing is the DTW distance between the learner stroke and the reference stroke, compared both forwards and reversed. From the result:
@@ -148,7 +149,8 @@ All three stay separate, selectable targets, per the operator's preselection.
   - Traditional Chinese: LXGW WenKai TC;
   - Japanese: Klee One;
   - Hebrew: Noto Sans/Serif Hebrew;
-  - Devanagari: Noto Sans Devanagari.
+  - Devanagari: Noto Sans Devanagari;
+  - Korean Hangul: Gowun Dodum.
 
   Subsetting runs as a build-time tool, using fonttools `pyftsubset` because that library forces Python (allowed by the forge rule), or `hb-subset` if it is available. The subsetted fonts are committed, so the Cloudflare build needs no Python.
 

@@ -93,6 +93,14 @@
 - [x] 13.4 App: self-report page (circled choices, "start writing" tick), probe cards with "I don't know this one", recall hides the model, rounds with an "another round" tick, proficiency stored in prefs (erase clears it; re-placement after a wipe); verify with widget and controller tests on tablet and phone
 - [ ] 13.5 Device check on a stylus tablet: placement as "I can write it" in Russian, word cards graded fairly, word thresholds tuned from real attempts
 
+## 14. Korean Hangul
+
+- [x] 14.1 Research (`docs/research/hangul.md`): teaching order, block composition, stroke order rules, learner confusions, Revised Romanization, open stroke data and licences, model font
+- [x] 14.2 Content: `gen/hangul.lua` seed (19 consonants, 21 vowels, the 68 syllable blocks of the Korean short words, 9 teaching stages, confusables), Korean domain words and short words (`gen/domains_ko.txt`, `gen/hangul_words.lua`), the `hang-ko` pack via `normalize.lua`
+- [x] 14.3 Stroke references: `tool/refs/hangul.lua` (original jamo medians, blocks composed and fitted to Gowun Dodum) → `assets/refs/hangul/`; Gowun Dodum subsetted (`tool/fonts/subset.sh`, SOURCES.txt, OFL)
+- [x] 14.4 Register `hang`: default target (preselected), script info (font, refs, square cells), word keys, Korean names, attributions; specs updated for eight default targets; verify the pack, word, stroke-order, completion and grading tests and the eight-target rotation tests
+- [ ] 14.5 Native-speaker review of the Hangul `verify` entries, the Korean domain words and the composed block references
+
 ## Workflow follow-up
 
 - Hardware validation on iPad + Pencil, a Windows pen device and an Android S Pen (pressure, palm rejection, Scribble).

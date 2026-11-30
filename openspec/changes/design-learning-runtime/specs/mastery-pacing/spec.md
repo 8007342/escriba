@@ -49,8 +49,8 @@ New items SHALL come in batches: 4 for adult profiles (configurable 3–5), 2 fo
 - **THEN** the session presents reviews and no new items
 
 #### Scenario: More targets than new-item slots
-- **WHEN** an adult with seven targets acquires a first batch that introduced one item in four scripts
-- **THEN** the next batch introduces its first new items in the three scripts left out
+- **WHEN** an adult with eight targets acquires a first batch that introduced one item in four scripts
+- **THEN** the next batch introduces its first new items in the four scripts left out
 
 #### Scenario: Batches chain within a session
 - **WHEN** an adult acquires the four letters of the first batch
@@ -181,6 +181,11 @@ New items SHALL be introduced in the order the script's content pack declares, w
 - **Kana**: by row.
 - **Hebrew**: separating confusable groups.
 - **Devanagari**: simple shapes first.
+- **Hangul**: vowels, then consonants in stages, each followed by its syllable blocks.
+
+#### Scenario: Hangul order
+- **WHEN** a new Korean learner receives their first new items
+- **THEN** they come from the basic vowels ㅏ ㅓ ㅗ ㅜ ㅡ ㅣ, consonants follow in stages (ㄱ ㄴ ㄷ ㅁ ㅇ first), and no syllable block is introduced before all of its jamo
 
 #### Scenario: Arabic order
 - **WHEN** a new Arabic learner receives their first new items

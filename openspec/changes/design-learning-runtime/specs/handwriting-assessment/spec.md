@@ -72,7 +72,7 @@ After each pen-up the grader SHALL estimate, cheaply and without producing a ver
 - **THEN** the attempt is reported as not legible
 
 ### Requirement: Completion of glyphs with reference strokes
-For Han, kana and kanji glyphs with reference strokes, the estimate SHALL be complete when every reference stroke is assigned to a learner stroke that passes the stroke matcher (or is covered by a declared merge) and the stroke count reaches the expected count less the merges used; incomplete when fewer strokes than the expected count less the mergeable strokes are written; overfull when more strokes than expected are written; plausible otherwise.
+For Han, kana, kanji and Hangul glyphs with reference strokes, the estimate SHALL be complete when every reference stroke is assigned to a learner stroke that passes the stroke matcher (or is covered by a declared merge) and the stroke count reaches the expected count less the merges used; incomplete when fewer strokes than the expected count less the mergeable strokes are written; overfull when more strokes than expected are written; plausible otherwise.
 
 #### Scenario: Three-stroke kanji
 - **WHEN** the learner writes the three strokes of 川 and each matches its reference stroke
