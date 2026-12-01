@@ -1,20 +1,1827 @@
 {
-  "schema": 1,
+  "items": [
+    {
+      "confusables": [],
+      "examples": [
+        {
+          "lang": "en",
+          "meanings": {
+            "en": "apple"
+          },
+          "position": "initial",
+          "text": "apple"
+        },
+        {
+          "lang": "fr",
+          "meanings": {
+            "en": "tree"
+          },
+          "position": "initial",
+          "text": "arbre"
+        },
+        {
+          "lang": "es",
+          "meanings": {
+            "en": "water"
+          },
+          "position": "initial",
+          "text": "agua"
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "a",
+        "upper": "A"
+      },
+      "glyph": "a",
+      "id": "latin.a",
+      "kind": "letter",
+      "names": {
+        "en": "a",
+        "es": "a",
+        "fr": "a"
+      },
+      "order": 1,
+      "translit": "a",
+      "verify": false
+    },
+    {
+      "confusables": [],
+      "examples": [
+        {
+          "lang": "en",
+          "meanings": {
+            "en": "ball"
+          },
+          "position": "initial",
+          "text": "ball"
+        },
+        {
+          "lang": "fr",
+          "meanings": {
+            "en": "boat"
+          },
+          "position": "initial",
+          "text": "bateau"
+        },
+        {
+          "lang": "es",
+          "meanings": {
+            "en": "boat"
+          },
+          "position": "initial",
+          "text": "barco"
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "b",
+        "upper": "B"
+      },
+      "glyph": "b",
+      "id": "latin.b",
+      "kind": "letter",
+      "names": {
+        "en": "bee",
+        "es": "be",
+        "fr": "bé"
+      },
+      "order": 2,
+      "translit": "b",
+      "verify": false
+    },
+    {
+      "confusables": [],
+      "examples": [
+        {
+          "lang": "en",
+          "meanings": {
+            "en": "cat"
+          },
+          "position": "initial",
+          "text": "cat"
+        },
+        {
+          "lang": "fr",
+          "meanings": {
+            "en": "duck"
+          },
+          "position": "initial",
+          "text": "canard"
+        },
+        {
+          "lang": "es",
+          "meanings": {
+            "en": "house"
+          },
+          "position": "initial",
+          "text": "casa"
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "c",
+        "upper": "C"
+      },
+      "glyph": "c",
+      "id": "latin.c",
+      "kind": "letter",
+      "names": {
+        "en": "cee",
+        "es": "ce",
+        "fr": "cé"
+      },
+      "order": 3,
+      "translit": "c",
+      "verify": false
+    },
+    {
+      "confusables": [],
+      "examples": [
+        {
+          "lang": "en",
+          "meanings": {
+            "en": "dog"
+          },
+          "position": "initial",
+          "text": "dog"
+        },
+        {
+          "lang": "fr",
+          "meanings": {
+            "en": "dolphin"
+          },
+          "position": "initial",
+          "text": "dauphin"
+        },
+        {
+          "lang": "es",
+          "meanings": {
+            "en": "finger"
+          },
+          "position": "initial",
+          "text": "dedo"
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "d",
+        "upper": "D"
+      },
+      "glyph": "d",
+      "id": "latin.d",
+      "kind": "letter",
+      "names": {
+        "en": "dee",
+        "es": "de",
+        "fr": "dé"
+      },
+      "order": 4,
+      "translit": "d",
+      "verify": false
+    },
+    {
+      "confusables": [],
+      "examples": [
+        {
+          "lang": "en",
+          "meanings": {
+            "en": "egg"
+          },
+          "position": "initial",
+          "text": "egg"
+        },
+        {
+          "lang": "fr",
+          "meanings": {
+            "en": "snail"
+          },
+          "position": "initial",
+          "text": "escargot"
+        },
+        {
+          "lang": "es",
+          "meanings": {
+            "en": "star"
+          },
+          "position": "initial",
+          "text": "estrella"
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "e",
+        "upper": "E"
+      },
+      "glyph": "e",
+      "id": "latin.e",
+      "kind": "letter",
+      "names": {
+        "en": "e",
+        "es": "e",
+        "fr": "e"
+      },
+      "order": 5,
+      "translit": "e",
+      "verify": false
+    },
+    {
+      "confusables": [],
+      "examples": [
+        {
+          "lang": "en",
+          "meanings": {
+            "en": "fish"
+          },
+          "position": "initial",
+          "text": "fish"
+        },
+        {
+          "lang": "fr",
+          "meanings": {
+            "en": "flower"
+          },
+          "position": "initial",
+          "text": "fleur"
+        },
+        {
+          "lang": "es",
+          "meanings": {
+            "en": "flower"
+          },
+          "position": "initial",
+          "text": "flor"
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "f",
+        "upper": "F"
+      },
+      "glyph": "f",
+      "id": "latin.f",
+      "kind": "letter",
+      "names": {
+        "en": "ef",
+        "es": "efe",
+        "fr": "effe"
+      },
+      "order": 6,
+      "translit": "f",
+      "verify": false
+    },
+    {
+      "confusables": [],
+      "examples": [
+        {
+          "lang": "en",
+          "meanings": {
+            "en": "goat"
+          },
+          "position": "initial",
+          "text": "goat"
+        },
+        {
+          "lang": "fr",
+          "meanings": {
+            "en": "cake"
+          },
+          "position": "initial",
+          "text": "gâteau"
+        },
+        {
+          "lang": "es",
+          "meanings": {
+            "en": "cat"
+          },
+          "position": "initial",
+          "text": "gato"
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "g",
+        "upper": "G"
+      },
+      "glyph": "g",
+      "id": "latin.g",
+      "kind": "letter",
+      "names": {
+        "en": "gee",
+        "es": "ge",
+        "fr": "gé"
+      },
+      "order": 7,
+      "translit": "g",
+      "verify": false
+    },
+    {
+      "confusables": [],
+      "examples": [
+        {
+          "lang": "en",
+          "meanings": {
+            "en": "house"
+          },
+          "position": "initial",
+          "text": "house"
+        },
+        {
+          "lang": "fr",
+          "meanings": {
+            "en": "owl"
+          },
+          "position": "initial",
+          "text": "hibou"
+        },
+        {
+          "lang": "es",
+          "meanings": {
+            "en": "ice cream"
+          },
+          "position": "initial",
+          "text": "helado"
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "h",
+        "upper": "H"
+      },
+      "glyph": "h",
+      "id": "latin.h",
+      "kind": "letter",
+      "names": {
+        "en": "aitch",
+        "es": "hache",
+        "fr": "ache"
+      },
+      "notes": ["Silent in French and Spanish (hibou, helado)."],
+      "order": 8,
+      "translit": "h",
+      "verify": false
+    },
+    {
+      "confusables": [],
+      "examples": [
+        {
+          "lang": "en",
+          "meanings": {
+            "en": "ink"
+          },
+          "position": "initial",
+          "text": "ink"
+        },
+        {
+          "lang": "fr",
+          "meanings": {
+            "en": "insect"
+          },
+          "position": "initial",
+          "text": "insecte"
+        },
+        {
+          "lang": "es",
+          "meanings": {
+            "en": "island"
+          },
+          "position": "initial",
+          "text": "isla"
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "i",
+        "upper": "I"
+      },
+      "glyph": "i",
+      "id": "latin.i",
+      "kind": "letter",
+      "names": {
+        "en": "i",
+        "es": "i",
+        "fr": "i"
+      },
+      "order": 9,
+      "translit": "i",
+      "verify": false
+    },
+    {
+      "confusables": [],
+      "examples": [
+        {
+          "lang": "en",
+          "meanings": {
+            "en": "jam"
+          },
+          "position": "initial",
+          "text": "jam"
+        },
+        {
+          "lang": "fr",
+          "meanings": {
+            "en": "garden"
+          },
+          "position": "initial",
+          "text": "jardin"
+        },
+        {
+          "lang": "es",
+          "meanings": {
+            "en": "juice"
+          },
+          "position": "initial",
+          "text": "jugo"
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "j",
+        "upper": "J"
+      },
+      "glyph": "j",
+      "id": "latin.j",
+      "kind": "letter",
+      "names": {
+        "en": "jay",
+        "es": "jota",
+        "fr": "ji"
+      },
+      "notes": ["Sound differs a lot: English /dʒ/, French /ʒ/, Spanish /x/."],
+      "order": 10,
+      "translit": "j",
+      "verify": false
+    },
+    {
+      "confusables": [],
+      "examples": [
+        {
+          "lang": "en",
+          "meanings": {
+            "en": "kite"
+          },
+          "position": "initial",
+          "text": "kite"
+        },
+        {
+          "lang": "fr",
+          "meanings": {
+            "en": "kangaroo"
+          },
+          "position": "initial",
+          "text": "kangourou"
+        },
+        {
+          "lang": "es",
+          "meanings": {
+            "en": "koala"
+          },
+          "position": "initial",
+          "text": "koala"
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "k",
+        "upper": "K"
+      },
+      "glyph": "k",
+      "id": "latin.k",
+      "kind": "letter",
+      "names": {
+        "en": "kay",
+        "es": "ka",
+        "fr": "ka"
+      },
+      "notes": ["K and W occur almost only in loanwords in French and Spanish."],
+      "order": 11,
+      "translit": "k",
+      "verify": false
+    },
+    {
+      "confusables": [],
+      "examples": [
+        {
+          "lang": "en",
+          "meanings": {
+            "en": "lion"
+          },
+          "position": "initial",
+          "text": "lion"
+        },
+        {
+          "lang": "fr",
+          "meanings": {
+            "en": "moon"
+          },
+          "position": "initial",
+          "text": "lune"
+        },
+        {
+          "lang": "es",
+          "meanings": {
+            "en": "moon"
+          },
+          "position": "initial",
+          "text": "luna"
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "l",
+        "upper": "L"
+      },
+      "glyph": "l",
+      "id": "latin.l",
+      "kind": "letter",
+      "names": {
+        "en": "el",
+        "es": "ele",
+        "fr": "elle"
+      },
+      "order": 12,
+      "translit": "l",
+      "verify": false
+    },
+    {
+      "confusables": [],
+      "examples": [
+        {
+          "lang": "en",
+          "meanings": {
+            "en": "moon"
+          },
+          "position": "initial",
+          "text": "moon"
+        },
+        {
+          "lang": "fr",
+          "meanings": {
+            "en": "hand"
+          },
+          "position": "initial",
+          "text": "main"
+        },
+        {
+          "lang": "es",
+          "meanings": {
+            "en": "hand"
+          },
+          "position": "initial",
+          "text": "mano"
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "m",
+        "upper": "M"
+      },
+      "glyph": "m",
+      "id": "latin.m",
+      "kind": "letter",
+      "names": {
+        "en": "em",
+        "es": "eme",
+        "fr": "emme"
+      },
+      "order": 13,
+      "translit": "m",
+      "verify": false
+    },
+    {
+      "confusables": [],
+      "examples": [
+        {
+          "lang": "en",
+          "meanings": {
+            "en": "nose"
+          },
+          "position": "initial",
+          "text": "nose"
+        },
+        {
+          "lang": "fr",
+          "meanings": {
+            "en": "nose"
+          },
+          "position": "initial",
+          "text": "nez"
+        },
+        {
+          "lang": "es",
+          "meanings": {
+            "en": "nose"
+          },
+          "position": "initial",
+          "text": "nariz"
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "n",
+        "upper": "N"
+      },
+      "glyph": "n",
+      "id": "latin.n",
+      "kind": "letter",
+      "names": {
+        "en": "en",
+        "es": "ene",
+        "fr": "enne"
+      },
+      "order": 14,
+      "translit": "n",
+      "verify": false
+    },
+    {
+      "confusables": [],
+      "examples": [
+        {
+          "lang": "en",
+          "meanings": {
+            "en": "orange"
+          },
+          "position": "initial",
+          "text": "orange"
+        },
+        {
+          "lang": "fr",
+          "meanings": {
+            "en": "bird"
+          },
+          "position": "initial",
+          "text": "oiseau"
+        },
+        {
+          "lang": "es",
+          "meanings": {
+            "en": "bear"
+          },
+          "position": "initial",
+          "text": "oso"
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "o",
+        "upper": "O"
+      },
+      "glyph": "o",
+      "id": "latin.o",
+      "kind": "letter",
+      "names": {
+        "en": "o",
+        "es": "o",
+        "fr": "o"
+      },
+      "order": 15,
+      "translit": "o",
+      "verify": false
+    },
+    {
+      "confusables": [],
+      "examples": [
+        {
+          "lang": "en",
+          "meanings": {
+            "en": "pig"
+          },
+          "position": "initial",
+          "text": "pig"
+        },
+        {
+          "lang": "fr",
+          "meanings": {
+            "en": "apple"
+          },
+          "position": "initial",
+          "text": "pomme"
+        },
+        {
+          "lang": "es",
+          "meanings": {
+            "en": "dog"
+          },
+          "position": "initial",
+          "text": "perro"
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "p",
+        "upper": "P"
+      },
+      "glyph": "p",
+      "id": "latin.p",
+      "kind": "letter",
+      "names": {
+        "en": "pee",
+        "es": "pe",
+        "fr": "pé"
+      },
+      "order": 16,
+      "translit": "p",
+      "verify": false
+    },
+    {
+      "confusables": [],
+      "examples": [
+        {
+          "lang": "en",
+          "meanings": {
+            "en": "queen"
+          },
+          "position": "initial",
+          "text": "queen"
+        },
+        {
+          "lang": "fr",
+          "meanings": {
+            "en": "four"
+          },
+          "position": "initial",
+          "text": "quatre"
+        },
+        {
+          "lang": "es",
+          "meanings": {
+            "en": "cheese"
+          },
+          "position": "initial",
+          "text": "queso"
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "q",
+        "upper": "Q"
+      },
+      "glyph": "q",
+      "id": "latin.q",
+      "kind": "letter",
+      "names": {
+        "en": "cue",
+        "es": "cu",
+        "fr": "qu (ku)"
+      },
+      "order": 17,
+      "translit": "q",
+      "verify": false
+    },
+    {
+      "confusables": [],
+      "examples": [
+        {
+          "lang": "en",
+          "meanings": {
+            "en": "rain"
+          },
+          "position": "initial",
+          "text": "rain"
+        },
+        {
+          "lang": "fr",
+          "meanings": {
+            "en": "dress"
+          },
+          "position": "initial",
+          "text": "robe"
+        },
+        {
+          "lang": "es",
+          "meanings": {
+            "en": "rose"
+          },
+          "position": "initial",
+          "text": "rosa"
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "r",
+        "upper": "R"
+      },
+      "glyph": "r",
+      "id": "latin.r",
+      "kind": "letter",
+      "names": {
+        "en": "ar",
+        "es": "erre",
+        "fr": "erre"
+      },
+      "order": 18,
+      "translit": "r",
+      "verify": false
+    },
+    {
+      "confusables": [],
+      "examples": [
+        {
+          "lang": "en",
+          "meanings": {
+            "en": "sun"
+          },
+          "position": "initial",
+          "text": "sun"
+        },
+        {
+          "lang": "fr",
+          "meanings": {
+            "en": "sun"
+          },
+          "position": "initial",
+          "text": "soleil"
+        },
+        {
+          "lang": "es",
+          "meanings": {
+            "en": "sun"
+          },
+          "position": "initial",
+          "text": "sol"
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "s",
+        "upper": "S"
+      },
+      "glyph": "s",
+      "id": "latin.s",
+      "kind": "letter",
+      "names": {
+        "en": "ess",
+        "es": "ese",
+        "fr": "esse"
+      },
+      "order": 19,
+      "translit": "s",
+      "verify": false
+    },
+    {
+      "confusables": [],
+      "examples": [
+        {
+          "lang": "en",
+          "meanings": {
+            "en": "tree"
+          },
+          "position": "initial",
+          "text": "tree"
+        },
+        {
+          "lang": "fr",
+          "meanings": {
+            "en": "table"
+          },
+          "position": "initial",
+          "text": "table"
+        },
+        {
+          "lang": "es",
+          "meanings": {
+            "en": "tomato"
+          },
+          "position": "initial",
+          "text": "tomate"
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "t",
+        "upper": "T"
+      },
+      "glyph": "t",
+      "id": "latin.t",
+      "kind": "letter",
+      "names": {
+        "en": "tee",
+        "es": "te",
+        "fr": "té"
+      },
+      "order": 20,
+      "translit": "t",
+      "verify": false
+    },
+    {
+      "confusables": [],
+      "examples": [
+        {
+          "lang": "en",
+          "meanings": {
+            "en": "umbrella"
+          },
+          "position": "initial",
+          "text": "umbrella"
+        },
+        {
+          "lang": "fr",
+          "meanings": {
+            "en": "uniform"
+          },
+          "position": "initial",
+          "text": "uniforme"
+        },
+        {
+          "lang": "es",
+          "meanings": {
+            "en": "grape"
+          },
+          "position": "initial",
+          "text": "uva"
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "u",
+        "upper": "U"
+      },
+      "glyph": "u",
+      "id": "latin.u",
+      "kind": "letter",
+      "names": {
+        "en": "u",
+        "es": "u",
+        "fr": "u"
+      },
+      "order": 21,
+      "translit": "u",
+      "verify": false
+    },
+    {
+      "confusables": [],
+      "examples": [
+        {
+          "lang": "en",
+          "meanings": {
+            "en": "violin"
+          },
+          "position": "initial",
+          "text": "violin"
+        },
+        {
+          "lang": "fr",
+          "meanings": {
+            "en": "cow"
+          },
+          "position": "initial",
+          "text": "vache"
+        },
+        {
+          "lang": "es",
+          "meanings": {
+            "en": "cow"
+          },
+          "position": "initial",
+          "text": "vaca"
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "v",
+        "upper": "V"
+      },
+      "glyph": "v",
+      "id": "latin.v",
+      "kind": "letter",
+      "names": {
+        "en": "vee",
+        "es": "uve",
+        "fr": "vé"
+      },
+      "order": 22,
+      "translit": "v",
+      "verify": false
+    },
+    {
+      "confusables": [],
+      "examples": [
+        {
+          "lang": "en",
+          "meanings": {
+            "en": "water"
+          },
+          "position": "initial",
+          "text": "water"
+        },
+        {
+          "lang": "fr",
+          "meanings": {
+            "en": "railway carriage"
+          },
+          "position": "initial",
+          "text": "wagon"
+        },
+        {
+          "lang": "es",
+          "meanings": {
+            "en": "kiwi"
+          },
+          "position": "medial",
+          "text": "kiwi"
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "w",
+        "upper": "W"
+      },
+      "glyph": "w",
+      "id": "latin.w",
+      "kind": "letter",
+      "names": {
+        "en": "double-u",
+        "es": "uve doble",
+        "fr": "double vé"
+      },
+      "notes": ["K and W occur almost only in loanwords in French and Spanish."],
+      "order": 23,
+      "translit": "w",
+      "verify": false
+    },
+    {
+      "confusables": [],
+      "examples": [
+        {
+          "lang": "en",
+          "meanings": {
+            "en": "fox"
+          },
+          "position": "final",
+          "text": "fox"
+        },
+        {
+          "lang": "fr",
+          "meanings": {
+            "en": "taxi"
+          },
+          "position": "medial",
+          "text": "taxi"
+        },
+        {
+          "lang": "es",
+          "meanings": {
+            "en": "taxi"
+          },
+          "position": "medial",
+          "text": "taxi"
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "x",
+        "upper": "X"
+      },
+      "glyph": "x",
+      "id": "latin.x",
+      "kind": "letter",
+      "names": {
+        "en": "ex",
+        "es": "equis",
+        "fr": "ixe"
+      },
+      "order": 24,
+      "translit": "x",
+      "verify": false
+    },
+    {
+      "confusables": [],
+      "examples": [
+        {
+          "lang": "en",
+          "meanings": {
+            "en": "yellow"
+          },
+          "position": "initial",
+          "text": "yellow"
+        },
+        {
+          "lang": "fr",
+          "meanings": {
+            "en": "yogurt"
+          },
+          "position": "initial",
+          "text": "yaourt"
+        },
+        {
+          "lang": "es",
+          "meanings": {
+            "en": "yogurt"
+          },
+          "position": "initial",
+          "text": "yogur"
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "y",
+        "upper": "Y"
+      },
+      "glyph": "y",
+      "id": "latin.y",
+      "kind": "letter",
+      "names": {
+        "en": "wye",
+        "es": "ye (i griega)",
+        "fr": "i grec"
+      },
+      "order": 25,
+      "translit": "y",
+      "verify": false
+    },
+    {
+      "confusables": [],
+      "examples": [
+        {
+          "lang": "en",
+          "meanings": {
+            "en": "zebra"
+          },
+          "position": "initial",
+          "text": "zebra"
+        },
+        {
+          "lang": "fr",
+          "meanings": {
+            "en": "zebra"
+          },
+          "position": "initial",
+          "text": "zèbre"
+        },
+        {
+          "lang": "es",
+          "meanings": {
+            "en": "shoe"
+          },
+          "position": "initial",
+          "text": "zapato"
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "z",
+        "upper": "Z"
+      },
+      "glyph": "z",
+      "id": "latin.z",
+      "kind": "letter",
+      "names": {
+        "en": "zee (US) / zed (UK)",
+        "es": "zeta",
+        "fr": "zède"
+      },
+      "order": 26,
+      "translit": "z",
+      "verify": false
+    },
+    {
+      "confusables": [],
+      "examples": [
+        {
+          "lang": "fr",
+          "meanings": {
+            "en": "there"
+          },
+          "position": "final",
+          "text": "là"
+        }
+      ],
+      "extended": true,
+      "forms": {
+        "lower": "à",
+        "upper": "À"
+      },
+      "glyph": "à",
+      "id": "latin.a_grave",
+      "kind": "letter",
+      "languages": ["fr"],
+      "names": {
+        "en": "a grave",
+        "fr": "a accent grave"
+      },
+      "order": 27,
+      "translit": "à",
+      "verify": false
+    },
+    {
+      "confusables": [],
+      "examples": [
+        {
+          "lang": "fr",
+          "meanings": {
+            "en": "cake"
+          },
+          "position": "medial",
+          "text": "gâteau"
+        }
+      ],
+      "extended": true,
+      "forms": {
+        "lower": "â",
+        "upper": "Â"
+      },
+      "glyph": "â",
+      "id": "latin.a_circumflex",
+      "kind": "letter",
+      "languages": ["fr"],
+      "names": {
+        "en": "a circumflex",
+        "fr": "a accent circonflexe"
+      },
+      "order": 28,
+      "translit": "â",
+      "verify": false
+    },
+    {
+      "confusables": [],
+      "examples": [
+        {
+          "lang": "es",
+          "meanings": {
+            "en": "tree"
+          },
+          "position": "initial",
+          "text": "árbol"
+        }
+      ],
+      "extended": true,
+      "forms": {
+        "lower": "á",
+        "upper": "Á"
+      },
+      "glyph": "á",
+      "id": "latin.a_acute",
+      "kind": "letter",
+      "languages": ["es"],
+      "names": {
+        "en": "a acute",
+        "es": "a con tilde"
+      },
+      "order": 29,
+      "translit": "á",
+      "verify": false
+    },
+    {
+      "confusables": [],
+      "examples": [
+        {
+          "lang": "fr",
+          "meanings": {
+            "en": "tied (equal rank)"
+          },
+          "position": "medial",
+          "text": "ex æquo"
+        }
+      ],
+      "extended": true,
+      "forms": {
+        "lower": "æ",
+        "upper": "Æ"
+      },
+      "glyph": "æ",
+      "id": "latin.ash",
+      "kind": "letter",
+      "languages": ["fr"],
+      "names": {
+        "en": "ash (a-e ligature)",
+        "fr": "e dans l'a"
+      },
+      "notes": ["Rare in French (Latin loanwords only)."],
+      "order": 30,
+      "translit": "æ",
+      "verify": false
+    },
+    {
+      "confusables": [],
+      "examples": [
+        {
+          "lang": "fr",
+          "meanings": {
+            "en": "boy"
+          },
+          "position": "medial",
+          "text": "garçon"
+        }
+      ],
+      "extended": true,
+      "forms": {
+        "lower": "ç",
+        "upper": "Ç"
+      },
+      "glyph": "ç",
+      "id": "latin.c_cedilla",
+      "kind": "letter",
+      "languages": ["fr"],
+      "names": {
+        "en": "c cedilla",
+        "fr": "c cédille"
+      },
+      "order": 31,
+      "translit": "ç",
+      "verify": false
+    },
+    {
+      "confusables": [],
+      "examples": [
+        {
+          "lang": "fr",
+          "meanings": {
+            "en": "school"
+          },
+          "position": "initial",
+          "text": "école"
+        },
+        {
+          "lang": "es",
+          "meanings": {
+            "en": "coffee"
+          },
+          "position": "final",
+          "text": "café"
+        }
+      ],
+      "extended": true,
+      "forms": {
+        "lower": "é",
+        "upper": "É"
+      },
+      "glyph": "é",
+      "id": "latin.e_acute",
+      "kind": "letter",
+      "languages": ["fr", "es"],
+      "names": {
+        "en": "e acute",
+        "es": "e con tilde",
+        "fr": "e accent aigu"
+      },
+      "order": 32,
+      "translit": "é",
+      "verify": false
+    },
+    {
+      "confusables": [],
+      "examples": [
+        {
+          "lang": "fr",
+          "meanings": {
+            "en": "mother"
+          },
+          "position": "medial",
+          "text": "mère"
+        }
+      ],
+      "extended": true,
+      "forms": {
+        "lower": "è",
+        "upper": "È"
+      },
+      "glyph": "è",
+      "id": "latin.e_grave",
+      "kind": "letter",
+      "languages": ["fr"],
+      "names": {
+        "en": "e grave",
+        "fr": "e accent grave"
+      },
+      "order": 33,
+      "translit": "è",
+      "verify": false
+    },
+    {
+      "confusables": [],
+      "examples": [
+        {
+          "lang": "fr",
+          "meanings": {
+            "en": "forest"
+          },
+          "position": "medial",
+          "text": "forêt"
+        }
+      ],
+      "extended": true,
+      "forms": {
+        "lower": "ê",
+        "upper": "Ê"
+      },
+      "glyph": "ê",
+      "id": "latin.e_circumflex",
+      "kind": "letter",
+      "languages": ["fr"],
+      "names": {
+        "en": "e circumflex",
+        "fr": "e accent circonflexe"
+      },
+      "order": 34,
+      "translit": "ê",
+      "verify": false
+    },
+    {
+      "confusables": [],
+      "examples": [
+        {
+          "lang": "fr",
+          "meanings": {
+            "en": "Christmas"
+          },
+          "position": "medial",
+          "text": "Noël"
+        }
+      ],
+      "extended": true,
+      "forms": {
+        "lower": "ë",
+        "upper": "Ë"
+      },
+      "glyph": "ë",
+      "id": "latin.e_diaeresis",
+      "kind": "letter",
+      "languages": ["fr"],
+      "names": {
+        "en": "e diaeresis",
+        "fr": "e tréma"
+      },
+      "order": 35,
+      "translit": "ë",
+      "verify": false
+    },
+    {
+      "confusables": [],
+      "examples": [
+        {
+          "lang": "es",
+          "meanings": {
+            "en": "country"
+          },
+          "position": "medial",
+          "text": "país"
+        }
+      ],
+      "extended": true,
+      "forms": {
+        "lower": "í",
+        "upper": "Í"
+      },
+      "glyph": "í",
+      "id": "latin.i_acute",
+      "kind": "letter",
+      "languages": ["es"],
+      "names": {
+        "en": "i acute",
+        "es": "i con tilde"
+      },
+      "order": 36,
+      "translit": "í",
+      "verify": false
+    },
+    {
+      "confusables": [],
+      "examples": [
+        {
+          "lang": "fr",
+          "meanings": {
+            "en": "island"
+          },
+          "position": "initial",
+          "text": "île"
+        }
+      ],
+      "extended": true,
+      "forms": {
+        "lower": "î",
+        "upper": "Î"
+      },
+      "glyph": "î",
+      "id": "latin.i_circumflex",
+      "kind": "letter",
+      "languages": ["fr"],
+      "names": {
+        "en": "i circumflex",
+        "fr": "i accent circonflexe"
+      },
+      "order": 37,
+      "translit": "î",
+      "verify": false
+    },
+    {
+      "confusables": [],
+      "examples": [
+        {
+          "lang": "fr",
+          "meanings": {
+            "en": "corn (maize)"
+          },
+          "position": "medial",
+          "text": "maïs"
+        }
+      ],
+      "extended": true,
+      "forms": {
+        "lower": "ï",
+        "upper": "Ï"
+      },
+      "glyph": "ï",
+      "id": "latin.i_diaeresis",
+      "kind": "letter",
+      "languages": ["fr"],
+      "names": {
+        "en": "i diaeresis",
+        "fr": "i tréma"
+      },
+      "order": 38,
+      "translit": "ï",
+      "verify": false
+    },
+    {
+      "confusables": [],
+      "examples": [
+        {
+          "lang": "es",
+          "meanings": {
+            "en": "child (boy)"
+          },
+          "position": "medial",
+          "text": "niño"
+        }
+      ],
+      "extended": true,
+      "forms": {
+        "lower": "ñ",
+        "upper": "Ñ"
+      },
+      "glyph": "ñ",
+      "id": "latin.n_tilde",
+      "kind": "letter",
+      "languages": ["es"],
+      "names": {
+        "en": "n tilde (enye)",
+        "es": "eñe"
+      },
+      "notes": ["A separate letter of the Spanish alphabet (sorted after n)."],
+      "order": 39,
+      "translit": "ñ",
+      "verify": false
+    },
+    {
+      "confusables": [],
+      "examples": [
+        {
+          "lang": "es",
+          "meanings": {
+            "en": "heart"
+          },
+          "position": "medial",
+          "text": "corazón"
+        }
+      ],
+      "extended": true,
+      "forms": {
+        "lower": "ó",
+        "upper": "Ó"
+      },
+      "glyph": "ó",
+      "id": "latin.o_acute",
+      "kind": "letter",
+      "languages": ["es"],
+      "names": {
+        "en": "o acute",
+        "es": "o con tilde"
+      },
+      "order": 40,
+      "translit": "ó",
+      "verify": false
+    },
+    {
+      "confusables": [],
+      "examples": [
+        {
+          "lang": "fr",
+          "meanings": {
+            "en": "hospital"
+          },
+          "position": "medial",
+          "text": "hôpital"
+        }
+      ],
+      "extended": true,
+      "forms": {
+        "lower": "ô",
+        "upper": "Ô"
+      },
+      "glyph": "ô",
+      "id": "latin.o_circumflex",
+      "kind": "letter",
+      "languages": ["fr"],
+      "names": {
+        "en": "o circumflex",
+        "fr": "o accent circonflexe"
+      },
+      "order": 41,
+      "translit": "ô",
+      "verify": false
+    },
+    {
+      "confusables": [],
+      "examples": [
+        {
+          "lang": "fr",
+          "meanings": {
+            "en": "heart"
+          },
+          "position": "medial",
+          "text": "cœur"
+        }
+      ],
+      "extended": true,
+      "forms": {
+        "lower": "œ",
+        "upper": "Œ"
+      },
+      "glyph": "œ",
+      "id": "latin.o_e_ligature",
+      "kind": "letter",
+      "languages": ["fr"],
+      "names": {
+        "en": "o-e ligature",
+        "fr": "e dans l'o"
+      },
+      "order": 42,
+      "translit": "œ",
+      "verify": false
+    },
+    {
+      "confusables": [],
+      "examples": [
+        {
+          "lang": "es",
+          "meanings": {
+            "en": "music"
+          },
+          "position": "medial",
+          "text": "música"
+        }
+      ],
+      "extended": true,
+      "forms": {
+        "lower": "ú",
+        "upper": "Ú"
+      },
+      "glyph": "ú",
+      "id": "latin.u_acute",
+      "kind": "letter",
+      "languages": ["es"],
+      "names": {
+        "en": "u acute",
+        "es": "u con tilde"
+      },
+      "order": 43,
+      "translit": "ú",
+      "verify": false
+    },
+    {
+      "confusables": [],
+      "examples": [
+        {
+          "lang": "fr",
+          "meanings": {
+            "en": "where"
+          },
+          "position": "final",
+          "text": "où"
+        }
+      ],
+      "extended": true,
+      "forms": {
+        "lower": "ù",
+        "upper": "Ù"
+      },
+      "glyph": "ù",
+      "id": "latin.u_grave",
+      "kind": "letter",
+      "languages": ["fr"],
+      "names": {
+        "en": "u grave",
+        "fr": "u accent grave"
+      },
+      "notes": ["Only in the word \"où\"."],
+      "order": 44,
+      "translit": "ù",
+      "verify": false
+    },
+    {
+      "confusables": [],
+      "examples": [
+        {
+          "lang": "fr",
+          "meanings": {
+            "en": "flute"
+          },
+          "position": "medial",
+          "text": "flûte"
+        }
+      ],
+      "extended": true,
+      "forms": {
+        "lower": "û",
+        "upper": "Û"
+      },
+      "glyph": "û",
+      "id": "latin.u_circumflex",
+      "kind": "letter",
+      "languages": ["fr"],
+      "names": {
+        "en": "u circumflex",
+        "fr": "u accent circonflexe"
+      },
+      "order": 45,
+      "translit": "û",
+      "verify": false
+    },
+    {
+      "confusables": [],
+      "examples": [
+        {
+          "lang": "fr",
+          "meanings": {
+            "en": "sharp (fem., 1990 spelling)"
+          },
+          "position": "medial",
+          "text": "aigüe"
+        },
+        {
+          "lang": "es",
+          "meanings": {
+            "en": "penguin"
+          },
+          "position": "medial",
+          "text": "pingüino"
+        }
+      ],
+      "extended": true,
+      "forms": {
+        "lower": "ü",
+        "upper": "Ü"
+      },
+      "glyph": "ü",
+      "id": "latin.u_diaeresis",
+      "kind": "letter",
+      "languages": ["es", "fr"],
+      "names": {
+        "en": "u diaeresis",
+        "es": "u con diéresis",
+        "fr": "u tréma"
+      },
+      "notes": ["Common in Spanish (güe, güi); rare in French."],
+      "order": 46,
+      "translit": "ü",
+      "verify": false
+    },
+    {
+      "confusables": [],
+      "examples": [
+        {
+          "lang": "fr",
+          "meanings": {
+            "en": "(place name)"
+          },
+          "position": "medial",
+          "text": "L'Haÿ-les-Roses"
+        }
+      ],
+      "extended": true,
+      "forms": {
+        "lower": "ÿ",
+        "upper": "Ÿ"
+      },
+      "glyph": "ÿ",
+      "id": "latin.y_diaeresis",
+      "kind": "letter",
+      "languages": ["fr"],
+      "names": {
+        "en": "y diaeresis",
+        "fr": "i grec tréma"
+      },
+      "notes": ["Practically only in proper names; low priority."],
+      "order": 47,
+      "translit": "ÿ",
+      "verify": false
+    }
+  ],
   "pack": {
+    "direction": "ltr",
     "id": "latin",
-    "version": 1,
-    "role": "reference",
-    "scriptId": "latn",
-    "script": "Latn",
     "lang": "mul",
     "languages": ["en", "fr", "es"],
-    "direction": "ltr",
+    "licenses": ["GPL-3.0-only", "Unicode-3.0"],
     "name": {
       "en": "Latin alphabet",
       "es": "Alfabeto latino",
       "fr": "Alphabet latin"
     },
     "nativeName": "Latin",
+    "role": "reference",
+    "script": "Latn",
+    "scriptId": "latn",
     "scriptName": {
       "en": "Latin",
       "es": "Latino",
@@ -23,1749 +1830,44 @@
     "scriptNativeName": "Latin",
     "sources": [
       {
-        "name": "escriba research content seed (original compilation)",
         "license": "GPL-3.0-only",
+        "name": "escriba research content seed (original compilation)",
         "path": "docs/research/content-seed"
       },
       {
-        "name": "Unicode Character Database 16.0 (code points and names)",
         "license": "Unicode-3.0",
+        "name": "Unicode Character Database 16.0 (code points and names)",
         "url": "https://www.unicode.org/ucd/"
       }
     ],
-    "licenses": ["GPL-3.0-only", "Unicode-3.0"]
+    "ttsFallbacks": ["fr-FR", "es-ES"],
+    "ttsLocale": "en-US",
+    "version": 1
   },
-  "items": [
-    {
-      "id": "latin.a",
-      "kind": "letter",
-      "glyph": "a",
-      "forms": {
-        "lower": "a",
-        "upper": "A"
-      },
-      "names": {
-        "en": "a",
-        "es": "a",
-        "fr": "a"
-      },
-      "translit": "a",
-      "confusables": [],
-      "order": 1,
-      "extended": false,
-      "examples": [
-        {
-          "lang": "en",
-          "meanings": {
-            "en": "apple"
-          },
-          "text": "apple"
-        },
-        {
-          "lang": "fr",
-          "meanings": {
-            "en": "tree"
-          },
-          "text": "arbre"
-        },
-        {
-          "lang": "es",
-          "meanings": {
-            "en": "water"
-          },
-          "text": "agua"
-        }
-      ],
-      "verify": false
-    },
-    {
-      "id": "latin.b",
-      "kind": "letter",
-      "glyph": "b",
-      "forms": {
-        "lower": "b",
-        "upper": "B"
-      },
-      "names": {
-        "en": "bee",
-        "es": "be",
-        "fr": "bé"
-      },
-      "translit": "b",
-      "confusables": [],
-      "order": 2,
-      "extended": false,
-      "examples": [
-        {
-          "lang": "en",
-          "meanings": {
-            "en": "ball"
-          },
-          "text": "ball"
-        },
-        {
-          "lang": "fr",
-          "meanings": {
-            "en": "boat"
-          },
-          "text": "bateau"
-        },
-        {
-          "lang": "es",
-          "meanings": {
-            "en": "boat"
-          },
-          "text": "barco"
-        }
-      ],
-      "verify": false
-    },
-    {
-      "id": "latin.c",
-      "kind": "letter",
-      "glyph": "c",
-      "forms": {
-        "lower": "c",
-        "upper": "C"
-      },
-      "names": {
-        "en": "cee",
-        "es": "ce",
-        "fr": "cé"
-      },
-      "translit": "c",
-      "confusables": [],
-      "order": 3,
-      "extended": false,
-      "examples": [
-        {
-          "lang": "en",
-          "meanings": {
-            "en": "cat"
-          },
-          "text": "cat"
-        },
-        {
-          "lang": "fr",
-          "meanings": {
-            "en": "duck"
-          },
-          "text": "canard"
-        },
-        {
-          "lang": "es",
-          "meanings": {
-            "en": "house"
-          },
-          "text": "casa"
-        }
-      ],
-      "verify": false
-    },
-    {
-      "id": "latin.d",
-      "kind": "letter",
-      "glyph": "d",
-      "forms": {
-        "lower": "d",
-        "upper": "D"
-      },
-      "names": {
-        "en": "dee",
-        "es": "de",
-        "fr": "dé"
-      },
-      "translit": "d",
-      "confusables": [],
-      "order": 4,
-      "extended": false,
-      "examples": [
-        {
-          "lang": "en",
-          "meanings": {
-            "en": "dog"
-          },
-          "text": "dog"
-        },
-        {
-          "lang": "fr",
-          "meanings": {
-            "en": "dolphin"
-          },
-          "text": "dauphin"
-        },
-        {
-          "lang": "es",
-          "meanings": {
-            "en": "finger"
-          },
-          "text": "dedo"
-        }
-      ],
-      "verify": false
-    },
-    {
-      "id": "latin.e",
-      "kind": "letter",
-      "glyph": "e",
-      "forms": {
-        "lower": "e",
-        "upper": "E"
-      },
-      "names": {
-        "en": "e",
-        "es": "e",
-        "fr": "e"
-      },
-      "translit": "e",
-      "confusables": [],
-      "order": 5,
-      "extended": false,
-      "examples": [
-        {
-          "lang": "en",
-          "meanings": {
-            "en": "egg"
-          },
-          "text": "egg"
-        },
-        {
-          "lang": "fr",
-          "meanings": {
-            "en": "snail"
-          },
-          "text": "escargot"
-        },
-        {
-          "lang": "es",
-          "meanings": {
-            "en": "star"
-          },
-          "text": "estrella"
-        }
-      ],
-      "verify": false
-    },
-    {
-      "id": "latin.f",
-      "kind": "letter",
-      "glyph": "f",
-      "forms": {
-        "lower": "f",
-        "upper": "F"
-      },
-      "names": {
-        "en": "ef",
-        "es": "efe",
-        "fr": "effe"
-      },
-      "translit": "f",
-      "confusables": [],
-      "order": 6,
-      "extended": false,
-      "examples": [
-        {
-          "lang": "en",
-          "meanings": {
-            "en": "fish"
-          },
-          "text": "fish"
-        },
-        {
-          "lang": "fr",
-          "meanings": {
-            "en": "flower"
-          },
-          "text": "fleur"
-        },
-        {
-          "lang": "es",
-          "meanings": {
-            "en": "flower"
-          },
-          "text": "flor"
-        }
-      ],
-      "verify": false
-    },
-    {
-      "id": "latin.g",
-      "kind": "letter",
-      "glyph": "g",
-      "forms": {
-        "lower": "g",
-        "upper": "G"
-      },
-      "names": {
-        "en": "gee",
-        "es": "ge",
-        "fr": "gé"
-      },
-      "translit": "g",
-      "confusables": [],
-      "order": 7,
-      "extended": false,
-      "examples": [
-        {
-          "lang": "en",
-          "meanings": {
-            "en": "goat"
-          },
-          "text": "goat"
-        },
-        {
-          "lang": "fr",
-          "meanings": {
-            "en": "cake"
-          },
-          "text": "gâteau"
-        },
-        {
-          "lang": "es",
-          "meanings": {
-            "en": "cat"
-          },
-          "text": "gato"
-        }
-      ],
-      "verify": false
-    },
-    {
-      "id": "latin.h",
-      "kind": "letter",
-      "glyph": "h",
-      "forms": {
-        "lower": "h",
-        "upper": "H"
-      },
-      "names": {
-        "en": "aitch",
-        "es": "hache",
-        "fr": "ache"
-      },
-      "translit": "h",
-      "confusables": [],
-      "order": 8,
-      "extended": false,
-      "examples": [
-        {
-          "lang": "en",
-          "meanings": {
-            "en": "house"
-          },
-          "text": "house"
-        },
-        {
-          "lang": "fr",
-          "meanings": {
-            "en": "owl"
-          },
-          "text": "hibou"
-        },
-        {
-          "lang": "es",
-          "meanings": {
-            "en": "ice cream"
-          },
-          "text": "helado"
-        }
-      ],
-      "verify": false,
-      "notes": ["Silent in French and Spanish (hibou, helado)."]
-    },
-    {
-      "id": "latin.i",
-      "kind": "letter",
-      "glyph": "i",
-      "forms": {
-        "lower": "i",
-        "upper": "I"
-      },
-      "names": {
-        "en": "i",
-        "es": "i",
-        "fr": "i"
-      },
-      "translit": "i",
-      "confusables": [],
-      "order": 9,
-      "extended": false,
-      "examples": [
-        {
-          "lang": "en",
-          "meanings": {
-            "en": "ink"
-          },
-          "text": "ink"
-        },
-        {
-          "lang": "fr",
-          "meanings": {
-            "en": "insect"
-          },
-          "text": "insecte"
-        },
-        {
-          "lang": "es",
-          "meanings": {
-            "en": "island"
-          },
-          "text": "isla"
-        }
-      ],
-      "verify": false
-    },
-    {
-      "id": "latin.j",
-      "kind": "letter",
-      "glyph": "j",
-      "forms": {
-        "lower": "j",
-        "upper": "J"
-      },
-      "names": {
-        "en": "jay",
-        "es": "jota",
-        "fr": "ji"
-      },
-      "translit": "j",
-      "confusables": [],
-      "order": 10,
-      "extended": false,
-      "examples": [
-        {
-          "lang": "en",
-          "meanings": {
-            "en": "jam"
-          },
-          "text": "jam"
-        },
-        {
-          "lang": "fr",
-          "meanings": {
-            "en": "garden"
-          },
-          "text": "jardin"
-        },
-        {
-          "lang": "es",
-          "meanings": {
-            "en": "juice"
-          },
-          "text": "jugo"
-        }
-      ],
-      "verify": false,
-      "notes": ["Sound differs a lot: English /dʒ/, French /ʒ/, Spanish /x/."]
-    },
-    {
-      "id": "latin.k",
-      "kind": "letter",
-      "glyph": "k",
-      "forms": {
-        "lower": "k",
-        "upper": "K"
-      },
-      "names": {
-        "en": "kay",
-        "es": "ka",
-        "fr": "ka"
-      },
-      "translit": "k",
-      "confusables": [],
-      "order": 11,
-      "extended": false,
-      "examples": [
-        {
-          "lang": "en",
-          "meanings": {
-            "en": "kite"
-          },
-          "text": "kite"
-        },
-        {
-          "lang": "fr",
-          "meanings": {
-            "en": "kangaroo"
-          },
-          "text": "kangourou"
-        },
-        {
-          "lang": "es",
-          "meanings": {
-            "en": "koala"
-          },
-          "text": "koala"
-        }
-      ],
-      "verify": false,
-      "notes": ["K and W occur almost only in loanwords in French and Spanish."]
-    },
-    {
-      "id": "latin.l",
-      "kind": "letter",
-      "glyph": "l",
-      "forms": {
-        "lower": "l",
-        "upper": "L"
-      },
-      "names": {
-        "en": "el",
-        "es": "ele",
-        "fr": "elle"
-      },
-      "translit": "l",
-      "confusables": [],
-      "order": 12,
-      "extended": false,
-      "examples": [
-        {
-          "lang": "en",
-          "meanings": {
-            "en": "lion"
-          },
-          "text": "lion"
-        },
-        {
-          "lang": "fr",
-          "meanings": {
-            "en": "moon"
-          },
-          "text": "lune"
-        },
-        {
-          "lang": "es",
-          "meanings": {
-            "en": "moon"
-          },
-          "text": "luna"
-        }
-      ],
-      "verify": false
-    },
-    {
-      "id": "latin.m",
-      "kind": "letter",
-      "glyph": "m",
-      "forms": {
-        "lower": "m",
-        "upper": "M"
-      },
-      "names": {
-        "en": "em",
-        "es": "eme",
-        "fr": "emme"
-      },
-      "translit": "m",
-      "confusables": [],
-      "order": 13,
-      "extended": false,
-      "examples": [
-        {
-          "lang": "en",
-          "meanings": {
-            "en": "moon"
-          },
-          "text": "moon"
-        },
-        {
-          "lang": "fr",
-          "meanings": {
-            "en": "hand"
-          },
-          "text": "main"
-        },
-        {
-          "lang": "es",
-          "meanings": {
-            "en": "hand"
-          },
-          "text": "mano"
-        }
-      ],
-      "verify": false
-    },
-    {
-      "id": "latin.n",
-      "kind": "letter",
-      "glyph": "n",
-      "forms": {
-        "lower": "n",
-        "upper": "N"
-      },
-      "names": {
-        "en": "en",
-        "es": "ene",
-        "fr": "enne"
-      },
-      "translit": "n",
-      "confusables": [],
-      "order": 14,
-      "extended": false,
-      "examples": [
-        {
-          "lang": "en",
-          "meanings": {
-            "en": "nose"
-          },
-          "text": "nose"
-        },
-        {
-          "lang": "fr",
-          "meanings": {
-            "en": "nose"
-          },
-          "text": "nez"
-        },
-        {
-          "lang": "es",
-          "meanings": {
-            "en": "nose"
-          },
-          "text": "nariz"
-        }
-      ],
-      "verify": false
-    },
-    {
-      "id": "latin.o",
-      "kind": "letter",
-      "glyph": "o",
-      "forms": {
-        "lower": "o",
-        "upper": "O"
-      },
-      "names": {
-        "en": "o",
-        "es": "o",
-        "fr": "o"
-      },
-      "translit": "o",
-      "confusables": [],
-      "order": 15,
-      "extended": false,
-      "examples": [
-        {
-          "lang": "en",
-          "meanings": {
-            "en": "orange"
-          },
-          "text": "orange"
-        },
-        {
-          "lang": "fr",
-          "meanings": {
-            "en": "bird"
-          },
-          "text": "oiseau"
-        },
-        {
-          "lang": "es",
-          "meanings": {
-            "en": "bear"
-          },
-          "text": "oso"
-        }
-      ],
-      "verify": false
-    },
-    {
-      "id": "latin.p",
-      "kind": "letter",
-      "glyph": "p",
-      "forms": {
-        "lower": "p",
-        "upper": "P"
-      },
-      "names": {
-        "en": "pee",
-        "es": "pe",
-        "fr": "pé"
-      },
-      "translit": "p",
-      "confusables": [],
-      "order": 16,
-      "extended": false,
-      "examples": [
-        {
-          "lang": "en",
-          "meanings": {
-            "en": "pig"
-          },
-          "text": "pig"
-        },
-        {
-          "lang": "fr",
-          "meanings": {
-            "en": "apple"
-          },
-          "text": "pomme"
-        },
-        {
-          "lang": "es",
-          "meanings": {
-            "en": "dog"
-          },
-          "text": "perro"
-        }
-      ],
-      "verify": false
-    },
-    {
-      "id": "latin.q",
-      "kind": "letter",
-      "glyph": "q",
-      "forms": {
-        "lower": "q",
-        "upper": "Q"
-      },
-      "names": {
-        "en": "cue",
-        "es": "cu",
-        "fr": "qu (ku)"
-      },
-      "translit": "q",
-      "confusables": [],
-      "order": 17,
-      "extended": false,
-      "examples": [
-        {
-          "lang": "en",
-          "meanings": {
-            "en": "queen"
-          },
-          "text": "queen"
-        },
-        {
-          "lang": "fr",
-          "meanings": {
-            "en": "four"
-          },
-          "text": "quatre"
-        },
-        {
-          "lang": "es",
-          "meanings": {
-            "en": "cheese"
-          },
-          "text": "queso"
-        }
-      ],
-      "verify": false
-    },
-    {
-      "id": "latin.r",
-      "kind": "letter",
-      "glyph": "r",
-      "forms": {
-        "lower": "r",
-        "upper": "R"
-      },
-      "names": {
-        "en": "ar",
-        "es": "erre",
-        "fr": "erre"
-      },
-      "translit": "r",
-      "confusables": [],
-      "order": 18,
-      "extended": false,
-      "examples": [
-        {
-          "lang": "en",
-          "meanings": {
-            "en": "rain"
-          },
-          "text": "rain"
-        },
-        {
-          "lang": "fr",
-          "meanings": {
-            "en": "dress"
-          },
-          "text": "robe"
-        },
-        {
-          "lang": "es",
-          "meanings": {
-            "en": "rose"
-          },
-          "text": "rosa"
-        }
-      ],
-      "verify": false
-    },
-    {
-      "id": "latin.s",
-      "kind": "letter",
-      "glyph": "s",
-      "forms": {
-        "lower": "s",
-        "upper": "S"
-      },
-      "names": {
-        "en": "ess",
-        "es": "ese",
-        "fr": "esse"
-      },
-      "translit": "s",
-      "confusables": [],
-      "order": 19,
-      "extended": false,
-      "examples": [
-        {
-          "lang": "en",
-          "meanings": {
-            "en": "sun"
-          },
-          "text": "sun"
-        },
-        {
-          "lang": "fr",
-          "meanings": {
-            "en": "sun"
-          },
-          "text": "soleil"
-        },
-        {
-          "lang": "es",
-          "meanings": {
-            "en": "sun"
-          },
-          "text": "sol"
-        }
-      ],
-      "verify": false
-    },
-    {
-      "id": "latin.t",
-      "kind": "letter",
-      "glyph": "t",
-      "forms": {
-        "lower": "t",
-        "upper": "T"
-      },
-      "names": {
-        "en": "tee",
-        "es": "te",
-        "fr": "té"
-      },
-      "translit": "t",
-      "confusables": [],
-      "order": 20,
-      "extended": false,
-      "examples": [
-        {
-          "lang": "en",
-          "meanings": {
-            "en": "tree"
-          },
-          "text": "tree"
-        },
-        {
-          "lang": "fr",
-          "meanings": {
-            "en": "table"
-          },
-          "text": "table"
-        },
-        {
-          "lang": "es",
-          "meanings": {
-            "en": "tomato"
-          },
-          "text": "tomate"
-        }
-      ],
-      "verify": false
-    },
-    {
-      "id": "latin.u",
-      "kind": "letter",
-      "glyph": "u",
-      "forms": {
-        "lower": "u",
-        "upper": "U"
-      },
-      "names": {
-        "en": "u",
-        "es": "u",
-        "fr": "u"
-      },
-      "translit": "u",
-      "confusables": [],
-      "order": 21,
-      "extended": false,
-      "examples": [
-        {
-          "lang": "en",
-          "meanings": {
-            "en": "umbrella"
-          },
-          "text": "umbrella"
-        },
-        {
-          "lang": "fr",
-          "meanings": {
-            "en": "uniform"
-          },
-          "text": "uniforme"
-        },
-        {
-          "lang": "es",
-          "meanings": {
-            "en": "grape"
-          },
-          "text": "uva"
-        }
-      ],
-      "verify": false
-    },
-    {
-      "id": "latin.v",
-      "kind": "letter",
-      "glyph": "v",
-      "forms": {
-        "lower": "v",
-        "upper": "V"
-      },
-      "names": {
-        "en": "vee",
-        "es": "uve",
-        "fr": "vé"
-      },
-      "translit": "v",
-      "confusables": [],
-      "order": 22,
-      "extended": false,
-      "examples": [
-        {
-          "lang": "en",
-          "meanings": {
-            "en": "violin"
-          },
-          "text": "violin"
-        },
-        {
-          "lang": "fr",
-          "meanings": {
-            "en": "cow"
-          },
-          "text": "vache"
-        },
-        {
-          "lang": "es",
-          "meanings": {
-            "en": "cow"
-          },
-          "text": "vaca"
-        }
-      ],
-      "verify": false
-    },
-    {
-      "id": "latin.w",
-      "kind": "letter",
-      "glyph": "w",
-      "forms": {
-        "lower": "w",
-        "upper": "W"
-      },
-      "names": {
-        "en": "double-u",
-        "es": "uve doble",
-        "fr": "double vé"
-      },
-      "translit": "w",
-      "confusables": [],
-      "order": 23,
-      "extended": false,
-      "examples": [
-        {
-          "lang": "en",
-          "meanings": {
-            "en": "water"
-          },
-          "text": "water"
-        },
-        {
-          "lang": "fr",
-          "meanings": {
-            "en": "railway carriage"
-          },
-          "text": "wagon"
-        },
-        {
-          "lang": "es",
-          "meanings": {
-            "en": "kiwi"
-          },
-          "text": "kiwi"
-        }
-      ],
-      "verify": false,
-      "notes": ["K and W occur almost only in loanwords in French and Spanish."]
-    },
-    {
-      "id": "latin.x",
-      "kind": "letter",
-      "glyph": "x",
-      "forms": {
-        "lower": "x",
-        "upper": "X"
-      },
-      "names": {
-        "en": "ex",
-        "es": "equis",
-        "fr": "ixe"
-      },
-      "translit": "x",
-      "confusables": [],
-      "order": 24,
-      "extended": false,
-      "examples": [
-        {
-          "lang": "en",
-          "meanings": {
-            "en": "fox"
-          },
-          "text": "fox"
-        },
-        {
-          "lang": "fr",
-          "meanings": {
-            "en": "taxi"
-          },
-          "text": "taxi"
-        },
-        {
-          "lang": "es",
-          "meanings": {
-            "en": "taxi"
-          },
-          "text": "taxi"
-        }
-      ],
-      "verify": false
-    },
-    {
-      "id": "latin.y",
-      "kind": "letter",
-      "glyph": "y",
-      "forms": {
-        "lower": "y",
-        "upper": "Y"
-      },
-      "names": {
-        "en": "wye",
-        "es": "ye (i griega)",
-        "fr": "i grec"
-      },
-      "translit": "y",
-      "confusables": [],
-      "order": 25,
-      "extended": false,
-      "examples": [
-        {
-          "lang": "en",
-          "meanings": {
-            "en": "yellow"
-          },
-          "text": "yellow"
-        },
-        {
-          "lang": "fr",
-          "meanings": {
-            "en": "yogurt"
-          },
-          "text": "yaourt"
-        },
-        {
-          "lang": "es",
-          "meanings": {
-            "en": "yogurt"
-          },
-          "text": "yogur"
-        }
-      ],
-      "verify": false
-    },
-    {
-      "id": "latin.z",
-      "kind": "letter",
-      "glyph": "z",
-      "forms": {
-        "lower": "z",
-        "upper": "Z"
-      },
-      "names": {
-        "en": "zee (US) / zed (UK)",
-        "es": "zeta",
-        "fr": "zède"
-      },
-      "translit": "z",
-      "confusables": [],
-      "order": 26,
-      "extended": false,
-      "examples": [
-        {
-          "lang": "en",
-          "meanings": {
-            "en": "zebra"
-          },
-          "text": "zebra"
-        },
-        {
-          "lang": "fr",
-          "meanings": {
-            "en": "zebra"
-          },
-          "text": "zèbre"
-        },
-        {
-          "lang": "es",
-          "meanings": {
-            "en": "shoe"
-          },
-          "text": "zapato"
-        }
-      ],
-      "verify": false
-    },
-    {
-      "id": "latin.a_grave",
-      "kind": "letter",
-      "languages": ["fr"],
-      "glyph": "à",
-      "forms": {
-        "lower": "à",
-        "upper": "À"
-      },
-      "names": {
-        "en": "a grave",
-        "fr": "a accent grave"
-      },
-      "translit": "à",
-      "confusables": [],
-      "order": 27,
-      "extended": true,
-      "examples": [
-        {
-          "lang": "fr",
-          "meanings": {
-            "en": "there"
-          },
-          "text": "là"
-        }
-      ],
-      "verify": false
-    },
-    {
-      "id": "latin.a_circumflex",
-      "kind": "letter",
-      "languages": ["fr"],
-      "glyph": "â",
-      "forms": {
-        "lower": "â",
-        "upper": "Â"
-      },
-      "names": {
-        "en": "a circumflex",
-        "fr": "a accent circonflexe"
-      },
-      "translit": "â",
-      "confusables": [],
-      "order": 28,
-      "extended": true,
-      "examples": [
-        {
-          "lang": "fr",
-          "meanings": {
-            "en": "cake"
-          },
-          "text": "gâteau"
-        }
-      ],
-      "verify": false
-    },
-    {
-      "id": "latin.a_acute",
-      "kind": "letter",
-      "languages": ["es"],
-      "glyph": "á",
-      "forms": {
-        "lower": "á",
-        "upper": "Á"
-      },
-      "names": {
-        "en": "a acute",
-        "es": "a con tilde"
-      },
-      "translit": "á",
-      "confusables": [],
-      "order": 29,
-      "extended": true,
-      "examples": [
-        {
-          "lang": "es",
-          "meanings": {
-            "en": "tree"
-          },
-          "text": "árbol"
-        }
-      ],
-      "verify": false
-    },
-    {
-      "id": "latin.ash",
-      "kind": "letter",
-      "languages": ["fr"],
-      "glyph": "æ",
-      "forms": {
-        "lower": "æ",
-        "upper": "Æ"
-      },
-      "names": {
-        "en": "ash (a-e ligature)",
-        "fr": "e dans l'a"
-      },
-      "translit": "æ",
-      "confusables": [],
-      "order": 30,
-      "extended": true,
-      "examples": [
-        {
-          "lang": "fr",
-          "meanings": {
-            "en": "tied (equal rank)"
-          },
-          "text": "ex æquo"
-        }
-      ],
-      "verify": false,
-      "notes": ["Rare in French (Latin loanwords only)."]
-    },
-    {
-      "id": "latin.c_cedilla",
-      "kind": "letter",
-      "languages": ["fr"],
-      "glyph": "ç",
-      "forms": {
-        "lower": "ç",
-        "upper": "Ç"
-      },
-      "names": {
-        "en": "c cedilla",
-        "fr": "c cédille"
-      },
-      "translit": "ç",
-      "confusables": [],
-      "order": 31,
-      "extended": true,
-      "examples": [
-        {
-          "lang": "fr",
-          "meanings": {
-            "en": "boy"
-          },
-          "text": "garçon"
-        }
-      ],
-      "verify": false
-    },
-    {
-      "id": "latin.e_acute",
-      "kind": "letter",
-      "languages": ["fr", "es"],
-      "glyph": "é",
-      "forms": {
-        "lower": "é",
-        "upper": "É"
-      },
-      "names": {
-        "en": "e acute",
-        "es": "e con tilde",
-        "fr": "e accent aigu"
-      },
-      "translit": "é",
-      "confusables": [],
-      "order": 32,
-      "extended": true,
-      "examples": [
-        {
-          "lang": "fr",
-          "meanings": {
-            "en": "school"
-          },
-          "text": "école"
-        },
-        {
-          "lang": "es",
-          "meanings": {
-            "en": "coffee"
-          },
-          "text": "café"
-        }
-      ],
-      "verify": false
-    },
-    {
-      "id": "latin.e_grave",
-      "kind": "letter",
-      "languages": ["fr"],
-      "glyph": "è",
-      "forms": {
-        "lower": "è",
-        "upper": "È"
-      },
-      "names": {
-        "en": "e grave",
-        "fr": "e accent grave"
-      },
-      "translit": "è",
-      "confusables": [],
-      "order": 33,
-      "extended": true,
-      "examples": [
-        {
-          "lang": "fr",
-          "meanings": {
-            "en": "mother"
-          },
-          "text": "mère"
-        }
-      ],
-      "verify": false
-    },
-    {
-      "id": "latin.e_circumflex",
-      "kind": "letter",
-      "languages": ["fr"],
-      "glyph": "ê",
-      "forms": {
-        "lower": "ê",
-        "upper": "Ê"
-      },
-      "names": {
-        "en": "e circumflex",
-        "fr": "e accent circonflexe"
-      },
-      "translit": "ê",
-      "confusables": [],
-      "order": 34,
-      "extended": true,
-      "examples": [
-        {
-          "lang": "fr",
-          "meanings": {
-            "en": "forest"
-          },
-          "text": "forêt"
-        }
-      ],
-      "verify": false
-    },
-    {
-      "id": "latin.e_diaeresis",
-      "kind": "letter",
-      "languages": ["fr"],
-      "glyph": "ë",
-      "forms": {
-        "lower": "ë",
-        "upper": "Ë"
-      },
-      "names": {
-        "en": "e diaeresis",
-        "fr": "e tréma"
-      },
-      "translit": "ë",
-      "confusables": [],
-      "order": 35,
-      "extended": true,
-      "examples": [
-        {
-          "lang": "fr",
-          "meanings": {
-            "en": "Christmas"
-          },
-          "text": "Noël"
-        }
-      ],
-      "verify": false
-    },
-    {
-      "id": "latin.i_acute",
-      "kind": "letter",
-      "languages": ["es"],
-      "glyph": "í",
-      "forms": {
-        "lower": "í",
-        "upper": "Í"
-      },
-      "names": {
-        "en": "i acute",
-        "es": "i con tilde"
-      },
-      "translit": "í",
-      "confusables": [],
-      "order": 36,
-      "extended": true,
-      "examples": [
-        {
-          "lang": "es",
-          "meanings": {
-            "en": "country"
-          },
-          "text": "país"
-        }
-      ],
-      "verify": false
-    },
-    {
-      "id": "latin.i_circumflex",
-      "kind": "letter",
-      "languages": ["fr"],
-      "glyph": "î",
-      "forms": {
-        "lower": "î",
-        "upper": "Î"
-      },
-      "names": {
-        "en": "i circumflex",
-        "fr": "i accent circonflexe"
-      },
-      "translit": "î",
-      "confusables": [],
-      "order": 37,
-      "extended": true,
-      "examples": [
-        {
-          "lang": "fr",
-          "meanings": {
-            "en": "island"
-          },
-          "text": "île"
-        }
-      ],
-      "verify": false
-    },
-    {
-      "id": "latin.i_diaeresis",
-      "kind": "letter",
-      "languages": ["fr"],
-      "glyph": "ï",
-      "forms": {
-        "lower": "ï",
-        "upper": "Ï"
-      },
-      "names": {
-        "en": "i diaeresis",
-        "fr": "i tréma"
-      },
-      "translit": "ï",
-      "confusables": [],
-      "order": 38,
-      "extended": true,
-      "examples": [
-        {
-          "lang": "fr",
-          "meanings": {
-            "en": "corn (maize)"
-          },
-          "text": "maïs"
-        }
-      ],
-      "verify": false
-    },
-    {
-      "id": "latin.n_tilde",
-      "kind": "letter",
-      "languages": ["es"],
-      "glyph": "ñ",
-      "forms": {
-        "lower": "ñ",
-        "upper": "Ñ"
-      },
-      "names": {
-        "en": "n tilde (enye)",
-        "es": "eñe"
-      },
-      "translit": "ñ",
-      "confusables": [],
-      "order": 39,
-      "extended": true,
-      "examples": [
-        {
-          "lang": "es",
-          "meanings": {
-            "en": "child (boy)"
-          },
-          "text": "niño"
-        }
-      ],
-      "verify": false,
-      "notes": ["A separate letter of the Spanish alphabet (sorted after n)."]
-    },
-    {
-      "id": "latin.o_acute",
-      "kind": "letter",
-      "languages": ["es"],
-      "glyph": "ó",
-      "forms": {
-        "lower": "ó",
-        "upper": "Ó"
-      },
-      "names": {
-        "en": "o acute",
-        "es": "o con tilde"
-      },
-      "translit": "ó",
-      "confusables": [],
-      "order": 40,
-      "extended": true,
-      "examples": [
-        {
-          "lang": "es",
-          "meanings": {
-            "en": "heart"
-          },
-          "text": "corazón"
-        }
-      ],
-      "verify": false
-    },
-    {
-      "id": "latin.o_circumflex",
-      "kind": "letter",
-      "languages": ["fr"],
-      "glyph": "ô",
-      "forms": {
-        "lower": "ô",
-        "upper": "Ô"
-      },
-      "names": {
-        "en": "o circumflex",
-        "fr": "o accent circonflexe"
-      },
-      "translit": "ô",
-      "confusables": [],
-      "order": 41,
-      "extended": true,
-      "examples": [
-        {
-          "lang": "fr",
-          "meanings": {
-            "en": "hospital"
-          },
-          "text": "hôpital"
-        }
-      ],
-      "verify": false
-    },
-    {
-      "id": "latin.o_e_ligature",
-      "kind": "letter",
-      "languages": ["fr"],
-      "glyph": "œ",
-      "forms": {
-        "lower": "œ",
-        "upper": "Œ"
-      },
-      "names": {
-        "en": "o-e ligature",
-        "fr": "e dans l'o"
-      },
-      "translit": "œ",
-      "confusables": [],
-      "order": 42,
-      "extended": true,
-      "examples": [
-        {
-          "lang": "fr",
-          "meanings": {
-            "en": "heart"
-          },
-          "text": "cœur"
-        }
-      ],
-      "verify": false
-    },
-    {
-      "id": "latin.u_acute",
-      "kind": "letter",
-      "languages": ["es"],
-      "glyph": "ú",
-      "forms": {
-        "lower": "ú",
-        "upper": "Ú"
-      },
-      "names": {
-        "en": "u acute",
-        "es": "u con tilde"
-      },
-      "translit": "ú",
-      "confusables": [],
-      "order": 43,
-      "extended": true,
-      "examples": [
-        {
-          "lang": "es",
-          "meanings": {
-            "en": "music"
-          },
-          "text": "música"
-        }
-      ],
-      "verify": false
-    },
-    {
-      "id": "latin.u_grave",
-      "kind": "letter",
-      "languages": ["fr"],
-      "glyph": "ù",
-      "forms": {
-        "lower": "ù",
-        "upper": "Ù"
-      },
-      "names": {
-        "en": "u grave",
-        "fr": "u accent grave"
-      },
-      "translit": "ù",
-      "confusables": [],
-      "order": 44,
-      "extended": true,
-      "examples": [
-        {
-          "lang": "fr",
-          "meanings": {
-            "en": "where"
-          },
-          "text": "où"
-        }
-      ],
-      "verify": false,
-      "notes": ["Only in the word \"où\"."]
-    },
-    {
-      "id": "latin.u_circumflex",
-      "kind": "letter",
-      "languages": ["fr"],
-      "glyph": "û",
-      "forms": {
-        "lower": "û",
-        "upper": "Û"
-      },
-      "names": {
-        "en": "u circumflex",
-        "fr": "u accent circonflexe"
-      },
-      "translit": "û",
-      "confusables": [],
-      "order": 45,
-      "extended": true,
-      "examples": [
-        {
-          "lang": "fr",
-          "meanings": {
-            "en": "flute"
-          },
-          "text": "flûte"
-        }
-      ],
-      "verify": false
-    },
-    {
-      "id": "latin.u_diaeresis",
-      "kind": "letter",
-      "languages": ["es", "fr"],
-      "glyph": "ü",
-      "forms": {
-        "lower": "ü",
-        "upper": "Ü"
-      },
-      "names": {
-        "en": "u diaeresis",
-        "es": "u con diéresis",
-        "fr": "u tréma"
-      },
-      "translit": "ü",
-      "confusables": [],
-      "order": 46,
-      "extended": true,
-      "examples": [
-        {
-          "lang": "fr",
-          "meanings": {
-            "en": "sharp (fem., 1990 spelling)"
-          },
-          "text": "aigüe"
-        },
-        {
-          "lang": "es",
-          "meanings": {
-            "en": "penguin"
-          },
-          "text": "pingüino"
-        }
-      ],
-      "verify": false,
-      "notes": ["Common in Spanish (güe, güi); rare in French."]
-    },
-    {
-      "id": "latin.y_diaeresis",
-      "kind": "letter",
-      "languages": ["fr"],
-      "glyph": "ÿ",
-      "forms": {
-        "lower": "ÿ",
-        "upper": "Ÿ"
-      },
-      "names": {
-        "en": "y diaeresis",
-        "fr": "i grec tréma"
-      },
-      "translit": "ÿ",
-      "confusables": [],
-      "order": 47,
-      "extended": true,
-      "examples": [
-        {
-          "lang": "fr",
-          "meanings": {
-            "en": "(place name)"
-          },
-          "text": "L'Haÿ-les-Roses"
-        }
-      ],
-      "verify": false,
-      "notes": ["Practically only in proper names; low priority."]
-    }
-  ],
+  "schema": 2,
   "teachingGroups": [
     {
       "id": "latin.g.curly_caterpillar",
-      "label": "anticlockwise \"c\" start",
-      "itemIds": ["latin.c", "latin.a", "latin.d", "latin.g", "latin.o", "latin.q", "latin.e", "latin.s", "latin.f"]
+      "itemIds": ["latin.c", "latin.a", "latin.d", "latin.g", "latin.o", "latin.q", "latin.e", "latin.s", "latin.f"],
+      "label": "anticlockwise \"c\" start"
     },
     {
       "id": "latin.g.long_ladder",
-      "label": "straight down",
-      "itemIds": ["latin.l", "latin.i", "latin.t", "latin.u", "latin.j", "latin.y"]
+      "itemIds": ["latin.l", "latin.i", "latin.t", "latin.u", "latin.j", "latin.y"],
+      "label": "straight down"
     },
     {
       "id": "latin.g.one_armed_robot",
-      "label": "down, back up and over",
-      "itemIds": ["latin.r", "latin.n", "latin.m", "latin.h", "latin.b", "latin.p", "latin.k"]
+      "itemIds": ["latin.r", "latin.n", "latin.m", "latin.h", "latin.b", "latin.p", "latin.k"],
+      "label": "down, back up and over"
     },
     {
       "id": "latin.g.zigzag",
-      "label": "diagonal strokes",
-      "itemIds": ["latin.v", "latin.w", "latin.x", "latin.z"]
+      "itemIds": ["latin.v", "latin.w", "latin.x", "latin.z"],
+      "label": "diagonal strokes"
     },
     {
       "id": "latin.g.accented",
-      "label": "Accented letters and ligatures (fr, es)",
       "itemIds": [
         "latin.a_grave",
         "latin.a_circumflex",
@@ -1788,7 +1890,9 @@
         "latin.u_circumflex",
         "latin.u_diaeresis",
         "latin.y_diaeresis"
-      ]
+      ],
+      "label": "Accented letters and ligatures (fr, es)"
     }
   ]
 }
+

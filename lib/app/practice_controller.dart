@@ -180,6 +180,7 @@ Duration autoAdvanceDelay({
     return const Duration(milliseconds: 360);
   }
   if (paceRatio != null && paceRatio > 1.5) return const Duration(milliseconds: 900);
+  if (!state.isAcquiredOrBetter) return const Duration(milliseconds: 750);
   if (paceRatio != null && paceRatio <= 1.0) return const Duration(milliseconds: 550);
   return const Duration(milliseconds: 700);
 }

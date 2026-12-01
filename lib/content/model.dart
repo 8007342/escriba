@@ -75,6 +75,21 @@ class Attribution {
   final List<String> licenses;
 }
 
+/// Explicit TTS pronunciation cues for non-standalone glyphs (bare consonants,
+/// silent signs, Han strokes, polyphonic kanji).
+class TtsCue {
+  const TtsCue({this.name, this.sound, this.carrier, this.ipa});
+
+  final String? name;
+  final String? sound;
+  final String? carrier;
+  final String? ipa;
+
+  bool get isEmpty => name == null && sound == null && carrier == null && ipa == null;
+
+  static const empty = TtsCue();
+}
+
 /// Example word for an item.
 class Example {
   const Example({
@@ -82,6 +97,9 @@ class Example {
     this.translit,
     this.reading,
     this.vocalized,
+    this.ttsText,
+    this.position,
+    this.cognateOf = const [],
     this.lang,
     this.script,
     this.meanings = const {},
@@ -97,6 +115,15 @@ class Example {
   /// Vocalised / pointed spelling (Arabic, Hebrew).
   final String? vocalized;
 
+  /// Explicit TTS string (e.g. stressed Russian `молоко́`, vocalized Arabic, Japanese kana).
+  final String? ttsText;
+
+  /// Position of the target letter inside this sample word: `initial`, `medial`, or `final`.
+  final String? position;
+
+  /// Known languages (`en`, `fr`, `es`) for which this example is a cognate/internationalism.
+  final List<String> cognateOf;
+
   /// Language of the word when the pack is multilingual (Latin: en/fr/es).
   final String? lang;
 
@@ -106,6 +133,9 @@ class Example {
 
   /// Meanings by reference language (en, fr, es).
   final Map<String, String> meanings;
+
+  /// Best string to feed to TTS synthesis.
+  String get speakText => ttsText ?? vocalized ?? reading ?? text;
 }
 
 /// A variant of an item (Hebrew dagesh/shin dot, Arabic hamza seats, ...).
@@ -160,6 +190,7 @@ class Item {
     this.translit,
     this.translitSystems = const {},
     this.sound,
+    this.tts = TtsCue.empty,
     this.anchors = Anchors.empty,
     this.falseFriendOf,
     this.finalFormOf,
@@ -206,6 +237,7 @@ class Item {
 
   /// IPA or sound description.
   final String? sound;
+  final TtsCue tts;
   final Anchors anchors;
   final String? falseFriendOf;
   final String? finalFormOf;
@@ -260,6 +292,7 @@ class Item {
         translit: translit,
         translitSystems: translitSystems,
         sound: sound,
+        tts: tts.isEmpty ? other.tts : tts,
         anchors: anchors,
         falseFriendOf: falseFriendOf,
         finalFormOf: finalFormOf,
@@ -310,6 +343,8 @@ class ContentPack {
     required this.items,
     required this.teachingGroups,
     this.languages = const [],
+    this.ttsLocale,
+    this.ttsFallbacks = const [],
   });
 
   final String id;
@@ -323,6 +358,25 @@ class ContentPack {
   final String script;
   final String lang;
   final List<String> languages;
+
+  /// Explicit BCP-47 locale for browser TTS (e.g. `ar-SA`, `ru-RU`, `zh-CN`).
+  final String? ttsLocale;
+  final List<String> ttsFallbacks;
+
+  /// Resolved BCP-47 TTS locale with sensible default derived from [lang].
+  String get effectiveTtsLocale =>
+      ttsLocale ??
+      switch (lang) {
+        'ar' => 'ar-SA',
+        'ru' => 'ru-RU',
+        'zh-Hans' => 'zh-CN',
+        'zh-Hant' => 'zh-TW',
+        'ja' => 'ja-JP',
+        'he' => 'he-IL',
+        'hi' => 'hi-IN',
+        'ko' => 'ko-KR',
+        _ => 'en-US',
+      };
   final ScriptDirection direction;
   final Map<String, String> name;
   final String nativeName;

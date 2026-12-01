@@ -311,14 +311,20 @@ class AppServices extends ChangeNotifier {
   /// Practice words of a script (spelled with its letters; the learner's
   /// interests first). Cached until the interests change.
   List<WordEntry> wordsFor(String scriptId) {
-    final key = profile.interests.join(',');
+    final key = '${profile.interests.join(',')}|${profile.knownLanguages.join(',')}';
     if (key != _wordInterests) {
       _words.clear();
       _wordById.clear();
       _wordInterests = key;
     }
     return _words.putIfAbsent(scriptId, () {
-      final l = wordEntriesFor(catalog, scriptId, itemsFor(scriptId), interests: profile.interests);
+      final l = wordEntriesFor(
+        catalog,
+        scriptId,
+        itemsFor(scriptId),
+        interests: profile.interests,
+        knownLanguages: profile.knownLanguages,
+      );
       for (final w in l) {
         _wordById[w.item.id] = w;
       }
