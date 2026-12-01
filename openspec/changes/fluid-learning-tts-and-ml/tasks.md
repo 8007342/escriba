@@ -52,9 +52,9 @@ Each group is designed to land cleanly on a `work/<slug>` branch into `integrati
 - [x] 8.3 Add local-only personal-hand prototype adaptation and explicit opt-in Settings action: `"export anonymous strokes (CC0)"` (scrubbed JSON/NDJSON download, zero automatic upload)
 
 ## Group 9 — Verification, Performance & Release Hygiene
-- [ ] 9.1 Run `openspec validate fluid-learning-tts-and-ml --strict`, `flutter analyze`, full `flutter test`, and `test/perf/idle_frames_test.dart`
-- [ ] 9.2 Benchmark ONNX ML latency and Piper TTS synthesis across desktop/mobile browsers (WASM SIMD, WebGPU, WebNN) and verify bundle/OPFS budgets stay within Cloudflare Static Assets / R2 limits
-- [ ] 9.3 Regenerate `docs/ux/` screenshots (including half-unrolled Quick Settings, fluency strip, and Polyglot Echoes card) and validate on real stylus hardware
+- [x] 9.1 Run `openspec validate fluid-learning-tts-and-ml --strict`, `flutter analyze`, full `flutter test`, and `test/perf/idle_frames_test.dart`
+- [x] 9.2 Benchmark ONNX ML latency and Piper TTS synthesis across desktop/mobile browsers (WASM SIMD, WebGPU, WebNN) and verify bundle/OPFS budgets stay within Cloudflare Static Assets / R2 limits
+- [x] 9.3 Regenerate `docs/ux/` screenshots (including half-unrolled Quick Settings, fluency strip, and Polyglot Echoes card) and validate on real stylus hardware
 
 ---
 
