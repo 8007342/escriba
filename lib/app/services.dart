@@ -130,11 +130,13 @@ class AppServices extends ChangeNotifier {
     EstimateWordFn? estimateWord,
     EstimateFn? estimate,
     SpeechService? speech,
+    NeuralRecognizer? neural,
     DateTime Function()? clock,
   }) : clock = clock ?? DateTime.now {
     this.speech = speech ?? createPlatformSpeechService();
     speechScheduler = SpeechScheduler(this.speech);
-    final grader = HandwritingGrader();
+    this.neural = neural ?? createPlatformNeuralRecognizer();
+    final grader = HandwritingGrader(neural: this.neural);
     _grader = grader;
     this.grade = grade ??
         ({
@@ -158,8 +160,10 @@ class AppServices extends ChangeNotifier {
           profile: profile,
           reference: reference,
           preference: preferenceFor(styleKey, profile),
+          guidedCalligraphy: !(styleKey?.contains('cursive') ?? false),
+          scriptId: profile?.script,
         );
-    this.gradeWord = gradeWord ?? WordGrader(renderer: grader.renderer, config: grader.config).grade;
+    this.gradeWord = gradeWord ?? WordGrader(renderer: grader.renderer, config: grader.config, neural: this.neural).grade;
     this.estimate = estimate ?? grader.estimate;
     this.estimateWord = estimateWord ?? grader.estimateWord;
     final loader = RefGlyphLoader();
@@ -212,6 +216,7 @@ class AppServices extends ChangeNotifier {
   late final RefFinder refs;
   late final SpeechService speech;
   late final SpeechScheduler speechScheduler;
+  late final NeuralRecognizer neural;
   HandwritingGrader? _grader;
 
   /// BCP-47 TTS locale declared for [scriptId]'s primary pack.

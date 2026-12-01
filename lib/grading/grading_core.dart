@@ -13,5 +13,6 @@ export 'quality.dart';
 export 'ref_strokes.dart';
 export 'reference_mask.dart';
 export 'stage0.dart';
+export 'stroke_features.dart';
 export 'stroke_order.dart';
 export 'style_profile.dart';

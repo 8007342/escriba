@@ -1,0 +1,11 @@
+Escriba Client-Side Handwriting ONNX Models — Open Licenses & Sources
+
+All weights under assets/models/*.onnx are generated reproducibly by
+tool/ml/train_export_onnx.lua strictly from openly licensed FOSS data:
+
+- Hangul (hang.onnx): Escriba procedural Hangul strokes (GPL-3.0)
+- Kana & Kanji (jpan.onnx): KanjiVG stroke data (CC BY-SA 3.0)
+- Han (hans.onnx, hant.onnx): Make Me a Hanzi (Arphic Public License / LGPL)
+- Arabic, Cyrillic, Devanagari, Hebrew: OFL font & parametric stroke prototypes (GPL-3.0)
+
+Zero non-commercial or restricted academic datasets (CASIA, IAM-OnDB, KHATT, OnHW) are used.
