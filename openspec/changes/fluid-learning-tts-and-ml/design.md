@@ -55,8 +55,7 @@ lib/audio/
   speech_stub.dart            deterministic VM/test stub
 ```
 
-- **Tier 1 (Primary Offline Neural TTS): Piper ONNX / WASM** running in the shared `onnxruntime-web` Web Worker, with voice models (`low` ~15–20 MB, optional `medium`) downloaded lazily per active script and persisted in **OPFS** (Origin Private File System). Escriba's **GPL-3.0** license is directly compatible with `piper1-gpl` / `espeak-ng` WASM (GPLv3) and MIT voice weights.
-  - *Hosting:* Voices >25 MiB live on a free-tier Cloudflare R2 bucket (zero egress) or static mirror; `<25 MiB` `low` voices fit directly in Cloudflare Static Assets.
+- **Tier 1 (Primary Offline Neural TTS): Piper ONNX / WASM** running in the shared `onnxruntime-web` Web Worker, with `low` voice models (`~15–20 MB`, fitting directly inside Cloudflare Static Assets' `<25 MiB` cap with zero extra infra) downloaded lazily per active script and persisted in **OPFS** (Origin Private File System). Optional higher-quality `medium` voices (`~30–60 MB`) can be offered later via Cloudflare R2 (free tier, zero egress). Escriba's **GPL-3.0** license is directly compatible with `piper1-gpl` / `espeak-ng` WASM (GPLv3) and MIT voice weights.
   - *Per-language G2P:* Use lightweight JS/WASM phonemizers for `ja` (kana→phoneme), `ko` (Hangul jamo→IPA/phoneme), and `zh` (pinyin/hanzi table), alongside `espeak-ng` WASM for `ar, ru, he, hi, en, fr, es`.
 - **Tier 2 (Immediate Zero-Download Fallback): Web Speech API (`window.speechSynthesis`)** used immediately on first run before Piper finishes downloading (or if the user opts out of voice downloads), strictly gated by exact `voice.lang` prefix match, synchronous iOS Safari gesture unlock, and `<180`-char clause chunking.
 - **Flow-Safe Audio Ergonomics:**
@@ -116,9 +115,11 @@ Cards stay **radically simple on first sight** and expand organically as mastery
    - `meaningToWrite` (meaning only, transliteration hidden → write target script)
    - `reading` (target script → recall sound/meaning, quick self-check or spoken confirmation)
    - Word recalls also grant soft review credit to their component letters.
-5. **Confusable-Contrast & Joining Micro-Drills:**
+5. **Confusable-Contrast, Joining, Morphological Mini-Lines & Cloze Sentences:**
    - Once both members of a `confusables` or `falseFriendOf` pair are `acquired`, `SessionPlanner` schedules brief interleaved contrast cards (audio or meaning prompted).
-   - Implement `ContentTier.formsInContext` (2–3 letter Arabic joining pairs, Devanagari consonant+mātrā matrices, Hangul CV/CVC builders) and Tiers 6–7 (`phrases`, `sentences`) with starter survival micro-phrases per script.
+   - Implement `ContentTier.formsInContext` (2–3 letter Arabic joining pairs, Devanagari consonant+mātrā matrices, Hangul CV/CVC builders).
+   - **Morphological Word-Builder Mini-Lines:** 3-word root/affix families written on a single ruled line so one pattern unlocks a whole lexical family (Arabic trilateral roots `كتب → كتاب → مكتب`, Japanese particle frames `みず を のむ`, Korean polite stems `먹다 → 먹어요`, Russian gender/plural shifts `дом → дома`).
+   - **Notebook Cloze Sentences & Margin-Circle Reading (Tiers 6–7):** Short spoken+written sentences with a ruled blank line (`"Я пью ____"` → handwrite `кофе`), plus starter survival micro-phrases and short *i+1* texts where circling an unfamiliar word with the stylus plays Piper TTS and pops a handwritten margin gloss.
 
 ### D8. Adaptive Mastery & Kinematic Velocity Engine
 - Fix `_expectedFor` to count mastered items **per script**.
@@ -139,3 +140,11 @@ Cards stay **radically simple on first sight** and expand organically as mastery
 - **[Synthetic-trained handwriting ML accuracy vs. real human strokes]** → Train with aggressive realistic augmentation (multiple OFL cursive/hand fonts, elastic distortion, slant, connected ligatures, stroke-order permutations), validate against an expanded adversarial variant harness + real stylus recordings, and keep deterministic Stage 0 as an instant fallback.
 - **[Card clutter from idioms/etymology/polyglot links]** → Enforce strict mastery-gated progressive disclosure: new/learning cards remain ultra-minimal; richer layers unlock organically only on acquired/mastered/fluent items and stay tucked neatly in notebook margin notes.
 - **[IndexedDB schema v2 migration]** → Additive fields only (`facets`, `perScriptPrefs`, `ttsSettings`, `flowSettings`), preserving 100% of v1 learner history cleanly.
+
+---
+
+## Follow-Ups (Explicitly Deferred After Writing & TTS Core)
+
+- **Rhythmic User Pronunciation / Shadowing:** Encouraging learners to vocalize aloud alongside Piper TTS (MacLeod's *Production Effect*) with an optional subtle breath/rhythm cue—and potentially optional client-side microphone/Whisper-tiny pronunciation feedback—is intentionally deferred so the core experience nails writing velocity and listening first.
+- **Post-Mastery Keyboard / IME Bridge:** Once a script reaches handwritten mastery (locking in Wiley & Rapp's visual-motor reading circuit), an optional typing transition mode over the same FSRS words and phrases can bridge learners straight into messaging and typing in their new language.
+- **Optional Piper `medium` Voices on R2:** Offer higher-fidelity `medium` voices (`30–60 MB`) as an opt-in download hosted on Cloudflare R2 once the `<25 MiB` `low`-voice baseline is shipping cleanly.

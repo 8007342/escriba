@@ -33,7 +33,7 @@ Each group is designed to land cleanly on a `work/<slug>` branch into `integrati
 - [ ] 5.1 Migrate storage schema v1 → v2 additively (preserving all existing progress) to support per-item multi-facet FSRS cards (`form`, `dictation`, `meaningToWrite`, `reading`) and per-script preferences
 - [ ] 5.2 Update `SessionPlanner` to prioritize cognate bridge words early, progress acquired words past transliteration into `dictation`/`meaningToWrite`/`reading`, credit component letters softly on word recalls, and schedule interleaved **confusable-contrast** & `formsInContext` joining drills
 - [ ] 5.3 Implement mastery-gated organic card enrichment in `PracticePage`: keep `new`/`learning` cards minimal; progressively reveal IPA (acquired), Polyglot Echoes filtered to the learner's active/known scripts + etymology/morphology (mastered), and contextual examples/idioms (fluent)
-- [ ] 5.4 Wire Tiers 6–7 (`phrases`, `sentences`) into `adapters.dart`, `SessionPlanner`, and `PracticePage`
+- [ ] 5.4 Wire Tiers 6–7 (`phrases`, `sentences`), **morphological word-builder mini-lines** (3-word root/affix families), **notebook cloze fill-in-the-blank sentences**, and **stylus margin-circle word lookup** into `adapters.dart`, `SessionPlanner`, and `PracticePage`
 
 ## Group 6 — Tiny On-Device ML Handwriting Engine (`onnxruntime-web`)
 - [ ] 6.1 Build reproducible 100% FOSS training & synthetic-stroke pipeline under `tool/ml/` (`KanjiVG` + `MakeMeAHanzi`/`AnimCJK` + Cyrillic CC0 + OFL-font centerline & cursive/elastic/merge augmentation) exporting INT8 ONNX models (`<2 MB` alphabetic, `<5 MB` CJK)
@@ -55,3 +55,10 @@ Each group is designed to land cleanly on a `work/<slug>` branch into `integrati
 - [ ] 9.1 Run `openspec validate fluid-learning-tts-and-ml --strict`, `flutter analyze`, full `flutter test`, and `test/perf/idle_frames_test.dart`
 - [ ] 9.2 Benchmark ONNX ML latency and Piper TTS synthesis across desktop/mobile browsers (WASM SIMD, WebGPU, WebNN) and verify bundle/OPFS budgets stay within Cloudflare Static Assets / R2 limits
 - [ ] 9.3 Regenerate `docs/ux/` screenshots (including half-unrolled Quick Settings, fluency strip, and Polyglot Echoes card) and validate on real stylus hardware
+
+---
+
+## Follow-Ups (Post-Change Roadmap)
+- Rhythmic user pronunciation & vocal shadowing (Production Effect cue + optional local microphone check — writing first!).
+- Post-mastery Keyboard / IME bridge over existing FSRS words & phrases.
+- Optional higher-fidelity Piper `medium` voice packs (`30–60 MB`) hosted on Cloudflare R2.

@@ -66,3 +66,21 @@ Once both members of a `confusables` or `falseFriendOf` pair are acquired, `Sess
 #### Scenario: Phrase tier unlocks survival micro-phrases
 - **WHEN** a learner unlocks the `phrases` tier in a script
 - **THEN** Practice schedules 2–4 word contextual micro-phrases written across a ruled line with audio and meaning
+
+### Requirement: Morphological word-builder mini-lines
+Once a learner acquires words sharing a productive root or grammatical pattern, Practice SHALL offer 3-word morphological mini-lines written across a single ruled line (such as Arabic trilateral root families, Russian singular/plural shifts, Japanese particle frames, or Korean polite stem shifts) so one written pattern unlocks a family of related forms.
+
+#### Scenario: Arabic trilateral root mini-line
+- **WHEN** a learner has acquired Arabic letters for كتب and unlocks morphological mini-lines
+- **THEN** Practice presents a ruled line stepping through related forms such as كتب → كتاب → مكتب with concise glosses and audio
+
+### Requirement: Notebook cloze sentences and margin-circle reading
+At Tiers 6–7 (`phrases`, `sentences`), Practice SHALL support cloze fill-in-the-blank sentences where the learner handwrites a missing target word directly onto a ruled blank line, and SHALL allow circling an unfamiliar word on short reading texts to trigger TTS pronunciation and a handwritten margin gloss (IPA, origin, meaning).
+
+#### Scenario: Cloze sentence graded on the blank word
+- **WHEN** a Russian sentence card displays `"Я пью ____"` with the cue `"coffee"`
+- **THEN** the learner handwrites кофе in the blank line and the grader evaluates the handwritten word in context
+
+#### Scenario: Circling an unfamiliar word in a reading sentence
+- **WHEN** a learner circles an unfamiliar word in a Tier 7 text with their stylus
+- **THEN** the app pronounces that word and reveals a compact margin gloss without leaving the page
