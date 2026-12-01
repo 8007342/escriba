@@ -167,6 +167,23 @@ Duration? longestPause(List<InkStroke> strokes) {
   return best;
 }
 
+/// Adaptive post-verdict settle pause before auto-advancing on a legible
+/// attempt (fluid-practice-flow spec, "Fluency-scaled auto-advance").
+Duration autoAdvanceDelay({
+  required learning.MasteryState state,
+  required double? paceRatio,
+}) {
+  if (state == learning.MasteryState.fluent && (paceRatio == null || paceRatio <= 1.0)) {
+    return const Duration(milliseconds: 220);
+  }
+  if (state == learning.MasteryState.mastered && (paceRatio == null || paceRatio <= 1.2)) {
+    return const Duration(milliseconds: 360);
+  }
+  if (paceRatio != null && paceRatio > 1.5) return const Duration(milliseconds: 900);
+  if (paceRatio != null && paceRatio <= 1.0) return const Duration(milliseconds: 550);
+  return const Duration(milliseconds: 700);
+}
+
 /// Pace note for an attempt time ÷ expected time.
 String? paceNoteFor(double ratio) {
   if (ratio > 1.5) return 'speed comes with practice';
@@ -193,7 +210,14 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   final DateTime Function() _checkClock;
   late final CompletionDetector _detector = CompletionDetector(clock: _checkClock);
   Timer? _timer;
+  Timer? _autoAdvanceTimer;
   int _estimateSeq = 0;
+  double _velocityFactor = 1.0;
+
+  /// True while TTS is speaking a completion word/sample (Group 4 sets this).
+  bool _audioSpeaking = false;
+  bool _advanceAfterAudio = false;
+  bool _hintRevealed = false;
 
   /// The verdict is shown; recording waits for the grace window.
   Future<void> Function()? _pendingRecord;
@@ -268,6 +292,8 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   void dispose() {
     _timer?.cancel();
     _timer = null;
+    _autoAdvanceTimer?.cancel();
+    _autoAdvanceTimer = null;
     _target.onEvent = null;
     _known.onEvent = null;
     s.removeListener(_servicesChanged);
@@ -487,6 +513,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   void _clearCard() {
     _timer?.cancel();
     _timer = null;
+    _cancelAutoAdvance();
     _estimateSeq++;
     _pendingRecord = null;
     _firstExpected = null;
@@ -503,6 +530,60 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     _rating = null;
     _demo = null;
     _cwcCovered = false;
+    _hintRevealed = false;
+  }
+
+  void _cancelAutoAdvance() {
+    _autoAdvanceTimer?.cancel();
+    _autoAdvanceTimer = null;
+    _advanceAfterAudio = false;
+  }
+
+  /// Called by audio playback (Group 4) when auto-spoken completion audio starts/ends.
+  void setAudioSpeaking(bool speaking) {
+    _audioSpeaking = speaking;
+    if (!speaking && _advanceAfterAudio && _cardShown && _feedback != null && _feedback!.legible) {
+      _advanceAfterAudio = false;
+      _autoAdvanceTimer?.cancel();
+      _autoAdvanceTimer = Timer(const Duration(milliseconds: 180), () {
+        _autoAdvanceTimer = null;
+        if (_cardShown && _feedback != null && _feedback!.legible) next();
+      });
+    }
+  }
+
+  void _scheduleAutoAdvance(learning.Card c, double? paceRatio) {
+    _cancelAutoAdvance();
+    if (!s.autoAdvance || !_cardShown || _feedback == null || !_feedback!.legible) return;
+    if (_audioSpeaking) {
+      _advanceAfterAudio = true;
+      return;
+    }
+    final state = _stateOf(c);
+    final delay = autoAdvanceDelay(state: state, paceRatio: paceRatio);
+    _autoAdvanceTimer = Timer(delay, () {
+      _autoAdvanceTimer = null;
+      if (!identical(_card, c) || !_cardShown || _feedback == null || !_feedback!.legible) return;
+      if (_audioSpeaking) {
+        _advanceAfterAudio = true;
+        return;
+      }
+      next();
+    });
+  }
+
+  learning.MasteryState _stateOf(learning.Card c) {
+    final key = _learningItem(c)?.stateKey ?? c.itemId;
+    return s.states[key]?.state ?? learning.MasteryState.newItem;
+  }
+
+  KnownReferenceMode _knownReferenceFor(learning.Card c) {
+    final st = _stateOf(c);
+    return switch (st) {
+      learning.MasteryState.newItem || learning.MasteryState.learning => KnownReferenceMode.full,
+      learning.MasteryState.acquired => KnownReferenceMode.subtle,
+      learning.MasteryState.mastered || learning.MasteryState.fluent => KnownReferenceMode.hidden,
+    };
   }
 
   void _advance() {
@@ -609,6 +690,8 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
       level: c.assistance,
       isWord: true,
       isProbe: c.isProbe,
+      showKnownSlot: s.showKnownSlot,
+      knownReference: _knownReferenceFor(c),
     );
   }
 
@@ -677,6 +760,8 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
       ),
       level: c.assistance,
       isProbe: c.isProbe,
+      showKnownSlot: s.showKnownSlot,
+      knownReference: _knownReferenceFor(c),
     );
   }
 
@@ -712,6 +797,14 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
       final b = r.baseline;
       _calIndex = 0;
       _calSamples.clear();
+      // Seed each active script's GapEstimator from calibration so single-stroke
+      // letters start near the learner's natural pace instead of cold-start.
+      final seedGap = GapEstimator.fromBaseline(b.secondsPerStroke, child: _child);
+      for (final t in s.targets) {
+        if (s.gapEstimator(t, GapGroup.memory).gaps.isEmpty) {
+          unawaited(s.addGaps(t, GapGroup.memory, [seedGap]));
+        }
+      }
       // Notifies: the session starts.
       s
           .saveBaseline(b, unusual: r.unusual)
@@ -740,6 +833,19 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
 
   @override
   bool get cwcCovered => _cwcCovered;
+
+  @override
+  bool get hintRevealed => _hintRevealed;
+
+  @override
+  void revealHint() {
+    if (_hintRevealed) return;
+    _hintRevealed = true;
+    notifyListeners();
+  }
+
+  @override
+  void cancelAutoAdvance() => _cancelAutoAdvance();
 
   @override
   bool get busy => _busy;
@@ -778,6 +884,8 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     _detector
       ..auto = s.autoCheck
       ..pace = s.checkPace
+      ..tier = c.isWord ? CompletionTier.word : CompletionTier.glyph
+      ..velocityFactor = _velocityFactor
       ..gap = s.gapEstimator(c.script, _groupOf(c.assistance)).estimate;
   }
 
@@ -811,6 +919,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         final at = _checkClock();
         _estimateThen((est) => _detector.penUp(est, at: at));
       case InkEvent.undo:
+        _cancelAutoAdvance();
         if (_target.inkStrokes.isEmpty) {
           final a = _detector.undo(null);
           if (a != null) _handle(a);
@@ -822,6 +931,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
           });
         }
       case InkEvent.clear:
+        _cancelAutoAdvance();
         final a = _detector.clear();
         _strokeHint = null;
         if (_cwcCovered && _feedback == null) _cwcCovered = false;
@@ -829,6 +939,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         _reschedule();
         notifyListeners();
       case InkEvent.hover:
+        _cancelAutoAdvance();
         final wasHeld = _detector.held;
         _detector.hover();
         if (_detector.held != wasHeld) {
@@ -1107,6 +1218,10 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
           _log(c, legible: a.legible, ratio: ratio);
           _done++;
           if (c.isWord) _roundWords++;
+          if (a.legible && ratio != null) {
+            // Smooth rolling stroke-velocity adaptation (drives single-stroke wait scaling).
+            _velocityFactor = (_velocityFactor * 0.75 + ratio.clamp(0.55, 1.35) * 0.25).clamp(0.55, 1.35);
+          }
           notifyListeners();
           await _persist(planner);
           _attemptId = await s.addAttempt(
@@ -1116,6 +1231,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
               extraMeta: {...meta, if (exp != null) 'expectedMs': exp.inMilliseconds},
             ),
           );
+          if (a.legible && identical(c, _card)) _scheduleAutoAdvance(c, ratio);
         } else {
           // Only the first attempt counts: a retry is practice only.
           final key = _learningItem(c)?.stateKey ?? c.itemId;
@@ -1223,6 +1339,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
 
   @override
   void rate(bool? up) {
+    _cancelAutoAdvance();
     _rating = up;
     final a = _assessment;
     final c = _card;
@@ -1355,8 +1472,66 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   void setCardShown(bool shown) {
     if (shown == _cardShown) return;
     _cardShown = shown;
+    if (!shown) _cancelAutoAdvance();
     _reschedule();
   }
+
+  @override
+  QuickSettingsView get quickSettings => QuickSettingsView(
+    ttsMuted: s.ttsMuted,
+    autoSpeakWords: s.autoSpeakWords,
+    letterAudioMode: LetterAudioMode.values.firstWhere(
+      (m) => m.name == s.letterAudioMode,
+      orElse: () => LetterAudioMode.words,
+    ),
+    speechRate: SpeechRateOption.values.firstWhere(
+      (r) => r.name == s.speechRate,
+      orElse: () => SpeechRateOption.normal,
+    ),
+    autoAdvance: s.autoAdvance,
+    autoCheck: s.autoCheck,
+    checkPace: CheckPaceOption.values.byName(s.checkPace.name),
+    touchWriting: s.touchWriting,
+    calligraphyFeedback: s.calligraphyFeedback,
+    scripts: [
+      for (final t in s.targets)
+        QuickScriptOption(id: t, name: _scriptName(t), scriptCode: ScriptInfo.of(t).iso),
+    ],
+    pinnedScriptId: _pinned,
+  );
+
+  @override
+  void setTtsMuted(bool value) => unawaited(s.setSetting(SettingKeys.ttsMuted, value));
+
+  @override
+  void setAutoSpeakWords(bool value) => unawaited(s.setSetting(SettingKeys.autoSpeakWords, value));
+
+  @override
+  void setLetterAudioMode(LetterAudioMode mode) => unawaited(s.setSetting(SettingKeys.letterAudioMode, mode.name));
+
+  @override
+  void setSpeechRate(SpeechRateOption rate) => unawaited(s.setSetting(SettingKeys.speechRate, rate.name));
+
+  @override
+  void setAutoAdvance(bool value) {
+    if (!value) _cancelAutoAdvance();
+    unawaited(s.setSetting(SettingKeys.autoAdvance, value));
+  }
+
+  @override
+  void setAutoCheck(bool value) => unawaited(s.setSetting(SettingKeys.autoCheck, value));
+
+  @override
+  void setCheckPace(CheckPaceOption pace) => unawaited(s.setSetting(SettingKeys.checkPace, pace.name));
+
+  @override
+  void setTouchWriting(bool value) => unawaited(s.setSetting(SettingKeys.touchWriting, value));
+
+  @override
+  void setCalligraphyFeedback(bool value) => unawaited(s.setSetting(SettingKeys.calligraphyFeedback, value));
+
+  @override
+  void pinScript(String? scriptId) => pin(scriptId);
 
   /// Whether the current card is on screen (tests).
   @visibleForTesting

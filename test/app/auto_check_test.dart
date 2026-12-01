@@ -26,7 +26,11 @@ void main() {
   });
 
   /// Shows 十 (2 reference strokes) at the recall level.
-  Future<(AppServices, PracticeController, FakeGrader)> shiCard(WidgetTester tester, {bool auto = true}) async {
+  Future<(AppServices, PracticeController, FakeGrader)> shiCard(
+    WidgetTester tester, {
+    bool auto = true,
+    bool showKnownSlot = false,
+  }) async {
     final grader = FakeGrader();
     final s = await testServices(
       grader: grader,
@@ -34,6 +38,9 @@ void main() {
       profile: calibratedProfile(targets: ['hans']),
     );
     if (!auto) await s.setSetting(SettingKeys.autoCheck, false);
+    // Keep feedback visible during explicit auto-check wait assertions.
+    await s.setSetting(SettingKeys.autoAdvance, false);
+    if (showKnownSlot) await s.setSetting(SettingKeys.showKnownSlot, true);
     // The waits below are the normal pace's (adults default to quick).
     await s.setSetting(SettingKeys.checkPace, 'normal');
     final vms = await pumpReal(tester, ipad, s);
@@ -161,7 +168,7 @@ void main() {
   });
 
   testWidgets('the tick checks now, and writing in the known slot checks the target', (tester) async {
-    final (_, p, grader) = await shiCard(tester);
+    final (_, p, grader) = await shiCard(tester, showKnownSlot: true);
     await writeRefStroke(tester, p, 0, Duration.zero);
     await tester.tap(find.byKey(const Key('practice-check')));
     await tester.pump(const Duration(milliseconds: 100));

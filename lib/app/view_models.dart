@@ -141,6 +141,55 @@ class TargetGlyphView {
   final double? nibAngle;
 }
 
+/// How much of the known-script reference is shown in the prompt.
+enum KnownReferenceMode { full, subtle, hidden }
+
+/// Single-letter completion audio mode.
+enum LetterAudioMode { words, sound, off }
+
+/// Speech-rate presets for browser TTS.
+enum SpeechRateOption { slow, normal, brisk }
+
+/// One script option in Quick Settings' Pin-script strip.
+@immutable
+class QuickScriptOption {
+  const QuickScriptOption({required this.id, required this.name, required this.scriptCode});
+
+  final String id;
+  final String name;
+  final String scriptCode;
+}
+
+/// Live state displayed on the half-unrolled Quick Settings sheet.
+@immutable
+class QuickSettingsView {
+  const QuickSettingsView({
+    required this.ttsMuted,
+    required this.autoSpeakWords,
+    required this.letterAudioMode,
+    required this.speechRate,
+    required this.autoAdvance,
+    required this.autoCheck,
+    required this.checkPace,
+    required this.touchWriting,
+    required this.calligraphyFeedback,
+    required this.scripts,
+    this.pinnedScriptId,
+  });
+
+  final bool ttsMuted;
+  final bool autoSpeakWords;
+  final LetterAudioMode letterAudioMode;
+  final SpeechRateOption speechRate;
+  final bool autoAdvance;
+  final bool autoCheck;
+  final CheckPaceOption checkPace;
+  final bool touchWriting;
+  final bool calligraphyFeedback;
+  final List<QuickScriptOption> scripts;
+  final String? pinnedScriptId;
+}
+
 /// One prompt card.
 @immutable
 class PromptCardView {
@@ -151,6 +200,8 @@ class PromptCardView {
     this.knownScriptName = 'Latin',
     this.isWord = false,
     this.isProbe = false,
+    this.showKnownSlot = false,
+    this.knownReference = KnownReferenceMode.full,
   });
 
   final KnownGlyphView known;
@@ -165,6 +216,14 @@ class PromptCardView {
   /// A placement or probe-first card: written unaided, with "I don't know
   /// this one" offered.
   final bool isProbe;
+
+  /// False after baseline calibration: collapses the ungraded known-script
+  /// writing slot so the writing area belongs to the target script.
+  final bool showKnownSlot;
+
+  /// Progressive fading of the known-script prompt reference (`full` while
+  /// new/learning, `subtle` when acquired, `hidden` when mastered/fluent).
+  final KnownReferenceMode knownReference;
 
   /// Recall: the target is written from its name, sound and meaning, so
   /// the page hides its model until the attempt is checked.
@@ -566,6 +625,29 @@ abstract interface class PracticeViewModel implements Listenable {
   /// True during `coverWriteCompare` once the learner begins writing so
   /// the model hides until checked.
   bool get cwcCovered;
+
+  /// True after the learner taps "hint" on a card whose known-script reference is hidden.
+  bool get hintRevealed;
+
+  /// Reveals the known-script hint for the current card.
+  void revealHint();
+
+  /// Cancels any pending auto-advance (e.g. when inspecting model or rating).
+  void cancelAutoAdvance();
+
+  /// Live snapshot for the Quick Settings sheet.
+  QuickSettingsView get quickSettings;
+
+  void setTtsMuted(bool value);
+  void setAutoSpeakWords(bool value);
+  void setLetterAudioMode(LetterAudioMode mode);
+  void setSpeechRate(SpeechRateOption rate);
+  void setAutoAdvance(bool value);
+  void setAutoCheck(bool value);
+  void setCheckPace(CheckPaceOption pace);
+  void setTouchWriting(bool value);
+  void setCalligraphyFeedback(bool value);
+  void pinScript(String? scriptId);
 
   /// Grading in progress.
   bool get busy;

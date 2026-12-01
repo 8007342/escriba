@@ -61,20 +61,30 @@ class PracticePage extends StatelessWidget {
     final m = RulesScope.of(context);
     final k = card.known, t = card.target;
     final what = card.isWord ? 'new word' : 'new letter';
+    final showKnownFull = card.knownReference == KnownReferenceMode.full || vm.hintRevealed;
+    final showKnownSubtle = card.knownReference == KnownReferenceMode.subtle && !vm.hintRevealed;
     return [
       PageTitle('Practice', margin: MarginNote(card.level.label, key: const Key('assistance-level'))),
-      PencilLine('you know  (${card.knownScriptName})'),
-      PageRow(
-        child: _GlyphBlock(
-          glyph: k.glyph,
-          scriptCode: k.scriptCode,
-          lines: [
-            _Line(k.names.join(' · '), key: const Key('known-names')),
-            if (k.exampleWord.isNotEmpty) _Line.highlighted(k.exampleWord, k.glyph, NotebookPalette.yellow),
-          ],
+      if (showKnownFull) ...[
+        PencilLine('you know  (${card.knownScriptName})'),
+        PageRow(
+          child: _GlyphBlock(
+            glyph: k.glyph,
+            scriptCode: k.scriptCode,
+            lines: [
+              _Line(k.names.join(' · '), key: const Key('known-names')),
+              if (k.exampleWord.isNotEmpty) _Line.highlighted(k.exampleWord, k.glyph, NotebookPalette.yellow),
+            ],
+          ),
         ),
-      ),
-      const BlankLine(),
+        const BlankLine(),
+      ] else if (showKnownSubtle) ...[
+        PencilLine(
+          '${card.knownScriptName}: ${k.glyph}  (${k.names.first})',
+          key: const Key('known-subtle'),
+          maxLines: 1,
+        ),
+      ],
       PencilLine(
         hide ? 'from memory  (${t.scriptName})' : '$what  (${t.scriptName})',
         margin: MarginNote(t.scriptName, color: NotebookPalette.pencil),
@@ -371,10 +381,45 @@ class _WritingPageState extends State<_WritingPage> {
     final shown = hide ? 'it from memory' : t.glyph;
     Widget label(String s) => SizedBox(height: m.lineSpacing, child: PencilLine(s, maxLines: 1));
     // The slots take what is left, in whole lines, so every row below
-    // them stays on the rules.
+    // them stays on the rules. Once calibrated, the ungraded known-script slot
+    // auto-collapses so 100% of the writing area belongs to the target script.
     final slots = LayoutBuilder(
       builder: (context, c) {
         final lines = (c.maxHeight / m.lineSpacing).floor();
+        if (!card.showKnownSlot) {
+          final maxLines = math.max(2, ((c.maxWidth * 0.78) / m.lineSpacing).floor());
+          final slot = math.max(2, math.min(lines - 1, maxLines)) * m.lineSpacing;
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              label(
+                rtl
+                    ? 'write $shown  (${t.scriptName}, ← right to left)'
+                    : 'write $shown  (${t.scriptName})',
+              ),
+              SizedBox(
+                height: slot,
+                child: PracticeSlotView(
+                  key: Key(rtl ? 'slot-target-rtl' : 'slot-target'),
+                  ink: vm.inkFor(PracticeSlot.target),
+                  direction: t.direction,
+                  guide: t.glyph,
+                  guideScript: t.scriptCode,
+                  modelFont: t.modelFontFamily,
+                  square: t.squareCell,
+                  level: card.level,
+                  brushKind: t.brushKind,
+                  nibAngle: t.nibAngle,
+                  demo: showDemo ? demo : null,
+                  demoRun: _demoRuns,
+                  mark: fb,
+                  showModel: showModel,
+                  strokeHint: vm.strokeHint?.glyph == t.glyph ? vm.strokeHint : null,
+                ),
+              ),
+            ],
+          );
+        }
         final slot = math.max(1, (lines - 2) ~/ 2) * m.lineSpacing;
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -464,6 +509,16 @@ class _WritingPageState extends State<_WritingPage> {
                         onPressed: vm.busy ? null : vm.dontKnow,
                       ),
                     ],
+                    if (card.knownReference == KnownReferenceMode.hidden && !vm.hintRevealed && fb == null) ...[
+                      SizedBox(width: m.lineSpacing),
+                      ScribbleButton(
+                        key: const Key('practice-hint'),
+                        label: 'hint',
+                        arrow: false,
+                        color: NotebookPalette.pencil,
+                        onPressed: vm.revealHint,
+                      ),
+                    ],
                     if (highlight != null && highlight.hasModel) ...[
                       SizedBox(width: m.lineSpacing),
                       ScribbleButton(
@@ -471,7 +526,10 @@ class _WritingPageState extends State<_WritingPage> {
                         label: showModel ? 'hide model' : 'compare with model',
                         arrow: false,
                         color: FeedbackInk.green,
-                        onPressed: () => setState(() => _modelChoice = !showModel),
+                        onPressed: () {
+                          vm.cancelAutoAdvance();
+                          setState(() => _modelChoice = !showModel);
+                        },
                       ),
                     ],
                     if (demo != null && demo.glyph == t.glyph) ...[
@@ -544,12 +602,17 @@ class _WritingPageState extends State<_WritingPage> {
         ),
       ),
     );
+    final showKnownFull = card.knownReference == KnownReferenceMode.full || widget.vm.hintRevealed;
+    final showKnownSubtle = card.knownReference == KnownReferenceMode.subtle && !widget.vm.hintRevealed;
     return [
       PageTitle('Practice', margin: MarginNote(card.level.label, key: const Key('assistance-level'))),
-      block(glyph(k.glyph, k.scriptCode, null), k.glyph, HandStyles.script(k.scriptCode, big), null, [
-        line(k.names.join(' · ')),
-        line(k.exampleWord, color: NotebookPalette.pencil),
-      ], 2),
+      if (showKnownFull)
+        block(glyph(k.glyph, k.scriptCode, null), k.glyph, HandStyles.script(k.scriptCode, big), null, [
+          line(k.names.join(' · ')),
+          line(k.exampleWord, color: NotebookPalette.pencil),
+        ], 2)
+      else if (showKnownSubtle)
+        PencilLine('${card.knownScriptName}: ${k.glyph} (${k.names.first})', key: const Key('known-subtle'), maxLines: 1),
       block(
         KeyedSubtree(
           key: const Key('target-glyph'),

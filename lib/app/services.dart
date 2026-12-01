@@ -98,6 +98,24 @@ abstract final class SettingKeys {
 
   /// Checking pace: `quick`, `normal` or `patient` (`CheckPace`).
   static const checkPace = 'checkPace';
+
+  /// Auto-advance after legible verdicts (default on).
+  static const autoAdvance = 'autoAdvance';
+
+  /// Mute all automatic TTS playback (default off).
+  static const ttsMuted = 'ttsMuted';
+
+  /// Auto-pronounce words/phrases on legible completion (default on).
+  static const autoSpeakWords = 'autoSpeakWords';
+
+  /// Single-letter completion audio: `words`, `sound` or `off` (default `words`).
+  static const letterAudioMode = 'letterAudioMode';
+
+  /// TTS speech rate preset: `slow`, `normal` or `brisk` (default `normal`).
+  static const speechRate = 'speechRate';
+
+  /// Show the ungraded known-script writing slot alongside the target slot (default off after calibration).
+  static const showKnownSlot = 'showKnownSlot';
 }
 
 class AppServices extends ChangeNotifier {
@@ -350,6 +368,24 @@ class AppServices extends ChangeNotifier {
 
   /// "check automatically" (learner-profile spec, "Checking settings").
   bool get autoCheck => (profile.settings[SettingKeys.autoCheck] as bool?) ?? true;
+
+  /// Auto-advance after legible verdicts (default on).
+  bool get autoAdvance => (profile.settings[SettingKeys.autoAdvance] as bool?) ?? true;
+
+  /// Mute all automatic TTS playback (default off).
+  bool get ttsMuted => (profile.settings[SettingKeys.ttsMuted] as bool?) ?? false;
+
+  /// Auto-pronounce words and phrases when written legibly (default on).
+  bool get autoSpeakWords => (profile.settings[SettingKeys.autoSpeakWords] as bool?) ?? true;
+
+  /// Single-letter completion audio mode (`words`, `sound`, `off`).
+  String get letterAudioMode => (profile.settings[SettingKeys.letterAudioMode] as String?) ?? 'words';
+
+  /// Speech rate preset (`slow`, `normal`, `brisk`).
+  String get speechRate => (profile.settings[SettingKeys.speechRate] as String?) ?? 'normal';
+
+  /// Whether to keep the ungraded known-script writing slot visible after calibration.
+  bool get showKnownSlot => (profile.settings[SettingKeys.showKnownSlot] as bool?) ?? false;
 
   /// The checking pace until the learner picks one: quick for adults,
   /// patient for children.

@@ -61,7 +61,7 @@ void main() {
       expect(notebook.practiceLeaf, PracticeLeaf.start);
       expect(find.byKey(const Key('run-start')), findsOneWidget);
       expect(find.byKey(const Key('run-start-over')), findsOneWidget);
-      expect(find.byKey(const Key('slot-known')), findsNothing);
+      expect(find.byKey(const Key('slot-target')), findsNothing);
 
       await tapTab(tester, 'tab-practice-sofar');
       expect(tester.takeException(), isNull);
@@ -72,7 +72,7 @@ void main() {
       await tapTab(tester, 'tab-practice-now');
       expect(tester.takeException(), isNull);
       expect(notebook.practiceLeaf, PracticeLeaf.now);
-      expect(find.byKey(const Key('slot-known')), findsOneWidget);
+      expect(find.byKey(const Key('slot-target')), findsOneWidget);
     });
   }
 
@@ -83,10 +83,10 @@ void main() {
     expect(find.byKey(const Key('tab-practice-now')), findsNothing);
     // The Practice tab always lands on the active card.
     await tapTab(tester, 'tab-practice');
-    expect(find.byKey(const Key('slot-known')), findsOneWidget);
+    expect(find.byKey(const Key('slot-target')), findsOneWidget);
     await tapTab(tester, 'tab-practice-sofar');
     await tapTab(tester, 'tab-practice');
-    expect(find.byKey(const Key('slot-known')), findsOneWidget);
+    expect(find.byKey(const Key('slot-target')), findsOneWidget);
   });
 
   testWidgets('the overview circles "more" for a script and a kind of card', (tester) async {
@@ -120,7 +120,7 @@ void main() {
       await tester.tap(find.byKey(const Key('run-start-over-confirm-box')));
       await finishFlip(tester);
       expect(practice.restarts, 1);
-      expect(find.byKey(const Key('slot-known')), findsOneWidget, reason: 'back on the card');
+      expect(find.byKey(const Key('slot-target')), findsOneWidget, reason: 'back on the card');
       expect(tester.takeException(), isNull);
     });
   }

@@ -45,7 +45,12 @@ void main() {
     expect(stored!.secondsPerStroke, greaterThan(0));
     expect(stored.lettersPerMinute, greaterThan(0));
     expect(find.byKey(const Key('calibration')), findsNothing);
-    expect(find.byKey(const Key('slot-known')), findsOneWidget, reason: 'the first card follows');
+    expect(
+      find.byKey(const Key('slot-target')).evaluate().isNotEmpty ||
+          find.byKey(const Key('slot-target-rtl')).evaluate().isNotEmpty,
+      isTrue,
+      reason: 'the first card follows',
+    );
   });
 
   /// Writes the six calibration letters, each taking [letter] of pen time.

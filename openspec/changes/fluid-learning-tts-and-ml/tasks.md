@@ -12,10 +12,10 @@ Each group is designed to land cleanly on a `work/<slug>` branch into `integrati
 - [x] 1.5 Fix `Cover-Write-Compare` (hide model on pen-down / preview end, reveal overlay on commit), fix `_expectedFor` per-script mastered count, and fix portrait prompt text wrapping/collision at `390×844` and `800×1280`
 
 ## Group 2 — Fluid Cadence, Known-Slot Collapse & Quick Settings Sticky Note
-- [ ] 2.1 Auto-collapse `slot-known` after baseline calibration; implement progressive fading of the known-script visual prompt reference across `learning → acquired → mastered/fluent` (with on-demand `"hint"`)
-- [ ] 2.2 Fix `CompletionDetector` dynamic `CompletionTier` (`glyph` / `word` / `strip`), seed `GapEstimator` from calibration + stroke velocity (fixing single-stroke letters), drop the 85% word-width stall trap, and clip hover-hold to `box.inflate(0.35 * unit)`
-- [ ] 2.3 Implement fluency-scaled `autoAdvance` (`~700 ms` novice → `~220 ms` fluent, audio-aware, cancelled on hover/inspect/illegible); verify with controller & widget tests
-- [ ] 2.4 Add the top-edge **Quick Settings** sticky note with the **half-unrolled notepad** animation (zero idle frames once settled; preserves ink & pauses auto-check), exposing audio/TTS controls, auto-advance, auto-check/pace, touch writing, calligraphy tips, and **Pin script** (`PracticeController.pin`)
+- [x] 2.1 Auto-collapse `slot-known` after baseline calibration; implement progressive fading of the known-script visual prompt reference across `learning → acquired → mastered/fluent` (with on-demand `"hint"`)
+- [x] 2.2 Fix `CompletionDetector` dynamic `CompletionTier` (`glyph` / `word` / `strip`), seed `GapEstimator` from calibration + stroke velocity (fixing single-stroke letters), drop the 85% word-width stall trap, and clip hover-hold to `box.inflate(0.35 * unit)`
+- [x] 2.3 Implement fluency-scaled `autoAdvance` (`~700 ms` novice → `~220 ms` fluent, audio-aware, cancelled on hover/inspect/illegible); verify with controller & widget tests
+- [x] 2.4 Add the top-edge **Quick Settings** sticky note with the **half-unrolled notepad** animation (zero idle frames once settled; preserves ink & pauses auto-check), exposing audio/TTS controls, auto-advance, auto-check/pace, touch writing, calligraphy tips, and **Pin script** (`PracticeController.pin`)
 
 ## Group 3 — Content Schema v2, Dead-Zone Fixes & Polyglot Enrichment Data
 - [ ] 3.1 Fix Hangul `spellWith` with algorithmic Unicode jamo decomposition (`U+AC00..U+D7A3` → `(L, V, T)`) so all 220 domain words unlock from jamo; verify with `catalog_test` and word-unlock tests
