@@ -73,6 +73,7 @@ to zero scheduled frames. Everything is painted procedurally; there are no image
 - [Fair grading and error highlighting](docs/research/error-highlighting.md)
 - [Placement and progression](docs/research/placement-and-progression.md)
 - [Korean Hangul](docs/research/hangul.md)
+- [Fluid learning, client-side ML & browser TTS](docs/research/fluid-learning-ml-and-tts.md)
 - [Content seed](docs/research/content-seed/)
 - [Headless browser run](docs/e2e/2026-11-29-headless-chromium.md)
 
