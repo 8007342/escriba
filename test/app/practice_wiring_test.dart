@@ -1,4 +1,5 @@
 import 'package:escriba/app/practice_controller.dart';
+import 'package:escriba/app/services.dart' show SettingKeys;
 import 'package:escriba/app/view_models.dart';
 import 'package:escriba/ink/ink_surface.dart';
 import 'package:escriba/grading/grading_core.dart';
@@ -44,7 +45,12 @@ void main() {
     expect(stored!.secondsPerStroke, greaterThan(0));
     expect(stored.lettersPerMinute, greaterThan(0));
     expect(find.byKey(const Key('calibration')), findsNothing);
-    expect(find.byKey(const Key('slot-known')), findsOneWidget, reason: 'the first card follows');
+    expect(
+      find.byKey(const Key('slot-target')).evaluate().isNotEmpty ||
+          find.byKey(const Key('slot-target-rtl')).evaluate().isNotEmpty,
+      isTrue,
+      reason: 'the first card follows',
+    );
   });
 
   /// Writes the six calibration letters, each taking [letter] of pen time.
@@ -113,9 +119,23 @@ void main() {
     expect(find.textContaining('right to left'), findsOneWidget);
   });
 
+  testWidgets('calligraphy notes are on by default', (tester) async {
+    final grader = FakeGrader(feedbackKeys: [FeedbackKeys.slant]);
+    final s = await testServices(grader: grader, profile: calibratedProfile(targets: ['cyrl']));
+    expect(s.calligraphyFeedback, isTrue);
+    await pumpReal(tester, ipad, s);
+    await writeStroke(tester, strokeIn(tester, const Key('slot-target')), start: Duration.zero);
+    await tester.tap(find.byKey(const Key('practice-check')));
+    for (var i = 0; i < 5; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(find.text('keep it upright'), findsOneWidget);
+  });
+
   testWidgets('7.3 a slow but legible attempt is shown as correct, with pace and hints', (tester) async {
     final grader = FakeGrader(feedbackKeys: [FeedbackKeys.baseline, FeedbackKeys.slant]);
     final s = await testServices(grader: grader, profile: calibratedProfile(targets: ['cyrl']));
+    await s.setSetting(SettingKeys.calligraphyFeedback, false); // on by default
     final vms = await pumpReal(tester, ipad, s);
     // A very slow stroke: 6 samples 2 s apart (expected ≈ 1 s).
     await writeStroke(tester, strokeIn(tester, const Key('slot-target')), start: Duration.zero, ms: 2000);
@@ -140,11 +160,11 @@ void main() {
     expect(a.strokeCount, 1);
     expect(await s.repo.itemState('cyrl-ru.a'), isNotNull);
 
-    // Thumbs up trains the preference model and stores the rating.
+    // Thumbs up trains the per-style preference model and stores the rating.
     await tester.tap(find.byKey(const Key('rate-up')));
     await tester.pump(const Duration(milliseconds: 100));
     expect(vms.practice.rating, isTrue);
-    expect(s.preference.ratingCount, 1);
+    expect(s.preferenceModels['cyrl-print']?.ratingCount, 1);
     await tester.pump(const Duration(milliseconds: 100));
     expect(((await s.repo.pref('attemptRatings')) as Map).values.single, isTrue);
 

@@ -36,7 +36,9 @@ enum GuideKind {
 }
 
 /// Draws the guide lines and the faint trace model. Static: it repaints
-/// only when a field changes.
+/// only when a field changes, or when [repaint] fires (the surface passes
+/// the binding's `systemFonts`, so a trace glyph first painted before its
+/// font arrived is drawn again once the font is there).
 class GuidePainter extends CustomPainter {
   GuidePainter({
     required this.guide,
@@ -45,6 +47,7 @@ class GuidePainter extends CustomPainter {
     this.traceGlyph,
     this.glyphStyle,
     this.glyphDirection = TextDirection.ltr,
+    super.repaint,
   });
 
   final GuideKind guide;

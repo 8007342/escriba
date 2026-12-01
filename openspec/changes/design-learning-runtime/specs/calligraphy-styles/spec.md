@@ -13,7 +13,8 @@ Each script SHALL offer at least one exemplar style, and the system SHALL suppor
 - Russian: print, then school cursive;
 - Hebrew: block, then cursive;
 - Japanese: textbook kana;
-- Devanagari: a standard book hand.
+- Devanagari: a standard book hand;
+- Korean: a handwriting-style print (Gowun Dodum).
 
 #### Scenario: Style metadata
 - **WHEN** a style is loaded
@@ -27,7 +28,11 @@ When a glyph or word is shown, the learner SHALL be able to see it in the altern
 - **THEN** later Arabic models are shown in ruqʿa
 
 ### Requirement: Calligraphy is optional
-Calligraphy quality feedback SHALL be optional and separate from correctness. Turning it off SHALL NOT affect mastery decisions, which depend on legibility, stroke order and speed only.
+Calligraphy quality feedback (the "notes on my calligraphy" setting: style notes on shape, size and slant) SHALL be optional and separate from correctness. It SHALL be on by default, for new profiles and for existing profiles that never changed it. Turning it off SHALL NOT affect mastery decisions, which depend on legibility, stroke order and speed only.
+
+#### Scenario: Calligraphy notes by default
+- **WHEN** a learner who never changed the setting writes a legible but slanted letter
+- **THEN** the feedback includes the style note "keep it upright"
 
 #### Scenario: Calligraphy off
 - **WHEN** the learner disables calligraphy feedback

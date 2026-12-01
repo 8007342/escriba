@@ -19,7 +19,7 @@ void main() {
   group('words from the content', () {
     test('every default target script has practice words spelled with its own letters', () async {
       final cat = await testCatalog();
-      for (final script in ['arab', 'cyrl', 'hans', 'hant', 'jpan', 'hebr', 'deva']) {
+      for (final script in ['arab', 'cyrl', 'hans', 'hant', 'jpan', 'hebr', 'deva', 'hang']) {
         final letters = learningItemsFor(cat, script);
         final keys = {for (final l in letters) l.stateKey};
         final words = wordEntriesFor(cat, script, letters);
@@ -43,6 +43,17 @@ void main() {
       expect(mama.meanings['en'], 'mother');
       expect(mama.translit, 'mama');
     });
+
+    test('Korean 나무 is spelled with the blocks 나 and 무 and means tree', () async {
+      final cat = await testCatalog();
+      final letters = learningItemsFor(cat, 'hang');
+      final words = wordEntriesFor(cat, 'hang', letters);
+      final namu = words.firstWhere((w) => w.text == '나무');
+      expect(namu.item.components, ['hang-ko.ub098', 'hang-ko.ubb34']);
+      expect(namu.meanings['en'], 'tree');
+      expect(namu.translit, 'namu');
+      expect(words.length, greaterThanOrEqualTo(40));
+    });
   });
 
   group('placement page', () {
@@ -64,7 +75,7 @@ void main() {
         expect(s.proficiency['cyrl']!.selfReport, learning.SelfReport.fluent);
         expect(s.proficiency['arab']!.selfReport, learning.SelfReport.never);
         expect(find.byKey(const Key('placement')), findsNothing);
-        expect(find.byKey(const Key('slot-known')), findsOneWidget);
+        expect(find.byKey(const Key('slot-target')), findsOneWidget);
         expect(find.byKey(const Key('practice-dont-know')), findsOneWidget, reason: 'the first cyrl card is a probe');
         expect(find.text('?'), findsWidgets, reason: 'a probe hides the model');
         expect(tester.takeException(), isNull);
@@ -184,7 +195,7 @@ void main() {
       expect(find.textContaining('nothing due'), findsNothing);
       await tester.tap(find.byKey(const Key('another-round-box')));
       await tester.pump(const Duration(milliseconds: 300));
-      expect(find.byKey(const Key('slot-known')), findsOneWidget);
+      expect(find.byKey(const Key('slot-target')), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   });

@@ -56,6 +56,7 @@ Future<NotebookViewModels> startEngines({
     refs: refs,
     estimate: estimate,
   );
+  PaintingBinding.instance.systemFonts.addListener(services.fontsChanged);
   return realViewModels(services);
 }
 

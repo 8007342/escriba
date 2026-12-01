@@ -8,7 +8,7 @@ import '../content/catalog.dart' show DefaultSelection;
 
 /// Current storage schema version. Bump it together with an upgrade step in
 /// `IdbRepository` and, if the profile shape changes, [Profile.migrateJson].
-const int storageSchemaVersion = 1;
+const int storageSchemaVersion = 2;
 
 enum AgeBand { adult, child }
 
@@ -48,7 +48,7 @@ class Profile {
     this.settings = const {},
   });
 
-  /// First-run defaults: en/fr/es known, the seven default targets, adult.
+  /// First-run defaults: en/fr/es known, the eight default targets, adult.
   factory Profile.defaults() => const Profile(
         knownLanguages: DefaultSelection.knownLanguages,
         targetScripts: DefaultSelection.targetScripts,

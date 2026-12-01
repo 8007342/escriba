@@ -57,7 +57,7 @@ void main() {
     });
   }
 
-  testWidgets('a fresh session with the seven default targets introduces four scripts in turn', (tester) async {
+  testWidgets('a fresh session with the eight default targets introduces four scripts in turn', (tester) async {
     final s = await testServices(refFinder: webLoader().find, profile: calibratedProfile());
     final vms = await pumpReal(tester, ipad, s);
     final p = vms.practice as PracticeController;

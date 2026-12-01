@@ -49,8 +49,8 @@ New items SHALL come in batches: 4 for adult profiles (configurable 3–5), 2 fo
 - **THEN** the session presents reviews and no new items
 
 #### Scenario: More targets than new-item slots
-- **WHEN** an adult with seven targets acquires a first batch that introduced one item in four scripts
-- **THEN** the next batch introduces its first new items in the three scripts left out
+- **WHEN** an adult with eight targets acquires a first batch that introduced one item in four scripts
+- **THEN** the next batch introduces its first new items in the four scripts left out
 
 #### Scenario: Batches chain within a session
 - **WHEN** an adult acquires the four letters of the first batch
@@ -173,6 +173,31 @@ Two consecutive illegible recalls of an item SHALL return it to the cover-write-
 - **WHEN** a learner fails recall of Ж twice in a row
 - **THEN** the next Ж card is at the cover-write-compare level
 
+### Requirement: Practice preferences
+The learner's "more of" choices SHALL only weight what the session planner leaves open. Placement probes first, due reviews first and the 70% review share, the per-session new-item cap and batch gates, the stop-new rule and at most two consecutive cards per script SHALL hold whatever is preferred.
+
+#### Scenario: Reviews still first
+- **WHEN** reviews are due and the learner asked for more words and more Hebrew
+- **THEN** the next cards are the due reviews
+
+#### Scenario: Caps hold
+- **WHEN** the learner asks for more new letters
+- **THEN** no more than 12 new items (adult) are introduced in the session, and only when a batch's gates are open
+
+### Requirement: Preferred scripts
+A preferred script SHALL get two turns in each rotation of the active scripts and twice the share of new-item slots.
+
+#### Scenario: Preferred script
+- **WHEN** a learner practising Arabic, Cyrillic and Hebrew asks for more Cyrillic
+- **THEN** Cyrillic gets about twice the cards of each other script, and never three in a row
+
+### Requirement: Preferred kinds of card
+"More words" SHALL raise the word share to 60% and "more letters" halve it (both together cancel). "More new letters" SHALL let a batch hold one more item, within the batch maximum, and put new letters ahead of words. "More reviews" SHALL mix early reviews of the weakest acquired items in ahead of new items and words while reviews are under 35% of the cards.
+
+#### Scenario: More reviews
+- **WHEN** nothing is due and the learner asks for more reviews
+- **THEN** early reviews of the weakest known items come more often, up to about a third of the cards
+
 ### Requirement: Teaching order
 New items SHALL be introduced in the order the script's content pack declares, which is designed for writing pedagogy:
 - **Arabic**: shape families.
@@ -181,6 +206,11 @@ New items SHALL be introduced in the order the script's content pack declares, w
 - **Kana**: by row.
 - **Hebrew**: separating confusable groups.
 - **Devanagari**: simple shapes first.
+- **Hangul**: vowels, then consonants in stages, each followed by its syllable blocks.
+
+#### Scenario: Hangul order
+- **WHEN** a new Korean learner receives their first new items
+- **THEN** they come from the basic vowels ㅏ ㅓ ㅗ ㅜ ㅡ ㅣ, consonants follow in stages (ㄱ ㄴ ㄷ ㅁ ㅇ first), and no syllable block is introduced before all of its jamo
 
 #### Scenario: Arabic order
 - **WHEN** a new Arabic learner receives their first new items

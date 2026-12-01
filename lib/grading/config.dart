@@ -8,12 +8,18 @@ class Stage0Thresholds {
     this.matchThreshold = 0.7,
     this.minCoverage = 0.65,
     this.maxExtraInk = 0.3,
-    this.confusableMargin = 0.03,
+    this.confusableMargin = 0,
     this.indistinctChamfer = 0.8,
     this.chamferScale = 6,
     this.tolerance = 3,
     this.dotMismatchFactor = 0.8,
     this.scribbleExtraInk = 0.4,
+    this.shapeSize = 40,
+    this.aspectFreedom = 0.5,
+    this.competitorLead = 0.05,
+    this.slants = const [-0.15, 0.15],
+    this.placementWeight = 0.15,
+    this.requireDots = false,
   });
 
   /// Total centreline length below which the attempt is "too little ink" (a tap).
@@ -28,8 +34,46 @@ class Stage0Thresholds {
   /// Maximum fraction of learner ink farther than [tolerance] from the skeleton.
   final double maxExtraInk;
 
-  /// The target's match must exceed every confusable's match by this much.
+  /// A listed confusable rejects the attempt when its match exceeds the
+  /// target's by more than this; a negative value makes the target lead by
+  /// its absolute value. Near-identical pairs (ר/ד, ו/ז) are within a hand's
+  /// natural variation of each other, so the default rejects only when the
+  /// confusable is the better fit.
   final double confusableMargin;
+
+  /// Shape comparison size: a reference whose skeleton is smaller than this
+  /// (grid pixels, larger side) is compared enlarged to it (at most 2×), so
+  /// [tolerance] and [chamferScale] are relative to the letter, not to the
+  /// box (a small x-height letter is not judged more loosely than a capital).
+  /// 0 compares in the grid as rendered.
+  final double shapeSize;
+
+  /// How far the attempt's width and height are fitted to the reference
+  /// independently (0: one uniform scale; 1: each side on its own). Half
+  /// way tolerates a narrower or wider hand without erasing the shape; the
+  /// proportion score still reports the aspect.
+  final double aspectFreedom;
+
+  /// Another letter of the script (not a listed confusable) rejects the
+  /// attempt when its match exceeds the target's by more than this.
+  final double competitorLead;
+
+  /// Shears (x += k·(centre − y)) also tried when fitting an attempt to a
+  /// reference, best fit kept: a slanted hand (about ±8.5°) is not a
+  /// different letter. Applied to the target and every confusable alike.
+  final List<double> slants;
+
+  /// Weight of where the ink sits in the box (its top and bottom against
+  /// each reference's) when the target is weighed against confusables:
+  /// ו and ן, ר and ך, o and ° share a shape and differ in placement.
+  final double placementWeight;
+
+  /// A reference with dots is legible only with the same number of dots:
+  /// in Arabic the dots carry the letter's identity (ب ت ث ن ي differ only
+  /// in them), whether or not the letter they would make is a listed
+  /// confusable. On by default for Arabic only: elsewhere small marks are
+  /// accents and ticks whose dot count the font does not tell reliably.
+  final bool requireDots;
 
   /// Confusables whose own skeleton chamfer to the target is below this are
   /// treated as indistinguishable by shape (for example へ/ヘ) and skipped.
@@ -53,6 +97,12 @@ class Stage0Thresholds {
     double? maxExtraInk,
     double? confusableMargin,
     double? tolerance,
+    double? shapeSize,
+    double? aspectFreedom,
+    double? competitorLead,
+    List<double>? slants,
+    double? placementWeight,
+    bool? requireDots,
   }) => Stage0Thresholds(
     minInkLength: minInkLength,
     matchThreshold: matchThreshold ?? this.matchThreshold,
@@ -64,6 +114,12 @@ class Stage0Thresholds {
     tolerance: tolerance ?? this.tolerance,
     dotMismatchFactor: dotMismatchFactor,
     scribbleExtraInk: scribbleExtraInk,
+    shapeSize: shapeSize ?? this.shapeSize,
+    aspectFreedom: aspectFreedom ?? this.aspectFreedom,
+    competitorLead: competitorLead ?? this.competitorLead,
+    slants: slants ?? this.slants,
+    placementWeight: placementWeight ?? this.placementWeight,
+    requireDots: requireDots ?? this.requireDots,
   );
 }
 
@@ -101,7 +157,7 @@ class StrokeOrderThresholds {
 class GradingConfig {
   const GradingConfig({
     this.stage0 = const Stage0Thresholds(),
-    this.stage0PerScript = const {},
+    this.stage0PerScript = const {'arab': Stage0Thresholds(requireDots: true), 'jpan': Stage0Thresholds(requireDots: true)},
     this.strokeOrder = const StrokeOrderThresholds(),
     this.preferenceBlend = 0.35,
     this.maxFeedback = 2,

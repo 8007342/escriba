@@ -1,13 +1,14 @@
 {
   "meta": {
-    "languages": ["en", "fr", "es", "ru", "ar", "zh-Hans", "zh-Hant", "ja", "he", "hi"],
+    "languages": ["en", "fr", "es", "ru", "ar", "zh-Hans", "zh-Hant", "ja", "he", "hi", "ko"],
     "notes": [
       "Each domain has 10 starter words. kind = generic | hobby.",
       "letters = characters the learner writes in each target spelling (computed by gen/domains.lua): Arabic/Hebrew count letters only (no vowel marks), Japanese counts kana of the kana spelling (ja_kana), Hindi counts aksharas (a conjunct cluster = 1).",
       "Nouns are dictionary forms; verbs are infinitives (en \"to …\", fr/es/ru/he infinitive, ja dictionary form, hi infinitive in -nā). Arabic verbs are given in the citation form (3rd person masc. singular past, e.g. كتب kataba \"he wrote\").",
       "Arabic words are unvocalized; Hebrew words are unpointed (ktiv male). Russian translit = BGN/PCGN (computed). Arabic translit = simple scholarly style with macrons (ʿ = ʿayn, ʾ = hamza). Hebrew translit = simplified modern Israeli (ch = ח/כ, ts = צ). Hindi romanization = IAST-based with schwa deletion (ghar, not ghara; ṁ = anusvāra/candrabindu).",
       "zh-Hant.differs = true when the traditional spelling differs from simplified. Chinese words are Mainland vocabulary written in traditional characters; Taiwan sometimes prefers other words (e.g. 公車 for bus, 番茄 also used on the Mainland).",
-      "Japanese: text = usual written form (kanji or katakana), kana = reading, romaji = modified Hepburn."
+      "Japanese: text = usual written form (kanji or katakana), kana = reading, romaji = modified Hepburn.",
+      "Korean: text = Hangul, romanized = Revised Romanization (pronunciation-based, e.g. 학교 hakgyo); letters.ko counts syllable blocks. Kin terms use the neutral 형제 / 자매."
     ],
     "version": 1
   },
@@ -56,6 +57,10 @@
             "text": "माँ",
             "romanized": "māṁ"
           },
+          "ko": {
+            "text": "어머니",
+            "romanized": "eomeoni"
+          },
           "letters": {
             "ru": 4,
             "ar": 2,
@@ -63,6 +68,7 @@
             "zh-Hant": 2,
             "he": 3,
             "hi": 1,
+            "ko": 3,
             "ja_kana": 5
           }
         },
@@ -100,6 +106,10 @@
             "text": "पापा",
             "romanized": "pāpā"
           },
+          "ko": {
+            "text": "아버지",
+            "romanized": "abeoji"
+          },
           "letters": {
             "ru": 4,
             "ar": 2,
@@ -107,6 +117,7 @@
             "zh-Hant": 2,
             "he": 3,
             "hi": 2,
+            "ko": 3,
             "ja_kana": 5
           }
         },
@@ -144,6 +155,10 @@
             "text": "भाई",
             "romanized": "bhāī"
           },
+          "ko": {
+            "text": "형제",
+            "romanized": "hyeongje"
+          },
           "letters": {
             "ru": 4,
             "ar": 2,
@@ -151,6 +166,7 @@
             "zh-Hant": 2,
             "he": 2,
             "hi": 2,
+            "ko": 2,
             "ja_kana": 2
           }
         },
@@ -188,6 +204,10 @@
             "text": "बहन",
             "romanized": "bahan"
           },
+          "ko": {
+            "text": "자매",
+            "romanized": "jamae"
+          },
           "letters": {
             "ru": 6,
             "ar": 3,
@@ -195,6 +215,7 @@
             "zh-Hant": 2,
             "he": 4,
             "hi": 3,
+            "ko": 2,
             "ja_kana": 2
           }
         },
@@ -233,6 +254,10 @@
             "text": "बेटा",
             "romanized": "beṭā"
           },
+          "ko": {
+            "text": "아들",
+            "romanized": "adeul"
+          },
           "letters": {
             "ru": 3,
             "ar": 3,
@@ -240,6 +265,7 @@
             "zh-Hant": 2,
             "he": 2,
             "hi": 2,
+            "ko": 2,
             "ja_kana": 3
           }
         },
@@ -278,6 +304,10 @@
             "text": "बेटी",
             "romanized": "beṭī"
           },
+          "ko": {
+            "text": "딸",
+            "romanized": "ttal"
+          },
           "letters": {
             "ru": 4,
             "ar": 4,
@@ -285,6 +315,7 @@
             "zh-Hant": 2,
             "he": 2,
             "hi": 2,
+            "ko": 1,
             "ja_kana": 3
           }
         },
@@ -322,6 +353,10 @@
             "text": "दोस्त",
             "romanized": "dost"
           },
+          "ko": {
+            "text": "친구",
+            "romanized": "chingu"
+          },
           "letters": {
             "ru": 4,
             "ar": 4,
@@ -329,6 +364,7 @@
             "zh-Hant": 2,
             "he": 3,
             "hi": 2,
+            "ko": 2,
             "ja_kana": 4
           }
         },
@@ -366,6 +402,10 @@
             "text": "बच्चा",
             "romanized": "baccā"
           },
+          "ko": {
+            "text": "아이",
+            "romanized": "ai"
+          },
           "letters": {
             "ru": 7,
             "ar": 3,
@@ -373,6 +413,7 @@
             "zh-Hant": 2,
             "he": 3,
             "hi": 2,
+            "ko": 2,
             "ja_kana": 3
           }
         },
@@ -410,6 +451,10 @@
             "text": "आदमी",
             "romanized": "ādmī"
           },
+          "ko": {
+            "text": "남자",
+            "romanized": "namja"
+          },
           "letters": {
             "ru": 7,
             "ar": 3,
@@ -417,6 +462,7 @@
             "zh-Hant": 2,
             "he": 3,
             "hi": 3,
+            "ko": 2,
             "ja_kana": 3
           }
         },
@@ -454,6 +500,10 @@
             "text": "औरत",
             "romanized": "aurat"
           },
+          "ko": {
+            "text": "여자",
+            "romanized": "yeoja"
+          },
           "letters": {
             "ru": 7,
             "ar": 5,
@@ -461,6 +511,7 @@
             "zh-Hant": 2,
             "he": 4,
             "hi": 3,
+            "ko": 2,
             "ja_kana": 3
           }
         }
@@ -509,6 +560,10 @@
             "text": "पानी",
             "romanized": "pānī"
           },
+          "ko": {
+            "text": "물",
+            "romanized": "mul"
+          },
           "letters": {
             "ru": 4,
             "ar": 3,
@@ -516,6 +571,7 @@
             "zh-Hant": 1,
             "he": 3,
             "hi": 2,
+            "ko": 1,
             "ja_kana": 2
           }
         },
@@ -554,6 +610,10 @@
             "text": "रोटी",
             "romanized": "roṭī"
           },
+          "ko": {
+            "text": "빵",
+            "romanized": "ppang"
+          },
           "letters": {
             "ru": 4,
             "ar": 3,
@@ -561,6 +621,7 @@
             "zh-Hant": 2,
             "he": 3,
             "hi": 2,
+            "ko": 1,
             "ja_kana": 2
           }
         },
@@ -598,6 +659,10 @@
             "text": "दूध",
             "romanized": "dūdh"
           },
+          "ko": {
+            "text": "우유",
+            "romanized": "uyu"
+          },
           "letters": {
             "ru": 6,
             "ar": 4,
@@ -605,6 +670,7 @@
             "zh-Hant": 2,
             "he": 3,
             "hi": 2,
+            "ko": 2,
             "ja_kana": 6
           }
         },
@@ -643,6 +709,10 @@
             "text": "चावल",
             "romanized": "cāval"
           },
+          "ko": {
+            "text": "밥",
+            "romanized": "bap"
+          },
           "letters": {
             "ru": 3,
             "ar": 3,
@@ -650,6 +720,7 @@
             "zh-Hant": 2,
             "he": 4,
             "hi": 3,
+            "ko": 1,
             "ja_kana": 3
           }
         },
@@ -688,6 +759,10 @@
             "text": "सेब",
             "romanized": "seb"
           },
+          "ko": {
+            "text": "사과",
+            "romanized": "sagwa"
+          },
           "letters": {
             "ru": 6,
             "ar": 5,
@@ -695,6 +770,7 @@
             "zh-Hant": 2,
             "he": 4,
             "hi": 2,
+            "ko": 2,
             "ja_kana": 3
           }
         },
@@ -733,6 +809,10 @@
             "text": "अंडा",
             "romanized": "aṇḍā"
           },
+          "ko": {
+            "text": "달걀",
+            "romanized": "dalgyal"
+          },
           "letters": {
             "ru": 4,
             "ar": 4,
@@ -740,6 +820,7 @@
             "zh-Hant": 2,
             "he": 4,
             "hi": 2,
+            "ko": 2,
             "ja_kana": 3
           }
         },
@@ -777,6 +858,10 @@
             "text": "चाय",
             "romanized": "cāy"
           },
+          "ko": {
+            "text": "차",
+            "romanized": "cha"
+          },
           "letters": {
             "ru": 3,
             "ar": 3,
@@ -784,6 +869,7 @@
             "zh-Hant": 1,
             "he": 2,
             "hi": 2,
+            "ko": 1,
             "ja_kana": 3
           }
         },
@@ -822,6 +908,10 @@
             "text": "सूप",
             "romanized": "sūp"
           },
+          "ko": {
+            "text": "국",
+            "romanized": "guk"
+          },
           "letters": {
             "ru": 3,
             "ar": 4,
@@ -829,6 +919,7 @@
             "zh-Hant": 1,
             "he": 3,
             "hi": 2,
+            "ko": 1,
             "ja_kana": 3
           }
         },
@@ -866,6 +957,10 @@
             "text": "मांस",
             "romanized": "māṁs"
           },
+          "ko": {
+            "text": "고기",
+            "romanized": "gogi"
+          },
           "letters": {
             "ru": 4,
             "ar": 3,
@@ -873,6 +968,7 @@
             "zh-Hant": 1,
             "he": 3,
             "hi": 2,
+            "ko": 2,
             "ja_kana": 2
           }
         },
@@ -911,6 +1007,10 @@
             "text": "नमक",
             "romanized": "namak"
           },
+          "ko": {
+            "text": "소금",
+            "romanized": "sogeum"
+          },
           "letters": {
             "ru": 4,
             "ar": 3,
@@ -918,6 +1018,7 @@
             "zh-Hant": 1,
             "he": 3,
             "hi": 3,
+            "ko": 2,
             "ja_kana": 2
           }
         }
@@ -966,6 +1067,10 @@
             "text": "घर",
             "romanized": "ghar"
           },
+          "ko": {
+            "text": "집",
+            "romanized": "jip"
+          },
           "letters": {
             "ru": 3,
             "ar": 3,
@@ -973,6 +1078,7 @@
             "zh-Hant": 2,
             "he": 3,
             "hi": 2,
+            "ko": 1,
             "ja_kana": 2
           }
         },
@@ -1011,6 +1117,10 @@
             "text": "दरवाज़ा",
             "romanized": "darvāzā"
           },
+          "ko": {
+            "text": "문",
+            "romanized": "mun"
+          },
           "letters": {
             "ru": 5,
             "ar": 3,
@@ -1018,6 +1128,7 @@
             "zh-Hant": 1,
             "he": 3,
             "hi": 4,
+            "ko": 1,
             "ja_kana": 2
           }
         },
@@ -1056,6 +1167,10 @@
             "text": "खिड़की",
             "romanized": "khiṛkī"
           },
+          "ko": {
+            "text": "창문",
+            "romanized": "changmun"
+          },
           "letters": {
             "ru": 4,
             "ar": 5,
@@ -1063,6 +1178,7 @@
             "zh-Hant": 2,
             "he": 4,
             "hi": 3,
+            "ko": 2,
             "ja_kana": 2
           }
         },
@@ -1100,6 +1216,10 @@
             "text": "मेज़",
             "romanized": "mez"
           },
+          "ko": {
+            "text": "탁자",
+            "romanized": "takja"
+          },
           "letters": {
             "ru": 4,
             "ar": 5,
@@ -1107,6 +1227,7 @@
             "zh-Hant": 2,
             "he": 5,
             "hi": 2,
+            "ko": 2,
             "ja_kana": 4
           }
         },
@@ -1144,6 +1265,10 @@
             "text": "कुर्सी",
             "romanized": "kursī"
           },
+          "ko": {
+            "text": "의자",
+            "romanized": "uija"
+          },
           "letters": {
             "ru": 4,
             "ar": 4,
@@ -1151,6 +1276,7 @@
             "zh-Hant": 2,
             "he": 4,
             "hi": 2,
+            "ko": 2,
             "ja_kana": 2
           }
         },
@@ -1188,6 +1314,10 @@
             "text": "बिस्तर",
             "romanized": "bistar"
           },
+          "ko": {
+            "text": "침대",
+            "romanized": "chimdae"
+          },
           "letters": {
             "ru": 7,
             "ar": 4,
@@ -1195,6 +1325,7 @@
             "zh-Hant": 1,
             "he": 4,
             "hi": 3,
+            "ko": 2,
             "ja_kana": 3
           }
         },
@@ -1233,6 +1364,10 @@
             "text": "रसोई",
             "romanized": "rasoī"
           },
+          "ko": {
+            "text": "부엌",
+            "romanized": "bueok"
+          },
           "letters": {
             "ru": 5,
             "ar": 4,
@@ -1240,6 +1375,7 @@
             "zh-Hant": 2,
             "he": 4,
             "hi": 3,
+            "ko": 2,
             "ja_kana": 5
           }
         },
@@ -1278,6 +1414,10 @@
             "text": "कमरा",
             "romanized": "kamrā"
           },
+          "ko": {
+            "text": "방",
+            "romanized": "bang"
+          },
           "letters": {
             "ru": 7,
             "ar": 4,
@@ -1285,6 +1425,7 @@
             "zh-Hant": 2,
             "he": 3,
             "hi": 3,
+            "ko": 1,
             "ja_kana": 2
           }
         },
@@ -1323,6 +1464,10 @@
             "text": "चाबी",
             "romanized": "cābī"
           },
+          "ko": {
+            "text": "열쇠",
+            "romanized": "yeolsoe"
+          },
           "letters": {
             "ru": 4,
             "ar": 5,
@@ -1330,6 +1475,7 @@
             "zh-Hant": 2,
             "he": 4,
             "hi": 2,
+            "ko": 2,
             "ja_kana": 2
           }
         },
@@ -1368,6 +1514,10 @@
             "text": "लैंप",
             "romanized": "laimp"
           },
+          "ko": {
+            "text": "램프",
+            "romanized": "raempeu"
+          },
           "letters": {
             "ru": 5,
             "ar": 5,
@@ -1375,6 +1525,7 @@
             "zh-Hant": 1,
             "he": 5,
             "hi": 2,
+            "ko": 2,
             "ja_kana": 3
           }
         }
@@ -1424,6 +1575,10 @@
             "text": "सिर",
             "romanized": "sir"
           },
+          "ko": {
+            "text": "머리",
+            "romanized": "meori"
+          },
           "letters": {
             "ru": 6,
             "ar": 3,
@@ -1431,6 +1586,7 @@
             "zh-Hant": 1,
             "he": 3,
             "hi": 2,
+            "ko": 2,
             "ja_kana": 3
           }
         },
@@ -1468,6 +1624,10 @@
             "text": "आँख",
             "romanized": "āṁkh"
           },
+          "ko": {
+            "text": "눈",
+            "romanized": "nun"
+          },
           "letters": {
             "ru": 4,
             "ar": 3,
@@ -1475,6 +1635,7 @@
             "zh-Hant": 2,
             "he": 3,
             "hi": 2,
+            "ko": 1,
             "ja_kana": 1
           }
         },
@@ -1512,6 +1673,10 @@
             "text": "कान",
             "romanized": "kān"
           },
+          "ko": {
+            "text": "귀",
+            "romanized": "gwi"
+          },
           "letters": {
             "ru": 3,
             "ar": 3,
@@ -1519,6 +1684,7 @@
             "zh-Hant": 2,
             "he": 4,
             "hi": 2,
+            "ko": 1,
             "ja_kana": 2
           }
         },
@@ -1556,6 +1722,10 @@
             "text": "नाक",
             "romanized": "nāk"
           },
+          "ko": {
+            "text": "코",
+            "romanized": "ko"
+          },
           "letters": {
             "ru": 3,
             "ar": 3,
@@ -1563,6 +1733,7 @@
             "zh-Hant": 2,
             "he": 2,
             "hi": 2,
+            "ko": 1,
             "ja_kana": 2
           }
         },
@@ -1600,6 +1771,10 @@
             "text": "मुँह",
             "romanized": "muṁh"
           },
+          "ko": {
+            "text": "입",
+            "romanized": "ip"
+          },
           "letters": {
             "ru": 3,
             "ar": 2,
@@ -1607,6 +1782,7 @@
             "zh-Hant": 1,
             "he": 2,
             "hi": 2,
+            "ko": 1,
             "ja_kana": 2
           }
         },
@@ -1644,6 +1820,10 @@
             "text": "हाथ",
             "romanized": "hāth"
           },
+          "ko": {
+            "text": "손",
+            "romanized": "son"
+          },
           "letters": {
             "ru": 4,
             "ar": 2,
@@ -1651,6 +1831,7 @@
             "zh-Hant": 1,
             "he": 2,
             "hi": 2,
+            "ko": 1,
             "ja_kana": 1
           }
         },
@@ -1689,6 +1870,10 @@
             "text": "पैर",
             "romanized": "pair"
           },
+          "ko": {
+            "text": "발",
+            "romanized": "bal"
+          },
           "letters": {
             "ru": 4,
             "ar": 3,
@@ -1696,6 +1881,7 @@
             "zh-Hant": 1,
             "he": 3,
             "hi": 2,
+            "ko": 1,
             "ja_kana": 2
           }
         },
@@ -1734,6 +1920,10 @@
             "text": "दिल",
             "romanized": "dil"
           },
+          "ko": {
+            "text": "심장",
+            "romanized": "simjang"
+          },
           "letters": {
             "ru": 6,
             "ar": 3,
@@ -1741,6 +1931,7 @@
             "zh-Hant": 2,
             "he": 2,
             "hi": 2,
+            "ko": 2,
             "ja_kana": 4
           }
         },
@@ -1779,6 +1970,10 @@
             "text": "डॉक्टर",
             "romanized": "ḍŏkṭar"
           },
+          "ko": {
+            "text": "의사",
+            "romanized": "uisa"
+          },
           "letters": {
             "ru": 4,
             "ar": 4,
@@ -1786,6 +1981,7 @@
             "zh-Hant": 2,
             "he": 4,
             "hi": 3,
+            "ko": 2,
             "ja_kana": 3
           }
         },
@@ -1824,6 +2020,10 @@
             "text": "दवा",
             "romanized": "davā"
           },
+          "ko": {
+            "text": "약",
+            "romanized": "yak"
+          },
           "letters": {
             "ru": 9,
             "ar": 4,
@@ -1831,6 +2031,7 @@
             "zh-Hant": 1,
             "he": 5,
             "hi": 2,
+            "ko": 1,
             "ja_kana": 3
           }
         }
@@ -1880,6 +2081,10 @@
             "text": "पेड़",
             "romanized": "peṛ"
           },
+          "ko": {
+            "text": "나무",
+            "romanized": "namu"
+          },
           "letters": {
             "ru": 6,
             "ar": 4,
@@ -1887,6 +2092,7 @@
             "zh-Hant": 1,
             "he": 2,
             "hi": 2,
+            "ko": 2,
             "ja_kana": 1
           }
         },
@@ -1924,6 +2130,10 @@
             "text": "फूल",
             "romanized": "phūl"
           },
+          "ko": {
+            "text": "꽃",
+            "romanized": "kkot"
+          },
           "letters": {
             "ru": 6,
             "ar": 4,
@@ -1931,6 +2141,7 @@
             "zh-Hant": 1,
             "he": 3,
             "hi": 2,
+            "ko": 1,
             "ja_kana": 2
           }
         },
@@ -1969,6 +2180,10 @@
             "text": "सूरज",
             "romanized": "sūraj"
           },
+          "ko": {
+            "text": "해",
+            "romanized": "hae"
+          },
           "letters": {
             "ru": 6,
             "ar": 3,
@@ -1976,6 +2191,7 @@
             "zh-Hant": 2,
             "he": 3,
             "hi": 3,
+            "ko": 1,
             "ja_kana": 4
           }
         },
@@ -2013,6 +2229,10 @@
             "text": "चाँद",
             "romanized": "cāṁd"
           },
+          "ko": {
+            "text": "달",
+            "romanized": "dal"
+          },
           "letters": {
             "ru": 4,
             "ar": 3,
@@ -2020,6 +2240,7 @@
             "zh-Hant": 2,
             "he": 3,
             "hi": 2,
+            "ko": 1,
             "ja_kana": 2
           }
         },
@@ -2057,6 +2278,10 @@
             "text": "तारा",
             "romanized": "tārā"
           },
+          "ko": {
+            "text": "별",
+            "romanized": "byeol"
+          },
           "letters": {
             "ru": 6,
             "ar": 4,
@@ -2064,6 +2289,7 @@
             "zh-Hant": 2,
             "he": 4,
             "hi": 2,
+            "ko": 1,
             "ja_kana": 2
           }
         },
@@ -2101,6 +2327,10 @@
             "text": "पहाड़",
             "romanized": "pahāṛ"
           },
+          "ko": {
+            "text": "산",
+            "romanized": "san"
+          },
           "letters": {
             "ru": 4,
             "ar": 3,
@@ -2108,6 +2338,7 @@
             "zh-Hant": 1,
             "he": 2,
             "hi": 3,
+            "ko": 1,
             "ja_kana": 2
           }
         },
@@ -2145,6 +2376,10 @@
             "text": "नदी",
             "romanized": "nadī"
           },
+          "ko": {
+            "text": "강",
+            "romanized": "gang"
+          },
           "letters": {
             "ru": 4,
             "ar": 3,
@@ -2152,6 +2387,7 @@
             "zh-Hant": 1,
             "he": 3,
             "hi": 2,
+            "ko": 1,
             "ja_kana": 2
           }
         },
@@ -2189,6 +2425,10 @@
             "text": "समुद्र",
             "romanized": "samudr"
           },
+          "ko": {
+            "text": "바다",
+            "romanized": "bada"
+          },
           "letters": {
             "ru": 4,
             "ar": 3,
@@ -2196,6 +2436,7 @@
             "zh-Hant": 1,
             "he": 2,
             "hi": 3,
+            "ko": 2,
             "ja_kana": 2
           }
         },
@@ -2234,6 +2475,10 @@
             "text": "पत्थर",
             "romanized": "patthar"
           },
+          "ko": {
+            "text": "돌",
+            "romanized": "dol"
+          },
           "letters": {
             "ru": 6,
             "ar": 3,
@@ -2241,6 +2486,7 @@
             "zh-Hant": 2,
             "he": 3,
             "hi": 3,
+            "ko": 1,
             "ja_kana": 2
           }
         },
@@ -2278,6 +2524,10 @@
             "text": "आसमान",
             "romanized": "āsmān"
           },
+          "ko": {
+            "text": "하늘",
+            "romanized": "haneul"
+          },
           "letters": {
             "ru": 4,
             "ar": 4,
@@ -2285,6 +2535,7 @@
             "zh-Hant": 2,
             "he": 5,
             "hi": 4,
+            "ko": 2,
             "ja_kana": 2
           }
         }
@@ -2333,6 +2584,10 @@
             "text": "कुत्ता",
             "romanized": "kuttā"
           },
+          "ko": {
+            "text": "개",
+            "romanized": "gae"
+          },
           "letters": {
             "ru": 6,
             "ar": 3,
@@ -2340,6 +2595,7 @@
             "zh-Hant": 1,
             "he": 3,
             "hi": 2,
+            "ko": 1,
             "ja_kana": 2
           }
         },
@@ -2378,6 +2634,10 @@
             "text": "बिल्ली",
             "romanized": "billī"
           },
+          "ko": {
+            "text": "고양이",
+            "romanized": "goyangi"
+          },
           "letters": {
             "ru": 5,
             "ar": 3,
@@ -2385,6 +2645,7 @@
             "zh-Hant": 1,
             "he": 4,
             "hi": 2,
+            "ko": 3,
             "ja_kana": 2
           }
         },
@@ -2423,6 +2684,10 @@
             "text": "चिड़िया",
             "romanized": "ciṛiyā"
           },
+          "ko": {
+            "text": "새",
+            "romanized": "sae"
+          },
           "letters": {
             "ru": 5,
             "ar": 4,
@@ -2430,6 +2695,7 @@
             "zh-Hant": 1,
             "he": 5,
             "hi": 3,
+            "ko": 1,
             "ja_kana": 2
           }
         },
@@ -2468,6 +2734,10 @@
             "text": "मछली",
             "romanized": "machlī"
           },
+          "ko": {
+            "text": "물고기",
+            "romanized": "mulgogi"
+          },
           "letters": {
             "ru": 4,
             "ar": 4,
@@ -2475,6 +2745,7 @@
             "zh-Hant": 1,
             "he": 2,
             "hi": 3,
+            "ko": 3,
             "ja_kana": 3
           }
         },
@@ -2513,6 +2784,10 @@
             "text": "घोड़ा",
             "romanized": "ghoṛā"
           },
+          "ko": {
+            "text": "말",
+            "romanized": "mal"
+          },
           "letters": {
             "ru": 6,
             "ar": 4,
@@ -2520,6 +2795,7 @@
             "zh-Hant": 1,
             "he": 3,
             "hi": 2,
+            "ko": 1,
             "ja_kana": 2
           }
         },
@@ -2557,6 +2833,10 @@
             "text": "गाय",
             "romanized": "gāy"
           },
+          "ko": {
+            "text": "소",
+            "romanized": "so"
+          },
           "letters": {
             "ru": 6,
             "ar": 4,
@@ -2564,6 +2844,7 @@
             "zh-Hant": 1,
             "he": 3,
             "hi": 2,
+            "ko": 1,
             "ja_kana": 2
           }
         },
@@ -2601,6 +2882,10 @@
             "text": "भेड़",
             "romanized": "bheṛ"
           },
+          "ko": {
+            "text": "양",
+            "romanized": "yang"
+          },
           "letters": {
             "ru": 4,
             "ar": 4,
@@ -2608,6 +2893,7 @@
             "zh-Hant": 1,
             "he": 3,
             "hi": 2,
+            "ko": 1,
             "ja_kana": 3
           }
         },
@@ -2645,6 +2931,10 @@
             "text": "चूहा",
             "romanized": "cūhā"
           },
+          "ko": {
+            "text": "쥐",
+            "romanized": "jwi"
+          },
           "letters": {
             "ru": 4,
             "ar": 3,
@@ -2652,6 +2942,7 @@
             "zh-Hant": 2,
             "he": 4,
             "hi": 2,
+            "ko": 1,
             "ja_kana": 3
           }
         },
@@ -2689,6 +2980,10 @@
             "text": "भालू",
             "romanized": "bhālū"
           },
+          "ko": {
+            "text": "곰",
+            "romanized": "gom"
+          },
           "letters": {
             "ru": 7,
             "ar": 2,
@@ -2696,6 +2991,7 @@
             "zh-Hant": 1,
             "he": 3,
             "hi": 2,
+            "ko": 1,
             "ja_kana": 2
           }
         },
@@ -2734,6 +3030,10 @@
             "text": "शेर",
             "romanized": "śer"
           },
+          "ko": {
+            "text": "사자",
+            "romanized": "saja"
+          },
           "letters": {
             "ru": 3,
             "ar": 3,
@@ -2741,6 +3041,7 @@
             "zh-Hant": 2,
             "he": 4,
             "hi": 2,
+            "ko": 2,
             "ja_kana": 4
           }
         }
@@ -2790,6 +3091,10 @@
             "text": "लाल",
             "romanized": "lāl"
           },
+          "ko": {
+            "text": "빨간색",
+            "romanized": "ppalgansaek"
+          },
           "letters": {
             "ru": 7,
             "ar": 4,
@@ -2797,6 +3102,7 @@
             "zh-Hant": 2,
             "he": 4,
             "hi": 2,
+            "ko": 3,
             "ja_kana": 2
           }
         },
@@ -2835,6 +3141,10 @@
             "text": "नीला",
             "romanized": "nīlā"
           },
+          "ko": {
+            "text": "파란색",
+            "romanized": "paransaek"
+          },
           "letters": {
             "ru": 5,
             "ar": 4,
@@ -2842,6 +3152,7 @@
             "zh-Hant": 2,
             "he": 4,
             "hi": 2,
+            "ko": 3,
             "ja_kana": 2
           }
         },
@@ -2880,6 +3191,10 @@
             "text": "हरा",
             "romanized": "harā"
           },
+          "ko": {
+            "text": "초록색",
+            "romanized": "choroksaek"
+          },
           "letters": {
             "ru": 7,
             "ar": 4,
@@ -2887,6 +3202,7 @@
             "zh-Hant": 2,
             "he": 4,
             "hi": 2,
+            "ko": 3,
             "ja_kana": 3
           }
         },
@@ -2925,6 +3241,10 @@
             "text": "पीला",
             "romanized": "pīlā"
           },
+          "ko": {
+            "text": "노란색",
+            "romanized": "noransaek"
+          },
           "letters": {
             "ru": 6,
             "ar": 4,
@@ -2932,6 +3252,7 @@
             "zh-Hant": 2,
             "he": 4,
             "hi": 2,
+            "ko": 3,
             "ja_kana": 3
           }
         },
@@ -2969,6 +3290,10 @@
             "text": "सफ़ेद",
             "romanized": "safed"
           },
+          "ko": {
+            "text": "흰색",
+            "romanized": "huinsaek"
+          },
           "letters": {
             "ru": 5,
             "ar": 4,
@@ -2976,6 +3301,7 @@
             "zh-Hant": 2,
             "he": 3,
             "hi": 3,
+            "ko": 2,
             "ja_kana": 2
           }
         },
@@ -3013,6 +3339,10 @@
             "text": "काला",
             "romanized": "kālā"
           },
+          "ko": {
+            "text": "검은색",
+            "romanized": "geomeunsaek"
+          },
           "letters": {
             "ru": 6,
             "ar": 4,
@@ -3020,6 +3350,7 @@
             "zh-Hant": 2,
             "he": 4,
             "hi": 2,
+            "ko": 3,
             "ja_kana": 2
           }
         },
@@ -3058,6 +3389,10 @@
             "text": "गोला",
             "romanized": "golā"
           },
+          "ko": {
+            "text": "동그라미",
+            "romanized": "donggeurami"
+          },
           "letters": {
             "ru": 4,
             "ar": 5,
@@ -3065,6 +3400,7 @@
             "zh-Hant": 1,
             "he": 5,
             "hi": 2,
+            "ko": 4,
             "ja_kana": 2
           }
         },
@@ -3102,6 +3438,10 @@
             "text": "वर्ग",
             "romanized": "varg"
           },
+          "ko": {
+            "text": "네모",
+            "romanized": "nemo"
+          },
           "letters": {
             "ru": 7,
             "ar": 4,
@@ -3109,6 +3449,7 @@
             "zh-Hant": 3,
             "he": 5,
             "hi": 2,
+            "ko": 2,
             "ja_kana": 3
           }
         },
@@ -3146,6 +3487,10 @@
             "text": "त्रिभुज",
             "romanized": "tribhuj"
           },
+          "ko": {
+            "text": "세모",
+            "romanized": "semo"
+          },
           "letters": {
             "ru": 11,
             "ar": 4,
@@ -3153,6 +3498,7 @@
             "zh-Hant": 3,
             "he": 5,
             "hi": 3,
+            "ko": 2,
             "ja_kana": 4
           }
         },
@@ -3191,6 +3537,10 @@
             "text": "रेखा",
             "romanized": "rekhā"
           },
+          "ko": {
+            "text": "선",
+            "romanized": "seon"
+          },
           "letters": {
             "ru": 5,
             "ar": 2,
@@ -3198,6 +3548,7 @@
             "zh-Hant": 1,
             "he": 2,
             "hi": 2,
+            "ko": 1,
             "ja_kana": 2
           }
         }
@@ -3246,6 +3597,10 @@
             "text": "शून्य",
             "romanized": "śūnya"
           },
+          "ko": {
+            "text": "영",
+            "romanized": "yeong"
+          },
           "letters": {
             "ru": 4,
             "ar": 3,
@@ -3253,6 +3608,7 @@
             "zh-Hant": 1,
             "he": 3,
             "hi": 2,
+            "ko": 1,
             "ja_kana": 2
           }
         },
@@ -3290,6 +3646,10 @@
             "text": "एक",
             "romanized": "ek"
           },
+          "ko": {
+            "text": "하나",
+            "romanized": "hana"
+          },
           "letters": {
             "ru": 4,
             "ar": 4,
@@ -3297,6 +3657,7 @@
             "zh-Hant": 1,
             "he": 3,
             "hi": 2,
+            "ko": 2,
             "ja_kana": 2
           }
         },
@@ -3334,6 +3695,10 @@
             "text": "दो",
             "romanized": "do"
           },
+          "ko": {
+            "text": "둘",
+            "romanized": "dul"
+          },
           "letters": {
             "ru": 3,
             "ar": 5,
@@ -3341,6 +3706,7 @@
             "zh-Hant": 1,
             "he": 5,
             "hi": 1,
+            "ko": 1,
             "ja_kana": 1
           }
         },
@@ -3378,6 +3744,10 @@
             "text": "तीन",
             "romanized": "tīn"
           },
+          "ko": {
+            "text": "셋",
+            "romanized": "set"
+          },
           "letters": {
             "ru": 3,
             "ar": 5,
@@ -3385,6 +3755,7 @@
             "zh-Hant": 1,
             "he": 4,
             "hi": 2,
+            "ko": 1,
             "ja_kana": 2
           }
         },
@@ -3422,6 +3793,10 @@
             "text": "चार",
             "romanized": "cār"
           },
+          "ko": {
+            "text": "넷",
+            "romanized": "net"
+          },
           "letters": {
             "ru": 6,
             "ar": 5,
@@ -3429,6 +3804,7 @@
             "zh-Hant": 1,
             "he": 4,
             "hi": 2,
+            "ko": 1,
             "ja_kana": 2
           }
         },
@@ -3466,6 +3842,10 @@
             "text": "पाँच",
             "romanized": "pāṁc"
           },
+          "ko": {
+            "text": "다섯",
+            "romanized": "daseot"
+          },
           "letters": {
             "ru": 4,
             "ar": 4,
@@ -3473,6 +3853,7 @@
             "zh-Hant": 1,
             "he": 3,
             "hi": 2,
+            "ko": 2,
             "ja_kana": 1
           }
         },
@@ -3510,6 +3891,10 @@
             "text": "छह",
             "romanized": "chah"
           },
+          "ko": {
+            "text": "여섯",
+            "romanized": "yeoseot"
+          },
           "letters": {
             "ru": 5,
             "ar": 3,
@@ -3517,6 +3902,7 @@
             "zh-Hant": 1,
             "he": 2,
             "hi": 2,
+            "ko": 2,
             "ja_kana": 2
           }
         },
@@ -3554,6 +3940,10 @@
             "text": "सात",
             "romanized": "sāt"
           },
+          "ko": {
+            "text": "일곱",
+            "romanized": "ilgop"
+          },
           "letters": {
             "ru": 4,
             "ar": 4,
@@ -3561,6 +3951,7 @@
             "zh-Hant": 1,
             "he": 3,
             "hi": 2,
+            "ko": 2,
             "ja_kana": 2
           }
         },
@@ -3598,6 +3989,10 @@
             "text": "आठ",
             "romanized": "āṭh"
           },
+          "ko": {
+            "text": "여덟",
+            "romanized": "yeodeol"
+          },
           "letters": {
             "ru": 6,
             "ar": 6,
@@ -3605,6 +4000,7 @@
             "zh-Hant": 1,
             "he": 5,
             "hi": 2,
+            "ko": 2,
             "ja_kana": 2
           }
         },
@@ -3642,6 +4038,10 @@
             "text": "दस",
             "romanized": "das"
           },
+          "ko": {
+            "text": "열",
+            "romanized": "yeol"
+          },
           "letters": {
             "ru": 6,
             "ar": 4,
@@ -3649,6 +4049,7 @@
             "zh-Hant": 1,
             "he": 3,
             "hi": 2,
+            "ko": 1,
             "ja_kana": 3
           }
         }
@@ -3697,6 +4098,10 @@
             "text": "दिन",
             "romanized": "din"
           },
+          "ko": {
+            "text": "날",
+            "romanized": "nal"
+          },
           "letters": {
             "ru": 4,
             "ar": 3,
@@ -3704,6 +4109,7 @@
             "zh-Hant": 1,
             "he": 3,
             "hi": 2,
+            "ko": 1,
             "ja_kana": 1
           }
         },
@@ -3741,6 +4147,10 @@
             "text": "रात",
             "romanized": "rāt"
           },
+          "ko": {
+            "text": "밤",
+            "romanized": "bam"
+          },
           "letters": {
             "ru": 4,
             "ar": 3,
@@ -3748,6 +4158,7 @@
             "zh-Hant": 2,
             "he": 4,
             "hi": 2,
+            "ko": 1,
             "ja_kana": 2
           }
         },
@@ -3785,6 +4196,10 @@
             "text": "हफ़्ता",
             "romanized": "haftā"
           },
+          "ko": {
+            "text": "주",
+            "romanized": "ju"
+          },
           "letters": {
             "ru": 6,
             "ar": 5,
@@ -3792,6 +4207,7 @@
             "zh-Hant": 2,
             "he": 4,
             "hi": 2,
+            "ko": 1,
             "ja_kana": 3
           }
         },
@@ -3829,6 +4245,10 @@
             "text": "महीना",
             "romanized": "mahīnā"
           },
+          "ko": {
+            "text": "달",
+            "romanized": "dal"
+          },
           "letters": {
             "ru": 5,
             "ar": 3,
@@ -3836,6 +4256,7 @@
             "zh-Hant": 1,
             "he": 4,
             "hi": 3,
+            "ko": 1,
             "ja_kana": 2
           }
         },
@@ -3873,6 +4294,10 @@
             "text": "साल",
             "romanized": "sāl"
           },
+          "ko": {
+            "text": "해",
+            "romanized": "hae"
+          },
           "letters": {
             "ru": 3,
             "ar": 3,
@@ -3880,6 +4305,7 @@
             "zh-Hant": 1,
             "he": 3,
             "hi": 2,
+            "ko": 1,
             "ja_kana": 2
           }
         },
@@ -3917,6 +4343,10 @@
             "text": "आज",
             "romanized": "āj"
           },
+          "ko": {
+            "text": "오늘",
+            "romanized": "oneul"
+          },
           "letters": {
             "ru": 7,
             "ar": 5,
@@ -3924,6 +4354,7 @@
             "zh-Hant": 2,
             "he": 4,
             "hi": 2,
+            "ko": 2,
             "ja_kana": 3
           }
         },
@@ -3961,6 +4392,10 @@
             "text": "कल",
             "romanized": "kal"
           },
+          "ko": {
+            "text": "내일",
+            "romanized": "naeil"
+          },
           "letters": {
             "ru": 6,
             "ar": 3,
@@ -3968,6 +4403,7 @@
             "zh-Hant": 2,
             "he": 3,
             "hi": 2,
+            "ko": 2,
             "ja_kana": 3
           }
         },
@@ -4005,6 +4441,10 @@
             "text": "सुबह",
             "romanized": "subah"
           },
+          "ko": {
+            "text": "아침",
+            "romanized": "achim"
+          },
           "letters": {
             "ru": 4,
             "ar": 4,
@@ -4012,6 +4452,7 @@
             "zh-Hant": 2,
             "he": 4,
             "hi": 3,
+            "ko": 2,
             "ja_kana": 2
           }
         },
@@ -4050,6 +4491,10 @@
             "text": "घंटा",
             "romanized": "ghaṇṭā"
           },
+          "ko": {
+            "text": "시간",
+            "romanized": "sigan"
+          },
           "letters": {
             "ru": 3,
             "ar": 4,
@@ -4057,6 +4502,7 @@
             "zh-Hant": 2,
             "he": 3,
             "hi": 2,
+            "ko": 2,
             "ja_kana": 3
           }
         },
@@ -4095,6 +4541,10 @@
             "text": "कैलेंडर",
             "romanized": "kailenḍar"
           },
+          "ko": {
+            "text": "달력",
+            "romanized": "dallyeok"
+          },
           "letters": {
             "ru": 9,
             "ar": 5,
@@ -4102,6 +4552,7 @@
             "zh-Hant": 2,
             "he": 6,
             "hi": 4,
+            "ko": 2,
             "ja_kana": 5
           }
         }
@@ -4150,6 +4601,10 @@
             "text": "शहर",
             "romanized": "śahar"
           },
+          "ko": {
+            "text": "도시",
+            "romanized": "dosi"
+          },
           "letters": {
             "ru": 5,
             "ar": 5,
@@ -4157,6 +4612,7 @@
             "zh-Hant": 2,
             "he": 3,
             "hi": 3,
+            "ko": 2,
             "ja_kana": 2
           }
         },
@@ -4194,6 +4650,10 @@
             "text": "सड़क",
             "romanized": "saṛak"
           },
+          "ko": {
+            "text": "거리",
+            "romanized": "geori"
+          },
           "letters": {
             "ru": 5,
             "ar": 4,
@@ -4201,6 +4661,7 @@
             "zh-Hant": 1,
             "he": 4,
             "hi": 3,
+            "ko": 2,
             "ja_kana": 3
           }
         },
@@ -4239,6 +4700,10 @@
             "text": "गाड़ी",
             "romanized": "gāṛī"
           },
+          "ko": {
+            "text": "자동차",
+            "romanized": "jadongcha"
+          },
           "letters": {
             "ru": 6,
             "ar": 5,
@@ -4246,6 +4711,7 @@
             "zh-Hant": 2,
             "he": 6,
             "hi": 2,
+            "ko": 3,
             "ja_kana": 3
           }
         },
@@ -4284,6 +4750,10 @@
             "text": "ट्रेन",
             "romanized": "ṭren"
           },
+          "ko": {
+            "text": "기차",
+            "romanized": "gicha"
+          },
           "letters": {
             "ru": 5,
             "ar": 4,
@@ -4291,6 +4761,7 @@
             "zh-Hant": 2,
             "he": 4,
             "hi": 2,
+            "ko": 2,
             "ja_kana": 4
           }
         },
@@ -4329,6 +4800,10 @@
             "text": "हवाई जहाज़",
             "romanized": "havāī jahāz"
           },
+          "ko": {
+            "text": "비행기",
+            "romanized": "bihaenggi"
+          },
           "letters": {
             "ru": 7,
             "ar": 5,
@@ -4336,6 +4811,7 @@
             "zh-Hant": 2,
             "he": 4,
             "hi": 6,
+            "ko": 3,
             "ja_kana": 4
           }
         },
@@ -4374,6 +4850,10 @@
             "text": "नक़्शा",
             "romanized": "naqśā"
           },
+          "ko": {
+            "text": "지도",
+            "romanized": "jido"
+          },
           "letters": {
             "ru": 5,
             "ar": 5,
@@ -4381,6 +4861,7 @@
             "zh-Hant": 2,
             "he": 3,
             "hi": 2,
+            "ko": 2,
             "ja_kana": 2
           }
         },
@@ -4419,6 +4900,10 @@
             "text": "होटल",
             "romanized": "hoṭal"
           },
+          "ko": {
+            "text": "호텔",
+            "romanized": "hotel"
+          },
           "letters": {
             "ru": 9,
             "ar": 4,
@@ -4426,6 +4911,7 @@
             "zh-Hant": 2,
             "he": 4,
             "hi": 3,
+            "ko": 2,
             "ja_kana": 3
           }
         },
@@ -4464,6 +4950,10 @@
             "text": "हवाई अड्डा",
             "romanized": "havāī aḍḍā"
           },
+          "ko": {
+            "text": "공항",
+            "romanized": "gonghang"
+          },
           "letters": {
             "ru": 8,
             "ar": 4,
@@ -4471,6 +4961,7 @@
             "zh-Hant": 2,
             "he": 8,
             "hi": 5,
+            "ko": 2,
             "ja_kana": 4
           }
         },
@@ -4509,6 +5000,10 @@
             "text": "पुल",
             "romanized": "pul"
           },
+          "ko": {
+            "text": "다리",
+            "romanized": "dari"
+          },
           "letters": {
             "ru": 4,
             "ar": 3,
@@ -4516,6 +5011,7 @@
             "zh-Hant": 1,
             "he": 3,
             "hi": 2,
+            "ko": 2,
             "ja_kana": 2
           }
         },
@@ -4553,6 +5049,10 @@
             "text": "टिकट",
             "romanized": "ṭikaṭ"
           },
+          "ko": {
+            "text": "표",
+            "romanized": "pyo"
+          },
           "letters": {
             "ru": 5,
             "ar": 5,
@@ -4560,6 +5060,7 @@
             "zh-Hant": 1,
             "he": 5,
             "hi": 3,
+            "ko": 1,
             "ja_kana": 3
           }
         }
@@ -4608,6 +5109,10 @@
             "text": "काम",
             "romanized": "kām"
           },
+          "ko": {
+            "text": "일",
+            "romanized": "il"
+          },
           "letters": {
             "ru": 6,
             "ar": 3,
@@ -4615,6 +5120,7 @@
             "zh-Hant": 2,
             "he": 5,
             "hi": 2,
+            "ko": 1,
             "ja_kana": 3
           }
         },
@@ -4653,6 +5159,10 @@
             "text": "दफ़्तर",
             "romanized": "daftar"
           },
+          "ko": {
+            "text": "사무실",
+            "romanized": "samusil"
+          },
           "letters": {
             "ru": 4,
             "ar": 4,
@@ -4660,6 +5170,7 @@
             "zh-Hant": 3,
             "he": 4,
             "hi": 3,
+            "ko": 3,
             "ja_kana": 4
           }
         },
@@ -4698,6 +5209,10 @@
             "text": "पैसा",
             "romanized": "paisā"
           },
+          "ko": {
+            "text": "돈",
+            "romanized": "don"
+          },
           "letters": {
             "ru": 6,
             "ar": 3,
@@ -4705,6 +5220,7 @@
             "zh-Hant": 1,
             "he": 3,
             "hi": 2,
+            "ko": 1,
             "ja_kana": 3
           }
         },
@@ -4743,6 +5259,10 @@
             "text": "कंप्यूटर",
             "romanized": "kampyūṭar"
           },
+          "ko": {
+            "text": "컴퓨터",
+            "romanized": "keompyuteo"
+          },
           "letters": {
             "ru": 9,
             "ar": 5,
@@ -4750,6 +5270,7 @@
             "zh-Hant": 2,
             "he": 4,
             "hi": 4,
+            "ko": 3,
             "ja_kana": 4
           }
         },
@@ -4788,6 +5309,10 @@
             "text": "फ़ोन",
             "romanized": "fon"
           },
+          "ko": {
+            "text": "전화",
+            "romanized": "jeonhwa"
+          },
           "letters": {
             "ru": 7,
             "ar": 4,
@@ -4795,6 +5320,7 @@
             "zh-Hant": 2,
             "he": 5,
             "hi": 2,
+            "ko": 2,
             "ja_kana": 3
           }
         },
@@ -4833,6 +5359,10 @@
             "text": "बैठक",
             "romanized": "baiṭhak"
           },
+          "ko": {
+            "text": "회의",
+            "romanized": "hoeui"
+          },
           "letters": {
             "ru": 7,
             "ar": 6,
@@ -4840,6 +5370,7 @@
             "zh-Hant": 2,
             "he": 5,
             "hi": 3,
+            "ko": 2,
             "ja_kana": 3
           }
         },
@@ -4878,6 +5409,10 @@
             "text": "मालिक",
             "romanized": "mālik"
           },
+          "ko": {
+            "text": "상사",
+            "romanized": "sangsa"
+          },
           "letters": {
             "ru": 9,
             "ar": 4,
@@ -4885,6 +5420,7 @@
             "zh-Hant": 2,
             "he": 3,
             "hi": 3,
+            "ko": 2,
             "ja_kana": 4
           }
         },
@@ -4923,6 +5459,10 @@
             "text": "किसान",
             "romanized": "kisān"
           },
+          "ko": {
+            "text": "농부",
+            "romanized": "nongbu"
+          },
           "letters": {
             "ru": 6,
             "ar": 5,
@@ -4930,6 +5470,7 @@
             "zh-Hant": 2,
             "he": 5,
             "hi": 3,
+            "ko": 2,
             "ja_kana": 3
           }
         },
@@ -4967,6 +5508,10 @@
             "text": "दुकान",
             "romanized": "dukān"
           },
+          "ko": {
+            "text": "가게",
+            "romanized": "gage"
+          },
           "letters": {
             "ru": 7,
             "ar": 4,
@@ -4974,6 +5519,7 @@
             "zh-Hant": 2,
             "he": 4,
             "hi": 3,
+            "ko": 2,
             "ja_kana": 2
           }
         },
@@ -5012,6 +5558,10 @@
             "text": "काग़ज़",
             "romanized": "kāġaz"
           },
+          "ko": {
+            "text": "종이",
+            "romanized": "jongi"
+          },
           "letters": {
             "ru": 6,
             "ar": 3,
@@ -5019,6 +5569,7 @@
             "zh-Hant": 1,
             "he": 4,
             "hi": 3,
+            "ko": 2,
             "ja_kana": 2
           }
         }
@@ -5068,6 +5619,10 @@
             "text": "स्कूल",
             "romanized": "skūl"
           },
+          "ko": {
+            "text": "학교",
+            "romanized": "hakgyo"
+          },
           "letters": {
             "ru": 5,
             "ar": 5,
@@ -5075,6 +5630,7 @@
             "zh-Hant": 2,
             "he": 6,
             "hi": 2,
+            "ko": 2,
             "ja_kana": 4
           }
         },
@@ -5113,6 +5669,10 @@
             "text": "शिक्षक",
             "romanized": "śikṣak"
           },
+          "ko": {
+            "text": "선생님",
+            "romanized": "seonsaengnim"
+          },
           "letters": {
             "ru": 7,
             "ar": 4,
@@ -5120,6 +5680,7 @@
             "zh-Hant": 2,
             "he": 4,
             "hi": 3,
+            "ko": 3,
             "ja_kana": 4
           }
         },
@@ -5158,6 +5719,10 @@
             "text": "छात्र",
             "romanized": "chātr"
           },
+          "ko": {
+            "text": "학생",
+            "romanized": "haksaeng"
+          },
           "letters": {
             "ru": 6,
             "ar": 4,
@@ -5165,6 +5730,7 @@
             "zh-Hant": 2,
             "he": 5,
             "hi": 2,
+            "ko": 2,
             "ja_kana": 4
           }
         },
@@ -5203,6 +5769,10 @@
             "text": "किताब",
             "romanized": "kitāb"
           },
+          "ko": {
+            "text": "책",
+            "romanized": "chaek"
+          },
           "letters": {
             "ru": 5,
             "ar": 4,
@@ -5210,6 +5780,7 @@
             "zh-Hant": 1,
             "he": 3,
             "hi": 3,
+            "ko": 1,
             "ja_kana": 2
           }
         },
@@ -5248,6 +5819,10 @@
             "text": "क़लम",
             "romanized": "qalam"
           },
+          "ko": {
+            "text": "펜",
+            "romanized": "pen"
+          },
           "letters": {
             "ru": 5,
             "ar": 3,
@@ -5255,6 +5830,7 @@
             "zh-Hant": 1,
             "he": 2,
             "hi": 3,
+            "ko": 1,
             "ja_kana": 2
           }
         },
@@ -5292,6 +5868,10 @@
             "text": "अक्षर",
             "romanized": "akṣar"
           },
+          "ko": {
+            "text": "글자",
+            "romanized": "geulja"
+          },
           "letters": {
             "ru": 5,
             "ar": 3,
@@ -5299,6 +5879,7 @@
             "zh-Hant": 2,
             "he": 3,
             "hi": 3,
+            "ko": 2,
             "ja_kana": 2
           }
         },
@@ -5337,6 +5918,10 @@
             "text": "संख्या",
             "romanized": "saṅkhyā"
           },
+          "ko": {
+            "text": "숫자",
+            "romanized": "sutja"
+          },
           "letters": {
             "ru": 5,
             "ar": 3,
@@ -5344,6 +5929,7 @@
             "zh-Hant": 2,
             "he": 4,
             "hi": 2,
+            "ko": 2,
             "ja_kana": 3
           }
         },
@@ -5382,6 +5968,10 @@
             "text": "सवाल",
             "romanized": "savāl"
           },
+          "ko": {
+            "text": "질문",
+            "romanized": "jilmun"
+          },
           "letters": {
             "ru": 6,
             "ar": 4,
@@ -5389,6 +5979,7 @@
             "zh-Hant": 2,
             "he": 4,
             "hi": 3,
+            "ko": 2,
             "ja_kana": 4
           }
         },
@@ -5427,6 +6018,10 @@
             "text": "विज्ञान",
             "romanized": "vijñān"
           },
+          "ko": {
+            "text": "과학",
+            "romanized": "gwahak"
+          },
           "letters": {
             "ru": 5,
             "ar": 3,
@@ -5434,6 +6029,7 @@
             "zh-Hant": 2,
             "he": 3,
             "hi": 3,
+            "ko": 2,
             "ja_kana": 3
           }
         },
@@ -5472,6 +6068,10 @@
             "text": "पाठ",
             "romanized": "pāṭh"
           },
+          "ko": {
+            "text": "수업",
+            "romanized": "sueop"
+          },
           "letters": {
             "ru": 4,
             "ar": 3,
@@ -5479,6 +6079,7 @@
             "zh-Hant": 1,
             "he": 5,
             "hi": 2,
+            "ko": 2,
             "ja_kana": 5
           }
         }
@@ -5528,6 +6129,10 @@
             "text": "ख़ुश",
             "romanized": "khuś"
           },
+          "ko": {
+            "text": "행복하다",
+            "romanized": "haengbokada"
+          },
           "letters": {
             "ru": 10,
             "ar": 4,
@@ -5535,6 +6140,7 @@
             "zh-Hant": 2,
             "he": 3,
             "hi": 2,
+            "ko": 4,
             "ja_kana": 4
           }
         },
@@ -5573,6 +6179,10 @@
             "text": "उदास",
             "romanized": "udās"
           },
+          "ko": {
+            "text": "슬프다",
+            "romanized": "seulpeuda"
+          },
           "letters": {
             "ru": 8,
             "ar": 4,
@@ -5580,6 +6190,7 @@
             "zh-Hant": 2,
             "he": 4,
             "hi": 3,
+            "ko": 3,
             "ja_kana": 4
           }
         },
@@ -5618,6 +6229,10 @@
             "text": "प्यार",
             "romanized": "pyār"
           },
+          "ko": {
+            "text": "사랑",
+            "romanized": "sarang"
+          },
           "letters": {
             "ru": 6,
             "ar": 2,
@@ -5625,6 +6240,7 @@
             "zh-Hant": 1,
             "he": 4,
             "hi": 2,
+            "ko": 2,
             "ja_kana": 2
           }
         },
@@ -5662,6 +6278,10 @@
             "text": "डर",
             "romanized": "ḍar"
           },
+          "ko": {
+            "text": "두려움",
+            "romanized": "duryeoum"
+          },
           "letters": {
             "ru": 5,
             "ar": 3,
@@ -5669,6 +6289,7 @@
             "zh-Hant": 2,
             "he": 3,
             "hi": 2,
+            "ko": 3,
             "ja_kana": 4
           }
         },
@@ -5707,6 +6328,10 @@
             "text": "नाराज़",
             "romanized": "nārāz"
           },
+          "ko": {
+            "text": "화나다",
+            "romanized": "hwanada"
+          },
           "letters": {
             "ru": 8,
             "ar": 4,
@@ -5714,6 +6339,7 @@
             "zh-Hant": 2,
             "he": 4,
             "hi": 3,
+            "ko": 3,
             "ja_kana": 4
           }
         },
@@ -5751,6 +6377,10 @@
             "text": "थका",
             "romanized": "thakā"
           },
+          "ko": {
+            "text": "피곤하다",
+            "romanized": "pigonhada"
+          },
           "letters": {
             "ru": 7,
             "ar": 4,
@@ -5758,6 +6388,7 @@
             "zh-Hant": 1,
             "he": 4,
             "hi": 2,
+            "ko": 4,
             "ja_kana": 4
           }
         },
@@ -5796,6 +6427,10 @@
             "text": "शांत",
             "romanized": "śānt"
           },
+          "ko": {
+            "text": "차분하다",
+            "romanized": "chabunhada"
+          },
           "letters": {
             "ru": 9,
             "ar": 4,
@@ -5803,6 +6438,7 @@
             "zh-Hant": 2,
             "he": 4,
             "hi": 2,
+            "ko": 4,
             "ja_kana": 3
           }
         },
@@ -5841,6 +6477,10 @@
             "text": "आश्चर्य",
             "romanized": "āścarya"
           },
+          "ko": {
+            "text": "놀람",
+            "romanized": "nollam"
+          },
           "letters": {
             "ru": 7,
             "ar": 6,
@@ -5848,6 +6488,7 @@
             "zh-Hant": 2,
             "he": 5,
             "hi": 3,
+            "ko": 2,
             "ja_kana": 4
           }
         },
@@ -5885,6 +6526,10 @@
             "text": "आशा",
             "romanized": "āśā"
           },
+          "ko": {
+            "text": "희망",
+            "romanized": "huimang"
+          },
           "letters": {
             "ru": 7,
             "ar": 3,
@@ -5892,6 +6537,7 @@
             "zh-Hant": 2,
             "he": 5,
             "hi": 2,
+            "ko": 2,
             "ja_kana": 3
           }
         },
@@ -5930,6 +6576,10 @@
             "text": "ख़ुशी",
             "romanized": "khuśī"
           },
+          "ko": {
+            "text": "기쁨",
+            "romanized": "gippeum"
+          },
           "letters": {
             "ru": 7,
             "ar": 3,
@@ -5937,6 +6587,7 @@
             "zh-Hant": 2,
             "he": 4,
             "hi": 2,
+            "ko": 2,
             "ja_kana": 4
           }
         }
@@ -5986,6 +6637,10 @@
             "text": "कमीज़",
             "romanized": "kamīz"
           },
+          "ko": {
+            "text": "셔츠",
+            "romanized": "syeocheu"
+          },
           "letters": {
             "ru": 7,
             "ar": 4,
@@ -5993,6 +6648,7 @@
             "zh-Hant": 2,
             "he": 5,
             "hi": 3,
+            "ko": 2,
             "ja_kana": 3
           }
         },
@@ -6031,6 +6687,10 @@
             "text": "पोशाक",
             "romanized": "pośāk"
           },
+          "ko": {
+            "text": "원피스",
+            "romanized": "wonpiseu"
+          },
           "letters": {
             "ru": 6,
             "ar": 5,
@@ -6038,6 +6698,7 @@
             "zh-Hant": 3,
             "he": 4,
             "hi": 3,
+            "ko": 3,
             "ja_kana": 5
           }
         },
@@ -6075,6 +6736,10 @@
             "text": "जूता",
             "romanized": "jūtā"
           },
+          "ko": {
+            "text": "신발",
+            "romanized": "sinbal"
+          },
           "letters": {
             "ru": 7,
             "ar": 4,
@@ -6082,6 +6747,7 @@
             "zh-Hant": 1,
             "he": 3,
             "hi": 2,
+            "ko": 2,
             "ja_kana": 2
           }
         },
@@ -6119,6 +6785,10 @@
             "text": "टोपी",
             "romanized": "ṭopī"
           },
+          "ko": {
+            "text": "모자",
+            "romanized": "moja"
+          },
           "letters": {
             "ru": 5,
             "ar": 4,
@@ -6126,6 +6796,7 @@
             "zh-Hant": 2,
             "he": 4,
             "hi": 2,
+            "ko": 2,
             "ja_kana": 3
           }
         },
@@ -6163,6 +6834,10 @@
             "text": "कोट",
             "romanized": "koṭ"
           },
+          "ko": {
+            "text": "코트",
+            "romanized": "koteu"
+          },
           "letters": {
             "ru": 6,
             "ar": 4,
@@ -6170,6 +6845,7 @@
             "zh-Hant": 2,
             "he": 4,
             "hi": 2,
+            "ko": 2,
             "ja_kana": 3
           }
         },
@@ -6208,6 +6884,10 @@
             "text": "पैंट",
             "romanized": "paiṇṭ"
           },
+          "ko": {
+            "text": "바지",
+            "romanized": "baji"
+          },
           "letters": {
             "ru": 5,
             "ar": 6,
@@ -6215,6 +6895,7 @@
             "zh-Hant": 2,
             "he": 7,
             "hi": 2,
+            "ko": 2,
             "ja_kana": 3
           }
         },
@@ -6253,6 +6934,10 @@
             "text": "मोज़ा",
             "romanized": "mozā"
           },
+          "ko": {
+            "text": "양말",
+            "romanized": "yangmal"
+          },
           "letters": {
             "ru": 5,
             "ar": 4,
@@ -6260,6 +6945,7 @@
             "zh-Hant": 2,
             "he": 3,
             "hi": 2,
+            "ko": 2,
             "ja_kana": 4
           }
         },
@@ -6298,6 +6984,10 @@
             "text": "मफ़लर",
             "romanized": "maflar"
           },
+          "ko": {
+            "text": "목도리",
+            "romanized": "mokdori"
+          },
           "letters": {
             "ru": 4,
             "ar": 4,
@@ -6305,6 +6995,7 @@
             "zh-Hant": 2,
             "he": 4,
             "hi": 4,
+            "ko": 3,
             "ja_kana": 4
           }
         },
@@ -6342,6 +7033,10 @@
             "text": "दस्ताना",
             "romanized": "dastānā"
           },
+          "ko": {
+            "text": "장갑",
+            "romanized": "janggap"
+          },
           "letters": {
             "ru": 8,
             "ar": 4,
@@ -6349,6 +7044,7 @@
             "zh-Hant": 2,
             "he": 4,
             "hi": 3,
+            "ko": 2,
             "ja_kana": 4
           }
         },
@@ -6386,6 +7082,10 @@
             "text": "बटन",
             "romanized": "baṭan"
           },
+          "ko": {
+            "text": "단추",
+            "romanized": "danchu"
+          },
           "letters": {
             "ru": 8,
             "ar": 2,
@@ -6393,6 +7093,7 @@
             "zh-Hant": 2,
             "he": 5,
             "hi": 3,
+            "ko": 2,
             "ja_kana": 3
           }
         }
@@ -6441,6 +7142,10 @@
             "text": "बारिश",
             "romanized": "bāriś"
           },
+          "ko": {
+            "text": "비",
+            "romanized": "bi"
+          },
           "letters": {
             "ru": 5,
             "ar": 3,
@@ -6448,6 +7153,7 @@
             "zh-Hant": 1,
             "he": 3,
             "hi": 3,
+            "ko": 1,
             "ja_kana": 2
           }
         },
@@ -6485,6 +7191,10 @@
             "text": "बर्फ़",
             "romanized": "barf"
           },
+          "ko": {
+            "text": "눈",
+            "romanized": "nun"
+          },
           "letters": {
             "ru": 4,
             "ar": 3,
@@ -6492,6 +7202,7 @@
             "zh-Hant": 1,
             "he": 3,
             "hi": 2,
+            "ko": 1,
             "ja_kana": 2
           }
         },
@@ -6530,6 +7241,10 @@
             "text": "हवा",
             "romanized": "havā"
           },
+          "ko": {
+            "text": "바람",
+            "romanized": "baram"
+          },
           "letters": {
             "ru": 5,
             "ar": 3,
@@ -6537,6 +7252,7 @@
             "zh-Hant": 1,
             "he": 3,
             "hi": 2,
+            "ko": 2,
             "ja_kana": 2
           }
         },
@@ -6575,6 +7291,10 @@
             "text": "बादल",
             "romanized": "bādal"
           },
+          "ko": {
+            "text": "구름",
+            "romanized": "gureum"
+          },
           "letters": {
             "ru": 6,
             "ar": 5,
@@ -6582,6 +7302,7 @@
             "zh-Hant": 1,
             "he": 3,
             "hi": 3,
+            "ko": 2,
             "ja_kana": 2
           }
         },
@@ -6620,6 +7341,10 @@
             "text": "गरम",
             "romanized": "garam"
           },
+          "ko": {
+            "text": "덥다",
+            "romanized": "deopda"
+          },
           "letters": {
             "ru": 6,
             "ar": 3,
@@ -6627,6 +7352,7 @@
             "zh-Hant": 1,
             "he": 2,
             "hi": 3,
+            "ko": 2,
             "ja_kana": 3
           }
         },
@@ -6664,6 +7390,10 @@
             "text": "ठंडा",
             "romanized": "ṭhaṇḍā"
           },
+          "ko": {
+            "text": "춥다",
+            "romanized": "chupda"
+          },
           "letters": {
             "ru": 8,
             "ar": 4,
@@ -6671,6 +7401,7 @@
             "zh-Hant": 1,
             "he": 2,
             "hi": 2,
+            "ko": 2,
             "ja_kana": 3
           }
         },
@@ -6709,6 +7440,10 @@
             "text": "तूफ़ान",
             "romanized": "tūfān"
           },
+          "ko": {
+            "text": "폭풍",
+            "romanized": "pokpung"
+          },
           "letters": {
             "ru": 4,
             "ar": 5,
@@ -6716,6 +7451,7 @@
             "zh-Hant": 3,
             "he": 4,
             "hi": 3,
+            "ko": 2,
             "ja_kana": 3
           }
         },
@@ -6754,6 +7490,10 @@
             "text": "कोहरा",
             "romanized": "koharā"
           },
+          "ko": {
+            "text": "안개",
+            "romanized": "angae"
+          },
           "letters": {
             "ru": 5,
             "ar": 4,
@@ -6761,6 +7501,7 @@
             "zh-Hant": 1,
             "he": 4,
             "hi": 3,
+            "ko": 2,
             "ja_kana": 2
           }
         },
@@ -6798,6 +7539,10 @@
             "text": "इंद्रधनुष",
             "romanized": "indradhanuṣ"
           },
+          "ko": {
+            "text": "무지개",
+            "romanized": "mujigae"
+          },
           "letters": {
             "ru": 6,
             "ar": 6,
@@ -6805,6 +7550,7 @@
             "zh-Hant": 2,
             "he": 3,
             "hi": 5,
+            "ko": 3,
             "ja_kana": 2
           }
         },
@@ -6843,6 +7589,10 @@
             "text": "मौसम",
             "romanized": "mausam"
           },
+          "ko": {
+            "text": "날씨",
+            "romanized": "nalssi"
+          },
           "letters": {
             "ru": 6,
             "ar": 3,
@@ -6850,6 +7600,7 @@
             "zh-Hant": 2,
             "he": 8,
             "hi": 3,
+            "ko": 2,
             "ja_kana": 3
           }
         }
@@ -6898,6 +7649,10 @@
             "text": "खाना",
             "romanized": "khānā"
           },
+          "ko": {
+            "text": "먹다",
+            "romanized": "meokda"
+          },
           "letters": {
             "ru": 4,
             "ar": 3,
@@ -6905,6 +7660,7 @@
             "zh-Hant": 1,
             "he": 5,
             "hi": 2,
+            "ko": 2,
             "ja_kana": 3
           }
         },
@@ -6942,6 +7698,10 @@
             "text": "पीना",
             "romanized": "pīnā"
           },
+          "ko": {
+            "text": "마시다",
+            "romanized": "masida"
+          },
           "letters": {
             "ru": 4,
             "ar": 3,
@@ -6949,6 +7709,7 @@
             "zh-Hant": 1,
             "he": 5,
             "hi": 2,
+            "ko": 3,
             "ja_kana": 2
           }
         },
@@ -6987,6 +7748,10 @@
             "text": "सोना",
             "romanized": "sonā"
           },
+          "ko": {
+            "text": "자다",
+            "romanized": "jada"
+          },
           "letters": {
             "ru": 5,
             "ar": 3,
@@ -6994,6 +7759,7 @@
             "zh-Hant": 2,
             "he": 5,
             "hi": 2,
+            "ko": 2,
             "ja_kana": 2
           }
         },
@@ -7031,6 +7797,10 @@
             "text": "जाना",
             "romanized": "jānā"
           },
+          "ko": {
+            "text": "가다",
+            "romanized": "gada"
+          },
           "letters": {
             "ru": 4,
             "ar": 3,
@@ -7038,6 +7808,7 @@
             "zh-Hant": 1,
             "he": 4,
             "hi": 2,
+            "ko": 2,
             "ja_kana": 2
           }
         },
@@ -7076,6 +7847,10 @@
             "text": "आना",
             "romanized": "ānā"
           },
+          "ko": {
+            "text": "오다",
+            "romanized": "oda"
+          },
           "letters": {
             "ru": 9,
             "ar": 3,
@@ -7083,6 +7858,7 @@
             "zh-Hant": 1,
             "he": 4,
             "hi": 2,
+            "ko": 2,
             "ja_kana": 2
           }
         },
@@ -7120,6 +7896,10 @@
             "text": "देखना",
             "romanized": "dekhnā"
           },
+          "ko": {
+            "text": "보다",
+            "romanized": "boda"
+          },
           "letters": {
             "ru": 6,
             "ar": 3,
@@ -7127,6 +7907,7 @@
             "zh-Hant": 1,
             "he": 5,
             "hi": 3,
+            "ko": 2,
             "ja_kana": 2
           }
         },
@@ -7165,6 +7946,10 @@
             "text": "लिखना",
             "romanized": "likhnā"
           },
+          "ko": {
+            "text": "쓰다",
+            "romanized": "sseuda"
+          },
           "letters": {
             "ru": 6,
             "ar": 3,
@@ -7172,6 +7957,7 @@
             "zh-Hant": 1,
             "he": 5,
             "hi": 3,
+            "ko": 2,
             "ja_kana": 2
           }
         },
@@ -7210,6 +7996,10 @@
             "text": "पढ़ना",
             "romanized": "paṛhnā"
           },
+          "ko": {
+            "text": "읽다",
+            "romanized": "ikda"
+          },
           "letters": {
             "ru": 6,
             "ar": 3,
@@ -7217,6 +8007,7 @@
             "zh-Hant": 1,
             "he": 5,
             "hi": 3,
+            "ko": 2,
             "ja_kana": 2
           }
         },
@@ -7255,6 +8046,10 @@
             "text": "बोलना",
             "romanized": "bolnā"
           },
+          "ko": {
+            "text": "말하다",
+            "romanized": "malhada"
+          },
           "letters": {
             "ru": 8,
             "ar": 4,
@@ -7262,6 +8057,7 @@
             "zh-Hant": 1,
             "he": 4,
             "hi": 3,
+            "ko": 3,
             "ja_kana": 3
           }
         },
@@ -7299,6 +8095,10 @@
             "text": "खेलना",
             "romanized": "khelnā"
           },
+          "ko": {
+            "text": "놀다",
+            "romanized": "nolda"
+          },
           "letters": {
             "ru": 6,
             "ar": 3,
@@ -7306,6 +8106,7 @@
             "zh-Hant": 1,
             "he": 4,
             "hi": 3,
+            "ko": 2,
             "ja_kana": 3
           }
         }
@@ -7355,6 +8156,10 @@
             "text": "बग़ीचा",
             "romanized": "baġīcā"
           },
+          "ko": {
+            "text": "정원",
+            "romanized": "jeongwon"
+          },
           "letters": {
             "ru": 3,
             "ar": 5,
@@ -7362,6 +8167,7 @@
             "zh-Hant": 2,
             "he": 4,
             "hi": 3,
+            "ko": 2,
             "ja_kana": 2
           }
         },
@@ -7400,6 +8206,10 @@
             "text": "बीज",
             "romanized": "bīj"
           },
+          "ko": {
+            "text": "씨앗",
+            "romanized": "ssiat"
+          },
           "letters": {
             "ru": 4,
             "ar": 4,
@@ -7407,6 +8217,7 @@
             "zh-Hant": 2,
             "he": 3,
             "hi": 2,
+            "ko": 2,
             "ja_kana": 2
           }
         },
@@ -7444,6 +8255,10 @@
             "text": "मिट्टी",
             "romanized": "miṭṭī"
           },
+          "ko": {
+            "text": "흙",
+            "romanized": "heuk"
+          },
           "letters": {
             "ru": 5,
             "ar": 4,
@@ -7451,6 +8266,7 @@
             "zh-Hant": 1,
             "he": 4,
             "hi": 2,
+            "ko": 1,
             "ja_kana": 2
           }
         },
@@ -7489,6 +8305,10 @@
             "text": "पत्ता",
             "romanized": "pattā"
           },
+          "ko": {
+            "text": "잎",
+            "romanized": "ip"
+          },
           "letters": {
             "ru": 4,
             "ar": 4,
@@ -7496,6 +8316,7 @@
             "zh-Hant": 2,
             "he": 3,
             "hi": 2,
+            "ko": 1,
             "ja_kana": 1
           }
         },
@@ -7533,6 +8354,10 @@
             "text": "जड़",
             "romanized": "jaṛ"
           },
+          "ko": {
+            "text": "뿌리",
+            "romanized": "ppuri"
+          },
           "letters": {
             "ru": 6,
             "ar": 3,
@@ -7540,6 +8365,7 @@
             "zh-Hant": 1,
             "he": 4,
             "hi": 2,
+            "ko": 2,
             "ja_kana": 1
           }
         },
@@ -7577,6 +8403,10 @@
             "text": "गुलाब",
             "romanized": "gulāb"
           },
+          "ko": {
+            "text": "장미",
+            "romanized": "jangmi"
+          },
           "letters": {
             "ru": 4,
             "ar": 4,
@@ -7584,6 +8414,7 @@
             "zh-Hant": 2,
             "he": 3,
             "hi": 3,
+            "ko": 2,
             "ja_kana": 2
           }
         },
@@ -7621,6 +8452,10 @@
             "text": "घास",
             "romanized": "ghās"
           },
+          "ko": {
+            "text": "풀",
+            "romanized": "pul"
+          },
           "letters": {
             "ru": 5,
             "ar": 3,
@@ -7628,6 +8463,7 @@
             "zh-Hant": 1,
             "he": 3,
             "hi": 2,
+            "ko": 1,
             "ja_kana": 2
           }
         },
@@ -7665,6 +8501,10 @@
             "text": "फल",
             "romanized": "phal"
           },
+          "ko": {
+            "text": "과일",
+            "romanized": "gwail"
+          },
           "letters": {
             "ru": 5,
             "ar": 5,
@@ -7672,6 +8512,7 @@
             "zh-Hant": 2,
             "he": 3,
             "hi": 2,
+            "ko": 2,
             "ja_kana": 4
           }
         },
@@ -7709,6 +8550,10 @@
             "text": "सब्ज़ी",
             "romanized": "sabzī"
           },
+          "ko": {
+            "text": "채소",
+            "romanized": "chaeso"
+          },
           "letters": {
             "ru": 4,
             "ar": 4,
@@ -7716,6 +8561,7 @@
             "zh-Hant": 2,
             "he": 3,
             "hi": 2,
+            "ko": 2,
             "ja_kana": 3
           }
         },
@@ -7753,6 +8599,10 @@
             "text": "टमाटर",
             "romanized": "ṭamāṭar"
           },
+          "ko": {
+            "text": "토마토",
+            "romanized": "tomato"
+          },
           "letters": {
             "ru": 7,
             "ar": 5,
@@ -7760,6 +8610,7 @@
             "zh-Hant": 2,
             "he": 7,
             "hi": 4,
+            "ko": 3,
             "ja_kana": 3
           }
         }
@@ -7809,6 +8660,10 @@
             "text": "ऊन",
             "romanized": "ūn"
           },
+          "ko": {
+            "text": "털실",
+            "romanized": "teolsil"
+          },
           "letters": {
             "ru": 5,
             "ar": 3,
@@ -7816,6 +8671,7 @@
             "zh-Hant": 2,
             "he": 3,
             "hi": 2,
+            "ko": 2,
             "ja_kana": 3
           }
         },
@@ -7854,6 +8710,10 @@
             "text": "सुई",
             "romanized": "suī"
           },
+          "ko": {
+            "text": "바늘",
+            "romanized": "baneul"
+          },
           "letters": {
             "ru": 5,
             "ar": 4,
@@ -7861,6 +8721,7 @@
             "zh-Hant": 1,
             "he": 3,
             "hi": 2,
+            "ko": 2,
             "ja_kana": 2
           }
         },
@@ -7899,6 +8760,10 @@
             "text": "क्रोशिया",
             "romanized": "krośiyā"
           },
+          "ko": {
+            "text": "코바늘",
+            "romanized": "kobaneul"
+          },
           "letters": {
             "ru": 6,
             "ar": 5,
@@ -7906,6 +8771,7 @@
             "zh-Hant": 2,
             "he": 5,
             "hi": 3,
+            "ko": 3,
             "ja_kana": 4
           }
         },
@@ -7944,6 +8810,10 @@
             "text": "टाँका",
             "romanized": "ṭāṁkā"
           },
+          "ko": {
+            "text": "코",
+            "romanized": "ko"
+          },
           "letters": {
             "ru": 5,
             "ar": 4,
@@ -7951,6 +8821,7 @@
             "zh-Hant": 2,
             "he": 5,
             "hi": 2,
+            "ko": 1,
             "ja_kana": 1
           }
         },
@@ -7988,6 +8859,10 @@
             "text": "स्वेटर",
             "romanized": "sveṭar"
           },
+          "ko": {
+            "text": "스웨터",
+            "romanized": "seuweteo"
+          },
           "letters": {
             "ru": 6,
             "ar": 4,
@@ -7995,6 +8870,7 @@
             "zh-Hant": 2,
             "he": 5,
             "hi": 3,
+            "ko": 3,
             "ja_kana": 4
           }
         },
@@ -8033,6 +8909,10 @@
             "text": "बुनना",
             "romanized": "bunnā"
           },
+          "ko": {
+            "text": "뜨다",
+            "romanized": "tteuda"
+          },
           "letters": {
             "ru": 6,
             "ar": 3,
@@ -8040,6 +8920,7 @@
             "zh-Hant": 1,
             "he": 5,
             "hi": 3,
+            "ko": 2,
             "ja_kana": 2
           }
         },
@@ -8078,6 +8959,10 @@
             "text": "नमूना",
             "romanized": "namūnā"
           },
+          "ko": {
+            "text": "도안",
+            "romanized": "doan"
+          },
           "letters": {
             "ru": 5,
             "ar": 3,
@@ -8085,6 +8970,7 @@
             "zh-Hant": 2,
             "he": 5,
             "hi": 3,
+            "ko": 2,
             "ja_kana": 3
           }
         },
@@ -8123,6 +9009,10 @@
             "text": "धागा",
             "romanized": "dhāgā"
           },
+          "ko": {
+            "text": "실",
+            "romanized": "sil"
+          },
           "letters": {
             "ru": 5,
             "ar": 3,
@@ -8130,6 +9020,7 @@
             "zh-Hant": 1,
             "he": 3,
             "hi": 2,
+            "ko": 1,
             "ja_kana": 2
           }
         },
@@ -8167,6 +9058,10 @@
             "text": "कैंची",
             "romanized": "kaiṁcī"
           },
+          "ko": {
+            "text": "가위",
+            "romanized": "gawi"
+          },
           "letters": {
             "ru": 7,
             "ar": 3,
@@ -8174,6 +9069,7 @@
             "zh-Hant": 2,
             "he": 7,
             "hi": 2,
+            "ko": 2,
             "ja_kana": 3
           }
         },
@@ -8211,6 +9107,10 @@
             "text": "कंबल",
             "romanized": "kambal"
           },
+          "ko": {
+            "text": "담요",
+            "romanized": "damyo"
+          },
           "letters": {
             "ru": 6,
             "ar": 6,
@@ -8218,6 +9118,7 @@
             "zh-Hant": 2,
             "he": 5,
             "hi": 3,
+            "ko": 2,
             "ja_kana": 3
           }
         }
@@ -8267,6 +9168,10 @@
             "text": "पकाना",
             "romanized": "pakānā"
           },
+          "ko": {
+            "text": "요리하다",
+            "romanized": "yorihada"
+          },
           "letters": {
             "ru": 8,
             "ar": 3,
@@ -8274,6 +9179,7 @@
             "zh-Hant": 2,
             "he": 4,
             "hi": 3,
+            "ko": 4,
             "ja_kana": 6
           }
         },
@@ -8312,6 +9218,10 @@
             "text": "पतीला",
             "romanized": "patīlā"
           },
+          "ko": {
+            "text": "냄비",
+            "romanized": "naembi"
+          },
           "letters": {
             "ru": 8,
             "ar": 3,
@@ -8319,6 +9229,7 @@
             "zh-Hant": 1,
             "he": 3,
             "hi": 3,
+            "ko": 2,
             "ja_kana": 2
           }
         },
@@ -8356,6 +9267,10 @@
             "text": "चाकू",
             "romanized": "cākū"
           },
+          "ko": {
+            "text": "칼",
+            "romanized": "kal"
+          },
           "letters": {
             "ru": 3,
             "ar": 4,
@@ -8363,6 +9278,7 @@
             "zh-Hant": 1,
             "he": 4,
             "hi": 2,
+            "ko": 1,
             "ja_kana": 5
           }
         },
@@ -8400,6 +9316,10 @@
             "text": "चम्मच",
             "romanized": "cammac"
           },
+          "ko": {
+            "text": "숟가락",
+            "romanized": "sutgarak"
+          },
           "letters": {
             "ru": 5,
             "ar": 5,
@@ -8407,6 +9327,7 @@
             "zh-Hant": 2,
             "he": 2,
             "hi": 3,
+            "ko": 3,
             "ja_kana": 4
           }
         },
@@ -8444,6 +9365,10 @@
             "text": "काँटा",
             "romanized": "kāṁṭā"
           },
+          "ko": {
+            "text": "포크",
+            "romanized": "pokeu"
+          },
           "letters": {
             "ru": 5,
             "ar": 4,
@@ -8451,6 +9376,7 @@
             "zh-Hant": 2,
             "he": 4,
             "hi": 2,
+            "ko": 2,
             "ja_kana": 4
           }
         },
@@ -8489,6 +9415,10 @@
             "text": "थाली",
             "romanized": "thālī"
           },
+          "ko": {
+            "text": "접시",
+            "romanized": "jeopsi"
+          },
           "letters": {
             "ru": 7,
             "ar": 3,
@@ -8496,6 +9426,7 @@
             "zh-Hant": 2,
             "he": 4,
             "hi": 2,
+            "ko": 2,
             "ja_kana": 2
           }
         },
@@ -8533,6 +9464,10 @@
             "text": "ओवन",
             "romanized": "ovan"
           },
+          "ko": {
+            "text": "오븐",
+            "romanized": "obeun"
+          },
           "letters": {
             "ru": 7,
             "ar": 3,
@@ -8540,6 +9475,7 @@
             "zh-Hant": 2,
             "he": 4,
             "hi": 3,
+            "ko": 2,
             "ja_kana": 4
           }
         },
@@ -8577,6 +9513,10 @@
             "text": "चीनी",
             "romanized": "cīnī"
           },
+          "ko": {
+            "text": "설탕",
+            "romanized": "seoltang"
+          },
           "letters": {
             "ru": 5,
             "ar": 3,
@@ -8584,6 +9524,7 @@
             "zh-Hant": 1,
             "he": 4,
             "hi": 2,
+            "ko": 2,
             "ja_kana": 3
           }
         },
@@ -8621,6 +9562,10 @@
             "text": "तेल",
             "romanized": "tel"
           },
+          "ko": {
+            "text": "기름",
+            "romanized": "gireum"
+          },
           "letters": {
             "ru": 5,
             "ar": 3,
@@ -8628,6 +9573,7 @@
             "zh-Hant": 1,
             "he": 3,
             "hi": 2,
+            "ko": 2,
             "ja_kana": 3
           }
         },
@@ -8666,6 +9612,10 @@
             "text": "विधि",
             "romanized": "vidhi"
           },
+          "ko": {
+            "text": "요리법",
+            "romanized": "yoribeop"
+          },
           "letters": {
             "ru": 6,
             "ar": 4,
@@ -8673,6 +9623,7 @@
             "zh-Hant": 2,
             "he": 5,
             "hi": 2,
+            "ko": 3,
             "ja_kana": 3
           }
         }
@@ -8722,6 +9673,10 @@
             "text": "संगीत",
             "romanized": "saṅgīt"
           },
+          "ko": {
+            "text": "음악",
+            "romanized": "eumak"
+          },
           "letters": {
             "ru": 6,
             "ar": 6,
@@ -8729,6 +9684,7 @@
             "zh-Hant": 2,
             "he": 6,
             "hi": 3,
+            "ko": 2,
             "ja_kana": 4
           }
         },
@@ -8766,6 +9722,10 @@
             "text": "गाना",
             "romanized": "gānā"
           },
+          "ko": {
+            "text": "노래",
+            "romanized": "norae"
+          },
           "letters": {
             "ru": 5,
             "ar": 5,
@@ -8773,6 +9733,7 @@
             "zh-Hant": 1,
             "he": 3,
             "hi": 2,
+            "ko": 2,
             "ja_kana": 2
           }
         },
@@ -8810,6 +9771,10 @@
             "text": "गाना",
             "romanized": "gānā"
           },
+          "ko": {
+            "text": "노래하다",
+            "romanized": "noraehada"
+          },
           "letters": {
             "ru": 4,
             "ar": 3,
@@ -8817,6 +9782,7 @@
             "zh-Hant": 2,
             "he": 4,
             "hi": 2,
+            "ko": 4,
             "ja_kana": 3
           }
         },
@@ -8854,6 +9820,10 @@
             "text": "ढोल",
             "romanized": "ḍhol"
           },
+          "ko": {
+            "text": "북",
+            "romanized": "buk"
+          },
           "letters": {
             "ru": 7,
             "ar": 3,
@@ -8861,6 +9831,7 @@
             "zh-Hant": 1,
             "he": 3,
             "hi": 2,
+            "ko": 1,
             "ja_kana": 3
           }
         },
@@ -8898,6 +9869,10 @@
             "text": "गिटार",
             "romanized": "giṭār"
           },
+          "ko": {
+            "text": "기타",
+            "romanized": "gita"
+          },
           "letters": {
             "ru": 6,
             "ar": 5,
@@ -8905,6 +9880,7 @@
             "zh-Hant": 2,
             "he": 5,
             "hi": 3,
+            "ko": 2,
             "ja_kana": 3
           }
         },
@@ -8943,6 +9919,10 @@
             "text": "पियानो",
             "romanized": "piyāno"
           },
+          "ko": {
+            "text": "피아노",
+            "romanized": "piano"
+          },
           "letters": {
             "ru": 7,
             "ar": 5,
@@ -8950,6 +9930,7 @@
             "zh-Hant": 2,
             "he": 5,
             "hi": 3,
+            "ko": 3,
             "ja_kana": 3
           }
         },
@@ -8987,6 +9968,10 @@
             "text": "सुर",
             "romanized": "sur"
           },
+          "ko": {
+            "text": "음표",
+            "romanized": "eumpyo"
+          },
           "letters": {
             "ru": 4,
             "ar": 4,
@@ -8994,6 +9979,7 @@
             "zh-Hant": 2,
             "he": 2,
             "hi": 2,
+            "ko": 2,
             "ja_kana": 3
           }
         },
@@ -9031,6 +10017,10 @@
             "text": "नाच",
             "romanized": "nāc"
           },
+          "ko": {
+            "text": "춤",
+            "romanized": "chum"
+          },
           "letters": {
             "ru": 5,
             "ar": 3,
@@ -9038,6 +10028,7 @@
             "zh-Hant": 2,
             "he": 5,
             "hi": 2,
+            "ko": 1,
             "ja_kana": 3
           }
         },
@@ -9076,6 +10067,10 @@
             "text": "आवाज़",
             "romanized": "āvāz"
           },
+          "ko": {
+            "text": "목소리",
+            "romanized": "moksori"
+          },
           "letters": {
             "ru": 5,
             "ar": 3,
@@ -9083,6 +10078,7 @@
             "zh-Hant": 2,
             "he": 3,
             "hi": 3,
+            "ko": 3,
             "ja_kana": 2
           }
         },
@@ -9120,6 +10116,10 @@
             "text": "बाँसुरी",
             "romanized": "bāṁsurī"
           },
+          "ko": {
+            "text": "플루트",
+            "romanized": "peulluteu"
+          },
           "letters": {
             "ru": 6,
             "ar": 3,
@@ -9127,6 +10127,7 @@
             "zh-Hant": 2,
             "he": 4,
             "hi": 3,
+            "ko": 3,
             "ja_kana": 2
           }
         }
@@ -9175,6 +10176,10 @@
             "text": "गेंद",
             "romanized": "gend"
           },
+          "ko": {
+            "text": "공",
+            "romanized": "gong"
+          },
           "letters": {
             "ru": 3,
             "ar": 3,
@@ -9182,6 +10187,7 @@
             "zh-Hant": 1,
             "he": 4,
             "hi": 2,
+            "ko": 1,
             "ja_kana": 3
           }
         },
@@ -9219,6 +10225,10 @@
             "text": "फ़ुटबॉल",
             "romanized": "fuṭbŏl"
           },
+          "ko": {
+            "text": "축구",
+            "romanized": "chukgu"
+          },
           "letters": {
             "ru": 6,
             "ar": 8,
@@ -9226,6 +10236,7 @@
             "zh-Hant": 2,
             "he": 6,
             "hi": 4,
+            "ko": 2,
             "ja_kana": 4
           }
         },
@@ -9263,6 +10274,10 @@
             "text": "दौड़ना",
             "romanized": "dauṛnā"
           },
+          "ko": {
+            "text": "달리다",
+            "romanized": "dallida"
+          },
           "letters": {
             "ru": 6,
             "ar": 3,
@@ -9270,6 +10285,7 @@
             "zh-Hant": 2,
             "he": 4,
             "hi": 3,
+            "ko": 3,
             "ja_kana": 3
           }
         },
@@ -9307,6 +10323,10 @@
             "text": "तैरना",
             "romanized": "tairnā"
           },
+          "ko": {
+            "text": "수영하다",
+            "romanized": "suyeonghada"
+          },
           "letters": {
             "ru": 7,
             "ar": 3,
@@ -9314,6 +10334,7 @@
             "zh-Hant": 2,
             "he": 5,
             "hi": 3,
+            "ko": 4,
             "ja_kana": 3
           }
         },
@@ -9352,6 +10373,10 @@
             "text": "टीम",
             "romanized": "ṭīm"
           },
+          "ko": {
+            "text": "팀",
+            "romanized": "tim"
+          },
           "letters": {
             "ru": 7,
             "ar": 4,
@@ -9359,6 +10384,7 @@
             "zh-Hant": 1,
             "he": 5,
             "hi": 2,
+            "ko": 1,
             "ja_kana": 3
           }
         },
@@ -9397,6 +10423,10 @@
             "text": "मैच",
             "romanized": "maic"
           },
+          "ko": {
+            "text": "경기",
+            "romanized": "gyeonggi"
+          },
           "letters": {
             "ru": 4,
             "ar": 6,
@@ -9404,6 +10434,7 @@
             "zh-Hant": 2,
             "he": 4,
             "hi": 2,
+            "ko": 2,
             "ja_kana": 3
           }
         },
@@ -9442,6 +10473,10 @@
             "text": "जीतना",
             "romanized": "jītnā"
           },
+          "ko": {
+            "text": "이기다",
+            "romanized": "igida"
+          },
           "letters": {
             "ru": 8,
             "ar": 3,
@@ -9449,6 +10484,7 @@
             "zh-Hant": 1,
             "he": 4,
             "hi": 3,
+            "ko": 3,
             "ja_kana": 2
           }
         },
@@ -9487,6 +10523,10 @@
             "text": "साइकिल",
             "romanized": "sāikil"
           },
+          "ko": {
+            "text": "자전거",
+            "romanized": "jajeongeo"
+          },
           "letters": {
             "ru": 9,
             "ar": 5,
@@ -9494,6 +10534,7 @@
             "zh-Hant": 3,
             "he": 7,
             "hi": 4,
+            "ko": 3,
             "ja_kana": 5
           }
         },
@@ -9531,6 +10572,10 @@
             "text": "कूदना",
             "romanized": "kūdnā"
           },
+          "ko": {
+            "text": "뛰다",
+            "romanized": "ttwida"
+          },
           "letters": {
             "ru": 7,
             "ar": 3,
@@ -9538,6 +10583,7 @@
             "zh-Hant": 1,
             "he": 5,
             "hi": 3,
+            "ko": 2,
             "ja_kana": 2
           }
         },
@@ -9576,6 +10622,10 @@
             "text": "गोल",
             "romanized": "gol"
           },
+          "ko": {
+            "text": "골",
+            "romanized": "gol"
+          },
           "letters": {
             "ru": 3,
             "ar": 3,
@@ -9583,6 +10633,7 @@
             "zh-Hant": 2,
             "he": 3,
             "hi": 2,
+            "ko": 1,
             "ja_kana": 3
           }
         }
@@ -9631,6 +10682,10 @@
             "text": "ग्रह",
             "romanized": "grah"
           },
+          "ko": {
+            "text": "행성",
+            "romanized": "haengseong"
+          },
           "letters": {
             "ru": 7,
             "ar": 4,
@@ -9638,6 +10693,7 @@
             "zh-Hant": 2,
             "he": 7,
             "hi": 2,
+            "ko": 2,
             "ja_kana": 4
           }
         },
@@ -9675,6 +10731,10 @@
             "text": "धूमकेतु",
             "romanized": "dhūmketu"
           },
+          "ko": {
+            "text": "혜성",
+            "romanized": "hyeseong"
+          },
           "letters": {
             "ru": 6,
             "ar": 4,
@@ -9682,6 +10742,7 @@
             "zh-Hant": 2,
             "he": 4,
             "hi": 4,
+            "ko": 2,
             "ja_kana": 4
           }
         },
@@ -9719,6 +10780,10 @@
             "text": "आकाशगंगा",
             "romanized": "ākāśgaṅgā"
           },
+          "ko": {
+            "text": "은하",
+            "romanized": "eunha"
+          },
           "letters": {
             "ru": 9,
             "ar": 4,
@@ -9726,6 +10791,7 @@
             "zh-Hant": 2,
             "he": 6,
             "hi": 5,
+            "ko": 2,
             "ja_kana": 3
           }
         },
@@ -9764,6 +10830,10 @@
             "text": "दूरबीन",
             "romanized": "dūrbīn"
           },
+          "ko": {
+            "text": "망원경",
+            "romanized": "mangwongyeong"
+          },
           "letters": {
             "ru": 8,
             "ar": 6,
@@ -9771,6 +10841,7 @@
             "zh-Hant": 3,
             "he": 6,
             "hi": 4,
+            "ko": 3,
             "ja_kana": 7
           }
         },
@@ -9808,6 +10879,10 @@
             "text": "अंतरिक्ष",
             "romanized": "antarikṣ"
           },
+          "ko": {
+            "text": "우주",
+            "romanized": "uju"
+          },
           "letters": {
             "ru": 6,
             "ar": 4,
@@ -9815,6 +10890,7 @@
             "zh-Hant": 2,
             "he": 3,
             "hi": 4,
+            "ko": 2,
             "ja_kana": 4
           }
         },
@@ -9852,6 +10928,10 @@
             "text": "पृथ्वी",
             "romanized": "pṛthvī"
           },
+          "ko": {
+            "text": "지구",
+            "romanized": "jigu"
+          },
           "letters": {
             "ru": 5,
             "ar": 5,
@@ -9859,6 +10939,7 @@
             "zh-Hant": 2,
             "he": 8,
             "hi": 2,
+            "ko": 2,
             "ja_kana": 4
           }
         },
@@ -9896,6 +10977,10 @@
             "text": "मंगल",
             "romanized": "maṅgal"
           },
+          "ko": {
+            "text": "화성",
+            "romanized": "hwaseong"
+          },
           "letters": {
             "ru": 4,
             "ar": 6,
@@ -9903,6 +10988,7 @@
             "zh-Hant": 2,
             "he": 5,
             "hi": 3,
+            "ko": 2,
             "ja_kana": 3
           }
         },
@@ -9941,6 +11027,10 @@
             "text": "कक्षा",
             "romanized": "kakṣā"
           },
+          "ko": {
+            "text": "궤도",
+            "romanized": "gwedo"
+          },
           "letters": {
             "ru": 6,
             "ar": 4,
@@ -9948,6 +11038,7 @@
             "zh-Hant": 2,
             "he": 5,
             "hi": 2,
+            "ko": 2,
             "ja_kana": 3
           }
         },
@@ -9985,6 +11076,10 @@
             "text": "ग्रहण",
             "romanized": "grahaṇ"
           },
+          "ko": {
+            "text": "일식",
+            "romanized": "ilsik"
+          },
           "letters": {
             "ru": 8,
             "ar": 4,
@@ -9992,6 +11087,7 @@
             "zh-Hant": 2,
             "he": 5,
             "hi": 3,
+            "ko": 2,
             "ja_kana": 5
           }
         },
@@ -10029,6 +11125,10 @@
             "text": "तारामंडल",
             "romanized": "tārāmaṇḍal"
           },
+          "ko": {
+            "text": "별자리",
+            "romanized": "byeoljari"
+          },
           "letters": {
             "ru": 9,
             "ar": 5,
@@ -10036,6 +11136,7 @@
             "zh-Hant": 2,
             "he": 11,
             "hi": 5,
+            "ko": 3,
             "ja_kana": 3
           }
         }
@@ -11669,6 +12770,578 @@
           "en": "but; on; feather",
           "fr": "mais; sur; plume",
           "es": "pero; sobre; pluma"
+        }
+      }
+    ],
+    "ko": [
+      {
+        "text": "아이",
+        "romanized": "ai",
+        "letters": 2,
+        "meaning": {
+          "en": "child",
+          "fr": "enfant",
+          "es": "niño"
+        }
+      },
+      {
+        "text": "야구",
+        "romanized": "yagu",
+        "letters": 2,
+        "meaning": {
+          "en": "baseball",
+          "fr": "baseball",
+          "es": "béisbol"
+        }
+      },
+      {
+        "text": "회사",
+        "romanized": "hoesa",
+        "letters": 2,
+        "meaning": {
+          "en": "company",
+          "fr": "entreprise",
+          "es": "empresa"
+        }
+      },
+      {
+        "text": "요리",
+        "romanized": "yori",
+        "letters": 2,
+        "meaning": {
+          "en": "cooking",
+          "fr": "cuisine",
+          "es": "cocina"
+        }
+      },
+      {
+        "text": "개미",
+        "romanized": "gaemi",
+        "letters": 2,
+        "meaning": {
+          "en": "ant",
+          "fr": "fourmi",
+          "es": "hormiga"
+        }
+      },
+      {
+        "text": "노래",
+        "romanized": "norae",
+        "letters": 2,
+        "meaning": {
+          "en": "song",
+          "fr": "chanson",
+          "es": "canción"
+        }
+      },
+      {
+        "text": "돼지",
+        "romanized": "dwaeji",
+        "letters": 2,
+        "meaning": {
+          "en": "pig",
+          "fr": "cochon",
+          "es": "cerdo"
+        }
+      },
+      {
+        "text": "시계",
+        "romanized": "sigye",
+        "letters": 2,
+        "meaning": {
+          "en": "clock, watch",
+          "fr": "horloge, montre",
+          "es": "reloj"
+        }
+      },
+      {
+        "text": "구두",
+        "romanized": "gudu",
+        "letters": 2,
+        "meaning": {
+          "en": "(leather) shoes",
+          "fr": "chaussures (de ville)",
+          "es": "zapatos"
+        }
+      },
+      {
+        "text": "의자",
+        "romanized": "uija",
+        "letters": 2,
+        "meaning": {
+          "en": "chair",
+          "fr": "chaise",
+          "es": "silla"
+        }
+      },
+      {
+        "text": "사람",
+        "romanized": "saram",
+        "letters": 2,
+        "meaning": {
+          "en": "person",
+          "fr": "personne",
+          "es": "persona"
+        }
+      },
+      {
+        "text": "사과",
+        "romanized": "sagwa",
+        "letters": 2,
+        "meaning": {
+          "en": "apple",
+          "fr": "pomme",
+          "es": "manzana"
+        }
+      },
+      {
+        "text": "두부",
+        "romanized": "dubu",
+        "letters": 2,
+        "meaning": {
+          "en": "tofu",
+          "fr": "tofu",
+          "es": "tofu"
+        }
+      },
+      {
+        "text": "아빠",
+        "romanized": "appa",
+        "letters": 2,
+        "meaning": {
+          "en": "dad",
+          "fr": "papa",
+          "es": "papá"
+        }
+      },
+      {
+        "text": "오빠",
+        "romanized": "oppa",
+        "letters": 2,
+        "meaning": {
+          "en": "older brother (of a girl)",
+          "fr": "grand frère (d'une fille)",
+          "es": "hermano mayor (de una chica)"
+        }
+      },
+      {
+        "text": "수박",
+        "romanized": "subak",
+        "letters": 2,
+        "meaning": {
+          "en": "watermelon",
+          "fr": "pastèque",
+          "es": "sandía"
+        }
+      },
+      {
+        "text": "친구",
+        "romanized": "chingu",
+        "letters": 2,
+        "meaning": {
+          "en": "friend",
+          "fr": "ami",
+          "es": "amigo"
+        }
+      },
+      {
+        "text": "김치",
+        "romanized": "gimchi",
+        "letters": 2,
+        "meaning": {
+          "en": "kimchi",
+          "fr": "kimchi",
+          "es": "kimchi"
+        }
+      },
+      {
+        "text": "이름",
+        "romanized": "ireum",
+        "letters": 2,
+        "meaning": {
+          "en": "name",
+          "fr": "nom",
+          "es": "nombre"
+        }
+      },
+      {
+        "text": "토끼",
+        "romanized": "tokki",
+        "letters": 2,
+        "meaning": {
+          "en": "rabbit",
+          "fr": "lapin",
+          "es": "conejo"
+        }
+      },
+      {
+        "text": "가방",
+        "romanized": "gabang",
+        "letters": 2,
+        "meaning": {
+          "en": "bag",
+          "fr": "sac",
+          "es": "bolso"
+        }
+      },
+      {
+        "text": "한국",
+        "romanized": "hanguk",
+        "letters": 2,
+        "meaning": {
+          "en": "Korea",
+          "fr": "Corée",
+          "es": "Corea"
+        }
+      },
+      {
+        "text": "사랑",
+        "romanized": "sarang",
+        "letters": 2,
+        "meaning": {
+          "en": "love",
+          "fr": "amour",
+          "es": "amor"
+        }
+      },
+      {
+        "text": "찌개",
+        "romanized": "jjigae",
+        "letters": 2,
+        "meaning": {
+          "en": "stew",
+          "fr": "ragoût",
+          "es": "guiso"
+        }
+      },
+      {
+        "text": "학교",
+        "romanized": "hakgyo",
+        "letters": 2,
+        "meaning": {
+          "en": "school",
+          "fr": "école",
+          "es": "escuela"
+        }
+      },
+      {
+        "text": "나비",
+        "romanized": "nabi",
+        "letters": 2,
+        "meaning": {
+          "en": "butterfly",
+          "fr": "papillon",
+          "es": "mariposa"
+        }
+      },
+      {
+        "text": "거미",
+        "romanized": "geomi",
+        "letters": 2,
+        "meaning": {
+          "en": "spider",
+          "fr": "araignée",
+          "es": "araña"
+        }
+      },
+      {
+        "text": "피자",
+        "romanized": "pija",
+        "letters": 2,
+        "meaning": {
+          "en": "pizza",
+          "fr": "pizza",
+          "es": "pizza"
+        }
+      },
+      {
+        "text": "머리",
+        "romanized": "meori",
+        "letters": 2,
+        "meaning": {
+          "en": "head; hair",
+          "fr": "tête ; cheveux",
+          "es": "cabeza; pelo"
+        }
+      },
+      {
+        "text": "고기",
+        "romanized": "gogi",
+        "letters": 2,
+        "meaning": {
+          "en": "meat",
+          "fr": "viande",
+          "es": "carne"
+        }
+      },
+      {
+        "text": "모자",
+        "romanized": "moja",
+        "letters": 2,
+        "meaning": {
+          "en": "hat",
+          "fr": "chapeau",
+          "es": "sombrero"
+        }
+      },
+      {
+        "text": "사자",
+        "romanized": "saja",
+        "letters": 2,
+        "meaning": {
+          "en": "lion",
+          "fr": "lion",
+          "es": "león"
+        }
+      },
+      {
+        "text": "바지",
+        "romanized": "baji",
+        "letters": 2,
+        "meaning": {
+          "en": "trousers",
+          "fr": "pantalon",
+          "es": "pantalón"
+        }
+      },
+      {
+        "text": "아기",
+        "romanized": "agi",
+        "letters": 2,
+        "meaning": {
+          "en": "baby",
+          "fr": "bébé",
+          "es": "bebé"
+        }
+      },
+      {
+        "text": "가구",
+        "romanized": "gagu",
+        "letters": 2,
+        "meaning": {
+          "en": "furniture",
+          "fr": "meubles",
+          "es": "muebles"
+        }
+      },
+      {
+        "text": "나라",
+        "romanized": "nara",
+        "letters": 2,
+        "meaning": {
+          "en": "country",
+          "fr": "pays",
+          "es": "país"
+        }
+      },
+      {
+        "text": "오이",
+        "romanized": "oi",
+        "letters": 2,
+        "meaning": {
+          "en": "cucumber",
+          "fr": "concombre",
+          "es": "pepino"
+        }
+      },
+      {
+        "text": "바다",
+        "romanized": "bada",
+        "letters": 2,
+        "meaning": {
+          "en": "sea",
+          "fr": "mer",
+          "es": "mar"
+        }
+      },
+      {
+        "text": "우유",
+        "romanized": "uyu",
+        "letters": 2,
+        "meaning": {
+          "en": "milk",
+          "fr": "lait",
+          "es": "leche"
+        }
+      },
+      {
+        "text": "나무",
+        "romanized": "namu",
+        "letters": 2,
+        "meaning": {
+          "en": "tree",
+          "fr": "arbre",
+          "es": "árbol"
+        }
+      },
+      {
+        "text": "우리",
+        "romanized": "uri",
+        "letters": 2,
+        "meaning": {
+          "en": "we",
+          "fr": "nous",
+          "es": "nosotros"
+        }
+      },
+      {
+        "text": "여자",
+        "romanized": "yeoja",
+        "letters": 2,
+        "meaning": {
+          "en": "woman",
+          "fr": "femme",
+          "es": "mujer"
+        }
+      },
+      {
+        "text": "하나",
+        "romanized": "hana",
+        "letters": 2,
+        "meaning": {
+          "en": "one",
+          "fr": "un",
+          "es": "uno"
+        }
+      },
+      {
+        "text": "포도",
+        "romanized": "podo",
+        "letters": 2,
+        "meaning": {
+          "en": "grapes",
+          "fr": "raisin",
+          "es": "uvas"
+        }
+      },
+      {
+        "text": "지도",
+        "romanized": "jido",
+        "letters": 2,
+        "meaning": {
+          "en": "map",
+          "fr": "carte",
+          "es": "mapa"
+        }
+      },
+      {
+        "text": "치마",
+        "romanized": "chima",
+        "letters": 2,
+        "meaning": {
+          "en": "skirt",
+          "fr": "jupe",
+          "es": "falda"
+        }
+      },
+      {
+        "text": "커피",
+        "romanized": "keopi",
+        "letters": 2,
+        "meaning": {
+          "en": "coffee",
+          "fr": "café",
+          "es": "café"
+        }
+      },
+      {
+        "text": "기차",
+        "romanized": "gicha",
+        "letters": 2,
+        "meaning": {
+          "en": "train",
+          "fr": "train",
+          "es": "tren"
+        }
+      },
+      {
+        "text": "누나",
+        "romanized": "nuna",
+        "letters": 2,
+        "meaning": {
+          "en": "older sister (of a boy)",
+          "fr": "grande sœur (d'un garçon)",
+          "es": "hermana mayor (de un chico)"
+        }
+      },
+      {
+        "text": "그림",
+        "romanized": "geurim",
+        "letters": 2,
+        "meaning": {
+          "en": "picture, drawing",
+          "fr": "dessin, image",
+          "es": "dibujo, imagen"
+        }
+      },
+      {
+        "text": "오리",
+        "romanized": "ori",
+        "letters": 2,
+        "meaning": {
+          "en": "duck",
+          "fr": "canard",
+          "es": "pato"
+        }
+      },
+      {
+        "text": "토마토",
+        "romanized": "tomato",
+        "letters": 3,
+        "meaning": {
+          "en": "tomato",
+          "fr": "tomate",
+          "es": "tomate"
+        }
+      },
+      {
+        "text": "바나나",
+        "romanized": "banana",
+        "letters": 3,
+        "meaning": {
+          "en": "banana",
+          "fr": "banane",
+          "es": "plátano"
+        }
+      },
+      {
+        "text": "어머니",
+        "romanized": "eomeoni",
+        "letters": 3,
+        "meaning": {
+          "en": "mother",
+          "fr": "mère",
+          "es": "madre"
+        }
+      },
+      {
+        "text": "비싸다",
+        "romanized": "bissada",
+        "letters": 3,
+        "meaning": {
+          "en": "expensive",
+          "fr": "cher",
+          "es": "caro"
+        }
+      },
+      {
+        "text": "아버지",
+        "romanized": "abeoji",
+        "letters": 3,
+        "meaning": {
+          "en": "father",
+          "fr": "père",
+          "es": "padre"
+        }
+      },
+      {
+        "text": "고구마",
+        "romanized": "goguma",
+        "letters": 3,
+        "meaning": {
+          "en": "sweet potato",
+          "fr": "patate douce",
+          "es": "batata"
         }
       }
     ],

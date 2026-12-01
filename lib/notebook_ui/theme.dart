@@ -97,6 +97,7 @@ abstract final class NotebookFonts {
     'KleeOne',
     'LXGWWenKai',
     'LXGWWenKaiTC',
+    'GowunDodum',
   ];
 }
 

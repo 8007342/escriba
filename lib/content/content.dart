@@ -3,5 +3,6 @@
 library;
 
 export 'catalog.dart';
+export 'enrichment.dart';
 export 'model.dart';
 export 'pack_parser.dart';

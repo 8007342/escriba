@@ -1,65 +1,7 @@
 {
-  "schema": 1,
-  "pack": {
-    "id": "jpan-kanji",
-    "version": 1,
-    "role": "target",
-    "scriptId": "jpan",
-    "script": "Jpan",
-    "lang": "ja",
-    "direction": "ltr",
-    "name": {
-      "en": "Kanji (starter)",
-      "es": "Kanji (inicial)",
-      "fr": "Kanji (débutant)"
-    },
-    "nativeName": "漢字",
-    "scriptName": {
-      "en": "Japanese",
-      "es": "Japonés",
-      "fr": "Japonais"
-    },
-    "scriptNativeName": "日本語",
-    "sources": [
-      {
-        "name": "escriba research content seed (original compilation)",
-        "license": "GPL-3.0-only",
-        "path": "docs/research/content-seed"
-      },
-      {
-        "name": "Unicode Character Database 16.0 (code points and names)",
-        "license": "Unicode-3.0",
-        "url": "https://www.unicode.org/ucd/"
-      },
-      {
-        "name": "Modified Hepburn romanization"
-      },
-      {
-        "name": "JLPT N5 (unofficial lists)"
-      }
-    ],
-    "licenses": ["GPL-3.0-only", "Unicode-3.0"]
-  },
   "items": [
     {
-      "id": "jpan-kanji.u4e00",
-      "kind": "character",
-      "glyph": "一",
-      "names": {
-        "kana": "ひと",
-        "romaji": "hito"
-      },
-      "meanings": {
-        "en": "one",
-        "es": "uno",
-        "fr": "un"
-      },
-      "translit": "hito",
-      "hanziLink": "han.u4e00",
       "confusables": [],
-      "order": 1,
-      "strokeCount": 1,
-      "extended": false,
       "examples": [
         {
           "meanings": {
@@ -67,12 +9,24 @@
             "es": "uno (cosa)",
             "fr": "un (objet)"
           },
-          "translit": "hitotsu",
+          "position": "initial",
+          "reading": "ひとつ",
           "text": "一つ",
-          "reading": "ひとつ"
+          "translit": "hitotsu"
+        },
+        {
+          "meanings": {
+            "en": "one",
+            "es": "uno",
+            "fr": "un"
+          },
+          "position": "initial",
+          "text": "一",
+          "translit": "ichi",
+          "ttsText": "いち"
         }
       ],
-      "verify": false,
+      "extended": false,
       "extra": {
         "hanzi": {
           "note": "Same character in Japanese, Simplified and Traditional Chinese.",
@@ -103,27 +57,31 @@
             }
           ]
         }
-      }
+      },
+      "glyph": "一",
+      "hanziLink": "han.u4e00",
+      "id": "jpan-kanji.u4e00",
+      "kind": "character",
+      "meanings": {
+        "en": "one",
+        "es": "uno",
+        "fr": "un"
+      },
+      "names": {
+        "kana": "ひと",
+        "romaji": "hito"
+      },
+      "order": 1,
+      "strokeCount": 1,
+      "translit": "hito",
+      "tts": {
+        "name": "ひと",
+        "sound": "ひとつ"
+      },
+      "verify": false
     },
     {
-      "id": "jpan-kanji.u4e8c",
-      "kind": "character",
-      "glyph": "二",
-      "names": {
-        "kana": "ふた",
-        "romaji": "futa"
-      },
-      "meanings": {
-        "en": "two",
-        "es": "dos",
-        "fr": "deux"
-      },
-      "translit": "futa",
-      "hanziLink": "han.u4e8c",
       "confusables": [],
-      "order": 2,
-      "strokeCount": 2,
-      "extended": false,
       "examples": [
         {
           "meanings": {
@@ -131,12 +89,24 @@
             "es": "febrero",
             "fr": "février"
           },
-          "translit": "nigatsu",
+          "position": "initial",
+          "reading": "にがつ",
           "text": "二月",
-          "reading": "にがつ"
+          "translit": "nigatsu"
+        },
+        {
+          "meanings": {
+            "en": "two",
+            "es": "dos",
+            "fr": "deux"
+          },
+          "position": "initial",
+          "text": "二",
+          "translit": "ni",
+          "ttsText": "に"
         }
       ],
-      "verify": false,
+      "extended": false,
       "extra": {
         "hanzi": {
           "note": "Same character in Japanese, Simplified and Traditional Chinese.",
@@ -163,27 +133,31 @@
             }
           ]
         }
-      }
+      },
+      "glyph": "二",
+      "hanziLink": "han.u4e8c",
+      "id": "jpan-kanji.u4e8c",
+      "kind": "character",
+      "meanings": {
+        "en": "two",
+        "es": "dos",
+        "fr": "deux"
+      },
+      "names": {
+        "kana": "ふた",
+        "romaji": "futa"
+      },
+      "order": 2,
+      "strokeCount": 2,
+      "translit": "futa",
+      "tts": {
+        "name": "ふた",
+        "sound": "にがつ"
+      },
+      "verify": false
     },
     {
-      "id": "jpan-kanji.u4e09",
-      "kind": "character",
-      "glyph": "三",
-      "names": {
-        "kana": "み",
-        "romaji": "mi"
-      },
-      "meanings": {
-        "en": "three",
-        "es": "tres",
-        "fr": "trois"
-      },
-      "translit": "mi",
-      "hanziLink": "han.u4e09",
       "confusables": [],
-      "order": 3,
-      "strokeCount": 3,
-      "extended": false,
       "examples": [
         {
           "meanings": {
@@ -191,12 +165,35 @@
             "es": "tres personas",
             "fr": "trois personnes"
           },
-          "translit": "sannin",
+          "position": "initial",
+          "reading": "さんにん",
           "text": "三人",
-          "reading": "さんにん"
+          "translit": "sannin"
+        },
+        {
+          "meanings": {
+            "en": "triangle",
+            "es": "triángulo",
+            "fr": "triangle"
+          },
+          "position": "initial",
+          "text": "三角",
+          "translit": "sankaku",
+          "ttsText": "さんかく"
+        },
+        {
+          "meanings": {
+            "en": "three",
+            "es": "tres",
+            "fr": "trois"
+          },
+          "position": "initial",
+          "text": "三",
+          "translit": "san",
+          "ttsText": "さん"
         }
       ],
-      "verify": false,
+      "extended": false,
       "extra": {
         "hanzi": {
           "note": "Same character in Japanese, Simplified and Traditional Chinese.",
@@ -223,27 +220,31 @@
             }
           ]
         }
-      }
+      },
+      "glyph": "三",
+      "hanziLink": "han.u4e09",
+      "id": "jpan-kanji.u4e09",
+      "kind": "character",
+      "meanings": {
+        "en": "three",
+        "es": "tres",
+        "fr": "trois"
+      },
+      "names": {
+        "kana": "み",
+        "romaji": "mi"
+      },
+      "order": 3,
+      "strokeCount": 3,
+      "translit": "mi",
+      "tts": {
+        "name": "み",
+        "sound": "さんにん"
+      },
+      "verify": false
     },
     {
-      "id": "jpan-kanji.u5341",
-      "kind": "character",
-      "glyph": "十",
-      "names": {
-        "kana": "とお",
-        "romaji": "tō"
-      },
-      "meanings": {
-        "en": "ten",
-        "es": "diez",
-        "fr": "dix"
-      },
-      "translit": "tō",
-      "hanziLink": "han.u5341",
       "confusables": [],
-      "order": 4,
-      "strokeCount": 2,
-      "extended": false,
       "examples": [
         {
           "meanings": {
@@ -251,12 +252,24 @@
             "es": "octubre",
             "fr": "octobre"
           },
-          "translit": "jūgatsu",
+          "position": "initial",
+          "reading": "じゅうがつ",
           "text": "十月",
-          "reading": "じゅうがつ"
+          "translit": "jūgatsu"
+        },
+        {
+          "meanings": {
+            "en": "ten",
+            "es": "diez",
+            "fr": "dix"
+          },
+          "position": "initial",
+          "text": "十",
+          "translit": "jū",
+          "ttsText": "じゅう"
         }
       ],
-      "verify": false,
+      "extended": false,
       "extra": {
         "hanzi": {
           "note": "Same character in Japanese, Simplified and Traditional Chinese.",
@@ -287,27 +300,31 @@
             }
           ]
         }
-      }
+      },
+      "glyph": "十",
+      "hanziLink": "han.u5341",
+      "id": "jpan-kanji.u5341",
+      "kind": "character",
+      "meanings": {
+        "en": "ten",
+        "es": "diez",
+        "fr": "dix"
+      },
+      "names": {
+        "kana": "とお",
+        "romaji": "tō"
+      },
+      "order": 4,
+      "strokeCount": 2,
+      "translit": "tō",
+      "tts": {
+        "name": "とお",
+        "sound": "じゅうがつ"
+      },
+      "verify": false
     },
     {
-      "id": "jpan-kanji.u4eba",
-      "kind": "character",
-      "glyph": "人",
-      "names": {
-        "kana": "ひと",
-        "romaji": "hito"
-      },
-      "meanings": {
-        "en": "person",
-        "es": "persona",
-        "fr": "personne"
-      },
-      "translit": "hito",
-      "hanziLink": "han.u4eba",
       "confusables": [],
-      "order": 5,
-      "strokeCount": 2,
-      "extended": false,
       "examples": [
         {
           "meanings": {
@@ -315,12 +332,13 @@
             "es": "japonés/japonesa",
             "fr": "Japonais(e)"
           },
-          "translit": "nihonjin",
+          "position": "final",
+          "reading": "にほんじん",
           "text": "日本人",
-          "reading": "にほんじん"
+          "translit": "nihonjin"
         }
       ],
-      "verify": false,
+      "extended": false,
       "extra": {
         "hanzi": {
           "note": "Same character in Japanese, Simplified and Traditional Chinese.",
@@ -347,27 +365,31 @@
             }
           ]
         }
-      }
+      },
+      "glyph": "人",
+      "hanziLink": "han.u4eba",
+      "id": "jpan-kanji.u4eba",
+      "kind": "character",
+      "meanings": {
+        "en": "person",
+        "es": "persona",
+        "fr": "personne"
+      },
+      "names": {
+        "kana": "ひと",
+        "romaji": "hito"
+      },
+      "order": 5,
+      "strokeCount": 2,
+      "translit": "hito",
+      "tts": {
+        "name": "ひと",
+        "sound": "にほんじん"
+      },
+      "verify": false
     },
     {
-      "id": "jpan-kanji.u516b",
-      "kind": "character",
-      "glyph": "八",
-      "names": {
-        "kana": "や",
-        "romaji": "ya"
-      },
-      "meanings": {
-        "en": "eight",
-        "es": "ocho",
-        "fr": "huit"
-      },
-      "translit": "ya",
-      "hanziLink": "han.u516b",
       "confusables": [],
-      "order": 6,
-      "strokeCount": 2,
-      "extended": false,
       "examples": [
         {
           "meanings": {
@@ -375,12 +397,24 @@
             "es": "agosto",
             "fr": "août"
           },
-          "translit": "hachigatsu",
+          "position": "initial",
+          "reading": "はちがつ",
           "text": "八月",
-          "reading": "はちがつ"
+          "translit": "hachigatsu"
+        },
+        {
+          "meanings": {
+            "en": "eight",
+            "es": "ocho",
+            "fr": "huit"
+          },
+          "position": "initial",
+          "text": "八",
+          "translit": "hachi",
+          "ttsText": "はち"
         }
       ],
-      "verify": false,
+      "extended": false,
       "extra": {
         "hanzi": {
           "note": "Same character in Japanese, Simplified and Traditional Chinese.",
@@ -411,27 +445,31 @@
             }
           ]
         }
-      }
+      },
+      "glyph": "八",
+      "hanziLink": "han.u516b",
+      "id": "jpan-kanji.u516b",
+      "kind": "character",
+      "meanings": {
+        "en": "eight",
+        "es": "ocho",
+        "fr": "huit"
+      },
+      "names": {
+        "kana": "や",
+        "romaji": "ya"
+      },
+      "order": 6,
+      "strokeCount": 2,
+      "translit": "ya",
+      "tts": {
+        "name": "や",
+        "sound": "はちがつ"
+      },
+      "verify": false
     },
     {
-      "id": "jpan-kanji.u4e03",
-      "kind": "character",
-      "glyph": "七",
-      "names": {
-        "kana": "なな",
-        "romaji": "nana"
-      },
-      "meanings": {
-        "en": "seven",
-        "es": "siete",
-        "fr": "sept"
-      },
-      "translit": "nana",
-      "hanziLink": "han.u4e03",
       "confusables": [],
-      "order": 7,
-      "strokeCount": 2,
-      "extended": false,
       "examples": [
         {
           "meanings": {
@@ -439,12 +477,24 @@
             "es": "julio",
             "fr": "juillet"
           },
-          "translit": "shichigatsu",
+          "position": "initial",
+          "reading": "しちがつ",
           "text": "七月",
-          "reading": "しちがつ"
+          "translit": "shichigatsu"
+        },
+        {
+          "meanings": {
+            "en": "seven",
+            "es": "siete",
+            "fr": "sept"
+          },
+          "position": "initial",
+          "text": "七",
+          "translit": "nana",
+          "ttsText": "なな"
         }
       ],
-      "verify": false,
+      "extended": false,
       "extra": {
         "hanzi": {
           "note": "Same character in Japanese, Simplified and Traditional Chinese.",
@@ -475,26 +525,31 @@
             }
           ]
         }
-      }
+      },
+      "glyph": "七",
+      "hanziLink": "han.u4e03",
+      "id": "jpan-kanji.u4e03",
+      "kind": "character",
+      "meanings": {
+        "en": "seven",
+        "es": "siete",
+        "fr": "sept"
+      },
+      "names": {
+        "kana": "なな",
+        "romaji": "nana"
+      },
+      "order": 7,
+      "strokeCount": 2,
+      "translit": "nana",
+      "tts": {
+        "name": "なな",
+        "sound": "しちがつ"
+      },
+      "verify": false
     },
     {
-      "id": "jpan-kanji.u4e5d",
-      "kind": "character",
-      "glyph": "九",
-      "names": {
-        "kana": "ここの",
-        "romaji": "kokono"
-      },
-      "meanings": {
-        "en": "nine",
-        "es": "nueve",
-        "fr": "neuf"
-      },
-      "translit": "kokono",
       "confusables": [],
-      "order": 8,
-      "strokeCount": 2,
-      "extended": false,
       "examples": [
         {
           "meanings": {
@@ -502,12 +557,13 @@
             "es": "las nueve",
             "fr": "neuf heures"
           },
-          "translit": "kuji",
+          "position": "initial",
+          "reading": "くじ",
           "text": "九時",
-          "reading": "くじ"
+          "translit": "kuji"
         }
       ],
-      "verify": false,
+      "extended": false,
       "extra": {
         "hanzi": {
           "note": "Same character in Japanese, Simplified and Traditional Chinese.",
@@ -538,27 +594,30 @@
             }
           ]
         }
-      }
+      },
+      "glyph": "九",
+      "id": "jpan-kanji.u4e5d",
+      "kind": "character",
+      "meanings": {
+        "en": "nine",
+        "es": "nueve",
+        "fr": "neuf"
+      },
+      "names": {
+        "kana": "ここの",
+        "romaji": "kokono"
+      },
+      "order": 8,
+      "strokeCount": 2,
+      "translit": "kokono",
+      "tts": {
+        "name": "ここの",
+        "sound": "くじ"
+      },
+      "verify": false
     },
     {
-      "id": "jpan-kanji.u53e3",
-      "kind": "character",
-      "glyph": "口",
-      "names": {
-        "kana": "くち",
-        "romaji": "kuchi"
-      },
-      "meanings": {
-        "en": "mouth",
-        "es": "boca",
-        "fr": "bouche"
-      },
-      "translit": "kuchi",
-      "hanziLink": "han.u53e3",
       "confusables": [],
-      "order": 9,
-      "strokeCount": 3,
-      "extended": false,
       "examples": [
         {
           "meanings": {
@@ -566,12 +625,24 @@
             "es": "entrada",
             "fr": "entrée"
           },
-          "translit": "iriguchi",
+          "position": "final",
+          "reading": "いりぐち",
           "text": "入口",
-          "reading": "いりぐち"
+          "translit": "iriguchi"
+        },
+        {
+          "meanings": {
+            "en": "mouth",
+            "es": "boca",
+            "fr": "bouche"
+          },
+          "position": "initial",
+          "text": "口",
+          "translit": "kuchi",
+          "ttsText": "くち"
         }
       ],
-      "verify": false,
+      "extended": false,
       "extra": {
         "hanzi": {
           "note": "Same character in Japanese, Simplified and Traditional Chinese.",
@@ -598,27 +669,31 @@
             }
           ]
         }
-      }
+      },
+      "glyph": "口",
+      "hanziLink": "han.u53e3",
+      "id": "jpan-kanji.u53e3",
+      "kind": "character",
+      "meanings": {
+        "en": "mouth",
+        "es": "boca",
+        "fr": "bouche"
+      },
+      "names": {
+        "kana": "くち",
+        "romaji": "kuchi"
+      },
+      "order": 9,
+      "strokeCount": 3,
+      "translit": "kuchi",
+      "tts": {
+        "name": "くち",
+        "sound": "いりぐち"
+      },
+      "verify": false
     },
     {
-      "id": "jpan-kanji.u5c71",
-      "kind": "character",
-      "glyph": "山",
-      "names": {
-        "kana": "やま",
-        "romaji": "yama"
-      },
-      "meanings": {
-        "en": "mountain",
-        "es": "montaña",
-        "fr": "montagne"
-      },
-      "translit": "yama",
-      "hanziLink": "han.u5c71",
       "confusables": [],
-      "order": 10,
-      "strokeCount": 3,
-      "extended": false,
       "examples": [
         {
           "meanings": {
@@ -626,12 +701,24 @@
             "es": "monte Fuji",
             "fr": "mont Fuji"
           },
-          "translit": "Fujisan",
+          "position": "final",
+          "reading": "ふじさん",
           "text": "富士山",
-          "reading": "ふじさん"
+          "translit": "Fujisan"
+        },
+        {
+          "meanings": {
+            "en": "mountain",
+            "es": "montaña",
+            "fr": "montagne"
+          },
+          "position": "initial",
+          "text": "山",
+          "translit": "yama",
+          "ttsText": "やま"
         }
       ],
-      "verify": false,
+      "extended": false,
       "extra": {
         "hanzi": {
           "note": "Same character in Japanese, Simplified and Traditional Chinese.",
@@ -654,26 +741,31 @@
             }
           ]
         }
-      }
+      },
+      "glyph": "山",
+      "hanziLink": "han.u5c71",
+      "id": "jpan-kanji.u5c71",
+      "kind": "character",
+      "meanings": {
+        "en": "mountain",
+        "es": "montaña",
+        "fr": "montagne"
+      },
+      "names": {
+        "kana": "やま",
+        "romaji": "yama"
+      },
+      "order": 10,
+      "strokeCount": 3,
+      "translit": "yama",
+      "tts": {
+        "name": "やま",
+        "sound": "ふじさん"
+      },
+      "verify": false
     },
     {
-      "id": "jpan-kanji.u5ddd",
-      "kind": "character",
-      "glyph": "川",
-      "names": {
-        "kana": "かわ",
-        "romaji": "kawa"
-      },
-      "meanings": {
-        "en": "river",
-        "es": "río",
-        "fr": "rivière"
-      },
-      "translit": "kawa",
       "confusables": [],
-      "order": 11,
-      "strokeCount": 3,
-      "extended": false,
       "examples": [
         {
           "meanings": {
@@ -681,12 +773,24 @@
             "es": "Kawaguchi (nombre propio)",
             "fr": "Kawaguchi (nom propre)"
           },
-          "translit": "Kawaguchi",
+          "position": "initial",
+          "reading": "かわぐち",
           "text": "川口",
-          "reading": "かわぐち"
+          "translit": "Kawaguchi"
+        },
+        {
+          "meanings": {
+            "en": "river",
+            "es": "río",
+            "fr": "rivière"
+          },
+          "position": "initial",
+          "text": "川",
+          "translit": "kawa",
+          "ttsText": "かわ"
         }
       ],
-      "verify": false,
+      "extended": false,
       "extra": {
         "hanzi": {
           "note": "Same character in Japanese, Simplified and Traditional Chinese.",
@@ -709,27 +813,30 @@
             }
           ]
         }
-      }
+      },
+      "glyph": "川",
+      "id": "jpan-kanji.u5ddd",
+      "kind": "character",
+      "meanings": {
+        "en": "river",
+        "es": "río",
+        "fr": "rivière"
+      },
+      "names": {
+        "kana": "かわ",
+        "romaji": "kawa"
+      },
+      "order": 11,
+      "strokeCount": 3,
+      "translit": "kawa",
+      "tts": {
+        "name": "かわ",
+        "sound": "かわぐち"
+      },
+      "verify": false
     },
     {
-      "id": "jpan-kanji.u5927",
-      "kind": "character",
-      "glyph": "大",
-      "names": {
-        "kana": "おお",
-        "romaji": "ō"
-      },
-      "meanings": {
-        "en": "big",
-        "es": "grande",
-        "fr": "grand"
-      },
-      "translit": "ō",
-      "hanziLink": "han.u5927",
       "confusables": [],
-      "order": 12,
-      "strokeCount": 3,
-      "extended": false,
       "examples": [
         {
           "meanings": {
@@ -737,12 +844,13 @@
             "es": "universidad",
             "fr": "université"
           },
-          "translit": "daigaku",
+          "position": "initial",
+          "reading": "だいがく",
           "text": "大学",
-          "reading": "だいがく"
+          "translit": "daigaku"
         }
       ],
-      "verify": false,
+      "extended": false,
       "extra": {
         "hanzi": {
           "note": "Same character in Japanese, Simplified and Traditional Chinese.",
@@ -773,27 +881,31 @@
             }
           ]
         }
-      }
+      },
+      "glyph": "大",
+      "hanziLink": "han.u5927",
+      "id": "jpan-kanji.u5927",
+      "kind": "character",
+      "meanings": {
+        "en": "big",
+        "es": "grande",
+        "fr": "grand"
+      },
+      "names": {
+        "kana": "おお",
+        "romaji": "ō"
+      },
+      "order": 12,
+      "strokeCount": 3,
+      "translit": "ō",
+      "tts": {
+        "name": "おお",
+        "sound": "だいがく"
+      },
+      "verify": false
     },
     {
-      "id": "jpan-kanji.u5c0f",
-      "kind": "character",
-      "glyph": "小",
-      "names": {
-        "kana": "ちいさい",
-        "romaji": "chiisai"
-      },
-      "meanings": {
-        "en": "small",
-        "es": "pequeño",
-        "fr": "petit"
-      },
-      "translit": "chiisai",
-      "hanziLink": "han.u5c0f",
       "confusables": [],
-      "order": 13,
-      "strokeCount": 3,
-      "extended": false,
       "examples": [
         {
           "meanings": {
@@ -801,12 +913,13 @@
             "es": "escuela primaria",
             "fr": "école primaire"
           },
-          "translit": "shōgakkō",
+          "position": "initial",
+          "reading": "しょうがっこう",
           "text": "小学校",
-          "reading": "しょうがっこう"
+          "translit": "shōgakkō"
         }
       ],
-      "verify": false,
+      "extended": false,
       "extra": {
         "hanzi": {
           "note": "Same character in Japanese, Simplified and Traditional Chinese.",
@@ -837,27 +950,31 @@
             }
           ]
         }
-      }
+      },
+      "glyph": "小",
+      "hanziLink": "han.u5c0f",
+      "id": "jpan-kanji.u5c0f",
+      "kind": "character",
+      "meanings": {
+        "en": "small",
+        "es": "pequeño",
+        "fr": "petit"
+      },
+      "names": {
+        "kana": "ちいさい",
+        "romaji": "chiisai"
+      },
+      "order": 13,
+      "strokeCount": 3,
+      "translit": "chiisai",
+      "tts": {
+        "name": "ちいさい",
+        "sound": "しょうがっこう"
+      },
+      "verify": false
     },
     {
-      "id": "jpan-kanji.u4e0a",
-      "kind": "character",
-      "glyph": "上",
-      "names": {
-        "kana": "うえ",
-        "romaji": "ue"
-      },
-      "meanings": {
-        "en": "up, above",
-        "es": "arriba, encima",
-        "fr": "haut, dessus"
-      },
-      "translit": "ue",
-      "hanziLink": "han.u4e0a",
       "confusables": [],
-      "order": 14,
-      "strokeCount": 3,
-      "extended": false,
       "examples": [
         {
           "meanings": {
@@ -865,12 +982,24 @@
             "es": "hábil",
             "fr": "doué"
           },
-          "translit": "jōzu",
+          "position": "initial",
+          "reading": "じょうず",
           "text": "上手",
-          "reading": "じょうず"
+          "translit": "jōzu"
+        },
+        {
+          "meanings": {
+            "en": "boss",
+            "es": "jefe",
+            "fr": "chef"
+          },
+          "position": "initial",
+          "text": "上司",
+          "translit": "jōshi",
+          "ttsText": "じょうし"
         }
       ],
-      "verify": false,
+      "extended": false,
       "extra": {
         "hanzi": {
           "note": "Same character in Japanese, Simplified and Traditional Chinese.",
@@ -901,27 +1030,31 @@
             }
           ]
         }
-      }
+      },
+      "glyph": "上",
+      "hanziLink": "han.u4e0a",
+      "id": "jpan-kanji.u4e0a",
+      "kind": "character",
+      "meanings": {
+        "en": "up, above",
+        "es": "arriba, encima",
+        "fr": "haut, dessus"
+      },
+      "names": {
+        "kana": "うえ",
+        "romaji": "ue"
+      },
+      "order": 14,
+      "strokeCount": 3,
+      "translit": "ue",
+      "tts": {
+        "name": "うえ",
+        "sound": "じょうず"
+      },
+      "verify": false
     },
     {
-      "id": "jpan-kanji.u4e0b",
-      "kind": "character",
-      "glyph": "下",
-      "names": {
-        "kana": "した",
-        "romaji": "shita"
-      },
-      "meanings": {
-        "en": "down, below",
-        "es": "abajo, debajo",
-        "fr": "bas, dessous"
-      },
-      "translit": "shita",
-      "hanziLink": "han.u4e0b",
       "confusables": [],
-      "order": 15,
-      "strokeCount": 3,
-      "extended": false,
       "examples": [
         {
           "meanings": {
@@ -929,12 +1062,24 @@
             "es": "metro",
             "fr": "métro"
           },
-          "translit": "chikatetsu",
+          "position": "medial",
+          "reading": "ちかてつ",
           "text": "地下鉄",
-          "reading": "ちかてつ"
+          "translit": "chikatetsu"
+        },
+        {
+          "meanings": {
+            "en": "sock",
+            "es": "calcetín",
+            "fr": "chaussette"
+          },
+          "position": "final",
+          "text": "靴下",
+          "translit": "kutsushita",
+          "ttsText": "くつした"
         }
       ],
-      "verify": false,
+      "extended": false,
       "extra": {
         "hanzi": {
           "note": "Same character in Japanese, Simplified and Traditional Chinese.",
@@ -969,27 +1114,31 @@
             }
           ]
         }
-      }
+      },
+      "glyph": "下",
+      "hanziLink": "han.u4e0b",
+      "id": "jpan-kanji.u4e0b",
+      "kind": "character",
+      "meanings": {
+        "en": "down, below",
+        "es": "abajo, debajo",
+        "fr": "bas, dessous"
+      },
+      "names": {
+        "kana": "した",
+        "romaji": "shita"
+      },
+      "order": 15,
+      "strokeCount": 3,
+      "translit": "shita",
+      "tts": {
+        "name": "した",
+        "sound": "ちかてつ"
+      },
+      "verify": false
     },
     {
-      "id": "jpan-kanji.u571f",
-      "kind": "character",
-      "glyph": "土",
-      "names": {
-        "kana": "つち",
-        "romaji": "tsuchi"
-      },
-      "meanings": {
-        "en": "earth, soil",
-        "es": "tierra",
-        "fr": "terre"
-      },
-      "translit": "tsuchi",
-      "hanziLink": "han.u571f",
       "confusables": [],
-      "order": 16,
-      "strokeCount": 3,
-      "extended": false,
       "examples": [
         {
           "meanings": {
@@ -997,12 +1146,24 @@
             "es": "sábado",
             "fr": "samedi"
           },
-          "translit": "doyōbi",
+          "position": "initial",
+          "reading": "どようび",
           "text": "土曜日",
-          "reading": "どようび"
+          "translit": "doyōbi"
+        },
+        {
+          "meanings": {
+            "en": "soil",
+            "es": "tierra",
+            "fr": "terre"
+          },
+          "position": "initial",
+          "text": "土",
+          "translit": "tsuchi",
+          "ttsText": "つち"
         }
       ],
-      "verify": false,
+      "extended": false,
       "extra": {
         "hanzi": {
           "note": "Same character in Japanese, Simplified and Traditional Chinese.",
@@ -1029,27 +1190,31 @@
             }
           ]
         }
-      }
+      },
+      "glyph": "土",
+      "hanziLink": "han.u571f",
+      "id": "jpan-kanji.u571f",
+      "kind": "character",
+      "meanings": {
+        "en": "earth, soil",
+        "es": "tierra",
+        "fr": "terre"
+      },
+      "names": {
+        "kana": "つち",
+        "romaji": "tsuchi"
+      },
+      "order": 16,
+      "strokeCount": 3,
+      "translit": "tsuchi",
+      "tts": {
+        "name": "つち",
+        "sound": "どようび"
+      },
+      "verify": false
     },
     {
-      "id": "jpan-kanji.u5973",
-      "kind": "character",
-      "glyph": "女",
-      "names": {
-        "kana": "おんな",
-        "romaji": "onna"
-      },
-      "meanings": {
-        "en": "woman",
-        "es": "mujer",
-        "fr": "femme"
-      },
-      "translit": "onna",
-      "hanziLink": "han.u5973",
       "confusables": [],
-      "order": 17,
-      "strokeCount": 3,
-      "extended": false,
       "examples": [
         {
           "meanings": {
@@ -1057,12 +1222,24 @@
             "es": "niña",
             "fr": "fille"
           },
-          "translit": "onna no ko",
+          "position": "initial",
+          "reading": "おんなのこ",
           "text": "女の子",
-          "reading": "おんなのこ"
+          "translit": "onna no ko"
+        },
+        {
+          "meanings": {
+            "en": "woman",
+            "es": "mujer",
+            "fr": "femme"
+          },
+          "position": "initial",
+          "text": "女",
+          "translit": "onna",
+          "ttsText": "おんな"
         }
       ],
-      "verify": false,
+      "extended": false,
       "extra": {
         "hanzi": {
           "note": "Same character in Japanese, Simplified and Traditional Chinese.",
@@ -1093,26 +1270,31 @@
             }
           ]
         }
-      }
+      },
+      "glyph": "女",
+      "hanziLink": "han.u5973",
+      "id": "jpan-kanji.u5973",
+      "kind": "character",
+      "meanings": {
+        "en": "woman",
+        "es": "mujer",
+        "fr": "femme"
+      },
+      "names": {
+        "kana": "おんな",
+        "romaji": "onna"
+      },
+      "order": 17,
+      "strokeCount": 3,
+      "translit": "onna",
+      "tts": {
+        "name": "おんな",
+        "sound": "おんなのこ"
+      },
+      "verify": false
     },
     {
-      "id": "jpan-kanji.u5b50",
-      "kind": "character",
-      "glyph": "子",
-      "names": {
-        "kana": "こ",
-        "romaji": "ko"
-      },
-      "meanings": {
-        "en": "child",
-        "es": "niño",
-        "fr": "enfant"
-      },
-      "translit": "ko",
       "confusables": [],
-      "order": 18,
-      "strokeCount": 3,
-      "extended": false,
       "examples": [
         {
           "meanings": {
@@ -1120,12 +1302,46 @@
             "es": "niño",
             "fr": "enfant"
           },
-          "translit": "kodomo",
+          "position": "initial",
+          "reading": "こども",
           "text": "子供",
-          "reading": "こども"
+          "translit": "kodomo"
+        },
+        {
+          "meanings": {
+            "en": "son",
+            "es": "hijo",
+            "fr": "fils"
+          },
+          "position": "final",
+          "text": "息子",
+          "translit": "musuko",
+          "ttsText": "むすこ"
+        },
+        {
+          "meanings": {
+            "en": "chair",
+            "es": "silla",
+            "fr": "chaise"
+          },
+          "position": "final",
+          "text": "椅子",
+          "translit": "isu",
+          "ttsText": "いす"
+        },
+        {
+          "meanings": {
+            "en": "hat",
+            "es": "sombrero",
+            "fr": "chapeau"
+          },
+          "position": "final",
+          "text": "帽子",
+          "translit": "bōshi",
+          "ttsText": "ぼうし"
         }
       ],
-      "verify": false,
+      "extended": false,
       "extra": {
         "hanzi": {
           "note": "Same character in Japanese, Simplified and Traditional Chinese.",
@@ -1152,27 +1368,30 @@
             }
           ]
         }
-      }
+      },
+      "glyph": "子",
+      "id": "jpan-kanji.u5b50",
+      "kind": "character",
+      "meanings": {
+        "en": "child",
+        "es": "niño",
+        "fr": "enfant"
+      },
+      "names": {
+        "kana": "こ",
+        "romaji": "ko"
+      },
+      "order": 18,
+      "strokeCount": 3,
+      "translit": "ko",
+      "tts": {
+        "name": "こ",
+        "sound": "こども"
+      },
+      "verify": false
     },
     {
-      "id": "jpan-kanji.u65e5",
-      "kind": "character",
-      "glyph": "日",
-      "names": {
-        "kana": "ひ",
-        "romaji": "hi"
-      },
-      "meanings": {
-        "en": "sun, day",
-        "es": "sol, día",
-        "fr": "soleil, jour"
-      },
-      "translit": "hi",
-      "hanziLink": "han.u65e5",
       "confusables": [],
-      "order": 19,
-      "strokeCount": 4,
-      "extended": false,
       "examples": [
         {
           "meanings": {
@@ -1180,12 +1399,46 @@
             "es": "Japón",
             "fr": "Japon"
           },
-          "translit": "Nihon",
+          "position": "initial",
+          "reading": "にほん",
           "text": "日本",
-          "reading": "にほん"
+          "translit": "Nihon"
+        },
+        {
+          "meanings": {
+            "en": "today",
+            "es": "hoy",
+            "fr": "aujourd'hui"
+          },
+          "position": "final",
+          "text": "今日",
+          "translit": "kyō",
+          "ttsText": "きょう"
+        },
+        {
+          "meanings": {
+            "en": "day",
+            "es": "día",
+            "fr": "jour"
+          },
+          "position": "initial",
+          "text": "日",
+          "translit": "hi",
+          "ttsText": "ひ"
+        },
+        {
+          "meanings": {
+            "en": "tomorrow",
+            "es": "mañana",
+            "fr": "demain"
+          },
+          "position": "final",
+          "text": "明日",
+          "translit": "ashita",
+          "ttsText": "あした"
         }
       ],
-      "verify": false,
+      "extended": false,
       "extra": {
         "hanzi": {
           "note": "Same character in Japanese, Simplified and Traditional Chinese.",
@@ -1216,27 +1469,31 @@
             }
           ]
         }
-      }
+      },
+      "glyph": "日",
+      "hanziLink": "han.u65e5",
+      "id": "jpan-kanji.u65e5",
+      "kind": "character",
+      "meanings": {
+        "en": "sun, day",
+        "es": "sol, día",
+        "fr": "soleil, jour"
+      },
+      "names": {
+        "kana": "ひ",
+        "romaji": "hi"
+      },
+      "order": 19,
+      "strokeCount": 4,
+      "translit": "hi",
+      "tts": {
+        "name": "ひ",
+        "sound": "にほん"
+      },
+      "verify": false
     },
     {
-      "id": "jpan-kanji.u6708",
-      "kind": "character",
-      "glyph": "月",
-      "names": {
-        "kana": "つき",
-        "romaji": "tsuki"
-      },
-      "meanings": {
-        "en": "moon, month",
-        "es": "luna, mes",
-        "fr": "lune, mois"
-      },
-      "translit": "tsuki",
-      "hanziLink": "han.u6708",
       "confusables": [],
-      "order": 20,
-      "strokeCount": 4,
-      "extended": false,
       "examples": [
         {
           "meanings": {
@@ -1244,12 +1501,24 @@
             "es": "lunes",
             "fr": "lundi"
           },
-          "translit": "getsuyōbi",
+          "position": "initial",
+          "reading": "げつようび",
           "text": "月曜日",
-          "reading": "げつようび"
+          "translit": "getsuyōbi"
+        },
+        {
+          "meanings": {
+            "en": "moon",
+            "es": "luna",
+            "fr": "lune"
+          },
+          "position": "initial",
+          "text": "月",
+          "translit": "tsuki",
+          "ttsText": "つき"
         }
       ],
-      "verify": false,
+      "extended": false,
       "extra": {
         "hanzi": {
           "note": "Same character in Japanese, Simplified and Traditional Chinese.",
@@ -1276,27 +1545,31 @@
             }
           ]
         }
-      }
+      },
+      "glyph": "月",
+      "hanziLink": "han.u6708",
+      "id": "jpan-kanji.u6708",
+      "kind": "character",
+      "meanings": {
+        "en": "moon, month",
+        "es": "luna, mes",
+        "fr": "lune, mois"
+      },
+      "names": {
+        "kana": "つき",
+        "romaji": "tsuki"
+      },
+      "order": 20,
+      "strokeCount": 4,
+      "translit": "tsuki",
+      "tts": {
+        "name": "つき",
+        "sound": "げつようび"
+      },
+      "verify": false
     },
     {
-      "id": "jpan-kanji.u706b",
-      "kind": "character",
-      "glyph": "火",
-      "names": {
-        "kana": "ひ",
-        "romaji": "hi"
-      },
-      "meanings": {
-        "en": "fire",
-        "es": "fuego",
-        "fr": "feu"
-      },
-      "translit": "hi",
-      "hanziLink": "han.u706b",
       "confusables": [],
-      "order": 21,
-      "strokeCount": 4,
-      "extended": false,
       "examples": [
         {
           "meanings": {
@@ -1304,12 +1577,35 @@
             "es": "martes",
             "fr": "mardi"
           },
-          "translit": "kayōbi",
+          "position": "initial",
+          "reading": "かようび",
           "text": "火曜日",
-          "reading": "かようび"
+          "translit": "kayōbi"
+        },
+        {
+          "meanings": {
+            "en": "fire",
+            "es": "fuego",
+            "fr": "feu"
+          },
+          "position": "initial",
+          "text": "火",
+          "translit": "hi",
+          "ttsText": "ひ"
+        },
+        {
+          "meanings": {
+            "en": "Mars",
+            "es": "Marte",
+            "fr": "Mars"
+          },
+          "position": "initial",
+          "text": "火星",
+          "translit": "kasei",
+          "ttsText": "かせい"
         }
       ],
-      "verify": false,
+      "extended": false,
       "extra": {
         "hanzi": {
           "note": "Same character in Japanese, Simplified and Traditional Chinese.",
@@ -1332,27 +1628,31 @@
             }
           ]
         }
-      }
+      },
+      "glyph": "火",
+      "hanziLink": "han.u706b",
+      "id": "jpan-kanji.u706b",
+      "kind": "character",
+      "meanings": {
+        "en": "fire",
+        "es": "fuego",
+        "fr": "feu"
+      },
+      "names": {
+        "kana": "ひ",
+        "romaji": "hi"
+      },
+      "order": 21,
+      "strokeCount": 4,
+      "translit": "hi",
+      "tts": {
+        "name": "ひ",
+        "sound": "かようび"
+      },
+      "verify": false
     },
     {
-      "id": "jpan-kanji.u6c34",
-      "kind": "character",
-      "glyph": "水",
-      "names": {
-        "kana": "みず",
-        "romaji": "mizu"
-      },
-      "meanings": {
-        "en": "water",
-        "es": "agua",
-        "fr": "eau"
-      },
-      "translit": "mizu",
-      "hanziLink": "han.u6c34",
       "confusables": [],
-      "order": 22,
-      "strokeCount": 4,
-      "extended": false,
       "examples": [
         {
           "meanings": {
@@ -1360,12 +1660,24 @@
             "es": "miércoles",
             "fr": "mercredi"
           },
-          "translit": "suiyōbi",
+          "position": "initial",
+          "reading": "すいようび",
           "text": "水曜日",
-          "reading": "すいようび"
+          "translit": "suiyōbi"
+        },
+        {
+          "meanings": {
+            "en": "water",
+            "es": "agua",
+            "fr": "eau"
+          },
+          "position": "initial",
+          "text": "水",
+          "translit": "mizu",
+          "ttsText": "みず"
         }
       ],
-      "verify": false,
+      "extended": false,
       "extra": {
         "hanzi": {
           "note": "Same character in Japanese, Simplified and Traditional Chinese.",
@@ -1388,27 +1700,31 @@
             }
           ]
         }
-      }
+      },
+      "glyph": "水",
+      "hanziLink": "han.u6c34",
+      "id": "jpan-kanji.u6c34",
+      "kind": "character",
+      "meanings": {
+        "en": "water",
+        "es": "agua",
+        "fr": "eau"
+      },
+      "names": {
+        "kana": "みず",
+        "romaji": "mizu"
+      },
+      "order": 22,
+      "strokeCount": 4,
+      "translit": "mizu",
+      "tts": {
+        "name": "みず",
+        "sound": "すいようび"
+      },
+      "verify": false
     },
     {
-      "id": "jpan-kanji.u6728",
-      "kind": "character",
-      "glyph": "木",
-      "names": {
-        "kana": "き",
-        "romaji": "ki"
-      },
-      "meanings": {
-        "en": "tree, wood",
-        "es": "árbol, madera",
-        "fr": "arbre, bois"
-      },
-      "translit": "ki",
-      "hanziLink": "han.u6728",
       "confusables": [],
-      "order": 23,
-      "strokeCount": 4,
-      "extended": false,
       "examples": [
         {
           "meanings": {
@@ -1416,12 +1732,24 @@
             "es": "jueves",
             "fr": "jeudi"
           },
-          "translit": "mokuyōbi",
+          "position": "initial",
+          "reading": "もくようび",
           "text": "木曜日",
-          "reading": "もくようび"
+          "translit": "mokuyōbi"
+        },
+        {
+          "meanings": {
+            "en": "tree",
+            "es": "árbol",
+            "fr": "arbre"
+          },
+          "position": "initial",
+          "text": "木",
+          "translit": "ki",
+          "ttsText": "き"
         }
       ],
-      "verify": false,
+      "extended": false,
       "extra": {
         "hanzi": {
           "note": "Same character in Japanese, Simplified and Traditional Chinese.",
@@ -1448,27 +1776,31 @@
             }
           ]
         }
-      }
+      },
+      "glyph": "木",
+      "hanziLink": "han.u6728",
+      "id": "jpan-kanji.u6728",
+      "kind": "character",
+      "meanings": {
+        "en": "tree, wood",
+        "es": "árbol, madera",
+        "fr": "arbre, bois"
+      },
+      "names": {
+        "kana": "き",
+        "romaji": "ki"
+      },
+      "order": 23,
+      "strokeCount": 4,
+      "translit": "ki",
+      "tts": {
+        "name": "き",
+        "sound": "もくようび"
+      },
+      "verify": false
     },
     {
-      "id": "jpan-kanji.u4e2d",
-      "kind": "character",
-      "glyph": "中",
-      "names": {
-        "kana": "なか",
-        "romaji": "naka"
-      },
-      "meanings": {
-        "en": "middle, inside",
-        "es": "medio, dentro",
-        "fr": "milieu, dedans"
-      },
-      "translit": "naka",
-      "hanziLink": "han.u4e2d",
       "confusables": [],
-      "order": 24,
-      "strokeCount": 4,
-      "extended": false,
       "examples": [
         {
           "meanings": {
@@ -1476,12 +1808,13 @@
             "es": "China",
             "fr": "Chine"
           },
-          "translit": "Chūgoku",
+          "position": "initial",
+          "reading": "ちゅうごく",
           "text": "中国",
-          "reading": "ちゅうごく"
+          "translit": "Chūgoku"
         }
       ],
-      "verify": false,
+      "extended": false,
       "extra": {
         "hanzi": {
           "note": "Same character in Japanese, Simplified and Traditional Chinese.",
@@ -1504,27 +1837,31 @@
             }
           ]
         }
-      }
+      },
+      "glyph": "中",
+      "hanziLink": "han.u4e2d",
+      "id": "jpan-kanji.u4e2d",
+      "kind": "character",
+      "meanings": {
+        "en": "middle, inside",
+        "es": "medio, dentro",
+        "fr": "milieu, dedans"
+      },
+      "names": {
+        "kana": "なか",
+        "romaji": "naka"
+      },
+      "order": 24,
+      "strokeCount": 4,
+      "translit": "naka",
+      "tts": {
+        "name": "なか",
+        "sound": "ちゅうごく"
+      },
+      "verify": false
     },
     {
-      "id": "jpan-kanji.u624b",
-      "kind": "character",
-      "glyph": "手",
-      "names": {
-        "kana": "て",
-        "romaji": "te"
-      },
-      "meanings": {
-        "en": "hand",
-        "es": "mano",
-        "fr": "main"
-      },
-      "translit": "te",
-      "hanziLink": "han.u624b",
       "confusables": [],
-      "order": 25,
-      "strokeCount": 4,
-      "extended": false,
       "examples": [
         {
           "meanings": {
@@ -1532,12 +1869,35 @@
             "es": "carta",
             "fr": "lettre"
           },
-          "translit": "tegami",
+          "position": "initial",
+          "reading": "てがみ",
           "text": "手紙",
-          "reading": "てがみ"
+          "translit": "tegami"
+        },
+        {
+          "meanings": {
+            "en": "hand",
+            "es": "mano",
+            "fr": "main"
+          },
+          "position": "initial",
+          "text": "手",
+          "translit": "te",
+          "ttsText": "て"
+        },
+        {
+          "meanings": {
+            "en": "glove",
+            "es": "guante",
+            "fr": "gant"
+          },
+          "position": "initial",
+          "text": "手袋",
+          "translit": "tebukuro",
+          "ttsText": "てぶくろ"
         }
       ],
-      "verify": false,
+      "extended": false,
       "extra": {
         "hanzi": {
           "note": "Same character in Japanese, Simplified and Traditional Chinese.",
@@ -1560,27 +1920,31 @@
             }
           ]
         }
-      }
+      },
+      "glyph": "手",
+      "hanziLink": "han.u624b",
+      "id": "jpan-kanji.u624b",
+      "kind": "character",
+      "meanings": {
+        "en": "hand",
+        "es": "mano",
+        "fr": "main"
+      },
+      "names": {
+        "kana": "て",
+        "romaji": "te"
+      },
+      "order": 25,
+      "strokeCount": 4,
+      "translit": "te",
+      "tts": {
+        "name": "て",
+        "sound": "てがみ"
+      },
+      "verify": false
     },
     {
-      "id": "jpan-kanji.u4e94",
-      "kind": "character",
-      "glyph": "五",
-      "names": {
-        "kana": "いつ",
-        "romaji": "itsu"
-      },
-      "meanings": {
-        "en": "five",
-        "es": "cinco",
-        "fr": "cinq"
-      },
-      "translit": "itsu",
-      "hanziLink": "han.u4e94",
       "confusables": [],
-      "order": 26,
-      "strokeCount": 4,
-      "extended": false,
       "examples": [
         {
           "meanings": {
@@ -1588,12 +1952,24 @@
             "es": "mayo",
             "fr": "mai"
           },
-          "translit": "gogatsu",
+          "position": "initial",
+          "reading": "ごがつ",
           "text": "五月",
-          "reading": "ごがつ"
+          "translit": "gogatsu"
+        },
+        {
+          "meanings": {
+            "en": "five",
+            "es": "cinco",
+            "fr": "cinq"
+          },
+          "position": "initial",
+          "text": "五",
+          "translit": "go",
+          "ttsText": "ご"
         }
       ],
-      "verify": false,
+      "extended": false,
       "extra": {
         "hanzi": {
           "note": "Same character in Japanese, Simplified and Traditional Chinese.",
@@ -1620,27 +1996,31 @@
             }
           ]
         }
-      }
+      },
+      "glyph": "五",
+      "hanziLink": "han.u4e94",
+      "id": "jpan-kanji.u4e94",
+      "kind": "character",
+      "meanings": {
+        "en": "five",
+        "es": "cinco",
+        "fr": "cinq"
+      },
+      "names": {
+        "kana": "いつ",
+        "romaji": "itsu"
+      },
+      "order": 26,
+      "strokeCount": 4,
+      "translit": "itsu",
+      "tts": {
+        "name": "いつ",
+        "sound": "ごがつ"
+      },
+      "verify": false
     },
     {
-      "id": "jpan-kanji.u516d",
-      "kind": "character",
-      "glyph": "六",
-      "names": {
-        "kana": "む",
-        "romaji": "mu"
-      },
-      "meanings": {
-        "en": "six",
-        "es": "seis",
-        "fr": "six"
-      },
-      "translit": "mu",
-      "hanziLink": "han.u516d",
       "confusables": [],
-      "order": 27,
-      "strokeCount": 4,
-      "extended": false,
       "examples": [
         {
           "meanings": {
@@ -1648,12 +2028,24 @@
             "es": "las seis",
             "fr": "six heures"
           },
-          "translit": "rokuji",
+          "position": "initial",
+          "reading": "ろくじ",
           "text": "六時",
-          "reading": "ろくじ"
+          "translit": "rokuji"
+        },
+        {
+          "meanings": {
+            "en": "six",
+            "es": "seis",
+            "fr": "six"
+          },
+          "position": "initial",
+          "text": "六",
+          "translit": "roku",
+          "ttsText": "ろく"
         }
       ],
-      "verify": false,
+      "extended": false,
       "extra": {
         "hanzi": {
           "note": "Same character in Japanese, Simplified and Traditional Chinese.",
@@ -1680,26 +2072,31 @@
             }
           ]
         }
-      }
+      },
+      "glyph": "六",
+      "hanziLink": "han.u516d",
+      "id": "jpan-kanji.u516d",
+      "kind": "character",
+      "meanings": {
+        "en": "six",
+        "es": "seis",
+        "fr": "six"
+      },
+      "names": {
+        "kana": "む",
+        "romaji": "mu"
+      },
+      "order": 27,
+      "strokeCount": 4,
+      "translit": "mu",
+      "tts": {
+        "name": "む",
+        "sound": "ろくじ"
+      },
+      "verify": false
     },
     {
-      "id": "jpan-kanji.u4eca",
-      "kind": "character",
-      "glyph": "今",
-      "names": {
-        "kana": "いま",
-        "romaji": "ima"
-      },
-      "meanings": {
-        "en": "now",
-        "es": "ahora",
-        "fr": "maintenant"
-      },
-      "translit": "ima",
       "confusables": [],
-      "order": 28,
-      "strokeCount": 4,
-      "extended": false,
       "examples": [
         {
           "meanings": {
@@ -1707,12 +2104,13 @@
             "es": "hoy",
             "fr": "aujourd’hui"
           },
-          "translit": "kyō",
+          "position": "initial",
+          "reading": "きょう",
           "text": "今日",
-          "reading": "きょう"
+          "translit": "kyō"
         }
       ],
-      "verify": false,
+      "extended": false,
       "extra": {
         "hanzi": {
           "note": "Same character in Japanese, Simplified and Traditional Chinese.",
@@ -1739,27 +2137,30 @@
             }
           ]
         }
-      }
+      },
+      "glyph": "今",
+      "id": "jpan-kanji.u4eca",
+      "kind": "character",
+      "meanings": {
+        "en": "now",
+        "es": "ahora",
+        "fr": "maintenant"
+      },
+      "names": {
+        "kana": "いま",
+        "romaji": "ima"
+      },
+      "order": 28,
+      "strokeCount": 4,
+      "translit": "ima",
+      "tts": {
+        "name": "いま",
+        "sound": "きょう"
+      },
+      "verify": false
     },
     {
-      "id": "jpan-kanji.u751f",
-      "kind": "character",
-      "glyph": "生",
-      "names": {
-        "kana": "いきる",
-        "romaji": "ikiru"
-      },
-      "meanings": {
-        "en": "life, birth",
-        "es": "vida, nacer",
-        "fr": "vie, naissance"
-      },
-      "translit": "ikiru",
-      "hanziLink": "han.u751f",
       "confusables": [],
-      "order": 29,
-      "strokeCount": 5,
-      "extended": false,
       "examples": [
         {
           "meanings": {
@@ -1767,12 +2168,24 @@
             "es": "profesor",
             "fr": "professeur"
           },
-          "translit": "sensei",
+          "position": "final",
+          "reading": "せんせい",
           "text": "先生",
-          "reading": "せんせい"
+          "translit": "sensei"
+        },
+        {
+          "meanings": {
+            "en": "student",
+            "es": "alumno",
+            "fr": "élève"
+          },
+          "position": "final",
+          "text": "学生",
+          "translit": "gakusei",
+          "ttsText": "がくせい"
         }
       ],
-      "verify": false,
+      "extended": false,
       "extra": {
         "hanzi": {
           "note": "Same character in Japanese, Simplified and Traditional Chinese.",
@@ -1807,27 +2220,31 @@
             }
           ]
         }
-      }
+      },
+      "glyph": "生",
+      "hanziLink": "han.u751f",
+      "id": "jpan-kanji.u751f",
+      "kind": "character",
+      "meanings": {
+        "en": "life, birth",
+        "es": "vida, nacer",
+        "fr": "vie, naissance"
+      },
+      "names": {
+        "kana": "いきる",
+        "romaji": "ikiru"
+      },
+      "order": 29,
+      "strokeCount": 5,
+      "translit": "ikiru",
+      "tts": {
+        "name": "いきる",
+        "sound": "せんせい"
+      },
+      "verify": false
     },
     {
-      "id": "jpan-kanji.u767d",
-      "kind": "character",
-      "glyph": "白",
-      "names": {
-        "kana": "しろ",
-        "romaji": "shiro"
-      },
-      "meanings": {
-        "en": "white",
-        "es": "blanco",
-        "fr": "blanc"
-      },
-      "translit": "shiro",
-      "hanziLink": "han.u767d",
       "confusables": [],
-      "order": 30,
-      "strokeCount": 5,
-      "extended": false,
       "examples": [
         {
           "meanings": {
@@ -1835,12 +2252,24 @@
             "es": "blanco",
             "fr": "blanc"
           },
-          "translit": "shiroi",
+          "position": "initial",
+          "reading": "しろい",
           "text": "白い",
-          "reading": "しろい"
+          "translit": "shiroi"
+        },
+        {
+          "meanings": {
+            "en": "white",
+            "es": "blanco",
+            "fr": "blanc"
+          },
+          "position": "initial",
+          "text": "白",
+          "translit": "shiro",
+          "ttsText": "しろ"
         }
       ],
-      "verify": false,
+      "extended": false,
       "extra": {
         "hanzi": {
           "note": "Same character in Japanese, Simplified and Traditional Chinese.",
@@ -1871,27 +2300,31 @@
             }
           ]
         }
-      }
+      },
+      "glyph": "白",
+      "hanziLink": "han.u767d",
+      "id": "jpan-kanji.u767d",
+      "kind": "character",
+      "meanings": {
+        "en": "white",
+        "es": "blanco",
+        "fr": "blanc"
+      },
+      "names": {
+        "kana": "しろ",
+        "romaji": "shiro"
+      },
+      "order": 30,
+      "strokeCount": 5,
+      "translit": "shiro",
+      "tts": {
+        "name": "しろ",
+        "sound": "しろい"
+      },
+      "verify": false
     },
     {
-      "id": "jpan-kanji.u7530",
-      "kind": "character",
-      "glyph": "田",
-      "names": {
-        "kana": "た",
-        "romaji": "ta"
-      },
-      "meanings": {
-        "en": "rice field",
-        "es": "arrozal",
-        "fr": "rizière"
-      },
-      "translit": "ta",
-      "hanziLink": "han.u7530",
       "confusables": [],
-      "order": 31,
-      "strokeCount": 5,
-      "extended": false,
       "examples": [
         {
           "meanings": {
@@ -1899,12 +2332,13 @@
             "es": "Tanaka (apellido)",
             "fr": "Tanaka (nom de famille)"
           },
-          "translit": "Tanaka",
+          "position": "initial",
+          "reading": "たなか",
           "text": "田中",
-          "reading": "たなか"
+          "translit": "Tanaka"
         }
       ],
-      "verify": false,
+      "extended": false,
       "extra": {
         "hanzi": {
           "note": "Same character in Japanese, Simplified and Traditional Chinese.",
@@ -1927,27 +2361,31 @@
             }
           ]
         }
-      }
+      },
+      "glyph": "田",
+      "hanziLink": "han.u7530",
+      "id": "jpan-kanji.u7530",
+      "kind": "character",
+      "meanings": {
+        "en": "rice field",
+        "es": "arrozal",
+        "fr": "rizière"
+      },
+      "names": {
+        "kana": "た",
+        "romaji": "ta"
+      },
+      "order": 31,
+      "strokeCount": 5,
+      "translit": "ta",
+      "tts": {
+        "name": "た",
+        "sound": "たなか"
+      },
+      "verify": false
     },
     {
-      "id": "jpan-kanji.u76ee",
-      "kind": "character",
-      "glyph": "目",
-      "names": {
-        "kana": "め",
-        "romaji": "me"
-      },
-      "meanings": {
-        "en": "eye",
-        "es": "ojo",
-        "fr": "œil"
-      },
-      "translit": "me",
-      "hanziLink": "han.u76ee",
       "confusables": [],
-      "order": 32,
-      "strokeCount": 5,
-      "extended": false,
       "examples": [
         {
           "meanings": {
@@ -1955,12 +2393,24 @@
             "es": "colirio",
             "fr": "collyre"
           },
-          "translit": "megusuri",
+          "position": "initial",
+          "reading": "めぐすり",
           "text": "目薬",
-          "reading": "めぐすり"
+          "translit": "megusuri"
+        },
+        {
+          "meanings": {
+            "en": "eye",
+            "es": "ojo",
+            "fr": "œil"
+          },
+          "position": "initial",
+          "text": "目",
+          "translit": "me",
+          "ttsText": "め"
         }
       ],
-      "verify": false,
+      "extended": false,
       "extra": {
         "hanzi": {
           "note": "Same character in Japanese, Simplified and Traditional Chinese.",
@@ -1987,27 +2437,31 @@
             }
           ]
         }
-      }
+      },
+      "glyph": "目",
+      "hanziLink": "han.u76ee",
+      "id": "jpan-kanji.u76ee",
+      "kind": "character",
+      "meanings": {
+        "en": "eye",
+        "es": "ojo",
+        "fr": "œil"
+      },
+      "names": {
+        "kana": "め",
+        "romaji": "me"
+      },
+      "order": 32,
+      "strokeCount": 5,
+      "translit": "me",
+      "tts": {
+        "name": "め",
+        "sound": "めぐすり"
+      },
+      "verify": false
     },
     {
-      "id": "jpan-kanji.u56db",
-      "kind": "character",
-      "glyph": "四",
-      "names": {
-        "kana": "よ",
-        "romaji": "yo"
-      },
-      "meanings": {
-        "en": "four",
-        "es": "cuatro",
-        "fr": "quatre"
-      },
-      "translit": "yo",
-      "hanziLink": "han.u56db",
       "confusables": [],
-      "order": 33,
-      "strokeCount": 5,
-      "extended": false,
       "examples": [
         {
           "meanings": {
@@ -2015,12 +2469,35 @@
             "es": "abril",
             "fr": "avril"
           },
-          "translit": "shigatsu",
+          "position": "initial",
+          "reading": "しがつ",
           "text": "四月",
-          "reading": "しがつ"
+          "translit": "shigatsu"
+        },
+        {
+          "meanings": {
+            "en": "square",
+            "es": "cuadrado",
+            "fr": "carré"
+          },
+          "position": "initial",
+          "text": "四角",
+          "translit": "shikaku",
+          "ttsText": "しかく"
+        },
+        {
+          "meanings": {
+            "en": "four",
+            "es": "cuatro",
+            "fr": "quatre"
+          },
+          "position": "initial",
+          "text": "四",
+          "translit": "yon",
+          "ttsText": "よん"
         }
       ],
-      "verify": false,
+      "extended": false,
       "extra": {
         "hanzi": {
           "note": "Same character in Japanese, Simplified and Traditional Chinese.",
@@ -2051,27 +2528,31 @@
             }
           ]
         }
-      }
+      },
+      "glyph": "四",
+      "hanziLink": "han.u56db",
+      "id": "jpan-kanji.u56db",
+      "kind": "character",
+      "meanings": {
+        "en": "four",
+        "es": "cuatro",
+        "fr": "quatre"
+      },
+      "names": {
+        "kana": "よ",
+        "romaji": "yo"
+      },
+      "order": 33,
+      "strokeCount": 5,
+      "translit": "yo",
+      "tts": {
+        "name": "よ",
+        "sound": "しがつ"
+      },
+      "verify": false
     },
     {
-      "id": "jpan-kanji.u672c",
-      "kind": "character",
-      "glyph": "本",
-      "names": {
-        "kana": "もと",
-        "romaji": "moto"
-      },
-      "meanings": {
-        "en": "book, origin",
-        "es": "libro, origen",
-        "fr": "livre, origine"
-      },
-      "translit": "moto",
-      "hanziLink": "han.u672c",
       "confusables": [],
-      "order": 34,
-      "strokeCount": 5,
-      "extended": false,
       "examples": [
         {
           "meanings": {
@@ -2079,12 +2560,24 @@
             "es": "Japón",
             "fr": "Japon"
           },
-          "translit": "Nihon",
+          "position": "final",
+          "reading": "にほん",
           "text": "日本",
-          "reading": "にほん"
+          "translit": "Nihon"
+        },
+        {
+          "meanings": {
+            "en": "book",
+            "es": "libro",
+            "fr": "livre"
+          },
+          "position": "initial",
+          "text": "本",
+          "translit": "hon",
+          "ttsText": "ほん"
         }
       ],
-      "verify": false,
+      "extended": false,
       "extra": {
         "hanzi": {
           "note": "Same character in Japanese, Simplified and Traditional Chinese.",
@@ -2107,26 +2600,31 @@
             }
           ]
         }
-      }
+      },
+      "glyph": "本",
+      "hanziLink": "han.u672c",
+      "id": "jpan-kanji.u672c",
+      "kind": "character",
+      "meanings": {
+        "en": "book, origin",
+        "es": "libro, origen",
+        "fr": "livre, origine"
+      },
+      "names": {
+        "kana": "もと",
+        "romaji": "moto"
+      },
+      "order": 34,
+      "strokeCount": 5,
+      "translit": "moto",
+      "tts": {
+        "name": "もと",
+        "sound": "にほん"
+      },
+      "verify": false
     },
     {
-      "id": "jpan-kanji.u51fa",
-      "kind": "character",
-      "glyph": "出",
-      "names": {
-        "kana": "でる",
-        "romaji": "deru"
-      },
-      "meanings": {
-        "en": "go out, exit",
-        "es": "salir",
-        "fr": "sortir"
-      },
-      "translit": "deru",
       "confusables": [],
-      "order": 35,
-      "strokeCount": 5,
-      "extended": false,
       "examples": [
         {
           "meanings": {
@@ -2134,12 +2632,13 @@
             "es": "salida",
             "fr": "sortie"
           },
-          "translit": "deguchi",
+          "position": "initial",
+          "reading": "でぐち",
           "text": "出口",
-          "reading": "でぐち"
+          "translit": "deguchi"
         }
       ],
-      "verify": false,
+      "extended": false,
       "extra": {
         "hanzi": {
           "note": "Same character in Japanese, Simplified and Traditional Chinese.",
@@ -2166,27 +2665,30 @@
             }
           ]
         }
-      }
+      },
+      "glyph": "出",
+      "id": "jpan-kanji.u51fa",
+      "kind": "character",
+      "meanings": {
+        "en": "go out, exit",
+        "es": "salir",
+        "fr": "sortir"
+      },
+      "names": {
+        "kana": "でる",
+        "romaji": "deru"
+      },
+      "order": 35,
+      "strokeCount": 5,
+      "translit": "deru",
+      "tts": {
+        "name": "でる",
+        "sound": "でぐち"
+      },
+      "verify": false
     },
     {
-      "id": "jpan-kanji.u5e74",
-      "kind": "character",
-      "glyph": "年",
-      "names": {
-        "kana": "とし",
-        "romaji": "toshi"
-      },
-      "meanings": {
-        "en": "year",
-        "es": "año",
-        "fr": "année"
-      },
-      "translit": "toshi",
-      "hanziLink": "han.u5e74",
       "confusables": [],
-      "order": 36,
-      "strokeCount": 6,
-      "extended": false,
       "examples": [
         {
           "meanings": {
@@ -2194,12 +2696,24 @@
             "es": "este año",
             "fr": "cette année"
           },
-          "translit": "kotoshi",
+          "position": "final",
+          "reading": "ことし",
           "text": "今年",
-          "reading": "ことし"
+          "translit": "kotoshi"
+        },
+        {
+          "meanings": {
+            "en": "year",
+            "es": "año",
+            "fr": "année"
+          },
+          "position": "initial",
+          "text": "年",
+          "translit": "toshi",
+          "ttsText": "とし"
         }
       ],
-      "verify": false,
+      "extended": false,
       "extra": {
         "hanzi": {
           "note": "Same character in Japanese, Simplified and Traditional Chinese.",
@@ -2222,26 +2736,31 @@
             }
           ]
         }
-      }
+      },
+      "glyph": "年",
+      "hanziLink": "han.u5e74",
+      "id": "jpan-kanji.u5e74",
+      "kind": "character",
+      "meanings": {
+        "en": "year",
+        "es": "año",
+        "fr": "année"
+      },
+      "names": {
+        "kana": "とし",
+        "romaji": "toshi"
+      },
+      "order": 36,
+      "strokeCount": 6,
+      "translit": "toshi",
+      "tts": {
+        "name": "とし",
+        "sound": "ことし"
+      },
+      "verify": false
     },
     {
-      "id": "jpan-kanji.u540d",
-      "kind": "character",
-      "glyph": "名",
-      "names": {
-        "kana": "な",
-        "romaji": "na"
-      },
-      "meanings": {
-        "en": "name",
-        "es": "nombre",
-        "fr": "nom"
-      },
-      "translit": "na",
       "confusables": [],
-      "order": 37,
-      "strokeCount": 6,
-      "extended": false,
       "examples": [
         {
           "meanings": {
@@ -2249,12 +2768,13 @@
             "es": "nombre",
             "fr": "nom"
           },
-          "translit": "namae",
+          "position": "initial",
+          "reading": "なまえ",
           "text": "名前",
-          "reading": "なまえ"
+          "translit": "namae"
         }
       ],
-      "verify": false,
+      "extended": false,
       "extra": {
         "hanzi": {
           "note": "Same character in Japanese, Simplified and Traditional Chinese.",
@@ -2281,26 +2801,30 @@
             }
           ]
         }
-      }
+      },
+      "glyph": "名",
+      "id": "jpan-kanji.u540d",
+      "kind": "character",
+      "meanings": {
+        "en": "name",
+        "es": "nombre",
+        "fr": "nom"
+      },
+      "names": {
+        "kana": "な",
+        "romaji": "na"
+      },
+      "order": 37,
+      "strokeCount": 6,
+      "translit": "na",
+      "tts": {
+        "name": "な",
+        "sound": "なまえ"
+      },
+      "verify": false
     },
     {
-      "id": "jpan-kanji.u4f11",
-      "kind": "character",
-      "glyph": "休",
-      "names": {
-        "kana": "やすむ",
-        "romaji": "yasumu"
-      },
-      "meanings": {
-        "en": "rest",
-        "es": "descanso",
-        "fr": "repos"
-      },
-      "translit": "yasumu",
       "confusables": [],
-      "order": 38,
-      "strokeCount": 6,
-      "extended": false,
       "examples": [
         {
           "meanings": {
@@ -2308,12 +2832,13 @@
             "es": "vacaciones, descanso",
             "fr": "vacances, repos"
           },
-          "translit": "yasumi",
+          "position": "initial",
+          "reading": "やすみ",
           "text": "休み",
-          "reading": "やすみ"
+          "translit": "yasumi"
         }
       ],
-      "verify": false,
+      "extended": false,
       "extra": {
         "hanzi": {
           "note": "Same character in Japanese, Simplified and Traditional Chinese.",
@@ -2336,26 +2861,30 @@
             }
           ]
         }
-      }
+      },
+      "glyph": "休",
+      "id": "jpan-kanji.u4f11",
+      "kind": "character",
+      "meanings": {
+        "en": "rest",
+        "es": "descanso",
+        "fr": "repos"
+      },
+      "names": {
+        "kana": "やすむ",
+        "romaji": "yasumu"
+      },
+      "order": 38,
+      "strokeCount": 6,
+      "translit": "yasumu",
+      "tts": {
+        "name": "やすむ",
+        "sound": "やすみ"
+      },
+      "verify": false
     },
     {
-      "id": "jpan-kanji.u6c17",
-      "kind": "character",
-      "glyph": "気",
-      "names": {
-        "kana": "キ",
-        "romaji": "ki"
-      },
-      "meanings": {
-        "en": "spirit, air",
-        "es": "espíritu, aire",
-        "fr": "esprit, air"
-      },
-      "translit": "ki",
       "confusables": [],
-      "order": 39,
-      "strokeCount": 6,
-      "extended": false,
       "examples": [
         {
           "meanings": {
@@ -2363,12 +2892,13 @@
             "es": "tiempo (clima)",
             "fr": "temps (météo)"
           },
-          "translit": "tenki",
+          "position": "final",
+          "reading": "てんき",
           "text": "天気",
-          "reading": "てんき"
+          "translit": "tenki"
         }
       ],
-      "verify": false,
+      "extended": false,
       "extra": {
         "hanzi": {
           "note": "Japanese shinjitai 気 differs from both Chinese forms (simplified 气, traditional 氣).",
@@ -2390,27 +2920,30 @@
             }
           ]
         }
-      }
+      },
+      "glyph": "気",
+      "id": "jpan-kanji.u6c17",
+      "kind": "character",
+      "meanings": {
+        "en": "spirit, air",
+        "es": "espíritu, aire",
+        "fr": "esprit, air"
+      },
+      "names": {
+        "kana": "キ",
+        "romaji": "ki"
+      },
+      "order": 39,
+      "strokeCount": 6,
+      "translit": "ki",
+      "tts": {
+        "name": "キ",
+        "sound": "てんき"
+      },
+      "verify": false
     },
     {
-      "id": "jpan-kanji.u7537",
-      "kind": "character",
-      "glyph": "男",
-      "names": {
-        "kana": "おとこ",
-        "romaji": "otoko"
-      },
-      "meanings": {
-        "en": "man",
-        "es": "hombre",
-        "fr": "homme"
-      },
-      "translit": "otoko",
-      "hanziLink": "han.u7537",
       "confusables": [],
-      "order": 40,
-      "strokeCount": 7,
-      "extended": false,
       "examples": [
         {
           "meanings": {
@@ -2418,12 +2951,24 @@
             "es": "niño",
             "fr": "garçon"
           },
-          "translit": "otoko no ko",
+          "position": "initial",
+          "reading": "おとこのこ",
           "text": "男の子",
-          "reading": "おとこのこ"
+          "translit": "otoko no ko"
+        },
+        {
+          "meanings": {
+            "en": "man",
+            "es": "hombre",
+            "fr": "homme"
+          },
+          "position": "initial",
+          "text": "男",
+          "translit": "otoko",
+          "ttsText": "おとこ"
         }
       ],
-      "verify": false,
+      "extended": false,
       "extra": {
         "hanzi": {
           "note": "Same character in Japanese, Simplified and Traditional Chinese.",
@@ -2450,27 +2995,31 @@
             }
           ]
         }
-      }
+      },
+      "glyph": "男",
+      "hanziLink": "han.u7537",
+      "id": "jpan-kanji.u7537",
+      "kind": "character",
+      "meanings": {
+        "en": "man",
+        "es": "hombre",
+        "fr": "homme"
+      },
+      "names": {
+        "kana": "おとこ",
+        "romaji": "otoko"
+      },
+      "order": 40,
+      "strokeCount": 7,
+      "translit": "otoko",
+      "tts": {
+        "name": "おとこ",
+        "sound": "おとこのこ"
+      },
+      "verify": false
     },
     {
-      "id": "jpan-kanji.u898b",
-      "kind": "character",
-      "glyph": "見",
-      "names": {
-        "kana": "みる",
-        "romaji": "miru"
-      },
-      "meanings": {
-        "en": "see",
-        "es": "ver",
-        "fr": "voir"
-      },
-      "translit": "miru",
-      "hanziLink": "hant.u898b",
       "confusables": [],
-      "order": 41,
-      "strokeCount": 7,
-      "extended": false,
       "examples": [
         {
           "meanings": {
@@ -2478,12 +3027,13 @@
             "es": "ver",
             "fr": "voir"
           },
-          "translit": "miru",
+          "position": "initial",
+          "reading": "みる",
           "text": "見る",
-          "reading": "みる"
+          "translit": "miru"
         }
       ],
-      "verify": false,
+      "extended": false,
       "extra": {
         "hanzi": {
           "note": "Japanese uses the traditional form 見.",
@@ -2506,27 +3056,31 @@
             }
           ]
         }
-      }
+      },
+      "glyph": "見",
+      "hanziLink": "hant.u898b",
+      "id": "jpan-kanji.u898b",
+      "kind": "character",
+      "meanings": {
+        "en": "see",
+        "es": "ver",
+        "fr": "voir"
+      },
+      "names": {
+        "kana": "みる",
+        "romaji": "miru"
+      },
+      "order": 41,
+      "strokeCount": 7,
+      "translit": "miru",
+      "tts": {
+        "name": "みる",
+        "sound": "みる"
+      },
+      "verify": false
     },
     {
-      "id": "jpan-kanji.u6765",
-      "kind": "character",
-      "glyph": "来",
-      "names": {
-        "kana": "くる",
-        "romaji": "kuru"
-      },
-      "meanings": {
-        "en": "come",
-        "es": "venir",
-        "fr": "venir"
-      },
-      "translit": "kuru",
-      "hanziLink": "hans.u6765",
       "confusables": [],
-      "order": 42,
-      "strokeCount": 7,
-      "extended": false,
       "examples": [
         {
           "meanings": {
@@ -2534,12 +3088,24 @@
             "es": "el año que viene",
             "fr": "l’année prochaine"
           },
-          "translit": "rainen",
+          "position": "initial",
+          "reading": "らいねん",
           "text": "来年",
-          "reading": "らいねん"
+          "translit": "rainen"
+        },
+        {
+          "meanings": {
+            "en": "to come",
+            "es": "venir",
+            "fr": "venir"
+          },
+          "position": "initial",
+          "text": "来る",
+          "translit": "kuru",
+          "ttsText": "くる"
         }
       ],
-      "verify": false,
+      "extended": false,
       "extra": {
         "hanzi": {
           "note": "Japanese shinjitai 来 matches simplified, not traditional 來.",
@@ -2562,27 +3128,31 @@
             }
           ]
         }
-      }
+      },
+      "glyph": "来",
+      "hanziLink": "hans.u6765",
+      "id": "jpan-kanji.u6765",
+      "kind": "character",
+      "meanings": {
+        "en": "come",
+        "es": "venir",
+        "fr": "venir"
+      },
+      "names": {
+        "kana": "くる",
+        "romaji": "kuru"
+      },
+      "order": 42,
+      "strokeCount": 7,
+      "translit": "kuru",
+      "tts": {
+        "name": "くる",
+        "sound": "らいねん"
+      },
+      "verify": false
     },
     {
-      "id": "jpan-kanji.u8eca",
-      "kind": "character",
-      "glyph": "車",
-      "names": {
-        "kana": "くるま",
-        "romaji": "kuruma"
-      },
-      "meanings": {
-        "en": "car, vehicle",
-        "es": "coche",
-        "fr": "voiture"
-      },
-      "translit": "kuruma",
-      "hanziLink": "hant.u8eca",
       "confusables": [],
-      "order": 43,
-      "strokeCount": 7,
-      "extended": false,
       "examples": [
         {
           "meanings": {
@@ -2590,12 +3160,35 @@
             "es": "tren",
             "fr": "train"
           },
-          "translit": "densha",
+          "position": "final",
+          "reading": "でんしゃ",
           "text": "電車",
-          "reading": "でんしゃ"
+          "translit": "densha"
+        },
+        {
+          "meanings": {
+            "en": "car",
+            "es": "coche",
+            "fr": "voiture"
+          },
+          "position": "initial",
+          "text": "車",
+          "translit": "kuruma",
+          "ttsText": "くるま"
+        },
+        {
+          "meanings": {
+            "en": "bicycle",
+            "es": "bicicleta",
+            "fr": "vélo"
+          },
+          "position": "final",
+          "text": "自転車",
+          "translit": "jitensha",
+          "ttsText": "じてんしゃ"
         }
       ],
-      "verify": false,
+      "extended": false,
       "extra": {
         "hanzi": {
           "note": "Japanese uses the traditional form 車.",
@@ -2618,27 +3211,31 @@
             }
           ]
         }
-      }
+      },
+      "glyph": "車",
+      "hanziLink": "hant.u8eca",
+      "id": "jpan-kanji.u8eca",
+      "kind": "character",
+      "meanings": {
+        "en": "car, vehicle",
+        "es": "coche",
+        "fr": "voiture"
+      },
+      "names": {
+        "kana": "くるま",
+        "romaji": "kuruma"
+      },
+      "order": 43,
+      "strokeCount": 7,
+      "translit": "kuruma",
+      "tts": {
+        "name": "くるま",
+        "sound": "でんしゃ"
+      },
+      "verify": false
     },
     {
-      "id": "jpan-kanji.u96e8",
-      "kind": "character",
-      "glyph": "雨",
-      "names": {
-        "kana": "あめ",
-        "romaji": "ame"
-      },
-      "meanings": {
-        "en": "rain",
-        "es": "lluvia",
-        "fr": "pluie"
-      },
-      "translit": "ame",
-      "hanziLink": "han.u96e8",
       "confusables": [],
-      "order": 44,
-      "strokeCount": 8,
-      "extended": false,
       "examples": [
         {
           "meanings": {
@@ -2646,12 +3243,24 @@
             "es": "lluvia fuerte",
             "fr": "pluie forte"
           },
-          "translit": "ōame",
+          "position": "final",
+          "reading": "おおあめ",
           "text": "大雨",
-          "reading": "おおあめ"
+          "translit": "ōame"
+        },
+        {
+          "meanings": {
+            "en": "rain",
+            "es": "lluvia",
+            "fr": "pluie"
+          },
+          "position": "initial",
+          "text": "雨",
+          "translit": "ame",
+          "ttsText": "あめ"
         }
       ],
-      "verify": false,
+      "extended": false,
       "extra": {
         "hanzi": {
           "note": "Same character in Japanese, Simplified and Traditional Chinese.",
@@ -2674,26 +3283,31 @@
             }
           ]
         }
-      }
+      },
+      "glyph": "雨",
+      "hanziLink": "han.u96e8",
+      "id": "jpan-kanji.u96e8",
+      "kind": "character",
+      "meanings": {
+        "en": "rain",
+        "es": "lluvia",
+        "fr": "pluie"
+      },
+      "names": {
+        "kana": "あめ",
+        "romaji": "ame"
+      },
+      "order": 44,
+      "strokeCount": 8,
+      "translit": "ame",
+      "tts": {
+        "name": "あめ",
+        "sound": "おおあめ"
+      },
+      "verify": false
     },
     {
-      "id": "jpan-kanji.u91d1",
-      "kind": "character",
-      "glyph": "金",
-      "names": {
-        "kana": "かね",
-        "romaji": "kane"
-      },
-      "meanings": {
-        "en": "gold, money",
-        "es": "oro, dinero",
-        "fr": "or, argent"
-      },
-      "translit": "kane",
       "confusables": [],
-      "order": 45,
-      "strokeCount": 8,
-      "extended": false,
       "examples": [
         {
           "meanings": {
@@ -2701,12 +3315,13 @@
             "es": "dinero",
             "fr": "argent"
           },
-          "translit": "okane",
+          "position": "final",
+          "reading": "おかね",
           "text": "お金",
-          "reading": "おかね"
+          "translit": "okane"
         }
       ],
-      "verify": false,
+      "extended": false,
       "extra": {
         "hanzi": {
           "note": "Same character in Japanese, Simplified and Traditional Chinese.",
@@ -2733,27 +3348,30 @@
             }
           ]
         }
-      }
+      },
+      "glyph": "金",
+      "id": "jpan-kanji.u91d1",
+      "kind": "character",
+      "meanings": {
+        "en": "gold, money",
+        "es": "oro, dinero",
+        "fr": "or, argent"
+      },
+      "names": {
+        "kana": "かね",
+        "romaji": "kane"
+      },
+      "order": 45,
+      "strokeCount": 8,
+      "translit": "kane",
+      "tts": {
+        "name": "かね",
+        "sound": "おかね"
+      },
+      "verify": false
     },
     {
-      "id": "jpan-kanji.u6771",
-      "kind": "character",
-      "glyph": "東",
-      "names": {
-        "kana": "ひがし",
-        "romaji": "higashi"
-      },
-      "meanings": {
-        "en": "east",
-        "es": "este",
-        "fr": "est"
-      },
-      "translit": "higashi",
-      "hanziLink": "hant.u6771",
       "confusables": [],
-      "order": 46,
-      "strokeCount": 8,
-      "extended": false,
       "examples": [
         {
           "meanings": {
@@ -2761,12 +3379,13 @@
             "es": "Tokio",
             "fr": "Tokyo"
           },
-          "translit": "Tōkyō",
+          "position": "initial",
+          "reading": "とうきょう",
           "text": "東京",
-          "reading": "とうきょう"
+          "translit": "Tōkyō"
         }
       ],
-      "verify": false,
+      "extended": false,
       "extra": {
         "hanzi": {
           "note": "Japanese uses the traditional form 東.",
@@ -2789,27 +3408,31 @@
             }
           ]
         }
-      }
+      },
+      "glyph": "東",
+      "hanziLink": "hant.u6771",
+      "id": "jpan-kanji.u6771",
+      "kind": "character",
+      "meanings": {
+        "en": "east",
+        "es": "este",
+        "fr": "est"
+      },
+      "names": {
+        "kana": "ひがし",
+        "romaji": "higashi"
+      },
+      "order": 46,
+      "strokeCount": 8,
+      "translit": "higashi",
+      "tts": {
+        "name": "ひがし",
+        "sound": "とうきょう"
+      },
+      "verify": false
     },
     {
-      "id": "jpan-kanji.u5b66",
-      "kind": "character",
-      "glyph": "学",
-      "names": {
-        "kana": "まなぶ",
-        "romaji": "manabu"
-      },
-      "meanings": {
-        "en": "study",
-        "es": "estudiar",
-        "fr": "étudier"
-      },
-      "translit": "manabu",
-      "hanziLink": "hans.u5b66",
       "confusables": [],
-      "order": 47,
-      "strokeCount": 8,
-      "extended": false,
       "examples": [
         {
           "meanings": {
@@ -2817,12 +3440,35 @@
             "es": "estudiante",
             "fr": "étudiant"
           },
-          "translit": "gakusei",
+          "position": "initial",
+          "reading": "がくせい",
           "text": "学生",
-          "reading": "がくせい"
+          "translit": "gakusei"
+        },
+        {
+          "meanings": {
+            "en": "science",
+            "es": "ciencia",
+            "fr": "science"
+          },
+          "position": "final",
+          "text": "科学",
+          "translit": "kagaku",
+          "ttsText": "かがく"
+        },
+        {
+          "meanings": {
+            "en": "school",
+            "es": "escuela",
+            "fr": "école"
+          },
+          "position": "initial",
+          "text": "学校",
+          "translit": "gakkō",
+          "ttsText": "がっこう"
         }
       ],
-      "verify": false,
+      "extended": false,
       "extra": {
         "hanzi": {
           "note": "Japanese shinjitai 学 matches simplified, not traditional 學.",
@@ -2845,27 +3491,31 @@
             }
           ]
         }
-      }
+      },
+      "glyph": "学",
+      "hanziLink": "hans.u5b66",
+      "id": "jpan-kanji.u5b66",
+      "kind": "character",
+      "meanings": {
+        "en": "study",
+        "es": "estudiar",
+        "fr": "étudier"
+      },
+      "names": {
+        "kana": "まなぶ",
+        "romaji": "manabu"
+      },
+      "order": 47,
+      "strokeCount": 8,
+      "translit": "manabu",
+      "tts": {
+        "name": "まなぶ",
+        "sound": "がくせい"
+      },
+      "verify": false
     },
     {
-      "id": "jpan-kanji.u56fd",
-      "kind": "character",
-      "glyph": "国",
-      "names": {
-        "kana": "くに",
-        "romaji": "kuni"
-      },
-      "meanings": {
-        "en": "country",
-        "es": "país",
-        "fr": "pays"
-      },
-      "translit": "kuni",
-      "hanziLink": "hans.u56fd",
       "confusables": [],
-      "order": 48,
-      "strokeCount": 8,
-      "extended": false,
       "examples": [
         {
           "meanings": {
@@ -2873,12 +3523,13 @@
             "es": "país extranjero",
             "fr": "pays étranger"
           },
-          "translit": "gaikoku",
+          "position": "final",
+          "reading": "がいこく",
           "text": "外国",
-          "reading": "がいこく"
+          "translit": "gaikoku"
         }
       ],
-      "verify": false,
+      "extended": false,
       "extra": {
         "hanzi": {
           "note": "Japanese shinjitai 国 matches simplified, not traditional 國.",
@@ -2901,26 +3552,31 @@
             }
           ]
         }
-      }
+      },
+      "glyph": "国",
+      "hanziLink": "hans.u56fd",
+      "id": "jpan-kanji.u56fd",
+      "kind": "character",
+      "meanings": {
+        "en": "country",
+        "es": "país",
+        "fr": "pays"
+      },
+      "names": {
+        "kana": "くに",
+        "romaji": "kuni"
+      },
+      "order": 48,
+      "strokeCount": 8,
+      "translit": "kuni",
+      "tts": {
+        "name": "くに",
+        "sound": "がいこく"
+      },
+      "verify": false
     },
     {
-      "id": "jpan-kanji.u98df",
-      "kind": "character",
-      "glyph": "食",
-      "names": {
-        "kana": "たべる",
-        "romaji": "taberu"
-      },
-      "meanings": {
-        "en": "eat",
-        "es": "comer",
-        "fr": "manger"
-      },
-      "translit": "taberu",
       "confusables": [],
-      "order": 49,
-      "strokeCount": 9,
-      "extended": false,
       "examples": [
         {
           "meanings": {
@@ -2928,12 +3584,35 @@
             "es": "comida",
             "fr": "nourriture"
           },
-          "translit": "tabemono",
+          "position": "initial",
+          "reading": "たべもの",
           "text": "食べ物",
-          "reading": "たべもの"
+          "translit": "tabemono"
+        },
+        {
+          "meanings": {
+            "en": "eclipse",
+            "es": "eclipse",
+            "fr": "éclipse"
+          },
+          "position": "final",
+          "text": "日食",
+          "translit": "nisshoku",
+          "ttsText": "にっしょく"
+        },
+        {
+          "meanings": {
+            "en": "to eat",
+            "es": "comer",
+            "fr": "manger"
+          },
+          "position": "initial",
+          "text": "食べる",
+          "translit": "taberu",
+          "ttsText": "たべる"
         }
       ],
-      "verify": false,
+      "extended": false,
       "extra": {
         "hanzi": {
           "note": "Same character everywhere; as a left-side component it is 飠 in Japanese/traditional but 饣 in simplified.",
@@ -2960,27 +3639,30 @@
             }
           ]
         }
-      }
+      },
+      "glyph": "食",
+      "id": "jpan-kanji.u98df",
+      "kind": "character",
+      "meanings": {
+        "en": "eat",
+        "es": "comer",
+        "fr": "manger"
+      },
+      "names": {
+        "kana": "たべる",
+        "romaji": "taberu"
+      },
+      "order": 49,
+      "strokeCount": 9,
+      "translit": "taberu",
+      "tts": {
+        "name": "たべる",
+        "sound": "たべもの"
+      },
+      "verify": false
     },
     {
-      "id": "jpan-kanji.u96fb",
-      "kind": "character",
-      "glyph": "電",
-      "names": {
-        "kana": "デン",
-        "romaji": "den"
-      },
-      "meanings": {
-        "en": "electricity",
-        "es": "electricidad",
-        "fr": "électricité"
-      },
-      "translit": "den",
-      "hanziLink": "hant.u96fb",
       "confusables": [],
-      "order": 50,
-      "strokeCount": 13,
-      "extended": false,
       "examples": [
         {
           "meanings": {
@@ -2988,12 +3670,24 @@
             "es": "teléfono",
             "fr": "téléphone"
           },
-          "translit": "denwa",
+          "position": "initial",
+          "reading": "でんわ",
           "text": "電話",
-          "reading": "でんわ"
+          "translit": "denwa"
+        },
+        {
+          "meanings": {
+            "en": "train",
+            "es": "tren",
+            "fr": "train"
+          },
+          "position": "initial",
+          "text": "電車",
+          "translit": "densha",
+          "ttsText": "でんしゃ"
         }
       ],
-      "verify": false,
+      "extended": false,
       "extra": {
         "hanzi": {
           "note": "Japanese uses the traditional form 電.",
@@ -3011,26 +3705,31 @@
             }
           ]
         }
-      }
+      },
+      "glyph": "電",
+      "hanziLink": "hant.u96fb",
+      "id": "jpan-kanji.u96fb",
+      "kind": "character",
+      "meanings": {
+        "en": "electricity",
+        "es": "electricidad",
+        "fr": "électricité"
+      },
+      "names": {
+        "kana": "デン",
+        "romaji": "den"
+      },
+      "order": 50,
+      "strokeCount": 13,
+      "translit": "den",
+      "tts": {
+        "name": "デン",
+        "sound": "でんわ"
+      },
+      "verify": false
     },
     {
-      "id": "jpan-kanji.u8a9e",
-      "kind": "character",
-      "glyph": "語",
-      "names": {
-        "kana": "かたる",
-        "romaji": "kataru"
-      },
-      "meanings": {
-        "en": "language, word",
-        "es": "idioma, palabra",
-        "fr": "langue, mot"
-      },
-      "translit": "kataru",
       "confusables": [],
-      "order": 51,
-      "strokeCount": 14,
-      "extended": false,
       "examples": [
         {
           "meanings": {
@@ -3038,12 +3737,13 @@
             "es": "japonés",
             "fr": "japonais"
           },
-          "translit": "nihongo",
+          "position": "final",
+          "reading": "にほんご",
           "text": "日本語",
-          "reading": "にほんご"
+          "translit": "nihongo"
         }
       ],
-      "verify": false,
+      "extended": false,
       "extra": {
         "hanzi": {
           "note": "Japanese uses the traditional form 語.",
@@ -3066,13 +3766,75 @@
             }
           ]
         }
-      }
+      },
+      "glyph": "語",
+      "id": "jpan-kanji.u8a9e",
+      "kind": "character",
+      "meanings": {
+        "en": "language, word",
+        "es": "idioma, palabra",
+        "fr": "langue, mot"
+      },
+      "names": {
+        "kana": "かたる",
+        "romaji": "kataru"
+      },
+      "order": 51,
+      "strokeCount": 14,
+      "translit": "kataru",
+      "tts": {
+        "name": "かたる",
+        "sound": "にほんご"
+      },
+      "verify": false
     }
   ],
+  "pack": {
+    "direction": "ltr",
+    "id": "jpan-kanji",
+    "lang": "ja",
+    "licenses": ["GPL-3.0-only", "Unicode-3.0"],
+    "name": {
+      "en": "Kanji (starter)",
+      "es": "Kanji (inicial)",
+      "fr": "Kanji (débutant)"
+    },
+    "nativeName": "漢字",
+    "role": "target",
+    "script": "Jpan",
+    "scriptId": "jpan",
+    "scriptName": {
+      "en": "Japanese",
+      "es": "Japonés",
+      "fr": "Japonais"
+    },
+    "scriptNativeName": "日本語",
+    "sources": [
+      {
+        "license": "GPL-3.0-only",
+        "name": "escriba research content seed (original compilation)",
+        "path": "docs/research/content-seed"
+      },
+      {
+        "license": "Unicode-3.0",
+        "name": "Unicode Character Database 16.0 (code points and names)",
+        "url": "https://www.unicode.org/ucd/"
+      },
+      {
+        "name": "Modified Hepburn romanization"
+      },
+      {
+        "name": "JLPT N5 (unofficial lists)"
+      }
+    ],
+    "ttsFallbacks": ["ja"],
+    "ttsLocale": "ja-JP",
+    "version": 1
+  },
+  "schema": 2,
   "teachingGroups": [
     {
       "id": "jpan-kanji.g.set1",
-      "label": "Starter kanji 1",
       "itemIds": [
         "jpan-kanji.u4e00",
         "jpan-kanji.u4e8c",
@@ -3084,11 +3846,11 @@
         "jpan-kanji.u4e5d",
         "jpan-kanji.u53e3",
         "jpan-kanji.u5c71"
-      ]
+      ],
+      "label": "Starter kanji 1"
     },
     {
       "id": "jpan-kanji.g.set2",
-      "label": "Starter kanji 2",
       "itemIds": [
         "jpan-kanji.u5ddd",
         "jpan-kanji.u5927",
@@ -3100,11 +3862,11 @@
         "jpan-kanji.u5b50",
         "jpan-kanji.u65e5",
         "jpan-kanji.u6708"
-      ]
+      ],
+      "label": "Starter kanji 2"
     },
     {
       "id": "jpan-kanji.g.set3",
-      "label": "Starter kanji 3",
       "itemIds": [
         "jpan-kanji.u706b",
         "jpan-kanji.u6c34",
@@ -3116,11 +3878,11 @@
         "jpan-kanji.u4eca",
         "jpan-kanji.u751f",
         "jpan-kanji.u767d"
-      ]
+      ],
+      "label": "Starter kanji 3"
     },
     {
       "id": "jpan-kanji.g.set4",
-      "label": "Starter kanji 4",
       "itemIds": [
         "jpan-kanji.u7530",
         "jpan-kanji.u76ee",
@@ -3132,11 +3894,11 @@
         "jpan-kanji.u4f11",
         "jpan-kanji.u6c17",
         "jpan-kanji.u7537"
-      ]
+      ],
+      "label": "Starter kanji 4"
     },
     {
       "id": "jpan-kanji.g.set5",
-      "label": "Starter kanji 5",
       "itemIds": [
         "jpan-kanji.u898b",
         "jpan-kanji.u6765",
@@ -3149,7 +3911,9 @@
         "jpan-kanji.u98df",
         "jpan-kanji.u96fb",
         "jpan-kanji.u8a9e"
-      ]
+      ],
+      "label": "Starter kanji 5"
     }
   ]
 }
+

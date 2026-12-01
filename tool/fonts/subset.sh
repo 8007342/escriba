@@ -33,7 +33,8 @@ sub "$SRC/Amiri-Regular.ttf" "$OUT/Amiri-Regular.ttf"
 sub "$SRC/LXGWWenKai-Regular.ttf" "$OUT/LXGWWenKai-Regular.ttf" default
 sub "$SRC/LXGWWenKaiTC-Regular.ttf" "$OUT/LXGWWenKaiTC-Regular.ttf" default
 sub "$SRC/KleeOne-Regular.ttf" "$OUT/KleeOne-Regular.ttf" default
-for f in NotoSans NotoSansHebrew NotoSansDevanagari Amiri LXGWWenKai LXGWWenKaiTC KleeOne; do
+sub "$SRC/GowunDodum-Regular.ttf" "$OUT/GowunDodum-Regular.ttf" default
+for f in NotoSans NotoSansHebrew NotoSansDevanagari Amiri LXGWWenKai LXGWWenKaiTC KleeOne GowunDodum; do
   cp "$SRC/OFL-$f.txt" "$OUT/OFL-$f.txt"
 done
 ls -l "$OUT"

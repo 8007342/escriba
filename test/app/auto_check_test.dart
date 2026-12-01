@@ -26,7 +26,11 @@ void main() {
   });
 
   /// Shows 十 (2 reference strokes) at the recall level.
-  Future<(AppServices, PracticeController, FakeGrader)> shiCard(WidgetTester tester, {bool auto = true}) async {
+  Future<(AppServices, PracticeController, FakeGrader)> shiCard(
+    WidgetTester tester, {
+    bool auto = true,
+    bool showKnownSlot = false,
+  }) async {
     final grader = FakeGrader();
     final s = await testServices(
       grader: grader,
@@ -34,6 +38,11 @@ void main() {
       profile: calibratedProfile(targets: ['hans']),
     );
     if (!auto) await s.setSetting(SettingKeys.autoCheck, false);
+    // Keep feedback visible during explicit auto-check wait assertions.
+    await s.setSetting(SettingKeys.autoAdvance, false);
+    if (showKnownSlot) await s.setSetting(SettingKeys.showKnownSlot, true);
+    // The waits below are the normal pace's (adults default to quick).
+    await s.setSetting(SettingKeys.checkPace, 'normal');
     final vms = await pumpReal(tester, ipad, s);
     final p = vms.practice as PracticeController;
     final item = s.catalog.itemsForScript('hans').firstWhere((i) => i.glyph == '十');
@@ -159,7 +168,7 @@ void main() {
   });
 
   testWidgets('the tick checks now, and writing in the known slot checks the target', (tester) async {
-    final (_, p, grader) = await shiCard(tester);
+    final (_, p, grader) = await shiCard(tester, showKnownSlot: true);
     await writeRefStroke(tester, p, 0, Duration.zero);
     await tester.tap(find.byKey(const Key('practice-check')));
     await tester.pump(const Duration(milliseconds: 100));
@@ -182,13 +191,13 @@ void main() {
     final s = await testServices(profile: calibratedProfile(targets: ['hans']));
     final vms = await pumpReal(tester, ipad, s);
     expect(s.autoCheck, isTrue);
-    expect(s.checkPace, CheckPace.normal);
-    vms.settings.checkPace = CheckPaceOption.quick;
+    expect(s.checkPace, CheckPace.quick, reason: 'quick by default for adults');
+    vms.settings.checkPace = CheckPaceOption.normal;
     vms.settings.autoCheck = false;
     await tester.pump();
-    expect(s.checkPace, CheckPace.quick);
+    expect(s.checkPace, CheckPace.normal);
     expect(s.autoCheck, isFalse);
-    expect((await s.repo.loadProfile()).settings[SettingKeys.checkPace], 'quick');
-    expect((vms.practice as PracticeController).detector.pace, CheckPace.quick);
+    expect((await s.repo.loadProfile()).settings[SettingKeys.checkPace], 'normal');
+    expect((vms.practice as PracticeController).detector.pace, CheckPace.normal);
   });
 }

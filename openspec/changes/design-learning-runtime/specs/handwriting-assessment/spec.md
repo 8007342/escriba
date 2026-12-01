@@ -72,7 +72,7 @@ After each pen-up the grader SHALL estimate, cheaply and without producing a ver
 - **THEN** the attempt is reported as not legible
 
 ### Requirement: Completion of glyphs with reference strokes
-For Han, kana and kanji glyphs with reference strokes, the estimate SHALL be complete when every reference stroke is assigned to a learner stroke that passes the stroke matcher (or is covered by a declared merge) and the stroke count reaches the expected count less the merges used; incomplete when fewer strokes than the expected count less the mergeable strokes are written; overfull when more strokes than expected are written; plausible otherwise.
+For Han, kana, kanji and Hangul glyphs with reference strokes, the estimate SHALL be complete when every reference stroke is assigned to a learner stroke that passes the stroke matcher (or is covered by a declared merge) and the stroke count reaches the expected count less the merges used; incomplete when fewer strokes than the expected count less the mergeable strokes are written; overfull when more strokes than expected are written; plausible otherwise.
 
 #### Scenario: Three-stroke kanji
 - **WHEN** the learner writes the three strokes of 川 and each matches its reference stroke
@@ -106,3 +106,79 @@ For a word card, whose target is a sequence of glyphs, the estimate SHALL be inc
 #### Scenario: Half a word
 - **WHEN** the learner has written the first two letters of a four-letter word and pauses
 - **THEN** the estimate is incomplete
+
+### Requirement: Shape compared relative to the letter
+Stage 0 SHALL judge the shape of an attempt, not the hand's size, placement or slant. Shapes SHALL be compared relative to the letter's own size (tolerances are a share of the letter, not of the box). The attempt's width and height SHALL be fitted partly independently, and slants of about ±8.5° SHALL be tried, for the target and every confusable alike. Size, proportion and position SHALL still be scored as feedback.
+
+#### Scenario: Variant harness
+- **WHEN** the variant harness writes sampled letters of Latin, Cyrillic, Arabic, Hebrew, Devanagari, kana and Han in plausible correct variants (size, width, height, slant, rotation, offset, wobble, proportions, dots moved or written as dashes, a dot pair as one dash, and random mixes)
+- **THEN** at most 2% of the correct variants are graded not legible overall, and at most 5% in any script
+
+#### Scenario: A slanted hand
+- **WHEN** the learner writes Hebrew ו slanted by about 10°
+- **THEN** the verdict is legible
+
+### Requirement: Reference strokes as a second model
+For glyphs with reference strokes, the shape the reference strokes draw SHALL count as a second valid model besides the style font, and the attempt SHALL be graded against the one it fits best, since a learner who follows the stroke-order demo writes that shape.
+
+#### Scenario: Following the stroke-order demo
+- **WHEN** the learner writes 人 the way the reference strokes draw it, which differs from the kai brush font
+- **THEN** the verdict is legible
+
+### Requirement: Listed confusables by the better fit
+A listed confusable SHALL make an attempt illegible only when it fits the attempt at least as well as the target. The fit SHALL also weigh where the ink sits in the box (its top and bottom against each reference's), so that letters which share a shape and differ in placement (ו and ן) are told apart, while a pair within a hand's natural variation (ר and ד) does not reject a correct letter.
+
+#### Scenario: Near-identical pair
+- **WHEN** the target is ר and the learner writes ר as shown, which ד matches almost as well
+- **THEN** the verdict is legible
+
+#### Scenario: Confusables on the variant harness
+- **WHEN** the variant harness writes each sampled letter's listed confusables with a distinct shape instead of it
+- **THEN** at most 10% of them are graded legible
+
+### Requirement: The script's other letters as competitors
+Grading SHALL also weigh the attempt against the script's other letters near the target in teaching order. One of them SHALL make the attempt illegible only when it fits clearly better than the target, by more than a lead margin, and the feedback SHALL name it.
+
+#### Scenario: Another letter that is not a listed confusable
+- **WHEN** the target is Latin c and the learner writes o
+- **THEN** the verdict is not legible and the feedback names o
+
+#### Scenario: Other letters on the variant harness
+- **WHEN** the variant harness writes three other letters of the script instead of each sampled letter
+- **THEN** at most 2% of them are graded legible
+
+### Requirement: Dots carry the letter
+For an Arabic or kana reference with dots (nuqta, dakuten) and no reference strokes, a legible attempt SHALL have the same number of dots, counted from the ink, from the learner's taps and short dashes (a dash two or three dots long is a pair or a triple), or as one learner mark per reference mark. A wrong number SHALL fail with "check the dots".
+
+#### Scenario: An extra dot
+- **WHEN** the target is ب and the learner writes the body with two dots below
+- **THEN** the verdict is not legible and the feedback says to check the dots
+
+#### Scenario: A dot pair as one dash
+- **WHEN** the target is ت and the learner writes its two dots as one short dash
+- **THEN** the dots count as two
+
+### Requirement: Short strokes of letters without dots
+In the completion estimate, a short learner stroke SHALL count as a dot only when the reference has dots, or when it is a tap. For a reference without dots, a short tick, crossbar or ear SHALL count as part of the body, so a finished letter is not estimated overfull and kept waiting.
+
+#### Scenario: The ear of g
+- **WHEN** the learner writes g with its short ear as a separate stroke
+- **THEN** the estimate is complete, not overfull
+
+### Requirement: Error regions
+Every stage-0 assessment SHALL carry its error regions in the slot's coordinates, from the same comparison as the verdict: the runs of the learner's ink farther than the tolerance from the best fitting model, the parts of the model with no ink near them, and the learner strokes the stroke matcher rejected. Regions SHALL NOT be stored with the attempt.
+
+#### Scenario: A missing leg
+- **WHEN** the learner writes П without its right leg
+- **THEN** a missing region lies to the right of the written ink
+
+#### Scenario: An extra stroke
+- **WHEN** the learner writes П with an extra diagonal inside it
+- **THEN** the extra region lies on that diagonal
+
+### Requirement: Model placement on the ink
+Every stage-0 assessment SHALL carry the placement of the model on the learner's ink: the same centre, size, aspect and slant as the fit the grader used.
+
+#### Scenario: Written small and off-centre
+- **WHEN** the learner writes Ж small and off to the left of the box
+- **THEN** the placement maps the reference onto the bounds of the learner's ink

@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'geometry/geometry.dart';
+import 'input.dart';
 
 /// Oversampling factor of the optional high-resolution mask (4 → 256²).
 const int kHiResFactor = 4;
@@ -13,7 +14,7 @@ const int kHiResFactor = 4;
 /// Small marks (Arabic nuqta, dakuten) often merge at 64², so dots are
 /// counted on an optional [hiRes] mask (64·[kHiResFactor] pixels a side).
 class ReferenceMask {
-  ReferenceMask._(this.glyph, this.styleKey, this.mask, this.skeleton, this.hiRes)
+  ReferenceMask._(this.glyph, this.styleKey, this.mask, this.skeleton, this.hiRes, [this._lines])
     : skeletonDt = distanceTransform(skeleton),
       maskDt = distanceTransform(mask),
       skeletonBounds = skeleton.bounds,
@@ -43,6 +44,38 @@ class ReferenceMask {
   factory ReferenceMask.fromMask(String glyph, String styleKey, Mask mask, {Mask? hiRes}) =>
       ReferenceMask._(glyph, styleKey, mask, zhangSuenThin(mask), hiRes);
 
+  /// The glyph as written by reference strokes ([medians] in a 0..1 em box,
+  /// y down) placed on the em square of [frame]: the shape a learner who
+  /// follows the stroke-order demo writes, which a brush or textbook font can
+  /// differ from (人's sweep, 口's corners). Drawn with a pen of
+  /// [strokeWidth] grid pixels; its centrelines are the medians themselves.
+  factory ReferenceMask.fromStrokes(
+    String glyph,
+    List<List<P2>> medians,
+    GradingFrame frame, {
+    double strokeWidth = 3,
+    String styleKey = 'strokes',
+    bool cellSpace = false,
+  }) {
+    final m = GridMapping(frame);
+    final emTop = frame.baselineY - 0.88 * frame.unit;
+    final lines = [
+      for (final s in medians)
+        [
+          for (final p in s)
+            cellSpace
+                ? m.toGrid(frame.box.left + p.x * frame.box.width, frame.box.top + p.y * frame.box.height)
+                : m.toGrid(frame.box.centerX + (p.x - 0.5) * frame.unit, emTop + p.y * frame.unit),
+        ],
+    ];
+    final hiLines = [
+      for (final s in lines) [for (final p in s) p * kHiResFactor.toDouble()],
+    ];
+    final hi = rasterizeStrokes(hiLines, penWidth: strokeWidth * kHiResFactor, size: kGridSize * kHiResFactor);
+    final mask = downsample(hi, kHiResFactor);
+    return ReferenceMask._(glyph, styleKey, mask, zhangSuenThin(mask), hi, lines);
+  }
+
   final String glyph;
   final String styleKey;
 
@@ -67,6 +100,18 @@ class ReferenceMask {
 
   /// The small components (in [hiRes] pixels when present) and their dot counts.
   final List<DotComponent> dotComponents = [];
+
+  /// Longest extent (grid pixels) of a learner stroke that can stand for
+  /// one of this reference's marks: 12% of the grid, or 1.3× its largest
+  /// mark (Amiri's dot pair is a dash longer than 12% of the grid).
+  late final double markExtent = () {
+    var m = 0.0;
+    for (final d in dotComponents) {
+      final b = Bounds.of(d.points);
+      if (b != null) m = math.max(m, (math.max(b.width, b.height) + 1) * detailScale);
+    }
+    return math.max(kGridSize * 0.12, 1.3 * m);
+  }();
   final Bounds? skeletonBounds;
 
   /// Estimated stroke thickness in grid pixels (ink area / skeleton length).
@@ -87,6 +132,21 @@ class ReferenceMask {
 
   /// Grid pixels per [detailSkeleton] pixel.
   double get detailScale => hiRes == null ? 1 : 1 / kHiResFactor;
+
+  List<List<P2>>? _lines;
+
+  /// The reference's centrelines in grid coordinates: the traced, lightly
+  /// smoothed [detailSkeleton] (or the reference strokes' medians). Used for
+  /// the shape frame and to show missing parts and the model on the ink.
+  List<List<P2>> get centrelines => _lines ??= [
+    for (final s in traceSkeleton(detailSkeleton))
+      if (s.length > 1) smoothPolyline([for (final p in s) p * detailScale]),
+  ];
+
+  final Map<double, ShapeFrame> _frames = {};
+
+  /// This reference in the stage-0 shape frame for a comparison [size].
+  ShapeFrame shapeFrame(double size) => _frames.putIfAbsent(size, () => ShapeFrame.of(this, size));
 }
 
 /// How many touching dots a small component holds: its elongation (extent
@@ -132,4 +192,62 @@ int countStrokeDots(List<List<P2>> grid, double penWidth) {
     size: kGridSize * kHiResFactor,
   );
   return countDots(hi, maxFraction: 0.2, maxPixels: 60 * kHiResFactor * kHiResFactor);
+}
+
+/// A reference in the stage-0 shape frame: grid → shape is
+/// `(p - centre) * k + (32, 32)`; with `k == 1` the frame is the grid.
+class ShapeFrame {
+  ShapeFrame._(this.k, this.centre, this.skeleton, this.dt);
+
+  /// Builds the frame of [ref] for a comparison size of [size] grid pixels
+  /// (see `Stage0Thresholds.shapeSize`): references smaller than [size] are
+  /// enlarged (at most 2×), larger ones are compared as rendered.
+  factory ShapeFrame.of(ReferenceMask ref, double size) {
+    final b = ref.skeletonBounds;
+    final side = b == null ? 0.0 : math.max(b.width, b.height) - 1;
+    final k = size <= 0 || side <= 0 ? 1.0 : (size / side).clamp(1.0, 2.0);
+    if (k == 1.0) return ShapeFrame._(1, const P2(kGridSize / 2, kGridSize / 2), ref.skeleton, ref.skeletonDt);
+    final c = P2(b!.centerX, b.centerY);
+    P2 to(P2 p) => P2((p.x - c.x) * k + kGridSize / 2, (p.y - c.y) * k + kGridSize / 2);
+    final sk = rasterizeStrokes([
+      for (final l in ref.centrelines) [for (final p in l) to(p)],
+    ], penWidth: 1.2);
+    return ShapeFrame._(k, c, sk, distanceTransform(sk));
+  }
+
+  final double k;
+  final P2 centre;
+
+  /// The reference skeleton in the shape frame, and its distance transform.
+  final Mask skeleton;
+  final Float64List dt;
+
+  P2 toShape(P2 p) => P2((p.x - centre.x) * k + kGridSize / 2, (p.y - centre.y) * k + kGridSize / 2);
+  P2 toGrid(P2 q) => P2((q.x - kGridSize / 2) / k + centre.x, (q.y - kGridSize / 2) / k + centre.y);
+}
+
+/// Dots among attempt strokes (grid coordinates): each stroke under 12% of
+/// the grid is a tap or a short dash, one dot per tap and two or three for
+/// a dash standing for a pair or a triple (by its length in [dotSize]s).
+int dotsOfStrokes(List<List<P2>> grid, double dotSize, {double maxExtent = kGridSize * 0.12}) {
+  var n = 0;
+  final d = math.max(2.0, dotSize);
+  for (final s in grid) {
+    final b = Bounds.of(s);
+    if (b == null || math.max(b.width, b.height) >= maxExtent) continue;
+    final l = pathLength(s);
+    n += l <= d * 1.2 ? 1 : (l <= d * 3 ? 2 : 3);
+  }
+  return n;
+}
+
+/// Small marks among attempt strokes (grid coordinates): strokes under 12%
+/// of the grid, one mark each (an accent, a tick, a dot, a dash for a pair).
+int marksOfStrokes(List<List<P2>> grid, {double maxExtent = kGridSize * 0.12}) {
+  var n = 0;
+  for (final s in grid) {
+    final b = Bounds.of(s);
+    if (b != null && math.max(b.width, b.height) < maxExtent) n++;
+  }
+  return n;
 }

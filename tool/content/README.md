@@ -3,7 +3,7 @@
 `normalize.lua` turns the research seed in `docs/research/content-seed/*.json`
 into the bundled content packs (schema v1) in `assets/content/`:
 
-- one pack per script: `latin`, `cyrl-ru`, `arab`, `hans`, `hant`, `hira`, `kana`, `jpan-kanji`, `hebr`, `deva-hi`;
+- one pack per script: `latin`, `cyrl-ru`, `arab`, `hans`, `hant`, `hira`, `kana`, `jpan-kanji`, `hebr`, `deva-hi`, `hang-ko`;
 - `domains.json` (interest domains and short words);
 - `index.json` (the list of packs the app loads).
 
@@ -35,7 +35,7 @@ After changing the seed, rerun the tool and commit both the seed and
 
 ```
 { "schema": 1,
-  "pack": { id, version, role (reference|target), scriptId (latn|cyrl|arab|hans|hant|jpan|hebr|deva),
+  "pack": { id, version, role (reference|target), scriptId (latn|cyrl|arab|hans|hant|jpan|hebr|deva|hang),
             script (ISO 15924), lang, direction (ltr|rtl), name{en,fr,es}, nativeName,
             scriptName{en,fr,es}, scriptNativeName, sources[{name, url?, path?, license?}], licenses[] },
   "items": [ { id "<pack>.<local>", sharedId?, kind, glyph, forms{...}?, names{...}, meanings{en,fr,es}?,
@@ -59,4 +59,7 @@ After changing the seed, rerun the tool and commit both the seed and
   canonical id: the `sharedId` when there is one.
 - `extra` carries script-specific data (Arabic `connectsLeft`, `dots`, `shapeFamily`;
   Han `radical`, `strokeSequence`, `stage`; kana `row`, `base`, `diacritic`; kanji
-  `readings`; Devanagari `varga`, `shapeGroup`, `components`).
+  `readings`; Devanagari `varga`, `shapeGroup`, `components`; Hangul `stage`, `layout`,
+  `consonantKind`, syllable `jamo{initial, medial, final}`). Hangul packs jamo (`consonant`,
+  `vowel`) and the syllable blocks (`syllable`) of the Korean short words; words are spelled
+  with blocks.

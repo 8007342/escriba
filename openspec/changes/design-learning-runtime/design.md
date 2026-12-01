@@ -21,7 +21,7 @@
 **Goals:**
 - A pure-Dart learning core (content model, pacing, scheduling, geometry and grading) that is testable without Flutter widgets or a browser.
 - One generic grading path that works for **every** script on day one, with no hand-authored stroke data. Stroke-order checks are added where open stroke data exists.
-- First playable letter exercises for all seven default target scripts.
+- First playable letter exercises for all eight default target scripts.
 
 **Non-Goals:**
 - Trained neural classifiers (stage 3), handwriting data collection, or cloud sync.
@@ -93,6 +93,7 @@ Cost: a few 64×64 distance transforms per attempt, well under 10 ms in Dart.
 The `RefStroke` model holds medians, the stroke direction, `acceptedOrders` and a `mayMerge` flag. Reference sources:
 - **Han** (Simplified and Traditional): Make Me a Hanzi / hanzi-writer-data medians. Arphic Public License, shipped as separate data with `ARPHICPL.TXT`. Only the starter characters are bundled.
 - **Kana and kanji**: KanjiVG. CC BY-SA 3.0, with attribution; converted to medians.
+- **Hangul**: no open median data under an accepted licence (see `docs/research/hangul.md`). Original jamo medians in `tool/refs/hangul.lua`; syllable blocks are composed from their jamo (initial, vowel, final in their block positions) and snapped onto the Gowun Dodum outlines. Written to `assets/refs/hangul/`.
 - **Arabic, Cyrillic, Hebrew and Devanagari**: no open data. Authored progressively in `assets/refs/<script>/`. Until a glyph has references, order is not graded (the spec allows this).
 
 The matcher assigns each learner stroke to a reference stroke with a Hungarian assignment. The cost of each pairing is the DTW distance between the learner stroke and the reference stroke, compared both forwards and reversed. From the result:
@@ -148,7 +149,8 @@ All three stay separate, selectable targets, per the operator's preselection.
   - Traditional Chinese: LXGW WenKai TC;
   - Japanese: Klee One;
   - Hebrew: Noto Sans/Serif Hebrew;
-  - Devanagari: Noto Sans Devanagari.
+  - Devanagari: Noto Sans Devanagari;
+  - Korean Hangul: Gowun Dodum.
 
   Subsetting runs as a build-time tool, using fonttools `pyftsubset` because that library forces Python (allowed by the forge rule), or `hb-subset` if it is available. The subsetted fonts are committed, so the Cloudflare build needs no Python.
 
@@ -185,6 +187,26 @@ Placement (`lib/learning/placement.dart`): a one-page self-report, then a gallop
 The planner (`lib/learning/session_planner.dart`) never returns null before the 80-card cap while content remains: placement → due reviews → learning → new items (batches of 4 that chain and adapt 3–6, ≤ 12 per session) → words → early reviews of weak items → the next new item even with the accuracy gate closed. The 85% gate counts only review and probe recalls (`AttemptRecord.gate`), and blocks only from 8 of them. Acceleration: probe-first introductions (2 recalls to acquire), two-rung skips on excellent first tries, ladders resumed one rung lower. The practice page shows rounds of 30 cards ending in a ticked "another round" box, instead of "nothing due".
 
 Root cause recap (research §1): a per-session cap of 4 new items, no learning steps in FSRS and no restart of a session left the queue empty after 40 cards, and acquisition recalls in the 85% window could lock new items until reviews fell due days later.
+
+### D14. First cards from memory, late fonts and text that fits
+
+A device report ("the first time a character loads it is missing or a question mark; it shows from the second round") traced to D13's fast track, not to fonts: new words and probe-first letters start at recall, which hides the model, and a failure drops them to copy or demo, where the model shows. Flutter web awaits the font manifest (all bundled script fonts) in engine initialisation before `main` runs, and every content code point is covered by the bundled subsets. The fix keeps the fast track and makes the card read as a question: a pencilled "?" in the handwriting font, "from memory" notes, and "I don't know this one" on every hidden card. Defence in depth for fonts that do arrive late (a platform fallback font, a font re-registered at run time): `GuidePainter` takes `PaintingBinding.systemFonts` as its repaint listenable, and `AppServices.fontsChanged` drops cached reference masks; `Text` widgets already re-lay out on that notification.
+
+Long words used to wrap letter by letter in fixed-width glyph cells (portrait) and spill over the red margin, right-to-left ones leftwards; a word's writing box was sized at 0.6 em a letter, so wide words overflowed it and their trace ran into the margin. Text in the prompt is now laid out on one line and shrunk to its cell (`FitLine`), and the word box uses the word's width measured in its model font.
+
+### D15. Practice bookmarks: the run's pages behind the top and bottom notes
+
+The top and bottom sticky notes were decoration; in Practice they now navigate the practice run, which gets two pages of its own before the active card. Mapping: the **top** edge holds the run's front pages, like bookmarks at the head of a notebook: "start" (lime) → the run's first page (its settings and "start over"), "so far" (pink) → the run overview; the **bottom** edge, nearest the writing hand, holds "now" (yellow, the Practice colour) → back to the active card. The fourth note (blue, bottom) stays decoration. The page order is start → so far → now, so turning to "start" flips backward and "now" forward. Outside Practice the notes stay unlabelled decoration (labels that do nothing would mislead), and the Practice section tab always lands on "now".
+
+The navigation state lives in `NotebookState` (a place is a section plus a `PracticeLeaf`; each place keeps its own page keys so a page keeps its state across flips). The card's ink is held by `PracticeController`'s ink controllers, so it survives the card page leaving the tree; while the card is away (`setCardShown(false)`) the automatic-check timer is not armed, so a letter is never graded unseen, and the check resumes on return. The edge margin grows a little (landscape 14–26 px, portrait 18–30 px) so a labelled note is about a fingertip high; the pages still fill the screen within the fill-screen limits.
+
+Preferences ("more of") are pure planner weights (`PracticePreferences`, `lib/learning`): extra rotation turns for a preferred script, word share up (60%) or down (half), one more batch slot for new letters, early reviews mixed in up to 35% of the cards. They never reorder the hard rules (placement, due reviews and the 70% review share, caps and gates, stop-new, interleaving). They are stored as prefs key `practicePreferences` next to the existing records; a missing record means none, so older databases need no migration. Starting the run over is destructive only for the run's tally, but still follows the cross-out-and-tick rule so a stray strike cannot lose a round.
+
+### D16. Fair stage 0 and the error highlight
+
+From `docs/research/error-highlighting.md`. A device test found correct-looking letters that the automatic check kept waiting on and then graded wrong: the estimate and the verdict share stage 0's match, so a false reject shows first as a long wait. A variant harness (`test/grading/variant_harness.dart`: correct variants in size, aspect, slant, rotation, offset, wobble, proportions and dot handling, plus listed confusables, other letters and wrong dots, over the app's fonts and frames for seven scripts) measured the false-reject and false-accept rates and drove these changes to D4: shapes are compared in a frame relative to the letter's size; the attempt's aspect is fitted half way and small slants are tried; glyphs with reference strokes are also graded against the strokes' own shape; a listed confusable rejects only when it fits at least as well, weighed with where the ink sits in the box; the script's nearby letters reject only when one fits clearly better; dots are counted from the ink or from taps and dashes and must match. The completion estimate counts short strokes as dots only for references with dots.
+
+The comparison that decides the verdict also yields the error regions (`lib/grading/highlight.dart`): stray ink runs, missing model parts mapped back through the inverse fit, rejected strokes from the stroke matcher, and the model's placement on the ink. The practice slot draws them once, as a static layer over the learner's untouched ink: neon pink highlighter on stray ink, dashed red ghosts for missing parts, yellow highlighter on rejected strokes, and the font model in faint green pen on the ink (shown at once when not legible, on request when legible). Regions are not stored; the grader version is 1.1.0.
 
 ## Risks / Trade-offs
 

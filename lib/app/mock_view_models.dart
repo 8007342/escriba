@@ -74,6 +74,127 @@ class MockPractice extends ChangeNotifier implements PracticeViewModel {
   InkController inkFor(PracticeSlot slot) => _ink.putIfAbsent(slot, InkController.new);
 
   @override
+  bool get cwcCovered => false;
+
+  bool _hintRevealed = false;
+  bool _ttsMuted = false;
+  bool _autoSpeakWords = true;
+  LetterAudioMode _letterAudioMode = LetterAudioMode.words;
+  SpeechRateOption _speechRate = SpeechRateOption.normal;
+  bool _autoAdvance = true;
+  bool _autoCheck = true;
+  CheckPaceOption _checkPace = CheckPaceOption.quick;
+  bool _touchWriting = true;
+  bool _calligraphyFeedback = true;
+  String? _pinnedScriptId;
+
+  @override
+  bool get hintRevealed => _hintRevealed;
+
+  @override
+  void revealHint() {
+    _hintRevealed = true;
+    notifyListeners();
+  }
+
+  @override
+  void cancelAutoAdvance() {}
+
+  @override
+  void speakPrompt() {}
+
+  @override
+  void speakExample() {}
+
+  @override
+  ReadingGlossView? get activeMarginGloss => null;
+
+  @override
+  void lookupReadingWord(String word) {}
+
+  @override
+  void dismissMarginGloss() {}
+
+  @override
+  QuickSettingsView get quickSettings => QuickSettingsView(
+    ttsMuted: _ttsMuted,
+    autoSpeakWords: _autoSpeakWords,
+    letterAudioMode: _letterAudioMode,
+    speechRate: _speechRate,
+    autoAdvance: _autoAdvance,
+    autoCheck: _autoCheck,
+    checkPace: _checkPace,
+    touchWriting: _touchWriting,
+    calligraphyFeedback: _calligraphyFeedback,
+    scripts: const [
+      QuickScriptOption(id: 'cyrl', name: 'Cyrillic', scriptCode: 'Cyrl'),
+      QuickScriptOption(id: 'arab', name: 'Arabic', scriptCode: 'Arab'),
+      QuickScriptOption(id: 'deva', name: 'Devanagari', scriptCode: 'Deva'),
+    ],
+    pinnedScriptId: _pinnedScriptId,
+  );
+
+  @override
+  void setTtsMuted(bool value) {
+    _ttsMuted = value;
+    notifyListeners();
+  }
+
+  @override
+  void setAutoSpeakWords(bool value) {
+    _autoSpeakWords = value;
+    notifyListeners();
+  }
+
+  @override
+  void setLetterAudioMode(LetterAudioMode mode) {
+    _letterAudioMode = mode;
+    notifyListeners();
+  }
+
+  @override
+  void setSpeechRate(SpeechRateOption rate) {
+    _speechRate = rate;
+    notifyListeners();
+  }
+
+  @override
+  void setAutoAdvance(bool value) {
+    _autoAdvance = value;
+    notifyListeners();
+  }
+
+  @override
+  void setAutoCheck(bool value) {
+    _autoCheck = value;
+    notifyListeners();
+  }
+
+  @override
+  void setCheckPace(CheckPaceOption pace) {
+    _checkPace = pace;
+    notifyListeners();
+  }
+
+  @override
+  void setTouchWriting(bool value) {
+    _touchWriting = value;
+    notifyListeners();
+  }
+
+  @override
+  void setCalligraphyFeedback(bool value) {
+    _calligraphyFeedback = value;
+    notifyListeners();
+  }
+
+  @override
+  void pinScript(String? scriptId) {
+    _pinnedScriptId = scriptId;
+    notifyListeners();
+  }
+
+  @override
   StrokeDemoView? get demo => null;
 
   @override
@@ -180,6 +301,103 @@ class MockPractice extends ChangeNotifier implements PracticeViewModel {
 
   @override
   void dontKnow() => next();
+
+  final Set<String> _moreScripts = {};
+  final Set<CardKind> _moreKinds = {};
+
+  /// Whether the card page is on screen (tests).
+  bool cardShown = true;
+
+  /// Times the run was started over (tests).
+  int restarts = 0;
+
+  static const _scripts = [
+    ('cyrl', 'Cyrillic', 'Cyrl', 5, 4, 1.1),
+    ('arab', 'Arabic', 'Arab', 4, 3, 1.4),
+    ('deva', 'Devanagari', 'Deva', 3, 2, 1.7),
+  ];
+
+  @override
+  RunSettingsView get runSettings => RunSettingsView(
+    scripts: const [
+      RunScriptSettingView(
+        id: 'cyrl',
+        name: 'Cyrillic',
+        scriptCode: 'Cyrl',
+        selfReport: SelfReport.little,
+        placement: 'placed past 1 letter group',
+      ),
+      RunScriptSettingView(
+        id: 'arab',
+        name: 'Arabic',
+        scriptCode: 'Arab',
+        selfReport: SelfReport.never,
+        placement: 'from the first letters',
+      ),
+      RunScriptSettingView(id: 'deva', name: 'Devanagari', scriptCode: 'Deva', placement: 'the first cards find your level'),
+    ],
+    roundCards: planned,
+    round: 1,
+    cards: _i,
+    autoCheck: true,
+    checkPace: CheckPaceOption.normal,
+  );
+
+  @override
+  RunOverviewView get runOverview {
+    final scripts = [
+      for (final (id, name, code, cards, legible, pace) in _scripts)
+        RunTallyView(
+          label: name,
+          cards: cards,
+          checked: cards,
+          legible: legible,
+          pace: pace,
+          more: _moreScripts.contains(id),
+          scriptId: id,
+          scriptCode: code,
+        ),
+    ];
+    const counts = {CardKind.letters: 10, CardKind.words: 2, CardKind.reviews: 4, CardKind.newLetters: 3};
+    const labels = {
+      CardKind.letters: 'letters',
+      CardKind.words: 'words',
+      CardKind.reviews: 'reviews',
+      CardKind.newLetters: 'new letters',
+    };
+    return RunOverviewView(
+      round: 1,
+      total: const RunTallyView(label: 'all cards', cards: 12, checked: 12, legible: 9, pace: 1.3),
+      scripts: scripts,
+      kinds: [
+        for (final k in CardKind.values)
+          RunTallyView(label: labels[k]!, cards: counts[k]!, checked: counts[k]!, legible: counts[k]! - 1, more: _moreKinds.contains(k), kind: k),
+      ],
+    );
+  }
+
+  @override
+  void moreOfScript(String scriptId, bool more) {
+    more ? _moreScripts.add(scriptId) : _moreScripts.remove(scriptId);
+    notifyListeners();
+  }
+
+  @override
+  void moreOfKind(CardKind kind, bool more) {
+    more ? _moreKinds.add(kind) : _moreKinds.remove(kind);
+    notifyListeners();
+  }
+
+  @override
+  void restartRun() {
+    restarts++;
+    _i = 0;
+    _feedback = null;
+    notifyListeners();
+  }
+
+  @override
+  void setCardShown(bool shown) => cardShown = shown;
 }
 
 class MockLanguages extends ChangeNotifier implements LanguagesViewModel {
@@ -367,6 +585,18 @@ class MockAlphabets extends ChangeNotifier implements AlphabetsViewModel {
   }
 
   @override
+  GlyphDetailView? get selectedGlyph => null;
+
+  @override
+  void inspectGlyph(String? itemId) {}
+
+  @override
+  void speakInspectedGlyph() {}
+
+  @override
+  void practiceInspectedGlyph() {}
+
+  @override
   void vote(String styleId, bool? up) {
     _votes[styleId] = up;
     notifyListeners();
@@ -421,7 +651,7 @@ class MockProgress extends ChangeNotifier implements ProgressViewModel {
 
 class MockSettings extends ChangeNotifier implements SettingsViewModel {
   bool _touch = true;
-  bool _callig = false;
+  bool _callig = true;
   int erased = 0;
   int recalibrated = 0;
 
@@ -442,7 +672,7 @@ class MockSettings extends ChangeNotifier implements SettingsViewModel {
   }
 
   bool _auto = true;
-  CheckPaceOption _pace = CheckPaceOption.normal;
+  CheckPaceOption _pace = CheckPaceOption.quick;
 
   @override
   bool get autoCheck => _auto;
@@ -471,6 +701,25 @@ class MockSettings extends ChangeNotifier implements SettingsViewModel {
     recalibrated++;
     notifyListeners();
   }
+
+  bool _localAdapt = true;
+
+  @override
+  bool get localAdaptation => _localAdapt;
+  @override
+  set localAdaptation(bool v) {
+    _localAdapt = v;
+    notifyListeners();
+  }
+
+  @override
+  void exportAnonymousStrokes() {}
+
+  @override
+  bool get canInstallPwa => false;
+
+  @override
+  Future<void> installPwa() async {}
 
   @override
   void export() {}

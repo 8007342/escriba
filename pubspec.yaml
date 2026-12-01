@@ -69,6 +69,8 @@ flutter:
     - assets/refs/kanji/
     - assets/refs/kana/
     - assets/refs/strokes/
+    - assets/refs/hangul/
+    - assets/models/
   # Handwriting UI fonts (OFL, subsetted; see assets/fonts/ui/SOURCES.txt).
   fonts:
     - family: Kalam
@@ -100,6 +102,9 @@ flutter:
     - family: NotoSansDevanagari
       fonts:
         - asset: assets/fonts/script/NotoSansDevanagari-Regular.ttf
+    - family: GowunDodum
+      fonts:
+        - asset: assets/fonts/script/GowunDodum-Regular.ttf
 
   # To add assets to your application, add an assets section, like this:
   # assets:

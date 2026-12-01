@@ -84,7 +84,16 @@ class GlyphEvidence {
     this.supersetConfusable = false,
     this.headline = false,
     this.headlineCoverage = 1,
-  });
+    int? attemptMarks,
+    int? refMarks,
+  }) : attemptMarks = attemptMarks ?? attemptDots,
+       refMarks = refMarks ?? refDots;
+
+  /// The learner's dot strokes, one per stroke, and the reference's small
+  /// components: an accent or a dakuten tick is one mark however many dots
+  /// its shape reads as.
+  final int attemptMarks;
+  final int refMarks;
 
   /// Learner strokes that are not dots.
   final int bodyStrokes;
@@ -140,11 +149,12 @@ class CompletionEstimator {
   /// Devanagari: a headline covered less than this is missing.
   static const headlineMin = 0.6;
 
-  /// Words: complete at ≥ this share of the reference extent…
-  static const wordComplete = 0.9;
+  /// Words: complete at ≥ this share of the reference extent (tolerant of
+  /// narrower personal handwriting once shape and dots match)…
+  static const wordComplete = 0.65;
 
-  /// …and incomplete below this.
-  static const wordIncomplete = 0.85;
+  /// …and incomplete below this (truly unfinished word).
+  static const wordIncomplete = 0.55;
 
   /// A learner stroke whose extent is under this share of the grid is a dot.
   static const dotStrokeExtent = 0.12;
@@ -156,13 +166,13 @@ class CompletionEstimator {
     final t = e.thresholds;
     final missing = <String>{
       if (e.bodyStrokes < e.refComponents) MissingKeys.strokes,
-      if (e.attemptDots < e.refDots) MissingKeys.dots,
+      if (e.attemptDots < e.refDots && e.attemptMarks < e.refMarks) MissingKeys.dots,
       if (e.coverage < 0.5 * t.minCoverage) MissingKeys.coverage,
       if (e.headline && e.headlineCoverage < headlineMin) MissingKeys.headline,
     };
     // Missing dots are the key rule: ب before its dot is never complete.
     if (missing.isNotEmpty) return CompletionEstimate(Completeness.incomplete, missing: missing);
-    if (e.attemptDots > e.refDots || e.extraInk > t.maxExtraInk) {
+    if (e.attemptDots > e.refDots && e.attemptMarks > e.refMarks || e.extraInk > t.maxExtraInk) {
       return const CompletionEstimate(Completeness.overfull);
     }
     final passes = e.match >= t.matchThreshold && e.coverage >= t.minCoverage;
@@ -199,8 +209,9 @@ class CompletionEstimator {
     final t = config.stage0For(script);
     final grid = GridMapping(frame).strokes(strokes).where((s) => s.isNotEmpty).toList();
     final dotStrokes = <List<P2>>[], body = <List<P2>>[];
+    final dotLimit = dotExtentFor(target);
     for (final s in grid) {
-      (isDotStroke(s) ? dotStrokes : body).add(s);
+      (isDotStroke(s, maxExtent: dotLimit) ? dotStrokes : body).add(s);
     }
     final dots = _dotsOfStrokes(dotStrokes, target.strokeWidth);
     final cmp = grid.isEmpty || target.isEmpty ? null : const Stage0Verifier().compare(grid, target, t);
@@ -209,6 +220,8 @@ class CompletionEstimator {
       bodyStrokes: body.length,
       attemptDots: dots,
       refDots: target.dots,
+      attemptMarks: dotStrokes.length,
+      refMarks: target.dotComponents.length,
       refComponents: target.bodyComponents,
       match: cmp?.match ?? 0,
       coverage: cmp?.coverage ?? 0,
@@ -224,11 +237,21 @@ class CompletionEstimator {
   }
 
   /// A short stroke (tap or tiny dash) counts as a dot.
-  static bool isDotStroke(List<P2> grid) {
+  static bool isDotStroke(List<P2> grid, {double maxExtent = kGridSize * dotStrokeExtent}) {
     final b = Bounds.of(grid);
     if (b == null) return false;
-    return math.max(b.width, b.height) < kGridSize * dotStrokeExtent;
+    return math.max(b.width, b.height) < maxExtent;
   }
+
+  /// Longest extent (grid pixels) of a learner stroke counted as a dot for
+  /// [ref]. A reference with dots (ب, ё, i) takes dashes up to
+  /// [dotStrokeExtent] of the grid; one without (g, т, अ) only taps: a
+  /// short tick, a crossbar or the ear of a g is part of the body, and
+  /// counting it as a dot made a finished letter look overfull and wait.
+  static double dotExtentFor(ReferenceMask ref) => ref.dots > 0 ? kGridSize * dotStrokeExtent : tapExtent;
+
+  /// A tap: under this extent (grid pixels) a stroke is a dot for any reference.
+  static const tapExtent = 2.5;
 
   /// Dots in the learner's dot strokes: one per tap, two or three for a
   /// dash standing for a dot pair or triple (by its length in dot sizes).
@@ -301,7 +324,7 @@ class CompletionEstimator {
     final ink = Bounds.of(grid.expand((s) => s));
     final ref = word.skeletonBounds;
     final extent = ink == null || ref == null || ref.width <= 0 ? 0.0 : (ink.width + 1) / (ref.width + 1);
-    final dotStrokes = grid.where(isDotStroke).toList();
+    final dotStrokes = grid.where((s) => isDotStroke(s, maxExtent: dotExtentFor(word))).toList();
     final cmp = grid.isEmpty || word.isEmpty ? null : const Stage0Verifier().compare(grid, word, t);
     final headline = script == 'deva' ? headlineOf(word) : null;
     return WordEvidence(
@@ -313,7 +336,7 @@ class CompletionEstimator {
       headline: headline != null,
       headlineCoverage: headline == null
           ? 1
-          : headlineCoverageOf(grid.where((s) => !isDotStroke(s)).toList(), headline),
+          : headlineCoverageOf(grid.where((s) => !isDotStroke(s, maxExtent: dotExtentFor(word))).toList(), headline),
     );
   }
 
@@ -471,6 +494,13 @@ class GapEstimator {
   static Duration coldStartFor(GapGroup g, {bool child = false}) =>
       Duration(milliseconds: ((g == GapGroup.memory ? 600 : 900) * (child ? 1.5 : 1)).round());
 
+  /// Seeds a gap sample from baseline calibration (`secondsPerStroke`), so even
+  /// single-stroke learners start near their natural pace.
+  static Duration fromBaseline(double secondsPerStroke, {bool child = false}) {
+    final ms = (secondsPerStroke * 900 * (child ? 1.4 : 1.0)).round();
+    return Duration(milliseconds: ms.clamp(minEstimate.inMilliseconds, 1400));
+  }
+
   static const window = 40;
   static const minGap = Duration(milliseconds: 50);
   static const maxGap = Duration(seconds: 8);
@@ -499,8 +529,8 @@ class GapEstimator {
 
 // ---------------------------------------------------------------- detector
 
-/// Card tiers: words wait longer between pen-ups (letters in between).
-enum CompletionTier { glyph, word, sentence }
+/// Card tiers: words wait longer between pen-ups; fluency strips commit crisply.
+enum CompletionTier { glyph, word, sentence, strip }
 
 /// The Settings pace ("quick / normal / patient").
 enum CheckPace {
@@ -547,6 +577,7 @@ class CompletionTiming {
     CompletionTier.glyph => 1.0,
     CompletionTier.word => 1.25,
     CompletionTier.sentence => 1.5,
+    CompletionTier.strip => 0.85,
   };
 }
 
@@ -608,7 +639,11 @@ class CompletionDetector {
   /// ĝ, the learner's inter-stroke gap (update as gaps are measured).
   Duration gap;
   CheckPace pace;
-  final CompletionTier tier;
+  CompletionTier tier;
+
+  /// Rolling velocity multiplier from single-stroke and overall writing speed
+  /// (clamped to 0.55–1.35 so fast single-stroke writers speed up smoothly).
+  double velocityFactor = 1.0;
 
   /// False: only [checkNow] commits (Settings "check automatically" off).
   bool auto;
@@ -649,8 +684,10 @@ class CompletionDetector {
   /// The pending check is held by a hovering pen.
   bool get held => _heldRemaining != null;
 
-  Duration _scaled(Duration d) =>
-      Duration(microseconds: (d.inMicroseconds * pace.factor * CompletionTiming.tierFactor(tier)).round());
+  Duration _scaled(Duration d) {
+    final v = velocityFactor.clamp(0.55, 1.35);
+    return Duration(microseconds: (d.inMicroseconds * pace.factor * CompletionTiming.tierFactor(tier) * v).round());
+  }
 
   /// Duration until the controller should call [tick] (null: no wake).
   Duration? get nextWake {
@@ -716,7 +753,7 @@ class CompletionDetector {
     if (_phase == CheckPhase.committed || _phase == CheckPhase.recorded) return;
     _lastUp = at ?? clock();
     _estimate = e;
-    _schedule(timing.forClass(e.completeness, gap));
+    _schedule(timing.forClass(e.completeness, gap), at: _lastUp);
   }
 
   /// Undo (or a partial erase). [e]: the estimate of the remaining ink,
@@ -847,8 +884,9 @@ class CompletionDetector {
     return CommitAction(reason, _estimate, wait: waited, grace: g);
   }
 
-  void _schedule(Duration unscaled, {Duration? minScaled}) {
+  void _schedule(Duration unscaled, {Duration? minScaled, DateTime? at}) {
     final now = clock();
+    final origin = at ?? now;
     var w = _scaled(unscaled);
     if (minScaled != null && w < minScaled) w = minScaled;
     _wait = w;
@@ -859,8 +897,8 @@ class CompletionDetector {
       return;
     }
     _phase = CheckPhase.pending;
-    _pendingSince = now;
-    _deadline = now.add(w);
+    _pendingSince = origin;
+    _deadline = origin.add(w);
   }
 
   void _cancelPending() {

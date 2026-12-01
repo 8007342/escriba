@@ -133,11 +133,12 @@ void main() {
       final practice = PracticeController(s);
       expect(practice.inkFor(PracticeSlot.target).allowTouch, isTrue);
       settings.touchWriting = false;
-      settings.calligraphyFeedback = true;
+      expect(settings.calligraphyFeedback, isTrue, reason: 'on by default');
+      settings.calligraphyFeedback = false;
       await pumpEventQueue();
       expect(practice.inkFor(PracticeSlot.target).allowTouch, isFalse);
       expect(practice.inkFor(PracticeSlot.known).allowTouch, isFalse);
-      expect((await s.repo.loadProfile()).settings['calligraphyFeedback'], isTrue);
+      expect((await s.repo.loadProfile()).settings['calligraphyFeedback'], isFalse);
       expect(settings.baseline, '40 letters/min');
 
       settings.export();
@@ -177,7 +178,7 @@ void main() {
     test('a session starts for each pinned default target script', () async {
       final s = await testServices(profile: calibratedProfile());
       final practice = PracticeController(s);
-      for (final script in ['arab', 'cyrl', 'jpan', 'hebr', 'deva', 'hans', 'hant']) {
+      for (final script in ['arab', 'cyrl', 'jpan', 'hebr', 'deva', 'hans', 'hant', 'hang']) {
         practice.pin(script);
         final c = practice.plannerCard;
         expect(c, isNotNull, reason: script);

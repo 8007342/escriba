@@ -22,7 +22,7 @@ class IdbRepository extends Repository {
   /// (store creation) is built in.
   IdbRepository(this.factory, {this.dbName = 'escriba', int? version, Map<int, IdbUpgradeStep> upgrades = const {}})
       : _version = version ?? storageSchemaVersion,
-        _upgrades = {1: _createV1, ...upgrades};
+        _upgrades = {1: _createV1, 2: _upgradeV1ToV2, ...upgrades};
 
   final IdbFactory factory;
   final String dbName;
@@ -46,6 +46,14 @@ class IdbRepository extends Repository {
     db.createObjectStore(storeItems);
     db.createObjectStore(storeAttempts, autoIncrement: true).createIndex('itemId', 'itemId', unique: false);
     db.createObjectStore(storePrefs);
+  }
+
+  /// Additive v1 -> v2 migration: preserves every stored profile, item state,
+  /// attempt, and pref while enabling multi-facet FSRS cards and per-style
+  /// preference maps.
+  static void _upgradeV1ToV2(VersionChangeEvent e) {
+    // Existing stores already hold JSON documents that decode v1 and v2
+    // seamlessly (`Profile.migrateJson`, `ItemState.fromJson`).
   }
 
   @override

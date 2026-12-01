@@ -16,7 +16,7 @@ void main() {
     test('every pack listed in index.json loads', () async {
       final index = parsePackIndex(await _read('index.json'));
       expect(index.map((e) => e.id), containsAll(<String>[
-        'latin', 'cyrl-ru', 'arab', 'hans', 'hant', 'hira', 'kana', 'jpan-kanji', 'hebr', 'deva-hi', 'domains',
+        'latin', 'cyrl-ru', 'arab', 'hans', 'hant', 'hira', 'kana', 'jpan-kanji', 'hebr', 'deva-hi', 'hang-ko', 'domains',
       ]));
       for (final e in index) {
         final text = await _read(e.file);
@@ -45,7 +45,9 @@ void main() {
 
     test('all supported scripts are listed with direction and native name', () {
       final ids = catalog.scripts.map((s) => s.id).toSet();
-      expect(ids, containsAll(<String>['latn', 'cyrl', 'arab', 'hans', 'hant', 'jpan', 'hebr', 'deva']));
+      expect(ids, containsAll(<String>['latn', 'cyrl', 'arab', 'hans', 'hant', 'jpan', 'hebr', 'deva', 'hang']));
+      expect(catalog.script('hang')!.direction, ScriptDirection.ltr);
+      expect(catalog.script('hang')!.nativeName, '한글');
       expect(catalog.script('arab')!.direction, ScriptDirection.rtl);
       expect(catalog.script('hebr')!.isRtl, isTrue);
       expect(catalog.script('cyrl')!.direction, ScriptDirection.ltr);
@@ -132,7 +134,7 @@ void main() {
       expect(t.scriptIds, {'hant'});
       expect(catalog.counterpartOf(s), same(t));
       expect(catalog.counterpartOf(t), same(s));
-      expect(t.examples.single.text, '學校');
+      expect(t.examples.first.text, '學校');
     });
 
     test('kanji link to Han items', () {
@@ -143,10 +145,48 @@ void main() {
     });
   });
 
+  group('Korean Hangul', () {
+    test('jamo carry their names, Revised Romanization and an example; blocks their jamo', () {
+      final giyeok = catalog.item('hang-ko.giyeok')!;
+      expect(giyeok.glyph, 'ㄱ');
+      expect(giyeok.names['ko'], '기역');
+      expect(giyeok.names['romanized'], 'giyeok');
+      expect(giyeok.translit, 'g / k');
+      expect(giyeok.strokeCount, 1);
+      expect(giyeok.examples.first.meanings.keys, containsAll(['en', 'fr', 'es']));
+      expect(catalog.confusablesOf(giyeok).map((i) => i.glyph), containsAll(['ㅋ', 'ㄲ']));
+      final ieung = catalog.item('hang-ko.ieung')!;
+      expect(catalog.falseFriendOf(ieung)!.id, 'latin.o');
+      final ga = catalog.itemsForScript('hang').firstWhere((i) => i.glyph == '가');
+      expect(ga.kind, 'syllable');
+      expect(ga.translit, 'ga');
+      expect(ga.strokeCount, 3);
+      expect(ga.extra['jamo'], {'initial': 'ㄱ', 'medial': 'ㅏ'});
+    });
+
+    test('teaching order: basic vowels, first consonants, then the blocks they make', () {
+      final groups = catalog.teachingGroups('hang');
+      expect(groups.first.itemIds.map((id) => catalog.item(id)!.glyph), ['ㅏ', 'ㅓ', 'ㅗ', 'ㅜ', 'ㅡ', 'ㅣ']);
+      expect(groups[1].itemIds.map((id) => catalog.item(id)!.glyph), ['ㄱ', 'ㄴ', 'ㄷ', 'ㅁ', 'ㅇ']);
+      final items = catalog.itemsForScript('hang');
+      final firstBlock = items.indexWhere((i) => i.kind == 'syllable');
+      expect(firstBlock, 11, reason: 'blocks follow the first 11 jamo');
+      // Every block comes after all of its jamo.
+      final pos = {for (var i = 0; i < items.length; i++) items[i].glyph: i};
+      for (final it in items.where((i) => i.kind == 'syllable')) {
+        final j = (it.extra['jamo'] as Map).values.cast<String>();
+        for (final x in j) {
+          expect(pos[x]!, lessThan(pos[it.glyph]!), reason: '${it.glyph} after $x');
+        }
+      }
+      expect(catalog.script('hang')!.direction, ScriptDirection.ltr);
+    });
+  });
+
   group('default selection', () {
-    test('known en/fr/es and seven targets', () {
+    test('known en/fr/es and eight targets', () {
       expect(DefaultSelection.knownLanguages, ['en', 'fr', 'es']);
-      expect(catalog.defaultTargets.map((s) => s.id), ['arab', 'hans', 'hant', 'cyrl', 'jpan', 'hebr', 'deva']);
+      expect(catalog.defaultTargets.map((s) => s.id), ['arab', 'hans', 'hant', 'cyrl', 'jpan', 'hebr', 'deva', 'hang']);
     });
 
     test('jpan targets cover hiragana, katakana and kanji items', () {

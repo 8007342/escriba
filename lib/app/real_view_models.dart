@@ -1,9 +1,12 @@
 /// View models over the real engines (content, storage, learning, grading).
 library;
 
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
+import '../audio/audio.dart' show letterSoundCue;
 import '../content/catalog.dart';
 import '../content/model.dart' as content;
 import '../learning/learning.dart' as learning;
@@ -15,13 +18,19 @@ import 'view_models.dart';
 import 'platform/save_file.dart';
 
 /// All five view models over one [AppServices].
-NotebookViewModels realViewModels(AppServices s) => NotebookViewModels(
-  practice: PracticeController(s),
-  languages: RealLanguages(s),
-  alphabets: RealAlphabets(s),
-  progress: RealProgress(s),
-  settings: RealSettings(s),
-);
+NotebookViewModels realViewModels(AppServices s) {
+  final practice = PracticeController(s);
+  return NotebookViewModels(
+    practice: practice,
+    languages: RealLanguages(s),
+    alphabets: RealAlphabets(
+      s,
+      onPracticeItem: practice.practiceItem,
+    ),
+    progress: RealProgress(s),
+    settings: RealSettings(s),
+  );
+}
 
 /// Mastery state as the UI shows it.
 MasteryState uiState(learning.MasteryState? s) => switch (s) {
@@ -58,6 +67,7 @@ const _targetNames = <String, (String, String)>{
   'ja': ('日本語', 'Japanese'),
   'he': ('עברית', 'Hebrew'),
   'hi': ('हिन्दी', 'Hindi'),
+  'ko': ('한국어', 'Korean'),
 };
 
 /// Known (reference) languages the Latin pack has names and examples for.
@@ -155,9 +165,12 @@ class RealLanguages extends _ServicesVm implements LanguagesViewModel {
 // ---------------------------------------------------------------- alphabets
 
 class RealAlphabets extends _ServicesVm implements AlphabetsViewModel {
-  RealAlphabets(super.s);
+  RealAlphabets(super.s, {this.onPracticeItem});
+
+  final void Function(String scriptId, String itemId)? onPracticeItem;
 
   String? _selected;
+  String? _inspectedId;
 
   /// One page per pack of each selected target (Japanese: hiragana,
   /// katakana, kanji).
@@ -188,10 +201,68 @@ class RealAlphabets extends _ServicesVm implements AlphabetsViewModel {
   @override
   void select(String id) {
     _selected = id;
+    _inspectedId = null;
     notifyListeners();
   }
 
   content.ContentPack? get _pack => s.catalog.pack(selectedId);
+
+  @override
+  GlyphDetailView? get selectedGlyph {
+    final id = _inspectedId;
+    final p = _pack;
+    if (id == null || p == null) return null;
+    final it = s.catalog.item(id);
+    if (it == null) return null;
+    final name = it.names[p.lang] ?? it.names['romanized'] ?? it.names['en'] ?? it.glyph;
+    return GlyphDetailView(
+      id: it.id,
+      glyph: it.glyph,
+      scriptId: p.scriptId,
+      scriptCode: p.script,
+      name: name,
+      translit: it.translit ?? '',
+      ipa: it.tts.ipa ?? it.sound,
+      forms: it.forms,
+      examples: [
+        for (final ex in it.examples.take(4))
+          '${ex.text}${ex.translit != null && ex.translit!.isNotEmpty ? ' (${ex.translit})' : ''}${ex.meanings['en'] != null ? ' = ${ex.meanings['en']}' : ''}',
+      ],
+      note: it.notes.isNotEmpty ? it.notes.first : null,
+      state: uiState(s.states[it.id]?.state),
+    );
+  }
+
+  @override
+  void inspectGlyph(String? itemId) {
+    _inspectedId = _inspectedId == itemId ? null : itemId;
+    notifyListeners();
+  }
+
+  @override
+  void speakInspectedGlyph() {
+    final id = _inspectedId;
+    final p = _pack;
+    if (id == null || p == null) return;
+    final it = s.catalog.item(id);
+    if (it == null) return;
+    s.speechScheduler.unlockFromGesture();
+    final choice = s.speechScheduler.rotator.nextFor(it, extraWords: s.wordsFor(p.scriptId));
+    final text = choice?.speakText ?? letterSoundCue(it);
+    unawaited(s.speechScheduler.speakText(
+      text: text,
+      locale: s.ttsLocaleFor(p.scriptId),
+      fallbackLocales: s.ttsFallbacksFor(p.scriptId),
+    ));
+  }
+
+  @override
+  void practiceInspectedGlyph() {
+    final id = _inspectedId;
+    final p = _pack;
+    if (id == null || p == null) return;
+    onPracticeItem?.call(p.scriptId, id);
+  }
 
   @override
   List<GlyphCellView> get glyphs {
@@ -364,6 +435,7 @@ const bundledAttributions = <Attribution>[
   Attribution(work: 'Amiri', author: 'The Amiri Project Authors', licence: 'SIL OFL 1.1'),
   Attribution(work: 'LXGW WenKai, LXGW WenKai TC', author: 'LXGW', licence: 'SIL OFL 1.1'),
   Attribution(work: 'Klee One', author: 'Fontworks Inc.', licence: 'SIL OFL 1.1'),
+  Attribution(work: 'Gowun Dodum', author: 'The Gowun Dodum Project Authors (Yanghee Ryu)', licence: 'SIL OFL 1.1'),
   Attribution(
     work: 'Make Me a Hanzi stroke data',
     author: 'Shaunak Kishore; Arphic Technology',
@@ -418,6 +490,34 @@ class RealSettings extends _ServicesVm implements SettingsViewModel {
 
   @override
   String? get exportNote => _exportNote;
+
+  @override
+  bool get localAdaptation => s.localAdaptation;
+  @override
+  set localAdaptation(bool v) => s.setSetting(SettingKeys.localAdaptation, v);
+
+  @override
+  bool get canInstallPwa => s.canInstallPwa;
+
+  @override
+  Future<void> installPwa() async {
+    await s.pwaInstall.promptInstall();
+    notifyListeners();
+  }
+
+  @override
+  void exportAnonymousStrokes() async {
+    final ndjson = s.localHand.exportCc0Ndjson();
+    if (ndjson.isEmpty) {
+      _exportNote = 'write a few letters first before exporting';
+      notifyListeners();
+      return;
+    }
+    const name = 'escriba-anonymous-strokes-cc0.ndjson';
+    final ok = await _save(name, ndjson);
+    _exportNote = ok ? 'saved $name (CC0, anonymous)' : 'could not save a file here';
+    notifyListeners();
+  }
 
   @override
   void export() async {

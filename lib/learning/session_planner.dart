@@ -7,6 +7,7 @@ import 'mastery.dart';
 import 'models.dart';
 import 'pacing_config.dart';
 import 'placement.dart';
+import 'practice_preferences.dart';
 import 'proficiency.dart';
 import 'scheduling.dart';
 import 'stats.dart';
@@ -32,9 +33,23 @@ enum CardPurpose {
   /// An early review of a weak acquired item, when nothing above is left.
   consolidation,
 
+  /// Interleaved confusable-contrast recall pairing two visually/phonetically
+  /// similar acquired items (e.g. Katakana シ vs ツ).
+  contrast,
+
+  /// Lightweight 3-rep rhythmic burst strip for accurate-but-slow items.
+  burst,
+
   /// Part of the end-on-a-likely-win closing run.
   closing,
 }
+
+/// Knowledge facet tested by a card (multi-facet FSRS: form, audio dictation,
+/// meaning-to-write without transliteration, or reading/recognition).
+enum CardFacet { form, dictation, meaningToWrite, reading }
+
+/// Adaptive 85% Zone-of-Proximal-Development operating zone.
+enum ZpdZone { accelerate, optimal, support }
 
 /// One prompt card the session presents.
 class Card {
@@ -47,6 +62,8 @@ class Card {
     this.isClosing = false,
     this.purpose = CardPurpose.ladder,
     this.isWord = false,
+    this.facet = CardFacet.form,
+    this.stripCount = 1,
   });
 
   final String itemId;
@@ -65,6 +82,16 @@ class Card {
 
   /// The item is a word (the learner writes several glyphs).
   final bool isWord;
+
+  /// Which facet of the item is tested on this card.
+  final CardFacet facet;
+
+  /// Number of cells in a continuous fluency/burst strip (`1` for single cards,
+  /// `3` for rhythmic burst speed drills, `3–5` for continuous fluency strips).
+  final int stripCount;
+
+  /// Audio-only dictation recall card (plays spoken word/sound, hides glyph & translit).
+  bool get isDictation => facet == CardFacet.dictation;
 
   /// A placement or probe-first card: written unaided, with an "I don't
   /// know this one" way out.
@@ -134,6 +161,18 @@ class _Cand {
 ///    new items stop and the session switches to a closing run of the
 ///    easiest known items, ending after a legible one. Placement and
 ///    probe-first cards do not count toward session accuracy.
+/// 6. [preferences] ("more of …", mastery-pacing "Practice preferences")
+///    only weight choices left open by the rules above: a preferred script
+///    takes [PacingConfig.preferredScriptTurns] turns in the rotation and
+///    as many shares of the new-item slots; more words raises the word
+///    share (to [PacingConfig.preferredWordShare]), more letters halves it;
+///    more new letters lets a batch hold one more item (never past the
+///    batch maximum or the session cap, and only through the same gates)
+///    and puts new letters ahead of words; more reviews mixes early
+///    reviews of the weakest items in ahead of new items and words, up to
+///    [PacingConfig.preferredReviewShare] of the cards. Placement probes,
+///    due reviews first, the 70% review share, the new-item caps and gates,
+///    the stop-new rule and at most two cards in a row per script hold.
 class SessionPlanner {
   SessionPlanner({
     required Map<String, List<LearningItem>> itemsByScript,
@@ -148,9 +187,13 @@ class SessionPlanner {
     ReviewScheduler? scheduler,
     Map<String, List<LearningItem>> wordsByScript = const {},
     Map<String, ScriptProficiency> proficiency = const {},
+    this.preferences = PracticePreferences.none,
+    this.audioEnabled = true,
+    Map<String, List<String>> confusablesByItem = const {},
   })  : _now = now ?? DateTime.now,
         _scheduler = scheduler ?? ReviewScheduler(config: config),
         _states = Map.of(states),
+        _confusables = confusablesByItem,
         targets = List.unmodifiable(targets) {
     this.sessionId =
         sessionId ?? 'session-${_now().toUtc().microsecondsSinceEpoch}';
@@ -204,9 +247,37 @@ class SessionPlanner {
   final LearnerProfile profile;
   late final String sessionId;
 
+  /// The learner's "more of …" choices; change them at any time, the next
+  /// card honours them.
+  PracticePreferences preferences;
+
   final DateTime Function() _now;
   final ReviewScheduler _scheduler;
   final Map<String, ItemState> _states;
+  final bool audioEnabled;
+  final Map<String, List<String>> _confusables;
+  final List<Card> _contrastQueue = [];
+  final Set<String> _contrastedPairs = {};
+  final List<({bool legible, double timeRatio})> _zpdWindow = [];
+  final Map<String, List<({String key, bool strong})>> _groupRecentStrong = {};
+  final Set<String> _testedOutGroups = {};
+  final List<Card> _groupTestOutQueue = [];
+  final Set<String> _burstScheduled = {};
+
+  /// Current operating zone of the rolling 10-card 85% ZPD controller.
+  ZpdZone get zpdZone {
+    if (_zpdWindow.length < 6) return ZpdZone.optimal;
+    final acc = _zpdWindow.where((e) => e.legible).length / _zpdWindow.length;
+    final medRatio = median(_zpdWindow.map((e) => e.timeRatio));
+    if (acc > 0.92 && medRatio <= 1.0) return ZpdZone.accelerate;
+    if (acc < 0.78) return ZpdZone.support;
+    return ZpdZone.optimal;
+  }
+
+  /// Effective rung-skip count boosted by ZPD acceleration when the learner
+  /// is cruising above 92% recall accuracy with quick pace.
+  int get effectiveRungSkip =>
+      config.rungSkip(profile) + (zpdZone == ZpdZone.accelerate ? 1 : 0);
   final Map<String, List<LearningItem>> _byScript = {};
   final Map<String, List<LearningItem>> _words = {};
   final Map<String, LearningItem> _items = {};
@@ -229,6 +300,7 @@ class SessionPlanner {
   bool _batchDropBack = false;
   late int _batchSize;
   int _reviewCards = 0;
+  int _extraCards = 0;
   int _wordCards = 0;
   int _rr = 0;
   int _graded = 0;
@@ -240,6 +312,24 @@ class SessionPlanner {
 
   List<String> get _activeScripts =>
       pinnedScript != null ? [pinnedScript!] : targets;
+
+  /// The round-robin order: every active script once, then the preferred
+  /// ones again (extra turns), so [a, b, c] with b preferred is [a, b, c, b].
+  List<String> get _rotation {
+    final active = _activeScripts;
+    final more = active.where(preferences.prefersScript).toList();
+    if (active.length < 2 || more.isEmpty || more.length == active.length) return active;
+    return [
+      ...active,
+      for (var t = 1; t < config.preferredScriptTurns; t++) ...more,
+    ];
+  }
+
+  /// The batch size in effect: one more with "more new letters", within
+  /// the batch maximum.
+  int get _batchCap => preferences.prefers(CardKind.newLetters)
+      ? math.max(_batchSize, math.min(config.batchMax(profile), _batchSize + 1))
+      : _batchSize;
 
   /// Current item states, keyed by `LearningItem.stateKey`.
   Map<String, ItemState> get states => Map.unmodifiable(_states);
@@ -371,7 +461,9 @@ class SessionPlanner {
       _ended = true;
       return null;
     }
-    final card = _closing ? _nextClosing() : (_nextPlacement() ?? _nextRegular());
+    final card = _closing
+        ? _nextClosing()
+        : (_nextPlacement() ?? _nextGroupTestOut() ?? _nextContrast() ?? _nextBurst() ?? _nextRegular());
     if (card == null) {
       _ended = true;
       return null;
@@ -397,11 +489,70 @@ class SessionPlanner {
     final record = AttemptRecord.fromOutcome(o,
         sessionId: sessionId, expected: expected, gap: gap);
     final prior = _states[key] ?? _initialState(item, purpose);
-    final updated = prior.record(record,
-        scheduler: _scheduler, config: config, rungSkip: config.rungSkip(profile), probe: probe);
+    final updated = prior.record(
+      record,
+      scheduler: _scheduler,
+      config: config,
+      rungSkip: effectiveRungSkip,
+      probe: probe,
+      facet: card?.facet.name ?? 'form',
+    );
     _states[key] = updated;
     _changed.add(key);
     _outcomeKeys.add(key);
+
+    // Update rolling 10-card ZPD window on recall/probe attempts.
+    if (o.level == Assistance.recall || o.level == Assistance.free) {
+      _zpdWindow.add((legible: o.legible, timeRatio: record.timeRatio));
+      if (_zpdWindow.length > 10) _zpdWindow.removeAt(0);
+      // Group test-out: 4 of 5 consecutive distinct-item probe/recall cards in
+      // a teaching group at >= 90% shape quality and quick pace probes the
+      // remaining items of that group directly (respecting session caps & interleaving).
+      final gi = _groupIndex[key];
+      if (!item.isWord && gi != null) {
+        final gKey = '${item.script}|$gi';
+        if (!_testedOutGroups.contains(gKey)) {
+          final strong = o.legible && o.shapeScore >= 0.90 && record.timeRatio <= 1.25;
+          final hist = _groupRecentStrong.putIfAbsent(gKey, () => []);
+          // Only record distinct-item transitions so repeating 1 item on its
+          // acquisition ladder never triggers a group test-out.
+          if (hist.isEmpty || hist.last.key != key) {
+            hist.add((key: key, strong: strong));
+            if (hist.length > 5) hist.removeAt(0);
+          }
+          final distinctStrong = {for (final h in hist) if (h.strong) h.key}.length;
+          if (hist.length == 5 && distinctStrong >= 4) {
+            _testedOutGroups.add(gKey);
+            final grp = (_groups[item.script] ?? const <List<LearningItem>>[])[gi];
+            for (final rem in grp) {
+              if (!(_states[rem.stateKey]?.state.isAcquiredOrBetter ?? false)) {
+                _groupTestOutQueue.add(Card(
+                  itemId: rem.id,
+                  script: rem.script,
+                  assistance: Assistance.recall,
+                  isNew: !_introduced.contains(rem.stateKey),
+                  isReview: false,
+                  purpose: CardPurpose.probeFirst,
+                ));
+              }
+            }
+          }
+        }
+      }
+    }
+
+    // Softly credit component letters whenever a word recall passes.
+    if (item.isWord && o.legible) {
+      for (final compKey in item.components.toSet()) {
+        final compState = _states[compKey];
+        if (compState == null) continue;
+        final credited = compState.softCredit(o.at, _scheduler);
+        if (!identical(credited, compState)) {
+          _states[compKey] = credited;
+          _changed.add(compKey);
+        }
+      }
+    }
 
     if (o.level != Assistance.demo && !probe) {
       _graded++;
@@ -604,7 +755,8 @@ class SessionPlanner {
           _credit(s, p);
           return _nextPlacement();
         }
-        _rr = (_activeScripts.indexOf(s) + 1) % _activeScripts.length;
+        final rot = _rotation;
+        _rr = (rot.indexOf(s) + 1) % rot.length;
         return Card(
           itemId: item.id,
           script: s,
@@ -646,7 +798,7 @@ class SessionPlanner {
 
   int _freshRoom() => math.max(
       0,
-      math.min(_batchSize - _batch.length,
+      math.min(_batchCap - _batch.length,
           config.sessionNewItems(profile) - _introduced.length));
 
   bool get _batchAcquired => _batch.every((k) => _states[k]?.state.isAcquiredOrBetter ?? false);
@@ -655,7 +807,7 @@ class SessionPlanner {
   /// its size: +1 when every first try was legible (≥ 95%), −1 after a
   /// drop-back.
   void _maybeRollBatch() {
-    if (_batch.isEmpty || _batch.length < _batchSize || !_batchAcquired) return;
+    if (_batch.isEmpty || _batch.length < _batchCap || !_batchAcquired) return;
     final tries = [for (final k in _batch) _firstTry[k] ?? true];
     final acc = tries.where((t) => t).length / tries.length;
     if (_batchDropBack) {
@@ -679,7 +831,7 @@ class SessionPlanner {
     for (final k in assumeProgress ? const <String>[] : _carriedLearning) {
       if (!(_states[k]?.state.isAcquiredOrBetter ?? false)) return false;
     }
-    if (!assumeProgress && _batch.length >= _batchSize) return false;
+    if (!assumeProgress && _batch.length >= _batchCap) return false;
     final acc = recentRecallAccuracy(_states.values,
         window: config.recentRecallWindow, minRecalls: config.minRecallsForGate);
     if (acc != null && acc < config.recallAccuracyGate) return false;
@@ -794,7 +946,8 @@ class SessionPlanner {
 
   /// The new items the [room] slots go to: one slot at a time to the
   /// script with the fewest introduced items (ties: target order), each
-  /// taking its next item in teaching order.
+  /// taking its next item in teaching order. A preferred script counts its
+  /// items divided by [PacingConfig.preferredScriptTurns].
   Set<_Cand> _freshAllowed(Iterable<_Cand> fresh, int room) {
     final queues = <String, List<_Cand>>{};
     for (final c in fresh) {
@@ -802,14 +955,16 @@ class SessionPlanner {
     }
     final active = _activeScripts;
     final count = {for (final s in queues.keys) s: introducedIn(s)};
+    double weighted(String s) =>
+        count[s]! / (preferences.prefersScript(s) ? config.preferredScriptTurns : 1);
     final keep = <_Cand>{};
     for (var k = 0; k < room; k++) {
       String? best;
       for (final s in queues.keys) {
         if (queues[s]!.isEmpty) continue;
         if (best == null ||
-            count[s]! < count[best]! ||
-            count[s] == count[best] && active.indexOf(s) < active.indexOf(best)) {
+            weighted(s) < weighted(best) ||
+            weighted(s) == weighted(best) && active.indexOf(s) < active.indexOf(best)) {
           best = s;
         }
       }
@@ -851,20 +1006,35 @@ class SessionPlanner {
   }
 
   /// Word cards wanted now: below the target share (a quarter of the
-  /// cards; half when the learner's word tier is above the first words).
+  /// cards; half when the learner's word tier is above the first words;
+  /// raised by "more words", halved by "more letters"; none ahead of new
+  /// letters with "more new letters").
   bool _wantWord(String script) {
     final words = _words[script];
     if (words == null || words.isEmpty) return false;
+    final pr = preferences;
+    if (pr.prefers(CardKind.newLetters) && !pr.prefers(CardKind.words)) return false;
     final p = _prof[script];
     final proficient = p != null && p.chance(wordDifficulty(2), word: true) >= config.probeFirstChance;
-    final target = proficient ? config.wordShareProficient : config.wordShare;
+    var target = proficient ? config.wordShareProficient : config.wordShare;
+    if (pr.moreWords) target = math.max(target, config.preferredWordShare);
+    if (pr.moreLetters) target /= 2;
     return _wordCards < target * (_issued.length + 1);
   }
+
+  /// "More reviews": early reviews join the main candidates while review
+  /// cards (due and early) are below [PacingConfig.preferredReviewShare].
+  bool get _wantExtraReviews =>
+      preferences.prefers(CardKind.reviews) &&
+      (_reviewCards + _extraCards) < config.preferredReviewShare * (_issued.length + 1);
 
   Card? _nextRegular() {
     _maybeRollBatch();
     var cands = _candidates();
     var main = cands.where((c) => c.kind != _Kind.extra).toList();
+    if (main.isNotEmpty && !main.any((c) => c.kind == _Kind.review) && _wantExtraReviews) {
+      main = [...main, ..._extraCandidates()];
+    }
     if (main.isEmpty) main = _extraCandidates();
     if (main.isEmpty) main = _candidates(relaxed: true);
     if (main.isEmpty) return null;
@@ -897,7 +1067,7 @@ class SessionPlanner {
   _Cand? _pickRoundRobin(Iterable<_Cand> pool, bool ignoreInterleave) {
     final list = pool.toList();
     if (list.isEmpty) return null;
-    final scripts = _activeScripts;
+    final scripts = _rotation;
     for (var k = 0; k < scripts.length; k++) {
       final idx = (_rr + k) % scripts.length;
       final s = scripts[idx];
@@ -911,7 +1081,13 @@ class SessionPlanner {
   }
 
   _Cand _best(List<_Cand> l, {bool preferWords = false}) {
-    double rank(_Kind k) => k == _Kind.word && preferWords ? 0.5 : k.index.toDouble();
+    final moreReviews = _wantExtraReviews;
+    double rank(_Kind k) => switch (k) {
+          _Kind.word when preferWords => 0.5,
+          // Early reviews after learning items, ahead of new items.
+          _Kind.extra when moreReviews => 1.5,
+          _ => k.index.toDouble(),
+        };
     int cmp(_Cand a, _Cand b) {
       if (a.kind != b.kind) return rank(a.kind).compareTo(rank(b.kind));
       switch (a.kind) {
@@ -941,6 +1117,110 @@ class SessionPlanner {
     return l.first;
   }
 
+  Card? _nextGroupTestOut() {
+    for (var i = 0; i < _groupTestOutQueue.length; i++) {
+      final c = _groupTestOutQueue[i];
+      final item = _items[c.itemId];
+      if (item == null || (_states[item.stateKey]?.state.isAcquiredOrBetter ?? false)) {
+        _groupTestOutQueue.removeAt(i);
+        i--;
+        continue;
+      }
+      if (!_scriptAllowed(c.script)) continue;
+      if (!_introduced.contains(item.stateKey) && _introduced.length >= config.sessionNewItems(profile)) {
+        continue;
+      }
+      return _groupTestOutQueue.removeAt(i);
+    }
+    return null;
+  }
+
+  /// Schedules a 3-rep burst speed drill (`"write 3× smoothly"`) for an
+  /// acquired/mastered item that is consistently accurate yet slow (median
+  /// `timeRatio > 1.8` over recent recalls).
+  Card? _nextBurst() {
+    for (final script in _activeScripts) {
+      if (!_scriptAllowed(script)) continue;
+      for (final item in _byScript[script] ?? const <LearningItem>[]) {
+        final st = _states[item.stateKey];
+        if (st == null || !st.state.isAcquiredOrBetter) continue;
+        if (st.state == MasteryState.fluent) continue;
+        if (_burstScheduled.contains(item.stateKey)) continue;
+        final ratios = st.progress.lastRecallRatios;
+        if (ratios.length >= 3 && st.progress.consecutiveRecallFails == 0 && median(ratios) > 1.8) {
+          _burstScheduled.add(item.stateKey);
+          return Card(
+            itemId: item.id,
+            script: item.script,
+            assistance: Assistance.recall,
+            isNew: false,
+            isReview: false,
+            purpose: CardPurpose.burst,
+            stripCount: 3,
+          );
+        }
+      }
+    }
+    return null;
+  }
+
+  Card? _nextContrast() {
+    if (_contrastQueue.isNotEmpty) return _contrastQueue.removeAt(0);
+    if (_confusables.isEmpty) return null;
+    for (final script in _activeScripts) {
+      for (final item in _byScript[script] ?? const <LearningItem>[]) {
+        final peers = _confusables[item.id];
+        if (peers == null || peers.isEmpty) continue;
+        final stA = _states[item.stateKey];
+        if (stA == null || !stA.state.isAcquiredOrBetter) continue;
+        for (final peerId in peers) {
+          final peer = _items[peerId];
+          if (peer == null || peer.script != script) continue;
+          final stB = _states[peer.stateKey];
+          if (stB == null || !stB.state.isAcquiredOrBetter) continue;
+          final pairKey = item.id.compareTo(peer.id) < 0 ? '${item.id}|${peer.id}' : '${peer.id}|${item.id}';
+          if (!_contrastedPairs.add(pairKey)) continue;
+          _contrastQueue.add(Card(
+            itemId: peer.id,
+            script: peer.script,
+            assistance: Assistance.recall,
+            isNew: false,
+            isReview: false,
+            purpose: CardPurpose.contrast,
+          ));
+          return Card(
+            itemId: item.id,
+            script: item.script,
+            assistance: Assistance.recall,
+            isNew: false,
+            isReview: false,
+            purpose: CardPurpose.contrast,
+          );
+        }
+      }
+    }
+    return null;
+  }
+
+  CardFacet _nextFacetFor(_Cand c) {
+    if (!c.item.isWord) return CardFacet.form;
+    final st = _states[c.item.stateKey];
+    if (st == null || !st.state.isAcquiredOrBetter) return CardFacet.form;
+    if (c.assistance != Assistance.recall && c.assistance != Assistance.free) return CardFacet.form;
+    final now = _now();
+    // Move acquired words past transliteration: meaning-to-write first, then
+    // audio dictation (when audio is enabled), alternating as facets come due.
+    if (!st.facets.containsKey(CardFacet.meaningToWrite.name) ||
+        st.isFacetDue(CardFacet.meaningToWrite.name, now)) {
+      return CardFacet.meaningToWrite;
+    }
+    if (audioEnabled &&
+        (!st.facets.containsKey(CardFacet.dictation.name) || st.isFacetDue(CardFacet.dictation.name, now))) {
+      return CardFacet.dictation;
+    }
+    return st.recent.length.isEven ? CardFacet.meaningToWrite : (audioEnabled ? CardFacet.dictation : CardFacet.meaningToWrite);
+  }
+
   Card _toCard(_Cand c) => Card(
         itemId: c.item.id,
         script: c.item.script,
@@ -949,6 +1229,7 @@ class SessionPlanner {
         isReview: c.kind == _Kind.review,
         purpose: c.purpose,
         isWord: c.item.isWord,
+        facet: _nextFacetFor(c),
       );
 
   void _issue(Card card) {
@@ -958,6 +1239,7 @@ class SessionPlanner {
       _batch.add(key);
     }
     if (card.isReview) _reviewCards++;
+    if (card.purpose == CardPurpose.consolidation) _extraCards++;
     if (card.isWord) _wordCards++;
     _issued.add(card);
     _issuedKeys.add(key);

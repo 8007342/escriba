@@ -4,11 +4,13 @@
 // rendered browser repainted the whole notebook every frame (~1 fps).
 
 import 'package:escriba/app/section.dart';
+import 'package:escriba/grading/grading_core.dart' show FeedbackKeys;
 import 'package:flutter/rendering.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../app/app_helpers.dart';
+import '../app/error_highlight_test.dart' show fakeHighlight;
 import '../helpers.dart' show loadUiFonts;
 
 const ipad = Size(1366, 1024);
@@ -62,6 +64,15 @@ void main() {
         await expectIdle(tester, sec.name);
       }
     });
+
+    testWidgets('the practice run pages are idle once settled at $size', (tester) async {
+      final s = await testServices(grader: FakeGrader(), profile: calibratedProfile(targets: ['cyrl', 'arab']));
+      await pumpReal(tester, size, s);
+      for (final id in ['tab-practice-start', 'tab-practice-sofar', 'tab-practice-now']) {
+        await tester.tap(find.byKey(Key(id)));
+        await expectIdle(tester, id);
+      }
+    });
   }
 
   testWidgets('a graded attempt leaves the page idle', (tester) async {
@@ -74,17 +85,39 @@ void main() {
     await expectIdle(tester, 'after grading');
   });
 
-  testWidgets('an automatic check leaves the page idle once recorded', (tester) async {
-    final s = await testServices(grader: FakeGrader(), profile: calibratedProfile(targets: ['cyrl']));
+  testWidgets('an error highlight and the model on the ink leave the page idle', (tester) async {
+    final s = await testServices(
+      grader: FakeGrader(legible: false, feedbackKeys: [FeedbackKeys.shape], highlight: fakeHighlight),
+      profile: calibratedProfile(targets: ['cyrl']),
+    );
     await pumpReal(tester, ipad, s);
     await writeStroke(tester, strokeIn(tester, const Key('slot-target')), start: Duration.zero);
+    await tester.tap(find.byKey(const Key('practice-check')));
+    await expectIdle(tester, 'highlight shown');
+    expect(find.byKey(const Key('error-highlight')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('practice-model')));
+    await expectIdle(tester, 'model hidden');
+  });
+
+  testWidgets('an automatic check and auto-advance leave the page idle once settled', (tester) async {
+    final s = await testServices(grader: FakeGrader(), profile: calibratedProfile(targets: ['cyrl']));
+    final vms = await pumpReal(tester, ipad, s);
+    await writeStroke(tester, strokeIn(tester, const Key('slot-target')), start: Duration.zero);
     expect(find.byKey(const Key('practice-check-arc')), findsOneWidget, reason: 'the arc fills while pending');
-    // Plausible wait (at most 2.5 s) and grace window (at most 2 s).
-    for (var i = 0; i < 50; i++) {
+    // Plausible wait (at most 2.5 s), grace window (at most 2 s), and auto-advance (~0.7 s).
+    for (var i = 0; i < 60; i++) {
       await tester.pump(const Duration(milliseconds: 100));
     }
-    expect(find.byKey(const Key('feedback')), findsOneWidget);
+    expect(vms.practice.done, 1);
     expect(find.byKey(const Key('practice-check-arc')), findsNothing);
-    await expectIdle(tester, 'after the automatic check');
+    await expectIdle(tester, 'after the automatic check and advance');
+
+    // Quick Settings half-unrolled overlay also settles to zero idle frames.
+    await tester.tap(find.byKey(const Key('practice-quick')));
+    await tester.pumpAndSettle();
+    await expectIdle(tester, 'with Quick Settings open');
+    await tester.tap(find.byKey(const Key('quick-settings-close')));
+    await tester.pumpAndSettle();
+    await expectIdle(tester, 'after Quick Settings closes');
   });
 }

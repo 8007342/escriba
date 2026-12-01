@@ -1,9 +1,11 @@
 /// Assessment result types. Pure Dart.
 library;
 
+import 'highlight.dart';
+
 /// Version of the grading pipeline; stored with every assessment so attempts
 /// can be re-graded when the grader improves.
-const String kGraderVersion = 'escriba-grader/1.0.0';
+const String kGraderVersion = 'escriba-grader/1.1.0';
 
 /// Stage-0 per-criterion scores, all 0..1 (extraInk: 0 = none, 1 = all ink stray).
 class Stage0Scores {
@@ -167,6 +169,7 @@ class Assessment {
     this.quality,
     this.preference,
     this.beauty,
+    this.highlight = InkHighlight.none,
   });
 
   final String graderVersion;
@@ -196,12 +199,17 @@ class Assessment {
   /// Final beauty score: stage-1 beauty blended with preference (null when not legible).
   final double? beauty;
 
+  /// Where the ink departs from the model, and the model on the ink (shown
+  /// after a check; not stored: it is recomputed from the strokes).
+  final InkHighlight highlight;
+
   Assessment copyWith({
     List<String>? feedbackKeys,
     StrokeOrderResult? order,
     QualityResult? quality,
     double? preference,
     double? beauty,
+    InkHighlight? highlight,
   }) => Assessment(
     graderVersion: graderVersion,
     legible: legible,
@@ -213,6 +221,7 @@ class Assessment {
     quality: quality ?? this.quality,
     preference: preference ?? this.preference,
     beauty: beauty ?? this.beauty,
+    highlight: highlight ?? this.highlight,
   );
 
   Map<String, Object?> toJson() => {

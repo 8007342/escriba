@@ -5,7 +5,8 @@ import 'dart:convert';
 
 import 'model.dart';
 
-const int contentSchemaVersion = 1;
+const int contentSchemaVersion = 2;
+const Set<int> supportedContentSchemaVersions = {1, 2};
 
 /// Thrown when a pack does not match schema v1. The message names the pack
 /// and field.
@@ -95,8 +96,9 @@ Map<String, Object?> _decode(String source, String label) {
   }
   if (v is! Map) throw ContentFormatException(label, '(file)', 'expected a JSON object');
   final m = v.cast<String, Object?>();
-  if (m['schema'] != contentSchemaVersion) {
-    throw ContentFormatException(label, 'schema', 'unsupported schema ${m['schema']} (expected $contentSchemaVersion)');
+  final schema = m['schema'];
+  if (schema is! int || !supportedContentSchemaVersions.contains(schema)) {
+    throw ContentFormatException(label, 'schema', 'unsupported schema $schema (expected 1 or $contentSchemaVersion)');
   }
   return m;
 }
@@ -138,6 +140,16 @@ ContentPack parseContentPack(String source, {String label = 'pack'}) {
       translit: r.optStr(m['translit'], '$f.translit'),
       translitSystems: r.strMap(m['translitSystems'], '$f.translitSystems'),
       sound: r.optStr(m['sound'], '$f.sound'),
+      tts: () {
+        final tm = r.optMap(m['tts'], '$f.tts');
+        if (tm.isEmpty) return TtsCue.empty;
+        return TtsCue(
+          name: r.optStr(tm['name'], '$f.tts.name'),
+          sound: r.optStr(tm['sound'], '$f.tts.sound'),
+          carrier: r.optStr(tm['carrier'], '$f.tts.carrier'),
+          ipa: r.optStr(tm['ipa'], '$f.tts.ipa'),
+        );
+      }(),
       anchors: anchors.isEmpty
           ? Anchors.empty
           : Anchors(
@@ -165,6 +177,9 @@ ContentPack parseContentPack(String source, {String label = 'pack'}) {
               translit: r.optStr(em['translit'], '$f.examples[$j].translit'),
               reading: r.optStr(em['reading'], '$f.examples[$j].reading'),
               vocalized: r.optStr(em['vocalized'], '$f.examples[$j].vocalized'),
+              ttsText: r.optStr(em['ttsText'], '$f.examples[$j].ttsText'),
+              position: r.optStr(em['position'], '$f.examples[$j].position'),
+              cognateOf: r.strList(em['cognateOf'], '$f.examples[$j].cognateOf'),
               lang: r.optStr(em['lang'], '$f.examples[$j].lang'),
               script: r.optStr(em['script'], '$f.examples[$j].script'),
               meanings: r.strMap(em['meanings'], '$f.examples[$j].meanings'),
@@ -216,6 +231,8 @@ ContentPack parseContentPack(String source, {String label = 'pack'}) {
     script: iso,
     lang: r.str(meta['lang'], 'pack.lang'),
     languages: r.strList(meta['languages'], 'pack.languages'),
+    ttsLocale: r.optStr(meta['ttsLocale'], 'pack.ttsLocale'),
+    ttsFallbacks: r.strList(meta['ttsFallbacks'], 'pack.ttsFallbacks'),
     direction: parseDirection(r.str(meta['direction'], 'pack.direction')),
     name: r.strMap(meta['name'], 'pack.name'),
     nativeName: r.optStr(meta['nativeName'], 'pack.nativeName') ?? id,

@@ -12,12 +12,17 @@ no frames.
 Status: first learning runtime. A baseline calibration, then interleaved
 letter practice across the default target scripts (Arabic, Russian Cyrillic,
 Simplified and Traditional Chinese, Japanese kana and kanji, Hebrew,
-Devanagari) with on-device grading, stroke-order demos, spaced repetition
+Devanagari, Korean Hangul) with on-device grading, stroke-order demos, spaced repetition
 and progress, all stored locally (IndexedDB; in memory when unavailable).
 Practice never runs dry: a short placement (self-report plus a few probe
 cards) puts learners at their level in each script, letters come in chained
 batches with fast tracks for proficient writers, and words spelled with the
 letters already learned follow from the third letter on.
+In Practice, the sticky notes on the top and bottom edges of the notebook
+turn to the run's first page ("start": its settings and a crossed-out "start
+over"), the run so far ("so far": cards per script and kind; circle "more" to
+get more of a script, words, reviews or new letters) and back to the card
+("now").
 Screenshots: [docs/ux/](docs/ux/).
 
 ## Run it locally
@@ -65,7 +70,10 @@ to zero scheduled frames. Everything is painted procedurally; there are no image
 
 - [Handwriting pedagogy](docs/research/pedagogy.md)
 - [Stylus input and grading](docs/research/stylus-and-grading.md)
+- [Fair grading and error highlighting](docs/research/error-highlighting.md)
 - [Placement and progression](docs/research/placement-and-progression.md)
+- [Korean Hangul](docs/research/hangul.md)
+- [Fluid learning, client-side ML & browser TTS](docs/research/fluid-learning-ml-and-tts.md)
 - [Content seed](docs/research/content-seed/)
 - [Headless browser run](docs/e2e/2026-11-29-headless-chromium.md)
 

@@ -2,10 +2,12 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:escriba/app/app.dart';
+import 'package:escriba/app/platform/pwa_install.dart';
 import 'package:escriba/app/real_view_models.dart';
 import 'package:escriba/app/script_info.dart';
 import 'package:escriba/app/services.dart';
 import 'package:escriba/app/view_models.dart';
+import 'package:escriba/audio/audio.dart';
 import 'package:escriba/content/catalog.dart';
 import 'package:escriba/grading/grading_core.dart';
 import 'package:escriba/learning/learning.dart' as learning;
@@ -38,7 +40,11 @@ class FakeGrader {
     this.feedbackKeys = const [],
     this.beauty,
     this.completeness = Completeness.plausible,
+    this.highlight,
   });
+
+  /// Builds the error highlight from the graded strokes (null: none).
+  InkHighlight Function(List<GradingStroke> strokes)? highlight;
 
   bool legible;
   List<String> feedbackKeys;
@@ -71,6 +77,7 @@ class FakeGrader {
     required String glyph,
     required TextStyle style,
     List<String> confusables = const [],
+    List<String> competitors = const [],
     String? styleKey,
     StyleProfile? profile,
     RefGlyph? reference,
@@ -86,6 +93,7 @@ class FakeGrader {
           ? const QualityResult(features: {}, scores: {'size': .8, 'slant': .6}, beauty: .7, feedbackKeys: [])
           : null,
       beauty: legible ? beauty : null,
+      highlight: highlight?.call(strokes) ?? InkHighlight.none,
     );
   }
 }
@@ -105,6 +113,8 @@ Future<AppServices> testServices({
   Repository? repo,
   bool persistent = true,
   RefFinder? refFinder,
+  SpeechService? speech,
+  PwaInstallBridge? pwaInstall,
   bool placed = true,
 }) async {
   installScriptFonts();
@@ -129,6 +139,8 @@ Future<AppServices> testServices({
     estimateWord: ({required strokes, required frame, required word, required style, styleKey, script}) =>
         g.estimate(strokes: strokes, frame: frame, glyph: word, style: style, styleKey: styleKey, script: script),
     refs: refFinder ?? (glyph, sets) async => refs[glyph],
+    speech: speech,
+    pwaInstall: pwaInstall,
   );
 }
 

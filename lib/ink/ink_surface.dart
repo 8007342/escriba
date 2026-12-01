@@ -133,6 +133,9 @@ class InkSurfaceState extends State<InkSurface> {
                     traceGlyph: widget.traceGlyph,
                     glyphStyle: widget.glyphStyle,
                     glyphDirection: direction,
+                    // Fonts loaded later (a platform fallback font, or a
+                    // script font registered after the first frame).
+                    repaint: PaintingBinding.instance.systemFonts,
                   ),
                 ),
               ),

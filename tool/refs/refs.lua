@@ -3,6 +3,8 @@
 --
 --   lua tool/refs/refs.lua fetch <download_dir>       (dir must be new or empty)
 --   lua tool/refs/refs.lua build <download_dir> [assets/refs]
+--   lua tool/refs/refs.lua fetch-kana <download_dir>  (all hira + kana from packs)
+--   lua tool/refs/refs.lua build-kana <download_dir> [assets/refs]
 --
 -- Sources (pinned):
 --   * hanzi-writer-data 2.0.1 (Make Me a Hanzi graphics, Arphic Public License):
@@ -10,8 +12,8 @@
 --     the box spanning y = -124..900. Starter Han characters only, both the
 --     simplified and the traditional form (read from the content seed).
 --   * KanjiVG r20250816 (CC BY-SA 3.0, Ulrich Apel and contributors): SVG
---     stroke paths in a 109² box, y down. Starter kanji and the first kana
---     rows (あ–そ, ア–ソ).
+--     stroke paths in a 109² box, y down. Starter kanji and all kana items
+--     (basic, dakuten/handakuten, small, and composed yōon) from hira.json + kana.json.
 --
 -- Output: assets/refs/<set>/<codepoint>.json
 --   {glyph, source, license, strokes:[{median:[[x,y],...]}], acceptedOrders:[]}
@@ -26,19 +28,45 @@ local KVG_TAG = "r20250816"
 local KVG = "https://raw.githubusercontent.com/KanjiVG/kanjivg/" .. KVG_TAG .. "/"
 local MMAH = "https://raw.githubusercontent.com/skishore/makemeahanzi/bddc96d41bef78427ed0e034e9f7e31d71fd1b92/"
 
-local KANA = "あいうえおかきくけこさしすせそアイウエオカキクケコサシスセソ"
-
 local script_dir = arg[0]:gsub("[^/]+$", "")
 local repo = script_dir .. "../../"
 local seed = repo .. "docs/research/content-seed/"
+local content_dir = repo .. "assets/content/"
 
 local function readf(p) local f = assert(io.open(p, "rb")); local s = f:read("a"); f:close(); return s end
 local function writef(p, s) local f = assert(io.open(p, "wb")); f:write(s); f:close() end
 local function exists(p) return lfs.attributes(p) ~= nil end
 local function q(s) return "'" .. tostring(s):gsub("'", "'\\''") .. "'" end
 local function chars(s) local t = {}; for _, c in utf8.codes(s) do t[#t + 1] = utf8.char(c) end; return t end
-local function cphex(ch) return ("%04x"):format(utf8.codepoint(ch)) end
+local function cphex(ch)
+  local parts = {}
+  for _, c in utf8.codes(ch) do parts[#parts + 1] = ("%04x"):format(c) end
+  return table.concat(parts, "_")
+end
 local function urlenc(s) return (s:gsub("[^%w%-_.~]", function(c) return ("%%%02X"):format(c:byte()) end)) end
+
+-- All kana items (basic, dakuten, small, yōon) from hira.json + kana.json.
+local function kana_set()
+  local seen, out = {}, {}
+  for _, f in ipairs({ "hira.json", "kana.json" }) do
+    local d = json.decode(readf(content_dir .. f))
+    for _, it in ipairs(d.items) do
+      if not seen[it.glyph] then seen[it.glyph] = true; out[#out + 1] = it.glyph end
+    end
+  end
+  return out
+end
+
+-- Unique single codepoints needed to render every kana (including yōon parts).
+local function kana_single_chars()
+  local seen, out = {}, {}
+  for _, g in ipairs(kana_set()) do
+    for _, c in ipairs(chars(g)) do
+      if not seen[c] then seen[c] = true; out[#out + 1] = c end
+    end
+  end
+  return out
+end
 
 -- Character sets from the content seed.
 local function han_set()
@@ -77,7 +105,7 @@ local function fetch(dl)
   end
   local kv = {}
   for _, ch in ipairs(kanji_set()) do kv[#kv + 1] = ch end
-  for _, ch in ipairs(chars(KANA)) do kv[#kv + 1] = ch end
+  for _, ch in ipairs(kana_single_chars()) do kv[#kv + 1] = ch end
   for _, ch in ipairs(kv) do
     local name = ("%05x"):format(utf8.codepoint(ch))
     if not curl(KVG .. "kanji/" .. name .. ".svg", dl .. "/kvg/" .. name .. ".svg") then missing[#missing + 1] = "kvg:" .. ch end
@@ -86,6 +114,21 @@ local function fetch(dl)
   curl(MMAH .. "COPYING", dl .. "/lic/MMAH-COPYING")
   curl(KVG .. "COPYING", dl .. "/lic/KANJIVG-COPYING")
   print("fetch done; missing: " .. (#missing > 0 and table.concat(missing, " ") or "none"))
+end
+
+local function fetch_kana(dl)
+  if not exists(dl) then assert(lfs.mkdir(dl)) end
+  lfs.mkdir(dl .. "/kvg"); lfs.mkdir(dl .. "/lic")
+  local missing = {}
+  for _, ch in ipairs(kana_single_chars()) do
+    local name = ("%05x"):format(utf8.codepoint(ch))
+    local dest = dl .. "/kvg/" .. name .. ".svg"
+    if not exists(dest) then
+      if not curl(KVG .. "kanji/" .. name .. ".svg", dest) then missing[#missing + 1] = "kvg:" .. ch end
+    end
+  end
+  if not exists(dl .. "/lic/KANJIVG-COPYING") then curl(KVG .. "COPYING", dl .. "/lic/KANJIVG-COPYING") end
+  print("fetch-kana done (" .. #kana_single_chars() .. " svgs); missing: " .. (#missing > 0 and table.concat(missing, " ") or "none"))
 end
 
 -- SVG path → polyline (absolute coordinates). Supports M m L l H h V v C c S s Q q T t Z z.
@@ -194,30 +237,61 @@ local function build(dl, out)
       index.han[#index.han + 1] = ch
     else missing[#missing + 1] = "han " .. ch end
   end
-  -- KanjiVG (kanji + kana)
+  -- Parse KanjiVG SVG strokes (normalised 0..1) for a single codepoint.
+  local function kvg_strokes(ch)
+    local name = ("%05x"):format(utf8.codepoint(ch))
+    local p = dl .. "/kvg/" .. name .. ".svg"
+    if not exists(p) then return nil end
+    local svg = readf(p)
+    local strokes = {}
+    for tag in svg:gmatch("<path[^>]*>") do
+      local id = tag:match('id="([^"]*)"') or ""
+      local d = tag:match('%sd="([^"]*)"')
+      if d and id:match("%-s%d+$") then
+        local pts = simplify(path_points(d), 24)
+        strokes[#strokes + 1] = norm_stroke(pts, function(x, y) return x / 109, y / 109 end)
+      end
+    end
+    return strokes
+  end
+
+  local function scale_strokes(strokes, x0, y0, x1, y1)
+    local out = {}
+    for _, st in ipairs(strokes) do
+      local pts = json.array({})
+      for _, p in ipairs(st.median) do
+        pts[#pts + 1] = json.array({ round4(x0 + p[1] * (x1 - x0)), round4(y0 + p[2] * (y1 - y0)) })
+      end
+      out[#out + 1] = { median = pts }
+    end
+    return out
+  end
+
   local function kvg(set, list)
     for _, ch in ipairs(list) do
-      local name = ("%05x"):format(utf8.codepoint(ch))
-      local p = dl .. "/kvg/" .. name .. ".svg"
-      if exists(p) then
-        local svg = readf(p)
-        local strokes = {}
-        -- stroke paths carry ids kvg:<cp>-s<N>; keep document order (= stroke order)
-        for tag in svg:gmatch("<path[^>]*>") do
-          local id = tag:match('id="([^"]*)"') or ""
-          local d = tag:match('%sd="([^"]*)"')
-          if d and id:match("%-s%d+$") then
-            local pts = simplify(path_points(d), 24)
-            strokes[#strokes + 1] = norm_stroke(pts, function(x, y) return x / 109, y / 109 end)
-          end
-        end
-        emit(set, ch, "KanjiVG " .. KVG_TAG, "CC BY-SA 3.0", strokes)
-        index[set][#index[set] + 1] = ch
-      else missing[#missing + 1] = set .. " " .. ch end
+      local parts = chars(ch)
+      if #parts == 1 then
+        local strokes = kvg_strokes(ch)
+        if strokes and #strokes > 0 then
+          emit(set, ch, "KanjiVG " .. KVG_TAG, "CC BY-SA 3.0", strokes)
+          index[set][#index[set] + 1] = ch
+        else missing[#missing + 1] = set .. " " .. ch end
+      elseif #parts == 2 then
+        -- Composed yōon (e.g. きゃ = き + ゃ): base on left, small modifier on lower right.
+        local a, b = kvg_strokes(parts[1]), kvg_strokes(parts[2])
+        if a and b and #a > 0 and #b > 0 then
+          local combined = scale_strokes(a, 0.00, 0.05, 0.56, 0.95)
+          for _, s in ipairs(scale_strokes(b, 0.46, 0.30, 1.00, 0.98)) do combined[#combined + 1] = s end
+          emit(set, ch, "KanjiVG " .. KVG_TAG .. " (composed)", "CC BY-SA 3.0", combined)
+          index[set][#index[set] + 1] = ch
+        else missing[#missing + 1] = set .. " " .. ch end
+      else
+        missing[#missing + 1] = set .. " " .. ch
+      end
     end
   end
   kvg("kanji", kanji_set())
-  kvg("kana", chars(KANA))
+  kvg("kana", kana_set())
   for set, list in pairs(index) do
     local glyphs = json.array({})
     for i, ch in ipairs(list) do glyphs[i] = ch end
@@ -252,7 +326,68 @@ local function build(dl, out)
   print("built " .. table.concat(report, ", ") .. "; missing: " .. (#missing > 0 and table.concat(missing, ", ") or "none"))
 end
 
+local function build_kana(dl, out)
+  out = out or (repo .. "assets/refs")
+  lfs.mkdir(out); lfs.mkdir(out .. "/kana")
+  local function kvg_strokes(ch)
+    local name = ("%05x"):format(utf8.codepoint(ch))
+    local p = dl .. "/kvg/" .. name .. ".svg"
+    if not exists(p) then return nil end
+    local svg = readf(p)
+    local strokes = {}
+    for tag in svg:gmatch("<path[^>]*>") do
+      local id = tag:match('id="([^"]*)"') or ""
+      local d = tag:match('%sd="([^"]*)"')
+      if d and id:match("%-s%d+$") then
+        local pts = simplify(path_points(d), 24)
+        strokes[#strokes + 1] = norm_stroke(pts, function(x, y) return x / 109, y / 109 end)
+      end
+    end
+    return strokes
+  end
+  local function scale_strokes(strokes, x0, y0, x1, y1)
+    local res = {}
+    for _, st in ipairs(strokes) do
+      local pts = json.array({})
+      for _, p in ipairs(st.median) do
+        pts[#pts + 1] = json.array({ round4(x0 + p[1] * (x1 - x0)), round4(y0 + p[2] * (y1 - y0)) })
+      end
+      res[#res + 1] = { median = pts }
+    end
+    return res
+  end
+  local list, missing = {}, {}
+  for _, ch in ipairs(kana_set()) do
+    local parts = chars(ch)
+    local strokes, src
+    if #parts == 1 then
+      strokes, src = kvg_strokes(ch), "KanjiVG " .. KVG_TAG
+    elseif #parts == 2 then
+      local a, b = kvg_strokes(parts[1]), kvg_strokes(parts[2])
+      if a and b and #a > 0 and #b > 0 then
+        strokes = scale_strokes(a, 0.00, 0.05, 0.56, 0.95)
+        for _, s in ipairs(scale_strokes(b, 0.46, 0.30, 1.00, 0.98)) do strokes[#strokes + 1] = s end
+        src = "KanjiVG " .. KVG_TAG .. " (composed)"
+      end
+    end
+    if strokes and #strokes > 0 then
+      local doc = { glyph = ch, source = src, license = "CC BY-SA 3.0", strokes = json.array(strokes), acceptedOrders = json.array({}) }
+      writef(out .. "/kana/" .. cphex(ch) .. ".json", json.encode(doc) .. "\n")
+      list[#list + 1] = ch
+    else
+      missing[#missing + 1] = ch
+    end
+  end
+  local glyphs = json.array({})
+  for i, ch in ipairs(list) do glyphs[i] = ch end
+  writef(out .. "/kana/index.json", json.encode({ set = "kana", glyphs = glyphs }) .. "\n")
+  if exists(dl .. "/lic/KANJIVG-COPYING") then writef(out .. "/kana/KANJIVG-COPYING.txt", readf(dl .. "/lic/KANJIVG-COPYING")) end
+  print("built kana: " .. #list .. "; missing: " .. (#missing > 0 and table.concat(missing, " ") or "none"))
+end
+
 local cmd = arg[1]
 if cmd == "fetch" and arg[2] then fetch(arg[2])
 elseif cmd == "build" and arg[2] then build(arg[2], arg[3])
-else io.stderr:write("usage: refs.lua fetch <dl_dir> | build <dl_dir> [out_dir]\n"); os.exit(2) end
+elseif cmd == "fetch-kana" and arg[2] then fetch_kana(arg[2])
+elseif cmd == "build-kana" and arg[2] then build_kana(arg[2], arg[3])
+else io.stderr:write("usage: refs.lua fetch|build|fetch-kana|build-kana <dl_dir> [out_dir]\n"); os.exit(2) end

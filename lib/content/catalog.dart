@@ -1,6 +1,7 @@
 /// The content catalog: every pack merged into one lookup (pure Dart).
 library;
 
+import 'enrichment.dart';
 import 'model.dart';
 import 'pack_parser.dart';
 
@@ -9,8 +10,9 @@ abstract final class DefaultSelection {
   /// Known (reference) languages.
   static const List<String> knownLanguages = ['en', 'fr', 'es'];
 
-  /// Target script ids. `jpan` covers hiragana, katakana and kanji.
-  static const List<String> targetScripts = ['arab', 'hans', 'hant', 'cyrl', 'jpan', 'hebr', 'deva'];
+  /// Target script ids. `jpan` covers hiragana, katakana and kanji; `hang`
+  /// is Korean Hangul.
+  static const List<String> targetScripts = ['arab', 'hans', 'hant', 'cyrl', 'jpan', 'hebr', 'deva', 'hang'];
 }
 
 class CatalogException implements Exception {
@@ -21,12 +23,12 @@ class CatalogException implements Exception {
 }
 
 class Catalog {
-  Catalog._(this.packs, this.domains, this._items, this._alias, this._scripts, this._groups);
+  Catalog._(this.packs, this.domains, this.enrichment, this._items, this._alias, this._scripts, this._groups);
 
   /// Builds the catalog. Items sharing a canonical id across packs (D8) are
   /// merged into one item. Throws [CatalogException] on duplicate ids or
   /// unresolved references.
-  factory Catalog.fromPacks(List<ContentPack> packs, {DomainsPack? domains}) {
+  factory Catalog.fromPacks(List<ContentPack> packs, {DomainsPack? domains, EnrichmentPack enrichment = EnrichmentPack.empty}) {
     final items = <String, Item>{};
     final alias = <String, String>{};
     final scripts = <String, Script>{};
@@ -89,7 +91,7 @@ class Catalog {
       check(it.anchors.shapeItem, 'anchors.shapeItem');
       check(it.anchors.soundItem, 'anchors.soundItem');
     }
-    return Catalog._(List.unmodifiable(packs), domains, items, alias, scripts, groups);
+    return Catalog._(List.unmodifiable(packs), domains, enrichment, items, alias, scripts, groups);
   }
 
   /// Loads a catalog through [read], which returns the text of a file below
@@ -99,19 +101,30 @@ class Catalog {
     final index = parsePackIndex(await read('index.json'));
     final packs = <ContentPack>[];
     DomainsPack? domains;
+    EnrichmentPack enrichment = EnrichmentPack.empty;
     for (final e in index) {
       final text = await read(e.file);
       if (e.kind == 'domains') {
         domains = parseDomainsPack(text, label: e.file);
+      } else if (e.kind == 'enrichment') {
+        enrichment = EnrichmentPack.parse(text);
       } else {
         packs.add(parseContentPack(text, label: e.file));
       }
     }
-    return Catalog.fromPacks(packs, domains: domains);
+    if (identical(enrichment, EnrichmentPack.empty)) {
+      try {
+        enrichment = EnrichmentPack.parse(await read('enrichment.json'));
+      } catch (_) {
+        // Optional in minimal test catalogs.
+      }
+    }
+    return Catalog.fromPacks(packs, domains: domains, enrichment: enrichment);
   }
 
   final List<ContentPack> packs;
   final DomainsPack? domains;
+  final EnrichmentPack enrichment;
   final Map<String, Item> _items;
   final Map<String, String> _alias;
   final Map<String, Script> _scripts;

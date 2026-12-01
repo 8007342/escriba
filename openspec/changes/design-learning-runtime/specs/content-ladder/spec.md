@@ -40,7 +40,7 @@ Word practice items SHALL be built from the bundled content: the domains pack's 
 - **THEN** that word is not offered
 
 ### Requirement: Word spellings per script
-Japanese words SHALL use their kana spelling (and kanji where those are taught); Chinese words their Simplified or Traditional spelling for the matching target.
+Japanese words SHALL use their kana spelling (and kanji where those are taught); Chinese words their Simplified or Traditional spelling for the matching target; Korean words their Hangul spelling, split into syllable blocks (each block one letter of the word, written in one square cell).
 
 #### Scenario: Japanese words in kana
 - **WHEN** the learner practises Japanese
