@@ -37,6 +37,9 @@ enum CardPurpose {
   /// similar acquired items (e.g. Katakana シ vs ツ).
   contrast,
 
+  /// Lightweight 3-rep rhythmic burst strip for accurate-but-slow items.
+  burst,
+
   /// Part of the end-on-a-likely-win closing run.
   closing,
 }
@@ -44,6 +47,9 @@ enum CardPurpose {
 /// Knowledge facet tested by a card (multi-facet FSRS: form, audio dictation,
 /// meaning-to-write without transliteration, or reading/recognition).
 enum CardFacet { form, dictation, meaningToWrite, reading }
+
+/// Adaptive 85% Zone-of-Proximal-Development operating zone.
+enum ZpdZone { accelerate, optimal, support }
 
 /// One prompt card the session presents.
 class Card {
@@ -57,6 +63,7 @@ class Card {
     this.purpose = CardPurpose.ladder,
     this.isWord = false,
     this.facet = CardFacet.form,
+    this.stripCount = 1,
   });
 
   final String itemId;
@@ -78,6 +85,10 @@ class Card {
 
   /// Which facet of the item is tested on this card.
   final CardFacet facet;
+
+  /// Number of cells in a continuous fluency/burst strip (`1` for single cards,
+  /// `3` for rhythmic burst speed drills, `3–5` for continuous fluency strips).
+  final int stripCount;
 
   /// Audio-only dictation recall card (plays spoken word/sound, hides glyph & translit).
   bool get isDictation => facet == CardFacet.dictation;
@@ -247,6 +258,26 @@ class SessionPlanner {
   final Map<String, List<String>> _confusables;
   final List<Card> _contrastQueue = [];
   final Set<String> _contrastedPairs = {};
+  final List<({bool legible, double timeRatio})> _zpdWindow = [];
+  final Map<String, List<({String key, bool strong})>> _groupRecentStrong = {};
+  final Set<String> _testedOutGroups = {};
+  final List<Card> _groupTestOutQueue = [];
+  final Set<String> _burstScheduled = {};
+
+  /// Current operating zone of the rolling 10-card 85% ZPD controller.
+  ZpdZone get zpdZone {
+    if (_zpdWindow.length < 6) return ZpdZone.optimal;
+    final acc = _zpdWindow.where((e) => e.legible).length / _zpdWindow.length;
+    final medRatio = median(_zpdWindow.map((e) => e.timeRatio));
+    if (acc > 0.92 && medRatio <= 1.0) return ZpdZone.accelerate;
+    if (acc < 0.78) return ZpdZone.support;
+    return ZpdZone.optimal;
+  }
+
+  /// Effective rung-skip count boosted by ZPD acceleration when the learner
+  /// is cruising above 92% recall accuracy with quick pace.
+  int get effectiveRungSkip =>
+      config.rungSkip(profile) + (zpdZone == ZpdZone.accelerate ? 1 : 0);
   final Map<String, List<LearningItem>> _byScript = {};
   final Map<String, List<LearningItem>> _words = {};
   final Map<String, LearningItem> _items = {};
@@ -430,7 +461,9 @@ class SessionPlanner {
       _ended = true;
       return null;
     }
-    final card = _closing ? _nextClosing() : (_nextPlacement() ?? _nextContrast() ?? _nextRegular());
+    final card = _closing
+        ? _nextClosing()
+        : (_nextPlacement() ?? _nextGroupTestOut() ?? _nextContrast() ?? _nextBurst() ?? _nextRegular());
     if (card == null) {
       _ended = true;
       return null;
@@ -460,13 +493,53 @@ class SessionPlanner {
       record,
       scheduler: _scheduler,
       config: config,
-      rungSkip: config.rungSkip(profile),
+      rungSkip: effectiveRungSkip,
       probe: probe,
       facet: card?.facet.name ?? 'form',
     );
     _states[key] = updated;
     _changed.add(key);
     _outcomeKeys.add(key);
+
+    // Update rolling 10-card ZPD window on recall/probe attempts.
+    if (o.level == Assistance.recall || o.level == Assistance.free) {
+      _zpdWindow.add((legible: o.legible, timeRatio: record.timeRatio));
+      if (_zpdWindow.length > 10) _zpdWindow.removeAt(0);
+      // Group test-out: 4 of 5 consecutive distinct-item probe/recall cards in
+      // a teaching group at >= 90% shape quality and quick pace probes the
+      // remaining items of that group directly (respecting session caps & interleaving).
+      final gi = _groupIndex[key];
+      if (!item.isWord && gi != null) {
+        final gKey = '${item.script}|$gi';
+        if (!_testedOutGroups.contains(gKey)) {
+          final strong = o.legible && o.shapeScore >= 0.90 && record.timeRatio <= 1.25;
+          final hist = _groupRecentStrong.putIfAbsent(gKey, () => []);
+          // Only record distinct-item transitions so repeating 1 item on its
+          // acquisition ladder never triggers a group test-out.
+          if (hist.isEmpty || hist.last.key != key) {
+            hist.add((key: key, strong: strong));
+            if (hist.length > 5) hist.removeAt(0);
+          }
+          final distinctStrong = {for (final h in hist) if (h.strong) h.key}.length;
+          if (hist.length == 5 && distinctStrong >= 4) {
+            _testedOutGroups.add(gKey);
+            final grp = (_groups[item.script] ?? const <List<LearningItem>>[])[gi];
+            for (final rem in grp) {
+              if (!(_states[rem.stateKey]?.state.isAcquiredOrBetter ?? false)) {
+                _groupTestOutQueue.add(Card(
+                  itemId: rem.id,
+                  script: rem.script,
+                  assistance: Assistance.recall,
+                  isNew: !_introduced.contains(rem.stateKey),
+                  isReview: false,
+                  purpose: CardPurpose.probeFirst,
+                ));
+              }
+            }
+          }
+        }
+      }
+    }
 
     // Softly credit component letters whenever a word recall passes.
     if (item.isWord && o.legible) {
@@ -1042,6 +1115,53 @@ class SessionPlanner {
 
     l.sort(cmp);
     return l.first;
+  }
+
+  Card? _nextGroupTestOut() {
+    for (var i = 0; i < _groupTestOutQueue.length; i++) {
+      final c = _groupTestOutQueue[i];
+      final item = _items[c.itemId];
+      if (item == null || (_states[item.stateKey]?.state.isAcquiredOrBetter ?? false)) {
+        _groupTestOutQueue.removeAt(i);
+        i--;
+        continue;
+      }
+      if (!_scriptAllowed(c.script)) continue;
+      if (!_introduced.contains(item.stateKey) && _introduced.length >= config.sessionNewItems(profile)) {
+        continue;
+      }
+      return _groupTestOutQueue.removeAt(i);
+    }
+    return null;
+  }
+
+  /// Schedules a 3-rep burst speed drill (`"write 3× smoothly"`) for an
+  /// acquired/mastered item that is consistently accurate yet slow (median
+  /// `timeRatio > 1.8` over recent recalls).
+  Card? _nextBurst() {
+    for (final script in _activeScripts) {
+      if (!_scriptAllowed(script)) continue;
+      for (final item in _byScript[script] ?? const <LearningItem>[]) {
+        final st = _states[item.stateKey];
+        if (st == null || !st.state.isAcquiredOrBetter) continue;
+        if (st.state == MasteryState.fluent) continue;
+        if (_burstScheduled.contains(item.stateKey)) continue;
+        final ratios = st.progress.lastRecallRatios;
+        if (ratios.length >= 3 && st.progress.consecutiveRecallFails == 0 && median(ratios) > 1.8) {
+          _burstScheduled.add(item.stateKey);
+          return Card(
+            itemId: item.id,
+            script: item.script,
+            assistance: Assistance.recall,
+            isNew: false,
+            isReview: false,
+            purpose: CardPurpose.burst,
+            stripCount: 3,
+          );
+        }
+      }
+    }
+    return null;
   }
 
   Card? _nextContrast() {

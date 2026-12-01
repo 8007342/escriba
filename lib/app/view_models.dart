@@ -306,6 +306,39 @@ class ClozeSceneView {
   final List<ReadingGlossView> readingWords;
 }
 
+/// One cell in a continuous ruled-line fluency strip (3–5 glyphs or 2–4 words).
+@immutable
+class FluencyStripCellView {
+  const FluencyStripCellView({
+    required this.index,
+    required this.target,
+    this.passed,
+  });
+
+  final int index;
+  final String target;
+  final bool? passed;
+}
+
+/// Continuous ruled-line fluency strip with hybrid spatial-boundary instant
+/// commit and a compact batch summary at line end.
+@immutable
+class FluencyStripView {
+  const FluencyStripView({
+    required this.title,
+    required this.cells,
+    required this.activeIndex,
+    this.direction = TextDirection.ltr,
+    this.batchSummary,
+  });
+
+  final String title;
+  final List<FluencyStripCellView> cells;
+  final int activeIndex;
+  final TextDirection direction;
+  final String? batchSummary;
+}
+
 /// One prompt card.
 @immutable
 class PromptCardView {
@@ -323,6 +356,7 @@ class PromptCardView {
     this.enrichment,
     this.morphLine,
     this.clozeScene,
+    this.fluencyStrip,
   });
 
   final KnownGlyphView known;
@@ -362,6 +396,9 @@ class PromptCardView {
 
   /// Active illustrated Tlatoani & Macron cloze scene prompt, if any.
   final ClozeSceneView? clozeScene;
+
+  /// Active continuous ruled-line fluency/burst strip, if any.
+  final FluencyStripView? fluencyStrip;
 
   /// Recall: the target is written from its name, sound and meaning, so
   /// the page hides its model until the attempt is checked.

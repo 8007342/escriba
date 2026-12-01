@@ -42,9 +42,9 @@ Each group is designed to land cleanly on a `work/<slug>` branch into `integrati
 - [x] 6.4 Upgrade `WordGrader` to use CTC decoding + character-span alignment for connected Arabic, Devanagari, Russian cursive, and phrases, populating exact per-character error highlights on failed words; benchmark against an expanded cursive/fast-writer variant harness
 
 ## Group 7 — Continuous Fluency Strips & Adaptive Velocity Engine
-- [ ] 7.1 Implement **Ruled-Line Fluency Strips** (3–5 glyphs or 2–4 word phrases along LTR/RTL axis) with hybrid spatial-boundary instant commit + end-of-strip dwell fallback and inline batch summary feedback
-- [ ] 7.2 Wire initiation latency, inter-stroke rhythm variance, and kinematic smoothness (NVP / log-dimensionless jerk) into `AttemptRecord` and `MasteryState.fluent` promotion
-- [ ] 7.3 Implement rolling 10-card 85% ZPD adaptive controller, group test-out (4/5 ≥ 90% probes remainder), and 3-rep burst speed drills for accurate-but-slow items
+- [x] 7.1 Implement **Ruled-Line Fluency Strips** (3–5 glyphs or 2–4 word phrases along LTR/RTL axis) with hybrid spatial-boundary instant commit + end-of-strip dwell fallback and inline batch summary feedback
+- [x] 7.2 Wire initiation latency, inter-stroke rhythm variance, and kinematic smoothness (NVP / log-dimensionless jerk) into `AttemptRecord` and `MasteryState.fluent` promotion
+- [x] 7.3 Implement rolling 10-card 85% ZPD adaptive controller, group test-out (4/5 ≥ 90% probes remainder), and 3-rep burst speed drills for accurate-but-slow items
 
 ## Group 8 — Exploratory Notebook & Local Personal Adaptation
 - [ ] 8.1 Make `AlphabetsPage` glyph cells tappable (inline ruled detail strip with audio, rotating words, stroke demo, forms/etymology, and `"practice this"` jump)

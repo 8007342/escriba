@@ -12,6 +12,7 @@ import '../../notebook_ui/notebook_ui.dart';
 import '../paper_painter.dart';
 import 'common.dart';
 import 'error_highlight.dart';
+import 'fluency_strip.dart';
 import 'pages.dart';
 import 'scene_illustration.dart';
 import 'stroke_demo.dart';
@@ -96,6 +97,7 @@ class PracticePage extends StatelessWidget {
       ),
       if (card.clozeScene != null) ..._clozePrompt(context, card.clozeScene!, t.scriptCode),
       if (card.morphLine != null) ..._morphLinePrompt(context, card.morphLine!, t.scriptCode),
+      if (card.fluencyStrip != null) FluencyStripRow(strip: card.fluencyStrip!, scriptCode: t.scriptCode),
       PageRow(
         child: _GlyphBlock(
           key: const Key('target-glyph'),

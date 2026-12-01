@@ -7,6 +7,7 @@ export 'config.dart';
 export 'geometry/geometry.dart';
 export 'highlight.dart';
 export 'input.dart';
+export 'kinematics.dart';
 export 'pipeline.dart';
 export 'preference.dart';
 export 'quality.dart';

@@ -227,6 +227,10 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   int _morphStepIndex = 0;
   enrich.ClozeScene? _activeClozeScene;
   int _clozeBlankIndex = 0;
+  List<String>? _stripTargets;
+  List<bool?> _stripResults = [];
+  int _stripActiveIndex = 0;
+  String _stripTitle = '';
 
   /// The verdict is shown; recording waits for the grace window.
   Future<void> Function()? _pendingRecord;
@@ -553,6 +557,121 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     _cwcCovered = false;
     _hintRevealed = false;
     _activeMarginGloss = null;
+  }
+
+  /// Presents a continuous ruled-line fluency strip (3–5 glyphs or 2–4 words)
+  /// along the script's LTR/RTL axis with hybrid spatial-boundary instant commit.
+  void presentFluencyStrip(String scriptId, List<String> targets, {String title = 'write smoothly across the line'}) {
+    if (targets.isEmpty) return;
+    _activeMorphLine = null;
+    _activeClozeScene = null;
+    _stripTargets = List.of(targets);
+    _stripResults = List<bool?>.filled(targets.length, null);
+    _stripActiveIndex = 0;
+    _stripTitle = title;
+    _presentStripCell(scriptId, 0);
+  }
+
+  void _presentStripCell(String scriptId, int idx) {
+    final targets = _stripTargets;
+    if (targets == null || idx < 0 || idx >= targets.length) return;
+    _stripActiveIndex = idx;
+    final text = targets[idx];
+    final word = WordEntry(
+      item: learning.LearningItem(
+        id: 'strip.$scriptId.$idx.$text',
+        script: scriptId,
+        strokeCount: math.max(2, text.runes.length * 2),
+        order: idx,
+        components: const ['strip'],
+        text: text,
+      ),
+      text: text,
+      translit: '',
+      meanings: const {},
+    );
+    final card = learning.Card(
+      itemId: word.item.id,
+      script: scriptId,
+      assistance: learning.Assistance.recall,
+      isNew: false,
+      isReview: false,
+      isWord: text.runes.length > 1,
+      purpose: learning.CardPurpose.burst,
+      stripCount: targets.length,
+    );
+    _clearCard();
+    _card = card;
+    _word = word;
+    final base = buildWordCard(card, word);
+    _view = PromptCardView(
+      known: base.known,
+      target: base.target,
+      level: base.level,
+      knownScriptName: base.knownScriptName,
+      isWord: card.isWord,
+      showKnownSlot: false,
+      knownReference: KnownReferenceMode.hidden,
+      fluencyStrip: _buildStripView(base.target.direction),
+    );
+    _detector
+      ..auto = s.autoCheck
+      ..pace = s.checkPace
+      ..tier = CompletionTier.strip
+      ..velocityFactor = _velocityFactor
+      ..gap = s.gapEstimator(scriptId, GapGroup.memory).estimate;
+    final now = s.clock();
+    _known.startAttempt(presentedAt: now);
+    _target.startAttempt(presentedAt: now);
+    notifyListeners();
+  }
+
+  FluencyStripView? _buildStripView(TextDirection dir) {
+    final targets = _stripTargets;
+    if (targets == null) return null;
+    final doneCount = _stripResults.where((r) => r != null).length;
+    final passedCount = _stripResults.where((r) => r == true).length;
+    final summary = doneCount == targets.length
+        ? '$passedCount / ${targets.length} smooth!'
+        : null;
+    return FluencyStripView(
+      title: _stripTitle,
+      activeIndex: _stripActiveIndex,
+      direction: dir,
+      batchSummary: summary,
+      cells: [
+        for (var i = 0; i < targets.length; i++)
+          FluencyStripCellView(index: i, target: targets[i], passed: _stripResults[i]),
+      ],
+    );
+  }
+
+  /// Commits the current strip cell immediately (called on spatial boundary
+  /// crossing into the next cell or on final-cell submit) and advances inline
+  /// without breaking flow.
+  void commitStripCell({required bool passed}) {
+    final targets = _stripTargets;
+    final c = _card;
+    if (targets == null || c == null) return;
+    _stripResults[_stripActiveIndex] = passed;
+    if (_stripActiveIndex + 1 < targets.length) {
+      _presentStripCell(c.script, _stripActiveIndex + 1);
+    } else {
+      final v = _view;
+      if (v != null) {
+        _view = PromptCardView(
+          known: v.known,
+          target: v.target,
+          level: v.level,
+          knownScriptName: v.knownScriptName,
+          isWord: v.isWord,
+          showKnownSlot: v.showKnownSlot,
+          knownReference: v.knownReference,
+          fluencyStrip: _buildStripView(v.target.direction),
+        );
+      }
+      notifyListeners();
+    }
   }
 
   void _cancelAutoAdvance() {
@@ -1585,17 +1704,29 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         assistance: c.assistance,
         frame: frame,
       );
+      final gStrokes = gradingStrokes(ink);
+      final firstStrokeT = ink.isEmpty ? null : ink.map((st) => st.downT).reduce((x, y) => x < y ? x : y);
+      final latencyMs = firstStrokeT == null
+          ? null
+          : snapshot.originAt.difference(snapshot.presentedAt).inMilliseconds + firstStrokeT ~/ 1000;
+      final kin = computeKinematics(gStrokes, initiationLatencyMs: latencyMs);
       final meta = <String, Object?>{
         'session': planner.sessionId,
         'durationMs': duration.inMilliseconds,
         'assessment': a.toJson(),
         'retry': retry,
+        'kinematics': {
+          if (kin.initiationLatencyMs != null) 'initiationLatencyMs': kin.initiationLatencyMs,
+          'rhythmVariance': kin.rhythmVariance,
+          'velocityPeaksPerStroke': kin.velocityPeaksPerStroke,
+          'smoothness': kin.smoothness,
+        },
         ..._checkMeta(commit, a, duration, expected, ink, snapshot),
       };
       Future<void> record() async {
         if (!identical(c, _card)) return;
         if (!retry) {
-          final synthetic = _activeMorphLine != null || _activeClozeScene != null;
+          final synthetic = _activeMorphLine != null || _activeClozeScene != null || _stripTargets != null;
           Duration? exp;
           String storeKey = c.itemId;
           if (!synthetic) {
@@ -1606,6 +1737,9 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
               level: c.assistance,
               duration: duration,
               at: now,
+              initiationLatencyMs: kin.initiationLatencyMs,
+              rhythmVariance: kin.rhythmVariance,
+              smoothness: kin.smoothness,
             );
             final updated = planner.recordOutcome(outcome);
             exp = updated.recent.isEmpty ? null : updated.recent.last.expected;
@@ -1749,6 +1883,10 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         return;
       }
       _activeClozeScene = null;
+    }
+    if (_stripTargets != null) {
+      _stripTargets = null;
+      _stripResults = [];
     }
     _advance();
     notifyListeners();

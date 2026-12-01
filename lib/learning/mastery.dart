@@ -53,6 +53,7 @@ class MasteryProgress {
     this.masteredAt,
     this.masteryRun = const [],
     this.lastRecallRatios = const [],
+    this.lastRecallSmoothness = const [],
     this.attempts = 0,
     this.legibleAttempts = 0,
     this.rungFails = 0,
@@ -104,6 +105,9 @@ class MasteryProgress {
 
   /// Time ratios of the most recent legible recalls (most recent last).
   final List<double> lastRecallRatios;
+
+  /// Kinematic smoothness scores (`0..1`) of recent legible recalls.
+  final List<double> lastRecallSmoothness;
   final int attempts;
   final int legibleAttempts;
 
@@ -136,6 +140,7 @@ class MasteryProgress {
     DateTime? masteredAt,
     List<MasteryDay>? masteryRun,
     List<double>? lastRecallRatios,
+    List<double>? lastRecallSmoothness,
     int? attempts,
     int? legibleAttempts,
     int? rungFails,
@@ -159,6 +164,7 @@ class MasteryProgress {
         masteredAt: masteredAt ?? this.masteredAt,
         masteryRun: masteryRun ?? this.masteryRun,
         lastRecallRatios: lastRecallRatios ?? this.lastRecallRatios,
+        lastRecallSmoothness: lastRecallSmoothness ?? this.lastRecallSmoothness,
         attempts: attempts ?? this.attempts,
         legibleAttempts: legibleAttempts ?? this.legibleAttempts,
         rungFails: rungFails ?? this.rungFails,
@@ -207,6 +213,7 @@ class MasteryProgress {
         if (masteredAt != null) 'masteredAt': masteredAt!.toIso8601String(),
         'masteryRun': masteryRun.map((d) => d.toJson()).toList(),
         'lastRecallRatios': lastRecallRatios,
+        if (lastRecallSmoothness.isNotEmpty) 'lastRecallSmoothness': lastRecallSmoothness,
         'attempts': attempts,
         'legibleAttempts': legibleAttempts,
         if (rungFails > 0) 'rungFails': rungFails,
@@ -240,6 +247,10 @@ class MasteryProgress {
       ],
       lastRecallRatios: [
         for (final v in (j['lastRecallRatios'] as List? ?? const []))
+          (v as num).toDouble()
+      ],
+      lastRecallSmoothness: [
+        for (final v in (j['lastRecallSmoothness'] as List? ?? const []))
           (v as num).toDouble()
       ],
       attempts: n('attempts'),
@@ -441,6 +452,9 @@ MasteryProgress _stepRecall(
     consecutiveRecallFails: 0,
     lastRecallRatios: _keepLast(
         [...p.lastRecallRatios, r.timeRatio], config.fluentRecallWindow),
+    lastRecallSmoothness: r.smoothness == null
+        ? p.lastRecallSmoothness
+        : _keepLast([...p.lastRecallSmoothness, r.smoothness!], config.fluentRecallWindow),
   );
 
   // Acquisition.
@@ -489,13 +503,16 @@ MasteryProgress _afterLegibleRecall(
     }
   }
 
-  // Fluency (needs the FSRS interval after this attempt).
+  // Fluency (needs the FSRS interval after this attempt, plus kinematic
+  // smoothness stability when telemetry is present).
   if (p.state == MasteryState.mastered || p.state == MasteryState.fluent) {
     final interval = r.intervalDays;
     if (interval != null) {
+      final smoothOk = p.lastRecallSmoothness.isEmpty || median(p.lastRecallSmoothness) >= 0.65;
       final fluentNow = p.lastRecallRatios.length >= config.fluentRecallWindow &&
           median(p.lastRecallRatios) <= config.fluentTimeRatio &&
-          interval >= config.fluentMinIntervalDays;
+          interval >= config.fluentMinIntervalDays &&
+          smoothOk;
       p = p.copyWith(
           state: fluentNow ? MasteryState.fluent : MasteryState.mastered);
     }

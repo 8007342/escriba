@@ -399,6 +399,9 @@ learning.AttemptOutcome attemptOutcome(
   required Assistance level,
   required Duration duration,
   required DateTime at,
+  int? initiationLatencyMs,
+  double? rhythmVariance,
+  double? smoothness,
 }) {
   final s = a.scores;
   // Shape score: stage-0 match, with stroke shape folded in when graded.
@@ -414,6 +417,9 @@ learning.AttemptOutcome attemptOutcome(
     orderCorrect: o == null ? null : o.countOk && o.orderErrors.isEmpty && o.directionErrors.isEmpty,
     duration: duration,
     at: at,
+    initiationLatencyMs: initiationLatencyMs,
+    rhythmVariance: rhythmVariance,
+    smoothness: smoothness,
   );
 }
 
