@@ -68,7 +68,9 @@ typedef RefFinder = Future<RefGlyph?> Function(String glyph, List<String> sets);
 abstract final class PrefKeys {
   static const styleVoteState = 'styleVoteState';
   static const preferenceModel = 'preferenceModel';
+  static const preferenceModels = 'preferenceModels';
   static const preferenceRatings = 'preferenceRatings';
+  static const preferenceRatingsByStyle = 'preferenceRatingsByStyle';
   static const attemptRatings = 'attemptRatings';
   static const practiceDays = 'practiceDays';
 
@@ -112,7 +114,29 @@ class AppServices extends ChangeNotifier {
   }) : clock = clock ?? DateTime.now {
     final grader = HandwritingGrader();
     _grader = grader;
-    this.grade = grade ?? grader.grade;
+    this.grade = grade ??
+        ({
+          required strokes,
+          required frame,
+          required glyph,
+          required style,
+          confusables = const [],
+          competitors = const [],
+          styleKey,
+          profile,
+          reference,
+        }) => grader.grade(
+          strokes: strokes,
+          frame: frame,
+          glyph: glyph,
+          style: style,
+          confusables: confusables,
+          competitors: competitors,
+          styleKey: styleKey,
+          profile: profile,
+          reference: reference,
+          preference: preferenceFor(styleKey, profile),
+        );
     this.gradeWord = gradeWord ?? WordGrader(renderer: grader.renderer, config: grader.config).grade;
     this.estimate = estimate ?? grader.estimate;
     this.estimateWord = estimateWord ?? grader.estimateWord;
@@ -173,7 +197,9 @@ class AppServices extends ChangeNotifier {
   Map<String, learning.ItemState> states = {};
   Map<String, bool?> styleVoteState = {};
   late PreferenceModel preference;
+  Map<String, PreferenceModel> preferenceModels = {};
   List<PreferenceRating> ratings = [];
+  Map<String, List<PreferenceRating>> ratingsByStyle = {};
   Set<String> practiceDays = {};
   final Map<String, GapEstimator> _gaps = {};
 
@@ -202,6 +228,12 @@ class AppServices extends ChangeNotifier {
     preference = pm is Map
         ? PreferenceModel.fromJson(Map<String, dynamic>.from(pm))
         : PreferenceModel.fromStyle(StyleProfile.defaultFor('latn'));
+    final pms = await repo.pref(PrefKeys.preferenceModels);
+    preferenceModels = {
+      if (pms is Map)
+        for (final e in pms.entries)
+          if (e.value is Map) '${e.key}': PreferenceModel.fromJson(Map<String, dynamic>.from(e.value as Map)),
+    };
     final rs = await repo.pref(PrefKeys.preferenceRatings);
     ratings = [
       if (rs is List)
@@ -210,6 +242,18 @@ class AppServices extends ChangeNotifier {
             for (final e in (r['scores'] as Map).entries) e.key as String: (e.value as num).toDouble(),
           }, liked: r['liked'] as bool),
     ];
+    final rbs = await repo.pref(PrefKeys.preferenceRatingsByStyle);
+    ratingsByStyle = {
+      if (rbs is Map)
+        for (final e in rbs.entries)
+          if (e.value is List)
+            '${e.key}': [
+              for (final r in (e.value as List).cast<Map>())
+                PreferenceRating({
+                  for (final s in (r['scores'] as Map).entries) s.key as String: (s.value as num).toDouble(),
+                }, liked: r['liked'] as bool),
+            ],
+    };
     final days = await repo.pref(PrefKeys.practiceDays);
     practiceDays = days is List ? days.cast<String>().toSet() : {};
     final prof = await repo.pref(PrefKeys.proficiency);
@@ -421,9 +465,20 @@ class AppServices extends ChangeNotifier {
     await repo.putPref(PrefKeys.preferenceModel, preference.toJson());
   }
 
-  /// Thumbs on an attempt: retrains the preference model when the attempt
-  /// was legible and has quality scores, and stores the rating.
-  Future<void> rateAttempt(int? attemptId, Assessment a, bool? liked) async {
+  /// Returns the per-style [PreferenceModel] for [styleKey] (creating one seeded
+  /// from [profile] on first use). Falls back to the legacy global [preference]
+  /// when [styleKey] is null.
+  PreferenceModel preferenceFor(String? styleKey, StyleProfile? profile) {
+    if (styleKey == null || styleKey.isEmpty) return preference;
+    return preferenceModels.putIfAbsent(
+      styleKey,
+      () => PreferenceModel.fromStyle(profile ?? StyleProfile.defaultFor('latn')),
+    );
+  }
+
+  /// Thumbs on an attempt: retrains the per-style preference model when the
+  /// attempt was legible and has quality scores, and stores the rating.
+  Future<void> rateAttempt(int? attemptId, Assessment a, bool? liked, {String? styleId, StyleProfile? profile}) async {
     if (attemptId != null) {
       final all = await repo.pref(PrefKeys.attemptRatings);
       final map = all is Map ? Map<String, Object?>.from(all) : <String, Object?>{};
@@ -432,12 +487,29 @@ class AppServices extends ChangeNotifier {
     }
     final q = a.quality;
     if (!a.legible || q == null || liked == null) return;
-    ratings.add(PreferenceRating(q.scores, liked: liked));
-    preference.train(ratings);
-    await repo.putPref(PrefKeys.preferenceRatings, [
-      for (final r in ratings) {'scores': r.scores, 'liked': r.liked},
-    ]);
-    await repo.putPref(PrefKeys.preferenceModel, preference.toJson());
+    final rating = PreferenceRating(q.scores, liked: liked);
+    if (styleId != null && styleId.isNotEmpty) {
+      final model = preferenceFor(styleId, profile);
+      final list = ratingsByStyle.putIfAbsent(styleId, () => []);
+      list.add(rating);
+      model.train(list);
+      await repo.putPref(PrefKeys.preferenceRatingsByStyle, {
+        for (final e in ratingsByStyle.entries)
+          e.key: [
+            for (final r in e.value) {'scores': r.scores, 'liked': r.liked},
+          ],
+      });
+      await repo.putPref(PrefKeys.preferenceModels, {
+        for (final e in preferenceModels.entries) e.key: e.value.toJson(),
+      });
+    } else {
+      ratings.add(rating);
+      preference.train(ratings);
+      await repo.putPref(PrefKeys.preferenceRatings, [
+        for (final r in ratings) {'scores': r.scores, 'liked': r.liked},
+      ]);
+      await repo.putPref(PrefKeys.preferenceModel, preference.toJson());
+    }
   }
 
   Future<String> exportJson() => repo.exportJson(now: clock());

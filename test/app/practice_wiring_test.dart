@@ -155,11 +155,11 @@ void main() {
     expect(a.strokeCount, 1);
     expect(await s.repo.itemState('cyrl-ru.a'), isNotNull);
 
-    // Thumbs up trains the preference model and stores the rating.
+    // Thumbs up trains the per-style preference model and stores the rating.
     await tester.tap(find.byKey(const Key('rate-up')));
     await tester.pump(const Duration(milliseconds: 100));
     expect(vms.practice.rating, isTrue);
-    expect(s.preference.ratingCount, 1);
+    expect(s.preferenceModels['cyrl-print']?.ratingCount, 1);
     await tester.pump(const Duration(milliseconds: 100));
     expect(((await s.repo.pref('attemptRatings')) as Map).values.single, isTrue);
 

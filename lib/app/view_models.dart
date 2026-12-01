@@ -15,12 +15,14 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
 import '../ink/ink_controller.dart';
+import '../ink/render/brushes.dart' show BrushKind;
 import '../learning/assistance.dart';
 import '../learning/practice_preferences.dart' show CardKind;
 import '../learning/proficiency.dart' show SelfReport;
 import '../notebook_ui/theme.dart' show FeedbackTone;
 
 export '../ink/ink_controller.dart' show InkController, InkEvent;
+export '../ink/render/brushes.dart' show BrushKind;
 export '../learning/assistance.dart' show Assistance;
 export '../learning/practice_preferences.dart' show CardKind;
 export '../learning/proficiency.dart' show SelfReport;
@@ -63,7 +65,14 @@ extension AssistanceLabel on Assistance {
 /// The glyph the learner already knows (reference script).
 @immutable
 class KnownGlyphView {
-  const KnownGlyphView({required this.glyph, required this.scriptCode, required this.names, required this.exampleWord});
+  const KnownGlyphView({
+    required this.glyph,
+    required this.scriptCode,
+    required this.names,
+    required this.exampleWord,
+    this.brushKind = BrushKind.pressurePen,
+    this.nibAngle,
+  });
 
   /// e.g. "B".
   final String glyph;
@@ -74,6 +83,10 @@ class KnownGlyphView {
 
   /// e.g. "banana".
   final String exampleWord;
+
+  /// Calligraphy brush for the known-script slot.
+  final BrushKind brushKind;
+  final double? nibAngle;
 }
 
 /// The glyph being learned, in exactly one target script.
@@ -91,6 +104,8 @@ class TargetGlyphView {
     this.direction = TextDirection.ltr,
     this.modelFontFamily,
     this.squareCell = false,
+    this.brushKind = BrushKind.pressurePen,
+    this.nibAngle,
   });
 
   /// e.g. "Б".
@@ -120,6 +135,10 @@ class TargetGlyphView {
 
   /// Han/kana: a square 米字格 cell with the glyph centred.
   final bool squareCell;
+
+  /// Script-authentic calligraphy brush for this model hand.
+  final BrushKind brushKind;
+  final double? nibAngle;
 }
 
 /// One prompt card.
@@ -493,13 +512,16 @@ class AutoCheckView {
 /// "Silent while writing").
 @immutable
 class StrokeHintView {
-  const StrokeHintView({required this.glyph, required this.index, required this.median});
+  const StrokeHintView({required this.glyph, required this.index, required this.median, this.cellSpace = false});
 
   final String glyph;
   final int index;
 
-  /// The stroke's centreline in the 0..1 lesson box.
+  /// The stroke's centreline in the 0..1 reference box.
   final List<Offset> median;
+
+  /// True when [median] is in 0..1 of the full cell (e.g. Hangul) rather than the em square.
+  final bool cellSpace;
 }
 
 /// The baseline calibration task: timed familiar letters (practice-session
@@ -518,10 +540,13 @@ class CalibrationView {
 /// centrelines in a 0..1 box (y down), in writing order.
 @immutable
 class StrokeDemoView {
-  const StrokeDemoView({required this.glyph, required this.strokes});
+  const StrokeDemoView({required this.glyph, required this.strokes, this.cellSpace = false});
 
   final String glyph;
   final List<List<Offset>> strokes;
+
+  /// True when [strokes] are in 0..1 of the full cell (e.g. Hangul) rather than the em square.
+  final bool cellSpace;
 }
 
 abstract interface class PracticeViewModel implements Listenable {
@@ -537,6 +562,10 @@ abstract interface class PracticeViewModel implements Listenable {
 
   /// Stroke data for the demo animation, when the target glyph has some.
   StrokeDemoView? get demo;
+
+  /// True during `coverWriteCompare` once the learner begins writing so
+  /// the model hides until checked.
+  bool get cwcCovered;
 
   /// Grading in progress.
   bool get busy;

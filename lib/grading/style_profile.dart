@@ -52,6 +52,48 @@ class StyleProfile {
     );
   }
 
+  /// Hand-aware profile for [styleId] within [script]: handwritten and cursive
+  /// hands allow natural forward slant (15–25°) and slight width modulation
+  /// without emitting print uprightness hints.
+  factory StyleProfile.forStyle(String styleId, String script) {
+    final base = StyleProfile.defaultFor(script);
+    final cursive =
+        styleId.endsWith('-hand') ||
+        styleId.endsWith('-quick') ||
+        styleId.endsWith('-cursive') ||
+        styleId.endsWith('-school');
+    if (!cursive) {
+      return StyleProfile(
+        id: styleId,
+        script: base.script,
+        weights: base.weights,
+        sizeSigma: base.sizeSigma,
+        aspectSigma: base.aspectSigma,
+        baselineSigma: base.baselineSigma,
+        slantSigma: base.slantSigma,
+        expectedPeaksPerStroke: base.expectedPeaksPerStroke,
+        ldljGood: base.ldljGood,
+        ldljBad: base.ldljBad,
+        widthCvTarget: base.widthCvTarget,
+        widthCvSigma: base.widthCvSigma,
+      );
+    }
+    return StyleProfile(
+      id: styleId,
+      script: base.script,
+      weights: {...base.weights, QualityFeature.slant: 0.05, QualityFeature.width: 0.08},
+      sizeSigma: base.sizeSigma,
+      aspectSigma: 0.38,
+      baselineSigma: base.baselineSigma,
+      slantSigma: 0.45,
+      expectedPeaksPerStroke: base.expectedPeaksPerStroke,
+      ldljGood: base.ldljGood,
+      ldljBad: base.ldljBad,
+      widthCvTarget: 0.22,
+      widthCvSigma: base.widthCvSigma,
+    );
+  }
+
   /// Defaults per script id (`latn`, `cyrl`, `arab`, `hebr`, `hani`, `jpan`, `deva`, `hang`).
   factory StyleProfile.defaultFor(String script) => switch (script) {
     'arab' => const StyleProfile(

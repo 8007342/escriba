@@ -74,6 +74,9 @@ class MockPractice extends ChangeNotifier implements PracticeViewModel {
   InkController inkFor(PracticeSlot slot) => _ink.putIfAbsent(slot, InkController.new);
 
   @override
+  bool get cwcCovered => false;
+
+  @override
   StrokeDemoView? get demo => null;
 
   @override

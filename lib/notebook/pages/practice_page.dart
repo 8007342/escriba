@@ -2,9 +2,11 @@ import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 
+import '../../app/script_info.dart' show ScriptStyle;
 import '../../app/view_models.dart';
 import '../../ink/ink_surface.dart' show GuideKind;
 import '../../ink/model.dart' show LessonFrame;
+import '../../ink/render/brushes.dart' show brushFor;
 import '../../ink/writing_canvas.dart';
 import '../../notebook_ui/notebook_ui.dart';
 import '../paper_painter.dart';
@@ -45,8 +47,9 @@ class PracticePage extends StatelessWidget {
             children: [PageTitle('Practice'), PencilLine('tick a script to learn on the Languages page')],
           );
         }
+        final hideModel = (card.hidesModel || (card.level == Assistance.coverWriteCompare && vm.cwcCovered)) && vm.feedback == null;
         return switch (side) {
-          PageSide.left => RuledPage(children: _promptRows(context, card, hide: card.hidesModel && vm.feedback == null)),
+          PageSide.left => RuledPage(children: _promptRows(context, card, hide: hideModel)),
           PageSide.right => _WritingPage(vm: vm, card: card, compactPrompt: false),
           PageSide.single => _WritingPage(vm: vm, card: card, compactPrompt: true),
         };
@@ -359,11 +362,12 @@ class _WritingPageState extends State<_WritingPage> {
       _modelChoice = null;
     }
     final highlight = fb?.highlight;
-    final showModel = highlight != null && highlight.hasModel && (_modelChoice ?? !fb!.legible);
+    final showModel =
+        highlight != null && highlight.hasModel && (_modelChoice ?? (!fb!.legible || card.level == Assistance.coverWriteCompare));
     final demo = vm.demo;
     final showDemo = demo != null && demo.glyph == t.glyph && (card.level == Assistance.demo || _demoRuns > 0);
-    // Recall: the target is written from memory; it shows once checked.
-    final hide = card.hidesModel && fb == null;
+    // Recall (and Cover-Write-Compare once pen touches down): hide model until checked.
+    final hide = (card.hidesModel || (card.level == Assistance.coverWriteCompare && vm.cwcCovered)) && fb == null;
     final shown = hide ? 'it from memory' : t.glyph;
     Widget label(String s) => SizedBox(height: m.lineSpacing, child: PencilLine(s, maxLines: 1));
     // The slots take what is left, in whole lines, so every row below
@@ -385,6 +389,8 @@ class _WritingPageState extends State<_WritingPage> {
                 guide: k.glyph,
                 guideScript: k.scriptCode,
                 level: card.level,
+                brushKind: k.brushKind,
+                nibAngle: k.nibAngle,
               ),
             ),
             label(
@@ -403,6 +409,8 @@ class _WritingPageState extends State<_WritingPage> {
                 modelFont: t.modelFontFamily,
                 square: t.squareCell,
                 level: card.level,
+                brushKind: t.brushKind,
+                nibAngle: t.nibAngle,
                 demo: showDemo ? demo : null,
                 demoRun: _demoRuns,
                 mark: fb,
@@ -491,8 +499,8 @@ class _WritingPageState extends State<_WritingPage> {
   List<Widget> _compactPrompt(BuildContext context) {
     final m = RulesScope.of(context);
     final k = card.known, t = card.target;
-    final hide = card.hidesModel && widget.vm.feedback == null;
-    final big = m.lineSpacing * 1.55;
+    final hide = (card.hidesModel || (card.level == Assistance.coverWriteCompare && widget.vm.cwcCovered)) && widget.vm.feedback == null;
+    final big = m.lineSpacing * 1.4;
     Widget glyph(String g, String script, TextDirection? d) =>
         FitLine(g, direction: d, style: HandStyles.script(script, big));
     Widget line(String s, {String? script, Color? color}) => OnRules(
@@ -506,9 +514,9 @@ class _WritingPageState extends State<_WritingPage> {
             : HandStyles.body(m).merge(HandStyles.script(script, m.bodySize * 1.05)),
       ),
     );
-    // The glyph cell: one letter's width, or as wide as a word needs up to
-    // 45% of the row (a longer word shrinks to fit), so nothing spills over
-    // the red margin or under the notes.
+    // The glyph cell: bounded both horizontally (up to 45% of the row) and
+    // vertically (height * lineSpacing) so tall script metrics like Amiri
+    // never collide with the writing slot header below on phone portrait.
     Widget block(Widget g, String text, TextStyle style, TextDirection? d, List<Widget> lines, int height) => PageRow(
       child: SizedBox(
         height: m.lineSpacing * height,
@@ -519,7 +527,13 @@ class _WritingPageState extends State<_WritingPage> {
             return Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                SizedBox(width: width, child: g),
+                SizedBox(
+                  width: width,
+                  height: m.lineSpacing * height,
+                  child: ClipRect(
+                    child: Align(alignment: AlignmentDirectional.centerStart, child: g),
+                  ),
+                ),
                 SizedBox(width: m.lineSpacing * 0.25),
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: lines),
@@ -609,6 +623,10 @@ LessonFrame slotFrame(Size size, {bool rtl = false, bool square = false, int cha
   );
 }
 
+/// The em square inside [f] where `GuidePainter` draws the `0.8 * side` trace
+/// font and `ReferenceMask.fromStrokes` maps em-space 0..1 stroke medians.
+Rect refEmBox(LessonFrame f) => Rect.fromLTWH(f.centerX - f.unit / 2, f.baselineY - 0.88 * f.unit, f.unit, f.unit);
+
 /// One writing slot: the ink surface over the rules, with a faint model to
 /// trace (demo/trace levels), the model in the margin (copy level), the
 /// stroke-order demo when asked, and a start arrow for right-to-left scripts.
@@ -622,6 +640,8 @@ class PracticeSlotView extends StatelessWidget {
     required this.level,
     this.modelFont,
     this.square = false,
+    this.brushKind = BrushKind.pressurePen,
+    this.nibAngle,
     this.demo,
     this.demoRun = 0,
     this.mark,
@@ -636,6 +656,8 @@ class PracticeSlotView extends StatelessWidget {
   final AssistanceLevel level;
   final String? modelFont;
   final bool square;
+  final BrushKind brushKind;
+  final double? nibAngle;
   final StrokeDemoView? demo;
   final int demoRun;
 
@@ -691,11 +713,19 @@ class PracticeSlotView extends StatelessWidget {
         builder: (context, c) {
           final frame = slotFrame(c.biggest, rtl: rtl, square: square, chars: chars, ems: ems);
           final box = Rect.fromLTWH(frame.left, frame.top, frame.width, frame.height);
+          final emRect = refEmBox(frame);
+          final brush = brushFor(
+            brushKind,
+            color: NotebookPalette.ink,
+            size: ScriptStyle.defaultBrushSize(brushKind),
+            nibAngle: nibAngle,
+          );
           return Stack(
             fit: StackFit.expand,
             children: [
               WritingCanvas(
                 controller: ink,
+                brush: brush,
                 guide: square ? GuideKind.miZiGe : GuideKind.box,
                 frame: frame,
                 semanticsIdentifier: semanticsIdOf(key),
@@ -721,12 +751,17 @@ class PracticeSlotView extends StatelessWidget {
                     ),
                   ),
                 ),
-              if (demo != null) StrokeOrderDemo(key: ValueKey('stroke-demo-$demoRun'), demo: demo!, box: box),
+              if (demo != null)
+                StrokeOrderDemo(
+                  key: ValueKey('stroke-demo-$demoRun'),
+                  demo: demo!,
+                  box: demo!.cellSpace ? box : emRect,
+                ),
               if (strokeHint != null)
                 IgnorePointer(
                   child: CustomPaint(
                     key: Key('stroke-hint-${strokeHint!.index}'),
-                    painter: StrokeHintPainter(strokeHint!.median, box),
+                    painter: StrokeHintPainter(strokeHint!.median, strokeHint!.cellSpace ? box : emRect),
                     size: Size.infinite,
                   ),
                 ),

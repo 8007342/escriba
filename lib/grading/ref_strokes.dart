@@ -25,14 +25,16 @@ class RefGlyph {
     this.source = '',
     this.license = '',
     this.acceptedOrders = const [],
+    this.space,
   });
 
   /// Parses the `escriba-ref` JSON shape written by `tool/refs/refs.lua`:
-  /// `{glyph, source, license, strokes:[{median:[[x,y],…], mayMerge?}], acceptedOrders:[[i,…],…]}`.
+  /// `{glyph, source, license, space?, strokes:[{median:[[x,y],…], mayMerge?}], acceptedOrders:[[i,…],…]}`.
   factory RefGlyph.fromJson(Map<String, dynamic> j) => RefGlyph(
     glyph: j['glyph'] as String,
     source: (j['source'] as String?) ?? '',
     license: (j['license'] as String?) ?? '',
+    space: j['space'] as String?,
     strokes: [
       for (final s in (j['strokes'] as List).cast<Map<String, dynamic>>())
         RefStroke(
@@ -52,6 +54,13 @@ class RefGlyph {
   final List<RefStroke> strokes;
   final String source;
   final String license;
+
+  /// Coordinate space of [strokes]: `'cell'` (0..1 of the full lesson box,
+  /// e.g. Hangul fitted to Gowun Dodum) or `'em'` / null (0..1 of `frame.unit`).
+  final String? space;
+
+  /// True when medians live in 0..1 of the full lesson box rather than the em square.
+  bool get isCellSpace => space == 'cell' || source.contains('hangul.lua');
 
   /// Alternative valid orders (permutations of stroke indices) besides the canonical 0..n-1.
   final List<List<int>> acceptedOrders;

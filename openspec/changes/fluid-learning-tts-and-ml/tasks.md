@@ -5,11 +5,11 @@ Each group is designed to land cleanly on a `work/<slug>` branch into `integrati
 ---
 
 ## Group 1 — Quick High-ROI Calligraphy, Geometry & Layout Fixes (Pure Dart + UI)
-- [ ] 1.1 Wire script-authentic brushes (`BroadNibBrush`, `PointedBrush`, `MonolineBrush`, `PressurePenBrush`) from `ScriptInfo` into `PracticePage` / `WritingCanvas`; verify with widget tests and `idle_frames_test`
-- [ ] 1.2 Fix the 25% `StrokeOrderDemo` and `StrokeHintPainter` scale mismatch (`0.8 * box` alignment) and Hangul double-shrink in `ReferenceMask.fromStrokes`; scale demo stroke duration by arc-length and add directional arrowheads; verify with unit & golden/geometry tests
-- [ ] 1.3 Fix `handwriting_grader.dart` ref lookup key (full normalized glyph string instead of `runes.first`, resolving yōon collisions) and expand `assets/refs/kana/` via KanjiVG from 30 → all 211 hiragana, katakana, dakuten, and yōon; verify with `refs_assets_test`
-- [ ] 1.4 Partition `PreferenceModel` per `(scriptId, styleId)`, load hand-aware `StyleProfile` parameters (allowing cursive slant without `"keep it upright"` false hints), enable `mayMerge` on fast-linked pairs, and anchor error overlays on partial attempts without box stretching
-- [ ] 1.5 Fix `Cover-Write-Compare` (hide model on pen-down / preview end, reveal overlay on commit), fix `_expectedFor` per-script mastered count, and fix portrait prompt text wrapping/collision at `390×844` and `800×1280`
+- [x] 1.1 Wire script-authentic brushes (`BroadNibBrush`, `PointedBrush`, `MonolineBrush`, `PressurePenBrush`) from `ScriptInfo` into `PracticePage` / `WritingCanvas`; verify with widget tests and `idle_frames_test`
+- [x] 1.2 Fix the 25% `StrokeOrderDemo` and `StrokeHintPainter` scale mismatch (`0.8 * box` alignment) and Hangul double-shrink in `ReferenceMask.fromStrokes`; scale demo stroke duration by arc-length and add directional arrowheads; verify with unit & golden/geometry tests
+- [x] 1.3 Fix `handwriting_grader.dart` ref lookup key (full normalized glyph string instead of `runes.first`, resolving yōon collisions) and expand `assets/refs/kana/` via KanjiVG from 30 → all 211 hiragana, katakana, dakuten, and yōon; verify with `refs_assets_test`
+- [x] 1.4 Partition `PreferenceModel` per `(scriptId, styleId)`, load hand-aware `StyleProfile` parameters (allowing cursive slant without `"keep it upright"` false hints), enable `mayMerge` on fast-linked pairs, and anchor error overlays on partial attempts without box stretching
+- [x] 1.5 Fix `Cover-Write-Compare` (hide model on pen-down / preview end, reveal overlay on commit), fix `_expectedFor` per-script mastered count, and fix portrait prompt text wrapping/collision at `390×844` and `800×1280`
 
 ## Group 2 — Fluid Cadence, Known-Slot Collapse & Quick Settings Sticky Note
 - [ ] 2.1 Auto-collapse `slot-known` after baseline calibration; implement progressive fading of the known-script visual prompt reference across `learning → acquired → mastered/fluent` (with on-demand `"hint"`)
@@ -25,7 +25,7 @@ Each group is designed to land cleanly on a `work/<slug>` branch into `integrati
 
 ## Group 4 — Browser-Side Offline Multilingual TTS (`lib/audio/`)
 - [ ] 4.1 Implement pure-Dart `SpeechService` interface, deterministic test stub, and `SpeechScheduler` (strict flush-and-kill with 20 ms fade, `N+1` lookahead prefetch, velocity-aware cadence gating, rotating single-letter sample-word selector)
-- [ ] 4.2 Implement `web/workers/tts_worker.js` + `lib/audio/speech_web.dart` running lazy-downloaded per-language **Piper ONNX/WASM** voices cached in OPFS (sharing `onnxruntime-web`), with zero-download **Web Speech API** immediate fallback (matching `voice.lang`, iOS gesture unlock, `<180`-char chunking)
+- [ ] 4.2 Implement `web/workers/tts_worker.js` + `lib/audio/speech_web.dart` running lazy-downloaded per-language **Piper ONNX/WASM** voices cached in OPFS (defaulting to small `low` voices `<25 MiB`, with optional direct Hugging Face client download for `medium` voices, sharing `onnxruntime-web`), with zero-download **Web Speech API** immediate fallback (matching `voice.lang`, iOS gesture unlock, `<180`-char chunking)
 - [ ] 4.3 Wire single-letter rotating sample-word playback (with subtle inline gloss + auto-advance after audio finishes), word/phrase auto-pronunciation, tap-to-speak doodles across Practice & Alphabets, and Quick Settings audio controls
 - [ ] 4.4 Add **Audio-Only Dictation** recall cards (audio + optional meaning, hiding glyph & transliteration) and verify end-to-end with tests
 
@@ -33,10 +33,10 @@ Each group is designed to land cleanly on a `work/<slug>` branch into `integrati
 - [ ] 5.1 Migrate storage schema v1 → v2 additively (preserving all existing progress) to support per-item multi-facet FSRS cards (`form`, `dictation`, `meaningToWrite`, `reading`) and per-script preferences
 - [ ] 5.2 Update `SessionPlanner` to prioritize cognate bridge words early, progress acquired words past transliteration into `dictation`/`meaningToWrite`/`reading`, credit component letters softly on word recalls, and schedule interleaved **confusable-contrast** & `formsInContext` joining drills
 - [ ] 5.3 Implement mastery-gated organic card enrichment in `PracticePage`: keep `new`/`learning` cards minimal; progressively reveal IPA (acquired), Polyglot Echoes filtered to the learner's active/known scripts + etymology/morphology (mastered), and contextual examples/idioms (fluent)
-- [ ] 5.4 Wire Tiers 6–7 (`phrases`, `sentences`), **morphological word-builder mini-lines** (3-word root/affix families), **notebook cloze fill-in-the-blank sentences**, and **stylus margin-circle word lookup** into `adapters.dart`, `SessionPlanner`, and `PracticePage`
+- [ ] 5.4 Wire Tiers 6–8 (`phrases`, `sentences`, illustrated scenes), **morphological word-builder mini-lines** (3-word root/affix families), **progressive notebook cloze fill-in-the-blank sentences** (1 word → deeper sentences → multiple blanks, including curated Tlatoani & Macron scene prompts), and **stylus margin-circle word lookup** into `adapters.dart`, `SessionPlanner`, and `PracticePage`
 
 ## Group 6 — Tiny On-Device ML Handwriting Engine (`onnxruntime-web`)
-- [ ] 6.1 Build reproducible 100% FOSS training & synthetic-stroke pipeline under `tool/ml/` (`KanjiVG` + `MakeMeAHanzi`/`AnimCJK` + Cyrillic CC0 + OFL-font centerline & cursive/elastic/merge augmentation) exporting INT8 ONNX models (`<2 MB` alphabetic, `<5 MB` CJK)
+- [ ] 6.1 Build reproducible 100% FOSS training & synthetic-stroke pipeline under `tool/ml/` (`KanjiVG` + `MakeMeAHanzi`/`AnimCJK` + Cyrillic CC0 + OFL-font centerline & cursive/elastic/merge augmentation) exporting INT8 ONNX models (`<2 MB` alphabetic, `<5 MB` CJK) — piloting end-to-end on **Hangul + Kana** first, then scaling cleanly to **all 8 target scripts** (`hang`, `jpan`, `arab`, `cyrl`, `deva`, `hebr`, `hans`, `hant`)
 - [ ] 6.2 Implement pure-Dart `NeuralRecognizer` interface (`lib/grading/neural_recognizer.dart`) and `web/workers/ml_worker.js` (`onnxruntime-web` WASM SIMD default + automatic WebGPU/WebNN upgrade, OPFS model caching, zero main-thread blocking)
 - [ ] 6.3 Wire dual-evaluator routing in `HandwritingGrader`: deterministic geometric grader for guided calligraphy (`demo`/`trace`/`copy`), hybrid Online-Stroke BiGRU+CTC + 64×64 Micro-CNN for recall, fluency, cursive, words, and sentences (with Stage 0 instant fallback)
 - [ ] 6.4 Upgrade `WordGrader` to use CTC decoding + character-span alignment for connected Arabic, Devanagari, Russian cursive, and phrases, populating exact per-character error highlights on failed words; benchmark against an expanded cursive/fast-writer variant harness

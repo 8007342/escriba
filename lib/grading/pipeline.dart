@@ -39,6 +39,7 @@ class GradingPipeline {
               [for (final s in reference.strokes) s.median],
               frame,
               strokeWidth: target.strokeWidth,
+              cellSpace: reference.isCellSpace,
             ),
           ]
         : const <ReferenceMask>[];

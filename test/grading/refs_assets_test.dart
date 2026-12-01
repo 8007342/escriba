@@ -23,14 +23,17 @@ void main() {
       k['kanji'] as String,
   };
 
-  final kana = 'あいうえおかきくけこさしすせそアイウエオカキクケコサシスセソ'.split('').toSet();
+  Set<String> kana() => {
+    for (final pack in ['assets/content/hira.json', 'assets/content/kana.json'])
+      for (final it in (readJson(pack)['items'] as List).cast<Map<String, dynamic>>()) it['glyph'] as String,
+  };
 
-  for (final (set, expected) in [('han', han()), ('kanji', kanji()), ('kana', kana)]) {
-    test('$set references cover the starter list', () {
+  for (final (set, expected) in [('han', han()), ('kanji', kanji()), ('kana', kana())]) {
+    test('$set references cover the full list', () {
       final index = (readJson('assets/refs/$set/index.json')['glyphs'] as List).cast<String>().toSet();
       expect(index, expected);
       for (final g in index) {
-        final cp = g.runes.first.toRadixString(16).padLeft(4, '0');
+        final cp = g.runes.map((r) => r.toRadixString(16).padLeft(4, '0')).join('_');
         final ref = RefGlyph.fromJson(readJson('assets/refs/$set/$cp.json'));
         expect(ref.glyph, g);
         expect(ref.strokes, isNotEmpty);

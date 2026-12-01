@@ -216,6 +216,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   int? _attemptId;
   bool? _rating;
   StrokeDemoView? _demo;
+  bool _cwcCovered = false;
   bool _busy = false;
   int _done = 0;
   String? _pinned;
@@ -501,6 +502,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     _attemptId = null;
     _rating = null;
     _demo = null;
+    _cwcCovered = false;
   }
 
   void _advance() {
@@ -552,6 +554,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
       strokes: [
         for (final st in ref.strokes) [for (final p in st.median) Offset(p.x, p.y)],
       ],
+      cellSpace: ref.isCellSpace,
     );
     _refStrokes = ref;
     notifyListeners();
@@ -577,9 +580,17 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     final script = s.catalog.script(c.script)!;
     final info = ScriptInfo.of(c.script);
     final style = s.modelStyle(c.script);
+    final knownStyle = s.modelStyle('latn');
     final sound = w.translit.isEmpty ? meaning : w.translit;
     return PromptCardView(
-      known: KnownGlyphView(glyph: sound, scriptCode: 'Latn', names: [if (meaning.isNotEmpty) meaning], exampleWord: ''),
+      known: KnownGlyphView(
+        glyph: sound,
+        scriptCode: 'Latn',
+        names: [if (meaning.isNotEmpty) meaning],
+        exampleWord: '',
+        brushKind: knownStyle.brushKind,
+        nibAngle: knownStyle.nibAngle,
+      ),
       target: TargetGlyphView(
         glyph: w.text,
         scriptCode: info.iso,
@@ -592,6 +603,8 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         direction: script.direction == content.ScriptDirection.rtl ? TextDirection.rtl : TextDirection.ltr,
         modelFontFamily: style.fontFamily,
         squareCell: info.cjk,
+        brushKind: style.brushKind,
+        nibAngle: style.nibAngle,
       ),
       level: c.assistance,
       isWord: true,
@@ -635,6 +648,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         ? (pick(item.meanings, [...langs, 'en']) ?? pick(item.names, ['en']) ?? '')
         : (pick(ex.meanings, [...langs, 'en']) ?? '');
     final style = s.modelStyle(c.script);
+    final knownStyle = s.modelStyle('latn');
 
     return PromptCardView(
       known: KnownGlyphView(
@@ -642,6 +656,8 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         scriptCode: 'Latn',
         names: [for (final l in langs) known.names[l] ?? known.glyph],
         exampleWord: knownExample?.text ?? '',
+        brushKind: knownStyle.brushKind,
+        nibAngle: knownStyle.nibAngle,
       ),
       knownScriptName: 'Latin',
       target: TargetGlyphView(
@@ -656,6 +672,8 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         direction: script.direction == content.ScriptDirection.rtl ? TextDirection.rtl : TextDirection.ltr,
         modelFontFamily: style.fontFamily,
         squareCell: info.cjk,
+        brushKind: style.brushKind,
+        nibAngle: style.nibAngle,
       ),
       level: c.assistance,
       isProbe: c.isProbe,
@@ -721,6 +739,9 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   StrokeDemoView? get demo => _demo;
 
   @override
+  bool get cwcCovered => _cwcCovered;
+
+  @override
   bool get busy => _busy;
 
   @override
@@ -778,6 +799,10 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     final c = _card!;
     switch (e) {
       case InkEvent.penDown:
+        if (c.assistance == learning.Assistance.coverWriteCompare && !_cwcCovered) {
+          _cwcCovered = true;
+          notifyListeners();
+        }
         final a = _detector.penDown();
         unawaited(s.addGaps(c.script, _groupOf(c.assistance), _detector.takeGaps()));
         if (a != null) _handle(a);
@@ -799,8 +824,10 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
       case InkEvent.clear:
         final a = _detector.clear();
         _strokeHint = null;
+        if (_cwcCovered && _feedback == null) _cwcCovered = false;
         if (a != null) _handle(a);
         _reschedule();
+        notifyListeners();
       case InkEvent.hover:
         final wasHeld = _detector.held;
         _detector.hover();
@@ -877,6 +904,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         glyph: item.glyph,
         index: i,
         median: [for (final p in ref.strokes[i].median) Offset(p.x, p.y)],
+        cellSpace: ref.isCellSpace,
       );
     } else if (est.missedInARow == 0) {
       _strokeHint = null;
@@ -1015,7 +1043,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
               confusables: _confusables(item),
               competitors: _competitors(c.script, item),
               styleKey: style.id,
-              profile: StyleProfile.defaultFor(info.gradingKey),
+              profile: StyleProfile.forStyle(style.id, info.gradingKey),
               reference: ref,
             );
       // Reopened (or moved on) while grading: drop this verdict.
@@ -1125,7 +1153,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   Duration? _expectedFor(learning.Card c, learning.SessionPlanner planner) {
     final li = _learningItem(c);
     if (li == null) return null;
-    final mastered = s.states.values.where((st) => st.state.index >= learning.MasteryState.mastered.index).length;
+    final mastered = planner.masteredCount(c.script);
     return learning.expectedTime(li, s.baseline ?? fallbackBaseline, config.noveltyFactor(mastered));
   }
 
@@ -1197,7 +1225,14 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   void rate(bool? up) {
     _rating = up;
     final a = _assessment;
-    if (a != null) s.rateAttempt(_attemptId, a, up);
+    final c = _card;
+    if (a != null) {
+      final style = c == null ? null : s.modelStyle(c.script);
+      final profile = c == null || style == null
+          ? null
+          : StyleProfile.forStyle(style.id, ScriptInfo.of(c.script).gradingKey);
+      s.rateAttempt(_attemptId, a, up, styleId: style?.id, profile: profile);
+    }
     notifyListeners();
   }
 

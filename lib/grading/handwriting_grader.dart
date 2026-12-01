@@ -45,6 +45,7 @@ class HandwritingGrader {
     String? styleKey,
     StyleProfile? profile,
     RefGlyph? reference,
+    PreferenceModel? preference,
   }) async {
     final target = await renderer.render(glyph, style, frame, styleKey: styleKey);
     final confs = await Future.wait([
@@ -63,7 +64,7 @@ class HandwritingGrader {
       competitors: comps,
       profile: profile,
       reference: reference,
-      preference: preference,
+      preference: preference ?? this.preference,
     );
   }
 
@@ -128,7 +129,7 @@ class RefGlyphLoader {
   final Map<String, Future<Set<String>?>> _index = {};
 
   static String assetPath(String set, String glyph) =>
-      'assets/refs/$set/${glyph.runes.first.toRadixString(16).padLeft(4, '0')}.json';
+      'assets/refs/$set/${glyph.runes.map((r) => r.toRadixString(16).padLeft(4, '0')).join('_')}.json';
 
   /// Glyphs listed in the set's index (null: no readable index).
   Future<Set<String>?> _glyphs(String set) => _index.putIfAbsent(set, () async {
