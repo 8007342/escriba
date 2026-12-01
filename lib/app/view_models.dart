@@ -1018,6 +1018,35 @@ class ScriptSummaryView {
   final TextDirection direction;
 }
 
+@immutable
+class GlyphDetailView {
+  const GlyphDetailView({
+    required this.id,
+    required this.glyph,
+    required this.scriptId,
+    required this.scriptCode,
+    required this.name,
+    required this.translit,
+    this.ipa,
+    this.forms = const {},
+    this.examples = const [],
+    this.note,
+    required this.state,
+  });
+
+  final String id;
+  final String glyph;
+  final String scriptId;
+  final String scriptCode;
+  final String name;
+  final String translit;
+  final String? ipa;
+  final Map<String, String> forms;
+  final List<String> examples;
+  final String? note;
+  final MasteryState state;
+}
+
 abstract interface class AlphabetsViewModel implements Listenable {
   /// Scripts the learner is learning.
   List<ScriptSummaryView> get scripts;
@@ -1028,6 +1057,12 @@ abstract interface class AlphabetsViewModel implements Listenable {
 
   /// Glyphs of the selected script, in teaching order.
   List<GlyphCellView> get glyphs;
+
+  /// Currently tapped/inspected glyph detail (null: none open).
+  GlyphDetailView? get selectedGlyph;
+  void inspectGlyph(String? itemId);
+  void speakInspectedGlyph();
+  void practiceInspectedGlyph();
 
   /// Styles of the selected script with the learner's votes.
   List<StyleSampleView> get styles;
@@ -1149,6 +1184,19 @@ abstract interface class SettingsViewModel implements Listenable {
 
   /// Saves profile + attempts as a file.
   void export();
+
+  /// Strictly local-only personal-hand prototype adaptation.
+  bool get localAdaptation;
+  set localAdaptation(bool v);
+
+  /// Explicit manual opt-in download of privacy-scrubbed CC0 anonymous strokes.
+  void exportAnonymousStrokes();
+
+  /// True on Web when `beforeinstallprompt` has fired and the PWA can be installed.
+  bool get canInstallPwa;
+
+  /// Triggers the browser's PWA install prompt.
+  Future<void> installPwa();
 
   /// Margin note when nothing is stored (IndexedDB unavailable).
   String? get storageNote;

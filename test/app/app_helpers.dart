@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:escriba/app/app.dart';
+import 'package:escriba/app/platform/pwa_install.dart';
 import 'package:escriba/app/real_view_models.dart';
 import 'package:escriba/app/script_info.dart';
 import 'package:escriba/app/services.dart';
@@ -113,6 +114,7 @@ Future<AppServices> testServices({
   bool persistent = true,
   RefFinder? refFinder,
   SpeechService? speech,
+  PwaInstallBridge? pwaInstall,
   bool placed = true,
 }) async {
   installScriptFonts();
@@ -138,6 +140,7 @@ Future<AppServices> testServices({
         g.estimate(strokes: strokes, frame: frame, glyph: word, style: style, styleKey: styleKey, script: script),
     refs: refFinder ?? (glyph, sets) async => refs[glyph],
     speech: speech,
+    pwaInstall: pwaInstall,
   );
 }
 

@@ -585,6 +585,18 @@ class MockAlphabets extends ChangeNotifier implements AlphabetsViewModel {
   }
 
   @override
+  GlyphDetailView? get selectedGlyph => null;
+
+  @override
+  void inspectGlyph(String? itemId) {}
+
+  @override
+  void speakInspectedGlyph() {}
+
+  @override
+  void practiceInspectedGlyph() {}
+
+  @override
   void vote(String styleId, bool? up) {
     _votes[styleId] = up;
     notifyListeners();
@@ -689,6 +701,25 @@ class MockSettings extends ChangeNotifier implements SettingsViewModel {
     recalibrated++;
     notifyListeners();
   }
+
+  bool _localAdapt = true;
+
+  @override
+  bool get localAdaptation => _localAdapt;
+  @override
+  set localAdaptation(bool v) {
+    _localAdapt = v;
+    notifyListeners();
+  }
+
+  @override
+  void exportAnonymousStrokes() {}
+
+  @override
+  bool get canInstallPwa => false;
+
+  @override
+  Future<void> installPwa() async {}
 
   @override
   void export() {}

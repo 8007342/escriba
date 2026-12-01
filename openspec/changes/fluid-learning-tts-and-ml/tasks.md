@@ -47,9 +47,9 @@ Each group is designed to land cleanly on a `work/<slug>` branch into `integrati
 - [x] 7.3 Implement rolling 10-card 85% ZPD adaptive controller, group test-out (4/5 ≥ 90% probes remainder), and 3-rep burst speed drills for accurate-but-slow items
 
 ## Group 8 — Exploratory Notebook & Local Personal Adaptation
-- [ ] 8.1 Make `AlphabetsPage` glyph cells tappable (inline ruled detail strip with audio, rotating words, stroke demo, forms/etymology, and `"practice this"` jump)
-- [ ] 8.2 Passively alternate readable script fonts on mastered/fluent prompts to build typeface invariance
-- [ ] 8.3 Add local-only personal-hand prototype adaptation and explicit opt-in Settings action: `"export anonymous strokes (CC0)"` (scrubbed JSON/NDJSON download, zero automatic upload)
+- [x] 8.1 Make `AlphabetsPage` glyph cells tappable (inline ruled detail strip with audio, rotating words, stroke demo, forms/etymology, and `"practice this"` jump)
+- [x] 8.2 Passively alternate readable script fonts on mastered/fluent prompts to build typeface invariance
+- [x] 8.3 Add local-only personal-hand prototype adaptation and explicit opt-in Settings action: `"export anonymous strokes (CC0)"` (scrubbed JSON/NDJSON download, zero automatic upload)
 
 ## Group 9 — Verification, Performance & Release Hygiene
 - [ ] 9.1 Run `openspec validate fluid-learning-tts-and-ml --strict`, `flutter analyze`, full `flutter test`, and `test/perf/idle_frames_test.dart`

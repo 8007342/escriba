@@ -8,6 +8,7 @@ export 'geometry/geometry.dart';
 export 'highlight.dart';
 export 'input.dart';
 export 'kinematics.dart';
+export 'local_hand_adapter.dart';
 export 'pipeline.dart';
 export 'preference.dart';
 export 'quality.dart';

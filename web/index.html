@@ -94,6 +94,44 @@
     }
     document.addEventListener('contextmenu', suppress, { capture: true });
     document.addEventListener('selectstart', suppress, { capture: true });
+
+    /*
+      PWA install prompt capture (`beforeinstallprompt` / `appinstalled`) so
+      Escriba can surface a tactile handwritten "install app" button on Web.
+    */
+    (function () {
+      var deferred = null;
+      var api = {
+        canInstall: false,
+        onChange: null,
+        install: function () {
+          if (!deferred) return Promise.resolve(false);
+          var p = deferred;
+          deferred = null;
+          api.canInstall = false;
+          if (api.onChange) api.onChange(false);
+          return p.prompt().then(function () {
+            return p.userChoice;
+          }).then(function (choice) {
+            return !!(choice && choice.outcome === 'accepted');
+          }).catch(function () {
+            return false;
+          });
+        }
+      };
+      window.__escribaPwa = api;
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        deferred = e;
+        api.canInstall = true;
+        if (api.onChange) api.onChange(true);
+      });
+      window.addEventListener('appinstalled', function () {
+        deferred = null;
+        api.canInstall = false;
+        if (api.onChange) api.onChange(false);
+      });
+    })();
   </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>

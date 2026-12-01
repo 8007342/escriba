@@ -12,6 +12,7 @@ import '../grading/grading.dart';
 import '../learning/learning.dart' as learning;
 import '../storage/storage.dart';
 import 'adapters.dart';
+import 'platform/pwa_install.dart';
 import 'script_info.dart';
 
 /// Grades one attempt (signature of `HandwritingGrader.grade`, so tests can
@@ -83,6 +84,9 @@ abstract final class PrefKeys {
   /// "More of …" choices of the practice run overview
   /// (`PracticePreferences`: scripts and kinds of card).
   static const practicePreferences = 'practicePreferences';
+
+  /// Strictly local personal-hand prototype bank (never uploaded).
+  static const localHandBank = 'localHandBank';
 }
 
 /// Setting keys in `Profile.settings`.
@@ -117,6 +121,9 @@ abstract final class SettingKeys {
 
   /// Show the ungraded known-script writing slot alongside the target slot (default off after calibration).
   static const showKnownSlot = 'showKnownSlot';
+
+  /// Enable local-only personal-hand prototype adaptation (default on, stays strictly on device).
+  static const localAdaptation = 'localAdaptation';
 }
 
 class AppServices extends ChangeNotifier {
@@ -131,11 +138,14 @@ class AppServices extends ChangeNotifier {
     EstimateFn? estimate,
     SpeechService? speech,
     NeuralRecognizer? neural,
+    PwaInstallBridge? pwaInstall,
     DateTime Function()? clock,
   }) : clock = clock ?? DateTime.now {
     this.speech = speech ?? createPlatformSpeechService();
     speechScheduler = SpeechScheduler(this.speech);
     this.neural = neural ?? createPlatformNeuralRecognizer();
+    this.pwaInstall = pwaInstall ?? createPwaInstallBridge();
+    this.pwaInstall.canInstall.addListener(notifyListeners);
     final grader = HandwritingGrader(neural: this.neural);
     _grader = grader;
     this.grade = grade ??
@@ -182,6 +192,8 @@ class AppServices extends ChangeNotifier {
     EstimateWordFn? estimateWord,
     EstimateFn? estimate,
     SpeechService? speech,
+    NeuralRecognizer? neural,
+    PwaInstallBridge? pwaInstall,
     DateTime Function()? clock,
   }) async {
     final s = AppServices._(
@@ -194,6 +206,8 @@ class AppServices extends ChangeNotifier {
       estimateWord: estimateWord,
       estimate: estimate,
       speech: speech,
+      neural: neural,
+      pwaInstall: pwaInstall,
       clock: clock,
     );
     await s._load();
@@ -217,7 +231,19 @@ class AppServices extends ChangeNotifier {
   late final SpeechService speech;
   late final SpeechScheduler speechScheduler;
   late final NeuralRecognizer neural;
+  late final PwaInstallBridge pwaInstall;
+  final LocalHandAdapter localHand = LocalHandAdapter();
   HandwritingGrader? _grader;
+
+  bool get localAdaptation => (profile.settings[SettingKeys.localAdaptation] as bool?) ?? true;
+  bool get canInstallPwa => pwaInstall.canInstall.value;
+
+  Future<void> recordPersonalHand(String script, String glyph, List<GradingStroke> strokes) async {
+    if (!localAdaptation || strokes.isEmpty) return;
+    localHand.record(script: script, targetGlyph: glyph, strokes: strokes);
+    neural.addPersonalPrototype(script, glyph, strokes);
+    await repo.putPref(PrefKeys.localHandBank, localHand.toJsonList());
+  }
 
   /// BCP-47 TTS locale declared for [scriptId]'s primary pack.
   String ttsLocaleFor(String scriptId) {
@@ -300,6 +326,8 @@ class AppServices extends ChangeNotifier {
           if (e.value is Map) '${e.key}': PreferenceModel.fromJson(Map<String, dynamic>.from(e.value as Map)),
     };
     final rs = await repo.pref(PrefKeys.preferenceRatings);
+    final lh = await repo.pref(PrefKeys.localHandBank);
+    localHand.loadFromJsonList(lh is List ? lh.cast<Object?>() : const []);
     ratings = [
       if (rs is List)
         for (final r in rs.cast<Map>())

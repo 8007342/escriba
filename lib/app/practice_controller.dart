@@ -939,6 +939,18 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     _show(c);
   }
 
+  /// Jumps directly to practicing [itemId] in [scriptId] (used by Alphabets "practice this").
+  void practiceItem(String scriptId, String itemId) {
+    _show(learning.Card(
+      itemId: itemId,
+      script: scriptId,
+      assistance: learning.Assistance.copy,
+      isNew: false,
+      isReview: false,
+    ));
+    notifyListeners();
+  }
+
   /// Shows [c] as the current card (tests: present any catalog item).
   @visibleForTesting
   void present(learning.Card c) {
@@ -1005,7 +1017,13 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     }
     final script = s.catalog.script(c.script)!;
     final info = ScriptInfo.of(c.script);
-    final style = s.modelStyle(c.script);
+    final baseStyle = s.modelStyle(c.script);
+    // Passive font invariance on mastered/fluent prompts (Group 8.2).
+    final stState = _stateOf(c);
+    final style = (stState == learning.MasteryState.mastered || stState == learning.MasteryState.fluent) &&
+            info.styles.length > 1
+        ? info.styles[_done % info.styles.length]
+        : baseStyle;
     final knownStyle = s.modelStyle('latn');
     final sound = w.translit.isEmpty ? meaning : w.translit;
     return PromptCardView(
@@ -1764,6 +1782,9 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
             ),
           );
           if (a.legible && identical(c, _card)) {
+            if (item != null && s.localAdaptation) {
+              unawaited(s.recordPersonalHand(c.script, item.glyph, gStrokes));
+            }
             _playCompletionAudio(c);
             _scheduleAutoAdvance(c, ratio);
           }

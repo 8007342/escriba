@@ -77,8 +77,15 @@ class AlphabetsPage extends StatelessWidget {
         ];
         final grid = <Widget>[
           Heading('${script.name}  ${script.nativeName}', highlight: masteryColor(MasteryState.acquired)),
+          if (vm.selectedGlyph != null) _detailStrip(context, vm.selectedGlyph!),
           PageRow(
-            child: _Grid(glyphs: vm.glyphs, scriptCode: script.scriptCode, direction: script.direction),
+            child: _Grid(
+              glyphs: vm.glyphs,
+              scriptCode: script.scriptCode,
+              direction: script.direction,
+              selectedId: vm.selectedGlyph?.id,
+              onSelect: vm.inspectGlyph,
+            ),
           ),
         ];
         return switch (side) {
@@ -87,6 +94,85 @@ class AlphabetsPage extends StatelessWidget {
           PageSide.single => RuledPage(children: [...picker.take(3), const BlankLine(), ...grid, ...picker.skip(3)]),
         };
       },
+    );
+  }
+
+  Widget _detailStrip(BuildContext context, GlyphDetailView d) {
+    final m = RulesScope.of(context);
+    return PageRow(
+      key: const Key('alphabet-glyph-detail'),
+      child: Container(
+        margin: const EdgeInsets.only(bottom: 8),
+        padding: const EdgeInsets.all(8),
+        decoration: BoxDecoration(
+          color: NotebookPalette.paper,
+          border: Border.all(color: NotebookPalette.rule, width: 1.2),
+          borderRadius: BorderRadius.circular(4),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                Text(d.glyph, style: HandStyles.script(d.scriptCode, m.lineSpacing * 1.4)),
+                SizedBox(width: m.lineSpacing * 0.5),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        '${d.name}${d.translit.isNotEmpty ? '  “${d.translit}”' : ''}${d.ipa != null && d.ipa!.isNotEmpty ? '  ${d.ipa}' : ''}',
+                        style: HandStyles.body(m),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      if (d.examples.isNotEmpty)
+                        Text(
+                          d.examples.take(2).join('  ·  '),
+                          style: HandStyles.small(m, color: NotebookPalette.pencil),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      if (d.forms.isNotEmpty)
+                        Text(
+                          d.forms.entries.map((e) => '${e.key}: ${e.value}').join('  '),
+                          style: HandStyles.script(d.scriptCode, m.smallSize, color: NotebookPalette.pencil),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 6),
+            Wrap(
+              spacing: 12,
+              children: [
+                ScribbleButton(
+                  key: const Key('alphabet-speak'),
+                  label: 'hear it',
+                  arrow: false,
+                  color: NotebookPalette.pencil,
+                  onPressed: vm.speakInspectedGlyph,
+                ),
+                ScribbleButton(
+                  key: const Key('alphabet-practice-this'),
+                  label: 'practice this',
+                  color: FeedbackInk.green,
+                  onPressed: vm.practiceInspectedGlyph,
+                ),
+                ScribbleButton(
+                  label: 'close',
+                  arrow: false,
+                  color: NotebookPalette.pencil,
+                  onPressed: () => vm.inspectGlyph(null),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
     );
   }
 
@@ -144,11 +230,19 @@ class AlphabetsPage extends StatelessWidget {
 }
 
 class _Grid extends StatelessWidget {
-  const _Grid({required this.glyphs, required this.scriptCode, required this.direction});
+  const _Grid({
+    required this.glyphs,
+    required this.scriptCode,
+    required this.direction,
+    this.selectedId,
+    this.onSelect,
+  });
 
   final List<GlyphCellView> glyphs;
   final String scriptCode;
   final TextDirection direction;
+  final String? selectedId;
+  final void Function(String id)? onSelect;
 
   @override
   Widget build(BuildContext context) {
@@ -159,20 +253,27 @@ class _Grid extends StatelessWidget {
       child: Wrap(
         children: [
           for (final g in glyphs)
-            SizedBox.square(
-              key: Key('glyph-${g.id}'),
-              dimension: cell,
-              child: CustomPaint(
-                painter: _CellPainter(masteryColor(g.state), stableSeed(g.id)),
-                child: Center(
-                  child: Semantics(
-                    label: '${g.glyph}, ${g.state.name}',
-                    child: Text(
-                      g.glyph,
-                      style: HandStyles.script(
-                        scriptCode,
-                        cell * 0.55,
-                        color: g.state == MasteryState.unseen ? NotebookPalette.pencil : NotebookPalette.ink,
+            GestureDetector(
+              onTap: onSelect == null ? null : () => onSelect!(g.id),
+              child: SizedBox.square(
+                key: Key('glyph-${g.id}'),
+                dimension: cell,
+                child: CustomPaint(
+                  painter: _CellPainter(
+                    g.id == selectedId ? NotebookPalette.yellow : masteryColor(g.state),
+                    stableSeed(g.id),
+                  ),
+                  child: Center(
+                    child: Semantics(
+                      button: true,
+                      label: '${g.glyph}, ${g.state.name}',
+                      child: Text(
+                        g.glyph,
+                        style: HandStyles.script(
+                          scriptCode,
+                          cell * 0.55,
+                          color: g.state == MasteryState.unseen ? NotebookPalette.pencil : NotebookPalette.ink,
+                        ),
                       ),
                     ),
                   ),
