@@ -6,6 +6,7 @@ library;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
+import '../audio/audio.dart';
 import '../content/catalog.dart';
 import '../grading/grading.dart';
 import '../learning/learning.dart' as learning;
@@ -128,8 +129,11 @@ class AppServices extends ChangeNotifier {
     GradeWordFn? gradeWord,
     EstimateWordFn? estimateWord,
     EstimateFn? estimate,
+    SpeechService? speech,
     DateTime Function()? clock,
   }) : clock = clock ?? DateTime.now {
+    this.speech = speech ?? createPlatformSpeechService();
+    speechScheduler = SpeechScheduler(this.speech);
     final grader = HandwritingGrader();
     _grader = grader;
     this.grade = grade ??
@@ -173,6 +177,7 @@ class AppServices extends ChangeNotifier {
     GradeWordFn? gradeWord,
     EstimateWordFn? estimateWord,
     EstimateFn? estimate,
+    SpeechService? speech,
     DateTime Function()? clock,
   }) async {
     final s = AppServices._(
@@ -184,6 +189,7 @@ class AppServices extends ChangeNotifier {
       gradeWord: gradeWord,
       estimateWord: estimateWord,
       estimate: estimate,
+      speech: speech,
       clock: clock,
     );
     await s._load();
@@ -204,7 +210,43 @@ class AppServices extends ChangeNotifier {
   late final EstimateWordFn estimateWord;
   late final EstimateFn estimate;
   late final RefFinder refs;
+  late final SpeechService speech;
+  late final SpeechScheduler speechScheduler;
   HandwritingGrader? _grader;
+
+  /// BCP-47 TTS locale declared for [scriptId]'s primary pack.
+  String ttsLocaleFor(String scriptId) {
+    final script = catalog.script(scriptId);
+    if (script != null) {
+      for (final pid in script.packIds) {
+        final p = catalog.pack(pid);
+        if (p != null && p.ttsLocale != null && p.ttsLocale!.isNotEmpty) return p.ttsLocale!;
+      }
+    }
+    return switch (scriptId) {
+      'arab' => 'ar-SA',
+      'cyrl' => 'ru-RU',
+      'deva' => 'hi-IN',
+      'hang' => 'ko-KR',
+      'hans' => 'zh-CN',
+      'hant' => 'zh-TW',
+      'hebr' => 'he-IL',
+      'jpan' => 'ja-JP',
+      _ => 'en-US',
+    };
+  }
+
+  /// Fallback BCP-47 TTS locales declared for [scriptId].
+  List<String> ttsFallbacksFor(String scriptId) {
+    final script = catalog.script(scriptId);
+    if (script != null) {
+      for (final pid in script.packIds) {
+        final p = catalog.pack(pid);
+        if (p != null && p.ttsFallbacks.isNotEmpty) return p.ttsFallbacks;
+      }
+    }
+    return const [];
+  }
 
   /// Fonts changed (a font finished loading after the first frame): the
   /// cached reference renderings may have been drawn with a fallback or

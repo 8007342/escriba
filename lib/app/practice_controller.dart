@@ -9,6 +9,7 @@ import 'package:clock/clock.dart' as pkg_clock;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
+import '../audio/audio.dart';
 import '../content/model.dart' as content;
 import '../grading/grading_core.dart';
 import '../ink/model.dart';
@@ -218,6 +219,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   /// True while TTS is speaking a completion word/sample (Group 4 sets this).
   bool _audioSpeaking = false;
   bool _advanceAfterAudio = false;
+  DateTime? _autoAdvanceEarliest;
   bool _hintRevealed = false;
 
   /// The verdict is shown; recording waits for the grace window.
@@ -295,6 +297,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     _timer = null;
     _autoAdvanceTimer?.cancel();
     _autoAdvanceTimer = null;
+    s.speechScheduler.cancel();
     _target.onEvent = null;
     _known.onEvent = null;
     s.removeListener(_servicesChanged);
@@ -515,6 +518,8 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     _timer?.cancel();
     _timer = null;
     _cancelAutoAdvance();
+    s.speechScheduler.cancel();
+    _audioSpeaking = false;
     _estimateSeq++;
     _pendingRecord = null;
     _firstExpected = null;
@@ -538,6 +543,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     _autoAdvanceTimer?.cancel();
     _autoAdvanceTimer = null;
     _advanceAfterAudio = false;
+    _autoAdvanceEarliest = null;
   }
 
   /// Called by audio playback (Group 4) when auto-spoken completion audio starts/ends.
@@ -545,8 +551,14 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     _audioSpeaking = speaking;
     if (!speaking && _advanceAfterAudio && _cardShown && _feedback != null && _feedback!.legible) {
       _advanceAfterAudio = false;
+      final now = _checkClock();
+      var wait = const Duration(milliseconds: 180);
+      if (_autoAdvanceEarliest != null) {
+        final rem = _autoAdvanceEarliest!.difference(now);
+        if (rem > wait) wait = rem;
+      }
       _autoAdvanceTimer?.cancel();
-      _autoAdvanceTimer = Timer(const Duration(milliseconds: 180), () {
+      _autoAdvanceTimer = Timer(wait, () {
         _autoAdvanceTimer = null;
         if (_cardShown && _feedback != null && _feedback!.legible) next();
       });
@@ -556,12 +568,13 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   void _scheduleAutoAdvance(learning.Card c, double? paceRatio) {
     _cancelAutoAdvance();
     if (!s.autoAdvance || !_cardShown || _feedback == null || !_feedback!.legible) return;
+    final state = _stateOf(c);
+    final delay = autoAdvanceDelay(state: state, paceRatio: paceRatio);
+    _autoAdvanceEarliest = _checkClock().add(delay);
     if (_audioSpeaking) {
       _advanceAfterAudio = true;
       return;
     }
-    final state = _stateOf(c);
-    final delay = autoAdvanceDelay(state: state, paceRatio: paceRatio);
     _autoAdvanceTimer = Timer(delay, () {
       _autoAdvanceTimer = null;
       if (!identical(_card, c) || !_cardShown || _feedback == null || !_feedback!.legible) return;
@@ -579,6 +592,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   }
 
   KnownReferenceMode _knownReferenceFor(learning.Card c) {
+    if (c.isDictation) return KnownReferenceMode.hidden;
     final st = _stateOf(c);
     return switch (st) {
       learning.MasteryState.newItem || learning.MasteryState.learning => KnownReferenceMode.full,
@@ -617,6 +631,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
       _loadDemo(c, _item);
       E2e.log('card shown ${c.script}:${c.itemId} level=${c.assistance.name} planned=$planned');
       _configureDetector(c);
+      _prepareCardAudio(c);
     } else if (_planner != null) {
       E2e.log('session finished done=$_done');
     }
@@ -691,6 +706,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
       level: c.assistance,
       isWord: true,
       isProbe: c.isProbe,
+      isDictation: c.isDictation,
       showKnownSlot: s.showKnownSlot,
       knownReference: _knownReferenceFor(c),
     );
@@ -761,6 +777,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
       ),
       level: c.assistance,
       isProbe: c.isProbe,
+      isDictation: c.isDictation,
       showKnownSlot: s.showKnownSlot,
       knownReference: _knownReferenceFor(c),
     );
@@ -848,6 +865,127 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   @override
   void cancelAutoAdvance() => _cancelAutoAdvance();
 
+  SpeechRateOption get _speechRatePreset => switch (s.speechRate) {
+    'slow' => SpeechRateOption.slow,
+    'brisk' => SpeechRateOption.brisk,
+    _ => SpeechRateOption.normal,
+  };
+
+  LetterAudioMode get _letterAudioModeOption => switch (s.letterAudioMode) {
+    'sound' => LetterAudioMode.sound,
+    'off' => LetterAudioMode.off,
+    _ => LetterAudioMode.words,
+  };
+
+  @override
+  void speakPrompt() {
+    final c = _card;
+    if (c == null) return;
+    s.speechScheduler.unlockFromGesture();
+    final locale = s.ttsLocaleFor(c.script);
+    final fallbacks = s.ttsFallbacksFor(c.script);
+    final rate = adaptedSpeechRate(preset: _speechRatePreset, state: _stateOf(c));
+    final text = _word != null
+        ? _word!.speakText
+        : (_item != null ? letterSoundCue(_item!) : null);
+    if (text == null || text.isEmpty) return;
+    unawaited(s.speechScheduler.speakText(
+      text: text,
+      locale: locale,
+      fallbackLocales: fallbacks,
+      rate: rate,
+      ipa: _word?.ipa ?? _item?.tts.ipa,
+    ));
+  }
+
+  @override
+  void speakExample() {
+    final c = _card;
+    final item = _item;
+    if (c == null || item == null || item.examples.isEmpty) return;
+    s.speechScheduler.unlockFromGesture();
+    final ex = item.examples.first;
+    final rate = adaptedSpeechRate(preset: _speechRatePreset, state: _stateOf(c));
+    unawaited(s.speechScheduler.speakText(
+      text: ex.speakText,
+      locale: s.ttsLocaleFor(c.script),
+      fallbackLocales: s.ttsFallbacksFor(c.script),
+      rate: rate,
+    ));
+  }
+
+  void _prepareCardAudio(learning.Card c) {
+    if (s.ttsMuted) return;
+    final locale = s.ttsLocaleFor(c.script);
+    final fallbacks = s.ttsFallbacksFor(c.script);
+    final rate = adaptedSpeechRate(preset: _speechRatePreset, state: _stateOf(c));
+    if (c.isDictation) {
+      final text = _word != null ? _word!.speakText : (_item != null ? letterSoundCue(_item!) : null);
+      if (text != null && text.isNotEmpty) {
+        unawaited(s.speechScheduler.speakText(
+          text: text,
+          locale: locale,
+          fallbackLocales: fallbacks,
+          rate: rate,
+          ipa: _word?.ipa ?? _item?.tts.ipa,
+        ));
+      }
+      return;
+    }
+    // N+1 lookahead prefetch for the current card's completion audio.
+    final preText = _word != null
+        ? _word!.speakText
+        : (_item != null && _item!.examples.isNotEmpty ? _item!.examples.first.speakText : null);
+    if (preText != null && preText.isNotEmpty) {
+      unawaited(s.speechScheduler.prefetch(
+        text: preText,
+        locale: locale,
+        fallbackLocales: fallbacks,
+        rate: rate,
+      ));
+    }
+  }
+
+  void _playCompletionAudio(learning.Card c) {
+    if (s.ttsMuted) return;
+    final locale = s.ttsLocaleFor(c.script);
+    final fallbacks = s.ttsFallbacksFor(c.script);
+    final state = _stateOf(c);
+    final word = _word;
+    if (word != null) {
+      if (!s.autoSpeakWords) return;
+      final rate = adaptedSpeechRate(preset: _speechRatePreset, state: state);
+      unawaited(s.speechScheduler.speakText(
+        text: word.speakText,
+        locale: locale,
+        fallbackLocales: fallbacks,
+        rate: rate,
+        ipa: word.ipa,
+        onSpeakingChanged: setAudioSpeaking,
+      ));
+      return;
+    }
+    final item = _item;
+    final mode = _letterAudioModeOption;
+    if (item == null || mode == LetterAudioMode.off) return;
+    final langs = s.profile.knownLanguages.isEmpty ? const ['en'] : s.profile.knownLanguages;
+    final choice = s.speechScheduler.playLetterCompletion(
+      item: item,
+      locale: locale,
+      fallbackLocales: fallbacks,
+      mode: mode,
+      ratePreset: _speechRatePreset,
+      state: state,
+      extraWords: s.wordsFor(c.script),
+      meaningLang: langs.first,
+      onSpeakingChanged: setAudioSpeaking,
+    );
+    if (choice != null && _feedback != null) {
+      _feedback = _feedback!.withSpokenGloss(choice.inlineGloss);
+      notifyListeners();
+    }
+  }
+
   @override
   bool get busy => _busy;
 
@@ -908,6 +1046,9 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     final c = _card!;
     switch (e) {
       case InkEvent.penDown:
+        s.speechScheduler.unlockFromGesture();
+        s.speechScheduler.cancel();
+        _audioSpeaking = false;
         if (c.assistance == learning.Assistance.coverWriteCompare && !_cwcCovered) {
           _cwcCovered = true;
           notifyListeners();
@@ -1232,7 +1373,10 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
               extraMeta: {...meta, if (exp != null) 'expectedMs': exp.inMilliseconds},
             ),
           );
-          if (a.legible && identical(c, _card)) _scheduleAutoAdvance(c, ratio);
+          if (a.legible && identical(c, _card)) {
+            _playCompletionAudio(c);
+            _scheduleAutoAdvance(c, ratio);
+          }
         } else {
           // Only the first attempt counts: a retry is practice only.
           final key = _learningItem(c)?.stateKey ?? c.itemId;

@@ -86,7 +86,9 @@ class PracticePage extends StatelessWidget {
         ),
       ],
       PencilLine(
-        hide ? 'from memory  (${t.scriptName})' : '$what  (${t.scriptName})',
+        card.isDictation && hide
+            ? 'listen & write  (${t.scriptName})'
+            : (hide ? 'from memory  (${t.scriptName})' : '$what  (${t.scriptName})'),
         margin: MarginNote(t.scriptName, color: NotebookPalette.pencil),
       ),
       PageRow(
@@ -98,8 +100,8 @@ class PracticePage extends StatelessWidget {
           direction: t.direction,
           lines: [
             if (hide) _Line(recallPrompt(card), pencil: true, key: const Key('recall-prompt')),
-            if (!card.isWord) _Line(t.name, scriptCode: t.scriptCode),
-            if (t.transliteration.isNotEmpty) _Line('sounds like “${t.transliteration}”'),
+            if (!card.isWord && !(card.isDictation && hide)) _Line(t.name, scriptCode: t.scriptCode),
+            if (t.transliteration.isNotEmpty && !(card.isDictation && hide)) _Line('sounds like “${t.transliteration}”'),
             if (t.exampleWord.isNotEmpty && !hide)
               _Line(
                 t.exampleTransliteration.isEmpty ? t.exampleWord : '${t.exampleWord}  (${t.exampleTransliteration})',
@@ -109,6 +111,32 @@ class PracticePage extends StatelessWidget {
               ),
             if (t.exampleMeaning.isNotEmpty) _Line('= ${t.exampleMeaning}', pencil: true),
           ],
+        ),
+      ),
+      PageRow(
+        child: SizedBox(
+          height: m.lineSpacing,
+          child: Row(
+            children: [
+              ScribbleButton(
+                key: Key(card.isDictation ? 'dictation-replay' : 'practice-speak'),
+                label: card.isDictation ? 'listen again' : 'hear it',
+                arrow: false,
+                color: NotebookPalette.pencil,
+                onPressed: vm.speakPrompt,
+              ),
+              if (t.exampleWord.isNotEmpty && !hide) ...[
+                SizedBox(width: m.lineSpacing * 0.8),
+                ScribbleButton(
+                  key: const Key('practice-speak-example'),
+                  label: 'hear example',
+                  arrow: false,
+                  color: NotebookPalette.pencil,
+                  onPressed: vm.speakExample,
+                ),
+              ],
+            ],
+          ),
         ),
       ),
       const BlankLine(),
@@ -138,7 +166,9 @@ class _Line {
 }
 
 /// What a card that hides its model asks for, in pencil beside the "?".
-String recallPrompt(PromptCardView card) => card.isWord ? 'write this word from memory' : 'write this letter from memory';
+String recallPrompt(PromptCardView card) => card.isDictation
+    ? 'listen and write what you hear'
+    : (card.isWord ? 'write this word from memory' : 'write this letter from memory');
 
 /// The "?" of a card that hides its model: a pencilled question mark in the
 /// handwriting font, so it reads as a question, not as a missing glyph.
@@ -542,6 +572,16 @@ class _WritingPageState extends State<_WritingPage> {
                         onPressed: () => setState(() => _demoRuns++),
                       ),
                     ],
+                    if (widget.compactPrompt) ...[
+                      SizedBox(width: m.lineSpacing),
+                      ScribbleButton(
+                        key: Key(card.isDictation ? 'dictation-replay' : 'practice-speak'),
+                        label: card.isDictation ? 'listen again' : 'hear it',
+                        arrow: false,
+                        color: NotebookPalette.pencil,
+                        onPressed: vm.speakPrompt,
+                      ),
+                    ],
                     SizedBox(width: m.lineSpacing),
                     Text('${vm.done} / ${vm.planned}', key: const Key('practice-tally'), style: HandStyles.small(m)),
                   ],
@@ -622,10 +662,15 @@ class _WritingPageState extends State<_WritingPage> {
         HandStyles.script(t.scriptCode, big),
         t.direction,
         [
-          line(card.isWord ? '“${t.transliteration}”' : '${t.name}   “${t.transliteration}”', script: t.scriptCode),
+          line(
+            card.isDictation && hide
+                ? 'listen & write'
+                : (card.isWord ? '“${t.transliteration}”' : '${t.name}   “${t.transliteration}”'),
+            script: card.isDictation && hide ? null : t.scriptCode,
+          ),
           line(
             [
-              if (hide) 'from memory',
+              if (hide && !card.isDictation) 'from memory',
               if (t.exampleWord.isNotEmpty && !hide) t.exampleWord,
               if (t.exampleTransliteration.isNotEmpty && !hide) '(${t.exampleTransliteration})',
               if (t.exampleMeaning.isNotEmpty) '= ${t.exampleMeaning}',
@@ -931,6 +976,14 @@ class _Feedback extends StatelessWidget {
                               for (final (i, h) in fb.hints.take(2).indexed) ...[
                                 if (i > 0) SizedBox(width: m.lineSpacing * 0.6),
                                 PenNote(h.text, key: Key('feedback-note-$i'), tone: h.tone, circled: true),
+                              ],
+                              if (fb.spokenGloss != null && fb.spokenGloss!.isNotEmpty) ...[
+                                if (fb.hints.isNotEmpty) SizedBox(width: m.lineSpacing * 0.6),
+                                Text(
+                                  fb.spokenGloss!,
+                                  key: const Key('feedback-spoken-gloss'),
+                                  style: HandStyles.small(m, color: NotebookPalette.pencil),
+                                ),
                               ],
                             ],
                           ),

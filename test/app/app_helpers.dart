@@ -6,6 +6,7 @@ import 'package:escriba/app/real_view_models.dart';
 import 'package:escriba/app/script_info.dart';
 import 'package:escriba/app/services.dart';
 import 'package:escriba/app/view_models.dart';
+import 'package:escriba/audio/audio.dart';
 import 'package:escriba/content/catalog.dart';
 import 'package:escriba/grading/grading_core.dart';
 import 'package:escriba/learning/learning.dart' as learning;
@@ -111,6 +112,7 @@ Future<AppServices> testServices({
   Repository? repo,
   bool persistent = true,
   RefFinder? refFinder,
+  SpeechService? speech,
   bool placed = true,
 }) async {
   installScriptFonts();
@@ -135,6 +137,7 @@ Future<AppServices> testServices({
     estimateWord: ({required strokes, required frame, required word, required style, styleKey, script}) =>
         g.estimate(strokes: strokes, frame: frame, glyph: word, style: style, styleKey: styleKey, script: script),
     refs: refFinder ?? (glyph, sets) async => refs[glyph],
+    speech: speech,
   );
 }
 

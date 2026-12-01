@@ -37,6 +37,10 @@ enum CardPurpose {
   closing,
 }
 
+/// Knowledge facet tested by a card (multi-facet FSRS: form, audio dictation,
+/// meaning-to-write without transliteration, or reading/recognition).
+enum CardFacet { form, dictation, meaningToWrite, reading }
+
 /// One prompt card the session presents.
 class Card {
   const Card({
@@ -48,6 +52,7 @@ class Card {
     this.isClosing = false,
     this.purpose = CardPurpose.ladder,
     this.isWord = false,
+    this.facet = CardFacet.form,
   });
 
   final String itemId;
@@ -66,6 +71,12 @@ class Card {
 
   /// The item is a word (the learner writes several glyphs).
   final bool isWord;
+
+  /// Which facet of the item is tested on this card.
+  final CardFacet facet;
+
+  /// Audio-only dictation recall card (plays spoken word/sound, hides glyph & translit).
+  bool get isDictation => facet == CardFacet.dictation;
 
   /// A placement or probe-first card: written unaided, with an "I don't
   /// know this one" way out.

@@ -200,6 +200,7 @@ class PromptCardView {
     this.knownScriptName = 'Latin',
     this.isWord = false,
     this.isProbe = false,
+    this.isDictation = false,
     this.showKnownSlot = false,
     this.knownReference = KnownReferenceMode.full,
   });
@@ -217,6 +218,10 @@ class PromptCardView {
   /// this one" offered.
   final bool isProbe;
 
+  /// Audio-only dictation recall card: plays spoken word/sound on show, hides
+  /// both target glyph and transliteration, and offers replay + meaning gloss.
+  final bool isDictation;
+
   /// False after baseline calibration: collapses the ungraded known-script
   /// writing slot so the writing area belongs to the target script.
   final bool showKnownSlot;
@@ -227,7 +232,7 @@ class PromptCardView {
 
   /// Recall: the target is written from its name, sound and meaning, so
   /// the page hides its model until the attempt is checked.
-  bool get hidesModel => level == AssistanceLevel.recall;
+  bool get hidesModel => level == AssistanceLevel.recall || isDictation;
 }
 
 /// One target script on the "where do you start?" page.
@@ -472,6 +477,7 @@ class AttemptFeedbackView {
     FeedbackTone? verdictTone,
     FeedbackTone? paceTone,
     this.highlight,
+    this.spokenGloss,
   }) : verdictTone = verdictTone ?? (legible ? FeedbackTone.good : FeedbackTone.problem),
        paceTone = paceTone ?? FeedbackTone.good;
 
@@ -499,6 +505,10 @@ class AttemptFeedbackView {
   /// on it (null: nothing to show).
   final InkHighlightView? highlight;
 
+  /// Subtle inline pencil gloss for the rotating sample word played on a
+  /// legible single-letter completion (e.g. `بيت · bayt · house`).
+  final String? spokenGloss;
+
   AttemptFeedbackView withHighlight(InkHighlightView? h) => AttemptFeedbackView(
     legible: legible,
     hints: hints,
@@ -507,6 +517,18 @@ class AttemptFeedbackView {
     verdictTone: verdictTone,
     paceTone: paceTone,
     highlight: h,
+    spokenGloss: spokenGloss,
+  );
+
+  AttemptFeedbackView withSpokenGloss(String? gloss) => AttemptFeedbackView(
+    legible: legible,
+    hints: hints,
+    paceRatio: paceRatio,
+    paceNote: paceNote,
+    verdictTone: verdictTone,
+    paceTone: paceTone,
+    highlight: highlight,
+    spokenGloss: gloss,
   );
 
   /// The verdict word in the verdict's tone.
@@ -634,6 +656,12 @@ abstract interface class PracticeViewModel implements Listenable {
 
   /// Cancels any pending auto-advance (e.g. when inspecting model or rating).
   void cancelAutoAdvance();
+
+  /// Plays pronunciation audio for the current target letter/word/dictation.
+  void speakPrompt();
+
+  /// Plays pronunciation audio for the current prompt's example word.
+  void speakExample();
 
   /// Live snapshot for the Quick Settings sheet.
   QuickSettingsView get quickSettings;

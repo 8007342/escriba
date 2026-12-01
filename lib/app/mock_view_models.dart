@@ -101,6 +101,12 @@ class MockPractice extends ChangeNotifier implements PracticeViewModel {
   void cancelAutoAdvance() {}
 
   @override
+  void speakPrompt() {}
+
+  @override
+  void speakExample() {}
+
+  @override
   QuickSettingsView get quickSettings => QuickSettingsView(
     ttsMuted: _ttsMuted,
     autoSpeakWords: _autoSpeakWords,

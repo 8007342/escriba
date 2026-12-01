@@ -24,10 +24,10 @@ Each group is designed to land cleanly on a `work/<slug>` branch into `integrati
 - [x] 3.4 Add `cognateOf[]` tags (relative to `en/fr/es`), `ipa`, concise `etymology`/`morphology`, cross-script `cognateGroup` links (Semitic, Sino-Xenic, Indo-European, Wanderwörter), and starter `formsInContext` + Tiers 6–7 survival micro-phrases & idioms; validate every pack in CI tests
 
 ## Group 4 — Browser-Side Offline Multilingual TTS (`lib/audio/`)
-- [ ] 4.1 Implement pure-Dart `SpeechService` interface, deterministic test stub, and `SpeechScheduler` (strict flush-and-kill with 20 ms fade, `N+1` lookahead prefetch, velocity-aware cadence gating, rotating single-letter sample-word selector)
-- [ ] 4.2 Implement `web/workers/tts_worker.js` + `lib/audio/speech_web.dart` running lazy-downloaded per-language **Piper ONNX/WASM** voices cached in OPFS (defaulting to small `low` voices `<25 MiB`, with optional direct Hugging Face client download for `medium` voices, sharing `onnxruntime-web`), with zero-download **Web Speech API** immediate fallback (matching `voice.lang`, iOS gesture unlock, `<180`-char chunking)
-- [ ] 4.3 Wire single-letter rotating sample-word playback (with subtle inline gloss + auto-advance after audio finishes), word/phrase auto-pronunciation, tap-to-speak doodles across Practice & Alphabets, and Quick Settings audio controls
-- [ ] 4.4 Add **Audio-Only Dictation** recall cards (audio + optional meaning, hiding glyph & transliteration) and verify end-to-end with tests
+- [x] 4.1 Implement pure-Dart `SpeechService` interface, deterministic test stub, and `SpeechScheduler` (strict flush-and-kill with 20 ms fade, `N+1` lookahead prefetch, velocity-aware cadence gating, rotating single-letter sample-word selector)
+- [x] 4.2 Implement `web/workers/tts_worker.js` + `lib/audio/speech_web.dart` running lazy-downloaded per-language **Piper ONNX/WASM** voices cached in OPFS (defaulting to small `low` voices `<25 MiB`, with optional direct Hugging Face client download for `medium` voices, sharing `onnxruntime-web`), with zero-download **Web Speech API** immediate fallback (matching `voice.lang`, iOS gesture unlock, `<180`-char chunking)
+- [x] 4.3 Wire single-letter rotating sample-word playback (with subtle inline gloss + auto-advance after audio finishes), word/phrase auto-pronunciation, tap-to-speak doodles across Practice & Alphabets, and Quick Settings audio controls
+- [x] 4.4 Add **Audio-Only Dictation** recall cards (audio + optional meaning, hiding glyph & transliteration) and verify end-to-end with tests
 
 ## Group 5 — Language Launchpad: Multi-Facet FSRS, Organic Enrichment & Polyglot Echoes
 - [ ] 5.1 Migrate storage schema v1 → v2 additively (preserving all existing progress) to support per-item multi-facet FSRS cards (`form`, `dictation`, `meaningToWrite`, `reading`) and per-script preferences
