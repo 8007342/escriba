@@ -7,7 +7,7 @@ Adds local, browser-side text-to-speech and phonological reinforcement to Escrib
 ## ADDED Requirements
 
 ### Requirement: Local Piper ONNX/WASM primary synthesis
-Escriba SHALL provide a pure-Dart `SpeechService` interface (with a deterministic VM test stub) backed on web by lazy-downloaded per-language **Piper ONNX/WASM** neural voices cached in OPFS, sharing the `onnxruntime-web` worker runtime. All synthesis SHALL execute locally on the device.
+Escriba SHALL provide a pure-Dart `SpeechService` interface (with a deterministic VM test stub) backed on web by lazy-downloaded per-language **Piper ONNX/WASM** neural voices cached in OPFS (sharing `onnxruntime-web`), defaulting to small `low` voices (`<25 MiB`) with optional direct Hugging Face client download of larger `medium` voices. All synthesis SHALL execute locally on the device.
 
 #### Scenario: Offline pronunciation after voice cache
 - **WHEN** a learner has practiced Arabic with its Piper voice cached in OPFS and goes offline

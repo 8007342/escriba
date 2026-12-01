@@ -74,12 +74,12 @@ Once a learner acquires words sharing a productive root or grammatical pattern, 
 - **WHEN** a learner has acquired Arabic letters for كتب and unlocks morphological mini-lines
 - **THEN** Practice presents a ruled line stepping through related forms such as كتب → كتاب → مكتب with concise glosses and audio
 
-### Requirement: Notebook cloze sentences and margin-circle reading
-At Tiers 6–7 (`phrases`, `sentences`), Practice SHALL support cloze fill-in-the-blank sentences where the learner handwrites a missing target word directly onto a ruled blank line, and SHALL allow circling an unfamiliar word on short reading texts to trigger TTS pronunciation and a handwritten margin gloss (IPA, origin, meaning).
+### Requirement: Notebook cloze sentences, illustrated scenes, and margin-circle reading
+At Tiers 6–8 (`phrases`, `sentences`, `shortParagraphs`), Practice SHALL support cloze fill-in-the-blank sentences (including curated illustrated scenes such as Tlatoani & Macron scenes with questions about the scene) scaling organically from one short blank to deeper sentences with longer words or multiple blanks at once. Circling an unfamiliar word on reading texts SHALL trigger TTS pronunciation and a handwritten margin gloss.
 
-#### Scenario: Cloze sentence graded on the blank word
-- **WHEN** a Russian sentence card displays `"Я пью ____"` with the cue `"coffee"`
-- **THEN** the learner handwrites кофе in the blank line and the grader evaluates the handwritten word in context
+#### Scenario: Cloze sentence scales from one word to multiple blanks
+- **WHEN** a learner advances in fluency from early phrases to deeper sentence cloze cards
+- **THEN** cards progress from a single missing word (`"Я пью ____"`) to richer illustrated scene sentences requesting longer words or multiple missing words in sequence
 
 #### Scenario: Circling an unfamiliar word in a reading sentence
 - **WHEN** a learner circles an unfamiliar word in a Tier 7 text with their stylus
