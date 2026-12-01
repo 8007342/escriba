@@ -5,26 +5,29 @@ import 'package:flutter/painting.dart';
 import 'assessment.dart';
 import 'config.dart';
 import 'geometry/geometry.dart';
+import 'highlight.dart';
 import 'input.dart';
+import 'neural_recognizer.dart';
 import 'render/reference_renderer.dart';
 import 'stage0.dart';
 
 /// Grades a written word against the font rendering of the whole word
-/// (design D12): stage 0 over the word's frame (size, placement, overall
-/// shape), then stage 0 again in square windows that slide along the word
-/// at half a window's step, so every letter is checked at about the
-/// resolution of a single-glyph card. Before windowing, the ink is
-/// stretched horizontally onto the reference's extent (handwriting is
-/// rarely exactly as wide as the font). The word is legible when the whole
-/// and every window with reference ink are legible.
+/// (design D12) and, when [neural] is present, CTC sequence alignment along
+/// the writing direction (handling connected Arabic ligatures, Devanagari
+/// headlines, Russian cursive, and uneven spacing).
 ///
-/// No confusables and no stroke order are graded for words.
+/// Failed words always populate [Assessment.highlight] highlighting ONLY the
+/// problematic character span(s) in the learner's writing-slot coordinates.
 class WordGrader {
-  WordGrader({ReferenceMaskRenderer? renderer, this.config = const GradingConfig()})
-      : renderer = renderer ?? ReferenceMaskRenderer();
+  WordGrader({
+    ReferenceMaskRenderer? renderer,
+    this.config = const GradingConfig(),
+    this.neural,
+  }) : renderer = renderer ?? ReferenceMaskRenderer();
 
   final ReferenceMaskRenderer renderer;
   final GradingConfig config;
+  final NeuralRecognizer? neural;
 
   Future<Assessment> grade({
     required List<GradingStroke> strokes,
@@ -33,11 +36,24 @@ class WordGrader {
     required TextStyle style,
     String? styleKey,
     String? script,
+    bool rtl = false,
   }) async {
     final verifier = Stage0Verifier(config);
     final whole = await renderer.render(word, style, frame, styleKey: styleKey);
     final overall = verifier.assess(strokes, frame, whole, const [], script: script);
     if (overall.feedbackKeys.contains(FeedbackKeys.tooLittleInk) || whole.isEmpty) return overall;
+
+    // Run neural CTC alignment when available (handles connected cursive/ligatures).
+    RecognitionResult? ctc;
+    if (neural != null && script != null) {
+      ctc = await neural!.recognizeWord(
+        script: script,
+        strokes: strokes,
+        frame: frame,
+        expectedWord: word,
+        rtl: rtl,
+      );
+    }
 
     final m = GridMapping(frame);
     final ref = _xExtent(whole.mask);
@@ -47,7 +63,37 @@ class WordGrader {
     if (pts.isEmpty) return overall;
     final ix0 = pts.map((p) => p.x).reduce(math.min), ix1 = pts.map((p) => p.x).reduce(math.max);
     final side = frame.box.height;
-    if (rx1 - rx0 <= side * 1.1 || ix1 - ix0 < 1) return overall;
+
+    final ctcStrongPass =
+        ctc != null && ctc.spans.isNotEmpty && ctc.spans.every((sp) => sp.matched) && ctc.confidence >= 0.75;
+
+    if (rx1 - rx0 <= side * 1.1 || ix1 - ix0 < 1) {
+      if (!overall.legible && ctcStrongPass) {
+        return Assessment(
+          legible: true,
+          scores: Stage0Scores(
+            shape: ctc.confidence,
+            proportion: overall.scores.proportion,
+            position: overall.scores.position,
+            coverage: overall.scores.coverage,
+            extraInk: overall.scores.extraInk,
+            iou: overall.scores.iou,
+            match: ctc.confidence,
+          ),
+          feedbackKeys: const [],
+          highlight: InkHighlight.none,
+        );
+      }
+      if (!overall.legible) {
+        return Assessment(
+          legible: false,
+          scores: overall.scores,
+          feedbackKeys: overall.feedbackKeys,
+          highlight: _highlightFromSpans(strokes, ctc?.spans ?? const [], fallbackX0: ix0, fallbackX1: ix1),
+        );
+      }
+      return overall;
+    }
 
     final k = (rx1 - rx0) / (ix1 - ix0);
     final stretched = [
@@ -60,7 +106,7 @@ class WordGrader {
     final step = side / 2;
     final from = rx0 - side * 0.25, to = rx1 + side * 0.25;
     final n = math.max(1, ((to - from - side) / step).ceil() + 1);
-    final windows = <Assessment>[];
+    final windows = <(Assessment, double, double)>[];
     for (var i = 0; i < n; i++) {
       final x = n == 1 ? from : from + (to - from - side) * i / (n - 1);
       final wf = GradingFrame(
@@ -71,14 +117,43 @@ class WordGrader {
       final r = await renderer.render(word, style, wf, styleKey: styleKey, layoutBox: frame.box);
       if (_pixels(r.mask) < 12) continue;
       final clipped = _clip(stretched, x - side * 0.02, x + side * 1.02);
-      windows.add(verifier.assess(clipped, wf, r, const [], script: script));
+      final assessed = verifier.assess(clipped, wf, r, const [], script: script);
+      // Map window x-range back to learner's unstretched ink coordinates.
+      final origX0 = ix0 + (x - rx0) / k;
+      final origX1 = ix0 + (x + side - rx0) / k;
+      windows.add((assessed, origX0, origX1));
     }
-    final failed = windows.where((w) => !w.legible).toList();
-    final legible = overall.legible && failed.isEmpty;
-    final match = windows.isEmpty
-        ? overall.scores.match
-        : math.min(overall.scores.match, windows.map((w) => w.scores.match).reduce((a, b) => a + b) / windows.length);
+    final failed = windows.where((w) => !w.$1.legible).toList();
+    final legible = ctcStrongPass || (overall.legible && failed.isEmpty);
+    final match = ctcStrongPass
+        ? math.max(overall.scores.match, ctc.confidence)
+        : (windows.isEmpty
+            ? overall.scores.match
+            : math.min(
+                overall.scores.match,
+                windows.map((w) => w.$1.scores.match).reduce((a, b) => a + b) / windows.length,
+              ));
     final s = overall.scores;
+
+    // Build per-character error highlight on failed words (prefer CTC character
+    // spans; fall back to failed window x-ranges in learner ink coordinates).
+    InkHighlight highlight = InkHighlight.none;
+    if (!legible) {
+      if (ctc != null && ctc.spans.any((sp) => !sp.matched)) {
+        highlight = _highlightFromSpans(strokes, ctc.spans, fallbackX0: ix0, fallbackX1: ix1);
+      } else if (failed.isNotEmpty) {
+        final extra = <List<P2>>[];
+        for (final fw in failed) {
+          for (final clipped in _clip(strokes, fw.$2, fw.$3)) {
+            if (clipped.points.length >= 2) {
+              extra.add([for (final p in clipped.points) P2(p.x, p.y)]);
+            }
+          }
+        }
+        highlight = InkHighlight(extra: extra);
+      }
+    }
+
     return Assessment(
       legible: legible,
       scores: Stage0Scores(
@@ -90,10 +165,42 @@ class WordGrader {
         iou: s.iou,
         match: match,
       ),
-      feedbackKeys: [
-        ...{...overall.feedbackKeys, if (failed.isNotEmpty) ...failed.first.feedbackKeys},
-      ].take(config.maxFeedback).toList(),
+      feedbackKeys: legible
+          ? const []
+          : [
+              ...{...overall.feedbackKeys, if (failed.isNotEmpty) ...failed.first.$1.feedbackKeys},
+            ].take(config.maxFeedback).toList(),
+      highlight: highlight,
     );
+  }
+
+  /// Extracts learner ink strokes falling inside mismatched CTC character spans
+  /// so only the problematic character region(s) are highlighted.
+  static InkHighlight _highlightFromSpans(
+    List<GradingStroke> strokes,
+    List<CharAlignmentSpan> spans, {
+    required double fallbackX0,
+    required double fallbackX1,
+  }) {
+    final bad = spans.where((sp) => !sp.matched).toList();
+    final extra = <List<P2>>[];
+    if (bad.isNotEmpty) {
+      for (final sp in bad) {
+        for (final clipped in _clip(strokes, sp.xStart, sp.xEnd)) {
+          if (clipped.points.length >= 2) {
+            extra.add([for (final p in clipped.points) P2(p.x, p.y)]);
+          }
+        }
+      }
+    }
+    if (extra.isEmpty) {
+      for (final clipped in _clip(strokes, fallbackX0, fallbackX1)) {
+        if (clipped.points.length >= 2) {
+          extra.add([for (final p in clipped.points) P2(p.x, p.y)]);
+        }
+      }
+    }
+    return InkHighlight(extra: extra);
   }
 
   static (int, int)? _xExtent(Mask m) {

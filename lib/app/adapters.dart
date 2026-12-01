@@ -6,6 +6,7 @@ library;
 import 'dart:math' as math;
 
 import '../content/catalog.dart';
+import '../content/enrichment.dart';
 import '../content/model.dart';
 import '../grading/assessment.dart';
 import '../grading/input.dart';
@@ -85,9 +86,23 @@ List<learning.LearningItem> learningItemsFor(Catalog catalog, String scriptId) {
 // ------------------------------------------------------------ words
 
 /// A word the learner can be asked to write: the planner's item plus what
-/// the card shows.
+/// the card shows, speaks, and progressively reveals as mastery climbs.
 class WordEntry {
-  const WordEntry({required this.item, required this.text, required this.translit, required this.meanings});
+  const WordEntry({
+    required this.item,
+    required this.text,
+    required this.translit,
+    required this.meanings,
+    this.ttsText,
+    this.ipa,
+    this.etymology,
+    this.morphology,
+    this.cognateGroup,
+    this.cognateOf = const [],
+    this.examples = const [],
+    this.idioms = const [],
+    this.domainId,
+  });
 
   final learning.LearningItem item;
 
@@ -99,6 +114,46 @@ class WordEntry {
 
   /// Meaning per known language.
   final Map<String, String> meanings;
+
+  /// TTS-accurate string (Arabic vocalized harakat, Hebrew pointed niqqud,
+  /// stressed Russian U+0301, Japanese kana).
+  final String? ttsText;
+  final String? ipa;
+  final String? etymology;
+  final String? morphology;
+  final String? cognateGroup;
+  final List<String> cognateOf;
+  final List<UsageNote> examples;
+  final List<UsageNote> idioms;
+  final String? domainId;
+
+  String get speakText => (ttsText != null && ttsText!.isNotEmpty) ? ttsText! : text;
+}
+
+// Standard Hangul compatibility jamo tables for algorithmic Unicode syllable
+// decomposition: 0xAC00 + (L * 21 + V) * 28 + T.
+const _hangulLead = [
+  'ㄱ', 'ㄲ', 'ㄴ', 'ㄷ', 'ㄸ', 'ㄹ', 'ㅁ', 'ㅂ', 'ㅃ', 'ㅅ', 'ㅆ', 'ㅇ', 'ㅈ', 'ㅉ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ',
+];
+const _hangulVowel = [
+  'ㅏ', 'ㅐ', 'ㅑ', 'ㅒ', 'ㅓ', 'ㅔ', 'ㅕ', 'ㅖ', 'ㅗ', 'ㅘ', 'ㅙ', 'ㅚ', 'ㅛ', 'ㅜ', 'ㅝ', 'ㅞ', 'ㅟ', 'ㅠ', 'ㅡ', 'ㅢ', 'ㅣ',
+];
+const _hangulTail = <List<String>>[
+  [],
+  ['ㄱ'], ['ㄲ'], ['ㄱ', 'ㅅ'], ['ㄴ'], ['ㄴ', 'ㅈ'], ['ㄴ', 'ㅎ'], ['ㄷ'], ['ㄹ'],
+  ['ㄹ', 'ㄱ'], ['ㄹ', 'ㅁ'], ['ㄹ', 'ㅂ'], ['ㄹ', 'ㅅ'], ['ㄹ', 'ㅌ'], ['ㄹ', 'ㅍ'], ['ㄹ', 'ㅎ'],
+  ['ㅁ'], ['ㅂ'], ['ㅂ', 'ㅅ'], ['ㅅ'], ['ㅆ'], ['ㅇ'], ['ㅈ'], ['ㅊ'], ['ㅋ'], ['ㅌ'], ['ㅍ'], ['ㅎ'],
+];
+
+/// Decomposes a precomposed Hangul syllable rune (`U+AC00..U+D7A3`) into its
+/// constituent compatibility jamo (`ㄱ..ㅎ`, `ㅏ..ㅣ`). Returns null for non-Hangul runes.
+List<String>? decomposeHangulSyllable(int rune) {
+  if (rune < 0xAC00 || rune > 0xD7A3) return null;
+  final idx = rune - 0xAC00;
+  final l = idx ~/ (21 * 28);
+  final v = (idx % (21 * 28)) ~/ 28;
+  final t = idx % 28;
+  return [_hangulLead[l], _hangulVowel[v], ..._hangulTail[t]];
 }
 
 /// Language keys of a target script in the domains pack: spellings key,
@@ -118,10 +173,11 @@ class WordEntry {
 String? _str(Object? v) => v is String && v.isNotEmpty ? v : null;
 
 /// Splits [text] into the state keys of [letters] (greedy longest match
-/// over each item's glyph, forms and variants; spaces are skipped). Null
-/// when a part of the word is not a letter the script teaches, so every
-/// word offered is spelled only with teachable letters.
-List<String>? spellWith(String text, Map<String, String> letters, int longest) {
+/// over each item's glyph, forms and variants; spaces are skipped). For Hangul
+/// syllables not listed as standalone starter blocks, decomposes algorithmically
+/// into constituent jamo so all Korean domain words unlock as soon as their jamo
+/// are acquired. Returns null when any part is unteachable.
+List<String>? spellWith(String text, Map<String, String> letters, int longest, {bool decomposeHangul = false}) {
   final runes = text.runes.toList();
   final out = <String>[];
   var i = 0;
@@ -140,19 +196,47 @@ List<String>? spellWith(String text, Map<String, String> letters, int longest) {
         break;
       }
     }
-    if (key == null) return null;
-    out.add(key);
-    i += len;
+    if (key != null) {
+      out.add(key);
+      i += len;
+      continue;
+    }
+    if (decomposeHangul) {
+      final jamo = decomposeHangulSyllable(runes[i]);
+      if (jamo != null) {
+        final jkeys = <String>[];
+        var ok = true;
+        for (final j in jamo) {
+          final jk = letters[j];
+          if (jk == null) {
+            ok = false;
+            break;
+          }
+          jkeys.add(jk);
+        }
+        if (ok && jkeys.isNotEmpty) {
+          out.addAll(jkeys);
+          i++;
+          continue;
+        }
+      }
+    }
+    return null;
   }
   return out.isEmpty ? null : out;
 }
 
 /// Words for practice in [scriptId], from the domains pack (short words,
-/// then domain words, the learner's [interests] first) and the letters'
-/// example words; only words made entirely of the script's letters (2–7 of
-/// them), shortest first. Ids are `word.<script>.<text>`.
-List<WordEntry> wordEntriesFor(Catalog catalog, String scriptId, List<learning.LearningItem> letters,
-    {List<String> interests = const []}) {
+/// then domain words, cognates and the learner's [interests] first) and the
+/// letters' example words; only words made entirely of the script's letters
+/// (2–7 characters/syllables), shortest first. Ids are `word.<script>.<text>`.
+List<WordEntry> wordEntriesFor(
+  Catalog catalog,
+  String scriptId,
+  List<learning.LearningItem> letters, {
+  List<String> interests = const [],
+  List<String> knownLanguages = const ['en', 'fr', 'es'],
+}) {
   final keyOf = <String, String>{};
   var longest = 1;
   for (final l in letters) {
@@ -166,27 +250,60 @@ List<WordEntry> wordEntriesFor(Catalog catalog, String scriptId, List<learning.L
   }
   if (keyOf.isEmpty) return const [];
   final strokesOf = {for (final l in letters) l.stateKey: l.strokeCount};
+  final enrich = catalog.enrichment;
   final out = <WordEntry>[];
   final seen = <String>{};
   var source = 0;
-  void add(String? text, String? translit, Map<String, String> meanings, {int bonus = 0}) {
+  final isHangul = scriptId == 'hang';
+
+  void add(
+    String? text,
+    String? translit,
+    Map<String, String> meanings, {
+    int bonus = 0,
+    String? ttsText,
+    String? domainId,
+    List<String> cognateOf = const [],
+  }) {
     source++;
     if (text == null || !seen.add(text)) return;
-    final parts = spellWith(text, keyOf, longest);
-    if (parts == null || parts.length < 2 || parts.length > 7) return;
+    final parts = spellWith(text, keyOf, longest, decomposeHangul: isHangul);
+    if (parts == null) return;
+    final unitCount = isHangul ? text.runes.where((r) => r != 0x20).length : parts.length;
+    if (unitCount < 2 || unitCount > 7) return;
+    final components = parts.length <= 7 ? parts : parts.toSet().toList();
+    if (components.length < 2 || components.length > 7) return;
+    final meta = enrich.wordFor(scriptId, text);
+    final cogGroup = meta?.cognateGroup ?? enrich.cognateGroupFor(scriptId, text)?.id;
+    final cogs = {
+      ...cognateOf,
+      ...?meta?.cognateOf,
+      if (cogGroup != null && enrich.cognateGroups[cogGroup]?.entries.containsKey('latn') == true) ...knownLanguages,
+    }.toList();
+    final isCognateBridge = cogs.any(knownLanguages.contains);
+    final cognateRank = isCognateBridge ? 0 : 10000;
     final id = 'word.$scriptId.$text';
     out.add(WordEntry(
       item: learning.LearningItem(
         id: id,
         script: scriptId,
         strokeCount: parts.fold(0, (a, k) => a + (strokesOf[k] ?? 2)),
-        order: parts.length * 10000 + bonus + source,
-        components: parts,
+        order: components.length * 100000 + cognateRank + bonus + source,
+        components: components,
         text: text,
       ),
       text: text,
       translit: translit ?? '',
       meanings: meanings,
+      ttsText: meta?.ttsText ?? ttsText,
+      ipa: meta?.ipa,
+      etymology: meta?.etymology,
+      morphology: meta?.morphology,
+      cognateGroup: cogGroup,
+      cognateOf: cogs,
+      examples: meta?.examples ?? const [],
+      idioms: meta?.idioms ?? const [],
+      domainId: domainId,
     ));
   }
 
@@ -196,8 +313,9 @@ List<WordEntry> wordEntriesFor(Catalog catalog, String scriptId, List<learning.L
     for (final w in d.shortWords[keys.short] ?? const <Map<String, Object?>>[]) {
       final meaning = {for (final e in ((w['meaning'] as Map?) ?? const {}).entries) '${e.key}': '${e.value}'};
       final tr = _str(w['translit']) ?? _str(w['romanized']) ?? _str(w['pinyin']) ?? _str(w['romaji']);
+      final tts = _str(w['ttsText']) ?? _str(w['vocalized']) ?? _str(w['pointed']) ?? _str(w['stressed']) ?? _str(w['kana']);
       for (final f in keys.shortText) {
-        add(_str(w[f]), tr, meaning);
+        add(_str(w[f]), tr, meaning, ttsText: tts);
       }
     }
     final ordered = [...d.domains]..sort((a, b) => (interests.contains(a.id) ? 0 : 1).compareTo(interests.contains(b.id) ? 0 : 1));
@@ -207,15 +325,18 @@ List<WordEntry> wordEntriesFor(Catalog catalog, String scriptId, List<learning.L
         final sp = w.spellings[keys.spelling];
         if (sp == null) continue;
         final tr = _str(sp['translit']) ?? _str(sp['romanized']) ?? _str(sp['pinyin']) ?? _str(sp['romaji']);
-        add(_str(sp['text']), tr, w.meanings, bonus: bonus);
-        if (scriptId == 'jpan') add(_str(sp['kana']), tr, w.meanings, bonus: bonus);
+        final tts = _str(sp['ttsText']) ?? _str(sp['vocalized']) ?? _str(sp['pointed']) ?? _str(sp['stressed']) ?? _str(sp['kana']);
+        add(_str(sp['text']), tr, w.meanings, bonus: bonus, ttsText: tts, domainId: dom.id);
+        if (scriptId == 'jpan') {
+          add(_str(sp['kana']), tr, w.meanings, bonus: bonus, ttsText: _str(sp['kana']), domainId: dom.id);
+        }
       }
     }
   }
   for (final l in letters) {
     final it = catalog.item(l.id);
     for (final e in it?.examples ?? const <Example>[]) {
-      add(e.text, e.translit ?? e.reading, e.meanings, bonus: 8000);
+      add(e.text, e.translit ?? e.reading, e.meanings, bonus: 8000, ttsText: e.speakText, cognateOf: e.cognateOf);
     }
   }
   out.sort((a, b) => a.item.order.compareTo(b.item.order));
@@ -278,6 +399,9 @@ learning.AttemptOutcome attemptOutcome(
   required Assistance level,
   required Duration duration,
   required DateTime at,
+  int? initiationLatencyMs,
+  double? rhythmVariance,
+  double? smoothness,
 }) {
   final s = a.scores;
   // Shape score: stage-0 match, with stroke shape folded in when graded.
@@ -293,6 +417,9 @@ learning.AttemptOutcome attemptOutcome(
     orderCorrect: o == null ? null : o.countOk && o.orderErrors.isEmpty && o.directionErrors.isEmpty,
     duration: duration,
     at: at,
+    initiationLatencyMs: initiationLatencyMs,
+    rhythmVariance: rhythmVariance,
+    smoothness: smoothness,
   );
 }
 

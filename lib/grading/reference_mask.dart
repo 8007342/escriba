@@ -55,12 +55,18 @@ class ReferenceMask {
     GradingFrame frame, {
     double strokeWidth = 3,
     String styleKey = 'strokes',
+    bool cellSpace = false,
   }) {
     final m = GridMapping(frame);
     final emTop = frame.baselineY - 0.88 * frame.unit;
     final lines = [
       for (final s in medians)
-        [for (final p in s) m.toGrid(frame.box.centerX + (p.x - 0.5) * frame.unit, emTop + p.y * frame.unit)],
+        [
+          for (final p in s)
+            cellSpace
+                ? m.toGrid(frame.box.left + p.x * frame.box.width, frame.box.top + p.y * frame.box.height)
+                : m.toGrid(frame.box.centerX + (p.x - 0.5) * frame.unit, emTop + p.y * frame.unit),
+        ],
     ];
     final hiLines = [
       for (final s in lines) [for (final p in s) p * kHiResFactor.toDouble()],

@@ -10,12 +10,12 @@ import 'helpers.dart';
 void main() {
   setUpAll(loadUiFonts);
 
-  testWidgets('Practice: Latin B → Cyrillic Б card with two labelled slots', (tester) async {
+  testWidgets('Practice: Latin B → Cyrillic Б card with collapsed known slot', (tester) async {
     await pumpApp(tester, const Size(1366, 1024));
     expect(find.text('B · bé · be'), findsOneWidget);
     expect(find.text('Б'), findsWidgets);
     expect(find.text('бэ (be)'), findsOneWidget);
-    expect(find.byKey(const Key('slot-known')), findsOneWidget);
+    expect(find.byKey(const Key('slot-known')), findsNothing);
     expect(find.byKey(const Key('slot-target')), findsOneWidget);
     expect(find.byKey(const Key('assistance-level')), findsOneWidget);
     expect(find.textContaining('(Cyrillic)'), findsWidgets);
@@ -36,7 +36,7 @@ void main() {
   testWidgets('Practice portrait: prompt on top, writing below', (tester) async {
     await pumpApp(tester, const Size(360, 640));
     final target = tester.getRect(find.byKey(const Key('target-glyph')));
-    final slot = tester.getRect(find.byKey(const Key('slot-known')));
+    final slot = tester.getRect(find.byKey(const Key('slot-target')));
     expect(target.bottom, lessThanOrEqualTo(slot.top));
   });
 

@@ -134,7 +134,7 @@ void main() {
       expect(t.scriptIds, {'hant'});
       expect(catalog.counterpartOf(s), same(t));
       expect(catalog.counterpartOf(t), same(s));
-      expect(t.examples.single.text, '學校');
+      expect(t.examples.first.text, '學校');
     });
 
     test('kanji link to Han items', () {

@@ -12,6 +12,7 @@ import 'page_flip.dart';
 import 'paper_page.dart';
 import 'paper_painter.dart';
 import 'pages/pages.dart';
+import 'pages/quick_settings_sheet.dart';
 import 'spiral_painter.dart';
 
 /// Geometry of the notebook for one screen size.
@@ -122,16 +123,39 @@ class Notebook extends StatefulWidget {
 /// pages ([PracticeLeaf.now] for every other section).
 typedef NotebookPlace = ({Section section, PracticeLeaf leaf});
 
-class NotebookState extends State<Notebook> with SingleTickerProviderStateMixin {
+class NotebookState extends State<Notebook> with TickerProviderStateMixin {
   late Section _section = widget.initial;
   PracticeLeaf _leaf = PracticeLeaf.now;
   NotebookPlace? _from;
   bool _forward = true;
+  bool _quickOpen = false;
 
   late final AnimationController _flip = AnimationController(vsync: this, duration: const Duration(milliseconds: 700))
     ..addStatusListener((s) {
       if (s == AnimationStatus.completed) setState(() => _from = null);
     });
+
+  late final AnimationController _quickAnim = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 260),
+  );
+
+  bool get quickSettingsOpen => _quickOpen;
+
+  /// Opens or closes the half-unrolled Quick Settings sheet over the notepad.
+  void toggleQuickSettings([bool? open]) {
+    final next = open ?? !_quickOpen;
+    if (next == _quickOpen) return;
+    setState(() => _quickOpen = next);
+    if (reduceMotion(context)) {
+      _quickAnim.value = next ? 1 : 0;
+    } else if (next) {
+      _quickAnim.forward();
+    } else {
+      _quickAnim.reverse();
+    }
+    widget.viewModels.practice.setCardShown(!_quickOpen && _section == Section.practice && _leaf == PracticeLeaf.now);
+  }
 
   // One key per page so a page keeps its state when it moves between the
   // flip layers and the resting spread.
@@ -179,8 +203,12 @@ class NotebookState extends State<Notebook> with SingleTickerProviderStateMixin 
         _flip.forward(from: 0);
       }
     });
+    if (_quickOpen) {
+      _quickOpen = false;
+      _quickAnim.value = 0;
+    }
     // Away from the card, an automatic check waits for the learner.
-    widget.viewModels.practice.setCardShown(_section == Section.practice && _leaf == PracticeLeaf.now);
+    widget.viewModels.practice.setCardShown(!_quickOpen && _section == Section.practice && _leaf == PracticeLeaf.now);
   }
 
   /// Turns to one of the practice run's pages.
@@ -188,7 +216,9 @@ class NotebookState extends State<Notebook> with SingleTickerProviderStateMixin 
 
   @override
   void dispose() {
+    widget.viewModels.practice.setCardShown(false);
     _flip.dispose();
+    _quickAnim.dispose();
     super.dispose();
   }
 
@@ -218,6 +248,7 @@ class NotebookState extends State<Notebook> with SingleTickerProviderStateMixin 
               ..._edgeTabs(layout, c.biggest),
               ..._sectionTabs(layout, under: true),
               ..._pages(layout),
+              if (_section == Section.practice) _quickSettingsOverlay(layout),
               if (_from == null) ..._sectionTabs(layout, under: false),
               _spiral(layout),
               ..._dogEars(layout),
@@ -413,12 +444,97 @@ class NotebookState extends State<Notebook> with SingleTickerProviderStateMixin 
       );
     }
 
+    // Top-edge "quick" sticky note that unrolls the top half of the pad.
+    final quickH = stick * (_quickOpen ? 1.0 : 0.85);
+    final quickTab = Positioned.fromRect(
+      rect: Rect.fromLTWH(top.right - top.width * 0.65, top.top - quickH, lw, quickH + under),
+      child: MarkerTab(
+        key: const Key('practice-quick'),
+        color: NotebookPalette.purple,
+        label: 'quick',
+        edge: TabEdge.top,
+        active: _quickOpen,
+        underlap: under,
+        labelSize: labelSize,
+        seed: 'practice-quick',
+        onTap: toggleQuickSettings,
+      ),
+    );
+
     return [
+      quickTab,
       nav(PracticeLeaf.start, top.right - top.width * 0.46),
       nav(PracticeLeaf.overview, top.right - top.width * 0.27),
       tab(Rect.fromLTWH(bottom.left + bottom.width * 0.22, bottom.bottom - under, w, stick + under), NotebookPalette.blue, TabEdge.bottom, 'b1'),
       nav(PracticeLeaf.now, bottom.left + bottom.width * 0.38),
     ];
+  }
+
+  /// Half-unrolled notepad overlay: lifts the top half of the notepad to
+  /// reveal the ruled Quick Settings sheet tucked underneath while preserving
+  /// the active card's ink below.
+  Widget _quickSettingsOverlay(NotebookLayout layout) {
+    final target = layout.pages.last;
+    final sheetHeight = math.max(260.0, target.height * 0.62);
+    return AnimatedBuilder(
+      animation: _quickAnim,
+      builder: (context, child) {
+        final t = Curves.easeOutCubic.transform(_quickAnim.value);
+        if (t <= 0) return const SizedBox.shrink();
+        final revealedH = sheetHeight * t;
+        return Positioned.fromRect(
+          rect: target,
+          child: Stack(
+            children: [
+              // Tap the lower half of the pad to roll Quick Settings back up.
+              Positioned.fill(
+                child: GestureDetector(
+                  behavior: HitTestBehavior.translucent,
+                  onTap: () => toggleQuickSettings(false),
+                  child: ColoredBox(color: Color.fromRGBO(28, 22, 16, 0.16 * t)),
+                ),
+              ),
+              Positioned(
+                left: 0,
+                right: 0,
+                top: 0,
+                height: revealedH,
+                child: ClipRect(
+                  child: OverflowBox(
+                    alignment: Alignment.bottomCenter,
+                    minHeight: sheetHeight,
+                    maxHeight: sheetHeight,
+                    child: SizedBox(
+                      height: sheetHeight,
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          boxShadow: [
+                            BoxShadow(
+                              color: Color.fromRGBO(28, 22, 16, 0.28 * t),
+                              blurRadius: 16 * t,
+                              offset: Offset(0, 8 * t),
+                            ),
+                          ],
+                        ),
+                        child: PaperPage(
+                          side: layout.landscape ? PageSide.right : PageSide.single,
+                          number: 0,
+                          child: child!,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+      child: QuickSettingsSheet(
+        vm: widget.viewModels.practice,
+        onClose: () => toggleQuickSettings(false),
+      ),
+    );
   }
 
   // ----------------------------------------------------------------- spiral

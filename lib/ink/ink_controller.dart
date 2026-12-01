@@ -128,6 +128,13 @@ class InkController extends ChangeNotifier {
     }
     if (_hover.length - drop > hoverMaxSamples) drop = _hover.length - hoverMaxSamples;
     if (drop > 0) _hover.removeRange(0, drop);
+    // Only hold automatic check when hovering inside or immediately around the active writing box.
+    final f = frame;
+    if (f != null) {
+      final pad = f.unit * 0.35;
+      final inside = s.x >= f.left - pad && s.x <= f.right + pad && s.y >= f.top - pad && s.y <= f.bottom + pad;
+      if (!inside) return;
+    }
     onEvent?.call(InkEvent.hover);
   }
 

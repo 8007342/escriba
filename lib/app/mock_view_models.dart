@@ -74,6 +74,127 @@ class MockPractice extends ChangeNotifier implements PracticeViewModel {
   InkController inkFor(PracticeSlot slot) => _ink.putIfAbsent(slot, InkController.new);
 
   @override
+  bool get cwcCovered => false;
+
+  bool _hintRevealed = false;
+  bool _ttsMuted = false;
+  bool _autoSpeakWords = true;
+  LetterAudioMode _letterAudioMode = LetterAudioMode.words;
+  SpeechRateOption _speechRate = SpeechRateOption.normal;
+  bool _autoAdvance = true;
+  bool _autoCheck = true;
+  CheckPaceOption _checkPace = CheckPaceOption.quick;
+  bool _touchWriting = true;
+  bool _calligraphyFeedback = true;
+  String? _pinnedScriptId;
+
+  @override
+  bool get hintRevealed => _hintRevealed;
+
+  @override
+  void revealHint() {
+    _hintRevealed = true;
+    notifyListeners();
+  }
+
+  @override
+  void cancelAutoAdvance() {}
+
+  @override
+  void speakPrompt() {}
+
+  @override
+  void speakExample() {}
+
+  @override
+  ReadingGlossView? get activeMarginGloss => null;
+
+  @override
+  void lookupReadingWord(String word) {}
+
+  @override
+  void dismissMarginGloss() {}
+
+  @override
+  QuickSettingsView get quickSettings => QuickSettingsView(
+    ttsMuted: _ttsMuted,
+    autoSpeakWords: _autoSpeakWords,
+    letterAudioMode: _letterAudioMode,
+    speechRate: _speechRate,
+    autoAdvance: _autoAdvance,
+    autoCheck: _autoCheck,
+    checkPace: _checkPace,
+    touchWriting: _touchWriting,
+    calligraphyFeedback: _calligraphyFeedback,
+    scripts: const [
+      QuickScriptOption(id: 'cyrl', name: 'Cyrillic', scriptCode: 'Cyrl'),
+      QuickScriptOption(id: 'arab', name: 'Arabic', scriptCode: 'Arab'),
+      QuickScriptOption(id: 'deva', name: 'Devanagari', scriptCode: 'Deva'),
+    ],
+    pinnedScriptId: _pinnedScriptId,
+  );
+
+  @override
+  void setTtsMuted(bool value) {
+    _ttsMuted = value;
+    notifyListeners();
+  }
+
+  @override
+  void setAutoSpeakWords(bool value) {
+    _autoSpeakWords = value;
+    notifyListeners();
+  }
+
+  @override
+  void setLetterAudioMode(LetterAudioMode mode) {
+    _letterAudioMode = mode;
+    notifyListeners();
+  }
+
+  @override
+  void setSpeechRate(SpeechRateOption rate) {
+    _speechRate = rate;
+    notifyListeners();
+  }
+
+  @override
+  void setAutoAdvance(bool value) {
+    _autoAdvance = value;
+    notifyListeners();
+  }
+
+  @override
+  void setAutoCheck(bool value) {
+    _autoCheck = value;
+    notifyListeners();
+  }
+
+  @override
+  void setCheckPace(CheckPaceOption pace) {
+    _checkPace = pace;
+    notifyListeners();
+  }
+
+  @override
+  void setTouchWriting(bool value) {
+    _touchWriting = value;
+    notifyListeners();
+  }
+
+  @override
+  void setCalligraphyFeedback(bool value) {
+    _calligraphyFeedback = value;
+    notifyListeners();
+  }
+
+  @override
+  void pinScript(String? scriptId) {
+    _pinnedScriptId = scriptId;
+    notifyListeners();
+  }
+
+  @override
   StrokeDemoView? get demo => null;
 
   @override
@@ -464,6 +585,18 @@ class MockAlphabets extends ChangeNotifier implements AlphabetsViewModel {
   }
 
   @override
+  GlyphDetailView? get selectedGlyph => null;
+
+  @override
+  void inspectGlyph(String? itemId) {}
+
+  @override
+  void speakInspectedGlyph() {}
+
+  @override
+  void practiceInspectedGlyph() {}
+
+  @override
   void vote(String styleId, bool? up) {
     _votes[styleId] = up;
     notifyListeners();
@@ -568,6 +701,25 @@ class MockSettings extends ChangeNotifier implements SettingsViewModel {
     recalibrated++;
     notifyListeners();
   }
+
+  bool _localAdapt = true;
+
+  @override
+  bool get localAdaptation => _localAdapt;
+  @override
+  set localAdaptation(bool v) {
+    _localAdapt = v;
+    notifyListeners();
+  }
+
+  @override
+  void exportAnonymousStrokes() {}
+
+  @override
+  bool get canInstallPwa => false;
+
+  @override
+  Future<void> installPwa() async {}
 
   @override
   void export() {}

@@ -15,12 +15,14 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
 import '../ink/ink_controller.dart';
+import '../ink/render/brushes.dart' show BrushKind;
 import '../learning/assistance.dart';
 import '../learning/practice_preferences.dart' show CardKind;
 import '../learning/proficiency.dart' show SelfReport;
 import '../notebook_ui/theme.dart' show FeedbackTone;
 
 export '../ink/ink_controller.dart' show InkController, InkEvent;
+export '../ink/render/brushes.dart' show BrushKind;
 export '../learning/assistance.dart' show Assistance;
 export '../learning/practice_preferences.dart' show CardKind;
 export '../learning/proficiency.dart' show SelfReport;
@@ -63,7 +65,14 @@ extension AssistanceLabel on Assistance {
 /// The glyph the learner already knows (reference script).
 @immutable
 class KnownGlyphView {
-  const KnownGlyphView({required this.glyph, required this.scriptCode, required this.names, required this.exampleWord});
+  const KnownGlyphView({
+    required this.glyph,
+    required this.scriptCode,
+    required this.names,
+    required this.exampleWord,
+    this.brushKind = BrushKind.pressurePen,
+    this.nibAngle,
+  });
 
   /// e.g. "B".
   final String glyph;
@@ -74,6 +83,10 @@ class KnownGlyphView {
 
   /// e.g. "banana".
   final String exampleWord;
+
+  /// Calligraphy brush for the known-script slot.
+  final BrushKind brushKind;
+  final double? nibAngle;
 }
 
 /// The glyph being learned, in exactly one target script.
@@ -91,6 +104,8 @@ class TargetGlyphView {
     this.direction = TextDirection.ltr,
     this.modelFontFamily,
     this.squareCell = false,
+    this.brushKind = BrushKind.pressurePen,
+    this.nibAngle,
   });
 
   /// e.g. "Б".
@@ -120,6 +135,208 @@ class TargetGlyphView {
 
   /// Han/kana: a square 米字格 cell with the glyph centred.
   final bool squareCell;
+
+  /// Script-authentic calligraphy brush for this model hand.
+  final BrushKind brushKind;
+  final double? nibAngle;
+}
+
+/// How much of the known-script reference is shown in the prompt.
+enum KnownReferenceMode { full, subtle, hidden }
+
+/// Single-letter completion audio mode.
+enum LetterAudioMode { words, sound, off }
+
+/// Speech-rate presets for browser TTS.
+enum SpeechRateOption { slow, normal, brisk }
+
+/// One script option in Quick Settings' Pin-script strip.
+@immutable
+class QuickScriptOption {
+  const QuickScriptOption({required this.id, required this.name, required this.scriptCode});
+
+  final String id;
+  final String name;
+  final String scriptCode;
+}
+
+/// Live state displayed on the half-unrolled Quick Settings sheet.
+@immutable
+class QuickSettingsView {
+  const QuickSettingsView({
+    required this.ttsMuted,
+    required this.autoSpeakWords,
+    required this.letterAudioMode,
+    required this.speechRate,
+    required this.autoAdvance,
+    required this.autoCheck,
+    required this.checkPace,
+    required this.touchWriting,
+    required this.calligraphyFeedback,
+    required this.scripts,
+    this.pinnedScriptId,
+  });
+
+  final bool ttsMuted;
+  final bool autoSpeakWords;
+  final LetterAudioMode letterAudioMode;
+  final SpeechRateOption speechRate;
+  final bool autoAdvance;
+  final bool autoCheck;
+  final CheckPaceOption checkPace;
+  final bool touchWriting;
+  final bool calligraphyFeedback;
+  final List<QuickScriptOption> scripts;
+  final String? pinnedScriptId;
+}
+
+/// One cross-script cognate echo filtered to languages the learner knows or studies.
+@immutable
+class PolyglotEchoView {
+  const PolyglotEchoView({
+    required this.scriptCode,
+    required this.text,
+    required this.translit,
+    required this.label,
+  });
+
+  final String scriptCode;
+  final String text;
+  final String translit;
+  final String label;
+}
+
+/// Mastery-gated organic card enrichment (minimal on first encounter, expands
+/// organically: IPA at acquired, etymology/morphology & Polyglot Echoes at
+/// mastered, usage examples & idioms at fluent).
+@immutable
+class CardEnrichmentView {
+  const CardEnrichmentView({
+    this.ipa,
+    this.etymology,
+    this.morphology,
+    this.echoes = const [],
+    this.examples = const [],
+    this.idioms = const [],
+  });
+
+  final String? ipa;
+  final String? etymology;
+  final String? morphology;
+  final List<PolyglotEchoView> echoes;
+  final List<String> examples;
+  final List<String> idioms;
+
+  bool get isEmpty =>
+      (ipa == null || ipa!.isEmpty) &&
+      (etymology == null || etymology!.isEmpty) &&
+      (morphology == null || morphology!.isEmpty) &&
+      echoes.isEmpty &&
+      examples.isEmpty &&
+      idioms.isEmpty;
+}
+
+/// One step of a 3-word morphological word-builder mini-line.
+@immutable
+class MorphStepView {
+  const MorphStepView({required this.text, required this.translit, required this.meaning});
+
+  final String text;
+  final String translit;
+  final String meaning;
+}
+
+/// A 3-word morphological root/affix family written sequentially across a ruled line.
+@immutable
+class MorphMiniLineView {
+  const MorphMiniLineView({
+    required this.id,
+    required this.title,
+    required this.root,
+    required this.steps,
+    this.activeIndex = 0,
+  });
+
+  final String id;
+  final String title;
+  final String root;
+  final List<MorphStepView> steps;
+  final int activeIndex;
+}
+
+/// A clickable/circleable word in a reading or cloze sentence for margin lookup.
+@immutable
+class ReadingGlossView {
+  const ReadingGlossView({
+    required this.word,
+    required this.speakText,
+    required this.translit,
+    required this.meaning,
+  });
+
+  final String word;
+  final String speakText;
+  final String translit;
+  final String meaning;
+}
+
+/// Curated illustrated scene (e.g. Tlatoani & Macron) + progressive cloze sentence.
+@immutable
+class ClozeSceneView {
+  const ClozeSceneView({
+    required this.id,
+    required this.sceneKey,
+    required this.title,
+    required this.sentence,
+    required this.blanks,
+    this.activeBlankIndex = 0,
+    this.complexity = 1,
+    this.meaning = '',
+    this.readingWords = const [],
+  });
+
+  final String id;
+  final String sceneKey;
+  final String title;
+  final String sentence;
+  final List<String> blanks;
+  final int activeBlankIndex;
+  final int complexity;
+  final String meaning;
+  final List<ReadingGlossView> readingWords;
+}
+
+/// One cell in a continuous ruled-line fluency strip (3–5 glyphs or 2–4 words).
+@immutable
+class FluencyStripCellView {
+  const FluencyStripCellView({
+    required this.index,
+    required this.target,
+    this.passed,
+  });
+
+  final int index;
+  final String target;
+  final bool? passed;
+}
+
+/// Continuous ruled-line fluency strip with hybrid spatial-boundary instant
+/// commit and a compact batch summary at line end.
+@immutable
+class FluencyStripView {
+  const FluencyStripView({
+    required this.title,
+    required this.cells,
+    required this.activeIndex,
+    this.direction = TextDirection.ltr,
+    this.batchSummary,
+  });
+
+  final String title;
+  final List<FluencyStripCellView> cells;
+  final int activeIndex;
+  final TextDirection direction;
+  final String? batchSummary;
 }
 
 /// One prompt card.
@@ -132,6 +349,14 @@ class PromptCardView {
     this.knownScriptName = 'Latin',
     this.isWord = false,
     this.isProbe = false,
+    this.isDictation = false,
+    this.hidesTransliteration = false,
+    this.showKnownSlot = false,
+    this.knownReference = KnownReferenceMode.full,
+    this.enrichment,
+    this.morphLine,
+    this.clozeScene,
+    this.fluencyStrip,
   });
 
   final KnownGlyphView known;
@@ -147,9 +372,37 @@ class PromptCardView {
   /// this one" offered.
   final bool isProbe;
 
+  /// Audio-only dictation recall card: plays spoken word/sound on show, hides
+  /// both target glyph and transliteration, and offers replay + meaning gloss.
+  final bool isDictation;
+
+  /// True on `meaningToWrite` and `dictation` cards: hides Latin transliteration
+  /// so the learner recalls target orthography directly from meaning or sound.
+  final bool hidesTransliteration;
+
+  /// False after baseline calibration: collapses the ungraded known-script
+  /// writing slot so the writing area belongs to the target script.
+  final bool showKnownSlot;
+
+  /// Progressive fading of the known-script prompt reference (`full` while
+  /// new/learning, `subtle` when acquired, `hidden` when mastered/fluent).
+  final KnownReferenceMode knownReference;
+
+  /// Mastery-gated organic card enrichment (null on new/learning cards).
+  final CardEnrichmentView? enrichment;
+
+  /// Active 3-word morphological word-builder mini-line, if any.
+  final MorphMiniLineView? morphLine;
+
+  /// Active illustrated Tlatoani & Macron cloze scene prompt, if any.
+  final ClozeSceneView? clozeScene;
+
+  /// Active continuous ruled-line fluency/burst strip, if any.
+  final FluencyStripView? fluencyStrip;
+
   /// Recall: the target is written from its name, sound and meaning, so
   /// the page hides its model until the attempt is checked.
-  bool get hidesModel => level == AssistanceLevel.recall;
+  bool get hidesModel => level == AssistanceLevel.recall || isDictation || hidesTransliteration;
 }
 
 /// One target script on the "where do you start?" page.
@@ -394,6 +647,7 @@ class AttemptFeedbackView {
     FeedbackTone? verdictTone,
     FeedbackTone? paceTone,
     this.highlight,
+    this.spokenGloss,
   }) : verdictTone = verdictTone ?? (legible ? FeedbackTone.good : FeedbackTone.problem),
        paceTone = paceTone ?? FeedbackTone.good;
 
@@ -421,6 +675,10 @@ class AttemptFeedbackView {
   /// on it (null: nothing to show).
   final InkHighlightView? highlight;
 
+  /// Subtle inline pencil gloss for the rotating sample word played on a
+  /// legible single-letter completion (e.g. `بيت · bayt · house`).
+  final String? spokenGloss;
+
   AttemptFeedbackView withHighlight(InkHighlightView? h) => AttemptFeedbackView(
     legible: legible,
     hints: hints,
@@ -429,6 +687,18 @@ class AttemptFeedbackView {
     verdictTone: verdictTone,
     paceTone: paceTone,
     highlight: h,
+    spokenGloss: spokenGloss,
+  );
+
+  AttemptFeedbackView withSpokenGloss(String? gloss) => AttemptFeedbackView(
+    legible: legible,
+    hints: hints,
+    paceRatio: paceRatio,
+    paceNote: paceNote,
+    verdictTone: verdictTone,
+    paceTone: paceTone,
+    highlight: highlight,
+    spokenGloss: gloss,
   );
 
   /// The verdict word in the verdict's tone.
@@ -493,13 +763,16 @@ class AutoCheckView {
 /// "Silent while writing").
 @immutable
 class StrokeHintView {
-  const StrokeHintView({required this.glyph, required this.index, required this.median});
+  const StrokeHintView({required this.glyph, required this.index, required this.median, this.cellSpace = false});
 
   final String glyph;
   final int index;
 
-  /// The stroke's centreline in the 0..1 lesson box.
+  /// The stroke's centreline in the 0..1 reference box.
   final List<Offset> median;
+
+  /// True when [median] is in 0..1 of the full cell (e.g. Hangul) rather than the em square.
+  final bool cellSpace;
 }
 
 /// The baseline calibration task: timed familiar letters (practice-session
@@ -518,10 +791,13 @@ class CalibrationView {
 /// centrelines in a 0..1 box (y down), in writing order.
 @immutable
 class StrokeDemoView {
-  const StrokeDemoView({required this.glyph, required this.strokes});
+  const StrokeDemoView({required this.glyph, required this.strokes, this.cellSpace = false});
 
   final String glyph;
   final List<List<Offset>> strokes;
+
+  /// True when [strokes] are in 0..1 of the full cell (e.g. Hangul) rather than the em square.
+  final bool cellSpace;
 }
 
 abstract interface class PracticeViewModel implements Listenable {
@@ -537,6 +813,48 @@ abstract interface class PracticeViewModel implements Listenable {
 
   /// Stroke data for the demo animation, when the target glyph has some.
   StrokeDemoView? get demo;
+
+  /// True during `coverWriteCompare` once the learner begins writing so
+  /// the model hides until checked.
+  bool get cwcCovered;
+
+  /// True after the learner taps "hint" on a card whose known-script reference is hidden.
+  bool get hintRevealed;
+
+  /// Reveals the known-script hint for the current card.
+  void revealHint();
+
+  /// Cancels any pending auto-advance (e.g. when inspecting model or rating).
+  void cancelAutoAdvance();
+
+  /// Plays pronunciation audio for the current target letter/word/dictation.
+  void speakPrompt();
+
+  /// Plays pronunciation audio for the current prompt's example word.
+  void speakExample();
+
+  /// Active margin gloss triggered by circling/tapping an unfamiliar word in a reading sentence.
+  ReadingGlossView? get activeMarginGloss;
+
+  /// Pronounces [word] and opens a compact handwritten margin gloss without leaving the page.
+  void lookupReadingWord(String word);
+
+  /// Dismisses the active margin gloss.
+  void dismissMarginGloss();
+
+  /// Live snapshot for the Quick Settings sheet.
+  QuickSettingsView get quickSettings;
+
+  void setTtsMuted(bool value);
+  void setAutoSpeakWords(bool value);
+  void setLetterAudioMode(LetterAudioMode mode);
+  void setSpeechRate(SpeechRateOption rate);
+  void setAutoAdvance(bool value);
+  void setAutoCheck(bool value);
+  void setCheckPace(CheckPaceOption pace);
+  void setTouchWriting(bool value);
+  void setCalligraphyFeedback(bool value);
+  void pinScript(String? scriptId);
 
   /// Grading in progress.
   bool get busy;
@@ -700,6 +1018,35 @@ class ScriptSummaryView {
   final TextDirection direction;
 }
 
+@immutable
+class GlyphDetailView {
+  const GlyphDetailView({
+    required this.id,
+    required this.glyph,
+    required this.scriptId,
+    required this.scriptCode,
+    required this.name,
+    required this.translit,
+    this.ipa,
+    this.forms = const {},
+    this.examples = const [],
+    this.note,
+    required this.state,
+  });
+
+  final String id;
+  final String glyph;
+  final String scriptId;
+  final String scriptCode;
+  final String name;
+  final String translit;
+  final String? ipa;
+  final Map<String, String> forms;
+  final List<String> examples;
+  final String? note;
+  final MasteryState state;
+}
+
 abstract interface class AlphabetsViewModel implements Listenable {
   /// Scripts the learner is learning.
   List<ScriptSummaryView> get scripts;
@@ -710,6 +1057,12 @@ abstract interface class AlphabetsViewModel implements Listenable {
 
   /// Glyphs of the selected script, in teaching order.
   List<GlyphCellView> get glyphs;
+
+  /// Currently tapped/inspected glyph detail (null: none open).
+  GlyphDetailView? get selectedGlyph;
+  void inspectGlyph(String? itemId);
+  void speakInspectedGlyph();
+  void practiceInspectedGlyph();
 
   /// Styles of the selected script with the learner's votes.
   List<StyleSampleView> get styles;
@@ -831,6 +1184,19 @@ abstract interface class SettingsViewModel implements Listenable {
 
   /// Saves profile + attempts as a file.
   void export();
+
+  /// Strictly local-only personal-hand prototype adaptation.
+  bool get localAdaptation;
+  set localAdaptation(bool v);
+
+  /// Explicit manual opt-in download of privacy-scrubbed CC0 anonymous strokes.
+  void exportAnonymousStrokes();
+
+  /// True on Web when `beforeinstallprompt` has fired and the PWA can be installed.
+  bool get canInstallPwa;
+
+  /// Triggers the browser's PWA install prompt.
+  Future<void> installPwa();
 
   /// Margin note when nothing is stored (IndexedDB unavailable).
   String? get storageNote;

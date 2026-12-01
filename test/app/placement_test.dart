@@ -75,7 +75,7 @@ void main() {
         expect(s.proficiency['cyrl']!.selfReport, learning.SelfReport.fluent);
         expect(s.proficiency['arab']!.selfReport, learning.SelfReport.never);
         expect(find.byKey(const Key('placement')), findsNothing);
-        expect(find.byKey(const Key('slot-known')), findsOneWidget);
+        expect(find.byKey(const Key('slot-target')), findsOneWidget);
         expect(find.byKey(const Key('practice-dont-know')), findsOneWidget, reason: 'the first cyrl card is a probe');
         expect(find.text('?'), findsWidgets, reason: 'a probe hides the model');
         expect(tester.takeException(), isNull);
@@ -195,7 +195,7 @@ void main() {
       expect(find.textContaining('nothing due'), findsNothing);
       await tester.tap(find.byKey(const Key('another-round-box')));
       await tester.pump(const Duration(milliseconds: 300));
-      expect(find.byKey(const Key('slot-known')), findsOneWidget);
+      expect(find.byKey(const Key('slot-target')), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   });

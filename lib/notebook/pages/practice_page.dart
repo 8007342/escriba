@@ -2,15 +2,19 @@ import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 
+import '../../app/script_info.dart' show ScriptStyle;
 import '../../app/view_models.dart';
 import '../../ink/ink_surface.dart' show GuideKind;
 import '../../ink/model.dart' show LessonFrame;
+import '../../ink/render/brushes.dart' show brushFor;
 import '../../ink/writing_canvas.dart';
 import '../../notebook_ui/notebook_ui.dart';
 import '../paper_painter.dart';
 import 'common.dart';
 import 'error_highlight.dart';
+import 'fluency_strip.dart';
 import 'pages.dart';
+import 'scene_illustration.dart';
 import 'stroke_demo.dart';
 
 /// The practice spread. Landscape: the prompt card on the left page, the
@@ -45,8 +49,9 @@ class PracticePage extends StatelessWidget {
             children: [PageTitle('Practice'), PencilLine('tick a script to learn on the Languages page')],
           );
         }
+        final hideModel = (card.hidesModel || (card.level == Assistance.coverWriteCompare && vm.cwcCovered)) && vm.feedback == null;
         return switch (side) {
-          PageSide.left => RuledPage(children: _promptRows(context, card, hide: card.hidesModel && vm.feedback == null)),
+          PageSide.left => RuledPage(children: _promptRows(context, card, hide: hideModel)),
           PageSide.right => _WritingPage(vm: vm, card: card, compactPrompt: false),
           PageSide.single => _WritingPage(vm: vm, card: card, compactPrompt: true),
         };
@@ -58,24 +63,41 @@ class PracticePage extends StatelessWidget {
     final m = RulesScope.of(context);
     final k = card.known, t = card.target;
     final what = card.isWord ? 'new word' : 'new letter';
+    final showKnownFull = card.knownReference == KnownReferenceMode.full || vm.hintRevealed;
+    final showKnownSubtle = card.knownReference == KnownReferenceMode.subtle && !vm.hintRevealed;
     return [
       PageTitle('Practice', margin: MarginNote(card.level.label, key: const Key('assistance-level'))),
-      PencilLine('you know  (${card.knownScriptName})'),
-      PageRow(
-        child: _GlyphBlock(
-          glyph: k.glyph,
-          scriptCode: k.scriptCode,
-          lines: [
-            _Line(k.names.join(' · '), key: const Key('known-names')),
-            if (k.exampleWord.isNotEmpty) _Line.highlighted(k.exampleWord, k.glyph, NotebookPalette.yellow),
-          ],
+      if (showKnownFull) ...[
+        PencilLine('you know  (${card.knownScriptName})'),
+        PageRow(
+          child: _GlyphBlock(
+            glyph: k.glyph,
+            scriptCode: k.scriptCode,
+            lines: [
+              _Line(k.names.join(' · '), key: const Key('known-names')),
+              if (k.exampleWord.isNotEmpty) _Line.highlighted(k.exampleWord, k.glyph, NotebookPalette.yellow),
+            ],
+          ),
         ),
-      ),
-      const BlankLine(),
+        const BlankLine(),
+      ] else if (showKnownSubtle) ...[
+        PencilLine(
+          '${card.knownScriptName}: ${k.glyph}  (${k.names.first})',
+          key: const Key('known-subtle'),
+          maxLines: 1,
+        ),
+      ],
       PencilLine(
-        hide ? 'from memory  (${t.scriptName})' : '$what  (${t.scriptName})',
+        card.isDictation && hide
+            ? 'listen & write  (${t.scriptName})'
+            : (card.hidesTransliteration && hide
+                ? 'from meaning  (${t.scriptName})'
+                : (hide ? 'from memory  (${t.scriptName})' : '$what  (${t.scriptName})')),
         margin: MarginNote(t.scriptName, color: NotebookPalette.pencil),
       ),
+      if (card.clozeScene != null) ..._clozePrompt(context, card.clozeScene!, t.scriptCode),
+      if (card.morphLine != null) ..._morphLinePrompt(context, card.morphLine!, t.scriptCode),
+      if (card.fluencyStrip != null) FluencyStripRow(strip: card.fluencyStrip!, scriptCode: t.scriptCode),
       PageRow(
         child: _GlyphBlock(
           key: const Key('target-glyph'),
@@ -85,8 +107,9 @@ class PracticePage extends StatelessWidget {
           direction: t.direction,
           lines: [
             if (hide) _Line(recallPrompt(card), pencil: true, key: const Key('recall-prompt')),
-            if (!card.isWord) _Line(t.name, scriptCode: t.scriptCode),
-            if (t.transliteration.isNotEmpty) _Line('sounds like “${t.transliteration}”'),
+            if (!card.isWord && !(card.hidesTransliteration && hide)) _Line(t.name, scriptCode: t.scriptCode),
+            if (t.transliteration.isNotEmpty && !(card.hidesTransliteration && hide))
+              _Line('sounds like “${t.transliteration}”'),
             if (t.exampleWord.isNotEmpty && !hide)
               _Line(
                 t.exampleTransliteration.isEmpty ? t.exampleWord : '${t.exampleWord}  (${t.exampleTransliteration})',
@@ -98,10 +121,213 @@ class PracticePage extends StatelessWidget {
           ],
         ),
       ),
+      if (card.enrichment != null && !card.enrichment!.isEmpty) ..._enrichmentBlock(context, card.enrichment!),
+      if (vm.activeMarginGloss != null) _marginGlossBanner(context, vm.activeMarginGloss!),
+      PageRow(
+        child: SizedBox(
+          height: m.lineSpacing,
+          child: Row(
+            children: [
+              ScribbleButton(
+                key: Key(card.isDictation ? 'dictation-replay' : 'practice-speak'),
+                label: card.isDictation ? 'listen again' : 'hear it',
+                arrow: false,
+                color: NotebookPalette.pencil,
+                onPressed: vm.speakPrompt,
+              ),
+              if (t.exampleWord.isNotEmpty && !hide) ...[
+                SizedBox(width: m.lineSpacing * 0.8),
+                ScribbleButton(
+                  key: const Key('practice-speak-example'),
+                  label: 'hear example',
+                  arrow: false,
+                  color: NotebookPalette.pencil,
+                  onPressed: vm.speakExample,
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
       const BlankLine(),
       PencilLine('which hand do you like?', margin: MarginNote('style', color: NotebookPalette.pencil)),
       for (final st in vm.styles) _StyleVote(vm: vm, style: st, size: m.lineSpacing * 0.95),
     ];
+  }
+
+  List<Widget> _enrichmentBlock(BuildContext context, CardEnrichmentView e) {
+    final m = RulesScope.of(context);
+    return [
+      PageRow(
+        key: const Key('card-enrichment'),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (e.ipa != null && e.ipa!.isNotEmpty)
+              OnRules(
+                child: Text(
+                  'IPA  ${e.ipa!}',
+                  key: const Key('enrichment-ipa'),
+                  style: HandStyles.small(m, color: NotebookPalette.pencil),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            if ((e.etymology != null && e.etymology!.isNotEmpty) ||
+                (e.morphology != null && e.morphology!.isNotEmpty))
+              OnRules(
+                child: Text(
+                  [if (e.morphology != null) e.morphology!, if (e.etymology != null) e.etymology!].join(' · '),
+                  key: const Key('enrichment-etymology'),
+                  style: HandStyles.small(m, color: NotebookPalette.ink),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            if (e.echoes.isNotEmpty)
+              OnRules(
+                child: Text(
+                  'echoes: ${e.echoes.map((x) => '${x.text} (${x.translit})').join(' ↔ ')}',
+                  key: const Key('enrichment-echoes'),
+                  style: HandStyles.small(m, color: NotebookPalette.pencil),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            if (e.idioms.isNotEmpty || e.examples.isNotEmpty)
+              OnRules(
+                child: Text(
+                  e.idioms.isNotEmpty ? e.idioms.first : e.examples.first,
+                  key: const Key('enrichment-idioms'),
+                  style: HandStyles.small(m, color: NotebookPalette.pencil),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+          ],
+        ),
+      ),
+    ];
+  }
+
+  List<Widget> _morphLinePrompt(BuildContext context, MorphMiniLineView line, String scriptCode) {
+    final m = RulesScope.of(context);
+    return [
+      PageRow(
+        key: const Key('morph-mini-line'),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            OnRules(
+              child: Text(
+                '${line.root}  ·  ${line.title}',
+                style: HandStyles.small(m, color: NotebookPalette.pencil),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+            OnRules(
+              child: Wrap(
+                spacing: 8,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  for (final (i, st) in line.steps.indexed) ...[
+                    if (i > 0) Text('→', style: HandStyles.small(m, color: NotebookPalette.pencil)),
+                    Text(
+                      '${st.text} (${st.meaning})',
+                      key: Key('morph-step-$i'),
+                      style: HandStyles.script(
+                        scriptCode,
+                        m.smallSize * (i == line.activeIndex ? 1.15 : 0.95),
+                        color: i == line.activeIndex ? NotebookPalette.ink : NotebookPalette.pencil,
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    ];
+  }
+
+  List<Widget> _clozePrompt(BuildContext context, ClozeSceneView scene, String scriptCode) {
+    final m = RulesScope.of(context);
+    final tokens = scene.sentence.split(' ');
+    return [
+      PageRow(
+        key: const Key('cloze-scene'),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            TlatoaniMacronScene(sceneKey: scene.sceneKey, title: scene.title, height: m.lineSpacing * 3.0),
+            const SizedBox(height: 4),
+            Wrap(
+              spacing: 6,
+              runSpacing: 2,
+              children: [
+                for (final (i, tok) in tokens.indexed)
+                  if (tok.contains('_'))
+                    Text(
+                      tok,
+                      key: Key('cloze-blank-$i'),
+                      style: HandStyles.body(m, color: NotebookPalette.redPen),
+                    )
+                  else
+                    GestureDetector(
+                      key: Key('reading-word-$i'),
+                      onTap: () => vm.lookupReadingWord(tok.replaceAll(RegExp(r'[،。؟?!.,]'), '')),
+                      child: Text(
+                        tok,
+                        style: HandStyles.script(scriptCode, m.bodySize, color: NotebookPalette.ink).copyWith(
+                          decoration: TextDecoration.underline,
+                          decorationStyle: TextDecorationStyle.dotted,
+                          decorationColor: NotebookPalette.pencil,
+                        ),
+                      ),
+                    ),
+              ],
+            ),
+            OnRules(
+              child: Text(
+                'blank ${scene.activeBlankIndex + 1}/${scene.blanks.length}: ${scene.blanks[scene.activeBlankIndex]}  ·  ${scene.meaning}',
+                style: HandStyles.small(m, color: NotebookPalette.pencil),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+          ],
+        ),
+      ),
+    ];
+  }
+
+  Widget _marginGlossBanner(BuildContext context, ReadingGlossView gloss) {
+    final m = RulesScope.of(context);
+    return PageRow(
+      key: const Key('margin-word-gloss'),
+      child: Row(
+        children: [
+          Expanded(
+            child: OnRules(
+              child: Text(
+                '${gloss.word}${gloss.translit.isNotEmpty ? ' (${gloss.translit})' : ''}${gloss.meaning.isNotEmpty ? ' = ${gloss.meaning}' : ''}',
+                style: HandStyles.small(m, color: NotebookPalette.ink),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+          ),
+          ScribbleButton(
+            label: 'ok',
+            arrow: false,
+            color: NotebookPalette.pencil,
+            onPressed: vm.dismissMarginGloss,
+          ),
+        ],
+      ),
+    );
   }
 }
 
@@ -125,7 +351,9 @@ class _Line {
 }
 
 /// What a card that hides its model asks for, in pencil beside the "?".
-String recallPrompt(PromptCardView card) => card.isWord ? 'write this word from memory' : 'write this letter from memory';
+String recallPrompt(PromptCardView card) => card.isDictation
+    ? 'listen and write what you hear'
+    : (card.isWord ? 'write this word from memory' : 'write this letter from memory');
 
 /// The "?" of a card that hides its model: a pencilled question mark in the
 /// handwriting font, so it reads as a question, not as a missing glyph.
@@ -359,18 +587,54 @@ class _WritingPageState extends State<_WritingPage> {
       _modelChoice = null;
     }
     final highlight = fb?.highlight;
-    final showModel = highlight != null && highlight.hasModel && (_modelChoice ?? !fb!.legible);
+    final showModel =
+        highlight != null && highlight.hasModel && (_modelChoice ?? (!fb!.legible || card.level == Assistance.coverWriteCompare));
     final demo = vm.demo;
     final showDemo = demo != null && demo.glyph == t.glyph && (card.level == Assistance.demo || _demoRuns > 0);
-    // Recall: the target is written from memory; it shows once checked.
-    final hide = card.hidesModel && fb == null;
+    // Recall (and Cover-Write-Compare once pen touches down): hide model until checked.
+    final hide = (card.hidesModel || (card.level == Assistance.coverWriteCompare && vm.cwcCovered)) && fb == null;
     final shown = hide ? 'it from memory' : t.glyph;
     Widget label(String s) => SizedBox(height: m.lineSpacing, child: PencilLine(s, maxLines: 1));
     // The slots take what is left, in whole lines, so every row below
-    // them stays on the rules.
+    // them stays on the rules. Once calibrated, the ungraded known-script slot
+    // auto-collapses so 100% of the writing area belongs to the target script.
     final slots = LayoutBuilder(
       builder: (context, c) {
         final lines = (c.maxHeight / m.lineSpacing).floor();
+        if (!card.showKnownSlot) {
+          final maxLines = math.max(2, ((c.maxWidth * 0.78) / m.lineSpacing).floor());
+          final slot = math.max(2, math.min(lines - 1, maxLines)) * m.lineSpacing;
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              label(
+                rtl
+                    ? 'write $shown  (${t.scriptName}, ← right to left)'
+                    : 'write $shown  (${t.scriptName})',
+              ),
+              SizedBox(
+                height: slot,
+                child: PracticeSlotView(
+                  key: Key(rtl ? 'slot-target-rtl' : 'slot-target'),
+                  ink: vm.inkFor(PracticeSlot.target),
+                  direction: t.direction,
+                  guide: t.glyph,
+                  guideScript: t.scriptCode,
+                  modelFont: t.modelFontFamily,
+                  square: t.squareCell,
+                  level: card.level,
+                  brushKind: t.brushKind,
+                  nibAngle: t.nibAngle,
+                  demo: showDemo ? demo : null,
+                  demoRun: _demoRuns,
+                  mark: fb,
+                  showModel: showModel,
+                  strokeHint: vm.strokeHint?.glyph == t.glyph ? vm.strokeHint : null,
+                ),
+              ),
+            ],
+          );
+        }
         final slot = math.max(1, (lines - 2) ~/ 2) * m.lineSpacing;
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -385,6 +649,8 @@ class _WritingPageState extends State<_WritingPage> {
                 guide: k.glyph,
                 guideScript: k.scriptCode,
                 level: card.level,
+                brushKind: k.brushKind,
+                nibAngle: k.nibAngle,
               ),
             ),
             label(
@@ -403,6 +669,8 @@ class _WritingPageState extends State<_WritingPage> {
                 modelFont: t.modelFontFamily,
                 square: t.squareCell,
                 level: card.level,
+                brushKind: t.brushKind,
+                nibAngle: t.nibAngle,
                 demo: showDemo ? demo : null,
                 demoRun: _demoRuns,
                 mark: fb,
@@ -456,6 +724,16 @@ class _WritingPageState extends State<_WritingPage> {
                         onPressed: vm.busy ? null : vm.dontKnow,
                       ),
                     ],
+                    if (card.knownReference == KnownReferenceMode.hidden && !vm.hintRevealed && fb == null) ...[
+                      SizedBox(width: m.lineSpacing),
+                      ScribbleButton(
+                        key: const Key('practice-hint'),
+                        label: 'hint',
+                        arrow: false,
+                        color: NotebookPalette.pencil,
+                        onPressed: vm.revealHint,
+                      ),
+                    ],
                     if (highlight != null && highlight.hasModel) ...[
                       SizedBox(width: m.lineSpacing),
                       ScribbleButton(
@@ -463,7 +741,10 @@ class _WritingPageState extends State<_WritingPage> {
                         label: showModel ? 'hide model' : 'compare with model',
                         arrow: false,
                         color: FeedbackInk.green,
-                        onPressed: () => setState(() => _modelChoice = !showModel),
+                        onPressed: () {
+                          vm.cancelAutoAdvance();
+                          setState(() => _modelChoice = !showModel);
+                        },
                       ),
                     ],
                     if (demo != null && demo.glyph == t.glyph) ...[
@@ -474,6 +755,16 @@ class _WritingPageState extends State<_WritingPage> {
                         arrow: false,
                         color: NotebookPalette.redPen,
                         onPressed: () => setState(() => _demoRuns++),
+                      ),
+                    ],
+                    if (widget.compactPrompt) ...[
+                      SizedBox(width: m.lineSpacing),
+                      ScribbleButton(
+                        key: Key(card.isDictation ? 'dictation-replay' : 'practice-speak'),
+                        label: card.isDictation ? 'listen again' : 'hear it',
+                        arrow: false,
+                        color: NotebookPalette.pencil,
+                        onPressed: vm.speakPrompt,
                       ),
                     ],
                     SizedBox(width: m.lineSpacing),
@@ -491,8 +782,8 @@ class _WritingPageState extends State<_WritingPage> {
   List<Widget> _compactPrompt(BuildContext context) {
     final m = RulesScope.of(context);
     final k = card.known, t = card.target;
-    final hide = card.hidesModel && widget.vm.feedback == null;
-    final big = m.lineSpacing * 1.55;
+    final hide = (card.hidesModel || (card.level == Assistance.coverWriteCompare && widget.vm.cwcCovered)) && widget.vm.feedback == null;
+    final big = m.lineSpacing * 1.4;
     Widget glyph(String g, String script, TextDirection? d) =>
         FitLine(g, direction: d, style: HandStyles.script(script, big));
     Widget line(String s, {String? script, Color? color}) => OnRules(
@@ -506,9 +797,9 @@ class _WritingPageState extends State<_WritingPage> {
             : HandStyles.body(m).merge(HandStyles.script(script, m.bodySize * 1.05)),
       ),
     );
-    // The glyph cell: one letter's width, or as wide as a word needs up to
-    // 45% of the row (a longer word shrinks to fit), so nothing spills over
-    // the red margin or under the notes.
+    // The glyph cell: bounded both horizontally (up to 45% of the row) and
+    // vertically (height * lineSpacing) so tall script metrics like Amiri
+    // never collide with the writing slot header below on phone portrait.
     Widget block(Widget g, String text, TextStyle style, TextDirection? d, List<Widget> lines, int height) => PageRow(
       child: SizedBox(
         height: m.lineSpacing * height,
@@ -519,7 +810,13 @@ class _WritingPageState extends State<_WritingPage> {
             return Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                SizedBox(width: width, child: g),
+                SizedBox(
+                  width: width,
+                  height: m.lineSpacing * height,
+                  child: ClipRect(
+                    child: Align(alignment: AlignmentDirectional.centerStart, child: g),
+                  ),
+                ),
                 SizedBox(width: m.lineSpacing * 0.25),
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: lines),
@@ -530,12 +827,17 @@ class _WritingPageState extends State<_WritingPage> {
         ),
       ),
     );
+    final showKnownFull = card.knownReference == KnownReferenceMode.full || widget.vm.hintRevealed;
+    final showKnownSubtle = card.knownReference == KnownReferenceMode.subtle && !widget.vm.hintRevealed;
     return [
       PageTitle('Practice', margin: MarginNote(card.level.label, key: const Key('assistance-level'))),
-      block(glyph(k.glyph, k.scriptCode, null), k.glyph, HandStyles.script(k.scriptCode, big), null, [
-        line(k.names.join(' · ')),
-        line(k.exampleWord, color: NotebookPalette.pencil),
-      ], 2),
+      if (showKnownFull)
+        block(glyph(k.glyph, k.scriptCode, null), k.glyph, HandStyles.script(k.scriptCode, big), null, [
+          line(k.names.join(' · ')),
+          line(k.exampleWord, color: NotebookPalette.pencil),
+        ], 2)
+      else if (showKnownSubtle)
+        PencilLine('${card.knownScriptName}: ${k.glyph} (${k.names.first})', key: const Key('known-subtle'), maxLines: 1),
       block(
         KeyedSubtree(
           key: const Key('target-glyph'),
@@ -545,10 +847,15 @@ class _WritingPageState extends State<_WritingPage> {
         HandStyles.script(t.scriptCode, big),
         t.direction,
         [
-          line(card.isWord ? '“${t.transliteration}”' : '${t.name}   “${t.transliteration}”', script: t.scriptCode),
+          line(
+            card.isDictation && hide
+                ? 'listen & write'
+                : (card.isWord ? '“${t.transliteration}”' : '${t.name}   “${t.transliteration}”'),
+            script: card.isDictation && hide ? null : t.scriptCode,
+          ),
           line(
             [
-              if (hide) 'from memory',
+              if (hide && !card.isDictation) 'from memory',
               if (t.exampleWord.isNotEmpty && !hide) t.exampleWord,
               if (t.exampleTransliteration.isNotEmpty && !hide) '(${t.exampleTransliteration})',
               if (t.exampleMeaning.isNotEmpty) '= ${t.exampleMeaning}',
@@ -609,6 +916,10 @@ LessonFrame slotFrame(Size size, {bool rtl = false, bool square = false, int cha
   );
 }
 
+/// The em square inside [f] where `GuidePainter` draws the `0.8 * side` trace
+/// font and `ReferenceMask.fromStrokes` maps em-space 0..1 stroke medians.
+Rect refEmBox(LessonFrame f) => Rect.fromLTWH(f.centerX - f.unit / 2, f.baselineY - 0.88 * f.unit, f.unit, f.unit);
+
 /// One writing slot: the ink surface over the rules, with a faint model to
 /// trace (demo/trace levels), the model in the margin (copy level), the
 /// stroke-order demo when asked, and a start arrow for right-to-left scripts.
@@ -622,6 +933,8 @@ class PracticeSlotView extends StatelessWidget {
     required this.level,
     this.modelFont,
     this.square = false,
+    this.brushKind = BrushKind.pressurePen,
+    this.nibAngle,
     this.demo,
     this.demoRun = 0,
     this.mark,
@@ -636,6 +949,8 @@ class PracticeSlotView extends StatelessWidget {
   final AssistanceLevel level;
   final String? modelFont;
   final bool square;
+  final BrushKind brushKind;
+  final double? nibAngle;
   final StrokeDemoView? demo;
   final int demoRun;
 
@@ -691,11 +1006,19 @@ class PracticeSlotView extends StatelessWidget {
         builder: (context, c) {
           final frame = slotFrame(c.biggest, rtl: rtl, square: square, chars: chars, ems: ems);
           final box = Rect.fromLTWH(frame.left, frame.top, frame.width, frame.height);
+          final emRect = refEmBox(frame);
+          final brush = brushFor(
+            brushKind,
+            color: NotebookPalette.ink,
+            size: ScriptStyle.defaultBrushSize(brushKind),
+            nibAngle: nibAngle,
+          );
           return Stack(
             fit: StackFit.expand,
             children: [
               WritingCanvas(
                 controller: ink,
+                brush: brush,
                 guide: square ? GuideKind.miZiGe : GuideKind.box,
                 frame: frame,
                 semanticsIdentifier: semanticsIdOf(key),
@@ -721,12 +1044,17 @@ class PracticeSlotView extends StatelessWidget {
                     ),
                   ),
                 ),
-              if (demo != null) StrokeOrderDemo(key: ValueKey('stroke-demo-$demoRun'), demo: demo!, box: box),
+              if (demo != null)
+                StrokeOrderDemo(
+                  key: ValueKey('stroke-demo-$demoRun'),
+                  demo: demo!,
+                  box: demo!.cellSpace ? box : emRect,
+                ),
               if (strokeHint != null)
                 IgnorePointer(
                   child: CustomPaint(
                     key: Key('stroke-hint-${strokeHint!.index}'),
-                    painter: StrokeHintPainter(strokeHint!.median, box),
+                    painter: StrokeHintPainter(strokeHint!.median, strokeHint!.cellSpace ? box : emRect),
                     size: Size.infinite,
                   ),
                 ),
@@ -833,6 +1161,14 @@ class _Feedback extends StatelessWidget {
                               for (final (i, h) in fb.hints.take(2).indexed) ...[
                                 if (i > 0) SizedBox(width: m.lineSpacing * 0.6),
                                 PenNote(h.text, key: Key('feedback-note-$i'), tone: h.tone, circled: true),
+                              ],
+                              if (fb.spokenGloss != null && fb.spokenGloss!.isNotEmpty) ...[
+                                if (fb.hints.isNotEmpty) SizedBox(width: m.lineSpacing * 0.6),
+                                Text(
+                                  fb.spokenGloss!,
+                                  key: const Key('feedback-spoken-gloss'),
+                                  style: HandStyles.small(m, color: NotebookPalette.pencil),
+                                ),
                               ],
                             ],
                           ),

@@ -1,0 +1,687 @@
+{
+  "schema": 2,
+  "version": 1,
+  "license": "CC0-1.0 / GPL-3.0 (original Escriba linguistic curation)",
+  "cognateGroups": [
+    {
+      "id": "cog.tea",
+      "family": "Wanderwort (Silk Road)",
+      "origin": "Sinitic 茶 (*cha / *te) spread by land as cha/chai and by sea as tea",
+      "entries": {
+        "hans": { "lang": "Chinese", "text": "茶", "translit": "chá", "ipa": "/tʂʰǎ/", "meaning": "tea" },
+        "hant": { "lang": "Traditional Chinese", "text": "茶", "translit": "chá", "ipa": "/tʂʰǎ/", "meaning": "tea" },
+        "jpan": { "lang": "Japanese", "text": "おちゃ", "translit": "ocha", "ipa": "/otɕa/", "meaning": "tea" },
+        "hang": { "lang": "Korean", "text": "차", "translit": "cha", "ipa": "/tɕʰa/", "meaning": "tea" },
+        "cyrl": { "lang": "Russian", "text": "чай", "translit": "chay", "ipa": "/tɕaj/", "meaning": "tea" },
+        "deva": { "lang": "Hindi", "text": "चाय", "translit": "cāy", "ipa": "/tʃɑːj/", "meaning": "tea" },
+        "arab": { "lang": "Arabic", "text": "شاي", "translit": "shāy", "ipa": "/ʃaːj/", "meaning": "tea" },
+        "hebr": { "lang": "Hebrew", "text": "תה", "translit": "te", "ipa": "/te/", "meaning": "tea" },
+        "latn": { "lang": "English/French/Spanish", "text": "tea · thé · té", "translit": "tea", "meaning": "tea" }
+      }
+    },
+    {
+      "id": "cog.coffee",
+      "family": "Wanderwort",
+      "origin": "Arabic قَهْوَة (qahwa) → Ottoman kahve → European café/coffee → global",
+      "entries": {
+        "arab": { "lang": "Arabic", "text": "قهوة", "translit": "qahwa", "ipa": "/ˈqahwa/", "meaning": "coffee" },
+        "hebr": { "lang": "Hebrew", "text": "קפה", "translit": "kafe", "ipa": "/kaˈfe/", "meaning": "coffee" },
+        "cyrl": { "lang": "Russian", "text": "кофе", "translit": "kofe", "ipa": "/ˈkofʲe/", "meaning": "coffee" },
+        "jpan": { "lang": "Japanese", "text": "コーヒー", "translit": "kōhī", "ipa": "/koːçiː/", "meaning": "coffee" },
+        "hang": { "lang": "Korean", "text": "커피", "translit": "keopi", "ipa": "/kʰʌpʰi/", "meaning": "coffee" },
+        "hans": { "lang": "Chinese", "text": "咖啡", "translit": "kāfēi", "ipa": "/kʰáféi/", "meaning": "coffee" },
+        "hant": { "lang": "Traditional Chinese", "text": "咖啡", "translit": "kāfēi", "ipa": "/kʰáféi/", "meaning": "coffee" },
+        "deva": { "lang": "Hindi", "text": "कॉफ़ी", "translit": "kāfī", "ipa": "/kɔːfiː/", "meaning": "coffee" },
+        "latn": { "lang": "English/French/Spanish", "text": "coffee · café", "translit": "coffee", "meaning": "coffee" }
+      }
+    },
+    {
+      "id": "cog.sugar",
+      "family": "Wanderwort",
+      "origin": "Sanskrit शर्करा (śarkarā, grit/sugar) → Persian shakar → Arabic sukkar → global",
+      "entries": {
+        "deva": { "lang": "Hindi", "text": "शक्कर", "translit": "śakkar", "ipa": "/ʃəkkər/", "meaning": "sugar" },
+        "arab": { "lang": "Arabic", "text": "سكر", "translit": "sukkar", "ipa": "/ˈsukkar/", "meaning": "sugar" },
+        "hebr": { "lang": "Hebrew", "text": "סוכר", "translit": "sukar", "ipa": "/suˈkaʁ/", "meaning": "sugar" },
+        "cyrl": { "lang": "Russian", "text": "сахар", "translit": "sakhar", "ipa": "/ˈsaxər/", "meaning": "sugar" },
+        "latn": { "lang": "English/French/Spanish", "text": "sugar · sucre · azúcar", "translit": "sugar", "meaning": "sugar" }
+      }
+    },
+    {
+      "id": "cog.house_semitic",
+      "family": "Semitic",
+      "origin": "Proto-Semitic root *bayt- (dwelling, tent, house; also the origin of the letter Bet/Bāʾ)",
+      "entries": {
+        "arab": { "lang": "Arabic", "text": "بيت", "translit": "bayt", "ipa": "/bajt/", "meaning": "house" },
+        "hebr": { "lang": "Hebrew", "text": "בית", "translit": "bayit", "ipa": "/ˈbajit/", "meaning": "house" }
+      }
+    },
+    {
+      "id": "cog.peace_semitic",
+      "family": "Semitic",
+      "origin": "Proto-Semitic trilateral root Š-L-M (wholeness, safety, peace)",
+      "entries": {
+        "arab": { "lang": "Arabic", "text": "سلام", "translit": "salām", "ipa": "/saˈlaːm/", "meaning": "peace" },
+        "hebr": { "lang": "Hebrew", "text": "שלום", "translit": "shalom", "ipa": "/ʃaˈlom/", "meaning": "peace / hello" }
+      }
+    },
+    {
+      "id": "cog.write_semitic",
+      "family": "Semitic",
+      "origin": "Semitic root K-T-B (to write, carve, record)",
+      "entries": {
+        "arab": { "lang": "Arabic", "text": "كتاب", "translit": "kitāb", "ipa": "/kiˈtaːb/", "meaning": "book" },
+        "hebr": { "lang": "Hebrew", "text": "כתב", "translit": "ktav", "ipa": "/ktav/", "meaning": "script / writing" }
+      }
+    },
+    {
+      "id": "cog.sun_semitic",
+      "family": "Semitic",
+      "origin": "Proto-Semitic *šamš- (sun)",
+      "entries": {
+        "arab": { "lang": "Arabic", "text": "شمس", "translit": "shams", "ipa": "/ʃams/", "meaning": "sun" },
+        "hebr": { "lang": "Hebrew", "text": "שמש", "translit": "shemesh", "ipa": "/ˈʃemeʃ/", "meaning": "sun" }
+      }
+    },
+    {
+      "id": "cog.water_semitic",
+      "family": "Semitic",
+      "origin": "Proto-Semitic *may- (water; origin of letter Mem/Mīm)",
+      "entries": {
+        "arab": { "lang": "Arabic", "text": "ماء", "translit": "māʾ", "ipa": "/maːʔ/", "meaning": "water" },
+        "hebr": { "lang": "Hebrew", "text": "מים", "translit": "mayim", "ipa": "/ˈmajim/", "meaning": "water" }
+      }
+    },
+    {
+      "id": "cog.hand_semitic",
+      "family": "Semitic",
+      "origin": "Proto-Semitic *yad- (hand; origin of letter Yod/Yāʾ)",
+      "entries": {
+        "arab": { "lang": "Arabic", "text": "يد", "translit": "yad", "ipa": "/jad/", "meaning": "hand" },
+        "hebr": { "lang": "Hebrew", "text": "יד", "translit": "yad", "ipa": "/jad/", "meaning": "hand" }
+      }
+    },
+    {
+      "id": "cog.king_semitic",
+      "family": "Semitic",
+      "origin": "Proto-Semitic root M-L-K (rule, reign, king)",
+      "entries": {
+        "arab": { "lang": "Arabic", "text": "ملك", "translit": "malik", "ipa": "/ˈmalik/", "meaning": "king" },
+        "hebr": { "lang": "Hebrew", "text": "מלך", "translit": "melekh", "ipa": "/ˈmeleχ/", "meaning": "king" }
+      }
+    },
+    {
+      "id": "cog.mother_ie",
+      "family": "Indo-European",
+      "origin": "Proto-Indo-European *méh₂tēr (mother)",
+      "entries": {
+        "cyrl": { "lang": "Russian", "text": "мама", "translit": "mama", "ipa": "/ˈmamə/", "meaning": "mother" },
+        "deva": { "lang": "Hindi", "text": "माता", "translit": "mātā", "ipa": "/mɑːtɑː/", "meaning": "mother" },
+        "latn": { "lang": "English/French/Spanish", "text": "mother · mère · madre", "translit": "mother", "meaning": "mother" }
+      }
+    },
+    {
+      "id": "cog.name_ie",
+      "family": "Indo-European",
+      "origin": "Proto-Indo-European *h₁nómn̥ (name)",
+      "entries": {
+        "cyrl": { "lang": "Russian", "text": "имя", "translit": "imya", "ipa": "/ˈimʲə/", "meaning": "name" },
+        "deva": { "lang": "Hindi", "text": "नाम", "translit": "nām", "ipa": "/nɑːm/", "meaning": "name" },
+        "latn": { "lang": "English/French/Spanish", "text": "name · nom · nombre", "translit": "name", "meaning": "name" }
+      }
+    },
+    {
+      "id": "cog.new_ie",
+      "family": "Indo-European",
+      "origin": "Proto-Indo-European *néwos (new)",
+      "entries": {
+        "cyrl": { "lang": "Russian", "text": "новый", "translit": "novyy", "ipa": "/ˈnovɨj/", "meaning": "new" },
+        "deva": { "lang": "Hindi", "text": "नया", "translit": "nayā", "ipa": "/nəjɑː/", "meaning": "new" },
+        "latn": { "lang": "English/French/Spanish", "text": "new · nouveau · nuevo", "translit": "new", "meaning": "new" }
+      }
+    },
+    {
+      "id": "cog.mountain_sino",
+      "family": "Sino-Xenic",
+      "origin": "Middle Chinese 山 (*srɛn) — pictograph of three mountain peaks",
+      "entries": {
+        "hans": { "lang": "Chinese", "text": "山", "translit": "shān", "ipa": "/ʂán/", "meaning": "mountain" },
+        "hant": { "lang": "Traditional Chinese", "text": "山", "translit": "shān", "ipa": "/ʂán/", "meaning": "mountain" },
+        "jpan": { "lang": "Japanese", "text": "やま", "translit": "yama / san", "ipa": "/jama/", "meaning": "mountain" },
+        "hang": { "lang": "Korean", "text": "산", "translit": "san", "ipa": "/san/", "meaning": "mountain" }
+      }
+    },
+    {
+      "id": "cog.student_sino",
+      "family": "Sino-Xenic",
+      "origin": "Classical Chinese 學生 (study + person/life)",
+      "entries": {
+        "hans": { "lang": "Chinese", "text": "学生", "translit": "xuésheng", "ipa": "/ɕɥěʂəŋ/", "meaning": "student" },
+        "hant": { "lang": "Traditional Chinese", "text": "學生", "translit": "xuésheng", "ipa": "/ɕɥěʂəŋ/", "meaning": "student" },
+        "jpan": { "lang": "Japanese", "text": "がくせい", "translit": "gakusei", "ipa": "/ɡakɯseː/", "meaning": "student" },
+        "hang": { "lang": "Korean", "text": "학생", "translit": "haksaeng", "ipa": "/haks͈ɛŋ/", "meaning": "student" }
+      }
+    },
+    {
+      "id": "cog.phone_sino",
+      "family": "Sino-Xenic",
+      "origin": "Modern East Asian compound 電話 (electricity + speech)",
+      "entries": {
+        "hans": { "lang": "Chinese", "text": "电话", "translit": "diànhuà", "ipa": "/tjɛ̂nxwâ/", "meaning": "telephone" },
+        "hant": { "lang": "Traditional Chinese", "text": "電話", "translit": "diànhuà", "ipa": "/tjɛ̂nxwâ/", "meaning": "telephone" },
+        "jpan": { "lang": "Japanese", "text": "でんわ", "translit": "denwa", "ipa": "/deɴwa/", "meaning": "telephone" },
+        "hang": { "lang": "Korean", "text": "전화", "translit": "jeonhwa", "ipa": "/tɕʌnhwa/", "meaning": "telephone" }
+      }
+    },
+    {
+      "id": "cog.music",
+      "family": "Internationalism",
+      "origin": "Greek μουσική (mousikḗ, art of the Muses)",
+      "entries": {
+        "cyrl": { "lang": "Russian", "text": "музыка", "translit": "muzyka", "ipa": "/ˈmuzɨkə/", "meaning": "music" },
+        "arab": { "lang": "Arabic", "text": "موسيقى", "translit": "mūsīqā", "ipa": "/muːˈsiːqaː/", "meaning": "music" },
+        "hebr": { "lang": "Hebrew", "text": "מוזיקה", "translit": "muzika", "ipa": "/ˈmuzika/", "meaning": "music" },
+        "latn": { "lang": "English/French/Spanish", "text": "music · musique · música", "translit": "music", "meaning": "music" }
+      }
+    },
+    {
+      "id": "cog.taxi",
+      "family": "Internationalism",
+      "origin": "French taximètre → global taxi",
+      "entries": {
+        "cyrl": { "lang": "Russian", "text": "такси", "translit": "taksi", "ipa": "/tɐkˈsʲi/", "meaning": "taxi" },
+        "jpan": { "lang": "Japanese", "text": "タクシー", "translit": "takushī", "ipa": "/takɯɕiː/", "meaning": "taxi" },
+        "hang": { "lang": "Korean", "text": "택시", "translit": "taeksi", "ipa": "/tʰɛkɕ͈i/", "meaning": "taxi" },
+        "hebr": { "lang": "Hebrew", "text": "טקסי", "translit": "taksi", "ipa": "/ˈtaksi/", "meaning": "taxi" },
+        "latn": { "lang": "English/French/Spanish", "text": "taxi", "translit": "taxi", "meaning": "taxi" }
+      }
+    }
+  ],
+  "words": [
+    {
+      "scriptId": "arab",
+      "text": "بيت",
+      "ttsText": "بَيْت",
+      "ipa": "/bajt/",
+      "etymology": "Proto-Semitic *bayt- (dwelling); also gave the alphabet the name of letter B (bet/bāʾ).",
+      "morphology": "Root ب-ي-ت (b-y-t, spend the night / dwell); plural بُيُوت (buyūt).",
+      "cognateGroup": "cog.house_semitic",
+      "examples": [
+        { "text": "هذا بيت كبير", "ttsText": "هٰذَا بَيْتٌ كَبِيرٌ", "translit": "hādhā baytun kabīr", "meaning": "This is a big house." }
+      ],
+      "idioms": [
+        { "text": "البيت بيتك", "ttsText": "البَيْتُ بَيْتُك", "translit": "al-baytu baytuk", "meaning": "Make yourself at home.", "literal": "The house is your house." }
+      ]
+    },
+    {
+      "scriptId": "arab",
+      "text": "كتاب",
+      "ttsText": "كِتَاب",
+      "ipa": "/kiˈtaːb/",
+      "etymology": "From Semitic root ك-ت-ب (write), shared with Hebrew כתב.",
+      "morphology": "Root ك-ت-ب + pattern fiʿāl (noun of written work); plural كُتُب (kutub).",
+      "cognateGroup": "cog.write_semitic",
+      "examples": [
+        { "text": "أقرأ كتابا جديدا", "ttsText": "أَقْرَأُ كِتَابًا جَدِيدًا", "translit": "aqraʾu kitāban jadīdan", "meaning": "I am reading a new book." }
+      ],
+      "idioms": [
+        { "text": "خير جليس كتاب", "ttsText": "خَيْرُ جَلِيسٍ كِتَاب", "translit": "khayru jalīsin kitāb", "meaning": "A book is the best companion." }
+      ]
+    },
+    {
+      "scriptId": "arab",
+      "text": "سلام",
+      "ttsText": "سَلَام",
+      "ipa": "/saˈlaːm/",
+      "etymology": "Semitic root س-ل-م (wholeness, safety), direct twin of Hebrew שלום (shalom).",
+      "morphology": "Root س-ل-م; yields سَالِم (safe) and إِسْلَام (peaceful surrender).",
+      "cognateGroup": "cog.peace_semitic",
+      "idioms": [
+        { "text": "السلام عليكم", "ttsText": "السَّلَامُ عَلَيْكُم", "translit": "as-salāmu ʿalaykum", "meaning": "Peace be upon you (hello)." }
+      ]
+    },
+    {
+      "scriptId": "arab",
+      "text": "قهوة",
+      "ttsText": "قَهْوَة",
+      "ipa": "/ˈqahwa/",
+      "etymology": "Source of the word coffee / café worldwide via Ottoman Turkish kahve.",
+      "cognateGroup": "cog.coffee",
+      "cognateOf": ["en", "fr", "es"]
+    },
+    {
+      "scriptId": "arab",
+      "text": "شاي",
+      "ttsText": "شَاي",
+      "ipa": "/ʃaːj/",
+      "etymology": "Silk Road wanderwort from Chinese 茶 (chá).",
+      "cognateGroup": "cog.tea",
+      "cognateOf": ["en", "fr", "es"]
+    },
+    {
+      "scriptId": "hebr",
+      "text": "בית",
+      "ttsText": "בַּיִת",
+      "ipa": "/ˈbajit/",
+      "etymology": "Proto-Semitic *bayt- (dwelling); direct cognate of Arabic بيت (bayt).",
+      "morphology": "Singular בַּיִת (bayit); plural בָּתִּים (batim).",
+      "cognateGroup": "cog.house_semitic",
+      "idioms": [
+        { "text": "תרגיש בבית", "ttsText": "תַּרְגִּישׁ בַּבַּיִת", "translit": "targish ba-bayit", "meaning": "Feel at home." }
+      ]
+    },
+    {
+      "scriptId": "hebr",
+      "text": "שלום",
+      "ttsText": "שָׁלוֹם",
+      "ipa": "/ʃaˈlom/",
+      "etymology": "Root ש-ל-ם (completeness, peace), twin of Arabic سلام (salām).",
+      "cognateGroup": "cog.peace_semitic"
+    },
+    {
+      "scriptId": "hebr",
+      "text": "קפה",
+      "ttsText": "קָפֶה",
+      "ipa": "/kaˈfe/",
+      "etymology": "Internationalism from Arabic قَهْوَة (qahwa).",
+      "cognateGroup": "cog.coffee",
+      "cognateOf": ["en", "fr", "es"]
+    },
+    {
+      "scriptId": "cyrl",
+      "text": "мама",
+      "ttsText": "ма́ма",
+      "ipa": "/ˈmamə/",
+      "etymology": "Universal nursery root reinforced by Indo-European *méh₂tēr (mother, mère, madre, माता).",
+      "morphology": "Feminine noun (-а); plural ма́мы.",
+      "cognateGroup": "cog.mother_ie",
+      "cognateOf": ["en", "fr", "es"],
+      "examples": [
+        { "text": "мама дома", "ttsText": "ма́ма до́ма", "translit": "mama doma", "meaning": "Mom is at home." }
+      ]
+    },
+    {
+      "scriptId": "cyrl",
+      "text": "кофе",
+      "ttsText": "ко́фе",
+      "ipa": "/ˈkofʲe/",
+      "etymology": "Borrowed via Dutch koffie from Arabic qahwa; indeclinable noun in Russian.",
+      "cognateGroup": "cog.coffee",
+      "cognateOf": ["en", "fr", "es"],
+      "examples": [
+        { "text": "один кофе, пожалуйста", "ttsText": "оди́н ко́фе, пожа́луйста", "translit": "odin kofe, pozhaluysta", "meaning": "One coffee, please." }
+      ]
+    },
+    {
+      "scriptId": "cyrl",
+      "text": "чай",
+      "ttsText": "чай",
+      "ipa": "/tɕaj/",
+      "etymology": "Overland Silk Road loan from Chinese 茶 (chá), shared with Hindi चाय and Arabic شاي.",
+      "cognateGroup": "cog.tea",
+      "cognateOf": ["en", "fr", "es"],
+      "idioms": [
+        { "text": "приходите на чай", "ttsText": "приходи́те на чай", "translit": "prikhodite na chay", "meaning": "Drop by for tea (warm invitation)." }
+      ]
+    },
+    {
+      "scriptId": "cyrl",
+      "text": "такси",
+      "ttsText": "такси́",
+      "ipa": "/tɐkˈsʲi/",
+      "etymology": "International loanword from French taximètre.",
+      "cognateGroup": "cog.taxi",
+      "cognateOf": ["en", "fr", "es"]
+    },
+    {
+      "scriptId": "cyrl",
+      "text": "дом",
+      "ttsText": "дом",
+      "ipa": "/dom/",
+      "etymology": "Proto-Indo-European *dṓm (house) — cognate with Latin domus and English domestic.",
+      "morphology": "Masculine noun; plural дома́ (houses), diminutive до́мик (little house).",
+      "cognateOf": ["en", "fr", "es"],
+      "idioms": [
+        { "text": "в гостях хорошо, а дома лучше", "ttsText": "в гостя́х хорошо́, а до́ма лу́чше", "translit": "v gostyakh khorosho, a doma luchshe", "meaning": "There is no place like home." }
+      ]
+    },
+    {
+      "scriptId": "deva",
+      "text": "चाय",
+      "ttsText": "चाय",
+      "ipa": "/tʃɑːj/",
+      "etymology": "From Chinese 茶 (chá) via Persian chāy — cognate with Russian чай and Arabic شاي.",
+      "cognateGroup": "cog.tea",
+      "cognateOf": ["en", "fr", "es"]
+    },
+    {
+      "scriptId": "deva",
+      "text": "नाम",
+      "ttsText": "नाम",
+      "ipa": "/nɑːm/",
+      "etymology": "Sanskrit नामन् (nāman) < PIE *h₁nómn̥ — direct cognate with name, nom, nombre, имя.",
+      "cognateGroup": "cog.name_ie",
+      "cognateOf": ["en", "fr", "es"],
+      "examples": [
+        { "text": "मेरा नाम", "ttsText": "मेरा नाम", "translit": "merā nām", "meaning": "My name..." }
+      ]
+    },
+    {
+      "scriptId": "deva",
+      "text": "कमल",
+      "ttsText": "कमल",
+      "ipa": "/kəməl/",
+      "etymology": "Classical Sanskrit कमल (lotus flower), classic first Devanagari word with zero vowel signs.",
+      "morphology": "3 bare consonants with inherent /ə/: क + म + ल."
+    },
+    {
+      "scriptId": "hans",
+      "text": "学生",
+      "ttsText": "学生",
+      "ipa": "/ɕɥěʂəŋ/",
+      "etymology": "学 (study) + 生 (grow/person) — shared across Chinese, Japanese がくせい, and Korean 학생.",
+      "morphology": "学 (learn) + 生 (student/life).",
+      "cognateGroup": "cog.student_sino",
+      "examples": [
+        { "text": "我是学生", "ttsText": "我是学生", "translit": "wǒ shì xuésheng", "meaning": "I am a student." }
+      ]
+    },
+    {
+      "scriptId": "hant",
+      "text": "學生",
+      "ttsText": "學生",
+      "ipa": "/ɕɥěʂəŋ/",
+      "etymology": "Traditional form of 学生 — identical to Japanese 學生/学生 and Korean 학생.",
+      "morphology": "學 (learn) + 生 (student/life).",
+      "cognateGroup": "cog.student_sino"
+    },
+    {
+      "scriptId": "jpan",
+      "text": "コーヒー",
+      "ttsText": "コーヒー",
+      "ipa": "/koːçiː/",
+      "etymology": "Borrowed from Dutch koffie (from Arabic qahwa).",
+      "cognateGroup": "cog.coffee",
+      "cognateOf": ["en", "fr", "es"]
+    },
+    {
+      "scriptId": "jpan",
+      "text": "がくせい",
+      "ttsText": "がくせい",
+      "ipa": "/ɡakɯseː/",
+      "etymology": "Sino-Japanese reading of 学生, twin of Chinese xuésheng and Korean haksaeng.",
+      "cognateGroup": "cog.student_sino"
+    },
+    {
+      "scriptId": "hang",
+      "text": "학생",
+      "ttsText": "학생",
+      "ipa": "/haks͈ɛŋ/",
+      "etymology": "Sino-Korean 學生 (study + person), twin of Chinese xuésheng and Japanese gakusei.",
+      "morphology": "학 (學 study) + 생 (生 person).",
+      "cognateGroup": "cog.student_sino"
+    },
+    {
+      "scriptId": "hang",
+      "text": "커피",
+      "ttsText": "커피",
+      "ipa": "/kʰʌpʰi/",
+      "etymology": "Loanword from English coffee (ultimately Arabic qahwa).",
+      "cognateGroup": "cog.coffee",
+      "cognateOf": ["en", "fr", "es"]
+    }
+  ],
+  "morphLines": [
+    {
+      "id": "morph.arab.ktb",
+      "scriptId": "arab",
+      "pattern": "Trilateral root ك-ت-ب (writing)",
+      "explanation": "One 3-consonant root generates verb, object, and place by swapping vowel templates.",
+      "words": [
+        { "text": "كتب", "ttsText": "كَتَبَ", "translit": "kataba", "meaning": "he wrote", "gloss": "verb" },
+        { "text": "كتاب", "ttsText": "كِتَاب", "translit": "kitāb", "meaning": "book", "gloss": "object" },
+        { "text": "مكتب", "ttsText": "مَكْتَب", "translit": "maktab", "meaning": "desk / office", "gloss": "place (ma-)" }
+      ]
+    },
+    {
+      "id": "morph.hebr.ktv",
+      "scriptId": "hebr",
+      "pattern": "Root כ-ת-ב (writing)",
+      "explanation": "Same Semitic root as Arabic ك-ت-ب: changing prefixes/vowels builds script, letter, and writing.",
+      "words": [
+        { "text": "כתב", "ttsText": "כְּתָב", "translit": "ktav", "meaning": "script", "gloss": "noun" },
+        { "text": "מכתב", "ttsText": "מִכְתָּב", "translit": "mikhtav", "meaning": "letter", "gloss": "mi- prefix" },
+        { "text": "כתיבה", "ttsText": "כְּתִיבָה", "translit": "ktiva", "meaning": "writing", "gloss": "action (-a)" }
+      ]
+    },
+    {
+      "id": "morph.cyrl.dom",
+      "scriptId": "cyrl",
+      "pattern": "Noun root дом- (house)",
+      "explanation": "Suffixes shift singular, plural, and affectionate diminutive on the same stem.",
+      "words": [
+        { "text": "дом", "ttsText": "дом", "translit": "dom", "meaning": "house", "gloss": "singular" },
+        { "text": "дома", "ttsText": "дома́", "translit": "doma", "meaning": "houses / at home", "gloss": "plural" },
+        { "text": "домик", "ttsText": "до́мик", "translit": "domik", "meaning": "little house", "gloss": "diminutive (-ик)" }
+      ]
+    },
+    {
+      "id": "morph.deva.kam",
+      "scriptId": "deva",
+      "pattern": "Inherent vowel + ā-mātrā (ा)",
+      "explanation": "Adding the single vertical bar ा stretches /ə/ to /ɑː/ across consonants.",
+      "words": [
+        { "text": "कम", "ttsText": "कम", "translit": "kam", "meaning": "little / less", "gloss": "short /ə/" },
+        { "text": "काम", "ttsText": "काम", "translit": "kām", "meaning": "work", "gloss": "+ ा (/ɑː/)" },
+        { "text": "नाम", "ttsText": "नाम", "translit": "nām", "meaning": "name", "gloss": "same pattern" }
+      ]
+    },
+    {
+      "id": "morph.jpan.wo",
+      "scriptId": "jpan",
+      "pattern": "Object particle を (o) frames",
+      "explanation": "Put the thing before を and the verb after it to make everyday sentences immediately.",
+      "words": [
+        { "text": "みず", "ttsText": "みず", "translit": "mizu", "meaning": "water", "gloss": "noun" },
+        { "text": "のむ", "ttsText": "のむ", "translit": "nomu", "meaning": "drink", "gloss": "verb" },
+        { "text": "みずをのむ", "ttsText": "みずをのむ", "translit": "mizu o nomu", "meaning": "drink water", "gloss": "phrase" }
+      ]
+    },
+    {
+      "id": "morph.hang.polite",
+      "scriptId": "hang",
+      "pattern": "Polite present -아요 / -어요",
+      "explanation": "Drop -다 from a Korean verb stem and attach -아요 (bright vowel) or -어요 (dark vowel).",
+      "words": [
+        { "text": "가다", "ttsText": "가다", "translit": "gada", "meaning": "to go", "gloss": "dictionary" },
+        { "text": "가요", "ttsText": "가요", "translit": "gayo", "meaning": "go / goes", "gloss": "polite" },
+        { "text": "먹어요", "ttsText": "먹어요", "translit": "meogeoyo", "meaning": "eat / eats", "gloss": "polite (-어요)" }
+      ]
+    },
+    {
+      "id": "morph.hans.xue",
+      "scriptId": "hans",
+      "pattern": "Compound builder 学 (study)",
+      "explanation": "Combine one learned character with another to build high-frequency vocabulary.",
+      "words": [
+        { "text": "学", "ttsText": "学习", "translit": "xué", "meaning": "study", "gloss": "root" },
+        { "text": "学生", "ttsText": "学生", "translit": "xuésheng", "meaning": "student", "gloss": "+ person" },
+        { "text": "大学", "ttsText": "大学", "translit": "dàxué", "meaning": "university", "gloss": "big + study" }
+      ]
+    },
+    {
+      "id": "morph.hant.xue",
+      "scriptId": "hant",
+      "pattern": "Compound builder 學 (study)",
+      "explanation": "Combine one learned character with another to build high-frequency vocabulary.",
+      "words": [
+        { "text": "學", "ttsText": "學習", "translit": "xué", "meaning": "study", "gloss": "root" },
+        { "text": "學生", "ttsText": "學生", "translit": "xuésheng", "meaning": "student", "gloss": "+ person" },
+        { "text": "大學", "ttsText": "大學", "translit": "dàxué", "meaning": "university", "gloss": "big + study" }
+      ]
+    }
+  ],
+  "phrases": [
+    { "id": "ph.arab.join1", "scriptId": "arab", "tier": "formsInContext", "text": "باب", "ttsText": "بَاب", "translit": "bāb", "meaning": "door (initial + non-connector + isolated)" },
+    { "id": "ph.arab.1", "scriptId": "arab", "tier": "phrases", "text": "صباح الخير", "ttsText": "صَبَاحُ الخَيْر", "translit": "ṣabāḥ al-khayr", "ipa": "/sˤaˈbaːħ alˈxajr/", "meaning": "Good morning" },
+    { "id": "ph.arab.2", "scriptId": "arab", "tier": "phrases", "text": "شكرا جزيلا", "ttsText": "شُكْرًا جَزِيلًا", "translit": "shukran jazīlan", "meaning": "Thank you very much" },
+    { "id": "ph.cyrl.1", "scriptId": "cyrl", "tier": "phrases", "text": "доброе утро", "ttsText": "до́брое у́тро", "translit": "dobroye utro", "ipa": "/ˈdobrəjə ˈutrə/", "meaning": "Good morning" },
+    { "id": "ph.cyrl.2", "scriptId": "cyrl", "tier": "phrases", "text": "один кофе", "ttsText": "оди́н ко́фе", "translit": "odin kofe", "meaning": "One coffee" },
+    { "id": "ph.hebr.1", "scriptId": "hebr", "tier": "phrases", "text": "בוקר טוב", "ttsText": "בֹּקֶר טוֹב", "translit": "boker tov", "ipa": "/ˈbokeʁ tov/", "meaning": "Good morning" },
+    { "id": "ph.hebr.2", "scriptId": "hebr", "tier": "phrases", "text": "תודה רבה", "ttsText": "תּוֹדָה רַבָּה", "translit": "toda raba", "meaning": "Thank you very much" },
+    { "id": "ph.deva.1", "scriptId": "deva", "tier": "formsInContext", "text": "का की", "ttsText": "का की", "translit": "kā kī", "meaning": "k + ā / ī mātrā pair" },
+    { "id": "ph.deva.2", "scriptId": "deva", "tier": "phrases", "text": "नमस्ते दोस्त", "ttsText": "नमस्ते दोस्त", "translit": "namaste dost", "meaning": "Hello friend" },
+    { "id": "ph.hans.1", "scriptId": "hans", "tier": "phrases", "text": "早上好", "ttsText": "早上好", "translit": "zǎoshang hǎo", "meaning": "Good morning" },
+    { "id": "ph.hans.2", "scriptId": "hans", "tier": "phrases", "text": "我喝茶", "ttsText": "我喝茶", "translit": "wǒ hē chá", "meaning": "I drink tea" },
+    { "id": "ph.hant.1", "scriptId": "hant", "tier": "phrases", "text": "早上好", "ttsText": "早上好", "translit": "zǎoshang hǎo", "meaning": "Good morning" },
+    { "id": "ph.hant.2", "scriptId": "hant", "tier": "phrases", "text": "我喝茶", "ttsText": "我喝茶", "translit": "wǒ hē chá", "meaning": "I drink tea" },
+    { "id": "ph.jpan.1", "scriptId": "jpan", "tier": "phrases", "text": "おはよう", "ttsText": "おはよう", "translit": "ohayō", "meaning": "Good morning" },
+    { "id": "ph.jpan.2", "scriptId": "jpan", "tier": "phrases", "text": "ありがとう", "ttsText": "ありがとう", "translit": "arigatō", "meaning": "Thank you" },
+    { "id": "ph.hang.1", "scriptId": "hang", "tier": "phrases", "text": "안녕하세요", "ttsText": "안녕하세요", "translit": "annyeonghaseyo", "meaning": "Hello" },
+    { "id": "ph.hang.2", "scriptId": "hang", "tier": "phrases", "text": "감사합니다", "ttsText": "감사합니다", "translit": "gamsahamnida", "meaning": "Thank you" }
+  ],
+  "clozeScenes": [
+    {
+      "id": "cloze.cyrl.cafe1",
+      "scriptId": "cyrl",
+      "sceneId": "tlatoani-macron-cafe",
+      "title": "Tlatoani & Macron at the Café",
+      "caption": "Tlatoani raises a steaming ceramic cup across the small wooden café table.",
+      "complexity": 1,
+      "template": "Я пью ____.",
+      "blanks": [
+        { "answer": "кофе", "ttsText": "ко́фе", "translit": "kofe", "hint": "coffee" }
+      ],
+      "translation": "I drink coffee.",
+      "fullTtsText": "Я пью ко́фе."
+    },
+    {
+      "id": "cloze.cyrl.cafe2",
+      "scriptId": "cyrl",
+      "sceneId": "tlatoani-macron-cafe",
+      "title": "Tlatoani & Macron at the Café",
+      "caption": "Macron opens a notebook beside two cups of tea and coffee.",
+      "complexity": 3,
+      "template": "Мы пьём ____ и ____ утром.",
+      "blanks": [
+        { "answer": "чай", "ttsText": "чай", "translit": "chay", "hint": "tea" },
+        { "answer": "кофе", "ttsText": "ко́фе", "translit": "kofe", "hint": "coffee" }
+      ],
+      "translation": "We drink tea and coffee in the morning.",
+      "fullTtsText": "Мы пьём чай и ко́фе у́тром."
+    },
+    {
+      "id": "cloze.arab.cafe1",
+      "scriptId": "arab",
+      "sceneId": "tlatoani-macron-cafe",
+      "title": "Tlatoani & Macron at the Café",
+      "caption": "A bright courtyard café; Macron pours hot tea beside an open book.",
+      "complexity": 1,
+      "template": "أشرب ____ في الصباح.",
+      "blanks": [
+        { "answer": "شاي", "ttsText": "شَاي", "translit": "shāy", "hint": "tea" }
+      ],
+      "translation": "I drink tea in the morning.",
+      "fullTtsText": "أَشْرَبُ شَايًا فِي الصَّبَاحِ"
+    },
+    {
+      "id": "cloze.arab.library2",
+      "scriptId": "arab",
+      "sceneId": "tlatoani-macron-library",
+      "title": "Tlatoani & Macron in the Study",
+      "caption": "Tall bookshelves surround a quiet house desk lit by morning sun.",
+      "complexity": 3,
+      "template": "في ____ أقرأ ____ جديدا.",
+      "blanks": [
+        { "answer": "بيت", "ttsText": "بَيْت", "translit": "bayt", "hint": "house" },
+        { "answer": "كتاب", "ttsText": "كِتَاب", "translit": "kitāb", "hint": "book" }
+      ],
+      "translation": "In the house I read a new book.",
+      "fullTtsText": "فِي البَيْتِ أَقْرَأُ كِتَابًا جَدِيدًا"
+    },
+    {
+      "id": "cloze.hebr.cafe1",
+      "scriptId": "hebr",
+      "sceneId": "tlatoani-macron-cafe",
+      "title": "Tlatoani & Macron at the Café",
+      "caption": "Morning light pours over the café table and two warm cups.",
+      "complexity": 1,
+      "template": "אני שותה ____ בבוקר.",
+      "blanks": [
+        { "answer": "קפה", "ttsText": "קָפֶה", "translit": "kafe", "hint": "coffee" }
+      ],
+      "translation": "I drink coffee in the morning.",
+      "fullTtsText": "אֲנִי שׁוֹתֶה קָפֶה בַּבֹּקֶר"
+    },
+    {
+      "id": "cloze.deva.cafe1",
+      "scriptId": "deva",
+      "sceneId": "tlatoani-macron-cafe",
+      "title": "Tlatoani & Macron at the Tea Stall",
+      "caption": "Steam curls from clay cups on the market counter.",
+      "complexity": 1,
+      "template": "यह गरम ____ है।",
+      "blanks": [
+        { "answer": "चाय", "ttsText": "चाय", "translit": "cāy", "hint": "tea" }
+      ],
+      "translation": "This is hot tea.",
+      "fullTtsText": "यह गरम चाय है।"
+    },
+    {
+      "id": "cloze.jpan.cafe1",
+      "scriptId": "jpan",
+      "sceneId": "tlatoani-macron-cafe",
+      "title": "Tlatoani & Macron at the Café",
+      "caption": "A calm wooden counter with steaming tea and fresh notebooks.",
+      "complexity": 1,
+      "template": "あさ ____ を のみます。",
+      "blanks": [
+        { "answer": "おちゃ", "ttsText": "おちゃ", "translit": "ocha", "hint": "tea" }
+      ],
+      "translation": "In the morning I drink tea.",
+      "fullTtsText": "あさ おちゃ を のみます。"
+    },
+    {
+      "id": "cloze.hang.cafe1",
+      "scriptId": "hang",
+      "sceneId": "tlatoani-macron-cafe",
+      "title": "Tlatoani & Macron at the Café",
+      "caption": "Two friends sit by the café window practicing Hangul.",
+      "complexity": 1,
+      "template": "저는 ____ 를 마셔요.",
+      "blanks": [
+        { "answer": "커피", "ttsText": "커피", "translit": "keopi", "hint": "coffee" }
+      ],
+      "translation": "I drink coffee.",
+      "fullTtsText": "저는 커피를 마셔요."
+    },
+    {
+      "id": "cloze.hans.garden1",
+      "scriptId": "hans",
+      "sceneId": "tlatoani-macron-garden",
+      "title": "Tlatoani & Macron in the Garden",
+      "caption": "Mountains rise behind a courtyard garden beside a clear stream.",
+      "complexity": 1,
+      "template": "我喝 ____。",
+      "blanks": [
+        { "answer": "水", "ttsText": "水", "translit": "shuǐ", "hint": "water" }
+      ],
+      "translation": "I drink water.",
+      "fullTtsText": "我喝水。"
+    },
+    {
+      "id": "cloze.hant.garden1",
+      "scriptId": "hant",
+      "sceneId": "tlatoani-macron-garden",
+      "title": "Tlatoani & Macron in the Garden",
+      "caption": "Mountains rise behind a courtyard garden beside a clear stream.",
+      "complexity": 1,
+      "template": "我喝 ____。",
+      "blanks": [
+        { "answer": "水", "ttsText": "水", "translit": "shuǐ", "hint": "water" }
+      ],
+      "translation": "I drink water.",
+      "fullTtsText": "我喝水。"
+    }
+  ]
+}

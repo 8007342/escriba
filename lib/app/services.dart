@@ -6,11 +6,13 @@ library;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
+import '../audio/audio.dart';
 import '../content/catalog.dart';
 import '../grading/grading.dart';
 import '../learning/learning.dart' as learning;
 import '../storage/storage.dart';
 import 'adapters.dart';
+import 'platform/pwa_install.dart';
 import 'script_info.dart';
 
 /// Grades one attempt (signature of `HandwritingGrader.grade`, so tests can
@@ -68,7 +70,9 @@ typedef RefFinder = Future<RefGlyph?> Function(String glyph, List<String> sets);
 abstract final class PrefKeys {
   static const styleVoteState = 'styleVoteState';
   static const preferenceModel = 'preferenceModel';
+  static const preferenceModels = 'preferenceModels';
   static const preferenceRatings = 'preferenceRatings';
+  static const preferenceRatingsByStyle = 'preferenceRatingsByStyle';
   static const attemptRatings = 'attemptRatings';
   static const practiceDays = 'practiceDays';
 
@@ -80,6 +84,9 @@ abstract final class PrefKeys {
   /// "More of …" choices of the practice run overview
   /// (`PracticePreferences`: scripts and kinds of card).
   static const practicePreferences = 'practicePreferences';
+
+  /// Strictly local personal-hand prototype bank (never uploaded).
+  static const localHandBank = 'localHandBank';
 }
 
 /// Setting keys in `Profile.settings`.
@@ -96,6 +103,27 @@ abstract final class SettingKeys {
 
   /// Checking pace: `quick`, `normal` or `patient` (`CheckPace`).
   static const checkPace = 'checkPace';
+
+  /// Auto-advance after legible verdicts (default on).
+  static const autoAdvance = 'autoAdvance';
+
+  /// Mute all automatic TTS playback (default off).
+  static const ttsMuted = 'ttsMuted';
+
+  /// Auto-pronounce words/phrases on legible completion (default on).
+  static const autoSpeakWords = 'autoSpeakWords';
+
+  /// Single-letter completion audio: `words`, `sound` or `off` (default `words`).
+  static const letterAudioMode = 'letterAudioMode';
+
+  /// TTS speech rate preset: `slow`, `normal` or `brisk` (default `normal`).
+  static const speechRate = 'speechRate';
+
+  /// Show the ungraded known-script writing slot alongside the target slot (default off after calibration).
+  static const showKnownSlot = 'showKnownSlot';
+
+  /// Enable local-only personal-hand prototype adaptation (default on, stays strictly on device).
+  static const localAdaptation = 'localAdaptation';
 }
 
 class AppServices extends ChangeNotifier {
@@ -108,12 +136,44 @@ class AppServices extends ChangeNotifier {
     GradeWordFn? gradeWord,
     EstimateWordFn? estimateWord,
     EstimateFn? estimate,
+    SpeechService? speech,
+    NeuralRecognizer? neural,
+    PwaInstallBridge? pwaInstall,
     DateTime Function()? clock,
   }) : clock = clock ?? DateTime.now {
-    final grader = HandwritingGrader();
+    this.speech = speech ?? createPlatformSpeechService();
+    speechScheduler = SpeechScheduler(this.speech);
+    this.neural = neural ?? createPlatformNeuralRecognizer();
+    this.pwaInstall = pwaInstall ?? createPwaInstallBridge();
+    this.pwaInstall.canInstall.addListener(notifyListeners);
+    final grader = HandwritingGrader(neural: this.neural);
     _grader = grader;
-    this.grade = grade ?? grader.grade;
-    this.gradeWord = gradeWord ?? WordGrader(renderer: grader.renderer, config: grader.config).grade;
+    this.grade = grade ??
+        ({
+          required strokes,
+          required frame,
+          required glyph,
+          required style,
+          confusables = const [],
+          competitors = const [],
+          styleKey,
+          profile,
+          reference,
+        }) => grader.grade(
+          strokes: strokes,
+          frame: frame,
+          glyph: glyph,
+          style: style,
+          confusables: confusables,
+          competitors: competitors,
+          styleKey: styleKey,
+          profile: profile,
+          reference: reference,
+          preference: preferenceFor(styleKey, profile),
+          guidedCalligraphy: !(styleKey?.contains('cursive') ?? false),
+          scriptId: profile?.script,
+        );
+    this.gradeWord = gradeWord ?? WordGrader(renderer: grader.renderer, config: grader.config, neural: this.neural).grade;
     this.estimate = estimate ?? grader.estimate;
     this.estimateWord = estimateWord ?? grader.estimateWord;
     final loader = RefGlyphLoader();
@@ -131,6 +191,9 @@ class AppServices extends ChangeNotifier {
     GradeWordFn? gradeWord,
     EstimateWordFn? estimateWord,
     EstimateFn? estimate,
+    SpeechService? speech,
+    NeuralRecognizer? neural,
+    PwaInstallBridge? pwaInstall,
     DateTime Function()? clock,
   }) async {
     final s = AppServices._(
@@ -142,6 +205,9 @@ class AppServices extends ChangeNotifier {
       gradeWord: gradeWord,
       estimateWord: estimateWord,
       estimate: estimate,
+      speech: speech,
+      neural: neural,
+      pwaInstall: pwaInstall,
       clock: clock,
     );
     await s._load();
@@ -162,7 +228,56 @@ class AppServices extends ChangeNotifier {
   late final EstimateWordFn estimateWord;
   late final EstimateFn estimate;
   late final RefFinder refs;
+  late final SpeechService speech;
+  late final SpeechScheduler speechScheduler;
+  late final NeuralRecognizer neural;
+  late final PwaInstallBridge pwaInstall;
+  final LocalHandAdapter localHand = LocalHandAdapter();
   HandwritingGrader? _grader;
+
+  bool get localAdaptation => (profile.settings[SettingKeys.localAdaptation] as bool?) ?? true;
+  bool get canInstallPwa => pwaInstall.canInstall.value;
+
+  Future<void> recordPersonalHand(String script, String glyph, List<GradingStroke> strokes) async {
+    if (!localAdaptation || strokes.isEmpty) return;
+    localHand.record(script: script, targetGlyph: glyph, strokes: strokes);
+    neural.addPersonalPrototype(script, glyph, strokes);
+    await repo.putPref(PrefKeys.localHandBank, localHand.toJsonList());
+  }
+
+  /// BCP-47 TTS locale declared for [scriptId]'s primary pack.
+  String ttsLocaleFor(String scriptId) {
+    final script = catalog.script(scriptId);
+    if (script != null) {
+      for (final pid in script.packIds) {
+        final p = catalog.pack(pid);
+        if (p != null && p.ttsLocale != null && p.ttsLocale!.isNotEmpty) return p.ttsLocale!;
+      }
+    }
+    return switch (scriptId) {
+      'arab' => 'ar-SA',
+      'cyrl' => 'ru-RU',
+      'deva' => 'hi-IN',
+      'hang' => 'ko-KR',
+      'hans' => 'zh-CN',
+      'hant' => 'zh-TW',
+      'hebr' => 'he-IL',
+      'jpan' => 'ja-JP',
+      _ => 'en-US',
+    };
+  }
+
+  /// Fallback BCP-47 TTS locales declared for [scriptId].
+  List<String> ttsFallbacksFor(String scriptId) {
+    final script = catalog.script(scriptId);
+    if (script != null) {
+      for (final pid in script.packIds) {
+        final p = catalog.pack(pid);
+        if (p != null && p.ttsFallbacks.isNotEmpty) return p.ttsFallbacks;
+      }
+    }
+    return const [];
+  }
 
   /// Fonts changed (a font finished loading after the first frame): the
   /// cached reference renderings may have been drawn with a fallback or
@@ -173,7 +288,9 @@ class AppServices extends ChangeNotifier {
   Map<String, learning.ItemState> states = {};
   Map<String, bool?> styleVoteState = {};
   late PreferenceModel preference;
+  Map<String, PreferenceModel> preferenceModels = {};
   List<PreferenceRating> ratings = [];
+  Map<String, List<PreferenceRating>> ratingsByStyle = {};
   Set<String> practiceDays = {};
   final Map<String, GapEstimator> _gaps = {};
 
@@ -202,7 +319,15 @@ class AppServices extends ChangeNotifier {
     preference = pm is Map
         ? PreferenceModel.fromJson(Map<String, dynamic>.from(pm))
         : PreferenceModel.fromStyle(StyleProfile.defaultFor('latn'));
+    final pms = await repo.pref(PrefKeys.preferenceModels);
+    preferenceModels = {
+      if (pms is Map)
+        for (final e in pms.entries)
+          if (e.value is Map) '${e.key}': PreferenceModel.fromJson(Map<String, dynamic>.from(e.value as Map)),
+    };
     final rs = await repo.pref(PrefKeys.preferenceRatings);
+    final lh = await repo.pref(PrefKeys.localHandBank);
+    localHand.loadFromJsonList(lh is List ? lh.cast<Object?>() : const []);
     ratings = [
       if (rs is List)
         for (final r in rs.cast<Map>())
@@ -210,6 +335,18 @@ class AppServices extends ChangeNotifier {
             for (final e in (r['scores'] as Map).entries) e.key as String: (e.value as num).toDouble(),
           }, liked: r['liked'] as bool),
     ];
+    final rbs = await repo.pref(PrefKeys.preferenceRatingsByStyle);
+    ratingsByStyle = {
+      if (rbs is Map)
+        for (final e in rbs.entries)
+          if (e.value is List)
+            '${e.key}': [
+              for (final r in (e.value as List).cast<Map>())
+                PreferenceRating({
+                  for (final s in (r['scores'] as Map).entries) s.key as String: (s.value as num).toDouble(),
+                }, liked: r['liked'] as bool),
+            ],
+    };
     final days = await repo.pref(PrefKeys.practiceDays);
     practiceDays = days is List ? days.cast<String>().toSet() : {};
     final prof = await repo.pref(PrefKeys.proficiency);
@@ -249,14 +386,20 @@ class AppServices extends ChangeNotifier {
   /// Practice words of a script (spelled with its letters; the learner's
   /// interests first). Cached until the interests change.
   List<WordEntry> wordsFor(String scriptId) {
-    final key = profile.interests.join(',');
+    final key = '${profile.interests.join(',')}|${profile.knownLanguages.join(',')}';
     if (key != _wordInterests) {
       _words.clear();
       _wordById.clear();
       _wordInterests = key;
     }
     return _words.putIfAbsent(scriptId, () {
-      final l = wordEntriesFor(catalog, scriptId, itemsFor(scriptId), interests: profile.interests);
+      final l = wordEntriesFor(
+        catalog,
+        scriptId,
+        itemsFor(scriptId),
+        interests: profile.interests,
+        knownLanguages: profile.knownLanguages,
+      );
       for (final w in l) {
         _wordById[w.item.id] = w;
       }
@@ -306,6 +449,24 @@ class AppServices extends ChangeNotifier {
 
   /// "check automatically" (learner-profile spec, "Checking settings").
   bool get autoCheck => (profile.settings[SettingKeys.autoCheck] as bool?) ?? true;
+
+  /// Auto-advance after legible verdicts (default on).
+  bool get autoAdvance => (profile.settings[SettingKeys.autoAdvance] as bool?) ?? true;
+
+  /// Mute all automatic TTS playback (default off).
+  bool get ttsMuted => (profile.settings[SettingKeys.ttsMuted] as bool?) ?? false;
+
+  /// Auto-pronounce words and phrases when written legibly (default on).
+  bool get autoSpeakWords => (profile.settings[SettingKeys.autoSpeakWords] as bool?) ?? true;
+
+  /// Single-letter completion audio mode (`words`, `sound`, `off`).
+  String get letterAudioMode => (profile.settings[SettingKeys.letterAudioMode] as String?) ?? 'words';
+
+  /// Speech rate preset (`slow`, `normal`, `brisk`).
+  String get speechRate => (profile.settings[SettingKeys.speechRate] as String?) ?? 'normal';
+
+  /// Whether to keep the ungraded known-script writing slot visible after calibration.
+  bool get showKnownSlot => (profile.settings[SettingKeys.showKnownSlot] as bool?) ?? false;
 
   /// The checking pace until the learner picks one: quick for adults,
   /// patient for children.
@@ -421,9 +582,20 @@ class AppServices extends ChangeNotifier {
     await repo.putPref(PrefKeys.preferenceModel, preference.toJson());
   }
 
-  /// Thumbs on an attempt: retrains the preference model when the attempt
-  /// was legible and has quality scores, and stores the rating.
-  Future<void> rateAttempt(int? attemptId, Assessment a, bool? liked) async {
+  /// Returns the per-style [PreferenceModel] for [styleKey] (creating one seeded
+  /// from [profile] on first use). Falls back to the legacy global [preference]
+  /// when [styleKey] is null.
+  PreferenceModel preferenceFor(String? styleKey, StyleProfile? profile) {
+    if (styleKey == null || styleKey.isEmpty) return preference;
+    return preferenceModels.putIfAbsent(
+      styleKey,
+      () => PreferenceModel.fromStyle(profile ?? StyleProfile.defaultFor('latn')),
+    );
+  }
+
+  /// Thumbs on an attempt: retrains the per-style preference model when the
+  /// attempt was legible and has quality scores, and stores the rating.
+  Future<void> rateAttempt(int? attemptId, Assessment a, bool? liked, {String? styleId, StyleProfile? profile}) async {
     if (attemptId != null) {
       final all = await repo.pref(PrefKeys.attemptRatings);
       final map = all is Map ? Map<String, Object?>.from(all) : <String, Object?>{};
@@ -432,12 +604,29 @@ class AppServices extends ChangeNotifier {
     }
     final q = a.quality;
     if (!a.legible || q == null || liked == null) return;
-    ratings.add(PreferenceRating(q.scores, liked: liked));
-    preference.train(ratings);
-    await repo.putPref(PrefKeys.preferenceRatings, [
-      for (final r in ratings) {'scores': r.scores, 'liked': r.liked},
-    ]);
-    await repo.putPref(PrefKeys.preferenceModel, preference.toJson());
+    final rating = PreferenceRating(q.scores, liked: liked);
+    if (styleId != null && styleId.isNotEmpty) {
+      final model = preferenceFor(styleId, profile);
+      final list = ratingsByStyle.putIfAbsent(styleId, () => []);
+      list.add(rating);
+      model.train(list);
+      await repo.putPref(PrefKeys.preferenceRatingsByStyle, {
+        for (final e in ratingsByStyle.entries)
+          e.key: [
+            for (final r in e.value) {'scores': r.scores, 'liked': r.liked},
+          ],
+      });
+      await repo.putPref(PrefKeys.preferenceModels, {
+        for (final e in preferenceModels.entries) e.key: e.value.toJson(),
+      });
+    } else {
+      ratings.add(rating);
+      preference.train(ratings);
+      await repo.putPref(PrefKeys.preferenceRatings, [
+        for (final r in ratings) {'scores': r.scores, 'liked': r.liked},
+      ]);
+      await repo.putPref(PrefKeys.preferenceModel, preference.toJson());
+    }
   }
 
   Future<String> exportJson() => repo.exportJson(now: clock());

@@ -79,6 +79,9 @@ class AttemptOutcome {
     this.orderCorrect,
     required this.duration,
     required this.at,
+    this.initiationLatencyMs,
+    this.rhythmVariance,
+    this.smoothness,
   });
 
   final String itemId;
@@ -93,6 +96,11 @@ class AttemptOutcome {
   final bool? orderCorrect;
   final Duration duration;
   final DateTime at;
+
+  /// Kinematic fluency telemetry (Group 7).
+  final int? initiationLatencyMs;
+  final double? rhythmVariance;
+  final double? smoothness;
 }
 
 /// An attempt as the engine stores it: the outcome plus the context the
@@ -111,6 +119,9 @@ class AttemptRecord {
     required this.expected,
     this.intervalDays,
     this.gate = false,
+    this.initiationLatencyMs,
+    this.rhythmVariance,
+    this.smoothness,
   });
 
   factory AttemptRecord.fromOutcome(
@@ -131,6 +142,9 @@ class AttemptRecord {
         gap: gap,
         expected: expected,
         gate: gate,
+        initiationLatencyMs: o.initiationLatencyMs,
+        rhythmVariance: o.rhythmVariance,
+        smoothness: o.smoothness,
       );
 
   final Assistance level;
@@ -157,6 +171,9 @@ class AttemptRecord {
   /// placement / probe-first recall. Acquisition-ladder recalls do not
   /// count. Absent in records stored before the flag existed (false).
   final bool gate;
+  final int? initiationLatencyMs;
+  final double? rhythmVariance;
+  final double? smoothness;
 
   /// Attempt time divided by expected time.
   double get timeRatio => expected.inMicroseconds <= 0
@@ -175,6 +192,9 @@ class AttemptRecord {
         expected: expected,
         intervalDays: days,
         gate: gate,
+        initiationLatencyMs: initiationLatencyMs,
+        rhythmVariance: rhythmVariance,
+        smoothness: smoothness,
       );
 
   AttemptRecord withGate(bool g) => AttemptRecord(
@@ -189,6 +209,9 @@ class AttemptRecord {
         expected: expected,
         intervalDays: intervalDays,
         gate: g,
+        initiationLatencyMs: initiationLatencyMs,
+        rhythmVariance: rhythmVariance,
+        smoothness: smoothness,
       );
 
   Map<String, dynamic> toJson() => {
@@ -203,6 +226,9 @@ class AttemptRecord {
         'expectedMs': expected.inMilliseconds,
         if (intervalDays != null) 'intervalDays': intervalDays,
         if (gate) 'gate': true,
+        if (initiationLatencyMs != null) 'latencyMs': initiationLatencyMs,
+        if (rhythmVariance != null) 'rhythmVar': rhythmVariance,
+        if (smoothness != null) 'smoothness': smoothness,
       };
 
   factory AttemptRecord.fromJson(Map<String, dynamic> j) => AttemptRecord(
@@ -217,5 +243,8 @@ class AttemptRecord {
         expected: Duration(milliseconds: (j['expectedMs'] as num).toInt()),
         intervalDays: (j['intervalDays'] as num?)?.toDouble(),
         gate: j['gate'] as bool? ?? false,
+        initiationLatencyMs: (j['latencyMs'] as num?)?.toInt(),
+        rhythmVariance: (j['rhythmVar'] as num?)?.toDouble(),
+        smoothness: (j['smoothness'] as num?)?.toDouble(),
       );
 }

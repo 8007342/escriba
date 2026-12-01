@@ -9,6 +9,8 @@ import 'package:clock/clock.dart' as pkg_clock;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
+import '../audio/audio.dart';
+import '../content/enrichment.dart' as enrich;
 import '../content/model.dart' as content;
 import '../grading/grading_core.dart';
 import '../ink/model.dart';
@@ -167,6 +169,24 @@ Duration? longestPause(List<InkStroke> strokes) {
   return best;
 }
 
+/// Adaptive post-verdict settle pause before auto-advancing on a legible
+/// attempt (fluid-practice-flow spec, "Fluency-scaled auto-advance").
+Duration autoAdvanceDelay({
+  required learning.MasteryState state,
+  required double? paceRatio,
+}) {
+  if (state == learning.MasteryState.fluent && (paceRatio == null || paceRatio <= 1.0)) {
+    return const Duration(milliseconds: 220);
+  }
+  if (state == learning.MasteryState.mastered && (paceRatio == null || paceRatio <= 1.2)) {
+    return const Duration(milliseconds: 360);
+  }
+  if (paceRatio != null && paceRatio > 1.5) return const Duration(milliseconds: 900);
+  if (!state.isAcquiredOrBetter) return const Duration(milliseconds: 750);
+  if (paceRatio != null && paceRatio <= 1.0) return const Duration(milliseconds: 550);
+  return const Duration(milliseconds: 700);
+}
+
 /// Pace note for an attempt time ÷ expected time.
 String? paceNoteFor(double ratio) {
   if (ratio > 1.5) return 'speed comes with practice';
@@ -193,7 +213,24 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   final DateTime Function() _checkClock;
   late final CompletionDetector _detector = CompletionDetector(clock: _checkClock);
   Timer? _timer;
+  Timer? _autoAdvanceTimer;
   int _estimateSeq = 0;
+  double _velocityFactor = 1.0;
+
+  /// True while TTS is speaking a completion word/sample (Group 4 sets this).
+  bool _audioSpeaking = false;
+  bool _advanceAfterAudio = false;
+  DateTime? _autoAdvanceEarliest;
+  bool _hintRevealed = false;
+  ReadingGlossView? _activeMarginGloss;
+  enrich.MorphLine? _activeMorphLine;
+  int _morphStepIndex = 0;
+  enrich.ClozeScene? _activeClozeScene;
+  int _clozeBlankIndex = 0;
+  List<String>? _stripTargets;
+  List<bool?> _stripResults = [];
+  int _stripActiveIndex = 0;
+  String _stripTitle = '';
 
   /// The verdict is shown; recording waits for the grace window.
   Future<void> Function()? _pendingRecord;
@@ -216,6 +253,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   int? _attemptId;
   bool? _rating;
   StrokeDemoView? _demo;
+  bool _cwcCovered = false;
   bool _busy = false;
   int _done = 0;
   String? _pinned;
@@ -267,6 +305,9 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   void dispose() {
     _timer?.cancel();
     _timer = null;
+    _autoAdvanceTimer?.cancel();
+    _autoAdvanceTimer = null;
+    s.speechScheduler.cancel();
     _target.onEvent = null;
     _known.onEvent = null;
     s.removeListener(_servicesChanged);
@@ -329,6 +370,13 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     final scripts = pinned != null ? [pinned] : s.targets;
     if (scripts.isEmpty) return;
     final all = {...s.targets, ...scripts};
+    final confusables = <String, List<String>>{};
+    for (final t in all) {
+      for (final it in s.catalog.itemsForScript(t)) {
+        final peers = <String>[...it.confusables, if (it.falseFriendOf != null) it.falseFriendOf!];
+        if (peers.isNotEmpty) confusables[it.id] = peers;
+      }
+    }
     _planner = learning.SessionPlanner(
       itemsByScript: {for (final t in all) t: s.itemsFor(t)},
       wordsByScript: {
@@ -343,6 +391,8 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
       now: s.clock,
       profile: _learnerProfile,
       preferences: s.practicePreferences,
+      audioEnabled: !s.ttsMuted,
+      confusablesByItem: confusables,
     );
     _roundLearned0 = _acquiredLetters();
     _roundWords = 0;
@@ -486,6 +536,9 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   void _clearCard() {
     _timer?.cancel();
     _timer = null;
+    _cancelAutoAdvance();
+    s.speechScheduler.cancel();
+    _audioSpeaking = false;
     _estimateSeq++;
     _pendingRecord = null;
     _firstExpected = null;
@@ -501,6 +554,380 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     _attemptId = null;
     _rating = null;
     _demo = null;
+    _cwcCovered = false;
+    _hintRevealed = false;
+    _activeMarginGloss = null;
+  }
+
+  /// Presents a continuous ruled-line fluency strip (3–5 glyphs or 2–4 words)
+  /// along the script's LTR/RTL axis with hybrid spatial-boundary instant commit.
+  void presentFluencyStrip(String scriptId, List<String> targets, {String title = 'write smoothly across the line'}) {
+    if (targets.isEmpty) return;
+    _activeMorphLine = null;
+    _activeClozeScene = null;
+    _stripTargets = List.of(targets);
+    _stripResults = List<bool?>.filled(targets.length, null);
+    _stripActiveIndex = 0;
+    _stripTitle = title;
+    _presentStripCell(scriptId, 0);
+  }
+
+  void _presentStripCell(String scriptId, int idx) {
+    final targets = _stripTargets;
+    if (targets == null || idx < 0 || idx >= targets.length) return;
+    _stripActiveIndex = idx;
+    final text = targets[idx];
+    final word = WordEntry(
+      item: learning.LearningItem(
+        id: 'strip.$scriptId.$idx.$text',
+        script: scriptId,
+        strokeCount: math.max(2, text.runes.length * 2),
+        order: idx,
+        components: const ['strip'],
+        text: text,
+      ),
+      text: text,
+      translit: '',
+      meanings: const {},
+    );
+    final card = learning.Card(
+      itemId: word.item.id,
+      script: scriptId,
+      assistance: learning.Assistance.recall,
+      isNew: false,
+      isReview: false,
+      isWord: text.runes.length > 1,
+      purpose: learning.CardPurpose.burst,
+      stripCount: targets.length,
+    );
+    _clearCard();
+    _card = card;
+    _word = word;
+    final base = buildWordCard(card, word);
+    _view = PromptCardView(
+      known: base.known,
+      target: base.target,
+      level: base.level,
+      knownScriptName: base.knownScriptName,
+      isWord: card.isWord,
+      showKnownSlot: false,
+      knownReference: KnownReferenceMode.hidden,
+      fluencyStrip: _buildStripView(base.target.direction),
+    );
+    _detector
+      ..auto = s.autoCheck
+      ..pace = s.checkPace
+      ..tier = CompletionTier.strip
+      ..velocityFactor = _velocityFactor
+      ..gap = s.gapEstimator(scriptId, GapGroup.memory).estimate;
+    final now = s.clock();
+    _known.startAttempt(presentedAt: now);
+    _target.startAttempt(presentedAt: now);
+    notifyListeners();
+  }
+
+  FluencyStripView? _buildStripView(TextDirection dir) {
+    final targets = _stripTargets;
+    if (targets == null) return null;
+    final doneCount = _stripResults.where((r) => r != null).length;
+    final passedCount = _stripResults.where((r) => r == true).length;
+    final summary = doneCount == targets.length
+        ? '$passedCount / ${targets.length} smooth!'
+        : null;
+    return FluencyStripView(
+      title: _stripTitle,
+      activeIndex: _stripActiveIndex,
+      direction: dir,
+      batchSummary: summary,
+      cells: [
+        for (var i = 0; i < targets.length; i++)
+          FluencyStripCellView(index: i, target: targets[i], passed: _stripResults[i]),
+      ],
+    );
+  }
+
+  /// Commits the current strip cell immediately (called on spatial boundary
+  /// crossing into the next cell or on final-cell submit) and advances inline
+  /// without breaking flow.
+  void commitStripCell({required bool passed}) {
+    final targets = _stripTargets;
+    final c = _card;
+    if (targets == null || c == null) return;
+    _stripResults[_stripActiveIndex] = passed;
+    if (_stripActiveIndex + 1 < targets.length) {
+      _presentStripCell(c.script, _stripActiveIndex + 1);
+    } else {
+      final v = _view;
+      if (v != null) {
+        _view = PromptCardView(
+          known: v.known,
+          target: v.target,
+          level: v.level,
+          knownScriptName: v.knownScriptName,
+          isWord: v.isWord,
+          showKnownSlot: v.showKnownSlot,
+          knownReference: v.knownReference,
+          fluencyStrip: _buildStripView(v.target.direction),
+        );
+      }
+      notifyListeners();
+    }
+  }
+
+  void _cancelAutoAdvance() {
+    _autoAdvanceTimer?.cancel();
+    _autoAdvanceTimer = null;
+    _advanceAfterAudio = false;
+    _autoAdvanceEarliest = null;
+  }
+
+  /// Called by audio playback (Group 4) when auto-spoken completion audio starts/ends.
+  void setAudioSpeaking(bool speaking) {
+    _audioSpeaking = speaking;
+    if (!speaking && _advanceAfterAudio && _cardShown && _feedback != null && _feedback!.legible) {
+      _advanceAfterAudio = false;
+      final now = _checkClock();
+      var wait = const Duration(milliseconds: 180);
+      if (_autoAdvanceEarliest != null) {
+        final rem = _autoAdvanceEarliest!.difference(now);
+        if (rem > wait) wait = rem;
+      }
+      _autoAdvanceTimer?.cancel();
+      _autoAdvanceTimer = Timer(wait, () {
+        _autoAdvanceTimer = null;
+        if (_cardShown && _feedback != null && _feedback!.legible) next();
+      });
+    }
+  }
+
+  void _scheduleAutoAdvance(learning.Card c, double? paceRatio) {
+    _cancelAutoAdvance();
+    if (!s.autoAdvance || !_cardShown || _feedback == null || !_feedback!.legible) return;
+    final state = _stateOf(c);
+    final delay = autoAdvanceDelay(state: state, paceRatio: paceRatio);
+    _autoAdvanceEarliest = _checkClock().add(delay);
+    if (_audioSpeaking) {
+      _advanceAfterAudio = true;
+      return;
+    }
+    _autoAdvanceTimer = Timer(delay, () {
+      _autoAdvanceTimer = null;
+      if (!identical(_card, c) || !_cardShown || _feedback == null || !_feedback!.legible) return;
+      if (_audioSpeaking) {
+        _advanceAfterAudio = true;
+        return;
+      }
+      next();
+    });
+  }
+
+  learning.MasteryState _stateOf(learning.Card c) {
+    final key = _learningItem(c)?.stateKey ?? c.itemId;
+    return s.states[key]?.state ?? learning.MasteryState.newItem;
+  }
+
+  KnownReferenceMode _knownReferenceFor(learning.Card c) {
+    if (c.isDictation || c.facet == learning.CardFacet.meaningToWrite) return KnownReferenceMode.hidden;
+    final st = _stateOf(c);
+    return switch (st) {
+      learning.MasteryState.newItem || learning.MasteryState.learning => KnownReferenceMode.full,
+      learning.MasteryState.acquired => KnownReferenceMode.subtle,
+      learning.MasteryState.mastered || learning.MasteryState.fluent => KnownReferenceMode.hidden,
+    };
+  }
+
+  /// Builds mastery-gated organic card enrichment (minimal on new/learning;
+  /// IPA + filtered Polyglot Echoes at acquired; etymology/morphology at
+  /// mastered; usage examples & idioms at fluent).
+  CardEnrichmentView? _buildEnrichment(learning.Card c, {WordEntry? word, content.Item? item}) {
+    final st = _stateOf(c);
+    if (!st.isAcquiredOrBetter) return null;
+
+    final activeScripts = <String>{'latn', ...s.targets};
+    final echoes = <PolyglotEchoView>[];
+    String? ipa;
+    String? etymology;
+    String? morphology;
+    var examples = const <String>[];
+    var idioms = const <String>[];
+
+    if (word != null) {
+      ipa = word.ipa;
+      final group = word.cognateGroup != null
+          ? s.catalog.enrichment.cognateGroups[word.cognateGroup!]
+          : s.catalog.enrichment.cognateGroupFor(c.script, word.text);
+      if (group != null) {
+        for (final e in group.echoesFor(currentScriptId: c.script, activeScripts: activeScripts)) {
+          echoes.add(PolyglotEchoView(
+            scriptCode: ScriptInfo.of(e.scriptId).iso,
+            text: e.text,
+            translit: e.translit,
+            label: e.meaning ?? e.langLabel,
+          ));
+        }
+      }
+      if (st.index >= learning.MasteryState.mastered.index) {
+        etymology = word.etymology ?? group?.origin;
+        morphology = word.morphology;
+      }
+      if (st == learning.MasteryState.fluent) {
+        examples = [for (final ex in word.examples) '${ex.text} (${ex.translit}) — ${ex.meaning}'];
+        idioms = [for (final id in word.idioms) '${id.text} — ${id.meaning}'];
+      }
+    } else if (item != null) {
+      ipa = item.tts.ipa ?? item.sound;
+      if (st.index >= learning.MasteryState.mastered.index && item.notes.isNotEmpty) {
+        etymology = item.notes.first;
+      }
+    }
+
+    final view = CardEnrichmentView(
+      ipa: ipa,
+      etymology: etymology,
+      morphology: morphology,
+      echoes: echoes,
+      examples: examples,
+      idioms: idioms,
+    );
+    return view.isEmpty ? null : view;
+  }
+
+  /// Presents a 3-word morphological word-builder mini-line at [stepIndex].
+  void presentMorphLine(enrich.MorphLine line, {int stepIndex = 0}) {
+    if (line.words.isEmpty) return;
+    _activeClozeScene = null;
+    _activeMorphLine = line;
+    _morphStepIndex = stepIndex.clamp(0, line.words.length - 1);
+    final step = line.words[_morphStepIndex];
+    final word = WordEntry(
+      item: learning.LearningItem(
+        id: 'morph.${line.id}.$_morphStepIndex',
+        script: line.scriptId,
+        strokeCount: math.max(4, step.text.runes.length * 2),
+        order: _morphStepIndex,
+        components: const ['morph'],
+        text: step.text,
+      ),
+      text: step.text,
+      translit: step.translit,
+      meanings: {'en': step.meaning},
+      ttsText: step.ttsText,
+    );
+    final card = learning.Card(
+      itemId: word.item.id,
+      script: line.scriptId,
+      assistance: learning.Assistance.copy,
+      isNew: false,
+      isReview: false,
+      isWord: true,
+    );
+    _clearCard();
+    _card = card;
+    _word = word;
+    final base = buildWordCard(card, word);
+    _view = PromptCardView(
+      known: base.known,
+      target: base.target,
+      level: base.level,
+      knownScriptName: base.knownScriptName,
+      isWord: true,
+      showKnownSlot: false,
+      knownReference: KnownReferenceMode.hidden,
+      enrichment: base.enrichment,
+      morphLine: MorphMiniLineView(
+        id: line.id,
+        title: line.explanation,
+        root: line.pattern,
+        activeIndex: _morphStepIndex,
+        steps: [for (final w in line.words) MorphStepView(text: w.text, translit: w.translit, meaning: w.meaning)],
+      ),
+    );
+    _configureDetector(card);
+    _prepareCardAudio(card);
+    final now = s.clock();
+    _known.startAttempt(presentedAt: now);
+    _target.startAttempt(presentedAt: now);
+    notifyListeners();
+  }
+
+  /// Presents a curated illustrated Tlatoani & Macron cloze scene at [blankIndex].
+  void presentClozeScene(enrich.ClozeScene scene, {int blankIndex = 0}) {
+    if (scene.blanks.isEmpty) return;
+    _activeMorphLine = null;
+    _activeClozeScene = scene;
+    _clozeBlankIndex = blankIndex.clamp(0, scene.blanks.length - 1);
+    final blank = scene.blanks[_clozeBlankIndex];
+    final word = WordEntry(
+      item: learning.LearningItem(
+        id: 'cloze.${scene.id}.$_clozeBlankIndex',
+        script: scene.scriptId,
+        strokeCount: math.max(4, blank.answer.runes.length * 2),
+        order: _clozeBlankIndex,
+        components: const ['cloze'],
+        text: blank.answer,
+      ),
+      text: blank.answer,
+      translit: blank.translit,
+      meanings: {'en': blank.hint},
+      ttsText: blank.ttsText,
+    );
+    final card = learning.Card(
+      itemId: word.item.id,
+      script: scene.scriptId,
+      assistance: learning.Assistance.recall,
+      isNew: false,
+      isReview: false,
+      isWord: true,
+      facet: learning.CardFacet.meaningToWrite,
+    );
+    _clearCard();
+    _card = card;
+    _word = word;
+    final base = buildWordCard(card, word);
+    final sceneKey = scene.sceneId.contains('library')
+        ? 'library'
+        : (scene.sceneId.contains('garden') ? 'garden' : 'cafe');
+    final tokens = scene.template
+        .split(RegExp(r'[\s،。؟?!.,]+'))
+        .where((tok) => tok.isNotEmpty && !tok.contains('_'))
+        .toSet();
+    final readingWords = <ReadingGlossView>[];
+    for (final tok in tokens) {
+      final found = s.wordsFor(scene.scriptId).where((w) => w.text == tok).firstOrNull;
+      readingWords.add(ReadingGlossView(
+        word: tok,
+        speakText: found?.speakText ?? tok,
+        translit: found?.translit ?? '',
+        meaning: found?.meanings['en'] ?? scene.translation,
+      ));
+    }
+    _view = PromptCardView(
+      known: base.known,
+      target: base.target,
+      level: base.level,
+      knownScriptName: base.knownScriptName,
+      isWord: true,
+      hidesTransliteration: true,
+      showKnownSlot: false,
+      knownReference: KnownReferenceMode.hidden,
+      clozeScene: ClozeSceneView(
+        id: scene.id,
+        sceneKey: sceneKey,
+        title: scene.title,
+        sentence: scene.template,
+        blanks: [for (final b in scene.blanks) b.hint],
+        activeBlankIndex: _clozeBlankIndex,
+        complexity: scene.complexity,
+        meaning: scene.translation,
+        readingWords: readingWords,
+      ),
+    );
+    _configureDetector(card);
+    _prepareCardAudio(card);
+    final now = s.clock();
+    _known.startAttempt(presentedAt: now);
+    _target.startAttempt(presentedAt: now);
+    notifyListeners();
   }
 
   void _advance() {
@@ -510,6 +937,18 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     final c = p.next();
     if (c == null) return _endRound();
     _show(c);
+  }
+
+  /// Jumps directly to practicing [itemId] in [scriptId] (used by Alphabets "practice this").
+  void practiceItem(String scriptId, String itemId) {
+    _show(learning.Card(
+      itemId: itemId,
+      script: scriptId,
+      assistance: learning.Assistance.copy,
+      isNew: false,
+      isReview: false,
+    ));
+    notifyListeners();
   }
 
   /// Shows [c] as the current card (tests: present any catalog item).
@@ -533,6 +972,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
       _loadDemo(c, _item);
       E2e.log('card shown ${c.script}:${c.itemId} level=${c.assistance.name} planned=$planned');
       _configureDetector(c);
+      _prepareCardAudio(c);
     } else if (_planner != null) {
       E2e.log('session finished done=$_done');
     }
@@ -552,6 +992,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
       strokes: [
         for (final st in ref.strokes) [for (final p in st.median) Offset(p.x, p.y)],
       ],
+      cellSpace: ref.isCellSpace,
     );
     _refStrokes = ref;
     notifyListeners();
@@ -576,10 +1017,24 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     }
     final script = s.catalog.script(c.script)!;
     final info = ScriptInfo.of(c.script);
-    final style = s.modelStyle(c.script);
+    final baseStyle = s.modelStyle(c.script);
+    // Passive font invariance on mastered/fluent prompts (Group 8.2).
+    final stState = _stateOf(c);
+    final style = (stState == learning.MasteryState.mastered || stState == learning.MasteryState.fluent) &&
+            info.styles.length > 1
+        ? info.styles[_done % info.styles.length]
+        : baseStyle;
+    final knownStyle = s.modelStyle('latn');
     final sound = w.translit.isEmpty ? meaning : w.translit;
     return PromptCardView(
-      known: KnownGlyphView(glyph: sound, scriptCode: 'Latn', names: [if (meaning.isNotEmpty) meaning], exampleWord: ''),
+      known: KnownGlyphView(
+        glyph: sound,
+        scriptCode: 'Latn',
+        names: [if (meaning.isNotEmpty) meaning],
+        exampleWord: '',
+        brushKind: knownStyle.brushKind,
+        nibAngle: knownStyle.nibAngle,
+      ),
       target: TargetGlyphView(
         glyph: w.text,
         scriptCode: info.iso,
@@ -592,10 +1047,17 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         direction: script.direction == content.ScriptDirection.rtl ? TextDirection.rtl : TextDirection.ltr,
         modelFontFamily: style.fontFamily,
         squareCell: info.cjk,
+        brushKind: style.brushKind,
+        nibAngle: style.nibAngle,
       ),
       level: c.assistance,
       isWord: true,
       isProbe: c.isProbe,
+      isDictation: c.isDictation,
+      hidesTransliteration: c.isDictation || c.facet == learning.CardFacet.meaningToWrite,
+      showKnownSlot: s.showKnownSlot,
+      knownReference: _knownReferenceFor(c),
+      enrichment: _buildEnrichment(c, word: w),
     );
   }
 
@@ -635,6 +1097,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         ? (pick(item.meanings, [...langs, 'en']) ?? pick(item.names, ['en']) ?? '')
         : (pick(ex.meanings, [...langs, 'en']) ?? '');
     final style = s.modelStyle(c.script);
+    final knownStyle = s.modelStyle('latn');
 
     return PromptCardView(
       known: KnownGlyphView(
@@ -642,6 +1105,8 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         scriptCode: 'Latn',
         names: [for (final l in langs) known.names[l] ?? known.glyph],
         exampleWord: knownExample?.text ?? '',
+        brushKind: knownStyle.brushKind,
+        nibAngle: knownStyle.nibAngle,
       ),
       knownScriptName: 'Latin',
       target: TargetGlyphView(
@@ -656,9 +1121,16 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         direction: script.direction == content.ScriptDirection.rtl ? TextDirection.rtl : TextDirection.ltr,
         modelFontFamily: style.fontFamily,
         squareCell: info.cjk,
+        brushKind: style.brushKind,
+        nibAngle: style.nibAngle,
       ),
       level: c.assistance,
       isProbe: c.isProbe,
+      isDictation: c.isDictation,
+      hidesTransliteration: c.isDictation || c.facet == learning.CardFacet.meaningToWrite,
+      showKnownSlot: s.showKnownSlot,
+      knownReference: _knownReferenceFor(c),
+      enrichment: _buildEnrichment(c, item: item),
     );
   }
 
@@ -694,6 +1166,14 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
       final b = r.baseline;
       _calIndex = 0;
       _calSamples.clear();
+      // Seed each active script's GapEstimator from calibration so single-stroke
+      // letters start near the learner's natural pace instead of cold-start.
+      final seedGap = GapEstimator.fromBaseline(b.secondsPerStroke, child: _child);
+      for (final t in s.targets) {
+        if (s.gapEstimator(t, GapGroup.memory).gaps.isEmpty) {
+          unawaited(s.addGaps(t, GapGroup.memory, [seedGap]));
+        }
+      }
       // Notifies: the session starts.
       s
           .saveBaseline(b, unusual: r.unusual)
@@ -719,6 +1199,179 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
 
   @override
   StrokeDemoView? get demo => _demo;
+
+  @override
+  bool get cwcCovered => _cwcCovered;
+
+  @override
+  bool get hintRevealed => _hintRevealed;
+
+  @override
+  void revealHint() {
+    if (_hintRevealed) return;
+    _hintRevealed = true;
+    notifyListeners();
+  }
+
+  @override
+  void cancelAutoAdvance() => _cancelAutoAdvance();
+
+  SpeechRateOption get _speechRatePreset => switch (s.speechRate) {
+    'slow' => SpeechRateOption.slow,
+    'brisk' => SpeechRateOption.brisk,
+    _ => SpeechRateOption.normal,
+  };
+
+  LetterAudioMode get _letterAudioModeOption => switch (s.letterAudioMode) {
+    'sound' => LetterAudioMode.sound,
+    'off' => LetterAudioMode.off,
+    _ => LetterAudioMode.words,
+  };
+
+  @override
+  void speakPrompt() {
+    final c = _card;
+    if (c == null) return;
+    s.speechScheduler.unlockFromGesture();
+    final locale = s.ttsLocaleFor(c.script);
+    final fallbacks = s.ttsFallbacksFor(c.script);
+    final rate = adaptedSpeechRate(preset: _speechRatePreset, state: _stateOf(c));
+    final text = _word != null
+        ? _word!.speakText
+        : (_item != null ? letterSoundCue(_item!) : null);
+    if (text == null || text.isEmpty) return;
+    unawaited(s.speechScheduler.speakText(
+      text: text,
+      locale: locale,
+      fallbackLocales: fallbacks,
+      rate: rate,
+      ipa: _word?.ipa ?? _item?.tts.ipa,
+    ));
+  }
+
+  @override
+  void speakExample() {
+    final c = _card;
+    final item = _item;
+    if (c == null || item == null || item.examples.isEmpty) return;
+    s.speechScheduler.unlockFromGesture();
+    final ex = item.examples.first;
+    final rate = adaptedSpeechRate(preset: _speechRatePreset, state: _stateOf(c));
+    unawaited(s.speechScheduler.speakText(
+      text: ex.speakText,
+      locale: s.ttsLocaleFor(c.script),
+      fallbackLocales: s.ttsFallbacksFor(c.script),
+      rate: rate,
+    ));
+  }
+
+  @override
+  ReadingGlossView? get activeMarginGloss => _activeMarginGloss;
+
+  @override
+  void lookupReadingWord(String word) {
+    final c = _card;
+    if (c == null || word.trim().isEmpty) return;
+    s.speechScheduler.unlockFromGesture();
+    final fromCloze = _view?.clozeScene?.readingWords.where((w) => w.word == word).firstOrNull;
+    final fromCatalog = s.wordsFor(c.script).where((w) => w.text == word).firstOrNull;
+    final gloss = fromCloze ??
+        ReadingGlossView(
+          word: word,
+          speakText: fromCatalog?.speakText ?? word,
+          translit: fromCatalog?.translit ?? '',
+          meaning: fromCatalog?.meanings['en'] ?? '',
+        );
+    _activeMarginGloss = gloss;
+    if (!s.ttsMuted) {
+      unawaited(s.speechScheduler.speakText(
+        text: gloss.speakText,
+        locale: s.ttsLocaleFor(c.script),
+        fallbackLocales: s.ttsFallbacksFor(c.script),
+        rate: adaptedSpeechRate(preset: _speechRatePreset, state: _stateOf(c)),
+      ));
+    }
+    notifyListeners();
+  }
+
+  @override
+  void dismissMarginGloss() {
+    if (_activeMarginGloss == null) return;
+    _activeMarginGloss = null;
+    notifyListeners();
+  }
+
+  void _prepareCardAudio(learning.Card c) {
+    if (s.ttsMuted) return;
+    final locale = s.ttsLocaleFor(c.script);
+    final fallbacks = s.ttsFallbacksFor(c.script);
+    final rate = adaptedSpeechRate(preset: _speechRatePreset, state: _stateOf(c));
+    if (c.isDictation) {
+      final text = _word != null ? _word!.speakText : (_item != null ? letterSoundCue(_item!) : null);
+      if (text != null && text.isNotEmpty) {
+        unawaited(s.speechScheduler.speakText(
+          text: text,
+          locale: locale,
+          fallbackLocales: fallbacks,
+          rate: rate,
+          ipa: _word?.ipa ?? _item?.tts.ipa,
+        ));
+      }
+      return;
+    }
+    // N+1 lookahead prefetch for the current card's completion audio.
+    final preText = _word != null
+        ? _word!.speakText
+        : (_item != null && _item!.examples.isNotEmpty ? _item!.examples.first.speakText : null);
+    if (preText != null && preText.isNotEmpty) {
+      unawaited(s.speechScheduler.prefetch(
+        text: preText,
+        locale: locale,
+        fallbackLocales: fallbacks,
+        rate: rate,
+      ));
+    }
+  }
+
+  void _playCompletionAudio(learning.Card c) {
+    if (s.ttsMuted) return;
+    final locale = s.ttsLocaleFor(c.script);
+    final fallbacks = s.ttsFallbacksFor(c.script);
+    final state = _stateOf(c);
+    final word = _word;
+    if (word != null) {
+      if (!s.autoSpeakWords) return;
+      final rate = adaptedSpeechRate(preset: _speechRatePreset, state: state);
+      unawaited(s.speechScheduler.speakText(
+        text: word.speakText,
+        locale: locale,
+        fallbackLocales: fallbacks,
+        rate: rate,
+        ipa: word.ipa,
+        onSpeakingChanged: setAudioSpeaking,
+      ));
+      return;
+    }
+    final item = _item;
+    final mode = _letterAudioModeOption;
+    if (item == null || mode == LetterAudioMode.off) return;
+    final langs = s.profile.knownLanguages.isEmpty ? const ['en'] : s.profile.knownLanguages;
+    final choice = s.speechScheduler.playLetterCompletion(
+      item: item,
+      locale: locale,
+      fallbackLocales: fallbacks,
+      mode: mode,
+      ratePreset: _speechRatePreset,
+      state: state,
+      extraWords: s.wordsFor(c.script),
+      meaningLang: langs.first,
+      onSpeakingChanged: setAudioSpeaking,
+    );
+    if (choice != null && _feedback != null) {
+      _feedback = _feedback!.withSpokenGloss(choice.inlineGloss);
+      notifyListeners();
+    }
+  }
 
   @override
   bool get busy => _busy;
@@ -757,6 +1410,8 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     _detector
       ..auto = s.autoCheck
       ..pace = s.checkPace
+      ..tier = c.isWord ? CompletionTier.word : CompletionTier.glyph
+      ..velocityFactor = _velocityFactor
       ..gap = s.gapEstimator(c.script, _groupOf(c.assistance)).estimate;
   }
 
@@ -778,6 +1433,13 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     final c = _card!;
     switch (e) {
       case InkEvent.penDown:
+        s.speechScheduler.unlockFromGesture();
+        s.speechScheduler.cancel();
+        _audioSpeaking = false;
+        if (c.assistance == learning.Assistance.coverWriteCompare && !_cwcCovered) {
+          _cwcCovered = true;
+          notifyListeners();
+        }
         final a = _detector.penDown();
         unawaited(s.addGaps(c.script, _groupOf(c.assistance), _detector.takeGaps()));
         if (a != null) _handle(a);
@@ -786,6 +1448,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         final at = _checkClock();
         _estimateThen((est) => _detector.penUp(est, at: at));
       case InkEvent.undo:
+        _cancelAutoAdvance();
         if (_target.inkStrokes.isEmpty) {
           final a = _detector.undo(null);
           if (a != null) _handle(a);
@@ -797,11 +1460,15 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
           });
         }
       case InkEvent.clear:
+        _cancelAutoAdvance();
         final a = _detector.clear();
         _strokeHint = null;
+        if (_cwcCovered && _feedback == null) _cwcCovered = false;
         if (a != null) _handle(a);
         _reschedule();
+        notifyListeners();
       case InkEvent.hover:
+        _cancelAutoAdvance();
         final wasHeld = _detector.held;
         _detector.hover();
         if (_detector.held != wasHeld) {
@@ -877,6 +1544,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         glyph: item.glyph,
         index: i,
         median: [for (final p in ref.strokes[i].median) Offset(p.x, p.y)],
+        cellSpace: ref.isCellSpace,
       );
     } else if (est.missedInARow == 0) {
       _strokeHint = null;
@@ -1015,7 +1683,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
               confusables: _confusables(item),
               competitors: _competitors(c.script, item),
               styleKey: style.id,
-              profile: StyleProfile.defaultFor(info.gradingKey),
+              profile: StyleProfile.forStyle(style.id, info.gradingKey),
               reference: ref,
             );
       // Reopened (or moved on) while grading: drop this verdict.
@@ -1054,40 +1722,72 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         assistance: c.assistance,
         frame: frame,
       );
+      final gStrokes = gradingStrokes(ink);
+      final firstStrokeT = ink.isEmpty ? null : ink.map((st) => st.downT).reduce((x, y) => x < y ? x : y);
+      final latencyMs = firstStrokeT == null
+          ? null
+          : snapshot.originAt.difference(snapshot.presentedAt).inMilliseconds + firstStrokeT ~/ 1000;
+      final kin = computeKinematics(gStrokes, initiationLatencyMs: latencyMs);
       final meta = <String, Object?>{
         'session': planner.sessionId,
         'durationMs': duration.inMilliseconds,
         'assessment': a.toJson(),
         'retry': retry,
+        'kinematics': {
+          if (kin.initiationLatencyMs != null) 'initiationLatencyMs': kin.initiationLatencyMs,
+          'rhythmVariance': kin.rhythmVariance,
+          'velocityPeaksPerStroke': kin.velocityPeaksPerStroke,
+          'smoothness': kin.smoothness,
+        },
         ..._checkMeta(commit, a, duration, expected, ink, snapshot),
       };
       Future<void> record() async {
         if (!identical(c, _card)) return;
         if (!retry) {
-          final outcome = attemptOutcome(
-            a,
-            itemId: c.itemId,
-            script: c.script,
-            level: c.assistance,
-            duration: duration,
-            at: now,
-          );
-          final updated = planner.recordOutcome(outcome);
-          final exp = updated.recent.isEmpty ? null : updated.recent.last.expected;
+          final synthetic = _activeMorphLine != null || _activeClozeScene != null || _stripTargets != null;
+          Duration? exp;
+          String storeKey = c.itemId;
+          if (!synthetic) {
+            final outcome = attemptOutcome(
+              a,
+              itemId: c.itemId,
+              script: c.script,
+              level: c.assistance,
+              duration: duration,
+              at: now,
+              initiationLatencyMs: kin.initiationLatencyMs,
+              rhythmVariance: kin.rhythmVariance,
+              smoothness: kin.smoothness,
+            );
+            final updated = planner.recordOutcome(outcome);
+            exp = updated.recent.isEmpty ? null : updated.recent.last.expected;
+            storeKey = updated.key;
+            await _persist(planner);
+          }
           _firstExpected = exp;
           _firstRecorded = true;
           _log(c, legible: a.legible, ratio: ratio);
           _done++;
           if (c.isWord) _roundWords++;
+          if (a.legible && ratio != null) {
+            // Smooth rolling stroke-velocity adaptation (drives single-stroke wait scaling).
+            _velocityFactor = (_velocityFactor * 0.75 + ratio.clamp(0.55, 1.35) * 0.25).clamp(0.55, 1.35);
+          }
           notifyListeners();
-          await _persist(planner);
           _attemptId = await s.addAttempt(
             storedAttempt(
               snapshot,
-              itemId: updated.key,
+              itemId: storeKey,
               extraMeta: {...meta, if (exp != null) 'expectedMs': exp.inMilliseconds},
             ),
           );
+          if (a.legible && identical(c, _card)) {
+            if (item != null && s.localAdaptation) {
+              unawaited(s.recordPersonalHand(c.script, item.glyph, gStrokes));
+            }
+            _playCompletionAudio(c);
+            _scheduleAutoAdvance(c, ratio);
+          }
         } else {
           // Only the first attempt counts: a retry is practice only.
           final key = _learningItem(c)?.stateKey ?? c.itemId;
@@ -1125,7 +1825,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   Duration? _expectedFor(learning.Card c, learning.SessionPlanner planner) {
     final li = _learningItem(c);
     if (li == null) return null;
-    final mastered = s.states.values.where((st) => st.state.index >= learning.MasteryState.mastered.index).length;
+    final mastered = planner.masteredCount(c.script);
     return learning.expectedTime(li, s.baseline ?? fallbackBaseline, config.noveltyFactor(mastered));
   }
 
@@ -1189,15 +1889,43 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     final c = _card;
     if (skipped && c != null) _log(c);
     _done = skipped ? _done + 1 : _done;
+    if (_activeMorphLine != null) {
+      final line = _activeMorphLine!;
+      if (_morphStepIndex + 1 < line.words.length) {
+        presentMorphLine(line, stepIndex: _morphStepIndex + 1);
+        return;
+      }
+      _activeMorphLine = null;
+    }
+    if (_activeClozeScene != null) {
+      final scene = _activeClozeScene!;
+      if (_clozeBlankIndex + 1 < scene.blanks.length) {
+        presentClozeScene(scene, blankIndex: _clozeBlankIndex + 1);
+        return;
+      }
+      _activeClozeScene = null;
+    }
+    if (_stripTargets != null) {
+      _stripTargets = null;
+      _stripResults = [];
+    }
     _advance();
     notifyListeners();
   }
 
   @override
   void rate(bool? up) {
+    _cancelAutoAdvance();
     _rating = up;
     final a = _assessment;
-    if (a != null) s.rateAttempt(_attemptId, a, up);
+    final c = _card;
+    if (a != null) {
+      final style = c == null ? null : s.modelStyle(c.script);
+      final profile = c == null || style == null
+          ? null
+          : StyleProfile.forStyle(style.id, ScriptInfo.of(c.script).gradingKey);
+      s.rateAttempt(_attemptId, a, up, styleId: style?.id, profile: profile);
+    }
     notifyListeners();
   }
 
@@ -1320,8 +2048,66 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   void setCardShown(bool shown) {
     if (shown == _cardShown) return;
     _cardShown = shown;
+    if (!shown) _cancelAutoAdvance();
     _reschedule();
   }
+
+  @override
+  QuickSettingsView get quickSettings => QuickSettingsView(
+    ttsMuted: s.ttsMuted,
+    autoSpeakWords: s.autoSpeakWords,
+    letterAudioMode: LetterAudioMode.values.firstWhere(
+      (m) => m.name == s.letterAudioMode,
+      orElse: () => LetterAudioMode.words,
+    ),
+    speechRate: SpeechRateOption.values.firstWhere(
+      (r) => r.name == s.speechRate,
+      orElse: () => SpeechRateOption.normal,
+    ),
+    autoAdvance: s.autoAdvance,
+    autoCheck: s.autoCheck,
+    checkPace: CheckPaceOption.values.byName(s.checkPace.name),
+    touchWriting: s.touchWriting,
+    calligraphyFeedback: s.calligraphyFeedback,
+    scripts: [
+      for (final t in s.targets)
+        QuickScriptOption(id: t, name: _scriptName(t), scriptCode: ScriptInfo.of(t).iso),
+    ],
+    pinnedScriptId: _pinned,
+  );
+
+  @override
+  void setTtsMuted(bool value) => unawaited(s.setSetting(SettingKeys.ttsMuted, value));
+
+  @override
+  void setAutoSpeakWords(bool value) => unawaited(s.setSetting(SettingKeys.autoSpeakWords, value));
+
+  @override
+  void setLetterAudioMode(LetterAudioMode mode) => unawaited(s.setSetting(SettingKeys.letterAudioMode, mode.name));
+
+  @override
+  void setSpeechRate(SpeechRateOption rate) => unawaited(s.setSetting(SettingKeys.speechRate, rate.name));
+
+  @override
+  void setAutoAdvance(bool value) {
+    if (!value) _cancelAutoAdvance();
+    unawaited(s.setSetting(SettingKeys.autoAdvance, value));
+  }
+
+  @override
+  void setAutoCheck(bool value) => unawaited(s.setSetting(SettingKeys.autoCheck, value));
+
+  @override
+  void setCheckPace(CheckPaceOption pace) => unawaited(s.setSetting(SettingKeys.checkPace, pace.name));
+
+  @override
+  void setTouchWriting(bool value) => unawaited(s.setSetting(SettingKeys.touchWriting, value));
+
+  @override
+  void setCalligraphyFeedback(bool value) => unawaited(s.setSetting(SettingKeys.calligraphyFeedback, value));
+
+  @override
+  void pinScript(String? scriptId) => pin(scriptId);
 
   /// Whether the current card is on screen (tests).
   @visibleForTesting

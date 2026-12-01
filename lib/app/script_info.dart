@@ -5,6 +5,7 @@ library;
 import 'package:flutter/painting.dart';
 
 import '../ink/ink_surface.dart' show GuideKind;
+import '../ink/render/brushes.dart' show Brush, BrushKind, brushFor;
 import '../notebook_ui/theme.dart';
 
 /// Bundled script font families (assets/fonts/script, see SOURCES.txt).
@@ -37,13 +38,34 @@ String? scriptFontResolver(String iso) => switch (iso) {
 void installScriptFonts() => ScriptFonts.resolver = scriptFontResolver;
 
 /// A hand (font) a script can be modelled in. The learner's thumbs pick the
-/// model hand: trace guides and grading references use it.
+/// model hand: trace guides, calligraphy brush and grading references use it.
 class ScriptStyle {
-  const ScriptStyle(this.id, this.name, this.fontFamily);
+  const ScriptStyle(
+    this.id,
+    this.name,
+    this.fontFamily, {
+    this.brushKind = BrushKind.pressurePen,
+    this.nibAngle,
+  });
 
   final String id;
   final String name;
   final String fontFamily;
+  final BrushKind brushKind;
+
+  /// Nib edge angle in radians for [BrushKind.broadNib] styles.
+  final double? nibAngle;
+
+  /// Builds the ink brush for this hand in notebook ink colour.
+  Brush createBrush({Color color = NotebookPalette.ink}) =>
+      brushFor(brushKind, color: color, size: defaultBrushSize(brushKind), nibAngle: nibAngle);
+
+  static double defaultBrushSize(BrushKind kind) => switch (kind) {
+    BrushKind.monoline => 4.5,
+    BrushKind.pressurePen => 6.0,
+    BrushKind.broadNib => 9.5,
+    BrushKind.pointedBrush => 9.5,
+  };
 }
 
 class ScriptInfo {
@@ -85,24 +107,28 @@ class ScriptInfo {
       id: 'latn',
       iso: 'Latn',
       styles: [
-        ScriptStyle('latn-school', 'school hand', NotebookFonts.hand),
-        ScriptStyle('latn-print', 'print', ScriptFontFamilies.notoSans),
-        ScriptStyle('latn-quick', 'quick hand', NotebookFonts.title),
+        ScriptStyle('latn-school', 'school hand', NotebookFonts.hand, brushKind: BrushKind.pressurePen),
+        ScriptStyle('latn-print', 'print', ScriptFontFamilies.notoSans, brushKind: BrushKind.monoline),
+        ScriptStyle('latn-quick', 'quick hand', NotebookFonts.title, brushKind: BrushKind.pressurePen),
       ],
     ),
     'cyrl': ScriptInfo(
       id: 'cyrl',
       iso: 'Cyrl',
       styles: [
-        ScriptStyle('cyrl-print', 'print', ScriptFontFamilies.notoSans),
-        ScriptStyle('cyrl-hand', 'handwritten', NotebookFonts.title),
+        ScriptStyle('cyrl-print', 'print', ScriptFontFamilies.notoSans, brushKind: BrushKind.monoline),
+        ScriptStyle('cyrl-hand', 'handwritten', NotebookFonts.title, brushKind: BrushKind.pressurePen),
       ],
     ),
-    'arab': ScriptInfo(id: 'arab', iso: 'Arab', styles: [ScriptStyle('arab-naskh', 'naskh', ScriptFontFamilies.amiri)]),
+    'arab': ScriptInfo(
+      id: 'arab',
+      iso: 'Arab',
+      styles: [ScriptStyle('arab-naskh', 'naskh', ScriptFontFamilies.amiri, brushKind: BrushKind.broadNib, nibAngle: 0.61)],
+    ),
     'hans': ScriptInfo(
       id: 'hans',
       iso: 'Hans',
-      styles: [ScriptStyle('hans-kai', 'kai (brush)', ScriptFontFamilies.wenKai)],
+      styles: [ScriptStyle('hans-kai', 'kai (brush)', ScriptFontFamilies.wenKai, brushKind: BrushKind.pointedBrush)],
       refSets: ['han', 'strokes'],
       gradingScript: 'hani',
       cjk: true,
@@ -110,7 +136,7 @@ class ScriptInfo {
     'hant': ScriptInfo(
       id: 'hant',
       iso: 'Hant',
-      styles: [ScriptStyle('hant-kai', 'kai (brush)', ScriptFontFamilies.wenKaiTC)],
+      styles: [ScriptStyle('hant-kai', 'kai (brush)', ScriptFontFamilies.wenKaiTC, brushKind: BrushKind.pointedBrush)],
       refSets: ['han', 'strokes'],
       gradingScript: 'hani',
       cjk: true,
@@ -118,28 +144,30 @@ class ScriptInfo {
     'jpan': ScriptInfo(
       id: 'jpan',
       iso: 'Jpan',
-      styles: [ScriptStyle('jpan-textbook', 'textbook', ScriptFontFamilies.kleeOne)],
+      styles: [ScriptStyle('jpan-textbook', 'textbook', ScriptFontFamilies.kleeOne, brushKind: BrushKind.pointedBrush)],
       refSets: ['kana', 'kanji', 'han'],
       cjk: true,
     ),
     'hebr': ScriptInfo(
       id: 'hebr',
       iso: 'Hebr',
-      styles: [ScriptStyle('hebr-block', 'block print', ScriptFontFamilies.notoSansHebrew)],
+      styles: [
+        ScriptStyle('hebr-block', 'block print', ScriptFontFamilies.notoSansHebrew, brushKind: BrushKind.broadNib, nibAngle: 0.52),
+      ],
     ),
     'deva': ScriptInfo(
       id: 'deva',
       iso: 'Deva',
       styles: [
-        ScriptStyle('deva-print', 'print', ScriptFontFamilies.notoSansDevanagari),
-        ScriptStyle('deva-hand', 'handwritten', NotebookFonts.hand),
+        ScriptStyle('deva-print', 'print', ScriptFontFamilies.notoSansDevanagari, brushKind: BrushKind.monoline),
+        ScriptStyle('deva-hand', 'handwritten', NotebookFonts.hand, brushKind: BrushKind.pressurePen),
       ],
     ),
     // Hangul blocks are square: one block per cell, like Han and kana.
     'hang': ScriptInfo(
       id: 'hang',
       iso: 'Hang',
-      styles: [ScriptStyle('hang-print', 'handwritten print', ScriptFontFamilies.gowunDodum)],
+      styles: [ScriptStyle('hang-print', 'handwritten print', ScriptFontFamilies.gowunDodum, brushKind: BrushKind.pressurePen)],
       refSets: ['hangul'],
       cjk: true,
     ),

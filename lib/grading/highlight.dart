@@ -3,6 +3,8 @@
 /// highlight"). Pure Dart.
 library;
 
+import 'dart:math' as math;
+
 import 'geometry/geometry.dart';
 import 'input.dart';
 import 'stage0.dart' show ShapeComparison;
@@ -91,12 +93,28 @@ class InkHighlight {
       extra.addAll(_runs(pts, shape, far, 2));
     }
 
+    final fit = cmp.fit!;
+    // On severely partial attempts (low coverage + extreme scale-up), fitting
+    // the full reference onto the tiny ink fragment warps the overlay. Anchor
+    // the model around the ink's centroid at a bounded uniform scale instead.
+    final partialAnchor = cmp.coverage < 0.45 && (fit.sx > 2.2 || fit.sy > 2.2);
+    final refBounds = ref.skeletonBounds;
+    final clampedScale = math.min(fit.sx, fit.sy).clamp(0.74, 1.54);
+    P2 mapShapeToGrid(P2 q) {
+      if (!partialAnchor || refBounds == null) return cmp.fromShape(q);
+      final refCenter = sf.toShape(P2(refBounds.centerX, refBounds.centerY));
+      final bx = frame.box;
+      final anchorX = fit.from.x.clamp(m.toGrid(bx.left + bx.width * 0.15, 0).x, m.toGrid(bx.right - bx.width * 0.15, 0).x);
+      final anchorY = fit.from.y.clamp(m.toGrid(0, bx.top + bx.height * 0.15).y, m.toGrid(0, bx.bottom - bx.height * 0.15).y);
+      return P2(anchorX + (q.x - refCenter.x) / clampedScale, anchorY + (q.y - refCenter.y) / clampedScale);
+    }
+
     // Missing: the model's centrelines far from the learner's ink.
     final missing = <List<P2>>[];
     final model = <List<P2>>[];
     for (final l in ref.centrelines) {
       final shape = [for (final p in l) sf.toShape(p)];
-      final onInk = [for (final q in shape) canvas(cmp.fromShape(q))];
+      final onInk = [for (final q in shape) canvas(mapShapeToGrid(q))];
       model.add(onInk);
       final far = [for (final q in shape) at(dtA, q) > tol];
       final dotLike = pathLength(shape) < 2;
@@ -108,7 +126,7 @@ class InkHighlight {
     }
 
     // The font glyph as laid out in the frame → on the ink.
-    P2 f(P2 c) => canvas(cmp.fromShape(sf.toShape(m.toGrid(c.x, c.y))));
+    P2 f(P2 c) => canvas(mapShapeToGrid(sf.toShape(m.toGrid(c.x, c.y))));
     final o = f(const P2(0, 0)), ux = f(const P2(1, 0)), uy = f(const P2(0, 1));
     final transform = fontModel ? ModelTransform(ux.x - o.x, uy.x - o.x, uy.y - o.y, o.x, o.y) : null;
     return InkHighlight(extra: extra, missing: missing, model: model, fontTransform: transform);

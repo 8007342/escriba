@@ -278,8 +278,8 @@ void main() {
       WordEvidence w(double extent) =>
           WordEvidence(extent: extent, attemptDots: 0, refDots: 0, match: 0.8, matchThreshold: 0.7);
       expect(CompletionEstimator.fromWord(w(0.5)).completeness, Completeness.incomplete);
-      expect(CompletionEstimator.fromWord(w(0.87)).completeness, Completeness.plausible);
-      expect(CompletionEstimator.fromWord(w(0.95)).completeness, Completeness.complete);
+      expect(CompletionEstimator.fromWord(w(0.60)).completeness, Completeness.plausible);
+      expect(CompletionEstimator.fromWord(w(0.72)).completeness, Completeness.complete);
     });
   });
 

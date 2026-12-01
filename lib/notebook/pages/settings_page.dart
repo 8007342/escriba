@@ -87,6 +87,25 @@ class _SettingsPageState extends State<SettingsPage> {
               ),
             ),
           ),
+          if (vm.canInstallPwa) ...[
+            const BlankLine(),
+            const Heading('Install app', highlight: NotebookPalette.blue),
+            const PencilLine('keep Escriba on your home screen for offline practice'),
+            PageRow(
+              child: OnRules(
+                child: Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  widthFactor: 1,
+                  child: ScribbleButton(
+                    key: const Key('pwa-install-btn'),
+                    label: 'install Escriba app',
+                    color: FeedbackInk.green,
+                    onPressed: vm.installPwa,
+                  ),
+                ),
+              ),
+            ),
+          ],
           const BlankLine(),
           const Heading('My speed', highlight: NotebookPalette.blue),
           PageRow(
@@ -110,12 +129,28 @@ class _SettingsPageState extends State<SettingsPage> {
             const PencilLine('everything stays on this device')
           else
             PencilLine(vm.storageNote!, key: const Key('storage-note'), margin: const MarginNote('not saved!')),
+          CheckLine(
+            key: const Key('setting-local-adapt'),
+            boxKey: const Key('setting-local-adapt-box'),
+            label: 'adapt to my handwriting (stays on this device)',
+            value: vm.localAdaptation,
+            onChanged: (v) => vm.localAdaptation = v,
+          ),
           PageRow(
             child: OnRules(
-              child: Align(
-                alignment: AlignmentDirectional.centerStart,
-                widthFactor: 1,
-                child: ScribbleButton(key: const Key('export'), label: 'save a copy to a file', onPressed: vm.export),
+              child: Wrap(
+                spacing: m.lineSpacing * 0.6,
+                runSpacing: 4,
+                children: [
+                  ScribbleButton(key: const Key('export'), label: 'save a copy to a file', onPressed: vm.export),
+                  ScribbleButton(
+                    key: const Key('export-strokes-cc0'),
+                    label: 'export anonymous strokes (CC0)',
+                    arrow: false,
+                    color: NotebookPalette.pencil,
+                    onPressed: vm.exportAnonymousStrokes,
+                  ),
+                ],
               ),
             ),
           ),
