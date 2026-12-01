@@ -10,6 +10,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
 import '../audio/audio.dart';
+import '../content/enrichment.dart' as enrich;
 import '../content/model.dart' as content;
 import '../grading/grading_core.dart';
 import '../ink/model.dart';
@@ -221,6 +222,11 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   bool _advanceAfterAudio = false;
   DateTime? _autoAdvanceEarliest;
   bool _hintRevealed = false;
+  ReadingGlossView? _activeMarginGloss;
+  enrich.MorphLine? _activeMorphLine;
+  int _morphStepIndex = 0;
+  enrich.ClozeScene? _activeClozeScene;
+  int _clozeBlankIndex = 0;
 
   /// The verdict is shown; recording waits for the grace window.
   Future<void> Function()? _pendingRecord;
@@ -360,6 +366,13 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     final scripts = pinned != null ? [pinned] : s.targets;
     if (scripts.isEmpty) return;
     final all = {...s.targets, ...scripts};
+    final confusables = <String, List<String>>{};
+    for (final t in all) {
+      for (final it in s.catalog.itemsForScript(t)) {
+        final peers = <String>[...it.confusables, if (it.falseFriendOf != null) it.falseFriendOf!];
+        if (peers.isNotEmpty) confusables[it.id] = peers;
+      }
+    }
     _planner = learning.SessionPlanner(
       itemsByScript: {for (final t in all) t: s.itemsFor(t)},
       wordsByScript: {
@@ -374,6 +387,8 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
       now: s.clock,
       profile: _learnerProfile,
       preferences: s.practicePreferences,
+      audioEnabled: !s.ttsMuted,
+      confusablesByItem: confusables,
     );
     _roundLearned0 = _acquiredLetters();
     _roundWords = 0;
@@ -537,6 +552,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     _demo = null;
     _cwcCovered = false;
     _hintRevealed = false;
+    _activeMarginGloss = null;
   }
 
   void _cancelAutoAdvance() {
@@ -592,13 +608,207 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   }
 
   KnownReferenceMode _knownReferenceFor(learning.Card c) {
-    if (c.isDictation) return KnownReferenceMode.hidden;
+    if (c.isDictation || c.facet == learning.CardFacet.meaningToWrite) return KnownReferenceMode.hidden;
     final st = _stateOf(c);
     return switch (st) {
       learning.MasteryState.newItem || learning.MasteryState.learning => KnownReferenceMode.full,
       learning.MasteryState.acquired => KnownReferenceMode.subtle,
       learning.MasteryState.mastered || learning.MasteryState.fluent => KnownReferenceMode.hidden,
     };
+  }
+
+  /// Builds mastery-gated organic card enrichment (minimal on new/learning;
+  /// IPA + filtered Polyglot Echoes at acquired; etymology/morphology at
+  /// mastered; usage examples & idioms at fluent).
+  CardEnrichmentView? _buildEnrichment(learning.Card c, {WordEntry? word, content.Item? item}) {
+    final st = _stateOf(c);
+    if (!st.isAcquiredOrBetter) return null;
+
+    final activeScripts = <String>{'latn', ...s.targets};
+    final echoes = <PolyglotEchoView>[];
+    String? ipa;
+    String? etymology;
+    String? morphology;
+    var examples = const <String>[];
+    var idioms = const <String>[];
+
+    if (word != null) {
+      ipa = word.ipa;
+      final group = word.cognateGroup != null
+          ? s.catalog.enrichment.cognateGroups[word.cognateGroup!]
+          : s.catalog.enrichment.cognateGroupFor(c.script, word.text);
+      if (group != null) {
+        for (final e in group.echoesFor(currentScriptId: c.script, activeScripts: activeScripts)) {
+          echoes.add(PolyglotEchoView(
+            scriptCode: ScriptInfo.of(e.scriptId).iso,
+            text: e.text,
+            translit: e.translit,
+            label: e.meaning ?? e.langLabel,
+          ));
+        }
+      }
+      if (st.index >= learning.MasteryState.mastered.index) {
+        etymology = word.etymology ?? group?.origin;
+        morphology = word.morphology;
+      }
+      if (st == learning.MasteryState.fluent) {
+        examples = [for (final ex in word.examples) '${ex.text} (${ex.translit}) — ${ex.meaning}'];
+        idioms = [for (final id in word.idioms) '${id.text} — ${id.meaning}'];
+      }
+    } else if (item != null) {
+      ipa = item.tts.ipa ?? item.sound;
+      if (st.index >= learning.MasteryState.mastered.index && item.notes.isNotEmpty) {
+        etymology = item.notes.first;
+      }
+    }
+
+    final view = CardEnrichmentView(
+      ipa: ipa,
+      etymology: etymology,
+      morphology: morphology,
+      echoes: echoes,
+      examples: examples,
+      idioms: idioms,
+    );
+    return view.isEmpty ? null : view;
+  }
+
+  /// Presents a 3-word morphological word-builder mini-line at [stepIndex].
+  void presentMorphLine(enrich.MorphLine line, {int stepIndex = 0}) {
+    if (line.words.isEmpty) return;
+    _activeClozeScene = null;
+    _activeMorphLine = line;
+    _morphStepIndex = stepIndex.clamp(0, line.words.length - 1);
+    final step = line.words[_morphStepIndex];
+    final word = WordEntry(
+      item: learning.LearningItem(
+        id: 'morph.${line.id}.$_morphStepIndex',
+        script: line.scriptId,
+        strokeCount: math.max(4, step.text.runes.length * 2),
+        order: _morphStepIndex,
+        components: const ['morph'],
+        text: step.text,
+      ),
+      text: step.text,
+      translit: step.translit,
+      meanings: {'en': step.meaning},
+      ttsText: step.ttsText,
+    );
+    final card = learning.Card(
+      itemId: word.item.id,
+      script: line.scriptId,
+      assistance: learning.Assistance.copy,
+      isNew: false,
+      isReview: false,
+      isWord: true,
+    );
+    _clearCard();
+    _card = card;
+    _word = word;
+    final base = buildWordCard(card, word);
+    _view = PromptCardView(
+      known: base.known,
+      target: base.target,
+      level: base.level,
+      knownScriptName: base.knownScriptName,
+      isWord: true,
+      showKnownSlot: false,
+      knownReference: KnownReferenceMode.hidden,
+      enrichment: base.enrichment,
+      morphLine: MorphMiniLineView(
+        id: line.id,
+        title: line.explanation,
+        root: line.pattern,
+        activeIndex: _morphStepIndex,
+        steps: [for (final w in line.words) MorphStepView(text: w.text, translit: w.translit, meaning: w.meaning)],
+      ),
+    );
+    _configureDetector(card);
+    _prepareCardAudio(card);
+    final now = s.clock();
+    _known.startAttempt(presentedAt: now);
+    _target.startAttempt(presentedAt: now);
+    notifyListeners();
+  }
+
+  /// Presents a curated illustrated Tlatoani & Macron cloze scene at [blankIndex].
+  void presentClozeScene(enrich.ClozeScene scene, {int blankIndex = 0}) {
+    if (scene.blanks.isEmpty) return;
+    _activeMorphLine = null;
+    _activeClozeScene = scene;
+    _clozeBlankIndex = blankIndex.clamp(0, scene.blanks.length - 1);
+    final blank = scene.blanks[_clozeBlankIndex];
+    final word = WordEntry(
+      item: learning.LearningItem(
+        id: 'cloze.${scene.id}.$_clozeBlankIndex',
+        script: scene.scriptId,
+        strokeCount: math.max(4, blank.answer.runes.length * 2),
+        order: _clozeBlankIndex,
+        components: const ['cloze'],
+        text: blank.answer,
+      ),
+      text: blank.answer,
+      translit: blank.translit,
+      meanings: {'en': blank.hint},
+      ttsText: blank.ttsText,
+    );
+    final card = learning.Card(
+      itemId: word.item.id,
+      script: scene.scriptId,
+      assistance: learning.Assistance.recall,
+      isNew: false,
+      isReview: false,
+      isWord: true,
+      facet: learning.CardFacet.meaningToWrite,
+    );
+    _clearCard();
+    _card = card;
+    _word = word;
+    final base = buildWordCard(card, word);
+    final sceneKey = scene.sceneId.contains('library')
+        ? 'library'
+        : (scene.sceneId.contains('garden') ? 'garden' : 'cafe');
+    final tokens = scene.template
+        .split(RegExp(r'[\s،。؟?!.,]+'))
+        .where((tok) => tok.isNotEmpty && !tok.contains('_'))
+        .toSet();
+    final readingWords = <ReadingGlossView>[];
+    for (final tok in tokens) {
+      final found = s.wordsFor(scene.scriptId).where((w) => w.text == tok).firstOrNull;
+      readingWords.add(ReadingGlossView(
+        word: tok,
+        speakText: found?.speakText ?? tok,
+        translit: found?.translit ?? '',
+        meaning: found?.meanings['en'] ?? scene.translation,
+      ));
+    }
+    _view = PromptCardView(
+      known: base.known,
+      target: base.target,
+      level: base.level,
+      knownScriptName: base.knownScriptName,
+      isWord: true,
+      hidesTransliteration: true,
+      showKnownSlot: false,
+      knownReference: KnownReferenceMode.hidden,
+      clozeScene: ClozeSceneView(
+        id: scene.id,
+        sceneKey: sceneKey,
+        title: scene.title,
+        sentence: scene.template,
+        blanks: [for (final b in scene.blanks) b.hint],
+        activeBlankIndex: _clozeBlankIndex,
+        complexity: scene.complexity,
+        meaning: scene.translation,
+        readingWords: readingWords,
+      ),
+    );
+    _configureDetector(card);
+    _prepareCardAudio(card);
+    final now = s.clock();
+    _known.startAttempt(presentedAt: now);
+    _target.startAttempt(presentedAt: now);
+    notifyListeners();
   }
 
   void _advance() {
@@ -707,8 +917,10 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
       isWord: true,
       isProbe: c.isProbe,
       isDictation: c.isDictation,
+      hidesTransliteration: c.isDictation || c.facet == learning.CardFacet.meaningToWrite,
       showKnownSlot: s.showKnownSlot,
       knownReference: _knownReferenceFor(c),
+      enrichment: _buildEnrichment(c, word: w),
     );
   }
 
@@ -778,8 +990,10 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
       level: c.assistance,
       isProbe: c.isProbe,
       isDictation: c.isDictation,
+      hidesTransliteration: c.isDictation || c.facet == learning.CardFacet.meaningToWrite,
       showKnownSlot: s.showKnownSlot,
       knownReference: _knownReferenceFor(c),
+      enrichment: _buildEnrichment(c, item: item),
     );
   }
 
@@ -912,6 +1126,42 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
       fallbackLocales: s.ttsFallbacksFor(c.script),
       rate: rate,
     ));
+  }
+
+  @override
+  ReadingGlossView? get activeMarginGloss => _activeMarginGloss;
+
+  @override
+  void lookupReadingWord(String word) {
+    final c = _card;
+    if (c == null || word.trim().isEmpty) return;
+    s.speechScheduler.unlockFromGesture();
+    final fromCloze = _view?.clozeScene?.readingWords.where((w) => w.word == word).firstOrNull;
+    final fromCatalog = s.wordsFor(c.script).where((w) => w.text == word).firstOrNull;
+    final gloss = fromCloze ??
+        ReadingGlossView(
+          word: word,
+          speakText: fromCatalog?.speakText ?? word,
+          translit: fromCatalog?.translit ?? '',
+          meaning: fromCatalog?.meanings['en'] ?? '',
+        );
+    _activeMarginGloss = gloss;
+    if (!s.ttsMuted) {
+      unawaited(s.speechScheduler.speakText(
+        text: gloss.speakText,
+        locale: s.ttsLocaleFor(c.script),
+        fallbackLocales: s.ttsFallbacksFor(c.script),
+        rate: adaptedSpeechRate(preset: _speechRatePreset, state: _stateOf(c)),
+      ));
+    }
+    notifyListeners();
+  }
+
+  @override
+  void dismissMarginGloss() {
+    if (_activeMarginGloss == null) return;
+    _activeMarginGloss = null;
+    notifyListeners();
   }
 
   void _prepareCardAudio(learning.Card c) {
@@ -1345,16 +1595,23 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
       Future<void> record() async {
         if (!identical(c, _card)) return;
         if (!retry) {
-          final outcome = attemptOutcome(
-            a,
-            itemId: c.itemId,
-            script: c.script,
-            level: c.assistance,
-            duration: duration,
-            at: now,
-          );
-          final updated = planner.recordOutcome(outcome);
-          final exp = updated.recent.isEmpty ? null : updated.recent.last.expected;
+          final synthetic = _activeMorphLine != null || _activeClozeScene != null;
+          Duration? exp;
+          String storeKey = c.itemId;
+          if (!synthetic) {
+            final outcome = attemptOutcome(
+              a,
+              itemId: c.itemId,
+              script: c.script,
+              level: c.assistance,
+              duration: duration,
+              at: now,
+            );
+            final updated = planner.recordOutcome(outcome);
+            exp = updated.recent.isEmpty ? null : updated.recent.last.expected;
+            storeKey = updated.key;
+            await _persist(planner);
+          }
           _firstExpected = exp;
           _firstRecorded = true;
           _log(c, legible: a.legible, ratio: ratio);
@@ -1365,11 +1622,10 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
             _velocityFactor = (_velocityFactor * 0.75 + ratio.clamp(0.55, 1.35) * 0.25).clamp(0.55, 1.35);
           }
           notifyListeners();
-          await _persist(planner);
           _attemptId = await s.addAttempt(
             storedAttempt(
               snapshot,
-              itemId: updated.key,
+              itemId: storeKey,
               extraMeta: {...meta, if (exp != null) 'expectedMs': exp.inMilliseconds},
             ),
           );
@@ -1478,6 +1734,22 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     final c = _card;
     if (skipped && c != null) _log(c);
     _done = skipped ? _done + 1 : _done;
+    if (_activeMorphLine != null) {
+      final line = _activeMorphLine!;
+      if (_morphStepIndex + 1 < line.words.length) {
+        presentMorphLine(line, stepIndex: _morphStepIndex + 1);
+        return;
+      }
+      _activeMorphLine = null;
+    }
+    if (_activeClozeScene != null) {
+      final scene = _activeClozeScene!;
+      if (_clozeBlankIndex + 1 < scene.blanks.length) {
+        presentClozeScene(scene, blankIndex: _clozeBlankIndex + 1);
+        return;
+      }
+      _activeClozeScene = null;
+    }
     _advance();
     notifyListeners();
   }

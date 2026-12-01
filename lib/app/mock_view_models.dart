@@ -107,6 +107,15 @@ class MockPractice extends ChangeNotifier implements PracticeViewModel {
   void speakExample() {}
 
   @override
+  ReadingGlossView? get activeMarginGloss => null;
+
+  @override
+  void lookupReadingWord(String word) {}
+
+  @override
+  void dismissMarginGloss() {}
+
+  @override
   QuickSettingsView get quickSettings => QuickSettingsView(
     ttsMuted: _ttsMuted,
     autoSpeakWords: _autoSpeakWords,

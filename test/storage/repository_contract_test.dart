@@ -193,7 +193,7 @@ void main() {
 
     test('upgrade hook migrates forward without data loss', () async {
       final factory = newIdbFactoryMemory();
-      final v1 = IdbRepository(factory, dbName: 'm');
+      final v1 = IdbRepository(factory, dbName: 'm', version: 1);
       await v1.open();
       await v1.saveProfile(Profile.defaults().copyWith(interests: ['music']));
       await v1.putItemState('arab.beh', {'state': 'learning'});
@@ -213,6 +213,22 @@ void main() {
       expect(v2.schemaVersion, 2);
       expect((await v2.loadProfile()).interests, ['music']);
       expect(await v2.itemState('arab.beh'), {'state': 'learning', 'migrated': true});
+      await v2.close();
+    });
+
+    test('built-in v1 -> v2 upgrade preserves all existing progress', () async {
+      final factory = newIdbFactoryMemory();
+      final v1 = IdbRepository(factory, dbName: 'mig_v1_v2', version: 1);
+      await v1.open();
+      await v1.saveProfile(Profile.defaults().copyWith(interests: ['food']));
+      await v1.putItemState('cyrl-ru.a', {'v': 1, 'key': 'cyrl-ru.a', 'state': 'acquired'});
+      await v1.close();
+
+      final v2 = IdbRepository(factory, dbName: 'mig_v1_v2');
+      await v2.open();
+      expect(v2.schemaVersion, 2);
+      expect((await v2.loadProfile()).interests, ['food']);
+      expect((await v2.itemState('cyrl-ru.a'))?['key'], 'cyrl-ru.a');
       await v2.close();
     });
 

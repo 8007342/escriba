@@ -13,6 +13,7 @@ class ItemState {
     required this.key,
     this.progress = MasteryProgress.initial,
     this.card,
+    this.facets = const {},
     this.recent = const [],
   });
 
@@ -22,8 +23,11 @@ class ItemState {
   final String key;
   final MasteryProgress progress;
 
-  /// FSRS card; present once the item is acquired.
+  /// Primary FSRS card; present once the item is acquired.
   final fsrs.Card? card;
+
+  /// Per-facet FSRS cards (`form`, `dictation`, `meaningToWrite`, `reading`).
+  final Map<String, fsrs.Card> facets;
 
   /// Most recent attempts (oldest first, at most [recentLimit]).
   final List<AttemptRecord> recent;
@@ -32,7 +36,14 @@ class ItemState {
   Assistance get level => progress.level;
   DateTime? get due => card?.due;
 
+  fsrs.Card? facetCard(String facet) => facets[facet];
+
   bool isDue(DateTime now) => card != null && !card!.due.isAfter(now.toUtc());
+
+  bool isFacetDue(String facet, DateTime now) {
+    final c = facets[facet];
+    return c != null && !c.due.isAfter(now.toUtc());
+  }
 
   /// An item credited by the placement probe: acquired (placed), at recall,
   /// with an FSRS card rated Good when the probe score was at least
@@ -64,16 +75,20 @@ class ItemState {
       {required ReviewScheduler scheduler,
       PacingConfig config = const PacingConfig(),
       int rungSkip = 0,
-      bool probe = false}) {
+      bool probe = false,
+      String facet = 'form'}) {
     var rec = r.level == Assistance.recall &&
             (probe || progress.state.isAcquiredOrBetter)
         ? r.withGate(true)
         : r;
     var newCard = card;
+    final newFacets = Map<String, fsrs.Card>.of(facets);
     if (ReviewScheduler.feedsFsrs(r)) {
       final tentative = stepMastery(progress, rec, config: config, rungSkip: rungSkip);
       if (tentative.state.isAcquiredOrBetter) {
         newCard = scheduler.review(card ?? scheduler.newCard(key, r.at), r);
+        final priorFacet = newFacets[facet] ?? scheduler.newCard('$key:$facet', r.at);
+        newFacets[facet] = scheduler.review(priorFacet, r);
         rec = rec.withInterval(intervalDays(newCard));
       }
     }
@@ -83,17 +98,45 @@ class ItemState {
       key: key,
       progress: p,
       card: newCard,
+      facets: Map.unmodifiable(newFacets),
       recent: keep.length <= recentLimit
           ? keep
           : keep.sublist(keep.length - recentLimit),
     );
   }
 
+  /// Softly credits a component letter when a word containing it is recalled
+  /// legibly: gently refreshes its FSRS schedule if it is already due without
+  /// artificially mutating mastery rungs.
+  ItemState softCredit(DateTime at, ReviewScheduler scheduler) {
+    final c = card;
+    if (c == null || !state.isAcquiredOrBetter) return this;
+    if (!isDue(at)) return this;
+    final synthetic = AttemptRecord(
+      level: Assistance.recall,
+      legible: true,
+      shapeScore: 0.85,
+      duration: const Duration(milliseconds: 800),
+      at: at,
+      sessionId: 'word-credit',
+      expected: const Duration(milliseconds: 800),
+    );
+    return ItemState(
+      key: key,
+      progress: progress,
+      card: scheduler.review(c, synthetic),
+      facets: facets,
+      recent: recent,
+    );
+  }
+
   Map<String, dynamic> toJson() => {
-        'v': 1,
+        'v': 2,
         'key': key,
         'progress': progress.toJson(),
         if (card != null) 'card': cardToJson(card!),
+        if (facets.isNotEmpty)
+          'facets': {for (final e in facets.entries) e.key: cardToJson(e.value)},
         'recent': recent.map((r) => r.toJson()).toList(),
       };
 
@@ -104,6 +147,10 @@ class ItemState {
         card: j['card'] == null
             ? null
             : cardFromJson(Map<String, dynamic>.from(j['card'] as Map)),
+        facets: {
+          for (final e in (j['facets'] as Map? ?? const {}).entries)
+            '${e.key}': cardFromJson(Map<String, dynamic>.from(e.value as Map)),
+        },
         recent: [
           for (final r in (j['recent'] as List? ?? const []))
             AttemptRecord.fromJson(Map<String, dynamic>.from(r as Map))

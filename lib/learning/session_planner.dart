@@ -33,6 +33,10 @@ enum CardPurpose {
   /// An early review of a weak acquired item, when nothing above is left.
   consolidation,
 
+  /// Interleaved confusable-contrast recall pairing two visually/phonetically
+  /// similar acquired items (e.g. Katakana シ vs ツ).
+  contrast,
+
   /// Part of the end-on-a-likely-win closing run.
   closing,
 }
@@ -173,9 +177,12 @@ class SessionPlanner {
     Map<String, List<LearningItem>> wordsByScript = const {},
     Map<String, ScriptProficiency> proficiency = const {},
     this.preferences = PracticePreferences.none,
+    this.audioEnabled = true,
+    Map<String, List<String>> confusablesByItem = const {},
   })  : _now = now ?? DateTime.now,
         _scheduler = scheduler ?? ReviewScheduler(config: config),
         _states = Map.of(states),
+        _confusables = confusablesByItem,
         targets = List.unmodifiable(targets) {
     this.sessionId =
         sessionId ?? 'session-${_now().toUtc().microsecondsSinceEpoch}';
@@ -236,6 +243,10 @@ class SessionPlanner {
   final DateTime Function() _now;
   final ReviewScheduler _scheduler;
   final Map<String, ItemState> _states;
+  final bool audioEnabled;
+  final Map<String, List<String>> _confusables;
+  final List<Card> _contrastQueue = [];
+  final Set<String> _contrastedPairs = {};
   final Map<String, List<LearningItem>> _byScript = {};
   final Map<String, List<LearningItem>> _words = {};
   final Map<String, LearningItem> _items = {};
@@ -419,7 +430,7 @@ class SessionPlanner {
       _ended = true;
       return null;
     }
-    final card = _closing ? _nextClosing() : (_nextPlacement() ?? _nextRegular());
+    final card = _closing ? _nextClosing() : (_nextPlacement() ?? _nextContrast() ?? _nextRegular());
     if (card == null) {
       _ended = true;
       return null;
@@ -445,11 +456,30 @@ class SessionPlanner {
     final record = AttemptRecord.fromOutcome(o,
         sessionId: sessionId, expected: expected, gap: gap);
     final prior = _states[key] ?? _initialState(item, purpose);
-    final updated = prior.record(record,
-        scheduler: _scheduler, config: config, rungSkip: config.rungSkip(profile), probe: probe);
+    final updated = prior.record(
+      record,
+      scheduler: _scheduler,
+      config: config,
+      rungSkip: config.rungSkip(profile),
+      probe: probe,
+      facet: card?.facet.name ?? 'form',
+    );
     _states[key] = updated;
     _changed.add(key);
     _outcomeKeys.add(key);
+
+    // Softly credit component letters whenever a word recall passes.
+    if (item.isWord && o.legible) {
+      for (final compKey in item.components.toSet()) {
+        final compState = _states[compKey];
+        if (compState == null) continue;
+        final credited = compState.softCredit(o.at, _scheduler);
+        if (!identical(credited, compState)) {
+          _states[compKey] = credited;
+          _changed.add(compKey);
+        }
+      }
+    }
 
     if (o.level != Assistance.demo && !probe) {
       _graded++;
@@ -1014,6 +1044,63 @@ class SessionPlanner {
     return l.first;
   }
 
+  Card? _nextContrast() {
+    if (_contrastQueue.isNotEmpty) return _contrastQueue.removeAt(0);
+    if (_confusables.isEmpty) return null;
+    for (final script in _activeScripts) {
+      for (final item in _byScript[script] ?? const <LearningItem>[]) {
+        final peers = _confusables[item.id];
+        if (peers == null || peers.isEmpty) continue;
+        final stA = _states[item.stateKey];
+        if (stA == null || !stA.state.isAcquiredOrBetter) continue;
+        for (final peerId in peers) {
+          final peer = _items[peerId];
+          if (peer == null || peer.script != script) continue;
+          final stB = _states[peer.stateKey];
+          if (stB == null || !stB.state.isAcquiredOrBetter) continue;
+          final pairKey = item.id.compareTo(peer.id) < 0 ? '${item.id}|${peer.id}' : '${peer.id}|${item.id}';
+          if (!_contrastedPairs.add(pairKey)) continue;
+          _contrastQueue.add(Card(
+            itemId: peer.id,
+            script: peer.script,
+            assistance: Assistance.recall,
+            isNew: false,
+            isReview: false,
+            purpose: CardPurpose.contrast,
+          ));
+          return Card(
+            itemId: item.id,
+            script: item.script,
+            assistance: Assistance.recall,
+            isNew: false,
+            isReview: false,
+            purpose: CardPurpose.contrast,
+          );
+        }
+      }
+    }
+    return null;
+  }
+
+  CardFacet _nextFacetFor(_Cand c) {
+    if (!c.item.isWord) return CardFacet.form;
+    final st = _states[c.item.stateKey];
+    if (st == null || !st.state.isAcquiredOrBetter) return CardFacet.form;
+    if (c.assistance != Assistance.recall && c.assistance != Assistance.free) return CardFacet.form;
+    final now = _now();
+    // Move acquired words past transliteration: meaning-to-write first, then
+    // audio dictation (when audio is enabled), alternating as facets come due.
+    if (!st.facets.containsKey(CardFacet.meaningToWrite.name) ||
+        st.isFacetDue(CardFacet.meaningToWrite.name, now)) {
+      return CardFacet.meaningToWrite;
+    }
+    if (audioEnabled &&
+        (!st.facets.containsKey(CardFacet.dictation.name) || st.isFacetDue(CardFacet.dictation.name, now))) {
+      return CardFacet.dictation;
+    }
+    return st.recent.length.isEven ? CardFacet.meaningToWrite : (audioEnabled ? CardFacet.dictation : CardFacet.meaningToWrite);
+  }
+
   Card _toCard(_Cand c) => Card(
         itemId: c.item.id,
         script: c.item.script,
@@ -1022,6 +1109,7 @@ class SessionPlanner {
         isReview: c.kind == _Kind.review,
         purpose: c.purpose,
         isWord: c.item.isWord,
+        facet: _nextFacetFor(c),
       );
 
   void _issue(Card card) {

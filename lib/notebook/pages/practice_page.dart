@@ -13,6 +13,7 @@ import '../paper_painter.dart';
 import 'common.dart';
 import 'error_highlight.dart';
 import 'pages.dart';
+import 'scene_illustration.dart';
 import 'stroke_demo.dart';
 
 /// The practice spread. Landscape: the prompt card on the left page, the
@@ -88,9 +89,13 @@ class PracticePage extends StatelessWidget {
       PencilLine(
         card.isDictation && hide
             ? 'listen & write  (${t.scriptName})'
-            : (hide ? 'from memory  (${t.scriptName})' : '$what  (${t.scriptName})'),
+            : (card.hidesTransliteration && hide
+                ? 'from meaning  (${t.scriptName})'
+                : (hide ? 'from memory  (${t.scriptName})' : '$what  (${t.scriptName})')),
         margin: MarginNote(t.scriptName, color: NotebookPalette.pencil),
       ),
+      if (card.clozeScene != null) ..._clozePrompt(context, card.clozeScene!, t.scriptCode),
+      if (card.morphLine != null) ..._morphLinePrompt(context, card.morphLine!, t.scriptCode),
       PageRow(
         child: _GlyphBlock(
           key: const Key('target-glyph'),
@@ -100,8 +105,9 @@ class PracticePage extends StatelessWidget {
           direction: t.direction,
           lines: [
             if (hide) _Line(recallPrompt(card), pencil: true, key: const Key('recall-prompt')),
-            if (!card.isWord && !(card.isDictation && hide)) _Line(t.name, scriptCode: t.scriptCode),
-            if (t.transliteration.isNotEmpty && !(card.isDictation && hide)) _Line('sounds like “${t.transliteration}”'),
+            if (!card.isWord && !(card.hidesTransliteration && hide)) _Line(t.name, scriptCode: t.scriptCode),
+            if (t.transliteration.isNotEmpty && !(card.hidesTransliteration && hide))
+              _Line('sounds like “${t.transliteration}”'),
             if (t.exampleWord.isNotEmpty && !hide)
               _Line(
                 t.exampleTransliteration.isEmpty ? t.exampleWord : '${t.exampleWord}  (${t.exampleTransliteration})',
@@ -113,6 +119,8 @@ class PracticePage extends StatelessWidget {
           ],
         ),
       ),
+      if (card.enrichment != null && !card.enrichment!.isEmpty) ..._enrichmentBlock(context, card.enrichment!),
+      if (vm.activeMarginGloss != null) _marginGlossBanner(context, vm.activeMarginGloss!),
       PageRow(
         child: SizedBox(
           height: m.lineSpacing,
@@ -143,6 +151,181 @@ class PracticePage extends StatelessWidget {
       PencilLine('which hand do you like?', margin: MarginNote('style', color: NotebookPalette.pencil)),
       for (final st in vm.styles) _StyleVote(vm: vm, style: st, size: m.lineSpacing * 0.95),
     ];
+  }
+
+  List<Widget> _enrichmentBlock(BuildContext context, CardEnrichmentView e) {
+    final m = RulesScope.of(context);
+    return [
+      PageRow(
+        key: const Key('card-enrichment'),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (e.ipa != null && e.ipa!.isNotEmpty)
+              OnRules(
+                child: Text(
+                  'IPA  ${e.ipa!}',
+                  key: const Key('enrichment-ipa'),
+                  style: HandStyles.small(m, color: NotebookPalette.pencil),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            if ((e.etymology != null && e.etymology!.isNotEmpty) ||
+                (e.morphology != null && e.morphology!.isNotEmpty))
+              OnRules(
+                child: Text(
+                  [if (e.morphology != null) e.morphology!, if (e.etymology != null) e.etymology!].join(' · '),
+                  key: const Key('enrichment-etymology'),
+                  style: HandStyles.small(m, color: NotebookPalette.ink),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            if (e.echoes.isNotEmpty)
+              OnRules(
+                child: Text(
+                  'echoes: ${e.echoes.map((x) => '${x.text} (${x.translit})').join(' ↔ ')}',
+                  key: const Key('enrichment-echoes'),
+                  style: HandStyles.small(m, color: NotebookPalette.pencil),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            if (e.idioms.isNotEmpty || e.examples.isNotEmpty)
+              OnRules(
+                child: Text(
+                  e.idioms.isNotEmpty ? e.idioms.first : e.examples.first,
+                  key: const Key('enrichment-idioms'),
+                  style: HandStyles.small(m, color: NotebookPalette.pencil),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+          ],
+        ),
+      ),
+    ];
+  }
+
+  List<Widget> _morphLinePrompt(BuildContext context, MorphMiniLineView line, String scriptCode) {
+    final m = RulesScope.of(context);
+    return [
+      PageRow(
+        key: const Key('morph-mini-line'),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            OnRules(
+              child: Text(
+                '${line.root}  ·  ${line.title}',
+                style: HandStyles.small(m, color: NotebookPalette.pencil),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+            OnRules(
+              child: Wrap(
+                spacing: 8,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  for (final (i, st) in line.steps.indexed) ...[
+                    if (i > 0) Text('→', style: HandStyles.small(m, color: NotebookPalette.pencil)),
+                    Text(
+                      '${st.text} (${st.meaning})',
+                      key: Key('morph-step-$i'),
+                      style: HandStyles.script(
+                        scriptCode,
+                        m.smallSize * (i == line.activeIndex ? 1.15 : 0.95),
+                        color: i == line.activeIndex ? NotebookPalette.ink : NotebookPalette.pencil,
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    ];
+  }
+
+  List<Widget> _clozePrompt(BuildContext context, ClozeSceneView scene, String scriptCode) {
+    final m = RulesScope.of(context);
+    final tokens = scene.sentence.split(' ');
+    return [
+      PageRow(
+        key: const Key('cloze-scene'),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            TlatoaniMacronScene(sceneKey: scene.sceneKey, title: scene.title, height: m.lineSpacing * 3.0),
+            const SizedBox(height: 4),
+            Wrap(
+              spacing: 6,
+              runSpacing: 2,
+              children: [
+                for (final (i, tok) in tokens.indexed)
+                  if (tok.contains('_'))
+                    Text(
+                      tok,
+                      key: Key('cloze-blank-$i'),
+                      style: HandStyles.body(m, color: NotebookPalette.redPen),
+                    )
+                  else
+                    GestureDetector(
+                      key: Key('reading-word-$i'),
+                      onTap: () => vm.lookupReadingWord(tok.replaceAll(RegExp(r'[،。؟?!.,]'), '')),
+                      child: Text(
+                        tok,
+                        style: HandStyles.script(scriptCode, m.bodySize, color: NotebookPalette.ink).copyWith(
+                          decoration: TextDecoration.underline,
+                          decorationStyle: TextDecorationStyle.dotted,
+                          decorationColor: NotebookPalette.pencil,
+                        ),
+                      ),
+                    ),
+              ],
+            ),
+            OnRules(
+              child: Text(
+                'blank ${scene.activeBlankIndex + 1}/${scene.blanks.length}: ${scene.blanks[scene.activeBlankIndex]}  ·  ${scene.meaning}',
+                style: HandStyles.small(m, color: NotebookPalette.pencil),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+          ],
+        ),
+      ),
+    ];
+  }
+
+  Widget _marginGlossBanner(BuildContext context, ReadingGlossView gloss) {
+    final m = RulesScope.of(context);
+    return PageRow(
+      key: const Key('margin-word-gloss'),
+      child: Row(
+        children: [
+          Expanded(
+            child: OnRules(
+              child: Text(
+                '${gloss.word}${gloss.translit.isNotEmpty ? ' (${gloss.translit})' : ''}${gloss.meaning.isNotEmpty ? ' = ${gloss.meaning}' : ''}',
+                style: HandStyles.small(m, color: NotebookPalette.ink),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+          ),
+          ScribbleButton(
+            label: 'ok',
+            arrow: false,
+            color: NotebookPalette.pencil,
+            onPressed: vm.dismissMarginGloss,
+          ),
+        ],
+      ),
+    );
   }
 }
 

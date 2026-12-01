@@ -190,6 +190,122 @@ class QuickSettingsView {
   final String? pinnedScriptId;
 }
 
+/// One cross-script cognate echo filtered to languages the learner knows or studies.
+@immutable
+class PolyglotEchoView {
+  const PolyglotEchoView({
+    required this.scriptCode,
+    required this.text,
+    required this.translit,
+    required this.label,
+  });
+
+  final String scriptCode;
+  final String text;
+  final String translit;
+  final String label;
+}
+
+/// Mastery-gated organic card enrichment (minimal on first encounter, expands
+/// organically: IPA at acquired, etymology/morphology & Polyglot Echoes at
+/// mastered, usage examples & idioms at fluent).
+@immutable
+class CardEnrichmentView {
+  const CardEnrichmentView({
+    this.ipa,
+    this.etymology,
+    this.morphology,
+    this.echoes = const [],
+    this.examples = const [],
+    this.idioms = const [],
+  });
+
+  final String? ipa;
+  final String? etymology;
+  final String? morphology;
+  final List<PolyglotEchoView> echoes;
+  final List<String> examples;
+  final List<String> idioms;
+
+  bool get isEmpty =>
+      (ipa == null || ipa!.isEmpty) &&
+      (etymology == null || etymology!.isEmpty) &&
+      (morphology == null || morphology!.isEmpty) &&
+      echoes.isEmpty &&
+      examples.isEmpty &&
+      idioms.isEmpty;
+}
+
+/// One step of a 3-word morphological word-builder mini-line.
+@immutable
+class MorphStepView {
+  const MorphStepView({required this.text, required this.translit, required this.meaning});
+
+  final String text;
+  final String translit;
+  final String meaning;
+}
+
+/// A 3-word morphological root/affix family written sequentially across a ruled line.
+@immutable
+class MorphMiniLineView {
+  const MorphMiniLineView({
+    required this.id,
+    required this.title,
+    required this.root,
+    required this.steps,
+    this.activeIndex = 0,
+  });
+
+  final String id;
+  final String title;
+  final String root;
+  final List<MorphStepView> steps;
+  final int activeIndex;
+}
+
+/// A clickable/circleable word in a reading or cloze sentence for margin lookup.
+@immutable
+class ReadingGlossView {
+  const ReadingGlossView({
+    required this.word,
+    required this.speakText,
+    required this.translit,
+    required this.meaning,
+  });
+
+  final String word;
+  final String speakText;
+  final String translit;
+  final String meaning;
+}
+
+/// Curated illustrated scene (e.g. Tlatoani & Macron) + progressive cloze sentence.
+@immutable
+class ClozeSceneView {
+  const ClozeSceneView({
+    required this.id,
+    required this.sceneKey,
+    required this.title,
+    required this.sentence,
+    required this.blanks,
+    this.activeBlankIndex = 0,
+    this.complexity = 1,
+    this.meaning = '',
+    this.readingWords = const [],
+  });
+
+  final String id;
+  final String sceneKey;
+  final String title;
+  final String sentence;
+  final List<String> blanks;
+  final int activeBlankIndex;
+  final int complexity;
+  final String meaning;
+  final List<ReadingGlossView> readingWords;
+}
+
 /// One prompt card.
 @immutable
 class PromptCardView {
@@ -201,8 +317,12 @@ class PromptCardView {
     this.isWord = false,
     this.isProbe = false,
     this.isDictation = false,
+    this.hidesTransliteration = false,
     this.showKnownSlot = false,
     this.knownReference = KnownReferenceMode.full,
+    this.enrichment,
+    this.morphLine,
+    this.clozeScene,
   });
 
   final KnownGlyphView known;
@@ -222,6 +342,10 @@ class PromptCardView {
   /// both target glyph and transliteration, and offers replay + meaning gloss.
   final bool isDictation;
 
+  /// True on `meaningToWrite` and `dictation` cards: hides Latin transliteration
+  /// so the learner recalls target orthography directly from meaning or sound.
+  final bool hidesTransliteration;
+
   /// False after baseline calibration: collapses the ungraded known-script
   /// writing slot so the writing area belongs to the target script.
   final bool showKnownSlot;
@@ -230,9 +354,18 @@ class PromptCardView {
   /// new/learning, `subtle` when acquired, `hidden` when mastered/fluent).
   final KnownReferenceMode knownReference;
 
+  /// Mastery-gated organic card enrichment (null on new/learning cards).
+  final CardEnrichmentView? enrichment;
+
+  /// Active 3-word morphological word-builder mini-line, if any.
+  final MorphMiniLineView? morphLine;
+
+  /// Active illustrated Tlatoani & Macron cloze scene prompt, if any.
+  final ClozeSceneView? clozeScene;
+
   /// Recall: the target is written from its name, sound and meaning, so
   /// the page hides its model until the attempt is checked.
-  bool get hidesModel => level == AssistanceLevel.recall || isDictation;
+  bool get hidesModel => level == AssistanceLevel.recall || isDictation || hidesTransliteration;
 }
 
 /// One target script on the "where do you start?" page.
@@ -662,6 +795,15 @@ abstract interface class PracticeViewModel implements Listenable {
 
   /// Plays pronunciation audio for the current prompt's example word.
   void speakExample();
+
+  /// Active margin gloss triggered by circling/tapping an unfamiliar word in a reading sentence.
+  ReadingGlossView? get activeMarginGloss;
+
+  /// Pronounces [word] and opens a compact handwritten margin gloss without leaving the page.
+  void lookupReadingWord(String word);
+
+  /// Dismisses the active margin gloss.
+  void dismissMarginGloss();
 
   /// Live snapshot for the Quick Settings sheet.
   QuickSettingsView get quickSettings;
