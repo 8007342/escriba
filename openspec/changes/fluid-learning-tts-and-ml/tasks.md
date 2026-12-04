@@ -62,3 +62,8 @@ Each group is designed to land cleanly on a `work/<slug>` branch into `integrati
 - Rhythmic user pronunciation & vocal shadowing (Production Effect cue + optional local microphone check — writing first!).
 - Post-mastery Keyboard / IME bridge over existing FSRS words & phrases.
 - Optional higher-fidelity Piper `medium` voice packs (`30–60 MB`) hosted on Cloudflare R2.
+
+## Group 10 — Device fixes (touch alignment, physical writing size)
+- [x] 10.1 Root-cause the iPhone finger offset (ink ≈1 cm below the touch): Flutter's full-page embedding replaces `web/index.html`'s viewport tag, dropping `viewport-fit=cover`/`user-scalable=no` under the translucent iOS status bar; restore the descriptors (index.html observer + `lib/app/platform/viewport*.dart`), undo window/visual-viewport displacement; widget tests that a touch at a known global point inks at that point (top inset 0/47 px, collapsed and shown known slot, Cover-Write-Compare, laptop first touch) and pure tests for the viewport math
+- [x] 10.2 Physical writing size (`lib/app/writing_size.dart`): mm cells by input class and writing size, slot lines around the cell, latched while ink is on the slot, Quick Settings "writing size"; tests at 1280×720, 1440×900, 800×1280 (30 mm) and 390×844 / 844×390 (unchanged)
+- [x] 10.3 Scale-invariant grading: reference glyphs laid out at a canonical unit; variant harness run at 200 px vs 113 px gives identical verdicts

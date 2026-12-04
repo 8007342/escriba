@@ -1,0 +1,46 @@
+# Spec Delta: Notepad Shell — physical writing size
+
+## ADDED Requirements
+
+### Requirement: Physical writing size by input
+The lesson box SHALL have a physical size in millimetres (at 96 logical px per inch) chosen by input class and the learner's writing size (`auto`, `small`, `medium`, `large`), instead of growing with the page. Fine pointer (stylus, mouse): 22 / 30 / 42 mm. Finger: 30 / 42 mm / fills the slot. `auto` (default) SHALL be `medium` for a fine pointer and `large` for a finger.
+
+#### Scenario: Laptop with a stylus
+- **WHEN** a learner practises at 1280×720 or 1440×900 with a stylus or mouse and the default writing size
+- **THEN** the lesson box is 30 mm (≈113 logical px) tall, about a third of the former page-filling box
+
+#### Scenario: Phone with a finger
+- **WHEN** a learner practises at 390×844 or 844×390 with a finger and the default writing size
+- **THEN** the lesson box fills the slot exactly as before
+
+#### Scenario: Tablet portrait
+- **WHEN** a learner practises at 800×1280 with a fine pointer
+- **THEN** the lesson box is 30 mm tall
+
+### Requirement: Input class detection
+The input class SHALL be what the learner last wrote with (touch is coarse; pen and mouse are fine), else the platform's primary pointer (`pointer: coarse` media query), else a screen whose shortest side is under 600 logical px counts as a finger.
+
+#### Scenario: Pointer media query
+- **WHEN** nothing has been written yet and the browser reports `pointer: coarse`
+- **THEN** the finger sizes apply
+
+### Requirement: Slots on the rules around the cell
+A writing slot SHALL take whole ruled lines around the cell (rounded up, at least two) so rows below stay on the rules; spare lines stay ruled.
+
+#### Scenario: Smaller cell, fewer lines
+- **WHEN** the cell is 30 mm on a laptop
+- **THEN** the slot is a few ruled lines tall and the page's other rows keep their rules
+
+### Requirement: Writing size in Quick Settings
+Quick Settings SHALL offer the writing size (`auto`, `small`, `medium`, `large`), stored in the learner's settings.
+
+#### Scenario: Choosing a size
+- **WHEN** a learner circles "small" under writing size in Quick Settings
+- **THEN** the next empty lesson box is 22 mm (stylus) or 30 mm (finger) tall
+
+### Requirement: Grading independent of the cell size
+Grading SHALL give the same verdict for the same attempt at any cell size: reference glyphs are laid out at one canonical size and compared on the normalised 64×64 grid.
+
+#### Scenario: Same verdict at any size
+- **WHEN** the variant harness grades the same attempts in a 200 px and a 113 px cell
+- **THEN** every verdict is the same

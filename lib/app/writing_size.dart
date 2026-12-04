@@ -65,13 +65,13 @@ double? writingCellPx(WritingSize chosen, InputClass input) {
 
 /// Lines a writing slot takes for a [cellPx] cell on rules [lineSpacing]
 /// apart, given [available] lines: the lesson box is 90% of the slot's
-/// height (`slotFrame`), rounded to whole lines, at least [minLines].
+/// height (`slotFrame`), rounded up to whole lines (the box is then capped
+/// at [cellPx] inside the slot), at least [minLines].
 /// [cellPx] null: all [available] lines.
 int slotLinesFor(double? cellPx, double lineSpacing, int available, {int minLines = 2}) {
-  if (cellPx == null || lineSpacing <= 0) return available;
-  final want = (cellPx / 0.9 / lineSpacing).round();
-  final lo = minLines < available ? minLines : available;
-  return want.clamp(lo, available < 1 ? 1 : available);
+  if (cellPx == null || lineSpacing <= 0 || available <= 0) return available;
+  final want = (cellPx / 0.9 / lineSpacing - 0.02).ceil();
+  return want.clamp(minLines < available ? minLines : available, available);
 }
 
 /// Parses a stored setting value.
