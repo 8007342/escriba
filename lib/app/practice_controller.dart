@@ -1419,7 +1419,17 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
 
   bool get _checking => _card != null && (_item != null || _word != null) && _planner != null && calibration == null;
 
+  /// Records what the learner writes with (finger vs stylus/mouse): the
+  /// next card's writing size follows it (never the current card's, so the
+  /// slot never moves under the pen).
+  void _noteInput(InkController ink) {
+    final kind = ink.activeStroke?.kind;
+    if (kind == null) return;
+    s.noteInput(kind == InkPointerKind.touch ? InputClass.coarse : InputClass.fine);
+  }
+
   void _knownEvent(InkEvent e) {
+    if (e == InkEvent.penDown) _noteInput(_known);
     if (e != InkEvent.penDown || !_checking) return;
     // Moving on to the other slot checks the target at once.
     if (_target.inkStrokes.isEmpty) return;
@@ -1429,6 +1439,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   }
 
   void _targetEvent(InkEvent e) {
+    if (e == InkEvent.penDown) _noteInput(_target);
     if (!_checking) return;
     final c = _card!;
     switch (e) {
@@ -2074,6 +2085,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         QuickScriptOption(id: t, name: _scriptName(t), scriptCode: ScriptInfo.of(t).iso),
     ],
     pinnedScriptId: _pinned,
+    writingSize: s.writingSize,
   );
 
   @override
@@ -2108,6 +2120,12 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
 
   @override
   void pinScript(String? scriptId) => pin(scriptId);
+
+  @override
+  void setWritingSize(WritingSize size) => unawaited(s.setSetting(SettingKeys.writingSize, size.name));
+
+  @override
+  InputClass? get observedInput => s.observedInput;
 
   /// Whether the current card is on screen (tests).
   @visibleForTesting

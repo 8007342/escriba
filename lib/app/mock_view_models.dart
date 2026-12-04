@@ -87,6 +87,7 @@ class MockPractice extends ChangeNotifier implements PracticeViewModel {
   bool _touchWriting = true;
   bool _calligraphyFeedback = true;
   String? _pinnedScriptId;
+  WritingSize _writingSize = WritingSize.auto;
 
   @override
   bool get hintRevealed => _hintRevealed;
@@ -132,6 +133,7 @@ class MockPractice extends ChangeNotifier implements PracticeViewModel {
       QuickScriptOption(id: 'deva', name: 'Devanagari', scriptCode: 'Deva'),
     ],
     pinnedScriptId: _pinnedScriptId,
+    writingSize: _writingSize,
   );
 
   @override
@@ -151,6 +153,15 @@ class MockPractice extends ChangeNotifier implements PracticeViewModel {
     _letterAudioMode = mode;
     notifyListeners();
   }
+
+  @override
+  void setWritingSize(WritingSize size) {
+    _writingSize = size;
+    notifyListeners();
+  }
+
+  @override
+  InputClass? get observedInput => null;
 
   @override
   void setSpeechRate(SpeechRateOption rate) {

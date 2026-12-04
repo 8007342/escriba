@@ -98,6 +98,15 @@ class QuickSettingsSheet extends StatelessWidget {
               keyPrefix: 'quick-pace',
               onSelected: vm.setCheckPace,
             ),
+            _choiceRow<WritingSize>(
+              m: m,
+              label: 'writing size:',
+              values: WritingSize.values,
+              selected: q.writingSize,
+              textOf: (v) => v.name,
+              keyPrefix: 'quick-writing-size',
+              onSelected: vm.setWritingSize,
+            ),
             CheckLine(
               key: const Key('quick-touch'),
               boxKey: const Key('quick-touch-box'),

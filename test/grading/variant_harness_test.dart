@@ -40,4 +40,32 @@ void main() {
       expect(all.delayed, lessThanOrEqualTo(0.2), reason: 'correct letters estimated not complete');
     });
   }, timeout: const Timeout(Duration(minutes: 10)));
+
+  // Writing size (notepad-shell spec, "Physical writing size"): a stylus on
+  // a laptop now writes in a ≈30 mm (113 logical px) cell instead of one
+  // filling the page. Grading normalises the frame (Stage 0 rasterises to a
+  // 64×64 grid), so the verdicts must not change with the cell's size.
+  testWidgets('variant harness at the desktop writing size (113 px cell) gives the same verdicts', (tester) async {
+    await tester.runAsync(() async {
+      await loadUiFonts();
+      await loadScriptFonts();
+      final catalog = await Catalog.load((f) => File('assets/content/$f').readAsString());
+      final big = await runHarness(catalog, perScript: 4, competitors: false, side: 200);
+      final small = await runHarness(catalog, perScript: 4, competitors: false, side: 113.4);
+      for (final script in big.keys) {
+        final a = big[script]!.trials, b = small[script]!.trials;
+        expect(b.length, a.length, reason: script);
+        var differ = 0;
+        for (var i = 0; i < a.length; i++) {
+          if (a[i].legible != b[i].legible) differ++;
+        }
+        expect(differ, 0, reason: 'verdicts that change with the cell size in $script');
+      }
+      final all = ScriptRates('all');
+      for (final r in small.values) {
+        all.trials.addAll(r.trials);
+      }
+      expect(all.falseReject, lessThanOrEqualTo(0.02), reason: 'false rejects overall at 113 px');
+    });
+  }, timeout: const Timeout(Duration(minutes: 10)));
 }

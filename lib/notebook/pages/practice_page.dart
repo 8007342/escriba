@@ -2,7 +2,9 @@ import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 
+import '../../app/platform/viewport.dart' show platformPrefersCoarsePointer;
 import '../../app/script_info.dart' show ScriptStyle;
+import '../../app/writing_size.dart';
 import '../../app/view_models.dart';
 import '../../ink/ink_surface.dart' show GuideKind;
 import '../../ink/model.dart' show LessonFrame;
@@ -571,6 +573,31 @@ class _WritingPageState extends State<_WritingPage> {
 
   PromptCardView get card => widget.card;
 
+  /// The lesson-box side in logical px (null: fill the slot), latched while
+  /// either slot holds ink so the box never moves or resizes under the pen.
+  double? _cellPx;
+  bool _cellSet = false;
+  WritingSize? _cellSize;
+  static final bool? _platformCoarse = platformPrefersCoarsePointer();
+
+  double? _writingCell(BuildContext context) {
+    final vm = widget.vm;
+    final size = vm.quickSettings.writingSize;
+    bool idle(InkController c) => c.activeStroke == null && c.strokes.isEmpty;
+    final empty = idle(vm.inkFor(PracticeSlot.target)) && idle(vm.inkFor(PracticeSlot.known));
+    if (!_cellSet || empty || size != _cellSize) {
+      final input = resolveInputClass(
+        observed: vm.observedInput,
+        platformCoarse: _platformCoarse,
+        shortestSide: MediaQuery.sizeOf(context).shortestSide,
+      );
+      _cellPx = writingCellPx(size, input);
+      _cellSize = size;
+      _cellSet = true;
+    }
+    return _cellPx;
+  }
+
   @override
   Widget build(BuildContext context) {
     final vm = widget.vm;
@@ -595,6 +622,7 @@ class _WritingPageState extends State<_WritingPage> {
     final hide = (card.hidesModel || (card.level == Assistance.coverWriteCompare && vm.cwcCovered)) && fb == null;
     final shown = hide ? 'it from memory' : t.glyph;
     Widget label(String s) => SizedBox(height: m.lineSpacing, child: PencilLine(s, maxLines: 1));
+    final cell = _writingCell(context);
     // The slots take what is left, in whole lines, so every row below
     // them stays on the rules. Once calibrated, the ungraded known-script slot
     // auto-collapses so 100% of the writing area belongs to the target script.
@@ -603,7 +631,8 @@ class _WritingPageState extends State<_WritingPage> {
         final lines = (c.maxHeight / m.lineSpacing).floor();
         if (!card.showKnownSlot) {
           final maxLines = math.max(2, ((c.maxWidth * 0.78) / m.lineSpacing).floor());
-          final slot = math.max(2, math.min(lines - 1, maxLines)) * m.lineSpacing;
+          final slot =
+              slotLinesFor(cell, m.lineSpacing, math.max(2, math.min(lines - 1, maxLines))) * m.lineSpacing;
           return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -630,12 +659,13 @@ class _WritingPageState extends State<_WritingPage> {
                   mark: fb,
                   showModel: showModel,
                   strokeHint: vm.strokeHint?.glyph == t.glyph ? vm.strokeHint : null,
+                  cellPx: cell,
                 ),
               ),
             ],
           );
         }
-        final slot = math.max(1, (lines - 2) ~/ 2) * m.lineSpacing;
+        final slot = slotLinesFor(cell, m.lineSpacing, math.max(1, (lines - 2) ~/ 2)) * m.lineSpacing;
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -651,6 +681,7 @@ class _WritingPageState extends State<_WritingPage> {
                 level: card.level,
                 brushKind: k.brushKind,
                 nibAngle: k.nibAngle,
+                cellPx: cell,
               ),
             ),
             label(
@@ -676,6 +707,7 @@ class _WritingPageState extends State<_WritingPage> {
                 mark: fb,
                 showModel: showModel,
                 strokeHint: vm.strokeHint?.glyph == t.glyph ? vm.strokeHint : null,
+                cellPx: cell,
               ),
             ),
           ],
@@ -879,9 +911,22 @@ class _WritingPageState extends State<_WritingPage> {
 /// and the grader's reference then stay inside the box, whatever the
 /// letters' widths); without it about 0.6 em a letter, 1 em for Han and
 /// kana.
-LessonFrame slotFrame(Size size, {bool rtl = false, bool square = false, int chars = 1, double? ems}) {
+///
+/// [maxSide]: the physical writing size (`writing_size.dart`) in logical
+/// px; the box is no taller than that, centred in the slot.
+LessonFrame slotFrame(
+  Size size, {
+  bool rtl = false,
+  bool square = false,
+  int chars = 1,
+  double? ems,
+  double? maxSide,
+}) {
   final pad = size.height * 0.05;
-  final side = math.max(1.0, math.min(size.height - 2 * pad, size.width - 2 * pad));
+  final side = math.max(
+    1.0,
+    math.min(math.min(size.height - 2 * pad, size.width - 2 * pad), maxSide ?? double.infinity),
+  );
   if (chars > 1) {
     final em = square ? 1.0 : 0.6;
     var unit = side * 0.8;
@@ -935,6 +980,7 @@ class PracticeSlotView extends StatelessWidget {
     this.square = false,
     this.brushKind = BrushKind.pressurePen,
     this.nibAngle,
+    this.cellPx,
     this.demo,
     this.demoRun = 0,
     this.mark,
@@ -951,6 +997,9 @@ class PracticeSlotView extends StatelessWidget {
   final bool square;
   final BrushKind brushKind;
   final double? nibAngle;
+
+  /// The lesson box's side in logical px (null: fill the slot).
+  final double? cellPx;
   final StrokeDemoView? demo;
   final int demoRun;
 
@@ -1004,7 +1053,7 @@ class PracticeSlotView extends StatelessWidget {
           : null,
       child: LayoutBuilder(
         builder: (context, c) {
-          final frame = slotFrame(c.biggest, rtl: rtl, square: square, chars: chars, ems: ems);
+          final frame = slotFrame(c.biggest, rtl: rtl, square: square, chars: chars, ems: ems, maxSide: cellPx);
           final box = Rect.fromLTWH(frame.left, frame.top, frame.width, frame.height);
           final emRect = refEmBox(frame);
           final brush = brushFor(

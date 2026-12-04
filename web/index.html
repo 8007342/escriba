@@ -133,6 +133,43 @@
       });
     })();
   </script>
+  <script>
+    /*
+      Touch alignment on iOS (finger ink ~1 cm below the finger).
+
+      Flutter's full-page embedding deletes the viewport tag above when the
+      engine starts and writes its own ("width=device-width,
+      initial-scale=1.0, maximum-scale=5.0"), dropping viewport-fit=cover
+      and user-scalable=no. With the translucent status bar of an installed
+      iOS app, the page then draws under the status bar while touches are
+      reported relative to the area below it, so every touch lands one
+      status-bar height (about 1 cm) low; in Safari, zoom comes back and a
+      zoomed or scrolled visual viewport displaces touches the same way.
+      This puts the descriptors back the moment the engine writes its tag
+      (lib/app/platform/viewport_web.dart does the same from Dart and undoes
+      any window scroll).
+    */
+    (function () {
+      var need = { 'width': 'device-width', 'initial-scale': '1', 'maximum-scale': '1',
+                   'user-scalable': 'no', 'viewport-fit': 'cover' };
+      function fix() {
+        var metas = document.head.querySelectorAll('meta[name="viewport"]');
+        for (var i = 0; i < metas.length; i++) {
+          var m = metas[i], c = m.getAttribute('content') || '', kv = {}, order = [];
+          c.split(/[,;]/).forEach(function (p) {
+            var a = p.split('='), k = a[0].trim().toLowerCase();
+            if (!k) return;
+            if (!(k in kv)) order.push(k);
+            kv[k] = a.slice(1).join('=').trim();
+          });
+          var ok = true;
+          for (var k in need) { if (kv[k] !== need[k]) { ok = false; if (!(k in kv)) order.push(k); kv[k] = need[k]; } }
+          if (!ok) m.setAttribute('content', order.map(function (k) { return kv[k] ? k + '=' + kv[k] : k; }).join(', '));
+        }
+      }
+      new MutationObserver(fix).observe(document.head, { childList: true, subtree: true, attributes: true });
+    })();
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

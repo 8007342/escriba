@@ -60,6 +60,9 @@ class ReferenceMaskRenderer {
   }
 }
 
+/// Font size at which references are laid out (then scaled to the grid).
+const double kCanonicalUnit = 160;
+
 /// Renders [glyph] with [style] at `frame.unit`, baseline on
 /// `frame.baselineY`, centred horizontally in `frame.box`, into a binary
 /// mask of `kGridSize * factor` pixels a side.
@@ -71,6 +74,15 @@ Future<Mask> renderGlyphMask(
   int factor = 1,
   GRect? layoutBox,
 }) async {
+  // Lay the text out at one canonical size whatever the frame's size, so a
+  // reference is the same mask in a 113 px desktop cell as in a 220 px
+  // phone cell (text layout and hinting are not exactly scale-linear).
+  final k = frame.unit > 0 ? kCanonicalUnit / frame.unit : 1.0;
+  if ((k - 1).abs() > 1e-9) {
+    GRect sc(GRect r) => GRect.fromLTWH(r.left * k, r.top * k, r.width * k, r.height * k);
+    frame = GradingFrame(box: sc(frame.box), baselineY: frame.baselineY * k, unit: kCanonicalUnit);
+    if (layoutBox != null) layoutBox = sc(layoutBox);
+  }
   final m = GridMapping(frame, size: kGridSize * factor);
   final recorder = ui.PictureRecorder();
   final canvas = Canvas(recorder);

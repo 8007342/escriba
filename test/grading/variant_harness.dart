@@ -28,11 +28,12 @@ import 'package:escriba/grading/stage0.dart';
 import 'package:escriba/grading/style_profile.dart';
 import 'package:flutter/painting.dart';
 
-/// The practice slot's lesson frame for a 200-unit square box (`slotFrame`).
-GradingFrame harnessFrame({bool square = false}) => GradingFrame(
-  box: const GRect.fromLTWH(0, 0, 200, 200),
-  baselineY: square ? 20 + 160 * 0.88 : 150,
-  unit: 160,
+/// The practice slot's lesson frame for a [side]-unit square box
+/// (`slotFrame`; 200 by default, ≈113 for the 30 mm desktop writing size).
+GradingFrame harnessFrame({bool square = false, double side = 200}) => GradingFrame(
+  box: GRect.fromLTWH(0, 0, side, side),
+  baselineY: square ? side * 0.1 + side * 0.8 * 0.88 : side * 0.75,
+  unit: side * 0.8,
 );
 
 /// A grid-space deformation of a whole attempt (c: the glyph's centre).
@@ -290,6 +291,7 @@ Future<Map<String, ScriptRates>> runHarness(
   int perScript = 16,
   bool competitors = true,
   void Function(String line)? log,
+  double side = 200,
 }) async {
   final renderer = ReferenceMaskRenderer();
   final pipeline = GradingPipeline(config: config);
@@ -299,7 +301,7 @@ Future<Map<String, ScriptRates>> runHarness(
     final info = ScriptInfo.of(script);
     final font = info.styles.first.fontFamily;
     final style = TextStyle(fontFamily: font);
-    final frame = harnessFrame(square: info.cjk);
+    final frame = harnessFrame(square: info.cjk, side: side);
     final items = [
       for (final it in catalog.itemsForScript(script))
         if (spec.kinds.contains(it.kind) && it.glyph.runes.length == 1) it,

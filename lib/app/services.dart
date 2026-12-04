@@ -14,6 +14,7 @@ import '../storage/storage.dart';
 import 'adapters.dart';
 import 'platform/pwa_install.dart';
 import 'script_info.dart';
+import 'writing_size.dart';
 
 /// Grades one attempt (signature of `HandwritingGrader.grade`, so tests can
 /// pass a fake).
@@ -121,6 +122,9 @@ abstract final class SettingKeys {
 
   /// Show the ungraded known-script writing slot alongside the target slot (default off after calibration).
   static const showKnownSlot = 'showKnownSlot';
+
+  /// Writing (lesson-box) size: `auto`, `small`, `medium` or `large` (`WritingSize`).
+  static const writingSize = 'writingSize';
 
   /// Enable local-only personal-hand prototype adaptation (default on, stays strictly on device).
   static const localAdaptation = 'localAdaptation';
@@ -464,6 +468,20 @@ class AppServices extends ChangeNotifier {
 
   /// Speech rate preset (`slow`, `normal`, `brisk`).
   String get speechRate => (profile.settings[SettingKeys.speechRate] as String?) ?? 'normal';
+
+  /// The learner's writing size (default `auto`: by input class).
+  WritingSize get writingSize => writingSizeOf(profile.settings[SettingKeys.writingSize]);
+
+  /// What the learner last wrote with in this session (null: nothing yet).
+  InputClass? get observedInput => _observedInput;
+  InputClass? _observedInput;
+
+  /// Records the kind of pointer that just put ink down.
+  void noteInput(InputClass c) {
+    if (_observedInput == c) return;
+    _observedInput = c;
+    notifyListeners();
+  }
 
   /// Whether to keep the ungraded known-script writing slot visible after calibration.
   bool get showKnownSlot => (profile.settings[SettingKeys.showKnownSlot] as bool?) ?? false;

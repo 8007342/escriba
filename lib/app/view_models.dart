@@ -20,6 +20,7 @@ import '../learning/assistance.dart';
 import '../learning/practice_preferences.dart' show CardKind;
 import '../learning/proficiency.dart' show SelfReport;
 import '../notebook_ui/theme.dart' show FeedbackTone;
+import 'writing_size.dart' show InputClass, WritingSize;
 
 export '../ink/ink_controller.dart' show InkController, InkEvent;
 export '../ink/render/brushes.dart' show BrushKind;
@@ -27,6 +28,7 @@ export '../learning/assistance.dart' show Assistance;
 export '../learning/practice_preferences.dart' show CardKind;
 export '../learning/proficiency.dart' show SelfReport;
 export '../notebook_ui/theme.dart' show FeedbackTone;
+export 'writing_size.dart' show InputClass, WritingSize;
 
 /// All view models the notebook needs, handed to `EscribaApp`.
 class NotebookViewModels {
@@ -175,6 +177,7 @@ class QuickSettingsView {
     required this.calligraphyFeedback,
     required this.scripts,
     this.pinnedScriptId,
+    this.writingSize = WritingSize.auto,
   });
 
   final bool ttsMuted;
@@ -188,6 +191,9 @@ class QuickSettingsView {
   final bool calligraphyFeedback;
   final List<QuickScriptOption> scripts;
   final String? pinnedScriptId;
+
+  /// Writing size (lesson-box size); [WritingSize.auto] picks by input.
+  final WritingSize writingSize;
 }
 
 /// One cross-script cognate echo filtered to languages the learner knows or studies.
@@ -855,6 +861,11 @@ abstract interface class PracticeViewModel implements Listenable {
   void setTouchWriting(bool value);
   void setCalligraphyFeedback(bool value);
   void pinScript(String? scriptId);
+  void setWritingSize(WritingSize size);
+
+  /// What the learner last wrote with on this device (null: not yet seen):
+  /// a finger is [InputClass.coarse], a stylus or mouse [InputClass.fine].
+  InputClass? get observedInput;
 
   /// Grading in progress.
   bool get busy;
