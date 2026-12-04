@@ -6,8 +6,8 @@ import 'package:escriba/app/services.dart' show SettingKeys;
 import 'package:escriba/app/view_models.dart';
 import 'package:escriba/ink/ink_surface.dart';
 import 'package:escriba/learning/learning.dart' as learning;
+import 'package:escriba/notebook/paper_page.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart' hide Baseline;
 import 'package:flutter_test/flutter_test.dart';
 
@@ -212,10 +212,35 @@ void main() {
     });
   });
 
+  testWidgets('the tap that closes Quick Settings does not ink the slot beneath', (tester) async {
+    final pc = await card(tester, phone);
+    final ink = pc.inkFor(PracticeSlot.target);
+    final r = surfaceOf(tester, slot('slot-target'));
+    await tester.tap(find.byKey(const Key('practice-quick')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('quick-settings-sheet')), findsOneWidget);
+    // Tap the dimmed lower half of the pad, over the writing slot.
+    final sheet = tester.getRect(
+      find.ancestor(of: find.byKey(const Key('quick-settings-sheet')), matching: find.byType(PaperPage)).first,
+    );
+    final below = Offset(r.center.dx, (math.max(r.top, sheet.bottom) + r.bottom) / 2);
+    expect(
+      r.contains(below) && !sheet.contains(below),
+      isTrue,
+      reason: 'the tap is over the slot, below the sheet ($r, $sheet)',
+    );
+    await tester.tapAt(below);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('quick-settings-sheet')), findsNothing);
+    expect(ink.strokes, isEmpty);
+    expect(ink.activeStroke, isNull);
+  });
+
   test('web/index.html restores viewport-fit=cover after the engine replaces the viewport tag', () {
     final html = File('web/index.html').readAsStringSync();
     expect(html, contains('viewport-fit=cover'));
     expect(html, contains('MutationObserver(fix)'));
     expect(html, contains("'viewport-fit': 'cover'"));
+    expect(html, isNot(contains('content="black-translucent"')));
   });
 }

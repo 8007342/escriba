@@ -22,7 +22,14 @@
   <!-- iOS / installable web app -->
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <!--
+    "default", not "black-translucent": a translucent status bar makes the
+    installed iOS app draw under the status bar, and whenever viewport-fit
+    is not in effect (the Flutter engine rewrites the viewport tag at start)
+    touches are then reported one status-bar height (~1 cm) below the
+    finger. An opaque bar keeps the page below it in every case.
+  -->
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Escriba">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
 

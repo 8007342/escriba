@@ -487,9 +487,10 @@ class NotebookState extends State<Notebook> with TickerProviderStateMixin {
           child: Stack(
             children: [
               // Tap the lower half of the pad to roll Quick Settings back up.
+              // Opaque: the closing tap must not also ink the slot beneath.
               Positioned.fill(
                 child: GestureDetector(
-                  behavior: HitTestBehavior.translucent,
+                  behavior: HitTestBehavior.opaque,
                   onTap: () => toggleQuickSettings(false),
                   child: ColoredBox(color: Color.fromRGBO(28, 22, 16, 0.16 * t)),
                 ),

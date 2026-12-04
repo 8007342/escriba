@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math' as math;
 
 import 'package:escriba/app/app.dart';
 import 'package:escriba/app/platform/pwa_install.dart';
@@ -194,12 +195,15 @@ List<Offset> strokeIn(WidgetTester tester, Key key) {
     final x0 = ltr ? c.dx : r.right - h * 0.9;
     return [for (var i = 0; i < 6; i++) Offset(x0 - h * .2 + i * h * .08, c.dy - h * .2 + i * h * .08)];
   }
-  final o = tester.getRect(surface.first).topLeft;
+  final rect = tester.getRect(surface.first);
+  final o = rect.topLeft;
   // h: the height of a slot whose page-filling box is this frame (box = 0.9 h).
   final h = frame.height / 0.9;
   final x0 = ltr ? o.dx + frame.left + 0.8 * h : o.dx + frame.right - 0.8 * h;
   final y0 = o.dy + frame.centerY;
-  return [for (var i = 0; i < 6; i++) Offset(x0 - h * .2 + i * h * .08, y0 - h * .2 + i * h * .08)];
+  // Kept on the surface (a right-to-left box can start at its left edge).
+  final shift = math.max(0.0, rect.left + 1 - (x0 - h * .2)) - math.max(0.0, (x0 + h * .2) - (rect.right - 1));
+  return [for (var i = 0; i < 6; i++) Offset(x0 + shift - h * .2 + i * h * .08, y0 - h * .2 + i * h * .08)];
 }
 
 learning.ItemState stateFor(AppServices s, String key) => s.states[key] ?? learning.ItemState(key: key);
