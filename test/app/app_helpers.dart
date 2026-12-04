@@ -10,6 +10,7 @@ import 'package:escriba/app/view_models.dart';
 import 'package:escriba/audio/audio.dart';
 import 'package:escriba/content/catalog.dart';
 import 'package:escriba/grading/grading_core.dart';
+import 'package:escriba/ink/ink_surface.dart';
 import 'package:escriba/learning/learning.dart' as learning;
 import 'package:escriba/storage/storage.dart';
 import 'package:flutter/gestures.dart';
@@ -179,14 +180,26 @@ Future<void> writeStroke(
   await tester.pump(const Duration(milliseconds: 50));
 }
 
-/// A short diagonal stroke inside the lesson box of the slot with [key].
+/// A short diagonal stroke over the lesson box of the slot with [key]
+/// (placed relative to the lesson frame the surface publishes, so it lands
+/// the same way whatever the writing size).
 List<Offset> strokeIn(WidgetTester tester, Key key) {
-  final r = tester.getRect(find.byKey(key));
-  final h = r.height;
-  final c = r.centerLeft + Offset(h * 0.9, 0);
   final ltr = !(key.toString().contains('rtl'));
-  final x0 = ltr ? c.dx : r.right - h * 0.9;
-  return [for (var i = 0; i < 6; i++) Offset(x0 - h * .2 + i * h * .08, c.dy - h * .2 + i * h * .08)];
+  final surface = find.descendant(of: find.byKey(key), matching: find.byType(InkSurface));
+  final frame = surface.evaluate().isEmpty ? null : tester.widget<InkSurface>(surface.first).controller.frame;
+  if (frame == null) {
+    final r = tester.getRect(find.byKey(key));
+    final h = r.height;
+    final c = r.centerLeft + Offset(h * 0.9, 0);
+    final x0 = ltr ? c.dx : r.right - h * 0.9;
+    return [for (var i = 0; i < 6; i++) Offset(x0 - h * .2 + i * h * .08, c.dy - h * .2 + i * h * .08)];
+  }
+  final o = tester.getRect(surface.first).topLeft;
+  // h: the height of a slot whose page-filling box is this frame (box = 0.9 h).
+  final h = frame.height / 0.9;
+  final x0 = ltr ? o.dx + frame.left + 0.8 * h : o.dx + frame.right - 0.8 * h;
+  final y0 = o.dy + frame.centerY;
+  return [for (var i = 0; i < 6; i++) Offset(x0 - h * .2 + i * h * .08, y0 - h * .2 + i * h * .08)];
 }
 
 learning.ItemState stateFor(AppServices s, String key) => s.states[key] ?? learning.ItemState(key: key);
