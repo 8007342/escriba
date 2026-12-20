@@ -326,6 +326,23 @@ void main() {
     expect(p.done, 1);
   });
 
+  testWidgets('reset after success cancels pending auto-advance', (tester) async {
+    final s = await testServices(profile: calibratedProfile(targets: ['cyrl']));
+    final pc = (await pumpReal(tester, phone, s)).practice as PracticeController;
+    final first = pc.plannerCard;
+    pc.setAutoAdvance(true);
+    await writeStroke(tester, strokeIn(tester, const Key('slot-target')), start: Duration.zero);
+    await pc.submitAttempt();
+    await tester.pump();
+    expect(pc.feedback!.legible, isTrue);
+    await tester.tap(find.byKey(const Key('practice-clear-blank')));
+    await tester.pump(const Duration(seconds: 5));
+    expect(pc.plannerCard, same(first));
+    expect(pc.inkFor(PracticeSlot.target).strokes, isEmpty);
+    expect(pc.feedback, isNull);
+    expect(pc.done, 1);
+  });
+
   testWidgets('8.x real pages render: languages, alphabets, progress, settings (portrait)', (tester) async {
     final s = await testServices(profile: calibratedProfile());
     await pumpReal(tester, phone, s);
