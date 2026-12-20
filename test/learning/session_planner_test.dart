@@ -332,6 +332,11 @@ void main() {
       expect(stopAt, greaterThan(0));
       expect(cards.skip(stopAt).any((c) => c.isNew), isFalse);
       expect(cards.last.isClosing, isTrue);
+      final closing = cards.skip(stopAt).toList();
+      for (var i = 1; i < closing.length; i++) {
+        expect(closing[i].itemId, isNot(closing[i - 1].itemId),
+            reason: 'closing should avoid consecutive repeats even late');
+      }
       final lastState = p.states[cards.last.itemId]!;
       expect(lastState.state.isAcquiredOrBetter, isTrue,
           reason: 'the last card is a well-known glyph');

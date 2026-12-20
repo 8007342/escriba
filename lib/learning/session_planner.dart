@@ -276,6 +276,7 @@ class SessionPlanner {
   final Set<String> _testedOutGroups = {};
   final List<Card> _groupTestOutQueue = [];
   final Set<String> _burstScheduled = {};
+  final Set<String> _closingSeen = {};
 
   /// Current operating zone of the rolling 10-card 85% ZPD controller.
   ZpdZone get zpdZone {
@@ -652,6 +653,7 @@ class SessionPlanner {
     }
 
     final wasClosingCard = card != null && card.isClosing;
+    if (wasClosingCard) _closingSeen.add(key);
     if (wasClosingCard) {
       _closingDone++;
       if (o.legible && _closingDone >= _closingTarget) _ended = true;
@@ -1377,13 +1379,29 @@ class SessionPlanner {
         purpose: CardPurpose.closing);
   }
 
-  /// Picks from [top] in turn, avoiding the item and (if possible) the
-  /// script of the previous cards.
+  /// Picks from [top] in turn, avoiding items already used in the closing
+  /// run and (if possible) the script of the previous cards.
   LearningItem _rotate(List<LearningItem> top) {
     final start = _closingDone % top.length;
     for (var k = 0; k < top.length; k++) {
       final i = top[(start + k) % top.length];
-      if (_cardsSince(i.stateKey) >= 1 && _scriptAllowed(i.script)) return i;
+      if (!_closingSeen.contains(i.stateKey) &&
+          _cardsSince(i.stateKey) >= 1 &&
+          _scriptAllowed(i.script)) {
+        return i;
+      }
+    }
+    for (var k = 0; k < top.length; k++) {
+      final i = top[(start + k) % top.length];
+      if (!_closingSeen.contains(i.stateKey) &&
+          _cardsSince(i.stateKey) > 0) return i;
+    }
+    // Every item in the preferred set may have been used. Prefer any item
+    // other than the immediately previous card so the closing run can still
+    // avoid back-to-back repeats when there is another known item available.
+    for (var k = 0; k < top.length; k++) {
+      final i = top[(start + k) % top.length];
+      if (_cardsSince(i.stateKey) > 0) return i;
     }
     return top[start];
   }
