@@ -21,13 +21,19 @@ const double kLogicalPxPerMm = 96 / 25.4;
 /// The page-filling cell (the cell before physical sizing).
 const double? fill = null;
 
-/// Cell sides in mm for a fine pointer (stylus, mouse): like ruled-notebook
-/// handwriting, about a third of the old page-filling cell on a laptop.
-const Map<WritingSize, double> kFineCellMm = {WritingSize.small: 22, WritingSize.medium: 30, WritingSize.large: 42};
+/// Cell sides in mm for a fine pointer (stylus, mouse), with a 37.5 mm
+/// automatic default and independent manual sizes.
+const Map<WritingSize, double> kFineCellMm = {
+  WritingSize.auto: 37.5,
+  WritingSize.small: 22,
+  WritingSize.medium: 30,
+  WritingSize.large: 42,
+};
 
 /// Cell sides in mm for a finger; `large` (the finger default) fills the
 /// slot as before.
 const Map<WritingSize, double?> kCoarseCellMm = {
+  WritingSize.auto: fill,
   WritingSize.small: 30,
   WritingSize.medium: 42,
   WritingSize.large: fill,
@@ -47,14 +53,9 @@ InputClass resolveInputClass({InputClass? observed, bool? platformCoarse, requir
       null => shortestSide < kPhoneShortestSide ? InputClass.coarse : InputClass.fine,
     };
 
-/// The default size for [input]: medium for a stylus/mouse, large for a finger.
-WritingSize effectiveWritingSize(WritingSize chosen, InputClass input) =>
-    chosen != WritingSize.auto ? chosen : (input == InputClass.fine ? WritingSize.medium : WritingSize.large);
-
 /// The cell side in mm ([fill] = fill the slot).
 double? writingCellMm(WritingSize chosen, InputClass input) {
-  final size = effectiveWritingSize(chosen, input);
-  return input == InputClass.fine ? kFineCellMm[size] : kCoarseCellMm[size];
+  return input == InputClass.fine ? kFineCellMm[chosen] : kCoarseCellMm[chosen];
 }
 
 /// The cell side in logical px ([fill] = fill the slot).

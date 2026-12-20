@@ -657,6 +657,7 @@ class _WritingPageState extends State<_WritingPage> {
   /// either slot holds ink so the box never moves or resizes under the pen.
   double? _cellPx;
   bool _cellSet = false;
+  double _brushScale = 1;
   WritingSize? _cellSize;
   static final bool? _platformCoarse = platformPrefersCoarsePointer();
 
@@ -676,6 +677,7 @@ class _WritingPageState extends State<_WritingPage> {
         shortestSide: shortest,
       );
       _cellPx = writingCellPx(size, input);
+      _brushScale = input == InputClass.fine ? 0.55 : 1;
       _cellSize = size;
       _cellSet = true;
     }
@@ -754,6 +756,7 @@ class _WritingPageState extends State<_WritingPage> {
                   showModel: showModel,
                   strokeHint: vm.strokeHint?.glyph == t.glyph ? vm.strokeHint : null,
                   cellPx: cell,
+                  brushScale: _brushScale,
                 ),
               ),
             ],
@@ -776,6 +779,7 @@ class _WritingPageState extends State<_WritingPage> {
                 brushKind: k.brushKind,
                 nibAngle: k.nibAngle,
                 cellPx: cell,
+                brushScale: _brushScale,
               ),
             ),
             label(
@@ -805,6 +809,7 @@ class _WritingPageState extends State<_WritingPage> {
                 showModel: showModel,
                 strokeHint: vm.strokeHint?.glyph == t.glyph ? vm.strokeHint : null,
                 cellPx: cell,
+                brushScale: _brushScale,
               ),
             ),
           ],
@@ -1074,6 +1079,7 @@ class PracticeSlotView extends StatelessWidget {
     this.brushKind = BrushKind.pressurePen,
     this.nibAngle,
     this.cellPx,
+    this.brushScale = 1,
     this.demo,
     this.demoRun = 0,
     this.revealGuide = false,
@@ -1096,6 +1102,7 @@ class PracticeSlotView extends StatelessWidget {
 
   /// The lesson box's side in logical px (null: fill the slot).
   final double? cellPx;
+  final double brushScale;
   final StrokeDemoView? demo;
   final int demoRun;
   final bool revealGuide;
@@ -1160,7 +1167,7 @@ class PracticeSlotView extends StatelessWidget {
           final brush = brushFor(
             brushKind,
             color: NotebookPalette.ink,
-            size: ScriptStyle.defaultBrushSize(brushKind),
+            size: ScriptStyle.defaultBrushSize(brushKind) * brushScale,
             nibAngle: nibAngle,
           );
           return Stack(

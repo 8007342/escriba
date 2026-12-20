@@ -2,6 +2,7 @@ import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:escriba/app/practice_controller.dart';
+import 'package:escriba/app/script_info.dart';
 import 'package:escriba/app/services.dart' show SettingKeys;
 import 'package:escriba/app/view_models.dart';
 import 'package:escriba/ink/ink_surface.dart';
@@ -190,6 +191,21 @@ void main() {
       expect(side(pc), greaterThan(200));
     });
 
+    for (final (name, size, scale) in [
+      ('phone', phone, 1.0),
+      ('tablet', tablet, 0.55),
+      ('laptop', laptop, 0.55),
+    ]) {
+      testWidgets('$name: brush follows the input class', (tester) async {
+        final pc = await card(tester, size);
+        final surface = tester.widget<InkSurface>(
+          find.descendant(of: slot('slot-target'), matching: find.byType(InkSurface)),
+        );
+        final defaults = ScriptStyle.defaultBrushSize(pc.card!.target.brushKind);
+        expect(surface.brush.size, closeTo(defaults * scale, 0.01));
+      });
+    }
+
     testWidgets('phone landscape 844×390 is unchanged too', (tester) async {
       final pc = await card(tester, phoneLandscape);
       final r = surfaceOf(tester, slot('slot-target'));
@@ -197,9 +213,9 @@ void main() {
     });
 
     for (final size in [laptop, laptop14, tablet]) {
-      testWidgets('${size.width.toInt()}×${size.height.toInt()}: a ≈30 mm cell (113 px), not the page', (tester) async {
+      testWidgets('${size.width.toInt()}×${size.height.toInt()}: a ≈37.5 mm cell (142 px), not the page', (tester) async {
         final pc = await card(tester, size);
-        expect(side(pc), closeTo(30 * 96 / 25.4, 0.5));
+        expect(side(pc), closeTo(37.5 * 96 / 25.4, 0.5));
         final r = tester.getRect(slot('slot-target'));
         expect(r.height, lessThan(200), reason: 'the slot takes whole lines around the cell, not the page');
       });

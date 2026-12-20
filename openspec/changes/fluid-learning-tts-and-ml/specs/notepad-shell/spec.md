@@ -3,11 +3,11 @@
 ## ADDED Requirements
 
 ### Requirement: Physical writing size by input
-The lesson box SHALL have a physical size in millimetres (at 96 logical px per inch) chosen by input class and the learner's writing size (`auto`, `small`, `medium`, `large`), instead of growing with the page. Fine pointer (stylus, mouse): 22 / 30 / 42 mm. Finger: 30 / 42 mm / fills the slot. `auto` (default) SHALL be `medium` for a fine pointer and `large` for a finger.
+The lesson box SHALL have a physical size in millimetres (at 96 logical px per inch) chosen by input class and the learner's writing size (`auto`, `small`, `medium`, `large`), instead of growing with the page. Manual fine pointer (stylus, mouse) sizes SHALL remain 22 / 30 / 42 mm. Finger sizes SHALL remain 30 / 42 mm / fills the slot. `auto` (default) SHALL be 37.5 mm for a fine pointer and `large` for a finger.
 
 #### Scenario: Laptop with a stylus
 - **WHEN** a learner practises at 1280×720 or 1440×900 with a stylus or mouse and the default writing size
-- **THEN** the lesson box is 30 mm (≈113 logical px) tall, about a third of the former page-filling box
+- **THEN** the lesson box is 37.5 mm (≈142 logical px) tall
 
 #### Scenario: Phone with a finger
 - **WHEN** a learner practises at 390×844 or 844×390 with a finger and the default writing size
@@ -15,7 +15,18 @@ The lesson box SHALL have a physical size in millimetres (at 96 logical px per i
 
 #### Scenario: Tablet portrait
 - **WHEN** a learner practises at 800×1280 with a fine pointer
-- **THEN** the lesson box is 30 mm tall
+- **THEN** the lesson box is 37.5 mm tall with the default writing size
+
+### Requirement: Fine pointer brush width
+Fine pointer pen brushes SHALL use 55% of their nominal width. Coarse pointer brush widths SHALL remain unchanged, and manual writing size options SHALL retain their existing dimensions.
+
+#### Scenario: Fine pointer pen stroke
+- **WHEN** a learner writes with a stylus or mouse
+- **THEN** the pen brush uses 55% of its nominal width
+
+#### Scenario: Finger stroke
+- **WHEN** a learner writes with a finger
+- **THEN** the brush width remains unchanged
 
 ### Requirement: Input class detection
 The input class SHALL be what the learner last wrote with (touch is coarse; pen and mouse are fine), else the platform's primary pointer (`pointer: coarse` media query), else a screen whose shortest side is under 600 logical px counts as a finger.

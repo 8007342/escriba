@@ -17,10 +17,10 @@ void main() {
   });
 
   group('cell size', () {
-    test('a finger keeps the page-filling cell by default; a stylus/mouse gets ≈30 mm', () {
+    test('a finger keeps the page-filling cell by default; a stylus/mouse gets ≈37.5 mm', () {
       expect(writingCellPx(WritingSize.auto, InputClass.coarse), isNull);
-      expect(writingCellMm(WritingSize.auto, InputClass.fine), 30);
-      expect(writingCellPx(WritingSize.auto, InputClass.fine), closeTo(113.4, 0.1));
+      expect(writingCellMm(WritingSize.auto, InputClass.fine), 37.5);
+      expect(writingCellPx(WritingSize.auto, InputClass.fine), closeTo(141.73, 0.01));
     });
 
     test('small < medium < large for both input classes; mm convert at 96 px/in', () {
