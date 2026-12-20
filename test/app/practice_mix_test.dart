@@ -1,4 +1,5 @@
 import 'package:escriba/app/practice_controller.dart';
+import 'package:escriba/app/practice_variety.dart';
 import 'package:escriba/app/view_models.dart';
 import 'package:escriba/learning/learning.dart' as learning;
 import 'package:flutter/widgets.dart';
@@ -12,6 +13,19 @@ void main() {
     await loadUiFonts();
     await loadScriptFonts();
     await testCatalog();
+  });
+
+  test('quick translation picks a word with the same English gloss', () async {
+    final s = await testServices(profile: calibratedProfile(targets: const ['cyrl', 'jpan']));
+    final source = s.wordsFor('cyrl').firstWhere((w) => w.text == 'мама');
+    expect(source.meanings['en'], 'mother');
+    final card = learning.Card(itemId: source.item.id, script: 'cyrl', isWord: true,
+      purpose: learning.CardPurpose.word, assistance: learning.Assistance.trace,
+      isNew: true, isReview: false);
+    final result = pickMix(s, PracticeMix.translate, const ['cyrl', 'jpan'], card, source, {});
+    expect(result, isNotNull);
+    expect(result!.script, 'jpan');
+    expect(s.wordEntry(result.itemId)!.meanings['en'], source.meanings['en']);
   });
 
   testWidgets('quick stickers rotate fresh letters and respect a pin for words', (tester) async {
