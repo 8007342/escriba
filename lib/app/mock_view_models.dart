@@ -320,7 +320,11 @@ class MockPractice extends ChangeNotifier implements PracticeViewModel {
   void anotherRound() {}
 
   @override
-  void dontKnow() => next();
+  void resetInk() {
+    inkFor(PracticeSlot.target).startAttempt();
+    _feedback = null;
+    notifyListeners();
+  }
 
   final Set<String> _moreScripts = {};
   final Set<CardKind> _moreKinds = {};

@@ -84,8 +84,8 @@ void main() {
         expect(s.proficiency['arab']!.selfReport, learning.SelfReport.never);
         expect(find.byKey(const Key('placement')), findsNothing);
         expect(find.byKey(const Key('slot-target')), findsOneWidget);
-        expect(find.byKey(const Key('practice-dont-know')), findsOneWidget, reason: 'the first cyrl card is a probe');
-        expect(find.text('?'), findsWidgets, reason: 'a probe hides the model');
+        expect(find.byKey(const Key('practice-dont-know')), findsNothing);
+        expect(find.byKey(const Key('recall-mark')), findsWidgets, reason: 'a probe hides the model');
         expect(tester.takeException(), isNull);
       });
     }
@@ -100,7 +100,7 @@ void main() {
       var probes = 0;
       while (p.plannerCard?.isProbe ?? false) {
         probes++;
-        p.dontKnow();
+        p.recordForTest(p.plannerCard!, legible: false);
         if (probes > 10) fail('probe did not end');
       }
       await pumpEventQueue();

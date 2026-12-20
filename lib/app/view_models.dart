@@ -923,9 +923,8 @@ abstract interface class PracticeViewModel implements Listenable {
   /// Starts the next round (never "nothing due": there is always more).
   void anotherRound();
 
-  /// "I don't know this one" on a probe card: counted as not written, and
-  /// the item is taught from its demo.
-  void dontKnow();
+  /// Wipe this attempt without changing the card or awarding a grade.
+  void resetInk();
 
   /// Styles of the current target script.
   List<StyleSampleView> get styles;

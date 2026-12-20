@@ -294,6 +294,38 @@ void main() {
     await pen.up();
   });
 
+  testWidgets('reset discards failed ink, cancels the demo and keeps retries on the same card', (tester) async {
+    final s = await testServices(refs: refs, grader: FakeGrader(legible: false), profile: calibratedProfile(targets: ['jpan']));
+    final p = (await pumpReal(tester, ipad, s)).practice as PracticeController;
+    final first = p.plannerCard;
+    final ink = p.inkFor(PracticeSlot.target);
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.byType(StrokeOrderDemo), findsOneWidget);
+    await tester.tap(find.byKey(const Key('practice-clear-blank')));
+    await tester.pump();
+    expect(find.byType(StrokeOrderDemo), findsNothing);
+    expect(tester.widget<InkSurface>(find.byType(InkSurface)).traceGlyph, isNull);
+    await writeStroke(tester, strokeIn(tester, const Key('slot-target')), start: Duration.zero);
+    await p.submitAttempt();
+    await tester.pump();
+    expect(p.feedback!.legible, isFalse);
+    expect(ink.inkStrokes, isNotEmpty);
+    await tester.tap(find.byKey(const Key('practice-clear-trace')));
+    await tester.pump();
+    expect(p.feedback, isNull);
+    expect(ink.strokes, isEmpty);
+    expect(tester.widget<InkSurface>(find.byType(InkSurface)).traceGlyph, 'あ');
+    await tester.pump(const Duration(seconds: 4));
+    expect(p.plannerCard, same(first));
+    expect(p.done, 1);
+    expect(find.byType(StrokeOrderDemo), findsNothing);
+    await writeStroke(tester, strokeIn(tester, const Key('slot-target')), start: const Duration(seconds: 6));
+    await p.submitAttempt();
+    await tester.pump();
+    expect(p.feedback, isNotNull);
+    expect(p.done, 1);
+  });
+
   testWidgets('8.x real pages render: languages, alphabets, progress, settings (portrait)', (tester) async {
     final s = await testServices(profile: calibratedProfile());
     await pumpReal(tester, phone, s);

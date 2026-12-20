@@ -23,11 +23,15 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('quick-mix-character')));
     await tester.pumpAndSettle();
+    expect(pc.plannerCard, same(initial));
+    pc.recordForTest(initial, legible: true);
+    await tester.pump();
     expect(pc.plannerCard!.script, isNot(initial.script));
     expect(pc.plannerCard!.assistance, learning.Assistance.trace);
     expect(pc.cardShown, isTrue);
     pc.pinScript('cyrl');
     pc.mixNext(PracticeMix.word);
+    pc.recordForTest(pc.plannerCard!, legible: true);
     await tester.pump();
     expect(pc.plannerCard!.script, 'cyrl');
     expect(pc.plannerCard!.isWord, isTrue);

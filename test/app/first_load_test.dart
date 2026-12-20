@@ -53,12 +53,16 @@ void main() {
       }
       expect(find.textContaining('mother'), findsWidgets, reason: 'its meaning is the prompt');
       expect(find.textContaining('write it from memory'), findsOneWidget, reason: 'the slot label says so');
-      expect(find.byKey(const Key('practice-dont-know')), findsOneWidget, reason: 'every hidden card has a way out');
-
-      await tester.tap(find.byKey(const Key('practice-dont-know')));
-      await tester.pump(const Duration(milliseconds: 300));
-      final st = s.states[mama.item.stateKey]!;
-      expect(st.progress.level, learning.Assistance.copy, reason: 'shown with its model next time');
+      expect(find.byKey(const Key('practice-dont-know')), findsNothing);
+      expect(find.byKey(const Key('practice-next')), findsNothing);
+      await tester.tap(find.byKey(const Key('practice-clear-trace')));
+      await tester.pump();
+      expect(tester.widget<WritingCanvas>(find.byType(WritingCanvas)).traceGlyph, 'мама');
+      await tester.tap(find.byKey(const Key('practice-clear-blank')));
+      await tester.pump();
+      expect(tester.widget<WritingCanvas>(find.byType(WritingCanvas)).traceGlyph, isNull);
+      expect(p.plannerCard!.itemId, mama.item.id);
+      expect(p.done, 0);
       expect(tester.takeException(), isNull);
     });
   }
