@@ -120,7 +120,7 @@ class ListenerInkSource implements InkInputSource {
     switch (kind) {
       case InkPointerKind.touch:
         if (_pensDown.isNotEmpty) return;
-        if (controller.penSeen && !controller.allowTouch) return;
+        if (!controller.allowTouch) return;
         if (e.radiusMajor > palmRadius) return;
       case InkPointerKind.mouse:
         if ((e.buttons & kPrimaryMouseButton) == 0) return;

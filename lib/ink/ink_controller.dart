@@ -87,6 +87,9 @@ class InkController extends ChangeNotifier {
     _changed();
   }
 
+  /// Share sticky pen mode with other writing slots on the same page.
+  VoidCallback? onFirstPen;
+
   bool get penSeen => _penSeen;
   bool get hoverSeen => _hoverSeen;
 
@@ -96,6 +99,7 @@ class InkController extends ChangeNotifier {
     if (_penSeen) return;
     _penSeen = true;
     _allowTouch = false;
+    onFirstPen?.call();
     _changed();
   }
 

@@ -14,10 +14,20 @@ letter practice across the default target scripts (Arabic, Russian Cyrillic,
 Simplified and Traditional Chinese, Japanese kana and kanji, Hebrew,
 Devanagari, Korean Hangul) with on-device grading, stroke-order demos, spaced repetition
 and progress, all stored locally (IndexedDB; in memory when unavailable).
-Practice never runs dry: a short placement (self-report plus a few probe
-cards) puts learners at their level in each script, letters come in chained
-batches with fast tracks for proficient writers, and words spelled with the
-letters already learned follow from the third letter on.
+After calibration, new learners begin with Japanese and a gray tracing guide.
+All target scripts and topics start selected. Existing profile choices persist.
+On an idle guided card, reference strokes play after 800 ms where available.
+On recall, a picture or a question mark accompanies the prompt. The guide fades
+in after 2.2 seconds without ink, then the stroke demo starts after another
+800 ms. Starting early keeps the writing area clear of further automatic hints.
+
+The pink eraser clears to blank paper. The blue eraser restores the gray
+model. Both restart the attempt on the same card. Only the first recorded
+grade counts toward progression. Quick picks queue an unfamiliar letter or
+word, or a related word in another selected language when one is available.
+See [stroke guidance and illustrated recall](docs/research/stroke-and-scene-roadmap.md)
+for the next script and illustration pilots.
+
 In Practice, the sticky notes on the top and bottom edges of the notebook
 turn to the run's first page ("start": its settings and a crossed-out "start
 over"), the run so far ("so far": cards per script and kind; circle "more" to

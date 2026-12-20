@@ -43,6 +43,54 @@ void main() {
         profile: profile,
       );
 
+  test('a lone eligible word alternates with letters until acquired', () {
+    final clock = Clock(start);
+    final known = letters.take(3).toList();
+    final p = SessionPlanner(
+      itemsByScript: {'cyrl': known},
+      wordsByScript: const {
+        'cyrl': [
+          LearningItem(id: 'mama', script: 'cyrl', strokeCount: 8,
+              order: 0, text: 'мама',
+              components: ['cyrl-0', 'cyrl-1', 'cyrl-0', 'cyrl-1']),
+        ],
+      },
+      states: {
+        for (final l in known)
+          l.id: acquiredState(l.id, start.subtract(const Duration(hours: 2))),
+      },
+      targets: const ['cyrl'],
+      baseline: baseline,
+      now: clock.now,
+      scheduler: testScheduler(),
+    );
+    final cards = simulate(p, clock, 20);
+    expect(cards, hasLength(20));
+    for (var i = 1; i < cards.length; i++) {
+      expect(cards[i].itemId, isNot(cards[i - 1].itemId));
+    }
+    expect(p.states['mama']!.state.isAcquiredOrBetter, isTrue);
+  });
+
+  test('verified traces open variety early and assisted recall earns no memory credit', () {
+    final clock = Clock(start);
+    final p = planner(clock, const {}, 's1');
+    final c = p.next()!;
+    expect(c.assistance, Assistance.trace);
+    AttemptOutcome trace() => AttemptOutcome(
+        itemId: c.itemId, script: c.script, level: Assistance.trace,
+        legible: true, shapeScore: 0.87, orderCorrect: true,
+        duration: const Duration(seconds: 2), at: clock.t);
+    final st = p.recordOutcome(trace());
+    expect(st.level, Assistance.recall);
+    expect(p.batchSize, greaterThan(config.newItemsAdult));
+    p.nextRequested(Card(itemId: c.itemId, script: c.script,
+        assistance: Assistance.recall, isNew: false, isReview: false));
+    final assisted = p.recordOutcome(trace());
+    expect(assisted.progress.recalls, 0);
+    expect(assisted.state, MasteryState.learning);
+  });
+
   test('a perfect learner is not left without cards after four letters', () {
     final clock = Clock(start);
     final p = planner(clock, const {}, 's1');
@@ -223,7 +271,7 @@ void main() {
         expect(probeCards, lessThanOrEqualTo(report == null ? 1 : 0), reason: '$report');
         expect(cards.any((c) => c.isWord), isFalse, reason: 'letters first ($report)');
         expect(p.states.values.any((s) => s.progress.placed), isFalse);
-        expect(cards.where((c) => c.assistance == Assistance.demo), isNotEmpty);
+        expect(cards.where((c) => c.assistance == Assistance.trace), isNotEmpty);
       }
     });
 

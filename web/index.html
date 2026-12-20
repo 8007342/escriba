@@ -22,7 +22,14 @@
   <!-- iOS / installable web app -->
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <!--
+    "default", not "black-translucent": a translucent status bar makes the
+    installed iOS app draw under the status bar, and whenever viewport-fit
+    is not in effect (the Flutter engine rewrites the viewport tag at start)
+    touches are then reported one status-bar height (~1 cm) below the
+    finger. An opaque bar keeps the page below it in every case.
+  -->
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Escriba">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
 
@@ -69,12 +76,17 @@
       when the touch comes from a stylus, which tells WebKit the page handles
       the pen itself. Only `touchmove` is used: the thread reports that doing
       the same on `touchstart` intermittently freezes input with CanvasKit.
-      Finger touches (touchType "direct") are left alone.
+      Leave single fingers alone. A palm can register as multiple direct
+      touches between pen strokes, even when no stylus touch is active.
 
       `Touch.touchType` is a WebKit extension ("stylus" | "direct"); other
       browsers don't set it and are unaffected.
     */
     document.addEventListener('touchmove', function (e) {
+      if (e.touches.length > 1 && e.cancelable) {
+        e.preventDefault();
+        return;
+      }
       for (var i = 0; i < e.touches.length; i++) {
         if (e.touches[i].touchType === 'stylus') {
           e.preventDefault();
@@ -91,6 +103,10 @@
     function suppress(e) {
       var t = e.target;
       if (t && t.closest && t.closest('flutter-view, flt-glass-pane')) e.preventDefault();
+    }
+    // WebKit can begin a native pinch despite the viewport maximum.
+    for (const name of ['gesturestart', 'gesturechange']) {
+      document.addEventListener(name, suppress, { capture: true, passive: false });
     }
     document.addEventListener('contextmenu', suppress, { capture: true });
     document.addEventListener('selectstart', suppress, { capture: true });
@@ -131,6 +147,43 @@
         api.canInstall = false;
         if (api.onChange) api.onChange(false);
       });
+    })();
+  </script>
+  <script>
+    /*
+      Touch alignment on iOS (finger ink ~1 cm below the finger).
+
+      Flutter's full-page embedding deletes the viewport tag above when the
+      engine starts and writes its own ("width=device-width,
+      initial-scale=1.0, maximum-scale=5.0"), dropping viewport-fit=cover
+      and user-scalable=no. With the translucent status bar of an installed
+      iOS app, the page then draws under the status bar while touches are
+      reported relative to the area below it, so every touch lands one
+      status-bar height (about 1 cm) low; in Safari, zoom comes back and a
+      zoomed or scrolled visual viewport displaces touches the same way.
+      This puts the descriptors back the moment the engine writes its tag
+      (lib/app/platform/viewport_web.dart does the same from Dart and undoes
+      any window scroll).
+    */
+    (function () {
+      var need = { 'width': 'device-width', 'initial-scale': '1', 'maximum-scale': '1',
+                   'user-scalable': 'no', 'viewport-fit': 'cover' };
+      function fix() {
+        var metas = document.head.querySelectorAll('meta[name="viewport"]');
+        for (var i = 0; i < metas.length; i++) {
+          var m = metas[i], c = m.getAttribute('content') || '', kv = {}, order = [];
+          c.split(/[,;]/).forEach(function (p) {
+            var a = p.split('='), k = a[0].trim().toLowerCase();
+            if (!k) return;
+            if (!(k in kv)) order.push(k);
+            kv[k] = a.slice(1).join('=').trim();
+          });
+          var ok = true;
+          for (var k in need) { if (kv[k] !== need[k]) { ok = false; if (!(k in kv)) order.push(k); kv[k] = need[k]; } }
+          if (!ok) m.setAttribute('content', order.map(function (k) { return kv[k] ? k + '=' + kv[k] : k; }).join(', '));
+        }
+      }
+      new MutationObserver(fix).observe(document.head, { childList: true, subtree: true, attributes: true });
     })();
   </script>
   <script src="flutter_bootstrap.js" async></script>

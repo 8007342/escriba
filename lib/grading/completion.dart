@@ -232,7 +232,7 @@ class CompletionEstimator {
             c.glyph != target.glyph && !c.isEmpty && (c.dots > target.dots || c.bodyComponents > target.bodyComponents),
       ),
       headline: headline != null,
-      headlineCoverage: headline == null ? 1 : headlineCoverageOf(body, headline),
+      headlineCoverage: headline == null ? 1 : headlineCoverageOf(body, headline, referenceWidth: target.skeletonBounds!.width),
     );
   }
 
@@ -300,21 +300,34 @@ class CompletionEstimator {
     return (y: bestY + 0.5, x0: bestX0.toDouble(), x1: (bestX0 + best).toDouble());
   }
 
-  /// How much of [headline]'s width a near-horizontal learner stroke at the
-  /// top of the ink spans (scale-tolerant: compares widths, not positions).
-  static double headlineCoverageOf(List<List<P2>> body, ({double y, double x0, double x1}) headline) {
+  /// Union of near-horizontal spans in the top quarter. Include split and
+  /// stem-joined headlines, counting retraced spans only once.
+  static double headlineCoverageOf(
+    List<List<P2>> body,
+    ({double y, double x0, double x1}) headline, {
+    double? referenceWidth,
+  }) {
     final all = Bounds.of(body.expand((s) => s));
-    if (all == null) return 0;
-    final want = headline.x1 - headline.x0;
-    var best = 0.0;
+    if (all == null || all.width <= 0) return 0;
+    final scale = referenceWidth == null || referenceWidth <= 0 ? 1.0 : all.width / referenceWidth;
+    final want = (headline.x1 - headline.x0) * scale;
+    if (want <= 0) return 0;
+    final top = all.minY + math.max(3.0, all.height * 0.25);
+    final spans = <(double, double)>[];
     for (final s in body) {
-      final b = Bounds.of(s);
-      if (b == null || b.width <= 0) continue;
-      final flat = b.height <= math.max(2.0, b.width * 0.25);
-      final atTop = b.maxY <= all.minY + math.max(3.0, all.height * 0.25);
-      if (flat && atTop) best = math.max(best, b.width / want);
+      for (var i = 1; i < s.length; i++) {
+        final a = s[i - 1], b = s[i];
+        if (a.y > top || b.y > top || (a.y - b.y).abs() > (a.x - b.x).abs() * 0.5) continue;
+        spans.add((math.min(a.x, b.x), math.max(a.x, b.x)));
+      }
     }
-    return best.clamp(0.0, 1.0);
+    spans.sort((a, b) => a.$1.compareTo(b.$1));
+    var end = all.minX, covered = 0.0;
+    for (final (left, right) in spans) {
+      covered += math.max(0.0, right - math.max(left, end));
+      end = math.max(end, right);
+    }
+    return (covered / want).clamp(0.0, 1.0);
   }
 
   /// Gathers word evidence for [strokes] against the rendered [word].
@@ -336,7 +349,11 @@ class CompletionEstimator {
       headline: headline != null,
       headlineCoverage: headline == null
           ? 1
-          : headlineCoverageOf(grid.where((s) => !isDotStroke(s, maxExtent: dotExtentFor(word))).toList(), headline),
+          : headlineCoverageOf(
+              grid.where((s) => !isDotStroke(s, maxExtent: dotExtentFor(word))).toList(),
+              headline,
+              referenceWidth: ref!.width,
+            ),
     );
   }
 

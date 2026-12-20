@@ -13,6 +13,12 @@ NotebookViewModels mockViewModels() => NotebookViewModels(
 );
 
 class MockPractice extends ChangeNotifier implements PracticeViewModel {
+  @override
+  bool canMix(PracticeMix mix) => mix != PracticeMix.translate;
+
+  @override
+  void mixNext(PracticeMix mix) => next();
+
   static const _cards = <PromptCardView>[
     PromptCardView(
       known: KnownGlyphView(glyph: 'B', scriptCode: 'Latn', names: ['B', 'bé', 'be'], exampleWord: 'banana'),
@@ -87,9 +93,13 @@ class MockPractice extends ChangeNotifier implements PracticeViewModel {
   bool _touchWriting = true;
   bool _calligraphyFeedback = true;
   String? _pinnedScriptId;
+  WritingSize _writingSize = WritingSize.auto;
 
   @override
   bool get hintRevealed => _hintRevealed;
+
+  @override
+  void markModelRevealed() {}
 
   @override
   void revealHint() {
@@ -132,6 +142,7 @@ class MockPractice extends ChangeNotifier implements PracticeViewModel {
       QuickScriptOption(id: 'deva', name: 'Devanagari', scriptCode: 'Deva'),
     ],
     pinnedScriptId: _pinnedScriptId,
+    writingSize: _writingSize,
   );
 
   @override
@@ -151,6 +162,15 @@ class MockPractice extends ChangeNotifier implements PracticeViewModel {
     _letterAudioMode = mode;
     notifyListeners();
   }
+
+  @override
+  void setWritingSize(WritingSize size) {
+    _writingSize = size;
+    notifyListeners();
+  }
+
+  @override
+  InputClass? get observedInput => null;
 
   @override
   void setSpeechRate(SpeechRateOption rate) {
@@ -300,7 +320,11 @@ class MockPractice extends ChangeNotifier implements PracticeViewModel {
   void anotherRound() {}
 
   @override
-  void dontKnow() => next();
+  void resetInk() {
+    inkFor(PracticeSlot.target).startAttempt();
+    _feedback = null;
+    notifyListeners();
+  }
 
   final Set<String> _moreScripts = {};
   final Set<CardKind> _moreKinds = {};
@@ -401,6 +425,20 @@ class MockPractice extends ChangeNotifier implements PracticeViewModel {
 }
 
 class MockLanguages extends ChangeNotifier implements LanguagesViewModel {
+  @override
+  void selectAllLanguages() {
+    for (final language in learning) {
+      setLearning(language.id, true);
+    }
+  }
+
+  @override
+  void selectAllTopics() {
+    for (final topic in interests) {
+      setInterest(topic.id, true);
+    }
+  }
+
   final List<LanguageOption> _known = const [
     LanguageOption(id: 'en', nativeName: 'English', englishName: 'English', scriptCode: 'Latn', selected: true),
     LanguageOption(id: 'fr', nativeName: 'Français', englishName: 'French', scriptCode: 'Latn', selected: true),

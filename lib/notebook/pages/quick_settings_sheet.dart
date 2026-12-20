@@ -25,95 +25,48 @@ class QuickSettingsSheet extends StatelessWidget {
             PageRow(
               child: Row(
                 children: [
-                  Expanded(
-                    child: const Heading('Quick settings', highlight: NotebookPalette.purple),
-                  ),
+                  Expanded(child: const Heading('Quick picks', highlight: NotebookPalette.purple)),
                   ScribbleButton(
                     key: const Key('quick-settings-close'),
-                    label: 'back to card',
+                    label: 'back',
                     color: NotebookPalette.ink,
                     onPressed: onClose,
                   ),
                 ],
               ),
             ),
-            const Heading('Voice & audio', highlight: NotebookPalette.blue),
-            CheckLine(
-              key: const Key('quick-tts-muted'),
-              boxKey: const Key('quick-tts-muted-box'),
-              label: 'mute voice',
-              value: q.ttsMuted,
-              onChanged: vm.setTtsMuted,
-            ),
-            CheckLine(
-              key: const Key('quick-auto-speak-words'),
-              boxKey: const Key('quick-auto-speak-words-box'),
-              label: 'pronounce words automatically',
-              value: q.autoSpeakWords,
-              onChanged: vm.setAutoSpeakWords,
-            ),
-            _choiceRow<LetterAudioMode>(
-              m: m,
-              label: 'letter audio:',
-              values: LetterAudioMode.values,
-              selected: q.letterAudioMode,
-              textOf: (v) => switch (v) {
-                LetterAudioMode.words => 'sample words',
-                LetterAudioMode.sound => 'letter sound',
-                LetterAudioMode.off => 'off',
-              },
-              keyPrefix: 'quick-letter-audio',
-              onSelected: vm.setLetterAudioMode,
-            ),
-            _choiceRow<SpeechRateOption>(
-              m: m,
-              label: 'speech rate:',
-              values: SpeechRateOption.values,
-              selected: q.speechRate,
-              textOf: (v) => v.name,
-              keyPrefix: 'quick-speech-rate',
-              onSelected: vm.setSpeechRate,
-            ),
-            const Heading('Flow & writing', highlight: NotebookPalette.yellow),
-            CheckLine(
-              key: const Key('quick-auto-advance'),
-              boxKey: const Key('quick-auto-advance-box'),
-              label: 'move on automatically after a win',
-              value: q.autoAdvance,
-              onChanged: vm.setAutoAdvance,
-            ),
-            CheckLine(
-              key: const Key('quick-auto-check'),
-              boxKey: const Key('quick-auto-check-box'),
-              label: 'check automatically',
-              value: q.autoCheck,
-              onChanged: vm.setAutoCheck,
-            ),
-            _choiceRow<CheckPaceOption>(
-              m: m,
-              label: 'wait:',
-              values: CheckPaceOption.values,
-              selected: q.checkPace,
-              textOf: (v) => v.name,
-              keyPrefix: 'quick-pace',
-              onSelected: vm.setCheckPace,
-            ),
-            CheckLine(
-              key: const Key('quick-touch'),
-              boxKey: const Key('quick-touch-box'),
-              label: 'write with my finger too',
-              value: q.touchWriting,
-              onChanged: vm.setTouchWriting,
-            ),
-            CheckLine(
-              key: const Key('quick-calligraphy'),
-              boxKey: const Key('quick-calligraphy-box'),
-              label: 'notes on my calligraphy',
-              value: q.calligraphyFeedback,
-              onChanged: vm.setCalligraphyFeedback,
+            PageRow(
+              child: Wrap(
+                spacing: m.lineSpacing * 0.45,
+                runSpacing: 4,
+                children: [
+                  for (final mix in PracticeMix.values)
+                    if (vm.canMix(mix))
+                      Highlighter(
+                        seed: mix.name,
+                        color: switch (mix) {
+                          PracticeMix.character => NotebookPalette.yellow,
+                          PracticeMix.word => NotebookPalette.lime,
+                          PracticeMix.translate => NotebookPalette.blue,
+                        },
+                        child: ScribbleButton(
+                          key: Key('quick-mix-${mix.name}'),
+                          label: switch (mix) {
+                            PracticeMix.character => '+ letter',
+                            PracticeMix.word => '+ word',
+                            PracticeMix.translate => 'across languages',
+                          },
+                          arrow: false,
+                          onPressed: () {
+                            vm.mixNext(mix);
+                            onClose();
+                          },
+                        ),
+                      ),
+                ],
+              ),
             ),
             if (q.scripts.length > 1) ...[
-              const Heading('Pin one script', highlight: NotebookPalette.lime),
               PageRow(
                 child: Wrap(
                   spacing: m.lineSpacing * 0.35,
@@ -125,7 +78,7 @@ class QuickSettingsSheet extends StatelessWidget {
                       seed: 'pin-all',
                       semanticLabel: 'all scripts',
                       onSelected: () => vm.pinScript(null),
-                      child: Text('all', style: HandStyles.body(m)),
+                      child: Text('mix', style: HandStyles.body(m)),
                     ),
                     for (final s in q.scripts)
                       Circled(
@@ -140,6 +93,91 @@ class QuickSettingsSheet extends StatelessWidget {
                 ),
               ),
             ],
+            _choiceRow<WritingSize>(
+              m: m,
+              label: 'size:',
+              values: WritingSize.values,
+              selected: q.writingSize,
+              textOf: (v) => v.name,
+              keyPrefix: 'quick-writing-size',
+              onSelected: vm.setWritingSize,
+            ),
+            const Heading('Audio', highlight: NotebookPalette.blue),
+            CheckLine(
+              key: const Key('quick-tts-muted'),
+              boxKey: const Key('quick-tts-muted-box'),
+              label: 'mute voice',
+              value: q.ttsMuted,
+              onChanged: vm.setTtsMuted,
+            ),
+            CheckLine(
+              key: const Key('quick-auto-speak-words'),
+              boxKey: const Key('quick-auto-speak-words-box'),
+              label: 'read words aloud',
+              value: q.autoSpeakWords,
+              onChanged: vm.setAutoSpeakWords,
+            ),
+            _choiceRow<LetterAudioMode>(
+              m: m,
+              label: 'letters:',
+              values: LetterAudioMode.values,
+              selected: q.letterAudioMode,
+              textOf: (v) => switch (v) {
+                LetterAudioMode.words => 'sample words',
+                LetterAudioMode.sound => 'letter sound',
+                LetterAudioMode.off => 'off',
+              },
+              keyPrefix: 'quick-letter-audio',
+              onSelected: vm.setLetterAudioMode,
+            ),
+            _choiceRow<SpeechRateOption>(
+              m: m,
+              label: 'speed:',
+              values: SpeechRateOption.values,
+              selected: q.speechRate,
+              textOf: (v) => v.name,
+              keyPrefix: 'quick-speech-rate',
+              onSelected: vm.setSpeechRate,
+            ),
+            const Heading('Flow & writing', highlight: NotebookPalette.yellow),
+            CheckLine(
+              key: const Key('quick-auto-advance'),
+              boxKey: const Key('quick-auto-advance-box'),
+              label: 'auto-advance',
+              value: q.autoAdvance,
+              onChanged: vm.setAutoAdvance,
+            ),
+            CheckLine(
+              key: const Key('quick-auto-check'),
+              boxKey: const Key('quick-auto-check-box'),
+              label: 'auto-check',
+              value: q.autoCheck,
+              onChanged: vm.setAutoCheck,
+            ),
+            _choiceRow<CheckPaceOption>(
+              m: m,
+              label: 'wait:',
+              values: CheckPaceOption.values,
+              selected: q.checkPace,
+              textOf: (v) => v.name,
+              keyPrefix: 'quick-pace',
+              onSelected: vm.setCheckPace,
+            ),
+
+            CheckLine(
+              key: const Key('quick-touch'),
+              boxKey: const Key('quick-touch-box'),
+              label: 'finger writing',
+              value: q.touchWriting,
+              onChanged: vm.setTouchWriting,
+            ),
+            CheckLine(
+              key: const Key('quick-calligraphy'),
+              boxKey: const Key('quick-calligraphy-box'),
+              label: 'penmanship tips',
+              value: q.calligraphyFeedback,
+              onChanged: vm.setCalligraphyFeedback,
+            ),
           ],
         );
       },

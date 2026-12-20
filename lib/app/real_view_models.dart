@@ -78,6 +78,12 @@ const knownLanguageNames = <String, (String, String)>{
 };
 
 class RealLanguages extends _ServicesVm implements LanguagesViewModel {
+  @override
+  void selectAllLanguages() => s.updateProfile(s.profile.copyWith(targetScripts: _targetOrder));
+
+  @override
+  void selectAllTopics() => s.updateProfile(s.profile.copyWith(interests: [for (final topic in interests) topic.id]));
+
   RealLanguages(super.s);
 
   @override

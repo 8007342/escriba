@@ -1,8 +1,11 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 
+import '../../app/platform/viewport.dart' show platformPrefersCoarsePointer;
 import '../../app/script_info.dart' show ScriptStyle;
+import '../../app/writing_size.dart';
 import '../../app/view_models.dart';
 import '../../ink/ink_surface.dart' show GuideKind;
 import '../../ink/model.dart' show LessonFrame;
@@ -14,6 +17,8 @@ import 'common.dart';
 import 'error_highlight.dart';
 import 'fluency_strip.dart';
 import 'pages.dart';
+import 'recall_cue.dart';
+import 'reset_ink.dart';
 import 'scene_illustration.dart';
 import 'stroke_demo.dart';
 
@@ -101,13 +106,13 @@ class PracticePage extends StatelessWidget {
       PageRow(
         child: _GlyphBlock(
           key: const Key('target-glyph'),
-          glyph: hide ? '?' : t.glyph,
+          glyph: hide ? recallCue(t.exampleMeaning) : t.glyph,
           hidden: hide,
           scriptCode: t.scriptCode,
           direction: t.direction,
           lines: [
             if (hide) _Line(recallPrompt(card), pencil: true, key: const Key('recall-prompt')),
-            if (!card.isWord && !(card.hidesTransliteration && hide)) _Line(t.name, scriptCode: t.scriptCode),
+            if (!card.isWord && !hide) _Line(t.name, scriptCode: t.scriptCode),
             if (t.transliteration.isNotEmpty && !(card.hidesTransliteration && hide))
               _Line('sounds like “${t.transliteration}”'),
             if (t.exampleWord.isNotEmpty && !hide)
@@ -121,7 +126,7 @@ class PracticePage extends StatelessWidget {
           ],
         ),
       ),
-      if (card.enrichment != null && !card.enrichment!.isEmpty) ..._enrichmentBlock(context, card.enrichment!),
+      if ((!hide || card.isWord) && card.enrichment != null && !card.enrichment!.isEmpty) ..._enrichmentBlock(context, card.enrichment!),
       if (vm.activeMarginGloss != null) _marginGlossBanner(context, vm.activeMarginGloss!),
       PageRow(
         child: SizedBox(
@@ -357,8 +362,8 @@ String recallPrompt(PromptCardView card) => card.isDictation
 
 /// The "?" of a card that hides its model: a pencilled question mark in the
 /// handwriting font, so it reads as a question, not as a missing glyph.
-Widget recallMark(RuleMetrics m, double size) => Text(
-  '?',
+Widget recallMark(RuleMetrics m, double size, String cue) => Text(
+  cue,
   key: const Key('recall-mark'),
   style: HandStyles.title(m, color: NotebookPalette.pencil).copyWith(fontSize: size),
 );
@@ -437,7 +442,7 @@ class _GlyphBlock extends StatelessWidget {
             SizedBox(
               width: width,
               child: hidden
-                  ? OnRules(child: recallMark(m, big))
+                  ? OnRules(child: recallMark(m, big, glyph))
                   : FitLine(glyph, direction: direction, style: HandStyles.script(scriptCode, big)),
             ),
             SizedBox(width: m.lineSpacing * 0.3),
@@ -562,7 +567,65 @@ class _WritingPage extends StatefulWidget {
 class _WritingPageState extends State<_WritingPage> {
   /// Times the learner asked for the demo on this card.
   int _demoRuns = 0;
-  String? _demoFor;
+  Timer? _idle;
+  bool _revealed = false;
+  bool? _traceOverride;
+
+  void _reset(bool trace) {
+    _idle?.cancel();
+    widget.vm.resetInk();
+    if (trace) widget.vm.markModelRevealed();
+    setState(() {
+      _traceOverride = trace;
+      _demoRuns = 0;
+      _autoplay = _revealed = false;
+    });
+  }
+  bool _autoplay = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _startHints();
+  }
+
+  @override
+  void didUpdateWidget(_WritingPage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!identical(oldWidget.card, card)) _startHints();
+  }
+
+  void _startHints() {
+    _idle?.cancel();
+    _demoRuns = 0;
+    _traceOverride = null;
+    _revealed = _autoplay = false;
+    final vm = widget.vm;
+    final ink = vm.inkFor(PracticeSlot.target);
+    bool idle() => mounted && vm.feedback == null && ink.activeStroke == null && ink.strokes.isEmpty;
+    void scheduleDemo() {
+      _idle = Timer(const Duration(milliseconds: 800), () {
+        if (idle()) setState(() => _autoplay = true);
+      });
+    }
+
+    if (card.hidesModel && card.level == Assistance.recall) {
+      _idle = Timer(const Duration(milliseconds: 2200), () {
+        if (!idle()) return;
+        vm.markModelRevealed();
+        setState(() => _revealed = true);
+        scheduleDemo();
+      });
+    } else if (card.level == Assistance.trace || card.level == Assistance.demo) {
+      scheduleDemo();
+    }
+  }
+
+  @override
+  void dispose() {
+    _idle?.cancel();
+    super.dispose();
+  }
 
   /// The learner's "show / hide model" choice for [_modelFor] (by default
   /// the model shows on a not-legible attempt only).
@@ -571,6 +634,35 @@ class _WritingPageState extends State<_WritingPage> {
 
   PromptCardView get card => widget.card;
 
+  /// The lesson-box side in logical px (null: fill the slot), latched while
+  /// either slot holds ink so the box never moves or resizes under the pen.
+  double? _cellPx;
+  bool _cellSet = false;
+  WritingSize? _cellSize;
+  static final bool? _platformCoarse = platformPrefersCoarsePointer();
+
+  double? _writingCell(BuildContext context) {
+    final vm = widget.vm;
+    final size = vm.quickSettings.writingSize;
+    bool idle(InkController c) => c.activeStroke == null && c.strokes.isEmpty;
+    final empty = idle(vm.inkFor(PracticeSlot.target)) && idle(vm.inkFor(PracticeSlot.known));
+    if (!_cellSet || empty || size != _cellSize) {
+      // iPads advertise a coarse primary pointer even with Pencil. Start
+      // single glyphs at notebook size until an actual finger is observed.
+      final shortest = MediaQuery.sizeOf(context).shortestSide;
+      final tabletGlyph = !card.isWord && shortest >= kPhoneShortestSide;
+      final input = resolveInputClass(
+        observed: vm.observedInput,
+        platformCoarse: tabletGlyph && size == WritingSize.auto ? false : _platformCoarse,
+        shortestSide: shortest,
+      );
+      _cellPx = writingCellPx(size, input);
+      _cellSize = size;
+      _cellSet = true;
+    }
+    return _cellPx;
+  }
+
   @override
   Widget build(BuildContext context) {
     final vm = widget.vm;
@@ -578,10 +670,6 @@ class _WritingPageState extends State<_WritingPage> {
     final k = card.known, t = card.target;
     final fb = vm.feedback;
     final rtl = t.direction == TextDirection.rtl;
-    if (_demoFor != t.glyph) {
-      _demoFor = t.glyph;
-      _demoRuns = 0;
-    }
     if (!identical(_modelFor, fb)) {
       _modelFor = fb;
       _modelChoice = null;
@@ -590,11 +678,16 @@ class _WritingPageState extends State<_WritingPage> {
     final showModel =
         highlight != null && highlight.hasModel && (_modelChoice ?? (!fb!.legible || card.level == Assistance.coverWriteCompare));
     final demo = vm.demo;
-    final showDemo = demo != null && demo.glyph == t.glyph && (card.level == Assistance.demo || _demoRuns > 0);
+    final resetButtons = ResetInkButtons(
+      onBlank: vm.busy ? null : () => _reset(false),
+      onTrace: vm.busy ? null : () => _reset(true),
+    );
+    final showDemo = demo != null && demo.glyph == t.glyph && fb == null && (_autoplay || _demoRuns > 0);
     // Recall (and Cover-Write-Compare once pen touches down): hide model until checked.
     final hide = (card.hidesModel || (card.level == Assistance.coverWriteCompare && vm.cwcCovered)) && fb == null;
     final shown = hide ? 'it from memory' : t.glyph;
     Widget label(String s) => SizedBox(height: m.lineSpacing, child: PencilLine(s, maxLines: 1));
+    final cell = _writingCell(context);
     // The slots take what is left, in whole lines, so every row below
     // them stays on the rules. Once calibrated, the ungraded known-script slot
     // auto-collapses so 100% of the writing area belongs to the target script.
@@ -603,7 +696,8 @@ class _WritingPageState extends State<_WritingPage> {
         final lines = (c.maxHeight / m.lineSpacing).floor();
         if (!card.showKnownSlot) {
           final maxLines = math.max(2, ((c.maxWidth * 0.78) / m.lineSpacing).floor());
-          final slot = math.max(2, math.min(lines - 1, maxLines)) * m.lineSpacing;
+          final slot =
+              slotLinesFor(cell, m.lineSpacing, math.max(2, math.min(lines - 1, maxLines))) * m.lineSpacing;
           return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -625,17 +719,21 @@ class _WritingPageState extends State<_WritingPage> {
                   level: card.level,
                   brushKind: t.brushKind,
                   nibAngle: t.nibAngle,
+                  resetButtons: resetButtons,
+                  traceOverride: _traceOverride,
+                  revealGuide: _revealed,
                   demo: showDemo ? demo : null,
                   demoRun: _demoRuns,
                   mark: fb,
                   showModel: showModel,
                   strokeHint: vm.strokeHint?.glyph == t.glyph ? vm.strokeHint : null,
+                  cellPx: cell,
                 ),
               ),
             ],
           );
         }
-        final slot = math.max(1, (lines - 2) ~/ 2) * m.lineSpacing;
+        final slot = slotLinesFor(cell, m.lineSpacing, math.max(1, (lines - 2) ~/ 2)) * m.lineSpacing;
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -651,6 +749,7 @@ class _WritingPageState extends State<_WritingPage> {
                 level: card.level,
                 brushKind: k.brushKind,
                 nibAngle: k.nibAngle,
+                cellPx: cell,
               ),
             ),
             label(
@@ -671,11 +770,15 @@ class _WritingPageState extends State<_WritingPage> {
                 level: card.level,
                 brushKind: t.brushKind,
                 nibAngle: t.nibAngle,
+                resetButtons: resetButtons,
+                traceOverride: _traceOverride,
+                revealGuide: _revealed,
                 demo: showDemo ? demo : null,
                 demoRun: _demoRuns,
                 mark: fb,
                 showModel: showModel,
                 strokeHint: vm.strokeHint?.glyph == t.glyph ? vm.strokeHint : null,
+                cellPx: cell,
               ),
             ),
           ],
@@ -711,19 +814,8 @@ class _WritingPageState extends State<_WritingPage> {
                       ),
                     ),
                     SizedBox(width: m.lineSpacing),
-                    ScribbleButton(key: const Key('practice-next'), label: 'next', onPressed: vm.busy ? null : vm.next),
-                    // Every card that hides its model (probes, new words and
-                    // letters written from memory, reviews) can be given up.
-                    if ((card.isProbe || hide) && fb == null) ...[
-                      SizedBox(width: m.lineSpacing),
-                      ScribbleButton(
-                        key: const Key('practice-dont-know'),
-                        label: "I don't know this one",
-                        arrow: false,
-                        color: NotebookPalette.pencil,
-                        onPressed: vm.busy ? null : vm.dontKnow,
-                      ),
-                    ],
+                    if (fb != null && (fb.legible || vm.inkFor(PracticeSlot.target).inkStrokes.isNotEmpty))
+                      ScribbleButton(key: const Key('practice-next'), label: 'next', onPressed: vm.busy ? null : vm.next),
                     if (card.knownReference == KnownReferenceMode.hidden && !vm.hintRevealed && fb == null) ...[
                       SizedBox(width: m.lineSpacing),
                       ScribbleButton(
@@ -754,7 +846,11 @@ class _WritingPageState extends State<_WritingPage> {
                         label: 'show me',
                         arrow: false,
                         color: NotebookPalette.redPen,
-                        onPressed: () => setState(() => _demoRuns++),
+                        onPressed: () {
+                          _idle?.cancel();
+                          vm.markModelRevealed();
+                          setState(() => _demoRuns++);
+                        },
                       ),
                     ],
                     if (widget.compactPrompt) ...[
@@ -841,16 +937,16 @@ class _WritingPageState extends State<_WritingPage> {
       block(
         KeyedSubtree(
           key: const Key('target-glyph'),
-          child: hide ? OnRules(child: recallMark(m, big)) : glyph(t.glyph, t.scriptCode, t.direction),
+          child: hide ? OnRules(child: recallMark(m, big, recallCue(t.exampleMeaning))) : glyph(t.glyph, t.scriptCode, t.direction),
         ),
         hide ? '?' : t.glyph,
         HandStyles.script(t.scriptCode, big),
         t.direction,
         [
           line(
-            card.isDictation && hide
-                ? 'listen & write'
-                : (card.isWord ? '“${t.transliteration}”' : '${t.name}   “${t.transliteration}”'),
+            hide && card.hidesTransliteration
+                ? (card.isDictation ? 'listen & write' : 'from meaning')
+                : (hide || card.isWord ? '“${t.transliteration}”' : '${t.name}   “${t.transliteration}”'),
             script: card.isDictation && hide ? null : t.scriptCode,
           ),
           line(
@@ -879,9 +975,22 @@ class _WritingPageState extends State<_WritingPage> {
 /// and the grader's reference then stay inside the box, whatever the
 /// letters' widths); without it about 0.6 em a letter, 1 em for Han and
 /// kana.
-LessonFrame slotFrame(Size size, {bool rtl = false, bool square = false, int chars = 1, double? ems}) {
+///
+/// [maxSide]: the physical writing size (`writing_size.dart`) in logical
+/// px; the box is no taller than that, centred in the slot.
+LessonFrame slotFrame(
+  Size size, {
+  bool rtl = false,
+  bool square = false,
+  int chars = 1,
+  double? ems,
+  double? maxSide,
+}) {
   final pad = size.height * 0.05;
-  final side = math.max(1.0, math.min(size.height - 2 * pad, size.width - 2 * pad));
+  final side = math.max(
+    1.0,
+    math.min(math.min(size.height - 2 * pad, size.width - 2 * pad), maxSide ?? double.infinity),
+  );
   if (chars > 1) {
     final em = square ? 1.0 : 0.6;
     var unit = side * 0.8;
@@ -935,8 +1044,12 @@ class PracticeSlotView extends StatelessWidget {
     this.square = false,
     this.brushKind = BrushKind.pressurePen,
     this.nibAngle,
+    this.cellPx,
     this.demo,
     this.demoRun = 0,
+    this.revealGuide = false,
+    this.traceOverride,
+    this.resetButtons,
     this.mark,
     this.strokeHint,
     this.showModel = false,
@@ -951,8 +1064,14 @@ class PracticeSlotView extends StatelessWidget {
   final bool square;
   final BrushKind brushKind;
   final double? nibAngle;
+
+  /// The lesson box's side in logical px (null: fill the slot).
+  final double? cellPx;
   final StrokeDemoView? demo;
   final int demoRun;
+  final bool revealGuide;
+  final bool? traceOverride;
+  final Widget? resetButtons;
 
   /// Feedback on the attempt in this slot: its ✓ / ✗ is marked on the
   /// attempt itself, at the outer top corner of the lesson box, in the
@@ -970,13 +1089,15 @@ class PracticeSlotView extends StatelessWidget {
     final rtl = direction == TextDirection.rtl;
     final guideSize = m.lineSpacing * 1.8;
     final font = modelFont ?? fontFamilyFor(guideScript);
-    final trace = level == Assistance.trace || level == Assistance.demo;
+    final trace = traceOverride ?? (level == Assistance.trace || level == Assistance.demo);
     final glyphStyle = TextStyle(fontFamily: font, fontFamilyFallback: NotebookFonts.fallback, height: 1.0);
     final chars = guide.runes.length;
     // A word's box is measured in its model font (at 100 px: em = w / 100).
     final ems = chars > 1 ? FitLine.widthOf(guide, glyphStyle.copyWith(fontSize: 100), direction) / 100 : null;
     return PageRow(
-      margin: level == Assistance.copy
+      margin: resetButtons != null
+          ? Align(alignment: Alignment.topRight, child: FittedBox(fit: BoxFit.scaleDown, child: resetButtons))
+          : level == Assistance.copy
           ? Align(
               alignment: Alignment.topRight,
               child: Padding(
@@ -1004,7 +1125,7 @@ class PracticeSlotView extends StatelessWidget {
           : null,
       child: LayoutBuilder(
         builder: (context, c) {
-          final frame = slotFrame(c.biggest, rtl: rtl, square: square, chars: chars, ems: ems);
+          final frame = slotFrame(c.biggest, rtl: rtl, square: square, chars: chars, ems: ems, maxSide: cellPx);
           final box = Rect.fromLTWH(frame.left, frame.top, frame.width, frame.height);
           final emRect = refEmBox(frame);
           final brush = brushFor(
@@ -1016,15 +1137,22 @@ class PracticeSlotView extends StatelessWidget {
           return Stack(
             fit: StackFit.expand,
             children: [
-              WritingCanvas(
+              TweenAnimationBuilder<double>(
+                duration: Duration(milliseconds: reduceMotionOf(context) ? 0 : 360),
+                tween: Tween(end: revealGuide ? 1.0 : 0.0),
+                builder: (context, opacity, _) => WritingCanvas(
                 controller: ink,
                 brush: brush,
                 guide: square ? GuideKind.miZiGe : GuideKind.box,
                 frame: frame,
                 semanticsIdentifier: semanticsIdOf(key),
-                traceGlyph: trace ? guide : null,
+                traceGlyph: trace || (revealGuide && opacity > 0) ? guide : null,
                 glyphDirection: direction,
-                glyphStyle: glyphStyle.copyWith(fontSize: frame.unit),
+                glyphStyle: glyphStyle.copyWith(
+                  fontSize: frame.unit,
+                  color: Color.fromARGB(trace ? 51 : (opacity * 51).round(), 0, 0, 0),
+                ),
+                ),
               ),
               if (mark?.highlight case final h? when h.hasErrors || showModel && h.hasModel)
                 IgnorePointer(
@@ -1050,7 +1178,7 @@ class PracticeSlotView extends StatelessWidget {
                   demo: demo!,
                   box: demo!.cellSpace ? box : emRect,
                 ),
-              if (strokeHint != null)
+              if (strokeHint != null && traceOverride != false)
                 IgnorePointer(
                   child: CustomPaint(
                     key: Key('stroke-hint-${strokeHint!.index}'),

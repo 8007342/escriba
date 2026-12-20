@@ -157,7 +157,13 @@ class StrokeOrderThresholds {
 class GradingConfig {
   const GradingConfig({
     this.stage0 = const Stage0Thresholds(),
-    this.stage0PerScript = const {'arab': Stage0Thresholds(requireDots: true), 'jpan': Stage0Thresholds(requireDots: true)},
+    this.stage0PerScript = const {
+      'arab': Stage0Thresholds(requireDots: true),
+      'jpan': Stage0Thresholds(requireDots: true),
+      // Allow narrower handwritten forms under the headline. The same
+      // fit applies to competing letters, with all pass thresholds intact.
+      'deva': Stage0Thresholds(aspectFreedom: 0.85),
+    },
     this.strokeOrder = const StrokeOrderThresholds(),
     this.preferenceBlend = 0.35,
     this.maxFeedback = 2,

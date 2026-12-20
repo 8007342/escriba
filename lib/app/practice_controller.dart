@@ -17,6 +17,7 @@ import '../ink/model.dart';
 import '../learning/learning.dart' as learning;
 import 'adapters.dart';
 import 'e2e.dart';
+import 'practice_variety.dart';
 import 'real_view_models.dart' show knownLanguageNames;
 import 'script_info.dart';
 import 'services.dart';
@@ -200,6 +201,8 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     s.addListener(_servicesChanged);
     _signature = _sig();
     _syncTouch();
+    _known.onFirstPen = _lockToPen;
+    _target.onFirstPen = _lockToPen;
     _target.onEvent = _targetEvent;
     _known.onEvent = _knownEvent;
     _start();
@@ -222,6 +225,10 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   bool _advanceAfterAudio = false;
   DateTime? _autoAdvanceEarliest;
   bool _hintRevealed = false;
+  bool _modelRevealed = false;
+
+  @override
+  void markModelRevealed() => _modelRevealed = true;
   ReadingGlossView? _activeMarginGloss;
   enrich.MorphLine? _activeMorphLine;
   int _morphStepIndex = 0;
@@ -283,7 +290,23 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
 
   String _sig() => [...s.targets, s.profile.knownLanguages.join(','), '${s.baseline != null}'].join('|');
 
+  // A service notification (including noteInput on the first stroke) must
+  // never undo automatic palm rejection. Only an explicit toggle may do so.
+  bool? _touchPreference;
+
+  void _lockToPen() {
+    _known.onFirstPen = _target.onFirstPen = null;
+    _known.notePen();
+    _target.notePen();
+    for (final ink in [_known, _target]) {
+      if (ink.activeStroke?.kind == InkPointerKind.touch) ink.cancelStroke();
+    }
+    notifyListeners();
+  }
+
   void _syncTouch() {
+    if (_touchPreference == s.touchWriting) return;
+    _touchPreference = s.touchWriting;
     _known.allowTouch = s.touchWriting;
     _target.allowTouch = s.touchWriting;
   }
@@ -333,8 +356,34 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
 
   /// Cards per round (adult 30, child 12).
   int get roundCards => config.roundCards(_learnerProfile);
+  final _mixSeen = <String>{};
+  learning.Card? _requestedCard;
+
+  learning.Card? _mixCandidate(PracticeMix mix) {
+    final current = _card;
+    if (current == null || card == null || _busy || _activeMorphLine != null ||
+        _activeClozeScene != null || _stripTargets != null) {
+      return null;
+    }
+    return pickMix(s, mix, _runScripts, current, _word, _mixSeen);
+  }
+
+  @override
+  bool canMix(PracticeMix mix) => _mixCandidate(mix) != null;
+
+  @override
+  void mixNext(PracticeMix mix) {
+    final choice = _mixCandidate(mix);
+    if (choice == null) return;
+    _requestedCard = choice;
+    // Even a blank card must be attempted before the requested one.
+    if (_assessment != null) next();
+  }
+
 
   void _start() {
+    _mixSeen.clear();
+    _requestedCard = null;
     _calSamples.clear();
     _calIndex = 0;
     _done = 0;
@@ -351,9 +400,11 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     }
     final unplaced = s.unplacedTargets;
     if (unplaced.isNotEmpty) {
-      if (_child) {
-        // No self-report for children: practice finds their level.
-        unawaited(s.saveProficiency([for (final t in unplaced) learning.ScriptProficiency.fromReport(t, null)]));
+      if (_child || s.profile.settings['askPlacement'] != true) {
+        // Begin with guided writing. Speed and stroke accuracy drive promotion.
+        unawaited(s.saveProficiency([
+          for (final t in unplaced) learning.ScriptProficiency.fromReport(t, learning.SelfReport.never),
+        ]));
       } else {
         _placing = true;
         _choices.removeWhere((k, _) => !unplaced.contains(k));
@@ -512,24 +563,22 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   }
 
   @override
-  void dontKnow() {
-    final c = _card, planner = _planner;
-    if (c == null || planner == null || _busy || _feedback != null) return;
-    final now = s.clock();
-    planner.recordOutcome(learning.AttemptOutcome(
-      itemId: c.itemId,
-      script: c.script,
-      level: c.assistance,
-      legible: false,
-      shapeScore: 0,
-      duration: const Duration(seconds: 1),
-      at: now,
-    ));
-    E2e.log('dont know ${c.script}:${c.itemId}');
-    unawaited(_persist(planner));
-    _log(c, legible: false);
-    _done++;
-    _advance();
+  void resetInk() {
+    final c = _card;
+    if (c == null || _busy) return;
+    _cancelAutoAdvance();
+    _timer?.cancel();
+    _timer = null;
+    _estimateSeq++;
+    _pendingRecord = null;
+    _detector.reset();
+    _configureDetector(c);
+    _strokeHint = null;
+    _feedback = null;
+    _assessment = null;
+    _rating = null;
+    _attemptId = null;
+    _target.startAttempt(presentedAt: s.clock());
     notifyListeners();
   }
 
@@ -556,6 +605,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     _demo = null;
     _cwcCovered = false;
     _hintRevealed = false;
+    _modelRevealed = false;
     _activeMarginGloss = null;
   }
 
@@ -931,9 +981,15 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   }
 
   void _advance() {
+    if (_done >= roundCards) return _endRound();
+    final requested = _requestedCard;
+    if (requested != null) {
+      _requestedCard = null;
+      _mixSeen.add(requested.itemId);
+      return _show(_planner!.nextRequested(requested));
+    }
     final p = _planner;
     if (p == null) return _show(null);
-    if (_done >= roundCards) return _endRound();
     final c = p.next();
     if (c == null) return _endRound();
     _show(c);
@@ -1419,7 +1475,17 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
 
   bool get _checking => _card != null && (_item != null || _word != null) && _planner != null && calibration == null;
 
+  /// Records what the learner writes with (finger vs stylus/mouse): the
+  /// next card's writing size follows it (never the current card's, so the
+  /// slot never moves under the pen).
+  void _noteInput(InkController ink) {
+    final kind = ink.activeStroke?.kind;
+    if (kind == null) return;
+    s.noteInput(kind == InkPointerKind.touch ? InputClass.coarse : InputClass.fine);
+  }
+
   void _knownEvent(InkEvent e) {
+    if (e == InkEvent.penDown) _noteInput(_known);
     if (e != InkEvent.penDown || !_checking) return;
     // Moving on to the other slot checks the target at once.
     if (_target.inkStrokes.isEmpty) return;
@@ -1429,6 +1495,13 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   }
 
   void _targetEvent(InkEvent e) {
+    if (e == InkEvent.penDown) {
+      _noteInput(_target);
+      if (_assessment == null && _feedback != null) {
+        _feedback = null;
+        notifyListeners();
+      }
+    }
     if (!_checking) return;
     final c = _card!;
     switch (e) {
@@ -1623,7 +1696,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   void submit() {
     if (_card == null || _busy || _feedback != null && _assessment != null) return;
     if (_target.inkStrokes.isEmpty) {
-      _feedback = const AttemptFeedbackView(legible: false, hints: [FeedbackNote('write it in box 2 first', FeedbackTone.maybe)]);
+      _feedback = const AttemptFeedbackView(legible: false, hints: [FeedbackNote('write in the box first', FeedbackTone.maybe)]);
       _assessment = null;
       notifyListeners();
       return;
@@ -1714,12 +1787,14 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         'attempt graded legible=${a.legible} ${c.script}:${c.itemId} reason=${commit.reason.name}${retry ? ' retry' : ''}',
       );
 
+      final assisted = _modelRevealed && c.assistance == learning.Assistance.recall;
+      final level = assisted ? learning.Assistance.trace : c.assistance;
       final snapshot = _target.toAttempt(
         id: '${planner.sessionId}-${_done + 1}${retry ? '-retry' : ''}',
         itemId: c.itemId,
         script: c.script,
         styleId: style.id,
-        assistance: c.assistance,
+        assistance: level,
         frame: frame,
       );
       final gStrokes = gradingStrokes(ink);
@@ -1752,7 +1827,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
               a,
               itemId: c.itemId,
               script: c.script,
-              level: c.assistance,
+              level: level,
               duration: duration,
               at: now,
               initiationLatencyMs: kin.initiationLatencyMs,
@@ -1762,8 +1837,9 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
             final updated = planner.recordOutcome(outcome);
             exp = updated.recent.isEmpty ? null : updated.recent.last.expected;
             storeKey = updated.key;
-            await _persist(planner);
           }
+          // Count the first attempt before yielding to storage. A clear
+          // during that write starts a retry on this same card.
           _firstExpected = exp;
           _firstRecorded = true;
           _log(c, legible: a.legible, ratio: ratio);
@@ -1774,14 +1850,17 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
             _velocityFactor = (_velocityFactor * 0.75 + ratio.clamp(0.55, 1.35) * 0.25).clamp(0.55, 1.35);
           }
           notifyListeners();
-          _attemptId = await s.addAttempt(
+          if (!synthetic) await _persist(planner);
+          final id = await s.addAttempt(
             storedAttempt(
               snapshot,
               itemId: storeKey,
               extraMeta: {...meta, if (exp != null) 'expectedMs': exp.inMilliseconds},
             ),
           );
-          if (a.legible && identical(c, _card)) {
+          if (!identical(c, _card) || !identical(a, _assessment)) return;
+          _attemptId = id;
+          if (a.legible) {
             if (item != null && s.localAdaptation) {
               unawaited(s.recordPersonalHand(c.script, item.glyph, gStrokes));
             }
@@ -1791,13 +1870,14 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         } else {
           // Only the first attempt counts: a retry is practice only.
           final key = _learningItem(c)?.stateKey ?? c.itemId;
-          _attemptId = await s.addAttempt(
+          final id = await s.addAttempt(
             storedAttempt(
               snapshot,
               itemId: key,
               extraMeta: {...meta, if (expected != null) 'expectedMs': expected.inMilliseconds},
             ),
           );
+          if (identical(c, _card) && identical(a, _assessment)) _attemptId = id;
         }
         E2e.log('attempt recorded ${c.script}:${c.itemId}${retry ? ' retry' : ''}');
       }
@@ -2067,13 +2147,14 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     autoAdvance: s.autoAdvance,
     autoCheck: s.autoCheck,
     checkPace: CheckPaceOption.values.byName(s.checkPace.name),
-    touchWriting: s.touchWriting,
+    touchWriting: _target.allowTouch,
     calligraphyFeedback: s.calligraphyFeedback,
     scripts: [
       for (final t in s.targets)
         QuickScriptOption(id: t, name: _scriptName(t), scriptCode: ScriptInfo.of(t).iso),
     ],
     pinnedScriptId: _pinned,
+    writingSize: s.writingSize,
   );
 
   @override
@@ -2101,13 +2182,23 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   void setCheckPace(CheckPaceOption pace) => unawaited(s.setSetting(SettingKeys.checkPace, pace.name));
 
   @override
-  void setTouchWriting(bool value) => unawaited(s.setSetting(SettingKeys.touchWriting, value));
+  void setTouchWriting(bool value) {
+    _known.allowTouch = _target.allowTouch = value;
+    unawaited(s.setSetting(SettingKeys.touchWriting, value));
+    notifyListeners();
+  }
 
   @override
   void setCalligraphyFeedback(bool value) => unawaited(s.setSetting(SettingKeys.calligraphyFeedback, value));
 
   @override
   void pinScript(String? scriptId) => pin(scriptId);
+
+  @override
+  void setWritingSize(WritingSize size) => unawaited(s.setSetting(SettingKeys.writingSize, size.name));
+
+  @override
+  InputClass? get observedInput => s.observedInput;
 
   /// Whether the current card is on screen (tests).
   @visibleForTesting

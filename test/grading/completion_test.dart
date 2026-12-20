@@ -55,6 +55,38 @@ List<GradingStroke> refToCanvas(RefGlyph ref, GradingFrame f, List<int> order) {
 }
 
 void main() {
+  test('Devanagari headlines join stems and span split strokes at the written scale', () {
+    double coverage(List<List<P2>> strokes) => CompletionEstimator.headlineCoverageOf(
+      strokes,
+      (y: 10.0, x0: 10.0, x1: 50.0),
+      referenceWidth: 40,
+    );
+    const stem = [P2(30, 10), P2(30, 35), P2(10, 35)];
+    const part = [P2(10, 10), P2(19, 11)];
+    expect(coverage([stem]), 0);
+    expect(coverage([stem, part, part]), lessThan(CompletionEstimator.headlineMin));
+    expect(coverage([stem, part, const [P2(21, 10), P2(30, 10)]]), closeTo(0.9, 0.01));
+    expect(coverage([const [P2(10, 10), ...stem]]), 1);
+  });
+
+  test('a narrow Devanagari hand fits the same structure, a lone headline fails', () {
+    const verifier = Stage0Verifier();
+    const config = GradingConfig();
+    final t = config.stage0For('deva');
+    const model = [
+      [P2(12, 10), P2(52, 10), P2(52, 50)],
+      [P2(16, 10), P2(16, 30), P2(52, 30)],
+    ];
+    final ref = ReferenceMask.fromMask('म', 'test', rasterizeStrokes(model, penWidth: 3));
+    final narrow = [
+      for (final line in model) [for (final p in line) P2(p.x * 0.65, p.y)],
+    ];
+    final score = verifier.compare(narrow, ref, t).match;
+    expect(score, greaterThan(verifier.compare(narrow, ref, config.stage0).match));
+    expect(score, greaterThan(t.matchThreshold));
+    expect(verifier.compare(const [[P2(12, 10), P2(52, 10)]], ref, t).match, lessThan(t.matchThreshold));
+  });
+
   group('CompletionDetector', () {
     late FakeClock clock;
     late CompletionDetector d;

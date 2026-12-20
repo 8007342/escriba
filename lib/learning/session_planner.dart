@@ -211,6 +211,19 @@ class SessionPlanner {
         }
       }
     }
+    // Share progress for identical forms without giving the first selected
+    // script every turn. Assign successive shared forms to alternating packs.
+    final owners = <String, List<String>>{};
+    for (final script in _activeScripts) {
+      for (final item in _byScript[script] ?? const <LearningItem>[]) {
+        if (item.sharedId != null) (owners[item.stateKey] ??= []).add(script);
+      }
+    }
+    var turn = 0;
+    for (final entry in owners.entries) {
+      final scripts = entry.value;
+      if (scripts.length > 1) _sharedOwner[entry.key] = scripts[turn++ % scripts.length];
+    }
     for (final entry in wordsByScript.entries) {
       final list = [...entry.value.where((w) => w.isWord)]..sort((a, b) => a.order.compareTo(b.order));
       _words[entry.key] = list;
@@ -279,6 +292,7 @@ class SessionPlanner {
   int get effectiveRungSkip =>
       config.rungSkip(profile) + (zpdZone == ZpdZone.accelerate ? 1 : 0);
   final Map<String, List<LearningItem>> _byScript = {};
+  final Map<String, String> _sharedOwner = {};
   final Map<String, List<LearningItem>> _words = {};
   final Map<String, LearningItem> _items = {};
   final Map<String, List<List<LearningItem>>> _groups = {};
@@ -293,6 +307,7 @@ class SessionPlanner {
 
   final List<Card> _issued = [];
   final List<String> _issuedKeys = [];
+  bool _answered = false;
   final List<String> _outcomeKeys = [];
   final Set<String> _introduced = {};
   final Set<String> _batch = {};
@@ -327,9 +342,17 @@ class SessionPlanner {
 
   /// The batch size in effect: one more with "more new letters", within
   /// the batch maximum.
-  int get _batchCap => preferences.prefers(CardKind.newLetters)
-      ? math.max(_batchSize, math.min(config.batchMax(profile), _batchSize + 1))
-      : _batchSize;
+  int get _batchCap {
+    final size = preferences.prefers(CardKind.newLetters)
+        ? math.max(_batchSize, math.min(config.batchMax(profile), _batchSize + 1))
+        : _batchSize;
+    // Reserve one place per selected script on the opening circuit.
+    // Subsequent batches use the learner's adaptive size as usual.
+    if (profile == LearnerProfile.adult && _introduced.length == _batch.length) {
+      return math.max(size, math.min(_activeScripts.length, config.sessionNewItems(profile)));
+    }
+    return size;
+  }
 
   /// Current item states, keyed by `LearningItem.stateKey`.
   Map<String, ItemState> get states => Map.unmodifiable(_states);
@@ -455,8 +478,24 @@ class SessionPlanner {
   }
 
   /// The next card, or null when the session is over.
+  /// Include the learner's one-off choice in spacing and outcome accounting.
+  /// A requested word can contain unknown letters, so start it with a model.
+  Card nextRequested(Card requested) {
+    final item = _items[requested.itemId];
+    if (item == null || !_activeScripts.contains(item.script)) {
+      throw ArgumentError('Inactive item ${requested.itemId}');
+    }
+    _issue(requested);
+    return requested;
+  }
+
   Card? next() {
     if (_ended) return null;
+    // Skipping an introduction keeps it in the rotation, but frees its
+    // batch slot for another script. No grade or acquisition is inferred.
+    if (!_answered && _issued.isNotEmpty && _issued.last.isNew) {
+      _batch.remove(_issuedKeys.last);
+    }
     if (_issued.length >= config.maxSessionCards) {
       _ended = true;
       return null;
@@ -484,11 +523,15 @@ class SessionPlanner {
     final expected = expectedTime(
         item, baseline, config.noveltyFactor(masteredCount(item.script)));
     final card = _issued.isNotEmpty && _issuedKeys.last == key ? _issued.last : null;
+    if (card != null) _answered = true;
     final purpose = card?.purpose ?? CardPurpose.ladder;
     final probe = purpose == CardPurpose.placement || purpose == CardPurpose.probeFirst;
     final record = AttemptRecord.fromOutcome(o,
         sessionId: sessionId, expected: expected, gap: gap);
-    final prior = _states[key] ?? _initialState(item, purpose);
+    final assisted = card?.assistance == Assistance.recall && o.level == Assistance.trace;
+    final prior = _states[key] ?? (assisted || (item.isWord && card?.assistance == Assistance.trace)
+        ? ItemState(key: key, progress: const MasteryProgress(level: Assistance.trace))
+        : _initialState(item, purpose));
     final updated = prior.record(
       record,
       scheduler: _scheduler,
@@ -498,6 +541,12 @@ class SessionPlanner {
       facet: card?.facet.name ?? 'form',
     );
     _states[key] = updated;
+    // Widen the rotation as soon as the learner confidently writes a
+    // new form. Keep the existing profile ceiling and spaced recall gates.
+    if (card?.isNew == true && !item.isWord && !probe &&
+        updated.progress.fastTrack && !_batchDropBack) {
+      _batchSize = math.min(config.batchMax(profile), _batchSize + 1);
+    }
     _changed.add(key);
     _outcomeKeys.add(key);
 
@@ -542,7 +591,7 @@ class SessionPlanner {
     }
 
     // Softly credit component letters whenever a word recall passes.
-    if (item.isWord && o.legible) {
+    if (item.isWord && o.legible && o.level == Assistance.recall) {
       for (final compKey in item.components.toSet()) {
         final compState = _states[compKey];
         if (compState == null) continue;
@@ -566,7 +615,7 @@ class SessionPlanner {
     }
 
     // Proficiency (Elo): every graded attempt, weighted by its assistance.
-    final score = attemptScore(legible: o.legible, timeRatio: record.timeRatio);
+    final score = attemptScore(legible: o.legible && !(probe && assisted), timeRatio: record.timeRatio);
     final weight = probe ? 1.0 : evidenceWeight(o.level);
     final script = item.script;
     final before = _prof[script] ?? ScriptProficiency.fromReport(script, SelfReport.never);
@@ -776,9 +825,9 @@ class SessionPlanner {
   ItemState _initialState(LearningItem item, CardPurpose purpose) {
     if (item.isWord) return ItemState(key: item.stateKey, progress: MasteryProgress.wordStart);
     if (purpose == CardPurpose.probeFirst) {
-      return ItemState(key: item.stateKey, progress: MasteryProgress.probeFirst());
+      return ItemState(key: item.stateKey, progress: MasteryProgress.probeFirst(fallback: Assistance.trace));
     }
-    return ItemState(key: item.stateKey);
+    return ItemState(key: item.stateKey, progress: const MasteryProgress(level: Assistance.trace));
   }
 
   /// Whether a new item is introduced probe-first: the first group after
@@ -852,7 +901,7 @@ class SessionPlanner {
     for (final script in active) {
       for (final item in _byScript[script] ?? const <LearningItem>[]) {
         final key = item.stateKey;
-        if (!seen.add(key)) continue; // shared item: practised once
+        if ((_sharedOwner[key] ?? script) != script || !seen.add(key)) continue;
         final base = item.variantOf == null ? null : _items[item.variantOf];
         if (base != null &&
             active.contains(base.script) &&
@@ -863,11 +912,11 @@ class SessionPlanner {
         final state = st?.state ?? MasteryState.newItem;
         if (state == MasteryState.newItem) {
           if (_introduced.contains(key)) {
-            out.add(_Cand(item, _Kind.learning, st?.level ?? Assistance.demo));
+            out.add(_Cand(item, _Kind.learning, st?.level ?? Assistance.trace));
           } else if (_probeFirst(item)) {
             out.add(_Cand(item, _Kind.fresh, Assistance.recall, CardPurpose.probeFirst));
           } else {
-            out.add(_Cand(item, _Kind.fresh, st?.level ?? Assistance.demo));
+            out.add(_Cand(item, _Kind.fresh, st?.level ?? Assistance.trace));
           }
         } else if (state == MasteryState.learning) {
           out.add(_Cand(
@@ -932,7 +981,7 @@ class SessionPlanner {
     final out = <(double, _Cand)>[];
     for (final script in _activeScripts) {
       for (final item in [..._byScript[script] ?? const <LearningItem>[], ..._words[script] ?? const <LearningItem>[]]) {
-        if (!seen.add(item.stateKey)) continue;
+        if ((_sharedOwner[item.stateKey] ?? script) != script || !seen.add(item.stateKey)) continue;
         final st = _states[item.stateKey];
         if (st == null || !st.state.isAcquiredOrBetter || st.isDue(now)) continue;
         var weak = st.card == null ? 0.5 : _scheduler.retrievability(st.card!, now);
@@ -941,7 +990,12 @@ class SessionPlanner {
       }
     }
     out.sort((a, b) => a.$1.compareTo(b.$1));
-    return [for (final e in out.take(6)) e.$2];
+    // Keep every script in the rotation even with a large review library.
+    final counts = <String, int>{};
+    return [
+      for (final (_, c) in out)
+        if (counts.update(c.item.script, (n) => n + 1, ifAbsent: () => 1) <= 6) c,
+    ];
   }
 
   /// The new items the [room] slots go to: one slot at a time to the
@@ -976,12 +1030,13 @@ class SessionPlanner {
   }
 
   /// Items of [script] introduced so far: with a state past new, or
-  /// introduced this session.
+  /// introduced this session. Count a shared form once for rotation.
   int introducedIn(String script) => {
         for (final i in _byScript[script] ?? const <LearningItem>[])
-          if (_introduced.contains(i.stateKey) ||
+          if ((_sharedOwner[i.stateKey] ?? script) == script &&
+              (_introduced.contains(i.stateKey) ||
               (_states[i.stateKey]?.state ?? MasteryState.newItem) !=
-                  MasteryState.newItem)
+                  MasteryState.newItem))
             i.stateKey
       }.length;
 
@@ -1035,8 +1090,20 @@ class SessionPlanner {
     if (main.isNotEmpty && !main.any((c) => c.kind == _Kind.review) && _wantExtraReviews) {
       main = [...main, ..._extraCandidates()];
     }
-    if (main.isEmpty) main = _extraCandidates();
+    // One remaining word used to monopolise the queue. An immediate
+    // repeat cannot satisfy its interleaved recall requirement. Fill the
+    // gap with a known character, even across language boundaries.
+    if (main.isEmpty || !main.any(_ready)) {
+      main.addAll(_extraCandidates().where((c) => _cardsSince(c.item.stateKey) > 0));
+    }
     if (main.isEmpty) main = _candidates(relaxed: true);
+    if (main.isNotEmpty && main.every((c) => _cardsSince(c.item.stateKey) == 0)) {
+      final alternatives = _candidates(relaxed: true)
+          .where((c) => _ready(c) && !c.item.isWord);
+      if (_introduced.length < config.sessionNewItems(profile)) main.addAll(alternatives);
+    }
+    // A genuinely single-card deck has no useful interleaving left.
+    main.removeWhere((c) => _cardsSince(c.item.stateKey) == 0);
     if (main.isEmpty) return null;
     cands = main;
     final hasReview = cands.any((c) => c.kind == _Kind.review);
@@ -1082,8 +1149,12 @@ class SessionPlanner {
 
   _Cand _best(List<_Cand> l, {bool preferWords = false}) {
     final moreReviews = _wantExtraReviews;
+    final preferFresh = preferences.prefers(CardKind.newLetters) ||
+        l.any((c) => c.kind == _Kind.learning &&
+            _states[c.item.stateKey]?.progress.fastTrack == true);
     double rank(_Kind k) => switch (k) {
           _Kind.word when preferWords => 0.5,
+          _Kind.fresh when preferFresh => 0.75,
           // Early reviews after learning items, ahead of new items.
           _Kind.extra when moreReviews => 1.5,
           _ => k.index.toDouble(),
@@ -1101,9 +1172,7 @@ class SessionPlanner {
               _cardsSince(b.item.stateKey).compareTo(_cardsSince(a.item.stateKey));
           return c != 0 ? c : a.item.order.compareTo(b.item.order);
         case _Kind.word:
-          // Words being learned first (longest unseen), then new words.
-          final la = _states[a.item.stateKey] != null, lb = _states[b.item.stateKey] != null;
-          if (la != lb) return la ? -1 : 1;
+          // Unseen words, then the longest unseen active word.
           final c = _cardsSince(b.item.stateKey).compareTo(_cardsSince(a.item.stateKey));
           return c != 0 ? c : a.item.order.compareTo(b.item.order);
         case _Kind.fresh:
@@ -1233,8 +1302,9 @@ class SessionPlanner {
       );
 
   void _issue(Card card) {
+    _answered = false;
     final key = _items[card.itemId]!.stateKey;
-    if (card.isNew) {
+    if (card.isNew && !card.isWord) {
       _introduced.add(key);
       _batch.add(key);
     }

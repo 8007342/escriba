@@ -186,7 +186,7 @@ void main() {
   group('default selection', () {
     test('known en/fr/es and eight targets', () {
       expect(DefaultSelection.knownLanguages, ['en', 'fr', 'es']);
-      expect(catalog.defaultTargets.map((s) => s.id), ['arab', 'hans', 'hant', 'cyrl', 'jpan', 'hebr', 'deva', 'hang']);
+      expect(catalog.defaultTargets.map((s) => s.id), ['jpan', 'arab', 'hans', 'hant', 'cyrl', 'hebr', 'deva', 'hang']);
     });
 
     test('jpan targets cover hiragana, katakana and kanji items', () {
