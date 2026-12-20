@@ -52,7 +52,9 @@ flutter --version
 
 cd "$ROOT"
 flutter pub get
-flutter build web --release
+flutter build web --release \
+  --dart-define="BUILD_DATE=$(date -u +%F)" \
+  --dart-define="APP_VERSION=$(awk '/^version:/ {print $2}' pubspec.yaml)"
 
 if [ ! -f build/web/index.html ]; then
   log "build/web/index.html is missing: build failed" >&2
