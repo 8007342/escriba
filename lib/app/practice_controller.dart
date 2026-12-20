@@ -225,6 +225,10 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   bool _advanceAfterAudio = false;
   DateTime? _autoAdvanceEarliest;
   bool _hintRevealed = false;
+  bool _modelRevealed = false;
+
+  @override
+  void markModelRevealed() => _modelRevealed = true;
   ReadingGlossView? _activeMarginGloss;
   enrich.MorphLine? _activeMorphLine;
   int _morphStepIndex = 0;
@@ -399,9 +403,11 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     }
     final unplaced = s.unplacedTargets;
     if (unplaced.isNotEmpty) {
-      if (_child) {
-        // No self-report for children: practice finds their level.
-        unawaited(s.saveProficiency([for (final t in unplaced) learning.ScriptProficiency.fromReport(t, null)]));
+      if (_child || s.profile.settings['askPlacement'] != true) {
+        // Begin with guided writing. Speed and stroke accuracy drive promotion.
+        unawaited(s.saveProficiency([
+          for (final t in unplaced) learning.ScriptProficiency.fromReport(t, learning.SelfReport.never),
+        ]));
       } else {
         _placing = true;
         _choices.removeWhere((k, _) => !unplaced.contains(k));
@@ -604,6 +610,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     _demo = null;
     _cwcCovered = false;
     _hintRevealed = false;
+    _modelRevealed = false;
     _activeMarginGloss = null;
   }
 
@@ -1817,7 +1824,9 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
               a,
               itemId: c.itemId,
               script: c.script,
-              level: c.assistance,
+              level: _modelRevealed && c.assistance == learning.Assistance.recall
+                  ? learning.Assistance.trace
+                  : c.assistance,
               duration: duration,
               at: now,
               initiationLatencyMs: kin.initiationLatencyMs,

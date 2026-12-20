@@ -1,4 +1,5 @@
 import 'package:escriba/app/practice_controller.dart';
+import 'package:escriba/learning/learning.dart' as learning;
 import 'package:escriba/app/services.dart' show SettingKeys;
 import 'package:escriba/app/view_models.dart';
 import 'package:escriba/ink/ink_surface.dart';
@@ -108,7 +109,7 @@ void main() {
     expect(find.textContaining('(Cyrillic)'), findsWidgets);
     expect(find.byKey(const Key('slot-target')), findsOneWidget);
     expect(find.byKey(const Key('assistance-level')), findsOneWidget);
-    expect(find.text('watch'), findsOneWidget, reason: 'new items start at the demo level');
+    expect(find.text('trace'), findsOneWidget, reason: 'new items start with a gray guide');
   });
 
   testWidgets('7.1 Latin → Arabic card has a right-to-left slot', (tester) async {
@@ -251,16 +252,46 @@ void main() {
     final vms = await pumpReal(tester, ipad, s);
     await tester.pump(const Duration(milliseconds: 100));
     expect(vms.practice.card!.target.glyph, 'あ');
-    expect(vms.practice.card!.level, Assistance.demo);
+    expect(vms.practice.card!.level, Assistance.trace);
     expect(vms.practice.demo, isNotNull);
     expect(find.byKey(const Key('practice-demo')), findsOneWidget);
-    expect(find.byType(StrokeOrderDemo), findsOneWidget, reason: 'the demo level plays it at once');
+    expect(find.byType(StrokeOrderDemo), findsNothing);
+    await tester.pump(const Duration(milliseconds: 800));
+    expect(find.byType(StrokeOrderDemo), findsOneWidget);
     await tester.tap(find.byKey(const Key('practice-demo')));
     await tester.pump(const Duration(milliseconds: 100));
     expect(find.byKey(const ValueKey('stroke-demo-1')), findsOneWidget, reason: '"show me" replays it');
     (vms.practice as PracticeController).pin('hans');
     await tester.pump(const Duration(milliseconds: 100));
     expect(find.byKey(const Key('slot-target')), findsOneWidget);
+  });
+
+  testWidgets('memory starts blank, then rain clue, gray guide and demo stay in sync', (tester) async {
+    final s = await testServices(refs: refs, profile: calibratedProfile(targets: ['jpan']));
+    final p = (await pumpReal(tester, phone, s)).practice as PracticeController;
+    void recall() => p.present(learning.Card(
+      itemId: 'hira.a', script: 'jpan', assistance: Assistance.recall, isNew: false, isReview: true,
+    ));
+    recall();
+    await tester.pump();
+    String? guide() => tester.widget<InkSurface>(find.byType(InkSurface)).traceGlyph;
+    expect(guide(), isNull);
+    expect(find.textContaining('あ'), findsNothing);
+    expect(find.text('🌧️'), findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 2300));
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(guide(), 'あ');
+    expect(find.byType(StrokeOrderDemo), findsNothing);
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.byType(StrokeOrderDemo), findsOneWidget);
+
+    recall();
+    await tester.pump();
+    final pen = await tester.startGesture(strokeIn(tester, const Key('slot-target')).first);
+    await tester.pump(const Duration(seconds: 4));
+    expect(guide(), isNull);
+    expect(find.byType(StrokeOrderDemo), findsNothing);
+    await pen.up();
   });
 
   testWidgets('8.x real pages render: languages, alphabets, progress, settings (portrait)', (tester) async {

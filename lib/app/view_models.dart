@@ -832,6 +832,9 @@ abstract interface class PracticeViewModel implements Listenable {
   /// True after the learner taps "hint" on a card whose known-script reference is hidden.
   bool get hintRevealed;
 
+  /// A revealed model cannot count as unaided recall.
+  void markModelRevealed();
+
   /// Reveals the known-script hint for the current card.
   void revealHint();
 

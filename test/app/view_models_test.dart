@@ -68,11 +68,12 @@ void main() {
       final langs = RealLanguages(s);
       expect(langs.known.map((o) => o.id), ['en', 'fr', 'es']);
       expect(langs.interests.where((i) => i.hobby), isNotEmpty);
-      langs.setInterest('gardening', true);
+      expect(langs.interests.every((i) => i.selected), isTrue);
+      langs.setInterest('gardening', false);
       langs.setKnown('fr', false);
       await pumpEventQueue();
       final p = await s.repo.loadProfile();
-      expect(p.interests, ['gardening']);
+      expect(p.interests, isNot(contains('gardening')));
       expect(p.knownLanguages, ['en', 'es']);
     });
   });

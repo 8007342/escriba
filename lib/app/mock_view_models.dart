@@ -99,6 +99,9 @@ class MockPractice extends ChangeNotifier implements PracticeViewModel {
   bool get hintRevealed => _hintRevealed;
 
   @override
+  void markModelRevealed() {}
+
+  @override
   void revealHint() {
     _hintRevealed = true;
     notifyListeners();

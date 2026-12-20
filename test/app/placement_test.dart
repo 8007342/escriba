@@ -56,10 +56,18 @@ void main() {
     });
   });
 
-  group('placement page', () {
+  test('fresh learners begin guided Japanese without self-report', () async {
+    final s = await testServices(profile: calibratedProfile(), placed: false);
+    final p = PracticeController(s);
+    expect(p.placement, isNull);
+    expect(p.plannerCard!.script, 'jpan');
+    expect(p.plannerCard!.assistance, learning.Assistance.trace);
+  });
+
+  group('optional placement page', () {
     for (final (label, size) in [('tablet', ipad), ('phone', phone)]) {
       testWidgets('a fresh profile is asked where it starts ($label), then probe cards follow', (tester) async {
-        final s = await testServices(profile: calibratedProfile(targets: ['cyrl', 'arab']), placed: false);
+        final s = await testServices(profile: calibratedProfile(targets: ['cyrl', 'arab']).copyWith(settings: {'askPlacement': true}), placed: false);
         await pumpReal(tester, size, s);
         expect(find.byKey(const Key('placement')), findsOneWidget);
         expect(find.byKey(const Key('slot-known')), findsNothing);
@@ -83,7 +91,7 @@ void main() {
     }
 
     test('"I don\'t know" on every probe places a beginner at the first group', () async {
-      final s = await testServices(profile: calibratedProfile(targets: ['cyrl']), placed: false);
+      final s = await testServices(profile: calibratedProfile(targets: ['cyrl']).copyWith(settings: {'askPlacement': true}), placed: false);
       final p = PracticeController(s);
       expect(p.placement, isNotNull);
       p.choosePlacement('cyrl', learning.SelfReport.little);
@@ -98,7 +106,7 @@ void main() {
       await pumpEventQueue();
       expect(probes, inInclusiveRange(2, 4));
       expect(s.proficiency['cyrl']!.placedLevel, -1);
-      expect(p.plannerCard!.assistance, learning.Assistance.demo, reason: 'taught from the demo');
+      expect(p.plannerCard!.assistance, learning.Assistance.trace, reason: 'taught from the guide');
     });
 
     test('a wiped profile is placed again, and a fluent writer reaches words quickly', () async {
@@ -111,7 +119,7 @@ void main() {
       await s.eraseAll();
       expect(s.proficiency, isEmpty);
       expect(s.states, isEmpty);
-      await s.updateProfile(calibratedProfile(targets: ['cyrl']));
+      await s.updateProfile(calibratedProfile(targets: ['cyrl']).copyWith(settings: {'askPlacement': true}));
 
       final p = PracticeController(s);
       expect(p.placement!.scripts.map((x) => x.id), ['cyrl']);

@@ -12,7 +12,7 @@ abstract final class DefaultSelection {
 
   /// Target script ids. `jpan` covers hiragana, katakana and kanji; `hang`
   /// is Korean Hangul.
-  static const List<String> targetScripts = ['arab', 'hans', 'hant', 'cyrl', 'jpan', 'hebr', 'deva', 'hang'];
+  static const List<String> targetScripts = ['jpan', 'arab', 'hans', 'hant', 'cyrl', 'hebr', 'deva', 'hang'];
 }
 
 class CatalogException implements Exception {

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
@@ -16,6 +17,7 @@ import 'common.dart';
 import 'error_highlight.dart';
 import 'fluency_strip.dart';
 import 'pages.dart';
+import 'recall_cue.dart';
 import 'scene_illustration.dart';
 import 'stroke_demo.dart';
 
@@ -103,13 +105,13 @@ class PracticePage extends StatelessWidget {
       PageRow(
         child: _GlyphBlock(
           key: const Key('target-glyph'),
-          glyph: hide ? '?' : t.glyph,
+          glyph: hide ? recallCue(t.exampleMeaning) : t.glyph,
           hidden: hide,
           scriptCode: t.scriptCode,
           direction: t.direction,
           lines: [
             if (hide) _Line(recallPrompt(card), pencil: true, key: const Key('recall-prompt')),
-            if (!card.isWord && !(card.hidesTransliteration && hide)) _Line(t.name, scriptCode: t.scriptCode),
+            if (!card.isWord && !hide) _Line(t.name, scriptCode: t.scriptCode),
             if (t.transliteration.isNotEmpty && !(card.hidesTransliteration && hide))
               _Line('sounds like “${t.transliteration}”'),
             if (t.exampleWord.isNotEmpty && !hide)
@@ -123,7 +125,7 @@ class PracticePage extends StatelessWidget {
           ],
         ),
       ),
-      if (card.enrichment != null && !card.enrichment!.isEmpty) ..._enrichmentBlock(context, card.enrichment!),
+      if ((!hide || card.isWord) && card.enrichment != null && !card.enrichment!.isEmpty) ..._enrichmentBlock(context, card.enrichment!),
       if (vm.activeMarginGloss != null) _marginGlossBanner(context, vm.activeMarginGloss!),
       PageRow(
         child: SizedBox(
@@ -359,8 +361,8 @@ String recallPrompt(PromptCardView card) => card.isDictation
 
 /// The "?" of a card that hides its model: a pencilled question mark in the
 /// handwriting font, so it reads as a question, not as a missing glyph.
-Widget recallMark(RuleMetrics m, double size) => Text(
-  '?',
+Widget recallMark(RuleMetrics m, double size, String cue) => Text(
+  cue,
   key: const Key('recall-mark'),
   style: HandStyles.title(m, color: NotebookPalette.pencil).copyWith(fontSize: size),
 );
@@ -439,7 +441,7 @@ class _GlyphBlock extends StatelessWidget {
             SizedBox(
               width: width,
               child: hidden
-                  ? OnRules(child: recallMark(m, big))
+                  ? OnRules(child: recallMark(m, big, glyph))
                   : FitLine(glyph, direction: direction, style: HandStyles.script(scriptCode, big)),
             ),
             SizedBox(width: m.lineSpacing * 0.3),
@@ -564,7 +566,52 @@ class _WritingPage extends StatefulWidget {
 class _WritingPageState extends State<_WritingPage> {
   /// Times the learner asked for the demo on this card.
   int _demoRuns = 0;
-  String? _demoFor;
+  Timer? _idle;
+  bool _revealed = false;
+  bool _autoplay = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _startHints();
+  }
+
+  @override
+  void didUpdateWidget(_WritingPage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!identical(oldWidget.card, card)) _startHints();
+  }
+
+  void _startHints() {
+    _idle?.cancel();
+    _demoRuns = 0;
+    _revealed = _autoplay = false;
+    final vm = widget.vm;
+    final ink = vm.inkFor(PracticeSlot.target);
+    bool idle() => mounted && vm.feedback == null && ink.activeStroke == null && ink.strokes.isEmpty;
+    void scheduleDemo() {
+      _idle = Timer(const Duration(milliseconds: 800), () {
+        if (idle()) setState(() => _autoplay = true);
+      });
+    }
+
+    if (card.hidesModel && !card.isProbe && card.level == Assistance.recall) {
+      _idle = Timer(const Duration(milliseconds: 2200), () {
+        if (!idle()) return;
+        vm.markModelRevealed();
+        setState(() => _revealed = true);
+        scheduleDemo();
+      });
+    } else if (card.level == Assistance.trace || card.level == Assistance.demo) {
+      scheduleDemo();
+    }
+  }
+
+  @override
+  void dispose() {
+    _idle?.cancel();
+    super.dispose();
+  }
 
   /// The learner's "show / hide model" choice for [_modelFor] (by default
   /// the model shows on a not-legible attempt only).
@@ -609,10 +656,6 @@ class _WritingPageState extends State<_WritingPage> {
     final k = card.known, t = card.target;
     final fb = vm.feedback;
     final rtl = t.direction == TextDirection.rtl;
-    if (_demoFor != t.glyph) {
-      _demoFor = t.glyph;
-      _demoRuns = 0;
-    }
     if (!identical(_modelFor, fb)) {
       _modelFor = fb;
       _modelChoice = null;
@@ -621,7 +664,7 @@ class _WritingPageState extends State<_WritingPage> {
     final showModel =
         highlight != null && highlight.hasModel && (_modelChoice ?? (!fb!.legible || card.level == Assistance.coverWriteCompare));
     final demo = vm.demo;
-    final showDemo = demo != null && demo.glyph == t.glyph && (card.level == Assistance.demo || _demoRuns > 0);
+    final showDemo = demo != null && demo.glyph == t.glyph && fb == null && (_autoplay || _demoRuns > 0);
     // Recall (and Cover-Write-Compare once pen touches down): hide model until checked.
     final hide = (card.hidesModel || (card.level == Assistance.coverWriteCompare && vm.cwcCovered)) && fb == null;
     final shown = hide ? 'it from memory' : t.glyph;
@@ -658,6 +701,7 @@ class _WritingPageState extends State<_WritingPage> {
                   level: card.level,
                   brushKind: t.brushKind,
                   nibAngle: t.nibAngle,
+                  revealGuide: _revealed,
                   demo: showDemo ? demo : null,
                   demoRun: _demoRuns,
                   mark: fb,
@@ -706,6 +750,7 @@ class _WritingPageState extends State<_WritingPage> {
                 level: card.level,
                 brushKind: t.brushKind,
                 nibAngle: t.nibAngle,
+                revealGuide: _revealed,
                 demo: showDemo ? demo : null,
                 demoRun: _demoRuns,
                 mark: fb,
@@ -790,7 +835,11 @@ class _WritingPageState extends State<_WritingPage> {
                         label: 'show me',
                         arrow: false,
                         color: NotebookPalette.redPen,
-                        onPressed: () => setState(() => _demoRuns++),
+                        onPressed: () {
+                          _idle?.cancel();
+                          vm.markModelRevealed();
+                          setState(() => _demoRuns++);
+                        },
                       ),
                     ],
                     if (widget.compactPrompt) ...[
@@ -877,16 +926,16 @@ class _WritingPageState extends State<_WritingPage> {
       block(
         KeyedSubtree(
           key: const Key('target-glyph'),
-          child: hide ? OnRules(child: recallMark(m, big)) : glyph(t.glyph, t.scriptCode, t.direction),
+          child: hide ? OnRules(child: recallMark(m, big, recallCue(t.exampleMeaning))) : glyph(t.glyph, t.scriptCode, t.direction),
         ),
         hide ? '?' : t.glyph,
         HandStyles.script(t.scriptCode, big),
         t.direction,
         [
           line(
-            card.isDictation && hide
-                ? 'listen & write'
-                : (card.isWord ? '“${t.transliteration}”' : '${t.name}   “${t.transliteration}”'),
+            hide && card.hidesTransliteration
+                ? (card.isDictation ? 'listen & write' : 'from meaning')
+                : (hide || card.isWord ? '“${t.transliteration}”' : '${t.name}   “${t.transliteration}”'),
             script: card.isDictation && hide ? null : t.scriptCode,
           ),
           line(
@@ -987,6 +1036,7 @@ class PracticeSlotView extends StatelessWidget {
     this.cellPx,
     this.demo,
     this.demoRun = 0,
+    this.revealGuide = false,
     this.mark,
     this.strokeHint,
     this.showModel = false,
@@ -1006,6 +1056,7 @@ class PracticeSlotView extends StatelessWidget {
   final double? cellPx;
   final StrokeDemoView? demo;
   final int demoRun;
+  final bool revealGuide;
 
   /// Feedback on the attempt in this slot: its ✓ / ✗ is marked on the
   /// attempt itself, at the outer top corner of the lesson box, in the
@@ -1069,15 +1120,22 @@ class PracticeSlotView extends StatelessWidget {
           return Stack(
             fit: StackFit.expand,
             children: [
-              WritingCanvas(
+              TweenAnimationBuilder<double>(
+                duration: Duration(milliseconds: reduceMotionOf(context) ? 0 : 360),
+                tween: Tween(end: revealGuide ? 1.0 : 0.0),
+                builder: (context, opacity, _) => WritingCanvas(
                 controller: ink,
                 brush: brush,
                 guide: square ? GuideKind.miZiGe : GuideKind.box,
                 frame: frame,
                 semanticsIdentifier: semanticsIdOf(key),
-                traceGlyph: trace ? guide : null,
+                traceGlyph: trace || opacity > 0 ? guide : null,
                 glyphDirection: direction,
-                glyphStyle: glyphStyle.copyWith(fontSize: frame.unit),
+                glyphStyle: glyphStyle.copyWith(
+                  fontSize: frame.unit,
+                  color: Color.fromARGB(trace ? 51 : (opacity * 51).round(), 0, 0, 0),
+                ),
+                ),
               ),
               if (mark?.highlight case final h? when h.hasErrors || showModel && h.hasModel)
                 IgnorePointer(
