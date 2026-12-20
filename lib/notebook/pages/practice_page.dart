@@ -570,6 +570,9 @@ class _WritingPageState extends State<_WritingPage> {
   Timer? _idle;
   bool _revealed = false;
   bool? _traceOverride;
+  InkController? _observedInk;
+  bool _inkStarted = false;
+  bool _autoDemoStarted = false;
 
   void _reset(bool trace) {
     _idle?.cancel();
@@ -578,6 +581,7 @@ class _WritingPageState extends State<_WritingPage> {
     setState(() {
       _traceOverride = trace;
       _demoRuns = 0;
+      _autoDemoStarted = false;
       _autoplay = _revealed = false;
     });
   }
@@ -592,17 +596,22 @@ class _WritingPageState extends State<_WritingPage> {
   @override
   void didUpdateWidget(_WritingPage oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (!identical(oldWidget.card, card)) _startHints();
+    if (!identical(oldWidget.card, card) || !identical(oldWidget.vm, widget.vm)) _startHints();
   }
 
   void _startHints() {
     _idle?.cancel();
     _demoRuns = 0;
+    _autoDemoStarted = false;
     _traceOverride = null;
     _revealed = _autoplay = false;
     final vm = widget.vm;
     final ink = vm.inkFor(PracticeSlot.target);
-    bool idle() => mounted && vm.feedback == null && ink.activeStroke == null && ink.strokes.isEmpty;
+    _observedInk?.removeListener(_inkChanged);
+    _observedInk = ink;
+    _inkStarted = ink.activeStroke != null || ink.inkStrokes.isNotEmpty;
+    ink.addListener(_inkChanged);
+    bool idle() => mounted && !_inkStarted && vm.cardShown && vm.feedback == null;
     void scheduleDemo() {
       _idle = Timer(const Duration(milliseconds: 800), () {
         if (idle()) setState(() => _autoplay = true);
@@ -621,9 +630,19 @@ class _WritingPageState extends State<_WritingPage> {
     }
   }
 
+  void _inkChanged() {
+    final ink = _observedInk;
+    if (ink != null &&
+        (ink.activeStroke != null || ink.inkStrokes.isNotEmpty)) {
+      _inkStarted = true;
+      _idle?.cancel();
+    }
+  }
+
   @override
   void dispose() {
     _idle?.cancel();
+    _observedInk?.removeListener(_inkChanged);
     super.dispose();
   }
 
@@ -682,7 +701,14 @@ class _WritingPageState extends State<_WritingPage> {
       onBlank: vm.busy ? null : () => _reset(false),
       onTrace: vm.busy ? null : () => _reset(true),
     );
-    final showDemo = demo != null && demo.glyph == t.glyph && fb == null && (_autoplay || _demoRuns > 0);
+    final hasDemo = demo != null && demo.glyph == t.glyph;
+    // References may finish loading after the idle timer. Only start an
+    // automatic demo while the learner is still idle; keep one already shown.
+    if (hasDemo && _autoplay && !_inkStarted && fb == null && vm.cardShown) {
+      _autoDemoStarted = true;
+    }
+    final showDemo =
+        hasDemo && (_demoRuns > 0 || (_autoDemoStarted && fb == null));
     // Recall (and Cover-Write-Compare once pen touches down): hide model until checked.
     final hide = (card.hidesModel || (card.level == Assistance.coverWriteCompare && vm.cwcCovered)) && fb == null;
     final shown = hide ? 'it from memory' : t.glyph;
@@ -849,7 +875,10 @@ class _WritingPageState extends State<_WritingPage> {
                         onPressed: () {
                           _idle?.cancel();
                           vm.markModelRevealed();
-                          setState(() => _demoRuns++);
+                          setState(() {
+                            _demoRuns++;
+                            _autoplay = true;
+                          });
                         },
                       ),
                     ],

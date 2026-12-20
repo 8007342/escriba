@@ -330,6 +330,7 @@ class MockPractice extends ChangeNotifier implements PracticeViewModel {
   final Set<CardKind> _moreKinds = {};
 
   /// Whether the card page is on screen (tests).
+  @override
   bool cardShown = true;
 
   /// Times the run was started over (tests).

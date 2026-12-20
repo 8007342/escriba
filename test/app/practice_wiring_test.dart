@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:escriba/app/practice_controller.dart';
 import 'package:escriba/learning/learning.dart' as learning;
 import 'package:escriba/app/services.dart' show SettingKeys;
@@ -266,7 +268,82 @@ void main() {
     expect(find.byKey(const Key('slot-target')), findsOneWidget);
   });
 
-  testWidgets('memory starts blank, then rain clue, gray guide and demo stay in sync', (tester) async {
+  testWidgets('show me replays the demo after failed feedback', (tester) async {
+    final s = await testServices(
+      refs: refs,
+      grader: FakeGrader(legible: false),
+      profile: calibratedProfile(targets: ['jpan']),
+    );
+    final p = (await pumpReal(tester, ipad, s)).practice as PracticeController;
+    await writeStroke(
+      tester,
+      strokeIn(tester, const Key('slot-target')),
+      start: Duration.zero,
+    );
+    await p.submitAttempt();
+    await tester.pump();
+    final feedback = p.feedback;
+    expect(feedback!.legible, isFalse);
+    expect(find.byType(StrokeOrderDemo), findsNothing);
+    await tester.tap(find.byKey(const Key('practice-demo')));
+    await tester.pump();
+    expect(find.byKey(const ValueKey('stroke-demo-1')), findsOneWidget);
+    expect(p.feedback, same(feedback));
+    await tester.tap(find.byKey(const Key('practice-demo')));
+    await tester.pump();
+    expect(find.byKey(const ValueKey('stroke-demo-2')), findsOneWidget);
+  });
+
+  testWidgets('late demo references do not start autoplay after first ink', (
+    tester,
+  ) async {
+    final reference = Completer<RefGlyph?>();
+    final s = await testServices(
+      refFinder: (glyph, sets) => reference.future,
+      profile: calibratedProfile(targets: ['jpan']),
+    );
+    await pumpReal(tester, ipad, s);
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.byType(StrokeOrderDemo), findsNothing);
+    await writeStroke(
+      tester,
+      strokeIn(tester, const Key('slot-target')),
+      start: Duration.zero,
+    );
+    reference.complete(refs['あ']);
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.byType(StrokeOrderDemo), findsNothing);
+    await tester.tap(find.byKey(const Key('practice-demo')));
+    await tester.pump();
+    expect(find.byKey(const ValueKey('stroke-demo-1')), findsOneWidget);
+  });
+
+  testWidgets('writing lets an automatic demo already on screen continue', (
+    tester,
+  ) async {
+    final s = await testServices(
+      refs: refs,
+      profile: calibratedProfile(targets: ['jpan']),
+    );
+    await pumpReal(tester, ipad, s);
+    await tester.pump(const Duration(seconds: 1));
+    final demo = tester.state<StrokeOrderDemoState>(
+      find.byType(StrokeOrderDemo),
+    );
+    final pen = await tester.startGesture(
+      strokeIn(tester, const Key('slot-target')).first,
+    );
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(
+      tester.state<StrokeOrderDemoState>(find.byType(StrokeOrderDemo)),
+      same(demo),
+    );
+    await pen.up();
+  });
+
+  testWidgets(
+    'memory starts blank, then rain clue, gray guide and demo stay in sync', (tester) async {
     final s = await testServices(refs: refs, profile: calibratedProfile(targets: ['jpan']));
     final p = (await pumpReal(tester, phone, s)).practice as PracticeController;
     void recall() => p.present(learning.Card(

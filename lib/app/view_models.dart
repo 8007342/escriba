@@ -809,6 +809,7 @@ class StrokeDemoView {
 enum PracticeMix { character, word, translate }
 
 abstract interface class PracticeViewModel implements Listenable {
+  bool get cardShown;
   bool canMix(PracticeMix mix);
   void mixNext(PracticeMix mix);
 

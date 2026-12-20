@@ -1394,14 +1394,18 @@ class SessionPlanner {
     for (var k = 0; k < top.length; k++) {
       final i = top[(start + k) % top.length];
       if (!_closingSeen.contains(i.stateKey) &&
-          _cardsSince(i.stateKey) > 0) return i;
+          _cardsSince(i.stateKey) > 0) {
+        return i;
+      }
     }
     // Every item in the preferred set may have been used. Prefer any item
     // other than the immediately previous card so the closing run can still
     // avoid back-to-back repeats when there is another known item available.
     for (var k = 0; k < top.length; k++) {
       final i = top[(start + k) % top.length];
-      if (_cardsSince(i.stateKey) > 0) return i;
+      if (_cardsSince(i.stateKey) > 0) {
+        return i;
+      }
     }
     return top[start];
   }

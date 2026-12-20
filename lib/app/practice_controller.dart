@@ -2201,7 +2201,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   InputClass? get observedInput => s.observedInput;
 
   /// Whether the current card is on screen (tests).
-  @visibleForTesting
+  @override
   bool get cardShown => _cardShown;
 
   @override
