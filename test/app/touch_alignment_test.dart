@@ -97,6 +97,28 @@ void main() {
   }
 
   group('ink lands under the finger', () {
+    testWidgets('Pencil keeps palms out of both slots after input and settings updates', (tester) async {
+      final pc = await card(tester, tablet, known: true);
+      final target = slot('slot-target');
+      final at = boxCentre(tester, pc, target);
+      expect(await inkAt(tester, pc, target, at, kind: PointerDeviceKind.stylus), at);
+      pc.setWritingSize(WritingSize.medium);
+      await tester.pump();
+      expect(pc.quickSettings.touchWriting, isFalse);
+      final ink = pc.inkFor(PracticeSlot.target);
+      final before = ink.strokes.length;
+      await tester.tapAt(boxCentre(tester, pc, target));
+      await tester.tapAt(boxCentre(tester, pc, slot('slot-known'), PracticeSlot.known));
+      expect(ink.strokes, hasLength(before));
+      expect(pc.inkFor(PracticeSlot.known).strokes, isEmpty);
+      expect(pc.observedInput, InputClass.fine);
+      pc.setTouchWriting(true);
+      await tester.pump();
+      await tester.tapAt(boxCentre(tester, pc, target));
+      expect(pc.observedInput, InputClass.coarse);
+      await tester.pump();
+    });
+
     for (final (name, size) in [('phone', phone), ('phone landscape', phoneLandscape), ('laptop', laptop)]) {
       for (final inset in [0.0, 47.0]) {
         testWidgets('$name, top inset $inset: the ink point is the touch point', (tester) async {

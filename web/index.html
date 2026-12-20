@@ -76,12 +76,17 @@
       when the touch comes from a stylus, which tells WebKit the page handles
       the pen itself. Only `touchmove` is used: the thread reports that doing
       the same on `touchstart` intermittently freezes input with CanvasKit.
-      Finger touches (touchType "direct") are left alone.
+      Leave single fingers alone. A palm can register as multiple direct
+      touches between pen strokes, even when no stylus touch is active.
 
       `Touch.touchType` is a WebKit extension ("stylus" | "direct"); other
       browsers don't set it and are unaffected.
     */
     document.addEventListener('touchmove', function (e) {
+      if (e.touches.length > 1 && e.cancelable) {
+        e.preventDefault();
+        return;
+      }
       for (var i = 0; i < e.touches.length; i++) {
         if (e.touches[i].touchType === 'stylus') {
           e.preventDefault();
@@ -98,6 +103,10 @@
     function suppress(e) {
       var t = e.target;
       if (t && t.closest && t.closest('flutter-view, flt-glass-pane')) e.preventDefault();
+    }
+    // WebKit can begin a native pinch despite the viewport maximum.
+    for (const name of ['gesturestart', 'gesturechange']) {
+      document.addEventListener(name, suppress, { capture: true, passive: false });
     }
     document.addEventListener('contextmenu', suppress, { capture: true });
     document.addEventListener('selectstart', suppress, { capture: true });

@@ -586,10 +586,14 @@ class _WritingPageState extends State<_WritingPage> {
     bool idle(InkController c) => c.activeStroke == null && c.strokes.isEmpty;
     final empty = idle(vm.inkFor(PracticeSlot.target)) && idle(vm.inkFor(PracticeSlot.known));
     if (!_cellSet || empty || size != _cellSize) {
+      // iPads advertise a coarse primary pointer even with Pencil. Start
+      // single glyphs at notebook size until an actual finger is observed.
+      final shortest = MediaQuery.sizeOf(context).shortestSide;
+      final tabletGlyph = !card.isWord && shortest >= kPhoneShortestSide;
       final input = resolveInputClass(
         observed: vm.observedInput,
-        platformCoarse: _platformCoarse,
-        shortestSide: MediaQuery.sizeOf(context).shortestSide,
+        platformCoarse: tabletGlyph && size == WritingSize.auto ? false : _platformCoarse,
+        shortestSide: shortest,
       );
       _cellPx = writingCellPx(size, input);
       _cellSize = size;

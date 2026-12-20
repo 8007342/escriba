@@ -200,6 +200,8 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     s.addListener(_servicesChanged);
     _signature = _sig();
     _syncTouch();
+    _known.onFirstPen = _lockToPen;
+    _target.onFirstPen = _lockToPen;
     _target.onEvent = _targetEvent;
     _known.onEvent = _knownEvent;
     _start();
@@ -283,7 +285,23 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
 
   String _sig() => [...s.targets, s.profile.knownLanguages.join(','), '${s.baseline != null}'].join('|');
 
+  // A service notification (including noteInput on the first stroke) must
+  // never undo automatic palm rejection. Only an explicit toggle may do so.
+  bool? _touchPreference;
+
+  void _lockToPen() {
+    _known.onFirstPen = _target.onFirstPen = null;
+    _known.notePen();
+    _target.notePen();
+    for (final ink in [_known, _target]) {
+      if (ink.activeStroke?.kind == InkPointerKind.touch) ink.cancelStroke();
+    }
+    notifyListeners();
+  }
+
   void _syncTouch() {
+    if (_touchPreference == s.touchWriting) return;
+    _touchPreference = s.touchWriting;
     _known.allowTouch = s.touchWriting;
     _target.allowTouch = s.touchWriting;
   }
@@ -2078,7 +2096,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     autoAdvance: s.autoAdvance,
     autoCheck: s.autoCheck,
     checkPace: CheckPaceOption.values.byName(s.checkPace.name),
-    touchWriting: s.touchWriting,
+    touchWriting: _target.allowTouch,
     calligraphyFeedback: s.calligraphyFeedback,
     scripts: [
       for (final t in s.targets)
@@ -2113,7 +2131,11 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   void setCheckPace(CheckPaceOption pace) => unawaited(s.setSetting(SettingKeys.checkPace, pace.name));
 
   @override
-  void setTouchWriting(bool value) => unawaited(s.setSetting(SettingKeys.touchWriting, value));
+  void setTouchWriting(bool value) {
+    _known.allowTouch = _target.allowTouch = value;
+    unawaited(s.setSetting(SettingKeys.touchWriting, value));
+    notifyListeners();
+  }
 
   @override
   void setCalligraphyFeedback(bool value) => unawaited(s.setSetting(SettingKeys.calligraphyFeedback, value));
