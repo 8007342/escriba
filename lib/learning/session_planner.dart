@@ -211,6 +211,19 @@ class SessionPlanner {
         }
       }
     }
+    // Share progress for identical forms without giving the first selected
+    // script every turn. Assign successive shared forms to alternating packs.
+    final owners = <String, List<String>>{};
+    for (final script in _activeScripts) {
+      for (final item in _byScript[script] ?? const <LearningItem>[]) {
+        if (item.sharedId != null) (owners[item.stateKey] ??= []).add(script);
+      }
+    }
+    var turn = 0;
+    for (final entry in owners.entries) {
+      final scripts = entry.value;
+      if (scripts.length > 1) _sharedOwner[entry.key] = scripts[turn++ % scripts.length];
+    }
     for (final entry in wordsByScript.entries) {
       final list = [...entry.value.where((w) => w.isWord)]..sort((a, b) => a.order.compareTo(b.order));
       _words[entry.key] = list;
@@ -279,6 +292,7 @@ class SessionPlanner {
   int get effectiveRungSkip =>
       config.rungSkip(profile) + (zpdZone == ZpdZone.accelerate ? 1 : 0);
   final Map<String, List<LearningItem>> _byScript = {};
+  final Map<String, String> _sharedOwner = {};
   final Map<String, List<LearningItem>> _words = {};
   final Map<String, LearningItem> _items = {};
   final Map<String, List<List<LearningItem>>> _groups = {};
@@ -328,9 +342,17 @@ class SessionPlanner {
 
   /// The batch size in effect: one more with "more new letters", within
   /// the batch maximum.
-  int get _batchCap => preferences.prefers(CardKind.newLetters)
-      ? math.max(_batchSize, math.min(config.batchMax(profile), _batchSize + 1))
-      : _batchSize;
+  int get _batchCap {
+    final size = preferences.prefers(CardKind.newLetters)
+        ? math.max(_batchSize, math.min(config.batchMax(profile), _batchSize + 1))
+        : _batchSize;
+    // Reserve one place per selected script on the opening circuit.
+    // Subsequent batches use the learner's adaptive size as usual.
+    if (profile == LearnerProfile.adult && _introduced.length == _batch.length) {
+      return math.max(size, math.min(_activeScripts.length, config.sessionNewItems(profile)));
+    }
+    return size;
+  }
 
   /// Current item states, keyed by `LearningItem.stateKey`.
   Map<String, ItemState> get states => Map.unmodifiable(_states);
@@ -593,7 +615,7 @@ class SessionPlanner {
     }
 
     // Proficiency (Elo): every graded attempt, weighted by its assistance.
-    final score = attemptScore(legible: o.legible && !assisted, timeRatio: record.timeRatio);
+    final score = attemptScore(legible: o.legible && !(probe && assisted), timeRatio: record.timeRatio);
     final weight = probe ? 1.0 : evidenceWeight(o.level);
     final script = item.script;
     final before = _prof[script] ?? ScriptProficiency.fromReport(script, SelfReport.never);
@@ -879,7 +901,7 @@ class SessionPlanner {
     for (final script in active) {
       for (final item in _byScript[script] ?? const <LearningItem>[]) {
         final key = item.stateKey;
-        if (!seen.add(key)) continue; // shared item: practised once
+        if ((_sharedOwner[key] ?? script) != script || !seen.add(key)) continue;
         final base = item.variantOf == null ? null : _items[item.variantOf];
         if (base != null &&
             active.contains(base.script) &&
@@ -959,7 +981,7 @@ class SessionPlanner {
     final out = <(double, _Cand)>[];
     for (final script in _activeScripts) {
       for (final item in [..._byScript[script] ?? const <LearningItem>[], ..._words[script] ?? const <LearningItem>[]]) {
-        if (!seen.add(item.stateKey)) continue;
+        if ((_sharedOwner[item.stateKey] ?? script) != script || !seen.add(item.stateKey)) continue;
         final st = _states[item.stateKey];
         if (st == null || !st.state.isAcquiredOrBetter || st.isDue(now)) continue;
         var weak = st.card == null ? 0.5 : _scheduler.retrievability(st.card!, now);
@@ -1008,12 +1030,13 @@ class SessionPlanner {
   }
 
   /// Items of [script] introduced so far: with a state past new, or
-  /// introduced this session.
+  /// introduced this session. Count a shared form once for rotation.
   int introducedIn(String script) => {
         for (final i in _byScript[script] ?? const <LearningItem>[])
-          if (_introduced.contains(i.stateKey) ||
+          if ((_sharedOwner[i.stateKey] ?? script) == script &&
+              (_introduced.contains(i.stateKey) ||
               (_states[i.stateKey]?.state ?? MasteryState.newItem) !=
-                  MasteryState.newItem)
+                  MasteryState.newItem))
             i.stateKey
       }.length;
 

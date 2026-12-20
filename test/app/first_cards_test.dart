@@ -57,7 +57,7 @@ void main() {
     });
   }
 
-  testWidgets('a fresh session with the eight default targets introduces four scripts in turn', (tester) async {
+  testWidgets('a fresh session rotates through all default targets on skip', (tester) async {
     final s = await testServices(refFinder: webLoader().find, profile: calibratedProfile());
     final vms = await pumpReal(tester, ipad, s);
     final p = vms.practice as PracticeController;
@@ -68,7 +68,8 @@ void main() {
       await settle(tester, 'card $i');
     }
     expect(scripts.take(4).toSet(), hasLength(4), reason: '$scripts');
-    expect(scripts.toSet(), hasLength(4), reason: 'the adult limit admits 4 scripts: $scripts');
+    expect(scripts.first, 'jpan');
+    expect(scripts.toSet(), DefaultSelection.targetScripts.toSet());
   });
 
   testWidgets('the first three items of every pack show without exceptions', (tester) async {
