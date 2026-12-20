@@ -176,7 +176,7 @@ void main() {
       final clock = Clock(start);
       final p = planner(clock, items: items);
       final news = withOpenItems(p, clock, 80);
-      expect(news.first.$1.assistance, Assistance.demo);
+      expect(news.first.$1.assistance, Assistance.trace);
       expect(news.take(4).every((e) => e.$2.length < 4), isTrue);
       expect(news.length, greaterThan(4), reason: 'batches chain within a session');
       expect(news[4].$2, isEmpty, reason: 'the second batch waits until the first is acquired');

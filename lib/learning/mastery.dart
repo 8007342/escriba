@@ -356,7 +356,16 @@ MasteryProgress stepMastery(MasteryProgress p, AttemptRecord r,
     case Assistance.demo:
       if (atLevel) p = p._rung(Assistance.trace);
     case Assistance.trace:
-      if (skip && p.traces == 0) {
+      // A confident start or verified stroke sequence earns a memory
+      // challenge. The trace itself never counts as an unaided recall.
+      final promptStart = r.initiationLatencyMs != null &&
+          r.initiationLatencyMs! >= 0 && r.initiationLatencyMs! < 800;
+      if (atLevel && rungSkip > 0 && p.state == MasteryState.learning &&
+          p.traces == 0 && p.rungFails == 0 && r.legible &&
+          (r.orderCorrect == true || (promptStart && skip && r.orderCorrect == null))) {
+        p = p._rung(Assistance.recall).copyWith(
+            fastTrack: true, fallback: Assistance.trace);
+      } else if (skip && p.traces == 0 && r.orderCorrect != false) {
         p = p._rung(up(Assistance.trace));
       } else if (atLevel && r.legible) {
         final t = p.traces + 1;

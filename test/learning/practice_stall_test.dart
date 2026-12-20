@@ -223,7 +223,7 @@ void main() {
         expect(probeCards, lessThanOrEqualTo(report == null ? 1 : 0), reason: '$report');
         expect(cards.any((c) => c.isWord), isFalse, reason: 'letters first ($report)');
         expect(p.states.values.any((s) => s.progress.placed), isFalse);
-        expect(cards.where((c) => c.assistance == Assistance.demo), isNotEmpty);
+        expect(cards.where((c) => c.assistance == Assistance.trace), isNotEmpty);
       }
     });
 

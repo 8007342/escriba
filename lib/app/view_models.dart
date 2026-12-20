@@ -806,7 +806,12 @@ class StrokeDemoView {
   final bool cellSpace;
 }
 
+enum PracticeMix { character, word, translate }
+
 abstract interface class PracticeViewModel implements Listenable {
+  bool canMix(PracticeMix mix);
+  void mixNext(PracticeMix mix);
+
   /// Non-null while the baseline calibration runs (before the first
   /// practice, or after "measure again").
   CalibrationView? get calibration;
@@ -991,6 +996,8 @@ abstract interface class LanguagesViewModel implements Listenable {
 
   void setKnown(String id, bool selected);
   void setLearning(String id, bool selected);
+  void selectAllLanguages();
+  void selectAllTopics();
   void setInterest(String id, bool selected);
 }
 

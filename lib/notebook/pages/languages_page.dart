@@ -32,6 +32,13 @@ class LanguagesPage extends StatelessWidget {
             ),
           const BlankLine(),
           const Heading("I'm learning:", highlight: NotebookPalette.pink),
+          PageRow(
+            child: ScribbleButton(
+              key: const Key('mix-all-languages'),
+              label: 'mix all languages',
+              onPressed: vm.selectAllLanguages,
+            ),
+          ),
           for (final o in vm.learning)
             CheckLine(
               key: Key('learning-${o.id}'),
@@ -46,6 +53,9 @@ class LanguagesPage extends StatelessWidget {
         ];
         final right = <Widget>[
           const Heading('I like to read about:', highlight: NotebookPalette.blue),
+          PageRow(
+            child: ScribbleButton(key: const Key('mix-all-topics'), label: 'all topics', onPressed: vm.selectAllTopics),
+          ),
           for (final o in vm.interests.where((i) => !i.hobby)) _interest(o),
           const BlankLine(),
           const Heading('Hobbies', highlight: NotebookPalette.lime),

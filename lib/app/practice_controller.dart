@@ -17,6 +17,7 @@ import '../ink/model.dart';
 import '../learning/learning.dart' as learning;
 import 'adapters.dart';
 import 'e2e.dart';
+import 'practice_variety.dart';
 import 'real_view_models.dart' show knownLanguageNames;
 import 'script_info.dart';
 import 'services.dart';
@@ -351,8 +352,37 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
 
   /// Cards per round (adult 30, child 12).
   int get roundCards => config.roundCards(_learnerProfile);
+  final _mixSeen = <String>{};
+  learning.Card? _requestedCard;
+
+  learning.Card? _mixCandidate(PracticeMix mix) {
+    final current = _card;
+    if (current == null || card == null || _busy || _activeMorphLine != null ||
+        _activeClozeScene != null || _stripTargets != null) return null;
+    return pickMix(s, mix, _runScripts, current, _word, _mixSeen);
+  }
+
+  @override
+  bool canMix(PracticeMix mix) => _mixCandidate(mix) != null;
+
+  @override
+  void mixNext(PracticeMix mix) {
+    final choice = _mixCandidate(mix);
+    if (choice == null) return;
+    _requestedCard = choice;
+    // Finish any in-progress handwriting before dealing the requested card.
+    if (_feedback != null) {
+      next();
+    } else if (_target.inkStrokes.isEmpty && _known.inkStrokes.isEmpty) {
+      _advance();
+      notifyListeners();
+    }
+  }
+
 
   void _start() {
+    _mixSeen.clear();
+    _requestedCard = null;
     _calSamples.clear();
     _calIndex = 0;
     _done = 0;
@@ -949,6 +979,12 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   }
 
   void _advance() {
+    final requested = _requestedCard;
+    if (requested != null) {
+      _requestedCard = null;
+      _mixSeen.add(requested.itemId);
+      return _show(_planner!.nextRequested(requested));
+    }
     final p = _planner;
     if (p == null) return _show(null);
     if (_done >= roundCards) return _endRound();
