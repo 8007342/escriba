@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart' show Tooltip;
+import 'package:material_ui/material_ui.dart' show Tooltip;
 import 'package:flutter/widgets.dart';
 
 import '../../notebook_ui/notebook_ui.dart';

@@ -41,3 +41,7 @@ node_modules/
 .wrangler/
 .dev.vars*
 /.cache/
+
+# Always the latest versions: no lock files
+pubspec.lock
+package-lock.json

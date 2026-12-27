@@ -5,7 +5,7 @@ import 'package:escriba/ink/render/brushes.dart';
 import 'package:escriba/ink/render/ink_painters.dart';
 import 'package:escriba/ink/writing_canvas.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 Widget _host(Widget child) => MaterialApp(home: Scaffold(body: child));

@@ -91,7 +91,8 @@ to zero scheduled frames. Everything is painted procedurally; there are no image
 
 Cloudflare Workers (static assets, free tier) through Workers Builds connected
 to this repository: production deploys from `main`, built with
-`npm run build` (which fetches a pinned Flutter SDK) and deployed with
+`npm run build` (which fetches the current stable Flutter SDK and
+the latest packages: no version is pinned) and deployed with
 `npx wrangler deploy`. Nothing deploys until the repository is connected in
 the Cloudflare dashboard; see [docs/deploy-cloudflare.md](docs/deploy-cloudflare.md).
 

@@ -13,12 +13,12 @@ Cloudflare.
 | File | Role |
 | --- | --- |
 | `wrangler.jsonc` | Worker `escriba`, assets from `./build/web`, SPA fallback, custom domain `escriba.tlatoani.net`, `workers.dev` kept on |
-| `package.json` | `npm run build` → `scripts/cf-build.sh`; `npm run deploy` → `wrangler deploy`; pins `wrangler` 4.162.0 |
+| `package.json` | `npm run build` → `scripts/cf-build.sh`; `npm run deploy` → `wrangler deploy`; takes the latest `wrangler` |
 | `scripts/cf-build.sh` | Downloads Flutter 3.47.7 (stable) into `.cache/flutter-sdk/` if missing, runs `flutter build web --release`, fails non-zero on error |
 | `web/_headers` | Copied to `build/web/_headers`; cache headers (`no-cache` for `index.html`, `flutter_service_worker.js`, bootstrap/main JS) |
 
 Cloudflare's build image does not include Flutter, which is why the build
-script fetches a pinned SDK itself. Expect every build to download the
+script fetches the current stable SDK itself. Expect every build to download the
 ~1.5 GB SDK archive (Workers Builds' cache is not guaranteed to keep
 `.cache/`); a full build takes a few minutes, well inside the free tier's
 per-build time limit, but it counts against the monthly build minutes.
@@ -51,8 +51,8 @@ the zone first or remove the `routes` entry. The app also stays reachable at
    - **Build command**: `npm run build`
    - **Deploy command**: `npx wrangler deploy`
    - **Root directory**: `/` (repository root).
-   - Build variables: none needed. Optional: `FLUTTER_VERSION` to override
-     the pinned SDK (keep it at `3.47.7` unless upgrading deliberately).
+   - Build variables: none needed. Optional: `FLUTTER_VERSION` to build
+     with one release instead of the current stable (to look into a regression).
 4. **Non-production branch builds** (optional, Settings → Build → Branch
    control): enable builds for non-production branches, e.g. `integration`
    and `work/*`. Their deploy command stays `npx wrangler versions upload`
@@ -65,7 +65,7 @@ the zone first or remove the `routes` entry. The app also stays reachable at
 ## Local checks (no deploy)
 
 ```bash
-npm ci                    # installs the pinned wrangler
+npm install               # installs the latest wrangler
 npm run build             # same script Cloudflare runs
 npx wrangler dev          # serve build/web locally like Workers would
 ```
