@@ -20,6 +20,8 @@ class Stage0Thresholds {
     this.slants = const [-0.15, 0.15],
     this.placementWeight = 0.15,
     this.requireDots = false,
+    this.wordWindowMatch = 0.6,
+    this.wordWindowCoverage = 0.55,
   });
 
   /// Total centreline length below which the attempt is "too little ink" (a tap).
@@ -75,6 +77,12 @@ class Stage0Thresholds {
   /// accents and ticks whose dot count the font does not tell reliably.
   final bool requireDots;
 
+  /// Words: the weakest letter-wide stretch must still match this well, and
+  /// have this share of the model under ink (a wrong or missing letter
+  /// fails there while the rest of the word is fine).
+  final double wordWindowMatch;
+  final double wordWindowCoverage;
+
   /// Confusables whose own skeleton chamfer to the target is below this are
   /// treated as indistinguishable by shape (for example へ/ヘ) and skipped.
   final double indistinctChamfer;
@@ -120,6 +128,8 @@ class Stage0Thresholds {
     slants: slants ?? this.slants,
     placementWeight: placementWeight ?? this.placementWeight,
     requireDots: requireDots ?? this.requireDots,
+    wordWindowMatch: wordWindowMatch,
+    wordWindowCoverage: wordWindowCoverage,
   );
 }
 
@@ -160,9 +170,10 @@ class GradingConfig {
     this.stage0PerScript = const {
       'arab': Stage0Thresholds(requireDots: true),
       'jpan': Stage0Thresholds(requireDots: true),
+      'cyrl': Stage0Thresholds(wordWindowMatch: 0.66, wordWindowCoverage: 0.6),
       // Allow narrower handwritten forms under the headline. The same
       // fit applies to competing letters, with all pass thresholds intact.
-      'deva': Stage0Thresholds(aspectFreedom: 0.85),
+      'deva': Stage0Thresholds(aspectFreedom: 0.85, wordWindowMatch: 0.66, wordWindowCoverage: 0.6),
     },
     this.strokeOrder = const StrokeOrderThresholds(),
     this.preferenceBlend = 0.35,

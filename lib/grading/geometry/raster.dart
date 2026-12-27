@@ -99,9 +99,11 @@ class GridMapping {
 }
 
 /// Rasterises polylines (grid coordinates) into a mask with a round pen of
-/// diameter [penWidth] pixels. A single-point stroke becomes a dot.
-Mask rasterizeStrokes(List<List<P2>> strokes, {double penWidth = 3, int size = kGridSize}) {
-  final m = Mask(size, size);
+/// diameter [penWidth] pixels. A single-point stroke becomes a dot. The mask
+/// is [size] pixels wide and [height] (default: [size]) pixels high.
+Mask rasterizeStrokes(List<List<P2>> strokes, {double penWidth = 3, int size = kGridSize, int? height}) {
+  final h = height ?? size;
+  final m = Mask(size, h);
   final r = math.max(0.5, penWidth / 2);
   final r2 = r * r;
   void segment(P2 a, P2 b) {
@@ -109,7 +111,7 @@ Mask rasterizeStrokes(List<List<P2>> strokes, {double penWidth = 3, int size = k
     final y0 = (math.min(a.y, b.y) - r).floor(), y1 = (math.max(a.y, b.y) + r).ceil();
     final dx = b.x - a.x, dy = b.y - a.y;
     final len2 = dx * dx + dy * dy;
-    for (var y = math.max(0, y0); y <= math.min(size - 1, y1); y++) {
+    for (var y = math.max(0, y0); y <= math.min(h - 1, y1); y++) {
       for (var x = math.max(0, x0); x <= math.min(size - 1, x1); x++) {
         final px = x + 0.5, py = y + 0.5;
         var t = len2 > 0 ? ((px - a.x) * dx + (py - a.y) * dy) / len2 : 0.0;

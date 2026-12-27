@@ -54,7 +54,7 @@ typedef EstimateFn = Future<CompletionEstimate> Function({
 });
 
 /// Completion estimate of a written word (signature of
-/// `HandwritingGrader.estimateWord`).
+/// `WordGrader.estimate`).
 typedef EstimateWordFn = Future<CompletionEstimate> Function({
   required List<GradingStroke> strokes,
   required GradingFrame frame,
@@ -177,11 +177,18 @@ class AppServices extends ChangeNotifier {
           guidedCalligraphy: !(styleKey?.contains('cursive') ?? false),
           scriptId: profile?.script,
         );
-    this.gradeWord = gradeWord ?? WordGrader(renderer: grader.renderer, config: grader.config, neural: this.neural).grade;
-    this.estimate = estimate ?? grader.estimate;
-    this.estimateWord = estimateWord ?? grader.estimateWord;
     final loader = RefGlyphLoader();
     this.refs = refs ?? loader.find;
+    final words = WordGrader(
+      renderer: grader.renderer,
+      config: grader.config,
+      neural: this.neural,
+      references: (script, glyph) => this.refs(glyph, ScriptInfo.refSetsForGrading(script)),
+      lookalikes: LookalikeIndex(catalog).of,
+    );
+    this.gradeWord = gradeWord ?? words.grade;
+    this.estimate = estimate ?? grader.estimate;
+    this.estimateWord = estimateWord ?? words.estimate;
   }
 
   /// Opens [repo] (already opened by the caller or not) and loads the

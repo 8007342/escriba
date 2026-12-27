@@ -173,6 +173,12 @@ class ScriptInfo {
     ),
   };
 
+  /// Reference-stroke folders for a grading key (`hani` for both Han scripts).
+  static List<String> refSetsForGrading(String key) => [
+    for (final i in _infos.values)
+      if (i.gradingKey == key) i.refSets,
+  ].firstOrNull ?? const [];
+
   static ScriptInfo of(String scriptId) =>
       _infos[scriptId] ??
       ScriptInfo(id: scriptId, iso: 'Zyyy', styles: const [ScriptStyle('print', 'print', NotebookFonts.hand)]);

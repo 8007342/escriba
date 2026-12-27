@@ -83,6 +83,36 @@ List<learning.LearningItem> learningItemsFor(Catalog catalog, String scriptId) {
   return out;
 }
 
+/// The characters a letter is easily taken for, by grading script and as
+/// written in words (lower case for Latin and Cyrillic).
+class LookalikeIndex {
+  LookalikeIndex(this.catalog);
+
+  final Catalog catalog;
+  final Map<String, Map<String, List<String>>> _byScript = {};
+
+  List<String> of(String script, String glyph) =>
+      (_byScript[script] ??= _index(script))[glyph] ?? const [];
+
+  Map<String, List<String>> _index(String script) {
+    final out = <String, Set<String>>{};
+    for (final id in script == 'hani' ? const ['hans', 'hant'] : [script]) {
+      for (final it in catalog.itemsForScript(id)) {
+        final g = _inWords(it);
+        for (final c in catalog.confusablesOf(it)) {
+          final o = _inWords(c);
+          if (o == g || o.runes.length != 1 || !c.scriptIds.contains(id)) continue;
+          (out[g] ??= {}).add(o);
+          (out[o] ??= {}).add(g);
+        }
+      }
+    }
+    return {for (final e in out.entries) e.key: e.value.toList()};
+  }
+
+  static String _inWords(Item it) => it.forms['lower'] ?? it.glyph;
+}
+
 // ------------------------------------------------------------ words
 
 /// A word the learner can be asked to write: the planner's item plus what

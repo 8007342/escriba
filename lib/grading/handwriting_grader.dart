@@ -142,20 +142,6 @@ class HandwritingGrader {
     return estimator.glyph(strokes: strokes, frame: frame, target: target, confusables: confs, script: script);
   }
 
-  /// Completion estimate of a written word (word cards): the estimator's
-  /// word evidence against the whole word rendered in [frame].
-  Future<CompletionEstimate> estimateWord({
-    required List<GradingStroke> strokes,
-    required GradingFrame frame,
-    required String word,
-    required TextStyle style,
-    String? styleKey,
-    String? script,
-  }) async {
-    final target = await renderer.render(word, style, frame, styleKey: styleKey);
-    return CompletionEstimator(config: config).word(strokes: strokes, frame: frame, word: target, script: script);
-  }
-
   /// Pre-renders references (call while a card animates in).
   Future<void> warmUp(List<String> glyphs, TextStyle style, GradingFrame frame, {String? styleKey}) =>
       Future.wait([for (final g in glyphs) renderer.render(g, style, frame, styleKey: styleKey)]);

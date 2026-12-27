@@ -217,6 +217,8 @@ void main() {
         const GradingStroke([GPoint(30, 110), GPoint(85, 112), GPoint(140, 110), GPoint(140, 70)]),
         const GradingStroke([GPoint(180, 110), GPoint(240, 112), GPoint(300, 110), GPoint(300, 75)]),
         const GradingStroke([GPoint(340, 110), GPoint(405, 112), GPoint(470, 110), GPoint(420, 40)]),
+        // The dots: no reading of the letters passes a word without them.
+        for (final x in [80.0, 230.0, 250.0, 400.0, 420.0]) GradingStroke([GPoint(x, 160), GPoint(x + 1, 161)]),
       ];
 
       // 1) Failed middle character span -> highlight isolates ONLY the mismatched span!

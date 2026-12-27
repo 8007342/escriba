@@ -18,3 +18,4 @@ export 'stage0.dart';
 export 'stroke_features.dart';
 export 'stroke_order.dart';
 export 'style_profile.dart';
+export 'word_shape.dart';

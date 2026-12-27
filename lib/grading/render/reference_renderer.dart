@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/painting.dart';
@@ -5,6 +6,7 @@ import 'package:flutter/painting.dart';
 import '../geometry/raster.dart';
 import '../input.dart';
 import '../reference_mask.dart';
+import '../word_shape.dart';
 
 /// Renders reference glyphs from a style font into the lesson frame's 64²
 /// grid (PictureRecorder → toImage → toByteData → binary mask → skeleton)
@@ -51,7 +53,22 @@ class ReferenceMaskRenderer {
     return f;
   }
 
-  void clear() => _cache.clear();
+  final Map<String, Future<WordReference>> _words = {};
+
+  /// The whole [word] at letter scale (`word_shape.dart`), cached: it does
+  /// not depend on the frame.
+  Future<WordReference> renderWord(String word, TextStyle style, {String? styleKey}) {
+    final key = '${styleKey ?? style.fontFamily ?? 'default'}|$word';
+    final hit = _words.remove(key);
+    if (hit != null) return _words[key] = hit;
+    if (_words.length >= 48) _words.remove(_words.keys.first);
+    return _words[key] = renderWordReference(word, style, alphaThreshold: alphaThreshold);
+  }
+
+  void clear() {
+    _cache.clear();
+    _words.clear();
+  }
 
   Future<ReferenceMask> _render(String glyph, TextStyle style, GradingFrame frame, String styleKey, GRect? layoutBox) async {
     final hi = await renderGlyphMask(glyph, style, frame,
@@ -109,6 +126,42 @@ Future<Mask> renderGlyphMask(
     if (bytes.getUint8(i * 4 + 3) > alphaThreshold) mask.data[i] = 1;
   }
   return mask;
+}
+
+/// Renders [word] at [kWordEm] pixels per em (dots recognised at
+/// [kWordHiRes]× that) with room for ink around it.
+Future<WordReference> renderWordReference(String word, TextStyle style, {int alphaThreshold = 100}) async {
+  const f = kWordHiRes;
+  final painter = TextPainter(
+    text: TextSpan(
+      text: word,
+      style: style.copyWith(fontSize: kCanonicalUnit, color: const Color(0xFF000000), height: 1.0),
+    ),
+    textDirection: _direction(word),
+  )..layout();
+  const k = kWordEm / kCanonicalUnit;
+  final w = (painter.width * k + 1.2 * kWordEm).ceil();
+  const above = 1.6 * kWordEm, below = 1.2 * kWordEm;
+  final h = (above + below).ceil();
+  final baseline = painter.computeDistanceToActualBaseline(TextBaseline.alphabetic);
+  final recorder = ui.PictureRecorder();
+  final canvas = Canvas(recorder)
+    ..scale(k * f)
+    ..translate((w / k - painter.width) / 2, above / k - baseline);
+  painter.paint(canvas, Offset.zero);
+  painter.dispose();
+  final picture = recorder.endRecording();
+  final image = await picture.toImage(math.max(1, w * f), h * f);
+  picture.dispose();
+  final bytes = await image.toByteData(format: ui.ImageByteFormat.rawRgba);
+  image.dispose();
+  final mask = Mask(w * f, h * f);
+  if (bytes != null) {
+    for (var i = 0; i < mask.data.length; i++) {
+      if (bytes.getUint8(i * 4 + 3) > alphaThreshold) mask.data[i] = 1;
+    }
+  }
+  return WordReference.fromMask(word, mask, centreX: w / 2, baselineY: above);
 }
 
 TextDirection _direction(String s) {

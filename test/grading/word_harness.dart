@@ -1,0 +1,156 @@
+/// Simulated hands writing whole words, for the word grader's tests.
+library;
+
+import 'dart:io';
+import 'dart:math' as math;
+
+import 'package:escriba/app/adapters.dart';
+import 'package:escriba/app/script_info.dart';
+import 'package:escriba/content/content.dart' hide Variant;
+import 'package:escriba/grading/grading.dart';
+import 'package:escriba/grading/word_cells.dart';
+import 'package:escriba/notebook/pages/practice_page.dart' show FitLine, slotFrame;
+import 'package:flutter/widgets.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../helpers.dart';
+import 'variant_harness.dart';
+
+/// A hand writing [ref] in [frame]: size, slant, tilt, uneven spacing, a
+/// wandering baseline and a little tremor; one tap per dot.
+List<GradingStroke> wordInk(WordReference ref, GradingFrame frame, int seed, {bool dots = true}) {
+  final r = math.Random(seed * 7919 + 13);
+  double u(double a) => (r.nextDouble() * 2 - 1) * a;
+  final k = frame.unit / kWordEm;
+  final sx = 0.92 + u(0.12), sy = 0.95 + u(0.12), sh = u(0.12), rot = u(0.03);
+  final p1 = r.nextDouble() * 6.28, p2 = r.nextDouble() * 6.28, p3 = r.nextDouble() * 6.28;
+  final a1 = 4 + u(2), a2 = 3 + u(1.5);
+  var t = 0;
+  GPoint w(P2 p) {
+    var x = p.x - ref.centreX, y = p.y - ref.baselineY;
+    x += a1 * math.sin(x / 34 + p1) + 0.8 * math.sin(y / 9 + p3);
+    y += a2 * math.sin(x / 45 + p2) + 0.8 * math.sin(x / 8 + p3);
+    x = x * sx - sh * y;
+    y = y * sy + rot * x;
+    return GPoint(frame.box.centerX + x * k, frame.baselineY + y * k, tMicros: t += 8000);
+  }
+
+  return [
+    for (final l in ref.lines)
+      if (pathLength(l) >= 4) GradingStroke([for (final p in l) w(p)]),
+    if (dots)
+      for (final d in ref.dots)
+        for (var i = 0; i < d.count; i++)
+          () {
+            final off = d.count == 1 ? const P2(0, 0) : P2((i - (d.count - 1) / 2) * 7.0, d.count == 3 && i == 1 ? -5 : 0);
+            final c = d.centre + off + P2(u(3), u(3));
+            return GradingStroke([w(c), w(c + const P2(1.5, 1)), w(c + const P2(2.5, 2.5))]);
+          }(),
+  ];
+}
+
+/// The practice slot, model font and grader of a script's words.
+class WordBench {
+  WordBench(this.catalog, this.script);
+
+  static Future<Catalog> loadCatalog() => Catalog.load((f) => File('assets/content/$f').readAsString());
+
+  final Catalog catalog;
+  final String script;
+  final renderer = ReferenceMaskRenderer();
+
+  late final info = ScriptInfo.of(script);
+  late final style = TextStyle(fontFamily: info.styles.first.fontFamily, height: 1.0);
+  late final grader = WordGrader(renderer: renderer, references: (_, g) async => loadRef(g, info.refSets),
+      lookalikes: LookalikeIndex(catalog).of,
+      neural: LocalNeuralRecognizer(
+        readString: (p) => File(p).readAsString(),
+        readBytes: (p) => File(p).readAsBytes(),
+      ));
+  late final words = [for (final w in wordEntriesFor(catalog, script, learningItemsFor(catalog, script))) w.text];
+  late final letters = [
+    for (final l in learningItemsFor(catalog, script))
+      if (catalog.item(l.id)!.glyph.runes.length == 1) catalog.item(l.id)!.glyph,
+  ];
+
+  /// The frame of the practice page at the desktop writing size.
+  GradingFrame frameOf(String w) {
+    final rtl = script == 'arab' || script == 'hebr';
+    final ems = FitLine.widthOf(w, style.copyWith(fontSize: 100), rtl ? TextDirection.rtl : TextDirection.ltr) / 100;
+    return gradingFrame(
+      slotFrame(const Size(640, 200), rtl: rtl, square: info.cjk, chars: w.runes.length, ems: ems, maxSide: 141.7),
+    );
+  }
+
+  Future<List<GradingStroke>> write(String w, int seed, {bool dots = true}) async {
+    final f = frameOf(w);
+    if (!info.cjk) return wordInk(await renderer.renderWord(w, style), f, seed, dots: dots);
+    final chars = [for (final r in w.runes) String.fromCharCode(r)];
+    final out = <GradingStroke>[];
+    for (final (k, cell) in cellFrames(f, chars.length).indexed) {
+      final v = Variant('hand', natural(seed * 10 + k));
+      final ref = loadRef(chars[k], info.refSets);
+      final em = GradingFrame(
+        box: GRect.fromLTWH(cell.box.centerX - f.unit / 2, f.baselineY - 0.88 * f.unit, f.unit, f.unit),
+        baselineY: f.baselineY,
+        unit: f.unit,
+      );
+      out.addAll(ref != null
+          ? strokesFromRef(ref, em, v)
+          : strokesFromMask(await renderer.render(chars[k], style, cell), cell, v));
+    }
+    return out;
+  }
+
+  Future<Assessment> grade(List<GradingStroke> ink, String written, String target) => grader.grade(
+      strokes: ink, frame: frameOf(written), word: target, style: style, script: info.gradingKey);
+
+  Future<CompletionEstimate> estimate(List<GradingStroke> ink, String word) => grader.estimate(
+      strokes: ink, frame: frameOf(word), word: word, style: style, script: info.gradingKey);
+}
+
+/// Correct words pass and wrong ones fail, over the app's own word list,
+/// font and frames of [script]: at least [accept] of the words written by
+/// natural hands, at most [wrong] of those one letter off.
+void testWords(String script, {required double accept, required double wrong}) {
+  testWidgets('$script words: natural hands pass, a wrong letter fails', (tester) async {
+    await tester.runAsync(() async {
+      await loadScriptFonts();
+      final catalog = await WordBench.loadCatalog();
+      final b = WordBench(catalog, script);
+      final step = math.max(1, b.words.length ~/ 24);
+      var ok = 0, n = 0, complete = 0, bad = 0, m = 0;
+      final rejected = <String>[];
+      for (var i = 0; i < b.words.length; i += step) {
+        final w = b.words[i];
+        for (var seed = 0; seed < 3; seed++) {
+          final ink = await b.write(w, seed);
+          n++;
+          if ((await b.grade(ink, w, w)).legible) {
+            ok++;
+          } else {
+            rejected.add(w);
+          }
+          if ((await b.estimate(ink, w)).completeness == Completeness.complete) complete++;
+        }
+        final ink = await b.write(w, 0);
+        final r = math.Random(i);
+        for (var q = 0; q < 4; q++) {
+          final cs = [for (final c in w.runes) String.fromCharCode(c)];
+          final at = r.nextInt(cs.length);
+          q == 0 && cs.length > 1 ? cs.removeAt(at) : cs[at] = b.letters[r.nextInt(b.letters.length)];
+          final other = cs.join();
+          if (other == w) continue;
+          m++;
+          if ((await b.grade(ink, w, other)).legible) bad++;
+        }
+      }
+      // ignore: avoid_print
+      print('$script: $rejected correct accepted $ok/$n, complete $complete/$n, one letter off accepted $bad/$m');
+      expect(ok / n, greaterThanOrEqualTo(accept), reason: 'rejected $rejected');
+      expect(bad / m, lessThanOrEqualTo(wrong), reason: 'words one letter off accepted');
+      if (script != 'deva') expect(complete / n, greaterThanOrEqualTo(0.9), reason: 'seen as complete');
+    });
+  }, timeout: const Timeout(Duration(minutes: 3)));
+}
+
