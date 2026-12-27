@@ -3,7 +3,7 @@
 ///    in OPFS (defaulting to small `low` voices <25 MiB, with optional direct
 ///    Hugging Face `medium` upgrades).
 /// 2. Immediate zero-download fallback: `window.speechSynthesis` gated by exact
-///    `voice.lang` prefix match, synchronous user-gesture unlock, `<180`-char
+///    language match (`pickVoice`), synchronous user-gesture unlock, `<180`-char
 ///    chunking (in `SpeechScheduler`), and 20 ms WebAudio gain fade on cancel.
 library;
 
@@ -36,6 +36,8 @@ extension type _JsUtterance._(JSObject _) implements JSObject {
   external set rate(double value);
   external set pitch(double value);
   external set voice(JSAny? value);
+  external set volume(double value);
+  external set onstart(JSFunction? handler);
   external set onend(JSFunction? handler);
   external set onerror(JSFunction? handler);
 }
@@ -55,6 +57,19 @@ class WebSpeechService implements SpeechService {
   int _reqId = 0;
   int _speakSeq = 0;
   bool _unlocked = false;
+
+  /// This device listed no voice at all: later words do not wait for one.
+  bool _noVoices = false;
+
+  /// The utterance being spoken. Chrome drops an utterance nobody refers to
+  /// in the middle of a word, and its `onend` with it.
+  // ignore: unused_field
+  _JsUtterance? _utterance;
+
+  /// Locales whose Piper voice is downloaded and can run. Every other one
+  /// goes to the browser's own voices without asking the worker first.
+  final Set<String> _piper = {};
+  final Set<String> _piperAsked = {};
 
   @override
   ValueListenable<bool> get isSpeaking => _speaking;
@@ -83,6 +98,9 @@ class WebSpeechService implements SpeechService {
           if (!c.isCompleted) c.completeError('tts_worker error');
         }
         _pending.clear();
+        // A worker that failed to load never answers: do not wait for it.
+        _worker = null;
+        _piper.clear();
       }).toJS;
       _worker = w;
     } catch (_) {
@@ -96,6 +114,8 @@ class WebSpeechService implements SpeechService {
     final cached = (obj.getProperty<JSAny?>('cached'.toJS) as JSBoolean?)?.toDart ?? false;
     final tierStr = (obj.getProperty<JSAny?>('tier'.toJS) as JSString?)?.toDart ?? 'low';
     final model = (obj.getProperty<JSAny?>('model'.toJS) as JSString?)?.toDart;
+    final ready = (obj.getProperty<JSAny?>('ready'.toJS) as JSBoolean?)?.toDart ?? false;
+    ready ? _piper.add(loc) : _piper.remove(loc);
     _statuses[loc] = VoiceStatus(
       locale: loc,
       cached: cached,
@@ -134,6 +154,14 @@ class WebSpeechService implements SpeechService {
 
   @override
   void unlockFromGesture() {
+    try {
+      // The context can be suspended again (another app, a locked screen).
+      if (_audioCtx case final ctx?) {
+        if ((ctx.getProperty<JSAny?>('state'.toJS) as JSString?)?.toDart == 'suspended') {
+          ctx.callMethod<JSAny?>('resume'.toJS);
+        }
+      }
+    } catch (_) {}
     if (_unlocked) return;
     _unlocked = true;
     try {
@@ -149,6 +177,9 @@ class WebSpeechService implements SpeechService {
       final synth = _window.getProperty<JSAny?>('speechSynthesis'.toJS);
       if (synth != null && synth.isA<JSObject>()) {
         (synth as JSObject).callMethod<JSAny?>('getVoices'.toJS);
+        // iOS speaks on its own later only once something was spoken inside
+        // a gesture: a silent space.
+        synth.callMethod<JSAny?>('speak'.toJS, _JsUtterance(' ')..volume = 0);
       }
     } catch (_) {}
   }
@@ -159,8 +190,9 @@ class WebSpeechService implements SpeechService {
     final seq = ++_speakSeq;
     _speaking.value = true;
     try {
-      // 1. Primary tier: try OPFS-cached Piper ONNX/WASM worker.
-      final workerRes = await _askWorker({
+      // 1. A downloaded Piper voice.
+      _askPiper(request.locale);
+      final workerRes = !_piper.contains(request.locale) ? null : await _askWorker({
         'type': 'synthesize',
         'text': request.text,
         'locale': request.locale,
@@ -182,6 +214,13 @@ class WebSpeechService implements SpeechService {
     } finally {
       if (_speakSeq == seq) _speaking.value = false;
     }
+  }
+
+  /// Asks once per locale, in the background, whether its Piper voice is
+  /// downloaded and can run.
+  void _askPiper(String locale) {
+    if (_worker == null || !_piperAsked.add(locale)) return;
+    unawaited(_askWorker({'type': 'status', 'locale': locale}));
   }
 
   Future<bool> _playPcm(JSFloat32Array pcm, int sampleRate, int seq) async {
@@ -221,61 +260,108 @@ class WebSpeechService implements SpeechService {
     }
   }
 
+  JSObject? get _synth {
+    final s = _window.getProperty<JSAny?>('speechSynthesis'.toJS);
+    return s != null && s.isA<JSObject>() ? s as JSObject : null;
+  }
+
+  static bool _flag(JSObject o, String name) => (o.getProperty<JSAny?>(name.toJS) as JSBoolean?)?.toDart ?? false;
+
+  static Future<void> _pause(int ms) => Future<void>.delayed(Duration(milliseconds: ms));
+
+  List<JSObject> _voices(JSObject synth) {
+    final v = synth.callMethod<JSAny?>('getVoices'.toJS);
+    if (v == null || !v.isA<JSArray>()) return const [];
+    return [
+      for (final x in (v as JSArray).toDart)
+        if (x != null && x.isA<JSObject>()) x as JSObject,
+    ];
+  }
+
   Future<bool> _speakWebSpeech(SpeechRequest request, int seq) async {
     try {
-      final synthAny = _window.getProperty<JSAny?>('speechSynthesis'.toJS);
-      if (synthAny == null || !synthAny.isA<JSObject>()) return false;
-      final synth = synthAny as JSObject;
-      final matchedVoice = _findMatchingVoice(synth, [request.locale, ...request.fallbackLocales]);
-      if (matchedVoice == null) return false;
-
-      final utter = _JsUtterance(request.text)
-        ..lang = request.locale
-        ..rate = request.rate.clamp(0.5, 2.0)
-        ..pitch = request.pitch.clamp(0.5, 2.0)
-        ..voice = matchedVoice;
-
-      final completer = Completer<bool>();
-      utter.onend = ((JSAny? _) {
-        if (!completer.isCompleted) completer.complete(_speakSeq == seq);
-      }).toJS;
-      utter.onerror = ((JSAny? _) {
-        if (!completer.isCompleted) completer.complete(false);
-      }).toJS;
-      synth.callMethod<JSAny?>('speak'.toJS, utter);
-      return await completer.future.timeout(const Duration(seconds: 15), onTimeout: () => false);
+      final synth = _synth;
+      if (synth == null) return false;
+      // Browsers load their voices after the page: the first word would find
+      // an empty list. Wait for them a moment.
+      var voices = _voices(synth);
+      for (var i = 0; voices.isEmpty && !_noVoices && i < 15; i++) {
+        await _pause(100);
+        if (_speakSeq != seq) return false;
+        voices = _voices(synth);
+      }
+      _noVoices = voices.isEmpty;
+      if (_noVoices) return false;
+      // A word right after a cancel is dropped by Chrome and Safari.
+      for (var i = 0; (_flag(synth, 'speaking') || _flag(synth, 'pending')) && i < 6; i++) {
+        await _pause(40);
+      }
+      if (_speakSeq != seq) return false;
+      final langs = [
+        for (final v in voices)
+          (lang: (v.getProperty<JSAny?>('lang'.toJS) as JSString?)?.toDart ?? '', local: _flag(v, 'localService')),
+      ];
+      final failed = <int>{};
+      for (var attempt = 0; attempt < 2; attempt++) {
+        final i = pickVoice(langs, [request.locale, ...request.fallbackLocales], skip: failed);
+        // Voices are listed but none speaks the language: silence is better
+        // than Arabic read by an English voice.
+        if (i == null) return false;
+        final spoken = await _utter(synth, request, seq, voices[i], langs[i].lang);
+        if (_speakSeq != seq) return false;
+        if (spoken) return true;
+        failed.add(i);
+        synth.callMethod<JSAny?>('cancel'.toJS);
+        await _pause(80);
+        if (_speakSeq != seq) return false;
+      }
+      return false;
     } catch (_) {
       return false;
     }
   }
 
-  JSObject? _findMatchingVoice(JSObject synth, List<String> locales) {
-    final voicesAny = synth.callMethod<JSAny?>('getVoices'.toJS);
-    if (voicesAny == null || !voicesAny.isA<JSArray>()) return null;
-    final list = (voicesAny as JSArray).toDart;
-    for (final loc in locales) {
-      final target = loc.toLowerCase();
-      final prefix = target.split('-').first;
-      // First pass: exact BCP-47 match.
-      for (final v in list) {
-        if (v == null || !v.isA<JSObject>()) continue;
-        final vo = v as JSObject;
-        final vLang = ((vo.getProperty<JSAny?>('lang'.toJS) as JSString?)?.toDart ?? '').toLowerCase();
-        if (vLang == target) return vo;
-      }
-      // Second pass: exact primary-language prefix match (`ar-` for `ar-SA`).
-      for (final v in list) {
-        if (v == null || !v.isA<JSObject>()) continue;
-        final vo = v as JSObject;
-        final vLang = ((vo.getProperty<JSAny?>('lang'.toJS) as JSString?)?.toDart ?? '').toLowerCase();
-        if (vLang == prefix || vLang.startsWith('$prefix-')) return vo;
-      }
+  /// Speaks [request] with [voice]; false when it failed or never started.
+  Future<bool> _utter(JSObject synth, SpeechRequest request, int seq, JSObject voice, String lang) async {
+    final done = Completer<bool>();
+    void finish(bool ok) {
+      if (!done.isCompleted) done.complete(ok);
     }
-    return null;
+
+    var started = false;
+    final u = _JsUtterance(request.text)
+      ..lang = lang.replaceAll('_', '-')
+      ..rate = request.rate.clamp(0.5, 2.0)
+      ..pitch = request.pitch.clamp(0.5, 2.0)
+      ..voice = voice;
+    u.onstart = ((JSAny? _) {
+      started = true;
+    }).toJS;
+    u.onend = ((JSAny? _) => finish(true)).toJS;
+    u.onerror = ((JSAny? _) => finish(false)).toJS;
+    _utterance = u;
+    // Left paused by a hidden tab, the queue takes words and says nothing.
+    synth.callMethod<JSAny?>('resume'.toJS);
+    synth.callMethod<JSAny?>('speak'.toJS, u);
+    final watchdog = Timer(const Duration(milliseconds: 2500), () {
+      if (!started && !_flag(synth, 'speaking')) finish(false);
+    });
+    try {
+      return await done.future.timeout(const Duration(seconds: 15), onTimeout: () => started);
+    } finally {
+      watchdog.cancel();
+      if (_speakSeq == seq) _utterance = null;
+    }
   }
 
   @override
   Future<void> prefetch(SpeechRequest request) async {
+    // Asking for the voices now makes the browser load them.
+    try {
+      if (_synth case final synth?) _voices(synth);
+    } catch (_) {}
+    _askPiper(request.locale);
+    if (!_piper.contains(request.locale)) return;
     await _askWorker({
       'type': 'prefetch',
       'text': request.text,
@@ -305,9 +391,9 @@ class WebSpeechService implements SpeechService {
       }
     } catch (_) {}
     try {
-      final synth = _window.getProperty<JSAny?>('speechSynthesis'.toJS);
-      if (synth != null && synth.isA<JSObject>()) {
-        (synth as JSObject).callMethod<JSAny?>('cancel'.toJS);
+      final synth = _synth;
+      if (synth != null && (_flag(synth, 'speaking') || _flag(synth, 'pending'))) {
+        synth.callMethod<JSAny?>('cancel'.toJS);
       }
     } catch (_) {}
   }

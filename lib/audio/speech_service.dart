@@ -87,6 +87,39 @@ class SpeechRequest {
   int get hashCode => Object.hash(text, locale, rate, ipa);
 }
 
+/// The best of the browser's [voices] for [locales] (most wanted first), as
+/// an index; null when none speaks the language.
+///
+/// Android names its voices `ar_SA`, some engines `cmn-CN`: both are read as
+/// the usual tags. A voice installed on the device is preferred to one that
+/// streams from a server, which is slow to start and silent offline.
+/// [skip]: voices that already failed.
+int? pickVoice(List<({String lang, bool local})> voices, List<String> locales, {Set<int> skip = const {}}) {
+  String norm(String l) {
+    final t = l.toLowerCase().replaceAll('_', '-');
+    return t.startsWith('cmn') ? 'zh${t.substring(3)}' : (t.startsWith('iw') ? 'he${t.substring(2)}' : t);
+  }
+
+  int? best;
+  var bestScore = 1 << 30;
+  for (final (i, v) in voices.indexed) {
+    if (skip.contains(i)) continue;
+    final lang = norm(v.lang);
+    for (final (rank, loc) in locales.indexed) {
+      final want = norm(loc), primary = want.split('-').first;
+      final exact = lang == want || lang.startsWith('$want-');
+      if (!exact && lang.split('-').first != primary) continue;
+      // The region first (zh-TW is not zh-CN), then on-device voices.
+      final score = (exact ? rank * 4 : 100 + rank * 4) + (v.local ? 0 : 2);
+      if (score < bestScore) {
+        bestScore = score;
+        best = i;
+      }
+    }
+  }
+  return best;
+}
+
 /// Local browser/device speech synthesis service.
 abstract class SpeechService {
   /// True while an utterance is actively playing.

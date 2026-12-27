@@ -95,7 +95,7 @@ async function downloadVoiceFromHF(locale, tier) {
   await w2.write(cfgBuf);
   await w2.close();
 
-  return { ok: true, type: 'status', locale, tier, cached: true, model: rel };
+  return { ok: true, type: 'status', locale, tier, cached: true, ready: typeof self.ort !== 'undefined', model: rel };
 }
 
 async function synthesizePiper(text, locale, rate) {
@@ -161,6 +161,12 @@ self.onmessage = async (event) => {
     if (msg.type === 'download') {
       const res = await downloadVoiceFromHF(msg.locale, msg.tier || 'medium');
       self.postMessage({ id, ...res });
+      return;
+    }
+    if (msg.type === 'status') {
+      const cached = (await hasCachedVoice(msg.locale, 'medium')) || (await hasCachedVoice(msg.locale, 'low'));
+      // ready: downloaded, and the runtime that speaks it is loaded.
+      self.postMessage({ id, type: 'status', locale: msg.locale, cached, ready: cached && typeof self.ort !== 'undefined' });
       return;
     }
     if (msg.type === 'prefetch') {

@@ -223,6 +223,10 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   /// True while TTS is speaking a completion word/sample (Group 4 sets this).
   bool _audioSpeaking = false;
   bool _advanceAfterAudio = false;
+
+  /// The card whose completion audio is playing: it is heard to its end even
+  /// when the next card is already there.
+  learning.Card? _audioCard;
   DateTime? _autoAdvanceEarliest;
   bool _hintRevealed = false;
   bool _modelRevealed = false;
@@ -586,7 +590,8 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     _timer?.cancel();
     _timer = null;
     _cancelAutoAdvance();
-    s.speechScheduler.cancel();
+    // The word just written is heard to its end; anything else stops.
+    if (_audioCard == null) s.speechScheduler.cancel();
     _audioSpeaking = false;
     _estimateSeq++;
     _pendingRecord = null;
@@ -734,6 +739,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   /// Called by audio playback (Group 4) when auto-spoken completion audio starts/ends.
   void setAudioSpeaking(bool speaking) {
     _audioSpeaking = speaking;
+    if (!speaking) _audioCard = null;
     if (!speaking && _advanceAfterAudio && _cardShown && _feedback != null && _feedback!.legible) {
       _advanceAfterAudio = false;
       final now = _checkClock();
@@ -1296,6 +1302,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         ? _word!.speakText
         : (_item != null ? letterSoundCue(_item!) : null);
     if (text == null || text.isEmpty) return;
+    _audioCard = null;
     unawaited(s.speechScheduler.speakText(
       text: text,
       locale: locale,
@@ -1313,6 +1320,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     s.speechScheduler.unlockFromGesture();
     final ex = item.examples.first;
     final rate = adaptedSpeechRate(preset: _speechRatePreset, state: _stateOf(c));
+    _audioCard = null;
     unawaited(s.speechScheduler.speakText(
       text: ex.speakText,
       locale: s.ttsLocaleFor(c.script),
@@ -1340,6 +1348,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         );
     _activeMarginGloss = gloss;
     if (!s.ttsMuted) {
+      _audioCard = null;
       unawaited(s.speechScheduler.speakText(
         text: gloss.speakText,
         locale: s.ttsLocaleFor(c.script),
@@ -1365,6 +1374,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     if (c.isDictation) {
       final text = _word != null ? _word!.speakText : (_item != null ? letterSoundCue(_item!) : null);
       if (text != null && text.isNotEmpty) {
+        _audioCard = null;
         unawaited(s.speechScheduler.speakText(
           text: text,
           locale: locale,
@@ -1397,6 +1407,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     final word = _word;
     if (word != null) {
       if (!s.autoSpeakWords) return;
+      _audioCard = c;
       final rate = adaptedSpeechRate(preset: _speechRatePreset, state: state);
       unawaited(s.speechScheduler.speakText(
         text: word.speakText,
@@ -1412,6 +1423,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     final mode = _letterAudioModeOption;
     if (item == null || mode == LetterAudioMode.off) return;
     final langs = s.profile.knownLanguages.isEmpty ? const ['en'] : s.profile.knownLanguages;
+    _audioCard = c;
     final choice = s.speechScheduler.playLetterCompletion(
       item: item,
       locale: locale,
@@ -1507,7 +1519,10 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     switch (e) {
       case InkEvent.penDown:
         s.speechScheduler.unlockFromGesture();
-        s.speechScheduler.cancel();
+        if (_audioCard == null || identical(_audioCard, c)) {
+          s.speechScheduler.cancel();
+          _audioCard = null;
+        }
         _audioSpeaking = false;
         if (c.assistance == learning.Assistance.coverWriteCompare && !_cwcCovered) {
           _cwcCovered = true;
@@ -1518,6 +1533,9 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         if (a != null) _handle(a);
         _reschedule();
       case InkEvent.penUp || InkEvent.cancel:
+        // Lifting the finger is what browsers count as a tap that may make
+        // sound; putting it down often is not.
+        s.speechScheduler.unlockFromGesture();
         final at = _checkClock();
         _estimateThen((est) => _detector.penUp(est, at: at));
       case InkEvent.undo:
@@ -1787,6 +1805,10 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         'attempt graded legible=${a.legible} ${c.script}:${c.itemId} reason=${commit.reason.name}${retry ? ' retry' : ''}',
       );
 
+      // Heard as the verdict appears, first try or retry: not after the
+      // grace window and the storage writes. Reopening the attempt stops it.
+      if (a.legible) _playCompletionAudio(c);
+
       final assisted = _modelRevealed && c.assistance == learning.Assistance.recall;
       final level = assisted ? learning.Assistance.trace : c.assistance;
       final snapshot = _target.toAttempt(
@@ -1864,7 +1886,6 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
             if (item != null && s.localAdaptation) {
               unawaited(s.recordPersonalHand(c.script, item.glyph, gStrokes));
             }
-            _playCompletionAudio(c);
             _scheduleAutoAdvance(c, ratio);
           }
         } else {

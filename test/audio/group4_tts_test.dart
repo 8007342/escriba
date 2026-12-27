@@ -178,6 +178,49 @@ void main() {
       expect(speech.spoken.last.locale, 'ar-SA');
     });
 
+    testWidgets('a word is spoken with its verdict, on a retry too, and to its end over the next card', (tester) async {
+      final speech = StubSpeechService(speakDuration: const Duration(milliseconds: 900));
+      final grader = FakeGrader(legible: false);
+      final s = await testServices(grader: grader, profile: calibratedProfile(targets: ['arab']), speech: speech);
+      final vms = await pumpReal(tester, const Size(1280, 800), s);
+      final pc = vms.practice as PracticeController;
+      pc.setAutoAdvance(false);
+      final w = s.wordsFor('arab').first;
+      pc.present(learning.Card(
+        itemId: w.item.id,
+        script: 'arab',
+        assistance: learning.Assistance.copy,
+        isNew: false,
+        isReview: false,
+        isWord: true,
+      ));
+      await tester.pump();
+      const slot = Key('slot-target-rtl');
+      await writeStroke(tester, strokeIn(tester, slot), start: Duration.zero);
+      await tester.tap(find.byKey(const Key('practice-check')));
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(speech.spoken, isEmpty, reason: 'not legible yet');
+
+      // The retry is legible: spoken as soon as it is checked.
+      grader.legible = true;
+      pc.resetInk();
+      await tester.pump();
+      await writeStroke(tester, strokeIn(tester, slot), start: const Duration(seconds: 3));
+      await tester.tap(find.byKey(const Key('practice-check')));
+      await tester.pump(const Duration(milliseconds: 20));
+      expect(speech.spoken.map((r) => r.text), [w.speakText]);
+
+      // Moving on and writing does not cut the word short.
+      final cancels = speech.cancelCount;
+      pc.next();
+      await tester.pump(const Duration(milliseconds: 50));
+      expect(speech.isSpeaking.value, isTrue);
+      expect(speech.cancelCount, cancels);
+      await tester.pump(const Duration(seconds: 1));
+      expect(speech.isSpeaking.value, isFalse);
+      await tester.pump(const Duration(seconds: 5));
+    });
+
     testWidgets('audio-only dictation card auto-plays, hides glyph & transliteration, and replays on tap', (
       tester,
     ) async {
