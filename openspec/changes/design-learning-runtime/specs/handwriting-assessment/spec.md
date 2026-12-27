@@ -101,11 +101,22 @@ For glyphs without reference strokes the estimate SHALL be overfull when the att
 - **THEN** the estimate is plausible, not complete
 
 ### Requirement: Completion of words
-For a word card, whose target is a sequence of glyphs, the estimate SHALL be incomplete when the ink spans less than 0.85 of the reference word's extent along the writing direction or has fewer dots than the reference word; complete when it spans at least 0.9, matches the word and has the same dots; plausible otherwise. Pen-ups between the letters of a word SHALL therefore not commit it.
+For a word card, whose target is a sequence of glyphs, the estimate SHALL be incomplete when the ink spans less than 0.55 of the reference word's extent along the writing direction or has fewer dots than the word is spelled with; complete when it spans at least 0.65, matches the word and has its dots; plausible otherwise. In square-cell scripts the estimate SHALL be complete when every character's is. Pen-ups between the letters of a word SHALL therefore not commit it.
 
 #### Scenario: Half a word
 - **WHEN** the learner has written the first two letters of a four-letter word and pauses
 - **THEN** the estimate is incomplete
+
+### Requirement: Words graded letter by letter
+A word SHALL be legible when each of its letters is, whatever the learner's spacing. In square-cell scripts each character SHALL be graded as on its own card, with its stroke order noted but not required. In other scripts ink and model SHALL be compared at a scale that does not depend on the word's length. Arabic dots SHALL be counted from the word's spelling.
+
+#### Scenario: 二十
+- **WHEN** the learner writes 二 and 十 closer together or farther apart than the font does
+- **THEN** the word is legible
+
+#### Scenario: A letter too many
+- **WHEN** the learner writes 三十 for 二十
+- **THEN** the word is not legible
 
 ### Requirement: Shape compared relative to the letter
 Stage 0 SHALL judge the shape of an attempt, not the hand's size, placement or slant. Shapes SHALL be compared relative to the letter's own size (tolerances are a share of the letter, not of the box). The attempt's width and height SHALL be fitted partly independently, and slants of about ±8.5° SHALL be tried, for the target and every confusable alike. Size, proportion and position SHALL still be scored as feedback.

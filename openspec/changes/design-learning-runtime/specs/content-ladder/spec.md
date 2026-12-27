@@ -25,6 +25,13 @@ Content SHALL be organised in ordered tiers:
 - **WHEN** the learner views Progress for a script
 - **THEN** each tier is shown as locked, available or in progress
 
+### Requirement: Real characters first
+Isolated strokes SHALL NOT hold back glyphs: a script's teaching order starts with real characters, whose stroke-order demos teach the strokes, and lists isolated strokes last.
+
+#### Scenario: First Chinese cards
+- **WHEN** a learner starts Simplified Chinese
+- **THEN** the first card is 一, and characters of several strokes follow within the first round
+
 ### Requirement: Known-glyph vocabulary
 Word-level and higher prompts SHALL use only glyphs the learner has acquired in that script, preferring high-frequency words and cognates.
 

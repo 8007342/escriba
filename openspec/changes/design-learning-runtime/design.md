@@ -178,6 +178,13 @@ From `docs/research/placement-and-progression.md` §2.6 and §3.4. Word items ar
 
 Grading, the simplest sound option: per-glyph grading would need the ink segmented into letters, which fails for joined scripts (Arabic, Devanagari) and for learners' own spacing. Instead the target slot gets a box as wide as the word (`slotFrame(chars:)`), the grader renders the whole word from the style font into that frame, and `WordGrader` (`lib/grading/word_grader.dart`) runs stage 0 twice: over the whole frame (size, placement, overall shape; at 64² a 4-letter word is only ~15 px a letter, too coarse alone: ЖИЖИ passed for мама), then in square windows one box-height wide sliding at half a window's step, after stretching the ink horizontally onto the reference word's extent. Each window sees about one letter at single-glyph resolution; the word is legible only if the whole and every window are. Tests: мама passes (also written 10% narrower), ЖИЖИ, мина, нама and мам fail. No confusables and no stroke order for words. Completion uses the automatic check's word estimator (D11).
 
+**Revised 2026-12-27.** Windows cut letters in half and stretched each slice to a full letter, and at 64² a short stroke is as small as a dot: natural hands were rejected for 93% of Chinese words and 75% of four-letter Arabic ones. Words are now graded in two ways:
+
+- *Square cells* (Han, kana, Hangul; `word_cells.dart`): strokes are shared out to characters by cell, by gaps or by writing order, and each character goes through the single-character pipeline, stroke order included.
+- *One line* (every other script; `word_shape.dart`): ink and model are compared at 64 px per em, however long the word, aligned elastically along the line. The weakest letter-wide stretch decides. Look-alike spellings compete. Arabic dots are counted from the spelling and checked by side and order.
+
+`test/grading/word_cells_test.dart` and `word_line_test.dart` hold the acceptance rates per script.
+
 ### D13. Proficiency, placement and a never-empty queue
 
 From `docs/research/placement-and-progression.md` §3. Two models side by side: FSRS per item decides *when* to review; a per-script Elo ability θ (plus a word-tier offset δ) in `lib/learning/proficiency.dart` decides *what next* (placement, probe-first introductions, word share). Item difficulty priors come from teaching order, strokes and Latin look-alikes; each attempt scores 0 (illegible) or 1.0 → 0.7 (1.2× → 2.5× expected, floor 0.6), weighted by assistance level. The stored records (prefs key `proficiency`) are new data next to the unchanged item records, so older databases load unchanged; a script with states but no record gets one derived from its states.

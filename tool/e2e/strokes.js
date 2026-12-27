@@ -78,11 +78,12 @@
   /** The square lesson box inside a writing slot (client coordinates). */
   function lessonBox(id) {
     const r = rectOf(id);
-    const rtl = /-rtl$/.test(find(id).getAttribute('flt-semantics-identifier'));
     const pad = r.height * 0.05;
-    const side = Math.max(1, Math.min(r.height - 2 * pad, r.width - 2 * pad));
+    // The automatic pen cell is 37.5 mm at 96 px per inch (writing_size.dart).
+    const side = Math.max(1, Math.min(r.height - 2 * pad, r.width - 2 * pad, (37.5 * 96) / 25.4));
     const top = r.top + (r.height - side) / 2;
-    const left = rtl ? r.left + Math.max(0, r.width - side - pad * 2) : r.left + pad * 2;
+    // On the left for right-to-left scripts too.
+    const left = r.left + pad * 2;
     return { left, top, side };
   }
 
