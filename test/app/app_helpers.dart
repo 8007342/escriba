@@ -27,7 +27,7 @@ Future<Catalog> testCatalog() async => _catalog ??= await Catalog.load((f) => Fi
 Map<String, RefGlyph> loadRefs(List<String> glyphs, {String set = 'han'}) => {
   for (final g in glyphs)
     g: RefGlyph.fromJson(
-      jsonDecode(File('assets/refs/$set/${g.runes.first.toRadixString(16).padLeft(4, '0')}.json').readAsStringSync())
+      jsonDecode(File('assets/refs/$set/${g.runes.map((r) => r.toRadixString(16).padLeft(4, '0')).join('_')}.json').readAsStringSync())
           as Map<String, dynamic>,
     ),
 };

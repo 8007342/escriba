@@ -1,0 +1,1386 @@
+{
+ "meta": {
+  "title": "Arabic ductus templates (research draft, not reviewed by a writer of Arabic)",
+  "date": "2026-12-27",
+  "box": "Bounding box of the whole glyph, dots and marks included. x runs 0 (left) to 1 (right), y runs 0 (top) to 1 (bottom).",
+  "waypoints": "Approximate, to be snapped to the font centreline. Order and direction are what the sources support.",
+  "pen_downs": "Number of strokes listed, dots and marks included. body_pen_downs counts body strokes only.",
+  "kinds": {"body": "connected part of the letter", "late": "part of the letter written after the body, such as the stem of tah or the top stroke of kaf", "dot": "letter dot", "mark": "small mark such as hamza or the mark inside kaf"},
+  "word_order": "In a word: every connected piece from right to left, then late strokes, then dots and marks from right to left (textbook rule). Most recorded writers add them after each piece instead; both are legitimate.",
+  "confidence": {"high": "pen data consistent (90% or more, n of 50 or more) and at least one textbook agrees, none disagrees", "medium": "one kind of source only, or a minority variant of 10 to 30%, or a small sample", "low": "sources conflict or are too thin; a writer of Arabic must decide"}
+ },
+ "sources": [
+  {"id": "adab-kour", "title": "ADAB online handwriting database (Tunisian writers, tablet pen traces), sets 1-3, with G. Kour's manual letter segmentation of 7,470 words; statistics computed for this research", "url": "https://github.com/kourgeorge/arabic-icr/tree/2989a6fc1c71baa53ca8b6cebb7ca6af06437272/Data", "licence": "ADAB: IEEE DataPort terms (doi 10.21227/wpf8-dk19); repository has no licence. Used for measurement only, nothing copied."},
+  {"id": "wightwick-gaafar", "title": "J. Wightwick and M. Gaafar, Mastering Arabic Script: A Guide to Handwriting (Palgrave Macmillan, 2005), models by Prof. M. Hamaam", "url": "https://archive.org/details/mastering-arabic-script-a-guide-to-handwriting", "licence": "All rights reserved. Read as a source, nothing copied."},
+  {"id": "awde-samano", "title": "N. Awde and P. Samano, The Arabic Alphabet: How to Read and Write It (Saqi, 1986)", "url": "https://archive.org/details/05TheArabicAlphabetHowToReadAndWriteIt", "licence": "All rights reserved. Read as a source, nothing copied."},
+  {"id": "ghali", "title": "N. Ghali, Write It in Arabic: A Workbook and Step-by-Step Guide to Writing the Arabic Alphabet", "url": "https://archive.org/details/02WriteItInArabicAWorkbookAndStepByStepGuideToWritingTheArabicAlphabet", "licence": "All rights reserved. Read as a source, nothing copied."},
+  {"id": "arabic-ink", "title": "arabic-ink, docs/motion.md: notes on lam-alif, joins and mark timing checked against ADAB traces", "url": "https://github.com/fawaz-alesayi/arabic-ink/blob/HEAD/docs/motion.md", "licence": "MIT (code and documentation). It ships no stroke data."},
+  {"id": "background", "title": "The researcher's background knowledge, not checked against an opened source", "url": "", "licence": ""}
+ ],
+ "letters": {
+  "arab.alef": {
+   "glyph": "ا",
+   "forms": {
+    "isolated": {
+     "body": "alif",
+     "pen_downs": 1,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.5,0],[0.5,1]], "words": "top -> straight down to the baseline"}
+     ],
+     "confidence": "high",
+     "sources": ["adab-kour", "wightwick-gaafar", "awde-samano", "ghali"]
+    },
+    "final": {
+     "body": "alif",
+     "pen_downs": 1,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[1,0.97],[0.45,0.97],[0.35,0.5],[0.3,0]], "words": "join on the baseline at the right -> short run left -> straight up to the top (bottom-up, the opposite of the isolated alif)"}
+     ],
+     "confidence": "high",
+     "sources": ["adab-kour", "awde-samano", "ghali"]
+    }
+   }
+  },
+  "arab.beh": {
+   "glyph": "ب",
+   "forms": {
+    "isolated": {
+     "body": "ba",
+     "pen_downs": 2,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[1,0.108],[0.97,0.432],[0.8,0.684],[0.5,0.72],[0.15,0.684],[0.02,0.432],[0,0.072]], "words": "right tip -> short drop -> long shallow run left along the baseline -> small rise at the left end"},
+      {"kind": "dot", "waypoints": [[0.5,0.92]], "words": "dot below, after the body"}
+     ],
+     "confidence": "high",
+     "sources": ["adab-kour", "wightwick-gaafar", "awde-samano"]
+    },
+    "initial": {
+     "body": "ba",
+     "pen_downs": 2,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.75,0],[0.8,0.432],[0.7,0.684],[0,0.72]], "words": "top of the tooth -> down to the baseline -> leave to the left"},
+      {"kind": "dot", "waypoints": [[0.75,0.92]], "words": "dot below, after the body"}
+     ],
+     "confidence": "high",
+     "sources": ["adab-kour", "wightwick-gaafar"]
+    },
+    "medial": {
+     "body": "ba",
+     "pen_downs": 2,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[1,0.72],[0.6,0.684],[0.5,0],[0.5,0.648],[0,0.72]], "words": "enter from the right on the baseline -> up the tooth -> back down the same line -> leave to the left"},
+      {"kind": "dot", "waypoints": [[0.5,0.92]], "words": "dot below, after the body"}
+     ],
+     "confidence": "high",
+     "sources": ["adab-kour", "wightwick-gaafar"]
+    },
+    "final": {
+     "body": "ba",
+     "pen_downs": 2,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[1,0.216],[0.9,0.144],[0.88,0.504],[0.6,0.72],[0.2,0.684],[0.02,0.432],[0,0.072]], "words": "enter from the right -> tiny rise -> down into the shallow bowl -> run left -> small rise at the left end"},
+      {"kind": "dot", "waypoints": [[0.5,0.92]], "words": "dot below, after the body"}
+     ],
+     "confidence": "high",
+     "sources": ["adab-kour", "wightwick-gaafar", "awde-samano"]
+    }
+   }
+  },
+  "arab.teh": {
+   "glyph": "ت",
+   "forms": {
+    "isolated": {
+     "body": "ba",
+     "pen_downs": 3,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[1,0.405],[0.97,0.72],[0.8,0.965],[0.5,1],[0.15,0.965],[0.02,0.72],[0,0.37]], "words": "right tip -> short drop -> long shallow run left along the baseline -> small rise at the left end"},
+      {"kind": "dot", "waypoints": [[0.57,0.12]], "words": "first dot above (the right one; many writers make the pair one short dash)"},
+      {"kind": "dot", "waypoints": [[0.43,0.12]], "words": "second dot, to its left"}
+     ],
+     "confidence": "high",
+     "sources": ["adab-kour", "wightwick-gaafar", "awde-samano"]
+    },
+    "initial": {
+     "body": "ba",
+     "pen_downs": 3,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.75,0.3],[0.8,0.72],[0.7,0.965],[0,1]], "words": "top of the tooth -> down to the baseline -> leave to the left"},
+      {"kind": "dot", "waypoints": [[0.82,0.12]], "words": "first dot above (the right one; many writers make the pair one short dash)"},
+      {"kind": "dot", "waypoints": [[0.68,0.12]], "words": "second dot, to its left"}
+     ],
+     "confidence": "high",
+     "sources": ["adab-kour", "wightwick-gaafar"]
+    },
+    "medial": {
+     "body": "ba",
+     "pen_downs": 3,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[1,1],[0.6,0.965],[0.5,0.3],[0.5,0.93],[0,1]], "words": "enter from the right on the baseline -> up the tooth -> back down the same line -> leave to the left"},
+      {"kind": "dot", "waypoints": [[0.57,0.12]], "words": "first dot above (the right one; many writers make the pair one short dash)"},
+      {"kind": "dot", "waypoints": [[0.43,0.12]], "words": "second dot, to its left"}
+     ],
+     "confidence": "high",
+     "sources": ["adab-kour", "wightwick-gaafar"]
+    },
+    "final": {
+     "body": "ba",
+     "pen_downs": 3,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[1,0.51],[0.9,0.44],[0.88,0.79],[0.6,1],[0.2,0.965],[0.02,0.72],[0,0.37]], "words": "enter from the right -> tiny rise -> down into the shallow bowl -> run left -> small rise at the left end"},
+      {"kind": "dot", "waypoints": [[0.57,0.12]], "words": "first dot above (the right one; many writers make the pair one short dash)"},
+      {"kind": "dot", "waypoints": [[0.43,0.12]], "words": "second dot, to its left"}
+     ],
+     "confidence": "high",
+     "sources": ["adab-kour", "wightwick-gaafar", "awde-samano"]
+    }
+   }
+  },
+  "arab.theh": {
+   "glyph": "ث",
+   "forms": {
+    "isolated": {
+     "body": "ba",
+     "pen_downs": 4,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[1,0.405],[0.97,0.72],[0.8,0.965],[0.5,1],[0.15,0.965],[0.02,0.72],[0,0.37]], "words": "right tip -> short drop -> long shallow run left along the baseline -> small rise at the left end"},
+      {"kind": "dot", "waypoints": [[0.57,0.2]], "words": "lower right dot above"},
+      {"kind": "dot", "waypoints": [[0.43,0.2]], "words": "lower left dot"},
+      {"kind": "dot", "waypoints": [[0.5,0.06]], "words": "top dot, last"}
+     ],
+     "confidence": "high",
+     "sources": ["adab-kour", "wightwick-gaafar", "awde-samano"]
+    },
+    "initial": {
+     "body": "ba",
+     "pen_downs": 4,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.75,0.3],[0.8,0.72],[0.7,0.965],[0,1]], "words": "top of the tooth -> down to the baseline -> leave to the left"},
+      {"kind": "dot", "waypoints": [[0.82,0.2]], "words": "lower right dot above"},
+      {"kind": "dot", "waypoints": [[0.68,0.2]], "words": "lower left dot"},
+      {"kind": "dot", "waypoints": [[0.75,0.06]], "words": "top dot, last"}
+     ],
+     "confidence": "high",
+     "sources": ["adab-kour", "wightwick-gaafar"]
+    },
+    "medial": {
+     "body": "ba",
+     "pen_downs": 4,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[1,1],[0.6,0.965],[0.5,0.3],[0.5,0.93],[0,1]], "words": "enter from the right on the baseline -> up the tooth -> back down the same line -> leave to the left"},
+      {"kind": "dot", "waypoints": [[0.57,0.2]], "words": "lower right dot above"},
+      {"kind": "dot", "waypoints": [[0.43,0.2]], "words": "lower left dot"},
+      {"kind": "dot", "waypoints": [[0.5,0.06]], "words": "top dot, last"}
+     ],
+     "confidence": "high",
+     "sources": ["adab-kour", "wightwick-gaafar"]
+    },
+    "final": {
+     "body": "ba",
+     "pen_downs": 4,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[1,0.51],[0.9,0.44],[0.88,0.79],[0.6,1],[0.2,0.965],[0.02,0.72],[0,0.37]], "words": "enter from the right -> tiny rise -> down into the shallow bowl -> run left -> small rise at the left end"},
+      {"kind": "dot", "waypoints": [[0.57,0.2]], "words": "lower right dot above"},
+      {"kind": "dot", "waypoints": [[0.43,0.2]], "words": "lower left dot"},
+      {"kind": "dot", "waypoints": [[0.5,0.06]], "words": "top dot, last"}
+     ],
+     "confidence": "high",
+     "sources": ["adab-kour", "wightwick-gaafar", "awde-samano"]
+    }
+   }
+  },
+  "arab.noon": {
+   "glyph": "ن",
+   "forms": {
+    "isolated": {
+     "body": "nun",
+     "pen_downs": 2,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.95,0.37],[1,0.65],[0.85,0.895],[0.5,1],[0.15,0.895],[0,0.65],[0.08,0.37]], "words": "top right -> down -> round bowl under the baseline -> up to the top left"},
+      {"kind": "dot", "waypoints": [[0.5,0.12]], "words": "dot above, after the body"}
+     ],
+     "confidence": "high",
+     "sources": ["adab-kour", "wightwick-gaafar", "awde-samano"]
+    },
+    "initial": {
+     "body": "ba",
+     "pen_downs": 2,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.75,0.3],[0.8,0.72],[0.7,0.965],[0,1]], "words": "top of the tooth -> down to the baseline -> leave to the left"},
+      {"kind": "dot", "waypoints": [[0.75,0.12]], "words": "dot above, after the body"}
+     ],
+     "confidence": "high",
+     "sources": ["adab-kour", "wightwick-gaafar"]
+    },
+    "medial": {
+     "body": "ba",
+     "pen_downs": 2,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[1,1],[0.6,0.965],[0.5,0.3],[0.5,0.93],[0,1]], "words": "enter from the right on the baseline -> up the tooth -> back down the same line -> leave to the left"},
+      {"kind": "dot", "waypoints": [[0.5,0.12]], "words": "dot above, after the body"}
+     ],
+     "confidence": "high",
+     "sources": ["adab-kour", "wightwick-gaafar"]
+    },
+    "final": {
+     "body": "nun",
+     "pen_downs": 2,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[1,0.475],[0.85,0.44],[0.9,0.72],[0.7,0.944],[0.4,1],[0.1,0.86],[0,0.615],[0.1,0.37]], "words": "enter from the right -> down into the round bowl -> up to the top left"},
+      {"kind": "dot", "waypoints": [[0.5,0.12]], "words": "dot above, after the body"}
+     ],
+     "confidence": "high",
+     "sources": ["adab-kour", "wightwick-gaafar"]
+    }
+   }
+  },
+  "arab.yeh": {
+   "glyph": "ي",
+   "forms": {
+    "isolated": {
+     "body": "ya",
+     "pen_downs": 3,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[1,0.072],[0.7,0.086],[0.6,0.216],[0.85,0.36],[0.75,0.54],[0.4,0.648],[0.1,0.54],[0,0.324],[0.1,0.144]], "words": "top right -> short stroke left -> turn back right and down (an S bend) -> wide bowl to the left -> rise at the left end"},
+      {"kind": "dot", "waypoints": [[0.47,0.92]], "words": "first dot below (the right one; many writers make the pair one short dash)"},
+      {"kind": "dot", "waypoints": [[0.33,0.92]], "words": "second dot, to its left"}
+     ],
+     "confidence": "high",
+     "sources": ["adab-kour", "awde-samano", "wightwick-gaafar"]
+    },
+    "initial": {
+     "body": "ba",
+     "pen_downs": 3,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.75,0],[0.8,0.432],[0.7,0.684],[0,0.72]], "words": "top of the tooth -> down to the baseline -> leave to the left"},
+      {"kind": "dot", "waypoints": [[0.82,0.92]], "words": "first dot below (the right one; many writers make the pair one short dash)"},
+      {"kind": "dot", "waypoints": [[0.68,0.92]], "words": "second dot, to its left"}
+     ],
+     "confidence": "high",
+     "sources": ["adab-kour", "wightwick-gaafar"]
+    },
+    "medial": {
+     "body": "ba",
+     "pen_downs": 3,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[1,0.72],[0.6,0.684],[0.5,0],[0.5,0.648],[0,0.72]], "words": "enter from the right on the baseline -> up the tooth -> back down the same line -> leave to the left"},
+      {"kind": "dot", "waypoints": [[0.57,0.92]], "words": "first dot below (the right one; many writers make the pair one short dash)"},
+      {"kind": "dot", "waypoints": [[0.43,0.92]], "words": "second dot, to its left"}
+     ],
+     "confidence": "high",
+     "sources": ["adab-kour", "wightwick-gaafar"]
+    },
+    "final": {
+     "body": "ya",
+     "pen_downs": 3,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[1,0.288],[0.8,0.216],[0.65,0.288],[0.8,0.396],[0.7,0.576],[0.4,0.662],[0.1,0.562],[0,0.36],[0.1,0.18]], "words": "enter from the right -> S bend (left, back right, down) -> wide bowl to the left -> rise at the left end"},
+      {"kind": "dot", "waypoints": [[0.47,0.92]], "words": "first dot below (the right one; many writers make the pair one short dash)"},
+      {"kind": "dot", "waypoints": [[0.33,0.92]], "words": "second dot, to its left"}
+     ],
+     "confidence": "high",
+     "sources": ["adab-kour", "awde-samano", "wightwick-gaafar"]
+    }
+   }
+  },
+  "arab.dal": {
+   "glyph": "د",
+   "forms": {
+    "isolated": {
+     "body": "dal",
+     "pen_downs": 1,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.6,0],[0.95,0.6],[0.7,0.95],[0,0.9]], "words": "top -> down, leaning right -> turn at the baseline -> run left"}
+     ],
+     "confidence": "high",
+     "sources": ["adab-kour", "awde-samano", "wightwick-gaafar"]
+    },
+    "final": {
+     "body": "dal",
+     "pen_downs": 1,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[1,0.9],[0.75,0.85],[0.5,0],[0.72,0.6],[0.6,0.95],[0,0.9]], "words": "enter from the right on the baseline -> up to the top -> back down -> run left along the baseline"}
+     ],
+     "confidence": "high",
+     "sources": ["adab-kour", "awde-samano"]
+    }
+   }
+  },
+  "arab.thal": {
+   "glyph": "ذ",
+   "forms": {
+    "isolated": {
+     "body": "dal",
+     "pen_downs": 2,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.6,0.3],[0.95,0.72],[0.7,0.965],[0,0.93]], "words": "top -> down, leaning right -> turn at the baseline -> run left"},
+      {"kind": "dot", "waypoints": [[0.55,0.12]], "words": "dot above, after the body"}
+     ],
+     "confidence": "high",
+     "sources": ["adab-kour", "awde-samano", "wightwick-gaafar"]
+    },
+    "final": {
+     "body": "dal",
+     "pen_downs": 2,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[1,0.93],[0.75,0.895],[0.5,0.3],[0.72,0.72],[0.6,0.965],[0,0.93]], "words": "enter from the right on the baseline -> up to the top -> back down -> run left along the baseline"},
+      {"kind": "dot", "waypoints": [[0.5,0.12]], "words": "dot above, after the body"}
+     ],
+     "confidence": "high",
+     "sources": ["adab-kour", "awde-samano"]
+    }
+   }
+  },
+  "arab.reh": {
+   "glyph": "ر",
+   "forms": {
+    "isolated": {
+     "body": "ra",
+     "pen_downs": 1,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.95,0],[1,0.3],[0.8,0.7],[0.4,0.95],[0,1]], "words": "top right -> curve down-left under the baseline -> end at the bottom left"}
+     ],
+     "confidence": "high",
+     "sources": ["adab-kour", "wightwick-gaafar", "awde-samano"]
+    },
+    "final": {
+     "body": "ra",
+     "pen_downs": 1,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[1,0.2],[0.75,0.15],[0.78,0.45],[0.6,0.78],[0.3,0.95],[0,1]], "words": "enter from the right on the baseline -> tiny rise -> curve down-left under the baseline"}
+     ],
+     "confidence": "high",
+     "sources": ["adab-kour", "wightwick-gaafar"]
+    }
+   }
+  },
+  "arab.zain": {
+   "glyph": "ز",
+   "forms": {
+    "isolated": {
+     "body": "ra",
+     "pen_downs": 2,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.95,0.3],[1,0.51],[0.8,0.79],[0.4,0.965],[0,1]], "words": "top right -> curve down-left under the baseline -> end at the bottom left"},
+      {"kind": "dot", "waypoints": [[0.85,0.12]], "words": "dot above, after the body"}
+     ],
+     "confidence": "high",
+     "sources": ["adab-kour", "wightwick-gaafar", "awde-samano"]
+    },
+    "final": {
+     "body": "ra",
+     "pen_downs": 2,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[1,0.44],[0.75,0.405],[0.78,0.615],[0.6,0.846],[0.3,0.965],[0,1]], "words": "enter from the right on the baseline -> tiny rise -> curve down-left under the baseline"},
+      {"kind": "dot", "waypoints": [[0.75,0.12]], "words": "dot above, after the body"}
+     ],
+     "confidence": "high",
+     "sources": ["adab-kour", "wightwick-gaafar"]
+    }
+   }
+  },
+  "arab.waw": {
+   "glyph": "و",
+   "forms": {
+    "isolated": {
+     "body": "waw",
+     "pen_downs": 1,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.88,0.38],[0.6,0.38],[0.5,0.2],[0.7,0.02],[0.95,0.15],[0.92,0.5],[0.7,0.8],[0.35,0.97],[0,1]], "words": "right side of the head, where head and tail meet -> left along the underside of the head -> up and over the top (clockwise) -> down through the start -> tail sweeping down-left"}
+     ],
+     "confidence": "high",
+     "sources": ["adab-kour", "ghali"]
+    },
+    "final": {
+     "body": "waw",
+     "pen_downs": 1,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[1,0.4],[0.6,0.4],[0.5,0.2],[0.7,0.02],[0.92,0.15],[0.9,0.5],[0.7,0.8],[0.35,0.97],[0,1]], "words": "enter from the right on the baseline -> left under the head -> up and over the top (clockwise) -> down through the entry -> tail sweeping down-left"}
+     ],
+     "confidence": "high",
+     "sources": ["adab-kour", "ghali"]
+    }
+   }
+  },
+  "arab.jeem": {
+   "glyph": "ج",
+   "forms": {
+    "isolated": {
+     "body": "jim",
+     "pen_downs": 2,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.1,0.12],[0.5,0.03],[0.9,0.12],[0.45,0.32],[0.12,0.58],[0.05,0.8],[0.3,0.97],[0.65,0.98],[1,0.85]], "words": "top left -> right along the roof -> sharp turn back -> sweep down-left -> round the bottom -> finish to the right (bowl opening right)"},
+      {"kind": "dot", "waypoints": [[0.55,0.62]], "words": "dot inside the bowl, after the body"}
+     ],
+     "confidence": "high",
+     "sources": ["adab-kour", "wightwick-gaafar"]
+    },
+    "initial": {
+     "body": "jim",
+     "pen_downs": 2,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.15,0.108],[0.5,0.036],[1,0.144],[0.6,0.432],[0.3,0.648],[0,0.684]], "words": "top left -> right along the roof -> sharp turn back -> diagonal down-left to the baseline -> leave to the left"},
+      {"kind": "dot", "waypoints": [[0.5,0.92]], "words": "dot below, after the body"}
+     ],
+     "confidence": "high",
+     "sources": ["adab-kour", "wightwick-gaafar"]
+    },
+    "medial": {
+     "body": "jim",
+     "pen_downs": 3,
+     "body_pen_downs": 2,
+     "strokes": [
+      {"kind": "body", "waypoints": [[1,0.684],[0.45,0.684]], "words": "connector: enter from the right on the baseline and stop where the diagonal will land"},
+      {"kind": "body", "waypoints": [[0.1,0.108],[0.5,0.036],[0.95,0.144],[0.6,0.432],[0.4,0.662],[0,0.684]], "words": "top left -> right along the roof -> sharp turn back -> diagonal down-left through the end of the connector -> leave to the left"},
+      {"kind": "dot", "waypoints": [[0.5,0.92]], "words": "dot below, after the body"}
+     ],
+     "confidence": "medium",
+     "note": "Baseline join. The pen normally lifts between the two strokes (79-86% of ADAB writers). In stacked ligatures the previous letter instead runs straight into the top left of the roof.",
+     "sources": ["adab-kour", "wightwick-gaafar"]
+    },
+    "final": {
+     "body": "jim",
+     "pen_downs": 3,
+     "body_pen_downs": 2,
+     "strokes": [
+      {"kind": "body", "waypoints": [[1,0.3],[0.75,0.28]], "words": "connector: enter from the right and stop at the right end of the roof"},
+      {"kind": "body", "waypoints": [[0.1,0.1],[0.5,0.02],[0.9,0.12],[0.45,0.35],[0.1,0.6],[0.05,0.82],[0.3,0.97],[0.65,0.98],[1,0.85]], "words": "top left -> right along the roof -> sharp turn back -> sweep down-left -> round the bottom -> finish to the right"},
+      {"kind": "dot", "waypoints": [[0.55,0.62]], "words": "dot inside the bowl, after the body"}
+     ],
+     "confidence": "medium",
+     "note": "Baseline join; pen lift before the roof in 98-100% of ADAB samples (n=56).",
+     "sources": ["adab-kour", "wightwick-gaafar"]
+    }
+   }
+  },
+  "arab.hah": {
+   "glyph": "ح",
+   "forms": {
+    "isolated": {
+     "body": "jim",
+     "pen_downs": 1,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.1,0.12],[0.5,0.03],[0.9,0.12],[0.45,0.32],[0.12,0.58],[0.05,0.8],[0.3,0.97],[0.65,0.98],[1,0.85]], "words": "top left -> right along the roof -> sharp turn back -> sweep down-left -> round the bottom -> finish to the right (bowl opening right)"}
+     ],
+     "confidence": "high",
+     "sources": ["adab-kour", "wightwick-gaafar"]
+    },
+    "initial": {
+     "body": "jim",
+     "pen_downs": 1,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.15,0.15],[0.5,0.05],[1,0.2],[0.6,0.6],[0.3,0.9],[0,0.95]], "words": "top left -> right along the roof -> sharp turn back -> diagonal down-left to the baseline -> leave to the left"}
+     ],
+     "confidence": "high",
+     "sources": ["adab-kour", "wightwick-gaafar"]
+    },
+    "medial": {
+     "body": "jim",
+     "pen_downs": 2,
+     "body_pen_downs": 2,
+     "strokes": [
+      {"kind": "body", "waypoints": [[1,0.95],[0.45,0.95]], "words": "connector: enter from the right on the baseline and stop where the diagonal will land"},
+      {"kind": "body", "waypoints": [[0.1,0.15],[0.5,0.05],[0.95,0.2],[0.6,0.6],[0.4,0.92],[0,0.95]], "words": "top left -> right along the roof -> sharp turn back -> diagonal down-left through the end of the connector -> leave to the left"}
+     ],
+     "confidence": "medium",
+     "note": "Baseline join. The pen normally lifts between the two strokes (79-86% of ADAB writers). In stacked ligatures the previous letter instead runs straight into the top left of the roof.",
+     "sources": ["adab-kour", "wightwick-gaafar"]
+    },
+    "final": {
+     "body": "jim",
+     "pen_downs": 2,
+     "body_pen_downs": 2,
+     "strokes": [
+      {"kind": "body", "waypoints": [[1,0.3],[0.75,0.28]], "words": "connector: enter from the right and stop at the right end of the roof"},
+      {"kind": "body", "waypoints": [[0.1,0.1],[0.5,0.02],[0.9,0.12],[0.45,0.35],[0.1,0.6],[0.05,0.82],[0.3,0.97],[0.65,0.98],[1,0.85]], "words": "top left -> right along the roof -> sharp turn back -> sweep down-left -> round the bottom -> finish to the right"}
+     ],
+     "confidence": "medium",
+     "note": "Baseline join; pen lift before the roof in 98-100% of ADAB samples (n=56).",
+     "sources": ["adab-kour", "wightwick-gaafar"]
+    }
+   }
+  },
+  "arab.khah": {
+   "glyph": "خ",
+   "forms": {
+    "isolated": {
+     "body": "jim",
+     "pen_downs": 2,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.1,0.384],[0.5,0.321],[0.9,0.384],[0.45,0.524],[0.12,0.706],[0.05,0.86],[0.3,0.979],[0.65,0.986],[1,0.895]], "words": "top left -> right along the roof -> sharp turn back -> sweep down-left -> round the bottom -> finish to the right (bowl opening right)"},
+      {"kind": "dot", "waypoints": [[0.55,0.12]], "words": "dot above, after the body"}
+     ],
+     "confidence": "high",
+     "sources": ["adab-kour", "wightwick-gaafar"]
+    },
+    "initial": {
+     "body": "jim",
+     "pen_downs": 2,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.15,0.405],[0.5,0.335],[1,0.44],[0.6,0.72],[0.3,0.93],[0,0.965]], "words": "top left -> right along the roof -> sharp turn back -> diagonal down-left to the baseline -> leave to the left"},
+      {"kind": "dot", "waypoints": [[0.5,0.12]], "words": "dot above, after the body"}
+     ],
+     "confidence": "high",
+     "sources": ["adab-kour", "wightwick-gaafar"]
+    },
+    "medial": {
+     "body": "jim",
+     "pen_downs": 3,
+     "body_pen_downs": 2,
+     "strokes": [
+      {"kind": "body", "waypoints": [[1,0.965],[0.45,0.965]], "words": "connector: enter from the right on the baseline and stop where the diagonal will land"},
+      {"kind": "body", "waypoints": [[0.1,0.405],[0.5,0.335],[0.95,0.44],[0.6,0.72],[0.4,0.944],[0,0.965]], "words": "top left -> right along the roof -> sharp turn back -> diagonal down-left through the end of the connector -> leave to the left"},
+      {"kind": "dot", "waypoints": [[0.5,0.12]], "words": "dot above, after the body"}
+     ],
+     "confidence": "medium",
+     "note": "Baseline join. The pen normally lifts between the two strokes (79-86% of ADAB writers). In stacked ligatures the previous letter instead runs straight into the top left of the roof.",
+     "sources": ["adab-kour", "wightwick-gaafar"]
+    },
+    "final": {
+     "body": "jim",
+     "pen_downs": 3,
+     "body_pen_downs": 2,
+     "strokes": [
+      {"kind": "body", "waypoints": [[1,0.51],[0.75,0.496]], "words": "connector: enter from the right and stop at the right end of the roof"},
+      {"kind": "body", "waypoints": [[0.1,0.37],[0.5,0.314],[0.9,0.384],[0.45,0.545],[0.1,0.72],[0.05,0.874],[0.3,0.979],[0.65,0.986],[1,0.895]], "words": "top left -> right along the roof -> sharp turn back -> sweep down-left -> round the bottom -> finish to the right"},
+      {"kind": "dot", "waypoints": [[0.55,0.12]], "words": "dot above, after the body"}
+     ],
+     "confidence": "medium",
+     "note": "Baseline join; pen lift before the roof in 98-100% of ADAB samples (n=56).",
+     "sources": ["adab-kour", "wightwick-gaafar"]
+    }
+   }
+  },
+  "arab.seen": {
+   "glyph": "س",
+   "forms": {
+    "isolated": {
+     "body": "sin",
+     "pen_downs": 1,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[1,0.1],[0.95,0.4],[0.85,0.45],[0.8,0.15],[0.75,0.42],[0.65,0.45],[0.6,0.15],[0.58,0.5],[0.5,0.85],[0.3,1],[0.08,0.85],[0,0.5],[0.08,0.15]], "words": "top right -> first tooth down and up -> second tooth down and up -> third tooth -> down into the bowl -> sweep left -> rise at the left end"}
+     ],
+     "confidence": "high",
+     "sources": ["adab-kour", "wightwick-gaafar"]
+    },
+    "initial": {
+     "body": "sin",
+     "pen_downs": 1,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[1,0],[0.92,0.8],[0.75,0.9],[0.68,0.1],[0.6,0.85],[0.42,0.9],[0.35,0.1],[0.3,0.9],[0,1]], "words": "top right -> three teeth, each down and up -> leave to the left on the baseline"}
+     ],
+     "confidence": "high",
+     "sources": ["adab-kour", "wightwick-gaafar"]
+    },
+    "medial": {
+     "body": "sin",
+     "pen_downs": 1,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[1,1],[0.88,0.95],[0.82,0.05],[0.75,0.9],[0.6,0.92],[0.52,0.1],[0.45,0.9],[0.3,0.92],[0.22,0.1],[0.18,0.92],[0,1]], "words": "enter from the right on the baseline -> three teeth, each up and down -> leave to the left"}
+     ],
+     "confidence": "high",
+     "sources": ["adab-kour", "wightwick-gaafar"]
+    },
+    "final": {
+     "body": "sin",
+     "pen_downs": 1,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[1,0.45],[0.95,0.42],[0.92,0.12],[0.88,0.42],[0.8,0.45],[0.76,0.15],[0.72,0.42],[0.64,0.45],[0.6,0.15],[0.58,0.5],[0.5,0.85],[0.3,1],[0.08,0.85],[0,0.5],[0.08,0.15]], "words": "enter from the right -> three teeth -> down into the bowl -> sweep left -> rise at the left end"}
+     ],
+     "confidence": "high",
+     "sources": ["adab-kour", "wightwick-gaafar"]
+    }
+   }
+  },
+  "arab.sheen": {
+   "glyph": "ش",
+   "forms": {
+    "isolated": {
+     "body": "sin",
+     "pen_downs": 4,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[1,0.37],[0.95,0.58],[0.85,0.615],[0.8,0.405],[0.75,0.594],[0.65,0.615],[0.6,0.405],[0.58,0.65],[0.5,0.895],[0.3,1],[0.08,0.895],[0,0.65],[0.08,0.405]], "words": "top right -> first tooth down and up -> second tooth down and up -> third tooth -> down into the bowl -> sweep left -> rise at the left end"},
+      {"kind": "dot", "waypoints": [[0.87,0.2]], "words": "lower right dot above"},
+      {"kind": "dot", "waypoints": [[0.73,0.2]], "words": "lower left dot"},
+      {"kind": "dot", "waypoints": [[0.8,0.06]], "words": "top dot, last"}
+     ],
+     "confidence": "high",
+     "sources": ["adab-kour", "wightwick-gaafar"]
+    },
+    "initial": {
+     "body": "sin",
+     "pen_downs": 4,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[1,0.3],[0.92,0.86],[0.75,0.93],[0.68,0.37],[0.6,0.895],[0.42,0.93],[0.35,0.37],[0.3,0.93],[0,1]], "words": "top right -> three teeth, each down and up -> leave to the left on the baseline"},
+      {"kind": "dot", "waypoints": [[0.72,0.2]], "words": "lower right dot above"},
+      {"kind": "dot", "waypoints": [[0.58,0.2]], "words": "lower left dot"},
+      {"kind": "dot", "waypoints": [[0.65,0.06]], "words": "top dot, last"}
+     ],
+     "confidence": "high",
+     "sources": ["adab-kour", "wightwick-gaafar"]
+    },
+    "medial": {
+     "body": "sin",
+     "pen_downs": 4,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[1,1],[0.88,0.965],[0.82,0.335],[0.75,0.93],[0.6,0.944],[0.52,0.37],[0.45,0.93],[0.3,0.944],[0.22,0.37],[0.18,0.944],[0,1]], "words": "enter from the right on the baseline -> three teeth, each up and down -> leave to the left"},
+      {"kind": "dot", "waypoints": [[0.57,0.2]], "words": "lower right dot above"},
+      {"kind": "dot", "waypoints": [[0.43,0.2]], "words": "lower left dot"},
+      {"kind": "dot", "waypoints": [[0.5,0.06]], "words": "top dot, last"}
+     ],
+     "confidence": "high",
+     "sources": ["adab-kour", "wightwick-gaafar"]
+    },
+    "final": {
+     "body": "sin",
+     "pen_downs": 4,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[1,0.615],[0.95,0.594],[0.92,0.384],[0.88,0.594],[0.8,0.615],[0.76,0.405],[0.72,0.594],[0.64,0.615],[0.6,0.405],[0.58,0.65],[0.5,0.895],[0.3,1],[0.08,0.895],[0,0.65],[0.08,0.405]], "words": "enter from the right -> three teeth -> down into the bowl -> sweep left -> rise at the left end"},
+      {"kind": "dot", "waypoints": [[0.85,0.2]], "words": "lower right dot above"},
+      {"kind": "dot", "waypoints": [[0.71,0.2]], "words": "lower left dot"},
+      {"kind": "dot", "waypoints": [[0.78,0.06]], "words": "top dot, last"}
+     ],
+     "confidence": "high",
+     "sources": ["adab-kour", "wightwick-gaafar"]
+    }
+   }
+  },
+  "arab.sad": {
+   "glyph": "ص",
+   "forms": {
+    "isolated": {
+     "body": "sad",
+     "pen_downs": 1,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.55,0.45],[0.7,0.1],[0.9,0.05],[1,0.25],[0.9,0.42],[0.55,0.45],[0.5,0.25],[0.48,0.5],[0.42,0.85],[0.25,1],[0.06,0.85],[0,0.5],[0.07,0.15]], "words": "left end of the loop, on the baseline in the middle of the letter -> up and right over the top (clockwise) -> back left along the baseline to the start -> small tooth -> down into the bowl -> sweep left -> rise at the left end"}
+     ],
+     "confidence": "high",
+     "sources": ["adab-kour", "wightwick-gaafar", "awde-samano"]
+    },
+    "initial": {
+     "body": "sad",
+     "pen_downs": 1,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.3,0.95],[0.5,0.3],[0.75,0.05],[1,0.4],[0.85,0.9],[0.3,0.95],[0.22,0.5],[0.18,0.95],[0,1]], "words": "left end of the loop on the baseline -> up and right over the top (clockwise) -> back left along the baseline -> small tooth -> leave to the left"}
+     ],
+     "confidence": "high",
+     "sources": ["adab-kour", "wightwick-gaafar", "awde-samano"]
+    },
+    "medial": {
+     "body": "sad",
+     "pen_downs": 1,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[1,1],[0.3,0.95],[0.5,0.3],[0.75,0.05],[0.95,0.45],[0.85,0.9],[0.3,0.95],[0.22,0.5],[0.18,0.95],[0,1]], "words": "enter from the right along the baseline, under the loop to its left end -> up and right over the top (clockwise) -> down to the baseline -> back left -> small tooth -> leave to the left"}
+     ],
+     "confidence": "high",
+     "note": "The bottom of the loop is drawn twice. 74% of ADAB writers lift before the loop instead of running under it.",
+     "sources": ["adab-kour", "wightwick-gaafar", "awde-samano"]
+    },
+    "final": {
+     "body": "sad",
+     "pen_downs": 1,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[1,0.45],[0.6,0.45],[0.7,0.12],[0.85,0.05],[0.97,0.25],[0.9,0.42],[0.6,0.45],[0.52,0.25],[0.5,0.5],[0.42,0.85],[0.25,1],[0.06,0.85],[0,0.5],[0.07,0.15]], "words": "enter from the right along the baseline to the left end of the loop -> up and right over the top (clockwise) -> back left along the baseline -> small tooth -> bowl -> sweep left -> rise at the left end"}
+     ],
+     "confidence": "high",
+     "sources": ["adab-kour", "wightwick-gaafar", "awde-samano"]
+    }
+   }
+  },
+  "arab.dad": {
+   "glyph": "ض",
+   "forms": {
+    "isolated": {
+     "body": "sad",
+     "pen_downs": 2,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.55,0.615],[0.7,0.37],[0.9,0.335],[1,0.475],[0.9,0.594],[0.55,0.615],[0.5,0.475],[0.48,0.65],[0.42,0.895],[0.25,1],[0.06,0.895],[0,0.65],[0.07,0.405]], "words": "left end of the loop, on the baseline in the middle of the letter -> up and right over the top (clockwise) -> back left along the baseline to the start -> small tooth -> down into the bowl -> sweep left -> rise at the left end"},
+      {"kind": "dot", "waypoints": [[0.8,0.12]], "words": "dot above, after the body"}
+     ],
+     "confidence": "high",
+     "sources": ["adab-kour", "wightwick-gaafar", "awde-samano"]
+    },
+    "initial": {
+     "body": "sad",
+     "pen_downs": 2,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.3,0.965],[0.5,0.51],[0.75,0.335],[1,0.58],[0.85,0.93],[0.3,0.965],[0.22,0.65],[0.18,0.965],[0,1]], "words": "left end of the loop on the baseline -> up and right over the top (clockwise) -> back left along the baseline -> small tooth -> leave to the left"},
+      {"kind": "dot", "waypoints": [[0.7,0.12]], "words": "dot above, after the body"}
+     ],
+     "confidence": "high",
+     "sources": ["adab-kour", "wightwick-gaafar", "awde-samano"]
+    },
+    "medial": {
+     "body": "sad",
+     "pen_downs": 2,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[1,1],[0.3,0.965],[0.5,0.51],[0.75,0.335],[0.95,0.615],[0.85,0.93],[0.3,0.965],[0.22,0.65],[0.18,0.965],[0,1]], "words": "enter from the right along the baseline, under the loop to its left end -> up and right over the top (clockwise) -> down to the baseline -> back left -> small tooth -> leave to the left"},
+      {"kind": "dot", "waypoints": [[0.7,0.12]], "words": "dot above, after the body"}
+     ],
+     "confidence": "high",
+     "note": "The bottom of the loop is drawn twice. 74% of ADAB writers lift before the loop instead of running under it.",
+     "sources": ["adab-kour", "wightwick-gaafar", "awde-samano"]
+    },
+    "final": {
+     "body": "sad",
+     "pen_downs": 2,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[1,0.615],[0.6,0.615],[0.7,0.384],[0.85,0.335],[0.97,0.475],[0.9,0.594],[0.6,0.615],[0.52,0.475],[0.5,0.65],[0.42,0.895],[0.25,1],[0.06,0.895],[0,0.65],[0.07,0.405]], "words": "enter from the right along the baseline to the left end of the loop -> up and right over the top (clockwise) -> back left along the baseline -> small tooth -> bowl -> sweep left -> rise at the left end"},
+      {"kind": "dot", "waypoints": [[0.8,0.12]], "words": "dot above, after the body"}
+     ],
+     "confidence": "high",
+     "sources": ["adab-kour", "wightwick-gaafar", "awde-samano"]
+    }
+   }
+  },
+  "arab.tah": {
+   "glyph": "ط",
+   "forms": {
+    "isolated": {
+     "body": "ta",
+     "pen_downs": 2,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.25,0.98],[0.45,0.72],[0.75,0.58],[1,0.75],[0.85,0.95],[0.4,1],[0,0.97]], "words": "left end of the loop on the baseline -> up and right over the top (clockwise) -> back left along the baseline -> end at the left"},
+      {"kind": "late", "waypoints": [[0.28,0],[0.3,0.95]], "words": "stem: from the top straight down onto the left part of the loop (written after the loop; in a word, after the piece or the whole word)"}
+     ],
+     "confidence": "high",
+     "sources": ["adab-kour", "wightwick-gaafar", "awde-samano"]
+    },
+    "initial": {
+     "body": "ta",
+     "pen_downs": 2,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.3,0.98],[0.5,0.72],[0.78,0.58],[1,0.75],[0.85,0.95],[0.3,0.98],[0,1]], "words": "left end of the loop on the baseline -> up and right over the top (clockwise) -> back left along the baseline -> leave to the left"},
+      {"kind": "late", "waypoints": [[0.33,0],[0.35,0.95]], "words": "stem: from the top straight down onto the left part of the loop (written after the loop; in a word, after the piece or the whole word)"}
+     ],
+     "confidence": "high",
+     "sources": ["adab-kour", "wightwick-gaafar", "awde-samano"]
+    },
+    "medial": {
+     "body": "ta",
+     "pen_downs": 2,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[1,1],[0.3,0.98],[0.5,0.72],[0.78,0.58],[0.97,0.75],[0.85,0.95],[0.3,0.98],[0,1]], "words": "enter from the right along the baseline to the left end of the loop -> up and right over the top (clockwise) -> back to the baseline -> leave to the left"},
+      {"kind": "late", "waypoints": [[0.33,0],[0.35,0.95]], "words": "stem: from the top straight down onto the left part of the loop (written after the loop; in a word, after the piece or the whole word)"}
+     ],
+     "confidence": "high",
+     "sources": ["adab-kour", "wightwick-gaafar", "awde-samano"]
+    },
+    "final": {
+     "body": "ta",
+     "pen_downs": 2,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[1,1],[0.25,0.98],[0.45,0.72],[0.75,0.58],[0.97,0.75],[0.85,0.95],[0.25,0.98],[0,0.97]], "words": "enter from the right along the baseline to the left end of the loop -> up and right over the top (clockwise) -> back left along the baseline -> end at the left"},
+      {"kind": "late", "waypoints": [[0.28,0],[0.3,0.95]], "words": "stem: from the top straight down onto the left part of the loop (written after the loop; in a word, after the piece or the whole word)"}
+     ],
+     "confidence": "high",
+     "sources": ["adab-kour", "wightwick-gaafar", "awde-samano"]
+    }
+   }
+  },
+  "arab.zah": {
+   "glyph": "ظ",
+   "forms": {
+    "isolated": {
+     "body": "ta",
+     "pen_downs": 3,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.25,0.98],[0.45,0.72],[0.75,0.58],[1,0.75],[0.85,0.95],[0.4,1],[0,0.97]], "words": "left end of the loop on the baseline -> up and right over the top (clockwise) -> back left along the baseline -> end at the left"},
+      {"kind": "late", "waypoints": [[0.28,0],[0.3,0.95]], "words": "stem: from the top straight down onto the left part of the loop (written after the loop; in a word, after the piece or the whole word)"},
+      {"kind": "dot", "waypoints": [[0.65,0.35]], "words": "dot above the loop, right of the stem, after the body and the stem"}
+     ],
+     "confidence": "high",
+     "sources": ["adab-kour", "wightwick-gaafar", "awde-samano"]
+    },
+    "initial": {
+     "body": "ta",
+     "pen_downs": 3,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.3,0.98],[0.5,0.72],[0.78,0.58],[1,0.75],[0.85,0.95],[0.3,0.98],[0,1]], "words": "left end of the loop on the baseline -> up and right over the top (clockwise) -> back left along the baseline -> leave to the left"},
+      {"kind": "late", "waypoints": [[0.33,0],[0.35,0.95]], "words": "stem: from the top straight down onto the left part of the loop (written after the loop; in a word, after the piece or the whole word)"},
+      {"kind": "dot", "waypoints": [[0.68,0.35]], "words": "dot above the loop, right of the stem, after the body and the stem"}
+     ],
+     "confidence": "high",
+     "sources": ["adab-kour", "wightwick-gaafar", "awde-samano"]
+    },
+    "medial": {
+     "body": "ta",
+     "pen_downs": 3,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[1,1],[0.3,0.98],[0.5,0.72],[0.78,0.58],[0.97,0.75],[0.85,0.95],[0.3,0.98],[0,1]], "words": "enter from the right along the baseline to the left end of the loop -> up and right over the top (clockwise) -> back to the baseline -> leave to the left"},
+      {"kind": "late", "waypoints": [[0.33,0],[0.35,0.95]], "words": "stem: from the top straight down onto the left part of the loop (written after the loop; in a word, after the piece or the whole word)"},
+      {"kind": "dot", "waypoints": [[0.68,0.35]], "words": "dot above the loop, right of the stem, after the body and the stem"}
+     ],
+     "confidence": "high",
+     "sources": ["adab-kour", "wightwick-gaafar", "awde-samano"]
+    },
+    "final": {
+     "body": "ta",
+     "pen_downs": 3,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[1,1],[0.25,0.98],[0.45,0.72],[0.75,0.58],[0.97,0.75],[0.85,0.95],[0.25,0.98],[0,0.97]], "words": "enter from the right along the baseline to the left end of the loop -> up and right over the top (clockwise) -> back left along the baseline -> end at the left"},
+      {"kind": "late", "waypoints": [[0.28,0],[0.3,0.95]], "words": "stem: from the top straight down onto the left part of the loop (written after the loop; in a word, after the piece or the whole word)"},
+      {"kind": "dot", "waypoints": [[0.65,0.35]], "words": "dot above the loop, right of the stem, after the body and the stem"}
+     ],
+     "confidence": "high",
+     "sources": ["adab-kour", "wightwick-gaafar", "awde-samano"]
+    }
+   }
+  },
+  "arab.ain": {
+   "glyph": "ع",
+   "forms": {
+    "isolated": {
+     "body": "ayn",
+     "pen_downs": 1,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.75,0.08],[0.5,0],[0.28,0.12],[0.3,0.3],[0.6,0.38],[0.3,0.45],[0.08,0.62],[0.05,0.82],[0.3,0.97],[0.65,0.98],[1,0.85]], "words": "top right tip of the small head -> left over the top -> down -> right to close the 'c' -> turn back and sweep down-left -> round the big bowl -> finish to the right"}
+     ],
+     "confidence": "high",
+     "note": "One stroke for 25 of 26 ADAB writers. Awde and Samano teach two strokes (head, then tail).",
+     "sources": ["adab-kour", "wightwick-gaafar", "awde-samano"]
+    },
+    "initial": {
+     "body": "ayn",
+     "pen_downs": 1,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.85,0.05],[0.5,0],[0.3,0.2],[0.4,0.5],[0.95,0.6],[0.5,0.85],[0,1]], "words": "top right tip -> left over the top -> down -> right along the foot of the 'c' -> turn back -> left along the baseline -> leave to the left"}
+     ],
+     "confidence": "high",
+     "sources": ["adab-kour", "wightwick-gaafar", "awde-samano"]
+    },
+    "medial": {
+     "body": "ayn",
+     "pen_downs": 1,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[1,0.95],[0.7,0.9],[0.25,0.1],[0.8,0.1],[0.45,0.6],[0.25,0.9],[0,0.95]], "words": "enter from the right on the baseline -> rise to the top left corner -> right across the flat top -> turn back -> down-left across the entry line to the baseline -> leave to the left (a small closed triangle)"}
+     ],
+     "confidence": "high",
+     "sources": ["adab-kour", "wightwick-gaafar", "awde-samano"]
+    },
+    "final": {
+     "body": "ayn",
+     "pen_downs": 1,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[1,0.32],[0.75,0.3],[0.35,0.03],[0.75,0.03],[0.45,0.28],[0.12,0.55],[0.05,0.8],[0.3,0.97],[0.65,0.98],[1,0.85]], "words": "enter from the right -> rise to the top left corner -> right across the flat top -> turn back -> sweep down-left -> round the big bowl -> finish to the right"}
+     ],
+     "confidence": "medium",
+     "sources": ["adab-kour", "wightwick-gaafar", "awde-samano"]
+    }
+   }
+  },
+  "arab.ghain": {
+   "glyph": "غ",
+   "forms": {
+    "isolated": {
+     "body": "ayn",
+     "pen_downs": 2,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.75,0.356],[0.5,0.3],[0.28,0.384],[0.3,0.51],[0.6,0.566],[0.3,0.615],[0.08,0.734],[0.05,0.874],[0.3,0.979],[0.65,0.986],[1,0.895]], "words": "top right tip of the small head -> left over the top -> down -> right to close the 'c' -> turn back and sweep down-left -> round the big bowl -> finish to the right"},
+      {"kind": "dot", "waypoints": [[0.5,0.12]], "words": "dot above, after the body"}
+     ],
+     "confidence": "high",
+     "note": "One stroke for 25 of 26 ADAB writers. Awde and Samano teach two strokes (head, then tail).",
+     "sources": ["adab-kour", "wightwick-gaafar", "awde-samano"]
+    },
+    "initial": {
+     "body": "ayn",
+     "pen_downs": 2,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.85,0.335],[0.5,0.3],[0.3,0.44],[0.4,0.65],[0.95,0.72],[0.5,0.895],[0,1]], "words": "top right tip -> left over the top -> down -> right along the foot of the 'c' -> turn back -> left along the baseline -> leave to the left"},
+      {"kind": "dot", "waypoints": [[0.5,0.12]], "words": "dot above, after the body"}
+     ],
+     "confidence": "high",
+     "sources": ["adab-kour", "wightwick-gaafar", "awde-samano"]
+    },
+    "medial": {
+     "body": "ayn",
+     "pen_downs": 2,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[1,0.965],[0.7,0.93],[0.25,0.37],[0.8,0.37],[0.45,0.72],[0.25,0.93],[0,0.965]], "words": "enter from the right on the baseline -> rise to the top left corner -> right across the flat top -> turn back -> down-left across the entry line to the baseline -> leave to the left (a small closed triangle)"},
+      {"kind": "dot", "waypoints": [[0.5,0.12]], "words": "dot above, after the body"}
+     ],
+     "confidence": "high",
+     "sources": ["adab-kour", "wightwick-gaafar", "awde-samano"]
+    },
+    "final": {
+     "body": "ayn",
+     "pen_downs": 2,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[1,0.524],[0.75,0.51],[0.35,0.321],[0.75,0.321],[0.45,0.496],[0.12,0.685],[0.05,0.86],[0.3,0.979],[0.65,0.986],[1,0.895]], "words": "enter from the right -> rise to the top left corner -> right across the flat top -> turn back -> sweep down-left -> round the big bowl -> finish to the right"},
+      {"kind": "dot", "waypoints": [[0.5,0.12]], "words": "dot above, after the body"}
+     ],
+     "confidence": "medium",
+     "sources": ["adab-kour", "wightwick-gaafar", "awde-samano"]
+    }
+   }
+  },
+  "arab.feh": {
+   "glyph": "ف",
+   "forms": {
+    "isolated": {
+     "body": "fa",
+     "pen_downs": 2,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.95,0.615],[0.8,0.65],[0.7,0.51],[0.8,0.335],[0.95,0.44],[0.95,0.615],[0.93,0.825],[0.7,0.979],[0.3,1],[0.05,0.895],[0,0.65],[0.06,0.51]], "words": "right of the head, where head and body meet -> left under the head -> up and over the top (clockwise) -> down through the start -> onto the baseline -> long shallow run left -> rise at the left end"},
+      {"kind": "dot", "waypoints": [[0.82,0.12]], "words": "dot above, after the body"}
+     ],
+     "confidence": "medium",
+     "sources": ["adab-kour"]
+    },
+    "initial": {
+     "body": "fa",
+     "pen_downs": 2,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[1,0.685],[0.75,0.72],[0.6,0.545],[0.75,0.335],[0.95,0.475],[0.98,0.685],[0.85,0.93],[0,1]], "words": "right of the head -> left under the head -> up and over the top (clockwise) -> down to the baseline -> leave to the left"},
+      {"kind": "dot", "waypoints": [[0.78,0.12]], "words": "dot above, after the body"}
+     ],
+     "confidence": "medium",
+     "sources": ["adab-kour"]
+    },
+    "medial": {
+     "body": "fa",
+     "pen_downs": 2,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[1,1],[0.7,0.965],[0.42,0.72],[0.4,0.44],[0.55,0.321],[0.7,0.475],[0.65,0.79],[0.5,0.965],[0,1]], "words": "enter from the right on the baseline -> up the left side of the head -> right over the top (clockwise) -> down the right side to the baseline -> leave to the left"},
+      {"kind": "dot", "waypoints": [[0.55,0.12]], "words": "dot above, after the body"}
+     ],
+     "confidence": "medium",
+     "sources": ["adab-kour"]
+    },
+    "final": {
+     "body": "fa",
+     "pen_downs": 2,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[1,0.685],[0.85,0.685],[0.7,0.545],[0.72,0.37],[0.85,0.321],[0.93,0.475],[0.9,0.72],[0.7,0.965],[0.3,1],[0.05,0.895],[0,0.65],[0.06,0.51]], "words": "enter from the right -> left under the head -> up and over the top (clockwise) -> down onto the baseline -> long shallow run left -> rise at the left end"},
+      {"kind": "dot", "waypoints": [[0.82,0.12]], "words": "dot above, after the body"}
+     ],
+     "confidence": "medium",
+     "sources": ["adab-kour"]
+    }
+   }
+  },
+  "arab.qaf": {
+   "glyph": "ق",
+   "forms": {
+    "isolated": {
+     "body": "qaf",
+     "pen_downs": 3,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.92,0.51],[0.75,0.524],[0.65,0.426],[0.78,0.321],[0.95,0.384],[0.95,0.524],[1,0.72],[0.85,0.916],[0.5,1],[0.15,0.916],[0,0.72],[0.08,0.51]], "words": "right of the head, where head and tail meet -> left under the head -> up and over the top (clockwise) -> down through the start -> deep round bowl under the baseline -> up to the top left"},
+      {"kind": "dot", "waypoints": [[0.89,0.12]], "words": "first dot above (the right one; many writers make the pair one short dash)"},
+      {"kind": "dot", "waypoints": [[0.75,0.12]], "words": "second dot, to its left"}
+     ],
+     "confidence": "medium",
+     "sources": ["adab-kour"]
+    },
+    "initial": {
+     "body": "fa",
+     "pen_downs": 3,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[1,0.685],[0.75,0.72],[0.6,0.545],[0.75,0.335],[0.95,0.475],[0.98,0.685],[0.85,0.93],[0,1]], "words": "right of the head -> left under the head -> up and over the top (clockwise) -> down to the baseline -> leave to the left"},
+      {"kind": "dot", "waypoints": [[0.85,0.12]], "words": "first dot above (the right one; many writers make the pair one short dash)"},
+      {"kind": "dot", "waypoints": [[0.71,0.12]], "words": "second dot, to its left"}
+     ],
+     "confidence": "medium",
+     "sources": ["adab-kour"]
+    },
+    "medial": {
+     "body": "fa",
+     "pen_downs": 3,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[1,1],[0.7,0.965],[0.42,0.72],[0.4,0.44],[0.55,0.321],[0.7,0.475],[0.65,0.79],[0.5,0.965],[0,1]], "words": "enter from the right on the baseline -> up the left side of the head -> right over the top (clockwise) -> down the right side to the baseline -> leave to the left"},
+      {"kind": "dot", "waypoints": [[0.62,0.12]], "words": "first dot above (the right one; many writers make the pair one short dash)"},
+      {"kind": "dot", "waypoints": [[0.48,0.12]], "words": "second dot, to its left"}
+     ],
+     "confidence": "medium",
+     "sources": ["adab-kour"]
+    },
+    "final": {
+     "body": "qaf",
+     "pen_downs": 3,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[1,0.545],[0.8,0.545],[0.68,0.44],[0.78,0.335],[0.93,0.384],[0.95,0.545],[0.98,0.72],[0.85,0.916],[0.5,1],[0.15,0.916],[0,0.72],[0.08,0.51]], "words": "enter from the right -> left under the head -> up and over the top (clockwise) -> down -> deep round bowl under the baseline -> up to the top left"},
+      {"kind": "dot", "waypoints": [[0.89,0.12]], "words": "first dot above (the right one; many writers make the pair one short dash)"},
+      {"kind": "dot", "waypoints": [[0.75,0.12]], "words": "second dot, to its left"}
+     ],
+     "confidence": "medium",
+     "sources": ["adab-kour"]
+    }
+   }
+  },
+  "arab.kaf": {
+   "glyph": "ك",
+   "forms": {
+    "isolated": {
+     "body": "kaf",
+     "pen_downs": 2,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.95,0],[0.97,0.8],[0.8,0.97],[0.2,1],[0.02,0.85],[0,0.6]], "words": "top right -> straight down to the baseline -> turn -> run left along the baseline -> small rise at the left end"},
+      {"kind": "mark", "waypoints": [[0.6,0.35],[0.45,0.4],[0.55,0.55],[0.4,0.65]], "words": "small hamza-like mark inside the letter: its top right -> round to the left and down -> short tail to the lower left (written after the body)"}
+     ],
+     "confidence": "medium",
+     "note": "No isolated or final kaf in the ADAB sample. Body path by analogy with lam; the order (body, then mark) follows the textbooks' general rule.",
+     "sources": ["awde-samano", "ghali", "wightwick-gaafar", "background"]
+    },
+    "initial": {
+     "body": "kaf",
+     "pen_downs": 2,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.3,0.45],[0.8,0.92],[0.7,1],[0,1]], "words": "top of the stem (the upper left corner) -> down-right to the baseline -> turn -> leave to the left"},
+      {"kind": "late", "waypoints": [[0.95,0],[0.3,0.45]], "words": "top slanted stroke: from its upper right tip down-left to the top of the stem (written last; in a word, after the piece or the whole word)"}
+     ],
+     "confidence": "medium",
+     "note": "Order (body, then top stroke) is taught by three textbooks. About half of ADAB writers instead write one zigzag stroke starting at the tip of the top stroke. Those who add it separately draw it downward and upward about equally often.",
+     "sources": ["adab-kour", "wightwick-gaafar", "awde-samano", "ghali"]
+    },
+    "medial": {
+     "body": "kaf",
+     "pen_downs": 2,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[1,1],[0.75,0.97],[0.3,0.45],[0.72,0.95],[0,1]], "words": "enter from the right on the baseline -> up-left along the stem to its top -> back down the same line -> leave to the left"},
+      {"kind": "late", "waypoints": [[0.95,0],[0.3,0.45]], "words": "top slanted stroke: from its upper right tip down-left to the top of the stem (written last; in a word, after the piece or the whole word)"}
+     ],
+     "confidence": "medium",
+     "note": "Same variation as the initial form.",
+     "sources": ["adab-kour", "wightwick-gaafar", "awde-samano", "ghali"]
+    },
+    "final": {
+     "body": "kaf",
+     "pen_downs": 2,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[1,1],[0.92,0.97],[0.9,0],[0.9,0.85],[0.75,0.98],[0.2,1],[0.02,0.85],[0,0.6]], "words": "enter from the right on the baseline -> up to the top -> back down the same line -> run left along the baseline -> small rise at the left end"},
+      {"kind": "mark", "waypoints": [[0.55,0.4],[0.4,0.45],[0.5,0.6],[0.35,0.7]], "words": "small hamza-like mark inside the letter: its top right -> round to the left and down -> short tail to the lower left (written after the body)"}
+     ],
+     "confidence": "medium",
+     "note": "No pen data. By analogy with final lam.",
+     "sources": ["awde-samano", "ghali", "wightwick-gaafar", "background"]
+    }
+   }
+  },
+  "arab.lam": {
+   "glyph": "ل",
+   "forms": {
+    "isolated": {
+     "body": "lam",
+     "pen_downs": 1,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.85,0],[0.88,0.6],[0.8,0.85],[0.5,1],[0.15,0.9],[0,0.65],[0.05,0.45]], "words": "top -> straight down below the baseline -> curve left into a round hook -> rise at the left end"}
+     ],
+     "confidence": "high",
+     "sources": ["adab-kour", "awde-samano", "wightwick-gaafar"]
+    },
+    "initial": {
+     "body": "lam",
+     "pen_downs": 1,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.6,0],[0.65,0.85],[0.5,0.98],[0,1]], "words": "top -> straight down to the baseline -> leave to the left"}
+     ],
+     "confidence": "high",
+     "sources": ["adab-kour", "awde-samano"]
+    },
+    "medial": {
+     "body": "lam",
+     "pen_downs": 1,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[1,1],[0.6,0.97],[0.5,0],[0.52,0.9],[0,1]], "words": "enter from the right on the baseline -> up to the top -> back down the same line -> leave to the left"}
+     ],
+     "confidence": "high",
+     "sources": ["adab-kour", "wightwick-gaafar", "awde-samano"]
+    },
+    "final": {
+     "body": "lam",
+     "pen_downs": 1,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[1,0.62],[0.9,0.6],[0.85,0],[0.87,0.62],[0.8,0.85],[0.5,1],[0.15,0.9],[0,0.65],[0.05,0.45]], "words": "enter from the right on the baseline -> up to the top -> back down the same line -> below the baseline -> round hook to the left -> rise at the left end"}
+     ],
+     "confidence": "high",
+     "sources": ["adab-kour", "wightwick-gaafar", "awde-samano"]
+    }
+   }
+  },
+  "arab.meem": {
+   "glyph": "م",
+   "forms": {
+    "isolated": {
+     "body": "mim",
+     "pen_downs": 1,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.55,0.3],[0.65,0.08],[0.85,0.02],[1,0.18],[0.85,0.32],[0.55,0.3],[0.3,0.3],[0.22,0.5],[0.2,1]], "words": "lower left of the head, on the line -> up and right over the top (clockwise) -> back left under the head -> a short way further left -> turn down into the straight tail"}
+     ],
+     "confidence": "medium",
+     "note": "Disagreement on the direction of the head: clockwise (Wightwick and Gaafar; 73% of ADAB writers) or counter-clockwise (Ghali; 27% of ADAB writers).",
+     "sources": ["adab-kour", "wightwick-gaafar", "ghali"]
+    },
+    "initial": {
+     "body": "mim",
+     "pen_downs": 1,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.45,0.9],[0.55,0.4],[0.8,0.15],[1,0.5],[0.8,0.92],[0.45,0.95],[0,1]], "words": "left of the head, on the baseline -> up and right over the top (clockwise) -> back left under the head -> leave to the left"}
+     ],
+     "confidence": "medium",
+     "note": "Same disagreement as the isolated form (78% clockwise in ADAB).",
+     "sources": ["adab-kour", "wightwick-gaafar", "ghali"]
+    },
+    "medial": {
+     "body": "mim",
+     "pen_downs": 1,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[1,0.9],[0.65,0.9],[0.4,0.85],[0.35,0.4],[0.5,0.1],[0.65,0.4],[0.6,0.85],[0,0.9]], "words": "enter from the right on the baseline to the left side of the loop -> up -> right over the top (clockwise) -> down the right side to the baseline -> leave to the left"}
+     ],
+     "confidence": "low",
+     "note": "ADAB handwriting puts the loop on the line and turns it clockwise (75%); half of the writers lift before it. Amiri's medial mim is a bead hanging at or under the line, and no opened source says how a naskh writer traces it. Needs a writer's decision.",
+     "sources": ["adab-kour"]
+    },
+    "final": {
+     "body": "mim",
+     "pen_downs": 1,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[1,0.3],[0.7,0.3],[0.5,0.28],[0.45,0.12],[0.58,0.02],[0.7,0.12],[0.65,0.28],[0.35,0.3],[0.25,0.5],[0.22,1]], "words": "enter from the right -> small loop (up, right over the top, down: clockwise) -> a short way left -> turn down into the straight tail"}
+     ],
+     "confidence": "low",
+     "note": "Loop as in the medial form (65% clockwise in ADAB, n=133), then the tail. Same doubt as the medial form.",
+     "sources": ["adab-kour"]
+    }
+   }
+  },
+  "arab.heh": {
+   "glyph": "ه",
+   "forms": {
+    "isolated": {
+     "body": "ha",
+     "pen_downs": 1,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.55,0],[0.2,0.25],[0.05,0.6],[0.3,0.95],[0.7,0.95],[0.95,0.6],[0.8,0.2],[0.55,0]], "words": "top -> down the left side -> round the bottom -> up the right side -> close at the top (counter-clockwise)"}
+     ],
+     "confidence": "low",
+     "note": "Direction disputed: 66% of ADAB writers (n=749, mostly ta marbuta) go counter-clockwise from the top, as drawn here; Wightwick and Gaafar teach clockwise.",
+     "sources": ["adab-kour", "wightwick-gaafar"]
+    },
+    "initial": {
+     "body": "ha",
+     "pen_downs": 1,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.2,0.15],[0.6,0],[0.95,0.3],[0.9,0.8],[0.5,0.98],[0.25,0.75],[0.45,0.45],[0.65,0.7],[0.4,0.98],[0,1]], "words": "top left -> right over the top and down the right side (a large backwards C) -> left along the baseline -> curl up and round inside the C -> back to the baseline -> leave to the left"}
+     ],
+     "confidence": "low",
+     "note": "Path as described by Wightwick and Gaafar. ADAB writers vary widely (n=209; 73% turn clockwise overall, start points scattered).",
+     "sources": ["wightwick-gaafar", "adab-kour"]
+    },
+    "medial": {
+     "body": "ha",
+     "pen_downs": 1,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[1,0.5],[0.6,0.5],[0.4,0.1],[0.65,0.05],[0.5,0.5],[0.35,0.9],[0.6,0.95],[0.5,0.5],[0,0.5]], "words": "enter from the right on the baseline -> upper loop (up, round, back to the crossing) -> lower loop under the line (down, round, back up to the crossing) -> leave to the left"}
+     ],
+     "confidence": "low",
+     "note": "Not resolved. The naskh print form is a bow with one loop above and one below the line; the path given is background knowledge only. ADAB writers use other handwritten shapes and half of them lift the pen.",
+     "sources": ["background", "adab-kour"]
+    },
+    "final": {
+     "body": "ha",
+     "pen_downs": 1,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[1,0.9],[0.85,0.85],[0.75,0.4],[0.7,0],[0.4,0.15],[0.05,0.55],[0.2,0.9],[0.55,0.95],[0.78,0.75]], "words": "enter from the right on the baseline -> up the short stem to the top -> left over the top -> down the left side -> back right along the bottom to close at the foot of the stem"}
+     ],
+     "confidence": "medium",
+     "note": "From ADAB (n=2688, nearly all ta marbuta): 67% turn this way. Wightwick and Gaafar also show a second, open handwritten form.",
+     "sources": ["adab-kour"]
+    }
+   }
+  },
+  "arab.hamza": {
+   "glyph": "ء",
+   "forms": {
+    "isolated": {
+     "body": "hamza",
+     "pen_downs": 1,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.8,0.1],[0.45,0],[0.2,0.25],[0.4,0.5],[0.85,0.5],[0,1]], "words": "top right -> left over the top -> down -> right to close the small 'c' -> straight tail back to the lower left"}
+     ],
+     "confidence": "medium",
+     "sources": ["adab-kour", "wightwick-gaafar", "awde-samano"]
+    }
+   }
+  },
+  "arab.taa-marbuta": {
+   "glyph": "ة",
+   "forms": {
+    "isolated": {
+     "body": "ha",
+     "pen_downs": 3,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.55,0.3],[0.2,0.475],[0.05,0.72],[0.3,0.965],[0.7,0.965],[0.95,0.72],[0.8,0.44],[0.55,0.3]], "words": "top -> down the left side -> round the bottom -> up the right side -> close at the top (counter-clockwise)"},
+      {"kind": "dot", "waypoints": [[0.57,0.12]], "words": "first dot above (the right one; many writers make the pair one short dash)"},
+      {"kind": "dot", "waypoints": [[0.43,0.12]], "words": "second dot, to its left"}
+     ],
+     "confidence": "low",
+     "note": "Direction disputed: 66% of ADAB writers (n=749, mostly ta marbuta) go counter-clockwise from the top, as drawn here; Wightwick and Gaafar teach clockwise.",
+     "sources": ["adab-kour", "wightwick-gaafar"]
+    },
+    "final": {
+     "body": "ha",
+     "pen_downs": 3,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[1,0.93],[0.85,0.895],[0.75,0.58],[0.7,0.3],[0.4,0.405],[0.05,0.685],[0.2,0.93],[0.55,0.965],[0.78,0.825]], "words": "enter from the right on the baseline -> up the short stem to the top -> left over the top -> down the left side -> back right along the bottom to close at the foot of the stem"},
+      {"kind": "dot", "waypoints": [[0.52,0.12]], "words": "first dot above (the right one; many writers make the pair one short dash)"},
+      {"kind": "dot", "waypoints": [[0.38,0.12]], "words": "second dot, to its left"}
+     ],
+     "confidence": "medium",
+     "note": "From ADAB (n=2688, nearly all ta marbuta): 67% turn this way. Wightwick and Gaafar also show a second, open handwritten form.",
+     "sources": ["adab-kour"]
+    }
+   }
+  },
+  "arab.alif-maqsura": {
+   "glyph": "ى",
+   "forms": {
+    "isolated": {
+     "body": "ya",
+     "pen_downs": 1,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[1,0.1],[0.7,0.12],[0.6,0.3],[0.85,0.5],[0.75,0.75],[0.4,0.9],[0.1,0.75],[0,0.45],[0.1,0.2]], "words": "top right -> short stroke left -> turn back right and down (an S bend) -> wide bowl to the left -> rise at the left end"}
+     ],
+     "confidence": "high",
+     "sources": ["adab-kour", "awde-samano", "wightwick-gaafar"]
+    },
+    "final": {
+     "body": "ya",
+     "pen_downs": 1,
+     "body_pen_downs": 1,
+     "strokes": [
+      {"kind": "body", "waypoints": [[1,0.4],[0.8,0.3],[0.65,0.4],[0.8,0.55],[0.7,0.8],[0.4,0.92],[0.1,0.78],[0,0.5],[0.1,0.25]], "words": "enter from the right -> S bend (left, back right, down) -> wide bowl to the left -> rise at the left end"}
+     ],
+     "confidence": "high",
+     "sources": ["adab-kour", "awde-samano", "wightwick-gaafar"]
+    }
+   }
+  },
+  "arab.lam-alif": {
+   "glyph": "لا",
+   "forms": {
+    "isolated": {
+     "body": "lamalif",
+     "pen_downs": 2,
+     "body_pen_downs": 2,
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.9,0],[0.8,0.55],[0.6,0.92],[0.4,1],[0.3,0.85]], "words": "lam: top right -> down, leaning left -> round the foot to the left -> up to the junction"},
+      {"kind": "body", "waypoints": [[0.05,0],[0.3,0.85]], "words": "alif: top left -> down-right to the junction at the foot"}
+     ],
+     "confidence": "medium",
+     "note": "ADAB (word-initial 'awlad', about 140 samples): the lam comes first and starts at the top right in about 90%; where the alif is a separate stroke it is always drawn downward. Some writers make it one stroke.",
+     "sources": ["adab-kour", "arabic-ink"]
+    },
+    "final": {
+     "body": "lamalif",
+     "pen_downs": 2,
+     "body_pen_downs": 2,
+     "strokes": [
+      {"kind": "body", "waypoints": [[1,0.95],[0.8,0.92],[0.75,0],[0.76,0.6],[0.6,0.92],[0.4,1],[0.3,0.85]], "words": "lam: enter from the right on the baseline -> up to the top -> back down the same line -> round the foot to the left -> up to the junction"},
+      {"kind": "body", "waypoints": [[0.05,0],[0.3,0.85]], "words": "alif: top left -> down-right to the junction at the foot"}
+     ],
+     "confidence": "medium",
+     "note": "Lam as in the medial lam (up, then back down); alif as a separate downstroke. From the arabic-ink notes on ADAB traces and the lam rule in the textbooks.",
+     "sources": ["arabic-ink", "adab-kour", "wightwick-gaafar"]
+    }
+   }
+  }
+ }
+}

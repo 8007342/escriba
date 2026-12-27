@@ -12,20 +12,21 @@ Each group ships on its own and leaves the app working.
 - [ ] 0.7 "Where does the pen lift?": tap the gaps of a word, never graded
 
 ## 1. Isolated letters
-- [ ] 1.1 Template format and builder (`tool/refs/arabic/`): waypoints snapped to the Amiri centreline, a printable review sheet, a report of waypoints off the line and ink left uncovered
-- [ ] 1.2 Templates for the 18 letter bodies, dots by family: 32 isolated letters
-- [ ] 1.3 Record two agreeing sources per form; forms without them get no demo
-- [ ] 1.4 `assets/refs/arab/`, `ScriptInfo` reference set, demo and next-stroke hint on letter cards; order kept out of legibility and mastery
-- [ ] 1.5 Tests: every letter's strokes cover its model, start and end where the template says, and dots come last; the false-reject rate of `variant_harness` does not rise
+- [x] 1.1 Template format and builder (`tool/refs/arabic/`): paths walked along the Amiri centreline, a review sheet, a report of what does not fit
+- [x] 1.2 25 of 32 isolated letters; ف ق ك ه ة ء لا wait for a second agreeing source
+- [x] 1.3 Record two agreeing sources per form; forms without them get no demo
+- [x] 1.4 `assets/refs/arab/`, demo-only `ScriptInfo` reference set, demo on letter cards; order kept out of legibility and mastery
+- [ ] 1.4b Next-stroke hint at trace, without the grader's stroke matcher
+- [x] 1.5 Tests: directions, one stroke per piece, dots last, nothing reaches the grader
 
 ## 2. Joined forms
 - [ ] 2.1 Initial, medial and final templates (about 80), reviewed the same way
 - [ ] 2.2 Show the four forms with their strokes on the Alphabets page
 
 ## 3. Words
-- [ ] 3.1 Rust builder with `rustybuzz`: shape each practice word, place templates, join the pieces, list ligatures without a template
+- [x] 3.1 Rust builder with `rustybuzz`: shape each practice word, place templates, join the pieces, list what has no demo
 - [ ] 3.2 Templates for the ligatures the word list uses
-- [ ] 3.3 Word demo on the practice page; words without a clean composition go without and are listed
+- [x] 3.3 Word demo on the practice page: 57 of 244 words; most others wait for ف ق م ة in joined form, or for أ
 
 ## 4. Order notes
 - [ ] 4.1 Match strokes to pieces, allowing lifts and both dot conventions; notes for the three faults

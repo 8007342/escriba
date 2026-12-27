@@ -74,6 +74,7 @@ class ScriptInfo {
     required this.iso,
     required this.styles,
     this.refSets = const [],
+    this.demoOnly = false,
     this.gradingScript,
     this.cjk = false,
   });
@@ -89,6 +90,10 @@ class ScriptInfo {
 
   /// `assets/refs/<set>` folders to look in for stroke data, in order.
   final List<String> refSets;
+
+  /// The stroke data is shown but never judged: Arabic writers lift and dot
+  /// in many ways, so order must not reach the grader or the automatic check.
+  final bool demoOnly;
 
   /// Script key for `StyleProfile.defaultFor` (defaults to [id]).
   final String? gradingScript;
@@ -124,6 +129,8 @@ class ScriptInfo {
       id: 'arab',
       iso: 'Arab',
       styles: [ScriptStyle('arab-naskh', 'naskh', ScriptFontFamilies.amiri, brushKind: BrushKind.broadNib, nibAngle: 0.61)],
+      refSets: ['arab'],
+      demoOnly: true,
     ),
     'hans': ScriptInfo(
       id: 'hans',
@@ -176,7 +183,7 @@ class ScriptInfo {
   /// Reference-stroke folders for a grading key (`hani` for both Han scripts).
   static List<String> refSetsForGrading(String key) => [
     for (final i in _infos.values)
-      if (i.gradingKey == key) i.refSets,
+      if (i.gradingKey == key && !i.demoOnly) i.refSets,
   ].firstOrNull ?? const [];
 
   static ScriptInfo of(String scriptId) =>

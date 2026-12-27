@@ -5,6 +5,7 @@
 import 'package:escriba/app/app.dart';
 import 'package:escriba/app/practice_controller.dart';
 import 'package:escriba/app/services.dart';
+import 'package:escriba/grading/ref_strokes.dart';
 import 'package:escriba/learning/learning.dart' as learning;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -20,10 +21,11 @@ void main() {
   });
 
   /// Calibrated learner with a few days of progress in Cyrillic and Arabic.
-  Future<AppServices> learner({bool calibrated = true, FakeGrader? grader}) async {
+  Future<AppServices> learner({bool calibrated = true, FakeGrader? grader, Map<String, RefGlyph> refs = const {}}) async {
     final s = await testServices(
       grader: grader ?? FakeGrader(feedbackKeys: ['grading.baseline']),
       profile: calibrated ? calibratedProfile() : null,
+      refs: refs,
     );
     if (!calibrated) return s;
     const states = [
@@ -93,8 +95,8 @@ void main() {
   // Arabic words: tails and dots below the line, the box on the left, the
   // small actions right under it.
   Future<void> arabic(WidgetTester tester, Size size, String name, String text,
-      {bool check = false, learning.Assistance level = learning.Assistance.trace}) async {
-    final s = await learner(grader: FakeGrader());
+      {bool check = false, bool demo = false, learning.Assistance level = learning.Assistance.trace}) async {
+    final s = await learner(grader: FakeGrader(), refs: demo ? loadRefs([text], set: 'arab') : const {});
     final vms = await pumpReal(tester, size, s);
     final p = vms.practice as PracticeController..setAutoAdvance(false);
     final w = s.wordsFor('arab').firstWhere((w) => w.text == text);
@@ -108,6 +110,16 @@ void main() {
       isWord: true,
     ));
     await tester.pump(const Duration(milliseconds: 100));
+    if (demo) {
+      for (var i = 0; i < 20; i++) {
+        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 10)));
+        await tester.pump(const Duration(milliseconds: 20));
+      }
+      await tester.tap(find.byKey(const Key('practice-demo')));
+      for (var i = 0; i < 80; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+    }
     if (check) {
       await writeStroke(tester, strokeIn(tester, const Key('slot-target-rtl')), start: Duration.zero, ms: 120);
       await tester.tap(find.byKey(const Key('practice-check')));
@@ -123,6 +135,9 @@ void main() {
   testWidgets('tablet arabic word', (t) => arabic(t, tablet, 'tablet-landscape-arabic-word', 'جورب', check: true));
   testWidgets('phone arabic word copy',
       (t) => arabic(t, phone, 'phone-portrait-arabic-copy', 'باب', level: learning.Assistance.copy));
+  testWidgets('phone arabic demo', (t) => arabic(t, phone, 'phone-portrait-arabic-demo', 'زيت', demo: true));
+  testWidgets('tablet arabic demo',
+      (t) => arabic(t, const Size(800, 1280), 'tablet-portrait-arabic-demo', 'خضار', demo: true));
   testWidgets('tablet portrait arabic word', (t) => arabic(t, const Size(800, 1280), 'tablet-portrait-arabic-word', 'ريح'));
 
   // Fill the screen at common sizes, and the feedback tones.

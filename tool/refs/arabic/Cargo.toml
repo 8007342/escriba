@@ -1,0 +1,12 @@
+[package]
+name = "arabic-refs"
+version = "0.1.0"
+edition = "2024"
+description = "Fits the researched Arabic stroke order onto the model font's centrelines"
+publish = false
+
+# Always the latest versions, like the rest of the project.
+[dependencies]
+png = "*"
+rustybuzz = "*"
+serde_json = "*"

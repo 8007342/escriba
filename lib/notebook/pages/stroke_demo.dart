@@ -137,6 +137,8 @@ class StrokeDemoPainter extends CustomPainter {
     final weights = strokeWeights(demo.strokes);
     final totalWeight = weights.fold<double>(0, (s, w) => s + w);
     var elapsed = t * totalWeight;
+    // A word reaches past the em box on both sides, a tail below it.
+    final area = box.expandToInclude(Offset.zero & size).inflate(-2);
 
     for (var i = 0; i < n; i++) {
       final pts = demo.strokes[i];
@@ -174,8 +176,8 @@ class StrokeDemoPainter extends CustomPainter {
         textDirection: TextDirection.ltr,
       )..layout();
       final s = map(pts.first);
-      final lx = (s.dx - tp.width - 2).clamp(box.left, math.max(box.left, box.right - tp.width)).toDouble();
-      final ly = (s.dy - tp.height - 2).clamp(box.top, math.max(box.top, box.bottom - tp.height)).toDouble();
+      final lx = (s.dx - tp.width - 2).clamp(area.left, math.max(area.left, area.right - tp.width)).toDouble();
+      final ly = (s.dy - tp.height - 2).clamp(area.top, math.max(area.top, area.bottom - tp.height)).toDouble();
       tp.paint(canvas, Offset(lx, ly));
       tp.dispose();
     }

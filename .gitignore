@@ -45,3 +45,7 @@ node_modules/
 # Always the latest versions: no lock files
 pubspec.lock
 package-lock.json
+
+# Rust tools
+/tool/refs/arabic/target/
+/tool/refs/arabic/Cargo.lock

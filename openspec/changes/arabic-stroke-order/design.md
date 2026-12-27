@@ -53,6 +53,14 @@ Legibility stays with shape and dots. For Arabic:
 
 With references, automatic checking could use stroke matching as for Han. It stays on the present shape-and-dots estimate until lifts and joins are proven: matching expects one stroke per piece, and learners rarely write that way at first.
 
+## What was built (2026-12-27)
+
+![Fitted strokes: red to blue along each stroke, green pen-downs, orange late strokes, a red bar where there is no demo](../../../docs/research/arabic-stroke-order/fitted-strokes.png)
+
+The builder walks each researched path along the centreline by dynamic programming, so the order comes from the sources and only the position from the font. It checks what the first prototype got wrong: a text is written only if the path covers the ink, the dots add up and every loop turns clockwise. Arabic references are `demoOnly`: neither the grader nor the automatic check can see them (D4, D5).
+
+Medial and final ع غ are on hold for a different reason: Amiri fills their loop in, so a centreline cannot show it.
+
 ## Risks
 
 | Risk | Answer |

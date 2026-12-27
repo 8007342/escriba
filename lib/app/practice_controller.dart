@@ -1032,7 +1032,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
           : _item == null
           ? null
           : buildCard(c, _item!);
-      _loadDemo(c, _item);
+      _loadDemo(c, _item?.glyph ?? (ScriptInfo.of(c.script).demoOnly ? _word?.text : null));
       E2e.log('card shown ${c.script}:${c.itemId} level=${c.assistance.name} planned=$planned');
       _configureDetector(c);
       _prepareCardAudio(c);
@@ -1044,20 +1044,20 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     _target.startAttempt(presentedAt: now);
   }
 
-  Future<void> _loadDemo(learning.Card c, content.Item? item) async {
-    if (item == null) return;
-    final sets = ScriptInfo.of(c.script).refSets;
-    if (sets.isEmpty) return;
-    final ref = await s.refs(item.glyph, sets);
+  Future<void> _loadDemo(learning.Card c, String? text) async {
+    if (text == null) return;
+    final info = ScriptInfo.of(c.script);
+    if (info.refSets.isEmpty) return;
+    final ref = await s.refs(text, info.refSets);
     if (ref == null || !identical(_card, c)) return;
     _demo = StrokeDemoView(
-      glyph: item.glyph,
+      glyph: text,
       strokes: [
         for (final st in ref.strokes) [for (final p in st.median) Offset(p.x, p.y)],
       ],
       cellSpace: ref.isCellSpace,
     );
-    _refStrokes = ref;
+    if (!info.demoOnly) _refStrokes = ref;
     notifyListeners();
   }
 

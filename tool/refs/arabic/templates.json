@@ -1,0 +1,23 @@
+{
+  "about": "Waypoints placed on Amiri's own drawing (0..1 in the letter's ink box without dots, y down) where the generic ones of ductus.json miss it. Order and direction stay those of ductus.json. 'hold': forms the listed sources do not settle, shown without a demo.",
+  "hold": {
+    "ع.medial": "its loop is filled in by the font: the centreline cannot show it",
+    "غ.medial": "its loop is filled in by the font: the centreline cannot show it",
+    "ع.final": "its loop is filled in by the font: the centreline cannot show it",
+    "غ.final": "its loop is filled in by the font: the centreline cannot show it",
+    "ء.isolated": "direction from pen recordings only; the textbooks describe the shape",
+    "ك.isolated": "body path by analogy, no pen recordings",
+    "ك.final": "body path by analogy, no pen recordings",
+    "لا.isolated": "no textbook states the order",
+    "لا.final": "no textbook states the order",
+    "ج.medial": "joined along the line or from above: schools differ",
+    "ح.medial": "joined along the line or from above: schools differ",
+    "خ.medial": "joined along the line or from above: schools differ",
+    "ج.final": "joined along the line or from above: schools differ",
+    "ح.final": "joined along the line or from above: schools differ",
+    "خ.final": "joined along the line or from above: schools differ"
+  },
+  "ayn.isolated": [{ "waypoints": [[0.42, 0.07], [0.2, 0.03], [0.04, 0.2], [0.25, 0.3], [0.6, 0.15], [0.26, 0.3], [0.03, 0.56], [0.05, 0.78], [0.47, 0.94], [1, 0.88]] }],
+  "sin.isolated": [{ "waypoints": [[0.98, 0.04], [0.92, 0.24], [0.84, 0.24], [0.83, 0.05], [0.83, 0.25], [0.63, 0.36], [0.59, 0.16], [0.62, 0.37], [0.62, 0.68], [0.25, 0.9], [0.02, 0.65], [0.07, 0.33]] }],
+  "mim.isolated": [{ "waypoints": [[0.24, 0.22], [0.27, 0.1], [0.46, 0.06], [0.68, 0.13], [0.51, 0.23], [0.16, 0.29], [0.06, 0.42], [0.33, 0.98]] }]
+}
