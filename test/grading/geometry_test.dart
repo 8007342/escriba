@@ -6,6 +6,21 @@ import 'package:flutter_test/flutter_test.dart';
 List<P2> line(P2 a, P2 b, int n) => [for (var i = 0; i < n; i++) a + (b - a) * (i / (n - 1))];
 
 void main() {
+  test('thinning keeps every part, down to a 2×2 dot', () {
+    final m = Mask(16, 16);
+    for (final (x, y) in [(3, 3), (4, 3), (3, 4), (4, 4)]) {
+      m.set(x, y);
+    }
+    for (var x = 2; x < 14; x++) {
+      for (var y = 10; y < 13; y++) {
+        m.set(x, y);
+      }
+    }
+    final thin = zhangSuenThin(m);
+    expect(connectedComponents(thin), hasLength(2));
+    expect([for (final (x, y) in [(3, 3), (4, 3), (3, 4), (4, 4)]) thin.get(x, y)].where((v) => v), hasLength(1));
+  });
+
   group('resample', () {
     test('equidistant points on an L shape', () {
       final pts = resample([const P2(0, 0), const P2(10, 0), const P2(10, 10)], 21);

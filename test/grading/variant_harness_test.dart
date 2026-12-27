@@ -47,6 +47,22 @@ void main() {
     }, timeout: const Timeout(Duration(minutes: 10)));
   }
 
+  // The samples above skip letters; this once hid that غ was never accepted.
+  for (final demoInk in [false, true]) {
+    testWidgets('every Arabic letter can be written${demoInk ? ' by following its demo' : ''}', (tester) async {
+      await tester.runAsync(() async {
+        await loadUiFonts();
+        await loadScriptFonts();
+        final catalog = await Catalog.load((f) => File('assets/content/$f').readAsString());
+        final rates = (await runHarness(catalog, only: {'arab'}, perScript: 99, demoInk: demoInk))['arab']!;
+        final plain = rates.trials.where((t) => t.kind == 'correct' && t.variant == 'as model').toList();
+        expect(plain.length, greaterThanOrEqualTo(demoInk ? 24 : 28));
+        expect([for (final t in plain) if (!t.legible) t.glyph], isEmpty);
+        expect(rates.falseReject, lessThanOrEqualTo(0.03));
+      });
+    });
+  }
+
   // Writing size (notepad-shell spec, "Physical writing size"): a stylus on
   // a laptop now writes in a ≈30 mm (113 logical px) cell instead of one
   // filling the page. Grading normalises the frame (Stage 0 rasterises to a

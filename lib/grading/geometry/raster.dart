@@ -253,7 +253,9 @@ Mask dilate(Mask m, double radius, {Float64List? dt}) {
   return out;
 }
 
-/// Zhang-Suen thinning to a one-pixel skeleton.
+/// Zhang-Suen thinning to a one-pixel skeleton. Every part of [input] keeps
+/// at least one pixel: the method itself erases a part that shrinks to a 2×2
+/// block, and a dot lost that way (غ) made the letter impossible to write.
 Mask zhangSuenThin(Mask input) {
   final m = input.copy();
   final w = m.width, h = m.height;
@@ -292,6 +294,18 @@ Mask zhangSuenThin(Mask input) {
         }
       }
     }
+  }
+  for (final part in connectedComponents(input)) {
+    if (part.any((i) => m.data[i] != 0)) continue;
+    var cx = 0.0, cy = 0.0;
+    for (final i in part) {
+      cx += i % w;
+      cy += i ~/ w;
+    }
+    cx /= part.length;
+    cy /= part.length;
+    double far(int i) => math.pow(i % w - cx, 2) + math.pow(i ~/ w - cy, 2).toDouble();
+    m.data[part.reduce((a, b) => far(b) < far(a) ? b : a)] = 1;
   }
   return m;
 }

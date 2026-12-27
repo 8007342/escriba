@@ -61,7 +61,7 @@ class WordBench {
 
   late final info = ScriptInfo.of(script);
   late final style = TextStyle(fontFamily: info.styles.first.fontFamily, height: 1.0);
-  late final grader = WordGrader(renderer: renderer, references: (_, g) async => loadRef(g, info.refSets),
+  late final grader = WordGrader(renderer: renderer, references: (_, g) async => loadRef(g, ScriptInfo.refSetsForGrading(info.gradingKey)),
       lookalikes: LookalikeIndex(catalog).of,
       neural: LocalNeuralRecognizer(
         readString: (p) => File(p).readAsString(),
@@ -89,7 +89,7 @@ class WordBench {
     final out = <GradingStroke>[];
     for (final (k, cell) in cellFrames(f, chars.length).indexed) {
       final v = Variant('hand', natural(seed * 10 + k));
-      final ref = loadRef(chars[k], info.refSets);
+      final ref = loadRef(chars[k], ScriptInfo.refSetsForGrading(info.gradingKey));
       final em = GradingFrame(
         box: GRect.fromLTWH(cell.box.centerX - f.unit / 2, f.baselineY - 0.88 * f.unit, f.unit, f.unit),
         baselineY: f.baselineY,

@@ -294,6 +294,7 @@ Future<Map<String, ScriptRates>> runHarness(
   void Function(String line)? log,
   Set<String>? only,
   double side = 200,
+  bool demoInk = false,
 }) async {
   final renderer = ReferenceMaskRenderer();
   final pipeline = GradingPipeline(config: config);
@@ -308,6 +309,8 @@ Future<Map<String, ScriptRates>> runHarness(
       for (final it in catalog.itemsForScript(script))
         if (spec.kinds.contains(it.kind) && it.glyph.runes.length == 1) it,
     ];
+    // What the grader may see: Arabic strokes are for the demo only.
+    final refSets = script == 'jpan' ? const ['kana', 'kanji', 'han'] : ScriptInfo.refSetsForGrading(info.gradingKey);
     final step = math.max(1, items.length ~/ perScript);
     final picked = [for (var i = 0; i < items.length && i ~/ step < perScript; i += step) items[i]];
     final rates = out[script] = ScriptRates(script);
@@ -328,7 +331,7 @@ Future<Map<String, ScriptRates>> runHarness(
         final r = await render(c.glyph);
         if (!r.isEmpty && !looksLikeTofu(r)) confs.add(r);
       }
-      final ref = info.refSets.isEmpty && script != 'jpan' ? null : loadRef(it.glyph, script == 'jpan' ? ['kana', 'kanji', 'han'] : info.refSets);
+      final ref = refSets.isEmpty ? null : loadRef(it.glyph, refSets);
 
       void grade(String kind, String variant, List<GradingStroke> strokes) {
         if (strokes.isEmpty) return;
@@ -360,7 +363,11 @@ Future<Map<String, ScriptRates>> runHarness(
         }
       }
 
-      List<GradingStroke> correct(Variant v) => ref != null ? strokesFromRef(ref, frame, v) : strokesFromMask(target, frame, v);
+      // [demoInk]: written along the stroke-order demo where there is one,
+      // as a learner who follows it would; the grader still sees no order.
+      final ink = ref ?? (demoInk ? loadRef(it.glyph, info.refSets) : null);
+      if (demoInk && ink == null) continue;
+      List<GradingStroke> correct(Variant v) => ink != null ? strokesFromRef(ink, frame, v) : strokesFromMask(target, frame, v);
       for (final v in correctVariants) {
         if ((v.dotShift != _noShift || v.dotDash || v.dotJoin) && (target.dots == 0 || ref != null)) continue;
         grade('correct', v.name, correct(v));
@@ -376,7 +383,7 @@ Future<Map<String, ScriptRates>> runHarness(
       for (final (i, c) in confs.indexed) {
         for (var s = 0; s < 2; s++) {
           final cv = Variant('natural', natural(20 + s + i));
-          final cref = ref == null ? null : loadRef(c.glyph, script == 'jpan' ? ['kana', 'kanji', 'han'] : info.refSets);
+          final cref = ref == null ? null : loadRef(c.glyph, refSets);
           final same = Stage0Verifier(config).indistinct(target, c, config.stage0For(info.gradingKey));
           grade(same ? 'look-alike' : 'confusable', c.glyph, cref != null ? strokesFromRef(cref, frame, cv) : strokesFromMask(c, frame, cv));
         }
@@ -386,7 +393,7 @@ Future<Map<String, ScriptRates>> runHarness(
       for (final g in others.take(3)) {
         final o = await render(g);
         if (o.isEmpty || looksLikeTofu(o)) continue;
-        final oref = ref == null ? null : loadRef(g, script == 'jpan' ? ['kana', 'kanji', 'han'] : info.refSets);
+        final oref = ref == null ? null : loadRef(g, refSets);
         grade('other', g, oref != null ? strokesFromRef(oref, frame, Variant('natural', natural(31))) : strokesFromMask(o, frame, Variant('natural', natural(31))));
       }
       if (target.dots > 0 && ref == null) {
