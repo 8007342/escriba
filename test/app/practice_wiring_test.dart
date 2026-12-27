@@ -183,7 +183,7 @@ void main() {
       final s = await testServices(grader: grader, refs: refs, profile: calibratedProfile(targets: ['hans']));
       final vms = await pumpReal(tester, size, s);
       await tester.pump(const Duration(milliseconds: 100));
-      expect(vms.practice.card!.target.glyph, '㇐', reason: 'the Han first card is the basic stroke 横');
+      expect(vms.practice.card!.target.glyph, '一', reason: 'the Han deck starts with a real character');
       expect(find.byKey(const Key('feedback')), findsNothing, reason: 'no feedback before check');
 
       await writeStroke(tester, strokeIn(tester, const Key('slot-target')), start: Duration.zero);

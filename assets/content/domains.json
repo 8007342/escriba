@@ -14590,6 +14590,171 @@
         "pinyin": "shēngrì",
         "simplified": "生日",
         "traditional": "生日"
+      },
+      {
+        "identical": true,
+        "meaning": {
+          "en": "twelve",
+          "es": "doce",
+          "fr": "douze"
+        },
+        "pinyin": "shí'èr",
+        "simplified": "十二",
+        "traditional": "十二"
+      },
+      {
+        "identical": true,
+        "meaning": {
+          "en": "thirty",
+          "es": "treinta",
+          "fr": "trente"
+        },
+        "pinyin": "sānshí",
+        "simplified": "三十",
+        "traditional": "三十"
+      },
+      {
+        "identical": true,
+        "meaning": {
+          "en": "adult",
+          "es": "adulto",
+          "fr": "adulte"
+        },
+        "pinyin": "dàren",
+        "simplified": "大人",
+        "traditional": "大人"
+      },
+      {
+        "identical": true,
+        "meaning": {
+          "en": "twenty-one",
+          "es": "veintiuno",
+          "fr": "vingt et un"
+        },
+        "pinyin": "èrshíyī",
+        "simplified": "二十一",
+        "traditional": "二十一"
+      },
+      {
+        "identical": true,
+        "meaning": {
+          "en": "thirty-two",
+          "es": "treinta y dos",
+          "fr": "trente-deux"
+        },
+        "pinyin": "sānshí'èr",
+        "simplified": "三十二",
+        "traditional": "三十二"
+      },
+      {
+        "identical": true,
+        "meaning": {
+          "en": "December",
+          "es": "diciembre",
+          "fr": "décembre"
+        },
+        "pinyin": "shí'èryuè",
+        "simplified": "十二月",
+        "traditional": "十二月"
+      },
+      {
+        "identical": false,
+        "meaning": {
+          "en": "main entrance",
+          "es": "entrada principal",
+          "fr": "entrée principale"
+        },
+        "pinyin": "dàménkǒu",
+        "simplified": "大门口",
+        "traditional": "大門口"
+      },
+      {
+        "identical": true,
+        "meaning": {
+          "en": "Japanese person",
+          "es": "japonés / japonesa",
+          "fr": "Japonais(e)"
+        },
+        "pinyin": "Rìběnrén",
+        "simplified": "日本人",
+        "traditional": "日本人"
+      },
+      {
+        "identical": false,
+        "meaning": {
+          "en": "Chinese person",
+          "es": "chino / china",
+          "fr": "Chinois(e)"
+        },
+        "pinyin": "Zhōngguórén",
+        "simplified": "中国人",
+        "traditional": "中國人"
+      },
+      {
+        "identical": false,
+        "meaning": {
+          "en": "primary school pupil",
+          "es": "alumno de primaria",
+          "fr": "écolier"
+        },
+        "pinyin": "xiǎoxuéshēng",
+        "simplified": "小学生",
+        "traditional": "小學生"
+      },
+      {
+        "identical": false,
+        "meaning": {
+          "en": "university student",
+          "es": "universitario",
+          "fr": "étudiant"
+        },
+        "pinyin": "dàxuéshēng",
+        "simplified": "大学生",
+        "traditional": "大學生"
+      },
+      {
+        "identical": false,
+        "meaning": {
+          "en": "cannot see",
+          "es": "no poder ver",
+          "fr": "ne pas voir"
+        },
+        "pinyin": "kànbujiàn",
+        "simplified": "看不见",
+        "traditional": "看不見"
+      },
+      {
+        "identical": false,
+        "meaning": {
+          "en": "see you tomorrow",
+          "es": "hasta mañana",
+          "fr": "à demain"
+        },
+        "pinyin": "míngtiān jiàn",
+        "simplified": "明天见",
+        "traditional": "明天見"
+      },
+      {
+        "identical": true,
+        "meaning": {
+          "en": "hello everyone",
+          "es": "hola a todos",
+          "fr": "bonjour à tous"
+        },
+        "pinyin": "dàjiā hǎo",
+        "simplified": "大家好",
+        "traditional": "大家好"
+      },
+      {
+        "identical": false,
+        "meaning": {
+          "en": "Chinese literature",
+          "es": "literatura china",
+          "fr": "littérature chinoise"
+        },
+        "pinyin": "Zhōngguó wénxué",
+        "simplified": "中国文学",
+        "traditional": "中國文學"
       }
     ]
   }

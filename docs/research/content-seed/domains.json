@@ -13697,6 +13697,171 @@
           "fr": "anniversaire",
           "es": "cumpleaños"
         }
+      },
+      {
+        "simplified": "十二",
+        "traditional": "十二",
+        "identical": true,
+        "pinyin": "shí'èr",
+        "meaning": {
+          "en": "twelve",
+          "fr": "douze",
+          "es": "doce"
+        }
+      },
+      {
+        "simplified": "三十",
+        "traditional": "三十",
+        "identical": true,
+        "pinyin": "sānshí",
+        "meaning": {
+          "en": "thirty",
+          "fr": "trente",
+          "es": "treinta"
+        }
+      },
+      {
+        "simplified": "大人",
+        "traditional": "大人",
+        "identical": true,
+        "pinyin": "dàren",
+        "meaning": {
+          "en": "adult",
+          "fr": "adulte",
+          "es": "adulto"
+        }
+      },
+      {
+        "simplified": "二十一",
+        "traditional": "二十一",
+        "identical": true,
+        "pinyin": "èrshíyī",
+        "meaning": {
+          "en": "twenty-one",
+          "fr": "vingt et un",
+          "es": "veintiuno"
+        }
+      },
+      {
+        "simplified": "三十二",
+        "traditional": "三十二",
+        "identical": true,
+        "pinyin": "sānshí'èr",
+        "meaning": {
+          "en": "thirty-two",
+          "fr": "trente-deux",
+          "es": "treinta y dos"
+        }
+      },
+      {
+        "simplified": "十二月",
+        "traditional": "十二月",
+        "identical": true,
+        "pinyin": "shí'èryuè",
+        "meaning": {
+          "en": "December",
+          "fr": "décembre",
+          "es": "diciembre"
+        }
+      },
+      {
+        "simplified": "大门口",
+        "traditional": "大門口",
+        "identical": false,
+        "pinyin": "dàménkǒu",
+        "meaning": {
+          "en": "main entrance",
+          "fr": "entrée principale",
+          "es": "entrada principal"
+        }
+      },
+      {
+        "simplified": "日本人",
+        "traditional": "日本人",
+        "identical": true,
+        "pinyin": "Rìběnrén",
+        "meaning": {
+          "en": "Japanese person",
+          "fr": "Japonais(e)",
+          "es": "japonés / japonesa"
+        }
+      },
+      {
+        "simplified": "中国人",
+        "traditional": "中國人",
+        "identical": false,
+        "pinyin": "Zhōngguórén",
+        "meaning": {
+          "en": "Chinese person",
+          "fr": "Chinois(e)",
+          "es": "chino / china"
+        }
+      },
+      {
+        "simplified": "小学生",
+        "traditional": "小學生",
+        "identical": false,
+        "pinyin": "xiǎoxuéshēng",
+        "meaning": {
+          "en": "primary school pupil",
+          "fr": "écolier",
+          "es": "alumno de primaria"
+        }
+      },
+      {
+        "simplified": "大学生",
+        "traditional": "大學生",
+        "identical": false,
+        "pinyin": "dàxuéshēng",
+        "meaning": {
+          "en": "university student",
+          "fr": "étudiant",
+          "es": "universitario"
+        }
+      },
+      {
+        "simplified": "看不见",
+        "traditional": "看不見",
+        "identical": false,
+        "pinyin": "kànbujiàn",
+        "meaning": {
+          "en": "cannot see",
+          "fr": "ne pas voir",
+          "es": "no poder ver"
+        }
+      },
+      {
+        "simplified": "明天见",
+        "traditional": "明天見",
+        "identical": false,
+        "pinyin": "míngtiān jiàn",
+        "meaning": {
+          "en": "see you tomorrow",
+          "fr": "à demain",
+          "es": "hasta mañana"
+        }
+      },
+      {
+        "simplified": "大家好",
+        "traditional": "大家好",
+        "identical": true,
+        "pinyin": "dàjiā hǎo",
+        "meaning": {
+          "en": "hello everyone",
+          "fr": "bonjour à tous",
+          "es": "hola a todos"
+        }
+      },
+      {
+        "simplified": "中国文学",
+        "traditional": "中國文學",
+        "identical": false,
+        "pinyin": "Zhōngguó wénxué",
+        "meaning": {
+          "en": "Chinese literature",
+          "fr": "littérature chinoise",
+          "es": "literatura china"
+        }
       }
     ]
   }

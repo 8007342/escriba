@@ -5,7 +5,7 @@
 --   3. Expands every target letter's examples[] to 3-5 position-tagged
 --      (initial / medial / final) sample words mined from domains.json + shortWords.
 --   4. Eliminates early-word dead zones in deva-hi (interleaves core vowels+consonants
---      + adds missing U+0949 ॉ) and hans/hant (interleaves core strokes + starter chars).
+--      + adds missing U+0949 ॉ) and hans/hant (real characters first, isolated strokes last).
 --   5. Emits Hebrew's 14 niqqud from docs/research/content-seed/hebrew.json into hebr.json.
 package.path = arg[0]:gsub("[^/]+$", "") .. "?.lua;" .. package.path
 local json = require("json")
@@ -209,13 +209,17 @@ local function fix_deva_order(pack)
 end
 
 local function fix_han_order(pack)
-  -- Interleave the 6 foundational strokes with immediate 1-3 stroke characters so words unlock early!
+  -- Real characters from the first card: every stroke is taught inside the
+  -- characters it builds, by their stroke-order demos. The isolated strokes
+  -- come last, as a reference: 24 one-stroke cards in front kept learners
+  -- from ever reaching the characters.
   local front = {
-    ["㇐"] = 1, ["一"] = 2, ["二"] = 3, ["三"] = 4,
-    ["㇑"] = 5, ["十"] = 6, ["丿"] = 7, ["㇏"] = 8, ["人"] = 9, ["大"] = 10,
-    ["㇕"] = 11, ["口"] = 12, ["日"] = 13, ["月"] = 14, ["木"] = 15, ["水"] = 16, ["火"] = 17, ["山"] = 18,
+    ["一"] = 1, ["二"] = 2, ["三"] = 3, ["十"] = 4, ["人"] = 5, ["大"] = 6,
+    ["口"] = 7, ["日"] = 8, ["月"] = 9, ["木"] = 10, ["水"] = 11, ["火"] = 12, ["山"] = 13,
   }
   table.sort(pack.items, function(a, b)
+    local sa, sb = a.kind == "stroke", b.kind == "stroke"
+    if sa ~= sb then return sb end
     local fa, fb = front[a.glyph], front[b.glyph]
     if fa and fb then return fa < fb end
     if fa then return true end
@@ -228,7 +232,12 @@ local function fix_han_order(pack)
     starter_ids[#starter_ids + 1] = pack.items[i].id
     starter_set[pack.items[i].id] = true
   end
-  local new_groups = ({ { id = pack.pack.id .. ".starter", label = "First strokes & characters", itemIds = starter_ids } })
+  table.sort(pack.teachingGroups, function(a, b)
+    local sa, sb = a.id:find("strokes", 1, true) ~= nil, b.id:find("strokes", 1, true) ~= nil
+    if sa ~= sb then return sb end
+    return a.id < b.id
+  end)
+  local new_groups = ({ { id = pack.pack.id .. ".starter", label = "First characters", itemIds = starter_ids } })
   for _, g in ipairs(pack.teachingGroups) do
     local rest = ({})
     for _, id in ipairs(g.itemIds) do

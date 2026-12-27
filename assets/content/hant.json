@@ -2,32 +2,6 @@
   "items": [
     {
       "confusables": [],
-      "examples": [],
-      "extended": false,
-      "extra": {
-        "strokeCode": "H"
-      },
-      "glyph": "㇐",
-      "id": "hant.stroke-h",
-      "kind": "stroke",
-      "names": {
-        "en": "horizontal",
-        "pinyin": "héng",
-        "zh-Hans": "横",
-        "zh-Hant": "橫"
-      },
-      "order": 1,
-      "sharedId": "han.stroke-h",
-      "strokeCount": 1,
-      "translit": "héng",
-      "tts": {
-        "name": "橫",
-        "sound": "橫"
-      },
-      "verify": false
-    },
-    {
-      "confusables": [],
       "examples": [
         {
           "meanings": {
@@ -38,6 +12,16 @@
           "position": "initial",
           "text": "一起",
           "translit": "yìqǐ"
+        },
+        {
+          "meanings": {
+            "en": "twenty-one",
+            "es": "veintiuno",
+            "fr": "vingt et un"
+          },
+          "position": "final",
+          "text": "二十一",
+          "translit": "èrshíyī"
         },
         {
           "meanings": {
@@ -74,7 +58,7 @@
       "names": {
         "pinyin": "yī"
       },
-      "order": 2,
+      "order": 1,
       "sharedId": "han.u4e00",
       "strokeCount": 1,
       "strokeCounts": {
@@ -103,13 +87,33 @@
         },
         {
           "meanings": {
-            "en": "two",
-            "es": "dos",
-            "fr": "deux"
+            "en": "December",
+            "es": "diciembre",
+            "fr": "décembre"
+          },
+          "position": "medial",
+          "text": "十二月",
+          "translit": "shí'èryuè"
+        },
+        {
+          "meanings": {
+            "en": "twelve",
+            "es": "doce",
+            "fr": "douze"
+          },
+          "position": "final",
+          "text": "十二",
+          "translit": "shí'èr"
+        },
+        {
+          "meanings": {
+            "en": "twenty-one",
+            "es": "veintiuno",
+            "fr": "vingt et un"
           },
           "position": "initial",
-          "text": "二",
-          "translit": "èr"
+          "text": "二十一",
+          "translit": "èrshíyī"
         }
       ],
       "extended": false,
@@ -136,7 +140,7 @@
       "names": {
         "pinyin": "èr"
       },
-      "order": 3,
+      "order": 2,
       "sharedId": "han.u4e8c",
       "strokeCount": 2,
       "strokeCounts": {
@@ -165,6 +169,26 @@
         },
         {
           "meanings": {
+            "en": "thirty",
+            "es": "treinta",
+            "fr": "trente"
+          },
+          "position": "initial",
+          "text": "三十",
+          "translit": "sānshí"
+        },
+        {
+          "meanings": {
+            "en": "thirty-two",
+            "es": "treinta y dos",
+            "fr": "trente-deux"
+          },
+          "position": "initial",
+          "text": "三十二",
+          "translit": "sānshí'èr"
+        },
+        {
+          "meanings": {
             "en": "triangle",
             "es": "triángulo",
             "fr": "triangle"
@@ -172,16 +196,6 @@
           "position": "initial",
           "text": "三角形",
           "translit": "sānjiǎoxíng"
-        },
-        {
-          "meanings": {
-            "en": "three",
-            "es": "tres",
-            "fr": "trois"
-          },
-          "position": "initial",
-          "text": "三",
-          "translit": "sān"
         }
       ],
       "extended": false,
@@ -208,7 +222,7 @@
       "names": {
         "pinyin": "sān"
       },
-      "order": 4,
+      "order": 3,
       "sharedId": "han.u4e09",
       "strokeCount": 3,
       "strokeCounts": {
@@ -219,32 +233,6 @@
       "tts": {
         "name": "三",
         "sound": "三月"
-      },
-      "verify": false
-    },
-    {
-      "confusables": [],
-      "examples": [],
-      "extended": false,
-      "extra": {
-        "strokeCode": "S"
-      },
-      "glyph": "㇑",
-      "id": "hant.stroke-s",
-      "kind": "stroke",
-      "names": {
-        "en": "vertical",
-        "pinyin": "shù",
-        "zh-Hans": "竖",
-        "zh-Hant": "豎"
-      },
-      "order": 5,
-      "sharedId": "han.stroke-s",
-      "strokeCount": 1,
-      "translit": "shù",
-      "tts": {
-        "name": "豎",
-        "sound": "豎"
       },
       "verify": false
     },
@@ -263,13 +251,33 @@
         },
         {
           "meanings": {
-            "en": "ten",
-            "es": "diez",
-            "fr": "dix"
+            "en": "twenty-one",
+            "es": "veintiuno",
+            "fr": "vingt et un"
+          },
+          "position": "medial",
+          "text": "二十一",
+          "translit": "èrshíyī"
+        },
+        {
+          "meanings": {
+            "en": "thirty",
+            "es": "treinta",
+            "fr": "trente"
+          },
+          "position": "final",
+          "text": "三十",
+          "translit": "sānshí"
+        },
+        {
+          "meanings": {
+            "en": "twelve",
+            "es": "doce",
+            "fr": "douze"
           },
           "position": "initial",
-          "text": "十",
-          "translit": "shí"
+          "text": "十二",
+          "translit": "shí'èr"
         }
       ],
       "extended": false,
@@ -296,7 +304,7 @@
       "names": {
         "pinyin": "shí"
       },
-      "order": 6,
+      "order": 4,
       "sharedId": "han.u5341",
       "strokeCount": 2,
       "strokeCounts": {
@@ -307,32 +315,6 @@
       "tts": {
         "name": "十",
         "sound": "十月"
-      },
-      "verify": false
-    },
-    {
-      "confusables": [],
-      "examples": [],
-      "extended": false,
-      "extra": {
-        "strokeCode": "N"
-      },
-      "glyph": "㇏",
-      "id": "hant.stroke-n",
-      "kind": "stroke",
-      "names": {
-        "en": "right-falling",
-        "pinyin": "nà",
-        "zh-Hans": "捺",
-        "zh-Hant": "捺"
-      },
-      "order": 7,
-      "sharedId": "han.stroke-n",
-      "strokeCount": 1,
-      "translit": "nà",
-      "tts": {
-        "name": "捺",
-        "sound": "捺"
       },
       "verify": false
     },
@@ -351,23 +333,33 @@
         },
         {
           "meanings": {
-            "en": "man",
-            "es": "hombre",
-            "fr": "homme"
+            "en": "adult",
+            "es": "adulto",
+            "fr": "adulte"
           },
           "position": "final",
-          "text": "男人",
-          "translit": "nánrén"
+          "text": "大人",
+          "translit": "dàren"
         },
         {
           "meanings": {
-            "en": "woman",
-            "es": "mujer",
-            "fr": "femme"
+            "en": "Japanese person",
+            "es": "japonés / japonesa",
+            "fr": "Japonais(e)"
           },
           "position": "final",
-          "text": "女人",
-          "translit": "nǚrén"
+          "text": "日本人",
+          "translit": "Rìběnrén"
+        },
+        {
+          "meanings": {
+            "en": "Chinese person",
+            "es": "chino / china",
+            "fr": "Chinois(e)"
+          },
+          "position": "final",
+          "text": "中國人",
+          "translit": "Zhōngguórén"
         }
       ],
       "extended": false,
@@ -394,7 +386,7 @@
       "names": {
         "pinyin": "rén"
       },
-      "order": 8,
+      "order": 5,
       "sharedId": "han.u4eba",
       "strokeCount": 2,
       "strokeCounts": {
@@ -423,13 +415,33 @@
         },
         {
           "meanings": {
-            "en": "coat",
-            "es": "abrigo",
-            "fr": "manteau"
+            "en": "adult",
+            "es": "adulto",
+            "fr": "adulte"
           },
           "position": "initial",
-          "text": "大衣",
-          "translit": "dàyī"
+          "text": "大人",
+          "translit": "dàren"
+        },
+        {
+          "meanings": {
+            "en": "main entrance",
+            "es": "entrada principal",
+            "fr": "entrée principale"
+          },
+          "position": "initial",
+          "text": "大門口",
+          "translit": "dàménkǒu"
+        },
+        {
+          "meanings": {
+            "en": "university student",
+            "es": "universitario",
+            "fr": "étudiant"
+          },
+          "position": "initial",
+          "text": "大學生",
+          "translit": "dàxuéshēng"
         }
       ],
       "extended": false,
@@ -456,7 +468,7 @@
       "names": {
         "pinyin": "dà"
       },
-      "order": 9,
+      "order": 6,
       "sharedId": "han.u5927",
       "strokeCount": 3,
       "strokeCounts": {
@@ -467,32 +479,6 @@
       "tts": {
         "name": "大",
         "sound": "大家"
-      },
-      "verify": false
-    },
-    {
-      "confusables": [],
-      "examples": [],
-      "extended": false,
-      "extra": {
-        "strokeCode": "HZ"
-      },
-      "glyph": "㇕",
-      "id": "hant.stroke-hz",
-      "kind": "stroke",
-      "names": {
-        "en": "horizontal-turn",
-        "pinyin": "héngzhé",
-        "zh-Hans": "横折",
-        "zh-Hant": "橫折"
-      },
-      "order": 10,
-      "sharedId": "han.stroke-hz",
-      "strokeCount": 1,
-      "translit": "héngzhé",
-      "tts": {
-        "name": "橫折",
-        "sound": "橫折"
       },
       "verify": false
     },
@@ -520,6 +506,16 @@
           "script": "Hant",
           "text": "門口",
           "translit": "ménkǒu"
+        },
+        {
+          "meanings": {
+            "en": "main entrance",
+            "es": "entrada principal",
+            "fr": "entrée principale"
+          },
+          "position": "final",
+          "text": "大門口",
+          "translit": "dàménkǒu"
         }
       ],
       "extended": false,
@@ -546,7 +542,7 @@
       "names": {
         "pinyin": "kǒu"
       },
-      "order": 11,
+      "order": 7,
       "sharedId": "han.u53e3",
       "strokeCount": 3,
       "strokeCounts": {
@@ -572,6 +568,16 @@
           "position": "final",
           "text": "生日",
           "translit": "shēngrì"
+        },
+        {
+          "meanings": {
+            "en": "Japanese person",
+            "es": "japonés / japonesa",
+            "fr": "Japonais(e)"
+          },
+          "position": "initial",
+          "text": "日本人",
+          "translit": "Rìběnrén"
         },
         {
           "meanings": {
@@ -618,7 +624,7 @@
       "names": {
         "pinyin": "rì"
       },
-      "order": 12,
+      "order": 8,
       "sharedId": "han.u65e5",
       "strokeCount": 4,
       "strokeCounts": {
@@ -644,6 +650,16 @@
           "position": "initial",
           "text": "月亮",
           "translit": "yuèliang"
+        },
+        {
+          "meanings": {
+            "en": "December",
+            "es": "diciembre",
+            "fr": "décembre"
+          },
+          "position": "final",
+          "text": "十二月",
+          "translit": "shí'èryuè"
         },
         {
           "meanings": {
@@ -680,7 +696,7 @@
       "names": {
         "pinyin": "yuè"
       },
-      "order": 13,
+      "order": 9,
       "sharedId": "han.u6708",
       "strokeCount": 4,
       "strokeCounts": {
@@ -744,7 +760,7 @@
       "names": {
         "pinyin": "mù"
       },
-      "order": 14,
+      "order": 10,
       "sharedId": "han.u6728",
       "strokeCount": 4,
       "strokeCounts": {
@@ -816,7 +832,7 @@
       "names": {
         "pinyin": "shuǐ"
       },
-      "order": 15,
+      "order": 11,
       "sharedId": "han.u6c34",
       "strokeCount": 4,
       "strokeCounts": {
@@ -890,7 +906,7 @@
       "names": {
         "pinyin": "huǒ"
       },
-      "order": 16,
+      "order": 12,
       "sharedId": "han.u706b",
       "strokeCount": 4,
       "strokeCounts": {
@@ -952,7 +968,7 @@
       "names": {
         "pinyin": "shān"
       },
-      "order": 17,
+      "order": 13,
       "sharedId": "han.u5c71",
       "strokeCount": 3,
       "strokeCounts": {
@@ -963,448 +979,6 @@
       "tts": {
         "name": "山",
         "sound": "火山"
-      },
-      "verify": false
-    },
-    {
-      "confusables": [],
-      "examples": [],
-      "extended": false,
-      "extra": {
-        "strokeCode": "P"
-      },
-      "glyph": "㇒",
-      "id": "hant.stroke-p",
-      "kind": "stroke",
-      "names": {
-        "en": "left-falling",
-        "pinyin": "piě",
-        "zh-Hans": "撇",
-        "zh-Hant": "撇"
-      },
-      "order": 18,
-      "sharedId": "han.stroke-p",
-      "strokeCount": 1,
-      "translit": "piě",
-      "tts": {
-        "name": "撇",
-        "sound": "撇"
-      },
-      "verify": false
-    },
-    {
-      "confusables": [],
-      "examples": [],
-      "extended": false,
-      "extra": {
-        "strokeCode": "D"
-      },
-      "glyph": "㇔",
-      "id": "hant.stroke-d",
-      "kind": "stroke",
-      "names": {
-        "en": "dot",
-        "pinyin": "diǎn",
-        "zh-Hans": "点",
-        "zh-Hant": "點"
-      },
-      "order": 19,
-      "sharedId": "han.stroke-d",
-      "strokeCount": 1,
-      "translit": "diǎn",
-      "tts": {
-        "name": "點",
-        "sound": "點"
-      },
-      "verify": false
-    },
-    {
-      "confusables": [],
-      "examples": [],
-      "extended": false,
-      "extra": {
-        "strokeCode": "T"
-      },
-      "glyph": "㇀",
-      "id": "hant.stroke-t",
-      "kind": "stroke",
-      "names": {
-        "en": "rising",
-        "pinyin": "tí",
-        "zh-Hans": "提",
-        "zh-Hant": "提"
-      },
-      "order": 20,
-      "sharedId": "han.stroke-t",
-      "strokeCount": 1,
-      "translit": "tí",
-      "tts": {
-        "name": "提",
-        "sound": "提"
-      },
-      "verify": false
-    },
-    {
-      "confusables": [],
-      "examples": [],
-      "extended": false,
-      "extra": {
-        "strokeCode": "SZ"
-      },
-      "glyph": "㇗",
-      "id": "hant.stroke-sz",
-      "kind": "stroke",
-      "names": {
-        "en": "vertical-turn",
-        "pinyin": "shùzhé",
-        "zh-Hans": "竖折",
-        "zh-Hant": "豎折"
-      },
-      "order": 21,
-      "sharedId": "han.stroke-sz",
-      "strokeCount": 1,
-      "translit": "shùzhé",
-      "tts": {
-        "name": "豎折",
-        "sound": "豎折"
-      },
-      "verify": false
-    },
-    {
-      "confusables": [],
-      "examples": [],
-      "extended": false,
-      "extra": {
-        "strokeCode": "HG"
-      },
-      "glyph": "㇖",
-      "id": "hant.stroke-hg",
-      "kind": "stroke",
-      "names": {
-        "en": "horizontal-hook",
-        "pinyin": "hénggōu",
-        "zh-Hans": "横钩",
-        "zh-Hant": "橫鉤"
-      },
-      "order": 22,
-      "sharedId": "han.stroke-hg",
-      "strokeCount": 1,
-      "translit": "hénggōu",
-      "tts": {
-        "name": "橫鉤",
-        "sound": "橫鉤"
-      },
-      "verify": false
-    },
-    {
-      "confusables": [],
-      "examples": [],
-      "extended": false,
-      "extra": {
-        "strokeCode": "SG"
-      },
-      "glyph": "㇚",
-      "id": "hant.stroke-sg",
-      "kind": "stroke",
-      "names": {
-        "en": "vertical-hook",
-        "pinyin": "shùgōu",
-        "zh-Hans": "竖钩",
-        "zh-Hant": "豎鉤"
-      },
-      "order": 23,
-      "sharedId": "han.stroke-sg",
-      "strokeCount": 1,
-      "translit": "shùgōu",
-      "tts": {
-        "name": "豎鉤",
-        "sound": "豎鉤"
-      },
-      "verify": false
-    },
-    {
-      "confusables": [],
-      "examples": [],
-      "extended": false,
-      "extra": {
-        "strokeCode": "HZG"
-      },
-      "glyph": "㇆",
-      "id": "hant.stroke-hzg",
-      "kind": "stroke",
-      "names": {
-        "en": "horizontal-turn-hook",
-        "pinyin": "héngzhégōu",
-        "zh-Hans": "横折钩",
-        "zh-Hant": "橫折鉤"
-      },
-      "order": 24,
-      "sharedId": "han.stroke-hzg",
-      "strokeCount": 1,
-      "translit": "héngzhégōu",
-      "tts": {
-        "name": "橫折鉤",
-        "sound": "橫折鉤"
-      },
-      "verify": false
-    },
-    {
-      "confusables": [],
-      "examples": [],
-      "extended": false,
-      "extra": {
-        "strokeCode": "SWG"
-      },
-      "glyph": "㇟",
-      "id": "hant.stroke-swg",
-      "kind": "stroke",
-      "names": {
-        "en": "vertical-bend-hook",
-        "pinyin": "shùwāngōu",
-        "zh-Hans": "竖弯钩",
-        "zh-Hant": "豎彎鉤"
-      },
-      "order": 25,
-      "sharedId": "han.stroke-swg",
-      "strokeCount": 1,
-      "translit": "shùwāngōu",
-      "tts": {
-        "name": "豎彎鉤",
-        "sound": "豎彎鉤"
-      },
-      "verify": false
-    },
-    {
-      "confusables": [],
-      "examples": [],
-      "extended": true,
-      "extra": {
-        "strokeCode": "SP"
-      },
-      "glyph": "㇓",
-      "id": "hant.stroke-sp",
-      "kind": "stroke",
-      "names": {
-        "en": "vertical-left-falling",
-        "pinyin": "shùpiě",
-        "zh-Hans": "竖撇",
-        "zh-Hant": "豎撇"
-      },
-      "order": 26,
-      "sharedId": "han.stroke-sp",
-      "strokeCount": 1,
-      "translit": "shùpiě",
-      "tts": {
-        "name": "豎撇",
-        "sound": "豎撇"
-      },
-      "verify": false
-    },
-    {
-      "confusables": [],
-      "examples": [],
-      "extended": true,
-      "extra": {
-        "strokeCode": "HP"
-      },
-      "glyph": "㇇",
-      "id": "hant.stroke-hp",
-      "kind": "stroke",
-      "names": {
-        "en": "horizontal-left-falling",
-        "pinyin": "héngpiě",
-        "zh-Hans": "横撇",
-        "zh-Hant": "橫撇"
-      },
-      "order": 27,
-      "sharedId": "han.stroke-hp",
-      "strokeCount": 1,
-      "translit": "héngpiě",
-      "tts": {
-        "name": "橫撇",
-        "sound": "橫撇"
-      },
-      "verify": false
-    },
-    {
-      "confusables": [],
-      "examples": [],
-      "extended": true,
-      "extra": {
-        "strokeCode": "PZ"
-      },
-      "glyph": "㇜",
-      "id": "hant.stroke-pz",
-      "kind": "stroke",
-      "names": {
-        "en": "left-falling-turn",
-        "pinyin": "piězhé",
-        "zh-Hans": "撇折",
-        "zh-Hant": "撇折"
-      },
-      "order": 28,
-      "sharedId": "han.stroke-pz",
-      "strokeCount": 1,
-      "translit": "piězhé",
-      "tts": {
-        "name": "撇折",
-        "sound": "撇折"
-      },
-      "verify": false
-    },
-    {
-      "confusables": [],
-      "examples": [],
-      "extended": true,
-      "extra": {
-        "strokeCode": "PD"
-      },
-      "glyph": "㇛",
-      "id": "hant.stroke-pd",
-      "kind": "stroke",
-      "names": {
-        "en": "left-falling-dot",
-        "pinyin": "piědiǎn",
-        "zh-Hans": "撇点",
-        "zh-Hant": "撇點"
-      },
-      "order": 29,
-      "sharedId": "han.stroke-pd",
-      "strokeCount": 1,
-      "translit": "piědiǎn",
-      "tts": {
-        "name": "撇點",
-        "sound": "撇點"
-      },
-      "verify": false
-    },
-    {
-      "confusables": [],
-      "examples": [],
-      "extended": true,
-      "extra": {
-        "strokeCode": "SW"
-      },
-      "glyph": "㇄",
-      "id": "hant.stroke-sw",
-      "kind": "stroke",
-      "names": {
-        "en": "vertical-bend",
-        "pinyin": "shùwān",
-        "zh-Hans": "竖弯",
-        "zh-Hant": "豎彎"
-      },
-      "order": 30,
-      "sharedId": "han.stroke-sw",
-      "strokeCount": 1,
-      "translit": "shùwān",
-      "tts": {
-        "name": "豎彎",
-        "sound": "豎彎"
-      },
-      "verify": false
-    },
-    {
-      "confusables": [],
-      "examples": [],
-      "extended": true,
-      "extra": {
-        "strokeCode": "WG"
-      },
-      "glyph": "㇁",
-      "id": "hant.stroke-wg",
-      "kind": "stroke",
-      "names": {
-        "en": "bent hook",
-        "pinyin": "wāngōu",
-        "zh-Hans": "弯钩",
-        "zh-Hant": "彎鉤"
-      },
-      "order": 31,
-      "sharedId": "han.stroke-wg",
-      "strokeCount": 1,
-      "translit": "wāngōu",
-      "tts": {
-        "name": "彎鉤",
-        "sound": "彎鉤"
-      },
-      "verify": false
-    },
-    {
-      "confusables": [],
-      "examples": [],
-      "extended": true,
-      "extra": {
-        "strokeCode": "BXG"
-      },
-      "glyph": "㇃",
-      "id": "hant.stroke-bxg",
-      "kind": "stroke",
-      "names": {
-        "en": "lying hook",
-        "pinyin": "wògōu",
-        "zh-Hans": "卧钩",
-        "zh-Hant": "臥鉤"
-      },
-      "order": 32,
-      "sharedId": "han.stroke-bxg",
-      "strokeCount": 1,
-      "translit": "wògōu",
-      "tts": {
-        "name": "臥鉤",
-        "sound": "臥鉤"
-      },
-      "verify": false
-    },
-    {
-      "confusables": [],
-      "examples": [],
-      "extended": true,
-      "extra": {
-        "strokeCode": "XG"
-      },
-      "glyph": "㇂",
-      "id": "hant.stroke-xg",
-      "kind": "stroke",
-      "names": {
-        "en": "slanting hook",
-        "pinyin": "xiégōu",
-        "zh-Hans": "斜钩",
-        "zh-Hant": "斜鉤"
-      },
-      "order": 33,
-      "sharedId": "han.stroke-xg",
-      "strokeCount": 1,
-      "translit": "xiégōu",
-      "tts": {
-        "name": "斜鉤",
-        "sound": "斜鉤"
-      },
-      "verify": false
-    },
-    {
-      "confusables": [],
-      "examples": [],
-      "extended": true,
-      "extra": {
-        "strokeCode": "HZWG"
-      },
-      "glyph": "㇈",
-      "id": "hant.stroke-hzwg",
-      "kind": "stroke",
-      "names": {
-        "en": "horizontal-turn-bend-hook",
-        "pinyin": "héngzhéwāngōu",
-        "zh-Hans": "横折弯钩",
-        "zh-Hant": "橫折彎鉤"
-      },
-      "order": 34,
-      "sharedId": "han.stroke-hzwg",
-      "strokeCount": 1,
-      "translit": "héngzhéwāngōu",
-      "tts": {
-        "name": "橫折彎鉤",
-        "sound": "橫折彎鉤"
       },
       "verify": false
     },
@@ -1456,7 +1030,7 @@
       "names": {
         "pinyin": "bā"
       },
-      "order": 35,
+      "order": 14,
       "sharedId": "han.u516b",
       "strokeCount": 2,
       "strokeCounts": {
@@ -1518,7 +1092,7 @@
       "names": {
         "pinyin": "qī"
       },
-      "order": 36,
+      "order": 15,
       "sharedId": "han.u4e03",
       "strokeCount": 2,
       "strokeCounts": {
@@ -1581,7 +1155,7 @@
       "names": {
         "pinyin": "ér"
       },
-      "order": 37,
+      "order": 16,
       "strokeCount": 8,
       "strokeCounts": {
         "simplified": 2,
@@ -1644,7 +1218,7 @@
       "names": {
         "pinyin": "lì"
       },
-      "order": 38,
+      "order": 17,
       "sharedId": "han.u529b",
       "strokeCount": 2,
       "strokeCounts": {
@@ -1670,6 +1244,16 @@
           "position": "initial",
           "text": "小心",
           "translit": "xiǎoxīn"
+        },
+        {
+          "meanings": {
+            "en": "primary school pupil",
+            "es": "alumno de primaria",
+            "fr": "écolier"
+          },
+          "position": "initial",
+          "text": "小學生",
+          "translit": "xiǎoxuéshēng"
         },
         {
           "meanings": {
@@ -1706,7 +1290,7 @@
       "names": {
         "pinyin": "xiǎo"
       },
-      "order": 39,
+      "order": 18,
       "sharedId": "han.u5c0f",
       "strokeCount": 3,
       "strokeCounts": {
@@ -1768,7 +1352,7 @@
       "names": {
         "pinyin": "tǔ"
       },
-      "order": 40,
+      "order": 19,
       "sharedId": "han.u571f",
       "strokeCount": 3,
       "strokeCounts": {
@@ -1830,7 +1414,7 @@
       "names": {
         "pinyin": "gōng"
       },
-      "order": 41,
+      "order": 20,
       "sharedId": "han.u5de5",
       "strokeCount": 3,
       "strokeCounts": {
@@ -1902,7 +1486,7 @@
       "names": {
         "pinyin": "shàng"
       },
-      "order": 42,
+      "order": 21,
       "sharedId": "han.u4e0a",
       "strokeCount": 3,
       "strokeCounts": {
@@ -1954,7 +1538,7 @@
       "names": {
         "pinyin": "xià"
       },
-      "order": 43,
+      "order": 22,
       "sharedId": "han.u4e0b",
       "strokeCount": 3,
       "strokeCounts": {
@@ -2028,7 +1612,7 @@
       "names": {
         "pinyin": "nǚ"
       },
-      "order": 44,
+      "order": 23,
       "sharedId": "han.u5973",
       "strokeCount": 3,
       "strokeCounts": {
@@ -2066,6 +1650,16 @@
           "position": "initial",
           "text": "門",
           "translit": "mén"
+        },
+        {
+          "meanings": {
+            "en": "main entrance",
+            "es": "entrada principal",
+            "fr": "entrée principale"
+          },
+          "position": "medial",
+          "text": "大門口",
+          "translit": "dàménkǒu"
         }
       ],
       "extended": false,
@@ -2091,7 +1685,7 @@
       "names": {
         "pinyin": "mén"
       },
-      "order": 45,
+      "order": 24,
       "strokeCount": 8,
       "strokeCounts": {
         "simplified": 3,
@@ -2144,7 +1738,7 @@
       "names": {
         "pinyin": "gè"
       },
-      "order": 46,
+      "order": 25,
       "strokeCount": 10,
       "strokeCounts": {
         "simplified": 3,
@@ -2191,6 +1785,16 @@
           "position": "initial",
           "text": "中文",
           "translit": "Zhōngwén"
+        },
+        {
+          "meanings": {
+            "en": "Chinese person",
+            "es": "chino / china",
+            "fr": "Chinois(e)"
+          },
+          "position": "initial",
+          "text": "中國人",
+          "translit": "Zhōngguórén"
         }
       ],
       "extended": false,
@@ -2217,7 +1821,7 @@
       "names": {
         "pinyin": "zhōng"
       },
-      "order": 47,
+      "order": 26,
       "sharedId": "han.u4e2d",
       "strokeCount": 4,
       "strokeCounts": {
@@ -2256,6 +1860,16 @@
         },
         {
           "meanings": {
+            "en": "see you tomorrow",
+            "es": "hasta mañana",
+            "fr": "à demain"
+          },
+          "position": "medial",
+          "text": "明天見",
+          "translit": "míngtiān jiàn"
+        },
+        {
+          "meanings": {
             "en": "tomorrow",
             "es": "mañana",
             "fr": "demain"
@@ -2263,16 +1877,6 @@
           "position": "final",
           "text": "明天",
           "translit": "míngtiān"
-        },
-        {
-          "meanings": {
-            "en": "sky",
-            "es": "cielo",
-            "fr": "ciel"
-          },
-          "position": "initial",
-          "text": "天空",
-          "translit": "tiānkōng"
         }
       ],
       "extended": false,
@@ -2299,7 +1903,7 @@
       "names": {
         "pinyin": "tiān"
       },
-      "order": 48,
+      "order": 27,
       "sharedId": "han.u5929",
       "strokeCount": 4,
       "strokeCounts": {
@@ -2383,7 +1987,7 @@
       "names": {
         "pinyin": "xīn"
       },
-      "order": 49,
+      "order": 28,
       "sharedId": "han.u5fc3",
       "strokeCount": 4,
       "strokeCounts": {
@@ -2467,7 +2071,7 @@
       "names": {
         "pinyin": "shǒu"
       },
-      "order": 50,
+      "order": 29,
       "sharedId": "han.u624b",
       "strokeCount": 4,
       "strokeCounts": {
@@ -2529,7 +2133,7 @@
       "names": {
         "pinyin": "wǔ"
       },
-      "order": 51,
+      "order": 30,
       "sharedId": "han.u4e94",
       "strokeCount": 4,
       "strokeCounts": {
@@ -2591,7 +2195,7 @@
       "names": {
         "pinyin": "liù"
       },
-      "order": 52,
+      "order": 31,
       "sharedId": "han.u516d",
       "strokeCount": 4,
       "strokeCounts": {
@@ -2664,7 +2268,7 @@
       "names": {
         "pinyin": "chē"
       },
-      "order": 53,
+      "order": 32,
       "strokeCount": 7,
       "strokeCounts": {
         "simplified": 4,
@@ -2691,6 +2295,26 @@
           "script": "Hant",
           "text": "再見",
           "translit": "zàijiàn"
+        },
+        {
+          "meanings": {
+            "en": "cannot see",
+            "es": "no poder ver",
+            "fr": "ne pas voir"
+          },
+          "position": "final",
+          "text": "看不見",
+          "translit": "kànbujiàn"
+        },
+        {
+          "meanings": {
+            "en": "see you tomorrow",
+            "es": "hasta mañana",
+            "fr": "à demain"
+          },
+          "position": "final",
+          "text": "明天見",
+          "translit": "míngtiān jiàn"
         }
       ],
       "extended": false,
@@ -2716,7 +2340,7 @@
       "names": {
         "pinyin": "jiàn"
       },
-      "order": 54,
+      "order": 33,
       "strokeCount": 7,
       "strokeCounts": {
         "simplified": 4,
@@ -2741,6 +2365,16 @@
           "position": "initial",
           "text": "不要",
           "translit": "búyào"
+        },
+        {
+          "meanings": {
+            "en": "cannot see",
+            "es": "no poder ver",
+            "fr": "ne pas voir"
+          },
+          "position": "medial",
+          "text": "看不見",
+          "translit": "kànbujiàn"
         }
       ],
       "extended": false,
@@ -2767,7 +2401,7 @@
       "names": {
         "pinyin": "bù"
       },
-      "order": 55,
+      "order": 34,
       "sharedId": "han.u4e0d",
       "strokeCount": 4,
       "strokeCounts": {
@@ -2793,6 +2427,16 @@
           "position": "final",
           "text": "中文",
           "translit": "Zhōngwén"
+        },
+        {
+          "meanings": {
+            "en": "Chinese literature",
+            "es": "literatura china",
+            "fr": "littérature chinoise"
+          },
+          "position": "medial",
+          "text": "中國文學",
+          "translit": "Zhōngguó wénxué"
         }
       ],
       "extended": false,
@@ -2819,7 +2463,7 @@
       "names": {
         "pinyin": "wén"
       },
-      "order": 56,
+      "order": 35,
       "sharedId": "han.u6587",
       "strokeCount": 4,
       "strokeCounts": {
@@ -2881,7 +2525,7 @@
       "names": {
         "pinyin": "niú"
       },
-      "order": 57,
+      "order": 36,
       "sharedId": "han.u725b",
       "strokeCount": 4,
       "strokeCounts": {
@@ -2932,13 +2576,13 @@
         },
         {
           "meanings": {
-            "en": "doctor",
-            "es": "médico",
-            "fr": "médecin"
+            "en": "primary school pupil",
+            "es": "alumno de primaria",
+            "fr": "écolier"
           },
           "position": "final",
-          "text": "醫生",
-          "translit": "yīshēng"
+          "text": "小學生",
+          "translit": "xiǎoxuéshēng"
         }
       ],
       "extended": false,
@@ -2965,7 +2609,7 @@
       "names": {
         "pinyin": "shēng"
       },
-      "order": 58,
+      "order": 37,
       "sharedId": "han.u751f",
       "strokeCount": 5,
       "strokeCounts": {
@@ -3027,7 +2671,7 @@
       "names": {
         "pinyin": "bái"
       },
-      "order": 59,
+      "order": 38,
       "sharedId": "han.u767d",
       "strokeCount": 5,
       "strokeCounts": {
@@ -3079,7 +2723,7 @@
       "names": {
         "pinyin": "tián"
       },
-      "order": 60,
+      "order": 39,
       "sharedId": "han.u7530",
       "strokeCount": 5,
       "strokeCounts": {
@@ -3143,7 +2787,7 @@
       "names": {
         "pinyin": "mù"
       },
-      "order": 61,
+      "order": 40,
       "sharedId": "han.u76ee",
       "strokeCount": 5,
       "strokeCounts": {
@@ -3205,7 +2849,7 @@
       "names": {
         "pinyin": "sì"
       },
-      "order": 62,
+      "order": 41,
       "sharedId": "han.u56db",
       "strokeCount": 5,
       "strokeCounts": {
@@ -3231,6 +2875,16 @@
           "position": "final",
           "text": "日本",
           "translit": "Rìběn"
+        },
+        {
+          "meanings": {
+            "en": "Japanese person",
+            "es": "japonés / japonesa",
+            "fr": "Japonais(e)"
+          },
+          "position": "medial",
+          "text": "日本人",
+          "translit": "Rìběnrén"
         }
       ],
       "extended": false,
@@ -3257,7 +2911,7 @@
       "names": {
         "pinyin": "běn"
       },
-      "order": 63,
+      "order": 42,
       "sharedId": "han.u672c",
       "strokeCount": 5,
       "strokeCounts": {
@@ -3321,7 +2975,7 @@
       "names": {
         "pinyin": "diàn"
       },
-      "order": 64,
+      "order": 43,
       "strokeCount": 13,
       "strokeCounts": {
         "simplified": 5,
@@ -3384,7 +3038,7 @@
       "names": {
         "pinyin": "shí"
       },
-      "order": 65,
+      "order": 44,
       "sharedId": "han.u77f3",
       "strokeCount": 5,
       "strokeCounts": {
@@ -3438,7 +3092,7 @@
       "names": {
         "pinyin": "dōng"
       },
-      "order": 66,
+      "order": 45,
       "strokeCount": 8,
       "strokeCounts": {
         "simplified": 5,
@@ -3501,7 +3155,7 @@
       "names": {
         "pinyin": "mǐ"
       },
-      "order": 67,
+      "order": 46,
       "sharedId": "han.u7c73",
       "strokeCount": 6,
       "strokeCounts": {
@@ -3563,7 +3217,7 @@
       "names": {
         "pinyin": "nián"
       },
-      "order": 68,
+      "order": 47,
       "sharedId": "han.u5e74",
       "strokeCount": 6,
       "strokeCounts": {
@@ -3625,7 +3279,7 @@
       "names": {
         "pinyin": "xī"
       },
-      "order": 69,
+      "order": 48,
       "sharedId": "han.u897f",
       "strokeCount": 6,
       "strokeCounts": {
@@ -3651,6 +3305,16 @@
           "position": "final",
           "text": "你好",
           "translit": "nǐ hǎo"
+        },
+        {
+          "meanings": {
+            "en": "hello everyone",
+            "es": "hola a todos",
+            "fr": "bonjour à tous"
+          },
+          "position": "final",
+          "text": "大家好",
+          "translit": "dàjiā hǎo"
         }
       ],
       "extended": false,
@@ -3677,7 +3341,7 @@
       "names": {
         "pinyin": "hǎo"
       },
-      "order": 70,
+      "order": 49,
       "sharedId": "han.u597d",
       "strokeCount": 6,
       "strokeCounts": {
@@ -3741,7 +3405,7 @@
       "names": {
         "pinyin": "yǒu"
       },
-      "order": 71,
+      "order": 50,
       "sharedId": "han.u6709",
       "strokeCount": 6,
       "strokeCounts": {
@@ -3793,7 +3457,7 @@
       "names": {
         "pinyin": "duō"
       },
-      "order": 72,
+      "order": 51,
       "sharedId": "han.u591a",
       "strokeCount": 6,
       "strokeCounts": {
@@ -3877,7 +3541,7 @@
       "names": {
         "pinyin": "zì"
       },
-      "order": 73,
+      "order": 52,
       "sharedId": "han.u5b57",
       "strokeCount": 6,
       "strokeCounts": {
@@ -3951,7 +3615,7 @@
       "names": {
         "pinyin": "chī"
       },
-      "order": 74,
+      "order": 53,
       "sharedId": "han.u5403",
       "strokeCount": 6,
       "strokeCounts": {
@@ -4025,7 +3689,7 @@
       "names": {
         "pinyin": "nǐ"
       },
-      "order": 75,
+      "order": 54,
       "sharedId": "han.u4f60",
       "strokeCount": 7,
       "strokeCounts": {
@@ -4089,7 +3753,7 @@
       "names": {
         "pinyin": "wǒ"
       },
-      "order": 76,
+      "order": 55,
       "sharedId": "han.u6211",
       "strokeCount": 7,
       "strokeCounts": {
@@ -4141,7 +3805,7 @@
       "names": {
         "pinyin": "nán"
       },
-      "order": 77,
+      "order": 56,
       "sharedId": "han.u7537",
       "strokeCount": 7,
       "strokeCounts": {
@@ -4205,7 +3869,7 @@
       "names": {
         "pinyin": "lái"
       },
-      "order": 78,
+      "order": 57,
       "strokeCount": 8,
       "strokeCounts": {
         "simplified": 7,
@@ -4278,7 +3942,7 @@
       "names": {
         "pinyin": "huā"
       },
-      "order": 79,
+      "order": 58,
       "sharedId": "han.u82b1",
       "strokeCount": 7,
       "strokeCounts": {
@@ -4360,7 +4024,7 @@
       "names": {
         "pinyin": "yǔ"
       },
-      "order": 80,
+      "order": 59,
       "sharedId": "han.u96e8",
       "strokeCount": 8,
       "strokeCounts": {
@@ -4423,7 +4087,7 @@
       "names": {
         "pinyin": "yú"
       },
-      "order": 81,
+      "order": 60,
       "strokeCount": 11,
       "strokeCounts": {
         "simplified": 8,
@@ -4448,6 +4112,16 @@
           "position": "initial",
           "text": "明天",
           "translit": "míngtiān"
+        },
+        {
+          "meanings": {
+            "en": "see you tomorrow",
+            "es": "hasta mañana",
+            "fr": "à demain"
+          },
+          "position": "initial",
+          "text": "明天見",
+          "translit": "míngtiān jiàn"
         }
       ],
       "extended": false,
@@ -4474,7 +4148,7 @@
       "names": {
         "pinyin": "míng"
       },
-      "order": 82,
+      "order": 61,
       "sharedId": "han.u660e",
       "strokeCount": 8,
       "strokeCounts": {
@@ -4526,7 +4200,7 @@
       "names": {
         "pinyin": "lín"
       },
-      "order": 83,
+      "order": 62,
       "sharedId": "han.u6797",
       "strokeCount": 8,
       "strokeCounts": {
@@ -4557,6 +4231,16 @@
         },
         {
           "meanings": {
+            "en": "Chinese person",
+            "es": "chino / china",
+            "fr": "Chinois(e)"
+          },
+          "position": "medial",
+          "text": "中國人",
+          "translit": "Zhōngguórén"
+        },
+        {
+          "meanings": {
             "en": "China",
             "es": "China",
             "fr": "Chine"
@@ -4564,6 +4248,16 @@
           "position": "final",
           "text": "中國",
           "translit": "Zhōngguó"
+        },
+        {
+          "meanings": {
+            "en": "Chinese literature",
+            "es": "literatura china",
+            "fr": "littérature chinoise"
+          },
+          "position": "medial",
+          "text": "中國文學",
+          "translit": "Zhōngguó wénxué"
         }
       ],
       "extended": false,
@@ -4589,7 +4283,7 @@
       "names": {
         "pinyin": "guó"
       },
-      "order": 84,
+      "order": 63,
       "strokeCount": 11,
       "strokeCounts": {
         "simplified": 8,
@@ -4619,13 +4313,23 @@
         },
         {
           "meanings": {
-            "en": "science",
-            "es": "ciencia",
-            "fr": "science"
+            "en": "primary school pupil",
+            "es": "alumno de primaria",
+            "fr": "écolier"
+          },
+          "position": "medial",
+          "text": "小學生",
+          "translit": "xiǎoxuéshēng"
+        },
+        {
+          "meanings": {
+            "en": "Chinese literature",
+            "es": "literatura china",
+            "fr": "littérature chinoise"
           },
           "position": "final",
-          "text": "科學",
-          "translit": "kēxué"
+          "text": "中國文學",
+          "translit": "Zhōngguó wénxué"
         },
         {
           "meanings": {
@@ -4661,7 +4365,7 @@
       "names": {
         "pinyin": "xué"
       },
-      "order": 85,
+      "order": 64,
       "strokeCount": 16,
       "strokeCounts": {
         "simplified": 8,
@@ -4701,6 +4405,16 @@
         },
         {
           "meanings": {
+            "en": "cannot see",
+            "es": "no poder ver",
+            "fr": "ne pas voir"
+          },
+          "position": "initial",
+          "text": "看不見",
+          "translit": "kànbujiàn"
+        },
+        {
+          "meanings": {
             "en": "to see",
             "es": "ver",
             "fr": "voir"
@@ -4734,7 +4448,7 @@
       "names": {
         "pinyin": "kàn"
       },
-      "order": 86,
+      "order": 65,
       "sharedId": "han.u770b",
       "strokeCount": 9,
       "strokeCounts": {
@@ -4816,7 +4530,7 @@
       "names": {
         "pinyin": "xīng"
       },
-      "order": 87,
+      "order": 66,
       "sharedId": "han.u661f",
       "strokeCount": 9,
       "strokeCounts": {
@@ -4842,6 +4556,16 @@
           "position": "initial",
           "text": "家人",
           "translit": "jiārén"
+        },
+        {
+          "meanings": {
+            "en": "hello everyone",
+            "es": "hola a todos",
+            "fr": "bonjour à tous"
+          },
+          "position": "medial",
+          "text": "大家好",
+          "translit": "dàjiā hǎo"
         },
         {
           "meanings": {
@@ -4878,7 +4602,7 @@
       "names": {
         "pinyin": "jiā"
       },
-      "order": 88,
+      "order": 67,
       "sharedId": "han.u5bb6",
       "strokeCount": 10,
       "strokeCounts": {
@@ -4889,6 +4613,552 @@
       "tts": {
         "name": "家",
         "sound": "家人"
+      },
+      "verify": false
+    },
+    {
+      "confusables": [],
+      "examples": [],
+      "extended": false,
+      "extra": {
+        "strokeCode": "H"
+      },
+      "glyph": "㇐",
+      "id": "hant.stroke-h",
+      "kind": "stroke",
+      "names": {
+        "en": "horizontal",
+        "pinyin": "héng",
+        "zh-Hans": "横",
+        "zh-Hant": "橫"
+      },
+      "order": 68,
+      "sharedId": "han.stroke-h",
+      "strokeCount": 1,
+      "translit": "héng",
+      "tts": {
+        "name": "橫",
+        "sound": "橫"
+      },
+      "verify": false
+    },
+    {
+      "confusables": [],
+      "examples": [],
+      "extended": false,
+      "extra": {
+        "strokeCode": "S"
+      },
+      "glyph": "㇑",
+      "id": "hant.stroke-s",
+      "kind": "stroke",
+      "names": {
+        "en": "vertical",
+        "pinyin": "shù",
+        "zh-Hans": "竖",
+        "zh-Hant": "豎"
+      },
+      "order": 69,
+      "sharedId": "han.stroke-s",
+      "strokeCount": 1,
+      "translit": "shù",
+      "tts": {
+        "name": "豎",
+        "sound": "豎"
+      },
+      "verify": false
+    },
+    {
+      "confusables": [],
+      "examples": [],
+      "extended": false,
+      "extra": {
+        "strokeCode": "P"
+      },
+      "glyph": "㇒",
+      "id": "hant.stroke-p",
+      "kind": "stroke",
+      "names": {
+        "en": "left-falling",
+        "pinyin": "piě",
+        "zh-Hans": "撇",
+        "zh-Hant": "撇"
+      },
+      "order": 70,
+      "sharedId": "han.stroke-p",
+      "strokeCount": 1,
+      "translit": "piě",
+      "tts": {
+        "name": "撇",
+        "sound": "撇"
+      },
+      "verify": false
+    },
+    {
+      "confusables": [],
+      "examples": [],
+      "extended": false,
+      "extra": {
+        "strokeCode": "N"
+      },
+      "glyph": "㇏",
+      "id": "hant.stroke-n",
+      "kind": "stroke",
+      "names": {
+        "en": "right-falling",
+        "pinyin": "nà",
+        "zh-Hans": "捺",
+        "zh-Hant": "捺"
+      },
+      "order": 71,
+      "sharedId": "han.stroke-n",
+      "strokeCount": 1,
+      "translit": "nà",
+      "tts": {
+        "name": "捺",
+        "sound": "捺"
+      },
+      "verify": false
+    },
+    {
+      "confusables": [],
+      "examples": [],
+      "extended": false,
+      "extra": {
+        "strokeCode": "D"
+      },
+      "glyph": "㇔",
+      "id": "hant.stroke-d",
+      "kind": "stroke",
+      "names": {
+        "en": "dot",
+        "pinyin": "diǎn",
+        "zh-Hans": "点",
+        "zh-Hant": "點"
+      },
+      "order": 72,
+      "sharedId": "han.stroke-d",
+      "strokeCount": 1,
+      "translit": "diǎn",
+      "tts": {
+        "name": "點",
+        "sound": "點"
+      },
+      "verify": false
+    },
+    {
+      "confusables": [],
+      "examples": [],
+      "extended": false,
+      "extra": {
+        "strokeCode": "T"
+      },
+      "glyph": "㇀",
+      "id": "hant.stroke-t",
+      "kind": "stroke",
+      "names": {
+        "en": "rising",
+        "pinyin": "tí",
+        "zh-Hans": "提",
+        "zh-Hant": "提"
+      },
+      "order": 73,
+      "sharedId": "han.stroke-t",
+      "strokeCount": 1,
+      "translit": "tí",
+      "tts": {
+        "name": "提",
+        "sound": "提"
+      },
+      "verify": false
+    },
+    {
+      "confusables": [],
+      "examples": [],
+      "extended": false,
+      "extra": {
+        "strokeCode": "HZ"
+      },
+      "glyph": "㇕",
+      "id": "hant.stroke-hz",
+      "kind": "stroke",
+      "names": {
+        "en": "horizontal-turn",
+        "pinyin": "héngzhé",
+        "zh-Hans": "横折",
+        "zh-Hant": "橫折"
+      },
+      "order": 74,
+      "sharedId": "han.stroke-hz",
+      "strokeCount": 1,
+      "translit": "héngzhé",
+      "tts": {
+        "name": "橫折",
+        "sound": "橫折"
+      },
+      "verify": false
+    },
+    {
+      "confusables": [],
+      "examples": [],
+      "extended": false,
+      "extra": {
+        "strokeCode": "SZ"
+      },
+      "glyph": "㇗",
+      "id": "hant.stroke-sz",
+      "kind": "stroke",
+      "names": {
+        "en": "vertical-turn",
+        "pinyin": "shùzhé",
+        "zh-Hans": "竖折",
+        "zh-Hant": "豎折"
+      },
+      "order": 75,
+      "sharedId": "han.stroke-sz",
+      "strokeCount": 1,
+      "translit": "shùzhé",
+      "tts": {
+        "name": "豎折",
+        "sound": "豎折"
+      },
+      "verify": false
+    },
+    {
+      "confusables": [],
+      "examples": [],
+      "extended": false,
+      "extra": {
+        "strokeCode": "HG"
+      },
+      "glyph": "㇖",
+      "id": "hant.stroke-hg",
+      "kind": "stroke",
+      "names": {
+        "en": "horizontal-hook",
+        "pinyin": "hénggōu",
+        "zh-Hans": "横钩",
+        "zh-Hant": "橫鉤"
+      },
+      "order": 76,
+      "sharedId": "han.stroke-hg",
+      "strokeCount": 1,
+      "translit": "hénggōu",
+      "tts": {
+        "name": "橫鉤",
+        "sound": "橫鉤"
+      },
+      "verify": false
+    },
+    {
+      "confusables": [],
+      "examples": [],
+      "extended": false,
+      "extra": {
+        "strokeCode": "SG"
+      },
+      "glyph": "㇚",
+      "id": "hant.stroke-sg",
+      "kind": "stroke",
+      "names": {
+        "en": "vertical-hook",
+        "pinyin": "shùgōu",
+        "zh-Hans": "竖钩",
+        "zh-Hant": "豎鉤"
+      },
+      "order": 77,
+      "sharedId": "han.stroke-sg",
+      "strokeCount": 1,
+      "translit": "shùgōu",
+      "tts": {
+        "name": "豎鉤",
+        "sound": "豎鉤"
+      },
+      "verify": false
+    },
+    {
+      "confusables": [],
+      "examples": [],
+      "extended": false,
+      "extra": {
+        "strokeCode": "HZG"
+      },
+      "glyph": "㇆",
+      "id": "hant.stroke-hzg",
+      "kind": "stroke",
+      "names": {
+        "en": "horizontal-turn-hook",
+        "pinyin": "héngzhégōu",
+        "zh-Hans": "横折钩",
+        "zh-Hant": "橫折鉤"
+      },
+      "order": 78,
+      "sharedId": "han.stroke-hzg",
+      "strokeCount": 1,
+      "translit": "héngzhégōu",
+      "tts": {
+        "name": "橫折鉤",
+        "sound": "橫折鉤"
+      },
+      "verify": false
+    },
+    {
+      "confusables": [],
+      "examples": [],
+      "extended": false,
+      "extra": {
+        "strokeCode": "SWG"
+      },
+      "glyph": "㇟",
+      "id": "hant.stroke-swg",
+      "kind": "stroke",
+      "names": {
+        "en": "vertical-bend-hook",
+        "pinyin": "shùwāngōu",
+        "zh-Hans": "竖弯钩",
+        "zh-Hant": "豎彎鉤"
+      },
+      "order": 79,
+      "sharedId": "han.stroke-swg",
+      "strokeCount": 1,
+      "translit": "shùwāngōu",
+      "tts": {
+        "name": "豎彎鉤",
+        "sound": "豎彎鉤"
+      },
+      "verify": false
+    },
+    {
+      "confusables": [],
+      "examples": [],
+      "extended": true,
+      "extra": {
+        "strokeCode": "SP"
+      },
+      "glyph": "㇓",
+      "id": "hant.stroke-sp",
+      "kind": "stroke",
+      "names": {
+        "en": "vertical-left-falling",
+        "pinyin": "shùpiě",
+        "zh-Hans": "竖撇",
+        "zh-Hant": "豎撇"
+      },
+      "order": 80,
+      "sharedId": "han.stroke-sp",
+      "strokeCount": 1,
+      "translit": "shùpiě",
+      "tts": {
+        "name": "豎撇",
+        "sound": "豎撇"
+      },
+      "verify": false
+    },
+    {
+      "confusables": [],
+      "examples": [],
+      "extended": true,
+      "extra": {
+        "strokeCode": "HP"
+      },
+      "glyph": "㇇",
+      "id": "hant.stroke-hp",
+      "kind": "stroke",
+      "names": {
+        "en": "horizontal-left-falling",
+        "pinyin": "héngpiě",
+        "zh-Hans": "横撇",
+        "zh-Hant": "橫撇"
+      },
+      "order": 81,
+      "sharedId": "han.stroke-hp",
+      "strokeCount": 1,
+      "translit": "héngpiě",
+      "tts": {
+        "name": "橫撇",
+        "sound": "橫撇"
+      },
+      "verify": false
+    },
+    {
+      "confusables": [],
+      "examples": [],
+      "extended": true,
+      "extra": {
+        "strokeCode": "PZ"
+      },
+      "glyph": "㇜",
+      "id": "hant.stroke-pz",
+      "kind": "stroke",
+      "names": {
+        "en": "left-falling-turn",
+        "pinyin": "piězhé",
+        "zh-Hans": "撇折",
+        "zh-Hant": "撇折"
+      },
+      "order": 82,
+      "sharedId": "han.stroke-pz",
+      "strokeCount": 1,
+      "translit": "piězhé",
+      "tts": {
+        "name": "撇折",
+        "sound": "撇折"
+      },
+      "verify": false
+    },
+    {
+      "confusables": [],
+      "examples": [],
+      "extended": true,
+      "extra": {
+        "strokeCode": "PD"
+      },
+      "glyph": "㇛",
+      "id": "hant.stroke-pd",
+      "kind": "stroke",
+      "names": {
+        "en": "left-falling-dot",
+        "pinyin": "piědiǎn",
+        "zh-Hans": "撇点",
+        "zh-Hant": "撇點"
+      },
+      "order": 83,
+      "sharedId": "han.stroke-pd",
+      "strokeCount": 1,
+      "translit": "piědiǎn",
+      "tts": {
+        "name": "撇點",
+        "sound": "撇點"
+      },
+      "verify": false
+    },
+    {
+      "confusables": [],
+      "examples": [],
+      "extended": true,
+      "extra": {
+        "strokeCode": "SW"
+      },
+      "glyph": "㇄",
+      "id": "hant.stroke-sw",
+      "kind": "stroke",
+      "names": {
+        "en": "vertical-bend",
+        "pinyin": "shùwān",
+        "zh-Hans": "竖弯",
+        "zh-Hant": "豎彎"
+      },
+      "order": 84,
+      "sharedId": "han.stroke-sw",
+      "strokeCount": 1,
+      "translit": "shùwān",
+      "tts": {
+        "name": "豎彎",
+        "sound": "豎彎"
+      },
+      "verify": false
+    },
+    {
+      "confusables": [],
+      "examples": [],
+      "extended": true,
+      "extra": {
+        "strokeCode": "WG"
+      },
+      "glyph": "㇁",
+      "id": "hant.stroke-wg",
+      "kind": "stroke",
+      "names": {
+        "en": "bent hook",
+        "pinyin": "wāngōu",
+        "zh-Hans": "弯钩",
+        "zh-Hant": "彎鉤"
+      },
+      "order": 85,
+      "sharedId": "han.stroke-wg",
+      "strokeCount": 1,
+      "translit": "wāngōu",
+      "tts": {
+        "name": "彎鉤",
+        "sound": "彎鉤"
+      },
+      "verify": false
+    },
+    {
+      "confusables": [],
+      "examples": [],
+      "extended": true,
+      "extra": {
+        "strokeCode": "BXG"
+      },
+      "glyph": "㇃",
+      "id": "hant.stroke-bxg",
+      "kind": "stroke",
+      "names": {
+        "en": "lying hook",
+        "pinyin": "wògōu",
+        "zh-Hans": "卧钩",
+        "zh-Hant": "臥鉤"
+      },
+      "order": 86,
+      "sharedId": "han.stroke-bxg",
+      "strokeCount": 1,
+      "translit": "wògōu",
+      "tts": {
+        "name": "臥鉤",
+        "sound": "臥鉤"
+      },
+      "verify": false
+    },
+    {
+      "confusables": [],
+      "examples": [],
+      "extended": true,
+      "extra": {
+        "strokeCode": "XG"
+      },
+      "glyph": "㇂",
+      "id": "hant.stroke-xg",
+      "kind": "stroke",
+      "names": {
+        "en": "slanting hook",
+        "pinyin": "xiégōu",
+        "zh-Hans": "斜钩",
+        "zh-Hant": "斜鉤"
+      },
+      "order": 87,
+      "sharedId": "han.stroke-xg",
+      "strokeCount": 1,
+      "translit": "xiégōu",
+      "tts": {
+        "name": "斜鉤",
+        "sound": "斜鉤"
+      },
+      "verify": false
+    },
+    {
+      "confusables": [],
+      "examples": [],
+      "extended": true,
+      "extra": {
+        "strokeCode": "HZWG"
+      },
+      "glyph": "㇈",
+      "id": "hant.stroke-hzwg",
+      "kind": "stroke",
+      "names": {
+        "en": "horizontal-turn-bend-hook",
+        "pinyin": "héngzhéwāngōu",
+        "zh-Hans": "横折弯钩",
+        "zh-Hant": "橫折彎鉤"
+      },
+      "order": 88,
+      "sharedId": "han.stroke-hzwg",
+      "strokeCount": 1,
+      "translit": "héngzhéwāngōu",
+      "tts": {
+        "name": "橫折彎鉤",
+        "sound": "橫折彎鉤"
       },
       "verify": false
     }
@@ -4940,47 +5210,18 @@
     {
       "id": "hant.starter",
       "itemIds": [
-        "hant.stroke-h",
         "hant.u4e00",
         "hant.u4e8c",
         "hant.u4e09",
-        "hant.stroke-s",
         "hant.u5341",
-        "hant.stroke-n",
         "hant.u4eba",
         "hant.u5927",
-        "hant.stroke-hz"
+        "hant.u53e3",
+        "hant.u65e5",
+        "hant.u6708",
+        "hant.u6728"
       ],
-      "label": "First strokes & characters"
-    },
-    {
-      "id": "hant.g.strokes-core",
-      "itemIds": [
-        "hant.stroke-p",
-        "hant.stroke-d",
-        "hant.stroke-t",
-        "hant.stroke-sz",
-        "hant.stroke-hg",
-        "hant.stroke-sg",
-        "hant.stroke-hzg",
-        "hant.stroke-swg"
-      ],
-      "label": "Core basic strokes"
-    },
-    {
-      "id": "hant.g.strokes-more",
-      "itemIds": [
-        "hant.stroke-sp",
-        "hant.stroke-hp",
-        "hant.stroke-pz",
-        "hant.stroke-pd",
-        "hant.stroke-sw",
-        "hant.stroke-wg",
-        "hant.stroke-bxg",
-        "hant.stroke-xg",
-        "hant.stroke-hzwg"
-      ],
-      "label": "More basic strokes"
+      "label": "First characters"
     },
     {
       "id": "hant.g.stage1",
@@ -4990,7 +5231,6 @@
     {
       "id": "hant.g.stage2",
       "itemIds": [
-        "hant.u53e3",
         "hant.u5c71",
         "hant.u5c0f",
         "hant.u571f",
@@ -5006,11 +5246,8 @@
     {
       "id": "hant.g.stage3",
       "itemIds": [
-        "hant.u65e5",
-        "hant.u6708",
         "hant.u6c34",
         "hant.u706b",
-        "hant.u6728",
         "hant.u4e2d",
         "hant.u5929",
         "hant.u5fc3",
@@ -5067,6 +5304,39 @@
         "hant.u5bb6"
       ],
       "label": "Starter characters: 7+ strokes"
+    },
+    {
+      "id": "hant.g.strokes-core",
+      "itemIds": [
+        "hant.stroke-h",
+        "hant.stroke-s",
+        "hant.stroke-p",
+        "hant.stroke-n",
+        "hant.stroke-d",
+        "hant.stroke-t",
+        "hant.stroke-hz",
+        "hant.stroke-sz",
+        "hant.stroke-hg",
+        "hant.stroke-sg",
+        "hant.stroke-hzg",
+        "hant.stroke-swg"
+      ],
+      "label": "Core basic strokes"
+    },
+    {
+      "id": "hant.g.strokes-more",
+      "itemIds": [
+        "hant.stroke-sp",
+        "hant.stroke-hp",
+        "hant.stroke-pz",
+        "hant.stroke-pd",
+        "hant.stroke-sw",
+        "hant.stroke-wg",
+        "hant.stroke-bxg",
+        "hant.stroke-xg",
+        "hant.stroke-hzwg"
+      ],
+      "label": "More basic strokes"
     }
   ]
 }

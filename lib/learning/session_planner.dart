@@ -456,12 +456,15 @@ class SessionPlanner {
     }
     final sameRun = p != null && p.ladderSession == sessionId;
     int left(int need, int have) => math.max(0, need - (sameRun ? have : 0));
-    final recalls = left(config.recallsToAcquire, p?.recalls ?? 0);
-    final cover = config.coverWriteComparesToAdvance;
-    final copies = config.copiesToAdvance;
+    final quick = c.item.isQuick;
+    final needed = quick ? config.quickRecallsToAcquire : config.recallsToAcquire;
+    final traces = quick ? 1 : config.tracesToAdvance;
+    final recalls = left(needed, p?.recalls ?? 0);
+    final cover = quick ? 0 : config.coverWriteComparesToAdvance;
+    final copies = quick ? 1 : config.copiesToAdvance;
     return switch (c.assistance) {
-      Assistance.demo => 1 + config.tracesToAdvance + copies + cover + config.recallsToAcquire,
-      Assistance.trace => left(config.tracesToAdvance, p?.traces ?? 0) + copies + cover + recalls,
+      Assistance.demo => 1 + traces + copies + cover + needed,
+      Assistance.trace => left(traces, p?.traces ?? 0) + copies + cover + recalls,
       Assistance.copy => left(copies, p?.copies ?? 0) + cover + recalls,
       Assistance.coverWriteCompare => left(cover, p?.coverWriteCompares ?? 0) + recalls,
       Assistance.recall || Assistance.free => math.max(1, recalls),
@@ -539,6 +542,7 @@ class SessionPlanner {
       config: config,
       rungSkip: effectiveRungSkip,
       probe: probe,
+      quick: item.isQuick,
       facet: card?.facet.name ?? 'form',
     );
     _states[key] = updated;

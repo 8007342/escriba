@@ -57,6 +57,7 @@ class PacingConfig {
     this.rungSkipChild = 1,
     this.rungSkipShape = 0.9,
     this.rungSkipTimeRatio = 1.2,
+    this.quickRecallsToAcquire = 2,
     this.fastTrackRecalls = 2,
     this.fastTrackInterleaved = 1,
     this.probeFirstChance = 0.6,
@@ -121,6 +122,10 @@ class PacingConfig {
   final int copiesToAdvance;
   final int coverWriteComparesToAdvance;
   final int recallsToAcquire;
+
+  /// Words and single strokes: one legible trace and one copy lead straight
+  /// to recall, and this many recalls (one of them interleaved) acquire.
+  final int quickRecallsToAcquire;
 
   /// Of [recallsToAcquire], how many must come after other items.
   final int interleavedRecallsToAcquire;

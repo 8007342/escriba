@@ -76,6 +76,7 @@ class ItemState {
       PacingConfig config = const PacingConfig(),
       int rungSkip = 0,
       bool probe = false,
+      bool quick = false,
       String facet = 'form'}) {
     var rec = r.level == Assistance.recall &&
             (probe || progress.state.isAcquiredOrBetter)
@@ -84,7 +85,7 @@ class ItemState {
     var newCard = card;
     final newFacets = Map<String, fsrs.Card>.of(facets);
     if (ReviewScheduler.feedsFsrs(r)) {
-      final tentative = stepMastery(progress, rec, config: config, rungSkip: rungSkip);
+      final tentative = stepMastery(progress, rec, config: config, rungSkip: rungSkip, quick: quick);
       if (tentative.state.isAcquiredOrBetter) {
         newCard = scheduler.review(card ?? scheduler.newCard(key, r.at), r);
         final priorFacet = newFacets[facet] ?? scheduler.newCard('$key:$facet', r.at);
@@ -92,7 +93,7 @@ class ItemState {
         rec = rec.withInterval(intervalDays(newCard));
       }
     }
-    final p = stepMastery(progress, rec, config: config, rungSkip: rungSkip);
+    final p = stepMastery(progress, rec, config: config, rungSkip: rungSkip, quick: quick);
     final keep = [...recent, rec];
     return ItemState(
       key: key,

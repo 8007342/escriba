@@ -75,5 +75,6 @@ function M.write(path, v)
   local f = assert(io.open(path, 'w')) f:write(M.encode(v)) f:close()
 end
 
-M.OUT = '/home/forge/.cache/tillandsias-project/tmp/claude-1000/-home-forge-src-escriba/e61fe680-8474-495a-9fab-3a6001c65947/scratchpad/content/'
+-- The seed files live one folder above the generators.
+M.OUT = (arg[0]:match('(.*/)') or './') .. '../'
 return M

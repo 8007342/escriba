@@ -269,10 +269,11 @@ class MasteryProgress {
 MasteryProgress replayMastery(Iterable<AttemptRecord> history,
     {PacingConfig config = const PacingConfig(),
     MasteryProgress from = MasteryProgress.initial,
-    int rungSkip = 0}) {
+    int rungSkip = 0,
+    bool quick = false}) {
   var p = from;
   for (final r in history) {
-    p = stepMastery(p, r, config: config, rungSkip: rungSkip);
+    p = stepMastery(p, r, config: config, rungSkip: rungSkip, quick: quick);
   }
   return p;
 }
@@ -306,8 +307,11 @@ MasteryProgress replayMastery(Iterable<AttemptRecord> history,
 ///   probe-first) is acquired after 2 legible recalls, 1 interleaved; its
 ///   first failure sends it to its fallback rung. A ladder resumed in a
 ///   later session starts one rung below the one reached.
+/// - **Quick** items (words, single strokes): one legible trace, then one
+///   copy, then recall; [PacingConfig.quickRecallsToAcquire] legible recalls,
+///   1 interleaved, acquire them.
 MasteryProgress stepMastery(MasteryProgress p, AttemptRecord r,
-    {PacingConfig config = const PacingConfig(), int rungSkip = 0}) {
+    {PacingConfig config = const PacingConfig(), int rungSkip = 0, bool quick = false}) {
   if (r.level == Assistance.free) {
     return p.copyWith(
         attempts: p.attempts + 1,
@@ -369,7 +373,7 @@ MasteryProgress stepMastery(MasteryProgress p, AttemptRecord r,
         p = p._rung(up(Assistance.trace));
       } else if (atLevel && r.legible) {
         final t = p.traces + 1;
-        p = t >= config.tracesToAdvance
+        p = t >= (quick ? 1 : config.tracesToAdvance)
             ? p._rung(Assistance.copy)
             : p.copyWith(traces: t);
       }
@@ -378,8 +382,8 @@ MasteryProgress stepMastery(MasteryProgress p, AttemptRecord r,
         p = p._rung(up(Assistance.copy));
       } else if (atLevel && r.legible) {
         final c = p.copies + 1;
-        p = c >= config.copiesToAdvance
-            ? p._rung(Assistance.coverWriteCompare)
+        p = c >= (quick ? 1 : config.copiesToAdvance)
+            ? p._rung(quick ? Assistance.recall : Assistance.coverWriteCompare)
             : p.copyWith(copies: c);
       }
     case Assistance.coverWriteCompare:
@@ -390,7 +394,7 @@ MasteryProgress stepMastery(MasteryProgress p, AttemptRecord r,
             : p.copyWith(coverWriteCompares: c);
       }
     case Assistance.recall:
-      p = _stepRecall(p, r, atLevel, config);
+      p = _stepRecall(p, r, atLevel, config, quick);
     case Assistance.free:
       break;
   }
@@ -398,7 +402,7 @@ MasteryProgress stepMastery(MasteryProgress p, AttemptRecord r,
 }
 
 MasteryProgress _stepRecall(
-    MasteryProgress p, AttemptRecord r, bool atLevel, PacingConfig config) {
+    MasteryProgress p, AttemptRecord r, bool atLevel, PacingConfig config, bool quick) {
   if (p.fastTrack && p.state == MasteryState.learning && atLevel) {
     if (!r.legible) {
       // "I don't know" or illegible: back to the ordinary ladder.
@@ -473,8 +477,8 @@ MasteryProgress _stepRecall(
     final interleaved = p.interleavedRecalls +
         ((r.gap ?? 0) >= config.interleaveMinGap ? 1 : 0);
     p = p.copyWith(recalls: recalls, interleavedRecalls: interleaved);
-    if (recalls >= config.recallsToAcquire &&
-        interleaved >= config.interleavedRecallsToAcquire) {
+    if (recalls >= (quick ? config.quickRecallsToAcquire : config.recallsToAcquire) &&
+        interleaved >= (quick ? 1 : config.interleavedRecallsToAcquire)) {
       p = p.copyWith(state: MasteryState.acquired, acquiredAt: r.at);
     } else {
       return p;

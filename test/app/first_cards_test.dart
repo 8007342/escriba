@@ -44,12 +44,10 @@ void main() {
       expect(p.plannerCard!.script, script);
       expect(find.byKey(const Key('target-glyph')), findsOneWidget);
       if (script == 'hans' || script == 'hant') {
-        // The Han first card is the basic stroke 横: named, demoed, graded
-        // against its stroke reference.
-        expect(p.plannerCard!.itemId, '$script.stroke-h');
-        expect(p.card!.target.glyph, '㇐');
-        expect(p.card!.target.name, script == 'hans' ? '横 (héng)' : '橫 (héng)');
-        expect(p.card!.target.exampleMeaning, 'horizontal');
+        // The Han first card is a real character, demoed and graded against
+        // its stroke reference.
+        expect(p.plannerCard!.itemId, '$script.u4e00');
+        expect(p.card!.target.glyph, '一');
         expect(p.demo, isNotNull, reason: 'the stroke demo plays from its reference');
         expect(p.demo!.strokes, hasLength(1));
       }

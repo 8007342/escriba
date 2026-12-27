@@ -57,6 +57,10 @@ class LearningItem {
   /// A word (or phrase) built from glyph items.
   bool get isWord => components.isNotEmpty;
 
+  /// Little to rehearse: a word (its letters are known already) or a single
+  /// stroke. It climbs the acquisition ladder in half the cards.
+  bool get isQuick => isWord || strokeCount <= 1;
+
   /// Key under which this item's state is stored: [sharedId] when the item
   /// is shared across scripts, otherwise [id].
   String get stateKey => sharedId ?? id;

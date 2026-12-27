@@ -140,6 +140,16 @@ local ZH = {
  {'月亮','月亮','yuèliang',M('moon','lune','luna')},{'星星','星星','xīngxing',M('star','étoile','estrella')},
  {'花园','花園','huāyuán',M('garden','jardin','jardín')},{'森林','森林','sēnlín',M('forest','forêt','bosque')},
  {'开心','開心','kāixīn',M('happy','content','contento')},{'生日','生日','shēngrì',M('birthday','anniversaire','cumpleaños')},
+ -- Numbers and longer words spelled with the starter characters, so words
+ -- grow past two characters as soon as the first ones are known.
+ {'十二','十二','shí\'èr',M('twelve','douze','doce')},{'三十','三十','sānshí',M('thirty','trente','treinta')},
+ {'大人','大人','dàren',M('adult','adulte','adulto')},
+ {'二十一','二十一','èrshíyī',M('twenty-one','vingt et un','veintiuno')},{'三十二','三十二','sānshí\'èr',M('thirty-two','trente-deux','treinta y dos')},
+ {'十二月','十二月','shí\'èryuè',M('December','décembre','diciembre')},{'大门口','大門口','dàménkǒu',M('main entrance','entrée principale','entrada principal')},
+ {'日本人','日本人','Rìběnrén',M('Japanese person','Japonais(e)','japonés / japonesa')},{'中国人','中國人','Zhōngguórén',M('Chinese person','Chinois(e)','chino / china')},
+ {'小学生','小學生','xiǎoxuéshēng',M('primary school pupil','écolier','alumno de primaria')},{'大学生','大學生','dàxuéshēng',M('university student','étudiant','universitario')},
+ {'看不见','看不見','kànbujiàn',M('cannot see','ne pas voir','no poder ver')},{'明天见','明天見','míngtiān jiàn',M('see you tomorrow','à demain','hasta mañana')},
+ {'大家好','大家好','dàjiā hǎo',M('hello everyone','bonjour à tous','hola a todos')},{'中国文学','中國文學','Zhōngguó wénxué',M('Chinese literature','littérature chinoise','literatura china')},
 }
 local HE = {
  {'אב','אָב','av',M('father','père','padre')},{'אם','אֵם','em',M('mother','mère','madre')},{'בן','בֵּן','ben',M('son','fils','hijo')},
