@@ -3,6 +3,7 @@
 // Real view models over the bundled catalog and an in-memory repository
 // with some sample progress, and the bundled UI + script fonts.
 import 'package:escriba/app/app.dart';
+import 'package:escriba/app/practice_controller.dart';
 import 'package:escriba/app/services.dart';
 import 'package:escriba/learning/learning.dart' as learning;
 import 'package:flutter/widgets.dart';
@@ -88,6 +89,38 @@ void main() {
   testWidgets('tablet run start', (t) => shot(t, tablet, 'tablet-landscape-run-start', tab: 'practice-start'));
   testWidgets('tablet run so far', (t) => shot(t, tablet, 'tablet-landscape-run-sofar', write: true, tab: 'practice-sofar'));
   testWidgets('phone run so far', (t) => shot(t, phone, 'phone-portrait-run-sofar', write: true, tab: 'practice-sofar'));
+
+  // Arabic words: tails and dots below the line, the box on the left, the
+  // small actions right under it.
+  Future<void> arabic(WidgetTester tester, Size size, String name, String text, {bool check = false}) async {
+    final s = await learner(grader: FakeGrader());
+    final vms = await pumpReal(tester, size, s);
+    final p = vms.practice as PracticeController..setAutoAdvance(false);
+    final w = s.wordsFor('arab').firstWhere((w) => w.text == text);
+    // ignore: invalid_use_of_visible_for_testing_member
+    p.present(learning.Card(
+      itemId: w.item.id,
+      script: 'arab',
+      assistance: learning.Assistance.trace,
+      isNew: false,
+      isReview: false,
+      isWord: true,
+    ));
+    await tester.pump(const Duration(milliseconds: 100));
+    if (check) {
+      await writeStroke(tester, strokeIn(tester, const Key('slot-target-rtl')), start: Duration.zero, ms: 120);
+      await tester.tap(find.byKey(const Key('practice-check')));
+      for (var i = 0; i < 6; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+    }
+    await expectLater(find.byType(EscribaApp), matchesGoldenFile('../../docs/ux/$name.png'));
+    s.dispose();
+  }
+
+  testWidgets('phone arabic word', (t) => arabic(t, phone, 'phone-portrait-arabic-word', 'خبز'));
+  testWidgets('tablet arabic word', (t) => arabic(t, tablet, 'tablet-landscape-arabic-word', 'جورب', check: true));
+  testWidgets('tablet portrait arabic word', (t) => arabic(t, const Size(800, 1280), 'tablet-portrait-arabic-word', 'ريح'));
 
   // Fill the screen at common sizes, and the feedback tones.
   FakeGrader g({bool legible = true, List<String> keys = const [], double? beauty}) =>

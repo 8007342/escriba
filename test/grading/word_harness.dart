@@ -9,7 +9,7 @@ import 'package:escriba/app/script_info.dart';
 import 'package:escriba/content/content.dart' hide Variant;
 import 'package:escriba/grading/grading.dart';
 import 'package:escriba/grading/word_cells.dart';
-import 'package:escriba/notebook/pages/practice_page.dart' show FitLine, slotFrame;
+import 'package:escriba/notebook/pages/practice_page.dart' show FitLine, arabicReach, slotFrame;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -78,7 +78,7 @@ class WordBench {
     final rtl = script == 'arab' || script == 'hebr';
     final ems = FitLine.widthOf(w, style.copyWith(fontSize: 100), rtl ? TextDirection.rtl : TextDirection.ltr) / 100;
     return gradingFrame(
-      slotFrame(const Size(640, 200), rtl: rtl, square: info.cjk, chars: w.runes.length, ems: ems, maxSide: 141.7),
+      slotFrame(const Size(640, 200), square: info.cjk, reach: arabicReach(w), chars: w.runes.length, ems: ems, maxSide: 141.7),
     );
   }
 

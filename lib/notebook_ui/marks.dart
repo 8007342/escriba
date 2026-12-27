@@ -200,9 +200,13 @@ class ScribbleButton extends StatelessWidget {
     this.color = NotebookPalette.ink,
     this.arrow = true,
     this.size,
+    this.small = false,
   });
 
   final String label;
+
+  /// Written small, with the whole ruled line as its touch area.
+  final bool small;
   final VoidCallback? onPressed;
   final Color color;
   final bool arrow;
@@ -214,6 +218,16 @@ class ScribbleButton extends StatelessWidget {
     final enabled = onPressed != null;
     final c = enabled ? color : NotebookPalette.pencil;
     final text = label;
+    final fontSize = size ?? m.lineSpacing * (small ? 0.58 : 0.95);
+    final Widget written = Padding(
+      padding: EdgeInsets.only(right: arrow ? 12 : 0, bottom: 2),
+      child: HandUnderline(
+        arrow: arrow,
+        seed: label,
+        color: c,
+        child: Text(text, style: HandStyles.title(m, color: c).copyWith(fontSize: fontSize)),
+      ),
+    );
     return Semantics(
       identifier: semanticsIdOf(key),
       button: true,
@@ -226,18 +240,12 @@ class ScribbleButton extends StatelessWidget {
         onMark: (pts, size) {
           if (enabled) onPressed!();
         },
-        child: Padding(
-          padding: EdgeInsets.only(right: arrow ? 12 : 0, bottom: 2),
-          child: HandUnderline(
-            arrow: arrow,
-            seed: label,
-            color: c,
-            child: Text(
-              text,
-              style: HandStyles.title(m, color: c).copyWith(fontSize: size ?? m.lineSpacing * 0.95),
-            ),
-          ),
-        ),
+        child: !small
+            ? written
+            : ConstrainedBox(
+                constraints: BoxConstraints(minHeight: m.lineSpacing, minWidth: m.lineSpacing * 1.3),
+                child: Center(widthFactor: 1, heightFactor: 1, child: written),
+              ),
       ),
     );
   }

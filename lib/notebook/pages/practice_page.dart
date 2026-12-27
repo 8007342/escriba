@@ -373,11 +373,14 @@ Widget recallMark(RuleMetrics m, double size, String cue) => Text(
 /// stays inside its cell right of the red margin; its baseline stays on
 /// the rule.
 class FitLine extends StatelessWidget {
-  const FitLine(this.text, {super.key, required this.style, this.direction});
+  const FitLine(this.text, {super.key, required this.style, this.direction, this.minScale = 0});
 
   final String text;
   final TextStyle style;
   final TextDirection? direction;
+
+  /// Smallest scale to shrink to; longer text then fades out at the end.
+  final double minScale;
 
   /// [text]'s width in [style] (one line).
   static double widthOf(String text, TextStyle style, TextDirection direction) {
@@ -396,12 +399,17 @@ class FitLine extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, c) {
         var s = style;
+        var overflow = TextOverflow.visible;
         if (c.hasBoundedWidth) {
           final w = widthOf(text, style, direction ?? Directionality.of(context));
-          if (w > c.maxWidth && w > 0) s = style.copyWith(fontSize: style.fontSize! * c.maxWidth / w * 0.98);
+          if (w > c.maxWidth && w > 0) {
+            final k = c.maxWidth / w * 0.98;
+            s = style.copyWith(fontSize: style.fontSize! * math.max(k, minScale));
+            if (k < minScale) overflow = TextOverflow.fade;
+          }
         }
         return OnRules(
-          child: Text(text, textDirection: direction, style: s, maxLines: 1, softWrap: false),
+          child: Text(text, textDirection: direction, style: s, maxLines: 1, softWrap: false, overflow: overflow),
         );
       },
     );
@@ -479,6 +487,11 @@ class _GlyphBlock extends StatelessWidget {
           ],
         ),
       );
+    }
+    if (l.scriptCode != null) {
+      // A fading line is clipped above and below too, which cuts dots and
+      // tails off: shrink it instead.
+      return FitLine(l.text, key: l.key, style: style, direction: l.direction, minScale: 0.6);
     }
     return OnRules(
       key: l.key,
@@ -653,6 +666,10 @@ class _WritingPageState extends State<_WritingPage> {
 
   PromptCardView get card => widget.card;
 
+  /// Lines kept for the verdict under the actions, so nothing moves when it
+  /// appears.
+  static const _feedbackLines = 2;
+
   /// The lesson-box side in logical px (null: fill the slot), latched while
   /// either slot holds ink so the box never moves or resizes under the pen.
   double? _cellPx;
@@ -716,12 +733,103 @@ class _WritingPageState extends State<_WritingPage> {
     final shown = hide ? 'it from memory' : t.glyph;
     Widget label(String s) => SizedBox(height: m.lineSpacing, child: PencilLine(s, maxLines: 1));
     final cell = _writingCell(context);
+    // Right under the writing box, where the hand already is: small "check"
+    // and "next", then the other tools, on one line.
+    final actions = PageRow(
+      child: SizedBox(
+        height: m.lineSpacing,
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: Alignment.centerLeft,
+          child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    PendingCheckArc(
+                      pending: vm.autoCheck,
+                      child: ScribbleButton(
+                        small: true,
+                        key: const Key('practice-check'),
+                        label: vm.busy ? 'checking…' : 'check',
+                        onPressed: fb == null && !vm.busy ? vm.submit : null,
+                      ),
+                    ),
+                    if (fb != null && (fb.legible || vm.inkFor(PracticeSlot.target).inkStrokes.isNotEmpty)) ...[
+                      SizedBox(width: m.lineSpacing * 0.6),
+                      ScribbleButton(small: true, key: const Key('practice-next'), label: 'next', onPressed: vm.busy ? null : vm.next),
+                    ],
+                    if (card.knownReference == KnownReferenceMode.hidden && !vm.hintRevealed && fb == null) ...[
+                      SizedBox(width: m.lineSpacing * 0.6),
+                      ScribbleButton(
+                        small: true,
+                        key: const Key('practice-hint'),
+                        label: 'hint',
+                        arrow: false,
+                        color: NotebookPalette.pencil,
+                        onPressed: vm.revealHint,
+                      ),
+                    ],
+                    if (highlight != null && highlight.hasModel) ...[
+                      SizedBox(width: m.lineSpacing * 0.6),
+                      ScribbleButton(
+                        small: true,
+                        key: const Key('practice-model'),
+                        label: showModel ? 'hide model' : 'compare with model',
+                        arrow: false,
+                        color: FeedbackInk.green,
+                        onPressed: () {
+                          vm.cancelAutoAdvance();
+                          setState(() => _modelChoice = !showModel);
+                        },
+                      ),
+                    ],
+                    if (demo != null && demo.glyph == t.glyph) ...[
+                      SizedBox(width: m.lineSpacing * 0.6),
+                      ScribbleButton(
+                        small: true,
+                        key: const Key('practice-demo'),
+                        label: 'show me',
+                        arrow: false,
+                        color: NotebookPalette.redPen,
+                        onPressed: () {
+                          _idle?.cancel();
+                          vm.markModelRevealed();
+                          setState(() {
+                            _demoRuns++;
+                            _autoplay = true;
+                          });
+                        },
+                      ),
+                    ],
+                    if (widget.compactPrompt) ...[
+                      SizedBox(width: m.lineSpacing * 0.6),
+                      ScribbleButton(
+                        small: true,
+                        key: Key(card.isDictation ? 'dictation-replay' : 'practice-speak'),
+                        label: card.isDictation ? 'listen again' : 'hear it',
+                        arrow: false,
+                        color: NotebookPalette.pencil,
+                        onPressed: vm.speakPrompt,
+                      ),
+                    ],
+                    SizedBox(width: m.lineSpacing * 0.6),
+                    Text('${vm.done} / ${vm.planned}', key: const Key('practice-tally'), style: HandStyles.small(m)),
+                  ],
+                ),
+        ),
+      ),
+    );
+    final feedback = SizedBox(
+      height: _feedbackLines * m.lineSpacing,
+      child: fb == null ? null : _Feedback(fb: fb, vm: vm),
+    );
     // The slots take what is left, in whole lines, so every row below
     // them stays on the rules. Once calibrated, the ungraded known-script slot
     // auto-collapses so 100% of the writing area belongs to the target script.
     final slots = LayoutBuilder(
       builder: (context, c) {
-        final lines = (c.maxHeight / m.lineSpacing).floor();
+        // The labels, the writing slots, then the actions and the feedback.
+        final lines = (c.maxHeight / m.lineSpacing).floor() - 1 - _feedbackLines;
         if (!card.showKnownSlot) {
           final maxLines = math.max(2, ((c.maxWidth * 0.78) / m.lineSpacing).floor());
           final slot =
@@ -759,6 +867,8 @@ class _WritingPageState extends State<_WritingPage> {
                   brushScale: _brushScale,
                 ),
               ),
+              actions,
+              feedback,
             ],
           );
         }
@@ -812,6 +922,8 @@ class _WritingPageState extends State<_WritingPage> {
                 brushScale: _brushScale,
               ),
             ),
+            actions,
+            feedback,
           ],
         );
       },
@@ -822,88 +934,6 @@ class _WritingPageState extends State<_WritingPage> {
         children: [
           if (widget.compactPrompt) ..._compactPrompt(context) else const BlankLine(),
           Expanded(child: slots),
-          SizedBox(
-            height: 2 * m.lineSpacing,
-            child: fb == null ? null : _Feedback(fb: fb, vm: vm),
-          ),
-          PageRow(
-            child: SizedBox(
-              height: m.lineSpacing,
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: AlignmentDirectional.bottomStart,
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    PendingCheckArc(
-                      pending: vm.autoCheck,
-                      child: ScribbleButton(
-                        key: const Key('practice-check'),
-                        label: vm.busy ? 'checking…' : 'check',
-                        onPressed: fb == null && !vm.busy ? vm.submit : null,
-                      ),
-                    ),
-                    SizedBox(width: m.lineSpacing),
-                    if (fb != null && (fb.legible || vm.inkFor(PracticeSlot.target).inkStrokes.isNotEmpty))
-                      ScribbleButton(key: const Key('practice-next'), label: 'next', onPressed: vm.busy ? null : vm.next),
-                    if (card.knownReference == KnownReferenceMode.hidden && !vm.hintRevealed && fb == null) ...[
-                      SizedBox(width: m.lineSpacing),
-                      ScribbleButton(
-                        key: const Key('practice-hint'),
-                        label: 'hint',
-                        arrow: false,
-                        color: NotebookPalette.pencil,
-                        onPressed: vm.revealHint,
-                      ),
-                    ],
-                    if (highlight != null && highlight.hasModel) ...[
-                      SizedBox(width: m.lineSpacing),
-                      ScribbleButton(
-                        key: const Key('practice-model'),
-                        label: showModel ? 'hide model' : 'compare with model',
-                        arrow: false,
-                        color: FeedbackInk.green,
-                        onPressed: () {
-                          vm.cancelAutoAdvance();
-                          setState(() => _modelChoice = !showModel);
-                        },
-                      ),
-                    ],
-                    if (demo != null && demo.glyph == t.glyph) ...[
-                      SizedBox(width: m.lineSpacing),
-                      ScribbleButton(
-                        key: const Key('practice-demo'),
-                        label: 'show me',
-                        arrow: false,
-                        color: NotebookPalette.redPen,
-                        onPressed: () {
-                          _idle?.cancel();
-                          vm.markModelRevealed();
-                          setState(() {
-                            _demoRuns++;
-                            _autoplay = true;
-                          });
-                        },
-                      ),
-                    ],
-                    if (widget.compactPrompt) ...[
-                      SizedBox(width: m.lineSpacing),
-                      ScribbleButton(
-                        key: Key(card.isDictation ? 'dictation-replay' : 'practice-speak'),
-                        label: card.isDictation ? 'listen again' : 'hear it',
-                        arrow: false,
-                        color: NotebookPalette.pencil,
-                        onPressed: vm.speakPrompt,
-                      ),
-                    ],
-                    SizedBox(width: m.lineSpacing),
-                    Text('${vm.done} / ${vm.planned}', key: const Key('practice-tally'), style: HandStyles.small(m)),
-                  ],
-                ),
-              ),
-            ),
-          ),
         ],
       ),
     );
@@ -916,16 +946,14 @@ class _WritingPageState extends State<_WritingPage> {
     final big = m.lineSpacing * 1.4;
     Widget glyph(String g, String script, TextDirection? d) =>
         FitLine(g, direction: d, style: HandStyles.script(script, big));
-    Widget line(String s, {String? script, Color? color}) => OnRules(
-      child: Text(
-        s,
-        maxLines: 1,
-        overflow: TextOverflow.fade,
-        softWrap: false,
-        style: script == null
-            ? HandStyles.body(m, color: color ?? NotebookPalette.ink)
-            : HandStyles.body(m).merge(HandStyles.script(script, m.bodySize * 1.05)),
-      ),
+    // Shrunk rather than faded: fading clips the dots below the line too.
+    Widget line(String s, {String? script, Color? color}) => FitLine(
+      s,
+      direction: TextDirection.ltr,
+      minScale: 0.6,
+      style: script == null
+          ? HandStyles.body(m, color: color ?? NotebookPalette.ink)
+          : HandStyles.body(m).merge(HandStyles.script(script, m.bodySize * 1.05)),
     );
     // The glyph cell: bounded both horizontally (up to 45% of the row) and
     // vertically (height * lineSpacing) so tall script metrics like Amiri
@@ -943,9 +971,9 @@ class _WritingPageState extends State<_WritingPage> {
                 SizedBox(
                   width: width,
                   height: m.lineSpacing * height,
-                  child: ClipRect(
-                    child: Align(alignment: AlignmentDirectional.centerStart, child: g),
-                  ),
+                  // Never clipped: the dots and tails of ج ي ر hang below the
+                  // rule, like on paper.
+                  child: Align(alignment: AlignmentDirectional.centerStart, child: g),
                 ),
                 SizedBox(width: m.lineSpacing * 0.25),
                 Expanded(
@@ -995,12 +1023,36 @@ class _WritingPageState extends State<_WritingPage> {
         ],
         2,
       ),
+      if (!hide && (arabicReach(t.glyph)?.down ?? 0) > 0.5) const BlankLine(),
     ];
   }
 }
 
-/// The lesson box of a writing slot of [size]: a square at the start side
-/// (right for RTL scripts). [square]: Han/kana cell, glyph centred, CJK
+/// How far an Arabic [text] reaches above and below its line, in em
+/// (measured on Amiri), or null when it stays within the usual box: a tail
+/// goes deep only on the last letter (م ي ح), a hamza tops an alef.
+({double up, double down})? arabicReach(String text) {
+  if (!text.runes.any((r) => r >= 0x0621 && r <= 0x06D3)) return null;
+  final last = text.substring(text.length - 1);
+  final up = text.contains(RegExp('[أإ]')) ? 1.03 : (text.contains(RegExp('[آك]')) ? 0.93 : 0.82);
+  final down = text.endsWith('لم') ? 0.74 : 'جحخعغمي'.contains(last) ? 0.6 : ('سشلنىئ'.contains(last) ? 0.38 : 0.3);
+  return (up: up, down: down);
+}
+
+/// The letter size and the ruled line, as shares of the lesson box's side,
+/// that keep a text of this [reach] inside it. The usual box: letters of 0.8,
+/// the line at 0.75.
+({double unit, double line}) lineFor(({double up, double down})? reach) {
+  if (reach == null) return (unit: 0.8, line: 0.75);
+  final total = reach.up + reach.down;
+  final unit = math.min(0.8, 0.96 / total);
+  final slack = 0.96 - total * unit;
+  return (unit: unit, line: 0.02 + slack / 2 + reach.up * unit);
+}
+
+/// The lesson box of a writing slot of [size]: a square at the left side,
+/// for right-to-left scripts too (the page's right edge leaves the hand no
+/// room to rest). [square]: Han/kana cell, glyph centred, CJK
 /// baseline (≈ 0.88 em below the em top).
 ///
 /// A word ([chars] > 1) gets a box as wide as the word needs, shrunk to
@@ -1010,12 +1062,16 @@ class _WritingPageState extends State<_WritingPage> {
 /// letters' widths); without it about 0.6 em a letter, 1 em for Han and
 /// kana.
 ///
+/// [reach]: how far the text goes above and below its line ([arabicReach]):
+/// the line and the letter size are set so that tails, dots and hamzas stay
+/// inside the box, for the learner and for the grader's model alike.
+///
 /// [maxSide]: the physical writing size (`writing_size.dart`) in logical
 /// px; the box is no taller than that, centred in the slot.
 LessonFrame slotFrame(
   Size size, {
-  bool rtl = false,
   bool square = false,
+  ({double up, double down})? reach,
   int chars = 1,
   double? ems,
   double? maxSide,
@@ -1025,9 +1081,11 @@ LessonFrame slotFrame(
     1.0,
     math.min(math.min(size.height - 2 * pad, size.width - 2 * pad), maxSide ?? double.infinity),
   );
+  final (unit: share, :line) = lineFor(reach);
+  final size0 = side * share;
   if (chars > 1) {
     final em = square ? 1.0 : 0.6;
-    var unit = side * 0.8;
+    var unit = size0;
     var width = (ems ?? chars * em) * unit + unit * 0.5;
     final maxWidth = math.max(side, size.width - 4 * pad);
     if (width > maxWidth) {
@@ -1036,25 +1094,25 @@ LessonFrame slotFrame(
     }
     width = math.max(width, side);
     final top = (size.height - side) / 2;
-    final left = rtl ? math.max(0.0, size.width - width - pad * 2) : pad * 2;
+    final left = math.min(pad * 2, math.max(0.0, size.width - width));
     return LessonFrame(
       left: left,
       top: top,
       width: width,
       height: side,
-      baselineY: square ? top + (side - unit) / 2 + unit * 0.88 : top + side * 0.75,
+      baselineY: square ? top + (side - unit) / 2 + unit * 0.88 : top + side * line,
       unit: unit,
     );
   }
   final top = (size.height - side) / 2;
-  final left = rtl ? math.max(0.0, size.width - side - pad * 2) : pad * 2;
-  final unit = side * 0.8;
+  final left = math.min(pad * 2, math.max(0.0, size.width - side));
+  final unit = size0;
   return LessonFrame(
     left: left,
     top: top,
     width: side,
     height: side,
-    baselineY: square ? top + side * 0.1 + unit * 0.88 : top + side * 0.75,
+    baselineY: square ? top + side * 0.1 + unit * 0.88 : top + side * line,
     unit: unit,
   );
 }
@@ -1161,7 +1219,7 @@ class PracticeSlotView extends StatelessWidget {
           : null,
       child: LayoutBuilder(
         builder: (context, c) {
-          final frame = slotFrame(c.biggest, rtl: rtl, square: square, chars: chars, ems: ems, maxSide: cellPx);
+          final frame = slotFrame(c.biggest, square: square, reach: arabicReach(guide), chars: chars, ems: ems, maxSide: cellPx);
           final box = Rect.fromLTWH(frame.left, frame.top, frame.width, frame.height);
           final emRect = refEmBox(frame);
           final brush = brushFor(
@@ -1224,7 +1282,7 @@ class PracticeSlotView extends StatelessWidget {
                 ),
               if (mark case final fb?)
                 Positioned(
-                  left: rtl ? box.left - box.height * 0.3 : box.right - box.height * 0.1,
+                  left: math.min(box.right - box.height * 0.1, c.maxWidth - box.height * 0.4),
                   top: box.top,
                   width: box.height * 0.4,
                   height: box.height * 0.4,
@@ -1237,15 +1295,13 @@ class PracticeSlotView extends StatelessWidget {
                     ),
                   ),
                 ),
+              // Where a right-to-left line starts: beside the box, low, clear
+              // of the ✓ at its top corner.
               if (rtl)
-                IgnorePointer(
-                  child: Align(
-                    alignment: Alignment.topRight,
-                    child: Padding(
-                      padding: const EdgeInsets.all(4),
-                      child: Text('←', style: HandStyles.small(m)),
-                    ),
-                  ),
+                Positioned(
+                  left: math.min(box.right + 4, c.maxWidth - m.smallSize * 1.2),
+                  top: box.bottom - m.smallSize * 1.6,
+                  child: IgnorePointer(child: Text('←', style: HandStyles.small(m))),
                 ),
             ],
           );

@@ -26,14 +26,15 @@ import 'package:escriba/grading/render/reference_renderer.dart';
 import 'package:escriba/grading/pipeline.dart';
 import 'package:escriba/grading/stage0.dart';
 import 'package:escriba/grading/style_profile.dart';
+import 'package:escriba/notebook/pages/practice_page.dart' show arabicReach, lineFor;
 import 'package:flutter/painting.dart';
 
 /// The practice slot's lesson frame for a [side]-unit square box
 /// (`slotFrame`; 200 by default, ≈113 for the 30 mm desktop writing size).
-GradingFrame harnessFrame({bool square = false, double side = 200}) => GradingFrame(
+GradingFrame harnessFrame({bool square = false, String text = '', double side = 200}) => GradingFrame(
   box: GRect.fromLTWH(0, 0, side, side),
-  baselineY: square ? side * 0.1 + side * 0.8 * 0.88 : side * 0.75,
-  unit: side * 0.8,
+  baselineY: square ? side * 0.1 + side * 0.8 * 0.88 : side * lineFor(arabicReach(text)).line,
+  unit: side * lineFor(arabicReach(text)).unit,
 );
 
 /// A grid-space deformation of a whole attempt (c: the glyph's centre).
@@ -291,6 +292,7 @@ Future<Map<String, ScriptRates>> runHarness(
   int perScript = 16,
   bool competitors = true,
   void Function(String line)? log,
+  Set<String>? only,
   double side = 200,
 }) async {
   final renderer = ReferenceMaskRenderer();
@@ -298,10 +300,10 @@ Future<Map<String, ScriptRates>> runHarness(
   final estimator = CompletionEstimator(config: config);
   final out = <String, ScriptRates>{};
   for (final MapEntry(key: script, value: spec) in harnessScripts.entries) {
+    if (only != null && !only.contains(script)) continue;
     final info = ScriptInfo.of(script);
     final font = info.styles.first.fontFamily;
     final style = TextStyle(fontFamily: font);
-    final frame = harnessFrame(square: info.cjk, side: side);
     final items = [
       for (final it in catalog.itemsForScript(script))
         if (spec.kinds.contains(it.kind) && it.glyph.runes.length == 1) it,
@@ -309,13 +311,15 @@ Future<Map<String, ScriptRates>> runHarness(
     final step = math.max(1, items.length ~/ perScript);
     final picked = [for (var i = 0; i < items.length && i ~/ step < perScript; i += step) items[i]];
     final rates = out[script] = ScriptRates(script);
+    late GradingFrame frame;
     Future<ReferenceMask> render(String g, [TextStyle? s]) => renderer.render(g, s ?? style, frame, styleKey: s?.fontFamily ?? font);
     final letters = [for (final it in items) it.glyph];
-    final rendered = <String, ReferenceMask>{
-      for (final g in letters) g: await render(g),
-    };
-
     for (final it in picked) {
+      // The frame the letter's own card has; its rivals are drawn there too.
+      frame = harnessFrame(square: info.cjk, text: it.glyph, side: side);
+      final rendered = <String, ReferenceMask>{
+        for (final g in letters) g: await render(g),
+      };
       final target = await render(it.glyph);
       if (target.isEmpty || looksLikeTofu(target)) continue;
       final confItems = [...catalog.confusablesOf(it), ?catalog.falseFriendOf(it)].where((c) => c.glyph != it.glyph).toList();
