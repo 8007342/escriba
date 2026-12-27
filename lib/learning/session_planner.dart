@@ -829,11 +829,32 @@ class SessionPlanner {
   /// The state an item starts from on its first attempt: words and
   /// probe-first letters start at recall on the fast track.
   ItemState _initialState(LearningItem item, CardPurpose purpose) {
-    if (item.isWord) return ItemState(key: item.stateKey, progress: MasteryProgress.wordStart);
+    if (item.isWord) {
+      return ItemState(key: item.stateKey, progress: _wordStart(item));
+    }
     if (purpose == CardPurpose.probeFirst) {
       return ItemState(key: item.stateKey, progress: MasteryProgress.probeFirst(fallback: Assistance.trace));
     }
     return ItemState(key: item.stateKey, progress: const MasteryProgress(level: Assistance.trace));
+  }
+
+  /// Where a new word starts. Its letters are known, so it is written from
+  /// its sound; but in a joined script the word can hold shapes the learner
+  /// has never written (the first ب of باب), and then it is traced and
+  /// copied first. A learner whose words are already good is not held back.
+  MasteryProgress _wordStart(LearningItem w) {
+    if (w.joinedForms.isEmpty) return MasteryProgress.wordStart;
+    final p = _prof[w.script];
+    if (p != null && p.chance(wordDifficulty(2), word: true) >= config.probeFirstChance) {
+      return MasteryProgress.wordStart;
+    }
+    final written = <String>{
+      for (final o in _words[w.script] ?? const <LearningItem>[])
+        if (o.id != w.id && (_states[o.stateKey]?.progress.legibleAttempts ?? 0) > 0) ...o.joinedForms,
+    };
+    return written.containsAll(w.joinedForms)
+        ? MasteryProgress.wordStart
+        : const MasteryProgress(level: Assistance.trace);
   }
 
   /// Whether a new item is introduced probe-first: the first group after
@@ -970,7 +991,7 @@ class SessionPlanner {
       final state = st?.state ?? MasteryState.newItem;
       if (state == MasteryState.newItem) {
         if (fresh++ >= 3) continue;
-        yield _Cand(w, _Kind.word, st?.level ?? Assistance.recall, CardPurpose.word);
+        yield _Cand(w, _Kind.word, st?.level ?? _wordStart(w).level, CardPurpose.word);
       } else if (state == MasteryState.learning) {
         yield _Cand(w, _Kind.word, st!.progress.levelForSession(sessionId), CardPurpose.word);
       } else if (st!.isDue(now)) {

@@ -10,7 +10,7 @@ Can pen paths be derived from the model font (Amiri) alone? A prototype thinned 
 - **The order is not.** ب ت ث د ر س ش ل ن ي come out right. ا is drawn from the bottom up, ج ح خ ع غ م ف ق و run backwards, ط starts with its stem, and small closed loops (م ف in words) are lost.
 - 78 of 244 words had a piece that could not be traced at all.
 
-A shape does not say where the pen started. So a person decides the order once per letter form, and software does the drawing.
+A shape does not say where the pen started. So the order is set once per letter form, from published sources, and software does the drawing.
 
 ## D1. Templates per letter form, fitted to the font
 
@@ -57,11 +57,19 @@ With references, automatic checking could use stroke matching as for Han. It sta
 
 | Risk | Answer |
 |---|---|
-| A wrong order is taught | Nothing ships before a person who writes Arabic approves its sheet; approval is recorded per form in the data |
+| A wrong order is taught | A form is shown only when two independent sources agree; the sources are recorded per form in the data, and order never fails an attempt |
 | Hints nag fluent writers | One note at most, only at trace and copy levels |
 | The font changes with ":latest" | Amiri is bundled in the repository; the build report fails when templates no longer fit |
 
-## Open questions
+## D6. What English handwriting lends
 
-1. Who approves the forms: you, or a teacher or friend who writes Arabic?
-2. Dots after the whole word (proposed for the demo), or after each connected piece?
+The bridge holds for the rules, not for the movements. Both hands join inside a word, finish the line before dotting it and lift at fixed places; but Arabic runs leftwards, its curves turn the other way, and its dots are the letter rather than decoration. No study has tested teaching Arabic through Latin cursive, and many adults never learned cursive. So:
+
+- hints name habits every writer has (dotting an i), and say where the likeness stops;
+- forms are taught inside words, because joining is where learners err most;
+- nothing requires cursive, and no warm-up drill is separate from real letters.
+
+## Decided
+
+1. Published sources take the place of a reviewer (2026-12-27): the project has nobody who writes Arabic.
+2. The demo puts the dots after the whole word. Dots after each piece are equally accepted.

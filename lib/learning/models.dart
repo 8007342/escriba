@@ -14,6 +14,7 @@ class LearningItem {
     this.variantOf,
     this.components = const [],
     this.text,
+    this.joinedForms = const {},
     this.lookalike = Lookalike.none,
   });
 
@@ -49,6 +50,11 @@ class LearningItem {
 
   /// Word items: the text the learner writes.
   final String? text;
+
+  /// Word items of a joined script: the letter forms the word needs that no
+  /// letter card teaches (`ب:i`, `ت:m`). A word with one the learner has not
+  /// written yet starts at trace instead of recall.
+  final Set<String> joinedForms;
 
   /// Cyrillic letters that look (and sound) like Latin ones are easier;
   /// false friends harder (Elo difficulty prior, placement probe choice).

@@ -16,6 +16,7 @@ import '../grading/grading_core.dart';
 import '../ink/model.dart';
 import '../learning/learning.dart' as learning;
 import 'adapters.dart';
+import 'arabic_joining.dart';
 import 'e2e.dart';
 import 'practice_variety.dart';
 import 'real_view_models.dart' show knownLanguageNames;
@@ -1119,9 +1120,18 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
       hidesTransliteration: c.isDictation || c.facet == learning.CardFacet.meaningToWrite,
       showKnownSlot: s.showKnownSlot,
       knownReference: _knownReferenceFor(c),
+      movementHint: _movementHint(c, w.text),
       enrichment: _buildEnrichment(c, word: w),
     );
   }
+
+  static String? _movementHint(learning.Card c, String text) => c.script != 'arab'
+      ? null
+      : switch (c.assistance) {
+          learning.Assistance.demo || learning.Assistance.trace => arabicMovementHint(text, first: true),
+          learning.Assistance.copy => arabicMovementHint(text, first: false),
+          _ => null,
+        };
 
   /// Builds the prompt card for a planner card.
   PromptCardView buildCard(learning.Card c, content.Item item) {
@@ -1192,6 +1202,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
       hidesTransliteration: c.isDictation || c.facet == learning.CardFacet.meaningToWrite,
       showKnownSlot: s.showKnownSlot,
       knownReference: _knownReferenceFor(c),
+      movementHint: _movementHint(c, item.glyph),
       enrichment: _buildEnrichment(c, item: item),
     );
   }

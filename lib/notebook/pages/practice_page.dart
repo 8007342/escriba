@@ -3,6 +3,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 
+import '../../app/arabic_joining.dart';
 import '../../app/platform/viewport.dart' show platformPrefersCoarsePointer;
 import '../../app/script_info.dart' show ScriptStyle;
 import '../../app/writing_size.dart';
@@ -409,11 +410,34 @@ class FitLine extends StatelessWidget {
           }
         }
         return OnRules(
-          child: Text(text, textDirection: direction, style: s, maxLines: 1, softWrap: false, overflow: overflow),
+          child: Text.rich(
+            piecesSpan(text, s),
+            textDirection: direction,
+            maxLines: 1,
+            softWrap: false,
+            overflow: overflow,
+          ),
         );
       },
     );
   }
+}
+
+/// [text] in [style], the connected pieces of an Arabic word in alternating
+/// inks: where the ink changes, the pen lifts. Letters never join across
+/// such a break, so splitting the text there leaves its shapes alone.
+TextSpan piecesSpan(String text, TextStyle style) {
+  final pieces = text.contains(' ') ? const <String>[] : arabicPieces(text);
+  if (pieces.length < 2 || !text.runes.every((r) => r >= 0x0621 && r <= 0x06D3)) {
+    return TextSpan(text: text, style: style);
+  }
+  return TextSpan(
+    style: style,
+    children: [
+      for (final (i, p) in pieces.indexed)
+        TextSpan(text: p, style: i.isOdd ? const TextStyle(color: NotebookPalette.secondInk) : null),
+    ],
+  );
 }
 
 /// A big glyph with its notes on the rules beside it.
@@ -821,7 +845,12 @@ class _WritingPageState extends State<_WritingPage> {
     );
     final feedback = SizedBox(
       height: _feedbackLines * m.lineSpacing,
-      child: fb == null ? null : _Feedback(fb: fb, vm: vm),
+      // Until the attempt is checked, its place holds the movement hint.
+      child: fb != null
+          ? _Feedback(fb: fb, vm: vm)
+          : card.movementHint == null
+          ? null
+          : PencilLine(card.movementHint!, key: const Key('movement-hint'), maxLines: _feedbackLines),
     );
     // The slots take what is left, in whole lines, so every row below
     // them stays on the rules. Once calibrated, the ungraded known-script slot
@@ -1201,17 +1230,19 @@ class PracticeSlotView extends StatelessWidget {
                 child: FittedBox(
                   fit: BoxFit.scaleDown,
                   alignment: Alignment.topRight,
-                  child: Text(
-                    guide,
+                  child: Text.rich(
+                    piecesSpan(
+                      guide,
+                      HandStyles.script(
+                        guideScript,
+                        guideSize * 0.8,
+                        color: NotebookPalette.pencil,
+                      ).copyWith(fontFamily: font),
+                    ),
                     key: const Key('copy-model'),
                     textDirection: direction,
                     maxLines: 1,
                     softWrap: false,
-                    style: HandStyles.script(
-                      guideScript,
-                      guideSize * 0.8,
-                      color: NotebookPalette.pencil,
-                    ).copyWith(fontFamily: font),
                   ),
                 ),
               ),

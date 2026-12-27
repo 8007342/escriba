@@ -363,6 +363,7 @@ class PromptCardView {
     this.morphLine,
     this.clozeScene,
     this.fluencyStrip,
+    this.movementHint,
   });
 
   final KnownGlyphView known;
@@ -405,6 +406,10 @@ class PromptCardView {
 
   /// Active continuous ruled-line fluency/burst strip, if any.
   final FluencyStripView? fluencyStrip;
+
+  /// How the hand moves in this letter or word, in one line, shown under the
+  /// box until the attempt is checked (joined scripts, trace and copy).
+  final String? movementHint;
 
   /// Recall: the target is written from its name, sound and meaning, so
   /// the page hides its model until the attempt is checked.

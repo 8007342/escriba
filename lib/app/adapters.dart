@@ -14,6 +14,7 @@ import '../ink/codec.dart';
 import '../ink/model.dart';
 import '../learning/learning.dart' as learning;
 import '../storage/records.dart' as storage;
+import 'arabic_joining.dart';
 
 // ------------------------------------------------------------ content → learning
 
@@ -321,6 +322,7 @@ List<WordEntry> wordEntriesFor(
         order: components.length * 100000 + cognateRank + bonus + source,
         components: components,
         text: text,
+        joinedForms: scriptId == 'arab' ? arabicJoinedForms(text) : const {},
       ),
       text: text,
       translit: translit ?? '',

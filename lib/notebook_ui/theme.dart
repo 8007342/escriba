@@ -21,6 +21,9 @@ abstract final class NotebookPalette {
   /// Graphite pencil: hints, locked items, footnotes.
   static const pencil = Color(0xFF7D838C);
 
+  /// The second ink of a model written in two: the pieces of a joined word.
+  static const secondInk = Color(0xFF3B82C4);
+
   // Pastel highlighters / sticky tabs (yellow, pink, light blue, lime, purple).
   static const yellow = Color(0xFFFFEE7A);
   static const pink = Color(0xFFFFA8C8);

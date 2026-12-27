@@ -248,6 +248,42 @@ local function fix_han_order(pack)
   pack.teachingGroups = new_groups
 end
 
+local function fix_arab_order(pack)
+  -- Shape families, ordered so that joined words open early (docs/research/
+  -- arabic-stroke-order/cursive-bridge.md, section 5): one body told apart
+  -- by dots; the letters that never join forward; then ل م, which most short
+  -- words need, with the hamza that أ words need; the rest by family.
+  local groups = {
+    { "alif-ba", { "alef", "beh", "teh", "noon", "yeh", "theh" } },
+    { "dal-ra-waw", { "dal", "reh", "waw", "zain", "thal" } },
+    { "lam-mim-ha", { "lam", "meem", "lam-alif", "hamza", "kaf", "heh" } },
+    { "jim", { "jeem", "hah", "khah" } },
+    { "sin", { "seen", "sheen" } },
+    { "sad", { "sad", "dad" } },
+    { "ta", { "tah", "zah" } },
+    { "ayn", { "ain", "ghain" } },
+    { "fa", { "feh", "qaf" } },
+    { "extras", { "taa-marbuta", "alif-maqsura" } },
+  }
+  local by_id = {}
+  for _, it in ipairs(pack.items) do by_id[it.id] = it end
+  local items, teaching = {}, {}
+  for _, g in ipairs(groups) do
+    local ids, glyphs = {}, {}
+    for _, name in ipairs(g[2]) do
+      local it = assert(by_id["arab." .. name], "no letter " .. name)
+      by_id[it.id] = nil
+      items[#items + 1] = it
+      it.order = #items
+      ids[#ids + 1] = it.id
+      glyphs[#glyphs + 1] = it.glyph
+    end
+    teaching[#teaching + 1] = { id = "arab.g." .. g[1], label = "Letters " .. table.concat(glyphs, " "), itemIds = ids }
+  end
+  assert(next(by_id) == nil, "letter left out of the Arabic order: " .. tostring(next(by_id)))
+  pack.items, pack.teachingGroups = items, teaching
+end
+
 local function add_hebrew_niqqud(pack)
   local has_niqqud = false
   for _, it in ipairs(pack.items) do
@@ -312,6 +348,7 @@ for _, fname in ipairs(packs) do
   end
   if pid == "deva-hi" then fix_deva_order(pack)
   elseif pid == "hans" or pid == "hant" then fix_han_order(pack)
+  elseif pid == "arab" then fix_arab_order(pack)
   elseif pid == "hebr" then add_hebrew_niqqud(pack)
   end
 

@@ -13,6 +13,8 @@ Order was never why Arabic words failed: it has never been checked for Arabic. W
 - **Words**: the same per-letter strokes joined along the connected pieces, right to left, played as one demo.
 - **Order notes, never failures**: "start at the top", "write right to left", "dots after the body" are notes on a legible attempt.
 
+- **A path built on joining**: letters ordered so that joined words open early, new joined shapes traced before they are recalled, movement hints that borrow what English writers already do, and words whose pieces are visible.
+
 ## Out of scope
 
 - Grading calligraphic proportion (the dot-measured naskh system).
@@ -22,4 +24,5 @@ Order was never why Arabic words failed: it has never been checked for Arabic. W
 
 - New: `tool/refs/arabic/` (authoring and build), `assets/refs/arab/`.
 - Changed: `ScriptInfo` (Arabic gets a reference set), the word demo, `WordGrader` (order notes on joined scripts).
-- Needs a person who writes Arabic to approve the order of about 110 letter forms.
+- Nobody on the project writes Arabic. The order comes from published sources (`docs/research/arabic-stroke-order/ductus.md`), at least two for each letter form shown.
+- The cursive comparison and its limits: `docs/research/arabic-stroke-order/cursive-bridge.md`.

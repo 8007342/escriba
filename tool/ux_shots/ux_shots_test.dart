@@ -92,7 +92,8 @@ void main() {
 
   // Arabic words: tails and dots below the line, the box on the left, the
   // small actions right under it.
-  Future<void> arabic(WidgetTester tester, Size size, String name, String text, {bool check = false}) async {
+  Future<void> arabic(WidgetTester tester, Size size, String name, String text,
+      {bool check = false, learning.Assistance level = learning.Assistance.trace}) async {
     final s = await learner(grader: FakeGrader());
     final vms = await pumpReal(tester, size, s);
     final p = vms.practice as PracticeController..setAutoAdvance(false);
@@ -101,7 +102,7 @@ void main() {
     p.present(learning.Card(
       itemId: w.item.id,
       script: 'arab',
-      assistance: learning.Assistance.trace,
+      assistance: level,
       isNew: false,
       isReview: false,
       isWord: true,
@@ -120,6 +121,8 @@ void main() {
 
   testWidgets('phone arabic word', (t) => arabic(t, phone, 'phone-portrait-arabic-word', 'خبز'));
   testWidgets('tablet arabic word', (t) => arabic(t, tablet, 'tablet-landscape-arabic-word', 'جورب', check: true));
+  testWidgets('phone arabic word copy',
+      (t) => arabic(t, phone, 'phone-portrait-arabic-copy', 'باب', level: learning.Assistance.copy));
   testWidgets('tablet portrait arabic word', (t) => arabic(t, const Size(800, 1280), 'tablet-portrait-arabic-word', 'ريح'));
 
   // Fill the screen at common sizes, and the feedback tones.
