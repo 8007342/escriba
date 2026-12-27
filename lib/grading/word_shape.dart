@@ -67,7 +67,6 @@ class WordReference {
     const f = kWordHiRes;
     final body = hi.copy();
     final comps = connectedComponents(hi);
-    final hiDt = _insideDistance(hi);
     final singles = <(P2, int)>[];
     final marks = <P2>[];
     const em = kWordEm * f;
@@ -76,10 +75,7 @@ class WordReference {
       final b = Bounds.of(pts)!;
       final extent = math.max(b.width, b.height) + 1;
       if (extent > 0.42 * em || comps.length < 2) continue;
-      var r = 0.0;
-      for (final i in c) {
-        r = math.max(r, hiDt[i]);
-      }
+      final r = _thickness(c, hi.width, b);
       final minor = math.min(b.width, b.height) + 1;
       final centre = P2(b.centerX / f, b.centerY / f);
       // A dot group is compact: about as thin as its thickest part. A hamza
@@ -196,13 +192,19 @@ class WordReference {
     return v[v.length ~/ 2];
   }
 
-  /// Distance of every ink pixel to the nearest empty pixel.
-  static Float64List _insideDistance(Mask m) {
-    final inv = Mask(m.width, m.height);
-    for (var i = 0; i < m.data.length; i++) {
-      inv.data[i] = m.data[i] == 0 ? 1 : 0;
+  /// Radius of the thickest place of a component (its pixels, row-major in
+  /// a mask [width] wide, with bounds [b]).
+  static double _thickness(List<int> pixels, int width, Bounds b) {
+    final x0 = b.minX.floor() - 1, y0 = b.minY.floor() - 1;
+    final w = b.maxX.floor() - x0 + 2, h = b.maxY.floor() - y0 + 2;
+    final outside = Mask(w, h);
+    outside.data.fillRange(0, w * h, 1);
+    final own = [for (final i in pixels) (i ~/ width - y0) * w + i % width - x0];
+    for (final i in own) {
+      outside.data[i] = 0;
     }
-    return distanceTransform(inv);
+    final dt = distanceTransform(outside);
+    return own.fold(0.0, (r, i) => math.max(r, dt[i]));
   }
 }
 
