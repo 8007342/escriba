@@ -84,6 +84,11 @@ class PacingConfig {
     this.preferredWordShare = 0.6,
     this.preferredReviewShare = 0.35,
     this.setAsideAfterFails = 3,
+    this.handOpensAfter = 8,
+    this.handGap = 3,
+    this.handShareAfter = 0.5,
+    this.handReadingAfter = 5,
+    this.handReadingEvery = 6,
   })  : assert(newItemsAdult >= 3 && newItemsAdult <= 5),
         assert(newItemsChild >= 2 && newItemsChild <= 3);
 
@@ -151,6 +156,36 @@ class PacingConfig {
   /// aside until the next session: nothing the learner (or the grader) keeps
   /// failing at may hold up the rest.
   final int setAsideAfterFails;
+
+  // --- A second hand (cursive next to block or print) ----------------------
+  /// First-hand letters acquired before an adult's second hand opens.
+  final int handOpensAfter;
+
+  /// Cards between two askings of one letter in different hands.
+  final int handGap;
+
+  /// Largest share of second-hand cards once every first-hand letter is
+  /// acquired.
+  final double handShareAfter;
+
+  /// Letters met in the second hand before words are read in it.
+  final int handReadingAfter;
+
+  /// One card in this many words is a word to read in the second hand.
+  final int handReadingEvery;
+
+  /// Largest share of second-hand cards while the first hand has letters to
+  /// learn.
+  double handShare(LearnerProfile p) => p == LearnerProfile.child ? 0.2 : 0.3;
+
+  /// Second-hand letters being learned at once, per script.
+  int handLearning(LearnerProfile p) => p == LearnerProfile.child ? 1 : 3;
+
+  /// Letters of another shape begun per session.
+  int handNewItems(LearnerProfile p) => p == LearnerProfile.child ? 2 : 8;
+
+  /// Letters of the same shape checked per session.
+  int handProbes(LearnerProfile p) => p == LearnerProfile.child ? 4 : 12;
 
   // --- Mastery and fluency -------------------------------------------------
   final int masteryDays;

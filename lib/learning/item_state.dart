@@ -107,6 +107,19 @@ class ItemState {
     );
   }
 
+  /// This state with [facet] reviewed by [r]; the main card and the ladder
+  /// stay as they are.
+  ItemState withFacetReview(String facet, AttemptRecord r, ReviewScheduler scheduler) => ItemState(
+        key: key,
+        progress: progress,
+        card: card,
+        facets: Map.unmodifiable({
+          ...facets,
+          facet: scheduler.review(facets[facet] ?? scheduler.newCard('$key:$facet', r.at), r),
+        }),
+        recent: recent,
+      );
+
   /// Softly credits a component letter when a word containing it is recalled
   /// legibly: gently refreshes its FSRS schedule if it is already due without
   /// artificially mutating mastery rungs.

@@ -12,6 +12,8 @@ import 'proficiency.dart';
 import 'scheduling.dart';
 import 'stats.dart';
 
+part 'hand_path.dart';
+
 /// Why a card is in the queue (practice-session "Never-empty practice
 /// queue").
 enum CardPurpose {
@@ -68,6 +70,8 @@ class Card {
     this.isWord = false,
     this.facet = CardFacet.form,
     this.stripCount = 1,
+    this.hand,
+    this.reads,
   });
 
   final String itemId;
@@ -94,6 +98,26 @@ class Card {
   /// `3` for rhythmic burst speed drills, `3–5` for continuous fluency strips).
   final int stripCount;
 
+  /// The second hand this card asks for (null: the script's first hand).
+  final String? hand;
+
+  /// The second hand the prompt is drawn in, for the learner to read and
+  /// write in the first hand (null: not such a card).
+  final String? reads;
+
+  /// This card asked in [hand] (null: the first one), at [level].
+  Card inHand(String? hand, Assistance level, {bool isNew = false}) => Card(
+        itemId: itemId,
+        script: script,
+        assistance: level,
+        isNew: isNew,
+        isReview: false,
+        purpose: isWord ? CardPurpose.word : CardPurpose.ladder,
+        isWord: isWord,
+        facet: hand == null || level == Assistance.recall ? facet : CardFacet.form,
+        hand: hand,
+      );
+
   /// Audio-only dictation recall card (plays spoken word/sound, hides glyph & translit).
   bool get isDictation => facet == CardFacet.dictation;
 
@@ -111,11 +135,13 @@ class Card {
         isReview: false,
         purpose: CardPurpose.claim,
         isWord: isWord,
+        hand: hand,
       );
 
   @override
   String toString() =>
       'Card($itemId, $script, ${assistance.name}${isNew ? ', new' : ''}'
+      '${hand == null ? '' : ', in $hand'}${reads == null ? '' : ', read $reads'}'
       '${isReview ? ', review' : ''}${isClosing ? ', closing' : ''}'
       '${purpose == CardPurpose.ladder || purpose == CardPurpose.review ? '' : ', ${purpose.name}'})';
 }
@@ -212,6 +238,7 @@ class SessionPlanner {
     this.preferences = PracticePreferences.none,
     this.audioEnabled = true,
     Map<String, List<String>> confusablesByItem = const {},
+    Map<String, HandSpec> hands = const {},
   })  : _now = now ?? DateTime.now,
         _scheduler = scheduler ?? ReviewScheduler(config: config),
         _states = Map.of(states),
@@ -264,6 +291,7 @@ class SessionPlanner {
             _states[i.stateKey]?.state == MasteryState.learning)
           i.stateKey
     };
+    _hands = _HandPath(this, hands);
     for (final s in {...targets, ?pinnedScript}) {
       final given = proficiency[s];
       _prof[s] = given ?? _derivedProficiency(s);
@@ -320,6 +348,11 @@ class SessionPlanner {
   /// Quick, correct writing on a profile that accelerates: the shortcuts of
   /// the accelerated path are open.
   bool get isCruising => config.accelerates(profile) && zpdZone == ZpdZone.accelerate;
+  late final _HandPath _hands;
+
+  /// Whether the second hand of [script] has started.
+  bool handOpen(String script) => _hands.isOpen(script);
+
   final Map<String, List<LearningItem>> _byScript = {};
   final Map<String, String> _sharedOwner = {};
   final Map<String, List<LearningItem>> _words = {};
@@ -562,7 +595,9 @@ class SessionPlanner {
     }
     final card = _closing
         ? _nextClosing()
-        : (_nextPlacement() ?? _nextGroupTestOut() ?? _nextContrast() ?? _nextBurst() ?? _nextRegular());
+        : (_nextPlacement() ??
+            (_contrastQueue.isEmpty ? _hands.next() : null) ??
+            _nextGroupTestOut() ?? _nextContrast() ?? _nextBurst() ?? _nextRegular());
     if (card == null) {
       _ended = true;
       return null;
@@ -573,7 +608,8 @@ class SessionPlanner {
 
   /// Whether the item was failed or skipped too often to come back today,
   /// or put off by the learner.
-  bool isSetAside(String key) => _putOff.contains(key) || (_failRun[key] ?? 0) >= config.setAsideAfterFails;
+  bool isSetAside(String key) =>
+      _putOff.contains(key) || (_heldUntil[key] ?? 0) > _issued.length || (_failRun[key] ?? 0) >= config.setAsideAfterFails;
 
   /// Whether the learner can answer [card] with [claimKnown] or [notNow]:
   /// it is the open card, its item is not acquired, and it is not a
@@ -589,6 +625,60 @@ class SessionPlanner {
   Card claimKnown() {
     assert(canSkip(_issued.last));
     return _issued.last = _issued.last.asClaim();
+  }
+
+  /// Cards still to be issued before an item left with [switchHand] or
+  /// written in another hand comes back.
+  final Map<String, int> _heldUntil = {};
+  final Map<String, int> _otherHand = {};
+
+  /// The open card asked in the other hand instead ([hand] null: the first).
+  /// Nothing is recorded for the hand left: it stays as it was and comes
+  /// back after a few cards.
+  Card switchHand(String? hand) {
+    final card = _issued.last;
+    final item = _items[card.itemId]!;
+    final left = _issuedKeys.last;
+    if (!card.isWord) _release(left);
+    final key = hand == null || card.isWord ? item.stateKey : '${item.stateKey}@$hand';
+    final st = _states[key];
+    final level = card.isWord
+        ? (card.assistance.index < Assistance.recall.index ? card.assistance : Assistance.recall)
+        : st == null
+        ? Assistance.copy
+        : st.state.isAcquiredOrBetter
+        ? Assistance.recall
+        : st.progress.levelForSession(sessionId);
+    _issuedKeys.last = key;
+    return _issued.last = card.inHand(hand, level);
+  }
+
+  /// The open card was answered with the right letter or word, written in
+  /// [written] (null: the first hand) instead of the hand asked for. Neither
+  /// a pass nor a failure: the card comes back once, later.
+  void answeredInOtherHand(String? written, DateTime at) {
+    final card = _issued.last;
+    final key = _issuedKeys.last;
+    final item = _items[card.itemId]!;
+    _answered = true;
+    _release(key);
+    final times = _otherHand[key] = (_otherHand[key] ?? 0) + 1;
+    if (times > 1) _putOff.add(key);
+    if (!card.isWord) _hands._credit(written == null ? item.stateKey : '${item.stateKey}@$written', at);
+  }
+
+  void _release(String key) {
+    _heldUntil[key] = _issued.length + config.handGap;
+    _batch.remove(key);
+    if (_states[key] == null) _introduced.remove(key);
+  }
+
+  /// "I can't read it", on a card that asks to read another hand.
+  void couldNotRead(AttemptOutcome o) {
+    final card = _issued.last;
+    final item = _items[card.itemId]!;
+    _answered = true;
+    _hands.unread(card, item, AttemptRecord.fromOutcome(o, sessionId: sessionId, expected: o.duration));
   }
 
   /// "Not now": the open card's item is set aside for the session. Its state
@@ -635,16 +725,23 @@ class SessionPlanner {
     final item = _items[o.itemId] ??
         (throw ArgumentError('Unknown item ${o.itemId}'));
     final key = item.stateKey;
-    final last = _outcomeKeys.lastIndexOf(key);
+    final open = _issued.isNotEmpty && _items[_issued.last.itemId]?.stateKey == key ? _issued.last : null;
+    // A letter in a second hand is spaced and stored on its own.
+    final own = open?.hand == null || item.isWord ? key : '$key@${open!.hand}';
+    final last = _outcomeKeys.lastIndexOf(own);
     final gap = last < 0 ? null : _outcomeKeys.length - 1 - last;
     final expected = expectedTime(
         item, baseline, config.noveltyFactor(masteredCount(item.script)));
-    final card = _issued.isNotEmpty && _issuedKeys.last == key ? _issued.last : null;
+    final card = open;
     if (card != null) _answered = true;
     final purpose = card?.purpose ?? CardPurpose.ladder;
     final probe = purpose == CardPurpose.placement || purpose == CardPurpose.probeFirst;
     final record = AttemptRecord.fromOutcome(o,
         sessionId: sessionId, expected: expected, gap: gap);
+    if (card != null && (card.hand != null || card.reads != null)) {
+      _outcomeKeys.add(own);
+      return item.isWord ? _hands.wordOutcome(card, item, o, record) : _hands.letter(card, item, o, record);
+    }
     if (purpose == CardPurpose.claim) return _recordClaim(item, o, record);
     final assisted = card?.assistance == Assistance.recall && o.level == Assistance.trace;
     final prior = _states[key] ?? (assisted || (item.isWord && card?.assistance == Assistance.trace)
@@ -711,6 +808,8 @@ class SessionPlanner {
         }
       }
     }
+
+    if (!item.isWord && o.legible && o.level == Assistance.recall) _hands.firstHandRecall(item, o.at);
 
     // Softly credit component letters whenever a word recall passes.
     if (item.isWord && o.legible && o.level == Assistance.recall) {
@@ -1053,7 +1152,7 @@ class SessionPlanner {
     }
     if (!assumeProgress && _batch.length >= _batchCap) return false;
     final acc = recentRecallAccuracy(
-        [for (final e in _states.entries) if (!isSetAside(e.key) && !(_items[e.key]?.isWord ?? false)) e.value],
+        [for (final e in _states.entries) if (!isHandKey(e.key) && !isSetAside(e.key) && !(_items[e.key]?.isWord ?? false)) e.value],
         window: config.recentRecallWindow, minRecalls: config.minRecallsForGate);
     if (acc != null && acc < config.recallAccuracyGate) return false;
     return true;
@@ -1466,7 +1565,12 @@ class SessionPlanner {
     return st.recent.length.isEven ? CardFacet.meaningToWrite : (audioEnabled ? CardFacet.dictation : CardFacet.meaningToWrite);
   }
 
-  Card _toCard(_Cand c) => Card(
+  Card _toCard(_Cand c) {
+    final card = _plainCard(c);
+    return c.item.isWord ? _hands.word(card, c.item) : card;
+  }
+
+  Card _plainCard(_Cand c) => Card(
         itemId: c.item.id,
         script: c.item.script,
         assistance: c.assistance,
@@ -1479,8 +1583,11 @@ class SessionPlanner {
 
   void _issue(Card card) {
     _answered = false;
-    final key = _items[card.itemId]!.stateKey;
-    if (card.isNew && !card.isWord) {
+    final base = _items[card.itemId]!.stateKey;
+    final key = card.hand == null || card.isWord ? base : '$base@${card.hand}';
+    if (card.hand != null || card.reads != null) {
+      _hands.issued(card);
+    } else if (card.isNew && !card.isWord) {
       _introduced.add(key);
       _batch.add(key);
     }
@@ -1529,7 +1636,7 @@ class SessionPlanner {
     }
 
     final practised = <LearningItem>[];
-    for (final k in _outcomeKeys.toSet()) {
+    for (final k in _outcomeKeys.toSet().where((k) => !isHandKey(k))) {
       final item = _items.values.firstWhere((i) => i.stateKey == k);
       if (!item.isWord && !isSetAside(k)) practised.add(item);
     }
