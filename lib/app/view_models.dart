@@ -20,6 +20,7 @@ import '../learning/assistance.dart';
 import '../learning/practice_preferences.dart' show CardKind;
 import '../learning/proficiency.dart' show SelfReport;
 import '../notebook_ui/theme.dart' show FeedbackTone;
+import 'script_info.dart' show HandChoice;
 import 'writing_size.dart' show InputClass, WritingSize;
 
 export '../ink/ink_controller.dart' show InkController, InkEvent;
@@ -28,6 +29,7 @@ export '../learning/assistance.dart' show Assistance;
 export '../learning/practice_preferences.dart' show CardKind;
 export '../learning/proficiency.dart' show SelfReport;
 export '../notebook_ui/theme.dart' show FeedbackTone;
+export 'script_info.dart' show HandChoice;
 export 'writing_size.dart' show InputClass, WritingSize;
 
 /// All view models the notebook needs, handed to `EscribaApp`.
@@ -106,6 +108,7 @@ class TargetGlyphView {
     this.recallHint = '',
     this.direction = TextDirection.ltr,
     this.modelFontFamily,
+    this.promptFont,
     this.squareCell = false,
     this.brushKind = BrushKind.pressurePen,
     this.nibAngle,
@@ -139,6 +142,9 @@ class TargetGlyphView {
   /// Font of the learner's model hand (trace guide, grading reference);
   /// null = the script's default font.
   final String? modelFontFamily;
+
+  /// Font of the glyph in the prompt (null: the script's own).
+  final String? promptFont;
 
   /// Han/kana: a square 米字格 cell with the glyph centred.
   final bool squareCell;
@@ -353,12 +359,44 @@ class FluencyStripView {
 }
 
 /// One prompt card.
+/// The hand a card asks for, on the label line of the writing slot.
+@immutable
+class HandTagView {
+  const HandTagView({
+    required this.name,
+    required this.otherName,
+    required this.sample,
+    required this.fontFamily,
+    this.twinFont,
+    this.twinGlyph = '',
+    this.twinName = '',
+    this.changed = false,
+  });
+
+  /// "cursive", and what a tap changes to ("print").
+  final String name, otherName;
+
+  /// Letters written in this hand: never the one being asked.
+  final String sample;
+  final String fontFamily;
+
+  /// A letter new in this hand, or a word just read: the shape already
+  /// known, shown beside it, and the name of its hand.
+  final String? twinFont;
+  final String twinGlyph, twinName;
+
+  /// The card before asked for the other hand.
+  final bool changed;
+}
+
 @immutable
 class PromptCardView {
   const PromptCardView({
     required this.known,
     required this.target,
     required this.level,
+    this.hand,
+    this.isReading = false,
     this.knownScriptName = 'Latin',
     this.isWord = false,
     this.isProbe = false,
@@ -378,6 +416,13 @@ class PromptCardView {
   final TargetGlyphView target;
   final AssistanceLevel level;
   final String knownScriptName;
+
+  /// Which hand the card asks for (null: only one hand is learned).
+  final HandTagView? hand;
+
+  /// The prompt is drawn in the hand to be read ([TargetGlyphView.promptFont])
+  /// and written in the known one; its sound and meaning stay hidden.
+  final bool isReading;
 
   /// A word card: [target] holds the word (its `glyph`), [known] its
   /// sound in Latin letters.
@@ -728,6 +773,7 @@ class AttemptFeedbackView {
   String get verdictWord => switch (verdictTone) {
     FeedbackTone.excellent => 'excellent!',
     _ when legible => 'good!',
+    FeedbackTone.maybe => 'almost',
     _ => 'not yet',
   };
 }
@@ -860,6 +906,16 @@ abstract interface class PracticeViewModel implements Listenable {
 
   /// "Not now": another card; this item stays away for the session.
   void notNow();
+
+  /// Whether a tap on the hand tag asks this card in the other hand.
+  bool get canSwitchHand;
+
+  /// Asks the open card in the other hand. Nothing is recorded, and what is
+  /// already written stays.
+  void switchHand();
+
+  /// On a card to read: "I can't read it". Shows the answer.
+  void cannotRead();
 
   /// A revealed model cannot count as unaided recall.
   void markModelRevealed();
@@ -1130,6 +1186,38 @@ abstract interface class AlphabetsViewModel implements Listenable {
   /// Styles of the selected script with the learner's votes.
   List<StyleSampleView> get styles;
   void vote(String styleId, bool? up);
+
+  /// The two hands of the selected script (null: it is learned in one).
+  HandsView? get hands;
+  void chooseHands(HandChoice choice);
+}
+
+/// A script's two hands and what the learner does with the second.
+@immutable
+class HandsView {
+  const HandsView({
+    required this.first,
+    required this.second,
+    required this.sample,
+    required this.scriptCode,
+    required this.firstFont,
+    required this.secondFont,
+    required this.choice,
+    required this.known,
+    required this.total,
+    required this.open,
+    required this.opensAfter,
+  });
+
+  final String first, second, sample, scriptCode, firstFont, secondFont;
+  final HandChoice choice;
+
+  /// Letters known in the second hand, of [total].
+  final int known, total;
+
+  /// Whether it has started; it does after [opensAfter] letters of the first.
+  final bool open;
+  final int opensAfter;
 }
 
 // ---------------------------------------------------------------- progress

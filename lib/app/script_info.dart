@@ -6,8 +6,10 @@ import 'dart:math' as math;
 
 import 'package:flutter/painting.dart';
 
+import '../grading/hands.dart' show handGrading;
 import '../ink/ink_surface.dart' show GuideKind;
 import '../ink/render/brushes.dart' show Brush, BrushKind, brushFor;
+import '../learning/learning.dart' show HandShape;
 import '../notebook_ui/theme.dart';
 
 /// Bundled script font families (assets/fonts/script, see SOURCES.txt).
@@ -95,11 +97,68 @@ class ScriptStyle {
   };
 }
 
+/// A second way of writing a script (cursive next to block or print), learned
+/// beside the first with its own progress. [ScriptInfo.styles] are the models
+/// of the first hand; the thumbs choose among those and never change the hand.
+class ScriptHand {
+  const ScriptHand({
+    required this.id,
+    required this.name,
+    required this.style,
+    required this.firstName,
+    required this.sample,
+    required this.same,
+    required this.near,
+    required this.fresh,
+  });
+
+  /// The hand's id, also the style key of its attempts.
+  final String id;
+
+  /// "cursive".
+  final String name;
+  final ScriptStyle style;
+
+  /// What the script's first hand is called next to this one ("block").
+  final String firstName;
+
+  /// Two letters that look different in the two hands, for the hand tag.
+  final String sample;
+
+  /// The letters by how far this hand's shape is from the first hand's, as
+  /// measured with the grader (docs/research/writing-hands/measured.md).
+  final String same, near, fresh;
+
+  bool get joined => handGrading[id]?.joined ?? false;
+
+  /// How far [letter] is from the first hand (null: not written in this one).
+  HandShape? shapeOf(String letter) => same.contains(letter)
+      ? HandShape.same
+      : near.contains(letter)
+      ? HandShape.near
+      : fresh.contains(letter)
+      ? HandShape.fresh
+      : null;
+}
+
+/// What the learner does with a script's second hand.
+enum HandChoice {
+  /// Learned beside the first; most words are written in it.
+  mostly,
+
+  /// Learned beside the first; most words are written in the first.
+  some,
+
+  /// Not asked for now; what was learned is kept.
+  paused,
+}
+
 class ScriptInfo {
   const ScriptInfo({
     required this.id,
     required this.iso,
     required this.styles,
+    this.secondHand,
     this.refSets = const [],
     this.demoOnly = false,
     this.gradingScript,
@@ -114,6 +173,9 @@ class ScriptInfo {
 
   /// Model hands, the default first.
   final List<ScriptStyle> styles;
+
+  /// The other way of writing it that can be learned beside the first.
+  final ScriptHand? secondHand;
 
   /// `assets/refs/<set>` folders to look in for stroke data, in order.
   final List<String> refSets;
@@ -149,8 +211,17 @@ class ScriptInfo {
       iso: 'Cyrl',
       styles: [
         ScriptStyle('cyrl-print', 'print', ScriptFontFamilies.notoSans, brushKind: BrushKind.monoline),
-        ScriptStyle('cyrl-hand', 'handwritten', NotebookFonts.title, brushKind: BrushKind.pressurePen),
       ],
+      secondHand: ScriptHand(
+        id: 'cyrl-cursive',
+        name: 'cursive',
+        firstName: 'print',
+        sample: 'дт',
+        style: ScriptStyle('cyrl-cursive', 'cursive', ScriptFontFamilies.marckScript, brushKind: BrushKind.pressurePen),
+        same: 'осеёху',
+        near: 'акмнрлзыьъэючшщцжфяб',
+        fresh: 'тдгийпв',
+      ),
     ),
     'arab': ScriptInfo(
       id: 'arab',
@@ -188,6 +259,16 @@ class ScriptInfo {
       styles: [
         ScriptStyle('hebr-block', 'block print', ScriptFontFamilies.notoSansHebrew, brushKind: BrushKind.broadNib, nibAngle: 0.52),
       ],
+      secondHand: ScriptHand(
+        id: 'hebr-cursive',
+        name: 'cursive',
+        firstName: 'block',
+        sample: 'אש',
+        style: ScriptStyle('hebr-cursive', 'cursive', ScriptFontFamilies.gveretLevin, brushKind: BrushKind.pressurePen),
+        same: 'סוירןכ',
+        near: 'נהחתקךדטפ',
+        fresh: 'אבגזלמםעצץףש',
+      ),
     ),
     'deva': ScriptInfo(
       id: 'deva',

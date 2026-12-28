@@ -95,7 +95,9 @@ class PracticePage extends StatelessWidget {
         ),
       ],
       PencilLine(
-        card.isDictation && hide
+        card.isReading && hide
+            ? 'read this, then write it in ${card.hand?.name ?? 'your own hand'}'
+            : card.isDictation && hide
             ? 'listen & write  (${t.scriptName})'
             : (card.hidesTransliteration && hide
                 ? 'from meaning  (${t.scriptName})'
@@ -108,16 +110,20 @@ class PracticePage extends StatelessWidget {
       PageRow(
         child: _GlyphBlock(
           key: const Key('target-glyph'),
-          glyph: hide ? recallCue(t.exampleMeaning) : t.glyph,
-          hidden: hide,
+          glyph: hide && !card.isReading ? recallCue(t.exampleMeaning) : t.glyph,
+          hidden: hide && !card.isReading,
+          fontFamily: t.promptFont,
           scriptCode: t.scriptCode,
           direction: t.direction,
           lines: [
-            if (hide) _Line(recallPrompt(card), pencil: true, key: const Key('recall-prompt')),
+            if (card.isReading && hide) const _Line('what does it say?', pencil: true, key: Key('reading-prompt')),
+            if (hide && !card.isReading) _Line(recallPrompt(card), pencil: true, key: const Key('recall-prompt')),
+            if (card.hand?.twinFont != null && !hide) _Line('in ${card.hand!.twinName}: ${card.hand!.twinGlyph}', fontFamily: card.hand!.twinFont, key: const Key('hand-twin')),
             if (!card.isWord && !hide) _Line(t.name, scriptCode: t.scriptCode),
-            if (t.transliteration.isNotEmpty && !(card.hidesTransliteration && hide))
+            if (t.transliteration.isNotEmpty && !((card.hidesTransliteration || card.isReading) && hide))
               _Line('sounds like “${t.transliteration}”'),
-            if (t.exampleWord.isNotEmpty && !hide)
+            // The known shape matters more here than an example.
+            if (t.exampleWord.isNotEmpty && !hide && card.hand?.twinFont == null)
               _Line(
                 t.exampleTransliteration.isEmpty ? t.exampleWord : '${t.exampleWord}  (${t.exampleTransliteration})',
                 scriptCode: t.scriptCode,
@@ -125,13 +131,13 @@ class PracticePage extends StatelessWidget {
                 direction: TextDirection.ltr,
               ),
             if (hide && t.recallHint.isNotEmpty) _Line(t.recallHint, scriptCode: t.scriptCode),
-            if (t.exampleMeaning.isNotEmpty) _Line('= ${t.exampleMeaning}', pencil: true),
+            if (t.exampleMeaning.isNotEmpty && !(card.isReading && hide) && (card.isWord || card.hand?.twinFont == null)) _Line('= ${t.exampleMeaning}', pencil: true),
           ],
         ),
       ),
       if ((!hide || card.isWord) && card.enrichment != null && !card.enrichment!.isEmpty) ..._enrichmentBlock(context, card.enrichment!),
       if (vm.activeMarginGloss != null) _marginGlossBanner(context, vm.activeMarginGloss!),
-      PageRow(
+      if (!(card.isReading && hide)) PageRow(
         child: SizedBox(
           height: m.lineSpacing,
           child: Row(
@@ -157,8 +163,10 @@ class PracticePage extends StatelessWidget {
           ),
         ),
       ),
-      const BlankLine(),
-      PencilLine('which hand do you like?', margin: MarginNote('style', color: NotebookPalette.pencil)),
+      if (vm.styles.isNotEmpty) ...[
+        const BlankLine(),
+        PencilLine('which hand do you like?', margin: MarginNote('style', color: NotebookPalette.pencil)),
+      ],
       for (final st in vm.styles) _StyleVote(vm: vm, style: st, size: m.lineSpacing * 0.95),
     ];
   }
@@ -340,13 +348,14 @@ class PracticePage extends StatelessWidget {
 }
 
 class _Line {
-  const _Line(this.text, {this.scriptCode, this.direction, this.pencil = false, this.key})
+  const _Line(this.text, {this.scriptCode, this.direction, this.pencil = false, this.fontFamily, this.key})
     : highlight = null,
       color = null;
   const _Line.highlighted(this.text, String this.highlight, this.color)
     : scriptCode = null,
       direction = null,
       pencil = false,
+      fontFamily = null,
       key = null;
 
   final String text;
@@ -355,6 +364,9 @@ class _Line {
   final bool pencil;
   final String? highlight;
   final Color? color;
+
+  /// Font of the letters the notebook hand does not have.
+  final String? fontFamily;
   final Key? key;
 }
 
@@ -443,6 +455,11 @@ TextSpan piecesSpan(String text, TextStyle style) {
 }
 
 /// A big glyph with its notes on the rules beside it.
+TextStyle _scriptIn(String? font, String scriptCode, double size) {
+  final style = HandStyles.script(scriptCode, size);
+  return font == null ? style : style.copyWith(fontFamily: font);
+}
+
 class _GlyphBlock extends StatelessWidget {
   const _GlyphBlock({
     super.key,
@@ -451,8 +468,11 @@ class _GlyphBlock extends StatelessWidget {
     required this.lines,
     this.direction,
     this.hidden = false,
+    this.fontFamily,
   });
 
+  /// Font of [glyph] (null: the script's own).
+  final String? fontFamily;
   final String glyph;
   final String scriptCode;
   final List<_Line> lines;
@@ -477,7 +497,7 @@ class _GlyphBlock extends StatelessWidget {
               width: width,
               child: hidden
                   ? OnRules(child: recallMark(m, big, glyph))
-                  : FitLine(glyph, direction: direction, style: HandStyles.script(scriptCode, big)),
+                  : FitLine(glyph, direction: direction, style: _scriptIn(fontFamily, scriptCode, big)),
             ),
             SizedBox(width: m.lineSpacing * 0.3),
             Expanded(
@@ -495,6 +515,7 @@ class _GlyphBlock extends StatelessWidget {
   Widget _line(BuildContext context, _Line l) {
     final m = RulesScope.of(context);
     var style = HandStyles.body(m, color: l.pencil ? NotebookPalette.pencil : NotebookPalette.ink);
+    if (l.fontFamily != null) style = style.copyWith(fontFamilyFallback: [l.fontFamily!, ...NotebookFonts.fallback]);
     if (l.scriptCode != null) style = style.merge(HandStyles.script(l.scriptCode!, m.bodySize * 1.1));
     if (l.highlight != null && l.text.toLowerCase().startsWith(l.highlight!.toLowerCase())) {
       final n = l.highlight!.length;
@@ -657,7 +678,7 @@ class _WritingPageState extends State<_WritingPage> {
       });
     }
 
-    if (card.isClaim) return;
+    if (card.isClaim || card.isReading) return;
     if (card.hidesModel && card.level == Assistance.recall) {
       _idle = Timer(const Duration(milliseconds: 2200), () {
         if (!idle()) return;
@@ -758,8 +779,18 @@ class _WritingPageState extends State<_WritingPage> {
         hasDemo && (_demoRuns > 0 || (_autoDemoStarted && fb == null));
     // Recall (and Cover-Write-Compare once pen touches down): hide model until checked.
     final hide = (card.hidesModel || (card.level == Assistance.coverWriteCompare && vm.cwcCovered)) && fb == null;
-    final shown = hide ? 'it from memory' : t.glyph;
-    Widget label(String s) => SizedBox(height: m.lineSpacing, child: PencilLine(s, maxLines: 1));
+    final shown = card.isReading && hide ? 'what you read' : hide ? 'it from memory' : t.glyph;
+    Widget label(String s, {bool tag = true}) {
+      final line = SizedBox(height: m.lineSpacing, child: PencilLine(s, maxLines: 1));
+      final hand = card.hand;
+      if (hand == null || !tag) return line;
+      return Row(
+        children: [
+          Expanded(child: line),
+          _HandTag(hand: hand, scriptCode: t.scriptCode, direction: t.direction, onTap: vm.canSwitchHand ? vm.switchHand : null),
+        ],
+      );
+    }
     final cell = _writingCell(context);
     // Right under the writing box, where the hand already is: small "check"
     // and "next", then the other tools, on one line.
@@ -782,7 +813,7 @@ class _WritingPageState extends State<_WritingPage> {
                         onPressed: fb == null && !vm.busy ? vm.submit : null,
                       ),
                     ),
-                    if (fb != null && (fb.legible || vm.inkFor(PracticeSlot.target).inkStrokes.isNotEmpty)) ...[
+                    if (fb != null && (fb.legible || card.isReading || vm.inkFor(PracticeSlot.target).inkStrokes.isNotEmpty)) ...[
                       SizedBox(width: m.lineSpacing * 0.6),
                       ScribbleButton(small: true, key: const Key('practice-next'), label: 'next', onPressed: vm.busy ? null : vm.next),
                     ],
@@ -829,7 +860,7 @@ class _WritingPageState extends State<_WritingPage> {
                         },
                       ),
                     ],
-                    if (widget.compactPrompt) ...[
+                    if (widget.compactPrompt && !(card.isReading && hide)) ...[
                       SizedBox(width: m.lineSpacing * 0.6),
                       ScribbleButton(
                         small: true,
@@ -870,8 +901,11 @@ class _WritingPageState extends State<_WritingPage> {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              // The hand tag needs its part of the line.
               label(
-                rtl
+                card.hand != null
+                    ? 'write $shown${rtl ? '  ←' : ''}'
+                    : rtl
                     ? 'write $shown  (${t.scriptName}, ← right to left)'
                     : 'write $shown  (${t.scriptName})',
               ),
@@ -909,7 +943,7 @@ class _WritingPageState extends State<_WritingPage> {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            label('1. write ${k.glyph}  (${card.knownScriptName})'),
+            label('1. write ${k.glyph}  (${card.knownScriptName})', tag: false),
             SizedBox(
               height: slot,
               child: PracticeSlotView(
@@ -988,6 +1022,23 @@ class _WritingPageState extends State<_WritingPage> {
   Widget _skips(BuildContext context) {
     final m = RulesScope.of(context);
     final vm = widget.vm;
+    if (card.isReading) {
+      if (vm.feedback != null) return const SizedBox.shrink();
+      return Align(
+        alignment: AlignmentDirectional.centerEnd,
+        child: Padding(
+          padding: EdgeInsets.only(right: m.lineSpacing * 0.5),
+          child: ScribbleButton(
+            small: true,
+            key: const Key('practice-cannot-read'),
+            label: "I can't read it",
+            arrow: false,
+            color: NotebookPalette.pencil,
+            onPressed: vm.cannotRead,
+          ),
+        ),
+      );
+    }
     if (!vm.canSkip) return const SizedBox.shrink();
     return Padding(
       padding: EdgeInsets.only(right: m.lineSpacing * 0.5),
@@ -1043,8 +1094,8 @@ class _WritingPageState extends State<_WritingPage> {
     final k = card.known, t = card.target;
     final hide = (card.hidesModel || (card.level == Assistance.coverWriteCompare && widget.vm.cwcCovered)) && widget.vm.feedback == null;
     final big = m.lineSpacing * 1.4;
-    Widget glyph(String g, String script, TextDirection? d) =>
-        FitLine(g, direction: d, style: HandStyles.script(script, big));
+    final target = _scriptIn(t.promptFont, t.scriptCode, big);
+    Widget glyph(String g, TextStyle style, TextDirection? d) => FitLine(g, direction: d, style: style);
     // Shrunk rather than faded: fading clips the dots below the line too.
     Widget line(String s, {String? script, Color? color}) => FitLine(
       s,
@@ -1096,7 +1147,7 @@ class _WritingPageState extends State<_WritingPage> {
       ),
       const Spacer(),
       if (showKnownFull)
-        block(glyph(k.glyph, k.scriptCode, null), k.glyph, HandStyles.script(k.scriptCode, big), null, [
+        block(glyph(k.glyph, HandStyles.script(k.scriptCode, big), null), k.glyph, HandStyles.script(k.scriptCode, big), null, [
           line(k.names.join(' · ')),
           line(k.exampleWord, color: NotebookPalette.pencil),
         ], 2)
@@ -1105,12 +1156,18 @@ class _WritingPageState extends State<_WritingPage> {
       block(
         KeyedSubtree(
           key: const Key('target-glyph'),
-          child: hide ? OnRules(child: recallMark(m, big, recallCue(t.exampleMeaning))) : glyph(t.glyph, t.scriptCode, t.direction),
+          child: hide && !card.isReading
+              ? OnRules(child: recallMark(m, big, recallCue(t.exampleMeaning)))
+              : glyph(t.glyph, target, t.direction),
         ),
-        hide ? '?' : t.glyph,
-        HandStyles.script(t.scriptCode, big),
+        hide && !card.isReading ? '?' : t.glyph,
+        target,
         t.direction,
         [
+          if (card.isReading && hide) ...[
+            line('what does it say?'),
+            line('write it in ${card.hand?.name ?? 'your own hand'}', color: NotebookPalette.pencil),
+          ] else ...[
           line(
             hide && card.hidesTransliteration
                 ? (card.isDictation ? 'listen & write' : 'from meaning')
@@ -1120,6 +1177,15 @@ class _WritingPageState extends State<_WritingPage> {
                   ].join('   '),
             script: card.isDictation && hide ? null : t.scriptCode,
           ),
+          if (card.hand?.twinFont != null && !hide)
+            FitLine(
+              'in ${card.hand!.twinName}: ${card.hand!.twinGlyph}${card.isReading ? '   = ${t.exampleMeaning}' : ''}',
+              key: const Key('hand-twin'),
+              direction: TextDirection.ltr,
+              minScale: 0.6,
+              style: HandStyles.body(m).copyWith(fontFamilyFallback: [card.hand!.twinFont!, ...NotebookFonts.fallback]),
+            )
+          else
           line(
             [
               if (hide && !card.isDictation) 'from memory',
@@ -1130,12 +1196,60 @@ class _WritingPageState extends State<_WritingPage> {
             ].join(' '),
             script: t.scriptCode,
           ),
+          ],
         ],
         2,
       ),
       // For tails that hang below the line (م ي ح).
       const BlankLine(),
     ];
+  }
+}
+
+/// The hand asked for, at the end of the label line: two letters in it and
+/// its name. A tap asks the card in the other hand; written there already or
+/// not, nothing is counted for the hand left.
+class _HandTag extends StatelessWidget {
+  const _HandTag({required this.hand, required this.scriptCode, required this.direction, this.onTap});
+
+  final HandTagView hand;
+  final String scriptCode;
+  final TextDirection direction;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final m = RulesScope.of(context);
+    final color = onTap == null ? NotebookPalette.pencil : NotebookPalette.ink;
+    final name = Text(onTap == null ? hand.name : '${hand.name} ⇄', style: HandStyles.small(m, color: color));
+    return Semantics(
+      button: onTap != null,
+      label: onTap == null ? 'in ${hand.name}' : 'in ${hand.name}, write it in ${hand.otherName} instead',
+      excludeSemantics: true,
+      child: GestureDetector(
+        key: const Key('hand-tag'),
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: Container(
+          height: m.lineSpacing,
+          constraints: const BoxConstraints(minWidth: 72),
+          padding: EdgeInsets.symmetric(horizontal: m.lineSpacing * 0.3),
+          alignment: Alignment.center,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                hand.sample,
+                textDirection: direction,
+                style: _scriptIn(hand.fontFamily, scriptCode, m.lineSpacing * 0.6).copyWith(color: color),
+              ),
+              SizedBox(width: m.lineSpacing * 0.2),
+              if (hand.changed) Highlighter(color: NotebookPalette.yellow, seed: hand.name, child: name) else name,
+            ],
+          ),
+        ),
+      ),
+    );
   }
 }
 

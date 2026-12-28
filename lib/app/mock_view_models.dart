@@ -102,6 +102,15 @@ class MockPractice extends ChangeNotifier implements PracticeViewModel {
   void markModelRevealed() {}
 
   @override
+  bool get canSwitchHand => false;
+
+  @override
+  void switchHand() {}
+
+  @override
+  void cannotRead() {}
+
+  @override
   bool get canSkip => _feedback == null;
 
   @override
@@ -546,6 +555,12 @@ class MockAlphabets extends ChangeNotifier implements AlphabetsViewModel {
 
   String _selected = 'ru';
   final Map<String, bool?> _votes = {};
+
+  @override
+  HandsView? get hands => null;
+
+  @override
+  void chooseHands(HandChoice choice) {}
 
   @override
   List<ScriptSummaryView> get scripts => _scripts;

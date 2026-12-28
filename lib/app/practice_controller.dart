@@ -265,6 +265,96 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     _advance();
     notifyListeners();
   }
+  // ------------------------------------------------------------ two hands
+
+  /// The second hand of the open card's script, when it is being learned.
+  ScriptHand? _openHand(String script) => (_planner?.handOpen(script) ?? false) ? ScriptInfo.of(script).secondHand : null;
+
+  ScriptStyle _styleOf(learning.Card c) => s.modelStyle(c.script, hand: c.hand);
+
+  /// Whether the card before this one asked for another hand.
+  bool _handChanged = false;
+
+  @override
+  bool get canSwitchHand {
+    final c = _card;
+    if (c == null || _feedback != null || _busy || c.reads != null) return false;
+    if (_activeMorphLine != null || _activeClozeScene != null || _stripTargets != null) return false;
+    if (!(_planner?.canSwitchHand(c) ?? false)) return false;
+    final hand = _openHand(c.script);
+    final text = _item?.glyph ?? _word?.text;
+    return hand != null && text != null && text.split('').every((l) => hand.shapeOf(l) != null);
+  }
+
+  @override
+  void switchHand() {
+    if (!canSwitchHand) return;
+    final before = _card!;
+    final c = _planner!.switchHand(before.hand == null ? _openHand(before.script)!.id : null);
+    E2e.log('card hand ${c.hand ?? 'first'} ${c.script}:${c.itemId} level=${c.assistance.name}');
+    // The ink stays; only what it is compared with changes.
+    _estimateSeq++;
+    _strokeHint = null;
+    _demo = null;
+    _refStrokes = null;
+    _modelRevealed = false;
+    _firstExpected = null;
+    _handChanged = true;
+    _card = c;
+    _view = _word != null ? buildWordCard(c, _word!) : buildCard(c, _item!);
+    _loadDemo(c, _item?.glyph ?? (ScriptInfo.of(c.script).demoOnly ? _word?.text : null));
+    _configureDetector(c);
+    notifyListeners();
+  }
+
+  @override
+  void cannotRead() {
+    final c = _card, planner = _planner;
+    if (c == null || planner == null || c.reads == null || _feedback != null || _busy) return;
+    planner.couldNotRead(learning.AttemptOutcome(
+      itemId: c.itemId,
+      script: c.script,
+      level: c.assistance,
+      legible: false,
+      shapeScore: 0,
+      duration: const Duration(seconds: 1),
+      at: s.clock(),
+    ));
+    _timer?.cancel();
+    _estimateSeq++;
+    _firstRecorded = true;
+    _feedback = const AttemptFeedbackView(
+      legible: false,
+      verdictTone: FeedbackTone.maybe,
+      hints: [FeedbackNote('now you have seen it: it comes back soon', FeedbackTone.maybe)],
+    );
+    _done++;
+    _log(c);
+    unawaited(_persist(planner));
+    notifyListeners();
+  }
+
+  HandTagView? _handTag(learning.Card c, String text) {
+    final hand = _openHand(c.script);
+    if (hand == null) return null;
+    final second = c.hand != null;
+    final st = _stateOf(c);
+    final fresh = second && !c.isWord && c.assistance != learning.Assistance.recall &&
+        st != learning.MasteryState.mastered && hand.shapeOf(text) != learning.HandShape.same;
+    // Letters to recognise the hand by, never the one asked for.
+    final sample = {for (final l in '${hand.sample}${hand.fresh}'.split('')) if (!text.contains(l)) l}.take(2).join();
+    return HandTagView(
+      name: second ? hand.name : hand.firstName,
+      otherName: second ? hand.firstName : hand.name,
+      sample: sample,
+      fontFamily: _styleOf(c).fontFamily,
+      twinFont: fresh || c.reads != null ? s.modelStyle(c.script).fontFamily : null,
+      twinGlyph: text,
+      twinName: hand.firstName,
+      changed: _handChanged,
+    );
+  }
+
   ReadingGlossView? _activeMarginGloss;
   enrich.MorphLine? _activeMorphLine;
   int _morphStepIndex = 0;
@@ -324,7 +414,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
 
   // ------------------------------------------------------------ lifecycle
 
-  String _sig() => [...s.targets, s.profile.knownLanguages.join(','), '${s.baseline != null}'].join('|');
+  String _sig() => [...s.targets, s.profile.knownLanguages.join(','), '${s.baseline != null}', for (final t in s.targets) s.handChoice(t).name].join('|');
 
   // A service notification (including noteInput on the first stroke) must
   // never undo automatic palm rejection. Only an explicit toggle may do so.
@@ -488,6 +578,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
       preferences: s.practicePreferences,
       audioEnabled: !s.ttsMuted,
       confusablesByItem: confusables,
+      hands: {for (final t in all) t: ?s.handSpec(t)},
     );
     _roundLearned0 = _acquiredLetters();
     _roundWords = 0;
@@ -830,7 +921,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   }
 
   learning.MasteryState _stateOf(learning.Card c) {
-    final key = _learningItem(c)?.stateKey ?? c.itemId;
+    final key = _keyOf(c);
     return s.states[key]?.state ?? learning.MasteryState.newItem;
   }
 
@@ -1079,6 +1170,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   }
 
   void _show(learning.Card? c) {
+    _handChanged = _card != null && c != null && _card!.script == c.script && _card!.hand != c.hand;
     _clearCard();
     if (c != null) {
       _card = c;
@@ -1104,7 +1196,8 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   Future<void> _loadDemo(learning.Card c, String? text) async {
     if (text == null) return;
     final info = ScriptInfo.of(c.script);
-    if (info.refSets.isEmpty) return;
+    // The stroke data draws the first hand.
+    if (info.refSets.isEmpty || c.hand != null) return;
     final ref = await s.refs(text, info.refSets);
     if (ref == null || !identical(_card, c)) return;
     _demo = StrokeDemoView(
@@ -1132,14 +1225,17 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     final dictation = c.isDictation || _bySound(c);
     final script = s.catalog.trackOrScript(c.script)!;
     final info = ScriptInfo.of(c.script);
-    final baseStyle = s.modelStyle(c.script);
+    final baseStyle = _styleOf(c);
     // Passive font invariance on mastered/fluent prompts (Group 8.2).
     final stState = _stateOf(c);
     final style = (stState == learning.MasteryState.mastered || stState == learning.MasteryState.fluent) &&
+            c.hand == null &&
+            c.reads == null &&
             info.styles.length > 1
         ? info.styles[_done % info.styles.length]
         : baseStyle;
     final knownStyle = s.modelStyle('latn');
+    final reads = c.reads;
     final sound = w.translit.isEmpty ? meaning : w.translit;
     return PromptCardView(
       known: KnownGlyphView(
@@ -1161,10 +1257,17 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         exampleMeaning: meaning,
         direction: script.direction == content.ScriptDirection.rtl ? TextDirection.rtl : TextDirection.ltr,
         modelFontFamily: style.fontFamily,
+        promptFont: reads != null
+            ? s.modelStyle(c.script, hand: reads).fontFamily
+            : c.hand != null
+            ? style.fontFamily
+            : null,
         squareCell: info.cjk,
         brushKind: style.brushKind,
         nibAngle: style.nibAngle,
       ),
+      hand: _handTag(c, w.text),
+      isReading: reads != null,
       level: c.assistance,
       isWord: true,
       isProbe: c.isProbe,
@@ -1172,9 +1275,10 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
       isDictation: dictation,
       hidesTransliteration: dictation || c.facet == learning.CardFacet.meaningToWrite || _latinTrack(c.script) && _atRecall(c),
       showKnownSlot: s.showKnownSlot && !_latinTrack(c.script),
-      knownReference: _knownReferenceFor(c),
+      knownReference: reads != null ? KnownReferenceMode.none : _knownReferenceFor(c),
       movementHint: _movementHint(c, w.text),
-      enrichment: _buildEnrichment(c, word: w),
+      // It would tell what the word says.
+      enrichment: reads != null ? null : _buildEnrichment(c, word: w),
     );
   }
 
@@ -1234,7 +1338,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
             : _meaning(ex.meanings, c.script))
         ?.label ?? '';
     final dictation = c.isDictation || _bySound(c);
-    final style = s.modelStyle(c.script);
+    final style = _styleOf(c);
     final knownStyle = s.modelStyle('latn');
 
     return PromptCardView(
@@ -1259,11 +1363,13 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         recallHint: latin && ex != null ? ex.text.replaceAll(RegExp(RegExp.escape(item.glyph), caseSensitive: false), '_') : '',
         direction: script.direction == content.ScriptDirection.rtl ? TextDirection.rtl : TextDirection.ltr,
         modelFontFamily: style.fontFamily,
+        promptFont: c.hand != null ? style.fontFamily : null,
         squareCell: info.cjk,
         brushKind: style.brushKind,
         nibAngle: style.nibAngle,
       ),
       level: c.assistance,
+      hand: _handTag(c, item.glyph),
       isProbe: c.isProbe,
       isClaim: c.purpose == learning.CardPurpose.claim,
       isDictation: dictation,
@@ -1655,7 +1761,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     final seq = ++_estimateSeq;
     final ink = _target.inkStrokes;
     final frame = _target.frame ?? LessonFrame.fitted(_target.surfaceWidth, _target.surfaceHeight);
-    final style = s.modelStyle(c.script);
+    final style = _styleOf(c);
     final ref = item != null && _refStrokes?.glyph == item.glyph ? _refStrokes : null;
     final Future<CompletionEstimate> f = ink.isEmpty
         ? Future.value(CompletionEstimate.empty)
@@ -1675,7 +1781,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
             frame: gradingFrame(frame),
             glyph: item!.glyph,
             style: TextStyle(fontFamily: style.fontFamily, fontSize: frame.unit),
-            confusables: _confusables(item),
+            confusables: _confusables(item, c.hand),
             styleKey: style.id,
             script: ScriptInfo.of(c.script).gradingKey,
             reference: ref,
@@ -1780,7 +1886,9 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
 
   static const maxCompetitors = 24;
 
-  List<String> _confusables(content.Item item) => <String>[
+  List<String> _confusables(content.Item item, String? hand) => hand != null
+      ? handGrading[hand]!.lookalikesOf(item.glyph)
+      : <String>[
     for (final x in s.catalog.confusablesOf(item)) x.glyph,
     ?s.catalog.falseFriendOf(item)?.glyph,
   ];
@@ -1830,31 +1938,41 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     notifyListeners();
     try {
       final info = ScriptInfo.of(c.script);
-      final style = s.modelStyle(c.script);
+      final style = _styleOf(c);
       final frame = _target.frame ?? LessonFrame.fitted(_target.surfaceWidth, _target.surfaceHeight);
       // A word is graded against the font rendering of the whole word, and
       // in windows along it (design D12): no confusables, no stroke order.
       final ref = item != null && _refStrokes?.glyph == item.glyph ? _refStrokes : null;
-      final a = word != null
-          ? await s.gradeWord(
-              strokes: gradingStrokes(ink),
-              frame: gradingFrame(frame),
-              word: word.text,
-              style: TextStyle(fontFamily: style.fontFamily, fontSize: frame.unit),
-              styleKey: style.id,
-              script: StyleProfile.defaultFor(info.gradingKey).script,
-            )
+      Future<Assessment> gradeWord(ScriptStyle style) => s.gradeWord(
+        strokes: gradingStrokes(ink),
+        frame: gradingFrame(frame),
+        word: word!.text,
+        style: TextStyle(fontFamily: style.fontFamily, fontSize: frame.unit),
+        styleKey: style.id,
+        script: StyleProfile.defaultFor(info.gradingKey).script,
+      );
+      var a = word != null
+          ? await gradeWord(style)
           : await s.grade(
               strokes: gradingStrokes(ink),
               frame: gradingFrame(frame),
               glyph: item!.glyph,
               style: TextStyle(fontFamily: style.fontFamily, fontSize: frame.unit),
-              confusables: _confusables(item),
+              confusables: _confusables(item, c.hand),
               competitors: _competitors(c.script, item),
               styleKey: style.id,
               profile: StyleProfile.forStyle(style.id, info.gradingKey),
               reference: ref,
             );
+      // The right word, written in the other hand?
+      final second = _openHand(c.script);
+      if (word != null && second != null && !a.legible && !a.feedbackKeys.contains(FeedbackKeys.tooLittleInk)) {
+        final other = c.hand == null ? second.style : s.modelStyle(c.script);
+        if ((await gradeWord(other)).legible) {
+          a = Assessment(legible: false, scores: a.scores, feedbackKeys: const [], otherHand: other.id);
+        }
+      }
+      final otherHand = a.otherHand;
       // Reopened (or moved on) while grading: drop this verdict.
       if (!identical(c, _card) || _detector.phase != CheckPhase.committed && _detector.phase != CheckPhase.recorded) {
         return;
@@ -1871,7 +1989,9 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
           if (s.calligraphyFeedback || !k.startsWith('grading.quality.')) k,
       ];
       _assessment = a;
-      _feedback = toneFeedback(
+      _feedback = otherHand != null
+          ? _otherHandFeedback(c, otherHand).withHighlight(highlightView(a, gradingStrokes(ink), item?.glyph ?? word!.text))
+          : toneFeedback(
         legible: a.legible,
         keys: keys,
         confusedWith: a.confusedWith,
@@ -1908,6 +2028,9 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         'durationMs': duration.inMilliseconds,
         'assessment': a.toJson(),
         'retry': retry,
+        if (c.hand != null) 'hand': c.hand,
+        if (c.reads != null) 'reads': c.reads,
+        'otherHand': ?otherHand,
         'kinematics': {
           if (kin.initiationLatencyMs != null) 'initiationLatencyMs': kin.initiationLatencyMs,
           'rhythmVariance': kin.rhythmVariance,
@@ -1922,7 +2045,10 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
           final synthetic = _activeMorphLine != null || _activeClozeScene != null || _stripTargets != null;
           Duration? exp;
           String storeKey = c.itemId;
-          if (!synthetic) {
+          if (!synthetic && otherHand != null) {
+            planner.answeredInOtherHand(otherHand == ScriptInfo.of(c.script).secondHand?.id ? otherHand : null, now);
+            storeKey = _keyOf(c);
+          } else if (!synthetic) {
             final outcome = attemptOutcome(
               a,
               itemId: c.itemId,
@@ -1961,14 +2087,15 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
           if (!identical(c, _card) || !identical(a, _assessment)) return;
           _attemptId = id;
           if (a.legible) {
-            if (item != null && s.localAdaptation) {
+            // The learner's own shapes are kept for the first hand only.
+            if (item != null && s.localAdaptation && c.hand == null) {
               unawaited(s.recordPersonalHand(c.script, item.glyph, gStrokes));
             }
             _scheduleAutoAdvance(c, ratio);
           }
         } else {
           // Only the first attempt counts: a retry is practice only.
-          final key = _learningItem(c)?.stateKey ?? c.itemId;
+          final key = _keyOf(c);
           final id = await s.addAttempt(
             storedAttempt(
               snapshot,
@@ -1998,6 +2125,25 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
 
   /// Expected time for [c] before its first attempt is recorded.
   /// The planner's item behind [c] (a letter, or a word).
+  /// Where the record of [c] is kept: a letter in its second hand has its own.
+  String _keyOf(learning.Card c) {
+    final key = _learningItem(c)?.stateKey ?? c.itemId;
+    return c.hand == null || c.isWord ? key : '$key@${c.hand}';
+  }
+
+  /// The right letter or word in the other hand: said once, kindly, with the
+  /// model shown; nothing is held against the learner.
+  AttemptFeedbackView _otherHandFeedback(learning.Card c, String written) {
+    final hand = ScriptInfo.of(c.script).secondHand!;
+    final inSecond = written == hand.id;
+    final (got, want) = inSecond ? (hand.name, hand.firstName) : (hand.firstName, hand.name);
+    return AttemptFeedbackView(
+      legible: false,
+      verdictTone: FeedbackTone.maybe,
+      hints: [FeedbackNote('right ${c.isWord ? 'word' : 'letter'}, in $got. Here it is in $want', FeedbackTone.maybe)],
+    );
+  }
+
   learning.LearningItem? _learningItem(learning.Card c) =>
       s.wordEntry(c.itemId)?.item ?? s.itemsFor(c.script).where((i) => i.id == c.itemId).firstOrNull;
 
@@ -2099,7 +2245,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     final a = _assessment;
     final c = _card;
     if (a != null) {
-      final style = c == null ? null : s.modelStyle(c.script);
+      final style = c == null ? null : _styleOf(c);
       final profile = c == null || style == null
           ? null
           : StyleProfile.forStyle(style.id, ScriptInfo.of(c.script).gradingKey);
@@ -2309,6 +2455,9 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     if (c == null || _view == null) return const [];
     // Recall: the samples would show the answer before it is written.
     if (_view!.hidesModel && _feedback == null) return const [];
+    // Where the hands are two, the tag on the slot says which; one model
+    // leaves nothing to choose.
+    if (_view!.hand != null && ScriptInfo.of(c.script).styles.length < 2) return const [];
     final t = _view!.target;
     return [
       for (final st in ScriptInfo.of(c.script).styles)

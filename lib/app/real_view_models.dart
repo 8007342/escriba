@@ -315,6 +315,43 @@ class RealAlphabets extends _ServicesVm implements AlphabetsViewModel {
 
   @override
   void vote(String styleId, bool? up) => s.voteStyle(styleId, up);
+
+  @override
+  HandsView? get hands {
+    final page = _page;
+    final hand = page == null ? null : ScriptInfo.of(page.$1.id).secondHand;
+    if (page == null || hand == null) return null;
+    final id = page.$1.id;
+    final keys = _handKeys(s, id);
+    const config = learning.PacingConfig();
+    final first = {for (final i in s.itemsFor(id)) i.stateKey};
+    final met = first.where((k) => s.states[k]?.state.isAcquiredOrBetter ?? false).length;
+    return HandsView(
+      first: hand.firstName,
+      second: hand.name,
+      sample: hand.sample,
+      scriptCode: page.$2.script,
+      firstFont: s.modelStyle(id).fontFamily,
+      secondFont: hand.style.fontFamily,
+      choice: s.handChoice(id),
+      known: keys.where((k) => s.states[k]?.state.isAcquiredOrBetter ?? false).length,
+      total: keys.length,
+      open: keys.any(s.states.containsKey) || met >= config.handOpensAfter,
+      opensAfter: config.handOpensAfter,
+    );
+  }
+
+  @override
+  void chooseHands(HandChoice choice) {
+    final id = _page?.$1.id;
+    if (id != null) s.setHandChoice(id, choice);
+  }
+}
+
+/// The state keys of a script's letters in its second hand.
+List<String> _handKeys(AppServices s, String scriptId) {
+  final spec = s.handSpec(scriptId, evenPaused: true);
+  return spec == null ? const [] : [for (final k in spec.shapes.keys) spec.keyOf(k)];
 }
 
 // ---------------------------------------------------------------- progress
@@ -344,9 +381,11 @@ class RealProgress extends _ServicesVm implements ProgressViewModel {
     return s.nameOf(sc.packIds.length > 1 ? sc.language?.names ?? sc.name : sc.name, scriptId);
   }
 
-  Map<MasteryState, int> _counts(String scriptId) {
+  Map<MasteryState, int> _counts(String scriptId) => _tally({for (final i in s.itemsFor(scriptId)) i.stateKey});
+
+  Map<MasteryState, int> _tally(Iterable<String> keys) {
     final out = <MasteryState, int>{};
-    for (final key in {for (final i in s.itemsFor(scriptId)) i.stateKey}) {
+    for (final key in keys) {
       final st = uiState(s.states[key]?.state);
       if (st != MasteryState.unseen) out[st] = (out[st] ?? 0) + 1;
     }
@@ -355,8 +394,12 @@ class RealProgress extends _ServicesVm implements ProgressViewModel {
 
   @override
   List<ScriptProgressView> get scripts => [
-    for (final t in s.targets)
+    for (final t in s.targets) ...[
       ScriptProgressView(name: _name(t), counts: _counts(t), total: {for (final i in s.itemsFor(t)) i.stateKey}.length),
+      // The second hand has a line of its own once it has started.
+      if (_handKeys(s, t) case final keys when keys.any(s.states.containsKey))
+        ScriptProgressView(name: '${_name(t)}, ${ScriptInfo.of(t).secondHand!.name}', counts: _tally(keys), total: keys.length),
+    ],
   ];
 
   /// The target with the most items seen (the first target when none).
@@ -455,6 +498,8 @@ const bundledAttributions = <Attribution>[
   Attribution(work: 'LXGW WenKai, LXGW WenKai TC', author: 'LXGW', licence: 'SIL OFL 1.1'),
   Attribution(work: 'Klee One', author: 'Fontworks Inc.', licence: 'SIL OFL 1.1'),
   Attribution(work: 'Gowun Dodum', author: 'The Gowun Dodum Project Authors (Yanghee Ryu)', licence: 'SIL OFL 1.1'),
+  Attribution(work: 'Gveret Levin', author: 'The Gveret Levin Project Authors', licence: 'SIL OFL 1.1'),
+  Attribution(work: 'Marck Script', author: 'Denis Masharov, Marck Fogel', licence: 'SIL OFL 1.1'),
   Attribution(
     work: 'Make Me a Hanzi stroke data',
     author: 'Shaunak Kishore; Arphic Technology',

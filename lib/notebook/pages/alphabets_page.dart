@@ -73,6 +73,7 @@ class AlphabetsPage extends StatelessWidget {
             ],
           ),
           const BlankLine(),
+          if (vm.hands != null) ..._hands(context, script.name, vm.hands!),
           Heading('${script.name} in other hands', highlight: NotebookPalette.purple),
           const PencilLine('thumbs up the hand you want as your model'),
           for (final st in vm.styles) _styleRow(context, st),
@@ -97,6 +98,58 @@ class AlphabetsPage extends StatelessWidget {
         };
       },
     );
+  }
+
+  /// The two ways of writing the script, and how much of the second.
+  List<Widget> _hands(BuildContext context, String name, HandsView h) {
+    final m = RulesScope.of(context);
+    Widget sample(String font) => Text(
+      h.sample,
+      style: HandStyles.script(h.scriptCode, m.lineSpacing * 0.8).copyWith(fontFamily: font),
+    );
+    final choices = {
+      HandChoice.mostly: 'both, words mostly in ${h.second}',
+      HandChoice.some: 'both, words mostly in ${h.first}',
+      HandChoice.paused: 'only ${h.first} for now',
+    };
+    return [
+      Heading('$name: ${h.first} and ${h.second}', highlight: NotebookPalette.lime),
+      InlineRow(
+        children: [
+          Text('${h.first} ', style: HandStyles.small(m)),
+          sample(h.firstFont),
+          Text('   ${h.second} ', style: HandStyles.small(m)),
+          sample(h.secondFont),
+        ],
+      ),
+      PencilLine(
+        h.choice == HandChoice.paused
+            ? '${h.second}: ${h.known} of ${h.total} letters, kept for later'
+            : h.open
+            ? '${h.second}: ${h.known} of ${h.total} letters'
+            : '${h.second} starts after ${h.opensAfter} letters in ${h.first}',
+        key: const Key('hands-status'),
+        maxLines: 1,
+      ),
+      for (final e in choices.entries)
+        PageRow(
+          child: SizedBox(
+            height: m.lineSpacing,
+            child: Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: Circled(
+                key: Key('hands-${e.key.name}'),
+                selected: h.choice == e.key,
+                onSelected: () => vm.chooseHands(e.key),
+                seed: e.key.name,
+                semanticLabel: e.value,
+                child: Text(e.value, style: HandStyles.small(m)),
+              ),
+            ),
+          ),
+        ),
+      const BlankLine(),
+    ];
   }
 
   Widget _detailStrip(BuildContext context, GlyphDetailView d) {

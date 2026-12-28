@@ -632,6 +632,17 @@ class SessionPlanner {
   final Map<String, int> _heldUntil = {};
   final Map<String, int> _otherHand = {};
 
+  /// Whether [card], the open one, may be asked in the other hand: never a
+  /// question that finds out what the learner knows.
+  bool canSwitchHand(Card card) =>
+      _issued.isNotEmpty &&
+      identical(_issued.last, card) &&
+      !_answered &&
+      card.reads == null &&
+      _hands.hands.containsKey(card.script) &&
+      const {CardPurpose.ladder, CardPurpose.review, CardPurpose.probeFirst, CardPurpose.word, CardPurpose.consolidation}
+          .contains(card.purpose);
+
   /// The open card asked in the other hand instead ([hand] null: the first).
   /// Nothing is recorded for the hand left: it stays as it was and comes
   /// back after a few cards.

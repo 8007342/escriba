@@ -129,6 +129,10 @@ abstract final class SettingKeys {
 
   /// Enable local-only personal-hand prototype adaptation (default on, stays strictly on device).
   static const localAdaptation = 'localAdaptation';
+
+  /// The learner's choice per script with a second hand ([HandChoice] names;
+  /// absent: learned, and most words written in it).
+  static const hands = 'hands';
 }
 
 class AppServices extends ChangeNotifier {
@@ -178,6 +182,7 @@ class AppServices extends ChangeNotifier {
           preference: preferenceFor(styleKey, profile),
           guidedCalligraphy: !(styleKey?.contains('cursive') ?? false),
           scriptId: profile?.script,
+          otherHands: otherHandsOf(styleKey, glyph, frame.unit),
         );
     final loader = RefGlyphLoader();
     this.refs = refs ?? loader.find;
@@ -606,8 +611,9 @@ class AppServices extends ChangeNotifier {
 
   /// The learner's model hand for [scriptId]: the thumbed-up style, else
   /// the first style not thumbed down.
-  ScriptStyle modelStyle(String scriptId) {
+  ScriptStyle modelStyle(String scriptId, {String? hand}) {
     final info = ScriptInfo.of(scriptId);
+    if (hand != null && info.secondHand?.id == hand) return info.secondHand!.style;
     for (final s in info.styles) {
       if (styleVoteState[s.id] == true) return s;
     }
@@ -615,6 +621,61 @@ class AppServices extends ChangeNotifier {
       if (styleVoteState[s.id] != false) return s;
     }
     return info.styles.first;
+  }
+
+  // ------------------------------------------------------------ hands
+
+  HandChoice handChoice(String scriptId) {
+    final m = profile.settings[SettingKeys.hands];
+    return HandChoice.values.asNameMap()[m is Map ? m[scriptId] : null] ?? HandChoice.mostly;
+  }
+
+  Future<void> setHandChoice(String scriptId, HandChoice choice) {
+    final m = profile.settings[SettingKeys.hands];
+    return setSetting(SettingKeys.hands, {if (m is Map) ...m.cast<String, Object?>(), scriptId: choice.name});
+  }
+
+  /// The second hand of [scriptId] as the planner sees it (null: none, or
+  /// paused).
+  learning.HandSpec? handSpec(String scriptId, {bool evenPaused = false}) {
+    final hand = ScriptInfo.of(scriptId).secondHand;
+    final choice = handChoice(scriptId);
+    if (hand == null || choice == HandChoice.paused && !evenPaused) return null;
+    return learning.HandSpec(
+      id: hand.id,
+      joined: hand.joined,
+      wordsHere: choice != HandChoice.some,
+      shapes: {
+        for (final i in itemsFor(scriptId))
+          i.stateKey: ?switch (catalog.item(i.id)?.glyph) {
+            final g? when g.runes.length == 1 => hand.shapeOf(g),
+            _ => null,
+          },
+      },
+    );
+  }
+
+  /// The hands [glyph] may have been written in instead of the one with
+  /// [styleKey].
+  List<OtherHand> otherHandsOf(String? styleKey, String glyph, double unit) {
+    for (final id in const ['hebr', 'cyrl']) {
+      final info = ScriptInfo.of(id), second = info.secondHand!;
+      final isSecond = second.id == styleKey;
+      if (!isSecond && !info.styles.any((x) => x.id == styleKey) || second.shapeOf(glyph) == null) continue;
+      final other = isSecond ? modelStyle(id) : second.style;
+      return [
+        OtherHand(
+          other.id,
+          TextStyle(fontFamily: other.fontFamily, fontSize: unit),
+          confusables: [
+            if (isSecond)
+              for (final it in catalog.itemsForScript(id).where((i) => i.glyph == glyph).take(1))
+                for (final x in catalog.confusablesOf(it)) x.glyph,
+          ],
+        ),
+      ];
+    }
+    return const [];
   }
 
   // ------------------------------------------------------------ writes
