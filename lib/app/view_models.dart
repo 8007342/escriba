@@ -362,6 +362,7 @@ class PromptCardView {
     this.knownScriptName = 'Latin',
     this.isWord = false,
     this.isProbe = false,
+    this.isClaim = false,
     this.isDictation = false,
     this.hidesTransliteration = false,
     this.showKnownSlot = false,
@@ -385,6 +386,10 @@ class PromptCardView {
   /// A placement or probe-first card: written unaided, with "I don't know
   /// this one" offered.
   final bool isProbe;
+
+  /// The learner said "I know this": the page waits for them and does not
+  /// give the model away after a pause.
+  final bool isClaim;
 
   /// Audio-only dictation recall card: plays spoken word/sound on show, hides
   /// both target glyph and transliteration, and offers replay + meaning gloss.
@@ -844,6 +849,17 @@ abstract interface class PracticeViewModel implements Listenable {
 
   /// True after the learner taps "hint" on a card whose known-script reference is hidden.
   bool get hintRevealed;
+
+  /// Whether the card offers "I know this" and "not now" (its item is not
+  /// acquired yet).
+  bool get canSkip;
+
+  /// "I know this": the card becomes one recall. Written legibly, the item
+  /// counts as known; otherwise it is learned as usual.
+  void claimKnown();
+
+  /// "Not now": another card; this item stays away for the session.
+  void notNow();
 
   /// A revealed model cannot count as unaided recall.
   void markModelRevealed();

@@ -657,6 +657,7 @@ class _WritingPageState extends State<_WritingPage> {
       });
     }
 
+    if (card.isClaim) return;
     if (card.hidesModel && card.level == Assistance.recall) {
       _idle = Timer(const Duration(milliseconds: 2200), () {
         if (!idle()) return;
@@ -974,8 +975,47 @@ class _WritingPageState extends State<_WritingPage> {
                 ),
               )
             else
-              const BlankLine(),
+              SizedBox(height: m.lineSpacing, child: _skips(context)),
             Expanded(child: slots),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// "I know this" and "not now", near the top right of the writing page,
+  /// away from the writing hand; their line stays free when not offered.
+  Widget _skips(BuildContext context) {
+    final m = RulesScope.of(context);
+    final vm = widget.vm;
+    if (!vm.canSkip) return const SizedBox.shrink();
+    return Padding(
+      padding: EdgeInsets.only(right: m.lineSpacing * 0.5),
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        alignment: Alignment.centerRight,
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (!card.isClaim) ...[
+              ScribbleButton(
+                small: true,
+                key: const Key('practice-know'),
+                label: 'I know this',
+                arrow: false,
+                color: NotebookPalette.pencil,
+                onPressed: vm.claimKnown,
+              ),
+              SizedBox(width: m.lineSpacing * 0.6),
+            ],
+            ScribbleButton(
+              small: true,
+              key: const Key('practice-not-now'),
+              label: 'not now',
+              arrow: false,
+              color: NotebookPalette.pencil,
+              onPressed: vm.notNow,
+            ),
           ],
         ),
       ),
@@ -1047,7 +1087,13 @@ class _WritingPageState extends State<_WritingPage> {
     final showKnownFull = card.knownReference == KnownReferenceMode.full || widget.vm.hintRevealed;
     final showKnownSubtle = card.knownReference == KnownReferenceMode.subtle && !widget.vm.hintRevealed;
     return [
-      PageTitle('Practice', margin: MarginNote(card.level.label, key: const Key('assistance-level'))),
+      Stack(
+        children: [
+          PageTitle('Practice', margin: MarginNote(card.level.label, key: const Key('assistance-level'))),
+          // On the free line under the title.
+          PositionedDirectional(end: 0, bottom: 0, height: m.lineSpacing, child: _skips(context)),
+        ],
+      ),
       const Spacer(),
       if (showKnownFull)
         block(glyph(k.glyph, k.scriptCode, null), k.glyph, HandStyles.script(k.scriptCode, big), null, [

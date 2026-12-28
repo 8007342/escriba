@@ -236,6 +236,35 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
 
   @override
   void markModelRevealed() => _modelRevealed = true;
+
+  @override
+  bool get canSkip {
+    final c = _card;
+    return c != null &&
+        _feedback == null &&
+        !_busy &&
+        _activeMorphLine == null &&
+        _activeClozeScene == null &&
+        _stripTargets == null &&
+        (_planner?.canSkip(c) ?? false);
+  }
+
+  @override
+  void claimKnown() {
+    if (!canSkip || _card!.purpose == learning.CardPurpose.claim) return;
+    E2e.log('card claimed ${_card!.itemId}');
+    _show(_planner!.claimKnown());
+    notifyListeners();
+  }
+
+  @override
+  void notNow() {
+    if (!canSkip) return;
+    E2e.log('card put off ${_card!.itemId}');
+    _planner!.notNow();
+    _advance();
+    notifyListeners();
+  }
   ReadingGlossView? _activeMarginGloss;
   enrich.MorphLine? _activeMorphLine;
   int _morphStepIndex = 0;
@@ -1139,6 +1168,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
       level: c.assistance,
       isWord: true,
       isProbe: c.isProbe,
+      isClaim: c.purpose == learning.CardPurpose.claim,
       isDictation: dictation,
       hidesTransliteration: dictation || c.facet == learning.CardFacet.meaningToWrite || _latinTrack(c.script) && _atRecall(c),
       showKnownSlot: s.showKnownSlot && !_latinTrack(c.script),
@@ -1235,6 +1265,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
       ),
       level: c.assistance,
       isProbe: c.isProbe,
+      isClaim: c.purpose == learning.CardPurpose.claim,
       isDictation: dictation,
       hidesTransliteration: dictation || c.facet == learning.CardFacet.meaningToWrite,
       showKnownSlot: s.showKnownSlot && !latin,

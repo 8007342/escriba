@@ -102,6 +102,15 @@ class MockPractice extends ChangeNotifier implements PracticeViewModel {
   void markModelRevealed() {}
 
   @override
+  bool get canSkip => _feedback == null;
+
+  @override
+  void claimKnown() {}
+
+  @override
+  void notNow() => next();
+
+  @override
   void revealHint() {
     _hintRevealed = true;
     notifyListeners();

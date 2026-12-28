@@ -5,6 +5,7 @@ import 'package:escriba/app/practice_controller.dart';
 import 'package:escriba/app/real_view_models.dart';
 import 'package:escriba/app/services.dart';
 import 'package:escriba/app/view_models.dart' show KnownReferenceMode;
+import 'package:escriba/audio/audio.dart';
 import 'package:escriba/content/catalog.dart';
 import 'package:escriba/learning/learning.dart' as learning;
 import 'package:flutter_test/flutter_test.dart';
@@ -140,6 +141,19 @@ void main() {
       final recall = p.buildWordCard(card('latn-en', w.item.id, word: true, level: learning.Assistance.recall), w);
       expect(recall.isDictation, isTrue);
       expect(recall.target.exampleMeaning, isEmpty);
+    });
+
+    test('a recalled word is spoken when its card opens', () async {
+      final speech = StubSpeechService();
+      final s = await testServices(
+        profile: calibratedProfile(targets: ['latn-en']).copyWith(knownLanguages: ['en']),
+        speech: speech,
+      );
+      final p = PracticeController(s);
+      final w = s.wordsFor('latn-en').first;
+      p.present(card('latn-en', w.item.id, word: true, level: learning.Assistance.recall));
+      await pumpEventQueue();
+      expect([for (final r in speech.spoken) r.text], contains(w.text));
     });
 
     test('French for a Spanish speaker: the meaning in Spanish', () async {
