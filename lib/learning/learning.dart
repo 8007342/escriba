@@ -10,6 +10,7 @@ export 'mastery.dart';
 export 'models.dart';
 export 'pacing_config.dart';
 export 'placement.dart';
+export 'director.dart';
 export 'practice_focus.dart';
 export 'proficiency.dart';
 export 'scheduling.dart' hide cardFromJson, cardToJson;

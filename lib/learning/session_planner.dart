@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'assistance.dart';
 import 'baseline.dart';
+import 'director.dart';
 import 'item_state.dart';
 import 'mastery.dart';
 import 'models.dart';
@@ -211,6 +212,9 @@ class _Cand {
 ///    words, or reviews only, in some of the languages. It changes at any
 ///    time and never opens a gate or raises a limit. Reviews of the kind left
 ///    out that wait for a day still come in, one card in five at most.
+///    With a [director] the order inside a round follows waves of chance of
+///    success instead of strict overdueness; look-alike pairs and speed
+///    strips then come as hard cards only. What is admitted is the same.
 ///    A recall of an item that is not due yet leaves its schedule alone; the
 ///    first miss brings it back soon, and only a second one counts.
 /// 7. The learner can answer a card that is not acquired yet with "I know
@@ -229,6 +233,7 @@ class SessionPlanner {
     Map<String, List<LearningItem>> wordsByScript = const {},
     Map<String, ScriptProficiency> proficiency = const {},
     this.focus = PracticeFocus.everything,
+    this.director,
     this.audioEnabled = true,
     Map<String, List<String>> confusablesByItem = const {},
     Map<String, HandSpec> hands = const {},
@@ -306,6 +311,16 @@ class SessionPlanner {
 
   /// What the learner wants to practise now; the next card honours a change.
   PracticeFocus focus;
+
+  /// Orders the cards inside a round (null: as listed above).
+  final Director? director;
+
+  /// The part of the wave the open card was picked for.
+  DirectorPhase? _phase;
+  DirectorPhase? get openPhase => _phase;
+  bool _hinted = false;
+  int _retryMisses = 0;
+  final Map<bool, List<int>> _latencies = {true: [], false: []};
 
   final DateTime Function() _now;
   final ReviewScheduler _scheduler;
@@ -450,6 +465,7 @@ class SessionPlanner {
     final key = _issuedKeys.removeLast();
     _batch.remove(key);
     if (_states[key] == null && !_issuedKeys.contains(key)) _introduced.remove(key);
+    director?.released(directed: _phase != null);
     if (card.isReview) _reviewCards--;
     if (card.isWord) _wordCards--;
     if (card.hand != null || card.reads != null) _hands.released(card);
@@ -623,6 +639,7 @@ class SessionPlanner {
     if (item == null || !_activeScripts.contains(item.script)) {
       throw ArgumentError('Inactive item ${requested.itemId}');
     }
+    _phase = null;
     _issue(requested);
     return requested;
   }
@@ -639,15 +656,12 @@ class SessionPlanner {
       _ended = true;
       return null;
     }
+    _phase = null;
     final card = _closing
         ? _nextClosing()
         : (_nextPlacement() ??
             _nextRecheck() ??
-            (_contrastQueue.isEmpty ? _hands.next() : null) ??
-            (focus.mode.admitsLetters && focus.mode != PracticeMode.review
-                ? _nextGroupTestOut() ?? _nextContrast() ?? _nextBurst()
-                : null) ??
-            _nextRegular());
+            (director == null ? _nextInOrder() : _nextDirected(director!)));
     if (card == null) {
       // Out of what this focus admits: the session itself goes on.
       if (!_closing && focus.mode != PracticeMode.mix) return null;
@@ -657,6 +671,13 @@ class SessionPlanner {
     _issue(card);
     return card;
   }
+
+  Card? _nextInOrder() =>
+      (_contrastQueue.isEmpty ? _hands.next() : null) ??
+      (_letterExtras ? _nextGroupTestOut() ?? _nextContrast() ?? _nextBurst() : null) ??
+      _nextRegular();
+
+  bool get _letterExtras => focus.mode.admitsLetters && focus.mode != PracticeMode.review;
 
   /// Whether the item was failed or skipped too often to come back today,
   /// or put off by the learner.
@@ -741,6 +762,7 @@ class SessionPlanner {
     final card = _issued.last;
     final item = _items[card.itemId]!;
     _answered = true;
+    director?.observe(DirectorSignal.miss);
     _hands.unread(card, item, AttemptRecord.fromOutcome(o, sessionId: sessionId, expected: o.duration));
   }
 
@@ -798,6 +820,7 @@ class SessionPlanner {
     final card = open;
     if (card != null) _answered = true;
     final purpose = card?.purpose ?? CardPurpose.ladder;
+    _tellDirector(o, o.duration.inMicroseconds / math.max(1, expected.inMicroseconds), purpose);
     final probe = purpose == CardPurpose.placement || purpose == CardPurpose.probeFirst;
     final record = AttemptRecord.fromOutcome(o,
         sessionId: sessionId, expected: expected, gap: gap);
@@ -1455,7 +1478,193 @@ class SessionPlanner {
     return _wordCards < target * (_issued.length + 1);
   }
 
-  Card? _nextRegular() {
+  // ------------------------------------------------------------ director
+
+  /// A new round of [cards] cards.
+  void startRound(int cards) => director?.startRound(cards);
+
+  /// The model or a hint was shown on the open card.
+  void noteHint() => _hinted = true;
+
+  /// Another try on a card already answered.
+  void noteRetry({required bool legible}) {
+    if (!legible && _retryMisses++ < 2) director?.observe(DirectorSignal.retryMiss);
+  }
+
+  void _tellDirector(AttemptOutcome o, double ratio, CardPurpose purpose) {
+    final d = director;
+    if (d == null || purpose == CardPurpose.placement || o.level == Assistance.demo) return;
+    if (!o.legible) return d.observe(DirectorSignal.miss);
+    // A pause as long as this is someone who was away.
+    if (ratio > 6) return;
+    final latency = o.initiationLatencyMs;
+    final past = _latencies[_items[o.itemId]?.isWord ?? false]!;
+    final hesitated = latency != null &&
+        latency > 3000 && latency < 10000 &&
+        past.length >= 5 && latency > 2 * median(past.map((l) => l.toDouble()));
+    if (latency != null) {
+      past.add(latency.round());
+      if (past.length > 20) past.removeAt(0);
+    }
+    d.observe(ratio > config.hardTimeRatio || _hinted
+        ? DirectorSignal.slow
+        : hesitated
+        ? DirectorSignal.hesitated
+        : DirectorSignal.clean);
+  }
+
+  /// Estimated chance that the first attempt at [card] is legible. An item
+  /// that was taught, or is made of known letters, is never put so low that
+  /// it would not be asked again.
+  double successChance(Card card) {
+    final item = _items[card.itemId]!;
+    final key = card.hand == null || card.isWord ? item.stateKey : '${item.stateKey}@${card.hand}';
+    return _chance(item, _states[key], card.assistance, isNew: card.isNew, facet: card.facet);
+  }
+
+  double _chance(LearningItem item, ItemState? st, Assistance level, {bool isNew = false, CardFacet facet = CardFacet.form}) {
+    double shown(double p) => isNew ? math.min(p, 0.85) : p;
+    switch (level) {
+      case Assistance.demo:
+        return 1;
+      case Assistance.trace:
+        return shown(0.97);
+      case Assistance.copy:
+        return shown(0.93);
+      case Assistance.coverWriteCompare:
+        return shown(0.88);
+      case Assistance.recall || Assistance.free:
+        break;
+    }
+    if (st != null && st.state.isAcquiredOrBetter) {
+      final card = st.facetCard(facet.name) ?? st.card;
+      final r = card == null ? 0.8 : _scheduler.retrievability(card, _now());
+      return (r - 0.1 * st.progress.consecutiveRecallFails).clamp(0.60, 0.99);
+    }
+    final elo = chanceOf(item).clamp(0.05, 0.95);
+    if (item.isWord) return math.max(elo, 0.62);
+    if (st != null && st.state == MasteryState.learning) {
+      return math.max(elo, 0.70) - 0.1 * math.min(1, st.progress.consecutiveRecallFails);
+    }
+    return shown(elo);
+  }
+
+  double _chanceOf(_Cand c) => _chance(c.item, _states[c.item.stateKey], c.assistance,
+      isNew: c.kind == _Kind.fresh, facet: _nextFacetFor(c));
+
+  Card? _directed(Card? card, DirectorPhase phase) {
+    if (card != null) _phase = phase;
+    return card;
+  }
+
+  Card? _nextDirected(Director d) {
+    final band = d.want();
+    final phase = band.phase;
+    if (_contrastQueue.isNotEmpty) return _directed(_nextContrast(), DirectorPhase.peak);
+    // Second-hand letters and whole groups tried out belong to the climb.
+    if (phase == DirectorPhase.build && d.calm) {
+      final card = _hands.next() ?? (_letterExtras ? _nextGroupTestOut() : null);
+      if (card != null) return _directed(card, phase);
+    }
+    if (phase == DirectorPhase.build || phase == DirectorPhase.peak) {
+      if (phase == DirectorPhase.peak) {
+        final hard = _nextRegular(band: band, strict: true) ?? _nextStretch();
+        if (hard != null) return _directed(hard, phase);
+      }
+      return _directed(_nextRegular(band: phase == DirectorPhase.peak ? null : band), DirectorPhase.build);
+    }
+    // An easy card: what is wanted anyway, else something well known.
+    final due = _candidates().where((c) => c.kind == _Kind.review).length;
+    if (due >= d.left && phase == DirectorPhase.opening) return _directed(_nextRegular(band: band), phase);
+    return _directed(_nextRegular(band: band, strict: true) ?? _nextEasy(band) ?? _nextRegular(band: band), phase);
+  }
+
+  /// A card the learner nearly always writes, words first: a word goes over
+  /// several letters at once.
+  Card? _nextEasy(Band band) {
+    for (final anyKind in [false, true]) {
+      final known = <(double, _Cand)>[];
+      final seen = <String>{};
+      for (final script in _activeScripts) {
+        if (!_scriptAllowed(script)) continue;
+        for (final item in [..._words[script] ?? const <LearningItem>[], ..._byScript[script] ?? const <LearningItem>[]]) {
+          if (!anyKind && !(item.isWord ? focus.mode.admitsWords : focus.mode.admitsLetters)) continue;
+          final st = _states[item.stateKey];
+          if (st == null || !st.state.isAcquiredOrBetter || st.level != Assistance.recall) continue;
+          if (isSetAside(item.stateKey) || _rechecks.containsKey(item.stateKey) || _cardsSince(item.stateKey) < 8) continue;
+          if (!_owns(script, item.stateKey) || !seen.add(item.stateKey)) continue;
+          final c = _Cand(item, st.isDue(_now()) ? _Kind.review : _Kind.extra, st.level,
+              st.isDue(_now()) ? CardPurpose.review : CardPurpose.consolidation);
+          final p = _chanceOf(c);
+          if (band.holds(p)) known.add((p, c));
+        }
+      }
+      if (known.isEmpty) continue;
+      known.sort((a, b) {
+        final wa = a.$2.item.isWord, wb = b.$2.item.isWord;
+        if (wa != wb) return wa ? -1 : 1;
+        final c = _cardsSince(b.$2.item.stateKey).compareTo(_cardsSince(a.$2.item.stateKey));
+        return c != 0 ? c : b.$1.compareTo(a.$1);
+      });
+      return _toCard(known.first.$2);
+    }
+    return null;
+  }
+
+  /// Something harder for a learner with no hard card left: a look-alike
+  /// pair, a known word asked another way, a long new word, a speed strip.
+  Card? _nextStretch() {
+    if (focus.mode == PracticeMode.review) return null;
+    if (_letterExtras) {
+      final pair = _nextContrast();
+      if (pair != null) return pair;
+    }
+    if (focus.mode.admitsWords) {
+      LearningItem? asked, long;
+      for (final script in _activeScripts) {
+        if (!_scriptAllowed(script)) continue;
+        for (final w in _words[script] ?? const <LearningItem>[]) {
+          final st = _states[w.stateKey];
+          if (st == null || !st.state.isAcquiredOrBetter || isSetAside(w.stateKey) || _cardsSince(w.stateKey) < 8) continue;
+          if (!st.facets.containsKey(CardFacet.meaningToWrite.name) ||
+              audioEnabled && !st.facets.containsKey(CardFacet.dictation.name)) {
+            asked ??= w;
+          }
+        }
+        for (final c in _wordCandidates(script, _now(), {})) {
+          if (_states[c.item.stateKey] == null && !isSetAside(c.item.stateKey) &&
+              c.item.components.length > (long?.components.length ?? 2)) {
+            long = c.item;
+          }
+        }
+      }
+      if (asked != null) {
+        return _toCard(_Cand(asked, _Kind.extra, Assistance.recall, CardPurpose.consolidation));
+      }
+      if (long != null) return _toCard(_Cand(long, _Kind.word, _wordStart(long).level, CardPurpose.word));
+    }
+    return _letterExtras ? _nextBurst() : null;
+  }
+
+  /// The candidates of [band] among those that can come now. Without
+  /// [strict], the ones nearest to it when none is inside.
+  List<_Cand> _banded(List<_Cand> all, Band band, {bool strict = false}) {
+    var pool = all.where((c) => _ready(c) && _scriptAllowed(c.item.script)).toList();
+    if (pool.isEmpty) pool = all.where(_ready).toList();
+    if (pool.isEmpty) pool = all;
+    final due = pool.where((c) => c.kind == _Kind.review).toList();
+    // Due reviews are never pushed out of the round.
+    if (due.isNotEmpty && due.length >= director!.left && band.phase == DirectorPhase.build) pool = due;
+    final allowed = pool.where((c) => band.allowNew || c.kind != _Kind.fresh).toList();
+    final inside = allowed.where((c) => band.holds(_chanceOf(c))).toList();
+    if (inside.isNotEmpty || strict) return inside;
+    if (allowed.isNotEmpty) pool = allowed;
+    double off(_Cand c) => (_chanceOf(c) - band.target).abs();
+    final best = pool.map(off).reduce(math.min);
+    return pool.where((c) => off(c) <= best + 0.03).toList();
+  }
+
+  Card? _nextRegular({Band? band, bool strict = false}) {
     _maybeRollBatch();
     var cands = _candidates();
     var main = cands.where((c) => c.kind != _Kind.extra).toList();
@@ -1474,6 +1683,10 @@ class SessionPlanner {
     // A genuinely single-card deck has no useful interleaving left.
     main.removeWhere((c) => _cardsSince(c.item.stateKey) == 0);
     if (main.isEmpty) return null;
+    if (band != null) {
+      main = _banded(main, band, strict: strict);
+      if (main.isEmpty) return null;
+    }
     cands = main;
     final hasReview = cands.any((c) => c.kind == _Kind.review);
     final shareAfterLearning =
@@ -1673,6 +1886,9 @@ class SessionPlanner {
 
   void _issue(Card card) {
     _answered = false;
+    _hinted = false;
+    _retryMisses = 0;
+    director?.issued(successChance(card), directed: _phase != null);
     final base = _items[card.itemId]!.stateKey;
     final key = card.hand == null || card.isWord ? base : '$base@${card.hand}';
     if (card.hand != null || card.reads != null) {

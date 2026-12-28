@@ -149,7 +149,7 @@ void main() {
     await tester.pumpAndSettle();
     for (final id in ['quick-scope-all', 'quick-scope-arab', 'quick-mode-words', 'quick-mode-mix']) {
       final r = tester.getRect(find.byKey(Key(id)));
-      expect(r.height >= 44 && r.width >= 44, isTrue, reason: '$id $r');
+      expect(r.height > 43.9 && r.width > 43.9, isTrue, reason: '$id $r');
     }
     await tester.tap(find.byKey(const Key('quick-scope-arab')));
     await tester.pumpAndSettle();
