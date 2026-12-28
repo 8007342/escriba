@@ -397,9 +397,9 @@
     { "name": "Noto Sans (Google Fonts, ofl/notosans): covers U+0384-03CE incl. tonos vowels and final sigma", "url": "https://github.com/google/fonts/tree/main/ofl/notosans", "license": "OFL-1.1" }
   ],
   "unsure": [
-    "ς is listed with upper Σ because it has no capital of its own; the checker may want an empty upper instead.",
+    "ς is listed without an upper: it has no capital of its own (a word in capitals ends in Σ).",
     "Sounds are given as one phoneme per letter; γ and χ are palatal before e/i, σ is /z/ before voiced consonants, and digraphs (ου αι ει οι μπ ντ γκ τσ τζ αυ ευ) are not letters here: they appear only in notes.",
-    "Translit follows ELOT 743 transcription letter by letter (η, ι = i; υ = y; ω = o; χ = ch), with the acute kept for the tonos. In the examples the digraph rules of ELOT 743 are applied (ου = ou, αυ = af/av); a pronounceable system would write υ as i.",
+    "Translit: ELOT 743 letter values (η, ι = i; υ = y; ω = o; χ = ch; αι ει οι stay ai ei oi although they sound e, i, i), acute kept for the tonos, digraphs as pronounced: ου = ou, αυ/ευ = av/af, ev/ef, μπ ντ γκ = b d g at the start of a word and mb nd ng inside (ELOT itself writes mp, nt, gk inside), γγ = ng. Set by hand: ρομπότ = robót, μάνγκο = mángo. Inside a word some speakers say b/d/g without the nasal (πέντε pénde or péde).",
     "world.photo left out: φωτογραφία is too long and the short form φωτό is colloquial. world.chocolate (σοκολάτα), world.vitamin (βιταμίνη), world.bus (λεωφορείο) exist but are longer than 7 letters.",
     "world.virus = ιός is the Greek word, not the international one; world.panda = πάντα is also the adverb 'always'.",
     "Verbs are given in the first person singular present (the Greek dictionary form), e.g. γράφω 'I write' for 'to write'.",

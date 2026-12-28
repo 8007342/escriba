@@ -499,6 +499,9 @@ class WordGrader {
     final out = <String>{};
     for (var i = 0; i < chars.length; i++) {
       for (final o in _alike(script, styleKey, chars[i])) {
+        // Hindi writes ङ in words only joined to the next letter (गङ्गा): on its
+        // own it is no rival of ड (झंडा).
+        if (o == 'ङ' && chars.elementAtOrNull(i + 1) != '्') continue;
         if (o != chars[i]) out.add([...chars.take(i), o, ...chars.skip(i + 1)].join());
       }
     }
