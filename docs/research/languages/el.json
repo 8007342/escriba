@@ -393,7 +393,7 @@
     { "name": "Wikipedia: Greek alphabet (24 letters, modern names and sounds, final sigma)", "url": "https://en.wikipedia.org/wiki/Greek_alphabet", "license": "CC BY-SA 4.0" },
     { "name": "Wikipedia: Modern Greek phonology; Greek orthography (digraphs, monotonic tonos since 1982)", "url": "https://en.wikipedia.org/wiki/Greek_orthography", "license": "CC BY-SA 4.0" },
     { "name": "Wikipedia: Romanization of Greek (ELOT 743:1982/2001 = ISO 843 type 2 transcription table)", "url": "https://en.wikipedia.org/wiki/Romanization_of_Greek", "license": "CC BY-SA 4.0" },
-    { "name": "Wiktionary (English and Greek editions): spelling and meaning of each word, checked by page title", "url": "https://en.wiktionary.org/wiki/Category:Greek_lemmas", "license": "CC BY-SA 4.0" },
+    { "name": "Wikipedia in Greek: article titles reached through the interlanguage links of the English articles (spelling and meaning of 117 nouns)", "url": "https://el.wikipedia.org/", "license": "CC BY-SA 4.0" },
     { "name": "Noto Sans (Google Fonts, ofl/notosans): covers U+0384-03CE incl. tonos vowels and final sigma", "url": "https://github.com/google/fonts/tree/main/ofl/notosans", "license": "OFL-1.1" }
   ],
   "unsure": [
@@ -406,6 +406,8 @@
     "Colours are given in the neuter (κόκκινο, μαύρο), the form used to name the colour; ζεστός, κρύος, ήρεμος are masculine citation forms.",
     "work.money = χρήματα is a plural; μιλάω (also μιλώ), πηδάω (also πηδώ), μέρα (also ημέρα), άντρας (also άνδρας), επτά/οκτώ (also εφτά/οχτώ) have equally correct variants.",
     "crochet_knitting.pattern = σχέδιο means design/drawing in general; crochet_knitting.yarn = μαλλί is 'wool' (also 'hair').",
+    "Double spellings: αυγό (school grammar: αβγό), αυτί (also αφτί), στυλό (also στιλό), ντομάτα (also τομάτα); the more common one is given.",
+    "Wiktionary could not be reached from this machine (connection reset). Words were compared with the Greek Wikipedia article linked from the English article of the same meaning: 117 agree exactly; the rest are everyday words where Wikipedia uses the formal one (γιος/υιός, φεγγάρι/σελήνη, ποτάμι/ποταμός), and verbs, adjectives and loanwords, which rest on my own knowledge.",
     "TTS locale el-GR is assumed; not tested on a device."
   ]
 }

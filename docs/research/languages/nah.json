@@ -1,0 +1,1792 @@
+{
+  "tag": "nah",
+  "ownName": "Nāhuatl",
+  "track": "latn-nah",
+  "writingSystem": "latn",
+  "script": "Latn",
+  "direction": "ltr",
+  "tts": null,
+  "names": {
+    "en": "Nahuatl",
+    "es": "náhuatl",
+    "fr": "nahuatl",
+    "ar": "الناواتل",
+    "he": "נאוואטל",
+    "hi": "नाहुआट्ल",
+    "ja": "ナワトル語",
+    "ko": "나와틀어",
+    "ru": "науатль",
+    "zh-Hans": "纳瓦特尔语",
+    "zh-Hant": "納瓦特爾語"
+  },
+  "scriptName": {
+    "en": "Latin",
+    "es": "Latino",
+    "fr": "Latin"
+  },
+  "letters": [
+    {
+      "lower": "a",
+      "upper": "A",
+      "name": "a",
+      "sound": "/a/",
+      "translit": "a",
+      "like": {
+        "en": "a in father, short",
+        "es": "a de casa",
+        "fr": "a de patte"
+      },
+      "group": "vowels",
+      "confusables": ["ā"],
+      "examples": [
+        {
+          "translit": "",
+          "text": "calli",
+          "meanings": {
+            "en": "house",
+            "es": "casa",
+            "fr": "maison"
+          }
+        },
+        {
+          "translit": "",
+          "text": "nacatl",
+          "meanings": {
+            "en": "meat",
+            "es": "carne",
+            "fr": "viande"
+          }
+        }
+      ]
+    },
+    {
+      "lower": "e",
+      "upper": "E",
+      "name": "e",
+      "sound": "/e/",
+      "translit": "e",
+      "like": {
+        "en": "e in bed",
+        "es": "e de mesa",
+        "fr": "é de été"
+      },
+      "group": "vowels",
+      "confusables": ["ē"],
+      "examples": [
+        {
+          "translit": "",
+          "text": "tetl",
+          "meanings": {
+            "en": "stone",
+            "es": "piedra",
+            "fr": "pierre"
+          }
+        },
+        {
+          "translit": "",
+          "text": "etl",
+          "meanings": {
+            "en": "bean",
+            "es": "frijol",
+            "fr": "haricot"
+          }
+        }
+      ]
+    },
+    {
+      "lower": "i",
+      "upper": "I",
+      "name": "i",
+      "sound": "/i/",
+      "translit": "i",
+      "like": {
+        "en": "ee in see, short",
+        "es": "i de vino",
+        "fr": "i de lit"
+      },
+      "group": "vowels",
+      "confusables": ["ī"],
+      "examples": [
+        {
+          "translit": "",
+          "text": "michin",
+          "meanings": {
+            "en": "fish",
+            "es": "pez",
+            "fr": "poisson"
+          }
+        },
+        {
+          "translit": "",
+          "text": "pilli",
+          "meanings": {
+            "en": "noble",
+            "es": "noble",
+            "fr": "noble"
+          }
+        }
+      ]
+    },
+    {
+      "lower": "o",
+      "upper": "O",
+      "name": "o",
+      "sound": "/o/",
+      "translit": "o",
+      "like": {
+        "en": "o in more, short, sometimes close to u",
+        "es": "o de sol, a veces cercana a u",
+        "fr": "o de mot, parfois proche de ou"
+      },
+      "group": "vowels",
+      "confusables": ["ō"],
+      "note": "Old texts often wrote u for this sound. There is no separate vowel u.",
+      "examples": [
+        {
+          "translit": "",
+          "text": "tomatl",
+          "meanings": {
+            "en": "tomato",
+            "es": "tomate",
+            "fr": "tomate"
+          }
+        },
+        {
+          "translit": "",
+          "text": "ocotl",
+          "meanings": {
+            "en": "pine, pine torch",
+            "es": "ocote",
+            "fr": "pin, torche de pin"
+          }
+        }
+      ]
+    },
+    {
+      "lower": "t",
+      "upper": "T",
+      "name": "t",
+      "sound": "/t/",
+      "translit": "t",
+      "like": {
+        "en": "t in stop",
+        "es": "t de tres",
+        "fr": "t de trois"
+      },
+      "group": "consonants",
+      "confusables": ["tl", "tz"],
+      "note": "With l and z it forms the single sounds tl and tz.",
+      "examples": [
+        {
+          "translit": "",
+          "text": "tetl",
+          "meanings": {
+            "en": "stone",
+            "es": "piedra",
+            "fr": "pierre"
+          }
+        },
+        {
+          "translit": "",
+          "text": "tomatl",
+          "meanings": {
+            "en": "tomato",
+            "es": "tomate",
+            "fr": "tomate"
+          }
+        }
+      ]
+    },
+    {
+      "lower": "l",
+      "upper": "L",
+      "name": "l",
+      "sound": "/l/",
+      "translit": "l",
+      "like": {
+        "en": "l in lamp",
+        "es": "l de luna",
+        "fr": "l de lune"
+      },
+      "group": "consonants",
+      "confusables": ["tl"],
+      "note": "ll is a long l, never the Spanish ll: calli is cal-li.",
+      "examples": [
+        {
+          "translit": "",
+          "text": "calli",
+          "meanings": {
+            "en": "house",
+            "es": "casa",
+            "fr": "maison"
+          }
+        },
+        {
+          "translit": "",
+          "text": "pilli",
+          "meanings": {
+            "en": "noble",
+            "es": "noble",
+            "fr": "noble"
+          }
+        }
+      ]
+    },
+    {
+      "lower": "n",
+      "upper": "N",
+      "name": "n",
+      "sound": "/n/",
+      "translit": "n",
+      "like": {
+        "en": "n in no",
+        "es": "n de no",
+        "fr": "n de non"
+      },
+      "group": "consonants",
+      "confusables": [],
+      "examples": [
+        {
+          "translit": "",
+          "text": "nacatl",
+          "meanings": {
+            "en": "meat",
+            "es": "carne",
+            "fr": "viande"
+          }
+        },
+        {
+          "translit": "",
+          "text": "nāntli",
+          "meanings": {
+            "en": "mother",
+            "es": "madre",
+            "fr": "mère"
+          }
+        }
+      ]
+    },
+    {
+      "lower": "c",
+      "upper": "C",
+      "name": "c",
+      "sound": "/k/ before a, o and consonants and at the end, /s/ before e, i",
+      "translit": "c",
+      "like": {
+        "en": "c in cat, before e and i like s",
+        "es": "c de casa, ante e, i como s",
+        "fr": "c de car, devant e, i comme s"
+      },
+      "group": "consonants",
+      "confusables": ["ch", "cu", "uc"],
+      "note": "Same rule as in Spanish. With h and u it forms ch, cu and uc.",
+      "examples": [
+        {
+          "translit": "",
+          "text": "calli",
+          "meanings": {
+            "en": "house",
+            "es": "casa",
+            "fr": "maison"
+          }
+        },
+        {
+          "translit": "",
+          "text": "cintli",
+          "meanings": {
+            "en": "dried ear of maize",
+            "es": "mazorca",
+            "fr": "épi de maïs"
+          }
+        }
+      ]
+    },
+    {
+      "lower": "m",
+      "upper": "M",
+      "name": "m",
+      "sound": "/m/",
+      "translit": "m",
+      "like": {
+        "en": "m in man",
+        "es": "m de mano",
+        "fr": "m de main"
+      },
+      "group": "consonants",
+      "confusables": [],
+      "examples": [
+        {
+          "translit": "",
+          "text": "michin",
+          "meanings": {
+            "en": "fish",
+            "es": "pez",
+            "fr": "poisson"
+          }
+        },
+        {
+          "translit": "",
+          "text": "metl",
+          "meanings": {
+            "en": "agave",
+            "es": "maguey",
+            "fr": "agave"
+          }
+        }
+      ]
+    },
+    {
+      "lower": "p",
+      "upper": "P",
+      "name": "p",
+      "sound": "/p/",
+      "translit": "p",
+      "like": {
+        "en": "p in spot",
+        "es": "p de pan",
+        "fr": "p de pain"
+      },
+      "group": "consonants",
+      "confusables": [],
+      "examples": [
+        {
+          "translit": "",
+          "text": "pilli",
+          "meanings": {
+            "en": "noble",
+            "es": "noble",
+            "fr": "noble"
+          }
+        },
+        {
+          "translit": "",
+          "text": "petlatl",
+          "meanings": {
+            "en": "woven mat",
+            "es": "petate",
+            "fr": "natte"
+          }
+        }
+      ]
+    },
+    {
+      "lower": "y",
+      "upper": "Y",
+      "name": "y",
+      "sound": "/j/",
+      "translit": "y",
+      "like": {
+        "en": "y in yes",
+        "es": "y de yo, suave",
+        "fr": "y de yeux"
+      },
+      "group": "consonants",
+      "confusables": [],
+      "examples": [
+        {
+          "translit": "",
+          "text": "yacatl",
+          "meanings": {
+            "en": "nose",
+            "es": "nariz",
+            "fr": "nez"
+          }
+        },
+        {
+          "translit": "",
+          "text": "coyōtl",
+          "meanings": {
+            "en": "coyote",
+            "es": "coyote",
+            "fr": "coyote"
+          }
+        }
+      ]
+    },
+    {
+      "lower": "x",
+      "upper": "X",
+      "name": "x",
+      "sound": "/ʃ/",
+      "translit": "x",
+      "like": {
+        "en": "sh in ship",
+        "es": "sh inglesa, como la x de Xola",
+        "fr": "ch de chat"
+      },
+      "group": "consonants",
+      "confusables": [],
+      "note": "Never ks and never the Spanish jota.",
+      "examples": [
+        {
+          "translit": "",
+          "text": "xōchitl",
+          "meanings": {
+            "en": "flower",
+            "es": "flor",
+            "fr": "fleur"
+          }
+        },
+        {
+          "translit": "",
+          "text": "xihuitl",
+          "meanings": {
+            "en": "year",
+            "es": "año",
+            "fr": "année"
+          }
+        }
+      ]
+    },
+    {
+      "lower": "z",
+      "upper": "Z",
+      "name": "z",
+      "sound": "/s/",
+      "translit": "z",
+      "like": {
+        "en": "s in sun",
+        "es": "s de sol, nunca la z castellana",
+        "fr": "s de sol"
+      },
+      "group": "consonants",
+      "confusables": [],
+      "note": "Written before a, o and at the end of a syllable. Before e, i the same sound is written c.",
+      "examples": [
+        {
+          "translit": "",
+          "text": "zacatl",
+          "meanings": {
+            "en": "grass",
+            "es": "hierba",
+            "fr": "herbe"
+          }
+        },
+        {
+          "translit": "",
+          "text": "iztatl",
+          "meanings": {
+            "en": "salt",
+            "es": "sal",
+            "fr": "sel"
+          }
+        }
+      ]
+    },
+    {
+      "lower": "h",
+      "upper": "H",
+      "name": "h, saltillo",
+      "sound": "/ʔ/, in many modern varieties /h/",
+      "translit": "h",
+      "like": {
+        "en": "the catch in uh-oh, or a light h",
+        "es": "corte de voz, o una j muy suave",
+        "fr": "coup de glotte, ou h léger"
+      },
+      "group": "consonants",
+      "confusables": ["hu", "uh"],
+      "note": "Alone, h is the saltillo, always after a vowel. Older spelling leaves it out and writes tlatoāni. Next to u it is part of hu or uh.",
+      "examples": [
+        {
+          "translit": "",
+          "text": "ohtli",
+          "meanings": {
+            "en": "road",
+            "es": "camino",
+            "fr": "chemin"
+          }
+        },
+        {
+          "translit": "",
+          "text": "tlahtoāni",
+          "meanings": {
+            "en": "ruler, the one who speaks",
+            "es": "gobernante, el que habla",
+            "fr": "souverain, celui qui parle"
+          }
+        }
+      ]
+    },
+    {
+      "lower": "tl",
+      "upper": "Tl",
+      "name": "tl",
+      "sound": "/tɬ/",
+      "translit": "tl",
+      "like": {
+        "en": "one sound, t released along the side of the tongue, not t plus l",
+        "es": "un solo sonido, como en Tlaxcala dicho de una vez",
+        "fr": "un seul son, t relâché sur le côté de la langue"
+      },
+      "group": "digraphs",
+      "confusables": ["t", "l"],
+      "note": "One consonant written with two letters. At the end of a word it is voiceless and adds no vowel.",
+      "examples": [
+        {
+          "translit": "",
+          "text": "tletl",
+          "meanings": {
+            "en": "fire",
+            "es": "fuego",
+            "fr": "feu"
+          }
+        },
+        {
+          "translit": "",
+          "text": "ātl",
+          "meanings": {
+            "en": "water",
+            "es": "agua",
+            "fr": "eau"
+          }
+        }
+      ]
+    },
+    {
+      "lower": "ch",
+      "upper": "Ch",
+      "name": "ch",
+      "sound": "/tʃ/",
+      "translit": "ch",
+      "like": {
+        "en": "ch in church",
+        "es": "ch de chile",
+        "fr": "tch"
+      },
+      "group": "digraphs",
+      "confusables": ["c"],
+      "examples": [
+        {
+          "translit": "",
+          "text": "chīlli",
+          "meanings": {
+            "en": "chili pepper",
+            "es": "chile",
+            "fr": "piment"
+          }
+        },
+        {
+          "translit": "",
+          "text": "michin",
+          "meanings": {
+            "en": "fish",
+            "es": "pez",
+            "fr": "poisson"
+          }
+        }
+      ]
+    },
+    {
+      "lower": "tz",
+      "upper": "Tz",
+      "name": "tz",
+      "sound": "/ts/",
+      "translit": "tz",
+      "like": {
+        "en": "ts in cats",
+        "es": "ts",
+        "fr": "ts de tsar"
+      },
+      "group": "digraphs",
+      "confusables": ["t", "z"],
+      "examples": [
+        {
+          "translit": "",
+          "text": "tzontli",
+          "meanings": {
+            "en": "hair",
+            "es": "cabello",
+            "fr": "cheveux"
+          }
+        },
+        {
+          "translit": "",
+          "text": "tzapotl",
+          "meanings": {
+            "en": "sapote fruit",
+            "es": "zapote",
+            "fr": "sapote"
+          }
+        }
+      ]
+    },
+    {
+      "lower": "hu",
+      "upper": "Hu",
+      "name": "hu",
+      "sound": "/w/",
+      "translit": "hu",
+      "like": {
+        "en": "w in water",
+        "es": "hu de hueso",
+        "fr": "ou de oui"
+      },
+      "group": "digraphs",
+      "confusables": ["uh"],
+      "note": "Written before a vowel. After a vowel at the end of a syllable the same sound is written uh.",
+      "examples": [
+        {
+          "translit": "",
+          "text": "huēyi",
+          "meanings": {
+            "en": "big",
+            "es": "grande",
+            "fr": "grand"
+          }
+        },
+        {
+          "translit": "",
+          "text": "cihuātl",
+          "meanings": {
+            "en": "woman",
+            "es": "mujer",
+            "fr": "femme"
+          }
+        }
+      ]
+    },
+    {
+      "lower": "qu",
+      "upper": "Qu",
+      "name": "qu",
+      "sound": "/k/",
+      "translit": "qu",
+      "like": {
+        "en": "k in kite",
+        "es": "qu de queso",
+        "fr": "qu de qui"
+      },
+      "group": "digraphs",
+      "confusables": ["cu"],
+      "note": "Only before e and i, where c would sound s. The u is silent.",
+      "examples": [
+        {
+          "translit": "",
+          "text": "quēmah",
+          "meanings": {
+            "en": "yes",
+            "es": "sí",
+            "fr": "oui"
+          }
+        },
+        {
+          "translit": "",
+          "text": "oquichtli",
+          "meanings": {
+            "en": "man",
+            "es": "hombre",
+            "fr": "homme"
+          }
+        }
+      ]
+    },
+    {
+      "lower": "cu",
+      "upper": "Cu",
+      "name": "cu",
+      "sound": "/kʷ/",
+      "translit": "cu",
+      "like": {
+        "en": "qu in queen",
+        "es": "cu de cuatro",
+        "fr": "qu de quoi, kou"
+      },
+      "group": "digraphs",
+      "confusables": ["qu", "uc"],
+      "note": "One sound, k with rounded lips, before a vowel.",
+      "examples": [
+        {
+          "translit": "",
+          "text": "cuīcatl",
+          "meanings": {
+            "en": "song",
+            "es": "canción",
+            "fr": "chanson"
+          }
+        },
+        {
+          "translit": "",
+          "text": "cuahuitl",
+          "meanings": {
+            "en": "tree",
+            "es": "árbol",
+            "fr": "arbre"
+          }
+        }
+      ]
+    },
+    {
+      "lower": "uh",
+      "upper": "Uh",
+      "name": "uh",
+      "sound": "/w/, voiceless at the end of a syllable",
+      "translit": "uh",
+      "like": {
+        "en": "a breathy w, like wh in an old-fashioned which",
+        "es": "una u soplada, sin voz",
+        "fr": "un ou soufflé, sans voix"
+      },
+      "group": "digraphs",
+      "confusables": ["hu"],
+      "note": "The sound of hu at the end of a syllable. Not the vowel u plus h.",
+      "examples": [
+        {
+          "translit": "",
+          "text": "cuāuhtli",
+          "meanings": {
+            "en": "eagle",
+            "es": "águila",
+            "fr": "aigle"
+          }
+        },
+        {
+          "translit": "",
+          "text": "tōnatiuh",
+          "meanings": {
+            "en": "sun",
+            "es": "sol",
+            "fr": "soleil"
+          }
+        }
+      ]
+    },
+    {
+      "lower": "uc",
+      "upper": "Uc",
+      "name": "uc",
+      "sound": "/kʷ/ at the end of a syllable",
+      "translit": "uc",
+      "like": {
+        "en": "k with rounded lips, no vowel after it",
+        "es": "k con los labios redondeados",
+        "fr": "k avec les lèvres arrondies"
+      },
+      "group": "digraphs",
+      "confusables": ["cu"],
+      "note": "The sound of cu at the end of a syllable. Older spelling writes cuh, as in tecuhtli.",
+      "examples": [
+        {
+          "translit": "",
+          "text": "tēuctli",
+          "meanings": {
+            "en": "lord",
+            "es": "señor",
+            "fr": "seigneur"
+          }
+        }
+      ]
+    },
+    {
+      "lower": "ā",
+      "upper": "Ā",
+      "name": "long a",
+      "sound": "/aː/",
+      "translit": "ā",
+      "like": {
+        "en": "a in father, held twice as long",
+        "es": "a larga, el doble de tiempo",
+        "fr": "a long"
+      },
+      "group": "long vowels",
+      "confusables": ["a"],
+      "note": "The macron marks length. Length changes meaning.",
+      "examples": [
+        {
+          "translit": "",
+          "text": "ātl",
+          "meanings": {
+            "en": "water",
+            "es": "agua",
+            "fr": "eau"
+          }
+        },
+        {
+          "translit": "",
+          "text": "tlācatl",
+          "meanings": {
+            "en": "person",
+            "es": "persona",
+            "fr": "personne"
+          }
+        }
+      ]
+    },
+    {
+      "lower": "ē",
+      "upper": "Ē",
+      "name": "long e",
+      "sound": "/eː/",
+      "translit": "ē",
+      "like": {
+        "en": "e in bed, held twice as long",
+        "es": "e larga",
+        "fr": "é long"
+      },
+      "group": "long vowels",
+      "confusables": ["e"],
+      "examples": [
+        {
+          "translit": "",
+          "text": "tepētl",
+          "meanings": {
+            "en": "mountain",
+            "es": "montaña",
+            "fr": "montagne"
+          }
+        },
+        {
+          "translit": "",
+          "text": "cē",
+          "meanings": {
+            "en": "one",
+            "es": "uno",
+            "fr": "un"
+          }
+        }
+      ]
+    },
+    {
+      "lower": "ī",
+      "upper": "Ī",
+      "name": "long i",
+      "sound": "/iː/",
+      "translit": "ī",
+      "like": {
+        "en": "ee in see, held long",
+        "es": "i larga",
+        "fr": "i long"
+      },
+      "group": "long vowels",
+      "confusables": ["i"],
+      "examples": [
+        {
+          "translit": "",
+          "text": "chīlli",
+          "meanings": {
+            "en": "chili pepper",
+            "es": "chile",
+            "fr": "piment"
+          }
+        },
+        {
+          "translit": "",
+          "text": "cuīcatl",
+          "meanings": {
+            "en": "song",
+            "es": "canción",
+            "fr": "chanson"
+          }
+        }
+      ]
+    },
+    {
+      "lower": "ō",
+      "upper": "Ō",
+      "name": "long o",
+      "sound": "/oː/",
+      "translit": "ō",
+      "like": {
+        "en": "o in more, held long",
+        "es": "o larga",
+        "fr": "o long"
+      },
+      "group": "long vowels",
+      "confusables": ["o"],
+      "examples": [
+        {
+          "translit": "",
+          "text": "xōchitl",
+          "meanings": {
+            "en": "flower",
+            "es": "flor",
+            "fr": "fleur"
+          }
+        },
+        {
+          "translit": "",
+          "text": "ōme",
+          "meanings": {
+            "en": "two",
+            "es": "dos",
+            "fr": "deux"
+          }
+        }
+      ]
+    }
+  ],
+  "words": [
+    {
+      "id": "people_family.mother",
+      "text": "nāntli"
+    },
+    {
+      "id": "people_family.father",
+      "text": "tahtli"
+    },
+    {
+      "id": "people_family.child",
+      "text": "conētl"
+    },
+    {
+      "id": "people_family.friend",
+      "text": "icnīuhtli"
+    },
+    {
+      "id": "people_family.man",
+      "text": "oquichtli"
+    },
+    {
+      "id": "people_family.woman",
+      "text": "cihuātl"
+    },
+    {
+      "id": "food.water",
+      "text": "ātl"
+    },
+    {
+      "id": "food.meat",
+      "text": "nacatl"
+    },
+    {
+      "id": "food.salt",
+      "text": "iztatl"
+    },
+    {
+      "id": "home.house",
+      "text": "calli"
+    },
+    {
+      "id": "body_health.head",
+      "text": "cuāitl"
+    },
+    {
+      "id": "body_health.nose",
+      "text": "yacatl"
+    },
+    {
+      "id": "body_health.mouth",
+      "text": "camatl"
+    },
+    {
+      "id": "body_health.hand",
+      "text": "māitl"
+    },
+    {
+      "id": "body_health.foot",
+      "text": "icxitl"
+    },
+    {
+      "id": "body_health.ear",
+      "text": "nacaztli"
+    },
+    {
+      "id": "body_health.heart",
+      "text": "yōllōtl"
+    },
+    {
+      "id": "body_health.doctor",
+      "text": "tīcitl"
+    },
+    {
+      "id": "nature.tree",
+      "text": "cuahuitl"
+    },
+    {
+      "id": "nature.flower",
+      "text": "xōchitl"
+    },
+    {
+      "id": "nature.sun",
+      "text": "tōnatiuh"
+    },
+    {
+      "id": "nature.moon",
+      "text": "mētztli"
+    },
+    {
+      "id": "nature.star",
+      "text": "citlālin"
+    },
+    {
+      "id": "nature.mountain",
+      "text": "tepētl"
+    },
+    {
+      "id": "nature.stone",
+      "text": "tetl"
+    },
+    {
+      "id": "nature.sky",
+      "text": "ilhuicatl"
+    },
+    {
+      "id": "nature.river",
+      "text": "ātōyātl"
+    },
+    {
+      "id": "animals.dog",
+      "text": "itzcuīntli"
+    },
+    {
+      "id": "animals.bird",
+      "text": "tōtōtl"
+    },
+    {
+      "id": "animals.fish",
+      "text": "michin"
+    },
+    {
+      "id": "animals.mouse",
+      "text": "quimichin"
+    },
+    {
+      "id": "colors_shapes.white",
+      "text": "iztāc"
+    },
+    {
+      "id": "colors_shapes.black",
+      "text": "tlīltic"
+    },
+    {
+      "id": "colors_shapes.yellow",
+      "text": "cōztic"
+    },
+    {
+      "id": "numbers_math.one",
+      "text": "cē"
+    },
+    {
+      "id": "numbers_math.two",
+      "text": "ōme"
+    },
+    {
+      "id": "numbers_math.three",
+      "text": "ēyi"
+    },
+    {
+      "id": "numbers_math.four",
+      "text": "nāhui"
+    },
+    {
+      "id": "numbers_math.five",
+      "text": "mācuīlli"
+    },
+    {
+      "id": "numbers_math.six",
+      "text": "chicuacē"
+    },
+    {
+      "id": "numbers_math.seven",
+      "text": "chicōme"
+    },
+    {
+      "id": "numbers_math.eight",
+      "text": "chicuēyi"
+    },
+    {
+      "id": "time_calendar.day",
+      "text": "tōnalli"
+    },
+    {
+      "id": "time_calendar.night",
+      "text": "yohualli"
+    },
+    {
+      "id": "time_calendar.year",
+      "text": "xihuitl"
+    },
+    {
+      "id": "time_calendar.today",
+      "text": "āxcān"
+    },
+    {
+      "id": "time_calendar.tomorrow",
+      "text": "mōztla"
+    },
+    {
+      "id": "travel_places.city",
+      "text": "āltepētl"
+    },
+    {
+      "id": "work.work",
+      "text": "tequitl"
+    },
+    {
+      "id": "work.paper",
+      "text": "āmatl"
+    },
+    {
+      "id": "school_science.book",
+      "text": "āmoxtli"
+    },
+    {
+      "id": "weather.rain",
+      "text": "quiyahuitl"
+    },
+    {
+      "id": "weather.wind",
+      "text": "ehēcatl"
+    },
+    {
+      "id": "weather.cloud",
+      "text": "mixtli"
+    },
+    {
+      "id": "actions.eat",
+      "text": "tlacua"
+    },
+    {
+      "id": "actions.sleep",
+      "text": "cochi"
+    },
+    {
+      "id": "actions.go",
+      "text": "yauh"
+    },
+    {
+      "id": "actions.see",
+      "text": "itta"
+    },
+    {
+      "id": "actions.speak",
+      "text": "tlahtoa"
+    },
+    {
+      "id": "music.sing",
+      "text": "cuīca"
+    },
+    {
+      "id": "gardening.soil",
+      "text": "tlālli"
+    },
+    {
+      "id": "gardening.tomato",
+      "text": "tomatl"
+    },
+    {
+      "id": "gardening.grass",
+      "text": "zacatl"
+    },
+    {
+      "id": "gardening.leaf",
+      "text": "izhuatl"
+    },
+    {
+      "id": "cooking.pot",
+      "text": "comitl"
+    },
+    {
+      "id": "music.song",
+      "text": "cuīcatl"
+    },
+    {
+      "id": "music.drum",
+      "text": "huēhuētl"
+    },
+    {
+      "id": "world.chocolate",
+      "text": "chocolātl"
+    },
+    {
+      "id": "world.cocoa",
+      "text": "cacahuatl"
+    },
+    {
+      "text": "tlācatl",
+      "meanings": {
+        "en": "person",
+        "es": "persona",
+        "fr": "personne"
+      }
+    },
+    {
+      "text": "teōtl",
+      "meanings": {
+        "en": "god",
+        "es": "dios",
+        "fr": "dieu"
+      }
+    },
+    {
+      "text": "tēuctli",
+      "meanings": {
+        "en": "lord",
+        "es": "señor",
+        "fr": "seigneur"
+      }
+    },
+    {
+      "text": "pilli",
+      "meanings": {
+        "en": "noble",
+        "es": "noble",
+        "fr": "noble"
+      }
+    },
+    {
+      "text": "nāhuatl",
+      "meanings": {
+        "en": "clear sound, the Nahuatl language",
+        "es": "sonido claro, la lengua náhuatl",
+        "fr": "son clair, la langue nahuatl"
+      }
+    },
+    {
+      "text": "tōcāitl",
+      "meanings": {
+        "en": "name",
+        "es": "nombre",
+        "fr": "nom"
+      }
+    },
+    {
+      "text": "tletl",
+      "meanings": {
+        "en": "fire",
+        "es": "fuego",
+        "fr": "feu"
+      }
+    },
+    {
+      "text": "ohtli",
+      "meanings": {
+        "en": "road",
+        "es": "camino",
+        "fr": "chemin"
+      }
+    },
+    {
+      "text": "xālli",
+      "meanings": {
+        "en": "sand",
+        "es": "arena",
+        "fr": "sable"
+      }
+    },
+    {
+      "text": "ilhuitl",
+      "meanings": {
+        "en": "day, festival",
+        "es": "día, fiesta",
+        "fr": "jour, fête"
+      }
+    },
+    {
+      "text": "cualli",
+      "meanings": {
+        "en": "good",
+        "es": "bueno",
+        "fr": "bon"
+      }
+    },
+    {
+      "text": "huēyi",
+      "meanings": {
+        "en": "big",
+        "es": "grande",
+        "fr": "grand"
+      }
+    },
+    {
+      "text": "quēmah",
+      "meanings": {
+        "en": "yes",
+        "es": "sí",
+        "fr": "oui"
+      }
+    },
+    {
+      "text": "ahmō",
+      "meanings": {
+        "en": "no, not",
+        "es": "no",
+        "fr": "non"
+      }
+    },
+    {
+      "text": "chōca",
+      "meanings": {
+        "en": "cry",
+        "es": "llorar",
+        "fr": "pleurer"
+      }
+    },
+    {
+      "text": "coyōtl",
+      "meanings": {
+        "en": "coyote",
+        "es": "coyote",
+        "fr": "coyote"
+      }
+    },
+    {
+      "text": "āhuacatl",
+      "meanings": {
+        "en": "avocado",
+        "es": "aguacate",
+        "fr": "avocat"
+      }
+    },
+    {
+      "text": "chīlli",
+      "meanings": {
+        "en": "chili pepper",
+        "es": "chile",
+        "fr": "piment"
+      }
+    },
+    {
+      "text": "tamalli",
+      "meanings": {
+        "en": "tamale",
+        "es": "tamal",
+        "fr": "tamale"
+      }
+    },
+    {
+      "text": "ātōlli",
+      "meanings": {
+        "en": "atole, a maize drink",
+        "es": "atole",
+        "fr": "atole, boisson de maïs"
+      }
+    },
+    {
+      "text": "mōlli",
+      "meanings": {
+        "en": "sauce, mole",
+        "es": "salsa, mole",
+        "fr": "sauce, mole"
+      }
+    },
+    {
+      "text": "ēlōtl",
+      "meanings": {
+        "en": "fresh ear of maize",
+        "es": "elote",
+        "fr": "épi de maïs frais"
+      }
+    },
+    {
+      "text": "epazōtl",
+      "meanings": {
+        "en": "epazote, a herb",
+        "es": "epazote",
+        "fr": "épazote, une herbe"
+      }
+    },
+    {
+      "text": "copalli",
+      "meanings": {
+        "en": "copal incense",
+        "es": "copal",
+        "fr": "copal, encens"
+      }
+    },
+    {
+      "text": "mizquitl",
+      "meanings": {
+        "en": "mesquite tree",
+        "es": "mezquite",
+        "fr": "mesquite"
+      }
+    },
+    {
+      "text": "tzapotl",
+      "meanings": {
+        "en": "sapote fruit",
+        "es": "zapote",
+        "fr": "sapote"
+      }
+    },
+    {
+      "text": "tzictli",
+      "meanings": {
+        "en": "chicle, chewing gum",
+        "es": "chicle",
+        "fr": "chicle, gomme à mâcher"
+      }
+    },
+    {
+      "text": "xicamatl",
+      "meanings": {
+        "en": "jicama",
+        "es": "jícama",
+        "fr": "jicama"
+      }
+    },
+    {
+      "text": "ocotl",
+      "meanings": {
+        "en": "pine, pine torch",
+        "es": "ocote",
+        "fr": "pin, torche de pin"
+      }
+    },
+    {
+      "text": "peyōtl",
+      "meanings": {
+        "en": "peyote",
+        "es": "peyote",
+        "fr": "peyotl"
+      }
+    },
+    {
+      "text": "octli",
+      "meanings": {
+        "en": "pulque",
+        "es": "pulque",
+        "fr": "pulque"
+      }
+    },
+    {
+      "text": "camohtli",
+      "meanings": {
+        "en": "sweet potato",
+        "es": "camote",
+        "fr": "patate douce"
+      }
+    },
+    {
+      "text": "ayohtli",
+      "meanings": {
+        "en": "squash",
+        "es": "calabaza",
+        "fr": "courge"
+      }
+    },
+    {
+      "text": "etl",
+      "meanings": {
+        "en": "bean",
+        "es": "frijol",
+        "fr": "haricot"
+      }
+    },
+    {
+      "text": "cintli",
+      "meanings": {
+        "en": "dried ear of maize",
+        "es": "mazorca",
+        "fr": "épi de maïs"
+      }
+    },
+    {
+      "text": "metl",
+      "meanings": {
+        "en": "agave",
+        "es": "maguey",
+        "fr": "agave"
+      }
+    },
+    {
+      "text": "āxōlōtl",
+      "meanings": {
+        "en": "axolotl",
+        "es": "ajolote",
+        "fr": "axolotl"
+      }
+    },
+    {
+      "text": "ocēlōtl",
+      "meanings": {
+        "en": "jaguar",
+        "es": "jaguar",
+        "fr": "jaguar"
+      }
+    },
+    {
+      "text": "mazātl",
+      "meanings": {
+        "en": "deer",
+        "es": "venado",
+        "fr": "cerf"
+      }
+    },
+    {
+      "text": "tōchtli",
+      "meanings": {
+        "en": "rabbit",
+        "es": "conejo",
+        "fr": "lapin"
+      }
+    },
+    {
+      "text": "cuāuhtli",
+      "meanings": {
+        "en": "eagle",
+        "es": "águila",
+        "fr": "aigle"
+      }
+    },
+    {
+      "text": "cōātl",
+      "meanings": {
+        "en": "snake",
+        "es": "serpiente",
+        "fr": "serpent"
+      }
+    },
+    {
+      "text": "miztli",
+      "meanings": {
+        "en": "puma",
+        "es": "puma",
+        "fr": "puma"
+      }
+    },
+    {
+      "text": "āyōtl",
+      "meanings": {
+        "en": "turtle",
+        "es": "tortuga",
+        "fr": "tortue"
+      }
+    },
+    {
+      "text": "tecolōtl",
+      "meanings": {
+        "en": "owl",
+        "es": "tecolote, búho",
+        "fr": "hibou"
+      }
+    },
+    {
+      "text": "pāpālōtl",
+      "meanings": {
+        "en": "butterfly",
+        "es": "mariposa",
+        "fr": "papillon"
+      }
+    },
+    {
+      "text": "tōtolin",
+      "meanings": {
+        "en": "turkey hen",
+        "es": "guajolota, totol",
+        "fr": "dinde"
+      }
+    },
+    {
+      "text": "mōyōtl",
+      "meanings": {
+        "en": "mosquito",
+        "es": "mosquito, moyote",
+        "fr": "moustique"
+      }
+    },
+    {
+      "text": "āzcatl",
+      "meanings": {
+        "en": "ant",
+        "es": "hormiga",
+        "fr": "fourmi"
+      }
+    },
+    {
+      "text": "tocatl",
+      "meanings": {
+        "en": "spider",
+        "es": "araña",
+        "fr": "araignée"
+      }
+    },
+    {
+      "text": "cōlōtl",
+      "meanings": {
+        "en": "scorpion",
+        "es": "alacrán",
+        "fr": "scorpion"
+      }
+    },
+    {
+      "text": "petlatl",
+      "meanings": {
+        "en": "woven mat",
+        "es": "petate",
+        "fr": "natte"
+      }
+    },
+    {
+      "text": "mecatl",
+      "meanings": {
+        "en": "rope",
+        "es": "mecate, cuerda",
+        "fr": "corde"
+      }
+    },
+    {
+      "text": "xīcalli",
+      "meanings": {
+        "en": "gourd bowl",
+        "es": "jícara",
+        "fr": "calebasse"
+      }
+    },
+    {
+      "text": "comālli",
+      "meanings": {
+        "en": "griddle",
+        "es": "comal",
+        "fr": "plaque de cuisson"
+      }
+    },
+    {
+      "text": "metlatl",
+      "meanings": {
+        "en": "grinding stone",
+        "es": "metate",
+        "fr": "meule"
+      }
+    },
+    {
+      "text": "ācatl",
+      "meanings": {
+        "en": "reed",
+        "es": "caña",
+        "fr": "roseau"
+      }
+    },
+    {
+      "text": "ācalli",
+      "meanings": {
+        "en": "boat, canoe",
+        "es": "canoa",
+        "fr": "barque, canoë"
+      }
+    },
+    {
+      "text": "cōzcatl",
+      "meanings": {
+        "en": "necklace, jewel",
+        "es": "collar, joya",
+        "fr": "collier, bijou"
+      }
+    },
+    {
+      "text": "quetzalli",
+      "meanings": {
+        "en": "quetzal feather",
+        "es": "pluma de quetzal",
+        "fr": "plume de quetzal"
+      }
+    },
+    {
+      "text": "huīpīlli",
+      "meanings": {
+        "en": "blouse, huipil",
+        "es": "huipil",
+        "fr": "blouse, huipil"
+      }
+    },
+    {
+      "text": "cuēitl",
+      "meanings": {
+        "en": "skirt",
+        "es": "falda",
+        "fr": "jupe"
+      }
+    },
+    {
+      "text": "cactli",
+      "meanings": {
+        "en": "sandal",
+        "es": "sandalia, huarache",
+        "fr": "sandale"
+      }
+    },
+    {
+      "text": "mīlli",
+      "meanings": {
+        "en": "cultivated field",
+        "es": "milpa",
+        "fr": "champ cultivé"
+      }
+    },
+    {
+      "text": "tecpatl",
+      "meanings": {
+        "en": "flint",
+        "es": "pedernal",
+        "fr": "silex"
+      }
+    },
+    {
+      "text": "ōlli",
+      "meanings": {
+        "en": "rubber",
+        "es": "hule",
+        "fr": "caoutchouc"
+      }
+    },
+    {
+      "text": "tīzatl",
+      "meanings": {
+        "en": "chalk",
+        "es": "tiza",
+        "fr": "craie"
+      }
+    },
+    {
+      "text": "tzontli",
+      "meanings": {
+        "en": "hair",
+        "es": "cabello",
+        "fr": "cheveux"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia: Nahuatl orthography (classical, neoclassical Andrews/Karttunen, modern SEP spellings)",
+      "url": "https://en.wikipedia.org/wiki/Nahuatl_orthography",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "name": "Wikipedia: Classical Nahuatl; Classical Nahuatl grammar (sounds, words with macrons)",
+      "url": "https://en.wikipedia.org/wiki/Classical_Nahuatl_grammar",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "name": "Wikipedia: List of English words from Indigenous languages of the Americas, words from Nahuatl (etymons, the doubt about chocolate)",
+      "url": "https://en.wikipedia.org/wiki/List_of_English_words_from_Indigenous_languages_of_the_Americas",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "name": "Wikipedia: Aztec calendar; Tlatoani; Tōnatiuh; Aztec cuisine; Náhuatl clásico (es)",
+      "url": "https://en.wikipedia.org/wiki/Tlatoani",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "name": "Frances Karttunen, An Analytical Dictionary of Nahuatl (1983): the authority for vowel length and saltillo; not opened in this session, spellings recalled from it are marked in unsure",
+      "url": "https://www.oupress.com/9780806124216/an-analytical-dictionary-of-nahuatl/",
+      "license": "book under copyright; facts only, nothing copied"
+    },
+    {
+      "name": "UNAM, Gran Diccionario Náhuatl (not reachable from the research machine, to be consulted)",
+      "url": "https://gdn.iib.unam.mx/",
+      "license": "free to consult; nothing copied"
+    },
+    {
+      "name": "INALI, norm of writing for Nahuatl (mexikatlahtolli); UNAM Gaceta report on it (seen only as a search result)",
+      "url": "https://www.gaceta.unam.mx/se-suma-la-unam-al-impulso-de-la-norma-de-escritura-de-la-lengua-mexihkatlahtolli-nahuatl/",
+      "license": "public information; nothing copied"
+    }
+  ],
+  "unsure": [
+    "Variety and spelling: Classical Nahuatl in the normalised (neoclassical) spelling of Andrews and Karttunen: macrons for long vowels, h for the saltillo, c/qu, z, hu/uh, cu/uc. Modern communities write differently (SEP/INALI style: k, w, s, ts, kw, often no length mark); a modern variety would need its own file.",
+    "Blocked from the research machine: Wiktionary, UNAM Gran Diccionario Náhuatl, INALI, IDIEZ, the Online Nahuatl Dictionary (Wired Humanities). Only Wikipedia could be opened, so the dictionaries were not consulted directly.",
+    "Seen with these macrons on Wikipedia pages: ātl, tlācatl, xōchitl, tlahtoāni, Tōnatiuh, cihuātl, oquichtli, calli, tepētl, tetl, cōātl, māitl, tōtōtl, michin, citlālin, ehēcatl, quiyahuitl, cuahuitl, cuīcatl, nacatl, cē, ōme, nāhui, mācuīlli, chicuacē, chicōme, chicuēyi, tōchtli, mazātl, ocēlōtl, cuāuhtli, itzcuīntli, xihuitl, teōtl, tēuctli, conētl, cōzcatl, tecolōtl, tīcitl, huīpīlli, cuēitl, cactli, comitl, huēyi, quēmah, ahmō, iztāc, nāhuatl, āltepētl, coyōtl, āhuacatl, chīlli, tamalli, mōlli, ēlōtl, epazōtl, copalli, mizquitl, tzapotl, tzictli, xicamatl, nohpalli, ocotl, peyōtl, āxōlōtl, cacahuatl, cuīca, chōca, tlahtoa, itta, yauh, tzontli, tecpatl, ācatl, quetzalli, zacatl, octli.",
+    "Vowel length recalled from Karttunen's dictionary and NOT seen in an open source in this session; check these first: nāntli, tahtli, icnīuhtli, iztatl, cuāitl, yacatl, camatl, icxitl, nacaztli, yōllōtl, mētztli, ilhuicatl, ātōyātl, quimichin, tlīltic, cōztic, ēyi, tōnalli, yohualli, āxcān, mōztla, tequitl, āmatl, āmoxtli, mixtli, tlālli, izhuatl, huēhuētl, tōcāitl, tletl, ohtli, xālli, ilhuitl, cualli, camohtli, ayohtli, etl, cintli, metl, miztli, āyōtl, pāpālōtl, tōtolin, mōyōtl, āzcatl, tocatl, cōlōtl, petlatl, mecatl, xīcalli, comālli, metlatl, ācalli, mīlli, ōlli, tīzatl.",
+    "Sources disagree: mētztli (moon) is written metztli on Wikipedia's grammar page; tomatl appears once as tōmatl; atole appears as atōlli and as ātōlli; ēyi (three) is also written ēi; huēyi also huēi; cintli also centli. The form given is the one remembered from Karttunen.",
+    "chocolātl: the etymology of chocolate is uncertain. The form chocolatl is not attested before the 18th century, xocolātl ('bitter water') is not attested at all, and some derive it from chicol- (a beating stick) plus ātl. It is kept because learners know the word, not as a sure classical word.",
+    "body_health.heart=yōllōtl: yōllohtli is the other dictionary form; tlahtoāni has 8 letters (tl-a-h-t-o-ā-n-i) and so is given only as an example of h; nohpalli (nopal, 8 letters) is left out for the same reason. The traditional spelling without saltillo is tlatoāni.",
+    "Meanings stretched to fit domains.json: tīcitl is healer or midwife as well as doctor; āmatl is bark paper; āmoxtli is a painted book (codex); āltepētl is a city-state or town; tōnalli is day as counted in the calendar (also the sun's warmth, fate); itzcuīntli is the classical word for dog (chichi is the other); comitl is a clay pot; huēhuētl is the upright skin drum; cacahuatl is the cacao bean.",
+    "Verbs are given in the bare dictionary form (tlacua, cochi, cuīca, itta, yauh, tlahtoa, chōca), which in Nahuatl is also the third person singular: 'he or she eats'.",
+    "Digraphs (tl, ch, tz, hu, qu, cu, uh, uc) are listed as letters so that word length is counted in sounds; q and u never stand alone in this spelling and so have no entry of their own. If the app wants only single letters, delete the group 'digraphs' and add q and u; the words āhuacatl, chocolātl, tōnatiuh, cacahuatl, itzcuīntli, icnīuhtli, mācuīlli, quiyahuitl, quimichin, ilhuicatl, oquichtli, chicuacē, chicuēyi, nacaztli, yohualli, xicamatl, huīpīlli, quetzalli, cuahuitl, cuāuhtli then exceed 7 letters.",
+    "Letter names: Nahuatl has no traditional letter names; plain descriptive names are given ('long a', 'h, saltillo').",
+    "Text-to-speech: tts is null. No system has a Nahuatl voice, and a Spanish voice would mislead: it reads ll as y (calli), x as ks or j, z as th in Spain, drops h (the saltillo), ignores vowel length and adds a vowel to final tl.",
+    "Names in ja, ar, zh, ru, he, hi, ko were written from general knowledge and not checked."
+  ]
+}

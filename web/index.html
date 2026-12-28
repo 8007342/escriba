@@ -186,6 +186,24 @@
       new MutationObserver(fix).observe(document.head, { childList: true, subtree: true, attributes: true });
     })();
   </script>
+  <script>
+    /* Use without a network (sw.js), and storage the browser does not clear. */
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function () {
+          return navigator.serviceWorker.ready;
+        }).then(function (reg) {
+          // Once the app is up: what it loaded, then the rest.
+          setTimeout(function () {
+            var loaded = performance.getEntriesByType('resource').map(function (e) { return e.name; });
+            if (reg.active) reg.active.postMessage({ fill: true, loaded: loaded });
+          }, 8000);
+        }).catch(function () {});
+      });
+    }
+    var installed = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+    if (installed && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

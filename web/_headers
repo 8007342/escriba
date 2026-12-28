@@ -12,6 +12,10 @@
   Cache-Control: no-cache
 /index.html
   Cache-Control: no-cache
+/sw.js
+  Cache-Control: no-cache, no-store, must-revalidate
+/precache.json
+  Cache-Control: no-cache
 /flutter_service_worker.js
   Cache-Control: no-cache, no-store, must-revalidate
 /flutter_bootstrap.js
