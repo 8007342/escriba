@@ -89,8 +89,8 @@
       },
       {
         "license": "CC BY-SA 4.0",
-        "name": "Wiktionary (English and Greek editions): spelling and meaning of each word, checked by page title",
-        "url": "https://en.wiktionary.org/wiki/Category:Greek_lemmas"
+        "name": "Wikipedia in Greek: article titles reached through the interlanguage links of the English articles (spelling and meaning of 117 nouns)",
+        "url": "https://el.wikipedia.org/"
       },
       {
         "license": "OFL-1.1",
@@ -211,7 +211,7 @@
             "es": "cinco",
             "fr": "cinq"
           },
-          "translit": "pénte"
+          "translit": "pénde"
         }
       ],
       "extended": false,
@@ -611,8 +611,7 @@
       ],
       "extended": false,
       "forms": {
-        "lower": "ς",
-        "upper": "Σ"
+        "lower": "ς"
       },
       "names": {
         "el": "τελικό σίγμα",
@@ -691,7 +690,7 @@
             "es": "lámpara",
             "fr": "lampe"
           },
-          "translit": "lámpa"
+          "translit": "lámba"
         }
       ],
       "extended": false,
@@ -1558,11 +1557,11 @@
     },
     "animals.bear": {
       "text": "αρκούδα",
-      "translit": "arkoýda"
+      "translit": "arkoúda"
     },
     "animals.bird": {
       "text": "πουλί",
-      "translit": "poylí"
+      "translit": "poulí"
     },
     "animals.cat": {
       "text": "γάτα",
@@ -1586,7 +1585,7 @@
     },
     "animals.mouse": {
       "text": "ποντίκι",
-      "translit": "pontíki"
+      "translit": "pondíki"
     },
     "animals.sheep": {
       "text": "πρόβατο",
@@ -1598,7 +1597,7 @@
     },
     "astronomy.earth": {
       "text": "Γη",
-      "translit": "i"
+      "translit": "gi"
     },
     "astronomy.eclipse": {
       "text": "έκλειψη",
@@ -1606,7 +1605,7 @@
     },
     "astronomy.mars": {
       "text": "Άρης",
-      "translit": "ris"
+      "translit": "áris"
     },
     "astronomy.orbit": {
       "text": "τροχιά",
@@ -1618,7 +1617,7 @@
     },
     "body_health.ear": {
       "text": "αυτί",
-      "translit": "aytí"
+      "translit": "aftí"
     },
     "body_health.eye": {
       "text": "μάτι",
@@ -1654,7 +1653,7 @@
     },
     "clothing.button": {
       "text": "κουμπί",
-      "translit": "koympí"
+      "translit": "koumbí"
     },
     "clothing.coat": {
       "text": "παλτό",
@@ -1666,7 +1665,7 @@
     },
     "clothing.glove": {
       "text": "γάντι",
-      "translit": "gánti"
+      "translit": "gándi"
     },
     "clothing.hat": {
       "text": "καπέλο",
@@ -1682,11 +1681,11 @@
     },
     "colors_shapes.black": {
       "text": "μαύρο",
-      "translit": "maýro"
+      "translit": "mávro"
     },
     "colors_shapes.blue": {
       "text": "μπλε",
-      "translit": "mple"
+      "translit": "ble"
     },
     "colors_shapes.circle": {
       "text": "κύκλος",
@@ -1718,7 +1717,7 @@
     },
     "cooking.fork": {
       "text": "πιρούνι",
-      "translit": "piroýni"
+      "translit": "piroúni"
     },
     "cooking.knife": {
       "text": "μαχαίρι",
@@ -1730,7 +1729,7 @@
     },
     "cooking.oven": {
       "text": "φούρνος",
-      "translit": "foýrnos"
+      "translit": "foúrnos"
     },
     "cooking.plate": {
       "text": "πιάτο",
@@ -1738,11 +1737,11 @@
     },
     "cooking.recipe": {
       "text": "συνταγή",
-      "translit": "syntagí"
+      "translit": "syndagí"
     },
     "cooking.spoon": {
       "text": "κουτάλι",
-      "translit": "koytáli"
+      "translit": "koutáli"
     },
     "cooking.sugar": {
       "text": "ζάχαρη",
@@ -1806,7 +1805,7 @@
     },
     "food.egg": {
       "text": "αυγό",
-      "translit": "aygó"
+      "translit": "avgó"
     },
     "food.meat": {
       "text": "κρέας",
@@ -1826,7 +1825,7 @@
     },
     "food.soup": {
       "text": "σούπα",
-      "translit": "soýpa"
+      "translit": "soúpa"
     },
     "food.tea": {
       "text": "τσάι",
@@ -1838,7 +1837,7 @@
     },
     "gardening.fruit": {
       "text": "φρούτο",
-      "translit": "froýto"
+      "translit": "froúto"
     },
     "gardening.garden": {
       "text": "κήπος",
@@ -1866,7 +1865,7 @@
     },
     "gardening.tomato": {
       "text": "ντομάτα",
-      "translit": "ntomáta"
+      "translit": "domáta"
     },
     "home.bed": {
       "text": "κρεβάτι",
@@ -1890,11 +1889,11 @@
     },
     "home.kitchen": {
       "text": "κουζίνα",
-      "translit": "koyzína"
+      "translit": "kouzína"
     },
     "home.lamp": {
       "text": "λάμπα",
-      "translit": "lámpa"
+      "translit": "lámba"
     },
     "home.room": {
       "text": "δωμάτιο",
@@ -1910,11 +1909,11 @@
     },
     "music.drum": {
       "text": "τύμπανο",
-      "translit": "týmpano"
+      "translit": "týmbano"
     },
     "music.flute": {
       "text": "φλάουτο",
-      "translit": "fláoyto"
+      "translit": "fláouto"
     },
     "music.guitar": {
       "text": "κιθάρα",
@@ -1922,7 +1921,7 @@
     },
     "music.music": {
       "text": "μουσική",
-      "translit": "moysikí"
+      "translit": "mousikí"
     },
     "music.musical_note": {
       "text": "νότα",
@@ -1938,11 +1937,11 @@
     },
     "nature.moon": {
       "text": "φεγγάρι",
-      "translit": "feggári"
+      "translit": "fengári"
     },
     "nature.mountain": {
       "text": "βουνό",
-      "translit": "voynó"
+      "translit": "vounó"
     },
     "nature.river": {
       "text": "ποτάμι",
@@ -1954,7 +1953,7 @@
     },
     "nature.sky": {
       "text": "ουρανός",
-      "translit": "oyranós"
+      "translit": "ouranós"
     },
     "nature.star": {
       "text": "αστέρι",
@@ -1970,7 +1969,7 @@
     },
     "nature.tree": {
       "text": "δέντρο",
-      "translit": "déntro"
+      "translit": "déndro"
     },
     "numbers_math.eight": {
       "text": "οκτώ",
@@ -1978,7 +1977,7 @@
     },
     "numbers_math.five": {
       "text": "πέντε",
-      "translit": "pénte"
+      "translit": "pénde"
     },
     "numbers_math.four": {
       "text": "τέσσερα",
@@ -2034,7 +2033,7 @@
     },
     "people_family.man": {
       "text": "άντρας",
-      "translit": "ántras"
+      "translit": "ándras"
     },
     "people_family.mother": {
       "text": "μητέρα",
@@ -2086,11 +2085,11 @@
     },
     "sports.ball": {
       "text": "μπάλα",
-      "translit": "mpála"
+      "translit": "bála"
     },
     "sports.goal": {
       "text": "γκολ",
-      "translit": "gkol"
+      "translit": "gol"
     },
     "sports.jump": {
       "text": "πηδάω",
@@ -2106,7 +2105,7 @@
     },
     "sports.swim": {
       "text": "κολυμπώ",
-      "translit": "kolympó"
+      "translit": "kolymbó"
     },
     "sports.team": {
       "text": "ομάδα",
@@ -2142,7 +2141,7 @@
     },
     "time_calendar.tomorrow": {
       "text": "αύριο",
-      "translit": "aýrio"
+      "translit": "ávrio"
     },
     "time_calendar.year": {
       "text": "χρόνος",
@@ -2226,7 +2225,7 @@
     },
     "work.work": {
       "text": "δουλειά",
-      "translit": "doyleiá"
+      "translit": "douleiá"
     },
     "world.atom": {
       "text": "άτομο",
@@ -2234,7 +2233,7 @@
     },
     "world.banana": {
       "text": "μπανάνα",
-      "translit": "mpanána"
+      "translit": "banána"
     },
     "world.bank": {
       "text": "τράπεζα",
@@ -2254,7 +2253,7 @@
     },
     "world.golf": {
       "text": "γκολφ",
-      "translit": "gkolf"
+      "translit": "golf"
     },
     "world.kilo": {
       "text": "κιλό",
@@ -2266,11 +2265,11 @@
     },
     "world.mango": {
       "text": "μάνγκο",
-      "translit": "mángko"
+      "translit": "mángo"
     },
     "world.menu": {
       "text": "μενού",
-      "translit": "menoý"
+      "translit": "menoú"
     },
     "world.metro": {
       "text": "μετρό",
@@ -2282,7 +2281,7 @@
     },
     "world.panda": {
       "text": "πάντα",
-      "translit": "pánta"
+      "translit": "pánda"
     },
     "world.park": {
       "text": "πάρκο",
@@ -2298,7 +2297,7 @@
     },
     "world.robot": {
       "text": "ρομπότ",
-      "translit": "rompót"
+      "translit": "robót"
     },
     "world.taxi": {
       "text": "ταξί",

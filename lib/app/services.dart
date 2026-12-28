@@ -321,6 +321,20 @@ class AppServices extends ChangeNotifier {
   /// Fonts changed (a font finished loading after the first frame): the
   /// cached reference renderings may have been drawn with a fallback or
   /// blank glyph, so they are dropped and rendered again on next use.
+  /// The middle lines of [glyph] as [font] draws it, in the em square stroke
+  /// data is written in (null: not known).
+  Future<Rect?> modelInk(String glyph, String font) async {
+    const side = 200.0, unit = side * 0.8, line = side * 0.1 + unit * 0.88;
+    const frame = GradingFrame(box: GRect.fromLTWH(0, 0, side, side), baselineY: line, unit: unit);
+    final mask = await _grader?.renderer.render(glyph, TextStyle(fontFamily: font), frame, styleKey: font);
+    final b = mask?.skeletonBounds;
+    if (b == null) return null;
+    final map = GridMapping(frame);
+    double x(double g) => (map.originX + g / map.scale - (side - unit) / 2) / unit;
+    double y(double g) => (map.originY + g / map.scale - (line - 0.88 * unit)) / unit;
+    return Rect.fromLTRB(x(b.minX), y(b.minY), x(b.maxX), y(b.maxY));
+  }
+
   void fontsChanged() => _grader?.renderer.clear();
 
   Profile profile = Profile.defaults();

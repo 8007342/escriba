@@ -20,7 +20,7 @@
 - е is always /ɛ/, never "ye"; и never softens the consonant before it; о is never reduced to a.
 - No hard/soft consonant pairs. л is dark, clear before е и ј; the soft ones are own letters љ њ.
 - ч is hard (English ch), х is a light h, г is always g (never v as in Russian его).
-- р can be a vowel-like syllable: срце, црн, дрво is regular but прст has no vowel.
+- р can carry a syllable without a vowel: срце, црн, прст.
 - Stress is fixed on the third syllable from the end (second-to-last in two-syllable words).
 
 ## Sounds that surprise

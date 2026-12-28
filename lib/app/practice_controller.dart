@@ -19,6 +19,7 @@ import '../ink/model.dart';
 import '../learning/learning.dart' as learning;
 import 'adapters.dart';
 import 'arabic_joining.dart';
+import 'demo_fit.dart';
 import 'e2e.dart';
 import 'practice_variety.dart';
 
@@ -1290,11 +1291,18 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     if (info.refSets.isEmpty || c.hand != null) return;
     final ref = await s.refs(text, info.refSets);
     if (ref == null || !identical(_card, c)) return;
+    var strokes = [
+      for (final st in ref.strokes) [for (final p in st.median) Offset(p.x, p.y)],
+    ];
+    // The other sets are drawn on the model font itself.
+    if (!info.demoOnly && !ref.isCellSpace) {
+      final ink = await s.modelInk(text, _styleOf(c).fontFamily);
+      if (!identical(_card, c)) return;
+      if (ink != null) strokes = fitStrokes(strokes, ink);
+    }
     _demo = StrokeDemoView(
       glyph: text,
-      strokes: [
-        for (final st in ref.strokes) [for (final p in st.median) Offset(p.x, p.y)],
-      ],
+      strokes: strokes,
       cellSpace: ref.isCellSpace,
     );
     if (!info.demoOnly) _refStrokes = ref;
@@ -1860,7 +1868,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
       _strokeHint = StrokeHintView(
         glyph: item.glyph,
         index: i,
-        median: [for (final p in ref.strokes[i].median) Offset(p.x, p.y)],
+        median: _demo?.glyph == item.glyph ? _demo!.strokes[i] : [for (final p in ref.strokes[i].median) Offset(p.x, p.y)],
         cellSpace: ref.isCellSpace,
       );
     } else if (est.missedInARow == 0) {

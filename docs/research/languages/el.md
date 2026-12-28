@@ -32,8 +32,7 @@
   On capitals it stands to the upper left (Ά), and words in all capitals drop it.
 - School print (taught in the first primary-school book) is upright and unjoined; adult hands join
   loosely. Shapes that differ from a sans font: α is one stroke like a fish loop; κ is often written
-  like a small Latin u-shaped "ϰ"; π is often written as a rounded "ϖ"-like or n-with-bar shape; τ may get a
-  hooked foot; ν is pointed (v) and υ round (u): this is the pair graders confuse most; θ is often a
+  in the cursive form ϰ; π sometimes as a rounded bar over two short legs or as ϖ; τ may get a hooked foot; ν is pointed (v) and υ round (u): this is the pair graders confuse most; θ is often a
   loop ("ϑ"); φ can be the closed loop-and-stem form or the open "ϕ/φ" form; ε is written as a reversed
   3 in one stroke; ζ and ξ start with a bar or hook at the top and end in a tail below the line.
 - Descenders: γ ζ η μ ξ ρ ς φ χ ψ and β go below the line; β δ ζ θ λ ξ φ ψ rise above x-height.
@@ -60,5 +59,5 @@
 
 ## Sources
 - Unicode charts U+0370 (Unicode-3.0). Wikipedia: Greek alphabet, Greek orthography, Romanization of
-  Greek (CC BY-SA 4.0). Wiktionary en/el: every word has an entry under exactly this spelling (checked
-  through the API by title; meanings from my own knowledge, spot-checked).
+  Greek (CC BY-SA 4.0). Wiktionary was unreachable (connection reset): 117 words agree exactly with
+  Greek Wikipedia titles reached through interlanguage links; the rest rest on my own knowledge.

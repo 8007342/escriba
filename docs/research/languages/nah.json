@@ -37,7 +37,9 @@
         "fr": "a de patte"
       },
       "group": "vowels",
-      "confusables": ["ā"],
+      "confusables": [
+        "ā"
+      ],
       "examples": [
         {
           "translit": "",
@@ -71,7 +73,9 @@
         "fr": "é de été"
       },
       "group": "vowels",
-      "confusables": ["ē"],
+      "confusables": [
+        "ē"
+      ],
       "examples": [
         {
           "translit": "",
@@ -105,7 +109,9 @@
         "fr": "i de lit"
       },
       "group": "vowels",
-      "confusables": ["ī"],
+      "confusables": [
+        "ī"
+      ],
       "examples": [
         {
           "translit": "",
@@ -139,7 +145,9 @@
         "fr": "o de mot, parfois proche de ou"
       },
       "group": "vowels",
-      "confusables": ["ō"],
+      "confusables": [
+        "ō"
+      ],
       "note": "Old texts often wrote u for this sound. There is no separate vowel u.",
       "examples": [
         {
@@ -174,7 +182,10 @@
         "fr": "t de trois"
       },
       "group": "consonants",
-      "confusables": ["tl", "tz"],
+      "confusables": [
+        "tl",
+        "tz"
+      ],
       "note": "With l and z it forms the single sounds tl and tz.",
       "examples": [
         {
@@ -209,7 +220,9 @@
         "fr": "l de lune"
       },
       "group": "consonants",
-      "confusables": ["tl"],
+      "confusables": [
+        "tl"
+      ],
       "note": "ll is a long l, never the Spanish ll: calli is cal-li.",
       "examples": [
         {
@@ -278,7 +291,11 @@
         "fr": "c de car, devant e, i comme s"
       },
       "group": "consonants",
-      "confusables": ["ch", "cu", "uc"],
+      "confusables": [
+        "ch",
+        "cu",
+        "uc"
+      ],
       "note": "Same rule as in Spanish. With h and u it forms ch, cu and uc.",
       "examples": [
         {
@@ -485,7 +502,10 @@
         "fr": "coup de glotte, ou h léger"
       },
       "group": "consonants",
-      "confusables": ["hu", "uh"],
+      "confusables": [
+        "hu",
+        "uh"
+      ],
       "note": "Alone, h is the saltillo, always after a vowel. Older spelling leaves it out and writes tlatoāni. Next to u it is part of hu or uh.",
       "examples": [
         {
@@ -520,7 +540,10 @@
         "fr": "un seul son, t relâché sur le côté de la langue"
       },
       "group": "digraphs",
-      "confusables": ["t", "l"],
+      "confusables": [
+        "t",
+        "l"
+      ],
       "note": "One consonant written with two letters. At the end of a word it is voiceless and adds no vowel.",
       "examples": [
         {
@@ -555,7 +578,9 @@
         "fr": "tch"
       },
       "group": "digraphs",
-      "confusables": ["c"],
+      "confusables": [
+        "c"
+      ],
       "examples": [
         {
           "translit": "",
@@ -589,7 +614,10 @@
         "fr": "ts de tsar"
       },
       "group": "digraphs",
-      "confusables": ["t", "z"],
+      "confusables": [
+        "t",
+        "z"
+      ],
       "examples": [
         {
           "translit": "",
@@ -623,7 +651,9 @@
         "fr": "ou de oui"
       },
       "group": "digraphs",
-      "confusables": ["uh"],
+      "confusables": [
+        "uh"
+      ],
       "note": "Written before a vowel. After a vowel at the end of a syllable the same sound is written uh.",
       "examples": [
         {
@@ -658,7 +688,9 @@
         "fr": "qu de qui"
       },
       "group": "digraphs",
-      "confusables": ["cu"],
+      "confusables": [
+        "cu"
+      ],
       "note": "Only before e and i, where c would sound s. The u is silent.",
       "examples": [
         {
@@ -693,7 +725,10 @@
         "fr": "qu de quoi, kou"
       },
       "group": "digraphs",
-      "confusables": ["qu", "uc"],
+      "confusables": [
+        "qu",
+        "uc"
+      ],
       "note": "One sound, k with rounded lips, before a vowel.",
       "examples": [
         {
@@ -728,7 +763,9 @@
         "fr": "un ou soufflé, sans voix"
       },
       "group": "digraphs",
-      "confusables": ["hu"],
+      "confusables": [
+        "hu"
+      ],
       "note": "The sound of hu at the end of a syllable. Not the vowel u plus h.",
       "examples": [
         {
@@ -763,7 +800,9 @@
         "fr": "k avec les lèvres arrondies"
       },
       "group": "digraphs",
-      "confusables": ["cu"],
+      "confusables": [
+        "cu"
+      ],
       "note": "The sound of cu at the end of a syllable. Older spelling writes cuh, as in tecuhtli.",
       "examples": [
         {
@@ -789,7 +828,9 @@
         "fr": "a long"
       },
       "group": "long vowels",
-      "confusables": ["a"],
+      "confusables": [
+        "a"
+      ],
       "note": "The macron marks length. Length changes meaning.",
       "examples": [
         {
@@ -824,7 +865,9 @@
         "fr": "é long"
       },
       "group": "long vowels",
-      "confusables": ["e"],
+      "confusables": [
+        "e"
+      ],
       "examples": [
         {
           "translit": "",
@@ -858,7 +901,9 @@
         "fr": "i long"
       },
       "group": "long vowels",
-      "confusables": ["i"],
+      "confusables": [
+        "i"
+      ],
       "examples": [
         {
           "translit": "",
@@ -892,7 +937,9 @@
         "fr": "o long"
       },
       "group": "long vowels",
-      "confusables": ["o"],
+      "confusables": [
+        "o"
+      ],
       "examples": [
         {
           "translit": "",
@@ -1735,6 +1782,14 @@
         "es": "cabello",
         "fr": "cheveux"
       }
+    },
+    {
+      "text": "tlatoāni",
+      "meanings": {
+        "en": "ruler, the one who speaks",
+        "es": "gobernante, el que habla",
+        "fr": "souverain, celui qui parle"
+      }
     }
   ],
   "sources": [
@@ -1787,6 +1842,7 @@
     "Digraphs (tl, ch, tz, hu, qu, cu, uh, uc) are listed as letters so that word length is counted in sounds; q and u never stand alone in this spelling and so have no entry of their own. If the app wants only single letters, delete the group 'digraphs' and add q and u; the words āhuacatl, chocolātl, tōnatiuh, cacahuatl, itzcuīntli, icnīuhtli, mācuīlli, quiyahuitl, quimichin, ilhuicatl, oquichtli, chicuacē, chicuēyi, nacaztli, yohualli, xicamatl, huīpīlli, quetzalli, cuahuitl, cuāuhtli then exceed 7 letters.",
     "Letter names: Nahuatl has no traditional letter names; plain descriptive names are given ('long a', 'h, saltillo').",
     "Text-to-speech: tts is null. No system has a Nahuatl voice, and a Spanish voice would mislead: it reads ll as y (calli), x as ks or j, z as th in Spain, drops h (the saltillo), ignores vowel length and adds a vowel to final tl.",
-    "Names in ja, ar, zh, ru, he, hi, ko were written from general knowledge and not checked."
+    "Names in ja, ar, zh, ru, he, hi, ko were written from general knowledge and not checked.",
+    "tlatoāni is the everyday spelling without the saltillo; the spelling used here is tlahtoāni, eight letters, over the limit for a practice word. Kept for the owner, whose handle it is."
   ]
 }

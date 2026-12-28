@@ -12,8 +12,9 @@ void main() {
       await tester.runAsync(() async {
         await loadUiFonts();
         await loadScriptFonts();
+        final catalog = await WordBench.loadCatalog();
         final rates = (await runHarness(
-          await WordBench.loadCatalog(),
+          catalog,
           scripts: {track: (kinds: const [], altFonts: const [])},
           perScript: 999,
         ))[track]!;
@@ -22,6 +23,10 @@ void main() {
         print('$track: ${plain.length} letters, false rejects ${rates.falseReject.toStringAsFixed(3)}, '
             'other letters accepted ${rates.falseAccept('other').toStringAsFixed(3)}, '
             'never: ${{for (final t in plain) if (!rates.trials.any((x) => x.glyph == t.glyph && x.kind == 'correct' && x.legible)) t.glyph}}');
+        // The harness leaves out plain bars, which look like a missing glyph.
+        final all = {for (final i in catalog.itemsForScript(track)) i.glyph};
+        expect(all.difference({for (final t in plain) t.glyph}).difference({'l', 'i', 'ι'}), isEmpty, reason: 'not tried');
+        expect(plain.length, greaterThan(15));
         expect([for (final t in plain) if (!t.legible) t.glyph], isEmpty);
         expect(rates.falseReject, lessThanOrEqualTo(0.05));
         expect(rates.falseAccept('other'), lessThanOrEqualTo(0.05));

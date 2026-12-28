@@ -1,0 +1,2424 @@
+{
+  "schema": 1,
+  "language": {
+    "packs": ["mk"],
+    "tag": "mk",
+    "beta": true,
+    "direction": "ltr",
+    "explains": false,
+    "names": {
+      "ar": "المقدونية",
+      "en": "Macedonian",
+      "es": "macedonio",
+      "fr": "macédonien",
+      "he": "מקדונית",
+      "hi": "मैसेडोनियाई",
+      "ja": "マケドニア語",
+      "ko": "마케도니아어",
+      "ru": "македонский",
+      "zh-Hans": "马其顿语",
+      "zh-Hant": "馬其頓語"
+    },
+    "ownName": "Македонски",
+    "track": "cyrl-mk",
+    "ttsFallbacks": ["mk"],
+    "ttsLocale": "mk-MK",
+    "writingSystem": "cyrl"
+  },
+  "pack": {
+    "id": "mk",
+    "direction": "ltr",
+    "lang": "mk",
+    "licenses": ["GPL-3.0-only"],
+    "name": {
+      "ar": "المقدونية",
+      "en": "Macedonian",
+      "es": "macedonio",
+      "fr": "macédonien",
+      "he": "מקדונית",
+      "hi": "मैसेडोनियाई",
+      "ja": "マケドニア語",
+      "ko": "마케도니아어",
+      "ru": "македонский",
+      "zh-Hans": "马其顿语",
+      "zh-Hant": "馬其頓語"
+    },
+    "nativeName": "Македонски",
+    "role": "target",
+    "script": "Cyrl",
+    "scriptId": "cyrl-mk",
+    "scriptName": {
+      "ar": "المقدونية",
+      "en": "Macedonian",
+      "es": "macedonio",
+      "fr": "macédonien",
+      "he": "מקדונית",
+      "hi": "मैसेडोनियाई",
+      "ja": "マケドニア語",
+      "ko": "마케도니아어",
+      "ru": "македонский",
+      "zh-Hans": "马其顿语",
+      "zh-Hant": "馬其頓語"
+    },
+    "scriptNativeName": "Македонски",
+    "sources": [
+      {
+        "license": "GPL-3.0-only",
+        "name": "escriba, compiled from the sources below",
+        "path": "docs/research/languages/mk.json"
+      },
+      {
+        "license": "CC BY-SA 4.0",
+        "name": "Wikipedia: Macedonian alphabet (31 letters, order, sounds, cursive and italic forms, 1945 codification)",
+        "url": "https://en.wikipedia.org/wiki/Macedonian_alphabet"
+      },
+      {
+        "license": "CC BY-SA 4.0",
+        "name": "Wikipedia: Romanization of Macedonian (digraph system gj kj dz dzh lj nj zh ch sh)",
+        "url": "https://en.wikipedia.org/wiki/Romanization_of_Macedonian"
+      },
+      {
+        "license": "CC BY-SA 4.0",
+        "name": "Wikipedia: Macedonian phonology",
+        "url": "https://en.wikipedia.org/wiki/Macedonian_phonology"
+      },
+      {
+        "license": "CC BY-SA 4.0",
+        "name": "Wikipedia in Macedonian: article titles reached through the interlanguage links of the English articles (spelling and meaning of nouns)",
+        "url": "https://mk.wikipedia.org/"
+      },
+      {
+        "license": "Unicode-3.0",
+        "name": "Unicode Character Database 16.0, Cyrillic block (U+0453 ѓ, U+0455 ѕ, U+0458 ј, U+0459 љ, U+045A њ, U+045C ќ, U+045F џ)",
+        "url": "https://www.unicode.org/charts/PDF/U0400.pdf"
+      },
+      {
+        "license": "OFL-1.1",
+        "name": "Noto Sans (Google Fonts, ofl/notosans): covers U+0400-052F",
+        "url": "https://github.com/google/fonts/tree/main/ofl/notosans"
+      },
+      {
+        "license": "GPL-3.0-only",
+        "name": "escriba Russian pack (which letters are shared)",
+        "url": "assets/content/cyrl-ru.json"
+      }
+    ],
+    "ttsLocale": "mk-MK",
+    "version": 1
+  },
+  "items": [
+    {
+      "id": "mk.u0430",
+      "kind": "letter",
+      "glyph": "а",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "a in father",
+          "es": "a",
+          "fr": "a"
+        }
+      },
+      "confusables": ["mk.u043e"],
+      "examples": [
+        {
+          "text": "мачка",
+          "meanings": {
+            "en": "cat",
+            "es": "gato",
+            "fr": "chat"
+          },
+          "translit": "machka"
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "а",
+        "upper": "А"
+      },
+      "names": {
+        "mk": "а",
+        "romanized": "a"
+      },
+      "order": 1,
+      "sound": "/a/",
+      "stateId": "cyrl-ru.a",
+      "translit": "a",
+      "tts": {
+        "ipa": "/a/",
+        "name": "а"
+      },
+      "verify": true
+    },
+    {
+      "id": "mk.u043e",
+      "kind": "letter",
+      "glyph": "о",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "o in got",
+          "es": "o",
+          "fr": "o"
+        }
+      },
+      "confusables": ["mk.u0430"],
+      "examples": [
+        {
+          "text": "око",
+          "meanings": {
+            "en": "eye",
+            "es": "ojo",
+            "fr": "œil"
+          },
+          "translit": "oko"
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "о",
+        "upper": "О"
+      },
+      "names": {
+        "mk": "о",
+        "romanized": "o"
+      },
+      "notes": ["always a clear o: never weakened to a as in Russian"],
+      "order": 2,
+      "sound": "/ɔ/",
+      "stateId": "cyrl-ru.o",
+      "translit": "o",
+      "tts": {
+        "ipa": "/ɔ/",
+        "name": "о"
+      },
+      "verify": true
+    },
+    {
+      "id": "mk.u043a",
+      "kind": "letter",
+      "glyph": "к",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "k in skin",
+          "es": "c in casa",
+          "fr": "k"
+        }
+      },
+      "confusables": ["mk.u045c"],
+      "examples": [
+        {
+          "text": "крава",
+          "meanings": {
+            "en": "cow",
+            "es": "vaca",
+            "fr": "vache"
+          },
+          "translit": "krava"
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "к",
+        "upper": "К"
+      },
+      "names": {
+        "mk": "к",
+        "romanized": "k"
+      },
+      "order": 3,
+      "sound": "/k/",
+      "stateId": "cyrl-ru.ka",
+      "translit": "k",
+      "tts": {
+        "ipa": "/k/",
+        "name": "к"
+      },
+      "verify": true
+    },
+    {
+      "id": "mk.u043c",
+      "kind": "letter",
+      "glyph": "м",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "m",
+          "es": "m",
+          "fr": "m"
+        }
+      },
+      "confusables": ["mk.u043d"],
+      "examples": [
+        {
+          "text": "маса",
+          "meanings": {
+            "en": "table",
+            "es": "mesa",
+            "fr": "table"
+          },
+          "translit": "masa"
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "м",
+        "upper": "М"
+      },
+      "names": {
+        "mk": "м",
+        "romanized": "m"
+      },
+      "order": 4,
+      "sound": "/m/",
+      "stateId": "cyrl-ru.em",
+      "translit": "m",
+      "tts": {
+        "ipa": "/m/",
+        "name": "м"
+      },
+      "verify": true
+    },
+    {
+      "id": "mk.u0442",
+      "kind": "letter",
+      "glyph": "т",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "t in stop",
+          "es": "t",
+          "fr": "t"
+        }
+      },
+      "confusables": ["mk.u0433", "mk.u043f"],
+      "examples": [
+        {
+          "text": "татко",
+          "meanings": {
+            "en": "father",
+            "es": "padre",
+            "fr": "père"
+          },
+          "translit": "tatko"
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "т",
+        "upper": "Т"
+      },
+      "names": {
+        "mk": "т",
+        "romanized": "t"
+      },
+      "notes": [
+        "cursive: the standard Macedonian (and Serbian) form is like a Latin m with a bar above; Russian uses m without a bar"
+      ],
+      "order": 5,
+      "sound": "/t/",
+      "stateId": "cyrl-ru.te",
+      "translit": "t",
+      "tts": {
+        "ipa": "/t/",
+        "name": "т"
+      },
+      "verify": true
+    },
+    {
+      "id": "mk.u0435",
+      "kind": "letter",
+      "glyph": "е",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "e in bed",
+          "es": "e",
+          "fr": "è"
+        }
+      },
+      "confusables": ["mk.u0437"],
+      "examples": [
+        {
+          "text": "месо",
+          "meanings": {
+            "en": "meat",
+            "es": "carne",
+            "fr": "viande"
+          },
+          "translit": "meso"
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "е",
+        "upper": "Е"
+      },
+      "names": {
+        "mk": "е",
+        "romanized": "e"
+      },
+      "notes": ["always e: never ye as in Russian"],
+      "order": 6,
+      "sound": "/ɛ/",
+      "stateId": "cyrl-ru.ye",
+      "translit": "e",
+      "tts": {
+        "ipa": "/ɛ/",
+        "name": "е"
+      },
+      "verify": true
+    },
+    {
+      "id": "mk.u0432",
+      "kind": "letter",
+      "glyph": "в",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "v",
+          "es": "v, as English v",
+          "fr": "v"
+        }
+      },
+      "confusables": ["mk.u0431"],
+      "examples": [
+        {
+          "text": "вода",
+          "meanings": {
+            "en": "water",
+            "es": "agua",
+            "fr": "eau"
+          },
+          "translit": "voda"
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "в",
+        "upper": "В"
+      },
+      "names": {
+        "mk": "в",
+        "romanized": "v"
+      },
+      "order": 7,
+      "sound": "/v/",
+      "stateId": "cyrl-ru.ve",
+      "translit": "v",
+      "tts": {
+        "ipa": "/v/",
+        "name": "в"
+      },
+      "verify": true
+    },
+    {
+      "id": "mk.u043d",
+      "kind": "letter",
+      "glyph": "н",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "n",
+          "es": "n",
+          "fr": "n"
+        }
+      },
+      "confusables": ["mk.u045a", "mk.u0438", "mk.u043f"],
+      "examples": [
+        {
+          "text": "нос",
+          "meanings": {
+            "en": "nose",
+            "es": "nariz",
+            "fr": "nez"
+          },
+          "translit": "nos"
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "н",
+        "upper": "Н"
+      },
+      "names": {
+        "mk": "н",
+        "romanized": "n"
+      },
+      "order": 8,
+      "sound": "/n/",
+      "stateId": "cyrl-ru.en",
+      "translit": "n",
+      "tts": {
+        "ipa": "/n/",
+        "name": "н"
+      },
+      "verify": true
+    },
+    {
+      "id": "mk.u0440",
+      "kind": "letter",
+      "glyph": "р",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "rolled r",
+          "es": "r in pero",
+          "fr": "r roulé"
+        }
+      },
+      "confusables": ["mk.u0433"],
+      "examples": [
+        {
+          "text": "река",
+          "meanings": {
+            "en": "river",
+            "es": "río",
+            "fr": "rivière"
+          },
+          "translit": "reka"
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "р",
+        "upper": "Р"
+      },
+      "names": {
+        "mk": "р",
+        "romanized": "r"
+      },
+      "notes": ["can carry a syllable alone: срце, црн"],
+      "order": 9,
+      "sound": "/r/",
+      "stateId": "cyrl-ru.er",
+      "translit": "r",
+      "tts": {
+        "ipa": "/r/",
+        "name": "р"
+      },
+      "verify": true
+    },
+    {
+      "id": "mk.u0441",
+      "kind": "letter",
+      "glyph": "с",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "s in sun",
+          "es": "s",
+          "fr": "s in sac"
+        }
+      },
+      "confusables": ["mk.u0435", "mk.u043e"],
+      "examples": [
+        {
+          "text": "сол",
+          "meanings": {
+            "en": "salt",
+            "es": "sal",
+            "fr": "sel"
+          },
+          "translit": "sol"
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "с",
+        "upper": "С"
+      },
+      "names": {
+        "mk": "с",
+        "romanized": "s"
+      },
+      "order": 10,
+      "sound": "/s/",
+      "stateId": "cyrl-ru.es",
+      "translit": "s",
+      "tts": {
+        "ipa": "/s/",
+        "name": "с"
+      },
+      "verify": true
+    },
+    {
+      "id": "mk.u0443",
+      "kind": "letter",
+      "glyph": "у",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "oo in moon",
+          "es": "u",
+          "fr": "ou"
+        }
+      },
+      "confusables": ["mk.u0447"],
+      "examples": [
+        {
+          "text": "уво",
+          "meanings": {
+            "en": "ear",
+            "es": "oreja",
+            "fr": "oreille"
+          },
+          "translit": "uvo"
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "у",
+        "upper": "У"
+      },
+      "names": {
+        "mk": "у",
+        "romanized": "u"
+      },
+      "order": 11,
+      "sound": "/u/",
+      "stateId": "cyrl-ru.u",
+      "translit": "u",
+      "tts": {
+        "ipa": "/u/",
+        "name": "у"
+      },
+      "verify": true
+    },
+    {
+      "id": "mk.u0445",
+      "kind": "letter",
+      "glyph": "х",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "h in hat, a little rougher",
+          "es": "j suave",
+          "fr": "h aspiré, ch allemand doux"
+        }
+      },
+      "confusables": ["mk.u0436", "mk.u043a"],
+      "examples": [
+        {
+          "text": "хотел",
+          "meanings": {
+            "en": "hotel",
+            "es": "hotel",
+            "fr": "hôtel"
+          },
+          "translit": "hotel"
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "х",
+        "upper": "Х"
+      },
+      "names": {
+        "mk": "х",
+        "romanized": "h"
+      },
+      "notes": ["lighter than Russian х; rare in native words"],
+      "order": 12,
+      "sound": "/x/",
+      "stateId": "cyrl-ru.kha",
+      "translit": "h",
+      "tts": {
+        "ipa": "/x/",
+        "name": "х"
+      },
+      "verify": true
+    },
+    {
+      "id": "mk.u043f",
+      "kind": "letter",
+      "glyph": "п",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "p in spin",
+          "es": "p",
+          "fr": "p"
+        }
+      },
+      "confusables": ["mk.u043d", "mk.u043b", "mk.u0442"],
+      "examples": [
+        {
+          "text": "пет",
+          "meanings": {
+            "en": "five",
+            "es": "cinco",
+            "fr": "cinq"
+          },
+          "translit": "pet"
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "п",
+        "upper": "П"
+      },
+      "names": {
+        "mk": "п",
+        "romanized": "p"
+      },
+      "notes": ["cursive: Macedonian and Serbian italic may be written like a Latin u with a bar above; Russian uses n"],
+      "order": 13,
+      "sound": "/p/",
+      "stateId": "cyrl-ru.pe",
+      "translit": "p",
+      "tts": {
+        "ipa": "/p/",
+        "name": "п"
+      },
+      "verify": true
+    },
+    {
+      "id": "mk.u0433",
+      "kind": "letter",
+      "glyph": "г",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "g in go",
+          "es": "g in gato",
+          "fr": "g in gare"
+        }
+      },
+      "confusables": ["mk.u0453", "mk.u0442"],
+      "examples": [
+        {
+          "text": "град",
+          "meanings": {
+            "en": "city",
+            "es": "ciudad",
+            "fr": "ville"
+          },
+          "translit": "grad"
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "г",
+        "upper": "Г"
+      },
+      "names": {
+        "mk": "г",
+        "romanized": "g"
+      },
+      "notes": [
+        "always hard g; cursive: Macedonian and Serbian italic is like a dotless i with a bar above, Russian like a mirrored s"
+      ],
+      "order": 14,
+      "sound": "/ɡ/",
+      "stateId": "cyrl-ru.ge",
+      "translit": "g",
+      "tts": {
+        "ipa": "/ɡ/",
+        "name": "г"
+      },
+      "verify": true
+    },
+    {
+      "id": "mk.u043b",
+      "kind": "letter",
+      "glyph": "л",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "l",
+          "es": "l",
+          "fr": "l"
+        }
+      },
+      "confusables": ["mk.u0459", "mk.u043f"],
+      "examples": [
+        {
+          "text": "леб",
+          "meanings": {
+            "en": "bread",
+            "es": "pan",
+            "fr": "pain"
+          },
+          "translit": "leb"
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "л",
+        "upper": "Л"
+      },
+      "names": {
+        "mk": "л",
+        "romanized": "l"
+      },
+      "notes": ["no hard/soft pair as in Russian; the soft l is the letter љ"],
+      "order": 15,
+      "sound": "/ɫ/, /l/ before е, и, ј",
+      "stateId": "cyrl-ru.el",
+      "translit": "l",
+      "tts": {
+        "ipa": "/ɫ/, /l/ before е, и, ј",
+        "name": "л"
+      },
+      "verify": true
+    },
+    {
+      "id": "mk.u0434",
+      "kind": "letter",
+      "glyph": "д",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "d",
+          "es": "d in dos",
+          "fr": "d"
+        }
+      },
+      "confusables": ["mk.u0431", "mk.u043b"],
+      "examples": [
+        {
+          "text": "два",
+          "meanings": {
+            "en": "two",
+            "es": "dos",
+            "fr": "deux"
+          },
+          "translit": "dva"
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "д",
+        "upper": "Д"
+      },
+      "names": {
+        "mk": "д",
+        "romanized": "d"
+      },
+      "notes": ["cursive lower case usually ends with the loop upward (like a Latin d or ∂)"],
+      "order": 16,
+      "sound": "/d/",
+      "stateId": "cyrl-ru.de",
+      "translit": "d",
+      "tts": {
+        "ipa": "/d/",
+        "name": "д"
+      },
+      "verify": true
+    },
+    {
+      "id": "mk.u0431",
+      "kind": "letter",
+      "glyph": "б",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "b",
+          "es": "b in bien",
+          "fr": "b"
+        }
+      },
+      "confusables": ["mk.u0432", "mk.u0434"],
+      "examples": [
+        {
+          "text": "брат",
+          "meanings": {
+            "en": "brother",
+            "es": "hermano",
+            "fr": "frère"
+          },
+          "translit": "brat"
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "б",
+        "upper": "Б"
+      },
+      "names": {
+        "mk": "б",
+        "romanized": "b"
+      },
+      "order": 17,
+      "sound": "/b/",
+      "stateId": "cyrl-ru.be",
+      "translit": "b",
+      "tts": {
+        "ipa": "/b/",
+        "name": "б"
+      },
+      "verify": true
+    },
+    {
+      "id": "mk.u0437",
+      "kind": "letter",
+      "glyph": "з",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "z in zoo",
+          "es": "s in mismo",
+          "fr": "z"
+        }
+      },
+      "confusables": ["mk.u0455", "mk.u0435"],
+      "examples": [
+        {
+          "text": "зелен",
+          "meanings": {
+            "en": "green",
+            "es": "verde",
+            "fr": "vert"
+          },
+          "translit": "zelen"
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "з",
+        "upper": "З"
+      },
+      "names": {
+        "mk": "з",
+        "romanized": "z"
+      },
+      "order": 18,
+      "sound": "/z/",
+      "stateId": "cyrl-ru.ze",
+      "translit": "z",
+      "tts": {
+        "ipa": "/z/",
+        "name": "з"
+      },
+      "verify": true
+    },
+    {
+      "id": "mk.u0438",
+      "kind": "letter",
+      "glyph": "и",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "ee in see",
+          "es": "i",
+          "fr": "i"
+        }
+      },
+      "confusables": ["mk.u043d", "mk.u0448"],
+      "examples": [
+        {
+          "text": "игра",
+          "meanings": {
+            "en": "to play",
+            "es": "jugar",
+            "fr": "jouer"
+          },
+          "translit": "igra"
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "и",
+        "upper": "И"
+      },
+      "names": {
+        "mk": "и",
+        "romanized": "i"
+      },
+      "notes": ["does not soften the consonant before it"],
+      "order": 19,
+      "sound": "/i/",
+      "stateId": "cyrl-ru.i",
+      "translit": "i",
+      "tts": {
+        "ipa": "/i/",
+        "name": "и"
+      },
+      "verify": true
+    },
+    {
+      "id": "mk.u0444",
+      "kind": "letter",
+      "glyph": "ф",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "f",
+          "es": "f",
+          "fr": "f"
+        }
+      },
+      "confusables": [],
+      "examples": [
+        {
+          "text": "филм",
+          "meanings": {
+            "en": "film",
+            "es": "película",
+            "fr": "film"
+          },
+          "translit": "film"
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "ф",
+        "upper": "Ф"
+      },
+      "names": {
+        "mk": "ф",
+        "romanized": "f"
+      },
+      "order": 20,
+      "sound": "/f/",
+      "stateId": "cyrl-ru.ef",
+      "translit": "f",
+      "tts": {
+        "ipa": "/f/",
+        "name": "ф"
+      },
+      "verify": true
+    },
+    {
+      "id": "mk.u0448",
+      "kind": "letter",
+      "glyph": "ш",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "sh in ship",
+          "es": "sh inglesa",
+          "fr": "ch in chat"
+        }
+      },
+      "confusables": ["mk.u0438", "mk.u0446"],
+      "examples": [
+        {
+          "text": "шест",
+          "meanings": {
+            "en": "six",
+            "es": "seis",
+            "fr": "six"
+          },
+          "translit": "shest"
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "ш",
+        "upper": "Ш"
+      },
+      "names": {
+        "mk": "ш",
+        "romanized": "sh"
+      },
+      "notes": ["cursive: Serbian and Macedonian hands often underline ш (and overline т, п)"],
+      "order": 21,
+      "sound": "/ʃ/",
+      "stateId": "cyrl-ru.sha",
+      "translit": "sh",
+      "tts": {
+        "ipa": "/ʃ/",
+        "name": "ш"
+      },
+      "verify": true
+    },
+    {
+      "id": "mk.u0436",
+      "kind": "letter",
+      "glyph": "ж",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "s in measure",
+          "es": "j francesa",
+          "fr": "j in jour"
+        }
+      },
+      "confusables": ["mk.u0445"],
+      "examples": [
+        {
+          "text": "жена",
+          "meanings": {
+            "en": "woman",
+            "es": "mujer",
+            "fr": "femme"
+          },
+          "translit": "zhena"
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "ж",
+        "upper": "Ж"
+      },
+      "names": {
+        "mk": "ж",
+        "romanized": "zh"
+      },
+      "order": 22,
+      "sound": "/ʒ/",
+      "stateId": "cyrl-ru.zhe",
+      "translit": "zh",
+      "tts": {
+        "ipa": "/ʒ/",
+        "name": "ж"
+      },
+      "verify": true
+    },
+    {
+      "id": "mk.u0446",
+      "kind": "letter",
+      "glyph": "ц",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "ts in cats",
+          "es": "ts",
+          "fr": "ts"
+        }
+      },
+      "confusables": ["mk.u045f", "mk.u0447"],
+      "examples": [
+        {
+          "text": "цвет",
+          "meanings": {
+            "en": "flower",
+            "es": "flor",
+            "fr": "fleur"
+          },
+          "translit": "cvet"
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "ц",
+        "upper": "Ц"
+      },
+      "names": {
+        "mk": "ц",
+        "romanized": "c"
+      },
+      "order": 23,
+      "sound": "/ts/",
+      "stateId": "cyrl-ru.tse",
+      "translit": "c",
+      "tts": {
+        "ipa": "/ts/",
+        "name": "ц"
+      },
+      "verify": true
+    },
+    {
+      "id": "mk.u0447",
+      "kind": "letter",
+      "glyph": "ч",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "ch in church",
+          "es": "ch",
+          "fr": "tch"
+        }
+      },
+      "confusables": ["mk.u0443", "mk.u0446"],
+      "examples": [
+        {
+          "text": "чај",
+          "meanings": {
+            "en": "tea",
+            "es": "té",
+            "fr": "thé"
+          },
+          "translit": "chaj"
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "ч",
+        "upper": "Ч"
+      },
+      "names": {
+        "mk": "ч",
+        "romanized": "ch"
+      },
+      "notes": ["hard ch as in English; Russian ч is softer"],
+      "order": 24,
+      "sound": "/tʃ/",
+      "stateId": "cyrl-ru.che",
+      "translit": "ch",
+      "tts": {
+        "ipa": "/tʃ/",
+        "name": "ч"
+      },
+      "verify": true
+    },
+    {
+      "id": "mk.u0458",
+      "kind": "letter",
+      "glyph": "ј",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "y in yes",
+          "es": "y in yo",
+          "fr": "y in yeux"
+        }
+      },
+      "confusables": [],
+      "examples": [
+        {
+          "text": "мајка",
+          "meanings": {
+            "en": "mother",
+            "es": "madre",
+            "fr": "mère"
+          },
+          "translit": "majka"
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "ј",
+        "upper": "Ј"
+      },
+      "names": {
+        "mk": "ј",
+        "romanized": "j"
+      },
+      "notes": ["does the work of Russian й, я, ю, ё: ја, ју, јо"],
+      "order": 25,
+      "sound": "/j/",
+      "translit": "j",
+      "tts": {
+        "ipa": "/j/",
+        "name": "ј"
+      },
+      "verify": true
+    },
+    {
+      "id": "mk.u045a",
+      "kind": "letter",
+      "glyph": "њ",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "ny in canyon",
+          "es": "ñ",
+          "fr": "gn in montagne"
+        }
+      },
+      "confusables": ["mk.u043d", "mk.u0459"],
+      "examples": [
+        {
+          "text": "коњ",
+          "meanings": {
+            "en": "horse",
+            "es": "caballo",
+            "fr": "cheval"
+          },
+          "translit": "konj"
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "њ",
+        "upper": "Њ"
+      },
+      "names": {
+        "mk": "њ",
+        "romanized": "nj"
+      },
+      "notes": ["н joined with a soft sign"],
+      "order": 26,
+      "sound": "/ɲ/",
+      "translit": "nj",
+      "tts": {
+        "ipa": "/ɲ/",
+        "name": "њ"
+      },
+      "verify": true
+    },
+    {
+      "id": "mk.u0459",
+      "kind": "letter",
+      "glyph": "љ",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "lli in million",
+          "es": "ll (lleísta), li",
+          "fr": "li in lieu"
+        }
+      },
+      "confusables": ["mk.u043b", "mk.u045a"],
+      "examples": [
+        {
+          "text": "љубов",
+          "meanings": {
+            "en": "love",
+            "es": "amor",
+            "fr": "amour"
+          },
+          "translit": "ljubov"
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "љ",
+        "upper": "Љ"
+      },
+      "names": {
+        "mk": "љ",
+        "romanized": "lj"
+      },
+      "notes": ["л joined with a soft sign"],
+      "order": 27,
+      "sound": "/ʎ/",
+      "translit": "lj",
+      "tts": {
+        "ipa": "/ʎ/",
+        "name": "љ"
+      },
+      "verify": true
+    },
+    {
+      "id": "mk.u045c",
+      "kind": "letter",
+      "glyph": "ќ",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "soft k or ch: between cute and tune (British)",
+          "es": "ki rápido, casi ch",
+          "fr": "ki mouillé, presque tch"
+        }
+      },
+      "confusables": ["mk.u043a"],
+      "examples": [
+        {
+          "text": "куќа",
+          "meanings": {
+            "en": "house",
+            "es": "casa",
+            "fr": "maison"
+          },
+          "translit": "kukja"
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "ќ",
+        "upper": "Ќ"
+      },
+      "names": {
+        "mk": "ќ",
+        "romanized": "kj"
+      },
+      "notes": ["one code point (U+045C), written as к with an acute stroke above; cursive keeps the stroke"],
+      "order": 28,
+      "sound": "/c/",
+      "translit": "kj",
+      "tts": {
+        "ipa": "/c/",
+        "name": "ќ"
+      },
+      "verify": true
+    },
+    {
+      "id": "mk.u0453",
+      "kind": "letter",
+      "glyph": "ѓ",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "soft g or j: between argue and due (British)",
+          "es": "gui rápido, casi y fuerte",
+          "fr": "gui mouillé, presque dj"
+        }
+      },
+      "confusables": ["mk.u0433"],
+      "examples": [
+        {
+          "text": "луѓе",
+          "meanings": {
+            "en": "people",
+            "es": "gente",
+            "fr": "gens"
+          },
+          "translit": "lugje"
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "ѓ",
+        "upper": "Ѓ"
+      },
+      "names": {
+        "mk": "ѓ",
+        "romanized": "gj"
+      },
+      "notes": ["one code point (U+0453), г with an acute stroke above; in Macedonian cursive the base is the barred form of г"],
+      "order": 29,
+      "sound": "/ɟ/",
+      "translit": "gj",
+      "tts": {
+        "ipa": "/ɟ/",
+        "name": "ѓ"
+      },
+      "verify": true
+    },
+    {
+      "id": "mk.u0455",
+      "kind": "letter",
+      "glyph": "ѕ",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "ds in kids",
+          "es": "ds",
+          "fr": "dz"
+        }
+      },
+      "confusables": ["mk.u0437", "mk.u0441"],
+      "examples": [
+        {
+          "text": "ѕвезда",
+          "meanings": {
+            "en": "star",
+            "es": "estrella",
+            "fr": "étoile"
+          },
+          "translit": "dzvezda"
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "ѕ",
+        "upper": "Ѕ"
+      },
+      "names": {
+        "mk": "ѕ",
+        "romanized": "dz"
+      },
+      "notes": ["shaped like Latin s"],
+      "order": 30,
+      "sound": "/dz/",
+      "translit": "dz",
+      "tts": {
+        "ipa": "/dz/",
+        "name": "ѕ"
+      },
+      "verify": true
+    },
+    {
+      "id": "mk.u045f",
+      "kind": "letter",
+      "glyph": "џ",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "j in jam",
+          "es": "y fuerte, j inglesa",
+          "fr": "dj"
+        }
+      },
+      "confusables": ["mk.u0446"],
+      "examples": [
+        {
+          "text": "џеб",
+          "meanings": {
+            "en": "pocket",
+            "es": "bolsillo",
+            "fr": "poche"
+          },
+          "translit": "dzheb"
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "џ",
+        "upper": "Џ"
+      },
+      "names": {
+        "mk": "џ",
+        "romanized": "dzh"
+      },
+      "notes": ["like ц with the tail in the middle"],
+      "order": 31,
+      "sound": "/dʒ/",
+      "translit": "dzh",
+      "tts": {
+        "ipa": "/dʒ/",
+        "name": "џ"
+      },
+      "verify": true
+    }
+  ],
+  "teachingGroups": [
+    {
+      "id": "mk.g.shared_with_Russian",
+      "itemIds": [
+        "mk.u0430",
+        "mk.u043e",
+        "mk.u043a",
+        "mk.u043c",
+        "mk.u0442",
+        "mk.u0435",
+        "mk.u0432",
+        "mk.u043d",
+        "mk.u0440",
+        "mk.u0441",
+        "mk.u0443",
+        "mk.u0445",
+        "mk.u043f",
+        "mk.u0433",
+        "mk.u043b",
+        "mk.u0434",
+        "mk.u0431",
+        "mk.u0437",
+        "mk.u0438",
+        "mk.u0444",
+        "mk.u0448",
+        "mk.u0436",
+        "mk.u0446",
+        "mk.u0447"
+      ],
+      "label": "shared with Russian"
+    },
+    {
+      "id": "mk.g.Macedonian_letters",
+      "itemIds": ["mk.u0458", "mk.u045a", "mk.u0459", "mk.u045c", "mk.u0453", "mk.u0455", "mk.u045f"],
+      "label": "Macedonian letters"
+    }
+  ],
+  "spellings": {
+    "actions.come": {
+      "text": "доаѓа",
+      "translit": "doagja"
+    },
+    "actions.drink": {
+      "text": "пие",
+      "translit": "pie"
+    },
+    "actions.eat": {
+      "text": "јаде",
+      "translit": "jade"
+    },
+    "actions.go": {
+      "text": "оди",
+      "translit": "odi"
+    },
+    "actions.play": {
+      "text": "игра",
+      "translit": "igra"
+    },
+    "actions.read": {
+      "text": "чита",
+      "translit": "chita"
+    },
+    "actions.see": {
+      "text": "гледа",
+      "translit": "gleda"
+    },
+    "actions.sleep": {
+      "text": "спие",
+      "translit": "spie"
+    },
+    "actions.speak": {
+      "text": "зборува",
+      "translit": "zboruva"
+    },
+    "actions.write": {
+      "text": "пишува",
+      "translit": "pishuva"
+    },
+    "animals.bear": {
+      "text": "мечка",
+      "translit": "mechka"
+    },
+    "animals.bird": {
+      "text": "птица",
+      "translit": "ptica"
+    },
+    "animals.cat": {
+      "text": "мачка",
+      "translit": "machka"
+    },
+    "animals.cow": {
+      "text": "крава",
+      "translit": "krava"
+    },
+    "animals.dog": {
+      "text": "куче",
+      "translit": "kuche"
+    },
+    "animals.fish": {
+      "text": "риба",
+      "translit": "riba"
+    },
+    "animals.horse": {
+      "text": "коњ",
+      "translit": "konj"
+    },
+    "animals.lion": {
+      "text": "лав",
+      "translit": "lav"
+    },
+    "animals.mouse": {
+      "text": "глушец",
+      "translit": "glushec"
+    },
+    "animals.sheep": {
+      "text": "овца",
+      "translit": "ovca"
+    },
+    "astronomy.comet": {
+      "text": "комета",
+      "translit": "kometa"
+    },
+    "astronomy.earth": {
+      "text": "Земја",
+      "translit": "zemja"
+    },
+    "astronomy.mars": {
+      "text": "Марс",
+      "translit": "mars"
+    },
+    "astronomy.orbit": {
+      "text": "орбита",
+      "translit": "orbita"
+    },
+    "astronomy.planet": {
+      "text": "планета",
+      "translit": "planeta"
+    },
+    "astronomy.space": {
+      "text": "вселена",
+      "translit": "vselena"
+    },
+    "body_health.doctor": {
+      "text": "лекар",
+      "translit": "lekar"
+    },
+    "body_health.ear": {
+      "text": "уво",
+      "translit": "uvo"
+    },
+    "body_health.eye": {
+      "text": "око",
+      "translit": "oko"
+    },
+    "body_health.foot": {
+      "text": "нога",
+      "translit": "noga"
+    },
+    "body_health.hand": {
+      "text": "рака",
+      "translit": "raka"
+    },
+    "body_health.head": {
+      "text": "глава",
+      "translit": "glava"
+    },
+    "body_health.heart": {
+      "text": "срце",
+      "translit": "srce"
+    },
+    "body_health.medicine": {
+      "text": "лек",
+      "translit": "lek"
+    },
+    "body_health.mouth": {
+      "text": "уста",
+      "translit": "usta"
+    },
+    "body_health.nose": {
+      "text": "нос",
+      "translit": "nos"
+    },
+    "clothing.button": {
+      "text": "копче",
+      "translit": "kopche"
+    },
+    "clothing.coat": {
+      "text": "палто",
+      "translit": "palto"
+    },
+    "clothing.dress": {
+      "text": "фустан",
+      "translit": "fustan"
+    },
+    "clothing.hat": {
+      "text": "шешир",
+      "translit": "sheshir"
+    },
+    "clothing.scarf": {
+      "text": "шал",
+      "translit": "shal"
+    },
+    "clothing.shirt": {
+      "text": "кошула",
+      "translit": "koshula"
+    },
+    "clothing.shoe": {
+      "text": "чевел",
+      "translit": "chevel"
+    },
+    "clothing.sock": {
+      "text": "чорап",
+      "translit": "chorap"
+    },
+    "colors_shapes.black": {
+      "text": "црн",
+      "translit": "crn"
+    },
+    "colors_shapes.circle": {
+      "text": "круг",
+      "translit": "krug"
+    },
+    "colors_shapes.green": {
+      "text": "зелен",
+      "translit": "zelen"
+    },
+    "colors_shapes.line": {
+      "text": "линија",
+      "translit": "linija"
+    },
+    "colors_shapes.red": {
+      "text": "црвен",
+      "translit": "crven"
+    },
+    "colors_shapes.square": {
+      "text": "квадрат",
+      "translit": "kvadrat"
+    },
+    "colors_shapes.white": {
+      "text": "бел",
+      "translit": "bel"
+    },
+    "colors_shapes.yellow": {
+      "text": "жолт",
+      "translit": "zholt"
+    },
+    "cooking.cook": {
+      "text": "готви",
+      "translit": "gotvi"
+    },
+    "cooking.knife": {
+      "text": "нож",
+      "translit": "nozh"
+    },
+    "cooking.oil": {
+      "text": "масло",
+      "translit": "maslo"
+    },
+    "cooking.oven": {
+      "text": "рерна",
+      "translit": "rerna"
+    },
+    "cooking.plate": {
+      "text": "чинија",
+      "translit": "chinija"
+    },
+    "cooking.pot": {
+      "text": "тенџере",
+      "translit": "tendzhere"
+    },
+    "cooking.recipe": {
+      "text": "рецепт",
+      "translit": "recept"
+    },
+    "cooking.spoon": {
+      "text": "лажица",
+      "translit": "lazhica"
+    },
+    "cooking.sugar": {
+      "text": "шеќер",
+      "translit": "shekjer"
+    },
+    "crochet_knitting.blanket": {
+      "text": "ќебе",
+      "translit": "kjebe"
+    },
+    "crochet_knitting.knit": {
+      "text": "плете",
+      "translit": "plete"
+    },
+    "crochet_knitting.needle": {
+      "text": "игла",
+      "translit": "igla"
+    },
+    "crochet_knitting.scissors": {
+      "text": "ножици",
+      "translit": "nozhici"
+    },
+    "crochet_knitting.sweater": {
+      "text": "џемпер",
+      "translit": "dzhemper"
+    },
+    "crochet_knitting.thread": {
+      "text": "конец",
+      "translit": "konec"
+    },
+    "crochet_knitting.yarn": {
+      "text": "волна",
+      "translit": "volna"
+    },
+    "feelings.angry": {
+      "text": "лут",
+      "translit": "lut"
+    },
+    "feelings.calm": {
+      "text": "мирен",
+      "translit": "miren"
+    },
+    "feelings.fear": {
+      "text": "страв",
+      "translit": "strav"
+    },
+    "feelings.happy": {
+      "text": "среќен",
+      "translit": "srekjen"
+    },
+    "feelings.hope": {
+      "text": "надеж",
+      "translit": "nadezh"
+    },
+    "feelings.joy": {
+      "text": "радост",
+      "translit": "radost"
+    },
+    "feelings.love": {
+      "text": "љубов",
+      "translit": "ljubov"
+    },
+    "feelings.sad": {
+      "text": "тажен",
+      "translit": "tazhen"
+    },
+    "feelings.tired": {
+      "text": "уморен",
+      "translit": "umoren"
+    },
+    "food.apple": {
+      "text": "јаболко",
+      "translit": "jabolko"
+    },
+    "food.bread": {
+      "text": "леб",
+      "translit": "leb"
+    },
+    "food.egg": {
+      "text": "јајце",
+      "translit": "jajce"
+    },
+    "food.meat": {
+      "text": "месо",
+      "translit": "meso"
+    },
+    "food.milk": {
+      "text": "млеко",
+      "translit": "mleko"
+    },
+    "food.rice": {
+      "text": "ориз",
+      "translit": "oriz"
+    },
+    "food.salt": {
+      "text": "сол",
+      "translit": "sol"
+    },
+    "food.soup": {
+      "text": "супа",
+      "translit": "supa"
+    },
+    "food.tea": {
+      "text": "чај",
+      "translit": "chaj"
+    },
+    "food.water": {
+      "text": "вода",
+      "translit": "voda"
+    },
+    "gardening.fruit": {
+      "text": "овошје",
+      "translit": "ovoshje"
+    },
+    "gardening.garden": {
+      "text": "градина",
+      "translit": "gradina"
+    },
+    "gardening.grass": {
+      "text": "трева",
+      "translit": "treva"
+    },
+    "gardening.leaf": {
+      "text": "лист",
+      "translit": "list"
+    },
+    "gardening.root": {
+      "text": "корен",
+      "translit": "koren"
+    },
+    "gardening.rose": {
+      "text": "роза",
+      "translit": "roza"
+    },
+    "gardening.seed": {
+      "text": "семе",
+      "translit": "seme"
+    },
+    "gardening.soil": {
+      "text": "почва",
+      "translit": "pochva"
+    },
+    "gardening.tomato": {
+      "text": "домат",
+      "translit": "domat"
+    },
+    "home.bed": {
+      "text": "кревет",
+      "translit": "krevet"
+    },
+    "home.chair": {
+      "text": "стол",
+      "translit": "stol"
+    },
+    "home.door": {
+      "text": "врата",
+      "translit": "vrata"
+    },
+    "home.house": {
+      "text": "куќа",
+      "translit": "kukja"
+    },
+    "home.key": {
+      "text": "клуч",
+      "translit": "kluch"
+    },
+    "home.kitchen": {
+      "text": "кујна",
+      "translit": "kujna"
+    },
+    "home.lamp": {
+      "text": "ламба",
+      "translit": "lamba"
+    },
+    "home.room": {
+      "text": "соба",
+      "translit": "soba"
+    },
+    "home.table": {
+      "text": "маса",
+      "translit": "masa"
+    },
+    "music.dance": {
+      "text": "танц",
+      "translit": "tanc"
+    },
+    "music.drum": {
+      "text": "тапан",
+      "translit": "tapan"
+    },
+    "music.flute": {
+      "text": "флејта",
+      "translit": "flejta"
+    },
+    "music.guitar": {
+      "text": "гитара",
+      "translit": "gitara"
+    },
+    "music.music": {
+      "text": "музика",
+      "translit": "muzika"
+    },
+    "music.musical_note": {
+      "text": "нота",
+      "translit": "nota"
+    },
+    "music.piano": {
+      "text": "пијано",
+      "translit": "pijano"
+    },
+    "music.sing": {
+      "text": "пее",
+      "translit": "pee"
+    },
+    "music.song": {
+      "text": "песна",
+      "translit": "pesna"
+    },
+    "music.voice": {
+      "text": "глас",
+      "translit": "glas"
+    },
+    "nature.flower": {
+      "text": "цвет",
+      "translit": "cvet"
+    },
+    "nature.mountain": {
+      "text": "планина",
+      "translit": "planina"
+    },
+    "nature.river": {
+      "text": "река",
+      "translit": "reka"
+    },
+    "nature.sea": {
+      "text": "море",
+      "translit": "more"
+    },
+    "nature.sky": {
+      "text": "небо",
+      "translit": "nebo"
+    },
+    "nature.star": {
+      "text": "ѕвезда",
+      "translit": "dzvezda"
+    },
+    "nature.stone": {
+      "text": "камен",
+      "translit": "kamen"
+    },
+    "nature.sun": {
+      "text": "сонце",
+      "translit": "sonce"
+    },
+    "nature.tree": {
+      "text": "дрво",
+      "translit": "drvo"
+    },
+    "numbers_math.eight": {
+      "text": "осум",
+      "translit": "osum"
+    },
+    "numbers_math.five": {
+      "text": "пет",
+      "translit": "pet"
+    },
+    "numbers_math.four": {
+      "text": "четири",
+      "translit": "chetiri"
+    },
+    "numbers_math.one": {
+      "text": "еден",
+      "translit": "eden"
+    },
+    "numbers_math.seven": {
+      "text": "седум",
+      "translit": "sedum"
+    },
+    "numbers_math.six": {
+      "text": "шест",
+      "translit": "shest"
+    },
+    "numbers_math.ten": {
+      "text": "десет",
+      "translit": "deset"
+    },
+    "numbers_math.three": {
+      "text": "три",
+      "translit": "tri"
+    },
+    "numbers_math.two": {
+      "text": "два",
+      "translit": "dva"
+    },
+    "numbers_math.zero": {
+      "text": "нула",
+      "translit": "nula"
+    },
+    "people_family.brother": {
+      "text": "брат",
+      "translit": "brat"
+    },
+    "people_family.child": {
+      "text": "дете",
+      "translit": "dete"
+    },
+    "people_family.daughter": {
+      "text": "ќерка",
+      "translit": "kjerka"
+    },
+    "people_family.father": {
+      "text": "татко",
+      "translit": "tatko"
+    },
+    "people_family.friend": {
+      "text": "другар",
+      "translit": "drugar"
+    },
+    "people_family.man": {
+      "text": "маж",
+      "translit": "mazh"
+    },
+    "people_family.mother": {
+      "text": "мајка",
+      "translit": "majka"
+    },
+    "people_family.sister": {
+      "text": "сестра",
+      "translit": "sestra"
+    },
+    "people_family.son": {
+      "text": "син",
+      "translit": "sin"
+    },
+    "people_family.woman": {
+      "text": "жена",
+      "translit": "zhena"
+    },
+    "school_science.book": {
+      "text": "книга",
+      "translit": "kniga"
+    },
+    "school_science.lesson": {
+      "text": "лекција",
+      "translit": "lekcija"
+    },
+    "school_science.letter": {
+      "text": "буква",
+      "translit": "bukva"
+    },
+    "school_science.number": {
+      "text": "број",
+      "translit": "broj"
+    },
+    "school_science.pen": {
+      "text": "пенкало",
+      "translit": "penkalo"
+    },
+    "school_science.question": {
+      "text": "прашање",
+      "translit": "prashanje"
+    },
+    "school_science.science": {
+      "text": "наука",
+      "translit": "nauka"
+    },
+    "school_science.student": {
+      "text": "ученик",
+      "translit": "uchenik"
+    },
+    "school_science.teacher": {
+      "text": "учител",
+      "translit": "uchitel"
+    },
+    "sports.ball": {
+      "text": "топка",
+      "translit": "topka"
+    },
+    "sports.football": {
+      "text": "фудбал",
+      "translit": "fudbal"
+    },
+    "sports.goal": {
+      "text": "гол",
+      "translit": "gol"
+    },
+    "sports.jump": {
+      "text": "скока",
+      "translit": "skoka"
+    },
+    "sports.run": {
+      "text": "трча",
+      "translit": "trcha"
+    },
+    "sports.swim": {
+      "text": "плива",
+      "translit": "pliva"
+    },
+    "sports.team": {
+      "text": "тим",
+      "translit": "tim"
+    },
+    "time_calendar.day": {
+      "text": "ден",
+      "translit": "den"
+    },
+    "time_calendar.hour": {
+      "text": "час",
+      "translit": "chas"
+    },
+    "time_calendar.month": {
+      "text": "месец",
+      "translit": "mesec"
+    },
+    "time_calendar.morning": {
+      "text": "утро",
+      "translit": "utro"
+    },
+    "time_calendar.night": {
+      "text": "ноќ",
+      "translit": "nokj"
+    },
+    "time_calendar.today": {
+      "text": "денес",
+      "translit": "denes"
+    },
+    "time_calendar.tomorrow": {
+      "text": "утре",
+      "translit": "utre"
+    },
+    "time_calendar.week": {
+      "text": "недела",
+      "translit": "nedela"
+    },
+    "time_calendar.year": {
+      "text": "година",
+      "translit": "godina"
+    },
+    "travel_places.bridge": {
+      "text": "мост",
+      "translit": "most"
+    },
+    "travel_places.car": {
+      "text": "кола",
+      "translit": "kola"
+    },
+    "travel_places.city": {
+      "text": "град",
+      "translit": "grad"
+    },
+    "travel_places.hotel": {
+      "text": "хотел",
+      "translit": "hotel"
+    },
+    "travel_places.map": {
+      "text": "мапа",
+      "translit": "mapa"
+    },
+    "travel_places.plane": {
+      "text": "авион",
+      "translit": "avion"
+    },
+    "travel_places.street": {
+      "text": "улица",
+      "translit": "ulica"
+    },
+    "travel_places.ticket": {
+      "text": "билет",
+      "translit": "bilet"
+    },
+    "travel_places.train": {
+      "text": "воз",
+      "translit": "voz"
+    },
+    "weather.cloud": {
+      "text": "облак",
+      "translit": "oblak"
+    },
+    "weather.cold": {
+      "text": "студен",
+      "translit": "studen"
+    },
+    "weather.fog": {
+      "text": "магла",
+      "translit": "magla"
+    },
+    "weather.hot": {
+      "text": "жежок",
+      "translit": "zhezhok"
+    },
+    "weather.rain": {
+      "text": "дожд",
+      "translit": "dozhd"
+    },
+    "weather.snow": {
+      "text": "снег",
+      "translit": "sneg"
+    },
+    "weather.storm": {
+      "text": "бура",
+      "translit": "bura"
+    },
+    "weather.weather": {
+      "text": "време",
+      "translit": "vreme"
+    },
+    "work.boss": {
+      "text": "шеф",
+      "translit": "shef"
+    },
+    "work.money": {
+      "text": "пари",
+      "translit": "pari"
+    },
+    "work.paper": {
+      "text": "хартија",
+      "translit": "hartija"
+    },
+    "work.telephone": {
+      "text": "телефон",
+      "translit": "telefon"
+    },
+    "work.work": {
+      "text": "работа",
+      "translit": "rabota"
+    },
+    "world.atom": {
+      "text": "атом",
+      "translit": "atom"
+    },
+    "world.banana": {
+      "text": "банана",
+      "translit": "banana"
+    },
+    "world.bank": {
+      "text": "банка",
+      "translit": "banka"
+    },
+    "world.bus": {
+      "text": "автобус",
+      "translit": "avtobus"
+    },
+    "world.cocoa": {
+      "text": "какао",
+      "translit": "kakao"
+    },
+    "world.coffee": {
+      "text": "кафе",
+      "translit": "kafe"
+    },
+    "world.film": {
+      "text": "филм",
+      "translit": "film"
+    },
+    "world.golf": {
+      "text": "голф",
+      "translit": "golf"
+    },
+    "world.kilo": {
+      "text": "кило",
+      "translit": "kilo"
+    },
+    "world.lemon": {
+      "text": "лимон",
+      "translit": "limon"
+    },
+    "world.mango": {
+      "text": "манго",
+      "translit": "mango"
+    },
+    "world.menu": {
+      "text": "мени",
+      "translit": "meni"
+    },
+    "world.metro": {
+      "text": "метро",
+      "translit": "metro"
+    },
+    "world.opera": {
+      "text": "опера",
+      "translit": "opera"
+    },
+    "world.panda": {
+      "text": "панда",
+      "translit": "panda"
+    },
+    "world.park": {
+      "text": "парк",
+      "translit": "park"
+    },
+    "world.pizza": {
+      "text": "пица",
+      "translit": "pica"
+    },
+    "world.radio": {
+      "text": "радио",
+      "translit": "radio"
+    },
+    "world.robot": {
+      "text": "робот",
+      "translit": "robot"
+    },
+    "world.taxi": {
+      "text": "такси",
+      "translit": "taksi"
+    },
+    "world.tennis": {
+      "text": "тенис",
+      "translit": "tenis"
+    },
+    "world.virus": {
+      "text": "вирус",
+      "translit": "virus"
+    },
+    "world.visa": {
+      "text": "виза",
+      "translit": "viza"
+    },
+    "world.vitamin": {
+      "text": "витамин",
+      "translit": "vitamin"
+    }
+  },
+  "ownWords": [
+    {
+      "text": "да",
+      "meaning": {
+        "en": "yes",
+        "es": "sí",
+        "fr": "oui"
+      },
+      "translit": "da"
+    },
+    {
+      "text": "не",
+      "meaning": {
+        "en": "no",
+        "es": "no",
+        "fr": "non"
+      },
+      "translit": "ne"
+    },
+    {
+      "text": "здраво",
+      "meaning": {
+        "en": "hello",
+        "es": "hola",
+        "fr": "bonjour"
+      },
+      "translit": "zdravo"
+    },
+    {
+      "text": "луѓе",
+      "meaning": {
+        "en": "people",
+        "es": "gente",
+        "fr": "gens"
+      },
+      "translit": "lugje"
+    },
+    {
+      "text": "џеб",
+      "meaning": {
+        "en": "pocket",
+        "es": "bolsillo",
+        "fr": "poche"
+      },
+      "translit": "dzheb"
+    },
+    {
+      "text": "ѕид",
+      "meaning": {
+        "en": "wall",
+        "es": "pared",
+        "fr": "mur"
+      },
+      "translit": "dzid"
+    },
+    {
+      "text": "јазик",
+      "meaning": {
+        "en": "language; tongue",
+        "es": "lengua; idioma",
+        "fr": "langue"
+      },
+      "translit": "jazik"
+    }
+  ]
+}

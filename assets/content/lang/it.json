@@ -1,0 +1,2157 @@
+{
+  "schema": 1,
+  "language": {
+    "packs": ["it"],
+    "tag": "it",
+    "beta": true,
+    "direction": "ltr",
+    "explains": false,
+    "names": {
+      "ar": "الإيطالية",
+      "en": "Italian",
+      "es": "italiano",
+      "fr": "italien",
+      "he": "איטלקית",
+      "hi": "इतालवी",
+      "ja": "イタリア語",
+      "ko": "이탈리아어",
+      "ru": "итальянский",
+      "zh-Hans": "意大利语",
+      "zh-Hant": "義大利文"
+    },
+    "ownName": "Italiano",
+    "track": "latn-it",
+    "ttsFallbacks": ["it-CH", "it"],
+    "ttsLocale": "it-IT",
+    "writingSystem": "latn"
+  },
+  "pack": {
+    "id": "it",
+    "direction": "ltr",
+    "lang": "it",
+    "licenses": ["GPL-3.0-only"],
+    "name": {
+      "ar": "الإيطالية",
+      "en": "Italian",
+      "es": "italiano",
+      "fr": "italien",
+      "he": "איטלקית",
+      "hi": "इतालवी",
+      "ja": "イタリア語",
+      "ko": "이탈리아어",
+      "ru": "итальянский",
+      "zh-Hans": "意大利语",
+      "zh-Hant": "義大利文"
+    },
+    "nativeName": "Italiano",
+    "role": "target",
+    "script": "Latn",
+    "scriptId": "latn-it",
+    "scriptName": {
+      "ar": "الإيطالية",
+      "en": "Italian",
+      "es": "italiano",
+      "fr": "italien",
+      "he": "איטלקית",
+      "hi": "इतालवी",
+      "ja": "イタリア語",
+      "ko": "이탈리아어",
+      "ru": "итальянский",
+      "zh-Hans": "意大利语",
+      "zh-Hant": "義大利文"
+    },
+    "scriptNativeName": "Italiano",
+    "sources": [
+      {
+        "license": "GPL-3.0-only",
+        "name": "escriba, compiled from the sources below",
+        "path": "docs/research/languages/it.json"
+      },
+      {
+        "license": "CC BY-SA 4.0",
+        "name": "Wikipedia: Italian orthography (21 letters, accents, digraphs)",
+        "url": "https://en.wikipedia.org/wiki/Italian_orthography"
+      },
+      {
+        "license": "CC BY-SA 4.0",
+        "name": "Wikipedia: Alfabeto italiano (letter names)",
+        "url": "https://it.wikipedia.org/wiki/Alfabeto_italiano"
+      },
+      {
+        "license": "free to consult; not copied",
+        "name": "Accademia della Crusca, language advice (accents, foreign letters)",
+        "url": "https://accademiadellacrusca.it/"
+      },
+      {
+        "license": "free to consult; not copied",
+        "name": "Treccani, Vocabolario on line",
+        "url": "https://www.treccani.it/vocabolario/"
+      }
+    ],
+    "ttsLocale": "it-IT",
+    "version": 1
+  },
+  "items": [
+    {
+      "id": "it.u0061",
+      "kind": "letter",
+      "glyph": "a",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "a in father",
+          "es": "a de casa",
+          "fr": "a de patte"
+        }
+      },
+      "confusables": [],
+      "examples": [
+        {
+          "text": "casa",
+          "meanings": {
+            "en": "house",
+            "es": "casa",
+            "fr": "maison"
+          }
+        },
+        {
+          "text": "mano",
+          "meanings": {
+            "en": "hand",
+            "es": "mano",
+            "fr": "main"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "a",
+        "upper": "A"
+      },
+      "names": {
+        "it": "a",
+        "romanized": "a"
+      },
+      "order": 1,
+      "sound": "/a/",
+      "stateId": "latin.a",
+      "translit": "a",
+      "tts": {
+        "ipa": "/a/",
+        "sound": "a"
+      },
+      "verify": true
+    },
+    {
+      "id": "it.u006f",
+      "kind": "letter",
+      "glyph": "o",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "o in more",
+          "es": "o de sol",
+          "fr": "o de mot ou de porte"
+        }
+      },
+      "confusables": [],
+      "examples": [
+        {
+          "text": "sole",
+          "meanings": {
+            "en": "sun",
+            "es": "sol",
+            "fr": "soleil"
+          }
+        },
+        {
+          "text": "otto",
+          "meanings": {
+            "en": "eight",
+            "es": "ocho",
+            "fr": "huit"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "o",
+        "upper": "O"
+      },
+      "names": {
+        "it": "o",
+        "romanized": "o"
+      },
+      "order": 2,
+      "sound": "/o/, /ɔ/",
+      "stateId": "latin.o",
+      "translit": "o",
+      "tts": {
+        "ipa": "/o/, /ɔ/",
+        "sound": "o"
+      },
+      "verify": true
+    },
+    {
+      "id": "it.u0065",
+      "kind": "letter",
+      "glyph": "e",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "e in bed, or ay in say without the glide",
+          "es": "e de mesa",
+          "fr": "é ou è"
+        }
+      },
+      "confusables": [],
+      "examples": [
+        {
+          "text": "mese",
+          "meanings": {
+            "en": "month",
+            "es": "mes",
+            "fr": "mois"
+          }
+        },
+        {
+          "text": "neve",
+          "meanings": {
+            "en": "snow",
+            "es": "nieve",
+            "fr": "neige"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "e",
+        "upper": "E"
+      },
+      "names": {
+        "it": "e",
+        "romanized": "e"
+      },
+      "notes": ["Final e is always pronounced."],
+      "order": 3,
+      "sound": "/e/, /ɛ/",
+      "stateId": "latin.e",
+      "translit": "e",
+      "tts": {
+        "ipa": "/e/, /ɛ/",
+        "sound": "e"
+      },
+      "verify": true
+    },
+    {
+      "id": "it.u0069",
+      "kind": "letter",
+      "glyph": "i",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "ee in see",
+          "es": "i de vino",
+          "fr": "i de lit"
+        }
+      },
+      "confusables": [],
+      "examples": [
+        {
+          "text": "libro",
+          "meanings": {
+            "en": "book",
+            "es": "libro",
+            "fr": "livre"
+          }
+        },
+        {
+          "text": "fiore",
+          "meanings": {
+            "en": "flower",
+            "es": "flor",
+            "fr": "fleur"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "i",
+        "upper": "I"
+      },
+      "names": {
+        "it": "i",
+        "romanized": "i"
+      },
+      "notes": ["After c, g, sc and before a o u it is often silent and only softens them: giallo, ciao."],
+      "order": 4,
+      "sound": "/i/, /j/ before a vowel",
+      "stateId": "latin.i",
+      "translit": "i",
+      "tts": {
+        "ipa": "/i/, /j/ before a vowel",
+        "sound": "i"
+      },
+      "verify": true
+    },
+    {
+      "id": "it.u006e",
+      "kind": "letter",
+      "glyph": "n",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "n in no",
+          "es": "n de no",
+          "fr": "n de non"
+        }
+      },
+      "confusables": [],
+      "examples": [
+        {
+          "text": "naso",
+          "meanings": {
+            "en": "nose",
+            "es": "nariz",
+            "fr": "nez"
+          }
+        },
+        {
+          "text": "notte",
+          "meanings": {
+            "en": "night",
+            "es": "noche",
+            "fr": "nuit"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "n",
+        "upper": "N"
+      },
+      "names": {
+        "it": "enne",
+        "romanized": "n"
+      },
+      "notes": ["gn sounds like Spanish ñ."],
+      "order": 5,
+      "sound": "/n/",
+      "stateId": "latin.n",
+      "translit": "n",
+      "tts": {
+        "ipa": "/n/",
+        "sound": "n"
+      },
+      "verify": true
+    },
+    {
+      "id": "it.u006c",
+      "kind": "letter",
+      "glyph": "l",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "l in lamp",
+          "es": "l de luna",
+          "fr": "l de lune"
+        }
+      },
+      "confusables": [],
+      "examples": [
+        {
+          "text": "luna",
+          "meanings": {
+            "en": "moon",
+            "es": "luna",
+            "fr": "lune"
+          }
+        },
+        {
+          "text": "latte",
+          "meanings": {
+            "en": "milk",
+            "es": "leche",
+            "fr": "lait"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "l",
+        "upper": "L"
+      },
+      "names": {
+        "it": "elle",
+        "romanized": "l"
+      },
+      "notes": ["gli sounds like lli in million."],
+      "order": 6,
+      "sound": "/l/",
+      "stateId": "latin.l",
+      "translit": "l",
+      "tts": {
+        "ipa": "/l/",
+        "sound": "l"
+      },
+      "verify": true
+    },
+    {
+      "id": "it.u0072",
+      "kind": "letter",
+      "glyph": "r",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "rolled r",
+          "es": "r de pero, rr de perro cuando es doble",
+          "fr": "r roulé"
+        }
+      },
+      "confusables": [],
+      "examples": [
+        {
+          "text": "rosa",
+          "meanings": {
+            "en": "rose",
+            "es": "rosa",
+            "fr": "rose"
+          }
+        },
+        {
+          "text": "mare",
+          "meanings": {
+            "en": "sea",
+            "es": "mar",
+            "fr": "mer"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "r",
+        "upper": "R"
+      },
+      "names": {
+        "it": "erre",
+        "romanized": "r"
+      },
+      "order": 7,
+      "sound": "/r/",
+      "stateId": "latin.r",
+      "translit": "r",
+      "tts": {
+        "ipa": "/r/",
+        "sound": "r"
+      },
+      "verify": true
+    },
+    {
+      "id": "it.u0074",
+      "kind": "letter",
+      "glyph": "t",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "t in stop",
+          "es": "t de tres",
+          "fr": "t de trois"
+        }
+      },
+      "confusables": [],
+      "examples": [
+        {
+          "text": "tre",
+          "meanings": {
+            "en": "three",
+            "es": "tres",
+            "fr": "trois"
+          }
+        },
+        {
+          "text": "testa",
+          "meanings": {
+            "en": "head",
+            "es": "cabeza",
+            "fr": "tête"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "t",
+        "upper": "T"
+      },
+      "names": {
+        "it": "ti",
+        "romanized": "t"
+      },
+      "notes": ["Double letters are held longer: notte, latte."],
+      "order": 8,
+      "sound": "/t/",
+      "stateId": "latin.t",
+      "translit": "t",
+      "tts": {
+        "ipa": "/t/",
+        "sound": "t"
+      },
+      "verify": true
+    },
+    {
+      "id": "it.u0073",
+      "kind": "letter",
+      "glyph": "s",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "s in sun, between vowels often z",
+          "es": "s de sol, entre vocales a menudo sonora",
+          "fr": "s de sol, entre voyelles souvent z"
+        }
+      },
+      "confusables": [],
+      "examples": [
+        {
+          "text": "sale",
+          "meanings": {
+            "en": "salt",
+            "es": "sal",
+            "fr": "sel"
+          }
+        },
+        {
+          "text": "casa",
+          "meanings": {
+            "en": "house",
+            "es": "casa",
+            "fr": "maison"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "s",
+        "upper": "S"
+      },
+      "names": {
+        "it": "esse",
+        "romanized": "s"
+      },
+      "notes": ["sc before e i sounds like sh: pesce."],
+      "order": 9,
+      "sound": "/s/, /z/ between vowels",
+      "stateId": "latin.s",
+      "translit": "s",
+      "tts": {
+        "ipa": "/s/, /z/ between vowels",
+        "sound": "s"
+      },
+      "verify": true
+    },
+    {
+      "id": "it.u0063",
+      "kind": "letter",
+      "glyph": "c",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "c in cat, before e i ch in church",
+          "es": "c de casa, ante e i como ch",
+          "fr": "c de car, devant e i tch"
+        }
+      },
+      "confusables": [],
+      "examples": [
+        {
+          "text": "casa",
+          "meanings": {
+            "en": "house",
+            "es": "casa",
+            "fr": "maison"
+          }
+        },
+        {
+          "text": "cielo",
+          "meanings": {
+            "en": "sky",
+            "es": "cielo",
+            "fr": "ciel"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "c",
+        "upper": "C"
+      },
+      "names": {
+        "it": "ci",
+        "romanized": "c"
+      },
+      "notes": ["ch before e i is k: chiave."],
+      "order": 10,
+      "sound": "/k/ before a o u and consonants, /tʃ/ before e i",
+      "stateId": "latin.c",
+      "translit": "c",
+      "tts": {
+        "ipa": "/k/ before a o u and consonants, /tʃ/ before e i",
+        "sound": "c"
+      },
+      "verify": true
+    },
+    {
+      "id": "it.u0064",
+      "kind": "letter",
+      "glyph": "d",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "d in day",
+          "es": "d de dos, siempre oclusiva",
+          "fr": "d de deux"
+        }
+      },
+      "confusables": [],
+      "examples": [
+        {
+          "text": "due",
+          "meanings": {
+            "en": "two",
+            "es": "dos",
+            "fr": "deux"
+          }
+        },
+        {
+          "text": "donna",
+          "meanings": {
+            "en": "woman",
+            "es": "mujer",
+            "fr": "femme"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "d",
+        "upper": "D"
+      },
+      "names": {
+        "it": "di",
+        "romanized": "d"
+      },
+      "order": 11,
+      "sound": "/d/",
+      "stateId": "latin.d",
+      "translit": "d",
+      "tts": {
+        "ipa": "/d/",
+        "sound": "d"
+      },
+      "verify": true
+    },
+    {
+      "id": "it.u0070",
+      "kind": "letter",
+      "glyph": "p",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "p in spot",
+          "es": "p de pan",
+          "fr": "p de pain"
+        }
+      },
+      "confusables": [],
+      "examples": [
+        {
+          "text": "pane",
+          "meanings": {
+            "en": "bread",
+            "es": "pan",
+            "fr": "pain"
+          }
+        },
+        {
+          "text": "ponte",
+          "meanings": {
+            "en": "bridge",
+            "es": "puente",
+            "fr": "pont"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "p",
+        "upper": "P"
+      },
+      "names": {
+        "it": "pi",
+        "romanized": "p"
+      },
+      "order": 12,
+      "sound": "/p/",
+      "stateId": "latin.p",
+      "translit": "p",
+      "tts": {
+        "ipa": "/p/",
+        "sound": "p"
+      },
+      "verify": true
+    },
+    {
+      "id": "it.u0075",
+      "kind": "letter",
+      "glyph": "u",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "oo in moon",
+          "es": "u de luna",
+          "fr": "ou de fou"
+        }
+      },
+      "confusables": [],
+      "examples": [
+        {
+          "text": "uno",
+          "meanings": {
+            "en": "one",
+            "es": "uno",
+            "fr": "un"
+          }
+        },
+        {
+          "text": "uomo",
+          "meanings": {
+            "en": "man",
+            "es": "hombre",
+            "fr": "homme"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "u",
+        "upper": "U"
+      },
+      "names": {
+        "it": "u",
+        "romanized": "u"
+      },
+      "order": 13,
+      "sound": "/u/, /w/ before a vowel",
+      "stateId": "latin.u",
+      "translit": "u",
+      "tts": {
+        "ipa": "/u/, /w/ before a vowel",
+        "sound": "u"
+      },
+      "verify": true
+    },
+    {
+      "id": "it.u006d",
+      "kind": "letter",
+      "glyph": "m",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "m in man",
+          "es": "m de mano",
+          "fr": "m de main"
+        }
+      },
+      "confusables": [],
+      "examples": [
+        {
+          "text": "mela",
+          "meanings": {
+            "en": "apple",
+            "es": "manzana",
+            "fr": "pomme"
+          }
+        },
+        {
+          "text": "madre",
+          "meanings": {
+            "en": "mother",
+            "es": "madre",
+            "fr": "mère"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "m",
+        "upper": "M"
+      },
+      "names": {
+        "it": "emme",
+        "romanized": "m"
+      },
+      "order": 14,
+      "sound": "/m/",
+      "stateId": "latin.m",
+      "translit": "m",
+      "tts": {
+        "ipa": "/m/",
+        "sound": "m"
+      },
+      "verify": true
+    },
+    {
+      "id": "it.u0076",
+      "kind": "letter",
+      "glyph": "v",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "v in very",
+          "es": "v inglesa, labiodental, no b",
+          "fr": "v de vin"
+        }
+      },
+      "confusables": [],
+      "examples": [
+        {
+          "text": "vento",
+          "meanings": {
+            "en": "wind",
+            "es": "viento",
+            "fr": "vent"
+          }
+        },
+        {
+          "text": "voce",
+          "meanings": {
+            "en": "voice",
+            "es": "voz",
+            "fr": "voix"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "v",
+        "upper": "V"
+      },
+      "names": {
+        "it": "vu",
+        "romanized": "v"
+      },
+      "notes": ["The name is vu or vi."],
+      "order": 15,
+      "sound": "/v/",
+      "stateId": "latin.v",
+      "translit": "v",
+      "tts": {
+        "ipa": "/v/",
+        "sound": "v"
+      },
+      "verify": true
+    },
+    {
+      "id": "it.u0067",
+      "kind": "letter",
+      "glyph": "g",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "g in go, before e i j in jam",
+          "es": "g de gato, ante e i como y fuerte de yo",
+          "fr": "g de gare, devant e i dj"
+        }
+      },
+      "confusables": [],
+      "examples": [
+        {
+          "text": "gatto",
+          "meanings": {
+            "en": "cat",
+            "es": "gato",
+            "fr": "chat"
+          }
+        },
+        {
+          "text": "giorno",
+          "meanings": {
+            "en": "day",
+            "es": "día",
+            "fr": "jour"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "g",
+        "upper": "G"
+      },
+      "names": {
+        "it": "gi",
+        "romanized": "g"
+      },
+      "notes": ["gh before e i is hard g."],
+      "order": 16,
+      "sound": "/ɡ/ before a o u, /dʒ/ before e i",
+      "stateId": "latin.g",
+      "translit": "g",
+      "tts": {
+        "ipa": "/ɡ/ before a o u, /dʒ/ before e i",
+        "sound": "g"
+      },
+      "verify": true
+    },
+    {
+      "id": "it.u0066",
+      "kind": "letter",
+      "glyph": "f",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "f in fish",
+          "es": "f de flor",
+          "fr": "f de fleur"
+        }
+      },
+      "confusables": [],
+      "examples": [
+        {
+          "text": "fiore",
+          "meanings": {
+            "en": "flower",
+            "es": "flor",
+            "fr": "fleur"
+          }
+        },
+        {
+          "text": "fiume",
+          "meanings": {
+            "en": "river",
+            "es": "río",
+            "fr": "rivière"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "f",
+        "upper": "F"
+      },
+      "names": {
+        "it": "effe",
+        "romanized": "f"
+      },
+      "order": 17,
+      "sound": "/f/",
+      "stateId": "latin.f",
+      "translit": "f",
+      "tts": {
+        "ipa": "/f/",
+        "sound": "f"
+      },
+      "verify": true
+    },
+    {
+      "id": "it.u0062",
+      "kind": "letter",
+      "glyph": "b",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "b in boy",
+          "es": "b de boca, siempre oclusiva",
+          "fr": "b de bon"
+        }
+      },
+      "confusables": [],
+      "examples": [
+        {
+          "text": "bocca",
+          "meanings": {
+            "en": "mouth",
+            "es": "boca",
+            "fr": "bouche"
+          }
+        },
+        {
+          "text": "blu",
+          "meanings": {
+            "en": "blue",
+            "es": "azul",
+            "fr": "bleu"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "b",
+        "upper": "B"
+      },
+      "names": {
+        "it": "bi",
+        "romanized": "b"
+      },
+      "order": 18,
+      "sound": "/b/",
+      "stateId": "latin.b",
+      "translit": "b",
+      "tts": {
+        "ipa": "/b/",
+        "sound": "b"
+      },
+      "verify": true
+    },
+    {
+      "id": "it.u007a",
+      "kind": "letter",
+      "glyph": "z",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "ts in cats, or ds in beds",
+          "es": "ts, o ds",
+          "fr": "ts, ou dz"
+        }
+      },
+      "confusables": [],
+      "examples": [
+        {
+          "text": "zero",
+          "meanings": {
+            "en": "zero",
+            "es": "cero",
+            "fr": "zéro"
+          }
+        },
+        {
+          "text": "pizza",
+          "meanings": {
+            "en": "pizza",
+            "es": "pizza",
+            "fr": "pizza"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "z",
+        "upper": "Z"
+      },
+      "names": {
+        "it": "zeta",
+        "romanized": "z"
+      },
+      "order": 19,
+      "sound": "/ts/, /dz/",
+      "stateId": "latin.z",
+      "translit": "z",
+      "tts": {
+        "ipa": "/ts/, /dz/",
+        "sound": "z"
+      },
+      "verify": true
+    },
+    {
+      "id": "it.u0068",
+      "kind": "letter",
+      "glyph": "h",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "silent",
+          "es": "muda",
+          "fr": "muet"
+        }
+      },
+      "confusables": [],
+      "examples": [
+        {
+          "text": "hotel",
+          "meanings": {
+            "en": "hotel",
+            "es": "hotel",
+            "fr": "hôtel"
+          }
+        },
+        {
+          "text": "chiave",
+          "meanings": {
+            "en": "key",
+            "es": "llave",
+            "fr": "clé"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "h",
+        "upper": "H"
+      },
+      "names": {
+        "it": "acca",
+        "romanized": "h"
+      },
+      "notes": ["Never sounded. It keeps c and g hard before e i."],
+      "order": 20,
+      "sound": "silent",
+      "stateId": "latin.h",
+      "translit": "h",
+      "tts": {
+        "ipa": "silent",
+        "sound": "h"
+      },
+      "verify": true
+    },
+    {
+      "id": "it.u0071",
+      "kind": "letter",
+      "glyph": "q",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "qu in queen",
+          "es": "cu de cuatro",
+          "fr": "qu de quoi"
+        }
+      },
+      "confusables": [],
+      "examples": [
+        {
+          "text": "cinque",
+          "meanings": {
+            "en": "five",
+            "es": "cinco",
+            "fr": "cinq"
+          }
+        },
+        {
+          "text": "acqua",
+          "meanings": {
+            "en": "water",
+            "es": "agua",
+            "fr": "eau"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "q",
+        "upper": "Q"
+      },
+      "names": {
+        "it": "cu",
+        "romanized": "q"
+      },
+      "order": 21,
+      "sound": "/k/, always in qu /kw/",
+      "stateId": "latin.q",
+      "translit": "q",
+      "tts": {
+        "ipa": "/k/, always in qu /kw/",
+        "sound": "q"
+      },
+      "verify": true
+    },
+    {
+      "id": "it.u00e0",
+      "kind": "letter",
+      "glyph": "à",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "a in father, stressed at the end",
+          "es": "a tónica final",
+          "fr": "a accentué en fin de mot"
+        }
+      },
+      "confusables": ["it.u0061"],
+      "examples": [
+        {
+          "text": "città",
+          "meanings": {
+            "en": "city",
+            "es": "ciudad",
+            "fr": "ville"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "à",
+        "upper": "À"
+      },
+      "names": {
+        "it": "a con accento grave",
+        "romanized": "à"
+      },
+      "order": 22,
+      "sound": "/a/ stressed",
+      "stateId": "latin.a_grave",
+      "translit": "à",
+      "tts": {
+        "ipa": "/a/ stressed",
+        "sound": "à"
+      },
+      "verify": true
+    },
+    {
+      "id": "it.u00e8",
+      "kind": "letter",
+      "glyph": "è",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "e in bed, stressed",
+          "es": "e abierta tónica",
+          "fr": "è de père"
+        }
+      },
+      "confusables": ["it.u00e9", "it.u0065"],
+      "examples": [
+        {
+          "text": "tè",
+          "meanings": {
+            "en": "tea",
+            "es": "té",
+            "fr": "thé"
+          }
+        },
+        {
+          "text": "caffè",
+          "meanings": {
+            "en": "coffee",
+            "es": "café",
+            "fr": "café"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "è",
+        "upper": "È"
+      },
+      "names": {
+        "it": "e con accento grave",
+        "romanized": "è"
+      },
+      "order": 23,
+      "sound": "/ɛ/ stressed",
+      "stateId": "latin.e_grave",
+      "translit": "è",
+      "tts": {
+        "ipa": "/ɛ/ stressed",
+        "sound": "è"
+      },
+      "verify": true
+    },
+    {
+      "id": "it.u00e9",
+      "kind": "letter",
+      "glyph": "é",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "ay in say without the glide",
+          "es": "e cerrada tónica",
+          "fr": "é de été"
+        }
+      },
+      "confusables": ["it.u00e8", "it.u0065"],
+      "examples": [
+        {
+          "text": "perché",
+          "meanings": {
+            "en": "because",
+            "es": "porque",
+            "fr": "parce que"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "é",
+        "upper": "É"
+      },
+      "names": {
+        "it": "e con accento acuto",
+        "romanized": "é"
+      },
+      "order": 24,
+      "sound": "/e/ stressed",
+      "stateId": "latin.e_acute",
+      "translit": "é",
+      "tts": {
+        "ipa": "/e/ stressed",
+        "sound": "é"
+      },
+      "verify": true
+    },
+    {
+      "id": "it.u00ec",
+      "kind": "letter",
+      "glyph": "ì",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "ee in see, stressed",
+          "es": "i tónica final",
+          "fr": "i accentué"
+        }
+      },
+      "confusables": ["it.u0069"],
+      "examples": [
+        {
+          "text": "sì",
+          "meanings": {
+            "en": "yes",
+            "es": "sí",
+            "fr": "oui"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "ì",
+        "upper": "Ì"
+      },
+      "names": {
+        "it": "i con accento grave",
+        "romanized": "ì"
+      },
+      "order": 25,
+      "sound": "/i/ stressed",
+      "translit": "ì",
+      "tts": {
+        "ipa": "/i/ stressed",
+        "sound": "ì"
+      },
+      "verify": true
+    },
+    {
+      "id": "it.u00f2",
+      "kind": "letter",
+      "glyph": "ò",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "o in off, stressed",
+          "es": "o abierta tónica",
+          "fr": "o de porte"
+        }
+      },
+      "confusables": ["it.u006f"],
+      "examples": [
+        {
+          "text": "però",
+          "meanings": {
+            "en": "but",
+            "es": "pero",
+            "fr": "mais"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "ò",
+        "upper": "Ò"
+      },
+      "names": {
+        "it": "o con accento grave",
+        "romanized": "ò"
+      },
+      "order": 26,
+      "sound": "/ɔ/ stressed",
+      "translit": "ò",
+      "tts": {
+        "ipa": "/ɔ/ stressed",
+        "sound": "ò"
+      },
+      "verify": true
+    },
+    {
+      "id": "it.u00f9",
+      "kind": "letter",
+      "glyph": "ù",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "oo in moon, stressed",
+          "es": "u tónica final",
+          "fr": "ou accentué"
+        }
+      },
+      "confusables": ["it.u0075"],
+      "examples": [
+        {
+          "text": "più",
+          "meanings": {
+            "en": "more",
+            "es": "más",
+            "fr": "plus"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "ù",
+        "upper": "Ù"
+      },
+      "names": {
+        "it": "u con accento grave",
+        "romanized": "ù"
+      },
+      "order": 27,
+      "sound": "/u/ stressed",
+      "stateId": "latin.u_grave",
+      "translit": "ù",
+      "tts": {
+        "ipa": "/u/ stressed",
+        "sound": "ù"
+      },
+      "verify": true
+    },
+    {
+      "id": "it.u0078",
+      "kind": "letter",
+      "glyph": "x",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "x in taxi",
+          "es": "x de taxi",
+          "fr": "x de taxi"
+        }
+      },
+      "confusables": [],
+      "examples": [
+        {
+          "text": "taxi",
+          "meanings": {
+            "en": "taxi",
+            "es": "taxi",
+            "fr": "taxi"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "x",
+        "upper": "X"
+      },
+      "names": {
+        "it": "ics",
+        "romanized": "x"
+      },
+      "notes": ["Not one of the 21 Italian letters: only in foreign words."],
+      "order": 28,
+      "sound": "/ks/",
+      "stateId": "latin.x",
+      "translit": "x",
+      "tts": {
+        "ipa": "/ks/",
+        "sound": "x"
+      },
+      "verify": true
+    }
+  ],
+  "teachingGroups": [
+    {
+      "id": "it.g.basic",
+      "itemIds": [
+        "it.u0061",
+        "it.u006f",
+        "it.u0065",
+        "it.u0069",
+        "it.u006e",
+        "it.u006c",
+        "it.u0072",
+        "it.u0074",
+        "it.u0073",
+        "it.u0063",
+        "it.u0064",
+        "it.u0070",
+        "it.u0075",
+        "it.u006d",
+        "it.u0076",
+        "it.u0067",
+        "it.u0066",
+        "it.u0062",
+        "it.u007a",
+        "it.u0068",
+        "it.u0071"
+      ],
+      "label": "basic"
+    },
+    {
+      "id": "it.g.accented",
+      "itemIds": ["it.u00e0", "it.u00e8", "it.u00e9", "it.u00ec", "it.u00f2", "it.u00f9"],
+      "label": "accented"
+    },
+    {
+      "id": "it.g.rare",
+      "itemIds": ["it.u0078"],
+      "label": "rare"
+    }
+  ],
+  "spellings": {
+    "actions.come": {
+      "text": "venire"
+    },
+    "actions.drink": {
+      "text": "bere"
+    },
+    "actions.go": {
+      "text": "andare"
+    },
+    "actions.play": {
+      "text": "giocare"
+    },
+    "actions.read": {
+      "text": "leggere"
+    },
+    "actions.see": {
+      "text": "vedere"
+    },
+    "actions.sleep": {
+      "text": "dormire"
+    },
+    "actions.speak": {
+      "text": "parlare"
+    },
+    "animals.bear": {
+      "text": "orso"
+    },
+    "animals.bird": {
+      "text": "uccello"
+    },
+    "animals.cat": {
+      "text": "gatto"
+    },
+    "animals.cow": {
+      "text": "mucca"
+    },
+    "animals.dog": {
+      "text": "cane"
+    },
+    "animals.fish": {
+      "text": "pesce"
+    },
+    "animals.horse": {
+      "text": "cavallo"
+    },
+    "animals.lion": {
+      "text": "leone"
+    },
+    "animals.mouse": {
+      "text": "topo"
+    },
+    "animals.sheep": {
+      "text": "pecora"
+    },
+    "astronomy.comet": {
+      "text": "cometa"
+    },
+    "astronomy.earth": {
+      "text": "Terra"
+    },
+    "astronomy.eclipse": {
+      "text": "eclissi"
+    },
+    "astronomy.mars": {
+      "text": "Marte"
+    },
+    "astronomy.orbit": {
+      "text": "orbita"
+    },
+    "astronomy.planet": {
+      "text": "pianeta"
+    },
+    "astronomy.space": {
+      "text": "spazio"
+    },
+    "body_health.doctor": {
+      "text": "medico"
+    },
+    "body_health.eye": {
+      "text": "occhio"
+    },
+    "body_health.foot": {
+      "text": "piede"
+    },
+    "body_health.hand": {
+      "text": "mano"
+    },
+    "body_health.head": {
+      "text": "testa"
+    },
+    "body_health.heart": {
+      "text": "cuore"
+    },
+    "body_health.mouth": {
+      "text": "bocca"
+    },
+    "body_health.nose": {
+      "text": "naso"
+    },
+    "clothing.button": {
+      "text": "bottone"
+    },
+    "clothing.dress": {
+      "text": "vestito"
+    },
+    "clothing.glove": {
+      "text": "guanto"
+    },
+    "clothing.scarf": {
+      "text": "sciarpa"
+    },
+    "clothing.shirt": {
+      "text": "camicia"
+    },
+    "clothing.shoe": {
+      "text": "scarpa"
+    },
+    "clothing.sock": {
+      "text": "calzino"
+    },
+    "colors_shapes.black": {
+      "text": "nero"
+    },
+    "colors_shapes.blue": {
+      "text": "blu"
+    },
+    "colors_shapes.circle": {
+      "text": "cerchio"
+    },
+    "colors_shapes.green": {
+      "text": "verde"
+    },
+    "colors_shapes.line": {
+      "text": "linea"
+    },
+    "colors_shapes.red": {
+      "text": "rosso"
+    },
+    "colors_shapes.white": {
+      "text": "bianco"
+    },
+    "colors_shapes.yellow": {
+      "text": "giallo"
+    },
+    "cooking.oil": {
+      "text": "olio"
+    },
+    "cooking.oven": {
+      "text": "forno"
+    },
+    "cooking.plate": {
+      "text": "piatto"
+    },
+    "cooking.pot": {
+      "text": "pentola"
+    },
+    "cooking.recipe": {
+      "text": "ricetta"
+    },
+    "crochet_knitting.blanket": {
+      "text": "coperta"
+    },
+    "crochet_knitting.needle": {
+      "text": "ago"
+    },
+    "crochet_knitting.scissors": {
+      "text": "forbici"
+    },
+    "crochet_knitting.stitch": {
+      "text": "punto"
+    },
+    "crochet_knitting.thread": {
+      "text": "filo"
+    },
+    "crochet_knitting.yarn": {
+      "text": "lana"
+    },
+    "feelings.calm": {
+      "text": "calmo"
+    },
+    "feelings.fear": {
+      "text": "paura"
+    },
+    "feelings.happy": {
+      "text": "felice"
+    },
+    "feelings.joy": {
+      "text": "gioia"
+    },
+    "feelings.love": {
+      "text": "amore"
+    },
+    "feelings.sad": {
+      "text": "triste"
+    },
+    "feelings.tired": {
+      "text": "stanco"
+    },
+    "food.apple": {
+      "text": "mela"
+    },
+    "food.bread": {
+      "text": "pane"
+    },
+    "food.egg": {
+      "text": "uovo"
+    },
+    "food.meat": {
+      "text": "carne"
+    },
+    "food.milk": {
+      "text": "latte"
+    },
+    "food.rice": {
+      "text": "riso"
+    },
+    "food.salt": {
+      "text": "sale"
+    },
+    "food.soup": {
+      "text": "zuppa"
+    },
+    "food.tea": {
+      "text": "tè"
+    },
+    "food.water": {
+      "text": "acqua"
+    },
+    "gardening.fruit": {
+      "text": "frutta"
+    },
+    "gardening.grass": {
+      "text": "erba"
+    },
+    "gardening.leaf": {
+      "text": "foglia"
+    },
+    "gardening.root": {
+      "text": "radice"
+    },
+    "gardening.rose": {
+      "text": "rosa"
+    },
+    "gardening.seed": {
+      "text": "seme"
+    },
+    "gardening.soil": {
+      "text": "terra"
+    },
+    "gardening.vegetable": {
+      "text": "verdura"
+    },
+    "home.bed": {
+      "text": "letto"
+    },
+    "home.chair": {
+      "text": "sedia"
+    },
+    "home.door": {
+      "text": "porta"
+    },
+    "home.house": {
+      "text": "casa"
+    },
+    "home.key": {
+      "text": "chiave"
+    },
+    "home.kitchen": {
+      "text": "cucina"
+    },
+    "home.lamp": {
+      "text": "lampada"
+    },
+    "home.room": {
+      "text": "stanza"
+    },
+    "home.table": {
+      "text": "tavolo"
+    },
+    "music.dance": {
+      "text": "ballo"
+    },
+    "music.drum": {
+      "text": "tamburo"
+    },
+    "music.flute": {
+      "text": "flauto"
+    },
+    "music.music": {
+      "text": "musica"
+    },
+    "music.musical_note": {
+      "text": "nota"
+    },
+    "music.piano": {
+      "text": "piano"
+    },
+    "music.sing": {
+      "text": "cantare"
+    },
+    "music.song": {
+      "text": "canzone"
+    },
+    "music.voice": {
+      "text": "voce"
+    },
+    "nature.flower": {
+      "text": "fiore"
+    },
+    "nature.moon": {
+      "text": "luna"
+    },
+    "nature.mountain": {
+      "text": "monte"
+    },
+    "nature.river": {
+      "text": "fiume"
+    },
+    "nature.sea": {
+      "text": "mare"
+    },
+    "nature.sky": {
+      "text": "cielo"
+    },
+    "nature.star": {
+      "text": "stella"
+    },
+    "nature.stone": {
+      "text": "pietra"
+    },
+    "nature.sun": {
+      "text": "sole"
+    },
+    "nature.tree": {
+      "text": "albero"
+    },
+    "numbers_math.eight": {
+      "text": "otto"
+    },
+    "numbers_math.five": {
+      "text": "cinque"
+    },
+    "numbers_math.four": {
+      "text": "quattro"
+    },
+    "numbers_math.one": {
+      "text": "uno"
+    },
+    "numbers_math.seven": {
+      "text": "sette"
+    },
+    "numbers_math.six": {
+      "text": "sei"
+    },
+    "numbers_math.ten": {
+      "text": "dieci"
+    },
+    "numbers_math.three": {
+      "text": "tre"
+    },
+    "numbers_math.two": {
+      "text": "due"
+    },
+    "numbers_math.zero": {
+      "text": "zero"
+    },
+    "people_family.child": {
+      "text": "bambino"
+    },
+    "people_family.daughter": {
+      "text": "figlia"
+    },
+    "people_family.father": {
+      "text": "padre"
+    },
+    "people_family.friend": {
+      "text": "amico"
+    },
+    "people_family.man": {
+      "text": "uomo"
+    },
+    "people_family.mother": {
+      "text": "madre"
+    },
+    "people_family.sister": {
+      "text": "sorella"
+    },
+    "people_family.son": {
+      "text": "figlio"
+    },
+    "people_family.woman": {
+      "text": "donna"
+    },
+    "school_science.book": {
+      "text": "libro"
+    },
+    "school_science.lesson": {
+      "text": "lezione"
+    },
+    "school_science.letter": {
+      "text": "lettera"
+    },
+    "school_science.number": {
+      "text": "numero"
+    },
+    "school_science.pen": {
+      "text": "penna"
+    },
+    "school_science.question": {
+      "text": "domanda"
+    },
+    "school_science.school": {
+      "text": "scuola"
+    },
+    "school_science.science": {
+      "text": "scienza"
+    },
+    "school_science.student": {
+      "text": "alunno"
+    },
+    "sports.ball": {
+      "text": "palla"
+    },
+    "sports.football": {
+      "text": "calcio"
+    },
+    "sports.goal": {
+      "text": "gol"
+    },
+    "sports.jump": {
+      "text": "saltare"
+    },
+    "sports.match": {
+      "text": "partita"
+    },
+    "sports.run": {
+      "text": "correre"
+    },
+    "sports.swim": {
+      "text": "nuotare"
+    },
+    "sports.team": {
+      "text": "squadra"
+    },
+    "sports.win": {
+      "text": "vincere"
+    },
+    "time_calendar.day": {
+      "text": "giorno"
+    },
+    "time_calendar.hour": {
+      "text": "ora"
+    },
+    "time_calendar.month": {
+      "text": "mese"
+    },
+    "time_calendar.morning": {
+      "text": "mattina"
+    },
+    "time_calendar.night": {
+      "text": "notte"
+    },
+    "time_calendar.today": {
+      "text": "oggi"
+    },
+    "time_calendar.tomorrow": {
+      "text": "domani"
+    },
+    "time_calendar.year": {
+      "text": "anno"
+    },
+    "travel_places.bridge": {
+      "text": "ponte"
+    },
+    "travel_places.car": {
+      "text": "auto"
+    },
+    "travel_places.city": {
+      "text": "città"
+    },
+    "travel_places.hotel": {
+      "text": "hotel"
+    },
+    "travel_places.map": {
+      "text": "mappa"
+    },
+    "travel_places.plane": {
+      "text": "aereo"
+    },
+    "travel_places.street": {
+      "text": "strada"
+    },
+    "travel_places.train": {
+      "text": "treno"
+    },
+    "weather.cloud": {
+      "text": "nuvola"
+    },
+    "weather.cold": {
+      "text": "freddo"
+    },
+    "weather.fog": {
+      "text": "nebbia"
+    },
+    "weather.hot": {
+      "text": "caldo"
+    },
+    "weather.rain": {
+      "text": "pioggia"
+    },
+    "weather.snow": {
+      "text": "neve"
+    },
+    "weather.weather": {
+      "text": "tempo"
+    },
+    "weather.wind": {
+      "text": "vento"
+    },
+    "work.boss": {
+      "text": "capo"
+    },
+    "work.money": {
+      "text": "denaro"
+    },
+    "work.office": {
+      "text": "ufficio"
+    },
+    "work.paper": {
+      "text": "carta"
+    },
+    "work.shop": {
+      "text": "negozio"
+    },
+    "work.work": {
+      "text": "lavoro"
+    },
+    "world.atom": {
+      "text": "atomo"
+    },
+    "world.banana": {
+      "text": "banana"
+    },
+    "world.bank": {
+      "text": "banca"
+    },
+    "world.bus": {
+      "text": "autobus"
+    },
+    "world.cocoa": {
+      "text": "cacao"
+    },
+    "world.coffee": {
+      "text": "caffè"
+    },
+    "world.film": {
+      "text": "film"
+    },
+    "world.golf": {
+      "text": "golf"
+    },
+    "world.kilo": {
+      "text": "chilo"
+    },
+    "world.lemon": {
+      "text": "limone"
+    },
+    "world.mango": {
+      "text": "mango"
+    },
+    "world.menu": {
+      "text": "menu"
+    },
+    "world.metro": {
+      "text": "metro"
+    },
+    "world.opera": {
+      "text": "opera"
+    },
+    "world.panda": {
+      "text": "panda"
+    },
+    "world.park": {
+      "text": "parco"
+    },
+    "world.photo": {
+      "text": "foto"
+    },
+    "world.pizza": {
+      "text": "pizza"
+    },
+    "world.radio": {
+      "text": "radio"
+    },
+    "world.robot": {
+      "text": "robot"
+    },
+    "world.taxi": {
+      "text": "taxi"
+    },
+    "world.tennis": {
+      "text": "tennis"
+    },
+    "world.virus": {
+      "text": "virus"
+    },
+    "world.visa": {
+      "text": "visto"
+    }
+  },
+  "ownWords": [
+    {
+      "text": "perché",
+      "meaning": {
+        "en": "because, why",
+        "es": "porque, por qué",
+        "fr": "parce que, pourquoi"
+      }
+    },
+    {
+      "text": "sì",
+      "meaning": {
+        "en": "yes",
+        "es": "sí",
+        "fr": "oui"
+      }
+    },
+    {
+      "text": "però",
+      "meaning": {
+        "en": "but",
+        "es": "pero",
+        "fr": "mais"
+      }
+    },
+    {
+      "text": "più",
+      "meaning": {
+        "en": "more",
+        "es": "más",
+        "fr": "plus"
+      }
+    },
+    {
+      "text": "ciao",
+      "meaning": {
+        "en": "hello, bye",
+        "es": "hola, adiós",
+        "fr": "salut"
+      }
+    },
+    {
+      "text": "grazie",
+      "meaning": {
+        "en": "thank you",
+        "es": "gracias",
+        "fr": "merci"
+      }
+    }
+  ]
+}

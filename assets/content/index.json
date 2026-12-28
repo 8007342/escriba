@@ -73,6 +73,26 @@
       "file": "lang/hr.json"
     },
     {
+      "id": "it",
+      "kind": "language",
+      "file": "lang/it.json"
+    },
+    {
+      "id": "mk",
+      "kind": "language",
+      "file": "lang/mk.json"
+    },
+    {
+      "id": "nah",
+      "kind": "language",
+      "file": "lang/nah.json"
+    },
+    {
+      "id": "pt",
+      "kind": "language",
+      "file": "lang/pt.json"
+    },
+    {
       "id": "ro",
       "kind": "language",
       "file": "lang/ro.json"

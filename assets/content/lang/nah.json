@@ -1,0 +1,2210 @@
+{
+  "schema": 1,
+  "language": {
+    "packs": ["nah"],
+    "tag": "nah",
+    "beta": true,
+    "direction": "ltr",
+    "explains": false,
+    "names": {
+      "ar": "الناواتل",
+      "en": "Nahuatl",
+      "es": "náhuatl",
+      "fr": "nahuatl",
+      "he": "נאוואטל",
+      "hi": "नाहुआट्ल",
+      "ja": "ナワトル語",
+      "ko": "나와틀어",
+      "ru": "науатль",
+      "zh-Hans": "纳瓦特尔语",
+      "zh-Hant": "納瓦特爾語"
+    },
+    "ownName": "Nāhuatl",
+    "track": "latn-nah",
+    "ttsFallbacks": [],
+    "writingSystem": "latn"
+  },
+  "pack": {
+    "id": "nah",
+    "direction": "ltr",
+    "lang": "nah",
+    "licenses": ["GPL-3.0-only"],
+    "name": {
+      "ar": "الناواتل",
+      "en": "Nahuatl",
+      "es": "náhuatl",
+      "fr": "nahuatl",
+      "he": "נאוואטל",
+      "hi": "नाहुआट्ल",
+      "ja": "ナワトル語",
+      "ko": "나와틀어",
+      "ru": "науатль",
+      "zh-Hans": "纳瓦特尔语",
+      "zh-Hant": "納瓦特爾語"
+    },
+    "nativeName": "Nāhuatl",
+    "role": "target",
+    "script": "Latn",
+    "scriptId": "latn-nah",
+    "scriptName": {
+      "ar": "الناواتل",
+      "en": "Nahuatl",
+      "es": "náhuatl",
+      "fr": "nahuatl",
+      "he": "נאוואטל",
+      "hi": "नाहुआट्ल",
+      "ja": "ナワトル語",
+      "ko": "나와틀어",
+      "ru": "науатль",
+      "zh-Hans": "纳瓦特尔语",
+      "zh-Hant": "納瓦特爾語"
+    },
+    "scriptNativeName": "Nāhuatl",
+    "sources": [
+      {
+        "license": "GPL-3.0-only",
+        "name": "escriba, compiled from the sources below",
+        "path": "docs/research/languages/nah.json"
+      },
+      {
+        "license": "CC BY-SA 4.0",
+        "name": "Wikipedia: Nahuatl orthography (classical, neoclassical Andrews/Karttunen, modern SEP spellings)",
+        "url": "https://en.wikipedia.org/wiki/Nahuatl_orthography"
+      },
+      {
+        "license": "CC BY-SA 4.0",
+        "name": "Wikipedia: Classical Nahuatl; Classical Nahuatl grammar (sounds, words with macrons)",
+        "url": "https://en.wikipedia.org/wiki/Classical_Nahuatl_grammar"
+      },
+      {
+        "license": "CC BY-SA 4.0",
+        "name": "Wikipedia: List of English words from Indigenous languages of the Americas, words from Nahuatl (etymons, the doubt about chocolate)",
+        "url": "https://en.wikipedia.org/wiki/List_of_English_words_from_Indigenous_languages_of_the_Americas"
+      },
+      {
+        "license": "CC BY-SA 4.0",
+        "name": "Wikipedia: Aztec calendar; Tlatoani; Tōnatiuh; Aztec cuisine; Náhuatl clásico (es)",
+        "url": "https://en.wikipedia.org/wiki/Tlatoani"
+      },
+      {
+        "license": "book under copyright; facts only, nothing copied",
+        "name": "Frances Karttunen, An Analytical Dictionary of Nahuatl (1983): the authority for vowel length and saltillo; not opened in this session, spellings recalled from it are marked in unsure",
+        "url": "https://www.oupress.com/9780806124216/an-analytical-dictionary-of-nahuatl/"
+      },
+      {
+        "license": "free to consult; nothing copied",
+        "name": "UNAM, Gran Diccionario Náhuatl (not reachable from the research machine, to be consulted)",
+        "url": "https://gdn.iib.unam.mx/"
+      },
+      {
+        "license": "public information; nothing copied",
+        "name": "INALI, norm of writing for Nahuatl (mexikatlahtolli); UNAM Gaceta report on it (seen only as a search result)",
+        "url": "https://www.gaceta.unam.mx/se-suma-la-unam-al-impulso-de-la-norma-de-escritura-de-la-lengua-mexihkatlahtolli-nahuatl/"
+      }
+    ],
+    "version": 1
+  },
+  "items": [
+    {
+      "id": "nah.u0061",
+      "kind": "letter",
+      "glyph": "a",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "a in father, short",
+          "es": "a de casa",
+          "fr": "a de patte"
+        }
+      },
+      "confusables": ["nah.u0101"],
+      "examples": [
+        {
+          "text": "calli",
+          "meanings": {
+            "en": "house",
+            "es": "casa",
+            "fr": "maison"
+          }
+        },
+        {
+          "text": "nacatl",
+          "meanings": {
+            "en": "meat",
+            "es": "carne",
+            "fr": "viande"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "a",
+        "upper": "A"
+      },
+      "names": {
+        "nah": "a",
+        "romanized": "a"
+      },
+      "order": 1,
+      "sound": "/a/",
+      "stateId": "latin.a",
+      "translit": "a",
+      "tts": {
+        "ipa": "/a/",
+        "sound": "a"
+      },
+      "verify": true
+    },
+    {
+      "id": "nah.u0065",
+      "kind": "letter",
+      "glyph": "e",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "e in bed",
+          "es": "e de mesa",
+          "fr": "é de été"
+        }
+      },
+      "confusables": ["nah.u0113"],
+      "examples": [
+        {
+          "text": "tetl",
+          "meanings": {
+            "en": "stone",
+            "es": "piedra",
+            "fr": "pierre"
+          }
+        },
+        {
+          "text": "etl",
+          "meanings": {
+            "en": "bean",
+            "es": "frijol",
+            "fr": "haricot"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "e",
+        "upper": "E"
+      },
+      "names": {
+        "nah": "e",
+        "romanized": "e"
+      },
+      "order": 2,
+      "sound": "/e/",
+      "stateId": "latin.e",
+      "translit": "e",
+      "tts": {
+        "ipa": "/e/",
+        "sound": "e"
+      },
+      "verify": true
+    },
+    {
+      "id": "nah.u0069",
+      "kind": "letter",
+      "glyph": "i",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "ee in see, short",
+          "es": "i de vino",
+          "fr": "i de lit"
+        }
+      },
+      "confusables": ["nah.u012b"],
+      "examples": [
+        {
+          "text": "michin",
+          "meanings": {
+            "en": "fish",
+            "es": "pez",
+            "fr": "poisson"
+          }
+        },
+        {
+          "text": "pilli",
+          "meanings": {
+            "en": "noble",
+            "es": "noble",
+            "fr": "noble"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "i",
+        "upper": "I"
+      },
+      "names": {
+        "nah": "i",
+        "romanized": "i"
+      },
+      "order": 3,
+      "sound": "/i/",
+      "stateId": "latin.i",
+      "translit": "i",
+      "tts": {
+        "ipa": "/i/",
+        "sound": "i"
+      },
+      "verify": true
+    },
+    {
+      "id": "nah.u006f",
+      "kind": "letter",
+      "glyph": "o",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "o in more, short, sometimes close to u",
+          "es": "o de sol, a veces cercana a u",
+          "fr": "o de mot, parfois proche de ou"
+        }
+      },
+      "confusables": ["nah.u014d"],
+      "examples": [
+        {
+          "text": "tomatl",
+          "meanings": {
+            "en": "tomato",
+            "es": "tomate",
+            "fr": "tomate"
+          }
+        },
+        {
+          "text": "ocotl",
+          "meanings": {
+            "en": "pine, pine torch",
+            "es": "ocote",
+            "fr": "pin, torche de pin"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "o",
+        "upper": "O"
+      },
+      "names": {
+        "nah": "o",
+        "romanized": "o"
+      },
+      "notes": ["Old texts often wrote u for this sound. There is no separate vowel u."],
+      "order": 4,
+      "sound": "/o/",
+      "stateId": "latin.o",
+      "translit": "o",
+      "tts": {
+        "ipa": "/o/",
+        "sound": "o"
+      },
+      "verify": true
+    },
+    {
+      "id": "nah.u0074",
+      "kind": "letter",
+      "glyph": "t",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "t in stop",
+          "es": "t de tres",
+          "fr": "t de trois"
+        }
+      },
+      "confusables": ["nah.u0074_006c", "nah.u0074_007a"],
+      "examples": [
+        {
+          "text": "tetl",
+          "meanings": {
+            "en": "stone",
+            "es": "piedra",
+            "fr": "pierre"
+          }
+        },
+        {
+          "text": "tomatl",
+          "meanings": {
+            "en": "tomato",
+            "es": "tomate",
+            "fr": "tomate"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "t",
+        "upper": "T"
+      },
+      "names": {
+        "nah": "t",
+        "romanized": "t"
+      },
+      "notes": ["With l and z it forms the single sounds tl and tz."],
+      "order": 5,
+      "sound": "/t/",
+      "stateId": "latin.t",
+      "translit": "t",
+      "tts": {
+        "ipa": "/t/",
+        "sound": "t"
+      },
+      "verify": true
+    },
+    {
+      "id": "nah.u006c",
+      "kind": "letter",
+      "glyph": "l",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "l in lamp",
+          "es": "l de luna",
+          "fr": "l de lune"
+        }
+      },
+      "confusables": ["nah.u0074_006c"],
+      "examples": [
+        {
+          "text": "calli",
+          "meanings": {
+            "en": "house",
+            "es": "casa",
+            "fr": "maison"
+          }
+        },
+        {
+          "text": "pilli",
+          "meanings": {
+            "en": "noble",
+            "es": "noble",
+            "fr": "noble"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "l",
+        "upper": "L"
+      },
+      "names": {
+        "nah": "l",
+        "romanized": "l"
+      },
+      "notes": ["ll is a long l, never the Spanish ll: calli is cal-li."],
+      "order": 6,
+      "sound": "/l/",
+      "stateId": "latin.l",
+      "translit": "l",
+      "tts": {
+        "ipa": "/l/",
+        "sound": "l"
+      },
+      "verify": true
+    },
+    {
+      "id": "nah.u006e",
+      "kind": "letter",
+      "glyph": "n",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "n in no",
+          "es": "n de no",
+          "fr": "n de non"
+        }
+      },
+      "confusables": [],
+      "examples": [
+        {
+          "text": "nacatl",
+          "meanings": {
+            "en": "meat",
+            "es": "carne",
+            "fr": "viande"
+          }
+        },
+        {
+          "text": "nāntli",
+          "meanings": {
+            "en": "mother",
+            "es": "madre",
+            "fr": "mère"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "n",
+        "upper": "N"
+      },
+      "names": {
+        "nah": "n",
+        "romanized": "n"
+      },
+      "order": 7,
+      "sound": "/n/",
+      "stateId": "latin.n",
+      "translit": "n",
+      "tts": {
+        "ipa": "/n/",
+        "sound": "n"
+      },
+      "verify": true
+    },
+    {
+      "id": "nah.u0063",
+      "kind": "letter",
+      "glyph": "c",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "c in cat, before e and i like s",
+          "es": "c de casa, ante e, i como s",
+          "fr": "c de car, devant e, i comme s"
+        }
+      },
+      "confusables": ["nah.u0063_0068", "nah.u0063_0075", "nah.u0075_0063"],
+      "examples": [
+        {
+          "text": "calli",
+          "meanings": {
+            "en": "house",
+            "es": "casa",
+            "fr": "maison"
+          }
+        },
+        {
+          "text": "cintli",
+          "meanings": {
+            "en": "dried ear of maize",
+            "es": "mazorca",
+            "fr": "épi de maïs"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "c",
+        "upper": "C"
+      },
+      "names": {
+        "nah": "c",
+        "romanized": "c"
+      },
+      "notes": ["Same rule as in Spanish. With h and u it forms ch, cu and uc."],
+      "order": 8,
+      "sound": "/k/ before a, o and consonants and at the end, /s/ before e, i",
+      "stateId": "latin.c",
+      "translit": "c",
+      "tts": {
+        "ipa": "/k/ before a, o and consonants and at the end, /s/ before e, i",
+        "sound": "c"
+      },
+      "verify": true
+    },
+    {
+      "id": "nah.u006d",
+      "kind": "letter",
+      "glyph": "m",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "m in man",
+          "es": "m de mano",
+          "fr": "m de main"
+        }
+      },
+      "confusables": [],
+      "examples": [
+        {
+          "text": "michin",
+          "meanings": {
+            "en": "fish",
+            "es": "pez",
+            "fr": "poisson"
+          }
+        },
+        {
+          "text": "metl",
+          "meanings": {
+            "en": "agave",
+            "es": "maguey",
+            "fr": "agave"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "m",
+        "upper": "M"
+      },
+      "names": {
+        "nah": "m",
+        "romanized": "m"
+      },
+      "order": 9,
+      "sound": "/m/",
+      "stateId": "latin.m",
+      "translit": "m",
+      "tts": {
+        "ipa": "/m/",
+        "sound": "m"
+      },
+      "verify": true
+    },
+    {
+      "id": "nah.u0070",
+      "kind": "letter",
+      "glyph": "p",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "p in spot",
+          "es": "p de pan",
+          "fr": "p de pain"
+        }
+      },
+      "confusables": [],
+      "examples": [
+        {
+          "text": "pilli",
+          "meanings": {
+            "en": "noble",
+            "es": "noble",
+            "fr": "noble"
+          }
+        },
+        {
+          "text": "petlatl",
+          "meanings": {
+            "en": "woven mat",
+            "es": "petate",
+            "fr": "natte"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "p",
+        "upper": "P"
+      },
+      "names": {
+        "nah": "p",
+        "romanized": "p"
+      },
+      "order": 10,
+      "sound": "/p/",
+      "stateId": "latin.p",
+      "translit": "p",
+      "tts": {
+        "ipa": "/p/",
+        "sound": "p"
+      },
+      "verify": true
+    },
+    {
+      "id": "nah.u0079",
+      "kind": "letter",
+      "glyph": "y",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "y in yes",
+          "es": "y de yo, suave",
+          "fr": "y de yeux"
+        }
+      },
+      "confusables": [],
+      "examples": [
+        {
+          "text": "yacatl",
+          "meanings": {
+            "en": "nose",
+            "es": "nariz",
+            "fr": "nez"
+          }
+        },
+        {
+          "text": "coyōtl",
+          "meanings": {
+            "en": "coyote",
+            "es": "coyote",
+            "fr": "coyote"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "y",
+        "upper": "Y"
+      },
+      "names": {
+        "nah": "y",
+        "romanized": "y"
+      },
+      "order": 11,
+      "sound": "/j/",
+      "stateId": "latin.y",
+      "translit": "y",
+      "tts": {
+        "ipa": "/j/",
+        "sound": "y"
+      },
+      "verify": true
+    },
+    {
+      "id": "nah.u0078",
+      "kind": "letter",
+      "glyph": "x",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "sh in ship",
+          "es": "sh inglesa, como la x de Xola",
+          "fr": "ch de chat"
+        }
+      },
+      "confusables": [],
+      "examples": [
+        {
+          "text": "xōchitl",
+          "meanings": {
+            "en": "flower",
+            "es": "flor",
+            "fr": "fleur"
+          }
+        },
+        {
+          "text": "xihuitl",
+          "meanings": {
+            "en": "year",
+            "es": "año",
+            "fr": "année"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "x",
+        "upper": "X"
+      },
+      "names": {
+        "nah": "x",
+        "romanized": "x"
+      },
+      "notes": ["Never ks and never the Spanish jota."],
+      "order": 12,
+      "sound": "/ʃ/",
+      "stateId": "latin.x",
+      "translit": "x",
+      "tts": {
+        "ipa": "/ʃ/",
+        "sound": "x"
+      },
+      "verify": true
+    },
+    {
+      "id": "nah.u007a",
+      "kind": "letter",
+      "glyph": "z",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "s in sun",
+          "es": "s de sol, nunca la z castellana",
+          "fr": "s de sol"
+        }
+      },
+      "confusables": [],
+      "examples": [
+        {
+          "text": "zacatl",
+          "meanings": {
+            "en": "grass",
+            "es": "hierba",
+            "fr": "herbe"
+          }
+        },
+        {
+          "text": "iztatl",
+          "meanings": {
+            "en": "salt",
+            "es": "sal",
+            "fr": "sel"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "z",
+        "upper": "Z"
+      },
+      "names": {
+        "nah": "z",
+        "romanized": "z"
+      },
+      "notes": ["Written before a, o and at the end of a syllable. Before e, i the same sound is written c."],
+      "order": 13,
+      "sound": "/s/",
+      "stateId": "latin.z",
+      "translit": "z",
+      "tts": {
+        "ipa": "/s/",
+        "sound": "z"
+      },
+      "verify": true
+    },
+    {
+      "id": "nah.u0068",
+      "kind": "letter",
+      "glyph": "h",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "the catch in uh-oh, or a light h",
+          "es": "corte de voz, o una j muy suave",
+          "fr": "coup de glotte, ou h léger"
+        }
+      },
+      "confusables": ["nah.u0068_0075", "nah.u0075_0068"],
+      "examples": [
+        {
+          "text": "ohtli",
+          "meanings": {
+            "en": "road",
+            "es": "camino",
+            "fr": "chemin"
+          }
+        },
+        {
+          "text": "tlahtoāni",
+          "meanings": {
+            "en": "ruler, the one who speaks",
+            "es": "gobernante, el que habla",
+            "fr": "souverain, celui qui parle"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "h",
+        "upper": "H"
+      },
+      "names": {
+        "nah": "h, saltillo",
+        "romanized": "h"
+      },
+      "notes": [
+        "Alone, h is the saltillo, always after a vowel. Older spelling leaves it out and writes tlatoāni. Next to u it is part of hu or uh."
+      ],
+      "order": 14,
+      "sound": "/ʔ/, in many modern varieties /h/",
+      "stateId": "latin.h",
+      "translit": "h",
+      "tts": {
+        "ipa": "/ʔ/, in many modern varieties /h/",
+        "sound": "h"
+      },
+      "verify": true
+    },
+    {
+      "id": "nah.u0074_006c",
+      "kind": "letter",
+      "glyph": "tl",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "one sound, t released along the side of the tongue, not t plus l",
+          "es": "un solo sonido, como en Tlaxcala dicho de una vez",
+          "fr": "un seul son, t relâché sur le côté de la langue"
+        }
+      },
+      "confusables": ["nah.u0074", "nah.u006c"],
+      "examples": [
+        {
+          "text": "tletl",
+          "meanings": {
+            "en": "fire",
+            "es": "fuego",
+            "fr": "feu"
+          }
+        },
+        {
+          "text": "ātl",
+          "meanings": {
+            "en": "water",
+            "es": "agua",
+            "fr": "eau"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "tl",
+        "upper": "Tl"
+      },
+      "names": {
+        "nah": "tl",
+        "romanized": "tl"
+      },
+      "notes": ["One consonant written with two letters. At the end of a word it is voiceless and adds no vowel."],
+      "order": 15,
+      "sound": "/tɬ/",
+      "translit": "tl",
+      "tts": {
+        "ipa": "/tɬ/",
+        "sound": "tl"
+      },
+      "verify": true
+    },
+    {
+      "id": "nah.u0063_0068",
+      "kind": "letter",
+      "glyph": "ch",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "ch in church",
+          "es": "ch de chile",
+          "fr": "tch"
+        }
+      },
+      "confusables": ["nah.u0063"],
+      "examples": [
+        {
+          "text": "chīlli",
+          "meanings": {
+            "en": "chili pepper",
+            "es": "chile",
+            "fr": "piment"
+          }
+        },
+        {
+          "text": "michin",
+          "meanings": {
+            "en": "fish",
+            "es": "pez",
+            "fr": "poisson"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "ch",
+        "upper": "Ch"
+      },
+      "names": {
+        "nah": "ch",
+        "romanized": "ch"
+      },
+      "order": 16,
+      "sound": "/tʃ/",
+      "translit": "ch",
+      "tts": {
+        "ipa": "/tʃ/",
+        "sound": "ch"
+      },
+      "verify": true
+    },
+    {
+      "id": "nah.u0074_007a",
+      "kind": "letter",
+      "glyph": "tz",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "ts in cats",
+          "es": "ts",
+          "fr": "ts de tsar"
+        }
+      },
+      "confusables": ["nah.u0074", "nah.u007a"],
+      "examples": [
+        {
+          "text": "tzontli",
+          "meanings": {
+            "en": "hair",
+            "es": "cabello",
+            "fr": "cheveux"
+          }
+        },
+        {
+          "text": "tzapotl",
+          "meanings": {
+            "en": "sapote fruit",
+            "es": "zapote",
+            "fr": "sapote"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "tz",
+        "upper": "Tz"
+      },
+      "names": {
+        "nah": "tz",
+        "romanized": "tz"
+      },
+      "order": 17,
+      "sound": "/ts/",
+      "translit": "tz",
+      "tts": {
+        "ipa": "/ts/",
+        "sound": "tz"
+      },
+      "verify": true
+    },
+    {
+      "id": "nah.u0068_0075",
+      "kind": "letter",
+      "glyph": "hu",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "w in water",
+          "es": "hu de hueso",
+          "fr": "ou de oui"
+        }
+      },
+      "confusables": ["nah.u0075_0068"],
+      "examples": [
+        {
+          "text": "huēyi",
+          "meanings": {
+            "en": "big",
+            "es": "grande",
+            "fr": "grand"
+          }
+        },
+        {
+          "text": "cihuātl",
+          "meanings": {
+            "en": "woman",
+            "es": "mujer",
+            "fr": "femme"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "hu",
+        "upper": "Hu"
+      },
+      "names": {
+        "nah": "hu",
+        "romanized": "hu"
+      },
+      "notes": ["Written before a vowel. After a vowel at the end of a syllable the same sound is written uh."],
+      "order": 18,
+      "sound": "/w/",
+      "translit": "hu",
+      "tts": {
+        "ipa": "/w/",
+        "sound": "hu"
+      },
+      "verify": true
+    },
+    {
+      "id": "nah.u0071_0075",
+      "kind": "letter",
+      "glyph": "qu",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "k in kite",
+          "es": "qu de queso",
+          "fr": "qu de qui"
+        }
+      },
+      "confusables": ["nah.u0063_0075"],
+      "examples": [
+        {
+          "text": "quēmah",
+          "meanings": {
+            "en": "yes",
+            "es": "sí",
+            "fr": "oui"
+          }
+        },
+        {
+          "text": "oquichtli",
+          "meanings": {
+            "en": "man",
+            "es": "hombre",
+            "fr": "homme"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "qu",
+        "upper": "Qu"
+      },
+      "names": {
+        "nah": "qu",
+        "romanized": "qu"
+      },
+      "notes": ["Only before e and i, where c would sound s. The u is silent."],
+      "order": 19,
+      "sound": "/k/",
+      "translit": "qu",
+      "tts": {
+        "ipa": "/k/",
+        "sound": "qu"
+      },
+      "verify": true
+    },
+    {
+      "id": "nah.u0063_0075",
+      "kind": "letter",
+      "glyph": "cu",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "qu in queen",
+          "es": "cu de cuatro",
+          "fr": "qu de quoi, kou"
+        }
+      },
+      "confusables": ["nah.u0071_0075", "nah.u0075_0063"],
+      "examples": [
+        {
+          "text": "cuīcatl",
+          "meanings": {
+            "en": "song",
+            "es": "canción",
+            "fr": "chanson"
+          }
+        },
+        {
+          "text": "cuahuitl",
+          "meanings": {
+            "en": "tree",
+            "es": "árbol",
+            "fr": "arbre"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "cu",
+        "upper": "Cu"
+      },
+      "names": {
+        "nah": "cu",
+        "romanized": "cu"
+      },
+      "notes": ["One sound, k with rounded lips, before a vowel."],
+      "order": 20,
+      "sound": "/kʷ/",
+      "translit": "cu",
+      "tts": {
+        "ipa": "/kʷ/",
+        "sound": "cu"
+      },
+      "verify": true
+    },
+    {
+      "id": "nah.u0075_0068",
+      "kind": "letter",
+      "glyph": "uh",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "a breathy w, like wh in an old-fashioned which",
+          "es": "una u soplada, sin voz",
+          "fr": "un ou soufflé, sans voix"
+        }
+      },
+      "confusables": ["nah.u0068_0075"],
+      "examples": [
+        {
+          "text": "cuāuhtli",
+          "meanings": {
+            "en": "eagle",
+            "es": "águila",
+            "fr": "aigle"
+          }
+        },
+        {
+          "text": "tōnatiuh",
+          "meanings": {
+            "en": "sun",
+            "es": "sol",
+            "fr": "soleil"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "uh",
+        "upper": "Uh"
+      },
+      "names": {
+        "nah": "uh",
+        "romanized": "uh"
+      },
+      "notes": ["The sound of hu at the end of a syllable. Not the vowel u plus h."],
+      "order": 21,
+      "sound": "/w/, voiceless at the end of a syllable",
+      "translit": "uh",
+      "tts": {
+        "ipa": "/w/, voiceless at the end of a syllable",
+        "sound": "uh"
+      },
+      "verify": true
+    },
+    {
+      "id": "nah.u0075_0063",
+      "kind": "letter",
+      "glyph": "uc",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "k with rounded lips, no vowel after it",
+          "es": "k con los labios redondeados",
+          "fr": "k avec les lèvres arrondies"
+        }
+      },
+      "confusables": ["nah.u0063_0075"],
+      "examples": [
+        {
+          "text": "tēuctli",
+          "meanings": {
+            "en": "lord",
+            "es": "señor",
+            "fr": "seigneur"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "uc",
+        "upper": "Uc"
+      },
+      "names": {
+        "nah": "uc",
+        "romanized": "uc"
+      },
+      "notes": ["The sound of cu at the end of a syllable. Older spelling writes cuh, as in tecuhtli."],
+      "order": 22,
+      "sound": "/kʷ/ at the end of a syllable",
+      "translit": "uc",
+      "tts": {
+        "ipa": "/kʷ/ at the end of a syllable",
+        "sound": "uc"
+      },
+      "verify": true
+    },
+    {
+      "id": "nah.u0101",
+      "kind": "letter",
+      "glyph": "ā",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "a in father, held twice as long",
+          "es": "a larga, el doble de tiempo",
+          "fr": "a long"
+        }
+      },
+      "confusables": ["nah.u0061"],
+      "examples": [
+        {
+          "text": "ātl",
+          "meanings": {
+            "en": "water",
+            "es": "agua",
+            "fr": "eau"
+          }
+        },
+        {
+          "text": "tlācatl",
+          "meanings": {
+            "en": "person",
+            "es": "persona",
+            "fr": "personne"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "ā",
+        "upper": "Ā"
+      },
+      "names": {
+        "nah": "long a",
+        "romanized": "ā"
+      },
+      "notes": ["The macron marks length. Length changes meaning."],
+      "order": 23,
+      "sound": "/aː/",
+      "translit": "ā",
+      "tts": {
+        "ipa": "/aː/",
+        "sound": "ā"
+      },
+      "verify": true
+    },
+    {
+      "id": "nah.u0113",
+      "kind": "letter",
+      "glyph": "ē",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "e in bed, held twice as long",
+          "es": "e larga",
+          "fr": "é long"
+        }
+      },
+      "confusables": ["nah.u0065"],
+      "examples": [
+        {
+          "text": "tepētl",
+          "meanings": {
+            "en": "mountain",
+            "es": "montaña",
+            "fr": "montagne"
+          }
+        },
+        {
+          "text": "cē",
+          "meanings": {
+            "en": "one",
+            "es": "uno",
+            "fr": "un"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "ē",
+        "upper": "Ē"
+      },
+      "names": {
+        "nah": "long e",
+        "romanized": "ē"
+      },
+      "order": 24,
+      "sound": "/eː/",
+      "translit": "ē",
+      "tts": {
+        "ipa": "/eː/",
+        "sound": "ē"
+      },
+      "verify": true
+    },
+    {
+      "id": "nah.u012b",
+      "kind": "letter",
+      "glyph": "ī",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "ee in see, held long",
+          "es": "i larga",
+          "fr": "i long"
+        }
+      },
+      "confusables": ["nah.u0069"],
+      "examples": [
+        {
+          "text": "chīlli",
+          "meanings": {
+            "en": "chili pepper",
+            "es": "chile",
+            "fr": "piment"
+          }
+        },
+        {
+          "text": "cuīcatl",
+          "meanings": {
+            "en": "song",
+            "es": "canción",
+            "fr": "chanson"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "ī",
+        "upper": "Ī"
+      },
+      "names": {
+        "nah": "long i",
+        "romanized": "ī"
+      },
+      "order": 25,
+      "sound": "/iː/",
+      "translit": "ī",
+      "tts": {
+        "ipa": "/iː/",
+        "sound": "ī"
+      },
+      "verify": true
+    },
+    {
+      "id": "nah.u014d",
+      "kind": "letter",
+      "glyph": "ō",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "o in more, held long",
+          "es": "o larga",
+          "fr": "o long"
+        }
+      },
+      "confusables": ["nah.u006f"],
+      "examples": [
+        {
+          "text": "xōchitl",
+          "meanings": {
+            "en": "flower",
+            "es": "flor",
+            "fr": "fleur"
+          }
+        },
+        {
+          "text": "ōme",
+          "meanings": {
+            "en": "two",
+            "es": "dos",
+            "fr": "deux"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "ō",
+        "upper": "Ō"
+      },
+      "names": {
+        "nah": "long o",
+        "romanized": "ō"
+      },
+      "order": 26,
+      "sound": "/oː/",
+      "translit": "ō",
+      "tts": {
+        "ipa": "/oː/",
+        "sound": "ō"
+      },
+      "verify": true
+    }
+  ],
+  "teachingGroups": [
+    {
+      "id": "nah.g.vowels",
+      "itemIds": ["nah.u0061", "nah.u0065", "nah.u0069", "nah.u006f"],
+      "label": "vowels"
+    },
+    {
+      "id": "nah.g.consonants",
+      "itemIds": [
+        "nah.u0074",
+        "nah.u006c",
+        "nah.u006e",
+        "nah.u0063",
+        "nah.u006d",
+        "nah.u0070",
+        "nah.u0079",
+        "nah.u0078",
+        "nah.u007a",
+        "nah.u0068"
+      ],
+      "label": "consonants"
+    },
+    {
+      "id": "nah.g.digraphs",
+      "itemIds": [
+        "nah.u0074_006c",
+        "nah.u0063_0068",
+        "nah.u0074_007a",
+        "nah.u0068_0075",
+        "nah.u0071_0075",
+        "nah.u0063_0075",
+        "nah.u0075_0068",
+        "nah.u0075_0063"
+      ],
+      "label": "digraphs"
+    },
+    {
+      "id": "nah.g.long_vowels",
+      "itemIds": ["nah.u0101", "nah.u0113", "nah.u012b", "nah.u014d"],
+      "label": "long vowels"
+    }
+  ],
+  "spellings": {
+    "actions.eat": {
+      "text": "tlacua"
+    },
+    "actions.go": {
+      "text": "yauh"
+    },
+    "actions.see": {
+      "text": "itta"
+    },
+    "actions.sleep": {
+      "text": "cochi"
+    },
+    "actions.speak": {
+      "text": "tlahtoa"
+    },
+    "animals.bird": {
+      "text": "tōtōtl"
+    },
+    "animals.dog": {
+      "text": "itzcuīntli"
+    },
+    "animals.fish": {
+      "text": "michin"
+    },
+    "animals.mouse": {
+      "text": "quimichin"
+    },
+    "body_health.doctor": {
+      "text": "tīcitl"
+    },
+    "body_health.ear": {
+      "text": "nacaztli"
+    },
+    "body_health.foot": {
+      "text": "icxitl"
+    },
+    "body_health.hand": {
+      "text": "māitl"
+    },
+    "body_health.head": {
+      "text": "cuāitl"
+    },
+    "body_health.heart": {
+      "text": "yōllōtl"
+    },
+    "body_health.mouth": {
+      "text": "camatl"
+    },
+    "body_health.nose": {
+      "text": "yacatl"
+    },
+    "colors_shapes.black": {
+      "text": "tlīltic"
+    },
+    "colors_shapes.white": {
+      "text": "iztāc"
+    },
+    "colors_shapes.yellow": {
+      "text": "cōztic"
+    },
+    "cooking.pot": {
+      "text": "comitl"
+    },
+    "food.meat": {
+      "text": "nacatl"
+    },
+    "food.salt": {
+      "text": "iztatl"
+    },
+    "food.water": {
+      "text": "ātl"
+    },
+    "gardening.grass": {
+      "text": "zacatl"
+    },
+    "gardening.leaf": {
+      "text": "izhuatl"
+    },
+    "gardening.soil": {
+      "text": "tlālli"
+    },
+    "gardening.tomato": {
+      "text": "tomatl"
+    },
+    "home.house": {
+      "text": "calli"
+    },
+    "music.drum": {
+      "text": "huēhuētl"
+    },
+    "music.sing": {
+      "text": "cuīca"
+    },
+    "music.song": {
+      "text": "cuīcatl"
+    },
+    "nature.flower": {
+      "text": "xōchitl"
+    },
+    "nature.moon": {
+      "text": "mētztli"
+    },
+    "nature.mountain": {
+      "text": "tepētl"
+    },
+    "nature.river": {
+      "text": "ātōyātl"
+    },
+    "nature.sky": {
+      "text": "ilhuicatl"
+    },
+    "nature.star": {
+      "text": "citlālin"
+    },
+    "nature.stone": {
+      "text": "tetl"
+    },
+    "nature.sun": {
+      "text": "tōnatiuh"
+    },
+    "nature.tree": {
+      "text": "cuahuitl"
+    },
+    "numbers_math.eight": {
+      "text": "chicuēyi"
+    },
+    "numbers_math.five": {
+      "text": "mācuīlli"
+    },
+    "numbers_math.four": {
+      "text": "nāhui"
+    },
+    "numbers_math.one": {
+      "text": "cē"
+    },
+    "numbers_math.seven": {
+      "text": "chicōme"
+    },
+    "numbers_math.six": {
+      "text": "chicuacē"
+    },
+    "numbers_math.three": {
+      "text": "ēyi"
+    },
+    "numbers_math.two": {
+      "text": "ōme"
+    },
+    "people_family.child": {
+      "text": "conētl"
+    },
+    "people_family.father": {
+      "text": "tahtli"
+    },
+    "people_family.friend": {
+      "text": "icnīuhtli"
+    },
+    "people_family.man": {
+      "text": "oquichtli"
+    },
+    "people_family.mother": {
+      "text": "nāntli"
+    },
+    "people_family.woman": {
+      "text": "cihuātl"
+    },
+    "school_science.book": {
+      "text": "āmoxtli"
+    },
+    "time_calendar.day": {
+      "text": "tōnalli"
+    },
+    "time_calendar.night": {
+      "text": "yohualli"
+    },
+    "time_calendar.today": {
+      "text": "āxcān"
+    },
+    "time_calendar.tomorrow": {
+      "text": "mōztla"
+    },
+    "time_calendar.year": {
+      "text": "xihuitl"
+    },
+    "travel_places.city": {
+      "text": "āltepētl"
+    },
+    "weather.cloud": {
+      "text": "mixtli"
+    },
+    "weather.rain": {
+      "text": "quiyahuitl"
+    },
+    "weather.wind": {
+      "text": "ehēcatl"
+    },
+    "work.paper": {
+      "text": "āmatl"
+    },
+    "work.work": {
+      "text": "tequitl"
+    },
+    "world.chocolate": {
+      "text": "chocolātl"
+    },
+    "world.cocoa": {
+      "text": "cacahuatl"
+    }
+  },
+  "ownWords": [
+    {
+      "text": "tlācatl",
+      "meaning": {
+        "en": "person",
+        "es": "persona",
+        "fr": "personne"
+      }
+    },
+    {
+      "text": "teōtl",
+      "meaning": {
+        "en": "god",
+        "es": "dios",
+        "fr": "dieu"
+      }
+    },
+    {
+      "text": "tēuctli",
+      "meaning": {
+        "en": "lord",
+        "es": "señor",
+        "fr": "seigneur"
+      }
+    },
+    {
+      "text": "pilli",
+      "meaning": {
+        "en": "noble",
+        "es": "noble",
+        "fr": "noble"
+      }
+    },
+    {
+      "text": "nāhuatl",
+      "meaning": {
+        "en": "clear sound, the Nahuatl language",
+        "es": "sonido claro, la lengua náhuatl",
+        "fr": "son clair, la langue nahuatl"
+      }
+    },
+    {
+      "text": "tōcāitl",
+      "meaning": {
+        "en": "name",
+        "es": "nombre",
+        "fr": "nom"
+      }
+    },
+    {
+      "text": "tletl",
+      "meaning": {
+        "en": "fire",
+        "es": "fuego",
+        "fr": "feu"
+      }
+    },
+    {
+      "text": "ohtli",
+      "meaning": {
+        "en": "road",
+        "es": "camino",
+        "fr": "chemin"
+      }
+    },
+    {
+      "text": "xālli",
+      "meaning": {
+        "en": "sand",
+        "es": "arena",
+        "fr": "sable"
+      }
+    },
+    {
+      "text": "ilhuitl",
+      "meaning": {
+        "en": "day, festival",
+        "es": "día, fiesta",
+        "fr": "jour, fête"
+      }
+    },
+    {
+      "text": "cualli",
+      "meaning": {
+        "en": "good",
+        "es": "bueno",
+        "fr": "bon"
+      }
+    },
+    {
+      "text": "huēyi",
+      "meaning": {
+        "en": "big",
+        "es": "grande",
+        "fr": "grand"
+      }
+    },
+    {
+      "text": "quēmah",
+      "meaning": {
+        "en": "yes",
+        "es": "sí",
+        "fr": "oui"
+      }
+    },
+    {
+      "text": "ahmō",
+      "meaning": {
+        "en": "no, not",
+        "es": "no",
+        "fr": "non"
+      }
+    },
+    {
+      "text": "chōca",
+      "meaning": {
+        "en": "cry",
+        "es": "llorar",
+        "fr": "pleurer"
+      }
+    },
+    {
+      "text": "coyōtl",
+      "meaning": {
+        "en": "coyote",
+        "es": "coyote",
+        "fr": "coyote"
+      }
+    },
+    {
+      "text": "āhuacatl",
+      "meaning": {
+        "en": "avocado",
+        "es": "aguacate",
+        "fr": "avocat"
+      }
+    },
+    {
+      "text": "chīlli",
+      "meaning": {
+        "en": "chili pepper",
+        "es": "chile",
+        "fr": "piment"
+      }
+    },
+    {
+      "text": "tamalli",
+      "meaning": {
+        "en": "tamale",
+        "es": "tamal",
+        "fr": "tamale"
+      }
+    },
+    {
+      "text": "ātōlli",
+      "meaning": {
+        "en": "atole, a maize drink",
+        "es": "atole",
+        "fr": "atole, boisson de maïs"
+      }
+    },
+    {
+      "text": "mōlli",
+      "meaning": {
+        "en": "sauce, mole",
+        "es": "salsa, mole",
+        "fr": "sauce, mole"
+      }
+    },
+    {
+      "text": "ēlōtl",
+      "meaning": {
+        "en": "fresh ear of maize",
+        "es": "elote",
+        "fr": "épi de maïs frais"
+      }
+    },
+    {
+      "text": "epazōtl",
+      "meaning": {
+        "en": "epazote, a herb",
+        "es": "epazote",
+        "fr": "épazote, une herbe"
+      }
+    },
+    {
+      "text": "copalli",
+      "meaning": {
+        "en": "copal incense",
+        "es": "copal",
+        "fr": "copal, encens"
+      }
+    },
+    {
+      "text": "mizquitl",
+      "meaning": {
+        "en": "mesquite tree",
+        "es": "mezquite",
+        "fr": "mesquite"
+      }
+    },
+    {
+      "text": "tzapotl",
+      "meaning": {
+        "en": "sapote fruit",
+        "es": "zapote",
+        "fr": "sapote"
+      }
+    },
+    {
+      "text": "tzictli",
+      "meaning": {
+        "en": "chicle, chewing gum",
+        "es": "chicle",
+        "fr": "chicle, gomme à mâcher"
+      }
+    },
+    {
+      "text": "xicamatl",
+      "meaning": {
+        "en": "jicama",
+        "es": "jícama",
+        "fr": "jicama"
+      }
+    },
+    {
+      "text": "ocotl",
+      "meaning": {
+        "en": "pine, pine torch",
+        "es": "ocote",
+        "fr": "pin, torche de pin"
+      }
+    },
+    {
+      "text": "peyōtl",
+      "meaning": {
+        "en": "peyote",
+        "es": "peyote",
+        "fr": "peyotl"
+      }
+    },
+    {
+      "text": "octli",
+      "meaning": {
+        "en": "pulque",
+        "es": "pulque",
+        "fr": "pulque"
+      }
+    },
+    {
+      "text": "camohtli",
+      "meaning": {
+        "en": "sweet potato",
+        "es": "camote",
+        "fr": "patate douce"
+      }
+    },
+    {
+      "text": "ayohtli",
+      "meaning": {
+        "en": "squash",
+        "es": "calabaza",
+        "fr": "courge"
+      }
+    },
+    {
+      "text": "etl",
+      "meaning": {
+        "en": "bean",
+        "es": "frijol",
+        "fr": "haricot"
+      }
+    },
+    {
+      "text": "cintli",
+      "meaning": {
+        "en": "dried ear of maize",
+        "es": "mazorca",
+        "fr": "épi de maïs"
+      }
+    },
+    {
+      "text": "metl",
+      "meaning": {
+        "en": "agave",
+        "es": "maguey",
+        "fr": "agave"
+      }
+    },
+    {
+      "text": "āxōlōtl",
+      "meaning": {
+        "en": "axolotl",
+        "es": "ajolote",
+        "fr": "axolotl"
+      }
+    },
+    {
+      "text": "ocēlōtl",
+      "meaning": {
+        "en": "jaguar",
+        "es": "jaguar",
+        "fr": "jaguar"
+      }
+    },
+    {
+      "text": "mazātl",
+      "meaning": {
+        "en": "deer",
+        "es": "venado",
+        "fr": "cerf"
+      }
+    },
+    {
+      "text": "tōchtli",
+      "meaning": {
+        "en": "rabbit",
+        "es": "conejo",
+        "fr": "lapin"
+      }
+    },
+    {
+      "text": "cuāuhtli",
+      "meaning": {
+        "en": "eagle",
+        "es": "águila",
+        "fr": "aigle"
+      }
+    },
+    {
+      "text": "cōātl",
+      "meaning": {
+        "en": "snake",
+        "es": "serpiente",
+        "fr": "serpent"
+      }
+    },
+    {
+      "text": "miztli",
+      "meaning": {
+        "en": "puma",
+        "es": "puma",
+        "fr": "puma"
+      }
+    },
+    {
+      "text": "āyōtl",
+      "meaning": {
+        "en": "turtle",
+        "es": "tortuga",
+        "fr": "tortue"
+      }
+    },
+    {
+      "text": "tecolōtl",
+      "meaning": {
+        "en": "owl",
+        "es": "tecolote, búho",
+        "fr": "hibou"
+      }
+    },
+    {
+      "text": "pāpālōtl",
+      "meaning": {
+        "en": "butterfly",
+        "es": "mariposa",
+        "fr": "papillon"
+      }
+    },
+    {
+      "text": "tōtolin",
+      "meaning": {
+        "en": "turkey hen",
+        "es": "guajolota, totol",
+        "fr": "dinde"
+      }
+    },
+    {
+      "text": "mōyōtl",
+      "meaning": {
+        "en": "mosquito",
+        "es": "mosquito, moyote",
+        "fr": "moustique"
+      }
+    },
+    {
+      "text": "āzcatl",
+      "meaning": {
+        "en": "ant",
+        "es": "hormiga",
+        "fr": "fourmi"
+      }
+    },
+    {
+      "text": "tocatl",
+      "meaning": {
+        "en": "spider",
+        "es": "araña",
+        "fr": "araignée"
+      }
+    },
+    {
+      "text": "cōlōtl",
+      "meaning": {
+        "en": "scorpion",
+        "es": "alacrán",
+        "fr": "scorpion"
+      }
+    },
+    {
+      "text": "petlatl",
+      "meaning": {
+        "en": "woven mat",
+        "es": "petate",
+        "fr": "natte"
+      }
+    },
+    {
+      "text": "mecatl",
+      "meaning": {
+        "en": "rope",
+        "es": "mecate, cuerda",
+        "fr": "corde"
+      }
+    },
+    {
+      "text": "xīcalli",
+      "meaning": {
+        "en": "gourd bowl",
+        "es": "jícara",
+        "fr": "calebasse"
+      }
+    },
+    {
+      "text": "comālli",
+      "meaning": {
+        "en": "griddle",
+        "es": "comal",
+        "fr": "plaque de cuisson"
+      }
+    },
+    {
+      "text": "metlatl",
+      "meaning": {
+        "en": "grinding stone",
+        "es": "metate",
+        "fr": "meule"
+      }
+    },
+    {
+      "text": "ācatl",
+      "meaning": {
+        "en": "reed",
+        "es": "caña",
+        "fr": "roseau"
+      }
+    },
+    {
+      "text": "ācalli",
+      "meaning": {
+        "en": "boat, canoe",
+        "es": "canoa",
+        "fr": "barque, canoë"
+      }
+    },
+    {
+      "text": "cōzcatl",
+      "meaning": {
+        "en": "necklace, jewel",
+        "es": "collar, joya",
+        "fr": "collier, bijou"
+      }
+    },
+    {
+      "text": "quetzalli",
+      "meaning": {
+        "en": "quetzal feather",
+        "es": "pluma de quetzal",
+        "fr": "plume de quetzal"
+      }
+    },
+    {
+      "text": "huīpīlli",
+      "meaning": {
+        "en": "blouse, huipil",
+        "es": "huipil",
+        "fr": "blouse, huipil"
+      }
+    },
+    {
+      "text": "cuēitl",
+      "meaning": {
+        "en": "skirt",
+        "es": "falda",
+        "fr": "jupe"
+      }
+    },
+    {
+      "text": "cactli",
+      "meaning": {
+        "en": "sandal",
+        "es": "sandalia, huarache",
+        "fr": "sandale"
+      }
+    },
+    {
+      "text": "mīlli",
+      "meaning": {
+        "en": "cultivated field",
+        "es": "milpa",
+        "fr": "champ cultivé"
+      }
+    },
+    {
+      "text": "tecpatl",
+      "meaning": {
+        "en": "flint",
+        "es": "pedernal",
+        "fr": "silex"
+      }
+    },
+    {
+      "text": "ōlli",
+      "meaning": {
+        "en": "rubber",
+        "es": "hule",
+        "fr": "caoutchouc"
+      }
+    },
+    {
+      "text": "tīzatl",
+      "meaning": {
+        "en": "chalk",
+        "es": "tiza",
+        "fr": "craie"
+      }
+    },
+    {
+      "text": "tzontli",
+      "meaning": {
+        "en": "hair",
+        "es": "cabello",
+        "fr": "cheveux"
+      }
+    },
+    {
+      "text": "tlatoāni",
+      "meaning": {
+        "en": "ruler, the one who speaks",
+        "es": "gobernante, el que habla",
+        "fr": "souverain, celui qui parle"
+      }
+    }
+  ]
+}
