@@ -32,8 +32,8 @@ void main() {
     test('one state per letter, an id per track', () {
       final fr = learningItemsFor(cat, 'latn-fr');
       expect(fr, hasLength(42));
-      expect(fr.first.id, 'latn-fr.a');
-      expect(fr.first.stateKey, 'latin.a');
+      expect(fr.first.id, 'latn-fr.c', reason: 'by how the pen moves, not by the alphabet');
+      expect(fr.first.stateKey, 'latin.c');
       expect(learningItemsFor(cat, 'latn-en'), hasLength(26));
       expect(learningItemsFor(cat, 'latn-es'), hasLength(33));
       expect(fr.every((i) => i.teachingGroup != null), isTrue);

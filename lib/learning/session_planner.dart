@@ -758,14 +758,15 @@ class SessionPlanner {
   /// not a Latin look-alike), then word bands (2–3 and 4–7 letters).
   List<ProbePosition> _positions(String script) {
     final out = <ProbePosition>[];
-    for (final g in _groups[script] ?? const <List<LearningItem>>[]) {
+    for (final g in _familiarGroups(script)) {
       final pick = [
         ...g.where((i) => i.lookalike != Lookalike.trueFriend),
         ...g.where((i) => i.lookalike == Lookalike.trueFriend),
       ];
       out.add(ProbePosition(pick.take(2).toList()));
     }
-    final words = _words[script] ?? const <LearningItem>[];
+    final unfamiliar = {for (final i in _byScript[script] ?? const <LearningItem>[]) if (i.unfamiliar) i.stateKey};
+    final words = (_words[script] ?? const <LearningItem>[]).where((w) => !w.components.any(unfamiliar.contains));
     final short = words.where((w) => w.components.length >= 2 && w.components.length <= 3).take(2).toList();
     final long = words.where((w) => w.components.length >= 4 && w.components.length <= 7).take(2).toList();
     if (short.isNotEmpty) out.add(ProbePosition(short, word: true));
@@ -773,10 +774,15 @@ class SessionPlanner {
     return out;
   }
 
+  /// The groups a placement decides on. Unfamiliar letters come after them,
+  /// so a probe position is a group's index.
+  List<List<LearningItem>> _familiarGroups(String script) =>
+      [for (final g in _groups[script] ?? const <List<LearningItem>>[]) if (!g.first.unfamiliar) g];
+
   /// Where the gallop starts: "a little" at the second teaching group, "I
   /// can write it" at the first word band.
   int _probeStart(String script, SelfReport r) {
-    final groups = (_groups[script] ?? const []).length;
+    final groups = _familiarGroups(script).length;
     return switch (r) {
       SelfReport.never => 0,
       SelfReport.little => math.min(1, math.max(0, groups - 1)),
@@ -805,7 +811,7 @@ class SessionPlanner {
   void _credit(String script, PlacementProbe probe) {
     _probes.remove(script);
     final now = _now();
-    final groups = _groups[script] ?? const <List<LearningItem>>[];
+    final groups = _familiarGroups(script);
     final top = math.min(probe.level, groups.length - 1);
     for (var gi = 0; gi <= top; gi++) {
       final score = probe.scoreAt(gi) ?? probe.levelScore;
@@ -890,7 +896,7 @@ class SessionPlanner {
   /// attempts' evidence before any probe-first card.
   bool _probeFirst(LearningItem item) {
     final p = _prof[item.script];
-    if (p == null) return false;
+    if (p == null || item.unfamiliar) return false;
     final placed = p.placedLevel;
     if (placed != null && placed >= 0 && _groupIndex[item.stateKey] == placed + 1) return true;
     if (p.selfReport == SelfReport.never && p.attempts < config.minAttemptsForStopNew) return false;

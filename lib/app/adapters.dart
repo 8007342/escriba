@@ -44,13 +44,33 @@ String localIdIn(Catalog catalog, Item item, String scriptId) {
 /// `hant.u4eba`), with the canonical id as `sharedId`, so both scripts
 /// share one item state. A Traditional item linked to a Simplified
 /// counterpart (學 → 学) becomes its variant.
-List<learning.LearningItem> learningItemsFor(Catalog catalog, String scriptId) {
+///
+/// [understood]: the languages the learner understands. When one of them is
+/// written in the letters of a Latin track, the letters none of them uses
+/// (ç for an English speaker) are marked unfamiliar and come last.
+List<learning.LearningItem> learningItemsFor(
+  Catalog catalog,
+  String scriptId, {
+  List<String> understood = const [],
+}) {
+  // The Latin tracks teach the same letters: one state (`latin.a`), an id
+  // per track (`latn-fr.a`) that looks up the letter as French uses it.
+  final track = catalog.track(scriptId);
+  final ofTrack = track?.sharesPack ?? false;
+  final alphabet = {
+    if (ofTrack)
+      for (final t in understood)
+        if (catalog.language(t)?.writingSystem == track!.writingSystem) t,
+  };
   final groupOf = <String, String>{};
   for (final g in catalog.teachingGroups(scriptId)) {
     for (final id in g.itemIds) {
       groupOf.putIfAbsent(catalog.canonicalId(id) ?? id, () => g.id);
     }
   }
+  // The Latin pack lists its letters alphabetically; they are taught by how
+  // the pen moves (the groups), as in school.
+  final taught = ofTrack ? groupOf.keys.toList() : const <String>[];
   final script = catalog.trackOrScript(scriptId);
   final packOrder = script?.packIds ?? const <String>[];
   final out = <learning.LearningItem>[];
@@ -62,9 +82,8 @@ List<learning.LearningItem> learningItemsFor(Catalog catalog, String scriptId) {
       final base = catalog.item(it.counterpart!);
       if (base != null && base.scriptIds.contains('hans')) variantOf = localIdIn(catalog, base, 'hans');
     }
-    // The Latin tracks teach the same letters: one state (`latin.a`), an id
-    // per track (`latn-fr.a`) that looks up the letter as French uses it.
-    final ofTrack = catalog.track(scriptId)?.sharesPack ?? false;
+    final unfamiliar = alphabet.isNotEmpty && !alphabet.any(it.usedIn);
+    final group = groupOf[it.id];
     out.add(
       learning.LearningItem(
         id: ofTrack
@@ -76,8 +95,11 @@ List<learning.LearningItem> learningItemsFor(Catalog catalog, String scriptId) {
         script: scriptId,
         strokeCount: strokeCountOf(it),
         // Multi-pack scripts (jpan: hira, kana, kanji) keep pack order.
-        order: _packIndex(packOrder, it) * 10000 + it.order,
-        teachingGroup: groupOf[it.id],
+        order: ofTrack
+            ? taught.indexOf(it.id) + (unfamiliar ? 1000 : 0)
+            : _packIndex(packOrder, it) * 10000 + it.order,
+        teachingGroup: unfamiliar && group != null ? '$group.unfamiliar' : group,
+        unfamiliar: unfamiliar,
         variantOf: variantOf,
         lookalike: switch (it.anchors.relation) {
           'true_friend' => learning.Lookalike.trueFriend,
@@ -87,7 +109,7 @@ List<learning.LearningItem> learningItemsFor(Catalog catalog, String scriptId) {
       ),
     );
   }
-  return out;
+  return ofTrack ? (out..sort((a, b) => a.order.compareTo(b.order))) : out;
 }
 
 /// The characters a letter is easily taken for, by grading script and as

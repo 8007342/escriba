@@ -269,6 +269,9 @@ class PacingConfig {
   int probeMaxCards(LearnerProfile p) =>
       p == LearnerProfile.adult ? probeMaxCardsAdult : probeMaxCardsChild;
 
+  /// Whether a new script starts with guided writing, without placement.
+  bool startsGuided(LearnerProfile p) => p == LearnerProfile.child;
+
   /// Novelty factor for a script in which the learner has mastered
   /// [masteredInScript] items.
   ///

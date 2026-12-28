@@ -391,7 +391,7 @@ class AppServices extends ChangeNotifier {
         final group = GapGroup.values.where((g) => g.name == parts[1]).firstOrNull;
         if (group == null || e.value is! List) continue;
         _gaps[e.key as String] = GapEstimator(
-          coldStart: GapEstimator.coldStartFor(group, child: isChild),
+          coldStart: GapEstimator.coldStartFor(group, child: _childPace),
           gaps: [for (final ms in (e.value as List).cast<num>()) Duration(milliseconds: ms.round())],
         );
       }
@@ -433,9 +433,29 @@ class AppServices extends ChangeNotifier {
 
   // ------------------------------------------------------------ catalog views
 
-  /// Learning items of a catalog script (cached).
-  List<learning.LearningItem> itemsFor(String scriptId) =>
-      _items.putIfAbsent(scriptId, () => learningItemsFor(catalog, scriptId));
+  /// Learning items of a catalog script (cached until the languages the
+  /// learner understands change).
+  List<learning.LearningItem> itemsFor(String scriptId) {
+    final known = understood;
+    if (!listEquals(known, _itemsUnderstood)) {
+      _items.clear();
+      _itemsUnderstood = known;
+    }
+    return _items.putIfAbsent(scriptId, () => learningItemsFor(catalog, scriptId, understood: known));
+  }
+
+  List<String> _itemsUnderstood = const [];
+
+  /// The learner already writes the letters of [track]: a language they
+  /// understand uses the same writing system. Only for tracks taught in the
+  /// letters the learner knows (Latin): the characters shared by two Chinese
+  /// tracks are not proof of writing.
+  bool writesAlready(String track) {
+    final t = catalog.track(track);
+    return t != null &&
+        t.sharesPack &&
+        understood.any((l) => catalog.language(l)?.writingSystem == t.writingSystem);
+  }
 
   final Map<String, List<WordEntry>> _words = {};
   final Map<String, WordEntry> _wordById = {};
@@ -503,7 +523,15 @@ class AppServices extends ChangeNotifier {
   /// Calligraphy notes: on unless the learner turned them off.
   bool get calligraphyFeedback => (profile.settings[SettingKeys.calligraphyFeedback] as bool?) ?? true;
   bool get calibrationUnusual => (profile.settings[SettingKeys.calibrationUnusual] as bool?) ?? false;
-  bool get isChild => profile.ageBand.name == 'child';
+
+  /// The pacing profile. The learner's age band is read here only (tested by
+  /// `test/learning/age_band_guard_test.dart`): everything else asks for the
+  /// numbers of the profile.
+  learning.LearnerProfile get learnerProfile => switch (profile.ageBand) {
+    AgeBand.adult => learning.LearnerProfile.adult,
+    AgeBand.child => learning.LearnerProfile.child,
+  };
+  bool get _childPace => learnerProfile == learning.LearnerProfile.child;
 
   /// "check automatically" (learner-profile spec, "Checking settings").
   bool get autoCheck => (profile.settings[SettingKeys.autoCheck] as bool?) ?? true;
@@ -544,12 +572,12 @@ class AppServices extends ChangeNotifier {
   /// patient for children.
   CheckPace get checkPace =>
       CheckPace.byName(profile.settings[SettingKeys.checkPace] as String?) ??
-      (isChild ? CheckPace.patient : CheckPace.quick);
+      (_childPace ? CheckPace.patient : CheckPace.quick);
 
   /// The learner's inter-stroke gap estimator for [scriptId] and [group].
   GapEstimator gapEstimator(String scriptId, GapGroup group) => _gaps.putIfAbsent(
     '$scriptId|${group.name}',
-    () => GapEstimator(coldStart: GapEstimator.coldStartFor(group, child: isChild)),
+    () => GapEstimator(coldStart: GapEstimator.coldStartFor(group, child: _childPace)),
   );
 
   /// Adds measured in-attempt gaps and stores them.

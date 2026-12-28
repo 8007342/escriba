@@ -358,8 +358,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   /// The current planner card (for tests and diagnostics).
   learning.Card? get plannerCard => _card;
 
-  bool get _child => s.profile.ageBand.name == 'child';
-  learning.LearnerProfile get _learnerProfile => _child ? learning.LearnerProfile.child : learning.LearnerProfile.adult;
+  learning.LearnerProfile get _learnerProfile => s.learnerProfile;
 
   /// Cards per round (adult 30, child 12).
   int get roundCards => config.roundCards(_learnerProfile);
@@ -405,9 +404,18 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
       E2e.log('calibration shown letters=${calibrationLetters.length}');
       return;
     }
+    // Someone who understands a language in these letters can write them: no
+    // question, a short probe finds out. Children start guided everywhere.
+    final guided = config.startsGuided(_learnerProfile);
+    final writes = guided ? const <String>[] : s.unplacedTargets.where(s.writesAlready).toList();
+    if (writes.isNotEmpty) {
+      unawaited(s.saveProficiency([
+        for (final t in writes) learning.ScriptProficiency.fromReport(t, learning.SelfReport.fluent),
+      ]));
+    }
     final unplaced = s.unplacedTargets;
     if (unplaced.isNotEmpty) {
-      if (_child || s.profile.settings['askPlacement'] != true) {
+      if (guided || s.profile.settings['askPlacement'] != true) {
         // Begin with guided writing. Speed and stroke accuracy drive promotion.
         unawaited(s.saveProficiency([
           for (final t in unplaced) learning.ScriptProficiency.fromReport(t, learning.SelfReport.never),
@@ -1257,7 +1265,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     E2e.log('calibration letter done $_calIndex/${calibrationLetters.length}');
     _target.startAttempt(presentedAt: s.clock());
     if (_calIndex >= calibrationLetters.length) {
-      final lim = calibrationLimits(child: s.profile.ageBand.name == 'child');
+      final lim = calibrationLimits(child: _learnerProfile == learning.LearnerProfile.child);
       final r = learning.Baseline.calibrate(
         samples: _calSamples,
         measuredAt: s.clock(),
@@ -1270,7 +1278,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
       _calSamples.clear();
       // Seed each active script's GapEstimator from calibration so single-stroke
       // letters start near the learner's natural pace instead of cold-start.
-      final seedGap = GapEstimator.fromBaseline(b.secondsPerStroke, child: _child);
+      final seedGap = GapEstimator.fromBaseline(b.secondsPerStroke, child: _learnerProfile == learning.LearnerProfile.child);
       for (final t in s.targets) {
         if (s.gapEstimator(t, GapGroup.memory).gaps.isEmpty) {
           unawaited(s.addGaps(t, GapGroup.memory, [seedGap]));
