@@ -58,6 +58,9 @@ flutter:
     - assets/refs/strokes/
     - assets/refs/hangul/
     - assets/refs/arab/
+    - assets/refs/latn/
+    - assets/refs/cyrl/
+    - assets/refs/deva/
     - assets/models/
   # Handwriting UI fonts (OFL, subsetted; see assets/fonts/ui/SOURCES.txt).
   fonts:

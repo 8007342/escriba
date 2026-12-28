@@ -1271,7 +1271,10 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   AttemptFeedbackView? get feedback => _feedback;
 
   @override
-  StrokeDemoView? get demo => _demo;
+  StrokeDemoView? get demo {
+    final font = _card == null ? null : ScriptInfo.of(_card!.script).demoFont;
+    return font == null || font == _view?.target.modelFontFamily ? _demo : null;
+  }
 
   @override
   bool get cwcCovered => _cwcCovered;
