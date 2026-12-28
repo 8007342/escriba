@@ -4,6 +4,7 @@ version = "0.1.0"
 edition = "2024"
 description = "Fits the researched Arabic stroke order onto the model font's centrelines"
 publish = false
+default-run = "arabic-refs"
 
 # Always the latest versions, like the rest of the project.
 [dependencies]

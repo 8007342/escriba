@@ -64,7 +64,7 @@ class WordBench {
   final renderer = ReferenceMaskRenderer();
 
   late final info = ScriptInfo.of(script);
-  late final style = TextStyle(fontFamily: family ?? info.styles.first.fontFamily, height: 1.0);
+  late final style = TextStyle(fontFamily: family ?? (script.startsWith('latn-') ? info.trackStyle : info.styles.first).fontFamily, height: 1.0);
   late final grader = WordGrader(renderer: renderer, references: (_, g) async => loadRef(g, ScriptInfo.refSetsForGrading(info.gradingKey)),
       lookalikes: LookalikeIndex(catalog).of,
       neural: LocalNeuralRecognizer(

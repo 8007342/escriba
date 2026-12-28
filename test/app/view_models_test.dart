@@ -80,7 +80,7 @@ void main() {
 
   group('8.2 alphabets', () {
     test('glyph grid coloured by mastery; votes choose the model hand', () async {
-      final s = await testServices(profile: calibratedProfile());
+      final s = await testServices(profile: calibratedProfile(targets: [...Profile.defaults().targetScripts, 'deva']));
       final a = RealAlphabets(s);
       expect(a.scripts.map((x) => x.id), containsAll(['arab', 'cyrl-ru', 'hira', 'kana', 'jpan-kanji']));
       a.select('cyrl-ru');
@@ -91,15 +91,16 @@ void main() {
       expect(a.glyphs.first.state, MasteryState.acquired);
       expect(a.glyphs.last.state, MasteryState.unseen);
 
-      expect(s.modelStyle('cyrl').id, 'cyrl-print');
-      a.vote('cyrl-hand', true);
+      a.select('deva-hi');
+      expect(s.modelStyle('deva').id, 'deva-print');
+      a.vote('deva-hand', true);
       await pumpEventQueue();
-      expect(s.modelStyle('cyrl').id, 'cyrl-hand');
-      expect((await s.repo.styleVotes())['cyrl-hand'], 1);
-      expect(a.styles.firstWhere((x) => x.id == 'cyrl-hand').vote, isTrue);
-      a.vote('cyrl-hand', null);
+      expect(s.modelStyle('deva').id, 'deva-hand');
+      expect((await s.repo.styleVotes())['deva-hand'], 1);
+      expect(a.styles.firstWhere((x) => x.id == 'deva-hand').vote, isTrue);
+      a.vote('deva-hand', null);
       await pumpEventQueue();
-      expect(s.modelStyle('cyrl').id, 'cyrl-print');
+      expect(s.modelStyle('deva').id, 'deva-print');
     });
   });
 

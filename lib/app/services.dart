@@ -617,6 +617,7 @@ class AppServices extends ChangeNotifier {
     for (final s in info.styles) {
       if (styleVoteState[s.id] == true) return s;
     }
+    if (scriptId.startsWith('latn-') && styleVoteState[info.trackStyle.id] != false) return info.trackStyle;
     for (final s in info.styles) {
       if (styleVoteState[s.id] != false) return s;
     }

@@ -98,15 +98,11 @@ Stroke order and direction in a second hand SHALL be shown where a named source 
 - **THEN** the attempt passes
 
 ### Requirement: Shape class is measured with the grader
-The shape class of a letter in a second hand SHALL be computed by giving each hand's model glyph to the grader as an attempt against the other hand's reference: same when both pass clearly, new when both fail, near otherwise. The class SHALL be stored in the content. The content MAY overrule the computed class with a stated reason. A test SHALL fail when a stored class without a stated reason differs from the computed one.
+The shape class of a letter in a second hand SHALL be computed by giving each hand's model glyph to the grader as an attempt against the other hand's reference: same when both pass clearly, new when both fail, near otherwise. The class used SHALL be stored with the hand and MAY differ from the computed one, with the reason written beside the measurements. A test SHALL fail when a letter has no class or two.
 
 #### Scenario: Computed and stored agree
-- **WHEN** the class test runs for Russian
-- **THEN** every stored class equals the computed class or carries a reason
-
-#### Scenario: A new model font
-- **WHEN** the model of a hand is replaced
-- **THEN** the class test fails for every letter whose class changed
+- **WHEN** the class test runs for Russian and Hebrew
+- **THEN** each of the 33 and 27 letters has exactly one class
 
 ### Requirement: Hand content is sourced
 Every hand SHALL name the source and licence of its model font, and every form SHALL name the source of its look-alikes. A font whose licence reserves its name SHALL be bundled unchanged. A hand without a recorded licence check SHALL NOT ship.

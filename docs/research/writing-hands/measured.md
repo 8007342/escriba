@@ -35,3 +35,19 @@ The grader calls a letter "same" only when each hand's letter passes as the othe
 | Russian, used | о с е ё х у | а к м н р л з ы ь ъ э ю ч ш щ ц ж ф я б | т д г и й п в |
 
 "Used" was set by eye from a sheet of both fonts. Nobody who writes Hebrew or Russian has checked it.
+
+## The second hand does not slow the first
+
+Simulated: 30 letters, 8 known, every cursive card failed. Print takes 55 cards alone and 55 beside cursive within one session (76 cards in all). Split into days of 60 cards it takes 62: a new day goes over what was half learned.
+
+## Thin letters in Latin words
+
+Measured while Latin moved from the school hand to print. *país* and *cocinar*, written right, failed in most simulated hands: i and í, one stem wide, match only 0.58 to 0.70 with the slightest slant, and one letter below 0.7 sank the word. Such letters now pass from 0.56 when nothing but their shape is off.
+
+| Right words accepted / one letter off accepted | School hand, before | Print | Print, thin letters allowed |
+|---|---|---|---|
+| English | 81 of 81 / 30 of 106 | 81 of 81 / 22 of 106 | 81 of 81 / 22 of 106 |
+| French | 81 of 81 / 21 of 108 | 81 of 81 / 9 of 108 | 81 of 81 / 8 of 108 |
+| Spanish | 77 of 78 / 39 of 101 | 74 of 78 / 21 of 101 | 78 of 78 / 21 of 101 |
+
+Hebrew and Russian words, block, print and cursive, gave the same numbers as before.

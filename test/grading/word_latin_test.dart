@@ -3,14 +3,15 @@ import 'package:flutter_test/flutter_test.dart';
 import '../helpers.dart' show loadUiFonts;
 import 'word_harness.dart';
 
-/// Printed English, French and Spanish words, written unevenly.
+/// Printed English, French and Spanish words, written unevenly, against the
+/// print these languages are learned in.
 void main() {
-  // The school hand is a page font, not one of the script fonts.
   setUpAll(loadUiFonts);
-  // Limits set from the first measurement: one letter off was accepted in 20 to
-  // 39 % of whole words, and in 2 to 9 % of words written apart (English most).
+  // Measured: every right word accepted (país and cocinar, with their thin í
+  // and i, were not always); one letter off accepted in 8 to 21 % of whole
+  // words, and in 2 to 5 % of words written apart.
   for (final t in ['latn-en', 'latn-fr', 'latn-es']) {
-    testWords(t, accept: 0.95, wrong: 0.40);
-    testWordsApart(t, accept: 0.95, wrong: 0.10);
+    testWords(t, accept: 0.98, wrong: 0.25);
+    testWordsApart(t, accept: 0.98, wrong: 0.08);
   }
 }

@@ -161,6 +161,7 @@ class ScriptInfo {
     this.secondHand,
     this.refSets = const [],
     this.demoOnly = false,
+    this.demoFont,
     this.gradingScript,
     this.cjk = false,
   });
@@ -180,9 +181,14 @@ class ScriptInfo {
   /// `assets/refs/<set>` folders to look in for stroke data, in order.
   final List<String> refSets;
 
-  /// The stroke data is shown but never judged: Arabic writers lift and dot
-  /// in many ways, so order must not reach the grader or the automatic check.
+  /// The stroke data is shown but never judged: writers of Arabic, Latin,
+  /// Cyrillic and Devanagari lift in many ways, so order must not reach the
+  /// grader or the automatic check.
   final bool demoOnly;
+
+  /// The model font the demo's strokes were fitted to: under another hand
+  /// they would miss the letter, so no demo is offered (null: any hand).
+  final String? demoFont;
 
   /// Script key for `StyleProfile.defaultFor` (defaults to [id]).
   final String? gradingScript;
@@ -193,6 +199,10 @@ class ScriptInfo {
   String get gradingKey => gradingScript ?? id;
 
   GuideKind get guide => cjk ? GuideKind.miZiGe : GuideKind.box;
+
+  /// The style a Latin language is learned in unless the learner chooses
+  /// another: the print its stroke demos are drawn for.
+  ScriptStyle get trackStyle => styles.firstWhere((s) => s.fontFamily == demoFont, orElse: () => styles.first);
 
   ScriptStyle style(String? id) => styles.firstWhere((s) => s.id == id, orElse: () => styles.first);
 
@@ -205,6 +215,9 @@ class ScriptInfo {
         ScriptStyle('latn-print', 'print', ScriptFontFamilies.notoSans, brushKind: BrushKind.monoline),
         ScriptStyle('latn-quick', 'quick hand', NotebookFonts.title, brushKind: BrushKind.pressurePen),
       ],
+      refSets: ['latn'],
+      demoOnly: true,
+      demoFont: ScriptFontFamilies.notoSans,
     ),
     'cyrl': ScriptInfo(
       id: 'cyrl',
@@ -222,6 +235,9 @@ class ScriptInfo {
         near: 'акмнрлзыьъэючшщцжфяб',
         fresh: 'тдгийпв',
       ),
+      refSets: ['cyrl'],
+      demoOnly: true,
+      demoFont: ScriptFontFamilies.notoSans,
     ),
     'arab': ScriptInfo(
       id: 'arab',
@@ -277,6 +293,9 @@ class ScriptInfo {
         ScriptStyle('deva-print', 'print', ScriptFontFamilies.notoSansDevanagari, brushKind: BrushKind.monoline),
         ScriptStyle('deva-hand', 'handwritten', NotebookFonts.hand, brushKind: BrushKind.pressurePen),
       ],
+      refSets: ['deva'],
+      demoOnly: true,
+      demoFont: ScriptFontFamilies.notoSansDevanagari,
     ),
     // Hangul blocks are square: one block per cell, like Han and kana.
     'hang': ScriptInfo(

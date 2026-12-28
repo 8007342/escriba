@@ -80,19 +80,20 @@ void main() {
 
   test('Latin tracks share their hands and what the learner likes about them', () async {
     final s = await testServices(profile: calibratedProfile(targets: ['latn-en', 'latn-fr', 'cyrl']));
-    expect(s.modelStyle('latn-fr').id, 'latn-school');
+    expect(s.modelStyle('latn-fr').id, 'latn-print', reason: 'the print the stroke demos are drawn for');
+    expect(s.modelStyle('latn').id, 'latn-school', reason: 'the letters the learner knows');
     final cyrl = s.modelStyle('cyrl').id;
-    await s.voteStyle('latn-print', true);
+    await s.voteStyle('latn-school', true);
     for (final t in ['latn-en', 'latn-fr', 'latn-es']) {
-      expect(s.modelStyle(t).id, 'latn-print', reason: t);
+      expect(s.modelStyle(t).id, 'latn-school', reason: t);
     }
     expect(s.modelStyle('cyrl').id, cyrl);
 
     const q = QualityResult(features: {}, scores: {'size': .9, 'slant': .2}, beauty: .5, feedbackKeys: []);
     final a = Assessment(legible: true, scores: Stage0Scores.zero, feedbackKeys: const [], quality: q);
     await s.rateAttempt(null, a, true, styleId: s.modelStyle('latn-en').id);
-    expect(s.ratingsByStyle.keys, ['latn-print']);
+    expect(s.ratingsByStyle.keys, ['latn-school']);
     expect(s.preferenceFor(s.modelStyle('latn-fr').id, null), same(s.preferenceFor(s.modelStyle('latn-en').id, null)));
-    expect(s.preferenceModels.keys, ['latn-print']);
+    expect(s.preferenceModels.keys, ['latn-school']);
   });
 }

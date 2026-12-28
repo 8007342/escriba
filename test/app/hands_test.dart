@@ -115,6 +115,19 @@ void main() {
     });
   });
 
+  test('the grader is told of the hand not asked, both ways', () async {
+    final s = await testServices();
+    final asCursive = s.otherHandsOf('cyrl-print', 'т', 100).single;
+    expect(asCursive.id, 'cyrl-cursive');
+    expect(asCursive.style.fontFamily, ScriptFontFamilies.marckScript);
+    final asPrint = s.otherHandsOf('cyrl-cursive', 'т', 100).single;
+    expect(asPrint.id, 'cyrl-print');
+    expect(s.otherHandsOf('hebr-block', 'א', 100).single.id, 'hebr-cursive');
+    for (final (style, letter) in [('arab-naskh', 'ب'), ('latn-print', 'a'), ('hebr-block', 'אָ'), (null, 'т')]) {
+      expect(s.otherHandsOf(style, letter, 100), isEmpty, reason: '$style');
+    }
+  });
+
   group('the card', () {
     test('a cursive letter is shown, graded and stored in cursive', () async {
       final g = _OtherHandGrader(null);

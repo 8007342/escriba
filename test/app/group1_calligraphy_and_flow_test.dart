@@ -33,7 +33,7 @@ void main() {
   });
 
   testWidgets('1.1 script-authentic brushes are wired into WritingCanvas', (tester) async {
-    final s = await testServices(profile: calibratedProfile(targets: const ['arab', 'hans', 'cyrl']));
+    final s = await testServices(profile: calibratedProfile(targets: const ['arab', 'hans', 'cyrl', 'deva']));
     final vms = await pumpReal(tester, const Size(1280, 720), s);
     final pc = vms.practice as PracticeController;
 
@@ -60,8 +60,9 @@ void main() {
     expect(await brushForScript('hans'), isA<PointedBrush>());
     expect(await brushForScript('cyrl'), isA<MonolineBrush>());
 
-    await s.voteStyle('cyrl-hand', true);
-    expect(await brushForScript('cyrl'), isA<PressurePenBrush>());
+    expect(await brushForScript('deva'), isA<MonolineBrush>());
+    await s.voteStyle('deva-hand', true);
+    expect(await brushForScript('deva'), isA<PressurePenBrush>());
   });
 
   test('1.2 em-box alignment, Hangul cellSpace, and proportional demo duration', () {
@@ -107,7 +108,7 @@ void main() {
   test('1.4 per-style PreferenceModel isolation and cursive slant tolerance', () async {
     final s = await testServices(profile: calibratedProfile(targets: const ['arab', 'cyrl']));
     final arabProfile = StyleProfile.forStyle('arab-naskh', 'arab');
-    final cyrlHand = StyleProfile.forStyle('cyrl-hand', 'cyrl');
+    final cyrlHand = StyleProfile.forStyle('cyrl-cursive', 'cyrl');
     final cyrlPrint = StyleProfile.forStyle('cyrl-print', 'cyrl');
 
     expect(cyrlHand.slantSigma, greaterThan(cyrlPrint.slantSigma * 2));
@@ -133,9 +134,9 @@ void main() {
     );
     await s.rateAttempt(1, a, true, styleId: 'arab-naskh', profile: arabProfile);
     expect(s.ratingsByStyle['arab-naskh'], hasLength(1));
-    expect(s.ratingsByStyle['cyrl-hand'], isNull);
+    expect(s.ratingsByStyle['cyrl-cursive'], isNull);
     expect(s.preferenceModels.containsKey('arab-naskh'), isTrue);
-    expect(s.preferenceModels.containsKey('cyrl-hand'), isFalse);
+    expect(s.preferenceModels.containsKey('cyrl-cursive'), isFalse);
   });
 
   testWidgets('1.5 Cover-Write-Compare hides model on pen-down and reveals on commit', (tester) async {

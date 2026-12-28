@@ -140,6 +140,8 @@ class StrokeDemoPainter extends CustomPainter {
     // A word reaches past the em box on both sides, a tail below it.
     final area = box.expandToInclude(Offset.zero & size).inflate(-2);
 
+    final labels = <Rect>[];
+
     for (var i = 0; i < n; i++) {
       final pts = demo.strokes[i];
       if (pts.isEmpty || elapsed <= 0) break;
@@ -176,8 +178,11 @@ class StrokeDemoPainter extends CustomPainter {
         textDirection: TextDirection.ltr,
       )..layout();
       final s = map(pts.first);
-      final lx = (s.dx - tp.width - 2).clamp(area.left, math.max(area.left, area.right - tp.width)).toDouble();
+      // Two strokes from one point: the second number goes to the right.
+      final taken = labels.any((r) => r.overlaps(Offset(s.dx - tp.width - 2, s.dy - tp.height - 2) & tp.size));
+      final lx = (taken ? s.dx + 2 : s.dx - tp.width - 2).clamp(area.left, math.max(area.left, area.right - tp.width)).toDouble();
       final ly = (s.dy - tp.height - 2).clamp(area.top, math.max(area.top, area.bottom - tp.height)).toDouble();
+      labels.add(Offset(lx, ly) & tp.size);
       tp.paint(canvas, Offset(lx, ly));
       tp.dispose();
     }

@@ -58,10 +58,6 @@ Progress stored before this change SHALL belong to the script's first hand and S
 - **WHEN** an older cached version of the app reads a profile that holds second-hand states
 - **THEN** it shows the same first-hand progress as if they were absent
 
-#### Scenario: Practised with the retired Cyrillic style
-- **WHEN** most stored attempts of a Russian letter used the retired "handwritten" style
-- **THEN** the letter stays as it was in print, and its first cursive card is one recall probe which, if legible, places it
-
 ### Requirement: Reading a hand
 Reading a hand SHALL be practised by showing a letter or word in that hand and asking the learner to write it in a hand they already write, with no model of the answer shown. A legible answer SHALL count as a successful reading review for the hand shown. "I can't read it" SHALL show the answer and count as a failed reading review. An illegible answer SHALL NOT be counted as a reading review. Reading cards SHALL be words wherever the learner's letters allow.
 
@@ -141,15 +137,11 @@ While the first hand has letters not yet acquired, second-hand cards SHALL be at
 - **THEN** no further cursive letter opens, and cursive letters already learning go on
 
 ### Requirement: Hands are mixed in review
-Due reviews of both hands SHALL be mixed by due date and SHALL NOT run as one block per hand. The same letter SHALL NOT be asked in two hands within 3 cards, except on the side-by-side card. A legible review of a same-class letter in either hand SHALL refresh a due review of it in the other hand without moving its ladder. Look-alike letters of one hand SHALL get contrast cards once both are acquired in that hand.
+Due reviews of both hands SHALL be mixed by due date and SHALL NOT run as one block per hand. The same letter SHALL NOT be asked in two hands within 3 cards, except on the side-by-side card. A legible review of a same-class letter in either hand SHALL refresh a due review of it in the other hand without moving its ladder.
 
 #### Scenario: Mixed reviews
 - **WHEN** four print reviews and four cursive reviews are due
 - **THEN** they come in due-date order across both hands
-
-#### Scenario: Look-alikes in cursive
-- **WHEN** cursive т and cursive ш are both acquired
-- **THEN** a contrast pair asks for them on neighbouring cards
 
 ### Requirement: Words and hands
 A word SHALL be asked in a hand only when all its letters are acquired in that hand. Once a word can be asked in the second hand, it SHALL be asked there 3 times out of 4 and in the first hand 1 time out of 4, unless the learner chose otherwise. In a hand that joins, a word's first card in that hand SHALL be a trace and its second a copy. Writing a word SHALL give soft credit to its letters in the hand it was written in.
@@ -178,11 +170,11 @@ The learner SHALL be able to switch the hand of the current card. Before the che
 - **THEN** the card becomes that letter's first cursive card, at copy with both shapes shown
 
 ### Requirement: Switching hand after the check
-After the check, the attempt SHALL stay recorded in the hand it was judged in, and a switch SHALL apply from the next card. A switch SHALL NOT change any stored score, state or due date of either hand.
+After the check, the attempt SHALL stay recorded in the hand it was judged in, and the tag SHALL NOT switch until the next card. A switch SHALL NOT change any stored score, state or due date of either hand.
 
 #### Scenario: Switch after the verdict
-- **WHEN** the learner switches after a print д was checked
-- **THEN** that attempt stays a print attempt and the next card may be in cursive
+- **WHEN** the learner taps the tag after a print д was checked
+- **THEN** nothing changes, and the next card can be switched
 
 #### Scenario: Scores untouched
 - **WHEN** the learner switches hand ten times in a session without writing
@@ -194,10 +186,6 @@ When the grader reports a legible letter in a hand other than the one asked, not
 #### Scenario: Cursive where print was asked
 - **WHEN** a print card for т is answered with a clear cursive т
 - **THEN** print т is neither passed nor failed, and its schedule is unchanged
-
-#### Scenario: A word with mixed hands
-- **WHEN** every letter of a cursive word is legible and two of them are in print
-- **THEN** the word counts as written, those two letters get no cursive credit, and the card names them
 
 ### Requirement: The other hand is named kindly
 A card answered in another hand SHALL say so in one sentence that names the letter as right, show the model of the hand asked and offer one retry. It SHALL NOT use the error tone. The card SHALL return after at least 3 cards and at most once more in the session.
@@ -219,25 +207,25 @@ While a script has more than one open hand, every card for it SHALL show the han
 
 #### Scenario: The hand changes
 - **WHEN** a cursive card follows a print card of the same script
-- **THEN** the tag is underlined on that card
+- **THEN** the tag is highlighted on that card
 
 #### Scenario: Recall
 - **WHEN** a recall card for cursive т is shown
 - **THEN** the tag's sample letters do not include т
 
-### Requirement: Hand picker
-Tapping the hand tag SHALL open a list of the script's hands, each with its name, a sample and its status (learning, not started or paused), and SHALL offer "ask this card in" and "write words in". The Alphabets page SHALL let the learner pause and resume a hand and choose its model. Pausing a hand SHALL keep its progress.
+### Requirement: Choosing the hands
+One tap on the hand tag SHALL ask the open card in the other hand. The Alphabets page SHALL show both hands of a script with a sample, how many letters of the second are known or when it starts, and SHALL offer: both with words mostly in the second, both with words mostly in the first, and only the first for now. Pausing a hand SHALL keep its progress.
 
 #### Scenario: Pause cursive
 - **WHEN** the learner pauses Hebrew cursive
 - **THEN** no cursive card is issued, block goes on, and cursive progress is still there when it is resumed
 
 #### Scenario: Words in print
-- **WHEN** the learner chooses "write words in print"
+- **WHEN** the learner chooses "both, words mostly in print"
 - **THEN** words are asked in print 3 times out of 4
 
 ### Requirement: Progress shown per hand
-The Progress page SHALL show, for a script with more than one open hand, one line per hand with letters written and letters read. The script's own totals SHALL stay those of the first hand.
+The Progress page SHALL show, for a script with more than one open hand, one line per hand with the letters written in it. The script's own totals SHALL stay those of the first hand.
 
 #### Scenario: Two hands
 - **WHEN** a learner has 22 block letters and 9 cursive letters acquired

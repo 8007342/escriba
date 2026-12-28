@@ -92,6 +92,36 @@ void main() {
   testWidgets('tablet run so far', (t) => shot(t, tablet, 'tablet-landscape-run-sofar', write: true, tab: 'practice-sofar'));
   testWidgets('phone run so far', (t) => shot(t, phone, 'phone-portrait-run-sofar', write: true, tab: 'practice-sofar'));
 
+  // Two hands of one script: a cursive letter beside its print, a word to
+  // read, and the choices on the Alphabets page.
+  Future<void> hands(WidgetTester tester, Size size, String name, String script, bool Function(learning.Card) want,
+      {String? tab}) async {
+    final s = await testServices(grader: FakeGrader(), profile: calibratedProfile(targets: [script]));
+    final hand = s.handSpec(script)!;
+    for (final it in s.itemsFor(script)) {
+      for (final key in [it.stateKey, if (!'дтлш'.contains(s.catalog.item(it.id)!.glyph)) hand.keyOf(it.stateKey)]) {
+        await s.saveState(learning.ItemState.placed(key, DateTime.now().subtract(const Duration(hours: 3)),
+            score: 0.9, scheduler: learning.ReviewScheduler(enableFuzzing: false)));
+      }
+    }
+    final p = (await pumpReal(tester, size, s)).practice as PracticeController;
+    for (var i = 0; i < 29 && !want(p.plannerCard!); i++) {
+      // ignore: invalid_use_of_visible_for_testing_member
+      p.recordForTest(p.plannerCard!, legible: true);
+    }
+    await tester.pump(const Duration(milliseconds: 100));
+    if (tab != null) {
+      await tester.tap(find.byKey(Key('tab-$tab')));
+      await finishFlip(tester);
+    }
+    await expectLater(find.byType(EscribaApp), matchesGoldenFile('../../docs/ux/$name.png'));
+    s.dispose();
+  }
+
+  testWidgets('phone cursive letter', (t) => hands(t, phone, 'phone-portrait-cursive-letter', 'cyrl', (c) => c.hand != null && !c.isWord));
+  testWidgets('phone cursive reading', (t) => hands(t, phone, 'phone-portrait-cursive-reading', 'hebr', (c) => c.reads != null));
+  testWidgets('tablet hands', (t) => hands(t, tablet, 'tablet-landscape-hands', 'hebr', (c) => true, tab: 'alphabets'));
+
   // Arabic words: tails and dots below the line, the box on the left, the
   // small actions right under it.
   Future<void> arabic(WidgetTester tester, Size size, String name, String text,

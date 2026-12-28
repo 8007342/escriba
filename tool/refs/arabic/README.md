@@ -1,4 +1,8 @@
-# Arabic reference strokes
+# Fitted reference strokes: Arabic, and print
+
+Two tools share `src/lib.rs` (drawing, thinning, walking the centreline): `arabic-refs` (the default, below) and `print-refs` for printed Latin, Cyrillic and Devanagari, described in `../print/README.md`.
+
+## Arabic
 
 Writes `assets/refs/arab/` from the researched stroke order and the model font.
 

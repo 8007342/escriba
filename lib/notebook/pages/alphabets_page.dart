@@ -74,9 +74,12 @@ class AlphabetsPage extends StatelessWidget {
           ),
           const BlankLine(),
           if (vm.hands != null) ..._hands(context, script.name, vm.hands!),
-          Heading('${script.name} in other hands', highlight: NotebookPalette.purple),
-          const PencilLine('thumbs up the hand you want as your model'),
-          for (final st in vm.styles) _styleRow(context, st),
+          // Two hands and one model of the first: nothing to choose by thumb.
+          if (vm.hands == null || vm.styles.length > 1) ...[
+            Heading('${script.name} in other hands', highlight: NotebookPalette.purple),
+            const PencilLine('thumbs up the hand you want as your model'),
+            for (final st in vm.styles) _styleRow(context, st),
+          ],
         ];
         final grid = <Widget>[
           Heading('${script.name}  ${script.nativeName}', highlight: masteryColor(MasteryState.acquired)),

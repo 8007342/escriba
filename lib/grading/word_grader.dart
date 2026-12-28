@@ -10,6 +10,7 @@ import 'hands.dart';
 import 'highlight.dart';
 import 'input.dart';
 import 'neural_recognizer.dart';
+import 'reference_mask.dart' show ReferenceMask;
 import 'pipeline.dart';
 import 'ref_strokes.dart';
 import 'render/reference_renderer.dart';
@@ -277,7 +278,7 @@ class WordGrader {
       split: split,
       letters: [
         for (final (i, c) in chars.indexed)
-          pipeline.run(
+          _thin(targets[i], pipeline.run(
             strokes: [for (final k in split.groups[i]) strokes[k]],
             frame: split.frames[i],
             target: await renderer.render(c, style, split.frames[i], styleKey: styleKey),
@@ -287,9 +288,22 @@ class WordGrader {
                   await renderer.render(o, style, split.frames[i], styleKey: styleKey),
             ],
             profile: profile,
-          ),
+          )),
       ],
     );
+  }
+
+  /// A letter that is hardly more than a stem (i í l) loses much of its match
+  /// to the smallest slant: written right it reaches 0.58 to 0.70, where the
+  /// others reach 0.9. Only its shape may be off for it to count: not its
+  /// parts, nor a letter it resembles more.
+  static const _thinMatch = 0.56, _thinAspect = 0.32;
+
+  static Assessment _thin(ReferenceMask model, Assessment a) {
+    final b = model.skeletonBounds;
+    if (a.legible || b == null || b.width > _thinAspect * b.height) return a;
+    if (a.confusedWith != null || a.scores.match < _thinMatch || a.feedbackKeys.any((k) => k != FeedbackKeys.shape)) return a;
+    return Assessment(legible: true, scores: a.scores, feedbackKeys: const [], beauty: a.beauty);
   }
 
   /// Match from which a letter found in a word surely is that letter's
