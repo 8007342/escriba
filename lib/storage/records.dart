@@ -57,10 +57,12 @@ class Profile {
 
   final int schemaVersion;
 
-  /// Reference language codes (en, fr, es).
+  /// BCP 47 tags of the languages the learner understands: any row of the
+  /// language table. Tags the catalog does not know are kept and ignored.
   final List<String> knownLanguages;
 
-  /// Catalog script ids (arab, hans, hant, cyrl, jpan, hebr, deva).
+  /// Track ids being learned (arab, hans, hant, cyrl, jpan, hebr, deva,
+  /// hang, latn-en, latn-fr, latn-es). Unknown ids are kept and ignored.
   final List<String> targetScripts;
   final AgeBand ageBand;
 

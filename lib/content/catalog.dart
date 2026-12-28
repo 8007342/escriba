@@ -2,6 +2,7 @@
 library;
 
 import 'enrichment.dart';
+import 'language.dart';
 import 'model.dart';
 import 'pack_parser.dart';
 
@@ -23,12 +24,24 @@ class CatalogException implements Exception {
 }
 
 class Catalog {
-  Catalog._(this.packs, this.domains, this.enrichment, this._items, this._alias, this._scripts, this._groups);
+  Catalog._(this.packs, this.domains, this.enrichment, this.languages, this._languagesAttribution, this._items,
+      this._alias, this._scripts, this._groups) {
+    _buildTracks();
+  }
 
   /// Builds the catalog. Items sharing a canonical id across packs (D8) are
   /// merged into one item. Throws [CatalogException] on duplicate ids or
   /// unresolved references.
-  factory Catalog.fromPacks(List<ContentPack> packs, {DomainsPack? domains, EnrichmentPack enrichment = EnrichmentPack.empty}) {
+  ///
+  /// [languages] is the language table; without it every target script is a
+  /// track of its own.
+  factory Catalog.fromPacks(
+    List<ContentPack> packs, {
+    DomainsPack? domains,
+    EnrichmentPack enrichment = EnrichmentPack.empty,
+    List<Language> languages = const [],
+    Attribution? languagesAttribution,
+  }) {
     final items = <String, Item>{};
     final alias = <String, String>{};
     final scripts = <String, Script>{};
@@ -91,14 +104,18 @@ class Catalog {
       check(it.anchors.shapeItem, 'anchors.shapeItem');
       check(it.anchors.soundItem, 'anchors.soundItem');
     }
-    return Catalog._(List.unmodifiable(packs), domains, enrichment, items, alias, scripts, groups);
+    return Catalog._(List.unmodifiable(packs), domains, enrichment, List.unmodifiable(languages), languagesAttribution,
+        items, alias, scripts, groups);
   }
 
   /// Loads a catalog through [read], which returns the text of a file below
   /// the content directory (e.g. `index.json`, `arab.json`). Pure: the
   /// Flutter loader passes `rootBundle.loadString`, tests pass `dart:io`.
   static Future<Catalog> load(Future<String> Function(String file) read) async {
-    final index = parsePackIndex(await read('index.json'));
+    final indexText = await read('index.json');
+    final index = parsePackIndex(indexText);
+    final languagesFile = languagesFileOf(indexText);
+    final languagesText = languagesFile == null ? null : await read(languagesFile);
     final packs = <ContentPack>[];
     DomainsPack? domains;
     EnrichmentPack enrichment = EnrichmentPack.empty;
@@ -119,12 +136,85 @@ class Catalog {
         // Optional in minimal test catalogs.
       }
     }
-    return Catalog.fromPacks(packs, domains: domains, enrichment: enrichment);
+    return Catalog.fromPacks(
+      packs,
+      domains: domains,
+      enrichment: enrichment,
+      languages: languagesText == null ? const [] : parseLanguages(languagesText, label: languagesFile!),
+      languagesAttribution: languagesText == null ? null : parseLanguagesAttribution(languagesText, label: languagesFile!),
+    );
   }
+
+  void _buildTracks() {
+    for (final l in languages) {
+      final own = [for (final p in packs) if (l.packIds.contains(p.id)) p];
+      if (own.length != l.packIds.length) throw CatalogException('language ${l.tag}: unknown pack in ${l.packIds}');
+      final s = _scripts[l.trackId];
+      _tracks[l.trackId] = Track(
+        id: l.trackId,
+        // A Latin track goes by its language: "French", not "Latin".
+        name: s?.name ?? l.names,
+        nativeName: s?.nativeName ?? l.ownName,
+        direction: l.direction,
+        packIds: l.packIds,
+        iso15924: [for (final p in own) p.script],
+        writingSystem: l.writingSystem,
+        language: l,
+      );
+    }
+    if (languages.isEmpty) {
+      for (final s in targetScripts) {
+        _tracks[s.id] = Track(
+          id: s.id,
+          name: s.name,
+          nativeName: s.nativeName,
+          direction: s.direction,
+          packIds: s.packIds,
+          iso15924: s.iso15924,
+          writingSystem: s.id == 'hans' || s.id == 'hant' ? 'hani' : s.id,
+        );
+      }
+    }
+    for (final t in _tracks.values) {
+      if (!t.sharesPack) continue;
+      final lang = t.language!.tag;
+      final byId = <String, Item>{};
+      for (final pid in t.packIds) {
+        for (final it in itemsForPack(pid)) {
+          if (it.usedIn(lang)) byId[it.id] = it.forLanguage(lang);
+        }
+      }
+      _trackItems[t.id] = byId;
+      for (final it in byId.values) {
+        _byTrackItemId[trackItemId(t.id, it)] = it;
+      }
+      _groups[t.id] = [
+        for (final pid in t.packIds)
+          for (final g in pack(pid)!.teachingGroups)
+            if (g.itemIds.any(byId.containsKey))
+              TeachingGroup(id: g.id, label: g.label, packId: g.packId, itemIds: [
+                for (final id in g.itemIds) if (byId.containsKey(id)) id,
+              ]),
+      ];
+    }
+  }
+
+  /// The id of [item] on a track that shares its pack: `latn-fr.e_acute`.
+  static String trackItemId(String trackId, Item item) => '$trackId${item.id.substring(item.id.indexOf('.'))}';
 
   final List<ContentPack> packs;
   final DomainsPack? domains;
   final EnrichmentPack enrichment;
+
+  /// The languages the learner can tick, in table order (empty in minimal
+  /// test catalogs).
+  final List<Language> languages;
+  final Attribution? _languagesAttribution;
+  final Map<String, Track> _tracks = {};
+
+  /// Letters of the tracks that share a pack, by canonical id.
+  final Map<String, Map<String, Item>> _trackItems = {};
+  final Map<String, Item> _byTrackItemId = {};
   final Map<String, Item> _items;
   final Map<String, String> _alias;
   final Map<String, Script> _scripts;
@@ -134,6 +224,27 @@ class Catalog {
   List<Script> get scripts => List.unmodifiable(_scripts.values);
 
   Script? script(String id) => _scripts[id];
+
+  /// Every track that can be practised, in language order.
+  List<Track> get tracks => List.unmodifiable(_tracks.values);
+
+  /// The track with [id] (`arab`, `latn-fr`), or null when unknown.
+  Track? track(String id) => _tracks[id];
+
+  /// What a card's "script id" names: a track, or a catalog script that is
+  /// no track (`latn`, the reference letters).
+  Script? trackOrScript(String id) => track(id) ?? script(id);
+
+  /// The language with BCP 47 [tag], or null when unknown.
+  Language? language(String tag) {
+    for (final l in languages) {
+      if (l.tag == tag) return l;
+    }
+    return null;
+  }
+
+  /// The track that practises the language [tag].
+  Track? trackOf(String tag) => _tracks[language(tag)?.trackId];
 
   /// Reference scripts (Latin).
   List<Script> get referenceScripts => [for (final s in _scripts.values) if (s.role == PackRole.reference) s];
@@ -156,15 +267,19 @@ class Catalog {
 
   /// Looks an item up by canonical id or pack-local id
   /// (`han.u4eba`, `hans.u4eba` and `hant.u4eba` give the same item).
-  Item? item(String id) => _items[id] ?? _items[_alias[id]];
+  /// A track id (`latn-fr.c`) gives the letter as that language uses it.
+  Item? item(String id) => _items[id] ?? _items[_alias[id]] ?? _byTrackItemId[id];
 
   /// Canonical id for any known id, or null.
-  String? canonicalId(String id) => _items.containsKey(id) ? id : _alias[id];
+  String? canonicalId(String id) => _items.containsKey(id) ? id : _alias[id] ?? _byTrackItemId[id]?.id;
 
   Iterable<Item> get allItems => _items.values;
 
-  /// Items of a script in teaching order (pack order, then item order).
+  /// Items of a script or track in teaching order (pack order, then item
+  /// order). A Latin track gives the letters of its language only.
   List<Item> itemsForScript(String scriptId) {
+    final shared = _trackItems[scriptId];
+    if (shared != null) return List.unmodifiable(shared.values);
     final s = _scripts[scriptId];
     if (s == null) return const [];
     final out = <Item>[];
@@ -186,7 +301,7 @@ class Catalog {
     return list;
   }
 
-  /// Teaching groups of a script (all its packs, in order).
+  /// Teaching groups of a script or track (all its packs, in order).
   List<TeachingGroup> teachingGroups(String scriptId) => List.unmodifiable(_groups[scriptId] ?? const []);
 
   TeachingGroup? teachingGroup(String id) {
@@ -223,5 +338,6 @@ class Catalog {
   List<Attribution> get attributions => [
         for (final p in packs) p.attribution,
         if (domains != null) domains!.attribution,
+        ?_languagesAttribution,
       ];
 }

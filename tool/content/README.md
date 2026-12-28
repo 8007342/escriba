@@ -5,6 +5,9 @@ into the bundled content packs (schema v1) in `assets/content/`:
 
 - one pack per script: `latin`, `cyrl-ru`, `arab`, `hans`, `hant`, `hira`, `kana`, `jpan-kanji`, `hebr`, `deva-hi`, `hang-ko`;
 - `domains.json` (interest domains and short words);
+- `languages.json` (the rows of the Languages page: names from Unicode CLDR, the
+  track each language is practised in, speech locales). Its seed is built by
+  `docs/research/content-seed/gen/languages.lua`;
 - `index.json` (the list of packs the app loads).
 
 ## Run
@@ -12,7 +15,8 @@ into the bundled content packs (schema v1) in `assets/content/`:
 From the repository root (Lua 5.4, no extra rocks; `json.lua` sits next to the script):
 
 ```bash
-lua tool/content/normalize.lua            # rebuild assets/content/
+lua tool/content/normalize.lua            # rebuild assets/content/ ...
+lua tool/content/enrich_v2.lua            # ... and add the schema v2 enrichment
 lua tool/content/normalize.lua --check    # validate only, write nothing
 lua tool/content/normalize.lua --seed DIR --out DIR
 ```

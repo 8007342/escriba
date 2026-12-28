@@ -103,6 +103,7 @@ class TargetGlyphView {
     required this.exampleWord,
     required this.exampleTransliteration,
     required this.exampleMeaning,
+    this.recallHint = '',
     this.direction = TextDirection.ltr,
     this.modelFontFamily,
     this.squareCell = false,
@@ -128,6 +129,10 @@ class TargetGlyphView {
   final String exampleTransliteration;
   final String exampleMeaning;
 
+  /// Shown while the model is hidden, beside the "?": the example word with
+  /// a gap for the letter ("_ibou").
+  final String recallHint;
+
   /// RTL for Arabic and Hebrew: the writing slot runs right to left.
   final TextDirection direction;
 
@@ -144,7 +149,9 @@ class TargetGlyphView {
 }
 
 /// How much of the known-script reference is shown in the prompt.
-enum KnownReferenceMode { full, subtle, hidden }
+/// `none`: there is no such reference (the target is written in the known
+/// script itself), so not even a hint is offered.
+enum KnownReferenceMode { full, subtle, hidden, none }
 
 /// Single-letter completion audio mode.
 enum LetterAudioMode { words, sound, off }
@@ -355,6 +362,7 @@ class PromptCardView {
     this.knownScriptName = 'Latin',
     this.isWord = false,
     this.isProbe = false,
+    this.isClaim = false,
     this.isDictation = false,
     this.hidesTransliteration = false,
     this.showKnownSlot = false,
@@ -378,6 +386,10 @@ class PromptCardView {
   /// A placement or probe-first card: written unaided, with "I don't know
   /// this one" offered.
   final bool isProbe;
+
+  /// The learner said "I know this": the page waits for them and does not
+  /// give the model away after a pause.
+  final bool isClaim;
 
   /// Audio-only dictation recall card: plays spoken word/sound on show, hides
   /// both target glyph and transliteration, and offers replay + meaning gloss.
@@ -838,6 +850,17 @@ abstract interface class PracticeViewModel implements Listenable {
   /// True after the learner taps "hint" on a card whose known-script reference is hidden.
   bool get hintRevealed;
 
+  /// Whether the card offers "I know this" and "not now" (its item is not
+  /// acquired yet).
+  bool get canSkip;
+
+  /// "I know this": the card becomes one recall. Written legibly, the item
+  /// counts as known; otherwise it is learned as usual.
+  void claimKnown();
+
+  /// "Not now": another card; this item stays away for the session.
+  void notNow();
+
   /// A revealed model cannot count as unaided recall.
   void markModelRevealed();
 
@@ -959,27 +982,39 @@ abstract interface class PracticeViewModel implements Listenable {
 
 // --------------------------------------------------------------- languages
 
+/// One row of the languages table.
 @immutable
-class LanguageOption {
-  const LanguageOption({
-    required this.id,
-    required this.nativeName,
-    required this.englishName,
+class LanguageRow {
+  const LanguageRow({
+    required this.tag,
+    required this.ownName,
+    required this.name,
     required this.scriptCode,
-    required this.selected,
     this.direction = TextDirection.ltr,
+    this.understood = false,
+    this.learning = false,
+    this.canUnderstand = true,
+    this.note,
   });
 
-  /// BCP 47 for known languages ('en'), or a target-script key ('ar',
-  /// 'zh-Hans', 'ru', ...) for targets.
-  final String id;
+  /// BCP 47 tag ('en', 'zh-Hans').
+  final String tag;
 
-  /// e.g. "Русский", "简体中文".
-  final String nativeName;
-  final String englishName;
+  /// The language's name in itself ("Русский", "简体中文").
+  final String ownName;
+
+  /// Its name in the first language the learner understands.
+  final String name;
+
+  /// Script of [ownName], ISO 15924.
   final String scriptCode;
-  final bool selected;
   final TextDirection direction;
+  final bool understood;
+  final bool learning;
+
+  /// Whether "I understand" can be ticked here; [note] says why not.
+  final bool canUnderstand;
+  final String? note;
 }
 
 @immutable
@@ -993,18 +1028,20 @@ class InterestOption {
 }
 
 abstract interface class LanguagesViewModel implements Listenable {
-  /// "I know:" (reference languages). Defaults: en, fr, es.
-  List<LanguageOption> get known;
-
-  /// "I'm learning:" (target scripts). Deselecting keeps progress.
-  List<LanguageOption> get learning;
+  /// The table "I understand | Language | I'm learning", in a fixed order.
+  List<LanguageRow> get rows;
 
   /// Topic domains (generic and hobby).
   List<InterestOption> get interests;
 
-  void setKnown(String id, bool selected);
-  void setLearning(String id, bool selected);
-  void selectAllLanguages();
+  /// Explanations come in the languages understood. One always stays ticked.
+  void setUnderstood(String tag, bool on);
+
+  /// Unticking pauses the language: its progress is kept.
+  void setLearning(String tag, bool on);
+
+  /// Ticks "I'm learning" on every language not understood yet.
+  void learnAllLanguages();
   void selectAllTopics();
   void setInterest(String id, bool selected);
 }

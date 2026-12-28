@@ -161,7 +161,8 @@ void main() {
       expect(news.take(4).every((e) => e.$2.length < 4), isTrue);
       expect(news.length, greaterThan(4), reason: 'batches chain within a session');
       expect(news[4].$2, isEmpty, reason: 'the second batch waits until the first is acquired');
-      expect(news.length, lessThanOrEqualTo(config.sessionNewItemsAdult));
+      expect(news.length, lessThanOrEqualTo(p.sessionNewItems));
+      expect(p.sessionNewItems, lessThanOrEqualTo(config.sessionNewItemsCeilingAdult));
     });
 
     test('children: batches of 2, at most 4 new items per session', () {

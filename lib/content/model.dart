@@ -191,6 +191,8 @@ class Item {
     this.translitSystems = const {},
     this.sound,
     this.tts = TtsCue.empty,
+    this.languages = const [],
+    this.ttsByLang = const {},
     this.anchors = Anchors.empty,
     this.falseFriendOf,
     this.finalFormOf,
@@ -238,6 +240,13 @@ class Item {
   /// IPA or sound description.
   final String? sound;
   final TtsCue tts;
+
+  /// Languages that write this letter, when the pack serves several (empty:
+  /// all of them).
+  final List<String> languages;
+
+  /// Speech cues per language of a pack that serves several.
+  final Map<String, TtsCue> ttsByLang;
   final Anchors anchors;
   final String? falseFriendOf;
   final String? finalFormOf;
@@ -268,6 +277,16 @@ class Item {
 
   bool get isShared => scriptIds.length > 1;
 
+  /// Whether [lang] writes this letter.
+  bool usedIn(String lang) => languages.isEmpty || languages.contains(lang);
+
+  /// The letter as [lang] uses it: its speech cue, name and example words.
+  Item forLanguage(String lang) => _copy(
+        names: names[lang] == null ? names : {lang: names[lang]!, ...names},
+        tts: ttsByLang[lang] ?? tts,
+        examples: [for (final e in examples) if (e.lang == null || e.lang == lang) e],
+      );
+
   /// Arabic positional form (isolated, initial, medial, final), if any.
   String? positionalForm(String position) => forms[position];
 
@@ -278,21 +297,38 @@ class Item {
   List<Example> examplesFor(String? script) =>
       [for (final e in examples) if (e.script == null || script == null || e.script == script) e];
 
-  Item merged(Item other) => Item(
-        id: id,
+  Item merged(Item other) => _copy(
         localIds: {...localIds, ...other.localIds},
         packIds: {...packIds, ...other.packIds},
         scriptIds: {...scriptIds, ...other.scriptIds},
+        tts: tts.isEmpty ? other.tts : tts,
+      );
+
+  Item _copy({
+    Set<String>? localIds,
+    Set<String>? packIds,
+    Set<String>? scriptIds,
+    Map<String, String>? names,
+    TtsCue? tts,
+    List<Example>? examples,
+  }) =>
+      Item(
+        id: id,
+        localIds: localIds ?? this.localIds,
+        packIds: packIds ?? this.packIds,
+        scriptIds: scriptIds ?? this.scriptIds,
         kind: kind,
         glyph: glyph,
         order: order,
         forms: forms,
-        names: names,
+        names: names ?? this.names,
         meanings: meanings,
         translit: translit,
         translitSystems: translitSystems,
         sound: sound,
-        tts: tts.isEmpty ? other.tts : tts,
+        tts: tts ?? this.tts,
+        languages: languages,
+        ttsByLang: ttsByLang,
         anchors: anchors,
         falseFriendOf: falseFriendOf,
         finalFormOf: finalFormOf,
@@ -303,7 +339,7 @@ class Item {
         strokeCounts: strokeCounts,
         extended: extended,
         verify: verify,
-        examples: examples,
+        examples: examples ?? this.examples,
         variants: variants,
         notes: notes,
         extra: extra,

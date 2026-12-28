@@ -1,6 +1,8 @@
 import 'package:escriba/app/adapters.dart';
 import 'package:escriba/app/practice_controller.dart';
+import 'package:escriba/app/services.dart';
 import 'package:escriba/learning/learning.dart' as learning;
+import 'package:escriba/storage/storage.dart';
 import 'package:flutter/widgets.dart' hide Baseline;
 import 'package:flutter_test/flutter_test.dart';
 
@@ -141,6 +143,113 @@ void main() {
       expect(s.states.values.where((x) => x.progress.placed), isNotEmpty, reason: 'placed letters stored');
       expect(p.card!.isWord, isTrue);
       expect(p.card!.target.glyph.runes.length, greaterThan(1));
+    });
+  });
+
+  group('letters the learner already writes', () {
+    Future<(AppServices, PracticeController)> start(List<String> known, List<String> targets, {bool ask = true, AgeBand? age}) async {
+      final s = await testServices(
+        profile: calibratedProfile(targets: targets).copyWith(
+          knownLanguages: known,
+          ageBand: age,
+          settings: {if (ask) 'askPlacement': true},
+        ),
+        placed: false,
+      );
+      return (s, PracticeController(s));
+    }
+
+    /// Writes every probe card with [legible] and returns their number.
+    Future<int> probe(PracticeController p, {required bool legible}) async {
+      var n = 0;
+      while (p.plannerCard!.purpose == learning.CardPurpose.placement) {
+        n++;
+        p.recordForTest(p.plannerCard!, legible: legible);
+        if (n > 8) fail('more than 8 probe cards');
+      }
+      await pumpEventQueue();
+      return n;
+    }
+
+    test('a Spanish speaker learning French is probed, not asked', () async {
+      final (s, p) = await start(['es'], ['latn-fr']);
+      expect(p.placement, isNull);
+      expect(p.plannerCard!.purpose, learning.CardPurpose.placement);
+      expect(p.plannerCard!.isWord, isTrue, reason: 'starts at the words');
+      expect(s.states, isEmpty, reason: 'nothing is acquired on the tick');
+    });
+
+    test('an Arabic speaker learning English is asked', () async {
+      final (_, p) = await start(['ar'], ['latn-en']);
+      expect(p.placement!.scripts.map((x) => x.name), ['الإنجليزية']);
+    });
+
+    test('only the scripts to ask about are listed', () async {
+      final (_, p) = await start(['es'], ['latn-fr', 'cyrl']);
+      expect(p.placement!.scripts.map((x) => x.id), ['cyrl']);
+    });
+
+    test('Spanish to French: é and ü are placed; ç, œ and è are new, taught with a model', () async {
+      final (s, p) = await start(['es'], ['latn-fr']);
+      await probe(p, legible: true);
+      bool acquired(String glyph) =>
+          s.states[s.itemsFor('latn-fr').firstWhere((i) => s.catalog.item(i.id)!.glyph == glyph).stateKey]?.state.isAcquiredOrBetter ?? false;
+      for (final g in ['a', 'z', 'k', 'é', 'ü']) {
+        expect(acquired(g), isTrue, reason: g);
+      }
+      for (final g in ['ç', 'œ', 'è']) {
+        expect(acquired(g), isFalse, reason: g);
+      }
+      final fresh = <String, learning.Assistance>{};
+      for (var i = 0; i < 12; i++) {
+        final c = p.plannerCard!;
+        if (c.isNew && !c.isWord) fresh[s.catalog.item(c.itemId)!.glyph] = c.assistance;
+        p.recordForTest(c, legible: true);
+      }
+      expect(fresh, isNotEmpty);
+      expect(fresh.keys, everyElement(isIn(['à', 'â', 'æ', 'ç', 'è', 'ê', 'ë', 'î', 'ï', 'ô', 'œ', 'ù', 'û', 'ÿ'])));
+      expect(fresh.values.toSet(), {learning.Assistance.trace});
+    });
+
+    test('an English speaker practising English goes on with words', () async {
+      final (s, p) = await start(['en'], ['latn-en']);
+      expect(await probe(p, legible: true), lessThanOrEqualTo(8));
+      expect(s.states.keys.where((k) => k.startsWith('latin.')), hasLength(26));
+      for (var i = 0; i < 6; i++) {
+        final c = p.plannerCard!;
+        expect(c.isWord || !c.isNew, isTrue, reason: '$c');
+        p.recordForTest(c, legible: true);
+      }
+    });
+
+    test('a failed probe teaches from the first letters', () async {
+      final (s, p) = await start(['en'], ['latn-en']);
+      await probe(p, legible: false);
+      expect(s.states.values.where((x) => x.state.isAcquiredOrBetter), isEmpty);
+      expect((p.plannerCard!.isWord, p.plannerCard!.assistance), (false, learning.Assistance.trace));
+      for (var i = 0; i < 20 && !p.plannerCard!.isNew; i++) {
+        p.recordForTest(p.plannerCard!, legible: true);
+      }
+      expect(['c', 'a', 'd', 'g'], contains(s.catalog.item(p.plannerCard!.itemId)!.glyph),
+          reason: 'the first new letter is of the first family');
+    });
+
+    test('French after English offers no base letter as new', () async {
+      final (s, p) = await start(['en'], ['latn-en']);
+      await probe(p, legible: true);
+      await s.updateProfile(s.profile.copyWith(targetScripts: ['latn-en', 'latn-fr']));
+      for (var i = 0; i < 30 && p.plannerCard != null; i++) {
+        final c = p.plannerCard!;
+        if (c.isNew && !c.isWord) {
+          expect('abcdefghijklmnopqrstuvwxyz', isNot(contains(s.catalog.item(c.itemId)!.glyph)));
+        }
+        p.recordForTest(c, legible: true);
+      }
+    });
+
+    test('children start guided', () async {
+      final (_, p) = await start(['en'], ['latn-en'], age: AgeBand.child);
+      expect(p.plannerCard!.assistance, learning.Assistance.trace);
     });
   });
 

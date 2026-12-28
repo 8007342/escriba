@@ -35,7 +35,8 @@ void main() {
     });
 
     test('every pack declares a licence and a source', () {
-      expect(catalog.attributions, hasLength(catalog.packs.length + 1));
+      // The script packs, the domains and the language names.
+      expect(catalog.attributions, hasLength(catalog.packs.length + 2));
       for (final a in catalog.attributions) {
         expect(a.licenses, isNotEmpty, reason: a.packId);
         expect(a.sources, isNotEmpty, reason: a.packId);

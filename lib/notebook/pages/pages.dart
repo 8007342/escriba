@@ -21,6 +21,7 @@ class SectionPage extends StatelessWidget {
     required this.viewModels,
     this.practiceLeaf = PracticeLeaf.now,
     this.onPracticeLeaf,
+    this.onSection,
   });
 
   final Section section;
@@ -33,16 +34,20 @@ class SectionPage extends StatelessWidget {
   /// Practice: turns to another of the run's pages.
   final ValueChanged<PracticeLeaf>? onPracticeLeaf;
 
+  /// Turns to another section.
+  final ValueChanged<Section>? onSection;
+
   @override
   Widget build(BuildContext context) {
     final vm = viewModels;
+    final toLanguages = onSection == null ? null : () => onSection!(Section.languages);
     return switch (section) {
       Section.practice => switch (practiceLeaf) {
-        PracticeLeaf.now => PracticePage(vm: vm.practice, side: side),
+        PracticeLeaf.now => PracticePage(vm: vm.practice, side: side, onLanguages: toLanguages),
         PracticeLeaf.start => RunStartPage(vm: vm.practice, side: side, onLeaf: onPracticeLeaf),
         PracticeLeaf.overview => RunOverviewPage(vm: vm.practice, side: side, onLeaf: onPracticeLeaf),
       },
-      Section.alphabets => AlphabetsPage(vm: vm.alphabets, side: side),
+      Section.alphabets => AlphabetsPage(vm: vm.alphabets, side: side, onLanguages: toLanguages),
       Section.languages => LanguagesPage(vm: vm.languages, side: side),
       Section.progress => ProgressPage(vm: vm.progress, side: side),
       Section.settings => SettingsPage(vm: vm.settings, side: side),

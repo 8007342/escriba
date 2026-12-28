@@ -1,5 +1,6 @@
 {
   "schema": 1,
+  "languages": "languages.json",
   "packs": [
     {
       "id": "latin",

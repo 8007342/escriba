@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 2,
+  "knownLanguages": ["fr"],
+  "targetScripts": ["hebr"],
+  "ageBand": "child",
+  "baseline": {
+    "lettersPerMinute": 12,
+    "secondsPerStroke": 2.5
+  },
+  "interests": [],
+  "settings": {}
+}

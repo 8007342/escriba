@@ -310,8 +310,11 @@ MasteryProgress replayMastery(Iterable<AttemptRecord> history,
 /// - **Quick** items (words, single strokes): one legible trace, then one
 ///   copy, then recall; [PacingConfig.quickRecallsToAcquire] legible recalls,
 ///   1 interleaved, acquire them.
+/// - **Cruising** adults: any item is acquired after
+///   [PacingConfig.cruisingRecallsToAcquire] legible recalls,
+///   [PacingConfig.cruisingInterleavedRecalls] of them interleaved.
 MasteryProgress stepMastery(MasteryProgress p, AttemptRecord r,
-    {PacingConfig config = const PacingConfig(), int rungSkip = 0, bool quick = false}) {
+    {PacingConfig config = const PacingConfig(), int rungSkip = 0, bool quick = false, bool cruising = false}) {
   if (r.level == Assistance.free) {
     return p.copyWith(
         attempts: p.attempts + 1,
@@ -394,7 +397,7 @@ MasteryProgress stepMastery(MasteryProgress p, AttemptRecord r,
             : p.copyWith(coverWriteCompares: c);
       }
     case Assistance.recall:
-      p = _stepRecall(p, r, atLevel, config, quick);
+      p = _stepRecall(p, r, atLevel, config, quick, cruising);
     case Assistance.free:
       break;
   }
@@ -402,7 +405,7 @@ MasteryProgress stepMastery(MasteryProgress p, AttemptRecord r,
 }
 
 MasteryProgress _stepRecall(
-    MasteryProgress p, AttemptRecord r, bool atLevel, PacingConfig config, bool quick) {
+    MasteryProgress p, AttemptRecord r, bool atLevel, PacingConfig config, bool quick, bool cruising) {
   if (p.fastTrack && p.state == MasteryState.learning && atLevel) {
     if (!r.legible) {
       // "I don't know" or illegible: back to the ordinary ladder.
@@ -477,8 +480,12 @@ MasteryProgress _stepRecall(
     final interleaved = p.interleavedRecalls +
         ((r.gap ?? 0) >= config.interleaveMinGap ? 1 : 0);
     p = p.copyWith(recalls: recalls, interleavedRecalls: interleaved);
-    if (recalls >= (quick ? config.quickRecallsToAcquire : config.recallsToAcquire) &&
-        interleaved >= (quick ? 1 : config.interleavedRecallsToAcquire)) {
+    final (need, apart) = cruising
+        ? (config.cruisingRecallsToAcquire, config.cruisingInterleavedRecalls)
+        : quick
+        ? (config.quickRecallsToAcquire, 1)
+        : (config.recallsToAcquire, config.interleavedRecallsToAcquire);
+    if (recalls >= need && interleaved >= apart) {
       p = p.copyWith(state: MasteryState.acquired, acquiredAt: r.at);
     } else {
       return p;

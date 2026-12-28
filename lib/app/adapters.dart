@@ -30,7 +30,7 @@ int strokeCountOf(Item item) =>
 /// The pack-local id of [item] inside [scriptId] (`hans.u4eba` for the
 /// shared `han.u4eba` in `hans`), or the canonical id.
 String localIdIn(Catalog catalog, Item item, String scriptId) {
-  final packs = catalog.script(scriptId)?.packIds ?? const <String>[];
+  final packs = catalog.trackOrScript(scriptId)?.packIds ?? const <String>[];
   for (final l in item.localIds) {
     final prefix = l.contains('.') ? l.substring(0, l.indexOf('.')) : l;
     if (packs.contains(prefix)) return l;
@@ -44,14 +44,34 @@ String localIdIn(Catalog catalog, Item item, String scriptId) {
 /// `hant.u4eba`), with the canonical id as `sharedId`, so both scripts
 /// share one item state. A Traditional item linked to a Simplified
 /// counterpart (學 → 学) becomes its variant.
-List<learning.LearningItem> learningItemsFor(Catalog catalog, String scriptId) {
+///
+/// [understood]: the languages the learner understands. When one of them is
+/// written in the letters of a Latin track, the letters none of them uses
+/// (ç for an English speaker) are marked unfamiliar and come last.
+List<learning.LearningItem> learningItemsFor(
+  Catalog catalog,
+  String scriptId, {
+  List<String> understood = const [],
+}) {
+  // The Latin tracks teach the same letters: one state (`latin.a`), an id
+  // per track (`latn-fr.a`) that looks up the letter as French uses it.
+  final track = catalog.track(scriptId);
+  final ofTrack = track?.sharesPack ?? false;
+  final alphabet = {
+    if (ofTrack)
+      for (final t in understood)
+        if (catalog.language(t)?.writingSystem == track!.writingSystem) t,
+  };
   final groupOf = <String, String>{};
   for (final g in catalog.teachingGroups(scriptId)) {
     for (final id in g.itemIds) {
       groupOf.putIfAbsent(catalog.canonicalId(id) ?? id, () => g.id);
     }
   }
-  final script = catalog.script(scriptId);
+  // The Latin pack lists its letters alphabetically; they are taught by how
+  // the pen moves (the groups), as in school.
+  final taught = ofTrack ? groupOf.keys.toList() : const <String>[];
+  final script = catalog.trackOrScript(scriptId);
   final packOrder = script?.packIds ?? const <String>[];
   final out = <learning.LearningItem>[];
   final items = catalog.itemsForScript(scriptId);
@@ -62,16 +82,24 @@ List<learning.LearningItem> learningItemsFor(Catalog catalog, String scriptId) {
       final base = catalog.item(it.counterpart!);
       if (base != null && base.scriptIds.contains('hans')) variantOf = localIdIn(catalog, base, 'hans');
     }
-    final shared = it.isShared;
+    final unfamiliar = alphabet.isNotEmpty && !alphabet.any(it.usedIn);
+    final group = groupOf[it.id];
     out.add(
       learning.LearningItem(
-        id: shared ? localIdIn(catalog, it, scriptId) : it.id,
-        sharedId: shared ? it.id : null,
+        id: ofTrack
+            ? Catalog.trackItemId(scriptId, it)
+            : it.isShared
+            ? localIdIn(catalog, it, scriptId)
+            : it.id,
+        sharedId: ofTrack || it.isShared ? it.id : null,
         script: scriptId,
         strokeCount: strokeCountOf(it),
         // Multi-pack scripts (jpan: hira, kana, kanji) keep pack order.
-        order: _packIndex(packOrder, it) * 10000 + it.order,
-        teachingGroup: groupOf[it.id],
+        order: ofTrack
+            ? taught.indexOf(it.id) + (unfamiliar ? 1000 : 0)
+            : _packIndex(packOrder, it) * 10000 + it.order,
+        teachingGroup: unfamiliar && group != null ? '$group.unfamiliar' : group,
+        unfamiliar: unfamiliar,
         variantOf: variantOf,
         lookalike: switch (it.anchors.relation) {
           'true_friend' => learning.Lookalike.trueFriend,
@@ -81,7 +109,7 @@ List<learning.LearningItem> learningItemsFor(Catalog catalog, String scriptId) {
       ),
     );
   }
-  return out;
+  return ofTrack ? (out..sort((a, b) => a.order.compareTo(b.order))) : out;
 }
 
 /// The characters a letter is easily taken for, by grading script and as
@@ -143,7 +171,8 @@ class WordEntry {
   /// Its sound in Latin letters (transliteration, pinyin, romaji).
   final String translit;
 
-  /// Meaning per known language.
+  /// Meaning per language; for a topic word also its spellings in the other
+  /// languages of the table.
   final Map<String, String> meanings;
 
   /// TTS-accurate string (Arabic vocalized harakat, Hebrew pointed niqqud,
@@ -199,6 +228,21 @@ List<String>? decomposeHangulSyllable(int rune) {
   'jpan' => (spelling: 'ja', short: 'ja', shortText: ['kana', 'kanji']),
   'hang' => (spelling: 'ko', short: 'ko', shortText: ['text']),
   _ => null,
+};
+
+/// The word to write for a topic meaning in [lang]: "to eat" is written
+/// "eat" and "yarn (wool)" "yarn". Phrases stay phrases, which no Latin track
+/// takes as a word.
+String latinWord(String meaning, String lang) {
+  final s = meaning.replaceAll(RegExp(r'\s*\([^)]*\)'), '').trim();
+  return lang == 'en' && s.startsWith('to ') ? s.substring(3) : s;
+}
+
+/// The meanings of a topic word in every language: the pack's meanings, and
+/// its spellings elsewhere.
+Map<String, String> topicMeanings(DomainWord w) => {
+  ...w.meanings,
+  for (final e in w.spellings.entries) e.key: ?_str(e.value['text']),
 };
 
 String? _str(Object? v) => v is String && v.isNotEmpty ? v : null;
@@ -261,6 +305,7 @@ List<String>? spellWith(String text, Map<String, String> letters, int longest, {
 /// then domain words, cognates and the learner's [interests] first) and the
 /// letters' example words; only words made entirely of the script's letters
 /// (2–7 characters/syllables), shortest first. Ids are `word.<script>.<text>`.
+/// A Latin track writes the topic words as its own language spells them.
 List<WordEntry> wordEntriesFor(
   Catalog catalog,
   String scriptId,
@@ -286,6 +331,8 @@ List<WordEntry> wordEntriesFor(
   final seen = <String>{};
   var source = 0;
   final isHangul = scriptId == 'hang';
+  final track = catalog.track(scriptId);
+  final latin = track != null && track.sharesPack ? track.language!.tag : null;
 
   void add(
     String? text,
@@ -297,7 +344,7 @@ List<WordEntry> wordEntriesFor(
     List<String> cognateOf = const [],
   }) {
     source++;
-    if (text == null || !seen.add(text)) return;
+    if (text == null || latin != null && text.contains(' ') || !seen.add(text)) return;
     final parts = spellWith(text, keyOf, longest, decomposeHangul: isHangul);
     if (parts == null) return;
     final unitCount = isHangul ? text.runes.where((r) => r != 0x20).length : parts.length;
@@ -341,13 +388,39 @@ List<WordEntry> wordEntriesFor(
 
   final keys = _wordKeys(scriptId);
   final d = catalog.domains;
-  if (keys != null && d != null) {
+  // Spellings of the topic words double as meanings of the short words, when
+  // they are the same word and not just written alike (日: fire, day).
+  Map<String, String> alsoTopic(String text, Map<String, String> meaning) {
+    final en = meaning['en'];
+    for (final dom in d?.domains ?? const <Domain>[]) {
+      for (final w in dom.words) {
+        final sp = keys == null ? null : w.spellings[keys.spelling];
+        if (sp != null && w.meanings['en'] == en && (sp['text'] == text || sp['kana'] == text)) {
+          return {...topicMeanings(w), ...meaning};
+        }
+      }
+    }
+    return meaning;
+  }
+
+  if (latin != null && d != null) {
+    final ordered = [...d.domains]..sort((a, b) => (interests.contains(a.id) ? 0 : 1).compareTo(interests.contains(b.id) ? 0 : 1));
+    for (final dom in ordered) {
+      for (final w in dom.words) {
+        final m = w.meanings[latin];
+        if (m == null) continue;
+        add(latinWord(m, latin), null, topicMeanings(w),
+            bonus: interests.contains(dom.id) ? 0 : 5000, domainId: dom.id);
+      }
+    }
+  } else if (keys != null && d != null) {
     for (final w in d.shortWords[keys.short] ?? const <Map<String, Object?>>[]) {
       final meaning = {for (final e in ((w['meaning'] as Map?) ?? const {}).entries) '${e.key}': '${e.value}'};
       final tr = _str(w['translit']) ?? _str(w['romanized']) ?? _str(w['pinyin']) ?? _str(w['romaji']);
       final tts = _str(w['ttsText']) ?? _str(w['vocalized']) ?? _str(w['pointed']) ?? _str(w['stressed']) ?? _str(w['kana']);
       for (final f in keys.shortText) {
-        add(_str(w[f]), tr, meaning, ttsText: tts);
+        final text = _str(w[f]);
+        add(text, tr, text == null ? meaning : alsoTopic(text, meaning), ttsText: tts);
       }
     }
     final ordered = [...d.domains]..sort((a, b) => (interests.contains(a.id) ? 0 : 1).compareTo(interests.contains(b.id) ? 0 : 1));
@@ -358,9 +431,9 @@ List<WordEntry> wordEntriesFor(
         if (sp == null) continue;
         final tr = _str(sp['translit']) ?? _str(sp['romanized']) ?? _str(sp['pinyin']) ?? _str(sp['romaji']);
         final tts = _str(sp['ttsText']) ?? _str(sp['vocalized']) ?? _str(sp['pointed']) ?? _str(sp['stressed']) ?? _str(sp['kana']);
-        add(_str(sp['text']), tr, w.meanings, bonus: bonus, ttsText: tts, domainId: dom.id);
+        add(_str(sp['text']), tr, topicMeanings(w), bonus: bonus, ttsText: tts, domainId: dom.id);
         if (scriptId == 'jpan') {
-          add(_str(sp['kana']), tr, w.meanings, bonus: bonus, ttsText: _str(sp['kana']), domainId: dom.id);
+          add(_str(sp['kana']), tr, topicMeanings(w), bonus: bonus, ttsText: _str(sp['kana']), domainId: dom.id);
         }
       }
     }

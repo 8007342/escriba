@@ -20,10 +20,15 @@ class InkCheckbox extends StatefulWidget {
     this.semanticLabel,
     this.tickColor = NotebookPalette.ink,
     this.enabled = true,
+    this.target,
   });
 
   final bool value;
   final ValueChanged<bool>? onChanged;
+
+  /// The touch area around the centred box (null: just the box). A finger
+  /// dragged up or down from it still scrolls the page.
+  final Size? target;
 
   /// Box side; defaults to 62% of the line spacing.
   final double? size;
@@ -89,22 +94,26 @@ class _InkCheckboxState extends State<InkCheckbox> with SingleTickerProviderStat
     final side = widget.size ?? (m.lineSpacing * 0.62).roundToDouble();
     final seed = stableSeed(widget.seed);
     final boxColor = widget.enabled ? NotebookPalette.ink.withValues(alpha: 0.85) : NotebookPalette.pencil;
+    final box = SizedBox.square(
+      dimension: side,
+      child: AnimatedBuilder(
+        animation: _tick,
+        builder: (context, _) => CustomPaint(
+          painter: _BoxPainter(seed: seed, color: boxColor, tick: _tick.value, tickColor: widget.tickColor),
+        ),
+      ),
+    );
+    final target = widget.target;
     return Semantics(
+      identifier: semanticsIdOf(widget.key),
       checked: widget.value,
       enabled: widget.enabled,
       label: widget.semanticLabel,
       onTap: widget.enabled && widget.onChanged != null ? () => widget.onChanged!(!widget.value) : null,
       child: MarkArea(
         onMark: _onMark,
-        child: SizedBox.square(
-          dimension: side,
-          child: AnimatedBuilder(
-            animation: _tick,
-            builder: (context, _) => CustomPaint(
-              painter: _BoxPainter(seed: seed, color: boxColor, tick: _tick.value, tickColor: widget.tickColor),
-            ),
-          ),
-        ),
+        eager: target == null,
+        child: target == null ? box : SizedBox.fromSize(size: target, child: Center(child: box)),
       ),
     );
   }

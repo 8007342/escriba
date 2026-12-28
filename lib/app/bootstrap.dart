@@ -3,6 +3,7 @@
 library;
 
 import 'dart:async';
+import 'dart:ui' show PlatformDispatcher;
 
 import 'package:material_ui/material_ui.dart';
 
@@ -42,6 +43,7 @@ Future<NotebookViewModels> startEngines({
   GradeFn? grade,
   RefFinder? refs,
   EstimateFn? estimate,
+  String? deviceLanguage,
 }) async {
   installScriptFonts();
   final cat = await (catalog ?? loadBundledCatalog)();
@@ -55,6 +57,7 @@ Future<NotebookViewModels> startEngines({
     grade: grade,
     refs: refs,
     estimate: estimate,
+    deviceLanguage: deviceLanguage ?? PlatformDispatcher.instance.locale.languageCode,
   );
   PaintingBinding.instance.systemFonts.addListener(services.fontsChanged);
   return realViewModels(services);

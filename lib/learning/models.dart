@@ -16,6 +16,7 @@ class LearningItem {
     this.text,
     this.joinedForms = const {},
     this.lookalike = Lookalike.none,
+    this.unfamiliar = false,
   });
 
   /// Unique item id.
@@ -59,6 +60,12 @@ class LearningItem {
   /// Cyrillic letters that look (and sound) like Latin ones are easier;
   /// false friends harder (Elo difficulty prior, placement probe choice).
   final Lookalike lookalike;
+
+  /// A letter no language the learner understands uses, in an alphabet they
+  /// can write (ç for an English speaker): placement never credits it, and it
+  /// is introduced with its model. Such letters form groups of their own,
+  /// after the others.
+  final bool unfamiliar;
 
   /// A word (or phrase) built from glyph items.
   bool get isWord => components.isNotEmpty;

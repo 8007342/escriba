@@ -213,8 +213,12 @@ class ScriptInfo {
       if (i.gradingKey == key && !i.demoOnly) i.refSets,
   ].firstOrNull ?? const [];
 
+  /// Fonts, hands and guides of a track or script. The Latin tracks
+  /// (`latn-en`, `latn-fr`, ...) are named after their writing system and all
+  /// share its entry.
   static ScriptInfo of(String scriptId) =>
       _infos[scriptId] ??
+      (scriptId.startsWith('latn-') ? _infos['latn'] : null) ??
       ScriptInfo(id: scriptId, iso: 'Zyyy', styles: const [ScriptStyle('print', 'print', NotebookFonts.hand)]);
 
   /// Text direction for a catalog direction flag.

@@ -8,6 +8,7 @@ import 'package:flutter/painting.dart';
 
 import '../audio/audio.dart';
 import '../content/catalog.dart';
+import '../content/explain.dart';
 import '../grading/grading.dart';
 import '../learning/learning.dart' as learning;
 import '../storage/storage.dart';
@@ -144,6 +145,7 @@ class AppServices extends ChangeNotifier {
     NeuralRecognizer? neural,
     PwaInstallBridge? pwaInstall,
     DateTime Function()? clock,
+    this.deviceLanguage,
   }) : clock = clock ?? DateTime.now {
     this.speech = speech ?? createPlatformSpeechService();
     speechScheduler = SpeechScheduler(this.speech);
@@ -192,7 +194,8 @@ class AppServices extends ChangeNotifier {
   }
 
   /// Opens [repo] (already opened by the caller or not) and loads the
-  /// learner's state.
+  /// learner's state. [deviceLanguage] is what a first start ticks under
+  /// "I understand" (null: the profile defaults).
   static Future<AppServices> open({
     required Catalog catalog,
     required Repository repo,
@@ -206,6 +209,7 @@ class AppServices extends ChangeNotifier {
     NeuralRecognizer? neural,
     PwaInstallBridge? pwaInstall,
     DateTime Function()? clock,
+    String? deviceLanguage,
   }) async {
     final s = AppServices._(
       catalog: catalog,
@@ -220,6 +224,7 @@ class AppServices extends ChangeNotifier {
       neural: neural,
       pwaInstall: pwaInstall,
       clock: clock,
+      deviceLanguage: deviceLanguage,
     );
     await s._load();
     return s;
@@ -227,6 +232,9 @@ class AppServices extends ChangeNotifier {
 
   final Catalog catalog;
   final Repository repo;
+
+  /// The device's language (BCP 47 or bare code), read locally.
+  final String? deviceLanguage;
 
   /// False when IndexedDB was unavailable and data lives in memory only.
   final bool persistent;
@@ -258,7 +266,9 @@ class AppServices extends ChangeNotifier {
 
   /// BCP-47 TTS locale declared for [scriptId]'s primary pack.
   String ttsLocaleFor(String scriptId) {
-    final script = catalog.script(scriptId);
+    final own = catalog.track(scriptId)?.language?.ttsLocale;
+    if (own != null && own.isNotEmpty) return own;
+    final script = catalog.trackOrScript(scriptId);
     if (script != null) {
       for (final pid in script.packIds) {
         final p = catalog.pack(pid);
@@ -280,7 +290,9 @@ class AppServices extends ChangeNotifier {
 
   /// Fallback BCP-47 TTS locales declared for [scriptId].
   List<String> ttsFallbacksFor(String scriptId) {
-    final script = catalog.script(scriptId);
+    final own = catalog.track(scriptId)?.language?.ttsFallbacks ?? const <String>[];
+    if (own.isNotEmpty) return own;
+    final script = catalog.trackOrScript(scriptId);
     if (script != null) {
       for (final pid in script.packIds) {
         final p = catalog.pack(pid);
@@ -320,6 +332,9 @@ class AppServices extends ChangeNotifier {
 
   Future<void> _load() async {
     profile = await repo.loadProfile();
+    if (deviceLanguage != null && !await repo.hasProfile()) {
+      profile = profile.copyWith(knownLanguages: [firstUnderstood(deviceLanguage!)]);
+    }
     states = {
       for (final e in (await repo.allItemStates()).entries)
         e.key: learning.ItemState.fromJson(Map<String, dynamic>.from(e.value)),
@@ -376,7 +391,7 @@ class AppServices extends ChangeNotifier {
         final group = GapGroup.values.where((g) => g.name == parts[1]).firstOrNull;
         if (group == null || e.value is! List) continue;
         _gaps[e.key as String] = GapEstimator(
-          coldStart: GapEstimator.coldStartFor(group, child: isChild),
+          coldStart: GapEstimator.coldStartFor(group, child: _childPace),
           gaps: [for (final ms in (e.value as List).cast<num>()) Duration(milliseconds: ms.round())],
         );
       }
@@ -384,11 +399,63 @@ class AppServices extends ChangeNotifier {
     _grader?.preference = preference;
   }
 
+  /// What a first start ticks under "I understand": the device's language
+  /// when the app explains things in it, else English.
+  String firstUnderstood(String device) {
+    final code = device.split(RegExp('[-_]')).first.toLowerCase();
+    return (catalog.language(code)?.explains ?? false) ? code : 'en';
+  }
+
+  /// The languages the learner understands that the catalog knows, in the
+  /// profile's order. Never empty: English when nothing else is left.
+  List<String> get understood {
+    final l = catalog.languages.isEmpty
+        ? profile.knownLanguages
+        : [for (final t in profile.knownLanguages) if (catalog.language(t) != null) t];
+    return l.isEmpty ? const ['en'] : l;
+  }
+
+  /// The version of [texts] to show the learner (see `explain`). [track]: the
+  /// track the text belongs to; its own language explains nothing there.
+  Explained? explained(Map<String, String> texts, {String? track, bool needed = true}) =>
+      explain(texts, understood, needed: needed, own: track == null ? null : catalog.track(track)?.language?.tag);
+
+  /// The learner understands nothing but the language of [track]: its words
+  /// come by sound and model, without a translation.
+  bool sameLanguage(String track) {
+    final own = catalog.track(track)?.language?.tag;
+    return own != null && understood.every((l) => l == own);
+  }
+
+  /// A name ([names] by language) in a language the learner understands.
+  String nameOf(Map<String, String> names, String fallback) =>
+      explain(names, understood, needed: true)?.label ?? fallback;
+
   // ------------------------------------------------------------ catalog views
 
-  /// Learning items of a catalog script (cached).
-  List<learning.LearningItem> itemsFor(String scriptId) =>
-      _items.putIfAbsent(scriptId, () => learningItemsFor(catalog, scriptId));
+  /// Learning items of a catalog script (cached until the languages the
+  /// learner understands change).
+  List<learning.LearningItem> itemsFor(String scriptId) {
+    final known = understood;
+    if (!listEquals(known, _itemsUnderstood)) {
+      _items.clear();
+      _itemsUnderstood = known;
+    }
+    return _items.putIfAbsent(scriptId, () => learningItemsFor(catalog, scriptId, understood: known));
+  }
+
+  List<String> _itemsUnderstood = const [];
+
+  /// The learner already writes the letters of [track]: a language they
+  /// understand uses the same writing system. Only for tracks taught in the
+  /// letters the learner knows (Latin): the characters shared by two Chinese
+  /// tracks are not proof of writing.
+  bool writesAlready(String track) {
+    final t = catalog.track(track);
+    return t != null &&
+        t.sharesPack &&
+        understood.any((l) => catalog.language(l)?.writingSystem == t.writingSystem);
+  }
 
   final Map<String, List<WordEntry>> _words = {};
   final Map<String, WordEntry> _wordById = {};
@@ -409,7 +476,7 @@ class AppServices extends ChangeNotifier {
         scriptId,
         itemsFor(scriptId),
         interests: profile.interests,
-        knownLanguages: profile.knownLanguages,
+        knownLanguages: understood,
       );
       for (final w in l) {
         _wordById[w.item.id] = w;
@@ -445,7 +512,7 @@ class AppServices extends ChangeNotifier {
   /// Selected target scripts that exist in the catalog, in profile order.
   List<String> get targets => [
     for (final t in profile.targetScripts)
-      if (catalog.script(t) != null) t,
+      if (catalog.track(t) != null) t,
   ];
 
   learning.Baseline? get baseline => learningBaseline(profile.baseline);
@@ -456,7 +523,15 @@ class AppServices extends ChangeNotifier {
   /// Calligraphy notes: on unless the learner turned them off.
   bool get calligraphyFeedback => (profile.settings[SettingKeys.calligraphyFeedback] as bool?) ?? true;
   bool get calibrationUnusual => (profile.settings[SettingKeys.calibrationUnusual] as bool?) ?? false;
-  bool get isChild => profile.ageBand.name == 'child';
+
+  /// The pacing profile. The learner's age band is read here only (tested by
+  /// `test/learning/age_band_guard_test.dart`): everything else asks for the
+  /// numbers of the profile.
+  learning.LearnerProfile get learnerProfile => switch (profile.ageBand) {
+    AgeBand.adult => learning.LearnerProfile.adult,
+    AgeBand.child => learning.LearnerProfile.child,
+  };
+  bool get _childPace => learnerProfile == learning.LearnerProfile.child;
 
   /// "check automatically" (learner-profile spec, "Checking settings").
   bool get autoCheck => (profile.settings[SettingKeys.autoCheck] as bool?) ?? true;
@@ -497,12 +572,12 @@ class AppServices extends ChangeNotifier {
   /// patient for children.
   CheckPace get checkPace =>
       CheckPace.byName(profile.settings[SettingKeys.checkPace] as String?) ??
-      (isChild ? CheckPace.patient : CheckPace.quick);
+      (_childPace ? CheckPace.patient : CheckPace.quick);
 
   /// The learner's inter-stroke gap estimator for [scriptId] and [group].
   GapEstimator gapEstimator(String scriptId, GapGroup group) => _gaps.putIfAbsent(
     '$scriptId|${group.name}',
-    () => GapEstimator(coldStart: GapEstimator.coldStartFor(group, child: isChild)),
+    () => GapEstimator(coldStart: GapEstimator.coldStartFor(group, child: _childPace)),
   );
 
   /// Adds measured in-attempt gaps and stores them.
@@ -522,7 +597,7 @@ class AppServices extends ChangeNotifier {
   String isoFor(String itemId, String scriptId) {
     final it = catalog.item(itemId);
     if (it != null) {
-      for (final pid in catalog.script(scriptId)?.packIds ?? const <String>[]) {
+      for (final pid in catalog.trackOrScript(scriptId)?.packIds ?? const <String>[]) {
         if (it.packIds.contains(pid)) return catalog.pack(pid)!.script;
       }
     }

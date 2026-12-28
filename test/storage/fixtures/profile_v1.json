@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "knownLanguages": ["en", "fr", "es"],
+  "targetScripts": ["arab", "hans", "hant", "cyrl", "jpan", "hebr", "deva"],
+  "ageBand": "adult",
+  "baseline": {
+    "lettersPerMinute": 62.5,
+    "secondsPerStroke": 0.47999999999999998
+  },
+  "interests": ["food", "gardening"],
+  "settings": {
+    "touchWriting": false
+  }
+}

@@ -179,6 +179,16 @@ local function chunk(list, n)
 end
 
 ---------------------------------------------------------------- Latin
+-- What the speech engine reads for a letter, per language: the letter's name
+-- there, without a second name or a hint ("zee (US) / zed (UK)" -> "zee").
+local function letter_name_cue(lang, name, lower, upper)
+  if lang == 'fr' and lower == 'q' then return 'ku' end
+  local s = name:gsub('%b()', ''):gsub('%s*/.*$', ''):gsub('%s+', ' '):gsub('^%s+', ''):gsub('%s+$', '')
+  -- English engines read a lone "a" as the article.
+  if lang == 'en' and s == lower then return upper end
+  return s
+end
+
 do
   local d, file = read_seed('latin.json')
   local p = new_pack(file, {
@@ -195,11 +205,18 @@ do
     local ex = arr({})
     for _, lang in ipairs({ 'en', 'fr', 'es' }) do
       local e = v(l.example) and v(l.example[lang])
-      if e then ex[#ex + 1] = { text = e.word, lang = lang, meanings = { en = e.meaning_en } } end
+      if e then ex[#ex + 1] = { text = e.word, lang = lang, meanings = { en = e.meaning_en, fr = e.meaning_fr, es = e.meaning_es } } end
+    end
+    -- Base letters belong to every language of the pack, the others to the
+    -- languages that write them.
+    local cues = {}
+    for _, lang in ipairs(v(l.languages) or d.meta.languages) do
+      if not names[lang] then err(file, 'latin.' .. base .. '.name.' .. lang, 'missing name for a language that uses the letter')
+      else cues[lang] = { name = letter_name_cue(lang, names[lang], l.lower, l.upper) } end
     end
     add_item(p, compact({
       id = 'latin.' .. base, kind = 'letter', glyph = l.lower,
-      forms = { lower = l.lower, upper = l.upper }, names = names, translit = l.lower,
+      forms = { lower = l.lower, upper = l.upper }, names = names, translit = l.lower, ttsByLang = cues,
       order = l.order, extended = l.extended, languages = v(l.languages) and arr(l.languages) or nil,
       examples = ex, notes = v(l.note) and arr({ l.note }) or nil,
     }))
@@ -891,6 +908,76 @@ do
   domains_out = out
 end
 
+---------------------------------------------------------------- languages and tracks
+local languages_out
+do
+  local d, file = read_seed('languages.json')
+  local ALLOWED = { latn = true, cyrl = true, arab = true, hani = true, jpan = true, hebr = true, deva = true, hang = true }
+  local list = arr({})
+  local tags, tracks = {}, {}
+  for i, l in ipairs(d.languages) do if v(l.tag) then tags[l.tag] = i end end
+  local seen = {}
+  for i, l in ipairs(d.languages) do
+    local where = string.format('languages[%d] (%s)', i, tostring(v(l.tag)))
+    if not v(l.tag) then err(file, where .. '.tag', 'missing')
+    elseif seen[l.tag] then err(file, where .. '.tag', 'duplicate tag ' .. l.tag) end
+    seen[v(l.tag) or ''] = true
+    if not v(l.ownName) or l.ownName == '' then err(file, where .. '.ownName', 'missing') end
+    if not v(l.track) or l.track == '' then err(file, where .. '.track', 'missing track')
+    elseif tracks[l.track] then err(file, where .. '.track', 'duplicate track ' .. l.track) end
+    tracks[v(l.track) or ''] = true
+    if not ALLOWED[v(l.writingSystem) or ''] then err(file, where .. '.writingSystem', 'unknown writing system ' .. tostring(l.writingSystem)) end
+    if not v(l.ttsLocale) then err(file, where .. '.ttsLocale', 'missing') end
+    if #(v(l.packs) or {}) == 0 then err(file, where .. '.packs', 'at least one pack required') end
+    for j, pid in ipairs(v(l.packs) or {}) do
+      local p = by_pack[pid]
+      if not p then err(file, where .. '.packs[' .. j .. ']', 'unknown pack ' .. tostring(pid))
+      elseif p.meta.direction ~= l.direction then err(file, where .. '.direction', 'differs from pack ' .. pid) end
+    end
+    for tag in pairs(tags) do
+      if not v((v(l.names) or {})[tag]) then err(file, where .. '.names.' .. tag, 'missing name') end
+    end
+    list[#list + 1] = {
+      tag = l.tag, ownName = l.ownName, track = l.track, packs = arr(v(l.packs) or {}), writingSystem = l.writingSystem,
+      direction = l.direction, ttsLocale = l.ttsLocale, ttsFallbacks = arr(v(l.ttsFallbacks) or {}),
+      explains = v(l.explains) or false, names = l.names,
+    }
+  end
+  languages_out = { schema = SCHEMA, sources = arr(d.meta.sources), licenses = arr({ 'Unicode-3.0' }), languages = list }
+
+  -- A Latin track practises the topic words as its language spells them. The
+  -- app takes a word when it is one word of 2 to 7 letters of the track (see
+  -- latinWord in lib/app/adapters.dart); a track needs enough of them.
+  local MIN_WORDS = 180
+  local letters_of = {}
+  for _, it in ipairs(by_pack.latin.items) do
+    for lang in pairs(it.ttsByLang) do
+      letters_of[lang] = letters_of[lang] or {}
+      letters_of[lang][it.glyph] = true
+    end
+  end
+  for _, l in ipairs(list) do
+    if l.writingSystem == 'latn' then
+      local n, have = 0, {}
+      for _, dm in ipairs(domains_out.domains) do
+        for _, w in ipairs(dm.words) do
+          local t = (v(w.meanings[l.tag]) or ''):gsub('%s*%b()', '')
+          if l.tag == 'en' then t = t:gsub('^to ', '') end
+          local count, ok = 0, true
+          for _, c in utf8.codes(t) do
+            count = count + 1
+            if not (letters_of[l.tag] or {})[utf8.char(c)] then ok = false end
+          end
+          if ok and count >= 2 and count <= 7 and not have[t] then have[t] = true; n = n + 1 end
+        end
+      end
+      if n < MIN_WORDS then
+        err('domains.json', 'track ' .. l.track, string.format('%d usable practice words, at least %d needed', n, MIN_WORDS))
+      else print(string.format('track %s: %d usable practice words (minimum %d)', l.track, n, MIN_WORDS)) end
+    end
+  end
+end
+
 ---------------------------------------------------------------- output
 for _, w in ipairs(warnings) do io.stderr:write('warning: ' .. w .. '\n') end
 if #errors > 0 then
@@ -905,6 +992,7 @@ json.order({
   'glyph', 'forms', 'names', 'meanings', 'translit', 'translitSystems', 'sound', 'anchors', 'falseFriendOf',
   'finalFormOf', 'counterpart', 'hanziLink', 'confusables', 'order', 'strokeCount', 'strokeCounts', 'extended',
   'examples', 'text', 'reading', 'vocalized', 'variants', 'verify', 'notes', 'extra',
+  'tag', 'ownName', 'track', 'packs', 'writingSystem', 'ttsLocale', 'ttsFallbacks', 'explains',
   'items', 'teachingGroups', 'label', 'itemIds', 'domains', 'words', 'spellings', 'shortWords',
 })
 
@@ -919,6 +1007,8 @@ for _, p in ipairs(packs) do
 end
 outputs[#outputs + 1] = { name = 'domains.json', data = domains_out }
 index.packs[#index.packs + 1] = { id = 'domains', file = 'domains.json', kind = 'domains' }
+outputs[#outputs + 1] = { name = 'languages.json', data = languages_out }
+index.languages = 'languages.json'
 outputs[#outputs + 1] = { name = 'index.json', data = index }
 
 if check_only then

@@ -3,6 +3,7 @@ library;
 
 import 'dart:convert';
 
+import 'language.dart';
 import 'model.dart';
 
 const int contentSchemaVersion = 2;
@@ -154,6 +155,19 @@ ContentPack parseContentPack(String source, {String label = 'pack'}) {
           ipa: r.optStr(tm['ipa'], '$f.tts.ipa'),
         );
       }(),
+      languages: r.strList(m['languages'], '$f.languages'),
+      ttsByLang: {
+        for (final e in r.optMap(m['ttsByLang'], '$f.ttsByLang').entries)
+          e.key: () {
+            final tm = r.map(e.value, '$f.ttsByLang.${e.key}');
+            return TtsCue(
+              name: r.optStr(tm['name'], '$f.ttsByLang.${e.key}.name'),
+              sound: r.optStr(tm['sound'], '$f.ttsByLang.${e.key}.sound'),
+              carrier: r.optStr(tm['carrier'], '$f.ttsByLang.${e.key}.carrier'),
+              ipa: r.optStr(tm['ipa'], '$f.ttsByLang.${e.key}.ipa'),
+            );
+          }(),
+      },
       anchors: anchors.isEmpty
           ? Anchors.empty
           : Anchors(
@@ -317,6 +331,62 @@ List<PackIndexEntry> parsePackIndex(String source) {
         );
       }(),
   ];
+}
+
+/// The language table named by `index.json` (null: none).
+String? languagesFileOf(String indexSource) => _decode(indexSource, 'index.json')['languages'] as String?;
+
+/// Parses `languages.json`: the rows of the Languages table, in order.
+List<Language> parseLanguages(String source, {String label = 'languages.json'}) {
+  final root = _decode(source, label);
+  final r = _Reader(label);
+  final out = <Language>[];
+  final tags = <String>{};
+  final tracks = <String>{};
+  for (final (i, raw) in r.list(root['languages'], 'languages').indexed) {
+    final f = 'languages[$i]';
+    final m = r.map(raw, f);
+    final tag = r.str(m['tag'], '$f.tag');
+    if (!tags.add(tag)) r.fail('$f.tag', 'duplicate tag $tag');
+    final track = r.str(m['track'], '$f.track');
+    if (!tracks.add(track)) r.fail('$f.track', 'duplicate track $track');
+    out.add(Language(
+      tag: tag,
+      ownName: r.str(m['ownName'], '$f.ownName'),
+      trackId: track,
+      names: r.strMap(m['names'], '$f.names'),
+      packIds: r.strList(m['packs'], '$f.packs'),
+      writingSystem: r.str(m['writingSystem'], '$f.writingSystem'),
+      direction: parseDirection(r.str(m['direction'], '$f.direction')),
+      explains: r.flag(m['explains']),
+      ttsLocale: r.optStr(m['ttsLocale'], '$f.ttsLocale'),
+      ttsFallbacks: r.strList(m['ttsFallbacks'], '$f.ttsFallbacks'),
+    ));
+  }
+  return out;
+}
+
+/// The attribution of the language table.
+Attribution parseLanguagesAttribution(String source, {String label = 'languages.json'}) {
+  final root = _decode(source, label);
+  final r = _Reader(label);
+  return Attribution(
+    packId: 'languages',
+    packName: const {'en': 'Language names', 'fr': 'Noms des langues', 'es': 'Nombres de los idiomas'},
+    version: 1,
+    sources: [
+      for (final (i, raw) in r.optList(root['sources'], 'sources').indexed)
+        () {
+          final m = r.map(raw, 'sources[$i]');
+          return PackSource(
+            name: r.str(m['name'], 'sources[$i].name'),
+            url: r.optStr(m['url'], 'sources[$i].url'),
+            license: r.optStr(m['license'], 'sources[$i].license'),
+          );
+        }(),
+    ],
+    licenses: r.strList(root['licenses'], 'licenses'),
+  );
 }
 
 final _onlyMarks = RegExp(r'^\p{M}+$', unicode: true);

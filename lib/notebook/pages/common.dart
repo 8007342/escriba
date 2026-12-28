@@ -31,6 +31,30 @@ class PageTitle extends StatelessWidget implements RuledRow {
   }
 }
 
+/// A page that needs a language to learn, when none is ticked: says so, with
+/// the way to the Languages page.
+class NothingToLearn extends StatelessWidget {
+  const NothingToLearn({super.key, required this.title, this.onLanguages});
+
+  final String title;
+  final VoidCallback? onLanguages;
+
+  @override
+  Widget build(BuildContext context) => RuledPage(
+    children: [
+      PageTitle(title),
+      const PencilLine('tick a language under “I\'m learning” to start', key: Key('nothing-to-learn')),
+      PageRow(
+        child: ScribbleButton(
+          key: const Key('open-languages'),
+          label: 'choose a language',
+          onPressed: onLanguages,
+        ),
+      ),
+    ],
+  );
+}
+
 /// A sub-heading: "I know:", "Interests", written in pen, a little larger.
 class Heading extends StatelessWidget implements RuledRow {
   const Heading(this.text, {super.key, this.margin, this.highlight});

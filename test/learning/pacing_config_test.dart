@@ -36,6 +36,36 @@ void main() {
       expect(c.paragraphUnlockSpeedShare, 0.70);
     });
 
+    test('every number that depends on the profile', () {
+      const c = PacingConfig();
+      List<Object> of(LearnerProfile p) => [
+            c.newItemsPerSession(p),
+            c.batchMin(p),
+            c.batchMax(p),
+            c.sessionNewItems(p),
+            c.sessionNewItemsStep(p),
+            c.sessionNewItemsCeiling(p),
+            c.roundCards(p),
+            c.rungSkip(p),
+            c.probeMaxCards(p),
+            c.startsGuided(p),
+            c.accelerates(p),
+            c.opensEveryScript(p),
+          ];
+      expect(of(LearnerProfile.adult), [4, 3, 8, 12, 4, 24, 30, 2, 8, false, true, true]);
+      expect(of(LearnerProfile.child), [2, 2, 3, 4, 0, 4, 12, 1, 5, true, false, false]);
+    });
+
+    test('the accelerated path', () {
+      const c = PacingConfig();
+      expect([c.batchGrowAccuracy, c.batchQuickAbove, c.batchQuickTimeRatio], [0.95, 6, 1.2]);
+      expect([c.rungSkipShape, c.rungSkipTimeRatio], [0.9, 1.2]);
+      expect([c.cruisingRecallsToAcquire, c.cruisingInterleavedRecalls], [2, 1]);
+      expect([c.fastTrackRecalls, c.fastTrackInterleaved, c.quickRecallsToAcquire], [2, 1, 2]);
+      expect([c.wordShare, c.wordShareProficient, c.wordShareCruising], [0.25, 0.5, 0.5]);
+      expect(c.maxSessionCards, 80);
+    });
+
     test('adult new items configurable 3–5', () {
       expect(const PacingConfig(newItemsAdult: 5).newItemsAdult, 5);
       expect(() => PacingConfig(newItemsAdult: 6), throwsA(isA<AssertionError>()));

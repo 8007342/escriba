@@ -110,8 +110,9 @@ class SampleWordRotator {
   SampleWordChoice? nextFor(
     content.Item item, {
     List<WordEntry> extraWords = const [],
-    String meaningLang = 'en',
+    String Function(Map<String, String> meanings)? meaningOf,
   }) {
+    String meaning(Map<String, String> m) => meaningOf == null ? m['en'] ?? '' : meaningOf(m);
     final candidates = <SampleWordChoice>[];
     final seen = <String>{};
 
@@ -125,7 +126,7 @@ class SampleWordRotator {
         text: ex.text,
         speakText: ex.speakText,
         translit: ex.translit ?? ex.reading ?? '',
-        meaning: ex.meanings[meaningLang] ?? ex.meanings['en'] ?? '',
+        meaning: meaning(ex.meanings),
         position: ex.position,
       ));
     }
@@ -139,7 +140,7 @@ class SampleWordRotator {
         text: w.text,
         speakText: w.speakText,
         translit: w.translit,
-        meaning: w.meanings[meaningLang] ?? w.meanings['en'] ?? '',
+        meaning: meaning(w.meanings),
         position: pos,
       ));
     }
@@ -271,13 +272,13 @@ class SpeechScheduler {
     required SpeechRateOption ratePreset,
     required MasteryState state,
     List<WordEntry> extraWords = const [],
-    String meaningLang = 'en',
+    String Function(Map<String, String> meanings)? meaningOf,
     void Function(bool speaking)? onSpeakingChanged,
   }) {
     if (mode == LetterAudioMode.off) return null;
     final rate = adaptedSpeechRate(preset: ratePreset, state: state);
     if (mode == LetterAudioMode.words) {
-      final choice = rotator.nextFor(item, extraWords: extraWords, meaningLang: meaningLang);
+      final choice = rotator.nextFor(item, extraWords: extraWords, meaningOf: meaningOf);
       if (choice != null) {
         unawaited(speakText(
           text: choice.speakText,

@@ -6,7 +6,9 @@
         {
           "lang": "en",
           "meanings": {
-            "en": "apple"
+            "en": "apple",
+            "es": "manzana",
+            "fr": "pomme"
           },
           "position": "initial",
           "text": "apple"
@@ -14,7 +16,8 @@
         {
           "lang": "fr",
           "meanings": {
-            "en": "tree"
+            "en": "tree",
+            "es": "árbol"
           },
           "position": "initial",
           "text": "arbre"
@@ -22,7 +25,8 @@
         {
           "lang": "es",
           "meanings": {
-            "en": "water"
+            "en": "water",
+            "fr": "eau"
           },
           "position": "initial",
           "text": "agua"
@@ -43,6 +47,17 @@
       },
       "order": 1,
       "translit": "a",
+      "ttsByLang": {
+        "en": {
+          "name": "A"
+        },
+        "es": {
+          "name": "a"
+        },
+        "fr": {
+          "name": "a"
+        }
+      },
       "verify": false
     },
     {
@@ -51,7 +66,9 @@
         {
           "lang": "en",
           "meanings": {
-            "en": "ball"
+            "en": "ball",
+            "es": "pelota",
+            "fr": "balle"
           },
           "position": "initial",
           "text": "ball"
@@ -59,7 +76,8 @@
         {
           "lang": "fr",
           "meanings": {
-            "en": "boat"
+            "en": "boat",
+            "es": "barco"
           },
           "position": "initial",
           "text": "bateau"
@@ -67,7 +85,8 @@
         {
           "lang": "es",
           "meanings": {
-            "en": "boat"
+            "en": "boat",
+            "fr": "bateau"
           },
           "position": "initial",
           "text": "barco"
@@ -88,6 +107,17 @@
       },
       "order": 2,
       "translit": "b",
+      "ttsByLang": {
+        "en": {
+          "name": "bee"
+        },
+        "es": {
+          "name": "be"
+        },
+        "fr": {
+          "name": "bé"
+        }
+      },
       "verify": false
     },
     {
@@ -96,7 +126,9 @@
         {
           "lang": "en",
           "meanings": {
-            "en": "cat"
+            "en": "cat",
+            "es": "gato",
+            "fr": "chat"
           },
           "position": "initial",
           "text": "cat"
@@ -104,7 +136,8 @@
         {
           "lang": "fr",
           "meanings": {
-            "en": "duck"
+            "en": "duck",
+            "es": "pato"
           },
           "position": "initial",
           "text": "canard"
@@ -112,7 +145,8 @@
         {
           "lang": "es",
           "meanings": {
-            "en": "house"
+            "en": "house",
+            "fr": "maison"
           },
           "position": "initial",
           "text": "casa"
@@ -133,6 +167,17 @@
       },
       "order": 3,
       "translit": "c",
+      "ttsByLang": {
+        "en": {
+          "name": "cee"
+        },
+        "es": {
+          "name": "ce"
+        },
+        "fr": {
+          "name": "cé"
+        }
+      },
       "verify": false
     },
     {
@@ -141,7 +186,9 @@
         {
           "lang": "en",
           "meanings": {
-            "en": "dog"
+            "en": "dog",
+            "es": "perro",
+            "fr": "chien"
           },
           "position": "initial",
           "text": "dog"
@@ -149,7 +196,8 @@
         {
           "lang": "fr",
           "meanings": {
-            "en": "dolphin"
+            "en": "dolphin",
+            "es": "delfín"
           },
           "position": "initial",
           "text": "dauphin"
@@ -157,7 +205,8 @@
         {
           "lang": "es",
           "meanings": {
-            "en": "finger"
+            "en": "finger",
+            "fr": "doigt"
           },
           "position": "initial",
           "text": "dedo"
@@ -178,6 +227,17 @@
       },
       "order": 4,
       "translit": "d",
+      "ttsByLang": {
+        "en": {
+          "name": "dee"
+        },
+        "es": {
+          "name": "de"
+        },
+        "fr": {
+          "name": "dé"
+        }
+      },
       "verify": false
     },
     {
@@ -186,7 +246,9 @@
         {
           "lang": "en",
           "meanings": {
-            "en": "egg"
+            "en": "egg",
+            "es": "huevo",
+            "fr": "œuf"
           },
           "position": "initial",
           "text": "egg"
@@ -194,7 +256,8 @@
         {
           "lang": "fr",
           "meanings": {
-            "en": "snail"
+            "en": "snail",
+            "es": "caracol"
           },
           "position": "initial",
           "text": "escargot"
@@ -202,7 +265,8 @@
         {
           "lang": "es",
           "meanings": {
-            "en": "star"
+            "en": "star",
+            "fr": "étoile"
           },
           "position": "initial",
           "text": "estrella"
@@ -223,6 +287,17 @@
       },
       "order": 5,
       "translit": "e",
+      "ttsByLang": {
+        "en": {
+          "name": "E"
+        },
+        "es": {
+          "name": "e"
+        },
+        "fr": {
+          "name": "e"
+        }
+      },
       "verify": false
     },
     {
@@ -231,7 +306,9 @@
         {
           "lang": "en",
           "meanings": {
-            "en": "fish"
+            "en": "fish",
+            "es": "pez",
+            "fr": "poisson"
           },
           "position": "initial",
           "text": "fish"
@@ -239,7 +316,8 @@
         {
           "lang": "fr",
           "meanings": {
-            "en": "flower"
+            "en": "flower",
+            "es": "flor"
           },
           "position": "initial",
           "text": "fleur"
@@ -247,7 +325,8 @@
         {
           "lang": "es",
           "meanings": {
-            "en": "flower"
+            "en": "flower",
+            "fr": "fleur"
           },
           "position": "initial",
           "text": "flor"
@@ -268,6 +347,17 @@
       },
       "order": 6,
       "translit": "f",
+      "ttsByLang": {
+        "en": {
+          "name": "ef"
+        },
+        "es": {
+          "name": "efe"
+        },
+        "fr": {
+          "name": "effe"
+        }
+      },
       "verify": false
     },
     {
@@ -276,7 +366,9 @@
         {
           "lang": "en",
           "meanings": {
-            "en": "goat"
+            "en": "goat",
+            "es": "cabra",
+            "fr": "chèvre"
           },
           "position": "initial",
           "text": "goat"
@@ -284,7 +376,8 @@
         {
           "lang": "fr",
           "meanings": {
-            "en": "cake"
+            "en": "cake",
+            "es": "pastel"
           },
           "position": "initial",
           "text": "gâteau"
@@ -292,7 +385,8 @@
         {
           "lang": "es",
           "meanings": {
-            "en": "cat"
+            "en": "cat",
+            "fr": "chat"
           },
           "position": "initial",
           "text": "gato"
@@ -313,6 +407,17 @@
       },
       "order": 7,
       "translit": "g",
+      "ttsByLang": {
+        "en": {
+          "name": "gee"
+        },
+        "es": {
+          "name": "ge"
+        },
+        "fr": {
+          "name": "gé"
+        }
+      },
       "verify": false
     },
     {
@@ -321,7 +426,9 @@
         {
           "lang": "en",
           "meanings": {
-            "en": "house"
+            "en": "house",
+            "es": "casa",
+            "fr": "maison"
           },
           "position": "initial",
           "text": "house"
@@ -329,7 +436,8 @@
         {
           "lang": "fr",
           "meanings": {
-            "en": "owl"
+            "en": "owl",
+            "es": "búho"
           },
           "position": "initial",
           "text": "hibou"
@@ -337,7 +445,8 @@
         {
           "lang": "es",
           "meanings": {
-            "en": "ice cream"
+            "en": "ice cream",
+            "fr": "glace"
           },
           "position": "initial",
           "text": "helado"
@@ -359,6 +468,17 @@
       "notes": ["Silent in French and Spanish (hibou, helado)."],
       "order": 8,
       "translit": "h",
+      "ttsByLang": {
+        "en": {
+          "name": "aitch"
+        },
+        "es": {
+          "name": "hache"
+        },
+        "fr": {
+          "name": "ache"
+        }
+      },
       "verify": false
     },
     {
@@ -367,7 +487,9 @@
         {
           "lang": "en",
           "meanings": {
-            "en": "ink"
+            "en": "ink",
+            "es": "tinta",
+            "fr": "encre"
           },
           "position": "initial",
           "text": "ink"
@@ -375,7 +497,8 @@
         {
           "lang": "fr",
           "meanings": {
-            "en": "insect"
+            "en": "insect",
+            "es": "insecto"
           },
           "position": "initial",
           "text": "insecte"
@@ -383,7 +506,8 @@
         {
           "lang": "es",
           "meanings": {
-            "en": "island"
+            "en": "island",
+            "fr": "île"
           },
           "position": "initial",
           "text": "isla"
@@ -404,6 +528,17 @@
       },
       "order": 9,
       "translit": "i",
+      "ttsByLang": {
+        "en": {
+          "name": "I"
+        },
+        "es": {
+          "name": "i"
+        },
+        "fr": {
+          "name": "i"
+        }
+      },
       "verify": false
     },
     {
@@ -412,7 +547,9 @@
         {
           "lang": "en",
           "meanings": {
-            "en": "jam"
+            "en": "jam",
+            "es": "mermelada",
+            "fr": "confiture"
           },
           "position": "initial",
           "text": "jam"
@@ -420,7 +557,8 @@
         {
           "lang": "fr",
           "meanings": {
-            "en": "garden"
+            "en": "garden",
+            "es": "jardín"
           },
           "position": "initial",
           "text": "jardin"
@@ -428,7 +566,8 @@
         {
           "lang": "es",
           "meanings": {
-            "en": "juice"
+            "en": "juice",
+            "fr": "jus"
           },
           "position": "initial",
           "text": "jugo"
@@ -450,6 +589,17 @@
       "notes": ["Sound differs a lot: English /dʒ/, French /ʒ/, Spanish /x/."],
       "order": 10,
       "translit": "j",
+      "ttsByLang": {
+        "en": {
+          "name": "jay"
+        },
+        "es": {
+          "name": "jota"
+        },
+        "fr": {
+          "name": "ji"
+        }
+      },
       "verify": false
     },
     {
@@ -458,7 +608,9 @@
         {
           "lang": "en",
           "meanings": {
-            "en": "kite"
+            "en": "kite",
+            "es": "cometa",
+            "fr": "cerf-volant"
           },
           "position": "initial",
           "text": "kite"
@@ -466,7 +618,8 @@
         {
           "lang": "fr",
           "meanings": {
-            "en": "kangaroo"
+            "en": "kangaroo",
+            "es": "canguro"
           },
           "position": "initial",
           "text": "kangourou"
@@ -474,7 +627,8 @@
         {
           "lang": "es",
           "meanings": {
-            "en": "koala"
+            "en": "koala",
+            "fr": "koala"
           },
           "position": "initial",
           "text": "koala"
@@ -496,6 +650,17 @@
       "notes": ["K and W occur almost only in loanwords in French and Spanish."],
       "order": 11,
       "translit": "k",
+      "ttsByLang": {
+        "en": {
+          "name": "kay"
+        },
+        "es": {
+          "name": "ka"
+        },
+        "fr": {
+          "name": "ka"
+        }
+      },
       "verify": false
     },
     {
@@ -504,7 +669,9 @@
         {
           "lang": "en",
           "meanings": {
-            "en": "lion"
+            "en": "lion",
+            "es": "león",
+            "fr": "lion"
           },
           "position": "initial",
           "text": "lion"
@@ -512,7 +679,8 @@
         {
           "lang": "fr",
           "meanings": {
-            "en": "moon"
+            "en": "moon",
+            "es": "luna"
           },
           "position": "initial",
           "text": "lune"
@@ -520,7 +688,8 @@
         {
           "lang": "es",
           "meanings": {
-            "en": "moon"
+            "en": "moon",
+            "fr": "lune"
           },
           "position": "initial",
           "text": "luna"
@@ -541,6 +710,17 @@
       },
       "order": 12,
       "translit": "l",
+      "ttsByLang": {
+        "en": {
+          "name": "el"
+        },
+        "es": {
+          "name": "ele"
+        },
+        "fr": {
+          "name": "elle"
+        }
+      },
       "verify": false
     },
     {
@@ -549,7 +729,9 @@
         {
           "lang": "en",
           "meanings": {
-            "en": "moon"
+            "en": "moon",
+            "es": "luna",
+            "fr": "lune"
           },
           "position": "initial",
           "text": "moon"
@@ -557,7 +739,8 @@
         {
           "lang": "fr",
           "meanings": {
-            "en": "hand"
+            "en": "hand",
+            "es": "mano"
           },
           "position": "initial",
           "text": "main"
@@ -565,7 +748,8 @@
         {
           "lang": "es",
           "meanings": {
-            "en": "hand"
+            "en": "hand",
+            "fr": "main"
           },
           "position": "initial",
           "text": "mano"
@@ -586,6 +770,17 @@
       },
       "order": 13,
       "translit": "m",
+      "ttsByLang": {
+        "en": {
+          "name": "em"
+        },
+        "es": {
+          "name": "eme"
+        },
+        "fr": {
+          "name": "emme"
+        }
+      },
       "verify": false
     },
     {
@@ -594,7 +789,9 @@
         {
           "lang": "en",
           "meanings": {
-            "en": "nose"
+            "en": "nose",
+            "es": "nariz",
+            "fr": "nez"
           },
           "position": "initial",
           "text": "nose"
@@ -602,7 +799,8 @@
         {
           "lang": "fr",
           "meanings": {
-            "en": "nose"
+            "en": "nose",
+            "es": "nariz"
           },
           "position": "initial",
           "text": "nez"
@@ -610,7 +808,8 @@
         {
           "lang": "es",
           "meanings": {
-            "en": "nose"
+            "en": "nose",
+            "fr": "nez"
           },
           "position": "initial",
           "text": "nariz"
@@ -631,6 +830,17 @@
       },
       "order": 14,
       "translit": "n",
+      "ttsByLang": {
+        "en": {
+          "name": "en"
+        },
+        "es": {
+          "name": "ene"
+        },
+        "fr": {
+          "name": "enne"
+        }
+      },
       "verify": false
     },
     {
@@ -639,7 +849,9 @@
         {
           "lang": "en",
           "meanings": {
-            "en": "orange"
+            "en": "orange",
+            "es": "naranja",
+            "fr": "orange"
           },
           "position": "initial",
           "text": "orange"
@@ -647,7 +859,8 @@
         {
           "lang": "fr",
           "meanings": {
-            "en": "bird"
+            "en": "bird",
+            "es": "pájaro"
           },
           "position": "initial",
           "text": "oiseau"
@@ -655,7 +868,8 @@
         {
           "lang": "es",
           "meanings": {
-            "en": "bear"
+            "en": "bear",
+            "fr": "ours"
           },
           "position": "initial",
           "text": "oso"
@@ -676,6 +890,17 @@
       },
       "order": 15,
       "translit": "o",
+      "ttsByLang": {
+        "en": {
+          "name": "O"
+        },
+        "es": {
+          "name": "o"
+        },
+        "fr": {
+          "name": "o"
+        }
+      },
       "verify": false
     },
     {
@@ -684,7 +909,9 @@
         {
           "lang": "en",
           "meanings": {
-            "en": "pig"
+            "en": "pig",
+            "es": "cerdo",
+            "fr": "cochon"
           },
           "position": "initial",
           "text": "pig"
@@ -692,7 +919,8 @@
         {
           "lang": "fr",
           "meanings": {
-            "en": "apple"
+            "en": "apple",
+            "es": "manzana"
           },
           "position": "initial",
           "text": "pomme"
@@ -700,7 +928,8 @@
         {
           "lang": "es",
           "meanings": {
-            "en": "dog"
+            "en": "dog",
+            "fr": "chien"
           },
           "position": "initial",
           "text": "perro"
@@ -721,6 +950,17 @@
       },
       "order": 16,
       "translit": "p",
+      "ttsByLang": {
+        "en": {
+          "name": "pee"
+        },
+        "es": {
+          "name": "pe"
+        },
+        "fr": {
+          "name": "pé"
+        }
+      },
       "verify": false
     },
     {
@@ -729,7 +969,9 @@
         {
           "lang": "en",
           "meanings": {
-            "en": "queen"
+            "en": "queen",
+            "es": "reina",
+            "fr": "reine"
           },
           "position": "initial",
           "text": "queen"
@@ -737,7 +979,8 @@
         {
           "lang": "fr",
           "meanings": {
-            "en": "four"
+            "en": "four",
+            "es": "cuatro"
           },
           "position": "initial",
           "text": "quatre"
@@ -745,7 +988,8 @@
         {
           "lang": "es",
           "meanings": {
-            "en": "cheese"
+            "en": "cheese",
+            "fr": "fromage"
           },
           "position": "initial",
           "text": "queso"
@@ -766,6 +1010,17 @@
       },
       "order": 17,
       "translit": "q",
+      "ttsByLang": {
+        "en": {
+          "name": "cue"
+        },
+        "es": {
+          "name": "cu"
+        },
+        "fr": {
+          "name": "ku"
+        }
+      },
       "verify": false
     },
     {
@@ -774,7 +1029,9 @@
         {
           "lang": "en",
           "meanings": {
-            "en": "rain"
+            "en": "rain",
+            "es": "lluvia",
+            "fr": "pluie"
           },
           "position": "initial",
           "text": "rain"
@@ -782,7 +1039,8 @@
         {
           "lang": "fr",
           "meanings": {
-            "en": "dress"
+            "en": "dress",
+            "es": "vestido"
           },
           "position": "initial",
           "text": "robe"
@@ -790,7 +1048,8 @@
         {
           "lang": "es",
           "meanings": {
-            "en": "rose"
+            "en": "rose",
+            "fr": "rose"
           },
           "position": "initial",
           "text": "rosa"
@@ -811,6 +1070,17 @@
       },
       "order": 18,
       "translit": "r",
+      "ttsByLang": {
+        "en": {
+          "name": "ar"
+        },
+        "es": {
+          "name": "erre"
+        },
+        "fr": {
+          "name": "erre"
+        }
+      },
       "verify": false
     },
     {
@@ -819,7 +1089,9 @@
         {
           "lang": "en",
           "meanings": {
-            "en": "sun"
+            "en": "sun",
+            "es": "sol",
+            "fr": "soleil"
           },
           "position": "initial",
           "text": "sun"
@@ -827,7 +1099,8 @@
         {
           "lang": "fr",
           "meanings": {
-            "en": "sun"
+            "en": "sun",
+            "es": "sol"
           },
           "position": "initial",
           "text": "soleil"
@@ -835,7 +1108,8 @@
         {
           "lang": "es",
           "meanings": {
-            "en": "sun"
+            "en": "sun",
+            "fr": "soleil"
           },
           "position": "initial",
           "text": "sol"
@@ -856,6 +1130,17 @@
       },
       "order": 19,
       "translit": "s",
+      "ttsByLang": {
+        "en": {
+          "name": "ess"
+        },
+        "es": {
+          "name": "ese"
+        },
+        "fr": {
+          "name": "esse"
+        }
+      },
       "verify": false
     },
     {
@@ -864,7 +1149,9 @@
         {
           "lang": "en",
           "meanings": {
-            "en": "tree"
+            "en": "tree",
+            "es": "árbol",
+            "fr": "arbre"
           },
           "position": "initial",
           "text": "tree"
@@ -872,7 +1159,8 @@
         {
           "lang": "fr",
           "meanings": {
-            "en": "table"
+            "en": "table",
+            "es": "mesa"
           },
           "position": "initial",
           "text": "table"
@@ -880,7 +1168,8 @@
         {
           "lang": "es",
           "meanings": {
-            "en": "tomato"
+            "en": "tomato",
+            "fr": "tomate"
           },
           "position": "initial",
           "text": "tomate"
@@ -901,6 +1190,17 @@
       },
       "order": 20,
       "translit": "t",
+      "ttsByLang": {
+        "en": {
+          "name": "tee"
+        },
+        "es": {
+          "name": "te"
+        },
+        "fr": {
+          "name": "té"
+        }
+      },
       "verify": false
     },
     {
@@ -909,7 +1209,9 @@
         {
           "lang": "en",
           "meanings": {
-            "en": "umbrella"
+            "en": "umbrella",
+            "es": "paraguas",
+            "fr": "parapluie"
           },
           "position": "initial",
           "text": "umbrella"
@@ -917,7 +1219,8 @@
         {
           "lang": "fr",
           "meanings": {
-            "en": "uniform"
+            "en": "uniform",
+            "es": "uniforme"
           },
           "position": "initial",
           "text": "uniforme"
@@ -925,7 +1228,8 @@
         {
           "lang": "es",
           "meanings": {
-            "en": "grape"
+            "en": "grape",
+            "fr": "raisin"
           },
           "position": "initial",
           "text": "uva"
@@ -946,6 +1250,17 @@
       },
       "order": 21,
       "translit": "u",
+      "ttsByLang": {
+        "en": {
+          "name": "U"
+        },
+        "es": {
+          "name": "u"
+        },
+        "fr": {
+          "name": "u"
+        }
+      },
       "verify": false
     },
     {
@@ -954,7 +1269,9 @@
         {
           "lang": "en",
           "meanings": {
-            "en": "violin"
+            "en": "violin",
+            "es": "violín",
+            "fr": "violon"
           },
           "position": "initial",
           "text": "violin"
@@ -962,7 +1279,8 @@
         {
           "lang": "fr",
           "meanings": {
-            "en": "cow"
+            "en": "cow",
+            "es": "vaca"
           },
           "position": "initial",
           "text": "vache"
@@ -970,7 +1288,8 @@
         {
           "lang": "es",
           "meanings": {
-            "en": "cow"
+            "en": "cow",
+            "fr": "vache"
           },
           "position": "initial",
           "text": "vaca"
@@ -991,6 +1310,17 @@
       },
       "order": 22,
       "translit": "v",
+      "ttsByLang": {
+        "en": {
+          "name": "vee"
+        },
+        "es": {
+          "name": "uve"
+        },
+        "fr": {
+          "name": "vé"
+        }
+      },
       "verify": false
     },
     {
@@ -999,7 +1329,9 @@
         {
           "lang": "en",
           "meanings": {
-            "en": "water"
+            "en": "water",
+            "es": "agua",
+            "fr": "eau"
           },
           "position": "initial",
           "text": "water"
@@ -1007,7 +1339,8 @@
         {
           "lang": "fr",
           "meanings": {
-            "en": "railway carriage"
+            "en": "railway carriage",
+            "es": "vagón"
           },
           "position": "initial",
           "text": "wagon"
@@ -1015,7 +1348,8 @@
         {
           "lang": "es",
           "meanings": {
-            "en": "kiwi"
+            "en": "kiwi",
+            "fr": "kiwi"
           },
           "position": "medial",
           "text": "kiwi"
@@ -1037,6 +1371,17 @@
       "notes": ["K and W occur almost only in loanwords in French and Spanish."],
       "order": 23,
       "translit": "w",
+      "ttsByLang": {
+        "en": {
+          "name": "double-u"
+        },
+        "es": {
+          "name": "uve doble"
+        },
+        "fr": {
+          "name": "double vé"
+        }
+      },
       "verify": false
     },
     {
@@ -1045,7 +1390,9 @@
         {
           "lang": "en",
           "meanings": {
-            "en": "fox"
+            "en": "fox",
+            "es": "zorro",
+            "fr": "renard"
           },
           "position": "final",
           "text": "fox"
@@ -1053,7 +1400,8 @@
         {
           "lang": "fr",
           "meanings": {
-            "en": "taxi"
+            "en": "taxi",
+            "es": "taxi"
           },
           "position": "medial",
           "text": "taxi"
@@ -1061,7 +1409,8 @@
         {
           "lang": "es",
           "meanings": {
-            "en": "taxi"
+            "en": "taxi",
+            "fr": "taxi"
           },
           "position": "medial",
           "text": "taxi"
@@ -1082,6 +1431,17 @@
       },
       "order": 24,
       "translit": "x",
+      "ttsByLang": {
+        "en": {
+          "name": "ex"
+        },
+        "es": {
+          "name": "equis"
+        },
+        "fr": {
+          "name": "ixe"
+        }
+      },
       "verify": false
     },
     {
@@ -1090,7 +1450,9 @@
         {
           "lang": "en",
           "meanings": {
-            "en": "yellow"
+            "en": "yellow",
+            "es": "amarillo",
+            "fr": "jaune"
           },
           "position": "initial",
           "text": "yellow"
@@ -1098,7 +1460,8 @@
         {
           "lang": "fr",
           "meanings": {
-            "en": "yogurt"
+            "en": "yogurt",
+            "es": "yogur"
           },
           "position": "initial",
           "text": "yaourt"
@@ -1106,7 +1469,8 @@
         {
           "lang": "es",
           "meanings": {
-            "en": "yogurt"
+            "en": "yogurt",
+            "fr": "yaourt"
           },
           "position": "initial",
           "text": "yogur"
@@ -1127,6 +1491,17 @@
       },
       "order": 25,
       "translit": "y",
+      "ttsByLang": {
+        "en": {
+          "name": "wye"
+        },
+        "es": {
+          "name": "ye"
+        },
+        "fr": {
+          "name": "i grec"
+        }
+      },
       "verify": false
     },
     {
@@ -1135,7 +1510,9 @@
         {
           "lang": "en",
           "meanings": {
-            "en": "zebra"
+            "en": "zebra",
+            "es": "cebra",
+            "fr": "zèbre"
           },
           "position": "initial",
           "text": "zebra"
@@ -1143,7 +1520,8 @@
         {
           "lang": "fr",
           "meanings": {
-            "en": "zebra"
+            "en": "zebra",
+            "es": "cebra"
           },
           "position": "initial",
           "text": "zèbre"
@@ -1151,7 +1529,8 @@
         {
           "lang": "es",
           "meanings": {
-            "en": "shoe"
+            "en": "shoe",
+            "fr": "chaussure"
           },
           "position": "initial",
           "text": "zapato"
@@ -1172,6 +1551,17 @@
       },
       "order": 26,
       "translit": "z",
+      "ttsByLang": {
+        "en": {
+          "name": "zee"
+        },
+        "es": {
+          "name": "zeta"
+        },
+        "fr": {
+          "name": "zède"
+        }
+      },
       "verify": false
     },
     {
@@ -1180,7 +1570,8 @@
         {
           "lang": "fr",
           "meanings": {
-            "en": "there"
+            "en": "there",
+            "es": "allí"
           },
           "position": "final",
           "text": "là"
@@ -1201,6 +1592,11 @@
       },
       "order": 27,
       "translit": "à",
+      "ttsByLang": {
+        "fr": {
+          "name": "a accent grave"
+        }
+      },
       "verify": false
     },
     {
@@ -1209,7 +1605,8 @@
         {
           "lang": "fr",
           "meanings": {
-            "en": "cake"
+            "en": "cake",
+            "es": "pastel"
           },
           "position": "medial",
           "text": "gâteau"
@@ -1230,6 +1627,11 @@
       },
       "order": 28,
       "translit": "â",
+      "ttsByLang": {
+        "fr": {
+          "name": "a accent circonflexe"
+        }
+      },
       "verify": false
     },
     {
@@ -1238,7 +1640,8 @@
         {
           "lang": "es",
           "meanings": {
-            "en": "tree"
+            "en": "tree",
+            "fr": "arbre"
           },
           "position": "initial",
           "text": "árbol"
@@ -1259,6 +1662,11 @@
       },
       "order": 29,
       "translit": "á",
+      "ttsByLang": {
+        "es": {
+          "name": "a con tilde"
+        }
+      },
       "verify": false
     },
     {
@@ -1267,7 +1675,8 @@
         {
           "lang": "fr",
           "meanings": {
-            "en": "tied (equal rank)"
+            "en": "tied (equal rank)",
+            "es": "empatado"
           },
           "position": "medial",
           "text": "ex æquo"
@@ -1289,6 +1698,11 @@
       "notes": ["Rare in French (Latin loanwords only)."],
       "order": 30,
       "translit": "æ",
+      "ttsByLang": {
+        "fr": {
+          "name": "e dans l'a"
+        }
+      },
       "verify": false
     },
     {
@@ -1297,7 +1711,8 @@
         {
           "lang": "fr",
           "meanings": {
-            "en": "boy"
+            "en": "boy",
+            "es": "niño"
           },
           "position": "medial",
           "text": "garçon"
@@ -1318,6 +1733,11 @@
       },
       "order": 31,
       "translit": "ç",
+      "ttsByLang": {
+        "fr": {
+          "name": "c cédille"
+        }
+      },
       "verify": false
     },
     {
@@ -1326,7 +1746,8 @@
         {
           "lang": "fr",
           "meanings": {
-            "en": "school"
+            "en": "school",
+            "es": "escuela"
           },
           "position": "initial",
           "text": "école"
@@ -1334,7 +1755,8 @@
         {
           "lang": "es",
           "meanings": {
-            "en": "coffee"
+            "en": "coffee",
+            "fr": "café"
           },
           "position": "final",
           "text": "café"
@@ -1356,6 +1778,14 @@
       },
       "order": 32,
       "translit": "é",
+      "ttsByLang": {
+        "es": {
+          "name": "e con tilde"
+        },
+        "fr": {
+          "name": "e accent aigu"
+        }
+      },
       "verify": false
     },
     {
@@ -1364,7 +1794,8 @@
         {
           "lang": "fr",
           "meanings": {
-            "en": "mother"
+            "en": "mother",
+            "es": "madre"
           },
           "position": "medial",
           "text": "mère"
@@ -1385,6 +1816,11 @@
       },
       "order": 33,
       "translit": "è",
+      "ttsByLang": {
+        "fr": {
+          "name": "e accent grave"
+        }
+      },
       "verify": false
     },
     {
@@ -1393,7 +1829,8 @@
         {
           "lang": "fr",
           "meanings": {
-            "en": "forest"
+            "en": "forest",
+            "es": "bosque"
           },
           "position": "medial",
           "text": "forêt"
@@ -1414,6 +1851,11 @@
       },
       "order": 34,
       "translit": "ê",
+      "ttsByLang": {
+        "fr": {
+          "name": "e accent circonflexe"
+        }
+      },
       "verify": false
     },
     {
@@ -1422,7 +1864,8 @@
         {
           "lang": "fr",
           "meanings": {
-            "en": "Christmas"
+            "en": "Christmas",
+            "es": "Navidad"
           },
           "position": "medial",
           "text": "Noël"
@@ -1443,6 +1886,11 @@
       },
       "order": 35,
       "translit": "ë",
+      "ttsByLang": {
+        "fr": {
+          "name": "e tréma"
+        }
+      },
       "verify": false
     },
     {
@@ -1451,7 +1899,8 @@
         {
           "lang": "es",
           "meanings": {
-            "en": "country"
+            "en": "country",
+            "fr": "pays"
           },
           "position": "medial",
           "text": "país"
@@ -1472,6 +1921,11 @@
       },
       "order": 36,
       "translit": "í",
+      "ttsByLang": {
+        "es": {
+          "name": "i con tilde"
+        }
+      },
       "verify": false
     },
     {
@@ -1480,7 +1934,8 @@
         {
           "lang": "fr",
           "meanings": {
-            "en": "island"
+            "en": "island",
+            "es": "isla"
           },
           "position": "initial",
           "text": "île"
@@ -1501,6 +1956,11 @@
       },
       "order": 37,
       "translit": "î",
+      "ttsByLang": {
+        "fr": {
+          "name": "i accent circonflexe"
+        }
+      },
       "verify": false
     },
     {
@@ -1509,7 +1969,8 @@
         {
           "lang": "fr",
           "meanings": {
-            "en": "corn (maize)"
+            "en": "corn (maize)",
+            "es": "maíz"
           },
           "position": "medial",
           "text": "maïs"
@@ -1530,6 +1991,11 @@
       },
       "order": 38,
       "translit": "ï",
+      "ttsByLang": {
+        "fr": {
+          "name": "i tréma"
+        }
+      },
       "verify": false
     },
     {
@@ -1538,7 +2004,8 @@
         {
           "lang": "es",
           "meanings": {
-            "en": "child (boy)"
+            "en": "child (boy)",
+            "fr": "enfant (garçon)"
           },
           "position": "medial",
           "text": "niño"
@@ -1560,6 +2027,11 @@
       "notes": ["A separate letter of the Spanish alphabet (sorted after n)."],
       "order": 39,
       "translit": "ñ",
+      "ttsByLang": {
+        "es": {
+          "name": "eñe"
+        }
+      },
       "verify": false
     },
     {
@@ -1568,7 +2040,8 @@
         {
           "lang": "es",
           "meanings": {
-            "en": "heart"
+            "en": "heart",
+            "fr": "cœur"
           },
           "position": "medial",
           "text": "corazón"
@@ -1589,6 +2062,11 @@
       },
       "order": 40,
       "translit": "ó",
+      "ttsByLang": {
+        "es": {
+          "name": "o con tilde"
+        }
+      },
       "verify": false
     },
     {
@@ -1597,7 +2075,8 @@
         {
           "lang": "fr",
           "meanings": {
-            "en": "hospital"
+            "en": "hospital",
+            "es": "hospital"
           },
           "position": "medial",
           "text": "hôpital"
@@ -1618,6 +2097,11 @@
       },
       "order": 41,
       "translit": "ô",
+      "ttsByLang": {
+        "fr": {
+          "name": "o accent circonflexe"
+        }
+      },
       "verify": false
     },
     {
@@ -1626,7 +2110,8 @@
         {
           "lang": "fr",
           "meanings": {
-            "en": "heart"
+            "en": "heart",
+            "es": "corazón"
           },
           "position": "medial",
           "text": "cœur"
@@ -1647,6 +2132,11 @@
       },
       "order": 42,
       "translit": "œ",
+      "ttsByLang": {
+        "fr": {
+          "name": "e dans l'o"
+        }
+      },
       "verify": false
     },
     {
@@ -1655,7 +2145,8 @@
         {
           "lang": "es",
           "meanings": {
-            "en": "music"
+            "en": "music",
+            "fr": "musique"
           },
           "position": "medial",
           "text": "música"
@@ -1676,6 +2167,11 @@
       },
       "order": 43,
       "translit": "ú",
+      "ttsByLang": {
+        "es": {
+          "name": "u con tilde"
+        }
+      },
       "verify": false
     },
     {
@@ -1684,7 +2180,8 @@
         {
           "lang": "fr",
           "meanings": {
-            "en": "where"
+            "en": "where",
+            "es": "dónde"
           },
           "position": "final",
           "text": "où"
@@ -1706,6 +2203,11 @@
       "notes": ["Only in the word \"où\"."],
       "order": 44,
       "translit": "ù",
+      "ttsByLang": {
+        "fr": {
+          "name": "u accent grave"
+        }
+      },
       "verify": false
     },
     {
@@ -1714,7 +2216,8 @@
         {
           "lang": "fr",
           "meanings": {
-            "en": "flute"
+            "en": "flute",
+            "es": "flauta"
           },
           "position": "medial",
           "text": "flûte"
@@ -1735,6 +2238,11 @@
       },
       "order": 45,
       "translit": "û",
+      "ttsByLang": {
+        "fr": {
+          "name": "u accent circonflexe"
+        }
+      },
       "verify": false
     },
     {
@@ -1743,7 +2251,8 @@
         {
           "lang": "fr",
           "meanings": {
-            "en": "sharp (fem., 1990 spelling)"
+            "en": "sharp (fem., 1990 spelling)",
+            "es": "aguda"
           },
           "position": "medial",
           "text": "aigüe"
@@ -1751,7 +2260,8 @@
         {
           "lang": "es",
           "meanings": {
-            "en": "penguin"
+            "en": "penguin",
+            "fr": "manchot"
           },
           "position": "medial",
           "text": "pingüino"
@@ -1774,6 +2284,14 @@
       "notes": ["Common in Spanish (güe, güi); rare in French."],
       "order": 46,
       "translit": "ü",
+      "ttsByLang": {
+        "es": {
+          "name": "u con diéresis"
+        },
+        "fr": {
+          "name": "u tréma"
+        }
+      },
       "verify": false
     },
     {
@@ -1782,7 +2300,8 @@
         {
           "lang": "fr",
           "meanings": {
-            "en": "(place name)"
+            "en": "(place name)",
+            "es": "(nombre de lugar)"
           },
           "position": "medial",
           "text": "L'Haÿ-les-Roses"
@@ -1804,6 +2323,11 @@
       "notes": ["Practically only in proper names; low priority."],
       "order": 47,
       "translit": "ÿ",
+      "ttsByLang": {
+        "fr": {
+          "name": "i grec tréma"
+        }
+      },
       "verify": false
     }
   ],

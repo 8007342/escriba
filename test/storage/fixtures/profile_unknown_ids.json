@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 2,
+  "knownLanguages": ["ja", "tlh"],
+  "targetScripts": ["latn-en", "xx"],
+  "ageBand": "adult",
+  "baseline": {
+    "lettersPerMinute": 50,
+    "secondsPerStroke": 0.59999999999999998
+  },
+  "interests": ["food", "no_such_topic"],
+  "settings": {
+    "noSuchSetting": "kept"
+  }
+}

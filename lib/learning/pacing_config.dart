@@ -45,12 +45,18 @@ class PacingConfig {
     this.defaultFirstGroupSize = 6,
     this.recentSpeedWindow = 20,
     this.minRecallsForGate = 8,
-    this.batchMaxAdult = 6,
+    this.batchMaxAdult = 8,
     this.batchMinAdult = 3,
     this.batchMaxChild = 3,
     this.batchGrowAccuracy = 0.95,
+    this.batchQuickAbove = 6,
+    this.batchQuickTimeRatio = 1.2,
     this.sessionNewItemsAdult = 12,
     this.sessionNewItemsChild = 4,
+    this.sessionNewItemsStepAdult = 4,
+    this.sessionNewItemsStepChild = 0,
+    this.sessionNewItemsCeilingAdult = 24,
+    this.sessionNewItemsCeilingChild = 4,
     this.roundCardsAdult = 30,
     this.roundCardsChild = 12,
     this.rungSkipAdult = 2,
@@ -60,10 +66,13 @@ class PacingConfig {
     this.quickRecallsToAcquire = 2,
     this.fastTrackRecalls = 2,
     this.fastTrackInterleaved = 1,
+    this.cruisingRecallsToAcquire = 2,
+    this.cruisingInterleavedRecalls = 1,
     this.probeFirstChance = 0.6,
     this.wordsMinAcquiredLetters = 3,
     this.wordShare = 0.25,
     this.wordShareProficient = 0.5,
+    this.wordShareCruising = 0.5,
     this.probeMaxCardsAdult = 8,
     this.probeMaxCardsChild = 5,
     this.probePassScore = 0.7,
@@ -193,9 +202,19 @@ class PacingConfig {
   final int batchMaxChild;
   final double batchGrowAccuracy;
 
-  /// New items one session may introduce over its chained batches.
+  /// A batch grows past [batchQuickAbove] items only when the last one was
+  /// written at this median time ratio or faster.
+  final int batchQuickAbove;
+  final double batchQuickTimeRatio;
+
+  /// New items one session may introduce over its chained batches: at first,
+  /// how much each clean and quick batch adds, and the most.
   final int sessionNewItemsAdult;
   final int sessionNewItemsChild;
+  final int sessionNewItemsStepAdult;
+  final int sessionNewItemsStepChild;
+  final int sessionNewItemsCeilingAdult;
+  final int sessionNewItemsCeilingChild;
 
   /// Cards per round; after a round the page offers "another round".
   final int roundCardsAdult;
@@ -212,6 +231,11 @@ class PacingConfig {
   final int fastTrackRecalls;
   final int fastTrackInterleaved;
 
+  /// Legible recalls (of which interleaved) that acquire any item while an
+  /// adult is cruising (the accelerate zone).
+  final int cruisingRecallsToAcquire;
+  final int cruisingInterleavedRecalls;
+
   /// A new item is introduced probe-first when the learner's estimated
   /// chance of writing it (Elo) is at least this.
   final double probeFirstChance;
@@ -220,10 +244,12 @@ class PacingConfig {
   /// Acquired letters a script needs before word cards are offered.
   final int wordsMinAcquiredLetters;
 
-  /// Target share of word cards once words are available, and for a
-  /// learner whose word-tier proficiency is above the first words.
+  /// Target share of word cards once words are available, for a learner
+  /// whose word-tier proficiency is above the first words, and for an adult
+  /// who is cruising.
   final double wordShare;
   final double wordShareProficient;
+  final double wordShareCruising;
 
   // --- Placement probe ------------------------------------------------------
   final int probeMaxCardsAdult;
@@ -264,10 +290,27 @@ class PacingConfig {
   int batchMax(LearnerProfile p) => p == LearnerProfile.adult ? batchMaxAdult : batchMaxChild;
   int sessionNewItems(LearnerProfile p) =>
       p == LearnerProfile.adult ? sessionNewItemsAdult : sessionNewItemsChild;
+  int sessionNewItemsStep(LearnerProfile p) =>
+      p == LearnerProfile.adult ? sessionNewItemsStepAdult : sessionNewItemsStepChild;
+  int sessionNewItemsCeiling(LearnerProfile p) =>
+      p == LearnerProfile.adult ? sessionNewItemsCeilingAdult : sessionNewItemsCeilingChild;
+
+  /// Whether quick, correct writing opens the shortcuts of the accelerated
+  /// path (trace straight to recall, fewer recalls, more words, whole groups
+  /// probed). Children keep the ordinary ladder.
+  bool accelerates(LearnerProfile p) => p == LearnerProfile.adult;
+
+  /// Whether the opening circuit holds one new item per selected script,
+  /// beyond the batch size.
+  bool opensEveryScript(LearnerProfile p) => p == LearnerProfile.adult;
+
   int roundCards(LearnerProfile p) => p == LearnerProfile.adult ? roundCardsAdult : roundCardsChild;
   int rungSkip(LearnerProfile p) => p == LearnerProfile.adult ? rungSkipAdult : rungSkipChild;
   int probeMaxCards(LearnerProfile p) =>
       p == LearnerProfile.adult ? probeMaxCardsAdult : probeMaxCardsChild;
+
+  /// Whether a new script starts with guided writing, without placement.
+  bool startsGuided(LearnerProfile p) => p == LearnerProfile.child;
 
   /// Novelty factor for a script in which the learner has mastered
   /// [masteredInScript] items.

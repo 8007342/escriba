@@ -27,6 +27,10 @@ enum CardPurpose {
   /// A new item introduced at recall because the learner probably knows it.
   probeFirst,
 
+  /// The learner said "I know this": one recall. Legible places the item;
+  /// otherwise the ordinary ladder goes on, with no other consequence.
+  claim,
+
   /// A word spelled with acquired letters.
   word,
 
@@ -95,7 +99,19 @@ class Card {
 
   /// A placement or probe-first card: written unaided, with an "I don't
   /// know this one" way out.
-  bool get isProbe => purpose == CardPurpose.placement || purpose == CardPurpose.probeFirst;
+  bool get isProbe =>
+      purpose == CardPurpose.placement || purpose == CardPurpose.probeFirst || purpose == CardPurpose.claim;
+
+  /// This card as the recall the learner asked for with "I know this".
+  Card asClaim() => Card(
+        itemId: itemId,
+        script: script,
+        assistance: Assistance.recall,
+        isNew: isNew,
+        isReview: false,
+        purpose: CardPurpose.claim,
+        isWord: isWord,
+      );
 
   @override
   String toString() =>
@@ -143,16 +159,20 @@ class _Cand {
 ///    only while reviews keep at least 70% of the session's cards. Words
 ///    take up to a quarter of the cards (half for a learner whose word-
 ///    tier proficiency is above the first words) ahead of ladder cards.
-/// 3. New items come in batches (adult 4, adapting 3–6; child 2–3) that
-///    chain within the session up to 12 (child 4) new items. A batch opens
+/// 3. New items come in batches (adult 4, adapting 3–8; child 2–3) that
+///    chain within the session up to 12 (child 4) new items; for an adult
+///    each batch written clean and quick adds 4, up to 24. A batch opens
 ///    when the previous one is acquired, every item still learning at
 ///    session start is acquired, recent review/probe recall accuracy is at
 ///    least 85% (blocking only once 8 such recalls exist), no reviews are
 ///    due, and the stop-new rule has not hit. The slots are spread over
 ///    the active scripts one at a time, fewest items introduced first
 ///    (ties in target order). A new item the learner probably knows (Elo
-///    chance ≥ 0.6, or the first group after a placement) is introduced
-///    probe-first at recall.
+///    chance ≥ 0.6, the first group after a placement, or an adult's next
+///    group after two in a row were tested out or placed) is introduced
+///    probe-first at recall. While an adult is cruising ([zpdZone]
+///    accelerate), an excellent first trace leads straight to recall, 2
+///    recalls (1 interleaved) acquire an item, and half the cards are words.
 /// 4. Scripts rotate round-robin; no script gets a third consecutive card
 ///    while another script has a candidate. Without due reviews each
 ///    script in turn gives its best card. A learning item waits for other
@@ -173,6 +193,8 @@ class _Cand {
 ///    [PacingConfig.preferredReviewShare] of the cards. Placement probes,
 ///    due reviews first, the 70% review share, the new-item caps and gates,
 ///    the stop-new rule and at most two cards in a row per script hold.
+/// 7. The learner can answer a card that is not acquired yet with "I know
+///    this" ([claimKnown]) or "not now" ([notNow]).
 class SessionPlanner {
   SessionPlanner({
     required Map<String, List<LearningItem>> itemsByScript,
@@ -294,6 +316,10 @@ class SessionPlanner {
   /// is cruising above 92% recall accuracy with quick pace.
   int get effectiveRungSkip =>
       config.rungSkip(profile) + (zpdZone == ZpdZone.accelerate ? 1 : 0);
+
+  /// Quick, correct writing on a profile that accelerates: the shortcuts of
+  /// the accelerated path are open.
+  bool get isCruising => config.accelerates(profile) && zpdZone == ZpdZone.accelerate;
   final Map<String, List<LearningItem>> _byScript = {};
   final Map<String, String> _sharedOwner = {};
   final Map<String, List<LearningItem>> _words = {};
@@ -314,6 +340,15 @@ class SessionPlanner {
   final List<String> _outcomeKeys = [];
   final Set<String> _introduced = {};
   final Set<String> _batch = {};
+
+  /// Time ratios of the batch's legible attempts.
+  final List<double> _batchRatios = [];
+
+  /// Batches of this session acquired clean and quick.
+  int _quickBatches = 0;
+
+  /// Items the learner put off with "not now".
+  final Set<String> _putOff = {};
   final Map<String, bool> _firstTry = {};
 
   /// Failures and skips in a row this session, by item; from
@@ -359,8 +394,8 @@ class SessionPlanner {
         : _batchSize;
     // Reserve one place per selected script on the opening circuit.
     // Subsequent batches use the learner's adaptive size as usual.
-    if (profile == LearnerProfile.adult && _introduced.length == _batch.length) {
-      return math.max(size, math.min(_activeScripts.length, config.sessionNewItems(profile)));
+    if (config.opensEveryScript(profile) && _introduced.length == _batch.length) {
+      return math.max(size, math.min(_activeScripts.length, sessionNewItems));
     }
     return size;
   }
@@ -409,6 +444,12 @@ class SessionPlanner {
 
   /// Size of the current new-item batch.
   int get batchSize => _batchSize;
+
+  /// New items this session may introduce, so far: each batch written clean
+  /// and quick raises it.
+  int get sessionNewItems => math.min(
+      config.sessionNewItemsCeiling(profile),
+      config.sessionNewItems(profile) + _quickBatches * config.sessionNewItemsStep(profile));
 
   /// Teaching groups of [script] in order (for placement and tests).
   List<List<LearningItem>> groupsOf(String script) => _groups[script] ?? const [];
@@ -467,7 +508,11 @@ class SessionPlanner {
     final sameRun = p != null && p.ladderSession == sessionId;
     int left(int need, int have) => math.max(0, need - (sameRun ? have : 0));
     final quick = c.item.isQuick;
-    final needed = quick ? config.quickRecallsToAcquire : config.recallsToAcquire;
+    final needed = isCruising
+        ? config.cruisingRecallsToAcquire
+        : quick
+        ? config.quickRecallsToAcquire
+        : config.recallsToAcquire;
     final traces = quick ? 1 : config.tracesToAdvance;
     final recalls = left(needed, p?.recalls ?? 0);
     final cover = quick ? 0 : config.coverWriteComparesToAdvance;
@@ -526,8 +571,56 @@ class SessionPlanner {
     return card;
   }
 
-  /// Whether the item was failed or skipped too often to come back today.
-  bool isSetAside(String key) => (_failRun[key] ?? 0) >= config.setAsideAfterFails;
+  /// Whether the item was failed or skipped too often to come back today,
+  /// or put off by the learner.
+  bool isSetAside(String key) => _putOff.contains(key) || (_failRun[key] ?? 0) >= config.setAsideAfterFails;
+
+  /// Whether the learner can answer [card] with [claimKnown] or [notNow]:
+  /// it is the open card, its item is not acquired, and it is not a
+  /// placement probe (which already asks what the learner knows).
+  bool canSkip(Card card) =>
+      !_answered &&
+      _issued.isNotEmpty &&
+      identical(_issued.last, card) &&
+      card.purpose != CardPurpose.placement &&
+      !(_states[_issuedKeys.last]?.state.isAcquiredOrBetter ?? false);
+
+  /// "I know this": the open card becomes one recall of its item.
+  Card claimKnown() {
+    assert(canSkip(_issued.last));
+    return _issued.last = _issued.last.asClaim();
+  }
+
+  /// "Not now": the open card's item is set aside for the session. Its state
+  /// and schedule stay as they are, nothing counts as a failure, and a new
+  /// item gives its place back.
+  void notNow() {
+    assert(canSkip(_issued.last));
+    final key = _issuedKeys.last;
+    _putOff.add(key);
+    _batch.remove(key);
+    if (_states[key] == null) _introduced.remove(key);
+    _answered = true;
+  }
+
+  /// The recall of a claimed item.
+  ItemState _recordClaim(LearningItem item, AttemptOutcome o, AttemptRecord record) {
+    final key = item.stateKey;
+    final prior = _states[key];
+    final knows = o.legible && o.level == Assistance.recall;
+    final recent = [...?prior?.recent, record];
+    final keep = recent.length <= ItemState.recentLimit ? recent : recent.sublist(recent.length - ItemState.recentLimit);
+    final base = knows
+        ? ItemState.placed(key, o.at,
+            score: attemptScore(legible: true, timeRatio: record.timeRatio), scheduler: _scheduler, config: config)
+        : prior ?? _initialState(item, CardPurpose.ladder);
+    final updated = ItemState(
+        key: key, progress: base.progress, card: base.card, facets: base.facets, recent: knows ? keep : base.recent);
+    _states[key] = updated;
+    _changed.add(key);
+    _outcomeKeys.add(key);
+    return updated;
+  }
 
   void _failed(String key) {
     _failRun[key] = (_failRun[key] ?? 0) + 1;
@@ -552,6 +645,7 @@ class SessionPlanner {
     final probe = purpose == CardPurpose.placement || purpose == CardPurpose.probeFirst;
     final record = AttemptRecord.fromOutcome(o,
         sessionId: sessionId, expected: expected, gap: gap);
+    if (purpose == CardPurpose.claim) return _recordClaim(item, o, record);
     final assisted = card?.assistance == Assistance.recall && o.level == Assistance.trace;
     final prior = _states[key] ?? (assisted || (item.isWord && card?.assistance == Assistance.trace)
         ? ItemState(key: key, progress: const MasteryProgress(level: Assistance.trace))
@@ -563,14 +657,17 @@ class SessionPlanner {
       rungSkip: effectiveRungSkip,
       probe: probe,
       quick: item.isQuick,
+      cruising: isCruising,
       facet: card?.facet.name ?? 'form',
     );
     _states[key] = updated;
     // Widen the rotation as soon as the learner confidently writes a
-    // new form. Keep the existing profile ceiling and spaced recall gates.
+    // new form. Keep the existing profile ceiling and spaced recall gates;
+    // the largest batches are for whole batches written quickly.
     if (card?.isNew == true && !item.isWord && !probe &&
         updated.progress.fastTrack && !_batchDropBack) {
-      _batchSize = math.min(config.batchMax(profile), _batchSize + 1);
+      _batchSize = math.max(_batchSize,
+          math.min(math.min(config.batchMax(profile), config.batchQuickAbove), _batchSize + 1));
     }
     _changed.add(key);
     _outcomeKeys.add(key);
@@ -640,6 +737,7 @@ class SessionPlanner {
     }
     if (_batch.contains(key) && o.level != Assistance.demo) {
       _firstTry.putIfAbsent(key, () => o.legible);
+      if (o.legible) _batchRatios.add(record.timeRatio);
       if (updated.level.index < prior.level.index && prior.level != Assistance.demo && !prior.progress.fastTrack) {
         _batchDropBack = true;
       }
@@ -758,14 +856,15 @@ class SessionPlanner {
   /// not a Latin look-alike), then word bands (2–3 and 4–7 letters).
   List<ProbePosition> _positions(String script) {
     final out = <ProbePosition>[];
-    for (final g in _groups[script] ?? const <List<LearningItem>>[]) {
+    for (final g in _familiarGroups(script)) {
       final pick = [
         ...g.where((i) => i.lookalike != Lookalike.trueFriend),
         ...g.where((i) => i.lookalike == Lookalike.trueFriend),
       ];
       out.add(ProbePosition(pick.take(2).toList()));
     }
-    final words = _words[script] ?? const <LearningItem>[];
+    final unfamiliar = {for (final i in _byScript[script] ?? const <LearningItem>[]) if (i.unfamiliar) i.stateKey};
+    final words = (_words[script] ?? const <LearningItem>[]).where((w) => !w.components.any(unfamiliar.contains));
     final short = words.where((w) => w.components.length >= 2 && w.components.length <= 3).take(2).toList();
     final long = words.where((w) => w.components.length >= 4 && w.components.length <= 7).take(2).toList();
     if (short.isNotEmpty) out.add(ProbePosition(short, word: true));
@@ -773,10 +872,15 @@ class SessionPlanner {
     return out;
   }
 
+  /// The groups a placement decides on. Unfamiliar letters come after them,
+  /// so a probe position is a group's index.
+  List<List<LearningItem>> _familiarGroups(String script) =>
+      [for (final g in _groups[script] ?? const <List<LearningItem>>[]) if (!g.first.unfamiliar) g];
+
   /// Where the gallop starts: "a little" at the second teaching group, "I
   /// can write it" at the first word band.
   int _probeStart(String script, SelfReport r) {
-    final groups = (_groups[script] ?? const []).length;
+    final groups = _familiarGroups(script).length;
     return switch (r) {
       SelfReport.never => 0,
       SelfReport.little => math.min(1, math.max(0, groups - 1)),
@@ -805,7 +909,7 @@ class SessionPlanner {
   void _credit(String script, PlacementProbe probe) {
     _probes.remove(script);
     final now = _now();
-    final groups = _groups[script] ?? const <List<LearningItem>>[];
+    final groups = _familiarGroups(script);
     final top = math.min(probe.level, groups.length - 1);
     for (var gi = 0; gi <= top; gi++) {
       final score = probe.scoreAt(gi) ?? probe.levelScore;
@@ -890,9 +994,16 @@ class SessionPlanner {
   /// attempts' evidence before any probe-first card.
   bool _probeFirst(LearningItem item) {
     final p = _prof[item.script];
-    if (p == null) return false;
+    if (p == null || item.unfamiliar) return false;
     final placed = p.placedLevel;
-    if (placed != null && placed >= 0 && _groupIndex[item.stateKey] == placed + 1) return true;
+    final group = _groupIndex[item.stateKey];
+    if (placed != null && placed >= 0 && group == placed + 1) return true;
+    // Two groups in a row that proved easy: the next one is probed whole.
+    bool easy(int g) =>
+        placed != null && g <= placed || _testedOutGroups.contains('${item.script}|$g');
+    if (config.accelerates(profile) && group != null && group >= 2 && easy(group - 1) && easy(group - 2)) {
+      return true;
+    }
     if (p.selfReport == SelfReport.never && p.attempts < config.minAttemptsForStopNew) return false;
     return chanceOf(item) >= config.probeFirstChance;
   }
@@ -902,13 +1013,14 @@ class SessionPlanner {
   int _freshRoom() => math.max(
       0,
       math.min(_batchCap - _batch.length,
-          config.sessionNewItems(profile) - _introduced.length));
+          sessionNewItems - _introduced.length));
 
   bool get _batchAcquired => _batch.every((k) => _states[k]?.state.isAcquiredOrBetter ?? false);
 
   /// A full batch that is acquired makes room for the next one, adapting
-  /// its size: +1 when every first try was legible (≥ 95%), −1 after a
-  /// drop-back.
+  /// its size: +1 when every first try was legible (≥ 95%), past
+  /// [PacingConfig.batchQuickAbove] only when it was also quick; −1 after a
+  /// drop-back. A clean and quick batch also raises [sessionNewItems].
   void _maybeRollBatch() {
     if (_batch.isEmpty || _batch.length < _batchCap || !_batchAcquired) return;
     final tries = [for (final k in _batch) _firstTry[k] ?? true];
@@ -916,9 +1028,14 @@ class SessionPlanner {
     if (_batchDropBack) {
       _batchSize = math.max(config.batchMin(profile), _batchSize - 1);
     } else if (acc >= config.batchGrowAccuracy) {
-      _batchSize = math.min(config.batchMax(profile), _batchSize + 1);
+      final quick = _batchRatios.isNotEmpty && median(_batchRatios) <= config.batchQuickTimeRatio;
+      if (quick || _batchSize < config.batchQuickAbove) {
+        _batchSize = math.min(config.batchMax(profile), _batchSize + 1);
+      }
+      if (quick) _quickBatches++;
     }
     _batch.clear();
+    _batchRatios.clear();
     _batchDropBack = false;
   }
 
@@ -930,7 +1047,7 @@ class SessionPlanner {
   /// rule and the recall accuracy gate count.
   bool _gatesOpen({bool assumeProgress = false}) {
     if (_stopNew) return false;
-    if (_introduced.length >= config.sessionNewItems(profile)) return false;
+    if (_introduced.length >= sessionNewItems) return false;
     for (final k in assumeProgress ? const <String>[] : _carriedLearning) {
       if (!isSetAside(k) && !(_states[k]?.state.isAcquiredOrBetter ?? false)) return false;
     }
@@ -957,7 +1074,7 @@ class SessionPlanner {
       for (final item in _byScript[script] ?? const <LearningItem>[]) {
         final key = item.stateKey;
         if ((_sharedOwner[key] ?? script) != script || !seen.add(key)) continue;
-        if (!relaxed && isSetAside(key)) continue;
+        if (relaxed ? _putOff.contains(key) : isSetAside(key)) continue;
         final base = item.variantOf == null ? null : _items[item.variantOf];
         if (base != null &&
             active.contains(base.script) &&
@@ -982,7 +1099,8 @@ class SessionPlanner {
         }
       }
       if (!forPlan) {
-        out.addAll(_wordCandidates(script, now, seen).where((c) => relaxed || !isSetAside(c.item.stateKey)));
+        out.addAll(_wordCandidates(script, now, seen).where(
+            (c) => relaxed ? !_putOff.contains(c.item.stateKey) : !isSetAside(c.item.stateKey)));
       }
     }
     final hasReviews = out.any((c) => c.kind == _Kind.review);
@@ -1117,7 +1235,8 @@ class SessionPlanner {
   }
 
   /// Word cards wanted now: below the target share (a quarter of the
-  /// cards; half when the learner's word tier is above the first words;
+  /// cards; half when the learner's word tier is above the first words, or
+  /// while an adult is cruising;
   /// raised by "more words", halved by "more letters"; none ahead of new
   /// letters with "more new letters").
   bool _wantWord(String script) {
@@ -1128,6 +1247,7 @@ class SessionPlanner {
     final p = _prof[script];
     final proficient = p != null && p.chance(wordDifficulty(2), word: true) >= config.probeFirstChance;
     var target = proficient ? config.wordShareProficient : config.wordShare;
+    if (isCruising) target = math.max(target, config.wordShareCruising);
     if (pr.moreWords) target = math.max(target, config.preferredWordShare);
     if (pr.moreLetters) target /= 2;
     return _wordCards < target * (_issued.length + 1);
@@ -1156,7 +1276,7 @@ class SessionPlanner {
     if (main.isNotEmpty && main.every((c) => _cardsSince(c.item.stateKey) == 0)) {
       final alternatives = _candidates(relaxed: true)
           .where((c) => _ready(c) && !c.item.isWord);
-      if (_introduced.length < config.sessionNewItems(profile)) main.addAll(alternatives);
+      if (_introduced.length < sessionNewItems) main.addAll(alternatives);
     }
     // A genuinely single-card deck has no useful interleaving left.
     main.removeWhere((c) => _cardsSince(c.item.stateKey) == 0);
@@ -1252,7 +1372,7 @@ class SessionPlanner {
         continue;
       }
       if (!_scriptAllowed(c.script)) continue;
-      if (!_introduced.contains(item.stateKey) && _introduced.length >= config.sessionNewItems(profile)) {
+      if (!_introduced.contains(item.stateKey) && _introduced.length >= sessionNewItems) {
         continue;
       }
       return _groupTestOutQueue.removeAt(i);
