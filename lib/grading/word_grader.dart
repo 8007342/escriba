@@ -15,6 +15,7 @@ import 'render/reference_renderer.dart';
 import 'stage0.dart';
 import 'style_profile.dart';
 import 'word_cells.dart';
+import 'word_letters.dart';
 import 'word_shape.dart';
 
 /// Finds a character's reference strokes for a grading script (null: none).
@@ -30,7 +31,10 @@ const cellScripts = {'hani', 'hans', 'hant', 'jpan', 'hang'};
 ///
 /// * Square-cell scripts (Han, kana, Hangul): one character at a time with
 ///   the single-character pipeline, stroke order included (`word_cells.dart`).
-/// * Every other script: the whole word at letter scale, aligned elastically
+/// * Scripts whose letters stand apart (Hebrew, printed Cyrillic): the
+///   strokes are shared out over the letters and each is judged as on its
+///   own card (`word_letters.dart`); the word passes that way or the next.
+/// * Every script but the first kind: the whole word at letter scale, aligned elastically
 ///   along the line, dots counted where they belong (`word_shape.dart`); a
 ///   confident [neural] reading can also pass it.
 ///
@@ -228,6 +232,130 @@ class WordGrader {
     return best;
   }
 
+  // ------------------------------------------------------------ letters
+
+  /// Judges each letter of [word] by itself; null when the strokes cannot be
+  /// shared out over its letters (joined or missing ones).
+  Future<({LetterSplit split, List<Assessment> letters})?> _judgeLetters(
+    List<GradingStroke> strokes,
+    GradingFrame frame,
+    String word,
+    TextStyle style,
+    String? styleKey,
+    String? script,
+    bool rtl,
+  ) async {
+    if (!apartScripts.contains(script)) return null;
+    final chars = lettersOf(word);
+    if (chars.length < 2 || strokes.length < chars.length) return null;
+    final ink = Bounds.of([for (final s in strokes) for (final p in s.points) P2(p.x, p.y)]);
+    final model = (await renderer.renderWord(word, style, styleKey: styleKey));
+    final mb = model.bounds;
+    if (ink == null || mb == null || ink.height <= 0 || mb.height <= 0) return null;
+    // A first guess of the size and the line, from the height of the word.
+    final unit = (ink.height / mb.height * kWordEm).clamp(frame.unit * 0.4, frame.unit * 2.5);
+    final baseline = ink.maxY - (mb.maxY - model.baselineY) / kWordEm * unit;
+    final box = letterFrame(0, 0, unit);
+    final t = config.stage0For(script);
+    final targets = [for (final c in chars) await renderer.render(c, style, box, styleKey: styleKey)];
+    final split = splitLetters(strokes, targets, unit: unit, baselineY: baseline, rtl: rtl, thresholds: t);
+    if (split == null) return null;
+    final pipeline = GradingPipeline(config: config);
+    final profile = StyleProfile.defaultFor(script!);
+    return (
+      split: split,
+      letters: [
+        for (final (i, c) in chars.indexed)
+          pipeline.run(
+            strokes: [for (final k in split.groups[i]) strokes[k]],
+            frame: split.frames[i],
+            target: await renderer.render(c, style, split.frames[i], styleKey: styleKey),
+            confusables: [
+              for (final o in lookalikes?.call(script, c) ?? const <String>[])
+                if (script != 'hebr' || _canStand(o, i == chars.length - 1))
+                  await renderer.render(o, style, split.frames[i], styleKey: styleKey),
+            ],
+            profile: profile,
+          ),
+      ],
+    );
+  }
+
+  /// Match from which a letter found in a word surely is that letter's
+  /// attempt. Measured on simulated hands, even and uneven: 99% of right
+  /// words pass, and fewer wrong ones than when judged as one shape only.
+  static const _clearlyRead = 0.7;
+
+  /// Hebrew's five final letters stand at the end of a word only, and their
+  /// everyday forms nowhere else: ר inside a word is never taken for ך.
+  static bool _canStand(String letter, bool last) =>
+      last ? !'כמנפצ'.contains(letter) : !'ךםןףץ'.contains(letter);
+
+  /// The better of [word] as spelled and without its vowel points, which
+  /// grown-ups leave out.
+  Future<({LetterSplit split, List<Assessment> letters})?> _bestLetters(
+    List<GradingStroke> strokes,
+    GradingFrame frame,
+    String word,
+    TextStyle style,
+    String? styleKey,
+    String? script,
+    bool rtl,
+  ) async {
+    ({LetterSplit split, List<Assessment> letters})? best;
+    double score(List<Assessment> l) => l.fold(0.0, (a, x) => a + x.scores.match + (x.legible ? 1 : 0)) / l.length;
+    Future<void> judge(List<GradingStroke> ink, String w) async {
+      final r = await _judgeLetters(ink, frame, w, style, styleKey, script, rtl);
+      if (r != null && (best == null || score(r.letters) > score(best!.letters))) best = r;
+    }
+
+    await judge(strokes, word);
+    final plain = withoutMarks(word);
+    if (script == 'hebr' && plain != word) {
+      await judge(strokes, plain);
+      // Points written, but not quite like the font's: the letters decide.
+      await judge([for (final s in strokes) if (!_isPoint(s, frame)) s], plain);
+    }
+    return best;
+  }
+
+  /// Small enough for a vowel point (a י is larger).
+  static bool _isPoint(GradingStroke s, GradingFrame frame) {
+    final b = Bounds.of([for (final p in s.points) P2(p.x, p.y)]);
+    return b != null && math.max(b.width, b.height) < 0.2 * frame.unit;
+  }
+
+  static double _mean(List<Assessment> l, double Function(Stage0Scores) f) =>
+      l.fold(0.0, (a, x) => a + f(x.scores)) / l.length;
+
+  /// The word's verdict from its [letters]; the marks are on the ones that
+  /// fail only.
+  Assessment _fromLetters(LetterSplit split, List<Assessment> letters) {
+    final legible = letters.every((a) => a.legible);
+    final off = letters.where((a) => !a.legible).toList();
+    return Assessment(
+      legible: legible,
+      scores: Stage0Scores(
+        shape: _mean(letters, (s) => s.shape),
+        proportion: _mean(letters, (s) => s.proportion),
+        position: _mean(letters, (s) => s.position),
+        coverage: _mean(letters, (s) => s.coverage),
+        extraInk: _mean(letters, (s) => s.extraInk),
+        iou: _mean(letters, (s) => s.iou),
+        match: _mean(letters, (s) => s.match),
+      ),
+      feedbackKeys: {
+        for (final a in off) ...a.feedbackKeys,
+      }.where((k) => !_placement.contains(k)).take(config.maxFeedback).toList(),
+      confusedWith: off.length == 1 ? off.single.confusedWith : null,
+      beauty: legible ? letters.fold(0.0, (a, x) => a + (x.beauty ?? 0)) / letters.length : null,
+      highlight: InkHighlight(
+        extra: [for (final a in off) ...a.highlight.extra],
+        missing: [for (final a in off) ...a.highlight.missing],
+      ),
+    );
+  }
+
   // ------------------------------------------------------------ line
 
   Future<Assessment> _gradeLine(
@@ -239,6 +367,11 @@ class WordGrader {
     String? script,
     bool rtl,
   ) async {
+    final apart = await _bestLetters(strokes, frame, word, style, styleKey, script, rtl);
+    if (apart != null) {
+      final a = _fromLetters(apart.split, apart.letters);
+      if (a.legible) return a;
+    }
     final t = config.stage0For(script);
     final ref = await renderer.renderWord(word, style, styleKey: styleKey);
     final length = strokes.fold(0.0, (a, s) => a + pathLength([for (final p in s.points) P2(p.x, p.y)]));
@@ -248,7 +381,13 @@ class WordGrader {
     if (cmp == null) {
       return const Assessment(legible: false, scores: Stage0Scores.zero, feedbackKeys: [FeedbackKeys.tooLittleInk]);
     }
-    var passes = cmp.passes(t);
+    // Seen as one shape a word can hide a wrong letter: it does not pass
+    // when one letter clearly is not what was asked while the others are,
+    // and that stretch of the word looks doubtful too. (Several bad ones, or
+    // a good fit everywhere, rather say the strokes were shared out wrongly.)
+    final off = apart?.letters.where((a) => !a.legible).toList() ?? const <Assessment>[];
+    final misread = off.length == 1 && off.single.scores.match < _clearlyRead && cmp.worst < _clearlyRead;
+    var passes = cmp.passes(t) && !misread;
     String? confusedWith;
     if (passes && script != null && lookalikes != null) {
       for (final other in _lookalikeWords(script, word)) {
@@ -285,12 +424,18 @@ class WordGrader {
     // A confident reading of the whole word passes it, but never over dots
     // that are missing: they are what tells the letters apart.
     RecognitionResult? ctc;
-    if (neural != null && script != null && confusedWith == null) {
+    if (neural != null && script != null && neural!.canRead(script) && confusedWith == null && !misread) {
       ctc = await neural!.recognizeWord(script: script, strokes: strokes, frame: frame, expectedWord: word, rtl: rtl);
     }
     if (ctc != null && ctc.spans.isNotEmpty && ctc.spans.every((s) => s.matched) && ctc.confidence >= 0.75 &&
         cmp.dots == DotVerdict.ok) {
       return Assessment(legible: true, scores: scores(math.max(cmp.match, ctc.confidence)), feedbackKeys: const []);
+    }
+
+    // Most letters read well: say which ones do not.
+    if (apart != null && apart.letters.where((a) => a.legible).length * 2 >= apart.letters.length) {
+      final a = _fromLetters(apart.split, apart.letters);
+      if (a.highlight.hasErrors && a.feedbackKeys.isNotEmpty) return a;
     }
 
     final keys = <String>[
@@ -303,8 +448,8 @@ class WordGrader {
         FeedbackKeys.extraInk,
       if (cmp.match < t.matchThreshold || cmp.worst < t.wordWindowMatch) FeedbackKeys.shape,
     ];
-    final off = cmp.departures(t);
-    var highlight = InkHighlight(extra: off.extra, missing: off.missing);
+    final departures = cmp.departures(t);
+    var highlight = InkHighlight(extra: departures.extra, missing: departures.missing);
     final bad = ctc?.spans.where((s) => !s.matched).toList() ?? const <CharAlignmentSpan>[];
     if (!highlight.hasErrors || ctc != null && bad.isNotEmpty && bad.length < ctc.spans.length) {
       final spans = _inSpans(strokes, bad);
@@ -340,6 +485,10 @@ class WordGrader {
     String? styleKey,
     String? script,
   ) async {
+    final apart = await _bestLetters(strokes, frame, word, style, styleKey, script, _isRtl(word));
+    if (apart != null && apart.letters.every((a) => a.legible)) {
+      return const CompletionEstimate(Completeness.complete);
+    }
     final t = config.stage0For(script);
     final ref = await renderer.renderWord(word, style, styleKey: styleKey);
     final cmp = WordComparison.of(strokes, frame, ref, t);

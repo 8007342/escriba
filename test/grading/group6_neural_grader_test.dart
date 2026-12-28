@@ -19,6 +19,9 @@ class _FakeNeural implements NeuralRecognizer {
   int wordCalls = 0;
 
   @override
+  bool canRead(String script) => true;
+
+  @override
   NeuralBackend get activeBackend => NeuralBackend.wasmSimd;
 
   @override
@@ -163,6 +166,12 @@ void main() {
   group('Dual-evaluator routing & CTC word grading with per-char highlights (6.3–6.4)', () {
     const frame = GradingFrame(box: GRect.fromLTWH(0, 0, 200, 200), baselineY: 160, unit: 160);
     const wordFrame = GradingFrame(box: GRect.fromLTWH(0, 0, 520, 180), baselineY: 140, unit: 140);
+
+    test('models built from placeholder curves are never asked', () {
+      final n = LocalNeuralRecognizer();
+      expect(['arab', 'cyrl', 'deva', 'hebr'].any(n.canRead), isFalse);
+      expect(['hani', 'jpan', 'hang'].every(n.canRead), isTrue);
+    });
 
     test('recall/cursive routing passes legibility on confident neural match while guided calligraphy stays geometric', () async {
       final neural = _FakeNeural(

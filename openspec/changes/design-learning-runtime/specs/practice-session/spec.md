@@ -312,6 +312,22 @@ The prompt header (the known glyph or sound, the target glyph or word, their not
 - **WHEN** a word card for الاستقلالية, אוניברסיטאות, विश्वविद्यालय or 图书馆管理员 is shown at 390×844, 800×1280 or 1280×720
 - **THEN** every line of the prompt holding the word or its sound fits on one line right of the red margin
 
+### Requirement: No item holds up the others
+
+An item failed or skipped three times in a row SHALL be set aside until the next session. An item that is set aside, and any word, SHALL NOT keep new letters from opening, and a session SHALL count as a struggling one only when more than one letter was failed. A sign that cannot stand alone (a vowel point, a nukta) SHALL be asked for on a letter.
+
+#### Scenario: A word that never passes
+- **WHEN** every attempt at one word fails
+- **THEN** it comes at most three times in the session, and new letters keep opening
+
+### Requirement: Words of separate letters are judged letter by letter
+
+In scripts whose letters do not join in print (Hebrew, printed Cyrillic, Latin) a word SHALL pass when each of its letters passes by itself, whatever their spacing, and small differences in size and height between them. When most letters read well and the word fails, the marks SHALL be on the failing letters only. Hebrew vowel points MAY be left out.
+
+#### Scenario: Wide spacing
+- **WHEN** the learner writes ירוק with well-formed letters and wide, uneven gaps
+- **THEN** the word is legible
+
 ### Requirement: Word box measured in its font
 A word's writing box SHALL be as wide as the word measured in its model font (shrunk to the slot), so its trace model and the grader's reference fit inside it.
 

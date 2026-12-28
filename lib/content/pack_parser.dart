@@ -132,9 +132,13 @@ ContentPack parseContentPack(String source, {String label = 'pack'}) {
       packIds: {id},
       scriptIds: {scriptId},
       kind: r.optStr(m['kind'], '$f.kind') ?? 'letter',
-      glyph: r.str(m['glyph'], '$f.glyph'),
+      glyph: _writable(r.str(m['glyph'], '$f.glyph'), m['forms']),
       order: r.integer(m['order'], '$f.order'),
-      forms: r.strMap(m['forms'], '$f.forms'),
+      forms: {
+        ...r.strMap(m['forms'], '$f.forms'),
+        // The bare sign, as words are spelled with it.
+        if (_onlyMarks.hasMatch('${m['glyph']}')) 'mark': '${m['glyph']}',
+      },
       names: r.strMap(m['names'], '$f.names'),
       meanings: r.strMap(m['meanings'], '$f.meanings'),
       translit: r.optStr(m['translit'], '$f.translit'),
@@ -313,4 +317,13 @@ List<PackIndexEntry> parsePackIndex(String source) {
         );
       }(),
   ];
+}
+
+final _onlyMarks = RegExp(r'^\p{M}+$', unicode: true);
+
+/// What the learner writes for [glyph]: a vowel point or a sign cannot stand
+/// alone, so it is written on the letter the pack shows it with (אַ, कं).
+String _writable(String glyph, Object? forms) {
+  final display = forms is Map ? forms['display'] : null;
+  return display is String && display.isNotEmpty && _onlyMarks.hasMatch(glyph) ? display : glyph;
 }

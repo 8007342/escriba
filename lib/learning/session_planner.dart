@@ -236,7 +236,9 @@ class SessionPlanner {
     }
     _carriedLearning = {
       for (final i in _items.values)
-        if (_activeScripts.contains(i.script) &&
+        // Words never hold up letters.
+        if (!i.isWord &&
+            _activeScripts.contains(i.script) &&
             _states[i.stateKey]?.state == MasteryState.learning)
           i.stateKey
     };
@@ -313,6 +315,14 @@ class SessionPlanner {
   final Set<String> _introduced = {};
   final Set<String> _batch = {};
   final Map<String, bool> _firstTry = {};
+
+  /// Failures and skips in a row this session, by item; from
+  /// [PacingConfig.setAsideAfterFails] on the item is set aside.
+  final Map<String, int> _failRun = {};
+
+  /// Letters failed this session: a session is a struggling one when several
+  /// are, not when one letter or a few words are stubborn.
+  final Set<String> _failedLetters = {};
   bool _batchDropBack = false;
   late int _batchSize;
   int _reviewCards = 0;
@@ -500,6 +510,7 @@ class SessionPlanner {
     if (!_answered && _issued.isNotEmpty && _issued.last.isNew) {
       _batch.remove(_issuedKeys.last);
     }
+    if (!_answered && _issued.isNotEmpty) _failed(_issuedKeys.last);
     if (_issued.length >= config.maxSessionCards) {
       _ended = true;
       return null;
@@ -513,6 +524,15 @@ class SessionPlanner {
     }
     _issue(card);
     return card;
+  }
+
+  /// Whether the item was failed or skipped too often to come back today.
+  bool isSetAside(String key) => (_failRun[key] ?? 0) >= config.setAsideAfterFails;
+
+  void _failed(String key) {
+    _failRun[key] = (_failRun[key] ?? 0) + 1;
+    // Its place in the batch goes to another item.
+    if (isSetAside(key)) _batch.remove(key);
   }
 
   /// Records an attempt's outcome and returns the item's updated state
@@ -608,7 +628,13 @@ class SessionPlanner {
       }
     }
 
+    if (o.legible) {
+      _failRun.remove(key);
+    } else if (o.level != Assistance.demo) {
+      _failed(key);
+    }
     if (o.level != Assistance.demo && !probe) {
+      if (!o.legible && !item.isWord) _failedLetters.add(key);
       _graded++;
       if (o.legible) _legible++;
     }
@@ -664,6 +690,7 @@ class SessionPlanner {
       if (_closingDone >= _closingTarget * 2) _ended = true;
     }
     if (!_stopNew &&
+        _failedLetters.length > 1 &&
         _graded >= config.minAttemptsForStopNew &&
         sessionAccuracy < config.stopNewBelowAccuracy) {
       _stopNew = true;
@@ -905,10 +932,11 @@ class SessionPlanner {
     if (_stopNew) return false;
     if (_introduced.length >= config.sessionNewItems(profile)) return false;
     for (final k in assumeProgress ? const <String>[] : _carriedLearning) {
-      if (!(_states[k]?.state.isAcquiredOrBetter ?? false)) return false;
+      if (!isSetAside(k) && !(_states[k]?.state.isAcquiredOrBetter ?? false)) return false;
     }
     if (!assumeProgress && _batch.length >= _batchCap) return false;
-    final acc = recentRecallAccuracy(_states.values,
+    final acc = recentRecallAccuracy(
+        [for (final e in _states.entries) if (!isSetAside(e.key) && !(_items[e.key]?.isWord ?? false)) e.value],
         window: config.recentRecallWindow, minRecalls: config.minRecallsForGate);
     if (acc != null && acc < config.recallAccuracyGate) return false;
     return true;
@@ -929,6 +957,7 @@ class SessionPlanner {
       for (final item in _byScript[script] ?? const <LearningItem>[]) {
         final key = item.stateKey;
         if ((_sharedOwner[key] ?? script) != script || !seen.add(key)) continue;
+        if (!relaxed && isSetAside(key)) continue;
         final base = item.variantOf == null ? null : _items[item.variantOf];
         if (base != null &&
             active.contains(base.script) &&
@@ -953,7 +982,7 @@ class SessionPlanner {
         }
       }
       if (!forPlan) {
-        out.addAll(_wordCandidates(script, now, seen));
+        out.addAll(_wordCandidates(script, now, seen).where((c) => relaxed || !isSetAside(c.item.stateKey)));
       }
     }
     final hasReviews = out.any((c) => c.kind == _Kind.review);
@@ -1010,7 +1039,7 @@ class SessionPlanner {
       for (final item in [..._byScript[script] ?? const <LearningItem>[], ..._words[script] ?? const <LearningItem>[]]) {
         if ((_sharedOwner[item.stateKey] ?? script) != script || !seen.add(item.stateKey)) continue;
         final st = _states[item.stateKey];
-        if (st == null || !st.state.isAcquiredOrBetter || st.isDue(now)) continue;
+        if (st == null || !st.state.isAcquiredOrBetter || st.isDue(now) || isSetAside(item.stateKey)) continue;
         var weak = st.card == null ? 0.5 : _scheduler.retrievability(st.card!, now);
         weak -= 0.2 * st.progress.recentFailures.length;
         out.add((weak, _Cand(item, _Kind.extra, st.level, CardPurpose.consolidation)));
@@ -1217,7 +1246,7 @@ class SessionPlanner {
     for (var i = 0; i < _groupTestOutQueue.length; i++) {
       final c = _groupTestOutQueue[i];
       final item = _items[c.itemId];
-      if (item == null || (_states[item.stateKey]?.state.isAcquiredOrBetter ?? false)) {
+      if (item == null || isSetAside(item.stateKey) || (_states[item.stateKey]?.state.isAcquiredOrBetter ?? false)) {
         _groupTestOutQueue.removeAt(i);
         i--;
         continue;
@@ -1382,7 +1411,7 @@ class SessionPlanner {
     final practised = <LearningItem>[];
     for (final k in _outcomeKeys.toSet()) {
       final item = _items.values.firstWhere((i) => i.stateKey == k);
-      if (!item.isWord) practised.add(item);
+      if (!item.isWord && !isSetAside(k)) practised.add(item);
     }
     if (practised.isEmpty) return null;
     double rate(LearningItem i) {

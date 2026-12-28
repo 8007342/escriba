@@ -5,6 +5,15 @@ import 'package:escriba/content/content.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test('a sign that cannot stand alone is written on a letter', () async {
+    final catalog = await Catalog.load((f) => File('assets/content/$f').readAsString());
+    final alone = RegExp(r'^\p{M}+$', unicode: true);
+    for (final s in catalog.targetScripts) {
+      expect([for (final i in catalog.itemsForScript(s.id)) if (alone.hasMatch(i.glyph)) i.id], isEmpty);
+    }
+    expect(catalog.item('hebr.niqqud_1')!.glyph, 'אַ');
+  });
+
   late Catalog catalog;
 
   setUpAll(() async {
@@ -28,7 +37,7 @@ void main() {
     final first5Keys = devaLetters.take(5).map((l) => l.stateKey).toSet();
     final earlyDeva = devaWords.where((w) => w.item.components.every(first5Keys.contains)).toList();
     expect(earlyDeva.length, greaterThanOrEqualTo(3), reason: 'first 5 Devanagari items unlock >=3 words');
-    expect(catalog.itemsForScript('deva').any((i) => i.glyph == 'ॉ'), isTrue);
+    expect(catalog.itemsForScript('deva').any((i) => i.glyph == 'कॉ'), isTrue);
 
     final hansLetters = learningItemsFor(catalog, 'hans');
     final hansWords = wordEntriesFor(catalog, 'hans', hansLetters);

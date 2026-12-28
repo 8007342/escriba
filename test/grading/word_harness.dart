@@ -9,6 +9,7 @@ import 'package:escriba/app/script_info.dart';
 import 'package:escriba/content/content.dart' hide Variant;
 import 'package:escriba/grading/grading.dart';
 import 'package:escriba/grading/word_cells.dart';
+import 'package:escriba/grading/word_letters.dart' show withoutMarks;
 import 'package:escriba/notebook/pages/practice_page.dart' show FitLine, arabicReach, slotFrame;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -102,6 +103,45 @@ class WordBench {
     return out;
   }
 
+  /// [w] as people really write letters that do not join: one at a time,
+  /// each with its own size, height, slant and tremor, and gaps between them
+  /// that owe nothing to the font. [spread] scales the unevenness.
+  Future<List<GradingStroke>> writeApart(String w, int seed, {double spread = 1}) async {
+    final f = frameOf(w);
+    final r = math.Random(seed * 104729 + w.hashCode % 9973);
+    double u(double a) => (r.nextDouble() * 2 - 1) * a * spread;
+    final rtl = script == 'arab' || script == 'hebr';
+    final chars = [for (final c in w.runes) String.fromCharCode(c)];
+    // A letter's own box, as on its card, scaled to the word's letters.
+    final size = 0.95 + u(0.12);
+    final gap = (0.16 + r.nextDouble() * 0.18 * spread) * f.unit;
+    var x = 0.0, t = 0;
+    final out = <GradingStroke>[];
+    for (final (k, c) in chars.indexed) {
+      final box = harnessFrame();
+      final ink = strokesFromMask(await renderer.render(c, style, box), box, Variant('hand', natural(seed * 31 + k)));
+      if (ink.isEmpty) continue;
+      final z = f.unit / box.unit * size * (1 + u(0.1));
+      final b = Bounds.of([for (final s in ink) for (final p in s.points) P2(p.x, p.y)])!;
+      final width = b.width * z;
+      final x0 = rtl ? x - width : x, lift = u(0.05) * f.unit;
+      for (final s in ink) {
+        out.add(GradingStroke([
+          for (final p in s.points)
+            GPoint(x0 + (p.x - b.minX) * z, f.baselineY + (p.y - box.baselineY) * z + lift, tMicros: t += 8000),
+        ]));
+      }
+      final step = width + gap * (1 + u(0.35));
+      x += rtl ? -step : step;
+    }
+    // Centred in the slot.
+    final all = Bounds.of([for (final s in out) for (final p in s.points) P2(p.x, p.y)])!;
+    final dx = f.box.centerX - all.centerX;
+    return [
+      for (final s in out) GradingStroke([for (final p in s.points) GPoint(p.x + dx, p.y, tMicros: p.tMicros)]),
+    ];
+  }
+
   Future<Assessment> grade(List<GradingStroke> ink, String written, String target) => grader.grade(
       strokes: ink, frame: frameOf(written), word: target, style: style, script: info.gradingKey);
 
@@ -154,3 +194,44 @@ void testWords(String script, {required double accept, required double wrong}) {
   }, timeout: const Timeout(Duration(minutes: 3)));
 }
 
+
+/// Words written one letter at a time by uneven hands ([WordBench.writeApart]):
+/// the way real words are written in scripts whose letters do not join.
+void testWordsApart(String script, {required double accept, required double wrong}) {
+  testWidgets('$script words: letters of uneven size and spacing pass', (tester) async {
+    await tester.runAsync(() async {
+      await loadScriptFonts();
+      final b = WordBench(await WordBench.loadCatalog(), script);
+      final letters = [for (final l in b.letters) if (withoutMarks(l) == l) l];
+      final step = math.max(1, b.words.length ~/ 30);
+      var ok = 0, n = 0, bad = 0, m = 0;
+      final never = <String>[];
+      for (var i = 0; i < b.words.length; i += step) {
+        final w = b.words[i];
+        var won = 0;
+        for (var seed = 0; seed < 3; seed++) {
+          if ((await b.grade(await b.writeApart(w, seed), w, w)).legible) won++;
+        }
+        n += 3;
+        ok += won;
+        // A learner who writes it right again and again must get through.
+        if (won == 0) never.add(w);
+        final r = math.Random(i);
+        final ink = await b.writeApart(w, 0);
+        for (var q = 0; q < 3; q++) {
+          final cs = [for (final c in w.runes) String.fromCharCode(c)];
+          final at = r.nextInt(cs.length);
+          q == 0 && cs.length > 1 ? cs.removeAt(at) : cs[at] = letters[r.nextInt(letters.length)];
+          if (withoutMarks(cs.join()) == withoutMarks(w)) continue;
+          m++;
+          if ((await b.grade(ink, w, cs.join())).legible) bad++;
+        }
+      }
+      // ignore: avoid_print
+      print('$script apart: accepted $ok/$n, one letter off accepted $bad/$m, never $never');
+      expect(never, isEmpty);
+      expect(ok / n, greaterThanOrEqualTo(accept));
+      expect(bad / m, lessThanOrEqualTo(wrong));
+    });
+  }, timeout: const Timeout(Duration(minutes: 3)));
+}

@@ -74,6 +74,7 @@ class PacingConfig {
     this.preferredScriptTurns = 2,
     this.preferredWordShare = 0.6,
     this.preferredReviewShare = 0.35,
+    this.setAsideAfterFails = 3,
   })  : assert(newItemsAdult >= 3 && newItemsAdult <= 5),
         assert(newItemsChild >= 2 && newItemsChild <= 3);
 
@@ -136,6 +137,11 @@ class PacingConfig {
   /// two-item child batch with no reviews unable to acquire, so the
   /// default is 1.
   final int interleaveMinGap;
+
+  /// Failed or skipped cards of one item in a row after which it is set
+  /// aside until the next session: nothing the learner (or the grader) keeps
+  /// failing at may hold up the rest.
+  final int setAsideAfterFails;
 
   // --- Mastery and fluency -------------------------------------------------
   final int masteryDays;

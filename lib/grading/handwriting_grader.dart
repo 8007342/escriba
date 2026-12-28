@@ -80,7 +80,7 @@ class HandwritingGrader {
       preference: preference ?? this.preference,
     );
 
-    if (guidedCalligraphy || neural == null || scriptId == null) return base;
+    if (guidedCalligraphy || scriptId == null || !(neural?.canRead(scriptId) ?? false)) return base;
     if (base.feedbackKeys.contains(FeedbackKeys.tooLittleInk)) return base;
 
     final rec = await neural!.recognizeGlyph(

@@ -43,6 +43,50 @@ void main() {
         profile: profile,
       );
 
+  group('one item that never passes', () {
+    Set<String> introduced(List<Card> cards) => {for (final c in cards) if (c.isNew && !c.isWord) c.itemId};
+
+    test('a word failed every time never holds up new letters', () {
+      final known = {
+        for (final l in letters.take(6)) l.id: acquiredState(l.id, start.subtract(const Duration(hours: 2))),
+      };
+      var states = known;
+      var clock = Clock(start);
+      final seen = <String>{};
+      for (var day = 0; day < 2; day++) {
+        clock = Clock(start.add(Duration(days: day)));
+        final p = planner(clock, states, 'day$day');
+        final cards = simulate(p, clock, 40, legible: (c, _) => !c.isWord);
+        final perWord = <String, int>{};
+        for (final c in cards.where((c) => c.isWord)) {
+          perWord.update(c.itemId, (n) => n + 1, ifAbsent: () => 1);
+        }
+        expect(perWord.values.every((n) => n <= 3), isTrue, reason: 'set aside after 3 tries: $perWord');
+        final fresh = introduced(cards);
+        expect(fresh.difference(seen), isNotEmpty, reason: 'day $day: new letters go on');
+        seen.addAll(fresh);
+        states = Map.of(p.states);
+      }
+      expect(seen.length, greaterThanOrEqualTo(15));
+    });
+
+    test('nor does a letter, failed or skipped, and it is back the next session', () {
+      final clock = Clock(start);
+      final states = {
+        for (final l in letters.take(6)) l.id: acquiredState(l.id, start.subtract(const Duration(hours: 2))),
+      };
+      final bad = letters[6].id;
+      final p = planner(clock, states, 's1');
+      final cards = simulate(p, clock, 40, legible: (c, _) => c.itemId != bad);
+      expect(cards.where((c) => c.itemId == bad).length, lessThanOrEqualTo(3));
+      expect(p.isSetAside(bad), isTrue);
+      expect(introduced(cards).length, greaterThan(6));
+      final next = planner(clock, Map.of(p.states), 's2');
+      expect(next.isSetAside(bad), isFalse);
+      expect(simulate(next, clock, 20).map((c) => c.itemId), contains(bad));
+    });
+  });
+
   test('a lone eligible word alternates with letters until acquired', () {
     final clock = Clock(start);
     final known = letters.take(3).toList();

@@ -26,6 +26,9 @@ extension type _JsMlWorker._(JSObject _) implements JSObject {
 }
 
 class WebNeuralRecognizer implements NeuralRecognizer {
+  @override
+  bool canRead(String script) => trainedScripts.contains(script);
+
   WebNeuralRecognizer({LocalNeuralRecognizer? fallback}) : _fallback = fallback ?? LocalNeuralRecognizer() {
     _initWorker();
   }

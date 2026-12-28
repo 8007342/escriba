@@ -77,9 +77,18 @@ class RecognitionResult {
   RecognitionCandidate? get best => topK.isEmpty ? null : topK.first;
 }
 
+/// Scripts whose bundled model was built from real stroke data. The others'
+/// (Arabic, Cyrillic, Devanagari, Hebrew) were built from placeholder curves
+/// that have nothing to do with the letters (`tool/ml/train_export_onnx.lua`,
+/// `synthetic_strokes_for`), so they must never pass or fail anything.
+const trainedScripts = {'hani', 'hans', 'hant', 'jpan', 'hang'};
+
 /// Abstract client-side neural handwriting recognizer.
 abstract class NeuralRecognizer {
   NeuralBackend get activeBackend;
+
+  /// Whether this recogniser has learned [script]; its word counts only then.
+  bool canRead(String script);
 
   Future<void> warmUp(String script);
 
@@ -239,6 +248,9 @@ class DecodedOnnxLinear {
 /// weights (`assets/models/<script>.onnx`) + local personal prototypes + CTC
 /// sequence decoding across spatial/stroke slices.
 class LocalNeuralRecognizer implements NeuralRecognizer {
+  @override
+  bool canRead(String script) => trainedScripts.contains(script);
+
   LocalNeuralRecognizer({
     AssetBundle? bundle,
     Future<String> Function(String path)? readString,
