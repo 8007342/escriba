@@ -144,6 +144,7 @@ class AppServices extends ChangeNotifier {
     NeuralRecognizer? neural,
     PwaInstallBridge? pwaInstall,
     DateTime Function()? clock,
+    this.deviceLanguage,
   }) : clock = clock ?? DateTime.now {
     this.speech = speech ?? createPlatformSpeechService();
     speechScheduler = SpeechScheduler(this.speech);
@@ -192,7 +193,8 @@ class AppServices extends ChangeNotifier {
   }
 
   /// Opens [repo] (already opened by the caller or not) and loads the
-  /// learner's state.
+  /// learner's state. [deviceLanguage] is what a first start ticks under
+  /// "I understand" (null: the profile defaults).
   static Future<AppServices> open({
     required Catalog catalog,
     required Repository repo,
@@ -206,6 +208,7 @@ class AppServices extends ChangeNotifier {
     NeuralRecognizer? neural,
     PwaInstallBridge? pwaInstall,
     DateTime Function()? clock,
+    String? deviceLanguage,
   }) async {
     final s = AppServices._(
       catalog: catalog,
@@ -220,6 +223,7 @@ class AppServices extends ChangeNotifier {
       neural: neural,
       pwaInstall: pwaInstall,
       clock: clock,
+      deviceLanguage: deviceLanguage,
     );
     await s._load();
     return s;
@@ -227,6 +231,9 @@ class AppServices extends ChangeNotifier {
 
   final Catalog catalog;
   final Repository repo;
+
+  /// The device's language (BCP 47 or bare code), read locally.
+  final String? deviceLanguage;
 
   /// False when IndexedDB was unavailable and data lives in memory only.
   final bool persistent;
@@ -324,6 +331,9 @@ class AppServices extends ChangeNotifier {
 
   Future<void> _load() async {
     profile = await repo.loadProfile();
+    if (deviceLanguage != null && !await repo.hasProfile()) {
+      profile = profile.copyWith(knownLanguages: [firstUnderstood(deviceLanguage!)]);
+    }
     states = {
       for (final e in (await repo.allItemStates()).entries)
         e.key: learning.ItemState.fromJson(Map<String, dynamic>.from(e.value)),
@@ -386,6 +396,22 @@ class AppServices extends ChangeNotifier {
       }
     }
     _grader?.preference = preference;
+  }
+
+  /// What a first start ticks under "I understand": the device's language
+  /// when the app explains things in it, else English.
+  String firstUnderstood(String device) {
+    final code = device.split(RegExp('[-_]')).first.toLowerCase();
+    return (catalog.language(code)?.explains ?? false) ? code : 'en';
+  }
+
+  /// The languages the learner understands that the catalog knows, in the
+  /// profile's order. Never empty: English when nothing else is left.
+  List<String> get understood {
+    final l = catalog.languages.isEmpty
+        ? profile.knownLanguages
+        : [for (final t in profile.knownLanguages) if (catalog.language(t) != null) t];
+    return l.isEmpty ? const ['en'] : l;
   }
 
   // ------------------------------------------------------------ catalog views

@@ -118,6 +118,7 @@ Future<AppServices> testServices({
   SpeechService? speech,
   PwaInstallBridge? pwaInstall,
   bool placed = true,
+  String? deviceLanguage,
 }) async {
   installScriptFonts();
   final r = repo ?? MemoryRepository();
@@ -143,6 +144,7 @@ Future<AppServices> testServices({
     refs: refFinder ?? (glyph, sets) async => refs[glyph],
     speech: speech,
     pwaInstall: pwaInstall,
+    deviceLanguage: deviceLanguage,
   );
 }
 
