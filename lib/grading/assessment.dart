@@ -171,7 +171,12 @@ class Assessment {
     this.preference,
     this.beauty,
     this.highlight = InkHighlight.none,
+    this.letters,
   });
+
+  /// Words judged letter by letter: whether each letter is legible, in
+  /// reading order (null: the word was judged as a whole).
+  final List<bool>? letters;
 
   final String graderVersion;
 
@@ -229,6 +234,7 @@ class Assessment {
     preference: preference ?? this.preference,
     beauty: beauty ?? this.beauty,
     highlight: highlight ?? this.highlight,
+    letters: letters,
   );
 
   Map<String, Object?> toJson() => {

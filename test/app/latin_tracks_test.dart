@@ -46,6 +46,7 @@ void main() {
         itemsByScript: {for (final t in s.targets) t: s.itemsFor(t)},
         targets: s.targets,
         states: const {},
+        config: const learning.PacingConfig(asksNewScripts: false, silentProbeAfter: 1000),
         baseline: s.baseline!,
         now: s.clock,
       );

@@ -11,7 +11,7 @@ import 'helpers.dart' show Clock, baseline, rec, testScheduler;
 /// learner who writes legibly except every [missEvery]th card, at an
 /// ordinary pace. Returns the cards with their written text.
 List<({Card card, String text, int strokes})> practise(Catalog cat, String script,
-    {int rounds = 4, int missEvery = 9, double shape = 0.85, double ratio = 1.3}) {
+    {PacingConfig config = const PacingConfig(asksNewScripts: false), int rounds = 4, int missEvery = 9, double shape = 0.85, double ratio = 1.3}) {
   final letters = learningItemsFor(cat, script);
   final words = [for (final w in wordEntriesFor(cat, script, letters)) w.item];
   final byId = {for (final i in [...letters, ...words]) i.id: i};
@@ -21,6 +21,7 @@ List<({Card card, String text, int strokes})> practise(Catalog cat, String scrip
   final out = <({Card card, String text, int strokes})>[];
   for (var r = 0; r < rounds; r++) {
     final p = SessionPlanner(
+      config: config,
       itemsByScript: {script: letters},
       wordsByScript: {script: words},
       states: states,

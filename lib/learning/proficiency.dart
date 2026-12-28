@@ -39,7 +39,6 @@ abstract final class Elo {
   static const kTier = 0.3;
 
   /// Word attempts also credit the letters' θ, at this weight.
-  static const wordLetterWeight = 0.5;
 
   /// θ penalty when two placed items of one group lapse.
   static const lapsePenalty = 0.7;
@@ -121,8 +120,13 @@ class ScriptProficiency {
     this.placedAt,
     this.placedLevel,
     this.lapses = const {},
+    this.dropped = const {},
     this.version = 1,
   });
+
+  /// Teaching groups a placement presumed known, until two of their letters
+  /// were missed: the others are taught the ordinary way.
+  final Set<int> dropped;
 
   /// A fresh record from the learner's self-report ([report] null: they
   /// gave none, so placement is silent: probe-first cards decide).
@@ -178,14 +182,15 @@ class ScriptProficiency {
   }) {
     if (weight <= 0) return this;
     final p = chance(b, word: word);
-    final k = probe ? Elo.kProbe : Elo.k(attempts);
+    // A word says nothing about letters not learned yet: it is spelled with
+    // known ones.
     if (word) {
       return copyWith(
         wordOffset: wordOffset + weight * Elo.kTier * (score - p),
-        theta: theta + Elo.wordLetterWeight * weight * k * (score - p),
         attempts: attempts + 1,
       );
     }
+    final k = probe ? Elo.kProbe : Elo.k(attempts);
     return copyWith(theta: theta + weight * k * (score - p), attempts: attempts + 1);
   }
 
@@ -198,8 +203,10 @@ class ScriptProficiency {
     DateTime? placedAt,
     int? placedLevel,
     Map<String, int>? lapses,
+    Set<int>? dropped,
   }) =>
       ScriptProficiency(
+        dropped: dropped ?? this.dropped,
         script: script,
         theta: theta ?? this.theta,
         attempts: attempts ?? this.attempts,
@@ -223,6 +230,7 @@ class ScriptProficiency {
         if (placedAt != null) 'placedAt': placedAt!.toIso8601String(),
         if (placedLevel != null) 'placedLevel': placedLevel,
         if (lapses.isNotEmpty) 'lapses': lapses,
+        if (dropped.isNotEmpty) 'dropped': dropped.toList()..sort(),
       };
 
   factory ScriptProficiency.fromJson(Map<String, dynamic> j) => ScriptProficiency(
@@ -237,6 +245,7 @@ class ScriptProficiency {
         lapses: {
           for (final e in ((j['lapses'] as Map?) ?? const {}).entries) e.key as String: (e.value as num).toInt(),
         },
+        dropped: {for (final g in (j['dropped'] as List?) ?? const []) (g as num).toInt()},
         version: (j['v'] as num?)?.toInt() ?? 1,
       );
 

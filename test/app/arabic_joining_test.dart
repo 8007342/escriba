@@ -66,7 +66,7 @@ void main() {
   });
 
   test('the path: a joined word within 20 cards, new shapes traced first', () {
-    final run = practise(cat, 'arab');
+    final run = practise(cat, 'arab', config: const PacingConfig(asksNewScripts: false, silentProbeAfter: 1000));
     final words = run.where((c) => c.card.isWord).toList();
     final first = run.indexWhere((c) => c.card.isWord);
     expect(first, lessThan(20));

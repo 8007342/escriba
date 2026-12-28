@@ -70,7 +70,8 @@ class ItemState {
   /// into the mastery state. Pure: returns a new state.
   ///
   /// The stored record is flagged for the recall-accuracy gate when it is
-  /// a recall of an item that was already acquired (a review) or a [probe].
+  /// a recall of an item that was already acquired (a review). An answer to
+  /// a question that finds out what the learner knows is not one.
   ///
   /// Without [schedule] (extra practice before a review is due) the main card
   /// stays exactly as it is, and so does a facet card that is not due either;
@@ -79,13 +80,12 @@ class ItemState {
       {required ReviewScheduler scheduler,
       PacingConfig config = const PacingConfig(),
       int rungSkip = 0,
-      bool probe = false,
       bool quick = false,
       bool cruising = false,
       bool schedule = true,
       String facet = 'form'}) {
     var rec = r.level == Assistance.recall &&
-            (probe || progress.state.isAcquiredOrBetter)
+            progress.state.isAcquiredOrBetter
         ? r.withGate(true)
         : r;
     var newCard = card;

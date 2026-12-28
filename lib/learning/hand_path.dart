@@ -252,7 +252,7 @@ class _HandPath {
                 : MasteryProgress(level: card.assistance == Assistance.recall ? Assistance.copy : card.assistance),
           );
       updated = prior.record(record,
-          scheduler: p._scheduler, config: p.config, rungSkip: p.effectiveRungSkip, probe: probe, quick: item.isQuick, cruising: p.isCruising);
+          scheduler: p._scheduler, config: p.config, rungSkip: p.effectiveRungSkip, quick: item.isQuick, cruising: p.isCruising);
     }
     _store(updated);
     if (o.level == Assistance.recall || o.level == Assistance.free) {

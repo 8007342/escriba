@@ -1,5 +1,7 @@
 # Escriba: placement, fast progression and a never-empty Practice tab
 
+What changed since (asking first, presumed letters, reviews in words): `docs/research/level-and-pace/README.md`.
+
 Status: research + proposal (2026-11-29). No production code or spec is changed here.
 Labels: **[E]** published evidence (cited), **[E~]** evidence from a neighbouring field or a secondary source,
 **[P]** our proposal (numbers are starting values to tune on real data).

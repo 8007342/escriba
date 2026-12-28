@@ -965,6 +965,13 @@ abstract interface class PracticeViewModel implements Listenable {
   /// "Not now": another card; this item stays away for the session.
   void notNow();
 
+  /// Whether the card asks what the learner knows, and takes "I don't know
+  /// this one" for an answer.
+  bool get canNotKnow;
+
+  /// "I don't know this one": it is taught, and nothing counts against them.
+  void dontKnow();
+
   /// Whether a tap on the hand tag asks this card in the other hand.
   bool get canSwitchHand;
 

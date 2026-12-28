@@ -1,6 +1,7 @@
 import 'package:escriba/app/adapters.dart';
 import 'package:escriba/app/practice_controller.dart';
 import 'package:escriba/app/services.dart';
+import 'package:escriba/grading/grading.dart' show Assessment, Stage0Scores;
 import 'package:escriba/learning/learning.dart' as learning;
 import 'package:escriba/storage/storage.dart';
 import 'package:flutter/widgets.dart' hide Baseline;
@@ -58,12 +59,49 @@ void main() {
     });
   });
 
-  test('fresh learners begin guided Japanese without self-report', () async {
+  test('a fresh script asks one letter first; "I don\'t know" and it is taught at once', () async {
     final s = await testServices(profile: calibratedProfile(), placed: false);
     final p = PracticeController(s);
     expect(p.placement, isNull);
     expect(p.plannerCard!.script, 'jpan');
-    expect(p.plannerCard!.assistance, learning.Assistance.trace);
+    expect(p.plannerCard!.purpose, learning.CardPurpose.placement);
+    expect(p.canNotKnow, isTrue);
+    final asked = p.plannerCard!.itemId;
+    p.dontKnow();
+    expect((p.plannerCard!.itemId, p.plannerCard!.assistance), (asked, learning.Assistance.trace));
+    expect(p.canNotKnow, isFalse);
+    expect((p.done, p.runSettings.cards), (1, 1));
+    // One answer is enough: no second question about this script.
+    for (var i = 0; i < 12; i++) {
+      final c = p.plannerCard!;
+      expect(c.script == 'jpan' && c.purpose == learning.CardPurpose.placement, isFalse);
+      p.recordForTest(c, legible: c.assistance != learning.Assistance.recall);
+    }
+  });
+
+  test('the verdict on each letter of a word reaches the planner', () {
+    const a = Assessment(legible: false, scores: Stage0Scores.zero, feedbackKeys: [], letters: [true, false, true]);
+    final o = attemptOutcome(a, itemId: 'word.x', script: 'cyrl', level: learning.Assistance.recall, duration: const Duration(seconds: 5), at: DateTime(2026));
+    expect(o.letters, [true, false, true]);
+  });
+
+  test('card 81 of a sitting comes without an end', () async {
+    final s = await testServices(profile: calibratedProfile(targets: ['cyrl']));
+    final p = PracticeController(s);
+    for (var i = 0; i < 100; i++) {
+      // Only the rounds have ends.
+      if (p.plannerCard == null) {
+        expect(i % 30, 0, reason: 'card ${i + 1}');
+        p.anotherRound();
+      }
+      p.recordForTest(p.plannerCard!, legible: true);
+    }
+    expect(p.done, 10);
+  });
+
+  test('a child is not asked', () async {
+    final s = await testServices(profile: calibratedProfile(targets: ['cyrl']).copyWith(ageBand: AgeBand.child), placed: false);
+    expect(PracticeController(s).plannerCard!.assistance, learning.Assistance.trace);
   });
 
   group('optional placement page', () {
@@ -86,7 +124,10 @@ void main() {
         expect(s.proficiency['arab']!.selfReport, learning.SelfReport.never);
         expect(find.byKey(const Key('placement')), findsNothing);
         expect(find.byKey(const Key('slot-target')), findsOneWidget);
-        expect(find.byKey(const Key('practice-dont-know')), findsNothing);
+        final dontKnow = find.byKey(const Key('practice-dont-know'));
+        expect(dontKnow, findsOneWidget);
+        expect(tester.getRect(dontKnow).overlaps(tester.getRect(find.byKey(const Key('slot-target')))), isFalse);
+        expect(find.byKey(const Key('practice-know')), findsNothing);
         expect(find.byKey(const Key('recall-mark')), findsWidgets, reason: 'a probe hides the model');
         expect(tester.takeException(), isNull);
       });
@@ -131,18 +172,17 @@ void main() {
       var n = 0;
       // A learner who writes everything: every probe passes ("submit" is
       // simulated by recording through the planner's outcome path).
-      while (p.plannerCard != null && !(p.plannerCard!.isWord && !p.plannerCard!.isProbe) && n < 12) {
+      while (p.plannerCard != null && p.plannerCard!.isProbe && n < 40) {
         n++;
         final c = p.plannerCard!;
         p.recordForTest(c, legible: true);
       }
-      expect(p.plannerCard?.isWord, isTrue, reason: 'words after $n cards');
-      expect(n, lessThanOrEqualTo(10));
       await pumpEventQueue();
+      expect(s.itemsFor('cyrl').where((i) => !i.unfamiliar && !(s.states[i.stateKey]?.state.isAcquiredOrBetter ?? false)), isEmpty,
+          reason: 'every letter known after $n cards');
+      expect(n, lessThanOrEqualTo(25));
       expect(s.proficiency['cyrl']!.placedAt, isNotNull, reason: 'stored');
       expect(s.states.values.where((x) => x.progress.placed), isNotEmpty, reason: 'placed letters stored');
-      expect(p.card!.isWord, isTrue);
-      expect(p.card!.target.glyph.runes.length, greaterThan(1));
     });
   });
 
@@ -171,6 +211,18 @@ void main() {
       return n;
     }
 
+    /// Writes every card that asks what they know, words and letters.
+    Future<int> confirmed(PracticeController p) async {
+      var n = 0;
+      while (p.plannerCard!.isProbe) {
+        expect(p.plannerCard!.isNew, isFalse, reason: '${p.plannerCard}');
+        p.recordForTest(p.plannerCard!, legible: true);
+        if (++n > 40) fail('more than 40 cards');
+      }
+      await pumpEventQueue();
+      return n;
+    }
+
     test('a Spanish speaker learning French is probed, not asked', () async {
       final (s, p) = await start(['es'], ['latn-fr']);
       expect(p.placement, isNull);
@@ -191,7 +243,7 @@ void main() {
 
     test('Spanish to French: é and ü are placed; ç, œ and è are new, taught with a model', () async {
       final (s, p) = await start(['es'], ['latn-fr']);
-      await probe(p, legible: true);
+      await confirmed(p);
       bool acquired(String glyph) =>
           s.states[s.itemsFor('latn-fr').firstWhere((i) => s.catalog.item(i.id)!.glyph == glyph).stateKey]?.state.isAcquiredOrBetter ?? false;
       for (final g in ['a', 'z', 'k', 'é', 'ü']) {
@@ -213,7 +265,7 @@ void main() {
 
     test('an English speaker practising English goes on with words', () async {
       final (s, p) = await start(['en'], ['latn-en']);
-      expect(await probe(p, legible: true), lessThanOrEqualTo(8));
+      expect(await confirmed(p), lessThanOrEqualTo(25));
       expect(s.states.keys.where((k) => k.startsWith('latin.')), hasLength(26));
       for (var i = 0; i < 6; i++) {
         final c = p.plannerCard!;

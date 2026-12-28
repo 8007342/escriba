@@ -77,12 +77,13 @@ class PlacementProbe {
   }
 
   /// Records the score of the card for [nextItem].
-  void record(double score) {
+  void record(double score, {bool skipped = false}) {
     if (_done) return;
     _cards++;
     final pass = score >= passScore;
     final borderline = !pass && score >= borderlineScore;
-    final canRetest = !_retest && positions[_g].items.length > 1;
+    // "I don't know" is an answer, not a slip: nothing to test again.
+    final canRetest = !_retest && !skipped && positions[_g].items.length > 1;
     if (canRetest && (borderline || (!pass && !_failedOnce))) {
       if (!borderline) _failedOnce = true;
       _retest = true;

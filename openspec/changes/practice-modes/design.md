@@ -520,4 +520,17 @@ The Lua run (R§7) picked from an unlimited pool. In the real planner on the Ara
 | expert | off | 94.7% | 0.7% | 7 of 25 | 3.1% | 395 | 489 |
 | | on | 91.4% | 1.3% | 1 of 47 | 21.7% | 390 | 453 |
 
-The gain is real but much smaller than the Lua run suggested, since the planner already backs off after misses; the price is 4% to 10% fewer items acquired in the same number of cards. The bars of D15.4 were replaced by the ones in the test. All of this is about made-up learners.
+**Together with `find-your-level`** (the build that ships; same test, same seeds). Letters now refill one by one and are reviewed in words, which already smooths much, so the director adds less evenness and costs only the struggling learner:
+
+| Simulated learner | Director | Legible first attempts | Rounds with 3 or more misses in a row | Hard card right after two misses | Hard cards | New letters | Items acquired |
+|---|---|---|---|---|---|---|---|
+| struggling | off | 85.2% | 5.3% | 73 of 164 | 29.2% | 253 | 394 |
+| | on | 85.6% | 4.3% | 2 of 156 | 31.8% | 242 | 326 |
+| middle | off | 90.8% | 2.3% | 48 of 76 | 17.8% | 390 | 530 |
+| | on | 90.0% | 1.7% | 1 of 93 | 34.3% | 390 | 530 |
+| expert | off | 95.2% | 0.3% | 5 of 17 | 0.0% | 35 | 391 |
+| | on | 91.4% | 0.3% | 1 of 32 | 20.5% | 36 | 531 |
+
+The struggling learner acquires 17% fewer items for the relief; shorter relief cost more still. The test holds it to at least 78% of what the plain order gives, the other two to 95%.
+
+The first table: the gain is real but much smaller than the Lua run suggested, since the planner already backs off after misses; the price is 4% to 10% fewer items acquired in the same number of cards. The bars of D15.4 were replaced by the ones in the test. All of this is about made-up learners.

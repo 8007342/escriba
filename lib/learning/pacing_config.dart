@@ -79,7 +79,13 @@ class PacingConfig {
     this.probeBorderlineScore = 0.6,
     this.placedGoodScore = 0.85,
     this.placedMaxDueDays = 2,
+    this.asksNewScripts = true,
     this.silentProbeAfter = 2,
+    this.sweepMinLetters = 2,
+    this.sweepWordMaxLetters = 7,
+    this.sweepAloneGap = 2,
+    this.presumedMissesToDrop = 2,
+    this.reviewWordGap = 4,
     this.catchUpAfter = const Duration(days: 1),
     this.catchUpEvery = 5,
     this.recheckGap = 3,
@@ -305,6 +311,22 @@ class PacingConfig {
   /// Legible probe-first recalls in a row that start a silent placement
   /// probe for a learner who gave no self-report.
   final int silentProbeAfter;
+
+  /// An adult's script with no progress opens with the placement probe.
+  final bool asksNewScripts;
+
+  /// Letters a placement presumes known are confirmed in words that hold at
+  /// least [sweepMinLetters] of them and have at most [sweepWordMaxLetters]
+  /// letters; one asked alone comes back after [sweepAloneGap] cards.
+  final int sweepMinLetters;
+  final int sweepWordMaxLetters;
+  final int sweepAloneGap;
+
+  /// Misses in one teaching group that end its presumption.
+  final int presumedMissesToDrop;
+
+  /// Cards before the same word reviews due letters again.
+  final int reviewWordGap;
 
   // --- Practice modes and early cards --------------------------------------
   /// In "letters" and "words", a review of the other kind that has been due

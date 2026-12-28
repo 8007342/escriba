@@ -2,6 +2,10 @@ import 'package:escriba/learning/learning.dart';
 
 const config = PacingConfig();
 
+/// For tests of what comes after the first question: the script opens with
+/// the first letter's trace, as for someone who has said "I don't know".
+const guided = PacingConfig(asksNewScripts: false, silentProbeAfter: 1000);
+
 ReviewScheduler testScheduler() => ReviewScheduler(enableFuzzing: false);
 
 AttemptRecord rec(

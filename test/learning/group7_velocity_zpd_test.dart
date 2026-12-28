@@ -101,6 +101,7 @@ void main() {
           learning.LearningItem(id: 'cyrl.i$i', script: 'cyrl', strokeCount: 2, order: i + 1, teachingGroup: 'g1'),
       ];
       final planner = learning.SessionPlanner(
+        config: const learning.PacingConfig(asksNewScripts: false, silentProbeAfter: 1000),
         itemsByScript: {'cyrl': items},
         states: const {},
         targets: const ['cyrl'],
@@ -146,6 +147,7 @@ void main() {
           learning.LearningItem(id: 'cyrl.g$i', script: 'cyrl', strokeCount: 2, order: i + 1, teachingGroup: 'g1'),
       ];
       final planner = learning.SessionPlanner(
+        config: const learning.PacingConfig(asksNewScripts: false, silentProbeAfter: 1000),
         itemsByScript: {'cyrl': items},
         states: const {},
         targets: const ['cyrl'],
@@ -183,6 +185,7 @@ void main() {
         card: scheduler.newCard(slowItem.stateKey, now.add(const Duration(days: 5))),
       );
       final planner = learning.SessionPlanner(
+        config: const learning.PacingConfig(asksNewScripts: false, silentProbeAfter: 1000),
         itemsByScript: {'cyrl': [slowItem]},
         states: {slowItem.stateKey: st},
         targets: const ['cyrl'],

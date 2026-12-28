@@ -268,6 +268,34 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     _advance();
     notifyListeners();
   }
+  @override
+  bool get canNotKnow {
+    final c = _card;
+    return c != null && c.isProbe && _feedback == null && !_busy && !_firstRecorded;
+  }
+
+  @override
+  void dontKnow() {
+    final c = _card, planner = _planner;
+    if (!canNotKnow || c == null || planner == null) return;
+    E2e.log('card not known ${c.itemId}');
+    planner.recordOutcome(learning.AttemptOutcome(
+      itemId: c.itemId,
+      script: c.script,
+      level: c.assistance,
+      legible: false,
+      shapeScore: 0,
+      duration: const Duration(seconds: 1),
+      at: s.clock(),
+      skipped: true,
+    ));
+    _done++;
+    _log(c);
+    unawaited(_persist(planner));
+    _advance();
+    notifyListeners();
+  }
+
   // ------------------------------------------------------------ two hands
 
   /// The second hand of the open card's script, when it is being learned.
@@ -633,7 +661,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     _advance();
   }
 
-  void _newPlanner() {
+  void _newPlanner({bool midRound = false}) {
     final all = s.targets;
     if (all.isEmpty) return;
     final confusables = <String, List<String>>{};
@@ -661,7 +689,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
       confusablesByItem: confusables,
       hands: {for (final t in all) t: ?s.handSpec(t)},
     );
-    _newRound();
+    midRound ? _planner!.startRound(math.max(1, roundCards - _done)) : _newRound();
     unawaited(_persist(_planner!));
   }
 
@@ -1276,7 +1304,12 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     final p = _planner;
     if (p == null) return _show(null);
     var c = p.next();
-    if (c == null && !p.isFinished) {
+    if (c == null && p.endedAtLimit) {
+      // A long session: a new one goes on where this one stopped.
+      unawaited(_persist(p));
+      _newPlanner(midRound: true);
+      c = _planner!.next();
+    } else if (c == null && !p.isFinished) {
       // This mode has nothing left: everything again.
       E2e.log('mode ${p.focus.mode.name} ran dry');
       _reviewing = false;

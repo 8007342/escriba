@@ -29,8 +29,9 @@ void main() {
   };
 
   SessionPlanner planner(Clock clock, Map<String, ItemState> states, String id,
-          {Map<String, ScriptProficiency> proficiency = const {}, LearnerProfile profile = LearnerProfile.adult}) =>
+          {Map<String, ScriptProficiency> proficiency = const {}, LearnerProfile profile = LearnerProfile.adult, PacingConfig config = guided}) =>
       SessionPlanner(
+        config: config,
         itemsByScript: items,
         wordsByScript: words,
         states: states,
@@ -91,6 +92,7 @@ void main() {
     final clock = Clock(start);
     final known = letters.take(3).toList();
     final p = SessionPlanner(
+      config: guided,
       itemsByScript: {'cyrl': known},
       wordsByScript: const {
         'cyrl': [
@@ -172,6 +174,7 @@ void main() {
     expect(cards.where((c) => c.isWord), isNotEmpty);
     // Without words too.
     final p2 = SessionPlanner(
+      config: guided,
         itemsByScript: items,
         states: states,
         targets: const ['cyrl'],
@@ -210,12 +213,12 @@ void main() {
   });
 
   group('placement', () {
-    /// Cards until the first non-placement word card, answering as a
+    /// Cards until the first word card, answering as a
     /// learner who writes everything up to [knows] letters (and words when
     /// [knows] is null).
-    (int, SessionPlanner) cardsToWords(SelfReport? report, {int? knows, int limit = 40}) {
+    (int, SessionPlanner) cardsToWords(SelfReport? report, {int? knows, int limit = 40, bool all = false, PacingConfig config = guided}) {
       final clock = Clock(start);
-      final p = planner(clock, const {}, 's1', proficiency: {'cyrl': ScriptProficiency.fromReport('cyrl', report)});
+      final p = planner(clock, const {}, 's1', config: config, proficiency: {'cyrl': ScriptProficiency.fromReport('cyrl', report)});
       bool writes(Card c) {
         if (knows == null) return true;
         if (c.isWord) return false;
@@ -225,7 +228,7 @@ void main() {
       for (var i = 0; i < limit; i++) {
         final c = p.next();
         if (c == null) break;
-        if (c.isWord && c.purpose != CardPurpose.placement) return (i + 1, p);
+        if (c.isWord && !(all && p.acquiredCount('cyrl') < 30)) return (i + 1, p);
         clock.advance(const Duration(seconds: 20));
         final legible = knows == null || c.purpose != CardPurpose.placement && c.purpose != CardPurpose.probeFirst
             ? true
@@ -242,10 +245,12 @@ void main() {
       return (limit + 1, p);
     }
 
-    test('"I can write it": a proficient learner is at words within 10 cards', () {
-      final (n, p) = cardsToWords(SelfReport.fluent);
-      expect(n, lessThanOrEqualTo(10));
-      expect(p.acquiredCount('cyrl'), 30, reason: 'every group placed');
+    test('"I can write it": a proficient learner has every letter placed within 25 cards, each one written', () {
+      expect(cardsToWords(SelfReport.fluent).$1, 1);
+      final (n, p) = cardsToWords(SelfReport.fluent, all: true);
+      expect(n, lessThanOrEqualTo(25));
+      expect(p.acquiredCount('cyrl'), 30);
+      expect(p.introducedCount, 0, reason: 'known letters are not new ones');
       final placed = p.states.values.where((s) => s.progress.placed);
       expect(placed, isNotEmpty);
       for (final s in placed) {
@@ -259,8 +264,10 @@ void main() {
     });
 
     test('no self-report (anonymous): silent placement reaches words within 10 cards', () {
-      final (n, p) = cardsToWords(null);
-      expect(n, lessThanOrEqualTo(10));
+      // The first word may be the question itself; the letters follow.
+      expect(cardsToWords(null, config: const PacingConfig()).$1, lessThanOrEqualTo(10));
+      final (n, p) = cardsToWords(null, config: const PacingConfig(), all: true);
+      expect(n, lessThanOrEqualTo(30));
       expect(p.proficiency['cyrl']!.placedAt, isNotNull);
     });
 
@@ -286,9 +293,14 @@ void main() {
       }
       expect(probes, inInclusiveRange(3, 8));
       expect(p.proficiency['cyrl']!.placedLevel, 1);
-      expect(p.acquiredCount('cyrl'), 12);
-      final next = p.next()!;
-      expect(next.isWord || int.parse(next.itemId.split('-').last) >= 12, isTrue);
+      expect(p.acquiredCount('cyrl'), inInclusiveRange(1, 8), reason: 'only what was written is credited');
+      // The other letters of both groups follow, each one written.
+      final cards = simulate(p, clock, 30, legible: (c, _) => c.isWord
+          ? p.states.isNotEmpty && words['cyrl']!.firstWhere((w) => w.id == c.itemId).components.every((k) => int.parse(k.split('-').last) < 12)
+          : c.purpose != CardPurpose.probeFirst || int.parse(c.itemId.split('-').last) < 12);
+      expect(cards, isNotEmpty);
+      final placed = {for (final e in p.states.entries) if (e.value.progress.placed) e.key};
+      expect(placed, {for (var i = 0; i < 12; i++) 'cyrl-$i'});
     });
 
     test('a novice stays at letters: "never" probes nothing, anonymous costs one card', () {

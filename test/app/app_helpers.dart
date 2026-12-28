@@ -127,7 +127,8 @@ Future<AppServices> testServices({
   if (placed && repo == null) {
     await r.putPref(PrefKeys.proficiency, {
       for (final t in (profile ?? Profile.defaults()).targetScripts)
-        t: learning.ScriptProficiency.fromReport(t, learning.SelfReport.never).toJson(),
+        // Asked before, and starting at the first letter.
+        t: learning.ScriptProficiency.fromReport(t, learning.SelfReport.never).copyWith(placedAt: DateTime.utc(2026), placedLevel: -1).toJson(),
     });
   }
   final g = grader ?? FakeGrader();

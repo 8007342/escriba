@@ -99,7 +99,16 @@ class AttemptOutcome {
     this.initiationLatencyMs,
     this.rhythmVariance,
     this.smoothness,
+    this.letters,
+    this.skipped = false,
   });
+
+  /// Words: whether each letter (in [LearningItem.components] order) was
+  /// legible, when the grader judged the letters apart.
+  final List<bool>? letters;
+
+  /// "I don't know this one".
+  final bool skipped;
 
   final String itemId;
   final String script;

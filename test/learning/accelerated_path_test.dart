@@ -5,7 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'helpers.dart';
 
-const long = PacingConfig(maxSessionCards: 600);
+const long = PacingConfig(asksNewScripts: false, silentProbeAfter: 1000, maxSessionCards: 600);
 
 /// Letters of one script in groups of [perGroup].
 List<LearningItem> letters(int n, {int perGroup = 6}) =>
@@ -167,9 +167,9 @@ void main() {
       }
 
       // Without the share a proficient word writer gets anyway.
-      final cruising = share(const PacingConfig(maxSessionCards: 600, wordShareProficient: 0.25));
+      final cruising = share(const PacingConfig(asksNewScripts: false, silentProbeAfter: 1000, maxSessionCards: 600, wordShareProficient: 0.25));
       final ordinary =
-          share(const PacingConfig(maxSessionCards: 600, wordShareProficient: 0.25, wordShareCruising: 0));
+          share(const PacingConfig(asksNewScripts: false, silentProbeAfter: 1000, maxSessionCards: 600, wordShareProficient: 0.25, wordShareCruising: 0));
       expect(cruising, inInclusiveRange(0.4, 0.6));
       expect(ordinary, lessThan(cruising));
     });

@@ -33,6 +33,11 @@ void main() {
       expect((await b.estimate(ink.take(3).toList(), w)).completeness, Completeness.incomplete);
       final half = await b.grade(ink.take(2).toList(), w, w);
       expect(half.legible, isFalse);
+      // The verdict of each character on its own.
+      expect((await b.grade(ink, w, w)).letters, [true, true]);
+      final one = [...ink.take(2), ...(await b.write('二人', 1)).skip(2)];
+      final mixed = await b.grade(one, w, w);
+      expect((mixed.legible, mixed.letters?.first, mixed.letters?.last), (false, true, false));
       for (final other in ['十二', '三十', '二人']) {
         final a = await b.grade(await b.write(other, 1), w, w);
         expect(a.legible, isFalse, reason: '$other ${a.scores.toJson()}');

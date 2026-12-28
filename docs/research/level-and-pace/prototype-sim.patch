@@ -1,0 +1,134 @@
+--- a/test/learning/level_and_pace_sim_test.dart
++++ b/test/learning/level_and_pace_sim_test.dart
+@@ -107,6 +107,8 @@
+   /// Answers graded illegible among the first 300 cards.
+   int failed = 0;
+   final List<int> newPerRound = [];
++  final Map<String, int> diag = {};
++  int sweepCards = 0;
+ }
+ 
+ const roundCards = 30;
+@@ -154,6 +156,7 @@
+   final out = Result();
+   SessionPlanner? planner;
+   var session = 0;
++  final dayNo = [0];
+   SessionPlanner open() => SessionPlanner(
+         itemsByScript: {for (final d in decks) d.script: d.letters},
+         wordsByScript: {for (final d in decks) d.script: d.words},
+@@ -163,7 +166,7 @@
+         baseline: baseline,
+         config: config,
+         now: clock.now,
+-        sessionId: 's${session++}',
++        sessionId: Proto.sameSitting ? 'd${dayNo[0]}-${session++ * 0}' : 's${session++}',
+         scheduler: testScheduler(),
+         hands: hands,
+       );
+@@ -235,6 +238,7 @@
+         };
+       }
+       final legible = rnd.nextDouble() < chance;
++      final truthBefore = c.isWord ? 1.0 : (truth[key] ?? 0);
+       if (!legible && out.cards <= 300) out.failed++;
+       final knows = c.isWord || (truth[key] ?? 0) >= 1;
+       final assisted = c.assistance.index < Assistance.recall.index;
+@@ -262,6 +266,8 @@
+         duration: expectedTime(item, baseline, novelty) * ratio,
+         at: clock.t,
+         initiationLatencyMs: knows ? 500 : 1400,
++        letters: letters,
++        skipped: c.isProbe && !c.isWord && !legible && (truthBefore < 1),
+       ));
+ 
+       // Milestones of the reference script.
+@@ -285,6 +291,9 @@
+     round++;
+     final dayOver = round % roundsPerDay == 0;
+     if (dayOver || planner.isFinished || inRound < roundCards) {
++      planner.diag.forEach((k, v) => out.diag[k] = (out.diag[k] ?? 0) + v);
++      out.sweepCards += planner.sweepCards;
++      out.diag['pace${planner.proficiency[ref.script]!.pace}'] = (out.diag['pace${planner.proficiency[ref.script]!.pace}'] ?? 0) + 1;
+       states = {...planner.states};
+       prof = {...planner.proficiency};
+       // Wrong credit: acquired in the app, not known to the learner.
+@@ -296,6 +305,7 @@
+       if (dayOver) {
+         clock.advance(const Duration(hours: 23));
+         day++;
++        dayNo[0] = day;
+         inDay = 0;
+         opening = true;
+         for (final k in fresh) {
+@@ -396,6 +406,51 @@
+               hands: hands ? {for (final s in scripts) s: ?hand(s)} : const {}),
+       ];
+ 
++  String diagOf(List<Result> rs) {
++    final d = <String, int>{};
++    for (final r in rs) { r.diag.forEach((k, v) => d[k] = (d[k] ?? 0) + v); }
++    final sw = rs.map((r) => r.sweepCards).reduce((a, b) => a + b) / rs.length;
++    return '   fresh blocked by (% of picks): ${d.map((k, v) => MapEntry(k, (100 * v / (d['calls'] ?? 1)).round()))} sweep=$sw';
++  }
++
++  test('ablation', () {
++    final lines = <String>[header];
++    void block(String name, void Function() set, {bool asked = false}) {
++      Proto.all(false);
++      set();
++      lines.add('--- $name');
++      for (final who in learners) {
++        for (final scripts in [single, several]) {
++          final rs = runs(scripts, who, asked: asked);
++          lines.add(row('${who.name} / ${scripts.join('+')}', rs));
++          if (Platform.environment['DIAG'] != null) lines.add(diagOf(rs));
++        }
++      }
++    }
++    final only = Platform.environment['ONLY'];
++    final blocks = <String, void Function()>{
++      'baseline': () {},
++      'F1 probe answers not in the gate': () => Proto.probeNotGate = true,
++      'F2 words do not move theta': () => Proto.wordsNoTheta = true,
++      'F1+F2': () { Proto.probeNotGate = true; Proto.wordsNoTheta = true; },
++      'F1+F2+F3 letters reviewed in words': () { Proto.probeNotGate = true; Proto.wordsNoTheta = true; Proto.reviewInWords = true; },
++      'F1..F4 ask by doing, sweep': () { Proto.probeNotGate = true; Proto.wordsNoTheta = true; Proto.reviewInWords = true; Proto.sweep = true; Proto.askByDoing = true; },
++      'F1..F4+pace': () { Proto.all(true); Proto.lettersFirst = false; Proto.sameSitting = false; },
++      'F1..F4+pace+sitting': () { Proto.all(true); Proto.lettersFirst = false; },
++      'G1 F1..F4+room': () { Proto.all(true); Proto.pace = Proto.lettersFirst = Proto.sameSitting = Proto.keepBatch = false; },
++      'G2 F1..F4+room+keep': () { Proto.all(true); Proto.pace = Proto.lettersFirst = Proto.sameSitting = false; },
++      'G3 F1..F4+room+keep+sitting': () { Proto.all(true); Proto.pace = Proto.lettersFirst = false; },
++      'G4 F1..F4+room+keep+sitting+lettersFirst': () { Proto.all(true); Proto.pace = false; },
++      'H1 G1+pace': () { Proto.all(true); Proto.lettersFirst = Proto.sameSitting = Proto.keepBatch = false; },
++      'all': () => Proto.all(true),
++    };
++    for (final e in blocks.entries) {
++      if (only == null || only.split(',').any((o) => e.key.startsWith(o))) block(e.key, e.value);
++    }
++    Proto.all(false);
++    print(lines.join('\n'));
++  }, timeout: const Timeout(Duration(minutes: 10)));
++
+   test('decks', () {
+     for (final d in decks.values) {
+       final groups = <String?>{for (final i in d.letters) i.teachingGroup};
+@@ -406,6 +461,7 @@
+ 
+   test('baseline: today\'s planner, simulated learners, one script and three', () {
+     final lines = <String>[header];
++    if (Platform.environment['PROTO'] != null) { Proto.all(true); Proto.lettersFirst = Proto.sameSitting = Proto.keepBatch = false; Proto.pace = Platform.environment['PROTO'] == 'pace'; }
+     for (final who in learners) {
+       lines.add(row('${who.name} / cyrl', runs(single, who)));
+       lines.add(row('${who.name} / cyrl+arab+hebr', runs(several, who)));
+@@ -424,7 +480,9 @@
+ 
+   // Medians and means over the five seeds. In brackets: the prototype, then
+   // today's planner.
+-  group('find-your-level', skip: 'not built yet: openspec/changes/find-your-level', () {
++  group('find-your-level', () {
++    setUp(() { Proto.all(true); Proto.lettersFirst = Proto.sameSitting = Proto.keepBatch = Proto.pace = false; });
++    tearDown(() => Proto.all(false));
+     double mean(List<Result> rs, num Function(Result) f) => rs.map(f).reduce((a, b) => a + b) / rs.length;
+     final beginner = learners[0], quick = learners[1], slow = learners[2];
+     final half = learners[3], patchy = learners[4], expert = learners[5];

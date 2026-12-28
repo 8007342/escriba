@@ -28,6 +28,7 @@ void main() {
 
   SessionPlanner planner(Clock clock, {Map<String, ItemState> states = const {}, PracticeFocus focus = PracticeFocus.everything}) =>
       SessionPlanner(
+        config: guided,
         itemsByScript: items,
         wordsByScript: words,
         states: states,
@@ -77,7 +78,13 @@ void main() {
     });
 
     test('reviews of the other kind come in after a day, one card in five', () {
-      final states = known(n: 4, due: const Duration(days: -2));
+      // Letters no word holds: the others are reviewed in words.
+      final states = {
+        ...known(n: 6),
+        for (final s in scripts)
+          for (final l in items[s]!.skip(6).take(4))
+            l.stateKey: dueIn(acquiredState(l.stateKey, start.subtract(const Duration(days: 4))), start.subtract(const Duration(days: 2))),
+      };
       final clock = Clock(start);
       final cards = simulate(planner(clock, states: states, focus: wordsOnly), clock, 65);
       final at = [for (final (i, c) in cards.indexed) if (!c.isWord) i];
@@ -126,7 +133,7 @@ void main() {
       final p = planner(clock, states: states, focus: const PracticeFocus(scripts: {'arab'}));
       expect(simulate(p, clock, 30).map((c) => c.script).toSet(), {'arab'});
       p.focus = p.focus.allScripts();
-      expect(simulate(p, clock, 2).any((c) => c.script == 'cyrl' && c.isReview), isTrue);
+      expect(simulate(p, clock, 2).any((c) => c.script == 'cyrl' && !c.isNew), isTrue);
     });
 
     test('letters begun in one language do not hold up another', () {

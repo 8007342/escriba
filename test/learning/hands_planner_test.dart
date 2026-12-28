@@ -30,6 +30,7 @@ void main() {
   SessionPlanner planner(Clock clock, Map<String, ItemState> states, String id,
           {HandSpec? hand, LearnerProfile profile = LearnerProfile.adult, bool withWords = true}) =>
       SessionPlanner(
+        config: guided,
         itemsByScript: {'cyrl': letters},
         wordsByScript: {if (withWords) 'cyrl': words},
         states: states,

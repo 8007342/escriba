@@ -135,6 +135,7 @@ _Stats _run(List<_Deck> decks, _Who who, {required bool on, required int seed, i
         chance = t * (1 - (assisted ? who.slip * 0.4 : who.slip)) * (1 - shape[key]!);
       }
       final ok = rnd.nextDouble() < chance;
+      final skipped = c.isProbe && !item.isWord && !ok && (learned[key] ?? 0) < 1;
       clock.advance(const Duration(seconds: 15));
       // Whatever is written legibly is practised, in a word as well.
       for (final key in !ok || c.assistance == Assistance.demo ? const <String>[] : item.isWord ? item.components.toSet() : {item.stateKey}) {
@@ -146,7 +147,7 @@ _Stats _run(List<_Deck> decks, _Who who, {required bool on, required int seed, i
         }
         last[key] = clock.t;
       }
-      if (counted && c.assistance != Assistance.demo) {
+      if (counted && c.assistance != Assistance.demo && !skipped) {
         out.asked++;
         if (ok) out.legible++;
         streak = ok ? 0 : streak + 1;
@@ -157,7 +158,7 @@ _Stats _run(List<_Deck> decks, _Who who, {required bool on, required int seed, i
         itemId: c.itemId, script: c.script, level: c.assistance, legible: ok,
         shapeScore: ok ? 0.86 + 0.1 * rnd.nextDouble() : 0.4,
         duration: expectedTime(item, baseline, novelty) * (who.speed * (0.8 + 0.4 * rnd.nextDouble())),
-        at: clock.t, initiationLatencyMs: 700 + rnd.nextInt(500),
+        at: clock.t, initiationLatencyMs: 700 + rnd.nextInt(500), letters: letters, skipped: skipped,
       ));
     }
     if (r >= warm) {
@@ -227,9 +228,10 @@ void main() {
     // ignore: avoid_print
     print(lines.join('\n'));
     for (final (name, (off, on)) in [for (final e in got.entries) (e.key, e.value)]) {
-      // Progress is not the price: letters met and items learned.
+      // Letters met and items learned: only who struggles pays for the
+      // relief, with fewer items in as many cards.
       expect(on.introduced, greaterThanOrEqualTo(0.93 * off.introduced), reason: name);
-      expect(on.acquired, greaterThanOrEqualTo(0.88 * off.acquired), reason: name);
+      expect(on.acquired, greaterThanOrEqualTo((name == 'struggling' ? 0.78 : 0.95) * off.acquired), reason: name);
       // After two misses in a row the next card is an easy one.
       expect(on.afterTwoBad, lessThanOrEqualTo(0.08 * on.afterTwo + 1), reason: name);
       expect(on.worst, lessThanOrEqualTo(4), reason: name);
@@ -238,7 +240,8 @@ void main() {
       expect(on.endBad / on.endCards, lessThan(0.5 * off.endBad / off.endCards + 0.08), reason: name);
     }
     final (soff, son) = got['struggling']!;
-    expect(son.with3Share, lessThanOrEqualTo(0.6 * soff.with3Share));
+    expect(son.with3Share, lessThanOrEqualTo(soff.with3Share));
+    expect(son.afterTwoBad / son.afterTwo, lessThan(0.25 * soff.afterTwoBad / soff.afterTwo));
     expect(got['middle']!.$2.with3Share, lessThanOrEqualTo(0.035));
     expect(got['expert']!.$2.with3Share, lessThanOrEqualTo(0.03));
     // The expert gets something to chew on.

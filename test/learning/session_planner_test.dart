@@ -38,6 +38,7 @@ void main() {
           String? pinned,
           LearnerProfile profile = LearnerProfile.adult}) =>
       SessionPlanner(
+        config: guided,
         itemsByScript: items,
         states: states,
         targets: targets ?? items.keys.toList(),
@@ -98,6 +99,7 @@ void main() {
       // A later session carries on with the scripts that have the fewest.
       clock.advance(const Duration(hours: 20));
       final p2 = SessionPlanner(
+        config: guided,
         itemsByScript: items,
         states: p1.states,
         targets: eightTargets,
@@ -152,7 +154,7 @@ void main() {
       return out;
     }
 
-    test('new items come in batches of 4 (adult); the next opens once they are acquired', () {
+    test('new letters refill one by one (adult): a place is free as soon as one is acquired', () {
       final items = itemsFor(['arab', 'cyrl'], 10);
       final clock = Clock(start);
       final p = planner(clock, items: items);
@@ -160,7 +162,8 @@ void main() {
       expect(news.first.$1.assistance, Assistance.trace);
       expect(news.take(4).every((e) => e.$2.length < 4), isTrue);
       expect(news.length, greaterThan(4), reason: 'batches chain within a session');
-      expect(news[4].$2, isEmpty, reason: 'the second batch waits until the first is acquired');
+      expect(news[4].$2, isNotEmpty, reason: 'the fifth does not wait for all four');
+      expect(news.every((e) => e.$2.length < config.batchMaxAdult), isTrue);
       expect(news.length, lessThanOrEqualTo(p.sessionNewItems));
       expect(p.sessionNewItems, lessThanOrEqualTo(config.sessionNewItemsCeilingAdult));
     });

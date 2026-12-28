@@ -1,0 +1,21 @@
+learner / scripts                   word1   L10   L20  Lall placed wrong  ref@300 all@300 new/rd word lrev ladr prob hand  open  run  flat short fail
+complete beginner / cyrl              32   106   237   398  >cap   0.0   24.2   24.2    2.6  45%   5%  50%   1%   0%   28%    9    55   2.6  16%
+complete beginner / cyrl+arab+hebr    73   272   680  >cap  >cap   0.0   10.4   31.0    3.1  22%   4%  71%   4%   0%   54%   10    74   4.0  19%
+quick beginner / cyrl                 33    73   196   284  >cap   0.0   31.2   31.2    3.6  48%   1%  47%   5%   0%   17%    8    34   0.4  12%
+quick beginner / cyrl+arab+hebr       47   247   526  >cap  >cap   0.0   11.0   37.0    3.8  32%   1%  59%   7%   0%   50%    9    50   1.0  15%
+slow learner / cyrl                   90   165   768  >cap  >cap   0.0   11.6   11.6    1.2  25%  17%  58%   0%   0%   95%   10   234  13.6  25%
+slow learner / cyrl+arab+hebr         84  >cap  >cap  >cap  >cap   0.0    5.8   15.8    1.3  14%  12%  72%   1%   0%   98%   10   247   9.8  23%
+half-knower / cyrl                     5     5    43   172     8   0.0   33.0   33.0    1.5  68%   1%  28%   4%   0%    9%    0    32   0.4  13%
+half-knower / cyrl+arab+hebr          11    13   100   596    17   0.4   25.0   73.4    2.2  47%   3%  40%  11%   0%   36%    0    83   1.6  18%
+patchy knower / cyrl                   4    10    78   203   162   0.0   33.0   33.0    1.8  64%   0%  28%   8%   0%   12%    7    33   0.2  14%
+patchy knower / cyrl+arab+hebr         9    18   254   688   608   0.2   20.6   57.4    2.5  40%   1%  45%  14%   0%   33%    0    97   1.4  18%
+returning expert / cyrl                4     6     8    20    12   0.0   33.0   33.0    0.0  97%   0%   1%   2%   0%    0%    0    14   0.0   8%
+returning expert / cyrl+arab+hebr     10    15    19    30    25   0.0   33.0  106.0    0.6  85%   2%   3%  11%   0%    4%    1    57   0.0   8%
+returning expert, asked / cyrl         1     4     6    13    11   0.0   33.0   33.0    0.0  99%   0%   0%   0%   0%    0%    0    13   0.0   9%
+half-knower, asked / cyrl              4     5    43   205    15   0.0   33.0   33.0    1.7  63%   1%  32%   4%   0%   13%    0    42   0.4  14%
+patchy knower, asked / cyrl            3    11    99   201   169   0.2   33.0   33.0    2.0  62%   1%  28%   9%   0%   10%    0    32   0.4  15%
+quick beginner, 4 rounds/day / cyrl    33    71   213   308  >cap   0.0   30.4   30.4    3.2  48%   0%  48%   4%   0%   17%    0    38   8.2  10%
+quick beginner, two hands / cyrl      33    76   198   307  >cap   0.0   31.0   31.0    3.5  23%   1%  70%   7%  24%   53%   10    36   0.4  14%
+expert, asked, two hands / cyrl        1     4     6    13    11   0.0   33.0   33.0    0.0  70%   2%  19%   9%  56%   22%    5    13   0.0   6%
+complete beginner / arab              33    96   243   430  >cap   0.0   22.2   22.2    2.4  40%   7%  52%   1%   0%   28%   10   116   4.2  18%
+complete beginner / hang              82    66   156  >cap  >cap   0.0   30.0   30.0    3.2  22%   6%  68%   5%   0%   51%   10    78   5.6  22%

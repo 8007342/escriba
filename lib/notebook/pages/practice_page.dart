@@ -1017,7 +1017,8 @@ class _WritingPageState extends State<_WritingPage> {
     );
   }
 
-  /// "I know this" and "not now", near the top right of the writing page,
+  /// "I know this" (on a card that asks what the learner knows, "I don't
+  /// know this one") and "not now", near the top right of the writing page,
   /// away from the writing hand; their line stays free when not offered.
   Widget _skips(BuildContext context) {
     final m = RulesScope.of(context);
@@ -1039,7 +1040,8 @@ class _WritingPageState extends State<_WritingPage> {
         ),
       );
     }
-    if (!vm.canSkip) return const SizedBox.shrink();
+    final asks = vm.canNotKnow && !card.isClaim;
+    if (!vm.canSkip && !asks) return const SizedBox.shrink();
     return Padding(
       padding: EdgeInsets.only(right: m.lineSpacing * 0.5),
       child: FittedBox(
@@ -1048,7 +1050,16 @@ class _WritingPageState extends State<_WritingPage> {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            if (!card.isClaim) ...[
+            if (asks)
+              ScribbleButton(
+                small: true,
+                key: const Key('practice-dont-know'),
+                label: "I don't know this one",
+                arrow: false,
+                color: NotebookPalette.pencil,
+                onPressed: vm.dontKnow,
+              )
+            else if (!card.isClaim)
               ScribbleButton(
                 small: true,
                 key: const Key('practice-know'),
@@ -1057,16 +1068,17 @@ class _WritingPageState extends State<_WritingPage> {
                 color: NotebookPalette.pencil,
                 onPressed: vm.claimKnown,
               ),
-              SizedBox(width: m.lineSpacing * 0.6),
+            if (vm.canSkip) ...[
+              if (asks || !card.isClaim) SizedBox(width: m.lineSpacing * 0.6),
+              ScribbleButton(
+                small: true,
+                key: const Key('practice-not-now'),
+                label: 'not now',
+                arrow: false,
+                color: NotebookPalette.pencil,
+                onPressed: vm.notNow,
+              ),
             ],
-            ScribbleButton(
-              small: true,
-              key: const Key('practice-not-now'),
-              label: 'not now',
-              arrow: false,
-              color: NotebookPalette.pencil,
-              onPressed: vm.notNow,
-            ),
           ],
         ),
       ),

@@ -1,0 +1,647 @@
+diff -u a/lib/learning/models.dart b/lib/learning/models.dart
+--- a/lib/learning/models.dart
++++ b/lib/learning/models.dart
+@@ -99,8 +99,17 @@
+     this.initiationLatencyMs,
+     this.rhythmVariance,
+     this.smoothness,
++    this.letters,
++    this.skipped = false,
+   });
+ 
++  /// Words: whether each letter (in [LearningItem.components] order) was
++  /// legible, when the grader judged the letters apart.
++  final List<bool>? letters;
++
++  /// "I don't know this one".
++  final bool skipped;
++
+   final String itemId;
+   final String script;
+   final Assistance level;
+diff -u a/lib/learning/pacing_config.dart b/lib/learning/pacing_config.dart
+--- a/lib/learning/pacing_config.dart
++++ b/lib/learning/pacing_config.dart
+@@ -1,5 +1,23 @@
+ import 'dart:math' as math;
+ 
++/// Prototype switches (research copy only).
++abstract final class Proto {
++  static bool probeNotGate = false;
++  static bool wordsNoTheta = false;
++  static bool reviewInWords = false;
++  static bool sweep = false;
++  static bool askByDoing = false;
++  static bool pace = false;
++  static bool lettersFirst = false;
++  static bool sameSitting = false;
++  static bool openRoom = false;
++  static bool handsFromWords = false;
++  static bool keepBatch = false;
++  static void all(bool v) {
++    probeNotGate = wordsNoTheta = reviewInWords = sweep = askByDoing = pace = lettersFirst = sameSitting = handsFromWords = openRoom = keepBatch = v;
++  }
++}
++
+ /// Learner profile, which sets the new-item batch size.
+ enum LearnerProfile { adult, child }
+ 
+diff -u a/lib/learning/placement.dart b/lib/learning/placement.dart
+--- a/lib/learning/placement.dart
++++ b/lib/learning/placement.dart
+@@ -77,12 +77,13 @@
+   }
+ 
+   /// Records the score of the card for [nextItem].
+-  void record(double score) {
++  void record(double score, {bool skipped = false}) {
+     if (_done) return;
+     _cards++;
+     final pass = score >= passScore;
+     final borderline = !pass && score >= borderlineScore;
+-    final canRetest = !_retest && positions[_g].items.length > 1;
++    // "I don't know" is an answer, not a slip: nothing to test again.
++    final canRetest = !_retest && !skipped && positions[_g].items.length > 1;
+     if (canRetest && (borderline || (!pass && !_failedOnce))) {
+       if (!borderline) _failedOnce = true;
+       _retest = true;
+diff -u a/lib/learning/proficiency.dart b/lib/learning/proficiency.dart
+--- a/lib/learning/proficiency.dart
++++ b/lib/learning/proficiency.dart
+@@ -2,6 +2,7 @@
+ 
+ import 'assistance.dart';
+ import 'models.dart';
++import 'pacing_config.dart';
+ 
+ /// What a learner says about a script before placement (mastery-pacing
+ /// "Placement"): "never written it", "a little", "I can write it".
+@@ -122,8 +123,46 @@
+     this.placedLevel,
+     this.lapses = const {},
+     this.version = 1,
++    this.pace = 1,
++    this.batch = 0,
++    this.dropped = const {},
++    this.firstRecalls = const [],
++    this.kept = const [],
+   });
+ 
++  /// Teaching groups a placement presumed and the learner then missed two
++  /// letters of: their other letters are taught the ordinary way.
++  final Set<int> dropped;
++
++  /// Letters learned at once when the last session ended (0: not known).
++  final int batch;
++
++  /// 0 gentle, 1 steady, 2 quick.
++  final int pace;
++
++  /// The last 8 first recalls of taught letters: legible or not.
++  final List<bool> firstRecalls;
++
++  /// The last 8 first reviews on a later day of taught letters.
++  final List<bool> kept;
++
++  static List<bool> _push(List<bool> l, bool v) => [...l, v].reversed.take(8).toList().reversed.toList();
++  ScriptProficiency withFirstRecall(bool ok) => copyWith(firstRecalls: _push(firstRecalls, ok));
++  ScriptProficiency withKept(bool ok) => copyWith(kept: _push(kept, ok));
++
++  /// The pace for the next session: one step at most, with a dead band.
++  int get nextPace {
++    final n = firstRecalls.length, ok = firstRecalls.where((x) => x).length;
++    final lost = kept.where((x) => !x).length;
++    // Gentle after 8 first recalls with at most 2 legible, or 4 of 8 letters
++    // lost overnight; steady again from 4 of 8 legible and at most 2 lost.
++    final down = (n >= 8 && ok <= 2) || (kept.length >= 8 && lost >= 4);
++    return switch (pace) {
++      0 => n >= 8 && ok >= 4 && lost <= 2 ? 1 : 0,
++      _ => down ? 0 : 1,
++    };
++  }
++
+   /// A fresh record from the learner's self-report ([report] null: they
+   /// gave none, so placement is silent: probe-first cards decide).
+   factory ScriptProficiency.fromReport(String script, SelfReport? report) => ScriptProficiency(
+@@ -182,7 +221,7 @@
+     if (word) {
+       return copyWith(
+         wordOffset: wordOffset + weight * Elo.kTier * (score - p),
+-        theta: theta + Elo.wordLetterWeight * weight * k * (score - p),
++        theta: Proto.wordsNoTheta ? theta : theta + Elo.wordLetterWeight * weight * k * (score - p),
+         attempts: attempts + 1,
+       );
+     }
+@@ -198,8 +237,18 @@
+     DateTime? placedAt,
+     int? placedLevel,
+     Map<String, int>? lapses,
++    int? pace,
++    int? batch,
++    Set<int>? dropped,
++    List<bool>? firstRecalls,
++    List<bool>? kept,
+   }) =>
+       ScriptProficiency(
++        pace: pace ?? this.pace,
++        batch: batch ?? this.batch,
++        dropped: dropped ?? this.dropped,
++        firstRecalls: firstRecalls ?? this.firstRecalls,
++        kept: kept ?? this.kept,
+         script: script,
+         theta: theta ?? this.theta,
+         attempts: attempts ?? this.attempts,
+diff -u a/lib/learning/session_planner.dart b/lib/learning/session_planner.dart
+--- a/lib/learning/session_planner.dart
++++ b/lib/learning/session_planner.dart
+@@ -296,13 +296,219 @@
+       final given = proficiency[s];
+       _prof[s] = given ?? _derivedProficiency(s);
+       if (given == null) _profChanged.add(s);
++      if (Proto.pace && config.accelerates(profile)) {
++        final p = _prof[s]!;
++        if (p.nextPace != p.pace) {
++          // A new pace starts on fresh evidence.
++          _prof[s] = p.copyWith(pace: p.nextPace, firstRecalls: const [], kept: const []);
++          _profChanged.add(s);
++        }
++      }
++    }
++    if (Proto.keepBatch && config.accelerates(profile)) {
++      // Start one below where the last session ended, never below the default.
++      final kept = [for (final s in _activeScripts) _prof[s]?.batch ?? 0].fold(0, math.max);
++      if (kept > 0) _batchSize = (kept - 1).clamp(config.batchMin(profile), config.batchMax(profile)).toInt();
++      _quickBatches = math.max(0, _batchSize - config.newItemsPerSession(profile));
++    }
++    if (Proto.pace && config.accelerates(profile)) {
++      final top = [for (final s in _activeScripts) _prof[s]?.pace ?? 1].fold(0, math.max);
++      _sessionPace = top;
++      _batchSize = switch (top) { 0 => config.batchMin(profile), 2 => 6, _ => _batchSize };
+     }
+     for (final s in _activeScripts) {
+       final p = _prof[s];
+       if (p != null && p.needsProbe) {
+         _startProbe(s, start: _probeStart(s, p.selfReport!));
++      } else if (Proto.askByDoing &&
++          config.accelerates(profile) &&
++          p != null &&
++          p.placedAt == null &&
++          p.attempts == 0 &&
++          !(_byScript[s] ?? const <LearningItem>[]).any((i) => _states.containsKey(i.stateKey))) {
++        _startProbe(s, start: 0);
++      }
++    }
++  }
++
++  // ------------------------------------------------------------ prototype
++
++  int _sessionPace = 1;
++  int paceOf(String script) => Proto.pace && config.accelerates(profile) ? (_prof[script]?.pace ?? 1) : 1;
++  final Set<String> _askAlone = {};
++  final Set<String> _sweepAsked = {};
++  final Set<String> _reviewAlone = {};
++  final Map<String, int> _sweepMiss = {};
++
++  /// A presumed letter was not written: after two in one teaching group the
++  /// group is presumed no longer.
++  void _sweepMissed(String script, String key) {
++    final g = _groupIndex[key];
++    if (g == null) return;
++    final n = _sweepMiss['$script|$g'] = (_sweepMiss['$script|$g'] ?? 0) + 1;
++    final p = _prof[script]!;
++    if (n >= 2 && !p.dropped.contains(g)) {
++      _prof[script] = p.copyWith(dropped: {...p.dropped, g});
++      _profChanged.add(script);
++    }
++  }
++  int sweepCards = 0;
++
++  /// Letters a placement says the learner knows, not written here yet.
++  List<LearningItem> _presumed(String script) {
++    final level = _prof[script]?.placedLevel ?? -1;
++    if (level < 0) return const [];
++    final groups = _familiarGroups(script);
++    final dropped = _prof[script]!.dropped;
++    return [
++      for (var g = 0; g <= level && g < groups.length; g++)
++        if (!dropped.contains(g))
++        for (final i in groups[g])
++          if (!_states.containsKey(i.stateKey) && !isSetAside(i.stateKey)) i,
++    ];
++  }
++
++  Card? _nextSweep() {
++    if (!Proto.sweep) return null;
++    for (final script in _activeScripts) {
++      if (!_scriptAllowed(script) || _probes.containsKey(script)) continue;
++      final presumed = _presumed(script);
++      if (presumed.isEmpty) continue;
++      final keys = {for (final i in presumed) if (!_askAlone.contains(i.stateKey)) i.stateKey};
++      LearningItem? best;
++      var bestScore = 0;
++      for (final w in _words[script] ?? const <LearningItem>[]) {
++        if (_sweepAsked.contains(w.stateKey) || w.components.length > 7) continue;
++        final comps = w.components.toSet();
++        if (!comps.every((k) => keys.contains(k) || (_states[k]?.state.isAcquiredOrBetter ?? false))) continue;
++        final cover = comps.where(keys.contains).length;
++        if (cover < 2) continue;
++        final score = cover * 10 - w.components.length;
++        if (score > bestScore) {
++          best = w;
++          bestScore = score;
++        }
++      }
++      if (best != null) {
++        _sweepAsked.add(best.stateKey);
++        return Card(
++            itemId: best.id, script: script, assistance: Assistance.recall, isNew: false, isReview: false,
++            purpose: CardPurpose.placement, isWord: true);
++      }
++      // No word left for them: one at a time, while few letters are being taught.
++      final learning = (_byScript[script] ?? const <LearningItem>[])
++          .where((i) => _states[i.stateKey]?.state == MasteryState.learning && !isSetAside(i.stateKey))
++          .length;
++      if (learning >= _batchSize) continue;
++      for (final i in presumed) {
++        if (_cardsSince(i.stateKey) < 2) continue;
++        return Card(
++            itemId: i.id, script: script, assistance: Assistance.recall, isNew: false, isReview: false,
++            purpose: CardPurpose.probeFirst);
++      }
++    }
++    return null;
++  }
++
++  /// A sweep word: every presumed letter written legibly is placed.
++  void _recordSweep(LearningItem w, AttemptOutcome o, AttemptRecord record) {
++    final script = w.script;
++    final verdicts = o.letters ?? (o.legible ? List.filled(w.components.length, true) : null);
++    var credited = 0;
++    final missed = <String>[];
++    final ok = <String, bool>{};
++    for (final (n, k) in w.components.indexed) {
++      ok[k] = (ok[k] ?? true) && (verdicts == null ? false : verdicts[n]);
++    }
++    var prof = _prof[script]!;
++    for (final e in ok.entries) {
++      if (_states.containsKey(e.key)) continue;
++      final letter = _items.values.firstWhere((i) => i.stateKey == e.key && !i.isWord);
++      prof = prof.update(b: difficultyOf(letter), score: e.value ? 1 : 0, weight: verdicts == null ? 0 : 1);
++      if (e.value) {
++        _states[e.key] = ItemState.placed(e.key, o.at,
++            score: attemptScore(legible: true, timeRatio: record.timeRatio), scheduler: _scheduler, config: config);
++        _changed.add(e.key);
++        credited++;
++      } else {
++        _askAlone.add(e.key);
++        missed.add(e.key);
+       }
+     }
++    _prof[script] = prof;
++    _profChanged.add(script);
++    if (verdicts != null) missed.forEach((k) => _sweepMissed(script, k));
++    if (credited < 0) return;
++  }
++
++  /// A word that reviews the letters due now (the most of them, the shortest).
++  Card? _reviewWord() {
++    if (!Proto.reviewInWords) return null;
++    final now = _now();
++    final scripts = _rotation;
++    for (var k = 0; k < scripts.length; k++) {
++      final idx = (_rr + k) % scripts.length;
++      final script = scripts[idx];
++      if (!_scriptAllowed(script)) continue;
++      final due = {
++        for (final i in _byScript[script] ?? const <LearningItem>[])
++          if (!_reviewAlone.contains(i.stateKey) && !isSetAside(i.stateKey) &&
++              (_states[i.stateKey]?.state.isAcquiredOrBetter ?? false) && _states[i.stateKey]!.isDue(now))
++            i.stateKey
++      };
++      if (due.isEmpty) continue;
++      LearningItem? best;
++      var bestScore = 0;
++      for (final w in _words[script] ?? const <LearningItem>[]) {
++        if (isSetAside(w.stateKey) || _cardsSince(w.stateKey) < 4) continue;
++        final comps = w.components.toSet();
++        final cover = comps.where(due.contains).length;
++        if (cover < 1) continue;
++        if (!comps.every((c) => _states[c]?.state.isAcquiredOrBetter ?? false)) continue;
++        final st = _states[w.stateKey];
++        final level = st == null
++            ? _wordStart(w).level
++            : st.state.isAcquiredOrBetter ? Assistance.recall : st.progress.levelForSession(sessionId);
++        if (level != Assistance.recall) continue;
++        final score = cover * 10 - w.components.length + (st == null ? 0 : 1);
++        if (score > bestScore) {
++          best = w;
++          bestScore = score;
++        }
++      }
++      if (best == null) continue;
++      _rr = (idx + 1) % scripts.length;
++      final st = _states[best.stateKey];
++      // In the first hand: it is the first hand's letters that are due.
++      return _plainCard(_Cand(best, st != null && st.state.isAcquiredOrBetter && st.isDue(now) ? _Kind.review : _Kind.word,
++          Assistance.recall, CardPurpose.word));
++    }
++    return null;
++  }
++
++  /// A word written from memory reviews its letters that are due: each one
++  /// legible is reviewed, each one not is asked alone next.
++  void _reviewLetters(LearningItem w, AttemptOutcome o, AttemptRecord record) {
++    final verdicts = o.letters ?? (o.legible ? List.filled(w.components.length, true) : null);
++    final ok = <String, bool>{};
++    for (final (n, k) in w.components.indexed) {
++      ok[k] = (ok[k] ?? true) && (verdicts == null ? false : verdicts[n]);
++    }
++    for (final e in ok.entries) {
++      final st = _states[e.key];
++      if (st == null || !st.state.isAcquiredOrBetter || !st.isDue(o.at)) continue;
++      if (!e.value) {
++        _reviewAlone.add(e.key);
++        continue;
++      }
++      final letter = _items.values.firstWhere((i) => i.stateKey == e.key && !i.isWord);
++      final expected = expectedTime(letter, baseline, config.noveltyFactor(masteredCount(letter.script)));
++      final r = AttemptRecord(
++          level: Assistance.recall, legible: true, shapeScore: o.shapeScore,
++          duration: expected * record.timeRatio, at: o.at, sessionId: sessionId, gap: 3, expected: expected);
++      _states[e.key] = st.record(r, scheduler: _scheduler, config: config);
++      _changed.add(e.key);
++    }
+   }
+ 
+   final List<String> targets;
+@@ -367,6 +573,7 @@
+   final Set<String> _profChanged = {};
+   late final Set<String> _carriedLearning;
+ 
++  final Map<String, int> diag = {};
+   final List<Card> _issued = [];
+   final List<String> _issuedKeys = [];
+   bool _answered = false;
+@@ -396,6 +603,7 @@
+   int _reviewCards = 0;
+   int _extraCards = 0;
+   int _wordCards = 0;
++  int _handCardCount = 0;
+   int _rr = 0;
+   int _graded = 0;
+   int _legible = 0;
+@@ -480,9 +688,11 @@
+ 
+   /// New items this session may introduce, so far: each batch written clean
+   /// and quick raises it.
+-  int get sessionNewItems => math.min(
+-      config.sessionNewItemsCeiling(profile),
+-      config.sessionNewItems(profile) + _quickBatches * config.sessionNewItemsStep(profile));
++  int get sessionNewItems => _sessionPace == 0
++      ? 8
++      : math.min(
++          config.sessionNewItemsCeiling(profile) + (_sessionPace == 2 ? 8 : 0),
++          config.sessionNewItems(profile) + (_sessionPace == 2 ? 4 : 0) + _quickBatches * config.sessionNewItemsStep(profile));
+ 
+   /// Teaching groups of [script] in order (for placement and tests).
+   List<List<LearningItem>> groupsOf(String script) => _groups[script] ?? const [];
+@@ -595,7 +805,7 @@
+     }
+     final card = _closing
+         ? _nextClosing()
+-        : (_nextPlacement() ??
++        : (_nextPlacement() ?? _nextSweep() ??
+             (_contrastQueue.isEmpty ? _hands.next() : null) ??
+             _nextGroupTestOut() ?? _nextContrast() ?? _nextBurst() ?? _nextRegular());
+     if (card == null) {
+@@ -754,18 +964,47 @@
+       return item.isWord ? _hands.wordOutcome(card, item, o, record) : _hands.letter(card, item, o, record);
+     }
+     if (purpose == CardPurpose.claim) return _recordClaim(item, o, record);
++    if (Proto.sweep && purpose == CardPurpose.probeFirst && !item.isWord && card?.isNew == false &&
++        _states[key] == null && !o.legible) {
++      _sweepMissed(item.script, key);
++    }
++    if (Proto.sweep && purpose == CardPurpose.placement && item.isWord && !_probes.containsKey(item.script)) {
++      sweepCards++;
++      _recordSweep(item, o, record);
++    }
++    if (Proto.sweep && purpose == CardPurpose.probeFirst && !item.isWord && card?.isNew == false &&
++        _states[key] == null && o.legible && o.level == Assistance.recall) {
++      // A presumed letter written alone: placed.
++      sweepCards++;
++      return _recordClaim(item, o, record);
++    }
+     final assisted = card?.assistance == Assistance.recall && o.level == Assistance.trace;
+     final prior = _states[key] ?? (assisted || (item.isWord && card?.assistance == Assistance.trace)
+         ? ItemState(key: key, progress: const MasteryProgress(level: Assistance.trace))
+         : _initialState(item, purpose));
++    if (Proto.pace && !item.isWord && o.level == Assistance.recall && _prof[item.script] != null) {
++      final taught = prior.progress.state == MasteryState.learning && !prior.progress.fastTrack ||
++          prior.progress.state == MasteryState.learning && prior.progress.fallback == Assistance.trace && prior.progress.fastTrack;
++      final hadRecall = prior.recent.any((r) => r.level == Assistance.recall);
++      if (taught && !hadRecall && purpose != CardPurpose.probeFirst) {
++        _prof[item.script] = _prof[item.script]!.withFirstRecall(o.legible);
++      }
++      final acq = prior.progress.acquiredAt;
++      if (acq != null && prior.state.isAcquiredOrBetter && !prior.progress.placed && prior.card != null &&
++          calendarDay(o.at).isAfter(calendarDay(acq)) &&
++          !prior.recent.any((r) => r.level == Assistance.recall && calendarDay(r.at).isAfter(calendarDay(acq)))) {
++        _prof[item.script] = _prof[item.script]!.withKept(o.legible);
++      }
++    }
++    final pace = paceOf(item.script);
+     final updated = prior.record(
+       record,
+       scheduler: _scheduler,
+       config: config,
+-      rungSkip: effectiveRungSkip,
+-      probe: probe,
++      rungSkip: pace == 0 ? 0 : effectiveRungSkip,
++      probe: probe && !Proto.probeNotGate,
+       quick: item.isQuick,
+-      cruising: isCruising,
++      cruising: isCruising || pace == 2,
+       facet: card?.facet.name ?? 'form',
+     );
+     _states[key] = updated;
+@@ -781,7 +1020,7 @@
+     _outcomeKeys.add(key);
+ 
+     // Update rolling 10-card ZPD window on recall/probe attempts.
+-    if (o.level == Assistance.recall || o.level == Assistance.free) {
++    if ((o.level == Assistance.recall || o.level == Assistance.free) && !(Proto.probeNotGate && probe && !o.legible)) {
+       _zpdWindow.add((legible: o.legible, timeRatio: record.timeRatio));
+       if (_zpdWindow.length > 10) _zpdWindow.removeAt(0);
+       // Group test-out: 4 of 5 consecutive distinct-item probe/recall cards in
+@@ -821,9 +1060,12 @@
+     }
+ 
+     if (!item.isWord && o.legible && o.level == Assistance.recall) _hands.firstHandRecall(item, o.at);
++    if (!item.isWord && o.level == Assistance.recall) _reviewAlone.remove(key);
+ 
+     // Softly credit component letters whenever a word recall passes.
+-    if (item.isWord && o.legible && o.level == Assistance.recall) {
++    if (Proto.reviewInWords && item.isWord && o.level == Assistance.recall) {
++      _reviewLetters(item, o, record);
++    } else if (item.isWord && o.legible && o.level == Assistance.recall) {
+       for (final compKey in item.components.toSet()) {
+         final compState = _states[compKey];
+         if (compState == null) continue;
+@@ -873,7 +1115,7 @@
+     if (purpose == CardPurpose.placement) {
+       final p = _probes[script];
+       if (p != null) {
+-        p.record(score);
++        p.record(score, skipped: Proto.sweep && o.skipped);
+         if (p.isDone) _credit(script, p);
+       }
+     } else if (purpose == CardPurpose.probeFirst && prof.silent && prof.placedAt == null && !_probes.containsKey(script)) {
+@@ -1026,6 +1268,18 @@
+       for (final i in groups[gi]) {
+         final st = _states[i.stateKey];
+         if (st != null && st.state.isAcquiredOrBetter) continue;
++        if (Proto.sweep) {
++          // Only what was written here is placed; the rest is presumed.
++          final wrote = st != null && st.recent.isNotEmpty && st.recent.last.legible && st.recent.last.level == Assistance.recall;
++          if (!wrote) {
++            if (st != null && st.progress.attempts > 0 && st.progress.legibleAttempts == 0) {
++              // Asked and not known: taught the ordinary way.
++            } else if (st != null) {
++              _states.remove(i.stateKey);
++            }
++            continue;
++          }
++        }
+         final placed = ItemState.placed(i.stateKey, now, score: score, scheduler: _scheduler, config: config);
+         _states[i.stateKey] = ItemState(
+             key: placed.key, progress: placed.progress, card: placed.card, recent: st?.recent ?? const []);
+@@ -1120,9 +1374,23 @@
+ 
+   // ------------------------------------------------------------ batches
+ 
++  /// Letters being learned now: begun, not acquired, not set aside.
++  int get _learningNow {
++    final seen = <String>{};
++    for (final s in _activeScripts) {
++      for (final i in _byScript[s] ?? const <LearningItem>[]) {
++        final k = i.stateKey;
++        if (isSetAside(k)) continue;
++        final st = _states[k]?.state;
++        if (st == MasteryState.learning || (st == null || st == MasteryState.newItem) && _introduced.contains(k)) seen.add(k);
++      }
++    }
++    return seen.length;
++  }
++
+   int _freshRoom() => math.max(
+       0,
+-      math.min(_batchCap - _batch.length,
++      math.min(_batchCap - (Proto.openRoom ? _learningNow : _batch.length),
+           sessionNewItems - _introduced.length));
+ 
+   bool get _batchAcquired => _batch.every((k) => _states[k]?.state.isAcquiredOrBetter ?? false);
+@@ -1132,8 +1400,15 @@
+   /// [PacingConfig.batchQuickAbove] only when it was also quick; −1 after a
+   /// drop-back. A clean and quick batch also raises [sessionNewItems].
+   void _maybeRollBatch() {
+-    if (_batch.isEmpty || _batch.length < _batchCap || !_batchAcquired) return;
+-    final tries = [for (final k in _batch) _firstTry[k] ?? true];
++    final done = Proto.openRoom
++        ? [for (final k in _batch) if (_states[k]?.state.isAcquiredOrBetter ?? false) k]
++        : _batch.toList();
++    if (Proto.openRoom) {
++      if (done.length < _batchSize) return;
++    } else if (_batch.isEmpty || _batch.length < _batchCap || !_batchAcquired) {
++      return;
++    }
++    final tries = [for (final k in done) _firstTry[k] ?? true];
+     final acc = tries.where((t) => t).length / tries.length;
+     if (_batchDropBack) {
+       _batchSize = math.max(config.batchMin(profile), _batchSize - 1);
+@@ -1144,9 +1419,18 @@
+       }
+       if (quick) _quickBatches++;
+     }
+-    _batch.clear();
++    _batch.removeAll(done);
+     _batchRatios.clear();
+     _batchDropBack = false;
++    if (Proto.keepBatch) {
++      for (final s in _activeScripts) {
++        final p = _prof[s];
++        if (p != null && p.batch != _batchSize) {
++          _prof[s] = p.copyWith(batch: _batchSize);
++          _profChanged.add(s);
++        }
++      }
++    }
+   }
+ 
+   /// Whether new items may be introduced right now, ignoring the batch
+@@ -1158,10 +1442,10 @@
+   bool _gatesOpen({bool assumeProgress = false}) {
+     if (_stopNew) return false;
+     if (_introduced.length >= sessionNewItems) return false;
+-    for (final k in assumeProgress ? const <String>[] : _carriedLearning) {
++    for (final k in assumeProgress || Proto.openRoom ? const <String>[] : _carriedLearning) {
+       if (!isSetAside(k) && !(_states[k]?.state.isAcquiredOrBetter ?? false)) return false;
+     }
+-    if (!assumeProgress && _batch.length >= _batchCap) return false;
++    if (!assumeProgress && (Proto.openRoom ? _learningNow : _batch.length) >= _batchCap) return false;
+     final acc = recentRecallAccuracy(
+         [for (final e in _states.entries) if (!isHandKey(e.key) && !isSetAside(e.key) && !(_items[e.key]?.isWord ?? false)) e.value],
+         window: config.recentRecallWindow, minRecalls: config.minRecallsForGate);
+@@ -1214,6 +1498,21 @@
+       }
+     }
+     final hasReviews = out.any((c) => c.kind == _Kind.review);
++    if (!forPlan && !relaxed && out.any((c) => c.kind == _Kind.fresh)) {
++      void d(String k) => diag[k] = (diag[k] ?? 0) + 1;
++      d('calls');
++      if (out.any((c) => c.kind == _Kind.review && c.item.isWord)) d('wordReviewDue');
++      if (out.any((c) => c.kind == _Kind.review && !c.item.isWord)) d('letterReviewDue');
++      if (_stopNew) d('stopNew');
++      if (_introduced.length >= sessionNewItems) d('sessionLimit');
++      if (_carriedLearning.any((k) => !isSetAside(k) && !(_states[k]?.state.isAcquiredOrBetter ?? false))) d('carried');
++      if (_batch.length >= _batchCap) d('batchFull');
++      final acc = recentRecallAccuracy(
++          [for (final e in _states.entries) if (!isHandKey(e.key) && !isSetAside(e.key) && !(_items[e.key]?.isWord ?? false)) e.value],
++          window: config.recentRecallWindow, minRecalls: config.minRecallsForGate);
++      if (acc != null && acc < config.recallAccuracyGate) d('accuracyGate');
++      if (!hasReviews && _gatesOpen()) d('open');
++    }
+     if (relaxed) {
+       final room = math.max(1, _freshRoom());
+       final keep = _freshAllowed(out.where((c) => c.kind == _Kind.fresh), room);
+@@ -1360,7 +1659,12 @@
+     if (isCruising) target = math.max(target, config.wordShareCruising);
+     if (pr.moreWords) target = math.max(target, config.preferredWordShare);
+     if (pr.moreLetters) target /= 2;
+-    return _wordCards < target * (_issued.length + 1);
++    if (Proto.lettersFirst &&
++        !pr.moreWords &&
++        (_byScript[script] ?? const <LearningItem>[]).any((i) => !i.unfamiliar && !_states.containsKey(i.stateKey))) {
++      target = math.min(target, 1 / 3);
++    }
++    return _wordCards + (Proto.handsFromWords ? _handCardCount : 0) < target * (_issued.length + 1);
+   }
+ 
+   /// "More reviews": early reviews join the main candidates while review
+@@ -1371,6 +1675,8 @@
+ 
+   Card? _nextRegular() {
+     _maybeRollBatch();
++    final viaWord = _reviewWord();
++    if (viaWord != null) return viaWord;
+     var cands = _candidates();
+     var main = cands.where((c) => c.kind != _Kind.extra).toList();
+     if (main.isNotEmpty && !main.any((c) => c.kind == _Kind.review) && _wantExtraReviews) {
+@@ -1605,6 +1911,7 @@
+     if (card.isReview) _reviewCards++;
+     if (card.purpose == CardPurpose.consolidation) _extraCards++;
+     if (card.isWord) _wordCards++;
++    if (!card.isWord && card.hand != null) _handCardCount++;
+     _issued.add(card);
+     _issuedKeys.add(key);
+   }

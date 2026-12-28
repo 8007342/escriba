@@ -525,6 +525,7 @@ learning.AttemptOutcome attemptOutcome(
     initiationLatencyMs: initiationLatencyMs,
     rhythmVariance: rhythmVariance,
     smoothness: smoothness,
+    letters: a.letters,
   );
 }
 

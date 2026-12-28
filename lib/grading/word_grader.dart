@@ -186,6 +186,7 @@ class WordGrader {
             for (final k in a.highlight.strokes) split[i][k],
         ]..sort(),
       ),
+      letters: [for (final a in best) a.legible],
     );
   }
 
@@ -378,6 +379,7 @@ class WordGrader {
         extra: [for (final a in off) ...a.highlight.extra],
         missing: [for (final a in off) ...a.highlight.missing],
       ),
+      letters: [for (final a in letters) a.legible],
     );
   }
 
