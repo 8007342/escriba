@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'assistance.dart';
 import 'baseline.dart';
 import 'director.dart';
+import 'hand_reader.dart';
 import 'item_state.dart';
 import 'mastery.dart';
 import 'models.dart';
@@ -230,7 +231,8 @@ class SessionPlanner {
     required Map<String, List<LearningItem>> itemsByScript,
     required Map<String, ItemState> states,
     required List<String> targets,
-    required this.baseline,
+    required Baseline baseline,
+    this.reader,
     this.config = const PacingConfig(),
     this.profile = LearnerProfile.adult,
     DateTime Function()? now,
@@ -243,7 +245,8 @@ class SessionPlanner {
     this.audioEnabled = true,
     Map<String, List<String>> confusablesByItem = const {},
     Map<String, HandSpec> hands = const {},
-  })  : _now = now ?? DateTime.now,
+  })  : _plain = baseline,
+        _now = now ?? DateTime.now,
         _scheduler = scheduler ?? ReviewScheduler(config: config),
         _states = Map.of(states),
         _confusables = confusablesByItem,
@@ -306,7 +309,7 @@ class SessionPlanner {
       final p = _prof[s];
       if (p != null && p.needsProbe) {
         _startProbe(s, start: _probeStart(s, p.selfReport!));
-      } else if (config.asksNewScripts && config.accelerates(profile) && p != null && p.placedAt == null && p.attempts == 0 &&
+      } else if (reader == null && config.asksNewScripts && config.accelerates(profile) && p != null && p.placedAt == null && p.attempts == 0 &&
           !(_byScript[s] ?? const <LearningItem>[]).any((i) => _states.containsKey(i.stateKey))) {
         // A new script asks first: write this from memory, or say so.
         _startProbe(s, start: 0);
@@ -315,7 +318,14 @@ class SessionPlanner {
   }
 
   final List<String> targets;
-  final Baseline baseline;
+  final Baseline _plain;
+
+  /// The learner's own pace, as far as [reader] knows it.
+  Baseline get baseline => reader?.paced(_plain) ?? _plain;
+
+  /// Reads from speed and ease what the learner knows, so that nothing needs
+  /// asking (null: the fixed rules alone, as for children).
+  final HandReader? reader;
   final PacingConfig config;
   final LearnerProfile profile;
   late final String sessionId;
@@ -872,6 +882,7 @@ class SessionPlanner {
       _outcomeKeys.add(own);
       return item.isWord ? _hands.wordOutcome(card, item, o, record) : _hands.letter(card, item, o, record);
     }
+    if (reader != null && card != null && !item.isWord) _read(item, card, o, record);
     if (purpose == CardPurpose.claim) return _recordClaim(item, o, record);
     if (card != null && purpose == CardPurpose.probeFirst && !item.isWord && !card.isNew && _states[key] == null && _presumes(item)) {
       // A presumed letter asked alone: written, it is known.
@@ -900,6 +911,7 @@ class SessionPlanner {
     if (!schedule && !o.legible && (_slips.containsKey(key) || prior.progress.placed)) schedule = true;
     var updated = apply(schedule);
     if (!schedule && !o.legible && updated.level.index < prior.level.index) updated = apply(schedule = true);
+    if (reader != null && !assisted && !item.isWord) updated = _readAhead(item, o, updated);
     _states[key] = updated;
     // Widen the rotation as soon as the learner confidently writes a
     // new form. Keep the existing profile ceiling and spaced recall gates;
@@ -1518,17 +1530,21 @@ class SessionPlanner {
   /// is free as soon as one is acquired. (Children keep whole batches.)
   int get _learningNow {
     if (!config.accelerates(profile)) return _openBatch.length;
-    final keys = <String>{};
+    final keys = <String>{}, stubborn = <String>{};
     for (final s in _activeScripts) {
       for (final i in _byScript[s] ?? const <LearningItem>[]) {
         final key = i.stateKey;
         if (isSetAside(key)) continue;
+        if (isStubborn(key)) {
+          stubborn.add(key);
+          continue;
+        }
         final st = _states[key]?.state ?? MasteryState.newItem;
         // A skipped introduction has given its place back.
         if (st == MasteryState.learning || st == MasteryState.newItem && _batch.contains(key)) keys.add(key);
       }
     }
-    return keys.length;
+    return keys.length + math.max(0, stubborn.length - 3);
   }
 
   int _freshRoom() => math.max(
@@ -1622,8 +1638,8 @@ class SessionPlanner {
             out.add(_Cand(item, _Kind.fresh, st?.level ?? Assistance.trace));
           }
         } else if (state == MasteryState.learning) {
-          out.add(_Cand(
-              item, _Kind.learning, st!.progress.levelForSession(sessionId)));
+          final level = st!.progress.levelForSession(sessionId);
+          out.add(_Cand(item, _Kind.learning, reader == null ? level : _helpFor(item, level)));
         } else if (st!.isDue(now)) {
           out.add(_Cand(item, _Kind.review, st.level, CardPurpose.review));
         }
@@ -1720,6 +1736,15 @@ class SessionPlanner {
     for (final c in fresh) {
       (queues[c.item.script] ??= []).add(c);
     }
+    if (reader != null) {
+      _freshRank.clear();
+      for (final q in queues.values) {
+        _easiestFirst(q);
+        for (final (n, c) in q.indexed) {
+          _freshRank[c.item.stateKey] = n;
+        }
+      }
+    }
     final active = _activeScripts;
     final count = {for (final s in queues.keys) s: introducedIn(s)};
     final keep = <_Cand>{};
@@ -1757,6 +1782,7 @@ class SessionPlanner {
   }
 
   bool _ready(_Cand c) {
+    if (c.kind == _Kind.learning && isStubborn(c.item.stateKey)) return _cardsSince(c.item.stateKey) >= _stubbornGap(c.item.stateKey);
     final need = switch (c.kind) {
       _Kind.learning || _Kind.word when c.assistance == Assistance.recall => config.interleaveMinGap,
       _Kind.extra => 2,
@@ -1783,6 +1809,161 @@ class SessionPlanner {
     var target = proficient ? config.wordShareProficient : config.wordShare;
     if (isCruising) target = math.max(target, config.wordShareCruising);
     return _wordCards + _handLetterCards < target * (_issued.length + 1);
+  }
+
+  // ------------------------------------------------------------ reading the hand
+
+  /// Letters not known yet whose model faded in before they were written.
+  final Map<String, int> _waited = {};
+  final Map<String, int> _freshRank = {};
+  final Map<String, double> _readable = {};
+
+  /// How much help the next card of a letter being learned gives: none when
+  /// it probably comes from memory, or after two looks at the model since it
+  /// last was asked; else the model beside the box.
+  Assistance _helpFor(LearningItem item, Assistance level) {
+    if (level != Assistance.recall || reader!.chance(_evidence(item)) >= 0.4) return level;
+    var looks = 0;
+    for (final r in _states[item.stateKey]!.recent.reversed) {
+      if (r.level == Assistance.recall || looks == 2) break;
+      if (r.legible && r.level != Assistance.demo) looks++;
+    }
+    return looks >= 2 ? level : Assistance.copy;
+  }
+
+  /// Everything known about how [item], a letter, is written.
+  LetterEvidence _evidence(LearningItem item) {
+    final key = item.stateKey;
+    final h = reader!;
+    var shown = 0, recalled = 0, missed = _waited[key] ?? 0;
+    AttemptRecord? last;
+    final recent = _states[key]?.recent ?? const <AttemptRecord>[];
+    for (final r in recent.skip(math.max(0, recent.length - 6))) {
+      if (r.level == Assistance.demo) continue;
+      if (r.level == Assistance.recall) {
+        r.legible ? recalled++ : missed++;
+      } else if (r.legible) {
+        shown++;
+        last = r;
+      }
+    }
+    var family = 0.0, n = 0;
+    final g = _groupIndex[key];
+    for (final i in g == null ? const <LearningItem>[] : _groups[item.script]?[g] ?? const <LearningItem>[]) {
+      final st = _states[i.stateKey];
+      if (i.stateKey == key || st == null) continue;
+      n++;
+      family += st.state.isAcquiredOrBetter ? 1 : isStubborn(i.stateKey) ? -1 : 0;
+    }
+    return LetterEvidence(
+      shown: math.min(4, shown).toDouble(),
+      ease: last == null ? 0 : h.easeOf(last.timeRatio),
+      promptness: last == null ? 0 : h.promptnessOf(last.initiationLatencyMs),
+      family: family / (n + 1),
+      lookalike: HandReader.lookalikeOf(item),
+      strokes: (item.strokeCount - 2).clamp(0, 4).toDouble(),
+      recalled: math.min(3, recalled).toDouble(),
+      missed: math.min(3, missed).toDouble(),
+      script: h.skillIn(item.script),
+    );
+  }
+
+  /// Learns from an answer about a letter, before it changes any state.
+  void _read(LearningItem item, Card card, AttemptOutcome o, AttemptRecord r) {
+    final h = reader!;
+    final known = _states[item.stateKey]?.state.isAcquiredOrBetter ?? false;
+    final memory = o.level == Assistance.recall;
+    if (card.assistance == Assistance.recall && !known) {
+      final came = memory && o.legible;
+      h.learnRecall(item.script, _evidence(item), came: came);
+      if (!memory) _waited[item.stateKey] = (_waited[item.stateKey] ?? 0) + 1;
+    }
+    if (!o.legible || o.level == Assistance.demo) return;
+    if (known && memory) {
+      final plain = expectedTime(item, _plain, config.noveltyFactor(masteredCount(item.script)));
+      if (plain > Duration.zero) h.learnPace(o.duration.inMicroseconds / plain.inMicroseconds);
+    } else if (card.assistance.index < Assistance.recall.index) {
+      h.learnTempo(r.timeRatio, o.initiationLatencyMs);
+    }
+  }
+
+  /// A letter written over its model as one writes what one knows is asked
+  /// without it next; two such letters, or one beyond doubt, and the letters
+  /// further on are tried too. The model fades in for who waits, so a wrong
+  /// guess costs nothing.
+  ItemState _readAhead(LearningItem item, AttemptOutcome o, ItemState updated) {
+    if (!o.legible || o.level == Assistance.demo || o.level.index >= Assistance.recall.index ||
+        updated.state != MasteryState.learning) {
+      return updated;
+    }
+    final before = _states[item.stateKey];
+    _states[item.stateKey] = updated;
+    final p = reader!.chance(_evidence(item));
+    before == null ? _states.remove(item.stateKey) : _states[item.stateKey] = before;
+    final prof = _prof[item.script];
+    if (prof != null && prof.placedAt == null && !_probes.containsKey(item.script) && !item.unfamiliar) {
+      _readable[item.stateKey] = p;
+      final sure = [for (final i in _byScript[item.script]!) ?_readable[i.stateKey]];
+      if (sure.any((v) => v >= 0.8) || sure.where((v) => v >= 0.6).length >= 2) {
+        _startProbe(item.script, start: math.min(1, math.max(0, _familiarGroups(item.script).length - 1)));
+      }
+    }
+    if (p < 0.5 || updated.level == Assistance.recall) return updated;
+    return updated.withProgress(updated.progress.straightToRecall());
+  }
+
+  /// A letter that keeps not coming. It takes no place among the letters
+  /// being learned: it returns now and then, further apart each time, while
+  /// the others go on. At most three at a time are carried along like this.
+  bool isStubborn(String key) {
+    if (reader == null) return false;
+    final st = _states[key];
+    if (st == null || st.state != MasteryState.learning) return false;
+    return _missesOf(key) >= 2;
+  }
+
+  int _missesOf(String key) =>
+      (_waited[key] ?? 0) +
+      (_states[key]?.recent ?? const <AttemptRecord>[]).where((r) => r.level == Assistance.recall && !r.legible).length;
+
+  int _stubbornGap(String key) => math.min(16, 4 + 2 * _missesOf(key));
+
+  /// Puts the letters of [q] that come next in an order for this learner:
+  /// what they probably find easy, and what completes a word they already
+  /// understand, first. Only the next few move, so the teaching order holds
+  /// on the whole.
+  void _easiestFirst(List<_Cand> q) {
+    const window = 5;
+    if (q.length < 2) return;
+    final next = q.take(window).toList();
+    final opens = _opensFriendlyWords(next.first.item.script, {for (final c in next) c.item.stateKey});
+    final cost = {
+      for (final (n, c) in next.indexed)
+        c: 0.35 * n -
+            1.5 * reader!.chance(_evidence(c.item)) -
+            (opens[c.item.stateKey] ?? 0) +
+            ((_confusables[c.item.id] ?? const <String>[]).any((o) => isStubborn(_items[o]?.stateKey ?? '')) ? 1.5 : 0),
+    };
+    next.sort((a, b) => cost[a]!.compareTo(cost[b]!));
+    q.setRange(0, next.length, next);
+  }
+
+  /// How much each letter of [among] does for a word the learner
+  /// understands from another language: 1 when it is the last one missing.
+  Map<String, double> _opensFriendlyWords(String script, Set<String> among) {
+    final out = <String, double>{};
+    for (final w in _words[script] ?? const <LearningItem>[]) {
+      if (w.familiarity < 0.5 || w.components.length > 6 || _states.containsKey(w.stateKey)) continue;
+      final missing = {
+        for (final k in w.components)
+          if ((_states[k]?.state ?? MasteryState.newItem) == MasteryState.newItem && !_introduced.contains(k)) k,
+      };
+      if (missing.isEmpty || missing.length > 3) continue;
+      for (final k in missing.where(among.contains)) {
+        out[k] = math.max(out[k] ?? 0, w.familiarity / missing.length);
+      }
+    }
+    return out;
   }
 
   // ------------------------------------------------------------ director
@@ -1879,6 +2060,7 @@ class SessionPlanner {
     }
     final elo = chanceOf(item).clamp(0.05, 0.95);
     if (item.isWord) return math.max(elo * _hitRate, 0.62);
+    if (reader != null) return reader!.chance(_evidence(item));
     if (st != null && st.state == MasteryState.learning) {
       return math.max(elo, 0.80) * _hitRate - 0.1 * math.min(1, st.progress.consecutiveRecallFails);
     }
@@ -2007,7 +2189,7 @@ class SessionPlanner {
     final open = band.phase == DirectorPhase.build && director!.calm;
     final inside = allowed.where((c) {
       final p = _chanceOf(c);
-      return band.holds(p) || open && c.kind == _Kind.fresh || open && c.kind != _Kind.extra && c.kind != _Kind.word && p >= director!.config.hardFrom;
+      return band.holds(p) || open && (c.kind == _Kind.fresh || reader != null && c.kind == _Kind.learning) || open && c.kind != _Kind.extra && c.kind != _Kind.word && p >= director!.config.hardFrom;
     }).toList();
     if (inside.isNotEmpty || strict) return inside;
     if (allowed.isNotEmpty) pool = allowed;
@@ -2111,6 +2293,8 @@ class SessionPlanner {
           final c = _cardsSince(b.item.stateKey).compareTo(_cardsSince(a.item.stateKey));
           return c != 0 ? c : a.item.order.compareTo(b.item.order);
         case _Kind.fresh:
+          final ra = _freshRank[a.item.stateKey], rb = _freshRank[b.item.stateKey];
+          if (ra != null && rb != null && ra != rb) return ra.compareTo(rb);
           return a.item.order.compareTo(b.item.order);
         case _Kind.extra:
           return _cardsSince(b.item.stateKey).compareTo(_cardsSince(a.item.stateKey));

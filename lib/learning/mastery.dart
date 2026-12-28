@@ -193,6 +193,11 @@ class MasteryProgress {
     };
   }
 
+  /// The next card asks for it from memory, and one miss brings the model
+  /// back.
+  MasteryProgress straightToRecall() =>
+      _rung(Assistance.recall).copyWith(fastTrack: true, fallback: Assistance.trace);
+
   /// Resets the rung counters and moves to [level].
   MasteryProgress _rung(Assistance level) => copyWith(
       level: level, traces: 0, copies: 0, coverWriteCompares: 0, rungFails: 0);

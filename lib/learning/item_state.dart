@@ -114,6 +114,9 @@ class ItemState {
     );
   }
 
+  ItemState withProgress(MasteryProgress p) =>
+      ItemState(key: key, progress: p, card: card, facets: facets, recent: recent);
+
   /// This state with [facet] reviewed by [r]; the main card and the ladder
   /// stay as they are.
   ItemState withFacetReview(String facet, AttemptRecord r, ReviewScheduler scheduler) => ItemState(

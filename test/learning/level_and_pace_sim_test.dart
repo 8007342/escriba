@@ -123,9 +123,18 @@ Result run(
   int roundsPerDay = 2,
   bool asked = false,
   bool directed = true,
+  bool reads = false,
+  bool real = false,
   Map<String, HandSpec> hands = const {},
 }) {
+  // [reads]: the app reads the hand (HandReader) and asks nothing; a hidden
+  // model fades in for who does not start writing. [real]: people are less
+  // even: times scatter widely, and one letter in six is stubborn.
+  final reader = reads ? HandReader() : null;
   final rnd = math.Random(seed);
+  final hard = math.Random(seed * 7919);
+  final stubborn = <String>{for (final d in decks) for (final i in d.letters) if (hard.nextDouble() < 1 / 6) i.stateKey};
+  double gauss() => math.sqrt(-2 * math.log(1 - rnd.nextDouble())) * math.cos(2 * math.pi * rnd.nextDouble());
   final clock = Clock(DateTime(2026, 12, 1, 9));
   final byId = {for (final d in decks) for (final i in [...d.letters, ...d.words]) i.id: i};
   final ref = decks.first;
@@ -169,6 +178,7 @@ Result run(
         scheduler: testScheduler(),
         hands: hands,
         director: director,
+        reader: reader,
       );
 
   bool acquired(String key) => planner!.states[key]?.state.isAcquiredOrBetter ?? false;
@@ -246,16 +256,23 @@ Result run(
           _ => 1 - who.slip,
         };
       }
+      // Whoever does not know it waits, and writes over the model.
+      final waits = reads && c.assistance == Assistance.recall && c.hand == null && c.reads == null &&
+          (c.isWord ? item.components.any((k) => (truth[k] ?? 0) < 1) : rnd.nextDouble() >= (truth[key] ?? 0));
+      if (waits) {
+        chance = 1 - who.slip;
+        letters = null;
+      }
       final legible = rnd.nextDouble() < chance;
       final skipped = c.isProbe && !c.isWord && !legible && (truth[key] ?? 0) < 1;
       if (!legible && out.cards <= 300) out.failed++;
       final knows = c.isWord || (truth[key] ?? 0) >= 1;
-      final assisted = c.assistance.index < Assistance.recall.index;
+      final assisted = waits || c.assistance.index < Assistance.recall.index;
       if (!c.isWord && c.assistance != Assistance.demo) {
         final t = truth[key] ?? 0;
         if (t < 1) {
           if (assisted && legible) {
-            truth[key] = 1 - (1 - t) * (1 - who.learnRate);
+            truth[key] = 1 - (1 - t) * (1 - who.learnRate * (real && stubborn.contains(key) ? 0.25 : 1));
           } else if (!assisted && legible) {
             truth[key] = 1; // a successful recall settles it
             fresh.add(key);
@@ -263,18 +280,18 @@ Result run(
         }
       }
       final novelty = config.noveltyFactor(planner.masteredCount(c.script));
-      final ratio = who.speed * (knows ? 1.0 : 1.25) * (0.9 + 0.2 * rnd.nextDouble());
+      final ratio = who.speed * (knows ? 1.0 : 1.25) * (real ? math.exp(0.25 * gauss()) : 0.9 + 0.2 * rnd.nextDouble());
       clock.advance(const Duration(seconds: 15));
       planner.recordOutcome(AttemptOutcome(
         itemId: c.itemId,
         script: c.script,
-        level: c.assistance,
+        level: waits ? Assistance.trace : c.assistance,
         legible: legible,
         shapeScore: legible ? (who.shape - 0.04 + 0.08 * rnd.nextDouble()).clamp(0.0, 1.0) : 0.4,
         orderCorrect: c.isWord ? null : legible && rnd.nextDouble() < (assisted ? 0.92 : 0.85),
         duration: expectedTime(item, baseline, novelty) * ratio,
         at: clock.t,
-        initiationLatencyMs: knows ? 500 : 1400,
+        initiationLatencyMs: waits ? 3500 : ((knows ? 500 : 1400) * (real ? math.exp(0.5 * gauss()) : 1)).round(),
         letters: letters,
         skipped: skipped,
       ));
@@ -399,6 +416,8 @@ void main() {
           bool asked = false,
           bool hands = false,
           bool directed = true,
+          bool reads = false,
+          bool real = false,
           int roundsPerDay = 2,
           int maxCards = 900}) =>
       [
@@ -408,6 +427,8 @@ void main() {
               config: config,
               asked: asked,
               directed: directed,
+              reads: reads,
+              real: real,
               roundsPerDay: roundsPerDay,
               maxCards: maxCards,
               hands: hands ? {for (final s in scripts) s: ?hand(s)} : const {}),
@@ -438,6 +459,19 @@ void main() {
     lines.add(row('expert, asked, two hands / cyrl', runs(single, learners.last, asked: true, hands: true)));
     lines.add(row('complete beginner / arab', runs(['arab'], learners[0])));
     lines.add(row('complete beginner / hang', runs(['hang'], learners[0])));
+    // ignore: avoid_print
+    print(lines.join('\n'));
+  }, timeout: const Timeout(Duration(minutes: 5)));
+
+  test('uneven people: asked and fixed rules, then read from the hand', () {
+    final lines = <String>[header];
+    for (final who in learners) {
+      for (final scripts in [single, several]) {
+        for (final reads in [false, true]) {
+          lines.add(row('${reads ? 'READ ' : 'asked'} ${who.name}/${scripts.length}', runs(scripts, who, reads: reads, real: true, maxCards: 600)));
+        }
+      }
+    }
     // ignore: avoid_print
     print(lines.join('\n'));
   }, timeout: const Timeout(Duration(minutes: 5)));

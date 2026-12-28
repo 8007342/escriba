@@ -5,6 +5,7 @@ library;
 export 'assistance.dart';
 export 'baseline.dart';
 export 'fluency.dart';
+export 'hand_reader.dart';
 export 'item_state.dart';
 export 'mastery.dart';
 export 'models.dart';

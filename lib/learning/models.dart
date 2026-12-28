@@ -17,6 +17,7 @@ class LearningItem {
     this.joinedForms = const {},
     this.lookalike = Lookalike.none,
     this.unfamiliar = false,
+    this.familiarity = 0,
   });
 
   /// Unique item id.
@@ -66,6 +67,10 @@ class LearningItem {
   /// is introduced with its model. Such letters form groups of their own,
   /// after the others.
   final bool unfamiliar;
+
+  /// A word the learner understands on hearing it, from a language they know
+  /// (музыка, music): 0 not at all, 1 the same word.
+  final double familiarity;
 
   /// A word (or phrase) built from glyph items.
   bool get isWord => components.isNotEmpty;
