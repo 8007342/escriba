@@ -205,7 +205,7 @@ do
     local ex = arr({})
     for _, lang in ipairs({ 'en', 'fr', 'es' }) do
       local e = v(l.example) and v(l.example[lang])
-      if e then ex[#ex + 1] = { text = e.word, lang = lang, meanings = { en = e.meaning_en } } end
+      if e then ex[#ex + 1] = { text = e.word, lang = lang, meanings = { en = e.meaning_en, fr = e.meaning_fr, es = e.meaning_es } } end
     end
     -- Base letters belong to every language of the pack, the others to the
     -- languages that write them.

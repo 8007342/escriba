@@ -142,6 +142,17 @@ void main() {
     });
   });
 
+  test('every Latin example word has its meaning in English, French and Spanish', () {
+    final pack = jsonDecode(File('assets/content/latin.json').readAsStringSync()) as Map<String, Object?>;
+    final missing = [
+      for (final i in (pack['items']! as List).cast<Map<String, Object?>>())
+        for (final e in ((i['examples'] as List?) ?? const []).cast<Map<String, Object?>>())
+          for (final l in const ['en', 'fr', 'es'])
+            if (l != e['lang'] && ((e['meanings']! as Map)[l] as String? ?? '').isEmpty) '${e['text']}: $l',
+    ];
+    expect(missing, isEmpty);
+  });
+
   test('normalize.lua names a missing track and a repeated tag', () {
     final lua = Process.runSync('sh', ['-c', 'command -v lua']).exitCode == 0;
     if (!lua) return markTestSkipped('lua is not installed');
