@@ -389,7 +389,6 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   bool _cwcCovered = false;
   bool _busy = false;
   int _done = 0;
-  String? _pinned;
   late String _signature;
 
   // Placement self-report (fresh, wiped or anonymous profile).
@@ -398,7 +397,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
 
   // Rounds: after [roundCards] cards the page offers "another round".
   RoundEndView? _roundEnd;
-  int _roundLearned0 = 0;
+  Set<String> _roundKnown = {};
   int _roundWords = 0;
 
   // The run (the practice's first page and its overview): rounds so far
@@ -465,14 +464,91 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     super.dispose();
   }
 
-  /// Practises only [scriptId] (null: interleave every target).
-  void pin(String? scriptId) {
-    _pinned = scriptId;
-    _start();
+  // ------------------------------------------------------------ focus
+
+  /// A quick review is running: one round, then the stored mode again.
+  bool _reviewing = false;
+
+  learning.PracticeFocus get _focus =>
+      _reviewing ? s.practiceFocus.withMode(learning.PracticeMode.review) : s.practiceFocus;
+
+  bool get _choosesModes => _learnerProfile != learning.LearnerProfile.child;
+
+  @override
+  FocusView get focus {
+    final f = _planner?.focus ?? _focus;
+    final p = _planner;
+    return FocusView(
+      mode: f.mode,
+      languages: [
+        for (final t in s.targets) FocusLanguageView(id: t, name: _scriptName(t), on: f.scripts.contains(t)),
+      ],
+      closed: {
+        if (p == null || !p.offers(learning.PracticeMode.words)) learning.PracticeMode.words: 'after three letters',
+        if (p == null || !p.offers(learning.PracticeMode.review)) learning.PracticeMode.review: 'nothing learned yet',
+      },
+      offersModes: _choosesModes,
+    );
+  }
+
+  @override
+  void setMode(learning.PracticeMode mode) {
+    if (!_choosesModes || mode == _focus.mode && _roundEnd == null || focus.closed.containsKey(mode)) return;
+    final review = mode == learning.PracticeMode.review;
+    if (review && !_reviewing && _done > 0 && _roundEnd == null) {
+      // The round so far stays in the run's tally.
+      _done = 0;
+      _round++;
+      _newRound();
+    }
+    _reviewing = review;
+    if (!review) unawaited(s.savePracticeFocus(s.practiceFocus.withMode(mode)));
+    _focusChanged();
+  }
+
+  @override
+  void toggleLanguage(String scriptId) {
+    final now = s.practiceFocus.scripts.intersection(s.targets.toSet());
+    final f = learning.PracticeFocus(mode: s.practiceFocus.mode, scripts: now).withScript(scriptId, !now.contains(scriptId));
+    _setLanguages(f.scripts.length >= s.targets.length ? f.allScripts() : f);
+  }
+
+  @override
+  void allLanguages() => _setLanguages(s.practiceFocus.allScripts());
+
+  void _setLanguages(learning.PracticeFocus f) {
+    unawaited(s.savePracticeFocus(f));
+    _focusChanged();
+  }
+
+  /// The planner goes on with the new focus: its limits, what was set aside
+  /// and the tally stay. A card already written on stays too; an untouched
+  /// one that does not fit goes back ungraded.
+  void _focusChanged() {
+    final p = _planner;
+    E2e.log('focus $_focus');
+    if (p == null) return notifyListeners();
+    p.focus = _focus;
+    if (_roundEnd != null) return anotherRound();
+    final c = _card;
+    if (c != null && _untouched && !p.admits(c)) {
+      p.release();
+      _advance();
+    }
     notifyListeners();
   }
 
-  String? get pinnedScript => _pinned;
+  /// Nothing was written on the open card, and it is the planner's.
+  bool get _untouched =>
+      _feedback == null &&
+      !_busy &&
+      !_firstRecorded &&
+      _target.inkStrokes.isEmpty &&
+      _target.activeStroke == null &&
+      _activeMorphLine == null &&
+      _activeClozeScene == null &&
+      _stripTargets == null &&
+      identical(_planner?.issued.lastOrNull, _card);
 
   /// The current planner card (for tests and diagnostics).
   learning.Card? get plannerCard => _card;
@@ -480,25 +556,25 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   learning.LearnerProfile get _learnerProfile => s.learnerProfile;
 
   /// Cards per round (adult 30, child 12).
-  int get roundCards => config.roundCards(_learnerProfile);
+  int get roundCards => _reviewing ? config.reviewRoundCards : config.roundCards(_learnerProfile);
   final _mixSeen = <String>{};
   learning.Card? _requestedCard;
 
-  learning.Card? _mixCandidate(PracticeMix mix) {
+  learning.Card? _related() {
     final current = _card;
     if (current == null || card == null || _busy || _activeMorphLine != null ||
         _activeClozeScene != null || _stripTargets != null) {
       return null;
     }
-    return pickMix(s, mix, _runScripts, current, _word, _mixSeen);
+    return pickRelated(s, _runScripts, current, _word, _mixSeen);
   }
 
   @override
-  bool canMix(PracticeMix mix) => _mixCandidate(mix) != null;
+  bool get canGoAcross => _related() != null;
 
   @override
-  void mixNext(PracticeMix mix) {
-    final choice = _mixCandidate(mix);
+  void goAcross() {
+    final choice = _related();
     if (choice == null) return;
     _requestedCard = choice;
     // Even a blank card must be attempted before the requested one.
@@ -515,6 +591,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     _round = 1;
     _runLog.clear();
     _roundEnd = null;
+    _reviewing = false;
     _clearCard();
     _planner = null;
     _placing = false;
@@ -551,10 +628,8 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   }
 
   void _newPlanner() {
-    final pinned = _pinned != null && s.catalog.track(_pinned!) != null ? _pinned : null;
-    final scripts = pinned != null ? [pinned] : s.targets;
-    if (scripts.isEmpty) return;
-    final all = {...s.targets, ...scripts};
+    final all = s.targets;
+    if (all.isEmpty) return;
     final confusables = <String, List<String>>{};
     for (final t in all) {
       for (final it in s.catalog.itemsForScript(t)) {
@@ -569,27 +644,30 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
       },
       proficiency: s.proficiency,
       states: s.states,
-      targets: s.targets.isEmpty ? scripts : s.targets,
-      pinnedScript: pinned,
+      targets: all,
       baseline: s.baseline ?? fallbackBaseline,
       config: config,
       now: s.clock,
       profile: _learnerProfile,
-      preferences: s.practicePreferences,
+      focus: _focus,
       audioEnabled: !s.ttsMuted,
       confusablesByItem: confusables,
       hands: {for (final t in all) t: ?s.handSpec(t)},
     );
-    _roundLearned0 = _acquiredLetters();
-    _roundWords = 0;
+    _newRound();
     unawaited(_persist(_planner!));
   }
 
-  int _acquiredLetters() => {
+  void _newRound() {
+    _roundKnown = _acquiredLetters();
+    _roundWords = 0;
+  }
+
+  Set<String> _acquiredLetters() => {
     for (final t in s.targets)
       for (final i in s.itemsFor(t))
         if (s.states[i.stateKey]?.state.isAcquiredOrBetter ?? false) i.stateKey,
-  }.length;
+  };
 
   /// Stores every state and proficiency record the planner changed.
   Future<void> _persist(learning.SessionPlanner p) async {
@@ -668,10 +746,52 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     _clearCard();
     _roundEnd = RoundEndView(
       cards: _done,
-      learned: math.max(0, _acquiredLetters() - _roundLearned0),
+      learned: _acquiredLetters().difference(_roundKnown).length,
       words: _roundWords,
+      learnedGlyphs: _learnedGlyphs(),
+      waiting: _waiting(),
     );
+    // A quick review is one round.
+    _reviewing = false;
+    _planner?.focus = _focus;
     E2e.log('round finished done=$_done');
+  }
+
+  /// The letters learned this round, with their script codes.
+  List<(String, String)> _learnedGlyphs() {
+    final seen = {..._roundKnown};
+    return [
+      for (final t in s.targets)
+        for (final i in s.itemsFor(t))
+          if ((s.states[i.stateKey]?.state.isAcquiredOrBetter ?? false) && seen.add(i.stateKey))
+            (s.catalog.item(i.id)!.glyph, s.isoFor(i.id, t)),
+    ];
+  }
+
+  /// The reviews this focus left out, as plain facts.
+  List<String> _waiting() {
+    final p = _planner;
+    if (p == null) return const [];
+    final f = p.focus;
+    final inFocus = f.among(s.targets);
+    String reviews(int n) => '$n review${n == 1 ? '' : 's'}';
+    var others = 0, kind = 0;
+    final names = <String>[];
+    for (final t in s.targets) {
+      final due = p.dueIn(t);
+      if (!inFocus.contains(t)) {
+        if (due.letters + due.words > 0) names.add(_scriptName(t));
+        others += due.letters + due.words;
+      } else if (f.mode == learning.PracticeMode.letters) {
+        kind += due.words;
+      } else if (f.mode == learning.PracticeMode.words) {
+        kind += due.letters;
+      }
+    }
+    return [
+      if (others > 0) '${reviews(others)} in ${names.join(', ')}',
+      if (kind > 0) '$kind ${f.mode == learning.PracticeMode.words ? 'letter' : 'word'} ${kind == 1 ? 'review' : 'reviews'}',
+    ];
   }
 
   @override
@@ -680,8 +800,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     _roundEnd = null;
     _done = 0;
     _round++;
-    _roundLearned0 = _acquiredLetters();
-    _roundWords = 0;
+    _newRound();
     if (_planner == null || _planner!.isFinished) _newPlanner();
     _advance();
     notifyListeners();
@@ -1145,7 +1264,15 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     }
     final p = _planner;
     if (p == null) return _show(null);
-    final c = p.next();
+    var c = p.next();
+    if (c == null && !p.isFinished) {
+      // This mode has nothing left: everything again.
+      E2e.log('mode ${p.focus.mode.name} ran dry');
+      _reviewing = false;
+      unawaited(s.savePracticeFocus(s.practiceFocus.withMode(learning.PracticeMode.mix)));
+      p.focus = _focus;
+      if (_done == 0) c = p.next();
+    }
     if (c == null) return _endRound();
     _show(c);
   }
@@ -2033,6 +2160,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         'retry': retry,
         if (c.hand != null) 'hand': c.hand,
         if (c.reads != null) 'reads': c.reads,
+        if (!retry && planner.isEarly) 'early': true,
         'otherHand': ?otherHand,
         'kinematics': {
           if (kin.initiationLatencyMs != null) 'initiationLatencyMs': kin.initiationLatencyMs,
@@ -2270,11 +2398,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     ),
   );
 
-  List<String> get _runScripts {
-    final p = _pinned;
-    if (p != null && s.catalog.track(p) != null) return [p];
-    return s.targets;
-  }
+  List<String> get _runScripts => _focus.among(s.targets);
 
   String _placementNote(String t) {
     final p = _planner;
@@ -2291,7 +2415,6 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
 
   @override
   RunSettingsView get runSettings {
-    final pinned = _runScripts.length == 1 && _pinned != null ? _runScripts.first : null;
     return RunSettingsView(
       scripts: [
         for (final t in _runScripts)
@@ -2303,7 +2426,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
             placement: _placementNote(t),
           ),
       ],
-      pinnedName: pinned == null ? null : _scriptName(pinned),
+      focus: focus.line,
       roundCards: roundCards,
       round: _round,
       cards: _runLog.length,
@@ -2312,7 +2435,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     );
   }
 
-  RunTallyView _tally(String label, Iterable<_RunEntry> entries, {bool more = false, String? scriptId, learning.CardKind? kind}) {
+  RunTallyView _tally(String label, Iterable<_RunEntry> entries, {String? scriptId, CardKind? kind}) {
     final l = entries.toList();
     final checked = l.where((e) => e.legible != null).toList();
     final ratios = [for (final e in checked) ?e.ratio]..sort();
@@ -2322,7 +2445,6 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
       checked: checked.length,
       legible: checked.where((e) => e.legible!).length,
       pace: ratios.isEmpty ? null : ratios[ratios.length ~/ 2],
-      more: more,
       scriptId: scriptId,
       scriptCode: scriptId == null ? null : ScriptInfo.of(scriptId).iso,
       kind: kind,
@@ -2331,39 +2453,25 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
 
   @override
   RunOverviewView get runOverview {
-    final prefs = s.practicePreferences;
-    bool Function(_RunEntry) of(learning.CardKind k) => switch (k) {
-      learning.CardKind.letters => (e) => !e.word,
-      learning.CardKind.words => (e) => e.word,
-      learning.CardKind.reviews => (e) => e.review,
-      learning.CardKind.newLetters => (e) => e.fresh,
+    bool Function(_RunEntry) of(CardKind k) => switch (k) {
+      CardKind.letters => (e) => !e.word,
+      CardKind.words => (e) => e.word,
+      CardKind.reviews => (e) => e.review,
+      CardKind.newLetters => (e) => e.fresh,
     };
     return RunOverviewView(
       round: _round,
+      focus: focus.line,
       total: _tally('all cards', _runLog),
       scripts: [
         for (final t in _runScripts)
-          _tally(_scriptName(t), _runLog.where((e) => e.script == t), more: prefs.prefersScript(t), scriptId: t),
+          _tally(_scriptName(t), _runLog.where((e) => e.script == t), scriptId: t),
       ],
       kinds: [
-        for (final k in learning.CardKind.values)
-          _tally(kindLabel(k), _runLog.where(of(k)), more: prefs.prefers(k), kind: k),
+        for (final k in CardKind.values) _tally(kindLabel(k), _runLog.where(of(k)), kind: k),
       ],
     );
   }
-
-  void _setPreferences(learning.PracticePreferences p) {
-    _planner?.preferences = p;
-    E2e.log('practice preferences $p');
-    unawaited(s.savePracticePreferences(p));
-    notifyListeners();
-  }
-
-  @override
-  void moreOfScript(String scriptId, bool more) => _setPreferences(s.practicePreferences.withScript(scriptId, more));
-
-  @override
-  void moreOfKind(learning.CardKind kind, bool more) => _setPreferences(s.practicePreferences.withKind(kind, more));
 
   @override
   void restartRun() {
@@ -2397,11 +2505,6 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     checkPace: CheckPaceOption.values.byName(s.checkPace.name),
     touchWriting: _target.allowTouch,
     calligraphyFeedback: s.calligraphyFeedback,
-    scripts: [
-      for (final t in s.targets)
-        QuickScriptOption(id: t, name: _scriptName(t), scriptCode: ScriptInfo.of(t).iso),
-    ],
-    pinnedScriptId: _pinned,
     writingSize: s.writingSize,
   );
 
@@ -2438,9 +2541,6 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
 
   @override
   void setCalligraphyFeedback(bool value) => unawaited(s.setSetting(SettingKeys.calligraphyFeedback, value));
-
-  @override
-  void pinScript(String? scriptId) => pin(scriptId);
 
   @override
   void setWritingSize(WritingSize size) => unawaited(s.setSetting(SettingKeys.writingSize, size.name));
@@ -2485,11 +2585,11 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
 }
 
 /// The label of a kind of card on the run overview.
-String kindLabel(learning.CardKind k) => switch (k) {
-  learning.CardKind.letters => 'letters',
-  learning.CardKind.words => 'words',
-  learning.CardKind.reviews => 'reviews',
-  learning.CardKind.newLetters => 'new letters',
+String kindLabel(CardKind k) => switch (k) {
+  CardKind.letters => 'letters',
+  CardKind.words => 'words',
+  CardKind.reviews => 'reviews',
+  CardKind.newLetters => 'new letters',
 };
 
 /// One card of the run, for the overview.

@@ -7,7 +7,7 @@ import 'mastery.dart';
 import 'models.dart';
 import 'pacing_config.dart';
 import 'placement.dart';
-import 'practice_preferences.dart';
+import 'practice_focus.dart';
 import 'proficiency.dart';
 import 'scheduling.dart';
 import 'stats.dart';
@@ -172,7 +172,7 @@ class _Cand {
 ///    whose silent placement started (no self-report, two legible
 ///    probe-first recalls in a row). When a probe ends, the groups at or
 ///    below the level found are acquired (placed).
-/// 1. Candidates per active script (the pinned script, else the targets):
+/// 1. Candidates per active script (those in [focus], else the targets):
 ///    due reviews, learning items (introduced, not acquired), new items in
 ///    teaching order, words whose letters are all acquired (once the
 ///    script has ≥ 3 acquired letters), and early reviews of the weakest
@@ -207,18 +207,12 @@ class _Cand {
 ///    new items stop and the session switches to a closing run of the
 ///    easiest known items, ending after a legible one. Placement and
 ///    probe-first cards do not count toward session accuracy.
-/// 6. [preferences] ("more of …", mastery-pacing "Practice preferences")
-///    only weight choices left open by the rules above: a preferred script
-///    takes [PacingConfig.preferredScriptTurns] turns in the rotation and
-///    as many shares of the new-item slots; more words raises the word
-///    share (to [PacingConfig.preferredWordShare]), more letters halves it;
-///    more new letters lets a batch hold one more item (never past the
-///    batch maximum or the session cap, and only through the same gates)
-///    and puts new letters ahead of words; more reviews mixes early
-///    reviews of the weakest items in ahead of new items and words, up to
-///    [PacingConfig.preferredReviewShare] of the cards. Placement probes,
-///    due reviews first, the 70% review share, the new-item caps and gates,
-///    the stop-new rule and at most two cards in a row per script hold.
+/// 6. [focus] (practice-modes) narrows which cards are admitted: letters,
+///    words, or reviews only, in some of the languages. It changes at any
+///    time and never opens a gate or raises a limit. Reviews of the kind left
+///    out that wait for a day still come in, one card in five at most.
+///    A recall of an item that is not due yet leaves its schedule alone; the
+///    first miss brings it back soon, and only a second one counts.
 /// 7. The learner can answer a card that is not acquired yet with "I know
 ///    this" ([claimKnown]) or "not now" ([notNow]).
 class SessionPlanner {
@@ -226,7 +220,6 @@ class SessionPlanner {
     required Map<String, List<LearningItem>> itemsByScript,
     required Map<String, ItemState> states,
     required List<String> targets,
-    this.pinnedScript,
     required this.baseline,
     this.config = const PacingConfig(),
     this.profile = LearnerProfile.adult,
@@ -235,7 +228,7 @@ class SessionPlanner {
     ReviewScheduler? scheduler,
     Map<String, List<LearningItem>> wordsByScript = const {},
     Map<String, ScriptProficiency> proficiency = const {},
-    this.preferences = PracticePreferences.none,
+    this.focus = PracticeFocus.everything,
     this.audioEnabled = true,
     Map<String, List<String>> confusablesByItem = const {},
     Map<String, HandSpec> hands = const {},
@@ -263,7 +256,7 @@ class SessionPlanner {
     // Share progress for identical forms without giving the first selected
     // script every turn. Assign successive shared forms to alternating packs.
     final owners = <String, List<String>>{};
-    for (final script in _activeScripts) {
+    for (final script in targets) {
       for (final item in _byScript[script] ?? const <LearningItem>[]) {
         if (item.sharedId != null) (owners[item.stateKey] ??= []).add(script);
       }
@@ -287,17 +280,17 @@ class SessionPlanner {
       for (final i in _items.values)
         // Words never hold up letters.
         if (!i.isWord &&
-            _activeScripts.contains(i.script) &&
+            targets.contains(i.script) &&
             _states[i.stateKey]?.state == MasteryState.learning)
           i.stateKey
     };
     _hands = _HandPath(this, hands);
-    for (final s in {...targets, ?pinnedScript}) {
+    for (final s in targets.toSet()) {
       final given = proficiency[s];
       _prof[s] = given ?? _derivedProficiency(s);
       if (given == null) _profChanged.add(s);
     }
-    for (final s in _activeScripts) {
+    for (final s in targets) {
       final p = _prof[s];
       if (p != null && p.needsProbe) {
         _startProbe(s, start: _probeStart(s, p.selfReport!));
@@ -306,15 +299,13 @@ class SessionPlanner {
   }
 
   final List<String> targets;
-  final String? pinnedScript;
   final Baseline baseline;
   final PacingConfig config;
   final LearnerProfile profile;
   late final String sessionId;
 
-  /// The learner's "more of …" choices; change them at any time, the next
-  /// card honours them.
-  PracticePreferences preferences;
+  /// What the learner wants to practise now; the next card honours a change.
+  PracticeFocus focus;
 
   final DateTime Function() _now;
   final ReviewScheduler _scheduler;
@@ -394,7 +385,6 @@ class SessionPlanner {
   bool _batchDropBack = false;
   late int _batchSize;
   int _reviewCards = 0;
-  int _extraCards = 0;
   int _wordCards = 0;
   int _rr = 0;
   int _graded = 0;
@@ -404,27 +394,83 @@ class SessionPlanner {
   int _closingDone = 0;
   bool _ended = false;
 
-  List<String> get _activeScripts =>
-      pinnedScript != null ? [pinnedScript!] : targets;
+  List<String> get _activeScripts => focus.among(targets);
 
-  /// The round-robin order: every active script once, then the preferred
-  /// ones again (extra turns), so [a, b, c] with b preferred is [a, b, c, b].
-  List<String> get _rotation {
-    final active = _activeScripts;
-    final more = active.where(preferences.prefersScript).toList();
-    if (active.length < 2 || more.isEmpty || more.length == active.length) return active;
-    return [
-      ...active,
-      for (var t = 1; t < config.preferredScriptTurns; t++) ...more,
-    ];
+  /// A form shared by several scripts is asked in one of them, unless that
+  /// one is not practised now.
+  bool _owns(String script, String key) {
+    final owner = _sharedOwner[key];
+    return owner == null || owner == script || !_activeScripts.contains(owner);
   }
 
-  /// The batch size in effect: one more with "more new letters", within
-  /// the batch maximum.
+  /// Cards of the other kind let in while [focus] asks for one kind.
+  int _catchUps = 0;
+  int _modeCards = 0;
+
+  /// Known items missed before they were due, and when (cards issued).
+  final Map<String, int> _slips = {};
+  final Map<String, int> _rechecks = {};
+
+  /// Whether [focus] admits [card].
+  bool admits(Card card) {
+    if (card.isClosing) return true;
+    if (!_activeScripts.contains(card.script)) return false;
+    return switch (focus.mode) {
+      PracticeMode.mix => true,
+      PracticeMode.letters => !card.isWord,
+      PracticeMode.words => card.isWord,
+      PracticeMode.review => card.isReview || card.purpose == CardPurpose.consolidation,
+    };
+  }
+
+  /// Whether [mode] has anything to give in the languages of [focus].
+  bool offers(PracticeMode mode) => switch (mode) {
+        PracticeMode.mix || PracticeMode.letters => true,
+        PracticeMode.words => _activeScripts.any((s) => _wordCandidates(s, _now(), {}).isNotEmpty ||
+            (_words[s] ?? const <LearningItem>[]).any((w) => _states[w.stateKey]?.state.isAcquiredOrBetter ?? false)),
+        PracticeMode.review => _activeScripts.any((s) => [
+              ..._byScript[s] ?? const <LearningItem>[],
+              ..._words[s] ?? const <LearningItem>[],
+            ].any((i) => _states[i.stateKey]?.state.isAcquiredOrBetter ?? false)),
+      };
+
+  /// Reviews due now in [script], as (letters, words).
+  ({int letters, int words}) dueIn(String script) {
+    final now = _now();
+    int due(List<LearningItem>? l) =>
+        {for (final i in l ?? const <LearningItem>[]) if (_states[i.stateKey]?.isDue(now) ?? false) i.stateKey}.length;
+    return (letters: due(_byScript[script]), words: due(_words[script]));
+  }
+
+  /// Takes the open card back, unanswered: no grade, no failure, and a new
+  /// item gives its place back.
+  void release() {
+    if (_answered || _issued.isEmpty) return;
+    final card = _issued.removeLast();
+    final key = _issuedKeys.removeLast();
+    _batch.remove(key);
+    if (_states[key] == null && !_issuedKeys.contains(key)) _introduced.remove(key);
+    if (card.isReview) _reviewCards--;
+    if (card.isWord) _wordCards--;
+    if (card.hand != null || card.reads != null) _hands.released(card);
+    if (card.purpose == CardPurpose.contrast) _contrastQueue.clear();
+    if (card.purpose == CardPurpose.burst) _burstScheduled.remove(key);
+    if (card.purpose == CardPurpose.probeFirst && _testedOutGroups.contains('${card.script}|${_groupIndex[key]}')) {
+      _groupTestOutQueue.insert(0, card);
+    }
+    _answered = true;
+  }
+
+  /// The new items being learned in the languages of [focus]: a language set
+  /// aside does not hold up another one.
+  Set<String> get _openBatch {
+    if (focus.scripts.isEmpty) return _batch;
+    final active = {for (final s in _activeScripts) for (final i in _byScript[s] ?? const <LearningItem>[]) i.stateKey};
+    return _batch.where(active.contains).toSet();
+  }
+
   int get _batchCap {
-    final size = preferences.prefers(CardKind.newLetters)
-        ? math.max(_batchSize, math.min(config.batchMax(profile), _batchSize + 1))
-        : _batchSize;
+    final size = _batchSize;
     // Reserve one place per selected script on the opening circuit.
     // Subsequent batches use the learner's adaptive size as usual.
     if (config.opensEveryScript(profile) && _introduced.length == _batch.length) {
@@ -596,9 +642,15 @@ class SessionPlanner {
     final card = _closing
         ? _nextClosing()
         : (_nextPlacement() ??
+            _nextRecheck() ??
             (_contrastQueue.isEmpty ? _hands.next() : null) ??
-            _nextGroupTestOut() ?? _nextContrast() ?? _nextBurst() ?? _nextRegular());
+            (focus.mode.admitsLetters && focus.mode != PracticeMode.review
+                ? _nextGroupTestOut() ?? _nextContrast() ?? _nextBurst()
+                : null) ??
+            _nextRegular());
     if (card == null) {
+      // Out of what this focus admits: the session itself goes on.
+      if (!_closing && focus.mode != PracticeMode.mix) return null;
       _ended = true;
       return null;
     }
@@ -758,7 +810,7 @@ class SessionPlanner {
     final prior = _states[key] ?? (assisted || (item.isWord && card?.assistance == Assistance.trace)
         ? ItemState(key: key, progress: const MasteryProgress(level: Assistance.trace))
         : _initialState(item, purpose));
-    final updated = prior.record(
+    ItemState apply(bool schedule) => prior.record(
       record,
       scheduler: _scheduler,
       config: config,
@@ -766,8 +818,16 @@ class SessionPlanner {
       probe: probe,
       quick: item.isQuick,
       cruising: isCruising,
+      schedule: schedule,
       facet: card?.facet.name ?? 'form',
     );
+    // Practice ahead of the due date leaves the schedule alone. One slip
+    // there is forgiven too, unless it already moves the ladder back or the
+    // item was only credited, never shown to be known.
+    var schedule = card == null || !_isEarly(prior, o);
+    if (!schedule && !o.legible && (_slips.containsKey(key) || prior.progress.placed)) schedule = true;
+    var updated = apply(schedule);
+    if (!schedule && !o.legible && updated.level.index < prior.level.index) updated = apply(schedule = true);
     _states[key] = updated;
     // Widen the rotation as soon as the learner confidently writes a
     // new form. Keep the existing profile ceiling and spaced recall gates;
@@ -779,6 +839,11 @@ class SessionPlanner {
     }
     _changed.add(key);
     _outcomeKeys.add(key);
+    _rechecks.remove(key);
+    if (!schedule && !o.legible) {
+      _slips[key] = _issued.length;
+      _rechecks[key] = _issued.length;
+    }
 
     // Update rolling 10-card ZPD window on recall/probe attempts.
     if (o.level == Assistance.recall || o.level == Assistance.free) {
@@ -905,6 +970,30 @@ class SessionPlanner {
       _closing = true;
     }
     return _states[key]!;
+  }
+
+  /// A recall of a known item before its review is due.
+  bool _isEarly(ItemState st, AttemptOutcome o) =>
+      o.level == Assistance.recall && st.state.isAcquiredOrBetter && st.card != null && !st.isDue(o.at);
+
+  /// Whether answering the open card is practice ahead of its due date.
+  bool get isEarly {
+    if (_issued.isEmpty || _issued.last.assistance != Assistance.recall) return false;
+    final st = _states[_issuedKeys.last];
+    return st != null && st.state.isAcquiredOrBetter && st.card != null && !st.isDue(_now());
+  }
+
+  /// A known item missed ahead of its due date, asked once more.
+  Card? _nextRecheck() {
+    for (final e in _rechecks.entries) {
+      if (_issued.length - e.value < config.recheckGap || isSetAside(e.key)) continue;
+      final st = _states[e.key]!;
+      final item = _items.values.where((i) => i.stateKey == e.key && _activeScripts.contains(i.script)).firstOrNull;
+      if (item == null || st.isDue(_now()) || !_scriptAllowed(item.script) || _cardsSince(e.key) == 0) continue;
+      final card = _toCard(_Cand(item, _Kind.extra, st.level, CardPurpose.consolidation));
+      if (admits(card)) return card;
+    }
+    return null;
   }
 
   /// Mastered-or-fluent items in [script] (drives the novelty factor).
@@ -1038,7 +1127,7 @@ class SessionPlanner {
   }
 
   Card? _nextPlacement() {
-    if (_probes.isEmpty) return null;
+    if (_probes.isEmpty || focus.mode == PracticeMode.review) return null;
     final scripts = _activeScripts.where(_probes.containsKey).toList();
     if (scripts.isEmpty) return null;
     for (final pass in [0, 1]) {
@@ -1051,7 +1140,7 @@ class SessionPlanner {
           _credit(s, p);
           return _nextPlacement();
         }
-        final rot = _rotation;
+        final rot = _activeScripts;
         _rr = (rot.indexOf(s) + 1) % rot.length;
         return Card(
           itemId: item.id,
@@ -1122,18 +1211,17 @@ class SessionPlanner {
 
   int _freshRoom() => math.max(
       0,
-      math.min(_batchCap - _batch.length,
+      math.min(_batchCap - _openBatch.length,
           sessionNewItems - _introduced.length));
-
-  bool get _batchAcquired => _batch.every((k) => _states[k]?.state.isAcquiredOrBetter ?? false);
 
   /// A full batch that is acquired makes room for the next one, adapting
   /// its size: +1 when every first try was legible (≥ 95%), past
   /// [PacingConfig.batchQuickAbove] only when it was also quick; −1 after a
   /// drop-back. A clean and quick batch also raises [sessionNewItems].
   void _maybeRollBatch() {
-    if (_batch.isEmpty || _batch.length < _batchCap || !_batchAcquired) return;
-    final tries = [for (final k in _batch) _firstTry[k] ?? true];
+    final open = _openBatch.toList();
+    if (open.isEmpty || open.length < _batchCap || !open.every((k) => _states[k]?.state.isAcquiredOrBetter ?? false)) return;
+    final tries = [for (final k in open) _firstTry[k] ?? true];
     final acc = tries.where((t) => t).length / tries.length;
     if (_batchDropBack) {
       _batchSize = math.max(config.batchMin(profile), _batchSize - 1);
@@ -1144,7 +1232,7 @@ class SessionPlanner {
       }
       if (quick) _quickBatches++;
     }
-    _batch.clear();
+    _batch.removeAll(open);
     _batchRatios.clear();
     _batchDropBack = false;
   }
@@ -1158,10 +1246,12 @@ class SessionPlanner {
   bool _gatesOpen({bool assumeProgress = false}) {
     if (_stopNew) return false;
     if (_introduced.length >= sessionNewItems) return false;
+    final active = _activeScripts;
     for (final k in assumeProgress ? const <String>[] : _carriedLearning) {
+      if (!active.any((s) => _byScript[s]?.any((i) => i.stateKey == k) ?? false)) continue;
       if (!isSetAside(k) && !(_states[k]?.state.isAcquiredOrBetter ?? false)) return false;
     }
-    if (!assumeProgress && _batch.length >= _batchCap) return false;
+    if (!assumeProgress && _openBatch.length >= _batchCap) return false;
     final acc = recentRecallAccuracy(
         [for (final e in _states.entries) if (!isHandKey(e.key) && !isSetAside(e.key) && !(_items[e.key]?.isWord ?? false)) e.value],
         window: config.recentRecallWindow, minRecalls: config.minRecallsForGate);
@@ -1183,7 +1273,7 @@ class SessionPlanner {
     for (final script in active) {
       for (final item in _byScript[script] ?? const <LearningItem>[]) {
         final key = item.stateKey;
-        if ((_sharedOwner[key] ?? script) != script || !seen.add(key)) continue;
+        if (!_owns(script, key) || !seen.add(key)) continue;
         if (relaxed ? _putOff.contains(key) : isSetAside(key)) continue;
         final base = item.variantOf == null ? null : _items[item.variantOf];
         if (base != null &&
@@ -1212,6 +1302,15 @@ class SessionPlanner {
         out.addAll(_wordCandidates(script, now, seen).where(
             (c) => relaxed ? !_putOff.contains(c.item.stateKey) : !isSetAside(c.item.stateKey)));
       }
+    }
+    final mode = focus.mode;
+    if (mode != PracticeMode.mix) {
+      final late = now.toUtc().subtract(config.catchUpAfter);
+      final catchUp = !forPlan && mode != PracticeMode.review && (_catchUps + 1) * config.catchUpEvery <= _modeCards + 1;
+      out.removeWhere((c) => mode == PracticeMode.review
+          ? c.kind != _Kind.review
+          : c.item.isWord != (mode == PracticeMode.words) &&
+              !(catchUp && c.kind == _Kind.review && !_states[c.item.stateKey]!.due!.isAfter(late)));
     }
     final hasReviews = out.any((c) => c.kind == _Kind.review);
     if (relaxed) {
@@ -1265,8 +1364,9 @@ class SessionPlanner {
     final out = <(double, _Cand)>[];
     for (final script in _activeScripts) {
       for (final item in [..._byScript[script] ?? const <LearningItem>[], ..._words[script] ?? const <LearningItem>[]]) {
-        if ((_sharedOwner[item.stateKey] ?? script) != script || !seen.add(item.stateKey)) continue;
+        if (!_owns(script, item.stateKey) || !seen.add(item.stateKey)) continue;
         final st = _states[item.stateKey];
+        if (!(item.isWord ? focus.mode.admitsWords : focus.mode.admitsLetters)) continue;
         if (st == null || !st.state.isAcquiredOrBetter || st.isDue(now) || isSetAside(item.stateKey)) continue;
         var weak = st.card == null ? 0.5 : _scheduler.retrievability(st.card!, now);
         weak -= 0.2 * st.progress.recentFailures.length;
@@ -1284,8 +1384,7 @@ class SessionPlanner {
 
   /// The new items the [room] slots go to: one slot at a time to the
   /// script with the fewest introduced items (ties: target order), each
-  /// taking its next item in teaching order. A preferred script counts its
-  /// items divided by [PacingConfig.preferredScriptTurns].
+  /// taking its next item in teaching order.
   Set<_Cand> _freshAllowed(Iterable<_Cand> fresh, int room) {
     final queues = <String, List<_Cand>>{};
     for (final c in fresh) {
@@ -1293,16 +1392,14 @@ class SessionPlanner {
     }
     final active = _activeScripts;
     final count = {for (final s in queues.keys) s: introducedIn(s)};
-    double weighted(String s) =>
-        count[s]! / (preferences.prefersScript(s) ? config.preferredScriptTurns : 1);
     final keep = <_Cand>{};
     for (var k = 0; k < room; k++) {
       String? best;
       for (final s in queues.keys) {
         if (queues[s]!.isEmpty) continue;
         if (best == null ||
-            weighted(s) < weighted(best) ||
-            weighted(s) == weighted(best) && active.indexOf(s) < active.indexOf(best)) {
+            count[s]! < count[best]! ||
+            count[s]! == count[best]! && active.indexOf(s) < active.indexOf(best)) {
           best = s;
         }
       }
@@ -1317,7 +1414,7 @@ class SessionPlanner {
   /// introduced this session. Count a shared form once for rotation.
   int introducedIn(String script) => {
         for (final i in _byScript[script] ?? const <LearningItem>[])
-          if ((_sharedOwner[i.stateKey] ?? script) == script &&
+          if (_owns(script, i.stateKey) &&
               (_introduced.contains(i.stateKey) ||
               (_states[i.stateKey]?.state ?? MasteryState.newItem) !=
                   MasteryState.newItem))
@@ -1346,36 +1443,22 @@ class SessionPlanner {
 
   /// Word cards wanted now: below the target share (a quarter of the
   /// cards; half when the learner's word tier is above the first words, or
-  /// while an adult is cruising;
-  /// raised by "more words", halved by "more letters"; none ahead of new
-  /// letters with "more new letters").
+  /// while an adult is cruising).
   bool _wantWord(String script) {
     final words = _words[script];
     if (words == null || words.isEmpty) return false;
-    final pr = preferences;
-    if (pr.prefers(CardKind.newLetters) && !pr.prefers(CardKind.words)) return false;
+    if (focus.mode == PracticeMode.words) return true;
     final p = _prof[script];
     final proficient = p != null && p.chance(wordDifficulty(2), word: true) >= config.probeFirstChance;
     var target = proficient ? config.wordShareProficient : config.wordShare;
     if (isCruising) target = math.max(target, config.wordShareCruising);
-    if (pr.moreWords) target = math.max(target, config.preferredWordShare);
-    if (pr.moreLetters) target /= 2;
     return _wordCards < target * (_issued.length + 1);
   }
-
-  /// "More reviews": early reviews join the main candidates while review
-  /// cards (due and early) are below [PacingConfig.preferredReviewShare].
-  bool get _wantExtraReviews =>
-      preferences.prefers(CardKind.reviews) &&
-      (_reviewCards + _extraCards) < config.preferredReviewShare * (_issued.length + 1);
 
   Card? _nextRegular() {
     _maybeRollBatch();
     var cands = _candidates();
     var main = cands.where((c) => c.kind != _Kind.extra).toList();
-    if (main.isNotEmpty && !main.any((c) => c.kind == _Kind.review) && _wantExtraReviews) {
-      main = [...main, ..._extraCandidates()];
-    }
     // One remaining word used to monopolise the queue. An immediate
     // repeat cannot satisfy its interleaved recall requirement. Fill the
     // gap with a known character, even across language boundaries.
@@ -1420,7 +1503,7 @@ class SessionPlanner {
   _Cand? _pickRoundRobin(Iterable<_Cand> pool, bool ignoreInterleave) {
     final list = pool.toList();
     if (list.isEmpty) return null;
-    final scripts = _rotation;
+    final scripts = _activeScripts;
     for (var k = 0; k < scripts.length; k++) {
       final idx = (_rr + k) % scripts.length;
       final s = scripts[idx];
@@ -1434,15 +1517,11 @@ class SessionPlanner {
   }
 
   _Cand _best(List<_Cand> l, {bool preferWords = false}) {
-    final moreReviews = _wantExtraReviews;
-    final preferFresh = preferences.prefers(CardKind.newLetters) ||
-        l.any((c) => c.kind == _Kind.learning &&
+    final preferFresh = l.any((c) => c.kind == _Kind.learning &&
             _states[c.item.stateKey]?.progress.fastTrack == true);
     double rank(_Kind k) => switch (k) {
           _Kind.word when preferWords => 0.5,
           _Kind.fresh when preferFresh => 0.75,
-          // Early reviews after learning items, ahead of new items.
-          _Kind.extra when moreReviews => 1.5,
           _ => k.index.toDouble(),
         };
     int cmp(_Cand a, _Cand b) {
@@ -1602,8 +1681,11 @@ class SessionPlanner {
       _introduced.add(key);
       _batch.add(key);
     }
+    if (focus.mode == PracticeMode.letters || focus.mode == PracticeMode.words) {
+      _modeCards++;
+      if (card.isReview && !admits(card)) _catchUps++;
+    }
     if (card.isReview) _reviewCards++;
-    if (card.purpose == CardPurpose.consolidation) _extraCards++;
     if (card.isWord) _wordCards++;
     _issued.add(card);
     _issuedKeys.add(key);

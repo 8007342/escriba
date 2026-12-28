@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:flutter/semantics.dart';
 import 'package:flutter/widgets.dart';
 
 import '../app/section.dart';
@@ -19,8 +20,8 @@ import 'spiral_painter.dart';
 ///
 /// The notebook fills the screen: the desk shows only as a thin margin,
 /// just wide enough for the sticky tabs (section tabs on the right edge,
-/// bookmarks on the top and bottom edges, which carry the practice run's
-/// handwritten "start", "so far" and "now" in Practice) and the cover
+/// bookmarks on the top and bottom edges, which carry the practice modes
+/// and the run's pages in Practice) and the cover
 /// around the pages.
 /// There is no fixed aspect ratio, so nothing is letterboxed; the ruling
 /// ([RuleMetrics.forPage]) grows with the page.
@@ -180,6 +181,36 @@ class NotebookState extends State<Notebook> with TickerProviderStateMixin {
   void initState() {
     super.initState();
     widget.viewModels.practice.setCardShown(_section == Section.practice);
+    widget.viewModels.practice.addListener(_focusMoved);
+    _focus = _focusNow();
+  }
+
+  /// What the notes on the top edge show: the mode in force, and the modes
+  /// that have nothing to give yet.
+  late (PracticeMode, Set<PracticeMode>, bool) _focus;
+
+  (PracticeMode, Set<PracticeMode>, bool) _focusNow() {
+    final f = widget.viewModels.practice.focus;
+    return (f.mode, f.closed.keys.toSet(), f.offersModes);
+  }
+
+  void _focusMoved() {
+    final f = _focusNow();
+    if (f.$1 == _focus.$1 && f.$3 == _focus.$3 && f.$2.length == _focus.$2.length && f.$2.containsAll(_focus.$2)) return;
+    setState(() => _focus = f);
+  }
+
+  /// A mode note: practise it at once. One with nothing to give yet opens
+  /// the quick settings, which say why.
+  void _onMode(PracticeMode mode) {
+    if (_focus.$2.contains(mode)) return toggleQuickSettings(true);
+    final changed = mode != _focus.$1;
+    widget.viewModels.practice.setMode(mode);
+    if (_quickOpen) toggleQuickSettings(false);
+    if (_leaf != PracticeLeaf.now) goTo(Section.practice);
+    if (changed) {
+      SemanticsService.sendAnnouncement(View.of(context), modeAnnouncement(mode), Directionality.of(context));
+    }
   }
 
   /// Turns to [to] with a page flip (instant when reduce-motion is on). In
@@ -216,6 +247,7 @@ class NotebookState extends State<Notebook> with TickerProviderStateMixin {
 
   @override
   void dispose() {
+    widget.viewModels.practice.removeListener(_focusMoved);
     widget.viewModels.practice.setCardShown(false);
     _flip.dispose();
     _quickAnim.dispose();
@@ -248,6 +280,7 @@ class NotebookState extends State<Notebook> with TickerProviderStateMixin {
               ..._edgeTabs(layout, c.biggest),
               ..._sectionTabs(layout, under: true),
               ..._pages(layout),
+              ..._edgeTabTouch(layout, c.biggest),
               if (_section == Section.practice) _quickSettingsOverlay(layout),
               if (_from == null) ..._sectionTabs(layout, under: false),
               _spiral(layout),
@@ -386,17 +419,16 @@ class NotebookState extends State<Notebook> with TickerProviderStateMixin {
 
   /// The bookmarks on the top and bottom edges. Outside Practice they are
   /// unlabelled decoration (like the markers in a well-used notebook). In
-  /// Practice three of them are the run's navigation, with handwritten
-  /// labels: "start" (the run's first page) and "so far" (its overview) on
-  /// the top edge, "now" (back to the active card) on the bottom edge; the
-  /// one of the open page sticks out further.
+  /// Practice the top edge has "quick" and the practice modes, the bottom
+  /// edge the run's pages: "start", "so far" and "now" (the active card).
+  /// The one in force sticks out further.
   List<Widget> _edgeTabs(NotebookLayout layout, Size screen) {
     final top = layout.pages.last;
     final bottom = layout.pages.first;
     final w = math.min(top.width * 0.1, 46.0);
     // They stick out into the desk margin, stopping just short of the
     // screen edge.
-    final stick = math.max(8.0, math.min(layout.spread.top, screen.height - layout.spread.bottom) - 3);
+    final stick = _stick(layout, screen);
     const under = 10.0;
     Widget tab(Rect r, Color c, TabEdge e, String seed) => Positioned.fromRect(
       rect: r,
@@ -420,54 +452,112 @@ class NotebookState extends State<Notebook> with TickerProviderStateMixin {
         ),
       ];
     }
-    // Practice: wider notes with room for a handwritten word.
-    final lw = math.max(w, math.min(top.width * 0.15, 84.0));
     final labelSize = math.max(10.0, stick * 0.62);
-    Widget nav(PracticeLeaf leaf, double x) {
-      final active = leaf == _leaf;
-      final h = stick * (active ? 1 : 0.82);
-      final r = leaf.top
-          ? Rect.fromLTWH(x, top.top - h, lw, h + under)
-          : Rect.fromLTWH(x, bottom.bottom - under, lw, h + under);
-      return Positioned.fromRect(
-        rect: r,
-        child: MarkerTab(
-          key: Key(leaf.tabId),
-          color: leaf.color,
-          label: leaf.label,
-          edge: leaf.top ? TabEdge.top : TabEdge.bottom,
-          active: active,
-          underlap: under,
-          labelSize: labelSize,
-          seed: leaf.tabId,
-          onTap: () => openPracticeLeaf(leaf),
+    return [
+      for (final n in _notes(layout, screen))
+        Positioned.fromRect(
+          rect: n.rect(stick * (n.active ? 1 : 0.82), under),
+          child: MarkerTab(
+            color: n.color,
+            label: n.label,
+            edge: n.top ? TabEdge.top : TabEdge.bottom,
+            active: n.active,
+            faint: n.faint,
+            underlap: under,
+            labelSize: labelSize,
+            seed: n.id,
+          ),
         ),
-      );
-    }
+    ];
+  }
 
-    // Top-edge "quick" sticky note that unrolls the top half of the pad.
-    final quickH = stick * (_quickOpen ? 1.0 : 0.85);
-    final quickTab = Positioned.fromRect(
-      rect: Rect.fromLTWH(top.right - top.width * 0.65, top.top - quickH, lw, quickH + under),
-      child: MarkerTab(
-        key: const Key('practice-quick'),
-        color: NotebookPalette.purple,
+  static double _stick(NotebookLayout layout, Size screen) =>
+      math.max(8.0, math.min(layout.spread.top, screen.height - layout.spread.bottom) - 3);
+
+  /// The labelled notes of Practice, left to right on each edge.
+  List<_Note> _notes(NotebookLayout layout, Size screen) {
+    final top = layout.pages.last;
+    final bottom = layout.pages.first;
+    final gap = top.width < 480 ? 8.0 : 12.0;
+    final w = math.min((top.width - 16 - 4 * gap) / 5, 84.0);
+    final modes = _focus.$3 ? PracticeMode.values : const <PracticeMode>[];
+    final right = top.right - 8;
+    double topX(int i) => right - (modes.length + 1 - i) * w - (modes.length - i) * gap;
+    double bottomX(int i) => bottom.left + bottom.width * 0.2 + i * (w + gap);
+    return [
+      _Note(
+        id: 'practice-quick',
         label: 'quick',
-        edge: TabEdge.top,
+        spoken: 'quick settings',
+        color: NotebookPalette.purple,
+        left: topX(0),
+        width: w,
+        edge: top.top,
+        top: true,
         active: _quickOpen,
-        underlap: under,
-        labelSize: labelSize,
-        seed: 'practice-quick',
         onTap: toggleQuickSettings,
       ),
-    );
+      for (final (i, m) in modes.indexed)
+        _Note(
+          id: 'practice-mode-${m.name}',
+          label: m.name,
+          spoken: switch (m) {
+            PracticeMode.mix => 'practise everything',
+            PracticeMode.letters => 'practise letters only',
+            PracticeMode.words => _focus.$2.contains(m) ? 'words, they open after three letters' : 'practise words only',
+            PracticeMode.review => _focus.$2.contains(m) ? 'review, nothing learned yet' : 'quick review, ten cards',
+          },
+          color: switch (m) {
+            PracticeMode.mix => NotebookPalette.blue,
+            PracticeMode.letters => NotebookPalette.yellow,
+            PracticeMode.words => NotebookPalette.lime,
+            PracticeMode.review => NotebookPalette.pink,
+          },
+          left: topX(i + 1),
+          width: w,
+          edge: top.top,
+          top: true,
+          active: m == _focus.$1,
+          faint: _focus.$2.contains(m),
+          onTap: () => _onMode(m),
+        ),
+      for (final (i, leaf) in PracticeLeaf.values.indexed)
+        _Note(
+          id: leaf.tabId,
+          label: leaf.label,
+          spoken: leaf.spoken,
+          color: leaf.color,
+          left: bottomX(i),
+          width: w,
+          edge: bottom.bottom,
+          top: false,
+          active: leaf == _leaf,
+          onTap: () => openPracticeLeaf(leaf),
+        ),
+    ];
+  }
 
+  /// The notes are slim, fingers are not: each has a touch area that reaches
+  /// into the page's margin, above the pages and below the quick settings.
+  List<Widget> _edgeTabTouch(NotebookLayout layout, Size screen) {
+    if (_section != Section.practice) return const [];
+    final stick = _stick(layout, screen);
+    // In landscape the first rule of the page holds things to tap.
+    final reach = math.max(6.0, layout.landscape ? math.min(44 - stick, layout.pages.last.height * 0.02) : 44 - stick);
     return [
-      quickTab,
-      nav(PracticeLeaf.start, top.right - top.width * 0.46),
-      nav(PracticeLeaf.overview, top.right - top.width * 0.27),
-      tab(Rect.fromLTWH(bottom.left + bottom.width * 0.22, bottom.bottom - under, w, stick + under), NotebookPalette.blue, TabEdge.bottom, 'b1'),
-      nav(PracticeLeaf.now, bottom.left + bottom.width * 0.38),
+      for (final n in _notes(layout, screen))
+        Positioned.fromRect(
+          rect: n.rect(stick, reach),
+          child: Semantics(
+            key: Key(n.id),
+            identifier: n.id,
+            button: true,
+            selected: n.active,
+            label: n.spoken,
+            onTap: n.onTap,
+            child: GestureDetector(onTap: n.onTap, behavior: HitTestBehavior.opaque, excludeFromSemantics: true),
+          ),
+        ),
     ];
   }
 
@@ -607,4 +697,42 @@ class NotebookState extends State<Notebook> with TickerProviderStateMixin {
     }
     return out;
   }
+}
+
+/// What is said when a mode is chosen.
+String modeAnnouncement(PracticeMode mode) => switch (mode) {
+  PracticeMode.mix => 'everything',
+  PracticeMode.letters => 'letters only',
+  PracticeMode.words => 'words only',
+  PracticeMode.review => 'quick review',
+};
+
+/// A labelled sticky note on the top or bottom edge.
+class _Note {
+  const _Note({
+    required this.id,
+    required this.label,
+    required this.spoken,
+    required this.color,
+    required this.left,
+    required this.width,
+    required this.edge,
+    required this.top,
+    required this.active,
+    required this.onTap,
+    this.faint = false,
+  });
+
+  final String id, label, spoken;
+  final Color color;
+  final double left, width;
+
+  /// Where the page ends.
+  final double edge;
+  final bool top, active, faint;
+  final VoidCallback onTap;
+
+  /// [out] past the page's edge and [into] the page.
+  Rect rect(double out, double into) =>
+      Rect.fromLTWH(left, top ? edge - out : edge - into, width, out + into);
 }

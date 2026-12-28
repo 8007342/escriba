@@ -14,10 +14,37 @@ NotebookViewModels mockViewModels() => NotebookViewModels(
 
 class MockPractice extends ChangeNotifier implements PracticeViewModel {
   @override
-  bool canMix(PracticeMix mix) => mix != PracticeMix.translate;
+  bool get canGoAcross => false;
 
   @override
-  void mixNext(PracticeMix mix) => next();
+  void goAcross() {}
+
+  PracticeMode _mode = PracticeMode.mix;
+  final Set<String> _onScripts = {};
+
+  @override
+  FocusView get focus => FocusView(
+    mode: _mode,
+    languages: [for (final (id, name, _, _, _, _) in _scripts) FocusLanguageView(id: id, name: name, on: _onScripts.contains(id))],
+  );
+
+  @override
+  void setMode(PracticeMode mode) {
+    _mode = mode;
+    notifyListeners();
+  }
+
+  @override
+  void toggleLanguage(String scriptId) {
+    if (!_onScripts.remove(scriptId)) _onScripts.add(scriptId);
+    notifyListeners();
+  }
+
+  @override
+  void allLanguages() {
+    _onScripts.clear();
+    notifyListeners();
+  }
 
   static const _cards = <PromptCardView>[
     PromptCardView(
@@ -92,7 +119,6 @@ class MockPractice extends ChangeNotifier implements PracticeViewModel {
   CheckPaceOption _checkPace = CheckPaceOption.quick;
   bool _touchWriting = true;
   bool _calligraphyFeedback = true;
-  String? _pinnedScriptId;
   WritingSize _writingSize = WritingSize.auto;
 
   @override
@@ -154,12 +180,6 @@ class MockPractice extends ChangeNotifier implements PracticeViewModel {
     checkPace: _checkPace,
     touchWriting: _touchWriting,
     calligraphyFeedback: _calligraphyFeedback,
-    scripts: const [
-      QuickScriptOption(id: 'cyrl', name: 'Cyrillic', scriptCode: 'Cyrl'),
-      QuickScriptOption(id: 'arab', name: 'Arabic', scriptCode: 'Arab'),
-      QuickScriptOption(id: 'deva', name: 'Devanagari', scriptCode: 'Deva'),
-    ],
-    pinnedScriptId: _pinnedScriptId,
     writingSize: _writingSize,
   );
 
@@ -223,12 +243,6 @@ class MockPractice extends ChangeNotifier implements PracticeViewModel {
   @override
   void setCalligraphyFeedback(bool value) {
     _calligraphyFeedback = value;
-    notifyListeners();
-  }
-
-  @override
-  void pinScript(String? scriptId) {
-    _pinnedScriptId = scriptId;
     notifyListeners();
   }
 
@@ -344,8 +358,6 @@ class MockPractice extends ChangeNotifier implements PracticeViewModel {
     notifyListeners();
   }
 
-  final Set<String> _moreScripts = {};
-  final Set<CardKind> _moreKinds = {};
 
   /// Whether the card page is on screen (tests).
   @override
@@ -384,6 +396,7 @@ class MockPractice extends ChangeNotifier implements PracticeViewModel {
     cards: _i,
     autoCheck: true,
     checkPace: CheckPaceOption.normal,
+    focus: focus.line,
   );
 
   @override
@@ -396,7 +409,6 @@ class MockPractice extends ChangeNotifier implements PracticeViewModel {
           checked: cards,
           legible: legible,
           pace: pace,
-          more: _moreScripts.contains(id),
           scriptId: id,
           scriptCode: code,
         ),
@@ -410,25 +422,14 @@ class MockPractice extends ChangeNotifier implements PracticeViewModel {
     };
     return RunOverviewView(
       round: 1,
+      focus: focus.line,
       total: const RunTallyView(label: 'all cards', cards: 12, checked: 12, legible: 9, pace: 1.3),
       scripts: scripts,
       kinds: [
         for (final k in CardKind.values)
-          RunTallyView(label: labels[k]!, cards: counts[k]!, checked: counts[k]!, legible: counts[k]! - 1, more: _moreKinds.contains(k), kind: k),
+          RunTallyView(label: labels[k]!, cards: counts[k]!, checked: counts[k]!, legible: counts[k]! - 1, kind: k),
       ],
     );
-  }
-
-  @override
-  void moreOfScript(String scriptId, bool more) {
-    more ? _moreScripts.add(scriptId) : _moreScripts.remove(scriptId);
-    notifyListeners();
-  }
-
-  @override
-  void moreOfKind(CardKind kind, bool more) {
-    more ? _moreKinds.add(kind) : _moreKinds.remove(kind);
-    notifyListeners();
   }
 
   @override

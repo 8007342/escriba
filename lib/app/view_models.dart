@@ -17,7 +17,7 @@ import 'package:flutter/painting.dart';
 import '../ink/ink_controller.dart';
 import '../ink/render/brushes.dart' show BrushKind;
 import '../learning/assistance.dart';
-import '../learning/practice_preferences.dart' show CardKind;
+import '../learning/practice_focus.dart' show PracticeMode;
 import '../learning/proficiency.dart' show SelfReport;
 import '../notebook_ui/theme.dart' show FeedbackTone;
 import 'script_info.dart' show HandChoice;
@@ -26,7 +26,7 @@ import 'writing_size.dart' show InputClass, WritingSize;
 export '../ink/ink_controller.dart' show InkController, InkEvent;
 export '../ink/render/brushes.dart' show BrushKind;
 export '../learning/assistance.dart' show Assistance;
-export '../learning/practice_preferences.dart' show CardKind;
+export '../learning/practice_focus.dart' show PracticeMode;
 export '../learning/proficiency.dart' show SelfReport;
 export '../notebook_ui/theme.dart' show FeedbackTone;
 export 'script_info.dart' show HandChoice;
@@ -165,14 +165,46 @@ enum LetterAudioMode { words, sound, off }
 /// Speech-rate presets for browser TTS.
 enum SpeechRateOption { slow, normal, brisk }
 
-/// One script option in Quick Settings' Pin-script strip.
+/// One selected language, and whether it is practised now.
 @immutable
-class QuickScriptOption {
-  const QuickScriptOption({required this.id, required this.name, required this.scriptCode});
+class FocusLanguageView {
+  const FocusLanguageView({required this.id, required this.name, required this.on});
 
   final String id;
   final String name;
-  final String scriptCode;
+
+  /// Circled. None circled: all of them are practised.
+  final bool on;
+}
+
+/// What the learner practises now, for the notes on the top edge and the
+/// first rows of Quick Settings.
+@immutable
+class FocusView {
+  const FocusView({
+    this.mode = PracticeMode.mix,
+    this.languages = const [],
+    this.closed = const {},
+    this.offersModes = true,
+  });
+
+  final PracticeMode mode;
+  final List<FocusLanguageView> languages;
+
+  /// Modes with nothing to give yet, and why ("after three letters").
+  final Map<PracticeMode, String> closed;
+
+  /// Children practise what the planner picks.
+  final bool offersModes;
+
+  bool get allLanguages => !languages.any((l) => l.on);
+
+  /// "words · Arabic, Hebrew".
+  String get line {
+    final on = [for (final l in languages) if (l.on) l.name];
+    final names = [for (final l in languages) l.name];
+    return '${mode == PracticeMode.mix ? 'everything' : mode.name} · ${(on.isEmpty ? names : on).join(', ')}';
+  }
 }
 
 /// Live state displayed on the half-unrolled Quick Settings sheet.
@@ -188,8 +220,6 @@ class QuickSettingsView {
     required this.checkPace,
     required this.touchWriting,
     required this.calligraphyFeedback,
-    required this.scripts,
-    this.pinnedScriptId,
     this.writingSize = WritingSize.auto,
   });
 
@@ -202,8 +232,6 @@ class QuickSettingsView {
   final CheckPaceOption checkPace;
   final bool touchWriting;
   final bool calligraphyFeedback;
-  final List<QuickScriptOption> scripts;
-  final String? pinnedScriptId;
 
   /// Writing size (lesson-box size); [WritingSize.auto] picks by input.
   final WritingSize writingSize;
@@ -510,7 +538,13 @@ class PlacementView {
 /// box.
 @immutable
 class RoundEndView {
-  const RoundEndView({required this.cards, required this.learned, required this.words, this.note});
+  const RoundEndView({
+    required this.cards,
+    required this.learned,
+    required this.words,
+    this.learnedGlyphs = const [],
+    this.waiting = const [],
+  });
 
   /// Cards written this round.
   final int cards;
@@ -521,8 +555,12 @@ class RoundEndView {
   /// Words written this round.
   final int words;
 
-  /// A pencil note, e.g. "tomorrow: 6 reviews".
-  final String? note;
+  /// The letters learned this round, with their script codes.
+  final List<(String, String)> learnedGlyphs;
+
+  /// What the chosen mode and languages left out, e.g. "14 reviews in
+  /// Cyrillic".
+  final List<String> waiting;
 }
 
 /// One target script on the run's first page: where the learner started.
@@ -559,14 +597,14 @@ class RunSettingsView {
     required this.cards,
     required this.autoCheck,
     required this.checkPace,
-    this.pinnedName,
+    this.focus = '',
   });
 
-  /// The scripts this run practises (the targets, or the pinned one).
+  /// The scripts this run practises.
   final List<RunScriptSettingView> scripts;
 
-  /// The pinned script's name (null: every target, interleaved).
-  final String? pinnedName;
+  /// What is practised, e.g. "words · Arabic" ([FocusView.line]).
+  final String focus;
 
   /// Cards per round.
   final int roundCards;
@@ -581,8 +619,10 @@ class RunSettingsView {
   final CheckPaceOption checkPace;
 }
 
-/// One row of the run overview: a script or a kind of card, with the
-/// learner's "more of" choice.
+/// Kinds of card on the run overview.
+enum CardKind { letters, words, reviews, newLetters }
+
+/// One row of the run overview: a script or a kind of card.
 @immutable
 class RunTallyView {
   const RunTallyView({
@@ -591,7 +631,6 @@ class RunTallyView {
     this.checked = 0,
     this.legible = 0,
     this.pace,
-    this.more = false,
     this.scriptId,
     this.scriptCode,
     this.kind,
@@ -609,9 +648,6 @@ class RunTallyView {
   /// Median time ÷ expected time of the checked cards (null: none timed).
   final double? pace;
 
-  /// The learner circled "more" for this row.
-  final bool more;
-
   /// Set on a script row.
   final String? scriptId;
   final String? scriptCode;
@@ -626,9 +662,18 @@ class RunTallyView {
 /// The run so far (practice-session "Run overview and preferences").
 @immutable
 class RunOverviewView {
-  const RunOverviewView({required this.round, required this.total, required this.scripts, required this.kinds});
+  const RunOverviewView({
+    required this.round,
+    required this.total,
+    required this.scripts,
+    required this.kinds,
+    this.focus = '',
+  });
 
   final int round;
+
+  /// What is practised ([FocusView.line]).
+  final String focus;
 
   /// Every card of the run.
   final RunTallyView total;
@@ -869,12 +914,20 @@ class StrokeDemoView {
   final bool cellSpace;
 }
 
-enum PracticeMix { character, word, translate }
-
 abstract interface class PracticeViewModel implements Listenable {
   bool get cardShown;
-  bool canMix(PracticeMix mix);
-  void mixNext(PracticeMix mix);
+
+  /// "Across languages": the next card is a word of another language that
+  /// means the same as this one.
+  bool get canGoAcross;
+  void goAcross();
+
+  /// What is practised now, and changing it. The open card stays when it was
+  /// written on; nothing is graded or lost.
+  FocusView get focus;
+  void setMode(PracticeMode mode);
+  void toggleLanguage(String scriptId);
+  void allLanguages();
 
   /// Non-null while the baseline calibration runs (before the first
   /// practice, or after "measure again").
@@ -953,7 +1006,6 @@ abstract interface class PracticeViewModel implements Listenable {
   void setCheckPace(CheckPaceOption pace);
   void setTouchWriting(bool value);
   void setCalligraphyFeedback(bool value);
-  void pinScript(String? scriptId);
   void setWritingSize(WritingSize size);
 
   /// What the learner last wrote with on this device (null: not yet seen):
@@ -1017,14 +1069,8 @@ abstract interface class PracticeViewModel implements Listenable {
   /// The run's first page: its settings.
   RunSettingsView get runSettings;
 
-  /// The run so far, with the "more of" choices.
+  /// The run so far.
   RunOverviewView get runOverview;
-
-  /// Asks for more (or no longer more) of a script; stored per profile.
-  void moreOfScript(String scriptId, bool more);
-
-  /// Asks for more (or no longer more) of a kind of card.
-  void moreOfKind(CardKind kind, bool more);
 
   /// Starts the run over (a new session: round 1, an empty tally). Only
   /// called after "start over" was crossed out *and* "yes, really" ticked.

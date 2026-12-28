@@ -115,7 +115,11 @@ class Circled extends StatefulWidget {
     this.seed = 'circle',
     this.color = NotebookPalette.ink,
     this.semanticLabel,
+    this.touchHeight,
   });
+
+  /// Height of the touch area, when taller than what is written.
+  final double? touchHeight;
 
   final bool selected;
   final VoidCallback? onSelected;
@@ -169,7 +173,7 @@ class _CircledState extends State<Circled> with SingleTickerProviderStateMixin {
           final k = classifyCircleMark(pts, Offset.zero & size);
           if (k != MarkKind.none) widget.onSelected?.call();
         },
-        child: AnimatedBuilder(
+        child: _touch(AnimatedBuilder(
           animation: _c,
           builder: (context, child) => CustomPaint(
             foregroundPainter: _c.value > 0
@@ -184,10 +188,17 @@ class _CircledState extends State<Circled> with SingleTickerProviderStateMixin {
             child: child,
           ),
           child: Padding(padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2), child: widget.child),
-        ),
+        )),
       ),
     );
   }
+
+  Widget _touch(Widget mark) => widget.touchHeight == null
+      ? mark
+      : ConstrainedBox(
+          constraints: BoxConstraints(minWidth: 44, minHeight: widget.touchHeight!, maxHeight: widget.touchHeight!),
+          child: Center(widthFactor: 1, child: mark),
+        );
 }
 
 /// A handwritten action: a word with an arrow and an underline, e.g.

@@ -92,13 +92,16 @@ class _HandPath {
   Card? next() {
     for (final script in p._activeScripts) {
       if (!hands.containsKey(script) || !p._scriptAllowed(script) || !isOpen(script) || !_room(script)) continue;
-      final card = _letter(script, hands[script]!) ?? _read(script, hands[script]!);
+      final mode = p.focus.mode;
+      final review = mode == PracticeMode.review;
+      final card = (mode.admitsLetters ? _letter(script, hands[script]!, reviewsOnly: review) : null) ??
+          (mode.admitsWords && !review ? _read(script, hands[script]!) : null);
       if (card != null) return card;
     }
     return null;
   }
 
-  Card? _letter(String script, HandSpec spec) {
+  Card? _letter(String script, HandSpec spec, {bool reviewsOnly = false}) {
     final now = p._now();
     LearningItem? due, learning, fresh;
     var active = 0;
@@ -121,6 +124,7 @@ class _HandPath {
       }
     }
     if (due != null) return _card(due, spec, p._states[spec.keyOf(due.stateKey)]!.level, CardPurpose.review);
+    if (reviewsOnly) return null;
     if (learning != null) {
       final st = p._states[spec.keyOf(learning.stateKey)]!;
       return _card(learning, spec, st.progress.levelForSession(p.sessionId), CardPurpose.ladder);
@@ -215,12 +219,16 @@ class _HandPath {
 
   // ------------------------------------------------------------ outcomes
 
-  void issued(Card card) {
-    if (card.reads != null) _reading++;
+  /// Takes back what [issued] counted.
+  void released(Card card) => _count(card, -1);
+  void issued(Card card) => _count(card, 1);
+
+  void _count(Card card, int by) {
+    if (card.reads != null) _reading += by;
     if (!card.isNew || card.isWord) return;
     final shape = hands[card.script]!.shapes[p._items[card.itemId]!.stateKey];
     final count = shape == HandShape.same ? _probed : _introduced;
-    count[card.script] = (count[card.script] ?? 0) + 1;
+    count[card.script] = (count[card.script] ?? 0) + by;
   }
 
   /// A letter written in the second hand: its own state and nothing else.
@@ -277,7 +285,7 @@ class _HandPath {
     final facet = card.reads != null ? 'reading@${card.reads}' : 'form@${card.hand}';
     var updated = card.reads != null
         ? st
-        : st.record(record, scheduler: p._scheduler, config: p.config, rungSkip: p.effectiveRungSkip, quick: true, facet: card.facet.name);
+        : st.record(record, scheduler: p._scheduler, config: p.config, rungSkip: p.effectiveRungSkip, quick: true, schedule: !p._isEarly(st, o), facet: card.facet.name);
     updated = updated.withFacetReview(facet, record, p._scheduler);
     _store(updated);
     for (final k in w.components.toSet()) {

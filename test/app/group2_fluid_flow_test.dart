@@ -136,9 +136,9 @@ void main() {
     await tester.pump();
     expect(s.ttsMuted, isTrue);
 
-    await tester.tap(find.byKey(const Key('quick-pin-arab')));
+    await tester.tap(find.byKey(const Key('quick-scope-arab')));
     await tester.pump();
-    expect(pc.pinnedScript, 'arab');
+    expect(s.practiceFocus.scripts, {'arab'});
 
     // Close Quick Settings → returns to card cleanly and resumes cardShown.
     await tester.tap(find.byKey(const Key('quick-settings-close')));

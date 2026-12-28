@@ -177,11 +177,12 @@ void main() {
   });
 
   group('7.5 starter exercises', () {
-    test('a session starts for each pinned default target script', () async {
+    test('a session starts for each default target script', () async {
       final s = await testServices(profile: calibratedProfile());
       final practice = PracticeController(s);
       for (final script in ['arab', 'cyrl', 'jpan', 'hebr', 'deva', 'hans', 'hant', 'hang']) {
-        practice.pin(script);
+        practice.allLanguages();
+        practice.toggleLanguage(script);
         final c = practice.plannerCard;
         expect(c, isNotNull, reason: script);
         expect(c!.script, script);
@@ -191,7 +192,8 @@ void main() {
         expect(card.known.names, hasLength(3), reason: 'en/fr/es names');
         expect(card.target.name, isNotEmpty, reason: script);
       }
-      practice.pin('jpan');
+      practice.allLanguages();
+      practice.toggleLanguage('jpan');
       expect(practice.card!.target.scriptCode, 'Hira');
       expect(practice.card!.target.squareCell, isTrue);
     });

@@ -1,34 +1,30 @@
 import '../learning/learning.dart' as learning;
 import 'adapters.dart';
 import 'services.dart';
-import 'view_models.dart';
 
-/// One requested card. Keep script pins and the learner's existing progress.
-learning.Card? pickMix(
+/// "Across languages": a word of another script in [scripts] that means the
+/// same as [source], or null.
+learning.Card? pickRelated(
   AppServices s,
-  PracticeMix mix,
   List<String> scripts,
   learning.Card current,
   WordEntry? source,
   Set<String> seen,
 ) {
+  if (source == null) return null;
   final start = scripts.indexOf(current.script) + 1;
   learning.Card? fallback;
   for (final script in [...scripts.skip(start), ...scripts.take(start)]) {
-    if (mix == PracticeMix.translate && (source == null || script == current.script)) continue;
-    final word = mix != PracticeMix.character;
-    final candidates = word
-        ? s.wordsFor(script).where((w) => mix != PracticeMix.translate || _related(source!, w)).map((w) => w.item)
-        : s.itemsFor(script);
-    for (final item in candidates) {
+    if (script == current.script) continue;
+    for (final word in s.wordsFor(script).where((w) => _related(source, w))) {
+      final item = word.item;
       if (item.id == current.itemId || seen.contains(item.id)) continue;
       final state = s.states[item.stateKey]?.state ?? learning.MasteryState.newItem;
-      if (state.isAcquiredOrBetter && mix != PracticeMix.translate) continue;
       final card = learning.Card(
         itemId: item.id,
         script: script,
-        isWord: word,
-        purpose: word ? learning.CardPurpose.word : learning.CardPurpose.ladder,
+        isWord: true,
+        purpose: learning.CardPurpose.word,
         assistance: learning.Assistance.trace,
         isNew: state == learning.MasteryState.newItem,
         isReview: false,

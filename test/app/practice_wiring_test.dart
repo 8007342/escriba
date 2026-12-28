@@ -263,7 +263,7 @@ void main() {
     await tester.tap(find.byKey(const Key('practice-demo')));
     await tester.pump(const Duration(milliseconds: 100));
     expect(find.byKey(const ValueKey('stroke-demo-1')), findsOneWidget, reason: '"show me" replays it');
-    (vms.practice as PracticeController).pin('hans');
+    (vms.practice as PracticeController).toggleLanguage('hans');
     await tester.pump(const Duration(milliseconds: 100));
     expect(find.byKey(const Key('slot-target')), findsOneWidget);
   });

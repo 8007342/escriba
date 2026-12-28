@@ -41,7 +41,7 @@ void main() {
         itemsByScript: items,
         states: states,
         targets: targets ?? items.keys.toList(),
-        pinnedScript: pinned,
+        focus: PracticeFocus(scripts: {?pinned}),
         baseline: baseline,
         profile: profile,
         now: clock.now,

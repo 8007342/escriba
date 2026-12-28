@@ -52,13 +52,12 @@ class _RunStartPageState extends State<RunStartPage> {
       builder: (context) {
         final m = RulesScope.of(context);
         final run = vm.runSettings;
-        final names = run.scripts.map((s) => s.name).join(' · ');
         final left = <Widget>[
           const PageTitle('Practice', margin: MarginNote('start')),
           const Heading('This run', highlight: NotebookPalette.lime),
           PageRow(
             child: HandText(
-              run.pinnedName != null ? 'only ${run.pinnedName}' : 'in turn: ${names.isEmpty ? 'no script yet' : names}',
+              run.scripts.isEmpty ? 'no language yet' : 'practising: ${run.focus}',
               key: const Key('run-scripts'),
             ),
           ),
@@ -125,8 +124,7 @@ class _RunStartPageState extends State<RunStartPage> {
 }
 
 /// The run so far (the "so far" sticky note): cards per script and per
-/// kind, with accuracy and pace, and a "more" to circle on each row; the
-/// planner weights the next cards toward what is circled.
+/// kind, with accuracy and pace.
 class RunOverviewPage extends StatelessWidget {
   const RunOverviewPage({super.key, required this.vm, required this.side, this.onLeaf});
 
@@ -153,24 +151,14 @@ class RunOverviewPage extends StatelessWidget {
           const PageTitle('Practice', margin: MarginNote('so far')),
           const Heading('This run so far', highlight: NotebookPalette.pink),
           PageRow(child: HandText('round ${o.round} · ${stats(o.total)}', key: const Key('run-total'))),
+          PencilLine('practising: ${o.focus}', key: const Key('run-focus')),
           const BlankLine(),
-          const PencilLine('scripts: circle "more" for more of one'),
-          for (final s in o.scripts)
-            _TallyRow(
-              tally: s,
-              moreKey: Key('more-script-${s.scriptId}'),
-              onMore: () => vm.moreOfScript(s.scriptId!, !s.more),
-            ),
+          for (final s in o.scripts) _TallyRow(key: Key('tally-script-${s.scriptId}'), tally: s),
         ];
         final right = <Widget>[
           const Heading('Kinds of cards', highlight: NotebookPalette.blue),
-          for (final k in o.kinds)
-            _TallyRow(
-              tally: k,
-              moreKey: Key('more-kind-${k.kind!.jsonName}'),
-              onMore: () => vm.moreOfKind(k.kind!, !k.more),
-            ),
-          const PencilLine('due reviews still come first; new letters wait for the ones you are learning'),
+          for (final k in o.kinds) _TallyRow(key: Key('tally-kind-${k.kind!.name}'), tally: k),
+          const PencilLine('for only letters, only words or a quick review, tap a note on the top edge'),
           const BlankLine(),
           _BackToCard(onLeaf: onLeaf),
         ];
@@ -185,13 +173,11 @@ class RunOverviewPage extends StatelessWidget {
 }
 
 /// One tally row: the label (in its script's font for a script), its
-/// numbers in pencil, and a "more" to circle at the end.
+/// numbers in pencil.
 class _TallyRow extends StatelessWidget implements RuledRow {
-  const _TallyRow({required this.tally, required this.moreKey, required this.onMore});
+  const _TallyRow({super.key, required this.tally});
 
   final RunTallyView tally;
-  final Key moreKey;
-  final VoidCallback onMore;
 
   @override
   Widget build(BuildContext context) {
@@ -204,14 +190,6 @@ class _TallyRow extends StatelessWidget implements RuledRow {
       maxLines: 1,
       softWrap: false,
       overflow: TextOverflow.fade,
-    );
-    final more = Circled(
-      key: moreKey,
-      seed: 'more-${tally.label}',
-      selected: tally.more,
-      semanticLabel: 'more ${tally.label}',
-      onSelected: onMore,
-      child: Text('more', style: HandStyles.small(m, color: NotebookPalette.ink)),
     );
     return PageRow(
       child: LayoutBuilder(
@@ -238,7 +216,6 @@ class _TallyRow extends StatelessWidget implements RuledRow {
                           ),
                   ),
                 ),
-                more,
               ],
             ),
           );

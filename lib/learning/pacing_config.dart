@@ -80,9 +80,10 @@ class PacingConfig {
     this.placedGoodScore = 0.85,
     this.placedMaxDueDays = 2,
     this.silentProbeAfter = 2,
-    this.preferredScriptTurns = 2,
-    this.preferredWordShare = 0.6,
-    this.preferredReviewShare = 0.35,
+    this.catchUpAfter = const Duration(days: 1),
+    this.catchUpEvery = 5,
+    this.recheckGap = 3,
+    this.reviewRoundCards = 10,
     this.setAsideAfterFails = 3,
     this.handOpensAfter = 8,
     this.handGap = 3,
@@ -305,17 +306,18 @@ class PacingConfig {
   /// probe for a learner who gave no self-report.
   final int silentProbeAfter;
 
-  // --- Practice preferences ("more of …") ---------------------------------
-  /// Turns a preferred script gets in each rotation of the active scripts
-  /// (others get one), and its weight for new-item slots.
-  final int preferredScriptTurns;
+  // --- Practice modes and early cards --------------------------------------
+  /// In "letters" and "words", a review of the other kind that has been due
+  /// for [catchUpAfter] comes in, at most one card in [catchUpEvery].
+  final Duration catchUpAfter;
+  final int catchUpEvery;
 
-  /// Word share when the learner asks for more words (cap).
-  final double preferredWordShare;
+  /// Cards before a known item missed ahead of its due date is asked again;
+  /// only a second miss counts against its schedule.
+  final int recheckGap;
 
-  /// Share of review cards (due and early) up to which "more reviews" mixes
-  /// early reviews of the weakest items in ahead of new items and words.
-  final double preferredReviewShare;
+  /// Cards of a quick review.
+  final int reviewRoundCards;
 
   /// First batch size (the adaptive batch starts here).
   int newItemsPerSession(LearnerProfile profile) =>

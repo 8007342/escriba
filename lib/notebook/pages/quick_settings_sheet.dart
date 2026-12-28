@@ -19,6 +19,7 @@ class QuickSettingsSheet extends StatelessWidget {
       builder: (context, _) {
         final m = RulesScope.of(context);
         final q = vm.quickSettings;
+        final focus = vm.focus;
         return RuledPage(
           key: const Key('quick-settings-sheet'),
           children: [
@@ -35,64 +36,72 @@ class QuickSettingsSheet extends StatelessWidget {
                 ],
               ),
             ),
-            PageRow(
-              child: Wrap(
-                spacing: m.lineSpacing * 0.45,
-                runSpacing: 4,
-                children: [
-                  for (final mix in PracticeMix.values)
-                    if (vm.canMix(mix))
-                      Highlighter(
-                        seed: mix.name,
-                        color: switch (mix) {
-                          PracticeMix.character => NotebookPalette.yellow,
-                          PracticeMix.word => NotebookPalette.lime,
-                          PracticeMix.translate => NotebookPalette.blue,
-                        },
-                        child: ScribbleButton(
-                          key: Key('quick-mix-${mix.name}'),
-                          label: switch (mix) {
-                            PracticeMix.character => '+ letter',
-                            PracticeMix.word => '+ word',
-                            PracticeMix.translate => 'across languages',
-                          },
-                          arrow: false,
-                          onPressed: () {
-                            vm.mixNext(mix);
+            if (focus.offersModes)
+              _touchRow(m, 'practise:', [
+                for (final mode in PracticeMode.values)
+                  Circled(
+                    key: Key('quick-mode-${mode.name}'),
+                    selected: mode == focus.mode,
+                    seed: 'mode-${mode.name}',
+                    touchHeight: _touchHeight(m),
+                    semanticLabel: 'practise ${mode.name}${focus.closed[mode] == null ? '' : ', ${focus.closed[mode]}'}',
+                    onSelected: focus.closed.containsKey(mode)
+                        ? null
+                        : () {
+                            vm.setMode(mode);
                             onClose();
                           },
-                        ),
-                      ),
-                ],
+                    child: focus.closed[mode] == null
+                        ? Text(mode.name, style: HandStyles.body(m))
+                        : Text('${mode.name}: ${focus.closed[mode]}', style: HandStyles.small(m)),
+                  ),
+              ]),
+            _touchRow(m, 'languages:', [
+              Circled(
+                key: const Key('quick-scope-all'),
+                selected: focus.allLanguages,
+                seed: 'scope-all',
+                touchHeight: _touchHeight(m),
+                semanticLabel: 'all languages',
+                onSelected: vm.allLanguages,
+                child: Text('all', style: HandStyles.body(m)),
               ),
-            ),
-            if (q.scripts.length > 1) ...[
+              if (focus.languages.length > 1)
+                for (final l in focus.languages)
+                  Circled(
+                    key: Key('quick-scope-${l.id}'),
+                    selected: l.on,
+                    seed: 'scope-${l.id}',
+                    touchHeight: _touchHeight(m),
+                    semanticLabel: l.name,
+                    onSelected: () => vm.toggleLanguage(l.id),
+                    child: Text(l.name, style: HandStyles.body(m)),
+                  )
+              else
+                Text(
+                  '${focus.languages.map((l) => l.name).join()} (add more on the Languages page)',
+                  style: HandStyles.small(m),
+                ),
+            ]),
+            if (vm.canGoAcross)
               PageRow(
-                child: Wrap(
-                  spacing: m.lineSpacing * 0.35,
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  children: [
-                    Circled(
-                      key: const Key('quick-pin-all'),
-                      selected: q.pinnedScriptId == null,
-                      seed: 'pin-all',
-                      semanticLabel: 'all scripts',
-                      onSelected: () => vm.pinScript(null),
-                      child: Text('mix', style: HandStyles.body(m)),
+                child: Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Highlighter(
+                    seed: 'translate',
+                    color: NotebookPalette.blue,
+                    child: ScribbleButton(
+                      key: const Key('quick-across'),
+                      label: 'this word in another language',
+                      arrow: false,
+                      onPressed: () {
+                        vm.goAcross();
+                        onClose();
+                      },
                     ),
-                    for (final s in q.scripts)
-                      Circled(
-                        key: Key('quick-pin-${s.id}'),
-                        selected: q.pinnedScriptId == s.id,
-                        seed: 'pin-${s.id}',
-                        semanticLabel: 'pin ${s.name}',
-                        onSelected: () => vm.pinScript(q.pinnedScriptId == s.id ? null : s.id),
-                        child: Text(s.name, style: HandStyles.body(m)),
-                      ),
-                  ],
+                  ),
                 ),
               ),
-            ],
             _choiceRow<WritingSize>(
               m: m,
               label: 'size:',
@@ -183,6 +192,19 @@ class QuickSettingsSheet extends StatelessWidget {
       },
     );
   }
+
+  /// Whole rules, at least a fingertip tall.
+  static double _touchHeight(RuleMetrics m) => (44 / m.lineSpacing).ceil() * m.lineSpacing;
+
+  /// [label] is left out where the choices would not fit beside it.
+  Widget _touchRow(RuleMetrics m, String? label, List<Widget> choices) => PageRow(
+    child: LayoutBuilder(
+      builder: (context, c) => Wrap(
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [if (label != null && c.maxWidth > m.lineSpacing * 14) Text(label, style: HandStyles.small(m)), ...choices],
+      ),
+    ),
+  );
 
   Widget _choiceRow<T>({
     required RuleMetrics m,

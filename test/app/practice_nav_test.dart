@@ -1,13 +1,11 @@
-// Practice bookmarks: the top and bottom sticky notes turn to the run's
-// first page ("start"), the run so far ("so far") and back to the active
+// Practice bookmarks: the bottom sticky notes turn to the run's first
+// page ("start"), the run so far ("so far") and back to the active
 // card ("now") (notepad-shell "Practice bookmarks"; practice-session "Run
 // start page", "Run overview and preferences").
 import 'package:escriba/app/mock_view_models.dart';
 import 'package:escriba/app/practice_controller.dart';
 import 'package:escriba/app/section.dart';
-import 'package:escriba/app/services.dart';
 import 'package:escriba/app/view_models.dart';
-import 'package:escriba/learning/learning.dart' as learning;
 import 'package:escriba/notebook/notebook.dart';
 import 'package:flutter/widgets.dart' hide Baseline;
 import 'package:flutter_test/flutter_test.dart';
@@ -47,7 +45,7 @@ void main() {
         expect(r.left, greaterThanOrEqualTo(0), reason: id);
         expect(r.right, lessThanOrEqualTo(size.width), reason: id);
       }
-      // The top notes do not overlap each other.
+      // The notes do not overlap each other.
       final a = tester.getRect(find.byKey(const Key('tab-practice-start')));
       final b = tester.getRect(find.byKey(const Key('tab-practice-sofar')));
       expect(a.right, lessThan(b.left));
@@ -66,8 +64,8 @@ void main() {
       await tapTab(tester, 'tab-practice-sofar');
       expect(tester.takeException(), isNull);
       expect(find.byKey(const Key('run-overview')), findsOneWidget);
-      expect(find.byKey(const Key('more-script-cyrl')), findsOneWidget);
-      expect(find.byKey(const Key('more-kind-words')), findsOneWidget);
+      expect(find.byKey(const Key('tally-script-cyrl')), findsOneWidget);
+      expect(find.byKey(const Key('tally-kind-words')), findsOneWidget);
 
       await tapTab(tester, 'tab-practice-now');
       expect(tester.takeException(), isNull);
@@ -87,18 +85,6 @@ void main() {
     await tapTab(tester, 'tab-practice-sofar');
     await tapTab(tester, 'tab-practice');
     expect(find.byKey(const Key('slot-target')), findsOneWidget);
-  });
-
-  testWidgets('the overview circles "more" for a script and a kind of card', (tester) async {
-    final vms = await pumpApp(tester, const Size(1280, 720));
-    await tapTab(tester, 'tab-practice-sofar');
-    await tester.tap(find.byKey(const Key('more-script-arab')));
-    await tester.tap(find.byKey(const Key('more-kind-reviews')));
-    await tester.pump(const Duration(milliseconds: 500));
-    final o = vms.practice.runOverview;
-    expect(o.scripts.firstWhere((s) => s.scriptId == 'arab').more, isTrue);
-    expect(o.kinds.firstWhere((k) => k.kind == CardKind.reviews).more, isTrue);
-    expect(find.bySemanticsIdentifier('more-script-arab'), findsOneWidget);
   });
 
   for (final size in [const Size(1280, 720), const Size(390, 844)]) {
@@ -150,7 +136,7 @@ void main() {
       s.dispose();
     });
 
-    testWidgets('"more of" is stored per profile and reaches the planner; start over begins a new run', (tester) async {
+    testWidgets('start over begins a new run; what is practised outlives it', (tester) async {
       final s = await testServices(grader: FakeGrader(), profile: calibratedProfile(targets: ['cyrl', 'arab']));
       final vms = await pumpReal(tester, const Size(1280, 720), s);
       final c = vms.practice as PracticeController;
@@ -160,16 +146,7 @@ void main() {
       await tester.pump();
       await tapTab(tester, 'tab-practice-sofar');
       expect(find.text('round 1 · 3 cards · 100% right · 0.8× the time'), findsOneWidget);
-      await tester.tap(find.byKey(const Key('more-script-arab')));
-      await tester.tap(find.byKey(const Key('more-kind-words')));
-      await tester.pump(const Duration(milliseconds: 500));
-      expect(s.practicePreferences.scripts, {'arab'});
-      expect(s.practicePreferences.kinds, {learning.CardKind.words});
-      final stored = learning.PracticePreferences.fromJson(await s.repo.pref(PrefKeys.practicePreferences));
-      expect(stored, s.practicePreferences);
-      // A new start reads them back.
-      final again = await testServices(repo: s.repo);
-      expect(again.practicePreferences, s.practicePreferences);
+      c.toggleLanguage('arab');
 
       await tapTab(tester, 'tab-practice-start');
       expect(c.runSettings.cards, 3);
@@ -179,9 +156,9 @@ void main() {
       expect(c.runSettings.cards, 0);
       expect(c.done, 0);
       expect(c.plannerCard, isNotNull);
-      expect(s.practicePreferences.scripts, {'arab'}, reason: 'preferences outlive a restart');
+      expect(c.plannerCard!.script, 'arab');
+      expect(s.practiceFocus.scripts, {'arab'});
       s.dispose();
-      again.dispose();
     });
   });
 }

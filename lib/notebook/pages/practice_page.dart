@@ -1752,9 +1752,12 @@ class _RoundEndPage extends StatelessWidget {
       const PageTitle('Practice', margin: MarginNote('well done!')),
       const Heading('Round done', highlight: NotebookPalette.lime),
       PencilLine('${view.cards} cards written', key: const Key('round-cards')),
-      if (view.learned > 0) PencilLine('${view.learned} new letters learned'),
+      if (view.learned > 0) ...[
+        PencilLine('${view.learned} new letter${view.learned == 1 ? '' : 's'} learned'),
+        PageRow(child: _LearnedGlyphs(view.learnedGlyphs)),
+      ],
       if (view.words > 0) PencilLine('${view.words} words written'),
-      if (view.note != null) PencilLine(view.note!),
+      if (view.waiting.isNotEmpty) PencilLine('also waiting: ${view.waiting.join(' · ')}', key: const Key('round-waiting')),
     ];
     final more = <Widget>[
       const BlankLine(),
@@ -1772,6 +1775,33 @@ class _RoundEndPage extends StatelessWidget {
       PageSide.right => RuledPage(key: const Key('round-end'), children: more),
       PageSide.single => RuledPage(key: const Key('round-end'), children: [...summary, ...more]),
     };
+  }
+}
+
+/// The letters learned this round, written out under a highlighter stroke.
+class _LearnedGlyphs extends StatelessWidget {
+  const _LearnedGlyphs(this.glyphs);
+
+  final List<(String, String)> glyphs;
+
+  @override
+  Widget build(BuildContext context) {
+    final m = RulesScope.of(context);
+    return Align(
+      alignment: AlignmentDirectional.centerStart,
+      child: Wrap(
+        key: const Key('round-learned'),
+        spacing: m.lineSpacing * 0.3,
+        children: [
+          for (final (glyph, script) in glyphs)
+            Highlighter(
+              seed: 'learned-$glyph',
+              color: NotebookPalette.lime,
+              child: HandText(glyph, scriptCode: script, maxLines: 1),
+            ),
+        ],
+      ),
+    );
   }
 }
 

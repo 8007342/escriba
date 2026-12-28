@@ -71,6 +71,10 @@ class ItemState {
   ///
   /// The stored record is flagged for the recall-accuracy gate when it is
   /// a recall of an item that was already acquired (a review) or a [probe].
+  ///
+  /// Without [schedule] (extra practice before a review is due) the main card
+  /// stays exactly as it is, and so does a facet card that is not due either;
+  /// everything else is recorded.
   ItemState record(AttemptRecord r,
       {required ReviewScheduler scheduler,
       PacingConfig config = const PacingConfig(),
@@ -78,6 +82,7 @@ class ItemState {
       bool probe = false,
       bool quick = false,
       bool cruising = false,
+      bool schedule = true,
       String facet = 'form'}) {
     var rec = r.level == Assistance.recall &&
             (probe || progress.state.isAcquiredOrBetter)
@@ -88,10 +93,12 @@ class ItemState {
     if (ReviewScheduler.feedsFsrs(r)) {
       final tentative = stepMastery(progress, rec, config: config, rungSkip: rungSkip, quick: quick, cruising: cruising);
       if (tentative.state.isAcquiredOrBetter) {
-        newCard = scheduler.review(card ?? scheduler.newCard(key, r.at), r);
-        final priorFacet = newFacets[facet] ?? scheduler.newCard('$key:$facet', r.at);
-        newFacets[facet] = scheduler.review(priorFacet, r);
-        rec = rec.withInterval(intervalDays(newCard));
+        if (schedule || card == null) newCard = scheduler.review(card ?? scheduler.newCard(key, r.at), r);
+        final priorFacet = newFacets[facet];
+        if (schedule || (priorFacet == null ? r.legible : isFacetDue(facet, r.at))) {
+          newFacets[facet] = scheduler.review(priorFacet ?? scheduler.newCard('$key:$facet', r.at), r);
+        }
+        rec = rec.withInterval(intervalDays(newCard!));
       }
     }
     final p = stepMastery(progress, rec, config: config, rungSkip: rungSkip, quick: quick, cruising: cruising);

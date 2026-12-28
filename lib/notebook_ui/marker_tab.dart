@@ -26,7 +26,11 @@ class MarkerTab extends StatelessWidget {
     this.labelSize = 18,
     this.seed = 'tab',
     this.underlap = 0,
+    this.faint = false,
   });
+
+  /// Nothing behind it yet: the note is pale and its label in pencil.
+  final bool faint;
 
   final Color color;
   final String? label;
@@ -51,7 +55,7 @@ class MarkerTab extends StatelessWidget {
       fontWeight: FontWeight.w700,
       fontSize: labelSize,
       height: 1,
-      color: NotebookPalette.ink.withValues(alpha: active ? 1 : 0.9),
+      color: faint ? NotebookPalette.pencil : NotebookPalette.ink.withValues(alpha: active ? 1 : 0.9),
     );
     Widget? text;
     if (label != null) {
@@ -61,7 +65,7 @@ class MarkerTab extends StatelessWidget {
       }
     }
     final tab = CustomPaint(
-      painter: _TabPainter(color: color, edge: edge, active: active, seed: stableSeed(seed)),
+      painter: _TabPainter(color: faint ? Color.lerp(color, const Color(0xFFE8E2D6), 0.6)! : color, edge: edge, active: active, seed: stableSeed(seed)),
       child: Padding(
         padding: _labelPadding(),
         child: Center(
@@ -69,7 +73,7 @@ class MarkerTab extends StatelessWidget {
         ),
       ),
     );
-    if (onTap == null) return IgnorePointer(child: tab);
+    if (onTap == null) return ExcludeSemantics(child: IgnorePointer(child: tab));
     return Semantics(
       identifier: semanticsIdOf(key),
       button: true,

@@ -83,9 +83,10 @@ abstract final class PrefKeys {
   /// In-attempt inter-stroke gaps (ms) per `script|group`, for ĝ.
   static const inkGaps = 'inkGaps';
 
-  /// "More of …" choices of the practice run overview
-  /// (`PracticePreferences`: scripts and kinds of card).
-  static const practicePreferences = 'practicePreferences';
+  /// What the learner practises now (`PracticeFocus`: a mode and some of
+  /// the selected languages). The older `practicePreferences` is not read
+  /// any more: "more words" never meant "words only".
+  static const practiceFocus = 'practiceFocus';
 
   /// Strictly local personal-hand prototype bank (never uploaded).
   static const localHandBank = 'localHandBank';
@@ -326,9 +327,8 @@ class AppServices extends ChangeNotifier {
   /// for a script the learner has not been placed in.
   Map<String, learning.ScriptProficiency> proficiency = {};
 
-  /// What the learner asked for more of (empty when never set: older
-  /// databases load unchanged).
-  learning.PracticePreferences practicePreferences = learning.PracticePreferences.none;
+  /// What the learner practises now (everything when never set).
+  learning.PracticeFocus practiceFocus = learning.PracticeFocus.everything;
 
   /// Set by Settings ("measure again"); Practice shows calibration.
   bool recalibrationRequested = false;
@@ -386,7 +386,7 @@ class AppServices extends ChangeNotifier {
         for (final e in prof.entries)
           if (e.value is Map) '${e.key}': learning.ScriptProficiency.fromJson(Map<String, dynamic>.from(e.value as Map)),
     };
-    practicePreferences = learning.PracticePreferences.fromJson(await repo.pref(PrefKeys.practicePreferences));
+    practiceFocus = learning.PracticeFocus.fromJson(await repo.pref(PrefKeys.practiceFocus));
     _gaps.clear();
     final gaps = await repo.pref(PrefKeys.inkGaps);
     if (gaps is Map) {
@@ -508,10 +508,10 @@ class AppServices extends ChangeNotifier {
     await repo.putPref(PrefKeys.proficiency, {for (final e in proficiency.entries) e.key: e.value.toJson()});
   }
 
-  /// Stores the "more of …" choices.
-  Future<void> savePracticePreferences(learning.PracticePreferences p) async {
-    practicePreferences = p;
-    await repo.putPref(PrefKeys.practicePreferences, p.toJson());
+  /// Stores what the learner practises now.
+  Future<void> savePracticeFocus(learning.PracticeFocus f) async {
+    practiceFocus = f;
+    await repo.putPref(PrefKeys.practiceFocus, f.toJson());
   }
 
   /// Selected target scripts that exist in the catalog, in profile order.

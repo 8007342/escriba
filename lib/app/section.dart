@@ -22,23 +22,22 @@ enum Section {
 }
 
 /// The pages of a practice run, in page order: the run's first page (its
-/// settings and "start over"), the run so far (with "more of …"), and the
-/// active card. While Practice is open they are the sticky notes on the
-/// top and bottom edges of the notebook (notepad-shell "Practice
-/// bookmarks"): "start" and "so far" on the top edge, "now" on the bottom.
+/// settings and "start over"), the run so far, and the active card. While
+/// Practice is open they are the sticky notes on the bottom edge of the
+/// notebook; the top edge carries "quick" and the practice modes.
 enum PracticeLeaf {
-  start('start', NotebookPalette.lime, top: true),
-  overview('so far', NotebookPalette.pink, top: true),
-  now('now', NotebookPalette.yellow, top: false);
+  start('start', NotebookPalette.lime, 'start of this run'),
+  overview('so far', NotebookPalette.pink, 'this run so far'),
+  now('now', NotebookPalette.yellow, 'back to the card');
 
-  const PracticeLeaf(this.label, this.color, {required this.top});
+  const PracticeLeaf(this.label, this.color, this.spoken);
 
   /// Handwritten on the sticky note.
   final String label;
   final Color color;
 
-  /// On the top edge (else the bottom edge).
-  final bool top;
+  /// Its accessibility label.
+  final String spoken;
 
   /// Semantics identifier and key of its sticky note.
   String get tabId => 'tab-practice-${this == PracticeLeaf.overview ? 'sofar' : name}';

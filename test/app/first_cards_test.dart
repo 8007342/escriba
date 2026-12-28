@@ -34,11 +34,11 @@ void main() {
   });
 
   for (final script in DefaultSelection.targetScripts) {
-    testWidgets('the first card of $script (pinned) shows without exceptions', (tester) async {
+    testWidgets('the first card of $script alone shows without exceptions', (tester) async {
       final s = await testServices(refFinder: webLoader().find, profile: calibratedProfile());
       final vms = await pumpReal(tester, ipad, s);
       final p = vms.practice as PracticeController;
-      p.pin(script);
+      p.toggleLanguage(script);
       await settle(tester, script);
       expect(p.plannerCard, isNotNull, reason: '$script has a first card');
       expect(p.plannerCard!.script, script);

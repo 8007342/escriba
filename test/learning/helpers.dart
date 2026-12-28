@@ -123,3 +123,10 @@ int maxConsecutiveSameScript(List<Card> cards) {
   }
   return best;
 }
+
+/// [st] with its review due at [due].
+ItemState dueIn(ItemState st, DateTime due) {
+  final j = Map<String, dynamic>.from(st.toJson());
+  j['card'] = {...j['card'] as Map, 'due': due.toUtc().toIso8601String()};
+  return ItemState.fromJson(j);
+}
