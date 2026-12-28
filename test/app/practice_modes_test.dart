@@ -55,7 +55,13 @@ void main() {
       final tappable = find.byWidgetPredicate((w) => w is ScribbleButton || w is MarkArea || w is DogEar);
       expect(tappable, findsWidgets);
       for (final el in tappable.evaluate()) {
-        final r = tester.getRect(find.byWidget(el.widget));
+        var r = tester.getRect(find.byWidget(el.widget));
+        // Only what shows: a long page scrolls under its edge.
+        final view = find.ancestor(of: find.byWidget(el.widget), matching: find.byType(SingleChildScrollView));
+        for (final v in view.evaluate()) {
+          r = r.intersect(tester.getRect(find.byWidget(v.widget)));
+        }
+        if (r.width <= 0 || r.height <= 0) continue;
         for (final e in rects.entries) {
           expect(r.overlaps(e.value), isFalse, reason: '${e.key} ${e.value} covers ${el.widget.key ?? el.widget} $r');
         }
@@ -68,6 +74,8 @@ void main() {
     final s = await _learner();
     final before = {for (final e in s.states.entries) e.key: '${e.value.toJson()}'};
     final pc = (await pumpReal(tester, const Size(390, 844), s)).practice as PracticeController;
+    pc.setMode(PracticeMode.letters);
+    await tester.pump();
     expect(pc.plannerCard!.isWord, isFalse);
     await tester.tap(find.byKey(const Key('practice-mode-words')));
     await tester.pumpAndSettle();
@@ -90,6 +98,8 @@ void main() {
   testWidgets('a card with ink stays; the next one follows the mode', (tester) async {
     final s = await _learner(targets: ['cyrl']);
     final pc = (await pumpReal(tester, const Size(1280, 720), s)).practice as PracticeController;
+    pc.setMode(PracticeMode.letters);
+    await tester.pump();
     final open = pc.plannerCard!;
     await writeStroke(tester, strokeIn(tester, const Key('slot-target')), start: Duration.zero);
     await tester.tap(find.byKey(const Key('practice-mode-words')));

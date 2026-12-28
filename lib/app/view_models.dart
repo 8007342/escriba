@@ -668,9 +668,14 @@ class RunOverviewView {
     required this.scripts,
     required this.kinds,
     this.focus = '',
+    this.hard = 0,
+    this.hardWritten = 0,
   });
 
   final int round;
+
+  /// Hard cards of the run, and how many were legible at the first try.
+  final int hard, hardWritten;
 
   /// What is practised ([FocusView.line]).
   final String focus;

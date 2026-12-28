@@ -152,6 +152,7 @@ class RunOverviewPage extends StatelessWidget {
           const Heading('This run so far', highlight: NotebookPalette.pink),
           PageRow(child: HandText('round ${o.round} · ${stats(o.total)}', key: const Key('run-total'))),
           PencilLine('practising: ${o.focus}', key: const Key('run-focus')),
+          if (o.hard > 0) PencilLine('hard ones: ${o.hardWritten} of ${o.hard}', key: const Key('run-hard')),
           const BlankLine(),
           for (final s in o.scripts) _TallyRow(key: Key('tally-script-${s.scriptId}'), tally: s),
         ];

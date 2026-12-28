@@ -100,6 +100,7 @@ AttemptFeedbackView toneFeedback({
   double? beauty,
   bool unfinished = false,
   double? paceRatio,
+  bool hard = false,
 }) {
   final hints = [
     if (unfinished) const FeedbackNote(unfinishedHint, FeedbackTone.maybe),
@@ -112,7 +113,9 @@ AttemptFeedbackView toneFeedback({
       : excellent
       ? FeedbackTone.excellent
       : FeedbackTone.good;
-  if (clean) {
+  if (clean && hard) {
+    hints.add(const FeedbackNote('that was a hard one', FeedbackTone.excellent));
+  } else if (clean) {
     hints.add(excellent ? const FeedbackNote('lovely shape', FeedbackTone.excellent) : const FeedbackNote('easy to read', FeedbackTone.good));
   }
   return AttemptFeedbackView(
@@ -501,7 +504,10 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
       _round++;
       _newRound();
     }
-    _reviewing = review;
+    if (review != _reviewing) {
+      _reviewing = review;
+      _planner?.startRound(math.max(1, roundCards - _done));
+    }
     if (!review) unawaited(s.savePracticeFocus(s.practiceFocus.withMode(mode)));
     _focusChanged();
   }
@@ -650,6 +656,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
       now: s.clock,
       profile: _learnerProfile,
       focus: _focus,
+      director: _director,
       audioEnabled: !s.ttsMuted,
       confusablesByItem: confusables,
       hands: {for (final t in all) t: ?s.handSpec(t)},
@@ -658,7 +665,11 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     unawaited(_persist(_planner!));
   }
 
+  /// Paces the cards inside a round (none for a child).
+  late final learning.Director? _director = _learnerProfile == learning.LearnerProfile.child ? null : learning.Director();
+
   void _newRound() {
+    _planner?.startRound(roundCards);
     _roundKnown = _acquiredLetters();
     _roundWords = 0;
   }
@@ -1587,6 +1598,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   void revealHint() {
     if (_hintRevealed) return;
     _hintRevealed = true;
+    _planner?.noteHint();
     notifyListeners();
   }
 
@@ -2110,6 +2122,8 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
       final now = s.clock();
       final duration = writingTime(ink);
       final retry = _detector.retry || _firstRecorded;
+      final hard = !retry && !_modelRevealed && !_hintRevealed && planner.openIsHard;
+      if (retry) planner.noteRetry(legible: a.legible);
       final expected = _firstExpected ?? _expectedFor(c, planner);
       final ratio = expected == null || expected.inMicroseconds <= 0
           ? null
@@ -2128,6 +2142,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         beauty: a.beauty,
         unfinished: commit.unfinished,
         paceRatio: ratio,
+        hard: hard,
       ).withHighlight(highlightView(a, gradingStrokes(ink), item?.glyph ?? word!.text));
       E2e.log(
         'attempt graded legible=${a.legible} ${c.script}:${c.itemId} reason=${commit.reason.name}${retry ? ' retry' : ''}',
@@ -2161,6 +2176,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         if (c.hand != null) 'hand': c.hand,
         if (c.reads != null) 'reads': c.reads,
         if (!retry && planner.isEarly) 'early': true,
+        if (!retry) 'phase': ?planner.openPhase?.name,
         'otherHand': ?otherHand,
         'kinematics': {
           if (kin.initiationLatencyMs != null) 'initiationLatencyMs': kin.initiationLatencyMs,
@@ -2199,7 +2215,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
           // during that write starts a retry on this same card.
           _firstExpected = exp;
           _firstRecorded = true;
-          _log(c, legible: a.legible, ratio: ratio);
+          _log(c, legible: a.legible, ratio: ratio, hard: hard);
           _done++;
           if (c.isWord) _roundWords++;
           if (a.legible && ratio != null) {
@@ -2387,7 +2403,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
 
   // ------------------------------------------------------------ the run
 
-  void _log(learning.Card c, {bool? legible, double? ratio}) => _runLog.add(
+  void _log(learning.Card c, {bool? legible, double? ratio, bool hard = false}) => _runLog.add(
     _RunEntry(
       script: c.script,
       word: c.isWord,
@@ -2395,6 +2411,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
       fresh: c.isNew,
       legible: legible,
       ratio: ratio,
+      hard: hard,
     ),
   );
 
@@ -2462,6 +2479,8 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     return RunOverviewView(
       round: _round,
       focus: focus.line,
+      hard: _runLog.where((e) => e.hard).length,
+      hardWritten: _runLog.where((e) => e.hard && e.legible == true).length,
       total: _tally('all cards', _runLog),
       scripts: [
         for (final t in _runScripts)
@@ -2601,8 +2620,10 @@ class _RunEntry {
     required this.fresh,
     this.legible,
     this.ratio,
+    this.hard = false,
   });
 
+  final bool hard;
   final String script;
   final bool word;
   final bool review;

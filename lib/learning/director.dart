@@ -18,7 +18,7 @@ class DirectorConfig {
     this.tenseFrom = 0.30,
     this.strainedFrom = 0.60,
     this.opening = 2,
-    this.closing = 2,
+    this.closing = 1,
     this.build = 5,
     this.buildFrom = 0.90,
     this.buildAgainFrom = 0.87,
@@ -144,7 +144,7 @@ class Director {
         _to(DirectorPhase.relief, min: strained ? 2 : 1);
       }
     }
-    if (strained && _phase != DirectorPhase.relief && !_gentle) _to(DirectorPhase.relief, min: 2);
+    if (strained && _phase != DirectorPhase.relief) _to(DirectorPhase.relief, min: _gentle ? 1 : 2);
     if (_phase == DirectorPhase.relief && _inPhase >= _reliefMin && (calm || _inPhase >= c.reliefMax)) {
       if (!calm) _gentle = true;
       _to(DirectorPhase.build, from: c.buildFrom);

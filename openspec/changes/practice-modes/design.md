@@ -497,3 +497,27 @@ Both changes edit `session_planner.dart` and `pacing_config.dart`. This one remo
 - **Moving `start` and `so far` to the bottom** changes a habit and every screenshot. If the user prefers them on top, six stickers of 50 px fit the phone only without `mix`, and then leaving a mode means tapping it again.
 - **Languages outside a focus can wait a long time.** By choice (D2 rule 3). The round-end note is the only guard.
 - **One user.** Nothing here is measured on people. The numbers are starting values.
+
+## D16. As built: what the real planner changed (2026-12-28)
+
+The Lua run (R§7) picked from an unlimited pool. In the real planner on the Arabic and Cyrillic decks (`test/learning/director_sim_test.dart`, simulated learners, 6 seeds of 50 counted rounds each) the first version did worse than no director for the two weaker learners. What was changed, and is now the rule where it differs from D7 to D9:
+
+1. **Slow means slow for this learner** (D7): more than 1.5 times both the expected time and the median of their last 20 legible answers. A slow hand otherwise never became calm, and got relief without end.
+2. **The estimate follows the learner**: the chance of an unaided card is multiplied by a running hit rate (0.75 to 1.05), and a word is no surer than its letters together.
+3. **What is due, and the last steps of a letter being learned, are always allowed in a build while calm.** Holding them for the peak cost new letters.
+4. **Relief shows the model** when the hit rate is under 0.95: from memory, such a learner slips on letters they know as well. A due review is never spent on this. Relief is also given in a gentle round.
+5. **One closing card, not two.** Two cost about a fifth of the words learned.
+6. **Stretch order**: look-alike pair, longest new word, then (only with nothing left to learn) a known word asked another way, then a speed strip.
+7. Only relief may leave the chosen mode, and only while strained.
+8. "that was a hard one" needs a look-alike pair or a chance of 0.85 or less: a long word that is easy for an expert is not called hard. It is an ordinary excellent note, not an extra star.
+
+| Simulated learner | Director | Legible first attempts | Rounds with 3 or more misses in a row | Hard card right after two misses | Hard cards | New letters | Items acquired |
+|---|---|---|---|---|---|---|---|
+| struggling | off | 83.7% | 8.7% | 71 of 190 | 25.4% | 182 | 395 |
+| | on | 85.0% | 4.0% | 6 of 173 | 31.2% | 186 | 356 |
+| middle | off | 89.6% | 3.0% | 39 of 102 | 17.5% | 252 | 1305 |
+| | on | 90.1% | 2.3% | 0 of 97 | 24.0% | 241 | 1258 |
+| expert | off | 94.7% | 0.7% | 7 of 25 | 3.1% | 395 | 489 |
+| | on | 91.4% | 1.3% | 1 of 47 | 21.7% | 390 | 453 |
+
+The gain is real but much smaller than the Lua run suggested, since the planner already backs off after misses; the price is 4% to 10% fewer items acquired in the same number of cards. The bars of D15.4 were replaced by the ones in the test. All of this is about made-up learners.
