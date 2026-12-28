@@ -1,4 +1,4 @@
-/// The Practice page's view model over the engines: calibration, session
+/// The Practice page's view model over the engines: session
 /// planning, prompt cards, grading, feedback and persistence.
 library;
 
@@ -25,15 +25,6 @@ import 'practice_variety.dart';
 import 'script_info.dart';
 import 'services.dart';
 import 'view_models.dart';
-
-/// Familiar letters timed by the calibration task (copied, one per slot).
-const calibrationLetters = ['a', 'n', 'd', 'm', 'e', 's'];
-
-/// Sanity check for a calibration run: one familiar letter slower than the
-/// cap is dropped; letters per minute is clamped to the plausible range.
-({Duration maxLetterTime, double minLpm, double maxLpm}) calibrationLimits({required bool child}) => child
-    ? (maxLetterTime: const Duration(seconds: 15), minLpm: 3, maxLpm: 60)
-    : (maxLetterTime: const Duration(seconds: 8), minLpm: 10, maxLpm: 120);
 
 /// Short red-pen notes for grader feedback keys.
 String hintFor(String key, {String? confusedWith}) => switch (key) {
@@ -268,33 +259,6 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     _advance();
     notifyListeners();
   }
-  @override
-  bool get canNotKnow {
-    final c = _card;
-    return c != null && c.isProbe && _feedback == null && !_busy && !_firstRecorded;
-  }
-
-  @override
-  void dontKnow() {
-    final c = _card, planner = _planner;
-    if (!canNotKnow || c == null || planner == null) return;
-    E2e.log('card not known ${c.itemId}');
-    planner.recordOutcome(learning.AttemptOutcome(
-      itemId: c.itemId,
-      script: c.script,
-      level: c.assistance,
-      legible: false,
-      shapeScore: 0,
-      duration: const Duration(seconds: 1),
-      at: s.clock(),
-      skipped: true,
-    ));
-    _done++;
-    _log(c);
-    unawaited(_persist(planner));
-    _advance();
-    notifyListeners();
-  }
 
   // ------------------------------------------------------------ two hands
 
@@ -422,10 +386,6 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   int _done = 0;
   late String _signature;
 
-  // Placement self-report (fresh, wiped or anonymous profile).
-  bool _placing = false;
-  final Map<String, learning.SelfReport?> _choices = {};
-
   // Rounds: after [roundCards] cards the page offers "another round".
   RoundEndView? _roundEnd;
   Set<String> _roundKnown = {};
@@ -439,12 +399,9 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   /// False while the learner looks at another page: automatic checks wait.
   bool _cardShown = true;
 
-  final List<learning.CalibrationSample> _calSamples = [];
-  int _calIndex = 0;
-
   // ------------------------------------------------------------ lifecycle
 
-  String _sig() => [...s.targets, s.profile.knownLanguages.join(','), '${s.baseline != null}', for (final t in s.targets) s.handChoice(t).name].join('|');
+  String _sig() => ['${s.erasures}', ...s.targets, s.profile.knownLanguages.join(','), for (final t in s.targets) s.handChoice(t).name].join('|');
 
   // A service notification (including noteInput on the first stroke) must
   // never undo automatic palm rejection. Only an explicit toggle may do so.
@@ -473,7 +430,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
       ..auto = s.autoCheck
       ..pace = s.checkPace;
     final sig = _sig();
-    if (sig != _signature || (s.needsCalibration && calibration == null)) {
+    if (sig != _signature) {
       _signature = sig;
       _start();
     }
@@ -615,12 +572,9 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     if (_assessment != null) next();
   }
 
-
   void _start() {
     _mixSeen.clear();
     _requestedCard = null;
-    _calSamples.clear();
-    _calIndex = 0;
     _done = 0;
     _round = 1;
     _runLog.clear();
@@ -628,12 +582,6 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     _reviewing = false;
     _clearCard();
     _planner = null;
-    _placing = false;
-    if (s.needsCalibration) {
-      _target.startAttempt(presentedAt: s.clock());
-      E2e.log('calibration shown letters=${calibrationLetters.length}');
-      return;
-    }
     // Someone who understands a language in these letters can write them: no
     // question, a short probe finds out. Children start guided everywhere.
     final guided = config.startsGuided(_learnerProfile);
@@ -645,17 +593,10 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     }
     final unplaced = s.unplacedTargets;
     if (unplaced.isNotEmpty) {
-      if (guided || s.profile.settings['askPlacement'] != true) {
-        // Begin with guided writing. Speed and stroke accuracy drive promotion.
-        unawaited(s.saveProficiency([
-          for (final t in unplaced) learning.ScriptProficiency.fromReport(t, learning.SelfReport.never),
-        ]));
-      } else {
-        _placing = true;
-        _choices.removeWhere((k, _) => !unplaced.contains(k));
-        E2e.log('placement shown scripts=${unplaced.join(',')}');
-        return;
-      }
+      // Guided writing first; how the letters are written tells the rest.
+      unawaited(s.saveProficiency([
+        for (final t in unplaced) learning.ScriptProficiency.fromReport(t, learning.SelfReport.never),
+      ]));
     }
     _newPlanner();
     _advance();
@@ -679,7 +620,8 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
       proficiency: s.proficiency,
       states: s.states,
       targets: all,
-      baseline: s.baseline ?? fallbackBaseline,
+      baseline: _reads ? s.plainBaseline : s.baseline,
+      reader: _reads ? s.handReader : null,
       config: config,
       now: s.clock,
       profile: _learnerProfile,
@@ -692,6 +634,14 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     midRound ? _planner!.startRound(math.max(1, roundCards - _done)) : _newRound();
     unawaited(_persist(_planner!));
   }
+
+  /// The app reads the learner's hand to choose letters and their pace. For
+  /// a child it only learns the pace.
+  bool get _reads => _learnerProfile != learning.LearnerProfile.child;
+
+  /// How long a hidden letter waits for the pen before its model fades in.
+  @override
+  Duration get hintAfter => s.handReader.patience;
 
   /// Paces the cards inside a round (none for a child).
   late final learning.Director? _director = _learnerProfile == learning.LearnerProfile.child ? null : learning.Director();
@@ -720,26 +670,10 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         for (final sc in scripts) ?p.proficiency[sc],
       ]);
     }
+    await s.saveHandReader();
   }
 
-  // ------------------------------------------------------------ placement and rounds
-
-  @override
-  PlacementView? get placement {
-    if (!_placing || s.needsCalibration) return null;
-    return PlacementView(
-      scripts: [
-        for (final t in s.unplacedTargets)
-          PlacementScriptView(
-            id: t,
-            name: _scriptName(t),
-            sample: s.itemsFor(t).take(3).map((i) => s.catalog.item(i.id)?.glyph ?? '').join(),
-            scriptCode: ScriptInfo.of(t).iso,
-            choice: _choices[t],
-          ),
-      ],
-    );
-  }
+  // ------------------------------------------------------------ rounds
 
   String _scriptName(String scriptId) {
     final script = s.catalog.trackOrScript(scriptId);
@@ -761,25 +695,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   bool get _english => s.understood.contains('en');
 
   @override
-  void choosePlacement(String scriptId, learning.SelfReport? choice) {
-    _choices[scriptId] = choice;
-    notifyListeners();
-  }
-
-  @override
-  void startPractice() {
-    if (!_placing) return;
-    final records = [for (final t in s.unplacedTargets) learning.ScriptProficiency.fromReport(t, _choices[t])];
-    E2e.log('placement chosen ${[for (final r in records) '${r.script}=${r.selfReport?.jsonName ?? 'none'}'].join(' ')}');
-    _placing = false;
-    s.saveProficiency(records).then((_) {
-      _start();
-      notifyListeners();
-    });
-  }
-
-  @override
-  RoundEndView? get roundEnd => calibration == null && placement == null ? _roundEnd : null;
+  RoundEndView? get roundEnd => _roundEnd;
 
   void _endRound() {
     _clearCard();
@@ -846,18 +762,20 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   }
 
   /// Tests: records [c] as written (legible or not) at a quick pace and
-  /// moves on, as a checked attempt followed by "next" would.
+  /// moves on, as a checked attempt followed by "next" would. [waited]: the
+  /// hidden model had faded in before the pen came down.
   @visibleForTesting
-  void recordForTest(learning.Card c, {required bool legible}) {
+  void recordForTest(learning.Card c, {required bool legible, bool waited = false}) {
     final planner = _planner!;
     planner.recordOutcome(learning.AttemptOutcome(
       itemId: c.itemId,
       script: c.script,
-      level: c.assistance,
+      level: waited ? learning.Assistance.trace : c.assistance,
       legible: legible,
       shapeScore: 0.9,
       duration: const Duration(milliseconds: 800),
       at: s.clock(),
+      initiationLatencyMs: waited ? 3500 : 500,
     ));
     unawaited(_persist(planner));
     _log(c, legible: legible, ratio: 0.8);
@@ -1555,62 +1473,10 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   // ------------------------------------------------------------ interface
 
   @override
-  CalibrationView? get calibration => s.needsCalibration
-      ? CalibrationView(
-          letter: calibrationLetters[_calIndex.clamp(0, calibrationLetters.length - 1)],
-          index: _calIndex,
-          total: calibrationLetters.length,
-        )
-      : null;
-
-  @override
-  void calibrationNext() {
-    if (!s.needsCalibration) return;
-    final ink = _target.inkStrokes;
-    if (ink.isEmpty) return; // write the letter first
-    _calSamples.add(learning.CalibrationSample(strokes: ink.length, duration: writingTime(ink)));
-    _calIndex++;
-    E2e.log('calibration letter done $_calIndex/${calibrationLetters.length}');
-    _target.startAttempt(presentedAt: s.clock());
-    if (_calIndex >= calibrationLetters.length) {
-      final lim = calibrationLimits(child: _learnerProfile == learning.LearnerProfile.child);
-      final r = learning.Baseline.calibrate(
-        samples: _calSamples,
-        measuredAt: s.clock(),
-        maxLetterTime: lim.maxLetterTime,
-        minLpm: lim.minLpm,
-        maxLpm: lim.maxLpm,
-      );
-      final b = r.baseline;
-      _calIndex = 0;
-      _calSamples.clear();
-      // Seed each active script's GapEstimator from calibration so single-stroke
-      // letters start near the learner's natural pace instead of cold-start.
-      final seedGap = GapEstimator.fromBaseline(b.secondsPerStroke, child: _learnerProfile == learning.LearnerProfile.child);
-      for (final t in s.targets) {
-        if (s.gapEstimator(t, GapGroup.memory).gaps.isEmpty) {
-          unawaited(s.addGaps(t, GapGroup.memory, [seedGap]));
-        }
-      }
-      // Notifies: the session starts.
-      s
-          .saveBaseline(b, unusual: r.unusual)
-          .then(
-            (_) => E2e.log(
-              'calibration stored lpm=${b.lettersPerMinute.toStringAsFixed(1)} sps=${b.secondsPerStroke.toStringAsFixed(2)}'
-              '${r.unusual ? ' unusual raw=${r.raw.lettersPerMinute.toStringAsFixed(1)} dropped=${r.discarded}' : ''}',
-            ),
-          );
-      return;
-    }
-    notifyListeners();
-  }
-
-  @override
   InkController inkFor(PracticeSlot slot) => slot == PracticeSlot.known ? _known : _target;
 
   @override
-  PromptCardView? get card => calibration == null && placement == null && _roundEnd == null ? _view : null;
+  PromptCardView? get card => _roundEnd == null ? _view : null;
 
   @override
   AttemptFeedbackView? get feedback => _feedback;
@@ -1817,12 +1683,12 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   @override
   AutoCheckView? get autoCheck {
     final since = _detector.pendingSince, until = _detector.deadline;
-    if (_detector.phase != CheckPhase.pending || since == null || until == null || calibration != null) return null;
+    if (_detector.phase != CheckPhase.pending || since == null || until == null) return null;
     return AutoCheckView(since: since, wait: until.difference(since), held: _detector.held);
   }
 
   @override
-  StrokeHintView? get strokeHint => calibration == null ? _strokeHint : null;
+  StrokeHintView? get strokeHint => _strokeHint;
 
   /// The detector of the current card (tests and diagnostics).
   @visibleForTesting
@@ -1844,7 +1710,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
 
   // ------------------------------------------------------------ automatic check
 
-  bool get _checking => _card != null && (_item != null || _word != null) && _planner != null && calibration == null;
+  bool get _checking => _card != null && (_item != null || _word != null) && _planner != null;
 
   /// Records what the learner writes with (finger vs stylus/mouse): the
   /// next card's writing size follows it (never the current card's, so the
@@ -2242,6 +2108,11 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
             );
             final updated = planner.recordOutcome(outcome);
             exp = updated.recent.isEmpty ? null : updated.recent.last.expected;
+            if (!_reads && a.legible && level == learning.Assistance.recall && updated.state.isAcquiredOrBetter && exp != null) {
+              // A child's cards follow fixed rules, at their own pace.
+              final factor = s.baseline.secondsPerStroke / s.plainBaseline.secondsPerStroke;
+              s.handReader.learnPace(factor * duration.inMicroseconds / exp.inMicroseconds);
+            }
             storeKey = updated.key;
           }
           // Count the first attempt before yielding to storage. A clear
@@ -2331,7 +2202,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     final li = _learningItem(c);
     if (li == null) return null;
     final mastered = planner.masteredCount(c.script);
-    return learning.expectedTime(li, s.baseline ?? fallbackBaseline, config.noveltyFactor(mastered));
+    return learning.expectedTime(li, s.baseline, config.noveltyFactor(mastered));
   }
 
   /// Speed, accuracy, proficiency and the automatic-check log (research
@@ -2454,7 +2325,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     final p = _planner;
     if (p != null && p.isPlacing(t)) return 'finding your level';
     final r = p?.proficiency[t] ?? s.proficiency[t];
-    if (r == null) return _placing ? 'not placed yet' : 'from the first letters';
+    if (r == null) return 'from the first letters';
     final lvl = r.placedLevel;
     if (r.placedAt == null || lvl == null) return r.silent ? 'the first cards find your level' : 'from the first letters';
     if (lvl < 0) return 'carrying on where you were';
@@ -2472,7 +2343,6 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
             id: t,
             name: _scriptName(t),
             scriptCode: ScriptInfo.of(t).iso,
-            selfReport: (_planner?.proficiency[t] ?? s.proficiency[t])?.selfReport ?? _choices[t],
             placement: _placementNote(t),
           ),
       ],

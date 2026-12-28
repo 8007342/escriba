@@ -6,7 +6,6 @@ import 'dart:io';
 import 'package:escriba/app/practice_controller.dart';
 import 'package:escriba/grading/grading_core.dart';
 import 'package:escriba/storage/storage.dart';
-import 'package:flutter/widgets.dart' hide Baseline;
 import 'package:flutter_test/flutter_test.dart';
 
 import '../helpers.dart' show loadUiFonts;
@@ -62,20 +61,6 @@ void main() {
       final s = await testServices(profile: Profile.fromJson(fixture('profile_v1')), deviceLanguage: 'es');
       expect(s.profile.knownLanguages, ['en', 'fr', 'es']);
     });
-  });
-
-  testWidgets('calibration leaves no state on a Latin letter', (tester) async {
-    final s = await testServices();
-    final vms = await pumpReal(tester, const Size(1366, 1024), s);
-    final p = vms.practice as PracticeController;
-    for (var i = 0; i < calibrationLetters.length; i++) {
-      await writeStroke(tester, strokeIn(tester, const Key('slot-calibration')), start: Duration(seconds: i * 5));
-      p.calibrationNext();
-      await tester.pump(const Duration(milliseconds: 100));
-    }
-    await tester.pump(const Duration(milliseconds: 300));
-    expect(s.baseline, isNotNull);
-    expect((await s.repo.allItemStates()).keys.where((k) => k.startsWith('latin.')), isEmpty);
   });
 
   test('Latin tracks share their hands and what the learner likes about them', () async {

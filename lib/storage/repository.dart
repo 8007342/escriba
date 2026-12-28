@@ -61,23 +61,10 @@ abstract class Repository {
   /// Adds [delta] to a style's counter and returns the new count.
   Future<int> voteStyle(String styleId, {int delta = 1});
 
-  // ---- export / erase
+  // ---- erase
   /// Removes every stored record; the app returns to first-run defaults.
   Future<void> eraseAll();
 
-  /// All data as one JSON document (format `escriba-export`).
-  Future<String> exportJson({DateTime? now}) async {
-    final prefs = await allPrefs();
-    return const JsonEncoder.withIndent(' ').convert({
-      'format': 'escriba-export',
-      'schemaVersion': schemaVersion,
-      'exportedAt': (now ?? DateTime.now()).toUtc().toIso8601String(),
-      'profile': (await hasProfile()) ? (await loadProfile()).toJson() : null,
-      'items': await allItemStates(),
-      'attempts': [for (final a in await attempts()) a.toJson()],
-      'prefs': prefs,
-    });
-  }
 }
 
 /// Key under which style votes live in the prefs store.

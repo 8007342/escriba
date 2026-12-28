@@ -21,13 +21,6 @@ class RunStartPage extends StatefulWidget {
   State<RunStartPage> createState() => _RunStartPageState();
 }
 
-String _selfReportLabel(SelfReport? r) => switch (r) {
-  SelfReport.never => 'never written it',
-  SelfReport.little => 'a little',
-  SelfReport.fluent => 'I can write it',
-  null => 'nothing circled',
-};
-
 String _paceLabel(CheckPaceOption p) => switch (p) {
   CheckPaceOption.quick => 'quick',
   CheckPaceOption.normal => 'normal',
@@ -79,7 +72,7 @@ class _RunStartPageState extends State<RunStartPage> {
             _NoteRow(
               key: Key('run-start-${s.id}'),
               label: s.name,
-              note: '${_selfReportLabel(s.selfReport)} · ${s.placement}',
+              note: s.placement,
             ),
         ];
         final right = <Widget>[

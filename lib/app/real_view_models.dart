@@ -11,12 +11,11 @@ import '../content/catalog.dart';
 import '../content/language.dart';
 import '../content/model.dart' as content;
 import '../learning/learning.dart' as learning;
-import 'adapters.dart' show fallbackBaseline;
+import 'adapters.dart' show worldWords;
 import 'practice_controller.dart';
 import 'script_info.dart';
 import 'services.dart';
 import 'view_models.dart';
-import 'platform/save_file.dart';
 
 /// All five view models over one [AppServices].
 NotebookViewModels realViewModels(AppServices s) {
@@ -108,12 +107,13 @@ class RealLanguages extends _ServicesVm implements LanguagesViewModel {
   @override
   List<InterestOption> get interests => [
     for (final d in s.catalog.domains?.domains ?? const <content.Domain>[])
-      InterestOption(
-        id: d.id,
-        label: s.nameOf(d.name, d.id).toLowerCase(),
-        selected: s.profile.interests.contains(d.id),
-        hobby: d.kind == 'hobby',
-      ),
+      if (d.id != worldWords)
+        InterestOption(
+          id: d.id,
+          label: s.nameOf(d.name, d.id).toLowerCase(),
+          selected: s.profile.interests.contains(d.id),
+          hobby: d.kind == 'hobby',
+        ),
   ];
 
   /// [set] in [order]; ids [order] does not know are kept at the end.
@@ -429,7 +429,7 @@ class RealProgress extends _ServicesVm implements ProgressViewModel {
     final statuses = learning.UnlockEvaluator(config: config).tierStatuses(
       scriptItems: items,
       states: s.states,
-      baseline: s.baseline ?? const learning.Baseline(lettersPerMinute: 30, secondsPerStroke: 0.8),
+      baseline: s.baseline,
     );
     final unlockedGates = {
       for (final e in statuses.entries)
@@ -467,7 +467,7 @@ class RealProgress extends _ServicesVm implements ProgressViewModel {
     final f = learning.scriptFluency(
       {for (final i in s.itemsFor(t)) i.stateKey},
       s.states,
-      s.baseline ?? fallbackBaseline,
+      s.baseline,
       window: config.recentSpeedWindow,
     );
     if (f == null) return null;
@@ -510,10 +510,7 @@ const bundledAttributions = <Attribution>[
 ];
 
 class RealSettings extends _ServicesVm implements SettingsViewModel {
-  RealSettings(super.s, {Future<bool> Function(String name, String text)? save}) : _save = save ?? saveTextFile;
-
-  final Future<bool> Function(String name, String text) _save;
-  String? _exportNote;
+  RealSettings(super.s);
 
   @override
   bool get touchWriting => s.touchWriting;
@@ -536,24 +533,11 @@ class RealSettings extends _ServicesVm implements SettingsViewModel {
   set checkPace(CheckPaceOption v) => s.setSetting(SettingKeys.checkPace, v.name);
 
   @override
-  String? get baseline {
-    final b = s.baseline;
-    return b == null ? null : '${b.lettersPerMinute.round()} letters/min';
-  }
-
-  @override
-  String? get baselineNote =>
-      s.baseline != null && s.calibrationUnusual ? 'pace looked unusual — measure again later' : null;
-
-  @override
-  void recalibrate() => s.requestRecalibration();
+  String get baseline => '${s.baseline.lettersPerMinute.round()} letters/min';
 
   @override
   String? get storageNote =>
       s.persistent ? null : "this browser won't keep my notes: practice is lost when the page closes";
-
-  @override
-  String? get exportNote => _exportNote;
 
   @override
   bool get localAdaptation => s.localAdaptation;
@@ -570,33 +554,7 @@ class RealSettings extends _ServicesVm implements SettingsViewModel {
   }
 
   @override
-  void exportAnonymousStrokes() async {
-    final ndjson = s.localHand.exportCc0Ndjson();
-    if (ndjson.isEmpty) {
-      _exportNote = 'write a few letters first before exporting';
-      notifyListeners();
-      return;
-    }
-    const name = 'escriba-anonymous-strokes-cc0.ndjson';
-    final ok = await _save(name, ndjson);
-    _exportNote = ok ? 'saved $name (CC0, anonymous)' : 'could not save a file here';
-    notifyListeners();
-  }
-
-  @override
-  void export() async {
-    final json = await s.exportJson();
-    final name = 'escriba-${s.clock().toIso8601String().substring(0, 10)}.json';
-    final ok = await _save(name, json);
-    _exportNote = ok ? 'saved $name' : 'could not save a file here';
-    notifyListeners();
-  }
-
-  @override
-  void eraseAll() {
-    _exportNote = null;
-    s.eraseAll();
-  }
+  void eraseAll() => s.eraseAll();
 
   @override
   List<Attribution> get attributions => [

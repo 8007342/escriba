@@ -210,7 +210,7 @@ class StoredAttempt {
   StoredAttempt withId(int newId) => StoredAttempt(
       id: newId, itemId: itemId, createdAt: createdAt, meta: meta, samples: samples, strokeOffsets: strokeOffsets);
 
-  /// Portable JSON (little-endian bytes, base64) used by export.
+  /// Portable JSON (little-endian bytes, base64).
   Map<String, Object?> toJson() => {
         'id': id,
         'itemId': itemId,

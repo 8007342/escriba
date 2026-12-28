@@ -48,11 +48,10 @@ void main() {
   });
 
   for (final size in [ipad, ipadAir, phone]) {
-    testWidgets('idle calibration page schedules no frames at $size', (tester) async {
+    testWidgets('the first card schedules no frames once settled at $size', (tester) async {
       final s = await testServices(grader: FakeGrader());
       await pumpReal(tester, size, s);
-      expect(find.byKey(const Key('calibration')), findsOneWidget);
-      await expectIdle(tester, 'calibration');
+      await expectIdle(tester, 'first card');
     });
 
     testWidgets('every section is idle once settled at $size', (tester) async {

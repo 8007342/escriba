@@ -1,8 +1,7 @@
-/// Strictly local-only personal-hand prototype bank & opt-in CC0 anonymous
-/// stroke exporter (zero automatic upload, zero personal IDs or timestamps).
+/// The learner's own letter shapes, kept on this device only (no upload, no
+/// export, no personal IDs or timestamps).
 library;
 
-import 'dart:convert';
 import 'dart:math' as math;
 
 import 'input.dart';
@@ -22,8 +21,7 @@ class AnonymousStrokeSample {
   /// Normalized `[x, y]` strokes in `0..1`.
   final List<List<List<double>>> strokes;
 
-  Map<String, Object?> toCc0Json() => {
-    'license': 'CC0-1.0',
+  Map<String, Object?> toJson() => {
     'script': script,
     'targetGlyph': targetGlyph,
     'strokes': strokes,
@@ -70,8 +68,8 @@ List<List<List<double>>> normalizeAnonymousStrokes(List<GradingStroke> strokes) 
   ];
 }
 
-/// Manages strictly on-device personal-hand prototypes and manual CC0 NDJSON
-/// export. Never sends data over the network.
+/// Manages strictly on-device personal-hand prototypes. Never sends data over
+/// the network.
 class LocalHandAdapter {
   LocalHandAdapter({this.maxSamples = 250});
 
@@ -96,14 +94,9 @@ class LocalHandAdapter {
     if (_samples.length > maxSamples) _samples.removeAt(0);
   }
 
-  /// Exports all collected samples as privacy-scrubbed CC0-1.0 NDJSON (one
-  /// JSON object per line containing ONLY `license`, `script`, `targetGlyph`,
-  /// and normalized `strokes`).
-  String exportCc0Ndjson() => _samples.map((s) => jsonEncode(s.toCc0Json())).join('\n');
-
   void clear() => _samples.clear();
 
-  List<Map<String, Object?>> toJsonList() => [for (final s in _samples) s.toCc0Json()];
+  List<Map<String, Object?>> toJsonList() => [for (final s in _samples) s.toJson()];
 
   void loadFromJsonList(List<Object?> raw) {
     _samples.clear();

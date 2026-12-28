@@ -125,13 +125,9 @@ void main() {
       expect(tiers[6].hint, contains('speed'));
     });
 
-    test('settings: toggles persist, touch toggle reaches the ink, export, erase', () async {
+    test('settings: toggles persist, touch toggle reaches the ink, erase', () async {
       final s = await testServices(profile: calibratedProfile());
-      String? saved;
-      final settings = RealSettings(s, save: (name, text) async {
-        saved = text;
-        return true;
-      });
+      final settings = RealSettings(s);
       final practice = PracticeController(s);
       expect(practice.inkFor(PracticeSlot.target).allowTouch, isTrue);
       settings.touchWriting = false;
@@ -143,20 +139,19 @@ void main() {
       expect((await s.repo.loadProfile()).settings['calligraphyFeedback'], isFalse);
       expect(settings.baseline, '40 letters/min');
 
-      settings.export();
-      await pumpEventQueue();
-      expect(saved, contains('escriba-export'));
-      expect(settings.exportNote, startsWith('saved escriba-'));
-
-      settings.recalibrate();
-      expect(practice.calibration, isNotNull);
+      s.handReader.learnPace(3);
+      await s.saveHandReader();
+      expect(settings.baseline, isNot('40 letters/min'), reason: 'the pace follows the writing');
+      final before = practice.plannerCard;
 
       settings.eraseAll();
       await pumpEventQueue();
       expect(await s.repo.hasProfile(), isFalse);
       expect(s.profile, Profile.defaults());
-      expect(settings.baseline, isNull);
-      expect(practice.calibration, isNotNull);
+      expect(settings.baseline, '30 letters/min', reason: 'a usual pace, until they write');
+      expect(s.handReader.seen, 0);
+      expect(practice.plannerCard, isNotNull);
+      expect(practice.plannerCard, isNot(same(before)), reason: 'practice starts anew');
       expect(settings.attributions.map((a) => a.work), containsAll(['Amiri', 'KanjiVG stroke data']));
       expect(settings.attributions.length, greaterThan(bundledAttributions.length + 5));
     });

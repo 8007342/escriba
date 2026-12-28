@@ -24,82 +24,21 @@ void main() {
     refs = {...loadRefs(['十', '一', '人']), ...loadRefs(['あ'], set: 'kana')};
   });
 
-  testWidgets('7.2 the first Practice visit shows calibration and stores a baseline', (tester) async {
+  testWidgets('the first visit begins with a letter: nothing is measured or asked', (tester) async {
     final s = await testServices();
     await pumpReal(tester, ipad, s);
-    expect(find.byKey(const Key('calibration')), findsOneWidget);
-    expect(find.byKey(const Key('slot-known')), findsNothing);
-
-    var t = Duration.zero;
-    for (var i = 0; i < calibrationLetters.length; i++) {
-      expect(find.text('write  ${calibrationLetters[i]}'), findsOneWidget);
-      // Two strokes per letter, 5 samples 50 ms apart each.
-      for (var k = 0; k < 2; k++) {
-        await writeStroke(tester, strokeIn(tester, const Key('slot-calibration')).take(5).toList(), start: t, ms: 50);
-        t += const Duration(milliseconds: 400);
-      }
-      t += const Duration(seconds: 1);
-      await tester.tap(find.byKey(const Key('calibration-done')));
-      await tester.pump(const Duration(milliseconds: 200));
-    }
-    await tester.pump(const Duration(milliseconds: 200));
-    final stored = (await s.repo.loadProfile()).baseline;
-    expect(stored, isNotNull);
-    expect(stored!.secondsPerStroke, greaterThan(0));
-    expect(stored.lettersPerMinute, greaterThan(0));
-    expect(find.byKey(const Key('calibration')), findsNothing);
+    expect(find.byKey(const Key('target-glyph')), findsOneWidget);
     expect(
       find.byKey(const Key('slot-target')).evaluate().isNotEmpty ||
           find.byKey(const Key('slot-target-rtl')).evaluate().isNotEmpty,
       isTrue,
-      reason: 'the first card follows',
     );
-  });
-
-  /// Writes the six calibration letters, each taking [letter] of pen time.
-  Future<void> calibrate(WidgetTester tester, Duration letter, {Duration start = Duration.zero}) async {
-    var t = start;
-    for (var i = 0; i < calibrationLetters.length; i++) {
-      // Two strokes; the letter's writing time is first pen-down to last pen-up.
-      final half = letter.inMilliseconds ~/ 2;
-      for (var k = 0; k < 2; k++) {
-        await writeStroke(
-          tester,
-          strokeIn(tester, const Key('slot-calibration')).take(5).toList(),
-          start: t + Duration(milliseconds: k * half),
-          ms: (half - 40) ~/ 4,
-        );
-      }
-      t += letter + const Duration(seconds: 2);
-      await tester.tap(find.byKey(const Key('calibration-done')));
-      await tester.pump(const Duration(milliseconds: 200));
+    for (final q in ["I don't know this one", 'start writing', 'My pace', 'Where do you start?']) {
+      expect(find.text(q), findsNothing, reason: q);
     }
-    await tester.pump(const Duration(milliseconds: 200));
-  }
-
-  testWidgets('7.2 a very slow calibration is clamped and Settings suggests measuring again', (tester) async {
-    final s = await testServices();
-    await pumpReal(tester, ipad, s);
-    await calibrate(tester, const Duration(seconds: 12));
-    final stored = (await s.repo.loadProfile()).baseline!;
-    expect(stored.lettersPerMinute, 10, reason: '12 s per letter (5 lpm) is clamped to the adult minimum');
-    expect(stored.secondsPerStroke, closeTo(3.0, 0.05), reason: 'scaled with the clamp: 6 s per 2-stroke letter');
-    expect(s.calibrationUnusual, isTrue);
-
     await openTab(tester, 'settings');
-    expect(find.text('about 10 letters/min'), findsOneWidget);
-    expect(find.byKey(const Key('baseline-note')), findsOneWidget);
-    expect(find.text('pace looked unusual — measure again later'), findsOneWidget);
-
-    // Measuring again at a normal pace clears the note.
-    await tester.tap(find.byKey(const Key('recalibrate')));
-    await tester.pump(const Duration(milliseconds: 100));
-    await openTab(tester, 'practice');
-    await calibrate(tester, const Duration(milliseconds: 1500), start: const Duration(minutes: 5));
-    expect(s.calibrationUnusual, isFalse);
-    expect((await s.repo.loadProfile()).baseline!.lettersPerMinute, closeTo(40, 2));
-    await openTab(tester, 'settings');
-    expect(find.byKey(const Key('baseline-note')), findsNothing);
+    expect(find.text('about 30 letters/min'), findsOneWidget);
+    expect(find.text('measure again'), findsNothing);
   });
 
   testWidgets('7.1 Latin → Cyrillic card', (tester) async {
@@ -355,7 +294,7 @@ void main() {
     expect(guide(), isNull);
     expect(find.textContaining('あ'), findsNothing);
     expect(find.text('🌧️'), findsOneWidget);
-    await tester.pump(const Duration(milliseconds: 2300));
+    await tester.pump(p.hintAfter + const Duration(milliseconds: 100));
     await tester.pump(const Duration(milliseconds: 400));
     expect(guide(), 'あ');
     expect(find.byType(StrokeOrderDemo), findsNothing);
@@ -442,23 +381,6 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
     expect(s.touchWriting, isFalse);
   });
-
-  for (final size in const [Size(1194, 834), Size(1280, 720), ipad, phone, Size(820, 1180)]) {
-    testWidgets('the calibration writing box is a sensible size at $size', (tester) async {
-      final s = await testServices();
-      await pumpReal(tester, size, s);
-      final slot = tester.getRect(find.byKey(const Key('slot-calibration')));
-      final box = tester.widget<InkSurface>(find.byType(InkSurface)).controller.frame!;
-      final page = tester.getRect(find.byKey(const Key('calibration')));
-      // At least three ruled lines tall (a line is ≥ 30 px on these pages).
-      expect(slot.height, greaterThanOrEqualTo(90));
-      // A square lesson box filling the slot and a good share of the page.
-      expect(box.width, box.height);
-      expect(box.width, greaterThanOrEqualTo(slot.height * 0.85));
-      expect(box.width, greaterThanOrEqualTo(page.width * 0.55), reason: 'box ${box.width} on a ${page.width} page');
-      if (size.shortestSide >= 700) expect(box.width, greaterThanOrEqualTo(300), reason: 'larger on tablets');
-    });
-  }
 
   testWidgets('the practice tally shows the planned count, not the session cap', (tester) async {
     final s = await testServices(profile: calibratedProfile(targets: ['cyrl']));

@@ -2,7 +2,6 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:escriba/app/platform/pwa_install.dart';
-import 'package:escriba/app/real_view_models.dart';
 import 'package:escriba/audio/audio.dart';
 import 'package:escriba/grading/grading_core.dart';
 import 'package:flutter/widgets.dart' hide Baseline;
@@ -49,8 +48,8 @@ void main() {
     });
   });
 
-  group('Local-only personal hand adapter & opt-in CC0 stroke export (8.3)', () {
-    test('LocalHandAdapter exports scrubbed CC0 NDJSON with normalized strokes and zero personal IDs/timestamps', () {
+  group('The learner\'s own letter shapes stay on the device (8.3)', () {
+    test('a sample is a normalized shape without IDs or timestamps', () {
       final adapter = LocalHandAdapter();
       adapter.record(
         script: 'hang',
@@ -63,13 +62,10 @@ void main() {
           ]),
         ],
       );
-      final ndjson = adapter.exportCc0Ndjson();
-      expect(ndjson, isNotEmpty);
-      final obj = jsonDecode(ndjson) as Map<String, dynamic>;
-      expect(obj['license'], 'CC0-1.0');
+      final obj = jsonDecode(jsonEncode(adapter.toJsonList().single)) as Map<String, dynamic>;
       expect(obj['script'], 'hang');
       expect(obj['targetGlyph'], 'ㄱ');
-      expect(obj.keys.toSet(), {'license', 'script', 'targetGlyph', 'strokes'});
+      expect(obj.keys.toSet(), {'script', 'targetGlyph', 'strokes'});
       final st = ((obj['strokes'] as List).first as List);
       for (final pt in st) {
         final x = (pt[0] as num).toDouble();
@@ -79,27 +75,6 @@ void main() {
       }
     });
 
-    test('RealSettings exportAnonymousStrokes saves scrubbed NDJSON locally without network upload', () async {
-      final s = await testServices(profile: calibratedProfile(targets: ['hang']));
-      await s.recordPersonalHand('hang', 'ㄱ', [
-        const GradingStroke([GPoint(10, 10), GPoint(90, 10), GPoint(90, 90)]),
-      ]);
-      String? savedName;
-      String? savedText;
-      final settings = RealSettings(
-        s,
-        save: (name, text) async {
-          savedName = name;
-          savedText = text;
-          return true;
-        },
-      );
-      settings.exportAnonymousStrokes();
-      await pumpEventQueue();
-      expect(savedName, 'escriba-anonymous-strokes-cc0.ndjson');
-      expect(savedText, contains('"license":"CC0-1.0"'));
-      expect(settings.exportNote, contains('CC0'));
-    });
   });
 
   group('PWA Icon Set & Web Install App Button (8.4)', () {
@@ -141,7 +116,8 @@ void main() {
 
       final btn = find.byKey(const Key('pwa-install-btn'));
       expect(btn, findsOneWidget);
-      expect(find.byKey(const Key('export-strokes-cc0')), findsOneWidget);
+      expect(find.textContaining('export'), findsNothing);
+      expect(find.textContaining('save a copy'), findsNothing);
       expect(find.byKey(const Key('setting-local-adapt')), findsOneWidget);
 
       await tester.tap(btn);

@@ -199,14 +199,15 @@ void testWords(String script, {required double accept, required double wrong, St
 
 
 /// Words written one letter at a time by uneven hands ([WordBench.writeApart]):
-/// the way real words are written in scripts whose letters do not join.
-void testWordsApart(String script, {required double accept, required double wrong, String? family, String? hand}) {
+/// the way real words are written in scripts whose letters do not join. About
+/// [sample] words of the list are written.
+void testWordsApart(String script, {required double accept, required double wrong, String? family, String? hand, int sample = 30}) {
   testWidgets('${hand ?? script} words: letters of uneven size and spacing pass', (tester) async {
     await tester.runAsync(() async {
       await loadScriptFonts();
       final b = WordBench(await WordBench.loadCatalog(), script, family: family, hand: hand);
       final letters = [for (final l in b.letters) if (withoutMarks(l) == l) l];
-      final step = math.max(1, b.words.length ~/ 30);
+      final step = math.max(1, b.words.length ~/ sample);
       var ok = 0, n = 0, bad = 0, m = 0;
       final never = <String>[];
       for (var i = 0; i < b.words.length; i += step) {

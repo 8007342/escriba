@@ -302,6 +302,9 @@ List<String>? spellWith(String text, Map<String, String> letters, int longest, {
   return out.isEmpty ? null : out;
 }
 
+/// Words most languages share (coffee, taxi): for everyone, not an interest.
+const worldWords = 'world';
+
 /// Words for practice in [scriptId], from the domains pack (short words,
 /// then domain words, cognates and the learner's [interests] first) and the
 /// letters' example words; only words made entirely of the script's letters
@@ -393,6 +396,7 @@ List<WordEntry> wordEntriesFor(
   final keys = _wordKeys(scriptId);
   final d = catalog.domains;
   final own = latin ?? keys?.spelling;
+  bool wanted(Domain d) => d.id == worldWords || interests.contains(d.id);
 
   // The word for the same thing, in Latin letters, in each language known.
   String? sound(Map<String, Object?>? sp) =>
@@ -417,13 +421,13 @@ List<WordEntry> wordEntriesFor(
   }
 
   if (latin != null && d != null) {
-    final ordered = [...d.domains]..sort((a, b) => (interests.contains(a.id) ? 0 : 1).compareTo(interests.contains(b.id) ? 0 : 1));
+    final ordered = [...d.domains]..sort((a, b) => (wanted(a) ? 0 : 1).compareTo(wanted(b) ? 0 : 1));
     for (final dom in ordered) {
       for (final w in dom.words) {
         final m = w.meanings[latin];
         if (m == null) continue;
         add(latinWord(m, latin), null, topicMeanings(w),
-            bonus: interests.contains(dom.id) ? 0 : 5000, domainId: dom.id, knownForms: formsKnown(w));
+            bonus: wanted(dom) ? 0 : 5000, domainId: dom.id, knownForms: formsKnown(w));
       }
     }
   } else if (keys != null && d != null) {
@@ -437,9 +441,9 @@ List<WordEntry> wordEntriesFor(
             ttsText: tts, knownForms: [for (final l in knownLanguages) if (l != own) ?meaning[l]]);
       }
     }
-    final ordered = [...d.domains]..sort((a, b) => (interests.contains(a.id) ? 0 : 1).compareTo(interests.contains(b.id) ? 0 : 1));
+    final ordered = [...d.domains]..sort((a, b) => (wanted(a) ? 0 : 1).compareTo(wanted(b) ? 0 : 1));
     for (final dom in ordered) {
-      final bonus = interests.contains(dom.id) ? 0 : 5000;
+      final bonus = wanted(dom) ? 0 : 5000;
       for (final w in dom.words) {
         final sp = w.spellings[keys.spelling];
         if (sp == null) continue;
@@ -551,8 +555,10 @@ learning.Baseline? learningBaseline(storage.Baseline? b) {
   return learning.Baseline(lettersPerMinute: b.lettersPerMinute!, secondsPerStroke: b.secondsPerStroke!);
 }
 
-storage.Baseline storageBaseline(learning.Baseline b) =>
-    storage.Baseline(lettersPerMinute: b.lettersPerMinute, secondsPerStroke: b.secondsPerStroke);
+
 
 /// Used for expected times until the learner has calibrated.
 const learning.Baseline fallbackBaseline = learning.Baseline(lettersPerMinute: 30, secondsPerStroke: 0.8);
+
+/// The same for a child.
+const learning.Baseline childBaseline = learning.Baseline(lettersPerMinute: 15, secondsPerStroke: 1.6);

@@ -108,20 +108,8 @@ class _SettingsPageState extends State<SettingsPage> {
           ],
           const BlankLine(),
           const Heading('My speed', highlight: NotebookPalette.blue),
-          PageRow(
-            child: OnRules(
-              child: Wrap(
-                spacing: m.lineSpacing * 0.6,
-                crossAxisAlignment: WrapCrossAlignment.end,
-                children: [
-                  Text(vm.baseline == null ? 'not measured yet' : 'about ${vm.baseline}', style: HandStyles.body(m)),
-                  ScribbleButton(key: const Key('recalibrate'), label: 'measure again', onPressed: vm.recalibrate),
-                ],
-              ),
-            ),
-          ),
-          if (vm.baselineNote != null)
-            PencilLine(vm.baselineNote!, key: const Key('baseline-note'), margin: const MarginNote('hmm')),
+          PageRow(child: OnRules(child: Text('about ${vm.baseline}', key: const Key('my-speed'), style: HandStyles.body(m)))),
+          const PencilLine('found out as I write'),
         ];
         final right = <Widget>[
           const Heading('My data', highlight: NotebookPalette.lime),
@@ -136,25 +124,6 @@ class _SettingsPageState extends State<SettingsPage> {
             value: vm.localAdaptation,
             onChanged: (v) => vm.localAdaptation = v,
           ),
-          PageRow(
-            child: OnRules(
-              child: Wrap(
-                spacing: m.lineSpacing * 0.6,
-                runSpacing: 4,
-                children: [
-                  ScribbleButton(key: const Key('export'), label: 'save a copy to a file', onPressed: vm.export),
-                  ScribbleButton(
-                    key: const Key('export-strokes-cc0'),
-                    label: 'export anonymous strokes (CC0)',
-                    arrow: false,
-                    color: NotebookPalette.pencil,
-                    onPressed: vm.exportAnonymousStrokes,
-                  ),
-                ],
-              ),
-            ),
-          ),
-          if (vm.exportNote != null) PencilLine(vm.exportNote!, key: const Key('export-note')),
           PageRow(
             margin: const MarginNote('careful!'),
             child: OnRules(

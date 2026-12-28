@@ -85,6 +85,10 @@ class Result {
   int wrongCredit = 0;
   int acquiredAt300 = 0, acquiredRefAt300 = 0, introducedAt300 = 0;
   /// The first 300 cards by kind.
+  /// Word cards among the first 150 whose word the learner understands from
+  /// a language they know.
+  int friendlyWords = 0;
+
   int wordCards = 0, letterReviewCards = 0, probeCards = 0, ladderCards = 0, handCards = 0;
 
   /// The first ten cards of each day from the second on: how many there
@@ -209,6 +213,7 @@ Result run(
         if (c.hand != null || c.reads != null) out.handCards++;
         if (c.isWord) {
           out.wordCards++;
+          if (out.cards <= 150 && item.familiarity >= 0.6) out.friendlyWords++;
         } else if (letterReview) {
           out.letterReviewCards++;
         } else if (c.isProbe) {

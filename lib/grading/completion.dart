@@ -511,13 +511,6 @@ class GapEstimator {
   static Duration coldStartFor(GapGroup g, {bool child = false}) =>
       Duration(milliseconds: ((g == GapGroup.memory ? 600 : 900) * (child ? 1.5 : 1)).round());
 
-  /// Seeds a gap sample from baseline calibration (`secondsPerStroke`), so even
-  /// single-stroke learners start near their natural pace.
-  static Duration fromBaseline(double secondsPerStroke, {bool child = false}) {
-    final ms = (secondsPerStroke * 900 * (child ? 1.4 : 1.0)).round();
-    return Duration(milliseconds: ms.clamp(minEstimate.inMilliseconds, 1400));
-  }
-
   static const window = 40;
   static const minGap = Duration(milliseconds: 50);
   static const maxGap = Duration(seconds: 8);

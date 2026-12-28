@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:escriba/storage/storage.dart';
@@ -124,23 +123,6 @@ void repositoryContract(String name, Repository Function() create) {
       expect(await repo.styleVotes(), {'arab.naskh': 2, 'arab.ruqaa': -1});
     });
 
-    test('export is JSON with every section', () async {
-      await repo.saveProfile(Profile.defaults().copyWith(interests: ['food']));
-      await repo.putItemState('arab.beh', {'state': 'learning'});
-      await repo.addAttempt(StoredAttempt.fromStrokes(
-          itemId: 'arab.beh', createdAt: DateTime.utc(2026, 11, 28), strokes: [[1, 2, 3, 4]]));
-      await repo.voteStyle('s');
-      final doc = jsonDecode(await repo.exportJson(now: DateTime.utc(2026, 11, 28))) as Map<String, dynamic>;
-      expect(doc['format'], 'escriba-export');
-      expect(doc['schemaVersion'], storageSchemaVersion);
-      expect(doc['profile']['interests'], ['food']);
-      expect(doc['items'], {'arab.beh': {'state': 'learning'}});
-      expect(doc['prefs'][styleVotesPrefKey], {'s': 1});
-      final att = StoredAttempt.fromJson((doc['attempts'] as List).single as Map<String, Object?>);
-      expect(att.samples.toList(), [1, 2, 3, 4]);
-      expect(att.strokeOffsets.toList(), [0, 1]);
-    });
-
     test('erase restores first-run defaults', () async {
       await repo.saveProfile(Profile.defaults().copyWith(targetScripts: ['hebr']));
       await repo.putItemState('hebr.bet', {'state': 'mastered'});
@@ -154,8 +136,6 @@ void repositoryContract(String name, Repository Function() create) {
       expect(await repo.attemptCount(), 0);
       expect(await repo.allPrefs(), isEmpty);
       expect(await repo.styleVotes(), isEmpty);
-      final doc = jsonDecode(await repo.exportJson()) as Map<String, dynamic>;
-      expect(doc['profile'], isNull);
     });
 
     test('closed repository throws', () async {

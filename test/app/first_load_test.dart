@@ -53,7 +53,6 @@ void main() {
       }
       expect(find.textContaining('mother'), findsWidgets, reason: 'its meaning is the prompt');
       expect(find.textContaining('write it from memory'), findsOneWidget, reason: 'the slot label says so');
-      expect(find.byKey(const Key('practice-dont-know')), findsNothing);
       expect(find.byKey(const Key('practice-next')), findsNothing);
       await tester.tap(find.byKey(const Key('practice-clear-trace')));
       await tester.pump();
@@ -76,7 +75,6 @@ void main() {
       p.present(learning.Card(itemId: item.id, script: 'cyrl', assistance: level, isNew: true, isReview: false));
       await tester.pump();
       expect(find.byKey(const Key('recall-mark')), findsNothing, reason: level.name);
-      expect(find.byKey(const Key('practice-dont-know')), findsNothing, reason: level.name);
       expect(find.text(item.glyph), findsWidgets, reason: '${level.name} shows ${item.glyph}');
     }
   });

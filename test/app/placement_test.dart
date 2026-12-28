@@ -60,24 +60,41 @@ void main() {
     });
   });
 
-  test('a fresh script asks one letter first; "I don\'t know" and it is taught at once', () async {
-    final s = await testServices(profile: calibratedProfile(), placed: false);
+  test('a fresh script begins with a letter shown; quick writing alone opens the letters further on', () async {
+    final s = await testServices(profile: calibratedProfile(targets: ['cyrl']).copyWith(knownLanguages: ['ja']), placed: false);
     final p = PracticeController(s);
-    expect(p.placement, isNull);
-    expect(p.plannerCard!.script, 'jpan');
-    expect(p.plannerCard!.purpose, learning.CardPurpose.placement);
-    expect(p.canNotKnow, isTrue);
-    final asked = p.plannerCard!.itemId;
-    p.dontKnow();
-    expect((p.plannerCard!.itemId, p.plannerCard!.assistance), (asked, learning.Assistance.trace));
-    expect(p.canNotKnow, isFalse);
-    expect((p.done, p.runSettings.cards), (1, 1));
-    // One answer is enough: no second question about this script.
-    for (var i = 0; i < 12; i++) {
-      final c = p.plannerCard!;
-      expect(c.script == 'jpan' && c.purpose == learning.CardPurpose.placement, isFalse);
-      p.recordForTest(c, legible: c.assistance != learning.Assistance.recall);
+    expect(p.plannerCard!.assistance, learning.Assistance.trace);
+    expect(p.plannerCard!.isProbe, isFalse);
+    var n = 0;
+    while (!p.plannerCard!.isProbe) {
+      expect(++n, lessThanOrEqualTo(6), reason: 'someone who writes them at ease is recognised soon');
+      p.recordForTest(p.plannerCard!, legible: true);
     }
+  });
+
+  test('who waits for the model is taught the letter, and it does not count as a miss', () async {
+    final s = await testServices(profile: calibratedProfile(targets: ['latn-fr']).copyWith(knownLanguages: ['es']), placed: false);
+    final p = PracticeController(s);
+    expect(p.plannerCard!.isProbe, isTrue, reason: 'they understand Spanish, in the same letters');
+    var probes = 0;
+    while (p.plannerCard!.isProbe) {
+      p.recordForTest(p.plannerCard!, legible: true, waited: true);
+      expect(++probes, lessThanOrEqualTo(6));
+    }
+    expect(p.plannerCard!.assistance, isNot(learning.Assistance.recall));
+    expect(s.states.values.where((x) => x.state.isAcquiredOrBetter), isEmpty);
+  });
+
+  test('what the app learned about the hand is kept for the next visit', () async {
+    final s = await testServices(profile: calibratedProfile(targets: ['cyrl']));
+    final p = PracticeController(s);
+    for (var i = 0; i < 25; i++) {
+      p.recordForTest(p.plannerCard!, legible: true);
+    }
+    await pumpEventQueue();
+    expect(s.handReader.seen, greaterThan(0));
+    final stored = learning.HandReader.fromJson(await s.repo.pref(PrefKeys.handReader));
+    expect(stored.toJson(), s.handReader.toJson());
   });
 
   test('the verdict on each letter of a word reaches the planner', () {
@@ -100,26 +117,24 @@ void main() {
     expect(p.done, 10);
   });
 
-  testWidgets('time to think: a question never shows its answer, an ordinary recall does', (tester) async {
+  testWidgets('a hidden letter waits as long as this learner usually needs, then shows its model', (tester) async {
     String? model() => tester.widget<InkSurface>(find.byType(InkSurface).last).traceGlyph;
-    final s = await testServices(profile: calibratedProfile(targets: ['cyrl']), placed: false);
+    final s = await testServices(profile: calibratedProfile(targets: ['latn-fr']).copyWith(knownLanguages: ['es']), placed: false);
+    // Someone who takes their time to begin.
+    for (var i = 0; i < 40; i++) {
+      s.handReader.learnPrompt(1800);
+    }
     final p = (await pumpReal(tester, phone, s)).practice as PracticeController;
-    expect(p.canNotKnow, isTrue);
-    for (var i = 0; i < 10; i++) {
-      await tester.pump(const Duration(seconds: 1));
-    }
+    expect(p.plannerCard!.isProbe, isTrue);
+    expect(p.hintAfter, greaterThan(const Duration(seconds: 4)));
+    expect(find.textContaining("don't know"), findsNothing);
+    await tester.pump(const Duration(milliseconds: 100));
     expect(model(), isNull);
-    await tester.tap(find.byKey(const Key('practice-dont-know')));
-    await tester.pump(const Duration(milliseconds: 500));
-    expect(p.plannerCard!.assistance, learning.Assistance.trace);
-    expect(model(), 'а');
-    p.present(learning.Card(itemId: p.plannerCard!.itemId, script: 'cyrl', assistance: learning.Assistance.recall, isNew: false, isReview: true));
-    await tester.pump();
+    await tester.pump(p.hintAfter - const Duration(milliseconds: 600));
     expect(model(), isNull);
-    for (var i = 0; i < 4; i++) {
-      await tester.pump(const Duration(seconds: 1));
-    }
-    expect(model(), 'а');
+    await tester.pump(const Duration(milliseconds: 700));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(model(), isNotNull);
   });
 
   test('a child is not asked', () async {
@@ -127,95 +142,36 @@ void main() {
     expect(PracticeController(s).plannerCard!.assistance, learning.Assistance.trace);
   });
 
-  group('optional placement page', () {
-    for (final (label, size) in [('tablet', ipad), ('phone', phone)]) {
-      testWidgets('a fresh profile is asked where it starts ($label), then probe cards follow', (tester) async {
-        final s = await testServices(profile: calibratedProfile(targets: ['cyrl', 'arab']).copyWith(settings: {'askPlacement': true}), placed: false);
-        await pumpReal(tester, size, s);
-        expect(find.byKey(const Key('placement')), findsOneWidget);
-        expect(find.byKey(const Key('slot-known')), findsNothing);
-        expect(tester.takeException(), isNull);
+  test('a wiped profile starts anew, and a fluent writer reaches words quickly', () async {
+    final s = await testServices(profile: calibratedProfile(targets: ['cyrl']));
+    final first = s.itemsFor('cyrl').first;
+    await s.saveState(
+      learning.ItemState.placed(first.stateKey, DateTime.now(), score: 1, scheduler: learning.ReviewScheduler()),
+    );
+    await s.eraseAll();
+    expect(s.proficiency, isEmpty);
+    expect(s.states, isEmpty);
+    await s.updateProfile(calibratedProfile(targets: ['cyrl']));
 
-        await tester.tap(find.byKey(const Key('placement-cyrl-fluent')));
-        await tester.pump();
-        await tester.tap(find.byKey(const Key('placement-arab-never')));
-        await tester.pump();
-        await tester.tap(find.byKey(const Key('placement-start-box')));
-        await tester.pump(const Duration(milliseconds: 300));
-
-        expect(s.proficiency['cyrl']!.selfReport, learning.SelfReport.fluent);
-        expect(s.proficiency['arab']!.selfReport, learning.SelfReport.never);
-        expect(find.byKey(const Key('placement')), findsNothing);
-        expect(find.byKey(const Key('slot-target')), findsOneWidget);
-        final dontKnow = find.byKey(const Key('practice-dont-know'));
-        expect(dontKnow, findsOneWidget);
-        expect(tester.getRect(dontKnow).overlaps(tester.getRect(find.byKey(const Key('slot-target')))), isFalse);
-        expect(find.byKey(const Key('practice-know')), findsNothing);
-        expect(find.byKey(const Key('recall-mark')), findsWidgets, reason: 'a probe hides the model');
-        expect(tester.takeException(), isNull);
-      });
+    final p = PracticeController(s);
+    final letters = s.itemsFor('cyrl').where((i) => !i.unfamiliar);
+    var n = 0;
+    while (letters.any((i) => !(s.states[i.stateKey]?.state.isAcquiredOrBetter ?? false))) {
+      if (p.plannerCard == null) p.anotherRound();
+      p.recordForTest(p.plannerCard!, legible: true);
+      await pumpEventQueue();
+      expect(++n, lessThanOrEqualTo(40), reason: 'every letter known');
     }
-
-    test('"I don\'t know" on every probe places a beginner at the first group', () async {
-      final s = await testServices(profile: calibratedProfile(targets: ['cyrl']).copyWith(settings: {'askPlacement': true}), placed: false);
-      final p = PracticeController(s);
-      expect(p.placement, isNotNull);
-      p.choosePlacement('cyrl', learning.SelfReport.little);
-      p.startPractice();
-      await pumpEventQueue();
-      var probes = 0;
-      while (p.plannerCard?.isProbe ?? false) {
-        probes++;
-        p.recordForTest(p.plannerCard!, legible: false);
-        if (probes > 10) fail('probe did not end');
-      }
-      await pumpEventQueue();
-      expect(probes, inInclusiveRange(2, 4));
-      expect(s.proficiency['cyrl']!.placedLevel, -1);
-      expect(p.plannerCard!.assistance, learning.Assistance.trace, reason: 'taught from the guide');
-    });
-
-    test('a wiped profile is placed again, and a fluent writer reaches words quickly', () async {
-      final s = await testServices(profile: calibratedProfile(targets: ['cyrl']));
-      // Some progress, then "Erase all my data".
-      final first = s.itemsFor('cyrl').first;
-      await s.saveState(
-        learning.ItemState.placed(first.stateKey, DateTime.now(), score: 1, scheduler: learning.ReviewScheduler()),
-      );
-      await s.eraseAll();
-      expect(s.proficiency, isEmpty);
-      expect(s.states, isEmpty);
-      await s.updateProfile(calibratedProfile(targets: ['cyrl']).copyWith(settings: {'askPlacement': true}));
-
-      final p = PracticeController(s);
-      expect(p.placement!.scripts.map((x) => x.id), ['cyrl']);
-      p.choosePlacement('cyrl', learning.SelfReport.fluent);
-      p.startPractice();
-      await pumpEventQueue();
-      var n = 0;
-      // A learner who writes everything: every probe passes ("submit" is
-      // simulated by recording through the planner's outcome path).
-      while (p.plannerCard != null && p.plannerCard!.isProbe && n < 40) {
-        n++;
-        final c = p.plannerCard!;
-        p.recordForTest(c, legible: true);
-      }
-      await pumpEventQueue();
-      expect(s.itemsFor('cyrl').where((i) => !i.unfamiliar && !(s.states[i.stateKey]?.state.isAcquiredOrBetter ?? false)), isEmpty,
-          reason: 'every letter known after $n cards');
-      expect(n, lessThanOrEqualTo(25));
-      expect(s.proficiency['cyrl']!.placedAt, isNotNull, reason: 'stored');
-      expect(s.states.values.where((x) => x.progress.placed), isNotEmpty, reason: 'placed letters stored');
-    });
+    expect(s.proficiency['cyrl']!.placedAt, isNotNull, reason: 'stored');
+    expect(s.states.values.where((x) => x.progress.placed), isNotEmpty, reason: 'placed letters stored');
   });
 
   group('letters the learner already writes', () {
-    Future<(AppServices, PracticeController)> start(List<String> known, List<String> targets, {bool ask = true, AgeBand? age}) async {
+    Future<(AppServices, PracticeController)> start(List<String> known, List<String> targets, {AgeBand? age}) async {
       final s = await testServices(
         profile: calibratedProfile(targets: targets).copyWith(
           knownLanguages: known,
           ageBand: age,
-          settings: {if (ask) 'askPlacement': true},
         ),
         placed: false,
       );
@@ -248,20 +204,14 @@ void main() {
 
     test('a Spanish speaker learning French is probed, not asked', () async {
       final (s, p) = await start(['es'], ['latn-fr']);
-      expect(p.placement, isNull);
       expect(p.plannerCard!.purpose, learning.CardPurpose.placement);
       expect(p.plannerCard!.isWord, isTrue, reason: 'starts at the words');
       expect(s.states, isEmpty, reason: 'nothing is acquired on the tick');
     });
 
-    test('an Arabic speaker learning English is asked', () async {
+    test('an Arabic speaker learning English is shown the letters', () async {
       final (_, p) = await start(['ar'], ['latn-en']);
-      expect(p.placement!.scripts.map((x) => x.name), ['الإنجليزية']);
-    });
-
-    test('only the scripts to ask about are listed', () async {
-      final (_, p) = await start(['es'], ['latn-fr', 'cyrl']);
-      expect(p.placement!.scripts.map((x) => x.id), ['cyrl']);
+      expect((p.plannerCard!.isProbe, p.plannerCard!.assistance), (false, learning.Assistance.trace));
     });
 
     test('Spanish to French: é and ü are placed; ç, œ and è are new, taught with a model', () async {

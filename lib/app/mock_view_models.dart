@@ -98,12 +98,6 @@ class MockPractice extends ChangeNotifier implements PracticeViewModel {
   final Map<PracticeSlot, InkController> _ink = {};
 
   @override
-  CalibrationView? get calibration => null;
-
-  @override
-  void calibrationNext() {}
-
-  @override
   InkController inkFor(PracticeSlot slot) => _ink.putIfAbsent(slot, InkController.new);
 
   @override
@@ -146,10 +140,7 @@ class MockPractice extends ChangeNotifier implements PracticeViewModel {
   void notNow() => next();
 
   @override
-  bool get canNotKnow => false;
-
-  @override
-  void dontKnow() {}
+  Duration get hintAfter => const Duration(milliseconds: 3000);
 
   @override
   void revealHint() {
@@ -343,15 +334,6 @@ class MockPractice extends ChangeNotifier implements PracticeViewModel {
   }
 
   @override
-  PlacementView? get placement => null;
-
-  @override
-  void choosePlacement(String scriptId, SelfReport? choice) {}
-
-  @override
-  void startPractice() {}
-
-  @override
   RoundEndView? get roundEnd => null;
 
   @override
@@ -385,14 +367,12 @@ class MockPractice extends ChangeNotifier implements PracticeViewModel {
         id: 'cyrl',
         name: 'Cyrillic',
         scriptCode: 'Cyrl',
-        selfReport: SelfReport.little,
         placement: 'placed past 1 letter group',
       ),
       RunScriptSettingView(
         id: 'arab',
         name: 'Arabic',
         scriptCode: 'Arab',
-        selfReport: SelfReport.never,
         placement: 'from the first letters',
       ),
       RunScriptSettingView(id: 'deva', name: 'Devanagari', scriptCode: 'Deva', placement: 'the first cards find your level'),
@@ -696,7 +676,6 @@ class MockSettings extends ChangeNotifier implements SettingsViewModel {
   bool _touch = true;
   bool _callig = true;
   int erased = 0;
-  int recalibrated = 0;
 
   @override
   bool get touchWriting => _touch;
@@ -734,16 +713,7 @@ class MockSettings extends ChangeNotifier implements SettingsViewModel {
   }
 
   @override
-  String? get baseline => '38 letters/min';
-
-  @override
-  String? get baselineNote => null;
-
-  @override
-  void recalibrate() {
-    recalibrated++;
-    notifyListeners();
-  }
+  String get baseline => '38 letters/min';
 
   bool _localAdapt = true;
 
@@ -756,22 +726,13 @@ class MockSettings extends ChangeNotifier implements SettingsViewModel {
   }
 
   @override
-  void exportAnonymousStrokes() {}
-
-  @override
   bool get canInstallPwa => false;
 
   @override
   Future<void> installPwa() async {}
 
   @override
-  void export() {}
-
-  @override
   String? get storageNote => null;
-
-  @override
-  String? get exportNote => null;
 
   @override
   void eraseAll() {

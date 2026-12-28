@@ -1,5 +1,4 @@
 import 'package:escriba/app/e2e.dart';
-import 'package:escriba/app/practice_controller.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart' hide Baseline;
 import 'package:flutter_test/flutter_test.dart';
@@ -37,24 +36,14 @@ void main() {
     E2e.reset();
   });
 
-  testWidgets('calibration, a card and a graded attempt are logged; controls carry identifiers', (tester) async {
+  testWidgets('a card and a graded attempt are logged; controls carry identifiers', (tester) async {
     final handle = tester.ensureSemantics();
     final s = await testServices(grader: FakeGrader());
     await pumpReal(tester, const Size(1366, 1024), s);
-    expect(lines, contains('escriba:e2e calibration shown letters=${calibrationLetters.length}'));
-    expect(find.bySemanticsIdentifier('slot-calibration'), findsOneWidget);
-    expect(find.bySemanticsIdentifier('calibration-done'), findsOneWidget);
     expect(find.bySemanticsIdentifier('tab-practice'), findsOneWidget);
 
-    var t = Duration.zero;
-    for (var i = 0; i < calibrationLetters.length; i++) {
-      await writeStroke(tester, strokeIn(tester, const Key('slot-calibration')).take(5).toList(), start: t, ms: 50);
-      t += const Duration(seconds: 2);
-      await tester.tap(find.bySemanticsIdentifier('calibration-done'));
-      await tester.pump(const Duration(milliseconds: 200));
-    }
+    const t = Duration.zero;
     await tester.pumpAndSettle();
-    expect(lines.where((l) => l.startsWith('escriba:e2e calibration stored lpm=')), hasLength(1));
     final card = lines.lastWhere((l) => l.startsWith('escriba:e2e card shown '));
     expect(card, matches(RegExp(r'^escriba:e2e card shown [a-z]+:\S+ level=\w+ planned=\d+$')));
 

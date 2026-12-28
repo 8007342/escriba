@@ -47,7 +47,7 @@ void main() {
         targets: s.targets,
         states: const {},
         config: const learning.PacingConfig(asksNewScripts: false, silentProbeAfter: 1000),
-        baseline: s.baseline!,
+        baseline: s.baseline,
         now: s.clock,
       );
       final introduced = <String>[];

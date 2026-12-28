@@ -88,6 +88,9 @@ abstract final class PrefKeys {
   /// any more: "more words" never meant "words only".
   static const practiceFocus = 'practiceFocus';
 
+  /// How the learner writes (`HandReader`: pace, ease, which letters come).
+  static const handReader = 'handReader';
+
   /// Strictly local personal-hand prototype bank (never uploaded).
   static const localHandBank = 'localHandBank';
 }
@@ -99,7 +102,7 @@ abstract final class SettingKeys {
 
   /// True when the last calibration looked unusual (slow letters dropped,
   /// or the pace clamped to the plausible range).
-  static const calibrationUnusual = 'calibrationUnusual';
+
 
   /// "check automatically" (default on).
   static const autoCheck = 'autoCheck';
@@ -330,8 +333,12 @@ class AppServices extends ChangeNotifier {
   /// What the learner practises now (everything when never set).
   learning.PracticeFocus practiceFocus = learning.PracticeFocus.everything;
 
-  /// Set by Settings ("measure again"); Practice shows calibration.
-  bool recalibrationRequested = false;
+  /// What the app has learned about how this learner writes: how quickly,
+  /// and which letters come easily. Kept on the device only.
+  learning.HandReader handReader = learning.HandReader();
+
+  /// Times everything was erased: practice starts anew after each.
+  int erasures = 0;
 
   final Map<String, List<learning.LearningItem>> _items = {};
 
@@ -387,6 +394,7 @@ class AppServices extends ChangeNotifier {
           if (e.value is Map) '${e.key}': learning.ScriptProficiency.fromJson(Map<String, dynamic>.from(e.value as Map)),
     };
     practiceFocus = learning.PracticeFocus.fromJson(await repo.pref(PrefKeys.practiceFocus));
+    handReader = learning.HandReader.fromJson(await repo.pref(PrefKeys.handReader));
     _gaps.clear();
     final gaps = await repo.pref(PrefKeys.inkGaps);
     if (gaps is Map) {
@@ -520,14 +528,17 @@ class AppServices extends ChangeNotifier {
       if (catalog.track(t) != null) t,
   ];
 
-  learning.Baseline? get baseline => learningBaseline(profile.baseline);
+  /// Where the learner's pace starts from: what earlier versions measured, or
+  /// a usual one.
+  learning.Baseline get plainBaseline => learningBaseline(profile.baseline) ?? (_childPace ? childBaseline : fallbackBaseline);
 
-  bool get needsCalibration => recalibrationRequested || baseline == null;
+  /// The learner's own pace, as far as their writing has shown it.
+  learning.Baseline get baseline => handReader.paced(plainBaseline);
 
   bool get touchWriting => (profile.settings[SettingKeys.touchWriting] as bool?) ?? true;
   /// Calligraphy notes: on unless the learner turned them off.
   bool get calligraphyFeedback => (profile.settings[SettingKeys.calligraphyFeedback] as bool?) ?? true;
-  bool get calibrationUnusual => (profile.settings[SettingKeys.calibrationUnusual] as bool?) ?? false;
+
 
   /// The pacing profile. The learner's age band is read here only (tested by
   /// `test/learning/age_band_guard_test.dart`): everything else asks for the
@@ -690,22 +701,8 @@ class AppServices extends ChangeNotifier {
   Future<void> setSetting(String key, Object? value) =>
       updateProfile(profile.copyWith(settings: {...profile.settings, key: value}));
 
-  /// Stores a calibrated baseline; [unusual] keeps the "measure again
-  /// later" note in Settings until the next calibration.
-  Future<void> saveBaseline(learning.Baseline b, {bool unusual = false}) async {
-    recalibrationRequested = false;
-    await updateProfile(
-      profile.copyWith(
-        baseline: storageBaseline(b),
-        settings: {...profile.settings, SettingKeys.calibrationUnusual: unusual},
-      ),
-    );
-  }
-
-  void requestRecalibration() {
-    recalibrationRequested = true;
-    notifyListeners();
-  }
+  /// Stores what the app has learned about how the learner writes.
+  Future<void> saveHandReader() => repo.putPref(PrefKeys.handReader, handReader.toJson());
 
   /// Stores an updated item state (under its state key).
   Future<void> saveState(learning.ItemState s) async {
@@ -791,13 +788,11 @@ class AppServices extends ChangeNotifier {
     }
   }
 
-  Future<String> exportJson() => repo.exportJson(now: clock());
-
   /// Erases every record and returns to first-run defaults.
   Future<void> eraseAll() async {
     await repo.eraseAll();
+    erasures++;
     await _load();
-    recalibrationRequested = false;
     notifyListeners();
   }
 }

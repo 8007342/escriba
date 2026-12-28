@@ -40,16 +40,6 @@ class PracticePage extends StatelessWidget {
     return Listen(
       listenable: vm,
       builder: (context) {
-        final cal = vm.calibration;
-        if (cal != null) {
-          return switch (side) {
-            PageSide.left => const RuledPage(children: _calibrationIntro),
-            PageSide.right => _CalibrationPage(vm: vm, cal: cal, intro: false),
-            PageSide.single => _CalibrationPage(vm: vm, cal: cal, intro: true),
-          };
-        }
-        final placement = vm.placement;
-        if (placement != null) return _PlacementPage(vm: vm, view: placement, side: side);
         final round = vm.roundEnd;
         if (round != null) return _RoundEndPage(vm: vm, view: round, side: side);
         final card = vm.card;
@@ -680,10 +670,9 @@ class _WritingPageState extends State<_WritingPage> {
 
     if (card.isClaim || card.isReading) return;
     if (card.hidesModel && card.level == Assistance.recall) {
-      _idle = Timer(const Duration(milliseconds: 2200), () {
-        // A question takes all the thinking it needs: the model would answer
-        // it, and "I don't know this one" is there for that.
-        if (!idle() || vm.canNotKnow) return;
+      _idle = Timer(vm.hintAfter, () {
+        // Who knows it writes; for who waits, the model fades in.
+        if (!idle()) return;
         vm.markModelRevealed();
         setState(() => _revealed = true);
         scheduleDemo();
@@ -1019,8 +1008,7 @@ class _WritingPageState extends State<_WritingPage> {
     );
   }
 
-  /// "I know this" (on a card that asks what the learner knows, "I don't
-  /// know this one") and "not now", near the top right of the writing page,
+  /// "I know this" and "not now", near the top right of the writing page,
   /// away from the writing hand; their line stays free when not offered.
   Widget _skips(BuildContext context) {
     final m = RulesScope.of(context);
@@ -1042,8 +1030,7 @@ class _WritingPageState extends State<_WritingPage> {
         ),
       );
     }
-    final asks = vm.canNotKnow && !card.isClaim;
-    if (!vm.canSkip && !asks) return const SizedBox.shrink();
+    if (!vm.canSkip) return const SizedBox.shrink();
     return Padding(
       padding: EdgeInsets.only(right: m.lineSpacing * 0.5),
       child: FittedBox(
@@ -1052,16 +1039,7 @@ class _WritingPageState extends State<_WritingPage> {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            if (asks)
-              ScribbleButton(
-                small: true,
-                key: const Key('practice-dont-know'),
-                label: "I don't know this one",
-                arrow: false,
-                color: NotebookPalette.pencil,
-                onPressed: vm.dontKnow,
-              )
-            else if (!card.isClaim)
+            if (!card.isClaim)
               ScribbleButton(
                 small: true,
                 key: const Key('practice-know'),
@@ -1070,17 +1048,15 @@ class _WritingPageState extends State<_WritingPage> {
                 color: NotebookPalette.pencil,
                 onPressed: vm.claimKnown,
               ),
-            if (vm.canSkip) ...[
-              if (asks || !card.isClaim) SizedBox(width: m.lineSpacing * 0.6),
-              ScribbleButton(
-                small: true,
-                key: const Key('practice-not-now'),
-                label: 'not now',
-                arrow: false,
-                color: NotebookPalette.pencil,
-                onPressed: vm.notNow,
-              ),
-            ],
+            if (!card.isClaim) SizedBox(width: m.lineSpacing * 0.6),
+            ScribbleButton(
+              small: true,
+              key: const Key('practice-not-now'),
+              label: 'not now',
+              arrow: false,
+              color: NotebookPalette.pencil,
+              onPressed: vm.notNow,
+            ),
           ],
         ),
       ),
@@ -1675,81 +1651,7 @@ class _Feedback extends StatelessWidget {
   }
 }
 
-// ------------------------------------------------------------ placement and rounds
-
-/// "Where do you start?": for each new script the learner circles "never
-/// written it", "a little" or "I can write it", then ticks "start writing".
-/// Nothing circled is fine: the first cards find the level.
-class _PlacementPage extends StatelessWidget {
-  const _PlacementPage({required this.vm, required this.view, required this.side});
-
-  final PracticeViewModel vm;
-  final PlacementView view;
-  final PageSide side;
-
-  static const _choices = [
-    (SelfReport.never, 'never written it'),
-    (SelfReport.little, 'a little'),
-    (SelfReport.fluent, 'I can write it'),
-  ];
-
-  @override
-  Widget build(BuildContext context) {
-    final intro = <Widget>[
-      const PageTitle('Practice', margin: MarginNote('new!')),
-      const Heading('Where do you start?', highlight: NotebookPalette.yellow),
-      const PencilLine('circle how well you write each script; a few letters will check it.'),
-      const PencilLine('not sure? just start: the first cards find your level.'),
-    ];
-    final start = CheckLine(
-      key: const Key('placement-start'),
-      boxKey: const Key('placement-start-box'),
-      label: 'start writing',
-      value: false,
-      onChanged: (_) => vm.startPractice(),
-    );
-    final rows = <Widget>[
-      for (final s in view.scripts) ...[
-        PageRow(
-          child: OnRules(
-            child: Text.rich(
-              TextSpan(
-                children: [
-                  TextSpan(text: s.name, style: HandStyles.body(RulesScope.of(context))),
-                  TextSpan(
-                    text: '   ${s.sample}',
-                    style: HandStyles.script(s.scriptCode, RulesScope.of(context).bodySize, color: NotebookPalette.pencil),
-                  ),
-                ],
-              ),
-              maxLines: 1,
-            ),
-          ),
-        ),
-        InlineRow(
-          children: [
-            for (final (r, label) in _choices)
-              Circled(
-                key: Key('placement-${s.id}-${r.jsonName}'),
-                seed: '${s.id}$label',
-                selected: s.choice == r,
-                semanticLabel: '${s.name}: $label',
-                onSelected: () => vm.choosePlacement(s.id, s.choice == r ? null : r),
-                child: Text(label, style: HandStyles.small(RulesScope.of(context))),
-              ),
-          ],
-        ),
-      ],
-      const BlankLine(),
-      start,
-    ];
-    return switch (side) {
-      PageSide.left => RuledPage(children: intro),
-      PageSide.right => RuledPage(key: const Key('placement'), children: [const BlankLine(), ...rows]),
-      PageSide.single => RuledPage(key: const Key('placement'), children: [...intro, ...rows]),
-    };
-  }
-}
+// ------------------------------------------------------------ rounds
 
 /// The end of a round: what was done, and a box to tick for another round
 /// (practice never runs dry).
@@ -1813,94 +1715,6 @@ class _LearnedGlyphs extends StatelessWidget {
               color: NotebookPalette.lime,
               child: HandText(glyph, scriptCode: script, maxLines: 1),
             ),
-        ],
-      ),
-    );
-  }
-}
-
-// ------------------------------------------------------------ calibration
-
-const _calibrationIntro = <Widget>[
-  PageTitle('Practice', margin: MarginNote('first!')),
-  Heading('My pace', highlight: NotebookPalette.yellow),
-  PencilLine('before the first lesson, write a few letters you know, at your normal speed.'),
-  PencilLine('this sets how long a new letter should take you: nobody is timed against anyone else.'),
-];
-
-/// The calibration task: one familiar letter at a time in a writing slot,
-/// "done" after each (practice-session spec, "Baseline calibration").
-class _CalibrationPage extends StatelessWidget {
-  const _CalibrationPage({required this.vm, required this.cal, required this.intro});
-
-  final PracticeViewModel vm;
-  final CalibrationView cal;
-  final bool intro;
-
-  @override
-  Widget build(BuildContext context) {
-    final m = RulesScope.of(context);
-    return RuledSheet(
-      child: Column(
-        key: const Key('calibration'),
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          if (intro) ...[
-            const PageTitle('Practice', margin: MarginNote('first!')),
-            const PencilLine('write each letter you know, at your normal speed'),
-          ] else ...[
-            const BlankLine(),
-            const Heading('Measure my pace', highlight: NotebookPalette.yellow),
-          ],
-          PageRow(
-            margin: MarginNote('${cal.index + 1}/${cal.total}', color: NotebookPalette.pencil),
-            child: OnRules(
-              child: Text(
-                'write  ${cal.letter}',
-                key: const Key('calibration-letter'),
-                style: HandStyles.body(m).copyWith(fontSize: m.lineSpacing * 0.9),
-              ),
-            ),
-          ),
-          Expanded(
-            child: LayoutBuilder(
-              builder: (context, c) {
-                // A roughly square writing box: as tall as about three
-                // quarters of the width allows (so it grows on tablets), at
-                // least three lines, in whole lines so the rows below stay
-                // on the rules, and never more than the page has left.
-                final room = math.max(2, (c.maxHeight / m.lineSpacing).floor() - 1);
-                final wanted = math.max(3, (c.maxWidth * 0.75 / m.lineSpacing).floor());
-                return Align(
-                  alignment: Alignment.topCenter,
-                  child: SizedBox(
-                    height: math.min(room, wanted) * m.lineSpacing,
-                    child: PracticeSlotView(
-                      key: const Key('slot-calibration'),
-                      ink: vm.inkFor(PracticeSlot.target),
-                      direction: TextDirection.ltr,
-                      guide: cal.letter,
-                      guideScript: 'Latn',
-                      level: Assistance.recall,
-                    ),
-                  ),
-                );
-              },
-            ),
-          ),
-          PageRow(
-            child: SizedBox(
-              height: m.lineSpacing,
-              child: Align(
-                alignment: AlignmentDirectional.bottomStart,
-                child: ScribbleButton(
-                  key: const Key('calibration-done'),
-                  label: cal.index + 1 == cal.total ? 'done: start!' : 'done',
-                  onPressed: vm.calibrationNext,
-                ),
-              ),
-            ),
-          ),
         ],
       ),
     );

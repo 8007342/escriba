@@ -95,16 +95,15 @@ void main() {
     expect(find.byKey(const Key('erased-note')), findsOneWidget);
   });
 
-  testWidgets('Settings: toggles are ticks; recalibrate is a scribbled word', (tester) async {
+  testWidgets('Settings: toggles are ticks; the speed is only told', (tester) async {
     final vms = await pumpApp(tester, const Size(1366, 1024));
     await openTab(tester, 'settings');
     final settings = vms.settings as MockSettings;
     await tester.tap(find.byKey(const Key('setting-calligraphy-box')));
     await tester.pump(const Duration(milliseconds: 400));
     expect(settings.calligraphyFeedback, isFalse, reason: 'on by default; the tick turns it off');
-    await tester.tap(find.byKey(const Key('recalibrate')));
-    await tester.pump();
-    expect(settings.recalibrated, 1);
+    expect(find.text('about 38 letters/min'), findsOneWidget);
+    expect(find.byKey(const Key('recalibrate')), findsNothing);
   });
 
   testWidgets('Alphabets: circling a script opens its page; thumbs vote', (tester) async {

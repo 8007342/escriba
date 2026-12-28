@@ -18,7 +18,6 @@ import '../ink/ink_controller.dart';
 import '../ink/render/brushes.dart' show BrushKind;
 import '../learning/assistance.dart';
 import '../learning/practice_focus.dart' show PracticeMode;
-import '../learning/proficiency.dart' show SelfReport;
 import '../notebook_ui/theme.dart' show FeedbackTone;
 import 'script_info.dart' show HandChoice;
 import 'writing_size.dart' show InputClass, WritingSize;
@@ -27,7 +26,6 @@ export '../ink/ink_controller.dart' show InkController, InkEvent;
 export '../ink/render/brushes.dart' show BrushKind;
 export '../learning/assistance.dart' show Assistance;
 export '../learning/practice_focus.dart' show PracticeMode;
-export '../learning/proficiency.dart' show SelfReport;
 export '../notebook_ui/theme.dart' show FeedbackTone;
 export 'script_info.dart' show HandChoice;
 export 'writing_size.dart' show InputClass, WritingSize;
@@ -501,39 +499,6 @@ class PromptCardView {
   bool get hidesModel => level == AssistanceLevel.recall || isDictation || hidesTransliteration;
 }
 
-/// One target script on the "where do you start?" page.
-@immutable
-class PlacementScriptView {
-  const PlacementScriptView({
-    required this.id,
-    required this.name,
-    required this.sample,
-    required this.scriptCode,
-    this.choice,
-  });
-
-  final String id;
-
-  /// e.g. "Cyrillic".
-  final String name;
-
-  /// A few letters of the script, e.g. "абв".
-  final String sample;
-  final String scriptCode;
-
-  /// What the learner circled (null: nothing yet).
-  final SelfReport? choice;
-}
-
-/// The self-report before placement: for each script the learner circles
-/// "never written it", "a little" or "I can write it", then ticks "start".
-/// Nothing circled is fine: practice then finds their level by itself.
-@immutable
-class PlacementView {
-  const PlacementView({required this.scripts});
-  final List<PlacementScriptView> scripts;
-}
-
 /// The end of a round of practice, with the handwritten "another round"
 /// box.
 @immutable
@@ -570,16 +535,12 @@ class RunScriptSettingView {
     required this.id,
     required this.name,
     required this.scriptCode,
-    this.selfReport,
     this.placement = '',
   });
 
   final String id;
   final String name;
   final String scriptCode;
-
-  /// What the learner circled on "Where do you start?" (null: nothing).
-  final SelfReport? selfReport;
 
   /// Where placement put them, e.g. "finding your level" or "placed past
   /// 2 letter groups".
@@ -894,18 +855,6 @@ class StrokeHintView {
   final bool cellSpace;
 }
 
-/// The baseline calibration task: timed familiar letters (practice-session
-/// spec, "Baseline calibration").
-@immutable
-class CalibrationView {
-  const CalibrationView({required this.letter, required this.index, required this.total});
-
-  /// The familiar letter to write now.
-  final String letter;
-  final int index;
-  final int total;
-}
-
 /// Reference strokes of the target glyph for the stroke-order demo:
 /// centrelines in a 0..1 box (y down), in writing order.
 @immutable
@@ -934,14 +883,7 @@ abstract interface class PracticeViewModel implements Listenable {
   void toggleLanguage(String scriptId);
   void allLanguages();
 
-  /// Non-null while the baseline calibration runs (before the first
-  /// practice, or after "measure again").
-  CalibrationView? get calibration;
-
-  /// The calibration letter is written: time it and move on.
-  void calibrationNext();
-
-  /// Ink of a writing slot (calibration uses [PracticeSlot.target]).
+  /// Ink of a writing slot.
   InkController inkFor(PracticeSlot slot);
 
   /// Stroke data for the demo animation, when the target glyph has some.
@@ -965,12 +907,9 @@ abstract interface class PracticeViewModel implements Listenable {
   /// "Not now": another card; this item stays away for the session.
   void notNow();
 
-  /// Whether the card asks what the learner knows, and takes "I don't know
-  /// this one" for an answer.
-  bool get canNotKnow;
-
-  /// "I don't know this one": it is taught, and nothing counts against them.
-  void dontKnow();
+  /// How long a hidden letter waits for the pen before its model fades in:
+  /// it follows how long this learner usually needs to start.
+  Duration get hintAfter;
 
   /// Whether a tap on the hand tag asks this card in the other hand.
   bool get canSwitchHand;
@@ -1055,16 +994,6 @@ abstract interface class PracticeViewModel implements Listenable {
 
   /// Votes on how the target glyph looks in a style (thumbs up/down).
   void vote(String styleId, bool? up);
-
-  /// Non-null while the learner can say where they start in each new
-  /// script (fresh, wiped or anonymous profile), before the first card.
-  PlacementView? get placement;
-
-  /// Circles (or clears, with null) a starting point for [scriptId].
-  void choosePlacement(String scriptId, SelfReport? choice);
-
-  /// Ends the self-report; scripts left blank are placed silently.
-  void startPractice();
 
   /// Non-null at the end of a round: the page offers "another round".
   RoundEndView? get roundEnd;
@@ -1381,25 +1310,12 @@ abstract interface class SettingsViewModel implements Listenable {
   CheckPaceOption get checkPace;
   set checkPace(CheckPaceOption v);
 
-  /// Baseline speed, e.g. "38 letters/min"; null before calibration.
-  String? get baseline;
-
-  /// Margin note beside the speed when the last calibration looked
-  /// unusual ("pace looked unusual — measure again later"), else null.
-  String? get baselineNote;
-
-  /// Starts the baseline calibration again.
-  void recalibrate();
-
-  /// Saves profile + attempts as a file.
-  void export();
+  /// The learner's pace, found out as they write, e.g. "38 letters/min".
+  String get baseline;
 
   /// Strictly local-only personal-hand prototype adaptation.
   bool get localAdaptation;
   set localAdaptation(bool v);
-
-  /// Explicit manual opt-in download of privacy-scrubbed CC0 anonymous strokes.
-  void exportAnonymousStrokes();
 
   /// True on Web when `beforeinstallprompt` has fired and the PWA can be installed.
   bool get canInstallPwa;
@@ -1409,9 +1325,6 @@ abstract interface class SettingsViewModel implements Listenable {
 
   /// Margin note when nothing is stored (IndexedDB unavailable).
   String? get storageNote;
-
-  /// Result of the last export ("saved escriba-2026-11-28.json").
-  String? get exportNote;
 
   /// Erases all local data. Only called after the learner crossed the
   /// item out *and* ticked "yes, really".
