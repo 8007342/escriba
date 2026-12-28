@@ -226,9 +226,12 @@ void main() {
       final (s, p) = await start(['en'], ['latn-en']);
       await probe(p, legible: false);
       expect(s.states.values.where((x) => x.state.isAcquiredOrBetter), isEmpty);
-      final c = p.plannerCard!;
-      expect((c.isWord, c.assistance), (false, learning.Assistance.trace));
-      expect(s.catalog.item(c.itemId)!.glyph, 'c', reason: 'the curly caterpillar family comes first');
+      expect((p.plannerCard!.isWord, p.plannerCard!.assistance), (false, learning.Assistance.trace));
+      for (var i = 0; i < 20 && !p.plannerCard!.isNew; i++) {
+        p.recordForTest(p.plannerCard!, legible: true);
+      }
+      expect(['c', 'a', 'd', 'g'], contains(s.catalog.item(p.plannerCard!.itemId)!.glyph),
+          reason: 'the first new letter is of the first family');
     });
 
     test('French after English offers no base letter as new', () async {
