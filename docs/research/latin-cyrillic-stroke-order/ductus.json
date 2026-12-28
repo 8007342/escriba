@@ -20,6 +20,8 @@
   {"id": "edu-arrows", "title": "Edu AU VIC WA NT Arrows, a Google Fonts family by Tina Anderson and Corey Anderson for the handwriting taught in Victoria, Western Australia and the Northern Territory: each glyph carries a start dot and one arrow; read from a render", "url": "https://github.com/google/fonts/tree/main/ofl/eduauvicwantarrows", "licence": "SIL Open Font License 1.1. It shows the first stroke only. Its arrows on 0, 5 and 7 contradict both pen datasets."},
   {"id": "playwrite", "title": "TypeTogether Playwrite: README and sources/data/models-all.csv, the per-country choice of letter variants that came out of the Primarium research", "url": "https://github.com/TypeTogether/Playwrite", "licence": "SIL Open Font License 1.1. Used for the allograph and cursive tables."},
   {"id": "wikipedia", "title": "Wikipedia: Regional handwriting variation, Russian cursive, Cursive, D'Nealian, Zaner-Bloser (teaching script), fr: Écriture cursive, ru: Русское рукописное письмо", "url": "https://en.wikipedia.org/wiki/Regional_handwriting_variation", "licence": "CC BY-SA 4.0. Most of the regional claims carry no citation there."},
+  {"id": "lls-ce1", "title": "Lelivrescolaire.fr, guide pédagogique Français CE1 (2025): asks the teacher to watch the direction in which accents are traced, from left to right. Found through a web search on 2026-12-28; the page itself could not be opened from this network (connection reset), so only the search summary was read", "url": "https://primary-assets-lite.lls.fr/book/29542843/resourcesmenu/-fr-ce1-guide-100725-calameo-278.pdf", "licence": "Read as a source, nothing copied."},
+  {"id": "eduscol-ecriture", "title": "Eduscol (French ministry of education), resources on teaching handwriting: the bar of t, the dot of i and the diacritics are traced after the letters. Found through a web search on 2026-12-28; the page itself could not be opened from this network (connection reset), so only the search summary was read", "url": "https://eduscol.education.fr/document/13807/download", "licence": "Read as a source, nothing copied."},
   {"id": "background", "title": "The researcher's background knowledge of school programmes (Zaner-Bloser, Handwriting Without Tears, UK letter families, Russian copybooks), not checked against an opened source", "url": "", "licence": ""}
  ],
  "rules": [
@@ -30,10 +32,10 @@
   "A retrace may always be replaced by a lift, and the other way round: the same order with one more or one fewer pen-down is the same ductus."
  ],
  "marks": {
-  "rule": "A letter with a mark is its base letter, written whole, and then the mark (rule 4 above; the dots of ё and the breve of й included). The marks themselves are drawn by the general school rules: acute, grave and the comma below from the top down; circumflex, caron, breve, tilde, macron and the bar of đ from left to right; two dots from left to right; the ring anticlockwise from the top; the cedilla from the letter down and round its hook. The table of letters is tool/refs/print/marks.json.",
+  "rule": "A letter with a mark is its base letter, written whole, and then the mark (rule 4 above; the dots of ё and the breve of й included). The marks themselves are drawn from left to right, as lls-ce1 asks for the French accents and as rule 1 says of every bar: the acute rises from its lower left end, the grave falls from its upper left end; circumflex, caron, breve, tilde, macron and the bar of đ run from left to right; the comma below is pulled down; two dots from left to right; the ring anticlockwise from the top; the cedilla from the letter down and round its hook. The table of letters is tool/refs/print/marks.json.",
   "demo_evidence": "general rule",
-  "sources": ["background"],
-  "alternatives": ["the acute drawn upwards from the lower left, as many Spanish and Portuguese hands do", "the mark before the base in fast hands"],
+  "sources": ["lls-ce1", "eduscol-ecriture", "background"],
+  "alternatives": ["the acute pulled down from its upper right end, as top-to-bottom hands do", "the marks of a whole word added after the word (eduscol-ecriture, for joined writing)"],
   "model_font": "í ì î ï ī are the dotless stem and the mark: the font draws no dot under the mark. ј ѕ Ј Ѕ are drawn as Latin j s J S."
  },
  "letters": {
@@ -3987,6 +3989,78 @@
      "shape_twin": "latn.S",
      "note": "Macedonian. The same shape as Latin S: its evidence is borrowed.",
      "demo_evidence": "two sources",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+
+  },
+  "latn.æ": {
+   "glyph": "æ",
+   "forms": {
+    "print": {
+     "pen_downs": 3,
+     "min_pen_downs": 2,
+     "accepted_pen_downs": [2, 3],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.05,0.1],[0.25,0],[0.45,0.2],[0.47,1]], "words": "as the two-storey a: the hook over the top -> straight down the middle"},
+      {"kind": "body", "waypoints": [[0.47,0.45],[0.2,0.5],[0,0.75],[0.2,1],[0.47,0.8]], "words": "lift -> from the middle anticlockwise round the bowl back to the stem"},
+      {"kind": "body", "waypoints": [[0.47,0.48],[1,0.48],[0.9,0.1],[0.72,0],[0.5,0.3],[0.55,0.8],[0.75,1],[0.97,0.9]], "words": "as e: lift -> bar to the right -> anticlockwise over the top, down and round to the lower right"}
+     ],
+     "evidence": [],
+     "sources": ["background"],
+     "note": "No source opened for this letter: assembled from a and e by the general rules (left part first, each part in its own order).",
+     "demo_evidence": "general rule",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "latn.Æ": {
+   "glyph": "Æ",
+   "forms": {
+    "print": {
+     "pen_downs": 6,
+     "min_pen_downs": 5,
+     "accepted_pen_downs": [5, 6],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.47,0],[0.02,1]], "words": "as A: start at the top -> slant down to the bottom left"},
+      {"kind": "body", "waypoints": [[0.62,0],[0.62,1]], "words": "lift -> from the top straight down the middle stem"},
+      {"kind": "body", "waypoints": [[0.2,0.65],[0.62,0.65]], "words": "lift -> the bar of A from the slant to the stem"},
+      {"kind": "body", "waypoints": [[0.47,0],[1,0]], "words": "as E: lift -> top bar from left to right"},
+      {"kind": "body", "waypoints": [[0.62,0.47],[0.94,0.47]], "words": "lift -> middle bar from left to right"},
+      {"kind": "body", "waypoints": [[0.62,1],[1,1]], "words": "lift -> bottom bar from left to right"}
+     ],
+     "evidence": [],
+     "sources": ["background"],
+     "note": "No source opened for this letter: assembled from A and E by the general rules (the left letter first, stems before bars, bars from the top).",
+     "demo_evidence": "general rule",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "latn.Œ": {
+   "glyph": "Œ",
+   "forms": {
+    "print": {
+     "pen_downs": 5,
+     "min_pen_downs": 4,
+     "accepted_pen_downs": [4, 5],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.59,0],[0.4,0],[0.12,0.12],[0,0.5],[0.12,0.88],[0.4,1],[0.59,1]], "words": "as O: start at the top of the stem -> anticlockwise round to the foot of the stem"},
+      {"kind": "body", "waypoints": [[0.59,0],[0.59,1]], "words": "lift -> from the top straight down the stem"},
+      {"kind": "body", "waypoints": [[0.59,0],[1,0]], "words": "as E: lift -> top bar from left to right"},
+      {"kind": "body", "waypoints": [[0.59,0.47],[0.95,0.47]], "words": "lift -> middle bar from left to right"},
+      {"kind": "body", "waypoints": [[0.59,1],[1,1]], "words": "lift -> bottom bar from left to right"}
+     ],
+     "evidence": [],
+     "sources": ["background"],
+     "note": "No source opened for this letter: assembled from O and E by the general rules.",
+     "demo_evidence": "general rule",
      "ready_start": false,
      "ready": false,
      "confidence": "low"

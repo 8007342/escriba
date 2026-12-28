@@ -159,6 +159,8 @@ fn fit_marked(face: &Face, glyph: &str, base: &str, strokes: &Value, mark: &str)
             let t: Vec<P> = [(0.4, 0.0), (0.45, 0.3), (0.95, 0.6), (0.6, 0.97), (0.0, 0.9)].iter().map(|w| (c.0 + w.0 * (c.2 - c.0), c.1 + w.1 * (c.3 - c.1))).collect();
             f.strokes.push(smooth(&walk(&rest, &line, &resample(&t, STEP)))); }
         "circumflex" | "caron" | "breve" | "tilde" | "macron" => f.strokes.push(spine(&rest, &parts[0], true)),
+        // Left to right like every bar: the acute rises.
+        "acute" => { let mut s = spine(&rest, &parts[0], false); s.reverse(); f.strokes.push(s); }
         _ => f.strokes.push(spine(&rest, &parts[0], false)),
     } }
     f.mask = mask; f.adv = adv;
