@@ -18,8 +18,9 @@ Color? masteryColor(MasteryState s) => switch (s) {
 /// Per-script page of practice-grid cells coloured by mastery, the script
 /// picker (circle a script), and style samples with doodled thumbs.
 class AlphabetsPage extends StatelessWidget {
-  const AlphabetsPage({super.key, required this.vm, required this.side});
+  const AlphabetsPage({super.key, required this.vm, required this.side, this.onLanguages});
 
+  final VoidCallback? onLanguages;
   final AlphabetsViewModel vm;
   final PageSide side;
 
@@ -28,6 +29,7 @@ class AlphabetsPage extends StatelessWidget {
     return Listen(
       listenable: vm,
       builder: (context) {
+        if (vm.scripts.isEmpty) return NothingToLearn(title: 'Alphabets', onLanguages: onLanguages);
         final m = RulesScope.of(context);
         final script = vm.scripts.firstWhere((s) => s.id == vm.selectedId, orElse: () => vm.scripts.first);
         final picker = <Widget>[

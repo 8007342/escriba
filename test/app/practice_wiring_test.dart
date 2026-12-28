@@ -424,8 +424,8 @@ void main() {
     final s = await testServices(profile: calibratedProfile());
     await pumpReal(tester, phone, s);
     await openTab(tester, 'languages');
-    expect(find.byKey(const Key('learning-box-arab')), findsOneWidget);
-    await tester.tap(find.byKey(const Key('learning-box-arab')));
+    expect(find.byKey(const Key('learn-box-ar')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('learn-box-ar')));
     await tester.pump(const Duration(milliseconds: 400));
     expect(s.targets, isNot(contains('arab')));
 

@@ -20,7 +20,9 @@ Use a fresh profile (or clear site data) so calibration shows.
 - switches Flutter semantics on, so controls appear in the DOM as
   `<flt-semantics>` nodes; controls with a string key carry it as
   `flt-semantics-identifier` (`calibration-done`, `practice-check`,
-  `practice-next`, `tab-<section>`, and the writing surfaces
+  `practice-next`, `tab-<section>`, the ticks of the Languages page
+  `understand-box-<tag>` and `learn-box-<tag>` (`en`, `ja`, `zh-Hans`, ...),
+  and the writing surfaces
   `slot-calibration`, `slot-known`, `slot-target` / `slot-target-rtl`);
 - prints events to the console:
 

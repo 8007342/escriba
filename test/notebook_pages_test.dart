@@ -44,25 +44,25 @@ void main() {
     final vms = await pumpApp(tester, const Size(1366, 1024));
     await openTab(tester, 'languages');
     final langs = vms.languages as MockLanguages;
-    expect(langs.known.firstWhere((o) => o.id == 'de').selected, isFalse);
+    expect(langs.rows.firstWhere((o) => o.tag == 'es').understood, isFalse);
 
-    await tester.tap(find.byKey(const Key('known-box-de')));
+    await tester.tap(find.byKey(const Key('understand-box-es')));
     await tester.pump(const Duration(milliseconds: 400));
-    expect(langs.known.firstWhere((o) => o.id == 'de').selected, isTrue);
+    expect(langs.rows.firstWhere((o) => o.tag == 'es').understood, isTrue);
 
-    final r = tester.getRect(find.byKey(const Key('known-box-pt')));
+    final r = tester.getRect(find.byKey(const Key('learn-box-fr')));
     await drawStroke(tester, [
       r.topLeft + Offset(r.width * .15, r.height * .5),
       r.topLeft + Offset(r.width * .4, r.height * .85),
       r.topLeft + Offset(r.width * .95, r.height * .05),
     ], kind: PointerDeviceKind.stylus);
-    expect(langs.known.firstWhere((o) => o.id == 'pt').selected, isTrue);
+    expect(langs.rows.firstWhere((o) => o.tag == 'fr').learning, isTrue);
 
     // Unticking a target keeps it listed (progress is kept).
-    await tester.tap(find.byKey(const Key('learning-box-ru')));
+    await tester.tap(find.byKey(const Key('learn-box-ru')));
     await tester.pump(const Duration(milliseconds: 400));
-    expect(langs.learning.firstWhere((o) => o.id == 'ru').selected, isFalse);
-    expect(find.byKey(const Key('learning-ru')), findsOneWidget);
+    expect(langs.rows.firstWhere((o) => o.tag == 'ru').learning, isFalse);
+    expect(find.byKey(const Key('language-row-ru')), findsOneWidget);
   });
 
   testWidgets('Settings: erasing needs a cross-out AND the "yes, really" tick', (tester) async {

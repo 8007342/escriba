@@ -42,12 +42,12 @@ void main() {
       final st = learning.ItemState(key: arabItem.stateKey);
       await s.saveState(st);
       final langs = RealLanguages(s);
-      expect(langs.learning.firstWhere((o) => o.id == 'arab').selected, isTrue);
+      expect(langs.rows.firstWhere((o) => o.tag == 'ar').learning, isTrue);
 
-      langs.setLearning('arab', false);
+      langs.setLearning('ar', false);
       await pumpEventQueue();
       expect(s.targets, isNot(contains('arab')));
-      expect(langs.learning.firstWhere((o) => o.id == 'arab').selected, isFalse);
+      expect(langs.rows.firstWhere((o) => o.tag == 'ar').learning, isFalse);
       expect((await s.repo.loadProfile()).targetScripts, isNot(contains('arab')));
       expect(await s.repo.itemState(arabItem.stateKey), isNotNull, reason: 'progress kept');
 
@@ -57,7 +57,7 @@ void main() {
         practice.next();
       }
 
-      langs.setLearning('arab', true);
+      langs.setLearning('ar', true);
       await pumpEventQueue();
       expect(s.targets, contains('arab'));
       expect(s.states[arabItem.stateKey], isNotNull);
@@ -66,11 +66,11 @@ void main() {
     test('interests and known languages persist', () async {
       final s = await testServices();
       final langs = RealLanguages(s);
-      expect(langs.known.map((o) => o.id), ['en', 'fr', 'es']);
+      expect([for (final r in langs.rows) if (r.understood) r.tag], ['en', 'es', 'fr']);
       expect(langs.interests.where((i) => i.hobby), isNotEmpty);
       expect(langs.interests.every((i) => i.selected), isTrue);
       langs.setInterest('gardening', false);
-      langs.setKnown('fr', false);
+      langs.setUnderstood('fr', false);
       await pumpEventQueue();
       final p = await s.repo.loadProfile();
       expect(p.interests, isNot(contains('gardening')));

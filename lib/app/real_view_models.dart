@@ -8,6 +8,7 @@ import 'package:flutter/painting.dart';
 
 import '../audio/audio.dart' show letterSoundCue;
 import '../content/catalog.dart';
+import '../content/language.dart';
 import '../content/model.dart' as content;
 import '../learning/learning.dart' as learning;
 import 'adapters.dart' show fallbackBaseline;
@@ -58,71 +59,49 @@ abstract class _ServicesVm extends ChangeNotifier {
 
 // ---------------------------------------------------------------- languages
 
-/// Display names of target languages, by pack language.
-const _targetNames = <String, (String, String)>{
-  'ar': ('العربية', 'Arabic'),
-  'zh-Hans': ('简体中文', 'Chinese (simplified)'),
-  'zh-Hant': ('繁體中文', 'Chinese (traditional)'),
-  'ru': ('Русский', 'Russian'),
-  'ja': ('日本語', 'Japanese'),
-  'he': ('עברית', 'Hebrew'),
-  'hi': ('हिन्दी', 'Hindi'),
-  'ko': ('한국어', 'Korean'),
-};
-
-/// Known (reference) languages the Latin pack has names and examples for.
-const knownLanguageNames = <String, (String, String)>{
-  'en': ('English', 'English'),
-  'fr': ('Français', 'French'),
-  'es': ('Español', 'Spanish'),
-};
-
 class RealLanguages extends _ServicesVm implements LanguagesViewModel {
   @override
-  void selectAllLanguages() => s.updateProfile(s.profile.copyWith(targetScripts: _targetOrder));
+  void learnAllLanguages() => s.updateProfile(s.profile.copyWith(targetScripts: _ordered({
+    ...s.profile.targetScripts,
+    for (final l in s.catalog.languages)
+      if (!s.understood.contains(l.tag)) l.trackId,
+  }, _targetOrder)));
 
   @override
   void selectAllTopics() => s.updateProfile(s.profile.copyWith(interests: [for (final topic in interests) topic.id]));
 
   RealLanguages(super.s);
 
-  @override
-  List<LanguageOption> get known => [
-    for (final e in knownLanguageNames.entries)
-      LanguageOption(
-        id: e.key,
-        nativeName: e.value.$1,
-        englishName: e.value.$2,
-        scriptCode: 'Latn',
-        selected: s.profile.knownLanguages.contains(e.key),
-      ),
+  /// Tracks in the default order, then the others in table order.
+  List<String> get _targetOrder => [
+    ...DefaultSelection.targetScripts,
+    for (final l in s.catalog.languages)
+      if (!DefaultSelection.targetScripts.contains(l.trackId)) l.trackId,
   ];
 
-  /// Target scripts in the catalog's default order, then any others.
-  List<String> get _targetOrder {
-    final all = [for (final t in s.catalog.targetScripts) t.id];
-    return [
-      for (final id in DefaultSelection.targetScripts)
-        if (all.contains(id)) id,
-      for (final id in all)
-        if (!DefaultSelection.targetScripts.contains(id)) id,
-    ];
-  }
+  /// Languages understood, in the order explanations are looked up: the
+  /// original three first, then the others in table order.
+  List<String> get _understoodOrder => [
+    ...DefaultSelection.knownLanguages,
+    for (final l in s.catalog.languages)
+      if (!DefaultSelection.knownLanguages.contains(l.tag)) l.tag,
+  ];
 
   @override
-  List<LanguageOption> get learning => [for (final id in _targetOrder) _option(id)];
+  List<LanguageRow> get rows => [for (final l in s.catalog.languages) _row(l)];
 
-  LanguageOption _option(String scriptId) {
-    final script = s.catalog.track(scriptId)!;
-    final pack = s.catalog.pack(script.packIds.first)!;
-    final names = _targetNames[pack.lang] ?? (pack.nativeName, pack.name['en'] ?? scriptId);
-    return LanguageOption(
-      id: scriptId,
-      nativeName: names.$1,
-      englishName: names.$2,
-      scriptCode: script.packIds.length > 1 ? ScriptInfo.of(scriptId).iso : pack.script,
-      selected: s.profile.targetScripts.contains(scriptId),
-      direction: script.direction == content.ScriptDirection.rtl ? TextDirection.rtl : TextDirection.ltr,
+  LanguageRow _row(Language l) {
+    final understood = s.profile.knownLanguages.contains(l.tag);
+    return LanguageRow(
+      tag: l.tag,
+      ownName: l.ownName,
+      name: s.nameOf(l.names, l.ownName),
+      scriptCode: ScriptInfo.of(l.trackId).iso,
+      direction: l.isRtl ? TextDirection.rtl : TextDirection.ltr,
+      understood: understood,
+      learning: s.profile.targetScripts.contains(l.trackId),
+      canUnderstand: understood || l.explains,
+      note: l.explains ? null : 'explanations in this language are not ready yet',
     );
   }
 
@@ -131,35 +110,41 @@ class RealLanguages extends _ServicesVm implements LanguagesViewModel {
     for (final d in s.catalog.domains?.domains ?? const <content.Domain>[])
       InterestOption(
         id: d.id,
-        label: (d.name['en'] ?? d.id).toLowerCase(),
+        label: s.nameOf(d.name, d.id).toLowerCase(),
         selected: s.profile.interests.contains(d.id),
         hobby: d.kind == 'hobby',
       ),
   ];
 
-  List<String> _toggle(List<String> list, String id, bool on, List<String> order) {
-    final set = {...list};
-    on ? set.add(id) : set.remove(id);
-    return [
-      for (final o in order)
-        if (set.contains(o)) o,
-      for (final o in set)
-        if (!order.contains(o)) o,
-    ];
-  }
+  /// [set] in [order]; ids [order] does not know are kept at the end.
+  static List<String> _ordered(Set<String> set, List<String> order) => [
+    for (final o in order)
+      if (set.contains(o)) o,
+    for (final o in set)
+      if (!order.contains(o)) o,
+  ];
+
+  static List<String> _toggle(List<String> list, String id, bool on, List<String> order) =>
+      _ordered(on ? {...list, id} : ({...list}..remove(id)), order);
 
   @override
-  void setKnown(String id, bool selected) {
-    final next = _toggle(s.profile.knownLanguages, id, selected, knownLanguageNames.keys.toList());
-    if (next.isEmpty) return; // keep at least one reference language
+  void setUnderstood(String tag, bool on) {
+    final l = s.catalog.language(tag);
+    if (l == null || on && !l.explains) return;
+    final next = _toggle(s.profile.knownLanguages, tag, on, _understoodOrder);
+    // Keep at least one language to explain things in.
+    if (!next.any((t) => s.catalog.language(t) != null)) return;
     s.updateProfile(s.profile.copyWith(knownLanguages: next));
   }
 
   /// Deselecting a target only removes it from planning; its item states
   /// stay in storage, so re-ticking resumes where the learner left off.
   @override
-  void setLearning(String id, bool selected) =>
-      s.updateProfile(s.profile.copyWith(targetScripts: _toggle(s.profile.targetScripts, id, selected, _targetOrder)));
+  void setLearning(String tag, bool on) {
+    final l = s.catalog.language(tag);
+    if (l == null) return;
+    s.updateProfile(s.profile.copyWith(targetScripts: _toggle(s.profile.targetScripts, l.trackId, on, _targetOrder)));
+  }
 
   @override
   void setInterest(String id, bool selected) {
@@ -179,20 +164,22 @@ class RealAlphabets extends _ServicesVm implements AlphabetsViewModel {
   String? _inspectedId;
 
   /// One page per pack of each selected target (Japanese: hiragana,
-  /// katakana, kanji).
+  /// katakana, kanji); the Latin tracks share a pack and have a page each.
   @override
   List<ScriptSummaryView> get scripts => [
     for (final t in s.targets)
-      for (final pid in s.catalog.track(t)!.packIds) _summary(t, s.catalog.pack(pid)!),
+      for (final pid in s.catalog.track(t)!.packIds) _summary(s.catalog.track(t)!, s.catalog.pack(pid)!),
   ];
 
-  ScriptSummaryView _summary(String scriptId, content.ContentPack p) {
-    final multi = s.catalog.track(scriptId)!.packIds.length > 1;
+  static String _pageId(Track t, content.ContentPack p) => t.sharesPack ? t.id : p.id;
+
+  ScriptSummaryView _summary(Track t, content.ContentPack p) {
+    final multi = t.packIds.length > 1;
     return ScriptSummaryView(
-      id: p.id,
+      id: _pageId(t, p),
       scriptCode: p.script,
-      name: (multi ? p.name['en'] : p.scriptName['en']) ?? p.id,
-      nativeName: multi ? p.nativeName : p.scriptNativeName,
+      name: s.nameOf(t.sharesPack ? t.name : (multi ? p.name : p.scriptName), p.id),
+      nativeName: t.sharesPack ? t.language!.ownName : (multi ? p.nativeName : p.scriptNativeName),
       direction: p.direction == content.ScriptDirection.rtl ? TextDirection.rtl : TextDirection.ltr,
     );
   }
@@ -211,20 +198,42 @@ class RealAlphabets extends _ServicesVm implements AlphabetsViewModel {
     notifyListeners();
   }
 
-  content.ContentPack? get _pack => s.catalog.pack(selectedId);
+  /// The open page: its track and pack.
+  (Track, content.ContentPack)? get _page {
+    final id = selectedId;
+    for (final t in s.targets) {
+      final track = s.catalog.track(t)!;
+      for (final pid in track.packIds) {
+        final p = s.catalog.pack(pid)!;
+        if (_pageId(track, p) == id) return (track, p);
+      }
+    }
+    return null;
+  }
+
+  List<content.Item> _items(Track t, content.ContentPack p) =>
+      t.sharesPack ? s.catalog.itemsForScript(t.id) : s.catalog.itemsForPack(p.id);
+
+  /// The inspected letter as the open page's language uses it.
+  content.Item? _inspected(Track t) {
+    final id = _inspectedId;
+    if (id == null) return null;
+    final it = s.catalog.item(id);
+    return it == null || !t.sharesPack ? it : s.catalog.item(Catalog.trackItemId(t.id, it));
+  }
 
   @override
   GlyphDetailView? get selectedGlyph {
-    final id = _inspectedId;
-    final p = _pack;
-    if (id == null || p == null) return null;
-    final it = s.catalog.item(id);
+    final page = _page;
+    if (page == null) return null;
+    final (t, p) = page;
+    final it = _inspected(t);
     if (it == null) return null;
-    final name = it.names[p.lang] ?? it.names['romanized'] ?? it.names['en'] ?? it.glyph;
+    final name = it.names[t.sharesPack ? t.language!.tag : p.lang] ?? it.names['romanized'] ?? it.names['en'] ?? it.glyph;
     return GlyphDetailView(
       id: it.id,
       glyph: it.glyph,
-      scriptId: p.scriptId,
+      scriptId: t.id,
       scriptCode: p.script,
       name: name,
       translit: it.translit ?? '',
@@ -232,9 +241,14 @@ class RealAlphabets extends _ServicesVm implements AlphabetsViewModel {
       forms: it.forms,
       examples: [
         for (final ex in it.examples.take(4))
-          '${ex.text}${ex.translit != null && ex.translit!.isNotEmpty ? ' (${ex.translit})' : ''}${ex.meanings['en'] != null ? ' = ${ex.meanings['en']}' : ''}',
+          [
+            ex.text,
+            if (ex.translit != null && ex.translit!.isNotEmpty) ' (${ex.translit})',
+            if (s.explained(ex.meanings, track: t.id) case final m?) ' = ${m.label}',
+          ].join(),
       ],
-      note: it.notes.isNotEmpty ? it.notes.first : null,
+      // Notes are written in English only.
+      note: it.notes.isNotEmpty && s.understood.contains('en') ? it.notes.first : null,
       state: uiState(s.states[it.id]?.state),
     );
   }
@@ -247,46 +261,47 @@ class RealAlphabets extends _ServicesVm implements AlphabetsViewModel {
 
   @override
   void speakInspectedGlyph() {
-    final id = _inspectedId;
-    final p = _pack;
-    if (id == null || p == null) return;
-    final it = s.catalog.item(id);
+    final t = _page?.$1;
+    if (t == null) return;
+    final it = _inspected(t);
     if (it == null) return;
     s.speechScheduler.unlockFromGesture();
-    final choice = s.speechScheduler.rotator.nextFor(it, extraWords: s.wordsFor(p.scriptId));
+    final choice = s.speechScheduler.rotator.nextFor(it, extraWords: s.wordsFor(t.id));
     final text = choice?.speakText ?? letterSoundCue(it);
     unawaited(s.speechScheduler.speakText(
       text: text,
-      locale: s.ttsLocaleFor(p.scriptId),
-      fallbackLocales: s.ttsFallbacksFor(p.scriptId),
+      locale: s.ttsLocaleFor(t.id),
+      fallbackLocales: s.ttsFallbacksFor(t.id),
     ));
   }
 
   @override
   void practiceInspectedGlyph() {
-    final id = _inspectedId;
-    final p = _pack;
-    if (id == null || p == null) return;
-    onPracticeItem?.call(p.scriptId, id);
+    final t = _page?.$1;
+    if (t == null) return;
+    final it = _inspected(t);
+    if (it == null) return;
+    onPracticeItem?.call(t.id, t.sharesPack ? Catalog.trackItemId(t.id, it) : it.id);
   }
 
   @override
   List<GlyphCellView> get glyphs {
-    final p = _pack;
-    if (p == null) return const [];
+    final page = _page;
+    if (page == null) return const [];
     return [
-      for (final it in s.catalog.itemsForPack(p.id))
+      for (final it in _items(page.$1, page.$2))
         GlyphCellView(id: it.id, glyph: it.glyph, state: uiState(s.states[it.id]?.state), label: it.translit),
     ];
   }
 
   @override
   List<StyleSampleView> get styles {
-    final p = _pack;
-    if (p == null) return const [];
-    final sample = s.catalog.itemsForPack(p.id).where((i) => i.kind != 'stroke').take(3).map((i) => i.glyph).join();
+    final page = _page;
+    if (page == null) return const [];
+    final (t, p) = page;
+    final sample = _items(t, p).where((i) => i.kind != 'stroke').take(3).map((i) => i.glyph).join();
     return [
-      for (final st in ScriptInfo.of(p.scriptId).styles)
+      for (final st in ScriptInfo.of(t.id).styles)
         StyleSampleView(
           id: st.id,
           name: st.name,
@@ -326,9 +341,7 @@ class RealProgress extends _ServicesVm implements ProgressViewModel {
 
   String _name(String scriptId) {
     final sc = s.catalog.track(scriptId)!;
-    return sc.packIds.length > 1
-        ? (_targetNames[s.catalog.pack(sc.packIds.first)!.lang]?.$2 ?? sc.name['en'] ?? scriptId)
-        : (sc.name['en'] ?? scriptId);
+    return s.nameOf(sc.packIds.length > 1 ? sc.language?.names ?? sc.name : sc.name, scriptId);
   }
 
   Map<MasteryState, int> _counts(String scriptId) {

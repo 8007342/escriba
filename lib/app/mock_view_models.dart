@@ -426,11 +426,57 @@ class MockPractice extends ChangeNotifier implements PracticeViewModel {
 }
 
 class MockLanguages extends ChangeNotifier implements LanguagesViewModel {
+  static const _names = [
+    ('en', 'English', 'English', 'Latn'),
+    ('es', 'Español', 'Spanish', 'Latn'),
+    ('fr', 'Français', 'French', 'Latn'),
+    ('ja', '日本語', 'Japanese', 'Jpan'),
+    ('ar', 'العربية', 'Arabic', 'Arab'),
+    ('zh-Hans', '简体中文', 'Simplified Chinese', 'Hans'),
+    ('zh-Hant', '繁體中文', 'Traditional Chinese', 'Hant'),
+    ('ru', 'Русский', 'Russian', 'Cyrl'),
+    ('he', 'עברית', 'Hebrew', 'Hebr'),
+    ('hi', 'हिन्दी', 'Hindi', 'Deva'),
+    ('ko', '한국어', 'Korean', 'Hang'),
+  ];
+
+  static const _explains = {'en', 'es', 'fr'};
+  final Set<String> _understood = {'en', 'fr'};
+  final Set<String> _learning = {'ja', 'ar', 'zh-Hans', 'zh-Hant', 'ru', 'he', 'hi'};
+
   @override
-  void selectAllLanguages() {
-    for (final language in learning) {
-      setLearning(language.id, true);
-    }
+  List<LanguageRow> get rows => [
+    for (final (tag, own, name, script) in _names)
+      LanguageRow(
+        tag: tag,
+        ownName: own,
+        name: name,
+        scriptCode: script,
+        direction: tag == 'ar' || tag == 'he' ? TextDirection.rtl : TextDirection.ltr,
+        understood: _understood.contains(tag),
+        learning: _learning.contains(tag),
+        canUnderstand: _explains.contains(tag),
+        note: _explains.contains(tag) ? null : 'explanations in this language are not ready yet',
+      ),
+  ];
+
+  @override
+  void setUnderstood(String tag, bool on) {
+    if (on ? !_explains.contains(tag) : _understood.length == 1) return;
+    on ? _understood.add(tag) : _understood.remove(tag);
+    notifyListeners();
+  }
+
+  @override
+  void setLearning(String tag, bool on) {
+    on ? _learning.add(tag) : _learning.remove(tag);
+    notifyListeners();
+  }
+
+  @override
+  void learnAllLanguages() {
+    _learning.addAll([for (final (tag, _, _, _) in _names) if (!_understood.contains(tag)) tag]);
+    notifyListeners();
   }
 
   @override
@@ -439,50 +485,6 @@ class MockLanguages extends ChangeNotifier implements LanguagesViewModel {
       setInterest(topic.id, true);
     }
   }
-
-  final List<LanguageOption> _known = const [
-    LanguageOption(id: 'en', nativeName: 'English', englishName: 'English', scriptCode: 'Latn', selected: true),
-    LanguageOption(id: 'fr', nativeName: 'Français', englishName: 'French', scriptCode: 'Latn', selected: true),
-    LanguageOption(id: 'es', nativeName: 'Español', englishName: 'Spanish', scriptCode: 'Latn', selected: true),
-    LanguageOption(id: 'de', nativeName: 'Deutsch', englishName: 'German', scriptCode: 'Latn', selected: false),
-    LanguageOption(id: 'pt', nativeName: 'Português', englishName: 'Portuguese', scriptCode: 'Latn', selected: false),
-  ].toList();
-
-  final List<LanguageOption> _learning = const [
-    LanguageOption(
-      id: 'ar',
-      nativeName: 'العربية',
-      englishName: 'Arabic',
-      scriptCode: 'Arab',
-      selected: true,
-      direction: TextDirection.rtl,
-    ),
-    LanguageOption(
-      id: 'zh-Hans',
-      nativeName: '简体中文',
-      englishName: 'Chinese (simplified)',
-      scriptCode: 'Hans',
-      selected: true,
-    ),
-    LanguageOption(
-      id: 'zh-Hant',
-      nativeName: '繁體中文',
-      englishName: 'Chinese (traditional)',
-      scriptCode: 'Hant',
-      selected: true,
-    ),
-    LanguageOption(id: 'ru', nativeName: 'Русский', englishName: 'Russian', scriptCode: 'Cyrl', selected: true),
-    LanguageOption(id: 'ja', nativeName: '日本語', englishName: 'Japanese', scriptCode: 'Jpan', selected: true),
-    LanguageOption(
-      id: 'he',
-      nativeName: 'עברית',
-      englishName: 'Hebrew',
-      scriptCode: 'Hebr',
-      selected: true,
-      direction: TextDirection.rtl,
-    ),
-    LanguageOption(id: 'hi', nativeName: 'हिन्दी', englishName: 'Hindi', scriptCode: 'Deva', selected: true),
-  ].toList();
 
   final List<InterestOption> _interests = const [
     InterestOption(id: 'food', label: 'food & cooking', selected: true),
@@ -496,36 +498,7 @@ class MockLanguages extends ChangeNotifier implements LanguagesViewModel {
   ].toList();
 
   @override
-  List<LanguageOption> get known => List.unmodifiable(_known);
-  @override
-  List<LanguageOption> get learning => List.unmodifiable(_learning);
-  @override
   List<InterestOption> get interests => List.unmodifiable(_interests);
-
-  LanguageOption _with(LanguageOption o, bool s) => LanguageOption(
-    id: o.id,
-    nativeName: o.nativeName,
-    englishName: o.englishName,
-    scriptCode: o.scriptCode,
-    selected: s,
-    direction: o.direction,
-  );
-
-  @override
-  void setKnown(String id, bool selected) {
-    final i = _known.indexWhere((o) => o.id == id);
-    if (i < 0) return;
-    _known[i] = _with(_known[i], selected);
-    notifyListeners();
-  }
-
-  @override
-  void setLearning(String id, bool selected) {
-    final i = _learning.indexWhere((o) => o.id == id);
-    if (i < 0) return;
-    _learning[i] = _with(_learning[i], selected);
-    notifyListeners();
-  }
 
   @override
   void setInterest(String id, bool selected) {

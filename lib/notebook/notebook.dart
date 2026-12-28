@@ -275,6 +275,7 @@ class NotebookState extends State<Notebook> with TickerProviderStateMixin {
           viewModels: widget.viewModels,
           practiceLeaf: p.leaf,
           onPracticeLeaf: openPracticeLeaf,
+          onSection: goTo,
         ),
       ),
     );
