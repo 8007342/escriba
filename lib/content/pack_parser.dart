@@ -135,6 +135,7 @@ ContentPack parseContentPack(String source, {String label = 'pack'}) {
       kind: r.optStr(m['kind'], '$f.kind') ?? 'letter',
       glyph: _writable(r.str(m['glyph'], '$f.glyph'), m['forms']),
       order: r.integer(m['order'], '$f.order'),
+      stateId: r.optStr(m['stateId'], '$f.stateId'),
       forms: {
         ...r.strMap(m['forms'], '$f.forms'),
         // The bare sign, as words are spelled with it.
@@ -350,20 +351,48 @@ List<Language> parseLanguages(String source, {String label = 'languages.json'}) 
     if (!tags.add(tag)) r.fail('$f.tag', 'duplicate tag $tag');
     final track = r.str(m['track'], '$f.track');
     if (!tracks.add(track)) r.fail('$f.track', 'duplicate track $track');
-    out.add(Language(
-      tag: tag,
+    out.add(_language(r, m, f));
+  }
+  return out;
+}
+
+Language _language(_Reader r, Map<String, Object?> m, String f) => Language(
+      tag: r.str(m['tag'], '$f.tag'),
       ownName: r.str(m['ownName'], '$f.ownName'),
-      trackId: track,
+      trackId: r.str(m['track'], '$f.track'),
       names: r.strMap(m['names'], '$f.names'),
       packIds: r.strList(m['packs'], '$f.packs'),
       writingSystem: r.str(m['writingSystem'], '$f.writingSystem'),
       direction: parseDirection(r.str(m['direction'], '$f.direction')),
       explains: r.flag(m['explains']),
+      beta: r.flag(m['beta']),
       ttsLocale: r.optStr(m['ttsLocale'], '$f.ttsLocale'),
       ttsFallbacks: r.strList(m['ttsFallbacks'], '$f.ttsFallbacks'),
-    ));
-  }
-  return out;
+    );
+
+/// A language in a file of its own: its row in the table, its letters, its
+/// spellings of the topic words (by word id) and words of its own.
+class LanguagePack {
+  const LanguagePack({required this.language, required this.pack, required this.spellings, required this.ownWords});
+
+  final Language language;
+  final ContentPack pack;
+  final Map<String, Map<String, Object?>> spellings;
+  final List<Map<String, Object?>> ownWords;
+}
+
+/// Parses `lang/<tag>.json` (see docs/research/languages).
+LanguagePack parseLanguagePack(String source, {required String label}) {
+  final root = _decode(source, label);
+  final r = _Reader(label);
+  return LanguagePack(
+    language: _language(r, r.map(root['language'], 'language'), 'language'),
+    pack: parseContentPack(source, label: label),
+    spellings: {
+      for (final e in r.optMap(root['spellings'], 'spellings').entries) e.key: r.map(e.value, 'spellings.${e.key}'),
+    },
+    ownWords: [for (final (i, w) in r.optList(root['ownWords'], 'ownWords').indexed) r.map(w, 'ownWords[$i]')],
+  );
 }
 
 /// The attribution of the language table.

@@ -101,6 +101,7 @@ abstract final class NotebookFonts {
     'LXGWWenKai',
     'LXGWWenKaiTC',
     'GowunDodum',
+    'Mandali',
   ];
 }
 

@@ -295,19 +295,20 @@ Future<Map<String, ScriptRates>> runHarness(
   Set<String>? only,
   double side = 200,
   bool demoInk = false,
+  Map<String, ({List<String> kinds, List<String> altFonts})>? scripts,
 }) async {
   final renderer = ReferenceMaskRenderer();
   final pipeline = GradingPipeline(config: config);
   final estimator = CompletionEstimator(config: config);
   final out = <String, ScriptRates>{};
-  for (final MapEntry(key: script, value: spec) in harnessScripts.entries) {
+  for (final MapEntry(key: script, value: spec) in (scripts ?? harnessScripts).entries) {
     if (only != null && !only.contains(script)) continue;
     final info = ScriptInfo.of(script);
-    final font = info.styles.first.fontFamily;
+    final font = (script.startsWith('latn-') ? info.trackStyle : info.styles.first).fontFamily;
     final style = TextStyle(fontFamily: font);
     final items = [
       for (final it in catalog.itemsForScript(script))
-        if (spec.kinds.contains(it.kind) && it.glyph.runes.length == 1) it,
+        if (spec.kinds.isEmpty || spec.kinds.contains(it.kind) && it.glyph.runes.length == 1) it,
     ];
     // What the grader may see: Arabic strokes are for the demo only.
     final refSets = script == 'jpan' ? const ['kana', 'kanji', 'han'] : ScriptInfo.refSetsForGrading(info.gradingKey);

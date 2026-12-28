@@ -184,6 +184,7 @@ class Item {
     required this.kind,
     required this.glyph,
     required this.order,
+    this.stateId,
     this.forms = const {},
     this.names = const {},
     this.meanings = const {},
@@ -227,6 +228,13 @@ class Item {
 
   /// Teaching order within its pack.
   final int order;
+
+  /// The letter of another pack this one is written like (`latin.a` for the
+  /// Portuguese a): what is learned of one counts for the other.
+  final String? stateId;
+
+  /// The key progress is stored under.
+  String get stateKey => stateId ?? id;
 
   /// Named forms: lower/upper; isolated/initial/medial/final (Arabic,
   /// contextual strings with ZWJ); simplified/traditional; independent/matra/withKa;
@@ -320,6 +328,7 @@ class Item {
         kind: kind,
         glyph: glyph,
         order: order,
+        stateId: stateId,
         forms: forms,
         names: names ?? this.names,
         meanings: meanings,
@@ -429,6 +438,10 @@ class ContentPack {
 
 /// A word of an interest domain.
 class DomainWord {
+  /// The same word with its spelling in the language [tag].
+  DomainWord spelled(String tag, Map<String, Object?> spelling) =>
+      DomainWord(id: id, meanings: meanings, spellings: {...spellings, tag: spelling}, letters: letters);
+
   const DomainWord({required this.id, required this.meanings, required this.spellings, required this.letters});
   final String id;
   final Map<String, String> meanings;

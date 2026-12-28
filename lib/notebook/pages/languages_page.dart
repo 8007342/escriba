@@ -139,7 +139,19 @@ class _LanguageTable extends StatelessWidget {
         Expanded(
           child: RuledPage(
             children: [
-              for (final r in rows) table((c) => _row(m, c, r)),
+              for (final r in rows.where((r) => !r.beta)) table((c) => _row(m, c, r)),
+              if (rows.any((r) => r.beta)) ...[
+                const BlankLine(),
+                const Heading('Beta', key: Key('beta-heading'), highlight: NotebookPalette.orange),
+                const PageRow(
+                  child: HandText(
+                    'New and not checked by a native writer yet: some letters or words may be wrong.',
+                    key: Key('beta-warning'),
+                    color: NotebookPalette.redPen,
+                  ),
+                ),
+                for (final r in rows.where((r) => r.beta)) table((c) => _row(m, c, r)),
+              ],
               const PencilLine('untick to pause a language: your progress is kept'),
               if (rows.any((r) => r.note != null))
                 PencilLine('grey box: ${rows.firstWhere((r) => r.note != null).note}', key: const Key('understand-note')),

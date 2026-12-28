@@ -22,6 +22,7 @@ abstract final class ScriptFontFamilies {
   static const notoSansHebrew = 'NotoSansHebrew';
   static const notoSansDevanagari = 'NotoSansDevanagari';
   static const gowunDodum = 'GowunDodum';
+  static const telugu = 'Mandali';
 
   /// Cursive hands: Hebrew, and Russian.
   static const gveretLevin = 'GveretLevin';
@@ -31,7 +32,8 @@ abstract final class ScriptFontFamilies {
 /// The resolver installed at startup: ISO 15924 code → font family.
 String? scriptFontResolver(String iso) => switch (iso) {
   'Latn' => NotebookFonts.hand,
-  'Cyrl' => ScriptFontFamilies.notoSans,
+  'Cyrl' || 'Grek' => ScriptFontFamilies.notoSans,
+  'Telu' => ScriptFontFamilies.telugu,
   'Arab' => ScriptFontFamilies.amiri,
   'Hans' || 'Hani' => ScriptFontFamilies.wenKai,
   'Hant' => ScriptFontFamilies.wenKaiTC,
@@ -239,6 +241,34 @@ class ScriptInfo {
       demoOnly: true,
       demoFont: ScriptFontFamilies.notoSans,
     ),
+    // Cyrillic beside Russian: the second hand above is the Russian cursive.
+    'cyrl-': ScriptInfo(
+      id: 'cyrl',
+      iso: 'Cyrl',
+      styles: [
+        ScriptStyle('cyrl-print', 'print', ScriptFontFamilies.notoSans, brushKind: BrushKind.monoline),
+      ],
+      refSets: ['cyrl'],
+      demoOnly: true,
+      demoFont: ScriptFontFamilies.notoSans,
+    ),
+    'grek': ScriptInfo(
+      id: 'grek',
+      iso: 'Grek',
+      styles: [
+        ScriptStyle('grek-print', 'print', ScriptFontFamilies.notoSans, brushKind: BrushKind.monoline),
+      ],
+      refSets: ['grek'],
+      demoOnly: true,
+      demoFont: ScriptFontFamilies.notoSans,
+    ),
+    'telu': ScriptInfo(
+      id: 'telu',
+      iso: 'Telu',
+      styles: [
+        ScriptStyle('telu-print', 'print', ScriptFontFamilies.telugu, brushKind: BrushKind.monoline),
+      ],
+    ),
     'arab': ScriptInfo(
       id: 'arab',
       iso: 'Arab',
@@ -315,10 +345,11 @@ class ScriptInfo {
 
   /// Fonts, hands and guides of a track or script. The Latin tracks
   /// (`latn-en`, `latn-fr`, ...) are named after their writing system and all
-  /// share its entry.
+  /// share its entry; so do the Cyrillic ones beside Russian (`cyrl-mk`).
   static ScriptInfo of(String scriptId) =>
       _infos[scriptId] ??
       (scriptId.startsWith('latn-') ? _infos['latn'] : null) ??
+      (scriptId.startsWith('cyrl-') ? _infos['cyrl-'] : null) ??
       ScriptInfo(id: scriptId, iso: 'Zyyy', styles: const [ScriptStyle('print', 'print', NotebookFonts.hand)]);
 
   /// Text direction for a catalog direction flag.

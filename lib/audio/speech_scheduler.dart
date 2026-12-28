@@ -238,7 +238,7 @@ class SpeechScheduler {
     void Function(bool speaking)? onSpeakingChanged,
   }) async {
     final chunks = chunkSpeechText(text);
-    if (chunks.isEmpty) return false;
+    if (chunks.isEmpty || locale.isEmpty) return false;
     cancel();
     final gen = _generation;
     onSpeakingChanged?.call(true);

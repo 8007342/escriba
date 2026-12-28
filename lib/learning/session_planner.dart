@@ -243,6 +243,7 @@ class SessionPlanner {
     this.focus = PracticeFocus.everything,
     this.director,
     this.audioEnabled = true,
+    this.silentScripts = const {},
     Map<String, List<String>> confusablesByItem = const {},
     Map<String, HandSpec> hands = const {},
   })  : _plain = baseline,
@@ -351,6 +352,10 @@ class SessionPlanner {
   final ReviewScheduler _scheduler;
   final Map<String, ItemState> _states;
   final bool audioEnabled;
+
+  /// Scripts no voice can read: never asked by ear.
+  final Set<String> silentScripts;
+  bool _heard(LearningItem i) => audioEnabled && !silentScripts.contains(i.script);
   final Map<String, List<String>> _confusables;
   final List<Card> _contrastQueue = [];
   final Set<String> _contrastedPairs = {};
@@ -2164,7 +2169,7 @@ class SessionPlanner {
           final st = _states[w.stateKey];
           if (st == null || !st.state.isAcquiredOrBetter || isSetAside(w.stateKey) || _cardsSince(w.stateKey) < 8) continue;
           if (!st.facets.containsKey(CardFacet.meaningToWrite.name) ||
-              audioEnabled && !st.facets.containsKey(CardFacet.dictation.name)) {
+              _heard(w) && !st.facets.containsKey(CardFacet.dictation.name)) {
             asked ??= w;
           }
         }
@@ -2412,11 +2417,11 @@ class SessionPlanner {
         st.isFacetDue(CardFacet.meaningToWrite.name, now)) {
       return CardFacet.meaningToWrite;
     }
-    if (audioEnabled &&
+    if (_heard(c.item) &&
         (!st.facets.containsKey(CardFacet.dictation.name) || st.isFacetDue(CardFacet.dictation.name, now))) {
       return CardFacet.dictation;
     }
-    return st.recent.length.isEven ? CardFacet.meaningToWrite : (audioEnabled ? CardFacet.dictation : CardFacet.meaningToWrite);
+    return st.recent.length.isEven ? CardFacet.meaningToWrite : (_heard(c.item) ? CardFacet.dictation : CardFacet.meaningToWrite);
   }
 
   Card _toCard(_Cand c) {

@@ -119,12 +119,15 @@ class Catalog {
     final packs = <ContentPack>[];
     DomainsPack? domains;
     EnrichmentPack enrichment = EnrichmentPack.empty;
+    final own = <LanguagePack>[];
     for (final e in index) {
       final text = await read(e.file);
       if (e.kind == 'domains') {
         domains = parseDomainsPack(text, label: e.file);
       } else if (e.kind == 'enrichment') {
         enrichment = EnrichmentPack.parse(text);
+      } else if (e.kind == 'language') {
+        own.add(parseLanguagePack(text, label: e.file));
       } else {
         packs.add(parseContentPack(text, label: e.file));
       }
@@ -137,16 +140,43 @@ class Catalog {
       }
     }
     return Catalog.fromPacks(
-      packs,
-      domains: domains,
+      [...packs, for (final l in own) l.pack],
+      domains: domains == null ? null : _spelled(domains, own),
       enrichment: enrichment,
-      languages: languagesText == null ? const [] : parseLanguages(languagesText, label: languagesFile!),
+      languages: [
+        if (languagesText != null) ...parseLanguages(languagesText, label: languagesFile!),
+        for (final l in own) l.language,
+      ],
       languagesAttribution: languagesText == null ? null : parseLanguagesAttribution(languagesText, label: languagesFile!),
     );
   }
 
+  /// [d] with the words of the languages that come in a file of their own.
+  static DomainsPack _spelled(DomainsPack d, List<LanguagePack> own) => own.isEmpty
+      ? d
+      : DomainsPack(
+          version: d.version,
+          name: d.name,
+          sources: d.sources,
+          licenses: d.licenses,
+          domains: [
+            for (final dom in d.domains)
+              Domain(
+                id: dom.id,
+                kind: dom.kind,
+                name: dom.name,
+                words: [
+                  for (final w in dom.words)
+                    own.fold(w, (w, l) => l.spellings[w.id] == null ? w : w.spelled(l.language.tag, l.spellings[w.id]!)),
+                ],
+              ),
+          ],
+          shortWords: {...d.shortWords, for (final l in own) l.language.tag: l.ownWords},
+        );
+
   void _buildTracks() {
     for (final l in languages) {
+      if (_tracks.containsKey(l.trackId)) throw CatalogException('language ${l.tag}: duplicate track ${l.trackId}');
       final own = [for (final p in packs) if (l.packIds.contains(p.id)) p];
       if (own.length != l.packIds.length) throw CatalogException('language ${l.tag}: unknown pack in ${l.packIds}');
       final s = _scripts[l.trackId];

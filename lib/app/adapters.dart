@@ -59,7 +59,7 @@ List<learning.LearningItem> learningItemsFor(
   final track = catalog.track(scriptId);
   final ofTrack = track?.sharesPack ?? false;
   final alphabet = {
-    if (ofTrack)
+    if (track?.isLatin ?? false)
       for (final t in understood)
         if (catalog.language(t)?.writingSystem == track!.writingSystem) t,
   };
@@ -83,7 +83,8 @@ List<learning.LearningItem> learningItemsFor(
       final base = catalog.item(it.counterpart!);
       if (base != null && base.scriptIds.contains('hans')) variantOf = localIdIn(catalog, base, 'hans');
     }
-    final unfamiliar = alphabet.isNotEmpty && !alphabet.any(it.usedIn);
+    final letter = ofTrack || it.stateId == null ? it : catalog.item(it.stateId!);
+    final unfamiliar = alphabet.isNotEmpty && !(letter != null && alphabet.any(letter.usedIn));
     final group = groupOf[it.id];
     out.add(
       learning.LearningItem(
@@ -92,13 +93,13 @@ List<learning.LearningItem> learningItemsFor(
             : it.isShared
             ? localIdIn(catalog, it, scriptId)
             : it.id,
-        sharedId: ofTrack || it.isShared ? it.id : null,
+        sharedId: it.stateId ?? (ofTrack || it.isShared ? it.id : null),
         script: scriptId,
         strokeCount: strokeCountOf(it),
         // Multi-pack scripts (jpan: hira, kana, kanji) keep pack order.
         order: ofTrack
             ? taught.indexOf(it.id) + (unfamiliar ? 1000 : 0)
-            : _packIndex(packOrder, it) * 10000 + it.order,
+            : _packIndex(packOrder, it) * 10000 + it.order + (unfamiliar ? 1000 : 0),
         teachingGroup: unfamiliar && group != null ? '$group.unfamiliar' : group,
         unfamiliar: unfamiliar,
         variantOf: variantOf,
@@ -110,7 +111,7 @@ List<learning.LearningItem> learningItemsFor(
       ),
     );
   }
-  return ofTrack ? (out..sort((a, b) => a.order.compareTo(b.order))) : out;
+  return track?.isLatin ?? false ? (out..sort((a, b) => a.order.compareTo(b.order))) : out;
 }
 
 /// The characters a letter is easily taken for, by grading script and as
@@ -219,7 +220,7 @@ List<String>? decomposeHangulSyllable(int rune) {
 
 /// Language keys of a target script in the domains pack: spellings key,
 /// short-words key and the field holding the text there.
-({String spelling, String short, List<String> shortText})? _wordKeys(String scriptId) => switch (scriptId) {
+({String spelling, String short, List<String> shortText})? _wordKeys(String scriptId, String? tag) => switch (scriptId) {
   'cyrl' => (spelling: 'ru', short: 'ru', shortText: ['text']),
   'arab' => (spelling: 'ar', short: 'ar', shortText: ['text']),
   'hebr' => (spelling: 'he', short: 'he', shortText: ['text']),
@@ -228,7 +229,8 @@ List<String>? decomposeHangulSyllable(int rune) {
   'hant' => (spelling: 'zh-Hant', short: 'zh', shortText: ['traditional']),
   'jpan' => (spelling: 'ja', short: 'ja', shortText: ['kana', 'kanji']),
   'hang' => (spelling: 'ko', short: 'ko', shortText: ['text']),
-  _ => null,
+  // A language in a file of its own.
+  _ => tag == null ? null : (spelling: tag, short: tag, shortText: ['text']),
 };
 
 /// The word to write for a topic meaning in [lang]: "to eat" is written
@@ -364,7 +366,7 @@ List<WordEntry> wordEntriesFor(
       if (cogGroup != null && enrich.cognateGroups[cogGroup]?.entries.containsKey('latn') == true) ...knownLanguages,
     }.toList();
     final isCognateBridge = cogs.any(knownLanguages.contains);
-    final likeness = familiarityOf(latin == null ? translit ?? '' : text, knownForms);
+    final likeness = familiarityOf(track?.isLatin ?? false ? text : translit ?? '', knownForms);
     final cognateRank = isCognateBridge ? 0 : 10000;
     final id = 'word.$scriptId.$text';
     out.add(WordEntry(
@@ -393,7 +395,7 @@ List<WordEntry> wordEntriesFor(
     ));
   }
 
-  final keys = _wordKeys(scriptId);
+  final keys = _wordKeys(scriptId, track?.language?.tag);
   final d = catalog.domains;
   final own = latin ?? keys?.spelling;
   bool wanted(Domain d) => d.id == worldWords || interests.contains(d.id);

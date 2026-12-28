@@ -1037,6 +1037,7 @@ class LanguageRow {
     this.understood = false,
     this.learning = false,
     this.canUnderstand = true,
+    this.beta = false,
     this.note,
   });
 
@@ -1057,6 +1058,9 @@ class LanguageRow {
 
   /// Whether "I understand" can be ticked here; [note] says why not.
   final bool canUnderstand;
+
+  /// Not yet checked by somebody who writes the language.
+  final bool beta;
   final String? note;
 }
 

@@ -13,11 +13,13 @@ const _tags = ['en', 'es', 'fr', 'ja', 'ar', 'zh-Hans', 'zh-Hant', 'ru', 'he', '
 
 void main() {
   late Catalog catalog;
+  // The others come in files of their own: beta_languages_test.dart.
+  List<Language> table() => [for (final l in catalog.languages) if (!l.beta) l];
   setUpAll(() async => catalog = await Catalog.load(_read));
 
   test('eleven languages in the order of the table, each with a track', () {
-    expect(catalog.languages.map((l) => l.tag), _tags);
-    expect({for (final l in catalog.languages) l.tag: catalog.trackOf(l.tag)!.id}, {
+    expect(table().map((l) => l.tag), _tags);
+    expect({for (final l in table()) l.tag: catalog.trackOf(l.tag)!.id}, {
       'en': 'latn-en',
       'es': 'latn-es',
       'fr': 'latn-fr',
@@ -30,7 +32,7 @@ void main() {
       'hi': 'deva',
       'ko': 'hang',
     });
-    expect({for (final t in catalog.tracks) t.id: t.writingSystem}, {
+    expect({for (final t in catalog.tracks) if (!t.language!.beta) t.id: t.writingSystem}, {
       'latn-en': 'latn',
       'latn-es': 'latn',
       'latn-fr': 'latn',
@@ -43,7 +45,7 @@ void main() {
       'deva': 'deva',
       'hang': 'hang',
     });
-    for (final l in catalog.languages) {
+    for (final l in table()) {
       final t = catalog.track(l.trackId)!;
       expect(t.language, same(l));
       expect(t.direction, l.direction);
@@ -65,7 +67,7 @@ void main() {
 
   test('121 names from CLDR', () {
     var n = 0;
-    for (final l in catalog.languages) {
+    for (final l in table()) {
       expect(l.names.keys.toSet(), _tags.toSet(), reason: l.tag);
       expect(l.names.values.every((s) => s.trim().isNotEmpty), isTrue);
       n += l.names.length;

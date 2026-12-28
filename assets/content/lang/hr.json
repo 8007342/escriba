@@ -1,0 +1,2198 @@
+{
+  "schema": 1,
+  "language": {
+    "packs": ["hr"],
+    "tag": "hr",
+    "beta": true,
+    "direction": "ltr",
+    "explains": false,
+    "names": {
+      "ar": "الكرواتية",
+      "en": "Croatian",
+      "es": "croata",
+      "fr": "croate",
+      "he": "קרואטית",
+      "hi": "क्रोएशियाई",
+      "ja": "クロアチア語",
+      "ko": "크로아티아어",
+      "ru": "хорватский",
+      "zh-Hans": "克罗地亚语",
+      "zh-Hant": "克羅埃西亞文"
+    },
+    "ownName": "Hrvatski",
+    "track": "latn-hr",
+    "ttsFallbacks": ["hr"],
+    "ttsLocale": "hr-HR",
+    "writingSystem": "latn"
+  },
+  "pack": {
+    "id": "hr",
+    "direction": "ltr",
+    "lang": "hr",
+    "licenses": ["GPL-3.0-only"],
+    "name": {
+      "ar": "الكرواتية",
+      "en": "Croatian",
+      "es": "croata",
+      "fr": "croate",
+      "he": "קרואטית",
+      "hi": "क्रोएशियाई",
+      "ja": "クロアチア語",
+      "ko": "크로아티아어",
+      "ru": "хорватский",
+      "zh-Hans": "克罗地亚语",
+      "zh-Hant": "克羅埃西亞文"
+    },
+    "nativeName": "Hrvatski",
+    "role": "target",
+    "script": "Latn",
+    "scriptId": "latn-hr",
+    "scriptName": {
+      "ar": "الكرواتية",
+      "en": "Croatian",
+      "es": "croata",
+      "fr": "croate",
+      "he": "קרואטית",
+      "hi": "क्रोएशियाई",
+      "ja": "クロアチア語",
+      "ko": "크로아티아어",
+      "ru": "хорватский",
+      "zh-Hans": "克罗地亚语",
+      "zh-Hant": "克羅埃西亞文"
+    },
+    "scriptNativeName": "Hrvatski",
+    "sources": [
+      {
+        "license": "GPL-3.0-only",
+        "name": "escriba, compiled from the sources below",
+        "path": "docs/research/languages/hr.json"
+      },
+      {
+        "license": "CC BY-SA 4.0",
+        "name": "Wikipedia (en): Gaj's Latin alphabet (30 letters, names, sound values, digraphs)",
+        "url": "https://en.wikipedia.org/wiki/Gaj%27s_Latin_alphabet"
+      },
+      {
+        "license": "CC BY-SA 4.0",
+        "name": "Wikipedia (en): Serbo-Croatian phonology (syllabic r, v, h, merger of č/ć and dž/đ)",
+        "url": "https://en.wikipedia.org/wiki/Serbo-Croatian_phonology"
+      },
+      {
+        "license": "CC BY-SA 4.0",
+        "name": "Wikipedia (hr): Hrvatska abeceda (27 single letters, 3 dvoslovi, capitals Dž Lj Nj)",
+        "url": "https://hr.wikipedia.org/wiki/Hrvatska_abeceda"
+      }
+    ],
+    "ttsLocale": "hr-HR",
+    "version": 1
+  },
+  "items": [
+    {
+      "id": "hr.u0061",
+      "kind": "letter",
+      "glyph": "a",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "a in father, short or long",
+          "es": "a de casa",
+          "fr": "a de patte"
+        }
+      },
+      "confusables": [],
+      "examples": [
+        {
+          "text": "dan",
+          "meanings": {
+            "en": "day",
+            "es": "día",
+            "fr": "jour"
+          }
+        },
+        {
+          "text": "voda",
+          "meanings": {
+            "en": "water",
+            "es": "agua",
+            "fr": "eau"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "a",
+        "upper": "A"
+      },
+      "names": {
+        "hr": "a",
+        "romanized": "a"
+      },
+      "order": 1,
+      "sound": "/a/",
+      "stateId": "latin.a",
+      "translit": "a",
+      "tts": {
+        "ipa": "/a/",
+        "sound": "a"
+      },
+      "verify": true
+    },
+    {
+      "id": "hr.u0065",
+      "kind": "letter",
+      "glyph": "e",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "e in bed",
+          "es": "e de mesa",
+          "fr": "è de père"
+        }
+      },
+      "confusables": [],
+      "examples": [
+        {
+          "text": "pet",
+          "meanings": {
+            "en": "five",
+            "es": "cinco",
+            "fr": "cinq"
+          }
+        },
+        {
+          "text": "more",
+          "meanings": {
+            "en": "sea",
+            "es": "mar",
+            "fr": "mer"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "e",
+        "upper": "E"
+      },
+      "names": {
+        "hr": "e",
+        "romanized": "e"
+      },
+      "order": 2,
+      "sound": "/e/",
+      "stateId": "latin.e",
+      "translit": "e",
+      "tts": {
+        "ipa": "/e/",
+        "sound": "e"
+      },
+      "verify": true
+    },
+    {
+      "id": "hr.u0069",
+      "kind": "letter",
+      "glyph": "i",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "ee in see",
+          "es": "i de sí",
+          "fr": "i de lit"
+        }
+      },
+      "confusables": [],
+      "examples": [
+        {
+          "text": "riba",
+          "meanings": {
+            "en": "fish",
+            "es": "pez",
+            "fr": "poisson"
+          }
+        },
+        {
+          "text": "tri",
+          "meanings": {
+            "en": "three",
+            "es": "tres",
+            "fr": "trois"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "i",
+        "upper": "I"
+      },
+      "names": {
+        "hr": "i",
+        "romanized": "i"
+      },
+      "order": 3,
+      "sound": "/i/",
+      "stateId": "latin.i",
+      "translit": "i",
+      "tts": {
+        "ipa": "/i/",
+        "sound": "i"
+      },
+      "verify": true
+    },
+    {
+      "id": "hr.u006f",
+      "kind": "letter",
+      "glyph": "o",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "o in more, never a glide",
+          "es": "o de sol",
+          "fr": "o de porte"
+        }
+      },
+      "confusables": [],
+      "examples": [
+        {
+          "text": "oko",
+          "meanings": {
+            "en": "eye",
+            "es": "ojo",
+            "fr": "œil"
+          }
+        },
+        {
+          "text": "nos",
+          "meanings": {
+            "en": "nose",
+            "es": "nariz",
+            "fr": "nez"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "o",
+        "upper": "O"
+      },
+      "names": {
+        "hr": "o",
+        "romanized": "o"
+      },
+      "order": 4,
+      "sound": "/o/",
+      "stateId": "latin.o",
+      "translit": "o",
+      "tts": {
+        "ipa": "/o/",
+        "sound": "o"
+      },
+      "verify": true
+    },
+    {
+      "id": "hr.u0075",
+      "kind": "letter",
+      "glyph": "u",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "oo in moon",
+          "es": "u de luna",
+          "fr": "ou de loup"
+        }
+      },
+      "confusables": [],
+      "examples": [
+        {
+          "text": "ruka",
+          "meanings": {
+            "en": "hand",
+            "es": "mano",
+            "fr": "main"
+          }
+        },
+        {
+          "text": "uho",
+          "meanings": {
+            "en": "ear",
+            "es": "oreja",
+            "fr": "oreille"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "u",
+        "upper": "U"
+      },
+      "names": {
+        "hr": "u",
+        "romanized": "u"
+      },
+      "order": 5,
+      "sound": "/u/",
+      "stateId": "latin.u",
+      "translit": "u",
+      "tts": {
+        "ipa": "/u/",
+        "sound": "u"
+      },
+      "verify": true
+    },
+    {
+      "id": "hr.u006d",
+      "kind": "letter",
+      "glyph": "m",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "m in man",
+          "es": "m de mano",
+          "fr": "m de main"
+        }
+      },
+      "confusables": [],
+      "examples": [
+        {
+          "text": "meso",
+          "meanings": {
+            "en": "meat",
+            "es": "carne",
+            "fr": "viande"
+          }
+        },
+        {
+          "text": "most",
+          "meanings": {
+            "en": "bridge",
+            "es": "puente",
+            "fr": "pont"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "m",
+        "upper": "M"
+      },
+      "names": {
+        "hr": "em",
+        "romanized": "m"
+      },
+      "order": 6,
+      "sound": "/m/",
+      "stateId": "latin.m",
+      "translit": "m",
+      "tts": {
+        "ipa": "/m/",
+        "sound": "m"
+      },
+      "verify": true
+    },
+    {
+      "id": "hr.u006e",
+      "kind": "letter",
+      "glyph": "n",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "n in no",
+          "es": "n de no",
+          "fr": "n de nez"
+        }
+      },
+      "confusables": [],
+      "examples": [
+        {
+          "text": "nebo",
+          "meanings": {
+            "en": "sky",
+            "es": "cielo",
+            "fr": "ciel"
+          }
+        },
+        {
+          "text": "konj",
+          "meanings": {
+            "en": "horse",
+            "es": "caballo",
+            "fr": "cheval"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "n",
+        "upper": "N"
+      },
+      "names": {
+        "hr": "en",
+        "romanized": "n"
+      },
+      "notes": ["n + j is the single letter nj, /ɲ/, as ñ in Spanish or gn in French; in a crossword it takes one square."],
+      "order": 7,
+      "sound": "/n/",
+      "stateId": "latin.n",
+      "translit": "n",
+      "tts": {
+        "ipa": "/n/",
+        "sound": "n"
+      },
+      "verify": true
+    },
+    {
+      "id": "hr.u0074",
+      "kind": "letter",
+      "glyph": "t",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "t in stop, tongue on the teeth",
+          "es": "t de tres",
+          "fr": "t de table"
+        }
+      },
+      "confusables": [],
+      "examples": [
+        {
+          "text": "trava",
+          "meanings": {
+            "en": "grass",
+            "es": "hierba",
+            "fr": "herbe"
+          }
+        },
+        {
+          "text": "tlo",
+          "meanings": {
+            "en": "soil",
+            "es": "tierra",
+            "fr": "terre"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "t",
+        "upper": "T"
+      },
+      "names": {
+        "hr": "te",
+        "romanized": "t"
+      },
+      "order": 8,
+      "sound": "/t/",
+      "stateId": "latin.t",
+      "translit": "t",
+      "tts": {
+        "ipa": "/t/",
+        "sound": "t"
+      },
+      "verify": true
+    },
+    {
+      "id": "hr.u006b",
+      "kind": "letter",
+      "glyph": "k",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "k in sky",
+          "es": "c de casa",
+          "fr": "c de car"
+        }
+      },
+      "confusables": [],
+      "examples": [
+        {
+          "text": "krava",
+          "meanings": {
+            "en": "cow",
+            "es": "vaca",
+            "fr": "vache"
+          }
+        },
+        {
+          "text": "kava",
+          "meanings": {
+            "en": "coffee",
+            "es": "café",
+            "fr": "café"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "k",
+        "upper": "K"
+      },
+      "names": {
+        "hr": "ka",
+        "romanized": "k"
+      },
+      "order": 9,
+      "sound": "/k/",
+      "stateId": "latin.k",
+      "translit": "k",
+      "tts": {
+        "ipa": "/k/",
+        "sound": "k"
+      },
+      "verify": true
+    },
+    {
+      "id": "hr.u0073",
+      "kind": "letter",
+      "glyph": "s",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "s in sun, never z",
+          "es": "s de sol",
+          "fr": "s de sel"
+        }
+      },
+      "confusables": ["hr.u0161"],
+      "examples": [
+        {
+          "text": "sol",
+          "meanings": {
+            "en": "salt",
+            "es": "sal",
+            "fr": "sel"
+          }
+        },
+        {
+          "text": "sin",
+          "meanings": {
+            "en": "son",
+            "es": "hijo",
+            "fr": "fils"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "s",
+        "upper": "S"
+      },
+      "names": {
+        "hr": "es",
+        "romanized": "s"
+      },
+      "order": 10,
+      "sound": "/s/",
+      "stateId": "latin.s",
+      "translit": "s",
+      "tts": {
+        "ipa": "/s/",
+        "sound": "s"
+      },
+      "verify": true
+    },
+    {
+      "id": "hr.u006a",
+      "kind": "letter",
+      "glyph": "j",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "y in yes",
+          "es": "y de yo, i de pie",
+          "fr": "y de yeux"
+        }
+      },
+      "confusables": ["hr.u0069"],
+      "examples": [
+        {
+          "text": "jaje",
+          "meanings": {
+            "en": "egg",
+            "es": "huevo",
+            "fr": "œuf"
+          }
+        },
+        {
+          "text": "jutro",
+          "meanings": {
+            "en": "morning",
+            "es": "mañana (madrugada)",
+            "fr": "matin"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "j",
+        "upper": "J"
+      },
+      "names": {
+        "hr": "je",
+        "romanized": "j"
+      },
+      "notes": ["Never as English j. It also ends the two-letter letters lj and nj."],
+      "order": 11,
+      "sound": "/j/",
+      "stateId": "latin.j",
+      "translit": "j",
+      "tts": {
+        "ipa": "/j/",
+        "sound": "j"
+      },
+      "verify": true
+    },
+    {
+      "id": "hr.u006c",
+      "kind": "letter",
+      "glyph": "l",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "l in lamp",
+          "es": "l de luna",
+          "fr": "l de lune"
+        }
+      },
+      "confusables": [],
+      "examples": [
+        {
+          "text": "lav",
+          "meanings": {
+            "en": "lion",
+            "es": "león",
+            "fr": "lion"
+          }
+        },
+        {
+          "text": "list",
+          "meanings": {
+            "en": "leaf",
+            "es": "hoja",
+            "fr": "feuille"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "l",
+        "upper": "L"
+      },
+      "names": {
+        "hr": "el",
+        "romanized": "l"
+      },
+      "notes": ["l + j is the single letter lj, /ʎ/, as lli in million or gli in Italian."],
+      "order": 12,
+      "sound": "/l/",
+      "stateId": "latin.l",
+      "translit": "l",
+      "tts": {
+        "ipa": "/l/",
+        "sound": "l"
+      },
+      "verify": true
+    },
+    {
+      "id": "hr.u0072",
+      "kind": "letter",
+      "glyph": "r",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "rolled r; also a vowel between consonants",
+          "es": "r de pero",
+          "fr": "r roulé"
+        }
+      },
+      "confusables": [],
+      "examples": [
+        {
+          "text": "riba",
+          "meanings": {
+            "en": "fish",
+            "es": "pez",
+            "fr": "poisson"
+          }
+        },
+        {
+          "text": "srce",
+          "meanings": {
+            "en": "heart",
+            "es": "corazón",
+            "fr": "cœur"
+          }
+        },
+        {
+          "text": "crn",
+          "meanings": {
+            "en": "black",
+            "es": "negro",
+            "fr": "noir"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "r",
+        "upper": "R"
+      },
+      "names": {
+        "hr": "er",
+        "romanized": "r"
+      },
+      "notes": ["r can carry a syllable: srce, crn, vrt have no other vowel."],
+      "order": 13,
+      "sound": "/r/",
+      "stateId": "latin.r",
+      "translit": "r",
+      "tts": {
+        "ipa": "/r/",
+        "sound": "r"
+      },
+      "verify": true
+    },
+    {
+      "id": "hr.u0064",
+      "kind": "letter",
+      "glyph": "d",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "d in dog",
+          "es": "d de dos, siempre fuerte",
+          "fr": "d de deux"
+        }
+      },
+      "confusables": ["hr.u0111"],
+      "examples": [
+        {
+          "text": "dva",
+          "meanings": {
+            "en": "two",
+            "es": "dos",
+            "fr": "deux"
+          }
+        },
+        {
+          "text": "grad",
+          "meanings": {
+            "en": "city",
+            "es": "ciudad",
+            "fr": "ville"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "d",
+        "upper": "D"
+      },
+      "names": {
+        "hr": "de",
+        "romanized": "d"
+      },
+      "notes": ["d + ž is the single letter dž, /dʒ/, as j in jam."],
+      "order": 14,
+      "sound": "/d/",
+      "stateId": "latin.d",
+      "translit": "d",
+      "tts": {
+        "ipa": "/d/",
+        "sound": "d"
+      },
+      "verify": true
+    },
+    {
+      "id": "hr.u0070",
+      "kind": "letter",
+      "glyph": "p",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "p in spot",
+          "es": "p de pan",
+          "fr": "p de pain"
+        }
+      },
+      "confusables": [],
+      "examples": [
+        {
+          "text": "pas",
+          "meanings": {
+            "en": "dog",
+            "es": "perro",
+            "fr": "chien"
+          }
+        },
+        {
+          "text": "papir",
+          "meanings": {
+            "en": "paper",
+            "es": "papel",
+            "fr": "papier"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "p",
+        "upper": "P"
+      },
+      "names": {
+        "hr": "pe",
+        "romanized": "p"
+      },
+      "order": 15,
+      "sound": "/p/",
+      "stateId": "latin.p",
+      "translit": "p",
+      "tts": {
+        "ipa": "/p/",
+        "sound": "p"
+      },
+      "verify": true
+    },
+    {
+      "id": "hr.u0076",
+      "kind": "letter",
+      "glyph": "v",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "soft v, between v and w",
+          "es": "v suave, labio contra dientes",
+          "fr": "v de vin, plus doux"
+        }
+      },
+      "confusables": [],
+      "examples": [
+        {
+          "text": "voda",
+          "meanings": {
+            "en": "water",
+            "es": "agua",
+            "fr": "eau"
+          }
+        },
+        {
+          "text": "vlak",
+          "meanings": {
+            "en": "train",
+            "es": "tren",
+            "fr": "train"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "v",
+        "upper": "V"
+      },
+      "names": {
+        "hr": "ve",
+        "romanized": "v"
+      },
+      "order": 16,
+      "sound": "/ʋ/",
+      "stateId": "latin.v",
+      "translit": "v",
+      "tts": {
+        "ipa": "/ʋ/",
+        "sound": "v"
+      },
+      "verify": true
+    },
+    {
+      "id": "hr.u0062",
+      "kind": "letter",
+      "glyph": "b",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "b in bed",
+          "es": "b de boca",
+          "fr": "b de bon"
+        }
+      },
+      "confusables": [],
+      "examples": [
+        {
+          "text": "brat",
+          "meanings": {
+            "en": "brother",
+            "es": "hermano",
+            "fr": "frère"
+          }
+        },
+        {
+          "text": "broj",
+          "meanings": {
+            "en": "number",
+            "es": "número",
+            "fr": "nombre"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "b",
+        "upper": "B"
+      },
+      "names": {
+        "hr": "be",
+        "romanized": "b"
+      },
+      "order": 17,
+      "sound": "/b/",
+      "stateId": "latin.b",
+      "translit": "b",
+      "tts": {
+        "ipa": "/b/",
+        "sound": "b"
+      },
+      "verify": true
+    },
+    {
+      "id": "hr.u0067",
+      "kind": "letter",
+      "glyph": "g",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "g in go, always hard",
+          "es": "g de gato",
+          "fr": "g de gare"
+        }
+      },
+      "confusables": [],
+      "examples": [
+        {
+          "text": "glava",
+          "meanings": {
+            "en": "head",
+            "es": "cabeza",
+            "fr": "tête"
+          }
+        },
+        {
+          "text": "gol",
+          "meanings": {
+            "en": "goal",
+            "es": "gol",
+            "fr": "but"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "g",
+        "upper": "G"
+      },
+      "names": {
+        "hr": "ge",
+        "romanized": "g"
+      },
+      "order": 18,
+      "sound": "/ɡ/",
+      "stateId": "latin.g",
+      "translit": "g",
+      "tts": {
+        "ipa": "/ɡ/",
+        "sound": "g"
+      },
+      "verify": true
+    },
+    {
+      "id": "hr.u007a",
+      "kind": "letter",
+      "glyph": "z",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "z in zoo",
+          "es": "s sonora de mismo",
+          "fr": "z de zéro"
+        }
+      },
+      "confusables": ["hr.u017e"],
+      "examples": [
+        {
+          "text": "zelen",
+          "meanings": {
+            "en": "green",
+            "es": "verde",
+            "fr": "vert"
+          }
+        },
+        {
+          "text": "viza",
+          "meanings": {
+            "en": "visa",
+            "es": "visado",
+            "fr": "visa"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "z",
+        "upper": "Z"
+      },
+      "names": {
+        "hr": "ze",
+        "romanized": "z"
+      },
+      "order": 19,
+      "sound": "/z/",
+      "stateId": "latin.z",
+      "translit": "z",
+      "tts": {
+        "ipa": "/z/",
+        "sound": "z"
+      },
+      "verify": true
+    },
+    {
+      "id": "hr.u0068",
+      "kind": "letter",
+      "glyph": "h",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "ch in Scottish loch, lighter",
+          "es": "j de jamón, suave",
+          "fr": "h soufflé, comme la jota espagnole"
+        }
+      },
+      "confusables": [],
+      "examples": [
+        {
+          "text": "hotel",
+          "meanings": {
+            "en": "hotel",
+            "es": "hotel",
+            "fr": "hôtel"
+          }
+        },
+        {
+          "text": "kruh",
+          "meanings": {
+            "en": "bread",
+            "es": "pan",
+            "fr": "pain"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "h",
+        "upper": "H"
+      },
+      "names": {
+        "hr": "ha",
+        "romanized": "h"
+      },
+      "notes": ["Always sounded."],
+      "order": 20,
+      "sound": "/x/",
+      "stateId": "latin.h",
+      "translit": "h",
+      "tts": {
+        "ipa": "/x/",
+        "sound": "h"
+      },
+      "verify": true
+    },
+    {
+      "id": "hr.u0063",
+      "kind": "letter",
+      "glyph": "c",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "ts in cats",
+          "es": "ts de tsunami",
+          "fr": "ts de tsar"
+        }
+      },
+      "confusables": ["hr.u010d", "hr.u0107"],
+      "examples": [
+        {
+          "text": "crta",
+          "meanings": {
+            "en": "line",
+            "es": "línea",
+            "fr": "ligne"
+          }
+        },
+        {
+          "text": "ovca",
+          "meanings": {
+            "en": "sheep",
+            "es": "oveja",
+            "fr": "mouton"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "c",
+        "upper": "C"
+      },
+      "names": {
+        "hr": "ce",
+        "romanized": "c"
+      },
+      "notes": ["Never k and never s."],
+      "order": 21,
+      "sound": "/ts/",
+      "stateId": "latin.c",
+      "translit": "c",
+      "tts": {
+        "ipa": "/ts/",
+        "sound": "c"
+      },
+      "verify": true
+    },
+    {
+      "id": "hr.u0066",
+      "kind": "letter",
+      "glyph": "f",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "f in fish",
+          "es": "f de foto",
+          "fr": "f de feu"
+        }
+      },
+      "confusables": [],
+      "examples": [
+        {
+          "text": "film",
+          "meanings": {
+            "en": "film",
+            "es": "película",
+            "fr": "film"
+          }
+        },
+        {
+          "text": "flauta",
+          "meanings": {
+            "en": "flute",
+            "es": "flauta",
+            "fr": "flûte"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "f",
+        "upper": "F"
+      },
+      "names": {
+        "hr": "ef",
+        "romanized": "f"
+      },
+      "order": 22,
+      "sound": "/f/",
+      "stateId": "latin.f",
+      "translit": "f",
+      "tts": {
+        "ipa": "/f/",
+        "sound": "f"
+      },
+      "verify": true
+    },
+    {
+      "id": "hr.u0161",
+      "kind": "letter",
+      "glyph": "š",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "sh in ship",
+          "es": "sh de show",
+          "fr": "ch de chat"
+        }
+      },
+      "confusables": ["hr.u0073"],
+      "examples": [
+        {
+          "text": "škola",
+          "meanings": {
+            "en": "school",
+            "es": "escuela",
+            "fr": "école"
+          }
+        },
+        {
+          "text": "miš",
+          "meanings": {
+            "en": "mouse",
+            "es": "ratón",
+            "fr": "souris"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "š",
+        "upper": "Š"
+      },
+      "names": {
+        "hr": "eš",
+        "romanized": "š"
+      },
+      "notes": ["The mark is a kvačica (háček)."],
+      "order": 23,
+      "sound": "/ʃ/",
+      "translit": "š",
+      "tts": {
+        "ipa": "/ʃ/",
+        "sound": "š"
+      },
+      "verify": true
+    },
+    {
+      "id": "hr.u010d",
+      "kind": "letter",
+      "glyph": "č",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "ch in chalk, hard",
+          "es": "ch de chico, dura",
+          "fr": "tch de tchèque"
+        }
+      },
+      "confusables": ["hr.u0107", "hr.u0063"],
+      "examples": [
+        {
+          "text": "čaj",
+          "meanings": {
+            "en": "tea",
+            "es": "té",
+            "fr": "thé"
+          }
+        },
+        {
+          "text": "ključ",
+          "meanings": {
+            "en": "key",
+            "es": "llave",
+            "fr": "clé"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "č",
+        "upper": "Č"
+      },
+      "names": {
+        "hr": "če",
+        "romanized": "č"
+      },
+      "notes": ["Hard ch, tongue tip raised. Many speakers no longer tell it from ć, but spelling always does."],
+      "order": 24,
+      "sound": "/tʃ/",
+      "translit": "č",
+      "tts": {
+        "ipa": "/tʃ/",
+        "sound": "č"
+      },
+      "verify": true
+    },
+    {
+      "id": "hr.u017e",
+      "kind": "letter",
+      "glyph": "ž",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "s in measure",
+          "es": "y de yo rioplatense, j francesa",
+          "fr": "j de jour"
+        }
+      },
+      "confusables": ["hr.u007a"],
+      "examples": [
+        {
+          "text": "žena",
+          "meanings": {
+            "en": "woman",
+            "es": "mujer",
+            "fr": "femme"
+          }
+        },
+        {
+          "text": "nož",
+          "meanings": {
+            "en": "knife",
+            "es": "cuchillo",
+            "fr": "couteau"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "ž",
+        "upper": "Ž"
+      },
+      "names": {
+        "hr": "že",
+        "romanized": "ž"
+      },
+      "notes": ["After d it forms the two-letter letter dž."],
+      "order": 25,
+      "sound": "/ʒ/",
+      "translit": "ž",
+      "tts": {
+        "ipa": "/ʒ/",
+        "sound": "ž"
+      },
+      "verify": true
+    },
+    {
+      "id": "hr.u0107",
+      "kind": "letter",
+      "glyph": "ć",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "soft ch, like t + y in \"get you\" said fast",
+          "es": "ch muy suave, casi ti",
+          "fr": "tch très doux, presque ti"
+        }
+      },
+      "confusables": ["hr.u010d", "hr.u0063"],
+      "examples": [
+        {
+          "text": "kuća",
+          "meanings": {
+            "en": "house",
+            "es": "casa",
+            "fr": "maison"
+          }
+        },
+        {
+          "text": "noć",
+          "meanings": {
+            "en": "night",
+            "es": "noche",
+            "fr": "nuit"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "ć",
+        "upper": "Ć"
+      },
+      "names": {
+        "hr": "će",
+        "romanized": "ć"
+      },
+      "notes": ["Acute accent, not a háček. Softer than č."],
+      "order": 26,
+      "sound": "/tɕ/",
+      "translit": "ć",
+      "tts": {
+        "ipa": "/tɕ/",
+        "sound": "ć"
+      },
+      "verify": true
+    },
+    {
+      "id": "hr.u0111",
+      "kind": "letter",
+      "glyph": "đ",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "soft j, like d + y in \"did you\" said fast",
+          "es": "y de cónyuge, muy suave",
+          "fr": "dj très doux, presque di"
+        }
+      },
+      "confusables": ["hr.u0064"],
+      "examples": [
+        {
+          "text": "đak",
+          "meanings": {
+            "en": "pupil",
+            "es": "alumno",
+            "fr": "élève"
+          }
+        },
+        {
+          "text": "anđeo",
+          "meanings": {
+            "en": "angel",
+            "es": "ángel",
+            "fr": "ange"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "đ",
+        "upper": "Đ"
+      },
+      "names": {
+        "hr": "đe",
+        "romanized": "đ"
+      },
+      "notes": ["A d with a stroke. The soft partner of dž. Capital Đ (U+0110) is not Icelandic Ð."],
+      "order": 27,
+      "sound": "/dʑ/",
+      "translit": "đ",
+      "tts": {
+        "ipa": "/dʑ/",
+        "sound": "đ"
+      },
+      "verify": true
+    }
+  ],
+  "teachingGroups": [
+    {
+      "id": "hr.g.vowels",
+      "itemIds": ["hr.u0061", "hr.u0065", "hr.u0069", "hr.u006f", "hr.u0075"],
+      "label": "vowels"
+    },
+    {
+      "id": "hr.g.basic",
+      "itemIds": [
+        "hr.u006d",
+        "hr.u006e",
+        "hr.u0074",
+        "hr.u006b",
+        "hr.u0073",
+        "hr.u006a",
+        "hr.u006c",
+        "hr.u0072",
+        "hr.u0064",
+        "hr.u0070",
+        "hr.u0076",
+        "hr.u0062",
+        "hr.u0067",
+        "hr.u007a",
+        "hr.u0068",
+        "hr.u0063",
+        "hr.u0066"
+      ],
+      "label": "basic"
+    },
+    {
+      "id": "hr.g.accented",
+      "itemIds": ["hr.u0161", "hr.u010d", "hr.u017e", "hr.u0107", "hr.u0111"],
+      "label": "accented"
+    }
+  ],
+  "spellings": {
+    "actions.come": {
+      "text": "doći"
+    },
+    "actions.drink": {
+      "text": "piti"
+    },
+    "actions.eat": {
+      "text": "jesti"
+    },
+    "actions.go": {
+      "text": "ići"
+    },
+    "actions.play": {
+      "text": "igrati"
+    },
+    "actions.read": {
+      "text": "čitati"
+    },
+    "actions.see": {
+      "text": "vidjeti"
+    },
+    "actions.sleep": {
+      "text": "spavati"
+    },
+    "actions.write": {
+      "text": "pisati"
+    },
+    "animals.bear": {
+      "text": "medvjed"
+    },
+    "animals.bird": {
+      "text": "ptica"
+    },
+    "animals.cat": {
+      "text": "mačka"
+    },
+    "animals.cow": {
+      "text": "krava"
+    },
+    "animals.dog": {
+      "text": "pas"
+    },
+    "animals.fish": {
+      "text": "riba"
+    },
+    "animals.horse": {
+      "text": "konj"
+    },
+    "animals.lion": {
+      "text": "lav"
+    },
+    "animals.mouse": {
+      "text": "miš"
+    },
+    "animals.sheep": {
+      "text": "ovca"
+    },
+    "astronomy.comet": {
+      "text": "komet"
+    },
+    "astronomy.earth": {
+      "text": "Zemlja"
+    },
+    "astronomy.mars": {
+      "text": "Mars"
+    },
+    "astronomy.orbit": {
+      "text": "orbita"
+    },
+    "astronomy.planet": {
+      "text": "planet"
+    },
+    "astronomy.space": {
+      "text": "svemir"
+    },
+    "body_health.ear": {
+      "text": "uho"
+    },
+    "body_health.eye": {
+      "text": "oko"
+    },
+    "body_health.foot": {
+      "text": "stopalo"
+    },
+    "body_health.hand": {
+      "text": "ruka"
+    },
+    "body_health.head": {
+      "text": "glava"
+    },
+    "body_health.heart": {
+      "text": "srce"
+    },
+    "body_health.medicine": {
+      "text": "lijek"
+    },
+    "body_health.mouth": {
+      "text": "usta"
+    },
+    "body_health.nose": {
+      "text": "nos"
+    },
+    "clothing.button": {
+      "text": "gumb"
+    },
+    "clothing.coat": {
+      "text": "kaput"
+    },
+    "clothing.dress": {
+      "text": "haljina"
+    },
+    "clothing.hat": {
+      "text": "šešir"
+    },
+    "clothing.scarf": {
+      "text": "šal"
+    },
+    "clothing.shirt": {
+      "text": "košulja"
+    },
+    "clothing.shoe": {
+      "text": "cipela"
+    },
+    "clothing.sock": {
+      "text": "čarapa"
+    },
+    "clothing.trousers": {
+      "text": "hlače"
+    },
+    "colors_shapes.black": {
+      "text": "crn"
+    },
+    "colors_shapes.blue": {
+      "text": "plav"
+    },
+    "colors_shapes.circle": {
+      "text": "krug"
+    },
+    "colors_shapes.green": {
+      "text": "zelen"
+    },
+    "colors_shapes.line": {
+      "text": "crta"
+    },
+    "colors_shapes.red": {
+      "text": "crven"
+    },
+    "colors_shapes.square": {
+      "text": "kvadrat"
+    },
+    "colors_shapes.triangle": {
+      "text": "trokut"
+    },
+    "colors_shapes.white": {
+      "text": "bijel"
+    },
+    "colors_shapes.yellow": {
+      "text": "žut"
+    },
+    "cooking.cook": {
+      "text": "kuhati"
+    },
+    "cooking.fork": {
+      "text": "vilica"
+    },
+    "cooking.knife": {
+      "text": "nož"
+    },
+    "cooking.oil": {
+      "text": "ulje"
+    },
+    "cooking.oven": {
+      "text": "pećnica"
+    },
+    "cooking.plate": {
+      "text": "tanjur"
+    },
+    "cooking.pot": {
+      "text": "lonac"
+    },
+    "cooking.recipe": {
+      "text": "recept"
+    },
+    "cooking.spoon": {
+      "text": "žlica"
+    },
+    "cooking.sugar": {
+      "text": "šećer"
+    },
+    "crochet_knitting.blanket": {
+      "text": "deka"
+    },
+    "crochet_knitting.crochet_hook": {
+      "text": "kukica"
+    },
+    "crochet_knitting.knit": {
+      "text": "plesti"
+    },
+    "crochet_knitting.needle": {
+      "text": "igla"
+    },
+    "crochet_knitting.pattern": {
+      "text": "uzorak"
+    },
+    "crochet_knitting.scissors": {
+      "text": "škare"
+    },
+    "crochet_knitting.sweater": {
+      "text": "džemper"
+    },
+    "crochet_knitting.thread": {
+      "text": "konac"
+    },
+    "crochet_knitting.yarn": {
+      "text": "vuna"
+    },
+    "feelings.angry": {
+      "text": "ljut"
+    },
+    "feelings.calm": {
+      "text": "miran"
+    },
+    "feelings.fear": {
+      "text": "strah"
+    },
+    "feelings.happy": {
+      "text": "sretan"
+    },
+    "feelings.hope": {
+      "text": "nada"
+    },
+    "feelings.joy": {
+      "text": "radost"
+    },
+    "feelings.love": {
+      "text": "ljubav"
+    },
+    "feelings.sad": {
+      "text": "tužan"
+    },
+    "feelings.tired": {
+      "text": "umoran"
+    },
+    "food.apple": {
+      "text": "jabuka"
+    },
+    "food.bread": {
+      "text": "kruh"
+    },
+    "food.egg": {
+      "text": "jaje"
+    },
+    "food.meat": {
+      "text": "meso"
+    },
+    "food.milk": {
+      "text": "mlijeko"
+    },
+    "food.rice": {
+      "text": "riža"
+    },
+    "food.salt": {
+      "text": "sol"
+    },
+    "food.soup": {
+      "text": "juha"
+    },
+    "food.tea": {
+      "text": "čaj"
+    },
+    "food.water": {
+      "text": "voda"
+    },
+    "gardening.fruit": {
+      "text": "voće"
+    },
+    "gardening.garden": {
+      "text": "vrt"
+    },
+    "gardening.grass": {
+      "text": "trava"
+    },
+    "gardening.leaf": {
+      "text": "list"
+    },
+    "gardening.root": {
+      "text": "korijen"
+    },
+    "gardening.rose": {
+      "text": "ruža"
+    },
+    "gardening.seed": {
+      "text": "sjeme"
+    },
+    "gardening.soil": {
+      "text": "tlo"
+    },
+    "gardening.tomato": {
+      "text": "rajčica"
+    },
+    "gardening.vegetable": {
+      "text": "povrće"
+    },
+    "home.bed": {
+      "text": "krevet"
+    },
+    "home.chair": {
+      "text": "stolica"
+    },
+    "home.door": {
+      "text": "vrata"
+    },
+    "home.house": {
+      "text": "kuća"
+    },
+    "home.key": {
+      "text": "ključ"
+    },
+    "home.kitchen": {
+      "text": "kuhinja"
+    },
+    "home.lamp": {
+      "text": "lampa"
+    },
+    "home.room": {
+      "text": "soba"
+    },
+    "home.table": {
+      "text": "stol"
+    },
+    "home.window": {
+      "text": "prozor"
+    },
+    "music.dance": {
+      "text": "ples"
+    },
+    "music.drum": {
+      "text": "bubanj"
+    },
+    "music.flute": {
+      "text": "flauta"
+    },
+    "music.guitar": {
+      "text": "gitara"
+    },
+    "music.music": {
+      "text": "glazba"
+    },
+    "music.musical_note": {
+      "text": "nota"
+    },
+    "music.piano": {
+      "text": "klavir"
+    },
+    "music.sing": {
+      "text": "pjevati"
+    },
+    "music.song": {
+      "text": "pjesma"
+    },
+    "music.voice": {
+      "text": "glas"
+    },
+    "nature.flower": {
+      "text": "cvijet"
+    },
+    "nature.moon": {
+      "text": "mjesec"
+    },
+    "nature.mountain": {
+      "text": "planina"
+    },
+    "nature.river": {
+      "text": "rijeka"
+    },
+    "nature.sea": {
+      "text": "more"
+    },
+    "nature.sky": {
+      "text": "nebo"
+    },
+    "nature.stone": {
+      "text": "kamen"
+    },
+    "nature.sun": {
+      "text": "sunce"
+    },
+    "nature.tree": {
+      "text": "drvo"
+    },
+    "numbers_math.eight": {
+      "text": "osam"
+    },
+    "numbers_math.five": {
+      "text": "pet"
+    },
+    "numbers_math.four": {
+      "text": "četiri"
+    },
+    "numbers_math.one": {
+      "text": "jedan"
+    },
+    "numbers_math.seven": {
+      "text": "sedam"
+    },
+    "numbers_math.six": {
+      "text": "šest"
+    },
+    "numbers_math.ten": {
+      "text": "deset"
+    },
+    "numbers_math.three": {
+      "text": "tri"
+    },
+    "numbers_math.two": {
+      "text": "dva"
+    },
+    "numbers_math.zero": {
+      "text": "nula"
+    },
+    "people_family.brother": {
+      "text": "brat"
+    },
+    "people_family.child": {
+      "text": "dijete"
+    },
+    "people_family.daughter": {
+      "text": "kći"
+    },
+    "people_family.father": {
+      "text": "otac"
+    },
+    "people_family.mother": {
+      "text": "majka"
+    },
+    "people_family.sister": {
+      "text": "sestra"
+    },
+    "people_family.son": {
+      "text": "sin"
+    },
+    "people_family.woman": {
+      "text": "žena"
+    },
+    "school_science.book": {
+      "text": "knjiga"
+    },
+    "school_science.lesson": {
+      "text": "lekcija"
+    },
+    "school_science.letter": {
+      "text": "slovo"
+    },
+    "school_science.number": {
+      "text": "broj"
+    },
+    "school_science.question": {
+      "text": "pitanje"
+    },
+    "school_science.school": {
+      "text": "škola"
+    },
+    "school_science.science": {
+      "text": "znanost"
+    },
+    "school_science.student": {
+      "text": "učenik"
+    },
+    "school_science.teacher": {
+      "text": "učitelj"
+    },
+    "sports.ball": {
+      "text": "lopta"
+    },
+    "sports.bicycle": {
+      "text": "bicikl"
+    },
+    "sports.football": {
+      "text": "nogomet"
+    },
+    "sports.goal": {
+      "text": "gol"
+    },
+    "sports.jump": {
+      "text": "skakati"
+    },
+    "sports.run": {
+      "text": "trčati"
+    },
+    "sports.swim": {
+      "text": "plivati"
+    },
+    "sports.team": {
+      "text": "momčad"
+    },
+    "time_calendar.day": {
+      "text": "dan"
+    },
+    "time_calendar.hour": {
+      "text": "sat"
+    },
+    "time_calendar.morning": {
+      "text": "jutro"
+    },
+    "time_calendar.night": {
+      "text": "noć"
+    },
+    "time_calendar.today": {
+      "text": "danas"
+    },
+    "time_calendar.tomorrow": {
+      "text": "sutra"
+    },
+    "time_calendar.week": {
+      "text": "tjedan"
+    },
+    "time_calendar.year": {
+      "text": "godina"
+    },
+    "travel_places.bridge": {
+      "text": "most"
+    },
+    "travel_places.car": {
+      "text": "auto"
+    },
+    "travel_places.city": {
+      "text": "grad"
+    },
+    "travel_places.hotel": {
+      "text": "hotel"
+    },
+    "travel_places.map": {
+      "text": "karta"
+    },
+    "travel_places.plane": {
+      "text": "avion"
+    },
+    "travel_places.street": {
+      "text": "ulica"
+    },
+    "travel_places.train": {
+      "text": "vlak"
+    },
+    "weather.cloud": {
+      "text": "oblak"
+    },
+    "weather.cold": {
+      "text": "hladan"
+    },
+    "weather.fog": {
+      "text": "magla"
+    },
+    "weather.hot": {
+      "text": "vruć"
+    },
+    "weather.rain": {
+      "text": "kiša"
+    },
+    "weather.rainbow": {
+      "text": "duga"
+    },
+    "weather.snow": {
+      "text": "snijeg"
+    },
+    "weather.storm": {
+      "text": "oluja"
+    },
+    "weather.weather": {
+      "text": "vrijeme"
+    },
+    "weather.wind": {
+      "text": "vjetar"
+    },
+    "work.boss": {
+      "text": "šef"
+    },
+    "work.money": {
+      "text": "novac"
+    },
+    "work.office": {
+      "text": "ured"
+    },
+    "work.paper": {
+      "text": "papir"
+    },
+    "work.telephone": {
+      "text": "telefon"
+    },
+    "work.work": {
+      "text": "posao"
+    },
+    "world.atom": {
+      "text": "atom"
+    },
+    "world.banana": {
+      "text": "banana"
+    },
+    "world.bank": {
+      "text": "banka"
+    },
+    "world.bus": {
+      "text": "autobus"
+    },
+    "world.cocoa": {
+      "text": "kakao"
+    },
+    "world.coffee": {
+      "text": "kava"
+    },
+    "world.film": {
+      "text": "film"
+    },
+    "world.golf": {
+      "text": "golf"
+    },
+    "world.kilo": {
+      "text": "kilo"
+    },
+    "world.lemon": {
+      "text": "limun"
+    },
+    "world.mango": {
+      "text": "mango"
+    },
+    "world.menu": {
+      "text": "meni"
+    },
+    "world.metro": {
+      "text": "metro"
+    },
+    "world.opera": {
+      "text": "opera"
+    },
+    "world.panda": {
+      "text": "panda"
+    },
+    "world.park": {
+      "text": "park"
+    },
+    "world.pizza": {
+      "text": "pizza"
+    },
+    "world.radio": {
+      "text": "radio"
+    },
+    "world.robot": {
+      "text": "robot"
+    },
+    "world.taxi": {
+      "text": "taksi"
+    },
+    "world.tennis": {
+      "text": "tenis"
+    },
+    "world.virus": {
+      "text": "virus"
+    },
+    "world.visa": {
+      "text": "viza"
+    },
+    "world.vitamin": {
+      "text": "vitamin"
+    }
+  },
+  "ownWords": [
+    {
+      "text": "đak",
+      "meaning": {
+        "en": "pupil",
+        "es": "alumno",
+        "fr": "élève"
+      }
+    },
+    {
+      "text": "anđeo",
+      "meaning": {
+        "en": "angel",
+        "es": "ángel",
+        "fr": "ange"
+      }
+    },
+    {
+      "text": "džep",
+      "meaning": {
+        "en": "pocket",
+        "es": "bolsillo",
+        "fr": "poche"
+      }
+    },
+    {
+      "text": "ljeto",
+      "meaning": {
+        "en": "summer",
+        "es": "verano",
+        "fr": "été"
+      }
+    },
+    {
+      "text": "hvala",
+      "meaning": {
+        "en": "thank you",
+        "es": "gracias",
+        "fr": "merci"
+      }
+    }
+  ]
+}

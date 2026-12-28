@@ -1009,6 +1009,16 @@ outputs[#outputs + 1] = { name = 'domains.json', data = domains_out }
 index.packs[#index.packs + 1] = { id = 'domains', file = 'domains.json', kind = 'domains' }
 outputs[#outputs + 1] = { name = 'languages.json', data = languages_out }
 index.languages = 'languages.json'
+-- The languages in files of their own are built by language.lua.
+do
+  local f = io.open(out_dir .. '/index.json')
+  if f then
+    f:close()
+    for _, p in ipairs(json.read(out_dir .. '/index.json').packs) do
+      if p.kind == 'language' then index.packs[#index.packs + 1] = p end
+    end
+  end
+end
 outputs[#outputs + 1] = { name = 'index.json', data = index }
 
 if check_only then

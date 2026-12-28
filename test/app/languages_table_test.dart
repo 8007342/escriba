@@ -3,6 +3,7 @@
 import 'package:escriba/app/real_view_models.dart';
 import 'package:escriba/notebook/pages/practice_page.dart' show FitLine;
 import 'package:escriba/storage/storage.dart';
+import 'package:escriba/notebook_ui/notebook_ui.dart';
 import 'package:flutter/widgets.dart' hide Baseline;
 import 'package:flutter_test/flutter_test.dart';
 
@@ -23,7 +24,8 @@ void main() {
   group('view model', () {
     test('eleven rows in a fixed order, named in the first understood language', () async {
       final v = await langs(Profile.defaults().copyWith(knownLanguages: ['es', 'en']));
-      expect([for (final r in v.rows) r.tag], tags);
+      expect([for (final r in v.rows) if (!r.beta) r.tag], tags);
+      expect(v.rows.skip(tags.length).every((r) => r.beta && !r.learning), isTrue, reason: 'beta ones follow, all off');
       final ar = v.rows.firstWhere((r) => r.tag == 'ar');
       expect(ar.ownName, 'العربية');
       expect(ar.name, 'árabe');
@@ -83,6 +85,28 @@ void main() {
     final p = await s.repo.loadProfile();
     expect(p.knownLanguages, ['en', 'fr']);
     expect(p.targetScripts, ['cyrl', 'latn-fr']);
+  });
+
+  testWidgets('beta languages stand apart under a red warning, and can be ticked', (tester) async {
+    final s = await testServices(profile: calibratedProfile(targets: ['cyrl']).copyWith(knownLanguages: ['en']));
+    await pumpReal(tester, const Size(390, 844), s);
+    await openTab(tester, 'languages');
+    final warning = find.byKey(const Key('beta-warning'));
+    await tester.ensureVisible(warning);
+    await tester.pump();
+    expect(tester.widget<HandText>(warning).color, NotebookPalette.redPen);
+    for (final l in s.catalog.languages.where((l) => l.beta)) {
+      final row = find.byKey(Key('language-row-${l.tag}'));
+      await tester.ensureVisible(row);
+      await tester.pump();
+      expect(tester.getRect(row).top, greaterThan(tester.getRect(warning).bottom - 1), reason: l.tag);
+    }
+    await tester.ensureVisible(find.byKey(const Key('learn-box-el')));
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('learn-box-el')));
+    await tester.pump(const Duration(milliseconds: 400));
+    expect((await s.repo.loadProfile()).targetScripts, ['cyrl', 'grek']);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('with nothing to learn, Practice and Alphabets lead to the Languages page', (tester) async {

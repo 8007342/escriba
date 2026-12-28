@@ -16,7 +16,7 @@ import 'reference_mask.dart';
 import 'stage0.dart';
 
 /// Scripts (grading keys) whose letters are not joined in print.
-const apartScripts = {'hebr', 'cyrl', 'latn'};
+const apartScripts = {'hebr', 'cyrl', 'latn', 'grek'};
 
 final _mark = RegExp(r'\p{M}', unicode: true);
 

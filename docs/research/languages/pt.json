@@ -1,0 +1,2187 @@
+{
+  "tag": "pt",
+  "ownName": "Português",
+  "track": "latn-pt",
+  "writingSystem": "latn",
+  "script": "Latn",
+  "direction": "ltr",
+  "tts": {
+    "locale": "pt-BR",
+    "fallbacks": ["pt-PT", "pt"]
+  },
+  "names": {
+    "en": "Portuguese",
+    "es": "portugués",
+    "fr": "portugais",
+    "ar": "البرتغالية",
+    "he": "פורטוגזית",
+    "hi": "पुर्तगाली",
+    "ja": "ポルトガル語",
+    "ko": "포르투갈어",
+    "ru": "португальский",
+    "zh-Hans": "葡萄牙语",
+    "zh-Hant": "葡萄牙文"
+  },
+  "scriptName": {
+    "en": "Latin",
+    "es": "Latino",
+    "fr": "Latin"
+  },
+  "letters": [
+    {
+      "lower": "a",
+      "upper": "A",
+      "name": "á",
+      "sound": "/a/, unstressed /ɐ/",
+      "translit": "a",
+      "like": {
+        "en": "a in father",
+        "es": "a de casa",
+        "fr": "a de patte"
+      },
+      "group": "basic",
+      "confusables": [],
+      "examples": [
+        {
+          "translit": "",
+          "text": "casa",
+          "meanings": {
+            "en": "house",
+            "es": "casa",
+            "fr": "maison"
+          }
+        },
+        {
+          "translit": "",
+          "text": "mapa",
+          "meanings": {
+            "en": "map",
+            "es": "mapa",
+            "fr": "carte"
+          }
+        }
+      ]
+    },
+    {
+      "lower": "o",
+      "upper": "O",
+      "name": "ó",
+      "sound": "/o/, /ɔ/, final unstressed /u/",
+      "translit": "o",
+      "like": {
+        "en": "o in more, final o like oo in foot",
+        "es": "o de sol, la o final suena u",
+        "fr": "o de mot, le o final se dit ou"
+      },
+      "group": "basic",
+      "confusables": [],
+      "note": "Final unstressed o sounds like u: gato is said gatu.",
+      "examples": [
+        {
+          "translit": "",
+          "text": "ovo",
+          "meanings": {
+            "en": "egg",
+            "es": "huevo",
+            "fr": "œuf"
+          }
+        },
+        {
+          "translit": "",
+          "text": "gato",
+          "meanings": {
+            "en": "cat",
+            "es": "gato",
+            "fr": "chat"
+          }
+        }
+      ]
+    },
+    {
+      "lower": "e",
+      "upper": "E",
+      "name": "é",
+      "sound": "/e/, /ɛ/, final unstressed /i/ (Brazil)",
+      "translit": "e",
+      "like": {
+        "en": "e in bed, final e like ee in happy",
+        "es": "e de mesa, la e final suena i en Brasil",
+        "fr": "é ou è, le e final se dit i au Brésil"
+      },
+      "group": "basic",
+      "confusables": [],
+      "note": "Final unstressed e sounds like i in Brazil: leite is said leitchi.",
+      "examples": [
+        {
+          "translit": "",
+          "text": "mesa",
+          "meanings": {
+            "en": "table",
+            "es": "mesa",
+            "fr": "table"
+          }
+        },
+        {
+          "translit": "",
+          "text": "leite",
+          "meanings": {
+            "en": "milk",
+            "es": "leche",
+            "fr": "lait"
+          }
+        }
+      ]
+    },
+    {
+      "lower": "s",
+      "upper": "S",
+      "name": "esse",
+      "sound": "/s/, between vowels /z/",
+      "translit": "s",
+      "like": {
+        "en": "s in sun, between vowels z in zoo",
+        "es": "s de sol, entre vocales sonora como en mismo",
+        "fr": "s de sol, entre voyelles z de rose"
+      },
+      "group": "basic",
+      "confusables": [],
+      "note": "Between two vowels s sounds z, ss keeps the s sound.",
+      "examples": [
+        {
+          "translit": "",
+          "text": "sol",
+          "meanings": {
+            "en": "sun",
+            "es": "sol",
+            "fr": "soleil"
+          }
+        },
+        {
+          "translit": "",
+          "text": "casa",
+          "meanings": {
+            "en": "house",
+            "es": "casa",
+            "fr": "maison"
+          }
+        }
+      ]
+    },
+    {
+      "lower": "r",
+      "upper": "R",
+      "name": "erre",
+      "sound": "/ɾ/ between vowels, /ʁ/ or /h/ at the start and for rr",
+      "translit": "r",
+      "like": {
+        "en": "tapped r between vowels, like h at the start",
+        "es": "r suave de pero, al inicio y rr como j suave",
+        "fr": "r roulé bref entre voyelles, au début proche du r français"
+      },
+      "group": "basic",
+      "confusables": [],
+      "note": "At the start of a word and written rr it is a throaty sound, close to English h in Brazil.",
+      "examples": [
+        {
+          "translit": "",
+          "text": "rio",
+          "meanings": {
+            "en": "river",
+            "es": "río",
+            "fr": "rivière"
+          }
+        },
+        {
+          "translit": "",
+          "text": "carro",
+          "meanings": {
+            "en": "car",
+            "es": "coche",
+            "fr": "voiture"
+          }
+        }
+      ]
+    },
+    {
+      "lower": "i",
+      "upper": "I",
+      "name": "i",
+      "sound": "/i/",
+      "translit": "i",
+      "like": {
+        "en": "ee in see",
+        "es": "i de vino",
+        "fr": "i de lit"
+      },
+      "group": "basic",
+      "confusables": [],
+      "examples": [
+        {
+          "translit": "",
+          "text": "dia",
+          "meanings": {
+            "en": "day",
+            "es": "día",
+            "fr": "jour"
+          }
+        },
+        {
+          "translit": "",
+          "text": "livro",
+          "meanings": {
+            "en": "book",
+            "es": "libro",
+            "fr": "livre"
+          }
+        }
+      ]
+    },
+    {
+      "lower": "d",
+      "upper": "D",
+      "name": "dê",
+      "sound": "/d/, before i sound /dʒ/ in much of Brazil",
+      "translit": "d",
+      "like": {
+        "en": "d in day, before i like j in jeans (Brazil)",
+        "es": "d de dos, ante i como dy en Brasil",
+        "fr": "d de deux, devant i comme dj au Brésil"
+      },
+      "group": "basic",
+      "confusables": [],
+      "examples": [
+        {
+          "translit": "",
+          "text": "dia",
+          "meanings": {
+            "en": "day",
+            "es": "día",
+            "fr": "jour"
+          }
+        },
+        {
+          "translit": "",
+          "text": "cidade",
+          "meanings": {
+            "en": "city",
+            "es": "ciudad",
+            "fr": "ville"
+          }
+        }
+      ]
+    },
+    {
+      "lower": "m",
+      "upper": "M",
+      "name": "eme",
+      "sound": "/m/, at the end it nasalises the vowel",
+      "translit": "m",
+      "like": {
+        "en": "m in man, at the end only nasalises the vowel",
+        "es": "m de mano, al final nasaliza la vocal",
+        "fr": "m de main, en fin de mot nasalise la voyelle"
+      },
+      "group": "basic",
+      "confusables": [],
+      "note": "Final m is not pronounced as m: it makes the vowel nasal.",
+      "examples": [
+        {
+          "translit": "",
+          "text": "mar",
+          "meanings": {
+            "en": "sea",
+            "es": "mar",
+            "fr": "mer"
+          }
+        },
+        {
+          "translit": "",
+          "text": "homem",
+          "meanings": {
+            "en": "man",
+            "es": "hombre",
+            "fr": "homme"
+          }
+        }
+      ]
+    },
+    {
+      "lower": "n",
+      "upper": "N",
+      "name": "ene",
+      "sound": "/n/, before a consonant it nasalises the vowel",
+      "translit": "n",
+      "like": {
+        "en": "n in no",
+        "es": "n de no",
+        "fr": "n de non"
+      },
+      "group": "basic",
+      "confusables": [],
+      "note": "nh sounds like Spanish ñ, French gn.",
+      "examples": [
+        {
+          "translit": "",
+          "text": "nariz",
+          "meanings": {
+            "en": "nose",
+            "es": "nariz",
+            "fr": "nez"
+          }
+        },
+        {
+          "translit": "",
+          "text": "ano",
+          "meanings": {
+            "en": "year",
+            "es": "año",
+            "fr": "année"
+          }
+        }
+      ]
+    },
+    {
+      "lower": "t",
+      "upper": "T",
+      "name": "tê",
+      "sound": "/t/, before i sound /tʃ/ in much of Brazil",
+      "translit": "t",
+      "like": {
+        "en": "t in top, before i like ch in cheese (Brazil)",
+        "es": "t de tres, ante i como ch en Brasil",
+        "fr": "t de trois, devant i comme tch au Brésil"
+      },
+      "group": "basic",
+      "confusables": [],
+      "examples": [
+        {
+          "translit": "",
+          "text": "tempo",
+          "meanings": {
+            "en": "weather",
+            "es": "tiempo (clima)",
+            "fr": "temps (météo)"
+          }
+        },
+        {
+          "translit": "",
+          "text": "noite",
+          "meanings": {
+            "en": "night",
+            "es": "noche",
+            "fr": "nuit"
+          }
+        }
+      ]
+    },
+    {
+      "lower": "c",
+      "upper": "C",
+      "name": "cê",
+      "sound": "/k/ before a o u, /s/ before e i",
+      "translit": "c",
+      "like": {
+        "en": "c in cat, before e i like s",
+        "es": "c de casa, ante e i como s",
+        "fr": "c de car, devant e i comme s"
+      },
+      "group": "basic",
+      "confusables": [],
+      "note": "ch sounds like English sh.",
+      "examples": [
+        {
+          "translit": "",
+          "text": "casa",
+          "meanings": {
+            "en": "house",
+            "es": "casa",
+            "fr": "maison"
+          }
+        },
+        {
+          "translit": "",
+          "text": "cinco",
+          "meanings": {
+            "en": "five",
+            "es": "cinco",
+            "fr": "cinq"
+          }
+        }
+      ]
+    },
+    {
+      "lower": "u",
+      "upper": "U",
+      "name": "u",
+      "sound": "/u/",
+      "translit": "u",
+      "like": {
+        "en": "oo in moon",
+        "es": "u de luna",
+        "fr": "ou de fou"
+      },
+      "group": "basic",
+      "confusables": [],
+      "examples": [
+        {
+          "translit": "",
+          "text": "lua",
+          "meanings": {
+            "en": "moon",
+            "es": "luna",
+            "fr": "lune"
+          }
+        },
+        {
+          "translit": "",
+          "text": "rua",
+          "meanings": {
+            "en": "street",
+            "es": "calle",
+            "fr": "rue"
+          }
+        }
+      ]
+    },
+    {
+      "lower": "l",
+      "upper": "L",
+      "name": "ele",
+      "sound": "/l/, at the end of a syllable /w/ in Brazil",
+      "translit": "l",
+      "like": {
+        "en": "l in lamp, at the end like w in cow (Brazil)",
+        "es": "l de luna, al final suena u en Brasil",
+        "fr": "l de lune, en fin de syllabe se dit ou au Brésil"
+      },
+      "group": "basic",
+      "confusables": [],
+      "note": "lh sounds like lli in million, Italian gl.",
+      "examples": [
+        {
+          "translit": "",
+          "text": "lua",
+          "meanings": {
+            "en": "moon",
+            "es": "luna",
+            "fr": "lune"
+          }
+        },
+        {
+          "translit": "",
+          "text": "sal",
+          "meanings": {
+            "en": "salt",
+            "es": "sal",
+            "fr": "sel"
+          }
+        }
+      ]
+    },
+    {
+      "lower": "p",
+      "upper": "P",
+      "name": "pê",
+      "sound": "/p/",
+      "translit": "p",
+      "like": {
+        "en": "p in spot",
+        "es": "p de pan",
+        "fr": "p de pain"
+      },
+      "group": "basic",
+      "confusables": [],
+      "examples": [
+        {
+          "translit": "",
+          "text": "pai",
+          "meanings": {
+            "en": "father",
+            "es": "padre",
+            "fr": "père"
+          }
+        },
+        {
+          "translit": "",
+          "text": "papel",
+          "meanings": {
+            "en": "paper",
+            "es": "papel",
+            "fr": "papier"
+          }
+        }
+      ]
+    },
+    {
+      "lower": "v",
+      "upper": "V",
+      "name": "vê",
+      "sound": "/v/",
+      "translit": "v",
+      "like": {
+        "en": "v in very",
+        "es": "v inglesa, labiodental, no b",
+        "fr": "v de vin"
+      },
+      "group": "basic",
+      "confusables": [],
+      "examples": [
+        {
+          "translit": "",
+          "text": "vaca",
+          "meanings": {
+            "en": "cow",
+            "es": "vaca",
+            "fr": "vache"
+          }
+        },
+        {
+          "translit": "",
+          "text": "livro",
+          "meanings": {
+            "en": "book",
+            "es": "libro",
+            "fr": "livre"
+          }
+        }
+      ]
+    },
+    {
+      "lower": "g",
+      "upper": "G",
+      "name": "gê",
+      "sound": "/ɡ/ before a o u, /ʒ/ before e i",
+      "translit": "g",
+      "like": {
+        "en": "g in go, before e i like s in measure",
+        "es": "g de gato, ante e i como j francesa",
+        "fr": "g de gare, devant e i comme j"
+      },
+      "group": "basic",
+      "confusables": [],
+      "examples": [
+        {
+          "translit": "",
+          "text": "gato",
+          "meanings": {
+            "en": "cat",
+            "es": "gato",
+            "fr": "chat"
+          }
+        },
+        {
+          "translit": "",
+          "text": "jogar",
+          "meanings": {
+            "en": "to play",
+            "es": "jugar",
+            "fr": "jouer"
+          }
+        }
+      ]
+    },
+    {
+      "lower": "q",
+      "upper": "Q",
+      "name": "quê",
+      "sound": "/k/, always followed by u",
+      "translit": "q",
+      "like": {
+        "en": "k, qu before e i is plain k",
+        "es": "qu de queso",
+        "fr": "qu de qui"
+      },
+      "group": "basic",
+      "confusables": [],
+      "note": "qu before a or o is said kw: quatro.",
+      "examples": [
+        {
+          "translit": "",
+          "text": "quatro",
+          "meanings": {
+            "en": "four",
+            "es": "cuatro",
+            "fr": "quatre"
+          }
+        },
+        {
+          "translit": "",
+          "text": "parque",
+          "meanings": {
+            "en": "park",
+            "es": "parque",
+            "fr": "parc"
+          }
+        }
+      ]
+    },
+    {
+      "lower": "b",
+      "upper": "B",
+      "name": "bê",
+      "sound": "/b/",
+      "translit": "b",
+      "like": {
+        "en": "b in boy",
+        "es": "b de boca, siempre oclusiva",
+        "fr": "b de bon"
+      },
+      "group": "basic",
+      "confusables": [],
+      "examples": [
+        {
+          "translit": "",
+          "text": "boca",
+          "meanings": {
+            "en": "mouth",
+            "es": "boca",
+            "fr": "bouche"
+          }
+        },
+        {
+          "translit": "",
+          "text": "beber",
+          "meanings": {
+            "en": "to drink",
+            "es": "beber",
+            "fr": "boire"
+          }
+        }
+      ]
+    },
+    {
+      "lower": "f",
+      "upper": "F",
+      "name": "efe",
+      "sound": "/f/",
+      "translit": "f",
+      "like": {
+        "en": "f in fish",
+        "es": "f de flor",
+        "fr": "f de fleur"
+      },
+      "group": "basic",
+      "confusables": [],
+      "examples": [
+        {
+          "translit": "",
+          "text": "flor",
+          "meanings": {
+            "en": "flower",
+            "es": "flor",
+            "fr": "fleur"
+          }
+        },
+        {
+          "translit": "",
+          "text": "filho",
+          "meanings": {
+            "en": "son",
+            "es": "hijo",
+            "fr": "fils"
+          }
+        }
+      ]
+    },
+    {
+      "lower": "h",
+      "upper": "H",
+      "name": "agá",
+      "sound": "silent, used in ch lh nh",
+      "translit": "h",
+      "like": {
+        "en": "silent",
+        "es": "muda como en hora",
+        "fr": "muet"
+      },
+      "group": "basic",
+      "confusables": [],
+      "note": "Silent alone. It makes the pairs ch (sh), lh and nh.",
+      "examples": [
+        {
+          "translit": "",
+          "text": "hora",
+          "meanings": {
+            "en": "hour",
+            "es": "hora",
+            "fr": "heure"
+          }
+        },
+        {
+          "translit": "",
+          "text": "filha",
+          "meanings": {
+            "en": "daughter",
+            "es": "hija",
+            "fr": "fille"
+          }
+        }
+      ]
+    },
+    {
+      "lower": "z",
+      "upper": "Z",
+      "name": "zê",
+      "sound": "/z/, at the end /s/",
+      "translit": "z",
+      "like": {
+        "en": "z in zoo",
+        "es": "s sonora, como en mismo",
+        "fr": "z de zéro"
+      },
+      "group": "basic",
+      "confusables": [],
+      "examples": [
+        {
+          "translit": "",
+          "text": "zero",
+          "meanings": {
+            "en": "zero",
+            "es": "cero",
+            "fr": "zéro"
+          }
+        },
+        {
+          "translit": "",
+          "text": "azul",
+          "meanings": {
+            "en": "blue",
+            "es": "azul",
+            "fr": "bleu"
+          }
+        }
+      ]
+    },
+    {
+      "lower": "j",
+      "upper": "J",
+      "name": "jota",
+      "sound": "/ʒ/",
+      "translit": "j",
+      "like": {
+        "en": "s in measure",
+        "es": "j francesa, no la jota española",
+        "fr": "j de jour"
+      },
+      "group": "basic",
+      "confusables": [],
+      "examples": [
+        {
+          "translit": "",
+          "text": "janela",
+          "meanings": {
+            "en": "window",
+            "es": "ventana",
+            "fr": "fenêtre"
+          }
+        },
+        {
+          "translit": "",
+          "text": "hoje",
+          "meanings": {
+            "en": "today",
+            "es": "hoy",
+            "fr": "aujourd'hui"
+          }
+        }
+      ]
+    },
+    {
+      "lower": "x",
+      "upper": "X",
+      "name": "xis",
+      "sound": "/ʃ/, also /ks/, /s/, /z/ by word",
+      "translit": "x",
+      "like": {
+        "en": "usually sh in ship",
+        "es": "casi siempre sh inglesa",
+        "fr": "le plus souvent ch de chat"
+      },
+      "group": "basic",
+      "confusables": [],
+      "note": "Four sounds: sh (peixe), ks (táxi), s (próximo), z (exame).",
+      "examples": [
+        {
+          "translit": "",
+          "text": "peixe",
+          "meanings": {
+            "en": "fish",
+            "es": "pez",
+            "fr": "poisson"
+          }
+        },
+        {
+          "translit": "",
+          "text": "táxi",
+          "meanings": {
+            "en": "taxi",
+            "es": "taxi",
+            "fr": "taxi"
+          }
+        }
+      ]
+    },
+    {
+      "lower": "ã",
+      "upper": "Ã",
+      "name": "a com til",
+      "sound": "/ɐ̃/",
+      "translit": "ã",
+      "like": {
+        "en": "nasal a, like un in sung without the g",
+        "es": "a nasal, por la nariz",
+        "fr": "proche de an, plus fermé"
+      },
+      "group": "accented",
+      "confusables": ["á", "â", "à"],
+      "examples": [
+        {
+          "translit": "",
+          "text": "mão",
+          "meanings": {
+            "en": "hand",
+            "es": "mano",
+            "fr": "main"
+          }
+        },
+        {
+          "translit": "",
+          "text": "maçã",
+          "meanings": {
+            "en": "apple",
+            "es": "manzana",
+            "fr": "pomme"
+          }
+        }
+      ]
+    },
+    {
+      "lower": "á",
+      "upper": "Á",
+      "name": "a com acento agudo",
+      "sound": "/a/ stressed",
+      "translit": "á",
+      "like": {
+        "en": "a in father, stressed",
+        "es": "a tónica abierta",
+        "fr": "a ouvert accentué"
+      },
+      "group": "accented",
+      "confusables": ["à", "â", "ã"],
+      "examples": [
+        {
+          "translit": "",
+          "text": "água",
+          "meanings": {
+            "en": "water",
+            "es": "agua",
+            "fr": "eau"
+          }
+        },
+        {
+          "translit": "",
+          "text": "pássaro",
+          "meanings": {
+            "en": "bird",
+            "es": "pájaro",
+            "fr": "oiseau"
+          }
+        }
+      ]
+    },
+    {
+      "lower": "é",
+      "upper": "É",
+      "name": "e com acento agudo",
+      "sound": "/ɛ/ stressed",
+      "translit": "é",
+      "like": {
+        "en": "e in bed, stressed",
+        "es": "e abierta tónica",
+        "fr": "è de père"
+      },
+      "group": "accented",
+      "confusables": ["ê"],
+      "examples": [
+        {
+          "translit": "",
+          "text": "pé",
+          "meanings": {
+            "en": "foot",
+            "es": "pie",
+            "fr": "pied"
+          }
+        },
+        {
+          "translit": "",
+          "text": "café",
+          "meanings": {
+            "en": "coffee",
+            "es": "café",
+            "fr": "café"
+          }
+        }
+      ]
+    },
+    {
+      "lower": "ç",
+      "upper": "Ç",
+      "name": "cê cedilhado",
+      "sound": "/s/",
+      "translit": "ç",
+      "like": {
+        "en": "s in sun",
+        "es": "s de sol",
+        "fr": "ç de garçon"
+      },
+      "group": "accented",
+      "confusables": ["c"],
+      "note": "Only before a, o, u.",
+      "examples": [
+        {
+          "translit": "",
+          "text": "maçã",
+          "meanings": {
+            "en": "apple",
+            "es": "manzana",
+            "fr": "pomme"
+          }
+        },
+        {
+          "translit": "",
+          "text": "cabeça",
+          "meanings": {
+            "en": "head",
+            "es": "cabeza",
+            "fr": "tête"
+          }
+        }
+      ]
+    },
+    {
+      "lower": "ê",
+      "upper": "Ê",
+      "name": "e com acento circunflexo",
+      "sound": "/e/ stressed",
+      "translit": "ê",
+      "like": {
+        "en": "ay in say without the glide",
+        "es": "e cerrada tónica",
+        "fr": "é de été"
+      },
+      "group": "accented",
+      "confusables": ["é"],
+      "examples": [
+        {
+          "translit": "",
+          "text": "três",
+          "meanings": {
+            "en": "three",
+            "es": "tres",
+            "fr": "trois"
+          }
+        },
+        {
+          "translit": "",
+          "text": "mês",
+          "meanings": {
+            "en": "month",
+            "es": "mes",
+            "fr": "mois"
+          }
+        }
+      ]
+    },
+    {
+      "lower": "í",
+      "upper": "Í",
+      "name": "i com acento agudo",
+      "sound": "/i/ stressed",
+      "translit": "í",
+      "like": {
+        "en": "ee in see, stressed",
+        "es": "i tónica",
+        "fr": "i accentué"
+      },
+      "group": "accented",
+      "confusables": [],
+      "examples": [
+        {
+          "translit": "",
+          "text": "vírus",
+          "meanings": {
+            "en": "virus",
+            "es": "virus",
+            "fr": "virus"
+          }
+        },
+        {
+          "translit": "",
+          "text": "círculo",
+          "meanings": {
+            "en": "circle",
+            "es": "círculo",
+            "fr": "cercle"
+          }
+        }
+      ]
+    },
+    {
+      "lower": "ó",
+      "upper": "Ó",
+      "name": "o com acento agudo",
+      "sound": "/ɔ/ stressed",
+      "translit": "ó",
+      "like": {
+        "en": "o in off, stressed",
+        "es": "o abierta tónica",
+        "fr": "o de porte"
+      },
+      "group": "accented",
+      "confusables": ["ô", "õ"],
+      "examples": [
+        {
+          "translit": "",
+          "text": "óleo",
+          "meanings": {
+            "en": "oil",
+            "es": "aceite",
+            "fr": "huile"
+          }
+        },
+        {
+          "translit": "",
+          "text": "ópera",
+          "meanings": {
+            "en": "opera",
+            "es": "ópera",
+            "fr": "opéra"
+          }
+        }
+      ]
+    },
+    {
+      "lower": "õ",
+      "upper": "Õ",
+      "name": "o com til",
+      "sound": "/õ/",
+      "translit": "õ",
+      "like": {
+        "en": "nasal o, like on in French bon",
+        "es": "o nasal, por la nariz",
+        "fr": "on de bon"
+      },
+      "group": "accented",
+      "confusables": ["ó", "ô"],
+      "note": "Almost only in the plural ending ões.",
+      "examples": [
+        {
+          "translit": "",
+          "text": "lições",
+          "meanings": {
+            "en": "lessons",
+            "es": "lecciones",
+            "fr": "leçons"
+          }
+        }
+      ]
+    },
+    {
+      "lower": "ô",
+      "upper": "Ô",
+      "name": "o com acento circunflexo",
+      "sound": "/o/ stressed",
+      "translit": "ô",
+      "like": {
+        "en": "o in more, closed",
+        "es": "o cerrada tónica",
+        "fr": "ô de côte"
+      },
+      "group": "accented",
+      "confusables": ["ó", "õ"],
+      "examples": [
+        {
+          "translit": "",
+          "text": "robô",
+          "meanings": {
+            "en": "robot",
+            "es": "robot",
+            "fr": "robot"
+          }
+        },
+        {
+          "translit": "",
+          "text": "metrô",
+          "meanings": {
+            "en": "metro",
+            "es": "metro",
+            "fr": "métro"
+          }
+        }
+      ]
+    },
+    {
+      "lower": "â",
+      "upper": "Â",
+      "name": "a com acento circunflexo",
+      "sound": "/ɐ/ stressed",
+      "translit": "â",
+      "like": {
+        "en": "u in cup",
+        "es": "a cerrada, casi e",
+        "fr": "a fermé, entre a et e"
+      },
+      "group": "accented",
+      "confusables": ["á", "ã", "à"],
+      "examples": [
+        {
+          "translit": "",
+          "text": "lâmpada",
+          "meanings": {
+            "en": "lamp",
+            "es": "lámpara",
+            "fr": "lampe"
+          }
+        }
+      ]
+    },
+    {
+      "lower": "ú",
+      "upper": "Ú",
+      "name": "u com acento agudo",
+      "sound": "/u/ stressed",
+      "translit": "ú",
+      "like": {
+        "en": "oo in moon, stressed",
+        "es": "u tónica",
+        "fr": "ou accentué"
+      },
+      "group": "accented",
+      "confusables": [],
+      "examples": [
+        {
+          "translit": "",
+          "text": "número",
+          "meanings": {
+            "en": "number",
+            "es": "número",
+            "fr": "nombre"
+          }
+        },
+        {
+          "translit": "",
+          "text": "açúcar",
+          "meanings": {
+            "en": "sugar",
+            "es": "azúcar",
+            "fr": "sucre"
+          }
+        }
+      ]
+    },
+    {
+      "lower": "à",
+      "upper": "À",
+      "name": "a com acento grave",
+      "sound": "/a/",
+      "translit": "à",
+      "like": {
+        "en": "a in father",
+        "es": "a",
+        "fr": "a"
+      },
+      "group": "accented",
+      "confusables": ["á", "â", "ã"],
+      "note": "Only marks the fusion a + a (crase): à, às, àquele.",
+      "examples": [
+        {
+          "translit": "",
+          "text": "à",
+          "meanings": {
+            "en": "to the",
+            "es": "a la",
+            "fr": "à la"
+          }
+        }
+      ]
+    },
+    {
+      "lower": "k",
+      "upper": "K",
+      "name": "cá",
+      "sound": "/k/",
+      "translit": "k",
+      "like": {
+        "en": "k in kilo",
+        "es": "k",
+        "fr": "k"
+      },
+      "group": "rare",
+      "confusables": [],
+      "note": "Only in foreign words, names and symbols (km, kg).",
+      "examples": [
+        {
+          "translit": "",
+          "text": "kiwi",
+          "meanings": {
+            "en": "kiwi",
+            "es": "kiwi",
+            "fr": "kiwi"
+          }
+        }
+      ]
+    },
+    {
+      "lower": "w",
+      "upper": "W",
+      "name": "dáblio",
+      "sound": "/w/ or /v/",
+      "translit": "w",
+      "like": {
+        "en": "w in web",
+        "es": "w de web",
+        "fr": "w de web"
+      },
+      "group": "rare",
+      "confusables": [],
+      "note": "Only in foreign words and names.",
+      "examples": [
+        {
+          "translit": "",
+          "text": "show",
+          "meanings": {
+            "en": "show",
+            "es": "espectáculo",
+            "fr": "spectacle"
+          }
+        }
+      ]
+    },
+    {
+      "lower": "y",
+      "upper": "Y",
+      "name": "ípsilon",
+      "sound": "/i/ or /j/",
+      "translit": "y",
+      "like": {
+        "en": "y in yes",
+        "es": "y",
+        "fr": "y"
+      },
+      "group": "rare",
+      "confusables": [],
+      "note": "Only in foreign words and names.",
+      "examples": [
+        {
+          "translit": "",
+          "text": "byte",
+          "meanings": {
+            "en": "byte",
+            "es": "byte",
+            "fr": "octet"
+          }
+        }
+      ]
+    }
+  ],
+  "words": [
+    {
+      "id": "people_family.mother",
+      "text": "mãe"
+    },
+    {
+      "id": "people_family.father",
+      "text": "pai"
+    },
+    {
+      "id": "people_family.brother",
+      "text": "irmão"
+    },
+    {
+      "id": "people_family.sister",
+      "text": "irmã"
+    },
+    {
+      "id": "people_family.son",
+      "text": "filho"
+    },
+    {
+      "id": "people_family.daughter",
+      "text": "filha"
+    },
+    {
+      "id": "people_family.friend",
+      "text": "amigo"
+    },
+    {
+      "id": "people_family.child",
+      "text": "criança"
+    },
+    {
+      "id": "people_family.man",
+      "text": "homem"
+    },
+    {
+      "id": "people_family.woman",
+      "text": "mulher"
+    },
+    {
+      "id": "food.water",
+      "text": "água"
+    },
+    {
+      "id": "food.bread",
+      "text": "pão"
+    },
+    {
+      "id": "food.milk",
+      "text": "leite"
+    },
+    {
+      "id": "food.rice",
+      "text": "arroz"
+    },
+    {
+      "id": "food.apple",
+      "text": "maçã"
+    },
+    {
+      "id": "food.egg",
+      "text": "ovo"
+    },
+    {
+      "id": "food.tea",
+      "text": "chá"
+    },
+    {
+      "id": "food.soup",
+      "text": "sopa"
+    },
+    {
+      "id": "food.meat",
+      "text": "carne"
+    },
+    {
+      "id": "food.salt",
+      "text": "sal"
+    },
+    {
+      "id": "home.house",
+      "text": "casa"
+    },
+    {
+      "id": "home.door",
+      "text": "porta"
+    },
+    {
+      "id": "home.window",
+      "text": "janela"
+    },
+    {
+      "id": "home.table",
+      "text": "mesa"
+    },
+    {
+      "id": "home.chair",
+      "text": "cadeira"
+    },
+    {
+      "id": "home.bed",
+      "text": "cama"
+    },
+    {
+      "id": "home.kitchen",
+      "text": "cozinha"
+    },
+    {
+      "id": "home.room",
+      "text": "quarto"
+    },
+    {
+      "id": "home.key",
+      "text": "chave"
+    },
+    {
+      "id": "home.lamp",
+      "text": "lâmpada"
+    },
+    {
+      "id": "body_health.head",
+      "text": "cabeça"
+    },
+    {
+      "id": "body_health.eye",
+      "text": "olho"
+    },
+    {
+      "id": "body_health.ear",
+      "text": "orelha"
+    },
+    {
+      "id": "body_health.nose",
+      "text": "nariz"
+    },
+    {
+      "id": "body_health.mouth",
+      "text": "boca"
+    },
+    {
+      "id": "body_health.hand",
+      "text": "mão"
+    },
+    {
+      "id": "body_health.foot",
+      "text": "pé"
+    },
+    {
+      "id": "body_health.heart",
+      "text": "coração"
+    },
+    {
+      "id": "body_health.doctor",
+      "text": "médico"
+    },
+    {
+      "id": "nature.tree",
+      "text": "árvore"
+    },
+    {
+      "id": "nature.flower",
+      "text": "flor"
+    },
+    {
+      "id": "nature.sun",
+      "text": "sol"
+    },
+    {
+      "id": "nature.moon",
+      "text": "lua"
+    },
+    {
+      "id": "nature.star",
+      "text": "estrela"
+    },
+    {
+      "id": "nature.river",
+      "text": "rio"
+    },
+    {
+      "id": "nature.sea",
+      "text": "mar"
+    },
+    {
+      "id": "nature.stone",
+      "text": "pedra"
+    },
+    {
+      "id": "nature.sky",
+      "text": "céu"
+    },
+    {
+      "id": "animals.dog",
+      "text": "cão"
+    },
+    {
+      "id": "animals.cat",
+      "text": "gato"
+    },
+    {
+      "id": "animals.bird",
+      "text": "pássaro"
+    },
+    {
+      "id": "animals.fish",
+      "text": "peixe"
+    },
+    {
+      "id": "animals.horse",
+      "text": "cavalo"
+    },
+    {
+      "id": "animals.cow",
+      "text": "vaca"
+    },
+    {
+      "id": "animals.sheep",
+      "text": "ovelha"
+    },
+    {
+      "id": "animals.mouse",
+      "text": "rato"
+    },
+    {
+      "id": "animals.bear",
+      "text": "urso"
+    },
+    {
+      "id": "animals.lion",
+      "text": "leão"
+    },
+    {
+      "id": "colors_shapes.blue",
+      "text": "azul"
+    },
+    {
+      "id": "colors_shapes.green",
+      "text": "verde"
+    },
+    {
+      "id": "colors_shapes.yellow",
+      "text": "amarelo"
+    },
+    {
+      "id": "colors_shapes.white",
+      "text": "branco"
+    },
+    {
+      "id": "colors_shapes.black",
+      "text": "preto"
+    },
+    {
+      "id": "colors_shapes.circle",
+      "text": "círculo"
+    },
+    {
+      "id": "colors_shapes.line",
+      "text": "linha"
+    },
+    {
+      "id": "numbers_math.zero",
+      "text": "zero"
+    },
+    {
+      "id": "numbers_math.one",
+      "text": "um"
+    },
+    {
+      "id": "numbers_math.two",
+      "text": "dois"
+    },
+    {
+      "id": "numbers_math.three",
+      "text": "três"
+    },
+    {
+      "id": "numbers_math.four",
+      "text": "quatro"
+    },
+    {
+      "id": "numbers_math.five",
+      "text": "cinco"
+    },
+    {
+      "id": "numbers_math.six",
+      "text": "seis"
+    },
+    {
+      "id": "numbers_math.seven",
+      "text": "sete"
+    },
+    {
+      "id": "numbers_math.eight",
+      "text": "oito"
+    },
+    {
+      "id": "numbers_math.ten",
+      "text": "dez"
+    },
+    {
+      "id": "time_calendar.day",
+      "text": "dia"
+    },
+    {
+      "id": "time_calendar.night",
+      "text": "noite"
+    },
+    {
+      "id": "time_calendar.week",
+      "text": "semana"
+    },
+    {
+      "id": "time_calendar.month",
+      "text": "mês"
+    },
+    {
+      "id": "time_calendar.year",
+      "text": "ano"
+    },
+    {
+      "id": "time_calendar.today",
+      "text": "hoje"
+    },
+    {
+      "id": "time_calendar.tomorrow",
+      "text": "amanhã"
+    },
+    {
+      "id": "time_calendar.morning",
+      "text": "manhã"
+    },
+    {
+      "id": "time_calendar.hour",
+      "text": "hora"
+    },
+    {
+      "id": "travel_places.city",
+      "text": "cidade"
+    },
+    {
+      "id": "travel_places.street",
+      "text": "rua"
+    },
+    {
+      "id": "travel_places.car",
+      "text": "carro"
+    },
+    {
+      "id": "travel_places.train",
+      "text": "trem"
+    },
+    {
+      "id": "travel_places.plane",
+      "text": "avião"
+    },
+    {
+      "id": "travel_places.map",
+      "text": "mapa"
+    },
+    {
+      "id": "travel_places.hotel",
+      "text": "hotel"
+    },
+    {
+      "id": "travel_places.bridge",
+      "text": "ponte"
+    },
+    {
+      "id": "travel_places.ticket",
+      "text": "bilhete"
+    },
+    {
+      "id": "work.meeting",
+      "text": "reunião"
+    },
+    {
+      "id": "work.boss",
+      "text": "chefe"
+    },
+    {
+      "id": "work.shop",
+      "text": "loja"
+    },
+    {
+      "id": "work.paper",
+      "text": "papel"
+    },
+    {
+      "id": "school_science.school",
+      "text": "escola"
+    },
+    {
+      "id": "school_science.student",
+      "text": "aluno"
+    },
+    {
+      "id": "school_science.book",
+      "text": "livro"
+    },
+    {
+      "id": "school_science.pen",
+      "text": "caneta"
+    },
+    {
+      "id": "school_science.letter",
+      "text": "letra"
+    },
+    {
+      "id": "school_science.number",
+      "text": "número"
+    },
+    {
+      "id": "school_science.science",
+      "text": "ciência"
+    },
+    {
+      "id": "school_science.lesson",
+      "text": "lição"
+    },
+    {
+      "id": "feelings.happy",
+      "text": "feliz"
+    },
+    {
+      "id": "feelings.sad",
+      "text": "triste"
+    },
+    {
+      "id": "feelings.love",
+      "text": "amor"
+    },
+    {
+      "id": "feelings.fear",
+      "text": "medo"
+    },
+    {
+      "id": "feelings.angry",
+      "text": "zangado"
+    },
+    {
+      "id": "feelings.tired",
+      "text": "cansado"
+    },
+    {
+      "id": "feelings.calm",
+      "text": "calmo"
+    },
+    {
+      "id": "feelings.joy",
+      "text": "alegria"
+    },
+    {
+      "id": "clothing.shirt",
+      "text": "camisa"
+    },
+    {
+      "id": "clothing.dress",
+      "text": "vestido"
+    },
+    {
+      "id": "clothing.shoe",
+      "text": "sapato"
+    },
+    {
+      "id": "clothing.hat",
+      "text": "chapéu"
+    },
+    {
+      "id": "clothing.coat",
+      "text": "casaco"
+    },
+    {
+      "id": "clothing.trousers",
+      "text": "calças"
+    },
+    {
+      "id": "clothing.sock",
+      "text": "meia"
+    },
+    {
+      "id": "clothing.glove",
+      "text": "luva"
+    },
+    {
+      "id": "clothing.button",
+      "text": "botão"
+    },
+    {
+      "id": "weather.rain",
+      "text": "chuva"
+    },
+    {
+      "id": "weather.snow",
+      "text": "neve"
+    },
+    {
+      "id": "weather.wind",
+      "text": "vento"
+    },
+    {
+      "id": "weather.cloud",
+      "text": "nuvem"
+    },
+    {
+      "id": "weather.hot",
+      "text": "quente"
+    },
+    {
+      "id": "weather.cold",
+      "text": "frio"
+    },
+    {
+      "id": "weather.fog",
+      "text": "névoa"
+    },
+    {
+      "id": "weather.weather",
+      "text": "tempo"
+    },
+    {
+      "id": "actions.eat",
+      "text": "comer"
+    },
+    {
+      "id": "actions.drink",
+      "text": "beber"
+    },
+    {
+      "id": "actions.sleep",
+      "text": "dormir"
+    },
+    {
+      "id": "actions.go",
+      "text": "ir"
+    },
+    {
+      "id": "actions.come",
+      "text": "vir"
+    },
+    {
+      "id": "actions.see",
+      "text": "ver"
+    },
+    {
+      "id": "actions.read",
+      "text": "ler"
+    },
+    {
+      "id": "actions.speak",
+      "text": "falar"
+    },
+    {
+      "id": "actions.play",
+      "text": "jogar"
+    },
+    {
+      "id": "gardening.garden",
+      "text": "jardim"
+    },
+    {
+      "id": "gardening.seed",
+      "text": "semente"
+    },
+    {
+      "id": "gardening.soil",
+      "text": "terra"
+    },
+    {
+      "id": "gardening.leaf",
+      "text": "folha"
+    },
+    {
+      "id": "gardening.root",
+      "text": "raiz"
+    },
+    {
+      "id": "gardening.rose",
+      "text": "rosa"
+    },
+    {
+      "id": "gardening.grass",
+      "text": "grama"
+    },
+    {
+      "id": "gardening.fruit",
+      "text": "fruta"
+    },
+    {
+      "id": "gardening.vegetable",
+      "text": "legume"
+    },
+    {
+      "id": "gardening.tomato",
+      "text": "tomate"
+    },
+    {
+      "id": "crochet_knitting.yarn",
+      "text": "lã"
+    },
+    {
+      "id": "crochet_knitting.needle",
+      "text": "agulha"
+    },
+    {
+      "id": "crochet_knitting.stitch",
+      "text": "ponto"
+    },
+    {
+      "id": "crochet_knitting.thread",
+      "text": "fio"
+    },
+    {
+      "id": "crochet_knitting.scissors",
+      "text": "tesoura"
+    },
+    {
+      "id": "crochet_knitting.blanket",
+      "text": "manta"
+    },
+    {
+      "id": "cooking.pot",
+      "text": "panela"
+    },
+    {
+      "id": "cooking.knife",
+      "text": "faca"
+    },
+    {
+      "id": "cooking.spoon",
+      "text": "colher"
+    },
+    {
+      "id": "cooking.fork",
+      "text": "garfo"
+    },
+    {
+      "id": "cooking.plate",
+      "text": "prato"
+    },
+    {
+      "id": "cooking.oven",
+      "text": "forno"
+    },
+    {
+      "id": "cooking.sugar",
+      "text": "açúcar"
+    },
+    {
+      "id": "cooking.oil",
+      "text": "óleo"
+    },
+    {
+      "id": "cooking.recipe",
+      "text": "receita"
+    },
+    {
+      "id": "music.music",
+      "text": "música"
+    },
+    {
+      "id": "music.song",
+      "text": "canção"
+    },
+    {
+      "id": "music.sing",
+      "text": "cantar"
+    },
+    {
+      "id": "music.drum",
+      "text": "tambor"
+    },
+    {
+      "id": "music.guitar",
+      "text": "violão"
+    },
+    {
+      "id": "music.piano",
+      "text": "piano"
+    },
+    {
+      "id": "music.musical_note",
+      "text": "nota"
+    },
+    {
+      "id": "music.dance",
+      "text": "dança"
+    },
+    {
+      "id": "music.voice",
+      "text": "voz"
+    },
+    {
+      "id": "music.flute",
+      "text": "flauta"
+    },
+    {
+      "id": "sports.ball",
+      "text": "bola"
+    },
+    {
+      "id": "sports.football",
+      "text": "futebol"
+    },
+    {
+      "id": "sports.run",
+      "text": "correr"
+    },
+    {
+      "id": "sports.swim",
+      "text": "nadar"
+    },
+    {
+      "id": "sports.team",
+      "text": "equipe"
+    },
+    {
+      "id": "sports.match",
+      "text": "partida"
+    },
+    {
+      "id": "sports.win",
+      "text": "ganhar"
+    },
+    {
+      "id": "sports.jump",
+      "text": "saltar"
+    },
+    {
+      "id": "sports.goal",
+      "text": "gol"
+    },
+    {
+      "id": "astronomy.planet",
+      "text": "planeta"
+    },
+    {
+      "id": "astronomy.comet",
+      "text": "cometa"
+    },
+    {
+      "id": "astronomy.galaxy",
+      "text": "galáxia"
+    },
+    {
+      "id": "astronomy.space",
+      "text": "espaço"
+    },
+    {
+      "id": "astronomy.earth",
+      "text": "Terra"
+    },
+    {
+      "id": "astronomy.mars",
+      "text": "Marte"
+    },
+    {
+      "id": "astronomy.orbit",
+      "text": "órbita"
+    },
+    {
+      "id": "astronomy.eclipse",
+      "text": "eclipse"
+    },
+    {
+      "id": "world.coffee",
+      "text": "café"
+    },
+    {
+      "id": "world.taxi",
+      "text": "táxi"
+    },
+    {
+      "id": "world.radio",
+      "text": "rádio"
+    },
+    {
+      "id": "world.photo",
+      "text": "foto"
+    },
+    {
+      "id": "world.pizza",
+      "text": "pizza"
+    },
+    {
+      "id": "world.banana",
+      "text": "banana"
+    },
+    {
+      "id": "world.lemon",
+      "text": "limão"
+    },
+    {
+      "id": "world.bank",
+      "text": "banco"
+    },
+    {
+      "id": "world.bus",
+      "text": "ônibus"
+    },
+    {
+      "id": "world.robot",
+      "text": "robô"
+    },
+    {
+      "id": "world.opera",
+      "text": "ópera"
+    },
+    {
+      "id": "world.tennis",
+      "text": "tênis"
+    },
+    {
+      "id": "world.park",
+      "text": "parque"
+    },
+    {
+      "id": "world.metro",
+      "text": "metrô"
+    },
+    {
+      "id": "world.film",
+      "text": "filme"
+    },
+    {
+      "id": "world.atom",
+      "text": "átomo"
+    },
+    {
+      "id": "world.cocoa",
+      "text": "cacau"
+    },
+    {
+      "id": "world.visa",
+      "text": "visto"
+    },
+    {
+      "id": "world.panda",
+      "text": "panda"
+    },
+    {
+      "id": "world.golf",
+      "text": "golfe"
+    },
+    {
+      "id": "world.mango",
+      "text": "manga"
+    },
+    {
+      "id": "world.menu",
+      "text": "menu"
+    },
+    {
+      "id": "world.virus",
+      "text": "vírus"
+    },
+    {
+      "id": "world.kilo",
+      "text": "quilo"
+    },
+    {
+      "text": "saudade",
+      "meanings": {
+        "en": "longing",
+        "es": "añoranza",
+        "fr": "nostalgie"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "name": "Acordo Ortográfico da Língua Portuguesa (1990), Base I: the alphabet of 26 letters",
+      "url": "https://pt.wikipedia.org/wiki/Acordo_Ortogr%C3%A1fico_de_1990",
+      "license": "CC BY-SA 4.0 (Wikipedia text); the treaty is a public act"
+    },
+    {
+      "name": "Wikipedia: Portuguese orthography; Portuguese phonology",
+      "url": "https://en.wikipedia.org/wiki/Portuguese_orthography",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "name": "Academia Brasileira de Letras, Vocabulário Ortográfico da Língua Portuguesa (VOLP)",
+      "url": "https://www.academia.org.br/nossa-lingua/busca-no-vocabulario",
+      "license": "free to consult; not copied; not reachable from the research machine, cited as the authority"
+    }
+  ],
+  "unsure": [
+    "Variety: Brazilian spelling and sounds were chosen because the app's first voice is pt-BR. European Portuguese writes ténis, metro, robot, golo, equipa, autocarro (bus), comboio (train), relva (grass) where this file has tênis, metrô, robô, gol, equipe, ônibus, trem, grama.",
+    "world.chocolate (chocolate, 9 letters) and world.vitamin (vitamina, 8) exist in Portuguese but are longer than 7 letters, so they are left out.",
+    "animals.dog=cão is the dictionary word; in Brazil cachorro (8 letters) is the everyday word.",
+    "sports.match=partida and sports.team=equipe: jogo and time are also everyday Brazilian words; a speaker should say which fits the app best.",
+    "music.guitar=violão is the Brazilian word for the acoustic guitar; guitarra (8 letters) is the electric guitar in Brazil and any guitar in Portugal.",
+    "gardening.vegetable=legume: domains.json means leafy and other vegetables (es verdura); verdura is also Portuguese and may fit better.",
+    "world.mango=manga and world.visa=visto are right but manga also means sleeve and visto also means seen.",
+    "feelings.angry=zangado: bravo is as common in Brazil.",
+    "Examples for k, w, y (kiwi, show, byte) are loanwords; Portuguese has no native words with these letters.",
+    "The examples kiwi, show and byte and the sounds of x per word were written from general knowledge, not checked against the VOLP (site not reachable).",
+    "Letter names follow Brazilian use (cá, dáblio, ípsilon; Portugal says capa, dâblio or duplo vê, ípsilon or i grego)."
+  ]
+}

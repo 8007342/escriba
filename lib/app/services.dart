@@ -273,8 +273,14 @@ class AppServices extends ChangeNotifier {
     await repo.putPref(PrefKeys.localHandBank, localHand.toJsonList());
   }
 
-  /// BCP-47 TTS locale declared for [scriptId]'s primary pack.
+  /// Whether a voice may read [track] aloud: a voice of another language
+  /// would teach wrong sounds.
+  bool hasVoice(String track) => catalog.track(track)?.hasVoice ?? true;
+
+  /// BCP-47 TTS locale declared for [scriptId]'s primary pack (empty: no
+  /// voice reads it).
   String ttsLocaleFor(String scriptId) {
+    if (!hasVoice(scriptId)) return '';
     final own = catalog.track(scriptId)?.language?.ttsLocale;
     if (own != null && own.isNotEmpty) return own;
     final script = catalog.trackOrScript(scriptId);
@@ -299,6 +305,7 @@ class AppServices extends ChangeNotifier {
 
   /// Fallback BCP-47 TTS locales declared for [scriptId].
   List<String> ttsFallbacksFor(String scriptId) {
+    if (!hasVoice(scriptId)) return const [];
     final own = catalog.track(scriptId)?.language?.ttsFallbacks ?? const <String>[];
     if (own.isNotEmpty) return own;
     final script = catalog.trackOrScript(scriptId);
@@ -466,7 +473,7 @@ class AppServices extends ChangeNotifier {
   bool writesAlready(String track) {
     final t = catalog.track(track);
     return t != null &&
-        t.sharesPack &&
+        t.isLatin &&
         understood.any((l) => catalog.language(l)?.writingSystem == t.writingSystem);
   }
 

@@ -63,7 +63,7 @@ class RealLanguages extends _ServicesVm implements LanguagesViewModel {
   void learnAllLanguages() => s.updateProfile(s.profile.copyWith(targetScripts: _ordered({
     ...s.profile.targetScripts,
     for (final l in s.catalog.languages)
-      if (!s.understood.contains(l.tag)) l.trackId,
+      if (!s.understood.contains(l.tag) && !l.beta) l.trackId,
   }, _targetOrder)));
 
   @override
@@ -100,6 +100,7 @@ class RealLanguages extends _ServicesVm implements LanguagesViewModel {
       understood: understood,
       learning: s.profile.targetScripts.contains(l.trackId),
       canUnderstand: understood || l.explains,
+      beta: l.beta,
       note: l.explains ? null : 'explanations in this language are not ready yet',
     );
   }
@@ -249,7 +250,7 @@ class RealAlphabets extends _ServicesVm implements AlphabetsViewModel {
       ],
       // Notes are written in English only.
       note: it.notes.isNotEmpty && s.understood.contains('en') ? it.notes.first : null,
-      state: uiState(s.states[it.id]?.state),
+      state: uiState(s.states[it.stateKey]?.state),
     );
   }
 
@@ -290,7 +291,7 @@ class RealAlphabets extends _ServicesVm implements AlphabetsViewModel {
     if (page == null) return const [];
     return [
       for (final it in _items(page.$1, page.$2))
-        GlyphCellView(id: it.id, glyph: it.glyph, state: uiState(s.states[it.id]?.state), label: it.translit),
+        GlyphCellView(id: it.id, glyph: it.glyph, state: uiState(s.states[it.stateKey]?.state), label: it.translit),
     ];
   }
 

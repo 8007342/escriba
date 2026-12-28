@@ -61,6 +61,21 @@
       "id": "domains",
       "kind": "domains",
       "file": "domains.json"
+    },
+    {
+      "id": "el",
+      "kind": "language",
+      "file": "lang/el.json"
+    },
+    {
+      "id": "hr",
+      "kind": "language",
+      "file": "lang/hr.json"
+    },
+    {
+      "id": "ro",
+      "kind": "language",
+      "file": "lang/ro.json"
     }
   ]
 }

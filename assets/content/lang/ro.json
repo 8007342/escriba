@@ -1,0 +1,2342 @@
+{
+  "schema": 1,
+  "language": {
+    "packs": ["ro"],
+    "tag": "ro",
+    "beta": true,
+    "direction": "ltr",
+    "explains": false,
+    "names": {
+      "ar": "الرومانية",
+      "en": "Romanian",
+      "es": "rumano",
+      "fr": "roumain",
+      "he": "רומנית",
+      "hi": "रोमानियाई",
+      "ja": "ルーマニア語",
+      "ko": "루마니아어",
+      "ru": "румынский",
+      "zh-Hans": "罗马尼亚语",
+      "zh-Hant": "羅馬尼亞語"
+    },
+    "ownName": "Română",
+    "track": "latn-ro",
+    "ttsFallbacks": ["ro"],
+    "ttsLocale": "ro-RO",
+    "writingSystem": "latn"
+  },
+  "pack": {
+    "id": "ro",
+    "direction": "ltr",
+    "lang": "ro",
+    "licenses": ["GPL-3.0-only"],
+    "name": {
+      "ar": "الرومانية",
+      "en": "Romanian",
+      "es": "rumano",
+      "fr": "roumain",
+      "he": "רומנית",
+      "hi": "रोमानियाई",
+      "ja": "ルーマニア語",
+      "ko": "루마니아어",
+      "ru": "румынский",
+      "zh-Hans": "罗马尼亚语",
+      "zh-Hant": "羅馬尼亞語"
+    },
+    "nativeName": "Română",
+    "role": "target",
+    "script": "Latn",
+    "scriptId": "latn-ro",
+    "scriptName": {
+      "ar": "الرومانية",
+      "en": "Romanian",
+      "es": "rumano",
+      "fr": "roumain",
+      "he": "רומנית",
+      "hi": "रोमानियाई",
+      "ja": "ルーマニア語",
+      "ko": "루마니아어",
+      "ru": "румынский",
+      "zh-Hans": "罗马尼亚语",
+      "zh-Hant": "羅馬尼亞語"
+    },
+    "scriptNativeName": "Română",
+    "sources": [
+      {
+        "license": "GPL-3.0-only",
+        "name": "escriba, compiled from the sources below",
+        "path": "docs/research/languages/ro.json"
+      },
+      {
+        "license": "CC BY-SA 4.0",
+        "name": "Wikipedia (en), Romanian alphabet: 31 letters, letter names, sounds, comma below, the â/î rule (opened 2026-12-28)",
+        "url": "https://en.wikipedia.org/wiki/Romanian_alphabet"
+      },
+      {
+        "license": "CC BY-SA 4.0",
+        "name": "Wikipedia (ro), Alfabetul limbii române: letter names, 31 letters since DOOM 1982, â restored 1993 (opened 2026-12-28)",
+        "url": "https://ro.wikipedia.org/wiki/Alfabetul_limbii_române"
+      },
+      {
+        "license": "all rights reserved (facts only, nothing copied)",
+        "name": "Academia Română, DOOM (Dicționarul ortografic, ortoepic și morfologic al limbii române): the authority, cited through the two pages above, not opened",
+        "url": "https://acad.ro/"
+      },
+      {
+        "license": "not used",
+        "name": "dexonline.ro and en.wiktionary.org: meant for the word checks, but both were unreachable from this forge (connection reset), so the words rest on the writer's own knowledge",
+        "url": "https://dexonline.ro/"
+      }
+    ],
+    "ttsLocale": "ro-RO",
+    "version": 1
+  },
+  "items": [
+    {
+      "id": "ro.u0061",
+      "kind": "letter",
+      "glyph": "a",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "a in father, short",
+          "es": "a de casa",
+          "fr": "a de patte"
+        }
+      },
+      "confusables": [],
+      "examples": [
+        {
+          "text": "casă",
+          "meanings": {
+            "en": "house",
+            "es": "casa",
+            "fr": "maison"
+          }
+        },
+        {
+          "text": "apă",
+          "meanings": {
+            "en": "water",
+            "es": "agua",
+            "fr": "eau"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "a",
+        "upper": "A"
+      },
+      "names": {
+        "ro": "a",
+        "romanized": "a"
+      },
+      "order": 1,
+      "sound": "/a/",
+      "stateId": "latin.a",
+      "translit": "a",
+      "tts": {
+        "ipa": "/a/",
+        "sound": "a"
+      },
+      "verify": true
+    },
+    {
+      "id": "ro.u0065",
+      "kind": "letter",
+      "glyph": "e",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "e in bed",
+          "es": "e de mesa",
+          "fr": "é de été"
+        }
+      },
+      "confusables": [],
+      "examples": [
+        {
+          "text": "elev",
+          "meanings": {
+            "en": "student",
+            "es": "alumno",
+            "fr": "élève"
+          }
+        },
+        {
+          "text": "verde",
+          "meanings": {
+            "en": "green",
+            "es": "verde",
+            "fr": "vert"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "e",
+        "upper": "E"
+      },
+      "names": {
+        "ro": "e",
+        "romanized": "e"
+      },
+      "notes": ["At the start of a few old words (el, este) it is said ye."],
+      "order": 2,
+      "sound": "/e/",
+      "stateId": "latin.e",
+      "translit": "e",
+      "tts": {
+        "ipa": "/e/",
+        "sound": "e"
+      },
+      "verify": true
+    },
+    {
+      "id": "ro.u0069",
+      "kind": "letter",
+      "glyph": "i",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "ee in see; y in yes next to a vowel",
+          "es": "i de sí; i de bien junto a vocal",
+          "fr": "i de lit; y de yeux près d'une voyelle"
+        }
+      },
+      "confusables": [],
+      "examples": [
+        {
+          "text": "inimă",
+          "meanings": {
+            "en": "heart",
+            "es": "corazón",
+            "fr": "cœur"
+          }
+        },
+        {
+          "text": "bani",
+          "meanings": {
+            "en": "money",
+            "es": "dinero",
+            "fr": "argent"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "i",
+        "upper": "I"
+      },
+      "names": {
+        "ro": "i",
+        "romanized": "i"
+      },
+      "notes": ["A final unstressed i after a consonant is barely heard: it only softens the consonant (bani, ochi)."],
+      "order": 3,
+      "sound": "/i/, /j/, /ʲ/",
+      "stateId": "latin.i",
+      "translit": "i",
+      "tts": {
+        "ipa": "/i/, /j/, /ʲ/",
+        "sound": "i"
+      },
+      "verify": true
+    },
+    {
+      "id": "ro.u006f",
+      "kind": "letter",
+      "glyph": "o",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "o in more, short",
+          "es": "o de sol",
+          "fr": "o de pomme"
+        }
+      },
+      "confusables": [],
+      "examples": [
+        {
+          "text": "ou",
+          "meanings": {
+            "en": "egg",
+            "es": "huevo",
+            "fr": "œuf"
+          }
+        },
+        {
+          "text": "nor",
+          "meanings": {
+            "en": "cloud",
+            "es": "nube",
+            "fr": "nuage"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "o",
+        "upper": "O"
+      },
+      "names": {
+        "ro": "o",
+        "romanized": "o"
+      },
+      "order": 4,
+      "sound": "/o/",
+      "stateId": "latin.o",
+      "translit": "o",
+      "tts": {
+        "ipa": "/o/",
+        "sound": "o"
+      },
+      "verify": true
+    },
+    {
+      "id": "ro.u0075",
+      "kind": "letter",
+      "glyph": "u",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "oo in moon; w in a diphthong",
+          "es": "u de luna",
+          "fr": "ou de fou"
+        }
+      },
+      "confusables": [],
+      "examples": [
+        {
+          "text": "unu",
+          "meanings": {
+            "en": "one",
+            "es": "uno",
+            "fr": "un"
+          }
+        },
+        {
+          "text": "munte",
+          "meanings": {
+            "en": "mountain",
+            "es": "montaña",
+            "fr": "montagne"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "u",
+        "upper": "U"
+      },
+      "names": {
+        "ro": "u",
+        "romanized": "u"
+      },
+      "order": 5,
+      "sound": "/u/, /w/",
+      "stateId": "latin.u",
+      "translit": "u",
+      "tts": {
+        "ipa": "/u/, /w/",
+        "sound": "u"
+      },
+      "verify": true
+    },
+    {
+      "id": "ro.u006d",
+      "kind": "letter",
+      "glyph": "m",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "m in man",
+          "es": "m de mano",
+          "fr": "m de mer"
+        }
+      },
+      "confusables": [],
+      "examples": [
+        {
+          "text": "mamă",
+          "meanings": {
+            "en": "mother",
+            "es": "madre",
+            "fr": "mère"
+          }
+        },
+        {
+          "text": "masă",
+          "meanings": {
+            "en": "table",
+            "es": "mesa",
+            "fr": "table"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "m",
+        "upper": "M"
+      },
+      "names": {
+        "ro": "em",
+        "romanized": "m"
+      },
+      "order": 6,
+      "sound": "/m/",
+      "stateId": "latin.m",
+      "translit": "m",
+      "tts": {
+        "ipa": "/m/",
+        "sound": "m"
+      },
+      "verify": true
+    },
+    {
+      "id": "ro.u006e",
+      "kind": "letter",
+      "glyph": "n",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "n in no",
+          "es": "n de no",
+          "fr": "n de nez"
+        }
+      },
+      "confusables": [],
+      "examples": [
+        {
+          "text": "nas",
+          "meanings": {
+            "en": "nose",
+            "es": "nariz",
+            "fr": "nez"
+          }
+        },
+        {
+          "text": "noapte",
+          "meanings": {
+            "en": "night",
+            "es": "noche",
+            "fr": "nuit"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "n",
+        "upper": "N"
+      },
+      "names": {
+        "ro": "en",
+        "romanized": "n"
+      },
+      "order": 7,
+      "sound": "/n/",
+      "stateId": "latin.n",
+      "translit": "n",
+      "tts": {
+        "ipa": "/n/",
+        "sound": "n"
+      },
+      "verify": true
+    },
+    {
+      "id": "ro.u0074",
+      "kind": "letter",
+      "glyph": "t",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "t in stop, tongue on the teeth",
+          "es": "t de tres",
+          "fr": "t de table"
+        }
+      },
+      "confusables": ["ro.u021b"],
+      "examples": [
+        {
+          "text": "tată",
+          "meanings": {
+            "en": "father",
+            "es": "padre",
+            "fr": "père"
+          }
+        },
+        {
+          "text": "tren",
+          "meanings": {
+            "en": "train",
+            "es": "tren",
+            "fr": "train"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "t",
+        "upper": "T"
+      },
+      "names": {
+        "ro": "te",
+        "romanized": "t"
+      },
+      "order": 8,
+      "sound": "/t/",
+      "stateId": "latin.t",
+      "translit": "t",
+      "tts": {
+        "ipa": "/t/",
+        "sound": "t"
+      },
+      "verify": true
+    },
+    {
+      "id": "ro.u0072",
+      "kind": "letter",
+      "glyph": "r",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "rolled r, as in Scottish English",
+          "es": "r de pero, vibrante",
+          "fr": "r roulé, comme en espagnol"
+        }
+      },
+      "confusables": [],
+      "examples": [
+        {
+          "text": "râu",
+          "meanings": {
+            "en": "river",
+            "es": "río",
+            "fr": "rivière"
+          }
+        },
+        {
+          "text": "carte",
+          "meanings": {
+            "en": "book",
+            "es": "libro",
+            "fr": "livre"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "r",
+        "upper": "R"
+      },
+      "names": {
+        "ro": "er",
+        "romanized": "r"
+      },
+      "order": 9,
+      "sound": "/r/",
+      "stateId": "latin.r",
+      "translit": "r",
+      "tts": {
+        "ipa": "/r/",
+        "sound": "r"
+      },
+      "verify": true
+    },
+    {
+      "id": "ro.u006c",
+      "kind": "letter",
+      "glyph": "l",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "l in light",
+          "es": "l de luna",
+          "fr": "l de lune"
+        }
+      },
+      "confusables": [],
+      "examples": [
+        {
+          "text": "lapte",
+          "meanings": {
+            "en": "milk",
+            "es": "leche",
+            "fr": "lait"
+          }
+        },
+        {
+          "text": "leu",
+          "meanings": {
+            "en": "lion",
+            "es": "león",
+            "fr": "lion"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "l",
+        "upper": "L"
+      },
+      "names": {
+        "ro": "el",
+        "romanized": "l"
+      },
+      "order": 10,
+      "sound": "/l/",
+      "stateId": "latin.l",
+      "translit": "l",
+      "tts": {
+        "ipa": "/l/",
+        "sound": "l"
+      },
+      "verify": true
+    },
+    {
+      "id": "ro.u0073",
+      "kind": "letter",
+      "glyph": "s",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "s in sun, never z",
+          "es": "s de sol",
+          "fr": "s de sel, jamais z"
+        }
+      },
+      "confusables": ["ro.u0219"],
+      "examples": [
+        {
+          "text": "soare",
+          "meanings": {
+            "en": "sun",
+            "es": "sol",
+            "fr": "soleil"
+          }
+        },
+        {
+          "text": "sare",
+          "meanings": {
+            "en": "salt",
+            "es": "sal",
+            "fr": "sel"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "s",
+        "upper": "S"
+      },
+      "names": {
+        "ro": "es",
+        "romanized": "s"
+      },
+      "order": 11,
+      "sound": "/s/",
+      "stateId": "latin.s",
+      "translit": "s",
+      "tts": {
+        "ipa": "/s/",
+        "sound": "s"
+      },
+      "verify": true
+    },
+    {
+      "id": "ro.u0063",
+      "kind": "letter",
+      "glyph": "c",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "k in sky; ch in church before e, i",
+          "es": "c de casa; ch de chico ante e, i",
+          "fr": "c de car; tch devant e, i"
+        }
+      },
+      "confusables": [],
+      "examples": [
+        {
+          "text": "cal",
+          "meanings": {
+            "en": "horse",
+            "es": "caballo",
+            "fr": "cheval"
+          }
+        },
+        {
+          "text": "cer",
+          "meanings": {
+            "en": "sky",
+            "es": "cielo",
+            "fr": "ciel"
+          }
+        },
+        {
+          "text": "cheie",
+          "meanings": {
+            "en": "key",
+            "es": "llave",
+            "fr": "clé"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "c",
+        "upper": "C"
+      },
+      "names": {
+        "ro": "ce",
+        "romanized": "c"
+      },
+      "notes": ["ch before e, i is /k/ again: cheie, ochi."],
+      "order": 12,
+      "sound": "/k/, /tʃ/",
+      "stateId": "latin.c",
+      "translit": "c",
+      "tts": {
+        "ipa": "/k/, /tʃ/",
+        "sound": "c"
+      },
+      "verify": true
+    },
+    {
+      "id": "ro.u0070",
+      "kind": "letter",
+      "glyph": "p",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "p in spin",
+          "es": "p de pan",
+          "fr": "p de pain"
+        }
+      },
+      "confusables": [],
+      "examples": [
+        {
+          "text": "pat",
+          "meanings": {
+            "en": "bed",
+            "es": "cama",
+            "fr": "lit"
+          }
+        },
+        {
+          "text": "pod",
+          "meanings": {
+            "en": "bridge",
+            "es": "puente",
+            "fr": "pont"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "p",
+        "upper": "P"
+      },
+      "names": {
+        "ro": "pe",
+        "romanized": "p"
+      },
+      "order": 13,
+      "sound": "/p/",
+      "stateId": "latin.p",
+      "translit": "p",
+      "tts": {
+        "ipa": "/p/",
+        "sound": "p"
+      },
+      "verify": true
+    },
+    {
+      "id": "ro.u0064",
+      "kind": "letter",
+      "glyph": "d",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "d in day, tongue on the teeth",
+          "es": "d de dos",
+          "fr": "d de deux"
+        }
+      },
+      "confusables": [],
+      "examples": [
+        {
+          "text": "doi",
+          "meanings": {
+            "en": "two",
+            "es": "dos",
+            "fr": "deux"
+          }
+        },
+        {
+          "text": "dans",
+          "meanings": {
+            "en": "dance",
+            "es": "baile",
+            "fr": "danse"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "d",
+        "upper": "D"
+      },
+      "names": {
+        "ro": "de",
+        "romanized": "d"
+      },
+      "order": 14,
+      "sound": "/d/",
+      "stateId": "latin.d",
+      "translit": "d",
+      "tts": {
+        "ipa": "/d/",
+        "sound": "d"
+      },
+      "verify": true
+    },
+    {
+      "id": "ro.u0103",
+      "kind": "letter",
+      "glyph": "ă",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "a in about, e in the",
+          "es": "sin equivalente: vocal neutra, como la a de about en inglés",
+          "fr": "e de le"
+        }
+      },
+      "confusables": ["ro.u0061", "ro.u00e2"],
+      "examples": [
+        {
+          "text": "măr",
+          "meanings": {
+            "en": "apple",
+            "es": "manzana",
+            "fr": "pomme"
+          }
+        },
+        {
+          "text": "casă",
+          "meanings": {
+            "en": "house",
+            "es": "casa",
+            "fr": "maison"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "ă",
+        "upper": "Ă"
+      },
+      "names": {
+        "ro": "ă",
+        "romanized": "ă"
+      },
+      "notes": ["Very often the last letter of a feminine noun. The mark is a breve (round), not a caron."],
+      "order": 15,
+      "sound": "/ə/",
+      "translit": "ă",
+      "tts": {
+        "ipa": "/ə/",
+        "sound": "ă"
+      },
+      "verify": true
+    },
+    {
+      "id": "ro.u0066",
+      "kind": "letter",
+      "glyph": "f",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "f in fish",
+          "es": "f de flor",
+          "fr": "f de fleur"
+        }
+      },
+      "confusables": [],
+      "examples": [
+        {
+          "text": "frate",
+          "meanings": {
+            "en": "brother",
+            "es": "hermano",
+            "fr": "frère"
+          }
+        },
+        {
+          "text": "film",
+          "meanings": {
+            "en": "film",
+            "es": "película",
+            "fr": "film"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "f",
+        "upper": "F"
+      },
+      "names": {
+        "ro": "ef",
+        "romanized": "f"
+      },
+      "order": 16,
+      "sound": "/f/",
+      "stateId": "latin.f",
+      "translit": "f",
+      "tts": {
+        "ipa": "/f/",
+        "sound": "f"
+      },
+      "verify": true
+    },
+    {
+      "id": "ro.u0062",
+      "kind": "letter",
+      "glyph": "b",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "b in boy",
+          "es": "b de boca, siempre oclusiva",
+          "fr": "b de bon"
+        }
+      },
+      "confusables": [],
+      "examples": [
+        {
+          "text": "bani",
+          "meanings": {
+            "en": "money",
+            "es": "dinero",
+            "fr": "argent"
+          }
+        },
+        {
+          "text": "alb",
+          "meanings": {
+            "en": "white",
+            "es": "blanco",
+            "fr": "blanc"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "b",
+        "upper": "B"
+      },
+      "names": {
+        "ro": "be",
+        "romanized": "b"
+      },
+      "order": 17,
+      "sound": "/b/",
+      "stateId": "latin.b",
+      "translit": "b",
+      "tts": {
+        "ipa": "/b/",
+        "sound": "b"
+      },
+      "verify": true
+    },
+    {
+      "id": "ro.u0076",
+      "kind": "letter",
+      "glyph": "v",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "v in very",
+          "es": "v labiodental, como en francés; no es b",
+          "fr": "v de vin"
+        }
+      },
+      "confusables": [],
+      "examples": [
+        {
+          "text": "vacă",
+          "meanings": {
+            "en": "cow",
+            "es": "vaca",
+            "fr": "vache"
+          }
+        },
+        {
+          "text": "vânt",
+          "meanings": {
+            "en": "wind",
+            "es": "viento",
+            "fr": "vent"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "v",
+        "upper": "V"
+      },
+      "names": {
+        "ro": "ve",
+        "romanized": "v"
+      },
+      "order": 18,
+      "sound": "/v/",
+      "stateId": "latin.v",
+      "translit": "v",
+      "tts": {
+        "ipa": "/v/",
+        "sound": "v"
+      },
+      "verify": true
+    },
+    {
+      "id": "ro.u0067",
+      "kind": "letter",
+      "glyph": "g",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "g in go; j in jam before e, i",
+          "es": "g de gato; como la j inglesa de jam ante e, i",
+          "fr": "g de gare; dj devant e, i"
+        }
+      },
+      "confusables": [],
+      "examples": [
+        {
+          "text": "gură",
+          "meanings": {
+            "en": "mouth",
+            "es": "boca",
+            "fr": "bouche"
+          }
+        },
+        {
+          "text": "minge",
+          "meanings": {
+            "en": "ball",
+            "es": "pelota",
+            "fr": "ballon"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "g",
+        "upper": "G"
+      },
+      "names": {
+        "ro": "ge",
+        "romanized": "g"
+      },
+      "notes": ["gh before e, i is /ɡ/ again: triunghi."],
+      "order": 19,
+      "sound": "/ɡ/, /dʒ/",
+      "stateId": "latin.g",
+      "translit": "g",
+      "tts": {
+        "ipa": "/ɡ/, /dʒ/",
+        "sound": "g"
+      },
+      "verify": true
+    },
+    {
+      "id": "ro.u0068",
+      "kind": "letter",
+      "glyph": "h",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "h in hat, always sounded",
+          "es": "j suave, como la h inglesa",
+          "fr": "h aspiré comme en anglais"
+        }
+      },
+      "confusables": [],
+      "examples": [
+        {
+          "text": "hartă",
+          "meanings": {
+            "en": "map",
+            "es": "mapa",
+            "fr": "carte"
+          }
+        },
+        {
+          "text": "hotel",
+          "meanings": {
+            "en": "hotel",
+            "es": "hotel",
+            "fr": "hôtel"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "h",
+        "upper": "H"
+      },
+      "names": {
+        "ro": "haș",
+        "romanized": "h"
+      },
+      "notes": ["Silent only inside ch and gh."],
+      "order": 20,
+      "sound": "/h/",
+      "stateId": "latin.h",
+      "translit": "h",
+      "tts": {
+        "ipa": "/h/",
+        "sound": "h"
+      },
+      "verify": true
+    },
+    {
+      "id": "ro.u007a",
+      "kind": "letter",
+      "glyph": "z",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "z in zoo",
+          "es": "s sonora, como en mismo",
+          "fr": "z de zéro"
+        }
+      },
+      "confusables": [],
+      "examples": [
+        {
+          "text": "zi",
+          "meanings": {
+            "en": "day",
+            "es": "día",
+            "fr": "jour"
+          }
+        },
+        {
+          "text": "zece",
+          "meanings": {
+            "en": "ten",
+            "es": "diez",
+            "fr": "dix"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "z",
+        "upper": "Z"
+      },
+      "names": {
+        "ro": "zet",
+        "romanized": "z"
+      },
+      "order": 21,
+      "sound": "/z/",
+      "stateId": "latin.z",
+      "translit": "z",
+      "tts": {
+        "ipa": "/z/",
+        "sound": "z"
+      },
+      "verify": true
+    },
+    {
+      "id": "ro.u006a",
+      "kind": "letter",
+      "glyph": "j",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "s in measure",
+          "es": "sin equivalente: como la j francesa",
+          "fr": "j de jour"
+        }
+      },
+      "confusables": [],
+      "examples": [
+        {
+          "text": "juca",
+          "meanings": {
+            "en": "to play",
+            "es": "jugar",
+            "fr": "jouer"
+          }
+        },
+        {
+          "text": "joc",
+          "meanings": {
+            "en": "game",
+            "es": "juego",
+            "fr": "jeu"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "j",
+        "upper": "J"
+      },
+      "names": {
+        "ro": "je",
+        "romanized": "j"
+      },
+      "order": 22,
+      "sound": "/ʒ/",
+      "stateId": "latin.j",
+      "translit": "j",
+      "tts": {
+        "ipa": "/ʒ/",
+        "sound": "j"
+      },
+      "verify": true
+    },
+    {
+      "id": "ro.u0219",
+      "kind": "letter",
+      "glyph": "ș",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "sh in ship",
+          "es": "sh inglesa, como en show",
+          "fr": "ch de chat"
+        }
+      },
+      "confusables": ["ro.u0073", "ro.u021b"],
+      "examples": [
+        {
+          "text": "șase",
+          "meanings": {
+            "en": "six",
+            "es": "seis",
+            "fr": "six"
+          }
+        },
+        {
+          "text": "oraș",
+          "meanings": {
+            "en": "city",
+            "es": "ciudad",
+            "fr": "ville"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "ș",
+        "upper": "Ș"
+      },
+      "names": {
+        "ro": "șe",
+        "romanized": "ș"
+      },
+      "notes": ["Comma below (U+0219), not a cedilla."],
+      "order": 23,
+      "sound": "/ʃ/",
+      "translit": "ș",
+      "tts": {
+        "ipa": "/ʃ/",
+        "sound": "ș"
+      },
+      "verify": true
+    },
+    {
+      "id": "ro.u021b",
+      "kind": "letter",
+      "glyph": "ț",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "ts in cats",
+          "es": "ts, como en tse-tsé",
+          "fr": "ts de tsar"
+        }
+      },
+      "confusables": ["ro.u0074", "ro.u0219"],
+      "examples": [
+        {
+          "text": "ață",
+          "meanings": {
+            "en": "thread",
+            "es": "hilo",
+            "fr": "fil"
+          }
+        },
+        {
+          "text": "lecție",
+          "meanings": {
+            "en": "lesson",
+            "es": "lección",
+            "fr": "leçon"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "ț",
+        "upper": "Ț"
+      },
+      "names": {
+        "ro": "țe",
+        "romanized": "ț"
+      },
+      "notes": ["Comma below (U+021B), not a cedilla."],
+      "order": 24,
+      "sound": "/ts/",
+      "translit": "ț",
+      "tts": {
+        "ipa": "/ts/",
+        "sound": "ț"
+      },
+      "verify": true
+    },
+    {
+      "id": "ro.u00e2",
+      "kind": "letter",
+      "glyph": "â",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "no English match: say oo with the lips spread",
+          "es": "sin equivalente: una u con los labios estirados",
+          "fr": "sans équivalent : un ou sans arrondir les lèvres"
+        }
+      },
+      "confusables": ["ro.u0103", "ro.u0061", "ro.u00ee"],
+      "examples": [
+        {
+          "text": "câine",
+          "meanings": {
+            "en": "dog",
+            "es": "perro",
+            "fr": "chien"
+          }
+        },
+        {
+          "text": "mână",
+          "meanings": {
+            "en": "hand",
+            "es": "mano",
+            "fr": "main"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "â",
+        "upper": "Â"
+      },
+      "names": {
+        "ro": "î din a",
+        "romanized": "â"
+      },
+      "notes": ["Same sound as î; written â inside a word."],
+      "order": 25,
+      "sound": "/ɨ/",
+      "stateId": "latin.a_circumflex",
+      "translit": "â",
+      "tts": {
+        "ipa": "/ɨ/",
+        "sound": "â"
+      },
+      "verify": true
+    },
+    {
+      "id": "ro.u00ee",
+      "kind": "letter",
+      "glyph": "î",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "no English match: say oo with the lips spread",
+          "es": "sin equivalente: una u con los labios estirados",
+          "fr": "sans équivalent : un ou sans arrondir les lèvres"
+        }
+      },
+      "confusables": ["ro.u0069", "ro.u00e2"],
+      "examples": [
+        {
+          "text": "înota",
+          "meanings": {
+            "en": "to swim",
+            "es": "nadar",
+            "fr": "nager"
+          }
+        },
+        {
+          "text": "început",
+          "meanings": {
+            "en": "beginning",
+            "es": "comienzo",
+            "fr": "début"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "î",
+        "upper": "Î"
+      },
+      "names": {
+        "ro": "î din i",
+        "romanized": "î"
+      },
+      "notes": ["Same sound as â; written î at the start and at the end of a word."],
+      "order": 26,
+      "sound": "/ɨ/",
+      "stateId": "latin.i_circumflex",
+      "translit": "î",
+      "tts": {
+        "ipa": "/ɨ/",
+        "sound": "î"
+      },
+      "verify": true
+    },
+    {
+      "id": "ro.u0078",
+      "kind": "letter",
+      "glyph": "x",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "x in taxi; gz in exam",
+          "es": "x de taxi",
+          "fr": "x de taxi; gz dans examen"
+        }
+      },
+      "confusables": [],
+      "examples": [
+        {
+          "text": "taxi",
+          "meanings": {
+            "en": "taxi",
+            "es": "taxi",
+            "fr": "taxi"
+          }
+        },
+        {
+          "text": "pix",
+          "meanings": {
+            "en": "pen",
+            "es": "bolígrafo",
+            "fr": "stylo"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "x",
+        "upper": "X"
+      },
+      "names": {
+        "ro": "ics",
+        "romanized": "x"
+      },
+      "order": 27,
+      "sound": "/ks/, /ɡz/",
+      "stateId": "latin.x",
+      "translit": "x",
+      "tts": {
+        "ipa": "/ks/, /ɡz/",
+        "sound": "x"
+      },
+      "verify": true
+    },
+    {
+      "id": "ro.u006b",
+      "kind": "letter",
+      "glyph": "k",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "k in kilo",
+          "es": "k de kilo",
+          "fr": "k de kilo"
+        }
+      },
+      "confusables": [],
+      "examples": [
+        {
+          "text": "kilo",
+          "meanings": {
+            "en": "kilo",
+            "es": "kilo",
+            "fr": "kilo"
+          }
+        },
+        {
+          "text": "kilogram",
+          "meanings": {
+            "en": "kilogram",
+            "es": "kilogramo",
+            "fr": "kilogramme"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "k",
+        "upper": "K"
+      },
+      "names": {
+        "ro": "ka",
+        "romanized": "k"
+      },
+      "notes": ["Only in loanwords and names; the Romanian sound /k/ is written c or ch."],
+      "order": 28,
+      "sound": "/k/",
+      "stateId": "latin.k",
+      "translit": "k",
+      "tts": {
+        "ipa": "/k/",
+        "sound": "k"
+      },
+      "verify": true
+    },
+    {
+      "id": "ro.u0071",
+      "kind": "letter",
+      "glyph": "q",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "k; only in foreign words",
+          "es": "k; solo en palabras extranjeras",
+          "fr": "k ; seulement dans les mots étrangers"
+        }
+      },
+      "confusables": [],
+      "examples": [
+        {
+          "text": "quasar",
+          "meanings": {
+            "en": "quasar",
+            "es": "cuásar",
+            "fr": "quasar"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "q",
+        "upper": "Q"
+      },
+      "names": {
+        "ro": "kü",
+        "romanized": "q"
+      },
+      "notes": ["In the official alphabet since 1982, loanwords and names only."],
+      "order": 29,
+      "sound": "/k/",
+      "stateId": "latin.q",
+      "translit": "q",
+      "tts": {
+        "ipa": "/k/",
+        "sound": "q"
+      },
+      "verify": true
+    },
+    {
+      "id": "ro.u0077",
+      "kind": "letter",
+      "glyph": "w",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "v or w, as in the word's own language",
+          "es": "v o u, según la lengua de origen",
+          "fr": "v ou w, selon la langue d'origine"
+        }
+      },
+      "confusables": [],
+      "examples": [
+        {
+          "text": "watt",
+          "meanings": {
+            "en": "watt",
+            "es": "vatio",
+            "fr": "watt"
+          }
+        },
+        {
+          "text": "weekend",
+          "meanings": {
+            "en": "weekend",
+            "es": "fin de semana",
+            "fr": "week-end"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "w",
+        "upper": "W"
+      },
+      "names": {
+        "ro": "dublu ve",
+        "romanized": "w"
+      },
+      "notes": ["In the official alphabet since 1982, loanwords and names only."],
+      "order": 30,
+      "sound": "/v/, /w/",
+      "stateId": "latin.w",
+      "translit": "w",
+      "tts": {
+        "ipa": "/v/, /w/",
+        "sound": "w"
+      },
+      "verify": true
+    },
+    {
+      "id": "ro.u0079",
+      "kind": "letter",
+      "glyph": "y",
+      "anchors": {
+        "match": "approx",
+        "sound": {
+          "en": "y in yoga, i in city",
+          "es": "i o y, como en yoga",
+          "fr": "y de yoga"
+        }
+      },
+      "confusables": [],
+      "examples": [
+        {
+          "text": "yoga",
+          "meanings": {
+            "en": "yoga",
+            "es": "yoga",
+            "fr": "yoga"
+          }
+        }
+      ],
+      "extended": false,
+      "forms": {
+        "lower": "y",
+        "upper": "Y"
+      },
+      "names": {
+        "ro": "i grec",
+        "romanized": "y"
+      },
+      "notes": ["In the official alphabet since 1982, loanwords and names only."],
+      "order": 31,
+      "sound": "/i/, /j/",
+      "stateId": "latin.y",
+      "translit": "y",
+      "tts": {
+        "ipa": "/i/, /j/",
+        "sound": "y"
+      },
+      "verify": true
+    }
+  ],
+  "teachingGroups": [
+    {
+      "id": "ro.g.basic",
+      "itemIds": [
+        "ro.u0061",
+        "ro.u0065",
+        "ro.u0069",
+        "ro.u006f",
+        "ro.u0075",
+        "ro.u006d",
+        "ro.u006e",
+        "ro.u0074",
+        "ro.u0072",
+        "ro.u006c",
+        "ro.u0073",
+        "ro.u0063",
+        "ro.u0070",
+        "ro.u0064",
+        "ro.u0066",
+        "ro.u0062",
+        "ro.u0076",
+        "ro.u0067",
+        "ro.u0068",
+        "ro.u007a",
+        "ro.u006a"
+      ],
+      "label": "basic"
+    },
+    {
+      "id": "ro.g.accented",
+      "itemIds": ["ro.u0103", "ro.u0219", "ro.u021b", "ro.u00e2", "ro.u00ee"],
+      "label": "accented"
+    },
+    {
+      "id": "ro.g.rare",
+      "itemIds": ["ro.u0078", "ro.u006b", "ro.u0071", "ro.u0077", "ro.u0079"],
+      "label": "rare"
+    }
+  ],
+  "spellings": {
+    "actions.come": {
+      "text": "veni"
+    },
+    "actions.drink": {
+      "text": "bea"
+    },
+    "actions.eat": {
+      "text": "mânca"
+    },
+    "actions.go": {
+      "text": "merge"
+    },
+    "actions.play": {
+      "text": "juca"
+    },
+    "actions.read": {
+      "text": "citi"
+    },
+    "actions.see": {
+      "text": "vedea"
+    },
+    "actions.sleep": {
+      "text": "dormi"
+    },
+    "actions.speak": {
+      "text": "vorbi"
+    },
+    "actions.write": {
+      "text": "scrie"
+    },
+    "animals.bear": {
+      "text": "urs"
+    },
+    "animals.bird": {
+      "text": "pasăre"
+    },
+    "animals.cat": {
+      "text": "pisică"
+    },
+    "animals.cow": {
+      "text": "vacă"
+    },
+    "animals.dog": {
+      "text": "câine"
+    },
+    "animals.fish": {
+      "text": "pește"
+    },
+    "animals.horse": {
+      "text": "cal"
+    },
+    "animals.lion": {
+      "text": "leu"
+    },
+    "animals.mouse": {
+      "text": "șoarece"
+    },
+    "animals.sheep": {
+      "text": "oaie"
+    },
+    "astronomy.comet": {
+      "text": "cometă"
+    },
+    "astronomy.earth": {
+      "text": "Terra"
+    },
+    "astronomy.eclipse": {
+      "text": "eclipsă"
+    },
+    "astronomy.galaxy": {
+      "text": "galaxie"
+    },
+    "astronomy.mars": {
+      "text": "Marte"
+    },
+    "astronomy.orbit": {
+      "text": "orbită"
+    },
+    "astronomy.planet": {
+      "text": "planetă"
+    },
+    "astronomy.space": {
+      "text": "spațiu"
+    },
+    "body_health.doctor": {
+      "text": "medic"
+    },
+    "body_health.ear": {
+      "text": "ureche"
+    },
+    "body_health.eye": {
+      "text": "ochi"
+    },
+    "body_health.foot": {
+      "text": "picior"
+    },
+    "body_health.hand": {
+      "text": "mână"
+    },
+    "body_health.head": {
+      "text": "cap"
+    },
+    "body_health.heart": {
+      "text": "inimă"
+    },
+    "body_health.mouth": {
+      "text": "gură"
+    },
+    "body_health.nose": {
+      "text": "nas"
+    },
+    "clothing.button": {
+      "text": "nasture"
+    },
+    "clothing.coat": {
+      "text": "palton"
+    },
+    "clothing.dress": {
+      "text": "rochie"
+    },
+    "clothing.glove": {
+      "text": "mănușă"
+    },
+    "clothing.hat": {
+      "text": "pălărie"
+    },
+    "clothing.scarf": {
+      "text": "fular"
+    },
+    "clothing.shirt": {
+      "text": "cămașă"
+    },
+    "clothing.shoe": {
+      "text": "pantof"
+    },
+    "clothing.sock": {
+      "text": "șosetă"
+    },
+    "colors_shapes.black": {
+      "text": "negru"
+    },
+    "colors_shapes.circle": {
+      "text": "cerc"
+    },
+    "colors_shapes.green": {
+      "text": "verde"
+    },
+    "colors_shapes.line": {
+      "text": "linie"
+    },
+    "colors_shapes.red": {
+      "text": "roșu"
+    },
+    "colors_shapes.square": {
+      "text": "pătrat"
+    },
+    "colors_shapes.white": {
+      "text": "alb"
+    },
+    "colors_shapes.yellow": {
+      "text": "galben"
+    },
+    "cooking.cook": {
+      "text": "găti"
+    },
+    "cooking.knife": {
+      "text": "cuțit"
+    },
+    "cooking.oil": {
+      "text": "ulei"
+    },
+    "cooking.oven": {
+      "text": "cuptor"
+    },
+    "cooking.pot": {
+      "text": "oală"
+    },
+    "cooking.recipe": {
+      "text": "rețetă"
+    },
+    "cooking.spoon": {
+      "text": "lingură"
+    },
+    "cooking.sugar": {
+      "text": "zahăr"
+    },
+    "crochet_knitting.blanket": {
+      "text": "pătură"
+    },
+    "crochet_knitting.knit": {
+      "text": "tricota"
+    },
+    "crochet_knitting.needle": {
+      "text": "ac"
+    },
+    "crochet_knitting.pattern": {
+      "text": "model"
+    },
+    "crochet_knitting.sweater": {
+      "text": "pulover"
+    },
+    "crochet_knitting.thread": {
+      "text": "ață"
+    },
+    "crochet_knitting.yarn": {
+      "text": "lână"
+    },
+    "feelings.angry": {
+      "text": "furios"
+    },
+    "feelings.calm": {
+      "text": "calm"
+    },
+    "feelings.fear": {
+      "text": "frică"
+    },
+    "feelings.happy": {
+      "text": "fericit"
+    },
+    "feelings.joy": {
+      "text": "bucurie"
+    },
+    "feelings.love": {
+      "text": "iubire"
+    },
+    "feelings.sad": {
+      "text": "trist"
+    },
+    "feelings.tired": {
+      "text": "obosit"
+    },
+    "food.apple": {
+      "text": "măr"
+    },
+    "food.bread": {
+      "text": "pâine"
+    },
+    "food.egg": {
+      "text": "ou"
+    },
+    "food.meat": {
+      "text": "carne"
+    },
+    "food.milk": {
+      "text": "lapte"
+    },
+    "food.rice": {
+      "text": "orez"
+    },
+    "food.salt": {
+      "text": "sare"
+    },
+    "food.soup": {
+      "text": "supă"
+    },
+    "food.tea": {
+      "text": "ceai"
+    },
+    "food.water": {
+      "text": "apă"
+    },
+    "gardening.fruit": {
+      "text": "fruct"
+    },
+    "gardening.garden": {
+      "text": "grădină"
+    },
+    "gardening.grass": {
+      "text": "iarbă"
+    },
+    "gardening.leaf": {
+      "text": "frunză"
+    },
+    "gardening.seed": {
+      "text": "sămânță"
+    },
+    "gardening.soil": {
+      "text": "pământ"
+    },
+    "gardening.tomato": {
+      "text": "roșie"
+    },
+    "gardening.vegetable": {
+      "text": "legumă"
+    },
+    "home.bed": {
+      "text": "pat"
+    },
+    "home.chair": {
+      "text": "scaun"
+    },
+    "home.door": {
+      "text": "ușă"
+    },
+    "home.house": {
+      "text": "casă"
+    },
+    "home.key": {
+      "text": "cheie"
+    },
+    "home.lamp": {
+      "text": "lampă"
+    },
+    "home.room": {
+      "text": "cameră"
+    },
+    "home.table": {
+      "text": "masă"
+    },
+    "music.dance": {
+      "text": "dans"
+    },
+    "music.drum": {
+      "text": "tobă"
+    },
+    "music.flute": {
+      "text": "flaut"
+    },
+    "music.guitar": {
+      "text": "chitară"
+    },
+    "music.music": {
+      "text": "muzică"
+    },
+    "music.musical_note": {
+      "text": "notă"
+    },
+    "music.piano": {
+      "text": "pian"
+    },
+    "music.sing": {
+      "text": "cânta"
+    },
+    "music.song": {
+      "text": "cântec"
+    },
+    "music.voice": {
+      "text": "voce"
+    },
+    "nature.flower": {
+      "text": "floare"
+    },
+    "nature.moon": {
+      "text": "lună"
+    },
+    "nature.mountain": {
+      "text": "munte"
+    },
+    "nature.river": {
+      "text": "râu"
+    },
+    "nature.sea": {
+      "text": "mare"
+    },
+    "nature.sky": {
+      "text": "cer"
+    },
+    "nature.star": {
+      "text": "stea"
+    },
+    "nature.stone": {
+      "text": "piatră"
+    },
+    "nature.sun": {
+      "text": "soare"
+    },
+    "nature.tree": {
+      "text": "copac"
+    },
+    "numbers_math.eight": {
+      "text": "opt"
+    },
+    "numbers_math.five": {
+      "text": "cinci"
+    },
+    "numbers_math.four": {
+      "text": "patru"
+    },
+    "numbers_math.one": {
+      "text": "unu"
+    },
+    "numbers_math.seven": {
+      "text": "șapte"
+    },
+    "numbers_math.six": {
+      "text": "șase"
+    },
+    "numbers_math.ten": {
+      "text": "zece"
+    },
+    "numbers_math.three": {
+      "text": "trei"
+    },
+    "numbers_math.two": {
+      "text": "doi"
+    },
+    "numbers_math.zero": {
+      "text": "zero"
+    },
+    "people_family.brother": {
+      "text": "frate"
+    },
+    "people_family.child": {
+      "text": "copil"
+    },
+    "people_family.daughter": {
+      "text": "fiică"
+    },
+    "people_family.father": {
+      "text": "tată"
+    },
+    "people_family.friend": {
+      "text": "prieten"
+    },
+    "people_family.man": {
+      "text": "bărbat"
+    },
+    "people_family.mother": {
+      "text": "mamă"
+    },
+    "people_family.sister": {
+      "text": "soră"
+    },
+    "people_family.son": {
+      "text": "fiu"
+    },
+    "people_family.woman": {
+      "text": "femeie"
+    },
+    "school_science.book": {
+      "text": "carte"
+    },
+    "school_science.lesson": {
+      "text": "lecție"
+    },
+    "school_science.letter": {
+      "text": "literă"
+    },
+    "school_science.number": {
+      "text": "număr"
+    },
+    "school_science.pen": {
+      "text": "pix"
+    },
+    "school_science.school": {
+      "text": "școală"
+    },
+    "school_science.science": {
+      "text": "știință"
+    },
+    "school_science.student": {
+      "text": "elev"
+    },
+    "sports.ball": {
+      "text": "minge"
+    },
+    "sports.football": {
+      "text": "fotbal"
+    },
+    "sports.goal": {
+      "text": "gol"
+    },
+    "sports.jump": {
+      "text": "sări"
+    },
+    "sports.match": {
+      "text": "meci"
+    },
+    "sports.run": {
+      "text": "alerga"
+    },
+    "sports.swim": {
+      "text": "înota"
+    },
+    "sports.team": {
+      "text": "echipă"
+    },
+    "sports.win": {
+      "text": "câștiga"
+    },
+    "time_calendar.day": {
+      "text": "zi"
+    },
+    "time_calendar.hour": {
+      "text": "oră"
+    },
+    "time_calendar.night": {
+      "text": "noapte"
+    },
+    "time_calendar.today": {
+      "text": "azi"
+    },
+    "time_calendar.tomorrow": {
+      "text": "mâine"
+    },
+    "time_calendar.year": {
+      "text": "an"
+    },
+    "travel_places.bridge": {
+      "text": "pod"
+    },
+    "travel_places.car": {
+      "text": "mașină"
+    },
+    "travel_places.city": {
+      "text": "oraș"
+    },
+    "travel_places.hotel": {
+      "text": "hotel"
+    },
+    "travel_places.map": {
+      "text": "hartă"
+    },
+    "travel_places.plane": {
+      "text": "avion"
+    },
+    "travel_places.street": {
+      "text": "stradă"
+    },
+    "travel_places.ticket": {
+      "text": "bilet"
+    },
+    "travel_places.train": {
+      "text": "tren"
+    },
+    "weather.cloud": {
+      "text": "nor"
+    },
+    "weather.cold": {
+      "text": "rece"
+    },
+    "weather.fog": {
+      "text": "ceață"
+    },
+    "weather.hot": {
+      "text": "cald"
+    },
+    "weather.rain": {
+      "text": "ploaie"
+    },
+    "weather.snow": {
+      "text": "zăpadă"
+    },
+    "weather.storm": {
+      "text": "furtună"
+    },
+    "weather.weather": {
+      "text": "vreme"
+    },
+    "weather.wind": {
+      "text": "vânt"
+    },
+    "work.boss": {
+      "text": "șef"
+    },
+    "work.farmer": {
+      "text": "fermier"
+    },
+    "work.meeting": {
+      "text": "ședință"
+    },
+    "work.money": {
+      "text": "bani"
+    },
+    "work.office": {
+      "text": "birou"
+    },
+    "work.paper": {
+      "text": "hârtie"
+    },
+    "work.shop": {
+      "text": "magazin"
+    },
+    "work.telephone": {
+      "text": "telefon"
+    },
+    "work.work": {
+      "text": "muncă"
+    },
+    "world.atom": {
+      "text": "atom"
+    },
+    "world.banana": {
+      "text": "banană"
+    },
+    "world.bank": {
+      "text": "bancă"
+    },
+    "world.bus": {
+      "text": "autobuz"
+    },
+    "world.cocoa": {
+      "text": "cacao"
+    },
+    "world.coffee": {
+      "text": "cafea"
+    },
+    "world.film": {
+      "text": "film"
+    },
+    "world.golf": {
+      "text": "golf"
+    },
+    "world.kilo": {
+      "text": "kilo"
+    },
+    "world.lemon": {
+      "text": "lămâie"
+    },
+    "world.mango": {
+      "text": "mango"
+    },
+    "world.menu": {
+      "text": "meniu"
+    },
+    "world.metro": {
+      "text": "metrou"
+    },
+    "world.opera": {
+      "text": "operă"
+    },
+    "world.panda": {
+      "text": "panda"
+    },
+    "world.park": {
+      "text": "parc"
+    },
+    "world.photo": {
+      "text": "foto"
+    },
+    "world.pizza": {
+      "text": "pizza"
+    },
+    "world.radio": {
+      "text": "radio"
+    },
+    "world.robot": {
+      "text": "robot"
+    },
+    "world.taxi": {
+      "text": "taxi"
+    },
+    "world.tennis": {
+      "text": "tenis"
+    },
+    "world.virus": {
+      "text": "virus"
+    },
+    "world.visa": {
+      "text": "viză"
+    }
+  },
+  "ownWords": []
+}

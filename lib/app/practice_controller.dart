@@ -628,6 +628,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
       focus: _focus,
       director: _director,
       audioEnabled: !s.ttsMuted,
+      silentScripts: {for (final t in all) if (!s.hasVoice(t)) t},
       confusablesByItem: confusables,
       hands: {for (final t in all) t: ?s.handSpec(t)},
     );
@@ -684,7 +685,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
 
   /// The track writes in Latin letters: the learner sees no transliteration
   /// and no "you know" letter beside it.
-  bool _latinTrack(String scriptId) => s.catalog.track(scriptId)?.sharesPack ?? false;
+  bool _latinTrack(String scriptId) => s.catalog.track(scriptId)?.isLatin ?? false;
 
   /// The meaning to show on [script]'s cards (null: none, as between a
   /// language and itself).
@@ -1377,7 +1378,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   /// word of the one language the learner understands, or a Latin letter,
   /// whose name often is the letter itself.
   bool _bySound(learning.Card c) =>
-      _atRecall(c) && (s.sameLanguage(c.script) || _latinTrack(c.script) && !c.isWord);
+      s.hasVoice(c.script) && _atRecall(c) && (s.sameLanguage(c.script) || _latinTrack(c.script) && !c.isWord);
 
   static String? _movementHint(learning.Card c, String text) => c.script != 'arab'
       ? null

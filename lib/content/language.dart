@@ -15,6 +15,7 @@ class Language {
     required this.writingSystem,
     required this.direction,
     this.explains = false,
+    this.beta = false,
     this.ttsLocale,
     this.ttsFallbacks = const [],
   });
@@ -39,6 +40,9 @@ class Language {
   /// Whether the app can explain things in this language today. The others
   /// wait for their translations.
   final bool explains;
+
+  /// Compiled from sources, not yet read by somebody who writes it.
+  final bool beta;
   final String? ttsLocale;
   final List<String> ttsFallbacks;
 
@@ -80,7 +84,13 @@ class Track extends Script {
 
   /// Whether the letters are filtered by [language]: its pack also serves
   /// other tracks.
-  bool get sharesPack => writingSystem == 'latn';
+  bool get sharesPack => packIds.contains('latin');
+
+  /// Written in Latin letters.
+  bool get isLatin => writingSystem == 'latn';
+
+  /// Whether a voice can read it aloud.
+  bool get hasVoice => language == null || language!.ttsLocale != null;
 
   @override
   String toString() => 'Track($id)';

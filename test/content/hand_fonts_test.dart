@@ -32,13 +32,15 @@ Set<int> codePoints(String path) {
 void main() {
   test('every letter and practice word is in the model font of its script (else: tool/fonts/subset.sh)', () async {
     final cat = await Catalog.load((f) => File('assets/content/$f').readAsString());
-    for (final script in ['cyrl', 'arab', 'hebr', 'deva', 'hang', 'jpan', 'hans', 'hant', 'latn-en', 'latn-es', 'latn-fr']) {
-      final name = '${ScriptInfo.of(script).styles.first.fontFamily}-Regular.ttf';
-      final font = codePoints([for (final d in ['script', 'ui']) 'assets/fonts/$d/$name'].firstWhere((p) => File(p).existsSync()));
+    for (final (script, family) in [for (final t in cat.tracks) for (final s in ScriptInfo.of(t.id).styles) (t.id, s.fontFamily)]) {
+      final font = codePoints([
+        for (final d in ['script', 'ui'])
+          for (final weight in ['Regular', 'Bold']) 'assets/fonts/$d/$family-$weight.ttf',
+      ].firstWhere((p) => File(p).existsSync()));
       final letters = learningItemsFor(cat, script);
       final texts = [for (final l in letters) cat.item(l.id)?.glyph ?? '', for (final w in wordEntriesFor(cat, script, letters)) w.text];
       final missing = {for (final t in texts) for (final c in t.runes) if (c != 0x20 && !font.contains(c)) String.fromCharCode(c)};
-      expect(missing, isEmpty, reason: script);
+      expect(missing, isEmpty, reason: '$script in $family');
     }
   });
 
