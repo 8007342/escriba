@@ -27,7 +27,10 @@ import 'stroke_demo.dart';
 /// two writing slots and the teacher's red-pen feedback on the right.
 /// Portrait: the prompt at the top of the page, writing below.
 class PracticePage extends StatelessWidget {
-  const PracticePage({super.key, required this.vm, required this.side});
+  const PracticePage({super.key, required this.vm, required this.side, this.onLanguages});
+
+  /// Opens the Languages page.
+  final VoidCallback? onLanguages;
 
   final PracticeViewModel vm;
   final PageSide side;
@@ -51,9 +54,7 @@ class PracticePage extends StatelessWidget {
         if (round != null) return _RoundEndPage(vm: vm, view: round, side: side);
         final card = vm.card;
         if (card == null) {
-          return const RuledPage(
-            children: [PageTitle('Practice'), PencilLine('tick a script to learn on the Languages page')],
-          );
+          return NothingToLearn(title: 'Practice', onLanguages: onLanguages);
         }
         final hideModel = (card.hidesModel || (card.level == Assistance.coverWriteCompare && vm.cwcCovered)) && vm.feedback == null;
         return switch (side) {
@@ -123,6 +124,7 @@ class PracticePage extends StatelessWidget {
                 // The note reads left to right; the word itself stays RTL.
                 direction: TextDirection.ltr,
               ),
+            if (hide && t.recallHint.isNotEmpty) _Line(t.recallHint, scriptCode: t.scriptCode),
             if (t.exampleMeaning.isNotEmpty) _Line('= ${t.exampleMeaning}', pencil: true),
           ],
         ),
@@ -226,7 +228,7 @@ class PracticePage extends StatelessWidget {
           children: [
             OnRules(
               child: Text(
-                '${line.root}  ·  ${line.title}',
+                [line.root, if (line.title.isNotEmpty) line.title].join('  ·  '),
                 style: HandStyles.small(m, color: NotebookPalette.pencil),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
@@ -240,7 +242,7 @@ class PracticePage extends StatelessWidget {
                   for (final (i, st) in line.steps.indexed) ...[
                     if (i > 0) Text('→', style: HandStyles.small(m, color: NotebookPalette.pencil)),
                     Text(
-                      '${st.text} (${st.meaning})',
+                      st.meaning.isEmpty ? st.text : '${st.text} (${st.meaning})',
                       key: Key('morph-step-$i'),
                       style: HandStyles.script(
                         scriptCode,
@@ -1066,12 +1068,16 @@ class _WritingPageState extends State<_WritingPage> {
           line(
             hide && card.hidesTransliteration
                 ? (card.isDictation ? 'listen & write' : 'from meaning')
-                : (hide || card.isWord ? '“${t.transliteration}”' : '${t.name}   “${t.transliteration}”'),
+                : [
+                    if (!hide && !card.isWord) t.name,
+                    if (t.transliteration.isNotEmpty) '“${t.transliteration}”',
+                  ].join('   '),
             script: card.isDictation && hide ? null : t.scriptCode,
           ),
           line(
             [
               if (hide && !card.isDictation) 'from memory',
+              if (hide && t.recallHint.isNotEmpty) t.recallHint,
               if (t.exampleWord.isNotEmpty && !hide) t.exampleWord,
               if (t.exampleTransliteration.isNotEmpty && !hide) '(${t.exampleTransliteration})',
               if (t.exampleMeaning.isNotEmpty) '= ${t.exampleMeaning}',

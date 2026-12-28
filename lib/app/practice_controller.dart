@@ -11,6 +11,8 @@ import 'package:flutter/painting.dart';
 
 import '../audio/audio.dart';
 import '../content/enrichment.dart' as enrich;
+import '../content/explain.dart';
+import '../content/language.dart';
 import '../content/model.dart' as content;
 import '../grading/grading_core.dart';
 import '../ink/model.dart';
@@ -19,7 +21,7 @@ import 'adapters.dart';
 import 'arabic_joining.dart';
 import 'e2e.dart';
 import 'practice_variety.dart';
-import 'real_view_models.dart' show knownLanguageNames;
+
 import 'script_info.dart';
 import 'services.dart';
 import 'view_models.dart';
@@ -497,9 +499,21 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   String _scriptName(String scriptId) {
     final script = s.catalog.trackOrScript(scriptId);
     if (script == null) return scriptId;
-    if (script.packIds.length > 1) return script.nameIn('en');
-    return s.catalog.pack(script.packIds.first)?.scriptName['en'] ?? script.nameIn('en');
+    if (script.packIds.length > 1 || _latinTrack(scriptId)) return s.nameOf(script.name, scriptId);
+    return s.nameOf(s.catalog.pack(script.packIds.first)?.scriptName ?? script.name, scriptId);
   }
+
+  /// The track writes in Latin letters: the learner sees no transliteration
+  /// and no "you know" letter beside it.
+  bool _latinTrack(String scriptId) => s.catalog.track(scriptId)?.sharesPack ?? false;
+
+  /// The meaning to show on [script]'s cards (null: none, as between a
+  /// language and itself).
+  Explained? _meaning(Map<String, String> meanings, String script) => s.explained(meanings, track: script);
+
+  /// Texts that exist in English only and are not needed to go on are shown
+  /// to learners who understand English.
+  bool get _english => s.understood.contains('en');
 
   @override
   void choosePlacement(String scriptId, learning.SelfReport? choice) {
@@ -784,6 +798,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   }
 
   KnownReferenceMode _knownReferenceFor(learning.Card c) {
+    if (_latinTrack(c.script)) return KnownReferenceMode.none;
     if (c.isDictation || c.facet == learning.CardFacet.meaningToWrite) return KnownReferenceMode.hidden;
     final st = _stateOf(c);
     return switch (st) {
@@ -823,17 +838,18 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
           ));
         }
       }
-      if (st.index >= learning.MasteryState.mastered.index) {
+      // These texts are written in English only.
+      if (st.index >= learning.MasteryState.mastered.index && _english) {
         etymology = word.etymology ?? group?.origin;
         morphology = word.morphology;
       }
-      if (st == learning.MasteryState.fluent) {
+      if (st == learning.MasteryState.fluent && _english) {
         examples = [for (final ex in word.examples) '${ex.text} (${ex.translit}) — ${ex.meaning}'];
         idioms = [for (final id in word.idioms) '${id.text} — ${id.meaning}'];
       }
     } else if (item != null) {
       ipa = item.tts.ipa ?? item.sound;
-      if (st.index >= learning.MasteryState.mastered.index && item.notes.isNotEmpty) {
+      if (st.index >= learning.MasteryState.mastered.index && item.notes.isNotEmpty && _english) {
         etymology = item.notes.first;
       }
     }
@@ -893,10 +909,13 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
       enrichment: base.enrichment,
       morphLine: MorphMiniLineView(
         id: line.id,
-        title: line.explanation,
+        title: _english ? line.explanation : '',
         root: line.pattern,
         activeIndex: _morphStepIndex,
-        steps: [for (final w in line.words) MorphStepView(text: w.text, translit: w.translit, meaning: w.meaning)],
+        steps: [
+          for (final w in line.words)
+            MorphStepView(text: w.text, translit: w.translit, meaning: _meaning({'en': w.meaning}, line.scriptId)?.label ?? ''),
+        ],
       ),
     );
     _configureDetector(card);
@@ -948,6 +967,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         .split(RegExp(r'[\s،。؟?!.,]+'))
         .where((tok) => tok.isNotEmpty && !tok.contains('_'))
         .toSet();
+    String needed(String english) => _meaning({'en': english}, scene.scriptId)?.label ?? '';
     final readingWords = <ReadingGlossView>[];
     for (final tok in tokens) {
       final found = s.wordsFor(scene.scriptId).where((w) => w.text == tok).firstOrNull;
@@ -955,7 +975,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         word: tok,
         speakText: found?.speakText ?? tok,
         translit: found?.translit ?? '',
-        meaning: found?.meanings['en'] ?? scene.translation,
+        meaning: (found == null ? null : _meaning(found.meanings, scene.scriptId)?.label) ?? needed(scene.translation),
       ));
     }
     _view = PromptCardView(
@@ -970,12 +990,12 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
       clozeScene: ClozeSceneView(
         id: scene.id,
         sceneKey: sceneKey,
-        title: scene.title,
+        title: _english ? scene.title : '',
         sentence: scene.template,
-        blanks: [for (final b in scene.blanks) b.hint],
+        blanks: [for (final b in scene.blanks) needed(b.hint)],
         activeBlankIndex: _clozeBlankIndex,
         complexity: scene.complexity,
-        meaning: scene.translation,
+        meaning: needed(scene.translation),
         readingWords: readingWords,
       ),
     );
@@ -1067,17 +1087,12 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
 
   /// Builds the card of a word: the learner writes its sound in Latin
   /// letters, then the word in the target script (from its sound and
-  /// meaning at recall; with the model at copy).
+  /// meaning at recall; with the model at copy). When the language is the
+  /// only one the learner understands, a recalled word is written from its
+  /// sound: there is no translation to show.
   PromptCardView buildWordCard(learning.Card c, WordEntry w) {
-    final langs = s.profile.knownLanguages.isEmpty ? const ['en'] : s.profile.knownLanguages;
-    String meaning = '';
-    for (final l in [...langs, 'en']) {
-      final m = w.meanings[l];
-      if (m != null && m.isNotEmpty) {
-        meaning = m;
-        break;
-      }
-    }
+    final meaning = _meaning(w.meanings, c.script)?.label ?? '';
+    final dictation = c.isDictation || _bySound(c);
     final script = s.catalog.trackOrScript(c.script)!;
     final info = ScriptInfo.of(c.script);
     final baseStyle = s.modelStyle(c.script);
@@ -1116,14 +1131,22 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
       level: c.assistance,
       isWord: true,
       isProbe: c.isProbe,
-      isDictation: c.isDictation,
-      hidesTransliteration: c.isDictation || c.facet == learning.CardFacet.meaningToWrite,
-      showKnownSlot: s.showKnownSlot,
+      isDictation: dictation,
+      hidesTransliteration: dictation || c.facet == learning.CardFacet.meaningToWrite || _latinTrack(c.script) && _atRecall(c),
+      showKnownSlot: s.showKnownSlot && !_latinTrack(c.script),
       knownReference: _knownReferenceFor(c),
       movementHint: _movementHint(c, w.text),
       enrichment: _buildEnrichment(c, word: w),
     );
   }
+
+  static bool _atRecall(learning.Card c) => c.assistance == learning.Assistance.recall;
+
+  /// A recalled word or letter that can only be asked for by its sound: a
+  /// word of the one language the learner understands, or a Latin letter,
+  /// whose name often is the letter itself.
+  bool _bySound(learning.Card c) =>
+      _atRecall(c) && (s.sameLanguage(c.script) || _latinTrack(c.script) && !c.isWord);
 
   static String? _movementHint(learning.Card c, String text) => c.script != 'arab'
       ? null
@@ -1136,8 +1159,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   /// Builds the prompt card for a planner card.
   PromptCardView buildCard(learning.Card c, content.Item item) {
     final cat = s.catalog;
-    final langs = s.profile.knownLanguages.isEmpty ? const ['en'] : s.profile.knownLanguages;
-    final lang = langs.first;
+    final langs = s.understood;
     final iso = s.isoFor(c.itemId, c.script);
     final script = cat.trackOrScript(c.script)!;
     final info = ScriptInfo.of(c.script);
@@ -1149,7 +1171,9 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
       final first = t.isEmpty ? 'a' : t.characters1;
       known = cat.itemsForScript('latn').where((i) => i.glyph == first).firstOrNull ?? cat.itemsForScript('latn').first;
     }
-    final knownExample = known.examples.where((e) => e.lang == lang).firstOrNull ?? known.examples.firstOrNull;
+    final knownExample = [
+      for (final l in langs) ...known.examples.where((e) => e.lang == l),
+    ].firstOrNull;
 
     String? pick(Map<String, String> m, List<String> keys) {
       for (final k in keys) {
@@ -1159,15 +1183,19 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     }
 
     final pack = cat.pack(item.packIds.firstWhere(script.packIds.contains, orElse: () => item.packIds.first))!;
-    final native = pick(item.names, [pack.lang, 'kana', if (c.script == 'hant') 'zh-Hant' else 'zh-Hans', 'he', 'ar']);
+    final latin = _latinTrack(c.script);
+    final own = script is Track ? script.language?.tag : null;
+    final native = pick(item.names, [if (latin) own! else pack.lang, 'kana', if (c.script == 'hant') 'zh-Hant' else 'zh-Hans', 'he', 'ar']);
     final roman = pick(item.names, ['romanized', 'romaji', 'pinyin', 'iast', 'en']);
     final name = native == null
         ? (roman ?? item.glyph)
-        : (roman == null || roman == native ? native : '$native ($roman)');
+        : (latin || roman == null || roman == native ? native : '$native ($roman)');
     final ex = item.examplesFor(iso).firstOrNull ?? item.examples.firstOrNull;
-    final meaning = ex == null
-        ? (pick(item.meanings, [...langs, 'en']) ?? pick(item.names, ['en']) ?? '')
-        : (pick(ex.meanings, [...langs, 'en']) ?? '');
+    final meaning = (ex == null
+            ? _meaning(item.meanings, c.script) ?? (item.names['en'] == null ? null : _meaning({'en': item.names['en']!}, c.script))
+            : _meaning(ex.meanings, c.script))
+        ?.label ?? '';
+    final dictation = c.isDictation || _bySound(c);
     final style = s.modelStyle(c.script);
     final knownStyle = s.modelStyle('latn');
 
@@ -1180,16 +1208,17 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         brushKind: knownStyle.brushKind,
         nibAngle: knownStyle.nibAngle,
       ),
-      knownScriptName: 'Latin',
+      knownScriptName: s.nameOf(cat.script('latn')!.name, 'Latin'),
       target: TargetGlyphView(
         glyph: item.glyph,
         scriptCode: iso,
-        scriptName: script.packIds.length > 1 ? (pack.name['en'] ?? c.script) : (pack.scriptName['en'] ?? c.script),
+        scriptName: script.packIds.length > 1 ? s.nameOf(pack.name, c.script) : _scriptName(c.script),
         name: name,
-        transliteration: item.translit ?? roman ?? '',
+        transliteration: latin ? '' : item.translit ?? roman ?? '',
         exampleWord: ex?.text ?? '',
         exampleTransliteration: ex?.translit ?? ex?.reading ?? '',
         exampleMeaning: meaning,
+        recallHint: latin && ex != null ? ex.text.replaceAll(RegExp(RegExp.escape(item.glyph), caseSensitive: false), '_') : '',
         direction: script.direction == content.ScriptDirection.rtl ? TextDirection.rtl : TextDirection.ltr,
         modelFontFamily: style.fontFamily,
         squareCell: info.cjk,
@@ -1198,9 +1227,9 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
       ),
       level: c.assistance,
       isProbe: c.isProbe,
-      isDictation: c.isDictation,
-      hidesTransliteration: c.isDictation || c.facet == learning.CardFacet.meaningToWrite,
-      showKnownSlot: s.showKnownSlot,
+      isDictation: dictation,
+      hidesTransliteration: dictation || c.facet == learning.CardFacet.meaningToWrite,
+      showKnownSlot: s.showKnownSlot && !latin,
       knownReference: _knownReferenceFor(c),
       movementHint: _movementHint(c, item.glyph),
       enrichment: _buildEnrichment(c, item: item),
@@ -1355,7 +1384,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
           word: word,
           speakText: fromCatalog?.speakText ?? word,
           translit: fromCatalog?.translit ?? '',
-          meaning: fromCatalog?.meanings['en'] ?? '',
+          meaning: (fromCatalog == null ? null : _meaning(fromCatalog.meanings, c.script)?.label) ?? '',
         );
     _activeMarginGloss = gloss;
     if (!s.ttsMuted) {
@@ -1382,7 +1411,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     final locale = s.ttsLocaleFor(c.script);
     final fallbacks = s.ttsFallbacksFor(c.script);
     final rate = adaptedSpeechRate(preset: _speechRatePreset, state: _stateOf(c));
-    if (c.isDictation) {
+    if (c.isDictation || (_view?.isDictation ?? false)) {
       final text = _word != null ? _word!.speakText : (_item != null ? letterSoundCue(_item!) : null);
       if (text != null && text.isNotEmpty) {
         _audioCard = null;
@@ -1433,7 +1462,6 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     final item = _item;
     final mode = _letterAudioModeOption;
     if (item == null || mode == LetterAudioMode.off) return;
-    final langs = s.profile.knownLanguages.isEmpty ? const ['en'] : s.profile.knownLanguages;
     _audioCard = c;
     final choice = s.speechScheduler.playLetterCompletion(
       item: item,
@@ -1443,7 +1471,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
       ratePreset: _speechRatePreset,
       state: state,
       extraWords: s.wordsFor(c.script),
-      meaningLang: langs.first,
+      meaningOf: (m) => _meaning(m, c.script)?.label ?? '',
       onSpeakingChanged: setAudioSpeaking,
     );
     if (choice != null && _feedback != null) {
@@ -2299,5 +2327,3 @@ extension on String {
   String get characters1 => String.fromCharCode(runes.first);
 }
 
-/// Known-language display name (for the card's names line).
-String knownLanguageName(String code) => knownLanguageNames[code]?.$1 ?? code;

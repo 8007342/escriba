@@ -8,6 +8,7 @@ import 'package:flutter/painting.dart';
 
 import '../audio/audio.dart';
 import '../content/catalog.dart';
+import '../content/explain.dart';
 import '../grading/grading.dart';
 import '../learning/learning.dart' as learning;
 import '../storage/storage.dart';
@@ -414,6 +415,22 @@ class AppServices extends ChangeNotifier {
     return l.isEmpty ? const ['en'] : l;
   }
 
+  /// The version of [texts] to show the learner (see `explain`). [track]: the
+  /// track the text belongs to; its own language explains nothing there.
+  Explained? explained(Map<String, String> texts, {String? track, bool needed = true}) =>
+      explain(texts, understood, needed: needed, own: track == null ? null : catalog.track(track)?.language?.tag);
+
+  /// The learner understands nothing but the language of [track]: its words
+  /// come by sound and model, without a translation.
+  bool sameLanguage(String track) {
+    final own = catalog.track(track)?.language?.tag;
+    return own != null && understood.every((l) => l == own);
+  }
+
+  /// A name ([names] by language) in a language the learner understands.
+  String nameOf(Map<String, String> names, String fallback) =>
+      explain(names, understood, needed: true)?.label ?? fallback;
+
   // ------------------------------------------------------------ catalog views
 
   /// Learning items of a catalog script (cached).
@@ -439,7 +456,7 @@ class AppServices extends ChangeNotifier {
         scriptId,
         itemsFor(scriptId),
         interests: profile.interests,
-        knownLanguages: profile.knownLanguages,
+        knownLanguages: understood,
       );
       for (final w in l) {
         _wordById[w.item.id] = w;
