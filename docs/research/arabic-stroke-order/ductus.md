@@ -173,3 +173,16 @@ Every low and medium row should be on the review sheet first.
 - Wikimedia Commons, Category "Arabic/Persian letters GIF": https://commons.wikimedia.org/wiki/Category:Arabic/Persian_letters_GIF
 - Wikipedia: https://en.wikipedia.org/wiki/History_of_the_Arabic_alphabet , https://en.wikipedia.org/wiki/Arabic_diacritics , https://en.wikipedia.org/wiki/Ibn_Muqla , https://en.wikipedia.org/wiki/Naskh_(script) , https://en.wikipedia.org/wiki/Ruq%CA%BFah_script , https://en.wikipedia.org/wiki/Arabic_alphabet
 - Seen only as search-result snippets, not opened: Sakkal naskh chart (https://www.sakkal.com/articles/sakkal_arabic_alphabet.html), M. Beard's alphabet tour (https://alifbatourguide.com/the-arabic-alphabet/jim/), AOLAH (https://ieee-dataport.org/open-access/aolah-databases-online-arabic-characters-and-arabic-characters-strokes), AltecOnDB (https://arxiv.org/abs/1412.7626)
+
+## Added on 2026-12-28: ف ق ك ه ء ة لا
+
+These letters now have a demo. What decided each, and what a writer of Arabic should still check:
+
+- **ف ق**: the head turns clockwise, like the head of و. ADAB pen traces, and Wightwick and Gaafar (unit 13: the body of ب or ن joined to the head of و; و loops round clockwise). For the joined forms their text shows arrows but does not put the direction in words: to be checked.
+- **ك**: the body first (down, then left along the line), the mark last. Wightwick and Gaafar (unit 14: the movement of ا, then ب, then the hamza shape; in the joined forms the angled stroke last), Ghali (the base, then the top stroke), Awde and Samano. In ruqʿah the mark is joined to the body as a swirl; the model font draws the naskh mark apart, so it is a stroke of its own.
+- **ه ة, isolated**: good hands differ. The school way is shown: clockwise from the top (Wightwick and Gaafar, unit 8; ة is written exactly like ه). Alternative on record: 66% of ADAB writers go counter-clockwise from the top. To be checked.
+- **ه ة, final**: up the stem, then round to the left and back, counter-clockwise (67% of ADAB writers; the LibreTexts Arabic Level One course describes the same path). The LibreTexts pages were read through search excerpts only: to be checked.
+- **ه, initial**: the path Wightwick and Gaafar describe; 73% of ADAB writers turn the same way.
+- **ه, medial**: still no demo. No opened source gives the path of the naskh bow with two loops.
+- **ء**: from its top right, round, then the tail to the lower left (ADAB pen traces; the textbooks show the shape, the head of ع made small).
+- **لا**: two strokes, the lam first from the top right, then the alif downwards (ADAB; arabic-ink; LibreTexts, through search excerpts). Some writers make it one stroke. Which stroke owns the foot of the model font's figure is this research's reading of the drawing: to be checked.

@@ -131,6 +131,6 @@ void main() {
         expect(starts[i], lessThan(starts[i - 1]), reason: '$t: pieces run right to left');
       }
     }
-    expect(words, greaterThan(90));
+    expect(words, greaterThan(140));
   });
 }
