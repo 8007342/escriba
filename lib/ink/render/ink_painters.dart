@@ -112,13 +112,11 @@ class GuidePainter extends CustomPainter {
       textAlign: TextAlign.center,
     )..layout();
     final dx = f.centerX - tp.width / 2;
-    double dy;
-    if (guide == GuideKind.miZiGe || guide == GuideKind.none) {
-      dy = f.centerY - tp.height / 2; // centred in the cell
-    } else {
-      // Sit the glyph's alphabetic baseline on the lesson baseline.
-      dy = f.baselineY - tp.computeDistanceToActualBaseline(TextBaseline.alphabetic);
-    }
+    // On the lesson baseline, also in a square cell: the grader's model and
+    // the red strokes sit there, and a font's line height does not centre ink.
+    final dy = guide == GuideKind.none
+        ? f.centerY - tp.height / 2
+        : f.baselineY - tp.computeDistanceToActualBaseline(TextBaseline.alphabetic);
     tp.paint(canvas, Offset(dx, dy));
     tp.dispose();
   }

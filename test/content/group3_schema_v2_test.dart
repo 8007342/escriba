@@ -48,7 +48,8 @@ void main() {
 
   test('3.3 schema v2 packs have ttsLocale, TTS cues, rotating examples, niqqud, and preserved vocalized/pointed TTS', () {
     for (final p in catalog.packs) {
-      expect(p.ttsLocale, isNotNull, reason: p.id);
+      // Nahuatl has no voice, and none may stand in for it.
+      expect(p.ttsLocale, p.id == 'nah' ? isNull : isNotNull, reason: p.id);
       expect(p.effectiveTtsLocale, contains('-'), reason: p.id);
     }
     // Hebrew niqqud emitted from seed.
