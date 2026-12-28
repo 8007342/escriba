@@ -43,6 +43,17 @@
       },
       "order": 1,
       "translit": "a",
+      "ttsByLang": {
+        "en": {
+          "name": "A"
+        },
+        "es": {
+          "name": "a"
+        },
+        "fr": {
+          "name": "a"
+        }
+      },
       "verify": false
     },
     {
@@ -88,6 +99,17 @@
       },
       "order": 2,
       "translit": "b",
+      "ttsByLang": {
+        "en": {
+          "name": "bee"
+        },
+        "es": {
+          "name": "be"
+        },
+        "fr": {
+          "name": "bé"
+        }
+      },
       "verify": false
     },
     {
@@ -133,6 +155,17 @@
       },
       "order": 3,
       "translit": "c",
+      "ttsByLang": {
+        "en": {
+          "name": "cee"
+        },
+        "es": {
+          "name": "ce"
+        },
+        "fr": {
+          "name": "cé"
+        }
+      },
       "verify": false
     },
     {
@@ -178,6 +211,17 @@
       },
       "order": 4,
       "translit": "d",
+      "ttsByLang": {
+        "en": {
+          "name": "dee"
+        },
+        "es": {
+          "name": "de"
+        },
+        "fr": {
+          "name": "dé"
+        }
+      },
       "verify": false
     },
     {
@@ -223,6 +267,17 @@
       },
       "order": 5,
       "translit": "e",
+      "ttsByLang": {
+        "en": {
+          "name": "E"
+        },
+        "es": {
+          "name": "e"
+        },
+        "fr": {
+          "name": "e"
+        }
+      },
       "verify": false
     },
     {
@@ -268,6 +323,17 @@
       },
       "order": 6,
       "translit": "f",
+      "ttsByLang": {
+        "en": {
+          "name": "ef"
+        },
+        "es": {
+          "name": "efe"
+        },
+        "fr": {
+          "name": "effe"
+        }
+      },
       "verify": false
     },
     {
@@ -313,6 +379,17 @@
       },
       "order": 7,
       "translit": "g",
+      "ttsByLang": {
+        "en": {
+          "name": "gee"
+        },
+        "es": {
+          "name": "ge"
+        },
+        "fr": {
+          "name": "gé"
+        }
+      },
       "verify": false
     },
     {
@@ -359,6 +436,17 @@
       "notes": ["Silent in French and Spanish (hibou, helado)."],
       "order": 8,
       "translit": "h",
+      "ttsByLang": {
+        "en": {
+          "name": "aitch"
+        },
+        "es": {
+          "name": "hache"
+        },
+        "fr": {
+          "name": "ache"
+        }
+      },
       "verify": false
     },
     {
@@ -404,6 +492,17 @@
       },
       "order": 9,
       "translit": "i",
+      "ttsByLang": {
+        "en": {
+          "name": "I"
+        },
+        "es": {
+          "name": "i"
+        },
+        "fr": {
+          "name": "i"
+        }
+      },
       "verify": false
     },
     {
@@ -450,6 +549,17 @@
       "notes": ["Sound differs a lot: English /dʒ/, French /ʒ/, Spanish /x/."],
       "order": 10,
       "translit": "j",
+      "ttsByLang": {
+        "en": {
+          "name": "jay"
+        },
+        "es": {
+          "name": "jota"
+        },
+        "fr": {
+          "name": "ji"
+        }
+      },
       "verify": false
     },
     {
@@ -496,6 +606,17 @@
       "notes": ["K and W occur almost only in loanwords in French and Spanish."],
       "order": 11,
       "translit": "k",
+      "ttsByLang": {
+        "en": {
+          "name": "kay"
+        },
+        "es": {
+          "name": "ka"
+        },
+        "fr": {
+          "name": "ka"
+        }
+      },
       "verify": false
     },
     {
@@ -541,6 +662,17 @@
       },
       "order": 12,
       "translit": "l",
+      "ttsByLang": {
+        "en": {
+          "name": "el"
+        },
+        "es": {
+          "name": "ele"
+        },
+        "fr": {
+          "name": "elle"
+        }
+      },
       "verify": false
     },
     {
@@ -586,6 +718,17 @@
       },
       "order": 13,
       "translit": "m",
+      "ttsByLang": {
+        "en": {
+          "name": "em"
+        },
+        "es": {
+          "name": "eme"
+        },
+        "fr": {
+          "name": "emme"
+        }
+      },
       "verify": false
     },
     {
@@ -631,6 +774,17 @@
       },
       "order": 14,
       "translit": "n",
+      "ttsByLang": {
+        "en": {
+          "name": "en"
+        },
+        "es": {
+          "name": "ene"
+        },
+        "fr": {
+          "name": "enne"
+        }
+      },
       "verify": false
     },
     {
@@ -676,6 +830,17 @@
       },
       "order": 15,
       "translit": "o",
+      "ttsByLang": {
+        "en": {
+          "name": "O"
+        },
+        "es": {
+          "name": "o"
+        },
+        "fr": {
+          "name": "o"
+        }
+      },
       "verify": false
     },
     {
@@ -721,6 +886,17 @@
       },
       "order": 16,
       "translit": "p",
+      "ttsByLang": {
+        "en": {
+          "name": "pee"
+        },
+        "es": {
+          "name": "pe"
+        },
+        "fr": {
+          "name": "pé"
+        }
+      },
       "verify": false
     },
     {
@@ -766,6 +942,17 @@
       },
       "order": 17,
       "translit": "q",
+      "ttsByLang": {
+        "en": {
+          "name": "cue"
+        },
+        "es": {
+          "name": "cu"
+        },
+        "fr": {
+          "name": "ku"
+        }
+      },
       "verify": false
     },
     {
@@ -811,6 +998,17 @@
       },
       "order": 18,
       "translit": "r",
+      "ttsByLang": {
+        "en": {
+          "name": "ar"
+        },
+        "es": {
+          "name": "erre"
+        },
+        "fr": {
+          "name": "erre"
+        }
+      },
       "verify": false
     },
     {
@@ -856,6 +1054,17 @@
       },
       "order": 19,
       "translit": "s",
+      "ttsByLang": {
+        "en": {
+          "name": "ess"
+        },
+        "es": {
+          "name": "ese"
+        },
+        "fr": {
+          "name": "esse"
+        }
+      },
       "verify": false
     },
     {
@@ -901,6 +1110,17 @@
       },
       "order": 20,
       "translit": "t",
+      "ttsByLang": {
+        "en": {
+          "name": "tee"
+        },
+        "es": {
+          "name": "te"
+        },
+        "fr": {
+          "name": "té"
+        }
+      },
       "verify": false
     },
     {
@@ -946,6 +1166,17 @@
       },
       "order": 21,
       "translit": "u",
+      "ttsByLang": {
+        "en": {
+          "name": "U"
+        },
+        "es": {
+          "name": "u"
+        },
+        "fr": {
+          "name": "u"
+        }
+      },
       "verify": false
     },
     {
@@ -991,6 +1222,17 @@
       },
       "order": 22,
       "translit": "v",
+      "ttsByLang": {
+        "en": {
+          "name": "vee"
+        },
+        "es": {
+          "name": "uve"
+        },
+        "fr": {
+          "name": "vé"
+        }
+      },
       "verify": false
     },
     {
@@ -1037,6 +1279,17 @@
       "notes": ["K and W occur almost only in loanwords in French and Spanish."],
       "order": 23,
       "translit": "w",
+      "ttsByLang": {
+        "en": {
+          "name": "double-u"
+        },
+        "es": {
+          "name": "uve doble"
+        },
+        "fr": {
+          "name": "double vé"
+        }
+      },
       "verify": false
     },
     {
@@ -1082,6 +1335,17 @@
       },
       "order": 24,
       "translit": "x",
+      "ttsByLang": {
+        "en": {
+          "name": "ex"
+        },
+        "es": {
+          "name": "equis"
+        },
+        "fr": {
+          "name": "ixe"
+        }
+      },
       "verify": false
     },
     {
@@ -1127,6 +1391,17 @@
       },
       "order": 25,
       "translit": "y",
+      "ttsByLang": {
+        "en": {
+          "name": "wye"
+        },
+        "es": {
+          "name": "ye"
+        },
+        "fr": {
+          "name": "i grec"
+        }
+      },
       "verify": false
     },
     {
@@ -1172,6 +1447,17 @@
       },
       "order": 26,
       "translit": "z",
+      "ttsByLang": {
+        "en": {
+          "name": "zee"
+        },
+        "es": {
+          "name": "zeta"
+        },
+        "fr": {
+          "name": "zède"
+        }
+      },
       "verify": false
     },
     {
@@ -1201,6 +1487,11 @@
       },
       "order": 27,
       "translit": "à",
+      "ttsByLang": {
+        "fr": {
+          "name": "a accent grave"
+        }
+      },
       "verify": false
     },
     {
@@ -1230,6 +1521,11 @@
       },
       "order": 28,
       "translit": "â",
+      "ttsByLang": {
+        "fr": {
+          "name": "a accent circonflexe"
+        }
+      },
       "verify": false
     },
     {
@@ -1259,6 +1555,11 @@
       },
       "order": 29,
       "translit": "á",
+      "ttsByLang": {
+        "es": {
+          "name": "a con tilde"
+        }
+      },
       "verify": false
     },
     {
@@ -1289,6 +1590,11 @@
       "notes": ["Rare in French (Latin loanwords only)."],
       "order": 30,
       "translit": "æ",
+      "ttsByLang": {
+        "fr": {
+          "name": "e dans l'a"
+        }
+      },
       "verify": false
     },
     {
@@ -1318,6 +1624,11 @@
       },
       "order": 31,
       "translit": "ç",
+      "ttsByLang": {
+        "fr": {
+          "name": "c cédille"
+        }
+      },
       "verify": false
     },
     {
@@ -1356,6 +1667,14 @@
       },
       "order": 32,
       "translit": "é",
+      "ttsByLang": {
+        "es": {
+          "name": "e con tilde"
+        },
+        "fr": {
+          "name": "e accent aigu"
+        }
+      },
       "verify": false
     },
     {
@@ -1385,6 +1704,11 @@
       },
       "order": 33,
       "translit": "è",
+      "ttsByLang": {
+        "fr": {
+          "name": "e accent grave"
+        }
+      },
       "verify": false
     },
     {
@@ -1414,6 +1738,11 @@
       },
       "order": 34,
       "translit": "ê",
+      "ttsByLang": {
+        "fr": {
+          "name": "e accent circonflexe"
+        }
+      },
       "verify": false
     },
     {
@@ -1443,6 +1772,11 @@
       },
       "order": 35,
       "translit": "ë",
+      "ttsByLang": {
+        "fr": {
+          "name": "e tréma"
+        }
+      },
       "verify": false
     },
     {
@@ -1472,6 +1806,11 @@
       },
       "order": 36,
       "translit": "í",
+      "ttsByLang": {
+        "es": {
+          "name": "i con tilde"
+        }
+      },
       "verify": false
     },
     {
@@ -1501,6 +1840,11 @@
       },
       "order": 37,
       "translit": "î",
+      "ttsByLang": {
+        "fr": {
+          "name": "i accent circonflexe"
+        }
+      },
       "verify": false
     },
     {
@@ -1530,6 +1874,11 @@
       },
       "order": 38,
       "translit": "ï",
+      "ttsByLang": {
+        "fr": {
+          "name": "i tréma"
+        }
+      },
       "verify": false
     },
     {
@@ -1560,6 +1909,11 @@
       "notes": ["A separate letter of the Spanish alphabet (sorted after n)."],
       "order": 39,
       "translit": "ñ",
+      "ttsByLang": {
+        "es": {
+          "name": "eñe"
+        }
+      },
       "verify": false
     },
     {
@@ -1589,6 +1943,11 @@
       },
       "order": 40,
       "translit": "ó",
+      "ttsByLang": {
+        "es": {
+          "name": "o con tilde"
+        }
+      },
       "verify": false
     },
     {
@@ -1618,6 +1977,11 @@
       },
       "order": 41,
       "translit": "ô",
+      "ttsByLang": {
+        "fr": {
+          "name": "o accent circonflexe"
+        }
+      },
       "verify": false
     },
     {
@@ -1647,6 +2011,11 @@
       },
       "order": 42,
       "translit": "œ",
+      "ttsByLang": {
+        "fr": {
+          "name": "e dans l'o"
+        }
+      },
       "verify": false
     },
     {
@@ -1676,6 +2045,11 @@
       },
       "order": 43,
       "translit": "ú",
+      "ttsByLang": {
+        "es": {
+          "name": "u con tilde"
+        }
+      },
       "verify": false
     },
     {
@@ -1706,6 +2080,11 @@
       "notes": ["Only in the word \"où\"."],
       "order": 44,
       "translit": "ù",
+      "ttsByLang": {
+        "fr": {
+          "name": "u accent grave"
+        }
+      },
       "verify": false
     },
     {
@@ -1735,6 +2114,11 @@
       },
       "order": 45,
       "translit": "û",
+      "ttsByLang": {
+        "fr": {
+          "name": "u accent circonflexe"
+        }
+      },
       "verify": false
     },
     {
@@ -1774,6 +2158,14 @@
       "notes": ["Common in Spanish (güe, güi); rare in French."],
       "order": 46,
       "translit": "ü",
+      "ttsByLang": {
+        "es": {
+          "name": "u con diéresis"
+        },
+        "fr": {
+          "name": "u tréma"
+        }
+      },
       "verify": false
     },
     {
@@ -1804,6 +2196,11 @@
       "notes": ["Practically only in proper names; low priority."],
       "order": 47,
       "translit": "ÿ",
+      "ttsByLang": {
+        "fr": {
+          "name": "i grec tréma"
+        }
+      },
       "verify": false
     }
   ],

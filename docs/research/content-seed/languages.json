@@ -1,0 +1,279 @@
+{
+  "meta": {
+    "notes": "names: the name of the language in each of the eleven languages (key: the language it is written in).",
+    "version": 1,
+    "sources": [
+      {
+        "name": "Unicode CLDR, localised language names",
+        "url": "https://cldr.unicode.org/",
+        "license": "Unicode-3.0"
+      }
+    ]
+  },
+  "languages": [
+    {
+      "tag": "en",
+      "ownName": "English",
+      "track": "latn-en",
+      "packs": ["latin"],
+      "writingSystem": "latn",
+      "direction": "ltr",
+      "ttsLocale": "en-US",
+      "ttsFallbacks": ["en-GB", "en"],
+      "explains": true,
+      "names": {
+        "ar": "الإنجليزية",
+        "en": "English",
+        "es": "inglés",
+        "fr": "anglais",
+        "he": "אנגלית",
+        "hi": "अंग्रेज़ी",
+        "ja": "英語",
+        "ko": "영어",
+        "ru": "английский",
+        "zh-Hans": "英语",
+        "zh-Hant": "英文"
+      }
+    },
+    {
+      "tag": "es",
+      "ownName": "Español",
+      "track": "latn-es",
+      "packs": ["latin"],
+      "writingSystem": "latn",
+      "direction": "ltr",
+      "ttsLocale": "es-ES",
+      "ttsFallbacks": ["es-MX", "es"],
+      "explains": true,
+      "names": {
+        "ar": "الإسبانية",
+        "en": "Spanish",
+        "es": "español",
+        "fr": "espagnol",
+        "he": "ספרדית",
+        "hi": "स्पेनिश",
+        "ja": "スペイン語",
+        "ko": "스페인어",
+        "ru": "испанский",
+        "zh-Hans": "西班牙语",
+        "zh-Hant": "西班牙文"
+      }
+    },
+    {
+      "tag": "fr",
+      "ownName": "Français",
+      "track": "latn-fr",
+      "packs": ["latin"],
+      "writingSystem": "latn",
+      "direction": "ltr",
+      "ttsLocale": "fr-FR",
+      "ttsFallbacks": ["fr-CA", "fr"],
+      "explains": true,
+      "names": {
+        "ar": "الفرنسية",
+        "en": "French",
+        "es": "francés",
+        "fr": "français",
+        "he": "צרפתית",
+        "hi": "फ़्रेंच",
+        "ja": "フランス語",
+        "ko": "프랑스어",
+        "ru": "французский",
+        "zh-Hans": "法语",
+        "zh-Hant": "法文"
+      }
+    },
+    {
+      "tag": "ja",
+      "ownName": "日本語",
+      "track": "jpan",
+      "packs": ["hira", "kana", "jpan-kanji"],
+      "writingSystem": "jpan",
+      "direction": "ltr",
+      "ttsLocale": "ja-JP",
+      "ttsFallbacks": ["ja"],
+      "explains": false,
+      "names": {
+        "ar": "اليابانية",
+        "en": "Japanese",
+        "es": "japonés",
+        "fr": "japonais",
+        "he": "יפנית",
+        "hi": "जापानी",
+        "ja": "日本語",
+        "ko": "일본어",
+        "ru": "японский",
+        "zh-Hans": "日语",
+        "zh-Hant": "日文"
+      }
+    },
+    {
+      "tag": "ar",
+      "ownName": "العربية",
+      "track": "arab",
+      "packs": ["arab"],
+      "writingSystem": "arab",
+      "direction": "rtl",
+      "ttsLocale": "ar-SA",
+      "ttsFallbacks": ["ar-EG", "ar"],
+      "explains": false,
+      "names": {
+        "ar": "العربية",
+        "en": "Arabic",
+        "es": "árabe",
+        "fr": "arabe",
+        "he": "ערבית",
+        "hi": "अरबी",
+        "ja": "アラビア語",
+        "ko": "아랍어",
+        "ru": "арабский",
+        "zh-Hans": "阿拉伯语",
+        "zh-Hant": "阿拉伯文"
+      }
+    },
+    {
+      "tag": "zh-Hans",
+      "ownName": "简体中文",
+      "track": "hans",
+      "packs": ["hans"],
+      "writingSystem": "hani",
+      "direction": "ltr",
+      "ttsLocale": "zh-CN",
+      "ttsFallbacks": ["zh-Hans", "zh"],
+      "explains": false,
+      "names": {
+        "ar": "الصينية المبسطة",
+        "en": "Simplified Chinese",
+        "es": "chino simplificado",
+        "fr": "chinois simplifié",
+        "he": "סינית פשוטה",
+        "hi": "सरलीकृत चीनी",
+        "ja": "簡体中国語",
+        "ko": "중국어(간체)",
+        "ru": "китайский, упрощенное письмо",
+        "zh-Hans": "简体中文",
+        "zh-Hant": "簡體中文"
+      }
+    },
+    {
+      "tag": "zh-Hant",
+      "ownName": "繁體中文",
+      "track": "hant",
+      "packs": ["hant"],
+      "writingSystem": "hani",
+      "direction": "ltr",
+      "ttsLocale": "zh-TW",
+      "ttsFallbacks": ["zh-Hant", "zh-CN", "zh"],
+      "explains": false,
+      "names": {
+        "ar": "الصينية التقليدية",
+        "en": "Traditional Chinese",
+        "es": "chino tradicional",
+        "fr": "chinois traditionnel",
+        "he": "סינית מסורתית",
+        "hi": "पारंपरिक चीनी",
+        "ja": "繁体中国語",
+        "ko": "중국어(번체)",
+        "ru": "китайский, традиционное письмо",
+        "zh-Hans": "繁体中文",
+        "zh-Hant": "繁體中文"
+      }
+    },
+    {
+      "tag": "ru",
+      "ownName": "Русский",
+      "track": "cyrl",
+      "packs": ["cyrl-ru"],
+      "writingSystem": "cyrl",
+      "direction": "ltr",
+      "ttsLocale": "ru-RU",
+      "ttsFallbacks": ["ru"],
+      "explains": false,
+      "names": {
+        "ar": "الروسية",
+        "en": "Russian",
+        "es": "ruso",
+        "fr": "russe",
+        "he": "רוסית",
+        "hi": "रूसी",
+        "ja": "ロシア語",
+        "ko": "러시아어",
+        "ru": "русский",
+        "zh-Hans": "俄语",
+        "zh-Hant": "俄文"
+      }
+    },
+    {
+      "tag": "he",
+      "ownName": "עברית",
+      "track": "hebr",
+      "packs": ["hebr"],
+      "writingSystem": "hebr",
+      "direction": "rtl",
+      "ttsLocale": "he-IL",
+      "ttsFallbacks": ["he"],
+      "explains": false,
+      "names": {
+        "ar": "العبرية",
+        "en": "Hebrew",
+        "es": "hebreo",
+        "fr": "hébreu",
+        "he": "עברית",
+        "hi": "हिब्रू",
+        "ja": "ヘブライ語",
+        "ko": "히브리어",
+        "ru": "иврит",
+        "zh-Hans": "希伯来语",
+        "zh-Hant": "希伯來文"
+      }
+    },
+    {
+      "tag": "hi",
+      "ownName": "हिन्दी",
+      "track": "deva",
+      "packs": ["deva-hi"],
+      "writingSystem": "deva",
+      "direction": "ltr",
+      "ttsLocale": "hi-IN",
+      "ttsFallbacks": ["hi"],
+      "explains": false,
+      "names": {
+        "ar": "الهندية",
+        "en": "Hindi",
+        "es": "hindi",
+        "fr": "hindi",
+        "he": "הינדי",
+        "hi": "हिन्दी",
+        "ja": "ヒンディー語",
+        "ko": "힌디어",
+        "ru": "хинди",
+        "zh-Hans": "印地语",
+        "zh-Hant": "印地文"
+      }
+    },
+    {
+      "tag": "ko",
+      "ownName": "한국어",
+      "track": "hang",
+      "packs": ["hang-ko"],
+      "writingSystem": "hang",
+      "direction": "ltr",
+      "ttsLocale": "ko-KR",
+      "ttsFallbacks": ["ko"],
+      "explains": false,
+      "names": {
+        "ar": "الكورية",
+        "en": "Korean",
+        "es": "coreano",
+        "fr": "coréen",
+        "he": "קוריאנית",
+        "hi": "कोरियाई",
+        "ja": "韓国語",
+        "ko": "한국어",
+        "ru": "корейский",
+        "zh-Hans": "韩语",
+        "zh-Hant": "韓文"
+      }
+    }
+  ]
+}

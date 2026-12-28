@@ -258,7 +258,9 @@ class AppServices extends ChangeNotifier {
 
   /// BCP-47 TTS locale declared for [scriptId]'s primary pack.
   String ttsLocaleFor(String scriptId) {
-    final script = catalog.script(scriptId);
+    final own = catalog.track(scriptId)?.language?.ttsLocale;
+    if (own != null && own.isNotEmpty) return own;
+    final script = catalog.trackOrScript(scriptId);
     if (script != null) {
       for (final pid in script.packIds) {
         final p = catalog.pack(pid);
@@ -280,7 +282,9 @@ class AppServices extends ChangeNotifier {
 
   /// Fallback BCP-47 TTS locales declared for [scriptId].
   List<String> ttsFallbacksFor(String scriptId) {
-    final script = catalog.script(scriptId);
+    final own = catalog.track(scriptId)?.language?.ttsFallbacks ?? const <String>[];
+    if (own.isNotEmpty) return own;
+    final script = catalog.trackOrScript(scriptId);
     if (script != null) {
       for (final pid in script.packIds) {
         final p = catalog.pack(pid);
@@ -445,7 +449,7 @@ class AppServices extends ChangeNotifier {
   /// Selected target scripts that exist in the catalog, in profile order.
   List<String> get targets => [
     for (final t in profile.targetScripts)
-      if (catalog.script(t) != null) t,
+      if (catalog.track(t) != null) t,
   ];
 
   learning.Baseline? get baseline => learningBaseline(profile.baseline);
@@ -522,7 +526,7 @@ class AppServices extends ChangeNotifier {
   String isoFor(String itemId, String scriptId) {
     final it = catalog.item(itemId);
     if (it != null) {
-      for (final pid in catalog.script(scriptId)?.packIds ?? const <String>[]) {
+      for (final pid in catalog.trackOrScript(scriptId)?.packIds ?? const <String>[]) {
         if (it.packIds.contains(pid)) return catalog.pack(pid)!.script;
       }
     }

@@ -30,7 +30,7 @@ int strokeCountOf(Item item) =>
 /// The pack-local id of [item] inside [scriptId] (`hans.u4eba` for the
 /// shared `han.u4eba` in `hans`), or the canonical id.
 String localIdIn(Catalog catalog, Item item, String scriptId) {
-  final packs = catalog.script(scriptId)?.packIds ?? const <String>[];
+  final packs = catalog.trackOrScript(scriptId)?.packIds ?? const <String>[];
   for (final l in item.localIds) {
     final prefix = l.contains('.') ? l.substring(0, l.indexOf('.')) : l;
     if (packs.contains(prefix)) return l;
@@ -51,7 +51,7 @@ List<learning.LearningItem> learningItemsFor(Catalog catalog, String scriptId) {
       groupOf.putIfAbsent(catalog.canonicalId(id) ?? id, () => g.id);
     }
   }
-  final script = catalog.script(scriptId);
+  final script = catalog.trackOrScript(scriptId);
   final packOrder = script?.packIds ?? const <String>[];
   final out = <learning.LearningItem>[];
   final items = catalog.itemsForScript(scriptId);

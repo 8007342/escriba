@@ -422,7 +422,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   }
 
   void _newPlanner() {
-    final pinned = _pinned != null && s.catalog.script(_pinned!) != null ? _pinned : null;
+    final pinned = _pinned != null && s.catalog.track(_pinned!) != null ? _pinned : null;
     final scripts = pinned != null ? [pinned] : s.targets;
     if (scripts.isEmpty) return;
     final all = {...s.targets, ...scripts};
@@ -495,7 +495,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   }
 
   String _scriptName(String scriptId) {
-    final script = s.catalog.script(scriptId);
+    final script = s.catalog.trackOrScript(scriptId);
     if (script == null) return scriptId;
     if (script.packIds.length > 1) return script.nameIn('en');
     return s.catalog.pack(script.packIds.first)?.scriptName['en'] ?? script.nameIn('en');
@@ -1078,7 +1078,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         break;
       }
     }
-    final script = s.catalog.script(c.script)!;
+    final script = s.catalog.trackOrScript(c.script)!;
     final info = ScriptInfo.of(c.script);
     final baseStyle = s.modelStyle(c.script);
     // Passive font invariance on mastered/fluent prompts (Group 8.2).
@@ -1139,7 +1139,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     final langs = s.profile.knownLanguages.isEmpty ? const ['en'] : s.profile.knownLanguages;
     final lang = langs.first;
     final iso = s.isoFor(c.itemId, c.script);
-    final script = cat.script(c.script)!;
+    final script = cat.trackOrScript(c.script)!;
     final info = ScriptInfo.of(c.script);
 
     // The Latin letter the learner already knows that this one sounds like.
@@ -2056,7 +2056,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
 
   List<String> get _runScripts {
     final p = _pinned;
-    if (p != null && s.catalog.script(p) != null) return [p];
+    if (p != null && s.catalog.track(p) != null) return [p];
     return s.targets;
   }
 

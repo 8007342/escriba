@@ -113,7 +113,7 @@ class RealLanguages extends _ServicesVm implements LanguagesViewModel {
   List<LanguageOption> get learning => [for (final id in _targetOrder) _option(id)];
 
   LanguageOption _option(String scriptId) {
-    final script = s.catalog.script(scriptId)!;
+    final script = s.catalog.track(scriptId)!;
     final pack = s.catalog.pack(script.packIds.first)!;
     final names = _targetNames[pack.lang] ?? (pack.nativeName, pack.name['en'] ?? scriptId);
     return LanguageOption(
@@ -183,11 +183,11 @@ class RealAlphabets extends _ServicesVm implements AlphabetsViewModel {
   @override
   List<ScriptSummaryView> get scripts => [
     for (final t in s.targets)
-      for (final pid in s.catalog.script(t)!.packIds) _summary(t, s.catalog.pack(pid)!),
+      for (final pid in s.catalog.track(t)!.packIds) _summary(t, s.catalog.pack(pid)!),
   ];
 
   ScriptSummaryView _summary(String scriptId, content.ContentPack p) {
-    final multi = s.catalog.script(scriptId)!.packIds.length > 1;
+    final multi = s.catalog.track(scriptId)!.packIds.length > 1;
     return ScriptSummaryView(
       id: p.id,
       scriptCode: p.script,
@@ -325,7 +325,7 @@ class RealProgress extends _ServicesVm implements ProgressViewModel {
   final learning.PacingConfig config;
 
   String _name(String scriptId) {
-    final sc = s.catalog.script(scriptId)!;
+    final sc = s.catalog.track(scriptId)!;
     return sc.packIds.length > 1
         ? (_targetNames[s.catalog.pack(sc.packIds.first)!.lang]?.$2 ?? sc.name['en'] ?? scriptId)
         : (sc.name['en'] ?? scriptId);
