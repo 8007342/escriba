@@ -52,8 +52,8 @@ reading 200 words and 30 letters, and watching the strokes. Nothing here replace
   and "across languages" works with it at once.
 - **The 7-letter limit drops the same words everywhere**: chocolate, photo, vitamin. A digraph listed as a
   letter counts as one (Nahuatl tl, Telugu క్క).
-- **No voice, no listening.** A Spanish voice reading Nahuatl teaches it wrong (ll, x, h, long vowels), so
-  `tts` is null and the app never asks by ear.
+- **No voice, no listening, and no dictation.** A Spanish voice reading Nahuatl teaches it wrong (ll, x, h, long vowels), so
+  `tts` is null: the app never asks by ear, and a word never seen is copied before it is asked.
 - **Choose one spelling and say which.** Nahuatl is Classical, in the spelling of the dictionaries with
   long vowels marked; today's communities write it otherwise (*siwatl, kalli*). Portuguese is Brazilian.
 - **The grader needed no tuning.** Letters written by simulated hands: at most 0.4 % refused (Telugu

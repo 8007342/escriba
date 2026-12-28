@@ -356,6 +356,11 @@ class SessionPlanner {
   /// Scripts no voice can read: never asked by ear.
   final Set<String> silentScripts;
   bool _heard(LearningItem i) => audioEnabled && !silentScripts.contains(i.script);
+
+  /// How a word that asks for letters is given: dictated, or to copy in a
+  /// language without a voice, where nobody could know a word never seen.
+  Assistance _askedWord(LearningItem w) =>
+      silentScripts.contains(w.script) && !_states.containsKey(w.stateKey) ? Assistance.copy : Assistance.recall;
   final Map<String, List<String>> _confusables;
   final List<Card> _contrastQueue = [];
   final Set<String> _contrastedPairs = {};
@@ -1276,7 +1281,7 @@ class SessionPlanner {
           return Card(
             itemId: best.id,
             script: script,
-            assistance: Assistance.recall,
+            assistance: _askedWord(best),
             isNew: false,
             isReview: false,
             purpose: CardPurpose.placement,
@@ -1304,7 +1309,8 @@ class SessionPlanner {
   /// legible (null: the word was not legible, and not judged by letters).
   Map<String, bool>? _letterVerdicts(LearningItem w, AttemptOutcome o) {
     final each = o.letters?.length == w.components.length ? o.letters : null;
-    if (each == null && !o.legible || o.level != Assistance.recall) return null;
+    final copied = o.level == Assistance.copy && silentScripts.contains(w.script);
+    if (each == null && !o.legible || o.level != Assistance.recall && !copied) return null;
     final out = <String, bool>{};
     for (final (n, k) in w.components.indexed) {
       out[k] = (out[k] ?? true) && (each?[n] ?? true);
@@ -1467,7 +1473,7 @@ class SessionPlanner {
         return Card(
           itemId: item.id,
           script: s,
-          assistance: Assistance.recall,
+          assistance: item.isWord ? _askedWord(item) : Assistance.recall,
           isNew: false,
           isReview: false,
           purpose: CardPurpose.placement,
@@ -1494,7 +1500,9 @@ class SessionPlanner {
   /// its sound; but in a joined script the word can hold shapes the learner
   /// has never written (the first ب of باب), and then it is traced and
   /// copied first. A learner whose words are already good is not held back.
+  /// Without a voice the word is copied first: it has no sound to go by.
   MasteryProgress _wordStart(LearningItem w) {
+    if (silentScripts.contains(w.script)) return const MasteryProgress(level: Assistance.copy);
     if (w.joinedForms.isEmpty) return MasteryProgress.wordStart;
     final p = _prof[w.script];
     if (p != null && p.chance(wordDifficulty(2), word: true) >= config.probeFirstChance) {
