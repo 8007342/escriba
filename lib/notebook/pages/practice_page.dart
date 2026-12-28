@@ -1221,9 +1221,13 @@ class _HandTag extends StatelessWidget {
   Widget build(BuildContext context) {
     final m = RulesScope.of(context);
     final color = onTap == null ? NotebookPalette.pencil : NotebookPalette.ink;
-    final name = Text(onTap == null ? hand.name : '${hand.name} ⇄', style: HandStyles.small(m, color: color));
+    final written = Text(hand.name, style: HandStyles.small(m, color: color));
+    // Underlined like the other things to tap.
+    final name = onTap == null ? written : HandUnderline(arrow: false, color: color, seed: hand.name, child: written);
     return Semantics(
+      identifier: 'hand-tag',
       button: onTap != null,
+      onTap: onTap,
       label: onTap == null ? 'in ${hand.name}' : 'in ${hand.name}, write it in ${hand.otherName} instead',
       excludeSemantics: true,
       child: GestureDetector(
