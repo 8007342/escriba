@@ -1,0 +1,3657 @@
+{
+ "meta": {
+  "title": "Latin and Cyrillic print ductus (research draft, not reviewed by a handwriting teacher)",
+  "date": "2026-12-28",
+  "scope": "Printed (unjoined) letters only. Cursive is planned in cursive-plan.md.",
+  "box": "Bounding box of the whole glyph, dots and marks included. x runs 0 (left) to 1 (right), y runs 0 (top) to 1 (bottom). Zones in the evidence use the same box: top is the upper quarter, bottom the lower quarter.",
+  "waypoints": "Approximate and hand-written, to be snapped to the model font's centreline. They copy no dataset. Order and direction are what the sources support.",
+  "pen_downs": "Number of strokes listed. min_pen_downs is the count when every stroke marked may_merge_with_next is joined to the next by a retrace.",
+  "kinds": {"body": "main part of the letter", "late": "bar or tail added after the body", "dot": "dot of i, j, ё", "mark": "accent, tilde, cedilla, breve"},
+  "default_rule": "The default is the form the model font draws (Kalam for latn-school, NotoSans for latn-print and cyrl-print), written the way the largest group of sources writes it. Other accepted forms are in variants.",
+  "ready_rule": "ready_start: at least two independent source families agree with the default on where the first stroke starts and which way it first moves, and none of the families disputes it by majority. ready: ready_start, and at least two families agree that the stroke count lies between min_pen_downs and pen_downs, and no dispute is recorded. Families: uji (pen data, Spain), omniglot (pen data, online crowd), pendigits (pen data, Turkey, digits, start and direction only), edu-arrows (school-model font, start and first direction only). A Cyrillic letter drawn exactly like a Latin letter or digit borrows that shape twin's uji, pendigits and edu-arrows evidence; this is marked ready_basis shape-twin.",
+  "agreement_thresholds": "A pen dataset agrees on the start when 60% or more of its samples start in an accepted vertical zone and 60% or more first move in an accepted direction (and 50% or more in an accepted horizontal zone where one is given). It agrees on the count when its most common stroke count lies in the accepted range.",
+  "confidence": {"high": "ready", "medium": "ready_start only, or ready by shape twin", "low": "one source family, a recorded dispute, or no evidence"},
+  "caveat": "No ministry document, national curriculum or commercial handwriting programme could be opened from this network. The pen data shows what adults do; edu-arrows is a type designer's rendering of the Victorian school model. Treat every ready flag as provisional until a school source is read."
+ },
+ "sources": [
+  {"id": "uji", "title": "UJIpenchars (version 1): 11 writers at Universitat Jaume I, Spain, Tablet PC, 2 samples each of a-z, A-Z, 0-9 (1,364 samples); statistics computed for this research", "url": "https://github.com/trishaapv/stroke-based_handwriting_recognition/tree/main/data", "licence": "Copy in a GitHub repository without a licence file; the UCI page (doi 10.24432/C5FG8S for version 2; licence reported as CC BY 4.0 in a search snippet) could not be opened. Used for measurement only, nothing copied."},
+  {"id": "omniglot", "title": "Omniglot stroke data (Lake, Salakhutdinov, Tenenbaum 2015): 20 online crowd workers per character, drawn in a browser; Latin small letters and Cyrillic small print letters; statistics computed for this research", "url": "https://github.com/brendenlake/omniglot", "licence": "MIT. Used for measurement only, nothing copied. The writers copied a picture and were not asked to know the script."},
+  {"id": "pendigits", "title": "Pen-Based Recognition of Handwritten Digits (Alimoglu and Alpaydin 1997), training part, 7,494 digits each resampled to 8 points in writing order; statistics computed for this research", "url": "https://github.com/bschlief/pendigits", "licence": "Mirror with an empty licence file; UCI page not opened. Used for measurement only. It cannot show pen lifts."},
+  {"id": "edu-arrows", "title": "Edu AU VIC WA NT Arrows, a Google Fonts family by Tina Anderson and Corey Anderson for the handwriting taught in Victoria, Western Australia and the Northern Territory: each glyph carries a start dot and one arrow; read from a render", "url": "https://github.com/google/fonts/tree/main/ofl/eduauvicwantarrows", "licence": "SIL Open Font License 1.1. It shows the first stroke only. Its arrows on 0, 5 and 7 contradict both pen datasets."},
+  {"id": "playwrite", "title": "TypeTogether Playwrite: README and sources/data/models-all.csv, the per-country choice of letter variants that came out of the Primarium research", "url": "https://github.com/TypeTogether/Playwrite", "licence": "SIL Open Font License 1.1. Used for the allograph and cursive tables."},
+  {"id": "wikipedia", "title": "Wikipedia: Regional handwriting variation, Russian cursive, Cursive, D'Nealian, Zaner-Bloser (teaching script), fr: Écriture cursive, ru: Русское рукописное письмо", "url": "https://en.wikipedia.org/wiki/Regional_handwriting_variation", "licence": "CC BY-SA 4.0. Most of the regional claims carry no citation there."},
+  {"id": "background", "title": "The researcher's background knowledge of school programmes (Zaner-Bloser, Handwriting Without Tears, UK letter families, Russian copybooks), not checked against an opened source", "url": "", "licence": ""}
+ ],
+ "rules": [
+  "Strokes run from top to bottom and from left to right. Vertical strokes are pulled down, bars are drawn rightward.",
+  "Round shapes turn anticlockwise from the top (c o a d g q e 0 6 9 and the Cyrillic с о е ф); bowls that hang on a stem already drawn turn clockwise (b p B D P R and в р; for ь ы ъ the one source is split).",
+  "A letter with a stem and a bowl on its right starts with the stem (b h k m n p r); a letter with a bowl and a stem on its right starts with the bowl (a d g q).",
+  "Bars, dots and accents come after the body: the bar of f and t, the dot of i and j, the two dots of ё, accents and the tilde.",
+  "A retrace may always be replaced by a lift, and the other way round: the same order with one more or one fewer pen-down is the same ductus."
+ ],
+ "letters": {
+  "latn.a": {
+   "glyph": "a",
+   "forms": {
+    "print": {
+     "pen_downs": 1,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.85,0.15],[0.5,0],[0.1,0.3],[0.1,0.7],[0.45,1],[0.85,0.75],[0.9,0],[0.9,1]], "words": "start at the top right of the bowl -> anticlockwise round the bowl -> up to the top right -> straight down the stem"}
+     ],
+     "start": {"vertical": "top|mid", "horizontal": "right|centre", "first_move": "left|down-left"},
+     "evidence": [
+      {"source": "uji", "about": "this glyph", "measured": "n=22; strokes: 1 100%; start: top 73%, mid 18% / centre 73%, left 14%; first move: down-left 55%, left 32%, right 9%; main turn: anticlockwise 100%", "agrees_start": true, "agrees_count": true},
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 2 50%, 1 40%, 3 5%; start: top 80%, mid 20% / right 95%, centre 5%; first move: left 60%, down-left 20%, down 15%; main turn: anticlockwise 60%, none 40%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "this glyph", "measured": "start: top / right; first move: left", "agrees_start": true}
+     ],
+     "sources": ["uji", "omniglot", "edu-arrows"],
+     "variants": ["two-storey a of print type (NotoSans): hook from the top left over and down the stem, then the bowl", "ball-and-stick: bowl, lift, stem (half of the Omniglot writers)"],
+     "ready_start": true,
+     "ready": true,
+     "confidence": "high"
+    }
+   }
+  },
+  "latn.b": {
+   "glyph": "b",
+   "forms": {
+    "print": {
+     "pen_downs": 1,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.1,0],[0.1,1],[0.1,0.6],[0.5,0.42],[0.9,0.7],[0.5,1],[0.1,0.9]], "words": "start at the top -> straight down to the line -> back up to half height -> clockwise round the bowl"}
+     ],
+     "start": {"vertical": "top", "horizontal": "left|centre", "first_move": "down"},
+     "evidence": [
+      {"source": "uji", "about": "this glyph", "measured": "n=22; strokes: 1 100%; start: top 64%, bottom 27% / left 77%, centre 23%; first move: down 64%, up-right 32%, up 5%; main turn: anticlockwise 45%, clockwise 32%", "agrees_start": true, "agrees_count": true},
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 2 85%, 1 10%, 3 5%; start: top 90%, mid 10% / left 90%, centre 5%; first move: down 90%, down-left 5%, left 5%; main turn: clockwise 85%, anticlockwise 10%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "this glyph", "measured": "start: top / left; first move: down", "agrees_start": true}
+     ],
+     "sources": ["uji", "omniglot", "edu-arrows"],
+     "variants": ["stem, lift, bowl (85% of the Omniglot writers)", "cursive b that starts on the line with an upstroke (a quarter of the UJI writers)", "open b without a closed bowl (Victorian model)"],
+     "ready_start": true,
+     "ready": true,
+     "confidence": "high"
+    }
+   }
+  },
+  "latn.c": {
+   "glyph": "c",
+   "forms": {
+    "print": {
+     "pen_downs": 1,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 1],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.9,0.2],[0.5,0],[0.05,0.5],[0.5,1],[0.95,0.8]], "words": "start at the top right (about 2 o'clock) -> anticlockwise over the top -> down the left -> round the bottom -> stop at the lower right"}
+     ],
+     "start": {"vertical": "top", "horizontal": "right|centre", "first_move": "left|down-left"},
+     "evidence": [
+      {"source": "uji", "about": "this glyph", "measured": "n=22; strokes: 1 100%; start: top 91%, mid 9% / right 73%, centre 23%; first move: left 82%, down-left 9%, up-right 9%; main turn: anticlockwise 95%, none 5%", "agrees_start": true, "agrees_count": true},
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 1 95%, 2 5%; start: top 100% / right 80%, centre 15%; first move: left 85%, down-left 15%; main turn: anticlockwise 95%, none 5%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "this glyph", "measured": "start: top / right; first move: left", "agrees_start": true}
+     ],
+     "sources": ["uji", "omniglot", "edu-arrows"],
+     "ready_start": true,
+     "ready": true,
+     "confidence": "high"
+    }
+   }
+  },
+  "latn.d": {
+   "glyph": "d",
+   "forms": {
+    "print": {
+     "pen_downs": 1,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.75,0.5],[0.45,0.4],[0.08,0.7],[0.45,1],[0.8,0.85],[0.88,0],[0.88,1]], "words": "start at the top of the bowl, at half height -> anticlockwise round the bowl -> up to the full height -> straight down the stem"}
+     ],
+     "start": {"vertical": "mid", "horizontal": "right|centre", "first_move": "left|down-left|down"},
+     "evidence": [
+      {"source": "uji", "about": "this glyph", "measured": "n=22; strokes: 1 91%, 2 9%; start: mid 86%, top 9% / centre 68%, right 23%; first move: down 50%, down-left 36%, left 5%; main turn: anticlockwise 100%", "agrees_start": true, "agrees_count": true},
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 2 45%, 1 30%, 3 25%; start: mid 70%, top 30% / right 85%, centre 10%; first move: down 35%, left 35%, down-left 25%; main turn: anticlockwise 85%, none 15%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "this glyph", "measured": "start: mid / right; first move: left", "agrees_start": true}
+     ],
+     "sources": ["uji", "omniglot", "edu-arrows"],
+     "variants": ["bowl, lift, stem from the top"],
+     "note": "Never stem first: that is the b/d reversal the schools warn about (background).",
+     "ready_start": true,
+     "ready": true,
+     "confidence": "high"
+    }
+   }
+  },
+  "latn.e": {
+   "glyph": "e",
+   "forms": {
+    "print": {
+     "pen_downs": 1,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 1],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.08,0.5],[0.92,0.5],[0.75,0.1],[0.45,0],[0.08,0.5],[0.45,1],[0.92,0.8]], "words": "start in the middle at the left -> straight across to the right -> anticlockwise up and over the top -> down the left -> round the bottom -> stop at the lower right"}
+     ],
+     "start": {"vertical": "mid", "horizontal": "left", "first_move": "right|up-right"},
+     "evidence": [
+      {"source": "uji", "about": "this glyph", "measured": "n=22; strokes: 1 100%; start: mid 91%, bottom 9% / left 95%, centre 5%; first move: up-right 59%, right 41%; main turn: anticlockwise 100%", "agrees_start": true, "agrees_count": true},
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 1 90%, 2 10%; start: mid 100% / left 100%; first move: right 90%, up-right 10%; main turn: anticlockwise 100%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "this glyph", "measured": "start: mid / left; first move: right", "agrees_start": true}
+     ],
+     "sources": ["uji", "omniglot", "edu-arrows"],
+     "ready_start": true,
+     "ready": true,
+     "confidence": "high"
+    }
+   }
+  },
+  "latn.f": {
+   "glyph": "f",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "min_pen_downs": 2,
+     "accepted_pen_downs": [2, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.9,0.1],[0.6,0],[0.4,0.2],[0.4,1]], "words": "start at the top right of the hook -> curve left over the top -> straight down"},
+      {"kind": "late", "waypoints": [[0.05,0.4],[0.85,0.4]], "words": "lift -> bar from left to right"}
+     ],
+     "start": {"vertical": "top", "horizontal": "right|centre", "first_move": "left|down-left|down"},
+     "evidence": [
+      {"source": "uji", "about": "this glyph", "measured": "n=22; strokes: 1 64%, 2 36%; start: mid 68%, top 32% / left 36%, centre 27%; first move: up-right 45%, down 27%, up 18%; main turn: none 77%, anticlockwise 14%", "agrees_start": false, "agrees_count": false},
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 2 85%, 3 15%; start: top 80%, bottom 20% / right 70%, centre 20%; first move: left 55%, up 20%, down 10%; main turn: none 80%, anticlockwise 10%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "this glyph", "measured": "start: top / right; first move: left", "agrees_start": true}
+     ],
+     "sources": ["uji", "omniglot", "edu-arrows"],
+     "variants": ["cursive f with a loop, started from the line (most UJI writers)"],
+     "ready_start": true,
+     "ready": false,
+     "confidence": "medium"
+    }
+   }
+  },
+  "latn.g": {
+   "glyph": "g",
+   "forms": {
+    "print": {
+     "pen_downs": 1,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.85,0.12],[0.5,0],[0.1,0.3],[0.45,0.62],[0.85,0.45],[0.88,0],[0.88,0.8],[0.5,1],[0.12,0.88]], "words": "start at the top right of the bowl -> anticlockwise round the bowl -> up to the top right -> straight down below the line -> hook to the left"}
+     ],
+     "start": {"vertical": "top", "horizontal": "right|centre", "first_move": "left|down-left|down"},
+     "evidence": [
+      {"source": "uji", "about": "this glyph", "measured": "n=22; strokes: 1 86%, 2 14%; start: top 91%, mid 9% / right 55%, centre 18%; first move: down-left 27%, down 23%, left 14%; main turn: none 64%, anticlockwise 36%", "agrees_start": true, "agrees_count": true},
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 1 55%, 2 35%, 3 5%; start: top 95%, mid 5% / right 90%, centre 10%; first move: down-left 50%, down 30%, left 15%; main turn: anticlockwise 55%, none 40%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "this glyph", "measured": "start: top / right; first move: left", "agrees_start": true}
+     ],
+     "sources": ["uji", "omniglot", "edu-arrows"],
+     "variants": ["looptail g of print type (two bowls): read it, do not write it", "descender closed into a loop (cursive)", "straight descender without a hook (Wikipedia: Polish hands)"],
+     "ready_start": true,
+     "ready": true,
+     "confidence": "high"
+    }
+   }
+  },
+  "latn.h": {
+   "glyph": "h",
+   "forms": {
+    "print": {
+     "pen_downs": 1,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.1,0],[0.1,1],[0.1,0.65],[0.5,0.45],[0.9,0.65],[0.9,1]], "words": "start at the top -> straight down -> back up to half height -> over the arch -> straight down"}
+     ],
+     "start": {"vertical": "top", "horizontal": "left|centre", "first_move": "down"},
+     "evidence": [
+      {"source": "uji", "about": "this glyph", "measured": "n=22; strokes: 1 100%; start: top 82%, bottom 14% / left 73%, centre 23%; first move: down 82%, up 9%, up-right 9%; main turn: none 68%, anticlockwise 32%", "agrees_start": true, "agrees_count": true},
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 2 70%, 1 25%, 3 5%; start: top 95%, bottom 5% / left 100%; first move: down 95%, up 5%; main turn: none 85%, clockwise 15%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "this glyph", "measured": "start: top / left; first move: down", "agrees_start": true}
+     ],
+     "sources": ["uji", "omniglot", "edu-arrows"],
+     "variants": ["stem, lift, arch (70% of the Omniglot writers)"],
+     "ready_start": true,
+     "ready": true,
+     "confidence": "high"
+    }
+   }
+  },
+  "latn.i": {
+   "glyph": "i",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "min_pen_downs": 2,
+     "accepted_pen_downs": [2, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.5,0.3],[0.5,1]], "words": "start at the top of the stem -> straight down"},
+      {"kind": "dot", "waypoints": [[0.5,0.05]], "words": "lift -> dot above, last"}
+     ],
+     "start": {"vertical": "mid|top", "first_move": "down"},
+     "evidence": [
+      {"source": "uji", "about": "this glyph", "measured": "n=22; strokes: 2 82%, 1 14%, 3 5%; start: mid 45%, bottom 36% / left 50%, - 27%; first move: up-right 41%, down 27%, down-left 14%; main turn: anticlockwise 55%, none 45%", "agrees_start": false, "agrees_count": true},
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 2 75%, 3 10%, 4 10%; start: mid 70%, top 25% / - 100%; first move: down 95%, up 5%; main turn: none 90%, anticlockwise 10%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "this glyph", "measured": "start: mid / centre; first move: down", "agrees_start": true}
+     ],
+     "sources": ["uji", "omniglot", "edu-arrows"],
+     "variants": ["with an upstroke in and a flick out (joined hands; most UJI writers)"],
+     "ready_start": true,
+     "ready": true,
+     "confidence": "high"
+    }
+   }
+  },
+  "latn.j": {
+   "glyph": "j",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "min_pen_downs": 2,
+     "accepted_pen_downs": [2, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.6,0.3],[0.6,0.85],[0.35,1],[0.1,0.9]], "words": "start at the top of the stem -> straight down below the line -> hook to the left"},
+      {"kind": "dot", "waypoints": [[0.6,0.05]], "words": "lift -> dot above, last"}
+     ],
+     "start": {"vertical": "mid|top", "first_move": "down"},
+     "evidence": [
+      {"source": "uji", "about": "this glyph", "measured": "n=22; strokes: 2 95%, 1 5%; start: mid 77%, top 23% / - 41%, centre 27%; first move: down 73%, up-right 18%, down-left 5%; main turn: clockwise 68%, none 32%", "agrees_start": true, "agrees_count": true},
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 2 95%, 5 5%; start: top 80%, mid 20% / right 65%, - 35%; first move: down 90%, up-left 10%; main turn: clockwise 55%, none 40%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "this glyph", "measured": "start: mid / centre; first move: down", "agrees_start": true}
+     ],
+     "sources": ["uji", "omniglot", "edu-arrows"],
+     "ready_start": true,
+     "ready": true,
+     "confidence": "high"
+    }
+   }
+  },
+  "latn.k": {
+   "glyph": "k",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "min_pen_downs": 2,
+     "accepted_pen_downs": [2, 3],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.1,0],[0.1,1]], "words": "start at the top -> straight down"},
+      {"kind": "body", "waypoints": [[0.85,0.4],[0.12,0.7],[0.9,1]], "words": "lift -> from the right at mid height slant in to the stem -> slant out to the bottom right"}
+     ],
+     "start": {"vertical": "top", "horizontal": "left|centre", "first_move": "down"},
+     "evidence": [
+      {"source": "uji", "about": "this glyph", "measured": "n=22; strokes: 2 59%, 1 23%, 3 18%; start: top 100% / left 68%, centre 23%; first move: down 91%, down-left 9%; main turn: none 55%, anticlockwise 41%", "agrees_start": true, "agrees_count": true},
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 2 55%, 3 30%, 4 15%; start: top 95%, bottom 5% / left 100%; first move: down 90%, down-right 5%, up 5%; main turn: none 95%, anticlockwise 5%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "this glyph", "measured": "start: top / left; first move: down", "agrees_start": true}
+     ],
+     "sources": ["uji", "omniglot", "edu-arrows"],
+     "variants": ["arm and leg as two separate strokes (3 strokes)", "one stroke with a small loop at the stem (Victorian model, Playwrite k.ful)"],
+     "ready_start": true,
+     "ready": true,
+     "confidence": "high"
+    }
+   }
+  },
+  "latn.l": {
+   "glyph": "l",
+   "forms": {
+    "print": {
+     "pen_downs": 1,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 1],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.5,0],[0.5,1]], "words": "start at the top -> straight down"}
+     ],
+     "start": {"vertical": "top", "first_move": "down"},
+     "evidence": [
+      {"source": "uji", "about": "this glyph", "measured": "n=22; strokes: 1 100%; start: bottom 77%, mid 14% / left 86%, - 9%; first move: up-right 86%, up 14%; main turn: anticlockwise 91%, none 9%", "agrees_start": false, "agrees_count": true},
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 1 100%; start: top 95%, bottom 5% / - 100%; first move: down 95%, up 5%; main turn: none 95%, clockwise 5%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "this glyph", "measured": "start: top / left; first move: down", "agrees_start": true}
+     ],
+     "sources": ["uji", "omniglot", "edu-arrows"],
+     "variants": ["cursive loop l started from the line (77% of the UJI writers)", "with a flick to the right at the foot"],
+     "ready_start": true,
+     "ready": true,
+     "confidence": "high"
+    }
+   }
+  },
+  "latn.m": {
+   "glyph": "m",
+   "forms": {
+    "print": {
+     "pen_downs": 1,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 3],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.05,0],[0.05,1],[0.05,0.3],[0.28,0],[0.5,0.3],[0.5,1],[0.5,0.3],[0.72,0],[0.95,0.3],[0.95,1]], "words": "start at the top left -> straight down -> back up -> over the first arch and down -> back up -> over the second arch and down"}
+     ],
+     "start": {"vertical": "top", "horizontal": "left", "first_move": "down"},
+     "evidence": [
+      {"source": "uji", "about": "this glyph", "measured": "n=22; strokes: 1 100%; start: top 64%, bottom 18% / left 100%; first move: down 41%, right 23%, up-right 18%; main turn: none 77%, clockwise 18%", "agrees_start": false, "agrees_count": true},
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 1 35%, 2 35%, 3 20%; start: top 95%, bottom 5% / left 100%; first move: down 95%, up 5%; main turn: clockwise 55%, none 45%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "this glyph", "measured": "start: top / left; first move: down", "agrees_start": true}
+     ],
+     "sources": ["uji", "omniglot", "edu-arrows"],
+     "variants": ["each arch as its own stroke"],
+     "ready_start": true,
+     "ready": true,
+     "confidence": "high"
+    }
+   }
+  },
+  "latn.n": {
+   "glyph": "n",
+   "forms": {
+    "print": {
+     "pen_downs": 1,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.1,0],[0.1,1],[0.1,0.3],[0.5,0],[0.9,0.3],[0.9,1]], "words": "start at the top left -> straight down -> back up -> over the arch -> straight down"}
+     ],
+     "start": {"vertical": "top", "horizontal": "left", "first_move": "down"},
+     "evidence": [
+      {"source": "uji", "about": "this glyph", "measured": "n=22; strokes: 1 100%; start: top 73%, bottom 23% / left 95%, centre 5%; first move: down 68%, up-right 18%, down-right 5%; main turn: none 86%, anticlockwise 9%", "agrees_start": true, "agrees_count": true},
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 2 65%, 1 30%, 3 5%; start: top 100% / left 100%; first move: down 100%; main turn: none 65%, clockwise 35%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "this glyph", "measured": "start: top / left; first move: down", "agrees_start": true}
+     ],
+     "sources": ["uji", "omniglot", "edu-arrows"],
+     "variants": ["stem, lift, arch (65% of the Omniglot writers)"],
+     "ready_start": true,
+     "ready": true,
+     "confidence": "high"
+    }
+   }
+  },
+  "latn.o": {
+   "glyph": "o",
+   "forms": {
+    "print": {
+     "pen_downs": 1,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 1],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.6,0.02],[0.3,0.08],[0.05,0.5],[0.5,1],[0.95,0.5],[0.6,0.02]], "words": "start at the top (12 to 2 o'clock) -> anticlockwise all the way round -> close at the start"}
+     ],
+     "start": {"vertical": "top|mid", "first_move": "left|down-left|down"},
+     "evidence": [
+      {"source": "uji", "about": "this glyph", "measured": "n=22; strokes: 1 100%; start: mid 50%, top 50% / left 50%, centre 32%; first move: down 45%, down-left 36%, left 14%; main turn: anticlockwise 100%", "agrees_start": true, "agrees_count": true},
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 1 95%, 2 5%; start: top 100% / centre 50%, right 35%; first move: down-left 45%, down 25%, left 25%; main turn: anticlockwise 95%, clockwise 5%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "this glyph", "measured": "start: top / right; first move: left", "agrees_start": true}
+     ],
+     "sources": ["uji", "omniglot", "edu-arrows"],
+     "note": "Where on the top the pen starts varies (half of the UJI writers start on the left side); the direction does not.",
+     "ready_start": true,
+     "ready": true,
+     "confidence": "high"
+    }
+   }
+  },
+  "latn.p": {
+   "glyph": "p",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.1,0],[0.1,1]], "words": "start at the top left -> straight down below the line", "may_merge_with_next": true},
+      {"kind": "body", "waypoints": [[0.1,0.12],[0.5,0],[0.9,0.28],[0.5,0.58],[0.1,0.48]], "words": "back up the stem (retrace, or lift) -> clockwise round the bowl -> close on the stem"}
+     ],
+     "start": {"vertical": "top", "horizontal": "left|centre", "first_move": "down"},
+     "evidence": [
+      {"source": "uji", "about": "this glyph", "measured": "n=22; strokes: 1 73%, 2 27%; start: top 68%, mid 32% / left 73%, centre 27%; first move: down 86%, up-right 9%, down-left 5%; main turn: clockwise 64%, none 27%", "agrees_start": true, "agrees_count": true},
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 2 80%, 1 10%, 3 10%; start: top 95%, bottom 5% / left 95%, centre 5%; first move: down 90%, down-left 5%, up 5%; main turn: clockwise 90%, anticlockwise 5%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "this glyph", "measured": "start: top / left; first move: down", "agrees_start": true}
+     ],
+     "sources": ["uji", "omniglot", "edu-arrows"],
+     "variants": ["stem, lift, bowl (80% of the Omniglot writers)", "French hands: stem starts above the bowl (Wikipedia)"],
+     "ready_start": true,
+     "ready": true,
+     "confidence": "high"
+    }
+   }
+  },
+  "latn.q": {
+   "glyph": "q",
+   "forms": {
+    "print": {
+     "pen_downs": 1,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.85,0.1],[0.5,0],[0.1,0.28],[0.5,0.55],[0.85,0.4],[0.88,0],[0.88,1]], "words": "start at the top right of the bowl -> anticlockwise round the bowl -> up to the top right -> straight down below the line"}
+     ],
+     "start": {"vertical": "top", "horizontal": "right|centre", "first_move": "left|down-left|down"},
+     "evidence": [
+      {"source": "uji", "about": "this glyph", "measured": "n=22; strokes: 2 73%, 1 27%; start: top 100% / centre 41%, right 41%; first move: down-left 50%, left 14%, down 9%; main turn: anticlockwise 95%, none 5%", "agrees_start": true, "agrees_count": true},
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 2 70%, 1 25%, 3 5%; start: top 100% / right 80%, centre 20%; first move: left 60%, down-left 25%, down 15%; main turn: anticlockwise 85%, none 15%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "this glyph", "measured": "start: top / right; first move: left", "agrees_start": true}
+     ],
+     "sources": ["uji", "omniglot", "edu-arrows"],
+     "variants": ["tail flicked up to the right (North America, New Zealand)", "a short bar across the descender (73% of the Spanish UJI writers used a second stroke)"],
+     "ready_start": true,
+     "ready": true,
+     "confidence": "high"
+    }
+   }
+  },
+  "latn.r": {
+   "glyph": "r",
+   "forms": {
+    "print": {
+     "pen_downs": 1,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.15,0],[0.15,1],[0.15,0.35],[0.5,0.05],[0.9,0.15]], "words": "start at the top left -> straight down -> back up -> short arch to the right"}
+     ],
+     "start": {"vertical": "top", "horizontal": "left", "first_move": "down"},
+     "evidence": [
+      {"source": "uji", "about": "this glyph", "measured": "n=22; strokes: 1 91%, 2 9%; start: top 77%, mid 14% / left 91%, centre 9%; first move: down 86%, up 9%, down-right 5%; main turn: none 77%, clockwise 18%", "agrees_start": true, "agrees_count": true},
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 2 65%, 1 25%, 3 5%; start: top 100% / left 100%; first move: down 100%; main turn: none 95%, clockwise 5%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "this glyph", "measured": "start: top / left; first move: down", "agrees_start": true}
+     ],
+     "sources": ["uji", "omniglot", "edu-arrows"],
+     "variants": ["stem, lift, arm (65% of the Omniglot writers)"],
+     "ready_start": true,
+     "ready": true,
+     "confidence": "high"
+    }
+   }
+  },
+  "latn.s": {
+   "glyph": "s",
+   "forms": {
+    "print": {
+     "pen_downs": 1,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 1],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.88,0.15],[0.5,0],[0.15,0.25],[0.5,0.5],[0.85,0.75],[0.5,1],[0.1,0.85]], "words": "start at the top right -> curve left over the top -> swing right through the middle -> round the bottom to the left"}
+     ],
+     "start": {"vertical": "top", "horizontal": "right|centre", "first_move": "left|down-left"},
+     "evidence": [
+      {"source": "uji", "about": "this glyph", "measured": "n=22; strokes: 1 100%; start: top 86%, mid 14% / right 77%, left 18%; first move: left 68%, down-left 14%, up-right 14%; main turn: none 86%, clockwise 9%", "agrees_start": true, "agrees_count": true},
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 1 90%, 2 10%; start: top 95%, mid 5% / right 95%, centre 5%; first move: left 85%, down-left 10%, up-left 5%; main turn: none 100%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "this glyph", "measured": "start: top / right; first move: left", "agrees_start": true}
+     ],
+     "sources": ["uji", "omniglot", "edu-arrows"],
+     "ready_start": true,
+     "ready": true,
+     "confidence": "high"
+    }
+   }
+  },
+  "latn.t": {
+   "glyph": "t",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "min_pen_downs": 2,
+     "accepted_pen_downs": [2, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.45,0],[0.45,0.85],[0.65,1],[0.9,0.92]], "words": "start at the top -> straight down -> small curve to the right at the foot"},
+      {"kind": "late", "waypoints": [[0.05,0.33],[0.85,0.33]], "words": "lift -> bar from left to right, last"}
+     ],
+     "start": {"vertical": "top", "first_move": "down|down-left"},
+     "evidence": [
+      {"source": "uji", "about": "this glyph", "measured": "n=22; strokes: 2 91%, 1 9%; start: top 82%, bottom 18% / centre 50%, left 27%; first move: down 50%, down-left 32%, up-right 18%; main turn: anticlockwise 59%, none 36%", "agrees_start": true, "agrees_count": true},
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 2 100%; start: top 95%, mid 5% / centre 80%, left 15%; first move: down 95%, right 5%; main turn: none 100%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "this glyph", "measured": "start: top / centre; first move: down", "agrees_start": true}
+     ],
+     "sources": ["uji", "omniglot", "edu-arrows"],
+     "variants": ["straight foot without a curve", "bar and stem in one stroke"],
+     "ready_start": true,
+     "ready": true,
+     "confidence": "high"
+    }
+   }
+  },
+  "latn.u": {
+   "glyph": "u",
+   "forms": {
+    "print": {
+     "pen_downs": 1,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.1,0],[0.1,0.7],[0.45,1],[0.88,0.7],[0.88,0],[0.88,1]], "words": "start at the top left -> down -> round the bottom -> up to the top right -> straight down"}
+     ],
+     "start": {"vertical": "top", "horizontal": "left", "first_move": "down"},
+     "evidence": [
+      {"source": "uji", "about": "this glyph", "measured": "n=22; strokes: 1 100%; start: top 64%, bottom 32% / left 100%; first move: down 64%, up-right 32%, up 5%; main turn: anticlockwise 82%, none 14%", "agrees_start": true, "agrees_count": true},
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 1 90%, 2 5%, 8 5%; start: top 95%, mid 5% / left 100%; first move: down 100%; main turn: anticlockwise 70%, none 30%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "this glyph", "measured": "start: top / left; first move: down", "agrees_start": true}
+     ],
+     "sources": ["uji", "omniglot", "edu-arrows"],
+     "variants": ["without the final stem (a plain cup)"],
+     "ready_start": true,
+     "ready": true,
+     "confidence": "high"
+    }
+   }
+  },
+  "latn.v": {
+   "glyph": "v",
+   "forms": {
+    "print": {
+     "pen_downs": 1,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.05,0],[0.5,1],[0.95,0]], "words": "start at the top left -> slant down to the bottom -> slant up to the top right, no lift"}
+     ],
+     "start": {"vertical": "top", "horizontal": "left", "first_move": "down|down-right"},
+     "evidence": [
+      {"source": "uji", "about": "this glyph", "measured": "n=22; strokes: 1 100%; start: top 64%, mid 23% / left 100%; first move: down 68%, down-right 9%, up 9%; main turn: anticlockwise 55%, none 45%", "agrees_start": true, "agrees_count": true},
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 1 75%, 2 25%; start: top 90%, mid 10% / left 95%, right 5%; first move: down-right 50%, down 45%, down-left 5%; main turn: none 100%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "this glyph", "measured": "start: top / left; first move: down", "agrees_start": true}
+     ],
+     "sources": ["uji", "omniglot", "edu-arrows"],
+     "ready_start": true,
+     "ready": true,
+     "confidence": "high"
+    }
+   }
+  },
+  "latn.w": {
+   "glyph": "w",
+   "forms": {
+    "print": {
+     "pen_downs": 1,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.03,0],[0.27,1],[0.5,0.1],[0.73,1],[0.97,0]], "words": "start at the top left -> down, up, down, up, no lift"}
+     ],
+     "start": {"vertical": "top|mid", "horizontal": "left", "first_move": "down|down-right"},
+     "evidence": [
+      {"source": "uji", "about": "this glyph", "measured": "n=22; strokes: 1 82%, 2 18%; start: top 55%, mid 36% / left 100%; first move: down 77%, down-right 14%, up-right 9%; main turn: anticlockwise 59%, none 36%", "agrees_start": true, "agrees_count": true},
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 1 70%, 2 15%, 4 10%; start: top 95%, mid 5% / left 95%, right 5%; first move: down 60%, down-right 30%, down-left 5%; main turn: none 70%, anticlockwise 30%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "this glyph", "measured": "start: top / left; first move: down", "agrees_start": true}
+     ],
+     "sources": ["uji", "omniglot", "edu-arrows"],
+     "ready_start": true,
+     "ready": true,
+     "confidence": "high"
+    }
+   }
+  },
+  "latn.x": {
+   "glyph": "x",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "min_pen_downs": 2,
+     "accepted_pen_downs": [2, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.05,0],[0.95,1]], "words": "start at the top left -> slant down to the bottom right"},
+      {"kind": "body", "waypoints": [[0.95,0],[0.05,1]], "words": "lift -> start at the top right -> slant down to the bottom left"}
+     ],
+     "accepted_orders": [[1,0]],
+     "start": {"vertical": "top", "first_move": "down-right|down-left|down"},
+     "evidence": [
+      {"source": "uji", "about": "this glyph", "measured": "n=22; strokes: 2 100%; start: top 86%, bottom 9% / left 55%, right 45%; first move: down-right 32%, down 23%, down-left 23%; main turn: none 77%, anticlockwise 14%", "agrees_start": true, "agrees_count": true},
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 2 90%, 3 10%; start: top 100% / left 70%, right 30%; first move: down-right 65%, down-left 25%, down 10%; main turn: none 100%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "this glyph", "measured": "start: top / left; first move: down-right", "agrees_start": true}
+     ],
+     "sources": ["uji", "omniglot", "edu-arrows"],
+     "variants": ["curved cursive x in one stroke (Victorian model)"],
+     "note": "Which diagonal comes first is not settled: about 65% of Omniglot draw the left-to-right one first, UJI is split evenly. Accept both.",
+     "ready_start": true,
+     "ready": true,
+     "confidence": "high"
+    }
+   }
+  },
+  "latn.y": {
+   "glyph": "y",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.05,0],[0.5,0.6]], "words": "start at the top left -> slant down to the middle"},
+      {"kind": "body", "waypoints": [[0.95,0],[0.5,0.6],[0.15,1]], "words": "lift -> start at the top right -> slant down through the end of the first stroke to the bottom left"}
+     ],
+     "start": {"vertical": "top", "horizontal": "left", "first_move": "down|down-right"},
+     "evidence": [
+      {"source": "uji", "about": "this glyph", "measured": "n=22; strokes: 1 77%, 2 23%; start: top 95%, mid 5% / left 73%, - 14%; first move: down-right 45%, down 18%, right 18%; main turn: none 50%, clockwise 32%", "agrees_start": true, "agrees_count": true},
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 2 95%, 3 5%; start: top 100% / left 80%, right 15%; first move: down-right 60%, down 25%, right 10%; main turn: none 100%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "this glyph", "measured": "start: top / left; first move: down", "agrees_start": true}
+     ],
+     "sources": ["uji", "omniglot", "edu-arrows"],
+     "variants": ["u shape with a descender, one stroke (77% of the UJI writers; Victorian model)"],
+     "ready_start": true,
+     "ready": true,
+     "confidence": "high"
+    }
+   }
+  },
+  "latn.z": {
+   "glyph": "z",
+   "forms": {
+    "print": {
+     "pen_downs": 1,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 1],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.08,0],[0.92,0],[0.08,1],[0.92,1]], "words": "start at the top left -> right along the top -> slant down to the bottom left -> right along the bottom"}
+     ],
+     "start": {"vertical": "top", "horizontal": "left", "first_move": "right|down-right"},
+     "evidence": [
+      {"source": "uji", "about": "this glyph", "measured": "n=22; strokes: 2 82%, 1 18%; start: top 95%, mid 5% / left 91%, centre 9%; first move: right 73%, down-right 23%, up-right 5%; main turn: none 82%, anticlockwise 9%", "agrees_start": true, "agrees_count": false},
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 1 95%, 4 5%; start: top 100% / left 100%; first move: right 100%; main turn: none 100%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "this glyph", "measured": "start: top / left; first move: right", "agrees_start": true}
+     ],
+     "sources": ["uji", "omniglot", "edu-arrows"],
+     "variants": ["with a bar through the middle (82% of the Spanish UJI writers; Wikipedia: Italy, Germany, Spain)", "cursive z with a descender (France: Z with a loop, Wikipedia)"],
+     "ready_start": true,
+     "ready": false,
+     "confidence": "medium"
+    }
+   }
+  },
+  "latn.A": {
+   "glyph": "A",
+   "forms": {
+    "print": {
+     "pen_downs": 3,
+     "min_pen_downs": 2,
+     "accepted_pen_downs": [2, 3],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.5,0],[0.05,1]], "words": "start at the top -> slant down to the bottom left"},
+      {"kind": "body", "waypoints": [[0.5,0],[0.95,1]], "words": "lift -> back to the top -> slant down to the bottom right"},
+      {"kind": "late", "waypoints": [[0.22,0.65],[0.78,0.65]], "words": "lift -> bar from left to right"}
+     ],
+     "start": {"vertical": "top", "first_move": "down-left|down"},
+     "evidence": [
+      {"source": "uji", "about": "this glyph", "measured": "n=22; strokes: 2 68%, 1 32%; start: bottom 50%, top 32% / left 64%, right 18%; first move: up 41%, down 32%, down-left 14%; main turn: none 59%, clockwise 32%", "agrees_start": false, "agrees_count": true},
+      {"source": "edu-arrows", "about": "this glyph", "measured": "start: top / centre; first move: down-left", "agrees_start": true}
+     ],
+     "sources": ["uji", "edu-arrows"],
+     "variants": ["bottom left -> up to the top -> down to the bottom right, one stroke, then the bar"],
+     "dispute": "Half of the UJI writers start at the bottom left and draw up and down in one stroke; the Victorian font starts at the top.",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "latn.B": {
+   "glyph": "B",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.1,0],[0.1,1]], "words": "start at the top left -> straight down", "may_merge_with_next": true},
+      {"kind": "body", "waypoints": [[0.1,0],[0.6,0],[0.85,0.25],[0.6,0.5],[0.1,0.5],[0.65,0.5],[0.9,0.75],[0.6,1],[0.1,1]], "words": "back to the top (lift, or retrace the stem) -> clockwise round the upper bowl to the middle of the stem -> clockwise round the lower bowl to the foot"}
+     ],
+     "start": {"vertical": "top", "horizontal": "left|centre", "first_move": "down"},
+     "evidence": [
+      {"source": "uji", "about": "this glyph", "measured": "n=22; strokes: 1 73%, 2 27%; start: top 86%, mid 14% / left 82%, centre 18%; first move: down 95%, down-left 5%; main turn: clockwise 73%, none 18%", "agrees_start": true, "agrees_count": true},
+      {"source": "omniglot", "about": "the small print letter в, same shape", "measured": "n=20; strokes: 2 75%, 1 10%, 4 5%; start: top 95%, bottom 5% / left 100%; first move: down 95%, up 5%; main turn: clockwise 80%, none 15%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "this glyph", "measured": "start: top / left; first move: down", "agrees_start": true}
+     ],
+     "sources": ["uji", "omniglot", "edu-arrows"],
+     "ready_start": true,
+     "ready": true,
+     "confidence": "high"
+    }
+   }
+  },
+  "latn.C": {
+   "glyph": "C",
+   "forms": {
+    "print": {
+     "pen_downs": 1,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 1],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.9,0.2],[0.5,0],[0.05,0.5],[0.5,1],[0.95,0.8]], "words": "start at the top right (about 2 o'clock) -> anticlockwise over the top -> down the left -> round the bottom -> stop at the lower right"}
+     ],
+     "start": {"vertical": "top", "horizontal": "right|centre", "first_move": "left|down-left"},
+     "evidence": [
+      {"source": "uji", "about": "this glyph", "measured": "n=22; strokes: 1 100%; start: top 95%, mid 5% / right 86%, left 9%; first move: left 68%, down-left 23%, right 9%; main turn: anticlockwise 86%, none 14%", "agrees_start": true, "agrees_count": true},
+      {"source": "omniglot", "about": "the small print letter с, same shape", "measured": "n=20; strokes: 1 95%, 3 5%; start: top 90%, mid 10% / right 95%, centre 5%; first move: left 75%, down-left 15%, up-left 10%; main turn: anticlockwise 100%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "this glyph", "measured": "start: top / right; first move: left", "agrees_start": true}
+     ],
+     "sources": ["uji", "omniglot", "edu-arrows"],
+     "ready_start": true,
+     "ready": true,
+     "confidence": "high"
+    }
+   }
+  },
+  "latn.D": {
+   "glyph": "D",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.1,0],[0.1,1]], "words": "start at the top left -> straight down", "may_merge_with_next": true},
+      {"kind": "body", "waypoints": [[0.1,0],[0.6,0],[0.92,0.5],[0.6,1],[0.1,1]], "words": "back to the top (lift, or retrace) -> clockwise round to the foot of the stem"}
+     ],
+     "start": {"vertical": "top", "horizontal": "left|centre", "first_move": "down"},
+     "evidence": [
+      {"source": "uji", "about": "this glyph", "measured": "n=22; strokes: 1 68%, 2 32%; start: top 95%, mid 5% / left 68%, centre 27%; first move: down 95%, down-left 5%; main turn: clockwise 59%, none 23%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "this glyph", "measured": "start: top / left; first move: down", "agrees_start": true}
+     ],
+     "sources": ["uji", "edu-arrows"],
+     "ready_start": true,
+     "ready": false,
+     "confidence": "medium"
+    }
+   }
+  },
+  "latn.E": {
+   "glyph": "E",
+   "forms": {
+    "print": {
+     "pen_downs": 4,
+     "min_pen_downs": 3,
+     "accepted_pen_downs": [3, 4],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.12,0],[0.12,1]], "words": "start at the top left -> straight down"},
+      {"kind": "body", "waypoints": [[0.12,0],[0.88,0]], "words": "lift -> top bar from left to right"},
+      {"kind": "body", "waypoints": [[0.12,0.5],[0.75,0.5]], "words": "lift -> middle bar from left to right"},
+      {"kind": "body", "waypoints": [[0.12,1],[0.88,1]], "words": "lift -> bottom bar from left to right"}
+     ],
+     "start": {"vertical": "top", "horizontal": "left|centre", "first_move": "down"},
+     "evidence": [
+      {"source": "uji", "about": "this glyph", "measured": "n=22; strokes: 3 73%, 1 27%; start: top 86%, mid 14% / left 68%, centre 23%; first move: down 73%, down-left 14%, right 9%; main turn: anticlockwise 50%, none 45%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "this glyph", "measured": "start: top / left; first move: down", "agrees_start": true}
+     ],
+     "sources": ["uji", "edu-arrows"],
+     "variants": ["stem and bottom bar in one stroke (an L), then the other bars"],
+     "note": "The order of the three bars differs: UJI writers mostly draw stem and bottom bar as one L, then middle, then top. Show one order, reward none.",
+     "ready_start": true,
+     "ready": false,
+     "confidence": "medium"
+    }
+   }
+  },
+  "latn.F": {
+   "glyph": "F",
+   "forms": {
+    "print": {
+     "pen_downs": 3,
+     "min_pen_downs": 2,
+     "accepted_pen_downs": [2, 3],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.12,0],[0.12,1]], "words": "start at the top left -> straight down"},
+      {"kind": "body", "waypoints": [[0.12,0],[0.88,0]], "words": "lift -> top bar from left to right"},
+      {"kind": "body", "waypoints": [[0.12,0.5],[0.75,0.5]], "words": "lift -> middle bar from left to right"}
+     ],
+     "start": {"vertical": "top", "horizontal": "left|centre", "first_move": "down"},
+     "evidence": [
+      {"source": "uji", "about": "this glyph", "measured": "n=22; strokes: 3 50%, 2 41%, 1 9%; start: top 77%, mid 23% / left 82%, centre 18%; first move: down 86%, down-left 14%; main turn: none 73%, anticlockwise 18%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "this glyph", "measured": "start: top / left; first move: down", "agrees_start": true}
+     ],
+     "sources": ["uji", "edu-arrows"],
+     "variants": ["stem and top bar in one stroke"],
+     "ready_start": true,
+     "ready": false,
+     "confidence": "medium"
+    }
+   }
+  },
+  "latn.G": {
+   "glyph": "G",
+   "forms": {
+    "print": {
+     "pen_downs": 1,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.88,0.2],[0.5,0],[0.08,0.5],[0.5,1],[0.9,0.8],[0.9,0.55],[0.55,0.55]], "words": "start at the top right -> anticlockwise round to the lower right -> up -> short bar in to the left"}
+     ],
+     "start": {"vertical": "top", "horizontal": "right|centre", "first_move": "left|down-left"},
+     "evidence": [
+      {"source": "uji", "about": "this glyph", "measured": "n=22; strokes: 1 91%, 2 9%; start: top 100% / right 59%, centre 36%; first move: down-left 64%, left 36%; main turn: anticlockwise 91%, none 9%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "this glyph", "measured": "start: top / right; first move: left", "agrees_start": true}
+     ],
+     "sources": ["uji", "edu-arrows"],
+     "variants": ["bar as a separate stroke", "G with a stem down the right side (Victorian, New Zealand)"],
+     "ready_start": true,
+     "ready": false,
+     "confidence": "medium"
+    }
+   }
+  },
+  "latn.H": {
+   "glyph": "H",
+   "forms": {
+    "print": {
+     "pen_downs": 3,
+     "min_pen_downs": 2,
+     "accepted_pen_downs": [2, 3],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.1,0],[0.1,1]], "words": "start at the top left -> straight down"},
+      {"kind": "body", "waypoints": [[0.9,0],[0.9,1]], "words": "lift -> top right -> straight down"},
+      {"kind": "body", "waypoints": [[0.1,0.5],[0.9,0.5]], "words": "lift -> bar from left to right"}
+     ],
+     "accepted_orders": [[0,2,1]],
+     "start": {"vertical": "top", "horizontal": "left|centre", "first_move": "down"},
+     "evidence": [
+      {"source": "uji", "about": "this glyph", "measured": "n=22; strokes: 2 45%, 3 36%, 1 18%; start: top 100% / left 82%, centre 18%; first move: down 100%; main turn: anticlockwise 45%, none 45%", "agrees_start": true, "agrees_count": true},
+      {"source": "omniglot", "about": "the small print letter н, same shape", "measured": "n=20; strokes: 3 100%; start: top 90%, mid 10% / left 100%; first move: down 90%, right 10%; main turn: none 95%, anticlockwise 5%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "this glyph", "measured": "start: top / left; first move: down", "agrees_start": true}
+     ],
+     "sources": ["uji", "omniglot", "edu-arrows"],
+     "note": "Bar second or bar last: Omniglot is split 9 to 8. Accept both.",
+     "ready_start": true,
+     "ready": true,
+     "confidence": "high"
+    }
+   }
+  },
+  "latn.I": {
+   "glyph": "I",
+   "forms": {
+    "print": {
+     "pen_downs": 3,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 3],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.5,0],[0.5,1]], "words": "start at the top -> straight down"},
+      {"kind": "late", "waypoints": [[0.2,0],[0.8,0]], "words": "only if the model has bars: top bar from left to right"},
+      {"kind": "late", "waypoints": [[0.2,1],[0.8,1]], "words": "bottom bar from left to right"}
+     ],
+     "start": {"vertical": "top", "first_move": "down"},
+     "evidence": [
+      {"source": "uji", "about": "this glyph", "measured": "n=22; strokes: 1 55%, 3 32%, 2 14%; start: top 100% / - 50%, left 18%; first move: down 73%, down-left 14%, right 9%; main turn: none 73%, anticlockwise 18%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "this glyph", "measured": "start: top / centre; first move: down", "agrees_start": true}
+     ],
+     "sources": ["uji", "edu-arrows"],
+     "variants": ["plain stroke without bars (Kalam, 55% of UJI)", "with top and bottom bars (NotoSans render, a third of UJI)"],
+     "ready_start": true,
+     "ready": false,
+     "confidence": "medium"
+    }
+   }
+  },
+  "latn.J": {
+   "glyph": "J",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.7,0],[0.7,0.8],[0.45,1],[0.1,0.85]], "words": "start at the top -> straight down -> hook to the left"},
+      {"kind": "late", "waypoints": [[0.35,0],[0.95,0]], "words": "only if the model has a top bar: from left to right"}
+     ],
+     "start": {"vertical": "top", "first_move": "down|right"},
+     "evidence": [
+      {"source": "uji", "about": "this glyph", "measured": "n=22; strokes: 1 68%, 2 32%; start: top 91%, mid 9% / left 64%, right 27%; first move: right 64%, down 32%, down-right 5%; main turn: clockwise 55%, none 36%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "this glyph", "measured": "start: top / centre; first move: down", "agrees_start": true}
+     ],
+     "sources": ["uji", "edu-arrows"],
+     "variants": ["top bar first, then down, one stroke", "long bar to the left at the top (Wikipedia: Germany)"],
+     "dispute": "64% of the UJI writers draw the top bar first, running into the stem.",
+     "ready_start": true,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "latn.K": {
+   "glyph": "K",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "min_pen_downs": 2,
+     "accepted_pen_downs": [2, 3],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.1,0],[0.1,1]], "words": "start at the top left -> straight down"},
+      {"kind": "body", "waypoints": [[0.9,0],[0.12,0.55],[0.92,1]], "words": "lift -> from the top right slant in to the middle of the stem -> slant out to the bottom right"}
+     ],
+     "start": {"vertical": "top", "horizontal": "left|centre", "first_move": "down"},
+     "evidence": [
+      {"source": "uji", "about": "this glyph", "measured": "n=22; strokes: 2 68%, 3 18%, 1 14%; start: top 100% / left 82%, centre 18%; first move: down 91%, down-left 9%; main turn: anticlockwise 45%, none 45%", "agrees_start": true, "agrees_count": true},
+      {"source": "omniglot", "about": "the small print letter к, same shape", "measured": "n=20; strokes: 3 65%, 2 25%, 4 10%; start: top 100% / left 100%; first move: down 100%; main turn: none 90%, clockwise 10%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "this glyph", "measured": "start: top / left; first move: down", "agrees_start": true}
+     ],
+     "sources": ["uji", "omniglot", "edu-arrows"],
+     "ready_start": true,
+     "ready": true,
+     "confidence": "high"
+    }
+   }
+  },
+  "latn.L": {
+   "glyph": "L",
+   "forms": {
+    "print": {
+     "pen_downs": 1,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 1],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.12,0],[0.12,1],[0.9,1]], "words": "start at the top left -> straight down -> right along the line, no lift"}
+     ],
+     "start": {"vertical": "top", "first_move": "down|down-left"},
+     "evidence": [
+      {"source": "uji", "about": "this glyph", "measured": "n=22; strokes: 1 100%; start: top 100% / left 64%, centre 18%; first move: down 73%, down-left 18%, down-right 9%; main turn: none 86%, anticlockwise 14%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "this glyph", "measured": "start: top / left; first move: down", "agrees_start": true}
+     ],
+     "sources": ["uji", "edu-arrows"],
+     "ready_start": true,
+     "ready": false,
+     "confidence": "medium"
+    }
+   }
+  },
+  "latn.M": {
+   "glyph": "M",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.05,0],[0.05,1]], "words": "start at the top left -> straight down", "may_merge_with_next": true},
+      {"kind": "body", "waypoints": [[0.05,0],[0.5,0.85],[0.95,0],[0.95,1]], "words": "back to the top left (lift, or retrace) -> slant down to the middle -> slant up to the top right -> straight down"}
+     ],
+     "start": {"vertical": "top", "horizontal": "left", "first_move": "down"},
+     "evidence": [
+      {"source": "uji", "about": "this glyph", "measured": "n=22; strokes: 1 100%; start: top 45%, bottom 27% / left 82%, centre 18%; first move: down 55%, up 23%, left 9%; main turn: none 68%, anticlockwise 27%", "agrees_start": false, "agrees_count": true},
+      {"source": "omniglot", "about": "the small print letter м, same shape", "measured": "n=20; strokes: 1 55%, 2 20%, 4 15%; start: bottom 65%, top 35% / left 100%; first move: up 60%, down 35%, up-right 5%; main turn: none 75%, clockwise 25%", "agrees_start": false, "agrees_count": true},
+      {"source": "edu-arrows", "about": "this glyph", "measured": "start: bottom / left; first move: up", "agrees_start": false}
+     ],
+     "sources": ["uji", "omniglot", "edu-arrows"],
+     "variants": ["bottom left -> up -> down to the middle -> up -> down, one stroke"],
+     "dispute": "Start at the top left and go down (55% of UJI; background: US programmes) against start at the bottom left and go up in one stroke (Victorian font, 65% of Omniglot for м, a quarter of UJI).",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "latn.N": {
+   "glyph": "N",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 3],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.1,0],[0.1,1]], "words": "start at the top left -> straight down", "may_merge_with_next": true},
+      {"kind": "body", "waypoints": [[0.1,0],[0.9,1],[0.9,0]], "words": "back to the top left (lift, or retrace) -> slant down to the bottom right -> straight up"}
+     ],
+     "start": {"vertical": "top", "horizontal": "left", "first_move": "down"},
+     "evidence": [
+      {"source": "uji", "about": "this glyph", "measured": "n=22; strokes: 1 100%; start: top 55%, mid 27% / left 91%, centre 9%; first move: down 64%, up 18%, down-left 9%; main turn: none 64%, anticlockwise 32%", "agrees_start": false, "agrees_count": true},
+      {"source": "edu-arrows", "about": "this glyph", "measured": "start: bottom / left; first move: up", "agrees_start": false}
+     ],
+     "sources": ["uji", "edu-arrows"],
+     "variants": ["bottom left -> up -> slant down -> up, one stroke", "three separate strokes, right stem drawn downward"],
+     "dispute": "The Victorian font starts at the bottom left and goes up; 64% of UJI start at the top and go down.",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "latn.O": {
+   "glyph": "O",
+   "forms": {
+    "print": {
+     "pen_downs": 1,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 1],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.6,0.02],[0.3,0.08],[0.05,0.5],[0.5,1],[0.95,0.5],[0.6,0.02]], "words": "start at the top (12 to 2 o'clock) -> anticlockwise all the way round -> close at the start"}
+     ],
+     "start": {"vertical": "top|mid", "first_move": "left|down-left|down"},
+     "evidence": [
+      {"source": "uji", "about": "this glyph", "measured": "n=22; strokes: 1 100%; start: top 82%, mid 18% / centre 64%, left 23%; first move: down-left 68%, down 32%; main turn: anticlockwise 100%", "agrees_start": true, "agrees_count": true},
+      {"source": "omniglot", "about": "the small print letter о, same shape", "measured": "n=20; strokes: 1 95%, 2 5%; start: top 90%, mid 10% / centre 45%, right 30%; first move: down-left 50%, left 20%, down 15%; main turn: anticlockwise 90%, clockwise 10%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "this glyph", "measured": "start: top / right; first move: left", "agrees_start": true}
+     ],
+     "sources": ["uji", "omniglot", "edu-arrows"],
+     "ready_start": true,
+     "ready": true,
+     "confidence": "high"
+    }
+   }
+  },
+  "latn.P": {
+   "glyph": "P",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.1,0],[0.1,1]], "words": "start at the top left -> straight down", "may_merge_with_next": true},
+      {"kind": "body", "waypoints": [[0.1,0],[0.6,0],[0.9,0.27],[0.6,0.55],[0.1,0.55]], "words": "back to the top (lift, or retrace) -> clockwise round the bowl to the middle of the stem"}
+     ],
+     "start": {"vertical": "top|mid", "horizontal": "left|centre", "first_move": "down"},
+     "evidence": [
+      {"source": "uji", "about": "this glyph", "measured": "n=22; strokes: 1 68%, 2 32%; start: mid 55%, top 45% / left 59%, centre 36%; first move: down 91%, down-left 9%; main turn: clockwise 68%, none 27%", "agrees_start": true, "agrees_count": true},
+      {"source": "omniglot", "about": "the small print letter р, same shape", "measured": "n=20; strokes: 2 70%, 3 15%, 1 10%; start: top 95%, bottom 5% / left 100%; first move: down 95%, up 5%; main turn: clockwise 85%, none 10%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "this glyph", "measured": "start: top / left; first move: down", "agrees_start": true}
+     ],
+     "sources": ["uji", "omniglot", "edu-arrows"],
+     "ready_start": true,
+     "ready": true,
+     "confidence": "high"
+    }
+   }
+  },
+  "latn.Q": {
+   "glyph": "Q",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "min_pen_downs": 2,
+     "accepted_pen_downs": [2, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.6,0.02],[0.3,0.08],[0.05,0.5],[0.5,1],[0.95,0.5],[0.6,0.02]], "words": "start at the top (12 to 2 o'clock) -> anticlockwise all the way round -> close at the start"},
+      {"kind": "late", "waypoints": [[0.6,0.7],[0.95,1]], "words": "lift -> short tail from inside the bowl down to the right"}
+     ],
+     "start": {"vertical": "top|mid", "first_move": "left|down-left|down"},
+     "evidence": [
+      {"source": "uji", "about": "this glyph", "measured": "n=22; strokes: 2 86%, 1 14%; start: top 68%, mid 32% / centre 64%, left 18%; first move: down-left 64%, down 23%, left 9%; main turn: anticlockwise 100%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "this glyph", "measured": "start: top / right; first move: left", "agrees_start": true}
+     ],
+     "sources": ["uji", "edu-arrows"],
+     "ready_start": true,
+     "ready": false,
+     "confidence": "medium"
+    }
+   }
+  },
+  "latn.R": {
+   "glyph": "R",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.1,0],[0.1,1]], "words": "start at the top left -> straight down", "may_merge_with_next": true},
+      {"kind": "body", "waypoints": [[0.1,0],[0.6,0],[0.88,0.25],[0.6,0.5],[0.1,0.5],[0.9,1]], "words": "back to the top (lift, or retrace) -> clockwise round the bowl to the middle of the stem -> slant down to the bottom right"}
+     ],
+     "start": {"vertical": "top|mid", "horizontal": "left|centre", "first_move": "down"},
+     "evidence": [
+      {"source": "uji", "about": "this glyph", "measured": "n=22; strokes: 1 73%, 2 27%; start: top 73%, mid 27% / left 82%, centre 18%; first move: down 91%, down-left 5%, down-right 5%; main turn: none 50%, clockwise 45%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "this glyph", "measured": "start: top / left; first move: down", "agrees_start": true}
+     ],
+     "sources": ["uji", "edu-arrows"],
+     "ready_start": true,
+     "ready": false,
+     "confidence": "medium"
+    }
+   }
+  },
+  "latn.S": {
+   "glyph": "S",
+   "forms": {
+    "print": {
+     "pen_downs": 1,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 1],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.88,0.15],[0.5,0],[0.15,0.25],[0.5,0.5],[0.85,0.75],[0.5,1],[0.1,0.85]], "words": "start at the top right -> curve left over the top -> swing right through the middle -> round the bottom to the left"}
+     ],
+     "start": {"vertical": "top", "horizontal": "right|centre", "first_move": "left|down-left"},
+     "evidence": [
+      {"source": "uji", "about": "this glyph", "measured": "n=22; strokes: 1 100%; start: top 95%, mid 5% / right 82%, centre 18%; first move: left 82%, down-left 14%, up 5%; main turn: none 86%, clockwise 9%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "this glyph", "measured": "start: top / right; first move: left", "agrees_start": true}
+     ],
+     "sources": ["uji", "edu-arrows"],
+     "ready_start": true,
+     "ready": false,
+     "confidence": "medium"
+    }
+   }
+  },
+  "latn.T": {
+   "glyph": "T",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "min_pen_downs": 2,
+     "accepted_pen_downs": [2, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.5,0],[0.5,1]], "words": "start at the top centre -> straight down"},
+      {"kind": "body", "waypoints": [[0.05,0],[0.95,0]], "words": "lift -> bar along the top from left to right"}
+     ],
+     "accepted_orders": [[1,0]],
+     "start": {"vertical": "top", "first_move": "down|right"},
+     "evidence": [
+      {"source": "uji", "about": "this glyph", "measured": "n=22; strokes: 2 82%, 1 18%; start: top 86%, mid 14% / centre 50%, left 50%; first move: down 68%, right 27%, down-left 5%; main turn: none 50%, anticlockwise 32%", "agrees_start": true, "agrees_count": true},
+      {"source": "omniglot", "about": "the small print letter т, same shape", "measured": "n=20; strokes: 2 90%, 3 10%; start: top 100% / left 70%, centre 30%; first move: right 70%, down 30%; main turn: none 100%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "this glyph", "measured": "start: top / centre; first move: down", "agrees_start": true}
+     ],
+     "sources": ["uji", "omniglot", "edu-arrows"],
+     "dispute": "order of stem and bar",
+     "note": "Stem first: about two thirds of the UJI writers and the Victorian font. Bar first: about two thirds of the Omniglot writers for т. Accept both.",
+     "ready_start": true,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "latn.U": {
+   "glyph": "U",
+   "forms": {
+    "print": {
+     "pen_downs": 1,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 1],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.1,0],[0.1,0.7],[0.5,1],[0.9,0.7],[0.9,0]], "words": "start at the top left -> down -> round the bottom -> up to the top right"}
+     ],
+     "start": {"vertical": "top", "horizontal": "left", "first_move": "down|down-left"},
+     "evidence": [
+      {"source": "uji", "about": "this glyph", "measured": "n=22; strokes: 1 100%; start: top 91%, mid 9% / left 86%, centre 14%; first move: down 82%, down-left 18%; main turn: anticlockwise 86%, none 14%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "this glyph", "measured": "start: top / left; first move: down", "agrees_start": true}
+     ],
+     "sources": ["uji", "edu-arrows"],
+     "variants": ["with a stem down the right side, like u (Victorian, New Zealand)"],
+     "ready_start": true,
+     "ready": false,
+     "confidence": "medium"
+    }
+   }
+  },
+  "latn.V": {
+   "glyph": "V",
+   "forms": {
+    "print": {
+     "pen_downs": 1,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.05,0],[0.5,1],[0.95,0]], "words": "start at the top left -> slant down to the bottom -> slant up to the top right, no lift"}
+     ],
+     "start": {"vertical": "top", "horizontal": "left", "first_move": "down|down-right"},
+     "evidence": [
+      {"source": "uji", "about": "this glyph", "measured": "n=22; strokes: 1 100%; start: top 95%, mid 5% / left 100%; first move: down 100%; main turn: none 82%, anticlockwise 18%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "this glyph", "measured": "start: top / left; first move: down", "agrees_start": true}
+     ],
+     "sources": ["uji", "edu-arrows"],
+     "ready_start": true,
+     "ready": false,
+     "confidence": "medium"
+    }
+   }
+  },
+  "latn.W": {
+   "glyph": "W",
+   "forms": {
+    "print": {
+     "pen_downs": 1,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.03,0],[0.27,1],[0.5,0.1],[0.73,1],[0.97,0]], "words": "start at the top left -> down, up, down, up, no lift"}
+     ],
+     "start": {"vertical": "top|mid", "horizontal": "left", "first_move": "down|down-right"},
+     "evidence": [
+      {"source": "uji", "about": "this glyph", "measured": "n=22; strokes: 1 73%, 2 27%; start: top 73%, mid 27% / left 100%; first move: down 86%, down-right 14%; main turn: none 59%, anticlockwise 41%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "this glyph", "measured": "start: top / left; first move: down", "agrees_start": true}
+     ],
+     "sources": ["uji", "edu-arrows"],
+     "ready_start": true,
+     "ready": false,
+     "confidence": "medium"
+    }
+   }
+  },
+  "latn.X": {
+   "glyph": "X",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "min_pen_downs": 2,
+     "accepted_pen_downs": [2, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.05,0],[0.95,1]], "words": "start at the top left -> slant down to the bottom right"},
+      {"kind": "body", "waypoints": [[0.95,0],[0.05,1]], "words": "lift -> start at the top right -> slant down to the bottom left"}
+     ],
+     "accepted_orders": [[1,0]],
+     "start": {"vertical": "top", "first_move": "down-right|down-left|down"},
+     "evidence": [
+      {"source": "uji", "about": "this glyph", "measured": "n=22; strokes: 2 100%; start: top 91%, bottom 9% / left 50%, right 50%; first move: down-left 45%, down-right 27%, down 14%; main turn: none 59%, anticlockwise 27%", "agrees_start": true, "agrees_count": true},
+      {"source": "omniglot", "about": "the small print letter х, same shape", "measured": "n=20; strokes: 2 95%, 6 5%; start: top 95%, bottom 5% / left 75%, right 25%; first move: down-right 65%, down 15%, down-left 10%; main turn: none 100%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "this glyph", "measured": "start: top / left; first move: down-right", "agrees_start": true}
+     ],
+     "sources": ["uji", "omniglot", "edu-arrows"],
+     "note": "Either diagonal first.",
+     "ready_start": true,
+     "ready": true,
+     "confidence": "high"
+    }
+   }
+  },
+  "latn.Y": {
+   "glyph": "Y",
+   "forms": {
+    "print": {
+     "pen_downs": 3,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 3],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.05,0],[0.5,0.5]], "words": "start at the top left -> slant down to the middle"},
+      {"kind": "body", "waypoints": [[0.95,0],[0.5,0.5]], "words": "lift -> start at the top right -> slant down to the middle", "may_merge_with_next": true},
+      {"kind": "body", "waypoints": [[0.5,0.5],[0.5,1]], "words": "straight down to the line"}
+     ],
+     "start": {"vertical": "top", "horizontal": "left", "first_move": "down-right|down"},
+     "evidence": [
+      {"source": "uji", "about": "this glyph", "measured": "n=22; strokes: 1 64%, 2 36%; start: top 100% / left 82%, right 9%; first move: down-right 73%, down 18%, down-left 9%; main turn: none 59%, anticlockwise 36%", "agrees_start": true, "agrees_count": true},
+      {"source": "omniglot", "about": "the small print letter у, same shape", "measured": "n=20; strokes: 2 95%, 3 5%; start: top 95%, bottom 5% / left 80%, right 20%; first move: down-right 60%, down 30%, right 5%; main turn: none 100%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "this glyph", "measured": "start: top / left; first move: down-right", "agrees_start": true}
+     ],
+     "sources": ["uji", "omniglot", "edu-arrows"],
+     "variants": ["right arm and stem as one slanted stroke", "u shape with a tail, one stroke (most UJI writers)"],
+     "ready_start": true,
+     "ready": true,
+     "confidence": "high"
+    }
+   }
+  },
+  "latn.Z": {
+   "glyph": "Z",
+   "forms": {
+    "print": {
+     "pen_downs": 1,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 1],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.08,0],[0.92,0],[0.08,1],[0.92,1]], "words": "start at the top left -> right along the top -> slant down to the bottom left -> right along the bottom"}
+     ],
+     "start": {"vertical": "top", "horizontal": "left", "first_move": "right|down-right"},
+     "evidence": [
+      {"source": "uji", "about": "this glyph", "measured": "n=22; strokes: 2 86%, 1 14%; start: top 100% / left 95%, centre 5%; first move: right 95%, up-right 5%; main turn: none 73%, anticlockwise 18%", "agrees_start": true, "agrees_count": false},
+      {"source": "edu-arrows", "about": "this glyph", "measured": "start: top / left; first move: right", "agrees_start": true}
+     ],
+     "sources": ["uji", "edu-arrows"],
+     "variants": ["with a bar through the middle (86% of the Spanish UJI writers; Wikipedia: Italy, Germany, Spain)", "with a loop at the bottom (Wikipedia: France)"],
+     "ready_start": true,
+     "ready": false,
+     "confidence": "medium"
+    }
+   }
+  },
+  "latn.0": {
+   "glyph": "0",
+   "forms": {
+    "print": {
+     "pen_downs": 1,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 1],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.6,0.02],[0.3,0.08],[0.05,0.5],[0.5,1],[0.95,0.5],[0.6,0.02]], "words": "start at the top (12 to 2 o'clock) -> anticlockwise all the way round -> close at the start"}
+     ],
+     "start": {"vertical": "top", "first_move": "left|down-left|down"},
+     "evidence": [
+      {"source": "uji", "about": "this glyph", "measured": "n=22; strokes: 1 95%, 2 5%; start: top 100% / centre 73%, left 18%; first move: down 50%, down-left 45%, left 5%; main turn: anticlockwise 100%", "agrees_start": true, "agrees_count": true},
+      {"source": "pendigits", "about": "this glyph", "measured": "n=780; start: top 78%, mid 22% / left 56%, centre 34%; first move: down-left 48%, down 32%, left 17%; turn: anticlockwise 99%, none 0%", "agrees_start": true},
+      {"source": "edu-arrows", "about": "this glyph", "measured": "start: top / right; first move: down", "agrees_start": true}
+     ],
+     "sources": ["uji", "pendigits", "edu-arrows"],
+     "variants": ["with a slash or a dot inside, to tell it from O"],
+     "dispute": "The Victorian arrows font points clockwise; both pen datasets are anticlockwise in 99 to 100%.",
+     "ready_start": true,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "latn.1": {
+   "glyph": "1",
+   "forms": {
+    "print": {
+     "pen_downs": 1,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 1],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.5,0],[0.5,1]], "words": "start at the top -> straight down"}
+     ],
+     "start": {"vertical": "top", "first_move": "down"},
+     "evidence": [
+      {"source": "uji", "about": "this glyph", "measured": "n=22; strokes: 1 100%; start: mid 77%, top 14% / left 77%, - 23%; first move: up-right 77%, down 14%, up 9%; main turn: none 64%, anticlockwise 32%", "agrees_start": false, "agrees_count": true},
+      {"source": "pendigits", "about": "this glyph", "measured": "n=779; start: mid 84%, top 13% / left 87%, centre 9%; first move: up-right 47%, right 41%, up 4%; turn: none 76%, clockwise 17%", "agrees_start": false},
+      {"source": "edu-arrows", "about": "this glyph", "measured": "start: top / centre; first move: down", "agrees_start": true}
+     ],
+     "sources": ["uji", "pendigits", "edu-arrows"],
+     "variants": ["with a flag: start at mid height on the left -> up to the top -> straight down, one stroke (continental Europe)", "with a flag and a foot bar"],
+     "dispute": "Plain stroke (Kalam, Victorian font) against upstroke first (77% of UJI, 88% of Pendigits). Two allographs, each with its own start.",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "latn.2": {
+   "glyph": "2",
+   "forms": {
+    "print": {
+     "pen_downs": 1,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 1],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.12,0.2],[0.5,0],[0.85,0.25],[0.1,1],[0.92,1]], "words": "start at the top left -> clockwise over the top -> slant down to the bottom left -> right along the line"}
+     ],
+     "start": {"vertical": "top|mid", "horizontal": "left|centre", "first_move": "right|up-right|up"},
+     "evidence": [
+      {"source": "uji", "about": "this glyph", "measured": "n=22; strokes: 1 100%; start: top 77%, mid 23% / left 82%, centre 14%; first move: right 77%, down-right 9%, up-right 9%; main turn: none 95%, clockwise 5%", "agrees_start": true, "agrees_count": true},
+      {"source": "pendigits", "about": "this glyph", "measured": "n=780; start: top 60%, mid 40% / left 75%, centre 24%; first move: up-right 53%, right 26%, up 19%; turn: none 76%, clockwise 24%", "agrees_start": true},
+      {"source": "edu-arrows", "about": "this glyph", "measured": "start: top / left; first move: right", "agrees_start": true}
+     ],
+     "sources": ["uji", "pendigits", "edu-arrows"],
+     "variants": ["with a loop at the bottom left (Wikipedia: older US, German and Austrian teaching)"],
+     "ready_start": true,
+     "ready": false,
+     "confidence": "medium"
+    }
+   }
+  },
+  "latn.3": {
+   "glyph": "3",
+   "forms": {
+    "print": {
+     "pen_downs": 1,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 1],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.12,0.1],[0.5,0],[0.85,0.22],[0.45,0.48],[0.88,0.75],[0.5,1],[0.08,0.88]], "words": "start at the top left -> clockwise round the upper curve to the middle -> clockwise round the lower curve -> stop at the bottom left"}
+     ],
+     "start": {"vertical": "top", "horizontal": "left|centre", "first_move": "right|up-right|down-right"},
+     "evidence": [
+      {"source": "uji", "about": "this glyph", "measured": "n=22; strokes: 1 100%; start: top 100% / left 82%, centre 18%; first move: right 73%, down-right 23%, up-right 5%; main turn: clockwise 82%, none 18%", "agrees_start": true, "agrees_count": true},
+      {"source": "pendigits", "about": "this glyph", "measured": "n=719; start: top 90%, mid 10% / left 65%, centre 34%; first move: right 52%, up-right 40%, up 7%; turn: clockwise 98%, none 2%", "agrees_start": true},
+      {"source": "edu-arrows", "about": "this glyph", "measured": "start: top / left; first move: right", "agrees_start": true}
+     ],
+     "sources": ["uji", "pendigits", "edu-arrows"],
+     "variants": ["flat top"],
+     "ready_start": true,
+     "ready": false,
+     "confidence": "medium"
+    }
+   }
+  },
+  "latn.4": {
+   "glyph": "4",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.6,0],[0.08,0.7],[0.95,0.7]], "words": "start at the top -> slant down to the left -> right across"},
+      {"kind": "body", "waypoints": [[0.7,0.3],[0.7,1]], "words": "lift -> straight down through the bar"}
+     ],
+     "start": {"vertical": "top", "first_move": "down|down-left"},
+     "evidence": [
+      {"source": "uji", "about": "this glyph", "measured": "n=22; strokes: 2 55%, 1 45%; start: top 100% / left 68%, centre 23%; first move: down 64%, down-left 36%; main turn: anticlockwise 59%, none 41%", "agrees_start": true, "agrees_count": true},
+      {"source": "pendigits", "about": "this glyph", "measured": "n=780; start: top 100%, mid 0% / left 44%, centre 40%; first move: down-left 54%, down 23%, left 14%; turn: anticlockwise 61%, none 39%", "agrees_start": true},
+      {"source": "edu-arrows", "about": "this glyph", "measured": "start: top / centre; first move: down-left", "agrees_start": true}
+     ],
+     "sources": ["uji", "pendigits", "edu-arrows"],
+     "variants": ["open 4: short stroke down, across, lift, tall stroke down", "closed 4 in one stroke (Kalam's shape; 45% of UJI)"],
+     "ready_start": true,
+     "ready": false,
+     "confidence": "medium"
+    }
+   }
+  },
+  "latn.5": {
+   "glyph": "5",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.2,0],[0.15,0.42],[0.55,0.38],[0.9,0.68],[0.5,1],[0.08,0.88]], "words": "start at the top left -> straight down -> clockwise round the belly to the bottom left"},
+      {"kind": "late", "waypoints": [[0.2,0],[0.88,0]], "words": "lift -> top bar from left to right, last"}
+     ],
+     "start": {"vertical": "top", "first_move": "down|down-left"},
+     "evidence": [
+      {"source": "uji", "about": "this glyph", "measured": "n=22; strokes: 2 73%, 1 27%; start: top 100% / left 64%, centre 18%; first move: down 41%, right 27%, left 18%; main turn: none 73%, clockwise 18%", "agrees_start": false, "agrees_count": true},
+      {"source": "pendigits", "about": "this glyph", "measured": "n=720; start: top 95%, mid 5% / left 50%, centre 34%; first move: down 30%, right 22%, down-left 22%; turn: clockwise 79%, none 17%", "agrees_start": false},
+      {"source": "edu-arrows", "about": "this glyph", "measured": "start: top / right; first move: left", "agrees_start": false}
+     ],
+     "sources": ["uji", "pendigits", "edu-arrows"],
+     "variants": ["bar first from the right end, then down and round, one stroke"],
+     "dispute": "Bar last (the largest group of UJI writers, a little under half) against bar first (about a fifth of UJI), which the Victorian font draws from its right end in one stroke.",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "latn.6": {
+   "glyph": "6",
+   "forms": {
+    "print": {
+     "pen_downs": 1,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 1],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.8,0.03],[0.3,0.3],[0.08,0.7],[0.45,1],[0.88,0.75],[0.5,0.5],[0.12,0.68]], "words": "start at the top right -> curve down the left side -> anticlockwise round the bottom -> up and close the loop"}
+     ],
+     "start": {"vertical": "top", "horizontal": "right|centre", "first_move": "left|down-left"},
+     "evidence": [
+      {"source": "uji", "about": "this glyph", "measured": "n=22; strokes: 1 100%; start: top 100% / right 91%, centre 9%; first move: down-left 77%, left 23%; main turn: anticlockwise 100%", "agrees_start": true, "agrees_count": true},
+      {"source": "pendigits", "about": "this glyph", "measured": "n=720; start: top 100%, mid 0% / right 82%, centre 17%; first move: left 65%, down-left 30%, up-left 2%; turn: anticlockwise 100%, none 0%", "agrees_start": true},
+      {"source": "edu-arrows", "about": "this glyph", "measured": "start: top / right; first move: down-left", "agrees_start": true}
+     ],
+     "sources": ["uji", "pendigits", "edu-arrows"],
+     "ready_start": true,
+     "ready": false,
+     "confidence": "medium"
+    }
+   }
+  },
+  "latn.7": {
+   "glyph": "7",
+   "forms": {
+    "print": {
+     "pen_downs": 1,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.08,0],[0.92,0],[0.35,1]], "words": "start at the top left -> right along the top -> slant down to the bottom"}
+     ],
+     "start": {"vertical": "top", "horizontal": "left", "first_move": "right|up-right"},
+     "evidence": [
+      {"source": "uji", "about": "this glyph", "measured": "n=22; strokes: 2 100%; start: top 100% / left 95%, centre 5%; first move: right 91%, down-right 5%, up-right 5%; main turn: none 55%, clockwise 36%", "agrees_start": true, "agrees_count": true},
+      {"source": "pendigits", "about": "this glyph", "measured": "n=778; start: top 97%, mid 3% / left 98%, centre 2%; first move: right 84%, up-right 11%, left 2%; turn: clockwise 84%, none 12%", "agrees_start": true},
+      {"source": "edu-arrows", "about": "this glyph", "measured": "start: top / right; first move: left", "agrees_start": false}
+     ],
+     "sources": ["uji", "pendigits", "edu-arrows"],
+     "variants": ["with a bar through the stem: every one of the 22 Spanish UJI samples has two strokes (Wikipedia: continental Europe)", "with a small serif down at the start"],
+     "dispute": "The Victorian arrows font puts the start at the right end of the bar; both pen datasets start at the left (95% and 98%).",
+     "ready_start": true,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "latn.8": {
+   "glyph": "8",
+   "forms": {
+    "print": {
+     "pen_downs": 1,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 1],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.75,0.12],[0.5,0],[0.2,0.22],[0.5,0.5],[0.82,0.78],[0.5,1],[0.18,0.78],[0.5,0.5],[0.8,0.2],[0.75,0.12]], "words": "start at the top right -> left over the top (an S) -> down through the middle -> round the bottom -> back up through the middle to the start"}
+     ],
+     "start": {"vertical": "top|mid", "first_move": "left|down-left|down"},
+     "evidence": [
+      {"source": "uji", "about": "this glyph", "measured": "n=22; strokes: 1 100%; start: top 64%, mid 36% / left 36%, centre 32%; first move: down 36%, up-right 18%, down-left 14%; main turn: none 95%, anticlockwise 5%", "agrees_start": false, "agrees_count": true},
+      {"source": "pendigits", "about": "this glyph", "measured": "n=719; start: top 66%, mid 32% / right 37%, centre 36%; first move: left 34%, down-left 12%, up-right 10%; turn: none 91%, anticlockwise 8%", "agrees_start": false},
+      {"source": "edu-arrows", "about": "this glyph", "measured": "start: top / right; first move: left", "agrees_start": true}
+     ],
+     "sources": ["uji", "pendigits", "edu-arrows"],
+     "variants": ["two stacked circles"],
+     "note": "Start and first move vary widely in both pen datasets.",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "latn.9": {
+   "glyph": "9",
+   "forms": {
+    "print": {
+     "pen_downs": 1,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 1],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.85,0.15],[0.5,0],[0.12,0.25],[0.5,0.5],[0.85,0.3],[0.88,0],[0.85,1]], "words": "start at the top right -> anticlockwise round the bowl -> up to the start -> straight down"}
+     ],
+     "start": {"vertical": "top", "horizontal": "right|centre", "first_move": "left|down-left"},
+     "evidence": [
+      {"source": "uji", "about": "this glyph", "measured": "n=22; strokes: 1 100%; start: top 91%, mid 9% / right 68%, centre 18%; first move: left 50%, down-left 27%, down-right 9%; main turn: anticlockwise 73%, none 18%", "agrees_start": true, "agrees_count": true},
+      {"source": "pendigits", "about": "this glyph", "measured": "n=719; start: top 69%, mid 28% / right 60%, centre 24%; first move: left 44%, right 14%, up-left 11%; turn: none 47%, anticlockwise 36%", "agrees_start": false},
+      {"source": "edu-arrows", "about": "this glyph", "measured": "start: top / right; first move: left", "agrees_start": true}
+     ],
+     "sources": ["uji", "pendigits", "edu-arrows"],
+     "variants": ["with a hook to the left at the bottom (Wikipedia: parts of Europe)"],
+     "ready_start": true,
+     "ready": false,
+     "confidence": "medium"
+    }
+   }
+  },
+  "latn.n-tilde": {
+   "glyph": "ñ",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "min_pen_downs": 2,
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.1,0],[0.1,1],[0.1,0.3],[0.5,0],[0.9,0.3],[0.9,1]], "words": "start at the top left -> straight down -> back up -> over the arch -> straight down"},
+      {"kind": "mark", "waypoints": [[0.2,0.15],[0.4,0.03],[0.6,0.15],[0.8,0.03]], "words": "lift -> tilde last, a wave from left to right"}
+     ],
+     "base": "latn.n",
+     "evidence": [
+     ],
+     "sources": ["background"],
+     "note": "Base letter first, mark last: by analogy with the dot of i and j (last in 94 to 100% of UJI and 75 to 85% of Omniglot) and with ё (Omniglot: body, then two dots, in 70%). No source opened states the direction of the mark.",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "latn.a-acute": {
+   "glyph": "á",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "min_pen_downs": 2,
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.85,0.15],[0.5,0],[0.1,0.3],[0.1,0.7],[0.45,1],[0.85,0.75],[0.9,0],[0.9,1]], "words": "start at the top right of the bowl -> anticlockwise round the bowl -> up to the top right -> straight down the stem"},
+      {"kind": "mark", "waypoints": [[0.6,0.02],[0.42,0.2]], "words": "lift -> acute accent last, from its top right down to the left (direction assumed)"}
+     ],
+     "base": "latn.a",
+     "evidence": [
+     ],
+     "sources": ["background"],
+     "note": "Base letter first, mark last: by analogy with the dot of i and j (last in 94 to 100% of UJI and 75 to 85% of Omniglot) and with ё (Omniglot: body, then two dots, in 70%). No source opened states the direction of the mark.",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "latn.e-acute": {
+   "glyph": "é",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "min_pen_downs": 2,
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.08,0.5],[0.92,0.5],[0.75,0.1],[0.45,0],[0.08,0.5],[0.45,1],[0.92,0.8]], "words": "start in the middle at the left -> straight across to the right -> anticlockwise up and over the top -> down the left -> round the bottom -> stop at the lower right"},
+      {"kind": "mark", "waypoints": [[0.6,0.02],[0.42,0.2]], "words": "lift -> acute accent last, from its top right down to the left (direction assumed)"}
+     ],
+     "base": "latn.e",
+     "evidence": [
+     ],
+     "sources": ["background"],
+     "note": "Base letter first, mark last: by analogy with the dot of i and j (last in 94 to 100% of UJI and 75 to 85% of Omniglot) and with ё (Omniglot: body, then two dots, in 70%). No source opened states the direction of the mark.",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "latn.o-acute": {
+   "glyph": "ó",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "min_pen_downs": 2,
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.6,0.02],[0.3,0.08],[0.05,0.5],[0.5,1],[0.95,0.5],[0.6,0.02]], "words": "start at the top (12 to 2 o'clock) -> anticlockwise all the way round -> close at the start"},
+      {"kind": "mark", "waypoints": [[0.6,0.02],[0.42,0.2]], "words": "lift -> acute accent last, from its top right down to the left (direction assumed)"}
+     ],
+     "base": "latn.o",
+     "evidence": [
+     ],
+     "sources": ["background"],
+     "note": "Base letter first, mark last: by analogy with the dot of i and j (last in 94 to 100% of UJI and 75 to 85% of Omniglot) and with ё (Omniglot: body, then two dots, in 70%). No source opened states the direction of the mark.",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "latn.u-acute": {
+   "glyph": "ú",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "min_pen_downs": 2,
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.1,0],[0.1,0.7],[0.45,1],[0.88,0.7],[0.88,0],[0.88,1]], "words": "start at the top left -> down -> round the bottom -> up to the top right -> straight down"},
+      {"kind": "mark", "waypoints": [[0.6,0.02],[0.42,0.2]], "words": "lift -> acute accent last, from its top right down to the left (direction assumed)"}
+     ],
+     "base": "latn.u",
+     "evidence": [
+     ],
+     "sources": ["background"],
+     "note": "Base letter first, mark last: by analogy with the dot of i and j (last in 94 to 100% of UJI and 75 to 85% of Omniglot) and with ё (Omniglot: body, then two dots, in 70%). No source opened states the direction of the mark.",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "latn.i-acute": {
+   "glyph": "í",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "min_pen_downs": 2,
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.5,0.3],[0.5,1]], "words": "start at the top of the stem -> straight down"},
+      {"kind": "mark", "waypoints": [[0.6,0.02],[0.42,0.2]], "words": "lift -> acute accent last, from its top right down to the left (direction assumed)"}
+     ],
+     "base": "latn.i",
+     "evidence": [
+     ],
+     "sources": ["background"],
+     "note": "Base letter first, mark last: by analogy with the dot of i and j (last in 94 to 100% of UJI and 75 to 85% of Omniglot) and with ё (Omniglot: body, then two dots, in 70%). No source opened states the direction of the mark. The accent replaces the dot.",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "latn.a-grave": {
+   "glyph": "à",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "min_pen_downs": 2,
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.85,0.15],[0.5,0],[0.1,0.3],[0.1,0.7],[0.45,1],[0.85,0.75],[0.9,0],[0.9,1]], "words": "start at the top right of the bowl -> anticlockwise round the bowl -> up to the top right -> straight down the stem"},
+      {"kind": "mark", "waypoints": [[0.4,0.02],[0.58,0.2]], "words": "lift -> grave accent last, from its top left down to the right (direction assumed)"}
+     ],
+     "base": "latn.a",
+     "evidence": [
+     ],
+     "sources": ["background"],
+     "note": "Base letter first, mark last: by analogy with the dot of i and j (last in 94 to 100% of UJI and 75 to 85% of Omniglot) and with ё (Omniglot: body, then two dots, in 70%). No source opened states the direction of the mark.",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "latn.e-grave": {
+   "glyph": "è",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "min_pen_downs": 2,
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.08,0.5],[0.92,0.5],[0.75,0.1],[0.45,0],[0.08,0.5],[0.45,1],[0.92,0.8]], "words": "start in the middle at the left -> straight across to the right -> anticlockwise up and over the top -> down the left -> round the bottom -> stop at the lower right"},
+      {"kind": "mark", "waypoints": [[0.4,0.02],[0.58,0.2]], "words": "lift -> grave accent last, from its top left down to the right (direction assumed)"}
+     ],
+     "base": "latn.e",
+     "evidence": [
+     ],
+     "sources": ["background"],
+     "note": "Base letter first, mark last: by analogy with the dot of i and j (last in 94 to 100% of UJI and 75 to 85% of Omniglot) and with ё (Omniglot: body, then two dots, in 70%). No source opened states the direction of the mark.",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "latn.u-grave": {
+   "glyph": "ù",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "min_pen_downs": 2,
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.1,0],[0.1,0.7],[0.45,1],[0.88,0.7],[0.88,0],[0.88,1]], "words": "start at the top left -> down -> round the bottom -> up to the top right -> straight down"},
+      {"kind": "mark", "waypoints": [[0.4,0.02],[0.58,0.2]], "words": "lift -> grave accent last, from its top left down to the right (direction assumed)"}
+     ],
+     "base": "latn.u",
+     "evidence": [
+     ],
+     "sources": ["background"],
+     "note": "Base letter first, mark last: by analogy with the dot of i and j (last in 94 to 100% of UJI and 75 to 85% of Omniglot) and with ё (Omniglot: body, then two dots, in 70%). No source opened states the direction of the mark.",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "latn.a-circumflex": {
+   "glyph": "â",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "min_pen_downs": 2,
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.85,0.15],[0.5,0],[0.1,0.3],[0.1,0.7],[0.45,1],[0.85,0.75],[0.9,0],[0.9,1]], "words": "start at the top right of the bowl -> anticlockwise round the bowl -> up to the top right -> straight down the stem"},
+      {"kind": "mark", "waypoints": [[0.3,0.2],[0.5,0.02],[0.7,0.2]], "words": "lift -> circumflex last, up and down from left to right (direction assumed)"}
+     ],
+     "base": "latn.a",
+     "evidence": [
+     ],
+     "sources": ["background"],
+     "note": "Base letter first, mark last: by analogy with the dot of i and j (last in 94 to 100% of UJI and 75 to 85% of Omniglot) and with ё (Omniglot: body, then two dots, in 70%). No source opened states the direction of the mark.",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "latn.e-circumflex": {
+   "glyph": "ê",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "min_pen_downs": 2,
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.08,0.5],[0.92,0.5],[0.75,0.1],[0.45,0],[0.08,0.5],[0.45,1],[0.92,0.8]], "words": "start in the middle at the left -> straight across to the right -> anticlockwise up and over the top -> down the left -> round the bottom -> stop at the lower right"},
+      {"kind": "mark", "waypoints": [[0.3,0.2],[0.5,0.02],[0.7,0.2]], "words": "lift -> circumflex last, up and down from left to right (direction assumed)"}
+     ],
+     "base": "latn.e",
+     "evidence": [
+     ],
+     "sources": ["background"],
+     "note": "Base letter first, mark last: by analogy with the dot of i and j (last in 94 to 100% of UJI and 75 to 85% of Omniglot) and with ё (Omniglot: body, then two dots, in 70%). No source opened states the direction of the mark.",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "latn.o-circumflex": {
+   "glyph": "ô",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "min_pen_downs": 2,
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.6,0.02],[0.3,0.08],[0.05,0.5],[0.5,1],[0.95,0.5],[0.6,0.02]], "words": "start at the top (12 to 2 o'clock) -> anticlockwise all the way round -> close at the start"},
+      {"kind": "mark", "waypoints": [[0.3,0.2],[0.5,0.02],[0.7,0.2]], "words": "lift -> circumflex last, up and down from left to right (direction assumed)"}
+     ],
+     "base": "latn.o",
+     "evidence": [
+     ],
+     "sources": ["background"],
+     "note": "Base letter first, mark last: by analogy with the dot of i and j (last in 94 to 100% of UJI and 75 to 85% of Omniglot) and with ё (Omniglot: body, then two dots, in 70%). No source opened states the direction of the mark.",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "latn.u-circumflex": {
+   "glyph": "û",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "min_pen_downs": 2,
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.1,0],[0.1,0.7],[0.45,1],[0.88,0.7],[0.88,0],[0.88,1]], "words": "start at the top left -> down -> round the bottom -> up to the top right -> straight down"},
+      {"kind": "mark", "waypoints": [[0.3,0.2],[0.5,0.02],[0.7,0.2]], "words": "lift -> circumflex last, up and down from left to right (direction assumed)"}
+     ],
+     "base": "latn.u",
+     "evidence": [
+     ],
+     "sources": ["background"],
+     "note": "Base letter first, mark last: by analogy with the dot of i and j (last in 94 to 100% of UJI and 75 to 85% of Omniglot) and with ё (Omniglot: body, then two dots, in 70%). No source opened states the direction of the mark.",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "latn.i-circumflex": {
+   "glyph": "î",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "min_pen_downs": 2,
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.5,0.3],[0.5,1]], "words": "start at the top of the stem -> straight down"},
+      {"kind": "mark", "waypoints": [[0.3,0.2],[0.5,0.02],[0.7,0.2]], "words": "lift -> circumflex last, up and down from left to right (direction assumed)"}
+     ],
+     "base": "latn.i",
+     "evidence": [
+     ],
+     "sources": ["background"],
+     "note": "Base letter first, mark last: by analogy with the dot of i and j (last in 94 to 100% of UJI and 75 to 85% of Omniglot) and with ё (Omniglot: body, then two dots, in 70%). No source opened states the direction of the mark. The accent replaces the dot.",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "latn.e-diaeresis": {
+   "glyph": "ë",
+   "forms": {
+    "print": {
+     "pen_downs": 3,
+     "min_pen_downs": 3,
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.08,0.5],[0.92,0.5],[0.75,0.1],[0.45,0],[0.08,0.5],[0.45,1],[0.92,0.8]], "words": "start in the middle at the left -> straight across to the right -> anticlockwise up and over the top -> down the left -> round the bottom -> stop at the lower right"},
+      {"kind": "dot", "waypoints": [[0.3,0.05]], "words": "left dot, after the body"},
+      {"kind": "dot", "waypoints": [[0.7,0.05]], "words": "right dot"}
+     ],
+     "base": "latn.e",
+     "evidence": [
+     ],
+     "sources": ["background"],
+     "note": "Base letter first, mark last: by analogy with the dot of i and j (last in 94 to 100% of UJI and 75 to 85% of Omniglot) and with ё (Omniglot: body, then two dots, in 70%). No source opened states the direction of the mark.",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "latn.u-diaeresis": {
+   "glyph": "ü",
+   "forms": {
+    "print": {
+     "pen_downs": 3,
+     "min_pen_downs": 3,
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.1,0],[0.1,0.7],[0.45,1],[0.88,0.7],[0.88,0],[0.88,1]], "words": "start at the top left -> down -> round the bottom -> up to the top right -> straight down"},
+      {"kind": "dot", "waypoints": [[0.3,0.05]], "words": "left dot, after the body"},
+      {"kind": "dot", "waypoints": [[0.7,0.05]], "words": "right dot"}
+     ],
+     "base": "latn.u",
+     "evidence": [
+     ],
+     "sources": ["background"],
+     "note": "Base letter first, mark last: by analogy with the dot of i and j (last in 94 to 100% of UJI and 75 to 85% of Omniglot) and with ё (Omniglot: body, then two dots, in 70%). No source opened states the direction of the mark.",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "latn.y-diaeresis": {
+   "glyph": "ÿ",
+   "forms": {
+    "print": {
+     "pen_downs": 4,
+     "min_pen_downs": 4,
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.05,0],[0.5,0.6]], "words": "start at the top left -> slant down to the middle"},
+      {"kind": "body", "waypoints": [[0.95,0],[0.5,0.6],[0.15,1]], "words": "lift -> start at the top right -> slant down through the end of the first stroke to the bottom left"},
+      {"kind": "dot", "waypoints": [[0.3,0.05]], "words": "left dot, after the body"},
+      {"kind": "dot", "waypoints": [[0.7,0.05]], "words": "right dot"}
+     ],
+     "base": "latn.y",
+     "evidence": [
+     ],
+     "sources": ["background"],
+     "note": "Base letter first, mark last: by analogy with the dot of i and j (last in 94 to 100% of UJI and 75 to 85% of Omniglot) and with ё (Omniglot: body, then two dots, in 70%). No source opened states the direction of the mark.",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "latn.i-diaeresis": {
+   "glyph": "ï",
+   "forms": {
+    "print": {
+     "pen_downs": 3,
+     "min_pen_downs": 3,
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.5,0.3],[0.5,1]], "words": "start at the top of the stem -> straight down"},
+      {"kind": "dot", "waypoints": [[0.3,0.05]], "words": "left dot, after the body"},
+      {"kind": "dot", "waypoints": [[0.7,0.05]], "words": "right dot"}
+     ],
+     "base": "latn.i",
+     "evidence": [
+     ],
+     "sources": ["background"],
+     "note": "Base letter first, mark last: by analogy with the dot of i and j (last in 94 to 100% of UJI and 75 to 85% of Omniglot) and with ё (Omniglot: body, then two dots, in 70%). No source opened states the direction of the mark. The two dots replace the dot.",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "latn.c-cedilla": {
+   "glyph": "ç",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "min_pen_downs": 2,
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.9,0.2],[0.5,0],[0.05,0.5],[0.5,1],[0.95,0.8]], "words": "start at the top right (about 2 o'clock) -> anticlockwise over the top -> down the left -> round the bottom -> stop at the lower right"},
+      {"kind": "mark", "waypoints": [[0.5,0.82],[0.6,0.92],[0.4,1]], "words": "lift -> cedilla last, a small hook under the letter (assumed)"}
+     ],
+     "base": "latn.c",
+     "evidence": [
+     ],
+     "sources": ["background"],
+     "note": "Base letter first, mark last: by analogy with the dot of i and j (last in 94 to 100% of UJI and 75 to 85% of Omniglot) and with ё (Omniglot: body, then two dots, in 70%). No source opened states the direction of the mark.",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "latn.oe": {
+   "glyph": "œ",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "min_pen_downs": 2,
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.3,0.02],[0.03,0.5],[0.25,1],[0.48,0.5],[0.3,0.02]], "words": "o first: anticlockwise from the top"},
+      {"kind": "body", "waypoints": [[0.5,0.5],[0.95,0.5],[0.75,0],[0.5,0.5],[0.75,1],[0.97,0.8]], "words": "e from the point where it touches the o: across, anticlockwise over the top, round the bottom (assumed)"}
+     ],
+     "evidence": [
+     ],
+     "sources": ["background"],
+     "note": "No source opened. The order o then e follows left to right; whether the pen lifts is not known.",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "latn.inverted-question": {
+   "glyph": "¿",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "min_pen_downs": 2,
+     "strokes": [
+      {"kind": "dot", "waypoints": [[0.5,0.05]], "words": "dot at the top first (assumed: top to bottom)"},
+      {"kind": "body", "waypoints": [[0.5,0.3],[0.5,0.5],[0.2,0.75],[0.5,1],[0.85,0.85]], "words": "from under the dot straight down -> curve left and round the bottom -> up at the right (assumed)"}
+     ],
+     "evidence": [
+     ],
+     "sources": ["background"],
+     "note": "No source opened and no pen data. Whether writers start with the dot or mirror the order of ? is exactly what the larger UJI set (version 2) would show.",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "latn.inverted-exclamation": {
+   "glyph": "¡",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "min_pen_downs": 2,
+     "strokes": [
+      {"kind": "dot", "waypoints": [[0.5,0.05]], "words": "dot at the top first (assumed)"},
+      {"kind": "body", "waypoints": [[0.5,0.3],[0.5,1]], "words": "straight down"}
+     ],
+     "evidence": [
+     ],
+     "sources": ["background"],
+     "note": "No source opened and no pen data.",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "cyrl.а": {
+   "glyph": "а",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.2,0.15],[0.5,0],[0.82,0.2],[0.85,1]], "words": "two-storey shape of the print model: start at the top left of the hook -> over the top -> straight down the right side"},
+      {"kind": "body", "waypoints": [[0.85,0.5],[0.45,0.45],[0.1,0.72],[0.45,1],[0.85,0.82]], "words": "lift -> bowl: from the stem at half height anticlockwise round and back to the stem"}
+     ],
+     "start": {"vertical": "top|mid", "horizontal": "left", "first_move": "right|up-right"},
+     "evidence": [
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 2 80%, 1 15%, 4 5%; start: top 85%, mid 15% / left 100%; first move: right 65%, up-right 30%, down-right 5%; main turn: anticlockwise 65%, clockwise 30%", "agrees_start": true, "agrees_count": true}
+     ],
+     "sources": ["omniglot"],
+     "variants": ["one-storey а, written exactly like Latin a: what Russians write by hand"],
+     "note": "Only Omniglot speaks for the two-storey shape. The one-storey shape has the evidence of Latin a.",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "cyrl.А": {
+   "glyph": "А",
+   "forms": {
+    "print": {
+     "pen_downs": 3,
+     "min_pen_downs": 2,
+     "accepted_pen_downs": [2, 3],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.5,0],[0.05,1]], "words": "start at the top -> slant down to the bottom left"},
+      {"kind": "body", "waypoints": [[0.5,0],[0.95,1]], "words": "lift -> back to the top -> slant down to the bottom right"},
+      {"kind": "late", "waypoints": [[0.22,0.65],[0.78,0.65]], "words": "lift -> bar from left to right"}
+     ],
+     "start": {"vertical": "top", "first_move": "down-left|down"},
+     "shape_twin": "latn.A",
+     "evidence": [
+      {"source": "uji", "about": "shape twin A", "measured": "n=22; strokes: 2 68%, 1 32%; start: bottom 50%, top 32% / left 64%, right 18%; first move: up 41%, down 32%, down-left 14%; main turn: none 59%, clockwise 32%", "agrees_start": false, "agrees_count": true},
+      {"source": "edu-arrows", "about": "shape twin A", "measured": "start: top / centre; first move: down-left", "agrees_start": true}
+     ],
+     "sources": ["uji", "edu-arrows"],
+     "dispute": "Half of the UJI writers start at the bottom left and draw up and down in one stroke; the Victorian font starts at the top.",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "cyrl.б": {
+   "glyph": "б",
+   "forms": {
+    "print": {
+     "pen_downs": 1,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 1],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.9,0.02],[0.4,0.12],[0.12,0.6],[0.45,1],[0.88,0.72],[0.5,0.45],[0.15,0.62]], "words": "start at the right end of the flag -> left along the flag -> down the left side -> anticlockwise round the bowl -> close"}
+     ],
+     "start": {"vertical": "top", "horizontal": "right|centre", "first_move": "left|down-left"},
+     "shape_twin": "latn.6",
+     "evidence": [
+      {"source": "uji", "about": "shape twin 6", "measured": "n=22; strokes: 1 100%; start: top 100% / right 91%, centre 9%; first move: down-left 77%, left 23%; main turn: anticlockwise 100%", "agrees_start": true, "agrees_count": true},
+      {"source": "pendigits", "about": "shape twin 6", "measured": "n=720; start: top 100%, mid 0% / right 82%, centre 17%; first move: left 65%, down-left 30%, up-left 2%; turn: anticlockwise 100%, none 0%", "agrees_start": true},
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 1 100%; start: top 100% / right 90%, centre 10%; first move: down-left 90%, down 5%, left 5%; main turn: anticlockwise 100%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "shape twin 6", "measured": "start: top / right; first move: down-left", "agrees_start": true}
+     ],
+     "sources": ["uji", "pendigits", "omniglot", "edu-arrows"],
+     "note": "Same movement as the digit 6 with a longer flag.",
+     "ready_start": true,
+     "ready": true,
+     "ready_basis": "shape-twin",
+     "confidence": "medium"
+    }
+   }
+  },
+  "cyrl.Б": {
+   "glyph": "Б",
+   "forms": {
+    "print": {
+     "pen_downs": 3,
+     "min_pen_downs": 2,
+     "accepted_pen_downs": [2, 3],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.12,0],[0.12,1]], "words": "start at the top left -> straight down", "may_merge_with_next": true},
+      {"kind": "body", "waypoints": [[0.12,0.48],[0.6,0.48],[0.9,0.74],[0.6,1],[0.12,1]], "words": "back up to the middle (retrace, or lift) -> clockwise round the bowl to the foot"},
+      {"kind": "late", "waypoints": [[0.12,0],[0.85,0]], "words": "lift -> top bar from left to right"}
+     ],
+     "start": {"vertical": "top", "horizontal": "left", "first_move": "down"},
+     "evidence": [
+     ],
+     "sources": ["background"],
+     "note": "No pen data for the capital (Omniglot has the small letter only) and no source opened. Assembled from Ь and Г.",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "cyrl.в": {
+   "glyph": "в",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.1,0],[0.1,1]], "words": "start at the top left -> straight down", "may_merge_with_next": true},
+      {"kind": "body", "waypoints": [[0.1,0],[0.6,0],[0.85,0.25],[0.6,0.5],[0.1,0.5],[0.65,0.5],[0.9,0.75],[0.6,1],[0.1,1]], "words": "back to the top (lift, or retrace the stem) -> clockwise round the upper bowl to the middle of the stem -> clockwise round the lower bowl to the foot"}
+     ],
+     "start": {"vertical": "top", "horizontal": "left|centre", "first_move": "down"},
+     "shape_twin": "latn.B",
+     "evidence": [
+      {"source": "uji", "about": "shape twin B", "measured": "n=22; strokes: 1 73%, 2 27%; start: top 86%, mid 14% / left 82%, centre 18%; first move: down 95%, down-left 5%; main turn: clockwise 73%, none 18%", "agrees_start": true, "agrees_count": true},
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 2 75%, 1 10%, 4 5%; start: top 95%, bottom 5% / left 100%; first move: down 95%, up 5%; main turn: clockwise 80%, none 15%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "shape twin B", "measured": "start: top / left; first move: down", "agrees_start": true}
+     ],
+     "sources": ["uji", "omniglot", "edu-arrows"],
+     "ready_start": true,
+     "ready": true,
+     "ready_basis": "shape-twin",
+     "confidence": "medium"
+    }
+   }
+  },
+  "cyrl.В": {
+   "glyph": "В",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.1,0],[0.1,1]], "words": "start at the top left -> straight down", "may_merge_with_next": true},
+      {"kind": "body", "waypoints": [[0.1,0],[0.6,0],[0.85,0.25],[0.6,0.5],[0.1,0.5],[0.65,0.5],[0.9,0.75],[0.6,1],[0.1,1]], "words": "back to the top (lift, or retrace the stem) -> clockwise round the upper bowl to the middle of the stem -> clockwise round the lower bowl to the foot"}
+     ],
+     "start": {"vertical": "top", "horizontal": "left|centre", "first_move": "down"},
+     "shape_twin": "latn.B",
+     "evidence": [
+      {"source": "uji", "about": "shape twin B", "measured": "n=22; strokes: 1 73%, 2 27%; start: top 86%, mid 14% / left 82%, centre 18%; first move: down 95%, down-left 5%; main turn: clockwise 73%, none 18%", "agrees_start": true, "agrees_count": true},
+      {"source": "omniglot", "about": "the small print letter в, same shape", "measured": "n=20; strokes: 2 75%, 1 10%, 4 5%; start: top 95%, bottom 5% / left 100%; first move: down 95%, up 5%; main turn: clockwise 80%, none 15%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "shape twin B", "measured": "start: top / left; first move: down", "agrees_start": true}
+     ],
+     "sources": ["uji", "omniglot", "edu-arrows"],
+     "ready_start": true,
+     "ready": true,
+     "ready_basis": "shape-twin",
+     "confidence": "medium"
+    }
+   }
+  },
+  "cyrl.г": {
+   "glyph": "г",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.15,0],[0.15,1]], "words": "start at the top left -> straight down"},
+      {"kind": "body", "waypoints": [[0.15,0],[0.9,0]], "words": "lift -> top bar from left to right"}
+     ],
+     "start": {"vertical": "top", "horizontal": "left", "first_move": "down"},
+     "evidence": [
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 2 60%, 1 40%; start: top 80%, bottom 20% / left 80%, right 20%; first move: down 45%, left 20%, up 20%; main turn: none 100%", "agrees_start": false, "agrees_count": true}
+     ],
+     "sources": ["omniglot"],
+     "variants": ["one stroke: up the stem and right along the bar", "one stroke: left along the bar and down the stem"],
+     "dispute": "Omniglot: stem then bar in 45%; one stroke in 40%, half of those from the foot upward and half from the right end of the bar.",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "cyrl.Г": {
+   "glyph": "Г",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.15,0],[0.15,1]], "words": "start at the top left -> straight down"},
+      {"kind": "body", "waypoints": [[0.15,0],[0.9,0]], "words": "lift -> top bar from left to right"}
+     ],
+     "start": {"vertical": "top", "horizontal": "left", "first_move": "down"},
+     "evidence": [
+      {"source": "omniglot", "about": "the small print letter г, same shape", "measured": "n=20; strokes: 2 60%, 1 40%; start: top 80%, bottom 20% / left 80%, right 20%; first move: down 45%, left 20%, up 20%; main turn: none 100%", "agrees_start": false, "agrees_count": true}
+     ],
+     "sources": ["omniglot"],
+     "variants": ["one stroke: up the stem and right along the bar", "one stroke: left along the bar and down the stem"],
+     "dispute": "Omniglot: stem then bar in 45%; one stroke in 40%, half of those from the foot upward and half from the right end of the bar.",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "cyrl.д": {
+   "glyph": "д",
+   "forms": {
+    "print": {
+     "pen_downs": 5,
+     "min_pen_downs": 2,
+     "accepted_pen_downs": [2, 6],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.4,0],[0.3,0.6],[0.12,0.82]], "words": "left side: from the top slant down to the left"},
+      {"kind": "body", "waypoints": [[0.4,0],[0.82,0],[0.82,0.82]], "words": "lift -> from the top right along the roof -> straight down the right side"},
+      {"kind": "body", "waypoints": [[0.02,0.82],[0.98,0.82]], "words": "lift -> base bar from left to right"},
+      {"kind": "late", "waypoints": [[0.05,0.82],[0.05,1]], "words": "lift -> left foot, down"},
+      {"kind": "late", "waypoints": [[0.95,0.82],[0.95,1]], "words": "lift -> right foot, down"}
+     ],
+     "start": {"vertical": "top|bottom", "first_move": "down-left|down|up|right|up-right"},
+     "evidence": [
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 2 40%, 6 20%, 3 15%; start: bottom 55%, top 25% / left 100%; first move: up 35%, right 30%, up-right 20%; main turn: none 65%, clockwise 35%", "agrees_start": true, "agrees_count": true}
+     ],
+     "sources": ["omniglot"],
+     "variants": ["handwritten д like Latin g (small) and D (capital): what Russians write by hand", "triangular Д with a pointed top"],
+     "dispute": "No agreement at all in Omniglot (2 to 7 strokes, 55% start at the bottom). Order here is a guess from the top-down, left-to-right rule.",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "cyrl.Д": {
+   "glyph": "Д",
+   "forms": {
+    "print": {
+     "pen_downs": 5,
+     "min_pen_downs": 2,
+     "accepted_pen_downs": [2, 6],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.4,0],[0.3,0.6],[0.12,0.82]], "words": "left side: from the top slant down to the left"},
+      {"kind": "body", "waypoints": [[0.4,0],[0.82,0],[0.82,0.82]], "words": "lift -> from the top right along the roof -> straight down the right side"},
+      {"kind": "body", "waypoints": [[0.02,0.82],[0.98,0.82]], "words": "lift -> base bar from left to right"},
+      {"kind": "late", "waypoints": [[0.05,0.82],[0.05,1]], "words": "lift -> left foot, down"},
+      {"kind": "late", "waypoints": [[0.95,0.82],[0.95,1]], "words": "lift -> right foot, down"}
+     ],
+     "start": {"vertical": "top|bottom", "first_move": "down-left|down|up|right|up-right"},
+     "evidence": [
+      {"source": "omniglot", "about": "the small print letter д, same shape", "measured": "n=20; strokes: 2 40%, 6 20%, 3 15%; start: bottom 55%, top 25% / left 100%; first move: up 35%, right 30%, up-right 20%; main turn: none 65%, clockwise 35%", "agrees_start": true, "agrees_count": true}
+     ],
+     "sources": ["omniglot"],
+     "variants": ["handwritten д like Latin g (small) and D (capital): what Russians write by hand", "triangular Д with a pointed top"],
+     "dispute": "No agreement at all in Omniglot (2 to 7 strokes, 55% start at the bottom). Order here is a guess from the top-down, left-to-right rule.",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "cyrl.е": {
+   "glyph": "е",
+   "forms": {
+    "print": {
+     "pen_downs": 1,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 1],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.08,0.5],[0.92,0.5],[0.75,0.1],[0.45,0],[0.08,0.5],[0.45,1],[0.92,0.8]], "words": "start in the middle at the left -> straight across to the right -> anticlockwise up and over the top -> down the left -> round the bottom -> stop at the lower right"}
+     ],
+     "start": {"vertical": "mid", "horizontal": "left", "first_move": "right|up-right"},
+     "shape_twin": "latn.e",
+     "evidence": [
+      {"source": "uji", "about": "shape twin e", "measured": "n=22; strokes: 1 100%; start: mid 91%, bottom 9% / left 95%, centre 5%; first move: up-right 59%, right 41%; main turn: anticlockwise 100%", "agrees_start": true, "agrees_count": true},
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 1 95%, 2 5%; start: mid 95%, top 5% / left 100%; first move: right 80%, up-right 20%; main turn: anticlockwise 100%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "shape twin e", "measured": "start: mid / left; first move: right", "agrees_start": true}
+     ],
+     "sources": ["uji", "omniglot", "edu-arrows"],
+     "ready_start": true,
+     "ready": true,
+     "ready_basis": "shape-twin",
+     "confidence": "medium"
+    }
+   }
+  },
+  "cyrl.Е": {
+   "glyph": "Е",
+   "forms": {
+    "print": {
+     "pen_downs": 4,
+     "min_pen_downs": 3,
+     "accepted_pen_downs": [3, 4],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.12,0],[0.12,1]], "words": "start at the top left -> straight down"},
+      {"kind": "body", "waypoints": [[0.12,0],[0.88,0]], "words": "lift -> top bar from left to right"},
+      {"kind": "body", "waypoints": [[0.12,0.5],[0.75,0.5]], "words": "lift -> middle bar from left to right"},
+      {"kind": "body", "waypoints": [[0.12,1],[0.88,1]], "words": "lift -> bottom bar from left to right"}
+     ],
+     "start": {"vertical": "top", "horizontal": "left|centre", "first_move": "down"},
+     "shape_twin": "latn.E",
+     "evidence": [
+      {"source": "uji", "about": "shape twin E", "measured": "n=22; strokes: 3 73%, 1 27%; start: top 86%, mid 14% / left 68%, centre 23%; first move: down 73%, down-left 14%, right 9%; main turn: anticlockwise 50%, none 45%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "shape twin E", "measured": "start: top / left; first move: down", "agrees_start": true}
+     ],
+     "sources": ["uji", "edu-arrows"],
+     "ready_start": true,
+     "ready": false,
+     "confidence": "medium"
+    }
+   }
+  },
+  "cyrl.ё": {
+   "glyph": "ё",
+   "forms": {
+    "print": {
+     "pen_downs": 3,
+     "min_pen_downs": 3,
+     "accepted_pen_downs": [3, 3],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.08,0.5],[0.92,0.5],[0.75,0.1],[0.45,0],[0.08,0.5],[0.45,1],[0.92,0.8]], "words": "start in the middle at the left -> straight across to the right -> anticlockwise up and over the top -> down the left -> round the bottom -> stop at the lower right"},
+      {"kind": "dot", "waypoints": [[0.3,0.03]], "words": "left dot, after the body"},
+      {"kind": "dot", "waypoints": [[0.7,0.03]], "words": "right dot"}
+     ],
+     "start": {"vertical": "mid", "horizontal": "left", "first_move": "right|up-right"},
+     "shape_twin": "latn.e",
+     "evidence": [
+      {"source": "uji", "about": "shape twin e", "measured": "n=22; strokes: 1 100%; start: mid 91%, bottom 9% / left 95%, centre 5%; first move: up-right 59%, right 41%; main turn: anticlockwise 100%", "agrees_start": true, "agrees_count": false},
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 3 70%, 4 20%, 6 5%; start: mid 90%, top 10% / left 100%; first move: right 80%, up-right 10%, down 5%; main turn: anticlockwise 100%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "shape twin e", "measured": "start: mid / left; first move: right", "agrees_start": true}
+     ],
+     "sources": ["uji", "omniglot", "edu-arrows"],
+     "note": "Body first, then the two dots, left then right: 70% in Omniglot. Box includes the dots, so the body starts lower than 'mid' suggests.",
+     "ready_start": true,
+     "ready": false,
+     "confidence": "medium"
+    }
+   }
+  },
+  "cyrl.Ё": {
+   "glyph": "Ё",
+   "forms": {
+    "print": {
+     "pen_downs": 6,
+     "min_pen_downs": 5,
+     "accepted_pen_downs": [5, 6],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.12,0],[0.12,1]], "words": "start at the top left -> straight down"},
+      {"kind": "body", "waypoints": [[0.12,0],[0.88,0]], "words": "lift -> top bar from left to right"},
+      {"kind": "body", "waypoints": [[0.12,0.5],[0.75,0.5]], "words": "lift -> middle bar from left to right"},
+      {"kind": "body", "waypoints": [[0.12,1],[0.88,1]], "words": "lift -> bottom bar from left to right"},
+      {"kind": "dot", "waypoints": [[0.3,0.03]], "words": "left dot, after the body"},
+      {"kind": "dot", "waypoints": [[0.7,0.03]], "words": "right dot"}
+     ],
+     "start": {"vertical": "top", "horizontal": "left", "first_move": "down"},
+     "shape_twin": "latn.E",
+     "evidence": [
+      {"source": "uji", "about": "shape twin E", "measured": "n=22; strokes: 3 73%, 1 27%; start: top 86%, mid 14% / left 68%, centre 23%; first move: down 73%, down-left 14%, right 9%; main turn: anticlockwise 50%, none 45%", "agrees_start": true, "agrees_count": false},
+      {"source": "edu-arrows", "about": "shape twin E", "measured": "start: top / left; first move: down", "agrees_start": true}
+     ],
+     "sources": ["uji", "edu-arrows"],
+     "note": "Capital: no pen data. Body as Е, dots last.",
+     "ready_start": true,
+     "ready": false,
+     "confidence": "medium"
+    }
+   }
+  },
+  "cyrl.ж": {
+   "glyph": "ж",
+   "forms": {
+    "print": {
+     "pen_downs": 3,
+     "min_pen_downs": 3,
+     "accepted_pen_downs": [3, 5],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.5,0],[0.5,1]], "words": "middle stem first: top -> straight down"},
+      {"kind": "body", "waypoints": [[0.05,0],[0.5,0.5],[0.05,1]], "words": "lift -> left side: from the top left in to the middle -> out to the bottom left"},
+      {"kind": "body", "waypoints": [[0.95,0],[0.5,0.5],[0.95,1]], "words": "lift -> right side: from the top right in to the middle -> out to the bottom right"}
+     ],
+     "start": {"vertical": "top", "first_move": "down|down-right"},
+     "evidence": [
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 3 55%, 4 25%, 5 15%; start: top 95%, bottom 5% / left 55%, centre 45%; first move: down 60%, down-right 35%, up 5%; main turn: none 55%, clockwise 25%", "agrees_start": true, "agrees_count": true}
+     ],
+     "sources": ["omniglot"],
+     "variants": ["an X with a stem through it (two diagonals, then the stem)"],
+     "dispute": "Omniglot: 3 strokes in 55%, and no order reaches a third of the writers.",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "cyrl.Ж": {
+   "glyph": "Ж",
+   "forms": {
+    "print": {
+     "pen_downs": 3,
+     "min_pen_downs": 3,
+     "accepted_pen_downs": [3, 5],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.5,0],[0.5,1]], "words": "middle stem first: top -> straight down"},
+      {"kind": "body", "waypoints": [[0.05,0],[0.5,0.5],[0.05,1]], "words": "lift -> left side: from the top left in to the middle -> out to the bottom left"},
+      {"kind": "body", "waypoints": [[0.95,0],[0.5,0.5],[0.95,1]], "words": "lift -> right side: from the top right in to the middle -> out to the bottom right"}
+     ],
+     "start": {"vertical": "top", "first_move": "down|down-right"},
+     "evidence": [
+      {"source": "omniglot", "about": "the small print letter ж, same shape", "measured": "n=20; strokes: 3 55%, 4 25%, 5 15%; start: top 95%, bottom 5% / left 55%, centre 45%; first move: down 60%, down-right 35%, up 5%; main turn: none 55%, clockwise 25%", "agrees_start": true, "agrees_count": true}
+     ],
+     "sources": ["omniglot"],
+     "variants": ["an X with a stem through it (two diagonals, then the stem)"],
+     "dispute": "Omniglot: 3 strokes in 55%, and no order reaches a third of the writers.",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "cyrl.з": {
+   "glyph": "з",
+   "forms": {
+    "print": {
+     "pen_downs": 1,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 1],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.12,0.1],[0.5,0],[0.85,0.22],[0.45,0.48],[0.88,0.75],[0.5,1],[0.08,0.88]], "words": "start at the top left -> clockwise round the upper curve to the middle -> clockwise round the lower curve -> stop at the bottom left"}
+     ],
+     "start": {"vertical": "top", "horizontal": "left|centre", "first_move": "right|up-right|down-right"},
+     "shape_twin": "latn.3",
+     "evidence": [
+      {"source": "uji", "about": "shape twin 3", "measured": "n=22; strokes: 1 100%; start: top 100% / left 82%, centre 18%; first move: right 73%, down-right 23%, up-right 5%; main turn: clockwise 82%, none 18%", "agrees_start": true, "agrees_count": true},
+      {"source": "pendigits", "about": "shape twin 3", "measured": "n=719; start: top 90%, mid 10% / left 65%, centre 34%; first move: right 52%, up-right 40%, up 7%; turn: clockwise 98%, none 2%", "agrees_start": true},
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 1 95%, 2 5%; start: top 100% / left 95%, centre 5%; first move: right 80%, down-right 20%; main turn: clockwise 100%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "shape twin 3", "measured": "start: top / left; first move: right", "agrees_start": true}
+     ],
+     "sources": ["uji", "pendigits", "omniglot", "edu-arrows"],
+     "ready_start": true,
+     "ready": true,
+     "ready_basis": "shape-twin",
+     "confidence": "medium"
+    }
+   }
+  },
+  "cyrl.З": {
+   "glyph": "З",
+   "forms": {
+    "print": {
+     "pen_downs": 1,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 1],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.12,0.1],[0.5,0],[0.85,0.22],[0.45,0.48],[0.88,0.75],[0.5,1],[0.08,0.88]], "words": "start at the top left -> clockwise round the upper curve to the middle -> clockwise round the lower curve -> stop at the bottom left"}
+     ],
+     "start": {"vertical": "top", "horizontal": "left|centre", "first_move": "right|up-right|down-right"},
+     "shape_twin": "latn.3",
+     "evidence": [
+      {"source": "uji", "about": "shape twin 3", "measured": "n=22; strokes: 1 100%; start: top 100% / left 82%, centre 18%; first move: right 73%, down-right 23%, up-right 5%; main turn: clockwise 82%, none 18%", "agrees_start": true, "agrees_count": true},
+      {"source": "pendigits", "about": "shape twin 3", "measured": "n=719; start: top 90%, mid 10% / left 65%, centre 34%; first move: right 52%, up-right 40%, up 7%; turn: clockwise 98%, none 2%", "agrees_start": true},
+      {"source": "omniglot", "about": "the small print letter з, same shape", "measured": "n=20; strokes: 1 95%, 2 5%; start: top 100% / left 95%, centre 5%; first move: right 80%, down-right 20%; main turn: clockwise 100%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "shape twin 3", "measured": "start: top / left; first move: right", "agrees_start": true}
+     ],
+     "sources": ["uji", "pendigits", "omniglot", "edu-arrows"],
+     "ready_start": true,
+     "ready": true,
+     "ready_basis": "shape-twin",
+     "confidence": "medium"
+    }
+   }
+  },
+  "cyrl.и": {
+   "glyph": "и",
+   "forms": {
+    "print": {
+     "pen_downs": 3,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 3],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.1,0],[0.1,1]], "words": "start at the top left -> straight down", "may_merge_with_next": true},
+      {"kind": "body", "waypoints": [[0.1,1],[0.9,0]], "words": "slant up to the top right", "may_merge_with_next": true},
+      {"kind": "body", "waypoints": [[0.9,0],[0.9,1]], "words": "straight down"}
+     ],
+     "start": {"vertical": "top", "horizontal": "left", "first_move": "down"},
+     "evidence": [
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 1 70%, 3 20%, 2 5%; start: top 95%, bottom 5% / left 95%, right 5%; first move: down 95%, up 5%; main turn: none 100%", "agrees_start": true, "agrees_count": true}
+     ],
+     "sources": ["omniglot"],
+     "note": "One zigzag stroke in 70% of Omniglot. No second source.",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "cyrl.И": {
+   "glyph": "И",
+   "forms": {
+    "print": {
+     "pen_downs": 3,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 3],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.1,0],[0.1,1]], "words": "start at the top left -> straight down", "may_merge_with_next": true},
+      {"kind": "body", "waypoints": [[0.1,1],[0.9,0]], "words": "slant up to the top right", "may_merge_with_next": true},
+      {"kind": "body", "waypoints": [[0.9,0],[0.9,1]], "words": "straight down"}
+     ],
+     "start": {"vertical": "top", "horizontal": "left", "first_move": "down"},
+     "evidence": [
+      {"source": "omniglot", "about": "the small print letter и, same shape", "measured": "n=20; strokes: 1 70%, 3 20%, 2 5%; start: top 95%, bottom 5% / left 95%, right 5%; first move: down 95%, up 5%; main turn: none 100%", "agrees_start": true, "agrees_count": true}
+     ],
+     "sources": ["omniglot"],
+     "note": "One zigzag stroke in 70% of Omniglot. No second source.",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "cyrl.й": {
+   "glyph": "й",
+   "forms": {
+    "print": {
+     "pen_downs": 4,
+     "min_pen_downs": 2,
+     "accepted_pen_downs": [2, 4],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.1,0.22],[0.1,1]], "words": "as и: start at the top left -> straight down", "may_merge_with_next": true},
+      {"kind": "body", "waypoints": [[0.1,1],[0.9,0.22]], "words": "slant up to the top right", "may_merge_with_next": true},
+      {"kind": "body", "waypoints": [[0.9,0.22],[0.9,1]], "words": "straight down"},
+      {"kind": "mark", "waypoints": [[0.3,0],[0.5,0.1],[0.7,0]], "words": "lift -> the short mark above last, a small cup from left to right"}
+     ],
+     "start": {"vertical": "mid|top", "horizontal": "left", "first_move": "down"},
+     "evidence": [
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 2 55%, 4 25%, 3 15%; start: mid 70%, top 30% / left 100%; first move: down 90%, down-right 10%; main turn: none 70%, anticlockwise 30%", "agrees_start": true, "agrees_count": true}
+     ],
+     "sources": ["omniglot"],
+     "note": "Body then mark in Omniglot. No second source.",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "cyrl.Й": {
+   "glyph": "Й",
+   "forms": {
+    "print": {
+     "pen_downs": 4,
+     "min_pen_downs": 2,
+     "accepted_pen_downs": [2, 4],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.1,0.22],[0.1,1]], "words": "as и: start at the top left -> straight down", "may_merge_with_next": true},
+      {"kind": "body", "waypoints": [[0.1,1],[0.9,0.22]], "words": "slant up to the top right", "may_merge_with_next": true},
+      {"kind": "body", "waypoints": [[0.9,0.22],[0.9,1]], "words": "straight down"},
+      {"kind": "mark", "waypoints": [[0.3,0],[0.5,0.1],[0.7,0]], "words": "lift -> the short mark above last, a small cup from left to right"}
+     ],
+     "start": {"vertical": "mid|top", "horizontal": "left", "first_move": "down"},
+     "evidence": [
+      {"source": "omniglot", "about": "the small print letter й, same shape", "measured": "n=20; strokes: 2 55%, 4 25%, 3 15%; start: mid 70%, top 30% / left 100%; first move: down 90%, down-right 10%; main turn: none 70%, anticlockwise 30%", "agrees_start": true, "agrees_count": true}
+     ],
+     "sources": ["omniglot"],
+     "note": "Body then mark in Omniglot. No second source.",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "cyrl.к": {
+   "glyph": "к",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "min_pen_downs": 2,
+     "accepted_pen_downs": [2, 3],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.1,0],[0.1,1]], "words": "start at the top left -> straight down"},
+      {"kind": "body", "waypoints": [[0.9,0],[0.12,0.55],[0.92,1]], "words": "lift -> from the top right slant in to the middle of the stem -> slant out to the bottom right"}
+     ],
+     "start": {"vertical": "top", "horizontal": "left|centre", "first_move": "down"},
+     "shape_twin": "latn.K",
+     "evidence": [
+      {"source": "uji", "about": "shape twin K", "measured": "n=22; strokes: 2 68%, 3 18%, 1 14%; start: top 100% / left 82%, centre 18%; first move: down 91%, down-left 9%; main turn: anticlockwise 45%, none 45%", "agrees_start": true, "agrees_count": true},
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 3 65%, 2 25%, 4 10%; start: top 100% / left 100%; first move: down 100%; main turn: none 90%, clockwise 10%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "shape twin K", "measured": "start: top / left; first move: down", "agrees_start": true}
+     ],
+     "sources": ["uji", "omniglot", "edu-arrows"],
+     "ready_start": true,
+     "ready": true,
+     "ready_basis": "shape-twin",
+     "confidence": "medium"
+    }
+   }
+  },
+  "cyrl.К": {
+   "glyph": "К",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "min_pen_downs": 2,
+     "accepted_pen_downs": [2, 3],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.1,0],[0.1,1]], "words": "start at the top left -> straight down"},
+      {"kind": "body", "waypoints": [[0.9,0],[0.12,0.55],[0.92,1]], "words": "lift -> from the top right slant in to the middle of the stem -> slant out to the bottom right"}
+     ],
+     "start": {"vertical": "top", "horizontal": "left|centre", "first_move": "down"},
+     "shape_twin": "latn.K",
+     "evidence": [
+      {"source": "uji", "about": "shape twin K", "measured": "n=22; strokes: 2 68%, 3 18%, 1 14%; start: top 100% / left 82%, centre 18%; first move: down 91%, down-left 9%; main turn: anticlockwise 45%, none 45%", "agrees_start": true, "agrees_count": true},
+      {"source": "omniglot", "about": "the small print letter к, same shape", "measured": "n=20; strokes: 3 65%, 2 25%, 4 10%; start: top 100% / left 100%; first move: down 100%; main turn: none 90%, clockwise 10%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "shape twin K", "measured": "start: top / left; first move: down", "agrees_start": true}
+     ],
+     "sources": ["uji", "omniglot", "edu-arrows"],
+     "ready_start": true,
+     "ready": true,
+     "ready_basis": "shape-twin",
+     "confidence": "medium"
+    }
+   }
+  },
+  "cyrl.л": {
+   "glyph": "л",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 3],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.5,0],[0.3,0.7],[0.05,1]], "words": "start at the top -> slant down the left side to the foot"},
+      {"kind": "body", "waypoints": [[0.5,0],[0.92,0],[0.92,1]], "words": "lift -> from the top right along the roof -> straight down"}
+     ],
+     "start": {"vertical": "top|bottom", "first_move": "down-left|down|up-right|right"},
+     "evidence": [
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 1 50%, 2 35%, 3 10%; start: bottom 55%, top 45% / left 65%, centre 30%; first move: up-right 50%, right 40%, down 5%; main turn: none 95%, clockwise 5%", "agrees_start": true, "agrees_count": true}
+     ],
+     "sources": ["omniglot"],
+     "variants": ["pointed л like an upturned V", "one stroke from the bottom left"],
+     "dispute": "Half of the Omniglot writers start at the bottom left and go up and over in one stroke.",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "cyrl.Л": {
+   "glyph": "Л",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 3],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.5,0],[0.3,0.7],[0.05,1]], "words": "start at the top -> slant down the left side to the foot"},
+      {"kind": "body", "waypoints": [[0.5,0],[0.92,0],[0.92,1]], "words": "lift -> from the top right along the roof -> straight down"}
+     ],
+     "start": {"vertical": "top|bottom", "first_move": "down-left|down|up-right|right"},
+     "evidence": [
+      {"source": "omniglot", "about": "the small print letter л, same shape", "measured": "n=20; strokes: 1 50%, 2 35%, 3 10%; start: bottom 55%, top 45% / left 65%, centre 30%; first move: up-right 50%, right 40%, down 5%; main turn: none 95%, clockwise 5%", "agrees_start": true, "agrees_count": true}
+     ],
+     "sources": ["omniglot"],
+     "variants": ["pointed л like an upturned V", "one stroke from the bottom left"],
+     "dispute": "Half of the Omniglot writers start at the bottom left and go up and over in one stroke.",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "cyrl.м": {
+   "glyph": "м",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.05,0],[0.05,1]], "words": "start at the top left -> straight down", "may_merge_with_next": true},
+      {"kind": "body", "waypoints": [[0.05,0],[0.5,0.85],[0.95,0],[0.95,1]], "words": "back to the top left (lift, or retrace) -> slant down to the middle -> slant up to the top right -> straight down"}
+     ],
+     "start": {"vertical": "top", "horizontal": "left", "first_move": "down"},
+     "shape_twin": "latn.M",
+     "evidence": [
+      {"source": "uji", "about": "shape twin M", "measured": "n=22; strokes: 1 100%; start: top 45%, bottom 27% / left 82%, centre 18%; first move: down 55%, up 23%, left 9%; main turn: none 68%, anticlockwise 27%", "agrees_start": false, "agrees_count": true},
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 1 55%, 2 20%, 4 15%; start: bottom 65%, top 35% / left 100%; first move: up 60%, down 35%, up-right 5%; main turn: none 75%, clockwise 25%", "agrees_start": false, "agrees_count": true},
+      {"source": "edu-arrows", "about": "shape twin M", "measured": "start: bottom / left; first move: up", "agrees_start": false}
+     ],
+     "sources": ["uji", "omniglot", "edu-arrows"],
+     "dispute": "Start at the top left and go down (55% of UJI; background: US programmes) against start at the bottom left and go up in one stroke (Victorian font, 65% of Omniglot for м, a quarter of UJI).",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "cyrl.М": {
+   "glyph": "М",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.05,0],[0.05,1]], "words": "start at the top left -> straight down", "may_merge_with_next": true},
+      {"kind": "body", "waypoints": [[0.05,0],[0.5,0.85],[0.95,0],[0.95,1]], "words": "back to the top left (lift, or retrace) -> slant down to the middle -> slant up to the top right -> straight down"}
+     ],
+     "start": {"vertical": "top", "horizontal": "left", "first_move": "down"},
+     "shape_twin": "latn.M",
+     "evidence": [
+      {"source": "uji", "about": "shape twin M", "measured": "n=22; strokes: 1 100%; start: top 45%, bottom 27% / left 82%, centre 18%; first move: down 55%, up 23%, left 9%; main turn: none 68%, anticlockwise 27%", "agrees_start": false, "agrees_count": true},
+      {"source": "omniglot", "about": "the small print letter м, same shape", "measured": "n=20; strokes: 1 55%, 2 20%, 4 15%; start: bottom 65%, top 35% / left 100%; first move: up 60%, down 35%, up-right 5%; main turn: none 75%, clockwise 25%", "agrees_start": false, "agrees_count": true},
+      {"source": "edu-arrows", "about": "shape twin M", "measured": "start: bottom / left; first move: up", "agrees_start": false}
+     ],
+     "sources": ["uji", "omniglot", "edu-arrows"],
+     "dispute": "Start at the top left and go down (55% of UJI; background: US programmes) against start at the bottom left and go up in one stroke (Victorian font, 65% of Omniglot for м, a quarter of UJI).",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "cyrl.н": {
+   "glyph": "н",
+   "forms": {
+    "print": {
+     "pen_downs": 3,
+     "min_pen_downs": 2,
+     "accepted_pen_downs": [2, 3],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.1,0],[0.1,1]], "words": "start at the top left -> straight down"},
+      {"kind": "body", "waypoints": [[0.9,0],[0.9,1]], "words": "lift -> top right -> straight down"},
+      {"kind": "body", "waypoints": [[0.1,0.5],[0.9,0.5]], "words": "lift -> bar from left to right"}
+     ],
+     "accepted_orders": [[0,2,1]],
+     "start": {"vertical": "top", "horizontal": "left|centre", "first_move": "down"},
+     "shape_twin": "latn.H",
+     "evidence": [
+      {"source": "uji", "about": "shape twin H", "measured": "n=22; strokes: 2 45%, 3 36%, 1 18%; start: top 100% / left 82%, centre 18%; first move: down 100%; main turn: anticlockwise 45%, none 45%", "agrees_start": true, "agrees_count": true},
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 3 100%; start: top 90%, mid 10% / left 100%; first move: down 90%, right 10%; main turn: none 95%, anticlockwise 5%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "shape twin H", "measured": "start: top / left; first move: down", "agrees_start": true}
+     ],
+     "sources": ["uji", "omniglot", "edu-arrows"],
+     "ready_start": true,
+     "ready": true,
+     "ready_basis": "shape-twin",
+     "confidence": "medium"
+    }
+   }
+  },
+  "cyrl.Н": {
+   "glyph": "Н",
+   "forms": {
+    "print": {
+     "pen_downs": 3,
+     "min_pen_downs": 2,
+     "accepted_pen_downs": [2, 3],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.1,0],[0.1,1]], "words": "start at the top left -> straight down"},
+      {"kind": "body", "waypoints": [[0.9,0],[0.9,1]], "words": "lift -> top right -> straight down"},
+      {"kind": "body", "waypoints": [[0.1,0.5],[0.9,0.5]], "words": "lift -> bar from left to right"}
+     ],
+     "accepted_orders": [[0,2,1]],
+     "start": {"vertical": "top", "horizontal": "left|centre", "first_move": "down"},
+     "shape_twin": "latn.H",
+     "evidence": [
+      {"source": "uji", "about": "shape twin H", "measured": "n=22; strokes: 2 45%, 3 36%, 1 18%; start: top 100% / left 82%, centre 18%; first move: down 100%; main turn: anticlockwise 45%, none 45%", "agrees_start": true, "agrees_count": true},
+      {"source": "omniglot", "about": "the small print letter н, same shape", "measured": "n=20; strokes: 3 100%; start: top 90%, mid 10% / left 100%; first move: down 90%, right 10%; main turn: none 95%, anticlockwise 5%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "shape twin H", "measured": "start: top / left; first move: down", "agrees_start": true}
+     ],
+     "sources": ["uji", "omniglot", "edu-arrows"],
+     "ready_start": true,
+     "ready": true,
+     "ready_basis": "shape-twin",
+     "confidence": "medium"
+    }
+   }
+  },
+  "cyrl.о": {
+   "glyph": "о",
+   "forms": {
+    "print": {
+     "pen_downs": 1,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 1],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.6,0.02],[0.3,0.08],[0.05,0.5],[0.5,1],[0.95,0.5],[0.6,0.02]], "words": "start at the top (12 to 2 o'clock) -> anticlockwise all the way round -> close at the start"}
+     ],
+     "start": {"vertical": "top|mid", "first_move": "left|down-left|down"},
+     "shape_twin": "latn.O",
+     "evidence": [
+      {"source": "uji", "about": "shape twin O", "measured": "n=22; strokes: 1 100%; start: top 82%, mid 18% / centre 64%, left 23%; first move: down-left 68%, down 32%; main turn: anticlockwise 100%", "agrees_start": true, "agrees_count": true},
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 1 95%, 2 5%; start: top 90%, mid 10% / centre 45%, right 30%; first move: down-left 50%, left 20%, down 15%; main turn: anticlockwise 90%, clockwise 10%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "shape twin O", "measured": "start: top / right; first move: left", "agrees_start": true}
+     ],
+     "sources": ["uji", "omniglot", "edu-arrows"],
+     "ready_start": true,
+     "ready": true,
+     "ready_basis": "shape-twin",
+     "confidence": "medium"
+    }
+   }
+  },
+  "cyrl.О": {
+   "glyph": "О",
+   "forms": {
+    "print": {
+     "pen_downs": 1,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 1],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.6,0.02],[0.3,0.08],[0.05,0.5],[0.5,1],[0.95,0.5],[0.6,0.02]], "words": "start at the top (12 to 2 o'clock) -> anticlockwise all the way round -> close at the start"}
+     ],
+     "start": {"vertical": "top|mid", "first_move": "left|down-left|down"},
+     "shape_twin": "latn.O",
+     "evidence": [
+      {"source": "uji", "about": "shape twin O", "measured": "n=22; strokes: 1 100%; start: top 82%, mid 18% / centre 64%, left 23%; first move: down-left 68%, down 32%; main turn: anticlockwise 100%", "agrees_start": true, "agrees_count": true},
+      {"source": "omniglot", "about": "the small print letter о, same shape", "measured": "n=20; strokes: 1 95%, 2 5%; start: top 90%, mid 10% / centre 45%, right 30%; first move: down-left 50%, left 20%, down 15%; main turn: anticlockwise 90%, clockwise 10%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "shape twin O", "measured": "start: top / right; first move: left", "agrees_start": true}
+     ],
+     "sources": ["uji", "omniglot", "edu-arrows"],
+     "ready_start": true,
+     "ready": true,
+     "ready_basis": "shape-twin",
+     "confidence": "medium"
+    }
+   }
+  },
+  "cyrl.п": {
+   "glyph": "п",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 3],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.12,0],[0.12,1]], "words": "start at the top left -> straight down"},
+      {"kind": "body", "waypoints": [[0.12,0],[0.88,0],[0.88,1]], "words": "lift -> from the top left right along the roof -> straight down"}
+     ],
+     "start": {"vertical": "top", "horizontal": "left", "first_move": "down|right"},
+     "evidence": [
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 2 45%, 1 30%, 3 25%; start: top 70%, bottom 30% / left 100%; first move: down 35%, right 35%, up 30%; main turn: none 80%, clockwise 15%", "agrees_start": true, "agrees_count": true}
+     ],
+     "sources": ["omniglot"],
+     "variants": ["one stroke from the bottom left", "three strokes: left, right, roof"],
+     "dispute": "Omniglot: 30% start at the bottom left and go up, over and down in one stroke; the rest split between down-first and roof-first.",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "cyrl.П": {
+   "glyph": "П",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 3],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.12,0],[0.12,1]], "words": "start at the top left -> straight down"},
+      {"kind": "body", "waypoints": [[0.12,0],[0.88,0],[0.88,1]], "words": "lift -> from the top left right along the roof -> straight down"}
+     ],
+     "start": {"vertical": "top", "horizontal": "left", "first_move": "down|right"},
+     "evidence": [
+      {"source": "omniglot", "about": "the small print letter п, same shape", "measured": "n=20; strokes: 2 45%, 1 30%, 3 25%; start: top 70%, bottom 30% / left 100%; first move: down 35%, right 35%, up 30%; main turn: none 80%, clockwise 15%", "agrees_start": true, "agrees_count": true}
+     ],
+     "sources": ["omniglot"],
+     "variants": ["one stroke from the bottom left", "three strokes: left, right, roof"],
+     "dispute": "Omniglot: 30% start at the bottom left and go up, over and down in one stroke; the rest split between down-first and roof-first.",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "cyrl.р": {
+   "glyph": "р",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.1,0],[0.1,1]], "words": "start at the top left -> straight down below the line", "may_merge_with_next": true},
+      {"kind": "body", "waypoints": [[0.1,0.12],[0.5,0],[0.9,0.28],[0.5,0.58],[0.1,0.48]], "words": "back up the stem (retrace, or lift) -> clockwise round the bowl -> close on the stem"}
+     ],
+     "start": {"vertical": "top", "horizontal": "left|centre", "first_move": "down"},
+     "shape_twin": "latn.p",
+     "evidence": [
+      {"source": "uji", "about": "shape twin p", "measured": "n=22; strokes: 1 73%, 2 27%; start: top 68%, mid 32% / left 73%, centre 27%; first move: down 86%, up-right 9%, down-left 5%; main turn: clockwise 64%, none 27%", "agrees_start": true, "agrees_count": true},
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 2 70%, 3 15%, 1 10%; start: top 95%, bottom 5% / left 100%; first move: down 95%, up 5%; main turn: clockwise 85%, none 10%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "shape twin p", "measured": "start: top / left; first move: down", "agrees_start": true}
+     ],
+     "sources": ["uji", "omniglot", "edu-arrows"],
+     "ready_start": true,
+     "ready": true,
+     "ready_basis": "shape-twin",
+     "confidence": "medium"
+    }
+   }
+  },
+  "cyrl.Р": {
+   "glyph": "Р",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.1,0],[0.1,1]], "words": "start at the top left -> straight down", "may_merge_with_next": true},
+      {"kind": "body", "waypoints": [[0.1,0],[0.6,0],[0.9,0.27],[0.6,0.55],[0.1,0.55]], "words": "back to the top (lift, or retrace) -> clockwise round the bowl to the middle of the stem"}
+     ],
+     "start": {"vertical": "top|mid", "horizontal": "left|centre", "first_move": "down"},
+     "shape_twin": "latn.P",
+     "evidence": [
+      {"source": "uji", "about": "shape twin P", "measured": "n=22; strokes: 1 68%, 2 32%; start: mid 55%, top 45% / left 59%, centre 36%; first move: down 91%, down-left 9%; main turn: clockwise 68%, none 27%", "agrees_start": true, "agrees_count": true},
+      {"source": "omniglot", "about": "the small print letter р, same shape", "measured": "n=20; strokes: 2 70%, 3 15%, 1 10%; start: top 95%, bottom 5% / left 100%; first move: down 95%, up 5%; main turn: clockwise 85%, none 10%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "shape twin P", "measured": "start: top / left; first move: down", "agrees_start": true}
+     ],
+     "sources": ["uji", "omniglot", "edu-arrows"],
+     "ready_start": true,
+     "ready": true,
+     "ready_basis": "shape-twin",
+     "confidence": "medium"
+    }
+   }
+  },
+  "cyrl.с": {
+   "glyph": "с",
+   "forms": {
+    "print": {
+     "pen_downs": 1,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 1],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.9,0.2],[0.5,0],[0.05,0.5],[0.5,1],[0.95,0.8]], "words": "start at the top right (about 2 o'clock) -> anticlockwise over the top -> down the left -> round the bottom -> stop at the lower right"}
+     ],
+     "start": {"vertical": "top", "horizontal": "right|centre", "first_move": "left|down-left"},
+     "shape_twin": "latn.C",
+     "evidence": [
+      {"source": "uji", "about": "shape twin C", "measured": "n=22; strokes: 1 100%; start: top 95%, mid 5% / right 86%, left 9%; first move: left 68%, down-left 23%, right 9%; main turn: anticlockwise 86%, none 14%", "agrees_start": true, "agrees_count": true},
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 1 95%, 3 5%; start: top 90%, mid 10% / right 95%, centre 5%; first move: left 75%, down-left 15%, up-left 10%; main turn: anticlockwise 100%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "shape twin C", "measured": "start: top / right; first move: left", "agrees_start": true}
+     ],
+     "sources": ["uji", "omniglot", "edu-arrows"],
+     "ready_start": true,
+     "ready": true,
+     "ready_basis": "shape-twin",
+     "confidence": "medium"
+    }
+   }
+  },
+  "cyrl.С": {
+   "glyph": "С",
+   "forms": {
+    "print": {
+     "pen_downs": 1,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 1],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.9,0.2],[0.5,0],[0.05,0.5],[0.5,1],[0.95,0.8]], "words": "start at the top right (about 2 o'clock) -> anticlockwise over the top -> down the left -> round the bottom -> stop at the lower right"}
+     ],
+     "start": {"vertical": "top", "horizontal": "right|centre", "first_move": "left|down-left"},
+     "shape_twin": "latn.C",
+     "evidence": [
+      {"source": "uji", "about": "shape twin C", "measured": "n=22; strokes: 1 100%; start: top 95%, mid 5% / right 86%, left 9%; first move: left 68%, down-left 23%, right 9%; main turn: anticlockwise 86%, none 14%", "agrees_start": true, "agrees_count": true},
+      {"source": "omniglot", "about": "the small print letter с, same shape", "measured": "n=20; strokes: 1 95%, 3 5%; start: top 90%, mid 10% / right 95%, centre 5%; first move: left 75%, down-left 15%, up-left 10%; main turn: anticlockwise 100%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "shape twin C", "measured": "start: top / right; first move: left", "agrees_start": true}
+     ],
+     "sources": ["uji", "omniglot", "edu-arrows"],
+     "ready_start": true,
+     "ready": true,
+     "ready_basis": "shape-twin",
+     "confidence": "medium"
+    }
+   }
+  },
+  "cyrl.т": {
+   "glyph": "т",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "min_pen_downs": 2,
+     "accepted_pen_downs": [2, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.5,0],[0.5,1]], "words": "start at the top centre -> straight down"},
+      {"kind": "body", "waypoints": [[0.05,0],[0.95,0]], "words": "lift -> bar along the top from left to right"}
+     ],
+     "accepted_orders": [[1,0]],
+     "start": {"vertical": "top", "first_move": "down|right"},
+     "shape_twin": "latn.T",
+     "evidence": [
+      {"source": "uji", "about": "shape twin T", "measured": "n=22; strokes: 2 82%, 1 18%; start: top 86%, mid 14% / centre 50%, left 50%; first move: down 68%, right 27%, down-left 5%; main turn: none 50%, anticlockwise 32%", "agrees_start": true, "agrees_count": true},
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 2 90%, 3 10%; start: top 100% / left 70%, centre 30%; first move: right 70%, down 30%; main turn: none 100%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "shape twin T", "measured": "start: top / centre; first move: down", "agrees_start": true}
+     ],
+     "sources": ["uji", "omniglot", "edu-arrows"],
+     "dispute": "order of stem and bar",
+     "ready_start": true,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "cyrl.Т": {
+   "glyph": "Т",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "min_pen_downs": 2,
+     "accepted_pen_downs": [2, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.5,0],[0.5,1]], "words": "start at the top centre -> straight down"},
+      {"kind": "body", "waypoints": [[0.05,0],[0.95,0]], "words": "lift -> bar along the top from left to right"}
+     ],
+     "accepted_orders": [[1,0]],
+     "start": {"vertical": "top", "first_move": "down|right"},
+     "shape_twin": "latn.T",
+     "evidence": [
+      {"source": "uji", "about": "shape twin T", "measured": "n=22; strokes: 2 82%, 1 18%; start: top 86%, mid 14% / centre 50%, left 50%; first move: down 68%, right 27%, down-left 5%; main turn: none 50%, anticlockwise 32%", "agrees_start": true, "agrees_count": true},
+      {"source": "omniglot", "about": "the small print letter т, same shape", "measured": "n=20; strokes: 2 90%, 3 10%; start: top 100% / left 70%, centre 30%; first move: right 70%, down 30%; main turn: none 100%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "shape twin T", "measured": "start: top / centre; first move: down", "agrees_start": true}
+     ],
+     "sources": ["uji", "omniglot", "edu-arrows"],
+     "dispute": "order of stem and bar",
+     "ready_start": true,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "cyrl.у": {
+   "glyph": "у",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.05,0],[0.5,0.6]], "words": "start at the top left -> slant down to the middle"},
+      {"kind": "body", "waypoints": [[0.95,0],[0.5,0.6],[0.15,1]], "words": "lift -> start at the top right -> slant down through the end of the first stroke to the bottom left"}
+     ],
+     "start": {"vertical": "top", "horizontal": "left", "first_move": "down|down-right"},
+     "shape_twin": "latn.y",
+     "evidence": [
+      {"source": "uji", "about": "shape twin y", "measured": "n=22; strokes: 1 77%, 2 23%; start: top 95%, mid 5% / left 73%, - 14%; first move: down-right 45%, down 18%, right 18%; main turn: none 50%, clockwise 32%", "agrees_start": true, "agrees_count": true},
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 2 95%, 3 5%; start: top 95%, bottom 5% / left 80%, right 20%; first move: down-right 60%, down 30%, right 5%; main turn: none 100%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "shape twin y", "measured": "start: top / left; first move: down", "agrees_start": true}
+     ],
+     "sources": ["uji", "omniglot", "edu-arrows"],
+     "ready_start": true,
+     "ready": true,
+     "ready_basis": "shape-twin",
+     "confidence": "medium"
+    }
+   }
+  },
+  "cyrl.У": {
+   "glyph": "У",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.05,0],[0.5,0.6]], "words": "start at the top left -> slant down to the middle"},
+      {"kind": "body", "waypoints": [[0.95,0],[0.5,0.6],[0.15,1]], "words": "lift -> start at the top right -> slant down through the end of the first stroke to the bottom left"}
+     ],
+     "start": {"vertical": "top", "horizontal": "left", "first_move": "down|down-right"},
+     "shape_twin": "latn.y",
+     "evidence": [
+      {"source": "uji", "about": "shape twin y", "measured": "n=22; strokes: 1 77%, 2 23%; start: top 95%, mid 5% / left 73%, - 14%; first move: down-right 45%, down 18%, right 18%; main turn: none 50%, clockwise 32%", "agrees_start": true, "agrees_count": true},
+      {"source": "omniglot", "about": "the small print letter у, same shape", "measured": "n=20; strokes: 2 95%, 3 5%; start: top 95%, bottom 5% / left 80%, right 20%; first move: down-right 60%, down 30%, right 5%; main turn: none 100%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "shape twin y", "measured": "start: top / left; first move: down", "agrees_start": true}
+     ],
+     "sources": ["uji", "omniglot", "edu-arrows"],
+     "ready_start": true,
+     "ready": true,
+     "ready_basis": "shape-twin",
+     "confidence": "medium"
+    }
+   }
+  },
+  "cyrl.ф": {
+   "glyph": "ф",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "min_pen_downs": 2,
+     "accepted_pen_downs": [2, 3],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.55,0.2],[0.3,0.22],[0.05,0.5],[0.5,0.8],[0.95,0.5],[0.55,0.2]], "words": "ring first: anticlockwise from the top"},
+      {"kind": "body", "waypoints": [[0.5,0],[0.5,1]], "words": "lift -> stem from the top straight down through the ring"}
+     ],
+     "accepted_orders": [[1,0]],
+     "start": {"vertical": "top|mid", "first_move": "down|down-left|left"},
+     "evidence": [
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 2 80%, 3 15%, 4 5%; start: top 60%, mid 40% / centre 80%, right 15%; first move: down 50%, down-left 40%, left 10%; main turn: anticlockwise 90%, none 10%", "agrees_start": true, "agrees_count": true}
+     ],
+     "sources": ["omniglot"],
+     "variants": ["two half rings on either side of the stem"],
+     "note": "Ring first or stem first: Omniglot is split. Accept both.",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "cyrl.Ф": {
+   "glyph": "Ф",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "min_pen_downs": 2,
+     "accepted_pen_downs": [2, 3],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.55,0.2],[0.3,0.22],[0.05,0.5],[0.5,0.8],[0.95,0.5],[0.55,0.2]], "words": "ring first: anticlockwise from the top"},
+      {"kind": "body", "waypoints": [[0.5,0],[0.5,1]], "words": "lift -> stem from the top straight down through the ring"}
+     ],
+     "accepted_orders": [[1,0]],
+     "start": {"vertical": "top|mid", "first_move": "down|down-left|left"},
+     "evidence": [
+      {"source": "omniglot", "about": "the small print letter ф, same shape", "measured": "n=20; strokes: 2 80%, 3 15%, 4 5%; start: top 60%, mid 40% / centre 80%, right 15%; first move: down 50%, down-left 40%, left 10%; main turn: anticlockwise 90%, none 10%", "agrees_start": true, "agrees_count": true}
+     ],
+     "sources": ["omniglot"],
+     "variants": ["two half rings on either side of the stem"],
+     "note": "Ring first or stem first: Omniglot is split. Accept both.",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "cyrl.х": {
+   "glyph": "х",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "min_pen_downs": 2,
+     "accepted_pen_downs": [2, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.05,0],[0.95,1]], "words": "start at the top left -> slant down to the bottom right"},
+      {"kind": "body", "waypoints": [[0.95,0],[0.05,1]], "words": "lift -> start at the top right -> slant down to the bottom left"}
+     ],
+     "accepted_orders": [[1,0]],
+     "start": {"vertical": "top", "first_move": "down-right|down-left|down"},
+     "shape_twin": "latn.X",
+     "evidence": [
+      {"source": "uji", "about": "shape twin X", "measured": "n=22; strokes: 2 100%; start: top 91%, bottom 9% / left 50%, right 50%; first move: down-left 45%, down-right 27%, down 14%; main turn: none 59%, anticlockwise 27%", "agrees_start": true, "agrees_count": true},
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 2 95%, 6 5%; start: top 95%, bottom 5% / left 75%, right 25%; first move: down-right 65%, down 15%, down-left 10%; main turn: none 100%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "shape twin X", "measured": "start: top / left; first move: down-right", "agrees_start": true}
+     ],
+     "sources": ["uji", "omniglot", "edu-arrows"],
+     "ready_start": true,
+     "ready": true,
+     "ready_basis": "shape-twin",
+     "confidence": "medium"
+    }
+   }
+  },
+  "cyrl.Х": {
+   "glyph": "Х",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "min_pen_downs": 2,
+     "accepted_pen_downs": [2, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.05,0],[0.95,1]], "words": "start at the top left -> slant down to the bottom right"},
+      {"kind": "body", "waypoints": [[0.95,0],[0.05,1]], "words": "lift -> start at the top right -> slant down to the bottom left"}
+     ],
+     "accepted_orders": [[1,0]],
+     "start": {"vertical": "top", "first_move": "down-right|down-left|down"},
+     "shape_twin": "latn.X",
+     "evidence": [
+      {"source": "uji", "about": "shape twin X", "measured": "n=22; strokes: 2 100%; start: top 91%, bottom 9% / left 50%, right 50%; first move: down-left 45%, down-right 27%, down 14%; main turn: none 59%, anticlockwise 27%", "agrees_start": true, "agrees_count": true},
+      {"source": "omniglot", "about": "the small print letter х, same shape", "measured": "n=20; strokes: 2 95%, 6 5%; start: top 95%, bottom 5% / left 75%, right 25%; first move: down-right 65%, down 15%, down-left 10%; main turn: none 100%", "agrees_start": true, "agrees_count": true},
+      {"source": "edu-arrows", "about": "shape twin X", "measured": "start: top / left; first move: down-right", "agrees_start": true}
+     ],
+     "sources": ["uji", "omniglot", "edu-arrows"],
+     "ready_start": true,
+     "ready": true,
+     "ready_basis": "shape-twin",
+     "confidence": "medium"
+    }
+   }
+  },
+  "cyrl.ц": {
+   "glyph": "ц",
+   "forms": {
+    "print": {
+     "pen_downs": 3,
+     "min_pen_downs": 2,
+     "accepted_pen_downs": [2, 3],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.1,0],[0.1,0.85],[0.82,0.85]], "words": "start at the top left -> straight down -> right along the line"},
+      {"kind": "body", "waypoints": [[0.75,0],[0.75,0.85]], "words": "lift -> right stem from the top straight down"},
+      {"kind": "late", "waypoints": [[0.82,0.85],[0.92,0.85],[0.92,1]], "words": "the small tail last: a short step right and down"}
+     ],
+     "start": {"vertical": "top", "horizontal": "left", "first_move": "down"},
+     "evidence": [
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 2 55%, 3 25%, 5 15%; start: top 90%, mid 10% / left 100%; first move: down 90%, right 10%; main turn: none 80%, anticlockwise 20%", "agrees_start": true, "agrees_count": true}
+     ],
+     "sources": ["omniglot"],
+     "note": "Omniglot only: 2 strokes in 55%.",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "cyrl.Ц": {
+   "glyph": "Ц",
+   "forms": {
+    "print": {
+     "pen_downs": 3,
+     "min_pen_downs": 2,
+     "accepted_pen_downs": [2, 3],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.1,0],[0.1,0.85],[0.82,0.85]], "words": "start at the top left -> straight down -> right along the line"},
+      {"kind": "body", "waypoints": [[0.75,0],[0.75,0.85]], "words": "lift -> right stem from the top straight down"},
+      {"kind": "late", "waypoints": [[0.82,0.85],[0.92,0.85],[0.92,1]], "words": "the small tail last: a short step right and down"}
+     ],
+     "start": {"vertical": "top", "horizontal": "left", "first_move": "down"},
+     "evidence": [
+      {"source": "omniglot", "about": "the small print letter ц, same shape", "measured": "n=20; strokes: 2 55%, 3 25%, 5 15%; start: top 90%, mid 10% / left 100%; first move: down 90%, right 10%; main turn: none 80%, anticlockwise 20%", "agrees_start": true, "agrees_count": true}
+     ],
+     "sources": ["omniglot"],
+     "note": "Omniglot only: 2 strokes in 55%.",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "cyrl.ч": {
+   "glyph": "ч",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.12,0],[0.12,0.4],[0.4,0.55],[0.88,0.5]], "words": "start at the top left -> down -> curve right at half height"},
+      {"kind": "body", "waypoints": [[0.88,0],[0.88,1]], "words": "lift -> right stem from the top straight down"}
+     ],
+     "start": {"vertical": "top", "horizontal": "left", "first_move": "down"},
+     "evidence": [
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 2 60%, 1 40%; start: top 100% / left 80%, right 20%; first move: down 95%, down-right 5%; main turn: none 85%, anticlockwise 15%", "agrees_start": true, "agrees_count": true}
+     ],
+     "sources": ["omniglot"],
+     "variants": ["one stroke: down, across, up to the top right, down again (40% of Omniglot)"],
+     "note": "Omniglot only.",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "cyrl.Ч": {
+   "glyph": "Ч",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.12,0],[0.12,0.4],[0.4,0.55],[0.88,0.5]], "words": "start at the top left -> down -> curve right at half height"},
+      {"kind": "body", "waypoints": [[0.88,0],[0.88,1]], "words": "lift -> right stem from the top straight down"}
+     ],
+     "start": {"vertical": "top", "horizontal": "left", "first_move": "down"},
+     "evidence": [
+      {"source": "omniglot", "about": "the small print letter ч, same shape", "measured": "n=20; strokes: 2 60%, 1 40%; start: top 100% / left 80%, right 20%; first move: down 95%, down-right 5%; main turn: none 85%, anticlockwise 15%", "agrees_start": true, "agrees_count": true}
+     ],
+     "sources": ["omniglot"],
+     "variants": ["one stroke: down, across, up to the top right, down again (40% of Omniglot)"],
+     "note": "Omniglot only.",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "cyrl.ш": {
+   "glyph": "ш",
+   "forms": {
+    "print": {
+     "pen_downs": 3,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 4],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.08,0],[0.08,1],[0.92,1]], "words": "start at the top left -> straight down -> right along the line"},
+      {"kind": "body", "waypoints": [[0.5,0],[0.5,1]], "words": "lift -> middle stem from the top down"},
+      {"kind": "body", "waypoints": [[0.92,0],[0.92,1]], "words": "lift -> right stem from the top down"}
+     ],
+     "start": {"vertical": "top", "horizontal": "left", "first_move": "down"},
+     "evidence": [
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 2 50%, 4 25%, 3 20%; start: top 75%, bottom 20% / left 100%; first move: down 80%, right 20%; main turn: none 60%, anticlockwise 40%", "agrees_start": true, "agrees_count": true}
+     ],
+     "sources": ["omniglot"],
+     "note": "Omniglot only, and no order reaches a third of the writers.",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "cyrl.Ш": {
+   "glyph": "Ш",
+   "forms": {
+    "print": {
+     "pen_downs": 3,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 4],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.08,0],[0.08,1],[0.92,1]], "words": "start at the top left -> straight down -> right along the line"},
+      {"kind": "body", "waypoints": [[0.5,0],[0.5,1]], "words": "lift -> middle stem from the top down"},
+      {"kind": "body", "waypoints": [[0.92,0],[0.92,1]], "words": "lift -> right stem from the top down"}
+     ],
+     "start": {"vertical": "top", "horizontal": "left", "first_move": "down"},
+     "evidence": [
+      {"source": "omniglot", "about": "the small print letter ш, same shape", "measured": "n=20; strokes: 2 50%, 4 25%, 3 20%; start: top 75%, bottom 20% / left 100%; first move: down 80%, right 20%; main turn: none 60%, anticlockwise 40%", "agrees_start": true, "agrees_count": true}
+     ],
+     "sources": ["omniglot"],
+     "note": "Omniglot only, and no order reaches a third of the writers.",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "cyrl.щ": {
+   "glyph": "щ",
+   "forms": {
+    "print": {
+     "pen_downs": 4,
+     "min_pen_downs": 2,
+     "accepted_pen_downs": [2, 5],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.08,0],[0.08,0.85],[0.85,0.85]], "words": "as ш: start at the top left -> straight down -> right along the line"},
+      {"kind": "body", "waypoints": [[0.45,0],[0.45,0.85]], "words": "lift -> middle stem from the top down"},
+      {"kind": "body", "waypoints": [[0.82,0],[0.82,0.85]], "words": "lift -> right stem from the top down"},
+      {"kind": "late", "waypoints": [[0.85,0.85],[0.95,0.85],[0.95,1]], "words": "the small tail last"}
+     ],
+     "start": {"vertical": "top", "horizontal": "left", "first_move": "down"},
+     "evidence": [
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 3 55%, 4 25%, 5 20%; start: top 85%, mid 10% / left 100%; first move: down 90%, right 10%; main turn: none 80%, anticlockwise 20%", "agrees_start": true, "agrees_count": true}
+     ],
+     "sources": ["omniglot"],
+     "note": "Omniglot only.",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "cyrl.Щ": {
+   "glyph": "Щ",
+   "forms": {
+    "print": {
+     "pen_downs": 4,
+     "min_pen_downs": 2,
+     "accepted_pen_downs": [2, 5],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.08,0],[0.08,0.85],[0.85,0.85]], "words": "as ш: start at the top left -> straight down -> right along the line"},
+      {"kind": "body", "waypoints": [[0.45,0],[0.45,0.85]], "words": "lift -> middle stem from the top down"},
+      {"kind": "body", "waypoints": [[0.82,0],[0.82,0.85]], "words": "lift -> right stem from the top down"},
+      {"kind": "late", "waypoints": [[0.85,0.85],[0.95,0.85],[0.95,1]], "words": "the small tail last"}
+     ],
+     "start": {"vertical": "top", "horizontal": "left", "first_move": "down"},
+     "evidence": [
+      {"source": "omniglot", "about": "the small print letter щ, same shape", "measured": "n=20; strokes: 3 55%, 4 25%, 5 20%; start: top 85%, mid 10% / left 100%; first move: down 90%, right 10%; main turn: none 80%, anticlockwise 20%", "agrees_start": true, "agrees_count": true}
+     ],
+     "sources": ["omniglot"],
+     "note": "Omniglot only.",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "cyrl.ъ": {
+   "glyph": "ъ",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.05,0],[0.3,0],[0.3,1]], "words": "start at the left end of the flag -> right -> straight down"},
+      {"kind": "body", "waypoints": [[0.3,0.48],[0.65,0.48],[0.93,0.74],[0.65,1],[0.3,1]], "words": "back up to the middle (retrace, or lift) -> clockwise round the bowl to the foot"}
+     ],
+     "start": {"vertical": "top", "horizontal": "left", "first_move": "right|down-right"},
+     "evidence": [
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 1 40%, 2 40%, 3 15%; start: top 100% / left 95%, centre 5%; first move: right 55%, down-right 35%, down 10%; main turn: clockwise 60%, anticlockwise 35%", "agrees_start": true, "agrees_count": true}
+     ],
+     "sources": ["omniglot"],
+     "note": "Omniglot only.",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "cyrl.Ъ": {
+   "glyph": "Ъ",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.05,0],[0.3,0],[0.3,1]], "words": "start at the left end of the flag -> right -> straight down"},
+      {"kind": "body", "waypoints": [[0.3,0.48],[0.65,0.48],[0.93,0.74],[0.65,1],[0.3,1]], "words": "back up to the middle (retrace, or lift) -> clockwise round the bowl to the foot"}
+     ],
+     "start": {"vertical": "top", "horizontal": "left", "first_move": "right|down-right"},
+     "evidence": [
+      {"source": "omniglot", "about": "the small print letter ъ, same shape", "measured": "n=20; strokes: 1 40%, 2 40%, 3 15%; start: top 100% / left 95%, centre 5%; first move: right 55%, down-right 35%, down 10%; main turn: clockwise 60%, anticlockwise 35%", "agrees_start": true, "agrees_count": true}
+     ],
+     "sources": ["omniglot"],
+     "note": "Omniglot only.",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "cyrl.ы": {
+   "glyph": "ы",
+   "forms": {
+    "print": {
+     "pen_downs": 3,
+     "min_pen_downs": 2,
+     "accepted_pen_downs": [2, 3],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.08,0],[0.08,1]], "words": "start at the top left -> straight down", "may_merge_with_next": true},
+      {"kind": "body", "waypoints": [[0.08,0.48],[0.4,0.48],[0.62,0.74],[0.4,1],[0.08,1]], "words": "back up to the middle (retrace, or lift) -> clockwise round the bowl to the foot"},
+      {"kind": "body", "waypoints": [[0.92,0],[0.92,1]], "words": "lift -> separate stem at the right, top down"}
+     ],
+     "start": {"vertical": "top", "horizontal": "left", "first_move": "down"},
+     "evidence": [
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 3 55%, 2 40%, 5 5%; start: top 100% / left 100%; first move: down 100%; main turn: clockwise 50%, anticlockwise 25%", "agrees_start": true, "agrees_count": true}
+     ],
+     "sources": ["omniglot"],
+     "note": "Omniglot only: stem, bowl, right stem.",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "cyrl.Ы": {
+   "glyph": "Ы",
+   "forms": {
+    "print": {
+     "pen_downs": 3,
+     "min_pen_downs": 2,
+     "accepted_pen_downs": [2, 3],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.08,0],[0.08,1]], "words": "start at the top left -> straight down", "may_merge_with_next": true},
+      {"kind": "body", "waypoints": [[0.08,0.48],[0.4,0.48],[0.62,0.74],[0.4,1],[0.08,1]], "words": "back up to the middle (retrace, or lift) -> clockwise round the bowl to the foot"},
+      {"kind": "body", "waypoints": [[0.92,0],[0.92,1]], "words": "lift -> separate stem at the right, top down"}
+     ],
+     "start": {"vertical": "top", "horizontal": "left", "first_move": "down"},
+     "evidence": [
+      {"source": "omniglot", "about": "the small print letter ы, same shape", "measured": "n=20; strokes: 3 55%, 2 40%, 5 5%; start: top 100% / left 100%; first move: down 100%; main turn: clockwise 50%, anticlockwise 25%", "agrees_start": true, "agrees_count": true}
+     ],
+     "sources": ["omniglot"],
+     "note": "Omniglot only: stem, bowl, right stem.",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "cyrl.ь": {
+   "glyph": "ь",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.12,0],[0.12,1]], "words": "start at the top left -> straight down", "may_merge_with_next": true},
+      {"kind": "body", "waypoints": [[0.12,0.48],[0.6,0.48],[0.9,0.74],[0.6,1],[0.12,1]], "words": "back up to the middle (retrace, or lift) -> clockwise round the bowl to the foot"}
+     ],
+     "start": {"vertical": "top", "horizontal": "left", "first_move": "down"},
+     "evidence": [
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 2 55%, 1 45%; start: top 100% / left 100%; first move: down 100%; main turn: clockwise 50%, anticlockwise 35%", "agrees_start": true, "agrees_count": true}
+     ],
+     "sources": ["omniglot"],
+     "note": "Omniglot only.",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "cyrl.Ь": {
+   "glyph": "Ь",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.12,0],[0.12,1]], "words": "start at the top left -> straight down", "may_merge_with_next": true},
+      {"kind": "body", "waypoints": [[0.12,0.48],[0.6,0.48],[0.9,0.74],[0.6,1],[0.12,1]], "words": "back up to the middle (retrace, or lift) -> clockwise round the bowl to the foot"}
+     ],
+     "start": {"vertical": "top", "horizontal": "left", "first_move": "down"},
+     "evidence": [
+      {"source": "omniglot", "about": "the small print letter ь, same shape", "measured": "n=20; strokes: 2 55%, 1 45%; start: top 100% / left 100%; first move: down 100%; main turn: clockwise 50%, anticlockwise 35%", "agrees_start": true, "agrees_count": true}
+     ],
+     "sources": ["omniglot"],
+     "note": "Omniglot only.",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "cyrl.э": {
+   "glyph": "э",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "min_pen_downs": 2,
+     "accepted_pen_downs": [2, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.1,0.2],[0.5,0],[0.92,0.5],[0.5,1],[0.08,0.8]], "words": "start at the top left -> clockwise over the top -> down the right -> round to the bottom left"},
+      {"kind": "late", "waypoints": [[0.35,0.5],[0.9,0.5]], "words": "lift -> middle bar from left to right"}
+     ],
+     "start": {"vertical": "top", "horizontal": "left", "first_move": "right|down-right|up-right"},
+     "evidence": [
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 2 95%, 3 5%; start: top 95%, mid 5% / left 95%, centre 5%; first move: right 95%, down-right 5%; main turn: clockwise 100%", "agrees_start": true, "agrees_count": true}
+     ],
+     "sources": ["omniglot"],
+     "note": "Omniglot only: 95% two strokes, 100% clockwise.",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "cyrl.Э": {
+   "glyph": "Э",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "min_pen_downs": 2,
+     "accepted_pen_downs": [2, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.1,0.2],[0.5,0],[0.92,0.5],[0.5,1],[0.08,0.8]], "words": "start at the top left -> clockwise over the top -> down the right -> round to the bottom left"},
+      {"kind": "late", "waypoints": [[0.35,0.5],[0.9,0.5]], "words": "lift -> middle bar from left to right"}
+     ],
+     "start": {"vertical": "top", "horizontal": "left", "first_move": "right|down-right|up-right"},
+     "evidence": [
+      {"source": "omniglot", "about": "the small print letter э, same shape", "measured": "n=20; strokes: 2 95%, 3 5%; start: top 95%, mid 5% / left 95%, centre 5%; first move: right 95%, down-right 5%; main turn: clockwise 100%", "agrees_start": true, "agrees_count": true}
+     ],
+     "sources": ["omniglot"],
+     "note": "Omniglot only: 95% two strokes, 100% clockwise.",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "cyrl.ю": {
+   "glyph": "ю",
+   "forms": {
+    "print": {
+     "pen_downs": 3,
+     "min_pen_downs": 2,
+     "accepted_pen_downs": [2, 3],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.08,0],[0.08,1]], "words": "start at the top left -> straight down"},
+      {"kind": "body", "waypoints": [[0.08,0.5],[0.38,0.5]], "words": "lift -> short bar from the stem to the right"},
+      {"kind": "body", "waypoints": [[0.7,0.02],[0.4,0.5],[0.67,1],[0.95,0.5],[0.7,0.02]], "words": "ring: anticlockwise from the top"}
+     ],
+     "start": {"vertical": "top", "horizontal": "left", "first_move": "down"},
+     "evidence": [
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 3 75%, 4 15%, 2 10%; start: top 95%, bottom 5% / left 90%, right 10%; first move: down 90%, down-left 5%, up 5%; main turn: anticlockwise 70%, clockwise 30%", "agrees_start": true, "agrees_count": true}
+     ],
+     "sources": ["omniglot"],
+     "note": "Omniglot only: stem, bar, ring in 75%.",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "cyrl.Ю": {
+   "glyph": "Ю",
+   "forms": {
+    "print": {
+     "pen_downs": 3,
+     "min_pen_downs": 2,
+     "accepted_pen_downs": [2, 3],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.08,0],[0.08,1]], "words": "start at the top left -> straight down"},
+      {"kind": "body", "waypoints": [[0.08,0.5],[0.38,0.5]], "words": "lift -> short bar from the stem to the right"},
+      {"kind": "body", "waypoints": [[0.7,0.02],[0.4,0.5],[0.67,1],[0.95,0.5],[0.7,0.02]], "words": "ring: anticlockwise from the top"}
+     ],
+     "start": {"vertical": "top", "horizontal": "left", "first_move": "down"},
+     "evidence": [
+      {"source": "omniglot", "about": "the small print letter ю, same shape", "measured": "n=20; strokes: 3 75%, 4 15%, 2 10%; start: top 95%, bottom 5% / left 90%, right 10%; first move: down 90%, down-left 5%, up 5%; main turn: anticlockwise 70%, clockwise 30%", "agrees_start": true, "agrees_count": true}
+     ],
+     "sources": ["omniglot"],
+     "note": "Omniglot only: stem, bar, ring in 75%.",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "cyrl.я": {
+   "glyph": "я",
+   "forms": {
+    "print": {
+     "pen_downs": 3,
+     "min_pen_downs": 2,
+     "accepted_pen_downs": [2, 3],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.88,0],[0.88,1]], "words": "start at the top right -> straight down"},
+      {"kind": "body", "waypoints": [[0.88,0],[0.4,0],[0.12,0.27],[0.4,0.55],[0.88,0.55]], "words": "lift -> from the top right anticlockwise round the bowl back to the stem", "may_merge_with_next": true},
+      {"kind": "body", "waypoints": [[0.5,0.55],[0.08,1]], "words": "leg: from the bowl slant down to the bottom left"}
+     ],
+     "start": {"vertical": "top", "horizontal": "right", "first_move": "down"},
+     "evidence": [
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 2 55%, 3 30%, 4 10%; start: top 85%, bottom 15% / right 100%; first move: down 85%, up 15%; main turn: anticlockwise 55%, none 45%", "agrees_start": true, "agrees_count": true}
+     ],
+     "sources": ["omniglot"],
+     "note": "Omniglot only: right stem first in 85%.",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "cyrl.Я": {
+   "glyph": "Я",
+   "forms": {
+    "print": {
+     "pen_downs": 3,
+     "min_pen_downs": 2,
+     "accepted_pen_downs": [2, 3],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.88,0],[0.88,1]], "words": "start at the top right -> straight down"},
+      {"kind": "body", "waypoints": [[0.88,0],[0.4,0],[0.12,0.27],[0.4,0.55],[0.88,0.55]], "words": "lift -> from the top right anticlockwise round the bowl back to the stem", "may_merge_with_next": true},
+      {"kind": "body", "waypoints": [[0.5,0.55],[0.08,1]], "words": "leg: from the bowl slant down to the bottom left"}
+     ],
+     "start": {"vertical": "top", "horizontal": "right", "first_move": "down"},
+     "evidence": [
+      {"source": "omniglot", "about": "the small print letter я, same shape", "measured": "n=20; strokes: 2 55%, 3 30%, 4 10%; start: top 85%, bottom 15% / right 100%; first move: down 85%, up 15%; main turn: anticlockwise 55%, none 45%", "agrees_start": true, "agrees_count": true}
+     ],
+     "sources": ["omniglot"],
+     "note": "Omniglot only: right stem first in 85%.",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  }
+ }
+}
