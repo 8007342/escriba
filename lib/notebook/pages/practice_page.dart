@@ -694,10 +694,11 @@ class _WritingPageState extends State<_WritingPage> {
   /// appears.
   static const _feedbackLines = 2;
 
-  /// The lesson-box side in logical px (null: fill the slot), latched while
-  /// either slot holds ink so the box never moves or resizes under the pen.
+  /// The lesson-box side in logical px (null: fill the slot), kept for the
+  /// whole card (a reset included) and while either slot holds ink, so the
+  /// box never resizes under the pen. Only the size setting changes it.
   double? _cellPx;
-  bool _cellSet = false;
+  PromptCardView? _cellCard;
   double _brushScale = 1;
   WritingSize? _cellSize;
   static final bool? _platformCoarse = platformPrefersCoarsePointer();
@@ -707,7 +708,7 @@ class _WritingPageState extends State<_WritingPage> {
     final size = vm.quickSettings.writingSize;
     bool idle(InkController c) => c.activeStroke == null && c.strokes.isEmpty;
     final empty = idle(vm.inkFor(PracticeSlot.target)) && idle(vm.inkFor(PracticeSlot.known));
-    if (!_cellSet || empty || size != _cellSize) {
+    if (_cellCard == null || empty && !identical(card, _cellCard) || size != _cellSize) {
       // iPads advertise a coarse primary pointer even with Pencil. Start
       // single glyphs at notebook size until an actual finger is observed.
       final shortest = MediaQuery.sizeOf(context).shortestSide;
@@ -720,7 +721,7 @@ class _WritingPageState extends State<_WritingPage> {
       _cellPx = writingCellPx(size, input);
       _brushScale = input == InputClass.fine ? 0.55 : 1;
       _cellSize = size;
-      _cellSet = true;
+      _cellCard = card;
     }
     return _cellPx;
   }
@@ -958,16 +959,43 @@ class _WritingPageState extends State<_WritingPage> {
       },
     );
     return RuledSheet(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          if (widget.compactPrompt) ..._compactPrompt(context) else const BlankLine(),
-          Expanded(child: slots),
-        ],
+      child: LayoutBuilder(
+        builder: (context, c) => Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (widget.compactPrompt)
+              SizedBox(
+                height: _promptLines(c.biggest, m) * m.lineSpacing,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: _compactPrompt(context),
+                ),
+              )
+            else
+              const BlankLine(),
+            Expanded(child: slots),
+          ],
+        ),
       ),
     );
   }
 
+  /// Lines kept above the writing box for the title and the prompt, set by
+  /// the page's size alone: whatever the prompt shows, hides or adds while
+  /// the learner writes, the box stays where it is. What a page-filling box
+  /// (at most 78% of the width) leaves free goes to the prompt, for longer
+  /// words, examples and pictures.
+  int _promptLines(Size page, RuleMetrics m) {
+    // The title (2), both glyph blocks (4) and a line for deep tails.
+    const least = 7, most = 11;
+    if (card.showKnownSlot) return least;
+    final lines = (page.height / m.lineSpacing).floor();
+    final slot = (page.width * 0.78 / m.lineSpacing).floor();
+    return (lines - 2 - _feedbackLines - slot).clamp(least, most);
+  }
+
+  /// The title at the top, the word to write right above the box, and the
+  /// free lines between them: what comes and goes never moves the rest.
   List<Widget> _compactPrompt(BuildContext context) {
     final m = RulesScope.of(context);
     final k = card.known, t = card.target;
@@ -1018,6 +1046,7 @@ class _WritingPageState extends State<_WritingPage> {
     final showKnownSubtle = card.knownReference == KnownReferenceMode.subtle && !widget.vm.hintRevealed;
     return [
       PageTitle('Practice', margin: MarginNote(card.level.label, key: const Key('assistance-level'))),
+      const Spacer(),
       if (showKnownFull)
         block(glyph(k.glyph, k.scriptCode, null), k.glyph, HandStyles.script(k.scriptCode, big), null, [
           line(k.names.join(' · ')),
@@ -1052,7 +1081,8 @@ class _WritingPageState extends State<_WritingPage> {
         ],
         2,
       ),
-      if (!hide && (arabicReach(t.glyph)?.down ?? 0) > 0.5) const BlankLine(),
+      // For tails that hang below the line (م ي ح).
+      const BlankLine(),
     ];
   }
 }
@@ -1097,6 +1127,10 @@ class _WritingPageState extends State<_WritingPage> {
 ///
 /// [maxSide]: the physical writing size (`writing_size.dart`) in logical
 /// px; the box is no taller than that, centred in the slot.
+///
+/// [inset]: keeps the box's top-left corner this far below the slot's top
+/// (four times that from its left) instead, so boxes of all sizes start at
+/// the same place on the page.
 LessonFrame slotFrame(
   Size size, {
   bool square = false,
@@ -1104,12 +1138,16 @@ LessonFrame slotFrame(
   int chars = 1,
   double? ems,
   double? maxSide,
+  double? inset,
 }) {
   final pad = size.height * 0.05;
   final side = math.max(
     1.0,
     math.min(math.min(size.height - 2 * pad, size.width - 2 * pad), maxSide ?? double.infinity),
   );
+  final centred = (size.height - side) / 2;
+  final top = inset == null ? centred : math.min(inset, centred);
+  final leftGap = inset == null ? pad * 2 : inset * 4;
   final (unit: share, :line) = lineFor(reach);
   final size0 = side * share;
   if (chars > 1) {
@@ -1122,8 +1160,7 @@ LessonFrame slotFrame(
       width = maxWidth;
     }
     width = math.max(width, side);
-    final top = (size.height - side) / 2;
-    final left = math.min(pad * 2, math.max(0.0, size.width - width));
+    final left = math.min(leftGap, math.max(0.0, size.width - width));
     return LessonFrame(
       left: left,
       top: top,
@@ -1133,8 +1170,7 @@ LessonFrame slotFrame(
       unit: unit,
     );
   }
-  final top = (size.height - side) / 2;
-  final left = math.min(pad * 2, math.max(0.0, size.width - side));
+  final left = math.min(leftGap, math.max(0.0, size.width - side));
   final unit = size0;
   return LessonFrame(
     left: left,
@@ -1250,7 +1286,7 @@ class PracticeSlotView extends StatelessWidget {
           : null,
       child: LayoutBuilder(
         builder: (context, c) {
-          final frame = slotFrame(c.biggest, square: square, reach: arabicReach(guide), chars: chars, ems: ems, maxSide: cellPx);
+          final frame = slotFrame(c.biggest, square: square, reach: arabicReach(guide), chars: chars, ems: ems, maxSide: cellPx, inset: m.lineSpacing * 0.1);
           final box = Rect.fromLTWH(frame.left, frame.top, frame.width, frame.height);
           final emRect = refEmBox(frame);
           final brush = brushFor(

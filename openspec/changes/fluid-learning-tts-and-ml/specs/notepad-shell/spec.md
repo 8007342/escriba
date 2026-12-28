@@ -35,6 +35,18 @@ The input class SHALL be what the learner last wrote with (touch is coarse; pen 
 - **WHEN** nothing has been written yet and the browser reports `pointer: coarse`
 - **THEN** the finger sizes apply
 
+### Requirement: The writing box stays put
+
+The writing box SHALL keep its place and size on screen for the whole card: when the model is hidden at pen-down, when a hint, translation or verdict appears, and when the ink is reset. From card to card its top-left corner SHALL stay the same for the same page size, and letters SHALL share one box size for the same input and size setting. In portrait the prompt SHALL have a reserved area above the box whose height depends only on the page's size, with room for longer words, examples and pictures.
+
+#### Scenario: Covering a deep letter
+- **WHEN** the learner puts the pen down on a cover-write-compare card for ج and the model is hidden
+- **THEN** the box does not move and the ink lands under the pen
+
+#### Scenario: Verdict on a recall card
+- **WHEN** the learner writes م from memory and the model reappears with the verdict
+- **THEN** the box, the ink and the marks on it stay where they were
+
 ### Requirement: Slots on the rules around the cell
 A writing slot SHALL take whole ruled lines around the cell (rounded up, at least two) so rows below stay on the rules; spare lines stay ruled.
 

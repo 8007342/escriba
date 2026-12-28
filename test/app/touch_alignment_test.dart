@@ -136,11 +136,11 @@ void main() {
 
     testWidgets('with a top inset, the page sits below the inset and touches still match', (tester) async {
       final pc0 = await card(tester, phone);
-      final r0 = tester.getRect(slot('slot-target'));
+      final r0 = tester.getRect(find.byType(PaperPage));
       await tester.pumpWidget(const SizedBox());
       final pc = await card(tester, phone, topInset: 47);
-      final r = tester.getRect(slot('slot-target'));
-      expect(r.top, greaterThan(r0.top), reason: 'SafeArea keeps the notebook out from under the status bar');
+      final r = tester.getRect(find.byType(PaperPage));
+      expect(r.top, greaterThanOrEqualTo(math.max(47, r0.top)), reason: 'SafeArea keeps the notebook out from under the status bar');
       final at = boxCentre(tester, pc, slot('slot-target'));
       expect(await inkAt(tester, pc, slot('slot-target'), at) - at, Offset.zero);
       expect(pc0, isNotNull);
