@@ -6,6 +6,7 @@ import 'assessment.dart';
 import 'completion.dart';
 import 'config.dart';
 import 'geometry/geometry.dart';
+import 'hands.dart';
 import 'highlight.dart';
 import 'input.dart';
 import 'neural_recognizer.dart';
@@ -58,6 +59,16 @@ class WordGrader {
   /// look-alike: the better fit wins.
   final LookalikeFinder? lookalikes;
   static const _maxLookalikes = 12;
+
+  /// The look-alikes of [letter] in the hand [styleKey] asks for.
+  List<String> _alike(String script, String? styleKey, String letter) =>
+      handGrading[styleKey]?.lookalikesOf(letter) ?? lookalikes?.call(script, letter) ?? const [];
+
+  /// How well every stretch of a word whose letters join must fit: with the
+  /// joins drawn, a word follows its model closely, and one wrong letter
+  /// hides in the average. Measured on simulated hands: no right word lost,
+  /// a third fewer wrong ones than at the usual limit.
+  static const _joinedWindowMatch = 0.76;
 
   static bool isCellWord(String? script) => cellScripts.contains(script);
 
@@ -117,7 +128,7 @@ class WordGrader {
     final others = [
       for (final (i, c) in chars.indexed)
         [
-          for (final o in lookalikes?.call(script, c) ?? const <String>[])
+          for (final o in _alike(script, styleKey, c))
             await renderer.render(o, style, frames[i], styleKey: styleKey),
         ],
     ];
@@ -387,10 +398,11 @@ class WordGrader {
     // a good fit everywhere, rather say the strokes were shared out wrongly.)
     final off = apart?.letters.where((a) => !a.legible).toList() ?? const <Assessment>[];
     final misread = off.length == 1 && off.single.scores.match < _clearlyRead && cmp.worst < _clearlyRead;
-    var passes = cmp.passes(t) && !misread;
+    final joined = handGrading[styleKey]?.joined ?? false;
+    var passes = cmp.passes(t) && !misread && !(joined && cmp.worst < _joinedWindowMatch);
     String? confusedWith;
-    if (passes && script != null && lookalikes != null) {
-      for (final other in _lookalikeWords(script, word)) {
+    if (passes && script != null) {
+      for (final other in _lookalikeWords(script, styleKey, word)) {
         final c = WordComparison.of(strokes, frame, await renderer.renderWord(other, style, styleKey: styleKey), t);
         if (c != null && c.passes(t) && c.match > cmp.match + 0.02) {
           passes = false;
@@ -466,11 +478,11 @@ class WordGrader {
 
   /// [word] with one letter replaced by a look-alike, at most
   /// [_maxLookalikes] of them.
-  List<String> _lookalikeWords(String script, String word) {
+  List<String> _lookalikeWords(String script, String? styleKey, String word) {
     final chars = [for (final r in word.runes) String.fromCharCode(r)];
     final out = <String>{};
     for (var i = 0; i < chars.length; i++) {
-      for (final o in lookalikes!(script, chars[i])) {
+      for (final o in _alike(script, styleKey, chars[i])) {
         if (o != chars[i]) out.add([...chars.take(i), o, ...chars.skip(i + 1)].join());
       }
     }

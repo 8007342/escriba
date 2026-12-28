@@ -6,14 +6,28 @@ import 'package:flutter/services.dart';
 import 'assessment.dart';
 import 'completion.dart';
 import 'config.dart';
+import 'hands.dart';
 import 'highlight.dart';
 import 'input.dart';
 import 'neural_recognizer.dart';
 import 'pipeline.dart';
 import 'preference.dart';
 import 'ref_strokes.dart';
+import 'reference_mask.dart';
 import 'render/reference_renderer.dart';
 import 'style_profile.dart';
+
+/// Another hand of the script an attempt may have been written in.
+class OtherHand {
+  const OtherHand(this.id, this.style, {this.confusables = const []});
+
+  /// The hand's id and style key.
+  final String id;
+  final TextStyle style;
+
+  /// Look-alikes in that hand beyond those of [handGrading].
+  final List<String> confusables;
+}
 
 /// The grading façade: renders (and caches) the reference and confusable
 /// masks from the style font, then runs the pure [GradingPipeline].
@@ -59,6 +73,7 @@ class HandwritingGrader {
     PreferenceModel? preference,
     bool guidedCalligraphy = true,
     String? scriptId,
+    List<OtherHand> otherHands = const [],
   }) async {
     final target = await renderer.render(glyph, style, frame, styleKey: styleKey);
     final confs = await Future.wait([
@@ -79,6 +94,15 @@ class HandwritingGrader {
       reference: reference,
       preference: preference ?? this.preference,
     );
+
+    // The right letter, written in another hand of the script?
+    if (!base.legible && !base.feedbackKeys.contains(FeedbackKeys.tooLittleInk)) {
+      for (final hand in otherHands) {
+        if (await _isRightIn(hand, strokes, frame, glyph, [...confs, ...comps], competitors, profile)) {
+          return Assessment(legible: false, scores: base.scores, feedbackKeys: const [], otherHand: hand.id);
+        }
+      }
+    }
 
     if (guidedCalligraphy || scriptId == null || !(neural?.canRead(scriptId) ?? false)) return base;
     if (base.feedbackKeys.contains(FeedbackKeys.tooLittleInk)) return base;
@@ -116,6 +140,43 @@ class HandwritingGrader {
     }
     return base;
   }
+
+  /// Whether [strokes] clearly are [glyph] in [hand]: legible there, and a
+  /// better fit than any other letter ([others]) of the hand asked for, so
+  /// that a wrong letter is never excused as another hand.
+  Future<bool> _isRightIn(
+    OtherHand hand,
+    List<GradingStroke> strokes,
+    GradingFrame frame,
+    String glyph,
+    List<ReferenceMask> others,
+    List<String> letters,
+    StyleProfile? profile,
+  ) async {
+    Future<ReferenceMask> draw(String g) => renderer.render(g, hand.style, frame, styleKey: hand.id);
+    final alike = {...hand.confusables, ...?handGrading[hand.id]?.lookalikesOf(glyph)}..remove(glyph);
+    final pipeline = GradingPipeline(config: config);
+    final there = pipeline.run(
+      strokes: strokes,
+      frame: frame,
+      target: await draw(glyph),
+      confusables: [for (final c in alike) await draw(c)],
+      competitors: [
+        for (final c in letters)
+          if (c != glyph && !alike.contains(c)) await draw(c),
+      ],
+      profile: profile,
+    );
+    if (!there.legible) return false;
+    return others.every((o) {
+      final a = pipeline.run(strokes: strokes, frame: frame, target: o, profile: profile);
+      return a.scores.match + otherHandLead < there.scores.match;
+    });
+  }
+
+  /// How much better the other hand's letter must fit than any other
+  /// letter of the hand asked for.
+  static const otherHandLead = 0.05;
 
   /// Completion estimate after a pen-up (design D11): stroke matching when
   /// [reference] strokes exist (no rendering), else stage-0 evidence against

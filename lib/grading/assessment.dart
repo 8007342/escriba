@@ -164,6 +164,7 @@ class Assessment {
     required this.scores,
     required this.feedbackKeys,
     this.confusedWith,
+    this.otherHand,
     this.confusableMatches = const {},
     this.order,
     this.quality,
@@ -183,6 +184,11 @@ class Assessment {
 
   /// The confusable glyph the attempt resembles more than the target, if any.
   final String? confusedWith;
+
+  /// The hand this attempt is the right letter in, when that is not the hand
+  /// asked for (the attempt is then not [legible] as what was asked, but
+  /// nothing is wrong with it either).
+  final String? otherHand;
 
   /// Match score per confusable glyph.
   final Map<String, double> confusableMatches;
@@ -216,6 +222,7 @@ class Assessment {
     scores: scores,
     feedbackKeys: feedbackKeys ?? this.feedbackKeys,
     confusedWith: confusedWith,
+    otherHand: otherHand,
     confusableMatches: confusableMatches,
     order: order ?? this.order,
     quality: quality ?? this.quality,
@@ -230,6 +237,7 @@ class Assessment {
     'scores': scores.toJson(),
     'feedbackKeys': feedbackKeys,
     'confusedWith': confusedWith,
+    if (otherHand != null) 'otherHand': otherHand,
     'confusableMatches': confusableMatches,
     'order': order?.toJson(),
     'quality': quality?.toJson(),

@@ -52,16 +52,19 @@ List<GradingStroke> wordInk(WordReference ref, GradingFrame frame, int seed, {bo
 
 /// The practice slot, model font and grader of a script's words.
 class WordBench {
-  WordBench(this.catalog, this.script);
+  WordBench(this.catalog, this.script, {this.family, this.hand});
 
   static Future<Catalog> loadCatalog() => Catalog.load((f) => File('assets/content/$f').readAsString());
 
   final Catalog catalog;
   final String script;
+
+  /// Another hand of the script: its font and its style key.
+  final String? family, hand;
   final renderer = ReferenceMaskRenderer();
 
   late final info = ScriptInfo.of(script);
-  late final style = TextStyle(fontFamily: info.styles.first.fontFamily, height: 1.0);
+  late final style = TextStyle(fontFamily: family ?? info.styles.first.fontFamily, height: 1.0);
   late final grader = WordGrader(renderer: renderer, references: (_, g) async => loadRef(g, ScriptInfo.refSetsForGrading(info.gradingKey)),
       lookalikes: LookalikeIndex(catalog).of,
       neural: LocalNeuralRecognizer(
@@ -71,7 +74,7 @@ class WordBench {
   late final words = [for (final w in wordEntriesFor(catalog, script, learningItemsFor(catalog, script))) w.text];
   late final letters = [
     for (final l in learningItemsFor(catalog, script))
-      if (catalog.item(l.id)!.glyph.runes.length == 1) catalog.item(l.id)!.glyph,
+      if (catalog.item(l.id)!.glyph.runes.length == 1 && (hand == null || catalog.item(l.id)!.glyph == catalog.item(l.id)!.glyph.toLowerCase())) catalog.item(l.id)!.glyph,
   ];
 
   /// The frame of the practice page at the desktop writing size.
@@ -143,21 +146,21 @@ class WordBench {
   }
 
   Future<Assessment> grade(List<GradingStroke> ink, String written, String target) => grader.grade(
-      strokes: ink, frame: frameOf(written), word: target, style: style, script: info.gradingKey);
+      strokes: ink, frame: frameOf(written), word: target, style: style, styleKey: hand, script: info.gradingKey);
 
   Future<CompletionEstimate> estimate(List<GradingStroke> ink, String word) => grader.estimate(
-      strokes: ink, frame: frameOf(word), word: word, style: style, script: info.gradingKey);
+      strokes: ink, frame: frameOf(word), word: word, style: style, styleKey: hand, script: info.gradingKey);
 }
 
 /// Correct words pass and wrong ones fail, over the app's own word list,
 /// font and frames of [script]: at least [accept] of the words written by
 /// natural hands, at most [wrong] of those one letter off.
-void testWords(String script, {required double accept, required double wrong}) {
-  testWidgets('$script words: natural hands pass, a wrong letter fails', (tester) async {
+void testWords(String script, {required double accept, required double wrong, String? family, String? hand}) {
+  testWidgets('${hand ?? script} words: natural hands pass, a wrong letter fails', (tester) async {
     await tester.runAsync(() async {
       await loadScriptFonts();
       final catalog = await WordBench.loadCatalog();
-      final b = WordBench(catalog, script);
+      final b = WordBench(catalog, script, family: family, hand: hand);
       final step = math.max(1, b.words.length ~/ 24);
       var ok = 0, n = 0, complete = 0, bad = 0, m = 0;
       final rejected = <String>[];
@@ -186,7 +189,7 @@ void testWords(String script, {required double accept, required double wrong}) {
         }
       }
       // ignore: avoid_print
-      print('$script: $rejected correct accepted $ok/$n, complete $complete/$n, one letter off accepted $bad/$m');
+      print('${hand ?? script}: $rejected correct accepted $ok/$n, complete $complete/$n, one letter off accepted $bad/$m');
       expect(ok / n, greaterThanOrEqualTo(accept), reason: 'rejected $rejected');
       expect(bad / m, lessThanOrEqualTo(wrong), reason: 'words one letter off accepted');
       if (script != 'deva') expect(complete / n, greaterThanOrEqualTo(0.9), reason: 'seen as complete');
@@ -197,11 +200,11 @@ void testWords(String script, {required double accept, required double wrong}) {
 
 /// Words written one letter at a time by uneven hands ([WordBench.writeApart]):
 /// the way real words are written in scripts whose letters do not join.
-void testWordsApart(String script, {required double accept, required double wrong}) {
-  testWidgets('$script words: letters of uneven size and spacing pass', (tester) async {
+void testWordsApart(String script, {required double accept, required double wrong, String? family, String? hand}) {
+  testWidgets('${hand ?? script} words: letters of uneven size and spacing pass', (tester) async {
     await tester.runAsync(() async {
       await loadScriptFonts();
-      final b = WordBench(await WordBench.loadCatalog(), script);
+      final b = WordBench(await WordBench.loadCatalog(), script, family: family, hand: hand);
       final letters = [for (final l in b.letters) if (withoutMarks(l) == l) l];
       final step = math.max(1, b.words.length ~/ 30);
       var ok = 0, n = 0, bad = 0, m = 0;
@@ -228,7 +231,7 @@ void testWordsApart(String script, {required double accept, required double wron
         }
       }
       // ignore: avoid_print
-      print('$script apart: accepted $ok/$n, one letter off accepted $bad/$m, never $never');
+      print('${hand ?? script} apart: accepted $ok/$n, one letter off accepted $bad/$m, never $never');
       expect(never, isEmpty);
       expect(ok / n, greaterThanOrEqualTo(accept));
       expect(bad / m, lessThanOrEqualTo(wrong));

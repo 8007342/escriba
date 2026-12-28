@@ -11,6 +11,8 @@ KleeOne-Regular.ttf               KleeOne              Japanese (kana, kanji)   
 NotoSansHebrew-Regular.ttf        NotoSansHebrew       Hebrew block                     github.com/google/fonts ofl/notosanshebrew  NotoSansHebrew[wdth,wght].ttf (instanced)
 NotoSansDevanagari-Regular.ttf    NotoSansDevanagari   Devanagari print                 github.com/google/fonts ofl/notosansdevanagari  NotoSansDevanagari[wdth,wght].ttf (instanced)
 GowunDodum-Regular.ttf            GowunDodum           Korean Hangul (handwriting-style) github.com/google/fonts ofl/gowundodum  GowunDodum-Regular.ttf (Yanghee Ryu, 2021)
+GveretLevin-Regular.ttf           GveretLevin          Hebrew cursive                   github.com/google/fonts ofl/gveretlevin  GveretLevin-Regular.ttf (whole file, not subsetted)
+MarckScript-Regular.ttf           MarckScript          Russian cursive                  github.com/google/fonts ofl/marckscript  MarckScript-Regular.ttf (whole and unchanged: its name is reserved)
 
 Rebuild (fonttools 4.69, lua 5.4 with lfs), after adding content or UI strings:
   1. download the files above (and each family's OFL.txt as OFL-<Family>.txt) into one directory

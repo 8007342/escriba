@@ -20,6 +20,10 @@ abstract final class ScriptFontFamilies {
   static const notoSansHebrew = 'NotoSansHebrew';
   static const notoSansDevanagari = 'NotoSansDevanagari';
   static const gowunDodum = 'GowunDodum';
+
+  /// Cursive hands: Hebrew, and Russian.
+  static const gveretLevin = 'GveretLevin';
+  static const marckScript = 'MarckScript';
 }
 
 /// The resolver installed at startup: ISO 15924 code → font family.

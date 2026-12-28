@@ -93,6 +93,12 @@ flutter:
     - family: GowunDodum
       fonts:
         - asset: assets/fonts/script/GowunDodum-Regular.ttf
+    - family: GveretLevin
+      fonts:
+        - asset: assets/fonts/script/GveretLevin-Regular.ttf
+    - family: MarckScript
+      fonts:
+        - asset: assets/fonts/script/MarckScript-Regular.ttf
 
   # To add assets to your application, add an assets section, like this:
   # assets:

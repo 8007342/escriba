@@ -1,0 +1,70 @@
+import 'package:escriba/app/adapters.dart';
+import 'package:escriba/grading/grading.dart';
+import 'package:flutter/painting.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../helpers.dart';
+import 'variant_harness.dart';
+import 'word_harness.dart';
+
+/// One script's two hands: every small letter written in one and judged in
+/// the other.
+void testHands(String script, {required String first, required String second, required String hand}) {
+  testWidgets('$hand: read as its own hand, never as a wrong letter', (tester) async {
+    await tester.runAsync(() async {
+      await loadScriptFonts();
+      final catalog = await WordBench.loadCatalog();
+      final grader = HandwritingGrader();
+      final frame = harnessFrame();
+      const fonts = TextStyle(height: 1.0);
+      final a = fonts.copyWith(fontFamily: first), b = fonts.copyWith(fontFamily: second);
+      final letters = [
+        for (final l in learningItemsFor(catalog, script))
+          if (catalog.item(l.id)!.glyph case final g when g.runes.length == 1 && g == g.toLowerCase()) g,
+      ];
+      Future<List<GradingStroke>> ink(String g, TextStyle s, int seed) async =>
+          strokesFromMask(await grader.renderer.render(g, s, frame), frame, Variant('hand', natural(seed)));
+      Future<Assessment> grade(List<GradingStroke> strokes, String g, TextStyle s, {bool other = true}) => grader.grade(
+        strokes: strokes,
+        frame: frame,
+        glyph: g,
+        style: s,
+        competitors: letters,
+        profile: StyleProfile.defaultFor(script),
+        otherHands: [if (other) OtherHand(hand, b)],
+      );
+
+      var own = 0, seen = 0, asked = 0, excused = 0, wrong = 0;
+      for (final (i, g) in letters.indexed) {
+        if ((await grade(await ink(g, b, 1), g, b, other: false)).legible) own++;
+        final x = await grade(await ink(g, b, 2), g, a);
+        if (!x.legible) {
+          asked++;
+          if (x.otherHand == hand) seen++;
+        }
+        // Every wrong letter in turn, over all targets.
+        for (var k = 1; k < letters.length; k += 3) {
+          final o = letters[(i + k) % letters.length];
+          wrong++;
+          if ((await grade(await ink(o, a, 1), g, a)).otherHand != null) excused++;
+        }
+      }
+      // ignore: avoid_print
+      print('$hand: own $own/${letters.length}, seen in the other hand $seen/$asked, wrong letters excused $excused/$wrong');
+      expect(own / letters.length, greaterThanOrEqualTo(0.95));
+      expect(seen / asked, greaterThanOrEqualTo(0.9));
+      expect(excused / wrong, lessThanOrEqualTo(0.02));
+    });
+  }, timeout: const Timeout(Duration(minutes: 3)));
+}
+
+void main() {
+  testHands('hebr', first: 'NotoSansHebrew', second: 'GveretLevin', hand: 'hebr-cursive');
+  testHands('cyrl', first: 'NotoSans', second: 'MarckScript', hand: 'cyrl-cursive');
+
+  test('look-alikes follow the hand', () {
+    expect(handGrading['cyrl-cursive']!.lookalikesOf('т'), contains('ш'));
+    expect(handGrading['cyrl-cursive']!.joined, isTrue);
+    expect(handGrading['hebr-cursive']!.joined, isFalse);
+  });
+}
