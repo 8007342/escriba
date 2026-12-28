@@ -124,7 +124,7 @@ void main() {
       final clock = Clock(start);
       final p = planner(clock, preferences: const PracticePreferences(kinds: {CardKind.newLetters}));
       final cards = simulate(p, clock, 80);
-      expect(p.introducedCount, lessThanOrEqualTo(const PacingConfig().sessionNewItemsAdult));
+      expect(p.introducedCount, lessThanOrEqualTo(p.sessionNewItems));
       expect(maxConsecutiveSameScript(cards), lessThanOrEqualTo(2));
       // The first batch is one bigger than without the preference.
       final c0 = Clock(start);
