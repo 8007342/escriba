@@ -23,7 +23,7 @@ Two files are shared with `openspec/changes/find-your-level`: `lib/learning/sess
 
 ## 3. Stickers, Quick Settings, run pages (D11)
 
-- [x] 3.1 `MarkerTab`: `semanticLabel`, `enabled`. Test: `test/notebook_ui_test.dart`, a disabled tab is grey and reports disabled
+- [x] 3.1 `MarkerTab`: `semanticLabel`, `enabled`. Test: `test/notebook_ui_test.dart`, a disabled tab is grey and reports disabled (built as `faint`; the labels and states are on the tap layer, and a note with nothing to give yet opens Quick Settings, which say why)
 - [x] 3.2 `PracticeLeaf.start` and `.overview` move to the bottom edge; `NotebookState._edgeTabs` lays out five top notes and three bottom notes by the rule of D11. Test: `test/app/practice_modes_test.dart`, at 390×844, 844×390, 800×1280 and 1280×800 the eight notes are on screen and apart; `test/app/practice_nav_test.dart` updated
 - [x] 3.3 `NotebookState._edgeTabHits`: the 44 px tap layer, above the pages and under the sheet. Test: same file, every tap area is at least 44×44, none overlaps another, and none covers a tappable widget of the page; with the sheet open the part of "quick" on the desk closes it
 - [x] 3.4 `_onMode`: sets the mode, closes the sheet, turns to "now"; the note in force sticks out; a mode not offered is grey. Test: same file, "mode from a run page", "beginner"
@@ -32,21 +32,21 @@ Two files are shared with `openspec/changes/find-your-level`: `lib/learning/sess
 - [x] 3.7 Run pages: the focus line on "start" and "so far"; "more" goes from `_TallyRow`. Test: `test/notebook_pages_test.dart` and `test/app/view_models_test.dart` updated
 - [x] 3.8 A child profile: no mode notes, no "practise:" row. Test: `practice_modes_test.dart`, "child profile"
 - [x] 3.9 `test/app/first_cards_test.dart`, `group2_fluid_flow_test.dart`, `practice_wiring_test.dart`, `test/perf/idle_frames_test.dart` updated for the moved notes and removed controls; idle frames stay at zero
-- [x] 3.10 New captures in `docs/ux/` of Practice and the sheet at the four sizes
+- [ ] 3.10 New captures in `docs/ux/` of Practice and the sheet at the four sizes
 
 ## 4. The director (D6 to D9)
 
-- [ ] 4.1 `lib/learning/director.dart`: `DirectorConfig`, `DirectorPhase`, `Band`, `Director` (strain, phases, `want`, `observe`, `gentle`, `wantsMore`). Pure Dart. Test: `test/learning/director_test.dart`, every case of D15.3
-- [ ] 4.2 `SessionPlanner.successChance(Card)` by the table of D6 (or find-your-level's estimate when it exists). Test: `director_test.dart`, "a due review", "a new letter with its model"
-- [ ] 4.3 `SessionPlanner.next` with a director (adult, `DirectorConfig.on`): the band filter in `_nextRegular`, `_nextRelief` (D8 rule 1), `_nextStretch` (D9), look-alike pairs and strips out of the chain, the floor of 0.60, due reviews kept in the round; `recordOutcome`, `noteRetry`, `noteHint` send signals. Off by default. Test: `test/learning/session_planner_test.dart` passes with the director off; `director_test.dart`, "two due reviews", "only hard recalls left", "twenty due, twenty left", "a beginner with nothing acquired"
-- [ ] 4.4 The controller sends retries and hints, calls `startRound`, stores `meta['phase']`. Test: `test/app/practice_wiring_test.dart`
-- [ ] 4.5 Move the `Learner` model of `test/learning/level_and_pace_sim_test.dart` to `test/learning/helpers.dart`; `test/learning/director_sim_test.dart` with the bars of D15.4, printing the table. Test: the bars hold
-- [ ] 4.6 Turn the director on for adults once 4.5 holds. If a bar fails, change the rule or the number in `design.md` and `director_sim.lua` first, then the test
+- [x] 4.1 `lib/learning/director.dart`: `DirectorConfig`, `DirectorPhase`, `Band`, `Director` (strain, phases, `want`, `observe`, `gentle`, `wantsMore`). Pure Dart. Test: `test/learning/director_test.dart`, every case of D15.3
+- [x] 4.2 `SessionPlanner.successChance(Card)` by the table of D6 (or find-your-level's estimate when it exists). Test: `director_test.dart`, "a due review", "a new letter with its model"
+- [x] 4.3 `SessionPlanner.next` with a director (adult, `DirectorConfig.on`): the band filter in `_nextRegular`, `_nextRelief` (D8 rule 1), `_nextStretch` (D9), look-alike pairs and strips out of the chain, the floor of 0.60, due reviews kept in the round; `recordOutcome`, `noteRetry`, `noteHint` send signals. Off by default. Test: `test/learning/session_planner_test.dart` passes with the director off; `director_test.dart`, "two due reviews", "only hard recalls left", "twenty due, twenty left", "a beginner with nothing acquired"
+- [x] 4.4 The controller sends retries and hints, calls `startRound`, stores `meta['phase']`. Test: `test/app/practice_wiring_test.dart`
+- [x] 4.5 Move the `Learner` model of `test/learning/level_and_pace_sim_test.dart` to `test/learning/helpers.dart`; `test/learning/director_sim_test.dart` with the bars of D15.4, printing the table. Test: the bars hold (built with its own learner model in that file, and with the bars of D16)
+- [x] 4.6 Turn the director on for adults once 4.5 holds. If a bar fails, change the rule or the number in `design.md` and `director_sim.lua` first, then the test
 
 ## 5. Feedback (D10)
 
-- [ ] 5.1 `AttemptFeedbackView.hardOne`; the pencilled star and "that was a hard one"; "hard ones: N of M" on "so far". Test: `test/app/feedback_presentation_test.dart`, "passing a hard card", "relief draws nothing extra"; idle frames stay at zero
-- [ ] 5.2 Round end: the letters acquired, highlighted; the two "waiting" lines. Test: `test/app/practice_modes_test.dart`, "words mode, Arabic only"
+- [x] 5.1 `AttemptFeedbackView.hardOne`; the pencilled star and "that was a hard one"; "hard ones: N of M" on "so far". Test: `test/app/feedback_presentation_test.dart`, "passing a hard card", "relief draws nothing extra"; idle frames stay at zero (built as an ordinary note, D16 rule 8)
+- [x] 5.2 Round end: the letters acquired, highlighted; the two "waiting" lines. Test: `test/app/practice_modes_test.dart`, "words mode, Arabic only"
 - [ ] 5.3 A check that no Practice page shows a streak, points, a timer or a countdown, and that nothing schedules a notification. Test: same file, "a day missed"
 
 ## 6. Later
