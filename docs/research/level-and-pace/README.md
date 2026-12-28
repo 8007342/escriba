@@ -20,10 +20,10 @@ decks. They do not say how many cards a real person needs.
 
 ## 2. The simulation
 
-`test/learning/level_and_pace_sim_test.dart` (about 40 s):
+`test/learning/level_and_pace_sim.dart` (the learners; its three test files hold the tables and the limits):
 
 ```
-flutter test --no-pub -j 2 test/learning/level_and_pace_sim_test.dart
+flutter test --no-pub -j 2 test/learning/level_and_pace_tables_test.dart
 ```
 
 It drives the real `SessionPlanner` on the real decks, as the app does: rounds of 30 cards, two rounds a

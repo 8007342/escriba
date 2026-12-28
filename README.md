@@ -9,12 +9,13 @@ worker). Everything, the writing surface included, is painted with
 Flutter `CustomPainter`s that repaint only on change, so an idle page renders
 no frames.
 
-Status: first learning runtime. A baseline calibration, then interleaved
+Status: first learning runtime. Nothing is asked or measured first: interleaved
 letter practice across the default target scripts (Arabic, Russian Cyrillic,
 Simplified and Traditional Chinese, Japanese kana and kanji, Hebrew,
 Devanagari, Korean Hangul) with on-device grading, stroke-order demos, spaced repetition
 and progress, all stored locally (IndexedDB; in memory when unavailable).
-After calibration, new learners begin with Japanese and a gray tracing guide.
+New learners begin with Japanese and a gray tracing guide; the app then follows
+how each letter is written.
 All target scripts and topics start selected. Existing profile choices persist.
 On an idle guided card, reference strokes play after 800 ms where available.
 On recall, a picture or a question mark accompanies the prompt. The guide fades
@@ -56,7 +57,7 @@ lib/
   learning/            mastery, FSRS scheduling, session planner, unlocks
   grading/             handwriting grader (legibility, stroke order, quality, preference)
   ink/                 stroke capture (Listener input, palm rejection) and the ink surface (CustomPaint layers)
-  storage/             local repository (IndexedDB / memory), export and erase
+  storage/             local repository (IndexedDB / memory) and erase
 tool/
   content/ refs/       Lua tools that build the content packs and stroke references
   fonts/               Lua glyph collector + subset script for the bundled fonts

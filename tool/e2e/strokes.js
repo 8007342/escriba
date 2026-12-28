@@ -5,8 +5,6 @@
 // (CDP Runtime.evaluate), then call the helpers with awaitPromise: true:
 //
 //   await escribaE2E.ids()                        // identifiers on screen
-//   await escribaE2E.write('slot-calibration', 'o')
-//   await escribaE2E.tap('calibration-done')
 //   await escribaE2E.write('slot-target', 'cross')
 //   await escribaE2E.waitForVerdict()             // checked automatically
 //   await escribaE2E.tap('practice-check')        // or: check now
