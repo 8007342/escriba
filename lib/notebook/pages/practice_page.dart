@@ -1292,7 +1292,7 @@ class PracticeSlotView extends StatelessWidget {
           final brush = brushFor(
             brushKind,
             color: NotebookPalette.ink,
-            size: ScriptStyle.defaultBrushSize(brushKind) * brushScale,
+            size: ScriptStyle.brushSizeFor(brushKind, unit: frame.unit, scale: brushScale),
             nibAngle: nibAngle,
           );
           return Stack(

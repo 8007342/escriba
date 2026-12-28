@@ -2,6 +2,8 @@
 /// (styles), reference-stroke sets, guides and display names.
 library;
 
+import 'dart:math' as math;
+
 import 'package:flutter/painting.dart';
 
 import '../ink/ink_surface.dart' show GuideKind;
@@ -37,6 +39,12 @@ String? scriptFontResolver(String iso) => switch (iso) {
 /// Installs [scriptFontResolver] as `ScriptFonts.resolver`.
 void installScriptFonts() => ScriptFonts.resolver = scriptFontResolver;
 
+/// The naskh pen's edge: 72° up to the right. Fitted to the thickness of
+/// Amiri's strokes in every direction: lines along the baseline are thick,
+/// alifs thin. It is an angle on the page, so it is the same for the left and
+/// the right hand; no pen tilt is read.
+const double _naskhNib = -72 * math.pi / 180;
+
 /// A hand (font) a script can be modelled in. The learner's thumbs pick the
 /// model hand: trace guides, calligraphy brush and grading references use it.
 class ScriptStyle {
@@ -59,6 +67,21 @@ class ScriptStyle {
   /// Builds the ink brush for this hand in notebook ink colour.
   Brush createBrush({Color color = NotebookPalette.ink}) =>
       brushFor(brushKind, color: color, size: defaultBrushSize(brushKind), nibAngle: nibAngle);
+
+  /// The pen tip for letters whose em is [unit] px: it follows the letters,
+  /// so small boxes and long words get a finer tip. The broad nib keeps its
+  /// proportion to the letter (0.08 em, as measured in Amiri); the others
+  /// only get finer than their usual size ([scale]: less for a stylus).
+  static double brushSizeFor(BrushKind kind, {required double unit, double scale = 1}) {
+    final usual = defaultBrushSize(kind) * scale;
+    final size = switch (kind) {
+      BrushKind.monoline => math.min(usual, unit * 0.03),
+      BrushKind.pressurePen => math.min(usual, unit * 0.04),
+      BrushKind.pointedBrush => math.min(usual, unit * 0.06),
+      BrushKind.broadNib => math.min(18.0, unit * 0.08),
+    };
+    return math.max(1.4, size);
+  }
 
   static double defaultBrushSize(BrushKind kind) => switch (kind) {
     BrushKind.monoline => 4.5,
@@ -128,7 +151,7 @@ class ScriptInfo {
     'arab': ScriptInfo(
       id: 'arab',
       iso: 'Arab',
-      styles: [ScriptStyle('arab-naskh', 'naskh', ScriptFontFamilies.amiri, brushKind: BrushKind.broadNib, nibAngle: 0.61)],
+      styles: [ScriptStyle('arab-naskh', 'naskh', ScriptFontFamilies.amiri, brushKind: BrushKind.broadNib, nibAngle: _naskhNib)],
       refSets: ['arab'],
       demoOnly: true,
     ),

@@ -206,6 +206,18 @@ void main() {
       });
     }
 
+    testWidgets('laptop: a smaller writing size gets a finer pen tip', (tester) async {
+      double tip() => tester
+          .widget<InkSurface>(find.descendant(of: slot('slot-target'), matching: find.byType(InkSurface)))
+          .brush
+          .size;
+      await card(tester, laptop, writingSize: 'large');
+      final large = tip();
+      await tester.pumpWidget(const SizedBox());
+      await card(tester, laptop, writingSize: 'small');
+      expect(tip(), lessThan(large));
+    });
+
     testWidgets('phone landscape 844×390 is unchanged too', (tester) async {
       final pc = await card(tester, phoneLandscape);
       final r = surfaceOf(tester, slot('slot-target'));

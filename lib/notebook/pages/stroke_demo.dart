@@ -122,7 +122,7 @@ class StrokeDemoPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final n = demo.strokes.length;
     if (n == 0) return;
-    final strokeWidth = math.max(3.0, box.width * 0.048);
+    final strokeWidth = math.max(2.0, box.shortestSide * 0.048);
     final ink = Paint()
       ..color = NotebookPalette.redPen.withValues(alpha: 0.85)
       ..style = PaintingStyle.stroke

@@ -35,6 +35,18 @@ The input class SHALL be what the learner last wrote with (touch is coarse; pen 
 - **WHEN** nothing has been written yet and the browser reports `pointer: coarse`
 - **THEN** the finger sizes apply
 
+### Requirement: The pen tip fits the letters
+
+The pen tip SHALL follow the size of the letters being written, so that small boxes and long words get a finer tip. Arabic SHALL be written with a broad nib whose edge angle and proportions match the model font, and a tap with it SHALL leave a square dot. The nib angle is fixed on the page and SHALL NOT depend on the writing hand.
+
+#### Scenario: A smaller box
+- **WHEN** the learner chooses a smaller writing size, or a word is long enough to shrink its letters
+- **THEN** the tip is finer in the same measure or stays at its usual fine size
+
+#### Scenario: Arabic strokes
+- **WHEN** the learner writes a line along the baseline and then an alif
+- **THEN** the line is about twice as thick as the alif, for either hand
+
 ### Requirement: The writing box stays put
 
 The writing box SHALL keep its place and size on screen for the whole card: when the model is hidden at pen-down, when a hint, translation or verdict appears, and when the ink is reset. From card to card its top-left corner SHALL stay the same for the same page size, and letters SHALL share one box size for the same input and size setting. In portrait the prompt SHALL have a reserved area above the box whose height depends only on the page's size, with room for longer words, examples and pictures.

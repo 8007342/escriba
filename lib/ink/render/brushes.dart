@@ -136,6 +136,7 @@ class BroadNibBrush extends Brush {
     this.nibAngle = math.pi / 4,
     this.hairline = 1,
     this.pressureEffect = 0.3,
+    this.squareDots = false,
   });
 
   /// Nib edge angle in radians, measured like stroke direction (x right,
@@ -148,6 +149,10 @@ class BroadNibBrush extends Brush {
 
   /// How much pressure modulates the nib width (kept small).
   final double pressureEffect;
+
+  /// Whether a finished tap or tiny stroke becomes a full nib-square dot, as
+  /// a calligrapher's short pull does, instead of a sliver of the nib's edge.
+  final bool squareDots;
 
   /// The stroke width the nib makes moving in [direction] (radians), at
   /// nominal pressure: W·|sin(dir − θ)| + h·|cos(dir − θ)|.
@@ -175,6 +180,25 @@ class BroadNibBrush extends Brush {
   Path outline(List<InkPoint> points, {bool complete = true}) {
     final path = Path()..fillType = PathFillType.nonZero;
     if (points.isEmpty) return path;
+    if (squareDots && complete) {
+      var reach = 0.0;
+      for (final p in points) {
+        reach = math.max(reach, math.max((p.x - points.first.x).abs(), (p.y - points.first.y).abs()));
+      }
+      if (reach < size / 2) {
+        final a = points.first, b = points.last;
+        final cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2;
+        final dx = -math.sin(nibAngle) * (size - hairline) / 2, dy = math.cos(nibAngle) * (size - hairline) / 2;
+        return path
+          ..addPolygon(
+            convexHull([
+              ..._footprint(InkPoint(cx - dx, cy - dy, a.tMicros, 0.5)),
+              ..._footprint(InkPoint(cx + dx, cy + dy, a.tMicros, 0.5)),
+            ]),
+            true,
+          );
+      }
+    }
     if (points.length == 1) return path..addPolygon(_footprint(points.first), true);
     // Each segment sweeps the footprint: the convex hull of the footprints
     // at both ends is the exact Minkowski sum. All hulls share one winding,
@@ -225,7 +249,12 @@ Brush brushFor(BrushKind kind, {Color? color, double? size, double? nibAngle}) {
       return PressurePenBrush(color: color ?? const Color(0xFF1A2F6B), size: size ?? 6);
     case BrushKind.broadNib:
       return BroadNibBrush(
-          color: color ?? const Color(0xFF111111), size: size ?? 12, nibAngle: nibAngle ?? math.pi / 4);
+        color: color ?? const Color(0xFF111111),
+        size: size ?? 12,
+        nibAngle: nibAngle ?? math.pi / 4,
+        hairline: math.max(1, (size ?? 12) * 0.2),
+        squareDots: true,
+      );
     case BrushKind.pointedBrush:
       return PointedBrush(color: color ?? const Color(0xFF111111), size: size ?? 12);
   }
