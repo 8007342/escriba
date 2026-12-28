@@ -15,5 +15,5 @@ The learner wants many more languages (Portuguese, Italian, Romanian, Greek, and
 ## Impact
 
 - Code: `lib/content` (language packs, `stateId`), `adapters.dart`, `script_info.dart`, `services.dart`, the planner (`silentScripts`), the Languages page.
-- Assets: `assets/content/lang/`, the font Mandali (Telugu), Greek in Noto Sans, ș ț in the notebook hands.
+- Assets: `assets/content/lang/`, Noto Sans Telugu, Greek in Noto Sans, ș ț in the notebook hands.
 - Stored progress is untouched.

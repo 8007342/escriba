@@ -15,6 +15,7 @@ Cloudflare.
 | `wrangler.jsonc` | Worker `escriba`, assets from `./build/web`, SPA fallback, custom domain `escriba.tlatoani.net`, `workers.dev` kept on |
 | `package.json` | `npm run build` → `scripts/cf-build.sh`; `npm run deploy` → `wrangler deploy`; takes the latest `wrangler` |
 | `scripts/cf-build.sh` | Downloads Flutter 3.47.7 (stable) into `.cache/flutter-sdk/` if missing, runs `flutter build web --release`, fails non-zero on error |
+| `web/sw.js`, `tool/pwa/precache.sh` | The installed app starts without a network: the site first, the saved copy when it does not answer; the build lists the files to keep in `precache.json` |
 | `web/_headers` | Copied to `build/web/_headers`; cache headers (`no-cache` for `index.html`, `flutter_service_worker.js`, bootstrap/main JS) |
 
 Cloudflare's build image does not include Flutter, which is why the build

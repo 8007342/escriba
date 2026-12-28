@@ -61,6 +61,10 @@ void main() {
     expect(firstNew, greaterThan(20));
     expect(pt.skip(firstNew).every((i) => i.unfamiliar), isTrue);
     expect(pt.where((i) => i.unfamiliar).map((i) => cat.item(i.id)!.glyph), contains('ã'));
+    for (final (track, own) in [('latn-ro', 'ș'), ('latn-hr', 'š'), ('latn-nah', 'ā')]) {
+      final items = learningItemsFor(cat, track, understood: const ['en', 'es', 'fr']);
+      expect(items.where((i) => i.unfamiliar).map((i) => cat.item(i.id)!.glyph), contains(own), reason: track);
+    }
   });
 
   test('words borrow their meanings from the topics', () {

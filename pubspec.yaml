@@ -101,9 +101,9 @@ flutter:
     - family: GveretLevin
       fonts:
         - asset: assets/fonts/script/GveretLevin-Regular.ttf
-    - family: Mandali
+    - family: NotoSansTelugu
       fonts:
-        - asset: assets/fonts/script/Mandali-Regular.ttf
+        - asset: assets/fonts/script/NotoSansTelugu-Regular.ttf
     - family: MarckScript
       fonts:
         - asset: assets/fonts/script/MarckScript-Regular.ttf

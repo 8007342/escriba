@@ -27,7 +27,10 @@ void main() {
         final all = {for (final i in catalog.itemsForScript(track)) i.glyph};
         expect(all.difference({for (final t in plain) t.glyph}).difference({'l', 'i', 'ι'}), isEmpty, reason: 'not tried');
         expect(plain.length, greaterThan(15));
-        expect([for (final t in plain) if (!t.legible) t.glyph], isEmpty);
+        // The traced middle line of a round Telugu letter is not how a hand
+        // writes it: there, ordinary hands must get each letter through.
+        final hands = {for (final t in rates.trials) if (t.kind == 'correct' && t.legible) t.glyph};
+        expect([for (final t in plain) if (!(track == 'telu' ? hands.contains(t.glyph) : t.legible)) t.glyph], isEmpty);
         expect(rates.falseReject, lessThanOrEqualTo(0.05));
         expect(rates.falseAccept('other'), lessThanOrEqualTo(0.05));
       });

@@ -122,7 +122,11 @@ class WordBench {
     final out = <GradingStroke>[];
     for (final (k, c) in chars.indexed) {
       final box = harnessFrame();
-      final ink = strokesFromMask(await renderer.render(c, style, box), box, Variant('hand', natural(seed * 31 + k)));
+      // With the pen strokes a person makes, where the app has them for this
+      // hand: a traced macron falls apart into dots.
+      final ref = hand == null && script.startsWith('latn') ? loadRef(c, info.refSets) : null;
+      final v = Variant('hand', natural(seed * 31 + k));
+      final ink = ref != null ? strokesFromRef(ref, emFrame(box), v) : strokesFromMask(await renderer.render(c, style, box), box, v);
       if (ink.isEmpty) continue;
       final z = f.unit / box.unit * size * (1 + u(0.1));
       final b = Bounds.of([for (final s in ink) for (final p in s.points) P2(p.x, p.y)])!;

@@ -96,6 +96,11 @@
       "id": "ro",
       "kind": "language",
       "file": "lang/ro.json"
+    },
+    {
+      "id": "te",
+      "kind": "language",
+      "file": "lang/te.json"
     }
   ]
 }

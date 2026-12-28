@@ -11,7 +11,7 @@ KleeOne-Regular.ttf               KleeOne              Japanese (kana, kanji)   
 NotoSansHebrew-Regular.ttf        NotoSansHebrew       Hebrew block                     github.com/google/fonts ofl/notosanshebrew  NotoSansHebrew[wdth,wght].ttf (instanced)
 NotoSansDevanagari-Regular.ttf    NotoSansDevanagari   Devanagari print                 github.com/google/fonts ofl/notosansdevanagari  NotoSansDevanagari[wdth,wght].ttf (instanced)
 GowunDodum-Regular.ttf            GowunDodum           Korean Hangul (handwriting-style) github.com/google/fonts ofl/gowundodum  GowunDodum-Regular.ttf (Yanghee Ryu, 2021)
-Mandali-Regular.ttf               Mandali              Telugu print                     github.com/google/fonts ofl/mandali  Mandali-Regular.ttf (SiliconAndhra, 2012)
+NotoSansTelugu-Regular.ttf        NotoSansTelugu       Telugu print                     github.com/google/fonts ofl/notosanstelugu  NotoSansTelugu[wdth,wght].ttf (instanced; compared with five others in docs/research/languages/te.md)
 GveretLevin-Regular.ttf           GveretLevin          Hebrew cursive                   github.com/google/fonts ofl/gveretlevin  GveretLevin-Regular.ttf (whole file, not subsetted)
 MarckScript-Regular.ttf           MarckScript          Russian cursive                  github.com/google/fonts ofl/marckscript  MarckScript-Regular.ttf (whole and unchanged: its name is reserved)
 
@@ -25,7 +25,7 @@ Rebuild (fonttools 4.69, lua 5.4 with lfs), after adding content or UI strings:
 
 One font only: tool/fonts/subset_one.sh <dir> NotoSans ... (fetches fonttools through uv).
 
-Sizes (bytes) at the time of writing: NotoSans 231180, Mandali 15248, Amiri 138640, LXGWWenKai 398120,
+Sizes (bytes) at the time of writing: NotoSans 231180, Amiri 138640, LXGWWenKai 398120,
 LXGWWenKaiTC 461016, KleeOne 493600, NotoSansHebrew 35276, NotoSansDevanagari 152636,
 GowunDodum 174260 (Hebrew and Korean rebuilt 2026-12-28 for new words).
 The Hangul stroke references (assets/refs/hangul) are fitted to GowunDodum's outlines by

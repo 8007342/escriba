@@ -4,15 +4,16 @@ escriba.tlatoani.net
 
 A web application to learn to write using 2-in-1 tablets and stylus input:
 practice handwriting in foreign alphabets on a notepad lying on a wooden desk.
-It is a Flutter web PWA (installable, offline-capable via Flutter's service
-worker). Everything, the writing surface included, is painted with
+It is a Flutter web PWA: installable, and once opened with a network it starts
+without one (`web/sw.js`). Everything, the writing surface included, is painted with
 Flutter `CustomPainter`s that repaint only on change, so an idle page renders
 no frames.
 
 Status: first learning runtime. Nothing is asked or measured first: interleaved
 letter practice across the default target scripts (Arabic, Russian Cyrillic,
 Simplified and Traditional Chinese, Japanese kana and kanji, Hebrew,
-Devanagari, Korean Hangul) with on-device grading, stroke-order demos, spaced repetition
+Devanagari, Korean Hangul, and English, Spanish and French in Latin letters;
+eight more languages as Beta, see [adding a language](docs/research/languages/README.md)) with on-device grading, stroke-order demos, spaced repetition
 and progress, all stored locally (IndexedDB; in memory when unavailable).
 New learners begin with Japanese and a gray tracing guide; the app then follows
 how each letter is written.

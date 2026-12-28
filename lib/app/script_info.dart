@@ -22,7 +22,7 @@ abstract final class ScriptFontFamilies {
   static const notoSansHebrew = 'NotoSansHebrew';
   static const notoSansDevanagari = 'NotoSansDevanagari';
   static const gowunDodum = 'GowunDodum';
-  static const telugu = 'Mandali';
+  static const telugu = 'NotoSansTelugu';
 
   /// Cursive hands: Hebrew, and Russian.
   static const gveretLevin = 'GveretLevin';

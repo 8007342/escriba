@@ -225,6 +225,13 @@ List<GradingStroke> strokesFromRef(RefGlyph ref, GradingFrame frame, Variant v) 
   ];
 }
 
+/// The em square of [f], where the app draws em-space strokes, as a frame.
+GradingFrame emFrame(GradingFrame f) => GradingFrame(
+  box: GRect.fromLTWH(f.box.centerX - f.unit / 2, f.baselineY - 0.88 * f.unit, f.unit, f.unit),
+  baselineY: f.baselineY,
+  unit: f.unit,
+);
+
 /// Loads reference strokes from the asset folders of [sets].
 RefGlyph? loadRef(String glyph, List<String> sets) {
   for (final set in sets) {

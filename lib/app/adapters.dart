@@ -84,7 +84,9 @@ List<learning.LearningItem> learningItemsFor(
       if (base != null && base.scriptIds.contains('hans')) variantOf = localIdIn(catalog, base, 'hans');
     }
     final letter = ofTrack || it.stateId == null ? it : catalog.item(it.stateId!);
-    final unfamiliar = alphabet.isNotEmpty && !(letter != null && alphabet.any(letter.usedIn));
+    // A letter only this language's own file has (ã, ș, ā) is in no other.
+    final own = !ofTrack && it.stateId == null && !alphabet.contains(track?.language?.tag);
+    final unfamiliar = alphabet.isNotEmpty && (own || !(letter != null && alphabet.any(letter.usedIn)));
     final group = groupOf[it.id];
     out.add(
       learning.LearningItem(
