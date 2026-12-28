@@ -12034,6 +12034,1411 @@
           }
         }
       ]
+    },
+    {
+      "id": "world",
+      "kind": "generic",
+      "name": {
+        "en": "World words",
+        "es": "Palabras del mundo",
+        "fr": "Mots du monde"
+      },
+      "words": [
+        {
+          "id": "world.coffee",
+          "meanings": {
+            "en": "coffee",
+            "es": "café",
+            "fr": "café"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "qahwa",
+              "text": "قهوة"
+            },
+            "he": {
+              "translit": "kafe",
+              "text": "קפה"
+            },
+            "hi": {
+              "text": "कॉफ़ी",
+              "romanized": "kôfī"
+            },
+            "ja": {
+              "text": "コーヒー",
+              "kana": "コーヒー",
+              "romaji": "kōhī"
+            },
+            "ko": {
+              "text": "커피",
+              "romanized": "keopi"
+            },
+            "ru": {
+              "translit": "kofe",
+              "text": "кофе"
+            },
+            "zh-Hans": {
+              "text": "咖啡",
+              "pinyin": "kāfēi"
+            },
+            "zh-Hant": {
+              "text": "咖啡",
+              "pinyin": "kāfēi"
+            }
+          },
+          "letters": {
+            "ar": 4,
+            "he": 3,
+            "hi": 2,
+            "ja_kana": 4,
+            "ko": 2,
+            "ru": 4,
+            "zh-Hans": 2,
+            "zh-Hant": 2
+          }
+        },
+        {
+          "id": "world.taxi",
+          "meanings": {
+            "en": "taxi",
+            "es": "taxi",
+            "fr": "taxi"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "tāksī",
+              "text": "تاكسي"
+            },
+            "he": {
+              "translit": "monit",
+              "text": "מונית"
+            },
+            "hi": {
+              "text": "टैक्सी",
+              "romanized": "ṭaiksī"
+            },
+            "ja": {
+              "text": "タクシー",
+              "kana": "タクシー",
+              "romaji": "takushī"
+            },
+            "ko": {
+              "text": "택시",
+              "romanized": "taeksi"
+            },
+            "ru": {
+              "translit": "taksi",
+              "text": "такси"
+            },
+            "zh-Hans": {
+              "text": "出租车",
+              "pinyin": "chūzūchē"
+            },
+            "zh-Hant": {
+              "text": "出租車",
+              "differs": true,
+              "pinyin": "chūzūchē"
+            }
+          },
+          "letters": {
+            "ar": 5,
+            "he": 5,
+            "hi": 2,
+            "ja_kana": 4,
+            "ko": 2,
+            "ru": 5,
+            "zh-Hans": 3,
+            "zh-Hant": 3
+          }
+        },
+        {
+          "id": "world.radio",
+          "meanings": {
+            "en": "radio",
+            "es": "radio",
+            "fr": "radio"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "rādyū",
+              "text": "راديو"
+            },
+            "he": {
+              "translit": "radyo",
+              "text": "רדיו"
+            },
+            "hi": {
+              "text": "रेडियो",
+              "romanized": "reḍiyo"
+            },
+            "ja": {
+              "text": "ラジオ",
+              "kana": "ラジオ",
+              "romaji": "rajio"
+            },
+            "ko": {
+              "text": "라디오",
+              "romanized": "radio"
+            },
+            "ru": {
+              "translit": "radio",
+              "text": "радио"
+            },
+            "zh-Hans": {
+              "text": "收音机",
+              "pinyin": "shōuyīnjī"
+            },
+            "zh-Hant": {
+              "text": "收音機",
+              "differs": true,
+              "pinyin": "shōuyīnjī"
+            }
+          },
+          "letters": {
+            "ar": 5,
+            "he": 4,
+            "hi": 3,
+            "ja_kana": 3,
+            "ko": 3,
+            "ru": 5,
+            "zh-Hans": 3,
+            "zh-Hant": 3
+          }
+        },
+        {
+          "id": "world.photo",
+          "meanings": {
+            "en": "photo",
+            "es": "foto",
+            "fr": "photo"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "ṣūra",
+              "text": "صورة"
+            },
+            "he": {
+              "translit": "tmuna",
+              "text": "תמונה"
+            },
+            "hi": {
+              "text": "फ़ोटो",
+              "romanized": "foṭo"
+            },
+            "ja": {
+              "text": "写真",
+              "kana": "しゃしん",
+              "romaji": "shashin"
+            },
+            "ko": {
+              "text": "사진",
+              "romanized": "sajin"
+            },
+            "ru": {
+              "translit": "foto",
+              "text": "фото"
+            },
+            "zh-Hans": {
+              "text": "照片",
+              "pinyin": "zhàopiàn"
+            },
+            "zh-Hant": {
+              "text": "照片",
+              "pinyin": "zhàopiàn"
+            }
+          },
+          "letters": {
+            "ar": 4,
+            "he": 5,
+            "hi": 2,
+            "ja_kana": 4,
+            "ko": 2,
+            "ru": 4,
+            "zh-Hans": 2,
+            "zh-Hant": 2
+          }
+        },
+        {
+          "id": "world.pizza",
+          "meanings": {
+            "en": "pizza",
+            "es": "pizza",
+            "fr": "pizza"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "bītzā",
+              "text": "بيتزا"
+            },
+            "he": {
+              "translit": "pitsa",
+              "text": "פיצה"
+            },
+            "hi": {
+              "text": "पिज़्ज़ा",
+              "romanized": "pizzā"
+            },
+            "ja": {
+              "text": "ピザ",
+              "kana": "ピザ",
+              "romaji": "piza"
+            },
+            "ko": {
+              "text": "피자",
+              "romanized": "pija"
+            },
+            "ru": {
+              "translit": "pitstsa",
+              "text": "пицца"
+            },
+            "zh-Hans": {
+              "text": "比萨",
+              "pinyin": "bǐsà"
+            },
+            "zh-Hant": {
+              "text": "比薩",
+              "differs": true,
+              "pinyin": "bǐsà"
+            }
+          },
+          "letters": {
+            "ar": 5,
+            "he": 4,
+            "hi": 2,
+            "ja_kana": 2,
+            "ko": 2,
+            "ru": 5,
+            "zh-Hans": 2,
+            "zh-Hant": 2
+          }
+        },
+        {
+          "id": "world.banana",
+          "meanings": {
+            "en": "banana",
+            "es": "banana",
+            "fr": "banane"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "mawz",
+              "text": "موز"
+            },
+            "he": {
+              "translit": "banana",
+              "text": "בננה"
+            },
+            "hi": {
+              "text": "केला",
+              "romanized": "kelā"
+            },
+            "ja": {
+              "text": "バナナ",
+              "kana": "バナナ",
+              "romaji": "banana"
+            },
+            "ko": {
+              "text": "바나나",
+              "romanized": "banana"
+            },
+            "ru": {
+              "translit": "banan",
+              "text": "банан"
+            },
+            "zh-Hans": {
+              "text": "香蕉",
+              "pinyin": "xiāngjiāo"
+            },
+            "zh-Hant": {
+              "text": "香蕉",
+              "pinyin": "xiāngjiāo"
+            }
+          },
+          "letters": {
+            "ar": 3,
+            "he": 4,
+            "hi": 2,
+            "ja_kana": 3,
+            "ko": 3,
+            "ru": 5,
+            "zh-Hans": 2,
+            "zh-Hant": 2
+          }
+        },
+        {
+          "id": "world.lemon",
+          "meanings": {
+            "en": "lemon",
+            "es": "limón",
+            "fr": "citron"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "laymūn",
+              "text": "ليمون"
+            },
+            "he": {
+              "translit": "limon",
+              "text": "לימון"
+            },
+            "hi": {
+              "text": "नींबू",
+              "romanized": "nīmbū"
+            },
+            "ja": {
+              "text": "レモン",
+              "kana": "レモン",
+              "romaji": "remon"
+            },
+            "ko": {
+              "text": "레몬",
+              "romanized": "remon"
+            },
+            "ru": {
+              "translit": "limon",
+              "text": "лимон"
+            },
+            "zh-Hans": {
+              "text": "柠檬",
+              "pinyin": "níngméng"
+            },
+            "zh-Hant": {
+              "text": "檸檬",
+              "differs": true,
+              "pinyin": "níngméng"
+            }
+          },
+          "letters": {
+            "ar": 5,
+            "he": 5,
+            "hi": 2,
+            "ja_kana": 3,
+            "ko": 2,
+            "ru": 5,
+            "zh-Hans": 2,
+            "zh-Hant": 2
+          }
+        },
+        {
+          "id": "world.chocolate",
+          "meanings": {
+            "en": "chocolate",
+            "es": "chocolate",
+            "fr": "chocolat"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "shūkūlāta",
+              "text": "شوكولاتة"
+            },
+            "he": {
+              "translit": "shokolad",
+              "text": "שוקולד"
+            },
+            "hi": {
+              "text": "चॉकलेट",
+              "romanized": "côkleṭ"
+            },
+            "ja": {
+              "text": "チョコレート",
+              "kana": "チョコレート",
+              "romaji": "chokorēto"
+            },
+            "ko": {
+              "text": "초콜릿",
+              "romanized": "chokollit"
+            },
+            "ru": {
+              "translit": "shokolad",
+              "text": "шоколад"
+            },
+            "zh-Hans": {
+              "text": "巧克力",
+              "pinyin": "qiǎokèlì"
+            },
+            "zh-Hant": {
+              "text": "巧克力",
+              "pinyin": "qiǎokèlì"
+            }
+          },
+          "letters": {
+            "ar": 8,
+            "he": 6,
+            "hi": 4,
+            "ja_kana": 6,
+            "ko": 3,
+            "ru": 7,
+            "zh-Hans": 3,
+            "zh-Hant": 3
+          }
+        },
+        {
+          "id": "world.bank",
+          "meanings": {
+            "en": "bank",
+            "es": "banco",
+            "fr": "banque"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "bank",
+              "text": "بنك"
+            },
+            "he": {
+              "translit": "bank",
+              "text": "בנק"
+            },
+            "hi": {
+              "text": "बैंक",
+              "romanized": "baiṅk"
+            },
+            "ja": {
+              "text": "銀行",
+              "kana": "ぎんこう",
+              "romaji": "ginkō"
+            },
+            "ko": {
+              "text": "은행",
+              "romanized": "eunhaeng"
+            },
+            "ru": {
+              "translit": "bank",
+              "text": "банк"
+            },
+            "zh-Hans": {
+              "text": "银行",
+              "pinyin": "yínháng"
+            },
+            "zh-Hant": {
+              "text": "銀行",
+              "differs": true,
+              "pinyin": "yínháng"
+            }
+          },
+          "letters": {
+            "ar": 3,
+            "he": 3,
+            "hi": 2,
+            "ja_kana": 4,
+            "ko": 2,
+            "ru": 4,
+            "zh-Hans": 2,
+            "zh-Hant": 2
+          }
+        },
+        {
+          "id": "world.bus",
+          "meanings": {
+            "en": "bus",
+            "es": "autobús",
+            "fr": "bus"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "ḥāfila",
+              "text": "حافلة"
+            },
+            "he": {
+              "translit": "otobus",
+              "text": "אוטובוס"
+            },
+            "hi": {
+              "text": "बस",
+              "romanized": "bas"
+            },
+            "ja": {
+              "text": "バス",
+              "kana": "バス",
+              "romaji": "basu"
+            },
+            "ko": {
+              "text": "버스",
+              "romanized": "beoseu"
+            },
+            "ru": {
+              "translit": "avtobus",
+              "text": "автобус"
+            },
+            "zh-Hans": {
+              "text": "巴士",
+              "pinyin": "bāshì"
+            },
+            "zh-Hant": {
+              "text": "巴士",
+              "pinyin": "bāshì"
+            }
+          },
+          "letters": {
+            "ar": 5,
+            "he": 7,
+            "hi": 2,
+            "ja_kana": 2,
+            "ko": 2,
+            "ru": 7,
+            "zh-Hans": 2,
+            "zh-Hant": 2
+          }
+        },
+        {
+          "id": "world.robot",
+          "meanings": {
+            "en": "robot",
+            "es": "robot",
+            "fr": "robot"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "rūbūt",
+              "text": "روبوت"
+            },
+            "he": {
+              "translit": "robot",
+              "text": "רובוט"
+            },
+            "hi": {
+              "text": "रोबोट",
+              "romanized": "roboṭ"
+            },
+            "ja": {
+              "text": "ロボット",
+              "kana": "ロボット",
+              "romaji": "robotto"
+            },
+            "ko": {
+              "text": "로봇",
+              "romanized": "robot"
+            },
+            "ru": {
+              "translit": "robot",
+              "text": "робот"
+            },
+            "zh-Hans": {
+              "text": "机器人",
+              "pinyin": "jīqìrén"
+            },
+            "zh-Hant": {
+              "text": "機器人",
+              "differs": true,
+              "pinyin": "jīqìrén"
+            }
+          },
+          "letters": {
+            "ar": 5,
+            "he": 5,
+            "hi": 3,
+            "ja_kana": 4,
+            "ko": 2,
+            "ru": 5,
+            "zh-Hans": 3,
+            "zh-Hant": 3
+          }
+        },
+        {
+          "id": "world.vitamin",
+          "meanings": {
+            "en": "vitamin",
+            "es": "vitamina",
+            "fr": "vitamine"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "fītāmīn",
+              "text": "فيتامين"
+            },
+            "he": {
+              "translit": "vitamin",
+              "text": "ויטמין"
+            },
+            "hi": {
+              "text": "विटामिन",
+              "romanized": "viṭāmin"
+            },
+            "ja": {
+              "text": "ビタミン",
+              "kana": "ビタミン",
+              "romaji": "bitamin"
+            },
+            "ko": {
+              "text": "비타민",
+              "romanized": "bitamin"
+            },
+            "ru": {
+              "translit": "vitamin",
+              "text": "витамин"
+            },
+            "zh-Hans": {
+              "text": "维生素",
+              "pinyin": "wéishēngsù"
+            },
+            "zh-Hant": {
+              "text": "維生素",
+              "differs": true,
+              "pinyin": "wéishēngsù"
+            }
+          },
+          "letters": {
+            "ar": 7,
+            "he": 6,
+            "hi": 4,
+            "ja_kana": 4,
+            "ko": 3,
+            "ru": 7,
+            "zh-Hans": 3,
+            "zh-Hant": 3
+          }
+        },
+        {
+          "id": "world.opera",
+          "meanings": {
+            "en": "opera",
+            "es": "ópera",
+            "fr": "opéra"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "ūbrā",
+              "text": "أوبرا"
+            },
+            "he": {
+              "translit": "opera",
+              "text": "אופרה"
+            },
+            "hi": {
+              "text": "ओपेरा",
+              "romanized": "operā"
+            },
+            "ja": {
+              "text": "オペラ",
+              "kana": "オペラ",
+              "romaji": "opera"
+            },
+            "ko": {
+              "text": "오페라",
+              "romanized": "opera"
+            },
+            "ru": {
+              "translit": "opera",
+              "text": "опера"
+            },
+            "zh-Hans": {
+              "text": "歌剧",
+              "pinyin": "gējù"
+            },
+            "zh-Hant": {
+              "text": "歌劇",
+              "differs": true,
+              "pinyin": "gējù"
+            }
+          },
+          "letters": {
+            "ar": 5,
+            "he": 5,
+            "hi": 3,
+            "ja_kana": 3,
+            "ko": 3,
+            "ru": 5,
+            "zh-Hans": 2,
+            "zh-Hant": 2
+          }
+        },
+        {
+          "id": "world.tennis",
+          "meanings": {
+            "en": "tennis",
+            "es": "tenis",
+            "fr": "tennis"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "tinis",
+              "text": "تنس"
+            },
+            "he": {
+              "translit": "tenis",
+              "text": "טניס"
+            },
+            "hi": {
+              "text": "टेनिस",
+              "romanized": "ṭenis"
+            },
+            "ja": {
+              "text": "テニス",
+              "kana": "テニス",
+              "romaji": "tenisu"
+            },
+            "ko": {
+              "text": "테니스",
+              "romanized": "teniseu"
+            },
+            "ru": {
+              "translit": "tennis",
+              "text": "теннис"
+            },
+            "zh-Hans": {
+              "text": "网球",
+              "pinyin": "wǎngqiú"
+            },
+            "zh-Hant": {
+              "text": "網球",
+              "differs": true,
+              "pinyin": "wǎngqiú"
+            }
+          },
+          "letters": {
+            "ar": 3,
+            "he": 4,
+            "hi": 3,
+            "ja_kana": 3,
+            "ko": 3,
+            "ru": 6,
+            "zh-Hans": 2,
+            "zh-Hant": 2
+          }
+        },
+        {
+          "id": "world.park",
+          "meanings": {
+            "en": "park",
+            "es": "parque",
+            "fr": "parc"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "ḥadīqa",
+              "text": "حديقة"
+            },
+            "he": {
+              "translit": "park",
+              "text": "פארק"
+            },
+            "hi": {
+              "text": "पार्क",
+              "romanized": "pārk"
+            },
+            "ja": {
+              "text": "公園",
+              "kana": "こうえん",
+              "romaji": "kōen"
+            },
+            "ko": {
+              "text": "공원",
+              "romanized": "gongwon"
+            },
+            "ru": {
+              "translit": "park",
+              "text": "парк"
+            },
+            "zh-Hans": {
+              "text": "公园",
+              "pinyin": "gōngyuán"
+            },
+            "zh-Hant": {
+              "text": "公園",
+              "differs": true,
+              "pinyin": "gōngyuán"
+            }
+          },
+          "letters": {
+            "ar": 5,
+            "he": 4,
+            "hi": 2,
+            "ja_kana": 4,
+            "ko": 2,
+            "ru": 4,
+            "zh-Hans": 2,
+            "zh-Hant": 2
+          }
+        },
+        {
+          "id": "world.metro",
+          "meanings": {
+            "en": "metro",
+            "es": "metro",
+            "fr": "métro"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "mitrū",
+              "text": "مترو"
+            },
+            "he": {
+              "translit": "rakevet tachtit",
+              "text": "רכבת תחתית"
+            },
+            "hi": {
+              "text": "मेट्रो",
+              "romanized": "meṭro"
+            },
+            "ja": {
+              "text": "地下鉄",
+              "kana": "ちかてつ",
+              "romaji": "chikatetsu"
+            },
+            "ko": {
+              "text": "지하철",
+              "romanized": "jihacheol"
+            },
+            "ru": {
+              "translit": "metro",
+              "text": "метро"
+            },
+            "zh-Hans": {
+              "text": "地铁",
+              "pinyin": "dìtiě"
+            },
+            "zh-Hant": {
+              "text": "地鐵",
+              "differs": true,
+              "pinyin": "dìtiě"
+            }
+          },
+          "letters": {
+            "ar": 4,
+            "he": 9,
+            "hi": 2,
+            "ja_kana": 4,
+            "ko": 3,
+            "ru": 5,
+            "zh-Hans": 2,
+            "zh-Hant": 2
+          }
+        },
+        {
+          "id": "world.film",
+          "meanings": {
+            "en": "film",
+            "es": "película",
+            "fr": "film"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "fīlm",
+              "text": "فيلم"
+            },
+            "he": {
+              "translit": "seret",
+              "text": "סרט"
+            },
+            "hi": {
+              "text": "फ़िल्म",
+              "romanized": "film"
+            },
+            "ja": {
+              "text": "映画",
+              "kana": "えいが",
+              "romaji": "eiga"
+            },
+            "ko": {
+              "text": "영화",
+              "romanized": "yeonghwa"
+            },
+            "ru": {
+              "translit": "fil’m",
+              "text": "фильм"
+            },
+            "zh-Hans": {
+              "text": "电影",
+              "pinyin": "diànyǐng"
+            },
+            "zh-Hant": {
+              "text": "電影",
+              "differs": true,
+              "pinyin": "diànyǐng"
+            }
+          },
+          "letters": {
+            "ar": 4,
+            "he": 3,
+            "hi": 2,
+            "ja_kana": 3,
+            "ko": 2,
+            "ru": 5,
+            "zh-Hans": 2,
+            "zh-Hant": 2
+          }
+        },
+        {
+          "id": "world.atom",
+          "meanings": {
+            "en": "atom",
+            "es": "átomo",
+            "fr": "atome"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "dharra",
+              "text": "ذرة"
+            },
+            "he": {
+              "translit": "atom",
+              "text": "אטום"
+            },
+            "hi": {
+              "text": "परमाणु",
+              "romanized": "paramāṇu"
+            },
+            "ja": {
+              "text": "原子",
+              "kana": "げんし",
+              "romaji": "genshi"
+            },
+            "ko": {
+              "text": "원자",
+              "romanized": "wonja"
+            },
+            "ru": {
+              "translit": "atom",
+              "text": "атом"
+            },
+            "zh-Hans": {
+              "text": "原子",
+              "pinyin": "yuánzǐ"
+            },
+            "zh-Hant": {
+              "text": "原子",
+              "pinyin": "yuánzǐ"
+            }
+          },
+          "letters": {
+            "ar": 3,
+            "he": 4,
+            "hi": 4,
+            "ja_kana": 3,
+            "ko": 2,
+            "ru": 4,
+            "zh-Hans": 2,
+            "zh-Hant": 2
+          }
+        },
+        {
+          "id": "world.cocoa",
+          "meanings": {
+            "en": "cocoa",
+            "es": "cacao",
+            "fr": "cacao"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "kākāw",
+              "text": "كاكاو"
+            },
+            "he": {
+              "translit": "kakao",
+              "text": "קקאו"
+            },
+            "hi": {
+              "text": "कोको",
+              "romanized": "koko"
+            },
+            "ja": {
+              "text": "ココア",
+              "kana": "ココア",
+              "romaji": "kokoa"
+            },
+            "ko": {
+              "text": "코코아",
+              "romanized": "kokoa"
+            },
+            "ru": {
+              "translit": "kakao",
+              "text": "какао"
+            },
+            "zh-Hans": {
+              "text": "可可",
+              "pinyin": "kěkě"
+            },
+            "zh-Hant": {
+              "text": "可可",
+              "pinyin": "kěkě"
+            }
+          },
+          "letters": {
+            "ar": 5,
+            "he": 4,
+            "hi": 2,
+            "ja_kana": 3,
+            "ko": 3,
+            "ru": 5,
+            "zh-Hans": 2,
+            "zh-Hant": 2
+          }
+        },
+        {
+          "id": "world.visa",
+          "meanings": {
+            "en": "visa",
+            "es": "visado",
+            "fr": "visa"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "taʾshīra",
+              "text": "تأشيرة"
+            },
+            "he": {
+              "translit": "viza",
+              "text": "ויזה"
+            },
+            "hi": {
+              "text": "वीज़ा",
+              "romanized": "vīzā"
+            },
+            "ja": {
+              "text": "ビザ",
+              "kana": "ビザ",
+              "romaji": "biza"
+            },
+            "ko": {
+              "text": "비자",
+              "romanized": "bija"
+            },
+            "ru": {
+              "translit": "viza",
+              "text": "виза"
+            },
+            "zh-Hans": {
+              "text": "签证",
+              "pinyin": "qiānzhèng"
+            },
+            "zh-Hant": {
+              "text": "簽證",
+              "differs": true,
+              "pinyin": "qiānzhèng"
+            }
+          },
+          "letters": {
+            "ar": 6,
+            "he": 4,
+            "hi": 2,
+            "ja_kana": 2,
+            "ko": 2,
+            "ru": 4,
+            "zh-Hans": 2,
+            "zh-Hant": 2
+          }
+        },
+        {
+          "id": "world.panda",
+          "meanings": {
+            "en": "panda",
+            "es": "panda",
+            "fr": "panda"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "bāndā",
+              "text": "باندا"
+            },
+            "he": {
+              "translit": "panda",
+              "text": "פנדה"
+            },
+            "hi": {
+              "text": "पांडा",
+              "romanized": "pāṇḍā"
+            },
+            "ja": {
+              "text": "パンダ",
+              "kana": "パンダ",
+              "romaji": "panda"
+            },
+            "ko": {
+              "text": "판다",
+              "romanized": "panda"
+            },
+            "ru": {
+              "translit": "panda",
+              "text": "панда"
+            },
+            "zh-Hans": {
+              "text": "熊猫",
+              "pinyin": "xióngmāo"
+            },
+            "zh-Hant": {
+              "text": "熊貓",
+              "differs": true,
+              "pinyin": "xióngmāo"
+            }
+          },
+          "letters": {
+            "ar": 5,
+            "he": 4,
+            "hi": 2,
+            "ja_kana": 3,
+            "ko": 2,
+            "ru": 5,
+            "zh-Hans": 2,
+            "zh-Hant": 2
+          }
+        },
+        {
+          "id": "world.golf",
+          "meanings": {
+            "en": "golf",
+            "es": "golf",
+            "fr": "golf"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "ghūlf",
+              "text": "غولف"
+            },
+            "he": {
+              "translit": "golf",
+              "text": "גולף"
+            },
+            "hi": {
+              "text": "गोल्फ़",
+              "romanized": "golf"
+            },
+            "ja": {
+              "text": "ゴルフ",
+              "kana": "ゴルフ",
+              "romaji": "gorufu"
+            },
+            "ko": {
+              "text": "골프",
+              "romanized": "golpeu"
+            },
+            "ru": {
+              "translit": "gol’f",
+              "text": "гольф"
+            },
+            "zh-Hans": {
+              "text": "高尔夫",
+              "pinyin": "gāo'ěrfū"
+            },
+            "zh-Hant": {
+              "text": "高爾夫",
+              "differs": true,
+              "pinyin": "gāo'ěrfū"
+            }
+          },
+          "letters": {
+            "ar": 4,
+            "he": 4,
+            "hi": 2,
+            "ja_kana": 3,
+            "ko": 2,
+            "ru": 5,
+            "zh-Hans": 3,
+            "zh-Hant": 3
+          }
+        },
+        {
+          "id": "world.mango",
+          "meanings": {
+            "en": "mango",
+            "es": "mango",
+            "fr": "mangue"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "mānjū",
+              "text": "مانجو"
+            },
+            "he": {
+              "translit": "mango",
+              "text": "מנגו"
+            },
+            "hi": {
+              "text": "आम",
+              "romanized": "ām"
+            },
+            "ja": {
+              "text": "マンゴー",
+              "kana": "マンゴー",
+              "romaji": "mangō"
+            },
+            "ko": {
+              "text": "망고",
+              "romanized": "manggo"
+            },
+            "ru": {
+              "translit": "mango",
+              "text": "манго"
+            },
+            "zh-Hans": {
+              "text": "芒果",
+              "pinyin": "mángguǒ"
+            },
+            "zh-Hant": {
+              "text": "芒果",
+              "pinyin": "mángguǒ"
+            }
+          },
+          "letters": {
+            "ar": 5,
+            "he": 4,
+            "hi": 2,
+            "ja_kana": 4,
+            "ko": 2,
+            "ru": 5,
+            "zh-Hans": 2,
+            "zh-Hant": 2
+          }
+        },
+        {
+          "id": "world.menu",
+          "meanings": {
+            "en": "menu",
+            "es": "menú",
+            "fr": "menu"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "qāʾima",
+              "text": "قائمة"
+            },
+            "he": {
+              "translit": "tafrit",
+              "text": "תפריט"
+            },
+            "hi": {
+              "text": "मेन्यू",
+              "romanized": "menyū"
+            },
+            "ja": {
+              "text": "メニュー",
+              "kana": "メニュー",
+              "romaji": "menyū"
+            },
+            "ko": {
+              "text": "메뉴",
+              "romanized": "menyu"
+            },
+            "ru": {
+              "translit": "menyu",
+              "text": "меню"
+            },
+            "zh-Hans": {
+              "text": "菜单",
+              "pinyin": "càidān"
+            },
+            "zh-Hant": {
+              "text": "菜單",
+              "differs": true,
+              "pinyin": "càidān"
+            }
+          },
+          "letters": {
+            "ar": 5,
+            "he": 5,
+            "hi": 2,
+            "ja_kana": 4,
+            "ko": 2,
+            "ru": 4,
+            "zh-Hans": 2,
+            "zh-Hant": 2
+          }
+        },
+        {
+          "id": "world.virus",
+          "meanings": {
+            "en": "virus",
+            "es": "virus",
+            "fr": "virus"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "fayrūs",
+              "text": "فيروس"
+            },
+            "he": {
+              "translit": "virus",
+              "text": "וירוס"
+            },
+            "hi": {
+              "text": "वायरस",
+              "romanized": "vāyras"
+            },
+            "ja": {
+              "text": "ウイルス",
+              "kana": "ウイルス",
+              "romaji": "uirusu"
+            },
+            "ko": {
+              "text": "바이러스",
+              "romanized": "baireoseu"
+            },
+            "ru": {
+              "translit": "virus",
+              "text": "вирус"
+            },
+            "zh-Hans": {
+              "text": "病毒",
+              "pinyin": "bìngdú"
+            },
+            "zh-Hant": {
+              "text": "病毒",
+              "pinyin": "bìngdú"
+            }
+          },
+          "letters": {
+            "ar": 5,
+            "he": 5,
+            "hi": 4,
+            "ja_kana": 4,
+            "ko": 4,
+            "ru": 5,
+            "zh-Hans": 2,
+            "zh-Hant": 2
+          }
+        },
+        {
+          "id": "world.kilo",
+          "meanings": {
+            "en": "kilo",
+            "es": "kilo",
+            "fr": "kilo"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "kīlū",
+              "text": "كيلو"
+            },
+            "he": {
+              "translit": "kilo",
+              "text": "קילו"
+            },
+            "hi": {
+              "text": "किलो",
+              "romanized": "kilo"
+            },
+            "ja": {
+              "text": "キロ",
+              "kana": "キロ",
+              "romaji": "kiro"
+            },
+            "ko": {
+              "text": "킬로",
+              "romanized": "killo"
+            },
+            "ru": {
+              "translit": "kilo",
+              "text": "кило"
+            },
+            "zh-Hans": {
+              "text": "公斤",
+              "pinyin": "gōngjīn"
+            },
+            "zh-Hant": {
+              "text": "公斤",
+              "pinyin": "gōngjīn"
+            }
+          },
+          "letters": {
+            "ar": 4,
+            "he": 4,
+            "hi": 2,
+            "ja_kana": 2,
+            "ko": 2,
+            "ru": 4,
+            "zh-Hans": 2,
+            "zh-Hant": 2
+          }
+        }
+      ]
     }
   ],
   "shortWords": {

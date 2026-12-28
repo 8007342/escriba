@@ -15,6 +15,7 @@ import '../ink/model.dart';
 import '../learning/learning.dart' as learning;
 import '../storage/records.dart' as storage;
 import 'arabic_joining.dart';
+import 'familiar_words.dart';
 
 // ------------------------------------------------------------ content → learning
 
@@ -342,6 +343,7 @@ List<WordEntry> wordEntriesFor(
     String? ttsText,
     String? domainId,
     List<String> cognateOf = const [],
+    List<String> knownForms = const [],
   }) {
     source++;
     if (text == null || latin != null && text.contains(' ') || !seen.add(text)) return;
@@ -359,6 +361,7 @@ List<WordEntry> wordEntriesFor(
       if (cogGroup != null && enrich.cognateGroups[cogGroup]?.entries.containsKey('latn') == true) ...knownLanguages,
     }.toList();
     final isCognateBridge = cogs.any(knownLanguages.contains);
+    final likeness = familiarityOf(latin == null ? translit ?? '' : text, knownForms);
     final cognateRank = isCognateBridge ? 0 : 10000;
     final id = 'word.$scriptId.$text';
     out.add(WordEntry(
@@ -370,6 +373,7 @@ List<WordEntry> wordEntriesFor(
         components: components,
         text: text,
         joinedForms: scriptId == 'arab' ? arabicJoinedForms(text) : const {},
+        familiarity: isCognateBridge ? math.max(0.8, likeness) : likeness,
       ),
       text: text,
       translit: translit ?? '',
@@ -388,6 +392,15 @@ List<WordEntry> wordEntriesFor(
 
   final keys = _wordKeys(scriptId);
   final d = catalog.domains;
+  final own = latin ?? keys?.spelling;
+
+  // The word for the same thing, in Latin letters, in each language known.
+  String? sound(Map<String, Object?>? sp) =>
+      sp == null ? null : _str(sp['translit']) ?? _str(sp['romanized']) ?? _str(sp['pinyin']) ?? _str(sp['romaji']);
+  List<String> formsKnown(DomainWord w) => [
+    for (final l in knownLanguages)
+      if (l != own) ?(w.meanings[l] ?? sound(w.spellings[l])),
+  ];
   // Spellings of the topic words double as meanings of the short words, when
   // they are the same word and not just written alike (日: fire, day).
   Map<String, String> alsoTopic(String text, Map<String, String> meaning) {
@@ -410,7 +423,7 @@ List<WordEntry> wordEntriesFor(
         final m = w.meanings[latin];
         if (m == null) continue;
         add(latinWord(m, latin), null, topicMeanings(w),
-            bonus: interests.contains(dom.id) ? 0 : 5000, domainId: dom.id);
+            bonus: interests.contains(dom.id) ? 0 : 5000, domainId: dom.id, knownForms: formsKnown(w));
       }
     }
   } else if (keys != null && d != null) {
@@ -420,7 +433,8 @@ List<WordEntry> wordEntriesFor(
       final tts = _str(w['ttsText']) ?? _str(w['vocalized']) ?? _str(w['pointed']) ?? _str(w['stressed']) ?? _str(w['kana']);
       for (final f in keys.shortText) {
         final text = _str(w[f]);
-        add(text, tr, text == null ? meaning : alsoTopic(text, meaning), ttsText: tts);
+        add(text, tr, text == null ? meaning : alsoTopic(text, meaning),
+            ttsText: tts, knownForms: [for (final l in knownLanguages) if (l != own) ?meaning[l]]);
       }
     }
     final ordered = [...d.domains]..sort((a, b) => (interests.contains(a.id) ? 0 : 1).compareTo(interests.contains(b.id) ? 0 : 1));
@@ -431,9 +445,10 @@ List<WordEntry> wordEntriesFor(
         if (sp == null) continue;
         final tr = _str(sp['translit']) ?? _str(sp['romanized']) ?? _str(sp['pinyin']) ?? _str(sp['romaji']);
         final tts = _str(sp['ttsText']) ?? _str(sp['vocalized']) ?? _str(sp['pointed']) ?? _str(sp['stressed']) ?? _str(sp['kana']);
-        add(_str(sp['text']), tr, topicMeanings(w), bonus: bonus, ttsText: tts, domainId: dom.id);
+        final known = formsKnown(w);
+        add(_str(sp['text']), tr, topicMeanings(w), bonus: bonus, ttsText: tts, domainId: dom.id, knownForms: known);
         if (scriptId == 'jpan') {
-          add(_str(sp['kana']), tr, topicMeanings(w), bonus: bonus, ttsText: _str(sp['kana']), domainId: dom.id);
+          add(_str(sp['kana']), tr, topicMeanings(w), bonus: bonus, ttsText: _str(sp['kana']), domainId: dom.id, knownForms: known);
         }
       }
     }

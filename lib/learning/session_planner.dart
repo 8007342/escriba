@@ -1685,8 +1685,8 @@ class SessionPlanner {
     final firstAcquired = first.where((i) => _states[i.stateKey]?.state.isAcquiredOrBetter ?? false).length;
     final longOk = first.isNotEmpty && firstAcquired / first.length >= config.wordsUnlockAcquiredShare;
     var fresh = 0;
-    for (final w in words) {
-      if (w.components.length > 3 && !longOk) continue;
+    for (final w in reader == null ? words : _friendliestFirst(script)) {
+      if (w.components.length > 3 && !longOk && !(reader != null && w.familiarity >= 0.6)) continue;
       if (!seen.add(w.stateKey)) continue;
       if (!w.components.every((k) => _states[k]?.state.isAcquiredOrBetter ?? false)) continue;
       final st = _states[w.stateKey];
@@ -1948,12 +1948,22 @@ class SessionPlanner {
     q.setRange(0, next.length, next);
   }
 
+  /// Short words first; one the learner understands on hearing it counts as
+  /// two letters shorter. (A word costs its place in the list to a fixed
+  /// planner.)
+  double _wordCost(LearningItem w) =>
+      reader == null ? w.order.toDouble() : w.order - 200000 * (w.familiarity >= 0.6 ? w.familiarity : 0);
+
+  final Map<String, List<LearningItem>> _friendly = {};
+  List<LearningItem> _friendliestFirst(String script) => _friendly.putIfAbsent(
+      script, () => [...?_words[script]]..sort((a, b) => _wordCost(a).compareTo(_wordCost(b))));
+
   /// How much each letter of [among] does for a word the learner
   /// understands from another language: 1 when it is the last one missing.
   Map<String, double> _opensFriendlyWords(String script, Set<String> among) {
     final out = <String, double>{};
     for (final w in _words[script] ?? const <LearningItem>[]) {
-      if (w.familiarity < 0.5 || w.components.length > 6 || _states.containsKey(w.stateKey)) continue;
+      if (w.familiarity < 0.6 || w.components.length > 6 || _states.containsKey(w.stateKey)) continue;
       final missing = {
         for (final k in w.components)
           if ((_states[k]?.state ?? MasteryState.newItem) == MasteryState.newItem && !_introduced.contains(k)) k,
@@ -2291,7 +2301,7 @@ class SessionPlanner {
         case _Kind.word:
           // Unseen words, then the longest unseen active word.
           final c = _cardsSince(b.item.stateKey).compareTo(_cardsSince(a.item.stateKey));
-          return c != 0 ? c : a.item.order.compareTo(b.item.order);
+          return c != 0 ? c : _wordCost(a.item).compareTo(_wordCost(b.item));
         case _Kind.fresh:
           final ra = _freshRank[a.item.stateKey], rb = _freshRank[b.item.stateKey];
           if (ra != null && rb != null && ra != rb) return ra.compareTo(rb);

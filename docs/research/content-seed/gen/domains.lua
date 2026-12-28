@@ -63,7 +63,7 @@ for line in io.lines(DIR .. 'domains.txt') do
     cur.words[#cur.words + 1] = w
   end
 end
-for _, d in ipairs(domains) do assert(#d.words == 10, d.id .. ' has ' .. #d.words) end
+for _, d in ipairs(domains) do assert(#d.words == 10 or d.id == 'world', d.id .. ' has ' .. #d.words) end
 
 -- Korean spellings (gen/domains_ko.txt): ko = {text, romanized}; letters.ko
 -- counts syllable blocks (each block is written in one square cell).
@@ -210,7 +210,7 @@ J.write(J.OUT .. 'domains.json', {
     version = 1,
     languages = { 'en', 'fr', 'es', 'ru', 'ar', 'zh-Hans', 'zh-Hant', 'ja', 'he', 'hi', 'ko' },
     notes = {
-      'Each domain has 10 starter words. kind = generic | hobby.',
+      'Each domain has 10 starter words (world: more). kind = generic | hobby.',
       'letters = characters the learner writes in each target spelling (computed by gen/domains.lua): Arabic/Hebrew count letters only (no vowel marks), Japanese counts kana of the kana spelling (ja_kana), Hindi counts aksharas (a conjunct cluster = 1).',
       'Nouns are dictionary forms; verbs are infinitives (en "to …", fr/es/ru/he infinitive, ja dictionary form, hi infinitive in -nā). Arabic verbs are given in the citation form (3rd person masc. singular past, e.g. كتب kataba "he wrote").',
       'Arabic words are unvocalized; Hebrew words are unpointed (ktiv male). Russian translit = BGN/PCGN (computed). Arabic translit = simple scholarly style with macrons (ʿ = ʿayn, ʾ = hamza). Hebrew translit = simplified modern Israeli (ch = ח/כ, ts = צ). Hindi romanization = IAST-based with schwa deletion (ghar, not ghara; ṁ = anusvāra/candrabindu).',

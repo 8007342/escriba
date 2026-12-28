@@ -241,3 +241,31 @@ Mars | Mars | Marte | Марс | المريخ | al-mirrīkh | 火星 | 火星 | 
 orbit | orbite | órbita | орбита | مدار | madār | 轨道 | 軌道 | guǐdào | 軌道 | きどう | kidō | מסלול | maslul | कक्षा | kakṣā
 eclipse | éclipse | eclipse | затмение | كسوف | kusūf | 日食 | 日食 | rìshí | 日食 | にっしょく | nisshoku | ליקוי | likui | ग्रहण | grahaṇ
 constellation | constellation | constelación | созвездие | كوكبة | kawkaba | 星座 | 星座 | xīngzuò | 星座 | せいざ | seiza | קבוצת כוכבים | kvutsat kochavim | तारामंडल | tārāmaṇḍal
+# World words: most languages say them alike, so a learner understands them as soon as they can sound them out. Written 2026-12-28 without a native reader's check.
+@ world | generic | World words | Mots du monde | Palabras del mundo
+coffee | café | café | кофе | قهوة | qahwa | 咖啡 | 咖啡 | kāfēi | コーヒー | コーヒー | kōhī | קפה | kafe | कॉफ़ी | kôfī
+taxi | taxi | taxi | такси | تاكسي | tāksī | 出租车 | 出租車 | chūzūchē | タクシー | タクシー | takushī | מונית | monit | टैक्सी | ṭaiksī
+radio | radio | radio | радио | راديو | rādyū | 收音机 | 收音機 | shōuyīnjī | ラジオ | ラジオ | rajio | רדיו | radyo | रेडियो | reḍiyo
+photo | photo | foto | фото | صورة | ṣūra | 照片 | 照片 | zhàopiàn | 写真 | しゃしん | shashin | תמונה | tmuna | फ़ोटो | foṭo
+pizza | pizza | pizza | пицца | بيتزا | bītzā | 比萨 | 比薩 | bǐsà | ピザ | ピザ | piza | פיצה | pitsa | पिज़्ज़ा | pizzā
+banana | banane | banana | банан | موز | mawz | 香蕉 | 香蕉 | xiāngjiāo | バナナ | バナナ | banana | בננה | banana | केला | kelā
+lemon | citron | limón | лимон | ليمون | laymūn | 柠檬 | 檸檬 | níngméng | レモン | レモン | remon | לימון | limon | नींबू | nīmbū
+chocolate | chocolat | chocolate | шоколад | شوكولاتة | shūkūlāta | 巧克力 | 巧克力 | qiǎokèlì | チョコレート | チョコレート | chokorēto | שוקולד | shokolad | चॉकलेट | côkleṭ
+bank | banque | banco | банк | بنك | bank | 银行 | 銀行 | yínháng | 銀行 | ぎんこう | ginkō | בנק | bank | बैंक | baiṅk
+bus | bus | autobús | автобус | حافلة | ḥāfila | 巴士 | 巴士 | bāshì | バス | バス | basu | אוטובוס | otobus | बस | bas
+robot | robot | robot | робот | روبوت | rūbūt | 机器人 | 機器人 | jīqìrén | ロボット | ロボット | robotto | רובוט | robot | रोबोट | roboṭ
+vitamin | vitamine | vitamina | витамин | فيتامين | fītāmīn | 维生素 | 維生素 | wéishēngsù | ビタミン | ビタミン | bitamin | ויטמין | vitamin | विटामिन | viṭāmin
+opera | opéra | ópera | опера | أوبرا | ūbrā | 歌剧 | 歌劇 | gējù | オペラ | オペラ | opera | אופרה | opera | ओपेरा | operā
+tennis | tennis | tenis | теннис | تنس | tinis | 网球 | 網球 | wǎngqiú | テニス | テニス | tenisu | טניס | tenis | टेनिस | ṭenis
+park | parc | parque | парк | حديقة | ḥadīqa | 公园 | 公園 | gōngyuán | 公園 | こうえん | kōen | פארק | park | पार्क | pārk
+metro | métro | metro | метро | مترو | mitrū | 地铁 | 地鐵 | dìtiě | 地下鉄 | ちかてつ | chikatetsu | רכבת תחתית | rakevet tachtit | मेट्रो | meṭro
+film | film | película | фильм | فيلم | fīlm | 电影 | 電影 | diànyǐng | 映画 | えいが | eiga | סרט | seret | फ़िल्म | film
+atom | atome | átomo | атом | ذرة | dharra | 原子 | 原子 | yuánzǐ | 原子 | げんし | genshi | אטום | atom | परमाणु | paramāṇu
+cocoa | cacao | cacao | какао | كاكاو | kākāw | 可可 | 可可 | kěkě | ココア | ココア | kokoa | קקאו | kakao | कोको | koko
+visa | visa | visado | виза | تأشيرة | taʾshīra | 签证 | 簽證 | qiānzhèng | ビザ | ビザ | biza | ויזה | viza | वीज़ा | vīzā
+panda | panda | panda | панда | باندا | bāndā | 熊猫 | 熊貓 | xióngmāo | パンダ | パンダ | panda | פנדה | panda | पांडा | pāṇḍā
+golf | golf | golf | гольф | غولف | ghūlf | 高尔夫 | 高爾夫 | gāo'ěrfū | ゴルフ | ゴルフ | gorufu | גולף | golf | गोल्फ़ | golf
+mango | mangue | mango | манго | مانجو | mānjū | 芒果 | 芒果 | mángguǒ | マンゴー | マンゴー | mangō | מנגו | mango | आम | ām
+menu | menu | menú | меню | قائمة | qāʾima | 菜单 | 菜單 | càidān | メニュー | メニュー | menyū | תפריט | tafrit | मेन्यू | menyū
+virus | virus | virus | вирус | فيروس | fayrūs | 病毒 | 病毒 | bìngdú | ウイルス | ウイルス | uirusu | וירוס | virus | वायरस | vāyras
+kilo | kilo | kilo | кило | كيلو | kīlū | 公斤 | 公斤 | gōngjīn | キロ | キロ | kiro | קילו | kilo | किलो | kilo
