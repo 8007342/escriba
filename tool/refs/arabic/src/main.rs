@@ -62,32 +62,53 @@ fn fit(face: &Face, forms: &Value, fixes: &Value, text: &str) -> Fit {
     let mut pieces: Vec<Vec<(usize, char)>> = vec![vec![]];
     for &(i, c) in &chars { pieces.last_mut().unwrap().push((i, c)); if NEVER_FORWARD.contains(c) { pieces.push(vec![]); } }
     pieces.retain(|p| !p.is_empty());
+    // A mark drawn apart inside its letter (the mark of kaf) is no piece.
+    let mut marks: Vec<Vec<usize>> = vec![];
+    while bodies.len() > pieces.len() {
+        let bs: Vec<(f64, f64, f64, f64)> = bodies.iter().map(|(_, p)| bounds(p.iter().map(|&i| mask.pos(i)))).collect();
+        let inside = |a: usize| (0..bs.len()).any(|o| o != a && bs[a].0 >= bs[o].0 && bs[a].2 <= bs[o].2 && bs[a].1 >= bs[o].1 && bs[a].3 <= bs[o].3);
+        let Some(m) = (0..bs.len()).filter(|&a| inside(a)).min_by_key(|&a| bodies[a].1.len()) else { break };
+        marks.push(bodies.remove(m).1);
+    }
+    let mut loops: Vec<((f64, f64, f64, f64), String)> = vec![];
     if pieces.len() != bodies.len() { problems.push(format!("{} pieces, {} bodies drawn", pieces.len(), bodies.len())); }
     let (mut strokes, mut late, mut sources): (Vec<(String, Vec<P>)>, Vec<(String, Vec<P>)>, Vec<String>) = (vec![], vec![], vec![]);
     let (mut want_dots, mut rounds): (Vec<usize>, Vec<Vec<P>>) = (vec![], vec![]);
     for (piece, (_, part)) in pieces.iter().zip(&bodies) {
         let line = mask.thin(part);
         let (mut runs, mut lates): (Vec<Vec<P>>, Vec<Vec<P>>) = (vec![vec![]], vec![]);
+        let mut skip = false;
         for (n, &(i, c)) in piece.iter().enumerate() {
+            if skip { skip = false; continue; }
             let form = match (n, piece.len()) { (_, 1) => "isolated", (0, _) => "initial", (n, l) if n + 1 == l => "final", _ => "medial" };
-            let key = format!("{c}.{form}");
+            // Lam and a following alif are written as one figure.
+            let lam_alif = c == 'ل' && piece.get(n + 1).is_some_and(|x| x.1 == 'ا');
+            if c == 'ل' && piece.get(n + 1).is_some_and(|x| "أإآ".contains(x.1)) { problems.push("لا with a hamza or madda: no order".into()); }
+            skip = lam_alif;
+            let key = if lam_alif { format!("لا.{}", if n == 0 { "isolated" } else { "final" }) } else { format!("{c}.{form}") };
+            let form = if lam_alif { if n == 0 { "isolated" } else { "final" } } else { form };
             let Some(f) = forms.get(&key) else { problems.push(format!("{key}: no order")); continue };
             let src: Vec<String> = f["sources"].as_array().unwrap().iter().map(|s| s.as_str().unwrap().to_string()).filter(|s| s != "background").collect();
             if src.len() < 2 || f["confidence"] == "low" { problems.push(format!("{key}: {} source(s), {}", src.len(), f["confidence"].as_str().unwrap())); }
             if let Some(why) = fixes["hold"].get(&key) { problems.push(format!("{key} held: {}", why.as_str().unwrap())); }
             for s in src { if !sources.contains(&s) { sources.push(s); } }
             // The letter's box: its own ink without dots.
-            let polys = by_char.get(&i).cloned().unwrap_or_default();
+            let mut polys = by_char.get(&i).cloned().unwrap_or_default();
+            if lam_alif { polys.extend(by_char.get(&piece[n + 1].0).cloned().unwrap_or_default()); }
             let own: Vec<P> = polys.iter().filter(|p| { let b = bounds(p.iter().copied()); (b.2 - b.0).max(b.3 - b.1) >= 0.17 * RES && !is_dot(p) }).flatten().copied().collect();
             if own.is_empty() { problems.push(format!("{key}: drawn inside a ligature")); continue; }
             let b = bounds(own.into_iter());
             let half = 0.035 * RES;
+            // BOXES=1: where the letter's box lies on a one-row preview sheet, to place waypoints.
+            if std::env::var("BOXES").is_ok() { let z = (360.0 / mask.w as f64).min(360.0 / mask.h as f64).min(std::env::var("ZOOM").ok().and_then(|z| z.parse().ok()).unwrap_or(1.6));
+                println!("{text} {key}: x = {:.0} + {:.0} u, y = {:.0} + {:.0} v", 20.0 + (b.0 + half - mask.ox) * z, (b.2 - b.0 - 2.0 * half) * z, 20.0 + (b.1 + half - mask.oy) * z, (b.3 - b.1 - 2.0 * half) * z); }
+            if let Some(l) = f["loop"].as_str() { loops.push((b, l.to_string())); }
             let body = f["body"].as_str().unwrap();
             let fix = fixes.get(&key).or_else(|| fixes.get(format!("{body}.{form}")));
             // Dotted letters leave room for their dots in ductus.json: only
             // the body's own extent counts here.
             let e = match fix { Some(_) => (0.0, 0.0, 1.0, 1.0), None => bounds(f["strokes"].as_array().unwrap().iter().filter(|s| s["kind"] == "body" || s["kind"] == "late")
-                .flat_map(|s| s["waypoints"].as_array().unwrap()).map(|w| (w[0].as_f64().unwrap(), w[1].as_f64().unwrap()))) };
+                .flat_map(|s| s["waypoints"].as_array().unwrap().clone()).map(|w| (w[0].as_f64().unwrap(), w[1].as_f64().unwrap()))) };
             let place = |w: &Value| -> P { let (x, y) = ((w[0].as_f64().unwrap() - e.0) / (e.2 - e.0).max(0.2), (w[1].as_f64().unwrap() - e.1) / (e.3 - e.1).max(0.2));
                 (b.0 + half + x * (b.2 - b.0 - 2.0 * half), b.1 + half + y * (b.3 - b.1 - 2.0 * half)) };
             let given: Vec<(String, Value)> = match fix {
@@ -96,6 +117,21 @@ fn fit(face: &Face, forms: &Value, fixes: &Value, text: &str) -> Fit {
             };
             let mut first = true;
             for (kind, w) in given {
+                if kind == "mark" {
+                    // Fitted in the mark's own box, on its own centreline.
+                    let within = |m: &Vec<usize>| { let c = bounds(m.iter().map(|&i| mask.pos(i))); let c = ((c.0 + c.2) / 2.0, (c.1 + c.3) / 2.0); c.0 > b.0 && c.0 < b.2 && c.1 > b.1 && c.1 < b.3 };
+                    let Some(at) = marks.iter().position(within) else { problems.push(format!("{key}: its mark is not drawn apart")); continue };
+                    let part = marks.remove(at);
+                    let (mb, e) = (bounds(part.iter().map(|&i| mask.pos(i))), bounds(w.as_array().unwrap().iter().map(|w| (w[0].as_f64().unwrap(), w[1].as_f64().unwrap()))));
+                    let pts: Vec<P> = w.as_array().unwrap().iter().map(|w| (mb.0 + half + (w[0].as_f64().unwrap() - e.0) / (e.2 - e.0) * (mb.2 - mb.0 - 2.0 * half), mb.1 + half + (w[1].as_f64().unwrap() - e.1) / (e.3 - e.1) * (mb.3 - mb.1 - 2.0 * half))).collect();
+                    let mline = mask.thin(&part);
+                    let mut path = walk(&mask, &mline, &resample(&pts, STEP));
+                    to_tip(&mask, &mline, &mut path); path.reverse(); to_tip(&mask, &mline, &mut path); path.reverse();
+                    let gap = mline.iter().map(|&i| path.iter().map(|q| dist(mask.pos(i), *q)).fold(f64::MAX, f64::min)).fold(0.0, f64::max) / RES;
+                    if gap > 0.09 { problems.push(format!("{key}: mark ink {gap:.2} em from the path")); }
+                    late.push(("late".into(), smooth(&path)));
+                    continue;
+                }
                 let pts: Vec<P> = w.as_array().unwrap().iter().map(place).collect();
                 if kind == "body" { if !first { runs.push(vec![]); } runs.last_mut().unwrap().extend(pts); first = false; } else { lates.push(pts); }
             }
@@ -121,6 +157,11 @@ fn fit(face: &Face, forms: &Value, fixes: &Value, text: &str) -> Fit {
     for e in eyes(&mask) {
         let (cw, ccw) = rounds.iter().map(|p| turns(p, e)).max_by(|a, b| a.0.max(a.1).total_cmp(&b.0.max(b.1))).unwrap_or_default();
         if std::env::var("LOOPS").is_ok() { println!("{text}  loop: {cw:.0}° clockwise, {ccw:.0}° counter-clockwise"); }
+        // Where the sources say so, a loop turns the other way (final ه)
+        // or is closed by two strokes that cross (لا).
+        let rule = loops.iter().find(|(b, _)| e.0 > b.0 && e.0 < b.2 && e.1 > b.1 && e.1 < b.3).map(|(_, l)| l.as_str());
+        if rule == Some("open") { continue; }
+        if rule == Some("counter-clockwise") { if ccw < 280.0 || cw > 200.0 { problems.push(format!("loop goes {ccw:.0}° counter-clockwise, {cw:.0}° back")); } continue; }
         if cw < 280.0 || ccw > 200.0 { problems.push(format!("loop goes {cw:.0}° clockwise, {ccw:.0}° back")); }
     }
     let wanted: usize = want_dots.iter().sum();
@@ -145,7 +186,7 @@ fn preview(path: &str, fits: &[(String, Fit)]) {
         if xx >= 0 && yy >= 0 && (xx as usize) < w && (yy as usize) < h && dist((xx as f64, yy as f64), (x, y)) <= r { let i = (yy as usize * w + xx as usize) * 3; img[i..i + 3].copy_from_slice(&c); } } } };
     for (n, (_, f)) in fits.iter().enumerate() {
         let (ox, oy) = (((n % cols) * cw) as f64, ((n / cols) * ch) as f64);
-        let z = (360.0 / f.mask.w as f64).min(360.0 / f.mask.h as f64).min(1.6);
+        let z = (360.0 / f.mask.w as f64).min(360.0 / f.mask.h as f64).min(std::env::var("ZOOM").ok().and_then(|z| z.parse().ok()).unwrap_or(1.6));
         let to = |p: P| (ox + 20.0 + (p.0 - f.mask.ox) * z, oy + 20.0 + (p.1 - f.mask.oy) * z);
         for i in 0..f.mask.px.len() { if f.mask.px[i] { let p = to(f.mask.pos(i)); dot(p.0, p.1, z * 0.8, [205, 205, 205]); } }
         for (kind, s) in &f.strokes { let r = resample(s, 1.0); let n = r.len() as f64;
@@ -206,7 +247,7 @@ fn main() {
             "source": format!("escriba Arabic strokes, fitted to Amiri; order after: {}", f.sources.join(", ")), "strokes": strokes, "acceptedOrders": []}).to_string() + "\n").unwrap();
         index.push(t.clone());
     }
-    index.sort();
+    index.sort(); index.dedup();
     if only.is_empty() { std::fs::write(format!("{out}/index.json"), json!({"glyphs": index}).to_string() + "\n").unwrap(); }
     if let Some(p) = sheet { preview(&p, &fits); }
     println!("{} texts, {} with a demo", fits.len(), fits.len() - skipped);

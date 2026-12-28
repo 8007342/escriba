@@ -1,7 +1,7 @@
 {
  "meta": {
   "title": "Arabic ductus templates (research draft, not reviewed by a writer of Arabic)",
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "box": "Bounding box of the whole glyph, dots and marks included. x runs 0 (left) to 1 (right), y runs 0 (top) to 1 (bottom).",
   "waypoints": "Approximate, to be snapped to the font centreline. Order and direction are what the sources support.",
   "pen_downs": "Number of strokes listed, dots and marks included. body_pen_downs counts body strokes only.",
@@ -15,6 +15,7 @@
   {"id": "awde-samano", "title": "N. Awde and P. Samano, The Arabic Alphabet: How to Read and Write It (Saqi, 1986)", "url": "https://archive.org/details/05TheArabicAlphabetHowToReadAndWriteIt", "licence": "All rights reserved. Read as a source, nothing copied."},
   {"id": "ghali", "title": "N. Ghali, Write It in Arabic: A Workbook and Step-by-Step Guide to Writing the Arabic Alphabet", "url": "https://archive.org/details/02WriteItInArabicAWorkbookAndStepByStepGuideToWritingTheArabicAlphabet", "licence": "All rights reserved. Read as a source, nothing copied."},
   {"id": "arabic-ink", "title": "arabic-ink, docs/motion.md: notes on lam-alif, joins and mark timing checked against ADAB traces", "url": "https://github.com/fawaz-alesayi/arabic-ink/blob/HEAD/docs/motion.md", "licence": "MIT (code and documentation). It ships no stroke data."},
+  {"id": "libretexts-arabic", "title": "Arabic Level One (LibreTexts Humanities), letter pages for laam and haa: how the lam-alif and the final haa are written. Read through search excerpts of the pages on 2026-12-28; the pages themselves could not be opened from this workspace", "url": "https://human.libretexts.org/Bookshelves/Languages/Arabic/Arabic_Level_One", "licence": "Open textbook; read as a source, nothing copied."},
   {"id": "background", "title": "The researcher's background knowledge, not checked against an opened source", "url": "", "licence": ""}
  ],
  "letters": {
@@ -996,7 +997,8 @@
       {"kind": "dot", "waypoints": [[0.82,0.12]], "words": "dot above, after the body"}
      ],
      "confidence": "medium",
-     "sources": ["adab-kour"]
+     "note": "Wightwick and Gaafar (unit 13): the letter is the body of ba joined to the head of waw, and the head of waw is looped clockwise from a little above the line; ADAB pen traces turn the head the same way.",
+     "sources": ["adab-kour", "wightwick-gaafar"]
     },
     "initial": {
      "body": "fa",
@@ -1007,7 +1009,8 @@
       {"kind": "dot", "waypoints": [[0.78,0.12]], "words": "dot above, after the body"}
      ],
      "confidence": "medium",
-     "sources": ["adab-kour"]
+     "note": "ADAB pen traces turn the head clockwise. Wightwick and Gaafar (unit 13) give the head of waw (clockwise) for the letter and show the joined forms with arrows; their text does not put the direction of the joined loop in words. To be checked by a writer of Arabic.",
+     "sources": ["adab-kour", "wightwick-gaafar"]
     },
     "medial": {
      "body": "fa",
@@ -1018,7 +1021,8 @@
       {"kind": "dot", "waypoints": [[0.55,0.12]], "words": "dot above, after the body"}
      ],
      "confidence": "medium",
-     "sources": ["adab-kour"]
+     "note": "ADAB pen traces turn the head clockwise. Wightwick and Gaafar (unit 13) give the head of waw (clockwise) for the letter and show the joined forms with arrows; their text does not put the direction of the joined loop in words. To be checked by a writer of Arabic.",
+     "sources": ["adab-kour", "wightwick-gaafar"]
     },
     "final": {
      "body": "fa",
@@ -1029,7 +1033,8 @@
       {"kind": "dot", "waypoints": [[0.82,0.12]], "words": "dot above, after the body"}
      ],
      "confidence": "medium",
-     "sources": ["adab-kour"]
+     "note": "Wightwick and Gaafar (unit 13): the letter is the body of ba joined to the head of waw, and the head of waw is looped clockwise from a little above the line; ADAB pen traces turn the head the same way.",
+     "sources": ["adab-kour", "wightwick-gaafar"]
     }
    }
   },
@@ -1046,7 +1051,8 @@
       {"kind": "dot", "waypoints": [[0.75,0.12]], "words": "second dot, to its left"}
      ],
      "confidence": "medium",
-     "sources": ["adab-kour"]
+     "note": "Wightwick and Gaafar (unit 13): the letter is the body of nun joined to the head of waw, and the head of waw is looped clockwise from a little above the line; ADAB pen traces turn the head the same way.",
+     "sources": ["adab-kour", "wightwick-gaafar"]
     },
     "initial": {
      "body": "fa",
@@ -1058,7 +1064,8 @@
       {"kind": "dot", "waypoints": [[0.71,0.12]], "words": "second dot, to its left"}
      ],
      "confidence": "medium",
-     "sources": ["adab-kour"]
+     "note": "ADAB pen traces turn the head clockwise. Wightwick and Gaafar (unit 13) give the head of waw (clockwise) for the letter and show the joined forms with arrows; their text does not put the direction of the joined loop in words. To be checked by a writer of Arabic.",
+     "sources": ["adab-kour", "wightwick-gaafar"]
     },
     "medial": {
      "body": "fa",
@@ -1070,7 +1077,8 @@
       {"kind": "dot", "waypoints": [[0.48,0.12]], "words": "second dot, to its left"}
      ],
      "confidence": "medium",
-     "sources": ["adab-kour"]
+     "note": "ADAB pen traces turn the head clockwise. Wightwick and Gaafar (unit 13) give the head of waw (clockwise) for the letter and show the joined forms with arrows; their text does not put the direction of the joined loop in words. To be checked by a writer of Arabic.",
+     "sources": ["adab-kour", "wightwick-gaafar"]
     },
     "final": {
      "body": "qaf",
@@ -1082,7 +1090,8 @@
       {"kind": "dot", "waypoints": [[0.75,0.12]], "words": "second dot, to its left"}
      ],
      "confidence": "medium",
-     "sources": ["adab-kour"]
+     "note": "Wightwick and Gaafar (unit 13): the letter is the body of nun joined to the head of waw, and the head of waw is looped clockwise from a little above the line; ADAB pen traces turn the head the same way.",
+     "sources": ["adab-kour", "wightwick-gaafar"]
     }
    }
   },
@@ -1098,7 +1107,7 @@
       {"kind": "mark", "waypoints": [[0.6,0.35],[0.45,0.4],[0.55,0.55],[0.4,0.65]], "words": "small hamza-like mark inside the letter: its top right -> round to the left and down -> short tail to the lower left (written after the body)"}
      ],
      "confidence": "medium",
-     "note": "No isolated or final kaf in the ADAB sample. Body path by analogy with lam; the order (body, then mark) follows the textbooks' general rule.",
+     "note": "No isolated kaf in the ADAB sample. Wightwick and Gaafar (unit 14) give the movement as alif, then ba, then the hamza shape: down, along the line to the left, the mark last; Ghali and Awde and Samano also write the body first and add the mark or stroke after it. In ruq'ah the mark is joined to the body as a swirl; the model font draws the naskh mark apart.",
      "sources": ["awde-samano", "ghali", "wightwick-gaafar", "background"]
     },
     "initial": {
@@ -1134,7 +1143,7 @@
       {"kind": "mark", "waypoints": [[0.55,0.4],[0.4,0.45],[0.5,0.6],[0.35,0.7]], "words": "small hamza-like mark inside the letter: its top right -> round to the left and down -> short tail to the lower left (written after the body)"}
      ],
      "confidence": "medium",
-     "note": "No pen data. By analogy with final lam.",
+     "note": "No final kaf in the ADAB sample. Wightwick and Gaafar (unit 14) give the movement as alif, then ba, then the hamza shape: down, along the line to the left, the mark last; Ghali and Awde and Samano also write the body first and add the mark or stroke after it. In ruq'ah the mark is joined to the body as a swirl; the model font draws the naskh mark apart.",
      "sources": ["awde-samano", "ghali", "wightwick-gaafar", "background"]
     }
    }
@@ -1241,10 +1250,10 @@
      "pen_downs": 1,
      "body_pen_downs": 1,
      "strokes": [
-      {"kind": "body", "waypoints": [[0.55,0],[0.2,0.25],[0.05,0.6],[0.3,0.95],[0.7,0.95],[0.95,0.6],[0.8,0.2],[0.55,0]], "words": "top -> down the left side -> round the bottom -> up the right side -> close at the top (counter-clockwise)"}
+      {"kind": "body", "waypoints": [[0.55,0],[0.8,0.2],[0.95,0.6],[0.7,0.95],[0.3,0.95],[0.05,0.6],[0.2,0.25],[0.55,0]], "words": "top -> right and down the right side -> left along the bottom -> up the left side -> close at the top (clockwise)"}
      ],
-     "confidence": "low",
-     "note": "Direction disputed: 66% of ADAB writers (n=749, mostly ta marbuta) go counter-clockwise from the top, as drawn here; Wightwick and Gaafar teach clockwise.",
+     "confidence": "medium",
+     "note": "Good hands differ. The school way is taken: Wightwick and Gaafar (unit 8, models by a calligrapher) say to move the pen clockwise, and their ta marbuta is written exactly like the isolated or final ha. Alternative on record: 66% of ADAB writers (n=749, mostly ta marbuta) go counter-clockwise from the top. To be checked by a writer of Arabic.",
      "sources": ["adab-kour", "wightwick-gaafar"]
     },
     "initial": {
@@ -1254,8 +1263,8 @@
      "strokes": [
       {"kind": "body", "waypoints": [[0.2,0.15],[0.6,0],[0.95,0.3],[0.9,0.8],[0.5,0.98],[0.25,0.75],[0.45,0.45],[0.65,0.7],[0.4,0.98],[0,1]], "words": "top left -> right over the top and down the right side (a large backwards C) -> left along the baseline -> curl up and round inside the C -> back to the baseline -> leave to the left"}
      ],
-     "confidence": "low",
-     "note": "Path as described by Wightwick and Gaafar. ADAB writers vary widely (n=209; 73% turn clockwise overall, start points scattered).",
+     "confidence": "medium",
+     "note": "Path as described by Wightwick and Gaafar; 73% of ADAB writers (n=209) turn clockwise too, with scattered start points. To be checked by a writer of Arabic.",
      "sources": ["wightwick-gaafar", "adab-kour"]
     },
     "medial": {
@@ -1276,9 +1285,10 @@
      "strokes": [
       {"kind": "body", "waypoints": [[1,0.9],[0.85,0.85],[0.75,0.4],[0.7,0],[0.4,0.15],[0.05,0.55],[0.2,0.9],[0.55,0.95],[0.78,0.75]], "words": "enter from the right on the baseline -> up the short stem to the top -> left over the top -> down the left side -> back right along the bottom to close at the foot of the stem"}
      ],
+     "loop": "counter-clockwise",
      "confidence": "medium",
-     "note": "From ADAB (n=2688, nearly all ta marbuta): 67% turn this way. Wightwick and Gaafar also show a second, open handwritten form.",
-     "sources": ["adab-kour"]
+     "note": "ADAB (n=2688, nearly all ta marbuta): 67% turn this way, up the stem and round to the left, so the loop is counter-clockwise. The Arabic Level One course on LibreTexts describes the same path: from the connecting segment a short line up, then a loop round into a flat oval. Wightwick and Gaafar also show a second, open handwritten form.",
+     "sources": ["adab-kour", "libretexts-arabic"]
     }
    }
   },
@@ -1293,6 +1303,7 @@
       {"kind": "body", "waypoints": [[0.8,0.1],[0.45,0],[0.2,0.25],[0.4,0.5],[0.85,0.5],[0,1]], "words": "top right -> left over the top -> down -> right to close the small 'c' -> straight tail back to the lower left"}
      ],
      "confidence": "medium",
+     "note": "Direction from the ADAB pen traces; Wightwick and Gaafar and Awde and Samano show the shape (the head of ayn, made small), whose direction is the one settled for ayn. No source contradicts it.",
      "sources": ["adab-kour", "wightwick-gaafar", "awde-samano"]
     }
    }
@@ -1305,12 +1316,12 @@
      "pen_downs": 3,
      "body_pen_downs": 1,
      "strokes": [
-      {"kind": "body", "waypoints": [[0.55,0.3],[0.2,0.475],[0.05,0.72],[0.3,0.965],[0.7,0.965],[0.95,0.72],[0.8,0.44],[0.55,0.3]], "words": "top -> down the left side -> round the bottom -> up the right side -> close at the top (counter-clockwise)"},
+      {"kind": "body", "waypoints": [[0.55,0.3],[0.8,0.44],[0.95,0.72],[0.7,0.965],[0.3,0.965],[0.05,0.72],[0.2,0.475],[0.55,0.3]], "words": "top -> right and down the right side -> left along the bottom -> up the left side -> close at the top (clockwise)"},
       {"kind": "dot", "waypoints": [[0.57,0.12]], "words": "first dot above (the right one; many writers make the pair one short dash)"},
       {"kind": "dot", "waypoints": [[0.43,0.12]], "words": "second dot, to its left"}
      ],
-     "confidence": "low",
-     "note": "Direction disputed: 66% of ADAB writers (n=749, mostly ta marbuta) go counter-clockwise from the top, as drawn here; Wightwick and Gaafar teach clockwise.",
+     "confidence": "medium",
+     "note": "Good hands differ. The school way is taken: Wightwick and Gaafar (unit 8, models by a calligrapher) say to move the pen clockwise, and their ta marbuta is written exactly like the isolated or final ha. Alternative on record: 66% of ADAB writers (n=749, mostly ta marbuta) go counter-clockwise from the top. To be checked by a writer of Arabic.",
      "sources": ["adab-kour", "wightwick-gaafar"]
     },
     "final": {
@@ -1322,9 +1333,10 @@
       {"kind": "dot", "waypoints": [[0.52,0.12]], "words": "first dot above (the right one; many writers make the pair one short dash)"},
       {"kind": "dot", "waypoints": [[0.38,0.12]], "words": "second dot, to its left"}
      ],
+     "loop": "counter-clockwise",
      "confidence": "medium",
-     "note": "From ADAB (n=2688, nearly all ta marbuta): 67% turn this way. Wightwick and Gaafar also show a second, open handwritten form.",
-     "sources": ["adab-kour"]
+     "note": "ADAB (n=2688, nearly all ta marbuta): 67% turn this way, up the stem and round to the left, so the loop is counter-clockwise. The Arabic Level One course on LibreTexts describes the same path: from the connecting segment a short line up, then a loop round into a flat oval. Wightwick and Gaafar also show a second, open handwritten form.",
+     "sources": ["adab-kour", "libretexts-arabic"]
     }
    }
   },
@@ -1364,9 +1376,10 @@
       {"kind": "body", "waypoints": [[0.9,0],[0.8,0.55],[0.6,0.92],[0.4,1],[0.3,0.85]], "words": "lam: top right -> down, leaning left -> round the foot to the left -> up to the junction"},
       {"kind": "body", "waypoints": [[0.05,0],[0.3,0.85]], "words": "alif: top left -> down-right to the junction at the foot"}
      ],
+     "loop": "open",
      "confidence": "medium",
-     "note": "ADAB (word-initial 'awlad', about 140 samples): the lam comes first and starts at the top right in about 90%; where the alif is a separate stroke it is always drawn downward. Some writers make it one stroke.",
-     "sources": ["adab-kour", "arabic-ink"]
+     "note": "ADAB (word-initial 'awlad', about 140 samples): the lam comes first and starts at the top right in about 90%; where the alif is a separate stroke it is always drawn downward. The Arabic Level One course on LibreTexts teaches the same: the lam down to the line, then a slanted alif into its corner. Alternative on record: some writers make it one stroke. On the model font the two strokes cross above the foot, so no stroke goes round the small eye there. To be checked by a writer of Arabic.",
+     "sources": ["adab-kour", "arabic-ink", "libretexts-arabic"]
     },
     "final": {
      "body": "lamalif",
@@ -1376,9 +1389,10 @@
       {"kind": "body", "waypoints": [[1,0.95],[0.8,0.92],[0.75,0],[0.76,0.6],[0.6,0.92],[0.4,1],[0.3,0.85]], "words": "lam: enter from the right on the baseline -> up to the top -> back down the same line -> round the foot to the left -> up to the junction"},
       {"kind": "body", "waypoints": [[0.05,0],[0.3,0.85]], "words": "alif: top left -> down-right to the junction at the foot"}
      ],
+     "loop": "open",
      "confidence": "medium",
-     "note": "Lam as in the medial lam (up, then back down); alif as a separate downstroke. From the arabic-ink notes on ADAB traces and the lam rule in the textbooks.",
-     "sources": ["arabic-ink", "adab-kour", "wightwick-gaafar"]
+     "note": "ADAB (word-initial 'awlad', about 140 samples): the lam comes first and starts at the top right in about 90%; where the alif is a separate stroke it is always drawn downward. The Arabic Level One course on LibreTexts teaches the same: the lam down to the line, then a slanted alif into its corner. Alternative on record: some writers make it one stroke. On the model font the two strokes cross above the foot, so no stroke goes round the small eye there. To be checked by a writer of Arabic.",
+     "sources": ["adab-kour", "arabic-ink", "libretexts-arabic"]
     }
    }
   }

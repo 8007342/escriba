@@ -1,0 +1,1062 @@
+{
+ "meta": {
+  "title": "Greek print ductus (research draft, not reviewed by a Greek teacher or a native writer)",
+  "date": "2026-12-28",
+  "scope": "Printed (unjoined) modern Greek letters as Noto Sans draws them: 24 capitals, 24 small letters and final sigma. The accented vowels are made by the rule under marks.",
+  "box": "Waypoints are fractions of the box the pen's centre moves in on Noto Sans (the ink box less 0.045 em on every side), x from left to right, y from top to bottom; the same numbers are in tool/refs/print/templates-grek.json.",
+  "waypoints": "Hand-written for this research and fitted to the font's centreline by print-refs. They copy no dataset and no picture.",
+  "demo_evidence": "two sources: two source families agree on order and direction. one source: only the pen recordings support it. general rule: only the school rule, or the school rule against recordings made on another shape of the letter.",
+  "ready_rule": "ready is true only for 'two sources'. A letter with ready false and a demo_evidence still gets a show-only demo.",
+  "not_opened": "Pages on Greek school handwriting could not be opened from this workplace on 2026-12-28 (connection reset): foundalis.com/lan/hw/grkhandw.htm (handwriting instructions for learners of Greek), open.edu OpenLearn's Greek course, and the 1998 study in ejournals.epublishing.ekt.gr (omep, article 18156) on how primary pupils write β, δ, θ, Δ, Μ and Ν. Nothing here rests on them; the study is named in variants only because its title says pupils write those six letters in several ways. A native writer or a Greek first-grade copybook should confirm every letter marked 'one source' or 'general rule'."
+ },
+ "sources": [
+  {"id": "omniglot", "title": "Omniglot stroke data (Lake, Salakhutdinov, Tenenbaum 2015), alphabet 'Greek': 20 online crowd workers per small letter (24 letters, no final sigma, no capitals), drawn in a browser; statistics computed for this research from python/strokes_background.zip", "url": "https://github.com/brendenlake/omniglot", "licence": "MIT. Used for measurement only, nothing copied. The writers copied a picture and were not asked to know the script; the pictures show the handwritten shapes (fish-shaped α, open φ, looped γ), not always the shapes of Noto Sans."},
+  {"id": "latin-twin", "title": "The evidence of the Latin letter of the same shape in docs/research/latin-cyrillic-stroke-order/ductus.json (UJIpenchars, Omniglot Latin, Edu Arrows font)", "url": "", "licence": "See that file."},
+  {"id": "school-rule", "title": "The general school rule for printed letters: from the top down, from left to right, round letters anticlockwise from two o'clock, crossing strokes last. The researcher's background knowledge, not checked against an opened Greek source.", "url": "", "licence": ""}
+ ],
+ "marks": {
+  "tonos": {
+   "rule": "The base letter first, complete, then the tonos: one short stroke above the vowel, from its top down to its foot (in Noto Sans the top leans to the right, so the stroke runs down and a little to the left).",
+   "applies_to": ["ά", "έ", "ή", "ί", "ό", "ύ", "ώ"],
+   "demo_evidence": "general rule",
+   "sources": ["school-rule"],
+   "note": "Accents after the letter and written downwards is the rule the Latin sources of this project give for the acute. No Greek source could be opened to confirm it for the tonos; have a native writer check. Some hands write the tonos upwards, as a tick."
+  }
+ },
+ "letters": {
+  "grek.Α": {
+   "glyph": "Α",
+   "forms": {
+    "print": {
+     "pen_downs": 3,
+     "accepted_pen_downs": [3, 3],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.5,0],[0.02,1]], "words": "start at the top -> slant down to the bottom left"},
+      {"kind": "body", "waypoints": [[0.5,0],[0.98,1]], "words": "lift -> back to the top -> slant down to the bottom right"},
+      {"kind": "body", "waypoints": [[0.2,0.66],[0.8,0.66]], "words": "lift -> bar from left to right"}
+     ],
+     "evidence": [
+      {"source": "latin-twin", "about": "shape twin latn.A", "measured": "see the entry of that letter in docs/research/latin-cyrillic-stroke-order/ductus.json"}
+     ],
+     "sources": ["latin-twin", "school-rule"],
+     "shape_twin": "latn.A",
+     "variants": ["both slants in one stroke, up and down"],
+     "demo_evidence": "two sources",
+     "ready": true,
+     "confidence": "medium"
+    }
+   }
+  },
+  "grek.Β": {
+   "glyph": "Β",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "accepted_pen_downs": [1, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0,0],[0,1]], "words": "start at the top left -> straight down"},
+      {"kind": "body", "waypoints": [[0,0],[0.6,0],[0.92,0.2],[0.65,0.46],[0.1,0.475],[0.65,0.49],[0.98,0.76],[0.6,1],[0,1]], "words": "back to the top -> clockwise round the upper bowl to the middle of the stem -> clockwise round the lower bowl to the foot"}
+     ],
+     "evidence": [
+      {"source": "latin-twin", "about": "shape twin latn.B", "measured": "see the entry of that letter in docs/research/latin-cyrillic-stroke-order/ductus.json"}
+     ],
+     "sources": ["latin-twin", "school-rule"],
+     "shape_twin": "latn.B",
+     "variants": [],
+     "demo_evidence": "two sources",
+     "ready": true,
+     "confidence": "medium"
+    }
+   }
+  },
+  "grek.Γ": {
+   "glyph": "Γ",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "accepted_pen_downs": [1, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0,0],[0,1]], "words": "start at the top left -> straight down"},
+      {"kind": "body", "waypoints": [[0,0],[1,0]], "words": "lift -> top bar from left to right"}
+     ],
+     "evidence": [],
+     "sources": ["school-rule"],
+     "variants": ["bar first, then the stem", "one stroke from the foot up and along the bar"],
+     "demo_evidence": "general rule",
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "grek.Δ": {
+   "glyph": "Δ",
+   "forms": {
+    "print": {
+     "pen_downs": 3,
+     "accepted_pen_downs": [1, 3],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.5,0],[0.03,1]], "words": "start at the top -> slant down to the bottom left"},
+      {"kind": "body", "waypoints": [[0.5,0],[0.97,1]], "words": "lift -> back to the top -> slant down to the bottom right"},
+      {"kind": "body", "waypoints": [[0.03,1],[0.97,1]], "words": "lift -> base from left to right"}
+     ],
+     "evidence": [],
+     "sources": ["school-rule"],
+     "variants": ["one stroke round the triangle; a Greek study of 1998 (not opened here) reports that pupils differ on this letter"],
+     "demo_evidence": "general rule",
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "grek.Ε": {
+   "glyph": "Ε",
+   "forms": {
+    "print": {
+     "pen_downs": 4,
+     "accepted_pen_downs": [3, 4],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0,0],[0,1]], "words": "start at the top left -> straight down"},
+      {"kind": "body", "waypoints": [[0,0],[1,0]], "words": "lift -> top bar from left to right"},
+      {"kind": "body", "waypoints": [[0,0.47],[0.93,0.47]], "words": "lift -> middle bar from left to right"},
+      {"kind": "body", "waypoints": [[0,1],[1,1]], "words": "lift -> bottom bar from left to right"}
+     ],
+     "evidence": [
+      {"source": "latin-twin", "about": "shape twin latn.E", "measured": "see the entry of that letter in docs/research/latin-cyrillic-stroke-order/ductus.json"}
+     ],
+     "sources": ["latin-twin", "school-rule"],
+     "shape_twin": "latn.E",
+     "variants": ["stem and bottom bar in one stroke"],
+     "demo_evidence": "two sources",
+     "ready": true,
+     "confidence": "medium"
+    }
+   }
+  },
+  "grek.Ζ": {
+   "glyph": "Ζ",
+   "forms": {
+    "print": {
+     "pen_downs": 1,
+     "accepted_pen_downs": [1, 1],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0,0],[0.95,0],[0.05,1],[1,1]], "words": "start at the top left -> right along the top -> slant down to the bottom left -> right along the bottom"}
+     ],
+     "evidence": [
+      {"source": "latin-twin", "about": "shape twin latn.Z", "measured": "see the entry of that letter in docs/research/latin-cyrillic-stroke-order/ductus.json"}
+     ],
+     "sources": ["latin-twin", "school-rule"],
+     "shape_twin": "latn.Z",
+     "variants": [],
+     "demo_evidence": "two sources",
+     "ready": true,
+     "confidence": "medium"
+    }
+   }
+  },
+  "grek.Η": {
+   "glyph": "Η",
+   "forms": {
+    "print": {
+     "pen_downs": 3,
+     "accepted_pen_downs": [3, 3],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0,0],[0,1]], "words": "start at the top left -> straight down"},
+      {"kind": "body", "waypoints": [[1,0],[1,1]], "words": "lift -> right stem from the top down"},
+      {"kind": "body", "waypoints": [[0,0.473],[1,0.473]], "words": "lift -> bar from left to right"}
+     ],
+     "evidence": [
+      {"source": "latin-twin", "about": "shape twin latn.H", "measured": "see the entry of that letter in docs/research/latin-cyrillic-stroke-order/ductus.json"}
+     ],
+     "sources": ["latin-twin", "school-rule"],
+     "shape_twin": "latn.H",
+     "variants": [],
+     "demo_evidence": "two sources",
+     "ready": true,
+     "confidence": "medium"
+    }
+   }
+  },
+  "grek.Θ": {
+   "glyph": "Θ",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "accepted_pen_downs": [2, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.6,0],[0.35,0.02],[0.1,0.22],[0,0.5],[0.1,0.78],[0.5,1],[0.9,0.8],[1,0.5],[0.9,0.2],[0.6,0]], "words": "start at the top, a little right -> anticlockwise all the way round"},
+      {"kind": "body", "waypoints": [[0.3,0.476],[0.7,0.476]], "words": "lift -> bar in the middle from left to right"}
+     ],
+     "evidence": [
+      {"source": "omniglot", "about": "the small letter", "measured": "the small θ: 2 strokes 100%, oval first anticlockwise, then the bar left to right"},
+      {"source": "latin-twin", "about": "shape twin latn.O", "measured": "see the entry of that letter in docs/research/latin-cyrillic-stroke-order/ductus.json"}
+     ],
+     "sources": ["school-rule", "latin-twin"],
+     "shape_twin": "latn.O",
+     "variants": [],
+     "demo_evidence": "general rule",
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "grek.Ι": {
+   "glyph": "Ι",
+   "forms": {
+    "print": {
+     "pen_downs": 1,
+     "accepted_pen_downs": [1, 1],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.5,0],[0.5,1]], "words": "start at the top -> straight down"}
+     ],
+     "evidence": [
+      {"source": "latin-twin", "about": "shape twin latn.I", "measured": "see the entry of that letter in docs/research/latin-cyrillic-stroke-order/ductus.json"}
+     ],
+     "sources": ["latin-twin", "school-rule"],
+     "shape_twin": "latn.I",
+     "variants": [],
+     "demo_evidence": "two sources",
+     "ready": true,
+     "confidence": "medium"
+    }
+   }
+  },
+  "grek.Κ": {
+   "glyph": "Κ",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "accepted_pen_downs": [2, 3],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0,0],[0,1]], "words": "start at the top left -> straight down"},
+      {"kind": "body", "waypoints": [[0.83,0],[0.08,0.57],[0.35,0.37],[0.91,1]], "words": "lift -> from the top right slant in to the stem -> out again down to the bottom right"}
+     ],
+     "evidence": [
+      {"source": "latin-twin", "about": "shape twin latn.K", "measured": "see the entry of that letter in docs/research/latin-cyrillic-stroke-order/ductus.json"}
+     ],
+     "sources": ["latin-twin", "school-rule"],
+     "shape_twin": "latn.K",
+     "variants": ["the two arms as two strokes"],
+     "demo_evidence": "two sources",
+     "ready": true,
+     "confidence": "medium"
+    }
+   }
+  },
+  "grek.Λ": {
+   "glyph": "Λ",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "accepted_pen_downs": [1, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.5,0],[0.02,1]], "words": "start at the top -> slant down to the bottom left"},
+      {"kind": "body", "waypoints": [[0.5,0],[0.98,1]], "words": "lift -> back to the top -> slant down to the bottom right"}
+     ],
+     "evidence": [
+      {"source": "latin-twin", "about": "shape twin latn.A", "measured": "see the entry of that letter in docs/research/latin-cyrillic-stroke-order/ductus.json"}
+     ],
+     "sources": ["school-rule", "latin-twin"],
+     "shape_twin": "latn.A",
+     "variants": ["one stroke, up from the bottom left and down"],
+     "demo_evidence": "general rule",
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "grek.Μ": {
+   "glyph": "Μ",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "accepted_pen_downs": [1, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0,0],[0,1]], "words": "start at the top left -> straight down"},
+      {"kind": "body", "waypoints": [[0.05,0],[0.5,0.92],[0.95,0],[1,0],[1,1]], "words": "back to the top left -> slant down to the middle -> slant up to the top right -> straight down"}
+     ],
+     "evidence": [
+      {"source": "latin-twin", "about": "shape twin latn.M", "measured": "see the entry of that letter in docs/research/latin-cyrillic-stroke-order/ductus.json"}
+     ],
+     "sources": ["latin-twin", "school-rule"],
+     "shape_twin": "latn.M",
+     "variants": ["four separate strokes; a Greek study of 1998 (not opened here) reports that pupils differ on this letter"],
+     "demo_evidence": "two sources",
+     "ready": true,
+     "confidence": "medium"
+    }
+   }
+  },
+  "grek.Ν": {
+   "glyph": "Ν",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "accepted_pen_downs": [1, 3],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0,0],[0,1]], "words": "start at the top left -> straight down"},
+      {"kind": "body", "waypoints": [[0,0],[1,1],[1,0]], "words": "back to the top left -> slant down to the bottom right -> straight up"}
+     ],
+     "evidence": [
+      {"source": "latin-twin", "about": "shape twin latn.N", "measured": "see the entry of that letter in docs/research/latin-cyrillic-stroke-order/ductus.json"}
+     ],
+     "sources": ["latin-twin", "school-rule"],
+     "shape_twin": "latn.N",
+     "variants": ["right stem as a third stroke from the top down; a Greek study of 1998 (not opened here) reports that pupils differ on this letter"],
+     "demo_evidence": "two sources",
+     "ready": true,
+     "confidence": "medium"
+    }
+   }
+  },
+  "grek.Ξ": {
+   "glyph": "Ξ",
+   "forms": {
+    "print": {
+     "pen_downs": 3,
+     "accepted_pen_downs": [3, 3],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0,0],[1,0]], "words": "top bar from left to right"},
+      {"kind": "body", "waypoints": [[0.1,0.47],[0.9,0.47]], "words": "lift -> middle bar from left to right"},
+      {"kind": "body", "waypoints": [[0,1],[1,1]], "words": "lift -> bottom bar from left to right"}
+     ],
+     "evidence": [],
+     "sources": ["school-rule"],
+     "variants": [],
+     "demo_evidence": "general rule",
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "grek.Ο": {
+   "glyph": "Ο",
+   "forms": {
+    "print": {
+     "pen_downs": 1,
+     "accepted_pen_downs": [1, 1],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.6,0],[0.35,0.02],[0.1,0.22],[0,0.5],[0.1,0.78],[0.5,1],[0.9,0.8],[1,0.5],[0.9,0.2],[0.6,0]], "words": "start at the top, a little right -> anticlockwise all the way round"}
+     ],
+     "evidence": [
+      {"source": "latin-twin", "about": "shape twin latn.O", "measured": "see the entry of that letter in docs/research/latin-cyrillic-stroke-order/ductus.json"}
+     ],
+     "sources": ["latin-twin", "school-rule"],
+     "shape_twin": "latn.O",
+     "variants": [],
+     "demo_evidence": "two sources",
+     "ready": true,
+     "confidence": "medium"
+    }
+   }
+  },
+  "grek.Π": {
+   "glyph": "Π",
+   "forms": {
+    "print": {
+     "pen_downs": 3,
+     "accepted_pen_downs": [2, 3],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0,0],[0,1]], "words": "start at the top left -> straight down"},
+      {"kind": "body", "waypoints": [[0,0],[1,0]], "words": "lift -> top bar from left to right"},
+      {"kind": "body", "waypoints": [[1,0],[1,1]], "words": "lift -> right stem from the top down"}
+     ],
+     "evidence": [],
+     "sources": ["school-rule"],
+     "variants": ["bar first, then the two stems (as most writers do for the small π)", "bar and right stem in one stroke"],
+     "demo_evidence": "general rule",
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "grek.Ρ": {
+   "glyph": "Ρ",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "accepted_pen_downs": [1, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0,0],[0,1]], "words": "start at the top left -> straight down"},
+      {"kind": "body", "waypoints": [[0,0],[0.6,0],[0.97,0.27],[0.6,0.55],[0,0.57]], "words": "back to the top -> clockwise round the bowl to the middle of the stem"}
+     ],
+     "evidence": [
+      {"source": "latin-twin", "about": "shape twin latn.P", "measured": "see the entry of that letter in docs/research/latin-cyrillic-stroke-order/ductus.json"}
+     ],
+     "sources": ["latin-twin", "school-rule"],
+     "shape_twin": "latn.P",
+     "variants": [],
+     "demo_evidence": "two sources",
+     "ready": true,
+     "confidence": "medium"
+    }
+   }
+  },
+  "grek.Σ": {
+   "glyph": "Σ",
+   "forms": {
+    "print": {
+     "pen_downs": 1,
+     "accepted_pen_downs": [1, 3],
+     "strokes": [
+      {"kind": "body", "waypoints": [[1,0],[0.04,0],[0.6,0.48],[0.03,1],[1,1]], "words": "start at the top right -> left along the top -> slant in to the middle -> slant out to the bottom left -> right along the bottom"}
+     ],
+     "evidence": [],
+     "sources": ["school-rule"],
+     "variants": ["top bar from left to right first, then the zigzag from the top left"],
+     "demo_evidence": "general rule",
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "grek.Τ": {
+   "glyph": "Τ",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "accepted_pen_downs": [2, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.5,0],[0.5,1]], "words": "start at the top centre -> straight down"},
+      {"kind": "body", "waypoints": [[0,0],[1,0]], "words": "lift -> bar along the top from left to right"}
+     ],
+     "evidence": [
+      {"source": "latin-twin", "about": "shape twin latn.T", "measured": "see the entry of that letter in docs/research/latin-cyrillic-stroke-order/ductus.json"}
+     ],
+     "sources": ["latin-twin", "school-rule"],
+     "shape_twin": "latn.T",
+     "variants": ["bar first, then the stem (as writers do for the small τ)"],
+     "demo_evidence": "two sources",
+     "ready": true,
+     "confidence": "medium"
+    }
+   }
+  },
+  "grek.Υ": {
+   "glyph": "Υ",
+   "forms": {
+    "print": {
+     "pen_downs": 3,
+     "accepted_pen_downs": [2, 3],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.07,0],[0.5,0.55]], "words": "start at the top left -> slant down to the middle"},
+      {"kind": "body", "waypoints": [[0.93,0],[0.5,0.55]], "words": "lift -> start at the top right -> slant down to the middle"},
+      {"kind": "body", "waypoints": [[0.5,0.55],[0.5,1]], "words": "straight down to the line"}
+     ],
+     "evidence": [
+      {"source": "latin-twin", "about": "shape twin latn.Y", "measured": "see the entry of that letter in docs/research/latin-cyrillic-stroke-order/ductus.json"}
+     ],
+     "sources": ["latin-twin", "school-rule"],
+     "shape_twin": "latn.Y",
+     "variants": [],
+     "demo_evidence": "two sources",
+     "ready": true,
+     "confidence": "medium"
+    }
+   }
+  },
+  "grek.Φ": {
+   "glyph": "Φ",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "accepted_pen_downs": [2, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.6,0.13],[0.35,0.145],[0.1,0.291],[0,0.495],[0.1,0.699],[0.5,0.86],[0.9,0.714],[1,0.495],[0.9,0.276],[0.6,0.13]], "words": "start at the top of the ring, a little right -> anticlockwise all the way round"},
+      {"kind": "body", "waypoints": [[0.5,0],[0.5,1]], "words": "lift -> stem through the middle from the top down"}
+     ],
+     "evidence": [],
+     "sources": ["school-rule"],
+     "variants": ["stem first, then the ring"],
+     "demo_evidence": "general rule",
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "grek.Χ": {
+   "glyph": "Χ",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "accepted_pen_downs": [2, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.08,0],[0.93,1]], "words": "start at the top left -> slant down to the bottom right"},
+      {"kind": "body", "waypoints": [[0.89,0],[0.07,1]], "words": "lift -> start at the top right -> slant down to the bottom left"}
+     ],
+     "evidence": [
+      {"source": "latin-twin", "about": "shape twin latn.X", "measured": "see the entry of that letter in docs/research/latin-cyrillic-stroke-order/ductus.json"}
+     ],
+     "sources": ["latin-twin", "school-rule"],
+     "shape_twin": "latn.X",
+     "variants": [],
+     "demo_evidence": "two sources",
+     "ready": true,
+     "confidence": "medium"
+    }
+   }
+  },
+  "grek.Ψ": {
+   "glyph": "Ψ",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "accepted_pen_downs": [2, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0,0],[0,0.4],[0.2,0.65],[0.5,0.7],[0.8,0.65],[1,0.4],[1,0]], "words": "start at the top left -> down, round the cup -> up to the top right"},
+      {"kind": "body", "waypoints": [[0.5,0],[0.5,1]], "words": "lift -> stem through the middle from the top down"}
+     ],
+     "evidence": [
+      {"source": "omniglot", "about": "the small letter", "measured": "the small ψ: cup first, then the stem (65% of the writers)"}
+     ],
+     "sources": ["school-rule"],
+     "variants": ["stem first, then the cup"],
+     "demo_evidence": "general rule",
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "grek.Ω": {
+   "glyph": "Ω",
+   "forms": {
+    "print": {
+     "pen_downs": 1,
+     "accepted_pen_downs": [1, 3],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0,1],[0.33,1],[0.1,0.7],[0.02,0.42],[0.2,0.1],[0.5,0],[0.8,0.1],[0.98,0.42],[0.9,0.7],[0.67,1],[1,1]], "words": "start at the left end of the left foot -> right along the foot -> up and clockwise over the top -> down to the right foot -> right along it"}
+     ],
+     "evidence": [],
+     "sources": ["school-rule"],
+     "variants": ["arch first from the left foot's inner end, then the two feet from left to right"],
+     "demo_evidence": "general rule",
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "grek.α": {
+   "glyph": "α",
+   "forms": {
+    "print": {
+     "pen_downs": 1,
+     "accepted_pen_downs": [1, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.86,0],[0.75,0.1],[0.45,0],[0.12,0.18],[0,0.5],[0.12,0.82],[0.42,1],[0.72,0.88],[0.86,0.65],[0.86,0.2],[0.86,0.8],[1,0.98]], "words": "start at the top right -> anticlockwise round the bowl and back up to the start -> down the right side -> small tail to the right"}
+     ],
+     "evidence": [
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 1 75%, 2 20%; start: top right 80%; ends at the bottom right; bowl mostly clockwise, on a fish-shaped model"},
+      {"source": "latin-twin", "about": "shape twin latn.d", "measured": "see the entry of that letter in docs/research/latin-cyrillic-stroke-order/ductus.json"}
+     ],
+     "sources": ["school-rule", "omniglot"],
+     "shape_twin": "latn.d",
+     "variants": ["the fish-shaped α: from the top right slant down to the bottom left, clockwise round the bowl and out to the bottom right (most Omniglot writers, who copied a fish-shaped α)"],
+     "demo_evidence": "general rule",
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "grek.β": {
+   "glyph": "β",
+   "forms": {
+    "print": {
+     "pen_downs": 1,
+     "accepted_pen_downs": [1, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0,1],[0,0.2],[0.2,0.03],[0.5,0],[0.9,0.08],[0.97,0.2],[0.8,0.33],[0.4,0.37],[0.8,0.4],[1,0.57],[0.8,0.73],[0.45,0.78],[0.1,0.74]], "words": "start at the foot, below the line -> straight up -> clockwise round the upper bowl -> clockwise round the lower bowl, back to the stem"}
+     ],
+     "evidence": [
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 1 60%, 2 20%; start: bottom left 92% of the one-stroke writers; turn: clockwise"}
+     ],
+     "sources": ["omniglot"],
+     "variants": ["stem from the top down, lift, then the two bowls; a Greek study of 1998 (not opened here) reports that pupils differ on this letter"],
+     "demo_evidence": "one source",
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "grek.γ": {
+   "glyph": "γ",
+   "forms": {
+    "print": {
+     "pen_downs": 1,
+     "accepted_pen_downs": [1, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0,0],[0.25,0.33],[0.48,0.66],[0.48,1],[0.48,0.66],[0.8,0.35],[1,0]], "words": "start at the top left -> slant down to the fork -> down the tail -> back up it -> up to the top right"}
+     ],
+     "evidence": [
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 1 85%; start: top left 100%; ends at the top right"}
+     ],
+     "sources": ["omniglot"],
+     "variants": ["with a loop below the line instead of the retraced tail (handwritten γ)", "two strokes like a small y"],
+     "demo_evidence": "one source",
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "grek.δ": {
+   "glyph": "δ",
+   "forms": {
+    "print": {
+     "pen_downs": 1,
+     "accepted_pen_downs": [1, 1],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.95,0.08],[0.6,0],[0.33,0.1],[0.45,0.28],[0.8,0.45],[1,0.68],[0.85,0.92],[0.5,1],[0.12,0.9],[0,0.68],[0.15,0.48],[0.45,0.4],[0.6,0.4]], "words": "start at the top right -> left over the top -> down the slope to the right side of the bowl -> clockwise round the bottom and up the left -> close at the top of the bowl"}
+     ],
+     "evidence": [
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 1 85%; start: top right 94%; bowl clockwise, ends on the top of the bowl"}
+     ],
+     "sources": ["omniglot"],
+     "variants": ["bowl first, anticlockwise, ending in the hook at the top; a Greek study of 1998 (not opened here) reports that pupils differ on this letter"],
+     "demo_evidence": "one source",
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "grek.ε": {
+   "glyph": "ε",
+   "forms": {
+    "print": {
+     "pen_downs": 1,
+     "accepted_pen_downs": [1, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[1,0.08],[0.6,0],[0.2,0.08],[0.08,0.25],[0.3,0.43],[0.72,0.45],[0.3,0.47],[0.02,0.7],[0.15,0.93],[0.5,1],[1,0.92]], "words": "start at the top right -> anticlockwise round the upper curve to the middle -> anticlockwise round the lower curve -> stop at the lower right"}
+     ],
+     "evidence": [
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 1 90%; start: top right 72%; turn: anticlockwise 100%; ends at the bottom right"}
+     ],
+     "sources": ["omniglot", "school-rule"],
+     "variants": [],
+     "demo_evidence": "two sources",
+     "ready": true,
+     "confidence": "medium"
+    }
+   }
+  },
+  "grek.ζ": {
+   "glyph": "ζ",
+   "forms": {
+    "print": {
+     "pen_downs": 1,
+     "accepted_pen_downs": [1, 1],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0,0],[1,0],[0.4,0.3],[0,0.58],[0.15,0.75],[0.7,0.8],[1,0.88],[0.9,1]], "words": "start at the top left -> right along the top -> curve down to the left -> round the bottom to the right -> small tail down"}
+     ],
+     "evidence": [
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 1 90%; start: top left 100%; ends at the bottom right"}
+     ],
+     "sources": ["omniglot"],
+     "variants": [],
+     "demo_evidence": "one source",
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "grek.η": {
+   "glyph": "η",
+   "forms": {
+    "print": {
+     "pen_downs": 1,
+     "accepted_pen_downs": [1, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0,0],[0,0.72],[0,0.2],[0.45,0],[0.9,0.08],[1,0.3],[1,1]], "words": "start at the top left -> straight down to the line -> back up -> over the arch -> straight down below the line"}
+     ],
+     "evidence": [
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 2 55%, 1 40%; start: top left 100%, downwards; the arch and long leg follow"},
+      {"source": "latin-twin", "about": "shape twin latn.n", "measured": "see the entry of that letter in docs/research/latin-cyrillic-stroke-order/ductus.json"}
+     ],
+     "sources": ["omniglot", "latin-twin"],
+     "shape_twin": "latn.n",
+     "variants": ["stem, lift, then arch and long leg (55% of the Omniglot writers)"],
+     "demo_evidence": "two sources",
+     "ready": true,
+     "confidence": "medium"
+    }
+   }
+  },
+  "grek.θ": {
+   "glyph": "θ",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "accepted_pen_downs": [2, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.6,0],[0.35,0.02],[0.1,0.22],[0,0.5],[0.1,0.78],[0.5,1],[0.9,0.8],[1,0.5],[0.9,0.2],[0.6,0]], "words": "start at the top -> anticlockwise all the way round"},
+      {"kind": "body", "waypoints": [[0.1,0.48],[0.9,0.48]], "words": "lift -> bar in the middle from left to right"}
+     ],
+     "evidence": [
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 2 100%; oval first, start: top 85%, turn: anticlockwise; then the bar from left to right 100%"},
+      {"source": "latin-twin", "about": "shape twin latn.O", "measured": "see the entry of that letter in docs/research/latin-cyrillic-stroke-order/ductus.json"}
+     ],
+     "sources": ["omniglot", "school-rule"],
+     "shape_twin": "latn.O",
+     "variants": ["a Greek study of 1998 (not opened here) reports that pupils differ on this letter"],
+     "demo_evidence": "two sources",
+     "ready": true,
+     "confidence": "medium"
+    }
+   }
+  },
+  "grek.ι": {
+   "glyph": "ι",
+   "forms": {
+    "print": {
+     "pen_downs": 1,
+     "accepted_pen_downs": [1, 1],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0,0],[0,0.8],[0.3,1],[1,0.97]], "words": "start at the top -> straight down -> small hook to the right"}
+     ],
+     "evidence": [
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 1 95%; start: top left 100%; ends at the bottom right"}
+     ],
+     "sources": ["omniglot", "school-rule"],
+     "variants": [],
+     "demo_evidence": "two sources",
+     "ready": true,
+     "confidence": "medium"
+    }
+   }
+  },
+  "grek.κ": {
+   "glyph": "κ",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "accepted_pen_downs": [2, 3],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0,0],[0,1]], "words": "start at the top left -> straight down"},
+      {"kind": "body", "waypoints": [[0.78,0],[0.06,0.58],[0.35,0.5],[0.86,1]], "words": "lift -> from the top right slant in to the stem -> out again down to the bottom right"}
+     ],
+     "evidence": [
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 3 75%, 2 15%; stem first from the top 100%; the arms mostly from the stem outwards"},
+      {"source": "latin-twin", "about": "shape twin latn.K", "measured": "see the entry of that letter in docs/research/latin-cyrillic-stroke-order/ductus.json"}
+     ],
+     "sources": ["latin-twin", "omniglot"],
+     "shape_twin": "latn.K",
+     "variants": ["three strokes: stem, then each arm from the stem outwards (75% of the Omniglot writers)"],
+     "demo_evidence": "general rule",
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "grek.λ": {
+   "glyph": "λ",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "accepted_pen_downs": [2, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0,0],[0.25,0.03],[0.5,0.4],[0.85,0.95],[1,0.98]], "words": "start at the top left -> long slant down to the bottom right"},
+      {"kind": "body", "waypoints": [[0.42,0.42],[0.04,1]], "words": "lift -> from the middle of it slant down to the bottom left"}
+     ],
+     "evidence": [
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 2 95%; long slant first from the top left 100%; the short leg from the middle down to the left"}
+     ],
+     "sources": ["omniglot"],
+     "variants": [],
+     "demo_evidence": "one source",
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "grek.μ": {
+   "glyph": "μ",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "accepted_pen_downs": [1, 3],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0,0],[0,1]], "words": "start at the top left -> straight down below the line"},
+      {"kind": "body", "waypoints": [[0,0.4],[0.1,0.58],[0.4,0.64],[0.7,0.55],[0.84,0.3],[0.84,0],[0.84,0.5],[1,0.66]], "words": "lift -> from the stem round the cup -> up to the top right -> back down -> small tail"}
+     ],
+     "evidence": [
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 2 45%, 3 25%, 1 20%; start: top left, downwards (78% of the two-stroke writers)"}
+     ],
+     "sources": ["omniglot"],
+     "variants": ["one stroke: down the stem, back up it and round the cup", "the right stem as a third stroke"],
+     "demo_evidence": "one source",
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "grek.ν": {
+   "glyph": "ν",
+   "forms": {
+    "print": {
+     "pen_downs": 1,
+     "accepted_pen_downs": [1, 1],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0,0],[0.25,0.5],[0.49,1],[0.8,0.6],[1,0]], "words": "start at the top left -> slant down to the point -> up to the top right"}
+     ],
+     "evidence": [
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 1 95%; start: top left 100%; ends at the top right"},
+      {"source": "latin-twin", "about": "shape twin latn.v", "measured": "see the entry of that letter in docs/research/latin-cyrillic-stroke-order/ductus.json"}
+     ],
+     "sources": ["omniglot", "latin-twin"],
+     "shape_twin": "latn.v",
+     "variants": [],
+     "demo_evidence": "two sources",
+     "ready": true,
+     "confidence": "medium"
+    }
+   }
+  },
+  "grek.ξ": {
+   "glyph": "ξ",
+   "forms": {
+    "print": {
+     "pen_downs": 1,
+     "accepted_pen_downs": [1, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0,0],[1,0],[0.5,0],[0.1,0.1],[0,0.22],[0.3,0.35],[0.9,0.37],[0.3,0.4],[0,0.6],[0.2,0.78],[0.8,0.85],[1,0.93],[0.9,1]], "words": "start at the top left -> right along the top -> back -> anticlockwise round the upper curve to the middle -> anticlockwise round the lower curve -> small tail down"}
+     ],
+     "evidence": [
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 1 85%; start: top left 100%; ends at the bottom"}
+     ],
+     "sources": ["omniglot"],
+     "variants": ["top bar as a stroke of its own"],
+     "demo_evidence": "one source",
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "grek.ο": {
+   "glyph": "ο",
+   "forms": {
+    "print": {
+     "pen_downs": 1,
+     "accepted_pen_downs": [1, 1],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.6,0],[0.35,0.02],[0.1,0.22],[0,0.5],[0.1,0.78],[0.5,1],[0.9,0.8],[1,0.5],[0.9,0.2],[0.6,0]], "words": "start at the top -> anticlockwise all the way round"}
+     ],
+     "evidence": [
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 1 95%; start: top 95%; turn: anticlockwise"},
+      {"source": "latin-twin", "about": "shape twin latn.o", "measured": "see the entry of that letter in docs/research/latin-cyrillic-stroke-order/ductus.json"}
+     ],
+     "sources": ["omniglot", "latin-twin"],
+     "shape_twin": "latn.o",
+     "variants": [],
+     "demo_evidence": "two sources",
+     "ready": true,
+     "confidence": "medium"
+    }
+   }
+  },
+  "grek.π": {
+   "glyph": "π",
+   "forms": {
+    "print": {
+     "pen_downs": 3,
+     "accepted_pen_downs": [3, 3],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0,0],[1,0]], "words": "top bar from left to right"},
+      {"kind": "body", "waypoints": [[0.2,0],[0.2,1]], "words": "lift -> left leg from the bar down"},
+      {"kind": "body", "waypoints": [[0.8,0],[0.8,0.8],[0.88,1],[1,0.97]], "words": "lift -> right leg from the bar down -> small hook to the right"}
+     ],
+     "evidence": [
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 3 90%; bar first from left to right, then the left leg, then the right leg, each downwards"}
+     ],
+     "sources": ["omniglot"],
+     "variants": ["legs first, then the bar"],
+     "demo_evidence": "one source",
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "grek.ρ": {
+   "glyph": "ρ",
+   "forms": {
+    "print": {
+     "pen_downs": 1,
+     "accepted_pen_downs": [1, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0,1],[0,0.3],[0.15,0.08],[0.5,0],[0.88,0.12],[1,0.35],[0.88,0.6],[0.5,0.7],[0.12,0.62]], "words": "start at the foot, below the line -> straight up -> clockwise round the bowl, back to the stem"}
+     ],
+     "evidence": [
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 1 70%; start: bottom left 86% of the one-stroke writers; turn: clockwise"}
+     ],
+     "sources": ["omniglot"],
+     "variants": ["bowl first, anticlockwise, running on down into the tail", "stem from the top down, lift, then the bowl (like Latin p)"],
+     "demo_evidence": "one source",
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "grek.ς": {
+   "glyph": "ς",
+   "forms": {
+    "print": {
+     "pen_downs": 1,
+     "accepted_pen_downs": [1, 1],
+     "strokes": [
+      {"kind": "body", "waypoints": [[1,0.06],[0.55,0],[0.1,0.12],[0,0.32],[0.15,0.55],[0.6,0.68],[1,0.8],[0.95,1]], "words": "start at the top right -> anticlockwise over the top and down the left -> across to the right -> small tail down"}
+     ],
+     "evidence": [],
+     "sources": ["school-rule"],
+     "variants": [],
+     "demo_evidence": "general rule",
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "grek.σ": {
+   "glyph": "σ",
+   "forms": {
+    "print": {
+     "pen_downs": 1,
+     "accepted_pen_downs": [1, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[1,0],[0.5,0],[0.15,0.15],[0,0.5],[0.12,0.85],[0.45,1],[0.8,0.85],[0.9,0.5],[0.8,0.15],[0.6,0.02]], "words": "start at the right end of the top bar -> left along it -> anticlockwise all the way round the ring, back to the bar"}
+     ],
+     "evidence": [
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 1 85%; start: top right 65%; turn: anticlockwise; ends at the top"}
+     ],
+     "sources": ["omniglot"],
+     "variants": ["ring first, clockwise, running out along the bar to the right"],
+     "demo_evidence": "one source",
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "grek.τ": {
+   "glyph": "τ",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "accepted_pen_downs": [2, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0,0],[1,0]], "words": "top bar from left to right"},
+      {"kind": "body", "waypoints": [[0.4,0],[0.4,0.8],[0.55,1],[1,0.97]], "words": "lift -> from the bar straight down -> small hook to the right"}
+     ],
+     "evidence": [
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 2 100%; bar first from left to right 100%, then the stem from the bar down with its hook"}
+     ],
+     "sources": ["omniglot"],
+     "variants": ["stem first, then the bar (as the Latin T sources do)"],
+     "demo_evidence": "one source",
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "grek.υ": {
+   "glyph": "υ",
+   "forms": {
+    "print": {
+     "pen_downs": 1,
+     "accepted_pen_downs": [1, 1],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0,0],[0,0.6],[0.15,0.9],[0.5,1],[0.85,0.85],[1,0.45],[0.93,0]], "words": "start at the top left -> down, round the bottom -> up to the top right"}
+     ],
+     "evidence": [
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 1 85%; start: top left 94%; turn: anticlockwise; ends at the top right"},
+      {"source": "latin-twin", "about": "shape twin latn.u", "measured": "see the entry of that letter in docs/research/latin-cyrillic-stroke-order/ductus.json"}
+     ],
+     "sources": ["omniglot", "latin-twin"],
+     "shape_twin": "latn.u",
+     "variants": [],
+     "demo_evidence": "two sources",
+     "ready": true,
+     "confidence": "medium"
+    }
+   }
+  },
+  "grek.φ": {
+   "glyph": "φ",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "accepted_pen_downs": [1, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.6,0.23],[0.35,0.24],[0.1,0.344],[0,0.49],[0.1,0.636],[0.5,0.75],[0.9,0.646],[1,0.49],[0.9,0.334],[0.6,0.23]], "words": "start at the top of the ring, a little right -> anticlockwise all the way round"},
+      {"kind": "body", "waypoints": [[0.5,0],[0.5,1]], "words": "lift -> stem through the middle from the top down"}
+     ],
+     "evidence": [
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20, on the open one-stroke shape, which this font does not draw: strokes: 1 95%; start: top left"}
+     ],
+     "sources": ["school-rule"],
+     "variants": ["the open φ in one stroke: from the top left down round the bowl, up its right side, over and down the stem (95% of the Omniglot writers, who copied that other shape)"],
+     "demo_evidence": "general rule",
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "grek.χ": {
+   "glyph": "χ",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "accepted_pen_downs": [2, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0,0.02],[0.2,0.06],[0.5,0.5],[0.82,0.95],[1,0.98]], "words": "start at the top left -> long slant down to the bottom right"},
+      {"kind": "body", "waypoints": [[0.97,0],[0.03,1]], "words": "lift -> start at the top right -> slant down to the bottom left"}
+     ],
+     "evidence": [
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 2 90%; first from the top left down to the bottom right 89%; second from the top right down to the bottom left 72%"},
+      {"source": "latin-twin", "about": "shape twin latn.x", "measured": "see the entry of that letter in docs/research/latin-cyrillic-stroke-order/ductus.json"}
+     ],
+     "sources": ["omniglot", "latin-twin"],
+     "shape_twin": "latn.x",
+     "variants": [],
+     "demo_evidence": "one source",
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "grek.ψ": {
+   "glyph": "ψ",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "accepted_pen_downs": [2, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0,0.27],[0,0.5],[0.2,0.7],[0.5,0.74],[0.8,0.7],[1,0.5],[0.98,0.27]], "words": "start at the top left of the cup -> down, round -> up to its top right"},
+      {"kind": "body", "waypoints": [[0.5,0],[0.5,1]], "words": "lift -> stem through the middle from the top down"}
+     ],
+     "evidence": [
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 2 65%, 3 20%; cup first from the top left, then the stem from the top down"}
+     ],
+     "sources": ["omniglot"],
+     "variants": ["stem first, then the cup"],
+     "demo_evidence": "one source",
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "grek.ω": {
+   "glyph": "ω",
+   "forms": {
+    "print": {
+     "pen_downs": 1,
+     "accepted_pen_downs": [1, 1],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.14,0],[0,0.5],[0.1,0.9],[0.27,1],[0.45,0.85],[0.5,0.4],[0.55,0.85],[0.73,1],[0.9,0.9],[1,0.5],[0.86,0]], "words": "start at the top left -> down, round the left bowl -> up to the middle -> down, round the right bowl -> up to the top right"}
+     ],
+     "evidence": [
+      {"source": "omniglot", "about": "this glyph", "measured": "n=20; strokes: 1 85%; start: top left 100%; turn: anticlockwise; ends at the top right"}
+     ],
+     "sources": ["omniglot"],
+     "variants": [],
+     "demo_evidence": "one source",
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  }
+ }
+}

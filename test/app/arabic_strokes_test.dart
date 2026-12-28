@@ -10,7 +10,7 @@ import 'package:escriba/grading/grading_core.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 const _dots = {
-  'ب': 1, 'ت': 2, 'ث': 3, 'ن': 1, 'ي': 2, 'ج': 1, 'خ': 1, 'ذ': 1, 'ز': 1, 'ش': 3, 'ض': 1, 'ظ': 1, 'غ': 1,
+  'ب': 1, 'ت': 2, 'ث': 3, 'ن': 1, 'ي': 2, 'ج': 1, 'خ': 1, 'ذ': 1, 'ز': 1, 'ش': 3, 'ض': 1, 'ظ': 1, 'غ': 1, 'ف': 1, 'ق': 2, 'ة': 2,
 };
 
 void main() {
@@ -25,9 +25,12 @@ void main() {
     expect(ScriptInfo.refSetsForGrading('hang'), isNotEmpty);
   });
 
-  test('letters whose sources do not agree have no demo', () async {
+  test('every letter has a demo; the medial ه, which no source settles, has none', () async {
     for (final l in ['ف', 'ق', 'ك', 'ه', 'ة', 'ء', 'لا']) {
-      expect(await ref(l), isNull, reason: l);
+      expect(await ref(l), isNotNull, reason: l);
+    }
+    for (final w in ['شهر', 'نهر']) {
+      expect(await ref(w), isNull, reason: w);
     }
   });
 
@@ -65,6 +68,34 @@ void main() {
       final stem = r.strokes[1].median;
       expect(stem.last.y, greaterThan(stem.first.y + 0.3), reason: '$l: then the stem, downwards');
     }
+    // The school way: the isolated ه and ة turn clockwise from the top.
+    for (final l in ['ه', 'ة']) {
+      final (s, _, m) = await body(l);
+      expect(area(m), greaterThan(0), reason: '$l turns clockwise');
+      expect(s.y, lessThan(m.map((p) => p.y).reduce(math.max) - 0.1), reason: '$l starts at the top');
+    }
+    // The head of ف and ق like that of و: clockwise, then the body to the left.
+    for (final l in ['ف', 'ق', 'و']) {
+      final (s, e, m) = await body(l);
+      final head = m.take(m.indexWhere((p) => p.y > s.y + 0.05)).toList();
+      expect(area(head), greaterThan(0), reason: '$l: the head turns clockwise');
+      expect(e.x, lessThan(s.x - 0.1), reason: '$l ends at the left');
+    }
+    // ك: the body from the top, then its mark. لا: the lam from the top
+    // right, then the alif from the top left, downwards.
+    final kaf = (await ref('ك'))!.strokes;
+    expect(kaf, hasLength(2));
+    expect(kaf[0].median.last.y, greaterThan(kaf[0].median.first.y + 0.3));
+    expect(kaf[0].median.last.x, lessThan(kaf[0].median.first.x - 0.2));
+    final la = (await ref('لا'))!.strokes;
+    expect(la, hasLength(2));
+    expect(la[0].median.first.x, greaterThan(la[1].median.first.x + 0.2), reason: 'the lam first, from the right');
+    for (final s in la) {
+      expect(s.median.last.y, greaterThan(s.median.first.y + 0.3), reason: 'both strokes of لا run down');
+    }
+    (a, b, _) = await body('ء');
+    expect(b.y, greaterThan(a.y + 0.1), reason: 'ء from its top');
+    expect(b.x, lessThan(a.x), reason: 'ء ends at the lower left');
   });
 
   test('one stroke per connected piece, late stems, then every dot', () async {
@@ -81,7 +112,8 @@ void main() {
       final dots = t.split('').fold(0, (n, c) => n + (_dots[c] ?? 0));
       final stems = t.split('').where('طظ'.contains).length;
       final pieces = arabicPieces(t).length;
-      final tops = 'ك'.allMatches(t).length;
+      // The top stroke or the mark of ك, and the alif of لا, are strokes of their own.
+      final tops = 'ك'.allMatches(t).length + 'لا'.allMatches(t).length;
       expect(r.strokes.length, pieces + stems + tops + dots, reason: t);
       double length(RefStroke s) {
         var l = 0.0;
@@ -93,11 +125,12 @@ void main() {
 
       final tail = r.strokes.skip(r.strokes.length - dots);
       expect(tail.every((s) => length(s) < 0.12), isTrue, reason: '$t: dots come last');
+      if (t.contains('لا')) continue;
       final starts = [for (final s in r.strokes.take(pieces)) s.median.map((p) => p.x).reduce(math.max)];
       for (var i = 1; i < starts.length; i++) {
         expect(starts[i], lessThan(starts[i - 1]), reason: '$t: pieces run right to left');
       }
     }
-    expect(words, greaterThan(45));
+    expect(words, greaterThan(140));
   });
 }

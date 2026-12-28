@@ -323,6 +323,20 @@ The pen data draws the line clearly. Something is safe to check only if nearly e
 - The arrows font was read by eye from a render; each reading is in `ductus.json` under `edu-arrows` and can be checked against the font.
 - Wikipedia pages were read through a summarising tool.
 
+## 10. Demos shown on weaker evidence (28 December 2026)
+
+Every Latin and Russian letter now has a demo, shown only and never judged. A letter the sources settle stays `ready`; a letter shown on less carries `demo_evidence` in `ductus.json`, and its asset says the same in `evidence`:
+
+- `two sources`: two source families agree on the start and the first move; the order of later strokes follows the largest group (Latin D E F G I L Q R S U V W Z f z, Cyrillic А Е М м Т т).
+- `one source`: Omniglot's pen data for the Russian small letter only; the capital follows the small letter (most Russian letters).
+- `general rule`: no source for this very shape; drawn by the rules of section 2 (Latin A J M N T, the two-storey a, Б, the Macedonian letters, æ Æ Œ, and every letter with a mark).
+
+The two-storey a is what Noto Sans draws; the sources describe the one-storey a. It is shown as the hook over the top and the stem in one stroke, then the bowl anticlockwise from the stem. A search for a school source on this form found none.
+
+Letters with a mark are made by rule (`tool/refs/print/marks.json`): the base letter whole, then the mark. A French CE1 teacher's guide asks for accents traced from left to right, and Eduscol places the bar of t, the dot of i and the diacritics after the letters; both were found by search and could not be opened from this network. So the acute rises from its lower left end, the grave falls from its upper left end, and circumflex, caron, breve, tilde and macron run from left to right. í ì î ï ī are the bare stem and the mark, as the font draws them.
+
+For a native writer to check: Ж (middle stem first), И (three strokes, the slant upwards as in the zigzag most writers draw), Ф (ring first), Ш Щ Ц (left stem and base in one stroke), Д (sides and roof, base, then feet), Б (top bar last), Њ (bar and bowl in one stroke), and the direction of the acute.
+
 ## Sources
 
 - UJIpenchars, copy used: https://github.com/trishaapv/stroke-based_handwriting_recognition/tree/main/data ; original: UCI Machine Learning Repository, https://archive.ics.uci.edu/dataset/160/uji+pen+characters and https://archive.ics.uci.edu/dataset/177/uji+pen+characters+version+2 (doi 10.24432/C5FG8S), **not opened**; paper: Llorens, Prat, Marzal, Vilar and others, LREC 2008, https://aclanthology.org/L08-1467/ (downloaded, could not be converted to text here)

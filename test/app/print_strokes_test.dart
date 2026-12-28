@@ -16,8 +16,12 @@ import 'package:flutter_test/flutter_test.dart';
 import '../helpers.dart';
 import 'app_helpers.dart';
 
-const _latn = 'B C H K O P X Y b c d e g h i j k l m n o p q r s t u v w x y';
-const _cyrl = 'В З К Н О Р С У Х б в е з к н о р с у х';
+const _latn =
+    'A B C D E F G H I J K L M N O P Q R S T U V W X Y Z a b c d e f g h i j k l m n o p q r s t u v w x y z À Á Â Ã Ä Å Æ Ç È É Ê Ë Ì Í Î Ï Ñ Ò Ó Ô Õ Ö Ù Ú Û Ü à á â ã ä å æ ç è é ê ë ì í î ï ñ ò ó ô õ ö ù ú û ü ÿ Ā ā Ă ă Ć ć Č č Đ đ Ē ē Ī ī Ō ō Œ Š š Ÿ Ž ž Ș ș Ț ț';
+const _cyrl =
+    'Ё Ѓ Ѕ Ј Љ Њ Ќ Џ А Б В Г Д Е Ж З И Й К Л М Н О П Р С Т У Ф Х Ц Ч Ш Щ Ъ Ы Ь Э Ю Я а б в г д е ж з и й к л м н о п р с т у ф х ц ч ш щ ъ ы ь э ю я ё ѓ ѕ ј љ њ ќ џ';
+const _grek =
+    'Α Β Γ Δ Ε Ζ Η Θ Ι Κ Λ Μ Ν Ξ Ο Π Ρ Σ Τ Υ Φ Χ Ψ Ω ά έ ή ί α β γ δ ε ζ η θ ι κ λ μ ν ξ ο π ρ ς σ τ υ φ χ ψ ω ό ύ ώ';
 const _deva = 'अ आ उ ऊ ओ क ख ग घ थ द ध न फ ब भ म र व स';
 
 Map<String, dynamic> _json(String p) => jsonDecode(File(p).readAsStringSync()) as Map<String, dynamic>;
@@ -65,8 +69,8 @@ void main() {
     await loadScriptFonts();
     installScriptFonts();
     await testCatalog();
-    for (final (set, letters) in [('latn', _latn), ('cyrl', _cyrl), ('deva', _deva)]) {
-      refs[set] = loadRefs(letters.split(' '), set: set);
+    for (final (set, letters) in [('latn', _latn), ('cyrl', _cyrl), ('grek', _grek), ('deva', _deva)]) {
+      refs[set] = loadRefs(letters.split(' ').where((g) => g.isNotEmpty).toList(), set: set);
     }
   });
 
@@ -79,11 +83,13 @@ void main() {
     }
   });
 
-  test('exactly the letters the research marks ready, less those held with a reason', () {
+  test('exactly the letters the research gives a demo, less those held with a reason', () {
     final templates = _json('tool/refs/print/templates.json');
+    final marks = _json('tool/refs/print/marks.json');
     for (final (set, letters, file) in [
       ('latn', _latn, 'latin-cyrillic'),
       ('cyrl', _cyrl, 'latin-cyrillic'),
+      ('grek', _grek, 'greek'),
       ('deva', _deva, 'hebrew-devanagari'),
     ]) {
       final all = _json('docs/research/$file-stroke-order/ductus.json')['letters'];
@@ -91,31 +97,56 @@ void main() {
       for (final l in (all is Map ? [for (final e in all.entries) if ((e.key as String).startsWith(set)) e.value] : all as List)) {
         final forms = (l as Map)['forms'] as Map;
         final f = (forms['print'] ?? forms['isolated']) as Map?;
-        if (f?['ready'] != true) continue;
-        expect((f!['sources'] as List).toSet().length, greaterThanOrEqualTo(2), reason: l['glyph'] as String);
+        // A letter the sources settle is ready; one shown on weaker
+        // evidence says so.
+        final weak = f?['demo_evidence'];
+        if (f?['ready'] != true && weak == null) continue;
+        if (f!['ready'] == true) {
+          expect((f['sources'] as List).toSet().length, greaterThanOrEqualTo(2), reason: l['glyph'] as String);
+        } else {
+          expect(['two sources', 'one source', 'general rule'], contains(weak), reason: l['glyph'] as String);
+        }
         ready.add(l['glyph'] as String);
       }
-      final held = (templates[set] as Map)['hold'] as Map;
+      // Letters made by rule: the base letter, then its mark.
+      for (final m in ((marks[set] ?? const {}) as Map).values) {
+        ready.addAll((m as Map).keys.cast<String>());
+      }
+      final more = File('tool/refs/print/templates-$set.json');
+      final held = {
+        ...((templates[set] ?? const {}) as Map)['hold'] as Map? ?? const {},
+        if (more.existsSync()) ..._json(more.path)['hold'] as Map,
+      };
       expect(ready.containsAll(held.keys), isTrue);
       expect(held.values.every((why) => (why as String).isNotEmpty), isTrue);
       final shown = (_json('assets/refs/$set/index.json')['glyphs'] as List).cast<String>().toSet();
-      expect(shown, letters.split(' ').toSet());
+      expect(shown, letters.split(' ').where((g) => g.isNotEmpty).toSet());
       expect(shown, ready.difference(held.keys.toSet()), reason: set);
       final files = Directory('assets/refs/$set').listSync().length;
       expect(files, shown.length + 1, reason: '$set: no stray files');
     }
   });
 
-  test('evidence borrowed from Latin is marked on every Cyrillic letter, and only there', () {
+  test('evidence borrowed from Latin is marked, weaker evidence is named, and a made letter names its parts', () {
     for (final set in refs.keys) {
       for (final g in refs[set]!.keys) {
         final j = _json(RefGlyphLoader.assetPath(set, g));
-        expect((j['sources'] as List).length, greaterThanOrEqualTo(2), reason: g);
-        if (set == 'cyrl') {
-          final from = (j['borrowedFrom'] as Map)['glyph'];
-          expect(j['source'], contains('borrowed from Latin $from'));
+        final weak = j['evidence'];
+        if (weak == null) {
+          expect((j['sources'] as List).length, greaterThanOrEqualTo(2), reason: g);
         } else {
-          expect(j.containsKey('borrowedFrom'), isFalse, reason: g);
+          expect(['two sources', 'one source', 'general rule'], contains(weak), reason: g);
+          expect(j['sources'], isNotEmpty, reason: g);
+        }
+        if (j['borrowedFrom'] case final Map from) {
+          expect(set, isNot('latn'), reason: g);
+          expect(j['source'], contains('borrowed from Latin ${from['glyph']}'));
+        }
+        if (j['composedFrom'] case final Map parts) {
+          expect(weak, 'general rule', reason: g);
+          final base = refs[set]![parts['base']] ?? refs['latn']![parts['base']];
+          // The base letter's strokes come first (ı is a bare stem).
+          if (base != null) expect(refs[set]![g]!.strokes.length, greaterThanOrEqualTo(base.strokes.length), reason: g);
         }
       }
     }
@@ -145,7 +176,10 @@ void main() {
         final set = (e.key as String).split('.').first, g = e.value['glyph'] as String;
         final r = refs[set]?[g];
         if (r == null) continue;
-        expect(e.value['forms']['print']['accepted_pen_downs'], contains(r.strokes.length), reason: g);
+        // The fewest and the most pen-downs the sources accept.
+        final ok = (e.value['forms']['print']['accepted_pen_downs'] as List?)?.cast<int>();
+        if (ok == null) continue;
+        expect(r.strokes.length, inInclusiveRange(ok.reduce(math.min), ok.reduce(math.max)), reason: g);
       }
     });
 
@@ -223,12 +257,13 @@ void main() {
   const button = Key('practice-demo');
   const page = Size(1180, 820);
 
-  for (final (script, ready, unready, otherHand) in [
-    ('latn-en', 'b', 'f', 'latn-school'),
-    ('cyrl', 'в', 'ж', 'cyrl-cursive'),
+  // Every Latin and Russian letter has a demo now; Devanagari still has letters without.
+  for (final (script, ready, String? unready, otherHand) in [
+    ('latn-en', 'b', null, 'latn-school'),
+    ('cyrl', 'в', null, 'cyrl-cursive'),
     ('deva', 'क', 'ट', 'deva-hand'),
   ]) {
-    testWidgets('$script: a demo for $ready, none for $unready or another hand, none for the grader', (tester) async {
+    testWidgets('$script: a demo for $ready, none for ${unready ?? 'a letter without strokes'} or another hand, none for the grader', (tester) async {
       final spy = _Spy();
       final s = await testServices(
         grader: spy,
@@ -238,12 +273,14 @@ void main() {
       final p = (await pumpReal(tester, page, s)).practice as PracticeController;
       String id(String g) => s.itemsFor(script).firstWhere((i) => s.catalog.item(i.id)!.glyph == g).id;
 
-      p.present(card(script, unready, id(unready)));
-      await tester.pump(const Duration(milliseconds: 100));
-      expect(p.demo, isNull);
-      expect(find.byKey(button), findsNothing);
-      await tester.pump(const Duration(seconds: 1));
-      expect(find.byType(StrokeOrderDemo), findsNothing);
+      if (unready != null) {
+        p.present(card(script, unready, id(unready)));
+        await tester.pump(const Duration(milliseconds: 100));
+        expect(p.demo, isNull);
+        expect(find.byKey(button), findsNothing);
+        await tester.pump(const Duration(seconds: 1));
+        expect(find.byType(StrokeOrderDemo), findsNothing);
+      }
 
       p.present(card(script, ready, id(ready)));
       await tester.pump(const Duration(milliseconds: 100));
