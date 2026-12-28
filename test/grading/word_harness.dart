@@ -154,14 +154,15 @@ class WordBench {
 
 /// Correct words pass and wrong ones fail, over the app's own word list,
 /// font and frames of [script]: at least [accept] of the words written by
-/// natural hands, at most [wrong] of those one letter off.
-void testWords(String script, {required double accept, required double wrong, String? family, String? hand}) {
+/// natural hands, at most [wrong] of those one letter off. About [sample]
+/// words of the list are written.
+void testWords(String script, {required double accept, required double wrong, String? family, String? hand, int sample = 24}) {
   testWidgets('${hand ?? script} words: natural hands pass, a wrong letter fails', (tester) async {
     await tester.runAsync(() async {
       await loadScriptFonts();
       final catalog = await WordBench.loadCatalog();
       final b = WordBench(catalog, script, family: family, hand: hand);
-      final step = math.max(1, b.words.length ~/ 24);
+      final step = math.max(1, b.words.length ~/ sample);
       var ok = 0, n = 0, complete = 0, bad = 0, m = 0;
       final rejected = <String>[];
       for (var i = 0; i < b.words.length; i += step) {

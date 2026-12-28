@@ -1,6 +1,9 @@
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:escriba/app/adapters.dart';
+import 'package:escriba/app/script_info.dart';
+import 'package:escriba/content/catalog.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// The code points a TrueType font maps (cmap format 4).
@@ -27,6 +30,18 @@ Set<int> codePoints(String path) {
 }
 
 void main() {
+  test('every letter and practice word is in the model font of its script (else: tool/fonts/subset.sh)', () async {
+    final cat = await Catalog.load((f) => File('assets/content/$f').readAsString());
+    for (final script in ['cyrl', 'arab', 'hebr', 'deva', 'hang', 'jpan', 'hans', 'hant', 'latn-en', 'latn-es', 'latn-fr']) {
+      final name = '${ScriptInfo.of(script).styles.first.fontFamily}-Regular.ttf';
+      final font = codePoints([for (final d in ['script', 'ui']) 'assets/fonts/$d/$name'].firstWhere((p) => File(p).existsSync()));
+      final letters = learningItemsFor(cat, script);
+      final texts = [for (final l in letters) cat.item(l.id)?.glyph ?? '', for (final w in wordEntriesFor(cat, script, letters)) w.text];
+      final missing = {for (final t in texts) for (final c in t.runes) if (c != 0x20 && !font.contains(c)) String.fromCharCode(c)};
+      expect(missing, isEmpty, reason: script);
+    }
+  });
+
   test('the cursive fonts draw every letter of their script', () {
     final hebr = codePoints('assets/fonts/script/GveretLevin-Regular.ttf');
     expect([for (final c in 'אבגדהוזחטיכלמנסעפצקרשתךםןףץ'.runes) if (!hebr.contains(c)) String.fromCharCode(c)], isEmpty);

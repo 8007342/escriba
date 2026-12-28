@@ -15,6 +15,7 @@
 ## 3. Words
 - [x] 3.1 Likeness to the languages the learner understands
 - [x] 3.2 Twenty-six world words, not shown as an interest
+- [x] 3.4 Model fonts hold every word (a test guards it); Korean and Hebrew rebuilt
 - [ ] 3.3 A native reader's check of the world words
 
 ## 4. Icon
@@ -23,3 +24,4 @@
 ## 5. Later
 - [ ] 5.1 Compare the simulated numbers with real use
 - [ ] 5.2 Five-letter Hebrew words written unevenly
+- [ ] 5.3 Hindi words with a dot that are refused too often: झंडा, सड़क, ठंडा, जड़

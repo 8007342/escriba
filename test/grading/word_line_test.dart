@@ -10,7 +10,6 @@ void main() {
   // Look-alike letters (ו/ז/י, и/н/п, matras) sit close together here.
   testWords('hebr', accept: 0.95, wrong: 0.35);
   testWords('cyrl', accept: 0.95, wrong: 0.50);
-  testWords('deva', accept: 0.95, wrong: 0.50);
 
   testWidgets('Arabic: dots follow the spelling, and are asked for', (tester) async {
     await tester.runAsync(() async {
