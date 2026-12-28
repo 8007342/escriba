@@ -2,7 +2,7 @@
 
 Research for stroke-order demos of Hebrew (block print and everyday cursive) and Devanagari for Hindi, written on 2026-12-28. The same findings are in `ductus.json` as data; `words.md` covers words. Nobody who writes Hebrew or Hindi has reviewed this. It is evidence for a review sheet, not a replacement for the review.
 
-**In short.** Devanagari: 25 of 44 letters have two compared sources that agree (17 consonants, 8 vowels); the general rule rests on eight books. Hebrew: **no letter is ready** by the two-source rule. One Israeli school gives arrows for all 27 cursive letters, one unsourced open dataset gives all 27 block letters, and a second source exists for only four cursive letters.
+**In short.** Devanagari: 25 of 44 letters have two compared sources that agree (17 consonants, 8 vowels); the general rule rests on eight books. Hebrew cursive: **12 of 27 letters are ready** since a second full source was read (see "Second cursive source"). Hebrew block print: **none**; its only stroke order is one unsourced open dataset.
 
 ## 1. What this rests on
 
@@ -91,6 +91,19 @@ Source: `rosen-course`, read from a scan of its arrow table; `commons-etams` for
 | פ צ | 1 | Upper left → over the top → round, then inward (פ) or a second bow (צ, like a 3). | Low: one source. |
 | ע | 1 | From the upper right, down-left, then the loop. | Low: one source. |
 | ג ט ל מ ף ץ ש | 1 | The arrow could not be read with certainty (it sits beside the lower part of the letter). | **Hold.** |
+
+### Second cursive source (added later on 2026-12-28)
+
+`abzug-cursive`: C. Abzug, James Madison University, numbered arrows for all 27 letters. Another session read it from page images; the notes are in `../fetched/abzug-hebrew-cursive-alef-bet.md`. It replaces the confidence column above where they differ. Its numbers count movements, so pen lifts still rest on `rosen-course`.
+
+| Result | Letters |
+|---|---|
+| **Ready:** same start, direction and order of parts | א ה ח ת ק ר כ ו י ן נ פ |
+| Conflict: ס runs anticlockwise here, clockwise in `rosen-course`; ע starts at the top left here, at the upper right there | ס ע |
+| Not settled: a path is unclear in this source, or the shape differs | ב ד ז ך ם צ |
+| One source only, because the `rosen-course` arrow could not be read | ג ט ל מ ף ץ ש |
+
+The same author's block-letter slides show shapes only, with no order, so block print gains nothing.
 
 ## 3. What adults in Israel write, and what to teach
 

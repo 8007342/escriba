@@ -139,6 +139,15 @@ Notes:
 4. The exact day in April 2027 for the iOS 27 SDK rule.
 5. The seller-name rule for the kind of membership the owner holds.
 
+**Checked for us on 2026-12-28** by another session that could open Apple's pages (its summary, not our own reading):
+
+- Guidelines, last updated 2026-10-16. 4.2 asks for features beyond a repackaged website; 5.2 allows only content you created or licensed; "For Kids" wording is reserved for the Kids Category.
+- An individual member's personal legal name is shown as the seller. No alias.
+- The Standard EULA bans redistribution, sublicensing and derivative works, which conflicts with GPL-3.0 and CC BY-SA. This makes the custom licence in `licensing.md` necessary, not optional.
+- Uploads need Xcode 26 and the 26 SDKs since 2026-04-28.
+
+Still open: points 3 and 4, the Usage Rules, and 2.1, 2.3 and 5.1.1.
+
 ## 13. Costs on the Apple side
 
 | Item | Cost |

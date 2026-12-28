@@ -1,1479 +1,3481 @@
 {
- "meta": {
-  "title": "Hebrew (block print and everyday cursive) and Devanagari (Hindi) ductus (research draft, not reviewed by a writer of Hebrew or Hindi)",
-  "date": "2026-12-28",
-  "box": "Ink box of the glyph. x runs 0 (left) to 1 (right), y runs 0 (top) to 1 (bottom).",
-  "waypoints": "Given only for Hebrew block print: rough, drafted by hand from the descriptions, to be snapped to the centreline of Noto Sans Hebrew. Empty everywhere else: Hebrew cursive has no model font yet, and the Devanagari shapes must be placed on Noto Sans Devanagari first (as templates.json did for Amiri). No coordinate is copied from a dataset.",
-  "pen_downs": "Number of strokes listed. For Devanagari the sources split the same letter differently (see ductus.md section 5), so the list is the order of parts, not a count to judge.",
-  "kinds": {"body": "distinctive part of the letter", "upright": "the full-height vertical of a Devanagari letter", "headline": "shirorekha, the top line", "mark": "dot, vowel sign, nukta or other small sign", "late": "second stroke of a Hebrew letter written after the main one"},
-  "forms": {"block": "Hebrew square print as written by hand (ktav dfus)", "cursive": "Hebrew everyday handwriting (ktav yad); the same letter as block, an allograph", "isolated": "a Devanagari letter on its own, with its headline"},
-  "ready": "true only when the order and direction were compared in two independent sources and agree. Everything else must not get a demo yet.",
-  "word_order": {"hebr": "Letter by letter, right to left; nothing is left for the end of the word.", "deva": "Syllable by syllable, left to right. Inside a syllable: parts under the headline left to right, then signs below and above, then the headline (mcgregor, lambert). Default for learners: headline per syllable (snell-script, mcgregor); variant: one headline per word after all letters (fsi-hindi, and snell-script for fluent writers). Both are legitimate; see words.md."},
-  "confidence": {"high": "two independent sources compared stroke by stroke, and they agree", "medium": "one source with a diagram, plus a second source that agrees only on count, on direction of the parts, or by a general rule", "low": "one source only, or sources conflict, or the diagram could not be read with certainty"}
- },
- "sources": [
-  {"id": "snell-script", "title": "R. Snell, Beginner's Hindi Script (Teach Yourself, Hodder 2000): stage-by-stage drawings of every consonant and vowel, and rules for words. Read as page scans at 1000 px; first stages are small.", "url": "https://archive.org/details/beginners-hindi-script-by-snell-rupert", "licence": "All rights reserved. Read as a source, nothing copied."},
-  {"id": "fsi-hindi", "title": "J. W. Stone, An Introduction to Written Hindi: A Programmed Course in the Devanagari Script (Foreign Service Institute, 1965; ERIC ED012900). OCR text read in full; its numbered diagrams did not survive OCR.", "url": "https://archive.org/details/micro_IA41153615_0012", "licence": "Work of the US government. Read as a source, nothing copied."},
-  {"id": "commons-jackpotte", "title": "Wikimedia Commons, Category 'Devanagari stroke order (GIF)': animations by user JackPotte. 22 of about 43 files opened and their frames inspected; the rest were refused by the server (too many requests).", "url": "https://commons.wikimedia.org/wiki/Category:Devanagari_stroke_order_(GIF)", "licence": "CC BY-SA 3.0 (per file, checked through the Commons API)"},
-  {"id": "commons-opiaterein", "title": "Wikimedia Commons, 'Deva-क-order.gif' and 5 more by user Opiaterein. Two opened (क, घ).", "url": "https://commons.wikimedia.org/wiki/File:Deva-%E0%A4%95-order.gif", "licence": "CC BY 3.0 (checked through the Commons API)"},
-  {"id": "lambert", "title": "H. M. Lambert, Introduction to the Devanagari Script (Oxford University Press, 1953). OCR text read; calligraphy figures not opened.", "url": "https://archive.org/details/in.gov.ignca.3374", "licence": "All rights reserved. Read as a source, nothing copied."},
-  {"id": "mcgregor", "title": "R. S. McGregor, Outline of Hindi Grammar (Oxford University Press). Full text.", "url": "https://archive.org/details/OutlineOfHindiGrammar", "licence": "All rights reserved. Read as a source, nothing copied."},
-  {"id": "snell-hindi", "title": "R. Snell and S. Weightman, Teach Yourself Hindi. Full text.", "url": "https://archive.org/details/TeachYourselfHindiCompleteRupertSnell", "licence": "All rights reserved. Read as a source, nothing copied."},
-  {"id": "goldman", "title": "R. P. Goldman and S. J. Sutherland Goldman, Devavanipravesika: An Introduction to the Sanskrit Language, 3rd ed. Full text.", "url": "https://archive.org/details/devavanipravesika-ocr", "licence": "All rights reserved. Read as a source, nothing copied."},
-  {"id": "coulson", "title": "M. Coulson, Teach Yourself Sanskrit. Full text.", "url": "https://archive.org/details/TeachYourselfSanskrit", "licence": "All rights reserved. Read as a source, nothing copied."},
-  {"id": "perry", "title": "E. D. Perry, A Sanskrit Primer (1885), section 20. Full text.", "url": "https://archive.org/details/sanskritprimerba00perruoft", "licence": "Public domain by age."},
-  {"id": "shapiro", "title": "M. C. Shapiro, A Primer of Modern Standard Hindi (Motilal Banarsidass). Full text.", "url": "https://archive.org/details/OtJv_a-primer-of-modern-standard-hindi-by-michael-c-shapiro-motilal-banarasidas", "licence": "All rights reserved. Read as a source, nothing copied."},
-  {"id": "is16500", "title": "Bureau of Indian Standards, IS 16500:2012, Devanagari Script and Hindi Spellings (the Central Hindi Directorate standard). OCR text, Hindi.", "url": "https://archive.org/details/gov.in.is.16500.h.2012", "licence": "Indian Standard. Read as a source, nothing copied."},
-  {"id": "rosen-course", "title": "Rosen School of Hebrew, Curso de Hebreo (course book in Spanish): table 'Como escribir las letras' with numbered arrows for all 27 cursive letters. Page scan read.", "url": "https://archive.org/details/443631957-curso-de-hebreo-instituto-rosen-pdf", "licence": "All rights reserved; uploaded to archive.org by a third party. Read as a source, nothing copied."},
-  {"id": "commons-etams", "title": "Wikimedia Commons, 'Aleph / Bet / He / Tav stroke order.png': cursive letters with two coloured arrows each, by Wikibooks user Etams after handwriting samples by Dan Pelleg; made for the English Wikibooks Hebrew course. The files do not say which colour is first.", "url": "https://commons.wikimedia.org/wiki/File:Aleph_stroke_order.png", "licence": "Public domain (PD-user, checked through the Commons API)"},
-  {"id": "motizzle-hebrew", "title": "M. Sorkin, how-to-write-letters, docs/data/hebrew.json: ordered strokes with direction for the 27 printed letters, drawn for a children's tablet app. It names no source for the order. Measured for this research (start, end, count).", "url": "https://github.com/motizzle/how-to-write-letters", "licence": "MIT (LICENSE file read). Nothing copied."},
-  {"id": "fsi-hebrew", "title": "J. A. Reif and H. Levinson, Hebrew Basic Course (Foreign Service Institute, 1965), Reader: the alphabet and the letters not to confuse. Full text.", "url": "https://archive.org/details/micro_IA41153612_0002", "licence": "Work of the US government. Read as a source, nothing copied."},
-  {"id": "routledge-etzion", "title": "G. Etzion, The Routledge Introductory Course in Modern Hebrew, 2nd ed.: print and cursive. Full text; its handwriting tutorial is online and was not opened.", "url": "https://archive.org/details/the-routledge-introductory-course-in-modern-hebrew-second-edition-giore-etzion-dick-beutick", "licence": "All rights reserved. Read as a source, nothing copied."},
-  {"id": "wiki-he-cursive", "title": "Hebrew Wikipedia, article on Hebrew handwriting (ktav ivri rahut); English Wikipedia, 'Cursive Hebrew'. Full text.", "url": "https://he.wikipedia.org/wiki/%D7%9B%D7%AA%D7%91_%D7%A2%D7%91%D7%A8%D7%99_%D7%A8%D7%94%D7%95%D7%98", "licence": "CC BY-SA 4.0"},
-  {"id": "background", "title": "The researcher's background knowledge, not checked against an opened source", "url": "", "licence": ""}
- ],
- "rules": {
-  "hebr": [
-   {"rule": "Letters are never joined, in block or in cursive.", "sources": ["routledge-etzion", "rosen-course"]},
-   {"rule": "A roofed letter starts at its upper left, runs right along the top and comes down the right side, although the line of writing runs right to left.", "sources": ["rosen-course", "motizzle-hebrew", "commons-etams"]},
-   {"rule": "Strokes run downward; no letter in either source starts at the bottom except block mem as recorded.", "sources": ["rosen-course", "motizzle-hebrew"]},
-   {"rule": "Almost every cursive letter is one pen movement.", "sources": ["wiki-he-cursive", "rosen-course"]}
+  "meta": {
+    "title": "Hebrew (block print and everyday cursive) and Devanagari (Hindi) ductus (research draft, not reviewed by a writer of Hebrew or Hindi)",
+    "date": "2026-12-28",
+    "box": "Ink box of the glyph. x runs 0 (left) to 1 (right), y runs 0 (top) to 1 (bottom).",
+    "waypoints": "Given only for Hebrew block print: rough, drafted by hand from the descriptions, to be snapped to the centreline of Noto Sans Hebrew. Empty everywhere else: Hebrew cursive has no model font yet, and the Devanagari shapes must be placed on Noto Sans Devanagari first (as templates.json did for Amiri). No coordinate is copied from a dataset.",
+    "pen_downs": "Number of strokes listed. For Devanagari the sources split the same letter differently (see ductus.md section 5), so the list is the order of parts, not a count to judge.",
+    "kinds": {
+      "body": "distinctive part of the letter",
+      "upright": "the full-height vertical of a Devanagari letter",
+      "headline": "shirorekha, the top line",
+      "mark": "dot, vowel sign, nukta or other small sign",
+      "late": "second stroke of a Hebrew letter written after the main one"
+    },
+    "forms": {
+      "block": "Hebrew square print as written by hand (ktav dfus)",
+      "cursive": "Hebrew everyday handwriting (ktav yad); the same letter as block, an allograph",
+      "isolated": "a Devanagari letter on its own, with its headline"
+    },
+    "ready": "true only when the order and direction were compared in two independent sources and agree. Everything else must not get a demo yet.",
+    "word_order": {
+      "hebr": "Letter by letter, right to left; nothing is left for the end of the word.",
+      "deva": "Syllable by syllable, left to right. Inside a syllable: parts under the headline left to right, then signs below and above, then the headline (mcgregor, lambert). Default for learners: headline per syllable (snell-script, mcgregor); variant: one headline per word after all letters (fsi-hindi, and snell-script for fluent writers). Both are legitimate; see words.md."
+    },
+    "confidence": {
+      "high": "two independent sources compared stroke by stroke, and they agree",
+      "medium": "one source with a diagram, plus a second source that agrees only on count, on direction of the parts, or by a general rule",
+      "low": "one source only, or sources conflict, or the diagram could not be read with certainty"
+    }
+  },
+  "sources": [
+    {
+      "id": "snell-script",
+      "title": "R. Snell, Beginner's Hindi Script (Teach Yourself, Hodder 2000): stage-by-stage drawings of every consonant and vowel, and rules for words. Read as page scans at 1000 px; first stages are small.",
+      "url": "https://archive.org/details/beginners-hindi-script-by-snell-rupert",
+      "licence": "All rights reserved. Read as a source, nothing copied."
+    },
+    {
+      "id": "fsi-hindi",
+      "title": "J. W. Stone, An Introduction to Written Hindi: A Programmed Course in the Devanagari Script (Foreign Service Institute, 1965; ERIC ED012900). OCR text read in full; its numbered diagrams did not survive OCR.",
+      "url": "https://archive.org/details/micro_IA41153615_0012",
+      "licence": "Work of the US government. Read as a source, nothing copied."
+    },
+    {
+      "id": "commons-jackpotte",
+      "title": "Wikimedia Commons, Category 'Devanagari stroke order (GIF)': animations by user JackPotte. 22 of about 43 files opened and their frames inspected; the rest were refused by the server (too many requests).",
+      "url": "https://commons.wikimedia.org/wiki/Category:Devanagari_stroke_order_(GIF)",
+      "licence": "CC BY-SA 3.0 (per file, checked through the Commons API)"
+    },
+    {
+      "id": "commons-opiaterein",
+      "title": "Wikimedia Commons, 'Deva-क-order.gif' and 5 more by user Opiaterein. Two opened (क, घ).",
+      "url": "https://commons.wikimedia.org/wiki/File:Deva-%E0%A4%95-order.gif",
+      "licence": "CC BY 3.0 (checked through the Commons API)"
+    },
+    {
+      "id": "lambert",
+      "title": "H. M. Lambert, Introduction to the Devanagari Script (Oxford University Press, 1953). OCR text read; calligraphy figures not opened.",
+      "url": "https://archive.org/details/in.gov.ignca.3374",
+      "licence": "All rights reserved. Read as a source, nothing copied."
+    },
+    {
+      "id": "mcgregor",
+      "title": "R. S. McGregor, Outline of Hindi Grammar (Oxford University Press). Full text.",
+      "url": "https://archive.org/details/OutlineOfHindiGrammar",
+      "licence": "All rights reserved. Read as a source, nothing copied."
+    },
+    {
+      "id": "snell-hindi",
+      "title": "R. Snell and S. Weightman, Teach Yourself Hindi. Full text.",
+      "url": "https://archive.org/details/TeachYourselfHindiCompleteRupertSnell",
+      "licence": "All rights reserved. Read as a source, nothing copied."
+    },
+    {
+      "id": "goldman",
+      "title": "R. P. Goldman and S. J. Sutherland Goldman, Devavanipravesika: An Introduction to the Sanskrit Language, 3rd ed. Full text.",
+      "url": "https://archive.org/details/devavanipravesika-ocr",
+      "licence": "All rights reserved. Read as a source, nothing copied."
+    },
+    {
+      "id": "coulson",
+      "title": "M. Coulson, Teach Yourself Sanskrit. Full text.",
+      "url": "https://archive.org/details/TeachYourselfSanskrit",
+      "licence": "All rights reserved. Read as a source, nothing copied."
+    },
+    {
+      "id": "perry",
+      "title": "E. D. Perry, A Sanskrit Primer (1885), section 20. Full text.",
+      "url": "https://archive.org/details/sanskritprimerba00perruoft",
+      "licence": "Public domain by age."
+    },
+    {
+      "id": "shapiro",
+      "title": "M. C. Shapiro, A Primer of Modern Standard Hindi (Motilal Banarsidass). Full text.",
+      "url": "https://archive.org/details/OtJv_a-primer-of-modern-standard-hindi-by-michael-c-shapiro-motilal-banarasidas",
+      "licence": "All rights reserved. Read as a source, nothing copied."
+    },
+    {
+      "id": "is16500",
+      "title": "Bureau of Indian Standards, IS 16500:2012, Devanagari Script and Hindi Spellings (the Central Hindi Directorate standard). OCR text, Hindi.",
+      "url": "https://archive.org/details/gov.in.is.16500.h.2012",
+      "licence": "Indian Standard. Read as a source, nothing copied."
+    },
+    {
+      "id": "rosen-course",
+      "title": "Rosen School of Hebrew, Curso de Hebreo (course book in Spanish): table 'Como escribir las letras' with numbered arrows for all 27 cursive letters. Page scan read.",
+      "url": "https://archive.org/details/443631957-curso-de-hebreo-instituto-rosen-pdf",
+      "licence": "All rights reserved; uploaded to archive.org by a third party. Read as a source, nothing copied."
+    },
+    {
+      "id": "commons-etams",
+      "title": "Wikimedia Commons, 'Aleph / Bet / He / Tav stroke order.png': cursive letters with two coloured arrows each, by Wikibooks user Etams after handwriting samples by Dan Pelleg; made for the English Wikibooks Hebrew course. The files do not say which colour is first.",
+      "url": "https://commons.wikimedia.org/wiki/File:Aleph_stroke_order.png",
+      "licence": "Public domain (PD-user, checked through the Commons API)"
+    },
+    {
+      "id": "motizzle-hebrew",
+      "title": "M. Sorkin, how-to-write-letters, docs/data/hebrew.json: ordered strokes with direction for the 27 printed letters, drawn for a children's tablet app. It names no source for the order. Measured for this research (start, end, count).",
+      "url": "https://github.com/motizzle/how-to-write-letters",
+      "licence": "MIT (LICENSE file read). Nothing copied."
+    },
+    {
+      "id": "fsi-hebrew",
+      "title": "J. A. Reif and H. Levinson, Hebrew Basic Course (Foreign Service Institute, 1965), Reader: the alphabet and the letters not to confuse. Full text.",
+      "url": "https://archive.org/details/micro_IA41153612_0002",
+      "licence": "Work of the US government. Read as a source, nothing copied."
+    },
+    {
+      "id": "routledge-etzion",
+      "title": "G. Etzion, The Routledge Introductory Course in Modern Hebrew, 2nd ed.: print and cursive. Full text; its handwriting tutorial is online and was not opened.",
+      "url": "https://archive.org/details/the-routledge-introductory-course-in-modern-hebrew-second-edition-giore-etzion-dick-beutick",
+      "licence": "All rights reserved. Read as a source, nothing copied."
+    },
+    {
+      "id": "wiki-he-cursive",
+      "title": "Hebrew Wikipedia, article on Hebrew handwriting (ktav ivri rahut); English Wikipedia, 'Cursive Hebrew'. Full text.",
+      "url": "https://he.wikipedia.org/wiki/%D7%9B%D7%AA%D7%91_%D7%A2%D7%91%D7%A8%D7%99_%D7%A8%D7%94%D7%95%D7%98",
+      "licence": "CC BY-SA 4.0"
+    },
+    {
+      "id": "background",
+      "title": "The researcher's background knowledge, not checked against an opened source",
+      "url": "",
+      "licence": ""
+    },
+    {
+      "id": "abzug-cursive",
+      "title": "C. Abzug, CURSIVE Aleph-Bet: Instructions for Writing (James Madison University): numbered arrows for all 27 cursive letters. Read by another session from page images; see docs/research/fetched/abzug-hebrew-cursive-alef-bet.md. Its numbers are movements, not pen lifts.",
+      "url": "https://users.cs.jmu.edu/abzugcx/public/Biblical-Hebrew/CURSIVE-Aleph-Bet-Instructions-for-Writing.pdf",
+      "licence": "All rights reserved. Read as a source, nothing copied."
+    }
   ],
-  "deva": [
-   {"rule": "Distinctive part first, working left to right; then the upright; the headline last.", "sources": ["lambert", "goldman", "coulson", "perry", "snell-script", "snell-hindi", "fsi-hindi", "mcgregor"]},
-   {"rule": "The upright is drawn from the top down (fsi-hindi, lambert); the headline runs left to right for a right-handed writer (coulson).", "sources": ["fsi-hindi", "lambert", "coulson"], "variants": ["With a broad nib a right-handed writer draws the upright upward (coulson).", "The headline first and the upright after it without lifting the pen (perry: 'often')."]},
-   {"rule": "The gap in the headline of ध भ (and थ, झ) is part of the letter.", "sources": ["snell-script", "fsi-hindi"]},
-   {"rule": "Signs below and above come after the body.", "sources": ["mcgregor", "lambert", "fsi-hindi"], "variants": ["Before the headline (mcgregor, lambert).", "After the letter's own headline (stage drawings in snell-script and commons-jackpotte for ई ऐ ओ औ)."]}
-  ]
- },
- "letters": {
-  "hebr.alef": {
-   "glyph": "א",
-   "allographs": ["block", "cursive"],
-   "forms": {
-    "block": {
-     "pen_downs": 3,
-     "strokes": [
-      {"kind": "body", "waypoints": [[0.1,0],[0.9,1]], "words": "long diagonal: upper left -> lower right"},
-      {"kind": "late", "waypoints": [[0.9,0],[0.75,0.35],[0.55,0.45]], "words": "upper right arm: top right -> down-left to the diagonal"},
-      {"kind": "late", "waypoints": [[0.4,0.5],[0.15,0.65],[0.1,1]], "words": "lower left leg: from the diagonal -> down to the bottom left"}
-     ],
-     "confidence": "low",
-     "ready": false,
-     "sources": ["motizzle-hebrew"]
+  "rules": {
+    "hebr": [
+      {
+        "rule": "Letters are never joined, in block or in cursive.",
+        "sources": [
+          "routledge-etzion",
+          "rosen-course"
+        ]
+      },
+      {
+        "rule": "A roofed letter starts at its upper left, runs right along the top and comes down the right side, although the line of writing runs right to left.",
+        "sources": [
+          "rosen-course",
+          "motizzle-hebrew",
+          "commons-etams"
+        ]
+      },
+      {
+        "rule": "Strokes run downward; no letter in either source starts at the bottom except block mem as recorded.",
+        "sources": [
+          "rosen-course",
+          "motizzle-hebrew"
+        ]
+      },
+      {
+        "rule": "Almost every cursive letter is one pen movement.",
+        "sources": [
+          "wiki-he-cursive",
+          "rosen-course"
+        ]
+      }
+    ],
+    "deva": [
+      {
+        "rule": "Distinctive part first, working left to right; then the upright; the headline last.",
+        "sources": [
+          "lambert",
+          "goldman",
+          "coulson",
+          "perry",
+          "snell-script",
+          "snell-hindi",
+          "fsi-hindi",
+          "mcgregor"
+        ]
+      },
+      {
+        "rule": "The upright is drawn from the top down (fsi-hindi, lambert); the headline runs left to right for a right-handed writer (coulson).",
+        "sources": [
+          "fsi-hindi",
+          "lambert",
+          "coulson"
+        ],
+        "variants": [
+          "With a broad nib a right-handed writer draws the upright upward (coulson).",
+          "The headline first and the upright after it without lifting the pen (perry: 'often')."
+        ]
+      },
+      {
+        "rule": "The gap in the headline of ध भ (and थ, झ) is part of the letter.",
+        "sources": [
+          "snell-script",
+          "fsi-hindi"
+        ]
+      },
+      {
+        "rule": "Signs below and above come after the body.",
+        "sources": [
+          "mcgregor",
+          "lambert",
+          "fsi-hindi"
+        ],
+        "variants": [
+          "Before the headline (mcgregor, lambert).",
+          "After the letter's own headline (stage drawings in snell-script and commons-jackpotte for ई ऐ ओ औ)."
+        ]
+      }
+    ]
+  },
+  "letters": [
+    {
+      "glyph": "א",
+      "allographs": [
+        "block",
+        "cursive"
+      ],
+      "forms": {
+        "block": {
+          "pen_downs": 3,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [
+                [
+                  0.1,
+                  0
+                ],
+                [
+                  0.9,
+                  1
+                ]
+              ],
+              "words": "long diagonal: upper left -> lower right"
+            },
+            {
+              "kind": "late",
+              "waypoints": [
+                [
+                  0.9,
+                  0
+                ],
+                [
+                  0.75,
+                  0.35
+                ],
+                [
+                  0.55,
+                  0.45
+                ]
+              ],
+              "words": "upper right arm: top right -> down-left to the diagonal"
+            },
+            {
+              "kind": "late",
+              "waypoints": [
+                [
+                  0.4,
+                  0.5
+                ],
+                [
+                  0.15,
+                  0.65
+                ],
+                [
+                  0.1,
+                  1
+                ]
+              ],
+              "words": "lower left leg: from the diagonal -> down to the bottom left"
+            }
+          ],
+          "confidence": "low",
+          "ready": false,
+          "sources": [
+            "motizzle-hebrew"
+          ]
+        },
+        "cursive": {
+          "pen_downs": 2,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "right part first: a c-shaped curve from its top, round to the left and out to the lower right"
+            },
+            {
+              "kind": "late",
+              "waypoints": [],
+              "words": "left part: a straight slanted stroke, top -> bottom"
+            }
+          ],
+          "confidence": "high",
+          "ready": true,
+          "note": "Both sources draw the same two parts in the same directions. rosen-course numbers the curve 1 and the straight stroke 2; commons-etams uses two colours without saying which is first.",
+          "sources": [
+            "abzug-cursive",
+            "commons-etams",
+            "rosen-course"
+          ]
+        }
+      }
     },
-    "cursive": {
-     "pen_downs": 2,
-     "strokes": [
-      {"kind": "body", "waypoints": [], "words": "right part first: a c-shaped curve from its top, round to the left and out to the lower right"},
-      {"kind": "late", "waypoints": [], "words": "left part: a straight slanted stroke, top -> bottom"}
-     ],
-     "confidence": "medium",
-     "ready": false,
-     "note": "Both sources draw the same two parts in the same directions. rosen-course numbers the curve 1 and the straight stroke 2; commons-etams uses two colours without saying which is first.",
-     "sources": ["rosen-course", "commons-etams"]
-    }
-   }
-  },
-  "hebr.bet": {
-   "glyph": "ב",
-   "allographs": ["block", "cursive"],
-   "forms": {
-    "block": {
-     "pen_downs": 2,
-     "strokes": [
-      {"kind": "body", "waypoints": [[0.05,0.05],[0.7,0.05],[0.75,0.9]], "words": "upper left -> right along the top -> down the right side"},
-      {"kind": "late", "waypoints": [[1,0.95],[0,0.95]], "words": "base: right end -> left end"}
-     ],
-     "confidence": "low",
-     "ready": false,
-     "sources": ["motizzle-hebrew"]
+    {
+      "glyph": "ב",
+      "allographs": [
+        "block",
+        "cursive"
+      ],
+      "forms": {
+        "block": {
+          "pen_downs": 2,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [
+                [
+                  0.05,
+                  0.05
+                ],
+                [
+                  0.7,
+                  0.05
+                ],
+                [
+                  0.75,
+                  0.9
+                ]
+              ],
+              "words": "upper left -> right along the top -> down the right side"
+            },
+            {
+              "kind": "late",
+              "waypoints": [
+                [
+                  1,
+                  0.95
+                ],
+                [
+                  0,
+                  0.95
+                ]
+              ],
+              "words": "base: right end -> left end"
+            }
+          ],
+          "confidence": "low",
+          "ready": false,
+          "sources": [
+            "motizzle-hebrew"
+          ]
+        },
+        "cursive": {
+          "pen_downs": 1,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "upper left -> over the top to the right -> down and round -> base out to the left, one stroke"
+            }
+          ],
+          "confidence": "medium",
+          "ready": false,
+          "note": "Same path and direction in both sources.",
+          "sources": [
+            "abzug-cursive",
+            "commons-etams",
+            "rosen-course"
+          ]
+        }
+      }
     },
-    "cursive": {
-     "pen_downs": 1,
-     "strokes": [
-      {"kind": "body", "waypoints": [], "words": "upper left -> over the top to the right -> down and round -> base out to the left, one stroke"}
-     ],
-     "confidence": "medium",
-     "ready": false,
-     "note": "Same path and direction in both sources.",
-     "sources": ["rosen-course", "commons-etams"]
-    }
-   }
-  },
-  "hebr.gimel": {
-   "glyph": "ג",
-   "allographs": ["block", "cursive"],
-   "forms": {
-    "block": {
-     "pen_downs": 2,
-     "strokes": [
-      {"kind": "body", "waypoints": [[0.2,0.05],[0.55,0.1],[0.7,1]], "words": "top left -> short roof -> down the right side to the bottom"},
-      {"kind": "late", "waypoints": [[0.6,0.75],[0.35,0.85],[0.05,1]], "words": "foot: from the stem low down -> down-left"}
-     ],
-     "confidence": "low",
-     "ready": false,
-     "sources": ["motizzle-hebrew"]
+    {
+      "glyph": "ג",
+      "allographs": [
+        "block",
+        "cursive"
+      ],
+      "forms": {
+        "block": {
+          "pen_downs": 2,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [
+                [
+                  0.2,
+                  0.05
+                ],
+                [
+                  0.55,
+                  0.1
+                ],
+                [
+                  0.7,
+                  1
+                ]
+              ],
+              "words": "top left -> short roof -> down the right side to the bottom"
+            },
+            {
+              "kind": "late",
+              "waypoints": [
+                [
+                  0.6,
+                  0.75
+                ],
+                [
+                  0.35,
+                  0.85
+                ],
+                [
+                  0.05,
+                  1
+                ]
+              ],
+              "words": "foot: from the stem low down -> down-left"
+            }
+          ],
+          "confidence": "low",
+          "ready": false,
+          "sources": [
+            "motizzle-hebrew"
+          ]
+        },
+        "cursive": {
+          "pen_downs": 1,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "from the top -> down -> the foot curls to the left at the bottom, one stroke"
+            }
+          ],
+          "confidence": "low",
+          "ready": false,
+          "note": "The arrow in the table is on the left of the letter and curves downward; the exact start was hard to read.",
+          "sources": [
+            "abzug-cursive",
+            "rosen-course"
+          ]
+        }
+      }
     },
-    "cursive": {
-     "pen_downs": 1,
-     "strokes": [
-      {"kind": "body", "waypoints": [], "words": "from the top -> down -> the foot curls to the left at the bottom, one stroke"}
-     ],
-     "confidence": "low",
-     "ready": false,
-     "note": "The arrow in the table is on the left of the letter and curves downward; the exact start was hard to read.",
-     "sources": ["rosen-course"]
-    }
-   }
-  },
-  "hebr.dalet": {
-   "glyph": "ד",
-   "allographs": ["block", "cursive"],
-   "forms": {
-    "block": {
-     "pen_downs": 2,
-     "strokes": [
-      {"kind": "body", "waypoints": [[0,0.05],[1,0.05]], "words": "roof: left -> right"},
-      {"kind": "late", "waypoints": [[0.75,0.05],[0.75,1]], "words": "stem: top -> bottom, set in from the right end"}
-     ],
-     "confidence": "low",
-     "ready": false,
-     "sources": ["motizzle-hebrew"]
+    {
+      "glyph": "ד",
+      "allographs": [
+        "block",
+        "cursive"
+      ],
+      "forms": {
+        "block": {
+          "pen_downs": 2,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [
+                [
+                  0,
+                  0.05
+                ],
+                [
+                  1,
+                  0.05
+                ]
+              ],
+              "words": "roof: left -> right"
+            },
+            {
+              "kind": "late",
+              "waypoints": [
+                [
+                  0.75,
+                  0.05
+                ],
+                [
+                  0.75,
+                  1
+                ]
+              ],
+              "words": "stem: top -> bottom, set in from the right end"
+            }
+          ],
+          "confidence": "low",
+          "ready": false,
+          "sources": [
+            "motizzle-hebrew"
+          ]
+        },
+        "cursive": {
+          "pen_downs": 1,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "upper left -> over the top to the right -> down, one stroke"
+            }
+          ],
+          "confidence": "low",
+          "ready": false,
+          "sources": [
+            "abzug-cursive",
+            "rosen-course"
+          ]
+        }
+      }
     },
-    "cursive": {
-     "pen_downs": 1,
-     "strokes": [
-      {"kind": "body", "waypoints": [], "words": "upper left -> over the top to the right -> down, one stroke"}
-     ],
-     "confidence": "low",
-     "ready": false,
-     "sources": ["rosen-course"]
-    }
-   }
-  },
-  "hebr.he": {
-   "glyph": "ה",
-   "allographs": ["block", "cursive"],
-   "forms": {
-    "block": {
-     "pen_downs": 2,
-     "strokes": [
-      {"kind": "body", "waypoints": [[0,0.05],[0.85,0.05],[0.9,1]], "words": "upper left -> right along the top -> down the right side"},
-      {"kind": "late", "waypoints": [[0.1,0.4],[0.1,1]], "words": "left leg, not touching the roof: top -> bottom"}
-     ],
-     "confidence": "low",
-     "ready": false,
-     "sources": ["motizzle-hebrew"]
+    {
+      "glyph": "ה",
+      "allographs": [
+        "block",
+        "cursive"
+      ],
+      "forms": {
+        "block": {
+          "pen_downs": 2,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [
+                [
+                  0,
+                  0.05
+                ],
+                [
+                  0.85,
+                  0.05
+                ],
+                [
+                  0.9,
+                  1
+                ]
+              ],
+              "words": "upper left -> right along the top -> down the right side"
+            },
+            {
+              "kind": "late",
+              "waypoints": [
+                [
+                  0.1,
+                  0.4
+                ],
+                [
+                  0.1,
+                  1
+                ]
+              ],
+              "words": "left leg, not touching the roof: top -> bottom"
+            }
+          ],
+          "confidence": "low",
+          "ready": false,
+          "sources": [
+            "motizzle-hebrew"
+          ]
+        },
+        "cursive": {
+          "pen_downs": 2,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "arch: upper left -> over the top -> down the right side"
+            },
+            {
+              "kind": "late",
+              "waypoints": [],
+              "words": "short left stroke inside, not touching the arch, downward"
+            }
+          ],
+          "confidence": "high",
+          "ready": true,
+          "note": "Same two parts and directions in both sources; rosen-course numbers the arch 1.",
+          "sources": [
+            "abzug-cursive",
+            "commons-etams",
+            "rosen-course"
+          ]
+        }
+      }
     },
-    "cursive": {
-     "pen_downs": 2,
-     "strokes": [
-      {"kind": "body", "waypoints": [], "words": "arch: upper left -> over the top -> down the right side"},
-      {"kind": "late", "waypoints": [], "words": "short left stroke inside, not touching the arch, downward"}
-     ],
-     "confidence": "medium",
-     "ready": false,
-     "note": "Same two parts and directions in both sources; rosen-course numbers the arch 1.",
-     "sources": ["rosen-course", "commons-etams"]
-    }
-   }
-  },
-  "hebr.vav": {
-   "glyph": "ו",
-   "allographs": ["block", "cursive"],
-   "forms": {
-    "block": {
-     "pen_downs": 1,
-     "strokes": [
-      {"kind": "body", "waypoints": [[0.5,0],[0.55,1]], "words": "top -> straight down"}
-     ],
-     "confidence": "low",
-     "ready": false,
-     "sources": ["motizzle-hebrew"]
+    {
+      "glyph": "ו",
+      "allographs": [
+        "block",
+        "cursive"
+      ],
+      "forms": {
+        "block": {
+          "pen_downs": 1,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [
+                [
+                  0.5,
+                  0
+                ],
+                [
+                  0.55,
+                  1
+                ]
+              ],
+              "words": "top -> straight down"
+            }
+          ],
+          "confidence": "low",
+          "ready": false,
+          "sources": [
+            "motizzle-hebrew"
+          ]
+        },
+        "cursive": {
+          "pen_downs": 1,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "top -> straight down"
+            }
+          ],
+          "confidence": "high",
+          "ready": true,
+          "sources": [
+            "abzug-cursive",
+            "rosen-course"
+          ]
+        }
+      }
     },
-    "cursive": {
-     "pen_downs": 1,
-     "strokes": [
-      {"kind": "body", "waypoints": [], "words": "top -> straight down"}
-     ],
-     "confidence": "low",
-     "ready": false,
-     "sources": ["rosen-course"]
-    }
-   }
-  },
-  "hebr.zayin": {
-   "glyph": "ז",
-   "allographs": ["block", "cursive"],
-   "forms": {
-    "block": {
-     "pen_downs": 2,
-     "strokes": [
-      {"kind": "body", "waypoints": [[0,0.05],[1,0.05]], "words": "roof: left -> right"},
-      {"kind": "late", "waypoints": [[0.4,0.1],[0.55,1]], "words": "stem from the middle of the roof: top -> bottom"}
-     ],
-     "confidence": "low",
-     "ready": false,
-     "sources": ["motizzle-hebrew"]
+    {
+      "glyph": "ז",
+      "allographs": [
+        "block",
+        "cursive"
+      ],
+      "forms": {
+        "block": {
+          "pen_downs": 2,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [
+                [
+                  0,
+                  0.05
+                ],
+                [
+                  1,
+                  0.05
+                ]
+              ],
+              "words": "roof: left -> right"
+            },
+            {
+              "kind": "late",
+              "waypoints": [
+                [
+                  0.4,
+                  0.1
+                ],
+                [
+                  0.55,
+                  1
+                ]
+              ],
+              "words": "stem from the middle of the roof: top -> bottom"
+            }
+          ],
+          "confidence": "low",
+          "ready": false,
+          "sources": [
+            "motizzle-hebrew"
+          ]
+        },
+        "cursive": {
+          "pen_downs": 1,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "top -> down, with its bend, one stroke"
+            }
+          ],
+          "confidence": "low",
+          "ready": false,
+          "sources": [
+            "abzug-cursive",
+            "rosen-course"
+          ]
+        }
+      }
     },
-    "cursive": {
-     "pen_downs": 1,
-     "strokes": [
-      {"kind": "body", "waypoints": [], "words": "top -> down, with its bend, one stroke"}
-     ],
-     "confidence": "low",
-     "ready": false,
-     "sources": ["rosen-course"]
-    }
-   }
-  },
-  "hebr.het": {
-   "glyph": "ח",
-   "allographs": ["block", "cursive"],
-   "forms": {
-    "block": {
-     "pen_downs": 2,
-     "strokes": [
-      {"kind": "body", "waypoints": [[0,0.05],[0.85,0.05],[0.9,1]], "words": "upper left -> right along the top -> down the right side"},
-      {"kind": "late", "waypoints": [[0.1,0.05],[0.1,1]], "words": "left leg from the roof: top -> bottom"}
-     ],
-     "confidence": "low",
-     "ready": false,
-     "sources": ["motizzle-hebrew"]
+    {
+      "glyph": "ח",
+      "allographs": [
+        "block",
+        "cursive"
+      ],
+      "forms": {
+        "block": {
+          "pen_downs": 2,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [
+                [
+                  0,
+                  0.05
+                ],
+                [
+                  0.85,
+                  0.05
+                ],
+                [
+                  0.9,
+                  1
+                ]
+              ],
+              "words": "upper left -> right along the top -> down the right side"
+            },
+            {
+              "kind": "late",
+              "waypoints": [
+                [
+                  0.1,
+                  0.05
+                ],
+                [
+                  0.1,
+                  1
+                ]
+              ],
+              "words": "left leg from the roof: top -> bottom"
+            }
+          ],
+          "confidence": "low",
+          "ready": false,
+          "sources": [
+            "motizzle-hebrew"
+          ]
+        },
+        "cursive": {
+          "pen_downs": 2,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "arch: from the left over the top -> down the right side"
+            },
+            {
+              "kind": "late",
+              "waypoints": [],
+              "words": "left leg: top -> bottom"
+            }
+          ],
+          "confidence": "high",
+          "ready": true,
+          "variants": [
+            "one stroke: up the left leg, over and down the right (not in a source opened; background)"
+          ],
+          "sources": [
+            "abzug-cursive",
+            "rosen-course"
+          ]
+        }
+      }
     },
-    "cursive": {
-     "pen_downs": 2,
-     "strokes": [
-      {"kind": "body", "waypoints": [], "words": "arch: from the left over the top -> down the right side"},
-      {"kind": "late", "waypoints": [], "words": "left leg: top -> bottom"}
-     ],
-     "confidence": "low",
-     "ready": false,
-     "variants": ["one stroke: up the left leg, over and down the right (not in a source opened; background)"],
-     "sources": ["rosen-course"]
-    }
-   }
-  },
-  "hebr.tet": {
-   "glyph": "ט",
-   "allographs": ["block", "cursive"],
-   "forms": {
-    "block": {
-     "pen_downs": 1,
-     "strokes": [
-      {"kind": "body", "waypoints": [[0.45,0.2],[0.75,0.05],[0.95,0.4],[0.8,0.95],[0.2,0.95],[0.05,0.5],[0.1,0]], "words": "start at the inward curl in the upper middle -> right and down the right side -> along the bottom to the left -> up the left side to the top left"}
-     ],
-     "confidence": "low",
-     "ready": false,
-     "sources": ["motizzle-hebrew"]
+    {
+      "glyph": "ט",
+      "allographs": [
+        "block",
+        "cursive"
+      ],
+      "forms": {
+        "block": {
+          "pen_downs": 1,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [
+                [
+                  0.45,
+                  0.2
+                ],
+                [
+                  0.75,
+                  0.05
+                ],
+                [
+                  0.95,
+                  0.4
+                ],
+                [
+                  0.8,
+                  0.95
+                ],
+                [
+                  0.2,
+                  0.95
+                ],
+                [
+                  0.05,
+                  0.5
+                ],
+                [
+                  0.1,
+                  0
+                ]
+              ],
+              "words": "start at the inward curl in the upper middle -> right and down the right side -> along the bottom to the left -> up the left side to the top left"
+            }
+          ],
+          "confidence": "low",
+          "ready": false,
+          "sources": [
+            "motizzle-hebrew"
+          ]
+        },
+        "cursive": {
+          "pen_downs": 1,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "one stroke; the table's arrow sits at the lower right and could not be read with certainty"
+            }
+          ],
+          "confidence": "low",
+          "ready": false,
+          "sources": [
+            "abzug-cursive",
+            "rosen-course"
+          ]
+        }
+      }
     },
-    "cursive": {
-     "pen_downs": 1,
-     "strokes": [
-      {"kind": "body", "waypoints": [], "words": "one stroke; the table's arrow sits at the lower right and could not be read with certainty"}
-     ],
-     "confidence": "low",
-     "ready": false,
-     "sources": ["rosen-course"]
-    }
-   }
-  },
-  "hebr.yod": {
-   "glyph": "י",
-   "allographs": ["block", "cursive"],
-   "forms": {
-    "block": {
-     "pen_downs": 1,
-     "strokes": [
-      {"kind": "body", "waypoints": [[0.2,0.05],[0.7,0.1],[0.75,1]], "words": "top left -> short roof -> short stem down"}
-     ],
-     "confidence": "low",
-     "ready": false,
-     "sources": ["motizzle-hebrew"]
+    {
+      "glyph": "י",
+      "allographs": [
+        "block",
+        "cursive"
+      ],
+      "forms": {
+        "block": {
+          "pen_downs": 1,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [
+                [
+                  0.2,
+                  0.05
+                ],
+                [
+                  0.7,
+                  0.1
+                ],
+                [
+                  0.75,
+                  1
+                ]
+              ],
+              "words": "top left -> short roof -> short stem down"
+            }
+          ],
+          "confidence": "low",
+          "ready": false,
+          "sources": [
+            "motizzle-hebrew"
+          ]
+        },
+        "cursive": {
+          "pen_downs": 1,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "short stroke, top -> down"
+            }
+          ],
+          "confidence": "high",
+          "ready": true,
+          "sources": [
+            "abzug-cursive",
+            "rosen-course"
+          ]
+        }
+      }
     },
-    "cursive": {
-     "pen_downs": 1,
-     "strokes": [
-      {"kind": "body", "waypoints": [], "words": "short stroke, top -> down"}
-     ],
-     "confidence": "low",
-     "ready": false,
-     "sources": ["rosen-course"]
-    }
-   }
-  },
-  "hebr.kaf": {
-   "glyph": "כ",
-   "allographs": ["block", "cursive"],
-   "forms": {
-    "block": {
-     "pen_downs": 1,
-     "strokes": [
-      {"kind": "body", "waypoints": [[0.1,0.05],[0.7,0.1],[0.95,0.5],[0.7,0.92],[0.05,0.95]], "words": "upper left -> over the top -> round the right side -> base out to the left"}
-     ],
-     "confidence": "low",
-     "ready": false,
-     "sources": ["motizzle-hebrew"]
+    {
+      "glyph": "כ",
+      "allographs": [
+        "block",
+        "cursive"
+      ],
+      "forms": {
+        "block": {
+          "pen_downs": 1,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [
+                [
+                  0.1,
+                  0.05
+                ],
+                [
+                  0.7,
+                  0.1
+                ],
+                [
+                  0.95,
+                  0.5
+                ],
+                [
+                  0.7,
+                  0.92
+                ],
+                [
+                  0.05,
+                  0.95
+                ]
+              ],
+              "words": "upper left -> over the top -> round the right side -> base out to the left"
+            }
+          ],
+          "confidence": "low",
+          "ready": false,
+          "sources": [
+            "motizzle-hebrew"
+          ]
+        },
+        "cursive": {
+          "pen_downs": 1,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "upper left -> over the top to the right -> round -> out to the left, one stroke"
+            }
+          ],
+          "confidence": "high",
+          "ready": true,
+          "sources": [
+            "abzug-cursive",
+            "rosen-course"
+          ]
+        }
+      }
     },
-    "cursive": {
-     "pen_downs": 1,
-     "strokes": [
-      {"kind": "body", "waypoints": [], "words": "upper left -> over the top to the right -> round -> out to the left, one stroke"}
-     ],
-     "confidence": "low",
-     "ready": false,
-     "sources": ["rosen-course"]
-    }
-   }
-  },
-  "hebr.final_kaf": {
-   "glyph": "ך",
-   "allographs": ["block", "cursive"],
-   "forms": {
-    "block": {
-     "pen_downs": 1,
-     "strokes": [
-      {"kind": "body", "waypoints": [[0.05,0.03],[0.75,0.05],[0.8,1]], "words": "upper left -> right along the top -> long stem down below the line"}
-     ],
-     "confidence": "low",
-     "ready": false,
-     "sources": ["motizzle-hebrew"]
+    {
+      "glyph": "ך",
+      "allographs": [
+        "block",
+        "cursive"
+      ],
+      "forms": {
+        "block": {
+          "pen_downs": 1,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [
+                [
+                  0.05,
+                  0.03
+                ],
+                [
+                  0.75,
+                  0.05
+                ],
+                [
+                  0.8,
+                  1
+                ]
+              ],
+              "words": "upper left -> right along the top -> long stem down below the line"
+            }
+          ],
+          "confidence": "low",
+          "ready": false,
+          "sources": [
+            "motizzle-hebrew"
+          ]
+        },
+        "cursive": {
+          "pen_downs": 1,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "upper left -> over the top to the right -> long stroke down below the line"
+            }
+          ],
+          "confidence": "low",
+          "ready": false,
+          "sources": [
+            "abzug-cursive",
+            "rosen-course"
+          ]
+        }
+      }
     },
-    "cursive": {
-     "pen_downs": 1,
-     "strokes": [
-      {"kind": "body", "waypoints": [], "words": "upper left -> over the top to the right -> long stroke down below the line"}
-     ],
-     "confidence": "low",
-     "ready": false,
-     "sources": ["rosen-course"]
-    }
-   }
-  },
-  "hebr.lamed": {
-   "glyph": "ל",
-   "allographs": ["block", "cursive"],
-   "forms": {
-    "block": {
-     "pen_downs": 1,
-     "strokes": [
-      {"kind": "body", "waypoints": [[0.2,0],[0.2,0.3],[0.85,0.3],[0.8,0.6],[0.45,1]], "words": "top of the ascender -> down -> right along the roof -> down-left to the bottom"}
-     ],
-     "confidence": "low",
-     "ready": false,
-     "sources": ["motizzle-hebrew"]
+    {
+      "glyph": "ל",
+      "allographs": [
+        "block",
+        "cursive"
+      ],
+      "forms": {
+        "block": {
+          "pen_downs": 1,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [
+                [
+                  0.2,
+                  0
+                ],
+                [
+                  0.2,
+                  0.3
+                ],
+                [
+                  0.85,
+                  0.3
+                ],
+                [
+                  0.8,
+                  0.6
+                ],
+                [
+                  0.45,
+                  1
+                ]
+              ],
+              "words": "top of the ascender -> down -> right along the roof -> down-left to the bottom"
+            }
+          ],
+          "confidence": "low",
+          "ready": false,
+          "sources": [
+            "motizzle-hebrew"
+          ]
+        },
+        "cursive": {
+          "pen_downs": 1,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "one stroke with the tall loop; the table's arrow sits at the lower left and could not be read with certainty"
+            }
+          ],
+          "confidence": "low",
+          "ready": false,
+          "sources": [
+            "abzug-cursive",
+            "rosen-course"
+          ]
+        }
+      }
     },
-    "cursive": {
-     "pen_downs": 1,
-     "strokes": [
-      {"kind": "body", "waypoints": [], "words": "one stroke with the tall loop; the table's arrow sits at the lower left and could not be read with certainty"}
-     ],
-     "confidence": "low",
-     "ready": false,
-     "sources": ["rosen-course"]
-    }
-   }
-  },
-  "hebr.mem": {
-   "glyph": "מ",
-   "allographs": ["block", "cursive"],
-   "forms": {
-    "block": {
-     "pen_downs": 2,
-     "strokes": [
-      {"kind": "body", "waypoints": [[0.9,0.95],[0.85,0.15],[0.4,0.1],[0.2,0.95]], "words": "as recorded: from the bottom right -> up the right side -> over the top -> down the left leg"},
-      {"kind": "late", "waypoints": [[0.3,0.05],[0.1,0.1]], "words": "small tick at the top left"}
-     ],
-     "confidence": "low",
-     "ready": false,
-     "note": "The source's order for this letter is unusual; a reviewer should decide.",
-     "sources": ["motizzle-hebrew"]
+    {
+      "glyph": "מ",
+      "allographs": [
+        "block",
+        "cursive"
+      ],
+      "forms": {
+        "block": {
+          "pen_downs": 2,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [
+                [
+                  0.9,
+                  0.95
+                ],
+                [
+                  0.85,
+                  0.15
+                ],
+                [
+                  0.4,
+                  0.1
+                ],
+                [
+                  0.2,
+                  0.95
+                ]
+              ],
+              "words": "as recorded: from the bottom right -> up the right side -> over the top -> down the left leg"
+            },
+            {
+              "kind": "late",
+              "waypoints": [
+                [
+                  0.3,
+                  0.05
+                ],
+                [
+                  0.1,
+                  0.1
+                ]
+              ],
+              "words": "small tick at the top left"
+            }
+          ],
+          "confidence": "low",
+          "ready": false,
+          "note": "The source's order for this letter is unusual; a reviewer should decide.",
+          "sources": [
+            "motizzle-hebrew"
+          ]
+        },
+        "cursive": {
+          "pen_downs": 1,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "the table shows a downward arrow along the right-hand diagonal; number of strokes not shown"
+            }
+          ],
+          "confidence": "low",
+          "ready": false,
+          "sources": [
+            "abzug-cursive",
+            "rosen-course"
+          ]
+        }
+      }
     },
-    "cursive": {
-     "pen_downs": 1,
-     "strokes": [
-      {"kind": "body", "waypoints": [], "words": "the table shows a downward arrow along the right-hand diagonal; number of strokes not shown"}
-     ],
-     "confidence": "low",
-     "ready": false,
-     "sources": ["rosen-course"]
-    }
-   }
-  },
-  "hebr.final_mem": {
-   "glyph": "ם",
-   "allographs": ["block", "cursive"],
-   "forms": {
-    "block": {
-     "pen_downs": 1,
-     "strokes": [
-      {"kind": "body", "waypoints": [[0.9,0.05],[0.1,0.05],[0.1,0.95],[0.9,0.95],[0.9,0.1]], "words": "closed box in one stroke: top right -> left along the top -> down the left side -> along the bottom -> up the right side"}
-     ],
-     "confidence": "low",
-     "ready": false,
-     "sources": ["motizzle-hebrew"]
+    {
+      "glyph": "ם",
+      "allographs": [
+        "block",
+        "cursive"
+      ],
+      "forms": {
+        "block": {
+          "pen_downs": 1,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [
+                [
+                  0.9,
+                  0.05
+                ],
+                [
+                  0.1,
+                  0.05
+                ],
+                [
+                  0.1,
+                  0.95
+                ],
+                [
+                  0.9,
+                  0.95
+                ],
+                [
+                  0.9,
+                  0.1
+                ]
+              ],
+              "words": "closed box in one stroke: top right -> left along the top -> down the left side -> along the bottom -> up the right side"
+            }
+          ],
+          "confidence": "low",
+          "ready": false,
+          "sources": [
+            "motizzle-hebrew"
+          ]
+        },
+        "cursive": {
+          "pen_downs": 1,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "starts at the upper left and goes over the top to the right (clockwise), closing the loop"
+            }
+          ],
+          "confidence": "low",
+          "ready": false,
+          "sources": [
+            "abzug-cursive",
+            "rosen-course"
+          ]
+        }
+      }
     },
-    "cursive": {
-     "pen_downs": 1,
-     "strokes": [
-      {"kind": "body", "waypoints": [], "words": "starts at the upper left and goes over the top to the right (clockwise), closing the loop"}
-     ],
-     "confidence": "low",
-     "ready": false,
-     "sources": ["rosen-course"]
-    }
-   }
-  },
-  "hebr.nun": {
-   "glyph": "נ",
-   "allographs": ["block", "cursive"],
-   "forms": {
-    "block": {
-     "pen_downs": 1,
-     "strokes": [
-      {"kind": "body", "waypoints": [[0.2,0.05],[0.7,0.1],[0.75,0.9],[0.1,0.95]], "words": "top left -> short roof -> down the right side -> base out to the left"}
-     ],
-     "confidence": "low",
-     "ready": false,
-     "sources": ["motizzle-hebrew"]
+    {
+      "glyph": "נ",
+      "allographs": [
+        "block",
+        "cursive"
+      ],
+      "forms": {
+        "block": {
+          "pen_downs": 1,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [
+                [
+                  0.2,
+                  0.05
+                ],
+                [
+                  0.7,
+                  0.1
+                ],
+                [
+                  0.75,
+                  0.9
+                ],
+                [
+                  0.1,
+                  0.95
+                ]
+              ],
+              "words": "top left -> short roof -> down the right side -> base out to the left"
+            }
+          ],
+          "confidence": "low",
+          "ready": false,
+          "sources": [
+            "motizzle-hebrew"
+          ]
+        },
+        "cursive": {
+          "pen_downs": 1,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "top -> down -> foot to the left"
+            }
+          ],
+          "confidence": "high",
+          "ready": true,
+          "sources": [
+            "abzug-cursive",
+            "rosen-course"
+          ]
+        }
+      }
     },
-    "cursive": {
-     "pen_downs": 1,
-     "strokes": [
-      {"kind": "body", "waypoints": [], "words": "top -> down -> foot to the left"}
-     ],
-     "confidence": "low",
-     "ready": false,
-     "sources": ["rosen-course"]
-    }
-   }
-  },
-  "hebr.final_nun": {
-   "glyph": "ן",
-   "allographs": ["block", "cursive"],
-   "forms": {
-    "block": {
-     "pen_downs": 1,
-     "strokes": [
-      {"kind": "body", "waypoints": [[0.2,0.02],[0.55,0.04],[0.6,1]], "words": "top left -> tiny roof -> long stem down below the line"}
-     ],
-     "confidence": "low",
-     "ready": false,
-     "sources": ["motizzle-hebrew"]
+    {
+      "glyph": "ן",
+      "allographs": [
+        "block",
+        "cursive"
+      ],
+      "forms": {
+        "block": {
+          "pen_downs": 1,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [
+                [
+                  0.2,
+                  0.02
+                ],
+                [
+                  0.55,
+                  0.04
+                ],
+                [
+                  0.6,
+                  1
+                ]
+              ],
+              "words": "top left -> tiny roof -> long stem down below the line"
+            }
+          ],
+          "confidence": "low",
+          "ready": false,
+          "sources": [
+            "motizzle-hebrew"
+          ]
+        },
+        "cursive": {
+          "pen_downs": 1,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "long straight stroke, top -> down below the line"
+            }
+          ],
+          "confidence": "high",
+          "ready": true,
+          "sources": [
+            "abzug-cursive",
+            "rosen-course"
+          ]
+        }
+      }
     },
-    "cursive": {
-     "pen_downs": 1,
-     "strokes": [
-      {"kind": "body", "waypoints": [], "words": "long straight stroke, top -> down below the line"}
-     ],
-     "confidence": "low",
-     "ready": false,
-     "sources": ["rosen-course"]
-    }
-   }
-  },
-  "hebr.samekh": {
-   "glyph": "ס",
-   "allographs": ["block", "cursive"],
-   "forms": {
-    "block": {
-     "pen_downs": 1,
-     "strokes": [
-      {"kind": "body", "waypoints": [[0.1,0.05],[0.9,0.1],[0.9,0.6],[0.5,1],[0.1,0.6],[0.1,0.05]], "words": "closed round shape in one stroke from the top left, clockwise"}
-     ],
-     "confidence": "low",
-     "ready": false,
-     "sources": ["motizzle-hebrew"]
+    {
+      "glyph": "ס",
+      "allographs": [
+        "block",
+        "cursive"
+      ],
+      "forms": {
+        "block": {
+          "pen_downs": 1,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [
+                [
+                  0.1,
+                  0.05
+                ],
+                [
+                  0.9,
+                  0.1
+                ],
+                [
+                  0.9,
+                  0.6
+                ],
+                [
+                  0.5,
+                  1
+                ],
+                [
+                  0.1,
+                  0.6
+                ],
+                [
+                  0.1,
+                  0.05
+                ]
+              ],
+              "words": "closed round shape in one stroke from the top left, clockwise"
+            }
+          ],
+          "confidence": "low",
+          "ready": false,
+          "sources": [
+            "motizzle-hebrew"
+          ]
+        },
+        "cursive": {
+          "pen_downs": 1,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "circle from the upper left over the top to the right (clockwise)"
+            }
+          ],
+          "confidence": "low",
+          "ready": false,
+          "sources": [
+            "abzug-cursive",
+            "rosen-course"
+          ]
+        }
+      }
     },
-    "cursive": {
-     "pen_downs": 1,
-     "strokes": [
-      {"kind": "body", "waypoints": [], "words": "circle from the upper left over the top to the right (clockwise)"}
-     ],
-     "confidence": "low",
-     "ready": false,
-     "sources": ["rosen-course"]
-    }
-   }
-  },
-  "hebr.ayin": {
-   "glyph": "ע",
-   "allographs": ["block", "cursive"],
-   "forms": {
-    "block": {
-     "pen_downs": 2,
-     "strokes": [
-      {"kind": "body", "waypoints": [[0.2,0],[0.35,0.8]], "words": "left arm: top -> down"},
-      {"kind": "late", "waypoints": [[0.8,0],[0.7,0.8],[0.1,0.97]], "words": "right arm: top right -> down -> sweep to the bottom left"}
-     ],
-     "confidence": "low",
-     "ready": false,
-     "sources": ["motizzle-hebrew"]
+    {
+      "glyph": "ע",
+      "allographs": [
+        "block",
+        "cursive"
+      ],
+      "forms": {
+        "block": {
+          "pen_downs": 2,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [
+                [
+                  0.2,
+                  0
+                ],
+                [
+                  0.35,
+                  0.8
+                ]
+              ],
+              "words": "left arm: top -> down"
+            },
+            {
+              "kind": "late",
+              "waypoints": [
+                [
+                  0.8,
+                  0
+                ],
+                [
+                  0.7,
+                  0.8
+                ],
+                [
+                  0.1,
+                  0.97
+                ]
+              ],
+              "words": "right arm: top right -> down -> sweep to the bottom left"
+            }
+          ],
+          "confidence": "low",
+          "ready": false,
+          "sources": [
+            "motizzle-hebrew"
+          ]
+        },
+        "cursive": {
+          "pen_downs": 1,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "from the upper right, down-left, then the loop, one stroke"
+            }
+          ],
+          "confidence": "low",
+          "ready": false,
+          "sources": [
+            "abzug-cursive",
+            "rosen-course"
+          ]
+        }
+      }
     },
-    "cursive": {
-     "pen_downs": 1,
-     "strokes": [
-      {"kind": "body", "waypoints": [], "words": "from the upper right, down-left, then the loop, one stroke"}
-     ],
-     "confidence": "low",
-     "ready": false,
-     "sources": ["rosen-course"]
-    }
-   }
-  },
-  "hebr.pe": {
-   "glyph": "פ",
-   "allographs": ["block", "cursive"],
-   "forms": {
-    "block": {
-     "pen_downs": 1,
-     "strokes": [
-      {"kind": "body", "waypoints": [[0.4,0.55],[0.3,0.3],[0.35,0.08],[0.85,0.1],[0.9,0.9],[0.1,0.95]], "words": "start at the inner tongue -> up -> over the top to the right -> down the right side -> base out to the left"}
-     ],
-     "confidence": "low",
-     "ready": false,
-     "sources": ["motizzle-hebrew"]
+    {
+      "glyph": "פ",
+      "allographs": [
+        "block",
+        "cursive"
+      ],
+      "forms": {
+        "block": {
+          "pen_downs": 1,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [
+                [
+                  0.4,
+                  0.55
+                ],
+                [
+                  0.3,
+                  0.3
+                ],
+                [
+                  0.35,
+                  0.08
+                ],
+                [
+                  0.85,
+                  0.1
+                ],
+                [
+                  0.9,
+                  0.9
+                ],
+                [
+                  0.1,
+                  0.95
+                ]
+              ],
+              "words": "start at the inner tongue -> up -> over the top to the right -> down the right side -> base out to the left"
+            }
+          ],
+          "confidence": "low",
+          "ready": false,
+          "sources": [
+            "motizzle-hebrew"
+          ]
+        },
+        "cursive": {
+          "pen_downs": 1,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "upper left -> over the top to the right -> round -> spiral inward, one stroke"
+            }
+          ],
+          "confidence": "high",
+          "ready": true,
+          "sources": [
+            "abzug-cursive",
+            "rosen-course"
+          ]
+        }
+      }
     },
-    "cursive": {
-     "pen_downs": 1,
-     "strokes": [
-      {"kind": "body", "waypoints": [], "words": "upper left -> over the top to the right -> round -> spiral inward, one stroke"}
-     ],
-     "confidence": "low",
-     "ready": false,
-     "sources": ["rosen-course"]
-    }
-   }
-  },
-  "hebr.final_pe": {
-   "glyph": "ף",
-   "allographs": ["block", "cursive"],
-   "forms": {
-    "block": {
-     "pen_downs": 1,
-     "strokes": [
-      {"kind": "body", "waypoints": [[0.4,0.45],[0.3,0.2],[0.35,0.04],[0.85,0.06],[0.9,1]], "words": "start at the inner tongue -> up -> over the top to the right -> long stem down below the line"}
-     ],
-     "confidence": "low",
-     "ready": false,
-     "sources": ["motizzle-hebrew"]
+    {
+      "glyph": "ף",
+      "allographs": [
+        "block",
+        "cursive"
+      ],
+      "forms": {
+        "block": {
+          "pen_downs": 1,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [
+                [
+                  0.4,
+                  0.45
+                ],
+                [
+                  0.3,
+                  0.2
+                ],
+                [
+                  0.35,
+                  0.04
+                ],
+                [
+                  0.85,
+                  0.06
+                ],
+                [
+                  0.9,
+                  1
+                ]
+              ],
+              "words": "start at the inner tongue -> up -> over the top to the right -> long stem down below the line"
+            }
+          ],
+          "confidence": "low",
+          "ready": false,
+          "sources": [
+            "motizzle-hebrew"
+          ]
+        },
+        "cursive": {
+          "pen_downs": 1,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "one stroke with loops and a descender; the arrow could not be read with certainty"
+            }
+          ],
+          "confidence": "low",
+          "ready": false,
+          "sources": [
+            "abzug-cursive",
+            "rosen-course"
+          ]
+        }
+      }
     },
-    "cursive": {
-     "pen_downs": 1,
-     "strokes": [
-      {"kind": "body", "waypoints": [], "words": "one stroke with loops and a descender; the arrow could not be read with certainty"}
-     ],
-     "confidence": "low",
-     "ready": false,
-     "sources": ["rosen-course"]
-    }
-   }
-  },
-  "hebr.tsadi": {
-   "glyph": "צ",
-   "allographs": ["block", "cursive"],
-   "forms": {
-    "block": {
-     "pen_downs": 2,
-     "strokes": [
-      {"kind": "body", "waypoints": [[0.85,0],[0.6,0.5]], "words": "right arm: top right -> down-left to the middle"},
-      {"kind": "late", "waypoints": [[0.15,0],[0.85,0.9],[0.05,0.95]], "words": "left arm: top left -> diagonal to the bottom right -> base back to the left"}
-     ],
-     "confidence": "low",
-     "ready": false,
-     "sources": ["motizzle-hebrew"]
+    {
+      "glyph": "צ",
+      "allographs": [
+        "block",
+        "cursive"
+      ],
+      "forms": {
+        "block": {
+          "pen_downs": 2,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [
+                [
+                  0.85,
+                  0
+                ],
+                [
+                  0.6,
+                  0.5
+                ]
+              ],
+              "words": "right arm: top right -> down-left to the middle"
+            },
+            {
+              "kind": "late",
+              "waypoints": [
+                [
+                  0.15,
+                  0
+                ],
+                [
+                  0.85,
+                  0.9
+                ],
+                [
+                  0.05,
+                  0.95
+                ]
+              ],
+              "words": "left arm: top left -> diagonal to the bottom right -> base back to the left"
+            }
+          ],
+          "confidence": "low",
+          "ready": false,
+          "sources": [
+            "motizzle-hebrew"
+          ]
+        },
+        "cursive": {
+          "pen_downs": 1,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "like a 3: upper left -> over the top to the right -> two bows, one stroke"
+            }
+          ],
+          "confidence": "low",
+          "ready": false,
+          "sources": [
+            "abzug-cursive",
+            "rosen-course"
+          ]
+        }
+      }
     },
-    "cursive": {
-     "pen_downs": 1,
-     "strokes": [
-      {"kind": "body", "waypoints": [], "words": "like a 3: upper left -> over the top to the right -> two bows, one stroke"}
-     ],
-     "confidence": "low",
-     "ready": false,
-     "sources": ["rosen-course"]
-    }
-   }
-  },
-  "hebr.final_tsadi": {
-   "glyph": "ץ",
-   "allographs": ["block", "cursive"],
-   "forms": {
-    "block": {
-     "pen_downs": 2,
-     "strokes": [
-      {"kind": "body", "waypoints": [[0.85,0],[0.6,0.4]], "words": "right arm: top right -> down-left"},
-      {"kind": "late", "waypoints": [[0.2,0.03],[0.5,0.4],[0.55,1]], "words": "left arm: top left -> down-right -> long stem below the line"}
-     ],
-     "confidence": "low",
-     "ready": false,
-     "sources": ["motizzle-hebrew"]
+    {
+      "glyph": "ץ",
+      "allographs": [
+        "block",
+        "cursive"
+      ],
+      "forms": {
+        "block": {
+          "pen_downs": 2,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [
+                [
+                  0.85,
+                  0
+                ],
+                [
+                  0.6,
+                  0.4
+                ]
+              ],
+              "words": "right arm: top right -> down-left"
+            },
+            {
+              "kind": "late",
+              "waypoints": [
+                [
+                  0.2,
+                  0.03
+                ],
+                [
+                  0.5,
+                  0.4
+                ],
+                [
+                  0.55,
+                  1
+                ]
+              ],
+              "words": "left arm: top left -> down-right -> long stem below the line"
+            }
+          ],
+          "confidence": "low",
+          "ready": false,
+          "sources": [
+            "motizzle-hebrew"
+          ]
+        },
+        "cursive": {
+          "pen_downs": 1,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "one stroke with a loop and a descender; the arrow could not be read with certainty"
+            }
+          ],
+          "confidence": "low",
+          "ready": false,
+          "sources": [
+            "abzug-cursive",
+            "rosen-course"
+          ]
+        }
+      }
     },
-    "cursive": {
-     "pen_downs": 1,
-     "strokes": [
-      {"kind": "body", "waypoints": [], "words": "one stroke with a loop and a descender; the arrow could not be read with certainty"}
-     ],
-     "confidence": "low",
-     "ready": false,
-     "sources": ["rosen-course"]
-    }
-   }
-  },
-  "hebr.qof": {
-   "glyph": "ק",
-   "allographs": ["block", "cursive"],
-   "forms": {
-    "block": {
-     "pen_downs": 2,
-     "strokes": [
-      {"kind": "body", "waypoints": [[0.15,0.35],[0.15,1]], "words": "as recorded: the left descender first, top -> bottom"},
-      {"kind": "late", "waypoints": [[0.05,0.05],[0.9,0.1],[0.85,0.5],[0.6,0.75]], "words": "roof: upper left -> right -> round and down-left"}
-     ],
-     "confidence": "low",
-     "ready": false,
-     "note": "The cursive source writes the roof first and the descender second.",
-     "sources": ["motizzle-hebrew"]
+    {
+      "glyph": "ק",
+      "allographs": [
+        "block",
+        "cursive"
+      ],
+      "forms": {
+        "block": {
+          "pen_downs": 2,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [
+                [
+                  0.15,
+                  0.35
+                ],
+                [
+                  0.15,
+                  1
+                ]
+              ],
+              "words": "as recorded: the left descender first, top -> bottom"
+            },
+            {
+              "kind": "late",
+              "waypoints": [
+                [
+                  0.05,
+                  0.05
+                ],
+                [
+                  0.9,
+                  0.1
+                ],
+                [
+                  0.85,
+                  0.5
+                ],
+                [
+                  0.6,
+                  0.75
+                ]
+              ],
+              "words": "roof: upper left -> right -> round and down-left"
+            }
+          ],
+          "confidence": "low",
+          "ready": false,
+          "note": "The cursive source writes the roof first and the descender second.",
+          "sources": [
+            "motizzle-hebrew"
+          ]
+        },
+        "cursive": {
+          "pen_downs": 2,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "head: upper left -> over the top to the right -> round"
+            },
+            {
+              "kind": "late",
+              "waypoints": [],
+              "words": "descender on the left: top -> down below the line"
+            }
+          ],
+          "confidence": "high",
+          "ready": true,
+          "sources": [
+            "abzug-cursive",
+            "rosen-course"
+          ]
+        }
+      }
     },
-    "cursive": {
-     "pen_downs": 2,
-     "strokes": [
-      {"kind": "body", "waypoints": [], "words": "head: upper left -> over the top to the right -> round"},
-      {"kind": "late", "waypoints": [], "words": "descender on the left: top -> down below the line"}
-     ],
-     "confidence": "low",
-     "ready": false,
-     "sources": ["rosen-course"]
-    }
-   }
-  },
-  "hebr.resh": {
-   "glyph": "ר",
-   "allographs": ["block", "cursive"],
-   "forms": {
-    "block": {
-     "pen_downs": 1,
-     "strokes": [
-      {"kind": "body", "waypoints": [[0.05,0.05],[0.8,0.08],[0.85,1]], "words": "upper left -> right along the top -> down the right side"}
-     ],
-     "confidence": "low",
-     "ready": false,
-     "sources": ["motizzle-hebrew"]
+    {
+      "glyph": "ר",
+      "allographs": [
+        "block",
+        "cursive"
+      ],
+      "forms": {
+        "block": {
+          "pen_downs": 1,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [
+                [
+                  0.05,
+                  0.05
+                ],
+                [
+                  0.8,
+                  0.08
+                ],
+                [
+                  0.85,
+                  1
+                ]
+              ],
+              "words": "upper left -> right along the top -> down the right side"
+            }
+          ],
+          "confidence": "low",
+          "ready": false,
+          "sources": [
+            "motizzle-hebrew"
+          ]
+        },
+        "cursive": {
+          "pen_downs": 1,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "upper left -> over the top to the right -> down, one stroke"
+            }
+          ],
+          "confidence": "high",
+          "ready": true,
+          "sources": [
+            "abzug-cursive",
+            "rosen-course"
+          ]
+        }
+      }
     },
-    "cursive": {
-     "pen_downs": 1,
-     "strokes": [
-      {"kind": "body", "waypoints": [], "words": "upper left -> over the top to the right -> down, one stroke"}
-     ],
-     "confidence": "low",
-     "ready": false,
-     "sources": ["rosen-course"]
-    }
-   }
-  },
-  "hebr.shin": {
-   "glyph": "ש",
-   "allographs": ["block", "cursive"],
-   "forms": {
-    "block": {
-     "pen_downs": 2,
-     "strokes": [
-      {"kind": "body", "waypoints": [[0.95,0],[0.8,0.9],[0.3,0.95],[0.05,0]], "words": "right arm from the top -> down -> along the base to the left -> up the left arm"},
-      {"kind": "late", "waypoints": [[0.5,0],[0.5,0.85]], "words": "middle arm: top -> down to the base"}
-     ],
-     "confidence": "low",
-     "ready": false,
-     "sources": ["motizzle-hebrew"]
+    {
+      "glyph": "ש",
+      "allographs": [
+        "block",
+        "cursive"
+      ],
+      "forms": {
+        "block": {
+          "pen_downs": 2,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [
+                [
+                  0.95,
+                  0
+                ],
+                [
+                  0.8,
+                  0.9
+                ],
+                [
+                  0.3,
+                  0.95
+                ],
+                [
+                  0.05,
+                  0
+                ]
+              ],
+              "words": "right arm from the top -> down -> along the base to the left -> up the left arm"
+            },
+            {
+              "kind": "late",
+              "waypoints": [
+                [
+                  0.5,
+                  0
+                ],
+                [
+                  0.5,
+                  0.85
+                ]
+              ],
+              "words": "middle arm: top -> down to the base"
+            }
+          ],
+          "confidence": "low",
+          "ready": false,
+          "sources": [
+            "motizzle-hebrew"
+          ]
+        },
+        "cursive": {
+          "pen_downs": 1,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "one stroke shaped like an e; the table's arrow runs along the bottom and could not be read with certainty"
+            }
+          ],
+          "confidence": "low",
+          "ready": false,
+          "sources": [
+            "abzug-cursive",
+            "rosen-course"
+          ]
+        }
+      }
     },
-    "cursive": {
-     "pen_downs": 1,
-     "strokes": [
-      {"kind": "body", "waypoints": [], "words": "one stroke shaped like an e; the table's arrow runs along the bottom and could not be read with certainty"}
-     ],
-     "confidence": "low",
-     "ready": false,
-     "sources": ["rosen-course"]
-    }
-   }
-  },
-  "hebr.tav": {
-   "glyph": "ת",
-   "allographs": ["block", "cursive"],
-   "forms": {
-    "block": {
-     "pen_downs": 2,
-     "strokes": [
-      {"kind": "body", "waypoints": [[0.15,0.05],[0.85,0.05],[0.9,1]], "words": "upper left -> right along the top -> down the right side"},
-      {"kind": "late", "waypoints": [[0.3,0.1],[0.28,0.8],[0.05,1]], "words": "left leg: top -> down -> foot out to the left"}
-     ],
-     "confidence": "low",
-     "ready": false,
-     "sources": ["motizzle-hebrew"]
+    {
+      "glyph": "ת",
+      "allographs": [
+        "block",
+        "cursive"
+      ],
+      "forms": {
+        "block": {
+          "pen_downs": 2,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [
+                [
+                  0.15,
+                  0.05
+                ],
+                [
+                  0.85,
+                  0.05
+                ],
+                [
+                  0.9,
+                  1
+                ]
+              ],
+              "words": "upper left -> right along the top -> down the right side"
+            },
+            {
+              "kind": "late",
+              "waypoints": [
+                [
+                  0.3,
+                  0.1
+                ],
+                [
+                  0.28,
+                  0.8
+                ],
+                [
+                  0.05,
+                  1
+                ]
+              ],
+              "words": "left leg: top -> down -> foot out to the left"
+            }
+          ],
+          "confidence": "low",
+          "ready": false,
+          "sources": [
+            "motizzle-hebrew"
+          ]
+        },
+        "cursive": {
+          "pen_downs": 2,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "arch: upper left -> over the top -> down the right side"
+            },
+            {
+              "kind": "late",
+              "waypoints": [],
+              "words": "left leg: down, ending in a foot turned to the left"
+            }
+          ],
+          "confidence": "high",
+          "ready": true,
+          "note": "Same two parts and directions in both sources; rosen-course numbers the arch 1.",
+          "sources": [
+            "abzug-cursive",
+            "commons-etams",
+            "rosen-course"
+          ]
+        }
+      }
     },
-    "cursive": {
-     "pen_downs": 2,
-     "strokes": [
-      {"kind": "body", "waypoints": [], "words": "arch: upper left -> over the top -> down the right side"},
-      {"kind": "late", "waypoints": [], "words": "left leg: down, ending in a foot turned to the left"}
-     ],
-     "confidence": "medium",
-     "ready": false,
-     "note": "Same two parts and directions in both sources; rosen-course numbers the arch 1.",
-     "sources": ["rosen-course", "commons-etams"]
+    {
+      "glyph": "क",
+      "forms": {
+        "isolated": {
+          "pen_downs": 4,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "round loop on the left of the stem"
+            },
+            {
+              "kind": "upright",
+              "waypoints": [],
+              "words": "full-height vertical, top -> bottom"
+            },
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "hook on the right of the stem, curving down"
+            },
+            {
+              "kind": "headline",
+              "waypoints": [],
+              "words": "top line last, left -> right"
+            }
+          ],
+          "confidence": "high",
+          "ready": true,
+          "note": "fsi-hindi counts 3 strokes; the drawings show 4 stages.",
+          "sources": [
+            "snell-script",
+            "commons-jackpotte",
+            "commons-opiaterein",
+            "fsi-hindi"
+          ]
+        }
+      }
+    },
+    {
+      "glyph": "ख",
+      "forms": {
+        "isolated": {
+          "pen_downs": 4,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "left part like र: short neck, then a curve down to the left"
+            },
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "round belly to its right"
+            },
+            {
+              "kind": "upright",
+              "waypoints": [],
+              "words": "full-height vertical, top -> bottom"
+            },
+            {
+              "kind": "headline",
+              "waypoints": [],
+              "words": "top line last, left -> right"
+            }
+          ],
+          "confidence": "high",
+          "ready": true,
+          "sources": [
+            "snell-script",
+            "commons-jackpotte"
+          ]
+        }
+      }
+    },
+    {
+      "glyph": "ग",
+      "forms": {
+        "isolated": {
+          "pen_downs": 3,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "left stroke, drawn downward, ending in a small hook or dot made clockwise"
+            },
+            {
+              "kind": "upright",
+              "waypoints": [],
+              "words": "full-height vertical, top -> bottom"
+            },
+            {
+              "kind": "headline",
+              "waypoints": [],
+              "words": "top line last, left -> right"
+            }
+          ],
+          "confidence": "high",
+          "ready": true,
+          "sources": [
+            "snell-script",
+            "fsi-hindi"
+          ]
+        }
+      }
+    },
+    {
+      "glyph": "घ",
+      "forms": {
+        "isolated": {
+          "pen_downs": 4,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "small curl at the upper left"
+            },
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "double bow below it, running into the foot of the stem"
+            },
+            {
+              "kind": "upright",
+              "waypoints": [],
+              "words": "full-height vertical, top -> bottom"
+            },
+            {
+              "kind": "headline",
+              "waypoints": [],
+              "words": "top line last, closed right across (this is what separates it from ध)"
+            }
+          ],
+          "confidence": "high",
+          "ready": true,
+          "note": "fsi-hindi: 3 strokes.",
+          "sources": [
+            "snell-script",
+            "commons-opiaterein",
+            "fsi-hindi"
+          ]
+        }
+      }
+    },
+    {
+      "glyph": "ङ",
+      "forms": {
+        "isolated": {
+          "pen_downs": 4,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "short neck down from the line"
+            },
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "body as ड"
+            },
+            {
+              "kind": "mark",
+              "waypoints": [],
+              "words": "dot at the right"
+            },
+            {
+              "kind": "headline",
+              "waypoints": [],
+              "words": "top line last, left -> right"
+            }
+          ],
+          "confidence": "medium",
+          "ready": false,
+          "sources": [
+            "snell-script"
+          ]
+        }
+      }
+    },
+    {
+      "glyph": "च",
+      "forms": {
+        "isolated": {
+          "pen_downs": 4,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "short horizontal bar"
+            },
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "belly curve hanging under it"
+            },
+            {
+              "kind": "upright",
+              "waypoints": [],
+              "words": "full-height vertical, top -> bottom"
+            },
+            {
+              "kind": "headline",
+              "waypoints": [],
+              "words": "top line last, left -> right"
+            }
+          ],
+          "confidence": "medium",
+          "ready": false,
+          "sources": [
+            "snell-script"
+          ]
+        }
+      }
+    },
+    {
+      "glyph": "छ",
+      "forms": {
+        "isolated": {
+          "pen_downs": 3,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "small curl at the upper left"
+            },
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "body with its lower loop"
+            },
+            {
+              "kind": "headline",
+              "waypoints": [],
+              "words": "top line last, left -> right"
+            }
+          ],
+          "confidence": "medium",
+          "ready": false,
+          "note": "fsi-hindi: 2 strokes; its drawing was not readable.",
+          "sources": [
+            "snell-script",
+            "fsi-hindi"
+          ]
+        }
+      }
+    },
+    {
+      "glyph": "ज",
+      "forms": {
+        "isolated": {
+          "pen_downs": 4,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "hook at the lower left"
+            },
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "arm to the right, reaching the stem"
+            },
+            {
+              "kind": "upright",
+              "waypoints": [],
+              "words": "full-height vertical, top -> bottom"
+            },
+            {
+              "kind": "headline",
+              "waypoints": [],
+              "words": "top line last, left -> right"
+            }
+          ],
+          "confidence": "high",
+          "ready": true,
+          "note": "fsi-hindi: 3 strokes, 'the first stroke moves to the left'.",
+          "sources": [
+            "snell-script",
+            "commons-jackpotte",
+            "fsi-hindi"
+          ]
+        }
+      }
+    },
+    {
+      "glyph": "झ",
+      "forms": {
+        "isolated": {
+          "pen_downs": 5,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "short neck"
+            },
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "zigzag like इ"
+            },
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "arm across to the stem"
+            },
+            {
+              "kind": "upright",
+              "waypoints": [],
+              "words": "full-height vertical, top -> bottom"
+            },
+            {
+              "kind": "headline",
+              "waypoints": [],
+              "words": "top line last, left -> right, with the letter's gap left open"
+            }
+          ],
+          "confidence": "high",
+          "ready": true,
+          "sources": [
+            "snell-script",
+            "commons-jackpotte"
+          ]
+        }
+      }
+    },
+    {
+      "glyph": "ञ",
+      "forms": {
+        "isolated": {
+          "pen_downs": 3,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "wavy left part"
+            },
+            {
+              "kind": "upright",
+              "waypoints": [],
+              "words": "full-height vertical, top -> bottom"
+            },
+            {
+              "kind": "headline",
+              "waypoints": [],
+              "words": "top line last, left -> right"
+            }
+          ],
+          "confidence": "medium",
+          "ready": false,
+          "sources": [
+            "snell-script"
+          ]
+        }
+      }
+    },
+    {
+      "glyph": "ट",
+      "forms": {
+        "isolated": {
+          "pen_downs": 3,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "short neck down from the line"
+            },
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "open curve below it"
+            },
+            {
+              "kind": "headline",
+              "waypoints": [],
+              "words": "top line last, left -> right"
+            }
+          ],
+          "confidence": "medium",
+          "ready": false,
+          "note": "fsi-hindi: 2 strokes, so neck and curve are one pen-down.",
+          "sources": [
+            "snell-script",
+            "fsi-hindi"
+          ]
+        }
+      }
+    },
+    {
+      "glyph": "ठ",
+      "forms": {
+        "isolated": {
+          "pen_downs": 3,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "short neck"
+            },
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "circle below it"
+            },
+            {
+              "kind": "headline",
+              "waypoints": [],
+              "words": "top line last, left -> right"
+            }
+          ],
+          "confidence": "medium",
+          "ready": false,
+          "sources": [
+            "snell-script"
+          ]
+        }
+      }
+    },
+    {
+      "glyph": "ड",
+      "forms": {
+        "isolated": {
+          "pen_downs": 3,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "short neck"
+            },
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "body: bow to the left, then the lower bow ending to the right"
+            },
+            {
+              "kind": "headline",
+              "waypoints": [],
+              "words": "top line last, left -> right"
+            }
+          ],
+          "confidence": "medium",
+          "ready": false,
+          "note": "fsi-hindi: 2 strokes.",
+          "sources": [
+            "snell-script",
+            "fsi-hindi"
+          ]
+        }
+      }
+    },
+    {
+      "glyph": "ढ",
+      "forms": {
+        "isolated": {
+          "pen_downs": 3,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "short neck"
+            },
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "round body with the curl inside"
+            },
+            {
+              "kind": "headline",
+              "waypoints": [],
+              "words": "top line last, left -> right"
+            }
+          ],
+          "confidence": "medium",
+          "ready": false,
+          "sources": [
+            "snell-script"
+          ]
+        }
+      }
+    },
+    {
+      "glyph": "ण",
+      "forms": {
+        "isolated": {
+          "pen_downs": 3,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "U-shaped left part"
+            },
+            {
+              "kind": "upright",
+              "waypoints": [],
+              "words": "the uprights, top -> bottom"
+            },
+            {
+              "kind": "headline",
+              "waypoints": [],
+              "words": "top line last, left -> right"
+            }
+          ],
+          "confidence": "medium",
+          "ready": false,
+          "sources": [
+            "snell-script"
+          ]
+        }
+      }
+    },
+    {
+      "glyph": "त",
+      "forms": {
+        "isolated": {
+          "pen_downs": 3,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "curve on the left, like a c"
+            },
+            {
+              "kind": "upright",
+              "waypoints": [],
+              "words": "full-height vertical, top -> bottom"
+            },
+            {
+              "kind": "headline",
+              "waypoints": [],
+              "words": "top line last, left -> right"
+            }
+          ],
+          "confidence": "medium",
+          "ready": false,
+          "note": "fsi-hindi: 3 strokes, the same count.",
+          "sources": [
+            "snell-script",
+            "fsi-hindi"
+          ]
+        }
+      }
+    },
+    {
+      "glyph": "थ",
+      "forms": {
+        "isolated": {
+          "pen_downs": 4,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "small circle or curl at the upper left (this is what separates it from य)"
+            },
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "bow down into the foot of the stem"
+            },
+            {
+              "kind": "upright",
+              "waypoints": [],
+              "words": "full-height vertical, top -> bottom"
+            },
+            {
+              "kind": "headline",
+              "waypoints": [],
+              "words": "top line last; it need not close the top"
+            }
+          ],
+          "confidence": "high",
+          "ready": true,
+          "sources": [
+            "snell-script",
+            "fsi-hindi"
+          ]
+        }
+      }
+    },
+    {
+      "glyph": "द",
+      "forms": {
+        "isolated": {
+          "pen_downs": 4,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "short neck down from the line"
+            },
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "round body"
+            },
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "tail down to the right"
+            },
+            {
+              "kind": "headline",
+              "waypoints": [],
+              "words": "top line last, left -> right"
+            }
+          ],
+          "confidence": "high",
+          "ready": true,
+          "note": "fsi-hindi: 2 strokes, so neck, body and tail are one pen-down.",
+          "sources": [
+            "snell-script",
+            "commons-jackpotte"
+          ]
+        }
+      }
+    },
+    {
+      "glyph": "ध",
+      "forms": {
+        "isolated": {
+          "pen_downs": 4,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "small curl at the upper left"
+            },
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "double bow into the foot of the stem"
+            },
+            {
+              "kind": "upright",
+              "waypoints": [],
+              "words": "full-height vertical, top -> bottom"
+            },
+            {
+              "kind": "headline",
+              "waypoints": [],
+              "words": "short top line over the stem only: the top stays open on the left (this is what separates it from घ)"
+            }
+          ],
+          "confidence": "high",
+          "ready": true,
+          "note": "fsi-hindi: 3 strokes, 'being careful not to run the top line all the way across'.",
+          "sources": [
+            "snell-script",
+            "commons-jackpotte",
+            "fsi-hindi"
+          ]
+        }
+      }
+    },
+    {
+      "glyph": "न",
+      "forms": {
+        "isolated": {
+          "pen_downs": 3,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "short bar starting from a dot or tiny circle made clockwise"
+            },
+            {
+              "kind": "upright",
+              "waypoints": [],
+              "words": "full-height vertical, top -> bottom"
+            },
+            {
+              "kind": "headline",
+              "waypoints": [],
+              "words": "top line last, left -> right"
+            }
+          ],
+          "confidence": "high",
+          "ready": true,
+          "sources": [
+            "snell-script",
+            "fsi-hindi"
+          ]
+        }
+      }
+    },
+    {
+      "glyph": "प",
+      "forms": {
+        "isolated": {
+          "pen_downs": 3,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "left part: down, then along the bottom to the stem"
+            },
+            {
+              "kind": "upright",
+              "waypoints": [],
+              "words": "full-height vertical, top -> bottom"
+            },
+            {
+              "kind": "headline",
+              "waypoints": [],
+              "words": "top line last, left -> right"
+            }
+          ],
+          "confidence": "medium",
+          "ready": false,
+          "note": "fsi-hindi: 3 strokes, the same count.",
+          "sources": [
+            "snell-script",
+            "fsi-hindi"
+          ]
+        }
+      }
+    },
+    {
+      "glyph": "फ",
+      "forms": {
+        "isolated": {
+          "pen_downs": 4,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "left part as प"
+            },
+            {
+              "kind": "upright",
+              "waypoints": [],
+              "words": "full-height vertical, top -> bottom"
+            },
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "hook on the right of the stem"
+            },
+            {
+              "kind": "headline",
+              "waypoints": [],
+              "words": "top line last, left -> right"
+            }
+          ],
+          "confidence": "high",
+          "ready": true,
+          "note": "fsi-hindi: 4 strokes, the same count.",
+          "sources": [
+            "snell-script",
+            "commons-jackpotte",
+            "fsi-hindi"
+          ]
+        }
+      }
+    },
+    {
+      "glyph": "ब",
+      "forms": {
+        "isolated": {
+          "pen_downs": 4,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "round belly"
+            },
+            {
+              "kind": "upright",
+              "waypoints": [],
+              "words": "full-height vertical, top -> bottom"
+            },
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "slanted bar inside the belly"
+            },
+            {
+              "kind": "headline",
+              "waypoints": [],
+              "words": "top line last, left -> right"
+            }
+          ],
+          "confidence": "high",
+          "ready": true,
+          "note": "fsi-hindi: 4 separate strokes.",
+          "sources": [
+            "snell-script",
+            "commons-jackpotte",
+            "fsi-hindi"
+          ]
+        }
+      }
+    },
+    {
+      "glyph": "भ",
+      "forms": {
+        "isolated": {
+          "pen_downs": 4,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "small curl at the upper left, with a bit of top line"
+            },
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "bow and knot running to the stem"
+            },
+            {
+              "kind": "upright",
+              "waypoints": [],
+              "words": "full-height vertical, top -> bottom"
+            },
+            {
+              "kind": "headline",
+              "waypoints": [],
+              "words": "short top line over the stem only: the top stays open on the left (this is what separates it from म)"
+            }
+          ],
+          "confidence": "high",
+          "ready": true,
+          "sources": [
+            "snell-script",
+            "commons-jackpotte",
+            "fsi-hindi"
+          ]
+        }
+      }
+    },
+    {
+      "glyph": "म",
+      "forms": {
+        "isolated": {
+          "pen_downs": 4,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "short left side, top -> down"
+            },
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "along the bottom with a small knot or loop at the corner, made clockwise"
+            },
+            {
+              "kind": "upright",
+              "waypoints": [],
+              "words": "full-height vertical, top -> bottom"
+            },
+            {
+              "kind": "headline",
+              "waypoints": [],
+              "words": "top line last, left -> right"
+            }
+          ],
+          "confidence": "high",
+          "ready": true,
+          "note": "fsi-hindi: 3 strokes (the left side and the bottom are one).",
+          "sources": [
+            "snell-script",
+            "commons-jackpotte",
+            "fsi-hindi"
+          ]
+        }
+      }
+    },
+    {
+      "glyph": "य",
+      "forms": {
+        "isolated": {
+          "pen_downs": 3,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "open curl on the left"
+            },
+            {
+              "kind": "upright",
+              "waypoints": [],
+              "words": "full-height vertical, top -> bottom"
+            },
+            {
+              "kind": "headline",
+              "waypoints": [],
+              "words": "top line last, left -> right"
+            }
+          ],
+          "confidence": "medium",
+          "ready": false,
+          "note": "fsi-hindi: 3 strokes, the same count.",
+          "sources": [
+            "snell-script",
+            "fsi-hindi"
+          ]
+        }
+      }
+    },
+    {
+      "glyph": "र",
+      "forms": {
+        "isolated": {
+          "pen_downs": 3,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "short neck down from the line"
+            },
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "bend down to the left, then the leg down to the right"
+            },
+            {
+              "kind": "headline",
+              "waypoints": [],
+              "words": "top line last, left -> right"
+            }
+          ],
+          "confidence": "high",
+          "ready": true,
+          "note": "fsi-hindi: 'like the first strokes of स, with the top line'.",
+          "sources": [
+            "snell-script",
+            "fsi-hindi"
+          ]
+        }
+      }
+    },
+    {
+      "glyph": "ल",
+      "forms": {
+        "isolated": {
+          "pen_downs": 4,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "small c at the left"
+            },
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "second bow to its right, reaching the stem"
+            },
+            {
+              "kind": "upright",
+              "waypoints": [],
+              "words": "full-height vertical, top -> bottom"
+            },
+            {
+              "kind": "headline",
+              "waypoints": [],
+              "words": "top line last, left -> right"
+            }
+          ],
+          "confidence": "medium",
+          "ready": false,
+          "note": "fsi-hindi: 3 strokes; the drawings show 4 stages.",
+          "sources": [
+            "snell-script",
+            "fsi-hindi"
+          ]
+        }
+      }
+    },
+    {
+      "glyph": "व",
+      "forms": {
+        "isolated": {
+          "pen_downs": 3,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "round belly"
+            },
+            {
+              "kind": "upright",
+              "waypoints": [],
+              "words": "full-height vertical, top -> bottom"
+            },
+            {
+              "kind": "headline",
+              "waypoints": [],
+              "words": "top line last, left -> right"
+            }
+          ],
+          "confidence": "high",
+          "ready": true,
+          "note": "fsi-hindi: 3 strokes, 'like ब without the crossbar'.",
+          "sources": [
+            "snell-script",
+            "commons-jackpotte",
+            "fsi-hindi"
+          ]
+        }
+      }
+    },
+    {
+      "glyph": "श",
+      "forms": {
+        "isolated": {
+          "pen_downs": 4,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "curl at the upper left"
+            },
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "shape like a 2 under it"
+            },
+            {
+              "kind": "upright",
+              "waypoints": [],
+              "words": "full-height vertical, top -> bottom"
+            },
+            {
+              "kind": "headline",
+              "waypoints": [],
+              "words": "top line last, left -> right"
+            }
+          ],
+          "confidence": "medium",
+          "ready": false,
+          "sources": [
+            "snell-script"
+          ]
+        }
+      }
+    },
+    {
+      "glyph": "ष",
+      "forms": {
+        "isolated": {
+          "pen_downs": 3,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "as प"
+            },
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "slanted bar inside"
+            },
+            {
+              "kind": "headline",
+              "waypoints": [],
+              "words": "top line last, left -> right"
+            }
+          ],
+          "confidence": "medium",
+          "ready": false,
+          "note": "No diagram opened (page 28 of snell-script was not read). By analogy with प and ब only.",
+          "sources": [
+            "background"
+          ]
+        }
+      }
+    },
+    {
+      "glyph": "स",
+      "forms": {
+        "isolated": {
+          "pen_downs": 4,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "left part like र: neck, bend and leg"
+            },
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "bar across to the stem"
+            },
+            {
+              "kind": "upright",
+              "waypoints": [],
+              "words": "full-height vertical, top -> bottom"
+            },
+            {
+              "kind": "headline",
+              "waypoints": [],
+              "words": "top line last, left -> right"
+            }
+          ],
+          "confidence": "high",
+          "ready": true,
+          "note": "fsi-hindi: 4 strokes, the same count.",
+          "sources": [
+            "commons-jackpotte",
+            "fsi-hindi"
+          ]
+        }
+      }
+    },
+    {
+      "glyph": "ह",
+      "forms": {
+        "isolated": {
+          "pen_downs": 4,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "short neck"
+            },
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "upper bow"
+            },
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "lower hook"
+            },
+            {
+              "kind": "headline",
+              "waypoints": [],
+              "words": "top line last, left -> right"
+            }
+          ],
+          "confidence": "medium",
+          "ready": false,
+          "note": "fsi-hindi: 3 strokes and a simpler handwritten form than print; only the count could be compared.",
+          "sources": [
+            "commons-jackpotte",
+            "fsi-hindi"
+          ]
+        }
+      }
+    },
+    {
+      "glyph": "अ",
+      "forms": {
+        "isolated": {
+          "pen_downs": 4,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "two bows like a 3, from the top"
+            },
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "bar from its middle to the stem"
+            },
+            {
+              "kind": "upright",
+              "waypoints": [],
+              "words": "full-height vertical, top -> bottom"
+            },
+            {
+              "kind": "headline",
+              "waypoints": [],
+              "words": "top line last, left -> right"
+            }
+          ],
+          "confidence": "high",
+          "ready": true,
+          "sources": [
+            "snell-script",
+            "commons-jackpotte"
+          ]
+        }
+      }
+    },
+    {
+      "glyph": "आ",
+      "forms": {
+        "isolated": {
+          "pen_downs": 3,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "अ complete"
+            },
+            {
+              "kind": "upright",
+              "waypoints": [],
+              "words": "second upright, top -> bottom"
+            },
+            {
+              "kind": "headline",
+              "waypoints": [],
+              "words": "top line carried on over the second upright"
+            }
+          ],
+          "confidence": "high",
+          "ready": true,
+          "sources": [
+            "snell-script",
+            "commons-jackpotte",
+            "fsi-hindi"
+          ]
+        }
+      }
+    },
+    {
+      "glyph": "इ",
+      "forms": {
+        "isolated": {
+          "pen_downs": 3,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "short neck"
+            },
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "zigzag body"
+            },
+            {
+              "kind": "headline",
+              "waypoints": [],
+              "words": "top line last, left -> right"
+            }
+          ],
+          "confidence": "medium",
+          "ready": false,
+          "note": "fsi-hindi: 2 strokes.",
+          "sources": [
+            "snell-script",
+            "fsi-hindi"
+          ]
+        }
+      }
+    },
+    {
+      "glyph": "ई",
+      "forms": {
+        "isolated": {
+          "pen_downs": 2,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "इ"
+            },
+            {
+              "kind": "mark",
+              "waypoints": [],
+              "words": "hook above the line"
+            }
+          ],
+          "confidence": "medium",
+          "ready": false,
+          "note": "In the drawings the hook comes after the letter's top line.",
+          "sources": [
+            "snell-script"
+          ]
+        }
+      }
+    },
+    {
+      "glyph": "उ",
+      "forms": {
+        "isolated": {
+          "pen_downs": 2,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "two bows like a 3, from the top"
+            },
+            {
+              "kind": "headline",
+              "waypoints": [],
+              "words": "top line last, left -> right"
+            }
+          ],
+          "confidence": "high",
+          "ready": true,
+          "note": "fsi-hindi: 2 strokes.",
+          "sources": [
+            "snell-script",
+            "commons-jackpotte",
+            "fsi-hindi"
+          ]
+        }
+      }
+    },
+    {
+      "glyph": "ऊ",
+      "forms": {
+        "isolated": {
+          "pen_downs": 3,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "उ"
+            },
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "curl on the right"
+            },
+            {
+              "kind": "headline",
+              "waypoints": [],
+              "words": "top line last, left -> right"
+            }
+          ],
+          "confidence": "high",
+          "ready": true,
+          "note": "snell-script adds the curl before the top line; in the animation it appears after. Order of these two is open.",
+          "sources": [
+            "snell-script",
+            "commons-jackpotte"
+          ]
+        }
+      }
+    },
+    {
+      "glyph": "ऋ",
+      "forms": {
+        "isolated": {
+          "pen_downs": 4,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "left part"
+            },
+            {
+              "kind": "upright",
+              "waypoints": [],
+              "words": "full-height vertical, top -> bottom"
+            },
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "hook on the right"
+            },
+            {
+              "kind": "headline",
+              "waypoints": [],
+              "words": "top line last, left -> right"
+            }
+          ],
+          "confidence": "medium",
+          "ready": false,
+          "note": "Both opened, but the small stages could not be compared with certainty.",
+          "sources": [
+            "snell-script",
+            "commons-jackpotte"
+          ]
+        }
+      }
+    },
+    {
+      "glyph": "ए",
+      "forms": {
+        "isolated": {
+          "pen_downs": 3,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "short neck"
+            },
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "slanted body with its foot"
+            },
+            {
+              "kind": "headline",
+              "waypoints": [],
+              "words": "top line last, left -> right"
+            }
+          ],
+          "confidence": "high",
+          "ready": true,
+          "sources": [
+            "snell-script",
+            "commons-jackpotte"
+          ]
+        }
+      }
+    },
+    {
+      "glyph": "ऐ",
+      "forms": {
+        "isolated": {
+          "pen_downs": 2,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "ए"
+            },
+            {
+              "kind": "mark",
+              "waypoints": [],
+              "words": "slanted stroke above the line"
+            }
+          ],
+          "confidence": "high",
+          "ready": true,
+          "note": "Both show the upper stroke as the last stage.",
+          "sources": [
+            "snell-script",
+            "commons-jackpotte"
+          ]
+        }
+      }
+    },
+    {
+      "glyph": "ओ",
+      "forms": {
+        "isolated": {
+          "pen_downs": 2,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "आ"
+            },
+            {
+              "kind": "mark",
+              "waypoints": [],
+              "words": "slanted stroke above the second upright"
+            }
+          ],
+          "confidence": "high",
+          "ready": true,
+          "note": "Both show the upper stroke as the last stage.",
+          "sources": [
+            "snell-script",
+            "commons-jackpotte"
+          ]
+        }
+      }
+    },
+    {
+      "glyph": "औ",
+      "forms": {
+        "isolated": {
+          "pen_downs": 2,
+          "strokes": [
+            {
+              "kind": "body",
+              "waypoints": [],
+              "words": "आ"
+            },
+            {
+              "kind": "mark",
+              "waypoints": [],
+              "words": "two slanted strokes above the second upright"
+            }
+          ],
+          "confidence": "high",
+          "ready": true,
+          "note": "Both show the upper strokes as the last stage.",
+          "sources": [
+            "snell-script",
+            "commons-jackpotte"
+          ]
+        }
+      }
     }
-   }
-  },
-  "deva-hi.ka": {
-   "glyph": "क",
-   "forms": {
-    "isolated": {
-     "pen_downs": 4,
-     "strokes": [
-      {"kind": "body", "waypoints": [], "words": "round loop on the left of the stem"},
-      {"kind": "upright", "waypoints": [], "words": "full-height vertical, top -> bottom"},
-      {"kind": "body", "waypoints": [], "words": "hook on the right of the stem, curving down"},
-      {"kind": "headline", "waypoints": [], "words": "top line last, left -> right"}
-     ],
-     "confidence": "high",
-     "ready": true,
-     "note": "fsi-hindi counts 3 strokes; the drawings show 4 stages.",
-     "sources": ["snell-script", "commons-jackpotte", "commons-opiaterein", "fsi-hindi"]
-    }
-   }
-  },
-  "deva-hi.kha": {
-   "glyph": "ख",
-   "forms": {
-    "isolated": {
-     "pen_downs": 4,
-     "strokes": [
-      {"kind": "body", "waypoints": [], "words": "left part like र: short neck, then a curve down to the left"},
-      {"kind": "body", "waypoints": [], "words": "round belly to its right"},
-      {"kind": "upright", "waypoints": [], "words": "full-height vertical, top -> bottom"},
-      {"kind": "headline", "waypoints": [], "words": "top line last, left -> right"}
-     ],
-     "confidence": "high",
-     "ready": true,
-     "sources": ["snell-script", "commons-jackpotte"]
-    }
-   }
-  },
-  "deva-hi.ga": {
-   "glyph": "ग",
-   "forms": {
-    "isolated": {
-     "pen_downs": 3,
-     "strokes": [
-      {"kind": "body", "waypoints": [], "words": "left stroke, drawn downward, ending in a small hook or dot made clockwise"},
-      {"kind": "upright", "waypoints": [], "words": "full-height vertical, top -> bottom"},
-      {"kind": "headline", "waypoints": [], "words": "top line last, left -> right"}
-     ],
-     "confidence": "high",
-     "ready": true,
-     "sources": ["snell-script", "fsi-hindi"]
-    }
-   }
-  },
-  "deva-hi.gha": {
-   "glyph": "घ",
-   "forms": {
-    "isolated": {
-     "pen_downs": 4,
-     "strokes": [
-      {"kind": "body", "waypoints": [], "words": "small curl at the upper left"},
-      {"kind": "body", "waypoints": [], "words": "double bow below it, running into the foot of the stem"},
-      {"kind": "upright", "waypoints": [], "words": "full-height vertical, top -> bottom"},
-      {"kind": "headline", "waypoints": [], "words": "top line last, closed right across (this is what separates it from ध)"}
-     ],
-     "confidence": "high",
-     "ready": true,
-     "note": "fsi-hindi: 3 strokes.",
-     "sources": ["snell-script", "commons-opiaterein", "fsi-hindi"]
-    }
-   }
-  },
-  "deva-hi.nga": {
-   "glyph": "ङ",
-   "forms": {
-    "isolated": {
-     "pen_downs": 4,
-     "strokes": [
-      {"kind": "body", "waypoints": [], "words": "short neck down from the line"},
-      {"kind": "body", "waypoints": [], "words": "body as ड"},
-      {"kind": "mark", "waypoints": [], "words": "dot at the right"},
-      {"kind": "headline", "waypoints": [], "words": "top line last, left -> right"}
-     ],
-     "confidence": "medium",
-     "ready": false,
-     "sources": ["snell-script"]
-    }
-   }
-  },
-  "deva-hi.ca": {
-   "glyph": "च",
-   "forms": {
-    "isolated": {
-     "pen_downs": 4,
-     "strokes": [
-      {"kind": "body", "waypoints": [], "words": "short horizontal bar"},
-      {"kind": "body", "waypoints": [], "words": "belly curve hanging under it"},
-      {"kind": "upright", "waypoints": [], "words": "full-height vertical, top -> bottom"},
-      {"kind": "headline", "waypoints": [], "words": "top line last, left -> right"}
-     ],
-     "confidence": "medium",
-     "ready": false,
-     "sources": ["snell-script"]
-    }
-   }
-  },
-  "deva-hi.cha": {
-   "glyph": "छ",
-   "forms": {
-    "isolated": {
-     "pen_downs": 3,
-     "strokes": [
-      {"kind": "body", "waypoints": [], "words": "small curl at the upper left"},
-      {"kind": "body", "waypoints": [], "words": "body with its lower loop"},
-      {"kind": "headline", "waypoints": [], "words": "top line last, left -> right"}
-     ],
-     "confidence": "medium",
-     "ready": false,
-     "note": "fsi-hindi: 2 strokes; its drawing was not readable.",
-     "sources": ["snell-script", "fsi-hindi"]
-    }
-   }
-  },
-  "deva-hi.ja": {
-   "glyph": "ज",
-   "forms": {
-    "isolated": {
-     "pen_downs": 4,
-     "strokes": [
-      {"kind": "body", "waypoints": [], "words": "hook at the lower left"},
-      {"kind": "body", "waypoints": [], "words": "arm to the right, reaching the stem"},
-      {"kind": "upright", "waypoints": [], "words": "full-height vertical, top -> bottom"},
-      {"kind": "headline", "waypoints": [], "words": "top line last, left -> right"}
-     ],
-     "confidence": "high",
-     "ready": true,
-     "note": "fsi-hindi: 3 strokes, 'the first stroke moves to the left'.",
-     "sources": ["snell-script", "commons-jackpotte", "fsi-hindi"]
-    }
-   }
-  },
-  "deva-hi.jha": {
-   "glyph": "झ",
-   "forms": {
-    "isolated": {
-     "pen_downs": 5,
-     "strokes": [
-      {"kind": "body", "waypoints": [], "words": "short neck"},
-      {"kind": "body", "waypoints": [], "words": "zigzag like इ"},
-      {"kind": "body", "waypoints": [], "words": "arm across to the stem"},
-      {"kind": "upright", "waypoints": [], "words": "full-height vertical, top -> bottom"},
-      {"kind": "headline", "waypoints": [], "words": "top line last, left -> right, with the letter's gap left open"}
-     ],
-     "confidence": "high",
-     "ready": true,
-     "sources": ["snell-script", "commons-jackpotte"]
-    }
-   }
-  },
-  "deva-hi.nya": {
-   "glyph": "ञ",
-   "forms": {
-    "isolated": {
-     "pen_downs": 3,
-     "strokes": [
-      {"kind": "body", "waypoints": [], "words": "wavy left part"},
-      {"kind": "upright", "waypoints": [], "words": "full-height vertical, top -> bottom"},
-      {"kind": "headline", "waypoints": [], "words": "top line last, left -> right"}
-     ],
-     "confidence": "medium",
-     "ready": false,
-     "sources": ["snell-script"]
-    }
-   }
-  },
-  "deva-hi.tta": {
-   "glyph": "ट",
-   "forms": {
-    "isolated": {
-     "pen_downs": 3,
-     "strokes": [
-      {"kind": "body", "waypoints": [], "words": "short neck down from the line"},
-      {"kind": "body", "waypoints": [], "words": "open curve below it"},
-      {"kind": "headline", "waypoints": [], "words": "top line last, left -> right"}
-     ],
-     "confidence": "medium",
-     "ready": false,
-     "note": "fsi-hindi: 2 strokes, so neck and curve are one pen-down.",
-     "sources": ["snell-script", "fsi-hindi"]
-    }
-   }
-  },
-  "deva-hi.ttha": {
-   "glyph": "ठ",
-   "forms": {
-    "isolated": {
-     "pen_downs": 3,
-     "strokes": [
-      {"kind": "body", "waypoints": [], "words": "short neck"},
-      {"kind": "body", "waypoints": [], "words": "circle below it"},
-      {"kind": "headline", "waypoints": [], "words": "top line last, left -> right"}
-     ],
-     "confidence": "medium",
-     "ready": false,
-     "sources": ["snell-script"]
-    }
-   }
-  },
-  "deva-hi.dda": {
-   "glyph": "ड",
-   "forms": {
-    "isolated": {
-     "pen_downs": 3,
-     "strokes": [
-      {"kind": "body", "waypoints": [], "words": "short neck"},
-      {"kind": "body", "waypoints": [], "words": "body: bow to the left, then the lower bow ending to the right"},
-      {"kind": "headline", "waypoints": [], "words": "top line last, left -> right"}
-     ],
-     "confidence": "medium",
-     "ready": false,
-     "note": "fsi-hindi: 2 strokes.",
-     "sources": ["snell-script", "fsi-hindi"]
-    }
-   }
-  },
-  "deva-hi.ddha": {
-   "glyph": "ढ",
-   "forms": {
-    "isolated": {
-     "pen_downs": 3,
-     "strokes": [
-      {"kind": "body", "waypoints": [], "words": "short neck"},
-      {"kind": "body", "waypoints": [], "words": "round body with the curl inside"},
-      {"kind": "headline", "waypoints": [], "words": "top line last, left -> right"}
-     ],
-     "confidence": "medium",
-     "ready": false,
-     "sources": ["snell-script"]
-    }
-   }
-  },
-  "deva-hi.nna": {
-   "glyph": "ण",
-   "forms": {
-    "isolated": {
-     "pen_downs": 3,
-     "strokes": [
-      {"kind": "body", "waypoints": [], "words": "U-shaped left part"},
-      {"kind": "upright", "waypoints": [], "words": "the uprights, top -> bottom"},
-      {"kind": "headline", "waypoints": [], "words": "top line last, left -> right"}
-     ],
-     "confidence": "medium",
-     "ready": false,
-     "sources": ["snell-script"]
-    }
-   }
-  },
-  "deva-hi.ta": {
-   "glyph": "त",
-   "forms": {
-    "isolated": {
-     "pen_downs": 3,
-     "strokes": [
-      {"kind": "body", "waypoints": [], "words": "curve on the left, like a c"},
-      {"kind": "upright", "waypoints": [], "words": "full-height vertical, top -> bottom"},
-      {"kind": "headline", "waypoints": [], "words": "top line last, left -> right"}
-     ],
-     "confidence": "medium",
-     "ready": false,
-     "note": "fsi-hindi: 3 strokes, the same count.",
-     "sources": ["snell-script", "fsi-hindi"]
-    }
-   }
-  },
-  "deva-hi.tha": {
-   "glyph": "थ",
-   "forms": {
-    "isolated": {
-     "pen_downs": 4,
-     "strokes": [
-      {"kind": "body", "waypoints": [], "words": "small circle or curl at the upper left (this is what separates it from य)"},
-      {"kind": "body", "waypoints": [], "words": "bow down into the foot of the stem"},
-      {"kind": "upright", "waypoints": [], "words": "full-height vertical, top -> bottom"},
-      {"kind": "headline", "waypoints": [], "words": "top line last; it need not close the top"}
-     ],
-     "confidence": "high",
-     "ready": true,
-     "sources": ["snell-script", "fsi-hindi"]
-    }
-   }
-  },
-  "deva-hi.da": {
-   "glyph": "द",
-   "forms": {
-    "isolated": {
-     "pen_downs": 4,
-     "strokes": [
-      {"kind": "body", "waypoints": [], "words": "short neck down from the line"},
-      {"kind": "body", "waypoints": [], "words": "round body"},
-      {"kind": "body", "waypoints": [], "words": "tail down to the right"},
-      {"kind": "headline", "waypoints": [], "words": "top line last, left -> right"}
-     ],
-     "confidence": "high",
-     "ready": true,
-     "note": "fsi-hindi: 2 strokes, so neck, body and tail are one pen-down.",
-     "sources": ["snell-script", "commons-jackpotte"]
-    }
-   }
-  },
-  "deva-hi.dha": {
-   "glyph": "ध",
-   "forms": {
-    "isolated": {
-     "pen_downs": 4,
-     "strokes": [
-      {"kind": "body", "waypoints": [], "words": "small curl at the upper left"},
-      {"kind": "body", "waypoints": [], "words": "double bow into the foot of the stem"},
-      {"kind": "upright", "waypoints": [], "words": "full-height vertical, top -> bottom"},
-      {"kind": "headline", "waypoints": [], "words": "short top line over the stem only: the top stays open on the left (this is what separates it from घ)"}
-     ],
-     "confidence": "high",
-     "ready": true,
-     "note": "fsi-hindi: 3 strokes, 'being careful not to run the top line all the way across'.",
-     "sources": ["snell-script", "commons-jackpotte", "fsi-hindi"]
-    }
-   }
-  },
-  "deva-hi.na": {
-   "glyph": "न",
-   "forms": {
-    "isolated": {
-     "pen_downs": 3,
-     "strokes": [
-      {"kind": "body", "waypoints": [], "words": "short bar starting from a dot or tiny circle made clockwise"},
-      {"kind": "upright", "waypoints": [], "words": "full-height vertical, top -> bottom"},
-      {"kind": "headline", "waypoints": [], "words": "top line last, left -> right"}
-     ],
-     "confidence": "high",
-     "ready": true,
-     "sources": ["snell-script", "fsi-hindi"]
-    }
-   }
-  },
-  "deva-hi.pa": {
-   "glyph": "प",
-   "forms": {
-    "isolated": {
-     "pen_downs": 3,
-     "strokes": [
-      {"kind": "body", "waypoints": [], "words": "left part: down, then along the bottom to the stem"},
-      {"kind": "upright", "waypoints": [], "words": "full-height vertical, top -> bottom"},
-      {"kind": "headline", "waypoints": [], "words": "top line last, left -> right"}
-     ],
-     "confidence": "medium",
-     "ready": false,
-     "note": "fsi-hindi: 3 strokes, the same count.",
-     "sources": ["snell-script", "fsi-hindi"]
-    }
-   }
-  },
-  "deva-hi.pha": {
-   "glyph": "फ",
-   "forms": {
-    "isolated": {
-     "pen_downs": 4,
-     "strokes": [
-      {"kind": "body", "waypoints": [], "words": "left part as प"},
-      {"kind": "upright", "waypoints": [], "words": "full-height vertical, top -> bottom"},
-      {"kind": "body", "waypoints": [], "words": "hook on the right of the stem"},
-      {"kind": "headline", "waypoints": [], "words": "top line last, left -> right"}
-     ],
-     "confidence": "high",
-     "ready": true,
-     "note": "fsi-hindi: 4 strokes, the same count.",
-     "sources": ["snell-script", "commons-jackpotte", "fsi-hindi"]
-    }
-   }
-  },
-  "deva-hi.ba": {
-   "glyph": "ब",
-   "forms": {
-    "isolated": {
-     "pen_downs": 4,
-     "strokes": [
-      {"kind": "body", "waypoints": [], "words": "round belly"},
-      {"kind": "upright", "waypoints": [], "words": "full-height vertical, top -> bottom"},
-      {"kind": "body", "waypoints": [], "words": "slanted bar inside the belly"},
-      {"kind": "headline", "waypoints": [], "words": "top line last, left -> right"}
-     ],
-     "confidence": "high",
-     "ready": true,
-     "note": "fsi-hindi: 4 separate strokes.",
-     "sources": ["snell-script", "commons-jackpotte", "fsi-hindi"]
-    }
-   }
-  },
-  "deva-hi.bha": {
-   "glyph": "भ",
-   "forms": {
-    "isolated": {
-     "pen_downs": 4,
-     "strokes": [
-      {"kind": "body", "waypoints": [], "words": "small curl at the upper left, with a bit of top line"},
-      {"kind": "body", "waypoints": [], "words": "bow and knot running to the stem"},
-      {"kind": "upright", "waypoints": [], "words": "full-height vertical, top -> bottom"},
-      {"kind": "headline", "waypoints": [], "words": "short top line over the stem only: the top stays open on the left (this is what separates it from म)"}
-     ],
-     "confidence": "high",
-     "ready": true,
-     "sources": ["snell-script", "commons-jackpotte", "fsi-hindi"]
-    }
-   }
-  },
-  "deva-hi.ma": {
-   "glyph": "म",
-   "forms": {
-    "isolated": {
-     "pen_downs": 4,
-     "strokes": [
-      {"kind": "body", "waypoints": [], "words": "short left side, top -> down"},
-      {"kind": "body", "waypoints": [], "words": "along the bottom with a small knot or loop at the corner, made clockwise"},
-      {"kind": "upright", "waypoints": [], "words": "full-height vertical, top -> bottom"},
-      {"kind": "headline", "waypoints": [], "words": "top line last, left -> right"}
-     ],
-     "confidence": "high",
-     "ready": true,
-     "note": "fsi-hindi: 3 strokes (the left side and the bottom are one).",
-     "sources": ["snell-script", "commons-jackpotte", "fsi-hindi"]
-    }
-   }
-  },
-  "deva-hi.ya": {
-   "glyph": "य",
-   "forms": {
-    "isolated": {
-     "pen_downs": 3,
-     "strokes": [
-      {"kind": "body", "waypoints": [], "words": "open curl on the left"},
-      {"kind": "upright", "waypoints": [], "words": "full-height vertical, top -> bottom"},
-      {"kind": "headline", "waypoints": [], "words": "top line last, left -> right"}
-     ],
-     "confidence": "medium",
-     "ready": false,
-     "note": "fsi-hindi: 3 strokes, the same count.",
-     "sources": ["snell-script", "fsi-hindi"]
-    }
-   }
-  },
-  "deva-hi.ra": {
-   "glyph": "र",
-   "forms": {
-    "isolated": {
-     "pen_downs": 3,
-     "strokes": [
-      {"kind": "body", "waypoints": [], "words": "short neck down from the line"},
-      {"kind": "body", "waypoints": [], "words": "bend down to the left, then the leg down to the right"},
-      {"kind": "headline", "waypoints": [], "words": "top line last, left -> right"}
-     ],
-     "confidence": "high",
-     "ready": true,
-     "note": "fsi-hindi: 'like the first strokes of स, with the top line'.",
-     "sources": ["snell-script", "fsi-hindi"]
-    }
-   }
-  },
-  "deva-hi.la": {
-   "glyph": "ल",
-   "forms": {
-    "isolated": {
-     "pen_downs": 4,
-     "strokes": [
-      {"kind": "body", "waypoints": [], "words": "small c at the left"},
-      {"kind": "body", "waypoints": [], "words": "second bow to its right, reaching the stem"},
-      {"kind": "upright", "waypoints": [], "words": "full-height vertical, top -> bottom"},
-      {"kind": "headline", "waypoints": [], "words": "top line last, left -> right"}
-     ],
-     "confidence": "medium",
-     "ready": false,
-     "note": "fsi-hindi: 3 strokes; the drawings show 4 stages.",
-     "sources": ["snell-script", "fsi-hindi"]
-    }
-   }
-  },
-  "deva-hi.va": {
-   "glyph": "व",
-   "forms": {
-    "isolated": {
-     "pen_downs": 3,
-     "strokes": [
-      {"kind": "body", "waypoints": [], "words": "round belly"},
-      {"kind": "upright", "waypoints": [], "words": "full-height vertical, top -> bottom"},
-      {"kind": "headline", "waypoints": [], "words": "top line last, left -> right"}
-     ],
-     "confidence": "high",
-     "ready": true,
-     "note": "fsi-hindi: 3 strokes, 'like ब without the crossbar'.",
-     "sources": ["snell-script", "commons-jackpotte", "fsi-hindi"]
-    }
-   }
-  },
-  "deva-hi.sha": {
-   "glyph": "श",
-   "forms": {
-    "isolated": {
-     "pen_downs": 4,
-     "strokes": [
-      {"kind": "body", "waypoints": [], "words": "curl at the upper left"},
-      {"kind": "body", "waypoints": [], "words": "shape like a 2 under it"},
-      {"kind": "upright", "waypoints": [], "words": "full-height vertical, top -> bottom"},
-      {"kind": "headline", "waypoints": [], "words": "top line last, left -> right"}
-     ],
-     "confidence": "medium",
-     "ready": false,
-     "sources": ["snell-script"]
-    }
-   }
-  },
-  "deva-hi.ssa": {
-   "glyph": "ष",
-   "forms": {
-    "isolated": {
-     "pen_downs": 3,
-     "strokes": [
-      {"kind": "body", "waypoints": [], "words": "as प"},
-      {"kind": "body", "waypoints": [], "words": "slanted bar inside"},
-      {"kind": "headline", "waypoints": [], "words": "top line last, left -> right"}
-     ],
-     "confidence": "medium",
-     "ready": false,
-     "note": "No diagram opened (page 28 of snell-script was not read). By analogy with प and ब only.",
-     "sources": ["background"]
-    }
-   }
-  },
-  "deva-hi.sa": {
-   "glyph": "स",
-   "forms": {
-    "isolated": {
-     "pen_downs": 4,
-     "strokes": [
-      {"kind": "body", "waypoints": [], "words": "left part like र: neck, bend and leg"},
-      {"kind": "body", "waypoints": [], "words": "bar across to the stem"},
-      {"kind": "upright", "waypoints": [], "words": "full-height vertical, top -> bottom"},
-      {"kind": "headline", "waypoints": [], "words": "top line last, left -> right"}
-     ],
-     "confidence": "high",
-     "ready": true,
-     "note": "fsi-hindi: 4 strokes, the same count.",
-     "sources": ["commons-jackpotte", "fsi-hindi"]
-    }
-   }
-  },
-  "deva-hi.ha": {
-   "glyph": "ह",
-   "forms": {
-    "isolated": {
-     "pen_downs": 4,
-     "strokes": [
-      {"kind": "body", "waypoints": [], "words": "short neck"},
-      {"kind": "body", "waypoints": [], "words": "upper bow"},
-      {"kind": "body", "waypoints": [], "words": "lower hook"},
-      {"kind": "headline", "waypoints": [], "words": "top line last, left -> right"}
-     ],
-     "confidence": "medium",
-     "ready": false,
-     "note": "fsi-hindi: 3 strokes and a simpler handwritten form than print; only the count could be compared.",
-     "sources": ["commons-jackpotte", "fsi-hindi"]
-    }
-   }
-  },
-  "deva-hi.a": {
-   "glyph": "अ",
-   "forms": {
-    "isolated": {
-     "pen_downs": 4,
-     "strokes": [
-      {"kind": "body", "waypoints": [], "words": "two bows like a 3, from the top"},
-      {"kind": "body", "waypoints": [], "words": "bar from its middle to the stem"},
-      {"kind": "upright", "waypoints": [], "words": "full-height vertical, top -> bottom"},
-      {"kind": "headline", "waypoints": [], "words": "top line last, left -> right"}
-     ],
-     "confidence": "high",
-     "ready": true,
-     "sources": ["snell-script", "commons-jackpotte"]
-    }
-   }
-  },
-  "deva-hi.aa": {
-   "glyph": "आ",
-   "forms": {
-    "isolated": {
-     "pen_downs": 3,
-     "strokes": [
-      {"kind": "body", "waypoints": [], "words": "अ complete"},
-      {"kind": "upright", "waypoints": [], "words": "second upright, top -> bottom"},
-      {"kind": "headline", "waypoints": [], "words": "top line carried on over the second upright"}
-     ],
-     "confidence": "high",
-     "ready": true,
-     "sources": ["snell-script", "commons-jackpotte", "fsi-hindi"]
-    }
-   }
-  },
-  "deva-hi.i": {
-   "glyph": "इ",
-   "forms": {
-    "isolated": {
-     "pen_downs": 3,
-     "strokes": [
-      {"kind": "body", "waypoints": [], "words": "short neck"},
-      {"kind": "body", "waypoints": [], "words": "zigzag body"},
-      {"kind": "headline", "waypoints": [], "words": "top line last, left -> right"}
-     ],
-     "confidence": "medium",
-     "ready": false,
-     "note": "fsi-hindi: 2 strokes.",
-     "sources": ["snell-script", "fsi-hindi"]
-    }
-   }
-  },
-  "deva-hi.ii": {
-   "glyph": "ई",
-   "forms": {
-    "isolated": {
-     "pen_downs": 2,
-     "strokes": [
-      {"kind": "body", "waypoints": [], "words": "इ"},
-      {"kind": "mark", "waypoints": [], "words": "hook above the line"}
-     ],
-     "confidence": "medium",
-     "ready": false,
-     "note": "In the drawings the hook comes after the letter's top line.",
-     "sources": ["snell-script"]
-    }
-   }
-  },
-  "deva-hi.u": {
-   "glyph": "उ",
-   "forms": {
-    "isolated": {
-     "pen_downs": 2,
-     "strokes": [
-      {"kind": "body", "waypoints": [], "words": "two bows like a 3, from the top"},
-      {"kind": "headline", "waypoints": [], "words": "top line last, left -> right"}
-     ],
-     "confidence": "high",
-     "ready": true,
-     "note": "fsi-hindi: 2 strokes.",
-     "sources": ["snell-script", "commons-jackpotte", "fsi-hindi"]
-    }
-   }
-  },
-  "deva-hi.uu": {
-   "glyph": "ऊ",
-   "forms": {
-    "isolated": {
-     "pen_downs": 3,
-     "strokes": [
-      {"kind": "body", "waypoints": [], "words": "उ"},
-      {"kind": "body", "waypoints": [], "words": "curl on the right"},
-      {"kind": "headline", "waypoints": [], "words": "top line last, left -> right"}
-     ],
-     "confidence": "high",
-     "ready": true,
-     "note": "snell-script adds the curl before the top line; in the animation it appears after. Order of these two is open.",
-     "sources": ["snell-script", "commons-jackpotte"]
-    }
-   }
-  },
-  "deva-hi.vocalic_r": {
-   "glyph": "ऋ",
-   "forms": {
-    "isolated": {
-     "pen_downs": 4,
-     "strokes": [
-      {"kind": "body", "waypoints": [], "words": "left part"},
-      {"kind": "upright", "waypoints": [], "words": "full-height vertical, top -> bottom"},
-      {"kind": "body", "waypoints": [], "words": "hook on the right"},
-      {"kind": "headline", "waypoints": [], "words": "top line last, left -> right"}
-     ],
-     "confidence": "medium",
-     "ready": false,
-     "note": "Both opened, but the small stages could not be compared with certainty.",
-     "sources": ["snell-script", "commons-jackpotte"]
-    }
-   }
-  },
-  "deva-hi.e": {
-   "glyph": "ए",
-   "forms": {
-    "isolated": {
-     "pen_downs": 3,
-     "strokes": [
-      {"kind": "body", "waypoints": [], "words": "short neck"},
-      {"kind": "body", "waypoints": [], "words": "slanted body with its foot"},
-      {"kind": "headline", "waypoints": [], "words": "top line last, left -> right"}
-     ],
-     "confidence": "high",
-     "ready": true,
-     "sources": ["snell-script", "commons-jackpotte"]
-    }
-   }
-  },
-  "deva-hi.ai": {
-   "glyph": "ऐ",
-   "forms": {
-    "isolated": {
-     "pen_downs": 2,
-     "strokes": [
-      {"kind": "body", "waypoints": [], "words": "ए"},
-      {"kind": "mark", "waypoints": [], "words": "slanted stroke above the line"}
-     ],
-     "confidence": "high",
-     "ready": true,
-     "note": "Both show the upper stroke as the last stage.",
-     "sources": ["snell-script", "commons-jackpotte"]
-    }
-   }
-  },
-  "deva-hi.o": {
-   "glyph": "ओ",
-   "forms": {
-    "isolated": {
-     "pen_downs": 2,
-     "strokes": [
-      {"kind": "body", "waypoints": [], "words": "आ"},
-      {"kind": "mark", "waypoints": [], "words": "slanted stroke above the second upright"}
-     ],
-     "confidence": "high",
-     "ready": true,
-     "note": "Both show the upper stroke as the last stage.",
-     "sources": ["snell-script", "commons-jackpotte"]
-    }
-   }
-  },
-  "deva-hi.au": {
-   "glyph": "औ",
-   "forms": {
-    "isolated": {
-     "pen_downs": 2,
-     "strokes": [
-      {"kind": "body", "waypoints": [], "words": "आ"},
-      {"kind": "mark", "waypoints": [], "words": "two slanted strokes above the second upright"}
-     ],
-     "confidence": "high",
-     "ready": true,
-     "note": "Both show the upper strokes as the last stage.",
-     "sources": ["snell-script", "commons-jackpotte"]
-    }
-   }
+  ],
+  "not_covered": {
+    "hebr": "Niqqud (14 items in the pack): no source opened says how the points are written.",
+    "deva": "Matras as separate items, anusvara, candrabindu, visarga, virama, nukta and the nukta letters, candra o, and all 12 conjuncts of the pack: only the general rules in 'rules' and in words.md; no per-item diagram was compared."
   }
- },
- "not_covered": {
-  "hebr": "Niqqud (14 items in the pack): no source opened says how the points are written.",
-  "deva": "Matras as separate items, anusvara, candrabindu, visarga, virama, nukta and the nukta letters, candra o, and all 12 conjuncts of the pack: only the general rules in 'rules' and in words.md; no per-item diagram was compared."
- }
 }
