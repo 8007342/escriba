@@ -29,6 +29,13 @@
   "Bars, dots and accents come after the body: the bar of f and t, the dot of i and j, the two dots of ё, accents and the tilde.",
   "A retrace may always be replaced by a lift, and the other way round: the same order with one more or one fewer pen-down is the same ductus."
  ],
+ "marks": {
+  "rule": "A letter with a mark is its base letter, written whole, and then the mark (rule 4 above; the dots of ё and the breve of й included). The marks themselves are drawn by the general school rules: acute, grave and the comma below from the top down; circumflex, caron, breve, tilde, macron and the bar of đ from left to right; two dots from left to right; the ring anticlockwise from the top; the cedilla from the letter down and round its hook. The table of letters is tool/refs/print/marks.json.",
+  "demo_evidence": "general rule",
+  "sources": ["background"],
+  "alternatives": ["the acute drawn upwards from the lower left, as many Spanish and Portuguese hands do", "the mark before the base in fast hands"],
+  "model_font": "í ì î ï ī are the dotless stem and the mark: the font draws no dot under the mark. ј ѕ Ј Ѕ are drawn as Latin j s J S."
+ },
  "letters": {
   "latn.a": {
    "glyph": "a",
@@ -49,6 +56,8 @@
      "sources": ["uji", "omniglot", "edu-arrows"],
      "variants": ["two-storey a of print type (NotoSans): hook from the top left over and down the stem, then the bowl", "ball-and-stick: bowl, lift, stem (half of the Omniglot writers)"],
      "ready_start": true,
+     "demo_evidence": "general rule",
+     "demo_note": "Noto Sans draws the two-storey a, which the sources (one-storey a) do not describe. Shown by the school rule for a hook-and-stem letter with a bowl: the hook over the top and the stem down in one stroke, then the bowl anticlockwise from the stem. Alternative: the bowl first.",
      "ready": true,
      "confidence": "high"
     }
@@ -169,6 +178,7 @@
      "sources": ["uji", "omniglot", "edu-arrows"],
      "variants": ["cursive f with a loop, started from the line (most UJI writers)"],
      "ready_start": true,
+     "demo_evidence": "two sources",
      "ready": false,
      "confidence": "medium"
     }
@@ -654,6 +664,7 @@
      "sources": ["uji", "omniglot", "edu-arrows"],
      "variants": ["with a bar through the middle (82% of the Spanish UJI writers; Wikipedia: Italy, Germany, Spain)", "cursive z with a descender (France: Z with a loop, Wikipedia)"],
      "ready_start": true,
+     "demo_evidence": "two sources",
      "ready": false,
      "confidence": "medium"
     }
@@ -680,6 +691,7 @@
      "variants": ["bottom left -> up to the top -> down to the bottom right, one stroke, then the bar"],
      "dispute": "Half of the UJI writers start at the bottom left and draw up and down in one stroke; the Victorian font starts at the top.",
      "ready_start": false,
+     "demo_evidence": "general rule",
      "ready": false,
      "confidence": "low"
     }
@@ -750,6 +762,7 @@
      ],
      "sources": ["uji", "edu-arrows"],
      "ready_start": true,
+     "demo_evidence": "two sources",
      "ready": false,
      "confidence": "medium"
     }
@@ -777,6 +790,7 @@
      "variants": ["stem and bottom bar in one stroke (an L), then the other bars"],
      "note": "The order of the three bars differs: UJI writers mostly draw stem and bottom bar as one L, then middle, then top. Show one order, reward none.",
      "ready_start": true,
+     "demo_evidence": "two sources",
      "ready": false,
      "confidence": "medium"
     }
@@ -802,6 +816,7 @@
      "sources": ["uji", "edu-arrows"],
      "variants": ["stem and top bar in one stroke"],
      "ready_start": true,
+     "demo_evidence": "two sources",
      "ready": false,
      "confidence": "medium"
     }
@@ -825,6 +840,7 @@
      "sources": ["uji", "edu-arrows"],
      "variants": ["bar as a separate stroke", "G with a stem down the right side (Victorian, New Zealand)"],
      "ready_start": true,
+     "demo_evidence": "two sources",
      "ready": false,
      "confidence": "medium"
     }
@@ -877,6 +893,7 @@
      "sources": ["uji", "edu-arrows"],
      "variants": ["plain stroke without bars (Kalam, 55% of UJI)", "with top and bottom bars (NotoSans render, a third of UJI)"],
      "ready_start": true,
+     "demo_evidence": "two sources",
      "ready": false,
      "confidence": "medium"
     }
@@ -902,6 +919,7 @@
      "variants": ["top bar first, then down, one stroke", "long bar to the left at the top (Wikipedia: Germany)"],
      "dispute": "64% of the UJI writers draw the top bar first, running into the stem.",
      "ready_start": true,
+     "demo_evidence": "general rule",
      "ready": false,
      "confidence": "low"
     }
@@ -948,6 +966,7 @@
      ],
      "sources": ["uji", "edu-arrows"],
      "ready_start": true,
+     "demo_evidence": "two sources",
      "ready": false,
      "confidence": "medium"
     }
@@ -974,6 +993,7 @@
      "variants": ["bottom left -> up -> down to the middle -> up -> down, one stroke"],
      "dispute": "Start at the top left and go down (55% of UJI; background: US programmes) against start at the bottom left and go up in one stroke (Victorian font, 65% of Omniglot for м, a quarter of UJI).",
      "ready_start": false,
+     "demo_evidence": "general rule",
      "ready": false,
      "confidence": "low"
     }
@@ -999,6 +1019,7 @@
      "variants": ["bottom left -> up -> slant down -> up, one stroke", "three separate strokes, right stem drawn downward"],
      "dispute": "The Victorian font starts at the bottom left and goes up; 64% of UJI start at the top and go down.",
      "ready_start": false,
+     "demo_evidence": "general rule",
      "ready": false,
      "confidence": "low"
     }
@@ -1069,6 +1090,7 @@
      ],
      "sources": ["uji", "edu-arrows"],
      "ready_start": true,
+     "demo_evidence": "two sources",
      "ready": false,
      "confidence": "medium"
     }
@@ -1092,6 +1114,7 @@
      ],
      "sources": ["uji", "edu-arrows"],
      "ready_start": true,
+     "demo_evidence": "two sources",
      "ready": false,
      "confidence": "medium"
     }
@@ -1114,6 +1137,7 @@
      ],
      "sources": ["uji", "edu-arrows"],
      "ready_start": true,
+     "demo_evidence": "two sources",
      "ready": false,
      "confidence": "medium"
     }
@@ -1141,6 +1165,7 @@
      "dispute": "order of stem and bar",
      "note": "Stem first: about two thirds of the UJI writers and the Victorian font. Bar first: about two thirds of the Omniglot writers for т. Accept both.",
      "ready_start": true,
+     "demo_evidence": "general rule",
      "ready": false,
      "confidence": "low"
     }
@@ -1164,6 +1189,7 @@
      "sources": ["uji", "edu-arrows"],
      "variants": ["with a stem down the right side, like u (Victorian, New Zealand)"],
      "ready_start": true,
+     "demo_evidence": "two sources",
      "ready": false,
      "confidence": "medium"
     }
@@ -1186,6 +1212,7 @@
      ],
      "sources": ["uji", "edu-arrows"],
      "ready_start": true,
+     "demo_evidence": "two sources",
      "ready": false,
      "confidence": "medium"
     }
@@ -1208,6 +1235,7 @@
      ],
      "sources": ["uji", "edu-arrows"],
      "ready_start": true,
+     "demo_evidence": "two sources",
      "ready": false,
      "confidence": "medium"
     }
@@ -1283,6 +1311,7 @@
      "sources": ["uji", "edu-arrows"],
      "variants": ["with a bar through the middle (86% of the Spanish UJI writers; Wikipedia: Italy, Germany, Spain)", "with a loop at the bottom (Wikipedia: France)"],
      "ready_start": true,
+     "demo_evidence": "two sources",
      "ready": false,
      "confidence": "medium"
     }
@@ -2017,6 +2046,8 @@
      "variants": ["one-storey а, written exactly like Latin a: what Russians write by hand"],
      "note": "Only Omniglot speaks for the two-storey shape. The one-storey shape has the evidence of Latin a.",
      "ready_start": false,
+     "demo_evidence": "one source",
+     "demo_note": "Omniglot only (pen data of the small print letter; the capital follows it).",
      "ready": false,
      "confidence": "low"
     }
@@ -2043,6 +2074,8 @@
      "sources": ["uji", "edu-arrows"],
      "dispute": "Half of the UJI writers start at the bottom left and draw up and down in one stroke; the Victorian font starts at the top.",
      "ready_start": false,
+     "demo_evidence": "two sources",
+     "demo_note": "Order measured on Latin A, the same shape: both sides from the top, then the bar.",
      "ready": false,
      "confidence": "low"
     }
@@ -2093,6 +2126,8 @@
      "sources": ["background"],
      "note": "No pen data for the capital (Omniglot has the small letter only) and no source opened. Assembled from Ь and Г.",
      "ready_start": false,
+     "demo_evidence": "general rule",
+     "demo_note": "No pen data and no source opened for the capital: stem, bowl, then the top bar, assembled from Ь and Г.",
      "ready": false,
      "confidence": "low"
     }
@@ -2169,6 +2204,8 @@
      "variants": ["one stroke: up the stem and right along the bar", "one stroke: left along the bar and down the stem"],
      "dispute": "Omniglot: stem then bar in 45%; one stroke in 40%, half of those from the foot upward and half from the right end of the bar.",
      "ready_start": false,
+     "demo_evidence": "one source",
+     "demo_note": "Omniglot only (pen data of the small print letter; the capital follows it).",
      "ready": false,
      "confidence": "low"
     }
@@ -2193,6 +2230,8 @@
      "variants": ["one stroke: up the stem and right along the bar", "one stroke: left along the bar and down the stem"],
      "dispute": "Omniglot: stem then bar in 45%; one stroke in 40%, half of those from the foot upward and half from the right end of the bar.",
      "ready_start": false,
+     "demo_evidence": "one source",
+     "demo_note": "Omniglot only (pen data of the small print letter; the capital follows it).",
      "ready": false,
      "confidence": "low"
     }
@@ -2220,6 +2259,8 @@
      "variants": ["handwritten д like Latin g (small) and D (capital): what Russians write by hand", "triangular Д with a pointed top"],
      "dispute": "No agreement at all in Omniglot (2 to 7 strokes, 55% start at the bottom). Order here is a guess from the top-down, left-to-right rule.",
      "ready_start": false,
+     "demo_evidence": "one source",
+     "demo_note": "Omniglot only (pen data of the small print letter; the capital follows it).",
      "ready": false,
      "confidence": "low"
     }
@@ -2247,6 +2288,8 @@
      "variants": ["handwritten д like Latin g (small) and D (capital): what Russians write by hand", "triangular Д with a pointed top"],
      "dispute": "No agreement at all in Omniglot (2 to 7 strokes, 55% start at the bottom). Order here is a guess from the top-down, left-to-right rule.",
      "ready_start": false,
+     "demo_evidence": "one source",
+     "demo_note": "Omniglot only (pen data of the small print letter; the capital follows it).",
      "ready": false,
      "confidence": "low"
     }
@@ -2298,6 +2341,8 @@
      ],
      "sources": ["uji", "edu-arrows"],
      "ready_start": true,
+     "demo_evidence": "two sources",
+     "demo_note": "Order measured on Latin E, the same shape. The order of the three bars differs between writers: the school order top, middle, bottom is shown.",
      "ready": false,
      "confidence": "medium"
     }
@@ -2379,6 +2424,8 @@
      "variants": ["an X with a stem through it (two diagonals, then the stem)"],
      "dispute": "Omniglot: 3 strokes in 55%, and no order reaches a third of the writers.",
      "ready_start": false,
+     "demo_evidence": "one source",
+     "demo_note": "Omniglot only. Middle stem first is shown; others write an X and then the stem.",
      "ready": false,
      "confidence": "low"
     }
@@ -2404,6 +2451,8 @@
      "variants": ["an X with a stem through it (two diagonals, then the stem)"],
      "dispute": "Omniglot: 3 strokes in 55%, and no order reaches a third of the writers.",
      "ready_start": false,
+     "demo_evidence": "one source",
+     "demo_note": "Omniglot only. Middle stem first is shown; others write an X and then the stem.",
      "ready": false,
      "confidence": "low"
     }
@@ -2480,6 +2529,8 @@
      "sources": ["omniglot"],
      "note": "One zigzag stroke in 70% of Omniglot. No second source.",
      "ready_start": false,
+     "demo_evidence": "one source",
+     "demo_note": "Omniglot only. Shown as three strokes; 70% of its writers draw one zigzag in the same order and direction.",
      "ready": false,
      "confidence": "low"
     }
@@ -2504,6 +2555,8 @@
      "sources": ["omniglot"],
      "note": "One zigzag stroke in 70% of Omniglot. No second source.",
      "ready_start": false,
+     "demo_evidence": "one source",
+     "demo_note": "Omniglot only. Shown as three strokes; 70% of its writers draw one zigzag in the same order and direction.",
      "ready": false,
      "confidence": "low"
     }
@@ -2630,6 +2683,8 @@
      "variants": ["pointed л like an upturned V", "one stroke from the bottom left"],
      "dispute": "Half of the Omniglot writers start at the bottom left and go up and over in one stroke.",
      "ready_start": false,
+     "demo_evidence": "one source",
+     "demo_note": "Omniglot only (pen data of the small print letter; the capital follows it).",
      "ready": false,
      "confidence": "low"
     }
@@ -2654,6 +2709,8 @@
      "variants": ["pointed л like an upturned V", "one stroke from the bottom left"],
      "dispute": "Half of the Omniglot writers start at the bottom left and go up and over in one stroke.",
      "ready_start": false,
+     "demo_evidence": "one source",
+     "demo_note": "Omniglot only (pen data of the small print letter; the capital follows it).",
      "ready": false,
      "confidence": "low"
     }
@@ -2680,6 +2737,8 @@
      "sources": ["uji", "omniglot", "edu-arrows"],
      "dispute": "Start at the top left and go down (55% of UJI; background: US programmes) against start at the bottom left and go up in one stroke (Victorian font, 65% of Omniglot for м, a quarter of UJI).",
      "ready_start": false,
+     "demo_evidence": "two sources",
+     "demo_note": "Order measured on Latin M, the same shape: left stem, then both slants and the right stem in one stroke.",
      "ready": false,
      "confidence": "low"
     }
@@ -2706,6 +2765,8 @@
      "sources": ["uji", "omniglot", "edu-arrows"],
      "dispute": "Start at the top left and go down (55% of UJI; background: US programmes) against start at the bottom left and go up in one stroke (Victorian font, 65% of Omniglot for м, a quarter of UJI).",
      "ready_start": false,
+     "demo_evidence": "two sources",
+     "demo_note": "Order measured on Latin M, the same shape: left stem, then both slants and the right stem in one stroke.",
      "ready": false,
      "confidence": "low"
     }
@@ -2836,6 +2897,8 @@
      "variants": ["one stroke from the bottom left", "three strokes: left, right, roof"],
      "dispute": "Omniglot: 30% start at the bottom left and go up, over and down in one stroke; the rest split between down-first and roof-first.",
      "ready_start": false,
+     "demo_evidence": "one source",
+     "demo_note": "Omniglot only (pen data of the small print letter; the capital follows it).",
      "ready": false,
      "confidence": "low"
     }
@@ -2860,6 +2923,8 @@
      "variants": ["one stroke from the bottom left", "three strokes: left, right, roof"],
      "dispute": "Omniglot: 30% start at the bottom left and go up, over and down in one stroke; the rest split between down-first and roof-first.",
      "ready_start": false,
+     "demo_evidence": "one source",
+     "demo_note": "Omniglot only (pen data of the small print letter; the capital follows it).",
      "ready": false,
      "confidence": "low"
     }
@@ -2989,6 +3054,8 @@
      "sources": ["uji", "omniglot", "edu-arrows"],
      "dispute": "order of stem and bar",
      "ready_start": true,
+     "demo_evidence": "two sources",
+     "demo_note": "Order measured on Latin T, the same shape. Writers differ on stem or bar first: the stem first is shown, as ductus.json has it.",
      "ready": false,
      "confidence": "low"
     }
@@ -3016,6 +3083,8 @@
      "sources": ["uji", "omniglot", "edu-arrows"],
      "dispute": "order of stem and bar",
      "ready_start": true,
+     "demo_evidence": "two sources",
+     "demo_note": "Order measured on Latin T, the same shape. Writers differ on stem or bar first: the stem first is shown, as ductus.json has it.",
      "ready": false,
      "confidence": "low"
     }
@@ -3093,6 +3162,8 @@
      "variants": ["two half rings on either side of the stem"],
      "note": "Ring first or stem first: Omniglot is split. Accept both.",
      "ready_start": false,
+     "demo_evidence": "one source",
+     "demo_note": "Omniglot only, and split between ring first and stem first: the ring first is shown.",
      "ready": false,
      "confidence": "low"
     }
@@ -3118,6 +3189,8 @@
      "variants": ["two half rings on either side of the stem"],
      "note": "Ring first or stem first: Omniglot is split. Accept both.",
      "ready_start": false,
+     "demo_evidence": "one source",
+     "demo_note": "Omniglot only, and split between ring first and stem first: the ring first is shown.",
      "ready": false,
      "confidence": "low"
     }
@@ -3196,6 +3269,8 @@
      "sources": ["omniglot"],
      "note": "Omniglot only: 2 strokes in 55%.",
      "ready_start": false,
+     "demo_evidence": "one source",
+     "demo_note": "Omniglot only (pen data of the small print letter; the capital follows it).",
      "ready": false,
      "confidence": "low"
     }
@@ -3220,6 +3295,8 @@
      "sources": ["omniglot"],
      "note": "Omniglot only: 2 strokes in 55%.",
      "ready_start": false,
+     "demo_evidence": "one source",
+     "demo_note": "Omniglot only (pen data of the small print letter; the capital follows it).",
      "ready": false,
      "confidence": "low"
     }
@@ -3244,6 +3321,8 @@
      "variants": ["one stroke: down, across, up to the top right, down again (40% of Omniglot)"],
      "note": "Omniglot only.",
      "ready_start": false,
+     "demo_evidence": "one source",
+     "demo_note": "Omniglot only (pen data of the small print letter; the capital follows it).",
      "ready": false,
      "confidence": "low"
     }
@@ -3268,6 +3347,8 @@
      "variants": ["one stroke: down, across, up to the top right, down again (40% of Omniglot)"],
      "note": "Omniglot only.",
      "ready_start": false,
+     "demo_evidence": "one source",
+     "demo_note": "Omniglot only (pen data of the small print letter; the capital follows it).",
      "ready": false,
      "confidence": "low"
     }
@@ -3292,6 +3373,8 @@
      "sources": ["omniglot"],
      "note": "Omniglot only, and no order reaches a third of the writers.",
      "ready_start": false,
+     "demo_evidence": "one source",
+     "demo_note": "Omniglot only, and no order reaches a third of its writers: left stem with the base, then the two other stems, left to right.",
      "ready": false,
      "confidence": "low"
     }
@@ -3316,6 +3399,8 @@
      "sources": ["omniglot"],
      "note": "Omniglot only, and no order reaches a third of the writers.",
      "ready_start": false,
+     "demo_evidence": "one source",
+     "demo_note": "Omniglot only, and no order reaches a third of its writers: left stem with the base, then the two other stems, left to right.",
      "ready": false,
      "confidence": "low"
     }
@@ -3341,6 +3426,8 @@
      "sources": ["omniglot"],
      "note": "Omniglot only.",
      "ready_start": false,
+     "demo_evidence": "one source",
+     "demo_note": "Omniglot only (pen data of the small print letter; the capital follows it).",
      "ready": false,
      "confidence": "low"
     }
@@ -3366,6 +3453,8 @@
      "sources": ["omniglot"],
      "note": "Omniglot only.",
      "ready_start": false,
+     "demo_evidence": "one source",
+     "demo_note": "Omniglot only (pen data of the small print letter; the capital follows it).",
      "ready": false,
      "confidence": "low"
     }
@@ -3389,6 +3478,8 @@
      "sources": ["omniglot"],
      "note": "Omniglot only.",
      "ready_start": false,
+     "demo_evidence": "one source",
+     "demo_note": "Omniglot only (pen data of the small print letter; the capital follows it).",
      "ready": false,
      "confidence": "low"
     }
@@ -3412,6 +3503,8 @@
      "sources": ["omniglot"],
      "note": "Omniglot only.",
      "ready_start": false,
+     "demo_evidence": "one source",
+     "demo_note": "Omniglot only (pen data of the small print letter; the capital follows it).",
      "ready": false,
      "confidence": "low"
     }
@@ -3436,6 +3529,8 @@
      "sources": ["omniglot"],
      "note": "Omniglot only: stem, bowl, right stem.",
      "ready_start": false,
+     "demo_evidence": "one source",
+     "demo_note": "Omniglot only (pen data of the small print letter; the capital follows it).",
      "ready": false,
      "confidence": "low"
     }
@@ -3460,6 +3555,8 @@
      "sources": ["omniglot"],
      "note": "Omniglot only: stem, bowl, right stem.",
      "ready_start": false,
+     "demo_evidence": "one source",
+     "demo_note": "Omniglot only (pen data of the small print letter; the capital follows it).",
      "ready": false,
      "confidence": "low"
     }
@@ -3483,6 +3580,8 @@
      "sources": ["omniglot"],
      "note": "Omniglot only.",
      "ready_start": false,
+     "demo_evidence": "one source",
+     "demo_note": "Omniglot only (pen data of the small print letter; the capital follows it).",
      "ready": false,
      "confidence": "low"
     }
@@ -3506,6 +3605,8 @@
      "sources": ["omniglot"],
      "note": "Omniglot only.",
      "ready_start": false,
+     "demo_evidence": "one source",
+     "demo_note": "Omniglot only (pen data of the small print letter; the capital follows it).",
      "ready": false,
      "confidence": "low"
     }
@@ -3529,6 +3630,8 @@
      "sources": ["omniglot"],
      "note": "Omniglot only: 95% two strokes, 100% clockwise.",
      "ready_start": false,
+     "demo_evidence": "one source",
+     "demo_note": "Omniglot only (pen data of the small print letter; the capital follows it).",
      "ready": false,
      "confidence": "low"
     }
@@ -3552,6 +3655,8 @@
      "sources": ["omniglot"],
      "note": "Omniglot only: 95% two strokes, 100% clockwise.",
      "ready_start": false,
+     "demo_evidence": "one source",
+     "demo_note": "Omniglot only (pen data of the small print letter; the capital follows it).",
      "ready": false,
      "confidence": "low"
     }
@@ -3576,6 +3681,8 @@
      "sources": ["omniglot"],
      "note": "Omniglot only: stem, bar, ring in 75%.",
      "ready_start": false,
+     "demo_evidence": "one source",
+     "demo_note": "Omniglot only (pen data of the small print letter; the capital follows it).",
      "ready": false,
      "confidence": "low"
     }
@@ -3600,6 +3707,8 @@
      "sources": ["omniglot"],
      "note": "Omniglot only: stem, bar, ring in 75%.",
      "ready_start": false,
+     "demo_evidence": "one source",
+     "demo_note": "Omniglot only (pen data of the small print letter; the capital follows it).",
      "ready": false,
      "confidence": "low"
     }
@@ -3624,6 +3733,8 @@
      "sources": ["omniglot"],
      "note": "Omniglot only: right stem first in 85%.",
      "ready_start": false,
+     "demo_evidence": "one source",
+     "demo_note": "Omniglot only (pen data of the small print letter; the capital follows it).",
      "ready": false,
      "confidence": "low"
     }
@@ -3647,6 +3758,235 @@
      ],
      "sources": ["omniglot"],
      "note": "Omniglot only: right stem first in 85%.",
+     "ready_start": false,
+     "demo_evidence": "one source",
+     "demo_note": "Omniglot only (pen data of the small print letter; the capital follows it).",
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "cyrl.љ": {
+   "glyph": "љ",
+   "forms": {
+    "print": {
+     "pen_downs": 3,
+     "min_pen_downs": 2,
+     "accepted_pen_downs": [2, 3],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.3,0],[0.25,0.7],[0.02,1]], "words": "as л: start at the top -> slant down the left side to the foot"},
+      {"kind": "body", "waypoints": [[0.3,0],[0.6,0],[0.6,1]], "words": "lift -> from the top right along the roof -> straight down"},
+      {"kind": "body", "waypoints": [[0.6,0.45],[0.8,0.45],[0.97,0.72],[0.8,1],[0.6,1]], "words": "as ь: back up to the middle (retrace, or lift) -> clockwise round the bowl to the foot"}
+     ],
+     "start": {"vertical": "top", "horizontal": "left|centre", "first_move": "down"},
+     "evidence": [],
+     "sources": ["omniglot", "background"],
+     "note": "Macedonian and Serbian. No source opened for this letter: assembled from л and ь, each of which rests on Omniglot only.",
+     "demo_evidence": "general rule",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "cyrl.Љ": {
+   "glyph": "Љ",
+   "forms": {
+    "print": {
+     "pen_downs": 3,
+     "min_pen_downs": 2,
+     "accepted_pen_downs": [2, 3],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.3,0],[0.25,0.7],[0.02,1]], "words": "as л: start at the top -> slant down the left side to the foot"},
+      {"kind": "body", "waypoints": [[0.3,0],[0.6,0],[0.6,1]], "words": "lift -> from the top right along the roof -> straight down"},
+      {"kind": "body", "waypoints": [[0.6,0.45],[0.8,0.45],[0.97,0.72],[0.8,1],[0.6,1]], "words": "as ь: back up to the middle (retrace, or lift) -> clockwise round the bowl to the foot"}
+     ],
+     "start": {"vertical": "top", "horizontal": "left|centre", "first_move": "down"},
+     "evidence": [],
+     "sources": ["omniglot", "background"],
+     "note": "Macedonian and Serbian. No source opened for this letter: assembled from л and ь, each of which rests on Omniglot only.",
+     "demo_evidence": "general rule",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "cyrl.њ": {
+   "glyph": "њ",
+   "forms": {
+    "print": {
+     "pen_downs": 3,
+     "min_pen_downs": 3,
+     "accepted_pen_downs": [3, 4],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.05,0],[0.05,1]], "words": "as н: start at the top left -> straight down"},
+      {"kind": "body", "waypoints": [[0.55,0],[0.55,1]], "words": "lift -> second stem from the top straight down"},
+      {"kind": "body", "waypoints": [[0.05,0.45],[0.55,0.45],[0.8,0.45],[0.97,0.72],[0.8,1],[0.55,1]], "words": "lift -> bar from the left stem across to the second stem -> on, clockwise round the bowl to the foot"}
+     ],
+     "start": {"vertical": "top", "horizontal": "left", "first_move": "down"},
+     "evidence": [],
+     "sources": ["uji", "omniglot", "edu-arrows", "background"],
+     "note": "Macedonian and Serbian. No source opened for this letter: assembled from н (evidence of Latin H) and ь (Omniglot only). The bar and the bowl may also be two strokes.",
+     "demo_evidence": "general rule",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "cyrl.Њ": {
+   "glyph": "Њ",
+   "forms": {
+    "print": {
+     "pen_downs": 3,
+     "min_pen_downs": 3,
+     "accepted_pen_downs": [3, 4],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.05,0],[0.05,1]], "words": "as н: start at the top left -> straight down"},
+      {"kind": "body", "waypoints": [[0.55,0],[0.55,1]], "words": "lift -> second stem from the top straight down"},
+      {"kind": "body", "waypoints": [[0.05,0.45],[0.55,0.45],[0.8,0.45],[0.97,0.72],[0.8,1],[0.55,1]], "words": "lift -> bar from the left stem across to the second stem -> on, clockwise round the bowl to the foot"}
+     ],
+     "start": {"vertical": "top", "horizontal": "left", "first_move": "down"},
+     "evidence": [],
+     "sources": ["uji", "omniglot", "edu-arrows", "background"],
+     "note": "Macedonian and Serbian. No source opened for this letter: assembled from н (evidence of Latin H) and ь (Omniglot only). The bar and the bowl may also be two strokes.",
+     "demo_evidence": "general rule",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "cyrl.џ": {
+   "glyph": "џ",
+   "forms": {
+    "print": {
+     "pen_downs": 3,
+     "min_pen_downs": 2,
+     "accepted_pen_downs": [2, 3],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.05,0],[0.05,0.85],[0.95,0.85]], "words": "as ц: start at the top left -> straight down -> right along the line"},
+      {"kind": "body", "waypoints": [[0.95,0],[0.95,0.85]], "words": "lift -> right stem from the top straight down"},
+      {"kind": "late", "waypoints": [[0.5,0.85],[0.5,1]], "words": "the small tail last, in the middle: straight down"}
+     ],
+     "start": {"vertical": "top", "horizontal": "left", "first_move": "down"},
+     "evidence": [],
+     "sources": ["omniglot", "background"],
+     "note": "Macedonian and Serbian. No source opened for this letter: written as ц (Omniglot only), with the tail in the middle.",
+     "demo_evidence": "general rule",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "cyrl.Џ": {
+   "glyph": "Џ",
+   "forms": {
+    "print": {
+     "pen_downs": 3,
+     "min_pen_downs": 2,
+     "accepted_pen_downs": [2, 3],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.05,0],[0.05,0.85],[0.95,0.85]], "words": "as ц: start at the top left -> straight down -> right along the line"},
+      {"kind": "body", "waypoints": [[0.95,0],[0.95,0.85]], "words": "lift -> right stem from the top straight down"},
+      {"kind": "late", "waypoints": [[0.5,0.85],[0.5,1]], "words": "the small tail last, in the middle: straight down"}
+     ],
+     "start": {"vertical": "top", "horizontal": "left", "first_move": "down"},
+     "evidence": [],
+     "sources": ["omniglot", "background"],
+     "note": "Macedonian and Serbian. No source opened for this letter: written as ц (Omniglot only), with the tail in the middle.",
+     "demo_evidence": "general rule",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "cyrl.ј": {
+   "glyph": "ј",
+   "forms": {
+    "print": {
+     "pen_downs": 2,
+     "min_pen_downs": 2,
+     "accepted_pen_downs": [2, 2],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.6,0.3],[0.6,0.85],[0.35,1],[0.1,0.9]], "words": "start at the top of the stem -> straight down below the line -> hook to the left"},
+      {"kind": "dot", "waypoints": [[0.6,0.05]], "words": "lift -> dot above, last"}
+     ],
+     "start": {"vertical": "top", "horizontal": "right", "first_move": "down"},
+     "evidence": [],
+     "sources": ["uji", "omniglot", "edu-arrows"],
+     "shape_twin": "latn.j",
+     "note": "Macedonian and Serbian. The same shape as Latin j: its evidence is borrowed.",
+     "demo_evidence": "two sources",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "cyrl.Ј": {
+   "glyph": "Ј",
+   "forms": {
+    "print": {
+     "pen_downs": 1,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 1],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.7,0],[0.7,0.8],[0.45,1],[0.1,0.85]], "words": "start at the top -> straight down -> hook to the left"}
+     ],
+     "start": {"vertical": "top", "horizontal": "right", "first_move": "down"},
+     "evidence": [],
+     "sources": ["uji", "edu-arrows"],
+     "shape_twin": "latn.J",
+     "note": "Macedonian and Serbian. The same shape as Latin J without a top bar: its evidence is borrowed.",
+     "demo_evidence": "two sources",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "cyrl.ѕ": {
+   "glyph": "ѕ",
+   "forms": {
+    "print": {
+     "pen_downs": 1,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 1],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.88,0.15],[0.5,0],[0.15,0.25],[0.5,0.5],[0.85,0.75],[0.5,1],[0.1,0.85]], "words": "start at the top right -> curve left over the top -> swing right through the middle -> round the bottom to the left"}
+     ],
+     "start": {"vertical": "top", "horizontal": "right", "first_move": "left"},
+     "evidence": [],
+     "sources": ["uji", "omniglot", "edu-arrows"],
+     "shape_twin": "latn.s",
+     "note": "Macedonian. The same shape as Latin s: its evidence is borrowed.",
+     "demo_evidence": "two sources",
+     "ready_start": false,
+     "ready": false,
+     "confidence": "low"
+    }
+   }
+  },
+  "cyrl.Ѕ": {
+   "glyph": "Ѕ",
+   "forms": {
+    "print": {
+     "pen_downs": 1,
+     "min_pen_downs": 1,
+     "accepted_pen_downs": [1, 1],
+     "strokes": [
+      {"kind": "body", "waypoints": [[0.88,0.15],[0.5,0],[0.15,0.25],[0.5,0.5],[0.85,0.75],[0.5,1],[0.1,0.85]], "words": "start at the top right -> curve left over the top -> swing right through the middle -> round the bottom to the left"}
+     ],
+     "start": {"vertical": "top", "horizontal": "right", "first_move": "left"},
+     "evidence": [],
+     "sources": ["uji", "edu-arrows"],
+     "shape_twin": "latn.S",
+     "note": "Macedonian. The same shape as Latin S: its evidence is borrowed.",
+     "demo_evidence": "two sources",
      "ready_start": false,
      "ready": false,
      "confidence": "low"

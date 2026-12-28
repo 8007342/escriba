@@ -14,19 +14,20 @@ use rustybuzz::{Face, UnicodeBuffer, ttf_parser};
 use serde_json::{Value, json};
 
 struct Set { id: &'static str, name: &'static str, font: &'static str, family: &'static str, ductus: &'static str }
-const SETS: [Set; 3] = [
+const SETS: [Set; 4] = [
     Set { id: "latn", name: "Latin", font: "NotoSans-Regular", family: "Noto Sans", ductus: "latin-cyrillic" },
     Set { id: "cyrl", name: "Cyrillic", font: "NotoSans-Regular", family: "Noto Sans", ductus: "latin-cyrillic" },
+    Set { id: "grek", name: "Greek", font: "NotoSans-Regular", family: "Noto Sans", ductus: "greek" },
     Set { id: "deva", name: "Devanagari", font: "NotoSansDevanagari-Regular", family: "Noto Sans Devanagari", ductus: "hebrew-devanagari" },
 ];
 
-struct Letter { glyph: String, sources: Vec<String>, borrowed: Option<String>, strokes: Value }
+struct Letter { glyph: String, sources: Vec<String>, borrowed: Option<String>, strokes: Value, made: Option<(String, String)>, evidence: Option<String> }
 struct Fit { strokes: Vec<Vec<P>>, mask: Mask, inner: (f64, f64, f64, f64), adv: f64, problems: Vec<String> }
 
 fn text(v: &Value) -> String { v.as_str().unwrap().to_string() }
 
 /// The letters of [set] the research marks ready, in its order.
-fn ready(set: &Set, ductus: &Value) -> Vec<Letter> {
+fn ready(set: &Set, ductus: &Value, only: &[&String]) -> Vec<Letter> {
     let all: Vec<&Value> = match &ductus["letters"] {
         Value::Object(m) => m.iter().filter(|(k, _)| k.starts_with(set.id)).map(|(_, v)| v).collect(),
         Value::Array(a) => a.iter().filter(|l| ('\u{900}'..'\u{980}').contains(&l["glyph"].as_str().unwrap().chars().next().unwrap())).collect(),
@@ -34,11 +35,11 @@ fn ready(set: &Set, ductus: &Value) -> Vec<Letter> {
     };
     all.into_iter().filter_map(|l| {
         let f = l["forms"].get("print").or(l["forms"].get("isolated"))?;
-        (f["ready"] == true).then(|| Letter {
+        (f["ready"] == true || f["demo_evidence"].is_string() || only.contains(&&text(&l["glyph"]))).then(|| Letter {
             glyph: text(&l["glyph"]),
             sources: f["sources"].as_array().unwrap().iter().map(text).collect(),
             borrowed: f["shape_twin"].as_str().map(|t| t.rsplit('.').next().unwrap().to_string()),
-            strokes: f["strokes"].clone(),
+            strokes: f["strokes"].clone(), made: None, evidence: f["demo_evidence"].as_str().map(String::from),
         })
     }).collect()
 }
@@ -106,6 +107,62 @@ fn fit(face: &Face, glyph: &str, strokes: &Value) -> Fit {
     // The corners of a slanted end are up to 0.1 em away.
     if gap > 0.105 { problems.push(format!("ink {gap:.2} em from the path")); }
     Fit { strokes: out, mask, inner, adv, problems }
+}
+
+/// The middle of a mark, column by column (left to right) or row by row
+/// (top to bottom), half a pen short of both ends.
+fn spine(m: &Mask, part: &[usize], across: bool) -> Vec<P> {
+    let mut by: std::collections::BTreeMap<usize, (f64, f64)> = Default::default();
+    for &i in part { let (x, y) = (i % m.w, i / m.w); let (k, v) = if across { (x, y) } else { (y, x) }; let e = by.entry(k).or_insert((0.0, 0.0)); e.0 += v as f64; e.1 += 1.0; }
+    let pts: Vec<P> = by.iter().map(|(&k, &(s, n))| { let (a, b) = (k as f64 + 0.5, s / n + 0.5); if across { (m.ox + a, m.oy + b) } else { (m.ox + b, m.oy + a) } }).collect();
+    let cut = (0.03 * RES) as usize;
+    let pts = if pts.len() > 3 * cut { pts[cut..pts.len() - cut].to_vec() } else { pts };
+    let mut thin: Vec<P> = pts.iter().step_by(4).copied().collect();
+    if thin.last() != pts.last() { thin.push(*pts.last().unwrap()); }
+    smooth(&resample(&thin, 2.0))
+}
+
+/// A letter made of a base letter and a mark: the base's strokes first,
+/// then the mark by the school rule for its kind. The mark is the ink the
+/// base letter does not explain.
+fn fit_marked(face: &Face, glyph: &str, base: &str, strokes: &Value, mark: &str) -> Fit {
+    let mut f = fit(face, base, strokes);
+    if glyph.chars().any(|c| face.glyph_index(c).is_none()) { f.problems.push("the font has no such glyph".into()); return f; }
+    let (polys, adv) = outline(face, glyph, RES);
+    let (bpolys, _) = outline(face, base, RES);
+    let mut d = (0.0, 0.0);
+    'find: for b in &bpolys { for c in &polys { if b.len() == c.len() && b.len() > 2 {
+        let o = (c[0].0 - b[0].0, c[0].1 - b[0].1);
+        if b.iter().zip(c).all(|(p, q)| (q.0 - p.0 - o.0).abs() < 0.01 && (q.1 - p.1 - o.1).abs() < 0.01) { d = o; break 'find; } } } }
+    let b = bounds(polys.iter().flatten().copied());
+    let mask = Mask::draw(&polys, b);
+    let moved: Vec<Vec<P>> = bpolys.iter().map(|p| p.iter().map(|q| (q.0 + d.0, q.1 + d.1)).collect()).collect();
+    let bm = Mask::draw(&moved, b);
+    let mut rest = Mask { w: mask.w, h: mask.h, ox: mask.ox, oy: mask.oy, px: mask.px.clone() };
+    for i in 0..bm.px.len() { if bm.px[i] { let (x, y) = ((i % bm.w) as i64, (i / bm.w) as i64);
+        for yy in y - 2..=y + 2 { for xx in x - 2..=x + 2 { if xx >= 0 && yy >= 0 && (xx as usize) < bm.w && (yy as usize) < bm.h { rest.px[yy as usize * bm.w + xx as usize] = false; } } } } }
+    let mut parts: Vec<Vec<usize>> = rest.parts().into_iter().filter(|p| p.len() >= 60).collect();
+    parts.sort_by_key(|p| p.iter().map(|i| i % rest.w).min());
+    for s in &mut f.strokes { for p in s.iter_mut() { *p = (p.0 + d.0, p.1 + d.1); } }
+    f.inner = (f.inner.0 + d.0, f.inner.1 + d.1, f.inner.2 + d.0, f.inner.3 + d.1);
+    let want = match mark { "same" => 0, "diaeresis" => 2, "bar" => parts.len().max(1), _ => 1 };
+    if parts.len() != want { f.problems.push(format!("{mark}: {} parts of ink beside the base, {want} expected", parts.len())); }
+    else { match mark {
+        "same" => {}
+        "bar" => { let c = bounds(parts.iter().flatten().map(|&i| rest.pos(i))); let (y, r) = ((c.1 + c.3) / 2.0, 0.03 * RES);
+            f.strokes.push(resample(&[(c.0 + r, y), (c.2 - r, y)], 0.05 * RES)); }
+        "diaeresis" | "dot" => for p in &parts { let c = bounds(p.iter().map(|&i| rest.pos(i))); let (c, r) = (((c.0 + c.2) / 2.0, (c.1 + c.3) / 2.0), 0.012 * RES);
+            f.strokes.push(vec![(c.0 - r, c.1 - r), c, (c.0 + r, c.1 + r)]); },
+        "ring" => { let c = bounds(parts[0].iter().map(|&i| rest.pos(i))); let (mx, my, rx, ry) = ((c.0 + c.2) / 2.0, (c.1 + c.3) / 2.0, (c.2 - c.0) / 2.0 - 0.028 * RES, (c.3 - c.1) / 2.0 - 0.028 * RES);
+            f.strokes.push((0..=24).map(|k| { let a = std::f64::consts::TAU * k as f64 / 24.0 + 0.5; (mx + rx * a.sin(), my - ry * a.cos()) }).rev().collect()); }
+        "cedilla" => { let c = bounds(parts[0].iter().map(|&i| rest.pos(i))); let line = rest.thin(&parts[0]);
+            let t: Vec<P> = [(0.4, 0.0), (0.45, 0.3), (0.95, 0.6), (0.6, 0.97), (0.0, 0.9)].iter().map(|w| (c.0 + w.0 * (c.2 - c.0), c.1 + w.1 * (c.3 - c.1))).collect();
+            f.strokes.push(smooth(&walk(&rest, &line, &resample(&t, STEP)))); }
+        "circumflex" | "caron" | "breve" | "tilde" | "macron" => f.strokes.push(spine(&rest, &parts[0], true)),
+        _ => f.strokes.push(spine(&rest, &parts[0], false)),
+    } }
+    f.mask = mask; f.adv = adv;
+    f
 }
 
 /// A smooth curve through [t] (Catmull-Rom).
@@ -184,20 +241,48 @@ fn preview(path: &str, digits: &Face, fits: &[(String, Fit)], grid: bool) {
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let root = args.first().expect("usage: print-refs <repo root> [--preview folder] [--grid] [letter ...]").clone();
+    let wide = args.iter().position(|a| a == "--sans").map(|i| args[i + 1].clone());
     let folder = args.iter().position(|a| a == "--preview").map(|i| args[i + 1].clone());
     let grid = args.iter().any(|a| a == "--grid");
-    let only: Vec<&String> = args[1..].iter().filter(|a| !a.starts_with("--") && Some(*a) != folder.as_ref()).collect();
+    let only: Vec<&String> = args[1..].iter().filter(|a| !a.starts_with("--") && Some(*a) != folder.as_ref() && Some(*a) != wide.as_ref()).collect();
     let read = |p: &str| -> Value { serde_json::from_str(&std::fs::read_to_string(format!("{root}/{p}")).unwrap()).unwrap() };
     let templates = read("tool/refs/print/templates.json");
     let font = |name: &str| std::fs::read(format!("{root}/assets/fonts/script/{name}.ttf")).unwrap();
-    let sans = font("NotoSans-Regular");
+    let sans = match &wide { Some(p) => std::fs::read(p).unwrap(), None => font("NotoSans-Regular") };
     let digits = Face::from_slice(&sans, 0).unwrap();
+    // Letters made by rule from a base and a mark, and the bases known so far.
+    let marks = read("tool/refs/print/marks.json");
+    let mut known: std::collections::BTreeMap<String, (Value, Vec<String>, bool)> = Default::default();
+    for (g, s) in marks["bases"].as_object().unwrap() { known.insert(g.clone(), (s.clone(), vec!["school-rule".into()], true)); }
     for set in &SETS {
-        let bytes = font(set.font);
+        let bytes = if set.font == "NotoSans-Regular" { sans.clone() } else { font(set.font) };
+        let file = format!("docs/research/{}-stroke-order/ductus.json", set.ductus);
+        if !std::path::Path::new(&format!("{root}/{file}")).exists() { continue; }
         let face = Face::from_slice(&bytes, 0).unwrap();
-        let placed = &templates[set.id];
-        let mut letters = ready(set, &read(&format!("docs/research/{}-stroke-order/ductus.json", set.ductus)));
+        let mut placed = templates[set.id].clone();
+        if placed.is_null() { placed = json!({"hold": {}}); }
+        // templates-<set>.json adds to templates.json.
+        if let Ok(more) = std::fs::read_to_string(format!("{root}/tool/refs/print/templates-{}.json", set.id)) { for (k, v) in serde_json::from_str::<Value>(&more).unwrap().as_object().unwrap() { if k == "hold" { for (g, why) in v.as_object().unwrap() { placed["hold"][g] = why.clone(); } } else { placed[k] = v.clone(); } } }
+        let placed = &placed;
+        let ductus = read(&file);
+        let every: Vec<String> = match &ductus["letters"] { Value::Object(m) => m.iter().filter(|(k, _)| k.starts_with(set.id)).map(|(_, v)| text(&v["glyph"])).collect(), _ => vec![] };
+        let every: Vec<&String> = every.iter().collect();
+        let shown: Vec<String> = ready(set, &ductus, &[]).into_iter().map(|l| l.glyph).collect();
+        for l in ready(set, &ductus, &every) { let ok = shown.contains(&l.glyph) && placed["hold"].get(&l.glyph).is_none();
+            known.entry(l.glyph.clone()).or_insert((placed.get(&l.glyph).unwrap_or(&l.strokes).clone(), l.sources, ok)); }
+        let mut letters = ready(set, &ductus, &only);
+        letters.retain(|l| !marks[set.id].as_object().is_some_and(|m| m.values().any(|k| k.get(&l.glyph).is_some())));
         if !only.is_empty() { letters.retain(|l| only.contains(&&l.glyph)); }
+        let mut made = vec![];
+        for (mark, list) in marks[set.id].as_object().into_iter().flatten() { for (g, base) in list.as_object().unwrap() {
+            if !only.is_empty() && !only.contains(&g) { continue; }
+            let base = text(base);
+            let Some((strokes, sources, ok)) = known.get(&base).cloned() else { println!("without demo  {}  {g}  its base {base} is not in the research", set.id); continue };
+            let mut sources = sources; sources.push(format!("mark-rule:{mark}"));
+            let twin = (mark == "same").then(|| base.clone());
+            made.push((Letter { glyph: g.clone(), sources, borrowed: twin, strokes, made: Some((base, mark.clone())), evidence: Some("general rule".into()) }, ok));
+        } }
+        made.sort_by(|a, b| a.0.glyph.cmp(&b.0.glyph));
         let fits: Vec<(String, Fit)> = std::thread::scope(|s| {
             let hs: Vec<_> = letters.iter().map(|l| { let face = &face; s.spawn(move || {
                 let mut f = fit(face, &l.glyph, placed.get(&l.glyph).unwrap_or(&l.strokes));
@@ -206,6 +291,13 @@ fn main() {
             }) }).collect();
             hs.into_iter().map(|h| h.join().unwrap()).collect()
         });
+        let mut fits = fits;
+        for (l, ok) in made { let (base, mark) = l.made.clone().unwrap();
+            let mut f = fit_marked(&face, &l.glyph, &base, &l.strokes, &mark);
+            if !ok && only.is_empty() { f.problems.insert(0, format!("its base {base} has no demo")); }
+            if let Some(why) = placed["hold"].get(&l.glyph) { f.problems.insert(0, format!("held: {}", text(why))); }
+            if f.problems.is_empty() { known.entry(l.glyph.clone()).or_insert((Value::Null, l.sources.clone(), false)); }
+            fits.push((l.glyph.clone(), f)); letters.push(l); }
         if let Some(p) = &folder { if !fits.is_empty() { for (i, part) in fits.chunks(15).enumerate() { preview(&format!("{p}/{}-{}.png", set.id, i + 1), &digits, part, grid); } } }
         let out = format!("{root}/assets/refs/{}", set.id);
         if only.is_empty() { let _ = std::fs::remove_dir_all(&out); std::fs::create_dir_all(&out).unwrap(); }
@@ -222,6 +314,8 @@ fn main() {
             let mut j = json!({"glyph": l.glyph, "space": "em", "license": "GPL-3.0 (escriba)", "sources": l.sources,
                 "source": format!("escriba {} strokes, fitted to {}; order after: {}{from}", set.name, set.family, l.sources.join(", ")), "strokes": strokes, "acceptedOrders": []});
             if let Some(t) = &l.borrowed { j["borrowedFrom"] = json!({"script": "latn", "glyph": t}); }
+            if let Some((base, mark)) = &l.made { j["composedFrom"] = json!({"base": base, "mark": mark}); }
+            if let Some(e) = &l.evidence { j["evidence"] = json!(e); }
             let name = l.glyph.chars().map(|c| format!("{:04x}", c as u32)).collect::<Vec<_>>().join("_");
             std::fs::write(format!("{out}/{name}.json"), j.to_string() + "\n").unwrap();
         }

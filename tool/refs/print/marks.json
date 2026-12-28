@@ -1,0 +1,29 @@
+{
+  "about": "Letters made by rule: the base letter's strokes first, then the mark. The mark is the ink the base letter does not explain, drawn by the rule of its kind: acute, grave, tonos and the comma below from the top down; circumflex, caron, breve, tilde and macron from left to right; dots from left to right; the ring anticlockwise from the top; the cedilla from the letter down and round its hook; the bar of đ from left to right. 'same' is a letter drawn exactly like its base. 'bases' are shapes that exist only under a mark. The sources are in docs/research/latin-cyrillic-stroke-order/ductus.json under 'marks'.",
+  "bases": {
+    "ı": [{ "straight": true, "waypoints": [[0.5, 0], [0.5, 1]] }]
+  },
+  "latn": {
+    "acute": { "á": "a", "é": "e", "í": "ı", "ó": "o", "ú": "u", "ć": "c", "Á": "A", "É": "E", "Í": "I", "Ó": "O", "Ú": "U", "Ć": "C" },
+    "grave": { "à": "a", "è": "e", "ì": "ı", "ò": "o", "ù": "u", "À": "A", "È": "E", "Ì": "I", "Ò": "O", "Ù": "U" },
+    "circumflex": { "â": "a", "ê": "e", "î": "ı", "ô": "o", "û": "u", "Â": "A", "Ê": "E", "Î": "I", "Ô": "O", "Û": "U" },
+    "tilde": { "ã": "a", "õ": "o", "ñ": "n", "Ã": "A", "Õ": "O", "Ñ": "N" },
+    "diaeresis": { "ä": "a", "ë": "e", "ï": "ı", "ö": "o", "ü": "u", "ÿ": "y", "Ä": "A", "Ë": "E", "Ï": "I", "Ö": "O", "Ü": "U", "Ÿ": "Y" },
+    "ring": { "å": "a", "Å": "A" },
+    "breve": { "ă": "a", "Ă": "A" },
+    "macron": { "ā": "a", "ē": "e", "ī": "ı", "ō": "o", "Ā": "A", "Ē": "E", "Ī": "I", "Ō": "O" },
+    "caron": { "č": "c", "š": "s", "ž": "z", "Č": "C", "Š": "S", "Ž": "Z" },
+    "cedilla": { "ç": "c", "Ç": "C" },
+    "comma": { "ș": "s", "ț": "t", "Ș": "S", "Ț": "T" },
+    "bar": { "đ": "d", "Đ": "D" }
+  },
+  "cyrl": {
+    "acute": { "ѓ": "г", "ќ": "к", "Ѓ": "Г", "Ќ": "К" },
+    "diaeresis": { "ё": "е", "Ё": "Е" },
+    "breve": { "й": "и", "Й": "И" },
+    "same": { "ј": "j", "ѕ": "s", "Ј": "J", "Ѕ": "S" }
+  },
+  "grek": {
+    "tonos": { "ά": "α", "έ": "ε", "ή": "η", "ί": "ι", "ό": "ο", "ύ": "υ", "ώ": "ω" }
+  }
+}

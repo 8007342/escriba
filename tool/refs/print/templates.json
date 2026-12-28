@@ -1,7 +1,7 @@
 {
   "about": "Waypoints placed by hand on Noto Sans and Noto Sans Devanagari: fractions of the box the pen's centre moves in (the ink box less 0.045 em on every side), y down. Order and direction stay those of the ductus.json files under docs/research; a letter without an entry uses the waypoints given there. A stroke is walked along the font's centreline unless it is 'straight' (ruled from corner to corner) or a 'curve' (drawn through the points, for knots the font fills in). 'exact' takes the first and last point as given. Where the sources draw stages of one unbroken pen movement, they are one stroke here. 'hold': ready letters shown without a demo, and why.",
   "latn": {
-    "hold": { "a": "the sources describe the one-storey a; Noto Sans draws the two-storey a" },
+    "hold": {},
     "B": [{ "straight": true, "waypoints": [[0, 0], [0, 1]] }, { "exact": true, "waypoints": [[0, 0], [0.6, 0], [0.92, 0.2], [0.65, 0.46], [0.1, 0.475], [0.65, 0.49], [0.98, 0.76], [0.6, 1], [0, 1]] }],
     "C": [{ "waypoints": [[1, 0.03], [0.65, -0.01], [0.24, 0.12], [0, 0.5], [0.24, 0.87], [0.65, 1], [0.97, 0.96]] }],
     "H": [{ "straight": true, "waypoints": [[0, 0], [0, 1]] }, { "straight": true, "waypoints": [[1, 0], [1, 1]] }, { "straight": true, "waypoints": [[0, 0.473], [1, 0.473]] }],
