@@ -1,5 +1,6 @@
 import 'package:escriba/app/adapters.dart';
 import 'package:escriba/app/practice_controller.dart';
+import 'package:escriba/ink/ink_surface.dart';
 import 'package:escriba/app/services.dart';
 import 'package:escriba/grading/grading.dart' show Assessment, Stage0Scores;
 import 'package:escriba/learning/learning.dart' as learning;
@@ -97,6 +98,28 @@ void main() {
       p.recordForTest(p.plannerCard!, legible: true);
     }
     expect(p.done, 10);
+  });
+
+  testWidgets('time to think: a question never shows its answer, an ordinary recall does', (tester) async {
+    String? model() => tester.widget<InkSurface>(find.byType(InkSurface).last).traceGlyph;
+    final s = await testServices(profile: calibratedProfile(targets: ['cyrl']), placed: false);
+    final p = (await pumpReal(tester, phone, s)).practice as PracticeController;
+    expect(p.canNotKnow, isTrue);
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(seconds: 1));
+    }
+    expect(model(), isNull);
+    await tester.tap(find.byKey(const Key('practice-dont-know')));
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(p.plannerCard!.assistance, learning.Assistance.trace);
+    expect(model(), 'а');
+    p.present(learning.Card(itemId: p.plannerCard!.itemId, script: 'cyrl', assistance: learning.Assistance.recall, isNew: false, isReview: true));
+    await tester.pump();
+    expect(model(), isNull);
+    for (var i = 0; i < 4; i++) {
+      await tester.pump(const Duration(seconds: 1));
+    }
+    expect(model(), 'а');
   });
 
   test('a child is not asked', () async {

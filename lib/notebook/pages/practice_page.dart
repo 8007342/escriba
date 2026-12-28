@@ -681,7 +681,9 @@ class _WritingPageState extends State<_WritingPage> {
     if (card.isClaim || card.isReading) return;
     if (card.hidesModel && card.level == Assistance.recall) {
       _idle = Timer(const Duration(milliseconds: 2200), () {
-        if (!idle()) return;
+        // A question takes all the thinking it needs: the model would answer
+        // it, and "I don't know this one" is there for that.
+        if (!idle() || vm.canNotKnow) return;
         vm.markModelRevealed();
         setState(() => _revealed = true);
         scheduleDemo();

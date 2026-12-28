@@ -35,6 +35,10 @@ For an adult, a script with no progress and no finished placement SHALL open wit
 - **WHEN** an adult opens Russian for the first time and writes every probe card legibly
 - **THEN** the probe ends within 8 cards with the level at the last position
 
+#### Scenario: Time to think
+- **WHEN** a learner looks at a card that asks what they know for a minute without writing
+- **THEN** the model does not fade in, and nothing is counted
+
 #### Scenario: A child
 - **WHEN** a child opens a new script
 - **THEN** the first card is a trace and no probe runs
