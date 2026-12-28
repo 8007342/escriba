@@ -197,7 +197,10 @@ class _HandPath {
   /// learner prefers the first).
   Card word(Card card, LearningItem w) {
     final spec = hands[card.script];
-    if (spec == null || !_writable(w) || !isOpen(card.script) || !_room(card.script)) return card;
+    if (spec == null || !_writable(w) || !isOpen(card.script)) return card;
+    // The share is there for the first hand's new letters; without any left,
+    // words follow the learner's choice alone.
+    if (!_firstDone(card.script) && !_room(card.script)) return card;
     if (!w.components.every((k) => _acquired(spec.keyOf(k)))) return card;
     final turn = _wordTurns[card.script] = (_wordTurns[card.script] ?? 0) + 1;
     if ((turn % 4 != 0) != spec.wordsHere) return card;

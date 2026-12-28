@@ -169,8 +169,9 @@ void main() {
       final w = simulate(p, clock, 75, legible: (c, _) => true).where((c) => c.isWord && c.reads == null).toList();
       final cursive = w.where((c) => c.hand != null).length;
       expect(w.length, greaterThan(8));
-      expect(cursive, greaterThan(0));
-      expect(cursive / w.length, lessThanOrEqualTo(0.8));
+      // ignore: avoid_print
+      print('words in cursive: $cursive of ${w.length}');
+      expect(cursive / w.length, inInclusiveRange(0.65, 0.8));
     });
 
     test('never in cursive with a letter missing there', () {
