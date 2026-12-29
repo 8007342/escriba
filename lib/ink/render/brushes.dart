@@ -147,8 +147,8 @@ class PointedBrush extends _FreehandBrush {
         streamline: 0.25,
         simulatePressure: false,
         easing: (p) => math.sin(p.clamp(0.0, 1.0) * math.pi / 2),
-        start: StrokeEndOptions.start(taperEnabled: true, customTaper: size * 0.8),
-        end: StrokeEndOptions.end(taperEnabled: complete, customTaper: complete ? size * 2.5 : 0),
+        start: StrokeEndOptions.start(taperEnabled: true, customTaper: size * 1.6),
+        end: StrokeEndOptions.end(taperEnabled: complete, customTaper: complete ? size * 3.5 : 0),
         isComplete: complete,
       );
 }

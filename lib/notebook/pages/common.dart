@@ -94,16 +94,23 @@ class PencilLine extends StatelessWidget implements RuledRow {
     return PageRow(
       margin: margin,
       child: beta
-          ? Row(children: [Flexible(child: _text(m)), const BetaMark()])
-          : _text(m),
+          ? OnRules(
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.baseline,
+                textBaseline: TextBaseline.alphabetic,
+                children: [
+                  Flexible(child: Text(text, style: _style(m), maxLines: 1, overflow: TextOverflow.ellipsis)),
+                  const BetaMark(),
+                ],
+              ),
+            )
+          : HandText(text, maxLines: maxLines, style: _style(m)),
     );
   }
 
-  Widget _text(RuleMetrics m) => HandText(
-    text,
-    maxLines: beta ? 1 : maxLines,
-    style: HandStyles.small(m).copyWith(fontSize: m.bodySize * 0.9),
-  );
+  /// As [HandText] writes it.
+  TextStyle _style(RuleMetrics m) => HandStyles.small(m).copyWith(fontSize: m.bodySize * 0.9);
 }
 
 /// A small red "beta": new, and it may be wrong.
@@ -157,20 +164,24 @@ class ChoiceRow<T> extends StatelessWidget implements RuledRow {
   @override
   Widget build(BuildContext context) {
     final m = RulesScope.of(context);
+    // Whole rules, however many lines the choices take.
+    Widget line(Widget child) => SizedBox(height: m.lineSpacing, child: Center(widthFactor: 1, child: child));
     return PageRow(
       child: Wrap(
         spacing: m.lineSpacing * 0.35,
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
-          Text(label, style: HandStyles.small(m)),
+          line(Text(label, style: HandStyles.small(m))),
           for (final v in values)
-            Circled(
-              key: Key('$keyPrefix-${textOf(v).replaceAll(' ', '-')}'),
-              selected: v == selected,
-              seed: '$keyPrefix-${textOf(v)}',
-              semanticLabel: '$label ${textOf(v)}',
-              onSelected: () => onSelected(v),
-              child: childOf?.call(v) ?? Text(textOf(v), style: HandStyles.body(m)),
+            line(
+              Circled(
+                key: Key('$keyPrefix-${textOf(v).replaceAll(' ', '-')}'),
+                selected: v == selected,
+                seed: '$keyPrefix-${textOf(v)}',
+                semanticLabel: '$label ${textOf(v)}',
+                onSelected: () => onSelected(v),
+                child: childOf?.call(v) ?? Text(textOf(v), style: HandStyles.body(m)),
+              ),
             ),
         ],
       ),

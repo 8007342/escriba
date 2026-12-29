@@ -139,14 +139,15 @@ class PenSettings {
       ),
       PenTip.brush => PointedBrush(
         color: color.color,
-        size: reed * 1.2,
+        // The outline is up to 1.8 times this wide under a heavy hand.
+        size: reed * 0.72,
         shimmer: shimmer,
         leanEffect: lean,
         fixedPressure: !pressure,
       ),
       PenTip.round => PressurePenBrush(
         color: color.color,
-        size: reed * 0.8,
+        size: reed * 0.62,
         shimmer: shimmer,
         leanEffect: lean,
         fixedPressure: !pressure,
