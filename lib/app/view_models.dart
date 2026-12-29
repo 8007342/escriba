@@ -15,7 +15,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
 import '../ink/ink_controller.dart';
-import '../ink/render/brushes.dart' show BrushKind;
+import '../ink/render/pen.dart' show PenSettings;
 import '../learning/assistance.dart';
 import '../learning/practice_focus.dart' show PracticeMode;
 import '../notebook_ui/theme.dart' show FeedbackTone;
@@ -23,7 +23,7 @@ import 'script_info.dart' show HandChoice;
 import 'writing_size.dart' show InputClass, WritingSize;
 
 export '../ink/ink_controller.dart' show InkController, InkEvent;
-export '../ink/render/brushes.dart' show BrushKind;
+export '../ink/render/pen.dart';
 export '../learning/assistance.dart' show Assistance;
 export '../learning/practice_focus.dart' show PracticeMode;
 export '../notebook_ui/theme.dart' show FeedbackTone;
@@ -72,8 +72,8 @@ class KnownGlyphView {
     required this.scriptCode,
     required this.names,
     required this.exampleWord,
-    this.brushKind = BrushKind.pressurePen,
-    this.nibAngle,
+    this.nibAngle = -0.61,
+    this.nibWidth = 0.075,
   });
 
   /// e.g. "B".
@@ -86,9 +86,11 @@ class KnownGlyphView {
   /// e.g. "banana".
   final String exampleWord;
 
-  /// Calligraphy brush for the known-script slot.
-  final BrushKind brushKind;
-  final double? nibAngle;
+  /// The angle of a broad pen for the known-script slot.
+  final double nibAngle;
+
+  /// The reed's width for the script, in em.
+  final double nibWidth;
 }
 
 /// The glyph being learned, in exactly one target script.
@@ -108,8 +110,9 @@ class TargetGlyphView {
     this.modelFontFamily,
     this.promptFont,
     this.squareCell = false,
-    this.brushKind = BrushKind.pressurePen,
-    this.nibAngle,
+    this.beta = false,
+    this.nibAngle = -0.61,
+    this.nibWidth = 0.075,
   });
 
   /// e.g. "Б".
@@ -147,9 +150,14 @@ class TargetGlyphView {
   /// Han/kana: a square 米字格 cell with the glyph centred.
   final bool squareCell;
 
-  /// Script-authentic calligraphy brush for this model hand.
-  final BrushKind brushKind;
-  final double? nibAngle;
+  /// Its language has not been checked by a native writer yet.
+  final bool beta;
+
+  /// The angle of a broad pen for this hand.
+  final double nibAngle;
+
+  /// The reed's width for the script, in em.
+  final double nibWidth;
 }
 
 /// How much of the known-script reference is shown in the prompt.
@@ -166,8 +174,9 @@ enum SpeechRateOption { slow, normal, brisk }
 /// One selected language, and whether it is practised now.
 @immutable
 class FocusLanguageView {
-  const FocusLanguageView({required this.id, required this.name, required this.on});
+  const FocusLanguageView({required this.id, required this.name, required this.on, this.beta = false});
 
+  final bool beta;
   final String id;
   final String name;
 
@@ -219,7 +228,11 @@ class QuickSettingsView {
     required this.touchWriting,
     required this.calligraphyFeedback,
     this.writingSize = WritingSize.auto,
+    this.pen = const PenSettings(),
   });
+
+  /// The pen the learner writes with.
+  final PenSettings pen;
 
   final bool ttsMuted;
   final bool autoSpeakWords;
@@ -859,7 +872,10 @@ class StrokeHintView {
 /// centrelines in a 0..1 box (y down), in writing order.
 @immutable
 class StrokeDemoView {
-  const StrokeDemoView({required this.glyph, required this.strokes, this.cellSpace = false});
+  const StrokeDemoView({required this.glyph, required this.strokes, this.cellSpace = false, this.beta = false});
+
+  /// The order of the strokes rests on thin evidence.
+  final bool beta;
 
   final String glyph;
   final List<List<Offset>> strokes;
@@ -958,6 +974,7 @@ abstract interface class PracticeViewModel implements Listenable {
   void setTouchWriting(bool value);
   void setCalligraphyFeedback(bool value);
   void setWritingSize(WritingSize size);
+  void setPen(PenSettings pen);
 
   /// What the learner last wrote with on this device (null: not yet seen):
   /// a finger is [InputClass.coarse], a stylus or mouse [InputClass.fine].
@@ -1118,7 +1135,10 @@ class ScriptSummaryView {
     required this.name,
     required this.nativeName,
     this.direction = TextDirection.ltr,
+    this.beta = false,
   });
+
+  final bool beta;
 
   /// Target key ('ru', 'ar', 'zh-Hans', 'ja-hira', ...).
   final String id;

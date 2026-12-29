@@ -460,6 +460,7 @@ class NotebookState extends State<Notebook> with TickerProviderStateMixin {
           child: MarkerTab(
             color: n.color,
             label: n.label,
+            slip: n.slip,
             edge: n.top ? TabEdge.top : TabEdge.bottom,
             active: n.active,
             faint: n.faint,
@@ -483,7 +484,11 @@ class NotebookState extends State<Notebook> with TickerProviderStateMixin {
     final modes = _focus.$3 ? PracticeMode.values : const <PracticeMode>[];
     final right = top.right - 8;
     double topX(int i) => right - (modes.length + 1 - i) * w - (modes.length - i) * gap;
-    double bottomX(int i) => bottom.left + bottom.width * 0.2 + i * (w + gap);
+    // The last one is wider: it has a longer word, with a slip in it.
+    final leaves = PracticeLeaf.values.length;
+    double leafWidth(PracticeLeaf l) => l.slip == null ? w : w * 1.45;
+    final bottomLeft = bottom.left + math.min(bottom.width * 0.2, bottom.width - 8 - (leaves + 0.45) * w - (leaves - 1) * gap);
+    double bottomX(int i) => bottomLeft + i * (w + gap);
     return [
       _Note(
         id: 'practice-quick',
@@ -528,7 +533,8 @@ class NotebookState extends State<Notebook> with TickerProviderStateMixin {
           spoken: leaf.spoken,
           color: leaf.color,
           left: bottomX(i),
-          width: w,
+          width: leafWidth(leaf),
+          slip: leaf.slip,
           edge: bottom.bottom,
           top: false,
           active: leaf == _leaf,
@@ -721,8 +727,10 @@ class _Note {
     required this.active,
     required this.onTap,
     this.faint = false,
+    this.slip,
   });
 
+  final (String, String, String)? slip;
   final String id, label, spoken;
   final Color color;
   final double left, width;

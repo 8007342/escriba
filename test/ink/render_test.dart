@@ -74,13 +74,6 @@ void main() {
       expect(heavy, greaterThan(light + 2));
     });
 
-    test('monoline width ignores pressure', () {
-      const mono = MonolineBrush(size: 6);
-      final a = mono.outline(_line(0, 0, 100, 0, p: 0.1)).getBounds().height;
-      final b = mono.outline(_line(0, 0, 100, 0, p: 0.9)).getBounds().height;
-      expect(a, closeTo(b, 0.01));
-    });
-
     test('pointed brush tapers: ends are thinner than the middle', () {
       const brush = PointedBrush(size: 12);
       final path = brush.outline(_line(0, 0, 200, 0, n: 60, p: .7));

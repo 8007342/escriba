@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:escriba/app/practice_controller.dart';
 import 'package:escriba/app/script_info.dart';
+import 'package:escriba/ink/render/pen.dart';
 import 'package:escriba/grading/grading.dart';
 import 'package:escriba/ink/model.dart' show LessonFrame;
 import 'package:escriba/ink/render/brushes.dart';
@@ -56,13 +57,17 @@ void main() {
       return canvas.brush;
     }
 
-    expect(await brushForScript('arab'), isA<BroadNibBrush>());
-    expect(await brushForScript('hans'), isA<PointedBrush>());
-    expect(await brushForScript('cyrl'), isA<MonolineBrush>());
-
-    expect(await brushForScript('deva'), isA<MonolineBrush>());
-    await s.voteStyle('deva-hand', true);
-    expect(await brushForScript('deva'), isA<PressurePenBrush>());
+    // The reed everywhere, held as each script wants it.
+    for (final script in ['arab', 'hans', 'cyrl', 'deva']) {
+      final brush = await brushForScript(script);
+      expect(brush, isA<BroadNibBrush>(), reason: script);
+      expect((brush as BroadNibBrush).nibAngle, ScriptInfo.of(script).styles.first.nibAngle);
+    }
+    pc.setPen(const PenSettings(tip: PenTip.brush, color: InkColor.sepia));
+    await tester.pump();
+    final brush = await brushForScript('cyrl');
+    expect(brush, isA<PointedBrush>());
+    expect(brush.color, InkColor.sepia.color);
   });
 
   test('1.2 em-box alignment, Hangul cellSpace, and proportional demo duration', () {

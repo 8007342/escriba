@@ -50,7 +50,13 @@ class AlphabetsPage extends StatelessWidget {
                         onSelected: () => vm.select(s.id),
                         seed: s.id,
                         semanticLabel: s.name,
-                        child: Text(s.nativeName, style: HandStyles.script(s.scriptCode, m.bodySize * 1.05)),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(s.nativeName, style: HandStyles.script(s.scriptCode, m.bodySize * 1.05)),
+                            if (s.beta) const BetaMark(),
+                          ],
+                        ),
                       ),
                     ),
                   ),

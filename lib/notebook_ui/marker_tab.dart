@@ -27,7 +27,11 @@ class MarkerTab extends StatelessWidget {
     this.seed = 'tab',
     this.underlap = 0,
     this.faint = false,
+    this.slip,
   });
+
+  /// A slip of the pen on the label, crossed out in red: before, slip, after.
+  final (String, String, String)? slip;
 
   /// Nothing behind it yet: the note is pale and its label in pencil.
   final bool faint;
@@ -59,7 +63,9 @@ class MarkerTab extends StatelessWidget {
     );
     Widget? text;
     if (label != null) {
-      text = Text(label!, style: style, maxLines: 1, softWrap: false, overflow: TextOverflow.fade);
+      text = slip == null
+          ? Text(label!, style: style, maxLines: 1, softWrap: false, overflow: TextOverflow.fade)
+          : SlipText(slip!, style: style);
       if (verticalLabel || edge == TabEdge.left) {
         text = RotatedBox(quarterTurns: edge == TabEdge.left ? 3 : 1, child: text);
       }
@@ -97,6 +103,37 @@ class MarkerTab extends StatelessWidget {
         return EdgeInsets.fromLTRB(4, 1 + u, 4, 3);
     }
   }
+}
+
+/// A word with a slip of the pen in it: before, the slip crossed out in red,
+/// and the rest.
+class SlipText extends StatelessWidget {
+  const SlipText(this.slip, {super.key, required this.style});
+
+  final (String, String, String) slip;
+  final TextStyle style;
+
+  @override
+  Widget build(BuildContext context) => Text.rich(
+    TextSpan(
+      style: style,
+      children: [
+        TextSpan(text: slip.$1),
+        TextSpan(
+          text: slip.$2,
+          style: const TextStyle(
+            decoration: TextDecoration.lineThrough,
+            decorationColor: NotebookPalette.redPen,
+            decorationThickness: 2.4,
+          ),
+        ),
+        TextSpan(text: slip.$3),
+      ],
+    ),
+    semanticsLabel: '${slip.$1}${slip.$3}',
+    maxLines: 1,
+    softWrap: false,
+  );
 }
 
 class _TabPainter extends CustomPainter {

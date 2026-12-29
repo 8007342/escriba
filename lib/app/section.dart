@@ -28,13 +28,18 @@ enum Section {
 enum PracticeLeaf {
   start('start', NotebookPalette.lime, 'start of this run'),
   overview('so far', NotebookPalette.pink, 'this run so far'),
-  now('now', NotebookPalette.yellow, 'back to the card');
+  now('now', NotebookPalette.yellow, 'back to the card'),
+  pen('calligraphy', NotebookPalette.orange, 'calligraphy: your pen and ink');
 
   const PracticeLeaf(this.label, this.color, this.spoken);
 
   /// Handwritten on the sticky note.
   final String label;
   final Color color;
+
+  /// A slip of the pen, crossed out and written on: what comes before it, the
+  /// slip, and the rest.
+  (String, String, String)? get slip => this == PracticeLeaf.pen ? ('ca', 'li', 'lligraphy') : null;
 
   /// Its accessibility label.
   final String spoken;

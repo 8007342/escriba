@@ -8,7 +8,6 @@ import 'package:flutter/painting.dart';
 
 import '../grading/hands.dart' show handGrading;
 import '../ink/ink_surface.dart' show GuideKind;
-import '../ink/render/brushes.dart' show Brush, BrushKind, brushFor;
 import '../learning/learning.dart' show HandShape;
 import '../notebook_ui/theme.dart';
 
@@ -53,6 +52,21 @@ void installScriptFonts() => ScriptFonts.resolver = scriptFontResolver;
 /// the right hand; no pen tilt is read.
 const double _naskhNib = -72 * math.pi / 180;
 
+/// The usual angles of the other scripts' broad pens. General rules of the
+/// craft, not yet looked at by a calligrapher of each script.
+/// Latin, Greek and Cyrillic: stems thick, crossbars and upstrokes thin.
+const double _romanNib = -35 * math.pi / 180;
+
+/// Hebrew: thick along the line, thin downwards.
+const double _hebrewNib = -62 * math.pi / 180;
+
+/// Han, kana and Hangul: thin along the line, thick down, the falling stroke
+/// to the right (㇏) thickest, as the brush leaves it in kai.
+const double _kaiNib = -28 * math.pi / 180;
+
+/// Devanagari: the reed is cut the other way round from the Latin pen.
+const double _nagariNib = 45 * math.pi / 180;
+
 /// A hand (font) a script can be modelled in. The learner's thumbs pick the
 /// model hand: trace guides, calligraphy brush and grading references use it.
 class ScriptStyle {
@@ -60,43 +74,19 @@ class ScriptStyle {
     this.id,
     this.name,
     this.fontFamily, {
-    this.brushKind = BrushKind.pressurePen,
-    this.nibAngle,
+    this.nibAngle = _romanNib,
+    this.nibWidth = 0.075,
   });
 
   final String id;
   final String name;
   final String fontFamily;
-  final BrushKind brushKind;
 
-  /// Nib edge angle in radians for [BrushKind.broadNib] styles.
-  final double? nibAngle;
+  /// The angle of the reed's edge on the page, in radians (y down).
+  final double nibAngle;
 
-  /// Builds the ink brush for this hand in notebook ink colour.
-  Brush createBrush({Color color = NotebookPalette.ink}) =>
-      brushFor(brushKind, color: color, size: defaultBrushSize(brushKind), nibAngle: nibAngle);
-
-  /// The pen tip for letters whose em is [unit] px: it follows the letters,
-  /// so small boxes and long words get a finer tip. The broad nib keeps its
-  /// proportion to the letter (0.08 em, as measured in Amiri); the others
-  /// only get finer than their usual size ([scale]: less for a stylus).
-  static double brushSizeFor(BrushKind kind, {required double unit, double scale = 1}) {
-    final usual = defaultBrushSize(kind) * scale;
-    final size = switch (kind) {
-      BrushKind.monoline => math.min(usual, unit * 0.03),
-      BrushKind.pressurePen => math.min(usual, unit * 0.04),
-      BrushKind.pointedBrush => math.min(usual, unit * 0.06),
-      BrushKind.broadNib => math.min(18.0, unit * 0.08),
-    };
-    return math.max(1.4, size);
-  }
-
-  static double defaultBrushSize(BrushKind kind) => switch (kind) {
-    BrushKind.monoline => 4.5,
-    BrushKind.pressurePen => 6.0,
-    BrushKind.broadNib => 9.5,
-    BrushKind.pointedBrush => 9.5,
-  };
+  /// The reed's width in em: finer where a letter packs many strokes.
+  final double nibWidth;
 }
 
 /// A second way of writing a script (cursive next to block or print), learned
@@ -163,6 +153,7 @@ class ScriptInfo {
     this.secondHand,
     this.refSets = const [],
     this.demoOnly = false,
+    this.betaStrokes = '',
     this.demoFont,
     this.gradingScript,
     this.cjk = false,
@@ -187,6 +178,9 @@ class ScriptInfo {
   /// Cyrillic and Devanagari lift in many ways, so order must not reach the
   /// grader or the automatic check.
   final bool demoOnly;
+
+  /// Letters whose stroke demo rests on thin or divided evidence.
+  final String betaStrokes;
 
   /// The model font the demo's strokes were fitted to: under another hand
   /// they would miss the letter, so no demo is offered (null: any hand).
@@ -213,9 +207,9 @@ class ScriptInfo {
       id: 'latn',
       iso: 'Latn',
       styles: [
-        ScriptStyle('latn-school', 'school hand', NotebookFonts.hand, brushKind: BrushKind.pressurePen),
-        ScriptStyle('latn-print', 'print', ScriptFontFamilies.notoSans, brushKind: BrushKind.monoline),
-        ScriptStyle('latn-quick', 'quick hand', NotebookFonts.title, brushKind: BrushKind.pressurePen),
+        ScriptStyle('latn-school', 'school hand', NotebookFonts.hand),
+        ScriptStyle('latn-print', 'print', ScriptFontFamilies.notoSans),
+        ScriptStyle('latn-quick', 'quick hand', NotebookFonts.title, nibWidth: 0.055),
       ],
       refSets: ['latn'],
       demoOnly: true,
@@ -225,14 +219,14 @@ class ScriptInfo {
       id: 'cyrl',
       iso: 'Cyrl',
       styles: [
-        ScriptStyle('cyrl-print', 'print', ScriptFontFamilies.notoSans, brushKind: BrushKind.monoline),
+        ScriptStyle('cyrl-print', 'print', ScriptFontFamilies.notoSans),
       ],
       secondHand: ScriptHand(
         id: 'cyrl-cursive',
         name: 'cursive',
         firstName: 'print',
         sample: 'дт',
-        style: ScriptStyle('cyrl-cursive', 'cursive', ScriptFontFamilies.marckScript, brushKind: BrushKind.pressurePen),
+        style: ScriptStyle('cyrl-cursive', 'cursive', ScriptFontFamilies.marckScript, nibWidth: 0.055),
         same: 'осеёху',
         near: 'акмнрлзыьъэючшщцжфяб',
         fresh: 'тдгийпв',
@@ -246,7 +240,7 @@ class ScriptInfo {
       id: 'cyrl',
       iso: 'Cyrl',
       styles: [
-        ScriptStyle('cyrl-print', 'print', ScriptFontFamilies.notoSans, brushKind: BrushKind.monoline),
+        ScriptStyle('cyrl-print', 'print', ScriptFontFamilies.notoSans),
       ],
       refSets: ['cyrl'],
       demoOnly: true,
@@ -256,7 +250,7 @@ class ScriptInfo {
       id: 'grek',
       iso: 'Grek',
       styles: [
-        ScriptStyle('grek-print', 'print', ScriptFontFamilies.notoSans, brushKind: BrushKind.monoline),
+        ScriptStyle('grek-print', 'print', ScriptFontFamilies.notoSans),
       ],
       refSets: ['grek'],
       demoOnly: true,
@@ -266,20 +260,21 @@ class ScriptInfo {
       id: 'telu',
       iso: 'Telu',
       styles: [
-        ScriptStyle('telu-print', 'print', ScriptFontFamilies.telugu, brushKind: BrushKind.monoline),
+        ScriptStyle('telu-print', 'print', ScriptFontFamilies.telugu),
       ],
     ),
     'arab': ScriptInfo(
       id: 'arab',
       iso: 'Arab',
-      styles: [ScriptStyle('arab-naskh', 'naskh', ScriptFontFamilies.amiri, brushKind: BrushKind.broadNib, nibAngle: _naskhNib)],
+      styles: [ScriptStyle('arab-naskh', 'naskh', ScriptFontFamilies.amiri, nibAngle: _naskhNib, nibWidth: 0.08)],
+      betaStrokes: 'هةءكفق',
       refSets: ['arab'],
       demoOnly: true,
     ),
     'hans': ScriptInfo(
       id: 'hans',
       iso: 'Hans',
-      styles: [ScriptStyle('hans-kai', 'kai (brush)', ScriptFontFamilies.wenKai, brushKind: BrushKind.pointedBrush)],
+      styles: [ScriptStyle('hans-kai', 'kai (brush)', ScriptFontFamilies.wenKai, nibAngle: _kaiNib, nibWidth: 0.062)],
       refSets: ['han', 'strokes'],
       gradingScript: 'hani',
       cjk: true,
@@ -287,7 +282,7 @@ class ScriptInfo {
     'hant': ScriptInfo(
       id: 'hant',
       iso: 'Hant',
-      styles: [ScriptStyle('hant-kai', 'kai (brush)', ScriptFontFamilies.wenKaiTC, brushKind: BrushKind.pointedBrush)],
+      styles: [ScriptStyle('hant-kai', 'kai (brush)', ScriptFontFamilies.wenKaiTC, nibAngle: _kaiNib, nibWidth: 0.062)],
       refSets: ['han', 'strokes'],
       gradingScript: 'hani',
       cjk: true,
@@ -295,7 +290,7 @@ class ScriptInfo {
     'jpan': ScriptInfo(
       id: 'jpan',
       iso: 'Jpan',
-      styles: [ScriptStyle('jpan-textbook', 'textbook', ScriptFontFamilies.kleeOne, brushKind: BrushKind.pointedBrush)],
+      styles: [ScriptStyle('jpan-textbook', 'textbook', ScriptFontFamilies.kleeOne, nibAngle: _kaiNib, nibWidth: 0.062)],
       refSets: ['kana', 'kanji', 'han'],
       cjk: true,
     ),
@@ -303,14 +298,14 @@ class ScriptInfo {
       id: 'hebr',
       iso: 'Hebr',
       styles: [
-        ScriptStyle('hebr-block', 'block print', ScriptFontFamilies.notoSansHebrew, brushKind: BrushKind.broadNib, nibAngle: 0.52),
+        ScriptStyle('hebr-block', 'block print', ScriptFontFamilies.notoSansHebrew, nibAngle: _hebrewNib, nibWidth: 0.08),
       ],
       secondHand: ScriptHand(
         id: 'hebr-cursive',
         name: 'cursive',
         firstName: 'block',
         sample: 'אש',
-        style: ScriptStyle('hebr-cursive', 'cursive', ScriptFontFamilies.gveretLevin, brushKind: BrushKind.pressurePen),
+        style: ScriptStyle('hebr-cursive', 'cursive', ScriptFontFamilies.gveretLevin, nibWidth: 0.055),
         same: 'סוירןכ',
         near: 'נהחתקךדטפ',
         fresh: 'אבגזלמםעצץףש',
@@ -320,8 +315,8 @@ class ScriptInfo {
       id: 'deva',
       iso: 'Deva',
       styles: [
-        ScriptStyle('deva-print', 'print', ScriptFontFamilies.notoSansDevanagari, brushKind: BrushKind.monoline),
-        ScriptStyle('deva-hand', 'handwritten', NotebookFonts.hand, brushKind: BrushKind.pressurePen),
+        ScriptStyle('deva-print', 'print', ScriptFontFamilies.notoSansDevanagari, nibAngle: _nagariNib),
+        ScriptStyle('deva-hand', 'handwritten', NotebookFonts.hand, nibAngle: _nagariNib),
       ],
       refSets: ['deva'],
       demoOnly: true,
@@ -331,7 +326,7 @@ class ScriptInfo {
     'hang': ScriptInfo(
       id: 'hang',
       iso: 'Hang',
-      styles: [ScriptStyle('hang-print', 'handwritten print', ScriptFontFamilies.gowunDodum, brushKind: BrushKind.pressurePen)],
+      styles: [ScriptStyle('hang-print', 'handwritten print', ScriptFontFamilies.gowunDodum, nibAngle: _kaiNib, nibWidth: 0.062)],
       refSets: ['hangul'],
       cjk: true,
     ),

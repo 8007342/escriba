@@ -1,6 +1,5 @@
 // Ink models: each script/style picks one (design D3).
 //
-// - MonolineBrush: constant-width round pen (Latin, Cyrillic, Devanagari).
 // - PressurePenBrush: perfect-freehand outline, width from pressure
 //   (simulated from speed when the device has none).
 // - BroadNibBrush: a swept nib rectangle at a fixed angle (Arabic, Hebrew,
@@ -18,9 +17,16 @@ import 'package:perfect_freehand/perfect_freehand.dart';
 
 import '../model.dart';
 import 'filters.dart';
+import 'shimmer.dart';
 
 abstract class Brush {
-  const Brush({required this.color, required this.size, this.smooth = true});
+  const Brush({
+    required this.color,
+    required this.size,
+    this.smooth = true,
+    this.shimmer = Shimmer.none,
+    this.leanEffect = 0,
+  });
 
   final Color color;
 
@@ -30,6 +36,15 @@ abstract class Brush {
   /// Apply the display-only 1€ filter.
   final bool smooth;
 
+  /// What sparkles in the ink.
+  final Shimmer shimmer;
+
+  /// How much a pen leaned far over widens the line (0: not at all).
+  final double leanEffect;
+
+  /// 0 for a pen held as in writing, 1 lying nearly flat.
+  static double leanOf(InkPoint p) => ((p.tilt - 0.75) / 0.5).clamp(0.0, 1.0);
+
   /// A fill path (non-zero winding) covering the stroke through [points].
   /// [complete] is false while the stroke is still being drawn.
   Path outline(List<InkPoint> points, {bool complete = true});
@@ -37,17 +52,35 @@ abstract class Brush {
   /// Draws [samples] (raw) onto [canvas].
   void paintStroke(Canvas canvas, List<InkSample> samples, {bool complete = true}) {
     if (samples.isEmpty) return;
-    final path = outline(displayPoints(samples, smooth: smooth), complete: complete);
-    canvas.drawPath(path, Paint()
+    final points = displayPoints(samples, smooth: smooth);
+    final path = outline(points, complete: complete);
+    final paint = Paint()
       ..color = color
       ..style = PaintingStyle.fill
-      ..isAntiAlias = true);
+      ..isAntiAlias = true;
+    final sheen = shimmer.sheen;
+    if (sheen != null) paint.shader = sheenShader(color, sheen);
+    canvas.drawPath(path, paint);
+    if (sheen != null) paintSparkles(canvas, path, points, size, shimmer);
   }
 }
 
 /// Shared perfect_freehand plumbing.
 abstract class _FreehandBrush extends Brush {
-  const _FreehandBrush({required super.color, required super.size, super.smooth});
+  const _FreehandBrush({
+    required super.color,
+    required super.size,
+    super.smooth,
+    super.shimmer,
+    super.leanEffect,
+    this.fixedPressure = false,
+  });
+
+  /// Pressure (real or from speed) does not change the width.
+  final bool fixedPressure;
+
+  double _press(InkPoint p) =>
+      ((fixedPressure ? 0.5 : p.pressure) + 0.5 * leanEffect * Brush.leanOf(p)).clamp(0.0, 1.0);
 
   StrokeOptions options(bool complete);
 
@@ -55,25 +88,11 @@ abstract class _FreehandBrush extends Brush {
   Path outline(List<InkPoint> points, {bool complete = true}) {
     final path = Path();
     if (points.isEmpty) return path;
-    final pv = [for (final p in points) PointVector(p.x, p.y, p.pressure)];
+    final pv = [for (final p in points) PointVector(p.x, p.y, _press(p))];
     final poly = getStroke(pv, options: options(complete));
     if (poly.isEmpty) return path;
     return path..addPolygon(poly, true);
   }
-}
-
-class MonolineBrush extends _FreehandBrush {
-  const MonolineBrush({super.color = const Color(0xFF1A2F6B), super.size = 4, super.smooth});
-
-  @override
-  StrokeOptions options(bool complete) => StrokeOptions(
-        size: size,
-        thinning: 0,
-        smoothing: 0.5,
-        streamline: 0.2,
-        simulatePressure: false,
-        isComplete: complete,
-      );
 }
 
 class PressurePenBrush extends _FreehandBrush {
@@ -81,6 +100,9 @@ class PressurePenBrush extends _FreehandBrush {
     super.color = const Color(0xFF1A2F6B),
     super.size = 6,
     super.smooth,
+    super.shimmer,
+    super.leanEffect,
+    super.fixedPressure,
     this.thinning = 0.6,
     this.gamma = 0.7,
   });
@@ -109,6 +131,9 @@ class PointedBrush extends _FreehandBrush {
     super.color = const Color(0xFF111111),
     super.size = 12,
     super.smooth,
+    super.shimmer,
+    super.leanEffect,
+    super.fixedPressure,
     this.thinning = 0.8,
   });
 
@@ -133,6 +158,8 @@ class BroadNibBrush extends Brush {
     super.color = const Color(0xFF111111),
     super.size = 12,
     super.smooth,
+    super.shimmer,
+    super.leanEffect,
     this.nibAngle = math.pi / 4,
     this.hairline = 1,
     this.pressureEffect = 0.3,
@@ -163,7 +190,7 @@ class BroadNibBrush extends Brush {
 
   /// The nib footprint (a W x h rectangle at the nib angle) centred at p.
   List<Offset> _footprint(InkPoint p) {
-    final w = size * (1 - pressureEffect / 2 + pressureEffect * p.pressure) / 2;
+    final w = size * (1 - pressureEffect / 2 + pressureEffect * p.pressure) * (1 + leanEffect * Brush.leanOf(p)) / 2;
     final h = hairline / 2;
     final c = math.cos(nibAngle), s = math.sin(nibAngle);
     final nx = c * w, ny = s * w; // along the nib edge
@@ -236,26 +263,4 @@ List<Offset> convexHull(List<Offset> pts) {
   lower.removeLast();
   upper.removeLast();
   return [...lower, ...upper];
-}
-
-/// Built-in ink models by id, for style configuration.
-enum BrushKind { monoline, pressurePen, broadNib, pointedBrush }
-
-Brush brushFor(BrushKind kind, {Color? color, double? size, double? nibAngle}) {
-  switch (kind) {
-    case BrushKind.monoline:
-      return MonolineBrush(color: color ?? const Color(0xFF1A2F6B), size: size ?? 4);
-    case BrushKind.pressurePen:
-      return PressurePenBrush(color: color ?? const Color(0xFF1A2F6B), size: size ?? 6);
-    case BrushKind.broadNib:
-      return BroadNibBrush(
-        color: color ?? const Color(0xFF111111),
-        size: size ?? 12,
-        nibAngle: nibAngle ?? math.pi / 4,
-        hairline: math.max(1, (size ?? 12) * 0.2),
-        squareDots: true,
-      );
-    case BrushKind.pointedBrush:
-      return PointedBrush(color: color ?? const Color(0xFF111111), size: size ?? 12);
-  }
 }

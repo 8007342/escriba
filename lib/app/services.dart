@@ -10,6 +10,7 @@ import '../audio/audio.dart';
 import '../content/catalog.dart';
 import '../content/explain.dart';
 import '../grading/grading.dart';
+import '../ink/render/pen.dart' show PenSettings;
 import '../learning/learning.dart' as learning;
 import '../storage/storage.dart';
 import 'adapters.dart';
@@ -130,6 +131,9 @@ abstract final class SettingKeys {
 
   /// Writing (lesson-box) size: `auto`, `small`, `medium` or `large` (`WritingSize`).
   static const writingSize = 'writingSize';
+
+  /// The learner's pen ([PenSettings]).
+  static const pen = 'pen';
 
   /// Enable local-only personal-hand prototype adaptation (default on, stays strictly on device).
   static const localAdaptation = 'localAdaptation';
@@ -589,6 +593,11 @@ class AppServices extends ChangeNotifier {
   String get speechRate => (profile.settings[SettingKeys.speechRate] as String?) ?? 'normal';
 
   /// The learner's writing size (default `auto`: by input class).
+  PenSettings get pen => PenSettings.fromJson(profile.settings[SettingKeys.pen]);
+
+  /// Whether the language of [scriptId] is still a beta.
+  bool isBeta(String scriptId) => catalog.track(scriptId)?.language?.beta ?? false;
+
   WritingSize get writingSize => writingSizeOf(profile.settings[SettingKeys.writingSize]);
 
   /// What the learner last wrote with in this session (null: nothing yet).

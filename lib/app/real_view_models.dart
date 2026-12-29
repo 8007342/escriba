@@ -182,6 +182,7 @@ class RealAlphabets extends _ServicesVm implements AlphabetsViewModel {
       name: s.nameOf(t.sharesPack ? t.name : (multi ? p.name : p.scriptName), p.id),
       nativeName: t.sharesPack ? t.language!.ownName : (multi ? p.nativeName : p.scriptNativeName),
       direction: p.direction == content.ScriptDirection.rtl ? TextDirection.rtl : TextDirection.ltr,
+      beta: s.isBeta(t.id),
     );
   }
 

@@ -5,12 +5,10 @@ import 'package:flutter/widgets.dart';
 
 import '../../app/arabic_joining.dart';
 import '../../app/platform/viewport.dart' show platformPrefersCoarsePointer;
-import '../../app/script_info.dart' show ScriptStyle;
 import '../../app/writing_size.dart';
 import '../../app/view_models.dart';
 import '../../ink/ink_surface.dart' show GuideKind;
 import '../../ink/model.dart' show LessonFrame;
-import '../../ink/render/brushes.dart' show brushFor;
 import '../../ink/writing_canvas.dart';
 import '../../notebook_ui/notebook_ui.dart';
 import '../paper_painter.dart';
@@ -92,6 +90,7 @@ class PracticePage extends StatelessWidget {
             : (card.hidesTransliteration && hide
                 ? 'from meaning  (${t.scriptName})'
                 : (hide ? 'from memory  (${t.scriptName})' : '$what  (${t.scriptName})')),
+        beta: t.beta,
         margin: MarginNote(t.scriptName, color: NotebookPalette.pencil),
       ),
       if (card.clozeScene != null) ..._clozePrompt(context, card.clozeScene!, t.scriptCode),
@@ -714,7 +713,6 @@ class _WritingPageState extends State<_WritingPage> {
   /// box never resizes under the pen. Only the size setting changes it.
   double? _cellPx;
   PromptCardView? _cellCard;
-  double _brushScale = 1;
   WritingSize? _cellSize;
   static final bool? _platformCoarse = platformPrefersCoarsePointer();
 
@@ -734,7 +732,6 @@ class _WritingPageState extends State<_WritingPage> {
         shortestSide: shortest,
       );
       _cellPx = writingCellPx(size, input);
-      _brushScale = input == InputClass.fine ? 0.55 : 1;
       _cellSize = size;
       _cellCard = card;
     }
@@ -772,7 +769,7 @@ class _WritingPageState extends State<_WritingPage> {
     final hide = (card.hidesModel || (card.level == Assistance.coverWriteCompare && vm.cwcCovered)) && fb == null;
     final shown = card.isReading && hide ? 'what you read' : hide ? 'it from memory' : t.glyph;
     Widget label(String s, {bool tag = true}) {
-      final line = SizedBox(height: m.lineSpacing, child: PencilLine(s, maxLines: 1));
+      final line = SizedBox(height: m.lineSpacing, child: PencilLine(s, maxLines: 1, beta: tag && t.beta));
       final hand = card.hand;
       if (hand == null || !tag) return line;
       return Row(
@@ -790,7 +787,7 @@ class _WritingPageState extends State<_WritingPage> {
         height: m.lineSpacing,
         child: FittedBox(
           fit: BoxFit.scaleDown,
-          alignment: Alignment.centerLeft,
+          alignment: vm.quickSettings.pen.leftHanded ? Alignment.centerRight : Alignment.centerLeft,
           child: Row(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.center,
@@ -850,6 +847,7 @@ class _WritingPageState extends State<_WritingPage> {
                           });
                         },
                       ),
+                      if (demo.beta) const BetaMark(key: Key('demo-beta')),
                     ],
                     if (widget.compactPrompt && !(card.isReading && hide)) ...[
                       SizedBox(width: m.lineSpacing * 0.6),
@@ -911,7 +909,7 @@ class _WritingPageState extends State<_WritingPage> {
                   modelFont: t.modelFontFamily,
                   square: t.squareCell,
                   level: card.level,
-                  brushKind: t.brushKind,
+                  nibWidth: t.nibWidth,
                   nibAngle: t.nibAngle,
                   resetButtons: resetButtons,
                   traceOverride: _traceOverride,
@@ -922,7 +920,7 @@ class _WritingPageState extends State<_WritingPage> {
                   showModel: showModel,
                   strokeHint: vm.strokeHint?.glyph == t.glyph ? vm.strokeHint : null,
                   cellPx: cell,
-                  brushScale: _brushScale,
+                  pen: vm.quickSettings.pen,
                 ),
               ),
               actions,
@@ -944,10 +942,10 @@ class _WritingPageState extends State<_WritingPage> {
                 guide: k.glyph,
                 guideScript: k.scriptCode,
                 level: card.level,
-                brushKind: k.brushKind,
+                nibWidth: k.nibWidth,
                 nibAngle: k.nibAngle,
                 cellPx: cell,
-                brushScale: _brushScale,
+                pen: vm.quickSettings.pen,
               ),
             ),
             label(
@@ -966,7 +964,7 @@ class _WritingPageState extends State<_WritingPage> {
                 modelFont: t.modelFontFamily,
                 square: t.squareCell,
                 level: card.level,
-                brushKind: t.brushKind,
+                nibWidth: t.nibWidth,
                 nibAngle: t.nibAngle,
                 resetButtons: resetButtons,
                 traceOverride: _traceOverride,
@@ -977,7 +975,7 @@ class _WritingPageState extends State<_WritingPage> {
                 showModel: showModel,
                 strokeHint: vm.strokeHint?.glyph == t.glyph ? vm.strokeHint : null,
                 cellPx: cell,
-                brushScale: _brushScale,
+                pen: vm.quickSettings.pen,
               ),
             ),
             actions,
@@ -1359,10 +1357,10 @@ class PracticeSlotView extends StatelessWidget {
     required this.level,
     this.modelFont,
     this.square = false,
-    this.brushKind = BrushKind.pressurePen,
-    this.nibAngle,
+    this.nibAngle = -0.61,
+    this.nibWidth = 0.075,
+    this.pen = const PenSettings(),
     this.cellPx,
-    this.brushScale = 1,
     this.demo,
     this.demoRun = 0,
     this.revealGuide = false,
@@ -1380,12 +1378,12 @@ class PracticeSlotView extends StatelessWidget {
   final AssistanceLevel level;
   final String? modelFont;
   final bool square;
-  final BrushKind brushKind;
-  final double? nibAngle;
+  final double nibAngle;
+  final double nibWidth;
+  final PenSettings pen;
 
   /// The lesson box's side in logical px (null: fill the slot).
   final double? cellPx;
-  final double brushScale;
   final StrokeDemoView? demo;
   final int demoRun;
   final bool revealGuide;
@@ -1414,7 +1412,7 @@ class PracticeSlotView extends StatelessWidget {
     // A word's box is measured in its model font (at 100 px: em = w / 100).
     final ems = chars > 1 ? FitLine.widthOf(guide, glyphStyle.copyWith(fontSize: 100), direction) / 100 : null;
     return PageRow(
-      margin: resetButtons != null
+      margin: resetButtons != null && !pen.leftHanded
           ? Align(alignment: Alignment.topRight, child: FittedBox(fit: BoxFit.scaleDown, child: resetButtons))
           : level == Assistance.copy
           ? Align(
@@ -1444,17 +1442,15 @@ class PracticeSlotView extends StatelessWidget {
               ),
             )
           : null,
-      child: LayoutBuilder(
+      // A left hand lies on the margin: the erasers go to the other side.
+      child: _BesideSlot(
+        beside: pen.leftHanded ? resetButtons : null,
+        child: LayoutBuilder(
         builder: (context, c) {
           final frame = slotFrame(c.biggest, square: square, reach: arabicReach(guide), chars: chars, ems: ems, maxSide: cellPx, inset: m.lineSpacing * 0.1);
           final box = Rect.fromLTWH(frame.left, frame.top, frame.width, frame.height);
           final emRect = refEmBox(frame);
-          final brush = brushFor(
-            brushKind,
-            color: NotebookPalette.ink,
-            size: ScriptStyle.brushSizeFor(brushKind, unit: frame.unit, scale: brushScale),
-            nibAngle: nibAngle,
-          );
+          final brush = pen.brushOn(unit: frame.unit, nibWidth: nibWidth, nibAngle: nibAngle);
           return Stack(
             fit: StackFit.expand,
             children: [
@@ -1534,8 +1530,28 @@ class PracticeSlotView extends StatelessWidget {
           );
         },
       ),
+      ),
     );
   }
+}
+
+/// The writing slot, with [beside] (if any) at its right.
+class _BesideSlot extends StatelessWidget {
+  const _BesideSlot({required this.child, this.beside});
+
+  final Widget child;
+  final Widget? beside;
+
+  @override
+  Widget build(BuildContext context) => beside == null
+      ? child
+      : Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Expanded(child: child),
+            Align(alignment: Alignment.topRight, child: FittedBox(fit: BoxFit.scaleDown, child: beside)),
+          ],
+        );
 }
 
 /// The teacher's coloured pens: ✓ / ✗ and the verdict, the pace, at most

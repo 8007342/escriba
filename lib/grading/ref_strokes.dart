@@ -26,7 +26,12 @@ class RefGlyph {
     this.license = '',
     this.acceptedOrders = const [],
     this.space,
+    this.thinEvidence = false,
   });
+
+  /// No source shows how this letter is written: its order follows the
+  /// general rule.
+  final bool thinEvidence;
 
   /// Parses the `escriba-ref` JSON shape written by `tool/refs/refs.lua`:
   /// `{glyph, source, license, space?, strokes:[{median:[[x,y],…], mayMerge?}], acceptedOrders:[[i,…],…]}`.
@@ -35,6 +40,7 @@ class RefGlyph {
     source: (j['source'] as String?) ?? '',
     license: (j['license'] as String?) ?? '',
     space: j['space'] as String?,
+    thinEvidence: j['evidence'] == 'general rule',
     strokes: [
       for (final s in (j['strokes'] as List).cast<Map<String, dynamic>>())
         RefStroke(

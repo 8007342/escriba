@@ -75,7 +75,12 @@ class QuickSettingsSheet extends StatelessWidget {
                     touchHeight: _touchHeight(m),
                     semanticLabel: l.name,
                     onSelected: () => vm.toggleLanguage(l.id),
-                    child: Text(l.name, style: HandStyles.body(m)),
+                    child: l.beta
+                        ? Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [Text(l.name, style: HandStyles.body(m)), const BetaMark()],
+                          )
+                        : Text(l.name, style: HandStyles.body(m)),
                   )
               else
                 Text(
@@ -102,8 +107,7 @@ class QuickSettingsSheet extends StatelessWidget {
                   ),
                 ),
               ),
-            _choiceRow<WritingSize>(
-              m: m,
+            ChoiceRow<WritingSize>(
               label: 'size:',
               values: WritingSize.values,
               selected: q.writingSize,
@@ -126,8 +130,7 @@ class QuickSettingsSheet extends StatelessWidget {
               value: q.autoSpeakWords,
               onChanged: vm.setAutoSpeakWords,
             ),
-            _choiceRow<LetterAudioMode>(
-              m: m,
+            ChoiceRow<LetterAudioMode>(
               label: 'letters:',
               values: LetterAudioMode.values,
               selected: q.letterAudioMode,
@@ -139,8 +142,7 @@ class QuickSettingsSheet extends StatelessWidget {
               keyPrefix: 'quick-letter-audio',
               onSelected: vm.setLetterAudioMode,
             ),
-            _choiceRow<SpeechRateOption>(
-              m: m,
+            ChoiceRow<SpeechRateOption>(
               label: 'speed:',
               values: SpeechRateOption.values,
               selected: q.speechRate,
@@ -163,8 +165,7 @@ class QuickSettingsSheet extends StatelessWidget {
               value: q.autoCheck,
               onChanged: vm.setAutoCheck,
             ),
-            _choiceRow<CheckPaceOption>(
-              m: m,
+            ChoiceRow<CheckPaceOption>(
               label: 'wait:',
               values: CheckPaceOption.values,
               selected: q.checkPace,
@@ -203,33 +204,6 @@ class QuickSettingsSheet extends StatelessWidget {
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [if (label != null && c.maxWidth > m.lineSpacing * 14) Text(label, style: HandStyles.small(m)), ...choices],
       ),
-    ),
-  );
-
-  Widget _choiceRow<T>({
-    required RuleMetrics m,
-    required String label,
-    required List<T> values,
-    required T selected,
-    required String Function(T) textOf,
-    required String keyPrefix,
-    required ValueChanged<T> onSelected,
-  }) => PageRow(
-    child: Wrap(
-      spacing: m.lineSpacing * 0.35,
-      crossAxisAlignment: WrapCrossAlignment.center,
-      children: [
-        Text(label, style: HandStyles.small(m)),
-        for (final v in values)
-          Circled(
-            key: Key('$keyPrefix-${textOf(v).replaceAll(' ', '-')}'),
-            selected: v == selected,
-            seed: '$keyPrefix-${textOf(v)}',
-            semanticLabel: '$label ${textOf(v)}',
-            onSelected: () => onSelected(v),
-            child: Text(textOf(v), style: HandStyles.body(m)),
-          ),
-      ],
     ),
   );
 }

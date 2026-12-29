@@ -178,7 +178,16 @@ class MockPractice extends ChangeNotifier implements PracticeViewModel {
     touchWriting: _touchWriting,
     calligraphyFeedback: _calligraphyFeedback,
     writingSize: _writingSize,
+    pen: _pen,
   );
+
+  PenSettings _pen = const PenSettings();
+
+  @override
+  void setPen(PenSettings pen) {
+    _pen = pen;
+    notifyListeners();
+  }
 
   @override
   void setTtsMuted(bool value) {

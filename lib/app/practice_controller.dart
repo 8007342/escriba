@@ -470,7 +470,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     return FocusView(
       mode: f.mode,
       languages: [
-        for (final t in s.targets) FocusLanguageView(id: t, name: _scriptName(t), on: f.scripts.contains(t)),
+        for (final t in s.targets) FocusLanguageView(id: t, name: _scriptName(t), on: f.scripts.contains(t), beta: s.isBeta(t)),
       ],
       closed: {
         if (p == null || !p.offers(learning.PracticeMode.words)) learning.PracticeMode.words: 'after three letters',
@@ -1294,7 +1294,8 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     final strokes = [
       for (final st in ref.strokes) [for (final p in st.median) Offset(p.x, p.y)],
     ];
-    _demo = StrokeDemoView(glyph: text, strokes: strokes, cellSpace: ref.isCellSpace);
+    final beta = ref.thinEvidence || info.betaStrokes.contains(text);
+    _demo = StrokeDemoView(glyph: text, strokes: strokes, cellSpace: ref.isCellSpace, beta: beta);
     if (!info.demoOnly) _refStrokes = ref;
     notifyListeners();
     // Onto the letter as the model font draws it. (The sets that are only
@@ -1302,7 +1303,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     if (info.demoOnly || ref.isCellSpace) return;
     final ink = await s.modelInk(text, _styleOf(c).fontFamily);
     if (ink == null || !identical(_card, c)) return;
-    _demo = StrokeDemoView(glyph: text, strokes: fitStrokes(strokes, ink));
+    _demo = StrokeDemoView(glyph: text, strokes: fitStrokes(strokes, ink), beta: beta);
     notifyListeners();
   }
 
@@ -1338,7 +1339,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         scriptCode: 'Latn',
         names: [if (meaning.isNotEmpty) meaning],
         exampleWord: '',
-        brushKind: knownStyle.brushKind,
+        nibWidth: knownStyle.nibWidth,
         nibAngle: knownStyle.nibAngle,
       ),
       target: TargetGlyphView(
@@ -1358,7 +1359,8 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
             ? style.fontFamily
             : null,
         squareCell: info.cjk,
-        brushKind: style.brushKind,
+        nibWidth: style.nibWidth,
+        beta: s.isBeta(c.script),
         nibAngle: style.nibAngle,
       ),
       hand: _handTag(c, w.text),
@@ -1442,7 +1444,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         scriptCode: 'Latn',
         names: [for (final l in langs) known.names[l] ?? known.glyph],
         exampleWord: knownExample?.text ?? '',
-        brushKind: knownStyle.brushKind,
+        nibWidth: knownStyle.nibWidth,
         nibAngle: knownStyle.nibAngle,
       ),
       knownScriptName: s.nameOf(cat.script('latn')!.name, 'Latin'),
@@ -1460,7 +1462,8 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         modelFontFamily: style.fontFamily,
         promptFont: c.hand != null ? style.fontFamily : null,
         squareCell: info.cjk,
-        brushKind: style.brushKind,
+        nibWidth: style.nibWidth,
+        beta: s.isBeta(c.script),
         nibAngle: style.nibAngle,
       ),
       level: c.assistance,
@@ -2434,6 +2437,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     touchWriting: _target.allowTouch,
     calligraphyFeedback: s.calligraphyFeedback,
     writingSize: s.writingSize,
+    pen: s.pen,
   );
 
   @override
@@ -2472,6 +2476,9 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
 
   @override
   void setWritingSize(WritingSize size) => unawaited(s.setSetting(SettingKeys.writingSize, size.name));
+
+  @override
+  void setPen(PenSettings pen) => unawaited(s.setSetting(SettingKeys.pen, pen.toJson()));
 
   @override
   InputClass? get observedInput => s.observedInput;

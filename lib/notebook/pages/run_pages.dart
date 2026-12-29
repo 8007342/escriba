@@ -104,7 +104,7 @@ class _RunStartPageState extends State<RunStartPage> {
             const PencilLine('to start over, cross the line above out'),
           const PencilLine('your letters stay learned: only the run and its tally start again'),
           const BlankLine(),
-          _BackToCard(onLeaf: widget.onLeaf),
+          BackToCard(onLeaf: widget.onLeaf),
         ];
         return switch (widget.side) {
           PageSide.left => RuledPage(key: const Key('run-start'), children: left),
@@ -154,7 +154,7 @@ class RunOverviewPage extends StatelessWidget {
           for (final k in o.kinds) _TallyRow(key: Key('tally-kind-${k.kind!.name}'), tally: k),
           const PencilLine('for only letters, only words or a quick review, tap a note on the top edge'),
           const BlankLine(),
-          _BackToCard(onLeaf: onLeaf),
+          BackToCard(onLeaf: onLeaf),
         ];
         return switch (side) {
           PageSide.left => RuledPage(key: const Key('run-overview'), children: left),
@@ -267,8 +267,8 @@ class _NoteRow extends StatelessWidget implements RuledRow {
 }
 
 /// "back to my card →": the same as the "now" sticky note.
-class _BackToCard extends StatelessWidget implements RuledRow {
-  const _BackToCard({required this.onLeaf});
+class BackToCard extends StatelessWidget implements RuledRow {
+  const BackToCard({super.key, required this.onLeaf});
 
   final ValueChanged<PracticeLeaf>? onLeaf;
 

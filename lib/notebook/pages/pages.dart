@@ -6,6 +6,7 @@ import '../../app/view_models.dart';
 import '../paper_painter.dart';
 import 'alphabets_page.dart';
 import 'languages_page.dart';
+import 'pen_page.dart';
 import 'practice_page.dart';
 import 'progress_page.dart';
 import 'run_pages.dart';
@@ -44,6 +45,7 @@ class SectionPage extends StatelessWidget {
     return switch (section) {
       Section.practice => switch (practiceLeaf) {
         PracticeLeaf.now => PracticePage(vm: vm.practice, side: side, onLanguages: toLanguages),
+        PracticeLeaf.pen => PenPage(vm: vm.practice, side: side, onLeaf: onPracticeLeaf),
         PracticeLeaf.start => RunStartPage(vm: vm.practice, side: side, onLeaf: onPracticeLeaf),
         PracticeLeaf.overview => RunOverviewPage(vm: vm.practice, side: side, onLeaf: onPracticeLeaf),
       },

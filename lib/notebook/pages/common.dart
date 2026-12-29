@@ -79,7 +79,10 @@ class Heading extends StatelessWidget implements RuledRow {
 
 /// A pencil note line (hints, explanations).
 class PencilLine extends StatelessWidget implements RuledRow {
-  const PencilLine(this.text, {super.key, this.margin, this.maxLines});
+  const PencilLine(this.text, {super.key, this.margin, this.maxLines, this.beta = false});
+
+  /// Followed by a small red "beta".
+  final bool beta;
 
   final String text;
   final Widget? margin;
@@ -90,10 +93,86 @@ class PencilLine extends StatelessWidget implements RuledRow {
     final m = RulesScope.of(context);
     return PageRow(
       margin: margin,
-      child: HandText(
-        text,
-        maxLines: maxLines,
-        style: HandStyles.small(m).copyWith(fontSize: m.bodySize * 0.9),
+      child: beta
+          ? Row(children: [Flexible(child: _text(m)), const BetaMark()])
+          : _text(m),
+    );
+  }
+
+  Widget _text(RuleMetrics m) => HandText(
+    text,
+    maxLines: beta ? 1 : maxLines,
+    style: HandStyles.small(m).copyWith(fontSize: m.bodySize * 0.9),
+  );
+}
+
+/// A small red "beta": new, and it may be wrong.
+class BetaMark extends StatelessWidget {
+  const BetaMark({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final m = RulesScope.of(context);
+    return Padding(
+      padding: EdgeInsets.only(left: m.lineSpacing * 0.15),
+      child: Transform.translate(
+        offset: Offset(0, -m.lineSpacing * 0.16),
+        child: Transform.rotate(
+          angle: -0.08,
+          child: Text(
+            'beta',
+            style: HandStyles.small(m, color: NotebookPalette.redPen).copyWith(fontSize: m.lineSpacing * 0.42, height: 1),
+            maxLines: 1,
+            softWrap: false,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A few choices on a line; the one in force is circled.
+class ChoiceRow<T> extends StatelessWidget implements RuledRow {
+  const ChoiceRow({
+    super.key,
+    required this.label,
+    required this.values,
+    required this.selected,
+    required this.textOf,
+    required this.keyPrefix,
+    required this.onSelected,
+    this.childOf,
+  });
+
+  final String label;
+  final List<T> values;
+  final T selected;
+  final String Function(T) textOf;
+
+  /// What is shown for a choice, instead of its text.
+  final Widget Function(T)? childOf;
+  final String keyPrefix;
+  final ValueChanged<T> onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    final m = RulesScope.of(context);
+    return PageRow(
+      child: Wrap(
+        spacing: m.lineSpacing * 0.35,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          Text(label, style: HandStyles.small(m)),
+          for (final v in values)
+            Circled(
+              key: Key('$keyPrefix-${textOf(v).replaceAll(' ', '-')}'),
+              selected: v == selected,
+              seed: '$keyPrefix-${textOf(v)}',
+              semanticLabel: '$label ${textOf(v)}',
+              onSelected: () => onSelected(v),
+              child: childOf?.call(v) ?? Text(textOf(v), style: HandStyles.body(m)),
+            ),
+        ],
       ),
     );
   }

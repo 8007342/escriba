@@ -10,7 +10,7 @@ import '../model.dart';
 
 /// A point as drawn: smoothed position, real or simulated pressure.
 class InkPoint {
-  const InkPoint(this.x, this.y, this.tMicros, this.pressure);
+  const InkPoint(this.x, this.y, this.tMicros, this.pressure, [this.tilt = 0]);
 
   final double x;
   final double y;
@@ -18,6 +18,9 @@ class InkPoint {
 
   /// 0..1, always present (simulated when the device has none).
   final double pressure;
+
+  /// Radians away from upright (0 when the device does not say).
+  final double tilt;
 
   @override
   String toString() => 'InkPoint($x, $y, t=$tMicros, p=$pressure)';
@@ -124,6 +127,7 @@ List<InkPoint> displayPoints(
           smooth && (i < n - 1 || n == 1) ? fy.filter(s.y, t) : s.y,
           s.tMicros,
           hasPressure ? s.pressure! : sim![i],
+          s.tilt ?? 0,
         );
       }(),
   ];
