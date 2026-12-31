@@ -1717,8 +1717,16 @@ class SessionPlanner {
 
   /// Early reviews: the weakest acquired items of the active scripts
   /// (lowest FSRS retrievability, recent failures first), not due yet.
+  /// Those asked least this session come first: practice ahead of the due
+  /// date leaves the schedule alone, so by weakness only the same few
+  /// letters would come back for ever.
   List<_Cand> _extraCandidates() {
     final now = _now();
+    final asked = <String, int>{};
+    for (final k in _issuedKeys) {
+      asked.update(k, (n) => n + 1, ifAbsent: () => 1);
+    }
+    int times(_Cand c) => asked[c.item.stateKey] ?? 0;
     final seen = <String>{};
     final out = <(double, _Cand)>[];
     for (final script in _activeScripts) {
@@ -1732,7 +1740,10 @@ class SessionPlanner {
         out.add((weak, _Cand(item, _Kind.extra, st.level, CardPurpose.consolidation)));
       }
     }
-    out.sort((a, b) => a.$1.compareTo(b.$1));
+    out.sort((a, b) {
+      final c = times(a.$2).compareTo(times(b.$2));
+      return c != 0 ? c : a.$1.compareTo(b.$1);
+    });
     // Keep every script in the rotation even with a large review library.
     final counts = <String, int>{};
     return [
