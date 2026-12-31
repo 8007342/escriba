@@ -428,6 +428,113 @@ void main() {
       await pumpToHint(t, p, HintStep.flash);
     });
 
+    group('unfinished writing is not judged before the awaited help', () {
+      /// A known word or a new letter with its first stroke written, and the
+      /// automatic check on.
+      Future<(PracticeController, FakeGrader, AppServices)> halfway(WidgetTester t, {required bool word}) async {
+        final grader = FakeGrader(legible: false, completeness: Completeness.incomplete);
+        final s = await testServices(grader: grader, profile: calibratedProfile(targets: ['cyrl']));
+        final p = (await pumpReal(t, ipad, s)).practice as PracticeController;
+        final item = word ? s.wordsFor('cyrl').firstWhere((w) => w.text == 'мама').item : s.itemsFor('cyrl').first;
+        if (word) {
+          await s.saveState(learning.ItemState.placed(item.stateKey, DateTime(2026), score: 1, scheduler: learning.ReviewScheduler()));
+        }
+        p.present(learning.Card(itemId: item.id, script: 'cyrl', assistance: learning.Assistance.recall, isNew: !word, isReview: word, isWord: word));
+        await t.pump();
+        await writeStroke(t, strokeIn(t, const Key('slot-target')), start: Duration.zero);
+        return (p, grader, s);
+      }
+
+      /// Pumps until [done] and returns how long that took, in ms.
+      Future<int> time(WidgetTester t, bool Function() done) async {
+        var at = 0;
+        for (; at < 60000 && !done(); at += 20) {
+          await t.pump(ms * 20);
+        }
+        expect(done(), isTrue);
+        return at;
+      }
+
+      // The rest is step 1's wait. The check's is 5 usual gaps of 0.6 s at the
+      // quick pace (0.7), a quarter longer for a word.
+      for (final (name, word, rest, check) in [('a known word', true, 4760, 2625), ('a new letter', false, 1350, 2100)]) {
+        testWidgets('$name: the help comes, and writing goes on', (t) async {
+          final (p, grader, _) = await halfway(t, word: word);
+          expect(await time(t, () => p.hint.step == HintStep.flash), closeTo(rest, 100));
+          expect((p.feedback, grader.calls), (null, 0));
+          // Time to see it: nearly the whole wait of the check again.
+          await t.pump(ms * (check - 200));
+          expect((p.feedback, grader.calls), (null, 0));
+          await writeStroke(t, strokeIn(t, const Key('slot-target')), start: const Duration(seconds: 20));
+          await t.pump(ms * 400);
+          expect((p.feedback, grader.calls), (null, 0));
+        });
+
+        testWidgets('$name: wrong writing left alone is judged after ${(rest + check) / 1000} s', (t) async {
+          final (p, grader, _) = await halfway(t, word: word);
+          final total = await time(t, () => p.feedback != null);
+          expect(total, closeTo(rest + check, 100));
+          expect((p.feedback!.legible, grader.calls), (false, 1));
+        });
+      }
+
+      testWidgets('a tap on the check, and a finished letter, wait for nothing', (t) async {
+        final (p, grader, _) = await halfway(t, word: false);
+        await p.submitAttempt();
+        expect(p.feedback, isNotNull);
+        p.resetInk();
+        grader.completeness = Completeness.complete;
+        await writeStroke(t, strokeIn(t, const Key('slot-target')), start: const Duration(seconds: 20));
+        expect(await time(t, () => p.feedback != null), lessThan(1000));
+      });
+
+      testWidgets('a card that shows nothing by itself is judged as before', (t) async {
+        final (p, _, s) = await halfway(t, word: false);
+        p.present(learning.Card(
+          itemId: s.itemsFor('cyrl').first.id,
+          script: 'cyrl',
+          assistance: learning.Assistance.recall,
+          isNew: true,
+          isReview: false,
+          purpose: learning.CardPurpose.claim,
+        ));
+        await t.pump();
+        await writeStroke(t, strokeIn(t, const Key('slot-target')), start: const Duration(seconds: 20));
+        expect(await time(t, () => p.feedback != null), closeTo(2100, 100));
+        expect(p.hint.step, HintStep.blank);
+      });
+
+      testWidgets('with the automatic check off the help comes and no verdict', (t) async {
+        final (p, _, _) = await halfway(t, word: false);
+        p
+          ..resetInk()
+          ..setAutoCheck(false);
+        await writeStroke(t, strokeIn(t, const Key('slot-target')), start: const Duration(seconds: 20));
+        await pumpToHint(t, p, HintStep.full);
+        await t.pump(const Duration(seconds: 30));
+        expect(p.feedback, isNull);
+      });
+
+      testWidgets('with nothing more to show the check runs as before', (t) async {
+        // No stroke data: the whole model is the last help.
+        final (p, _, _) = await halfway(t, word: false);
+        p.resetInk();
+        await pumpToHint(t, p, HintStep.full);
+        await writeStroke(t, strokeIn(t, const Key('slot-target')), start: const Duration(seconds: 20));
+        expect(await time(t, () => p.feedback != null), closeTo(2100, 100));
+      });
+
+      testWidgets('ink over a recorded verdict brings no model back', (t) async {
+        final (p, _, _) = await halfway(t, word: false);
+        p.hint.tap();
+        await t.pump(const Duration(seconds: 1));
+        await p.submitAttempt();
+        await t.pump(ms * 200);
+        await writeStroke(t, strokeIn(t, const Key('slot-target')), start: const Duration(seconds: 20));
+        expect((p.feedback != null, p.hint.model), (true, 0));
+      });
+    });
+
     testWidgets('in the middle of a wait no frame is scheduled', (t) async {
       final (_, p) = await page(t);
       await t.pumpAndSettle();

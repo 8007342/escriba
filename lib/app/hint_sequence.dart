@@ -45,6 +45,13 @@ class HintSequence extends ChangeNotifier {
   Timer? _timer, _rest;
   bool _resting = false;
 
+  /// A rest promised help that has not appeared yet.
+  bool _promised = false;
+
+  /// Called when the help promised by [penRest] appears (or a tap brought it
+  /// sooner): once for each rest, not for the steps after it.
+  VoidCallback? onHelp;
+
   /// The pen has come down and has not rested since: nothing new is shown.
   bool _writing = false;
 
@@ -187,6 +194,7 @@ class HintSequence extends ChangeNotifier {
     final reopened = _finished;
     if (reopened) _reopen();
     _endRest();
+    _promised = false;
     _startCounts ??= _step == HintStep.blank && _reached == HintStep.blank;
     switch (_step) {
       case HintStep.blank:
@@ -214,11 +222,14 @@ class HintSequence extends ChangeNotifier {
     if (reopened) notifyListeners();
   }
 
-  /// The pen went up and the item still looks unfinished.
-  void penRest() {
-    if (!_writing || _finished || !_byItself) return;
+  /// The pen went up and the item still looks unfinished. True when more
+  /// help will come by itself if the pen stays up: [onHelp] tells when.
+  bool penRest() {
+    if (!_writing || _finished || !_byItself) return false;
     _resting = true;
-    if (_running) _armRest();
+    if (!_running) return false;
+    _armRest();
+    return _promised = _step != HintStep.strokes && (_step != HintStep.full || _ready);
   }
 
   /// The writing is complete: what is left of the help fades. Completes when
@@ -227,6 +238,7 @@ class HintSequence extends ChangeNotifier {
     if (_finished) return _gone?.future ?? Future.value();
     if (_inputs == null) return Future.value();
     _endRest();
+    _promised = false;
     _stopWaiting();
     _finished = true;
     final seen = _model.value > 0 || _strokes;
@@ -300,6 +312,13 @@ class HintSequence extends ChangeNotifier {
         _strokes = true;
         _run++;
     }
+    if (!_writing) _keepPromise();
+  }
+
+  void _keepPromise() {
+    if (!_promised) return;
+    _promised = false;
+    onHelp?.call();
   }
 
   /// With reduced motion there is no glimpse; its time is waited all the same.
@@ -376,6 +395,8 @@ class HintSequence extends ChangeNotifier {
         case HintStep.flash || HintStep.strokes:
           break;
       }
+      // Nothing is on its way after all (no stroke data).
+      if (_timer == null) _keepPromise();
       notifyListeners();
     });
   }
@@ -445,7 +466,7 @@ class HintSequence extends ChangeNotifier {
     _endRest();
     _gone?.complete();
     _gone = null;
-    _finished = _writing = _racing = _strokes = _strokesDue = _glimpsed = false;
+    _finished = _writing = _racing = _strokes = _strokesDue = _glimpsed = _promised = false;
     _model.set(0);
     _sweep.set(0);
     _red.set(0);

@@ -210,6 +210,11 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     _target.onFirstPen = _lockToPen;
     _target.onEvent = _targetEvent;
     _known.onEvent = _knownEvent;
+    hint.onHelp = () {
+      _detector.helpShown();
+      _reschedule();
+      notifyListeners();
+    };
     _start();
   }
 
@@ -1831,7 +1836,8 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
           _cwcCovered = true;
           notifyListeners();
         }
-        hint.penDown(_penInBox());
+        // Ink over a recorded verdict leaves it standing: no help returns.
+        if (_detector.phase != CheckPhase.recorded) hint.penDown(_penInBox());
         final a = _detector.penDown();
         unawaited(s.addGaps(c.script, _groupOf(c.assistance), _detector.takeGaps()));
         if (a != null) _handle(a);
@@ -1843,10 +1849,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         final at = _checkClock();
         _estimateThen((est) {
           _detector.penUp(est, at: at);
-          // A finished word waits for its check, not for help.
-          if (est.completeness == Completeness.incomplete || est.completeness != Completeness.complete && _detector.nextWake == null) {
-            hint.penRest();
-          }
+          _restHint(est);
         });
       case InkEvent.undo:
         _cancelAutoAdvance();
@@ -1858,6 +1861,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
           _estimateThen((est) {
             final a = _detector.undo(est);
             if (a != null) _handle(a);
+            _restHint(est);
           });
         }
       case InkEvent.clear:
@@ -1876,6 +1880,17 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
           _reschedule();
           notifyListeners();
         }
+    }
+  }
+
+  /// The pen rests over [est]. Unfinished writing gets the next help, and is
+  /// not judged before that help was there. A finished word waits for its
+  /// check, not for help.
+  void _restHint(CompletionEstimate est) {
+    if (est.completeness == Completeness.incomplete) {
+      if (hint.penRest()) _detector.awaitHelp();
+    } else if (est.completeness != Completeness.complete && _detector.nextWake == null) {
+      hint.penRest();
     }
   }
 

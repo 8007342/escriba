@@ -34,6 +34,17 @@ The pen coming down SHALL stop the waiting. If the pen then rests longer than th
 - **WHEN** the pen comes down during the first wait and the letter is finished without a pause
 - **THEN** no model is ever shown
 
+### Requirement: No verdict before awaited help
+While the writing looks unfinished and more help will come by itself, the automatic check SHALL NOT run out before that help has appeared, and its wait SHALL then start again, once for each rest of the pen.
+
+#### Scenario: Pausing midway
+- **WHEN** a learner stops in the middle of a known word and waits
+- **THEN** the next help appears before any verdict, and there is time to go on writing
+
+#### Scenario: Wrong writing left alone
+- **WHEN** writing that looks unfinished is left alone
+- **THEN** it still gets a verdict, one check's wait after the first help appeared
+
 ### Requirement: The hint toggle shows and advances the step
 One toggle SHALL show a closed eye until the model appears, an open eye while the model shows, and a pencil while strokes show. A tap SHALL show the next of these at once.
 

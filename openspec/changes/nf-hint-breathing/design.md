@@ -57,6 +57,8 @@ n      the item's `fullShown` (D7), 0 to 3
 - **Pen down stops the clock** in the waiting steps (1, 2, 3, 5). A flash in progress goes out at once (150 ms). If the pen then rests for longer than step 1's wait with the item unfinished (`penRest()`, from the completion detector's idle time), the sequence goes on from where it stopped.
 - **The sweep of step 4 does not stop.** Once begun it runs to its end while the learner writes: that is the race.
 - **A tap on the eye** shows the next thing at once: from a closed eye to `fadeIn` (the flash is only a teaser and is skipped), from an open eye to `strokes`, on the pencil the strokes play again. Without stroke data the open eye is the last state and is drawn disabled.
+- **Nobody is judged while waiting for help.** While the estimate says "incomplete" and a rest will bring help by itself, the automatic check does not run out. When that help appears (the first step after the rest, or a tap on the eye), the check's own wait starts again from its beginning. It starts again once for each rest, not for the steps after it, so wrong writing left alone is judged after at most: the rest (step 1's wait) + the check's wait. From step 4 the help is the whole model, at the end of the sweep if that is later. With reduced motion the time of steps 2 and 3 comes on top. Unchanged: "complete" and "plausible" estimates, a tap on the check, cards that show nothing by themselves (`byItself` false), the automatic check switched off, and a box with nothing more to show (`HintSequence.penRest()` false, `CompletionDetector.awaitHelp()`, `helpShown()`).
+- Ink over a recorded verdict leaves the verdict standing and brings no help back.
 - A finished item whose check is pending is not resting: no help comes over it.
 - **Writing on after the check** brings the grey model back (180 ms) and not the strokes, which come after a rest or a tap.
 - After the check the eye belongs to "compare with the model" (`nf-practice-page`).
@@ -159,6 +161,7 @@ The waits are the same. Step 2 and step 3 are skipped (their time is added to st
 5. `fullShown` is stored with the item and survives a restart.
 6. `ink_wipe_test.dart`: after a stroke across the box, red pixels along the pen's path are gone and red pixels half an em away remain; the learner's ink pixels are unchanged against a run without the wipe; right-to-left stretches the other way.
 7. At the commit the grey model's opacity is 0 within 200 ms and the feedback is shown with no `traceGlyph`.
+   Also, on a known word and on a new letter: a pause midway brings the next help with no verdict before it, and writing on goes without one; wrong writing left alone gets its verdict after the rest and one check's wait.
 8. Reading margin: a stroke 8% outside the box is graded; one mostly outside the margin is not and is drawn faint.
 9. `HandReader`: a memory card answered after the flash feeds no start; a copy card always does; after 50 blank-start cards `patience` is still at least 2.2 s.
 10. Idle: with no pen, after the strokes have played, `expectIdle` passes; also in the middle of step 1 only a timer is pending and no frame is scheduled.
