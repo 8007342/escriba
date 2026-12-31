@@ -1,0 +1,107 @@
+import 'dart:io';
+import 'package:escriba/app/bootstrap.dart';
+import 'package:escriba/app/practice_controller.dart';
+import 'package:escriba/app/view_models.dart';
+import 'package:escriba/learning/learning.dart' as learning;
+import 'package:flutter/gestures.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
+
+final out = File('${Directory.systemTemp.path}/log.txt');
+void say(String l) => out.writeAsStringSync('$l\n', mode: FileMode.append, flush: true);
+NotebookViewModels? vms;
+final errors = <String>{};
+Future<void> wait(int ms) => Future<void>.delayed(Duration(milliseconds: ms));
+
+Rect? rectOf(bool Function(Widget) test) {
+  Rect? found;
+  void visit(Element e) {
+    if (found != null) return;
+    if (test(e.widget)) {
+      final r = e.renderObject;
+      if (r is RenderBox && r.hasSize) {
+        found = r.localToGlobal(Offset.zero) & r.size;
+        return;
+      }
+    }
+    e.visitChildren(visit);
+  }
+  WidgetsBinding.instance.rootElement!.visitChildren(visit);
+  return found;
+}
+
+int pointer = 900;
+Future<void> tap(Offset at) async {
+  final id = pointer++;
+  GestureBinding.instance.handlePointerEvent(PointerDownEvent(pointer: id, position: at));
+  await wait(60);
+  GestureBinding.instance.handlePointerEvent(PointerUpEvent(pointer: id, position: at));
+}
+
+Future<void> shot(String name) async {
+  await wait(900);
+  final v = WidgetsBinding.instance.platformDispatcher.views.first;
+  final d = v.devicePixelRatio;
+  say('SHOT $name size=${(v.physicalSize / d)} pad=${v.padding.top / d},${v.padding.right / d},${v.padding.bottom / d},${v.padding.left / d} text=${WidgetsBinding.instance.platformDispatcher.textScaleFactor} bold=${WidgetsBinding.instance.platformDispatcher.accessibilityFeatures.boldText}');
+  final f = File('${out.path}.go');
+  for (var i = 0; i < 60 && !f.existsSync(); i++) {
+    await wait(100);
+  }
+  if (f.existsSync()) f.deleteSync();
+  for (final e in errors) {
+    say('LAYOUT $name $e');
+  }
+  errors.clear();
+}
+
+Future<void> drive() async {
+  say('TMP ${Directory.systemTemp.path}');
+  while (vms == null) {
+    await wait(200);
+  }
+  await wait(2500);
+  final o = File('${Directory.systemTemp.path}/landscape').existsSync() ? 'l' : 'p';
+  if (o == 'l') {
+    await SystemChrome.setPreferredOrientations([DeviceOrientation.landscapeRight]);
+    await wait(2500);
+  }
+  await shot('cover');
+  final v = WidgetsBinding.instance.platformDispatcher.views.first;
+  await tap((Offset.zero & v.physicalSize / v.devicePixelRatio).center);
+  await wait(3500);
+  await shot('opened');
+  final p = vms!.practice as PracticeController..setAutoAdvance(false);
+  final s = p.s;
+  for (final (script, text, word) in const [('arab', 'ج', false), ('arab', 'بيت', true)]) {
+    for (final level in [learning.Assistance.copy, learning.Assistance.recall]) {
+      final items = word
+          ? [for (final w in s.wordsFor(script)) if (w.text == text) w.item.id]
+          : [for (final i in s.itemsFor(script)) if (s.catalog.item(i.id)!.glyph == text) i.id];
+      if (items.isEmpty) {
+        say('MISSING $script $text');
+        continue;
+      }
+      p.present(learning.Card(itemId: items.first, script: script, assistance: level, isNew: false, isReview: false, isWord: word));
+      await shot('${script}_${word ? 'word' : 'letter'}_${level.name}');
+    }
+  }
+  Rect? q = rectOf((w) => w is Text && w.data == 'quick');
+  say('TAB quick $q');
+  if (q != null) {
+    await tap(q.center);
+    await wait(2000);
+    await shot('quick-settings');
+  }
+  say('DONE $o');
+}
+
+void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  final old = FlutterError.onError;
+  FlutterError.onError = (d) {
+    errors.add(d.exceptionAsString().split('\n').first);
+    old?.call(d);
+  };
+  runApp(EscribaBootstrap(start: () async => vms = await startEngines()));
+  drive();
+}
