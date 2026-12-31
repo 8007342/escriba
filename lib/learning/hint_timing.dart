@@ -44,12 +44,12 @@ class HintTimingConfig {
     this.flashRampMs = 150,
     this.goneMs = 180,
     this.sweepEdge = 0.35,
-    this.wipeAhead = 0.2,
-    this.wipeHalfLength = 0.9,
-    this.wipeHalfHeight = 0.45,
-    this.wipeSquareRadius = 0.5,
-    this.wipeEdge = 0.12,
-    this.wipeSpacing = 0.1,
+    this.wipeAhead = 0.08,
+    this.wipeHalfLength = 0.24,
+    this.wipeHalfHeight = 0.14,
+    this.wipeSquareRadius = 0.14,
+    this.wipeEdge = 0.06,
+    this.wipeSpacing = 0.05,
   });
 
   /// Step 1, the blank box: the learner's patience times these. The first

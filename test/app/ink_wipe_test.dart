@@ -130,6 +130,12 @@ void main() {
     return r - g > 60;
   }
 
+  /// Neither red (at most its soft edge) nor ink.
+  bool clear(ByteData d, double x, double y) {
+    final (r, g, b) = at(d, x, y);
+    return r - g < 60 && (g - b).abs() < 12 && r > 180;
+  }
+
   /// Shows the strokes, whole.
   Future<void> strokes(WidgetTester t, HintSequence hint) async {
     hint
@@ -160,14 +166,14 @@ void main() {
     expect([for (final x in [150.0, 250.0, 350.0, 500.0]) red(d, x, lineY)], everyElement(isTrue));
 
     // A stroke just above the middle line, from 150 to 250.
-    await draw(t, hint, [for (var x = 150.0; x <= 250; x += 5) Offset(x, lineY - 15)]);
+    await draw(t, hint, [for (var x = 150.0; x <= 250; x += 5) Offset(x, lineY - 8)]);
     d = await pixels(t);
-    for (final x in [150.0, 200.0, 250.0]) {
-      expect(red(d, x, lineY), isFalse, reason: 'under the pen, at $x');
+    for (final x in [150.0, 200.0, 250.0, 268.0]) {
+      expect(clear(d, x, lineY + 2), isTrue, reason: 'under the pen and just ahead of it, at $x');
     }
-    expect(red(d, 340, lineY), isFalse, reason: 'ahead of it, up to 1.1 em');
-    expect(red(d, 400, lineY), isTrue, reason: '1.5 em away');
-    expect(red(d, 200, 20 + 0.8 * 160), isTrue, reason: 'across it, more than half an em away');
+    expect(red(d, 300, lineY), isTrue, reason: 'half an em ahead: the next letter keeps its strokes');
+    expect(red(d, 400, lineY), isTrue);
+    expect(red(d, 200, 20 + 0.8 * 160), isTrue, reason: 'the strokes under it');
 
     await t.pump(const Duration(seconds: 5));
     d = await pixels(t);
@@ -190,8 +196,8 @@ void main() {
       await strokes(t, hint);
       await draw(t, hint, [const Offset(300, lineY), const Offset(301, lineY)]);
       final d = await pixels(t);
-      expect(red(d, 300, lineY - 6) || red(d, 330, lineY), isFalse);
-      expect((red(d, 300 - 95, lineY), red(d, 300 + 95, lineY)), (left, right), reason: '$direction $square');
+      expect((red(d, 300 - 22, lineY), red(d, 300 + 22, lineY)), (left, right), reason: '$direction $square');
+      expect((red(d, 300 - 50, lineY), red(d, 300 + 50, lineY)), (true, true));
       await t.pumpWidget(const SizedBox());
     }
   });
@@ -236,9 +242,9 @@ void main() {
     debugProfilePaintsEnabled = false;
     debugOnProfilePaint = null;
     expect(ink.inkStrokes.single.samples.length, greaterThan(90));
-    expect(wipe.places, inInclusiveRange(9, 12));
+    expect(wipe.places, inInclusiveRange(18, 22));
     expect(painted[layers[0]], 0);
-    expect(painted[layers[1]], inInclusiveRange(1, 12));
+    expect(painted[layers[1]], inInclusiveRange(1, 22));
   });
 
   testWidgets('the model appears along the writing direction, and the pen does not stop it', (t) async {
@@ -291,7 +297,7 @@ void main() {
     final line = [for (var x = 150.0; x <= 250; x += 5) box.localToGlobal(Offset(x, lineY))];
     expect(red(await pixels(t), line[10].dx, line[10].dy), isTrue);
     // Beside the line, so that the ink does not hide it.
-    await draw(t, hint, [for (var x = 150.0; x <= 250; x += 5) box.localToGlobal(Offset(x, lineY - 15))]);
-    expect(red(await pixels(t), line[10].dx, line[10].dy), isFalse);
+    await draw(t, hint, [for (var x = 150.0; x <= 250; x += 5) box.localToGlobal(Offset(x, lineY - 8))]);
+    expect(red(await pixels(t), line[10].dx, line[10].dy + 2), isFalse);
   });
 }
