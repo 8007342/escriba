@@ -134,10 +134,14 @@ class VoiceLibrary {
     if (_wanted.isEmpty) return _show(null);
     final here = await store.look();
     if (here == null || _off) return _show(null);
-    for (final v in PiperVoice.all.values) {
-      final had = ready(v);
-      _have[v.id] = here.have[v.id] ?? 0;
-      if (ready(v) && !had) onReady(v);
+    final had = {
+      for (final v in PiperVoice.all.values)
+        if (ready(v)) v.id,
+    };
+    _have.addAll(here.have);
+    // The language practised now first.
+    for (final v in {for (final l in _wanted) PiperVoice.of(l)!, ...PiperVoice.all.values}) {
+      if (ready(v) && !had.contains(v.id)) onReady(v);
     }
     var free = here.free;
     while (!_off && !_again) {

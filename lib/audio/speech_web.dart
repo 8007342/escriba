@@ -217,9 +217,20 @@ class WebSpeechService implements SpeechService {
   final Set<String> _ready = {};
   late final VoiceLibrary _library = VoiceLibrary(
     _PageStore(this),
-    onReady: (v) => _ready.add(v.id),
+    onReady: _arrived,
     needs: (l) => !(_browser?.readsWell(l) ?? false),
   );
+
+  /// Opening a voice takes a second or two: done before the first word asks
+  /// for it, for the language practised now.
+  bool _opened = false;
+  Future<void> _arrived(PiperVoice v) async {
+    _ready.add(v.id);
+    if (_opened) return;
+    _opened = true;
+    await _PageStore(this).idle();
+    await _ask({'type': 'prefetch', 'voice': v.id, 'text': 'a', 'rate': 1.0}, const Duration(seconds: 30));
+  }
 
   PiperVoice? _piper(String locale) {
     final v = PiperVoice.of(locale);
