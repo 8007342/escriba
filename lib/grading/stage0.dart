@@ -161,7 +161,9 @@ class Stage0Verifier {
     final dotsOk = !(requireDots ?? t.requireDots) || target.dots == 0 || cmpT.dotsMatch;
     final passes =
         cmpT.match >= t.matchThreshold && cmpT.coverage >= t.minCoverage && cmpT.extraInk <= t.maxExtraInk && dotsOk;
-    var beatsConfusables = winner == null || winnerScore <= targetScore + t.confusableMargin;
+    final tb = target.skeletonBounds;
+    final margin = tb != null && tb.width >= t.marginAspect * tb.height ? t.confusableMargin : 0.0;
+    var beatsConfusables = winner == null || winnerScore <= targetScore + margin;
     // The script's other letters, only for an attempt that passes so far.
     if (passes && beatsConfusables) {
       for (final c in competitors) {
