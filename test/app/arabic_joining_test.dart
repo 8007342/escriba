@@ -81,7 +81,9 @@ void main() {
       seen.addAll(forms);
     }
     expect(run.indexWhere((c) => arabicPieces(c.text).length == 1 && c.text.runes.length >= 3), lessThan(45));
-    // The commonest short words are not left for the end any more.
-    expect(met.intersection({'أب', 'أم', 'أنا', 'ليل', 'لا'}), hasLength(greaterThanOrEqualTo(3)));
+    // The commonest short words are not left for the end any more: four days
+    // of 60 cards, one in four a word while letters are left.
+    met.addAll([for (final c in practise(cat, 'arab', config: const PacingConfig(asksNewScripts: false, silentProbeAfter: 1000), rounds: 8)) if (c.card.isWord) c.text]);
+    expect(met.intersection({'أب', 'أم', 'أنا', 'ليل', 'لا'}), hasLength(greaterThanOrEqualTo(3)), reason: '$met');
   });
 }

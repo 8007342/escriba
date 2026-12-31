@@ -403,7 +403,7 @@
       "verify": false
     },
     {
-      "confusables": [],
+      "confusables": ["hans.u89c1"],
       "examples": [
         {
           "meanings": {
@@ -1824,7 +1824,7 @@
       "verify": false
     },
     {
-      "confusables": [],
+      "confusables": ["hans.u6708"],
       "counterpart": "hant.u898b",
       "examples": [
         {
@@ -2023,7 +2023,7 @@
       "verify": false
     },
     {
-      "confusables": [],
+      "confusables": ["hans.u571f"],
       "examples": [
         {
           "meanings": {
@@ -2542,7 +2542,7 @@
       "verify": false
     },
     {
-      "confusables": [],
+      "confusables": ["hans.u661f"],
       "counterpart": "hant.u4f86",
       "examples": [
         {
@@ -3241,7 +3241,7 @@
       "verify": false
     },
     {
-      "confusables": [],
+      "confusables": ["hans.u4e0a"],
       "examples": [
         {
           "meanings": {
@@ -4546,7 +4546,7 @@
       "verify": false
     },
     {
-      "confusables": [],
+      "confusables": ["hans.u6765"],
       "examples": [
         {
           "meanings": {

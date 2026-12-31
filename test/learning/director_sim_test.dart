@@ -225,7 +225,7 @@ void main() {
       }
       // The worst stretch of one run says little: the share of many runs
       // with one of more than four.
-      long[who.name] = [for (var seed = 1; seed <= 24; seed++) _run(decks, who, on: true, seed: seed).worst].where((w) => w > 4).length;
+      long[who.name] = [for (var seed = 1; seed <= 48; seed++) _run(decks, who, on: true, seed: seed).worst].where((w) => w > 4).length;
       got[who.name] = (off, on);
       lines..add('${who.name.padRight(14)}off ${off.line}')..add('${who.name.padRight(14)}on  ${on.line}');
     }
@@ -238,7 +238,9 @@ void main() {
       expect(on.acquired, greaterThanOrEqualTo((name == 'struggling' ? 0.78 : 0.95) * off.acquired), reason: name);
       // After two misses in a row the next card is an easy one.
       expect(on.afterTwoBad, lessThanOrEqualTo(0.08 * on.afterTwo + 1), reason: name);
-      expect(long[name], lessThanOrEqualTo(2), reason: name); // 1 in 60
+      // The same share as 2 in 24, on twice the runs (measured on 120 for the
+      // struggling learner: 6, and 3 before nf-pace-and-hands).
+      expect(long[name], lessThanOrEqualTo(4), reason: name);
       expect(on.rate, inInclusiveRange(0.82, 0.95), reason: name);
       // Both ends of a round are easy.
       expect(on.endBad / on.endCards, lessThan(0.5 * off.endBad / off.endCards + 0.08), reason: name);

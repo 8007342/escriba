@@ -108,8 +108,13 @@ AttemptFeedbackView toneFeedback({
       untidy: true,
       verdictTone: FeedbackTone.maybe,
       hints: [
-        const FeedbackNote('I can read it. Now the shape:', FeedbackTone.maybe),
-        if (keys.isNotEmpty) FeedbackNote(hintFor(keys.first), FeedbackTone.maybe),
+        // "Look at the model again" would say the same twice, in small print.
+        if (keys.isEmpty || keys.first == FeedbackKeys.shape)
+          const FeedbackNote('I can read it. Now the shape', FeedbackTone.maybe)
+        else ...[
+          const FeedbackNote('I can read it. Now the shape:', FeedbackTone.maybe),
+          FeedbackNote(hintFor(keys.first), FeedbackTone.maybe),
+        ],
       ],
     );
   }

@@ -25,6 +25,7 @@ Order, for Simplified and Traditional alike (`docs/research/flow-and-rewards/chi
 - **`_easiestFirst` would undo this.** It re-sorts the next five candidates and counts fewer strokes as easier. For a script with square cells (`ScriptInfo.cjk`) its window is 2 instead of 5 and the stroke count is left out of the evidence it sorts by (`LetterEvidence.strokes = 0` for this sort only). Words a learner already understands may still pull one character forward by one place.
 - Effect (R §3, measured): mean strokes of the first 13 go from 3.0 to 4.8; 你好 is reachable at character 11; seven everyday words open within 13 characters.
 - Learners who already started keep their states; the order only changes what comes next.
+- Three look-alike pairs are listed in both decks (土 上, 见 月, 来 星): the new order brought them into the grader's wrong-letter test, which accepted one for the other. 见 written for 月 can still pass.
 
 ## D3. Intake
 
@@ -70,7 +71,7 @@ Whole sessions, 6 seeds, before → now:
 
 What did not get better: in Arabic and Latin a steady or struggling learner sees fewer different words in ten days, because words stay at 25% while letters are left. In Chinese the letter asked most over all ten days is asked a little more often.
 
-Rule 8 came from `director_sim_test.dart`, two scripts at once: without it the struggling learner got 81.5% of the cards right instead of 85.8% before; with it 82.7%, and learns as many letters (365). A lower met limit, a stricter accuracy gate, fewer new letters per session and words only from acquired letters did not help.
+Rule 8 came from `director_sim_test.dart`, two scripts at once: without it the struggling learner got 81.5% of the cards right instead of 85.8% before; with it 82.7%, and learns as many letters (365). A stretch of more than four misses came in 6 of 120 of their runs (3 before). A lower met limit, a stricter accuracy gate, fewer new letters per session and words only from acquired letters did not help.
 
 **Mastery does not choose what is asked.** Shape ≥ 0.85 on 3 days still sets `mastered`, the Progress page, praise and corrections. No gate of D3 and no choice of the next card reads the shape score, with one exception: `stepMastery`'s rung skip.
 
@@ -79,7 +80,7 @@ Rule 8 came from `director_sim_test.dart`, two scripts at once: without it the s
 A third answer between right and not legible, for every script:
 
 - **When:** the grader says not legible, and `match` is from 0.60 to under 0.70, `coverage` is at least 0.65, no other letter or character fits better (`confusedWith` is null and no competitor scored above the target; for a near miss `Stage0Verifier` now also notes how well the other letters fit, which does not change its verdict), the card is at recall level and the item is `met` or better. `bool knownUntidy(Assessment a, {required bool met})` in `lib/learning/untidy.dart`. The grader and its thresholds are not changed.
-- **Shown:** the amber wavy tick; the note "I can read it. Now the shape:" and the correction as for a not-legible attempt. It is not shown as correct.
+- **Shown:** the amber wavy tick; the note "I can read it. Now the shape:" and the correction as for a not-legible attempt (without "look at the model again", which says the same). It is not shown as correct.
 - **Counted:** not a pass: no rung, no review credit. Not a failure either: not in the accuracy gate, not toward stopping new items, not toward dropping a rung or setting aside, and the review schedule is untouched. The item is asked again after 4 cards.
 - **Gate (tasks.md 3.1).** It ships only if, on the grader's wrong-letter tests (`test/grading`, every listed confusable and every other letter of the script written in place of the target) and on the UJI letters of `nf-latin-letters` for Latin, the rule calls a wrong letter "known, untidy" in under 1% of cases, and in no case for a listed confusable pair. **Fallback:** if the gate fails for a script, the rule is off for that script (`PacingConfig.untidyScripts`), and that script keeps two answers.
 - **Measured** (`flutter test --dart-define=UNTIDY_FULL=true test/grading/untidy_gate_test.dart`), wrong letters called untidy: Arabic 1 of 794 (0.13%, not a look-alike), Cyrillic 0 of 792, Hebrew 0 of 682, Greek 0 of 822, Devanagari 0 of 1074, Telugu 0 of 1092, Hangul 0 of 2856, Simplified 0 of 2112, Traditional 0 of 2112, Japanese 0 of 4880, Latin 0 of 624. Every script passes. The rule is careful more than generous: of 458 right letters written so badly that the grader refused them, it caught 41 (Hebrew none). The UJI letters are not here yet: `nf-latin-letters` must run the gate on them.

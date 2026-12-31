@@ -122,10 +122,11 @@ void main() {
       final s = await testServices(grader: grader, refs: refs, profile: calibratedProfile(targets: ['hans']));
       final vms = await pumpReal(tester, size, s);
       await tester.pump(const Duration(milliseconds: 100));
-      expect(vms.practice.card!.target.glyph, '一', reason: 'the Han deck starts with a real character');
+      expect(vms.practice.card!.target.glyph, '人', reason: 'the Han deck starts with a real character');
       expect(find.byKey(const Key('feedback')), findsNothing, reason: 'no feedback before check');
 
       await writeStroke(tester, strokeIn(tester, const Key('slot-target')), start: Duration.zero);
+      await writeStroke(tester, [for (final o in strokeIn(tester, const Key('slot-target'))) o + const Offset(12, 12)], start: const Duration(milliseconds: 600));
       await tester.tap(find.byKey(const Key('practice-check')));
       await tester.pump(const Duration(milliseconds: 100));
       await tester.pump(const Duration(milliseconds: 100));

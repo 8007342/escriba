@@ -229,6 +229,13 @@ local function fix_han_order(pack)
     return a.order < b.order
   end)
   for i, it in ipairs(pack.items) do it.order = i end
+  -- Pairs the grader took for each other (variant_harness_test.dart).
+  local ids = {}
+  for _, it in ipairs(pack.items) do ids[it.forms and it.forms.simplified or it.glyph] = it end
+  for _, p in ipairs({ { "土", "上" }, { "见", "月" }, { "来", "星" } }) do
+    local a, b = ids[p[1]], ids[p[2]]
+    if a and b then a.confusables, b.confusables = { b.id }, { a.id } end
+  end
   -- Eight groups of five, then the other groups with what is left of them.
   local groups = {}
   for g = 1, n // 5 do
