@@ -1,6 +1,6 @@
 # Design: Ink drops, praise and shine
 
-R = `docs/research/flow-and-rewards/README.md`. Its numbers are starting values; they live in `RewardConfig`. Mockup: `docs/ux/nf/practice-memory-ipad-landscape.svg` (a woah), `docs/ux/nf/ink-drops.svg`.
+R = `docs/research/flow-and-rewards/README.md`. Its numbers are starting values; they live in `RewardConfig`. Mockup: `docs/ux/nf/practice-memory-ipad-landscape.svg` (a woah), `docs/ux/nf/ink-drops.svg`. As built: `docs/ux/nf/ink-drops-*.png`, `level-*.png`, `effects-good.png`, `effects-woah.png`, `thermometer-*.png`, `shine-*.png` (made by `tool/ux_shots/effect_strips_test.dart` and `reward_shots_test.dart`).
 
 ## D1. Inks
 
@@ -33,7 +33,7 @@ The owner asked for contrasting darks and lights at both ends, so the three ligh
 |---|---|---|---|---|
 | iPad landscape (left page, text width about 430) | 20×28 | 30 | two rows of 8 under "colour:" | 30×44 |
 | iPad portrait | 24×34 | 40 | one row of 16 if it fits, else two of 8 | 40×44 |
-| phone | 20×28 | 32 | two rows of 8 | 32×44 |
+| phone | 20×28 | what eight need of the page, 28 to 32 (30 at 390 px) | two rows of 8 | the pitch × 44 |
 
 The chosen ink keeps the hand-drawn circle of `ChoiceRow`, as now. The shimmer row ("a drop of: none, gold, silver, rose") is unchanged. The brushes, the stroke renderer and the shimmer are not touched.
 
@@ -46,6 +46,8 @@ Computed from `quality.beauty` (not the blend with the learner's taste), with al
 | **passes** | legible | the quiet green tick. The ink stays plain |
 | **good** | beauty ≥ 0.75, weakest ≥ 0.50, match ≥ 0.75 | the tick, and a praise note (D3) in green pen at body size on the first line of the notes strip |
 | **woah** | beauty ≥ 0.90, weakest ≥ 0.75, match ≥ 0.85, stroke order not wrong, at least 4 features measured, first try, credit `blank` or `flash`. With 1 or 2 strokes: beauty ≥ 0.95 | the tick drawn in royal-blue fountain ink; the script's "whole" note in that ink at 1.6× body size across both lines of the notes strip, turned −2°, with a double underline; its gloss in small pencil beneath |
+
+On a good card the note takes the place of "good!" and the pace; amber notes, "that was a hard one" and the word just spoken keep the second line, and when there are such notes the gloss of the praise stands beside it on the first. A pass keeps "good!", the pace and "easy to read". A good card with no praise to give shows "good!" and the pace.
 
 A pass and a woah therefore differ in colour, size and place even when no effect plays. Target on real writing: woah on 2% to 10% of a careful adult's cards; tune the thresholds, not the look.
 
@@ -75,6 +77,7 @@ A pass and a woah therefore differ in colour, size and place even when no effect
 - **Choice for good:** among features scoring ≥ 0.90, the one furthest above this learner's own running average for it. Not the note used in the last 20 cards. If no feature is at 0.90: no note, the tick alone.
 - **Woah:** the "whole" note.
 - **"your best one yet"** (in the understood language, pencil, second line): a letter whose beauty is at least 0.10 above its own best so far, under the woah level.
+- The learner's own average starts at 0.75 for a quality never measured. Not praised: the order of a single stroke, and "upright" for joined Hebrew. Traditional Chinese has notes of its own.
 - Under a note in a language the learner is learning, its gloss in an understood language, in small pencil.
 - Notes are handwriting (Kalam or the script's hand font), never a banner.
 
@@ -84,19 +87,21 @@ All start when the grey model and the red strokes are gone (`HintSequence.finish
 
 | # | Effect | Level | Also needs | Length | What it does |
 |---|---|---|---|---|---|
-| 1 | Glint | good | smoothness or fluency ≥ 0.90 | 700 ms (900 for a word) | one soft highlight runs once along the strokes in the order and direction written; the ink 35% lighter under it |
+| 1 | Glint | good | smoothness or fluency ≥ 0.90 | 900 ms | one soft highlight runs once along the strokes in the order and direction written; the ink 35% lighter under it |
 | 2 | Wet ink | good | width ≥ 0.85 with real pressure, else match ≥ 0.85 | 900 ms | a sheen over 40% of the ink's width, 25% lighter, drying from the first stroke to the last |
-| 3 | Line light | good | baseline ≥ 0.95 | 400 ms | a 1 px pencil-gold line (`B8923A`, 60%) appears under the word and stays |
+| 3 | Line light | good | baseline ≥ 0.95 | 400 ms | a 1 px pencil-gold line (`B8923A`, 80%, 1.4 px so that it is seen beside the blue rule) appears under the writing and stays |
 | 4 | Ink bloom | good | size and aspect ≥ 0.90 | 800 ms | a halo of the ink's own colour, 0.03 em, 10%, spreads into the paper and stays |
 | 5 | Gold leaf | woah | beauty ≥ 0.93 | 1200 ms | the strokes turn gold (`C9A227` to `E7C65A`, a still gradient) in writing order and stay so until the next card. With gold shimmer ink: effect 6 instead |
 | 6 | Raised light | woah | size and aspect ≥ 0.90 | 900 ms | light from the top left, a 2 px shadow at 25% below: the ink seems raised; stays |
 | 7 | Star points | woah | match ≥ 0.90 | 1100 ms | 3 to 5 four-point sparkles, 0.05 to 0.07 em, one after another at stroke ends and turns, 300 ms up and down each, never two at one place |
 | 8 | Seal | woah | Chinese, Japanese, Korean; order right; match ≥ 0.85 | 350 ms | a small red seal (`B3261E`, 4% of the box's area, the app's own mark: the axolotl's outline) pressed once at the lower corner away from the rail; stays |
 | 9 | Illumination | woah | other scripts; baseline and size ≥ 0.90 | 1400 ms | a fine pen-and-gold ornament grows in the cleared band beside the first letter, outside the box, under 6% of the box's area; stays |
-| 10 | The page waits | woah | with 5 to 9 | 1600 to 2200 ms in all | no motion: the next card waits |
+| 10 | The page waits | woah | with 5 to 9 | 1600 to 2200 ms in all; 1200 ms for a woah without an effect | no motion: the next card waits, so the note can be read |
 
 - **Choice:** of the effects whose needs are met, the one shown longest ago (`shown` counters, D7). If none is met, a woah uses 7 without its extra need and a good card shows only its note.
-- **Curves:** every rise `Curves.easeOut`, every fall `Curves.easeIn`, at least 250 ms each way; one rise and one fall per place; nothing repeats; nothing covers the ink; no change of the whole page.
+- **Curves:** every rise `Curves.easeOut`, every fall `Curves.easeIn`, at least 250 ms each way (the glint is 900 ms long so that its light still travels); one rise and one fall per place; nothing repeats; nothing covers the ink; no change of the whole page.
+- **First tries only.** A later try has its level and note and no effect. An attempt reopened and judged again plays no second one, and the one it had counts.
+- **Not for square cells:** 3 (no line to sit on). Under reduced motion 1 is never chosen.
 - **Input wins.** The pen coming down, the eraser or "next" ends an effect within 120 ms (it jumps to its still end state). No effect blocks input. Auto-advance waits for the effect's end plus 250 ms.
 - **One controller** for all effects, run once with `forward()`, stopped at the still picture. Effects that "stay" are a still layer until the next card.
 - **Left out on purpose:** confetti, falling particles, shaking, zoom, flashing, bouncing, pulsing, sound.
@@ -139,7 +144,7 @@ When `PracticeViewModel.fire` turns true (heat ≥ 0.75, `nf-pace-and-hands` D6)
 
 | What | Where | Shape |
 |---|---|---|
-| backoff | `profile.settings['reward']` | `{"day": "2026-12-31", "gap": 3, "since": 0, "shown": {"glint": 4, …}, "n": 17}` (`shown[id]` is the value of `n` when it last played) |
+| backoff | `profile.settings['reward']` | `{"day": "2026-12-31", "gap": 3, "since": 0, "shown": {"glint": 4, …}, "n": 17}` (`shown[id]` is the value of `n` when it last played); also `cards` (first tries so far) and `notes` (`{"ru.size": 17}`: the card a note was last used on, for the rest of 20 cards) |
 | shine | `profile.settings['shine']` | bool, default true |
 | thermometer | `profile.settings['thermo']` | `{"<script>": {"baseline": [0.97, 0.95, …up to 10, descending], …}}` |
 | running averages for praise | same map, key `avg`: `{"<script>": {"baseline": [mean, count], …}}` | |
@@ -156,8 +161,8 @@ On the Progress page, top of the right page (first on a single page after the sc
 - Heading "my hand, at its best" with the lime highlight.
 - One row per quality that has been measured at least 3 times: on the line (baseline), size, proportions (aspect), slant, flow (fluency), smooth line (smoothness), thick and thin (width), shape (match), stroke order (order).
 - A row is the label and a thermometer lying on the rule: a bulb at the left (8 px), a tube 38% of the row's width (60 to 220 px, as the bars above it), three tick marks at 0.5, 0.75 and 0.9, filled in blue-black ink up to the value. Drawn with `Hand`, seeded by the label.
-- **Value:** the mean of the learner's 10 best first-try legible attempts for that quality in that script (fewer while there are fewer). Adding an attempt can only replace a lower one, so the value never falls.
-- A quality the device cannot measure reads, in pencil, "not measured with this pen".
+- **Value:** the mean of the learner's 10 best first-try legible attempts for that quality in that script (fewer while there are fewer). The first three all count, since nothing is drawn before; after that, while the ten are filling, one below the mean is left out, and a full ten only swaps its lowest for a better one. So the value never falls.
+- A quality the device cannot measure reads, in pencil, "not measured with this pen" ("not measured" on a phone).
 - No number, no percentage, no level names, no goal line.
 
 Row heights: one line each (36, 57 and 35 px on the three screens); nine rows fit the right page in landscape; in portrait the page scrolls as it does today.
@@ -170,7 +175,7 @@ Row heights: one line each (36, 57 and 35 px on the three screens); nine rows fi
 
 **Owned:** `lib/learning/reward_backoff.dart`, `lib/app/rewards.dart`, `lib/notebook/pages/card/bling_layer.dart`, `fire_layer.dart`, `praise_note.dart`, `lib/notebook/pages/progress/thermometer.dart`, `lib/notebook/pages/settings/shine.dart`, `assets/content/praise.json`, `lib/ink/render/pen.dart` (`InkColor` only), `lib/notebook/pages/pen_page.dart` ("Ink" rows only), `lib/notebook/pages/ink_drop.dart`, tests `test/learning/reward_backoff_test.dart`, `test/app/rewards_test.dart`, `test/app/ink_drops_test.dart`.
 
-**Touched at a seam:** `lib/app/practice_controller.dart` (the two wave-0 lines); `lib/app/adapters.dart` (`toneFeedback`: the levels replace the "excellent" rule; one function); `lib/grading/word_grader.dart` and `assessment.dart` (`Assessment.letters`, in wave 2); `lib/learning/item_state.dart` (`bestBeauty`, wave 0); `real_view_models.dart` (the thermometer's values).
+**Touched at a seam:** `lib/app/practice_controller.dart` (the two wave-0 lines); its `toneFeedback` (the levels replace the "excellent" rule and its `beauty` parameter); `lib/notebook/pages/practice_page.dart` (`_Feedback`: where the praise stands); `lib/notebook/pages/settings_page.dart` (one line for the beta note); `lib/grading/word_grader.dart` and `assessment.dart` (`Assessment.letters`, in wave 2); `lib/learning/item_state.dart` (`bestBeauty`, wave 0); `real_view_models.dart` (the thermometer's values).
 
 ## D11. Replaces
 
@@ -202,7 +207,7 @@ Row heights: one line each (36, 57 and 35 px on the three screens); nine rows fi
 
 ## D13. Tests
 
-1. `ink_drops_test.dart`: sixteen inks; the six old names decode from stored settings; contrast ≥ 3.5:1 each, ≥ 2.2:1 for the three light ones; no ink within ΔE 12 of red pen, green pen, amber, the second ink or the excellent blue; sixteen drops with tap areas of the table at three sizes; the chosen one is circled; the try-out stroke's pixels with `blueBlack` equal those before this change.
+1. `ink_drops_test.dart`: sixteen inks; the six old names decode from stored settings; contrast ≥ 3.5:1 each, ≥ 2.2:1 for the three light ones; no ink within ΔE 12 of red pen, green pen, amber, the second ink or the excellent blue; sixteen drops with tap areas of the table at three sizes; the chosen one is circled; the six old inks draw in the colours they had, through the same brush (the renderer is not touched).
 2. `reward_backoff_test.dart`: the two lines of D5's table exactly; a new local date resets; a miss, a new script and a restart of the app change nothing; fire lighting consumes the same gap.
 3. `rewards_test.dart`: the level rules of D2 on made-up scores (including "right place, shaky line" at beauty 0.72 with weakest 0.1: passes only; "flowing, wrong proportions" at 0.76 with weakest 0.29: passes only); one or two strokes need 0.95; a second try is never woah; credit `fadeIn` is never woah.
 4. Words: letter scores are averaged; one letter at beauty 0.55 blocks good; a word judged whole is never woah.

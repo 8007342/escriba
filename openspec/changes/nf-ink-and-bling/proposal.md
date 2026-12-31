@@ -6,7 +6,7 @@ The owner loves how the wide pen's ink flows and wants more colours, closer toge
 
 ## What changes
 
-- Twelve inks instead of six, drawn as drops in one close row. The strokes themselves are not touched.
+- Sixteen inks instead of six, drawn as drops in one close row. The strokes themselves are not touched.
 - Three verdict levels on every card: passes, good, woah.
 - Praise: one short handwritten note in the language being learned, about one measured feature.
 - Ten effects on the learner's ink, one at a time.
