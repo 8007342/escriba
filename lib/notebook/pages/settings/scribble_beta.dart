@@ -9,18 +9,15 @@ import '../common.dart';
 /// What is unchecked or missing in Scribbles, under "What is beta".
 List<Widget> rows(BuildContext context, SettingsViewModel vm) => [_Note(vm.learnedTracks)];
 
-const _names = {'en': 'English', 'es': 'Spanish', 'fr': 'French', 'ar': 'Arabic', 'ja': 'Japanese', 'he': 'Hebrew'};
-
-String _list(Iterable<String> langs) {
-  final l = [for (final x in langs) _names[x] ?? x];
+String _list(List<String> l) {
   return l.length < 2 ? l.join() : '${l.take(l.length - 1).join(', ')} and ${l.last}';
 }
 
 /// What to say of the scribbles to who learns [tracks] (null: nothing).
 String? scribbleNote(ScribbleIndex index, List<String> tracks) {
   final learned = [for (final t in tracks) ?index.ofTrack(t)];
-  if (learned.isEmpty) return 'scribbles exist so far for ${_list([for (final l in _names.keys) if (index.languages.containsKey(l)) l])}';
-  final beta = [for (final l in learned) if (index.languages[l]!.beta) l];
+  if (learned.isEmpty) return 'scribbles exist so far for ${_list([for (final l in index.languages.values) l.name]..sort())}';
+  final beta = [for (final l in learned) if (index.languages[l]!.beta) index.languages[l]!.name];
   return beta.isEmpty ? null : 'scribbles in ${_list(beta)} were not checked by a native reader yet';
 }
 

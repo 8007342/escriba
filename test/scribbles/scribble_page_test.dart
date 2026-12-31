@@ -473,6 +473,6 @@ void main() {
     final index = ScribbleIndex.parse(readScribbles('index.json'));
     expect(scribbleNote(index, ['arab', 'latn-es', 'cyrl']), allOf(contains('Arabic'), isNot(contains('Hebrew'))));
     expect(scribbleNote(index, ['latn-es']), isNull);
-    expect(scribbleNote(index, ['cyrl']), allOf(contains('English'), contains('Hebrew')));
+    expect(scribbleNote(index, ['cyrl']), allOf(contains('English'), contains('Hebrew'), contains('Korean')));
   });
 }

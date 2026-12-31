@@ -82,6 +82,9 @@ void main() {
   testWidgets('arabic', (t) => shot(t, 'landscape-arabic', ipad, track: ar, id: 'ar.travel_places.15'));
   testWidgets('hebrew', (t) => shot(t, 'phone-hebrew', phone, track: he, id: 'he.clothing.2'));
   testWidgets('japanese', (t) => shot(t, 'portrait-japanese', portrait, track: ja, id: 'ja.sports.4', hints: ScribbleHints.lots));
+  testWidgets('korean', (t) => shot(t, 'landscape-korean', ipad, track: 'hang', id: 'ko.countries.6'));
+  testWidgets('korean upright', (t) => shot(t, 'portrait-korean', portrait, track: 'hang', id: 'ko.travel_places.19'));
+  testWidgets('korean on a phone', (t) => shot(t, 'phone-korean', phone, track: 'hang', id: 'ko.food.19'));
   testWidgets('right', (t) => shot(t, 'portrait-right', portrait, track: en, id: 'en.chemistry.18', then: Then.right, seed: 2));
   testWidgets('right on a phone', (t) => shot(t, 'phone-right', phone, track: es, id: 'es.holidays.8', then: Then.right));
   testWidgets('wrong', (t) => shot(t, 'landscape-wrong', ipad, track: es, id: 'es.cooking.8', then: Then.wrong));

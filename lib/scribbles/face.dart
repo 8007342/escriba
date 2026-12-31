@@ -17,17 +17,20 @@ class ScribbleFace {
     this.titleScale = 1,
     this.rtl = false,
     this.dense = false,
+    this.square = false,
+    this.joined = false,
   }) : title = title ?? body;
 
   /// The face of [lang] in the hand being practised ([family]).
   factory ScribbleFace.of(String lang, {String? family}) => switch (lang) {
-    'ar' => ScribbleFace(body: family ?? ScriptFontFamilies.amiri, line: 1.5, scale: 1.14, rtl: true),
+    'ar' => ScribbleFace(body: family ?? ScriptFontFamilies.amiri, line: 1.5, scale: 1.14, rtl: true, joined: true),
     'he' => ScribbleFace(
       body: family ?? ScriptFontFamilies.notoSansHebrew,
       scale: family == ScriptFontFamilies.gveretLevin ? 1.1 : 0.98,
       rtl: true,
     ),
-    'ja' => ScribbleFace(body: family ?? ScriptFontFamilies.kleeOne, line: 1.4, scale: 0.98, dense: true),
+    'ja' => ScribbleFace(body: family ?? ScriptFontFamilies.kleeOne, line: 1.4, scale: 0.98, dense: true, square: true),
+    'ko' => ScribbleFace(body: family ?? ScriptFontFamilies.gowunDodum, line: 1.4, square: true),
     _ => ScribbleFace(body: family ?? NotebookFonts.hand, title: NotebookFonts.title, titleScale: 1.22),
   };
 
@@ -38,8 +41,14 @@ class ScribbleFace {
   final double line, scale, titleScale;
   final bool rtl;
 
-  /// Written without gaps between words, in square characters.
+  /// Written without gaps between words.
   final bool dense;
+
+  /// Every character fills a square.
+  final bool square;
+
+  /// Letters join: a gap inside a word keeps the shapes beside it.
+  final bool joined;
 
   TextDirection get direction => rtl ? TextDirection.rtl : TextDirection.ltr;
 }
