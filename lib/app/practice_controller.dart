@@ -81,41 +81,40 @@ FeedbackTone feedbackToneFor(String key, {required bool legible}) => switch (key
   _ => legible ? FeedbackTone.maybe : FeedbackTone.problem,
 };
 
-/// Beauty score from which a clean, legible attempt counts as excellent.
-const excellentBeauty = 0.75;
 
 /// The toned feedback for an attempt: the verdict, at most two notes and
-/// the pace. A legible attempt with nothing to improve gets a positive
-/// note instead: green "easy to read", or blue "lovely shape" when its
-/// beauty score is high. An attempt graded while it still looked
-/// [unfinished] leads with an amber "unfinished?" note. [facts] (null in
-/// tests) is not read yet: the levels, "known, untidy" and the neutral
-/// verdict will need it.
+/// the pace. The level of [facts] sets the tone: a woah is written in blue
+/// and needs no notes, a good attempt has the praise of `Rewards`, and one
+/// that passes with nothing to improve gets a green "easy to read". An
+/// attempt graded while it still looked [unfinished] leads with an amber
+/// "unfinished?" note. "Known, untidy" and the neutral verdict will read
+/// [facts] too.
 AttemptFeedbackView toneFeedback({
   required bool legible,
   required List<String> keys,
   String? confusedWith,
-  double? beauty,
   bool unfinished = false,
   double? paceRatio,
   bool hard = false,
   AttemptFacts? facts,
 }) {
+  final level = facts == null ? RewardLevel.pass : levelOf(facts);
+  final woah = legible && !unfinished && level == RewardLevel.woah;
   final hints = [
     if (unfinished) const FeedbackNote(unfinishedHint, FeedbackTone.maybe),
-    for (final k in keys.take(unfinished ? 1 : 2)) FeedbackNote(hintFor(k, confusedWith: confusedWith), feedbackToneFor(k, legible: legible)),
+    if (!woah)
+      for (final k in keys.take(unfinished ? 1 : 2)) FeedbackNote(hintFor(k, confusedWith: confusedWith), feedbackToneFor(k, legible: legible)),
   ];
   final clean = legible && hints.isEmpty;
-  final excellent = clean && (beauty ?? 0) >= excellentBeauty;
   final verdict = !legible
       ? FeedbackTone.problem
-      : excellent
+      : woah
       ? FeedbackTone.excellent
       : FeedbackTone.good;
   if (clean && hard) {
     hints.add(const FeedbackNote('that was a hard one', FeedbackTone.excellent));
-  } else if (clean) {
-    hints.add(excellent ? const FeedbackNote('lovely shape', FeedbackTone.excellent) : const FeedbackNote('easy to read', FeedbackTone.good));
+  } else if (clean && level == RewardLevel.pass) {
+    hints.add(const FeedbackNote('easy to read', FeedbackTone.good));
   }
   return AttemptFeedbackView(
     legible: legible,
@@ -2159,6 +2158,8 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         state: _stateOf(c),
         met: before?.met ?? false,
         bestBeauty: before?.bestBeauty,
+        hand: c.hand,
+        unfinished: commit.unfinished,
       );
       _assessment = a;
       // Ink too far outside the box was not read: it says so by being faint.
@@ -2169,7 +2170,6 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         legible: a.legible,
         keys: keys,
         confusedWith: a.confusedWith,
-        beauty: a.beauty,
         unfinished: commit.unfinished,
         paceRatio: ratio,
         hard: hard,

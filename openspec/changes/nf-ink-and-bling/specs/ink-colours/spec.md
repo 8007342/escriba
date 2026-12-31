@@ -6,7 +6,7 @@ Gives the learner more inks to choose from without changing how ink flows.
 
 ## ADDED Requirements
 
-### Requirement: Twelve inks shown as drops
+### Requirement: Sixteen inks shown as drops
 The calligraphy page SHALL offer sixteen inks, each drawn as a drop of that ink, close together and ordered from the darkest to the lightest. The chosen ink SHALL be marked with the hand-drawn circle. No ink SHALL be red, green or amber, and every ink SHALL be readable on the paper.
 
 #### Scenario: Choosing an ink
