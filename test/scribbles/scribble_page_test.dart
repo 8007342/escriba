@@ -25,6 +25,7 @@ import 'package:escriba/scribbles/scribble_controller.dart';
 import 'package:escriba/scribbles/share/share_scribble.dart';
 import 'package:escriba/scribbles/share/share_sheet.dart';
 import 'package:escriba/storage/storage.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -262,6 +263,41 @@ void main() {
       expect(c.phase, ScribblePhase.writing);
       await answer(tester);
       expect(await scribbled(), hasLength(1));
+      await closeApp(tester, s);
+    });
+
+    testWidgets('rubbed out by scribbling: a wrong one goes on, a right one counts once', (tester) async {
+      await open(tester);
+      Future<void> rub() async {
+        final f = c.ink.frame!;
+        final box = tester.renderObject<RenderBox>(find.byKey(const Key('slot-scribble')));
+        final old = c.ink.inkStrokes.last.samples;
+        final mid = old[old.length ~/ 2];
+        // Along the stroke's own direction and across it, so that it is crossed.
+        await writeStroke(tester, [
+          for (var i = 0; i <= 10; i++)
+            for (final k in const [0.0, 0.5])
+              box.localToGlobal(Offset(
+                mid.x + f.unit * (0.03 * (i + k) - 0.15),
+                mid.y + f.unit * (i.isEven ? -0.3 + 0.6 * k : 0.3 - 0.6 * k),
+              )),
+        ], start: Duration(milliseconds: DateTime.now().millisecondsSinceEpoch % 100000), ms: 8, kind: PointerDeviceKind.stylus);
+      }
+
+      await answer(tester, right: false);
+      await rub();
+      expect(c.phase, ScribblePhase.writing);
+      expect(c.ink.inkStrokes, isEmpty);
+      expect(find.byKey(const Key('ink-bring-back')), findsOneWidget);
+
+      await answer(tester);
+      final kept = states();
+      await rub();
+      expect(c.phase, ScribblePhase.writing);
+      expect(c.answer, isNull);
+      await answer(tester);
+      expect(states(), kept, reason: 'the second right answer changes nothing');
+      expect([for (final a in await scribbled()) a.meta['retry']], [false, true, true]);
       await closeApp(tester, s);
     });
 

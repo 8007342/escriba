@@ -12,6 +12,7 @@ import '../../notebook_ui/notebook_ui.dart';
 import '../paper_painter.dart';
 import 'card/card_layout.dart';
 import 'card/card_theme.dart';
+import 'card/erased_ink.dart';
 import 'card/hand_fade.dart';
 import 'card/lift_hint.dart';
 import 'card/praise_note.dart';
@@ -757,6 +758,8 @@ class _WritingPageState extends State<_WritingPage> {
                   pen: pen,
                 ),
               ),
+              if (known != null) BringBack.beside(known.box, ink: vm.inkFor(PracticeSlot.known), marginX: m.marginX),
+              BringBack.beside(layout.box, ink: vm.inkFor(PracticeSlot.target), marginX: m.marginX),
             ],
           ),
         );
@@ -1016,6 +1019,7 @@ class PracticeSlotView extends StatelessWidget {
           glyphDirection: direction,
           glyphStyle: glyphStyle,
         ),
+        ErasedInk(ink: ink, brush: brush),
         if (mark?.highlight case final h? when h.hasErrors || showModel && h.hasModel)
           IgnorePointer(
             child: RepaintBoundary(
