@@ -1,7 +1,11 @@
-import 'package:escriba/notebook_ui/theme.dart';
+import 'package:escriba/scribbles/compose.dart';
 import 'package:escriba/scribbles/hints.dart';
 import 'package:escriba/scribbles/model.dart';
+import 'package:escriba/scribbles/notes_layout.dart';
+import 'package:escriba/scribbles/pictures.dart';
 import 'package:escriba/scribbles/scribble_controller.dart' show ScribbleController, ScribbleKeys, ScribbleHints, ScribbleSource;
+import 'package:escriba/scribbles/spec.dart';
+import 'package:escriba/scribbles/steps.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -28,35 +32,110 @@ void main() {
 
   test('how much each level tells', () {
     for (final lang in scribbleLangs) {
+      var mistakes = 0, all = 0;
       for (final s in loadShippedSentences(lang)) {
         expect(notesFor(s, ScribbleHints.off, ['en', 'fr']), isEmpty);
-        final few = notesFor(s, ScribbleHints.few, ['en', 'fr']);
+        final few = notesFor(s, ScribbleHints.few, ['en', 'fr'], seed: 5);
         expect(few.length, lessThanOrEqualTo(3));
-        expect(few.every((n) => n.kind == NoteKind.word), isTrue);
-        final lots = notesFor(s, ScribbleHints.lots, ['en', 'fr']).map((n) => n.kind).toList();
-        expect(lots.last, NoteKind.gloss, reason: s.id);
-        expect(lots, contains(NoteKind.related), reason: s.id);
+        expect(few.every((n) => n.kind == NoteKind.word || n.kind == NoteKind.mistake), isTrue);
+        all++;
+        if (few.any((n) => n.kind == NoteKind.mistake)) mistakes++;
+        final lots = notesFor(s, ScribbleHints.lots, ['en', 'fr'], seed: 5).map((n) => n.kind);
+        expect(lots, contains(NoteKind.gloss), reason: s.id);
+        expect(lots.length, greaterThanOrEqualTo(few.length));
       }
+      expect(mistakes / all, greaterThan(0.5), reason: lang);
     }
-    final en = loadShippedSentences('en').firstWhere((s) => s.related != null);
-    expect(notesFor(en, ScribbleHints.few, ['en']), isEmpty);
-    expect(notesFor(en, ScribbleHints.lots, ['en']).map((n) => n.kind), [NoteKind.related]);
+    final en = loadShippedSentences('en').firstWhere((s) => s.words.any((w) => w.text == 'friend'), orElse: () => loadShippedSentences('en').first);
+    expect(notesFor(en, ScribbleHints.few, ['en']).every((n) => n.meaning == null), isTrue);
   });
 
-  test('they keep to their rules, and what it all means has a place', () {
-    const m = RuleMetrics(lineSpacing: 35);
+  test('no note shows the answer, at no level', () {
     for (final lang in scribbleLangs) {
-      for (final s in loadShippedSentences(lang)) {
-        for (final (width, most) in [(260.0, 6), (620.0, 5)]) {
-          final sheet = NotesSheet(notesFor(s, ScribbleHints.lots, ['en']), width: width, m: m, most: most);
-          expect(sheet.rules, inInclusiveRange(1, most), reason: s.id);
-          if (lang != 'en') expect(sheet.notes.last.kind, NoteKind.gloss, reason: s.id);
+      for (final s in withSteps(loadShippedSentences(lang), const ['en'])) {
+        final [before, after] = s.text.split('{}');
+        // A letter: the word it completes.
+        final word = s.isLetter
+            ? '${RegExp(r'[\p{L}\p{M}]*$', unicode: true).stringMatch(before)}${s.answer}${RegExp(r'^[\p{L}\p{M}]*', unicode: true).stringMatch(after)}'
+            : s.answer;
+        final whole = RegExp(lang == 'ja' ? RegExp.escape(word) : '(?<![\\p{L}\\p{M}])${RegExp.escape(word)}(?![\\p{L}\\p{M}])', unicode: true, caseSensitive: false);
+        for (final level in ScribbleHints.values) {
+          for (final understood in [['en'], ['es'], ['fr', 'es']]) {
+            for (final n in notesFor(s, level, understood, seed: s.number)) {
+              for (final t in [n.text, ?n.meaning, ?n.wrong]) {
+                expect(t, isNot(s.isLetter && word.runes.length < 2 ? s.full : matches(whole)), reason: '${s.id} ${n.kind}: $t');
+              }
+              if (n.wrong case final w?) expect(w, isNot(n.text));
+            }
+          }
         }
       }
     }
   });
 
-  testWidgets('on the facing page, or above the scribble', (tester) async {
+  test('scattered on free paper, in the same places again', () {
+    final library = loadShippedLibrary();
+    var asked = 0, placed = 0;
+    final angles = <double>{};
+    for (final lang in scribbleLangs) {
+      final all = loadShippedSentences(lang);
+      for (var i = 0; i < all.length; i += 9) {
+        final s = all[i];
+        for (final name in ['portrait', 'phone']) {
+          final base = testPage(name);
+          final page = ScribblePage(base.size, margin: base.margin, leastBox: base.leastBox, rail: base.rail, keepOut: base.keepOut, spare: 0.12);
+          final spec = compose(s, library, page, i);
+          final notes = notesFor(s, ScribbleHints.few, ['en', 'fr'], seed: i);
+          final area = Rect.fromLTRB(page.margin, 0, page.size.width - 6, page.size.height - 6);
+          final taken = [spec.reading, ?spec.rail, for (final p in spec.parts) if (p is! SpecDrawing || !p.adornment) p.place];
+          final doodles = [for (final d in spec.drawings) if (d.adornment) d];
+          ({List<PlacedNote> notes, Set<SpecPart> gone}) put() =>
+              placeNotes(notes, area: area, size: name == 'phone' ? 15 : 22, seed: i, taken: taken, doodles: doodles);
+          final a = put(), b = put();
+          expect([for (final n in a.notes) n.place.toJson()], [for (final n in b.notes) n.place.toJson()]);
+          asked += notes.length;
+          placed += a.notes.length;
+          for (final (k, n) in a.notes.indexed) {
+            angles.add((n.place.angle * 100).roundToDouble());
+            expect(area.contains(n.place.bounds.topLeft) && area.contains(n.place.bounds.bottomRight), isTrue);
+            for (final t in [...taken, for (final d in doodles) if (!a.gone.contains(d)) d.place, for (final o in a.notes.take(k)) o.place]) {
+              expect(n.place.hits(t), isFalse, reason: '${s.id} $name');
+            }
+          }
+        }
+      }
+    }
+    // Nearly all of them find a place.
+    expect(placed / asked, greaterThan(0.9));
+    expect(angles.length, greaterThan(20));
+  });
+
+  test('a picture of the word asked for stands among others, or not at all', () {
+    final library = loadShippedLibrary();
+    for (final lang in scribbleLangs) {
+      final all = loadShippedSentences(lang).where((s) => !s.isLetter).toList();
+      final with_ = [for (final s in all) if (picturesOf(s, library).isNotEmpty) s];
+      var shown = 0;
+      for (final s in with_) {
+        final base = testPage('portrait');
+        final page = ScribblePage(base.size, margin: base.margin, leastBox: base.leastBox, rail: base.rail, keepOut: base.keepOut, pictures: true, spare: 0.12);
+        final spec = compose(s, library, page, s.number);
+        final hints = spec.drawings.where((d) => d.hint).toList();
+        expect(hints.length, lessThanOrEqualTo(1));
+        if (hints.isNotEmpty) {
+          shown++;
+          expect(spec.drawings.length, greaterThan(1), reason: s.id);
+          expect(picturesOf(s, library).map((a) => a.id), contains(hints.single.id));
+        }
+        expect(compose(s, library, base, s.number).drawings.any((d) => d.hint), isFalse);
+      }
+      // ignore: avoid_print
+      print('$lang: a picture exists for ${with_.length} of ${all.length} words asked for, and found a place for $shown');
+      expect(shown / with_.length, greaterThan(0.5), reason: lang);
+    }
+  });
+
+  testWidgets('around the scribble, and on the left page', (tester) async {
     for (final size in [ipad, portrait, phone]) {
       for (final id in ['es.weather.6', 'es.home.5']) {
         ScribbleController.source = FileScribbles(only: (ScribbleSentence s) => s.id == id);
@@ -66,15 +145,11 @@ void main() {
         final vms = await pumpReal(tester, size, s);
         await tester.pump(const Duration(milliseconds: 50));
         await toScribble(tester);
-        final notes = tester.getRect(find.byKey(const Key('scribble-notes')));
+        expect(find.byKey(const Key('scribble-notes')), size == ipad ? findsNWidgets(2) : findsOneWidget);
+        // The verdict keeps the top two rules.
+        final page = tester.getRect(find.byKey(const Key('scribble-notes')).last);
         final sheet = tester.getRect(find.byKey(const Key('scribble-sheet')));
-        final box = tester.getRect(find.byKey(const Key('slot-scribble')));
-        expect(notes.deflate(NotesPainter.around).overlaps(sheet), isFalse);
-        if (size == ipad) {
-          expect(notes.right, lessThan(sheet.left));
-        } else {
-          expect(notes.bottom, lessThan(box.top + NotesPainter.around));
-        }
+        expect(sheet.top - page.top, greaterThan(40));
         scribblesOf(vms).hints = ScribbleHints.off;
         await tester.pump();
         await tester.pump();

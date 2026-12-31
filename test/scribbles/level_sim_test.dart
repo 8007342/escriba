@@ -10,18 +10,20 @@ import 'package:escriba/learning/learning.dart';
 import 'package:escriba/scribbles/deck.dart';
 import 'package:escriba/scribbles/items.dart';
 import 'package:escriba/scribbles/level.dart';
+import 'package:escriba/scribbles/model.dart';
 import 'package:escriba/scribbles/scribble_config.dart';
+import 'package:escriba/scribbles/steps.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../app/app_helpers.dart';
 import '../learning/helpers.dart' show baseline;
 import 'scribble_helpers.dart';
 
-typedef Run = ({int lastLetter, int firstWord, int longWords, int letters});
+typedef Run = ({int lastLetter, int firstWord, int several, int whole, int letters});
 
 void main() {
   late SessionPlanner Function(ScriptProficiency p) planner;
-  final sentences = loadShippedSentences('es');
+  final sentences = withSteps(loadShippedSentences('es'), const ['en']);
   const track = 'latn-es';
   setUpAll(() async {
     final cat = await testCatalog();
@@ -39,15 +41,17 @@ void main() {
   Run run({required double able, required double grows, required SelfReport says, required int seed}) {
     final r = math.Random(seed), p = planner(ScriptProficiency.fromReport(track, says));
     final byKey = {for (final i in p.groupsOf(track).expand((g) => g)) i.stateKey: i};
+    var read = 0;
     ScribbleLevel level() => ScribbleLevel(
       p.proficiency[track]!,
+      sentences: read >= ScribbleConfig.readBefore,
       letterDifficulty: (s) => switch (byKey[scribbleItemKey(s, track, byKey.containsKey)]) {
         final i? => p.difficultyOf(i),
         _ => 0,
       },
     );
     final deck = ScribbleDeck(languages: {'es': sentences}, ticked: {}, level: (_) => level(), newSeed: seed);
-    var lastLetter = 0, firstWord = 0, longWords = 0, letters = 0;
+    var lastLetter = 0, firstWord = 0, several = 0, whole = 0, letters = 0;
     for (var n = 1; n <= 300; n++) {
       final s = deck.next(DateTime(2026))!, l = level();
       if (s.isLetter) {
@@ -56,18 +60,20 @@ void main() {
       } else if (firstWord == 0) {
         firstWord = n;
       }
-      if (longWords == 0 && l.estimate.chance(wordDifficulty(6), word: true) >= ScribbleConfig.surely) longWords = n;
+      if (several == 0 && s.task == ScribbleTask.words) several = n;
+      if (whole == 0 && s.isWhole) whole = n;
       final b = l.difficultyOf(s), knows = r.nextDouble() < Elo.sigmoid(able - b);
       final credit = creditFor(Assistance.recall, knows ? HintStep.blank : HintStep.full, known: false);
       // One in twenty is not read, right or not.
       if (r.nextDouble() < 0.05) {
-        p.wroteOutside(track, b: b, word: !s.isLetter, legible: false, level: credit.level);
+        if (!s.isWhole) p.wroteOutside(track, b: b, word: !s.isLetter, legible: false, level: credit.level);
       } else {
+        if (!s.isLetter) read++;
         p.wroteOutside(track, b: b, word: !s.isLetter, legible: true, level: credit.level);
       }
       able += grows;
     }
-    return (lastLetter: lastLetter, firstWord: firstWord, longWords: longWords == 0 ? 999 : longWords, letters: letters);
+    return (lastLetter: lastLetter, firstWord: firstWord, several: several == 0 ? 999 : several, whole: whole == 0 ? 999 : whole, letters: letters);
   }
 
   int median(Iterable<int> l) => (l.toList()..sort())[l.length ~/ 2];
@@ -84,16 +90,19 @@ void main() {
       final m = out[name] = (
         lastLetter: median(all.map((x) => x.lastLetter)),
         firstWord: median(all.map((x) => x.firstWord)),
-        longWords: median(all.map((x) => x.longWords)),
+        several: median(all.map((x) => x.several)),
+        whole: median(all.map((x) => x.whole)),
         letters: median(all.map((x) => x.letters)),
       );
       // ignore: avoid_print
-      print('$name: first word at ${m.firstWord}, last single letter at ${m.lastLetter} (${m.letters} in all), long words from ${m.longWords}, of 300');
+      print('$name: first word at ${m.firstWord}, last single letter at ${m.lastLetter} (${m.letters} in all), several words from ${m.several}, a sentence from ${m.whole}, of 300 (999: never)');
     }
     expect(out['strong, new to the app']!.lastLetter, lessThanOrEqualTo(20));
     expect(out['strong, knows the letters']!.lastLetter, lessThanOrEqualTo(6));
     expect(out['average']!.lastLetter, greaterThan(out['strong, new to the app']!.lastLetter));
     expect(out['new']!.letters, greaterThan(100));
+    expect(out['strong, new to the app']!.whole, lessThanOrEqualTo(60));
+    expect(out['average']!.whole, greaterThan(out['strong, new to the app']!.whole));
     expect(out.values.map((m) => m.firstWord), everyElement(lessThanOrEqualTo(8)));
   });
 }

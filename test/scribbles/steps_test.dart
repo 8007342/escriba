@@ -1,0 +1,112 @@
+import 'package:escriba/learning/learning.dart';
+import 'package:escriba/scribbles/answer_judge.dart';
+import 'package:escriba/scribbles/compose.dart';
+import 'package:escriba/scribbles/deck.dart';
+import 'package:escriba/scribbles/level.dart';
+import 'package:escriba/scribbles/model.dart';
+import 'package:escriba/scribbles/steps.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../helpers.dart' show loadScriptFonts, loadUiFonts;
+import 'scribble_helpers.dart';
+
+final _now = DateTime(2026, 12, 31);
+
+ScribbleSentence _s(String text, String answer, {String lang = 'es', bool letter = false, Glossed? related}) =>
+    ScribbleSentence(lang: lang, number: 1, id: '$lang.x.1', text: text, answer: answer, isLetter: letter, related: related);
+
+void main() {
+  setUpAll(() async {
+    await loadUiFonts();
+    await loadScriptFonts();
+  });
+
+  test('a gap grows over a neighbour word, and never over a mark', () {
+    final w = wider(_s('El {} ladra.', 'perro'))!;
+    expect(w.full, 'El perro ladra.');
+    expect(w.answer.split(' ').length, greaterThan(1));
+    expect(w.task, ScribbleTask.words);
+    expect(wider(_s('Sí, {}!', 'claro')), isNull);
+    expect(wider(_s('b{}sos', 'e', letter: true)), isNull);
+  });
+
+  test('a small sentence keeps its marks outside of the box', () {
+    final s = _s('El {} ladra.', 'perro', related: const Glossed('¿Dónde está?', {'en': 'Where is it?'}));
+    final w = wholeOf(s, ['en'])!;
+    expect((w.text, w.answer, w.title), ('¿{}?', 'Dónde está', 'Where is it?'));
+    // Nothing to explain it in: its words in another order.
+    final own = wholeOf(_s('The {} barks.', 'dog', lang: 'en', related: const Glossed('He is big.', {'es': 'Es grande.'})), ['en'])!;
+    expect(own.title!.split(' / ').toSet(), {'he', 'is', 'big'});
+    expect(own.title, isNot('he / is / big'));
+    expect(wholeOf(_s('a {} b', 'c', related: const Glossed('Son 3, creo.', {'en': 'x'})), ['en']), isNull);
+  });
+
+  test('what the shipped sentences give, and it can be laid out', () {
+    final library = loadShippedLibrary();
+    for (final lang in scribbleLangs) {
+      final all = withSteps(loadShippedSentences(lang), const ['en']);
+      final of = {for (final t in ScribbleTask.values) t: all.where((s) => s.task == t).toList()};
+      // ignore: avoid_print
+      print('$lang: ${of.entries.map((e) => '${e.key.name} ${e.value.length}').join(', ')}');
+      expect(all.map((s) => s.number).toSet(), hasLength(all.length));
+      expect(of[ScribbleTask.words]!.length, greaterThan(20), reason: lang);
+      expect(of[ScribbleTask.sentence]!.isNotEmpty, wholeSentencesIn.contains(lang));
+      for (final s in [...of[ScribbleTask.words]!, ...of[ScribbleTask.sentence]!]) {
+        expect(s.answer.trim(), s.answer);
+        for (final name in ['portrait', 'ipad', 'phone']) {
+          final page = testPage(name), spec = compose(s, library, page, s.number);
+          final paper = page.size;
+          expect(spec.box.bounds.right, lessThanOrEqualTo(paper.width), reason: s.id);
+          expect(spec.texts.every((t) => !spec.box.grow(-2).hits(t.place.grow(-1, -t.place.size.height * 0.14))), isTrue, reason: '${s.id} $name');
+          if (s.isWhole) expect(spec.texts.any((t) => t.title), isTrue, reason: s.id);
+          // An English meaning runs from the left on a Hebrew page too.
+          for (final t in spec.texts.where((t) => t.title && s.isWhole)) {
+            expect(t.rtl, RegExp(r'[\u0590-\u08FF]').hasMatch(s.title!), reason: s.id);
+          }
+        }
+      }
+    }
+  });
+
+  group('from', () {
+    final es = withSteps(loadShippedSentences('es'), const ['en']), ar = withSteps(loadShippedSentences('ar'), const ['en']);
+    Set<ScribbleTask> asked(String lang, List<ScribbleSentence> l, ScribbleTask from, {double able = -2.5, bool Function(ScribbleSentence)? fits, bool read = false}) {
+      final d = ScribbleDeck(
+        languages: {lang: l},
+        ticked: const {},
+        newSeed: 4,
+        fits: fits,
+        level: (_) => ScribbleLevel(ScriptProficiency(script: 'x', theta: able), from: from, sentences: read),
+      );
+      return {for (var i = 0; i < 60; i++) d.next(_now)!.task};
+    }
+
+    test('nothing below the step chosen; the level decides above it', () {
+      expect(asked('es', es, ScribbleTask.letter), {ScribbleTask.letter, ScribbleTask.word});
+      expect(asked('es', es, ScribbleTask.word), {ScribbleTask.word});
+      expect(asked('es', es, ScribbleTask.words), {ScribbleTask.words});
+      expect(asked('es', es, ScribbleTask.sentence), {ScribbleTask.sentence});
+      expect(asked('es', es, ScribbleTask.word, able: 5), {ScribbleTask.word, ScribbleTask.words});
+      expect(asked('es', es, ScribbleTask.word, able: 5, read: true), {ScribbleTask.word, ScribbleTask.words, ScribbleTask.sentence});
+    });
+
+    test('where a step has nothing, the nearest one, and never an empty page', () {
+      expect(asked('ar', ar, ScribbleTask.sentence), {ScribbleTask.words});
+      expect(asked('es', es, ScribbleTask.sentence, fits: (s) => !s.isWhole), {ScribbleTask.words});
+      final letters = [for (final s in es) if (s.isLetter) s];
+      expect(asked('es', letters, ScribbleTask.words), {ScribbleTask.letter});
+      // Two sentences do not come over and over.
+      final two = [...es.where((s) => s.isWhole).take(2), ...es.where((s) => s.task == ScribbleTask.words).take(20)];
+      expect(asked('es', two, ScribbleTask.sentence), {ScribbleTask.sentence, ScribbleTask.words});
+      expect(asked('es', [es.first], ScribbleTask.sentence), isNotEmpty);
+    });
+  });
+
+  test('other words: about as long as the ink, and not nearly the answer', () {
+    final s = _s('El {} ladra.', 'perro');
+    final l = AnswerJudge.others(s, ['perro', 'pero', 'perra', 'gato', 'silla', 'electricidad', 'sí', 'buenos días'], 4.6);
+    expect(l.toSet(), {'gato', 'silla'});
+    expect(AnswerJudge.completes(s, 'gato'), isFalse);
+    expect(AnswerJudge.others(_s('b{}sos', 'e', letter: true), ['gato'], 4), isEmpty);
+  });
+}
