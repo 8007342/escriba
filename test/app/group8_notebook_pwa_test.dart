@@ -118,12 +118,18 @@ void main() {
       expect(btn, findsOneWidget);
       expect(find.textContaining('export'), findsNothing);
       expect(find.textContaining('save a copy'), findsNothing);
-      expect(find.byKey(const Key('setting-local-adapt')), findsOneWidget);
 
       await tester.tap(btn);
       await tester.pumpAndSettle();
       expect(pwa.promptCount, 1);
       expect(find.byKey(const Key('pwa-install-btn')), findsNothing, reason: 'hides automatically after install');
+
+      // Adapting to the learner's hand is a tick on the eye page.
+      await tester.tap(find.byKey(const Key('tab-practice-eye')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('setting-local-adapt-box')));
+      await tester.pumpAndSettle();
+      expect(s.profile.settings[SettingKeys.localAdaptation], isFalse);
     });
   });
 }

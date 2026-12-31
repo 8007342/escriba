@@ -5,4 +5,4 @@
 - [x] 3. Settings pages; hint speed and progress; Quick Settings and the calligraphy tag removed
 - [x] 4. Left hand: layout, spiral, cover, web page
 - [x] 5. Tests, screenshots at 1180x820, 820x1180, 656x944, 390x844, both hands
-- [ ] 6. Whole suite
+- [x] 6. Whole suite
