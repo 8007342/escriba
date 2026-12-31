@@ -26,9 +26,11 @@ void main() {
   Set<String> kana() => {
     for (final pack in ['assets/content/hira.json', 'assets/content/kana.json'])
       for (final it in (readJson(pack)['items'] as List).cast<Map<String, dynamic>>()) it['glyph'] as String,
+    // Taught inside the combinations; a word needs them alone.
+    ...'ゃゅょャュョ'.split(''),
   };
 
-  for (final (set, expected) in [('han', han()), ('kanji', kanji()), ('kana', kana())]) {
+  for (final (set, expected) in [('han', han()), ('hant', {'我', '國', '學'}), ('kanji', kanji()), ('kana', kana())]) {
     test('$set references cover the full list', () {
       final index = (readJson('assets/refs/$set/index.json')['glyphs'] as List).cast<String>().toSet();
       expect(index, expected);
@@ -86,6 +88,10 @@ void main() {
       'assets/refs/han/ARPHICPL.TXT',
       'assets/refs/han/MMAH-COPYING.txt',
       'assets/refs/han/NOTICE.txt',
+      'assets/refs/hant/ARPHICPL.TXT',
+      'assets/refs/hant/ANIMCJK-COPYING.txt',
+      'assets/refs/hant/NOTICE.txt',
+      'assets/refs/hebr/NOTICE.txt',
       'assets/refs/kanji/KANJIVG-COPYING.txt',
       'assets/refs/kanji/ATTRIBUTION.txt',
       'assets/refs/kana/KANJIVG-COPYING.txt',
@@ -96,5 +102,21 @@ void main() {
     }
     expect(File('assets/refs/han/ARPHICPL.TXT').readAsStringSync(), contains('ARPHIC PUBLIC LICENSE'));
     expect(File('assets/refs/kanji/KANJIVG-COPYING.txt').readAsStringSync(), contains('Creative Commons'));
+  });
+
+  test('files from Arphic data say when and how they were changed', () {
+    for (final set in ['han', 'hant']) {
+      for (final g in (readJson('assets/refs/$set/index.json')['glyphs'] as List).cast<String>()) {
+        final j = readJson('assets/refs/$set/${g.runes.first.toRadixString(16).padLeft(4, '0')}.json');
+        expect(j['modified'], matches(RegExp(r'^\d{4}-\d\d-\d\d, escriba: ')), reason: '$set $g');
+      }
+    }
+  });
+
+  test('every folder of stroke data is bundled', () {
+    final listed = File('pubspec.yaml').readAsStringSync();
+    for (final d in Directory('assets/refs').listSync()) {
+      expect(listed, contains('- ${d.path}/'));
+    }
   });
 }
