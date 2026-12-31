@@ -4,7 +4,10 @@ import 'package:escriba/app/app.dart';
 import 'package:escriba/app/platform/share_image.dart';
 import 'package:escriba/app/view_models.dart';
 import 'package:escriba/notebook/page_riffle.dart';
+import 'package:escriba/audio/audio.dart';
+import 'package:escriba/scribbles/model.dart';
 import 'package:escriba/scribbles/scribble_controller.dart';
+import 'package:escriba/scribbles/spoken_place.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -14,7 +17,7 @@ import '../../test/scribbles/scribble_app.dart';
 import '../../test/scribbles/scribble_page_test.dart' show Shares;
 
 /// What to do before the picture.
-enum Then { nothing, right, wrong, riffle, quick, stay }
+enum Then { nothing, spoken, guessed, right, wrong, riffle, quick, stay }
 
 void main() {
   setUpAll(() async {
@@ -32,14 +35,17 @@ void main() {
     required String id,
     ScribbleHints hints = ScribbleHints.few,
     int seed = 1,
+    ScribbleTask from = ScribbleTask.letter,
     bool left = false,
     Then then = Then.nothing,
   }) async {
     ScribbleController.source = FileScribbles(only: sentenceOf(id));
+    final voice = StubSpeechService();
     final s = await testServices(
+      speech: voice,
       grader: FakeGrader(legible: then != Then.wrong, even: 0.97),
       profile: calibratedProfile(targets: [track]).copyWith(
-        settings: {ScribbleKeys.deck: {'seed': seed}},
+        settings: {ScribbleKeys.deck: {'seed': seed}, ScribbleKeys.from: from.name},
       ),
     );
     final vms = await pumpReal(tester, size, s);
@@ -53,12 +59,23 @@ void main() {
       expect(find.byType(PageRiffle), findsOneWidget);
     } else if (then != Then.stay) {
       await toScribble(tester);
+      if (from == ScribbleTask.sentence) {
+        // Whether one fits is known once a page was laid out.
+        c.next();
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 100));
+      }
     }
     if (then == Then.right || then == Then.wrong) {
       await writeInBox(tester, c, at: .3);
       await writeInBox(tester, c, at: .55);
       await check(tester);
       await tester.pump(const Duration(milliseconds: 1500));
+    }
+    if (then == Then.spoken || then == Then.guessed) {
+      final text = spokenText(c.sentence!), words = RegExp(r'\S+').allMatches(text).toList(), w = words[words.length ~/ 2];
+      voice.spokenRange.value = SpokenRange(text, w.start, w.end, certain: then == Then.spoken);
+      await tester.pump();
     }
     if (then == Then.quick) {
       await tester.tap(find.byKey(const Key('practice-quick')));
@@ -77,11 +94,16 @@ void main() {
 
   const shots = String.fromEnvironment('IDS');
   if (shots.isNotEmpty) {
-    // Any sentences: --dart-define=IDS=track:id,track:id
+    // Any sentences: --dart-define=IDS=track:id,track:id, and HINTS=lots,
+    // FROM=words, THEN=spoken, SEED=3
+    final hints = ScribbleHints.values.byName(const String.fromEnvironment('HINTS', defaultValue: 'few'));
+    final from = ScribbleTask.values.byName(const String.fromEnvironment('FROM', defaultValue: 'letter'));
+    final then = Then.values.byName(const String.fromEnvironment('THEN', defaultValue: 'nothing'));
+    const seed = int.fromEnvironment('SEED', defaultValue: 1);
     for (final x in shots.split(',')) {
       final [track, id] = x.split(':');
       for (final (n, size) in [('ipad', ipad), ('portrait', portrait), ('phone', phone)]) {
-        testWidgets('$id $n', (t) => shot(t, 'try-$id-$n', size, track: track, id: id));
+        testWidgets('$id $n', (t) => shot(t, 'try-$id-$n', size, track: track, id: id, hints: hints, from: from, seed: seed, then: then));
       }
     }
     return;

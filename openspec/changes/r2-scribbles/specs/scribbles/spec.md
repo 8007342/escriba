@@ -40,3 +40,25 @@ Hints SHALL be small notes at different angles and sizes on free paper, in the s
 #### Scenario: Off
 - **WHEN** hints are off
 - **THEN** there are no notes
+
+### Requirement: The least a scribble asks for
+A setting SHALL fix the least a scribble asks for: a letter, a word, several words or a small sentence. Above it the level SHALL decide. Where a language has nothing for a step, the nearest step SHALL be taken, never an empty page.
+
+#### Scenario: No sentences in a language
+- **WHEN** small sentences are chosen and the language has none that can be judged
+- **THEN** several words are asked instead
+
+#### Scenario: Sentences by level
+- **WHEN** sentences were not chosen and the learner's writing was not yet read several times in that language
+- **THEN** no whole sentence is asked
+
+#### Scenario: A refused sentence
+- **WHEN** a whole sentence is refused
+- **THEN** the estimate does not fall
+
+### Requirement: A picture of the missing word
+With hints on, the page SHALL show a drawing of the missing word where one exists and finds a place, and only beside another drawing.
+
+#### Scenario: No other drawing
+- **WHEN** no other drawing stands on the page
+- **THEN** there is no picture of the word
