@@ -7,7 +7,6 @@ import '../../notebook_ui/notebook_ui.dart';
 import '../paper_painter.dart';
 import 'common.dart';
 import 'pages.dart';
-import 'practice_page.dart' show FitLine;
 
 /// The table "I understand | Language | I'm learning", and the interests
 /// list. The table's header stays in view while its rows scroll.

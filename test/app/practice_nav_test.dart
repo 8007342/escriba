@@ -1,4 +1,4 @@
-// Practice bookmarks: the bottom sticky notes turn to the run's first
+// Practice bookmarks: the tags below the section tabs turn to the run's first
 // page ("start"), the run so far ("so far") and back to the active
 // card ("now") (notepad-shell "Practice bookmarks"; practice-session "Run
 // start page", "Run overview and preferences").
@@ -48,7 +48,7 @@ void main() {
       // The notes do not overlap each other.
       final a = tester.getRect(find.byKey(const Key('tab-practice-start')));
       final b = tester.getRect(find.byKey(const Key('tab-practice-sofar')));
-      expect(a.right, lessThan(b.left));
+      expect(a.bottom, lessThan(b.top));
       // Their labels are handwritten on them.
       expect(find.text('start'), findsOneWidget);
       expect(find.text('so far'), findsOneWidget);
@@ -74,7 +74,7 @@ void main() {
     });
   }
 
-  testWidgets('outside Practice the top and bottom notes are plain decoration', (tester) async {
+  testWidgets('outside Practice the notes and tags are plain decoration', (tester) async {
     await pumpApp(tester, const Size(1280, 720));
     await openTab(tester, 'alphabets');
     expect(find.byKey(const Key('tab-practice-start')), findsNothing);

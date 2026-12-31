@@ -117,7 +117,7 @@ void main() {
     expect(p.done, 10);
   });
 
-  testWidgets('a hidden letter waits as long as this learner usually needs, then shows its model', (tester) async {
+  testWidgets('a hidden letter waits as long as this learner usually needs, and the page shows no model of its own', (tester) async {
     String? model() => tester.widget<InkSurface>(find.byType(InkSurface).last).traceGlyph;
     final s = await testServices(profile: calibratedProfile(targets: ['latn-fr']).copyWith(knownLanguages: ['es']), placed: false);
     // Someone who takes their time to begin.
@@ -132,9 +132,9 @@ void main() {
     expect(model(), isNull);
     await tester.pump(p.hintAfter - const Duration(milliseconds: 600));
     expect(model(), isNull);
-    await tester.pump(const Duration(milliseconds: 700));
-    await tester.pump(const Duration(milliseconds: 300));
-    expect(model(), isNotNull);
+    await tester.pump(const Duration(seconds: 2));
+    expect(model(), isNull, reason: 'the hint sequence says when');
+    expect(find.byKey(const Key('practice-hint')), findsOneWidget);
   });
 
   test('a child is not asked', () async {

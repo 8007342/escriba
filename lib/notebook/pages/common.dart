@@ -1,13 +1,24 @@
+import 'dart:math' as math;
+
 import 'package:flutter/widgets.dart';
 
+import '../../app/arabic_joining.dart';
+import '../../app/section.dart' show Section;
 import '../../notebook_ui/notebook_ui.dart';
 
-/// The page title, written large on the first rules and underlined.
+/// The page title, written large on the first rules with a black marker and
+/// underlined twice in the section's colour.
 class PageTitle extends StatelessWidget implements RuledRow {
-  const PageTitle(this.text, {super.key, this.margin});
+  const PageTitle(this.text, {super.key, this.margin, this.color, this.sharpie = true});
 
   final String text;
   final Widget? margin;
+
+  /// The underline (null: the section's of that name).
+  final Color? color;
+
+  /// Marker and highlighter; false: the plain pen of a note.
+  final bool sharpie;
 
   @override
   Widget build(BuildContext context) {
@@ -20,11 +31,59 @@ class PageTitle extends StatelessWidget implements RuledRow {
           child: Align(
             alignment: AlignmentDirectional.centerStart,
             widthFactor: 1,
-            child: HandUnderline(
-              seed: text,
-              child: Text(text, key: const Key('page-title'), style: HandStyles.title(m), maxLines: 1),
-            ),
+            child: sharpie
+                ? SharpieTitle(
+                    text,
+                    color: color ?? Section.values.where((s) => s.label == text).firstOrNull?.color ?? NotebookPalette.yellow,
+                  )
+                : HandUnderline(
+                    seed: text,
+                    child: Text(text, key: const Key('page-title'), style: HandStyles.title(m), maxLines: 1),
+                  ),
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A title in black marker, a little askew, over two strokes of a wide
+/// highlighter.
+class SharpieTitle extends StatelessWidget {
+  const SharpieTitle(this.text, {super.key, required this.color});
+
+  final String text;
+  final Color color;
+
+  static const _ink = Color(0xFF16161A);
+
+  @override
+  Widget build(BuildContext context) {
+    final m = RulesScope.of(context);
+    final s = stableSeed(text);
+    return Transform.rotate(
+      angle: -1.5 * math.pi / 180,
+      alignment: Alignment.bottomLeft,
+      child: CustomPaint(
+        painter: SketchPainter(
+          build: (size) {
+            final h = Hand(s);
+            final r = Offset.zero & size;
+            // The second stroke starts late and runs a little past the first.
+            return h.underline(r.translate(0, -3), amp: 1.1)
+              ..addPath(h.underline(Rect.fromLTRB(r.left + size.width * 0.12, r.top, r.right + 8, r.bottom), amp: 0.9), Offset.zero);
+          },
+          color: color.withValues(alpha: 0.8),
+          width: 5,
+          blendMode: BlendMode.multiply,
+          repaintKey: s,
+        ),
+        child: Text(
+          text,
+          key: const Key('page-title'),
+          style: HandStyles.title(m, color: _ink),
+          maxLines: 1,
+          softWrap: false,
         ),
       ),
     );
@@ -215,4 +274,81 @@ class InlineRow extends StatelessWidget implements RuledRow {
       ),
     );
   }
+}
+
+/// [text] on one line in [style], shrunk (never wrapped or clipped) to the
+/// width it is given, so a long word, a wide glyph or a right-to-left word
+/// stays inside its cell right of the red margin; its baseline stays on
+/// the rule.
+class FitLine extends StatelessWidget {
+  const FitLine(this.text, {super.key, required this.style, this.direction, this.minScale = 0});
+
+  final String text;
+  final TextStyle style;
+  final TextDirection? direction;
+
+  /// Smallest scale to shrink to; longer text then fades out at the end.
+  final double minScale;
+
+  /// [text]'s width in [style] (one line).
+  static double widthOf(String text, TextStyle style, TextDirection direction) {
+    final tp = TextPainter(
+      text: TextSpan(text: text, style: style),
+      textDirection: direction,
+      maxLines: 1,
+    )..layout();
+    final w = tp.width;
+    tp.dispose();
+    return w;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, c) {
+        var s = style;
+        var overflow = TextOverflow.visible;
+        if (c.hasBoundedWidth) {
+          final w = widthOf(text, style, direction ?? Directionality.of(context));
+          if (w > c.maxWidth && w > 0) {
+            final k = c.maxWidth / w * 0.98;
+            s = style.copyWith(fontSize: style.fontSize! * math.max(k, minScale));
+            if (k < minScale) overflow = TextOverflow.fade;
+          }
+        }
+        return OnRules(
+          child: Text.rich(
+            piecesSpan(text, s),
+            textDirection: direction,
+            maxLines: 1,
+            softWrap: false,
+            overflow: overflow,
+          ),
+        );
+      },
+    );
+  }
+}
+
+/// [text] in [style], the connected pieces of an Arabic word in alternating
+/// inks: where the ink changes, the pen lifts. Letters never join across
+/// such a break, so splitting the text there leaves its shapes alone.
+TextSpan piecesSpan(String text, TextStyle style) {
+  final pieces = text.contains(' ') ? const <String>[] : arabicPieces(text);
+  if (pieces.length < 2 || !text.runes.every((r) => r >= 0x0621 && r <= 0x06D3)) {
+    return TextSpan(text: text, style: style);
+  }
+  return TextSpan(
+    style: style,
+    children: [
+      for (final (i, p) in pieces.indexed)
+        TextSpan(text: p, style: i.isOdd ? const TextStyle(color: NotebookPalette.secondInk) : null),
+    ],
+  );
+}
+
+/// The style of native text in [font] (null: the script's own).
+TextStyle scriptIn(String? font, String scriptCode, double size) {
+  final style = HandStyles.script(scriptCode, size);
+  return font == null ? style : style.copyWith(fontFamily: font);
 }

@@ -106,6 +106,13 @@ class _PenPageState extends State<PenPage> {
         nibWidth: target?.nibWidth ?? 0.075,
         nibAngle: target?.nibAngle ?? -0.61,
       );
+      // Under the title (or two blank lines) and the line that names it: the
+      // rules stop around the paper to try the pen on.
+      List<RuleClearing> clearing(double width, int lines) {
+        final r = Rect.fromLTRB(m.marginX - 2 + m.lineSpacing * 0.35, 3 * m.lineSpacing, width - m.lineSpacing * 0.5, (3 + lines) * m.lineSpacing);
+        return [RuleClearing(r.inflate(r.height * 0.1))];
+      }
+
       List<Widget> tryIt(int lines) => [
         PencilLine(
           target == null ? 'try it here' : 'try it here, held as for ${target.scriptName}',
@@ -145,17 +152,20 @@ class _PenPageState extends State<PenPage> {
       return switch (widget.side) {
         PageSide.left => RuledPage(key: const Key('pen-page'), children: [title, ...choices]),
         PageSide.right => LayoutBuilder(
-          builder: (context, c) => RuledPage(
-            children: [
-              const BlankLine(lines: 2),
-              ...tryIt(((c.maxHeight / m.lineSpacing).floor() - 7).clamp(4, 14)),
-              back,
-            ],
-          ),
+          builder: (context, c) {
+            final lines = ((c.maxHeight / m.lineSpacing).floor() - 7).clamp(4, 14);
+            return RuledPage(
+              clearings: clearing(c.maxWidth, lines),
+              children: [const BlankLine(lines: 2), ...tryIt(lines), back],
+            );
+          },
         ),
-        PageSide.single => RuledPage(
-          key: const Key('pen-page'),
-          children: [title, ...tryIt(4), ...choices, back],
+        PageSide.single => LayoutBuilder(
+          builder: (context, c) => RuledPage(
+            key: const Key('pen-page'),
+            clearings: clearing(c.maxWidth, 4),
+            children: [title, ...tryIt(4), ...choices, back],
+          ),
         ),
       };
     },

@@ -74,7 +74,14 @@ void main() {
       final s = await testServices(profile: calibratedProfile(targets: ['cyrl']));
       final p = (await pumpReal(tester, size, s)).practice as PracticeController;
       final know = find.byKey(const Key('practice-know')), notNow = find.byKey(const Key('practice-not-now'));
+      // Its top left corner: a letter and a word have boxes of their own.
+      Offset corner() {
+        final f = p.inkFor(PracticeSlot.target).frame!;
+        return tester.getTopLeft(find.byType(InkSurface)) + Offset(f.left, f.top);
+      }
+
       final box = tester.getRect(find.byType(InkSurface));
+      final start = corner();
       final a = tester.getRect(know), b = tester.getRect(notNow);
       expect(a.overlaps(b), isFalse);
       expect(a.overlaps(box) || b.overlaps(box), isFalse);
@@ -89,15 +96,15 @@ void main() {
       await tester.pump();
       expect(p.card!.isClaim, isTrue);
       expect(know, findsNothing);
-      expect(tester.getRect(find.byType(InkSurface)), box);
+      expect(corner(), start);
       // The page waits for the learner: no model after a pause.
       await tester.pump(const Duration(seconds: 6));
-      expect(find.byKey(const Key('recall-mark')), findsWidgets);
+      expect(find.byKey(const Key('recall-prompt')), findsOneWidget);
 
       await tester.tap(notNow);
       await tester.pump();
       expect(p.plannerCard!.itemId, isNot(id));
-      expect(tester.getRect(find.byType(InkSurface)), box);
+      expect(corner(), start);
       expect(tester.takeException(), isNull);
       await tester.pump(const Duration(seconds: 3));
     });
