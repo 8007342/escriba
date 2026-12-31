@@ -62,3 +62,9 @@ One JSON object per line in `docs/research/scribbles/content/<lang>.jsonl`.
 
 At least 320 sentences in each of the first six languages (English, Spanish, French, Arabic, Japanese, Hebrew): at least 10 with each topic as the main one, and at least 20 for food, travel_places, business, countries, chemistry and animals. About a third at levels 1 and 2, a third at 3, a third at 4 and 5. About a third have a missing letter, two thirds a missing word.
 Also 12 words for each new topic, in `content/words-<lang>.jsonl`: topic, word, reading, `en`, `es`, `fr`. The concepts are the same in every language: the shared list is `content/concepts.json`.
+
+## State of the beta languages
+
+Arabic, Hebrew, Japanese and Korean are beta.
+
+**Korean** (31 December 2026): 401 sentences and 120 words, written by an agent. **No native speaker has checked them.** The agent read every sentence a second time: 50 were changed, none dropped. 10 more were changed after they were seen on drawn pages. The other languages: `docs/research/scribbles/other-languages.md`.

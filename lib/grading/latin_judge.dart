@@ -107,6 +107,9 @@ class LatinJudge {
   /// Per letter, the prepared points of all its inks.
   final Map<String, Float64List> _letters;
 
+  /// The prepared inks of each letter, for the judge of words.
+  Map<String, Float64List> get inks => _letters;
+
   /// How many inks the judge knows for [letter].
   int count(String letter) => (_letters[letter]?.length ?? 0) ~/ _size;
 

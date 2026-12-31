@@ -25,20 +25,23 @@ class InkLines extends StatelessWidget implements RuledRow {
     return (pitch: math.min(58, width / columns), columns: columns);
   }
 
+  /// Whole rules, and every tap area at least 44 high.
+  static int rulesFor(RuleMetrics m, double width) =>
+      ((InkColor.values.length / sizesFor(width).columns).ceil() * 44 / m.lineSpacing).ceil();
+
   @override
   Widget build(BuildContext context) {
     final m = RulesScope.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        PageRow(child: OnRules(child: Text('colour:', style: HandStyles.small(m)))),
         PageRow(
+          margin: const MarginNote('ink', color: NotebookPalette.pencil),
           child: LayoutBuilder(
             builder: (context, c) {
               final (:pitch, :columns) = sizesFor(c.maxWidth);
               final rows = (InkColor.values.length / columns).ceil();
-              // Whole rules, and every tap area at least 44 high.
-              final lines = (rows * 44 / m.lineSpacing).ceil();
+              final lines = rulesFor(m, c.maxWidth);
               final height = lines * m.lineSpacing / rows;
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -81,16 +84,19 @@ class InkDrops extends StatelessWidget implements RuledRow {
 
   static const drop = Size(30, 42);
 
+  /// Whole rules for the drops, with room for the circle.
+  static int _dropRules(RuleMetrics m) => ((drop.height + 14) / m.lineSpacing).ceil();
+  static int rulesFor(RuleMetrics m) => _dropRules(m) + 1;
+
   @override
   Widget build(BuildContext context) {
     final m = RulesScope.of(context);
-    // Whole rules for the drops, with room for the circle.
-    final height = ((drop.height + 14) / m.lineSpacing).ceil() * m.lineSpacing;
+    final height = _dropRules(m) * m.lineSpacing;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        PageRow(child: OnRules(child: Text('a drop of:', style: HandStyles.small(m)))),
         PageRow(
+          margin: const MarginNote('drops', color: NotebookPalette.pencil),
           child: LayoutBuilder(
             builder: (context, c) {
               final pitch = math.min(76.0, c.maxWidth / Shimmer.values.length);

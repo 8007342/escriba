@@ -128,6 +128,13 @@ class LookalikeIndex {
   List<String> of(String script, String glyph) =>
       (_byScript[script] ??= _index(script))[glyph] ?? const [];
 
+  /// The letters of [track], as written in words.
+  List<String> alphabetOf(String track) => _alphabets[track] ??= [
+    for (final it in catalog.itemsForScript(track))
+      if (_inWords(it) case final g when g.runes.length == 1) g,
+  ];
+  final Map<String, List<String>> _alphabets = {};
+
   Map<String, List<String>> _index(String script) {
     final out = <String, Set<String>>{};
     for (final id in script == 'hani' ? const ['hans', 'hant'] : [script]) {

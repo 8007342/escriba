@@ -22,6 +22,31 @@ struct Fit { strokes: Vec<(String, Vec<P>)>, mask: Mask, adv: f64, sources: Vec<
 
 const NEVER_FORWARD: &str = "اأإآدذرزوؤىة";
 
+/// What carries a hamza, and its own form: the carrier is written first, the
+/// hamza after the word with the dots (Wightwick and Gaafar, ductus.md).
+fn carrier(c: char, form: &str) -> Option<char> {
+    match c { 'أ' | 'إ' => Some('ا'), 'ؤ' => Some('و'), 'ئ' => Some(if form == "initial" || form == "medial" { 'ي' } else { 'ى' }), _ => None }
+}
+
+/// Follows the centreline on from the end of [path] as far as nothing in
+/// [seen] or the path itself has been: a curled tail.
+fn run_on(m: &Mask, line: &[usize], path: &mut Vec<P>, seen: &[P]) {
+    let end = *path.last().unwrap();
+    let Some(&at) = line.iter().min_by(|a, b| dist(m.pos(**a), end).total_cmp(&dist(m.pos(**b), end))) else { return };
+    if dist(m.pos(at), end) > 2.0 { return; }
+    let been = |i: usize| { let p = m.pos(i); seen.iter().chain(path.iter()).any(|q| dist(p, *q) < 1.6) };
+    let free: std::collections::HashSet<usize> = line.iter().copied().filter(|&i| !been(i)).collect();
+    let mut from: BTreeMap<usize, usize> = BTreeMap::from([(at, at)]);
+    let (mut q, mut last) = (std::collections::VecDeque::from([(at, 0)]), at);
+    // Two steps through what the path's own width hides.
+    while let Some((i, hid)) = q.pop_front() { for j in m.around(i) { if line.contains(&j) && !from.contains_key(&j) && (free.contains(&j) || hid < 2) {
+        from.insert(j, i); if free.contains(&j) { last = j; } q.push_back((j, if free.contains(&j) { 9 } else { hid + 1 })); } } }
+    let mut on = vec![]; let mut k = last;
+    while k != at { on.push(m.pos(k)); k = from[&k]; }
+    // A shorter rest is the corner of a slanted end.
+    if (0.13 * RES..0.35 * RES).contains(&(on.len() as f64)) { path.extend(on.into_iter().rev()); }
+}
+
 fn fit(face: &Face, forms: &Value, fixes: &Value, text: &str) -> Fit {
     let k = RES / face.units_per_em() as f64;
     let mut buf = UnicodeBuffer::new();
@@ -38,6 +63,17 @@ fn fit(face: &Face, forms: &Value, fixes: &Value, text: &str) -> Fit {
         by_char.entry(info.cluster as usize).or_default().extend(o.polys);
         pen += p.x_advance as f64;
     }
+    let mut problems: Vec<String> = vec![];
+    // The hamza over or under its carrier: the outermost outline of its letter.
+    let mut hamzas: Vec<(char, Vec<P>)> = vec![];
+    for (i, c) in text.char_indices() { if !"أإؤئ".contains(c) { continue; }
+        let polys = by_char.entry(i).or_default();
+        let mid = |n: usize| { let b = bounds(polys[n].iter().copied()); (b.1 + b.3) / 2.0 * if c == 'إ' { -1.0 } else { 1.0 } };
+        let Some(n) = (0..polys.len()).min_by(|&a, &b| mid(a).total_cmp(&mid(b))).filter(|_| polys.len() > 1) else { problems.push(format!("{c}: its hamza is not drawn apart")); continue };
+        let h = polys.remove(n);
+        all.retain(|p| p != &h);
+        hamzas.push((c, h));
+    }
     // Dots are the small filled contours (neighbours may touch); a hole in a
     // loop turns the other way.
     let turn = |p: &Vec<P>| (0..p.len()).map(|i| { let (a, b) = (p[i], p[(i + 1) % p.len()]); a.0 * b.1 - b.0 * a.1 }).sum::<f64>().signum();
@@ -48,7 +84,6 @@ fn fit(face: &Face, forms: &Value, fixes: &Value, text: &str) -> Fit {
     let is_dot = |p: &Vec<P>| { let b = bounds(p.iter().copied()); turn(p) == filled && (size(p) < 0.17 * RES || (b.2 - b.0 < 0.36 * RES && b.3 - b.1 < 0.2 * RES && (b.3 < -0.08 * RES || b.1 > -0.02 * RES))) };
     let (dot_polys, ink): (Vec<_>, Vec<_>) = all.iter().cloned().partition(is_dot);
     let mask = Mask::draw(&ink, bounds(all.iter().flatten().copied()));
-    let mut problems = vec![];
     let mut dots: Vec<(f64, f64, f64)> = dot_polys.iter().flat_map(|p| {
         let b = bounds(p.iter().copied());
         if size(p) < 0.17 * RES { return vec![((b.0 + b.2) / 2.0, (b.1 + b.3) / 2.0, size(p))]; }
@@ -85,11 +120,14 @@ fn fit(face: &Face, forms: &Value, fixes: &Value, text: &str) -> Fit {
             let lam_alif = c == 'ل' && piece.get(n + 1).is_some_and(|x| x.1 == 'ا');
             if c == 'ل' && piece.get(n + 1).is_some_and(|x| "أإآ".contains(x.1)) { problems.push("لا with a hamza or madda: no order".into()); }
             skip = lam_alif;
+            let (c, dotless) = match carrier(c, form) { Some(k) => (k, true), None => (c, false) };
             let key = if lam_alif { format!("لا.{}", if n == 0 { "isolated" } else { "final" }) } else { format!("{c}.{form}") };
             let form = if lam_alif { if n == 0 { "isolated" } else { "final" } } else { form };
             let Some(f) = forms.get(&key) else { problems.push(format!("{key}: no order")); continue };
             let src: Vec<String> = f["sources"].as_array().unwrap().iter().map(|s| s.as_str().unwrap().to_string()).filter(|s| s != "background").collect();
             if src.len() < 2 || f["confidence"] == "low" { problems.push(format!("{key}: {} source(s), {}", src.len(), f["confidence"].as_str().unwrap())); }
+            // Before ر and ز the font draws the head of م without its eye.
+            if c == 'م' && form == "initial" && piece.get(n + 1).is_some_and(|x| "رز".contains(x.1)) { problems.push("م before ر: its loop is filled in by the font".into()); }
             if let Some(why) = fixes["hold"].get(&key) { problems.push(format!("{key} held: {}", why.as_str().unwrap())); }
             for s in src { if !sources.contains(&s) { sources.push(s); } }
             // The letter's box: its own ink without dots.
@@ -135,13 +173,14 @@ fn fit(face: &Face, forms: &Value, fixes: &Value, text: &str) -> Fit {
                 let pts: Vec<P> = w.as_array().unwrap().iter().map(place).collect();
                 if kind == "body" { if !first { runs.push(vec![]); } runs.last_mut().unwrap().extend(pts); first = false; } else { lates.push(pts); }
             }
-            want_dots.push(f["strokes"].as_array().unwrap().iter().filter(|s| s["kind"] == "dot").count());
+            want_dots.push(if dotless { 0 } else { f["strokes"].as_array().unwrap().iter().filter(|s| s["kind"] == "dot").count() });
         }
         let mut covered: Vec<P> = vec![];
         for (kind, group) in [("body", runs), ("late", lates)] { for r in group { if r.len() < 2 { continue; }
             let t = resample(&r, STEP);
             let mut path = walk(&mask, &line, &t);
             to_tip(&mask, &line, &mut path); path.reverse(); to_tip(&mask, &line, &mut path); path.reverse();
+            if kind == "body" { let seen = covered.clone(); run_on(&mask, &line, &mut path, &seen); }
             let off = t.iter().map(|p| path.iter().map(|q| dist(*p, *q)).fold(f64::MAX, f64::min)).fold(0.0, f64::max) / RES;
             if off > 0.16 { problems.push(format!("template {off:.2} em off the line")); }
             if kind == "body" { rounds.push(path.clone()); }
@@ -150,7 +189,10 @@ fn fit(face: &Face, forms: &Value, fixes: &Value, text: &str) -> Fit {
         } }
         // Ink the path never visits (short spurs of the thinning aside).
         let gap = line.iter().map(|&i| covered.iter().map(|q| dist(mask.pos(i), *q)).fold(f64::MAX, f64::min)).fold(0.0, f64::max) / RES;
-        if gap > 0.09 { problems.push(format!("ink {gap:.2} em from the path")); }
+        // The roof of an initial ج begins in a hairline that runs down to the
+        // line: the pen starts at its top.
+        let hairline = piece.len() > 1 && "جحخ".contains(piece[0].1);
+        if gap > if hairline { 0.12 } else { 0.09 } { problems.push(format!("ink {gap:.2} em from the path")); }
     }
     // Every loop has one path round it, clockwise: all sources agree on that
     // except for ه and one textbook on م.
@@ -167,6 +209,21 @@ fn fit(face: &Face, forms: &Value, fixes: &Value, text: &str) -> Fit {
     let wanted: usize = want_dots.iter().sum();
     if wanted != dots.len() { problems.push(format!("{wanted} dots expected, {} drawn", dots.len())); }
     strokes.extend(late);
+    let mut after: Vec<(f64, Vec<P>)> = vec![];
+    for (c, h) in &hamzas {
+        let m = Mask::draw(std::slice::from_ref(h), bounds(h.iter().copied()));
+        let Some(part) = m.parts().into_iter().max_by_key(|p| p.len()) else { continue };
+        let line = m.thin(&part);
+        let w: Vec<P> = forms["ء.isolated"]["strokes"][0]["waypoints"].as_array().unwrap().iter().map(|w| (w[0].as_f64().unwrap(), w[1].as_f64().unwrap())).collect();
+        let b = bounds(line.iter().map(|&i| m.pos(i)));
+        let pts: Vec<P> = w.iter().map(|w| (b.0 + w.0 * (b.2 - b.0), b.1 + w.1 * (b.3 - b.1))).collect();
+        let mut path = walk(&m, &line, &resample(&pts, STEP / 2.0));
+        to_tip(&m, &line, &mut path); path.reverse(); to_tip(&m, &line, &mut path); path.reverse();
+        let gap = line.iter().map(|&i| path.iter().map(|q| dist(m.pos(i), *q)).fold(f64::MAX, f64::min)).fold(0.0, f64::max) / RES;
+        if gap > 0.06 { problems.push(format!("{c}: hamza ink {gap:.2} em from the path")); }
+        after.push((b.2, smooth(&path)));
+    }
+    after.sort_by(|a, b| b.0.total_cmp(&a.0));
     // Dots right to left, letter by letter; within three, the pair first.
     dots.sort_by(|a, b| b.0.total_cmp(&a.0));
     let mut groups: Vec<Vec<(f64, f64, f64)>> = vec![];
@@ -174,6 +231,10 @@ fn fit(face: &Face, forms: &Value, fixes: &Value, text: &str) -> Fit {
         Some(g) if g.iter().any(|e| dist((e.0, e.1), (d.0, d.1)) < 0.2 * RES) => g.push(d), _ => groups.push(vec![d]) } }
     for g in &mut groups { if g.len() == 3 { g.sort_by(|a, b| b.1.total_cmp(&a.1)); if g[1].0 > g[0].0 { g.swap(0, 1); } } }
     for d in groups.into_iter().flatten() { let r = d.2 * 0.18; strokes.push(("dot".into(), vec![(d.0 + r, d.1 - r), (d.0, d.1), (d.0 - r, d.1 + r)])); }
+    strokes.extend(after.into_iter().map(|(_, p)| ("late".to_string(), p)));
+    // The sheet shows the whole word, the hamza too.
+    all.extend(hamzas.into_iter().map(|(_, h)| h));
+    let mask = Mask::draw(&all, bounds(all.iter().flatten().copied()));
     Fit { strokes, mask, adv: pen * k, sources, problems }
 }
 
@@ -222,6 +283,8 @@ fn main() {
     let mut words: Vec<Value> = list(&domains["shortWords"]["ar"]).iter().map(|w| w["text"].clone()).collect();
     for d in list(&domains["domains"]) { words.extend(list(&d["words"]).iter().map(|w| w["spellings"]["ar"]["text"].clone())); }
     for i in list(&read("assets/content/arab.json")["items"]) { words.extend(list(&i["examples"]).iter().map(|e| e["text"].clone())); }
+    // And every word a scribble asks for.
+    for x in list(&read("assets/scribbles/ar.json")["sentences"]).iter().chain(list(&read("assets/scribbles/ar.json")).iter()) { if x[3].as_str().is_some_and(|t| t.chars().count() > 1) { words.push(x[3].clone()); } }
     let mut words: Vec<String> = words.iter().filter_map(|w| w.as_str()).filter(|w| !w.contains(' ')).map(String::from).collect();
     words.sort(); words.dedup();
     texts.extend(words);

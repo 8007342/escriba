@@ -35,6 +35,7 @@ enum CoverArt {
 class ClosedCoverLayout {
   const ClosedCoverLayout._({
     required this.landscape,
+    required this.mirrored,
     required this.cover,
     required this.open,
     required this.coils,
@@ -65,6 +66,7 @@ class ClosedCoverLayout {
     }
     return ClosedCoverLayout._(
       landscape: o.landscape,
+      mirrored: o.mirrored,
       cover: cover,
       open: o.cover.shift(at),
       coils: (page.top + at.dy, page.bottom + at.dy),
@@ -75,7 +77,10 @@ class ClosedCoverLayout {
 
   final bool landscape;
 
-  /// The closed cover; its left edge is the spine.
+  /// Portrait for a left hand: the spine is on the right.
+  final bool mirrored;
+
+  /// The closed cover; its left edge is the spine (but see [mirrored]).
   final Rect cover;
 
   /// The open notebook's cover.
@@ -91,6 +96,8 @@ class ClosedCoverLayout {
   /// The spiral's box, as the open notebook has it.
   Rect get spiral => landscape
       ? Rect.fromLTRB(cover.left - 26, coils.$1, cover.left + 26, coils.$2)
+      : mirrored
+      ? Rect.fromLTRB(cover.right - 30, coils.$1, cover.right + 18, coils.$2)
       : Rect.fromLTRB(cover.left - 18, coils.$1, cover.left + 30, coils.$2);
 
   Radius get corner => Radius.circular(cover.width * 0.026);
@@ -216,10 +223,13 @@ class CoverCoils extends StatelessWidget {
     children: [
       Positioned.fromRect(
         rect: layout.spiral,
-        child: RasterizedPaint(
-          painter: layout.landscape
-              ? const SpiralPainter(mode: SpiralMode.center, closed: true)
-              : const SpiralPainter(mode: SpiralMode.left, paperEdgeX: 18, holeInset: 11),
+        child: Transform.flip(
+          flipX: layout.mirrored,
+          child: RasterizedPaint(
+            painter: layout.landscape
+                ? const SpiralPainter(mode: SpiralMode.center, closed: true)
+                : const SpiralPainter(mode: SpiralMode.left, paperEdgeX: 18, holeInset: 11),
+          ),
         ),
       ),
     ],

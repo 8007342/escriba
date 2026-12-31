@@ -11,7 +11,7 @@ import 'package:flutter/foundation.dart';
 
 import '../learning/hint_timing.dart';
 
-export '../learning/hint_timing.dart' show HintInputs, HintStep, HintTimingConfig, HintWaits, hintWaits;
+export '../learning/hint_timing.dart' show HintInputs, HintPrefs, HintStep, HintTimingConfig, HintWaits, hintWaits;
 
 /// What the third icon of the rail shows.
 enum HintIcon { closedEye, openEye, pencil }
@@ -28,9 +28,18 @@ enum HintIcon { closedEye, openEye, pencil }
 /// Who owns the ink calls [start], [penDown], [penRest], [finish] and
 /// [restart]; the rail's third icon calls [tap].
 class HintSequence extends ChangeNotifier {
-  HintSequence({this.config = const HintTimingConfig()});
+  HintSequence({this.config = const HintTimingConfig(), this.strokesYield = false});
+
+  /// The strokes go as soon as the pen comes down, all of them, and a rest of
+  /// the pen brings them back. Otherwise they stay and are wiped around it.
+  final bool strokesYield;
 
   final HintTimingConfig config;
+
+  /// What the learner chose, read whenever a wait begins.
+  HintPrefs Function()? prefs;
+  HintPrefs get _prefs => prefs?.call() ?? const HintPrefs();
+  Duration _paced(Duration d) => d * _prefs.speed.waits;
 
   HintInputs? _inputs;
   HintWaits _waits = const HintWaits(blank: Duration.zero);
@@ -219,7 +228,12 @@ class HintSequence extends ChangeNotifier {
         _reach(HintStep.strokes);
     }
     _writing = true;
-    if (reopened) notifyListeners();
+    final yields = strokesYield && _strokes;
+    if (yields) {
+      _strokes = false;
+      _step = HintStep.full;
+    }
+    if (reopened || yields) notifyListeners();
   }
 
   /// The pen went up and the item still looks unfinished. True when more
@@ -229,7 +243,13 @@ class HintSequence extends ChangeNotifier {
     _resting = true;
     if (!_running) return false;
     _armRest();
-    return _promised = _step != HintStep.strokes && (_step != HintStep.full || _ready);
+    return _promised = switch (_step) {
+      HintStep.blank => _prefs.upTo(reduceMotion ? HintProgress.letter : HintProgress.glimpse),
+      HintStep.flash || HintStep.blankAgain => _prefs.upTo(HintProgress.letter),
+      HintStep.fadeIn => true,
+      HintStep.full => _ready && _prefs.upTo(HintProgress.strokes),
+      HintStep.strokes => false,
+    };
   }
 
   /// The writing is complete: what is left of the help fades. Completes when
@@ -283,7 +303,7 @@ class HintSequence extends ChangeNotifier {
       case HintStep.blank:
         _model.set(0);
         _sweep.set(0);
-        if (waits) _after(_waits.blank, _blankOver);
+        if (waits) _after(_paced(_waits.blank), _blankOver);
       case HintStep.flash:
         _glimpsed = true;
         final ramp = Duration(milliseconds: config.flashRampMs);
@@ -295,7 +315,7 @@ class HintSequence extends ChangeNotifier {
       case HintStep.blankAgain:
         _model.set(0);
         _sweep.set(0);
-        if (waits) _after(_waits.blankAgain, () => _enter(HintStep.fadeIn));
+        if (waits && _prefs.upTo(HintProgress.letter)) _after(_paced(_waits.blankAgain), () => _enter(HintStep.fadeIn));
       case HintStep.fadeIn:
         _racing = _writing;
         _model.set(1);
@@ -304,7 +324,7 @@ class HintSequence extends ChangeNotifier {
       case HintStep.full:
         _model.set(1);
         _sweep.set(1);
-        if (waits) _after(_waits.full, _wantStrokes);
+        if (waits && _prefs.upTo(HintProgress.strokes)) _after(_paced(_waits.full), _wantStrokes);
       case HintStep.strokes:
         _model.set(1);
         _sweep.set(1);
@@ -322,9 +342,13 @@ class HintSequence extends ChangeNotifier {
   }
 
   /// With reduced motion there is no glimpse; its time is waited all the same.
-  void _blankOver() => reduceMotion
-      ? _after(_waits.flash + _waits.blankAgain, () => _enter(HintStep.fadeIn))
-      : _enter(HintStep.flash);
+  void _blankOver() {
+    if (!reduceMotion) {
+      if (_prefs.upTo(HintProgress.glimpse)) _enter(HintStep.flash);
+    } else if (_prefs.upTo(HintProgress.letter)) {
+      _after(_waits.flash + _paced(_waits.blankAgain), () => _enter(HintStep.fadeIn));
+    }
+  }
 
   /// The glimpse goes, at once when the pen comes down in it.
   void _flashOut() {
@@ -378,7 +402,7 @@ class HintSequence extends ChangeNotifier {
 
   void _armRest() {
     _rest?.cancel();
-    _rest = Timer(_waits.blank, () {
+    _rest = Timer(_paced(_waits.blank), () {
       _rest = null;
       _resting = _writing = false;
       // The rest was as long as a wait: on to what comes next.
@@ -386,10 +410,10 @@ class HintSequence extends ChangeNotifier {
         case HintStep.blank:
           _blankOver();
         case HintStep.blankAgain:
-          _enter(HintStep.fadeIn);
+          if (_prefs.upTo(HintProgress.letter)) _enter(HintStep.fadeIn);
         case HintStep.full:
           _racing = false;
-          _wantStrokes();
+          if (_prefs.upTo(HintProgress.strokes)) _wantStrokes();
         case HintStep.fadeIn:
           _racing = false;
         case HintStep.flash || HintStep.strokes:

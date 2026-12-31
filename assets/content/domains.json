@@ -13468,12 +13468,17 @@
             "ja": {
               "text": "ビーカー",
               "kana": "ビーカー"
+            },
+            "ko": {
+              "translit": "bikeo",
+              "text": "비커"
             }
           },
           "letters": {
             "ar": 10,
             "he": 9,
-            "ja_kana": 4
+            "ja_kana": 4,
+            "ko": 2
           }
         },
         {
@@ -13495,12 +13500,17 @@
             "ja": {
               "text": "フラスコ",
               "kana": "フラスコ"
+            },
+            "ko": {
+              "translit": "peullaseukeu",
+              "text": "플라스크"
             }
           },
           "letters": {
             "ar": 4,
             "he": 11,
-            "ja_kana": 4
+            "ja_kana": 4,
+            "ko": 4
           }
         },
         {
@@ -13522,12 +13532,17 @@
             "ja": {
               "text": "酸",
               "kana": "さん"
+            },
+            "ko": {
+              "translit": "san",
+              "text": "산"
             }
           },
           "letters": {
             "ar": 3,
             "he": 5,
-            "ja_kana": 2
+            "ja_kana": 2,
+            "ko": 1
           }
         },
         {
@@ -13549,12 +13564,17 @@
             "ja": {
               "text": "塩",
               "kana": "しお"
+            },
+            "ko": {
+              "translit": "sogeum",
+              "text": "소금"
             }
           },
           "letters": {
             "ar": 3,
             "he": 3,
-            "ja_kana": 2
+            "ja_kana": 2,
+            "ko": 2
           }
         },
         {
@@ -13576,12 +13596,17 @@
             "ja": {
               "text": "気体",
               "kana": "きたい"
+            },
+            "ko": {
+              "translit": "giche",
+              "text": "기체"
             }
           },
           "letters": {
             "ar": 3,
             "he": 2,
-            "ja_kana": 3
+            "ja_kana": 3,
+            "ko": 2
           }
         },
         {
@@ -13603,12 +13628,17 @@
             "ja": {
               "text": "液体",
               "kana": "えきたい"
+            },
+            "ko": {
+              "translit": "aekche",
+              "text": "액체"
             }
           },
           "letters": {
             "ar": 4,
             "he": 4,
-            "ja_kana": 4
+            "ja_kana": 4,
+            "ko": 2
           }
         },
         {
@@ -13630,12 +13660,17 @@
             "ja": {
               "text": "金属",
               "kana": "きんぞく"
+            },
+            "ko": {
+              "translit": "geumsok",
+              "text": "금속"
             }
           },
           "letters": {
             "ar": 4,
             "he": 4,
-            "ja_kana": 4
+            "ja_kana": 4,
+            "ko": 2
           }
         },
         {
@@ -13657,12 +13692,17 @@
             "ja": {
               "text": "金",
               "kana": "きん"
+            },
+            "ko": {
+              "translit": "geum",
+              "text": "금"
             }
           },
           "letters": {
             "ar": 3,
             "he": 3,
-            "ja_kana": 2
+            "ja_kana": 2,
+            "ko": 1
           }
         },
         {
@@ -13684,12 +13724,17 @@
             "ja": {
               "text": "酸素",
               "kana": "さんそ"
+            },
+            "ko": {
+              "translit": "sanso",
+              "text": "산소"
             }
           },
           "letters": {
             "ar": 6,
             "he": 4,
-            "ja_kana": 3
+            "ja_kana": 3,
+            "ko": 2
           }
         },
         {
@@ -13711,12 +13756,17 @@
             "ja": {
               "text": "反応",
               "kana": "はんのう"
+            },
+            "ko": {
+              "translit": "baneung",
+              "text": "반응"
             }
           },
           "letters": {
             "ar": 5,
             "he": 5,
-            "ja_kana": 4
+            "ja_kana": 4,
+            "ko": 2
           }
         },
         {
@@ -13734,11 +13784,16 @@
             "ja": {
               "text": "分子",
               "kana": "ぶんし"
+            },
+            "ko": {
+              "translit": "bunja",
+              "text": "분자"
             }
           },
           "letters": {
             "he": 7,
-            "ja_kana": 3
+            "ja_kana": 3,
+            "ko": 2
           }
         },
         {
@@ -13760,12 +13815,17 @@
             "ja": {
               "text": "実験室",
               "kana": "じっけんしつ"
+            },
+            "ko": {
+              "translit": "silheomsil",
+              "text": "실험실"
             }
           },
           "letters": {
             "ar": 5,
             "he": 5,
-            "ja_kana": 6
+            "ja_kana": 6,
+            "ko": 3
           }
         }
       ]
@@ -13798,12 +13858,17 @@
             "ja": {
               "text": "光",
               "kana": "ひかり"
+            },
+            "ko": {
+              "translit": "bit",
+              "text": "빛"
             }
           },
           "letters": {
             "ar": 3,
             "he": 3,
-            "ja_kana": 3
+            "ja_kana": 3,
+            "ko": 1
           }
         },
         {
@@ -13825,12 +13890,17 @@
             "ja": {
               "text": "音",
               "kana": "おと"
+            },
+            "ko": {
+              "translit": "sori",
+              "text": "소리"
             }
           },
           "letters": {
             "ar": 3,
             "he": 3,
-            "ja_kana": 2
+            "ja_kana": 2,
+            "ko": 2
           }
         },
         {
@@ -13852,12 +13922,17 @@
             "ja": {
               "text": "力",
               "kana": "ちから"
+            },
+            "ko": {
+              "translit": "him",
+              "text": "힘"
             }
           },
           "letters": {
             "ar": 3,
             "he": 3,
-            "ja_kana": 3
+            "ja_kana": 3,
+            "ko": 1
           }
         },
         {
@@ -13879,12 +13954,17 @@
             "ja": {
               "text": "速さ",
               "kana": "はやさ"
+            },
+            "ko": {
+              "translit": "sokdo",
+              "text": "속도"
             }
           },
           "letters": {
             "ar": 4,
             "he": 6,
-            "ja_kana": 3
+            "ja_kana": 3,
+            "ko": 2
           }
         },
         {
@@ -13906,12 +13986,17 @@
             "ja": {
               "text": "熱",
               "kana": "ねつ"
+            },
+            "ko": {
+              "translit": "yeol",
+              "text": "열"
             }
           },
           "letters": {
             "ar": 5,
             "he": 3,
-            "ja_kana": 2
+            "ja_kana": 2,
+            "ko": 1
           }
         },
         {
@@ -13933,12 +14018,17 @@
             "ja": {
               "text": "エネルギー",
               "kana": "エネルギー"
+            },
+            "ko": {
+              "translit": "eneoji",
+              "text": "에너지"
             }
           },
           "letters": {
             "ar": 4,
             "he": 6,
-            "ja_kana": 5
+            "ja_kana": 5,
+            "ko": 3
           }
         },
         {
@@ -13960,12 +14050,17 @@
             "ja": {
               "text": "磁石",
               "kana": "じしゃく"
+            },
+            "ko": {
+              "translit": "jaseok",
+              "text": "자석"
             }
           },
           "letters": {
             "ar": 7,
             "he": 4,
-            "ja_kana": 4
+            "ja_kana": 4,
+            "ko": 2
           }
         },
         {
@@ -13987,12 +14082,17 @@
             "ja": {
               "text": "鏡",
               "kana": "かがみ"
+            },
+            "ko": {
+              "translit": "geoul",
+              "text": "거울"
             }
           },
           "letters": {
             "ar": 4,
             "he": 4,
-            "ja_kana": 3
+            "ja_kana": 3,
+            "ko": 2
           }
         },
         {
@@ -14014,12 +14114,17 @@
             "ja": {
               "text": "影",
               "kana": "かげ"
+            },
+            "ko": {
+              "translit": "geurimja",
+              "text": "그림자"
             }
           },
           "letters": {
             "ar": 2,
             "he": 2,
-            "ja_kana": 2
+            "ja_kana": 2,
+            "ko": 3
           }
         },
         {
@@ -14041,12 +14146,17 @@
             "ja": {
               "text": "重さ",
               "kana": "おもさ"
+            },
+            "ko": {
+              "translit": "muge",
+              "text": "무게"
             }
           },
           "letters": {
             "ar": 3,
             "he": 4,
-            "ja_kana": 3
+            "ja_kana": 3,
+            "ko": 2
           }
         },
         {
@@ -14068,12 +14178,17 @@
             "ja": {
               "text": "波",
               "kana": "なみ"
+            },
+            "ko": {
+              "translit": "padong",
+              "text": "파동"
             }
           },
           "letters": {
             "ar": 4,
             "he": 2,
-            "ja_kana": 2
+            "ja_kana": 2,
+            "ko": 2
           }
         },
         {
@@ -14095,12 +14210,17 @@
             "ja": {
               "text": "電気",
               "kana": "でんき"
+            },
+            "ko": {
+              "translit": "jeongi",
+              "text": "전기"
             }
           },
           "letters": {
             "ar": 6,
             "he": 4,
-            "ja_kana": 3
+            "ja_kana": 3,
+            "ko": 2
           }
         }
       ]
@@ -14133,12 +14253,17 @@
             "ja": {
               "text": "細胞",
               "kana": "さいぼう"
+            },
+            "ko": {
+              "translit": "sepo",
+              "text": "세포"
             }
           },
           "letters": {
             "ar": 4,
             "he": 2,
-            "ja_kana": 4
+            "ja_kana": 4,
+            "ko": 2
           }
         },
         {
@@ -14160,12 +14285,17 @@
             "ja": {
               "text": "種",
               "kana": "たね"
+            },
+            "ko": {
+              "translit": "ssiat",
+              "text": "씨앗"
             }
           },
           "letters": {
             "ar": 4,
             "he": 3,
-            "ja_kana": 2
+            "ja_kana": 2,
+            "ko": 2
           }
         },
         {
@@ -14187,12 +14317,17 @@
             "ja": {
               "text": "根",
               "kana": "ね"
+            },
+            "ko": {
+              "translit": "ppuri",
+              "text": "뿌리"
             }
           },
           "letters": {
             "ar": 3,
             "he": 4,
-            "ja_kana": 1
+            "ja_kana": 1,
+            "ko": 2
           }
         },
         {
@@ -14214,12 +14349,17 @@
             "ja": {
               "text": "葉",
               "kana": "は"
+            },
+            "ko": {
+              "translit": "ip",
+              "text": "잎"
             }
           },
           "letters": {
             "ar": 4,
             "he": 3,
-            "ja_kana": 1
+            "ja_kana": 1,
+            "ko": 1
           }
         },
         {
@@ -14241,12 +14381,17 @@
             "ja": {
               "text": "骨",
               "kana": "ほね"
+            },
+            "ko": {
+              "translit": "ppyeo",
+              "text": "뼈"
             }
           },
           "letters": {
             "ar": 3,
             "he": 3,
-            "ja_kana": 2
+            "ja_kana": 2,
+            "ko": 1
           }
         },
         {
@@ -14268,12 +14413,17 @@
             "ja": {
               "text": "血",
               "kana": "ち"
+            },
+            "ko": {
+              "translit": "pi",
+              "text": "피"
             }
           },
           "letters": {
             "ar": 2,
             "he": 2,
-            "ja_kana": 1
+            "ja_kana": 1,
+            "ko": 1
           }
         },
         {
@@ -14295,12 +14445,17 @@
             "ja": {
               "text": "脳",
               "kana": "のう"
+            },
+            "ko": {
+              "translit": "noe",
+              "text": "뇌"
             }
           },
           "letters": {
             "ar": 4,
             "he": 3,
-            "ja_kana": 2
+            "ja_kana": 2,
+            "ko": 1
           }
         },
         {
@@ -14322,12 +14477,17 @@
             "ja": {
               "text": "皮膚",
               "kana": "ひふ"
+            },
+            "ko": {
+              "translit": "pibu",
+              "text": "피부"
             }
           },
           "letters": {
             "ar": 3,
             "he": 3,
-            "ja_kana": 2
+            "ja_kana": 2,
+            "ko": 2
           }
         },
         {
@@ -14349,12 +14509,17 @@
             "ja": {
               "text": "卵",
               "kana": "たまご"
+            },
+            "ko": {
+              "translit": "al",
+              "text": "알"
             }
           },
           "letters": {
             "ar": 4,
             "he": 4,
-            "ja_kana": 3
+            "ja_kana": 3,
+            "ko": 1
           }
         },
         {
@@ -14376,12 +14541,17 @@
             "ja": {
               "text": "細菌",
               "kana": "さいきん"
+            },
+            "ko": {
+              "translit": "segyun",
+              "text": "세균"
             }
           },
           "letters": {
             "ar": 7,
             "he": 7,
-            "ja_kana": 4
+            "ja_kana": 4,
+            "ko": 2
           }
         },
         {
@@ -14403,12 +14573,17 @@
             "ja": {
               "text": "種",
               "kana": "しゅ"
+            },
+            "ko": {
+              "translit": "jong",
+              "text": "종"
             }
           },
           "letters": {
             "ar": 3,
             "he": 3,
-            "ja_kana": 2
+            "ja_kana": 2,
+            "ko": 1
           }
         },
         {
@@ -14430,12 +14605,17 @@
             "ja": {
               "text": "生命",
               "kana": "せいめい"
+            },
+            "ko": {
+              "translit": "saengmyeong",
+              "text": "생명"
             }
           },
           "letters": {
             "ar": 4,
             "he": 4,
-            "ja_kana": 4
+            "ja_kana": 4,
+            "ko": 2
           }
         }
       ]
@@ -14468,12 +14648,17 @@
             "ja": {
               "text": "国",
               "kana": "くに"
+            },
+            "ko": {
+              "translit": "nara",
+              "text": "나라"
             }
           },
           "letters": {
             "ar": 3,
             "he": 3,
-            "ja_kana": 2
+            "ja_kana": 2,
+            "ko": 2
           }
         },
         {
@@ -14495,12 +14680,17 @@
             "ja": {
               "text": "首都",
               "kana": "しゅと"
+            },
+            "ko": {
+              "translit": "sudo",
+              "text": "수도"
             }
           },
           "letters": {
             "ar": 5,
             "he": 8,
-            "ja_kana": 3
+            "ja_kana": 3,
+            "ko": 2
           }
         },
         {
@@ -14522,12 +14712,17 @@
             "ja": {
               "text": "国旗",
               "kana": "こっき"
+            },
+            "ko": {
+              "translit": "gukgi",
+              "text": "국기"
             }
           },
           "letters": {
             "ar": 3,
             "he": 3,
-            "ja_kana": 3
+            "ja_kana": 3,
+            "ko": 2
           }
         },
         {
@@ -14549,12 +14744,17 @@
             "ja": {
               "text": "国境",
               "kana": "こっきょう"
+            },
+            "ko": {
+              "translit": "gukgyeong",
+              "text": "국경"
             }
           },
           "letters": {
             "ar": 4,
             "he": 4,
-            "ja_kana": 5
+            "ja_kana": 5,
+            "ko": 2
           }
         },
         {
@@ -14576,12 +14776,17 @@
             "ja": {
               "text": "島",
               "kana": "しま"
+            },
+            "ko": {
+              "translit": "seom",
+              "text": "섬"
             }
           },
           "letters": {
             "ar": 5,
             "he": 2,
-            "ja_kana": 2
+            "ja_kana": 2,
+            "ko": 1
           }
         },
         {
@@ -14603,12 +14808,17 @@
             "ja": {
               "text": "言語",
               "kana": "げんご"
+            },
+            "ko": {
+              "translit": "eoneo",
+              "text": "언어"
             }
           },
           "letters": {
             "ar": 3,
             "he": 3,
-            "ja_kana": 3
+            "ja_kana": 3,
+            "ko": 2
           }
         },
         {
@@ -14630,12 +14840,17 @@
             "ja": {
               "text": "地図",
               "kana": "ちず"
+            },
+            "ko": {
+              "translit": "jido",
+              "text": "지도"
             }
           },
           "letters": {
             "ar": 5,
             "he": 3,
-            "ja_kana": 2
+            "ja_kana": 2,
+            "ko": 2
           }
         },
         {
@@ -14657,12 +14872,17 @@
             "ja": {
               "text": "パスポート",
               "kana": "パスポート"
+            },
+            "ko": {
+              "translit": "yeogwon",
+              "text": "여권"
             }
           },
           "letters": {
             "ar": 8,
             "he": 5,
-            "ja_kana": 5
+            "ja_kana": 5,
+            "ko": 2
           }
         },
         {
@@ -14684,12 +14904,17 @@
             "ja": {
               "text": "川",
               "kana": "かわ"
+            },
+            "ko": {
+              "translit": "gang",
+              "text": "강"
             }
           },
           "letters": {
             "ar": 3,
             "he": 3,
-            "ja_kana": 2
+            "ja_kana": 2,
+            "ko": 1
           }
         },
         {
@@ -14711,12 +14936,17 @@
             "ja": {
               "text": "王",
               "kana": "おう"
+            },
+            "ko": {
+              "translit": "wang",
+              "text": "왕"
             }
           },
           "letters": {
             "ar": 3,
             "he": 3,
-            "ja_kana": 2
+            "ja_kana": 2,
+            "ko": 1
           }
         },
         {
@@ -14738,12 +14968,17 @@
             "ja": {
               "text": "文化",
               "kana": "ぶんか"
+            },
+            "ko": {
+              "translit": "munhwa",
+              "text": "문화"
             }
           },
           "letters": {
             "ar": 5,
             "he": 5,
-            "ja_kana": 3
+            "ja_kana": 3,
+            "ko": 2
           }
         },
         {
@@ -14765,12 +15000,17 @@
             "ja": {
               "text": "世界",
               "kana": "せかい"
+            },
+            "ko": {
+              "translit": "segye",
+              "text": "세계"
             }
           },
           "letters": {
             "ar": 4,
             "he": 4,
-            "ja_kana": 3
+            "ja_kana": 3,
+            "ko": 2
           }
         }
       ]
@@ -14803,12 +15043,17 @@
             "ja": {
               "text": "会議",
               "kana": "かいぎ"
+            },
+            "ko": {
+              "translit": "hoeui",
+              "text": "회의"
             }
           },
           "letters": {
             "ar": 6,
             "he": 5,
-            "ja_kana": 3
+            "ja_kana": 3,
+            "ko": 2
           }
         },
         {
@@ -14830,12 +15075,17 @@
             "ja": {
               "text": "取引先",
               "kana": "とりひきさき"
+            },
+            "ko": {
+              "translit": "gogaek",
+              "text": "고객"
             }
           },
           "letters": {
             "ar": 4,
             "he": 4,
-            "ja_kana": 6
+            "ja_kana": 6,
+            "ko": 2
           }
         },
         {
@@ -14857,12 +15107,17 @@
             "ja": {
               "text": "契約",
               "kana": "けいやく"
+            },
+            "ko": {
+              "translit": "gyeyak",
+              "text": "계약"
             }
           },
           "letters": {
             "ar": 3,
             "he": 4,
-            "ja_kana": 4
+            "ja_kana": 4,
+            "ko": 2
           }
         },
         {
@@ -14884,12 +15139,17 @@
             "ja": {
               "text": "価格",
               "kana": "かかく"
+            },
+            "ko": {
+              "translit": "gagyeok",
+              "text": "가격"
             }
           },
           "letters": {
             "ar": 3,
             "he": 4,
-            "ja_kana": 3
+            "ja_kana": 3,
+            "ko": 2
           }
         },
         {
@@ -14911,12 +15171,17 @@
             "ja": {
               "text": "提案",
               "kana": "ていあん"
+            },
+            "ko": {
+              "translit": "jean",
+              "text": "제안"
             }
           },
           "letters": {
             "ar": 3,
             "he": 4,
-            "ja_kana": 4
+            "ja_kana": 4,
+            "ko": 2
           }
         },
         {
@@ -14938,12 +15203,17 @@
             "ja": {
               "text": "報告書",
               "kana": "ほうこくしょ"
+            },
+            "ko": {
+              "translit": "bogoseo",
+              "text": "보고서"
             }
           },
           "letters": {
             "ar": 5,
             "he": 3,
-            "ja_kana": 6
+            "ja_kana": 6,
+            "ko": 3
           }
         },
         {
@@ -14965,12 +15235,17 @@
             "ja": {
               "text": "チーム",
               "kana": "チーム"
+            },
+            "ko": {
+              "translit": "tim",
+              "text": "팀"
             }
           },
           "letters": {
             "ar": 4,
             "he": 4,
-            "ja_kana": 3
+            "ja_kana": 3,
+            "ko": 1
           }
         },
         {
@@ -14992,12 +15267,17 @@
             "ja": {
               "text": "締め切り",
               "kana": "しめきり"
+            },
+            "ko": {
+              "translit": "magam",
+              "text": "마감"
             }
           },
           "letters": {
             "ar": 10,
             "he": 10,
-            "ja_kana": 4
+            "ja_kana": 4,
+            "ko": 2
           }
         },
         {
@@ -15019,12 +15299,17 @@
             "ja": {
               "text": "請求書",
               "kana": "せいきゅうしょ"
+            },
+            "ko": {
+              "translit": "cheongguseo",
+              "text": "청구서"
             }
           },
           "letters": {
             "ar": 6,
             "he": 7,
-            "ja_kana": 7
+            "ja_kana": 7,
+            "ko": 3
           }
         },
         {
@@ -15046,12 +15331,17 @@
             "ja": {
               "text": "プロジェクト",
               "kana": "プロジェクト"
+            },
+            "ko": {
+              "translit": "peurojekteu",
+              "text": "프로젝트"
             }
           },
           "letters": {
             "ar": 5,
             "he": 6,
-            "ja_kana": 6
+            "ja_kana": 6,
+            "ko": 4
           }
         },
         {
@@ -15073,12 +15363,17 @@
             "ja": {
               "text": "合意",
               "kana": "ごうい"
+            },
+            "ko": {
+              "translit": "habui",
+              "text": "합의"
             }
           },
           "letters": {
             "ar": 5,
             "he": 4,
-            "ja_kana": 3
+            "ja_kana": 3,
+            "ko": 2
           }
         },
         {
@@ -15100,12 +15395,17 @@
             "ja": {
               "text": "会社",
               "kana": "かいしゃ"
+            },
+            "ko": {
+              "translit": "hoesa",
+              "text": "회사"
             }
           },
           "letters": {
             "ar": 4,
             "he": 4,
-            "ja_kana": 4
+            "ja_kana": 4,
+            "ko": 2
           }
         }
       ]
@@ -15138,12 +15438,17 @@
             "ja": {
               "text": "パソコン",
               "kana": "パソコン"
+            },
+            "ko": {
+              "translit": "keompyuteo",
+              "text": "컴퓨터"
             }
           },
           "letters": {
             "ar": 5,
             "he": 4,
-            "ja_kana": 4
+            "ja_kana": 4,
+            "ko": 3
           }
         },
         {
@@ -15165,12 +15470,17 @@
             "ja": {
               "text": "画面",
               "kana": "がめん"
+            },
+            "ko": {
+              "translit": "hwamyeon",
+              "text": "화면"
             }
           },
           "letters": {
             "ar": 4,
             "he": 3,
-            "ja_kana": 3
+            "ja_kana": 3,
+            "ko": 2
           }
         },
         {
@@ -15192,12 +15502,17 @@
             "ja": {
               "text": "キーボード",
               "kana": "キーボード"
+            },
+            "ko": {
+              "translit": "kibodeu",
+              "text": "키보드"
             }
           },
           "letters": {
             "ar": 11,
             "he": 5,
-            "ja_kana": 5
+            "ja_kana": 5,
+            "ko": 3
           }
         },
         {
@@ -15219,12 +15534,17 @@
             "ja": {
               "text": "パスワード",
               "kana": "パスワード"
+            },
+            "ko": {
+              "translit": "bimilbeonho",
+              "text": "비밀번호"
             }
           },
           "letters": {
             "ar": 9,
             "he": 5,
-            "ja_kana": 5
+            "ja_kana": 5,
+            "ko": 4
           }
         },
         {
@@ -15246,12 +15566,17 @@
             "ja": {
               "text": "電池",
               "kana": "でんち"
+            },
+            "ko": {
+              "translit": "baeteori",
+              "text": "배터리"
             }
           },
           "letters": {
             "ar": 6,
             "he": 5,
-            "ja_kana": 3
+            "ja_kana": 3,
+            "ko": 3
           }
         },
         {
@@ -15273,12 +15598,17 @@
             "ja": {
               "text": "ケーブル",
               "kana": "ケーブル"
+            },
+            "ko": {
+              "translit": "keibeul",
+              "text": "케이블"
             }
           },
           "letters": {
             "ar": 3,
             "he": 3,
-            "ja_kana": 4
+            "ja_kana": 4,
+            "ko": 3
           }
         },
         {
@@ -15300,12 +15630,17 @@
             "ja": {
               "text": "メッセージ",
               "kana": "メッセージ"
+            },
+            "ko": {
+              "translit": "mesiji",
+              "text": "메시지"
             }
           },
           "letters": {
             "ar": 5,
             "he": 5,
-            "ja_kana": 5
+            "ja_kana": 5,
+            "ko": 3
           }
         },
         {
@@ -15327,12 +15662,17 @@
             "ja": {
               "text": "ロボット",
               "kana": "ロボット"
+            },
+            "ko": {
+              "translit": "robot",
+              "text": "로봇"
             }
           },
           "letters": {
             "ar": 5,
             "he": 5,
-            "ja_kana": 4
+            "ja_kana": 4,
+            "ko": 2
           }
         },
         {
@@ -15354,12 +15694,17 @@
             "ja": {
               "text": "ネットワーク",
               "kana": "ネットワーク"
+            },
+            "ko": {
+              "translit": "neteuwokeu",
+              "text": "네트워크"
             }
           },
           "letters": {
             "ar": 4,
             "he": 3,
-            "ja_kana": 6
+            "ja_kana": 6,
+            "ko": 4
           }
         },
         {
@@ -15381,12 +15726,17 @@
             "ja": {
               "text": "ファイル",
               "kana": "ファイル"
+            },
+            "ko": {
+              "translit": "pail",
+              "text": "파일"
             }
           },
           "letters": {
             "ar": 3,
             "he": 4,
-            "ja_kana": 4
+            "ja_kana": 4,
+            "ko": 2
           }
         },
         {
@@ -15408,12 +15758,17 @@
             "ja": {
               "text": "ボタン",
               "kana": "ボタン"
+            },
+            "ko": {
+              "translit": "beoteun",
+              "text": "버튼"
             }
           },
           "letters": {
             "ar": 2,
             "he": 5,
-            "ja_kana": 3
+            "ja_kana": 3,
+            "ko": 2
           }
         },
         {
@@ -15435,12 +15790,17 @@
             "ja": {
               "text": "カメラ",
               "kana": "カメラ"
+            },
+            "ko": {
+              "translit": "kamera",
+              "text": "카메라"
             }
           },
           "letters": {
             "ar": 6,
             "he": 5,
-            "ja_kana": 3
+            "ja_kana": 3,
+            "ko": 3
           }
         }
       ]
@@ -15473,12 +15833,17 @@
             "ja": {
               "text": "お金",
               "kana": "おかね"
+            },
+            "ko": {
+              "translit": "don",
+              "text": "돈"
             }
           },
           "letters": {
             "ar": 3,
             "he": 3,
-            "ja_kana": 3
+            "ja_kana": 3,
+            "ko": 1
           }
         },
         {
@@ -15500,12 +15865,17 @@
             "ja": {
               "text": "硬貨",
               "kana": "こうか"
+            },
+            "ko": {
+              "translit": "dongjeon",
+              "text": "동전"
             }
           },
           "letters": {
             "ar": 4,
             "he": 4,
-            "ja_kana": 3
+            "ja_kana": 3,
+            "ko": 2
           }
         },
         {
@@ -15527,12 +15897,17 @@
             "ja": {
               "text": "店",
               "kana": "みせ"
+            },
+            "ko": {
+              "translit": "gage",
+              "text": "가게"
             }
           },
           "letters": {
             "ar": 4,
             "he": 4,
-            "ja_kana": 2
+            "ja_kana": 2,
+            "ko": 2
           }
         },
         {
@@ -15554,12 +15929,17 @@
             "ja": {
               "text": "市場",
               "kana": "いちば"
+            },
+            "ko": {
+              "translit": "sijang",
+              "text": "시장"
             }
           },
           "letters": {
             "ar": 3,
             "he": 3,
-            "ja_kana": 3
+            "ja_kana": 3,
+            "ko": 2
           }
         },
         {
@@ -15581,12 +15961,17 @@
             "ja": {
               "text": "袋",
               "kana": "ふくろ"
+            },
+            "ko": {
+              "translit": "gabang",
+              "text": "가방"
             }
           },
           "letters": {
             "ar": 3,
             "he": 4,
-            "ja_kana": 3
+            "ja_kana": 3,
+            "ko": 2
           }
         },
         {
@@ -15608,12 +15993,17 @@
             "ja": {
               "text": "レシート",
               "kana": "レシート"
+            },
+            "ko": {
+              "translit": "yeongsujeung",
+              "text": "영수증"
             }
           },
           "letters": {
             "ar": 5,
             "he": 4,
-            "ja_kana": 4
+            "ja_kana": 4,
+            "ko": 3
           }
         },
         {
@@ -15635,12 +16025,17 @@
             "ja": {
               "text": "割引",
               "kana": "わりびき"
+            },
+            "ko": {
+              "translit": "harin",
+              "text": "할인"
             }
           },
           "letters": {
             "ar": 3,
             "he": 4,
-            "ja_kana": 4
+            "ja_kana": 4,
+            "ko": 2
           }
         },
         {
@@ -15662,12 +16057,17 @@
             "ja": {
               "text": "お客さん",
               "kana": "おきゃくさん"
+            },
+            "ko": {
+              "translit": "sonnim",
+              "text": "손님"
             }
           },
           "letters": {
             "ar": 4,
             "he": 4,
-            "ja_kana": 6
+            "ja_kana": 6,
+            "ko": 2
           }
         },
         {
@@ -15689,12 +16089,17 @@
             "ja": {
               "text": "財布",
               "kana": "さいふ"
+            },
+            "ko": {
+              "translit": "jigap",
+              "text": "지갑"
             }
           },
           "letters": {
             "ar": 5,
             "he": 4,
-            "ja_kana": 3
+            "ja_kana": 3,
+            "ko": 2
           }
         },
         {
@@ -15716,12 +16121,17 @@
             "ja": {
               "text": "プレゼント",
               "kana": "プレゼント"
+            },
+            "ko": {
+              "translit": "seonmul",
+              "text": "선물"
             }
           },
           "letters": {
             "ar": 4,
             "he": 4,
-            "ja_kana": 5
+            "ja_kana": 5,
+            "ko": 2
           }
         },
         {
@@ -15743,12 +16153,17 @@
             "ja": {
               "text": "安い",
               "kana": "やすい"
+            },
+            "ko": {
+              "translit": "ssada",
+              "text": "싸다"
             }
           },
           "letters": {
             "ar": 4,
             "he": 3,
-            "ja_kana": 3
+            "ja_kana": 3,
+            "ko": 2
           }
         },
         {
@@ -15770,12 +16185,17 @@
             "ja": {
               "text": "高い",
               "kana": "たかい"
+            },
+            "ko": {
+              "translit": "bissada",
+              "text": "비싸다"
             }
           },
           "letters": {
             "ar": 3,
             "he": 3,
-            "ja_kana": 3
+            "ja_kana": 3,
+            "ko": 3
           }
         }
       ]
@@ -15808,12 +16228,17 @@
             "ja": {
               "text": "本",
               "kana": "ほん"
+            },
+            "ko": {
+              "translit": "chaek",
+              "text": "책"
             }
           },
           "letters": {
             "ar": 4,
             "he": 3,
-            "ja_kana": 2
+            "ja_kana": 2,
+            "ko": 1
           }
         },
         {
@@ -15835,12 +16260,17 @@
             "ja": {
               "text": "物語",
               "kana": "ものがたり"
+            },
+            "ko": {
+              "translit": "iyagi",
+              "text": "이야기"
             }
           },
           "letters": {
             "ar": 3,
             "he": 5,
-            "ja_kana": 5
+            "ja_kana": 5,
+            "ko": 3
           }
         },
         {
@@ -15862,12 +16292,17 @@
             "ja": {
               "text": "詩",
               "kana": "し"
+            },
+            "ko": {
+              "translit": "si",
+              "text": "시"
             }
           },
           "letters": {
             "ar": 5,
             "he": 3,
-            "ja_kana": 1
+            "ja_kana": 1,
+            "ko": 1
           }
         },
         {
@@ -15889,12 +16324,17 @@
             "ja": {
               "text": "絵",
               "kana": "え"
+            },
+            "ko": {
+              "translit": "geurim",
+              "text": "그림"
             }
           },
           "letters": {
             "ar": 4,
             "he": 4,
-            "ja_kana": 1
+            "ja_kana": 1,
+            "ko": 2
           }
         },
         {
@@ -15916,12 +16356,17 @@
             "ja": {
               "text": "色",
               "kana": "いろ"
+            },
+            "ko": {
+              "translit": "saek",
+              "text": "색"
             }
           },
           "letters": {
             "ar": 3,
             "he": 3,
-            "ja_kana": 2
+            "ja_kana": 2,
+            "ko": 1
           }
         },
         {
@@ -15943,12 +16388,17 @@
             "ja": {
               "text": "筆",
               "kana": "ふで"
+            },
+            "ko": {
+              "translit": "but",
+              "text": "붓"
             }
           },
           "letters": {
             "ar": 5,
             "he": 5,
-            "ja_kana": 2
+            "ja_kana": 2,
+            "ko": 1
           }
         },
         {
@@ -15970,12 +16420,17 @@
             "ja": {
               "text": "ページ",
               "kana": "ページ"
+            },
+            "ko": {
+              "translit": "jjok",
+              "text": "쪽"
             }
           },
           "letters": {
             "ar": 4,
             "he": 4,
-            "ja_kana": 3
+            "ja_kana": 3,
+            "ko": 1
           }
         },
         {
@@ -15997,12 +16452,17 @@
             "ja": {
               "text": "手紙",
               "kana": "てがみ"
+            },
+            "ko": {
+              "translit": "pyeonji",
+              "text": "편지"
             }
           },
           "letters": {
             "ar": 5,
             "he": 4,
-            "ja_kana": 3
+            "ja_kana": 3,
+            "ko": 2
           }
         },
         {
@@ -16024,12 +16484,17 @@
             "ja": {
               "text": "美術館",
               "kana": "びじゅつかん"
+            },
+            "ko": {
+              "translit": "bangmulgwan",
+              "text": "박물관"
             }
           },
           "letters": {
             "ar": 4,
             "he": 7,
-            "ja_kana": 6
+            "ja_kana": 6,
+            "ko": 3
           }
         },
         {
@@ -16051,12 +16516,17 @@
             "ja": {
               "text": "劇場",
               "kana": "げきじょう"
+            },
+            "ko": {
+              "translit": "geukjang",
+              "text": "극장"
             }
           },
           "letters": {
             "ar": 4,
             "he": 7,
-            "ja_kana": 5
+            "ja_kana": 5,
+            "ko": 2
           }
         },
         {
@@ -16078,12 +16548,17 @@
             "ja": {
               "text": "歌",
               "kana": "うた"
+            },
+            "ko": {
+              "translit": "norae",
+              "text": "노래"
             }
           },
           "letters": {
             "ar": 5,
             "he": 3,
-            "ja_kana": 2
+            "ja_kana": 2,
+            "ko": 2
           }
         },
         {
@@ -16105,12 +16580,17 @@
             "ja": {
               "text": "図書館",
               "kana": "としょかん"
+            },
+            "ko": {
+              "translit": "doseogwan",
+              "text": "도서관"
             }
           },
           "letters": {
             "ar": 5,
             "he": 6,
-            "ja_kana": 5
+            "ja_kana": 5,
+            "ko": 3
           }
         }
       ]
@@ -16143,12 +16623,17 @@
             "ja": {
               "text": "誕生日",
               "kana": "たんじょうび"
+            },
+            "ko": {
+              "translit": "saengil",
+              "text": "생일"
             }
           },
           "letters": {
             "ar": 9,
             "he": 9,
-            "ja_kana": 6
+            "ja_kana": 6,
+            "ko": 2
           }
         },
         {
@@ -16170,12 +16655,17 @@
             "ja": {
               "text": "パーティー",
               "kana": "パーティー"
+            },
+            "ko": {
+              "translit": "pati",
+              "text": "파티"
             }
           },
           "letters": {
             "ar": 4,
             "he": 5,
-            "ja_kana": 5
+            "ja_kana": 5,
+            "ko": 2
           }
         },
         {
@@ -16197,12 +16687,17 @@
             "ja": {
               "text": "ケーキ",
               "kana": "ケーキ"
+            },
+            "ko": {
+              "translit": "keikeu",
+              "text": "케이크"
             }
           },
           "letters": {
             "ar": 4,
             "he": 4,
-            "ja_kana": 3
+            "ja_kana": 3,
+            "ko": 3
           }
         },
         {
@@ -16224,12 +16719,17 @@
             "ja": {
               "text": "ろうそく",
               "kana": "ろうそく"
+            },
+            "ko": {
+              "translit": "yangcho",
+              "text": "양초"
             }
           },
           "letters": {
             "ar": 4,
             "he": 2,
-            "ja_kana": 4
+            "ja_kana": 4,
+            "ko": 2
           }
         },
         {
@@ -16251,12 +16751,17 @@
             "ja": {
               "text": "プレゼント",
               "kana": "プレゼント"
+            },
+            "ko": {
+              "translit": "seonmul",
+              "text": "선물"
             }
           },
           "letters": {
             "ar": 4,
             "he": 4,
-            "ja_kana": 5
+            "ja_kana": 5,
+            "ko": 2
           }
         },
         {
@@ -16278,12 +16783,17 @@
             "ja": {
               "text": "踊り",
               "kana": "おどり"
+            },
+            "ko": {
+              "translit": "chum",
+              "text": "춤"
             }
           },
           "letters": {
             "ar": 3,
             "he": 5,
-            "ja_kana": 3
+            "ja_kana": 3,
+            "ko": 1
           }
         },
         {
@@ -16305,12 +16815,17 @@
             "ja": {
               "text": "花火",
               "kana": "はなび"
+            },
+            "ko": {
+              "translit": "bulkkonnori",
+              "text": "불꽃놀이"
             }
           },
           "letters": {
             "ar": 11,
             "he": 7,
-            "ja_kana": 3
+            "ja_kana": 3,
+            "ko": 4
           }
         },
         {
@@ -16332,12 +16847,17 @@
             "ja": {
               "text": "ちょうちん",
               "kana": "ちょうちん"
+            },
+            "ko": {
+              "translit": "deungbul",
+              "text": "등불"
             }
           },
           "letters": {
             "ar": 5,
             "he": 3,
-            "ja_kana": 5
+            "ja_kana": 5,
+            "ko": 2
           }
         },
         {
@@ -16359,12 +16879,17 @@
             "ja": {
               "text": "お客さん",
               "kana": "おきゃくさん"
+            },
+            "ko": {
+              "translit": "sonnim",
+              "text": "손님"
             }
           },
           "letters": {
             "ar": 3,
             "he": 4,
-            "ja_kana": 6
+            "ja_kana": 6,
+            "ko": 2
           }
         },
         {
@@ -16386,12 +16911,17 @@
             "ja": {
               "text": "家族",
               "kana": "かぞく"
+            },
+            "ko": {
+              "translit": "gajok",
+              "text": "가족"
             }
           },
           "letters": {
             "ar": 5,
             "he": 5,
-            "ja_kana": 3
+            "ja_kana": 3,
+            "ko": 2
           }
         },
         {
@@ -16413,12 +16943,17 @@
             "ja": {
               "text": "正月",
               "kana": "しょうがつ"
+            },
+            "ko": {
+              "translit": "saehae",
+              "text": "새해"
             }
           },
           "letters": {
             "ar": 9,
             "he": 8,
-            "ja_kana": 5
+            "ja_kana": 5,
+            "ko": 2
           }
         },
         {
@@ -16440,12 +16975,17 @@
             "ja": {
               "text": "願い",
               "kana": "ねがい"
+            },
+            "ko": {
+              "translit": "sowon",
+              "text": "소원"
             }
           },
           "letters": {
             "ar": 5,
             "he": 5,
-            "ja_kana": 3
+            "ja_kana": 3,
+            "ko": 2
           }
         }
       ]
@@ -16478,12 +17018,17 @@
             "ja": {
               "text": "海",
               "kana": "うみ"
+            },
+            "ko": {
+              "translit": "bada",
+              "text": "바다"
             }
           },
           "letters": {
             "ar": 3,
             "he": 2,
-            "ja_kana": 2
+            "ja_kana": 2,
+            "ko": 2
           }
         },
         {
@@ -16505,12 +17050,17 @@
             "ja": {
               "text": "波",
               "kana": "なみ"
+            },
+            "ko": {
+              "translit": "pado",
+              "text": "파도"
             }
           },
           "letters": {
             "ar": 4,
             "he": 2,
-            "ja_kana": 2
+            "ja_kana": 2,
+            "ko": 2
           }
         },
         {
@@ -16532,12 +17082,17 @@
             "ja": {
               "text": "魚",
               "kana": "さかな"
+            },
+            "ko": {
+              "translit": "mulgogi",
+              "text": "물고기"
             }
           },
           "letters": {
             "ar": 4,
             "he": 2,
-            "ja_kana": 3
+            "ja_kana": 3,
+            "ko": 3
           }
         },
         {
@@ -16559,12 +17114,17 @@
             "ja": {
               "text": "船",
               "kana": "ふね"
+            },
+            "ko": {
+              "translit": "bae",
+              "text": "배"
             }
           },
           "letters": {
             "ar": 4,
             "he": 4,
-            "ja_kana": 2
+            "ja_kana": 2,
+            "ko": 1
           }
         },
         {
@@ -16586,12 +17146,17 @@
             "ja": {
               "text": "砂",
               "kana": "すな"
+            },
+            "ko": {
+              "translit": "morae",
+              "text": "모래"
             }
           },
           "letters": {
             "ar": 3,
             "he": 3,
-            "ja_kana": 2
+            "ja_kana": 2,
+            "ko": 2
           }
         },
         {
@@ -16613,12 +17178,17 @@
             "ja": {
               "text": "浜辺",
               "kana": "はまべ"
+            },
+            "ko": {
+              "translit": "haebyeon",
+              "text": "해변"
             }
           },
           "letters": {
             "ar": 4,
             "he": 3,
-            "ja_kana": 3
+            "ja_kana": 3,
+            "ko": 2
           }
         },
         {
@@ -16640,12 +17210,17 @@
             "ja": {
               "text": "貝",
               "kana": "かい"
+            },
+            "ko": {
+              "translit": "jogae",
+              "text": "조개"
             }
           },
           "letters": {
             "ar": 4,
             "he": 3,
-            "ja_kana": 2
+            "ja_kana": 2,
+            "ko": 2
           }
         },
         {
@@ -16667,12 +17242,17 @@
             "ja": {
               "text": "くじら",
               "kana": "くじら"
+            },
+            "ko": {
+              "translit": "gorae",
+              "text": "고래"
             }
           },
           "letters": {
             "ar": 3,
             "he": 7,
-            "ja_kana": 3
+            "ja_kana": 3,
+            "ko": 2
           }
         },
         {
@@ -16694,12 +17274,17 @@
             "ja": {
               "text": "島",
               "kana": "しま"
+            },
+            "ko": {
+              "translit": "seom",
+              "text": "섬"
             }
           },
           "letters": {
             "ar": 5,
             "he": 2,
-            "ja_kana": 2
+            "ja_kana": 2,
+            "ko": 1
           }
         },
         {
@@ -16721,12 +17306,17 @@
             "ja": {
               "text": "港",
               "kana": "みなと"
+            },
+            "ko": {
+              "translit": "hanggu",
+              "text": "항구"
             }
           },
           "letters": {
             "ar": 5,
             "he": 3,
-            "ja_kana": 3
+            "ja_kana": 3,
+            "ko": 2
           }
         },
         {
@@ -16748,12 +17338,17 @@
             "ja": {
               "text": "塩",
               "kana": "しお"
+            },
+            "ko": {
+              "translit": "sogeum",
+              "text": "소금"
             }
           },
           "letters": {
             "ar": 3,
             "he": 3,
-            "ja_kana": 2
+            "ja_kana": 2,
+            "ko": 2
           }
         },
         {
@@ -16775,12 +17370,17 @@
             "ja": {
               "text": "嵐",
               "kana": "あらし"
+            },
+            "ko": {
+              "translit": "pokpung",
+              "text": "폭풍"
             }
           },
           "letters": {
             "ar": 5,
             "he": 4,
-            "ja_kana": 3
+            "ja_kana": 3,
+            "ko": 2
           }
         }
       ]

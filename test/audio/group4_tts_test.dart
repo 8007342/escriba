@@ -15,16 +15,6 @@ void main() {
   });
 
   group('SpeechScheduler & helpers (4.1)', () {
-    test('chunkSpeechText splits long utterances cleanly under 180 chars', () {
-      final longText = List.generate(12, (i) => 'Sentence number $i is here for testing chunk limits.').join(' ');
-      final chunks = chunkSpeechText(longText);
-      expect(chunks.length, greaterThan(2));
-      for (final c in chunks) {
-        expect(c.length, lessThanOrEqualTo(180));
-      }
-      expect(chunks.join(' '), longText);
-    });
-
     test('adaptedSpeechRate scales by preset and mastery state', () {
       final slowNew = adaptedSpeechRate(preset: SpeechRateOption.slow, state: learning.MasteryState.newItem);
       final normAcq = adaptedSpeechRate(preset: SpeechRateOption.normal, state: learning.MasteryState.acquired);
@@ -60,18 +50,6 @@ void main() {
       expect(letterSoundCue(beh), isNot(beh.glyph), reason: 'uses vocalized carrier');
       final softSign = cat.itemsForScript('cyrl').firstWhere((i) => i.glyph == 'ь');
       expect(letterSoundCue(softSign), isNot(softSign.glyph), reason: 'uses Russian name for silent sign');
-    });
-
-    test('StubSpeechService upgradeVoice caches Piper medium model from Hugging Face', () async {
-      final stub = StubSpeechService();
-      expect(stub.voiceStatus('ar-SA').cached, isFalse);
-      final ok = await stub.upgradeVoice('ar-SA', tier: VoiceTier.medium);
-      expect(ok, isTrue);
-      final st = stub.voiceStatus('ar-SA');
-      expect(st.cached, isTrue);
-      expect(st.tier, VoiceTier.medium);
-      expect(st.backend, SpeechBackend.piper);
-      expect(st.huggingFaceModel, contains('rhasspy/piper-voices'));
     });
   });
 

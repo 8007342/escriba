@@ -13,6 +13,8 @@ export 'input.dart';
 export 'kinematics.dart';
 export 'latin_judge.dart';
 export 'latin_marks.dart';
+export 'latin_word.dart' show LatinWordJudge, LetterReading, WordAnswer, WordVerdict;
+export 'letter_net.dart';
 export 'local_hand_adapter.dart';
 export 'pipeline.dart';
 export 'preference.dart';

@@ -1,6 +1,6 @@
-/// What lies over the notebook for Scribbles: the sticker at its top left,
-/// the pages that run past, and the corner that lifts once a scribble is
-/// right (`nf-scribbles` D1, D2, D7).
+/// What lies over the notebook for Scribbles: the pages that run past to the
+/// next one and the corner that lifts once a scribble is right (`nf-scribbles`
+/// D2, D7); and the worn label that sticks out of the notebook's top edge.
 library;
 
 import 'dart:async';
@@ -11,11 +11,9 @@ import 'package:flutter/widgets.dart';
 
 import '../app/section.dart';
 import '../app/view_models.dart' show PenSettings;
-import '../app/writing_size.dart' show kPhoneShortestSide;
 import '../audio/riffle_sound.dart' show RiffleTiming;
 import '../notebook/notebook.dart';
 import '../notebook/page_riffle.dart';
-import '../notebook/pages/common.dart' show StickerRoom;
 import '../notebook/pages/scribble_page.dart' show cornerAtLeft, kCornerTap;
 import '../notebook/paper_painter.dart';
 import '../notebook_ui/notebook_ui.dart';
@@ -23,8 +21,8 @@ import 'scribble_controller.dart';
 import 'share/postcard.dart' show WrittenScribble;
 import 'share/share_scribble.dart';
 
-/// Above the pages and below the quick settings.
-List<Widget> scribbleSticker(NotebookLayout layout, NotebookState notebook) {
+/// Above the pages.
+List<Widget> scribblesOver(NotebookLayout layout, NotebookState notebook) {
   final c = notebook.widget.viewModels.practice.scribbles;
   if (c == null) return const [];
   return [
@@ -33,36 +31,6 @@ List<Widget> scribbleSticker(NotebookLayout layout, NotebookState notebook) {
       child: _Over(layout: layout, notebook: notebook, c: c, section: notebook.section, leaf: notebook.practiceLeaf),
     ),
   ];
-}
-
-/// The first page, [on] which the sticker lies: titles keep clear of it.
-Widget underSticker(NotebookState notebook, {required bool on, required Widget child}) {
-  final c = on ? notebook.widget.viewModels.practice.scribbles : null;
-  if (c == null) return child;
-  return Builder(
-    builder: (context) {
-      final layout = NotebookLayout.of(MediaQuery.sizeOf(context));
-      final room = stickerPlace(layout).tape.right - layout.pages.first.left + 6;
-      return ListenableBuilder(
-        listenable: c,
-        child: child,
-        builder: (context, child) => StickerRoom(width: c.offered ? room : 0, child: child!),
-      );
-    },
-  );
-}
-
-/// The sticker's place on the first page: its size, and what a finger finds.
-({Rect tape, Rect touch}) stickerPlace(NotebookLayout layout) {
-  final page = layout.pages.first;
-  final phone = page.shortestSide < kPhoneShortestSide * 0.8 && !layout.landscape || page.height < 420;
-  final size = phone
-      ? const Size(104, 44)
-      : layout.landscape
-      ? const Size(156, 62)
-      : const Size(132, 54);
-  final tape = page.topLeft + const Offset(6, 2) & size;
-  return (tape: tape, touch: tape.topLeft & Size(size.width, math.max(48, size.height)));
 }
 
 class _Over extends StatefulWidget {
@@ -118,10 +86,8 @@ class _OverState extends State<_Over> {
   /// To the next one, by the corner or by itself.
   void _turn({required bool asked}) => _riffle(RiffleTiming.next, gesture: asked);
 
-  void _sticker() => _riffle(widget.layout.landscape ? RiffleTiming.landscape : RiffleTiming.single, gesture: true);
-
   void _riffle(RiffleTiming timing, {required bool gesture}) {
-    if (_run != null || !mounted) return;
+    if (_run != null || !mounted || !_here) return;
     final spread = widget.layout.landscape;
     final dpr = math.min(2.0, MediaQuery.devicePixelRatioOf(context));
     final still = reduceMotion(context);
@@ -130,7 +96,6 @@ class _OverState extends State<_Over> {
     } else if (gesture) {
       c.s.speechScheduler.unlockFromGesture();
     }
-    widget.notebook.toggleQuickSettings(false);
     setState(() {
       _forget();
       _before = [
@@ -143,7 +108,7 @@ class _OverState extends State<_Over> {
     c
       ..covered = true
       ..next();
-    if (!_here) widget.notebook.openPracticeLeaf(PracticeLeaf.scribble, flip: false);
+
   }
 
   void _landed() {
@@ -161,8 +126,6 @@ class _OverState extends State<_Over> {
     return ListenableBuilder(
       listenable: c,
       builder: (context, _) {
-        final place = stickerPlace(layout);
-        final practice = widget.section == Section.practice;
         Widget? picture(int i) =>
             i < 0 || i >= _before.length || _before[i] == null ? null : RawImage(image: _before[i], fit: BoxFit.fill);
         return Listener(
@@ -185,41 +148,14 @@ class _OverState extends State<_Over> {
                     leaving: picture(_before.length - 1),
                     leavingLeft: picture(_before.length - 2),
                     timing: _timing,
+                    mirrored: layout.mirrored,
                     onDone: _landed,
                   ),
                 ),
-              if (practice && c.offered) ...[
-                Positioned.fromRect(
-                  rect: place.tape,
-                  child: IgnorePointer(child: _slidesIn(place.tape, const RasterizedPaint(painter: StickerPainter()))),
-                ),
-                Positioned.fromRect(
-                  rect: place.touch,
-                  child: Semantics(
-                    key: const Key('scribble-sticker'),
-                    identifier: 'scribble-sticker',
-                    button: true,
-                    label: _here ? 'another scribble' : 'scribbles',
-                    onTap: _sticker,
-                    child: GestureDetector(behavior: HitTestBehavior.opaque, excludeFromSemantics: true, onTap: _sticker),
-                  ),
-                ),
-              ],
             ],
           ),
         );
       },
-    );
-  }
-
-  /// From above the screen, while the cover opens.
-  Widget _slidesIn(Rect place, Widget child) {
-    final reveal = widget.notebook.widget.reveal;
-    if (reveal == null) return child;
-    return AnimatedBuilder(
-      animation: reveal,
-      child: child,
-      builder: (context, child) => Transform.translate(offset: Offset(0, -(place.bottom + 8) * (1 - reveal.value)), child: child),
     );
   }
 
@@ -228,7 +164,7 @@ class _OverState extends State<_Over> {
   /// The page with the corner, and whether that is the left one.
   (Rect, bool) get _cornerPage {
     final layout = widget.layout;
-    final atLeft = cornerAtLeft(landscape: layout.landscape, leftHanded: _pen.leftHanded);
+    final atLeft = cornerAtLeft(leftHanded: _pen.leftHanded);
     return (atLeft ? layout.pages.first : layout.pages.last, atLeft);
   }
 
@@ -352,78 +288,126 @@ class CurlPainter extends CustomPainter {
   bool shouldRepaint(CurlPainter old) => old.curl != curl || old.atLeft != atLeft;
 }
 
-/// "scribbles" in black felt pen on a torn strip of masking tape: uneven
-/// letters, the e the wrong way round, the last s off the line.
-class StickerPainter extends CustomPainter {
-  const StickerPainter();
+/// "scribbles" in black felt pen on a label the notebook has had for years:
+/// a strip of yellowed masking tape, torn and creased, with a coffee ring, an
+/// old swash of highlighter and a newer bit of tape that keeps it on.
+class ScribblesLabelPainter extends CustomPainter {
+  const ScribblesLabelPainter({this.open = false, this.under = 10});
+
+  /// Its page is open: the highlighter is fresh.
+  final bool open;
+
+  /// Pixels tucked under the page.
+  final double under;
 
   static const _word = 'sCriBbLes';
 
   /// Of each letter: its size, its drop and its turn.
   static const _hand = [
     (1.02, 0.02, -0.06), (0.86, -0.02, 0.05), (1.08, 0.03, -0.04), (1.0, -0.03, 0.06), (0.9, 0.02, -0.05), //
-    (1.04, 0.0, 0.04), (0.84, 0.03, -0.07), (1.1, 0.0, 0.05), (1.04, 0.16, 0.22),
+    (1.04, 0.0, 0.04), (0.84, 0.03, -0.07), (1.1, 0.0, 0.05), (1.04, 0.1, 0.2),
   ];
 
   @override
   void paint(Canvas canvas, Size size) {
-    canvas
-      ..translate(size.width / 2, size.height / 2)
-      ..rotate(-7 * math.pi / 180);
-    // Turned, it still lies within its place.
-    final w = size.width * 0.96, h = size.height * 0.66;
-    final r = Rect.fromCenter(center: Offset.zero, width: w, height: h);
+    final w = size.width, h = size.height - under;
     final rough = math.Random(5);
-    final tape = Path()..moveTo(r.left, r.top + 1);
-    tape.lineTo(r.right - 2, r.top);
+    double r(double a) => rough.nextDouble() * a;
+    // Askew: the left end stands higher. The foot is under the page.
+    final tl = Offset(w * 0.012, h * 0.03), tr = Offset(w * 0.985, h * 0.13);
+    final foot = size.height + 2;
+    final tape = Path()..moveTo(tl.dx, tl.dy + 3);
+    const nicks = 22;
+    for (var i = 0; i <= nicks; i++) {
+      final p = Offset.lerp(tl, tr, i / nicks)!;
+      // A long tear near the right end.
+      final tear = i == 17 ? h * 0.13 : 0.0;
+      tape.lineTo(p.dx + r(1.4), p.dy + r(1.7) + tear);
+    }
+    // Torn ends, ragged like masking tape.
     const teeth = 9;
     for (var i = 1; i <= teeth; i++) {
-      tape.lineTo(r.right - (i.isOdd ? 0 : 3.5) - rough.nextDouble() * 2.5, r.top + h * i / teeth);
+      tape.lineTo(tr.dx + w * 0.006 - (i.isOdd ? 0 : 3.2) - r(2), tr.dy + (foot - tr.dy) * i / teeth);
     }
-    tape.lineTo(r.left + 2, r.bottom - 0.5);
-    for (var i = teeth - 1; i > 0; i--) {
-      tape.lineTo(r.left + (i.isOdd ? 0 : 3.5) + rough.nextDouble() * 2.5, r.top + h * i / teeth);
+    for (var i = teeth; i > 0; i--) {
+      tape.lineTo(tl.dx + (i.isOdd ? 0 : 3.0) + r(2.2), tl.dy + (foot - tl.dy) * i / teeth);
     }
     tape.close();
+    final all = Rect.fromLTRB(0, 0, w, foot);
     canvas
-      ..drawPath(
-        tape.shift(const Offset(0.8, 1.8)),
-        Paint()
-          ..color = const Color(0x3A2A1E10)
-          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 2.2),
-      )
+      ..drawShadow(tape, const Color(0xFF000000), open ? 4.5 : 3, false)
       ..drawPath(
         tape,
         Paint()
           ..shader = const LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [Color(0xFFFBF3DC), Color(0xFFF3E7C6), Color(0xFFEBDDB6)],
-          ).createShader(r),
-      );
-    // The crepe of the tape, and its white torn ends.
-    canvas
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [Color(0xFFF1DFAE), Color(0xFFF8ECC8), Color(0xFFEBD49C), Color(0xFFD9BC7E)],
+            stops: [0, 0.35, 0.72, 1],
+          ).createShader(all),
+      )
       ..save()
       ..clipPath(tape);
+    // The crepe of the tape.
     final crepe = Paint()
-      ..color = const Color(0x14806030)
+      ..color = const Color(0x1A7A5522)
       ..strokeWidth = 0.8;
-    for (var x = r.left; x < r.right; x += 2.6 + rough.nextDouble() * 2.4) {
-      canvas.drawLine(Offset(x, r.top), Offset(x + rough.nextDouble() * 2 - 1, r.bottom), crepe);
+    for (var x = 0.0; x < w; x += 2.4 + r(2.4)) {
+      canvas.drawLine(Offset(x, 0), Offset(x + r(2) - 1, foot), crepe);
+    }
+    // Years of highlighter: an old pale swash, a later one across it.
+    final lime = Paint()..blendMode = BlendMode.multiply;
+    canvas
+      ..drawPath(
+        Hand.of('scribbles').swash(Rect.fromLTRB(w * 0.05, h * 0.34, w * 0.93, h * 0.92)),
+        lime..color = NotebookPalette.lime.withValues(alpha: open ? 0.95 : 0.6),
+      )
+      ..drawPath(
+        Hand.of('scribbles-again').swash(Rect.fromLTRB(w * 0.09, h * 0.62, w * 0.7, h * 0.98)),
+        lime..color = NotebookPalette.lime.withValues(alpha: open ? 0.7 : 0.45),
+      );
+    // The ring of a cup, and drops beside it.
+    final ring = Offset(w * 0.86, h * 0.98), cup = h * 0.5;
+    canvas
+      ..drawArc(Rect.fromCircle(center: ring, radius: cup), 2.6, 3.6, false, penPaint(const Color(0x3D6B3F14), width: h * 0.05))
+      ..drawArc(Rect.fromCircle(center: ring, radius: cup * 1.04), 3.1, 2.1, false, penPaint(const Color(0x4A5A320E), width: 1))
+      ..drawCircle(Offset(w * 0.67, h * 0.17), h * 0.022, Paint()..color = const Color(0x4A5A320E))
+      ..drawCircle(Offset(w * 0.7, h * 0.23), h * 0.013, Paint()..color = const Color(0x4A5A320E));
+    // Creases, dark on one side and light on the other, and a grubby edge.
+    for (final (a, b) in [
+      (Offset(w * 0.3, 0), Offset(w * 0.24, foot)),
+      (Offset(w * 0.0, h * 0.3), Offset(w * 0.13, 0)),
+      (Offset(w * 0.77, h * 0.08), Offset(w * 0.82, foot)),
+    ]) {
+      canvas
+        ..drawLine(a, b, penPaint(const Color(0x3A6A4A1E), width: 0.9))
+        ..drawLine(a.translate(1.2, 0.4), b.translate(1.2, 0.4), penPaint(const Color(0x88FFFBEE), width: 0.9));
     }
     canvas
-      ..drawPath(tape, penPaint(const Color(0xCCFFFFFF), width: 2.6))
+      ..drawPath(
+        tape,
+        penPaint(const Color(0x557A5522), width: h * 0.09)..maskFilter = const MaskFilter.blur(BlurStyle.normal, 3),
+      )
+      ..drawPath(tape, penPaint(const Color(0xB3FFFBF0), width: 1.8))
       ..restore();
-    final lime = Rect.fromLTRB(r.left + w * 0.06, r.top + h * 0.3, r.right - w * 0.1, r.bottom - h * 0.1);
-    canvas.drawPath(
-      Hand.of('scribbles').swash(lime),
-      Paint()
-        ..color = NotebookPalette.lime.withValues(alpha: 0.75)
-        ..blendMode = BlendMode.multiply,
-    );
-    // The word, fitted between the ends.
-    const ink = Color(0xFF17140F);
-    final base = h * 0.82;
+    _write(canvas, w, h);
+    // The newer tape across the lifted corner: clear, with a dull shine.
+    canvas
+      ..save()
+      ..translate(w * 0.035, h * 0.2)
+      ..rotate(-0.72);
+    final clear = Rect.fromCenter(center: Offset.zero, width: h * 0.58, height: h * 0.24);
+    canvas
+      ..drawRect(clear, Paint()..color = const Color(0x80FFFFFF))
+      ..drawRect(clear, penPaint(const Color(0x33806A40), width: 0.7))
+      ..drawLine(clear.topLeft + const Offset(3, 2.5), clear.topRight + const Offset(-4, 2.5), penPaint(const Color(0x99FFFFFF), width: 1.2))
+      ..restore();
+  }
+
+  /// The word, as large as the label allows, and a star after it.
+  void _write(Canvas canvas, double w, double h) {
+    const ink = Color(0xFF1C1812);
+    final base = h * 0.8;
     final letters = [
       for (final (i, ch) in _word.characters.indexed)
         TextPainter(
@@ -435,11 +419,13 @@ class StickerPainter extends CustomPainter {
         )..layout(),
     ];
     final long = letters.fold(0.0, (a, p) => a + p.width);
-    final star = base * 0.4;
-    final k = math.min(1.25, (w * 0.86 - star) / long);
-    canvas.save();
-    canvas.translate(r.left + w * 0.07, r.top + h * 0.47);
-    canvas.scale(k, math.min(k, 1.1));
+    final star = math.min(h * 0.24, w * 0.1);
+    final k = math.min(1.15, (w * 0.87 - star * 0.7) / long);
+    canvas
+      ..save()
+      ..translate(w * 0.055, h * 0.57)
+      ..rotate(0.022)
+      ..scale(k, math.min(1, k * 1.18));
     var x = 0.0;
     for (final (i, p) in letters.indexed) {
       // The strokes of a mirrored letter begin where others end.
@@ -457,13 +443,11 @@ class StickerPainter extends CustomPainter {
       x += p.width - (_word[i] == 'e' ? base * 0.2 : 0);
       p.dispose();
     }
-    canvas.restore();
-    canvas.drawPath(
-      handStar(Hand.of('scribbles-star'), Offset(r.right - w * 0.02 - star * 0.75, r.top + h * 0.3), star / 2),
-      penPaint(ink, width: 1.6),
-    );
+    canvas
+      ..restore()
+      ..drawPath(handStar(Hand.of('scribbles-star'), Offset(w * 0.925, h * 0.36), star / 2), penPaint(ink, width: 1.6));
   }
 
   @override
-  bool shouldRepaint(StickerPainter old) => false;
+  bool shouldRepaint(ScribblesLabelPainter old) => old.open != open || old.under != under;
 }

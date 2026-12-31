@@ -98,6 +98,22 @@ the latest packages: no version is pinned) and deployed with
 `npx wrangler deploy`. Nothing deploys until the repository is connected in
 the Cloudflare dashboard; see [docs/deploy-cloudflare.md](docs/deploy-cloudflare.md).
 
+## Voices
+
+On the web, better voices are [Piper](https://github.com/rhasspy/piper) voices.
+Each is fetched once from huggingface.co and then runs on the device. Where the
+device has no voice for a language and there is no such voice either, the
+browser may read the lesson's text with an online voice of its own; what the
+learner writes is never sent. The site carries ONNX Runtime Web (MIT) and
+eSpeak NG (GPL-3.0) in `workers/voice/`, with their licences and sources in
+`NOTICE.txt` there; the iPad app has neither. Sizes and checksums: `lib/audio/piper_voices.dart`.
+
+- CC BY 4.0: French (SIWIS database, University of Edinburgh), Arabic
+  (ClArTTS), Russian (SOVA TTS dataset, Natasha), Hindi (Rasa, AI4Bharat),
+  Telugu (IndicVoices-R, AI4Bharat).
+- CC0: English (Joe), Spanish (davefx), Italian (Paola), Portuguese (Cadu),
+  Greek (Rapunzelina), Romanian (Mihai).
+
 ## License
 
 GPL-3.0, see [LICENSE](LICENSE).

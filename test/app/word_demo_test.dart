@@ -102,14 +102,31 @@ void main() {
     expect((await load(s, 'jpan', word: word(s, 'jpan', 'きょう'))).single.$1.charStarts, hasLength(3));
   });
 
-  test('no demo with a character missing, on a card that is gone, or for a word of Hangul', () async {
+  test('no demo with a character missing, or on a card that is gone', () async {
     final s = await services('hant', refs: (g, sets) async => g == '生' ? null : loader.find(g, sets));
     expect(await load(s, 'hant', word: word(s, 'hant', '學生')), isEmpty);
     final t = await services('hant');
     expect(await load(t, 'hant', word: word(t, 'hant', '學生'), current: () => false), isEmpty);
+  });
+
+  test('a word of Hangul is drawn from its own syllables, and the grader never sees them', () async {
     final h = await services('hang');
-    final w = wordEntriesFor(h.catalog, 'hang', learningItemsFor(h.catalog, 'hang')).first;
-    expect(await load(h, 'hang', word: w), isEmpty);
+    final (d, judged) = (await load(h, 'hang', word: word(h, 'hang', '사람'))).single;
+    expect(d.charStarts, [0, 4]);
+    expect((judged, d.cellSpace), (null, false));
+    expect(ScriptInfo.refSetsForGrading('hang'), isNot(contains('hangul_words')));
+  });
+
+  test('a long word goes faster, and a finished character steps back', () {
+    expect(wordPace(const Duration(seconds: 5)), const Duration(seconds: 5));
+    expect(wordPace(const Duration(seconds: 12)), const Duration(seconds: 8));
+    expect(wordPace(const Duration(minutes: 1)), const Duration(seconds: 12));
+    const line = [Offset.zero, Offset(1, 0)];
+    const d = StrokeDemoView(glyph: 'on', strokes: [line, line, line], charStarts: [0, 1]);
+    List<bool> back(double t, int at) => [for (var i = 0; i < 3; i++) StrokeDemoPainter(d, Rect.zero, t).stepsBack(i, at)];
+    expect(back(0.2, 0), [false, false, false]);
+    expect(back(0.8, 1), [true, false, false]);
+    expect(back(1, 2), [false, false, false]);
   });
 
   test('numbers start again in each character, and a finished one loses them', () {

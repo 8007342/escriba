@@ -3,6 +3,7 @@ library;
 
 import 'detail.dart';
 import 'highlight.dart';
+import 'latin_word.dart' show LetterReading;
 
 /// Version of the grading pipeline; stored with every assessment so attempts
 /// can be re-graded when the grader improves.
@@ -180,6 +181,7 @@ class Assessment {
     this.detail = AssessmentDetail.none,
     this.letters,
     this.letterQualities,
+    this.reading,
     this.judge,
     this.ownShape = false,
   });
@@ -187,6 +189,11 @@ class Assessment {
   /// Words judged letter by letter: the quality of each letter, in reading
   /// order (`nf-ink-and-bling`; null: not measured apart).
   final List<QualityResult?>? letterQualities;
+
+  /// Latin words read letter by letter (`r2-latin-words`): for each letter of
+  /// the word, in reading order, its ink, whether it was read, and what it
+  /// looks like instead (null: another judge).
+  final List<LetterReading>? reading;
 
   /// Who gave the verdict, when it was not stage 0: "elastic"
   /// (`nf-latin-letters`), "line" (`nf-latin-words`), or [eye].
@@ -269,6 +276,7 @@ class Assessment {
     detail: detail ?? this.detail,
     letters: letters,
     letterQualities: letterQualities,
+    reading: reading,
     judge: judge,
     ownShape: ownShape,
   );

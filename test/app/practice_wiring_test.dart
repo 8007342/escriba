@@ -9,7 +9,7 @@ import 'package:escriba/notebook/pages/stroke_demo.dart';
 import 'package:flutter/widgets.dart' hide Baseline;
 import 'package:flutter_test/flutter_test.dart';
 
-import '../helpers.dart' show loadUiFonts, openTab;
+import '../helpers.dart' show finishFlip, loadUiFonts, openTab;
 import 'app_helpers.dart';
 
 const ipad = Size(1366, 1024);
@@ -380,7 +380,10 @@ void main() {
 
     await openTab(tester, 'settings');
     expect(find.text('about 40 letters/min'), findsOneWidget);
-    await tester.tap(find.byKey(const Key('setting-touch-box')));
+    // What was here is on the top edge, and one tap away.
+    await tester.tap(find.byKey(const Key('settings-to-hand')));
+    await finishFlip(tester);
+    await tester.tap(find.byKey(const Key('quick-touch-box')));
     await tester.pump(const Duration(milliseconds: 400));
     expect(s.touchWriting, isFalse);
   });

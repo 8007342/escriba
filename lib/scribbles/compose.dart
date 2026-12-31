@@ -494,7 +494,7 @@ class _Composer {
   double _boxWidth(double room) {
     final n = s.answer.runes.where((c) => c >= 0x20 && !(c >= 0x0591 && c <= 0x05C7) && !(c >= 0x064B && c <= 0x065F)).length;
     if (n <= 1) return boxH;
-    final each = face.dense ? 0.94 : 0.55;
+    final each = face.square ? 0.94 : 0.55;
     return math.min(math.min(boxH * (0.3 + each * n * 1.1), W * ScribbleConfig.boxWidest), room);
   }
 
@@ -562,7 +562,7 @@ class _Composer {
         final gap1 = _gap(before.endsWith(' '), size), gap2 = _gap(after.startsWith(' '), size);
         before = before.trimRight();
         after = after.trimLeft();
-        if (s.lang == 'ar' && s.isLetter) (before, after) = arabicJoins(before, s.answer, after);
+        if (face.joined && s.isLetter) (before, after) = arabicJoins(before, s.answer, after);
         final rail = page.rail.width;
         // The controls stand at the line's end on the hand's side.
         final railFirst = rail > 0 && (page.leftHanded != face.rtl);
@@ -670,7 +670,10 @@ class _Composer {
     // What the answer needs; a long one is content with a box of twice its
     // height, or with a whole line.
     final whole = _boxWidth(room - page.rail.width);
-    final least = math.min(whole, math.max(math.min(_boxWidth(double.infinity), boxH * 2), _boxWidth(double.infinity) * 0.62)) * (_yield ? 0.6 : 1);
+    // Square characters need no more than their own squares.
+    final ideal = _boxWidth(double.infinity);
+    final squares = face.square ? boxH * (0.1 + 0.75 * s.answer.runes.length) : double.infinity;
+    final least = math.min(math.min(whole, squares), math.max(math.min(ideal, boxH * 2), ideal * 0.62)) * (_yield ? 0.6 : 1);
     final n = t.length;
     final cost = List.filled(n + 1, double.infinity)..[0] = 0;
     final from = List.filled(n + 1, 0);
@@ -729,7 +732,7 @@ class _Composer {
       final b = _Block();
       final w = [for (final x in l) widthOf(x, family, px)];
       final widest = w.reduce(math.max);
-      final h = px * (face.rtl && s.lang == 'ar' ? 1.4 : 1.12);
+      final h = px * (face.joined ? 1.4 : 1.12);
       final role = row.frame == 'board' ? const Color(0xFFF7F5EC) : ink(row.of.ink);
       for (final (i, x) in l.indexed) {
         final lead = row.align == 'center' ? (widest - w[i]) / 2 : 0.0;
@@ -979,7 +982,7 @@ class _Composer {
       if (x.title) continue;
       for (final m in RegExp(r'[^\s.,!?:;…«»"“”「」、。！？—()،؟]+').allMatches(x.text)) {
         // Small words are not worth a mark.
-        if (m.end - m.start < (face.dense ? 2 : face.rtl ? 3 : 4)) continue;
+        if (m.end - m.start < (face.square ? 2 : face.rtl ? 3 : 4)) continue;
         if (m.group(0)!.contains('\u200D')) continue;
         words.add((x, m.start, m.end));
       }

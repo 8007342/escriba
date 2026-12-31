@@ -98,11 +98,12 @@ void main() {
 
   testWidgets('Settings: toggles are ticks; the speed is only told', (tester) async {
     final vms = await pumpApp(tester, const Size(1366, 1024));
-    await openTab(tester, 'settings');
-    final settings = vms.settings as MockSettings;
-    await tester.tap(find.byKey(const Key('setting-calligraphy-box')));
+    await openTab(tester, 'practice-eye');
+    expect(vms.practice.quickSettings.calligraphyFeedback, isTrue);
+    await tester.tap(find.byKey(const Key('quick-calligraphy-box')));
     await tester.pump(const Duration(milliseconds: 400));
-    expect(settings.calligraphyFeedback, isFalse, reason: 'on by default; the tick turns it off');
+    expect(vms.practice.quickSettings.calligraphyFeedback, isFalse, reason: 'on by default; the tick turns it off');
+    await openTab(tester, 'settings');
     expect(find.text('about 38 letters/min'), findsOneWidget);
     expect(find.byKey(const Key('recalibrate')), findsNothing);
   });

@@ -1983,6 +1983,7 @@
      ],
      "sources": ["background"],
      "note": "No source opened. The order o then e follows left to right; whether the pen lifts is not known.",
+     "demo_evidence": "general rule",
      "ready_start": false,
      "ready": false,
      "confidence": "low"
