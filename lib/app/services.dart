@@ -102,6 +102,9 @@ abstract final class PrefKeys {
 /// Setting keys in `Profile.settings`.
 abstract final class SettingKeys {
   static const touchWriting = 'touchWriting';
+
+  /// The exercise last used, on which the cover opens: `{"leaf": "now" | "scribble"}`.
+  static const openLast = 'open.last';
   static const calligraphyFeedback = 'calligraphyFeedback';
 
   /// True when the last calibration looked unusual (slow letters dropped,
@@ -734,10 +737,17 @@ class AppServices extends ChangeNotifier {
   Future<void> setSetting(String key, Object? value) =>
       updateProfile(profile.copyWith(settings: {...profile.settings, key: value}));
 
-  /// The page of Practice to open on, and storing it. Stub, always the card:
-  /// `nf-opening` reads and writes `open.last`.
-  PracticeLeaf get openLeaf => PracticeLeaf.now;
-  Future<void> saveOpenLeaf(PracticeLeaf leaf) async {}
+  /// The exercise to open on: the card, or a scribble. The run's other pages
+  /// are not exercises and leave it as it was.
+  PracticeLeaf get openLeaf => switch (profile.settings[SettingKeys.openLast]) {
+    {'leaf': 'scribble'} => PracticeLeaf.scribble,
+    _ => PracticeLeaf.now,
+  };
+  Future<void> saveOpenLeaf(PracticeLeaf leaf) async {
+    if (leaf != openLeaf && (leaf == PracticeLeaf.now || leaf == PracticeLeaf.scribble)) {
+      await setSetting(SettingKeys.openLast, {'leaf': leaf.name});
+    }
+  }
 
   /// Stores what the app has learned about how the learner writes.
   Future<void> saveHandReader() => repo.putPref(PrefKeys.handReader, handReader.toJson());

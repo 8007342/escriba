@@ -1,0 +1,6 @@
+The closed notebook's cover (cover-*.webp) and its pressed engraving
+(press-*.webp), made for this project: see docs/research/cover-art/README.md.
+The drawing and the scripts are original (GPL-3.0); the leather's grain comes
+from a picture made with FLUX.2 klein 4B (Apache-2.0).
+
+web/index.html shows the same files before the app has loaded.

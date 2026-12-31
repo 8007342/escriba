@@ -29,6 +29,7 @@ class SpiralPainter extends CustomPainter {
     this.pitch = 24,
     this.holeRadius = 3.8,
     this.holeInset = 15,
+    this.closed = false,
   });
 
   final SpiralMode mode;
@@ -39,6 +40,10 @@ class SpiralPainter extends CustomPainter {
   /// Distance from the spine (center mode) or paper edge (left mode) to the
   /// hole centres.
   final double holeInset;
+
+  /// [SpiralMode.center] under a closed cover: there is no left page, so no
+  /// holes on that side.
+  final bool closed;
 
   static const _metal = [Color(0xFF5E636B), Color(0xFFE9EDF1), Color(0xFFFFFFFF), Color(0xFF9DA3AA), Color(0xFF474C53)];
   static const _metalStops = [0.0, 0.3, 0.42, 0.7, 1.0];
@@ -66,7 +71,7 @@ class SpiralPainter extends CustomPainter {
   void _centerCoil(Canvas canvas, double spine, double y) {
     final l = Offset(spine - holeInset, y);
     final r = Offset(spine + holeInset, y - pitch * 0.12);
-    _hole(canvas, l);
+    if (!closed) _hole(canvas, l);
     _hole(canvas, r);
 
     // The loop over the gutter: an upward-bulging arc from hole to hole.
@@ -115,7 +120,7 @@ class SpiralPainter extends CustomPainter {
         ..color = const Color(0xDDFFFFFF),
     );
     // Where the wire enters each hole: a dark tip.
-    for (final h in [l, r]) {
+    for (final h in [if (!closed) l, r]) {
       canvas.drawCircle(h, 1.6, Paint()..color = const Color(0xFF3A3F45));
     }
   }
@@ -169,5 +174,6 @@ class SpiralPainter extends CustomPainter {
       old.paperEdgeX != paperEdgeX ||
       old.pitch != pitch ||
       old.holeRadius != holeRadius ||
-      old.holeInset != holeInset;
+      old.holeInset != holeInset ||
+      old.closed != closed;
 }
