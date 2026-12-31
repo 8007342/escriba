@@ -18,7 +18,7 @@
 
 Region asked for, then the pack's fallbacks, then any region. Within one, best quality first: premium, enhanced, natural, ordinary, compact. Poor voices (eSpeak, Eloquence) come after every ordinary voice of the language. Joke voices are never used. Cantonese does not read Mandarin.
 
-Voices that say they are not local send the text to a server, so they are never used (`BrowserSpeech.serverVoices`).
+Voices that say they are not local (Chrome's "Google", Edge's "Online") send the text to a server. They are the last choice, after every voice on the device and after Piper, and only with a network (`BrowserSpeech.online`). Only the app's own lesson text is ever spoken: every caller of `SpeechScheduler.speakText` takes it from the packs, the scribbles or the cloze scenes, and the app has no text field. Settings says so in one line.
 
 ## D3. Speed and pauses
 

@@ -101,9 +101,12 @@ the Cloudflare dashboard; see [docs/deploy-cloudflare.md](docs/deploy-cloudflare
 ## Voices
 
 On the web, better voices are [Piper](https://github.com/rhasspy/piper) voices.
-Each is fetched once from huggingface.co and then runs on the device: nothing
-written or spoken is sent anywhere. The site carries onnxruntime-web (MIT) and
-espeak-ng (GPL-3.0). Sizes and checksums: `lib/audio/piper_voices.dart`.
+Each is fetched once from huggingface.co and then runs on the device. Where the
+device has no voice for a language and there is no such voice either, the
+browser may read the lesson's text with an online voice of its own; what the
+learner writes is never sent. The site carries ONNX Runtime Web (MIT) and
+eSpeak NG (GPL-3.0) in `workers/voice/`, with their licences and sources in
+`NOTICE.txt` there; the iPad app has neither. Sizes and checksums: `lib/audio/piper_voices.dart`.
 
 - CC BY 4.0: French (SIWIS database, University of Edinburgh), Arabic
   (ClArTTS), Russian (SOVA TTS dataset, Natasha), Hindi (Rasa, AI4Bharat),

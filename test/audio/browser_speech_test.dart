@@ -21,7 +21,7 @@ void main() {
   late ValueNotifier<SpokenRange?> range;
   late List<String> words;
 
-  void use(FakeSynth s) {
+  void use(FakeSynth s, {bool Function()? online}) {
     synth = s;
     range = ValueNotifier(null);
     words = [];
@@ -30,7 +30,7 @@ void main() {
       final w = r == null ? '-' : r.text.substring(r.start, r.end);
       if (words.isEmpty || words.last != w) words.add(w);
     });
-    speech = BrowserSpeech(synth, SpokenTracker(range));
+    speech = BrowserSpeech(synth, SpokenTracker(range), online: online);
   }
 
   /// Speaks and lets [wait] pass; null while it has not ended.
@@ -162,7 +162,7 @@ void main() {
     expect(synth.cancels, 0, reason: 'no part cuts off another');
   });
 
-  testWidgets('no voice of the language, a joke, or one on a server: silence', (t) async {
+  testWidgets('no voice of the language, a joke, or an online one that is not allowed: silence', (t) async {
     use(FakeSynth([
       _en,
       const BrowserVoice(name: 'Google español', lang: 'es-ES', local: false),
@@ -173,6 +173,25 @@ void main() {
     // The pack of Latin letters names French as a fallback of English.
     use(FakeSynth([const BrowserVoice(name: 'Thomas', lang: 'fr-FR')]));
     expect(await say(t, const SpeechRequest(text: 'cat', locale: 'en-US', fallbackLocales: ['fr-FR'])), isFalse);
+  });
+
+  testWidgets('an online voice is the last choice, and only with a network', (t) async {
+    const google = BrowserVoice(name: 'Google español', lang: 'es-ES', local: false);
+    const old = BrowserVoice(name: 'eSpeak Spanish', lang: 'es-MX');
+    var network = true;
+    use(FakeSynth([google, old]), online: () => network);
+    expect(await say(t, _gato), isTrue);
+    expect(synth.heard.last.voice, old, reason: 'on the device, however plain');
+    use(FakeSynth([google]), online: () => network);
+    expect(await say(t, _gato), isTrue);
+    expect(synth.heard.last.voice, google);
+    expect(speech.reads('es-ES'), isTrue);
+    expect(speech.readsWell('es-ES'), isFalse, reason: 'a voice for the device is still worth having');
+    network = false;
+    expect(speech.reads('es-ES'), isFalse);
+    expect(await say(t, _gato), isFalse);
+    network = true;
+    expect(await say(t, _gato), isTrue, reason: 'the network is back');
   });
 
   testWidgets('a sentence keeps a natural speed, a word may be slow', (t) async {

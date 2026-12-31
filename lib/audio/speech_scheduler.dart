@@ -182,6 +182,8 @@ class SpeechScheduler {
   void unlockFromGesture() => service.unlockFromGesture();
 
   /// Speaks [text] in [locale] with strict flush-and-kill.
+  /// Only the app's own lesson text, never what the learner wrote or named: a
+  /// browser without a voice on the device may read it with an online one.
   /// The service cuts long texts itself, so that `spokenRange` counts in [text].
   /// Invokes [onSpeakingChanged] around playback so auto-advance can wait.
   Future<bool> speakText({

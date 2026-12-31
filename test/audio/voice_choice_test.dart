@@ -21,9 +21,16 @@ void main() {
     expect(chooseVoice([voices[1]], es)!.name, startsWith('Eddy'), reason: 'but before silence');
   });
 
-  test('never a joke, a server, a failed voice or another language', () {
+  test('an online voice only when asked for, after every one on the device', () {
+    final google = v('Google español', 'es-ES', local: false), natural = v('Microsoft Elvira Online (Natural)', 'es-ES', local: false);
+    expect(chooseVoice([google], es), isNull);
+    expect(chooseVoice([google, natural], es, online: true), natural);
+    expect(chooseVoice([google, natural, v('Eddy', 'es-MX')], es, online: true)!.name, 'Eddy');
+    expect(chooseVoice([v('Google 粤語', 'zh-HK', local: false)], ['zh-CN', 'zh'], online: true), isNull);
+  });
+
+  test('never a joke, a failed voice or another language', () {
     expect(chooseVoice([v('Zarvox', 'en-US'), v('Good News', 'en-US')], ['en-US']), isNull);
-    expect(chooseVoice([v('Google español', 'es-ES', local: false)], es), isNull);
     expect(chooseVoice([v('Thomas', 'fr-FR')], ['en-US', 'fr-FR']), isNull);
     expect(chooseVoice([v('Sinji', 'zh-HK'), v('Sinji', 'zh_HK')], ['zh-CN', 'zh']), isNull, reason: 'Cantonese');
     expect(chooseVoice([v('Mei-Jia', 'zh-TW')], ['zh-CN', 'zh'])!.name, 'Mei-Jia');

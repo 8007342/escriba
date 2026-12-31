@@ -7,7 +7,7 @@ The browser's voice was "running hit and miss" (owner, 2026-12-31, request 6), a
 ## What changes
 
 - The browser's voice gets an engine of its own, in plain Dart, tested against a synthesizer that misbehaves as browsers do.
-- One rule chooses the voice: the language, its region, then quality; never a joke voice, another language's, or one that speaks on a server.
+- One rule chooses the voice: the language, its region, then quality; never a joke voice or another language's; one that speaks on a server only as the last choice.
 - Piper runs: runtime and phonemizer come with the site, voices from Hugging Face, one per language, each with a licence that allows the use.
 - Voices download by themselves on Wi-Fi or a cable, and with one tap where the browser cannot tell.
 - `spokenRange` is filled by every voice.

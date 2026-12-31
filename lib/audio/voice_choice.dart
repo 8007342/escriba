@@ -82,18 +82,18 @@ VoiceQuality voiceQuality(BrowserVoice v) {
 }
 
 /// The best of [voices] for [locales]; null when none may read them.
-/// [skip]: ids of voices that failed. [server]: also voices that send the
-/// text away.
-BrowserVoice? chooseVoice(List<BrowserVoice> voices, List<String> locales, {Set<String> skip = const {}, bool server = false}) {
+/// [skip]: ids of voices that failed. [online]: also voices that speak on a
+/// server, each of them after every voice on the device.
+BrowserVoice? chooseVoice(List<BrowserVoice> voices, List<String> locales, {Set<String> skip = const {}, bool online = false}) {
   BrowserVoice? best;
   var bestScore = 1 << 30;
   for (final v in voices) {
-    if (skip.contains(v.id) || (!v.local && !server)) continue;
+    if (skip.contains(v.id) || (!v.local && !online)) continue;
     final rank = regionRank(v.lang, locales);
     final quality = voiceQuality(v);
     if (rank == null || quality == VoiceQuality.never) continue;
     final score =
-        (quality == VoiceQuality.poor ? 100000 : 0) + rank * 1000 + quality.index * 10 + (v.local ? 0 : 5) + (v.isDefault ? 0 : 1);
+        (v.local ? 0 : 1000000) + (quality == VoiceQuality.poor ? 100000 : 0) + rank * 1000 + quality.index * 10 + (v.isDefault ? 0 : 1);
     if (score < bestScore) {
       bestScore = score;
       best = v;

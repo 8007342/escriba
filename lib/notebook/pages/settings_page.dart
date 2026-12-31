@@ -9,6 +9,7 @@ import 'settings/drive_draft.dart' as drive_draft;
 import 'settings/latin_words.dart' as latin_words;
 import 'settings/scribble_beta.dart' as scribble_beta;
 import 'settings/shine.dart' as shine;
+import 'settings/voice_note.dart' as voice_note;
 import 'signature.dart';
 
 /// Settings as notebook interactions: ticks, a scribbled "recalibrate",
@@ -123,6 +124,7 @@ class _SettingsPageState extends State<SettingsPage> {
             const PencilLine('everything stays on this device')
           else
             PencilLine(vm.storageNote!, key: const Key('storage-note'), margin: const MarginNote('not saved!')),
+          ...voice_note.rows(context, vm),
           CheckLine(
             key: const Key('setting-local-adapt'),
             boxKey: const Key('setting-local-adapt-box'),

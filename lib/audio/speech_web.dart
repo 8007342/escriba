@@ -148,7 +148,15 @@ class WebSpeechService implements SpeechService {
   WebSpeechService() {
     try {
       if (_WindowSynth.find() case final s?) {
-        _browser = BrowserSpeech(s, _tracker, cutter: _segmenter());
+        _browser = BrowserSpeech(
+          s,
+          _tracker,
+          cutter: _segmenter(),
+          online: () {
+            final nav = _object(_window, 'navigator')!;
+            return !nav.has('onLine') || _flag(nav, 'onLine');
+          },
+        );
         // Asking makes the browser load them.
         _loaded = s.voices.isNotEmpty;
       }

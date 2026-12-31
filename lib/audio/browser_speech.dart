@@ -47,15 +47,16 @@ abstract class BrowserSynth {
 enum _Said { done, dropped, failed, blocked, over }
 
 class BrowserSpeech {
-  BrowserSpeech(this.synth, this.tracker, {this.cutter, this.serverVoices = false});
+  BrowserSpeech(this.synth, this.tracker, {this.cutter, this.online});
 
   final BrowserSynth synth;
   final SpokenTracker tracker;
   final WordCutter? cutter;
 
-  /// Voices that are not local send the text to a server. Off: what the
-  /// learner reads and writes stays here.
-  final bool serverVoices;
+  /// Whether voices that speak on a server (Chrome's "Google", Edge's
+  /// "Online") may be used now, as the last choice. They are sent the text, so
+  /// only the app's own lessons may be spoken; null: never.
+  final bool Function()? online;
 
   /// WebKit drops a word spoken in the same moment as a cancel.
   static const afterCancel = Duration(milliseconds: 120);
@@ -105,15 +106,16 @@ class BrowserSpeech {
 
   bool get _busy => synth.speaking || synth.pending;
 
-  BrowserVoice? _choose(List<String> locales) => chooseVoice(synth.voices, locales, skip: _bad, server: serverVoices);
+  BrowserVoice? _choose(List<String> locales) =>
+      chooseVoice(synth.voices, locales, skip: _bad, online: online?.call() ?? false);
 
   /// Whether a voice here reads [locale].
   bool reads(String locale) => _choose([locale]) != null;
 
-  /// Whether a voice here reads [locale] so well that none need be fetched.
+  /// Whether a voice on the device reads [locale] so well that none need be fetched.
   bool readsWell(String locale) {
     final v = _choose([locale]);
-    return v != null && voiceQuality(v).index <= VoiceQuality.natural.index && regionRank(v.lang, [locale]) == 0;
+    return v != null && v.local && voiceQuality(v).index <= VoiceQuality.natural.index && regionRank(v.lang, [locale]) == 0;
   }
 
   Future<bool> speak(SpeechRequest request) async {
