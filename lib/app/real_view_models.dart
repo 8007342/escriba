@@ -13,6 +13,7 @@ import '../content/model.dart' as content;
 import '../learning/learning.dart' as learning;
 import 'adapters.dart' show worldWords;
 import 'practice_controller.dart';
+import 'rewards.dart';
 import 'script_info.dart';
 import 'services.dart';
 import 'view_models.dart';
@@ -459,9 +460,11 @@ class RealProgress extends _ServicesVm implements ProgressViewModel {
     ];
   }
 
-  /// Stub: `nf-ink-and-bling`.
   @override
-  List<BestQualityView> get bestQualities => const [];
+  List<BestQualityView> get bestQualities => switch (_tierScript) {
+    final t? => bestQualitiesOf(s.profile.settings[RewardKeys.thermo], t),
+    _ => const [],
+  };
 
   @override
   int get sessions => s.practiceDays.length;

@@ -1,5 +1,6 @@
 // Feedback tones on screen and the feedback line's fit at common sizes
 // (notepad-shell / practice-session "Immediate feedback" tones).
+import 'package:escriba/app/rewards.dart';
 import 'package:escriba/grading/grading_core.dart';
 import 'package:escriba/notebook_ui/notebook_ui.dart';
 import 'package:flutter/rendering.dart' show RenderParagraph;
@@ -20,6 +21,7 @@ void main() {
   setUpAll(() async {
     await loadUiFonts();
     await testCatalog();
+    await Rewards.loadPraise();
   });
 
   Future<void> check(WidgetTester tester, Size size, FakeGrader grader, {int ms = 120}) async {
@@ -80,11 +82,22 @@ void main() {
     expect(find.byKey(const Key('rate-up')), findsNothing);
   });
 
-  testWidgets('clean and beautiful: blue ✓ with a star and a blue note', (tester) async {
-    await check(tester, const Size(1920, 1080), FakeGrader(beauty: 0.9));
+  testWidgets('a woah: blue ✓ with a star, and the praise in blue across both lines', (tester) async {
+    await check(tester, const Size(1920, 1080), FakeGrader(even: 0.97));
     expect(mark(tester, 'verdict-correct').tone, FeedbackTone.excellent);
-    expect(noteColor(tester, 'lovely shape'), FeedbackInk.blue);
-    expect(find.textContaining('excellent!'), findsOneWidget);
+    final praise = find.byKey(const Key('praise-woah'));
+    expect(tester.widget<Text>(praise).style!.color, FeedbackInk.blue);
+    expect(find.textContaining('good!'), findsNothing);
+  });
+
+  testWidgets('good, with something to improve: the praise, and the amber note below it', (tester) async {
+    for (final size in const [Size(1180, 820), Size(390, 844)]) {
+      await check(tester, size, FakeGrader(even: 0.92, feedbackKeys: [FeedbackKeys.slant]));
+      expect(mark(tester, 'verdict-correct').tone, FeedbackTone.good);
+      final praise = find.byKey(const Key('praise-good')), note = find.byKey(const Key('feedback-note-0'));
+      expect(tester.widget<Text>(praise).style!.color, FeedbackInk.green);
+      expect(tester.getRect(note).center.dy, greaterThan(tester.getRect(praise).center.dy));
+    }
   });
 
   testWidgets('clean and legible: a green note', (tester) async {

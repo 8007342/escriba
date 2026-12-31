@@ -43,7 +43,11 @@ class FakeGrader {
     this.beauty,
     this.completeness = Completeness.plausible,
     this.highlight,
+    this.even,
   });
+
+  /// Every quality of legible attempts, and their mean (null: a plain hand).
+  double? even;
 
   /// Builds the error highlight from the graded strokes (null: none).
   InkHighlight Function(List<GradingStroke> strokes)? highlight;
@@ -92,7 +96,14 @@ class FakeGrader {
       scores: legible ? s : Stage0Scores.zero,
       feedbackKeys: feedbackKeys,
       quality: legible
-          ? const QualityResult(features: {}, scores: {'size': .8, 'slant': .6}, beauty: .7, feedbackKeys: [])
+          ? even == null
+                ? const QualityResult(features: {}, scores: {'size': .8, 'slant': .6}, beauty: .7, feedbackKeys: [])
+                : QualityResult(
+                    features: const {},
+                    scores: {for (final k in QualityFeature.all.take(6)) k: even!},
+                    beauty: even!,
+                    feedbackKeys: const [],
+                  )
           : null,
       beauty: legible ? beauty : null,
       highlight: highlight?.call(strokes) ?? InkHighlight.none,
