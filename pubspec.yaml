@@ -72,6 +72,7 @@ flutter:
     # nf-latin-letters: grading templates
     - assets/grading/
     # nf-opening: the cover
+    - assets/cover/
     # nf-scribbles: sentences, templates and art
     - assets/scribbles/
     # nf-pace-and-hands: Latin cursive fonts loaded on demand

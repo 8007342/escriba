@@ -2,14 +2,19 @@
   Escriba without a network.
 
   With a network nothing changes: every file is asked from the site first, so a
-  new release is there on the next start. Each answer is also kept, and used
-  when the site cannot be reached or takes longer than PATIENCE. After the first
-  start the page asks for the rest (precache.json, written by
+  new release is there on the next start; only the closed notebook's pictures
+  come from here first, and are refreshed for the start after. Each answer is
+  also kept, and used when the site cannot be reached or takes longer than
+  PATIENCE (the page itself: PAGE_PATIENCE). After the first start the page asks for the rest (precache.json, written by
   tool/pwa/precache.sh: path -> checksum), so every script works offline and
   only changed files are fetched again.
 */
 const CACHE = 'escriba-1';
 const PATIENCE = 4000;
+// The page itself is small, and until it is there nothing can be shown.
+const PAGE_PATIENCE = 1500;
+// The closed notebook's pictures, the first thing seen.
+const COVER = new URL('assets/assets/cover/', self.registration.scope).href;
 const LIST = new URL('precache.json', self.registration.scope).href;
 let slowUntil = 0;
 
@@ -35,13 +40,17 @@ async function answer(e) {
   const cache = await caches.open(CACHE);
   const page = req.mode === 'navigate';
   const kept = () => cache.match(page ? self.registration.scope : req.url);
-  if (Date.now() < slowUntil) {
+  const cover = req.url.startsWith(COVER);
+  if (Date.now() < slowUntil || cover) {
     const hit = await kept();
-    if (hit) return hit;
+    if (hit) {
+      if (cover) e.waitUntil(fetch(req).then((res) => keep(cache, req, res)).catch(() => {}));
+      return hit;
+    }
   }
   const net = fetch(req).then((res) => keep(cache, req, res));
   e.waitUntil(net.catch(() => {}));
-  const late = new Promise((ok) => setTimeout(ok, PATIENCE));
+  const late = new Promise((ok) => setTimeout(ok, page ? PAGE_PATIENCE : PATIENCE));
   let res;
   try {
     res = await Promise.race([net, late]);

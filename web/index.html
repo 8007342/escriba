@@ -56,14 +56,464 @@
       user-select: none;
       -webkit-touch-callout: none;
       -webkit-tap-highlight-color: transparent;
-      background: #6B4423;
+      background: #8B5A2B;
     }
     flutter-view, flt-glass-pane, canvas {
       touch-action: none;
     }
+    /*
+      The closed notebook (script below): the first thing seen, before and
+      while Flutter loads. Nothing here waits for anything.
+    */
+    #cover { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 10; overflow: hidden; pointer-events: none; background: #8B5A2B; }
+    #cover.gone { opacity: 0; transition: opacity 180ms linear; }
+    #cover > * { position: absolute; left: 0; top: 0; }
+    #cover svg { width: 100%; height: 100%; opacity: 0; }
+    #cover.shown svg { opacity: 1; }
+    #cover.fade svg { transition: opacity 120ms linear; }
+    #cover .low { background-size: 100% 100%; }
+    #cover .drawn, #cover .soft, #cover .rest { opacity: 0; }
+    #cover .line, #cover .gill, #cover .pen { stroke-dasharray: 1 2; stroke-dashoffset: 1.02; }
+    #cover.draw .line { animation: cover-pen 1500ms 300ms ease-in-out forwards; }
+    #cover.draw .gill { animation: cover-pen 500ms 1500ms ease-out forwards; }
+    #cover.draw .face { animation: cover-in 200ms 1900ms linear forwards; }
+    #cover.draw .pen { animation: cover-pen 300ms 2100ms ease-out forwards; }
+    #cover.draw .body { animation: cover-in 300ms 2200ms linear forwards; }
+    #cover.whole .rest { opacity: 1; transition: opacity 150ms linear; }
+    #cover .glint { overflow: hidden; opacity: 0; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
+    #cover .glint i { position: absolute; top: -20%; left: -40%; width: 18%; height: 140%;
+      background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.3), rgba(255,255,255,0)); transform: rotate(20deg); }
+    #cover.draw .glint { animation: cover-show 700ms 2500ms linear; }
+    #cover.draw .glint i { animation: cover-glint 700ms 2500ms ease-in-out both; }
+    @keyframes cover-pen { from { stroke-dashoffset: 1.02; } to { stroke-dashoffset: 0; } }
+    @keyframes cover-in { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes cover-show { from { opacity: 1; } to { opacity: 1; } }
+    @keyframes cover-glint { from { left: -40%; } to { left: 120%; } }
+    @font-face { font-family: Kalam; src: url('assets/assets/fonts/ui/Kalam-Regular.ttf') format('truetype'); font-display: swap; }
+    #cover .slip { box-sizing: border-box; width: 236px; min-height: 58px; padding: 7px 16px 0; text-align: center; transform: rotate(-1.6deg);
+      font: 17px/22px Kalam, cursive; color: #5E636B; background: repeating-linear-gradient(#FFFEFB 0 21px, #D5E4F0 21px 22px) 0 7px;
+      background-color: #FFFEFB; box-shadow: 1px 3px 7px rgba(0,0,0,.45);
+      clip-path: polygon(0 4%, 6% 0, 13% 5%, 22% 1%, 31% 6%, 42% 2%, 53% 5%, 64% 0, 74% 5%, 85% 1%, 93% 5%, 100% 2%, 100% 100%, 0 100%); }
   </style>
+  <!--
+    All of the closed notebook comes before <body>: a page that is still
+    arriving is painted as far as it has come, and must not be seen as a bare
+    desk.
+  -->
+  <template id="cover-page"><div id="cover">
+    <canvas class="desk"></canvas>
+    <div class="low"></div>
+    <svg xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <mask id="cover-strokes" maskUnits="userSpaceOnUse">
+          <svg class="art" viewBox="-50 0 1080 900" preserveAspectRatio="none">
+            <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+              <path class="line" pathLength="1" stroke-width="22" d="M744.8 643c0 0-2.9 11.3-4.3 16.9c-1.5 5.8-2.9 11.6-4.6 17.4c-1.7 5.7-3.5 11.4-5.5 17c-2.1 5.6-4.3 11.1-6.7 16.5c-2.5 5.4-5.1 10.8-8 16c-3 5.1-6.1 10.2-9.6 15.1c-3.4 4.8-7.1 9.5-11.2 13.9c-4.1 4.3-8.5 8.4-13.2 12c-4.7 3.7-9.8 6.9-15.1 9.7c-5.3 2.7-10.9 5-16.6 6.7c-5.7 1.6-11.7 2.8-17.6 3.2c-5.9 .4-12 .1-17.9-.7c-5.9-.8-11.8-2.4-17.4-4.4c-5.6-1.9-11.2-4.4-16.5-7.1c-5.3-2.7-10.5-5.8-15.4-9.1c-5-3.4-9.8-7-14.4-10.8c-4.6-3.9-9-7.9-13.2-12.2c-4.3-4.3-8.4-8.7-12.1-13.4c-3.6-4.7-7.7-9.4-9.9-14.9c-2.1-5.2-4.1-11.7-3.1-17c1-5.3 5-10.8 8.8-14.9c4-4.2 9.9-6.6 14.9-9.8c2.9-1.9 6-3.7 8.9-5.6c1.6-1.2 3.2-2.3 4.8-3.5c1.6-1.2 3.1-2.5 4.6-3.8c1.5-1.4 3-2.7 4.5-4c1.4-1.4 2.8-2.8 4.2-4.2c1.4-1.4 2.8-2.9 4.1-4.4c1.4-1.5 2.7-2.9 4-4.5c1.3-1.5 2.6-3 3.8-4.5c1.3-1.6 2.5-3.2 3.8-4.7c1.2-1.6 2.4-3.2 3.6-4.8c1.3-1.6 2.4-3.2 3.6-4.8c1.3-1.5 2.4-3.2 3.8-4.6c1.3-1.4 2.7-2.8 4.3-3.8c1.6-1 3.4-1.8 5.2-2.3c1.8-.5 3.8-.7 5.7-.8c2-.2 4-.1 6-.2c2-.1 4 0 5.9-.2c1.8-.2 3.8-.3 5.3-1.2c1.4-.8 3.3-2.5 3.5-4c.2-1.4-1.1-3.5-2.2-4.6c-1.2-1.1-3.1-1.5-4.7-2.1c-1.6-.7-3.8-.6-4.9-1.7c-1-.9-1.9-2.8-1.8-4.1c.2-1.6 3-2.9 4.6-4.1c1.6-1.2 3.3-2.1 5-3.2c1.6-1.1 3.3-2 4.8-3.3c1.3-1.1 3-2.3 3.6-3.8c.7-1.5 1-3.9 .3-5.2c-.7-1.2-3.1-2.1-4.7-2.3c-1.7-.2-3.6 .7-5.2 1.2c-1.9 .6-3.6 1.6-5.4 2.4c-1.8 .7-3.5 1.7-5.4 2.3c-1.8 .6-4.4 2-5.6 1.2c-1-.7-1.6-3-1.6-4.5c0-1.7 1.2-3.4 1.9-5.1c.8-1.8 1.8-3.5 2.6-5.3c.7-1.8 1.7-3.5 2.1-5.4c.3-1.6 .8-3.5 .2-4.9c-.5-1.4-2.2-3.1-3.5-3.4c-1.5-.4-3.8 .9-5.3 1.9c-1.4 1-2.5 2.8-3.6 4.3c-1.2 1.6-2.1 3.3-3.2 4.9c-1.1 1.6-2 3.4-3.3 4.8c-1.2 1.2-2.9 3.3-4.2 3.1c-1.3-.1-2.6-2.5-3.4-4.1c-.9-1.5-.8-3.6-1.6-5.1c-.9-1.7-2.1-4-3.7-4.6c-1.3-.4-3.6 .1-4.8 .9c-1.5 1-2 3.6-2.5 5.6c-.5 1.8-.4 3.8-.5 5.7c-.1 2 0 4-.1 6c-.2 2-.2 4-.6 5.9c-.4 1.8-.9 3.7-1.8 5.4c-.8 1.7-2.1 3.2-3.3 4.7c-1.3 1.4-2.9 2.7-4.3 4c-1.5 1.4-3 2.6-4.5 4c-1.5 1.3-3 2.7-4.4 4c-1.5 1.4-3 2.7-4.5 4.1c-1.5 1.3-2.9 2.6-4.5 3.9c-1.5 1.3-3 2.6-4.6 3.9c-1.5 1.2-3.1 2.4-4.7 3.6c-1.7 1.1-3.3 2.3-5 3.3c-1.7 1-3.5 1.9-5.3 2.6c-1.8 .8-3.7 1.3-5.6 1.7c-1.9 .3-3.9 .4-5.9 .3c-5.7-.3-11.7-2.8-16.4-6c-4.8-3.1-8.9-8.1-12-13c-3.2-4.9-5.1-10.8-6.7-16.5c-1.7-5.7-2.3-11.8-3.4-17.6c-1.1-5.9-2.1-11.9-3.2-17.8c-1.1-5.8-2.3-11.7-3.5-17.6c-1.2-5.9-3-11.7-3.6-17.6c-.7-5.9-1.8-12.2-.4-17.8c1.3-5.4 4.3-11.2 8.2-15.2c3.9-4.1 10-6.4 15.3-9c5.3-2.6 11.2-4.1 16.6-6.7c1.8-.8 3.6-1.7 5.4-2.6c1.7-.9 3.5-1.9 5.2-3c1.7-1 3.3-2.1 5-3.2c1.6-1.1 3.3-2.3 4.9-3.4c1.6-1.2 3.2-2.4 4.8-3.6c1.6-1.3 3.1-2.5 4.6-3.8c1.6-1.3 3.1-2.5 4.6-3.8c1.5-1.3 3-2.7 4.5-4c1.5-1.4 2.9-2.7 4.4-4.1c1.5-1.3 2.9-2.7 4.4-4.1c1.4-1.4 2.8-2.8 4.3-4.2c1.4-1.3 2.8-2.8 4.4-4c1.5-1.1 3.1-2.3 4.8-3.1c1.7-.8 3.6-1.4 5.5-1.7c1.9-.4 3.9-.4 5.9-.4c2 0 4 .2 5.9 .2c2 .1 4 .3 6 .2c1.8-.1 3.8 0 5.4-.7c1.5-.8 3.5-2.2 3.9-3.7c.3-1.4-.7-3.6-1.7-4.8c-1.1-1.2-3-1.8-4.5-2.5c-1.6-.7-3.8-.8-4.9-1.9c-.9-1-1.9-2.9-1.8-4.1c.2-1.7 3-2.8 4.7-3.9c1.6-1.1 3.4-1.9 5.1-2.9c1.7-1 3.5-1.8 5.1-3c1.4-1 3.2-2.1 3.9-3.6c.8-1.4 1.4-3.8 .8-5.1c-.6-1.3-2.8-2.4-4.4-2.7c-1.6-.4-3.5 .3-5.3 .7c-1.9 .5-3.6 1.3-5.5 2c-1.8 .7-3.6 1.6-5.5 2.1c-1.9 .5-4.6 1.8-5.8 .9c-.9-.7-1.5-2.9-1.5-4.4c0-1.6 1.4-3.3 2.2-4.9c.9-1.8 1.9-3.4 2.8-5.2c.9-1.7 2-3.4 2.5-5.2c.5-1.6 1.1-3.5 .7-5c-.4-1.4-1.9-3.3-3.2-3.7c-1.5-.6-3.8 .5-5.4 1.4c-1.5 .9-2.7 2.6-3.9 4c-1.2 1.5-2.3 3.2-3.5 4.8c-1.2 1.5-2.2 3.2-3.6 4.5c-1.3 1.2-3.1 3.3-4.4 3.1c-1.2-.2-2.5-2.6-3.2-4.1c-.8-1.6-.6-3.6-1.3-5.2c-.7-1.8-1.7-4.3-3.3-4.9c-1.3-.6-3.6-.4-4.8 .3c-1.6 .9-2.4 3.5-3 5.4c-.6 1.8-.6 3.8-.8 5.7c-.3 2-.3 4-.5 5.9c-.2 2-.4 4-.8 5.9c-.5 1.8-1 3.7-1.9 5.4c-.9 1.6-2.2 3.1-3.5 4.4c-1.4 1.4-3.1 2.5-4.7 3.6c-1.6 1.2-3.3 2.2-4.9 3.3c-1.7 1.1-3.4 2.2-5 3.4c-1.7 1.1-3.3 2.2-5 3.3c-1.7 1.1-3.4 2.1-5.1 3.2c-1.7 1.1-3.4 2.1-5.1 3.1c-1.7 1-3.4 2-5.2 2.9c-1.8 1-3.6 1.9-5.4 2.7c-1.8 .8-3.6 1.6-5.5 2.3c-1.9 .6-3.8 1.2-5.7 1.7c-5.8 1.3-11.9 1.6-17.8 1.1c-5.8-.6-11.8-2.3-17.3-4.4c-5.6-2.1-10.9-5.1-15.9-8.3c-5-3.3-9.7-7.1-14.1-11.1c-4.4-4-8.6-8.4-12.5-13c-3.8-4.5-7.4-9.4-10.7-14.4c-3.3-5-6.6-10-9.1-15.4c-2.5-5.4-4.6-11.2-5.8-16.9c-1.3-5.8-1.6-11.9-1.5-17.9c0-6 1-11.9 1.7-17.9c.7-5.9 2-11.8 2.7-17.8c.7-5.9 1.6-11.9 1.6-17.9c0-5.9-.4-12-1.5-17.8c-1.2-5.9-3.1-11.6-5.5-17.1c-2.3-5.5-5.3-10.8-8.6-15.8c-3.3-4.9-6.9-9.8-11.2-14c-4.2-4.1-9-7.9-14.1-10.9c-5.1-3-10.8-5.3-16.5-7c-5.7-1.7-11.7-2.6-17.7-3.1c-5.9-.5-12-.4-17.9-.1c-6 .4-12 1.2-17.9 2.3c-5.8 1.1-11.7 2.5-17.4 4.2c-5.8 1.7-11.5 3.8-17 6.1c-5.5 2.3-10.9 4.9-16.2 7.7c-5.3 2.8-10.4 6-15.4 9.3c-5 3.3-9.8 6.9-14.5 10.7c-4.6 3.8-9 7.9-13.2 12.2c-4.2 4.2-8.2 8.7-11.9 13.4c-3.8 4.7-7.3 9.6-10.5 14.7c-3.1 5-6.1 10.3-8.5 15.8c-2.5 5.4-4.7 11.1-6.1 16.9c-1.4 5.7-2.3 11.8-2.3 17.7c-.1 5.9 .7 12 2.1 17.8c1.4 5.7 3.8 11.4 6.5 16.7c2.6 5.3 5.9 10.4 9.6 15.2c3.6 4.7 7.6 9.3 12.1 13.2c4.4 3.9 9.4 7.4 14.6 10.3c5.2 2.9 10.9 5 16.5 7.1c5.6 2.1 11.4 3.6 17.1 5.6c5.7 1.9 11.5 3.6 16.9 6.1c5.4 2.5 11.1 5.2 15.4 9.1c4.2 3.8 8.4 8.9 10.3 14.1c1.8 5.3 1.8 11.9 .8 17.5c-1.1 5.6-4.3 11.2-7.5 16.1c-3.2 4.9-7.8 9-11.9 13.3c-4.2 4.3-9 8-12.9 12.6c-3.5 4.1-6.8 8.5-9.6 13.2c-1 1.7-2 3.5-2.9 5.2c-.9 1.8-1.7 3.6-2.5 5.5c-.8 1.8-1.5 3.6-2.2 5.5c-.7 1.9-1.4 3.7-2.1 5.6c-.6 1.9-1.2 3.8-1.8 5.7c-.5 2-1.1 3.9-1.6 5.8c-.5 1.9-1 3.9-1.5 5.8c-.5 1.9-.9 3.9-1.4 5.8c-.4 2-.8 3.9-1.3 5.9c-.4 1.9-.7 3.9-1.1 5.9c-.5 1.9-.8 3.9-1.3 5.8c-.6 1.8-1.1 3.8-2 5.5c-.9 1.6-2 3.2-3.3 4.6c-1.3 1.4-2.9 2.6-4.5 3.7c-1.6 1.2-3.4 2.1-5.1 3.1c-1.7 1-3.5 1.9-5.1 3c-1.6 1.1-3.4 2-4.5 3.4c-1.2 1.4-2.7 3.6-2.4 5.2c.2 1.3 1.8 3.1 3 3.8c1.7 .9 4.2 .2 6.3 0c1.7-.2 3.5-1.4 5.1-1.1c1.4 .4 3.3 1.4 3.8 2.5c.7 1.5-1 4-1.8 5.8c-.8 1.8-1.9 3.5-2.8 5.2c-.9 1.8-2 3.4-2.6 5.3c-.7 1.6-1.6 3.4-1.4 5.1c.1 1.6 .9 4 2.1 4.8c1.2 .7 3.6 .5 5.2-.1c1.5-.6 2.8-2.2 4-3.5c1.3-1.4 2.4-3.1 3.6-4.6c1.1-1.6 2.2-3.3 3.4-4.8c1.1-1.2 2.2-3.2 3.6-3.5c1.2-.2 3.2 .5 4.1 1.4c1 1 .8 3.3 1.1 4.9c.3 2 .3 3.9 .4 5.9c.2 1.9 .2 3.9 .6 5.8c.4 1.7 .6 3.8 1.7 5c1 1.3 3 2.7 4.4 2.6c1.5-.1 3.3-1.8 4.2-3.1c1-1.4 1.2-3.4 1.5-5.2c.3-1.9 .3-3.9 .5-5.9c.1-1.9 .1-3.9 .4-5.8c.3-1.7 .1-3.9 1.2-4.9c.9-.9 2.9-1.4 4.2-1.3c1.8 .3 3 3 4.7 4.3c1.3 1 2.6 2.5 4.2 2.9c1.5 .3 3.9 .1 4.9-.8c1.2-1 1.5-3.5 1.4-5.3c0-1.7-1-3.5-1.7-5.2c-.7-1.8-1.8-3.5-2.7-5.3c-.9-1.7-1.9-3.5-2.7-5.3c-.8-1.7-1.7-3.6-2.1-5.4c-.4-1.9-.6-3.8-.4-5.7c.1-1.9 .7-3.7 1.2-5.6c.6-1.9 1.4-3.7 2.2-5.5c.7-1.9 1.5-3.7 2.2-5.6c.7-1.8 1.5-3.7 2.2-5.6c.8-1.8 1.5-3.7 2.3-5.5c.8-1.8 1.6-3.7 2.4-5.5c.8-1.8 1.7-3.6 2.6-5.4c.9-1.8 1.8-3.5 2.9-5.2c1-1.7 2.1-3.4 3.3-5c1.2-1.5 2.5-3 4-4.3c1.5-1.2 3.1-2.4 4.8-3.3c5-2.6 11.8-3.2 17-2c5.3 1.3 10.6 5.5 14.4 9.6c4 4.3 6.3 10.2 8.7 15.6c2.5 5.4 4.1 11.3 6.2 16.9c2 5.6 4.1 11.3 6.2 16.9c2.1 5.6 4.5 11.1 6.5 16.7c2 5.7 4.4 11.3 5.5 17.1c1 5.8 1.7 12 .9 17.8c-.8 5.7-3 11.6-5.8 16.8c-2.8 5.1-7.1 9.5-11.1 13.9c-4 4.4-8.9 8-13 12.4c-4 4.4-8.1 8.9-11.4 13.8c-3.2 5-5.9 10.5-8 16c-.7 1.9-1.3 3.8-1.9 5.7c-.5 1.9-1 3.8-1.5 5.8c-.4 1.9-.9 3.8-1.3 5.8c-.4 1.9-.7 3.9-1 5.9c-.3 2-.6 3.9-.8 5.9c-.3 2-.5 4-.7 6c-.2 2-.3 3.9-.5 5.9c-.1 2-.2 4-.3 6c-.1 2-.2 4-.3 6c0 2-.1 4-.2 6c-.1 2-.1 4-.3 5.9c-.3 1.9-.6 3.9-1.3 5.6c-.7 1.8-1.8 3.4-2.9 4.9c-1.2 1.5-2.8 2.8-4.2 4c-1.6 1.3-3.2 2.4-4.8 3.6c-1.6 1.2-3.3 2.2-4.7 3.5c-1.4 1.3-3 2.5-3.8 4c-.7 1.5-1.3 4-.6 5.3c.6 1.3 2.8 2.3 4.3 2.6c1.6 .3 3.5-.5 5.1-.9c1.7-.4 3.4-1.7 5-1.5c1.4 .2 3.3 1.2 3.9 2.2c.8 1.5-.7 4.1-1.3 6c-.6 1.9-1.5 3.7-2.2 5.5c-.8 1.8-1.7 3.6-2.2 5.5c-.4 1.7-1.1 3.6-.8 5.2c.4 1.6 1.4 3.8 2.7 4.4c1.3 .7 3.7 .1 5.2-.7c1.5-.8 2.5-2.5 3.6-3.9c1.2-1.5 2.1-3.3 3.1-5c1-1.7 1.8-3.5 3-5c1.1-1.6 2.5-4.3 4-4.3c1.2 0 3 1.5 3.8 2.6c1 1.4 1 3.5 1.4 5.3c.4 1.9 .6 3.9 1 5.8c.4 1.9 .6 3.9 1.3 5.6c.7 1.5 1.4 3.4 2.6 4.3c1.2 .8 3.6 1.3 4.9 .8c1.4-.5 2.6-2.8 3.2-4.5c.6-1.7 .5-3.7 .5-5.6c.1-1.9-.1-3.9-.1-5.9c-.1-1.9-.4-3.9-.1-5.8c.3-1.7 .5-4.4 1.6-5c1.1-.6 3.6 .5 5.1 1.3c1.6 .7 2.7 2.4 4.3 3.3c1.7 .9 3.9 2.1 5.6 1.7c1.3-.4 3-2.1 3.5-3.4c.7-1.7-.4-4.1-1.1-6c-.6-1.8-1.9-3.4-2.9-5c-1-1.7-2.2-3.3-3.3-5c-1-1.7-2.1-3.3-2.9-5.1c-.8-1.8-1.4-3.6-1.7-5.5c-.3-1.9-.2-3.8 0-5.7c.2-2 .7-3.9 1.1-5.8c.5-2 1-3.9 1.4-5.8c.5-2 .9-3.9 1.3-5.9c.4-1.9 .8-3.9 1.3-5.8c.4-2 .9-3.9 1.3-5.9c.5-1.9 1-3.9 1.5-5.8c.6-1.9 1.1-3.8 1.8-5.7c.6-1.9 1.3-3.8 2-5.6c.8-1.9 1.6-3.7 2.6-5.4c1-1.7 2-3.4 3.3-5c1.2-1.5 2.5-3 3.9-4.3c4.3-4 9.9-7.2 15.4-8.8c5.4-1.6 11.9-2 17.5-.9c5.6 1.2 11.2 4.4 15.8 7.8c4.7 3.5 8.4 8.5 12.1 13.2c3.7 4.6 6.7 9.9 10.1 14.8c3.4 4.9 6.8 9.9 10.4 14.7c3.5 4.8 7.1 9.6 10.8 14.4c3.7 4.7 7.5 9.3 11.4 13.9c3.9 4.5 8 9 12.1 13.3c4.1 4.3 8.4 8.6 12.8 12.6c4.4 4.1 8.9 8.1 13.6 11.8c4.6 3.8 9.4 7.5 14.3 10.9c4.9 3.4 10 6.7 15.1 9.7c5.2 3.1 10.5 6 15.9 8.6c5.3 2.6 10.8 5.1 16.4 7.2c5.6 2.2 11.3 4.2 17 5.8c5.8 1.7 11.6 3.1 17.5 4.2c5.9 1.1 11.8 1.9 17.8 2.4c5.9 .5 12 .7 17.9 .5c6-.2 12-.7 17.9-1.6c5.9-.9 11.8-2.2 17.6-3.8c5.7-1.6 11.4-3.5 16.9-5.8c5.5-2.3 10.9-5 16.1-7.9c5.2-3 10.3-6.2 15.1-9.8c4.8-3.5 9.4-7.4 13.8-11.5c4.3-4 8.5-8.4 12.3-13c3.8-4.6 7.4-9.4 10.7-14.4c3.3-5 6.2-10.2 8.9-15.5c2.7-5.4 5-10.9 7.1-16.5c2.1-5.6 3.8-11.3 5.3-17c1.6-5.8 2.8-11.7 3.8-17.5c1-5.9 1.8-11.8 2.4-17.8c.5-5.9 .9-11.8 1.1-17.7c.2-8-.2-23.9-.2-23.9"/>
+              <g stroke-width="124"><path class="gill" pathLength="1" d="M330.7 192.5c0 0 3.1-14.5 5-21.7c1.9-7.1 4-14.3 6.4-21.3c2.5-6.9 5.2-13.9 8.2-20.6c2.4-5.4 5.1-10.7 7.9-15.9c3.6-6.5 7.5-12.8 11.8-18.9c3.4-4.8 7-9.5 10.8-14.1c3.8-4.5 7.9-8.9 12.1-13c4.2-4.1 13.3-11.8 13.3-11.8"/><path class="gill" pathLength="1" d="M371.2 221.4c0 0 12.5-11.3 19-16.6c6.5-5.4 13.1-10.6 20-15.6c6.8-4.9 13.8-9.6 20.9-14c5.8-3.5 11.7-6.9 17.6-10c7.5-3.9 15.1-7.5 22.9-10.8c6.2-2.5 12.6-4.9 19-7c6.4-2 12.9-3.9 19.4-5.5c6.6-1.5 19.9-3.8 19.9-3.8"/><path class="gill" pathLength="1" d="M387.3 267.9c0 0 14.5-1.5 21.8-2c7.3-.5 14.6-.9 22-1.1c7.3-.2 14.6-.2 21.9 .1c5.8 .2 11.7 .5 17.5 1c7.3 .7 14.6 1.5 21.8 2.7c5.8 .9 11.5 2 17.3 3.2c5.7 1.3 11.4 2.7 17 4.3c5.6 1.6 16.7 5.3 16.7 5.3"/><path class="gill" pathLength="1" d="M142.4 310.1c0 0-14.4-3.5-21.6-5c-7.3-1.4-14.6-2.6-22-3.5c-7.3-.9-14.7-1.5-22.1-1.7c-5.9-.2-11.9-.1-17.8 .2c-7.4 .3-14.8 1.1-22.1 2.2c-5.8 1-11.6 2.1-17.4 3.6c-5.7 1.4-11.4 3.2-17 5.2c-5.6 1.9-16.4 6.7-16.4 6.7"/><path class="gill" pathLength="1" d="M150.7 359.2c0 0-15.6 6.3-23.3 9.8c-7.6 3.5-15.3 7.2-22.7 11.1c-7.4 4-14.7 8.2-21.8 12.8c-5.7 3.6-11.3 7.4-16.7 11.4c-6.8 4.9-13.4 10.2-19.7 15.8c-5 4.5-9.9 9.2-14.6 14c-4.7 4.8-9.2 9.9-13.5 15.1c-4.2 5.2-12.1 16.1-12.1 16.1"/><path class="gill" pathLength="1" d="M185.5 394.1c0 0-7.8 12.4-11.4 18.7c-3.7 6.4-7.3 12.7-10.6 19.2c-3.4 6.5-6.6 13.1-9.6 19.8c-2.3 5.3-4.6 10.8-6.7 16.2c-2.6 6.8-5 13.8-7.2 20.7c-1.7 5.6-3.2 11.3-4.6 17c-1.4 5.7-2.6 11.4-3.7 17.1c-1 5.8-2.5 17.4-2.5 17.4"/></g>
+              <ellipse class="face drawn" cx="246" cy="268" rx="88" ry="62" fill="#fff" stroke="none"/>
+              <path class="pen" pathLength="1" stroke-width="76" stroke-linecap="butt" d="M751 695L992 204"/>
+            </g>
+            <rect class="body soft" x="-50" width="1080" height="900" fill="#fff"/>
+            <rect class="rest" x="-50" width="1080" height="900" fill="#fff"/>
+          </svg>
+        </mask>
+      </defs>
+      <image class="leather" preserveAspectRatio="none"/>
+      <g class="press" mask="url(#cover-strokes)"><image preserveAspectRatio="none"/><image preserveAspectRatio="none" opacity=".4"/></g>
+    </svg>
+    <div class="glint"><i></i></div>
+    <canvas class="coils"></canvas>
+    <div class="slip" role="status" hidden></div>
+  </div></template>
+  <script>
+    /*
+      Nobody may be locked out behind the cover: an app that does not know it
+      (an older one, kept by the browser or by sw.js) never calls up(), and
+      gets the screen shortly after its first frame. On its own, so that it
+      holds even if the script below cannot be read.
+    */
+    window.addEventListener('flutter-first-frame', function () {
+      setTimeout(function () {
+        var c = document.getElementById('cover'), p = window.__escribaCover;
+        if (c && !(p && p.isUp)) c.parentNode.removeChild(c);
+      }, 1500);
+    });
+  </script>
+  <script>
+    /*
+      The closed notebook on the desk, exactly where and as
+      lib/notebook/opening/closed_cover.dart draws it: NotebookLayout,
+      WoodPainter, CoverPainter's shadow and SpiralPainter, once more. Change
+      one, change the other. The app takes over through window.__escribaCover
+      (lib/notebook/opening/cover_page_web.dart).
+
+      Whatever fails in here only takes the picture away: the app starts
+      without it.
+    */
+    window.__coverStart = function () {
+      document.body.appendChild(document.importNode(document.getElementById('cover-page').content, true));
+      var box = document.getElementById('cover');
+      var gone = false, isUp = false, shownAt = 0, left = false, kept = {}, rect = null, timers = [];
+      function drop() {
+        if (gone) return;
+        gone = true;
+        timers.forEach(clearTimeout);
+        if (box.parentNode) box.parentNode.removeChild(box);
+      }
+      function later(ms, f) { timers.push(setTimeout(f, ms)); }
+      try {
+        var $ = function (s) { return box.querySelector(s); };
+        var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        try {
+          var saved = JSON.parse(localStorage.getItem('escriba.cover')) || {};
+          left = saved.left === true;
+          kept = saved.at || {};
+        } catch (_) {}
+
+        var ART = {
+          wide: { w: 976, h: 1380, art: [181, 344, 710, 592], low: 'data:image/webp;base64,UklGRp4IAABXRUJQVlA4WAoAAAAQAAAAxwAAGgEAQUxQSDQEAAANsGPbtusKyj7mvifpl/dVWcUOMnIXMWhBhdUMiD0tgL7YkBBCyLyL3Jf0rjl4D2t8ooiYAOnFz3zqVa0+a8nTQq6KDB+jXON+vd9uCmmMOfpcmsNOz13CM5vJ2rgPad1+//sVHlt65OXZPUL9WNF8TUXL2Y9+u10fr/dr5em0u1eZT2uWoVmrZG4eafqLtRQqMw9L78tqzaqxasw5Z2VsTbPCJGm5ZuhX3/zOIb392SXJW5jrr5okZZqU+3k/nSQpM7KFy7P0N+eekp8eHlx/Z9tckockRdva6XS+nLeTlf7cTAr9xTA3/Z3mkkx/ubnMwyzdMiLC9Odh+osuhfTqR3/0hV8//zn9i5v+nc30H/rFD179/KfF8IOffRzC8x97FYJedwobhjYDggmjYWgUfDkEu+8Q4tgoLKfQG4TEoBkQpgvikRTuTmEthzBGQughiOYUmijacgg+EoKVQVgmiJ4UVqMwzhhOGHYKq1GYyyGMkRCmMC6HkGUQNgx2bBA0A0KKYjiFNAq+HIKVQVh6arTeIMQMCBoJocogzNATY58BYS6HMIQxKNRyCHMkBC2ngHEdG4R6vEDI2wlCjISwOIjiXA6hRhiDOR3CkInh3AqChyAuUZwYKjFsFPYLhQuGZhTUG4QlilUGwUVxw3DCMDEcZRDGSAjHDAg3Ubwuh3CUQZguiDYDQsNwWg5hd0FMw7Acgs2A4CMhaAaENd0YVAiiGQUXRTMKLSkIQzmFsVOoZynoAcOJgjUKZRQmh6RQjYIMQxmEwtBnQKj7DmH95jkKjxcIPhJCW05BFCMoTKNQwhgYjMJKDI2CnSioUagyCFoOIUSxMCwMHB2DeoOwjg2C3U4QEkPMgOAY9pEQLmUQQhTXDAhTFH2jYDsFNwqVFO5O4XE5hKsoHk5hGIUpiguDOYXEEIbBMYhiGoWtUWg7hbVRMMOg/1etMgh9BoXeIKzHC4R5PUMQhnE7QbjNgHBfDmH2BiFnQGhlFEIUMcRGwS4U4lkK80zhSArXDUNSGBhMFGM5BPX2xNBGQjAO9x1CHBuE7A3ChsEwBIY+EsJVFLtTKFEMDoHBKeRG4YzhAcM5KbSgkE4hGgUthzBnQBgmiFYGIZZDyDIITRQTQ2AwDIVhOoUDw71R6MIwEsJcTsEE0ZJCBgU5ht4ojKTggriCQs2AEBhkgriCwtgozMQQFGo5BN13CscGIZZDKBfEnhSGnhpnGYTR2xODOPzkLUOwfvmN915F8OMffPd7HxqA9TUbX60PX7X/8dZPv/4g/far33/n9Qz3kKc0prt5RpVba+V2jPlnq/eqOcdUlWdYuqTMlrFGH6MiZj+63CNCFi713u+9VilbRu7nPbVUx9F7X3Pcfr+aSfKMdZTk5RnrPiPV+4q2Zdtdkrvk+2WLsBpjTIXWGJrmvVbdR43+ix+6BFZQOCBEBAAA0B8AnQEqyAAbAT7tdrRUKaelKKI1CikwHYlpQODsxv/Dy+bljQEbfQUoLl74ZmCAcN2Bi0vpc+I7T6hPV6OC9yX6YOxeNmSNtls6hWPBKQJ/GHo8LBp0CkCnnCzUovq06b5klFNFM1Ggqdp1iSHOHiZVVVVTI2Ex7iTBDKVq7lTEHx1K75G5LqMk1NLWImfZxW/x1sOm8Phd3eBQ6xZ7xp0CxyaBcB7C7hOnlTbDHCqwqBl00FZw542UFsLvAYlm2bkR3pbNuCiROboaLkBXDG60vnulGnafso+Sy+xtq66a3jXNqqpIM8Sw0sgPUeUd5/7kIqhFczEbyq/GSv4UtGSIM+PX4AAA2/mmb4TSX2tdbztuiQi/vszBocNfO8ffzOFyiCIFpujyaXWwuHfHFUyZYQctn1GrQDc8vqQK5b/g1ne8jaYAAqXzxSU6KjMgYJcL9k9F7RJGjG9oXPy+vuoZ14eQMVEPvJhILhsMj3Vqe3KDDMzup5dbvvlRTUlBr1bQGiL6gQ9Z6ytDv/Wuq7aaWyp1irdwqpvYZuYIJ5iN7AHkCJ9ymvrFal7T7AjQYT0a3JeyihFtndPKNRQj3faDj8Zp41vKWmSi8SMlXT10CV0ibLAQl9NWfrRlttHXNp+SuwZMaGtMZ08YjXgn8oOyNtIU4IE30w8B3/jGVezb6sH/cYR7nH0ztgYjXqq5AYWEy5wXayBs8qwkT9Jth3TOzrYQgaqcrlWTnbjtwLLwkRc/jGzIQZDYmSWcHehZcaKep4r2IFdbioXtDHH/44TYPnACJmf6jQEX9Q38snvYhgZIj33uI7O5s8Lk2z3kxb8krwl4ciJHlD2q1qE2ZV1gyJ1uVhFq3blXhKulcVLounNyV7MCL9ZrnJtW9fSepG4iIsv3uhCKiwT1XYxaivXhB2EuAJ/khVoz+XSJhL/WF/q9o3dtQRbEle+3tkJKq9uEpPHB34lCVh8IoWdXVfGGv3vwM5+VPffuNTppP8fnVnDUUEpP0WW9ZYJ8GSQe4GoypwEWaGraChL6zWnXfFfDcPbm6KLaGClZm0vpqI8/nb2X+VT/jk3RZD2SiyRxU6NsR37qQp3gqh3JYDI6y56aFRacohf2NHEY2eYOjPJuCgMReUfE+cJkdLRi6HoG97wfJluKNVeINurTDmUGG6KMfilSCdfePtWrrzxI11I4p6cWzGsnverX1n7QVVBFNK3hJGF4c+lEoNbJbmAbIWFnq5zCCpFewrzZkk05XFvFLIcheYGAEHjIpDXvwaSYtRIL3IPYPpG18N3aMT6nTum5USXcQ5GwfGUuaQ1A71NBc3SVfeNS0COt6H7ba/QCS6mxxEqUBPWt1BDlV2x7UedmUNx57ug8zyXkYM4cmGk0+32QA4RD0s+rBIi6tdmdHkfaD4nNSJmprm1k4CQd8wwhUyu5lmVsWg5f/PnjZHa5gAAA' },
+          tall: { w: 620, h: 1380, art: [143, 440, 432, 360], low: 'data:image/webp;base64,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' }
+        };
+        var clamp = function (v, a, b) { return Math.min(Math.max(v, a), b); };
+
+        // The cover [left, top, right, bottom] and the coils' [top, bottom].
+        function coverRect(w, h) {
+          var short = Math.min(w, h), pad = clamp(short * 0.012, 4, 12);
+          if (w >= h) {
+            var edge = clamp(short * 0.028, 14, 26), x = clamp(w * 0.01, 6, 16), y = clamp(h * 0.014, 6, 16);
+            var l = pad + x, r = w - pad - clamp(w * 0.085, 60, 132), t = edge + y, b = h - edge - y * 1.25;
+            return [l + (r - l) / 2, t - y, r + x, b + y * 1.25, t, b];
+          }
+          var tab = clamp(w * 0.05, 18, 30), fold = clamp(w * 0.008, 3, 7);
+          var top = tab + fold, bottom = h - tab - fold * 1.6;
+          return [pad + 18, top, w - pad - clamp(w * 0.065, 26, 52) + fold * 1.6, bottom + fold * 1.6, top, bottom];
+        }
+
+        // How far a shape is from another, 0 when they are the same.
+        var off = function (a, b) { return Math.max(a / b, b / a) - 1; };
+
+        function canvas(sel, w, h, dpr) {
+          var c = $(sel);
+          c.width = Math.ceil(w * dpr);
+          c.height = Math.ceil(h * dpr);
+          c.style.width = c.width / dpr + 'px';
+          c.style.height = c.height / dpr + 'px';
+          var g = c.getContext('2d');
+          g.scale(dpr, dpr);
+          return g;
+        }
+        // Only the shadow of what f draws, blurred like MaskFilter.blur(sigma).
+        function shadow(g, dpr, color, sigma, f) {
+          g.save();
+          g.shadowColor = color;
+          g.shadowBlur = sigma * 2 * dpr;
+          g.shadowOffsetX = 10000 * dpr;
+          g.translate(-10000, 0);
+          g.fillStyle = g.strokeStyle = '#000';
+          f();
+          g.restore();
+        }
+
+        // Dart's Random(7), whose state was read from its first numbers.
+        function random() {
+          var lo = BigInt(2471864432), hi = BigInt(1878842284), A = BigInt(0xffffda61), M = BigInt(4294967296);
+          var step = function () { var s = A * lo + hi; lo = s % M; hi = s / M; return Number(lo); };
+          return {
+            below: function (n) { for (;;) { var v = step(), r = v % n; if (v - r + n < 4294967296) return r; } },
+            real: function () { var a = step() % 67108864; return (a * 134217728 + step() % 134217728) / 9007199254740992; },
+            coin: function () { return step() % 2 === 0; }
+          };
+        }
+        var mix = function (a, b, t, alpha) {
+          return 'rgba(' + a.map(function (v, i) { return Math.round(v + (b[i] - v) * t); }).join(',') + ',' + alpha + ')';
+        };
+        function wood(g, w, h) {
+          var rnd = random(), tones = [[139, 90, 43], [122, 78, 38], [148, 99, 58], [131, 83, 48]], P = 180;
+          var planks = Math.ceil(h / P) + 1;
+          for (var p = 0; p < planks; p++) {
+            var top = p * P, tone = tones[p % 4], fill = g.createLinearGradient(0, top, 0, top + P);
+            fill.addColorStop(0, mix(tone, [255, 255, 255], 0.06, 1));
+            fill.addColorStop(0.5, mix(tone, tone, 0, 1));
+            fill.addColorStop(1, mix(tone, [0, 0, 0], 0.12, 1));
+            g.fillStyle = fill;
+            g.fillRect(0, top, w, P);
+            g.save();
+            g.beginPath();
+            g.rect(0, top, w, P);
+            g.clip();
+            for (var i = 0, n = 26 + rnd.below(10); i < n; i++) {
+              var y = top + rnd.real() * P, amp = 2 + rnd.real() * 7, wave = 120 + rnd.real() * 380, phase = rnd.real() * Math.PI * 2;
+              var dark = rnd.coin();
+              g.lineWidth = 0.6 + rnd.real() * 1.6;
+              g.strokeStyle = dark ? mix(tone, [43, 22, 10], 0.35 + rnd.real() * 0.3, 0.55) : mix(tone, [255, 224, 178], 0.2 + rnd.real() * 0.2, 0.35);
+              g.beginPath();
+              g.moveTo(0, y);
+              for (var x = 0; x <= w + 8; x += 8) {
+                g.lineTo(x, y + Math.sin(x / wave * Math.PI * 2 + phase) * amp + Math.sin(x / (wave * 0.37) + phase * 1.7) * amp * 0.3);
+              }
+              g.stroke();
+            }
+            for (var k = rnd.below(3); k > 0; k--) {
+              var cx = rnd.real() * w, cy = top + P * (0.25 + rnd.real() * 0.5), rx = 10 + rnd.real() * 16;
+              g.lineWidth = 1.2;
+              for (var ring = 4; ring >= 0; ring--) {
+                var s = 1 + ring * 0.55;
+                g.strokeStyle = 'rgba(59,32,13,' + (0.12 + 0.08 * (4 - ring)) + ')';
+                g.beginPath();
+                g.ellipse(cx, cy, rx * s, rx * 0.45 * s, 0, 0, Math.PI * 2);
+                g.stroke();
+              }
+              g.fillStyle = 'rgba(59,32,13,.55)';
+              g.beginPath();
+              g.ellipse(cx, cy, rx * 0.6, rx * 0.25, 0, 0, Math.PI * 2);
+              g.fill();
+            }
+            g.restore();
+            g.fillStyle = 'rgba(46,26,11,' + 170 / 255 + ')';
+            g.fillRect(0, top - 1, w, 2);
+            g.fillStyle = 'rgba(255,255,255,' + 34 / 255 + ')';
+            g.fillRect(0, top + 1.5, w, 1);
+          }
+        }
+
+        function metal(g, x0, y0, x1, y1) {
+          var m = g.createLinearGradient(x0, y0, x1, y1);
+          [[0, '#5E636B'], [0.3, '#E9EDF1'], [0.42, '#FFFFFF'], [0.7, '#9DA3AA'], [1, '#474C53']].forEach(function (s) { m.addColorStop(s[0], s[1]); });
+          return m;
+        }
+        function eachCoil(r, f) {
+          var h = r[5] - r[4], n = Math.floor((h - 14.4) / 24), y = r[4] + (h - (n - 1) * 24) / 2;
+          for (var i = 0; i < n; i++) f(y + i * 24);
+        }
+        function dot(g, x, y, r, color) { g.fillStyle = color; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); }
+        // Landscape: the wire's way back, from the desk to under the cover.
+        function returns(g, r) {
+          g.lineCap = 'round';
+          eachCoil(r, function (y) {
+            g.beginPath();
+            g.moveTo(r[0] - 15, y);
+            g.bezierCurveTo(r[0] - 16, y + 5, r[0] - 8, y + 8, r[0] + 4, y + 8);
+            g.lineWidth = 3.4;
+            g.strokeStyle = '#4A4F56';
+            g.stroke();
+            g.lineWidth = 1.2;
+            g.strokeStyle = '#8A9097';
+            g.stroke();
+          });
+        }
+        function coils(g, dpr, r, wide) {
+          g.lineCap = 'round';
+          var x = r[0];
+          eachCoil(r, function (y) {
+            var hole = wide ? [x + 15, y - 2.88] : [x + 11, y];
+            dot(g, hole[0] + 0.4, hole[1] + 0.6, 4.7, 'rgba(0,0,0,' + 38 / 255 + ')');
+            dot(g, hole[0], hole[1], 3.8, '#10151F');
+            var arc = function (dx, dy, inset, from, sweep) {
+              g.beginPath();
+              if (wide) {
+                g.moveTo(x - 15 + dx, y + dy);
+                g.bezierCurveTo(x - 12.75 + dx, y - 12 + dy, x + 12.75 + dx, y - 14.88 + dy, x + 15 + dx, y - 2.88 + dy);
+              } else {
+                g.ellipse(x - 2 + dx, y - 2.88 + dy, 14 - inset, 7.2 - inset, 0, from * Math.PI, (from + sweep) * Math.PI);
+              }
+              g.stroke();
+            };
+            shadow(g, dpr, 'rgba(0,0,0,' + (wide ? 56 : 64) / 255 + ')', wide ? 1.6 : 1.2, function () {
+              g.lineWidth = wide ? 3.2 : 4;
+              wide ? arc(1.5, 6.6) : arc(1.5, 2, 0, 0.55, 1.35);
+            });
+            g.lineWidth = wide ? 4 : 3.4;
+            g.strokeStyle = wide ? metal(g, 0, y - 16.88, 0, y + 2) : metal(g, x - 16, y - 10.08, x + 12, y + 4.32);
+            arc(0, 0, 0, 0.55, 1.35);
+            g.lineWidth = 1;
+            if (wide) {
+              g.strokeStyle = 'rgba(255,255,255,' + 221 / 255 + ')';
+              g.beginPath();
+              g.moveTo(x - 6.75, y - 8.16);
+              g.quadraticCurveTo(x, y - 9.84, x + 6, y - 8.88);
+              g.stroke();
+              dot(g, hole[0], hole[1], 1.6, '#3A3F45');
+            } else {
+              g.strokeStyle = 'rgba(255,255,255,.8)';
+              arc(0, 0, 1, 1.15, 0.45);
+            }
+          });
+        }
+
+        function set(el, a) { for (var k in a) el.setAttribute(k, a[k]); }
+        function place(el, l, t, w, h) { el.style.left = l + 'px'; el.style.top = t + 'px'; el.style.width = w + 'px'; el.style.height = h + 'px'; }
+        var shape = null;
+        function layout(given) {
+          var b = box.getBoundingClientRect(), w = b.width, h = b.height, dpr = window.devicePixelRatio || 1;
+          if (!w || !h) return;
+          var was = kept[Math.round(w) + 'x' + Math.round(h)];
+          var r = given || (Array.isArray(was) && was.length === 6 && was.every(isFinite) ? was : coverRect(w, h));
+          rect = r;
+          var cw = r[2] - r[0], ch = r[3] - r[1], a = off(cw / ch, 976 / 1380) <= off(cw / ch, 620 / 1380) ? 'wide' : 'tall', A = ART[a];
+
+          var g = canvas('.desk', w, h, dpr);
+          g.fillStyle = '#8B5A2B';
+          g.fillRect(0, 0, w, h);
+          try { wood(g, w, h); } catch (_) {}
+          shadow(g, dpr, 'rgba(0,0,0,.4)', 14, function () {
+            var q = cw * 0.026, x = r[0] + 5, y = r[1] + 9;
+            g.beginPath();
+            g.moveTo(x + q, y);
+            g.arcTo(x + cw, y, x + cw, y + ch, q);
+            g.arcTo(x + cw, y + ch, x, y + ch, q);
+            g.arcTo(x, y + ch, x, y, q);
+            g.arcTo(x, y, x + cw, y, q);
+            g.fill();
+          });
+          if (w >= h) returns(g, r);
+          // Drawn once in their own box and then laid down, as RasterizedPaint
+          // does, so that they fall on the same parts of a pixel.
+          var wide = w >= h, bx = r[0] - (wide ? 26 : 18), bw = wide ? 52 : 48, bh = r[5] - r[4];
+          var own = document.createElement('canvas');
+          own.width = Math.ceil(bw * dpr);
+          own.height = Math.ceil(bh * dpr);
+          var o = own.getContext('2d');
+          o.scale(dpr, dpr);
+          o.translate(-bx, -r[4]);
+          coils(o, dpr, r, wide);
+          canvas('.coils', w, h, dpr).drawImage(own, bx, r[4], bw, bh);
+
+          var low = $('.low');
+          place(low, r[0], r[1], cw, ch);
+          low.style.backgroundImage = 'url(' + A.low + ')';
+
+          // The engraving keeps its shape where the cover is stretched much.
+          var sx = cw / A.w, sy = ch / A.h, px = sx, py = sy;
+          if (off(sx, sy) > 0.12) px = py = Math.min(sx, sy);
+          var mx = A.art[0] + A.art[2] / 2, my = A.art[1] + A.art[3] / 2;
+          var ox = r[0] + mx * sx - mx * px, oy = r[1] + my * sy - my * py;
+          set($('.leather'), { x: r[0], y: r[1], width: cw, height: ch });
+          $('.press').setAttribute('transform', 'translate(' + ox + ' ' + oy + ') scale(' + px + ' ' + py + ')');
+          set($('mask'), { x: A.art[0], y: A.art[1], width: A.art[2], height: A.art[3] });
+          set($('.art'), { x: A.art[0], y: A.art[1], width: A.art[2], height: A.art[3] });
+          box.querySelectorAll('.press image').forEach(function (i) { set(i, { width: A.w, height: A.h }); });
+          place($('.glint'), ox, oy, A.w * px, A.h * py);
+          var slip = $('.slip');
+          slip.style.left = r[0] + (cw - 236) / 2 + 'px';
+          slip.style.top = r[3] - ch * 0.17 + 'px';
+          if (a !== shape) { shape = a; pictures(a); }
+        }
+
+        // Both pictures are shown together, once decoded; a cover that does
+        // not arrive leaves the small one, an engraving that does not, none.
+        function pictures(a) {
+          var began = performance.now();
+          var load = function (kind) {
+            var url = 'assets/assets/cover/' + kind + '-' + a + '.webp', img = new Image();
+            img.fetchPriority = 'high';
+            img.src = url;
+            return (img.decode ? img.decode() : new Promise(function (ok, no) { img.onload = ok; img.onerror = no; }))
+              .then(function () { return url; }, function () { return null; });
+          };
+          Promise.all([load('cover'), load('press')]).then(function (urls) {
+            if (gone || shape !== a || !urls[0]) return;
+            $('.leather').setAttribute('href', urls[0]);
+            box.querySelectorAll('.press image').forEach(function (i) { urls[1] ? i.setAttribute('href', urls[1]) : i.removeAttribute('href'); });
+            if (shownAt) return;
+            shownAt = performance.now();
+            if (shownAt - began > 150 && !still) box.classList.add('fade');
+            box.classList.add('shown');
+            later(130, function () { $('.low').style.display = 'none'; });
+            if (still) return whole();
+            if (urls[1]) $('.glint').style.webkitMaskImage = $('.glint').style.maskImage = 'url(' + urls[1] + ')';
+            box.classList.add('draw');
+            later(2520, function () { $('.press').removeAttribute('mask'); });
+            later(3300, function () { box.classList.remove('draw'); });
+          });
+        }
+        // The rest of the engraving, at once: no mask, nothing moving.
+        function whole() {
+          $('.press').removeAttribute('mask');
+          box.classList.remove('draw');
+        }
+
+        // ------------------------------------------------- slow and failed
+
+        var stuck = false;
+        function slip(text, tap) {
+          if (gone) return;
+          var s = $('.slip');
+          s.textContent = text;
+          s.hidden = false;
+          stuck = tap;
+          box.style.pointerEvents = tap ? 'auto' : 'none';
+        }
+        function failed() { slip('the notebook needs the network once more. tap to try again', true); }
+        box.addEventListener('click', function () { if (stuck) location.reload(); });
+        later(8000, function () { if (!stuck) slip('still fetching the pages…', false); });
+        // The engine is large: a slow network is not a failed one, and trying
+        // again would only throw away what has come.
+        var watch = 0;
+        function patience(ms) { clearTimeout(watch); watch = setTimeout(failed, ms); timers.push(watch); }
+        patience(90000);
+        window.addEventListener('load', function (e) {
+          if (/main\.dart\.(js|mjs)/.test((e.target && e.target.src) || '')) patience(20000);
+        }, true);
+        window.addEventListener('error', function (e) {
+          if (!isUp && /flutter_bootstrap\.js|main\.dart\.(js|mjs)/.test((e.target && e.target.src) || '')) failed();
+        }, true);
+        window.addEventListener('unhandledrejection', function () {
+          if (!isUp) later(3000, function () { if (!isUp) failed(); });
+        });
+
+        // ------------------------------------------------------- the app
+
+        window.__escribaCover = {
+          rect: function () { return rect; },
+          formula: coverRect,
+          left: left,
+          /* The closed notebook lies at r in the app, on a screen of w by h:
+             moves this one there, and keeps the place for the next start. */
+          up: function (r, w, h, leftHand) {
+            isUp = this.isUp = true;
+            try {
+              kept[Math.round(w) + 'x' + Math.round(h)] = r;
+              var ks = Object.keys(kept);
+              if (ks.length > 8) delete kept[ks[0]];
+              localStorage.setItem('escriba.cover', JSON.stringify({ left: leftHand, at: kept }));
+            } catch (_) {}
+            if (gone) return;
+            if (stuck) { stuck = false; $('.slip').hidden = true; box.style.pointerEvents = 'none'; }
+            patience(20000);
+            if (!rect || r.some(function (v, i) { return Math.abs(v - rect[i]) > 0.25; })) layout(r);
+          },
+          /* The app is ready: completes the engraving, goes, then calls done. */
+          finish: function (done) {
+            var end = function () { drop(); done(); };
+            if (gone) return done();
+            clearTimeout(watch);
+            stuck = false;
+            $('.slip').hidden = true;
+            box.style.pointerEvents = 'none';
+            if (still) return end();
+            var up = shownAt ? performance.now() - shownAt : -1, wait = 0;
+            if (up >= 0 && up < 400) { whole(); wait = 400 - up; }
+            else if (up >= 0 && up < 2500) { box.classList.add('whole'); wait = 150; }
+            setTimeout(function () {
+              if (gone) return done();
+              whole();
+              box.classList.add('gone');
+              setTimeout(end, 190);
+            }, wait);
+          }
+        };
+        layout();
+        var again = function () { if (!gone) layout(); };
+        window.addEventListener('resize', again);
+      } catch (e) {
+        window.__escribaCover = null;
+        drop();
+      }
+    };
+  </script>
 </head>
 <body>
+  <script>window.__coverStart();</script>
   <script>
     /*
       iPadOS Scribble workaround (Flutter issue #172865, WebKit bug 217430).
