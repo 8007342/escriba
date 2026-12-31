@@ -9,6 +9,7 @@
 library;
 
 import 'package:flutter/foundation.dart';
+import 'spoken.dart';
 
 /// Which local synthesis engine produced an utterance.
 enum SpeechBackend { piper, webSpeech, system, stub, none }
@@ -125,6 +126,9 @@ abstract class SpeechService {
   /// True while an utterance is actively playing.
   ValueListenable<bool> get isSpeaking;
 
+  /// The word being spoken; null when nothing is, or the place is not known.
+  ValueListenable<SpokenRange?> get spokenRange;
+
   /// Unlocks WebAudio / SpeechSynthesis synchronously inside a user gesture.
   void unlockFromGesture() {}
 
@@ -152,6 +156,9 @@ abstract class SpeechService {
 
 /// Deterministic in-memory stub for VM tests and headless environments.
 class StubSpeechService implements SpeechService {
+  @override
+  final ValueNotifier<SpokenRange?> spokenRange = ValueNotifier(null);
+
   StubSpeechService({this.speakDuration = Duration.zero, this.succeed = true});
 
   /// Optional simulated playback duration (defaults to immediate in unit tests).

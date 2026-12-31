@@ -14,6 +14,7 @@ import 'dart:js_interop_unsafe';
 import 'package:flutter/foundation.dart';
 
 import 'speech_service.dart';
+import 'spoken.dart';
 
 SpeechService createPlatformSpeechService() => WebSpeechService();
 
@@ -43,6 +44,9 @@ extension type _JsUtterance._(JSObject _) implements JSObject {
 }
 
 class WebSpeechService implements SpeechService {
+  @override
+  final ValueNotifier<SpokenRange?> spokenRange = ValueNotifier(null);
+
   WebSpeechService() {
     _initWorker();
   }

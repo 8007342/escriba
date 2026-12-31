@@ -10,10 +10,14 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 import 'speech_service.dart';
+import 'spoken.dart';
 
 SpeechService createPlatformSpeechService() => Platform.isIOS ? NativeSpeechService() : StubSpeechService();
 
 class NativeSpeechService implements SpeechService {
+  @override
+  final ValueNotifier<SpokenRange?> spokenRange = ValueNotifier(null);
+
   NativeSpeechService() {
     unawaited(_languages());
   }
