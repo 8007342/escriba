@@ -6,10 +6,15 @@ import 'package:flutter/widgets.dart';
 
 import '../../../app/view_models.dart';
 import '../stroke_demo.dart' show reduceMotionOf;
+import 'hand_fade.dart';
 import 'slot_layers.dart';
 
 /// The grey model that comes and goes under the ink.
-Widget? breathLayer(BuildContext context, SlotGeometry g, WritingBoxView vm) => BreathLayer(geometry: g, hint: vm.hint);
+Widget? breathLayer(BuildContext context, SlotGeometry g, WritingBoxView vm) => BreathLayer(
+  geometry: g,
+  hint: vm.hint,
+  secondHand: vm is PracticeViewModel && (vm.card?.hand?.second ?? false),
+);
 
 /// Draws the grey model of [hint] in the box of [geometry], in the slot's own
 /// coordinates (a turned box turns it by a transform around the slot). While
@@ -18,10 +23,13 @@ Widget? breathLayer(BuildContext context, SlotGeometry g, WritingBoxView vm) => 
 /// It is a layer of its own under the ink: the pen never repaints it, and it
 /// asks for frames only while the model moves.
 class BreathLayer extends StatefulWidget {
-  const BreathLayer({super.key, required this.geometry, required this.hint});
+  const BreathLayer({super.key, required this.geometry, required this.hint, this.secondHand = false});
 
   final SlotGeometry geometry;
   final HintSequence hint;
+
+  /// The model is in the script's second hand.
+  final bool secondHand;
 
   @override
   State<BreathLayer> createState() => _BreathLayerState();
@@ -68,10 +76,13 @@ class _BreathLayerState extends State<BreathLayer> with SingleTickerProviderStat
     widget.hint.reduceMotion = reduceMotionOf(context);
     return IgnorePointer(
       child: RepaintBoundary(
-        child: CustomPaint(
-          key: const Key('breath-layer'),
-          painter: BreathPainter(geometry: widget.geometry, hint: widget.hint, frames: _frames, glyph: _glyph),
-          size: Size.infinite,
+        child: HandFade(
+          second: widget.secondHand,
+          builder: (context, shown) => CustomPaint(
+            key: const Key('breath-layer'),
+            painter: BreathPainter(geometry: widget.geometry, hint: widget.hint, frames: _frames, glyph: _glyph, shown: shown),
+            size: Size.infinite,
+          ),
         ),
       ),
     );
@@ -149,16 +160,20 @@ const modelGrey = Color(0x33000000);
 
 /// The grey model as [hint] has it now.
 class BreathPainter extends CustomPainter {
-  BreathPainter({required this.geometry, required this.hint, required this.glyph, required HintFrames frames})
+  BreathPainter({required this.geometry, required this.hint, required this.glyph, required HintFrames frames, this.shown = 1})
     : super(repaint: frames);
 
   final SlotGeometry geometry;
   final HintSequence hint;
   final ModelGlyph glyph;
 
+  /// How far the model has come in after a change of hand. It scales what the
+  /// sequence shows: one opacity, painted once.
+  final double shown;
+
   @override
   void paint(Canvas canvas, Size size) {
-    final model = hint.model, sweep = hint.sweep;
+    final model = hint.model * shown, sweep = hint.sweep;
     final g = geometry;
     if (model <= 0 || sweep <= 0 || g.text.isEmpty) return;
     final tp = glyph.of(g);
@@ -252,6 +267,7 @@ class BreathPainter extends CustomPainter {
   @override
   bool shouldRepaint(BreathPainter old) =>
       !identical(old.hint, hint) ||
+      old.shown != shown ||
       old.geometry.frame != geometry.frame ||
       old.geometry.text != geometry.text ||
       old.geometry.glyphStyle != geometry.glyphStyle ||

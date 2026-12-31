@@ -374,6 +374,11 @@ class WordComparison {
     return (extra: extra, missing: missing);
   }
 
+  /// The model's lines at the ink's size and place (canvas).
+  List<List<P2>> get modelOnInk => [
+    for (final l in ref.lines) [for (final q in l) _fit.toCanvas(q)],
+  ];
+
   static WordWindow _near(List<WordWindow> windows, double x) =>
       windows.reduce((a, b) => (a.x - x).abs() <= (b.x - x).abs() ? a : b);
 

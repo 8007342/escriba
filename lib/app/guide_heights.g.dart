@@ -6,6 +6,7 @@ const guideHeights = <(String, String), GuideHeights>{
   ('Latn', 'Kalam'): GuideHeights(x: 0.510, ascender: 0.790, descender: -0.242),
   ('Latn', 'NotoSans'): GuideHeights(x: 0.535, ascender: 0.760, descender: -0.240),
   ('Latn', 'Caveat'): GuideHeights(x: 0.360, ascender: 0.660, descender: -0.235),
+  ('Latn', 'PlaywriteUSModern'): GuideHeights(x: 0.517, ascender: 0.953, descender: -0.453),
   ('Cyrl', 'NotoSans'): GuideHeights(x: 0.535, ascender: 0.770, descender: -0.240),
   ('Cyrl', 'MarckScript'): GuideHeights(x: 0.370, ascender: 0.672, descender: -0.343),
   ('Grek', 'NotoSans'): GuideHeights(x: 0.545, ascender: 0.765, descender: -0.240),

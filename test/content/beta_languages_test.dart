@@ -36,7 +36,7 @@ void main() {
       expect(words.length, greaterThan(50), reason: l.tag);
       final info = ScriptInfo.of(l.trackId);
       expect(info.iso, isNot('Zyyy'), reason: l.tag);
-      expect(info.secondHand, isNull, reason: '${l.tag}: the Russian cursive is Russian');
+      if (info.id == 'cyrl') expect(info.secondHand, isNull, reason: '${l.tag}: the Russian cursive is Russian');
       for (final w in words) {
         expect(w.meanings['en'], isNotEmpty, reason: '${l.tag} ${w.text}');
         expect(w.item.components.length, inInclusiveRange(2, 7), reason: '${l.tag} ${w.text}');

@@ -182,8 +182,13 @@ class Assessment {
   final List<QualityResult?>? letterQualities;
 
   /// Who gave the verdict, when it was not stage 0: "elastic"
-  /// (`nf-latin-letters`) or "line" (`nf-latin-words`).
+  /// (`nf-latin-letters`), "line" (`nf-latin-words`), or [eye].
   final String? judge;
+
+  /// [judge] of joined writing nothing here can read: it is no pass and no
+  /// failure either, and counts for nothing.
+  static const eye = 'eye';
+  bool get byEye => judge == eye;
 
   /// The right letter in a shape of the learner's own, unlike every model:
   /// only the model-free qualities were measured (`nf-latin-letters`).
@@ -206,9 +211,8 @@ class Assessment {
   /// Set on a legible Latin letter too, when it is only nearly the nearest one.
   final String? confusedWith;
 
-  /// The hand this attempt is the right letter in, when that is not the hand
-  /// asked for (the attempt is then not [legible] as what was asked, but
-  /// nothing is wrong with it either).
+  /// The hand this attempt was written in, when that is not the hand of the
+  /// model shown. It is right all the same, and measured against that hand.
   final String? otherHand;
 
   /// Match score per confusable glyph.
@@ -231,6 +235,7 @@ class Assessment {
   final InkHighlight highlight;
 
   Assessment copyWith({
+    String? otherHand,
     List<String>? feedbackKeys,
     StrokeOrderResult? order,
     QualityResult? quality,
@@ -243,7 +248,7 @@ class Assessment {
     scores: scores,
     feedbackKeys: feedbackKeys ?? this.feedbackKeys,
     confusedWith: confusedWith,
-    otherHand: otherHand,
+    otherHand: otherHand ?? this.otherHand,
     confusableMatches: confusableMatches,
     order: order ?? this.order,
     quality: quality ?? this.quality,

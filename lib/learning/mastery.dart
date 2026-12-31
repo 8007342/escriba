@@ -315,11 +315,16 @@ MasteryProgress replayMastery(Iterable<AttemptRecord> history,
 /// - **Quick** items (words, single strokes): one legible trace, then one
 ///   copy, then recall; [PacingConfig.quickRecallsToAcquire] legible recalls,
 ///   1 interleaved, acquire them.
+/// - **Relapse** ([adult]): an acquired item that fell back is copied once,
+///   then asked from memory again.
+/// - **Stroke order** ([adult]): an order nobody judged counts
+///   like a right one for the jump from trace to recall, and a wrong one gets
+///   its note but costs no rung.
 /// - **Cruising** adults: any item is acquired after
 ///   [PacingConfig.cruisingRecallsToAcquire] legible recalls,
 ///   [PacingConfig.cruisingInterleavedRecalls] of them interleaved.
 MasteryProgress stepMastery(MasteryProgress p, AttemptRecord r,
-    {PacingConfig config = const PacingConfig(), int rungSkip = 0, bool quick = false, bool cruising = false}) {
+    {PacingConfig config = const PacingConfig(), int rungSkip = 0, bool quick = false, bool cruising = false, bool adult = false}) {
   if (r.level == Assistance.free) {
     return p.copyWith(
         attempts: p.attempts + 1,
@@ -374,10 +379,10 @@ MasteryProgress stepMastery(MasteryProgress p, AttemptRecord r,
           r.initiationLatencyMs! >= 0 && r.initiationLatencyMs! < 800;
       if (atLevel && rungSkip > 0 && p.state == MasteryState.learning &&
           p.traces == 0 && p.rungFails == 0 && r.legible &&
-          (r.orderCorrect == true || (promptStart && skip && r.orderCorrect == null))) {
+          (r.orderCorrect == true || r.orderCorrect == null && (adult || promptStart && skip))) {
         p = p._rung(Assistance.recall).copyWith(
             fastTrack: true, fallback: Assistance.trace);
-      } else if (skip && p.traces == 0 && r.orderCorrect != false) {
+      } else if (skip && p.traces == 0 && (adult || r.orderCorrect != false)) {
         p = p._rung(up(Assistance.trace));
       } else if (atLevel && r.legible) {
         final t = p.traces + 1;
@@ -390,14 +395,15 @@ MasteryProgress stepMastery(MasteryProgress p, AttemptRecord r,
         p = p._rung(up(Assistance.copy));
       } else if (atLevel && r.legible) {
         final c = p.copies + 1;
-        p = c >= (quick ? 1 : config.copiesToAdvance)
-            ? p._rung(quick ? Assistance.recall : Assistance.coverWriteCompare)
+        final again = adult && p.state.isAcquiredOrBetter;
+        p = c >= (quick || again ? 1 : config.copiesToAdvance)
+            ? p._rung(quick || again ? Assistance.recall : Assistance.coverWriteCompare)
             : p.copyWith(copies: c);
       }
     case Assistance.coverWriteCompare:
       if (atLevel && r.legible) {
         final c = p.coverWriteCompares + 1;
-        p = c >= config.coverWriteComparesToAdvance
+        p = c >= (adult && p.state.isAcquiredOrBetter ? 1 : config.coverWriteComparesToAdvance)
             ? p._rung(Assistance.recall)
             : p.copyWith(coverWriteCompares: c);
       }

@@ -46,10 +46,10 @@ void main() {
       if (script == 'hans' || script == 'hant') {
         // The Han first card is a real character, demoed and graded against
         // its stroke reference.
-        expect(p.plannerCard!.itemId, '$script.u4e00');
-        expect(p.card!.target.glyph, '一');
+        expect(p.plannerCard!.itemId, '$script.u4eba');
+        expect(p.card!.target.glyph, '人');
         expect(p.demo, isNotNull, reason: 'the stroke demo plays from its reference');
-        expect(p.demo!.strokes, hasLength(1));
+        expect(p.demo!.strokes, hasLength(2));
       }
       expect(find.byKey(Key(script == 'arab' || script == 'hebr' ? 'slot-target-rtl' : 'slot-target')), findsOneWidget);
     });

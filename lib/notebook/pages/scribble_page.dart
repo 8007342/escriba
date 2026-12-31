@@ -339,7 +339,7 @@ class _Verdict extends StatelessWidget {
           spacing: m.lineSpacing * 0.5,
           children: [
             if (note == null)
-              Text(fb.verdictWord, style: HandStyles.body(m, color: FeedbackInk.of(fb.verdictTone)))
+              Text(fb.verdictWord, style: HandStyles.body(m, color: fb.compare ? NotebookPalette.pencil : FeedbackInk.of(fb.verdictTone)))
             else if (r!.level == RewardLevel.woah)
               WoahNote(note)
             else

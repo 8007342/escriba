@@ -213,39 +213,61 @@ local function fix_han_order(pack)
   -- characters it builds, by their stroke-order demos. The isolated strokes
   -- come last, as a reference: 24 one-stroke cards in front kept learners
   -- from ever reaching the characters.
-  local front = {
-    ["一"] = 1, ["二"] = 2, ["三"] = 3, ["十"] = 4, ["人"] = 5, ["大"] = 6,
-    ["口"] = 7, ["日"] = 8, ["月"] = 9, ["木"] = 10, ["水"] = 11, ["火"] = 12, ["山"] = 13,
-  }
+  -- The first forty are chosen so that words and sentences open at once
+  -- (docs/research/flow-and-rewards/chinese-first-40.tsv).
+  local simplified = "人大天口日月明我女好你中国一本木林山水火小心手目看见不有上下门车生学十来电字家三"
+  local front, first, n = {}, {}, 0
+  for _, cp in utf8.codes(simplified) do n = n + 1; front[utf8.char(cp)] = n end
+  local function rank(it) return it.kind ~= "stroke" and front[it.forms and it.forms.simplified or it.glyph] or nil end
   table.sort(pack.items, function(a, b)
     local sa, sb = a.kind == "stroke", b.kind == "stroke"
     if sa ~= sb then return sb end
-    local fa, fb = front[a.glyph], front[b.glyph]
+    local fa, fb = rank(a), rank(b)
     if fa and fb then return fa < fb end
     if fa then return true end
     if fb then return false end
     return a.order < b.order
   end)
   for i, it in ipairs(pack.items) do it.order = i end
-  local starter_ids, starter_set = ({}), {}
-  for i = 1, 10 do
-    starter_ids[#starter_ids + 1] = pack.items[i].id
-    starter_set[pack.items[i].id] = true
+  -- Pairs the grader took for each other (variant_harness_test.dart).
+  local ids = {}
+  for _, it in ipairs(pack.items) do ids[it.forms and it.forms.simplified or it.glyph] = it end
+  for _, p in ipairs({ { "土", "上" }, { "见", "月" }, { "来", "星" } }) do
+    local a, b = ids[p[1]], ids[p[2]]
+    if a and b then a.confusables, b.confusables = { b.id }, { a.id } end
+  end
+  -- Eight groups of five, then the other groups with what is left of them.
+  local groups = {}
+  for g = 1, n // 5 do
+    local ids, glyphs = {}, {}
+    for i = 5 * g - 4, 5 * g do
+      ids[#ids + 1], glyphs[#glyphs + 1] = pack.items[i].id, pack.items[i].glyph
+      first[pack.items[i].id] = true
+    end
+    groups[g] = { id = pack.pack.id .. ".g" .. g, label = "Characters " .. (5 * g - 4) .. "–" .. (5 * g) .. ": " .. table.concat(glyphs, " "), itemIds = ids }
   end
   table.sort(pack.teachingGroups, function(a, b)
     local sa, sb = a.id:find("strokes", 1, true) ~= nil, b.id:find("strokes", 1, true) ~= nil
     if sa ~= sb then return sb end
     return a.id < b.id
   end)
-  local new_groups = ({ { id = pack.pack.id .. ".starter", label = "First characters", itemIds = starter_ids } })
-  for _, g in ipairs(pack.teachingGroups) do
-    local rest = ({})
-    for _, id in ipairs(g.itemIds) do
-      if not starter_set[id] then rest[#rest + 1] = id end
-    end
-    if #rest > 0 then new_groups[#new_groups + 1] = { id = g.id, label = g.label, itemIds = rest } end
+  -- The group these eight replace leaves what it had to the easiest one.
+  local spare = {}
+  for i, g in ipairs(pack.teachingGroups) do
+    if g.id == pack.pack.id .. ".starter" then spare = table.remove(pack.teachingGroups, i).itemIds break end
   end
-  pack.teachingGroups = new_groups
+  for _, g in ipairs(pack.teachingGroups) do
+    local rest = {}
+    if g.id == pack.pack.id .. ".g.stage1" then table.move(spare, 1, #spare, 1, rest) end
+    for i = #rest, 1, -1 do
+      if first[rest[i]] then table.remove(rest, i) end
+    end
+    for _, id in ipairs(g.itemIds) do
+      if not first[id] then rest[#rest + 1] = id end
+    end
+    if #rest > 0 then groups[#groups + 1] = { id = g.id, label = g.label, itemIds = rest } end
+  end
+  pack.teachingGroups = groups
 end
 
 local function fix_arab_order(pack)

@@ -81,6 +81,9 @@ Future<void> loadScriptFonts() async {
     'GveretLevin',
     'MarckScript',
     'NotoSansTelugu',
+    'PlaywriteUSModern',
+    'PlaywriteES',
+    'PlaywriteFRModerne',
   ]) {
     final bytes = File('assets/fonts/script/$family-Regular.ttf').readAsBytesSync();
     final loader = FontLoader(family)..addFont(Future.value(ByteData.sublistView(bytes)));

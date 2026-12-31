@@ -14,6 +14,9 @@ GowunDodum-Regular.ttf            GowunDodum           Korean Hangul (handwritin
 NotoSansTelugu-Regular.ttf        NotoSansTelugu       Telugu print                     github.com/google/fonts ofl/notosanstelugu  NotoSansTelugu[wdth,wght].ttf (instanced; compared with five others in docs/research/languages/te.md)
 GveretLevin-Regular.ttf           GveretLevin          Hebrew cursive                   github.com/google/fonts ofl/gveretlevin  GveretLevin-Regular.ttf (whole file, not subsetted)
 MarckScript-Regular.ttf           MarckScript          Russian cursive                  github.com/google/fonts ofl/marckscript  MarckScript-Regular.ttf (whole and unchanged: its name is reserved)
+PlaywriteUSModern-Regular.ttf     PlaywriteUSModern    Latin cursive, English school    github.com/google/fonts ofl/playwriteusmodern  PlaywriteUSModern[wght].ttf (instanced; Latin letters only; loaded only when a Latin track is learned)
+PlaywriteES-Regular.ttf           PlaywriteES          Latin cursive, Spanish school    github.com/google/fonts ofl/playwritees  PlaywriteES[wght].ttf (as above)
+PlaywriteFRModerne-Regular.ttf    PlaywriteFRModerne   Latin cursive, French school     github.com/google/fonts ofl/playwritefrmoderne  PlaywriteFRModerne[wght].ttf (as above)
 
 Rebuild (fonttools 4.69, lua 5.4 with lfs), after adding content or UI strings:
   1. download the files above (and each family's OFL.txt as OFL-<Family>.txt) into one directory
@@ -22,6 +25,8 @@ Rebuild (fonttools 4.69, lua 5.4 with lfs), after adding content or UI strings:
        fonttools varLib.instancer <VF> wght=400 wdth=100 -o <static>          (Noto variable fonts)
        pyftsubset <font> --unicodes-file=unicodes.txt --layout-features='*' --no-hinting --desubroutinize --name-IDs='*'
        (CJK fonts: fonttools' default layout features instead of '*')
+
+The three Playwrite hands: lua tool/fonts/playwrite.lua <empty dir> (fetches, instances and subsets them).
 
 One font only: tool/fonts/subset_one.sh <dir> NotoSans ... (fetches fonttools through uv).
 

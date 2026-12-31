@@ -96,8 +96,9 @@ Research, then one design pass (Fable) written as OpenSpec changes, then buildin
 
 - **Design:** done, `openspec/changes/nf-*` (eleven changes, the last is `nf-share-scribble`). Build plan in `nf-practice-page/design.md`, brief for builders in `notebook-flow-builders.md`.
 - **Wave 0:** done, `0a9a26d`.
-- **Wave 1, merged** (whole suite green at `d842a71`): strokes, small-things, hint-breathing, ink-and-bling, practice-page, latin-letters, scribbles groups 1 to 4, opening. Their worktrees are removed, their branches stay.
-- **Wave 1, still building** in `/home/forge/.cache/tillandsias-project/worktrees/<name>`: pace-and-hands (merging itself onto the new practice page), scribbles groups 5 to 7 (the page), share-scribble. **Left out of the release:** latin-words (`e66ae7a` on `work/nf-latin-words`, reader switched off by `LineModelConfig.enabled`): it accepts 67 to 83% of right joined words, and the bar is 94%.
+- **All merged, release 1.2.0+4:** strokes, small-things, hint-breathing, ink-and-bling (group 6, effects on words, still to do), practice-page, latin-letters, opening, scribbles, share-scribble, pace-and-hands. Checked on Flutter 3.47.7 and on the newest stable.
+- **Left out of the release:** latin-words (`e66ae7a` on `work/nf-latin-words`, reader switched off by `LineModelConfig.enabled`): it accepts 67 to 83% of right joined words, and the bar is 94%. Joined Latin words are judged by the rule of pace-and-hands: 89% of right ones accepted on simulated ink (12% before), 3.1% of wrong ones; doubtful ones are "compare it with the model" and count for nothing.
+- **Known limits:** cursive j on a print card (English, French), Spanish ú and ü, French ù and sometimes French q are still refused too often.
 - **Disk:** the forge's search index keeps a 1.5 GB copy for every commit in `/home/forge/.cache/tillandsias-project/spec-index`. Commit in batches; ask the owner before deleting old copies.
 - **Wave 2, after wave 1 is merged:** `nf-scribbles` groups 5 to 7; then `nf-share-scribble` groups 2 to 4; `nf-ink-and-bling` group 6; `nf-latin-words` only if there is time.
 - **Content:** done. 2,428 sentences in six languages, 182 drawings, fonts rebuilt to cover them.

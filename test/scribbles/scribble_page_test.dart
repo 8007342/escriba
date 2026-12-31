@@ -13,6 +13,7 @@ import 'package:escriba/app/section.dart';
 import 'package:escriba/app/services.dart';
 import 'package:escriba/app/view_models.dart';
 import 'package:escriba/audio/audio.dart';
+import 'package:escriba/grading/grading_core.dart' show Assessment;
 import 'package:escriba/learning/learning.dart' as learning;
 import 'package:escriba/notebook/notebook.dart';
 import 'package:escriba/notebook/page_riffle.dart';
@@ -241,6 +242,26 @@ void main() {
       // The correction showed the model.
       expect(s.states[c.itemKey]!.recent.single.level, learning.Assistance.copy);
       expect(await scribbled(), hasLength(2));
+      await closeApp(tester, s);
+    });
+
+    testWidgets('joined writing only the eye can compare: no miss, no pass, nothing kept', (tester) async {
+      await open(tester);
+      final before = states();
+      grader.judge = Assessment.eye;
+      await answer(tester, right: false);
+      expect(c.feedback!.compare, isTrue);
+      expect(find.text('compare it with the model'), findsOneWidget);
+      expect(c.reward, isNull);
+      expect(states(), before);
+      expect(s.profile.settings[ScribbleKeys.done], isNull);
+      expect(await scribbled(), isEmpty);
+      // New ink is the next try, and it can still be right.
+      grader.judge = null;
+      await writeInBox(tester, c, at: .7);
+      expect(c.phase, ScribblePhase.writing);
+      await answer(tester);
+      expect(await scribbled(), hasLength(1));
       await closeApp(tester, s);
     });
 

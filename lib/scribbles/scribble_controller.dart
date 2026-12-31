@@ -396,8 +396,10 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
     itemKey = scribbleItemKey(x, track, items.containsKey);
     _item = items[itemKey];
     final second = info.secondHand;
-    final open = second != null && (_planner()?.handOpen(track) ?? false);
-    final practised = open && s.handChoice(track) == HandChoice.mostly && _knowsHand(second.id) ? second.id : null;
+    // Either hand is right from the first day; the model is in the one the
+    // learner writes in, or chose.
+    final open = second != null && _hasTwoHands(x);
+    final practised = open && (_planner()?.inSecondHand(track) ?? false) ? second.id : null;
     final text = _joined(x);
     _Writing by(String? hand, String text) => _Writing(text, s.modelStyle(track, hand: hand), hand);
     _writing = by(practised, text);
@@ -425,11 +427,14 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
     _card.notePen();
   }
 
-  /// The learner has written it in the hand [id] before.
-  bool _knowsHand(String id) {
-    final item = _item;
-    if (item == null) return false;
-    return (item.isWord ? item.components : [item.stateKey]).every((k) => s.states.containsKey('$k@$id'));
+  /// Whether the answer of [x] can be written in the script's second hand.
+  bool _hasTwoHands(ScribbleSentence x) {
+    final planner = _planner(), item = _item;
+    if (planner == null || !planner.hasSecondHand(track)) return false;
+    if (item == null) return !x.isLetter;
+    return planner.hasTwoHands(
+      learning.Card(itemId: item.id, script: track, assistance: learning.Assistance.recall, isNew: false, isReview: false),
+    );
   }
 
   static String _joined(ScribbleSentence x) {
@@ -821,10 +826,10 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
       a = await _grade(w, strokes, frame);
       for (final other in a.legible ? const <_Writing>[] : _also) {
         final b = await _grade(other, strokes, frame);
-        if (!b.legible) continue;
+        if (!b.legible && (!b.byEye || a.byEye)) continue;
         a = b;
         w = other;
-        break;
+        if (b.legible) break;
       }
     } finally {
       _busy = false;
@@ -856,7 +861,10 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
     _phase = a.legible ? ScribblePhase.right : ScribblePhase.wrong;
     _held = false;
     ink.unread = read.length == ink.inkStrokes.length ? const {} : ink.inkStrokes.toSet().difference(read.toSet());
-    feedback = toneFeedback(
+    // Joined writing only the eye can compare is neither right nor wrong.
+    feedback = (a.byEye
+        ? const AttemptFeedbackView(legible: false, verdictTone: FeedbackTone.maybe, compare: true)
+        : toneFeedback(
       legible: a.legible,
       keys: [
         for (final k in a.feedbackKeys)
@@ -865,8 +873,8 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
       confusedWith: a.confusedWith,
       unfinished: commit.unfinished,
       facts: facts,
-    ).withHighlight(highlightView(a, strokes, w.text));
-    reward = _rewards.decide(facts);
+    )).withHighlight(highlightView(a, strokes, w.text));
+    reward = a.byEye ? null : _rewards.decide(facts);
     final spec = _spec;
     if (a.legible) {
       answer = ScribbleAnswer(
@@ -918,6 +926,12 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
       'scribble': {'id': x.id, 'seed': seed, 'template': ?_template},
     };
     return () {
+      // Nothing is known about this ink, so nothing is counted or kept; but
+      // the model was laid over it to compare.
+      if (a.byEye) {
+        _corrected = true;
+        return;
+      }
       if (!a.legible) {
         _misses++;
         _corrected = true;
