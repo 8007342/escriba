@@ -101,7 +101,13 @@ Research, then one design pass (Fable) written as OpenSpec changes, then buildin
 - **Content:** done. 2,428 sentences in six languages, 182 drawings, fonts rebuilt to cover them.
 - **Release checks:** the live build takes the CURRENT stable Flutter (3.50.4 now) and the newest packages, while the forge has 3.47.7. Test the final code on both. The newer SDK is in `/home/forge/.cache/tillandsias-project/flutter-stable-check/flutter`, its worktree is `worktrees/stable-check`. On `05c47c5` the whole suite and the web build pass with it.
 - **Then:** raise the version in `pubspec.yaml`, merge to `main` (work → integration → main), push, confirm the deploy and `/version.json`, tell the Mac session, and give the owner the iPad checklist.
-- **Questions for the owner, not blocking:** "computadora" or "ordenador"; Apple membership, app name and identifier, licence for the App Store.
+- **Questions for the owner, not blocking:** "computadora" or "ordenador"; Apple membership, app name and identifier, public support email, licence for the App Store; about 50 cursive words written on the iPad as test data.
+
+### Choices made for the owner, who can change them
+
+- Defaults told to the owner and not objected to: button text "Keep my progress in Google Drive", draft only; Taiwan stroke order first in Traditional with the mainland one accepted; the MIT Hebrew data with its notice; in Scribbles easier blanks are missing letters; days, months and exam words join the packs; Scribbles use the hand being practised; pen drawings as in the samples.
+- Latin, chosen from `docs/research/latin-recognition/README.md` (told to the owner, can be changed): letters matched against real people's letters; words read by a small on-device model fetched once, about 6 MB, only for learners of a language that needs it; cursive counts fully on any card; children may start with either hand too. If the word model is not solid in time it is left out of the release and the letters go alone.
+- Rewards, chosen from `docs/research/flow-and-rewards/README.md` with one change: its backoff settles near one effect a day, too few for "here and there". Instead the gap starts at 3 cards each practice day and doubles after every effect: about three or four in a day's first 30 cards, then ever rarer. Arabic praise stays neutral (no "ما شاء الله"). The thermometer uses the best 10 attempts per quality. Children get effects but no fire.
 
 ## After the release: asked by the native iPad app
 
