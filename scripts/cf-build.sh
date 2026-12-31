@@ -71,6 +71,8 @@ if [ ! -f build/web/index.html ]; then
   log "build/web/index.html is missing: build failed" >&2
   exit 1
 fi
+# What the downloaded voices need (web/workers/tts_worker.js).
+tool/tts/runtime.sh build/web
 # What the installed app keeps for use without a network (web/sw.js).
 tool/pwa/precache.sh build/web
 if grep -qE 'serviceWorkerVersion: *"[0-9]' build/web/flutter_bootstrap.js; then

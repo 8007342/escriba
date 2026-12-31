@@ -4,6 +4,7 @@ import '../../app/view_models.dart';
 import '../../notebook_ui/notebook_ui.dart';
 import 'common.dart';
 import 'quick/next_scribble.dart' as next_scribble;
+import 'quick/voice_offer.dart';
 
 /// Compact ruled Quick Settings sheet revealed when the learner taps the
 /// top-edge "quick" sticky note to unroll the top half of the notepad.
@@ -151,6 +152,7 @@ class QuickSettingsSheet extends StatelessWidget {
               keyPrefix: 'quick-speech-rate',
               onSelected: vm.setSpeechRate,
             ),
+            if (vm.scribbles case final c?) VoiceOffers(c.s),
             const Heading('Flow & writing', highlight: NotebookPalette.yellow),
             CheckLine(
               key: const Key('quick-auto-advance'),

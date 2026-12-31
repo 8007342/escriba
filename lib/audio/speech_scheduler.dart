@@ -1,4 +1,4 @@
-/// Flow-safe speech scheduler, clause chunker, and rotating sample-word picker.
+/// Flow-safe speech scheduler and rotating sample-word picker.
 library;
 
 import 'dart:async';
@@ -8,52 +8,6 @@ import '../app/view_models.dart' show LetterAudioMode, SpeechRateOption;
 import '../content/content.dart' as content;
 import '../learning/mastery.dart' show MasteryState;
 import 'speech_service.dart';
-
-/// Splits long utterances into clauses under [maxChars] (default 175) so
-/// browser `speechSynthesis` never stalls on Chrome/Safari 200-char limits.
-List<String> chunkSpeechText(String text, {int maxChars = 175}) {
-  final trimmed = text.trim();
-  if (trimmed.isEmpty) return const [];
-  if (trimmed.length <= maxChars) return [trimmed];
-
-  final chunks = <String>[];
-  final sentences = trimmed.split(RegExp(r'(?<=[.!?。！？؛،,;:])\s+'));
-  final buf = StringBuffer();
-  for (final s in sentences) {
-    final part = s.trim();
-    if (part.isEmpty) continue;
-    if (buf.isNotEmpty && buf.length + 1 + part.length > maxChars) {
-      chunks.add(buf.toString().trim());
-      buf.clear();
-    }
-    if (part.length <= maxChars) {
-      if (buf.isNotEmpty) buf.write(' ');
-      buf.write(part);
-    } else {
-      if (buf.isNotEmpty) {
-        chunks.add(buf.toString().trim());
-        buf.clear();
-      }
-      // Split overly long clause on whitespace or fixed slice.
-      var start = 0;
-      while (start < part.length) {
-        var end = (start + maxChars).clamp(0, part.length);
-        if (end < part.length) {
-          final sp = part.lastIndexOf(' ', end);
-          if (sp > start + maxChars ~/ 2) end = sp;
-        }
-        final slice = part.substring(start, end).trim();
-        if (slice.isNotEmpty) chunks.add(slice);
-        start = end;
-        while (start < part.length && part[start] == ' ') {
-          start++;
-        }
-      }
-    }
-  }
-  if (buf.isNotEmpty) chunks.add(buf.toString().trim());
-  return chunks;
-}
 
 /// Computes the familiarity-adapted speaking rate (`0.65`–`1.35`).
 double adaptedSpeechRate({
@@ -219,7 +173,7 @@ class SpeechScheduler {
   final Set<String> _prefetched = {};
   int _generation = 0;
 
-  /// Immediately stops any active playback and invalidates in-flight chunks.
+  /// Immediately stops any active playback and forgets what is under way.
   void cancel() {
     _generation++;
     service.cancel();
@@ -227,7 +181,8 @@ class SpeechScheduler {
 
   void unlockFromGesture() => service.unlockFromGesture();
 
-  /// Speaks [text] in [locale] (chunked `<180` chars) with strict flush-and-kill.
+  /// Speaks [text] in [locale] with strict flush-and-kill.
+  /// The service cuts long texts itself, so that `spokenRange` counts in [text].
   /// Invokes [onSpeakingChanged] around playback so auto-advance can wait.
   Future<bool> speakText({
     required String text,
@@ -237,25 +192,19 @@ class SpeechScheduler {
     String? ipa,
     void Function(bool speaking)? onSpeakingChanged,
   }) async {
-    final chunks = chunkSpeechText(text);
-    if (chunks.isEmpty || locale.isEmpty) return false;
+    if (text.trim().isEmpty || locale.isEmpty) return false;
     cancel();
     final gen = _generation;
     onSpeakingChanged?.call(true);
-    var ok = false;
     try {
-      for (final chunk in chunks) {
-        if (_generation != gen) return false;
-        ok = await service.speak(SpeechRequest(
-          text: chunk,
-          locale: locale,
-          fallbackLocales: fallbackLocales,
-          rate: rate,
-          ipa: ipa,
-        ));
-        if (!ok || _generation != gen) return false;
-      }
-      return ok;
+      final ok = await service.speak(SpeechRequest(
+        text: text,
+        locale: locale,
+        fallbackLocales: fallbackLocales,
+        rate: rate,
+        ipa: ipa,
+      ));
+      return ok && _generation == gen;
     } finally {
       if (_generation == gen) onSpeakingChanged?.call(false);
     }
@@ -310,10 +259,9 @@ class SpeechScheduler {
     List<String> fallbackLocales = const [],
     double rate = 1.0,
   }) async {
-    final chunks = chunkSpeechText(text);
-    if (chunks.isEmpty) return;
+    if (text.trim().isEmpty) return;
     final req = SpeechRequest(
-      text: chunks.first,
+      text: text,
       locale: locale,
       fallbackLocales: fallbackLocales,
       rate: rate,

@@ -1,186 +1,357 @@
-// Escriba browser TTS Web Worker (Piper ONNX/WASM + OPFS voice cache).
+// Speaks with Piper voices, on the device: eSpeak NG writes the text in
+// phonemes, ONNX Runtime turns them into sound. Voices come from Hugging Face
+// in pieces and are kept in OPFS; which ones, the page says
+// (lib/audio/piper_voices.dart). The text never leaves this worker.
 //
-// Defaults to compact Piper `low` voices (<25 MiB) and supports direct client
-// download of `medium` voices from Hugging Face (`rhasspy/piper-voices`) into
-// OPFS so repeat pronunciation works 100% offline. When a voice is not yet
-// cached or ONNX runtime is not loaded, replies `{ ok: false, fallback: true }`
-// immediately so `WebSpeechService` uses the zero-download Web Speech API.
+// The runtime is put in ./voice/ by tool/tts/runtime.sh. Without it every
+// answer is "no", and the page speaks with the browser's voices.
 
-const HF_BASE = 'https://huggingface.co/rhasspy/piper-voices/resolve/main';
+const HERE = new URL('./voice/', self.location.href).href;
+const DIR = 'escriba-voices-2';
+const PIECE = 4 << 20;
 
-const VOICE_CATALOG = {
-  'ar-SA': {
-    low: 'ar/ar_JO/kareem/low/ar_JO-kareem-low.onnx',
-    medium: 'ar/ar_JO/kareem/medium/ar_JO-kareem-medium.onnx',
-  },
-  'ru-RU': {
-    low: 'ru/ru_RU/ruslan/medium/ru_RU-ruslan-medium.onnx',
-    medium: 'ru/ru_RU/irina/medium/ru_RU-irina-medium.onnx',
-  },
-  'hi-IN': {
-    low: 'hi/hi_IN/rohan/medium/hi_IN-rohan-medium.onnx',
-    medium: 'hi/hi_IN/pratham/medium/hi_IN-pratham-medium.onnx',
-  },
-  'zh-CN': {
-    low: 'zh/zh_CN/huayan/x_low/zh_CN-huayan-x_low.onnx',
-    medium: 'zh/zh_CN/huayan/medium/zh_CN-huayan-medium.onnx',
-  },
-  'zh-TW': {
-    low: 'zh/zh_CN/huayan/x_low/zh_CN-huayan-x_low.onnx',
-    medium: 'zh/zh_CN/huayan/medium/zh_CN-huayan-medium.onnx',
-  },
-  'en-US': {
-    low: 'en/en_US/lessac/low/en_US-lessac-low.onnx',
-    medium: 'en/en_US/lessac/medium/en_US-lessac-medium.onnx',
-  },
-  'fr-FR': {
-    low: 'fr/fr_FR/siwis/low/fr_FR-siwis-low.onnx',
-    medium: 'fr/fr_FR/siwis/medium/fr_FR-siwis-medium.onnx',
-  },
-  'es-ES': {
-    low: 'es/es_ES/davefx/medium/es_ES-davefx-medium.onnx',
-    medium: 'es/es_ES/sharvard/medium/es_ES-sharvard-medium.onnx',
-  },
-};
+// ---------------------------------------------------------------- the files
 
-const pcmCache = new Map();
-const loadedSessions = new Map();
-
-async function opfsDir() {
-  if (!self.navigator || !self.navigator.storage || !self.navigator.storage.getDirectory) {
-    return null;
-  }
+async function folder() {
   const root = await self.navigator.storage.getDirectory();
-  return root.getDirectoryHandle('escriba-voices', { create: true });
+  return root.getDirectoryHandle(DIR, { create: true });
 }
 
-function voiceKey(locale, tier) {
-  return `${locale}_${tier}`.replace(/[^a-zA-Z0-9_-]/g, '_');
-}
-
-async function hasCachedVoice(locale, tier) {
+async function sizeOf(dir, name) {
   try {
-    const dir = await opfsDir();
-    if (!dir) return false;
-    await dir.getFileHandle(`${voiceKey(locale, tier)}.onnx`);
+    return (await (await dir.getFileHandle(name)).getFile()).size;
+  } catch (_) {
+    return -1;
+  }
+}
+
+// Sync handles: Safari had no other way to write for years.
+async function write(dir, name, bytes, at) {
+  const h = await (await dir.getFileHandle(name, { create: true })).createSyncAccessHandle();
+  try {
+    if (at === 0) h.truncate(0);
+    // Another tab was here first: its piece is as good.
+    else if (h.getSize() !== at) return false;
+    h.write(bytes, { at });
+    h.flush();
     return true;
-  } catch (_) {
-    return false;
+  } finally {
+    h.close();
   }
 }
 
-async function downloadVoiceFromHF(locale, tier) {
-  const entry = VOICE_CATALOG[locale];
-  const rel = entry && (entry[tier] || entry.low);
-  if (!rel) return { ok: false, locale, tier, cached: false, error: 'no voice in catalog' };
-  const dir = await opfsDir();
-  if (!dir) return { ok: false, locale, tier, cached: false, error: 'OPFS unavailable' };
+const drop = (dir, name) => dir.removeEntry(name).catch(() => {});
 
-  const onnxUrl = `${HF_BASE}/${rel}`;
-  const cfgUrl = `${onnxUrl}.json`;
-  const [onnxRes, cfgRes] = await Promise.all([fetch(onnxUrl), fetch(cfgUrl)]);
-  if (!onnxRes.ok || !cfgRes.ok) {
-    return { ok: false, locale, tier, cached: false, error: `HTTP ${onnxRes.status}` };
-  }
-  const [onnxBuf, cfgBuf] = await Promise.all([onnxRes.arrayBuffer(), cfgRes.arrayBuffer()]);
-  const k = voiceKey(locale, tier);
-
-  const onnxHandle = await dir.getFileHandle(`${k}.onnx`, { create: true });
-  const w1 = await onnxHandle.createWritable();
-  await w1.write(onnxBuf);
-  await w1.close();
-
-  const cfgHandle = await dir.getFileHandle(`${k}.onnx.json`, { create: true });
-  const w2 = await cfgHandle.createWritable();
-  await w2.write(cfgBuf);
-  await w2.close();
-
-  return { ok: true, type: 'status', locale, tier, cached: true, ready: typeof self.ort !== 'undefined', model: rel };
-}
-
-async function synthesizePiper(text, locale, rate) {
-  const cacheKey = `${locale}|${Number(rate || 1).toFixed(2)}|${text}`;
-  if (pcmCache.has(cacheKey)) {
-    return pcmCache.get(cacheKey);
-  }
-  // Check OPFS for cached Piper voice (prefer medium if user downloaded it, else low).
-  const hasMedium = await hasCachedVoice(locale, 'medium');
-  const hasLow = hasMedium || (await hasCachedVoice(locale, 'low'));
-  if (!hasLow || typeof self.ort === 'undefined') {
-    return { ok: false, fallback: true };
-  }
-  const tier = hasMedium ? 'medium' : 'low';
-  const k = voiceKey(locale, tier);
+// What is here. `voices`: [{id, size}] known to the page; others are old.
+async function probe(voices) {
+  let runtime = null;
   try {
-    let entry = loadedSessions.get(k);
-    if (!entry) {
-      const dir = await opfsDir();
-      const onnxFile = await (await dir.getFileHandle(`${k}.onnx`)).getFile();
-      const cfgFile = await (await dir.getFileHandle(`${k}.onnx.json`)).getFile();
-      const cfg = JSON.parse(await cfgFile.text());
-      const session = await self.ort.InferenceSession.create(await onnxFile.arrayBuffer(), {
-        executionProviders: ['wasm'],
-      });
-      entry = { session, cfg };
-      loadedSessions.set(k, entry);
-    }
-    const { session, cfg } = entry;
-    const idMap = cfg.phoneme_id_map || {};
-    const ids = [BigInt(1)];
-    for (const ch of text) {
-      const mapped = idMap[ch];
-      if (Array.isArray(mapped)) {
-        for (const m of mapped) ids.push(BigInt(m), BigInt(0));
-      }
-    }
-    ids.push(BigInt(2));
-    const input = new self.ort.Tensor('int64', BigInt64Array.from(ids), [1, ids.length]);
-    const lengths = new self.ort.Tensor('int64', BigInt64Array.from([BigInt(ids.length)]), [1]);
-    const lengthScale = 1.0 / Math.max(0.65, Math.min(1.35, Number(rate || 1.0)));
-    const scales = new self.ort.Tensor('float32', Float32Array.from([0.667, lengthScale, 0.8]), [3]);
-    const out = await session.run({ input, input_lengths: lengths, scales });
-    const firstKey = Object.keys(out)[0];
-    const pcm = out[firstKey] && out[firstKey].data ? new Float32Array(out[firstKey].data) : null;
-    const sampleRate = (cfg.audio && cfg.audio.sample_rate) || 22050;
-    if (!pcm || pcm.length === 0) return { ok: false, fallback: true };
-    const result = { ok: true, pcm, sampleRate };
-    pcmCache.set(cacheKey, result);
-    if (pcmCache.size > 32) {
-      pcmCache.delete(pcmCache.keys().next().value);
-    }
-    return result;
-  } catch (_) {
-    return { ok: false, fallback: true };
+    const res = await fetch(HERE + 'voice.json');
+    if (res.ok) runtime = JSON.parse(await res.text());
+  } catch (_) { /* the start page, or no network */ }
+  const dir = await folder();
+  if (!self.FileSystemFileHandle || !('createSyncAccessHandle' in self.FileSystemFileHandle.prototype)) throw new Error('no storage');
+  const have = {};
+  for (const v of voices) {
+    const done = (await sizeOf(dir, v.id + '.ok')) >= 0;
+    have[v.id] = done ? v.size : Math.max(0, await sizeOf(dir, v.id + '.onnx'));
   }
+  const known = new Set(voices.map((v) => v.id));
+  for await (const name of dir.keys()) if (!known.has(name.replace(/\.(onnx|json|ok)$/, ''))) await drop(dir, name);
+  const root = await self.navigator.storage.getDirectory();
+  await root.removeEntry('escriba-voices', { recursive: true }).catch(() => {});
+  let free = -1;
+  try {
+    const e = await self.navigator.storage.estimate();
+    free = e.quota - e.usage;
+  } catch (_) { /* not told */ }
+  return { ok: true, runtime: !!runtime, free, have: JSON.stringify(have) };
 }
 
-self.onmessage = async (event) => {
-  const msg = event.data || {};
-  const id = msg.id;
-  try {
-    if (msg.type === 'download') {
-      const res = await downloadVoiceFromHF(msg.locale, msg.tier || 'medium');
-      self.postMessage({ id, ...res });
-      return;
-    }
-    if (msg.type === 'status') {
-      const cached = (await hasCachedVoice(msg.locale, 'medium')) || (await hasCachedVoice(msg.locale, 'low'));
-      // ready: downloaded, and the runtime that speaks it is loaded.
-      self.postMessage({ id, type: 'status', locale: msg.locale, cached, ready: cached && typeof self.ort !== 'undefined' });
-      return;
-    }
-    if (msg.type === 'prefetch') {
-      const res = await synthesizePiper(msg.text || '', msg.locale || 'en-US', msg.rate || 1.0);
-      self.postMessage({ id, ok: !!res.ok });
-      return;
-    }
-    if (msg.type === 'synthesize') {
-      const res = await synthesizePiper(msg.text || '', msg.locale || 'en-US', msg.rate || 1.0);
-      self.postMessage({ id, ...res });
-      return;
-    }
-    self.postMessage({ id, ok: false });
-  } catch (err) {
-    self.postMessage({ id, ok: false, fallback: true, error: String(err) });
+// Fetches the next piece of a voice. `have`: how much is here now.
+async function piece({ voice, url, size, sha256 }) {
+  const dir = await folder();
+  const file = voice + '.onnx';
+  if ((await sizeOf(dir, voice + '.ok')) >= 0) return { ok: true, have: size };
+  let have = Math.max(0, await sizeOf(dir, file));
+  if (have > size) {
+    await drop(dir, file);
+    have = 0;
   }
+  if (have < size) {
+    const end = Math.min(size, have + PIECE);
+    // Not kept twice: the browser's cache would hold every piece as well.
+    const res = await fetch(url, { headers: { Range: `bytes=${have}-${end - 1}` }, cache: 'no-store' });
+    if (res.status !== 206) {
+      await res.body?.cancel();
+      return { ok: false, have, error: `HTTP ${res.status}` };
+    }
+    const bytes = new Uint8Array(await res.arrayBuffer());
+    if (bytes.length !== end - have) return { ok: false, have, error: 'short' };
+    if (await write(dir, file, bytes, have)) have = end;
+  }
+  if (have < size) return { ok: true, have };
+  const cfg = await fetch(url + '.json', { cache: 'no-store' });
+  if (!cfg.ok) return { ok: false, have: size - 1, error: `HTTP ${cfg.status}` };
+  const cfgText = await cfg.text();
+  JSON.parse(cfgText);
+  const model = await (await (await dir.getFileHandle(file)).getFile()).arrayBuffer();
+  const sum = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', model)), (b) => b.toString(16).padStart(2, '0')).join('');
+  if (sum !== sha256) {
+    await drop(dir, file);
+    return { ok: false, have: 0, error: 'checksum' };
+  }
+  await write(dir, voice + '.json', new TextEncoder().encode(cfgText), 0);
+  await write(dir, voice + '.ok', new Uint8Array([1]), 0);
+  // The runtime now too, so that sw.js keeps it for use without a network.
+  await Promise.all([ort(), espeak(JSON.parse(cfgText).espeak.voice)]).catch(() => {});
+  return { ok: true, have: size };
+}
+
+// ----------------------------------------------------------- the two engines
+
+let ortReady = null;
+function ort() {
+  return ortReady ??= (async () => {
+    const o = await import(HERE + 'ort.wasm.bundle.min.mjs');
+    o.env.wasm.numThreads = 1;
+    o.env.wasm.wasmPaths = { wasm: HERE + 'ort-wasm-simd-threaded.wasm' };
+    o.env.logLevel = 'error';
+    // Fetched now, not when the first voice is opened.
+    await fetch(HERE + 'ort-wasm-simd-threaded.wasm').then((r) => r.arrayBuffer()).then((b) => { o.env.wasm.wasmBinary = b; });
+    return o;
+  })().catch((e) => { ortReady = null; throw e; });
+}
+
+let espeakReady = null;
+const dictionaries = new Map();
+async function espeak(voice) {
+  espeakReady ??= (async () => {
+    const module = await (await import(HERE + 'espeak-ng.js')).default();
+    return { module, worker: new module.eSpeakNGWorker() };
+  })().catch((e) => { espeakReady = null; throw e; });
+  const e = await espeakReady;
+  const lang = voice.split('-')[0];
+  if (!dictionaries.has(lang)) {
+    dictionaries.set(lang, fetch(HERE + 'dict/' + lang).then(async (r) => {
+      if (!r.ok) throw new Error('no dictionary');
+      e.module.FS.writeFile(`/usr/share/espeak-ng-data/${lang}_dict`, new Uint8Array(await r.arrayBuffer()));
+    }).catch((x) => { dictionaries.delete(lang); throw x; }));
+  }
+  await dictionaries.get(lang);
+  if (e.worker.set_voice(voice) !== 0) throw new Error('no such language');
+  return e;
+}
+
+// The model's durations are inside it, not among its outputs. A protobuf
+// message may be continued: a second `graph` holding one more output is
+// joined with the first.
+function withDurations(model) {
+  const name = new TextEncoder().encode('/Ceil_output_0');
+  const value = [0x0a, name.length, ...name];
+  const output = [0x62, value.length, ...value];
+  const more = [0x3a, output.length, ...output];
+  const all = new Uint8Array(model.byteLength + more.length);
+  all.set(new Uint8Array(model));
+  all.set(more, model.byteLength);
+  return all;
+}
+
+// Two voices at most: each takes some 100 MB.
+const open = new Map();
+async function session(voice) {
+  let v = open.get(voice);
+  if (v) {
+    open.delete(voice);
+    open.set(voice, v);
+    return v;
+  }
+  const o = await ort(), dir = await folder();
+  if ((await sizeOf(dir, voice + '.ok')) < 0) throw new Error('not here');
+  const file = async (n) => (await dir.getFileHandle(n)).getFile();
+  const cfg = JSON.parse(await (await file(voice + '.json')).text());
+  const model = await (await file(voice + '.onnx')).arrayBuffer();
+  const options = { executionProviders: ['wasm'] };
+  let s;
+  try {
+    s = await o.InferenceSession.create(withDurations(model), options);
+  } catch (_) {
+    s = await o.InferenceSession.create(new Uint8Array(model), options);
+  }
+  v = { o, s, cfg };
+  open.set(voice, v);
+  if (open.size > 2) {
+    const [old, x] = open.entries().next().value;
+    open.delete(old);
+    await x.s.release();
+  }
+  return v;
+}
+
+// ------------------------------------------------------------- the phonemes
+
+const MARKS = /([.!?…。！？؟।]+|[,;:،؛、，；：]+)["'”’»)\]]*(?=\s|$)/gu;
+const SAID = { '.': '.', '…': '.', '。': '.', '।': '.', '!': '!', '！': '!', '?': '?', '？': '?', '؟': '?', ',': ',', '،': ',', '、': ',', '，': ',', ';': ';', '؛': ';', '；': ';', ':': ':', '：': ':' };
+
+function clauses(text) {
+  const out = [];
+  let at = 0;
+  for (const m of text.matchAll(MARKS)) {
+    out.push({ at, text: text.slice(at, m.index), mark: SAID[m[1][0]] });
+    at = m.index + m[0].length;
+  }
+  if (text.slice(at).trim()) out.push({ at, text: text.slice(at), mark: '.' });
+  return out.filter((c) => /[\p{L}\p{N}]/u.test(c.text));
+}
+
+function cString(heap, p) {
+  let e = p;
+  while (heap[e]) e++;
+  return new TextDecoder().decode(heap.subarray(p, e));
+}
+
+// The words of a clause in phonemes: [{at: offset in the clause, ipa}].
+function phonemes({ module, worker }, text) {
+  const clean = (s) => s.replace(/\([^)]*\)|[_\u200d\n]/g, '');
+  const groups = clean(cString(module.HEAPU8, worker.convert_to_phonemes(text, true).ptr)).split(' ').filter(Boolean);
+  // eSpeak counts letters; the page counts UTF-16.
+  const offsets = [];
+  let u = 0;
+  for (const c of text) {
+    offsets.push(u);
+    u += c.length;
+  }
+  const words = [];
+  worker.synthesize(text, (_, events) => {
+    for (const e of events) {
+      if (e.type === 'word') words.push({ at: offsets[Math.max(0, e.text_position - 1)] ?? 0, ipa: '' });
+      else if (e.type === 'phoneme' && words.length) words[words.length - 1].ipa += clean(e.id || '');
+    }
+  });
+  const said = words.filter((w) => w.ipa).sort((a, b) => a.at - b.at);
+  if (!groups.length) return said;
+  return groups.map((ipa, i) => ({
+    at: said.length === groups.length ? said[i].at : (said[Math.floor((i * said.length) / groups.length)]?.at ?? 0),
+    ipa,
+  }));
+}
+
+// Sentences as the model reads them, each with the words that begin in it.
+function sentences(engine, cfg, text) {
+  const map = cfg.phoneme_id_map, joined = new Set((cfg.vowel_clusters || []).map((c) => c.join('')));
+  const fresh = () => ({ ids: [1, 0], words: [] });
+  const out = [];
+  let s = fresh();
+  const say = (chars) => {
+    for (let i = 0; i < chars.length; i++) {
+      let p = chars[i];
+      if (i + 1 < chars.length && joined.has(p + chars[i + 1]) && map[p + chars[i + 1]]) p += chars[++i];
+      for (const id of map[p] || []) s.ids.push(id, 0);
+    }
+  };
+  const close = () => {
+    if (s.words.length) {
+      s.ids.push(2);
+      out.push(s);
+    }
+    s = fresh();
+  };
+  for (const c of clauses(text)) {
+    phonemes(engine, c.text).forEach((w, i) => {
+      if (i > 0) say([' ']);
+      s.words.push({ at: c.at + w.at, id: s.ids.length });
+      say([...w.ipa.normalize('NFD')]);
+    });
+    say([c.mark]);
+    if (/[.!?]/.test(c.mark) || s.ids.length > 700) close();
+    else say([' ']);
+  }
+  close();
+  return out;
+}
+
+// ---------------------------------------------------------------- the sound
+
+const GAP = 0.22;
+const cache = new Map();
+
+// {pcm, sampleRate, exact, words: Float64Array [offset, second, ...]}
+async function synthesize({ voice, text, rate }) {
+  const key = `${voice}|${Number(rate).toFixed(2)}|${text}`;
+  const hit = cache.get(key);
+  if (hit) return hit;
+  const { o, s, cfg } = await session(voice);
+  const engine = await espeak(cfg.espeak.voice);
+  const { noise_scale: noise, length_scale: length, noise_w: noiseW } = cfg.inference;
+  const sampleRate = cfg.audio.sample_rate, hop = cfg.hop_length || 256;
+  const parts = [], words = [];
+  let samples = 0, exact = true;
+  for (const line of sentences(engine, cfg, text)) {
+    if (parts.length) {
+      const gap = new Float32Array(Math.round(GAP * sampleRate));
+      parts.push(gap);
+      samples += gap.length;
+    }
+    const n = line.ids.length;
+    const out = await s.run({
+      input: new o.Tensor('int64', BigInt64Array.from(line.ids, BigInt), [1, n]),
+      input_lengths: new o.Tensor('int64', BigInt64Array.from([BigInt(n)]), [1]),
+      scales: new o.Tensor('float32', Float32Array.from([noise, length / rate, noiseW]), [3]),
+    });
+    const pcm = out[s.outputNames[0]].data;
+    const frames = out['/Ceil_output_0']?.data;
+    if (!frames || frames.length !== n) exact = false;
+    let at = 0, id = 0;
+    for (const w of line.words) {
+      for (; id < w.id; id++) at += exact ? frames[id] * hop : pcm.length / n;
+      words.push(w.at, (samples + at) / sampleRate);
+    }
+    parts.push(pcm);
+    samples += pcm.length;
+  }
+  if (!samples) throw new Error('nothing to say');
+  const all = new Float32Array(samples);
+  let at = 0, loud = 0.01;
+  for (const p of parts) {
+    all.set(p, at);
+    at += p.length;
+  }
+  for (const x of all) loud = Math.max(loud, Math.abs(x));
+  for (let i = 0; i < all.length; i++) all[i] *= 0.9 / loud;
+  const res = { ok: true, pcm: all, sampleRate, exact, words: Float64Array.from(words) };
+  cache.set(key, res);
+  if (cache.size > 32) cache.delete(cache.keys().next().value);
+  return res;
+}
+
+// One at a time: neither engine can do two things at once.
+let line = Promise.resolve();
+const inTurn = (f) => (line = line.then(f, f));
+let wanted = 0;
+
+async function answer(msg) {
+  switch (msg.type) {
+    case 'probe':
+      return probe(JSON.parse(msg.voices));
+    case 'piece':
+      return piece(msg);
+    case 'synthesize':
+      wanted = msg.id;
+      // Overtaken while it waited: nobody listens any more.
+      return inTurn(() => (wanted === msg.id ? synthesize(msg) : { ok: false }));
+    case 'prefetch':
+      await inTurn(() => synthesize(msg));
+      return { ok: true };
+  }
+  return { ok: false };
+}
+
+self.onmessage = async ({ data }) => {
+  let res;
+  try {
+    res = await answer(data);
+  } catch (e) {
+    res = { ok: false, error: String(e) };
+  }
+  self.postMessage({ ...res, id: data.id });
 };
