@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:escriba/app/services.dart' show SettingKeys;
 import 'package:escriba/app/platform/pwa_install.dart';
 import 'package:escriba/audio/audio.dart';
 import 'package:escriba/grading/grading_core.dart';
