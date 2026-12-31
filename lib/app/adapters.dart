@@ -16,6 +16,7 @@ import '../learning/learning.dart' as learning;
 import '../storage/records.dart' as storage;
 import 'arabic_joining.dart';
 import 'familiar_words.dart';
+import 'script_info.dart';
 
 // ------------------------------------------------------------ content → learning
 
@@ -322,11 +323,14 @@ List<WordEntry> wordEntriesFor(
   List<String> knownLanguages = const ['en', 'fr', 'es'],
 }) {
   final keyOf = <String, String>{};
+  // A Chinese item names both its forms; a track teaches one of them.
+  final otherForm = switch (scriptId) { 'hans' => 'traditional', 'hant' => 'simplified', _ => null };
+  final iso = ScriptInfo.of(scriptId).iso;
   var longest = 1;
   for (final l in letters) {
     final it = catalog.item(l.id);
     if (it == null) continue;
-    for (final g in {it.glyph, ...it.forms.values, for (final v in it.variants) v.glyph}) {
+    for (final g in {it.glyph, for (final f in it.forms.entries) if (f.key != otherForm) f.value, for (final v in it.variants) v.glyph}) {
       if (g.isEmpty) continue;
       keyOf.putIfAbsent(g, () => l.stateKey);
       longest = math.max(longest, g.runes.length);
@@ -463,7 +467,7 @@ List<WordEntry> wordEntriesFor(
   }
   for (final l in letters) {
     final it = catalog.item(l.id);
-    for (final e in it?.examples ?? const <Example>[]) {
+    for (final e in it?.examplesFor(iso) ?? const <Example>[]) {
       add(e.text, e.translit ?? e.reading, e.meanings, bonus: 8000, ttsText: e.speakText, cognateOf: e.cognateOf);
     }
   }

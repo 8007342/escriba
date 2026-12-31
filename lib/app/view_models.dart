@@ -885,7 +885,8 @@ class StrokeHintView {
 class StrokeDemoView {
   const StrokeDemoView({required this.glyph, required this.strokes, this.cellSpace = false, this.beta = false, this.charStarts = const []});
 
-  /// Index of each character's first stroke (empty: not known; `nf-strokes`).
+  /// Index of each character's first stroke (`[0]` for a letter; empty: not
+  /// known, read as one character).
   final List<int> charStarts;
 
   /// The order of the strokes rests on thin evidence.
