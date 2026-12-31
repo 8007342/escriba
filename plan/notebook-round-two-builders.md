@@ -34,3 +34,16 @@ Seams:
   itself is scribbles'.
 - Left-handed: tabs owns the setting. There is a left-hand layout for the card
   already; find it and drive both from the one toggle.
+
+## Added later on 2026-12-31
+
+| name | requests | owns |
+|---|---|---|
+| card-kinds | 18 | new files for the kinds of card, their icons and small art; joins them to the card after `card` is merged |
+| korean | 20 | `docs/research/scribbles/content/*ko*`, `tool/scribbles/`, the built files in `assets/scribbles/` |
+| scribbles | also 19, 21 | as above |
+| card | also 22 | as above |
+
+New art is drawn like the rest in `docs/research/scribbles/drawings/` (ballpoint
+line art, ours, no outside pictures). `korean` alone rebuilds `assets/scribbles/`;
+others add drawings to the sources and say so in their report.
