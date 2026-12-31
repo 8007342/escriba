@@ -60,6 +60,25 @@ void main() {
     expect(h.step, step);
   }
 
+  group('strokes that yield to the pen', () {
+    sequenceTest('go at once, count as help, and come back when the pen rests', (t) async {
+      final h = HintSequence(strokesYield: true)
+        ..attach()
+        ..start(inputs())
+        ..strokesReady();
+      opened.add(h);
+      await until(t, h, HintStep.strokes);
+      h.penDown(null);
+      expect((h.strokes, h.step, h.model), (false, HintStep.full, 1));
+      expect(h.reached, HintStep.strokes);
+      await t.pump(const Duration(seconds: 20));
+      expect(h.strokes, isFalse);
+      h.penRest();
+      await until(t, h, HintStep.strokes);
+      expect(h.strokesRun, 2);
+    });
+  });
+
   group('the steps', () {
     sequenceTest('come in order at the computed times, and then nothing is left', (t) async {
       final i = inputs(), w = hintWaits(i), h = open(i);

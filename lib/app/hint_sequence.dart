@@ -28,7 +28,11 @@ enum HintIcon { closedEye, openEye, pencil }
 /// Who owns the ink calls [start], [penDown], [penRest], [finish] and
 /// [restart]; the rail's third icon calls [tap].
 class HintSequence extends ChangeNotifier {
-  HintSequence({this.config = const HintTimingConfig()});
+  HintSequence({this.config = const HintTimingConfig(), this.strokesYield = false});
+
+  /// The strokes go as soon as the pen comes down, all of them, and a rest of
+  /// the pen brings them back. Otherwise they stay and are wiped around it.
+  final bool strokesYield;
 
   final HintTimingConfig config;
 
@@ -224,7 +228,12 @@ class HintSequence extends ChangeNotifier {
         _reach(HintStep.strokes);
     }
     _writing = true;
-    if (reopened) notifyListeners();
+    final yields = strokesYield && _strokes;
+    if (yields) {
+      _strokes = false;
+      _step = HintStep.full;
+    }
+    if (reopened || yields) notifyListeners();
   }
 
   /// The pen went up and the item still looks unfinished. True when more

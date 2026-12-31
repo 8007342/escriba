@@ -14,12 +14,14 @@ import 'package:escriba/app/view_models.dart';
 import 'package:escriba/grading/handwriting_grader.dart';
 import 'package:escriba/learning/learning.dart' as learning;
 import 'package:escriba/notebook/pages/stroke_demo.dart';
+import 'package:escriba/scribbles/scribble_controller.dart';
 import 'package:flutter/widgets.dart' hide Baseline;
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../test/app/app_helpers.dart';
 import '../../test/grading/ref_loader_test.dart' show SpaFallbackBundle;
 import '../../test/helpers.dart' show loadScriptFonts, loadUiFonts;
+import '../../test/scribbles/scribble_app.dart';
 
 void main() {
   final loader = RefGlyphLoader(bundle: SpaFallbackBundle());
@@ -55,6 +57,8 @@ void main() {
     for (final (name, texts) in [
       ('words', [('hans', '中国'), ('hant', '學生'), ('hant', '國'), ('hant', '我'), ('jpan', 'きょう')]),
       ('hebrew', [('hebr', 'א'), ('hebr', 'ב'), ('hebr', 'ו'), ('hebr', 'מ'), ('hebr', 'ק'), ('hebr', 'ש')]),
+      ('letters-apart', [('latn-fr', 'cœur'), ('latn-es', 'hablar'), ('cyrl', 'молоко'), ('grek', 'γράφω'), ('hebr', 'שמש'), ('hang', '사람')]),
+      ('letters-joined', [('arab', 'مكتبة'), ('arab', 'دائرة'), ('deva', 'नदी'), ('deva', 'अनार'), ('deva', 'दुकान')]),
     ]) {
       final rows = <(String, StrokeDemoView)>[];
       await tester.runAsync(() async {
@@ -63,7 +67,7 @@ void main() {
           final (c, word) = card(s, track, text);
           StrokeDemoView? demo;
           await loadDemo(s, c, word: word, item: word == null ? s.catalog.item(c.itemId) : null, isCurrent: () => true, show: (d, {judged}) => demo = d);
-          rows.add((ScriptInfo.of(track).styles.first.fontFamily, demo!));
+          rows.add((ScriptInfo.of(track).demoFont ?? ScriptInfo.of(track).styles.first.fontFamily, demo!));
         }
       });
       await tester.pumpWidget(CustomPaint(painter: _Strips(rows), size: Size.infinite));
@@ -75,6 +79,10 @@ void main() {
     ('tablet-landscape', const Size(1180, 820), 'hant', '學生'),
     ('tablet-portrait', const Size(820, 1180), 'jpan', 'きょう'),
     ('phone-portrait', const Size(390, 844), 'hans', '中国'),
+    ('tablet-landscape-spanish', const Size(1180, 820), 'latn-es', 'hablar'),
+    ('tablet-portrait-arabic', const Size(820, 1180), 'arab', 'مكتبة'),
+    ('phone-portrait-hindi', const Size(390, 844), 'deva', 'बुनना'),
+    ('phone-portrait-korean', const Size(390, 844), 'hang', '사람'),
     ('phone-portrait-hebrew', const Size(390, 844), 'hebr', 'ש'),
   ]) {
     testWidgets(name, (tester) async {
@@ -97,6 +105,31 @@ void main() {
       await expectLater(find.byType(EscribaApp), matchesGoldenFile('../../docs/ux/stroke-demo-$name.png'));
       s.dispose();
       await tester.pump(const Duration(seconds: 1));
+    });
+  }
+
+  for (final (name, size, id, track) in [
+    ('scribble-tablet-landscape', const Size(1180, 820), 'es.home.5', 'latn-es'),
+    ('scribble-tablet-portrait', const Size(820, 1180), 'ar.people_family.1', 'arab'),
+    ('scribble-phone-portrait', const Size(390, 844), 'fr.people_family.1', 'latn-fr'),
+  ]) {
+    testWidgets(name, (tester) async {
+      ScribbleController.source = FileScribbles(only: sentenceOf(id));
+      addTearDown(() => ScribbleController.source = const ScribbleSource());
+      final s = await tester.runAsync(() => open(track)) as AppServices;
+      final c = scribblesOf(await pumpReal(tester, size, s));
+      await tester.pump(const Duration(milliseconds: 50));
+      await toScribble(tester);
+      for (var i = 0; i < 600 && !c.hint.strokes; i++) {
+        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 1)));
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+      final demo = tester.state<StrokeOrderDemoState>(find.byType(StrokeOrderDemo));
+      for (var i = 0; i < 400 && demo.progress < 0.7; i++) {
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+      await expectLater(find.byType(EscribaApp), matchesGoldenFile('../../docs/ux/stroke-demo-$name.png'));
+      await closeApp(tester, s);
     });
   }
 }
@@ -123,7 +156,7 @@ class _Strips extends CustomPainter {
         canvas.drawRect(cell, Paint()..color = const Color(0x2260A0D0)..style = PaintingStyle.stroke);
         final tp = TextPainter(
           text: TextSpan(text: demo.glyph, style: TextStyle(fontFamily: font, fontSize: em, color: const Color(0x33000000))),
-          textDirection: font == ScriptFontFamilies.notoSansHebrew ? TextDirection.rtl : TextDirection.ltr,
+          textDirection: font == ScriptFontFamilies.notoSansHebrew || font == ScriptFontFamilies.amiri ? TextDirection.rtl : TextDirection.ltr,
         )..layout();
         // The baseline is 0.88 em below the top of the em square.
         tp.paint(canvas, Offset(box.center.dx - tp.width / 2, box.top + 0.88 * em - tp.computeDistanceToActualBaseline(TextBaseline.alphabetic)));

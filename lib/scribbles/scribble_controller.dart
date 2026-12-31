@@ -142,7 +142,11 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
   late final _scheduler = learning.ReviewScheduler(config: _planner()?.config ?? const learning.PacingConfig());
 
   @override
-  final HintSequence hint = HintSequence();
+  final HintSequence hint = HintSequence(
+    // Longer on the whole model than a card stands before the strokes come.
+    config: const HintTimingConfig(fullBase: 2.4, fullBaseNew: 1.6, fullMax: 8),
+    strokesYield: true,
+  );
   final InkController ink = InkController();
   late final CompletionDetector _detector = CompletionDetector(clock: pkg_clock.clock.now);
   Timer? _check;
@@ -472,14 +476,16 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
 
   void _loadDemo(ScribbleSentence x) {
     final item = _item;
-    // The strokes are of the letter as it stands alone.
-    if (item == null || _writing.text != x.answer) return;
+    // The strokes are of the letter as it stands alone, on the font they
+    // were fitted to.
+    if (_writing.text != x.answer || (info.demoFont ?? _writing.style.fontFamily) != _writing.style.fontFamily) return;
     unawaited(
       loadDemo(
         s,
-        learning.Card(itemId: item.id, script: track, assistance: learning.Assistance.recall, isNew: false, isReview: false, hand: _writing.hand),
+        learning.Card(itemId: item?.id ?? x.answer, script: track, assistance: learning.Assistance.recall, isNew: false, isReview: false, hand: _writing.hand),
         item: _glyph,
-        word: item.isWord ? s.wordEntry(item.id) : null,
+        // Any answer, whether the app teaches the word or not.
+        text: x.answer,
         isCurrent: () => !_disposed && identical(sentence, x),
         show: (d, {judged}) {
           if (d.glyph != _writing.text) return;

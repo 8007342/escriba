@@ -5,6 +5,11 @@
 --   ttx -q -t cmap -t glyf -t hhea -t head -t hmtx -o /tmp/gowun.ttx \
 --       assets/fonts/script/GowunDodum-Regular.ttf
 --   lua tool/refs/hangul.lua <gowun.ttx> [assets/refs/hangul] [--preview sheet.png]
+--   lua tool/refs/hangul.lua <gowun.ttx> --words [--jobs 8] [--preview sheet.png]
+--
+-- --words writes assets/refs/hangul_words instead: every syllable of the model
+-- font, each jamo moved freely until it lies on the ink. The font is cut to the texts of the app. They are only shown, in
+-- the demo of a word: the grader reads the pack's set alone.
 --
 -- The medians are original work (no upstream stroke data; see
 -- docs/research/hangul.md §5). Each jamo below is a list of strokes in the
@@ -26,16 +31,20 @@ local json = require("json")
 local script_dir = arg[0]:gsub("[^/]+$", "")
 local repo = script_dir .. "../../"
 
-local ttx_path, out, preview, debug_glyphs
+local ttx_path, out, preview, debug_glyphs, words, part
+local jobs = 8
 do
   local pos = {}
   local i = 1
   while i <= #arg do
     if arg[i] == "--preview" then preview = arg[i + 1]; i = i + 2
+    elseif arg[i] == "--words" then words = true; i = i + 1
+    elseif arg[i] == "--jobs" then jobs = tonumber(arg[i + 1]); i = i + 2
+    elseif arg[i] == "--part" then part = arg[i + 1]; i = i + 2
     elseif arg[i] == "--debug" then debug_glyphs = arg[i + 1]; i = i + 2
     else pos[#pos + 1] = arg[i]; i = i + 1 end
   end
-  ttx_path, out = pos[1], pos[2] or (repo .. "assets/refs/hangul")
+  ttx_path, out = pos[1], pos[2] or (repo .. "assets/refs/hangul" .. (words and "_words" or ""))
   if not ttx_path then
     io.stderr:write("usage: hangul.lua <font.ttx> [out_dir] [--preview sheet.png]\n"); os.exit(2)
   end
@@ -128,6 +137,13 @@ local COMPOSED = {
   ["ㅃ"] = { { "ㅂ", { 0, 0, .44, 1 } }, { "ㅂ", { .56, 0, 1, 1 } } },
   ["ㅆ"] = { { "ㅅ", { 0, 0, .48, 1 } }, { "ㅅ", { .52, 0, 1, 1 } } },
   ["ㅉ"] = { { "ㅈ", { 0, 0, .48, 1 } }, { "ㅈ", { .52, 0, 1, 1 } } },
+  ["ㄳ"] = { { "ㄱ", { 0, 0, .44, 1 } }, { "ㅅ", { .54, 0, 1, 1 } } },
+  ["ㄵ"] = { { "ㄴ", { 0, 0, .44, 1 } }, { "ㅈ", { .52, 0, 1, 1 } } },
+  ["ㄶ"] = { { "ㄴ", { 0, 0, .44, 1 } }, { "ㅎ", { .52, 0, 1, 1 } } },
+  ["ㄺ"] = { { "ㄹ", { 0, 0, .46, 1 } }, { "ㄱ", { .56, 0, 1, 1 } } },
+  ["ㄻ"] = { { "ㄹ", { 0, 0, .46, 1 } }, { "ㅁ", { .56, 0, 1, 1 } } },
+  ["ㄼ"] = { { "ㄹ", { 0, 0, .46, 1 } }, { "ㅂ", { .56, 0, 1, 1 } } },
+  ["ㅄ"] = { { "ㅂ", { 0, 0, .44, 1 } }, { "ㅅ", { .54, 0, 1, 1 } } },
   ["ㅐ"] = { { "ㅏ", { 0, 0, .62, 1 } }, { "ㅣ", { .95, 0, .95, 1 } } },
   ["ㅒ"] = { { "ㅑ", { 0, 0, .62, 1 } }, { "ㅣ", { .95, 0, .95, 1 } } },
   ["ㅔ"] = { { "ㅓ", { 0, 0, .62, 1 } }, { "ㅣ", { .95, 0, .95, 1 } } },
@@ -464,6 +480,268 @@ local function medians(ch)
   return concat(I, V, F), (#acc > 0) and acc or nil
 end
 
+-- The syllables of words (--words) are placed more freely, as nobody looks
+-- them over one by one: every simple jamo has a box of its own, and its edges,
+-- then the corners of its strokes, move until strokes and ink lie on each
+-- other, bars on bars and uprights on uprights. `ink`: the middle of the ink,
+-- each place with its run (1 across, 2 down, 0 neither); `D[1]`, `D[2]`: how
+-- far a place is from ink a bar, or an upright, may lie on.
+local function middle(d)
+  local cap, ink, runs = SW / 2 * RES, {}, {}
+  local function deep(x, y) return x >= 0 and y >= 0 and x < RES and y < RES and d[y * RES + x] or 0 end
+  -- The ridge of the ink, wherever it is thick or thin.
+  local mid = {}
+  for y = 0, RES - 1 do for x = 0, RES - 1 do
+    local v = deep(x, y)
+    if v >= cap * .35 then
+      local top = v
+      for dy = -2, 2 do for dx = -2, 2 do top = math.max(top, deep(x + dx, y + dy)) end end
+      mid[y * RES + x] = v >= top - .8
+    end
+  end end
+  local function on(x, y) return x >= 0 and y >= 0 and x < RES and y < RES and mid[y * RES + x] end
+  local function len(x, y, dx, dy)
+    local n = 1
+    while on(x + dx * n, y + dy * n) do n = n + 1 end
+    local m = 1
+    while on(x - dx * m, y - dy * m) do m = m + 1 end
+    return n + m - 1
+  end
+  for y = 0, RES - 1 do for x = 0, RES - 1 do
+    if on(x, y) then
+      local h, v = len(x, y, 1, 0), len(x, y, 0, 1)
+      runs[y * RES + x] = h > 1.8 * v and 1 or v > 1.8 * h and 2 or 0
+      -- Along slanted lines, or a thin ridge could fall between.
+      if (x + 2 * y) % 5 == 0 then ink[#ink + 1] = { (x + .5) / RES, (y + .5) / RES, runs[y * RES + x] } end
+    end
+  end end
+  local Ds = {}
+  for run = 0, 2 do
+    local D = {}
+    for i = 0, RES * RES - 1 do D[i] = runs[i] and (run == 0 or runs[i] ~= 3 - run) and 0 or 1e9 end
+    local function at(x, y) if x < 0 or y < 0 or x >= RES or y >= RES then return 1e9 end return D[y * RES + x] end
+    for y = 0, RES - 1 do for x = 0, RES - 1 do local i = y * RES + x
+      D[i] = math.min(D[i], at(x - 1, y) + 1, at(x, y - 1) + 1, at(x - 1, y - 1) + 1.4, at(x + 1, y - 1) + 1.4) end end
+    for y = RES - 1, 0, -1 do for x = RES - 1, 0, -1 do local i = y * RES + x
+      D[i] = math.min(D[i], at(x + 1, y) + 1, at(x, y + 1) + 1, at(x + 1, y + 1) + 1.4, at(x - 1, y + 1) + 1.4) end end
+    Ds[run] = D
+  end
+  return ink, Ds
+end
+
+local function sparse(strokes, step)
+  local pts = {}
+  for _, s in ipairs(strokes) do
+    for i = 1, #s - 1 do
+      local a, b = s[i], s[i + 1]
+      local w, h = math.abs(b[1] - a[1]), math.abs(b[2] - a[2])
+      local run = w > 2 * h and 1 or h > 2 * w and 2 or 0
+      local n = math.max(1, math.ceil(math.sqrt(w * w + h * h) / step))
+      for k = i == 1 and 0 or 1, n do pts[#pts + 1] = { a[1] + (b[1] - a[1]) * k / n, a[2] + (b[2] - a[2]) * k / n, run } end
+    end
+  end
+  return pts
+end
+
+-- What no block looks like: two strokes on one line, the right half of a
+-- double letter left of the other, a part above the one it hangs under.
+local function muddle(parts, drawn)
+  local bad = 0
+  local lines = {}
+  for i, p in ipairs(parts) do
+    local b = bounds(drawn[i])
+    if p.after then
+      local a = bounds(drawn[p.after])
+      bad = bad + math.max(0, a[1] + a[3] - b[1] - b[3] + .04)
+    end
+    if p.under then
+      local bar, arm = drawn[p.under][1], drawn[i][1]
+      bad = bad + math.max(0, bar[2][2] - arm[1][2] + .05) + math.max(0, bar[2][1] - arm[2][1] + .05)
+    end
+    for j = 1, i - 1 do
+      local over = bounds(drawn[j])
+      if parts[j].row < p.row then bad = bad + math.max(0, over[4] - b[2] - .03) end
+    end
+    for _, s in ipairs(drawn[i]) do
+      if #s == 2 then
+        local w, h = math.abs(s[2][1] - s[1][1]), math.abs(s[2][2] - s[1][2])
+        local k = h > w and 1 or 2
+        local l = { k, (s[1][k] + s[2][k]) / 2, math.min(s[1][3 - k], s[2][3 - k]), math.max(s[1][3 - k], s[2][3 - k]) }
+        for _, m in ipairs(lines) do
+          if m[1] == k and math.abs(m[2] - l[2]) < .05 then bad = bad + math.max(0, math.min(m[4], l[4]) - math.max(m[3], l[3])) end
+        end
+        lines[#lines + 1] = l
+      end
+    end
+  end
+  return .01 * bad
+end
+
+-- How badly the parts (lists of strokes) and the ink miss each other.
+local function misfit(parts, ink, D)
+  local pts, off = {}, 0
+  for _, p in ipairs(parts) do for _, q in ipairs(sparse(p, .03)) do pts[#pts + 1] = q end end
+  for _, q in ipairs(pts) do
+    local x, y = math.floor(q[1] * RES), math.floor(q[2] * RES)
+    local v = (x >= 0 and y >= 0 and x < RES and y < RES) and D[q[3]][y * RES + x] / RES or .3
+    off = off + math.min(v, .3) ^ 2
+  end
+  local bare = 0
+  for _, i in ipairs(ink) do
+    local best, x, y, run = .04, i[1], i[2], i[3]
+    for _, q in ipairs(pts) do
+      local dx, dy = q[1] - x, q[2] - y
+      local e = dx * dx + dy * dy
+      if e < best then
+        if run > 0 and q[3] == 3 - run then e = e + .01 end
+        if e < best then best = e end
+      end
+    end
+    bare = bare + best
+  end
+  return off / #pts + bare / #ink
+end
+
+-- The font draws the tick of ㅊ and ㅎ lying down.
+local LYING = {}
+for _, ch in ipairs({ "ㅊ", "ㅎ" }) do LYING[ch] = concat({ { { .32, .06 }, { .68, .06 } } }, { table.unpack(BASE[ch], 2) }) end
+
+local function pieces(ch, box, side)
+  if LYING[ch] then return { { LYING[ch], box } } end
+  if side and BASE[ch] and SIDE[ch] then return { { SIDE[ch], box } } end
+  if BASE[ch] then return { { BASE[ch], box } } end
+  local out = {}
+  for _, p in ipairs(COMPOSED[ch]) do
+    local r = p[2]
+    local w, h = box[3] - box[1], box[4] - box[2]
+    local sub = { box[1] + r[1] * w, box[2] + r[2] * h, box[1] + r[3] * w, box[2] + r[4] * h }
+    for _, q in ipairs(pieces(p[1], sub, side)) do out[#out + 1] = q end
+  end
+  return out
+end
+
+local ROWS = { -- where the parts of a block may lie, to start from
+  vertical = { { { 0, .1, .55, .8 }, { .62, 0, 1, 1 } } },
+  horizontal = { { { .15, 0, .85, .5 }, { 0, .5, 1, 1 } }, { { .15, 0, .85, .62 }, { 0, .7, 1, 1 } } },
+  mixed = { { { .05, 0, .62, .5 }, { 0, 0, 1, 1 } }, { { .05, 0, .62, .4 }, { 0, .05, 1, 1 } } },
+  vertical_final = { { { 0, .02, .55, .52 }, { .62, 0, 1, .6 }, { .15, .68, .9, 1 } } },
+  horizontal_final = {
+    { { .18, 0, .82, .3 }, { 0, .35, 1, .55 }, { .15, .68, .85, 1 } },
+    { { .18, 0, .82, .34 }, { 0, .44, 1, .66 }, { .15, .74, .85, 1 } },
+  },
+  mixed_final = { { { .05, 0, .6, .34 }, { 0, 0, 1, .66 }, { .15, .7, .9, 1 } } },
+}
+
+local MOVES = { { 1, 0, 1, 0 }, { 0, 1, 0, 1 }, { 1, 0, 0, 0 }, { 0, 1, 0, 0 }, { 0, 0, 1, 0 }, { 0, 0, 0, 1 } }
+local function settle(parts, steps, ink, D)
+  local drawn = {}
+  for i, p in ipairs(parts) do drawn[i] = fit(p[1], p[2]) end
+  local now = misfit(drawn, ink, D) + muddle(parts, drawn)
+  for _, step in ipairs(steps) do
+    for _ = 1, 3 do
+      local moved = false
+      for i, p in ipairs(parts) do
+        for _, m in ipairs(MOVES) do
+          for _, sign in ipairs({ 1, -1 }) do
+            local b = {}
+            for k = 1, 4 do b[k] = p[2][k] + m[k] * step * sign end
+            if b[3] >= b[1] - 1e-9 and b[4] >= b[2] - 1e-9 then
+              local was = drawn[i]
+              drawn[i] = fit(p[1], b)
+              local e = misfit(drawn, ink, D) + muddle(parts, drawn)
+              if e < now - 1e-9 then now, p[2], moved = e, b, true else drawn[i] = was end
+            end
+          end
+        end
+      end
+      if not moved then break end
+    end
+  end
+  return drawn, now
+end
+
+local function freely(ch)
+  local polys = cell_polygons(ch)
+  if not polys or #polys == 0 then return nil, "not in font" end
+  local l, v, t = decompose(ch)
+  local gb = inset(poly_bounds(polys))
+  local ink, D = middle(ink_map(polys))
+  local kind = (VERTICAL[v] and "vertical" or HORIZONTAL[v] and "horizontal" or "mixed") .. (t and "_final" or "")
+  math.randomseed(utf8.codepoint(ch), 7)
+  local tried = {}
+  for try = 1, 28 do
+    local rows = ROWS[kind][(try - 1) % #ROWS[kind] + 1]
+    local parts = {}
+    for k, c in ipairs({ l, v, t }) do
+      local r = rows[k]
+      local w, h = gb[3] - gb[1], gb[4] - gb[2]
+      local found = pieces(c, { gb[1] + r[1] * w, gb[2] + r[2] * h, gb[1] + r[3] * w, gb[2] + r[4] * h }, k == 1 and VERTICAL[v] ~= nil)
+      -- Over a final the bar of ㅝ lies lower in its part of the block.
+      if k == 2 and v == "ㅝ" and t then
+        local b = found[1][2]
+        found[1][2] = { b[1], b[2] + .2 * h, b[3], b[4] + .1 * h }
+      end
+      for n, p in ipairs(found) do
+        -- A final hangs under the rest, a lying vowel under its initial.
+        p.row = k == 3 and 2 or k == 2 and HORIZONTAL[v] and 1 or 0
+        if n > 1 and k ~= 2 then p.after = #parts end
+        -- The arm of ㅝ and ㅞ lies under the bar.
+        if n == 2 and (v == "ㅝ" or v == "ㅞ") then p.under = #parts end
+        -- The first tries start from the layout, the others beside it.
+        if try > #ROWS[kind] then
+          local x, y = (math.random() - .5) * .18, (math.random() - .5) * .22
+          p[2] = { p[2][1] + x, p[2][2] + y, p[2][3] + x, p[2][4] + y }
+        end
+        parts[#parts + 1] = p
+      end
+    end
+    local drawn, e = settle(parts, { .1, .04 }, ink, D)
+    tried[#tried + 1] = { parts, e }
+  end
+  table.sort(tried, function(a, b) return a[2] < b[2] end)
+  local best, least
+  for n = 1, 4 do
+    local drawn, now = settle(tried[n][1], { .05, .025, .012, .006 }, ink, D)
+    if not least or now < least then best, least = drawn, now end
+  end
+  -- The corners, a little: a bar that rises, a foot that sweeps.
+  local first = {}
+  for _, strokes in ipairs(best) do for _, s in ipairs(strokes) do for _, q in ipairs(s) do first[q] = { q[1], q[2] } end end end
+  local function cost()
+    local bent = 0
+    for q, f in pairs(first) do bent = bent + (q[1] - f[1]) ^ 2 + (q[2] - f[2]) ^ 2 end
+    return misfit(best, ink, D) + .02 * bent
+  end
+  local now = cost()
+  for _, step in ipairs({ .03, .015, .008, .015, .008 }) do
+    for _, strokes in ipairs(best) do
+      for _, s in ipairs(strokes) do
+        if #s <= 5 then
+          for _, q in ipairs(s) do
+            for _, m in ipairs({ { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 } }) do
+              local x, y = q[1], q[2]
+              q[1], q[2] = x + m[1] * step, y + m[2] * step
+              local e = cost()
+              if e < now - 1e-9 then now = e else q[1], q[2] = x, y end
+            end
+          end
+        end
+      end
+    end
+  end
+  local all = concat(table.unpack(best))
+  -- Ink no stroke reaches, or a stroke off the ink: no strokes for it.
+  local pts, bare, off = sparse(all, .015), 0, 0
+  for _, i in ipairs(ink) do
+    local e = 1
+    for _, q in ipairs(pts) do e = math.min(e, (q[1] - i[1]) ^ 2 + (q[2] - i[2]) ^ 2) end
+    bare = math.max(bare, math.sqrt(e))
+  end
+  for _, q in ipairs(pts) do off = math.max(off, D[0][math.floor(q[2] * RES) * RES + math.floor(q[1] * RES)] / RES) end
+  if bare > .082 or off > .06 then return nil, ("ink %.3f from the strokes, strokes %.3f off the ink"):format(bare, off) end
+  return all, nil, now
+end
+
 if debug_glyphs then -- contour bounds in the glyph's own bounds (u, v)
   for _, ch in ipairs(chars(debug_glyphs)) do
     local polys = cell_polygons(ch)
@@ -500,12 +778,59 @@ end
 local function r4(x) return math.floor(x * 10000 + 0.5) / 10000 end
 
 local pack = json.decode(readf(repo .. "assets/content/hang-ko.json"))
+if words then
+  local codes = {}
+  for code in pairs(font.cmap) do
+    if code >= 0xAC00 and code <= 0xD7A3 then codes[#codes + 1] = code end
+  end
+  table.sort(codes)
+  pack = { items = {} }
+  for i, code in ipairs(codes) do pack.items[i] = { glyph = utf8.char(code) } end
+end
+-- The free fit is slow: other processes each do a share of the syllables and
+-- hand back lines of "code, error, strokes".
+if part then
+  local k, n = part:match("(%d+)/(%d+)")
+  for i, it in ipairs(pack.items) do
+    if i % n == tonumber(k) then
+      local strokes, why, least = freely(it.glyph)
+      local t = {}
+      for j, s in ipairs(strokes or {}) do
+        local q = {}
+        for m, p in ipairs(s) do q[m] = ("%.5f %.5f"):format(p[1], p[2]) end
+        t[j] = table.concat(q, " ")
+      end
+      print(it.glyph .. "\t" .. (why or ("%.6f"):format(least)) .. "\t" .. table.concat(t, "|"))
+    end
+  end
+  os.exit(0)
+end
+local done = {}
+if words then
+  local shares = {}
+  for k = 0, jobs - 1 do shares[k] = io.popen(("lua '%s' '%s' --words --part %d/%d"):format(arg[0], ttx_path, k, jobs)) end
+  for k = 0, jobs - 1 do
+    for line in shares[k]:lines() do
+      local ch, note, rest = line:match("^(.-)\t(.-)\t(.*)$")
+      local strokes = {}
+      for one in rest:gmatch("[^|]+") do
+        local s = {}
+        for x, y in one:gmatch("(%S+) (%S+)") do s[#s + 1] = { tonumber(x), tonumber(y) } end
+        strokes[#strokes + 1] = s
+      end
+      done[ch] = #strokes > 0 and { strokes, nil, tonumber(note) } or { nil, note }
+    end
+    shares[k]:close()
+  end
+end
+local function shared(ch) return table.unpack(done[ch], 1, 3) end
 local glyphs, missing = {}, {}
 local results = {}
 os.execute("mkdir -p '" .. out .. "'")
 for _, it in ipairs(pack.items) do
   local ch = it.glyph
-  local strokes, acc = medians(ch)
+  local strokes, acc, least = (words and shared or medians)(ch)
+  if least then print(ch, ("%.6f"):format(least)) end
   if not strokes then
     missing[#missing + 1] = ch .. " (" .. tostring(acc) .. ")"
   else
@@ -534,7 +859,7 @@ for _, it in ipairs(pack.items) do
 end
 local idx = json.array({})
 for i, g in ipairs(glyphs) do idx[i] = g end
-writef(out .. "/index.json", json.encode({ set = "hangul", glyphs = idx }) .. "\n")
+writef(out .. "/index.json", json.encode({ set = words and "hangul_words" or "hangul", glyphs = idx }) .. "\n")
 writef(out .. "/NOTICE.txt", table.concat({
   "Reference medians for the Hangul jamo and syllable blocks, drawn for escriba by",
   "tool/refs/hangul.lua (original work, no upstream stroke data; see",
@@ -542,7 +867,7 @@ writef(out .. "/NOTICE.txt", table.concat({
   "left to right; initial, vowel, final). Positions are fitted to the outlines of",
   "Gowun Dodum (SIL OFL 1.1, assets/fonts/script/OFL-GowunDodum.txt); no outline data",
   "is stored here. Same licence as escriba (GPL-3.0).", "" }, "\n"))
-print(("wrote %d Hangul references to %s; problems: %s"):format(#glyphs, out, #missing > 0 and table.concat(missing, ", ") or "none"))
+print(("wrote %d Hangul references to %s; %d problems: %s"):format(#glyphs, out, #missing, #missing > 0 and table.concat(missing, ", ") or "none"))
 
 ---------------------------------------------------------------- preview
 -- A contact sheet (PNG): the glyph outline in grey, the medians coloured by
