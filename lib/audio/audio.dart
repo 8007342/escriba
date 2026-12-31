@@ -3,4 +3,4 @@ library;
 
 export 'speech_scheduler.dart';
 export 'speech_service.dart';
-export 'speech_stub.dart' if (dart.library.js_interop) 'speech_web.dart';
+export 'speech_native.dart' if (dart.library.js_interop) 'speech_web.dart';
