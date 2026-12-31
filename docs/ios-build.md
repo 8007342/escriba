@@ -60,9 +60,9 @@ Tools that build iOS apps on Linux exist (xtool, xcross), but the xcross project
 
 ## Results
 
-Workflow: `.github/workflows/ios-check.yml`. It signs nothing and uses no secrets. Standard macOS runners are free for public repositories.
+The GitHub results come from a workflow that signed nothing and used no secrets. Standard macOS runners are free for public repositories.
 
-It runs only on request (a tag `ios-check-<n>`, or by hand once it is on `main`): the owner wants few cloud minutes used.
+The workflow is **not in the repository**: the owner allows only `release.yml` there, and wants few cloud minutes used. Its last version can be read with `git show 757fd17:.github/workflows/ios-check.yml` (from `work/native-ios`), for whoever adds iOS to `release.yml` one day.
 
 | 2026-12-31, unsigned | GitHub `macos-26` | GitHub `xcode-27` | This Mac (Xcode 27.3) |
 |---|---|---|---|
