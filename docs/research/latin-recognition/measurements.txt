@@ -1,0 +1,159 @@
+Raw output, 2026-12-31. How to read it: README.md, section 'Measured'.
+
+== Letters, today's grader rule, one model font at a time (UJI, 60 writers)
+app pipeline today, Noto Sans                        right rejected  66.3% (n=3120)  wrong accepted  0.98% (n=78000)
+   a 98, h 96, q 96, n 91, g 88, u 87, d 85, b 83, i 79, m 79, p 76, r 70, l 66, z 62, t 62, y 58, v 57, w 54, s 54, f 52, e 48, x 46, c 38, j 38, k 32, o 28
+offline rule, Noto Sans                              right rejected  66.5% (n=3120)  wrong accepted  0.98% (n=78000)
+Kalam (school hand)                                  right rejected  65.4% (n=3120)  wrong accepted  1.27% (n=78000)
+   q 100, a 99, u 93, y 92, i 86, n 85, r 82, z 81, f 80, t 77, g 74, e 72, s 68, j 64, k 60, h 59, v 52, m 52, p 48, d 47, x 46, b 44, l 42, w 37, o 32, c 29
+Caveat                                               right rejected  59.2% (n=3120)  wrong accepted  1.64% (n=78000)
+Caveat                                               right rejected  59.2% (n=3120)  wrong accepted  1.64% (n=78000)
+Kalam                                                right rejected  65.4% (n=3120)  wrong accepted  1.27% (n=78000)
+NotoSans                                             right rejected  66.5% (n=3120)  wrong accepted  0.98% (n=78000)
+andika                                               right rejected  66.5% (n=3120)  wrong accepted  0.74% (n=78000)
+architectsdaughter                                   right rejected  74.4% (n=3120)  wrong accepted  0.58% (n=78000)
+cedarvillecursive                                    right rejected  86.4% (n=3120)  wrong accepted  1.01% (n=78000)
+dancingscript                                        right rejected  71.6% (n=3120)  wrong accepted  1.77% (n=78000)
+delius                                               right rejected  68.6% (n=3120)  wrong accepted  1.00% (n=78000)
+gochihand                                            right rejected  73.1% (n=3120)  wrong accepted  0.82% (n=78000)
+handlee                                              right rejected  63.4% (n=3120)  wrong accepted  1.20% (n=78000)
+indieflower                                          right rejected  73.7% (n=3120)  wrong accepted  0.76% (n=78000)
+nothingyoucoulddo                                    right rejected  80.8% (n=3120)  wrong accepted  0.75% (n=78000)
+overtherainbow                                       right rejected  78.2% (n=3120)  wrong accepted  1.52% (n=78000)
+patrickhand                                          right rejected  60.4% (n=3120)  wrong accepted  1.27% (n=78000)
+playwritedegrund                                     right rejected  64.0% (n=3120)  wrong accepted  0.76% (n=78000)
+playwritedela                                        right rejected  78.8% (n=3120)  wrong accepted  0.75% (n=78000)
+playwritees                                          right rejected  80.1% (n=3120)  wrong accepted  0.73% (n=78000)
+playwritefrmoderne                                   right rejected  62.9% (n=3120)  wrong accepted  0.82% (n=78000)
+playwritefrtrad                                      right rejected  80.0% (n=3120)  wrong accepted  0.93% (n=78000)
+playwritegbj                                         right rejected  63.4% (n=3120)  wrong accepted  0.93% (n=78000)
+playwritegbs                                         right rejected  64.6% (n=3120)  wrong accepted  1.05% (n=78000)
+playwriteitmoderna                                   right rejected  63.4% (n=3120)  wrong accepted  0.89% (n=78000)
+playwriteusmodern                                    right rejected  65.8% (n=3120)  wrong accepted  0.72% (n=78000)
+playwriteustrad                                      right rejected  79.1% (n=3120)  wrong accepted  0.81% (n=78000)
+reeniebeanie                                         right rejected  64.6% (n=3120)  wrong accepted  3.54% (n=78000)
+shadowsintolight                                     right rejected  70.3% (n=3120)  wrong accepted  1.61% (n=78000)
+strokes                                              right rejected  68.8% (n=3120)  wrong accepted  1.14% (n=78000)
+
+== Words (uji = real letters set in a line; cursive = simulated joined ink)
+cursive|Kalam                            n=160 right accepted 53% look-alike letter accepted 37% random letter accepted 20%
+cursive|NotoSans                         n=160 right accepted 11% look-alike letter accepted 6% random letter accepted 1%
+cursive|other cursive cedarvillecursive  n=144 right accepted 3% look-alike letter accepted 1% random letter accepted 0%
+cursive|other cursive dancingscript      n=144 right accepted 10% look-alike letter accepted 6% random letter accepted 3%
+cursive|other cursive playwritedela      n=144 right accepted 8% look-alike letter accepted 2% random letter accepted 0%
+cursive|other cursive playwritees        n=144 right accepted 3% look-alike letter accepted 1% random letter accepted 0%
+cursive|other cursive playwritefrmoderne n=144 right accepted 8% look-alike letter accepted 1% random letter accepted 1%
+cursive|other cursive playwritefrtrad    n=144 right accepted 4% look-alike letter accepted 1% random letter accepted 0%
+cursive|other cursive playwritegbj       n=144 right accepted 18% look-alike letter accepted 3% random letter accepted 0%
+cursive|other cursive playwriteitmoderna n=144 right accepted 18% look-alike letter accepted 3% random letter accepted 1%
+cursive|other cursive playwriteusmodern  n=144 right accepted 17% look-alike letter accepted 3% random letter accepted 0%
+cursive|other cursive playwriteustrad    n=144 right accepted 6% look-alike letter accepted 1% random letter accepted 0%
+cursive|own model                        n=160 right accepted 91% look-alike letter accepted 23% random letter accepted 7%
+uji|Kalam                                n=180 right accepted 14% look-alike letter accepted 8% random letter accepted 7%
+uji|NotoSans                             n=180 right accepted 3% look-alike letter accepted 1% random letter accepted 0%
+uji|andika                               n=180 right accepted 3% look-alike letter accepted 3% random letter accepted 1%
+uji|delius                               n=180 right accepted 3% look-alike letter accepted 1% random letter accepted 1%
+uji|handlee                              n=180 right accepted 12% look-alike letter accepted 5% random letter accepted 4%
+uji|patrickhand                          n=180 right accepted 23% look-alike letter accepted 17% random letter accepted 12%
+uji|playwritedegrund                     n=180 right accepted 3% look-alike letter accepted 1% random letter accepted 1%
+uji	180	any model	36.111111111111	23.333333333333	17.222222222222	any cursive but own	30.0	20.0	14.444444444444
+cursive	160	any model	95.0	55.625	24.375	any cursive but own	46.875	15.0	3.125
+
+== Elastic matching, 40 writers' letters as templates, 20 others tested
+templates 2080, held-out letters 1040, nearest is right 91.2%
+within 1.00 x nearest: right rejected 8.8% wrong accepted 0.35%
+within 1.05 x nearest: right rejected 7.7% wrong accepted 0.45%
+within 1.10 x nearest: right rejected 6.9% wrong accepted 0.59%
+within 1.20 x nearest: right rejected 5.2% wrong accepted 0.95%
+within 1.30 x nearest: right rejected 4.2% wrong accepted 1.41%
+
+== PP-OCRv6_tiny_rec_onnx-cutf, words
+dict 318 median ms per word, 4 threads 0.5832910537719727
+uji 180 read exactly 73%
+  asked word within 0 nats of the best one-letter change: right accepted 78% look-alike 1% random 0%
+  asked word within 1 nats of the best one-letter change: right accepted 82% look-alike 2% random 0%
+  asked word within 2 nats of the best one-letter change: right accepted 88% look-alike 3% random 0%
+  asked word within 3 nats of the best one-letter change: right accepted 91% look-alike 4% random 0%
+  asked word within 5 nats of the best one-letter change: right accepted 97% look-alike 8% random 3%
+cursive 160 read exactly 78%
+  asked word within 0 nats of the best one-letter change: right accepted 82% look-alike 1% random 0%
+  asked word within 1 nats of the best one-letter change: right accepted 91% look-alike 1% random 0%
+  asked word within 2 nats of the best one-letter change: right accepted 95% look-alike 3% random 0%
+  asked word within 3 nats of the best one-letter change: right accepted 96% look-alike 4% random 0%
+  asked word within 5 nats of the best one-letter change: right accepted 99% look-alike 8% random 1%
+{'playwriteusmodern': 100, 'playwriteustrad': 88, 'playwritefrmoderne': 94, 'playwritefrtrad': 94, 'playwritees': 100, 'playwritegbj': 100, 'playwriteitmoderna': 100, 'playwritedela': 94, 'dancingscript': 94, 'cedarvillecursive': 88}
+
+== PP-OCRv6_small_rec_onnx-cutf, words
+dict 525 median ms per word, 4 threads 2.3224353790283203
+uji 180 read exactly 83%
+  asked word within 0 nats of the best one-letter change: right accepted 86% look-alike 1% random 0%
+  asked word within 1 nats of the best one-letter change: right accepted 89% look-alike 1% random 0%
+  asked word within 2 nats of the best one-letter change: right accepted 91% look-alike 1% random 0%
+  asked word within 3 nats of the best one-letter change: right accepted 94% look-alike 2% random 0%
+  asked word within 5 nats of the best one-letter change: right accepted 96% look-alike 4% random 1%
+cursive 160 read exactly 92%
+  asked word within 0 nats of the best one-letter change: right accepted 94% look-alike 0% random 0%
+  asked word within 1 nats of the best one-letter change: right accepted 96% look-alike 1% random 0%
+  asked word within 2 nats of the best one-letter change: right accepted 98% look-alike 1% random 0%
+  asked word within 3 nats of the best one-letter change: right accepted 98% look-alike 1% random 0%
+  asked word within 5 nats of the best one-letter change: right accepted 98% look-alike 3% random 0%
+{'playwriteusmodern': 100, 'playwriteustrad': 100, 'playwritefrmoderne': 100, 'playwritefrtrad': 100, 'playwritees': 94, 'playwritegbj': 100, 'playwriteitmoderna': 100, 'playwritedela': 100, 'dancingscript': 100, 'cedarvillecursive': 81}
+
+== rnote, words
+dict 18710 median ms per word, 4 threads 2.8533935546875
+uji 180 read exactly 79%
+  asked word within 0 nats of the best one-letter change: right accepted 83% look-alike 1% random 0%
+  asked word within 1 nats of the best one-letter change: right accepted 91% look-alike 2% random 0%
+  asked word within 2 nats of the best one-letter change: right accepted 94% look-alike 4% random 0%
+  asked word within 3 nats of the best one-letter change: right accepted 95% look-alike 4% random 0%
+  asked word within 5 nats of the best one-letter change: right accepted 97% look-alike 8% random 2%
+cursive 160 read exactly 75%
+  asked word within 0 nats of the best one-letter change: right accepted 94% look-alike 0% random 0%
+  asked word within 1 nats of the best one-letter change: right accepted 97% look-alike 0% random 0%
+  asked word within 2 nats of the best one-letter change: right accepted 99% look-alike 1% random 0%
+  asked word within 3 nats of the best one-letter change: right accepted 99% look-alike 1% random 0%
+  asked word within 5 nats of the best one-letter change: right accepted 100% look-alike 4% random 0%
+{'playwriteusmodern': 100, 'playwriteustrad': 100, 'playwritefrmoderne': 94, 'playwritefrtrad': 100, 'playwritees': 100, 'playwritegbj': 100, 'playwriteitmoderna': 100, 'playwritedela': 100, 'dancingscript': 100, 'cedarvillecursive': 100}
+
+== PP-OCRv6 tiny, single letters
+letters 1040 nearest is right 84.8%
+  within 0 nats: right rejected 15.2% wrong accepted 0.61%
+  within 1 nats: right rejected 10.4% wrong accepted 1.18%
+  within 2 nats: right rejected 8.0% wrong accepted 2.23%
+  within 3 nats: right rejected 4.8% wrong accepted 3.88%
+  within 4 nats: right rejected 2.8% wrong accepted 6.64%
+  within 5 nats: right rejected 2.1% wrong accepted 10.85%
+  within 6 nats: right rejected 1.5% wrong accepted 16.23%
+
+== Elastic and line model together, single letters
+either: elastic 1.05 or line 0                           right rejected 2.9% wrong accepted 1.00%
+either: elastic 1.05 or line 1                           right rejected 2.5% wrong accepted 1.55%
+either: elastic 1.10 or line 1                           right rejected 2.4% wrong accepted 1.67%
+either: elastic 1.10 or line 2                           right rejected 1.8% wrong accepted 2.65%
+either: elastic 1.20 or line 2                           right rejected 1.4% wrong accepted 2.92%
+sum: 8*(ratio-1) + line gap <= 1.0                       right rejected 14.4% wrong accepted 0.11%
+sum: 8*(ratio-1) + line gap <= 1.5                       right rejected 12.6% wrong accepted 0.17%
+sum: 8*(ratio-1) + line gap <= 2.0                       right rejected 11.4% wrong accepted 0.25%
+sum: 8*(ratio-1) + line gap <= 3.0                       right rejected 7.8% wrong accepted 0.37%
+sum: 12*(ratio-1) + line gap <= 1.0                      right rejected 15.1% wrong accepted 0.08%
+sum: 12*(ratio-1) + line gap <= 1.5                      right rejected 13.3% wrong accepted 0.14%
+sum: 12*(ratio-1) + line gap <= 2.0                      right rejected 12.2% wrong accepted 0.18%
+sum: 12*(ratio-1) + line gap <= 3.0                      right rejected 8.5% wrong accepted 0.30%
+elastic 1.2                                              right rejected 5.2% wrong accepted 0.95%
+k 7/40, q 4/40, d 4/40, z 4/40, b 4/40, o 3/40, p 3/40, r 3/40, 
+
+== Russian words, eslav_PP-OCRv5_mobile_rec
+dict 519 median ms per word, 4 threads 4.225254058837891
+print 90 read exactly 79%
+  asked word within 0 nats of the best one-letter change: right accepted 94% look-alike 0% random 0%
+  asked word within 1 nats of the best one-letter change: right accepted 97% look-alike 0% random 0%
+  asked word within 2 nats of the best one-letter change: right accepted 99% look-alike 0% random 0%
+  asked word within 3 nats of the best one-letter change: right accepted 100% look-alike 0% random 0%
+  asked word within 5 nats of the best one-letter change: right accepted 100% look-alike 2% random 2%
+cursive 90 read exactly 8%
+  asked word within 0 nats of the best one-letter change: right accepted 22% look-alike 0% random 0%
+  asked word within 1 nats of the best one-letter change: right accepted 47% look-alike 1% random 0%
+  asked word within 2 nats of the best one-letter change: right accepted 76% look-alike 1% random 0%
+  asked word within 3 nats of the best one-letter change: right accepted 96% look-alike 4% random 2%
+  asked word within 5 nats of the best one-letter change: right accepted 100% look-alike 17% random 14%
+{'cursive': 76}

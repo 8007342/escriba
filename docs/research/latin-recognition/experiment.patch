@@ -1,0 +1,559 @@
+diff --git a/lib/grading/word_grader.dart b/lib/grading/word_grader.dart
+index c69dea2..6c6a21c 100644
+--- a/lib/grading/word_grader.dart
++++ b/lib/grading/word_grader.dart
+@@ -69,6 +69,7 @@ class WordGrader {
+   /// joins drawn, a word follows its model closely, and one wrong letter
+   /// hides in the average. Measured on simulated hands: no right word lost,
+   /// a third fewer wrong ones than at the usual limit.
++  static bool _j(String? k) => k != null && k.startsWith('latn-cursive') || (handGrading[k]?.joined ?? false);
+   static const _joinedWindowMatch = 0.76;
+ 
+   static bool isCellWord(String? script) => cellScripts.contains(script);
+@@ -414,7 +415,7 @@ class WordGrader {
+     // a good fit everywhere, rather say the strokes were shared out wrongly.)
+     final off = apart?.letters.where((a) => !a.legible).toList() ?? const <Assessment>[];
+     final misread = off.length == 1 && off.single.scores.match < _clearlyRead && cmp.worst < _clearlyRead;
+-    final joined = handGrading[styleKey]?.joined ?? false;
++    final joined = _j(styleKey);
+     var passes = cmp.passes(t) && !misread && !(joined && cmp.worst < _joinedWindowMatch);
+     String? confusedWith;
+     if (passes && script != null) {
+diff --git a/test/grading/cyr_dump_test.dart b/test/grading/cyr_dump_test.dart
+new file mode 100644
+index 0000000..f839911
+--- /dev/null
++++ b/test/grading/cyr_dump_test.dart
+@@ -0,0 +1,27 @@
++import 'dart:convert';
++import 'dart:io';
++import 'dart:math' as math;
++import 'package:escriba/grading/grading.dart';
++import 'package:flutter_test/flutter_test.dart';
++import '../helpers.dart';
++import 'word_harness.dart';
++void main() {
++  testWidgets('dump', (tester) async {
++    await tester.runAsync(() async {
++      await loadScriptFonts();
++      final cat = await WordBench.loadCatalog();
++      final out = File('exp_out/cyr.ndjson').openWrite();
++      for (final (name, fam, hand) in [('print', null, null), ('cursive', 'MarckScript', 'cyrl-cursive')]) {
++        final b = WordBench(cat, 'cyrl', family: fam, hand: hand);
++        final words = [for (final w in b.words) if (RegExp(r'^[а-яё]{3,8}$').hasMatch(w)) w]..sort((x, y) => x.hashCode.compareTo(y.hashCode));
++        for (var i = 0; i < 90; i++) {
++          final w = words[i % words.length]; final r = math.Random(i);
++          final ink = await b.write(w, i); final cs = w.split(''); final at = r.nextInt(cs.length);
++          String sw() { final c = [...cs]; do { c[at] = String.fromCharCode(0x430 + r.nextInt(32)); } while (c[at] == cs[at]); return c.join(); }
++          out.writeln(jsonEncode({'src': name, 'who': name, 'targets': [w, sw(), sw()], 'ink': [for (final s in ink) [for (final p in s.points) ...[p.x, p.y]]]}));
++        }
++      }
++      await out.close();
++    });
++  });
++}
+diff --git a/test/grading/uji.dart b/test/grading/uji.dart
+new file mode 100644
+index 0000000..01c1d0e
+--- /dev/null
++++ b/test/grading/uji.dart
+@@ -0,0 +1,49 @@
++import 'dart:io';
++import 'dart:math' as math;
++import 'dart:typed_data';
++import 'package:escriba/grading/grading.dart';
++import 'package:escriba/grading/geometry/geometry.dart';
++import 'package:flutter/services.dart';
++
++class Sample {
++  Sample(this.ch, this.writer, this.session, this.strokes);
++  final String ch, writer; final int session;
++  /// Millimetres, the box's top left at the origin; baseline at 12.7, x-height line at 7.5.
++  final List<List<P2>> strokes;
++}
++
++List<Sample> loadUji() {
++  final out = <Sample>[];
++  String? ch, w; var ses = 0; var st = <List<P2>>[];
++  void flush() { if (ch != null) out.add(Sample(ch!, w!, ses, st)); ch = null; st = []; }
++  for (final l in File('exp_data/ujipenchars2.txt').readAsLinesSync()) {
++    if (l.startsWith('WORD ')) {
++      flush();
++      final f = l.split(' ');
++      ch = f[1]; w = f[2].split('-')[0]; ses = int.parse(f[2].split('-')[1]);
++    } else if (l.trimLeft().startsWith('POINTS')) {
++      final v = l.substring(l.indexOf('#') + 1).trim().split(RegExp(r'\s+')).map(double.parse).toList();
++      final k = w!.contains('UPV') ? 152.0 : 100.0;
++      st.add([for (var i = 0; i + 1 < v.length; i += 2) P2(v[i] / k, v[i + 1] / k)]);
++    }
++  }
++  flush();
++  return out;
++}
++
++const mmToEm = 0.536 / 5.2; // Noto Sans x-height over the guides' distance
++
++List<GradingStroke> place(Sample s, GradingFrame f) {
++  final k = mmToEm * f.unit; var t = 0;
++  return [for (final l in s.strokes) GradingStroke([for (final p in l)
++    GPoint(f.box.centerX + (p.x - 6.8) * k, f.baselineY + (p.y - 12.7) * k, tMicros: t += 8000)])];
++}
++
++const expFonts = ['playwriteusmodern','playwriteustrad','playwritefrmoderne','playwritefrtrad','playwritees','playwritedegrund','playwritedela','playwritegbs','playwritegbj','playwriteitmoderna','dancingscript','patrickhand','architectsdaughter','indieflower','shadowsintolight','nothingyoucoulddo','reeniebeanie','handlee','cedarvillecursive','overtherainbow','delius','andika','gochihand'];
++
++Future<void> loadExpFonts() async {
++  for (final f in expFonts) {
++    await (FontLoader(f)..addFont(Future.value(ByteData.sublistView(File('exp_data/fonts/$f.ttf').readAsBytesSync())))).load();
++  }
++}
++double unused = math.pi;
+diff --git a/test/grading/uji_letters_test.dart b/test/grading/uji_letters_test.dart
+new file mode 100644
+index 0000000..f6cefb9
+--- /dev/null
++++ b/test/grading/uji_letters_test.dart
+@@ -0,0 +1,68 @@
++import 'dart:io';
++import 'package:escriba/grading/grading.dart';
++import 'package:escriba/grading/geometry/geometry.dart';
++import 'package:escriba/grading/pipeline.dart';
++import 'package:escriba/grading/reference_mask.dart';
++import 'package:escriba/grading/render/reference_renderer.dart';
++import 'package:escriba/grading/stage0.dart';
++import 'package:escriba/grading/config.dart';
++import 'package:escriba/grading/style_profile.dart';
++import 'package:flutter/painting.dart';
++import 'package:flutter_test/flutter_test.dart';
++import '../helpers.dart';
++import 'uji.dart';
++import 'variant_harness.dart';
++
++void main() {
++  testWidgets('dump', (tester) async {
++    await tester.runAsync(() async {
++      await loadUiFonts(); await loadScriptFonts(); await loadExpFonts();
++      final env = File('exp_data/shard').existsSync() ? File('exp_data/shard').readAsStringSync().trim().split(' ') : ['1'];
++      final session = int.parse(env[0]); final every = env.length > 1 ? int.parse(env[1]) : 1;
++      final letters = 'abcdefghijklmnopqrstuvwxyzñáéíóúü'.split('');
++      final frame = harnessFrame();
++      final r = ReferenceMaskRenderer(maxEntries: 5000);
++      final forms = ['NotoSans', 'Kalam', 'Caveat', ...expFonts];
++      final refs = <String, Map<String, ReferenceMask>>{};
++      for (final f in forms) {
++        refs[f] = {};
++        for (final l in letters) {
++          final m = await r.render(l, TextStyle(fontFamily: f), frame, styleKey: f);
++          if (!m.isEmpty && (!looksLikeTofu(m) || 'ilíj'.contains(l))) refs[f]![l] = m;
++        }
++      }
++      refs['strokes'] = {for (final l in letters) if (loadRef(l, ['latn']) case final g?) l: ReferenceMask.fromStrokes(l, [for (final s in g.strokes) s.median], frame, strokeWidth: 3)};
++      const t = Stage0Thresholds(); const v = Stage0Verifier(); const p = GradingPipeline();
++      final out = File('exp_out/letters_$session.tsv').openWrite();
++      final sw = Stopwatch()..start(); var n = 0;
++      final samples = [for (final s in loadUji()) if (s.session == session && letters.contains(s.ch)) s];
++      for (final (i, s) in samples.indexed) {
++        if (i % every != 0) continue;
++        final ink = place(s, frame);
++        final real = StringBuffer();
++        for (final l in letters) {
++          final at = letters.indexOf(l);
++          final near = [for (final x in letters) if (x != l) x]..sort((a, b) => (letters.indexOf(a) - at).abs().compareTo((letters.indexOf(b) - at).abs()));
++          final a = p.run(strokes: ink, frame: frame, target: refs['NotoSans']![l]!, competitors: [for (final x in near.take(24)) refs['NotoSans']![x]!], profile: StyleProfile.defaultFor('latn'));
++          real.write(a.legible ? '1' : '0');
++        }
++        out.writeln('S\t${s.ch}\t${s.writer}\t$real');
++        final grid = GridMapping(frame).strokes(ink).where((x) => x.isNotEmpty).toList();
++        final b = Bounds.of(grid.expand((x) => x))!;
++        for (final f in refs.keys) {
++          final sb = StringBuffer('F\t$f');
++          for (final l in letters) {
++            final m = refs[f]![l];
++            if (m == null) { sb.write('\t-'); continue; }
++            final c = v.compare(grid, m, t);
++            sb.write('\t${(c.match * 1000).round()},${(c.coverage * 1000).round()},${(c.extraInk * 1000).round()},${(Stage0Verifier.placementSimilarity(b, m) * 1000).round()}');
++          }
++          out.writeln(sb);
++        }
++        n++;
++      }
++      await out.close();
++      print('$n samples in ${sw.elapsed} forms ${refs.length}; missing ${[for (final f in refs.keys) if (refs[f]!.length < letters.length) '$f:${letters.where((l) => !refs[f]!.containsKey(l)).join()}']}');
++    });
++  }, timeout: const Timeout(Duration(minutes: 60)));
++}
+diff --git a/test/grading/uji_words_test.dart b/test/grading/uji_words_test.dart
+new file mode 100644
+index 0000000..4e18737
+--- /dev/null
++++ b/test/grading/uji_words_test.dart
+@@ -0,0 +1,82 @@
++import 'dart:convert';
++import 'dart:io';
++import 'dart:math' as math;
++import 'package:escriba/grading/grading.dart';
++import 'package:escriba/grading/geometry/geometry.dart';
++import 'package:escriba/grading/render/reference_renderer.dart';
++import 'package:flutter/painting.dart';
++import 'package:flutter_test/flutter_test.dart';
++import '../helpers.dart';
++import 'uji.dart';
++import 'word_harness.dart';
++
++/// Look-alikes used for the hardest wrong words.
++const alike = {'a':'dou','b':'hl','c':'eo','d':'a','e':'cl','f':'t','g':'yq','h':'nb','i':'lj','j':'iy','k':'h','l':'ie','m':'nw','n':'hmru','o':'ac','p':'g','q':'g','r':'nv','s':'r','t':'lf','u':'nv','v':'ur','w':'u','x':'v','y':'gj','z':'x'};
++
++void main() {
++  testWidgets('words', (tester) async {
++    await tester.runAsync(() async {
++      await loadUiFonts(); await loadScriptFonts(); await loadExpFonts();
++      final cat = await WordBench.loadCatalog();
++      final b = WordBench(cat, 'latn-en');
++      final plain = RegExp(r'^[a-z]{3,8}$');
++      final words = [for (final w in b.words) if (plain.hasMatch(w)) w]..sort((x, y) => x.hashCode.compareTo(y.hashCode));
++      final uji = <String, Map<String, List<Sample>>>{};
++      for (final s in loadUji()) { ((uji[s.writer] ??= {})[s.ch] ??= []).add(s); }
++      final out = File('exp_out/words.tsv').openWrite();
++      final dump = File('exp_out/words.ndjson').openWrite();
++      final sw = Stopwatch()..start(); var n = 0;
++      Future<void> run(String src, String who, String w, List<GradingStroke> ink, GradingFrame f, List<String> forms, math.Random r) async {
++        final cs = w.split(''); final at = r.nextInt(cs.length);
++        final hard = [...cs]; final h = alike[cs[at]]!; hard[at] = h[r.nextInt(h.length)];
++        final rnd = [...cs]; do { rnd[at] = String.fromCharCode(97 + r.nextInt(26)); } while (rnd[at] == cs[at]);
++        final targets = [w, hard.join(), rnd.join()];
++        dump.writeln(jsonEncode({'src': src, 'who': who, 'targets': targets, 'unit': f.unit, 'ink': [for (final s in ink) [for (final p in s.points) ...[(p.x * 10).round() / 10, (p.y * 10).round() / 10]]]}));
++        for (final form in forms) {
++          final v = StringBuffer();
++          for (final t in targets) {
++            final joinedKey = form.startsWith('playwrite') || const ['dancingscript', 'cedarvillecursive', 'MarckScript'].contains(form) ? 'latn-cursive-$form' : form;
++            final a = await b.grader.grade(strokes: ink, frame: f, word: t, style: TextStyle(fontFamily: form), styleKey: joinedKey, script: 'latn');
++            v.write(' ${a.legible ? 1 : 0}');
++          }
++          out.writeln('$src\t$who\t$w\t$form\t$v');
++        }
++        n++;
++      }
++      // Real letters of one writer, set in a line.
++      final writers = uji.keys.toList();
++      for (final (wi, who) in writers.indexed) {
++        for (var q = 0; q < 3; q++) {
++          final w = words[(wi * 3 + q) % words.length];
++          final r = math.Random(wi * 100 + q);
++          final f = b.frameOf(w);
++          final k = mmToEm * f.unit; var x = 0.0; var t = 0;
++          final raw = <GradingStroke>[];
++          for (final (i, c) in w.split('').indexed) {
++            final s = uji[who]![c]![i % 2];
++            final bb = Bounds.of(s.strokes.expand((l) => l))!;
++            for (final l in s.strokes) raw.add(GradingStroke([for (final p in l) GPoint((x + p.x - bb.minX) * k, f.baselineY + (p.y - 12.7) * k, tMicros: t += 8000)]));
++            x += bb.width + 0.9 + r.nextDouble() * 1.0;
++          }
++          final all = Bounds.of([for (final s in raw) for (final p in s.points) P2(p.x, p.y)])!;
++          final dx = f.box.centerX - all.centerX;
++          final ink = [for (final s in raw) GradingStroke([for (final p in s.points) GPoint(p.x + dx, p.y, tMicros: p.tMicros)])];
++          await run('uji', who, w, ink, f, const ['NotoSans', 'Kalam', 'patrickhand', 'andika', 'handlee', 'playwritedegrund', 'delius'], r);
++        }
++      }
++      print('uji $n words in ${sw.elapsed}');
++      // Joined ink traced from cursive models, judged against print and other cursive models.
++      const cursive = ['playwriteusmodern','playwriteustrad','playwritefrmoderne','playwritefrtrad','playwritees','playwritegbj','playwriteitmoderna','playwritedela','dancingscript','cedarvillecursive'];
++      for (final (fi, font) in cursive.indexed) {
++        for (var q = 0; q < 16; q++) {
++          final w = words[(fi * 16 + q) % words.length];
++          final f = b.frameOf(w);
++          final ink = wordInk(await b.renderer.renderWord(w, TextStyle(fontFamily: font), styleKey: font), f, q);
++          await run('cursive', font, w, ink, f, const ['NotoSans', 'Kalam', ...cursive], math.Random(fi * 100 + q));
++        }
++      }
++      await out.close(); await dump.close();
++      print('$n words in ${sw.elapsed}');
++    });
++  }, timeout: const Timeout(Duration(minutes: 60)));
++}
+diff --git a/tool/latin_exp/a1.lua b/tool/latin_exp/a1.lua
+new file mode 100644
+index 0000000..c382b6b
+--- /dev/null
++++ b/tool/latin_exp/a1.lua
+@@ -0,0 +1,12 @@
++arg={"exp_out/letters_1.tsv","exp_out/letters_2.tsv"}
++local A=dofile("ana.lua"); local ev,set,base=A.ev,A.set,A.base
++local function o(t) local r={} for k,v in pairs(base) do r[k]=v end for k,v in pairs(t) do r[k]=v end return r end
++local all=set"all"
++print("#samples",#A.S)
++ev("app pipeline today, Noto Sans",all,"real",nil,nil,true)
++ev("offline rule, Noto Sans",all,{"NotoSans"},{"NotoSans"},base)
++ev("Kalam (school hand)",all,{"Kalam"},{"Kalam"},base,true)
++ev("Caveat",all,{"Caveat"},{"Caveat"},base)
++-- greedy choice on training writers
++local forms={} for f in pairs(A.S[1].F) do forms[#forms+1]=f end table.sort(forms)
++for _,f in ipairs(forms) do ev(f,all,{f},{f},base) end
+diff --git a/tool/latin_exp/a2.lua b/tool/latin_exp/a2.lua
+new file mode 100644
+index 0000000..a77f5db
+--- /dev/null
++++ b/tool/latin_exp/a2.lua
+@@ -0,0 +1,20 @@
++arg={"exp_out/letters_1.tsv","exp_out/letters_2.tsv"}
++local A=dofile("ana.lua"); local ev,set,base=A.ev,A.set,A.base
++local trn,tst=set"trn",set"tst"
++local forms={} for f in pairs(A.S[1].F) do forms[#forms+1]=f end table.sort(forms)
++local chosen={"NotoSans"}
++ev("start tst",tst,chosen,chosen,base)
++for step=1,9 do local bf,bc
++  for _,f in ipairs(forms) do local has for _,c in ipairs(chosen) do has=has or c==f end
++    if not has then local c={table.unpack(chosen)} c[#c+1]=f
++      local fr,fa=ev(nil,trn,c,c,base); local cost=fr+10*fa
++      if not bc or cost<bc then bf,bc=f,cost end end end
++  chosen[#chosen+1]=bf
++  ev("+"..bf.." TRN",trn,chosen,chosen,base); ev("   held-out writers",tst,chosen,chosen,base, step==4 or step==9)
++end
++print(table.concat(chosen," "))
++print("all forms"); ev("all TST",tst,forms,forms,base)
++for _,n in ipairs{5,10} do local c={table.unpack(chosen,1,n)}
++ for _,th in ipairs{.7,.65,.6,.55,.5} do for _,lead in ipairs{.05,.02,0} do
++  local r={th=th,cov=th<.7 and .5 or .65,ex=th<.7 and .45 or .3,lead=lead}
++  ev(("%d forms th %.2f lead %.2f tst"):format(n,th,lead),tst,c,c,r) end end end
+diff --git a/tool/latin_exp/ana.lua b/tool/latin_exp/ana.lua
+new file mode 100644
+index 0000000..e1d2b65
+--- /dev/null
++++ b/tool/latin_exp/ana.lua
+@@ -0,0 +1,45 @@
++-- UJI letters: false reject / false accept of rules over dumped comparisons.
++local L={} for u in ("abcdefghijklmnopqrstuvwxyzñáéíóúü"):gmatch(utf8.charpattern) do L[#L+1]=u end
++local N=26
++local S={}
++for _,f in ipairs(arg) do
++  local cur
++  for l in io.lines(f) do
++    local t={} for x in (l.."\t"):gmatch("(.-)\t") do t[#t+1]=x end
++    if t[1]=="S" then
++      cur=nil
++      local i; for k=1,N do if L[k]==t[2] then i=k end end
++      if i then cur={ch=i,w=t[3],real=t[4],F={}}; S[#S+1]=cur end
++    elseif cur then
++      local r={}
++      for k=1,N do local a,b,c,d=(t[k+2] or "-"):match("(%-?%d+),(%-?%d+),(%-?%d+),(%-?%d+)")
++        if a then r[k]={a/1000,b/1000,c/1000,d/1000} end end
++      cur.F[t[2]]=r
++    end
++  end
++end
++local function set(n) return function(s) return n=="all" or s.w:sub(1,3)==n end end
++local function rule(s,k,tf,cf,o)
++  local b,bs
++  for _,f in ipairs(tf) do local m=s.F[f][k]
++    if m then local ok=m[1]>=o.th and m[2]>=o.cov and m[3]<=o.ex
++      if ok then local p=m[1]+0.15*m[4]; if not bs or p>bs then b,bs=m,p end end end end
++  if not b then return false end
++  for j=1,N do if j~=k then for _,f in ipairs(cf) do local m=s.F[f][j]
++    if m and m[1]+0.15*m[4]>bs+o.lead then return false end end end end
++  return true
++end
++local base={th=.7,cov=.65,ex=.3,lead=.05}
++local function ev(name,sel,tf,cf,o,per)
++  local fr,n,fa,m=0,0,0,0; local P={}
++  for _,s in ipairs(S) do if sel(s) then
++    for k=1,N do local ok
++      if tf=="real" then ok=s.real:sub(k,k)=="1" else ok=rule(s,k,tf,cf,o) end
++      if k==s.ch then n=n+1; P[k]=P[k] or {0,0}; P[k][2]=P[k][2]+1; if not ok then fr=fr+1; P[k][1]=P[k][1]+1 end
++      else m=m+1; if ok then fa=fa+1 end end end end end
++  if name then print(("%-52s right rejected %5.1f%% (n=%d)  wrong accepted %5.2f%% (n=%d)"):format(name,100*fr/n,n,100*fa/m,m)) end
++  if per then local q={} for k,v in pairs(P) do q[#q+1]={L[k],v[1]/v[2]} end table.sort(q,function(a,b) return a[2]>b[2] end)
++    local z={} for i=1,26 do z[i]=q[i] and ("%s %.0f"):format(q[i][1],100*q[i][2]) end print("   "..table.concat(z,", ")) end
++  return fr/n,fa/m
++end
++return {S=S,L=L,ev=ev,set=set,base=base,N=N}
+diff --git a/tool/latin_exp/combo.lua b/tool/latin_exp/combo.lua
+new file mode 100644
+index 0000000..c1b5787
+--- /dev/null
++++ b/tool/latin_exp/combo.lua
+@@ -0,0 +1,15 @@
++local dt,ln=arg[1],arg[2]
++arg={"exp_out/letters_1.tsv","exp_out/letters_2.tsv"}
++local A=dofile("ana.lua")
++local function rd(f) local r={} for l in io.lines(f) do local t={} for x in (l.."\t"):gmatch("(.-)\t") do t[#t+1]=x end local v={} for i=1,26 do v[i]=tonumber(t[i+3]) end r[#r+1]={t[1],t[2],t[3],v} end return r end
++local D,Ln=rd(dt),rd(ln); assert(#D==#Ln)
++local n,m=0,0
++local C={}
++for i,d in ipairs(D) do local l=Ln[i]; assert(d[1]==l[1] and d[2]==l[2] and d[3]==l[3])
++  local mn,mx=1e9,-1e9 for k=1,26 do mn=math.min(mn,d[4][k]) mx=math.max(mx,l[4][k]) end
++  C[i]={c=d[1]:byte()-96,r={},g={},abs=d[4]} for k=1,26 do C[i].r[k]=d[4][k]/mn C[i].g[k]=mx-l[4][k] end end
++local function ev(name,f) local fr,fa=0,0 local P={} for _,s in ipairs(C) do for k=1,26 do local ok=f(s.r[k],s.g[k],s.abs[k]) if k==s.c then if not ok then fr=fr+1; P[k]=(P[k] or 0)+1 end elseif ok then fa=fa+1 end end end
++ print(("%-56s right rejected %.1f%% wrong accepted %.2f%%"):format(name,100*fr/#C,100*fa/#C/25)); return P end
++for _,q in ipairs{{1.05,0},{1.05,1},{1.1,1},{1.1,2},{1.2,2}} do ev(("either: elastic %.2f or line %d"):format(q[1],q[2]),function(r,g) return r<=q[1] or g<=q[2] end) end
++for _,w in ipairs{8,12} do for _,t in ipairs{1,1.5,2,3} do ev(("sum: %d*(ratio-1) + line gap <= %.1f"):format(w,t),function(r,g) return w*(r-1)+g<=t end) end end
++local P=ev("elastic 1.2",function(r) return r<=1.2 end) local q={} for k,v in pairs(P) do q[#q+1]={v,string.char(96+k)} end table.sort(q,function(a,b) return a[1]>b[1] end) for i=1,8 do io.write(q[i] and q[i][2].." "..q[i][1].."/40, " or "") end print()
+diff --git a/tool/latin_exp/elastic.go b/tool/latin_exp/elastic.go
+new file mode 100644
+index 0000000..f355227
+--- /dev/null
++++ b/tool/latin_exp/elastic.go
+@@ -0,0 +1,44 @@
++// Elastic matching of whole letters against writers' own letters (UJI, 40 training writers), scored on 20 others.
++package main
++import ("bufio";"fmt";"math";"os";"runtime";"sort";"strconv";"strings";"sync")
++type P struct{x,y,dx,dy float64}
++type T struct{ch int;w string;ses string;p []P;fr bool}
++const N=40
++func prep(st [][][2]float64) []P {
++  var all [][2]float64; for _,s:=range st { all=append(all,s...) }
++  x0,x1,y0,y1:=1e9,-1e9,1e9,-1e9
++  for _,p:=range all { x0=math.Min(x0,p[0]);x1=math.Max(x1,p[0]);y0=math.Min(y0,p[1]);y1=math.Max(y1,p[1]) }
++  w,h:=x1-x0,y1-y0; m:=math.Max(w,h); if m<1e-6 {m=1}
++  // half-free aspect
++  sx,sy:=1/m,1/m; if w>.15*m { sx/=math.Sqrt(w/m) }; if h>.15*m { sy/=math.Sqrt(h/m) }
++  for i:=range all { all[i][0]=(all[i][0]-(x0+x1)/2)*sx; all[i][1]=(all[i][1]-(y0+y1)/2)*sy }
++  L:=0.0; for i:=1;i<len(all);i++ { L+=math.Hypot(all[i][0]-all[i-1][0],all[i][1]-all[i-1][1]) }
++  out:=make([]P,0,N); step:=L/(N-1); acc:=0.0; out=append(out,P{x:all[0][0],y:all[0][1]})
++  for i:=1;i<len(all)&&len(out)<N;i++ { a,b:=all[i-1],all[i]; d:=math.Hypot(b[0]-a[0],b[1]-a[1])
++    for d>0&&acc+d>=step-1e-12&&len(out)<N { t:=(step-acc)/d; a=[2]float64{a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t}; out=append(out,P{x:a[0],y:a[1]}); d=math.Hypot(b[0]-a[0],b[1]-a[1]); acc=0; if step<1e-9 {break} }
++    acc+=d }
++  for len(out)<N { out=append(out,P{x:all[len(all)-1][0],y:all[len(all)-1][1]}) }
++  for i:=range out { a,b:=out[max(0,i-1)],out[min(N-1,i+1)]; d:=math.Hypot(b.x-a.x,b.y-a.y); if d>1e-9 { out[i].dx=(b.x-a.x)/d; out[i].dy=(b.y-a.y)/d } }
++  return out }
++func dtw(a,b []P,best float64) float64 {
++  const B=8; var prev,cur [N+1]float64; for j:=range prev {prev[j]=1e18}; prev[0]=0
++  for i:=1;i<=N;i++ { for j:=range cur {cur[j]=1e18}; lo,hi:=max(1,i-B),min(N,i+B); mn:=1e18
++    for j:=lo;j<=hi;j++ { p,q:=a[i-1],b[j-1]; d:=math.Hypot(p.x-q.x,p.y-q.y)+.25*(1-(p.dx*q.dx+p.dy*q.dy)); c:=d+math.Min(prev[j-1],math.Min(prev[j],cur[j-1])); cur[j]=c; if c<mn {mn=c} }
++    if mn>best {return 1e18}; prev=cur }
++  return prev[N] }
++func main(){
++  f,_:=os.Open(os.Args[1]); sc:=bufio.NewScanner(f); sc.Buffer(make([]byte,1<<20),1<<24)
++  var ts []T; var ch,w,ses string; var st [][][2]float64
++  flush:=func(){ if len(ch)==1&&ch[0]>='a'&&ch[0]<='z' { ts=append(ts,T{ch:int(ch[0]-'a'),w:w,ses:ses,p:prep(st)}) }; ch="";st=nil }
++  for sc.Scan(){ l:=sc.Text(); if strings.HasPrefix(l,"WORD ") { flush(); q:=strings.Fields(l); ch=q[1]; i:=strings.LastIndex(q[2],"-"); w=q[2][:i]; ses=q[2][i+1:] } else if i:=strings.Index(l,"#"); i>=0&&strings.Contains(l,"POINTS") { q:=strings.Fields(l[i+1:]); var s [][2]float64; for k:=0;k+1<len(q);k+=2 { x,_:=strconv.ParseFloat(q[k],64); y,_:=strconv.ParseFloat(q[k+1],64); s=append(s,[2]float64{x,y}) }; st=append(st,s) } }
++  flush()
++  var tr,te []T; for _,t:=range ts { if strings.HasPrefix(t.w,"trn") {tr=append(tr,t)} else {te=append(te,t)} }
++  D:=make([][26]float64,len(te)); var wg sync.WaitGroup; ci:=make(chan int)
++  for g:=0;g<min(8,runtime.NumCPU());g++ { wg.Add(1); go func(){ defer wg.Done(); for i:=range ci { for c:=range D[i] {D[i][c]=1e18}
++     for _,t:=range tr { if d:=dtw(te[i].p,t.p,D[i][t.ch]);d<D[i][t.ch] {D[i][t.ch]=d} } } }() }
++  for i:=range te {ci<-i}; close(ci); wg.Wait()
++  top:=0; o,_:=os.Create(os.Args[2]); for i,t:=range te { b:=0; for c:=range D[i] { if D[i][c]<D[i][b] {b=c} }; if b==t.ch {top++}; fmt.Fprintf(o,"%c\t%s\t%s",'a'+t.ch,t.w,t.ses); for c:=range D[i] { fmt.Fprintf(o,"\t%.4f",math.Min(D[i][c]/N,9)) }; fmt.Fprintln(o) }; o.Close()
++  fmt.Printf("templates %d, held-out letters %d, nearest is right %.1f%%\n",len(tr),len(te),100*float64(top)/float64(len(te)))
++  for _,r:=range []float64{1,1.03,1.05,1.1,1.15,1.2,1.3} { fr,fa:=0,0; for i,t:=range te { m:=append([]float64{},D[i][:]...); sort.Float64s(m); for c:=range D[i] { ok:=D[i][c]<=m[0]*r; if c==t.ch&&!ok {fr++}; if c!=t.ch&&ok {fa++} } }
++    fmt.Printf("accept within %.2f x of the nearest: right rejected %.1f%% wrong accepted %.2f%%\n",r,100*float64(fr)/float64(len(te)),100*float64(fa)/float64(25*len(te))) }
++}
+diff --git a/tool/latin_exp/letters.py b/tool/latin_exp/letters.py
+new file mode 100644
+index 0000000..bb32621
+--- /dev/null
++++ b/tool/latin_exp/letters.py
+@@ -0,0 +1,27 @@
++import sys,re,json,numpy as np
++sys.argv_backup=sys.argv[:]
++src=open(sys.argv[3]).read().split('R={};ex={}')[0]; exec(src)
++AL='abcdefghijklmnopqrstuvwxyz'; ids=[[D.index(c)] for c in AL]; rows=[];cur=None;S=[]
++for l in open(sys.argv[2],encoding='utf8'):
++    if l.startswith('WORD '):
++        q=l.split(); cur=None
++        if re.fullmatch('[a-z]',q[1]) and q[2].startswith('tst'): cur=(q[1],q[2],[]); S.append(cur)
++    elif cur and 'POINTS' in l:
++        u=152 if 'UPV' in cur[1] else 100; cur[2].append([float(v)/u for v in l.split('#')[1].split()])
++def one(ink):
++    # keep the letter's own size against the line: guides 7.5 and 12.7 mm, 48 px for 11 mm
++    k=48/11.0; im=Image.new('L',(64*4,192),255); g=ImageDraw.Draw(im); P=np.array([v for s in ink for v in s]).reshape(-1,2); cx=(P[:,0].min()+P[:,0].max())/2; lo,hi=P[:,1].min(),P[:,1].max(); cy=(max(min(lo,7.5-2.6),hi-11)+max(hi,12.7+1.5))/2 ; k=min(k,44/(max(hi,14.2)-min(lo,4.9)))
++    for s in ink:
++        q=[((s[i]-cx)*k*4+128,(s[i+1]-cy)*k*4+96) for i in range(0,len(s)-1,2)]
++        if len(q)>1: g.line(q,fill=0,width=9,joint='curve')
++        for a in (q[0],q[-1]): g.ellipse([a[0]-4.5,a[1]-4.5,a[0]+4.5,a[1]+4.5],fill=0)
++    a=np.asarray(im.resize((64,48),Image.LANCZOS),np.float32)/255; return np.repeat(((a-.5)/.5)[None,None],3,1)
++Q=[]
++for c,w,ink in S:
++    o=se.run(None,{inp:one(ink)})[0][0]; lp=np.log(np.maximum(o,1e-12)); Q.append([ctc(lp,i) for i in ids])
++Q=np.array(Q); y=np.array([ord(s[0])-97 for s in S]); me=np.zeros(Q.shape,bool); me[np.arange(len(y)),y]=1
++print('letters',len(y),'nearest is right %.1f%%'%(100*(Q.argmax(1)==y).mean()))
++for m in (0,1,2,3,4,5,6):
++    ok=Q>=Q.max(1,keepdims=True)-m; print('  within %d nats: right rejected %.1f%% wrong accepted %.2f%%'%(m,100*(~ok[me]).mean(),100*ok[~me].mean()))
++with open(sys.argv[4],'w') as f:
++    for s,q in zip(S,Q): f.write('\t'.join([s[0],s[1].rsplit('-',1)[0],s[1].rsplit('-',1)[1]]+['%.3f'%v for v in q])+'\n')
+diff --git a/tool/latin_exp/line.py b/tool/latin_exp/line.py
+new file mode 100644
+index 0000000..d0fc623
+--- /dev/null
++++ b/tool/latin_exp/line.py
+@@ -0,0 +1,43 @@
++# Reads the dumped words with the Rnote line model; scores asked words by CTC likelihood.
++import sys,json,time,numpy as np,onnxruntime as ort,yaml
++from PIL import Image,ImageDraw
++d=sys.argv[1]; y=yaml.safe_load(open(d+'/inference.yml')); D=['']+[str(c) for c in y['PostProcess']['character_dict']]+[' ']
++so=ort.SessionOptions(); so.log_severity_level=3; so.intra_op_num_threads=4; se=ort.InferenceSession(d+'/inference.onnx',so); inp=se.get_inputs()[0].name
++def img(ink,pen=2.6):
++    P=np.array([v for s in ink for v in s]).reshape(-1,2); lo,hi=P.min(0),P.max(0); k=4*36/max(hi[1]-lo[1],(hi[0]-lo[0])/14,1); 
++    w=int((hi[0]-lo[0])*k/4+16); W=max(w,48); im=Image.new('L',(W*4,192),255); g=ImageDraw.Draw(im); oy=(192-(hi[1]-lo[1])*k)/2
++    for s in ink:
++        q=[((s[i]-lo[0])*k+32,(s[i+1]-lo[1])*k+oy) for i in range(0,len(s)-1,2)]
++        if len(q)>1: g.line(q,fill=0,width=int(pen*4),joint='curve')
++        for a in (q[0],q[-1]): g.ellipse([a[0]-pen*2,a[1]-pen*2,a[0]+pen*2,a[1]+pen*2],fill=0)
++    a=np.asarray(im.resize((W,48),Image.LANCZOS),np.float32)/255; a=(a-.5)/.5; return np.repeat(a[None,None],3,1)
++def ctc(lp,ids):
++    L=[0]
++    for i in ids: L+=[i,0]
++    a=np.full(len(L),-1e9); a[0]=lp[0,0]; a[1]=lp[0,L[1]]
++    for t in range(1,len(lp)):
++        b=a.copy(); b[1:]=np.logaddexp(b[1:],a[:-1])
++        for j in range(2,len(L)):
++            if L[j]!=0 and L[j]!=L[j-2]: b[j]=np.logaddexp(b[j],a[j-2])
++        a=b+lp[t,L]
++    return np.logaddexp(a[-1],a[-2])
++R={};ex={};T=[]
++AL='abcdefghijklmnopqrstuvwxyz'
++for l in open(sys.argv[2]):
++    j=json.loads(l); x=img(j['ink']); t0=time.time(); o=se.run(None,{inp:x})[0][0]; T.append(time.time()-t0)
++    if o.min()<0 or abs(o[0].sum()-1)>.01: o=np.exp(o-o.max(1,keepdims=True)); o/=o.sum(1,keepdims=True)
++    lp=np.log(np.maximum(o,1e-12)); b=o.argmax(1); g=''.join(D[c] for i,c in enumerate(b) if c and (i==0 or b[i-1]!=c))
++    w=j['targets'][0]; sc=[ctc(lp,[D.index(c) for c in q]) for q in j['targets']]
++    # closed set: every one-letter change, does the asked word win?
++    best={}
++    for q,s in zip(j['targets'],sc):
++        alt=max(ctc(lp,[D.index(c) for c in q[:i]+a+q[i+1:]]) for i in range(len(q)) for a in AL if a!=q[i]); best[q]=s-alt
++    R.setdefault(j['src'],[]).append((g.lower()==w,[best[q] for q in j['targets']],j['who'])); ex.setdefault(j['src'],[]).append((w,g))
++print('dict',len(D),'median ms per word, 4 threads',1000*np.median(T))
++for s,r in R.items():
++    B=np.array([x[1] for x in r]); print(s,len(r),'read exactly %.0f%%'%(100*np.mean([x[0] for x in r])))
++    for m in (0,-1,-2,-3,-5): print('  asked word within %d nats of the best one-letter change: right accepted %.0f%% look-alike %.0f%% random %.0f%%'%(-m,*(100*(B>=m).mean(0))))
++    who={}
++    for x in r: who.setdefault(x[2],[]).append(x[1][0]>=-2)
++    if s=='cursive': print({k:round(100*np.mean(v)) for k,v in who.items()})
++    print(ex[s][::12][:16])
+diff --git a/tool/latin_exp/size.py b/tool/latin_exp/size.py
+new file mode 100644
+index 0000000..4ae11d9
+--- /dev/null
++++ b/tool/latin_exp/size.py
+@@ -0,0 +1,16 @@
++# Shrinks the line model: the output layer cut to Latin characters, then int8.
++import sys,onnx,numpy as np,yaml,os
++from onnx import numpy_helper as nh
++from onnxruntime.quantization import quantize_dynamic,QuantType
++d,o=sys.argv[1:3]; m=onnx.load(d+'/inference.onnx'); y=yaml.safe_load(open(d+'/inference.yml'))
++D=['']+[str(c) for c in y['PostProcess']['character_dict']]+[' ']
++keep=[i for i,c in enumerate(D) if i==0 or len(c)==1 and (ord(c)<0x250)]
++n=0
++from itertools import chain
++for t in chain(m.graph.initializer,(a.t for x in m.graph.node if x.op_type=="Constant" for a in x.attribute if a.name=="value")):
++    a=nh.to_array(t)
++    if len(D) in a.shape: b=np.take(a,keep,axis=a.shape.index(len(D))); t.CopyFrom(nh.from_array(b,t.name)); n+=1; print(a.shape,'->',b.shape)
++print('classes',len(D),'->',len(keep),'arrays',n,'ops',sorted({x.op_type for x in m.graph.node}))
++os.makedirs(o,exist_ok=True); onnx.save(m,o+'/f.onnx'); yaml.safe_dump({'PostProcess':{'character_dict':[D[i] for i in keep[1:] if D[i]!=' ']}},open(o+'/inference.yml','w'),allow_unicode=True)
++quantize_dynamic(o+'/f.onnx',o+'/inference.onnx',weight_type=QuantType.QUInt8)
++for f in('f.onnx','inference.onnx'): print(f,os.path.getsize(o+'/'+f))
+diff --git a/tool/latin_exp/w.lua b/tool/latin_exp/w.lua
+new file mode 100644
+index 0000000..a73da97
+--- /dev/null
++++ b/tool/latin_exp/w.lua
+@@ -0,0 +1,12 @@
++local T={}
++local U={} -- union per word
++for l in io.lines("exp_out/words.tsv") do local s,who,w,f,a,b,c=l:match("^(.-)\t(.-)\t(.-)\t(.-)\t (%d) (%d) (%d)")
++ local k=s.."|"..f; if s=="cursive" and f~="NotoSans" and f~="Kalam" then k=s..(who==f and "|own model" or "|other cursive "..f) end
++ T[k]=T[k] or {0,0,0,0}; local t=T[k]; t[1]=t[1]+1;t[2]=t[2]+a;t[3]=t[3]+b;t[4]=t[4]+c
++ local id=s.."|"..who.."|"..w; U[id]=U[id] or {s=s,who=who,p={0,0,0},x={0,0,0}}
++ local u=U[id]; for i,v in ipairs{a,b,c} do v=tonumber(v)
++   if v==1 then u.p[i]=1; if who~=f and f~="NotoSans" and f~="Kalam" then u.x[i]=1 end end end end
++local ks={} for k in pairs(T) do ks[#ks+1]=k end table.sort(ks)
++for _,k in ipairs(ks) do local t=T[k]; print(("%-40s n=%d right accepted %.0f%% look-alike letter accepted %.0f%% random letter accepted %.0f%%"):format(k,t[1],100*t[2]/t[1],100*t[3]/t[1],100*t[4]/t[1])) end
++for _,s in ipairs{"uji","cursive"} do local n,p,x=0,{0,0,0},{0,0,0} for _,u in pairs(U) do if u.s==s then n=n+1 for i=1,3 do p[i]=p[i]+u.p[i] x[i]=x[i]+u.x[i] end end end
++ print(s,n,"any model",100*p[1]/n,100*p[2]/n,100*p[3]/n,"any cursive but own",100*x[1]/n,100*x[2]/n,100*x[3]/n) end
