@@ -209,4 +209,12 @@ List<Offset> strokeIn(WidgetTester tester, Key key) {
   return [for (var i = 0; i < 6; i++) Offset(x0 + shift - h * .2 + i * h * .08, y0 - h * .2 + i * h * .08)];
 }
 
+/// Waits, frame by frame, until the box shows [step] by itself.
+Future<void> pumpToHint(WidgetTester tester, PracticeViewModel p, learning.HintStep step) async {
+  for (var i = 0; i < 500 && p.hint.step != step; i++) {
+    await tester.pump(const Duration(milliseconds: 50));
+  }
+  expect(p.hint.step, step);
+}
+
 learning.ItemState stateFor(AppServices s, String key) => s.states[key] ?? learning.ItemState(key: key);

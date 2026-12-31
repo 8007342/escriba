@@ -56,10 +56,10 @@ void main() {
       expect(find.byKey(const Key('practice-next')), findsNothing);
       await tester.tap(find.byKey(const Key('practice-clear-trace')));
       await tester.pump();
-      expect(tester.widget<WritingCanvas>(find.byType(WritingCanvas)).traceGlyph, 'мама');
+      expect(p.hint.step, learning.HintStep.fadeIn);
       await tester.tap(find.byKey(const Key('practice-clear-blank')));
       await tester.pump();
-      expect(tester.widget<WritingCanvas>(find.byType(WritingCanvas)).traceGlyph, isNull);
+      expect((p.hint.step, p.hint.model), (learning.HintStep.blank, 0));
       expect(p.plannerCard!.itemId, mama.item.id);
       expect(p.done, 0);
       expect(tester.takeException(), isNull);
