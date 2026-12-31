@@ -70,3 +70,21 @@ the auto-tuning for new learners, the eye and the pencil, the reset button.
 - Scribbles: the learner may write anything, but until a local model can judge
   it only the word seeded in the template counts as correct.
 - Erasing by scribbling: every stroke it touches goes.
+
+## More requests, 2026-12-31 evening
+18. Practice cards must make clear what is asked. "write o" does not say whether
+    it is the sound o, the letter o, the character that looks like o, or the
+    meaning. Very different cards per kind: small ballpoint art, a few strategic
+    icons under marker, the right marker colour. A UX agent researches the right
+    icons per card type.
+19. Scribbles from: a setting with four steps. Single character and up, single
+    word and up, several words and up, full small sentences. Cute names, each
+    with a small ballpoint icon. (The owner doubts that single letters suit
+    Scribbles, but wants us to keep trying.)
+20. Scribbles in Korean (Hangul): the next target. Then measure how hard Chinese,
+    Hebrew and the others would be. The templates should let one language be
+    swapped in for another.
+21. Hints: where possible, ballpoint art of the missing word, but never as the
+    only art on the page: one of several pictures may be the word asked for.
+22. The hint under the palm sits too high. Further down and to the right for
+    right-handed writers, to the bottom left for left-handed ones.
