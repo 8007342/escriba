@@ -88,3 +88,10 @@ the auto-tuning for new learners, the eye and the pencil, the reset button.
     only art on the page: one of several pictures may be the word asked for.
 22. The hint under the palm sits too high. Further down and to the right for
     right-handed writers, to the bottom left for left-handed ones.
+
+## Found while building
+23. Latin words in real people's print letters are nearly always refused: 3% of
+    right words pass (docs/research/latin-recognition), again measured on
+    2026-12-31 (UJI letters side by side: words of 4 or more letters 0 of 40).
+    Single letters are fine. Scribbles now ask for words sooner, so this must
+    be repaired in this round (`work/r2-latin-words`).

@@ -43,6 +43,7 @@ Seams:
 | korean | 20 | `docs/research/scribbles/content/*ko*`, `tool/scribbles/`, the built files in `assets/scribbles/` |
 | scribbles | also 19, 21 | as above |
 | card | also 22 | as above |
+| latin-words | 23 | the Latin part of `lib/grading/word_grader.dart` and new files beside it |
 
 New art is drawn like the rest in `docs/research/scribbles/drawings/` (ballpoint
 line art, ours, no outside pictures). `korean` alone rebuilds `assets/scribbles/`;
