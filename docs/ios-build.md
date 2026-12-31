@@ -1,0 +1,70 @@
+# Building Escriba for iPad: who can do what, and where
+
+Written 2026-12-31 on branch `work/native-ios`. It complements `openspec/changes/native-apps/` (the plan) and `docs/research/app-stores/` (the rules). "Tested" means it was run for this repository; everything else names its source or says it is untested.
+
+## Can it be done without owning a Mac?
+
+A Mac has to compile the app, but it can be GitHub's. The owner needs a browser and an iPad.
+
+| Step | Forge (Linux) | GitHub macOS runner | Own Mac | Only the owner |
+|---|---|---|---|---|
+| Write code, analyze, run tests | yes, tested | yes | yes, tested | |
+| Generate `ios/` with `flutter create` | untested | yes | yes, tested | |
+| Icons, listing texts, privacy answers | yes | | yes | |
+| Compile the iOS app (unsigned) | **no**: needs Xcode | yes, tested | yes, tested | |
+| Run on an iPad simulator | **no** | yes, tested | yes, tested | |
+| Create the signing key and certificate request | yes, with `openssl` (untested) | yes | yes | |
+| Certificate and profile through Apple's API | yes in principle (untested) | yes, with fastlane (untested) | yes | needs the API key |
+| Sign and export the store build | not planned | yes (untested) | yes | |
+| Upload to TestFlight | possible: Apple says its upload API works from any platform (untested) | yes (untested) | yes | |
+| Live debugging on a cabled iPad | **no** | **no** | yes | |
+| Membership, agreements, app record, API key | | | | browser |
+| Try it with a real Pencil | | | | iPad and TestFlight |
+| Submit for review | | | | browser |
+
+What is lost without a Mac is live debugging on the iPad: each device test becomes a commit, a runner build, a TestFlight upload and an install.
+
+Tools that build iOS apps on Linux exist (xtool, xcross), but the xcross project reports that Flutter's release compiler for iOS runs only on macOS, so they do not replace the runner.
+
+## Results
+
+Workflow: `.github/workflows/ios-check.yml`. It signs nothing and uses no secrets. Standard macOS runners are free for public repositories.
+
+It runs only on request (a tag `ios-check-<n>`, or by hand once it is on `main`): the owner wants few cloud minutes used.
+
+| 2026-12-31, unsigned | GitHub `macos-26` | GitHub `xcode-27` | This Mac (Xcode 27.3) |
+|---|---|---|---|
+| Wait for a machine | 5 and 10 minutes | none within 15 minutes, twice; GitHub gave up | none |
+| Release build for iPad | passed, job took 3 min 13 s | not run | passed in 29 s, 23 MB |
+| Start on an iPad (A16) simulator | passed, job took 13 min | not run | passed |
+
+GitHub's note on the run: "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+
+`macos-26` has Xcode 26, which Apple accepts today. From April 2027 the iOS 27 SDK is expected to be required (`docs/research/app-stores/apple.md` section 1), so `xcode-27` machines must be obtainable by then, or the owner's Mac does the release.
+
+Not tested anywhere yet: signing, upload, a real iPad, writing with a Pencil, saved progress, speech.
+
+## Grading differs on macOS
+
+At `0d1eed3`, 12 tests that the forge reports passing on Linux fail on macOS 27.3. The values are identical with Flutter 3.47.7 and 3.50.1, so the Flutter version is not the cause. Different glyph rendering is the likely reason and is untested; so is whether an iPad behaves the same. Do not loosen the thresholds to hide it.
+
+| Test | Measured on macOS | Needed |
+|---|---|---|
+| Words apart, Cyrillic | 0.9167 | at least 0.95 |
+| Words apart, Macedonian | 0.8889 | at least 0.95 |
+| Words apart, Hebrew cursive | 0.8922 | at least 0.95 |
+| Words apart, Hebrew | ירח never accepted | every word accepted |
+| Words, Hebrew | 0.9333 | at least 0.95 |
+| Words, Telugu | 0.9383 | at least 0.95 |
+| Words, Cyrillic cursive, one letter off | 0.2336 | at most 0.2 |
+| Variant harness, half 1 | 0.0508 | at most 0.05 |
+| Variant harness, half 2 | 0.0208 | at most 0.02 |
+| Half-height attempt | 0.7976 | more than 0.8 |
+| Stroke demo, Latin `v` | rejected | accepted |
+| Arabic layout, امرأة | 45 | at least 50 |
+
+## Before a tester relies on the app
+
+- Native storage: `lib/storage/default_repository.dart` has no persistent native factory, so progress is expected to be lost on exit (design D2).
+- Speech is silent on native (design D4).
+- The bundle identifier is `escriba.tlatoani.net`, chosen by the owner on 2026-12-31; icons and launch screen are Flutter's defaults.
