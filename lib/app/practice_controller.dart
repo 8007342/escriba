@@ -20,6 +20,7 @@ import '../learning/learning.dart' as learning;
 import '../scribbles/scribble_controller.dart';
 import 'adapters.dart';
 import 'arabic_joining.dart';
+import 'ask_name.dart';
 import 'demo_loader.dart';
 import 'e2e.dart';
 import 'help_credit.dart';
@@ -1474,6 +1475,8 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         exampleWord: '',
         exampleTransliteration: '',
         exampleMeaning: meaning,
+        meaningKey: w.meanings['en'] ?? '',
+        askName: askNameOf(script),
         direction: script.direction == content.ScriptDirection.rtl ? TextDirection.rtl : TextDirection.ltr,
         modelFontFamily: style.fontFamily,
         promptFont: reads != null
@@ -1581,6 +1584,8 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         exampleWord: ex?.text ?? '',
         exampleTransliteration: ex?.translit ?? ex?.reading ?? '',
         exampleMeaning: meaning,
+        meaningKey: (ex?.meanings ?? item.meanings)['en'] ?? '',
+        askName: askNameOf(script, pack: pack),
         recallHint: latin && ex != null ? ex.text.replaceAll(RegExp(RegExp.escape(item.glyph), caseSensitive: false), '_') : '',
         direction: script.direction == content.ScriptDirection.rtl ? TextDirection.rtl : TextDirection.ltr,
         modelFontFamily: style.fontFamily,

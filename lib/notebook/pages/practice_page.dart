@@ -10,14 +10,19 @@ import '../../ink/ink_surface.dart' show GuideKind;
 import '../../ink/writing_canvas.dart';
 import '../../notebook_ui/notebook_ui.dart';
 import '../paper_painter.dart';
+import 'card/ask_line.dart';
+import 'card/card_ask.dart';
 import 'card/card_layout.dart';
 import 'card/card_theme.dart';
 import 'card/hand_fade.dart';
+import 'card/kind_icons.dart';
 import 'card/lift_hint.dart';
+import 'card/look_alikes.dart';
 import 'card/praise_note.dart';
 import 'card/rail.dart';
 import 'card/slot_layers.dart';
 import 'card/spot.dart';
+import 'card/word_art.dart';
 import 'common.dart';
 import 'error_highlight.dart';
 import 'fluency_strip.dart';
@@ -112,15 +117,17 @@ class PracticePage extends StatelessWidget {
         child: _GlyphBlock(
           // On a memory card the notes stand alone: the answer is hidden.
           glyph: asks ? null : t.glyph,
+          lead: asks ? _KindLead(card: card) : null,
           fontFamily: t.promptFont,
           secondHand: card.hand?.second ?? false,
           scriptCode: t.scriptCode,
           direction: t.direction,
           lines: [
             if (card.isReading && hide) const _Line('what does it say?', pencil: true),
-            if (asks) _Line(recallPrompt(card), pencil: true),
+            if (asks) _Line(askOf(card), pencil: true),
             if (card.hand?.twinFont != null && !hide) _Line('in ${card.hand!.twinName}: ${card.hand!.twinGlyph}', fontFamily: card.hand!.twinFont, key: const Key('hand-twin')),
             if (!card.isWord && !hide) _Line(t.name, scriptCode: t.scriptCode),
+            if (!card.isWord && !hide && falseTwinOf(t.glyph) != null) _Line('looks like a Latin ${falseTwinOf(t.glyph)}, but is not', key: const Key('false-twin')),
             if (t.transliteration.isNotEmpty && !((card.hidesTransliteration || card.isReading) && hide))
               _Line('sounds like “${t.transliteration}”'),
             // The known shape matters more here than an example.
@@ -132,7 +139,8 @@ class PracticePage extends StatelessWidget {
                 direction: TextDirection.ltr,
               ),
             if (hide && t.recallHint.isNotEmpty) _Line(t.recallHint, scriptCode: t.scriptCode),
-            if (t.exampleMeaning.isNotEmpty && !(card.isReading && hide) && (card.isWord || card.hand?.twinFont == null)) _Line('= ${t.exampleMeaning}', pencil: true),
+            if (t.exampleMeaning.isNotEmpty && !(card.isReading && hide) && (card.isWord || card.hand?.twinFont == null))
+              _Line(_meaningLine(card, theme, hide), pencil: true),
           ],
         ),
       ),
@@ -350,10 +358,40 @@ class _Line {
   final Key? key;
 }
 
-/// What a card that hides its model asks for, in pencil.
-String recallPrompt(PromptCardView card) => card.isDictation
-    ? 'listen and write what you hear'
-    : (card.isWord ? 'write this word from memory' : 'write this letter from memory');
+/// What the word means. On a card that hides a letter it is said to be the
+/// meaning of the example, not of the letter.
+String _meaningLine(PromptCardView card, CardTheme theme, bool hide) {
+  final t = card.target;
+  if (card.isWord || !hide || t.exampleWord.isEmpty || theme == CardTheme.meaning) return '= ${t.exampleMeaning}';
+  if (theme == CardTheme.missing) return 'the word means “${t.exampleMeaning}”';
+  final word = card.hidesTransliteration ? '' : t.exampleTransliteration;
+  return word.isEmpty ? 'it is in the word for “${t.exampleMeaning}”' : 'as in $word = ${t.exampleMeaning}';
+}
+
+/// In the place of a hidden letter: the drawing of the meaning asked for, or
+/// the card's icon on its marker.
+class _KindLead extends StatelessWidget {
+  const _KindLead({required this.card});
+
+  final PromptCardView card;
+
+  @override
+  Widget build(BuildContext context) {
+    final side = RulesScope.of(context).lineSpacing * 2;
+    final art = wordArtFor(card);
+    final theme = CardTheme.of(card);
+    return SizedBox.square(
+      dimension: side,
+      child: art != null
+          ? WordArt(art)
+          : Highlighter(
+              color: theme.color,
+              seed: 'lead-${theme.name}',
+              child: Padding(padding: EdgeInsets.all(side * 0.1), child: CustomPaint(painter: KindIconPainter(theme))),
+            ),
+    );
+  }
+}
 
 /// A big glyph with its notes on the rules beside it.
 class _GlyphBlock extends StatelessWidget {
@@ -364,7 +402,11 @@ class _GlyphBlock extends StatelessWidget {
     this.direction,
     this.fontFamily,
     this.secondHand = false,
+    this.lead,
   });
+
+  /// Stands in the place of a hidden [glyph], two rules high.
+  final Widget? lead;
 
   /// [glyph] is in the script's second hand.
   final bool secondHand;
@@ -384,7 +426,12 @@ class _GlyphBlock extends StatelessWidget {
     final big = m.lineSpacing * 2.4;
     final glyph = this.glyph;
     if (glyph == null) {
-      return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [for (final l in lines) _line(context, l)]);
+      final notes = Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [for (final l in lines) _line(context, l)]);
+      if (lead == null) return notes;
+      return Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [lead!, SizedBox(width: m.lineSpacing * 0.4), Expanded(child: notes)],
+      );
     }
     return LayoutBuilder(
       builder: (context, c) {
@@ -591,7 +638,6 @@ class _WritingPageState extends State<_WritingPage> {
     final cell = _writingCell(context);
     final font = t.modelFontFamily ?? fontFamilyFor(t.scriptCode);
     final knownFont = fontFamilyFor(k.scriptCode);
-    final hint = card.movementHint;
     final canPeek = card.knownReference == KnownReferenceMode.hidden && !vm.hintRevealed;
     final sticker = StickerRoom.of(context);
     return LayoutBuilder(
@@ -659,23 +705,17 @@ class _WritingPageState extends State<_WritingPage> {
                 ),
               ),
               // Until the attempt is checked, the verdict's place holds the
-              // movement hint.
-              if (hint != null)
-                at(
-                  layout.notes,
-                  IgnorePointer(
-                    child: AnimatedOpacity(
-                      opacity: fb == null ? 1 : 0,
-                      duration: Duration(milliseconds: fb == null || reduceMotion(context) ? 0 : 100),
-                      child: HandText(
-                        hint,
-                        key: const Key('movement-hint'),
-                        maxLines: 2,
-                        style: HandStyles.small(m).copyWith(fontSize: m.bodySize * 0.9),
-                      ),
-                    ),
+              // question and the movement hint.
+              at(
+                layout.notes,
+                IgnorePointer(
+                  child: AnimatedOpacity(
+                    opacity: fb == null ? 1 : 0,
+                    duration: Duration(milliseconds: fb == null || reduceMotion(context) ? 0 : 100),
+                    child: AskLine(card: card),
                   ),
                 ),
+              ),
               if (fb != null) at(layout.notes, _Feedback(fb: fb, vm: vm, portrait: widget.portrait)),
               if (known != null) ...[
                 at(layout.knownLabel!, HandText('first ${k.glyph}, as you know it', maxLines: 1, style: HandStyles.small(m))),
@@ -703,9 +743,11 @@ class _WritingPageState extends State<_WritingPage> {
                   mirrored: left,
                   covered: card.level == Assistance.coverWriteCompare && vm.cwcCovered && fb == null,
                   onSpeak: speaks ? vm.speakPrompt : null,
-                  showNote: speaks && CardTheme.of(card) != CardTheme.sound && !vm.quickSettings.ttsMuted,
+                  showArt: layout.drawing == null,
+                  showNote: speaks && theme != CardTheme.hear && !vm.quickSettings.ttsMuted,
                 ),
               ),
+              if ((layout.drawing, wordArtFor(card)) case (final room?, final art?)) at(room, WordArt(art)),
               at(layout.lift, LiftHint(key: const Key('lift-hint'), card: card)),
               at(
                 layout.rail,

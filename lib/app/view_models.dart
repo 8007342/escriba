@@ -112,6 +112,8 @@ class TargetGlyphView {
     required this.exampleWord,
     required this.exampleTransliteration,
     required this.exampleMeaning,
+    this.meaningKey = '',
+    this.askName = '',
     this.recallHint = '',
     this.direction = TextDirection.ltr,
     this.modelFontFamily,
@@ -140,6 +142,13 @@ class TargetGlyphView {
   final String exampleWord;
   final String exampleTransliteration;
   final String exampleMeaning;
+
+  /// [exampleMeaning] in English, by which its drawing is found.
+  final String meaningKey;
+
+  /// What the question calls the script or the language, in English
+  /// (empty: [scriptName]).
+  final String askName;
 
   /// Shown while the model is hidden, beside the "?": the example word with
   /// a gap for the letter ("_ibou").

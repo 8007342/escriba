@@ -1,10 +1,13 @@
+// ignore_for_file: invalid_use_of_visible_for_testing_member
 // Every prompt a card can give, over all languages: what the learner reads.
 //   flutter test --no-pub --dart-define=OUT=<file.tsv> tool/card_kinds/sweep_test.dart
 import 'dart:io';
 
 import 'package:escriba/app/practice_controller.dart';
 import 'package:escriba/learning/learning.dart' as learning;
+import 'package:escriba/notebook/pages/card/card_ask.dart';
 import 'package:escriba/notebook/pages/card/card_theme.dart';
+import 'package:escriba/notebook/pages/card/word_art.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -29,7 +32,7 @@ void main() {
               final c = p.card;
               if (c == null) continue;
               final v = c.target;
-              lines.add([lang, t.id, word ? 'word' : 'letter', f.name, a.name, CardTheme.of(c).name, v.glyph, SpotContent.of(c).text, LiftHintContent.of(c)?.text ?? '', v.name, v.transliteration, v.exampleMeaning, v.scriptName, c.known.glyph].join('\t'));
+              lines.add([lang, t.id, word ? 'word' : 'letter', f.name, a.name, CardTheme.of(c).name, v.glyph, SpotContent.of(c).text, LiftHintContent.of(c)?.text ?? '', askOf(c), wordArtFor(c) ?? '', v.name, v.transliteration, v.exampleMeaning, v.scriptName, c.known.glyph].join('\t'));
             }
           }
         }
