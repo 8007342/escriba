@@ -1,0 +1,120 @@
+{"topic":"chemistry","word":"كأس مخبرية","reading":"kaʾs mikhbariyya","en":"beaker","es":"vaso de precipitados","fr":"bécher"}
+{"topic":"chemistry","word":"دورق","reading":"dawraq","en":"flask","es":"matraz","fr":"fiole"}
+{"topic":"chemistry","word":"حمض","reading":"ḥamḍ","en":"acid","es":"ácido","fr":"acide"}
+{"topic":"chemistry","word":"ملح","reading":"milḥ","en":"salt","es":"sal","fr":"sel"}
+{"topic":"chemistry","word":"غاز","reading":"ghāz","en":"gas","es":"gas","fr":"gaz"}
+{"topic":"chemistry","word":"سائل","reading":"sāʾil","en":"liquid","es":"líquido","fr":"liquide"}
+{"topic":"chemistry","word":"معدن","reading":"maʿdin","en":"metal","es":"metal","fr":"métal"}
+{"topic":"chemistry","word":"ذهب","reading":"dhahab","en":"gold","es":"oro","fr":"or"}
+{"topic":"chemistry","word":"أكسجين","reading":"uksijīn","en":"oxygen","es":"oxígeno","fr":"oxygène"}
+{"topic":"chemistry","word":"تفاعل","reading":"tafāʿul","en":"reaction","es":"reacción","fr":"réaction"}
+{"topic":"chemistry","word":"جزيء","reading":"juzayʾ","en":"molecule","es":"molécula","fr":"molécule"}
+{"topic":"chemistry","word":"مختبر","reading":"mukhtabar","en":"laboratory","es":"laboratorio","fr":"laboratoire"}
+{"topic":"physics","word":"ضوء","reading":"ḍawʾ","en":"light","es":"luz","fr":"lumière"}
+{"topic":"physics","word":"صوت","reading":"ṣawt","en":"sound","es":"sonido","fr":"son"}
+{"topic":"physics","word":"قوة","reading":"quwwa","en":"force","es":"fuerza","fr":"force"}
+{"topic":"physics","word":"سرعة","reading":"surʿa","en":"speed","es":"velocidad","fr":"vitesse"}
+{"topic":"physics","word":"حرارة","reading":"ḥarāra","en":"heat","es":"calor","fr":"chaleur"}
+{"topic":"physics","word":"طاقة","reading":"ṭāqa","en":"energy","es":"energía","fr":"énergie"}
+{"topic":"physics","word":"مغناطيس","reading":"maghnāṭīs","en":"magnet","es":"imán","fr":"aimant"}
+{"topic":"physics","word":"مرآة","reading":"mirʾāh","en":"mirror","es":"espejo","fr":"miroir"}
+{"topic":"physics","word":"ظل","reading":"ẓill","en":"shadow","es":"sombra","fr":"ombre"}
+{"topic":"physics","word":"وزن","reading":"wazn","en":"weight","es":"peso","fr":"poids"}
+{"topic":"physics","word":"موجة","reading":"mawja","en":"wave","es":"onda","fr":"onde"}
+{"topic":"physics","word":"كهرباء","reading":"kahrabāʾ","en":"electricity","es":"electricidad","fr":"électricité"}
+{"topic":"biology","word":"خلية","reading":"khaliyya","en":"cell","es":"célula","fr":"cellule"}
+{"topic":"biology","word":"بذرة","reading":"bidhra","en":"seed","es":"semilla","fr":"graine"}
+{"topic":"biology","word":"جذر","reading":"jidhr","en":"root","es":"raíz","fr":"racine"}
+{"topic":"biology","word":"ورقة","reading":"waraqa","en":"leaf","es":"hoja","fr":"feuille"}
+{"topic":"biology","word":"عظم","reading":"ʿaẓm","en":"bone","es":"hueso","fr":"os"}
+{"topic":"biology","word":"دم","reading":"dam","en":"blood","es":"sangre","fr":"sang"}
+{"topic":"biology","word":"دماغ","reading":"dimāgh","en":"brain","es":"cerebro","fr":"cerveau"}
+{"topic":"biology","word":"جلد","reading":"jild","en":"skin","es":"piel","fr":"peau"}
+{"topic":"biology","word":"بيضة","reading":"bayḍa","en":"egg","es":"huevo","fr":"œuf"}
+{"topic":"biology","word":"بكتيريا","reading":"baktīriyā","en":"bacteria","es":"bacterias","fr":"bactéries"}
+{"topic":"biology","word":"نوع","reading":"nawʿ","en":"species","es":"especie","fr":"espèce"}
+{"topic":"biology","word":"حياة","reading":"ḥayāh","en":"life","es":"vida","fr":"vie"}
+{"topic":"countries","word":"بلد","reading":"balad","en":"country","es":"país","fr":"pays"}
+{"topic":"countries","word":"عاصمة","reading":"ʿāṣima","en":"capital city","es":"capital","fr":"capitale"}
+{"topic":"countries","word":"علم","reading":"ʿalam","en":"flag","es":"bandera","fr":"drapeau"}
+{"topic":"countries","word":"حدود","reading":"ḥudūd","en":"border","es":"frontera","fr":"frontière"}
+{"topic":"countries","word":"جزيرة","reading":"jazīra","en":"island","es":"isla","fr":"île"}
+{"topic":"countries","word":"لغة","reading":"lugha","en":"language","es":"lengua","fr":"langue"}
+{"topic":"countries","word":"خريطة","reading":"kharīṭa","en":"map","es":"mapa","fr":"carte"}
+{"topic":"countries","word":"جواز سفر","reading":"jawāz safar","en":"passport","es":"pasaporte","fr":"passeport"}
+{"topic":"countries","word":"نهر","reading":"nahr","en":"river","es":"río","fr":"fleuve"}
+{"topic":"countries","word":"ملك","reading":"malik","en":"king","es":"rey","fr":"roi"}
+{"topic":"countries","word":"ثقافة","reading":"thaqāfa","en":"culture","es":"cultura","fr":"culture"}
+{"topic":"countries","word":"عالم","reading":"ʿālam","en":"world","es":"mundo","fr":"monde"}
+{"topic":"business","word":"اجتماع","reading":"ijtimāʿ","en":"meeting","es":"reunión","fr":"réunion"}
+{"topic":"business","word":"عميل","reading":"ʿamīl","en":"client","es":"cliente","fr":"client"}
+{"topic":"business","word":"عقد","reading":"ʿaqd","en":"contract","es":"contrato","fr":"contrat"}
+{"topic":"business","word":"سعر","reading":"siʿr","en":"price","es":"precio","fr":"prix"}
+{"topic":"business","word":"عرض","reading":"ʿarḍ","en":"offer","es":"oferta","fr":"offre"}
+{"topic":"business","word":"تقرير","reading":"taqrīr","en":"report","es":"informe","fr":"rapport"}
+{"topic":"business","word":"فريق","reading":"farīq","en":"team","es":"equipo","fr":"équipe"}
+{"topic":"business","word":"موعد نهائي","reading":"mawʿid nihāʾī","en":"deadline","es":"fecha límite","fr":"date limite"}
+{"topic":"business","word":"فاتورة","reading":"fātūra","en":"invoice","es":"factura","fr":"facture"}
+{"topic":"business","word":"مشروع","reading":"mashrūʿ","en":"project","es":"proyecto","fr":"projet"}
+{"topic":"business","word":"اتفاق","reading":"ittifāq","en":"agreement","es":"acuerdo","fr":"accord"}
+{"topic":"business","word":"شركة","reading":"sharika","en":"company","es":"empresa","fr":"entreprise"}
+{"topic":"technology","word":"حاسوب","reading":"ḥāsūb","en":"computer","es":"ordenador","fr":"ordinateur"}
+{"topic":"technology","word":"شاشة","reading":"shāsha","en":"screen","es":"pantalla","fr":"écran"}
+{"topic":"technology","word":"لوحة مفاتيح","reading":"lawḥat mafātīḥ","en":"keyboard","es":"teclado","fr":"clavier"}
+{"topic":"technology","word":"كلمة مرور","reading":"kalimat murūr","en":"password","es":"contraseña","fr":"mot de passe"}
+{"topic":"technology","word":"بطارية","reading":"baṭṭāriyya","en":"battery","es":"batería","fr":"batterie"}
+{"topic":"technology","word":"سلك","reading":"silk","en":"cable","es":"cable","fr":"câble"}
+{"topic":"technology","word":"رسالة","reading":"risāla","en":"message","es":"mensaje","fr":"message"}
+{"topic":"technology","word":"روبوت","reading":"rūbūt","en":"robot","es":"robot","fr":"robot"}
+{"topic":"technology","word":"شبكة","reading":"shabaka","en":"network","es":"red","fr":"réseau"}
+{"topic":"technology","word":"ملف","reading":"milaff","en":"file","es":"archivo","fr":"fichier"}
+{"topic":"technology","word":"زر","reading":"zirr","en":"button","es":"botón","fr":"bouton"}
+{"topic":"technology","word":"كاميرا","reading":"kāmīrā","en":"camera","es":"cámara","fr":"caméra"}
+{"topic":"money_shopping","word":"مال","reading":"māl","en":"money","es":"dinero","fr":"argent"}
+{"topic":"money_shopping","word":"عملة","reading":"ʿumla","en":"coin","es":"moneda","fr":"pièce de monnaie"}
+{"topic":"money_shopping","word":"متجر","reading":"matjar","en":"shop","es":"tienda","fr":"magasin"}
+{"topic":"money_shopping","word":"سوق","reading":"sūq","en":"market","es":"mercado","fr":"marché"}
+{"topic":"money_shopping","word":"كيس","reading":"kīs","en":"bag","es":"bolsa","fr":"sac"}
+{"topic":"money_shopping","word":"إيصال","reading":"īṣāl","en":"receipt","es":"recibo","fr":"reçu"}
+{"topic":"money_shopping","word":"خصم","reading":"khaṣm","en":"discount","es":"descuento","fr":"remise"}
+{"topic":"money_shopping","word":"زبون","reading":"zabūn","en":"customer","es":"cliente","fr":"client"}
+{"topic":"money_shopping","word":"محفظة","reading":"miḥfaẓa","en":"wallet","es":"cartera","fr":"portefeuille"}
+{"topic":"money_shopping","word":"هدية","reading":"hadiyya","en":"gift","es":"regalo","fr":"cadeau"}
+{"topic":"money_shopping","word":"رخيص","reading":"rakhīṣ","en":"cheap","es":"barato","fr":"bon marché"}
+{"topic":"money_shopping","word":"غال","reading":"ghālin","en":"expensive","es":"caro","fr":"cher"}
+{"topic":"art_books","word":"كتاب","reading":"kitāb","en":"book","es":"libro","fr":"livre"}
+{"topic":"art_books","word":"قصة","reading":"qiṣṣa","en":"story","es":"cuento","fr":"histoire"}
+{"topic":"art_books","word":"قصيدة","reading":"qaṣīda","en":"poem","es":"poema","fr":"poème"}
+{"topic":"art_books","word":"لوحة","reading":"lawḥa","en":"painting","es":"cuadro","fr":"tableau"}
+{"topic":"art_books","word":"لون","reading":"lawn","en":"colour","es":"color","fr":"couleur"}
+{"topic":"art_books","word":"فرشاة","reading":"furshāh","en":"brush","es":"pincel","fr":"pinceau"}
+{"topic":"art_books","word":"صفحة","reading":"ṣafḥa","en":"page","es":"página","fr":"page"}
+{"topic":"art_books","word":"رسالة","reading":"risāla","en":"letter (written message)","es":"carta","fr":"lettre"}
+{"topic":"art_books","word":"متحف","reading":"matḥaf","en":"museum","es":"museo","fr":"musée"}
+{"topic":"art_books","word":"مسرح","reading":"masraḥ","en":"theatre","es":"teatro","fr":"théâtre"}
+{"topic":"art_books","word":"أغنية","reading":"ughniya","en":"song","es":"canción","fr":"chanson"}
+{"topic":"art_books","word":"مكتبة","reading":"maktaba","en":"library","es":"biblioteca","fr":"bibliothèque"}
+{"topic":"holidays","word":"عيد ميلاد","reading":"ʿīd mīlād","en":"birthday","es":"cumpleaños","fr":"anniversaire"}
+{"topic":"holidays","word":"حفلة","reading":"ḥafla","en":"party","es":"fiesta","fr":"fête"}
+{"topic":"holidays","word":"كعكة","reading":"kaʿka","en":"cake","es":"pastel","fr":"gâteau"}
+{"topic":"holidays","word":"شمعة","reading":"shamʿa","en":"candle","es":"vela","fr":"bougie"}
+{"topic":"holidays","word":"هدية","reading":"hadiyya","en":"gift","es":"regalo","fr":"cadeau"}
+{"topic":"holidays","word":"رقص","reading":"raqṣ","en":"dance","es":"baile","fr":"danse"}
+{"topic":"holidays","word":"ألعاب نارية","reading":"alʿāb nāriyya","en":"fireworks","es":"fuegos artificiales","fr":"feux d'artifice"}
+{"topic":"holidays","word":"فانوس","reading":"fānūs","en":"lantern","es":"farolillo","fr":"lanterne"}
+{"topic":"holidays","word":"ضيف","reading":"ḍayf","en":"guest","es":"invitado","fr":"invité"}
+{"topic":"holidays","word":"عائلة","reading":"ʿāʾila","en":"family","es":"familia","fr":"famille"}
+{"topic":"holidays","word":"رأس السنة","reading":"raʾs as-sana","en":"new year","es":"año nuevo","fr":"nouvel an"}
+{"topic":"holidays","word":"أمنية","reading":"umniya","en":"wish","es":"deseo","fr":"vœu"}
+{"topic":"sea","word":"بحر","reading":"baḥr","en":"sea","es":"mar","fr":"mer"}
+{"topic":"sea","word":"موجة","reading":"mawja","en":"wave","es":"ola","fr":"vague"}
+{"topic":"sea","word":"سمكة","reading":"samaka","en":"fish","es":"pez","fr":"poisson"}
+{"topic":"sea","word":"قارب","reading":"qārib","en":"boat","es":"barca","fr":"bateau"}
+{"topic":"sea","word":"رمل","reading":"raml","en":"sand","es":"arena","fr":"sable"}
+{"topic":"sea","word":"شاطئ","reading":"shāṭiʾ","en":"beach","es":"playa","fr":"plage"}
+{"topic":"sea","word":"صدفة","reading":"ṣadafa","en":"shell","es":"concha","fr":"coquillage"}
+{"topic":"sea","word":"حوت","reading":"ḥūt","en":"whale","es":"ballena","fr":"baleine"}
+{"topic":"sea","word":"جزيرة","reading":"jazīra","en":"island","es":"isla","fr":"île"}
+{"topic":"sea","word":"ميناء","reading":"mīnāʾ","en":"harbour","es":"puerto","fr":"port"}
+{"topic":"sea","word":"ملح","reading":"milḥ","en":"salt","es":"sal","fr":"sel"}
+{"topic":"sea","word":"عاصفة","reading":"ʿāṣifa","en":"storm","es":"tormenta","fr":"tempête"}
