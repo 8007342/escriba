@@ -5,3 +5,6 @@ github.webp  "Tillandsias GitHub App.png" from the owner's repository
       -alpha off -compose CopyOpacity -composite -crop 1082x1082+85+86 +repage \
       -filter Lanczos -resize 96x96 -strip -quality 92 -define webp:method=6 \
       -define webp:alpha-quality=100 github.webp
+
+axolotl.bin  docs/research/cover-art/engraving.svg (this project's own drawing,
+             GPL-3.0), packed for the postcard by tool/share/axolotl.lua.

@@ -3,6 +3,13 @@
 import 'dart:convert';
 import 'dart:math' as math;
 
+import 'dart:typed_data';
+
+import 'package:escriba/app/app.dart';
+import 'package:escriba/app/bootstrap.dart' show openingPlace;
+import 'package:escriba/app/platform/share_image.dart';
+import 'package:escriba/app/real_view_models.dart';
+import 'package:escriba/app/section.dart';
 import 'package:escriba/app/services.dart';
 import 'package:escriba/app/view_models.dart';
 import 'package:escriba/audio/audio.dart';
@@ -14,6 +21,8 @@ import 'package:escriba/notebook/pages/settings/scribble_beta.dart';
 import 'package:escriba/scribbles/compose.dart' as compose;
 import 'package:escriba/scribbles/model.dart';
 import 'package:escriba/scribbles/scribble_controller.dart';
+import 'package:escriba/scribbles/share/share_scribble.dart';
+import 'package:escriba/scribbles/share/share_sheet.dart';
 import 'package:escriba/storage/storage.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -25,6 +34,17 @@ import 'scribble_app.dart';
 import 'scribble_helpers.dart';
 
 
+class Shares extends PictureSharing {
+  @override
+  PictureWays get ways => (share: true, copy: true, save: true);
+  @override
+  Future<PictureOutcome> share(Uint8List png, String text) async => PictureOutcome.done;
+  @override
+  Future<PictureOutcome> copy(Uint8List png) async => PictureOutcome.done;
+  @override
+  Future<PictureOutcome> save(Uint8List png) async => PictureOutcome.done;
+}
+
 const cat = 'es.home.5', letterA = 'es.animals.10', noItem = 'es.animals.9';
 
 void main() {
@@ -33,7 +53,12 @@ void main() {
     await loadScriptFonts();
     await testCatalog();
   });
-  tearDown(() => ScribbleController.source = const ScribbleSource());
+  final sharing = PictureSharing.instance;
+  setUp(() => PictureSharing.instance = Shares());
+  tearDown(() {
+    ScribbleController.source = const ScribbleSource();
+    PictureSharing.instance = sharing;
+  });
 
   late FakeGrader grader;
   late AppServices s;
@@ -297,13 +322,49 @@ void main() {
       // The same look on another paper.
       final card = compose.compose(a.sentence, c.library!, compose.ScribblePage(const Size(1080, 1350)), a.seed, template: a.template);
       expect(card.seed, a.seed);
-      await tester.pump(const Duration(milliseconds: 5800));
+      final icon = tester.getRect(find.byType(ShareScribble)), corner = tester.getRect(find.byKey(const Key('scribble-corner')));
+      expect(icon.size, const Size.square(ShareScribble.tap));
+      expect(icon.overlaps(corner), isFalse);
+      await tester.pump(const Duration(milliseconds: 6800));
       expect(identical(c.answer, a), isTrue);
       await tester.pump(const Duration(milliseconds: 400));
       await landed(tester);
       expect(c.answer, isNull);
       await closeApp(tester, s);
     });
+  });
+
+  testWidgets('sharing keeps the page', (tester) async {
+    await open(tester, only: letterA, settings: {ScribbleKeys.next: 'fast'});
+    grader.even = 0.97;
+    await writeInBox(tester, c);
+    await check(tester);
+    final a = c.answer;
+    await tester.tapAt(tester.getCenter(find.byType(ShareScribble)));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.byType(ShareSheet), findsOneWidget);
+    await tester.pump(const Duration(seconds: 30));
+    expect(identical(c.answer, a), isTrue);
+    await closeApp(tester, s);
+  });
+
+  testWidgets('opens on a scribble; on the card when no language has any', (tester) async {
+    for (final (targets, leaf) in [(['latn-es'], PracticeLeaf.scribble), (['cyrl'], PracticeLeaf.now)]) {
+      ScribbleController.source = FileScribbles();
+      s = await testServices(profile: calibratedProfile(targets: targets).copyWith(settings: {SettingKeys.openLast: {'leaf': 'scribble'}}));
+      vms = realViewModels(s);
+      c = scribblesOf(vms);
+      tester.view.physicalSize = ipad;
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(EscribaApp(viewModels: vms, initial: openingPlace(vms.practice)));
+      for (var i = 0; i < 4; i++) {
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+      expect(tester.state<NotebookState>(find.byType(Notebook)).practiceLeaf, leaf);
+      expect(c.sentence, leaf == PracticeLeaf.scribble ? isNotNull : isNull);
+      await closeApp(tester, s);
+    }
   });
 
   group('the look', () {

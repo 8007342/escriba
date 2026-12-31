@@ -85,19 +85,21 @@ class MarginNote extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final m = RulesScope.of(context);
+    final style = HandStyles.small(m, color: color).copyWith(height: 1.05);
     return OnRules(
       child: Align(
         alignment: Alignment.centerRight,
         child: Transform.rotate(
           angle: angle,
           alignment: Alignment.centerRight,
-          child: Text(
-            text,
-            maxLines: 2,
-            softWrap: true,
-            textAlign: TextAlign.right,
-            style: HandStyles.small(m, color: color).copyWith(height: 1.05),
-          ),
+          // A single long word ("Hiragana") is written smaller, never broken.
+          child: text.contains(' ')
+              ? Text(text, maxLines: 2, softWrap: true, textAlign: TextAlign.right, style: style)
+              : FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerRight,
+                  child: Text(text, maxLines: 1, softWrap: false, style: style),
+                ),
         ),
       ),
     );

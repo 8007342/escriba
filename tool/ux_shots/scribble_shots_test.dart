@@ -1,6 +1,7 @@
 // Renders the page of Scribbles into docs/ux/:
 //   flutter test tool/ux_shots/scribble_shots_test.dart --update-goldens
 import 'package:escriba/app/app.dart';
+import 'package:escriba/app/platform/share_image.dart';
 import 'package:escriba/app/view_models.dart';
 import 'package:escriba/notebook/page_riffle.dart';
 import 'package:escriba/scribbles/scribble_controller.dart';
@@ -10,12 +11,14 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../test/app/app_helpers.dart';
 import '../../test/helpers.dart' show loadScriptFonts, loadUiFonts;
 import '../../test/scribbles/scribble_app.dart';
+import '../../test/scribbles/scribble_page_test.dart' show Shares;
 
 /// What to do before the picture.
 enum Then { nothing, right, wrong, riffle, quick, stay }
 
 void main() {
   setUpAll(() async {
+    PictureSharing.instance = Shares();
     await loadUiFonts();
     await loadScriptFonts();
     await testCatalog();

@@ -18,30 +18,32 @@ Sizes that follow (right hand):
 | Screen | `C` (w×h) | Picture | Stretch |
 |---|---|---|---|
 | iPad landscape 1180×820 | 536×774 | wide (0.71) | 2% |
-| iPad portrait 820×1180 | 738×1117 | wide | 7% |
-| phone 390×844 | 343×800 | tall (0.45) | 5% |
+| iPad portrait 820×1180 | 741×1113 | wide | 6% |
+| phone 390×844 | 343×802 | tall (0.45) | 5% |
 
 Rule: use the picture whose shape is nearer and stretch it to `C` (`BoxFit.fill`). If the stretch is more than 12% (desktop windows), stretch only the plain cover and draw the press layer unstretched, scaled by the smaller of the two factors and centred on the stretched position of its viewBox centre.
 
 The corner radius, the stitching and the hinge are in the picture. The app draws the desk, the shadow (`CoverPainter`'s: offset 5, 9, blur 14, 40% black) and the coils. The coils' holes fall on the picture's clear strip (0 to 90 image px).
 
-`ClosedCoverLayout.of(Size screen, {bool leftHanded})` in `lib/notebook/opening/closed_cover.dart` returns `C`, the picture (`wide` or `tall`), the press rectangle and the spiral's rectangle. `web/index.html` holds the same arithmetic in a function `coverRect(w, h)` of about 25 lines. Both are pinned by one table of five screens (the three above, 1366×1024, 1920×1080) in `test/app/opening_test.dart` and, read by the end-to-end test, in the page (`window.__escribaCover.rect()`).
+In landscape the closed notebook has no left page: its coils have no holes on the left, and the wire's way back under the cover is drawn (`SpiralPainter(closed:)`).
+
+`ClosedCoverLayout.of(Size screen, {bool leftHanded})` in `lib/notebook/opening/closed_cover.dart` returns `C`, the picture (`wide` or `tall`), the press rectangle and the spiral's rectangle. `web/index.html` holds the same arithmetic in a function `coverRect(w, h)` of about 25 lines. Both are pinned by one table of five screens (the three above, 1366×1024, 1920×1080) in `test/app/opening_test.dart` and, read by the end-to-end test, in the page (`window.__escribaCover.rect()`). The app's rectangle counts: `up()` gives it to the page, which moves there if it was elsewhere and keeps it in `localStorage` (`escriba.cover`, by screen size, with the hand), so that the next start is right from the first paint also when the open notebook's layout has changed or is mirrored.
 
 ## D2. The first paint, before Flutter
 
-`web/index.html` gets one fixed, full-screen layer `#cover` above everything, `pointer-events: none`, built by an inline script of plain JavaScript and no library:
+`web/index.html` gets one fixed, full-screen layer `#cover` above everything, `pointer-events: none`, built by an inline script of plain JavaScript and no library. Its markup, art and script all stand in `<head>`: a page that is still arriving is painted as far as it has come, and would otherwise be a bare brown desk first:
 
-1. **Desk.** `background: #8B5A2B` with a `repeating-linear-gradient` of plank seams at the plank height `WoodPainter` uses. The page background changes from `#6B4423` to `#8B5A2B` so nothing brown-on-brown flashes.
-2. **Shadow and placeholder.** A `div` at `C` with `border-radius` 2% of its width, `background: #272F3F` under the 100-byte `placeholder-*.webp` as a data URI. This stands there until the picture arrives, and for ever if it never does.
+1. **Desk.** A canvas with `WoodPainter`'s planks, grain and knots, drawn by the same arithmetic and the same random numbers, so that not even the desk changes at the hand-over. The page background changes from `#6B4423` to `#8B5A2B` so nothing brown-on-brown flashes.
+2. **Shadow and placeholder.** The cover 200 px wide (2 and 4 KB) as a data URI: already leather with its stitching. The shadow is on the desk's canvas. This stands there until the picture arrives, and for ever if it never does.
 3. **Cover picture.** `cover-wide.webp` or `cover-tall.webp` (the plain cover), inside one inline `<svg>` stretched to `C`. It fades in over 120 ms when decoded.
 4. **Press layer.** `press-*.webp` as an `<image>` in the same `<svg>`, exactly on the cover, with an SVG `<mask>` made of the paths of `engraving-strokes.svg`, inlined (10.5 KB, about 4 KB compressed). It is drawn twice, the second time at 40% opacity, so the lit and shadowed edges are stronger than in the art's preview: the engraving is dark on dark and must still read on a dim screen.
-5. **Coils.** An inline `<svg>` of the rings, drawn by the same count and pitch as `SpiralPainter` (count = floor((h − 14.4) / 24), centred).
+5. **Coils.** A canvas, `SpiralPainter` once more, laid down as `RasterizedPaint` does.
 
 Loading:
 
-- `<link rel="preload" as="image" fetchpriority="high">` for the cover and the press, each twice with `media` so only one pair is fetched: tall for `(orientation: portrait) and (max-width: 599px)`, wide otherwise.
+- The script in `<head>` asks for the one pair that D1's rule picks, with high priority. Preload tags with `media` could pick another pair than the rule.
 - The pictures are ordinary Flutter assets (`assets/cover/…`, served at `assets/assets/cover/…`), so the page and the app use the same files and the app decodes them from the browser's cache.
-- `web/sw.js`: requests under `assets/assets/cover/` are answered **from the cache first** when kept, and refreshed in the background; every other request keeps today's network-first rule. So a second start shows the picture in the first frame, also offline. The four pictures are in `precache.json` like every asset.
+- `web/sw.js`: requests under `assets/assets/cover/` are answered **from the cache first** when kept, and refreshed in the background; every other request keeps today's network-first rule, but the page itself waits 1.5 s for the network and not 4, since until it is there nothing can be shown. So a second start shows the picture in the first frame, also offline. The four pictures are in `precache.json` like every asset.
 - Bytes on a first visit: 131 KB + 53 KB (wide) or 118 KB + 25 KB (tall). `cover-*-debossed.webp` and `endpaper.webp` are not shipped.
 
 ## D3. The pen draws the axolotl
@@ -70,11 +72,13 @@ So the fixed cost of a start is at most 400 ms of closed cover, 150 ms to finish
 
 ## D4. From the page to the app
 
-1. Flutter starts under `#cover`. `EscribaBootstrap` builds `CoverOpening`, which draws the same closed notebook with `ClosedCoverLayout` (wood from `WoodPainter`, the shadow, cover and press pictures, `SpiralPainter`) and reports its first painted frame through `window.__escribaCover.flutterUp()`.
-2. The page keeps drawing. When `startEngines()` has finished, the first card (or scribble) is built off-stage and its fonts are loaded, `CoverOpening` calls `window.__escribaCover.finish()`: the page completes the engraving by D3's table, then fades `#cover` out over 180 ms and removes it. Under it is the same notebook in the same place; only the desk changes, from CSS planks to painted wood, inside that fade.
+1. Flutter starts under `#cover`. `EscribaBootstrap` builds `CoverOpening`, which draws the same closed notebook with `ClosedCoverLayout` (wood from `WoodPainter`, the shadow, cover and press pictures, `SpiralPainter`) and reports its first painted frame and the cover's place through `window.__escribaCover.up()`.
+2. The page keeps drawing. When `startEngines()` has finished, the first card (or scribble) is built off-stage and its fonts are loaded, `CoverOpening` calls `window.__escribaCover.finish()`: the page completes the engraving by D3's table, then fades `#cover` out over 180 ms and removes it. Under it is the same notebook in the same place, on the same desk (measured: 1.5 of 255 mean difference at 390×844, from resampling).
 3. `CoverOpening` then plays D5.
 
-On native builds and in tests there is no page layer: `CoverOpening` draws the closed cover from its first frame, shows the whole engraving, and follows the same table with "cover picture shown" meaning its own first frame.
+On native builds and in tests there is no page layer: `CoverOpening` draws the closed cover from its first frame, shows the whole engraving, and opens as soon as the app is ready, 400 ms after its first frame at the earliest.
+
+**Nobody is locked out.** An app from before the cover (an old `main.dart.js` kept by the browser or by `sw.js` under a new page) never calls `up()`: a script of its own removes `#cover` 1.5 s after `flutter-first-frame`. An error in the cover's script removes the cover. The app waits at most 1.5 s for its pictures and 3 s for the page, and opens whatever fails.
 
 ## D5. The cover turns
 
@@ -83,7 +87,7 @@ One `AnimationController`, run once with `forward()`, then disposed. The open no
 | | Landscape | Portrait |
 |---|---|---|
 | Axis | the spine | the left edge, at the spiral |
-| Movement | the cover turns 0° to −180° with the perspective of `PageFlip` (same matrix and shading) | the cover turns 0° to −90° and is gone: it folds round behind the notebook, where `CoverPainter` already shows its edge |
+| Movement | the cover turns 0° to −180° over the first 650 ms with the perspective of `PageFlip`; its back is a picture of the open notebook taken when the turn starts, so the tabs may come out only once it lies | the cover turns 0° to −90° and is gone: it folds round behind the notebook, where `CoverPainter` already shows its edge |
 | Faces | front: the leather with its engraving. Back (after 90°): the left page of the open spread, as `PageFlip` shows the back of a leaf | front only |
 | Duration, curve | 900 ms, `Curves.easeInOutCubic` | 600 ms, `Curves.easeIn` |
 | Tabs, tags, stickers | slide out from under the page edges over the last 250 ms (their protrusion from 0 to full, easeOut) | the same |
@@ -95,10 +99,10 @@ The turn lands on **the last exercise**: `Section.practice` with the stored mode
 
 | Start | What is seen |
 |---|---|
-| **Slow** (engine or data still loading after the drawing) | The finished, still cover. Nothing moves and no frame is drawn. After 8 s a torn slip of ruled paper, 220×56, tucked under the cover's lower edge, in Kalam pencil: "still fetching the pages…". No spinner, no bar |
+| **Slow** (engine or data still loading after the drawing) | The finished, still cover. Nothing moves and no frame is drawn. After 8 s a torn slip of ruled paper, 236×58, lying on the lower part of the cover (below its edge there is no room), in Kalam pencil: "still fetching the pages…". No spinner, no bar |
 | **Offline, visited before** | As an ordinary start: everything comes from the service worker's cache |
 | **Offline, never visited** | The browser's own error page; the app cannot help there |
-| **The engine does not arrive** (`flutter_bootstrap.js` or `main.dart.js` fails, or nothing has called `flutterUp()` after 20 s) | The slip reads "the notebook needs the network once more. tap to try again"; `#cover` takes pointer events and a tap reloads the page |
+| **The engine does not arrive** (`flutter_bootstrap.js` or `main.dart.js` fails; or nothing has called `up()` 20 s after the app's script came, or 90 s after the start: a slow download must not be thrown away by a reload) | The slip reads "the notebook needs the network once more. tap to try again"; `#cover` takes pointer events and a tap reloads the page |
 | **The data does not open** (`startEngines` throws) | The Flutter slip, in red pen: "the notebook didn't open" and the error on a second line; a tap retries `startEngines`. The cover stays closed |
 | **Storage is not persistent** | Opens as usual; Settings already says "not saved!" |
 | **No exercise to land on** (no language chosen) | Lands on Practice, which shows "nothing to learn" with its way to Languages, as today |
@@ -112,13 +116,15 @@ The turn lands on **the last exercise**: `Section.practice` with the stored mode
 |---|---|---|
 | `open.last` | `profile.settings` | `{"leaf": "now" \| "scribble"}`. Written when the learner opens the card or a scribble. The mode (mix, letters, words, review) is already stored by `practice-modes` ("Focus is stored") |
 
-Nothing else is stored. The page layer reads nothing from storage.
+Until the Scribbles page exists (`scribblePageReady` in `bootstrap.dart`), a stored `scribble` opens Mix.
+
+The page layer reads only `escriba.cover` (D1).
 
 ## D8. Files
 
-**Owned:** `web/index.html`, `web/sw.js`, `lib/app/bootstrap.dart`, `lib/app/app.dart`, `lib/notebook/opening/closed_cover.dart`, `cover_opening.dart`, `cover_page_stub.dart` and `cover_page_web.dart` (the two calls into the page), `assets/cover/` (five files copied from `docs/research/cover-art/`: two covers, two press layers, `engraving-strokes.svg`, and a `NOTICE.txt`), `test/app/opening_test.dart`.
+**Owned:** `web/index.html`, `web/sw.js`, `lib/app/bootstrap.dart`, `lib/app/app.dart`, `lib/notebook/opening/closed_cover.dart`, `cover_opening.dart`, `cover_page.dart` with its `_stub` and `_web` (the two calls into the page), `slip.dart`, `assets/cover/` (four files copied from `docs/research/cover-art/`: two covers, two press layers, and a `NOTICE.txt`; the strokes are inlined in the page), `test/app/opening_test.dart`.
 
-**Touched at a seam:** `lib/notebook/notebook.dart` only through `Notebook(initial:)` and the tab protrusion factor (`Notebook(reveal: Animation<double>?)`), both added in wave 0; `pubspec.yaml` under its comment line; `lib/app/services.dart` to read and write `open.last` (two lines).
+**Touched at a seam:** `lib/notebook/notebook.dart` only through `Notebook(initial:)` and the tab protrusion factor (`Notebook(reveal: Animation<double>?)`), both added in wave 0; `lib/notebook/spiral_painter.dart` (`closed`); `pubspec.yaml` under its comment line; `lib/app/services.dart` to read and write `open.last` (two lines).
 
 `nf-drive-draft` does not touch `web/index.html`.
 
@@ -140,7 +146,7 @@ D6's row. In short: whole engraving, no glint, one frame from closed to open.
 `test/app/opening_test.dart`:
 
 1. `ClosedCoverLayout` for the five screens of D1 equals the table; in landscape `C.left` is the spine and `C` is inside the open notebook's cover; in portrait `C` contains the page.
-2. With a start that completes after 50 ms: the engraving is whole at once and the turn starts at 400 ms. With one that completes at 1 s: the engraving is completed within 150 ms and the turn starts then. With one at 5 s: the turn starts at once.
+2. With a start that completes after 50 ms: the engraving is whole at once and the turn starts at 400 ms. With one that completes at 1 s: the turn starts then. With one at 5 s: the turn starts at once.
 3. Before, during and after the turn the right page's rectangle (landscape) and the page's rectangle (portrait) are the same, and the spiral's rectangle does not change.
 4. The turn lands on Practice with the stored mode; with `open.last.leaf = scribble` on a scribble; never on another section.
 5. Reduced motion: one frame from closed to open, no ticker.
@@ -148,6 +154,6 @@ D6's row. In short: whole engraving, no glint, one frame from closed to open.
 7. After the turn: `expectIdle` (no frame, no ticker, no repaint). While the cover is closed and the drawing is done: the same.
 8. No widget with the key `loading` exists.
 
-`test/offline_wiring_test.dart`: `index.html` contains `#cover`, the two preload pairs with their `media`, no external URL; `sw.js` answers `assets/assets/cover/` from the cache first.
+`test/offline_wiring_test.dart`: `index.html` has all of `#cover` before `<body>`, the guard in its own script, no external URL; `sw.js` answers `assets/assets/cover/` from the cache first.
 
-End to end (host browser, one run each at 1180×820, 820×1180, 390×844): a screenshot at first paint shows the cover at `window.__escribaCover.rect()`; screenshots just before and after `#cover` is removed differ only inside the desk area; the right page does not move between the last closed frame and the first open one.
+End to end (host browser, one run each at 1180×820, 820×1180, 390×844): a screenshot at first paint shows the cover at `window.__escribaCover.rect()`; screenshots just before and after `#cover` is removed differ only by resampling; the right page does not move between the last closed frame and the first open one.

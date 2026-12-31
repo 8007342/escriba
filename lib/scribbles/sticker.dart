@@ -10,6 +10,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/widgets.dart';
 
 import '../app/section.dart';
+import '../app/view_models.dart' show PenSettings;
 import '../app/writing_size.dart' show kPhoneShortestSide;
 import '../audio/riffle_sound.dart' show RiffleTiming;
 import '../notebook/notebook.dart';
@@ -19,6 +20,8 @@ import '../notebook/pages/scribble_page.dart' show cornerAtLeft, kCornerTap;
 import '../notebook/paper_painter.dart';
 import '../notebook_ui/notebook_ui.dart';
 import 'scribble_controller.dart';
+import 'share/postcard.dart' show WrittenScribble;
+import 'share/share_scribble.dart';
 
 /// Above the pages and below the quick settings.
 List<Widget> scribbleSticker(NotebookLayout layout, NotebookState notebook) {
@@ -90,7 +93,12 @@ class _OverState extends State<_Over> {
   void initState() {
     super.initState();
     c.onTurn = _turn;
-    unawaited(c.loadIndex());
+    unawaited(
+      c.loadIndex().then((_) {
+        // It opened on a scribble, but no language learned has any now.
+        if (mounted && _here && c.index != null && !c.offered) widget.notebook.goTo(Section.practice, flip: false);
+      }),
+    );
   }
 
   @override
@@ -164,7 +172,10 @@ class _OverState extends State<_Over> {
           child: Stack(
             clipBehavior: Clip.none,
             children: [
-              if (_here && _run == null && c.phase == ScribblePhase.right) _corner(context),
+              if (_here && _run == null && c.phase == ScribblePhase.right) ...[
+                _corner(context),
+                if (c.answer case final answer?) _share(answer),
+              ],
               if (_run != null)
                 Positioned.fill(
                   child: PageRiffle(
@@ -180,7 +191,7 @@ class _OverState extends State<_Over> {
               if (practice && c.offered) ...[
                 Positioned.fromRect(
                   rect: place.tape,
-                  child: const IgnorePointer(child: RasterizedPaint(painter: StickerPainter())),
+                  child: IgnorePointer(child: _slidesIn(place.tape, const RasterizedPaint(painter: StickerPainter()))),
                 ),
                 Positioned.fromRect(
                   rect: place.touch,
@@ -201,12 +212,56 @@ class _OverState extends State<_Over> {
     );
   }
 
+  /// From above the screen, while the cover opens.
+  Widget _slidesIn(Rect place, Widget child) {
+    final reveal = widget.notebook.widget.reveal;
+    if (reveal == null) return child;
+    return AnimatedBuilder(
+      animation: reveal,
+      child: child,
+      builder: (context, child) => Transform.translate(offset: Offset(0, -(place.bottom + 8) * (1 - reveal.value)), child: child),
+    );
+  }
+
+  PenSettings get _pen => widget.notebook.widget.viewModels.practice.quickSettings.pen;
+
+  /// The page with the corner, and whether that is the left one.
+  (Rect, bool) get _cornerPage {
+    final layout = widget.layout;
+    final atLeft = cornerAtLeft(landscape: layout.landscape, leftHanded: _pen.leftHanded);
+    return (atLeft ? layout.pages.first : layout.pages.last, atLeft);
+  }
+
+  /// Beside the corner after a "woah!" (`nf-share-scribble`).
+  Widget _share(ScribbleAnswer answer) {
+    final (page, atLeft) = _cornerPage;
+    final style = c.writing.style;
+    return Positioned(
+      left: atLeft ? page.left + kCornerTap : page.right - kCornerTap - ShareScribble.tap,
+      top: page.bottom - ShareScribble.tap,
+      child: ShareScribble(
+        level: answer.level,
+        scribble: WrittenScribble(
+          sentence: answer.sentence,
+          seed: answer.seed,
+          template: answer.template,
+          strokes: answer.strokes,
+          frame: answer.frame,
+          font: c.family,
+          brush: _pen.brushOn(unit: answer.frame.unit, nibWidth: style.nibWidth, nibAngle: style.nibAngle),
+        ),
+        library: c.library!,
+        languages: c.s.understood,
+        onHold: (least) {
+          if (least == null) c.holdTurn();
+        },
+      ),
+    );
+  }
+
   /// The way on: the page's corner, lifted.
   Widget _corner(BuildContext context) {
-    final layout = widget.layout;
-    final leftHanded = widget.notebook.widget.viewModels.practice.quickSettings.pen.leftHanded;
-    final atLeft = cornerAtLeft(landscape: layout.landscape, leftHanded: leftHanded);
-    final page = atLeft ? layout.pages.first : layout.pages.last;
+    final (page, atLeft) = _cornerPage;
     final curl = page.width < 420 ? 44.0 : 56.0;
     return Positioned(
       key: const Key('scribble-corner'),

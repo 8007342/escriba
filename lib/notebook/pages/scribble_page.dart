@@ -9,6 +9,7 @@ import '../../scribbles/compose.dart' as compose show ScribblePage;
 import '../../scribbles/hints.dart';
 import '../../scribbles/painter.dart';
 import '../../scribbles/scribble_controller.dart';
+import '../../scribbles/share/share_scribble.dart' show ShareScribble;
 import '../../scribbles/spec.dart';
 import '../paper_page.dart' show kTabEdgeZone;
 import '../paper_painter.dart';
@@ -167,11 +168,12 @@ class _WrittenState extends State<_Written> {
             rail: const Size(CardLayout.tap, 3 * CardLayout.tap),
             keepOut: [
               if (!cornerAtLeft(landscape: !single, leftHanded: pen.leftHanded))
-                Rect.fromLTWH(
-                  page.width + kTabEdgeZone - kCornerTap,
+                // The corner, and the share icon beside it.
+                Rect.fromLTRB(
+                  page.width + kTabEdgeZone - kCornerTap - ShareScribble.tap,
                   paper.height + l * 1.1 - kCornerTap,
-                  kCornerTap,
-                  kCornerTap,
+                  page.width + kTabEdgeZone,
+                  paper.height + l * 1.1,
                 ),
             ],
           ),

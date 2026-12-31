@@ -338,8 +338,7 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
       lib,
       page,
       seed,
-      // A second hand has its own face; else the notebook's handwriting.
-      face: ScribbleFace.of(x.lang, family: _writing.hand == null ? null : _writing.style.fontFamily),
+      face: ScribbleFace.of(x.lang, family: family),
       recent: _deck?.recentTemplates ?? const [],
       template: known,
     );
@@ -366,6 +365,10 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
   late _Writing _writing;
   ({String text, ScriptStyle style, String? hand}) get writing =>
       (text: _writing.text, style: _writing.style, hand: _writing.hand);
+
+  /// The font of the whole sentence: a second hand's own (null: the
+  /// notebook's handwriting).
+  String? get family => _writing.hand == null ? null : _writing.style.fontFamily;
 
   /// The other ways of writing it that are right too: the letter as it stands
   /// alone, and the script's other hand.

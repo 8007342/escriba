@@ -28,8 +28,9 @@ abstract final class ScribbleConfig {
   /// Acquired items at which the level of a language's sentences rises.
   static const levels = [10, 40, 120, 300];
 
-  /// The least a page stays after a "woah!", so that it can be shared.
-  static const woahStays = Duration(seconds: 6);
+  /// The least a page stays after a "woah!", from the verdict on: the share
+  /// icon comes a little later and has its 6 s (`ShareScribble.stays`).
+  static const woahStays = Duration(seconds: 7);
 
   /// How long a scribble comes back the same after a restart.
   static const sameFor = Duration(minutes: 30);

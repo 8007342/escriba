@@ -9,16 +9,17 @@ Group 1 can go with wave 1. Groups 2 to 4 follow `nf-scribbles` groups 5 to 7.
 
 ## 2. Postcard (after the Scribbles page)
 
-- [ ] 2.1 `lib/scribbles/share/postcard.dart`: composition at 1080×1350, foot band, PNG
-- [ ] 2.2 `share_lines.json` and its shuffle
+- [x] 2.1 `lib/scribbles/share/postcard.dart`: composition at 1080×1350, foot band, PNG
+- [x] 2.2 `share_lines.json` and its shuffle
 
 ## 3. Ways out
 
-- [ ] 3.1 `lib/app/platform/share_image{,_stub,_web}.dart`: what is supported, share, copy, save
-- [ ] 3.2 The sheet; the bytes ready before the buttons are
+- [x] 3.1 `lib/app/platform/share_image{,_stub,_web}.dart`: what is supported, share, copy, save
+- [x] 3.2 The sheet; the bytes ready before the buttons are
 
 ## 4. The icon and proof
 
-- [ ] 4.1 The share icon beside the corner; the 6 s wait
-- [ ] 4.2 Tests of design D6, items 1 to 6
+- [x] 4.1a The share icon as a widget of its own (`ShareScribble`) with the 6 s wait
+- [x] 4.1b Placed on the Scribbles page beside the corner (design D7), with `nf-scribbles` groups 5 to 7
+- [x] 4.2 Tests of design D6, items 1 to 6 (1 and 2 with a stand-in page)
 - [ ] 4.3 (owner) Item 7 on the iPad

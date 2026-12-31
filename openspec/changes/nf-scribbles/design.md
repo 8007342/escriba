@@ -4,7 +4,7 @@ R = `docs/research/scribbles/README.md` (catalogue of 22 detailed and 34 simple 
 
 ## D1. The sticker and the way in
 
-- **Sticker.** A torn strip of masking tape with "scribbles" in black sharpie: uneven capitals and small letters, the e mirrored, the last s falling off the line, a star scratched after it. Lime highlighter behind, torn white edges, turned −7°. It lies at the top left of the notebook's first page, over the page corner, 6 px in from the paper's edge. It is there from the first day for every profile that learns a language with scribbles (D9).
+- **Sticker.** A torn strip of masking tape with "scribbles" in black sharpie: uneven capitals and small letters, the e mirrored, the last s falling off the line, a star scratched after it. Lime highlighter behind, torn white edges, turned −7°. It lies at the top left of the notebook's first page, over the page corner, 6 px in from the paper's edge. While the cover opens it slides in from above, with the tabs. It is there from the first day for every profile that learns a language with scribbles (D9).
 
 | Screen | Sticker (w×h) | Tap area |
 |---|---|---|
@@ -140,7 +140,7 @@ Scribble answers never feed `HandReader`'s start time and never raise the Direct
 1. The verdict and praise as on a card; the grey model is wiped (`finish()`).
 2. The sentence is read aloud with the answer in place (`sentenceSpoken`, by the language's voice). With no voice it is skipped.
 3. The bottom outer corner of the page lifts: a curl of 56×56 px (44×44 on a phone) drawn still, with a soft shadow; it rises over 300 ms `easeOut`. Its tap area is 72×72. On the left page edge for a left hand in landscape. It is the only thing at the page's foot, and it appears only when the writing is done.
-4. **NextScribble** (quick settings): `Off` waits for a tap on the corner. `Slow` (the default) turns 4.0 s after the speech ends (or after the verdict when nothing is spoken). `Fast` turns after 1.2 s. After a "woah!" the page stays at least 6 s (`ScribbleConfig.woahStays`), so that `nf-share-scribble` has its time; `ScribbleController.answer` holds what that change needs (sentence, seed, template, upright strokes, frame, level) and `holdTurn()` stops the timer. One `Timer`, no ticker; the pen coming down, or a touch anywhere, cancels it, and then the corner waits for a tap. An effect of `nf-ink-and-bling` is waited for first.
+4. **NextScribble** (quick settings): `Off` waits for a tap on the corner. `Slow` (the default) turns 4.0 s after the speech ends (or after the verdict when nothing is spoken). `Fast` turns after 1.2 s. After a "woah!" the page stays at least 7 s (`ScribbleConfig.woahStays`: the share icon comes a little after the verdict and has its 6), so that `nf-share-scribble` has its time; `ScribbleController.answer` holds what that change needs (sentence, seed, template, upright strokes, frame, level) and `holdTurn()` stops the timer. One `Timer`, no ticker; the pen coming down, or a touch anywhere, cancels it, and then the corner waits for a tap. An effect of `nf-ink-and-bling` is waited for first.
 5. The turn is the 3-leaf riffle of D2 onto the next scribble of the shuffle.
 
 ## D8. Topics and the shuffle
