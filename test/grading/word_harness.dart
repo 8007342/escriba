@@ -65,7 +65,7 @@ class WordBench {
 
   late final info = ScriptInfo.of(script);
   late final style = TextStyle(fontFamily: family ?? (script.startsWith('latn-') ? info.trackStyle : info.styles.first).fontFamily, height: 1.0);
-  late final grader = WordGrader(renderer: renderer, references: (_, g) async => loadRef(g, ScriptInfo.refSetsForGrading(info.gradingKey)),
+  late final grader = WordGrader(renderer: renderer, references: (t, g) async => loadRef(g, ScriptInfo.refSetsForGrading(t)),
       lookalikes: LookalikeIndex(catalog).of,
       neural: LocalNeuralRecognizer(
         readString: (p) => File(p).readAsString(),
@@ -93,7 +93,7 @@ class WordBench {
     final out = <GradingStroke>[];
     for (final (k, cell) in cellFrames(f, chars.length).indexed) {
       final v = Variant('hand', natural(seed * 10 + k));
-      final ref = loadRef(chars[k], ScriptInfo.refSetsForGrading(info.gradingKey));
+      final ref = loadRef(chars[k], ScriptInfo.refSetsForGrading(script));
       final em = GradingFrame(
         box: GRect.fromLTWH(cell.box.centerX - f.unit / 2, f.baselineY - 0.88 * f.unit, f.unit, f.unit),
         baselineY: f.baselineY,
@@ -150,10 +150,10 @@ class WordBench {
   }
 
   Future<Assessment> grade(List<GradingStroke> ink, String written, String target) => grader.grade(
-      strokes: ink, frame: frameOf(written), word: target, style: style, styleKey: hand, script: info.gradingKey);
+      strokes: ink, frame: frameOf(written), word: target, style: style, styleKey: hand, script: info.gradingKey, track: script);
 
   Future<CompletionEstimate> estimate(List<GradingStroke> ink, String word) => grader.estimate(
-      strokes: ink, frame: frameOf(word), word: word, style: style, styleKey: hand, script: info.gradingKey);
+      strokes: ink, frame: frameOf(word), word: word, style: style, styleKey: hand, script: info.gradingKey, track: script);
 }
 
 /// Correct words pass and wrong ones fail, over the app's own word list,

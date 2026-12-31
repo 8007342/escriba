@@ -1,0 +1,120 @@
+{"topic":"chemistry","word":"כוס כימית","reading":"kos kimit","en":"beaker","es":"vaso de precipitados","fr":"bécher"}
+{"topic":"chemistry","word":"בקבוק מעבדה","reading":"bakbuk ma'abada","en":"flask","es":"matraz","fr":"fiole"}
+{"topic":"chemistry","word":"חומצה","reading":"chumtsa","en":"acid","es":"ácido","fr":"acide"}
+{"topic":"chemistry","word":"מלח","reading":"melach","en":"salt","es":"sal","fr":"sel"}
+{"topic":"chemistry","word":"גז","reading":"gaz","en":"gas","es":"gas","fr":"gaz"}
+{"topic":"chemistry","word":"נוזל","reading":"nozel","en":"liquid","es":"líquido","fr":"liquide"}
+{"topic":"chemistry","word":"מתכת","reading":"matechet","en":"metal","es":"metal","fr":"métal"}
+{"topic":"chemistry","word":"זהב","reading":"zahav","en":"gold","es":"oro","fr":"or"}
+{"topic":"chemistry","word":"חמצן","reading":"chamtsan","en":"oxygen","es":"oxígeno","fr":"oxygène"}
+{"topic":"chemistry","word":"תגובה","reading":"tguva","en":"reaction","es":"reacción","fr":"réaction"}
+{"topic":"chemistry","word":"מולקולה","reading":"molekula","en":"molecule","es":"molécula","fr":"molécule"}
+{"topic":"chemistry","word":"מעבדה","reading":"ma'abada","en":"laboratory","es":"laboratorio","fr":"laboratoire"}
+{"topic":"physics","word":"אור","reading":"or","en":"light","es":"luz","fr":"lumière"}
+{"topic":"physics","word":"קול","reading":"kol","en":"sound","es":"sonido","fr":"son"}
+{"topic":"physics","word":"כוח","reading":"ko'ach","en":"force","es":"fuerza","fr":"force"}
+{"topic":"physics","word":"מהירות","reading":"mehirut","en":"speed","es":"velocidad","fr":"vitesse"}
+{"topic":"physics","word":"חום","reading":"chom","en":"heat","es":"calor","fr":"chaleur"}
+{"topic":"physics","word":"אנרגיה","reading":"energya","en":"energy","es":"energía","fr":"énergie"}
+{"topic":"physics","word":"מגנט","reading":"magnet","en":"magnet","es":"imán","fr":"aimant"}
+{"topic":"physics","word":"מראה","reading":"mar'a","en":"mirror","es":"espejo","fr":"miroir"}
+{"topic":"physics","word":"צל","reading":"tsel","en":"shadow","es":"sombra","fr":"ombre"}
+{"topic":"physics","word":"משקל","reading":"mishkal","en":"weight","es":"peso","fr":"poids"}
+{"topic":"physics","word":"גל","reading":"gal","en":"wave","es":"onda","fr":"onde"}
+{"topic":"physics","word":"חשמל","reading":"chashmal","en":"electricity","es":"electricidad","fr":"électricité"}
+{"topic":"biology","word":"תא","reading":"ta","en":"cell","es":"célula","fr":"cellule"}
+{"topic":"biology","word":"זרע","reading":"zera","en":"seed","es":"semilla","fr":"graine"}
+{"topic":"biology","word":"שורש","reading":"shoresh","en":"root","es":"raíz","fr":"racine"}
+{"topic":"biology","word":"עלה","reading":"ale","en":"leaf","es":"hoja","fr":"feuille"}
+{"topic":"biology","word":"עצם","reading":"etsem","en":"bone","es":"hueso","fr":"os"}
+{"topic":"biology","word":"דם","reading":"dam","en":"blood","es":"sangre","fr":"sang"}
+{"topic":"biology","word":"מוח","reading":"mo'ach","en":"brain","es":"cerebro","fr":"cerveau"}
+{"topic":"biology","word":"עור","reading":"or","en":"skin","es":"piel","fr":"peau"}
+{"topic":"biology","word":"ביצה","reading":"beitsa","en":"egg","es":"huevo","fr":"œuf"}
+{"topic":"biology","word":"חיידקים","reading":"chaidakim","en":"bacteria","es":"bacterias","fr":"bactéries"}
+{"topic":"biology","word":"מין","reading":"min","en":"species","es":"especie","fr":"espèce"}
+{"topic":"biology","word":"חיים","reading":"chayim","en":"life","es":"vida","fr":"vie"}
+{"topic":"countries","word":"ארץ","reading":"erets","en":"country","es":"país","fr":"pays"}
+{"topic":"countries","word":"עיר בירה","reading":"ir bira","en":"capital city","es":"capital","fr":"capitale"}
+{"topic":"countries","word":"דגל","reading":"degel","en":"flag","es":"bandera","fr":"drapeau"}
+{"topic":"countries","word":"גבול","reading":"gvul","en":"border","es":"frontera","fr":"frontière"}
+{"topic":"countries","word":"אי","reading":"i","en":"island","es":"isla","fr":"île"}
+{"topic":"countries","word":"שפה","reading":"safa","en":"language","es":"lengua","fr":"langue"}
+{"topic":"countries","word":"מפה","reading":"mapa","en":"map","es":"mapa","fr":"carte"}
+{"topic":"countries","word":"דרכון","reading":"darkon","en":"passport","es":"pasaporte","fr":"passeport"}
+{"topic":"countries","word":"נהר","reading":"nahar","en":"river","es":"río","fr":"fleuve"}
+{"topic":"countries","word":"מלך","reading":"melech","en":"king","es":"rey","fr":"roi"}
+{"topic":"countries","word":"תרבות","reading":"tarbut","en":"culture","es":"cultura","fr":"culture"}
+{"topic":"countries","word":"עולם","reading":"olam","en":"world","es":"mundo","fr":"monde"}
+{"topic":"business","word":"פגישה","reading":"pgisha","en":"meeting","es":"reunión","fr":"réunion"}
+{"topic":"business","word":"לקוח","reading":"lako'ach","en":"client","es":"cliente","fr":"client"}
+{"topic":"business","word":"חוזה","reading":"choze","en":"contract","es":"contrato","fr":"contrat"}
+{"topic":"business","word":"מחיר","reading":"mechir","en":"price","es":"precio","fr":"prix"}
+{"topic":"business","word":"הצעה","reading":"hatsa'a","en":"offer","es":"oferta","fr":"offre"}
+{"topic":"business","word":"דוח","reading":"doch","en":"report","es":"informe","fr":"rapport"}
+{"topic":"business","word":"צוות","reading":"tsevet","en":"team","es":"equipo","fr":"équipe"}
+{"topic":"business","word":"מועד אחרון","reading":"mo'ed acharon","en":"deadline","es":"fecha límite","fr":"date limite"}
+{"topic":"business","word":"חשבונית","reading":"cheshbonit","en":"invoice","es":"factura","fr":"facture"}
+{"topic":"business","word":"פרויקט","reading":"proyekt","en":"project","es":"proyecto","fr":"projet"}
+{"topic":"business","word":"הסכם","reading":"heskem","en":"agreement","es":"acuerdo","fr":"accord"}
+{"topic":"business","word":"חברה","reading":"chevra","en":"company","es":"empresa","fr":"entreprise"}
+{"topic":"technology","word":"מחשב","reading":"machshev","en":"computer","es":"ordenador","fr":"ordinateur"}
+{"topic":"technology","word":"מסך","reading":"masach","en":"screen","es":"pantalla","fr":"écran"}
+{"topic":"technology","word":"מקלדת","reading":"mikledet","en":"keyboard","es":"teclado","fr":"clavier"}
+{"topic":"technology","word":"סיסמה","reading":"sisma","en":"password","es":"contraseña","fr":"mot de passe"}
+{"topic":"technology","word":"סוללה","reading":"solela","en":"battery","es":"batería","fr":"batterie"}
+{"topic":"technology","word":"כבל","reading":"kevel","en":"cable","es":"cable","fr":"câble"}
+{"topic":"technology","word":"הודעה","reading":"hoda'a","en":"message","es":"mensaje","fr":"message"}
+{"topic":"technology","word":"רובוט","reading":"robot","en":"robot","es":"robot","fr":"robot"}
+{"topic":"technology","word":"רשת","reading":"reshet","en":"network","es":"red","fr":"réseau"}
+{"topic":"technology","word":"קובץ","reading":"kovets","en":"file","es":"archivo","fr":"fichier"}
+{"topic":"technology","word":"כפתור","reading":"kaftor","en":"button","es":"botón","fr":"bouton"}
+{"topic":"technology","word":"מצלמה","reading":"matslema","en":"camera","es":"cámara","fr":"caméra"}
+{"topic":"money_shopping","word":"כסף","reading":"kesef","en":"money","es":"dinero","fr":"argent"}
+{"topic":"money_shopping","word":"מטבע","reading":"matbe'a","en":"coin","es":"moneda","fr":"pièce de monnaie"}
+{"topic":"money_shopping","word":"חנות","reading":"chanut","en":"shop","es":"tienda","fr":"magasin"}
+{"topic":"money_shopping","word":"שוק","reading":"shuk","en":"market","es":"mercado","fr":"marché"}
+{"topic":"money_shopping","word":"שקית","reading":"sakit","en":"bag","es":"bolsa","fr":"sac"}
+{"topic":"money_shopping","word":"קבלה","reading":"kabala","en":"receipt","es":"recibo","fr":"reçu"}
+{"topic":"money_shopping","word":"הנחה","reading":"hanacha","en":"discount","es":"descuento","fr":"remise"}
+{"topic":"money_shopping","word":"קונה","reading":"kone","en":"customer","es":"cliente","fr":"client"}
+{"topic":"money_shopping","word":"ארנק","reading":"arnak","en":"wallet","es":"cartera","fr":"portefeuille"}
+{"topic":"money_shopping","word":"מתנה","reading":"matana","en":"gift","es":"regalo","fr":"cadeau"}
+{"topic":"money_shopping","word":"זול","reading":"zol","en":"cheap","es":"barato","fr":"bon marché"}
+{"topic":"money_shopping","word":"יקר","reading":"yakar","en":"expensive","es":"caro","fr":"cher"}
+{"topic":"art_books","word":"ספר","reading":"sefer","en":"book","es":"libro","fr":"livre"}
+{"topic":"art_books","word":"סיפור","reading":"sipur","en":"story","es":"cuento","fr":"histoire"}
+{"topic":"art_books","word":"שיר","reading":"shir","en":"poem","es":"poema","fr":"poème"}
+{"topic":"art_books","word":"ציור","reading":"tsiyur","en":"painting","es":"cuadro","fr":"tableau"}
+{"topic":"art_books","word":"צבע","reading":"tseva","en":"colour","es":"color","fr":"couleur"}
+{"topic":"art_books","word":"מכחול","reading":"michchol","en":"brush","es":"pincel","fr":"pinceau"}
+{"topic":"art_books","word":"עמוד","reading":"amud","en":"page","es":"página","fr":"page"}
+{"topic":"art_books","word":"מכתב","reading":"michtav","en":"letter (written message)","es":"carta","fr":"lettre"}
+{"topic":"art_books","word":"מוזיאון","reading":"muze'on","en":"museum","es":"museo","fr":"musée"}
+{"topic":"art_books","word":"תיאטרון","reading":"te'atron","en":"theatre","es":"teatro","fr":"théâtre"}
+{"topic":"art_books","word":"שיר","reading":"shir","en":"song","es":"canción","fr":"chanson"}
+{"topic":"art_books","word":"ספרייה","reading":"sifriya","en":"library","es":"biblioteca","fr":"bibliothèque"}
+{"topic":"holidays","word":"יום הולדת","reading":"yom huledet","en":"birthday","es":"cumpleaños","fr":"anniversaire"}
+{"topic":"holidays","word":"מסיבה","reading":"mesiba","en":"party","es":"fiesta","fr":"fête"}
+{"topic":"holidays","word":"עוגה","reading":"uga","en":"cake","es":"pastel","fr":"gâteau"}
+{"topic":"holidays","word":"נר","reading":"ner","en":"candle","es":"vela","fr":"bougie"}
+{"topic":"holidays","word":"מתנה","reading":"matana","en":"gift","es":"regalo","fr":"cadeau"}
+{"topic":"holidays","word":"ריקוד","reading":"rikud","en":"dance","es":"baile","fr":"danse"}
+{"topic":"holidays","word":"זיקוקים","reading":"zikukim","en":"fireworks","es":"fuegos artificiales","fr":"feux d'artifice"}
+{"topic":"holidays","word":"פנס","reading":"panas","en":"lantern","es":"farolillo","fr":"lanterne"}
+{"topic":"holidays","word":"אורח","reading":"ore'ach","en":"guest","es":"invitado","fr":"invité"}
+{"topic":"holidays","word":"משפחה","reading":"mishpacha","en":"family","es":"familia","fr":"famille"}
+{"topic":"holidays","word":"שנה חדשה","reading":"shana chadasha","en":"new year","es":"año nuevo","fr":"nouvel an"}
+{"topic":"holidays","word":"משאלה","reading":"mish'ala","en":"wish","es":"deseo","fr":"vœu"}
+{"topic":"sea","word":"ים","reading":"yam","en":"sea","es":"mar","fr":"mer"}
+{"topic":"sea","word":"גל","reading":"gal","en":"wave","es":"ola","fr":"vague"}
+{"topic":"sea","word":"דג","reading":"dag","en":"fish","es":"pez","fr":"poisson"}
+{"topic":"sea","word":"סירה","reading":"sira","en":"boat","es":"barca","fr":"bateau"}
+{"topic":"sea","word":"חול","reading":"chol","en":"sand","es":"arena","fr":"sable"}
+{"topic":"sea","word":"חוף","reading":"chof","en":"beach","es":"playa","fr":"plage"}
+{"topic":"sea","word":"צדף","reading":"tsedef","en":"shell","es":"concha","fr":"coquillage"}
+{"topic":"sea","word":"לווייתן","reading":"livyatan","en":"whale","es":"ballena","fr":"baleine"}
+{"topic":"sea","word":"אי","reading":"i","en":"island","es":"isla","fr":"île"}
+{"topic":"sea","word":"נמל","reading":"namal","en":"harbour","es":"puerto","fr":"port"}
+{"topic":"sea","word":"מלח","reading":"melach","en":"salt","es":"sal","fr":"sel"}
+{"topic":"sea","word":"סערה","reading":"se'ara","en":"storm","es":"tormenta","fr":"tempête"}

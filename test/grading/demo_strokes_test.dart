@@ -18,7 +18,7 @@ void main() => testWidgets(
     await loadScriptFonts();
     final cat = await WordBench.loadCatalog();
     final g = HandwritingGrader();
-    for (final s in ['latn-en', 'latn-pt', 'latn-ro', 'latn-hr', 'latn-nah', 'cyrl', 'cyrl-mk', 'grek']) {
+    for (final s in ['latn-en', 'latn-pt', 'latn-ro', 'latn-hr', 'latn-nah', 'cyrl', 'cyrl-mk', 'grek', 'hebr']) {
       final info = ScriptInfo.of(s);
       final style = TextStyle(
         fontFamily: (s.startsWith('latn-') ? info.trackStyle : info.styles.first).fontFamily,
@@ -41,7 +41,7 @@ void main() => testWidgets(
             glyph: i.glyph,
             style: style,
             styleKey: style.fontFamily,
-            reference: loadRef(i.glyph, ScriptInfo.refSetsForGrading(info.gradingKey)),
+            reference: loadRef(i.glyph, ScriptInfo.refSetsForGrading(info.id)),
             scriptId: info.gradingKey,
           );
           n++;

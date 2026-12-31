@@ -50,13 +50,17 @@ n      the item's `fullShown` (D7), 0 to 3
 | writing complete | grey model and what is left of the red: opacity to 0 in 180 ms, easeOut |
 | eye icon | 120 ms cross-fade (`nf-practice-page`) |
 
-`HintSequence` drives one `Timer` at a time for the waits and exposes `model` (0 to 1) and `sweep` (0 to 1) as animations that end. After the last step nothing is scheduled.
+`HintSequence` drives one `Timer` at a time for the waits (and one for the pen's rest) and exposes `model`, `sweep` and `red` (0 to 1), read from the clock. It schedules no frame: a layer asks for frames while `moving`. It runs only while a `BreathLayer` is mounted (`attach`, `detach`), so a page that is not there leaves no timer. After the last step nothing is scheduled. `BreathLayer` and `WipeLayer` take a sequence and a `SlotGeometry`, not the view model, so another page (Scribbles) can use its own sequence, under a rotation too.
 
 ## D4. The pen, the tap and the race
 
-- **Pen down stops the clock** in the waiting steps (1, 2, 3, 5). A flash in progress finishes going out. If the pen then rests for longer than step 1's wait with the item unfinished (`penRest()`, from the completion detector's idle time), the sequence goes on from where it stopped.
+- **Pen down stops the clock** in the waiting steps (1, 2, 3, 5). A flash in progress goes out at once (150 ms). If the pen then rests for longer than step 1's wait with the item unfinished (`penRest()`, from the completion detector's idle time), the sequence goes on from where it stopped.
 - **The sweep of step 4 does not stop.** Once begun it runs to its end while the learner writes: that is the race.
 - **A tap on the eye** shows the next thing at once: from a closed eye to `fadeIn` (the flash is only a teaser and is skipped), from an open eye to `strokes`, on the pencil the strokes play again. Without stroke data the open eye is the last state and is drawn disabled.
+- **Nobody is judged while waiting for help.** While the estimate says "incomplete" and a rest will bring help by itself, the automatic check does not run out. When that help appears (the first step after the rest, or a tap on the eye), the check's own wait starts again from its beginning. It starts again once for each rest, not for the steps after it, so wrong writing left alone is judged after at most: the rest (step 1's wait) + the check's wait. From step 4 the help is the whole model, at the end of the sweep if that is later. With reduced motion the time of steps 2 and 3 comes on top. Unchanged: "complete" and "plausible" estimates, a tap on the check, cards that show nothing by themselves (`byItself` false), the automatic check switched off, and a box with nothing more to show (`HintSequence.penRest()` false, `CompletionDetector.awaitHelp()`, `helpShown()`).
+- Ink over a recorded verdict leaves the verdict standing and brings no help back.
+- A finished item whose check is pending is not resting: no help comes over it.
+- **Writing on after the check** brings the grey model back (180 ms) and not the strokes, which come after a rest or a tap.
 - After the check the eye belongs to "compare with the model" (`nf-practice-page`).
 - Leaving the card (`setCardShown(false)`) pauses the sequence; coming back restarts the step it was in.
 
@@ -64,7 +68,8 @@ n      the item's `fullShown` (D7), 0 to 3
 
 What counts is `reached`: the most help that was on the page **before the pen needed it**.
 
-- `flash`, `full`, `strokes` count from the moment they begin.
+- It is judged when the pen comes down: help shown after the last pen-down was not used. `flash`, `full` and `strokes` count when the pen comes down while, or after, they show. After the eraser everything seen so far counts.
+- A model that became whole while the learner was racing it counts as `fadeIn` at most, until the pen has rested for a whole step 1.
 - `fadeIn` counts only when the sweep's edge has passed a place before the pen first comes down there: at each pen-down the sequence compares `sweep` with the pen's position along the writing direction (0 to 1 across the box). A learner who stays ahead of the edge for every stroke has not been helped by it, and `reached` stays at `flash` or `blank`.
 
 ```dart
@@ -90,8 +95,9 @@ HelpCredit creditFor(Assistance cardLevel, HintStep reached, {required bool know
 
 **Red strokes, while writing.** Once the pen is down on a box that shows red strokes, the red layer is erased around the pen and stays erased:
 
-- The erased shape at each pen sample is an ellipse centred 0.2 em ahead of the nib in the writing direction: half-length 0.9 em along the writing direction, half-height 0.45 em across it, with a soft edge of 0.12 em. For square cells the ellipse is a circle of radius 0.5 em.
-- Samples are thinned to one per 0.1 em of travel. The union is kept as a list of centres for the card; the layer is painted as the red demo under a `dstOut` pass of the blurred ellipses.
+- The erased shape at each pen sample is an ellipse centred 0.08 em ahead of the nib in the writing direction: half-length 0.24 em along the writing direction, half-height 0.14 em across it, with a soft edge of 0.06 em. For square cells the ellipse is a circle of radius 0.14 em. (First drawn at 0.2, 0.9, 0.45 and 0.5 em: in pictures the first stroke then took all the red of a letter or a short word, and with it the order of every later stroke.)
+- Samples are thinned to one per 0.05 em of travel. The union is kept as one path through the centres, squeezed along the writing direction and drawn with a round pen; the layer is painted as the red demo under a `dstOut` pass of that path in four rings, which give the soft edge without a blur. Once the demo has played it is kept as one picture. So a wipe costs the pen the same however much was wiped.
+- The strokes asked for again (a tap on the pencil) are whole again.
 - It repaints only when a pen sample arrives (a frame the ink already costs). No timer, no ticker.
 - The numbers and arrowheads of the demo are part of the red layer and are wiped with it.
 - The learner's ink is never touched. The stroke of the wide pen is drawn exactly as today.
@@ -109,7 +115,7 @@ HelpCredit creditFor(Assistance cardLevel, HintStep reached, {required bool know
 ## D8. Box size and the reading margin
 
 - A card with more than one character gets a box 10% larger (`k = 1.10` in `CardLayout`, `nf-practice-page` D1).
-- Ink is read up to 10% of the box's height outside the box on every side (`CardLayout.reading`). `readInk(strokes, frame)` in `lib/app/reading_margin.dart` keeps a stroke when at least half of its length lies inside that area and drops it otherwise; the completion detector and the grader both get the kept strokes. A dropped stroke stays visible and is drawn at 35% opacity after the check, so the learner sees it was not read.
+- Ink is read up to 10% of the box's height outside the box on every side (`CardLayout.reading`). `readInk(strokes, frame)` in `lib/app/reading_margin.dart` keeps a stroke when at least half of its length lies inside that area and drops it otherwise (all are kept when none lies inside: the grader then says where to write); the completion detector and the grader both get the kept strokes. A dropped stroke stays visible and is drawn at 35% opacity after the check, so the learner sees it was not read.
 - The paper's rules are cleared over the same area (`nf-practice-page` D8), so "where the paper is clean, ink counts".
 - The grading frame does not change ("Grading independent of the cell size" stands).
 
@@ -120,6 +126,8 @@ HelpCredit creditFor(Assistance cardLevel, HintStep reached, {required bool know
 3. **Strain.** D5: `noteHint()` only when `strains`.
 
 ## D10. Files
+
+**Also touched:** `lib/ink/ink_controller.dart` (`unread`) and `DryInkCache` in `lib/ink/render/ink_painters.dart` (faint strokes).
 
 **Owned:** `lib/learning/hint_timing.dart`, `lib/app/hint_sequence.dart`, `lib/app/help_credit.dart`, `lib/app/reading_margin.dart`, `lib/notebook/pages/card/breath_layer.dart`, `lib/notebook/pages/card/wipe_layer.dart`, `test/learning/hint_timing_test.dart`, `test/app/hint_sequence_test.dart`, `test/app/ink_wipe_test.dart`.
 
@@ -151,8 +159,9 @@ The waits are the same. Step 2 and step 3 are skipped (their time is added to st
 3. Race: pen-downs always ahead of the sweep leave `reached` at `flash`; one pen-down behind it sets `fadeIn`.
 4. Credit: the table of D5 for a recall card and for a copy card; `strains` only for a known item at `full` or beyond; a first-try legible answer at every `reached` is shown as correct.
 5. `fullShown` is stored with the item and survives a restart.
-6. `ink_wipe_test.dart`: after a stroke across the box, red pixels along the pen's path are gone and red pixels 1.5 em away remain; the learner's ink pixels are unchanged against a run without the wipe; right-to-left stretches the other way.
+6. `ink_wipe_test.dart`: after a stroke across the box, red pixels along the pen's path are gone and red pixels half an em away remain; the learner's ink pixels are unchanged against a run without the wipe; right-to-left stretches the other way.
 7. At the commit the grey model's opacity is 0 within 200 ms and the feedback is shown with no `traceGlyph`.
+   Also, on a known word and on a new letter: a pause midway brings the next help with no verdict before it, and writing on goes without one; wrong writing left alone gets its verdict after the rest and one check's wait.
 8. Reading margin: a stroke 8% outside the box is graded; one mostly outside the margin is not and is drawn faint.
 9. `HandReader`: a memory card answered after the flash feeds no start; a copy card always does; after 50 blank-start cards `patience` is still at least 2.2 s.
 10. Idle: with no pen, after the strokes have played, `expectIdle` passes; also in the middle of step 1 only a timer is pending and no frame is scheduled.

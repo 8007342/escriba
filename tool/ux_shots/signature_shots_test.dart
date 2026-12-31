@@ -14,7 +14,7 @@ void main() {
     await testCatalog();
   });
 
-  for (final (name, size) in const [('tablet-landscape', Size(1180, 820)), ('phone-portrait', Size(390, 844))]) {
+  for (final (name, size) in const [('tablet-landscape', Size(1180, 820)), ('tablet-portrait', Size(820, 1180)), ('phone-portrait', Size(390, 844))]) {
     testWidgets('$name signature', (tester) async {
       final s = await testServices(profile: calibratedProfile(targets: ['cyrl']));
       await pumpReal(tester, size, s);
@@ -24,6 +24,10 @@ void main() {
         tester.element(find.byKey(const Key('signature'), skipOffstage: false)),
         alignment: 0.6,
       );
+      await tester.pumpAndSettle();
+      // Pictures are decoded outside the test's clock.
+      final icon = find.descendant(of: find.byKey(const Key('github-link')), matching: find.byType(Image));
+      await tester.runAsync(() => precacheImage(tester.widget<Image>(icon).image, tester.element(icon)));
       await tester.pumpAndSettle();
       await expectLater(find.byType(EscribaApp), matchesGoldenFile('../../docs/ux/$name-signature.png'));
       s.dispose();

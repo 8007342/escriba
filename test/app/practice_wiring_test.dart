@@ -4,7 +4,6 @@ import 'package:escriba/app/practice_controller.dart';
 import 'package:escriba/learning/learning.dart' as learning;
 import 'package:escriba/app/services.dart' show SettingKeys;
 import 'package:escriba/app/view_models.dart';
-import 'package:escriba/ink/ink_surface.dart';
 import 'package:escriba/grading/grading_core.dart';
 import 'package:escriba/notebook/pages/stroke_demo.dart';
 import 'package:flutter/widgets.dart' hide Baseline;
@@ -196,37 +195,43 @@ void main() {
     expect(vms.practice.card!.target.glyph, 'あ');
     expect(vms.practice.card!.level, Assistance.trace);
     expect(vms.practice.demo, isNotNull);
-    // When help shows is the hint sequence's to say; the eye asks for it.
     expect(find.byKey(const Key('practice-hint')), findsOneWidget);
-    await tester.pump(const Duration(milliseconds: 800));
     expect(find.byType(StrokeOrderDemo), findsNothing);
+    await pumpToHint(tester, vms.practice, HintStep.strokes);
+    final first = tester.state(find.byType(StrokeOrderDemo));
+    await tester.tap(find.byKey(const Key('practice-hint')));
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(tester.state(find.byType(StrokeOrderDemo)), isNot(same(first)), reason: 'the pencil plays them again');
     (vms.practice as PracticeController).toggleLanguage('hans');
     await tester.pump(const Duration(milliseconds: 100));
     expect(find.byKey(const Key('slot-target')), findsOneWidget);
   });
 
-  testWidgets('the strokes are kept after failed feedback, and the eye turns to comparing', (tester) async {
+  testWidgets('once checked, only the ink and the correction are in the box', (tester) async {
     final s = await testServices(
       refs: refs,
       grader: FakeGrader(legible: false),
       profile: calibratedProfile(targets: ['jpan']),
     );
     final p = (await pumpReal(tester, ipad, s)).practice as PracticeController;
+    await tester.pump(const Duration(milliseconds: 100));
+    for (var i = 0; i < 2; i++) {
+      await tester.tap(find.byKey(const Key('practice-hint')));
+      await tester.pump();
+    }
+    expect(find.byType(StrokeOrderDemo), findsOneWidget);
     await writeStroke(
       tester,
       strokeIn(tester, const Key('slot-target')),
       start: Duration.zero,
     );
     await p.submitAttempt();
+    await tester.pump(const Duration(milliseconds: 200));
     await tester.pump();
-    final feedback = p.feedback;
-    expect(feedback!.legible, isFalse);
+    expect(p.feedback!.legible, isFalse);
+    expect((p.hint.model, p.hint.strokes), (0, false));
     expect(find.byType(StrokeOrderDemo), findsNothing);
-    expect(p.demo, isNotNull);
-    expect(find.byKey(const Key('practice-hint')), findsNothing);
-    await tester.pump(const Duration(seconds: 1));
-    expect(find.byType(StrokeOrderDemo), findsNothing);
-    expect(p.feedback, same(feedback));
+    expect(find.byKey(const Key('practice-hint')), findsNothing, reason: 'the eye compares now');
   });
 
   testWidgets('late demo references do not start autoplay after first ink', (
@@ -250,25 +255,32 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
     expect(find.byType(StrokeOrderDemo), findsNothing);
-    expect(p.demo, isNotNull, reason: 'there when the learner asks');
+    // A tap for the model, one for its strokes.
+    await tester.tap(find.byKey(const Key('practice-hint')));
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('practice-hint')));
+    await tester.pump();
+    expect(find.byType(StrokeOrderDemo), findsOneWidget);
   });
 
-  testWidgets('writing keeps the strokes that the eye can show', (
+  testWidgets('writing lets strokes already on screen continue', (
     tester,
   ) async {
     final s = await testServices(
       refs: refs,
       profile: calibratedProfile(targets: ['jpan']),
     );
-    final p = (await pumpReal(tester, ipad, s)).practice;
-    await tester.pump(const Duration(seconds: 1));
-    final strokes = p.demo!.strokes;
+    final vms = await pumpReal(tester, ipad, s);
+    await pumpToHint(tester, vms.practice, HintStep.strokes);
+    await tester.pump();
+    final demo = tester.state<StrokeOrderDemoState>(
+      find.byType(StrokeOrderDemo),
+    );
     final pen = await tester.startGesture(
       strokeIn(tester, const Key('slot-target')).first,
     );
     await tester.pump(const Duration(milliseconds: 100));
-    expect(p.demo!.strokes, strokes);
-    expect(find.byKey(const Key('practice-hint')), findsOneWidget);
+    expect(tester.state<StrokeOrderDemoState>(find.byType(StrokeOrderDemo)), same(demo));
     await pen.up();
   });
 
@@ -281,20 +293,22 @@ void main() {
     ));
     recall();
     await tester.pump();
-    String? guide() => tester.widget<InkSurface>(find.byType(InkSurface)).traceGlyph;
-    expect(guide(), isNull);
+    expect(p.hint.model, 0);
     expect(find.textContaining('あ'), findsNothing);
     expect(find.descendant(of: find.byKey(const Key('recall-prompt')), matching: find.text('a')), findsOneWidget);
     expect(find.descendant(of: find.byKey(const Key('lift-hint')), matching: find.text('as in ame')), findsOneWidget);
-    await tester.pump(const Duration(seconds: 6));
-    expect(guide(), isNull, reason: 'the page shows no model of its own');
-    expect(find.textContaining('あ'), findsNothing);
+    await pumpToHint(tester, p, HintStep.full);
+    expect((p.hint.model, p.hint.sweep), (1, 1));
+    expect(find.byType(StrokeOrderDemo), findsNothing);
+    await pumpToHint(tester, p, HintStep.strokes);
+    await tester.pump();
+    expect(find.byType(StrokeOrderDemo), findsOneWidget);
 
     recall();
     await tester.pump();
     final pen = await tester.startGesture(strokeIn(tester, const Key('slot-target')).first);
     await tester.pump(const Duration(seconds: 4));
-    expect(guide(), isNull);
+    expect(p.hint.model, 0);
     expect(find.byType(StrokeOrderDemo), findsNothing);
     await pen.up();
   });
@@ -304,9 +318,13 @@ void main() {
     final p = (await pumpReal(tester, ipad, s)).practice as PracticeController;
     final first = p.plannerCard;
     final ink = p.inkFor(PracticeSlot.target);
-    await tester.pump(const Duration(seconds: 1));
+    await pumpToHint(tester, p, HintStep.strokes);
+    await tester.pump();
+    expect(find.byType(StrokeOrderDemo), findsOneWidget);
     await tester.tap(find.byKey(const Key('ink-reset')));
     await tester.pump();
+    expect(find.byType(StrokeOrderDemo), findsNothing);
+    expect(p.hint.model, 0);
     await writeStroke(tester, strokeIn(tester, const Key('slot-target')), start: Duration.zero);
     await p.submitAttempt();
     await tester.pump();
@@ -319,7 +337,6 @@ void main() {
     await tester.pump(const Duration(seconds: 4));
     expect(p.plannerCard, same(first));
     expect(p.done, 1);
-    expect(find.byType(StrokeOrderDemo), findsNothing);
     await writeStroke(tester, strokeIn(tester, const Key('slot-target')), start: const Duration(seconds: 6));
     await p.submitAttempt();
     await tester.pump();

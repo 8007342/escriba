@@ -92,10 +92,30 @@ Research, then one design pass (Fable) written as OpenSpec changes, then buildin
 
 ## State (update this when work moves; a new session starts here)
 
-- Branch `work/notebook-flow`. Done and committed: the six-letters fix, the Settings notes and signature, research on strokes, sign-in and Scribbles.
-- Running on 2026-12-31: research on Latin and cursive (`docs/research/latin-recognition/`), research on flow, pace and rewards (`docs/research/flow-and-rewards/`), the cover art (`docs/research/cover-art/`), the design pass (OpenSpec changes named `nf-*`).
-- Next: builders for the `nf-*` changes, then the whole suite, then merge to `main` and push.
+2026-12-31, afternoon. Branch `work/notebook-flow`; nothing pushed since `0d1eed3`.
+
+- **Design:** done, `openspec/changes/nf-*` (eleven changes, the last is `nf-share-scribble`). Build plan in `nf-practice-page/design.md`, brief for builders in `notebook-flow-builders.md`.
+- **Wave 0:** done, `0a9a26d`.
+- **Wave 1:** nine builders at work, each in `/home/forge/.cache/tillandsias-project/worktrees/<name>` on `work/nf-<name>`: practice-page, hint-breathing, ink-and-bling, opening, strokes, pace-and-hands, latin-letters, scribbles (groups 1 to 4), small-things (`nf-drive-draft` and the GitHub icon). Merge each into `work/notebook-flow` after review.
+- **Wave 2, after wave 1 is merged:** `nf-scribbles` groups 5 to 7; then `nf-share-scribble` groups 2 to 4; `nf-ink-and-bling` group 6; `nf-latin-words` only if there is time.
+- **Content:** done. 2,428 sentences in six languages, 182 drawings, fonts rebuilt to cover them.
+- **Release checks:** the live build takes the CURRENT stable Flutter (3.50.4 now) and the newest packages, while the forge has 3.47.7. Test the final code on both. The newer SDK is in `/home/forge/.cache/tillandsias-project/flutter-stable-check/flutter`, its worktree is `worktrees/stable-check`. On `05c47c5` the whole suite and the web build pass with it.
+- **Then:** raise the version in `pubspec.yaml`, merge to `main` (work → integration → main), push, confirm the deploy and `/version.json`, tell the Mac session, and give the owner the iPad checklist.
+- **Questions for the owner, not blocking:** "computadora" or "ordenador"; Apple membership, app name and identifier, public support email, licence for the App Store; about 50 cursive words written on the iPad as test data.
+
+### Choices made for the owner, who can change them
+
 - Defaults told to the owner and not objected to: button text "Keep my progress in Google Drive", draft only; Taiwan stroke order first in Traditional with the mainland one accepted; the MIT Hebrew data with its notice; in Scribbles easier blanks are missing letters; days, months and exam words join the packs; Scribbles use the hand being practised; pen drawings as in the samples.
 - Latin, chosen from `docs/research/latin-recognition/README.md` (told to the owner, can be changed): letters matched against real people's letters; words read by a small on-device model fetched once, about 6 MB, only for learners of a language that needs it; cursive counts fully on any card; children may start with either hand too. If the word model is not solid in time it is left out of the release and the letters go alone.
 - Rewards, chosen from `docs/research/flow-and-rewards/README.md` with one change: its backoff settles near one effect a day, too few for "here and there". Instead the gap starts at 3 cards each practice day and doubles after every effect: about three or four in a day's first 30 cards, then ever rarer. Arabic praise stays neutral (no "ما شاء الله"). The thermometer uses the best 10 attempts per quality. Children get effects but no fire.
-- For the owner, not blocking: about 50 cursive words written on the iPad as test data; final name, public support email, state of the Apple membership.
+
+## After the release: asked by the native iPad app
+
+A second session (macbookair-macos) builds `ios/` on `work/native-ios`, from `main`, and rebases after this release. It leaves `lib/` to us and asks for:
+
+1. A conditional export for `lib/storage/default_repository.dart` with a persistent native factory (`openspec/changes/native-apps/design.md` D2).
+2. Then native speech (D4).
+3. An answer to why 12 grading and layout tests fail on the Mac (Flutter 3.50.1), most just past a threshold, while the suite passes on Linux with 3.47.7. Either Flutter's version or macOS text rendering; if it is the rendering, an iPad app may judge differently. **Settled:** it is macOS and not Flutter; the values are on `work/native-ios`. The Mac session compares rendered masks of Hebrew ח and Latin v with the iPad simulator and asks for the same two masks from Linux.
+4. Red demo strokes that lie on the grey letter: KanjiVG and Klee One draw kana differently (あ, お, ね, か), and `fitStrokes` only moves and scales. Bend the strokes onto the font's own centre lines. Seen on Linux and on the iPad simulator alike.
+
+Also for later: the flag of Mexico with its eagle, Brazil, Portugal, Egypt; Scribbles in the other languages; stroke numbers that do not crowd in dense characters such as 學.

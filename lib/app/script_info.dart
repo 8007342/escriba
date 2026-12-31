@@ -292,7 +292,8 @@ class ScriptInfo {
       id: 'hant',
       iso: 'Hant',
       styles: [ScriptStyle('hant-kai', 'kai (brush)', ScriptFontFamilies.wenKaiTC, nibAngle: _kaiNib, nibWidth: 0.062)],
-      refSets: ['han', 'strokes'],
+      // The Taiwan order first, where it differs.
+      refSets: ['hant', 'han', 'strokes'],
       gradingScript: 'hani',
       cjk: true,
       guide: GuideKind.miZiGe,
@@ -301,7 +302,9 @@ class ScriptInfo {
       id: 'jpan',
       iso: 'Jpan',
       styles: [ScriptStyle('jpan-textbook', 'textbook', ScriptFontFamilies.kleeOne, nibAngle: _kaiNib, nibWidth: 0.062)],
-      refSets: ['kana', 'kanji', 'han'],
+      // Never 'han': a kanji without its own file shows no order rather than
+      // the Chinese one.
+      refSets: ['kana', 'kanji'],
       cjk: true,
       guide: GuideKind.tianZiGe,
     ),
@@ -322,6 +325,11 @@ class ScriptInfo {
         near: 'נהחתקךדטפ',
         fresh: 'אבגזלמםעצץףש',
       ),
+      // One open source, with nothing to check it against.
+      betaStrokes: 'אבגדהוזחטיכךלמםנןסעפףצץקרשת',
+      refSets: ['hebr'],
+      demoOnly: true,
+      demoFont: ScriptFontFamilies.notoSansHebrew,
     ),
     'deva': ScriptInfo(
       id: 'deva',
@@ -346,10 +354,12 @@ class ScriptInfo {
     ),
   };
 
-  /// Reference-stroke folders for a grading key (`hani` for both Han scripts).
+  /// Reference-stroke folders the grader may use for a track, or for a grading
+  /// key. The track says more: `hani` stands for both Han scripts, and means
+  /// Simplified here.
   static List<String> refSetsForGrading(String key) => [
-    for (final i in _infos.values)
-      if (i.gradingKey == key && !i.demoOnly) i.refSets,
+    for (final i in [?_infos[key], ..._infos.values])
+      if ((i.id == key || i.gradingKey == key) && !i.demoOnly) i.refSets,
   ].firstOrNull ?? const [];
 
   /// Fonts, hands and guides of a track or script. The Latin tracks

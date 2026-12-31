@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 import '../../../app/hint_sequence.dart' show HintIcon, HintSequence;
 import '../../../app/view_models.dart' show AutoCheckView;
 import '../../../notebook_ui/notebook_ui.dart';
+import '../common.dart' show BetaMark;
 import 'card_layout.dart' show CardLayout;
 import 'rail_icons.dart';
 
@@ -21,6 +22,7 @@ class CardRail extends StatelessWidget {
     required this.hint,
     required this.onHint,
     this.canHint = false,
+    this.strokesBeta = false,
     this.pending,
     this.modelShown = false,
     this.onModel,
@@ -35,6 +37,9 @@ class CardRail extends StatelessWidget {
 
   /// There is something to show even when [hint] has nothing more.
   final bool canHint;
+
+  /// The order of the strokes it shows rests on thin evidence.
+  final bool strokesBeta;
 
   /// An automatic check waits: a pencil arc fills round the tick.
   final AutoCheckView? pending;
@@ -70,7 +75,10 @@ class CardRail extends StatelessWidget {
           else
             ListenableBuilder(
               listenable: hint,
-              builder: (context, _) => RailButton(
+              builder: (context, _) => Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  RailButton(
                 id: 'practice-hint',
                 label: 'show a hint',
                 icon: switch (hint.icon) {
@@ -80,6 +88,10 @@ class CardRail extends StatelessWidget {
                 },
                 color: hint.icon == HintIcon.pencil ? NotebookPalette.redPen : NotebookPalette.pencil,
                 onTap: hint.canTap || canHint ? onHint : null,
+              ),
+                  if (strokesBeta && hint.strokes)
+                    const Positioned(right: -2, top: 0, child: IgnorePointer(child: BetaMark(key: Key('demo-beta')))),
+                ],
               ),
             ),
         ],

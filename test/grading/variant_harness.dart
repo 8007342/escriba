@@ -318,7 +318,7 @@ Future<Map<String, ScriptRates>> runHarness(
         if (spec.kinds.isEmpty || spec.kinds.contains(it.kind) && it.glyph.runes.length == 1) it,
     ];
     // What the grader may see: Arabic strokes are for the demo only.
-    final refSets = script == 'jpan' ? const ['kana', 'kanji', 'han'] : ScriptInfo.refSetsForGrading(info.gradingKey);
+    final refSets = ScriptInfo.refSetsForGrading(script);
     final step = math.max(1, items.length ~/ perScript);
     final picked = [for (var i = 0; i < items.length && i ~/ step < perScript; i += step) items[i]];
     final rates = out[script] = ScriptRates(script);

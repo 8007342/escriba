@@ -885,7 +885,8 @@ class StrokeHintView {
 class StrokeDemoView {
   const StrokeDemoView({required this.glyph, required this.strokes, this.cellSpace = false, this.beta = false, this.charStarts = const []});
 
-  /// Index of each character's first stroke (empty: not known; `nf-strokes`).
+  /// Index of each character's first stroke (`[0]` for a letter; empty: not
+  /// known, read as one character).
   final List<int> charStarts;
 
   /// The order of the strokes rests on thin evidence.
@@ -995,10 +996,6 @@ abstract interface class PracticeViewModel implements Listenable {
   /// "Not now": another card; this item stays away for the session.
   void notNow();
 
-  /// How long a hidden letter waits for the pen before its model fades in:
-  /// it follows how long this learner usually needs to start.
-  Duration get hintAfter;
-
   /// Whether a tap on the hand tag asks this card in the other hand.
   bool get canSwitchHand;
 
@@ -1008,9 +1005,6 @@ abstract interface class PracticeViewModel implements Listenable {
 
   /// On a card to read: "I can't read it". Shows the answer.
   void cannotRead();
-
-  /// A revealed model cannot count as unaided recall.
-  void markModelRevealed();
 
   /// Reveals the known-script hint for the current card.
   void revealHint();

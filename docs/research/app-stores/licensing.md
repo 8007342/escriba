@@ -69,6 +69,7 @@ Other GPLv3 points, both uncertain: the duty to give "Installation Information" 
 | Hangul references `assets/refs/hangul` | `NOTICE.txt`: original work, positions fitted to Gowun Dodum outlines, "no outline data is stored here" | GPL-3.0 | fine |
 | Arabic references `assets/refs/arab` (577 files in all reference sets) | Each file: "escriba Arabic strokes, fitted to Amiri; order after: ..." three books and one database, which `docs/research/arabic-stroke-order/ductus.json` records as "Read as a source, nothing copied" and "Used for measurement only" | GPL-3.0 | fine; one uncertain point below |
 | Basic strokes `assets/refs/strokes` | `NOTICE.txt`: drawn by `tool/refs/basic_strokes.lua`, no upstream data | GPL-3.0 | fine |
+| Hebrew references `assets/refs/hebr` | `NOTICE.txt`: order after how-to-write-letters, MIT, Copyright (c) 2026 Moti Sorkin; fit to Noto Sans Hebrew by escriba | GPL-3.0, with the MIT notice kept | fine. MIT was not an accepted licence for data before; the owner decided on 2026-12-31 to show this order, as beta and never graded |
 | Models for Hangul, Arabic, Cyrillic, Devanagari, Hebrew (`assets/models`) | `LICENSE.txt`: trained by `tool/ml/train_export_onnx.lua` from own strokes and font prototypes | GPL-3.0 | fine |
 
 Uncertain points in the project's own work:
@@ -121,6 +122,7 @@ The licence texts in `assets/fonts/**/OFL-*.txt` are not in the `flutter: assets
 |---|---|---|---|---|
 | KanjiVG r20250816 | `assets/refs/kanji` (244 KB), `assets/refs/kana` (876 KB); `jpan.onnx` is trained from it | Ulrich Apel and the KanjiVG contributors | Creative Commons Attribution-ShareAlike 3.0 | yes: `ATTRIBUTION.txt` and the full licence are in the asset folders |
 | Make Me a Hanzi `graphics.txt`, through hanzi-writer-data 2.0.1 | `assets/refs/han` (332 KB); `hans.onnx` and `hant.onnx` are trained from it | Arphic Technology (fonts), Shaunak Kishore (derived strokes) | Arphic Public License | yes: `NOTICE.txt`, `ARPHICPL.TXT`, `MMAH-COPYING.txt` |
+| AnimCJK `graphicsZhHant.txt`, commit 5bcfadee (added 2026-12-31) | `assets/refs/hant` (3 files) | Arphic Technology (fonts), Make Me a Hanzi, FM&SH (AnimCJK) | Arphic Public License | yes: `NOTICE.txt`, `ARPHICPL.TXT`, `ANIMCJK-COPYING.txt`; every file made from Arphic data says in `modified` when and how it was changed |
 
 See section 5.
 

@@ -729,6 +729,7 @@ class _WritingPageState extends State<_WritingPage> {
                   onErase: vm.busy ? null : vm.resetInk,
                   hint: vm.hint,
                   canHint: canPeek,
+                  strokesBeta: vm.demo?.beta ?? false,
                   onHint: () {
                     vm.hint.tap();
                     if (canPeek) vm.revealHint();
@@ -1086,98 +1087,143 @@ class _Feedback extends StatelessWidget {
   Widget build(BuildContext context) {
     final m = RulesScope.of(context);
     final pace = fb.paceRatio == null ? null : '${fb.paceRatio!.toStringAsFixed(1)}× the expected time';
-    final paceText = [?pace, ?fb.paceNote].join(' · ');
     TextStyle pen(FeedbackTone t) => HandStyles.body(m, color: FeedbackInk.of(t));
     Widget fit(Widget child) => FittedBox(
       fit: BoxFit.scaleDown,
       alignment: AlignmentDirectional.centerStart,
       child: child,
     );
-    return Row(
-      key: const Key('feedback'),
-        crossAxisAlignment: CrossAxisAlignment.start,
+    final reward = vm.reward;
+    final praised = [?reward?.gloss, ?reward?.bestYet].join(' · ');
+    Widget pencil(String text, String key) =>
+        Text(text, key: Key(key), style: HandStyles.small(m, color: NotebookPalette.pencil));
+    // One line, shrunk to fit: the feedback box is two lines high, and
+    // wrapped notes would be clipped on a phone.
+    Widget line(List<Widget> parts) =>
+        fit(Row(mainAxisSize: MainAxisSize.min, spacing: m.lineSpacing * 0.6, children: parts));
+    // Praise takes the place of the verdict's words and the pace, never of
+    // the notes: with notes below, its gloss stands beside it.
+    final note = reward?.note == null ? null : praiseText(m, reward!);
+    final woah = note != null && reward!.level == RewardLevel.woah;
+    final beside = note != null && !woah && fb.hints.isNotEmpty;
+    final gloss = praised.isEmpty ? null : pencil(praised, 'praise-gloss');
+    Widget under({required bool withGloss}) => line([
+      if (withGloss) ?gloss,
+      for (final (i, h) in fb.hints.take(2).indexed)
+        PenNote(h.text, key: Key('feedback-note-$i'), tone: h.tone, circled: true),
+      if (fb.spokenGloss case final g? when g.isNotEmpty && !portrait) pencil(g, 'feedback-spoken-gloss'),
+    ]);
+    Widget verdict(String paceText) => Text.rich(
+      TextSpan(
         children: [
-          if (vm.reward case final r?) ?praiseNote(context, r),
-          PenMark(
-            key: Key(fb.legible ? 'verdict-correct' : 'verdict-wrong'),
-            correct: fb.legible,
-            tone: fb.verdictTone,
-            size: m.lineSpacing * (portrait ? 1.1 : 1.6),
-          ),
-          SizedBox(width: m.lineSpacing * 0.3),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                OnRules(
-                  child: fit(
-                    Text.rich(
-                      TextSpan(
+          TextSpan(text: fb.verdictWord, style: pen(fb.verdictTone)),
+          if (paceText.isNotEmpty) ...[
+            TextSpan(text: ' · ', style: HandStyles.body(m, color: NotebookPalette.pencil)),
+            TextSpan(text: paceText, style: pen(fb.paceTone)),
+          ],
+        ],
+      ),
+      key: const Key('feedback-verdict'),
+      maxLines: 1,
+      softWrap: false,
+    );
+    final thumbs = [
+      SizedBox(width: m.lineSpacing * 0.3),
+      ThumbDoodle(
+        key: const Key('rate-up'),
+        up: true,
+        chosen: vm.rating == true,
+        size: m.lineSpacing * 0.8,
+        onTap: () => vm.rate(vm.rating == true ? null : true),
+      ),
+      SizedBox(width: m.lineSpacing * 0.2),
+      ThumbDoodle(
+        key: const Key('rate-down'),
+        up: false,
+        chosen: vm.rating == false,
+        size: m.lineSpacing * 0.8,
+        onTap: () => vm.rate(vm.rating == false ? null : false),
+      ),
+    ];
+    PenMark mark(double size) => PenMark(
+      key: Key(fb.legible ? 'verdict-correct' : 'verdict-wrong'),
+      correct: fb.legible,
+      tone: fb.verdictTone,
+      size: m.lineSpacing * size,
+    );
+    return LayoutBuilder(
+      key: const Key('feedback'),
+      builder: (context, c) {
+        // On a phone the second line has the whole width, so that it can be
+        // read: the thumbs go up beside the praise, which is short.
+        if (c.maxWidth < m.lineSpacing * 9) {
+          // The word for the pace says enough.
+          final short = fb.paceNote ?? pace ?? '';
+          final first = m.lineSpacing * (woah ? 1.2 : 1);
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              SizedBox(
+                height: first,
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    mark(1),
+                    SizedBox(width: m.lineSpacing * 0.3),
+                    Expanded(
+                      child: woah
+                          ? FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: WoahNote(note))
+                          : OnRules(child: note == null ? fit(verdict(short)) : line([note])),
+                    ),
+                    if (fb.legible && note != null) OnRules(child: Row(mainAxisSize: MainAxisSize.min, children: thumbs)),
+                  ],
+                ),
+              ),
+              SizedBox(
+                height: 2 * m.lineSpacing - first,
+                child: Row(
+                  children: [
+                    Expanded(child: under(withGloss: true)),
+                    if (fb.legible && note == null) ...thumbs,
+                  ],
+                ),
+              ),
+            ],
+          );
+        }
+        return Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            mark(portrait ? 1.1 : 1.6),
+            SizedBox(width: m.lineSpacing * 0.3),
+            if (woah) ...[
+              Expanded(child: WoahPraise(note: note, under: under(withGloss: true))),
+              Padding(
+                padding: EdgeInsets.only(top: m.lineSpacing),
+                child: OnRules(child: Row(mainAxisSize: MainAxisSize.min, children: thumbs)),
+              ),
+            ] else
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    OnRules(
+                      child: note == null ? fit(verdict([?pace, ?fb.paceNote].join(' · '))) : line([note, if (beside) ?gloss]),
+                    ),
+                    OnRules(
+                      child: Row(
                         children: [
-                          TextSpan(text: fb.verdictWord, style: pen(fb.verdictTone)),
-                          if (paceText.isNotEmpty) ...[
-                            TextSpan(text: ' · ', style: HandStyles.body(m, color: NotebookPalette.pencil)),
-                            TextSpan(text: paceText, style: pen(fb.paceTone)),
-                          ],
+                          Expanded(child: under(withGloss: !beside)),
+                          if (fb.legible) ...thumbs,
                         ],
                       ),
-                      key: const Key('feedback-verdict'),
-                      maxLines: 1,
-                      softWrap: false,
                     ),
-                  ),
+                  ],
                 ),
-                // One line, shrunk to fit: the feedback box is two lines
-                // high, and wrapped notes would be clipped on a phone.
-                OnRules(
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: fit(
-                          Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              for (final (i, h) in fb.hints.take(2).indexed) ...[
-                                if (i > 0) SizedBox(width: m.lineSpacing * 0.6),
-                                PenNote(h.text, key: Key('feedback-note-$i'), tone: h.tone, circled: true),
-                              ],
-                              if (!portrait && fb.spokenGloss != null && fb.spokenGloss!.isNotEmpty) ...[
-                                if (fb.hints.isNotEmpty) SizedBox(width: m.lineSpacing * 0.6),
-                                Text(
-                                  fb.spokenGloss!,
-                                  key: const Key('feedback-spoken-gloss'),
-                                  style: HandStyles.small(m, color: NotebookPalette.pencil),
-                                ),
-                              ],
-                            ],
-                          ),
-                        ),
-                      ),
-                      if (fb.legible) ...[
-                        SizedBox(width: m.lineSpacing * 0.3),
-                        ThumbDoodle(
-                          key: const Key('rate-up'),
-                          up: true,
-                          chosen: vm.rating == true,
-                          size: m.lineSpacing * 0.8,
-                          onTap: () => vm.rate(vm.rating == true ? null : true),
-                        ),
-                        SizedBox(width: m.lineSpacing * 0.2),
-                        ThumbDoodle(
-                          key: const Key('rate-down'),
-                          up: false,
-                          chosen: vm.rating == false,
-                          size: m.lineSpacing * 0.8,
-                          onTap: () => vm.rate(vm.rating == false ? null : false),
-                        ),
-                      ],
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
+              ),
+          ],
+        );
+      },
     );
   }
 }

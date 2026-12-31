@@ -1,7 +1,7 @@
 //! print-refs — writes the reference strokes of printed letters into
-//! assets/refs/{latn,cyrl,deva}/<codepoint>.json, for the stroke-order demo.
+//! assets/refs/{latn,cyrl,grek,deva,hebr}/<codepoint>.json, for the stroke-order demo.
 //!
-//!   cargo run --release --bin print-refs -- <repo root> [--preview folder] [--grid] [letter ...]
+//!   cargo run --release --bin print-refs -- <repo root> [--preview folder] [--grid] [--set id] [letter ...]
 //!
 //! Order and direction come from the two ductus.json files under
 //! docs/research; only letters they mark ready are looked at. The path is
@@ -14,11 +14,12 @@ use rustybuzz::{Face, UnicodeBuffer, ttf_parser};
 use serde_json::{Value, json};
 
 struct Set { id: &'static str, name: &'static str, font: &'static str, family: &'static str, ductus: &'static str }
-const SETS: [Set; 4] = [
+const SETS: [Set; 5] = [
     Set { id: "latn", name: "Latin", font: "NotoSans-Regular", family: "Noto Sans", ductus: "latin-cyrillic" },
     Set { id: "cyrl", name: "Cyrillic", font: "NotoSans-Regular", family: "Noto Sans", ductus: "latin-cyrillic" },
     Set { id: "grek", name: "Greek", font: "NotoSans-Regular", family: "Noto Sans", ductus: "greek" },
     Set { id: "deva", name: "Devanagari", font: "NotoSansDevanagari-Regular", family: "Noto Sans Devanagari", ductus: "hebrew-devanagari" },
+    Set { id: "hebr", name: "Hebrew", font: "NotoSansHebrew-Regular", family: "Noto Sans Hebrew", ductus: "hebrew-devanagari" },
 ];
 
 struct Letter { glyph: String, sources: Vec<String>, borrowed: Option<String>, strokes: Value, made: Option<(String, String)>, evidence: Option<String> }
@@ -28,13 +29,14 @@ fn text(v: &Value) -> String { v.as_str().unwrap().to_string() }
 
 /// The letters of [set] the research marks ready, in its order.
 fn ready(set: &Set, ductus: &Value, only: &[&String]) -> Vec<Letter> {
+    let range = if set.id == "hebr" { 'א'..='ת' } else { '\u{900}'..='\u{97F}' };
     let all: Vec<&Value> = match &ductus["letters"] {
         Value::Object(m) => m.iter().filter(|(k, _)| k.starts_with(set.id)).map(|(_, v)| v).collect(),
-        Value::Array(a) => a.iter().filter(|l| ('\u{900}'..'\u{980}').contains(&l["glyph"].as_str().unwrap().chars().next().unwrap())).collect(),
+        Value::Array(a) => a.iter().filter(|l| range.contains(&l["glyph"].as_str().unwrap().chars().next().unwrap())).collect(),
         _ => vec![],
     };
     all.into_iter().filter_map(|l| {
-        let f = l["forms"].get("print").or(l["forms"].get("isolated"))?;
+        let f = ["print", "isolated", "block"].iter().find_map(|f| l["forms"].get(f))?;
         (f["ready"] == true || f["demo_evidence"].is_string() || only.contains(&&text(&l["glyph"]))).then(|| Letter {
             glyph: text(&l["glyph"]),
             sources: f["sources"].as_array().unwrap().iter().map(text).collect(),
@@ -242,11 +244,13 @@ fn preview(path: &str, digits: &Face, fits: &[(String, Fit)], grid: bool) {
 
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
-    let root = args.first().expect("usage: print-refs <repo root> [--preview folder] [--grid] [letter ...]").clone();
+    let root = args.first().expect("usage: print-refs <repo root> [--preview folder] [--grid] [--set id] [letter ...]").clone();
     let wide = args.iter().position(|a| a == "--sans").map(|i| args[i + 1].clone());
     let folder = args.iter().position(|a| a == "--preview").map(|i| args[i + 1].clone());
+    // One set only: the others keep their files.
+    let one = args.iter().position(|a| a == "--set").map(|i| args[i + 1].clone());
     let grid = args.iter().any(|a| a == "--grid");
-    let only: Vec<&String> = args[1..].iter().filter(|a| !a.starts_with("--") && Some(*a) != folder.as_ref() && Some(*a) != wide.as_ref()).collect();
+    let only: Vec<&String> = args[1..].iter().filter(|a| !a.starts_with("--") && Some(*a) != folder.as_ref() && Some(*a) != wide.as_ref() && Some(*a) != one.as_ref()).collect();
     let read = |p: &str| -> Value { serde_json::from_str(&std::fs::read_to_string(format!("{root}/{p}")).unwrap()).unwrap() };
     let templates = read("tool/refs/print/templates.json");
     let font = |name: &str| std::fs::read(format!("{root}/assets/fonts/script/{name}.ttf")).unwrap();
@@ -256,7 +260,7 @@ fn main() {
     let marks = read("tool/refs/print/marks.json");
     let mut known: std::collections::BTreeMap<String, (Value, Vec<String>, bool)> = Default::default();
     for (g, s) in marks["bases"].as_object().unwrap() { known.insert(g.clone(), (s.clone(), vec!["school-rule".into()], true)); }
-    for set in &SETS {
+    for set in SETS.iter().filter(|s| one.as_ref().is_none_or(|o| o == s.id)) {
         let bytes = if set.font == "NotoSans-Regular" { sans.clone() } else { font(set.font) };
         let file = format!("docs/research/{}-stroke-order/ductus.json", set.ductus);
         if !std::path::Path::new(&format!("{root}/{file}")).exists() { continue; }
@@ -322,7 +326,11 @@ fn main() {
             std::fs::write(format!("{out}/{name}.json"), j.to_string() + "\n").unwrap();
         }
         index.sort();
-        if only.is_empty() { std::fs::write(format!("{out}/index.json"), json!({"glyphs": index}).to_string() + "\n").unwrap(); }
+        if only.is_empty() { std::fs::write(format!("{out}/index.json"), json!({"glyphs": index}).to_string() + "\n").unwrap();
+            // The notice a source asks for travels with the set.
+            let notice = format!("{root}/tool/refs/print/NOTICE-{}.txt", set.id);
+            if std::path::Path::new(&notice).exists() { std::fs::copy(notice, format!("{out}/NOTICE.txt")).unwrap(); }
+        }
         println!("{}: {} ready, {} with a demo", set.id, letters.len(), index.len());
     }
 }

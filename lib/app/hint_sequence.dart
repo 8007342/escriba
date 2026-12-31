@@ -1,79 +1,504 @@
-/// The help of the open card, step by step (`nf-hint-breathing` D3 to D5,
-/// which fills this file).
+/// The help of the open card, step by step (`nf-hint-breathing` D3 to D5).
 library;
 
+import 'dart:async';
+import 'dart:math' as math;
 import 'dart:ui' show Offset;
 
+import 'package:clock/clock.dart';
+import 'package:flutter/animation.dart' show Curve, Curves;
 import 'package:flutter/foundation.dart';
 
 import '../learning/hint_timing.dart';
 
-export '../learning/hint_timing.dart' show HintInputs, HintStep;
+export '../learning/hint_timing.dart' show HintInputs, HintStep, HintTimingConfig, HintWaits, hintWaits;
 
 /// What the third icon of the rail shows.
 enum HintIcon { closedEye, openEye, pencil }
 
-/// Stub: the box stays blank and nothing is ever scheduled. The writing page
-/// still runs today's fade-in and demo by itself.
+/// The steps of the writing box's help: blank, a glimpse of the grey model,
+/// blank, the model appearing along the writing direction, the whole model,
+/// the strokes.
 ///
-/// `PracticeController` makes the calls below; the rail's third icon calls
-/// [tap] and the breath layer listens.
+/// Plain Dart over timers and a clock: it schedules no frame. [model],
+/// [sweep] and [red] are read from the clock, and a layer that draws them
+/// asks for frames only while [moving]. It stands still until a layer is
+/// there ([attach]), so a page nobody sees leaves no timer behind.
+///
+/// Who owns the ink calls [start], [penDown], [penRest], [finish] and
+/// [restart]; the rail's third icon calls [tap].
 class HintSequence extends ChangeNotifier {
-  HintStep get step => HintStep.blank;
+  HintSequence({this.config = const HintTimingConfig()});
 
-  /// The most help that was on the page before the pen needed it.
-  HintStep get reached => HintStep.blank;
+  final HintTimingConfig config;
+
+  HintInputs? _inputs;
+  HintWaits _waits = const HintWaits(blank: Duration.zero);
+  HintStep _step = HintStep.blank;
+  HintStep _reached = HintStep.blank, _seen = HintStep.blank;
+
+  final _model = _Ramp(), _sweep = _Ramp(), _red = _Ramp();
+  bool _strokes = false, _ready = false, _strokesDue = false;
+  int _run = 0;
+
+  /// The wait or fade under way, and the pen's rest.
+  Timer? _timer, _rest;
+  bool _resting = false;
+
+  /// A rest promised help that has not appeared yet.
+  bool _promised = false;
+
+  /// Called when the help promised by [penRest] appears (or a tap brought it
+  /// sooner): once for each rest, not for the steps after it.
+  VoidCallback? onHelp;
+
+  /// The pen has come down and has not rested since: nothing new is shown.
+  bool _writing = false;
+
+  /// The model is appearing, or has appeared, while the learner writes.
+  bool _racing = false;
+
+  bool _shown = true;
+  int _layers = 0;
+  bool _finished = false;
+  Completer<void>? _gone;
+  bool? _startCounts;
+
+  HintStep get step => _step;
+
+  /// The most help that was on the page before the pen needed it: what was
+  /// there when the pen came down.
+  HintStep get reached => _reached;
 
   /// Opacity of the grey model, 0 to 1 of its full grey.
-  double get model => 0;
+  double get model => _model.value;
 
   /// How far the model has appeared along the writing direction, 0 to 1.
-  double get sweep => 0;
+  double get sweep => _sweep.value;
+
+  /// Opacity of the red strokes, 0 to 1.
+  double get red => _strokes ? _red.value : 0;
 
   /// The red strokes are shown.
-  bool get strokes => false;
+  bool get strokes => _strokes;
 
-  HintIcon get icon => HintIcon.closedEye;
+  /// Counts the times the strokes were played: each play starts afresh.
+  int get strokesRun => _run;
+
+  /// Something changes with every frame: a layer must keep drawing.
+  bool get moving => _model.moving || _sweep.moving || (_strokes && _red.moving);
+
+  HintIcon get icon => switch (_step) {
+    HintStep.blank || HintStep.flash || HintStep.blankAgain => HintIcon.closedEye,
+    HintStep.fadeIn || HintStep.full => HintIcon.openEye,
+    HintStep.strokes => HintIcon.pencil,
+  };
 
   /// False when a tap has nothing more to show.
-  bool get canTap => true;
+  bool get canTap => icon != HintIcon.openEye || _ready;
 
   /// The name stored as the attempt's `meta.help` (null: not stored).
-  String? get help => null;
+  String? get help => _inputs == null ? null : _reached.name;
 
-  /// Whether the time to the first pen-down of this card tells how long the
-  /// learner usually needs to start (design D9).
-  bool get startCounts => true;
+  /// Whether the pen first came down while the box was still blank, so that
+  /// the time to it tells how long the learner usually needs to start
+  /// (design D9).
+  bool get startCounts => _startCounts ?? true;
 
   /// Set by the breath layer from `reduceMotionOf(context)`.
   bool reduceMotion = false;
 
+  bool get _running => _inputs != null && _shown && _layers > 0;
+  bool get _byItself => _inputs?.byItself ?? false;
+
+  /// A layer that draws this has appeared, or gone. Safe while building: no
+  /// one is notified.
+  void attach() {
+    if (_layers++ == 0) _resume();
+  }
+
+  void detach() {
+    if (--_layers == 0) _pause();
+  }
+
   /// A card appears.
-  void start(HintInputs i) {}
+  void start(HintInputs i) {
+    _clear();
+    _inputs = i;
+    _waits = hintWaits(i, config);
+    _reached = _seen = HintStep.blank;
+    _startCounts = null;
+    _ready = false;
+    _enter(HintStep.blank);
+    notifyListeners();
+  }
 
   /// The card is gone, and no other is there yet.
-  void stop() {}
+  void stop() {
+    if (_inputs == null) return;
+    _clear();
+    _inputs = null;
+    _reached = _seen = _step = HintStep.blank;
+    notifyListeners();
+  }
 
   /// The eraser cleared the box: the steps begin again and [reached] stays.
-  void restart() {}
+  /// What was shown so far was seen, so it counts now.
+  void restart() {
+    if (_inputs == null) return;
+    _reach(_seen);
+    // The learner starts again from the eraser, not from the card.
+    if (_startCounts != null) _startCounts = false;
+    _clear();
+    _enter(HintStep.blank);
+    notifyListeners();
+  }
 
   /// The card is on screen, or not: hidden, the sequence stands still.
-  void setShown(bool shown) {}
+  void setShown(bool shown) {
+    if (shown == _shown) return;
+    if (!shown) {
+      _pause();
+      _shown = false;
+      return;
+    }
+    _shown = true;
+    _resume();
+    // The notebook says so while it builds: the layers hear of it after.
+    scheduleMicrotask(() {
+      if (_inputs != null && _shown) notifyListeners();
+    });
+  }
 
   /// Stroke data for the open card has arrived.
-  void strokesReady() {}
+  void strokesReady() {
+    if (_inputs == null || _ready) return;
+    _ready = true;
+    if (_strokesDue && !_writing && !_finished) _enter(HintStep.strokes);
+    notifyListeners();
+  }
 
   /// A tap on the eye: the next help at once.
-  void tap() {}
+  void tap() {
+    if (_inputs == null || _finished || !canTap) return;
+    _endRest();
+    _writing = false;
+    _enter(icon == HintIcon.closedEye ? HintStep.fadeIn : HintStep.strokes);
+    notifyListeners();
+  }
 
   /// The pen comes down at [at], as fractions of the box (0,0 its top left;
   /// null: the box is not laid out).
-  void penDown(Offset? at) {}
+  void penDown(Offset? at) {
+    if (_inputs == null) return;
+    final reopened = _finished;
+    if (reopened) _reopen();
+    _endRest();
+    _promised = false;
+    _startCounts ??= _step == HintStep.blank && _reached == HintStep.blank;
+    switch (_step) {
+      case HintStep.blank:
+        _stopWaiting();
+      case HintStep.flash:
+        _reach(HintStep.flash);
+        _flashOut();
+      case HintStep.blankAgain:
+        _reach(HintStep.flash);
+        _stopWaiting();
+      case HintStep.fadeIn:
+        _racing = true;
+        if (at == null || _sweep.value > _along(at)) {
+          _reach(HintStep.fadeIn);
+        } else if (_glimpsed) {
+          _reach(HintStep.flash);
+        }
+      case HintStep.full:
+        _reach(_racing ? HintStep.fadeIn : HintStep.full);
+        _stopWaiting();
+      case HintStep.strokes:
+        _reach(HintStep.strokes);
+    }
+    _writing = true;
+    if (reopened) notifyListeners();
+  }
 
-  /// The pen went up and the item still looks unfinished.
-  void penRest() {}
+  /// The pen went up and the item still looks unfinished. True when more
+  /// help will come by itself if the pen stays up: [onHelp] tells when.
+  bool penRest() {
+    if (!_writing || _finished || !_byItself) return false;
+    _resting = true;
+    if (!_running) return false;
+    _armRest();
+    return _promised = _step != HintStep.strokes && (_step != HintStep.full || _ready);
+  }
 
   /// The writing is complete: what is left of the help fades. Completes when
   /// it is gone. Ink that follows reopens the attempt through [penDown].
-  Future<void> finish() async {}
+  Future<void> finish() {
+    if (_finished) return _gone?.future ?? Future.value();
+    if (_inputs == null) return Future.value();
+    _endRest();
+    _promised = false;
+    _stopWaiting();
+    _finished = true;
+    final seen = _model.value > 0 || _strokes;
+    _sweep.set(_sweep.value);
+    if (!seen || reduceMotion || !_running) {
+      _allGone();
+      notifyListeners();
+      return Future.value();
+    }
+    final d = Duration(milliseconds: config.goneMs);
+    _model.to(0, d, Curves.easeOut);
+    _red.to(0, d, Curves.easeOut);
+    final gone = _gone = Completer<void>();
+    _timer = Timer(d, () {
+      _allGone();
+      notifyListeners();
+    });
+    notifyListeners();
+    return gone.future;
+  }
+
+  @override
+  void dispose() {
+    _clear();
+    _inputs = null;
+    super.dispose();
+  }
+
+  // ------------------------------------------------------------ the steps
+
+  bool _glimpsed = false;
+
+  /// Shows [s] and, when it goes on by itself, waits for the next.
+  void _enter(HintStep s) {
+    _stopWaiting();
+    _strokesDue = false;
+    _step = s;
+    if (s.index > _seen.index) _seen = s;
+    if (s != HintStep.strokes) _strokes = false;
+    final waits = _running && !_writing && _byItself;
+    switch (s) {
+      case HintStep.blank:
+        _model.set(0);
+        _sweep.set(0);
+        if (waits) _after(_waits.blank, _blankOver);
+      case HintStep.flash:
+        _glimpsed = true;
+        final ramp = Duration(milliseconds: config.flashRampMs);
+        _sweep.set(1);
+        _model
+          ..set(0)
+          ..to(1, ramp, Curves.easeOut);
+        if (_running) _after(_waits.flash - ramp, _flashOut);
+      case HintStep.blankAgain:
+        _model.set(0);
+        _sweep.set(0);
+        if (waits) _after(_waits.blankAgain, () => _enter(HintStep.fadeIn));
+      case HintStep.fadeIn:
+        _racing = _writing;
+        _model.set(1);
+        _sweep.set(reduceMotion ? 1 : 0);
+        if (_running) _sweepOn(_waits.fadeIn);
+      case HintStep.full:
+        _model.set(1);
+        _sweep.set(1);
+        if (waits) _after(_waits.full, _wantStrokes);
+      case HintStep.strokes:
+        _model.set(1);
+        _sweep.set(1);
+        _red.set(1);
+        _strokes = true;
+        _run++;
+    }
+    if (!_writing) _keepPromise();
+  }
+
+  void _keepPromise() {
+    if (!_promised) return;
+    _promised = false;
+    onHelp?.call();
+  }
+
+  /// With reduced motion there is no glimpse; its time is waited all the same.
+  void _blankOver() => reduceMotion
+      ? _after(_waits.flash + _waits.blankAgain, () => _enter(HintStep.fadeIn))
+      : _enter(HintStep.flash);
+
+  /// The glimpse goes, at once when the pen comes down in it.
+  void _flashOut() {
+    if (_leaving) return;
+    final ramp = Duration(milliseconds: config.flashRampMs);
+    _model.to(0, ramp, Curves.easeIn);
+    _after(ramp, () => _enter(HintStep.blankAgain));
+    _leaving = true;
+  }
+
+  bool _leaving = false;
+
+  void _sweepOn(Duration d) {
+    if (!reduceMotion) _sweep.to(1, d, Curves.linear);
+    _after(d, () => _enter(HintStep.full));
+  }
+
+  void _wantStrokes() => _ready ? _enter(HintStep.strokes) : _strokesDue = true;
+
+  void _reach(HintStep s) {
+    if (s == HintStep.blankAgain) s = HintStep.flash;
+    if (s.index > _reached.index) _reached = s;
+  }
+
+  /// Where [at] lies on the way of the sweep, 0 to 1.
+  double _along(Offset at) {
+    final i = _inputs!;
+    final x = at.dx.clamp(0.0, 1.0), y = at.dy.clamp(0.0, 1.0);
+    if (!i.square) return i.rtl ? 1 - x : x;
+    final n = math.max(1, i.characters);
+    final k = math.min(n - 1, (x * n).floor());
+    return (k + (x * n - k + y) / 2) / n;
+  }
+
+  // ------------------------------------------------------------ the clock
+
+  void _after(Duration d, VoidCallback then) {
+    _stopWaiting();
+    _timer = Timer(d.isNegative ? Duration.zero : d, () {
+      _timer = null;
+      then();
+      notifyListeners();
+    });
+  }
+
+  void _stopWaiting() {
+    _timer?.cancel();
+    _timer = null;
+    _leaving = false;
+  }
+
+  void _armRest() {
+    _rest?.cancel();
+    _rest = Timer(_waits.blank, () {
+      _rest = null;
+      _resting = _writing = false;
+      // The rest was as long as a wait: on to what comes next.
+      switch (_step) {
+        case HintStep.blank:
+          _blankOver();
+        case HintStep.blankAgain:
+          _enter(HintStep.fadeIn);
+        case HintStep.full:
+          _racing = false;
+          _wantStrokes();
+        case HintStep.fadeIn:
+          _racing = false;
+        case HintStep.flash || HintStep.strokes:
+          break;
+      }
+      // Nothing is on its way after all (no stroke data).
+      if (_timer == null) _keepPromise();
+      notifyListeners();
+    });
+  }
+
+  void _endRest() {
+    _rest?.cancel();
+    _rest = null;
+    _resting = false;
+  }
+
+  void _pause() {
+    if (_inputs == null) return;
+    if (_finished) {
+      _allGone();
+      return;
+    }
+    _stopWaiting();
+    _rest?.cancel();
+    _rest = null;
+    _model.set(_model.value);
+    _sweep.set(_sweep.value);
+  }
+
+  /// Back on screen: the step it was in begins again.
+  void _resume() {
+    if (!_running || _finished) return;
+    _enter(_step);
+    if (_resting) _armRest();
+  }
+
+  /// Everything has faded.
+  void _allGone() {
+    _stopWaiting();
+    _model.set(0);
+    _red.set(0);
+    _strokes = false;
+    _gone?.complete();
+    _gone = null;
+  }
+
+  /// The learner writes on after the check: the grey model is back where it
+  /// was, the strokes only when asked for or after a rest.
+  void _reopen() {
+    _stopWaiting();
+    _gone?.complete();
+    _gone = null;
+    _strokes = false;
+    _finished = false;
+    final back = Duration(milliseconds: reduceMotion ? 0 : config.goneMs);
+    switch (_step) {
+      case HintStep.blank || HintStep.blankAgain:
+        break;
+      case HintStep.flash:
+        _step = HintStep.blankAgain;
+      case HintStep.fadeIn:
+        _model.to(1, back, Curves.easeOut);
+        if (_running) _sweepOn(_waits.fadeIn * (1 - _sweep.value));
+      case HintStep.full || HintStep.strokes:
+        _step = HintStep.full;
+        _sweep.set(1);
+        _model.to(1, back, Curves.easeOut);
+    }
+  }
+
+  void _clear() {
+    _stopWaiting();
+    _endRest();
+    _gone?.complete();
+    _gone = null;
+    _finished = _writing = _racing = _strokes = _strokesDue = _glimpsed = _promised = false;
+    _model.set(0);
+    _sweep.set(0);
+    _red.set(0);
+  }
+}
+
+/// A value on its way to another, read from the clock.
+class _Ramp {
+  double _from = 0, _to = 0;
+  Duration _over = Duration.zero;
+  Curve _curve = Curves.linear;
+  Stopwatch? _since;
+
+  double get value {
+    final since = _since;
+    if (since == null) return _to;
+    final t = since.elapsedMicroseconds / _over.inMicroseconds;
+    return t >= 1 ? _to : _from + (_to - _from) * _curve.transform(t);
+  }
+
+  bool get moving => _since != null && _since!.elapsed < _over;
+
+  void set(double v) {
+    _to = v;
+    _since = null;
+  }
+
+  void to(double v, Duration over, Curve curve) {
+    _from = value;
+    _to = v;
+    _curve = curve;
+    _over = over;
+    _since = over > Duration.zero ? (clock.stopwatch()..start()) : null;
+  }
 }

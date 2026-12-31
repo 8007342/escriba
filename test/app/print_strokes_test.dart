@@ -62,6 +62,8 @@ class _Spy extends FakeGrader {
   }
 }
 
+const _hebr = 'א ב ג ד ה ו ז ח ט י כ ך ל מ ם נ ן ס ע פ ף צ ץ ק ר ש ת';
+
 void main() {
   final refs = <String, Map<String, RefGlyph>>{};
   setUpAll(() async {
@@ -69,13 +71,13 @@ void main() {
     await loadScriptFonts();
     installScriptFonts();
     await testCatalog();
-    for (final (set, letters) in [('latn', _latn), ('cyrl', _cyrl), ('grek', _grek), ('deva', _deva)]) {
+    for (final (set, letters) in [('latn', _latn), ('cyrl', _cyrl), ('grek', _grek), ('deva', _deva), ('hebr', _hebr)]) {
       refs[set] = loadRefs(letters.split(' ').where((g) => g.isNotEmpty).toList(), set: set);
     }
   });
 
   test('print strokes are shown, never judged', () async {
-    for (final id in ['latn', 'cyrl', 'deva']) {
+    for (final id in ['latn', 'cyrl', 'deva', 'hebr']) {
       expect(ScriptInfo.of(id).refSets, [id]);
       expect(ScriptInfo.of(id).demoOnly, isTrue, reason: id);
       expect(ScriptInfo.refSetsForGrading(id), isEmpty, reason: id);
@@ -91,12 +93,13 @@ void main() {
       ('cyrl', _cyrl, 'latin-cyrillic'),
       ('grek', _grek, 'greek'),
       ('deva', _deva, 'hebrew-devanagari'),
+      ('hebr', _hebr, 'hebrew-devanagari'),
     ]) {
       final all = _json('docs/research/$file-stroke-order/ductus.json')['letters'];
       final ready = <String>{};
       for (final l in (all is Map ? [for (final e in all.entries) if ((e.key as String).startsWith(set)) e.value] : all as List)) {
         final forms = (l as Map)['forms'] as Map;
-        final f = (forms['print'] ?? forms['isolated']) as Map?;
+        final f = forms[switch (set) { 'deva' => 'isolated', 'hebr' => 'block', _ => 'print' }] as Map?;
         // A letter the sources settle is ready; one shown on weaker
         // evidence says so.
         final weak = f?['demo_evidence'];
@@ -123,7 +126,8 @@ void main() {
       expect(shown, letters.split(' ').where((g) => g.isNotEmpty).toSet());
       expect(shown, ready.difference(held.keys.toSet()), reason: set);
       final files = Directory('assets/refs/$set').listSync().length;
-      expect(files, shown.length + 1, reason: '$set: no stray files');
+      // Its index, and the notice of an MIT source.
+      expect(files, shown.length + (set == 'hebr' ? 2 : 1), reason: '$set: no stray files');
     }
   });
 

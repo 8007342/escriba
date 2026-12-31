@@ -64,7 +64,11 @@ flutter:
     - assets/refs/deva/
     - assets/refs/grek/
     - assets/models/
+    # nf-share-scribble: the GitHub icon
+    - assets/icons/
     # nf-strokes: stroke data (refs/hant, refs/hebr)
+    - assets/refs/hant/
+    - assets/refs/hebr/
     # nf-latin-letters: grading templates
     # nf-opening: the cover
     # nf-scribbles: sentences, templates and art

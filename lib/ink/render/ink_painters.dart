@@ -222,6 +222,18 @@ class DryInkCache {
   ui.Picture? _picture;
   List<InkStroke> _cached = const [];
   int _cachedRevision = -1;
+  Set<InkStroke> _unread = const {};
+
+  /// How much of a stroke is seen that was too far outside the box to be read.
+  static const unreadOpacity = 0.35;
+
+  static void _paint(Canvas canvas, Brush brush, InkStroke s, Set<InkStroke> unread) {
+    final faint = unread.contains(s);
+    if (faint) canvas.saveLayer(null, Paint()..color = const Color.fromRGBO(0, 0, 0, unreadOpacity));
+    brush.paintStroke(canvas, s.samples);
+    if (faint) canvas.restore();
+  }
+
   Brush? _brush;
 
   /// Number of strokes in the dry layer (for tests and diagnostics).
@@ -232,7 +244,8 @@ class DryInkCache {
 
   /// The dry layer for [controller] drawn with [brush], refreshed if needed.
   ui.Picture? pictureFor(InkController controller, Brush brush) {
-    final dirty = !identical(brush, _brush);
+    final unread = controller.unread;
+    final dirty = !identical(brush, _brush) || !identical(unread, _unread);
     if (!dirty && _cachedRevision == controller.dryRevision) return _picture;
     final strokes = controller.inkStrokes;
     final recorder = ui.PictureRecorder();
@@ -244,12 +257,12 @@ class DryInkCache {
     if (appendOnly) {
       canvas.drawPicture(_picture!);
       for (final s in strokes.skip(_cached.length)) {
-        brush.paintStroke(canvas, s.samples);
+        _paint(canvas, brush, s, unread);
       }
     } else {
       fullRebuilds++;
       for (final s in strokes) {
-        brush.paintStroke(canvas, s.samples);
+        _paint(canvas, brush, s, unread);
       }
     }
     _picture?.dispose();
@@ -257,6 +270,7 @@ class DryInkCache {
     _cached = strokes;
     _cachedRevision = controller.dryRevision;
     _brush = brush;
+    _unread = unread;
     return _picture;
   }
 

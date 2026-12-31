@@ -1,14 +1,12 @@
-import 'dart:math' as math;
-
 import 'package:flutter/widgets.dart';
 
 import '../../app/view_models.dart';
 import '../../ink/ink_surface.dart' show GuideKind;
-import '../../ink/model.dart' show InkSample;
 import '../../ink/writing_canvas.dart';
 import '../../notebook_ui/notebook_ui.dart';
 import '../paper_painter.dart';
 import 'common.dart';
+import 'ink_drop.dart';
 import 'pages.dart';
 import 'run_pages.dart' show BackToCard;
 
@@ -81,15 +79,7 @@ class _PenPageState extends State<PenPage> {
           onChanged: (v) => vm.setPen(pen.copyWith(tilt: v)),
         ),
         const Heading('Ink', highlight: NotebookPalette.blue),
-        ChoiceRow<InkColor>(
-          label: 'colour:',
-          values: InkColor.values,
-          selected: pen.color,
-          textOf: (v) => v.label,
-          childOf: (v) => InkDab(pen.copyWith(color: v, shimmer: Shimmer.none)),
-          keyPrefix: 'pen-ink',
-          onSelected: (v) => vm.setPen(pen.copyWith(color: v)),
-        ),
+        InkDrops(selected: pen.color, onSelected: (v) => vm.setPen(pen.copyWith(color: v))),
         ChoiceRow<Shimmer>(
           label: 'a drop of:',
           values: Shimmer.values,
@@ -170,45 +160,4 @@ class _PenPageState extends State<PenPage> {
       };
     },
   );
-}
-
-/// A short wave of ink, written with [pen].
-class InkDab extends StatelessWidget {
-  const InkDab(this.pen, {super.key});
-
-  final PenSettings pen;
-
-  @override
-  Widget build(BuildContext context) {
-    final m = RulesScope.of(context);
-    return SizedBox(
-      width: m.lineSpacing * 1.1,
-      height: m.lineSpacing * 0.7,
-      child: CustomPaint(painter: _DabPainter(pen)),
-    );
-  }
-}
-
-class _DabPainter extends CustomPainter {
-  const _DabPainter(this.pen);
-
-  final PenSettings pen;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    const n = 24;
-    final wave = [
-      for (var i = 0; i <= n; i++)
-        InkSample(
-          x: size.width * (0.14 + 0.72 * i / n),
-          y: size.height * (0.5 - 0.26 * math.sin(i / n * math.pi * 2)),
-          tMicros: i * 12000,
-          pressure: 0.6,
-        ),
-    ];
-    pen.brushOn(unit: size.height * 3.4, nibWidth: 0.075, nibAngle: -0.61).paintStroke(canvas, wave);
-  }
-
-  @override
-  bool shouldRepaint(_DabPainter old) => old.pen != pen;
 }

@@ -6,6 +6,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 
+import '../../../app/reading_margin.dart' show readingMargin;
 import '../../../app/writing_size.dart' show slotLinesFor;
 import '../../../ink/model.dart' show LessonFrame;
 import '../../../notebook_ui/ruled.dart' show RuleClearing;
@@ -13,9 +14,6 @@ import '../../../notebook_ui/theme.dart' show RuleMetrics;
 
 /// A box for several characters is this much larger.
 const double kWordBoxScale = 1.10;
-
-/// The margin around the box whose ink is read, in box heights.
-const double kReadingMargin = 0.10;
 
 /// One writing box on the page.
 @immutable
@@ -132,7 +130,7 @@ class CardLayout {
     }
 
     CardBox boxOf(LessonFrame f) {
-      final reading = Rect.fromLTWH(f.left, f.top, f.width, f.height).inflate(f.height * kReadingMargin);
+      final reading = Rect.fromLTWH(f.left, f.top, f.width, f.height).inflate(f.height * readingMargin);
       return CardBox(
         frame: f,
         reading: reading,

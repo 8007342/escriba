@@ -87,10 +87,14 @@ void main() {
     final (s, p, grader) = await shiCard(tester);
     await writeRefStroke(tester, p, 0, Duration.zero);
     expect(p.detector.estimate.completeness, Completeness.incomplete, reason: 'one of two strokes');
-    expect(p.autoCheck, isNotNull, reason: 'a check is pending');
+    expect(p.detector.phase, CheckPhase.pending);
+    expect(p.autoCheck, isNull, reason: 'its time runs only once the next help is there');
+    expect(find.byKey(const Key('practice-check-arc')), findsNothing);
+    // The learner pauses until the help comes: nothing is graded.
+    await pumpToHint(tester, p, HintStep.flash);
+    await tester.pump();
+    expect(p.autoCheck, isNotNull);
     expect(find.byKey(const Key('practice-check-arc')), findsOneWidget);
-    // The learner pauses for 2 s before the second stroke: nothing is graded.
-    await pumpFor(tester, const Duration(seconds: 2));
     expect(find.byKey(const Key('feedback')), findsNothing);
     expect(grader.calls, 0);
 
@@ -101,8 +105,9 @@ void main() {
     expect(grader.calls, 1);
     expect(find.byKey(const Key('feedback')), findsOneWidget);
     expect(find.byKey(const Key('verdict-correct')), findsOneWidget);
-    // The tick keeps its semantics identifier (tool/e2e/strokes.js).
-    expect(find.bySemanticsIdentifier('practice-check'), findsOneWidget);
+    // The arrow has the tick's place, with an identifier of its own.
+    expect(find.bySemanticsIdentifier('practice-check'), findsNothing);
+    expect(find.bySemanticsIdentifier('practice-next'), findsOneWidget);
     expect(find.byKey(const Key('practice-check-arc')), findsNothing);
 
     // Recorded after the grace window, with speed and the check log.
@@ -179,7 +184,7 @@ void main() {
     final item = p.plannerCard;
     expect(item, isNotNull);
     await writeStroke(tester, strokeIn(tester, const Key('slot-target')), start: Duration.zero);
-    expect(p.autoCheck, isNotNull);
+    expect(p.detector.phase, CheckPhase.pending);
     await writeStroke(tester, strokeIn(tester, const Key('slot-known')), start: const Duration(seconds: 2));
     await tester.pump(const Duration(milliseconds: 100));
     expect(grader.calls, 2, reason: 'pen-down in the other slot commits at once');

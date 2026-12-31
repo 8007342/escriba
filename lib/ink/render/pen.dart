@@ -35,14 +35,25 @@ enum TipSize {
   final double scale;
 }
 
-/// Inks dark enough to read. No red and no green: the teacher writes in them.
+/// The inks, from dark to light; the last three are the light ones. No red,
+/// no green and no amber: the teacher writes in them. The names are stored.
 enum InkColor {
-  blueBlack('blue-black', Color(0xFF1F2E5A)),
   black('black', Color(0xFF16161A)),
+  midnight('midnight', Color(0xFF0F2F38)),
+  blueBlack('blue-black', Color(0xFF1F2E5A)),
+  indigo('indigo', Color(0xFF2B2A6B)),
+  aubergine('aubergine', Color(0xFF3D1F3F)),
   sepia('sepia', Color(0xFF5A3A22)),
   teal('teal', Color(0xFF0E5563)),
   violet('violet', Color(0xFF4B2A7B)),
-  plum('plum', Color(0xFF6A1F4A));
+  plum('plum', Color(0xFF6A1F4A)),
+  slate('slate', Color(0xFF4F5F85)),
+  turquoise('turquoise', Color(0xFF1E8A9A)),
+  lilac('lilac', Color(0xFF7A5BC0)),
+  rose('rose', Color(0xFFA04474)),
+  mint('mint', Color(0xFF45B39A)),
+  sky('sky', Color(0xFF5AA8DC)),
+  blossom('blossom', Color(0xFFE07FB0));
 
   const InkColor(this.label, this.color);
 

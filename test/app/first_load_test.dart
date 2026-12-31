@@ -52,9 +52,12 @@ void main() {
       expect(find.textContaining('mother'), findsWidgets, reason: 'its meaning is the prompt');
       expect(find.byKey(const Key('practice-next')), findsNothing);
       expect(find.text('ма__'), findsOneWidget, reason: 'its first letters, under the hand');
-      expect(tester.widget<WritingCanvas>(find.byType(WritingCanvas)).traceGlyph, isNull);
       await tester.tap(find.byKey(const Key('practice-hint')));
       await tester.pump();
+      expect(p.hint.step, learning.HintStep.fadeIn);
+      await tester.tap(find.byKey(const Key('ink-reset')));
+      await tester.pump();
+      expect((p.hint.step, p.hint.model), (learning.HintStep.blank, 0));
       expect(p.plannerCard!.itemId, mama.item.id);
       expect(p.done, 0);
       expect(tester.takeException(), isNull);
