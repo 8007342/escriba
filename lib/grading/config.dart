@@ -9,6 +9,7 @@ class Stage0Thresholds {
     this.minCoverage = 0.65,
     this.maxExtraInk = 0.3,
     this.confusableMargin = 0,
+    this.marginAspect = 0,
     this.indistinctChamfer = 0.8,
     this.chamferScale = 6,
     this.tolerance = 3,
@@ -43,6 +44,11 @@ class Stage0Thresholds {
   /// natural variation of each other, so the default rejects only when the
   /// confusable is the better fit.
   final double confusableMargin;
+
+  /// Width over height from which a target gets [confusableMargin]. Narrow
+  /// letters (ו ז ן) have so little shape that it lets their look-alikes in.
+  /// Not in words, where it costs many right ones and stops few wrong ones.
+  final double marginAspect;
 
   /// Shape comparison size: a reference whose skeleton is smaller than this
   /// (grid pixels, larger side) is compared enlarged to it (at most 2×), so
@@ -112,6 +118,7 @@ class Stage0Thresholds {
     double? minCoverage,
     double? maxExtraInk,
     double? confusableMargin,
+    double? marginAspect,
     double? tolerance,
     double? shapeSize,
     double? aspectFreedom,
@@ -125,6 +132,7 @@ class Stage0Thresholds {
     minCoverage: minCoverage ?? this.minCoverage,
     maxExtraInk: maxExtraInk ?? this.maxExtraInk,
     confusableMargin: confusableMargin ?? this.confusableMargin,
+    marginAspect: marginAspect ?? this.marginAspect,
     indistinctChamfer: indistinctChamfer,
     chamferScale: chamferScale,
     tolerance: tolerance ?? this.tolerance,
@@ -185,6 +193,7 @@ class GradingConfig {
       'hebr': Stage0Thresholds(
         fitToLines: true,
         confusableMargin: 0.03,
+        marginAspect: 0.75,
         slants: [-0.25, -0.15, -0.07, 0.07, 0.15, 0.25],
       ),
       'cyrl': Stage0Thresholds(wordWindowMatch: 0.66, wordWindowCoverage: 0.6),
@@ -210,4 +219,17 @@ class GradingConfig {
   final int maxFeedback;
 
   Stage0Thresholds stage0For(String? script) => stage0PerScript[script] ?? stage0;
+
+  /// This configuration for the letters of a word in [script].
+  GradingConfig forLettersOf(String script) {
+    final t = stage0For(script);
+    if (t.marginAspect == 0) return this;
+    return GradingConfig(
+      stage0: stage0,
+      stage0PerScript: {...stage0PerScript, script: t.copyWith(marginAspect: 0)},
+      strokeOrder: strokeOrder,
+      preferenceBlend: preferenceBlend,
+      maxFeedback: maxFeedback,
+    );
+  }
 }
