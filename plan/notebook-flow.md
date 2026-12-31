@@ -49,6 +49,9 @@ Written 2026-12-31. This is the source for the researchers and the designer. The
 - Pressed into the leather: the silhouette of an axolotl being carefully drawn by a fountain pen or another calligraphy pen.
 - When the content is ready the cover opens, in one seamless movement, onto the last open exercise: Mix, Letters, Words or Scribbles.
 
+### Paper lines
+- Some scripts are aligned on a baseline, others by the space of each character, and the paper's light blue lines confuse both. The blue lines become a hint lighter everywhere, and disappear inside the writing box and about 10% around it, so that only the box's own subtle guidelines are seen there. This must be in the next release.
+
 ### Bottom stickers
 - The palm also presses the stickers on the bottom edge. They move to the lower end of the right edge, as smaller tags (mirrored for a left hand).
 
