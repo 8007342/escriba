@@ -44,6 +44,22 @@ Written 2026-12-31. This is the source for the researchers and the designer. The
 - It counts toward progress and uses only letters and words already met. Languages: English, Spanish, French, Arabic, Japanese, Hebrew first, written fresh in each. The owner checks English, Spanish and French (native); every other language is beta, and the Settings page says so.
 - Drawings: SVG by hand, or local models (Qwen-Image, FLUX.2 klein; both Apache-2.0 and on this computer) traced to one-colour SVG.
 
+### Opening the app
+- No brown page and no "loading your data" square. The first thing seen is a closed leather notebook, aged by gentle, careful use, on the desk.
+- Pressed into the leather: the silhouette of an axolotl being carefully drawn by a fountain pen or another calligraphy pen.
+- When the content is ready the cover opens, in one seamless movement, onto the last open exercise: Mix, Letters, Words or Scribbles.
+
+### Bottom stickers
+- The palm also presses the stickers on the bottom edge. They move to the lower end of the right edge, as smaller tags (mirrored for a left hand).
+
+### Ink
+- The owner uses the wide pen all the time and loves how the ink flows and mixes: leave the strokes themselves alone.
+- Ink colours sit closer together, each drawn as a drop, with more of them: a few more contrasting dark ones and light ones at the two ends. The chosen ink stays highlighted as now.
+
+### Bling
+- The moment after the grey model and the red strokes are wiped, when only the learner's calligraphy is left, is the thing to celebrate. Skilled, careful writing gets shines, glows and sparkles here and there.
+- Every such effect follows exponential backoff, without exception.
+
 ### Sign in with Google
 - Optional. Progress is stored in the learner's own Google account storage; the project keeps no data and runs no server. First a draft button in Settings, "coming soon", and steps for the owner in `plan/`.
 
@@ -51,7 +67,7 @@ Written 2026-12-31. This is the source for the researchers and the designer. The
 
 (a) controls, hint timing, ink wiping, Chinese and Hebrew strokes, pace and variety; (b) card themes, Roman letters and cursive; (c) flow and rewards; (d) Scribbles; (e) sign-in.
 
-Research, then one design pass (Fable) with mockups, which the owner approves before building. Each stage is tried on the iPad before it goes to `main`, which deploys.
+Research, then one design pass (Fable) written as OpenSpec changes, then building by agents, each in its own worktree. Changed by the owner on 2026-12-31: no approval of mockups and no release per stage. When everything is built and the checks pass, merge to `main` and push, which deploys; the owner then tests live on the iPad.
 
 ## Known defect: six letters forever
 
@@ -62,3 +78,11 @@ Research, then one design pass (Fable) with mockups, which the owner approves be
 - Every Chinese character taught today has strokes; so does every Chinese word. 38 Japanese words lack only the small kana ゃゅょャュョ. (An earlier count here, 89 of 167 missing, included radicals and examples that are never asked.) See `docs/research/cjk-hebrew-strokes/README.md`.
 - `_loadDemo` (`lib/app/practice_controller.dart`) passes no text for a word unless its script is `demoOnly`, so Chinese and kana words never show strokes.
 - First 13 Chinese cards: 一 二 三 十 人 大 口 日 月 木 水 火 山.
+
+## State (update this when work moves; a new session starts here)
+
+- Branch `work/notebook-flow`. Done and committed: the six-letters fix, the Settings notes and signature, research on strokes, sign-in and Scribbles.
+- Running on 2026-12-31: research on Latin and cursive (`docs/research/latin-recognition/`), research on flow, pace and rewards (`docs/research/flow-and-rewards/`), the cover art (`docs/research/cover-art/`), the design pass (OpenSpec changes named `nf-*`).
+- Next: builders for the `nf-*` changes, then the whole suite, then merge to `main` and push.
+- Defaults told to the owner and not objected to: button text "Keep my progress in Google Drive", draft only; Taiwan stroke order first in Traditional with the mainland one accepted; the MIT Hebrew data with its notice; in Scribbles only the missing word must have been met; beginners fill in missing letters; days, months and exam words join the packs; Scribbles use the hand being practised; pen drawings as in the samples.
+- For the owner, not blocking: final name, public support email, state of the Apple membership.
