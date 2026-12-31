@@ -32,8 +32,10 @@ void main() {
     });
   }
 
-  test('the defaults are the ones learners already have', () {
-    expect(Profile.defaults().toJson(), fixture('profile_defaults'));
+  test('the defaults are the ones learners already have, and the topics that came with Scribbles', () {
+    final had = fixture('profile_defaults');
+    final topics = [...had['interests']! as List, 'chemistry', 'physics', 'biology', 'countries', 'business', 'technology', 'money_shopping', 'art_books', 'holidays', 'sea'];
+    expect(Profile.defaults().toJson(), {...had, 'interests': topics});
   });
 
   test('unknown languages and tracks are kept and ignored', () async {

@@ -6,15 +6,18 @@ import 'package:flutter/services.dart';
 import 'assessment.dart';
 import 'completion.dart';
 import 'config.dart';
+import 'geometry/geometry.dart';
 import 'hands.dart';
 import 'highlight.dart';
 import 'input.dart';
+import 'latin_judge.dart';
 import 'neural_recognizer.dart';
 import 'pipeline.dart';
 import 'preference.dart';
 import 'ref_strokes.dart';
 import 'reference_mask.dart';
 import 'render/reference_renderer.dart';
+import 'stage0.dart';
 import 'style_profile.dart';
 
 /// Another hand of the script an attempt may have been written in.
@@ -37,7 +40,31 @@ class HandwritingGrader {
     ReferenceMaskRenderer? renderer,
     this.preference,
     this.neural,
-  }) : renderer = renderer ?? ReferenceMaskRenderer();
+    this.judgesLatin = LatinJudgeConfig.enabled,
+    AssetBundle? bundle,
+  }) : renderer = renderer ?? ReferenceMaskRenderer(),
+       _bundle = bundle ?? rootBundle;
+
+  /// Single Latin letters are judged against real people's letters.
+  final bool judgesLatin;
+  final AssetBundle _bundle;
+  Future<LatinJudge?>? _latin;
+
+  /// The judge for [glyph], loaded with the first Latin letter (null: another
+  /// script, a letter it does not know, or its letters cannot be read; the
+  /// next letter tries again).
+  Future<LatinJudge?> _latinFor(String glyph, String? script) async {
+    if (!judgesLatin || script != 'latn') return null;
+    final judge = await (_latin ??= () async {
+      try {
+        return LatinJudge.parse(await _bundle.load(LatinJudgeConfig.asset));
+      } catch (_) {
+        return null;
+      }
+    }());
+    if (judge == null) _latin = null;
+    return judge != null && judge.knows(glyph) ? judge : null;
+  }
 
   /// Stored with every assessment.
   static const String version = kGraderVersion;
@@ -84,6 +111,15 @@ class HandwritingGrader {
       for (final c in competitors)
         if (c != glyph && !confusables.contains(c)) renderer.render(c, style, frame, styleKey: styleKey),
     ]);
+    final latin = await _latinFor(glyph, profile?.script);
+    final forms = latin == null
+        ? const <String, ReferenceMask>{}
+        : {
+            for (final MapEntry(key: id, value: family) in LatinJudgeConfig.forms.entries)
+              if (family != style.fontFamily)
+                id: await renderer.render(glyph, TextStyle(fontFamily: family, fontSize: style.fontSize), frame, styleKey: id),
+            for (final hand in otherHands) hand.id: await renderer.render(glyph, hand.style, frame, styleKey: hand.id),
+          };
     final base = GradingPipeline(config: config).run(
       strokes: strokes,
       frame: frame,
@@ -93,14 +129,25 @@ class HandwritingGrader {
       profile: profile,
       reference: reference,
       preference: preference ?? this.preference,
+      latin: latin,
+      forms: [...forms.values],
     );
+    if (latin != null && base.legible) {
+      return base.copyWith(otherHand: _writtenIn(base, strokes, frame, target, forms, otherHands));
+    }
 
     // The right letter in another hand of the script is right: judged against
     // the hand it was written in.
     if (!base.legible && !base.feedbackKeys.contains(FeedbackKeys.tooLittleInk)) {
-      for (final hand in otherHands) {
+      // The judge learnt from people who mostly print: it may not know a
+      // letter of the cursive that is taught, asked for here or not.
+      final shown = latin != null && LatinJudgeConfig.taught(styleKey) ? OtherHand(styleKey!, style) : null;
+      for (final hand in [?shown, ...otherHands]) {
         final there = await _rightIn(hand, strokes, frame, glyph, [...confs, ...comps], competitors, profile);
-        if (there != null) return there.copyWith(otherHand: hand.id);
+        if (there == null) continue;
+        // One it reads as another letter is right only as a copy of a model.
+        if (latin != null && base.confusedWith != null && there.scores.match < LatinJudgeConfig.copied) continue;
+        return hand == shown ? there : there.copyWith(otherHand: hand.id);
       }
     }
 
@@ -139,6 +186,30 @@ class HandwritingGrader {
       );
     }
     return base;
+  }
+
+  /// The one of [otherHands] a right Latin letter was written in: it does not
+  /// fit the [target], and of the [forms] it fits that hand's best (null: the
+  /// hand asked for, or a shape of the learner's own).
+  String? _writtenIn(
+    Assessment a,
+    List<GradingStroke> strokes,
+    GradingFrame frame,
+    ReferenceMask target,
+    Map<String, ReferenceMask> forms,
+    List<OtherHand> otherHands,
+  ) {
+    if (a.ownShape || otherHands.isEmpty) return null;
+    Assessment fit(ReferenceMask m) => Stage0Verifier(config).assess(strokes, frame, m, const [], script: 'latn');
+    if (fit(target).legible) return null;
+    for (final MapEntry(key: id, value: mask) in forms.entries) {
+      final there = fit(mask);
+      if (!there.legible || there.scores.match < a.scores.match) continue;
+      // Every print model is the print hand.
+      final print = LatinJudgeConfig.forms.containsKey(id);
+      return otherHands.where((h) => h.id == id || print && LatinJudgeConfig.forms.containsKey(h.id)).firstOrNull?.id;
+    }
+    return null;
   }
 
   /// The answer when [strokes] clearly are [glyph] in [hand]: legible there, and a
@@ -201,7 +272,17 @@ class HandwritingGrader {
       for (final c in confusables)
         if (c != glyph) renderer.render(c, style, frame, styleKey: styleKey),
     ]);
-    return estimator.glyph(strokes: strokes, frame: frame, target: target, confusables: confs, script: script);
+    final e = estimator.glyph(strokes: strokes, frame: frame, target: target, confusables: confs, script: script);
+    if (e.completeness == Completeness.complete || e.missing.contains(MissingKeys.dots)) return e;
+    if (strokes.every((s) => s.points.isEmpty)) return e;
+    // A finished letter in a shape of the learner's own: the model finds
+    // parts missing or too many, the letters of other people do not.
+    final latin = await _latinFor(glyph, script);
+    final v = latin?.judge(
+      [for (final s in strokes) [for (final p in s.points) P2(p.x, p.y)]],
+      glyph,
+    );
+    return v != null && v.right && v.looksLike == null ? const CompletionEstimate(Completeness.complete) : e;
   }
 
   /// Pre-renders references (call while a card animates in).

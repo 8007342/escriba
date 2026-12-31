@@ -16,6 +16,7 @@ export 'placement.dart';
 export 'director.dart';
 export 'practice_focus.dart';
 export 'proficiency.dart';
+export 'reward_backoff.dart';
 export 'scheduling.dart' hide cardFromJson, cardToJson;
 export 'session_planner.dart';
 export 'stats.dart';

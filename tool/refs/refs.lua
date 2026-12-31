@@ -14,6 +14,8 @@
 --   * KanjiVG r20250816 (CC BY-SA 3.0, Ulrich Apel and contributors): SVG
 --     stroke paths in a 109² box, y down. Starter kanji and all kana items
 --     (basic, dakuten/handakuten, small, and composed yōon) from hira.json + kana.json.
+--   * AnimCJK graphicsZhHant.txt (Arphic Public License): the Taiwan stroke order
+--     of the characters in TAIWAN below, in the same space as Make Me a Hanzi.
 --
 -- Output: assets/refs/<set>/<codepoint>.json
 --   {glyph, source, license, strokes:[{median:[[x,y],...]}], acceptedOrders:[]}
@@ -27,6 +29,25 @@ local HWD = "https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0.1/"
 local KVG_TAG = "r20250816"
 local KVG = "https://raw.githubusercontent.com/KanjiVG/kanjivg/" .. KVG_TAG .. "/"
 local MMAH = "https://raw.githubusercontent.com/skishore/makemeahanzi/bddc96d41bef78427ed0e034e9f7e31d71fd1b92/"
+
+local ACJK_COMMIT = "5bcfadee2ecdea8f87bea22fef6985017b116191"
+local ACJK = "https://raw.githubusercontent.com/parsimonhi/animCJK/" .. ACJK_COMMIT .. "/"
+
+-- Traditional characters Taiwan writes in another order than the mainland, and
+-- the mainland order as well, as 0-based indices into the Taiwan strokes.
+-- 花 differs too, but the app's model font draws its top the mainland way.
+local TAIWAN = {
+  { "我", { 0, 1, 2, 3, 4, 6, 5 } },
+  { "國", { 0, 1, 2, 3, 4, 5, 6, 7, 9, 8, 10 } },
+  { "學", { 4, 5, 6, 7, 0, 1, 2, 3, 8, 9, 10, 11, 12, 13, 14, 15 } },
+}
+
+-- The Arphic Public License (2a) asks every changed file to say how and when
+-- it was changed. Change the date together with the conversion.
+local MODIFIED = {
+  han = "2026-11-28, escriba: outlines dropped, medians re-scaled to a 0..1 box with y pointing down",
+  hant = "2026-12-31, escriba: outlines dropped, medians re-scaled to a 0..1 box with y pointing down, the mainland stroke order added as accepted",
+}
 
 local script_dir = arg[0]:gsub("[^/]+$", "")
 local repo = script_dir .. "../../"
@@ -48,6 +69,8 @@ local function urlenc(s) return (s:gsub("[^%w%-_.~]", function(c) return ("%%%02
 -- All kana items (basic, dakuten, small, yōon) from hira.json + kana.json.
 local function kana_set()
   local seen, out = {}, {}
+  -- Not items of their own, but a word needs them for their own cell (きょう).
+  for _, g in ipairs({ "ゃ", "ゅ", "ょ", "ャ", "ュ", "ョ" }) do seen[g] = true; out[#out + 1] = g end
   for _, f in ipairs({ "hira.json", "kana.json" }) do
     local d = json.decode(readf(content_dir .. f))
     for _, it in ipairs(d.items) do
@@ -98,7 +121,7 @@ local function fetch(dl)
       if f ~= "." and f ~= ".." then error("download dir must be new or empty: " .. dl) end
     end
   else assert(lfs.mkdir(dl)) end
-  for _, d in ipairs({ "han", "kvg", "lic" }) do lfs.mkdir(dl .. "/" .. d) end
+  for _, d in ipairs({ "han", "hant", "kvg", "lic" }) do lfs.mkdir(dl .. "/" .. d) end
   local missing = {}
   for _, ch in ipairs(han_set()) do
     if not curl(HWD .. urlenc(ch) .. ".json", dl .. "/han/" .. cphex(ch) .. ".json") then missing[#missing + 1] = "han:" .. ch end
@@ -110,6 +133,8 @@ local function fetch(dl)
     local name = ("%05x"):format(utf8.codepoint(ch))
     if not curl(KVG .. "kanji/" .. name .. ".svg", dl .. "/kvg/" .. name .. ".svg") then missing[#missing + 1] = "kvg:" .. ch end
   end
+  if not curl(ACJK .. "graphicsZhHant.txt", dl .. "/hant/graphicsZhHant.txt") then missing[#missing + 1] = "graphicsZhHant.txt" end
+  curl(ACJK .. "licenses/COPYING.txt", dl .. "/lic/ANIMCJK-COPYING")
   curl(MMAH .. "APL/english/ARPHICPL.TXT", dl .. "/lic/ARPHICPL.TXT")
   curl(MMAH .. "COPYING", dl .. "/lic/MMAH-COPYING")
   curl(KVG .. "COPYING", dl .. "/lic/KANJIVG-COPYING")
@@ -217,12 +242,13 @@ local function build(dl, out)
   out = out or (repo .. "assets/refs")
   lfs.mkdir(out:match("^(.*)/[^/]+/*$") or "."); lfs.mkdir(out)
   local report = {}
-  local function emit(set, ch, source, license, strokes)
+  local function emit(set, ch, source, license, strokes, orders)
     lfs.mkdir(out .. "/" .. set)
-    local doc = { glyph = ch, source = source, license = license, strokes = json.array(strokes), acceptedOrders = json.array({}) }
+    local doc = { glyph = ch, source = source, license = license, modified = MODIFIED[set],
+      strokes = json.array(strokes), acceptedOrders = json.array(orders or {}) }
     writef(out .. "/" .. set .. "/" .. cphex(ch) .. ".json", json.encode(doc) .. "\n")
   end
-  local index = { han = {}, kanji = {}, kana = {} }
+  local index = { han = {}, hant = {}, kanji = {}, kana = {} }
   local missing = {}
   -- Han (MMAH via hanzi-writer-data)
   for _, ch in ipairs(han_set()) do
@@ -236,6 +262,24 @@ local function build(dl, out)
       emit("han", ch, "Make Me a Hanzi (hanzi-writer-data 2.0.1)", "Arphic Public License", strokes)
       index.han[#index.han + 1] = ch
     else missing[#missing + 1] = "han " .. ch end
+  end
+  -- Taiwan order (AnimCJK): one JSON object a line.
+  local taiwan = {}
+  for line in io.lines(dl .. "/hant/graphicsZhHant.txt") do
+    local ch = line:match('^{"character":"([^"]+)"')
+    if ch then taiwan[ch] = line end
+  end
+  for _, t in ipairs(TAIWAN) do
+    local ch, order = t[1], t[2]
+    if taiwan[ch] then
+      local strokes = {}
+      for _, m in ipairs(json.decode(taiwan[ch]).medians) do
+        strokes[#strokes + 1] = norm_stroke(m, function(x, y) return x / 1024, (900 - y) / 1024 end)
+      end
+      assert(#strokes == #order, ch)
+      emit("hant", ch, "AnimCJK graphicsZhHant.txt (" .. ACJK_COMMIT:sub(1, 8) .. "), Taiwan order", "Arphic Public License", strokes, { json.array(order) })
+      index.hant[#index.hant + 1] = ch
+    else missing[#missing + 1] = "hant " .. ch end
   end
   -- Parse KanjiVG SVG strokes (normalised 0..1) for a single codepoint.
   local function kvg_strokes(ch)
@@ -304,6 +348,15 @@ local function build(dl, out)
   copy(dl .. "/lic/MMAH-COPYING", out .. "/han/MMAH-COPYING.txt")
   copy(dl .. "/lic/KANJIVG-COPYING", out .. "/kanji/KANJIVG-COPYING.txt")
   copy(dl .. "/lic/KANJIVG-COPYING", out .. "/kana/KANJIVG-COPYING.txt")
+  copy(dl .. "/lic/ARPHICPL.TXT", out .. "/hant/ARPHICPL.TXT")
+  copy(dl .. "/lic/ANIMCJK-COPYING", out .. "/hant/ANIMCJK-COPYING.txt")
+  writef(out .. "/hant/NOTICE.txt", table.concat({
+    "Stroke medians in this directory are derived from AnimCJK graphicsZhHant.txt",
+    "(https://github.com/parsimonhi/animCJK, commit " .. ACJK_COMMIT:sub(1, 8) .. "),",
+    "distributed under the Arphic Public License (ARPHICPL.TXT in this directory;",
+    "ANIMCJK-COPYING.txt is the upstream notice).",
+    "Modification: " .. MODIFIED.hant .. ".",
+    "These files are data shipped alongside escriba, not part of its GPL-3.0 code.", "" }, "\n"))
   writef(out .. "/han/NOTICE.txt", table.concat({
     "Stroke medians in this directory are derived from Make Me a Hanzi graphics.txt",
     "(https://github.com/skishore/makemeahanzi), as packaged by hanzi-writer-data 2.0.1",

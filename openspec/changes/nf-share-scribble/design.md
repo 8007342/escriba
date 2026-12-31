@@ -67,7 +67,7 @@ Not confirmed by documentation: how sharing behaves in the app installed on an i
 
 - `https://github.com/8007342/escriba`, opened with `openInNewTab`, beside the version line in `Signature`.
 - Art: "Tillandsias GitHub App.png" from the owner's `8007342/macron.dev` (`assets/`), 1254×1254 on a white square. Cut to its circle with a transparent outside, 96×96 WebP under 8 KB; note the source in `SOURCES.txt`.
-- Drawn one text line high. The link above it already has a tall tap area that covers the version line, so that area shrinks to its own rule and the icon gets 44×44 without overlapping it. The row of version and icon is centred as one. Spoken label: "Escriba on GitHub, opens in a new tab".
+- Drawn one text line high. The link above it already has a tall tap area that covers the version line, so that area reaches up over the flourish instead of down, still 44 px high, and the icon gets 44×44 below it. The version moves to a rule of its own; where the rules are too close for both areas (small screens held sideways), one more rule is added. The row of version and icon is centred as one. Spoken label: "Escriba on GitHub, opens in a new tab".
 
 ## D6. Checks
 

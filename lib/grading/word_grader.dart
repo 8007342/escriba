@@ -20,8 +20,9 @@ import 'word_cells.dart';
 import 'word_letters.dart';
 import 'word_shape.dart';
 
-/// Finds a character's reference strokes for a grading script (null: none).
-typedef CellReferenceFinder = Future<RefGlyph?> Function(String script, String glyph);
+/// Finds a character's reference strokes for a track, or a grading script
+/// where the track is not known (null: none).
+typedef CellReferenceFinder = Future<RefGlyph?> Function(String track, String glyph);
 
 /// Finds the characters easily taken for another one of a grading script.
 typedef LookalikeFinder = List<String> Function(String script, String glyph);
@@ -65,6 +66,12 @@ class WordGrader {
   List<String> _alike(String script, String? styleKey, String letter) =>
       handGrading[styleKey]?.lookalikesOf(letter) ?? lookalikes?.call(script, letter) ?? const [];
 
+  /// How well every stretch of a joined Latin word must fit to be right.
+  /// Measured on 396 right and 1980 wrong joined words: 89% and 3% pass
+  /// (at 0.68: 97% and 9%), the live print judge passed 12% and 4%
+  /// (`nf-pace-and-hands` D7).
+  static const _joinedClear = 0.78;
+
   static bool isCellWord(String? script) => cellScripts.contains(script);
 
   static List<String> _characters(String word) => [
@@ -74,9 +81,11 @@ class WordGrader {
 
   static bool _isRtl(String word) => word.runes.any((r) => r >= 0x0590 && r <= 0x08FF);
 
+  /// Grades [word].
   ///
   /// [track]: the track practised, where [script] is only the grading key
-  /// ('hani' for both Han tracks). Not used yet: `nf-strokes`.
+  /// ('hani' for both Han tracks). It decides whose stroke order counts;
+  /// [script] decides the thresholds.
   Future<Assessment> grade({
     required List<GradingStroke> strokes,
     required GradingFrame frame,
@@ -86,9 +95,32 @@ class WordGrader {
     String? script,
     String? track,
     bool? rtl,
-  }) => isCellWord(script)
-      ? _gradeCells(strokes, frame, word, style, styleKey, script!)
-      : _gradeLine(strokes, frame, word, style, styleKey, script, rtl ?? _isRtl(word));
+  }) async {
+    if (isCellWord(script)) return _gradeCells(strokes, frame, word, style, styleKey, script!, track);
+    return _gradeLine(strokes, frame, word, style, styleKey, script, rtl ?? _isRtl(word));
+  }
+
+  /// Whether letters of the Latin [word] are joined: some stroke is much wider
+  /// than the widest letter as the model draws it, or somewhat wider while
+  /// there are fewer strokes than letters (`nf-latin-words` D3).
+  Future<bool> _isJoined(List<GradingStroke> strokes, String word, WordReference model, TextStyle style, String? styleKey) async {
+    final letters = lettersOf(word);
+    final all = Bounds.of([for (final s in strokes) for (final p in s.points) P2(p.x, p.y)]);
+    if (letters.length < 2 || all == null || all.height <= 0) return false;
+    final box = letterFrame(0, 0, 100);
+    var widest = 0.0;
+    for (final l in letters) {
+      final b = (await renderer.render(l, style, box, styleKey: styleKey)).skeletonBounds;
+      if (b != null) widest = math.max(widest, b.width / kGridSize * box.box.width);
+    }
+    final height = (model.bounds?.height ?? 0) / kWordEm * box.unit;
+    if (height <= 0) return false;
+    final letter = math.max(widest * all.height / height, 1e-6), wide = strokes.length < letters.length ? 1.7 : 2.2;
+    return strokes.any((s) {
+      final b = Bounds.of([for (final p in s.points) P2(p.x, p.y)]);
+      return b != null && b.width > wide * letter;
+    });
+  }
 
   /// Completion estimate after a pen-up, from the same evidence as [grade].
   Future<CompletionEstimate> estimate({
@@ -102,14 +134,14 @@ class WordGrader {
   }) async {
     if (strokes.every((s) => s.points.isEmpty)) return CompletionEstimate.empty;
     return isCellWord(script)
-        ? _estimateCells(strokes, frame, word, style, styleKey, script!)
+        ? _estimateCells(strokes, frame, word, style, styleKey, script!, track)
         : _estimateLine(strokes, frame, word, style, styleKey, script);
   }
 
   // ------------------------------------------------------------ cells
 
-  Future<List<RefGlyph?>> _references(String script, List<String> chars) async =>
-      [for (final c in chars) await references?.call(script, c)];
+  Future<List<RefGlyph?>> _references(String track, List<String> chars) async =>
+      [for (final c in chars) await references?.call(track, c)];
 
   Future<Assessment> _gradeCells(
     List<GradingStroke> strokes,
@@ -118,10 +150,11 @@ class WordGrader {
     TextStyle style,
     String? styleKey,
     String script,
+    String? track,
   ) async {
     final chars = _characters(word);
     final frames = cellFrames(frame, chars.length);
-    final refs = await _references(script, chars);
+    final refs = await _references(track ?? script, chars);
     final targets = [
       for (final (i, c) in chars.indexed) await renderer.render(c, style, frames[i], styleKey: styleKey),
     ];
@@ -214,10 +247,11 @@ class WordGrader {
     TextStyle style,
     String? styleKey,
     String script,
+    String? track,
   ) async {
     final chars = _characters(word);
     final frames = cellFrames(frame, chars.length);
-    final refs = await _references(script, chars);
+    final refs = await _references(track ?? script, chars);
     final estimator = CompletionEstimator(config: config);
     const incomplete = CompletionEstimate(Completeness.incomplete, missing: {MissingKeys.strokes});
     CompletionEstimate best = incomplete;
@@ -436,6 +470,18 @@ class WordGrader {
       iou: 0,
       match: match,
     );
+    // Joined up, one wrong Latin letter hides well: a word with a doubtful
+    // stretch is neither right nor wrong, the learner compares it.
+    if (passes && script == 'latn' && cmp.worst < _joinedClear &&
+        (handGrading[styleKey]?.joined ?? false || await _isJoined(strokes, word, ref, style, styleKey))) {
+      return Assessment(
+        legible: false,
+        scores: scores(cmp.match),
+        feedbackKeys: const [],
+        highlight: InkHighlight(model: cmp.modelOnInk),
+        judge: Assessment.eye,
+      );
+    }
     if (passes) {
       return Assessment(
         legible: true,

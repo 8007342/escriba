@@ -64,10 +64,16 @@ flutter:
     - assets/refs/deva/
     - assets/refs/grek/
     - assets/models/
+    # nf-share-scribble: the GitHub icon
+    - assets/icons/
     # nf-strokes: stroke data (refs/hant, refs/hebr)
+    - assets/refs/hant/
+    - assets/refs/hebr/
     # nf-latin-letters: grading templates
+    - assets/grading/
     # nf-opening: the cover
     # nf-scribbles: sentences, templates and art
+    - assets/scribbles/
     # nf-pace-and-hands: Latin cursive fonts loaded on demand
     - assets/fonts/script/PlaywriteUSModern-Regular.ttf
     - assets/fonts/script/PlaywriteES-Regular.ttf

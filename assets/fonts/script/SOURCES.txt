@@ -30,8 +30,9 @@ The three Playwrite hands: lua tool/fonts/playwrite.lua <empty dir> (fetches, in
 
 One font only: tool/fonts/subset_one.sh <dir> NotoSans ... (fetches fonttools through uv).
 
-Sizes (bytes) at the time of writing: NotoSans 231180, Amiri 138640, LXGWWenKai 398120,
-LXGWWenKaiTC 461016, KleeOne 493600, NotoSansHebrew 35276, NotoSansDevanagari 152636,
-GowunDodum 174260 (Hebrew and Korean rebuilt 2026-12-28 for new words).
+Sizes (bytes) at the time of writing: NotoSans 234896, Amiri 146324, LXGWWenKai 572632,
+LXGWWenKaiTC 541928, KleeOne 561764, NotoSansHebrew 35276, NotoSansDevanagari 152636,
+GowunDodum 185504 (Amiri, the Chinese, Japanese and Korean fonts rebuilt 2026-12-31 for
+the praise notes of assets/content/praise.json).
 The Hangul stroke references (assets/refs/hangul) are fitted to GowunDodum's outlines by
 tool/refs/hangul.lua (ttx dump of the subset font); rerun it after re-subsetting.

@@ -93,6 +93,14 @@ class Hand {
     return p;
   }
 
+  /// A tilde ~ inside [r].
+  Path tilde(Rect r) {
+    final y = r.center.dy;
+    return Path()
+      ..moveTo(r.left + j(1), y + r.height * 0.16)
+      ..cubicTo(r.left + r.width * 0.28, y - r.height * 0.42, r.left + r.width * 0.62, y + r.height * 0.40, r.right + j(1), y - r.height * 0.16);
+  }
+
   /// A cross ✗ inside [r].
   Path cross(Rect r) {
     final p = Path();

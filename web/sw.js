@@ -84,6 +84,11 @@ function fill(loaded) {
     const res = await fetch(LIST, { cache: 'no-cache' });
     if (!keepable(res) || isPage(res)) return;
     const list = await res.json();
+    // Files of one language: only those the app has asked for already.
+    for (const files of Object.values(list.lang || {})) {
+      for (const p of Object.keys(files)) if (await cache.match(new URL(p, scope).href)) list[p] = files[p];
+    }
+    delete list.lang;
     const old = await cache.match(LIST);
     const had = old ? await old.json() : {};
     const done = {};

@@ -711,6 +711,7 @@ class InkHighlightView {
     this.modelGlyph,
     this.modelTransform,
     this.showErrors = true,
+    this.ownShape = false,
   });
 
   /// Learner ink far from the model: a neon pink highlighter swash over it.
@@ -737,6 +738,10 @@ class InkHighlightView {
   /// Highlight the errors (not-legible attempts); else only the model.
   final bool showErrors;
 
+  /// A right letter unlike the model: the model is laid over it only when the
+  /// learner asks.
+  final bool ownShape;
+
   bool get hasErrors => showErrors && (extra.isNotEmpty || missing.isNotEmpty || strokes.isNotEmpty);
   bool get hasModel => modelGlyph != null && modelTransform != null || model.isNotEmpty;
 }
@@ -756,6 +761,7 @@ class AttemptFeedbackView {
     this.highlight,
     this.spokenGloss,
     this.untidy = false,
+    this.compare = false,
   }) : verdictTone = verdictTone ?? (legible ? FeedbackTone.good : FeedbackTone.problem),
        paceTone = paceTone ?? FeedbackTone.good;
 
@@ -791,6 +797,9 @@ class AttemptFeedbackView {
   /// legible single-letter completion (e.g. `بيت · bayt · house`).
   final String? spokenGloss;
 
+  /// No verdict: the learner compares the ink with the model laid over it.
+  final bool compare;
+
   AttemptFeedbackView withHighlight(InkHighlightView? h) => AttemptFeedbackView(
     legible: legible,
     hints: hints,
@@ -801,6 +810,7 @@ class AttemptFeedbackView {
     highlight: h,
     untidy: untidy,
     spokenGloss: spokenGloss,
+    compare: compare,
   );
 
   AttemptFeedbackView withSpokenGloss(String? gloss) => AttemptFeedbackView(
@@ -813,10 +823,12 @@ class AttemptFeedbackView {
     highlight: highlight,
     spokenGloss: gloss,
     untidy: untidy,
+    compare: compare,
   );
 
   /// The verdict word in the verdict's tone.
   String get verdictWord => switch (verdictTone) {
+    _ when compare => 'compare it with the model',
     FeedbackTone.excellent => 'excellent!',
     _ when legible => 'good!',
     FeedbackTone.maybe => 'almost',
@@ -896,7 +908,8 @@ class StrokeHintView {
 class StrokeDemoView {
   const StrokeDemoView({required this.glyph, required this.strokes, this.cellSpace = false, this.beta = false, this.charStarts = const []});
 
-  /// Index of each character's first stroke (empty: not known; `nf-strokes`).
+  /// Index of each character's first stroke (`[0]` for a letter; empty: not
+  /// known, read as one character).
   final List<int> charStarts;
 
   /// The order of the strokes rests on thin evidence.
@@ -1006,10 +1019,6 @@ abstract interface class PracticeViewModel implements Listenable {
   /// "Not now": another card; this item stays away for the session.
   void notNow();
 
-  /// How long a hidden letter waits for the pen before its model fades in:
-  /// it follows how long this learner usually needs to start.
-  Duration get hintAfter;
-
   /// Whether a tap on the hand tag asks this card in the other hand.
   bool get canSwitchHand;
 
@@ -1019,9 +1028,6 @@ abstract interface class PracticeViewModel implements Listenable {
 
   /// On a card to read: "I can't read it". Shows the answer.
   void cannotRead();
-
-  /// A revealed model cannot count as unaided recall.
-  void markModelRevealed();
 
   /// Reveals the known-script hint for the current card.
   void revealHint();
@@ -1178,8 +1184,11 @@ abstract interface class LanguagesViewModel implements Listenable {
   /// The table "I understand | Language | I'm learning", in a fixed order.
   List<LanguageRow> get rows;
 
-  /// Topic domains (generic and hobby).
+  /// Topic domains (generic and hobby) that a language being learned has.
   List<InterestOption> get interests;
+
+  /// Which topics exist so far in some languages only (null: none).
+  String? get topicsNote;
 
   /// Explanations come in the languages understood. One always stays ticked.
   void setUnderstood(String tag, bool on);

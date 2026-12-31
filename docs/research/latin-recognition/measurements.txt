@@ -157,3 +157,13 @@ cursive 90 read exactly 8%
   asked word within 3 nats of the best one-letter change: right accepted 96% look-alike 4% random 2%
   asked word within 5 nats of the best one-letter change: right accepted 100% look-alike 17% random 14%
 {'cursive': 76}
+
+== As built (nf-latin-letters): limits chosen on the 40 template writers, tested on the 20 held out (test/grading/real_ink_test.dart)
+before: stage 0, Noto Sans                           right rejected  67.1% (n=1040)  wrong accepted  1.00% (n=26000)
+now: elastic, 40 other writers                       right rejected   4.9% (n=1040)  wrong accepted  0.91% (n=26000)
+   k 18, b 10, n 10, q 10, a 8, d 8, j 8, r 8, t 8, x 8, z 8, g 5, s 5, u 5, h 3, l 3, o 3, p 3, y 3, c 0, e 0, f 0, i 0, m 0, v 0, w 0
+strokes shuffled and turned round                    right rejected   7.1% (n=1040)  wrong accepted  1.22% (n=26000)
+á é í ó ú ü ñ as written                             right rejected   5.7% (n=280)   wrong accepted  0.68% (n=11828)
+à è â ê ç ... put together from their ink            right rejected   4.7% (n=359)   wrong accepted  1.22% (n=18558)
+scribbles accepted 0.00% (n=7800)
+other scripts: 3,152 graded attempts in 11 scripts, assessments and estimates identical to 0a9a26d byte for byte

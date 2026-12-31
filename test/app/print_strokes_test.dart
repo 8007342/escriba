@@ -62,6 +62,8 @@ class _Spy extends FakeGrader {
   }
 }
 
+const _hebr = 'א ב ג ד ה ו ז ח ט י כ ך ל מ ם נ ן ס ע פ ף צ ץ ק ר ש ת';
+
 void main() {
   final refs = <String, Map<String, RefGlyph>>{};
   setUpAll(() async {
@@ -69,13 +71,13 @@ void main() {
     await loadScriptFonts();
     installScriptFonts();
     await testCatalog();
-    for (final (set, letters) in [('latn', _latn), ('cyrl', _cyrl), ('grek', _grek), ('deva', _deva)]) {
+    for (final (set, letters) in [('latn', _latn), ('cyrl', _cyrl), ('grek', _grek), ('deva', _deva), ('hebr', _hebr)]) {
       refs[set] = loadRefs(letters.split(' ').where((g) => g.isNotEmpty).toList(), set: set);
     }
   });
 
   test('print strokes are shown, never judged', () async {
-    for (final id in ['latn', 'cyrl', 'deva']) {
+    for (final id in ['latn', 'cyrl', 'deva', 'hebr']) {
       expect(ScriptInfo.of(id).refSets, [id]);
       expect(ScriptInfo.of(id).demoOnly, isTrue, reason: id);
       expect(ScriptInfo.refSetsForGrading(id), isEmpty, reason: id);
@@ -91,12 +93,13 @@ void main() {
       ('cyrl', _cyrl, 'latin-cyrillic'),
       ('grek', _grek, 'greek'),
       ('deva', _deva, 'hebrew-devanagari'),
+      ('hebr', _hebr, 'hebrew-devanagari'),
     ]) {
       final all = _json('docs/research/$file-stroke-order/ductus.json')['letters'];
       final ready = <String>{};
       for (final l in (all is Map ? [for (final e in all.entries) if ((e.key as String).startsWith(set)) e.value] : all as List)) {
         final forms = (l as Map)['forms'] as Map;
-        final f = (forms['print'] ?? forms['isolated']) as Map?;
+        final f = forms[switch (set) { 'deva' => 'isolated', 'hebr' => 'block', _ => 'print' }] as Map?;
         // A letter the sources settle is ready; one shown on weaker
         // evidence says so.
         final weak = f?['demo_evidence'];
@@ -123,7 +126,8 @@ void main() {
       expect(shown, letters.split(' ').where((g) => g.isNotEmpty).toSet());
       expect(shown, ready.difference(held.keys.toSet()), reason: set);
       final files = Directory('assets/refs/$set').listSync().length;
-      expect(files, shown.length + 1, reason: '$set: no stray files');
+      // Its index, and the notice of an MIT source.
+      expect(files, shown.length + (set == 'hebr' ? 2 : 1), reason: '$set: no stray files');
     }
   });
 
@@ -254,7 +258,7 @@ void main() {
     isReview: false,
   );
 
-  const button = Key('practice-demo');
+  // The strokes are there for the eye to show; the page starts none.
   const page = Size(1180, 820);
 
   // Every Latin and Russian letter has a demo now; Devanagari still has letters without.
@@ -277,7 +281,6 @@ void main() {
         p.present(card(script, unready, id(unready)));
         await tester.pump(const Duration(milliseconds: 100));
         expect(p.demo, isNull);
-        expect(find.byKey(button), findsNothing);
         await tester.pump(const Duration(seconds: 1));
         expect(find.byType(StrokeOrderDemo), findsNothing);
       }
@@ -285,14 +288,12 @@ void main() {
       p.present(card(script, ready, id(ready)));
       await tester.pump(const Duration(milliseconds: 100));
       expect(p.demo, isNotNull);
-      expect(find.byKey(button), findsOneWidget);
       final slot = find.byKey(const Key('slot-target'));
       LessonFrame? frame() =>
           tester.widget<WritingCanvas>(find.descendant(of: slot, matching: find.byType(WritingCanvas))).frame;
       final (before, at) = (frame()!, tester.getRect(slot));
-      await tester.tap(find.byKey(button));
+      await tester.tap(find.byKey(const Key('practice-hint')));
       await tester.pump(const Duration(milliseconds: 300));
-      expect(find.byType(StrokeOrderDemo), findsOneWidget);
       expect(tester.getRect(slot), at, reason: 'the box stays where it is');
       expect(
         (frame()!.left, frame()!.top, frame()!.width, frame()!.unit, frame()!.baselineY),
@@ -315,7 +316,7 @@ void main() {
       p.present(card(script, ready, id(ready), hand: second ? otherHand : null));
       await tester.pump(const Duration(milliseconds: 100));
       expect(p.demo, isNull);
-      expect(find.byKey(button), findsNothing);
+      expect(find.byType(StrokeOrderDemo), findsNothing);
       await tester.pump(const Duration(seconds: 1));
     });
   }

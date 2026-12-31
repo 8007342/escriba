@@ -863,6 +863,17 @@ class SessionPlanner {
     _answered = true;
   }
 
+  /// The open card's word was written in a way nothing can check yet: no pass
+  /// and no failure. It is not asked again in this session, and its state and
+  /// schedule stay as they are.
+  void comparedByEye() {
+    final key = _issuedKeys.last;
+    _putOff.add(key);
+    _batch.remove(key);
+    if (_state(key) == null) _introduced.remove(key);
+    _answered = true;
+  }
+
   /// The recall of a claimed item.
   ItemState _recordClaim(LearningItem item, String key, AttemptOutcome o, AttemptRecord record) {
     final prior = _state(key);

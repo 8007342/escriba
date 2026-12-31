@@ -50,6 +50,48 @@ List<GradingStroke> wordInk(WordReference ref, GradingFrame frame, int seed, {bo
   ];
 }
 
+/// [strokes] without lifting the pen where they touch (closer than [reach]):
+/// the hand goes back over its ink to branch.
+List<GradingStroke> joinUp(List<GradingStroke> strokes, double reach) {
+  double left(GradingStroke s) => s.points.map((p) => p.x).reduce(math.min);
+  final rest = [...strokes]..sort((a, b) => left(a).compareTo(left(b)));
+  final out = <GradingStroke>[];
+  while (rest.isNotEmpty) {
+    final path = [...rest.removeAt(0).points];
+    while (true) {
+      (int, int, int)? touch;
+      var near = reach * reach;
+      for (final (i, s) in rest.indexed) {
+        for (final (j, p) in s.points.indexed) {
+          for (var k = path.length - 1; k >= 0; k--) {
+            final dx = p.x - path[k].x, dy = p.y - path[k].y;
+            if (dx * dx + dy * dy < near) {
+              near = dx * dx + dy * dy;
+              touch = (i, j, k);
+            }
+          }
+        }
+      }
+      if (touch == null) break;
+      final (i, j, k) = touch;
+      final line = rest.removeAt(i).points;
+      path.addAll(path.sublist(k).reversed.toList());
+      if (line.length - 1 - j < j) {
+        path
+          ..addAll(line.sublist(j))
+          ..addAll(line.reversed);
+      } else {
+        path
+          ..addAll(line.sublist(0, j + 1).reversed)
+          ..addAll(line);
+      }
+    }
+    var t = 0;
+    out.add(GradingStroke([for (final p in path) GPoint(p.x, p.y, tMicros: t += 8000)]));
+  }
+  return out;
+}
+
 /// The practice slot, model font and grader of a script's words.
 class WordBench {
   WordBench(this.catalog, this.script, {this.family, this.hand});
@@ -65,7 +107,7 @@ class WordBench {
 
   late final info = ScriptInfo.of(script);
   late final style = TextStyle(fontFamily: family ?? (script.startsWith('latn-') ? info.trackStyle : info.styles.first).fontFamily, height: 1.0);
-  late final grader = WordGrader(renderer: renderer, references: (_, g) async => loadRef(g, ScriptInfo.refSetsForGrading(info.gradingKey)),
+  late final grader = WordGrader(renderer: renderer, references: (t, g) async => loadRef(g, ScriptInfo.refSetsForGrading(t)),
       lookalikes: LookalikeIndex(catalog).of,
       neural: LocalNeuralRecognizer(
         readString: (p) => File(p).readAsString(),
@@ -93,7 +135,7 @@ class WordBench {
     final out = <GradingStroke>[];
     for (final (k, cell) in cellFrames(f, chars.length).indexed) {
       final v = Variant('hand', natural(seed * 10 + k));
-      final ref = loadRef(chars[k], ScriptInfo.refSetsForGrading(info.gradingKey));
+      final ref = loadRef(chars[k], ScriptInfo.refSetsForGrading(script));
       final em = GradingFrame(
         box: GRect.fromLTWH(cell.box.centerX - f.unit / 2, f.baselineY - 0.88 * f.unit, f.unit, f.unit),
         baselineY: f.baselineY,
@@ -150,10 +192,10 @@ class WordBench {
   }
 
   Future<Assessment> grade(List<GradingStroke> ink, String written, String target) => grader.grade(
-      strokes: ink, frame: frameOf(written), word: target, style: style, styleKey: hand, script: info.gradingKey);
+      strokes: ink, frame: frameOf(written), word: target, style: style, styleKey: hand, script: info.gradingKey, track: script);
 
   Future<CompletionEstimate> estimate(List<GradingStroke> ink, String word) => grader.estimate(
-      strokes: ink, frame: frameOf(word), word: word, style: style, styleKey: hand, script: info.gradingKey);
+      strokes: ink, frame: frameOf(word), word: word, style: style, styleKey: hand, script: info.gradingKey, track: script);
 }
 
 /// Correct words pass and wrong ones fail, over the app's own word list,

@@ -26,4 +26,4 @@ Words (`nf-latin-words`). Other scripts. A classifier trained by us. The iPad's 
 
 ## Impact
 
-New `lib/grading/elastic.dart`, `lib/grading/latin_judge.dart`, `assets/grading/latn-uji.bin` (about 170 KB) with its notice, `tool/uji/`, test data under `test/grading/data/uji/`. One call in `lib/grading/pipeline.dart`. The attributions page gains one entry.
+New `lib/grading/elastic.dart`, `lib/grading/latin_judge.dart`, `assets/grading/latn-uji.bin` (175 KB) with its notice, `tool/uji/`, test data under `test/grading/data/uji/`. One call in `lib/grading/pipeline.dart`. The attributions page gains one entry.

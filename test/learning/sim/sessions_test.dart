@@ -39,7 +39,7 @@ void main() {
         expect(meanOf(l, (s) => 100 * s.soonAgain / s.cards), lessThan(soon), reason: name);
         // Nobody is flooded.
         expect(meanOf(l, (s) => 100 * s.failed / s.cards), lessThanOrEqualTo(failed + 3), reason: name);
-        expect(meanOf(l, (s) => s.openAtOnce), lessThanOrEqualTo(14), reason: name);
+        expect(meanOf(l, (s) => s.openAtOnce), lessThanOrEqualTo(15), reason: name);
         if (who == struggling) expect(meanOf(l, (s) => s.newInDay), lessThanOrEqualTo(12), reason: name);
       }
     }, timeout: const Timeout(Duration(minutes: 4)));

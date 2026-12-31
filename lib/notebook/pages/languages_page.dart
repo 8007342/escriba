@@ -7,7 +7,6 @@ import '../../notebook_ui/notebook_ui.dart';
 import '../paper_painter.dart';
 import 'common.dart';
 import 'pages.dart';
-import 'practice_page.dart' show FitLine;
 
 /// The table "I understand | Language | I'm learning", and the interests
 /// list. The table's header stays in view while its rows scroll.
@@ -39,6 +38,7 @@ class LanguagesPage extends StatelessWidget {
     const Heading('Hobbies', highlight: NotebookPalette.lime),
     for (final o in vm.interests.where((i) => i.hobby)) _interest(o),
     const PencilLine('words and texts come from the topics you tick'),
+    if (vm.topicsNote case final note?) PencilLine(note),
   ];
 
   Widget _interest(InterestOption o) => CheckLine(

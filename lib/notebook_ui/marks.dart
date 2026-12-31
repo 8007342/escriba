@@ -558,13 +558,16 @@ class _BarPainter extends CustomPainter {
 /// excellent attempt) or ✗, drawn with an animated stroke in the pen of its
 /// [tone] (red mistake, amber maybe, green good, blue excellent).
 class PenMark extends StatefulWidget {
-  const PenMark({super.key, required this.correct, this.size = 40, this.untidy = false, FeedbackTone? tone})
+  const PenMark({super.key, required this.correct, this.size = 40, this.untidy = false, FeedbackTone? tone, this.open = false})
     : tone = tone ?? (correct ? FeedbackTone.good : FeedbackTone.problem);
 
   final bool correct;
 
   /// Neither right nor wrong: a wavy tick.
   final bool untidy;
+
+  /// Nothing to say of it, it is compared by eye: a pencil tilde.
+  final bool open;
   final double size;
   final FeedbackTone tone;
 
@@ -598,7 +601,7 @@ class _PenMarkState extends State<PenMark> with SingleTickerProviderStateMixin {
   Widget build(BuildContext context) {
     final star = widget.correct && widget.tone == FeedbackTone.excellent;
     return Semantics(
-      label: widget.untidy ? 'almost' : widget.correct ? (star ? 'excellent' : 'correct') : 'not yet',
+      label: widget.open ? 'compare it' : widget.untidy ? 'almost' : widget.correct ? (star ? 'excellent' : 'correct') : 'not yet',
       child: SizedBox.square(
         dimension: widget.size,
         child: AnimatedBuilder(
@@ -607,6 +610,7 @@ class _PenMarkState extends State<PenMark> with SingleTickerProviderStateMixin {
             painter: SketchPainter(
               build: (s) {
                 final r = (Offset.zero & s).deflate(s.width * 0.12);
+                if (widget.open) return Hand(24).tilde(r);
                 if (widget.untidy) return _wavyTick(r);
                 if (!widget.correct) return Hand(22).cross(r);
                 final p = Hand(21).tick(r);
@@ -616,10 +620,10 @@ class _PenMarkState extends State<PenMark> with SingleTickerProviderStateMixin {
                 }
                 return p;
               },
-              color: FeedbackInk.of(widget.tone),
+              color: widget.open ? NotebookPalette.pencil : FeedbackInk.of(widget.tone),
               width: 3,
               progress: _c.value,
-              repaintKey: (widget.correct, widget.untidy, widget.tone),
+              repaintKey: (widget.correct, widget.untidy, widget.tone, widget.open),
             ),
           ),
         ),

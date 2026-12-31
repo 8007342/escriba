@@ -20,7 +20,15 @@ import 'style_profile.dart';
 class QualityScorer {
   const QualityScorer();
 
-  QualityResult score(List<GradingStroke> strokes, GradingFrame frame, ReferenceMask ref, StyleProfile style) {
+  /// [ownShape]: the letter is right but unlike [ref], so its proportions and
+  /// slant cannot be measured against it and are left out.
+  QualityResult score(
+    List<GradingStroke> strokes,
+    GradingFrame frame,
+    ReferenceMask ref,
+    StyleProfile style, {
+    bool ownShape = false,
+  }) {
     final mapping = GridMapping(frame);
     final grid = mapping.strokes(strokes).where((s) => s.isNotEmpty).toList();
     final f = <String, double>{};
@@ -33,12 +41,14 @@ class QualityScorer {
       final sizeR = math.max(r.width, r.height) + sw;
       f[QualityFeature.size] = (math.max(a.width, a.height) + sw) / sizeR;
       s[QualityFeature.size] = gaussLog(f[QualityFeature.size]!, style.sizeSigma);
-      f[QualityFeature.aspect] = ((a.height + sw) / (a.width + sw)) / ((r.height + sw) / (r.width + sw));
-      s[QualityFeature.aspect] = gaussLog(f[QualityFeature.aspect]!, style.aspectSigma);
+      if (!ownShape) {
+        f[QualityFeature.aspect] = ((a.height + sw) / (a.width + sw)) / ((r.height + sw) / (r.width + sw));
+        s[QualityFeature.aspect] = gaussLog(f[QualityFeature.aspect]!, style.aspectSigma);
+      }
       f[QualityFeature.baseline] = (a.maxY - r.maxY) / sizeR;
       s[QualityFeature.baseline] = math.exp(-math.pow(f[QualityFeature.baseline]! / style.baselineSigma, 2));
     }
-    final slant = slantDifference(grid, ref);
+    final slant = ownShape ? null : slantDifference(grid, ref);
     if (slant != null) {
       f[QualityFeature.slant] = slant;
       s[QualityFeature.slant] = math.exp(-math.pow(slant / style.slantSigma, 2));

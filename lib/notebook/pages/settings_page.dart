@@ -174,6 +174,8 @@ class _SettingsPageState extends State<SettingsPage> {
             ),
           ),
           const PencilLine('stroke order: open stroke data and handwriting books, not checked by a teacher. A red "beta" beside a demo means the sources are thin'),
+          const PencilLine('Latin letters are compared with real handwriting. A right letter unlike the model can be good, not yet "woah!"', key: Key('beta-latin-letters')),
+          ...shine.betaRows(context, vm),
           ...scribble_beta.rows(context, vm),
           ...latin_words.rows(context, vm),
           const PencilLine('if your teacher says otherwise, trust your teacher'),

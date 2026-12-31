@@ -20,7 +20,7 @@ void main() {
     final spiral = tester.getRect(find.byKey(const Key('spiral')));
     expect((spiral.center.dx - left.right).abs(), lessThan(2));
     expect((left.right - right.left).abs(), lessThan(1));
-    expect(pageTitle(tester), 'Practice');
+    expect(pageTitle(tester), 'a letter');
   });
 
   testWidgets('portrait: one page with the spiral on its left edge', (tester) async {
@@ -54,7 +54,7 @@ void main() {
 
     // Backwards too.
     await openTab(tester, 'practice');
-    expect(pageTitle(tester), 'Practice');
+    expect(pageTitle(tester), 'a letter', reason: 'the open card names itself');
   });
 
   testWidgets('portrait flip lands on the right page', (tester) async {
@@ -68,12 +68,15 @@ void main() {
 
   testWidgets('dog-eared corner turns to the next section', (tester) async {
     await pumpApp(tester, const Size(1366, 1024));
+    // None where the palm rests on an open card.
+    expect(find.byKey(const Key('dogear-next')), findsNothing);
+    await openTab(tester, 'alphabets');
     await tester.tap(find.byKey(const Key('dogear-next')));
     await finishFlip(tester);
-    expect(pageTitle(tester), 'Alphabets');
+    expect(pageTitle(tester), 'Languages');
     await tester.tap(find.byKey(const Key('dogear-prev')));
     await finishFlip(tester);
-    expect(pageTitle(tester), 'Practice');
+    expect(pageTitle(tester), 'Alphabets');
   });
 
   testWidgets('reduce motion: tabs switch pages without a flip', (tester) async {

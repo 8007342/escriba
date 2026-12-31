@@ -37,7 +37,8 @@ void main() {
     await pumpApp(tester, const Size(360, 640));
     final target = tester.getRect(find.byKey(const Key('target-glyph')));
     final slot = tester.getRect(find.byKey(const Key('slot-target')));
-    expect(target.bottom, lessThanOrEqualTo(slot.top));
+    // The slot is the box and the tenth of its height around it that is read.
+    expect(target.bottom, lessThanOrEqualTo(slot.top + slot.height / 12 + 0.01));
   });
 
   testWidgets('Languages: tick by tap and by a drawn stroke', (tester) async {

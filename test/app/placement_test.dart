@@ -1,6 +1,5 @@
 import 'package:escriba/app/adapters.dart';
 import 'package:escriba/app/practice_controller.dart';
-import 'package:escriba/ink/ink_surface.dart';
 import 'package:escriba/app/services.dart';
 import 'package:escriba/grading/grading.dart' show Assessment, Stage0Scores;
 import 'package:escriba/learning/learning.dart' as learning;
@@ -118,7 +117,6 @@ void main() {
   });
 
   testWidgets('a hidden letter waits as long as this learner usually needs, then shows its model', (tester) async {
-    String? model() => tester.widget<InkSurface>(find.byType(InkSurface).last).traceGlyph;
     final s = await testServices(profile: calibratedProfile(targets: ['latn-fr']).copyWith(knownLanguages: ['es']), placed: false);
     // Someone who takes their time to begin.
     for (var i = 0; i < 40; i++) {
@@ -126,15 +124,14 @@ void main() {
     }
     final p = (await pumpReal(tester, phone, s)).practice as PracticeController;
     expect(p.plannerCard!.isProbe, isTrue);
-    expect(p.hintAfter, greaterThan(const Duration(seconds: 4)));
+    expect(s.handReader.patience, greaterThan(const Duration(seconds: 4)));
     expect(find.textContaining("don't know"), findsNothing);
-    await tester.pump(const Duration(milliseconds: 100));
-    expect(model(), isNull);
-    await tester.pump(p.hintAfter - const Duration(milliseconds: 600));
-    expect(model(), isNull);
-    await tester.pump(const Duration(milliseconds: 700));
-    await tester.pump(const Duration(milliseconds: 300));
-    expect(model(), isNotNull);
+    // A new letter waits less than half of that, then glimpses its model.
+    await tester.pump(const Duration(milliseconds: 1700));
+    expect((p.hint.step, p.hint.model), (learning.HintStep.blank, 0));
+    await pumpToHint(tester, p, learning.HintStep.flash);
+    await pumpToHint(tester, p, learning.HintStep.full);
+    expect((p.hint.model, p.hint.sweep), (1, 1));
   });
 
   test('a child is not asked', () async {

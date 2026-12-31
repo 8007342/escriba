@@ -66,7 +66,7 @@ class MarkerTab extends StatelessWidget {
       text = slip == null
           ? Text(label!, style: style, maxLines: 1, softWrap: false, overflow: TextOverflow.fade)
           : SlipText(slip!, style: style);
-      if (verticalLabel || edge == TabEdge.left) {
+      if (verticalLabel) {
         text = RotatedBox(quarterTurns: edge == TabEdge.left ? 3 : 1, child: text);
       }
     }

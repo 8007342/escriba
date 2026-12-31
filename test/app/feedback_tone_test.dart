@@ -1,8 +1,37 @@
 import 'package:escriba/app/practice_controller.dart';
-import 'package:escriba/app/view_models.dart';
+import 'package:escriba/app/rewards.dart';
+import 'package:escriba/app/view_models.dart' hide MasteryState;
 import 'package:escriba/grading/grading_core.dart';
+import 'package:escriba/learning/learning.dart' show MasteryState;
 import 'package:escriba/notebook_ui/theme.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+/// An attempt whose every quality scored [beauty].
+AttemptFacts facts(double beauty, {bool unfinished = false, double match = .9, bool ownShape = false}) => AttemptFacts(
+  assessment: Assessment(
+    legible: true,
+    scores: Stage0Scores(shape: match, proportion: .9, position: .9, coverage: .9, extraInk: 0, match: match),
+    ownShape: ownShape,
+    feedbackKeys: const [],
+    quality: QualityResult(
+      features: const {},
+      scores: {for (final k in ['size', 'aspect', 'baseline', 'fluency']) k: beauty},
+      beauty: beauty,
+      feedbackKeys: const [],
+    ),
+  ),
+  script: 'cyrl',
+  itemKey: 'x',
+  text: 'б',
+  isWord: false,
+  square: false,
+  strokes: 3,
+  firstTry: true,
+  reached: HintStep.blank,
+  recall: true,
+  state: MasteryState.learning,
+  unfinished: unfinished,
+);
 
 void main() {
   group('feedbackToneFor', () {
@@ -47,24 +76,28 @@ void main() {
     });
 
     test('a legible attempt with things to improve: green verdict, amber notes', () {
-      final fb = toneFeedback(legible: true, keys: [FeedbackKeys.slant], beauty: 0.9, paceRatio: 1.0);
+      final fb = toneFeedback(legible: true, keys: [FeedbackKeys.slant], facts: facts(0.8), paceRatio: 1.0);
       expect(fb.verdictTone, FeedbackTone.good);
       expect(fb.verdictWord, 'good!');
       expect(fb.hints, [const FeedbackNote('keep it upright', FeedbackTone.maybe)]);
       expect(fb.paceTone, FeedbackTone.good);
     });
 
-    test('a clean legible attempt gets a green note; a beautiful one is blue', () {
-      final good = toneFeedback(legible: true, keys: const [], beauty: 0.5);
-      expect(good.verdictTone, FeedbackTone.good);
-      expect(good.hints, [const FeedbackNote('easy to read', FeedbackTone.good)]);
+    test('one that passes gets a green note; good and woah leave the words to the praise, and woah is blue', () {
+      final pass = toneFeedback(legible: true, keys: const [], facts: facts(0.6));
+      expect(pass.verdictTone, FeedbackTone.good);
+      expect(pass.hints, [const FeedbackNote('easy to read', FeedbackTone.good)]);
 
-      final excellent = toneFeedback(legible: true, keys: const [], beauty: 0.9, paceRatio: 0.5);
-      expect(excellent.verdictTone, FeedbackTone.excellent);
-      expect(excellent.verdictWord, 'excellent!');
-      expect(excellent.hints, [const FeedbackNote('lovely shape', FeedbackTone.excellent)]);
-      expect(excellent.paceNote, 'nice and quick');
-      expect(excellent.paceTone, FeedbackTone.excellent);
+      final good = toneFeedback(legible: true, keys: const [], facts: facts(0.8));
+      expect(good.verdictTone, FeedbackTone.good);
+      expect(good.hints, isEmpty);
+
+      final woah = toneFeedback(legible: true, keys: const [], facts: facts(0.95), paceRatio: 0.5);
+      expect(woah.verdictTone, FeedbackTone.excellent);
+      expect(woah.verdictWord, 'excellent!');
+      expect(woah.hints, isEmpty);
+      expect(woah.paceNote, 'nice and quick');
+      expect(woah.paceTone, FeedbackTone.excellent);
     });
 
     test('slow but correct: the pace is a maybe, the verdict stays good', () {
@@ -74,11 +107,39 @@ void main() {
       expect(fb.paceTone, FeedbackTone.maybe);
     });
 
+    test('quick is praised only for a letter that is well formed', () {
+      String? note(AttemptFacts f, [double ratio = 0.5]) => toneFeedback(legible: true, keys: const [], facts: f, paceRatio: ratio).paceNote;
+      expect(note(facts(0.6)), 'nice and quick');
+      expect(note(facts(0.6, match: .75)), isNull);
+      expect(toneFeedback(legible: true, keys: const [], facts: facts(0.6, match: .75), paceRatio: 0.5).paceTone, FeedbackTone.good);
+      // A shape of the learner's own is not measured against the model.
+      expect(note(facts(0.6, match: 0, ownShape: true)), isNull);
+      expect(note(facts(0.8, match: 0, ownShape: true)), 'nice and quick');
+    });
+
+    test('praise takes the place of the pace: that it was slow is a note', () {
+      for (final beauty in [0.8, 0.95]) {
+        final fb = toneFeedback(legible: true, keys: const [], facts: facts(beauty), paceRatio: 3);
+        expect(fb.hints, [const FeedbackNote('speed comes with practice', FeedbackTone.maybe)]);
+        expect(fb.paceNote, isNull, reason: 'said once');
+      }
+      final plain = toneFeedback(legible: true, keys: const [], facts: facts(0.6), paceRatio: 3);
+      expect(plain.paceNote, 'speed comes with practice');
+      expect(plain.hints, [const FeedbackNote('easy to read', FeedbackTone.good)]);
+    });
+
+    test('known, untidy: neither right nor wrong', () {
+      final fb = toneFeedback(legible: false, untidy: true, keys: [FeedbackKeys.shape], paceRatio: 0.5);
+      expect((fb.legible, fb.untidy, fb.verdictTone), (false, true, FeedbackTone.maybe));
+      expect(fb.hints, [const FeedbackNote('I can read it. Now the shape', FeedbackTone.maybe)]);
+      expect(fb.paceNote, isNull);
+    });
+
     test('an auto-checked unfinished attempt leads with an amber "unfinished?", keeps two notes', () {
       final fb = toneFeedback(
         legible: true,
         keys: [FeedbackKeys.slant, FeedbackKeys.baseline],
-        beauty: 0.9,
+        facts: facts(0.95, unfinished: true),
         unfinished: true,
       );
       expect(fb.verdictTone, FeedbackTone.good);
@@ -87,7 +148,7 @@ void main() {
         const FeedbackNote('keep it upright', FeedbackTone.maybe),
       ]);
 
-      final clean = toneFeedback(legible: true, keys: const [], beauty: 0.9, unfinished: true);
+      final clean = toneFeedback(legible: true, keys: const [], facts: facts(0.95, unfinished: true), unfinished: true);
       expect(clean.verdictTone, FeedbackTone.good, reason: 'an unfinished attempt is never excellent');
       expect(clean.hints, [const FeedbackNote(unfinishedHint, FeedbackTone.maybe)]);
 

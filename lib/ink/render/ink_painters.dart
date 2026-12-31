@@ -31,8 +31,43 @@ enum GuideKind {
   /// The glyph box with its baseline.
   box,
 
-  /// 米字格: box, centre cross and diagonals (Han, kana).
+  /// 米字格: box, centre cross and diagonals (Chinese).
   miZiGe,
+
+  /// 田字格: box and centre cross (Japanese, Korean).
+  tianZiGe,
+
+  /// Baseline with x-height, ascender and descender lines (Latin, Cyrillic,
+  /// Greek).
+  fourLine,
+
+  /// Baseline with the heights and depths letters reach (Arabic, Hebrew).
+  baselineHeights,
+
+  /// The line letters hang from (Devanagari), or a strong baseline when the
+  /// script has none (Telugu).
+  headline,
+}
+
+/// How far a script's letters reach from the baseline, in em: up is
+/// positive. Measured from the model font (`lib/app/guide_heights.g.dart`).
+class GuideHeights {
+  const GuideHeights({this.x, this.ascender, this.descender, this.headline});
+
+  /// The small letters' height; in Hebrew the height of nearly every letter.
+  final double? x;
+  final double? ascender, descender, headline;
+
+  @override
+  bool operator ==(Object other) =>
+      other is GuideHeights &&
+      other.x == x &&
+      other.ascender == ascender &&
+      other.descender == descender &&
+      other.headline == headline;
+
+  @override
+  int get hashCode => Object.hash(x, ascender, descender, headline);
 }
 
 /// Draws the guide lines and the faint trace model. Static: it repaints
@@ -47,8 +82,13 @@ class GuidePainter extends CustomPainter {
     this.traceGlyph,
     this.glyphStyle,
     this.glyphDirection = TextDirection.ltr,
+    this.heights,
     super.repaint,
   });
+
+  /// The lines of [GuideKind.fourLine], [GuideKind.baselineHeights] and
+  /// [GuideKind.headline] besides the baseline.
+  final GuideHeights? heights;
 
   final GuideKind guide;
   final Color guideColor;
@@ -72,6 +112,18 @@ class GuidePainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeWidth = 2;
     final box = Rect.fromLTWH(f.left, f.top, f.width, f.height);
+    Paint pen(double width, double alpha) => Paint()
+      ..color = _guideBlue.withValues(alpha: alpha)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = width;
+    // A line [em] above the baseline, when it falls inside the box.
+    void at(double? em, Paint paint, {double dash = 0, double gap = 5}) {
+      if (em == null) return;
+      final y = f.baselineY - em * f.unit;
+      if (y <= f.top + 1 || y >= f.bottom - 1) return;
+      final a = Offset(f.left, y), b = Offset(f.right, y);
+      dash == 0 ? canvas.drawLine(a, b, paint) : _dashed(canvas, a, b, paint, dash: dash, gap: gap);
+    }
 
     switch (guide) {
       case GuideKind.none:
@@ -93,13 +145,34 @@ class GuidePainter extends CustomPainter {
         canvas.drawRect(box, thin);
         canvas.drawLine(Offset(f.left, f.baselineY), Offset(f.right, f.baselineY), strong);
       case GuideKind.miZiGe:
-        canvas.drawRect(box, strong);
-        _dashed(canvas, Offset(f.centerX, f.top), Offset(f.centerX, f.bottom), thin);
-        _dashed(canvas, Offset(f.left, f.centerY), Offset(f.right, f.centerY), thin);
-        _dashed(canvas, box.topLeft, box.bottomRight, thin);
-        _dashed(canvas, box.topRight, box.bottomLeft, thin);
+        _square(canvas, f, pen(1.5, 0.40), pen(1, 0.22));
+        _dashed(canvas, box.topLeft, box.bottomRight, pen(1, 0.22));
+        _dashed(canvas, box.topRight, box.bottomLeft, pen(1, 0.22));
+      case GuideKind.tianZiGe:
+        _square(canvas, f, pen(1.5, 0.40), pen(1, 0.22));
+      case GuideKind.fourLine:
+      case GuideKind.baselineHeights:
+        canvas.drawRect(box, pen(1, 0.22));
+        at(heights?.ascender, pen(1, 0.22), dash: 1);
+        at(heights?.x, pen(1, 0.30), dash: 6);
+        at(0, pen(1.5, 0.45));
+        at(heights?.descender, pen(1, 0.22), dash: 1);
+      case GuideKind.headline:
+        canvas.drawRect(box, pen(1, 0.22));
+        final hangs = heights?.headline != null;
+        at(heights?.headline, pen(1.5, 0.45));
+        at(0, hangs ? pen(1, 0.30) : pen(1.5, 0.45), dash: hangs ? 6 : 0);
     }
     _paintGlyph(canvas, f);
+  }
+
+  static const _guideBlue = Color(0xFF3E6FB0);
+
+  /// The box with its centre cross.
+  void _square(Canvas canvas, LessonFrame f, Paint outline, Paint cross) {
+    canvas.drawRect(Rect.fromLTWH(f.left, f.top, f.width, f.height), outline);
+    _dashed(canvas, Offset(f.centerX, f.top), Offset(f.centerX, f.bottom), cross);
+    _dashed(canvas, Offset(f.left, f.centerY), Offset(f.right, f.centerY), cross);
   }
 
   void _paintGlyph(Canvas canvas, LessonFrame f) {
@@ -135,6 +208,7 @@ class GuidePainter extends CustomPainter {
   bool shouldRepaint(GuidePainter old) =>
       old.guide != guide ||
       old.guideColor != guideColor ||
+      old.heights != heights ||
       old.frame != frame ||
       old.traceGlyph != traceGlyph ||
       old.glyphStyle != glyphStyle ||
@@ -148,6 +222,18 @@ class DryInkCache {
   ui.Picture? _picture;
   List<InkStroke> _cached = const [];
   int _cachedRevision = -1;
+  Set<InkStroke> _unread = const {};
+
+  /// How much of a stroke is seen that was too far outside the box to be read.
+  static const unreadOpacity = 0.35;
+
+  static void _paint(Canvas canvas, Brush brush, InkStroke s, Set<InkStroke> unread) {
+    final faint = unread.contains(s);
+    if (faint) canvas.saveLayer(null, Paint()..color = const Color.fromRGBO(0, 0, 0, unreadOpacity));
+    brush.paintStroke(canvas, s.samples);
+    if (faint) canvas.restore();
+  }
+
   Brush? _brush;
 
   /// Number of strokes in the dry layer (for tests and diagnostics).
@@ -158,7 +244,8 @@ class DryInkCache {
 
   /// The dry layer for [controller] drawn with [brush], refreshed if needed.
   ui.Picture? pictureFor(InkController controller, Brush brush) {
-    final dirty = !identical(brush, _brush);
+    final unread = controller.unread;
+    final dirty = !identical(brush, _brush) || !identical(unread, _unread);
     if (!dirty && _cachedRevision == controller.dryRevision) return _picture;
     final strokes = controller.inkStrokes;
     final recorder = ui.PictureRecorder();
@@ -170,12 +257,12 @@ class DryInkCache {
     if (appendOnly) {
       canvas.drawPicture(_picture!);
       for (final s in strokes.skip(_cached.length)) {
-        brush.paintStroke(canvas, s.samples);
+        _paint(canvas, brush, s, unread);
       }
     } else {
       fullRebuilds++;
       for (final s in strokes) {
-        brush.paintStroke(canvas, s.samples);
+        _paint(canvas, brush, s, unread);
       }
     }
     _picture?.dispose();
@@ -183,6 +270,7 @@ class DryInkCache {
     _cached = strokes;
     _cachedRevision = controller.dryRevision;
     _brush = brush;
+    _unread = unread;
     return _picture;
   }
 

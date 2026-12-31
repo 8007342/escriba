@@ -253,7 +253,8 @@ void main() {
 
       // Hides target glyph & transliteration; shows replay button.
       expect(find.byKey(const Key('dictation-replay')), findsOneWidget);
-      expect(find.byKey(const Key('recall-mark')), findsOneWidget);
+      expect(find.byKey(const Key('recall-prompt')), findsOneWidget);
+      expect(find.byKey(const Key('target-glyph')), findsNothing);
       if (w.translit.isNotEmpty) {
         expect(find.text(w.translit), findsNothing);
         expect(find.text('sounds like “${w.translit}”'), findsNothing);

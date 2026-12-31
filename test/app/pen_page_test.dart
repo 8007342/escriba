@@ -37,7 +37,7 @@ void main() {
       final pc = (await pumpReal(tester, size, s)).practice as PracticeController;
       final note = tester.getRect(find.byKey(const Key('tab-practice-pen')));
       expect(note.right, lessThanOrEqualTo(size.width));
-      expect(note.left, greaterThan(tester.getRect(find.byKey(const Key('tab-practice-now'))).right));
+      expect(note.top, greaterThan(tester.getRect(find.byKey(const Key('tab-practice-now'))).bottom));
       expect(find.byType(SlipText), findsOneWidget);
 
       await openPen(tester);
@@ -70,16 +70,16 @@ void main() {
     });
   }
 
-  testWidgets('for a left hand the erasers are right of the writing box', (tester) async {
+  testWidgets('the icons are right of the box for a right hand, and left of it for a left hand', (tester) async {
     final s = await testServices(grader: FakeGrader(), profile: calibratedProfile(targets: ['cyrl']));
     final pc = (await pumpReal(tester, sizes.first, s)).practice as PracticeController;
-    double eraser() => tester.getCenter(find.byKey(const Key('practice-clear-blank'))).dx;
+    double eraser() => tester.getCenter(find.byKey(const Key('ink-reset'))).dx;
     Rect ink() => tester.getRect(find.descendant(of: find.byType(PracticeSlotView), matching: find.byType(InkSurface)).first);
-    expect(eraser(), lessThan(ink().left));
+    expect(eraser(), greaterThan(ink().right));
     pc.setPen(const PenSettings(leftHanded: true));
     await tester.pump();
     expect(tester.takeException(), isNull);
-    expect(eraser(), greaterThan(ink().right));
+    expect(eraser(), lessThan(ink().left));
     s.dispose();
   });
 
