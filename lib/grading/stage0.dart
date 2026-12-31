@@ -289,7 +289,8 @@ class Stage0Verifier {
     // Skeleton bounds are cell bounds; centreline bounds use pixel centres.
     final rc = _centres(rBounds);
     final lo = sf.toShape(P2(rc.minX, rc.minY)), hi = sf.toShape(P2(rc.maxX, rc.maxY));
-    final fit = AxisFit.of(aBounds, Bounds(lo.x, lo.y, hi.x, hi.y), t.aspectFreedom);
+    final box = (t.fitToLines ? sf.bounds : null) ?? Bounds(lo.x, lo.y, hi.x, hi.y);
+    final fit = AxisFit.of(aBounds, box, t.aspectFreedom);
     final fitted = [
       for (final s in grid) [for (final p in s) fit.map(p)],
     ];
