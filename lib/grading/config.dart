@@ -9,6 +9,7 @@ class Stage0Thresholds {
     this.minCoverage = 0.65,
     this.maxExtraInk = 0.3,
     this.confusableMargin = 0,
+    this.marginAspect = 0,
     this.indistinctChamfer = 0.8,
     this.chamferScale = 6,
     this.tolerance = 3,
@@ -22,6 +23,7 @@ class Stage0Thresholds {
     this.requireDots = false,
     this.wordWindowMatch = 0.6,
     this.wordWindowCoverage = 0.55,
+    this.fitToLines = false,
   });
 
   /// Total centreline length below which the attempt is "too little ink" (a tap).
@@ -42,6 +44,11 @@ class Stage0Thresholds {
   /// natural variation of each other, so the default rejects only when the
   /// confusable is the better fit.
   final double confusableMargin;
+
+  /// Width over height from which a target gets [confusableMargin]. Narrow
+  /// letters (ו ז ן) have so little shape that it lets their look-alikes in.
+  /// Not in words, where it costs many right ones and stops few wrong ones.
+  final double marginAspect;
 
   /// Shape comparison size: a reference whose skeleton is smaller than this
   /// (grid pixels, larger side) is compared enlarged to it (at most 2×), so
@@ -83,6 +90,13 @@ class Stage0Thresholds {
   final double wordWindowMatch;
   final double wordWindowCoverage;
 
+  /// Ink is fitted to the extent of the reference's fine centrelines, the
+  /// shape it is compared with, and not to that of the 64² skeleton, which
+  /// moves by a whole pixel when a system draws the letter a little thinner.
+  /// Hebrew only: the limits of the other scripts were measured with the
+  /// skeleton, and Latin words lose 5 to 8% with the lines.
+  final bool fitToLines;
+
   /// Confusables whose own skeleton chamfer to the target is below this are
   /// treated as indistinguishable by shape (for example へ/ヘ) and skipped.
   final double indistinctChamfer;
@@ -104,6 +118,7 @@ class Stage0Thresholds {
     double? minCoverage,
     double? maxExtraInk,
     double? confusableMargin,
+    double? marginAspect,
     double? tolerance,
     double? shapeSize,
     double? aspectFreedom,
@@ -117,6 +132,7 @@ class Stage0Thresholds {
     minCoverage: minCoverage ?? this.minCoverage,
     maxExtraInk: maxExtraInk ?? this.maxExtraInk,
     confusableMargin: confusableMargin ?? this.confusableMargin,
+    marginAspect: marginAspect ?? this.marginAspect,
     indistinctChamfer: indistinctChamfer,
     chamferScale: chamferScale,
     tolerance: tolerance ?? this.tolerance,
@@ -130,6 +146,7 @@ class Stage0Thresholds {
     requireDots: requireDots ?? this.requireDots,
     wordWindowMatch: wordWindowMatch,
     wordWindowCoverage: wordWindowCoverage,
+    fitToLines: fitToLines,
   );
 }
 
@@ -170,6 +187,15 @@ class GradingConfig {
     this.stage0PerScript = const {
       'arab': Stage0Thresholds(requireDots: true),
       'jpan': Stage0Thresholds(requireDots: true),
+      // Right letters leaning a little lost to the look-alike whose foot
+      // sticks out on that side (ח to ת, ם to ס), always for some words
+      // where the system draws letters thinner (iOS, macOS).
+      'hebr': Stage0Thresholds(
+        fitToLines: true,
+        confusableMargin: 0.03,
+        marginAspect: 0.75,
+        slants: [-0.25, -0.15, -0.07, 0.07, 0.15, 0.25],
+      ),
       'cyrl': Stage0Thresholds(wordWindowMatch: 0.66, wordWindowCoverage: 0.6),
       // Allow narrower handwritten forms under the headline. The same
       // fit applies to competing letters, with all pass thresholds intact.
@@ -193,4 +219,17 @@ class GradingConfig {
   final int maxFeedback;
 
   Stage0Thresholds stage0For(String? script) => stage0PerScript[script] ?? stage0;
+
+  /// This configuration for the letters of a word in [script].
+  GradingConfig forLettersOf(String script) {
+    final t = stage0For(script);
+    if (t.marginAspect == 0) return this;
+    return GradingConfig(
+      stage0: stage0,
+      stage0PerScript: {...stage0PerScript, script: t.copyWith(marginAspect: 0)},
+      strokeOrder: strokeOrder,
+      preferenceBlend: preferenceBlend,
+      maxFeedback: maxFeedback,
+    );
+  }
 }

@@ -24,7 +24,7 @@ Each group ships on its own and leaves the PWA working. Tasks marked **(owner)**
 ## 2. Native shell
 - [ ] 2.1 Add `ios/` and `android/` with `flutter create --platforms=ios,android .`; set the bundle identifier, display name, minimum versions, orientations and `ITSAppUsesNonExemptEncryption = NO`; verify `flutter build web` output is unchanged. Done for `ios/` 2026-12-31 except the web check; `android/` is open
 - [ ] 2.2 App icons and launch screens for both platforms from `tool/pwa/generate_icons.go`. iOS icon done 2026-12-31; launch screens and Android are open. On the web the cover is painted by `web/index.html` before Flutter starts, so iOS needs a matching launch screen
-- [ ] 2.3 Move `createDefaultRepository` behind a conditional export; native factory on `idb_sqflite` in the backed-up folder; run the repository contract tests against it; test write, close, reopen, read
+- [x] 2.3 Move `createDefaultRepository` behind a conditional export; native factory on `idb_sqflite` in the backed-up folder; run the repository contract tests against it; test write, close, reopen, read. Done 2026-12-31 for iOS (`default_repository_native.dart`); the database lies in Documents, sqflite's own folder, so `path_provider` is not needed
 - [ ] 2.4 Make `openRepository` report persistence truthfully on native; show the existing "not saved" notice when it is not
 - [ ] 2.5 Keep the backed-up data under Android's 25 MB: cap or separate the attempt history; test with a large synthetic history
 - [ ] 2.6 Native `saveTextFile` through the share sheet, and "import progress" from a file on all platforms; test a round trip from a PWA export
@@ -34,7 +34,7 @@ Each group ships on its own and leaves the PWA working. Tasks marked **(owner)**
 - [ ] 2.10 Safe areas and status bar on iPad and phone sizes; rerun the touch-alignment tests
 
 ## 3. Native speech
-- [ ] 3.1 `lib/audio/speech_native.dart` on `flutter_tts`, selected by the conditional export; unit tests with a fake engine for speak, cancel, prefetch and status
+- [x] 3.1 `lib/audio/speech_native.dart` on `ios/Runner/SpeechChannel.swift` (iOS; Android has no channel yet), selected by the conditional export; unit tests with a fake engine for speak, cancel, prefetch and status
 - [ ] 3.2 Language check per locale; use only voices that work offline; silent "no voice" state where none exists
 - [ ] 3.3 Flush-and-cancel timing and auto-advance after speech match the web behaviour within the scheduler's tests
 - [ ] 3.4 **(owner)** On the iPad, listen to one word in each taught language and note any missing voice

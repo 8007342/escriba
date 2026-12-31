@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:escriba/audio/riffle_sound.dart';
-import 'package:escriba/audio/speech_stub.dart';
+import 'package:escriba/audio/speech_native.dart';
 import 'package:escriba/audio/speech_service.dart';
 import 'package:escriba/notebook/page_riffle.dart';
 import 'package:flutter/widgets.dart';

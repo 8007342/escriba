@@ -161,7 +161,9 @@ class Stage0Verifier {
     final dotsOk = !(requireDots ?? t.requireDots) || target.dots == 0 || cmpT.dotsMatch;
     final passes =
         cmpT.match >= t.matchThreshold && cmpT.coverage >= t.minCoverage && cmpT.extraInk <= t.maxExtraInk && dotsOk;
-    var beatsConfusables = winner == null || winnerScore <= targetScore + t.confusableMargin;
+    final tb = target.skeletonBounds;
+    final margin = tb != null && tb.width >= t.marginAspect * tb.height ? t.confusableMargin : 0.0;
+    var beatsConfusables = winner == null || winnerScore <= targetScore + margin;
     // The script's other letters, only for an attempt that passes so far.
     if (passes && beatsConfusables) {
       for (final c in competitors) {
@@ -289,7 +291,8 @@ class Stage0Verifier {
     // Skeleton bounds are cell bounds; centreline bounds use pixel centres.
     final rc = _centres(rBounds);
     final lo = sf.toShape(P2(rc.minX, rc.minY)), hi = sf.toShape(P2(rc.maxX, rc.maxY));
-    final fit = AxisFit.of(aBounds, Bounds(lo.x, lo.y, hi.x, hi.y), t.aspectFreedom);
+    final box = (t.fitToLines ? sf.bounds : null) ?? Bounds(lo.x, lo.y, hi.x, hi.y);
+    final fit = AxisFit.of(aBounds, box, t.aspectFreedom);
     final fitted = [
       for (final s in grid) [for (final p in s) fit.map(p)],
     ];

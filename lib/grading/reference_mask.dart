@@ -197,7 +197,7 @@ int countStrokeDots(List<List<P2>> grid, double penWidth) {
 /// A reference in the stage-0 shape frame: grid → shape is
 /// `(p - centre) * k + (32, 32)`; with `k == 1` the frame is the grid.
 class ShapeFrame {
-  ShapeFrame._(this.k, this.centre, this.skeleton, this.dt);
+  ShapeFrame._(this.k, this.centre, this.skeleton, this.dt, this.bounds);
 
   /// Builds the frame of [ref] for a comparison size of [size] grid pixels
   /// (see `Stage0Thresholds.shapeSize`): references smaller than [size] are
@@ -206,13 +206,19 @@ class ShapeFrame {
     final b = ref.skeletonBounds;
     final side = b == null ? 0.0 : math.max(b.width, b.height) - 1;
     final k = size <= 0 || side <= 0 ? 1.0 : (size / side).clamp(1.0, 2.0);
-    if (k == 1.0) return ShapeFrame._(1, const P2(kGridSize / 2, kGridSize / 2), ref.skeleton, ref.skeletonDt);
+    // Skeleton bounds are cell bounds; centreline bounds use pixel centres.
+    Bounds centres(Bounds b) => Bounds(b.minX + 0.5, b.minY + 0.5, b.maxX - 0.5, b.maxY - 0.5);
+    if (k == 1.0) {
+      return ShapeFrame._(1, const P2(kGridSize / 2, kGridSize / 2), ref.skeleton, ref.skeletonDt, b == null ? null : centres(b));
+    }
     final c = P2(b!.centerX, b.centerY);
     P2 to(P2 p) => P2((p.x - c.x) * k + kGridSize / 2, (p.y - c.y) * k + kGridSize / 2);
-    final sk = rasterizeStrokes([
+    final lines = [
       for (final l in ref.centrelines) [for (final p in l) to(p)],
-    ], penWidth: 1.2);
-    return ShapeFrame._(k, c, sk, distanceTransform(sk));
+    ];
+    final sk = rasterizeStrokes(lines, penWidth: 1.2);
+    final cb = centres(b), lo = to(P2(cb.minX, cb.minY)), hi = to(P2(cb.maxX, cb.maxY));
+    return ShapeFrame._(k, c, sk, distanceTransform(sk), Bounds.of(lines.expand((l) => l)) ?? Bounds(lo.x, lo.y, hi.x, hi.y));
   }
 
   final double k;
@@ -221,6 +227,9 @@ class ShapeFrame {
   /// The reference skeleton in the shape frame, and its distance transform.
   final Mask skeleton;
   final Float64List dt;
+
+  /// The extent of [skeleton]'s own lines (see `Stage0Thresholds.fitToLines`).
+  final Bounds? bounds;
 
   P2 toShape(P2 p) => P2((p.x - centre.x) * k + kGridSize / 2, (p.y - centre.y) * k + kGridSize / 2);
   P2 toGrid(P2 q) => P2((q.x - kGridSize / 2) / k + centre.x, (q.y - kGridSize / 2) / k + centre.y);

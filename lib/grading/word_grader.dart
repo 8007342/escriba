@@ -306,8 +306,8 @@ class WordGrader {
     final targets = [for (final c in chars) await renderer.render(c, style, box, styleKey: styleKey)];
     final split = splitLetters(strokes, targets, unit: unit, baselineY: baseline, rtl: rtl, thresholds: t);
     if (split == null) return null;
-    final pipeline = GradingPipeline(config: config);
-    final profile = StyleProfile.defaultFor(script!);
+    final pipeline = GradingPipeline(config: config.forLettersOf(script!));
+    final profile = StyleProfile.defaultFor(script);
     return (
       split: split,
       letters: [

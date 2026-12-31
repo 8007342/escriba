@@ -4,7 +4,7 @@ library;
 import 'dart:math' as math;
 import 'dart:typed_data';
 
-import 'riffle_player_stub.dart' if (dart.library.js_interop) 'riffle_player_web.dart';
+import 'riffle_player_native.dart' if (dart.library.js_interop) 'riffle_player_web.dart';
 import 'speech_service.dart';
 
 /// When each leaf of a riffle turns: slowly at first, a flurry in the middle,

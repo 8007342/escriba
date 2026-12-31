@@ -617,8 +617,11 @@ class RealSettings extends _ServicesVm implements SettingsViewModel {
   String get baseline => '${s.baseline.lettersPerMinute.round()} letters/min';
 
   @override
-  String? get storageNote =>
-      s.persistent ? null : "this browser won't keep my notes: practice is lost when the page closes";
+  String? get storageNote => s.persistent
+      ? null
+      : kIsWeb
+      ? "this browser won't keep my notes: practice is lost when the page closes"
+      : "this device won't keep my notes: practice is lost when the app closes";
 
   @override
   bool get localAdaptation => s.localAdaptation;

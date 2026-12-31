@@ -480,8 +480,8 @@ for _, l in ipairs(vocab.languages) do
       if t == x then no("'" .. t .. "' is both drawn and avoided") end
     end end
     local added = {}
-    for c in pairs(concept) do
-      c = c:gsub('%s*%b()', ''):gsub('^to ', ''):lower()
+    for name in pairs(concept) do
+      local c = name:gsub('%s*%b()', ''):gsub('^to ', ''):lower()
       local hits = resolve(c)
       for t in pairs(artTags) do for w in plain(t):gmatch('%w+') do if single(w) == single(c) then hits[#hits + 1] = t end end end
       for _, x in ipairs(hits) do
