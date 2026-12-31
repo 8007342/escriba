@@ -1,10 +1,11 @@
 import 'dart:math' as math;
 
 import 'assessment.dart';
+import 'config.dart';
 import 'geometry/geometry.dart';
 import 'input.dart';
 import 'reference_mask.dart';
-import 'stage0.dart' show gaussLog;
+import 'stage0.dart' show Stage0Verifier, gaussLog;
 import 'style_profile.dart';
 
 /// Stage-1 calligraphy quality (design D6). Run only on legible attempts.
@@ -109,6 +110,31 @@ double? slantDifference(List<List<P2>> grid, ReferenceMask ref) {
   var d = (a - r).abs() % math.pi;
   if (d > math.pi / 2) d = math.pi - d;
   return d;
+}
+
+/// How far [grid] leans to the right of [ref] (the shift of its top per
+/// height; negative: to the left): the shear that has to be taken out for the
+/// best fit, or null when none fits clearly better than standing still.
+double? leanAgainst(List<List<P2>> grid, ReferenceMask ref, [GradingConfig config = const GradingConfig()]) {
+  final ink = [for (final s in grid) if (s.isNotEmpty) s];
+  final b = Bounds.of(ink.expand((s) => s));
+  if (b == null || b.height <= 0) return null;
+  final t = config.stage0.copyWith(slants: const []);
+  double fit(double lean) => Stage0Verifier(config).compare([
+    for (final s in ink) [for (final p in s) P2(p.x - lean * (b.centerY - p.y), p.y)],
+  ], ref, t).match;
+  final still = fit(0);
+  var best = 0.0, top = still;
+  for (var k = 1; k <= 12; k++) {
+    for (final lean in [k * 0.05, -k * 0.05]) {
+      final m = fit(lean);
+      if (m > top) {
+        top = m;
+        best = lean;
+      }
+    }
+  }
+  return top - still < 0.02 ? null : best;
 }
 
 double _anisotropy(List<P2> pts) {

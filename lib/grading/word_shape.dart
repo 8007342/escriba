@@ -12,6 +12,7 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'config.dart';
+import 'detail.dart';
 import 'geometry/geometry.dart';
 import 'input.dart';
 import 'reference_mask.dart' show dotsInComponent;
@@ -226,7 +227,7 @@ class WordWindow {
 /// The comparison of an attempt with a [WordReference].
 class WordComparison {
   WordComparison._(this.ref, this._fit, this.windows, this.dots, this.extent, this.sizeRatio, this.aspectRatio,
-      this.offset, this._ink, this._inkDt);
+      this.offset, this._ink, this._inkDt, this._dotStrokes);
 
   static WordComparison? of(List<GradingStroke> strokes, GradingFrame frame, WordReference ref, Stage0Thresholds t) {
     final rb = ref.bounds;
@@ -314,6 +315,7 @@ class WordComparison {
       P2((letters.centerX - rb.centerX) / kWordEm, (letters.maxY - rb.maxY) / kWordEm),
       ink,
       inkDt,
+      dotStrokes,
     );
   }
 
@@ -332,6 +334,9 @@ class WordComparison {
   final P2 offset;
   final List<List<P2>> _ink;
   final Float64List _inkDt;
+
+  /// The learner's dots, where the model has them.
+  final List<List<P2>> _dotStrokes;
 
   double _mean(double Function(WordWindow) f) =>
       windows.isEmpty ? 0 : windows.fold(0.0, (a, w) => a + f(w)) / windows.length;
@@ -372,6 +377,75 @@ class WordComparison {
       }, (r) => missing.add([for (final q in r) _fit.toCanvas(onInk(q))]));
     }
     return (extra: extra, missing: missing);
+  }
+
+  /// The stretches that fail, side by side ones as one, a quarter of a letter
+  /// wider on each side because the alignment drifts.
+  List<InkStretch> stretches(Stage0Thresholds t) {
+    final out = <InkStretch>[];
+    (double, double, double)? open;
+    void close() {
+      final o = open;
+      if (o == null) return;
+      open = null;
+      final a = _fit.toCanvas(P2(o.$1, 0)).x, b = _fit.toCanvas(P2(o.$2, 0)).x;
+      final x0 = math.min(a, b), x1 = math.max(a, b);
+      out.add(InkStretch(x0, x1, [
+        for (final s in _ink) for (final r in clipX([for (final p in s) _fit.toCanvas(p)], x0, x1)) if (r.length > 1) r,
+      ], o.$3));
+    }
+
+    const half = 0.5 * 0.25 * kWordEm + 0.15 * kWordEm;
+    for (final w in windows) {
+      if (w.match >= t.wordWindowMatch && w.coverage >= t.wordWindowCoverage) {
+        close();
+        continue;
+      }
+      final x = w.x + w.dx;
+      open = (open?.$1 ?? x - half, x + half, math.min(open?.$3 ?? 1, w.match));
+    }
+    close();
+    return out;
+  }
+
+  /// What is wrong with the dots (null: nothing, or it cannot be told).
+  DotDetail? dotDetail() {
+    if (dots == DotVerdict.ok) return null;
+    P2 canvas(P2 p) {
+      final w = _near(windows, p.x);
+      return _fit.toCanvas(P2(p.x + w.dx, p.y + w.dy));
+    }
+
+    final written = [for (final s in _dotStrokes) (centroid(s), _countOf(s))];
+    final low = written.fold(0, (a, w) => a + w.$2.$1), high = written.fold(0, (a, w) => a + w.$2.$2);
+    final want = ref.dotCount;
+    final fault = high < want ? DotFault.missing : low > want ? DotFault.extra : DotFault.misplaced;
+    if (!ref.dotsPlaced || windows.isEmpty) {
+      return fault == DotFault.misplaced ? null : DotDetail(fault: fault, want: want, have: fault == DotFault.missing ? high : low, single: false);
+    }
+    // One dash may stand for a whole group.
+    final wanted = [for (final d in ref.dots) (d.centre, d.count)];
+    final each = [
+      for (final (c, n) in written)
+        for (var i = 0; i < n.$1; i++) c + P2(i * 0.01, 0),
+    ];
+    final diff = compareDots(wanted, each, 0.45 * kWordEm);
+    // Of one place that is short of dots or has too many, the numbers.
+    final at = ref.dots.isEmpty
+        ? null
+        : fault == DotFault.extra
+        ? (diff.extra.isEmpty ? null : ref.dots.reduce((a, b) => a.centre.distanceTo(diff.extra.first) < b.centre.distanceTo(diff.extra.first) ? a : b))
+        : (diff.missing.length == 1 ? ref.dots.firstWhere((d) => d.centre == diff.missing.first) : null);
+    final here = at == null ? 0 : each.where((p) => p.distanceTo(at.centre) <= 0.45 * kWordEm).length;
+    return DotDetail(
+      fault: fault,
+      want: at?.count ?? want,
+      have: at == null ? (fault == DotFault.missing ? high : low) : here,
+      above: at?.above,
+      places: [for (final p in fault == DotFault.extra ? diff.extra : diff.missing) canvas(p)],
+      radius: 0.2 * kWordEm / _fit.sx / _fit.k,
+      single: false,
+    );
   }
 
   /// The model's lines at the ink's size and place (canvas).

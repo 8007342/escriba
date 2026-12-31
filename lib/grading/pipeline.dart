@@ -1,5 +1,7 @@
 import 'assessment.dart';
+import 'completion.dart';
 import 'config.dart';
+import 'detail.dart';
 import 'geometry/geometry.dart';
 import 'input.dart';
 import 'latin_judge.dart';
@@ -52,7 +54,7 @@ class GradingPipeline {
             ),
           ]
         : const <ReferenceMask>[];
-    final s0 = Stage0Verifier(config).assess(
+    var s0 = Stage0Verifier(config).assess(
       strokes,
       frame,
       target,
@@ -62,6 +64,10 @@ class GradingPipeline {
       competitors: competitors,
       requireDots: hasRef ? false : null,
     );
+    if (style.script == 'deva') {
+      final h = headlineOf(strokes, frame, target);
+      if (h != null) s0 = s0.copyWith(detail: s0.detail.copyWith(headline: h));
+    }
     if (latin != null && !s0.feedbackKeys.contains(FeedbackKeys.tooLittleInk)) {
       final verdict = latin.judge(
         [for (final s in strokes) [for (final p in s.points) P2(p.x, p.y)]],
@@ -95,9 +101,31 @@ class GradingPipeline {
       quality: quality,
       preference: pref,
       beauty: beauty,
+      detail: s0.detail.copyWith(lean: _lean(quality, strokes, frame, target)),
       highlight: flagged.isEmpty ? null : s0.highlight.withStrokes(flagged),
     );
   }
+
+  /// The headline of a Devanagari letter or word (null: it has none).
+  static HeadlineDetail? headlineOf(List<GradingStroke> strokes, GradingFrame frame, ReferenceMask target) {
+    final h = CompletionEstimator.headlineOf(target), r = target.skeletonBounds;
+    if (h == null || r == null) return null;
+    // With a sign above it (ई, ऐ) the ink does not show where it should be.
+    if (h.y - r.minY > 0.1 * r.height) return null;
+    final m = GridMapping(frame), grid = m.strokes(strokes);
+    final b = Bounds.of(grid.expand((s) => s));
+    if (b == null) return null;
+    double x(double at) => (b.minX + (at - r.minX) * b.width / r.width) / m.scale + m.originX;
+    final y = b.minY / m.scale + m.originY;
+    return HeadlineDetail(
+      CompletionEstimator.headlineCoverageOf(grid, h, referenceWidth: r.width),
+      [P2(x(h.x0), y), P2(x(h.x1), y)],
+    );
+  }
+
+  /// The signed lean, measured only where the slant was found to be off.
+  double? _lean(QualityResult q, List<GradingStroke> strokes, GradingFrame frame, ReferenceMask model) =>
+      (q.scores[QualityFeature.slant] ?? 1) < 0.5 ? leanAgainst(GridMapping(frame).strokes(strokes), model, config) : null;
 
   (double?, double) _beauty(QualityResult quality, PreferenceModel? preference) {
     final pref = preference?.probability(quality.scores);
@@ -134,6 +162,7 @@ class GradingPipeline {
         confusableMatches: s0.confusableMatches,
         highlight: s0.highlight,
         judge: 'elastic',
+        detail: s0.detail.copyWith(look: verdict.nearer),
       );
     }
     final nearer = verdict.right ? verdict.looksLike : null;
@@ -172,6 +201,7 @@ class GradingPipeline {
       beauty: beauty,
       highlight: s0.highlight,
       judge: 'elastic',
+      detail: s0.detail.copyWith(lean: ownShape ? null : _lean(quality, strokes, frame, form)),
       ownShape: ownShape,
     );
   }

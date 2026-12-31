@@ -5,6 +5,7 @@ import 'package:flutter/painting.dart';
 import 'assessment.dart';
 import 'completion.dart';
 import 'config.dart';
+import 'detail.dart';
 import 'geometry/geometry.dart';
 import 'hands.dart';
 import 'highlight.dart';
@@ -26,6 +27,9 @@ typedef CellReferenceFinder = Future<RefGlyph?> Function(String track, String gl
 
 /// Finds the characters easily taken for another one of a grading script.
 typedef LookalikeFinder = List<String> Function(String script, String glyph);
+
+/// A word's strokes shared out over its letters, each judged by itself.
+typedef _Letters = ({LetterSplit split, List<String> chars, List<GradingStroke> ink, List<Assessment> letters});
 
 /// Scripts whose characters each fill a square cell (grading keys).
 const cellScripts = {'hani', 'hans', 'hant', 'jpan', 'hang'};
@@ -217,6 +221,12 @@ class WordGrader {
           for (final (i, a) in best.indexed)
             for (final k in a.highlight.strokes) split[i][k],
         ]..sort(),
+        model: [if (!legible) for (final a in best) ...a.highlight.model],
+      ),
+      detail: AssessmentDetail(
+        letters: [
+          for (final (i, a) in best.indexed) LetterDetail(chars[i], _lines([for (final k in split[i]) strokes[k]]), a),
+        ],
       ),
       letters: [for (final a in best) a.legible],
     );
@@ -233,6 +243,7 @@ class WordGrader {
       feedbackKeys: const [FeedbackKeys.strokeCount, FeedbackKeys.extraInk],
       order: o,
       highlight: a.highlight,
+      detail: a.detail,
     );
   }
 
@@ -282,7 +293,7 @@ class WordGrader {
 
   /// Judges each letter of [word] by itself; null when the strokes cannot be
   /// shared out over its letters (joined or missing ones).
-  Future<({LetterSplit split, List<Assessment> letters})?> _judgeLetters(
+  Future<_Letters?> _judgeLetters(
     List<GradingStroke> strokes,
     GradingFrame frame,
     String word,
@@ -310,6 +321,8 @@ class WordGrader {
     final profile = StyleProfile.defaultFor(script);
     return (
       split: split,
+      chars: chars,
+      ink: strokes,
       letters: [
         for (final (i, c) in chars.indexed)
           _thin(targets[i], pipeline.run(
@@ -352,7 +365,7 @@ class WordGrader {
 
   /// The better of [word] as spelled and without its vowel points, which
   /// grown-ups leave out.
-  Future<({LetterSplit split, List<Assessment> letters})?> _bestLetters(
+  Future<_Letters?> _bestLetters(
     List<GradingStroke> strokes,
     GradingFrame frame,
     String word,
@@ -361,7 +374,7 @@ class WordGrader {
     String? script,
     bool rtl,
   ) async {
-    ({LetterSplit split, List<Assessment> letters})? best;
+    _Letters? best;
     double score(List<Assessment> l) => l.fold(0.0, (a, x) => a + x.scores.match + (x.legible ? 1 : 0)) / l.length;
     Future<void> judge(List<GradingStroke> ink, String w) async {
       final r = await _judgeLetters(ink, frame, w, style, styleKey, script, rtl);
@@ -389,7 +402,8 @@ class WordGrader {
 
   /// The word's verdict from its [letters]; the marks are on the ones that
   /// fail only.
-  Assessment _fromLetters(LetterSplit split, List<Assessment> letters) {
+  Assessment _fromLetters(_Letters apart) {
+    final letters = apart.letters;
     final legible = letters.every((a) => a.legible);
     final off = letters.where((a) => !a.legible).toList();
     return Assessment(
@@ -411,6 +425,13 @@ class WordGrader {
       highlight: InkHighlight(
         extra: [for (final a in off) ...a.highlight.extra],
         missing: [for (final a in off) ...a.highlight.missing],
+        model: [if (!legible) for (final a in letters) ...a.highlight.model],
+      ),
+      detail: AssessmentDetail(
+        letters: [
+          for (final (i, a) in letters.indexed)
+            LetterDetail(apart.chars[i], _lines([for (final k in apart.split.groups[i]) apart.ink[k]]), a),
+        ],
       ),
       letters: [for (final a in letters) a.legible],
     );
@@ -429,7 +450,7 @@ class WordGrader {
   ) async {
     final apart = await _bestLetters(strokes, frame, word, style, styleKey, script, rtl);
     if (apart != null) {
-      final a = _fromLetters(apart.split, apart.letters);
+      final a = _fromLetters(apart);
       if (a.legible) return a;
     }
     final t = config.stage0For(script);
@@ -506,7 +527,7 @@ class WordGrader {
 
     // Most letters read well: say which ones do not.
     if (apart != null && apart.letters.where((a) => a.legible).length * 2 >= apart.letters.length) {
-      final a = _fromLetters(apart.split, apart.letters);
+      final a = _fromLetters(apart);
       if (a.highlight.hasErrors && a.feedbackKeys.isNotEmpty) return a;
     }
 
@@ -521,11 +542,11 @@ class WordGrader {
       if (cmp.match < t.matchThreshold || cmp.worst < t.wordWindowMatch) FeedbackKeys.shape,
     ];
     final departures = cmp.departures(t);
-    var highlight = InkHighlight(extra: departures.extra, missing: departures.missing);
+    var highlight = InkHighlight(extra: departures.extra, missing: departures.missing, model: cmp.modelOnInk);
     final bad = ctc?.spans.where((s) => !s.matched).toList() ?? const <CharAlignmentSpan>[];
     if (!highlight.hasErrors || ctc != null && bad.isNotEmpty && bad.length < ctc.spans.length) {
       final spans = _inSpans(strokes, bad);
-      if (spans.isNotEmpty) highlight = InkHighlight(extra: spans);
+      if (spans.isNotEmpty) highlight = InkHighlight(extra: spans, model: cmp.modelOnInk);
     }
     return Assessment(
       legible: false,
@@ -533,8 +554,22 @@ class WordGrader {
       feedbackKeys: keys.take(config.maxFeedback).toList(),
       confusedWith: confusedWith,
       highlight: highlight,
+      detail: AssessmentDetail(
+        stretches: cmp.stretches(t),
+        stretchCount: cmp.windows.length,
+        dots: cmp.dotDetail(),
+        headline: script != 'deva'
+            ? null
+            : GradingPipeline.headlineOf(strokes, frame, await renderer.render(word, style, frame, styleKey: styleKey)),
+        inkLength: totalLength(_lines(strokes)),
+        modelLength: totalLength(cmp.modelOnInk),
+      ),
     );
   }
+
+  static List<List<P2>> _lines(List<GradingStroke> strokes) => [
+    for (final s in strokes) [for (final p in s.points) P2(p.x, p.y)],
+  ];
 
   /// [word] with one letter replaced by a look-alike, at most
   /// [_maxLookalikes] of them.
