@@ -341,6 +341,7 @@ class WebSpeechService implements SpeechService {
     cancel();
     final seq = _seq;
     _speaking.value = true;
+    _library.use(request.locale);
     try {
       if (_piper(request.locale, request.text) case final v?) {
         if (await _speakPiper(request, v, seq)) return _seq == seq;

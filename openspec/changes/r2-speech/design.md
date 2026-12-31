@@ -22,7 +22,7 @@ Voices that say they are not local send the text to a server, so they are never 
 
 ## D3. Speed and pauses
 
-A whole sentence is not stretched as a single word may be: its rate stays between 0.85 and 1.15. One utterance per sentence, 220 ms between sentences.
+A whole sentence is not stretched as a single word may be: its rate stays between 0.85 and 1.15. A text of up to 160 characters is one utterance, so the voice makes its own pauses; longer ones are cut after a sentence, 220 ms apart. Piper leaves 220 ms after a sentence.
 
 ## D4. The word being spoken
 
@@ -36,9 +36,11 @@ Offsets are into the request's own text; what is taken out before speaking (invi
 
 `tool/tts/runtime.sh` puts onnxruntime-web (MIT) and eSpeak NG (GPL-3) beside the worker when the site is built, pinned by checksum. Without them the browser's voices speak and nothing is offered. A word that is not ready after 1.5 s is spoken by the browser's voice, and is ready the next time.
 
+Arabic without its vowels is left to the browser's voice: Piper would say only the consonants.
+
 ## D6. Downloading
 
-The page asks for one piece of 4 MB at a time and only when idle, so a pen is never in its way and a lost connection costs one piece. Finished files are checked against their SHA-256.
+The page asks for one piece of 4 MB at a time and only when idle, for the languages ticked and spoken in this session (a new profile has many ticked), so a pen is never in its way and a lost connection costs one piece. Finished files are checked against their SHA-256.
 
 | connection | |
 |---|---|

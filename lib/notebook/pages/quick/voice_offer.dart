@@ -42,6 +42,7 @@ class VoiceOffers extends StatelessWidget implements RuledRow {
               ScribbleButton(
                 key: Key('voice-offer-$l'),
                 label: 'get it',
+                small: true,
                 color: NotebookPalette.ink,
                 onPressed: () => s.speech.fetchVoices(l),
               ),

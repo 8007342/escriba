@@ -75,6 +75,7 @@ class VoiceLibrary {
   static const retries = [Duration(seconds: 30), Duration(minutes: 2), Duration(minutes: 10)];
 
   List<String> _wanted = const [];
+  final Set<String> _used = {};
   final Set<String> _tapped = {};
   final Map<String, int> _have = {};
   bool _running = false;
@@ -94,6 +95,14 @@ class VoiceLibrary {
     ];
     if (listEquals(list, _wanted)) return;
     _wanted = list;
+    unawaited(run());
+  }
+
+  /// [locale] is spoken now. Only then a voice for it is fetched or offered:
+  /// a new profile has many languages ticked that nobody has opened yet.
+  void use(String locale) {
+    final v = PiperVoice.of(locale);
+    if (v == null || !_used.add(v.id) || ready(v)) return;
     unawaited(run());
   }
 
@@ -127,7 +136,7 @@ class VoiceLibrary {
 
   List<String> get _missing => [
     for (final l in _wanted)
-      if (!ready(PiperVoice.of(l)!) && needs(l)) l,
+      if (PiperVoice.of(l) case final v? when _used.contains(v.id) && !ready(v) && needs(l)) l,
   ];
 
   Future<void> _round() async {

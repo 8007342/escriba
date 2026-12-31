@@ -1,5 +1,4 @@
 import 'package:escriba/audio/audio.dart';
-import 'package:escriba/learning/learning.dart' show ItemState;
 import 'package:escriba/notebook/pages/quick/voice_offer.dart';
 import 'package:escriba/notebook_ui/notebook_ui.dart';
 import 'package:flutter/widgets.dart';
@@ -38,13 +37,10 @@ void main() {
     expect(find.byType(Text), findsNothing);
   });
 
-  testWidgets('only languages that were written are wanted, none while muted', (tester) async {
+  testWidgets('the languages being learned are wanted, none while muted', (tester) async {
     final speech = _Speech();
     final s = (await tester.runAsync(() async => testServices(speech: speech)))!;
-    expect(speech.wanted, isEmpty, reason: 'a new profile');
-    final t = s.targets.firstWhere(s.hasVoice);
-    await tester.runAsync(() => s.saveState(ItemState(key: s.itemsFor(t).first.stateKey)));
-    expect(speech.wanted, [s.ttsLocaleFor(t)]);
+    expect(speech.wanted, [for (final t in s.targets) if (s.hasVoice(t)) s.ttsLocaleFor(t)]);
     await tester.runAsync(() => s.setSetting('ttsMuted', true));
     expect(speech.wanted, isEmpty);
   });

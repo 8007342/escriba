@@ -42,7 +42,11 @@ void main() {
 
   (VoiceLibrary, List<String>) library(_Store s, {bool Function(String)? needs}) {
     final ready = <String>[];
-    return (VoiceLibrary(s, onReady: (v) => ready.add(v.id), needs: needs ?? (_) => true), ready);
+    final lib = VoiceLibrary(s, onReady: (v) => ready.add(v.id), needs: needs ?? (_) => true);
+    for (final l in ['es-ES', 'fr-FR', 'ja-JP']) {
+      lib.use(l);
+    }
+    return (lib, ready);
   }
 
   test('what each connection allows', () {
@@ -67,6 +71,19 @@ void main() {
     expect(s.idles, 8);
     expect(ready, [es.id, fr.id]);
     expect(lib.offer.value, isNull);
+  });
+
+  testWidgets('a language ticked and never spoken is left alone, a voice that is here is used', (t) async {
+    final s = _Store(Fetching.byItself);
+    s.have[PiperVoice.of('ru-RU')!.id] = PiperVoice.of('ru-RU')!.size;
+    final (lib, ready) = library(s);
+    lib.want(['ar-SA', 'ru-RU']);
+    await t.pump();
+    expect(s.pieces, isEmpty);
+    expect(ready, [PiperVoice.of('ru-RU')!.id]);
+    lib.use('ar-SA');
+    await t.pump();
+    expect(ready, hasLength(2));
   });
 
   testWidgets('not told: offered, and fetched after the tap', (t) async {

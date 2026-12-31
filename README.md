@@ -98,6 +98,19 @@ the latest packages: no version is pinned) and deployed with
 `npx wrangler deploy`. Nothing deploys until the repository is connected in
 the Cloudflare dashboard; see [docs/deploy-cloudflare.md](docs/deploy-cloudflare.md).
 
+## Voices
+
+On the web, better voices are [Piper](https://github.com/rhasspy/piper) voices.
+Each is fetched once from huggingface.co and then runs on the device: nothing
+written or spoken is sent anywhere. The site carries onnxruntime-web (MIT) and
+espeak-ng (GPL-3.0). Sizes and checksums: `lib/audio/piper_voices.dart`.
+
+- CC BY 4.0: French (SIWIS database, University of Edinburgh), Arabic
+  (ClArTTS), Russian (SOVA TTS dataset, Natasha), Hindi (Rasa, AI4Bharat),
+  Telugu (IndicVoices-R, AI4Bharat).
+- CC0: English (Joe), Spanish (davefx), Italian (Paola), Portuguese (Cadu),
+  Greek (Rapunzelina), Romanian (Mihai).
+
 ## License
 
 GPL-3.0, see [LICENSE](LICENSE).
