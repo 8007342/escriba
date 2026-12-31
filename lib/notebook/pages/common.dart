@@ -94,12 +94,19 @@ class SharpieTitle extends StatelessWidget {
           blendMode: BlendMode.multiply,
           repaintKey: s,
         ),
-        child: Text(
-          text,
-          key: const Key('page-title'),
-          style: HandStyles.title(m, color: _ink),
-          maxLines: 1,
-          softWrap: false,
+        child: LayoutBuilder(
+          builder: (context, c) {
+            // Beside a sticker or in large letters it is written smaller.
+            final style = HandStyles.title(m, color: _ink);
+            final w = FitLine.widthOf(text, style, TextDirection.ltr);
+            return Text(
+              text,
+              key: const Key('page-title'),
+              style: w > c.maxWidth ? style.copyWith(fontSize: style.fontSize! * c.maxWidth / w * 0.98) : style,
+              maxLines: 1,
+              softWrap: false,
+            );
+          },
         ),
       ),
     );
@@ -175,7 +182,7 @@ class PencilLine extends StatelessWidget implements RuledRow {
                 crossAxisAlignment: CrossAxisAlignment.baseline,
                 textBaseline: TextBaseline.alphabetic,
                 children: [
-                  Flexible(child: Text(text, style: _style(m), maxLines: 1, overflow: TextOverflow.ellipsis)),
+                  Flexible(child: FitLine(text, style: _style(m))),
                   const BetaMark(),
                 ],
               ),

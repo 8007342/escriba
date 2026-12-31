@@ -143,14 +143,15 @@ class HintSequence extends ChangeNotifier {
   }
 
   /// The eraser cleared the box: the steps begin again and [reached] stays.
-  /// What was shown so far was seen, so it counts now.
-  void restart() {
+  /// What was shown so far was seen, so it counts now. [shape]: with the
+  /// whole model in the box, as the eye would show it.
+  void restart({bool shape = false}) {
     if (_inputs == null) return;
     _reach(_seen);
     // The learner starts again from the eraser, not from the card.
     if (_startCounts != null) _startCounts = false;
     _clear();
-    _enter(HintStep.blank);
+    _enter(shape ? HintStep.full : HintStep.blank);
     notifyListeners();
   }
 

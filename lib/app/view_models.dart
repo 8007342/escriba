@@ -1078,6 +1078,10 @@ abstract interface class PracticeViewModel implements WritingBoxView {
   /// Wipe this attempt without changing the card or awarding a grade.
   void resetInk();
 
+  /// [resetInk], and the grey shape is in the box to write over: help, as
+  /// when the eye shows the whole model.
+  void startOverShape();
+
   /// Styles of the current target script.
   List<StyleSampleView> get styles;
 

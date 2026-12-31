@@ -141,8 +141,12 @@ class PracticePage extends StatelessWidget {
       if (!(card.isReading && hide)) PageRow(
         child: SizedBox(
           height: m.lineSpacing,
-          child: Row(
-            children: [
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: AlignmentDirectional.centerStart,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
               ScribbleButton(
                 key: const Key('practice-hear'),
                 label: card.isDictation ? 'listen again' : 'hear it',
@@ -161,13 +165,14 @@ class PracticePage extends StatelessWidget {
                 ),
               ],
             ],
+            ),
           ),
         ),
       ),
       if (vm.styles.isNotEmpty && !asks) ...[
         const BlankLine(),
         PencilLine('which hand do you like?', margin: MarginNote('style', color: NotebookPalette.pencil)),
-        for (final st in vm.styles) _StyleVote(vm: vm, style: st, size: m.lineSpacing * 0.95),
+        for (final st in vm.styles) _StyleVote(vm: vm, style: st, size: m.lineSpacing * 0.7),
       ],
     ];
   }
@@ -181,45 +186,29 @@ class PracticePage extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             if (e.ipa != null && e.ipa!.isNotEmpty)
-              OnRules(
-                child: Text(
+              HandText(
                   'IPA  ${e.ipa!}',
-                  key: const Key('enrichment-ipa'),
-                  style: HandStyles.small(m, color: NotebookPalette.pencil),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
+                key: const Key('enrichment-ipa'),
+                style: HandStyles.small(m, color: NotebookPalette.pencil),
               ),
             if ((e.etymology != null && e.etymology!.isNotEmpty) ||
                 (e.morphology != null && e.morphology!.isNotEmpty))
-              OnRules(
-                child: Text(
+              HandText(
                   [if (e.morphology != null) e.morphology!, if (e.etymology != null) e.etymology!].join(' · '),
-                  key: const Key('enrichment-etymology'),
-                  style: HandStyles.small(m, color: NotebookPalette.ink),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
+                key: const Key('enrichment-etymology'),
+                style: HandStyles.small(m, color: NotebookPalette.ink),
               ),
             if (e.echoes.isNotEmpty)
-              OnRules(
-                child: Text(
+              HandText(
                   'echoes: ${e.echoes.map((x) => '${x.text} (${x.translit})').join(' ↔ ')}',
-                  key: const Key('enrichment-echoes'),
-                  style: HandStyles.small(m, color: NotebookPalette.pencil),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
+                key: const Key('enrichment-echoes'),
+                style: HandStyles.small(m, color: NotebookPalette.pencil),
               ),
             if (e.idioms.isNotEmpty || e.examples.isNotEmpty)
-              OnRules(
-                child: Text(
+              HandText(
                   e.idioms.isNotEmpty ? e.idioms.first : e.examples.first,
-                  key: const Key('enrichment-idioms'),
-                  style: HandStyles.small(m, color: NotebookPalette.pencil),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
+                key: const Key('enrichment-idioms'),
+                style: HandStyles.small(m, color: NotebookPalette.pencil),
               ),
           ],
         ),
@@ -235,22 +224,18 @@ class PracticePage extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            OnRules(
-              child: Text(
-                [line.root, if (line.title.isNotEmpty) line.title].join('  ·  '),
-                style: HandStyles.small(m, color: NotebookPalette.pencil),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
+            HandText(
+              [line.root, if (line.title.isNotEmpty) line.title].join('  ·  '),
+              style: HandStyles.small(m, color: NotebookPalette.pencil),
             ),
-            OnRules(
-              child: Wrap(
-                spacing: 8,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                children: [
-                  for (final (i, st) in line.steps.indexed) ...[
-                    if (i > 0) Text('→', style: HandStyles.small(m, color: NotebookPalette.pencil)),
-                    Text(
+            // Each on the rules, so that a second row falls on the next one.
+            Wrap(
+              spacing: 8,
+              children: [
+                for (final (i, st) in line.steps.indexed) ...[
+                  if (i > 0) OnRules(child: Text('→', style: HandStyles.small(m, color: NotebookPalette.pencil))),
+                  OnRules(
+                    child: Text(
                       st.meaning.isEmpty ? st.text : '${st.text} (${st.meaning})',
                       key: Key('morph-step-$i'),
                       style: HandStyles.script(
@@ -259,9 +244,9 @@ class PracticePage extends StatelessWidget {
                         color: i == line.activeIndex ? NotebookPalette.ink : NotebookPalette.pencil,
                       ),
                     ),
-                  ],
+                  ),
                 ],
-              ),
+              ],
             ),
           ],
         ),
@@ -279,41 +264,39 @@ class PracticePage extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             TlatoaniMacronScene(sceneKey: scene.sceneKey, title: scene.title, height: m.lineSpacing * 3.0),
-            const SizedBox(height: 4),
             Wrap(
               spacing: 6,
-              runSpacing: 2,
               children: [
                 for (final (i, tok) in tokens.indexed)
                   if (tok.contains('_'))
-                    Text(
-                      tok,
-                      key: Key('cloze-blank-$i'),
-                      style: HandStyles.body(m, color: NotebookPalette.redPen),
+                    OnRules(
+                      child: Text(
+                        tok,
+                        key: Key('cloze-blank-$i'),
+                        style: HandStyles.body(m, color: NotebookPalette.redPen),
+                      ),
                     )
                   else
                     GestureDetector(
                       key: Key('reading-word-$i'),
                       onTap: () => vm.lookupReadingWord(tok.replaceAll(RegExp(r'[،。؟?!.,]'), '')),
-                      child: Text(
-                        tok,
-                        style: HandStyles.script(scriptCode, m.bodySize, color: NotebookPalette.ink).copyWith(
-                          decoration: TextDecoration.underline,
-                          decorationStyle: TextDecorationStyle.dotted,
-                          decorationColor: NotebookPalette.pencil,
+                      child: OnRules(
+                        child: Text(
+                          tok,
+                          style: HandStyles.script(scriptCode, m.bodySize, color: NotebookPalette.ink).copyWith(
+                            decoration: TextDecoration.underline,
+                            decorationStyle: TextDecorationStyle.dotted,
+                            decorationColor: NotebookPalette.pencil,
+                          ),
                         ),
                       ),
                     ),
               ],
             ),
-            OnRules(
-              child: Text(
+            HandText(
                 'blank ${scene.activeBlankIndex + 1}/${scene.blanks.length}: ${scene.blanks[scene.activeBlankIndex]}  ·  ${scene.meaning}',
                 style: HandStyles.small(m, color: NotebookPalette.pencil),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
               ),
-            ),
           ],
         ),
       ),
@@ -327,14 +310,10 @@ class PracticePage extends StatelessWidget {
       child: Row(
         children: [
           Expanded(
-            child: OnRules(
-              child: Text(
+            child: HandText(
                 '${gloss.word}${gloss.translit.isNotEmpty ? ' (${gloss.translit})' : ''}${gloss.meaning.isNotEmpty ? ' = ${gloss.meaning}' : ''}',
                 style: HandStyles.small(m, color: NotebookPalette.ink),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
               ),
-            ),
           ),
           ScribbleButton(
             label: 'ok',
@@ -447,40 +426,34 @@ class _GlyphBlock extends StatelessWidget {
       final n = l.highlight!.length;
       return OnRules(
         key: l.key,
-        child: Row(
-          children: [
-            Highlighter(
-              color: l.color!,
-              seed: l.text,
-              child: Text(l.text.substring(0, n), style: style),
-            ),
-            Flexible(
-              child: Text(l.text.substring(n), style: style, maxLines: 1, overflow: TextOverflow.fade, softWrap: false),
-            ),
-          ],
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: AlignmentDirectional.centerStart,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Highlighter(
+                color: l.color!,
+                seed: l.text,
+                child: Text(l.text.substring(0, n), style: style),
+              ),
+              Text(l.text.substring(n), style: style, maxLines: 1, softWrap: false),
+            ],
+          ),
         ),
       );
     }
     if (l.scriptCode != null) {
       // A fading line is clipped above and below too, which cuts dots and
       // tails off: shrink it instead.
-      return FitLine(l.text, key: l.key, style: style, direction: l.direction, minScale: 0.6);
+      return FitLine(l.text, key: l.key, style: style, direction: l.direction, minScale: 0.4);
     }
-    return OnRules(
-      key: l.key,
-      child: Text(
-        l.text,
-        style: style,
-        textDirection: l.direction,
-        maxLines: 1,
-        overflow: TextOverflow.fade,
-        softWrap: false,
-      ),
-    );
+    // Long names and meanings go on to the next rule.
+    return HandText(l.text, key: l.key, style: style, textDirection: l.direction);
   }
 }
 
-class _StyleVote extends StatelessWidget {
+class _StyleVote extends StatelessWidget implements RuledRow {
   const _StyleVote({required this.vm, required this.style, required this.size});
 
   final PracticeViewModel vm;
@@ -496,8 +469,12 @@ class _StyleVote extends StatelessWidget {
         child: Row(
           children: [
             SizedBox(
-              width: m.lineSpacing * 3.6,
-              child: Text(style.name, style: HandStyles.small(m), maxLines: 1),
+              width: m.lineSpacing * 2.6,
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: AlignmentDirectional.centerStart,
+                child: Text(style.name, style: HandStyles.small(m), maxLines: 1),
+              ),
             ),
             // A long word shrinks to fit between the name and the thumbs.
             Expanded(
@@ -729,10 +706,13 @@ class _WritingPageState extends State<_WritingPage> {
                   showNote: speaks && CardTheme.of(card) != CardTheme.sound && !vm.quickSettings.ttsMuted,
                 ),
               ),
-              at(layout.lift, LiftHint(key: const Key('lift-hint'), card: card, mirrored: left)),
+              at(layout.lift, LiftHint(key: const Key('lift-hint'), card: card)),
               at(
                 layout.rail,
                 CardRail(
+                  columns: layout.railColumns,
+                  shape: true,
+                  onShape: vm.busy ? null : vm.startOverShape,
                   checked: fb != null,
                   pending: vm.autoCheck,
                   onCheck: vm.busy ? null : vm.submit,
@@ -1068,7 +1048,8 @@ class PracticeSlotView extends StatelessWidget {
             left: amongText
                 ? (pen.leftHanded ? box.right - markSide * 0.9 : box.left - markSide * 0.1)
                 : pen.leftHanded
-                ? box.right - markSide * 0.75
+                // The coloured tabs begin right behind the box.
+                ? box.right - markSide * 0.9
                 : math.max(pageLeft + 2, box.left - markSide * 0.6),
             top: box.top,
             width: markSide,
@@ -1080,7 +1061,8 @@ class PracticeSlotView extends StatelessWidget {
         // A right-to-left line, on the side away from the icons, low.
         if (direction == TextDirection.rtl)
           Positioned(
-            left: pen.leftHanded ? box.right - m.smallSize * 1.3 : box.left - m.smallSize * 1.2,
+            // In the red margin for a right hand.
+            left: pen.leftHanded ? box.right - m.smallSize * 1.3 : box.left - 14 - m.smallSize * 1.2,
             top: box.bottom - m.smallSize * 1.6,
             child: IgnorePointer(child: Text('←', key: const Key('rtl-arrow'), style: HandStyles.small(m))),
           ),

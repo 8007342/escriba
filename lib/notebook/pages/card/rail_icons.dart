@@ -5,7 +5,7 @@ import 'package:flutter/widgets.dart';
 import '../../../notebook_ui/notebook_ui.dart';
 
 /// The icons beside the writing box.
-enum RailIcon { tick, arrow, eraser, closedEye, openEye, pencil }
+enum RailIcon { tick, arrow, eraser, shape, closedEye, openEye, pencil }
 
 /// One icon, drawn by hand and centred: 26 px of a 44 px tap area.
 class RailIconPainter extends CustomPainter {
@@ -40,6 +40,8 @@ class RailIconPainter extends CustomPainter {
         canvas.drawPath(p, pen..strokeWidth = 2.6);
       case RailIcon.eraser:
         _eraser(canvas, hand, pen);
+      case RailIcon.shape:
+        _shape(canvas, hand, pen);
       case RailIcon.closedEye:
         final p = Path()
           ..moveTo(2, 11)
@@ -69,6 +71,22 @@ class RailIconPainter extends CustomPainter {
         canvas.drawCircle(const Offset(0, 12.6), 1.4, Paint()..color = color);
     }
     canvas.restore();
+  }
+
+  /// A grey shape to write over, dotted, with a pencil at its start: no
+  /// letter of any script.
+  void _shape(Canvas canvas, Hand hand, Paint pen) {
+    final curve = Path()
+      ..moveTo(4, 19)
+      ..cubicTo(4, 5, 17, 1, 17, 9)
+      ..cubicTo(17, 17, 8, 14, 10, 20)
+      ..cubicTo(12, 25, 20, 22, 23, 16);
+    canvas.drawPath(curve, penPaint(color.withValues(alpha: 0.28 * color.a), width: 7));
+    final path = curve.computeMetrics().first;
+    final dot = Paint()..color = color;
+    for (var d = 0.0; d <= path.length; d += 4.6) {
+      canvas.drawCircle(path.getTangentForOffset(d)!.position, 1.15, dot);
+    }
   }
 
   void _eraser(Canvas canvas, Hand hand, Paint pen) {

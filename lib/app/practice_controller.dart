@@ -900,7 +900,10 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   }
 
   @override
-  void resetInk() {
+  void startOverShape() => resetInk(shape: true);
+
+  @override
+  void resetInk({bool shape = false}) {
     final c = _card;
     if (c == null || _busy) return;
     _cancelAutoAdvance();
@@ -915,7 +918,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     _assessment = null;
     _rating = null;
     _attemptId = null;
-    hint.restart();
+    hint.restart(shape: shape);
     _target.startAttempt(presentedAt: s.clock());
     notifyListeners();
   }
