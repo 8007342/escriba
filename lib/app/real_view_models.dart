@@ -578,6 +578,53 @@ const bundledAttributions = <Attribution>[
   Attribution(work: 'Flutter, Flame', author: 'Google, Blue Fire', licence: 'BSD-3 / MIT'),
 ];
 
+/// The better voices of the web app and what runs them (`tool/tts/runtime.sh`);
+/// the iPad app has neither.
+const webVoiceAttributions = <Attribution>[
+  Attribution(
+    work: 'French voice: Piper "siwis", from the SIWIS French Speech Synthesis Database, datashare.is.ed.ac.uk/handle/10283/2353',
+    author: 'P.-E. Honnet, A. Lazaridis, P. N. Garner, J. Yamagishi',
+    licence: 'CC BY 4.0',
+  ),
+  Attribution(
+    work: 'Arabic voice: Piper "clartts", from the Classical Arabic Text-to-Speech Corpus, clartts.com',
+    author: 'A. Kulkarni, S. A. M. Shatnawi, H. Aldarmaki and others',
+    licence: 'CC BY 4.0',
+  ),
+  Attribution(
+    work: 'Russian voice: Piper "natasha", from the SOVA TTS dataset, dataset.sova.ai/SOVA-TTS/natasha',
+    author: 'SOVA.ai',
+    licence: 'CC BY 4.0',
+  ),
+  Attribution(
+    work: 'Hindi voice: Piper "rasa_female", from Rasa, huggingface.co/datasets/ai4bharat/Rasa',
+    author: 'AI4Bharat (Varadhan and others)',
+    licence: 'CC BY 4.0',
+  ),
+  Attribution(
+    work: 'Telugu voice: Piper "padmavathi", from IndicVoices-R, huggingface.co/datasets/ai4bharat/indicvoices_r',
+    author: 'AI4Bharat; trained by PravalX',
+    licence: 'CC BY 4.0',
+  ),
+  Attribution(
+    work: 'The French, Russian, Hindi, Italian and Greek voices began as a voice from Hi-Fi TTS, openslr.org/109',
+    author: 'E. Bakhturina, V. Lavrukhin, B. Ginsburg, Y. Zhang (NVIDIA)',
+    licence: 'CC BY 4.0',
+  ),
+  Attribution(
+    work: 'English, Spanish, Italian, Portuguese, Greek and Romanian voices: Piper "joe", "davefx", "paola", "cadu", "rapunzelina", "mihai", '
+        'huggingface.co/rhasspy/piper-voices',
+    author: 'Open Home Foundation Voice and the readers',
+    licence: 'CC0',
+  ),
+  Attribution(
+    work: 'eSpeak NG, which turns text into sounds for these voices, github.com/echogarden-project/espeak-ng',
+    author: 'Jonathan Duddington, Reece H. Dunn and others; Echogarden',
+    licence: 'GPL-3.0',
+  ),
+  Attribution(work: 'ONNX Runtime Web, which runs these voices, github.com/microsoft/onnxruntime', author: 'Microsoft', licence: 'MIT'),
+];
+
 class RealSettings extends _ServicesVm implements SettingsViewModel {
   RealSettings(super.s);
 
@@ -649,6 +696,7 @@ class RealSettings extends _ServicesVm implements SettingsViewModel {
         licence: a.licenses.join(', '),
       ),
     ...bundledAttributions,
+    if (kIsWeb) ...webVoiceAttributions,
   ];
 
   List<String> _names({required bool author}) => [

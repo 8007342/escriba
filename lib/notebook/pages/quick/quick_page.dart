@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
+import 'voice_offer.dart';
 
 import '../../../app/rewards.dart' show RewardKeys;
 import '../../../app/section.dart';
@@ -173,6 +174,7 @@ class _QuickPageState extends State<QuickPage> {
               keyPrefix: 'quick-speech-rate',
               onSelected: vm.setSpeechRate,
             ),
+            if (vm.scribbles case final c?) VoiceOffers(c.s),
           ],
           [
             const Heading('I practise now', highlight: NotebookPalette.pink),

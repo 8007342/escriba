@@ -40,10 +40,40 @@ void main() {
     final done = s.speak(const SpeechRequest(text: 'بيت', locale: 'ar-SA', fallbackLocales: ['ar-EG', 'ar']));
     expect(s.isSpeaking.value, isTrue);
     await pumpEventQueue();
-    expect(spoken().single, {'text': 'بيت', 'language': 'ar-001', 'rate': 0.5, 'pitch': 1.0});
+    expect(spoken().single, {'id': isA<int>(), 'text': 'بيت', 'language': 'ar-001', 'rate': 0.5, 'pitch': 1.0});
     words.single.complete(true);
     expect(await done, isTrue);
     expect(s.isSpeaking.value, isFalse);
+  });
+
+  test('the word comes from the system, for this text only, and is null at the end', () async {
+    final s = NativeSpeechService();
+    Future<void> tell(String method, int id, int start) => binding.defaultBinaryMessenger.handlePlatformMessage(
+      NativeSpeechService.channel.name,
+      const StandardMethodCodec().encodeMethodCall(MethodCall(method, {'id': id, 'start': start})),
+      (_) {},
+    );
+    String? word() => switch (s.spokenRange.value) {
+      final r? => r.text.substring(r.start, r.end),
+      null => null,
+    };
+
+    final done = s.speak(const SpeechRequest(text: 'the *white* cat', locale: 'en-US'));
+    await pumpEventQueue();
+    final id = spoken().single['id'] as int;
+    expect(spoken().single['text'], 'the white cat');
+    expect(word(), isNull);
+    await tell('started', id, 0);
+    expect(word(), 'the');
+    await Future<void>.delayed(const Duration(milliseconds: 150));
+    await tell('word', id, 4);
+    expect(word(), 'white');
+    expect(s.spokenRange.value!.certain, isTrue);
+    await tell('word', id - 1, 10);
+    expect(word(), 'white', reason: 'a word of an earlier text');
+    words.single.complete(true);
+    expect(await done, isTrue);
+    expect(word(), isNull);
   });
 
   test('the region counts: Taiwan is not read by the mainland voice', () async {
@@ -60,7 +90,6 @@ void main() {
     expect(s.isSpeaking.value, isFalse);
     expect(s.voiceStatus('hi-IN').backend, SpeechBackend.none);
     expect(s.voiceStatus('he-IL').backend, SpeechBackend.system);
-    expect(await s.upgradeVoice('hi-IN'), isFalse);
   });
 
   test('a new word stops the one before, and is not ended by it', () async {

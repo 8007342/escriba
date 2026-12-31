@@ -11,6 +11,7 @@ import 'settings/scribble_beta.dart' as scribble_beta;
 import 'settings/shine.dart' as shine;
 import 'quick/quick_rows.dart';
 import '../../notebook_ui/drawn_icons.dart';
+import 'settings/voice_note.dart' as voice_note;
 import 'signature.dart';
 
 /// Settings as notebook interactions: ticks, a scribbled "recalibrate",
@@ -87,6 +88,7 @@ class _SettingsPageState extends State<SettingsPage> {
             const PencilLine('everything stays on this device')
           else
             PencilLine(vm.storageNote!, key: const Key('storage-note'), margin: const MarginNote('not saved!')),
+          ...voice_note.rows(context, vm),
           PageRow(
             margin: const MarginNote('careful!'),
             child: OnRules(
