@@ -6,4 +6,4 @@
 - [x] 4. Drawings for meanings (`word_art.dart`)
 - [x] 5. Join to the card and the left page
 - [x] 6. Sheet of all kinds; pictures on iPad and phone; overlap test at all text sizes
-- [x] 7. Analyze and whole suite
+- [ ] 7. Analyze and whole suite (analyze is clean; one test fails: `card_overlap_test.dart`, "text at 1.35, bold", rows of the left page cut at the page's end, the same on work/r2-card alone at 205e21a)

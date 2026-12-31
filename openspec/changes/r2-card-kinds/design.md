@@ -7,7 +7,7 @@ Counted over the 19 tracks, for a learner who understands English (`tool/card_ki
 | asked today | shown today | what a learner can take it for |
 |---|---|---|
 | copy a letter or word | write р | the Latin p |
-| a letter by its name | write er; for kana, Greek, Telugu, Devanagari, Macedonian: write o | 850 cards. For about 670 the "name" is only the sound. The sound o, the letter o, the shape o |
+| a letter by its name | write er; for kana, Greek, Telugu, Devanagari, Macedonian: write o | For most of these cards the "name" is only the sound. The sound o, the letter o, the shape o |
 | a letter by its sound | write “ē” | fine, but the script is not named |
 | a letter by a meaning | write candle | wanted is ろ, the first sign of the word for candle; 823 cards |
 | a word by its meaning | write son, write net, write pan | the meaning, or how it sounds: сон is "son" and means sleep, パン is "pan" and means bread |
@@ -63,3 +63,5 @@ In the spot of `CardLayout`: icon and clue on one swash; the verb goes. The sent
 ## D5. Drawings
 
 `word_art.dart` lists which drawing of `assets/scribbles/` stands for which English meaning; the learner's own language is shown in words beside it, always. A drawing appears only where the meaning is already in the question or the word in sight: copy, meaning, missing. The icons are drawn in code with the pens of the rail.
+
+Pen strips are the copy kind ("Write this … in one easy go."): they have nothing to hear.
