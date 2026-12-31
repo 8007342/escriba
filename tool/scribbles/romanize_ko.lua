@@ -99,7 +99,7 @@ function M.read(s)
     local r = word(w)
     local name = false
     for _, n in ipairs(M.names) do if w:find('^[^\u{AC00}-\u{D7A3}]*' .. n) or w:match('^%p*(.*)$'):sub(1, #n) == n then name = true end end
-    if start or name then r = r:gsub('^([^%w]*)(%l)', function(p, c) return p .. c:upper() end) end
+    if start and w ~= '하고' or name then r = r:gsub('^([^%w]*)(%l)', function(p, c) return p .. c:upper() end) end
     out[#out + 1] = gap .. r
     start = w:find('[.!?][\'"”’)]*$') ~= nil or w:find('^[—-]$') ~= nil
   end
