@@ -101,15 +101,15 @@ class _Ink extends InkController {
 /// Help that is still on the page until [gone].
 class _Help extends HintSequence {
   double grey = 1;
-  bool red = true;
+  bool strokesShown = true;
 
   @override
   double get model => grey;
   @override
-  bool get strokes => red;
+  bool get strokes => strokesShown;
   void gone() {
     grey = 0;
-    red = false;
+    strokesShown = false;
     notifyListeners();
   }
 }
