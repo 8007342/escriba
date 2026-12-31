@@ -9,4 +9,4 @@
 - [x] 7 Screenshots in several scripts at three sizes, looked at and corrected
 - [x] 8 Scribbles from: four steps, sentences only with evidence, the row for the settings
 - [x] 9 A picture of the missing word beside other drawings
-- [ ] 10 Whole suite and analyze
+- [x] 10 Whole suite and analyze
