@@ -1,0 +1,14 @@
+{
+  "about": "The signs of Devanagari words, on the glyphs of Noto Sans Devanagari: points in font units, y up, in pen order. Order and direction after docs/research/hebrew-devanagari-stroke-order (ductus.md section 6, words.md section 2): FSI 1965, McGregor, Lambert. General rules, not a drawing of each sign. A sign that is not here has no settled order: ि (hook before or after the consonant), ै ौ (which upper stroke first), candrabindu (nothing found), nukta and conjuncts (no drawing compared).",
+  "uni093E": { "strokes": [[[128, 587], [128, 30]]], "headline": [0, 243] },
+  "uni0940": { "strokes": [[[128, 587], [128, 30]], [[125, 628], [91, 736], [28, 836], [-57, 862], [-137, 828], [-177, 736], [-149, 640]]], "headline": [0, 243] },
+  "uni0941": { "strokes": [[[-250, -75], [-185, -31], [-123, -22], [-47, -52], [-22, -121], [-40, -190], [-123, -228], [-220, -217], [-317, -169], [-425, -83]]] },
+  "uni0942": { "strokes": [[[-85, -205], [-176, -232], [-296, -132], [-162, -23], [-19, -71], [97, -248]]] },
+  "uni0947": { "strokes": [[[-400, 845], [-320, 858], [-253, 848], [-195, 781], [-133, 625]]] },
+  "uni094B": { "strokes": [[[128, 587], [128, 30]], [[-138, 847], [-58, 859], [33, 813], [90, 713], [125, 616]]], "headline": [0, 243] },
+  "uni0902": { "strokes": [[[-142, 784], [-130, 772], [-118, 760]]] },
+  "glyph00309": { "letter": "द", "strokes": [[[320, -95], [370, -62], [427, -41], [508, -68], [540, -146], [508, -220], [398, -251], [280, -215], [137, -103]]] },
+  "glyph00310": { "letter": "द", "strokes": [[[472, -217], [370, -246], [262, -146], [398, -41], [540, -118], [654, -260]]] },
+  "glyph00330": { "strokes": [[[-400, 845], [-320, 858], [-253, 848], [-195, 781], [-133, 625]], [[-71, 787], [-59, 775], [-47, 763]]] },
+  "glyph00438": { "strokes": [[[128, 587], [128, 30]], [[125, 628], [91, 736], [28, 836], [-57, 862], [-137, 828], [-177, 736], [-149, 640]], [[196, 828], [208, 816], [220, 804]]], "headline": [0, 243] }
+}
