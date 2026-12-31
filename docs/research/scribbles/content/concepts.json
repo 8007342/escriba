@@ -1,0 +1,12 @@
+{
+  "chemistry": ["beaker", "flask", "acid", "salt", "gas", "liquid", "metal", "gold", "oxygen", "reaction", "molecule", "laboratory"],
+  "physics": ["light", "sound", "force", "speed", "heat", "energy", "magnet", "mirror", "shadow", "weight", "wave", "electricity"],
+  "biology": ["cell", "seed", "root", "leaf", "bone", "blood", "brain", "skin", "egg", "bacteria", "species", "life"],
+  "countries": ["country", "capital city", "flag", "border", "island", "language", "map", "passport", "river", "king", "culture", "world"],
+  "business": ["meeting", "client", "contract", "price", "offer", "report", "team", "deadline", "invoice", "project", "agreement", "company"],
+  "technology": ["computer", "screen", "keyboard", "password", "battery", "cable", "message", "robot", "network", "file", "button", "camera"],
+  "money_shopping": ["money", "coin", "shop", "market", "bag", "receipt", "discount", "customer", "wallet", "gift", "cheap", "expensive"],
+  "art_books": ["book", "story", "poem", "painting", "colour", "brush", "page", "letter (written message)", "museum", "theatre", "song", "library"],
+  "holidays": ["birthday", "party", "cake", "candle", "gift", "dance", "fireworks", "lantern", "guest", "family", "new year", "wish"],
+  "sea": ["sea", "wave", "fish", "boat", "sand", "beach", "shell", "whale", "island", "harbour", "salt", "storm"]
+}
