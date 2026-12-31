@@ -10,7 +10,7 @@ At 1.0 the test of D3 found smaller faults: the ✓ and ✗ of a left hand under
 
 ## D2. The cap
 
-A page keeps a least number of rules in its height and of rule heights in its width; measured by the test of D3, not guessed: 16 rules and 9.5 rule heights (`RuleMetrics.leastLines`, `leastWidth`). That gives every iPad window from 590 px wide up to about 1.3 times its usual text (1.30 to 1.33; larger system sizes stay there), and phones and windows of 375 to 390 px no larger text at all: their page is at the least width already. Tabs and tags are sized by the screen and do not grow.
+A page keeps a least number of rules in its height and of rule heights in its width; measured by the test of D3, not guessed: 16 rules and 9.5 rule heights (`RuleMetrics.leastLines`, `leastWidth`). That gives every iPad window from 590 px wide up to about 1.3 times its usual text (1.30 to 1.33; larger system sizes stay there), and phones and windows of 375 to 390 px no larger text at all: their page is at the least width already. Tabs and tags are sized by the screen and do not grow. On a left page with fewer than 17 rows the known letter gets one line instead of a block, no row stays blank, and the notes on examples and echoes come last: only they may need scrolling.
 
 ## D3. The measuring test
 

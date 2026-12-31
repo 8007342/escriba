@@ -252,6 +252,9 @@ void main() {
       await tester.pump();
       expect(find.byKey(const Key('cloze-scene')), findsOneWidget);
       expect(pc.card!.clozeScene!.activeBlankIndex, 0);
+      // The words of the sentence follow each other on the line.
+      final words = find.descendant(of: find.byKey(const Key('cloze-scene')), matching: find.byType(GestureDetector));
+      expect({for (final e in words.evaluate()) tester.getTopLeft(find.byWidget(e.widget)).dy}.length, lessThan(words.evaluate().length));
 
       // Tap a reading word -> speaks via TTS & opens margin gloss without leaving the page!
       final spokenBefore = speech.spoken.length;
