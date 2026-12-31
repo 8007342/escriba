@@ -127,12 +127,16 @@ class Director {
     }
   }
 
-  /// The band of the next card.
-  Band want() {
+  /// Something more was given: two easy waves are needed again.
+  void gaveMore() => _easyWaves = 0;
+
+  /// The band of the next card. [warm]: a learner in full flow needs no easy
+  /// card at the end of the round.
+  Band want({bool warm = false}) {
     final c = config;
     final short = _cards < c.opening + c.closing + 2;
     if (!short && _issued < c.opening) return Band(DirectorPhase.opening, c.easyFrom, 1, 0.93);
-    if (!short && _issued >= _cards - c.closing) {
+    if (!short && !warm && _issued >= _cards - c.closing) {
       final last = _issued >= _cards - 1;
       return Band(DirectorPhase.closing, last ? c.reliefFrom : c.easyFrom, 1, last ? 0.98 : 0.93);
     }

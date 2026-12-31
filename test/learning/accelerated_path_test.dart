@@ -69,7 +69,7 @@ void main() {
       return (sizes, p.sessionNewItems);
     }
 
-    test('clean and quick: from 4 to 7 in three batches, 24 new items', () {
+    test('clean and quick: from 5 to 7 in two batches, 28 new items by then', () {
       final items = letters(60);
       final p = planner(items);
       final sizes = [p.batchSize];
@@ -80,16 +80,16 @@ void main() {
         if (p.batchSize == 7) limitAtSeven = p.sessionNewItems;
         answer(p, c, items, ratio: 1.1, shape: 0.88);
       }
-      expect(sizes, [4, 5, 6, 7]);
-      expect(limitAtSeven, 24);
+      expect(sizes, [5, 6, 7]);
+      expect(limitAtSeven, 28);
     });
 
     test('never past 8', () => expect(run(1.1).$1.last, lessThanOrEqualTo(8)));
 
-    test('accurate but slow: 6 at most, 12 new items', () {
+    test('accurate but slow: 6 at most, 24 new items', () {
       final (sizes, limit) = run(1.6);
-      expect(sizes, [4, 5, 6]);
-      expect(limit, 12);
+      expect(sizes, [5, 6]);
+      expect(limit, 24);
     });
 
     test('children: as before', () {
@@ -130,10 +130,34 @@ void main() {
           [Assistance.trace, Assistance.recall, Assistance.recall]);
     });
 
-    test('not cruising: the ordinary rungs and three recalls', () {
-      final levels = [for (final c in cardsForNewLetter(ratio: 1.15)) c.assistance];
-      expect(levels.where((l) => l == Assistance.recall), hasLength(3));
-      expect(levels, contains(Assistance.coverWriteCompare));
+    test('not cruising: from the trace to memory too', () {
+      expect([for (final c in cardsForNewLetter(ratio: 1.15)) c.assistance],
+          [Assistance.trace, Assistance.recall, Assistance.recall]);
+    });
+
+    test('someone who misses often takes every rung', () {
+      final items = letters(20);
+      // Three of the last five recalls were right.
+      ItemState shaky(String key) {
+        var t = start.subtract(const Duration(days: 1));
+        return applyAll(acquiredState(key, start.subtract(const Duration(days: 30))), [
+          for (final ok in [true, false, true, false, true])
+            rec(Assistance.recall, t = t.add(const Duration(minutes: 1)), legible: ok, session: 'y'),
+        ]);
+      }
+
+      final sure = planner(items, states: {for (final i in items.take(6)) i.stateKey: acquiredState(i.stateKey, start.subtract(const Duration(days: 30)))});
+      final unsure = planner(items, states: {for (final i in items.take(6)) i.stateKey: shaky(i.stateKey)});
+      Assistance after(SessionPlanner p) {
+        final i = items[10];
+        return p.recordOutcome(AttemptOutcome(
+          itemId: i.id, script: 'cyrl', level: Assistance.trace, legible: true, shapeScore: 0.8,
+          duration: expectedTime(i, baseline, 1.5) * 1.1, at: start,
+        )).progress.level;
+      }
+
+      expect(after(sure), Assistance.recall);
+      expect(after(unsure), isNot(Assistance.recall));
     });
 
     test('a child keeps three recalls', () {
@@ -141,7 +165,7 @@ void main() {
       expect(levels.where((l) => l == Assistance.recall), hasLength(3));
     });
 
-    test('half the cards are words', () {
+    test('one card in four is a word while letters are left, half without that cap', () {
       double share(PacingConfig config) {
         final items = letters(40);
         final words = [
@@ -167,11 +191,12 @@ void main() {
       }
 
       // Without the share a proficient word writer gets anyway.
-      final cruising = share(const PacingConfig(asksNewScripts: false, silentProbeAfter: 1000, maxSessionCards: 600, wordShareProficient: 0.25));
+      final cruising = share(const PacingConfig(asksNewScripts: false, silentProbeAfter: 1000, maxSessionCards: 600, wordShareProficient: 0.25, wordShareMeeting: 1));
       final ordinary =
-          share(const PacingConfig(asksNewScripts: false, silentProbeAfter: 1000, maxSessionCards: 600, wordShareProficient: 0.25, wordShareCruising: 0));
-      expect(cruising, inInclusiveRange(0.4, 0.6));
+          share(const PacingConfig(asksNewScripts: false, silentProbeAfter: 1000, maxSessionCards: 600, wordShareProficient: 0.25, wordShareCruising: 0, wordShareMeeting: 1));
       expect(ordinary, lessThan(cruising));
+      expect(cruising, inInclusiveRange(0.4, 0.6));
+      expect(share(const PacingConfig(asksNewScripts: false, silentProbeAfter: 1000, maxSessionCards: 600)), inInclusiveRange(0.15, 0.28), reason: 'letters are left to meet');
     });
 
     test('speed never replaces days: a perfect day acquires, it does not master', () {

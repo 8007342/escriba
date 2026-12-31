@@ -154,16 +154,16 @@ void main() {
       return out;
     }
 
-    test('new letters refill one by one (adult): a place is free as soon as one is acquired', () {
+    test('new letters refill one by one (adult): a place is free as soon as one is met', () {
       final items = itemsFor(['arab', 'cyrl'], 10);
       final clock = Clock(start);
       final p = planner(clock, items: items);
       final news = withOpenItems(p, clock, 80);
       expect(news.first.$1.assistance, Assistance.trace);
-      expect(news.take(4).every((e) => e.$2.length < 4), isTrue);
-      expect(news.length, greaterThan(4), reason: 'batches chain within a session');
-      expect(news[4].$2, isNotEmpty, reason: 'the fifth does not wait for all four');
-      expect(news.every((e) => e.$2.length < config.batchMaxAdult), isTrue);
+      expect(news.take(5).every((e) => e.$2.length < 5), isTrue);
+      expect(news.length, greaterThan(5), reason: 'batches chain within a session');
+      expect(news[5].$2, isNotEmpty, reason: 'the sixth does not wait for all five');
+      expect(news.every((e) => e.$2.length < config.batchMaxAdult + config.metNotAcquiredMax), isTrue);
       expect(news.length, lessThanOrEqualTo(p.sessionNewItems));
       expect(p.sessionNewItems, lessThanOrEqualTo(config.sessionNewItemsCeilingAdult));
     });
@@ -181,9 +181,9 @@ void main() {
       final items = itemsFor(['arab'], 20);
       final clock = Clock(start);
       final p = planner(clock, items: items);
-      expect(p.batchSize, 4);
+      expect(p.batchSize, 5);
       final news = withOpenItems(p, clock, 80);
-      expect(p.batchSize, greaterThan(4));
+      expect(p.batchSize, greaterThan(5));
       expect(news.length, greaterThan(8));
     });
 

@@ -108,11 +108,15 @@ class AttemptOutcome {
     this.skipped = false,
     this.hinted = false,
     this.scheduled = true,
+    this.inOtherHand = false,
   });
 
   /// Written after a glimpse of the model; and whether the answer moves the
-  /// review schedule (`HelpCredit`). Not read yet: `nf-pace-and-hands`.
+  /// review schedule (`HelpCredit`).
   final bool hinted, scheduled;
+
+  /// Written in the other hand of the script than the card showed.
+  final bool inOtherHand;
 
   /// Words: whether each letter (in [LearningItem.components] order) was
   /// legible, when the grader judged the letters apart.

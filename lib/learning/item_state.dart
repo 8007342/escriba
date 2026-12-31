@@ -95,6 +95,7 @@ class ItemState {
       int rungSkip = 0,
       bool quick = false,
       bool cruising = false,
+      bool adult = false,
       bool schedule = true,
       String facet = 'form'}) {
     var rec = r.level == Assistance.recall &&
@@ -104,7 +105,7 @@ class ItemState {
     var newCard = card;
     final newFacets = Map<String, fsrs.Card>.of(facets);
     if (ReviewScheduler.feedsFsrs(r)) {
-      final tentative = stepMastery(progress, rec, config: config, rungSkip: rungSkip, quick: quick, cruising: cruising);
+      final tentative = stepMastery(progress, rec, config: config, rungSkip: rungSkip, quick: quick, cruising: cruising, adult: adult);
       if (tentative.state.isAcquiredOrBetter) {
         if (schedule || card == null) newCard = scheduler.review(card ?? scheduler.newCard(key, r.at), r);
         final priorFacet = newFacets[facet];
@@ -114,7 +115,7 @@ class ItemState {
         rec = rec.withInterval(intervalDays(newCard!));
       }
     }
-    final p = stepMastery(progress, rec, config: config, rungSkip: rungSkip, quick: quick, cruising: cruising);
+    final p = stepMastery(progress, rec, config: config, rungSkip: rungSkip, quick: quick, cruising: cruising, adult: adult);
     final keep = [...recent, rec];
     return copyWith(
       progress: p,

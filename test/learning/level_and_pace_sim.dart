@@ -124,6 +124,8 @@ Result run(
   bool reads = false,
   bool real = false,
   Map<String, HandSpec> hands = const {},
+  bool orderJudged = true,
+  void Function(int day, Card card, SessionPlanner planner, bool legible)? onCard,
 }) {
   // [reads]: the app reads the hand (HandReader) and asks nothing; a hidden
   // model fades in for who does not start writing. [real]: people are less
@@ -175,6 +177,7 @@ Result run(
         sessionId: 's${session++}',
         scheduler: testScheduler(),
         hands: hands,
+        squareScripts: const {'hans', 'hant', 'jpan'},
         director: director,
         reader: reader,
       );
@@ -287,13 +290,14 @@ Result run(
         level: waits ? Assistance.trace : c.assistance,
         legible: legible,
         shapeScore: legible ? (who.shape - 0.04 + 0.08 * rnd.nextDouble()).clamp(0.0, 1.0) : 0.4,
-        orderCorrect: c.isWord ? null : legible && rnd.nextDouble() < (assisted ? 0.92 : 0.85),
+        orderCorrect: c.isWord || !orderJudged ? null : legible && rnd.nextDouble() < (assisted ? 0.92 : 0.85),
         duration: expectedTime(item, baseline, novelty) * ratio,
         at: clock.t,
         initiationLatencyMs: waits ? 3500 : ((knows ? 500 : 1400) * (real ? math.exp(0.5 * gauss()) : 1)).round(),
         letters: letters,
         skipped: skipped,
       ));
+      onCard?.call(day, c, planner, legible);
 
       // Milestones of the reference script.
       final got = acquiredLetters(refKeys);
@@ -391,7 +395,7 @@ late Map<String, Deck> friendlyDecks;
     cat = await Catalog.load((f) => File('assets/content/$f').readAsString());
     decks = {};
     friendlyDecks = {};
-    for (final s in ['cyrl', 'arab', 'hebr', 'hang', 'jpan']) {
+    for (final s in ['cyrl', 'arab', 'hebr', 'hang', 'jpan', 'hans', 'latn-es']) {
       final letters = learningItemsFor(cat, s);
       decks[s] = Deck(s, letters, [for (final w in wordEntriesFor(cat, s, letters)) w.item]);
       friendlyDecks[s] = Deck(s, letters, [for (final w in wordEntriesFor(cat, s, letters, knownLanguages: const ['en'])) w.item]);
@@ -407,7 +411,7 @@ final twentySeeds = [for (var i = 1; i <= 20; i++) i];
   HandSpec? hand(String script) {
     final h = ScriptInfo.of(script).secondHand;
     if (h == null) return null;
-    return HandSpec(id: h.id, joined: h.joined, shapes: {
+    return HandSpec(id: h.id, shapes: {
       for (final i in decks[script]!.letters)
         i.stateKey: ?switch (cat.item(i.id)?.glyph) {
           final g? when g.runes.length == 1 => h.shapeOf(g),

@@ -9,9 +9,11 @@ void main() {
       const c = PacingConfig();
       expect(c.noveltyStart, 1.5);
       expect(c.noveltyEnd, 1.0);
-      expect(c.newItemsPerSession(LearnerProfile.adult), 4);
+      expect(c.newItemsPerSession(LearnerProfile.adult), 5);
       expect(c.newItemsPerSession(LearnerProfile.child), inInclusiveRange(2, 3));
-      expect(c.recallAccuracyGate, 0.85);
+      expect(c.recallAccuracyGate(LearnerProfile.child), 0.85);
+      expect([c.wordShareMeeting, c.metAfterCards, c.metNotAcquiredMax, c.helpedGap, c.handFollowsAfter], [0.25, 3, 12, 4, 2]);
+      expect([c.untidyLow, c.untidyCoverage], [0.60, 0.65]);
       expect(c.reviewShare, 0.70);
       expect(c.stopNewBelowAccuracy, 0.70);
       expect([
@@ -52,7 +54,7 @@ void main() {
             c.accelerates(p),
             c.opensEveryScript(p),
           ];
-      expect(of(LearnerProfile.adult), [4, 3, 8, 12, 4, 24, 30, 2, 8, false, true, true]);
+      expect(of(LearnerProfile.adult), [5, 3, 8, 24, 4, 32, 30, 2, 8, false, true, true]);
       expect(of(LearnerProfile.child), [2, 2, 3, 4, 0, 4, 12, 1, 5, true, false, false]);
     });
 

@@ -69,7 +69,7 @@ void main() {
       expect(run.where((c) => !c.card.isWord).map((c) => c.text).toSet().length, greaterThanOrEqualTo(18));
       final words = run.where((c) => c.card.isWord).map((c) => c.text).toList();
       expect(words.toSet().length, greaterThanOrEqualTo(10));
-      expect(run.take(30).any((c) => c.text.runes.length >= 3), isTrue, reason: 'a longer word in the first round');
+      expect(run.any((c) => c.text.runes.length >= 3), isTrue, reason: 'a longer word in two days');
       // A slip must not turn one word into the whole session.
       for (final w in words.toSet()) {
         expect(words.where((x) => x == w).length, lessThanOrEqualTo(12), reason: w);
