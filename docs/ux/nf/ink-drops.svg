@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 200" width="620" height="200"><title>Ink drops</title>
+<rect x="0" y="0" width="620" height="200" fill="#FFFEFB" />
+<line x1="0" y1="72" x2="620" y2="72" stroke="#BFD6F1"/>
+<line x1="0" y1="108" x2="620" y2="108" stroke="#BFD6F1"/>
+<line x1="0" y1="144" x2="620" y2="144" stroke="#BFD6F1"/>
+<line x1="0" y1="180" x2="620" y2="180" stroke="#BFD6F1"/>
+<line x1="40" y1="0" x2="40" y2="200" stroke="#E57373" stroke-width="1.2"/>
+<text x="60" y="100" font-size="24" fill="#1F2E5A" style="font-family:'Kalam','Comic Sans MS','Segoe Print',cursive" >colour:</text>
+<g transform="rotate(8 150 90)"><path d="M150 74 q14 18 10 28 a10.5 10.5 0 1 1 -20 0 q-4 -10 10 -28 z" fill="#16161A"/><circle cx="146" cy="103" r="2.6" fill="#FFFEFB"/></g>
+<text x="142" y="150" font-size="9" fill="#555" font-family="system-ui" transform="rotate(40 142 150)">black</text>
+<g transform="rotate(8 186 90)"><path d="M186 74 q14 18 10 28 a10.5 10.5 0 1 1 -20 0 q-4 -10 10 -28 z" fill="#1F2E5A"/><circle cx="182" cy="103" r="2.6" fill="#FFFEFB"/></g>
+<ellipse cx="186" cy="92" rx="17" ry="23" fill="none" stroke="#1F2E5A" stroke-width="1.6" transform="rotate(-6 186 92)"/>
+<text x="178" y="150" font-size="9" fill="#555" font-family="system-ui" transform="rotate(40 178 150)">blue-black</text>
+<g transform="rotate(8 222 90)"><path d="M222 74 q14 18 10 28 a10.5 10.5 0 1 1 -20 0 q-4 -10 10 -28 z" fill="#2B2A6B"/><circle cx="218" cy="103" r="2.6" fill="#FFFEFB"/></g>
+<text x="214" y="150" font-size="9" fill="#555" font-family="system-ui" transform="rotate(40 214 150)">indigo</text>
+<g transform="rotate(8 258 90)"><path d="M258 74 q14 18 10 28 a10.5 10.5 0 1 1 -20 0 q-4 -10 10 -28 z" fill="#3D1F3F"/><circle cx="254" cy="103" r="2.6" fill="#FFFEFB"/></g>
+<text x="250" y="150" font-size="9" fill="#555" font-family="system-ui" transform="rotate(40 250 150)">aubergine</text>
+<g transform="rotate(8 294 90)"><path d="M294 74 q14 18 10 28 a10.5 10.5 0 1 1 -20 0 q-4 -10 10 -28 z" fill="#5A3A22"/><circle cx="290" cy="103" r="2.6" fill="#FFFEFB"/></g>
+<text x="286" y="150" font-size="9" fill="#555" font-family="system-ui" transform="rotate(40 286 150)">sepia</text>
+<g transform="rotate(8 330 90)"><path d="M330 74 q14 18 10 28 a10.5 10.5 0 1 1 -20 0 q-4 -10 10 -28 z" fill="#0E5563"/><circle cx="326" cy="103" r="2.6" fill="#FFFEFB"/></g>
+<text x="322" y="150" font-size="9" fill="#555" font-family="system-ui" transform="rotate(40 322 150)">teal</text>
+<g transform="rotate(8 366 90)"><path d="M366 74 q14 18 10 28 a10.5 10.5 0 1 1 -20 0 q-4 -10 10 -28 z" fill="#4B2A7B"/><circle cx="362" cy="103" r="2.6" fill="#FFFEFB"/></g>
+<text x="358" y="150" font-size="9" fill="#555" font-family="system-ui" transform="rotate(40 358 150)">violet</text>
+<g transform="rotate(8 402 90)"><path d="M402 74 q14 18 10 28 a10.5 10.5 0 1 1 -20 0 q-4 -10 10 -28 z" fill="#6A1F4A"/><circle cx="398" cy="103" r="2.6" fill="#FFFEFB"/></g>
+<text x="394" y="150" font-size="9" fill="#555" font-family="system-ui" transform="rotate(40 394 150)">plum</text>
+<g transform="rotate(8 438 90)"><path d="M438 74 q14 18 10 28 a10.5 10.5 0 1 1 -20 0 q-4 -10 10 -28 z" fill="#4F5F85"/><circle cx="434" cy="103" r="2.6" fill="#FFFEFB"/></g>
+<text x="430" y="150" font-size="9" fill="#555" font-family="system-ui" transform="rotate(40 430 150)">slate</text>
+<g transform="rotate(8 474 90)"><path d="M474 74 q14 18 10 28 a10.5 10.5 0 1 1 -20 0 q-4 -10 10 -28 z" fill="#1E8A9A"/><circle cx="470" cy="103" r="2.6" fill="#FFFEFB"/></g>
+<text x="466" y="150" font-size="9" fill="#555" font-family="system-ui" transform="rotate(40 466 150)">turquoise</text>
+<g transform="rotate(8 510 90)"><path d="M510 74 q14 18 10 28 a10.5 10.5 0 1 1 -20 0 q-4 -10 10 -28 z" fill="#7A5BC0"/><circle cx="506" cy="103" r="2.6" fill="#FFFEFB"/></g>
+<text x="502" y="150" font-size="9" fill="#555" font-family="system-ui" transform="rotate(40 502 150)">lilac</text>
+<g transform="rotate(8 546 90)"><path d="M546 74 q14 18 10 28 a10.5 10.5 0 1 1 -20 0 q-4 -10 10 -28 z" fill="#A04474"/><circle cx="542" cy="103" r="2.6" fill="#FFFEFB"/></g>
+<text x="538" y="150" font-size="9" fill="#555" font-family="system-ui" transform="rotate(40 538 150)">rose</text>
+<text x="60" y="30" font-size="12" fill="#333" font-family="system-ui,sans-serif">Twelve inks as drops, darkest to lightest; the chosen one is circled.</text>
+</svg>

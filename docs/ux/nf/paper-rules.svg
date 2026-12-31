@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 520" width="1180" height="520"><title>Paper rules and box guidelines</title>
+<rect x="0" y="0" width="1180" height="520" fill="#EEE" />
+<rect x="20" y="30" width="360" height="440" fill="#FFFEFB" />
+<line x1="20" y1="102" x2="380" y2="102" stroke="#BFD6F1"/>
+<line x1="20" y1="138" x2="43" y2="138" stroke="#BFD6F1"/>
+<line x1="43" y1="138" x2="50" y2="138" stroke="#BFD6F1" stroke-opacity=".45"/>
+<line x1="367" y1="138" x2="380" y2="138" stroke="#BFD6F1"/>
+<line x1="360" y1="138" x2="367" y2="138" stroke="#BFD6F1" stroke-opacity=".45"/>
+<line x1="20" y1="174" x2="43" y2="174" stroke="#BFD6F1"/>
+<line x1="43" y1="174" x2="50" y2="174" stroke="#BFD6F1" stroke-opacity=".45"/>
+<line x1="367" y1="174" x2="380" y2="174" stroke="#BFD6F1"/>
+<line x1="360" y1="174" x2="367" y2="174" stroke="#BFD6F1" stroke-opacity=".45"/>
+<line x1="20" y1="210" x2="43" y2="210" stroke="#BFD6F1"/>
+<line x1="43" y1="210" x2="50" y2="210" stroke="#BFD6F1" stroke-opacity=".45"/>
+<line x1="367" y1="210" x2="380" y2="210" stroke="#BFD6F1"/>
+<line x1="360" y1="210" x2="367" y2="210" stroke="#BFD6F1" stroke-opacity=".45"/>
+<line x1="20" y1="246" x2="43" y2="246" stroke="#BFD6F1"/>
+<line x1="43" y1="246" x2="50" y2="246" stroke="#BFD6F1" stroke-opacity=".45"/>
+<line x1="367" y1="246" x2="380" y2="246" stroke="#BFD6F1"/>
+<line x1="360" y1="246" x2="367" y2="246" stroke="#BFD6F1" stroke-opacity=".45"/>
+<line x1="20" y1="282" x2="43" y2="282" stroke="#BFD6F1"/>
+<line x1="43" y1="282" x2="50" y2="282" stroke="#BFD6F1" stroke-opacity=".45"/>
+<line x1="367" y1="282" x2="380" y2="282" stroke="#BFD6F1"/>
+<line x1="360" y1="282" x2="367" y2="282" stroke="#BFD6F1" stroke-opacity=".45"/>
+<line x1="20" y1="318" x2="380" y2="318" stroke="#BFD6F1"/>
+<line x1="20" y1="354" x2="380" y2="354" stroke="#BFD6F1"/>
+<line x1="20" y1="390" x2="380" y2="390" stroke="#BFD6F1"/>
+<line x1="20" y1="426" x2="380" y2="426" stroke="#BFD6F1"/>
+<line x1="20" y1="462" x2="380" y2="462" stroke="#BFD6F1"/>
+<line x1="60" y1="30" x2="60" y2="470" stroke="#E57373" stroke-width="1.2"/><rect x="80" y="150" width="250" height="142" fill="none" stroke="#3E6FB0" stroke-opacity=".55" stroke-width="1.4"/><line x1="80" y1="181.24" x2="330" y2="181.24" stroke="#3E6FB0" stroke-opacity="0.25" stroke-dasharray="6 5"/><line x1="80" y1="209.64" x2="330" y2="209.64" stroke="#3E6FB0" stroke-opacity="0.3" stroke-dasharray="6 5"/><line x1="80" y1="252.24" x2="330" y2="252.24" stroke="#3E6FB0" stroke-opacity="0.6" stroke-dasharray=""/><line x1="80" y1="277.8" x2="330" y2="277.8" stroke="#3E6FB0" stroke-opacity="0.25" stroke-dasharray="2 5"/><text x="28" y="490" font-size="12" fill="#333" font-family="system-ui,sans-serif">Latin, Cyrillic, Greek: four lines (ascender, x-height, baseline, descender)</text>
+<text x="100" y="249.4" font-size="71" fill="#1F2E5A" style="font-family:'Kalam','Comic Sans MS','Segoe Print',cursive" >glad</text>
+<rect x="410" y="30" width="360" height="440" fill="#FFFEFB" />
+<line x1="410" y1="102" x2="770" y2="102" stroke="#BFD6F1"/>
+<line x1="410" y1="138" x2="443.8" y2="138" stroke="#BFD6F1"/>
+<line x1="443.8" y1="138" x2="450.8" y2="138" stroke="#BFD6F1" stroke-opacity=".45"/>
+<line x1="638.2" y1="138" x2="770" y2="138" stroke="#BFD6F1"/>
+<line x1="631.2" y1="138" x2="638.2" y2="138" stroke="#BFD6F1" stroke-opacity=".45"/>
+<line x1="410" y1="174" x2="443.8" y2="174" stroke="#BFD6F1"/>
+<line x1="443.8" y1="174" x2="450.8" y2="174" stroke="#BFD6F1" stroke-opacity=".45"/>
+<line x1="638.2" y1="174" x2="770" y2="174" stroke="#BFD6F1"/>
+<line x1="631.2" y1="174" x2="638.2" y2="174" stroke="#BFD6F1" stroke-opacity=".45"/>
+<line x1="410" y1="210" x2="443.8" y2="210" stroke="#BFD6F1"/>
+<line x1="443.8" y1="210" x2="450.8" y2="210" stroke="#BFD6F1" stroke-opacity=".45"/>
+<line x1="638.2" y1="210" x2="770" y2="210" stroke="#BFD6F1"/>
+<line x1="631.2" y1="210" x2="638.2" y2="210" stroke="#BFD6F1" stroke-opacity=".45"/>
+<line x1="410" y1="246" x2="443.8" y2="246" stroke="#BFD6F1"/>
+<line x1="443.8" y1="246" x2="450.8" y2="246" stroke="#BFD6F1" stroke-opacity=".45"/>
+<line x1="638.2" y1="246" x2="770" y2="246" stroke="#BFD6F1"/>
+<line x1="631.2" y1="246" x2="638.2" y2="246" stroke="#BFD6F1" stroke-opacity=".45"/>
+<line x1="410" y1="282" x2="443.8" y2="282" stroke="#BFD6F1"/>
+<line x1="443.8" y1="282" x2="450.8" y2="282" stroke="#BFD6F1" stroke-opacity=".45"/>
+<line x1="638.2" y1="282" x2="770" y2="282" stroke="#BFD6F1"/>
+<line x1="631.2" y1="282" x2="638.2" y2="282" stroke="#BFD6F1" stroke-opacity=".45"/>
+<line x1="410" y1="318" x2="770" y2="318" stroke="#BFD6F1"/>
+<line x1="410" y1="354" x2="770" y2="354" stroke="#BFD6F1"/>
+<line x1="410" y1="390" x2="770" y2="390" stroke="#BFD6F1"/>
+<line x1="410" y1="426" x2="770" y2="426" stroke="#BFD6F1"/>
+<line x1="410" y1="462" x2="770" y2="462" stroke="#BFD6F1"/>
+<line x1="450" y1="30" x2="450" y2="470" stroke="#E57373" stroke-width="1.2"/><rect x="470" y="150" width="142" height="142" fill="none" stroke="#3E6FB0" stroke-opacity=".55" stroke-width="1.4"/><path d="M470 221 h142 M541 150 v142 M470 150 l142 142 M612 150 l-142 142" stroke="#3E6FB0" stroke-opacity=".3" stroke-dasharray="5 5" fill="none"/><text x="418" y="490" font-size="12" fill="#333" font-family="system-ui,sans-serif">Chinese: rice grid (mi zi ge). Japanese, Korean: field grid</text>
+<rect x="800" y="30" width="360" height="440" fill="#FFFEFB" />
+<line x1="800" y1="102" x2="1160" y2="102" stroke="#BFD6F1"/>
+<line x1="800" y1="138" x2="823" y2="138" stroke="#BFD6F1"/>
+<line x1="823" y1="138" x2="830" y2="138" stroke="#BFD6F1" stroke-opacity=".45"/>
+<line x1="1147" y1="138" x2="1160" y2="138" stroke="#BFD6F1"/>
+<line x1="1140" y1="138" x2="1147" y2="138" stroke="#BFD6F1" stroke-opacity=".45"/>
+<line x1="800" y1="174" x2="823" y2="174" stroke="#BFD6F1"/>
+<line x1="823" y1="174" x2="830" y2="174" stroke="#BFD6F1" stroke-opacity=".45"/>
+<line x1="1147" y1="174" x2="1160" y2="174" stroke="#BFD6F1"/>
+<line x1="1140" y1="174" x2="1147" y2="174" stroke="#BFD6F1" stroke-opacity=".45"/>
+<line x1="800" y1="210" x2="823" y2="210" stroke="#BFD6F1"/>
+<line x1="823" y1="210" x2="830" y2="210" stroke="#BFD6F1" stroke-opacity=".45"/>
+<line x1="1147" y1="210" x2="1160" y2="210" stroke="#BFD6F1"/>
+<line x1="1140" y1="210" x2="1147" y2="210" stroke="#BFD6F1" stroke-opacity=".45"/>
+<line x1="800" y1="246" x2="823" y2="246" stroke="#BFD6F1"/>
+<line x1="823" y1="246" x2="830" y2="246" stroke="#BFD6F1" stroke-opacity=".45"/>
+<line x1="1147" y1="246" x2="1160" y2="246" stroke="#BFD6F1"/>
+<line x1="1140" y1="246" x2="1147" y2="246" stroke="#BFD6F1" stroke-opacity=".45"/>
+<line x1="800" y1="282" x2="823" y2="282" stroke="#BFD6F1"/>
+<line x1="823" y1="282" x2="830" y2="282" stroke="#BFD6F1" stroke-opacity=".45"/>
+<line x1="1147" y1="282" x2="1160" y2="282" stroke="#BFD6F1"/>
+<line x1="1140" y1="282" x2="1147" y2="282" stroke="#BFD6F1" stroke-opacity=".45"/>
+<line x1="800" y1="318" x2="1160" y2="318" stroke="#BFD6F1"/>
+<line x1="800" y1="354" x2="1160" y2="354" stroke="#BFD6F1"/>
+<line x1="800" y1="390" x2="1160" y2="390" stroke="#BFD6F1"/>
+<line x1="800" y1="426" x2="1160" y2="426" stroke="#BFD6F1"/>
+<line x1="800" y1="462" x2="1160" y2="462" stroke="#BFD6F1"/>
+<line x1="840" y1="30" x2="840" y2="470" stroke="#E57373" stroke-width="1.2"/><rect x="860" y="150" width="250" height="142" fill="none" stroke="#3E6FB0" stroke-opacity=".55" stroke-width="1.4"/><line x1="860" y1="249.4" x2="1110" y2="249.4" stroke="#3E6FB0" stroke-opacity=".6"/><text x="808" y="490" font-size="12" fill="#333" font-family="system-ui,sans-serif">Arabic, Hebrew, Devanagari: baseline (headline for Devanagari)</text>
+<text x="20" y="18" font-size="12" fill="#333" font-family="system-ui,sans-serif">Paper rules BFD6F1 (lighter than before). They end with a 12 px fade before the cleared band (10% of the box around it). The red margin is never cleared.</text>
+</svg>
