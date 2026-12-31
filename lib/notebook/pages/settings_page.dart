@@ -9,14 +9,17 @@ import 'settings/drive_draft.dart' as drive_draft;
 import 'settings/latin_words.dart' as latin_words;
 import 'settings/scribble_beta.dart' as scribble_beta;
 import 'settings/shine.dart' as shine;
+import 'quick/quick_rows.dart';
+import '../../notebook_ui/drawn_icons.dart';
 import 'signature.dart';
 
 /// Settings as notebook interactions: ticks, a scribbled "recalibrate",
 /// and a data-erase item that must be crossed out *and* confirmed with a
 /// tick in "yes, really" (no dialogs). Attributions are footnotes.
 class SettingsPage extends StatefulWidget {
-  const SettingsPage({super.key, required this.vm, required this.side});
+  const SettingsPage({super.key, required this.vm, required this.side, this.onLeaf});
 
+  final ValueChanged<PracticeLeaf>? onLeaf;
   final SettingsViewModel vm;
   final PageSide side;
 
@@ -46,53 +49,14 @@ class _SettingsPageState extends State<SettingsPage> {
         final m = RulesScope.of(context);
         final left = <Widget>[
           const PageTitle('Settings'),
-          const Heading('Writing', highlight: NotebookPalette.yellow),
-          CheckLine(
-            key: const Key('setting-touch'),
-            boxKey: const Key('setting-touch-box'),
-            label: 'write with my finger too',
-            value: vm.touchWriting,
-            onChanged: (v) => vm.touchWriting = v,
-          ),
-          CheckLine(
-            key: const Key('setting-calligraphy'),
-            boxKey: const Key('setting-calligraphy-box'),
-            label: 'notes on my calligraphy',
-            value: vm.calligraphyFeedback,
-            onChanged: (v) => vm.calligraphyFeedback = v,
-          ),
-          const PencilLine("(only style notes: it never changes what counts as right)"),
-          ...shine.rows(context, vm),
-          CheckLine(
-            key: const Key('setting-autocheck'),
-            boxKey: const Key('setting-autocheck-box'),
-            label: 'check each letter when it looks finished',
-            value: vm.autoCheck,
-            onChanged: (v) => vm.autoCheck = v,
-          ),
-          PageRow(
-            child: OnRules(
-              child: Wrap(
-                spacing: m.lineSpacing * 0.2,
-                crossAxisAlignment: WrapCrossAlignment.end,
-                children: [
-                  Text(
-                    'wait:',
-                    style: HandStyles.body(m, color: vm.autoCheck ? NotebookPalette.ink : NotebookPalette.pencil),
-                  ),
-                  for (final p in CheckPaceOption.values)
-                    Circled(
-                      key: Key('check-pace-${p.name}'),
-                      selected: vm.checkPace == p,
-                      seed: 'pace-${p.name}',
-                      semanticLabel: 'check pace ${p.name}',
-                      onSelected: () => vm.checkPace = p,
-                      child: Text(p.name, style: HandStyles.body(m)),
-                    ),
-                ],
-              ),
-            ),
-          ),
+          const Heading('On the top edge', highlight: NotebookPalette.yellow),
+          for (final (leaf, icon, text) in const [
+            (PracticeLeaf.pen, DrawnIcon.pen, 'my pen and its ink'),
+            (PracticeLeaf.hand, DrawnIcon.hand, 'left or right hand, finger, checking'),
+            (PracticeLeaf.voice, DrawnIcon.mouth, 'the voice, and what I practise'),
+            (PracticeLeaf.eye, DrawnIcon.eye, 'size, hints and corrections'),
+          ])
+            WayRow(key: Key('settings-to-${leaf.name}'), icon: icon, text: text, onTap: () => widget.onLeaf?.call(leaf)),
           if (vm.canInstallPwa) ...[
             const BlankLine(),
             const Heading('Install app', highlight: NotebookPalette.blue),
@@ -123,13 +87,6 @@ class _SettingsPageState extends State<SettingsPage> {
             const PencilLine('everything stays on this device')
           else
             PencilLine(vm.storageNote!, key: const Key('storage-note'), margin: const MarginNote('not saved!')),
-          CheckLine(
-            key: const Key('setting-local-adapt'),
-            boxKey: const Key('setting-local-adapt-box'),
-            label: 'adapt to my handwriting (stays on this device)',
-            value: vm.localAdaptation,
-            onChanged: (v) => vm.localAdaptation = v,
-          ),
           PageRow(
             margin: const MarginNote('careful!'),
             child: OnRules(

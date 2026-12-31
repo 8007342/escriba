@@ -6,10 +6,10 @@ import '../../app/view_models.dart';
 import '../paper_painter.dart';
 import 'alphabets_page.dart';
 import 'languages_page.dart';
-import 'pen_page.dart';
 import 'practice_page.dart';
 import 'progress_page.dart';
 import 'run_pages.dart';
+import 'quick/quick_page.dart';
 import 'scribble_page.dart';
 import 'settings_page.dart';
 
@@ -24,6 +24,8 @@ class SectionPage extends StatelessWidget {
     this.practiceLeaf = PracticeLeaf.now,
     this.onPracticeLeaf,
     this.onSection,
+    this.onBack,
+    this.settingsTabs = const [],
   });
 
   final Section section;
@@ -36,6 +38,13 @@ class SectionPage extends StatelessWidget {
   /// Practice: turns to another of the run's pages.
   final ValueChanged<PracticeLeaf>? onPracticeLeaf;
 
+  /// Back from a settings page to the exercise.
+  final VoidCallback? onBack;
+
+  /// The settings pages to choose from on the page itself, where they share
+  /// one tab.
+  final List<PracticeLeaf> settingsTabs;
+
   /// Turns to another section.
   final ValueChanged<Section>? onSection;
 
@@ -46,15 +55,15 @@ class SectionPage extends StatelessWidget {
     return switch (section) {
       Section.practice => switch (practiceLeaf) {
         PracticeLeaf.now => PracticePage(vm: vm.practice, side: side, onLanguages: toLanguages),
-        PracticeLeaf.pen => PenPage(vm: vm.practice, side: side, onLeaf: onPracticeLeaf),
         PracticeLeaf.start => RunStartPage(vm: vm.practice, side: side, onLeaf: onPracticeLeaf),
         PracticeLeaf.overview => RunOverviewPage(vm: vm.practice, side: side, onLeaf: onPracticeLeaf),
         PracticeLeaf.scribble => ScribblePage(vm: vm.practice, side: side, onLeaf: onPracticeLeaf),
+        final leaf => QuickPage(viewModels: vm, leaf: leaf, side: side, tabs: settingsTabs, onLeaf: onPracticeLeaf, onBack: onBack),
       },
       Section.alphabets => AlphabetsPage(vm: vm.alphabets, side: side, onLanguages: toLanguages),
       Section.languages => LanguagesPage(vm: vm.languages, side: side),
       Section.progress => ProgressPage(vm: vm.progress, side: side),
-      Section.settings => SettingsPage(vm: vm.settings, side: side),
+      Section.settings => SettingsPage(vm: vm.settings, side: side, onLeaf: onPracticeLeaf),
     };
   }
 }

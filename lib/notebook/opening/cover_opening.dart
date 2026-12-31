@@ -324,19 +324,24 @@ class CoverOpeningState extends State<CoverOpening> with SingleTickerProviderSta
     return Stack(
       fit: StackFit.expand,
       children: [
-        _cast(l.cover, 1 - lift),
-        _leaf(l.cover, theta, lift, BorderRadius.all(l.corner), CoverFace(layout: l)),
-        ClipRect(clipper: _Side(l.cover.left, left: false), child: CoverCoils(layout: l)),
+        _cast(l.cover, 1 - lift, fromLeft: !l.mirrored),
+        _leaf(l.cover, l.mirrored ? -theta : theta, lift, BorderRadius.all(l.corner), CoverFace(layout: l)),
+        ClipRect(
+          clipper: _Side(l.mirrored ? l.cover.right : l.cover.left, left: l.mirrored),
+          child: CoverCoils(layout: l),
+        ),
       ],
     );
   }
 
   /// The shadow the leaf throws on the page it uncovers.
-  Widget _cast(Rect r, double strength) => Positioned.fromRect(
+  Widget _cast(Rect r, double strength, {bool fromLeft = true}) => Positioned.fromRect(
     rect: r,
     child: DecoratedBox(
       decoration: BoxDecoration(
         gradient: LinearGradient(
+          begin: fromLeft ? Alignment.centerLeft : Alignment.centerRight,
+          end: fromLeft ? Alignment.centerRight : Alignment.centerLeft,
           colors: [
             Color.fromRGBO(0, 0, 0, 0.32 * strength),
             Color.fromRGBO(0, 0, 0, 0.08 * strength),

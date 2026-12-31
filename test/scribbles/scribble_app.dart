@@ -3,6 +3,7 @@ import 'package:escriba/app/section.dart';
 import 'package:escriba/app/services.dart';
 import 'package:escriba/app/view_models.dart';
 import 'package:escriba/notebook/notebook.dart';
+import 'package:escriba/notebook/page_flip.dart';
 import 'package:escriba/notebook/page_riffle.dart';
 import 'package:escriba/scribbles/library.dart';
 import 'package:escriba/scribbles/model.dart';
@@ -46,7 +47,7 @@ bool Function(ScribbleSentence) sentenceOf(String id) => (s) => s.id == id;
 
 ScribbleController scribblesOf(NotebookViewModels vms) => vms.practice.scribbles!;
 
-/// Taps the sticker and waits until the pages lie.
+/// Taps the Scribbles label and waits until the page lies.
 Future<void> toScribble(WidgetTester tester) async {
   await tester.tap(find.byKey(const Key('scribble-sticker')));
   await landed(tester);
@@ -55,11 +56,12 @@ Future<void> toScribble(WidgetTester tester) async {
 Future<void> landed(WidgetTester tester) async {
   await tester.pump();
   await tester.pump();
-  for (var i = 0; i < 40 && find.byType(PageRiffle).evaluate().isNotEmpty; i++) {
+  bool turns() => find.byType(PageRiffle).evaluate().isNotEmpty || find.byType(PageFlip).evaluate().isNotEmpty;
+  for (var i = 0; i < 40 && turns(); i++) {
     await tester.pump(const Duration(milliseconds: 50));
   }
   await tester.pump();
-  expect(find.byType(PageRiffle), findsNothing);
+  expect(turns(), isFalse);
   expect(tester.state<NotebookState>(find.byType(Notebook)).practiceLeaf, PracticeLeaf.scribble);
 }
 

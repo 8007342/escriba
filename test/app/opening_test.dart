@@ -91,11 +91,11 @@ void main() {
 
   group('where it lies', () {
     for (final (size, w, h, art, whole) in const [
-      (ipadWide, 536, 774, CoverArt.wide, true),
-      (ipadTall, 741, 1113, CoverArt.wide, true),
-      (phone, 343, 802, CoverArt.tall, true),
-      (Size(1366, 1024), 620, 972, CoverArt.wide, true),
-      (Size(1920, 1080), 890, 1028, CoverArt.wide, false),
+      (ipadWide, 536, 751, CoverArt.wide, true),
+      (ipadTall, 741, 1089, CoverArt.wide, true),
+      (phone, 343, 783, CoverArt.tall, true),
+      (Size(1366, 1024), 620, 950, CoverArt.wide, true),
+      (Size(1920, 1080), 890, 1006, CoverArt.wide, false),
     ]) {
       test('$size', () {
         final l = ClosedCoverLayout.of(size), open = NotebookLayout.of(size);

@@ -14,7 +14,7 @@ import '../../test/scribbles/scribble_app.dart';
 import '../../test/scribbles/scribble_page_test.dart' show Shares;
 
 /// What to do before the picture.
-enum Then { nothing, right, wrong, riffle, quick, stay }
+enum Then { nothing, right, wrong, riffle }
 
 void main() {
   setUpAll(() async {
@@ -46,30 +46,18 @@ void main() {
     if (left) vms.practice.setPen(const PenSettings(leftHanded: true));
     final c = scribblesOf(vms)..hints = hints;
     await tester.pump(const Duration(milliseconds: 100));
-    if (then == Then.riffle) {
-      await tester.tap(find.byKey(const Key('scribble-sticker')));
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 450));
-      expect(find.byType(PageRiffle), findsOneWidget);
-    } else if (then != Then.stay) {
-      await toScribble(tester);
-    }
-    if (then == Then.right || then == Then.wrong) {
+    await toScribble(tester);
+    if (then != Then.nothing) {
       await writeInBox(tester, c, at: .3);
       await writeInBox(tester, c, at: .55);
       await check(tester);
       await tester.pump(const Duration(milliseconds: 1500));
     }
-    if (then == Then.quick) {
-      await tester.tap(find.byKey(const Key('practice-quick')));
+    if (then == Then.riffle) {
+      await tester.tap(find.byKey(const Key('scribble-corner')));
       await tester.pump();
-      await tester.pump(const Duration(milliseconds: 600));
-      await tester.scrollUntilVisible(find.textContaining('about:'), 200, scrollable: find.descendant(of: find.byKey(const Key('quick-settings-sheet')), matching: find.byType(Scrollable)).first);
-      await tester.tap(find.byKey(const Key('quick-about-more')));
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 400));
-      await tester.scrollUntilVisible(find.byKey(const Key('quick-topic-work')), 100, scrollable: find.descendant(of: find.byKey(const Key('quick-settings-sheet')), matching: find.byType(Scrollable)).first);
-      await tester.pump(const Duration(milliseconds: 400));
+      await tester.pump(const Duration(milliseconds: 250));
+      expect(find.byType(PageRiffle), findsOneWidget);
     }
     await expectLater(find.byType(EscribaApp), matchesGoldenFile('../../docs/ux/scribble-$name.png'));
     await closeApp(tester, s);
@@ -98,7 +86,4 @@ void main() {
   testWidgets('right on a phone', (t) => shot(t, 'phone-right', phone, track: es, id: 'es.holidays.8', then: Then.right));
   testWidgets('wrong', (t) => shot(t, 'landscape-wrong', ipad, track: es, id: 'es.cooking.8', then: Then.wrong));
   testWidgets('riffle', (t) => shot(t, 'landscape-riffle', ipad, track: es, id: 'es.cooking.8', then: Then.riffle));
-  testWidgets('quick settings', (t) => shot(t, 'landscape-quick', ipad, track: es, id: 'es.cooking.8', then: Then.quick));
-  testWidgets('sticker', (t) => shot(t, 'landscape-sticker', ipad, track: es, id: 'es.cooking.8', then: Then.stay));
-  testWidgets('sticker on a phone', (t) => shot(t, 'phone-sticker', phone, track: es, id: 'es.cooking.8', then: Then.stay));
 }
