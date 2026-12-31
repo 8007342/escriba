@@ -39,6 +39,7 @@ class LanguagesPage extends StatelessWidget {
     const Heading('Hobbies', highlight: NotebookPalette.lime),
     for (final o in vm.interests.where((i) => i.hobby)) _interest(o),
     const PencilLine('words and texts come from the topics you tick'),
+    if (vm.topicsNote case final note?) PencilLine(note),
   ];
 
   Widget _interest(InterestOption o) => CheckLine(

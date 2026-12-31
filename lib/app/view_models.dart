@@ -1167,8 +1167,11 @@ abstract interface class LanguagesViewModel implements Listenable {
   /// The table "I understand | Language | I'm learning", in a fixed order.
   List<LanguageRow> get rows;
 
-  /// Topic domains (generic and hobby).
+  /// Topic domains (generic and hobby) that a language being learned has.
   List<InterestOption> get interests;
+
+  /// Which topics exist so far in some languages only (null: none).
+  String? get topicsNote;
 
   /// Explanations come in the languages understood. One always stays ticked.
   void setUnderstood(String tag, bool on);
