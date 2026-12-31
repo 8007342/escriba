@@ -29,8 +29,11 @@ dependencies:
   clock: any
   fsrs: any
   idb_shim: any
+  # Saved progress in the iOS and Android apps (lib/storage/default_repository_native.dart).
+  idb_sqflite: any
   material_ui: any
   perfect_freehand: any
+  sqflite: any
   web: any
 
 dev_dependencies:
@@ -38,6 +41,8 @@ dev_dependencies:
     sdk: flutter
   # Recommended lints, activated in analysis_options.yaml.
   flutter_lints: any
+  # Runs the storage tests on a real SQLite file.
+  sqflite_common_ffi: any
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec

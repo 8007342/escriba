@@ -34,7 +34,7 @@ Constraints that stay:
 - *Alternative rejected:* a separate native project or a web view around the PWA. The first doubles the work; the second is what review guideline 4.2 refuses and gives no native benefit.
 
 ### D2. Native storage: the same `IdbRepository` on a SQLite-backed factory
-`createDefaultRepository` moves behind a conditional export. On native it builds `IdbRepository(getIdbFactorySqflite(...))` from `idb_sqflite`, with the database in the folder that the device backup includes (Application Support on iOS, the files folder on Android, both from `path_provider`).
+`createDefaultRepository` moves behind a conditional export. On native it builds `IdbRepository(getIdbFactorySqflite(...))` from `idb_sqflite`, with the database in sqflite's own folder, which the device backup includes (Documents on iOS, databases on Android). `path_provider` is not needed.
 
 - *Why:* `IdbRepository` and its migrations are reused unchanged; idb_shim's own page recommends the sqflite factory for mobile.
 - *Alternative:* idb_shim's sembast file factory, which needs no new package but keeps the whole database in memory and is described as "fine for tools and tests". Kept as the fallback if `idb_sqflite` gives trouble.

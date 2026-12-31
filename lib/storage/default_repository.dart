@@ -1,10 +1,5 @@
-/// The app's repository: IndexedDB in the browser (idb_shim falls back to
-/// memory where IndexedDB is missing, e.g. on the Dart VM).
+/// The app's repository: IndexedDB in the browser, SQLite in the iOS and
+/// Android apps.
 library;
 
-import 'package:idb_shim/idb_browser.dart' show idbFactoryBrowser;
-
-import 'idb_repository.dart';
-import 'repository.dart';
-
-Repository createDefaultRepository({String dbName = 'escriba'}) => IdbRepository(idbFactoryBrowser, dbName: dbName);
+export 'default_repository_native.dart' if (dart.library.js_interop) 'default_repository_web.dart';
