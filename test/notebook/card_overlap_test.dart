@@ -6,6 +6,8 @@
 import 'dart:math' as math;
 
 import 'package:escriba/app/practice_controller.dart';
+import 'package:escriba/app/script_info.dart';
+import 'package:escriba/app/services.dart' show SettingKeys;
 import 'package:escriba/app/view_models.dart';
 import 'package:escriba/learning/learning.dart' as learning;
 import 'package:escriba/notebook/pages/practice_page.dart';
@@ -20,8 +22,9 @@ import '../helpers.dart' show loadScriptFonts, loadUiFonts;
 /// Screens with the safe areas iPads and phones have there (left, top, right,
 /// bottom).
 const screens = [
-  (Size(1180, 820), EdgeInsets.only(top: 24, bottom: 20)),
-  (Size(820, 1180), EdgeInsets.only(top: 24, bottom: 20)),
+  // As the iPad simulator gives them.
+  (Size(1180, 820), EdgeInsets.only(top: 10, bottom: 20)),
+  (Size(820, 1180), EdgeInsets.only(top: 32, bottom: 20)),
   (Size(1194, 834), EdgeInsets.only(top: 24, bottom: 20)),
   (Size(834, 1194), EdgeInsets.only(top: 24, bottom: 20)),
   (Size(1024, 1366), EdgeInsets.only(top: 24, bottom: 20)),
@@ -214,7 +217,7 @@ void main() {
     _ => learning.Assistance.recall,
   };
 
-  for (final (scale, bold) in [(1.0, false), (1.15, false), (1.3, true)]) {
+  for (final (scale, bold) in [(1.0, false), (1.0, true), (1.12, false), (1.24, false), (1.35, true)]) {
     testWidgets('text at $scale${bold ? ', bold' : ''}', (tester) async {
       tester.platformDispatcher.textScaleFactorTestValue = scale;
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
@@ -226,15 +229,17 @@ void main() {
       final grader = FakeGrader();
       final found = <String, int>{};
       var states = 0;
-      final dice = math.Random((scale * 100).round());
+      final dice = math.Random((scale * 100).round() + const int.fromEnvironment('CARD_SEED'));
       for (final script in tracks) {
         final s = await testServices(grader: grader, profile: calibratedProfile(targets: [script]));
         if (s.targets.isEmpty) continue;
+        // Some learners write the letter they know first.
+        await s.setSetting(SettingKeys.showKnownSlot, tracks.indexOf(script) % 4 == 3);
         final p = (await pumpReal(tester, screens.first.$1, s)).practice as PracticeController..setAutoAdvance(false);
         for (final (id, word) in longest(p, script)) {
           for (final (screen, safe) in screens) {
             for (final stage in Stage.values) {
-              if (!all && dice.nextInt(16) != 0) continue;
+              if (!all && dice.nextInt(20) != 0) continue;
               for (final (hand, size) in all
                   ? [for (final h in [false, true]) for (final w in WritingSize.values) (h, w)]
                   : [(dice.nextBool(), WritingSize.values[dice.nextInt(4)])]) {
@@ -245,7 +250,22 @@ void main() {
                 p
                   ..setPen(PenSettings(leftHanded: hand))
                   ..setWritingSize(size);
-                p.present(learning.Card(itemId: id, script: script, assistance: levelOf(stage), isNew: false, isReview: false, isWord: word));
+                final second = ScriptInfo.of(script).secondHand?.id;
+                final kind = dice.nextInt(8);
+                final key = word ? s.wordEntry(id)!.item.stateKey : s.itemsFor(script).firstWhere((i) => i.id == id).stateKey;
+                s.saveState(learning.ItemState(key: key, progress: learning.MasteryProgress(state: kind.isEven ? learning.MasteryState.mastered : learning.MasteryState.learning)));
+                p.present(learning.Card(
+                  itemId: id,
+                  script: script,
+                  assistance: levelOf(stage),
+                  isNew: false,
+                  isReview: false,
+                  isWord: word,
+                  facet: learning.CardFacet.values[dice.nextInt(learning.CardFacet.values.length)],
+                  purpose: kind == 1 ? learning.CardPurpose.claim : learning.CardPurpose.ladder,
+                  hand: kind == 2 || kind == 3 ? second : null,
+                  reads: kind == 4 ? second : null,
+                ));
                 await tester.pump(const Duration(milliseconds: 20));
                 await tester.pump(const Duration(milliseconds: 200));
                 if (stage == Stage.helped) p.hint.tap();
@@ -293,4 +313,40 @@ void main() {
       expect(states, greaterThan(400));
     }, timeout: const Timeout(Duration(minutes: 30)));
   }
+
+  testWidgets('strips, word families and scenes', (tester) async {
+    final s = await testServices(profile: calibratedProfile(targets: const ['arab', 'cyrl']));
+    final p = (await pumpReal(tester, screens.first.$1, s)).practice as PracticeController..setAutoAdvance(false);
+    final enrichment = s.catalog.enrichment;
+    final cards = <String, VoidCallback>{
+      'strip': () => p.presentFluencyStrip('cyrl', const ['ж', 'щ', 'ю', 'ф', 'ж']),
+      for (final (i, l) in enrichment.morphLines.indexed) 'morph $i': () => p.presentMorphLine(l, stepIndex: l.words.length - 1),
+      for (final (i, c) in enrichment.clozeScenes.indexed) 'scene $i': () => p.presentClozeScene(c),
+    };
+    for (final scale in [1.0, 1.12, 1.24, 1.35]) {
+      tester.platformDispatcher.textScaleFactorTestValue = scale;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      for (final (screen, safe) in screens) {
+        tester.view
+          ..physicalSize = screen
+          ..padding = FakeViewPadding(left: safe.left, top: safe.top, right: safe.right, bottom: safe.bottom);
+        for (final MapEntry(key: name, value: show) in cards.entries) {
+          show();
+          await tester.pump(const Duration(milliseconds: 20));
+          await tester.pump(const Duration(milliseconds: 200));
+          final error = tester.takeException();
+          final wrong = [if (error != null) '$error'.split('\n').first, ...faults(tester, screen, safe)];
+          if (report) {
+            for (final w in wrong) {
+              debugPrint('$name $screen $scale: $w');
+            }
+          } else {
+            expect(wrong, isEmpty, reason: '$name $screen $scale');
+          }
+        }
+      }
+    }
+    await tester.pumpWidget(const SizedBox());
+    s.dispose();
+  });
 }

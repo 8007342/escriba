@@ -224,22 +224,18 @@ class PracticePage extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            OnRules(
-              child: Text(
-                [line.root, if (line.title.isNotEmpty) line.title].join('  ·  '),
-                style: HandStyles.small(m, color: NotebookPalette.pencil),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
+            HandText(
+              [line.root, if (line.title.isNotEmpty) line.title].join('  ·  '),
+              style: HandStyles.small(m, color: NotebookPalette.pencil),
             ),
-            OnRules(
-              child: Wrap(
-                spacing: 8,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                children: [
-                  for (final (i, st) in line.steps.indexed) ...[
-                    if (i > 0) Text('→', style: HandStyles.small(m, color: NotebookPalette.pencil)),
-                    Text(
+            // Each on the rules, so that a second row falls on the next one.
+            Wrap(
+              spacing: 8,
+              children: [
+                for (final (i, st) in line.steps.indexed) ...[
+                  if (i > 0) OnRules(child: Text('→', style: HandStyles.small(m, color: NotebookPalette.pencil))),
+                  OnRules(
+                    child: Text(
                       st.meaning.isEmpty ? st.text : '${st.text} (${st.meaning})',
                       key: Key('morph-step-$i'),
                       style: HandStyles.script(
@@ -248,9 +244,9 @@ class PracticePage extends StatelessWidget {
                         color: i == line.activeIndex ? NotebookPalette.ink : NotebookPalette.pencil,
                       ),
                     ),
-                  ],
+                  ),
                 ],
-              ),
+              ],
             ),
           ],
         ),
@@ -268,41 +264,39 @@ class PracticePage extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             TlatoaniMacronScene(sceneKey: scene.sceneKey, title: scene.title, height: m.lineSpacing * 3.0),
-            const SizedBox(height: 4),
             Wrap(
               spacing: 6,
-              runSpacing: 2,
               children: [
                 for (final (i, tok) in tokens.indexed)
                   if (tok.contains('_'))
-                    Text(
-                      tok,
-                      key: Key('cloze-blank-$i'),
-                      style: HandStyles.body(m, color: NotebookPalette.redPen),
+                    OnRules(
+                      child: Text(
+                        tok,
+                        key: Key('cloze-blank-$i'),
+                        style: HandStyles.body(m, color: NotebookPalette.redPen),
+                      ),
                     )
                   else
                     GestureDetector(
                       key: Key('reading-word-$i'),
                       onTap: () => vm.lookupReadingWord(tok.replaceAll(RegExp(r'[،。؟?!.,]'), '')),
-                      child: Text(
-                        tok,
-                        style: HandStyles.script(scriptCode, m.bodySize, color: NotebookPalette.ink).copyWith(
-                          decoration: TextDecoration.underline,
-                          decorationStyle: TextDecorationStyle.dotted,
-                          decorationColor: NotebookPalette.pencil,
+                      child: OnRules(
+                        child: Text(
+                          tok,
+                          style: HandStyles.script(scriptCode, m.bodySize, color: NotebookPalette.ink).copyWith(
+                            decoration: TextDecoration.underline,
+                            decorationStyle: TextDecorationStyle.dotted,
+                            decorationColor: NotebookPalette.pencil,
+                          ),
                         ),
                       ),
                     ),
               ],
             ),
-            OnRules(
-              child: Text(
+            HandText(
                 'blank ${scene.activeBlankIndex + 1}/${scene.blanks.length}: ${scene.blanks[scene.activeBlankIndex]}  ·  ${scene.meaning}',
                 style: HandStyles.small(m, color: NotebookPalette.pencil),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
               ),
-            ),
           ],
         ),
       ),
@@ -316,14 +310,10 @@ class PracticePage extends StatelessWidget {
       child: Row(
         children: [
           Expanded(
-            child: OnRules(
-              child: Text(
+            child: HandText(
                 '${gloss.word}${gloss.translit.isNotEmpty ? ' (${gloss.translit})' : ''}${gloss.meaning.isNotEmpty ? ' = ${gloss.meaning}' : ''}',
                 style: HandStyles.small(m, color: NotebookPalette.ink),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
               ),
-            ),
           ),
           ScribbleButton(
             label: 'ok',
@@ -716,7 +706,7 @@ class _WritingPageState extends State<_WritingPage> {
                   showNote: speaks && CardTheme.of(card) != CardTheme.sound && !vm.quickSettings.ttsMuted,
                 ),
               ),
-              at(layout.lift, LiftHint(key: const Key('lift-hint'), card: card, mirrored: left)),
+              at(layout.lift, LiftHint(key: const Key('lift-hint'), card: card)),
               at(
                 layout.rail,
                 CardRail(

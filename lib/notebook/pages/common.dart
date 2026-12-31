@@ -182,7 +182,7 @@ class PencilLine extends StatelessWidget implements RuledRow {
                 crossAxisAlignment: CrossAxisAlignment.baseline,
                 textBaseline: TextBaseline.alphabetic,
                 children: [
-                  Flexible(child: Text(text, style: _style(m), maxLines: 1, overflow: TextOverflow.ellipsis)),
+                  Flexible(child: FitLine(text, style: _style(m))),
                   const BetaMark(),
                 ],
               ),

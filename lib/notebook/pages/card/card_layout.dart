@@ -58,12 +58,17 @@ class CardLayout {
     required this.rail,
     required this.railColumns,
     required this.lift,
+    required this.drawing,
     required this.target,
     required this.mirrored,
   });
 
   /// Side of an icon's tap area, and the rail's distance from the box.
   static const double tap = 44, railGap = 10;
+
+  /// From the pen's tip to the middle of the resting hand, for a right hand:
+  /// about 3.5 cm to the side and 5.5 cm down, at an iPad's 52 px a cm.
+  static const Offset palmAt = Offset(185, 285);
 
   /// Check, eraser, start over the shape, eye.
   static const int icons = 4;
@@ -94,7 +99,7 @@ class CardLayout {
     Rect lines(int from, int count, {double? a, double? b}) => Rect.fromLTRB(a ?? left, from * l, b ?? right, (from + count) * l);
 
     // A phone has no room for the title and the ways out on one line.
-    final narrow = portrait && page.width < 11.5 * l;
+    final narrow = portrait && page.width < 12.5 * l;
     var row = 1;
     final skips = lines(narrow ? row++ : 0, 1);
     final aboutLines = portrait ? 2 : 0;
@@ -205,6 +210,16 @@ class CardLayout {
       railWidth,
       railHeight,
     );
+    // Under the resting hand, as far as the page goes. Its last rule is the
+    // page's last: the number is written below.
+    final palmX = box.center.dx + (leftHanded ? -palmAt.dx : palmAt.dx);
+    final liftRow = math.min(math.max(((box.center.dy + palmAt.dy) / l).round(), slotRow + count + 2), total) - 2;
+    final liftWidth = math.min(right - left, 8 * l);
+    final lift = Rect.fromLTWH((palmX - liftWidth / 2).clamp(left, right - liftWidth), liftRow * l, liftWidth, 2 * l);
+    // What is free beyond the icons.
+    final beyond = leftHanded
+        ? Rect.fromLTRB(left, spot.top, rail.left - railGap, math.min(spot.top + 4 * l, lift.top))
+        : Rect.fromLTRB(rail.right + railGap, spot.top, right, math.min(spot.top + 4 * l, lift.top));
     return CardLayout._(
       title: lines(0, 1),
       skips: skips,
@@ -221,7 +236,8 @@ class CardLayout {
       slot: lines(slotRow, count),
       rail: rail,
       railColumns: columns,
-      lift: Rect.fromLTWH(spot.left, (slotRow + count) * l, spot.width, 2 * l),
+      lift: lift,
+      drawing: squeezed || beyond.width < 2.5 * l || beyond.height < 2 * l ? null : beyond,
       target: target,
       mirrored: leftHanded,
     );
@@ -231,8 +247,11 @@ class CardLayout {
   /// of its own on a phone; [about] is empty in landscape.
   final Rect title, skips, about, notes;
 
+  /// Free room for a small drawing beyond the icons, or null.
+  final Rect? drawing;
+
   /// What to write, the lines of the box, the icons, and the pencil line
-  /// under the box (two rules, written on the second).
+  /// where the hand rests (two rules, written on the second).
   final Rect spot, slot, rail, lift;
 
   /// How many icons lie beside each other in [rail]: 1 or 2.
