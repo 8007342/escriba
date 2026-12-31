@@ -15,12 +15,12 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
 import '../ink/ink_controller.dart';
-import '../ink/model.dart' show InkStroke, LessonFrame;
 import '../ink/render/ink_painters.dart' show GuideKind;
 import '../ink/render/pen.dart' show PenSettings;
 import '../learning/assistance.dart';
 import '../learning/practice_focus.dart' show PracticeMode;
 import '../notebook_ui/theme.dart' show FeedbackTone;
+import '../scribbles/scribble_controller.dart' show ScribbleController;
 import 'hint_sequence.dart';
 import 'rewards.dart' show RewardView;
 import 'script_info.dart' show HandChoice;
@@ -904,55 +904,26 @@ class StrokeDemoView {
   final bool cellSpace;
 }
 
-/// A scribble written by the learner (`nf-scribbles` D6).
-@immutable
-class ScribbleAnswer {
-  const ScribbleAnswer({
-    required this.sentenceId,
-    required this.seed,
-    required this.template,
-    required this.script,
-    required this.text,
-    required this.isWord,
-    required this.itemId,
-    required this.reached,
-    required this.strokes,
-    required this.frame,
-    this.hand,
-    this.firstTry = true,
-  });
-
-  /// Stored with the attempt.
-  final String sentenceId, template;
-  final int seed;
-
-  /// The track, what belongs in the blank, and its item (null: not taught).
-  final String script, text;
-  final bool isWord;
-  final String? itemId;
-  final String? hand;
-
-  /// The help used.
-  final HintStep reached;
-
-  /// The ink, turned upright, and the box it was written in.
-  final List<InkStroke> strokes;
-  final LessonFrame frame;
-  final bool firstTry;
-}
-
-abstract interface class PracticeViewModel implements Listenable {
+/// What the layers of a writing box read (`slot_layers.dart`), on a card and
+/// on a scribble.
+abstract interface class WritingBoxView implements Listenable {
   /// The help in the writing box. It notifies by itself.
   HintSequence get hint;
+
+  /// Stroke data for the demo animation, when the target glyph has some.
+  StrokeDemoView? get demo;
 
   /// What the checked attempt earned (null: nothing, or not checked).
   RewardView? get reward;
 
   /// The warm edge around the box is lit.
   bool get fire;
+}
 
-  /// Checks a scribble and records what counts of it.
-  Future<AttemptFeedbackView> commitScribble(ScribbleAnswer answer);
+abstract interface class PracticeViewModel implements WritingBoxView {
+  /// The page of Scribbles, with its own box and its own records (null: none
+  /// here).
+  ScribbleController? get scribbles;
 
   /// The page of Practice to open on, and remembering it.
   PracticeLeaf get openLeaf;
@@ -979,9 +950,6 @@ abstract interface class PracticeViewModel implements Listenable {
 
   /// Ink of a writing slot.
   InkController inkFor(PracticeSlot slot);
-
-  /// Stroke data for the demo animation, when the target glyph has some.
-  StrokeDemoView? get demo;
 
   /// True during `coverWriteCompare` once the learner begins writing so
   /// the model hides until checked.

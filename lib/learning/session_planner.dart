@@ -2023,6 +2023,10 @@ class SessionPlanner {
     _changed.add(key);
   }
 
+  /// [st] changed outside this session's cards (a scribble); it is stored
+  /// already.
+  void adopt(ItemState st) => _states[st.key] = st;
+
   /// The model or a hint was shown on the open card.
   void noteHint() => _hinted = true;
 

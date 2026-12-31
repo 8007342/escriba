@@ -26,7 +26,11 @@ class CardRail extends StatelessWidget {
     this.pending,
     this.modelShown = false,
     this.onModel,
+    this.goesOn = true,
   });
+
+  /// The tick becomes the way to the next card once it is checked.
+  final bool goesOn;
 
   /// The attempt has its verdict.
   final bool checked;
@@ -59,7 +63,7 @@ class CardRail extends StatelessWidget {
         children: [
           PendingCheckArc(
             pending: checked ? null : pending,
-            child: checked
+            child: checked && goesOn
                 ? RailButton(id: 'practice-next', label: 'next', icon: RailIcon.arrow, rtl: rtl, color: NotebookPalette.ink, onTap: onNext)
                 : RailButton(id: 'practice-check', label: 'check', icon: RailIcon.tick, color: NotebookPalette.ink, onTap: onCheck),
           ),

@@ -604,6 +604,7 @@ class _WritingPageState extends State<_WritingPage> {
     final knownFont = fontFamilyFor(k.scriptCode);
     final hint = card.movementHint;
     final canPeek = card.knownReference == KnownReferenceMode.hidden && !vm.hintRevealed;
+    final sticker = StickerRoom.of(context);
     return LayoutBuilder(
       builder: (context, c) {
         final layout = CardLayout.of(
@@ -632,9 +633,9 @@ class _WritingPageState extends State<_WritingPage> {
             clipBehavior: Clip.none,
             children: [
               if (widget.portrait) ...[
-                margin(0, MarginNote(card.level.label, key: const Key('assistance-level'))),
+                margin(sticker > 0 ? m.lineSpacing : 0, MarginNote(card.level.label, key: const Key('assistance-level'))),
                 at(
-                  layout.title,
+                  Rect.fromLTRB(math.max(layout.title.left, sticker), layout.title.top, layout.title.right, layout.title.bottom),
                   OnRules(
                     child: Align(
                       alignment: Alignment.centerLeft,
@@ -941,7 +942,11 @@ class PracticeSlotView extends StatelessWidget {
     this.mark,
     this.strokeHint,
     this.showModel = false,
+    this.amongText = false,
   });
+
+  /// Words stand close beside the box: the ✓ / ✗ stays off them.
+  final bool amongText;
 
   final InkController ink;
 
@@ -959,7 +964,7 @@ class PracticeSlotView extends StatelessWidget {
 
   /// Feeds [layersUnderInk] and [layersOverInk]; null for the known slot,
   /// which has none.
-  final PracticeViewModel? vm;
+  final WritingBoxView? vm;
   final double nibAngle;
   final double nibWidth;
   final PenSettings pen;
@@ -1048,7 +1053,11 @@ class PracticeSlotView extends StatelessWidget {
         ...layers(layersOverInk),
         if (mark case final fb?)
           Positioned(
-            left: pen.leftHanded ? box.right - markSide * 0.75 : math.max(pageLeft + 2, box.left - markSide * 0.6),
+            left: amongText
+                ? (pen.leftHanded ? box.right - markSide * 0.9 : box.left - markSide * 0.1)
+                : pen.leftHanded
+                ? box.right - markSide * 0.75
+                : math.max(pageLeft + 2, box.left - markSide * 0.6),
             top: box.top,
             width: markSide,
             height: markSide,

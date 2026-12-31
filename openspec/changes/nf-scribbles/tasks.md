@@ -28,18 +28,18 @@ Groups 1 to 4 start after wave 0 of `nf-practice-page`. Groups 5 to 7 wait for `
 
 ## 5. The page (wave 2)
 
-- [ ] 5.1 `scribble_page.dart`: the composed page, the turned box with `uprightInk`, `RuleClearing(angle:)`, the rail
-- [ ] 5.2 `hints.dart`; the three quick-settings rows (next, hints, about)
-- [ ] 5.3 `sticker.dart` (hidden without a language); riffle in; the corner; NextScribble timer
+- [x] 5.1 `scribble_page.dart`: the composed page, the turned box (its slot is turned whole, no `uprightInk` needed), `RuleClearing(angle:)`, the rail
+- [x] 5.2 `hints.dart`; the three quick-settings rows (next, hints, about)
+- [x] 5.3 `sticker.dart` (hidden without a language); riffle in; the corner; NextScribble timer
 
 ## 6. Progress (wave 2)
 
-- [ ] 6.1 `commitScribble`: the table of D6; wrong and abandoned record nothing
-- [ ] 6.2 `open.last`, `shownAt`, the 30-minute rule
-- [ ] 6.3 Tests items 4, 6 to 10, 13
+- [x] 6.1 `scribble_controller.dart` and `scribble_progress.dart`: the table of D6; wrong and abandoned record nothing
+- [x] 6.2 `open.last`, `shownAt`, the 30-minute rule
+- [x] 6.3 Tests items 4, 6 to 10, 13
 
 ## 7. Proof (wave 2)
 
-- [ ] 7.1 `settings/scribble_beta.dart`; attributions; size budget test; `expectIdle`
-- [ ] 7.2 Screenshots at three sizes into `docs/ux/`
+- [x] 7.1 `settings/scribble_beta.dart`; attributions; size budget test; `expectIdle`
+- [x] 7.2 Screenshots at three sizes into `docs/ux/`
 - [ ] 7.3 (owner) Read the English, Spanish and French sentences; listen to the riffle on the iPad

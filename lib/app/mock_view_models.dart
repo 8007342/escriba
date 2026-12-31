@@ -24,7 +24,7 @@ class MockPractice extends ChangeNotifier implements PracticeViewModel {
   bool get fire => false;
 
   @override
-  Future<AttemptFeedbackView> commitScribble(ScribbleAnswer answer) => throw UnimplementedError('nf-scribbles');
+  Null get scribbles => null;
 
   @override
   PracticeLeaf openLeaf = PracticeLeaf.now;

@@ -9,7 +9,7 @@ import '../stroke_demo.dart' show reduceMotionOf;
 import 'slot_layers.dart';
 
 /// The grey model that comes and goes under the ink.
-Widget? breathLayer(BuildContext context, SlotGeometry g, PracticeViewModel vm) => BreathLayer(geometry: g, hint: vm.hint);
+Widget? breathLayer(BuildContext context, SlotGeometry g, WritingBoxView vm) => BreathLayer(geometry: g, hint: vm.hint);
 
 /// Draws the grey model of [hint] in the box of [geometry], in the slot's own
 /// coordinates (a turned box turns it by a transform around the slot). While

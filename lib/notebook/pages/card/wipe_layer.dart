@@ -10,7 +10,7 @@ import 'breath_layer.dart' show HintFrames;
 import 'slot_layers.dart';
 
 /// The red strokes, wiped away around the pen.
-Widget? wipeLayer(BuildContext context, SlotGeometry g, PracticeViewModel vm) =>
+Widget? wipeLayer(BuildContext context, SlotGeometry g, WritingBoxView vm) =>
     WipeLayer(geometry: g, hint: vm.hint, demo: vm.demo);
 
 /// Plays [demo] over the ink while [hint] shows strokes, and erases it around

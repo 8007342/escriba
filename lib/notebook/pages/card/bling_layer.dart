@@ -13,7 +13,7 @@ import '../stroke_demo.dart' show reduceMotionOf;
 import 'slot_layers.dart';
 
 /// The effect of a fine attempt, over the ink (`nf-ink-and-bling` D4).
-Widget? blingLayer(BuildContext context, SlotGeometry g, PracticeViewModel vm) {
+Widget? blingLayer(BuildContext context, SlotGeometry g, WritingBoxView vm) {
   final reward = vm.reward;
   final effect = Effect.byName(reward?.effect);
   return effect == null ? null : BlingLayer(key: ObjectKey(reward), effect: effect, geometry: g, hint: vm.hint);
