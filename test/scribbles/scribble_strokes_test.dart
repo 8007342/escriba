@@ -14,7 +14,6 @@ import 'scribble_app.dart';
 
 /// The stroke order on the page of Scribbles (`r2-word-strokes` D5).
 void main() {
-  final loader = RefGlyphLoader(bundle: SpaFallbackBundle());
   setUpAll(() async {
     await loadUiFonts();
     await loadScriptFonts();
@@ -33,6 +32,8 @@ void main() {
   for (final (id, track) in [('es.home.5', 'latn-es'), ('fr.people_family.1', 'latn-fr'), ('ja.people_family.1', 'jpan'), ('he.people_family.1', 'hebr')]) {
     testWidgets('$id: the strokes come by themselves, late, and stop at the pen', (tester) async {
       ScribbleController.source = FileScribbles(only: sentenceOf(id));
+      // One each: files asked for in one test's clock never arrive in the next.
+      final loader = RefGlyphLoader(bundle: SpaFallbackBundle());
       final s = (await tester.runAsync(
         () => testServices(grader: FakeGrader(), refFinder: loader.find, profile: calibratedProfile(targets: [track])),
       ))!;
