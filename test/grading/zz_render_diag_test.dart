@@ -9,8 +9,6 @@ import '../helpers.dart';
 import 'variant_harness.dart';
 import 'word_harness.dart';
 
-/// Not for main. First: git apply diag/debug-hook.patch (a debug string in the grader).
-/// Then: flutter test test/grading/zz_render_diag_test.dart
 const words = ['ים', 'כוח', 'משחק', 'ירח', 'לוח שנה', 'שנה חדשה', 'בית'];
 
 void main() {
@@ -19,7 +17,7 @@ void main() {
       await loadScriptFonts();
       final os = Platform.operatingSystem;
       final frame = harnessFrame();
-      for (final (g, font) in const [('ח', 'NotoSansHebrew'), ('ם', 'NotoSansHebrew'), ('כ', 'NotoSansHebrew'), ('ש', 'NotoSansHebrew')]) {
+      for (final (g, font) in const [('ח', 'NotoSansHebrew'), ('ם', 'NotoSansHebrew'), ('כ', 'NotoSansHebrew'), ('ש', 'NotoSansHebrew'), ('v', 'Kalam')]) {
         final r = await ReferenceMaskRenderer().render(g, TextStyle(fontFamily: font, height: 1.0), frame);
         final m = r.mask;
         File('diag/mask-$os-${g.runes.first.toRadixString(16)}.txt').writeAsStringSync(
@@ -33,7 +31,7 @@ void main() {
         final fr = unit == null ? frame : GradingFrame(box: GRect.fromLTWH(0, 0, unit * 1.4, unit * 1.4), baselineY: unit, unit: unit);
         Future<ReferenceMask> of(String g) => ReferenceMaskRenderer().render(g, const TextStyle(fontFamily: 'NotoSansHebrew', height: 1.0), fr);
         if (unit == 90.0) {
-          for (final g in ['ח', 'ת', 'ם', 'ס']) {
+          for (final g in ['ח', 'ת', 'ם', 'ס', 'ו', 'י', 'ן', 'ז', 'ד', 'ה']) {
             final r = await of(g);
             File('diag/skeleton-$os-${g.runes.first.toRadixString(16)}.txt').writeAsStringSync([
               for (var y = 0; y < r.mask.height; y++)
@@ -66,7 +64,12 @@ void main() {
         for (final w in words) {
           for (var seed = 0; seed < 3; seed++) {
             final ink = [for (final s in saved['$w/$seed'] as List) GradingStroke([for (final p in s as List) GPoint((p[0] as num).toDouble(), (p[1] as num).toDouble(), tMicros: p[2] as int)])];
+            await b.grade(ink, w, w);
+            final watch = Stopwatch()..start();
             final a = await b.grade(ink, w, w);
+            watch.stop();
+            // ignore: avoid_print
+            print('TIME ${w.length} ${watch.elapsedMicroseconds}');
             // ignore: avoid_print
             print('GRADE on=$os ink=$from $w/$seed ${a.legible ? 'ok' : 'NO'} match=${a.scores.match.toStringAsFixed(3)} shape=${a.scores.shape.toStringAsFixed(3)} proportion=${a.scores.proportion.toStringAsFixed(3)} position=${a.scores.position.toStringAsFixed(3)} coverage=${a.scores.coverage.toStringAsFixed(3)} extraInk=${a.scores.extraInk.toStringAsFixed(3)} off=[${a.legible ? '' : WordGrader.debugOff}] letters=${a.letters} fb=${a.feedbackKeys}');
           }

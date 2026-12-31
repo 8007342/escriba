@@ -1,0 +1,192 @@
+| script | correct | false reject | delayed (not complete) | other hands rejected | confusables accepted | look-alikes accepted | other letters accepted | missing dot accepted | extra dot accepted |
+|---|---|---|---|---|---|---|---|---|---|
+| latn, traced from the model font | 262 | 3.8% | 6.9% | 28.1% | 0.0% | – | 0.0% | 0.0% | 0.0% |
+| cyrl | 256 | 0.0% | 0.0% | 75.0% | 0.0% | 100.0% | 2.1% | – | – |
+| hebr | 256 | 3.1% | 12.5% | – | 2.5% | 66.7% | 0.0% | – | – |
+| deva | 256 | 0.0% | 15.2% | 34.4% | 0.0% | 75.0% | 2.1% | – | – |
+| all | 1030 | 1.7% | 8.6% | 41.4% | 2.1% | 75.0% | 1.0% | 0.0% | 0.0% |
+
+| variant group | false reject (all scripts) |
+|---|---|
+| size | 0.0% |
+| aspect | 2.1% |
+| slant/rotation | 0.5% |
+| offset | 1.6% |
+| wobble | 3.1% |
+| proportions | 0.0% |
+| dots | 50.0% |
+| natural | 2.7% |
+
+latn a allograph/Caveat legible=false est=overfull{} match=0.61 cov=0.65 extra=0.36 fb=[grading.missingParts, grading.extraInk] conf=
+latn a allograph/Caveat natural legible=false est=overfull{} match=0.60 cov=0.70 extra=0.31 fb=[grading.extraInk, grading.shape] conf=
+latn i correct/as model legible=true est=incomplete{strokes} match=0.92 cov=1.00 extra=0.13 fb=[grading.size.larger, grading.quality.smoothness] conf=
+latn i correct/smaller legible=true est=incomplete{strokes} match=0.92 cov=1.00 extra=0.13 fb=[grading.size.larger, grading.quality.smoothness] conf=
+latn i correct/larger legible=true est=incomplete{strokes} match=0.92 cov=1.00 extra=0.13 fb=[grading.quality.smoothness, grading.quality.fluency] conf=
+latn i correct/narrow legible=true est=incomplete{strokes} match=0.91 cov=1.00 extra=0.13 fb=[grading.size.larger, grading.quality.smoothness] conf=
+latn i correct/wide legible=true est=incomplete{strokes} match=0.91 cov=1.00 extra=0.15 fb=[grading.size.larger, grading.quality.smoothness] conf=
+latn i correct/short legible=false est=incomplete{strokes} match=0.91 cov=1.00 extra=0.15 fb=[grading.confusable] conf=l
+latn i correct/slant right legible=true est=incomplete{strokes} match=0.91 cov=1.00 extra=0.15 fb=[grading.size.larger, grading.quality.smoothness] conf=
+latn i correct/slant left legible=true est=incomplete{strokes} match=0.91 cov=1.00 extra=0.14 fb=[grading.size.larger, grading.quality.smoothness] conf=
+latn i correct/rotated legible=true est=incomplete{strokes} match=0.91 cov=1.00 extra=0.13 fb=[grading.size.larger, grading.quality.smoothness] conf=
+latn i correct/offset legible=true est=incomplete{strokes} match=0.92 cov=1.00 extra=0.13 fb=[grading.size.larger, grading.position] conf=
+latn i correct/wobble legible=false est=incomplete{strokes} match=0.78 cov=0.97 extra=0.24 fb=[grading.confusable] conf=l
+latn i correct/proportions legible=true est=incomplete{strokes} match=0.91 cov=1.00 extra=0.11 fb=[grading.size.larger, grading.quality.smoothness] conf=
+latn i correct/natural 0 legible=true est=incomplete{strokes} match=0.89 cov=1.00 extra=0.14 fb=[grading.size.larger, grading.quality.smoothness] conf=
+latn i correct/natural 1 legible=false est=incomplete{strokes} match=0.73 cov=0.89 extra=0.29 fb=[grading.confusable] conf=l
+latn i correct/natural 2 legible=false est=incomplete{strokes} match=0.88 cov=1.00 extra=0.15 fb=[grading.confusable] conf=l
+latn i correct/natural 3 legible=false est=incomplete{strokes} match=0.84 cov=1.00 extra=0.17 fb=[grading.confusable] conf=l
+latn i allograph/NotoSans legible=true est=incomplete{strokes} match=0.76 cov=1.00 extra=0.00 fb=[grading.aspect, grading.quality.smoothness] conf=
+latn i allograph/NotoSans natural legible=false est=incomplete{strokes} match=0.67 cov=0.94 extra=0.06 fb=[grading.shape] conf=
+latn i allograph/Caveat legible=true est=incomplete{strokes} match=0.93 cov=1.00 extra=0.13 fb=[grading.size.larger, grading.position] conf=
+latn i allograph/Caveat natural legible=false est=incomplete{strokes} match=0.80 cov=1.00 extra=0.22 fb=[grading.confusable] conf=í
+latn k allograph/NotoSans natural legible=false est=overfull{} match=0.64 cov=0.71 extra=0.35 fb=[grading.extraInk, grading.shape] conf=
+latn m allograph/Caveat legible=false est=plausible{} match=0.67 cov=0.66 extra=0.14 fb=[grading.shape] conf=
+latn m allograph/Caveat natural legible=false est=plausible{} match=0.64 cov=0.64 extra=0.22 fb=[grading.missingParts, grading.shape] conf=
+latn q allograph/Caveat legible=false est=plausible{} match=0.66 cov=0.73 extra=0.29 fb=[grading.shape] conf=
+latn q allograph/Caveat natural legible=false est=overfull{} match=0.62 cov=0.68 extra=0.33 fb=[grading.extraInk, grading.shape] conf=
+latn s allograph/Caveat legible=false est=overfull{} match=0.46 cov=0.58 extra=0.45 fb=[grading.missingParts, grading.extraInk] conf=
+latn s allograph/Caveat natural legible=false est=overfull{} match=0.38 cov=0.55 extra=0.45 fb=[grading.missingParts, grading.extraInk] conf=
+latn u allograph/Caveat natural legible=false est=plausible{} match=0.64 cov=0.67 extra=0.28 fb=[grading.shape] conf=
+latn à correct/narrow legible=false est=complete{} match=0.80 cov=0.87 extra=0.08 fb=[grading.confusable] conf=á
+latn à correct/dots moved legible=false est=complete{} match=0.79 cov=0.78 extra=0.13 fb=[grading.confusable] conf=á
+latn à correct/dots as dashes legible=false est=complete{} match=0.74 cov=0.78 extra=0.26 fb=[grading.confusable] conf=á
+latn à correct/marks as one stroke each legible=false est=incomplete{dots} match=0.72 cov=0.80 extra=0.20 fb=[grading.confusable] conf=è
+latn à correct/natural 0 legible=false est=complete{} match=0.80 cov=0.82 extra=0.12 fb=[grading.confusable] conf=á
+latn à allograph/NotoSans legible=false est=overfull{} match=0.78 cov=0.82 extra=0.17 fb=[grading.confusable] conf=è
+latn à allograph/NotoSans natural legible=false est=overfull{} match=0.77 cov=0.81 extra=0.17 fb=[grading.confusable] conf=è
+latn à allograph/Caveat legible=false est=plausible{} match=0.68 cov=0.71 extra=0.24 fb=[grading.shape] conf=
+latn à allograph/Caveat natural legible=false est=overfull{} match=0.65 cov=0.64 extra=0.31 fb=[grading.missingParts, grading.extraInk] conf=
+latn á correct/marks as one stroke each legible=true est=incomplete{dots} match=0.93 cov=1.00 extra=0.01 fb=[grading.quality.smoothness, grading.quality.fluency] conf=
+latn á allograph/NotoSans legible=false est=overfull{} match=0.63 cov=0.77 extra=0.43 fb=[grading.scribble] conf=
+latn á allograph/NotoSans natural legible=false est=overfull{} match=0.63 cov=0.76 extra=0.43 fb=[grading.scribble] conf=
+cyrl а allograph/Caveat legible=false est=overfull{} match=0.56 cov=0.63 extra=0.39 fb=[grading.missingParts, grading.extraInk] conf=
+cyrl а allograph/Caveat natural legible=false est=overfull{} match=0.52 cov=0.56 extra=0.40 fb=[grading.missingParts, grading.extraInk] conf=
+cyrl к allograph/Caveat natural legible=false est=overfull{} match=0.52 cov=0.52 extra=0.38 fb=[grading.missingParts, grading.extraInk] conf=
+cyrl т allograph/Caveat legible=false est=overfull{} match=0.17 cov=0.39 extra=0.74 fb=[grading.missingParts, grading.extraInk] conf=
+cyrl т allograph/Caveat natural legible=false est=overfull{} match=0.17 cov=0.38 extra=0.72 fb=[grading.missingParts, grading.extraInk] conf=
+cyrl в allograph/Caveat legible=false est=overfull{} match=0.46 cov=0.51 extra=0.36 fb=[grading.missingParts, grading.extraInk] conf=
+cyrl в allograph/Caveat natural legible=false est=plausible{} match=0.52 cov=0.55 extra=0.28 fb=[grading.missingParts, grading.shape] conf=
+cyrl р allograph/Caveat legible=false est=overfull{} match=0.54 cov=0.58 extra=0.42 fb=[grading.missingParts, grading.extraInk] conf=
+cyrl р allograph/Caveat natural legible=false est=overfull{} match=0.59 cov=0.68 extra=0.35 fb=[grading.extraInk, grading.shape] conf=
+cyrl р ACCEPTED look-alike/p match=0.95
+cyrl р ACCEPTED look-alike/p match=0.93
+cyrl у allograph/Caveat legible=false est=plausible{} match=0.61 cov=0.66 extra=0.26 fb=[grading.shape] conf=
+cyrl у ACCEPTED look-alike/y match=0.97
+cyrl у ACCEPTED look-alike/y match=0.96
+cyrl я allograph/Caveat legible=false est=overfull{} match=0.63 cov=0.70 extra=0.37 fb=[grading.extraInk, grading.shape] conf=
+cyrl д allograph/Caveat legible=false est=overfull{} match=0.51 cov=0.56 extra=0.35 fb=[grading.missingParts, grading.extraInk] conf=
+cyrl д allograph/Caveat natural legible=false est=overfull{} match=0.51 cov=0.58 extra=0.34 fb=[grading.missingParts, grading.extraInk] conf=
+cyrl з allograph/Caveat legible=false est=overfull{} match=0.53 cov=0.62 extra=0.39 fb=[grading.missingParts, grading.extraInk] conf=
+cyrl з allograph/Caveat natural legible=false est=overfull{} match=0.50 cov=0.58 extra=0.43 fb=[grading.missingParts, grading.extraInk] conf=
+cyrl з ACCEPTED other/э match=0.88
+cyrl и allograph/Caveat legible=false est=overfull{} match=0.39 cov=0.39 extra=0.56 fb=[grading.missingParts, grading.extraInk] conf=
+cyrl и allograph/Caveat natural legible=false est=overfull{} match=0.38 cov=0.39 extra=0.53 fb=[grading.missingParts, grading.extraInk] conf=
+cyrl ю allograph/Caveat legible=false est=overfull{} match=0.62 cov=0.64 extra=0.33 fb=[grading.missingParts, grading.extraInk] conf=
+cyrl ю allograph/Caveat natural legible=false est=overfull{} match=0.56 cov=0.60 extra=0.37 fb=[grading.missingParts, grading.extraInk] conf=
+cyrl ф allograph/Caveat legible=false est=plausible{} match=0.68 cov=0.73 extra=0.24 fb=[grading.shape] conf=
+cyrl ф allograph/Caveat natural legible=false est=plausible{} match=0.70 cov=0.79 extra=0.26 fb=[grading.shape] conf=
+cyrl ц allograph/Caveat natural legible=false est=overfull{} match=0.66 cov=0.71 extra=0.31 fb=[grading.extraInk, grading.shape] conf=
+cyrl ы allograph/Caveat legible=false est=plausible{} match=0.69 cov=0.77 extra=0.28 fb=[grading.shape] conf=
+cyrl ы allograph/Caveat natural legible=false est=overfull{} match=0.47 cov=0.51 extra=0.48 fb=[grading.missingParts, grading.extraInk] conf=
+hebr ו correct/offset legible=false est=complete{} match=0.92 cov=1.00 extra=0.00 fb=[grading.confusable] conf=ן
+hebr ר correct/narrow legible=false est=complete{} match=0.93 cov=0.99 extra=0.00 fb=[grading.confusable] conf=ך
+hebr ר correct/natural 0 legible=false est=complete{} match=0.87 cov=0.99 extra=0.06 fb=[grading.confusable] conf=ך
+hebr ד correct/natural 1 legible=false est=complete{} match=0.88 cov=0.91 extra=0.03 fb=[grading.confusable] conf=ך
+hebr ב ACCEPTED look-alike/כ match=0.86
+hebr כ ACCEPTED look-alike/ב match=0.90
+hebr ך ACCEPTED look-alike/ר match=0.95
+hebr ך ACCEPTED look-alike/ר match=0.96
+hebr נ ACCEPTED look-alike/ג match=0.82
+hebr נ ACCEPTED look-alike/ג match=0.86
+hebr ג ACCEPTED look-alike/נ match=0.83
+hebr ג ACCEPTED look-alike/נ match=0.86
+hebr ח correct/as model legible=true est=plausible{} match=0.93 cov=1.00 extra=0.00 fb=[grading.quality.smoothness, grading.quality.fluency] conf=
+hebr ח correct/smaller legible=true est=plausible{} match=0.93 cov=1.00 extra=0.00 fb=[grading.quality.smoothness, grading.quality.fluency] conf=
+hebr ח correct/larger legible=true est=plausible{} match=0.93 cov=1.00 extra=0.00 fb=[grading.quality.smoothness, grading.quality.fluency] conf=
+hebr ח correct/narrow legible=false est=plausible{} match=0.81 cov=0.98 extra=0.18 fb=[grading.confusable] conf=ת
+hebr ח correct/wide legible=true est=plausible{} match=0.93 cov=1.00 extra=0.00 fb=[grading.quality.smoothness, grading.quality.fluency] conf=
+hebr ח correct/short legible=true est=plausible{} match=0.93 cov=1.00 extra=0.00 fb=[grading.quality.smoothness, grading.quality.fluency] conf=
+hebr ח correct/slant right legible=true est=plausible{} match=0.94 cov=1.00 extra=0.00 fb=[grading.quality.smoothness, grading.quality.fluency] conf=
+hebr ח correct/slant left legible=true est=plausible{} match=0.93 cov=1.00 extra=0.00 fb=[grading.quality.smoothness, grading.quality.fluency] conf=
+hebr ח correct/rotated legible=false est=plausible{} match=0.86 cov=0.94 extra=0.05 fb=[grading.confusable] conf=ת
+hebr ח correct/offset legible=true est=plausible{} match=0.93 cov=1.00 extra=0.00 fb=[grading.baseline, grading.quality.smoothness] conf=
+hebr ח correct/wobble legible=false est=plausible{} match=0.84 cov=0.91 extra=0.04 fb=[grading.confusable] conf=ת
+hebr ח correct/proportions legible=true est=plausible{} match=0.93 cov=1.00 extra=0.00 fb=[grading.quality.smoothness, grading.quality.fluency] conf=
+hebr ח correct/natural 0 legible=true est=plausible{} match=0.86 cov=0.93 extra=0.06 fb=[grading.quality.smoothness, grading.quality.fluency] conf=
+hebr ח correct/natural 1 legible=true est=plausible{} match=0.85 cov=0.94 extra=0.04 fb=[grading.quality.smoothness, grading.quality.fluency] conf=
+hebr ח correct/natural 2 legible=false est=plausible{} match=0.78 cov=0.85 extra=0.16 fb=[grading.confusable] conf=ת
+hebr ח correct/natural 3 legible=true est=plausible{} match=0.90 cov=0.97 extra=0.00 fb=[grading.quality.smoothness, grading.quality.fluency] conf=
+hebr ת correct/as model legible=true est=plausible{} match=0.98 cov=1.00 extra=0.00 fb=[grading.quality.smoothness, grading.quality.fluency] conf=
+hebr ת correct/smaller legible=true est=plausible{} match=0.98 cov=1.00 extra=0.00 fb=[grading.quality.smoothness, grading.quality.fluency] conf=
+hebr ת correct/larger legible=true est=plausible{} match=0.98 cov=1.00 extra=0.00 fb=[grading.quality.smoothness, grading.quality.fluency] conf=
+hebr ת correct/narrow legible=true est=plausible{} match=0.94 cov=1.00 extra=0.00 fb=[grading.quality.smoothness, grading.quality.fluency] conf=
+hebr ת correct/wide legible=true est=plausible{} match=0.98 cov=1.00 extra=0.00 fb=[grading.quality.smoothness, grading.quality.fluency] conf=
+hebr ת correct/short legible=true est=plausible{} match=0.98 cov=1.00 extra=0.00 fb=[grading.quality.smoothness, grading.quality.fluency] conf=
+hebr ת correct/slant right legible=true est=plausible{} match=0.97 cov=1.00 extra=0.00 fb=[grading.quality.smoothness, grading.quality.fluency] conf=
+hebr ת correct/slant left legible=true est=plausible{} match=0.98 cov=1.00 extra=0.00 fb=[grading.quality.smoothness, grading.quality.fluency] conf=
+hebr ת correct/rotated legible=true est=plausible{} match=0.94 cov=1.00 extra=0.01 fb=[grading.quality.smoothness, grading.quality.fluency] conf=
+hebr ת correct/offset legible=true est=plausible{} match=0.98 cov=1.00 extra=0.00 fb=[grading.quality.smoothness, grading.quality.fluency] conf=
+hebr ת correct/wobble legible=true est=plausible{} match=0.92 cov=1.00 extra=0.00 fb=[grading.quality.smoothness, grading.quality.fluency] conf=
+hebr ת correct/proportions legible=true est=plausible{} match=0.98 cov=1.00 extra=0.00 fb=[grading.quality.smoothness, grading.quality.fluency] conf=
+hebr ת correct/natural 0 legible=true est=plausible{} match=0.91 cov=0.98 extra=0.01 fb=[grading.quality.smoothness, grading.quality.fluency] conf=
+hebr ת correct/natural 1 legible=true est=plausible{} match=0.88 cov=0.94 extra=0.06 fb=[grading.quality.smoothness, grading.quality.fluency] conf=
+hebr ת correct/natural 2 legible=true est=plausible{} match=0.94 cov=1.00 extra=0.00 fb=[grading.quality.smoothness, grading.quality.fluency] conf=
+hebr ת correct/natural 3 legible=true est=plausible{} match=0.93 cov=1.00 extra=0.00 fb=[grading.quality.smoothness, grading.quality.fluency] conf=
+hebr ת ACCEPTED confusable/ח match=0.90
+deva म allograph/Kalam legible=false est=overfull{} match=0.68 cov=0.80 extra=0.32 fb=[grading.extraInk, grading.shape] conf=
+deva म allograph/Kalam natural legible=false est=overfull{} match=0.70 cov=0.81 extra=0.31 fb=[grading.extraInk, grading.shape] conf=
+deva न allograph/Kalam legible=false est=overfull{} match=0.73 cov=0.93 extra=0.35 fb=[grading.extraInk] conf=
+deva न allograph/Kalam natural legible=false est=complete{} match=0.74 cov=0.91 extra=0.29 fb=[grading.confusable] conf=ख
+deva ई correct/as model legible=true est=incomplete{headline} match=0.95 cov=1.00 extra=0.00 fb=[grading.quality.smoothness, grading.quality.fluency] conf=
+deva ई correct/smaller legible=true est=incomplete{headline} match=0.95 cov=1.00 extra=0.00 fb=[grading.quality.smoothness, grading.quality.fluency] conf=
+deva ई correct/larger legible=true est=incomplete{headline} match=0.95 cov=1.00 extra=0.00 fb=[grading.quality.smoothness, grading.quality.fluency] conf=
+deva ई correct/narrow legible=true est=incomplete{headline} match=0.95 cov=1.00 extra=0.00 fb=[grading.quality.smoothness, grading.quality.fluency] conf=
+deva ई correct/wide legible=true est=incomplete{headline} match=0.96 cov=1.00 extra=0.00 fb=[grading.quality.smoothness, grading.quality.fluency] conf=
+deva ई correct/short legible=true est=incomplete{headline} match=0.96 cov=1.00 extra=0.00 fb=[grading.quality.smoothness, grading.quality.fluency] conf=
+deva ई correct/slant right legible=true est=incomplete{headline} match=0.94 cov=0.99 extra=0.00 fb=[grading.quality.smoothness, grading.quality.fluency] conf=
+deva ई correct/slant left legible=true est=incomplete{headline} match=0.95 cov=1.00 extra=0.00 fb=[grading.quality.smoothness, grading.quality.fluency] conf=
+deva ई correct/rotated legible=true est=incomplete{headline} match=0.92 cov=1.00 extra=0.02 fb=[grading.quality.smoothness, grading.quality.fluency] conf=
+deva ई correct/offset legible=true est=incomplete{headline} match=0.95 cov=1.00 extra=0.00 fb=[grading.quality.smoothness, grading.quality.fluency] conf=
+deva ई correct/wobble legible=true est=incomplete{headline} match=0.94 cov=1.00 extra=0.00 fb=[grading.quality.smoothness, grading.quality.fluency] conf=
+deva ई correct/proportions legible=true est=incomplete{headline} match=0.90 cov=1.00 extra=0.01 fb=[grading.quality.smoothness, grading.quality.fluency] conf=
+deva ई correct/natural 0 legible=true est=incomplete{headline} match=0.95 cov=1.00 extra=0.00 fb=[grading.quality.smoothness, grading.quality.fluency] conf=
+deva ई correct/natural 1 legible=true est=incomplete{headline} match=0.88 cov=0.98 extra=0.04 fb=[grading.quality.smoothness, grading.quality.fluency] conf=
+deva ई correct/natural 2 legible=true est=incomplete{headline} match=0.94 cov=1.00 extra=0.01 fb=[grading.quality.smoothness, grading.quality.fluency] conf=
+deva ई correct/natural 3 legible=true est=incomplete{headline} match=0.95 cov=1.00 extra=0.01 fb=[grading.quality.smoothness, grading.quality.fluency] conf=
+deva ई allograph/Kalam legible=true est=incomplete{headline} match=0.78 cov=0.87 extra=0.19 fb=[grading.quality.smoothness, grading.quality.fluency] conf=
+deva ई allograph/Kalam natural legible=true est=incomplete{headline} match=0.77 cov=0.91 extra=0.25 fb=[grading.quality.smoothness, grading.quality.fluency] conf=
+deva ऐ correct/as model legible=true est=incomplete{headline} match=0.97 cov=1.00 extra=0.00 fb=[grading.quality.smoothness, grading.quality.fluency] conf=
+deva ऐ correct/smaller legible=true est=incomplete{headline} match=0.97 cov=1.00 extra=0.00 fb=[grading.quality.smoothness, grading.quality.fluency] conf=
+deva ऐ correct/larger legible=true est=incomplete{headline} match=0.97 cov=1.00 extra=0.00 fb=[grading.quality.smoothness, grading.quality.fluency] conf=
+deva ऐ correct/narrow legible=true est=incomplete{headline} match=0.97 cov=1.00 extra=0.00 fb=[grading.quality.smoothness, grading.quality.fluency] conf=
+deva ऐ correct/wide legible=true est=incomplete{headline} match=0.98 cov=1.00 extra=0.00 fb=[grading.quality.smoothness, grading.quality.fluency] conf=
+deva ऐ correct/short legible=true est=incomplete{headline} match=0.98 cov=1.00 extra=0.00 fb=[grading.quality.smoothness, grading.quality.fluency] conf=
+deva ऐ correct/slant right legible=true est=incomplete{headline} match=0.98 cov=1.00 extra=0.00 fb=[grading.quality.smoothness, grading.quality.fluency] conf=
+deva ऐ correct/slant left legible=true est=incomplete{headline} match=0.98 cov=1.00 extra=0.00 fb=[grading.quality.smoothness, grading.quality.fluency] conf=
+deva ऐ correct/rotated legible=true est=incomplete{headline} match=0.96 cov=1.00 extra=0.01 fb=[grading.quality.smoothness, grading.quality.fluency] conf=
+deva ऐ correct/offset legible=true est=incomplete{headline} match=0.97 cov=1.00 extra=0.00 fb=[grading.quality.smoothness, grading.quality.fluency] conf=
+deva ऐ correct/wobble legible=true est=incomplete{headline} match=0.92 cov=1.00 extra=0.00 fb=[grading.quality.smoothness, grading.quality.fluency] conf=
+deva ऐ correct/proportions legible=true est=incomplete{headline} match=0.93 cov=1.00 extra=0.00 fb=[grading.quality.smoothness, grading.quality.fluency] conf=
+deva ऐ correct/natural 0 legible=true est=incomplete{headline} match=0.95 cov=1.00 extra=0.01 fb=[grading.quality.smoothness, grading.quality.fluency] conf=
+deva ऐ correct/natural 1 legible=true est=incomplete{headline} match=0.93 cov=1.00 extra=0.00 fb=[grading.quality.smoothness, grading.quality.fluency] conf=
+deva ऐ correct/natural 2 legible=true est=incomplete{headline} match=0.94 cov=0.98 extra=0.03 fb=[grading.quality.smoothness, grading.quality.fluency] conf=
+deva ऐ correct/natural 3 legible=true est=incomplete{headline} match=0.95 cov=1.00 extra=0.00 fb=[grading.quality.smoothness, grading.quality.fluency] conf=
+deva ऐ allograph/Kalam legible=true est=incomplete{headline} match=0.71 cov=0.77 extra=0.25 fb=[grading.quality.smoothness, grading.quality.fluency] conf=
+deva ऐ allograph/Kalam natural legible=false est=incomplete{headline} match=0.68 cov=0.78 extra=0.28 fb=[grading.shape] conf=
+deva औ correct/smaller legible=true est=overfull{} match=0.97 cov=1.00 extra=0.00 fb=[grading.quality.smoothness, grading.quality.fluency] conf=
+deva औ correct/natural 2 legible=true est=overfull{} match=0.96 cov=1.00 extra=0.00 fb=[grading.quality.smoothness, grading.quality.fluency] conf=
+deva भ correct/smaller legible=true est=overfull{} match=0.97 cov=1.00 extra=0.00 fb=[grading.quality.smoothness, grading.quality.fluency] conf=
+deva भ correct/short legible=true est=overfull{} match=0.97 cov=1.00 extra=0.00 fb=[grading.quality.smoothness, grading.quality.fluency] conf=
+deva भ correct/rotated legible=true est=overfull{} match=0.94 cov=1.00 extra=0.00 fb=[grading.quality.fluency, grading.quality.smoothness] conf=
+deva भ correct/proportions legible=true est=overfull{} match=0.98 cov=1.00 extra=0.00 fb=[grading.quality.smoothness, grading.quality.fluency] conf=
+deva भ correct/natural 1 legible=true est=overfull{} match=0.92 cov=1.00 extra=0.03 fb=[grading.quality.smoothness, grading.quality.fluency] conf=
+deva भ allograph/Kalam legible=false est=overfull{} match=0.62 cov=0.78 extra=0.37 fb=[grading.confusable, grading.extraInk] conf=म
+deva भ allograph/Kalam natural legible=false est=overfull{} match=0.69 cov=0.91 extra=0.31 fb=[grading.extraInk, grading.shape] conf=
+deva ब ACCEPTED look-alike/व match=0.89
+deva थ allograph/Kalam legible=false est=overfull{} match=0.59 cov=0.62 extra=0.36 fb=[grading.missingParts, grading.extraInk] conf=
+deva थ allograph/Kalam natural legible=false est=overfull{} match=0.65 cov=0.72 extra=0.32 fb=[grading.extraInk, grading.shape] conf=
+deva घ ACCEPTED look-alike/ध match=0.86
+deva घ ACCEPTED look-alike/ध match=0.89
+deva घ ACCEPTED other/च match=0.89
+deva ज allograph/Kalam legible=false est=plausible{} match=0.70 cov=0.69 extra=0.21 fb=[grading.shape] conf=
+deva ज allograph/Kalam natural legible=false est=complete{} match=0.72 cov=0.76 extra=0.23 fb=[grading.confusable] conf=ल
