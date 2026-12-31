@@ -40,6 +40,7 @@ class InkController extends ChangeNotifier {
   bool _hoverSeen = false;
   int _revision = 0;
   int _dryRevision = 0;
+  Set<InkStroke> _unread = const {};
 
   /// Called on every pen-down, pen-up, cancel, undo, clear and pen hover.
   void Function(InkEvent e)? onEvent;
@@ -57,6 +58,15 @@ class InkController extends ChangeNotifier {
 
   /// Finished strokes that render as ink (not cancelled).
   List<InkStroke> get inkStrokes => _strokes.where((s) => !s.cancelled).toList(growable: false);
+
+  /// Strokes the check did not read, too far outside the box: drawn faint.
+  Set<InkStroke> get unread => _unread;
+  set unread(Set<InkStroke> v) {
+    if (v.isEmpty && _unread.isEmpty) return;
+    _unread = v;
+    _dryRevision++;
+    _changed();
+  }
 
   /// The stroke being drawn right now, if any.
   InkStroke? get activeStroke => _active;
@@ -217,6 +227,7 @@ class InkController extends ChangeNotifier {
   /// Palm-rejection state (pen seen, allow touch) persists for the session.
   void startAttempt({DateTime? presentedAt}) {
     _strokes.clear();
+    _unread = const {};
     _undoLog.clear();
     _hover.clear();
     _active = null;

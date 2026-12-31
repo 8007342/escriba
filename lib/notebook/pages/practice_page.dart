@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
@@ -616,87 +615,9 @@ class _WritingPage extends StatefulWidget {
 }
 
 class _WritingPageState extends State<_WritingPage> {
-  /// Times the learner asked for the demo on this card.
-  int _demoRuns = 0;
-  Timer? _idle;
-  bool _revealed = false;
-  bool? _traceOverride;
-  InkController? _observedInk;
-  bool _inkStarted = false;
-  bool _autoDemoStarted = false;
-
   void _reset(bool trace) {
-    _idle?.cancel();
     widget.vm.resetInk();
-    if (trace) widget.vm.markModelRevealed();
-    setState(() {
-      _traceOverride = trace;
-      _demoRuns = 0;
-      _autoDemoStarted = false;
-      _autoplay = _revealed = false;
-    });
-  }
-  bool _autoplay = false;
-
-  @override
-  void initState() {
-    super.initState();
-    _startHints();
-  }
-
-  @override
-  void didUpdateWidget(_WritingPage oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (!identical(oldWidget.card, card) || !identical(oldWidget.vm, widget.vm)) _startHints();
-  }
-
-  void _startHints() {
-    _idle?.cancel();
-    _demoRuns = 0;
-    _autoDemoStarted = false;
-    _traceOverride = null;
-    _revealed = _autoplay = false;
-    final vm = widget.vm;
-    final ink = vm.inkFor(PracticeSlot.target);
-    _observedInk?.removeListener(_inkChanged);
-    _observedInk = ink;
-    _inkStarted = ink.activeStroke != null || ink.inkStrokes.isNotEmpty;
-    ink.addListener(_inkChanged);
-    bool idle() => mounted && !_inkStarted && vm.cardShown && vm.feedback == null;
-    void scheduleDemo() {
-      _idle = Timer(const Duration(milliseconds: 800), () {
-        if (idle()) setState(() => _autoplay = true);
-      });
-    }
-
-    if (card.isClaim || card.isReading) return;
-    if (card.hidesModel && card.level == Assistance.recall) {
-      _idle = Timer(vm.hintAfter, () {
-        // Who knows it writes; for who waits, the model fades in.
-        if (!idle()) return;
-        vm.markModelRevealed();
-        setState(() => _revealed = true);
-        scheduleDemo();
-      });
-    } else if (card.level == Assistance.trace || card.level == Assistance.demo) {
-      scheduleDemo();
-    }
-  }
-
-  void _inkChanged() {
-    final ink = _observedInk;
-    if (ink != null &&
-        (ink.activeStroke != null || ink.inkStrokes.isNotEmpty)) {
-      _inkStarted = true;
-      _idle?.cancel();
-    }
-  }
-
-  @override
-  void dispose() {
-    _idle?.cancel();
-    _observedInk?.removeListener(_inkChanged);
-    super.dispose();
+    if (trace) widget.vm.hint.tap();
   }
 
   /// The learner's "show / hide model" choice for [_modelFor] (by default
@@ -759,14 +680,6 @@ class _WritingPageState extends State<_WritingPage> {
       onBlank: vm.busy ? null : () => _reset(false),
       onTrace: vm.busy ? null : () => _reset(true),
     );
-    final hasDemo = demo != null && demo.glyph == t.glyph;
-    // References may finish loading after the idle timer. Only start an
-    // automatic demo while the learner is still idle; keep one already shown.
-    if (hasDemo && _autoplay && !_inkStarted && fb == null && vm.cardShown) {
-      _autoDemoStarted = true;
-    }
-    final showDemo =
-        hasDemo && (_demoRuns > 0 || (_autoDemoStarted && fb == null));
     // Recall (and Cover-Write-Compare once pen touches down): hide model until checked.
     final hide = (card.hidesModel || (card.level == Assistance.coverWriteCompare && vm.cwcCovered)) && fb == null;
     final shown = card.isReading && hide ? 'what you read' : hide ? 'it from memory' : t.glyph;
@@ -841,12 +754,9 @@ class _WritingPageState extends State<_WritingPage> {
                         arrow: false,
                         color: NotebookPalette.redPen,
                         onPressed: () {
-                          _idle?.cancel();
-                          vm.markModelRevealed();
-                          setState(() {
-                            _demoRuns++;
-                            _autoplay = true;
-                          });
+                          final hint = vm.hint;
+                          hint.tap();
+                          if (!hint.strokes) hint.tap();
                         },
                       ),
                       if (demo.beta) const BetaMark(key: Key('demo-beta')),
@@ -916,10 +826,6 @@ class _WritingPageState extends State<_WritingPage> {
                   nibWidth: t.nibWidth,
                   nibAngle: t.nibAngle,
                   resetButtons: resetButtons,
-                  traceOverride: _traceOverride,
-                  revealGuide: _revealed,
-                  demo: showDemo ? demo : null,
-                  demoRun: _demoRuns,
                   mark: fb,
                   showModel: showModel,
                   strokeHint: vm.strokeHint?.glyph == t.glyph ? vm.strokeHint : null,
@@ -973,10 +879,6 @@ class _WritingPageState extends State<_WritingPage> {
                 nibWidth: t.nibWidth,
                 nibAngle: t.nibAngle,
                 resetButtons: resetButtons,
-                traceOverride: _traceOverride,
-                revealGuide: _revealed,
-                demo: showDemo ? demo : null,
-                demoRun: _demoRuns,
                 mark: fb,
                 showModel: showModel,
                 strokeHint: vm.strokeHint?.glyph == t.glyph ? vm.strokeHint : null,
@@ -1421,7 +1323,7 @@ class PracticeSlotView extends StatelessWidget {
     final rtl = direction == TextDirection.rtl;
     final guideSize = m.lineSpacing * 1.8;
     final font = modelFont ?? fontFamilyFor(guideScript);
-    final trace = traceOverride ?? (level == Assistance.trace || level == Assistance.demo);
+    final trace = traceOverride ?? false;
     final glyphStyle = TextStyle(fontFamily: font, fontFamilyFallback: NotebookFonts.fallback, height: 1.0);
     final chars = guide.runes.length;
     // A word's box is measured in its model font (at 100 px: em = w / 100).

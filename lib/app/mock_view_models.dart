@@ -149,9 +149,6 @@ class MockPractice extends ChangeNotifier implements PracticeViewModel {
   bool get hintRevealed => _hintRevealed;
 
   @override
-  void markModelRevealed() {}
-
-  @override
   bool get canSwitchHand => false;
 
   @override
@@ -168,9 +165,6 @@ class MockPractice extends ChangeNotifier implements PracticeViewModel {
 
   @override
   void notNow() => next();
-
-  @override
-  Duration get hintAfter => const Duration(milliseconds: 3000);
 
   @override
   void revealHint() {

@@ -995,10 +995,6 @@ abstract interface class PracticeViewModel implements Listenable {
   /// "Not now": another card; this item stays away for the session.
   void notNow();
 
-  /// How long a hidden letter waits for the pen before its model fades in:
-  /// it follows how long this learner usually needs to start.
-  Duration get hintAfter;
-
   /// Whether a tap on the hand tag asks this card in the other hand.
   bool get canSwitchHand;
 
@@ -1008,9 +1004,6 @@ abstract interface class PracticeViewModel implements Listenable {
 
   /// On a card to read: "I can't read it". Shows the answer.
   void cannotRead();
-
-  /// A revealed model cannot count as unaided recall.
-  void markModelRevealed();
 
   /// Reveals the known-script hint for the current card.
   void revealHint();
