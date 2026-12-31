@@ -1,0 +1,14 @@
+latn-uji.bin
+
+Latin letters a to z as 40 people wrote them, resampled to 40 points each and
+fitted into a unit box by tool/uji/import.dart, from:
+
+  UJI Pen Characters (Version 2) data set, 2008.
+  F. Prat, M. J. Castro, D. Llorens, A. Marzal, J. M. Vilar.
+  Universitat Jaume I and Universidad Politecnica de Valencia, Spain.
+  UCI Machine Learning Repository, https://archive.ics.uci.edu/dataset/177
+  Creative Commons Attribution 4.0 International (CC BY 4.0),
+  https://creativecommons.org/licenses/by/4.0/
+
+Each letter also has one example from the app's own stroke demos
+(assets/refs/latn). The changes made to the data are those named above.

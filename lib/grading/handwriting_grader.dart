@@ -6,9 +6,11 @@ import 'package:flutter/services.dart';
 import 'assessment.dart';
 import 'completion.dart';
 import 'config.dart';
+import 'geometry/geometry.dart';
 import 'hands.dart';
 import 'highlight.dart';
 import 'input.dart';
+import 'latin_judge.dart';
 import 'neural_recognizer.dart';
 import 'pipeline.dart';
 import 'preference.dart';
@@ -37,7 +39,31 @@ class HandwritingGrader {
     ReferenceMaskRenderer? renderer,
     this.preference,
     this.neural,
-  }) : renderer = renderer ?? ReferenceMaskRenderer();
+    this.judgesLatin = LatinJudgeConfig.enabled,
+    AssetBundle? bundle,
+  }) : renderer = renderer ?? ReferenceMaskRenderer(),
+       _bundle = bundle ?? rootBundle;
+
+  /// Single Latin letters are judged against real people's letters.
+  final bool judgesLatin;
+  final AssetBundle _bundle;
+  Future<LatinJudge?>? _latin;
+
+  /// The judge for [glyph], loaded with the first Latin letter (null: another
+  /// script, a letter it does not know, or its letters cannot be read; the
+  /// next letter tries again).
+  Future<LatinJudge?> _latinFor(String glyph, String? script) async {
+    if (!judgesLatin || script != 'latn') return null;
+    final judge = await (_latin ??= () async {
+      try {
+        return LatinJudge.parse(await _bundle.load(LatinJudgeConfig.asset));
+      } catch (_) {
+        return null;
+      }
+    }());
+    if (judge == null) _latin = null;
+    return judge != null && judge.knows(glyph) ? judge : null;
+  }
 
   /// Stored with every assessment.
   static const String version = kGraderVersion;
@@ -84,6 +110,15 @@ class HandwritingGrader {
       for (final c in competitors)
         if (c != glyph && !confusables.contains(c)) renderer.render(c, style, frame, styleKey: styleKey),
     ]);
+    final latin = await _latinFor(glyph, profile?.script);
+    final forms = latin == null
+        ? const <ReferenceMask>[]
+        : await Future.wait([
+            for (final MapEntry(key: id, value: family) in LatinJudgeConfig.forms.entries)
+              if (family != style.fontFamily)
+                renderer.render(glyph, TextStyle(fontFamily: family, fontSize: style.fontSize), frame, styleKey: id),
+            for (final hand in otherHands) renderer.render(glyph, hand.style, frame, styleKey: hand.id),
+          ]);
     final base = GradingPipeline(config: config).run(
       strokes: strokes,
       frame: frame,
@@ -93,6 +128,8 @@ class HandwritingGrader {
       profile: profile,
       reference: reference,
       preference: preference ?? this.preference,
+      latin: latin,
+      forms: forms,
     );
 
     // The right letter, written in another hand of the script?
@@ -200,7 +237,17 @@ class HandwritingGrader {
       for (final c in confusables)
         if (c != glyph) renderer.render(c, style, frame, styleKey: styleKey),
     ]);
-    return estimator.glyph(strokes: strokes, frame: frame, target: target, confusables: confs, script: script);
+    final e = estimator.glyph(strokes: strokes, frame: frame, target: target, confusables: confs, script: script);
+    if (e.completeness == Completeness.complete || e.missing.contains(MissingKeys.dots)) return e;
+    if (strokes.every((s) => s.points.isEmpty)) return e;
+    // A finished letter in a shape of the learner's own: the model finds
+    // parts missing or too many, the letters of other people do not.
+    final latin = await _latinFor(glyph, script);
+    final v = latin?.judge(
+      [for (final s in strokes) [for (final p in s.points) P2(p.x, p.y)]],
+      glyph,
+    );
+    return v != null && v.right && v.looksLike == null ? const CompletionEstimate(Completeness.complete) : e;
   }
 
   /// Pre-renders references (call while a card animates in).

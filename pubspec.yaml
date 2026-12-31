@@ -66,6 +66,7 @@ flutter:
     - assets/models/
     # nf-strokes: stroke data (refs/hant, refs/hebr)
     # nf-latin-letters: grading templates
+    - assets/grading/
     # nf-opening: the cover
     # nf-scribbles: sentences, templates and art
     # nf-pace-and-hands: Latin cursive fonts loaded on demand

@@ -707,6 +707,7 @@ class InkHighlightView {
     this.modelGlyph,
     this.modelTransform,
     this.showErrors = true,
+    this.ownShape = false,
   });
 
   /// Learner ink far from the model: a neon pink highlighter swash over it.
@@ -732,6 +733,10 @@ class InkHighlightView {
 
   /// Highlight the errors (not-legible attempts); else only the model.
   final bool showErrors;
+
+  /// A right letter unlike the model: the model is laid over it only when the
+  /// learner asks.
+  final bool ownShape;
 
   bool get hasErrors => showErrors && (extra.isNotEmpty || missing.isNotEmpty || strokes.isNotEmpty);
   bool get hasModel => modelGlyph != null && modelTransform != null || model.isNotEmpty;

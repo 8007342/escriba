@@ -753,7 +753,7 @@ class _WritingPageState extends State<_WritingPage> {
     }
     final highlight = fb?.highlight;
     final showModel =
-        highlight != null && highlight.hasModel && (_modelChoice ?? (!fb!.legible || card.level == Assistance.coverWriteCompare));
+        highlight != null && highlight.hasModel && (_modelChoice ?? (!fb!.legible || card.level == Assistance.coverWriteCompare && !highlight.ownShape));
     final demo = vm.demo;
     final resetButtons = ResetInkButtons(
       onBlank: vm.busy ? null : () => _reset(false),

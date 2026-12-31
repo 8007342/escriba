@@ -513,6 +513,11 @@ const bundledAttributions = <Attribution>[
     licence: 'Arphic Public License',
   ),
   Attribution(work: 'KanjiVG stroke data', author: 'Ulrich Apel', licence: 'CC BY-SA 3.0'),
+  Attribution(
+    work: 'UJI Pen Characters v2 (letters by 40 people)',
+    author: 'F. Prat, M. J. Castro, D. Llorens, A. Marzal, J. M. Vilar',
+    licence: 'CC BY 4.0',
+  ),
   Attribution(work: 'Flutter, Flame', author: 'Google, Blue Fire', licence: 'BSD-3 / MIT'),
 ];
 

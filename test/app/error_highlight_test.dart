@@ -81,6 +81,16 @@ void main() {
     expect(find.byKey(const Key('practice-model')), findsNothing);
   });
 
+  test('a right letter of its own shape has no error marks, and offers the model without laying it on', () {
+    const h = InkHighlight(extra: [[P2(0, 0), P2(9, 9)]], missing: [[P2(0, 0), P2(9, 9)]], model: [[P2(0, 0), P2(9, 9)]]);
+    final v = highlightView(
+      const Assessment(legible: true, scores: Stage0Scores.zero, feedbackKeys: [], highlight: h, ownShape: true),
+      const [],
+      'a',
+    )!;
+    expect((v.hasErrors, v.hasModel, v.ownShape), (false, true, true));
+  });
+
   test('highlightView keeps rejected strokes on any attempt, regions only when not legible', () {
     final strokes = [
       const GradingStroke([GPoint(0, 0), GPoint(10, 10)]),
