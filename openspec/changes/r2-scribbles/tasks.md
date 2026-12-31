@@ -1,7 +1,7 @@
 # Tasks
 
-- [ ] 1 Measure whole sentences with the word grader; decide D3
-- [ ] 2 Level from the shared estimate, feedback into it, the deck by showing; simulation
+- [x] 1 Measure whole sentences with the word grader; decide D3
+- [x] 2 Level from the shared estimate, feedback into it, the deck by showing; simulation
 - [ ] 3 Letter box: narrow, close, dashed
 - [ ] 4 Notes: mistakes by language with checks, layout on free paper, nothing that holds the answer
 - [ ] 5 The marker over the spoken word

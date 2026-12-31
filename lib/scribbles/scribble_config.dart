@@ -25,8 +25,13 @@ abstract final class ScribbleConfig {
   /// A learner's topics are filled up to this many sentences in a language.
   static const enough = 30;
 
-  /// Acquired items at which the level of a language's sentences rises.
-  static const levels = [10, 40, 120, 300];
+  /// A beginner's share of single letters (the Mix gives words a quarter), the
+  /// chance of a short word from which none are left (the Mix's own limit for
+  /// more words, `PacingConfig.probeFirstChance`), and where they thin out.
+  static const mostLetters = 0.75, surely = 0.6, maybe = 0.45;
+
+  /// The chance of success the next one should have.
+  static const aim = 0.65;
 
   /// The least a page stays after a "woah!", from the verdict on: the share
   /// icon comes a little later and has its 6 s (`ShareScribble.stays`).

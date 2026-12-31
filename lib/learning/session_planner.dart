@@ -2187,6 +2187,33 @@ class SessionPlanner {
   /// already.
   void adopt(ItemState st) => _states[st.key] = st;
 
+  /// The time [item] should take this learner to write.
+  Duration expectedFor(LearningItem item) => expectedTime(item, baseline, config.noveltyFactor(masteredCount(item.script)));
+
+  /// Folds an answer written outside this session's cards (a scribble) into
+  /// the estimate of [script], as an answer on a card is: [b] on the scale of
+  /// [difficultyOf], [timeRatio] against the expected time (null: not known).
+  /// Everything there is asked from memory, so an answer that needed its model
+  /// ([level]) says, as on a placement card, that it was not known.
+  /// Returns the new record, for storage.
+  ScriptProficiency wroteOutside(
+    String script, {
+    required double b,
+    required bool word,
+    required bool legible,
+    required Assistance level,
+    bool hinted = false,
+    double? timeRatio,
+  }) {
+    final before = _prof[script] ?? _derivedProficiency(script);
+    return _prof[script] = before.update(
+      b: b,
+      score: attemptScore(legible: legible && level.index >= Assistance.recall.index, timeRatio: timeRatio ?? 1),
+      weight: evidenceWeight(level) * (hinted ? 0.8 : 1),
+      word: word,
+    );
+  }
+
   /// The model or a hint was shown on the open card.
   void noteHint() => _hinted = true;
 

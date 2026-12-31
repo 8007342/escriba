@@ -3,7 +3,7 @@
 ## ADDED Requirements
 
 ### Requirement: A marker follows the voice
-While a sentence is read aloud, the page SHALL mark the word being spoken where it stands, the gap included. It SHALL mark nothing when the place is not known, and SHALL draw no frames once speech ends.
+While a sentence is read aloud, the page SHALL mark the word being spoken where it stands, the gap included. A place that is only estimated SHALL be marked softly, SHALL NOT jump back, and SHALL stop at the last word. The page SHALL mark nothing when no place is given, and SHALL draw no frames once speech ends.
 
 #### Scenario: A line break inside the sentence
 - **WHEN** the spoken word stands on the second line

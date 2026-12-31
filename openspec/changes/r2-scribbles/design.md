@@ -4,7 +4,9 @@
 
 `spoken_place.dart` lays the spoken text (`ScribbleSentence.full`, line breaks as spaces) over the page's own lines. It walks both character by character, passing over spaces, joiners, and the commas and quotation marks a list or a conversation loses on the page. The gap stands for the answer. If one character does not fit, the whole page has no map. A range becomes one stroke of the marker per line piece, and one over the box when the range reaches into the answer. Right to left and unspaced scripts need nothing special, since the text layout gives the boxes of a range.
 
-Drawn over the sheet with the `swash` of the scribbles, multiplied, so the ink stays dark; on the blackboard it is laid under a screen blend. One repaint per word, no animation. Nothing for `null`, for another text, or for a place that is only worked out from the time (`certain: false`).
+Drawn over the sheet with the `swash` of the scribbles, multiplied, so the ink stays dark; on the blackboard it is laid under a screen blend. One repaint per word, no animation. Nothing for `null` or for another text.
+
+A place worked out from the time (`certain: false`) may be a little early or late, so it is drawn as a softer stroke that covers the word and a little of the next, glides on to the next place in about a fifth of a second, never goes back, and stops at the last word. With reduced motion it steps instead of gliding. It asks for frames only while it glides.
 
 ## D2. The level (request 7)
 
@@ -16,13 +18,31 @@ What is asked follows from the chances, with the limit the Mix uses for words (0
 |---|---|---|
 | below 0.45 | 3 in 4 | 1 in 4 (the Mix's `wordShare`) |
 | 0.45 to 0.6 | falling to none | rising |
-| 0.6 and up | none | all, and sentences in the same way from the chance of a six-letter word |
+| 0.6 and up | none | all, longer as the chances grow |
 
 The reading level (1 to 5) comes from the same chances and replaces the count of acquired items. The shuffle no longer fixes a level for a whole round of 400 pages: the order is drawn once, and each showing takes the first suitable one in it. What was shown this round is kept as a set. The page's look still comes from the seed of the showing.
 
+Simulated (`test/scribbles/level_sim_test.dart`, 40 runs of 300 scribbles, medians): 
+
+| learner | first word | last single letter | long words are likely right from |
+|---|---|---|---|
+| strong, says he knows the letters | 1 | none | 11 |
+| strong, starts as a beginner | 3 | 17 | 31 |
+| average, starts as a beginner | 3 | 39 | 74 |
+| new | 3 | 208 | 278 |
+
+Cards of the Mix in between make it quicker, since both move the same estimate.
+
 ## D3. Whole sentences (request 8)
 
-Only if they can be graded. Measured first (D3a below), then offered by script and paper. The learner gets the meaning in a language they understand; the box takes the whole line.
+Not offered: the present word grader cannot judge them. Measured with `tool/scribbles/sentence_grading_test.dart`, three to six words each:
+
+| right sentences accepted | en | es | fr | he | ar | ja |
+|---|---|---|---|---|---|---|
+| simulated hands, traced from the model font | 66/66 | 62/62 | 84/84 | 78/80 | 64/96 | 62/80 |
+| letters of real writers (UJI), set in a line | 0/99 | 0/93 | 0/72 | - | - | - |
+
+The second row is what counts. It is not the length alone: with the same real letters "on" passes 9 of 40 times, "cat" 3 of 40, and no word from four letters on passes at all (0 of 40 each), against 91% for the line model measured in `docs/research/latin-recognition/`. A word passes only when each of its letters does, so a sentence multiplies the error. Size is a second limit: at a readable letter height a line holds about 32 characters on an iPad upright, 21 on its right page, 13 to 15 on a phone. Whole sentences wait for the line model; the judge has its place (D4). Meanwhile the hardest scribbles are long words in hard sentences.
 
 ## D4. Another word (request 8)
 

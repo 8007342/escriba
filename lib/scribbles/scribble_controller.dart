@@ -6,6 +6,7 @@
 library;
 
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:clock/clock.dart' as pkg_clock;
 import 'package:flutter/foundation.dart';
@@ -14,6 +15,7 @@ import 'package:flutter/services.dart' show rootBundle;
 
 import '../app/adapters.dart';
 import '../app/demo_loader.dart';
+import '../app/help_credit.dart';
 import '../app/hint_sequence.dart';
 import '../app/practice_controller.dart' show highlightView, toneFeedback;
 import '../app/reading_margin.dart';
@@ -31,6 +33,7 @@ import 'compose.dart';
 import 'deck.dart';
 import 'face.dart';
 import 'items.dart';
+import 'level.dart';
 import 'library.dart';
 import 'model.dart';
 import 'scribble_config.dart';
@@ -272,17 +275,25 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
       languages: here,
       ticked: p.interests.toSet(),
       picked: topic,
-      levels: {for (final l in here.keys) l: scribbleLevel(_acquired(index!.languages[l]!.track))},
+      level: _levelIn,
       deck: p.settings[ScribbleKeys.deck],
       done: p.settings[ScribbleKeys.done],
       newSeed: now.microsecondsSinceEpoch & 0xFFFFFFFF,
     );
   }
 
-  int _acquired(String track) => [
-    for (final i in [...s.itemsFor(track), for (final w in s.wordsFor(track)) w.item])
-      if (s.states[i.stateKey]?.state.isAcquiredOrBetter ?? false) i,
-  ].length;
+  /// The learner's level in [lang], as the Mix sees them now.
+  ScribbleLevel _levelIn(String lang) {
+    final track = index!.languages[lang]!.track, planner = _planner();
+    final letters = {for (final i in s.itemsFor(track)) i.stateKey: i};
+    return ScribbleLevel(
+      planner?.proficiency[track] ?? s.proficiency[track] ?? learning.ScriptProficiency.fromReport(track, learning.SelfReport.never),
+      letterDifficulty: (x) => switch (letters[scribbleItemKey(x, track, letters.containsKey)]) {
+        final i? when planner != null => planner.difficultyOf(i),
+        _ => 0,
+      },
+    );
+  }
 
   /// Another one. Nothing is recorded of the one before, unless it was right.
   void next() => _show((deck, now) => deck.next(now));
@@ -903,7 +914,7 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
     List<InkStroke> read,
     LessonFrame frame,
   ) {
-    final now = s.clock();
+    final now = s.clock(), track = this.track;
     final planner = _planner(), item = _item;
     final key = itemKey == null ? null : _storeKey(w.hand);
     final snapshot = ink.toAttempt(
@@ -915,6 +926,7 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
       frame: frame,
     );
     final kin = computeKinematics(gradingStrokes(read));
+    final difficulty = _levelIn(x.lang).difficultyOf(x);
     final duration = writingTime(read);
     final meta = <String, Object?>{
       'session': ?planner?.sessionId,
@@ -931,6 +943,23 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
       if (a.byEye) {
         _corrected = true;
         return;
+      }
+      final credit = creditFor(learning.Assistance.recall, facts.reached, known: false);
+      // The first try counts; those after it have seen the model.
+      if (planner != null && facts.firstTry) {
+        unawaited(
+          s.saveProficiency([
+            planner.wroteOutside(
+              track,
+              b: difficulty,
+              word: !x.isLetter,
+              legible: a.legible,
+              level: credit.level,
+              hinted: credit.hinted,
+              timeRatio: item == null ? null : duration.inMicroseconds / math.max(1, planner.expectedFor(item).inMicroseconds),
+            ),
+          ]),
+        );
       }
       if (!a.legible) {
         _misses++;

@@ -3,9 +3,10 @@
 library;
 
 import 'dart:convert';
-import 'dart:math' as math;
 import 'dart:typed_data';
 
+import '../learning/learning.dart' show ScriptProficiency, SelfReport;
+import 'level.dart';
 import 'model.dart';
 import 'mulberry.dart';
 import 'scribble_config.dart';
@@ -17,9 +18,6 @@ const Set<String> topicsBeforeScribbles = {
   'time_calendar', 'travel_places', 'work', 'school_science', 'feelings', 'clothing', 'weather', 'actions',
   'gardening', 'crochet_knitting', 'cooking', 'music', 'sports', 'astronomy',
 };
-
-/// The learner's level (1 to 5) in a language, by its acquired items.
-int scribbleLevel(int acquired) => 1 + ScribbleConfig.levels.where((n) => acquired >= n).length;
 
 /// Numbers, one bit each: which sentences were answered right.
 class SentenceSet {
@@ -52,7 +50,6 @@ List<ScribbleSentence> sentencesFor(
   List<ScribbleSentence> all, {
   required Set<String> ticked,
   String? picked,
-  int level = 1,
 }) {
   if (picked != null) return [for (final s in all) if (s.topics.contains(picked)) s];
   final everything = ticked.containsAll(topicsBeforeScribbles) && ticked.every(topicsBeforeScribbles.contains);
@@ -63,23 +60,25 @@ List<ScribbleSentence> sentencesFor(
   // Topics met in the same sentence as a ticked one are its neighbours.
   final near = {for (final s in own) ...s.topics};
   final rest = [for (final s in all) if (!own.contains(s)) s];
-  int rank(ScribbleSentence s) => (near.contains(s.topics.first) ? 0 : 10) + (s.level - level).abs();
+  int rank(ScribbleSentence s) => (near.contains(s.topics.first) ? 0 : 10) + s.level;
   rest.sort((a, b) => rank(a) != rank(b) ? rank(a) - rank(b) : a.number - b.number);
   return [...own, ...rest.take(ScribbleConfig.enough - own.length)];
 }
 
-/// The shuffle: every sentence once, then again in another order and with
-/// other looks. Kept as `profile.settings['scribble.deck']` and
-/// `['scribble.done']`.
+/// The shuffle: an order drawn by chance, from which each showing takes the
+/// first one that suits the learner as they are now. None returns before all
+/// that suit were shown; then again in another order and with other looks.
+/// Kept as `profile.settings['scribble.deck']` and `['scribble.done']`.
 class ScribbleDeck {
   /// [languages]: the sentences of each language learned whose file is here.
-  /// [levels]: the learner's level in each. [deck] and [done] are what was
-  /// stored; [newSeed] is taken when there is no deck yet.
+  /// [level]: the learner's level in a language, asked at every showing.
+  /// [deck] and [done] are what was stored; [newSeed] is taken when there is
+  /// no deck yet.
   factory ScribbleDeck({
     required Map<String, List<ScribbleSentence>> languages,
     required Set<String> ticked,
     String? picked,
-    Map<String, int> levels = const {},
+    ScribbleLevel Function(String lang)? level,
     Object? deck,
     Object? done,
     required int newSeed,
@@ -95,7 +94,7 @@ class ScribbleDeck {
       hashText((ticked.toList()..sort()).join(',')),
       hashText(picked ?? ''),
     ])}';
-    final d = ScribbleDeck._(langs, ticked, picked, levels, whole('seed', newSeed) & 0xFFFFFFFF, key)
+    final d = ScribbleDeck._(langs, ticked, picked, level ?? _beginner, whole('seed', newSeed) & 0xFFFFFFFF, key)
       ..epoch = whole('epoch', 0)
       ..position = whole('pos', -1)
       ..recentTemplates = [for (final t in j['recentTemplates'] is List ? j['recentTemplates'] as List : const []) '$t']
@@ -106,35 +105,35 @@ class ScribbleDeck {
         d._done['${e.key}'] = SentenceSet.decode(e.value);
       }
     }
-    final from = j['from'];
-    if (j['key'] == key && from is Map) {
-      d._notFirst = j['notFirst'] is String ? j['notFirst'] as String : null;
-      d._from = {for (final e in from.entries) '${e.key}': SentenceSet.decode(e.value)};
-      d._level = {
-        for (final e in (j['levels'] is Map ? j['levels'] as Map : const {}).entries)
-          if (e.value is int) '${e.key}': e.value as int,
-      };
+    final shown = j['shown'];
+    if (j['key'] == key && shown is Map) {
+      d._shown = {for (final e in shown.entries) '${e.key}': SentenceSet.decode(e.value)};
       d._order();
-      if (d.position >= d._cards.length) d._deal(d.epoch + 1);
+      d.current = d.position < 0 ? null : d._cards.where((s) => s.id == d._last).firstOrNull;
+      d._before = d.current;
+      d._beforeThat = d._cards.where((s) => s.id == j['lastButOne']).firstOrNull;
     } else {
-      // Other languages or topics: a new shuffle from the next showing on.
+      // Other languages or topics (or a deck of an earlier version): a new
+      // shuffle from the next showing on.
       d._deal(j['key'] == null ? 0 : d.epoch + 1);
     }
     return d;
   }
 
-  ScribbleDeck._(this._languages, this._ticked, this._picked, this._levels, this._seed, this._key);
+  ScribbleDeck._(this._languages, this._ticked, this._picked, this._level, this._seed, this._key);
+
+  static ScribbleLevel _beginner(String lang) => ScribbleLevel(ScriptProficiency.fromReport(lang, SelfReport.never));
 
   final Map<String, List<ScribbleSentence>> _languages;
   final Set<String> _ticked;
   final String? _picked;
-  final Map<String, int> _levels;
+  final ScribbleLevel Function(String lang) _level;
   final int _seed;
   final String _key;
 
   int epoch = 0;
 
-  /// The place in the epoch's order; -1 before the first showing.
+  /// How many were shown before this one in the epoch; -1 before the first.
   int position = -1;
   DateTime? shownAt;
 
@@ -144,24 +143,23 @@ class ScribbleDeck {
   /// The last sentence shown, so that a new epoch does not begin with it.
   String? _last;
 
-  /// The one shown before this epoch began.
-  String? _notFirst;
+  /// The two shown last: neighbours differ.
+  ScribbleSentence? _before, _beforeThat;
 
   final Map<String, SentenceSet> _done = {};
 
-  /// What was answered, and the levels, when this epoch began: the order does
-  /// not change under the learner's hands.
-  Map<String, SentenceSet> _from = {};
-  Map<String, int> _level = {};
+  /// What was shown in this epoch.
+  Map<String, SentenceSet> _shown = {};
   List<ScribbleSentence> _cards = const [];
 
   /// No language learned has scribbles.
   bool get isEmpty => _cards.isEmpty;
 
-  /// This epoch's sentences in order.
+  /// This epoch's sentences in the order drawn.
   List<ScribbleSentence> get cards => _cards;
 
-  ScribbleSentence? get current => position >= 0 && position < _cards.length ? _cards[position] : null;
+  /// The one now shown.
+  ScribbleSentence? current;
 
   /// The look of this showing.
   int get seed => hash32([_seed, epoch, position]);
@@ -169,25 +167,62 @@ class ScribbleDeck {
   /// The next one, always another than the last.
   ScribbleSentence? next(DateTime now) {
     if (_cards.isEmpty) return null;
-    if (position + 1 >= _cards.length) {
+    var s = _choose();
+    if (s == null) {
       _deal(epoch + 1);
+      s = _choose() ?? _cards.first;
     }
     position++;
     shownAt = now;
-    return _shown(current!);
+    current = s;
+    (_shown[s.lang] ??= SentenceSet()).add(s.number);
+    _beforeThat = _before;
+    _before = s;
+    _last = s.id;
+    return s;
+  }
+
+  /// The best of the first ones in the order that ask for what the learner
+  /// should write now (null: all of those were shown).
+  ScribbleSentence? _choose() {
+    final levels = {for (final l in _languages.keys) l: _level(l)};
+    final open = [
+      for (final s in _cards)
+        if (!(_shown[s.lang]?.has(s.number) ?? false) && (s.id != _last || _cards.length == 1) && levels[s.lang]!.shareOf(s.task) > 0) s,
+    ];
+    if (open.isEmpty) return null;
+    // The language comes by the order, what is asked by the shares.
+    final lang = open.first.lang, level = levels[lang]!;
+    final r = Mulberry32(hash32([_seed, epoch, position + 1, 5]));
+    final task = r.weighted(ScribbleTask.values, level.shareOf);
+    final same = [for (final s in open) if (s.lang == lang) s];
+    final wanted = [for (final s in same) if (s.task == task) s];
+    ScribbleSentence? best;
+    var least = double.infinity;
+    // Among a few dozen by chance, or a wide shuffle would mean nothing.
+    for (final (i, s) in (wanted.isEmpty ? same : wanted).indexed) {
+      final cost = level.misfit(s) + _likeBefore(s) + 0.03 * i + (isDone(s) ? 100 : 0);
+      if (cost < least) {
+        least = cost;
+        best = s;
+      }
+    }
+    return best;
+  }
+
+  double _likeBefore(ScribbleSentence s) {
+    final a = _before, b = _beforeThat;
+    if (a == null) return 0;
+    double same(ScribbleSentence o) => (o.lang == s.lang && o.topics.first == s.topics.first ? 4 : 0) + (o.kind == s.kind ? 3 : 0);
+    return same(a) + (b == null ? 0 : same(b) / 3);
   }
 
   /// When the app opens on a scribble: the same one within half an hour (a
   /// reload, a tablet that dropped the page), else the next.
   ScribbleSentence? reopen(DateTime now) {
     final at = shownAt, s = current;
-    if (at != null && s != null && now.difference(at).abs() < ScribbleConfig.sameFor) return _shown(s);
+    if (at != null && s != null && now.difference(at).abs() < ScribbleConfig.sameFor) return s;
     return next(now);
-  }
-
-  ScribbleSentence _shown(ScribbleSentence s) {
-    _last = s.id;
-    return s;
   }
 
   /// The template of the page just composed.
@@ -208,9 +243,8 @@ class ScribbleDeck {
     'recentTemplates': recentTemplates,
     if (shownAt case final t?) 'shownAt': t.millisecondsSinceEpoch,
     'last': ?_last,
-    'notFirst': ?_notFirst,
-    'from': {for (final e in _from.entries) e.key: e.value.encode()},
-    'levels': _level,
+    'lastButOne': ?_beforeThat?.id,
+    'shown': {for (final e in _shown.entries) e.key: e.value.encode()},
   };
 
   Map<String, Object?> get doneJson => {for (final e in _done.entries) e.key: e.value.encode()};
@@ -218,60 +252,20 @@ class ScribbleDeck {
   void _deal(int n) {
     epoch = n;
     position = -1;
-    _notFirst = _last;
-    _from = {for (final e in _done.entries) e.key: e.value.copy()};
-    _level = {for (final l in _languages.keys) l: _levels[l] ?? 1};
+    current = null;
+    _shown = {};
     _order();
   }
 
   void _order() {
     List<ScribbleSentence> choose(String? picked) => [
       for (final e in _languages.entries)
-        ...sentencesFor(e.value, ticked: _ticked, picked: picked, level: _level[e.key] ?? 1),
+        ...sentencesFor(e.value, ticked: _ticked, picked: picked),
     ];
     var chosen = choose(_picked);
     // The picked topic is in no language learned any more.
     if (chosen.isEmpty) chosen = choose(null);
-    final r = Mulberry32(hash32([_seed, epoch]));
-    double weight(ScribbleSentence s) => switch (s.level - (_level[s.lang] ?? 1)) {
-      <= 0 => 4,
-      1 => 2,
-      _ => 1,
-    };
-    // A weighted shuffle: each draws a number, the heavy ones a small one.
-    final drawn = [for (final s in chosen) (s, -math.log(1 - r.next()) / weight(s))]
-      ..sort((a, b) => a.$2 != b.$2 ? a.$2.compareTo(b.$2) : a.$1.id.compareTo(b.$1.id));
-    bool before(ScribbleSentence s) => _from[s.lang]?.has(s.number) ?? false;
-    _cards = _mixed([
-      for (final (s, _) in drawn) if (!before(s)) s,
-    ]);
-    _cards = _mixed([for (final (s, _) in drawn) if (before(s)) s], after: _cards);
-    if (_cards.length > 1 && _cards.first.id == _notFirst) {
-      _cards.insert(1, _cards.removeAt(0));
-    }
-  }
-
-  /// [l] behind [after], a little out of order so that neighbours differ.
-  static List<ScribbleSentence> _mixed(List<ScribbleSentence> l, {List<ScribbleSentence> after = const []}) {
-    const reach = 14;
-    final left = [...l], out = [...after];
-    while (left.isNotEmpty) {
-      var best = 0, least = 1 << 30;
-      final a = out.lastOrNull, b = out.length > 1 ? out[out.length - 2] : null;
-      for (var i = 0; i < left.length && i < reach && least > 0; i++) {
-        final s = left[i];
-        final cost = a == null
-            ? 0
-            : (a.lang == s.lang && a.topics.first == s.topics.first ? 4 : 0) +
-                  (a.kind == s.kind ? 3 : 0) +
-                  (b != null && a.isLetter == s.isLetter && b.isLetter == s.isLetter ? 2 : 0);
-        if (cost < least) {
-          least = cost;
-          best = i;
-        }
-      }
-      out.add(left.removeAt(best));
-    }
-    return out;
+    chosen.sort((a, b) => a.id.compareTo(b.id));
+    _cards = Mulberry32(hash32([_seed, epoch])).shuffled(chosen);
   }
 }
