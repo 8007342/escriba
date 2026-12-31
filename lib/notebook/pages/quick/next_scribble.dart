@@ -4,6 +4,7 @@ import '../../../app/view_models.dart';
 import '../../../notebook_ui/notebook_ui.dart';
 import '../../../scribbles/scribble_controller.dart';
 import '../common.dart';
+import 'scribbles_from.dart';
 
 /// The "Scribbles" section of the quick settings: next scribble, hints and
 /// topic. Nothing while no language learned has scribbles.
@@ -28,6 +29,7 @@ List<Widget> rows(BuildContext context, PracticeViewModel vm) {
       keyPrefix: 'quick-scribble-hints',
       onSelected: (v) => c.hints = v,
     ),
+    ScribblesFromRow(c),
     if (c.topics.isNotEmpty) PageRow(child: _About(c)),
   ];
 }

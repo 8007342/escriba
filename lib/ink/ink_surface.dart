@@ -22,6 +22,7 @@ class InkSurface extends StatefulWidget {
     this.guide = GuideKind.box,
     this.guideColor = const Color(0x553E6FB0),
     this.guideHeights,
+    this.dashedBox = false,
     this.frame,
     this.traceGlyph,
     this.glyphStyle,
@@ -39,6 +40,9 @@ class InkSurface extends StatefulWidget {
 
   /// The script's heights, for the guides that show them.
   final GuideHeights? guideHeights;
+
+  /// See [GuidePainter.dashedBox].
+  final bool dashedBox;
 
   /// Where the lesson box sits; null = a centred square fitted to the size.
   final LessonFrame? frame;
@@ -134,6 +138,7 @@ class InkSurfaceState extends State<InkSurface> {
                     guide: widget.guide,
                     guideColor: widget.guideColor,
                     heights: widget.guideHeights,
+                    dashedBox: widget.dashedBox,
                     frame: widget.frame,
                     traceGlyph: widget.traceGlyph,
                     glyphStyle: widget.glyphStyle,

@@ -15,6 +15,9 @@ class Glossed {
   final Map<String, String> meanings;
 }
 
+/// What a scribble asks for, the easiest first.
+enum ScribbleTask { letter, word, words, sentence }
+
 /// One sentence with a gap (the record of `plan/scribbles-content.md`).
 class ScribbleSentence {
   const ScribbleSentence({
@@ -24,6 +27,7 @@ class ScribbleSentence {
     required this.text,
     required this.answer,
     this.isLetter = false,
+    this.asks,
     this.item,
     this.kind = 'saying',
     this.topics = const ['world'],
@@ -79,6 +83,13 @@ class ScribbleSentence {
 
   /// A letter is missing, and the word around the gap stands in [text].
   final bool isLetter;
+
+  /// Set when it is made from another (`steps.dart`).
+  final ScribbleTask? asks;
+  ScribbleTask get task => asks ?? (isLetter ? ScribbleTask.letter : ScribbleTask.word);
+
+  /// All of the text is written; what it means is its [title].
+  bool get isWhole => asks == ScribbleTask.sentence;
 
   /// The pack's id of what is asked (`latin.s`, `food.egg`), or null.
   final String? item;

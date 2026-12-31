@@ -8,39 +8,56 @@ import '../learning/learning.dart' show ScriptProficiency, wordDifficulty;
 import 'model.dart';
 import 'scribble_config.dart';
 
-enum ScribbleTask { letter, word }
-
-extension TaskOf on ScribbleSentence {
-  ScribbleTask get task => isLetter ? ScribbleTask.letter : ScribbleTask.word;
-}
-
 /// How long [s]'s answer is to write.
 int answerLength(ScribbleSentence s) => s.answer.runes.length;
 
 class ScribbleLevel {
-  ScribbleLevel(this.estimate, {double Function(ScribbleSentence s)? letterDifficulty}) : _letter = letterDifficulty ?? ((_) => 0);
+  /// [from]: the least the learner wants to be asked. [sentences]: this
+  /// learner's writing was read well enough for whole ones.
+  ScribbleLevel(this.estimate, {double Function(ScribbleSentence s)? letterDifficulty, this.from = ScribbleTask.letter, this.sentences = false})
+    : _letter = letterDifficulty ?? ((_) => 0);
+
+  final ScribbleTask from;
+  final bool sentences;
 
   final ScriptProficiency estimate;
   final double Function(ScribbleSentence s) _letter;
 
   /// How hard the answer of [s] is, on the planner's scale.
-  double difficultyOf(ScribbleSentence s) => s.isLetter ? _letter(s) : wordDifficulty(answerLength(s));
+  double difficultyOf(ScribbleSentence s) => switch (s.task) {
+    ScribbleTask.letter => _letter(s),
+    ScribbleTask.word => wordDifficulty(answerLength(s)),
+    ScribbleTask.words => wordDifficulty(answerLength(s) - 1) + ScribbleConfig.anotherWord * s.answer.split(' ').length,
+    ScribbleTask.sentence => wordDifficulty(8) + ScribbleConfig.anotherWord * s.answer.split(' ').length,
+  };
 
   /// The estimated chance that the learner writes the answer unaided.
   double chanceOf(ScribbleSentence s) => estimate.chance(difficultyOf(s), word: !s.isLetter);
 
   double _word(int letters) => estimate.chance(wordDifficulty(letters), word: true);
 
-  /// The share of scribbles that ask for a single letter: most of them for a
-  /// beginner, none once short words probably succeed.
-  late final double letters =
-      ScribbleConfig.mostLetters *
-      ((ScribbleConfig.surely - _word(2)) / (ScribbleConfig.surely - ScribbleConfig.maybe)).clamp(0.0, 1.0);
+  /// 0 while the chance of [c] is small, 1 once it probably succeeds.
+  double _rising(double c) =>
+      ((c - ScribbleConfig.maybe) / (ScribbleConfig.surely - ScribbleConfig.maybe)).clamp(0.0, 1.0);
 
-  double shareOf(ScribbleTask t) => switch (t) {
-    ScribbleTask.letter => letters,
-    ScribbleTask.word => 1 - letters,
-  };
+  /// How often each is asked: single letters mostly for a beginner, and none
+  /// once short words probably succeed; then in the same way several words
+  /// come in, and whole sentences.
+  late final Map<ScribbleTask, double> _shares = () {
+    final letters = ScribbleConfig.mostLetters * (1 - _rising(_word(2)));
+    final several = ScribbleConfig.mostSeveral * _rising(_word(6));
+    final whole = sentences ? ScribbleConfig.mostSentences * _rising(_word(8)) : 0.0;
+    final all = {
+      ScribbleTask.letter: letters,
+      ScribbleTask.word: (1 - letters) * (1 - several) * (1 - whole),
+      ScribbleTask.words: (1 - letters) * several * (1 - whole),
+      ScribbleTask.sentence: (1 - letters) * whole,
+    }..removeWhere((t, _) => t.index < from.index);
+    // Asked for more than the level gives: that then.
+    return all.values.any((v) => v > 0) ? all : {from: 1.0};
+  }();
+
+  double shareOf(ScribbleTask t) => _shares[t] ?? 0;
 
   /// How hard a sentence to read suits (1 to 5).
   late final int reading = 1 +

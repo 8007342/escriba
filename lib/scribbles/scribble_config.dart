@@ -6,6 +6,11 @@ abstract final class ScribbleConfig {
   /// The writing box: its height, its widest, and in degrees its largest turn.
   static const boxHeight = 0.2, boxWidest = 0.8, boxTurn = 8.0;
 
+  /// The box of one letter inside a word: its width against its height by the
+  /// script's face (square ones are smaller instead), and the band around it
+  /// whose ink is read, against [readBand] for words.
+  static const letterWide = 0.72, letterWideJoined = 0.9, letterSquare = 0.86, letterBand = 0.045, readBand = 0.1;
+
   /// Text sizes.
   static const leastText = 0.045, mostText = 0.105;
 
@@ -29,6 +34,22 @@ abstract final class ScribbleConfig {
   /// chance of a short word from which none are left (the Mix's own limit for
   /// more words, `PacingConfig.probeFirstChance`), and where they thin out.
   static const mostLetters = 0.75, surely = 0.6, maybe = 0.45;
+
+  /// The largest shares of several words and of whole sentences, and how much
+  /// harder each word more makes it.
+  static const mostSeveral = 0.4, mostSentences = 0.5, anotherWord = 0.12;
+
+  /// Whole sentences come by level only after this many answers of a word or
+  /// more were read at the first or second try; [refusals] refused in a row
+  /// bring back several words for [rest] scribbles.
+  static const readBefore = 5, refusals = 2, rest = 12;
+
+  /// The least letter height (em, in px) for a whole sentence in its box.
+  static const leastWriting = 28.0;
+
+  /// With fewer sentences than this in the steps asked for, the nearest step
+  /// helps out.
+  static const fewest = 4;
 
   /// The chance of success the next one should have.
   static const aim = 0.65;

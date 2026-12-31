@@ -3,6 +3,7 @@
 library;
 
 import 'dart:convert';
+import 'dart:math' as math;
 import 'dart:typed_data';
 
 import '../learning/learning.dart' show ScriptProficiency, SelfReport;
@@ -72,6 +73,7 @@ List<ScribbleSentence> sentencesFor(
 class ScribbleDeck {
   /// [languages]: the sentences of each language learned whose file is here.
   /// [level]: the learner's level in a language, asked at every showing.
+  /// [fits]: the paper has room for the answer.
   /// [deck] and [done] are what was stored; [newSeed] is taken when there is
   /// no deck yet.
   factory ScribbleDeck({
@@ -79,6 +81,7 @@ class ScribbleDeck {
     required Set<String> ticked,
     String? picked,
     ScribbleLevel Function(String lang)? level,
+    bool Function(ScribbleSentence s)? fits,
     Object? deck,
     Object? done,
     required int newSeed,
@@ -94,7 +97,7 @@ class ScribbleDeck {
       hashText((ticked.toList()..sort()).join(',')),
       hashText(picked ?? ''),
     ])}';
-    final d = ScribbleDeck._(langs, ticked, picked, level ?? _beginner, whole('seed', newSeed) & 0xFFFFFFFF, key)
+    final d = ScribbleDeck._(langs, ticked, picked, level ?? _beginner, fits ?? ((_) => true), whole('seed', newSeed) & 0xFFFFFFFF, key)
       ..epoch = whole('epoch', 0)
       ..position = whole('pos', -1)
       ..recentTemplates = [for (final t in j['recentTemplates'] is List ? j['recentTemplates'] as List : const []) '$t']
@@ -120,7 +123,7 @@ class ScribbleDeck {
     return d;
   }
 
-  ScribbleDeck._(this._languages, this._ticked, this._picked, this._level, this._seed, this._key);
+  ScribbleDeck._(this._languages, this._ticked, this._picked, this._level, this._fits, this._seed, this._key);
 
   static ScribbleLevel _beginner(String lang) => ScribbleLevel(ScriptProficiency.fromReport(lang, SelfReport.never));
 
@@ -128,6 +131,7 @@ class ScribbleDeck {
   final Set<String> _ticked;
   final String? _picked;
   final ScribbleLevel Function(String lang) _level;
+  final bool Function(ScribbleSentence s) _fits;
   final int _seed;
   final String _key;
 
@@ -186,15 +190,18 @@ class ScribbleDeck {
   /// should write now (null: all of those were shown).
   ScribbleSentence? _choose() {
     final levels = {for (final l in _languages.keys) l: _level(l)};
+    // What there is of what each level asks for, or the nearest to it.
+    final steps = {for (final e in levels.entries) e.key: _steps(e.key, e.value)};
     final open = [
       for (final s in _cards)
-        if (!(_shown[s.lang]?.has(s.number) ?? false) && (s.id != _last || _cards.length == 1) && levels[s.lang]!.shareOf(s.task) > 0) s,
+        if (!(_shown[s.lang]?.has(s.number) ?? false) && (s.id != _last || _cards.length == 1) && steps[s.lang]!.contains(s.task) && _fits(s)) s,
     ];
     if (open.isEmpty) return null;
     // The language comes by the order, what is asked by the shares.
     final lang = open.first.lang, level = levels[lang]!;
     final r = Mulberry32(hash32([_seed, epoch, position + 1, 5]));
-    final task = r.weighted(ScribbleTask.values, level.shareOf);
+    final can = [for (final t in steps[lang]!) t];
+    final task = r.weighted(can, (t) => math.max(1e-6, level.shareOf(t)));
     final same = [for (final s in open) if (s.lang == lang) s];
     final wanted = [for (final s in same) if (s.task == task) s];
     ScribbleSentence? best;
@@ -208,6 +215,23 @@ class ScribbleDeck {
       }
     }
     return best;
+  }
+
+  /// The tasks [level] asks for that [lang] has sentences for; none: the
+  /// nearest it has, an easier one before a harder one.
+  Set<ScribbleTask> _steps(String lang, ScribbleLevel level) {
+    final there = <ScribbleTask, int>{};
+    for (final s in _cards) {
+      if (s.lang == lang && _fits(s)) there[s.task] = (there[s.task] ?? 0) + 1;
+    }
+    final asked = {for (final t in there.keys) if (level.shareOf(t) > 0) t};
+    final others = [for (final t in there.keys) if (!asked.contains(t)) t];
+    final few = asked.fold(0, (n, t) => n + there[t]!) < ScribbleConfig.fewest;
+    if (others.isEmpty || !few) return asked;
+    // None, or so few that they would come again and again: the nearest step too.
+    final at = [for (final t in ScribbleTask.values) if (level.shareOf(t) > 0) t.index].reduce(math.min);
+    double far(ScribbleTask t) => t.index < at ? at - t.index.toDouble() : t.index - at + 10.0;
+    return {...asked, others.reduce((a, b) => far(b) < far(a) ? b : a)};
   }
 
   double _likeBefore(ScribbleSentence s) {
