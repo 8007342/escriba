@@ -9,6 +9,7 @@ import 'package:escriba/app/practice_controller.dart';
 import 'package:escriba/app/script_info.dart';
 import 'package:escriba/app/services.dart' show SettingKeys;
 import 'package:escriba/app/view_models.dart';
+import 'package:escriba/ink/model.dart' show InkPointerKind, InkSample;
 import 'package:escriba/learning/learning.dart' as learning;
 import 'package:escriba/notebook/pages/practice_page.dart';
 import 'package:escriba/notebook_ui/notebook_ui.dart';
@@ -17,7 +18,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../app/app_helpers.dart';
-import '../helpers.dart' show loadScriptFonts, loadUiFonts;
+import '../helpers.dart' show finishFlip, loadScriptFonts, loadUiFonts;
 
 /// Screens with the safe areas iPads and phones have there (left, top, right,
 /// bottom).
@@ -89,6 +90,7 @@ Rect _global(RenderObject o, Rect r) => MatrixUtils.transformRect(o.getTransform
         for (final l in tp.computeLineMetrics()) {
           final g = _global(o, Rect.fromLTRB(l.left, l.baseline - up * px, l.left + l.width, l.baseline + down * px));
           final seen = g.intersect(clip);
+          if (seen.width > 0 && seen.height > 0 && g.bottom > clip.bottom + 3) cut.add('"$said" is cut in half by the page\'s end');
           if (seen.width > 0 && seen.height > 0) out.add(Painted('"$said"', seen, text: true, size: px * k));
         }
         tp.dispose();
@@ -130,7 +132,7 @@ void main() {
         }
       }
 
-      for (final key in ['practice-check', 'practice-next', 'ink-reset', 'practice-clear-trace', 'practice-hint', 'practice-model']) {
+      for (final key in ['practice-check', 'practice-next', 'ink-reset', 'practice-clear-trace', 'practice-hint', 'practice-model', 'ink-bring-back']) {
         add(key, find.byKey(Key(key)), tap: true);
       }
       add('mark', find.byType(PenMark), less: 0.12);
@@ -314,6 +316,62 @@ void main() {
     }, timeout: const Timeout(Duration(minutes: 30)));
   }
 
+  testWidgets('after rubbing out, and back from another tab', (tester) async {
+    final s = await testServices(profile: calibratedProfile(targets: const ['arab', 'cyrl']));
+    final p = (await pumpReal(tester, screens.first.$1, s)).practice as PracticeController
+      ..setAutoAdvance(false)
+      ..setAutoCheck(false);
+    final ink = p.inkFor(PracticeSlot.target);
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    for (final scale in [1.0, 1.35]) {
+      tester.platformDispatcher.textScaleFactorTestValue = scale;
+      for (final (screen, safe) in screens) {
+        for (final left in [false, true]) {
+          for (final (script, word) in [('arab', true), ('cyrl', false)]) {
+            tester.view
+              ..physicalSize = screen
+              ..padding = FakeViewPadding(left: safe.left, top: safe.top, right: safe.right, bottom: safe.bottom);
+            p
+              ..setPen(PenSettings(leftHanded: left))
+              ..present(learning.Card(
+                itemId: word ? s.wordsFor(script).first.item.id : s.itemsFor(script).first.id,
+                script: script,
+                assistance: learning.Assistance.recall,
+                isNew: false,
+                isReview: false,
+                isWord: word,
+              ));
+            await tester.pump(const Duration(milliseconds: 300));
+            final f = ink.frame!;
+            void stroke(List<Offset> at, int t) {
+              for (final (i, q) in at.indexed) {
+                final sample = InkSample(x: f.centerX + q.dx * f.unit, y: f.baselineY + q.dy * f.unit, tMicros: t + i * 20000);
+                i == 0 ? ink.beginStroke(InkPointerKind.pen, sample) : ink.addSample(sample);
+              }
+              ink.endStroke();
+            }
+
+            stroke(const [Offset(-0.2, -0.3), Offset(0, -0.3), Offset(0.2, -0.3)], 0);
+            stroke([for (var i = 0; i <= 24; i++) Offset(-0.15 + i * 0.012, (i ~/ 2).isEven ? -0.55 : -0.05)], 1000000);
+            await tester.pump(const Duration(milliseconds: 300));
+            final where = '$script $screen $scale${left ? ' left' : ''}';
+            expect(find.byKey(const Key('ink-bring-back')), findsOneWidget, reason: where);
+            expect(faults(tester, screen, safe), isEmpty, reason: '$where, rubbed out');
+            for (final tab in ['tab-settings', 'tab-practice']) {
+              await tester.tap(find.byKey(Key(tab)));
+              await finishFlip(tester);
+            }
+            await tester.pump(const Duration(milliseconds: 300));
+            expect(tester.takeException(), isNull, reason: where);
+            expect(faults(tester, screen, safe), isEmpty, reason: '$where, back from another tab');
+          }
+        }
+      }
+    }
+    await tester.pumpWidget(const SizedBox());
+    s.dispose();
+  });
+
   testWidgets('strips, word families and scenes', (tester) async {
     final s = await testServices(profile: calibratedProfile(targets: const ['arab', 'cyrl']));
     final p = (await pumpReal(tester, screens.first.$1, s)).practice as PracticeController..setAutoAdvance(false);
@@ -335,7 +393,11 @@ void main() {
           await tester.pump(const Duration(milliseconds: 20));
           await tester.pump(const Duration(milliseconds: 200));
           final error = tester.takeException();
-          final wrong = [if (error != null) '$error'.split('\n').first, ...faults(tester, screen, safe)];
+          // These left pages are longer than a low window and scroll.
+          final wrong = [
+            if (error != null) '$error'.split('\n').first,
+            ...faults(tester, screen, safe).where((f) => !f.endsWith("cut in half by the page's end")),
+          ];
           if (report) {
             for (final w in wrong) {
               debugPrint('$name $screen $scale: $w');

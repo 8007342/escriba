@@ -5,7 +5,7 @@ import 'package:flutter/widgets.dart';
 import '../../../notebook_ui/notebook_ui.dart';
 
 /// The icons beside the writing box.
-enum RailIcon { tick, arrow, eraser, shape, closedEye, openEye, pencil }
+enum RailIcon { tick, arrow, eraser, shape, closedEye, openEye, pencil, back }
 
 /// One icon, drawn by hand and centred: 26 px of a 44 px tap area.
 class RailIconPainter extends CustomPainter {
@@ -38,6 +38,14 @@ class RailIconPainter extends CustomPainter {
         hand.line(p, const Offset(24, 13), const Offset(15.5, 5.5), wobble: 0.6, overshoot: 0.5);
         hand.line(p, const Offset(24, 13), const Offset(15.5, 20.5), wobble: 0.6, overshoot: 0.5);
         canvas.drawPath(p, pen..strokeWidth = 2.6);
+      case RailIcon.back:
+        final p = Path()
+          ..moveTo(5, 9)
+          ..cubicTo(14, 3, 25, 8, 21.5, 16)
+          ..cubicTo(19, 21.5, 13, 22, 9, 20.5);
+        hand.line(p, const Offset(4, 9.5), const Offset(11.5, 3), wobble: 0.4, overshoot: 0.4);
+        hand.line(p, const Offset(4, 9.5), const Offset(12.5, 13), wobble: 0.4, overshoot: 0.4);
+        canvas.drawPath(p, pen..strokeWidth = 2.4);
       case RailIcon.eraser:
         _eraser(canvas, hand, pen);
       case RailIcon.shape:
@@ -73,18 +81,17 @@ class RailIconPainter extends CustomPainter {
     canvas.restore();
   }
 
-  /// A grey shape to write over, dotted, with a pencil at its start: no
+  /// A grey shape to write over, dotted: a wave, no
   /// letter of any script.
   void _shape(Canvas canvas, Hand hand, Paint pen) {
     final curve = Path()
       ..moveTo(4, 19)
-      ..cubicTo(4, 5, 17, 1, 17, 9)
-      ..cubicTo(17, 17, 8, 14, 10, 20)
-      ..cubicTo(12, 25, 20, 22, 23, 16);
-    canvas.drawPath(curve, penPaint(color.withValues(alpha: 0.28 * color.a), width: 7));
+      ..cubicTo(6, 1, 13, 1, 13.5, 13)
+      ..cubicTo(14, 25, 20.5, 25, 22.5, 7);
+    canvas.drawPath(curve, penPaint(color.withValues(alpha: 0.28 * color.a), width: 6));
     final path = curve.computeMetrics().first;
     final dot = Paint()..color = color;
-    for (var d = 0.0; d <= path.length; d += 4.6) {
+    for (var d = 0.0; d <= path.length; d += 5.2) {
       canvas.drawCircle(path.getTangentForOffset(d)!.position, 1.15, dot);
     }
   }
