@@ -46,7 +46,7 @@ Hangul files are in cell space (`isCellSpace`): Hangul words are left out of thi
 
 ## D5. Hebrew block letters
 
-- Copy `docs/research/cjk-hebrew-strokes/templates-hebr.json` to `tool/refs/print/`. In `print-refs.rs`: a `hebr` line in `SETS` (`NotoSansHebrew-Regular`, ductus `hebrew-devanagari`), the array branch of `ready` takes the set's letter range (א to ת), and `forms.block` is read. In `ductus.json` the 27 block forms get `"demo_evidence": "one source"`; `ready` is not set.
+- Copy `docs/research/cjk-hebrew-strokes/templates-hebr.json` to `tool/refs/print/`. In `print-refs.rs`: a `hebr` line in `SETS` (`NotoSansHebrew-Regular`, ductus `hebrew-devanagari`), the array branch of `ready` takes the set's letter range (א to ת), and `forms.block` is read. The tool copies `tool/refs/print/NOTICE-hebr.txt` beside the set, and `--set hebr` leaves the other sets alone. In `ductus.json` the 27 block forms get `"demo_evidence": "one source"`; `ready` is not set.
 - Output: `assets/refs/hebr/` (27 files and an index, 22,825 bytes) with a `NOTICE.txt` carrying the MIT notice of `motizzle/how-to-write-letters` (commit `62dba106`, "Copyright (c) 2026 Moti Sorkin") and the sentence that the fit to Noto Sans Hebrew, the roof of ו and the base of מ are ours.
 - `script_info.dart`, `hebr`: `refSets: ['hebr']`, `demoOnly: true`, `demoFont: ScriptFontFamilies.notoSansHebrew`, and all 27 letters in `betaStrokes`.
 - `demoOnly` keeps the set from the grader and the automatic check: the order is shown with the red "beta" mark and never judged. The project note that MIT is not an accepted licence for data is changed in `docs/research/app-stores/licensing.md` by one line recording the owner's decision.
@@ -58,7 +58,7 @@ Hangul files are in cell space (`isCellSpace`): Hangul words are left out of thi
 
 ## D7. States and transitions
 
-None of its own. The demo plays as today inside step 6; with reduced motion all strokes show at once.
+None of its own. The demo plays as today inside step 6; with reduced motion all strokes show at once, and then every character keeps its numbers.
 
 ## D8. Data
 

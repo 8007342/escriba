@@ -20,8 +20,9 @@ import 'word_cells.dart';
 import 'word_letters.dart';
 import 'word_shape.dart';
 
-/// Finds a character's reference strokes for a grading script (null: none).
-typedef CellReferenceFinder = Future<RefGlyph?> Function(String script, String glyph);
+/// Finds a character's reference strokes for a track, or a grading script
+/// where the track is not known (null: none).
+typedef CellReferenceFinder = Future<RefGlyph?> Function(String track, String glyph);
 
 /// Finds the characters easily taken for another one of a grading script.
 typedef LookalikeFinder = List<String> Function(String script, String glyph);
@@ -80,9 +81,11 @@ class WordGrader {
 
   static bool _isRtl(String word) => word.runes.any((r) => r >= 0x0590 && r <= 0x08FF);
 
+  /// Grades [word].
   ///
   /// [track]: the track practised, where [script] is only the grading key
-  /// ('hani' for both Han tracks). Not used yet: `nf-strokes`.
+  /// ('hani' for both Han tracks). It decides whose stroke order counts;
+  /// [script] decides the thresholds.
   Future<Assessment> grade({
     required List<GradingStroke> strokes,
     required GradingFrame frame,
@@ -93,7 +96,7 @@ class WordGrader {
     String? track,
     bool? rtl,
   }) => isCellWord(script)
-      ? _gradeCells(strokes, frame, word, style, styleKey, script!)
+      ? _gradeCells(strokes, frame, word, style, styleKey, script!, track)
       : _gradeLine(strokes, frame, word, style, styleKey, script, rtl ?? _isRtl(word));
 
   /// Completion estimate after a pen-up, from the same evidence as [grade].
@@ -108,14 +111,14 @@ class WordGrader {
   }) async {
     if (strokes.every((s) => s.points.isEmpty)) return CompletionEstimate.empty;
     return isCellWord(script)
-        ? _estimateCells(strokes, frame, word, style, styleKey, script!)
+        ? _estimateCells(strokes, frame, word, style, styleKey, script!, track)
         : _estimateLine(strokes, frame, word, style, styleKey, script);
   }
 
   // ------------------------------------------------------------ cells
 
-  Future<List<RefGlyph?>> _references(String script, List<String> chars) async =>
-      [for (final c in chars) await references?.call(script, c)];
+  Future<List<RefGlyph?>> _references(String track, List<String> chars) async =>
+      [for (final c in chars) await references?.call(track, c)];
 
   Future<Assessment> _gradeCells(
     List<GradingStroke> strokes,
@@ -124,10 +127,11 @@ class WordGrader {
     TextStyle style,
     String? styleKey,
     String script,
+    String? track,
   ) async {
     final chars = _characters(word);
     final frames = cellFrames(frame, chars.length);
-    final refs = await _references(script, chars);
+    final refs = await _references(track ?? script, chars);
     final targets = [
       for (final (i, c) in chars.indexed) await renderer.render(c, style, frames[i], styleKey: styleKey),
     ];
@@ -220,10 +224,11 @@ class WordGrader {
     TextStyle style,
     String? styleKey,
     String script,
+    String? track,
   ) async {
     final chars = _characters(word);
     final frames = cellFrames(frame, chars.length);
-    final refs = await _references(script, chars);
+    final refs = await _references(track ?? script, chars);
     final estimator = CompletionEstimator(config: config);
     const incomplete = CompletionEstimate(Completeness.incomplete, missing: {MissingKeys.strokes});
     CompletionEstimate best = incomplete;
