@@ -97,6 +97,17 @@ At `0d1eed3`, 12 tests that the forge reports passing on Linux fail on macOS 27.
 | Stroke demo, Latin `v` | rejected | accepted |
 | Arabic layout, امرأة | 45 | at least 50 |
 
+Escriba 1.2.0 (`87b3cea`, Flutter 3.50.4) on this Mac: 11 of the 12 above fail again (variant harness half 2 now passes), together with the Amiri guide height (-0.468 against -0.470) and the two cursive tests below.
+
+| Test, 1.2.0 | Measured on macOS | Needed |
+|---|---|---|
+| Latin cursive, read as its own hand | 0.909 (30 of 33) | at least 0.93 |
+| French cursive, joined words | 0.0526 | at most 0.045 |
+| Words apart, Hebrew | ירח, כוח, משחק, לוח שנה never accepted | every word accepted |
+| Words apart, Hebrew cursive | גיטרה, עגבנייה never accepted | every word accepted |
+
+`test/scribbles/build_test.dart` needs Lua: `brew install lua`.
+
 ## Before a tester relies on the app
 
 - Native storage: `lib/storage/default_repository.dart` has no persistent native factory, so progress is expected to be lost on exit (design D2).
