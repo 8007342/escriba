@@ -233,6 +233,22 @@ func main() {
 		{"web/icons/apple-touch-icon.png", 180, bleed},
 		{"web/favicon.png", 64, rounded},
 	}
+	// The iOS app's icons. iOS rounds the corners itself.
+	const ios = "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-"
+	for name, size := range map[string]int{
+		"20x20@1x": 20, "20x20@2x": 40, "20x20@3x": 60,
+		"29x29@1x": 29, "29x29@2x": 58, "29x29@3x": 87,
+		"40x40@1x": 40, "40x40@2x": 80, "40x40@3x": 120,
+		"60x60@2x": 120, "60x60@3x": 180,
+		"76x76@1x": 76, "76x76@2x": 152, "83.5x83.5@2x": 167,
+		"1024x1024@1x": 1024,
+	} {
+		targets = append(targets, struct {
+			path string
+			size int
+			kind shape
+		}{ios + name + ".png", size, bleed})
+	}
 	for _, t := range targets {
 		if err := renderIcon(t.path, t.size, t.kind); err != nil {
 			fmt.Fprintf(os.Stderr, "failed %s: %v\n", t.path, err)
