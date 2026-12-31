@@ -70,7 +70,8 @@ class PracticePage extends StatelessWidget {
               return Align(
                 alignment: Alignment.topCenter,
                 child: SizedBox(
-                  height: rows * l,
+                  // With the last rule itself.
+                  height: math.min(rows * l + 3, c.maxHeight),
                   child: RuledPage(children: _promptRows(context, card, hide: hidesModelNow(vm, card), tight: rows < 17)),
                 ),
               );
@@ -126,6 +127,8 @@ class PracticePage extends StatelessWidget {
         margin: MarginNote(t.scriptName, color: NotebookPalette.pencil),
       ),
       if (card.clozeScene != null) ..._clozePrompt(context, card.clozeScene!, t.scriptCode),
+      // Right under the word that was tapped.
+      if (vm.activeMarginGloss != null) _marginGlossBanner(context, vm.activeMarginGloss!),
       if (card.morphLine != null) ..._morphLinePrompt(context, card.morphLine!, t.scriptCode),
       if (card.fluencyStrip != null) FluencyStripRow(strip: card.fluencyStrip!, scriptCode: t.scriptCode),
       PageRow(
@@ -161,7 +164,6 @@ class PracticePage extends StatelessWidget {
         ),
       ),
       if ((!hide || card.isWord) && card.enrichment != null && !card.enrichment!.isEmpty) ..._enrichmentBlock(context, card.enrichment!),
-      if (vm.activeMarginGloss != null) _marginGlossBanner(context, vm.activeMarginGloss!),
       if (!(card.isReading && hide)) PageRow(
         child: SizedBox(
           height: m.lineSpacing,
@@ -303,6 +305,7 @@ class PracticePage extends StatelessWidget {
                   else
                     GestureDetector(
                       key: Key('reading-word-$i'),
+                      behavior: HitTestBehavior.opaque,
                       onTap: () => vm.lookupReadingWord(tok.replaceAll(RegExp(r'[،。؟?!.,]'), '')),
                       child: OnRules(
                         child: Text(
