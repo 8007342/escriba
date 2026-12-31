@@ -1,0 +1,12 @@
+held_out.json
+
+Letters of the 20 writers the donors set apart for tests, as written, in
+hundredths of a millimetre from the top left of the writing box. Test data, not
+part of the app. Extracted by tool/uji/import.dart from:
+
+  UJI Pen Characters (Version 2) data set, 2008.
+  F. Prat, M. J. Castro, D. Llorens, A. Marzal, J. M. Vilar.
+  Universitat Jaume I and Universidad Politecnica de Valencia, Spain.
+  UCI Machine Learning Repository, https://archive.ics.uci.edu/dataset/177
+  Creative Commons Attribution 4.0 International (CC BY 4.0),
+  https://creativecommons.org/licenses/by/4.0/

@@ -48,6 +48,7 @@ AttemptFacts facts({
   StrokeOrderResult? strokeOrder,
   bool legible = true,
   bool ownShape = false,
+  String? confusedWith,
   String script = 'cyrl',
   bool square = false,
   bool isWord = false,
@@ -63,6 +64,7 @@ AttemptFacts facts({
     feedbackKeys: const [],
     order: strokeOrder,
     ownShape: ownShape,
+    confusedWith: confusedWith,
     quality: QualityResult(
       features: const {},
       scores: {for (final k in measured) k: even ?? beauty, ...scores},
@@ -198,6 +200,7 @@ void main() {
       expect(levelOf(facts(strokeOrder: order())), RewardLevel.woah);
       expect(levelOf(facts(measured: const ['size', 'aspect', 'baseline'])), RewardLevel.good);
       expect(levelOf(facts(ownShape: true, match: 0.2)), RewardLevel.good, reason: 'an own shape');
+      expect(levelOf(facts(ownShape: true, match: 0.2, confusedWith: 'a')), RewardLevel.pass, reason: 'close to another letter');
     });
 
     test('one or two strokes need 0.95', () {

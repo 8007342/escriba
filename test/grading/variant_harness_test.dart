@@ -63,6 +63,17 @@ void main() {
     });
   }
 
+  // Straight i and l were once taken for missing glyphs and never tested.
+  testWidgets('every Latin letter is tested', (tester) async {
+    await tester.runAsync(() async {
+      await loadUiFonts();
+      await loadScriptFonts();
+      final catalog = await Catalog.load((f) => File('assets/content/$f').readAsString());
+      final rates = (await runHarness(catalog, only: {'latn'}, perScript: 99, competitors: false))['latn']!;
+      expect({for (final t in rates.trials) t.glyph}, containsAll('abcdefghijklmnopqrstuvwxyz'.split('')));
+    });
+  });
+
   // Writing size (notepad-shell spec, "Physical writing size"): a stylus on
   // a laptop now writes in a ≈30 mm (113 logical px) cell instead of one
   // filling the page. Grading normalises the frame (Stage 0 rasterises to a

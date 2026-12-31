@@ -5,7 +5,7 @@ import 'highlight.dart';
 
 /// Version of the grading pipeline; stored with every assessment so attempts
 /// can be re-graded when the grader improves.
-const String kGraderVersion = 'escriba-grader/1.1.0';
+const String kGraderVersion = 'escriba-grader/1.2.0';
 
 /// Stage-0 per-criterion scores, all 0..1 (extraInk: 0 = none, 1 = all ink stray).
 class Stage0Scores {
@@ -203,6 +203,7 @@ class Assessment {
   final List<String> feedbackKeys;
 
   /// The confusable glyph the attempt resembles more than the target, if any.
+  /// Set on a legible Latin letter too, when it is only nearly the nearest one.
   final String? confusedWith;
 
   /// The hand this attempt is the right letter in, when that is not the hand
@@ -258,7 +259,7 @@ class Assessment {
   Map<String, Object?> toJson() => {
     'graderVersion': graderVersion,
     'legible': legible,
-    'scores': scores.toJson(),
+    'scores': {...scores.toJson(), if (ownShape) 'match': null},
     'feedbackKeys': feedbackKeys,
     'confusedWith': confusedWith,
     if (otherHand != null) 'otherHand': otherHand,

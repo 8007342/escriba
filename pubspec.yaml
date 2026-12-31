@@ -70,6 +70,7 @@ flutter:
     - assets/refs/hant/
     - assets/refs/hebr/
     # nf-latin-letters: grading templates
+    - assets/grading/
     # nf-opening: the cover
     # nf-scribbles: sentences, templates and art
     # nf-pace-and-hands: Latin cursive fonts loaded on demand

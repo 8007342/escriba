@@ -145,6 +145,7 @@ InkHighlightView? highlightView(Assessment a, List<GradingStroke> strokes, Strin
     modelGlyph: t == null ? null : glyph,
     modelTransform: t == null ? null : (t.sx, t.kx, t.sy, t.dx, t.dy),
     showErrors: !a.legible,
+    ownShape: a.ownShape,
   );
   return view.hasErrors || view.hasModel ? view : null;
 }

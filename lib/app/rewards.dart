@@ -167,8 +167,11 @@ RewardLevel? levelOf(AttemptFacts f, {RewardConfig config = const RewardConfig()
       (o == null || _orderRight(o))) {
     return RewardLevel.woah;
   }
-  // Of a shape of one's own no model says how well it matches.
-  return q.beauty >= config.goodBeauty && weakest >= config.goodWeakest && (a.ownShape || match >= config.goodMatch)
+  // Of a shape of one's own no model says how well it matches: it must at
+  // least not be close to another letter.
+  return q.beauty >= config.goodBeauty &&
+          weakest >= config.goodWeakest &&
+          (a.ownShape ? a.confusedWith == null : match >= config.goodMatch)
       ? RewardLevel.good
       : RewardLevel.pass;
 }

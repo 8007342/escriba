@@ -24,6 +24,25 @@ A single letter of a Latin track SHALL be right when it is nearly the nearest le
 - **WHEN** a learner writes "o" where "a" was asked
 - **THEN** the answer is not legible
 
+#### Scenario: Strokes in another order
+- **WHEN** a learner writes a letter of up to three strokes in an unusual order or direction, and it is nearest to the letter asked
+- **THEN** the answer is right
+
+#### Scenario: A copy of the model
+- **WHEN** a learner copies the model shown closely, in any strokes
+- **THEN** the answer is right
+
+#### Scenario: A mark left out
+- **WHEN** a learner writes "e" where "é" was asked, or "é" where "e" was asked in French
+- **THEN** the answer is not legible
+
+### Requirement: Other scripts keep their judge
+The verdicts, scores and marks of every other script SHALL NOT change, and the letters' data SHALL NOT be loaded for them.
+
+#### Scenario: Cyrillic
+- **WHEN** a learner writes a Cyrillic letter that looks like a Latin one
+- **THEN** it is judged against its model, as before
+
 ### Requirement: The judge runs on the device
 The judge SHALL run on the device without a network, and its data SHALL be loaded only when a Latin track is practised and SHALL be kept for offline use. The data's source and licence SHALL be credited.
 
@@ -39,7 +58,7 @@ When a letter is right but does not fit any model form, the card SHALL show no e
 - **THEN** the tick is shown without error marks
 
 ### Requirement: Quality of a letter of one's own shape
-Quality SHALL be scored against the accepted model form that fits the ink best. When none fits, only the features that need no model SHALL be scored: place on the line, size, evenness of slant, smoothness, fluency and stroke width. A feature that was not measured SHALL NOT be praised, corrected or counted.
+Quality SHALL be scored against the accepted model form that fits the ink best. When none fits, only the features that need no model SHALL be scored: place on the line, size, smoothness, fluency and stroke width. A feature that was not measured SHALL NOT be praised, corrected or counted.
 
 #### Scenario: Cursive against cursive
 - **WHEN** a letter written in cursive fits the cursive model

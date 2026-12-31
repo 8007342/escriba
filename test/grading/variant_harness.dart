@@ -8,6 +8,9 @@
 /// brings: size, width, slant, rotation, offset, wobble, proportions, dots
 /// moved or written as dashes, and other fonts' shapes of the same letter
 /// (handwriting fonts as allograph proxies, reported apart).
+///
+/// For Latin these numbers say only that a letter traced from the model passes
+/// against the model: real letters are in `real_ink_test.dart`.
 library;
 
 import 'dart:convert';
@@ -243,12 +246,20 @@ RefGlyph? loadRef(String glyph, List<String> sets) {
   return null;
 }
 
-/// A font lacks a glyph when the test font's box is drawn instead: a
-/// nearly filled rectangle.
-bool looksLikeTofu(ReferenceMask r) {
-  final b = r.mask.bounds;
-  if (b == null) return true;
-  return r.mask.count > 0.8 * b.width * b.height;
+/// A code point no font has: what is drawn for it is the font's (or the test
+/// font's) box for a missing glyph.
+const missingGlyph = '\u{10FFFD}';
+
+/// Whether [r] is the box drawn for a missing glyph ([notdef], the
+/// [missingGlyph] in the same font and frame) or nothing at all. Judged by that
+/// box and not by shape: a straight i or l is a filled rectangle too.
+bool looksLikeTofu(ReferenceMask r, ReferenceMask notdef) {
+  if (r.isEmpty || r.mask.bounds == null) return true;
+  if (notdef.isEmpty || r.mask.count != notdef.mask.count) return false;
+  for (var i = 0; i < r.mask.data.length; i++) {
+    if (r.mask.data[i] != notdef.mask.data[i]) return false;
+  }
+  return true;
 }
 
 /// One graded attempt of the harness.
@@ -332,12 +343,13 @@ Future<Map<String, ScriptRates>> runHarness(
         for (final g in letters) g: await render(g),
       };
       final target = await render(it.glyph);
-      if (target.isEmpty || looksLikeTofu(target)) continue;
+      final tofu = await render(missingGlyph);
+      if (looksLikeTofu(target, tofu)) continue;
       final confItems = [...catalog.confusablesOf(it), ?catalog.falseFriendOf(it)].where((c) => c.glyph != it.glyph).toList();
       final confs = <ReferenceMask>[];
       for (final c in confItems) {
         final r = await render(c.glyph);
-        if (!r.isEmpty && !looksLikeTofu(r)) confs.add(r);
+        if (!looksLikeTofu(r, tofu)) confs.add(r);
       }
       final ref = refSets.isEmpty ? null : loadRef(it.glyph, refSets);
 
@@ -348,7 +360,7 @@ Future<Map<String, ScriptRates>> runHarness(
           frame: frame,
           target: target,
           confusables: confs,
-          competitors: competitors ? [for (final MapEntry(:key, :value) in rendered.entries) if (key != it.glyph && !looksLikeTofu(value)) value] : const [],
+          competitors: competitors ? [for (final MapEntry(:key, :value) in rendered.entries) if (key != it.glyph && !looksLikeTofu(value, tofu)) value] : const [],
           profile: StyleProfile.defaultFor(info.gradingKey),
           reference: ref,
         );
@@ -383,7 +395,7 @@ Future<Map<String, ScriptRates>> runHarness(
       // Other hands: the same letter in another font.
       for (final alt in spec.altFonts) {
         final r = await render(it.glyph, TextStyle(fontFamily: alt));
-        if (r.isEmpty || looksLikeTofu(r)) continue;
+        if (looksLikeTofu(r, await render(missingGlyph, TextStyle(fontFamily: alt)))) continue;
         grade('allograph', alt, strokesFromMask(r, frame, const Variant('as font', _id)));
         grade('allograph', '$alt natural', strokesFromMask(r, frame, Variant('natural', natural(9))));
       }
@@ -400,7 +412,7 @@ Future<Map<String, ScriptRates>> runHarness(
       final others = [...letters.where((g) => g != it.glyph && !confItems.any((c) => c.glyph == g))]..shuffle(rnd);
       for (final g in others.take(3)) {
         final o = await render(g);
-        if (o.isEmpty || looksLikeTofu(o)) continue;
+        if (looksLikeTofu(o, tofu)) continue;
         final oref = ref == null ? null : loadRef(g, refSets);
         grade('other', g, oref != null ? strokesFromRef(oref, frame, Variant('natural', natural(31))) : strokesFromMask(o, frame, Variant('natural', natural(31))));
       }
@@ -424,7 +436,7 @@ String harnessTable(Map<String, ScriptRates> rates) {
     all.trials.addAll(r.trials);
   }
   for (final r in [...rates.values, all]) {
-    sb.writeln('| ${r.script} | ${r.count('correct')} | ${pct(r.falseReject)} | ${pct(r.delayed)} | '
+    sb.writeln('| ${r.script.startsWith('latn') ? '${r.script}, traced from the model font' : r.script} | ${r.count('correct')} | ${pct(r.falseReject)} | ${pct(r.delayed)} | '
         '${r.count('allograph') == 0 ? '–' : pct(r.allographReject)} | ${pct(r.falseAccept('confusable'))} | '
         '${r.count('look-alike') == 0 ? '–' : pct(r.falseAccept('look-alike'))} | '
         '${pct(r.falseAccept('other'))} | ${r.count('missing dot') == 0 ? '–' : pct(r.falseAccept('missing dot'))} | '
