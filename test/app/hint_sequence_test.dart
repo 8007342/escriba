@@ -545,12 +545,12 @@ void main() {
       expect(SchedulerBinding.instance.transientCallbackCount, 0);
     });
 
-    testWidgets('ink far outside the box is drawn faint once checked', (t) async {
+    testWidgets('ink that runs far out of the box is drawn faint once checked', (t) async {
       final (_, p) = await page(t);
       final ink = p.inkFor(PracticeSlot.target);
       final slot = t.getRect(find.byKey(const Key('slot-target')));
       await writeStroke(t, strokeIn(t, const Key('slot-target')), start: Duration.zero);
-      await writeStroke(t, [slot.centerRight - const Offset(60, 20), slot.centerRight - const Offset(20, 20)], start: const Duration(seconds: 1));
+      await writeStroke(t, [slot.centerRight - const Offset(10, 20), slot.centerRight + const Offset(80, -20)], start: const Duration(seconds: 1));
       expect(ink.unread, isEmpty);
       await p.submitAttempt();
       await t.pump();

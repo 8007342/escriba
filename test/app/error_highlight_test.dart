@@ -60,7 +60,7 @@ void main() {
     await tester.tap(find.byKey(const Key('practice-model')));
     await tester.pump();
     expect(painter(tester).showModel, isFalse);
-    expect(find.text('compare with model'), findsOneWidget);
+    expect(find.bySemanticsLabel('compare with the model'), findsOneWidget);
     expect(find.byKey(const Key('error-highlight')), findsOneWidget, reason: 'the errors stay marked');
   });
 

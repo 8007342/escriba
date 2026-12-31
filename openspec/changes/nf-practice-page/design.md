@@ -34,7 +34,10 @@ Resulting positions, right hand:
 
 ### Horizontal placement
 
-- Text column: from the red margin + 10 to the page's right edge − 12 (as `PageRow` today).
+- Text column: from the red margin + 10 to the page's right edge − 20, clear of the pale ends of the section tabs that show on the page. On a phone the skips have a line of their own below the title, so the box starts one line lower.
+- Where the page has few lines (a small phone, a phone on its side) the icons would start above the spot. They then go to the far end of the text column, and the notes stop before them.
+- On a phone the notes strip gives its second line the whole width, so that the small translation under the praise can be read: the thumbs stand beside the praise, and the pace is said in words only.
+- The folded corner that turns to the next section is not drawn on the open card: the palm lies on it. The page number stays; it is print, like the rules.
 - **Right hand:** box at the left end of the text column. Rail directly right of it: gap 10, width 44. So the widest box is text width − 54.
 - **Left hand** (`PenSettings.leftHanded`): mirrored inside the text column. Box at the right end, rail directly left of it, spot and lift hint right-aligned to the box. The margin, the title and the notes strip do not mirror.
 - The spot, the box and the lift hint share one edge: the box's left edge for a right hand, its right edge for a left hand.

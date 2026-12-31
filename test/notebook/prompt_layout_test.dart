@@ -9,7 +9,6 @@ import 'package:escriba/app/view_models.dart';
 import 'package:escriba/ink/writing_canvas.dart';
 import 'package:escriba/notebook_ui/notebook_ui.dart';
 import 'package:flutter/rendering.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../helpers.dart';
@@ -106,20 +105,17 @@ void main() {
           final inPrompt = find.descendant(of: promptPage, matching: find.text(text));
           if (shown) {
             expect(inPrompt, findsWidgets);
-            // The style samples hold the word too; the copy model sits in
-            // the margin on purpose (only at the copy level).
+            // The style samples hold the word too.
             for (final e in inPrompt.evaluate()) {
               final f = find.byWidget(e.widget);
-              if ((e.widget.key as ValueKey?)?.value == 'copy-model') continue;
               checkInside(f.first, '$name word');
             }
           } else {
-            expect(find.byKey(const Key('recall-mark')), findsOneWidget);
-            expect(find.descendant(of: find.byKey(const Key('target-glyph')), matching: find.text(text)), findsNothing);
+            expect(find.byKey(const Key('recall-prompt')), findsOneWidget);
+            expect(find.text(text), findsNothing);
           }
           final soundLines = find.descendant(of: promptPage, matching: find.text(sound));
           for (final e in soundLines.evaluate()) {
-            if ((e.widget.key as ValueKey?)?.value == 'copy-model') continue;
             checkInside(find.byWidget(e.widget).first, 'sound "$sound"');
           }
 

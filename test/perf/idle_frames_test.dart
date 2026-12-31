@@ -3,8 +3,10 @@
 // game loop ticked forever, so pumpAndSettle timed out and a software-
 // rendered browser repainted the whole notebook every frame (~1 fps).
 
+import 'package:escriba/app/practice_controller.dart';
 import 'package:escriba/app/section.dart';
 import 'package:escriba/grading/grading_core.dart' show FeedbackKeys;
+import 'package:escriba/learning/learning.dart' as learning;
 import 'package:flutter/rendering.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -67,10 +69,25 @@ void main() {
     testWidgets('the practice run pages are idle once settled at $size', (tester) async {
       final s = await testServices(grader: FakeGrader(), profile: calibratedProfile(targets: ['cyrl', 'arab']));
       await pumpReal(tester, size, s);
-      for (final id in ['tab-practice-start', 'tab-practice-sofar', 'tab-practice-now']) {
+      for (final id in ['tab-practice-start', 'tab-practice-sofar', 'tab-practice-pen', 'tab-practice-now']) {
         await tester.tap(find.byKey(Key(id)));
         await expectIdle(tester, id);
       }
+    });
+  }
+
+  for (final level in [learning.Assistance.copy, learning.Assistance.recall]) {
+    testWidgets('a ${level.name} card is idle, before and after the check', (tester) async {
+      final s = await testServices(grader: FakeGrader(), profile: calibratedProfile(targets: ['cyrl']));
+      final p = (await pumpReal(tester, ipadAir, s)).practice as PracticeController..setAutoAdvance(false);
+      p.present(learning.Card(
+        itemId: s.itemsFor('cyrl').first.id, script: 'cyrl', assistance: level, isNew: false, isReview: false,
+      ));
+      await expectIdle(tester, 'fresh');
+      await writeStroke(tester, strokeIn(tester, const Key('slot-target')), start: Duration.zero);
+      await tester.tap(find.byKey(const Key('practice-check')));
+      await expectIdle(tester, 'checked');
+      expect(find.byKey(const Key('practice-next')), findsOneWidget);
     });
   }
 

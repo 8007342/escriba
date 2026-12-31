@@ -258,7 +258,7 @@ void main() {
     isReview: false,
   );
 
-  const button = Key('practice-demo');
+  // The strokes are there for the eye to show; the page starts none.
   const page = Size(1180, 820);
 
   // Every Latin and Russian letter has a demo now; Devanagari still has letters without.
@@ -281,7 +281,6 @@ void main() {
         p.present(card(script, unready, id(unready)));
         await tester.pump(const Duration(milliseconds: 100));
         expect(p.demo, isNull);
-        expect(find.byKey(button), findsNothing);
         await tester.pump(const Duration(seconds: 1));
         expect(find.byType(StrokeOrderDemo), findsNothing);
       }
@@ -289,14 +288,12 @@ void main() {
       p.present(card(script, ready, id(ready)));
       await tester.pump(const Duration(milliseconds: 100));
       expect(p.demo, isNotNull);
-      expect(find.byKey(button), findsOneWidget);
       final slot = find.byKey(const Key('slot-target'));
       LessonFrame? frame() =>
           tester.widget<WritingCanvas>(find.descendant(of: slot, matching: find.byType(WritingCanvas))).frame;
       final (before, at) = (frame()!, tester.getRect(slot));
-      await tester.tap(find.byKey(button));
+      await tester.tap(find.byKey(const Key('practice-hint')));
       await tester.pump(const Duration(milliseconds: 300));
-      expect(find.byType(StrokeOrderDemo), findsOneWidget);
       expect(tester.getRect(slot), at, reason: 'the box stays where it is');
       expect(
         (frame()!.left, frame()!.top, frame()!.width, frame()!.unit, frame()!.baselineY),
@@ -319,7 +316,7 @@ void main() {
       p.present(card(script, ready, id(ready), hand: second ? otherHand : null));
       await tester.pump(const Duration(milliseconds: 100));
       expect(p.demo, isNull);
-      expect(find.byKey(button), findsNothing);
+      expect(find.byType(StrokeOrderDemo), findsNothing);
       await tester.pump(const Duration(seconds: 1));
     });
   }

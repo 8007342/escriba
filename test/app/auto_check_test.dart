@@ -105,8 +105,9 @@ void main() {
     expect(grader.calls, 1);
     expect(find.byKey(const Key('feedback')), findsOneWidget);
     expect(find.byKey(const Key('verdict-correct')), findsOneWidget);
-    // The tick keeps its semantics identifier (tool/e2e/strokes.js).
-    expect(find.bySemanticsIdentifier('practice-check'), findsOneWidget);
+    // The arrow has the tick's place, with an identifier of its own.
+    expect(find.bySemanticsIdentifier('practice-check'), findsNothing);
+    expect(find.bySemanticsIdentifier('practice-next'), findsOneWidget);
     expect(find.byKey(const Key('practice-check-arc')), findsNothing);
 
     // Recorded after the grace window, with speed and the check log.

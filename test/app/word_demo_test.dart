@@ -208,6 +208,10 @@ void main() {
       p.present(card('hebr', id));
       await waitForDemo(tester, p);
       expect(p.demo?.beta, isTrue);
+      while (!p.hint.strokes) {
+        await tester.tap(find.byKey(const Key('practice-hint')));
+        await tester.pump();
+      }
       expect(find.byKey(const Key('demo-beta')), findsOneWidget);
       await writeStroke(tester, strokeIn(tester, const Key('slot-target-rtl')), start: Duration.zero);
       await tester.pump(const Duration(seconds: 3));

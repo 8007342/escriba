@@ -57,7 +57,7 @@ void main() {
     await pumpReal(tester, ipad, s);
     expect(find.byKey(const Key('slot-target-rtl')), findsOneWidget);
     expect(find.text('ا'), findsWidgets);
-    expect(find.textContaining('right to left'), findsOneWidget);
+    expect(find.byKey(const Key('rtl-arrow')), findsOneWidget);
   });
 
   testWidgets('calligraphy notes are on by default', (tester) async {
@@ -150,9 +150,10 @@ void main() {
         await tester.pump(const Duration(milliseconds: 200));
       }
       expectFeedbackShown('6 s later');
-      // More ink, or a second tap on "check", do not clear or re-grade it.
+      // More ink does not clear or re-grade it, and there is no "check" to
+      // tap again: "next" has its place.
       await writeStroke(tester, strokeIn(tester, const Key('slot-target')), start: const Duration(seconds: 10));
-      await tester.tap(find.byKey(const Key('practice-check')), warnIfMissed: false);
+      expect(find.byKey(const Key('practice-check')), findsNothing);
       await tester.pump(const Duration(milliseconds: 200));
       expectFeedbackShown('after more ink');
       expect(grader.calls, 1);
@@ -187,20 +188,20 @@ void main() {
     expect(st.finished, isTrue);
   });
 
-  testWidgets('7.4 a new kana card plays the demo from bundled strokes', (tester) async {
+  testWidgets('7.4 a new kana card has its bundled strokes, and starts none by itself', (tester) async {
     final s = await testServices(refs: refs, profile: calibratedProfile(targets: ['jpan']));
     final vms = await pumpReal(tester, ipad, s);
     await tester.pump(const Duration(milliseconds: 100));
     expect(vms.practice.card!.target.glyph, 'あ');
     expect(vms.practice.card!.level, Assistance.trace);
     expect(vms.practice.demo, isNotNull);
-    expect(find.byKey(const Key('practice-demo')), findsOneWidget);
+    expect(find.byKey(const Key('practice-hint')), findsOneWidget);
     expect(find.byType(StrokeOrderDemo), findsNothing);
     await pumpToHint(tester, vms.practice, HintStep.strokes);
     final first = tester.state(find.byType(StrokeOrderDemo));
-    await tester.tap(find.byKey(const Key('practice-demo')));
+    await tester.tap(find.byKey(const Key('practice-hint')));
     await tester.pump(const Duration(milliseconds: 100));
-    expect(tester.state(find.byType(StrokeOrderDemo)), isNot(same(first)), reason: '"show me" replays it');
+    expect(tester.state(find.byType(StrokeOrderDemo)), isNot(same(first)), reason: 'the pencil plays them again');
     (vms.practice as PracticeController).toggleLanguage('hans');
     await tester.pump(const Duration(milliseconds: 100));
     expect(find.byKey(const Key('slot-target')), findsOneWidget);
@@ -214,8 +215,10 @@ void main() {
     );
     final p = (await pumpReal(tester, ipad, s)).practice as PracticeController;
     await tester.pump(const Duration(milliseconds: 100));
-    await tester.tap(find.byKey(const Key('practice-demo')));
-    await tester.pump();
+    for (var i = 0; i < 2; i++) {
+      await tester.tap(find.byKey(const Key('practice-hint')));
+      await tester.pump();
+    }
     expect(find.byType(StrokeOrderDemo), findsOneWidget);
     await writeStroke(
       tester,
@@ -228,6 +231,7 @@ void main() {
     expect(p.feedback!.legible, isFalse);
     expect((p.hint.model, p.hint.strokes), (0, false));
     expect(find.byType(StrokeOrderDemo), findsNothing);
+    expect(find.byKey(const Key('practice-hint')), findsNothing, reason: 'the eye compares now');
   });
 
   testWidgets('late demo references do not start autoplay after first ink', (
@@ -238,8 +242,9 @@ void main() {
       refFinder: (glyph, sets) => reference.future,
       profile: calibratedProfile(targets: ['jpan']),
     );
-    await pumpReal(tester, ipad, s);
+    final p = (await pumpReal(tester, ipad, s)).practice;
     await tester.pump(const Duration(seconds: 1));
+    expect(p.demo, isNull);
     expect(find.byType(StrokeOrderDemo), findsNothing);
     await writeStroke(
       tester,
@@ -250,12 +255,15 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
     expect(find.byType(StrokeOrderDemo), findsNothing);
-    await tester.tap(find.byKey(const Key('practice-demo')));
+    // A tap for the model, one for its strokes.
+    await tester.tap(find.byKey(const Key('practice-hint')));
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('practice-hint')));
     await tester.pump();
     expect(find.byType(StrokeOrderDemo), findsOneWidget);
   });
 
-  testWidgets('writing lets an automatic demo already on screen continue', (
+  testWidgets('writing lets strokes already on screen continue', (
     tester,
   ) async {
     final s = await testServices(
@@ -272,15 +280,12 @@ void main() {
       strokeIn(tester, const Key('slot-target')).first,
     );
     await tester.pump(const Duration(milliseconds: 100));
-    expect(
-      tester.state<StrokeOrderDemoState>(find.byType(StrokeOrderDemo)),
-      same(demo),
-    );
+    expect(tester.state<StrokeOrderDemoState>(find.byType(StrokeOrderDemo)), same(demo));
     await pen.up();
   });
 
   testWidgets(
-    'memory starts blank, then rain clue, gray guide and demo stay in sync', (tester) async {
+    'memory starts blank with its name as the clue, and nothing gives it away', (tester) async {
     final s = await testServices(refs: refs, profile: calibratedProfile(targets: ['jpan']));
     final p = (await pumpReal(tester, phone, s)).practice as PracticeController;
     void recall() => p.present(learning.Card(
@@ -290,7 +295,8 @@ void main() {
     await tester.pump();
     expect(p.hint.model, 0);
     expect(find.textContaining('あ'), findsNothing);
-    expect(find.text('🌧️'), findsOneWidget);
+    expect(find.descendant(of: find.byKey(const Key('recall-prompt')), matching: find.text('a')), findsOneWidget);
+    expect(find.descendant(of: find.byKey(const Key('lift-hint')), matching: find.text('as in ame')), findsOneWidget);
     await pumpToHint(tester, p, HintStep.full);
     expect((p.hint.model, p.hint.sweep), (1, 1));
     expect(find.byType(StrokeOrderDemo), findsNothing);
@@ -307,7 +313,7 @@ void main() {
     await pen.up();
   });
 
-  testWidgets('reset discards failed ink, cancels the demo and keeps retries on the same card', (tester) async {
+  testWidgets('the eraser discards failed ink and keeps retries on the same card', (tester) async {
     final s = await testServices(refs: refs, grader: FakeGrader(legible: false), profile: calibratedProfile(targets: ['jpan']));
     final p = (await pumpReal(tester, ipad, s)).practice as PracticeController;
     final first = p.plannerCard;
@@ -315,7 +321,7 @@ void main() {
     await pumpToHint(tester, p, HintStep.strokes);
     await tester.pump();
     expect(find.byType(StrokeOrderDemo), findsOneWidget);
-    await tester.tap(find.byKey(const Key('practice-clear-blank')));
+    await tester.tap(find.byKey(const Key('ink-reset')));
     await tester.pump();
     expect(find.byType(StrokeOrderDemo), findsNothing);
     expect(p.hint.model, 0);
@@ -324,11 +330,10 @@ void main() {
     await tester.pump();
     expect(p.feedback!.legible, isFalse);
     expect(ink.inkStrokes, isNotEmpty);
-    await tester.tap(find.byKey(const Key('practice-clear-trace')));
+    await tester.tap(find.byKey(const Key('ink-reset')));
     await tester.pump();
     expect(p.feedback, isNull);
     expect(ink.strokes, isEmpty);
-    expect(p.hint.step, HintStep.fadeIn);
     await tester.pump(const Duration(seconds: 4));
     expect(p.plannerCard, same(first));
     expect(p.done, 1);
@@ -348,7 +353,7 @@ void main() {
     await pc.submitAttempt();
     await tester.pump();
     expect(pc.feedback!.legible, isTrue);
-    await tester.tap(find.byKey(const Key('practice-clear-blank')));
+    await tester.tap(find.byKey(const Key('ink-reset')));
     await tester.pump(const Duration(seconds: 5));
     expect(pc.plannerCard, same(first));
     expect(pc.inkFor(PracticeSlot.target).strokes, isEmpty);
@@ -385,6 +390,6 @@ void main() {
     final planned = vms.practice.planned;
     expect(planned, greaterThan(0));
     expect(planned, lessThan(80));
-    expect(tester.widget<Text>(find.byKey(const Key('practice-tally'))).data, '0 / $planned');
+    expect(tester.widget<Text>(find.byKey(const Key('practice-tally'))).data, '0/$planned');
   });
 }

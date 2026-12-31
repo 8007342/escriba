@@ -85,7 +85,10 @@ void main() {
         await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 10)));
         await tester.pump(const Duration(milliseconds: 10));
       }
-      if (find.byType(StrokeOrderDemo).evaluate().isEmpty) await tester.tap(find.byKey(const Key('practice-demo')));
+      while (find.byType(StrokeOrderDemo).evaluate().isEmpty) {
+        await tester.tap(find.byKey(const Key('practice-hint')));
+        await tester.pump();
+      }
       await tester.pump(const Duration(milliseconds: 100));
       final demo = tester.state<StrokeOrderDemoState>(find.byType(StrokeOrderDemo));
       for (var i = 0; i < 400 && demo.progress < 0.8; i++) {
