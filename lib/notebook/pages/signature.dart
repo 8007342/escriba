@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/widgets.dart';
 
 import '../../app/platform/open_link.dart';
@@ -6,6 +8,9 @@ import '../../notebook_ui/notebook_ui.dart';
 /// Where the signature's link goes.
 final Uri signatureUrl = Uri.parse('https://tlatoani.net');
 
+/// Where the round icon beside the version goes.
+final Uri repositoryUrl = Uri.parse('https://github.com/8007342/escriba');
+
 /// The release this is, given by the build (scripts/cf-build.sh).
 String versionLine({
   String version = const String.fromEnvironment('APP_VERSION', defaultValue: 'dev'),
@@ -13,7 +18,8 @@ String versionLine({
 }) => ['version $version', if (date.isNotEmpty) date].join(' · ');
 
 /// "Made with love / by Tlatoāni", in the finest pen of the notebook, over
-/// a flourish, a small link and the version. Each line keeps to whole rules.
+/// a flourish, a small link, and the version beside the way to the source
+/// code. Each line keeps to whole rules.
 class Signature extends StatelessWidget implements RuledRow {
   const Signature({super.key});
 
@@ -53,60 +59,127 @@ class Signature extends StatelessWidget implements RuledRow {
         children: [
           line('Made with love'),
           line('by Tlatoāni'),
-          SizedBox(
-            height: m.lineSpacing,
+          _links(m),
+        ],
+      ),
+    );
+  }
+
+  /// The flourish, the link and the version, each on its own rule. The two
+  /// tap areas are a finger high and meet between the link and the version:
+  /// the link's reaches up over the flourish, the icon's down.
+  Widget _links(RuleMetrics m) {
+    const tap = 44.0;
+    final rule = m.lineSpacing;
+    // A fourth rule only where three are too low for the icon's tap area.
+    final height = rule * 3 - tap >= rule * 1.6 ? rule * 3 : rule * 4;
+    final split = math.min(rule * 2, height - tap);
+    final linkHeight = math.min(split, math.max(tap, rule));
+    // As high as a line of small text, with room left before it.
+    final icon = math.min(rule * 0.62, 28.0);
+    return SizedBox(
+      height: height,
+      child: Stack(
+        alignment: Alignment.topCenter,
+        children: [
+          Positioned(
+            top: 0,
+            left: 0,
+            right: 0,
+            height: rule,
             child: const RepaintBoundary(child: CustomPaint(painter: _FlourishPainter(_inks))),
           ),
-          Stack(
-            alignment: Alignment.topCenter,
-            children: [
-              Semantics(
-                link: true,
-                linkUrl: signatureUrl,
-                label: 'tlatoani.net, opens in a new tab',
-                excludeSemantics: true,
-                onTap: () => openInNewTab(signatureUrl),
-                child: MouseRegion(
-                  cursor: SystemMouseCursors.click,
-                  child: GestureDetector(
-                    key: const Key('signature-link'),
-                    behavior: HitTestBehavior.opaque,
-                    onTap: () => openInNewTab(signatureUrl),
-                    // Tiny to read, but a whole finger wide and two rules high.
-                    child: SizedBox(
-                      height: m.lineSpacing * 2,
-                      width: m.lineSpacing * 6,
-                      child: Align(
-                        alignment: Alignment.topCenter,
-                        child: Text(
-                          'tlatoani.net',
-                          style: HandStyles.small(
-                            m,
-                            color: FeedbackInk.blue,
-                          ).copyWith(decoration: TextDecoration.underline, decorationColor: FeedbackInk.blue),
-                        ),
+          Positioned(
+            top: split - linkHeight,
+            height: linkHeight,
+            width: rule * 6,
+            child: _NewTabLink(
+              key: const Key('signature-link'),
+              url: signatureUrl,
+              label: 'tlatoani.net, opens in a new tab',
+              child: Padding(
+                padding: EdgeInsets.only(top: rule - (split - linkHeight)),
+                child: Text(
+                  'tlatoani.net',
+                  textAlign: TextAlign.center,
+                  style: HandStyles.small(
+                    m,
+                    color: FeedbackInk.blue,
+                  ).copyWith(decoration: TextDecoration.underline, decorationColor: FeedbackInk.blue),
+                ),
+              ),
+            ),
+          ),
+          Positioned(
+            top: split,
+            height: tap,
+            left: 0,
+            right: 0,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                // As much as the icon's tap area adds on the other side, so
+                // that the words and the picture are centred as one.
+                SizedBox(width: math.max(0, (tap - icon) / 2)),
+                Flexible(
+                  // Kalam sits high in its line.
+                  child: Padding(
+                    padding: EdgeInsets.only(top: rule * 0.08),
+                    child: Text(
+                      versionLine(),
+                      key: const Key('app-version'),
+                      maxLines: 1,
+                      softWrap: false,
+                      style: HandStyles.small(m).copyWith(fontSize: rule * 0.4),
+                    ),
+                  ),
+                ),
+                SizedBox(
+                  width: tap,
+                  height: tap,
+                  child: _NewTabLink(
+                    key: const Key('github-link'),
+                    url: repositoryUrl,
+                    label: 'Escriba on GitHub, opens in a new tab',
+                    child: Center(
+                      child: Image.asset(
+                        'assets/icons/github.webp',
+                        width: icon,
+                        height: icon,
+                        filterQuality: FilterQuality.medium,
                       ),
                     ),
                   ),
                 ),
-              ),
-              // On the rule under the link, inside its tall tap area.
-              Positioned(
-                top: m.lineSpacing,
-                child: IgnorePointer(
-                  child: Text(
-                    versionLine(),
-                    key: const Key('app-version'),
-                    style: HandStyles.small(m).copyWith(fontSize: m.lineSpacing * 0.4),
-                  ),
-                ),
-              ),
-            ],
+              ],
+            ),
           ),
         ],
       ),
     );
   }
+}
+
+/// Its whole box opens [url] in a new tab.
+class _NewTabLink extends StatelessWidget {
+  const _NewTabLink({super.key, required this.url, required this.label, required this.child});
+
+  final Uri url;
+  final String label;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    link: true,
+    linkUrl: url,
+    label: label,
+    excludeSemantics: true,
+    onTap: () => openInNewTab(url),
+    child: MouseRegion(
+      cursor: SystemMouseCursors.click,
+      child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: () => openInNewTab(url), child: child),
+    ),
+  );
 }
 
 /// A pen stroke to each side that thins to nothing, and a small heart

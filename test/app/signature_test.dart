@@ -14,7 +14,7 @@ void main() {
     await testCatalog();
   });
 
-  for (final size in const [Size(1180, 820), Size(390, 844)]) {
+  for (final size in const [Size(1180, 820), Size(820, 1180), Size(390, 844)]) {
     testWidgets('signed above the credits, with a link to a new tab, at $size', (tester) async {
       openedLinks.clear();
       final s = await testServices(profile: calibratedProfile(targets: ['cyrl']));
@@ -42,8 +42,25 @@ void main() {
       expect(tester.getTopLeft(version).dy, greaterThan(tester.getBottomLeft(find.text('tlatoani.net')).dy - 1));
       expect(tester.getBottomLeft(version).dy, lessThan(tester.getTopLeft(credits).dy));
 
+      // Two links, each a finger wide and high, and apart.
+      final github = find.byKey(const Key('github-link'));
+      await Scrollable.ensureVisible(tester.element(github), alignment: 0.5);
+      await tester.pumpAndSettle();
+      final (a, b) = (tester.getRect(link), tester.getRect(github));
+      for (final r in [a, b]) {
+        expect(r.width, greaterThanOrEqualTo(44));
+        expect(r.height, greaterThanOrEqualTo(44));
+      }
+      expect(a.overlaps(b), isFalse);
+      expect(b.left, greaterThanOrEqualTo(tester.getRect(version).right - 0.01));
+      expect(a.contains(tester.getCenter(find.text('tlatoani.net'))), isTrue);
+
       await tester.tap(link);
       expect(openedLinks, [Uri.parse('https://tlatoani.net')]);
+      await tester.tapAt(b.topLeft + const Offset(1, 1));
+      await tester.tapAt(b.bottomRight - const Offset(1, 1));
+      expect(openedLinks.skip(1), List.filled(2, Uri.parse('https://github.com/8007342/escriba')));
+      await tester.pumpAndSettle();
       expect(tester.binding.hasScheduledFrame, isFalse, reason: 'an idle page renders no frames');
       s.dispose();
     });

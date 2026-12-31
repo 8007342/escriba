@@ -4,8 +4,8 @@ Group 1 can go with wave 1. Groups 2 to 4 follow `nf-scribbles` groups 5 to 7.
 
 ## 1. GitHub icon (XS, wave 1)
 
-- [ ] 1.1 The round icon asset and its source note
-- [ ] 1.2 `signature.dart`: icon beside the version, separate tap areas; `signature_test.dart`; new screenshots
+- [x] 1.1 The round icon asset and its source note
+- [x] 1.2 `signature.dart`: icon beside the version, separate tap areas; `signature_test.dart`; new screenshots
 
 ## 2. Postcard (after the Scribbles page)
 
