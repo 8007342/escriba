@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "drawings": {
+    "cat-books": {"file": "cat-books.svg", "box": [700, 536], "licence": "GPL-3.0-only", "source": "FLUX.2 klein 4B (Apache-2.0), seed 1, traced"},
+    "puppy-homework": {"file": "puppy-homework.svg", "box": [568, 700], "licence": "GPL-3.0-only", "source": "FLUX.2 klein 4B (Apache-2.0), seed 2, traced"},
+    "car": {"file": "car.svg", "box": [700, 341], "licence": "GPL-3.0-only", "source": "FLUX.2 klein 4B (Apache-2.0), seed 3, traced"},
+    "cookies": {"file": "cookies.svg", "box": [700, 540], "licence": "GPL-3.0-only", "source": "FLUX.2 klein 4B (Apache-2.0), seed 4, traced"},
+    "calendar": {"file": "calendar.svg", "box": [671, 700], "licence": "GPL-3.0-only", "source": "FLUX.2 klein 4B (Apache-2.0), seed 5, traced"},
+    "fruit": {"file": "fruit-line.svg", "box": [700, 443], "licence": "GPL-3.0-only", "source": "FLUX.2 klein 4B (Apache-2.0), seed 6, centre-line trace"},
+    "hand-cat": {"file": "hand-cat.svg", "box": [200, 220], "licence": "GPL-3.0-only", "source": "written by hand"},
+    "hand-calendar": {"file": "hand-calendar.svg", "box": [240, 220], "licence": "GPL-3.0-only", "source": "written by hand"},
+    "hand-cookies": {"file": "hand-cookies.svg", "box": [240, 180], "licence": "GPL-3.0-only", "source": "written by hand"}
+  },
+  "templates": [
+    {
+      "id": "reminder", "category": "reminders", "detail": "high", "aspect": [0.6, 0.85],
+      "layers": [
+        {"type": "highlight", "on": "title", "ink": "yellow"},
+        {"type": "text", "slot": "title", "box": [0.10, 0.09, 0.80, 0.14], "size": 0.092, "angle": -6, "ink": "red", "pen": "sharpie", "caps": true},
+        {"type": "mark", "kind": "underline2", "on": "title", "ink": "red"},
+        {"type": "text", "slot": "body", "box": [0.10, 0.31, 0.80, 0.32], "size": 0.068, "angle": -3, "ink": "ink", "pen": "ballpoint", "blank": true},
+        {"type": "drawing", "art": "main", "default": "hand-calendar", "box": [0.52, 0.66, 0.36, 0.26], "angle": 7, "ink": "blue"},
+        {"type": "text", "slot": "aside", "box": [0.10, 0.74, 0.36, 0.12], "size": 0.052, "angle": -9, "ink": "pencil", "pen": "pencil", "optional": true}
+      ]
+    },
+    {
+      "id": "recipe", "category": "recipes", "detail": "high", "aspect": [0.6, 0.85],
+      "layers": [
+        {"type": "text", "slot": "title", "box": [0.10, 0.07, 0.80, 0.12], "size": 0.085, "angle": -3, "ink": "blue", "pen": "sharpie"},
+        {"type": "mark", "kind": "underline", "on": "title", "ink": "red"},
+        {"type": "drawing", "art": "main", "default": "cookies", "box": [0.40, 0.20, 0.50, 0.24], "angle": 4, "ink": "ink"},
+        {"type": "text", "slot": "list", "box": [0.10, 0.24, 0.30, 0.24], "size": 0.050, "angle": -2, "ink": "ink", "pen": "ballpoint", "optional": true},
+        {"type": "text", "slot": "body", "box": [0.10, 0.52, 0.80, 0.34], "size": 0.066, "angle": 2, "ink": "ink", "pen": "ballpoint", "blank": true}
+      ]
+    },
+    {
+      "id": "riddle", "category": "riddles", "detail": "simple", "aspect": [0.6, 0.85],
+      "layers": [
+        {"type": "text", "slot": "title", "box": [0.10, 0.08, 0.60, 0.13], "size": 0.10, "angle": -8, "ink": "purple", "pen": "sharpie"},
+        {"type": "text", "slot": "body", "box": [0.10, 0.27, 0.80, 0.30], "size": 0.066, "angle": -2, "ink": "ink", "pen": "ballpoint"},
+        {"type": "text", "slot": "answer", "box": [0.18, 0.66, 0.70, 0.18], "size": 0.075, "angle": 5, "ink": "red", "pen": "ballpoint", "blank": true}
+      ]
+    },
+    {
+      "id": "twister", "category": "tongue twisters", "detail": "simple", "aspect": [0.6, 0.85],
+      "layers": [
+        {"type": "text", "slot": "title", "box": [0.10, 0.08, 0.80, 0.12], "size": 0.075, "angle": 4, "ink": "green", "pen": "sharpie"},
+        {"type": "text", "slot": "body", "box": [0.10, 0.30, 0.80, 0.48], "size": 0.095, "angle": -5, "ink": "ink", "pen": "ballpoint", "blank": true}
+      ]
+    },
+    {
+      "id": "joke", "category": "jokes and puns", "detail": "simple", "aspect": [0.6, 0.85],
+      "layers": [
+        {"type": "text", "slot": "body", "box": [0.10, 0.09, 0.80, 0.34], "size": 0.075, "angle": -4, "ink": "ink", "pen": "ballpoint", "blank": true},
+        {"type": "text", "slot": "punch", "box": [0.10, 0.46, 0.80, 0.14], "size": 0.085, "angle": 3, "ink": "red", "pen": "sharpie"},
+        {"type": "drawing", "art": "main", "default": "hand-cat", "box": [0.28, 0.64, 0.46, 0.28], "angle": -3, "ink": "blue"}
+      ]
+    },
+    {
+      "id": "pet", "category": "doodles", "detail": "high", "aspect": [0.6, 0.85],
+      "layers": [
+        {"type": "drawing", "art": "main", "default": "cat-books", "box": [0.12, 0.08, 0.76, 0.38], "angle": -2, "ink": "ink"},
+        {"type": "text", "slot": "body", "box": [0.10, 0.55, 0.80, 0.34], "size": 0.075, "angle": -4, "ink": "blue", "pen": "ballpoint", "blank": true}
+      ]
+    },
+    {
+      "id": "week", "category": "calendars", "detail": "high", "aspect": [0.6, 0.85],
+      "layers": [
+        {"type": "drawing", "art": "main", "default": "calendar", "box": [0.14, 0.08, 0.66, 0.44], "angle": 3, "ink": "blue"},
+        {"type": "highlight", "on": "body", "ink": "lime"},
+        {"type": "text", "slot": "body", "box": [0.10, 0.62, 0.80, 0.24], "size": 0.080, "angle": -3, "ink": "ink", "pen": "ballpoint", "blank": true}
+      ]
+    },
+    {
+      "id": "weather", "category": "reminders", "detail": "simple", "aspect": [0.6, 0.85],
+      "layers": [
+        {"type": "text", "slot": "body", "box": [0.10, 0.14, 0.80, 0.34], "size": 0.085, "angle": -6, "ink": "blue", "pen": "ballpoint", "blank": true},
+        {"type": "text", "slot": "aside", "box": [0.10, 0.60, 0.80, 0.22], "size": 0.075, "angle": 3, "ink": "red", "pen": "sharpie"},
+        {"type": "mark", "kind": "underline2", "on": "aside", "ink": "red"}
+      ]
+    }
+  ]
+}

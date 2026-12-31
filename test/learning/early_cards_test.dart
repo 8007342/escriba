@@ -41,6 +41,34 @@ void main() {
     expect(p.states.values.every((s) => s.progress.legibleAttempts > 9), isTrue);
   });
 
+  test('with nothing due, every known letter comes round, not the same few', () {
+    for (final paced in [false, true]) {
+      final clock = Clock(start);
+      final many = [for (var i = 0; i < 32; i++) item('b$i', 'arab', order: i, group: 'g${i ~/ 6}')];
+      final p = SessionPlanner(
+        itemsByScript: {'arab': many},
+        states: {
+          for (final i in many)
+            i.stateKey: dueIn(acquiredState(i.stateKey, start.subtract(const Duration(days: 4))), start.add(const Duration(days: 3))),
+        },
+        targets: const ['arab'],
+        baseline: baseline,
+        now: clock.now,
+        scheduler: testScheduler(),
+        director: paced ? Director() : null,
+        focus: const PracticeFocus(mode: PracticeMode.letters),
+      )..startRound(30);
+      final cards = simulate(p, clock, 64);
+      final counts = <String, int>{};
+      for (final c in cards) {
+        counts.update(c.itemId, (n) => n + 1, ifAbsent: () => 1);
+      }
+      expect(cards, hasLength(64));
+      expect(counts, hasLength(32), reason: 'paced: $paced $counts');
+      expect(counts.values.every((n) => n <= 4), isTrue, reason: 'paced: $paced $counts');
+    }
+  });
+
   test('one slip is asked again soon and costs nothing; two count', () {
     for (final second in [true, false]) {
       final clock = Clock(start);

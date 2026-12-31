@@ -16,8 +16,6 @@ class EscribaApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const date = String.fromEnvironment('BUILD_DATE');
-    const version = String.fromEnvironment('APP_VERSION', defaultValue: 'dev');
     return MaterialApp(
       title: 'Escriba',
       debugShowCheckedModeBanner: false,
@@ -36,25 +34,7 @@ class EscribaApp extends StatelessWidget {
             fontSize: 18,
             decoration: TextDecoration.none,
           ),
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              Desk(viewModels: viewModels),
-              if (date.isNotEmpty)
-                const Positioned(
-                  right: 5,
-                  bottom: 2,
-                  child: IgnorePointer(
-                    child: SafeArea(
-                      child: Text(
-                        'v$version  📅 $date',
-                        style: TextStyle(fontFamily: 'sans-serif', fontSize: 10, color: Color(0xff757575), backgroundColor: Color(0xdffffdf6)),
-                      ),
-                    ),
-                  ),
-                ),
-            ],
-          ),
+          child: Desk(viewModels: viewModels),
         ),
       ),
     );

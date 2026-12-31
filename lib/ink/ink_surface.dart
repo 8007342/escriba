@@ -12,7 +12,7 @@ import 'model.dart';
 import 'render/brushes.dart';
 import 'render/ink_painters.dart';
 
-export 'render/ink_painters.dart' show GuideKind;
+export 'render/ink_painters.dart' show GuideHeights, GuideKind;
 
 class InkSurface extends StatefulWidget {
   const InkSurface({
@@ -21,6 +21,7 @@ class InkSurface extends StatefulWidget {
     this.brush = const PressurePenBrush(),
     this.guide = GuideKind.box,
     this.guideColor = const Color(0x553E6FB0),
+    this.guideHeights,
     this.frame,
     this.traceGlyph,
     this.glyphStyle,
@@ -35,6 +36,9 @@ class InkSurface extends StatefulWidget {
   final Brush brush;
   final GuideKind guide;
   final Color guideColor;
+
+  /// The script's heights, for the guides that show them.
+  final GuideHeights? guideHeights;
 
   /// Where the lesson box sits; null = a centred square fitted to the size.
   final LessonFrame? frame;
@@ -129,6 +133,7 @@ class InkSurfaceState extends State<InkSurface> {
                   painter: GuidePainter(
                     guide: widget.guide,
                     guideColor: widget.guideColor,
+                    heights: widget.guideHeights,
                     frame: widget.frame,
                     traceGlyph: widget.traceGlyph,
                     glyphStyle: widget.glyphStyle,

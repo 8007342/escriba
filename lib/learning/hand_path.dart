@@ -242,7 +242,7 @@ class _HandPath {
     if (o.legible && o.level == Assistance.recall && (card.purpose == CardPurpose.claim || probe && shape == HandShape.same)) {
       final placed = ItemState.placed(key, o.at,
           score: attemptScore(legible: true, timeRatio: record.timeRatio), scheduler: p._scheduler, config: p.config);
-      updated = ItemState(key: key, progress: placed.progress, card: placed.card, recent: [...?first?.recent, record]);
+      updated = ItemState(key: key, progress: placed.progress, card: placed.card, recent: [...?first?.recent, record]).following(first);
     } else {
       final prior = first ??
           ItemState(

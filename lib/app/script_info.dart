@@ -157,6 +157,7 @@ class ScriptInfo {
     this.demoFont,
     this.gradingScript,
     this.cjk = false,
+    this.guide = GuideKind.box,
   });
 
   /// Catalog script id (`arab`, `cyrl`, ...).
@@ -194,7 +195,8 @@ class ScriptInfo {
 
   String get gradingKey => gradingScript ?? id;
 
-  GuideKind get guide => cjk ? GuideKind.miZiGe : GuideKind.box;
+  /// The guidelines in the writing box.
+  final GuideKind guide;
 
   /// The style a Latin language is learned in unless the learner chooses
   /// another: the print its stroke demos are drawn for.
@@ -206,6 +208,7 @@ class ScriptInfo {
     'latn': ScriptInfo(
       id: 'latn',
       iso: 'Latn',
+      guide: GuideKind.fourLine,
       styles: [
         ScriptStyle('latn-school', 'school hand', NotebookFonts.hand),
         ScriptStyle('latn-print', 'print', ScriptFontFamilies.notoSans),
@@ -218,6 +221,7 @@ class ScriptInfo {
     'cyrl': ScriptInfo(
       id: 'cyrl',
       iso: 'Cyrl',
+      guide: GuideKind.fourLine,
       styles: [
         ScriptStyle('cyrl-print', 'print', ScriptFontFamilies.notoSans),
       ],
@@ -239,6 +243,7 @@ class ScriptInfo {
     'cyrl-': ScriptInfo(
       id: 'cyrl',
       iso: 'Cyrl',
+      guide: GuideKind.fourLine,
       styles: [
         ScriptStyle('cyrl-print', 'print', ScriptFontFamilies.notoSans),
       ],
@@ -249,6 +254,7 @@ class ScriptInfo {
     'grek': ScriptInfo(
       id: 'grek',
       iso: 'Grek',
+      guide: GuideKind.fourLine,
       styles: [
         ScriptStyle('grek-print', 'print', ScriptFontFamilies.notoSans),
       ],
@@ -259,6 +265,7 @@ class ScriptInfo {
     'telu': ScriptInfo(
       id: 'telu',
       iso: 'Telu',
+      guide: GuideKind.headline,
       styles: [
         ScriptStyle('telu-print', 'print', ScriptFontFamilies.telugu),
       ],
@@ -266,6 +273,7 @@ class ScriptInfo {
     'arab': ScriptInfo(
       id: 'arab',
       iso: 'Arab',
+      guide: GuideKind.baselineHeights,
       styles: [ScriptStyle('arab-naskh', 'naskh', ScriptFontFamilies.amiri, nibAngle: _naskhNib, nibWidth: 0.08)],
       betaStrokes: 'هةءكفق',
       refSets: ['arab'],
@@ -278,25 +286,32 @@ class ScriptInfo {
       refSets: ['han', 'strokes'],
       gradingScript: 'hani',
       cjk: true,
+      guide: GuideKind.miZiGe,
     ),
     'hant': ScriptInfo(
       id: 'hant',
       iso: 'Hant',
       styles: [ScriptStyle('hant-kai', 'kai (brush)', ScriptFontFamilies.wenKaiTC, nibAngle: _kaiNib, nibWidth: 0.062)],
-      refSets: ['han', 'strokes'],
+      // The Taiwan order first, where it differs.
+      refSets: ['hant', 'han', 'strokes'],
       gradingScript: 'hani',
       cjk: true,
+      guide: GuideKind.miZiGe,
     ),
     'jpan': ScriptInfo(
       id: 'jpan',
       iso: 'Jpan',
       styles: [ScriptStyle('jpan-textbook', 'textbook', ScriptFontFamilies.kleeOne, nibAngle: _kaiNib, nibWidth: 0.062)],
-      refSets: ['kana', 'kanji', 'han'],
+      // Never 'han': a kanji without its own file shows no order rather than
+      // the Chinese one.
+      refSets: ['kana', 'kanji'],
       cjk: true,
+      guide: GuideKind.tianZiGe,
     ),
     'hebr': ScriptInfo(
       id: 'hebr',
       iso: 'Hebr',
+      guide: GuideKind.baselineHeights,
       styles: [
         ScriptStyle('hebr-block', 'block print', ScriptFontFamilies.notoSansHebrew, nibAngle: _hebrewNib, nibWidth: 0.08),
       ],
@@ -310,10 +325,16 @@ class ScriptInfo {
         near: 'נהחתקךדטפ',
         fresh: 'אבגזלמםעצץףש',
       ),
+      // One open source, with nothing to check it against.
+      betaStrokes: 'אבגדהוזחטיכךלמםנןסעפףצץקרשת',
+      refSets: ['hebr'],
+      demoOnly: true,
+      demoFont: ScriptFontFamilies.notoSansHebrew,
     ),
     'deva': ScriptInfo(
       id: 'deva',
       iso: 'Deva',
+      guide: GuideKind.headline,
       styles: [
         ScriptStyle('deva-print', 'print', ScriptFontFamilies.notoSansDevanagari, nibAngle: _nagariNib),
         ScriptStyle('deva-hand', 'handwritten', NotebookFonts.hand, nibAngle: _nagariNib),
@@ -329,13 +350,16 @@ class ScriptInfo {
       styles: [ScriptStyle('hang-print', 'handwritten print', ScriptFontFamilies.gowunDodum, nibAngle: _kaiNib, nibWidth: 0.062)],
       refSets: ['hangul'],
       cjk: true,
+      guide: GuideKind.tianZiGe,
     ),
   };
 
-  /// Reference-stroke folders for a grading key (`hani` for both Han scripts).
+  /// Reference-stroke folders the grader may use for a track, or for a grading
+  /// key. The track says more: `hani` stands for both Han scripts, and means
+  /// Simplified here.
   static List<String> refSetsForGrading(String key) => [
-    for (final i in _infos.values)
-      if (i.gradingKey == key && !i.demoOnly) i.refSets,
+    for (final i in [?_infos[key], ..._infos.values])
+      if ((i.id == key || i.gradingKey == key) && !i.demoOnly) i.refSets,
   ].firstOrNull ?? const [];
 
   /// Fonts, hands and guides of a track or script. The Latin tracks

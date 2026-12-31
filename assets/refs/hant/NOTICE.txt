@@ -1,0 +1,6 @@
+Stroke medians in this directory are derived from AnimCJK graphicsZhHant.txt
+(https://github.com/parsimonhi/animCJK, commit 5bcfadee),
+distributed under the Arphic Public License (ARPHICPL.TXT in this directory;
+ANIMCJK-COPYING.txt is the upstream notice).
+Modification: 2026-12-31, escriba: outlines dropped, medians re-scaled to a 0..1 box with y pointing down, the mainland stroke order added as accepted.
+These files are data shipped alongside escriba, not part of its GPL-3.0 code.

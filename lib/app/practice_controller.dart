@@ -19,11 +19,15 @@ import '../ink/model.dart';
 import '../learning/learning.dart' as learning;
 import 'adapters.dart';
 import 'arabic_joining.dart';
-import 'demo_fit.dart';
+import 'demo_loader.dart';
 import 'e2e.dart';
+import 'help_credit.dart';
+import 'hint_sequence.dart';
 import 'practice_variety.dart';
-
+import 'reading_margin.dart';
+import 'rewards.dart';
 import 'script_info.dart';
+import 'section.dart' show PracticeLeaf;
 import 'services.dart';
 import 'view_models.dart';
 
@@ -77,38 +81,40 @@ FeedbackTone feedbackToneFor(String key, {required bool legible}) => switch (key
   _ => legible ? FeedbackTone.maybe : FeedbackTone.problem,
 };
 
-/// Beauty score from which a clean, legible attempt counts as excellent.
-const excellentBeauty = 0.75;
 
 /// The toned feedback for an attempt: the verdict, at most two notes and
-/// the pace. A legible attempt with nothing to improve gets a positive
-/// note instead: green "easy to read", or blue "lovely shape" when its
-/// beauty score is high. An attempt graded while it still looked
-/// [unfinished] leads with an amber "unfinished?" note.
+/// the pace. The level of [facts] sets the tone: a woah is written in blue
+/// and needs no notes, a good attempt has the praise of `Rewards`, and one
+/// that passes with nothing to improve gets a green "easy to read". An
+/// attempt graded while it still looked [unfinished] leads with an amber
+/// "unfinished?" note. "Known, untidy" and the neutral verdict will read
+/// [facts] too.
 AttemptFeedbackView toneFeedback({
   required bool legible,
   required List<String> keys,
   String? confusedWith,
-  double? beauty,
   bool unfinished = false,
   double? paceRatio,
   bool hard = false,
+  AttemptFacts? facts,
 }) {
+  final level = facts == null ? RewardLevel.pass : levelOf(facts);
+  final woah = legible && !unfinished && level == RewardLevel.woah;
   final hints = [
     if (unfinished) const FeedbackNote(unfinishedHint, FeedbackTone.maybe),
-    for (final k in keys.take(unfinished ? 1 : 2)) FeedbackNote(hintFor(k, confusedWith: confusedWith), feedbackToneFor(k, legible: legible)),
+    if (!woah)
+      for (final k in keys.take(unfinished ? 1 : 2)) FeedbackNote(hintFor(k, confusedWith: confusedWith), feedbackToneFor(k, legible: legible)),
   ];
   final clean = legible && hints.isEmpty;
-  final excellent = clean && (beauty ?? 0) >= excellentBeauty;
   final verdict = !legible
       ? FeedbackTone.problem
-      : excellent
+      : woah
       ? FeedbackTone.excellent
       : FeedbackTone.good;
   if (clean && hard) {
     hints.add(const FeedbackNote('that was a hard one', FeedbackTone.excellent));
-  } else if (clean) {
-    hints.add(excellent ? const FeedbackNote('lovely shape', FeedbackTone.excellent) : const FeedbackNote('easy to read', FeedbackTone.good));
+  } else if (clean && level == RewardLevel.pass) {
+    hints.add(const FeedbackNote('easy to read', FeedbackTone.good));
   }
   return AttemptFeedbackView(
     legible: legible,
@@ -139,6 +145,7 @@ InkHighlightView? highlightView(Assessment a, List<GradingStroke> strokes, Strin
     modelGlyph: t == null ? null : glyph,
     modelTransform: t == null ? null : (t.sx, t.kx, t.sy, t.dx, t.dy),
     showErrors: !a.legible,
+    ownShape: a.ownShape,
   );
   return view.hasErrors || view.hasModel ? view : null;
 }
@@ -203,6 +210,11 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     _target.onFirstPen = _lockToPen;
     _target.onEvent = _targetEvent;
     _known.onEvent = _knownEvent;
+    hint.onHelp = () {
+      _detector.helpShown();
+      _reschedule();
+      notifyListeners();
+    };
     _start();
   }
 
@@ -227,10 +239,70 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   learning.Card? _audioCard;
   DateTime? _autoAdvanceEarliest;
   bool _hintRevealed = false;
-  bool _modelRevealed = false;
 
   @override
-  void markModelRevealed() => _modelRevealed = true;
+  final HintSequence hint = HintSequence();
+
+  late final Rewards _rewards = Rewards(s);
+  RewardView? _reward;
+
+  @override
+  RewardView? get reward => _feedback == null ? null : _reward;
+
+  @override
+  bool get fire => _rewards.fire;
+
+  /// Stub: `nf-scribbles` calls [_commitAttempt] with the facts of a scribble.
+  @override
+  Future<AttemptFeedbackView> commitScribble(ScribbleAnswer answer) => throw UnimplementedError('nf-scribbles');
+
+  @override
+  PracticeLeaf get openLeaf => s.openLeaf;
+
+  @override
+  void noteLeaf(PracticeLeaf leaf) => unawaited(s.saveOpenLeaf(leaf));
+
+  @override
+  Object? setting(String key) => s.profile.settings[key];
+
+  @override
+  void setSetting(String key, Object? value) => unawaited(s.setSetting(key, value));
+
+  /// A card has just opened: its help and its rewards start.
+  void _opened(learning.Card c) {
+    hint
+      ..start(_hintInputs(c))
+      ..setShown(_cardShown);
+    _rewards.cardShown();
+  }
+
+  HintInputs _hintInputs(learning.Card c) {
+    final li = _learningItem(c);
+    final text = _item?.glyph ?? _word?.text ?? '';
+    final info = ScriptInfo.of(c.script);
+    // How often each character was legible without help, of its last five.
+    double known(String key) {
+      final tries = [
+        for (final r in s.states[key]?.recent ?? const <learning.AttemptRecord>[])
+          if (r.level == learning.Assistance.recall) r.legible,
+      ];
+      final last = tries.skip(math.max(0, tries.length - 5)).toList();
+      return last.isEmpty ? 0.5 : last.where((l) => l).length / last.length;
+    }
+
+    final keys = c.isWord && li != null ? li.components : [_keyOf(c)];
+    return HintInputs(
+      state: _stateOf(c),
+      strokes: li?.strokeCount ?? 2,
+      characters: text.runes.length,
+      known: keys.isEmpty ? 0.5 : keys.map(known).reduce((a, b) => a + b) / keys.length,
+      fullShown: s.states[_keyOf(c)]?.fullShown ?? 0,
+      patience: s.handReader.patience,
+      rtl: _view?.target.direction == TextDirection.rtl,
+      square: info.cjk,
+      byItself: c.purpose != learning.CardPurpose.claim && c.reads == null,
+    );
+  }
 
   @override
   bool get canSkip {
@@ -293,13 +365,13 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     _strokeHint = null;
     _demo = null;
     _refStrokes = null;
-    _modelRevealed = false;
     _firstExpected = null;
     _handChanged = true;
     _card = c;
     _view = _word != null ? buildWordCard(c, _word!) : buildCard(c, _item!);
-    _loadDemo(c, _item?.glyph ?? (ScriptInfo.of(c.script).demoOnly ? _word?.text : null));
+    _loadDemo(c);
     _configureDetector(c);
+    hint.start(_hintInputs(c));
     notifyListeners();
   }
 
@@ -448,6 +520,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     _target.onEvent = null;
     _known.onEvent = null;
     s.removeListener(_servicesChanged);
+    hint.dispose();
     _known.dispose();
     _target.dispose();
     super.dispose();
@@ -641,15 +714,12 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   /// a child it only learns the pace.
   bool get _reads => _learnerProfile != learning.LearnerProfile.child;
 
-  /// How long a hidden letter waits for the pen before its model fades in.
-  @override
-  Duration get hintAfter => s.handReader.patience;
-
   /// Paces the cards inside a round (none for a child).
   late final learning.Director? _director = _learnerProfile == learning.LearnerProfile.child ? null : learning.Director();
 
   void _newRound() {
     _planner?.startRound(roundCards);
+    _rewards.roundStarted();
     _roundKnown = _acquiredLetters();
     _roundWords = 0;
   }
@@ -803,6 +873,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     _assessment = null;
     _rating = null;
     _attemptId = null;
+    hint.restart();
     _target.startAttempt(presentedAt: s.clock());
     notifyListeners();
   }
@@ -814,6 +885,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     // The word just written is heard to its end; anything else stops.
     if (_audioCard == null) s.speechScheduler.cancel();
     _audioSpeaking = false;
+    hint.stop();
     _estimateSeq++;
     _pendingRecord = null;
     _firstExpected = null;
@@ -831,7 +903,6 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     _demo = null;
     _cwcCovered = false;
     _hintRevealed = false;
-    _modelRevealed = false;
     _activeMarginGloss = null;
   }
 
@@ -896,6 +967,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
       ..tier = CompletionTier.strip
       ..velocityFactor = _velocityFactor
       ..gap = s.gapEstimator(scriptId, GapGroup.memory).estimate;
+    _opened(card);
     final now = s.clock();
     _known.startAttempt(presentedAt: now);
     _target.startAttempt(presentedAt: now);
@@ -981,7 +1053,10 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     _cancelAutoAdvance();
     if (!s.autoAdvance || !_cardShown || _feedback == null || !_feedback!.legible) return;
     final state = _stateOf(c);
-    final delay = autoAdvanceDelay(state: state, paceRatio: paceRatio);
+    final usual = autoAdvanceDelay(state: state, paceRatio: paceRatio);
+    var delay = _planner?.heat.pause(usual) ?? usual;
+    final hold = reward?.hold ?? Duration.zero;
+    if (hold > delay) delay = hold;
     _autoAdvanceEarliest = _checkClock().add(delay);
     if (_audioSpeaking) {
       _advanceAfterAudio = true;
@@ -1125,6 +1200,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
       ),
     );
     _configureDetector(card);
+    _opened(card);
     _prepareCardAudio(card);
     final now = s.clock();
     _known.startAttempt(presentedAt: now);
@@ -1206,6 +1282,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
       ),
     );
     _configureDetector(card);
+    _opened(card);
     _prepareCardAudio(card);
     final now = s.clock();
     _known.startAttempt(presentedAt: now);
@@ -1272,7 +1349,8 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
           : _item == null
           ? null
           : buildCard(c, _item!);
-      _loadDemo(c, _item?.glyph ?? (ScriptInfo.of(c.script).demoOnly ? _word?.text : null));
+      _loadDemo(c);
+      _opened(c);
       E2e.log('card shown ${c.script}:${c.itemId} level=${c.assistance.name} planned=$planned');
       _configureDetector(c);
       _prepareCardAudio(c);
@@ -1284,28 +1362,22 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     _target.startAttempt(presentedAt: now);
   }
 
-  Future<void> _loadDemo(learning.Card c, String? text) async {
-    if (text == null) return;
-    final info = ScriptInfo.of(c.script);
-    // The stroke data draws the first hand.
-    if (info.refSets.isEmpty || c.hand != null) return;
-    final ref = await s.refs(text, info.refSets);
-    if (ref == null || !identical(_card, c)) return;
-    final strokes = [
-      for (final st in ref.strokes) [for (final p in st.median) Offset(p.x, p.y)],
-    ];
-    final beta = ref.thinEvidence || info.betaStrokes.contains(text);
-    _demo = StrokeDemoView(glyph: text, strokes: strokes, cellSpace: ref.isCellSpace, beta: beta);
-    if (!info.demoOnly) _refStrokes = ref;
-    notifyListeners();
-    // Onto the letter as the model font draws it. (The sets that are only
-    // shown were drawn on that font.)
-    if (info.demoOnly || ref.isCellSpace) return;
-    final ink = await s.modelInk(text, _styleOf(c).fontFamily);
-    if (ink == null || !identical(_card, c)) return;
-    _demo = StrokeDemoView(glyph: text, strokes: fitStrokes(strokes, ink), beta: beta);
-    notifyListeners();
-  }
+  void _loadDemo(learning.Card c) => unawaited(
+    loadDemo(
+      s,
+      c,
+      item: _item,
+      word: _word,
+      isCurrent: () => identical(_card, c),
+      show: (demo, {judged}) {
+        _demo = demo;
+        if (judged != null) _refStrokes = judged;
+        // Data of another hand than the one shown is not played.
+        if (this.demo != null) hint.strokesReady();
+        notifyListeners();
+      },
+    ),
+  );
 
   RefGlyph? _refStrokes;
 
@@ -1359,6 +1431,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
             ? style.fontFamily
             : null,
         squareCell: info.cjk,
+        guide: info.guide,
         nibWidth: style.nibWidth,
         beta: s.isBeta(c.script),
         nibAngle: style.nibAngle,
@@ -1462,6 +1535,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         modelFontFamily: style.fontFamily,
         promptFont: c.hand != null ? style.fontFamily : null,
         squareCell: info.cjk,
+        guide: info.guide,
         nibWidth: style.nibWidth,
         beta: s.isBeta(c.script),
         nibAngle: style.nibAngle,
@@ -1762,6 +1836,8 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
           _cwcCovered = true;
           notifyListeners();
         }
+        // Ink over a recorded verdict leaves it standing: no help returns.
+        if (_detector.phase != CheckPhase.recorded) hint.penDown(_penInBox());
         final a = _detector.penDown();
         unawaited(s.addGaps(c.script, _groupOf(c.assistance), _detector.takeGaps()));
         if (a != null) _handle(a);
@@ -1771,7 +1847,10 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         // sound; putting it down often is not.
         s.speechScheduler.unlockFromGesture();
         final at = _checkClock();
-        _estimateThen((est) => _detector.penUp(est, at: at));
+        _estimateThen((est) {
+          _detector.penUp(est, at: at);
+          _restHint(est);
+        });
       case InkEvent.undo:
         _cancelAutoAdvance();
         if (_target.inkStrokes.isEmpty) {
@@ -1782,6 +1861,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
           _estimateThen((est) {
             final a = _detector.undo(est);
             if (a != null) _handle(a);
+            _restHint(est);
           });
         }
       case InkEvent.clear:
@@ -1803,14 +1883,32 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     }
   }
 
+  /// The pen rests over [est]. Unfinished writing gets the next help, and is
+  /// not judged before that help was there. A finished word waits for its
+  /// check, not for help.
+  void _restHint(CompletionEstimate est) {
+    if (est.completeness == Completeness.incomplete) {
+      if (hint.penRest()) _detector.awaitHelp();
+    } else if (est.completeness != Completeness.complete && _detector.nextWake == null) {
+      hint.penRest();
+    }
+  }
+
+  /// Where the pen is in the box, 0..1 each way (null: no box yet).
+  Offset? _penInBox() {
+    final f = _target.frame, at = _target.activeStroke?.samples.firstOrNull;
+    if (f == null || at == null || f.width <= 0 || f.height <= 0) return null;
+    return Offset((at.x - f.left) / f.width, (at.y - f.top) / f.height);
+  }
+
   /// Estimates the target ink, then runs [then] unless the pen came down
   /// again or the card changed meanwhile.
   void _estimateThen(void Function(CompletionEstimate e) then) {
     final c = _card, item = _item, word = _word;
     if (c == null || (item == null && word == null)) return;
     final seq = ++_estimateSeq;
-    final ink = _target.inkStrokes;
     final frame = _target.frame ?? LessonFrame.fitted(_target.surfaceWidth, _target.surfaceHeight);
+    final ink = readInk(_target.inkStrokes, frame);
     final style = _styleOf(c);
     final ref = item != null && _refStrokes?.glyph == item.glyph ? _refStrokes : null;
     final Future<CompletionEstimate> f = ink.isEmpty
@@ -1825,6 +1923,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
             style: TextStyle(fontFamily: style.fontFamily, fontSize: frame.unit),
             styleKey: style.id,
             script: ScriptInfo.of(c.script).gradingKey,
+            track: c.script,
           )
         : s.estimate(
             strokes: gradingStrokes(ink),
@@ -1907,12 +2006,14 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         _feedback = null;
         _assessment = null;
         _rating = null;
+        _target.unread = const {};
         E2e.log('auto-check reopened');
       case RetryAction():
         _feedback = null;
         _assessment = null;
         _rating = null;
         _attemptId = null;
+        _target.unread = const {};
         E2e.log('auto-check retry');
     }
     notifyListeners();
@@ -1982,14 +2083,16 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   Future<void> _commitAttempt(CommitAction commit) async {
     final c = _card, item = _item, word = _word, planner = _planner;
     if (c == null || (item == null && word == null) || planner == null) return;
-    final ink = _target.inkStrokes;
+    final frame = _target.frame ?? LessonFrame.fitted(_target.surfaceWidth, _target.surfaceHeight);
+    final ink = readInk(_target.inkStrokes, frame);
     if (ink.isEmpty) return;
+    final reached = hint.reached;
+    unawaited(hint.finish());
     _busy = true;
     notifyListeners();
     try {
       final info = ScriptInfo.of(c.script);
       final style = _styleOf(c);
-      final frame = _target.frame ?? LessonFrame.fitted(_target.surfaceWidth, _target.surfaceHeight);
       // A word is graded against the font rendering of the whole word, and
       // in windows along it (design D12): no confusables, no stroke order.
       final ref = item != null && _refStrokes?.glyph == item.glyph ? _refStrokes : null;
@@ -2000,6 +2103,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         style: TextStyle(fontFamily: style.fontFamily, fontSize: frame.unit),
         styleKey: style.id,
         script: StyleProfile.defaultFor(info.gradingKey).script,
+        track: c.script,
       );
       var a = word != null
           ? await gradeWord(style)
@@ -2030,7 +2134,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
       final now = s.clock();
       final duration = writingTime(ink);
       final retry = _detector.retry || _firstRecorded;
-      final hard = !retry && !_modelRevealed && !_hintRevealed && planner.openIsHard;
+      final hard = !retry && reached.index < HintStep.fadeIn.index && !_hintRevealed && planner.openIsHard;
       if (retry) planner.noteRetry(legible: a.legible);
       final expected = _firstExpected ?? _expectedFor(c, planner);
       final ratio = expected == null || expected.inMicroseconds <= 0
@@ -2040,18 +2144,39 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         for (final k in a.feedbackKeys)
           if (s.calligraphyFeedback || !k.startsWith('grading.quality.')) k,
       ];
+      final before = s.states[_keyOf(c)];
+      final facts = AttemptFacts(
+        assessment: a,
+        script: c.script,
+        itemKey: _keyOf(c),
+        text: item?.glyph ?? word!.text,
+        isWord: word != null,
+        square: info.cjk,
+        strokes: ink.length,
+        firstTry: !retry,
+        reached: reached,
+        recall: _atRecall(c),
+        state: _stateOf(c),
+        met: before?.met ?? false,
+        bestBeauty: before?.bestBeauty,
+        hand: c.hand,
+        unfinished: commit.unfinished,
+      );
       _assessment = a;
+      // Ink too far outside the box was not read: it says so by being faint.
+      _target.unread = ink.length == _target.inkStrokes.length ? const {} : _target.inkStrokes.toSet().difference(ink.toSet());
       _feedback = otherHand != null
           ? _otherHandFeedback(c, otherHand).withHighlight(highlightView(a, gradingStrokes(ink), item?.glyph ?? word!.text))
           : toneFeedback(
         legible: a.legible,
         keys: keys,
         confusedWith: a.confusedWith,
-        beauty: a.beauty,
         unfinished: commit.unfinished,
         paceRatio: ratio,
         hard: hard,
+        facts: facts,
       ).withHighlight(highlightView(a, gradingStrokes(ink), item?.glyph ?? word!.text));
+      final reward = _reward = _rewards.decide(facts);
       E2e.log(
         'attempt graded legible=${a.legible} ${c.script}:${c.itemId} reason=${commit.reason.name}${retry ? ' retry' : ''}',
       );
@@ -2060,8 +2185,12 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
       // grace window and the storage writes. Reopening the attempt stops it.
       if (a.legible) _playCompletionAudio(c);
 
-      final assisted = _modelRevealed && c.assistance == learning.Assistance.recall;
-      final level = assisted ? learning.Assistance.trace : c.assistance;
+      final credit = creditFor(c.assistance, reached, known: _stateOf(c).isAcquiredOrBetter);
+      final level = credit.level;
+      // A copy card shows its answer beside the box: its start is never a
+      // search of memory. A memory card's counts when the box was blank.
+      final copies = c.assistance.index < learning.Assistance.recall.index;
+      final startCounts = copies || hint.startCounts;
       final snapshot = _target.toAttempt(
         id: '${planner.sessionId}-${_done + 1}${retry ? '-retry' : ''}',
         itemId: c.itemId,
@@ -2081,6 +2210,8 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         'durationMs': duration.inMilliseconds,
         'assessment': a.toJson(),
         'retry': retry,
+        'help': ?hint.help,
+        ..._rewards.metaOf(reward),
         if (c.hand != null) 'hand': c.hand,
         if (c.reads != null) 'reads': c.reads,
         if (!retry && planner.isEarly) 'early': true,
@@ -2111,11 +2242,23 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
               level: level,
               duration: duration,
               at: now,
-              initiationLatencyMs: kin.initiationLatencyMs,
+              initiationLatencyMs: startCounts ? kin.initiationLatencyMs : null,
               rhythmVariance: kin.rhythmVariance,
               smoothness: kin.smoothness,
+              hinted: credit.hinted,
+              scheduled: credit.scheduled,
             );
+            if (credit.strains) planner.noteHint();
+            // The planner learns the start from copy cards itself.
+            if (_reads && !copies && startCounts && a.legible) s.handReader.learnPrompt(kin.initiationLatencyMs);
             final updated = planner.recordOutcome(outcome);
+            planner.amend(
+              updated.key,
+              (st) => st.copyWith(
+                fullShown: fullShownAfter(st.fullShown, reached, legible: a.legible),
+                bestBeauty: _rewards.bestBeautyAfter(st.bestBeauty, a),
+              ),
+            );
             exp = updated.recent.isEmpty ? null : updated.recent.last.expected;
             if (!_reads && a.legible && level == learning.Assistance.recall && updated.state.isAcquiredOrBetter && exp != null) {
               // A child's cards follow fixed rules, at their own pace.
@@ -2128,6 +2271,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
           // during that write starts a retry on this same card.
           _firstExpected = exp;
           _firstRecorded = true;
+          _rewards.recorded(facts, reward, hot: planner.heat.hot);
           _log(c, legible: a.legible, ratio: ratio, hard: hard);
           _done++;
           if (c.isWord) _roundWords++;
@@ -2415,6 +2559,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   void setCardShown(bool shown) {
     if (shown == _cardShown) return;
     _cardShown = shown;
+    hint.setShown(shown);
     if (!shown) _cancelAutoAdvance();
     _reschedule();
   }

@@ -15,6 +15,9 @@ class ItemState {
     this.card,
     this.facets = const {},
     this.recent = const [],
+    this.fullShown = 0,
+    this.met = false,
+    this.bestBeauty,
   });
 
   /// Number of recent attempts kept for accuracy/speed statistics.
@@ -31,6 +34,16 @@ class ItemState {
 
   /// Most recent attempts (oldest first, at most [recentLimit]).
   final List<AttemptRecord> recent;
+
+  /// How often the whole model had to be shown, 0 to 3 (`nf-hint-breathing`).
+  final int fullShown;
+
+  /// Recalled once some cards after its model was last seen: its place among
+  /// the letters being learned is free (`nf-pace-and-hands`).
+  final bool met;
+
+  /// Best beauty so far, 0..1 (`nf-ink-and-bling`; null: none yet).
+  final double? bestBeauty;
 
   MasteryState get state => progress.state;
   Assistance get level => progress.level;
@@ -103,8 +116,7 @@ class ItemState {
     }
     final p = stepMastery(progress, rec, config: config, rungSkip: rungSkip, quick: quick, cruising: cruising);
     final keep = [...recent, rec];
-    return ItemState(
-      key: key,
+    return copyWith(
       progress: p,
       card: newCard,
       facets: Map.unmodifiable(newFacets),
@@ -114,20 +126,40 @@ class ItemState {
     );
   }
 
-  ItemState withProgress(MasteryProgress p) =>
-      ItemState(key: key, progress: p, card: card, facets: facets, recent: recent);
+  ItemState withProgress(MasteryProgress p) => copyWith(progress: p);
+
+  ItemState copyWith({
+    MasteryProgress? progress,
+    fsrs.Card? card,
+    Map<String, fsrs.Card>? facets,
+    List<AttemptRecord>? recent,
+    int? fullShown,
+    bool? met,
+    double? bestBeauty,
+  }) => ItemState(
+        key: key,
+        progress: progress ?? this.progress,
+        card: card ?? this.card,
+        facets: facets ?? this.facets,
+        recent: recent ?? this.recent,
+        fullShown: fullShown ?? this.fullShown,
+        met: met ?? this.met,
+        bestBeauty: bestBeauty ?? this.bestBeauty,
+      );
+
+  /// This state in the place of [before]: what is remembered about the item
+  /// beside its mastery goes on.
+  ItemState following(ItemState? before) => before == null
+      ? this
+      : copyWith(fullShown: before.fullShown, met: before.met, bestBeauty: before.bestBeauty);
 
   /// This state with [facet] reviewed by [r]; the main card and the ladder
   /// stay as they are.
-  ItemState withFacetReview(String facet, AttemptRecord r, ReviewScheduler scheduler) => ItemState(
-        key: key,
-        progress: progress,
-        card: card,
+  ItemState withFacetReview(String facet, AttemptRecord r, ReviewScheduler scheduler) => copyWith(
         facets: Map.unmodifiable({
           ...facets,
           facet: scheduler.review(facets[facet] ?? scheduler.newCard('$key:$facet', r.at), r),
         }),
-        recent: recent,
       );
 
   /// Softly credits a component letter when a word containing it is recalled
@@ -146,13 +178,7 @@ class ItemState {
       sessionId: 'word-credit',
       expected: const Duration(milliseconds: 800),
     );
-    return ItemState(
-      key: key,
-      progress: progress,
-      card: scheduler.review(c, synthetic),
-      facets: facets,
-      recent: recent,
-    );
+    return copyWith(card: scheduler.review(c, synthetic));
   }
 
   Map<String, dynamic> toJson() => {
@@ -163,6 +189,9 @@ class ItemState {
         if (facets.isNotEmpty)
           'facets': {for (final e in facets.entries) e.key: cardToJson(e.value)},
         'recent': recent.map((r) => r.toJson()).toList(),
+        if (fullShown != 0) 'fullShown': fullShown,
+        if (met) 'met': true,
+        if (bestBeauty != null) 'bestBeauty': bestBeauty,
       };
 
   factory ItemState.fromJson(Map<String, dynamic> j) => ItemState(
@@ -180,5 +209,8 @@ class ItemState {
           for (final r in (j['recent'] as List? ?? const []))
             AttemptRecord.fromJson(Map<String, dynamic>.from(r as Map))
         ],
+        fullShown: (j['fullShown'] as num?)?.toInt() ?? 0,
+        met: j['met'] as bool? ?? false,
+        bestBeauty: (j['bestBeauty'] as num?)?.toDouble(),
       );
 }

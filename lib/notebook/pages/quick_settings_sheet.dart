@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 import '../../app/view_models.dart';
 import '../../notebook_ui/notebook_ui.dart';
 import 'common.dart';
+import 'quick/next_scribble.dart' as next_scribble;
 
 /// Compact ruled Quick Settings sheet revealed when the learner taps the
 /// top-edge "quick" sticky note to unroll the top half of the notepad.
@@ -188,6 +189,7 @@ class QuickSettingsSheet extends StatelessWidget {
               value: q.calligraphyFeedback,
               onChanged: vm.setCalligraphyFeedback,
             ),
+            ...next_scribble.rows(context, vm),
           ],
         );
       },

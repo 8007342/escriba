@@ -13,6 +13,7 @@ import '../content/model.dart' as content;
 import '../learning/learning.dart' as learning;
 import 'adapters.dart' show worldWords;
 import 'practice_controller.dart';
+import 'rewards.dart';
 import 'script_info.dart';
 import 'services.dart';
 import 'view_models.dart';
@@ -460,6 +461,12 @@ class RealProgress extends _ServicesVm implements ProgressViewModel {
   }
 
   @override
+  List<BestQualityView> get bestQualities => switch (_tierScript) {
+    final t? => bestQualitiesOf(s.profile.settings[RewardKeys.thermo], t),
+    _ => const [],
+  };
+
+  @override
   int get sessions => s.practiceDays.length;
 
   @override
@@ -491,6 +498,7 @@ class RealProgress extends _ServicesVm implements ProgressViewModel {
 const bundledAttributions = <Attribution>[
   Attribution(work: 'Kalam (UI font)', author: 'Indian Type Foundry', licence: 'SIL OFL 1.1'),
   Attribution(work: 'Caveat (UI font)', author: 'The Caveat Project Authors', licence: 'SIL OFL 1.1'),
+  Attribution(work: 'Great Vibes (signature)', author: 'The Great Vibes Pro Project Authors', licence: 'SIL OFL 1.1'),
   Attribution(
     work: 'Noto Sans, Noto Sans Hebrew, Noto Sans Devanagari',
     author: 'The Noto Project Authors',
@@ -508,11 +516,28 @@ const bundledAttributions = <Attribution>[
     licence: 'Arphic Public License',
   ),
   Attribution(work: 'KanjiVG stroke data', author: 'Ulrich Apel', licence: 'CC BY-SA 3.0'),
+  Attribution(
+    work: 'UJI Pen Characters v2 (letters by 40 people)',
+    author: 'F. Prat, M. J. Castro, D. Llorens, A. Marzal, J. M. Vilar',
+    licence: 'CC BY 4.0',
+  ),
   Attribution(work: 'Flutter, Flame', author: 'Google, Blue Fire', licence: 'BSD-3 / MIT'),
 ];
 
 class RealSettings extends _ServicesVm implements SettingsViewModel {
   RealSettings(super.s);
+
+  @override
+  Object? setting(String key) => s.profile.settings[key];
+
+  @override
+  void setSetting(String key, Object? value) => s.setSetting(key, value);
+
+  @override
+  bool get childProfile => s.learnerProfile == learning.LearnerProfile.child;
+
+  @override
+  List<String> get learnedTracks => s.targets;
 
   @override
   bool get touchWriting => s.touchWriting;
@@ -568,4 +593,15 @@ class RealSettings extends _ServicesVm implements SettingsViewModel {
       ),
     ...bundledAttributions,
   ];
+
+  List<String> _names({required bool author}) => [
+    for (final l in s.catalog.languages)
+      if (authorLanguages.contains(l.tag) == author) s.nameOf(l.names, l.ownName),
+  ];
+
+  @override
+  List<String> get authorLanguageNames => _names(author: true);
+
+  @override
+  List<String> get betaLanguageNames => _names(author: false);
 }

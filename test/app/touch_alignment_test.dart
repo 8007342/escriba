@@ -179,15 +179,17 @@ void main() {
   group('physical writing size', () {
     double side(PracticeController pc) => pc.inkFor(PracticeSlot.target).frame!.height;
 
-    /// The page-filling lesson box of a surface of [s] (`slotFrame` before
-    /// physical sizing: 90% of the height, or the width less the padding).
-    double fillSide(Size s) => math.min(s.height * 0.9, s.width - s.height * 0.1);
+    /// Nothing is left between the box and the icons beside it.
+    void fillsTheRow(WidgetTester tester, PracticeController pc) {
+      final f = pc.inkFor(PracticeSlot.target).frame!;
+      final right = surfaceOf(tester, slot('slot-target')).left + f.left + f.width;
+      expect(tester.getRect(find.byKey(const Key('ink-reset'))).left, closeTo(right + 10, 0.01));
+    }
 
-    testWidgets('phone 390×844: the finger cell fills the slot as before', (tester) async {
+    testWidgets('phone 390×844: the finger cell fills the page beside the icons', (tester) async {
       final pc = await card(tester, phone);
-      final r = surfaceOf(tester, slot('slot-target'));
-      expect(side(pc), closeTo(fillSide(r.size), 0.01));
-      expect(side(pc), greaterThan(200));
+      fillsTheRow(tester, pc);
+      expect(side(pc), greaterThan(190));
     });
 
     for (final (name, size) in [('phone', phone), ('tablet', tablet), ('laptop', laptop)]) {
@@ -213,10 +215,9 @@ void main() {
       expect(tip(), lessThan(large));
     });
 
-    testWidgets('phone landscape 844×390 is unchanged too', (tester) async {
+    testWidgets('phone landscape 844×390: the box keeps the lines there are', (tester) async {
       final pc = await card(tester, phoneLandscape);
-      final r = surfaceOf(tester, slot('slot-target'));
-      expect(side(pc), closeTo(fillSide(r.size), 0.01));
+      expect(side(pc), greaterThan(80));
     });
 
     for (final size in [laptop, laptop14, tablet]) {

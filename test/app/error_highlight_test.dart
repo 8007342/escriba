@@ -60,7 +60,7 @@ void main() {
     await tester.tap(find.byKey(const Key('practice-model')));
     await tester.pump();
     expect(painter(tester).showModel, isFalse);
-    expect(find.text('compare with model'), findsOneWidget);
+    expect(find.bySemanticsLabel('compare with the model'), findsOneWidget);
     expect(find.byKey(const Key('error-highlight')), findsOneWidget, reason: 'the errors stay marked');
   });
 
@@ -79,6 +79,16 @@ void main() {
     await writeAndCheck(tester, FakeGrader(legible: false, feedbackKeys: [FeedbackKeys.shape]));
     expect(find.byKey(const Key('error-highlight')), findsNothing);
     expect(find.byKey(const Key('practice-model')), findsNothing);
+  });
+
+  test('a right letter of its own shape has no error marks, and offers the model without laying it on', () {
+    const h = InkHighlight(extra: [[P2(0, 0), P2(9, 9)]], missing: [[P2(0, 0), P2(9, 9)]], model: [[P2(0, 0), P2(9, 9)]]);
+    final v = highlightView(
+      const Assessment(legible: true, scores: Stage0Scores.zero, feedbackKeys: [], highlight: h, ownShape: true),
+      const [],
+      'a',
+    )!;
+    expect((v.hasErrors, v.hasModel, v.ownShape), (false, true, true));
   });
 
   test('highlightView keeps rejected strokes on any attempt, regions only when not legible', () {

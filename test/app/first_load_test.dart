@@ -16,7 +16,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart' hide Baseline;
 import 'package:flutter_test/flutter_test.dart';
 
-import '../helpers.dart' show loadUiFonts;
+import '../helpers.dart' show loadUiFonts, pageTitle;
 import 'app_helpers.dart';
 
 const ipad = Size(1366, 1024);
@@ -29,7 +29,7 @@ void main() {
   });
 
   for (final (label, size) in [('tablet', ipad), ('phone', phone)]) {
-    testWidgets('a new word written from memory reads as a question, with a way out ($label)', (tester) async {
+    testWidgets('a new word written from memory asks by its picture, with a way out ($label)', (tester) async {
       final s = await testServices(profile: calibratedProfile(targets: ['cyrl']));
       final vms = await pumpReal(tester, size, s);
       final p = vms.practice as PracticeController;
@@ -45,28 +45,26 @@ void main() {
       ));
       await tester.pump();
       expect(p.card!.isProbe, isFalse, reason: 'a word card, not a probe');
-      expect(find.byKey(const Key('recall-mark')), findsOneWidget, reason: 'a pencilled "?"');
-      if (size == ipad) {
-        expect(find.byKey(const Key('recall-prompt')), findsOneWidget);
-      } else {
-        expect(find.textContaining('from memory'), findsWidgets);
-      }
+      expect(find.byKey(const Key('recall-prompt')), findsOneWidget);
+      expect(find.byKey(const Key('target-glyph')), findsNothing);
+      expect(find.text('мама'), findsNothing);
+      expect(pageTitle(tester), 'by picture');
       expect(find.textContaining('mother'), findsWidgets, reason: 'its meaning is the prompt');
-      expect(find.textContaining('write it from memory'), findsOneWidget, reason: 'the slot label says so');
       expect(find.byKey(const Key('practice-next')), findsNothing);
-      await tester.tap(find.byKey(const Key('practice-clear-trace')));
+      expect(find.text('ма__'), findsOneWidget, reason: 'its first letters, under the hand');
+      await tester.tap(find.byKey(const Key('practice-hint')));
       await tester.pump();
-      expect(tester.widget<WritingCanvas>(find.byType(WritingCanvas)).traceGlyph, 'мама');
-      await tester.tap(find.byKey(const Key('practice-clear-blank')));
+      expect(p.hint.step, learning.HintStep.fadeIn);
+      await tester.tap(find.byKey(const Key('ink-reset')));
       await tester.pump();
-      expect(tester.widget<WritingCanvas>(find.byType(WritingCanvas)).traceGlyph, isNull);
+      expect((p.hint.step, p.hint.model), (learning.HintStep.blank, 0));
       expect(p.plannerCard!.itemId, mama.item.id);
       expect(p.done, 0);
       expect(tester.takeException(), isNull);
     });
   }
 
-  testWidgets('a card that shows its model never shows the recall "?"', (tester) async {
+  testWidgets('a card that shows its model never asks for it', (tester) async {
     final s = await testServices(profile: calibratedProfile(targets: ['cyrl']));
     final vms = await pumpReal(tester, ipad, s);
     final p = vms.practice as PracticeController;
@@ -74,7 +72,7 @@ void main() {
       final item = s.catalog.itemsForScript('cyrl').first;
       p.present(learning.Card(itemId: item.id, script: 'cyrl', assistance: level, isNew: true, isReview: false));
       await tester.pump();
-      expect(find.byKey(const Key('recall-mark')), findsNothing, reason: level.name);
+      expect(find.byKey(const Key('recall-prompt')), findsNothing, reason: level.name);
       expect(find.text(item.glyph), findsWidgets, reason: '${level.name} shows ${item.glyph}');
     }
   });

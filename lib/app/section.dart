@@ -29,9 +29,15 @@ enum PracticeLeaf {
   start('start', NotebookPalette.lime, 'start of this run'),
   overview('so far', NotebookPalette.pink, 'this run so far'),
   now('now', NotebookPalette.yellow, 'back to the card'),
-  pen('calligraphy', NotebookPalette.orange, 'calligraphy: your pen and ink');
+  pen('calligraphy', NotebookPalette.orange, 'calligraphy: your pen and ink'),
+
+  /// A scribble: reached by its sticker, no tag of its own.
+  scribble('scribbles', NotebookPalette.lime, 'a scribble');
 
   const PracticeLeaf(this.label, this.color, this.spoken);
+
+  /// The pages with a tag, in page order.
+  static const tagged = [start, overview, now, pen];
 
   /// Handwritten on the sticky note.
   final String label;

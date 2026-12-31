@@ -1,0 +1,45 @@
+# Tasks
+
+## 1. Seams (wave 0: merge before any other nf-* builder starts)
+
+- [x] 1.1 Create every file of design D11 as a stub that keeps today's behaviour; add the getters to `PracticeViewModel`, the controller and the mock
+- [x] 1.2 Move `_loadDemo`'s body to `lib/app/demo_loader.dart`; replace the `assisted`/`level` lines with `creditFor`; add the `Rewards` call lines
+- [x] 1.3 `slotLayers` in `PracticeSlotView`; call lines in Settings, Quick Settings, Progress, `NotebookState.build`; `PracticeLeaf.scribble`; `Notebook(initial:)`
+- [x] 1.4 Comment lines in `pubspec.yaml` under which each change adds its assets; `guide` field in `ScriptInfo`
+- [x] 1.5 The fields and stubs listed under "Wave 0 also adds" in the build plan (`fullShown`, `met`, `bestBeauty`, `charStarts`, `Notebook(reveal:)`, `commitScribble`, `Assessment.letters`)
+- [x] 1.6 The whole suite is green and behaviour is unchanged; merge
+
+## 2. Layout
+
+- [x] 2.1 `CardLayout.of` with the rows of D1 and the mirroring; `test/notebook/card_layout_test.dart` (D15 items 1, 3, 4, 5)
+- [x] 2.2 `_WritingPage` built from `CardLayout`; the label line, the margin copy-model and `ResetInkButtons` leave the practice page
+
+## 3. Spot, themes, lift hint
+
+- [x] 3.1 `card_theme.dart`: derivation and the table of D3; sharpie `PageTitle`
+- [x] 3.2 `spot.dart`: swash, content per card, tap to speak, the cover slip
+- [x] 3.3 `lift_hint.dart`: the table of D6
+- [x] 3.4 Left page and portrait about lines (D5)
+
+## 4. Rail
+
+- [x] 4.1 `rail_icons.dart`: tick, arrow, eraser, closed eye, open eye, pencil, drawn with `Hand`
+- [x] 4.2 `rail.dart`: states before and after the check, the pending arc, keys and spoken labels
+- [x] 4.3 Notes strip: movement hint before, `_Feedback` after, tally in the margin; the attempt mark at the corner away from the rail
+
+## 5. Tags
+
+- [x] 5.1 `edge_tags.dart` and `NotebookLayout.of(size, leftHanded:)`; section tabs in the upper part
+- [x] 5.2 Tap areas and semantics; the decorative tags outside Practice
+
+## 6. Paper rules
+
+- [x] 6.1 `NotebookPalette.rule`; `RuleClearing` and the fading segments in `RulesPainter`; `clearings` on `RuledSheet` and `RuledPage`
+- [x] 6.2 Clearings on the practice page (one and two slots) and on the calligraphy try-out page
+- [x] 6.3 `GuideKind.fourLine`, `baselineHeights`, `headline`, `tianZiGe`; `tool/guides/measure_guides.dart` and `guide_heights.g.dart`
+
+## 7. Proof
+
+- [x] 7.1 `test/app/practice_page_layout_test.dart`: D15 items 2, 6, 7, 8, 10 at three sizes and both hands
+- [x] 7.2 Idle frames (D15 item 9); the old tests rewritten (item 11)
+- [x] 7.3 Screenshots of a copy card and a memory card at three sizes into `docs/ux/`

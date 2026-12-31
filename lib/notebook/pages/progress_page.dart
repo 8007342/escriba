@@ -5,6 +5,7 @@ import '../../notebook_ui/notebook_ui.dart';
 import '../paper_painter.dart';
 import 'common.dart';
 import 'pages.dart';
+import 'progress/thermometer.dart';
 
 /// Hand-drawn bars and tally marks per script, and the tier map as a
 /// checklist (locked tiers in pencil grey).
@@ -37,6 +38,7 @@ class ProgressPage extends StatelessWidget {
           for (final s in vm.scripts) ..._script(context, s),
         ];
         final right = <Widget>[
+          ...thermometer(context, vm),
           ..._fluency(context, vm.fluency),
           Heading('${vm.tierScriptName}: the road ahead', highlight: NotebookPalette.lime),
           for (final t in vm.tiers)

@@ -163,7 +163,7 @@ void main() {
 
     // Initially visible before pen touches down.
     expect(pc.cwcCovered, isFalse);
-    expect(find.byKey(const Key('recall-mark')), findsNothing);
+    expect(find.byKey(const Key('spot-slip')), findsNothing);
 
     // Touch pen down in target slot → model hides immediately.
     final slotRect = tester.getRect(find.byKey(const Key('slot-target')));
@@ -175,11 +175,11 @@ void main() {
     await tester.pump();
 
     expect(pc.cwcCovered, isTrue);
-    expect(find.byKey(const Key('recall-mark')), findsOneWidget);
+    expect(find.byKey(const Key('spot-slip')), findsOneWidget);
 
     // Submit → model reveals again alongside feedback.
     await pc.submitAttempt();
     await tester.pump();
-    expect(find.byKey(const Key('recall-mark')), findsNothing);
+    expect(find.byKey(const Key('spot-slip')), findsNothing);
   });
 }

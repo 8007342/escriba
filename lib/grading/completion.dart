@@ -669,6 +669,7 @@ class CompletionDetector {
   bool _afterUndo = false;
   DateTime? _lastHover;
   Duration? _heldRemaining;
+  bool _awaitsHelp = false;
   bool _retry = false;
 
   /// Measured in-attempt gaps since the last [takeGaps].
@@ -726,6 +727,7 @@ class CompletionDetector {
     _estimate = CompletionEstimate.empty;
     _deadline = _pendingSince = _graceUntil = _lastUp = _lastHover = null;
     _heldRemaining = null;
+    _awaitsHelp = false;
     _wait = Duration.zero;
     _afterUndo = false;
     _retry = false;
@@ -823,6 +825,24 @@ class CompletionDetector {
     return null;
   }
 
+  /// The learner pauses in unfinished writing and help is on its way: the
+  /// check does not run out before [helpShown].
+  void awaitHelp() {
+    if (_phase != CheckPhase.pending || _estimate.completeness != Completeness.incomplete) return;
+    _deadline = null;
+    _heldRemaining = null;
+    _awaitsHelp = true;
+  }
+
+  /// The awaited help is there: its wait starts again, so that there is time
+  /// to see it and write on.
+  void helpShown() {
+    if (!_awaitsHelp || _phase != CheckPhase.pending) return;
+    _awaitsHelp = false;
+    _pendingSince = clock();
+    _deadline = _pendingSince!.add(_wait);
+  }
+
   /// A pen hover sample over the slot: holds a pending check.
   void hover() {
     hoverSeen = true;
@@ -901,6 +921,7 @@ class CompletionDetector {
     if (minScaled != null && w < minScaled) w = minScaled;
     _wait = w;
     _heldRemaining = null;
+    _awaitsHelp = false;
     if (!auto) {
       _phase = CheckPhase.writing;
       _deadline = _pendingSince = null;
@@ -915,5 +936,6 @@ class CompletionDetector {
     _deadline = null;
     _pendingSince = null;
     _heldRemaining = null;
+    _awaitsHelp = false;
   }
 }

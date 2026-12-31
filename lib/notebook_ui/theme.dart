@@ -9,7 +9,7 @@ abstract final class NotebookPalette {
   static const coverEdge = Color(0xFF10151F);
   static const paper = Color(0xFFFFFEFB);
   static const paperBack = Color(0xFFF4F1EA);
-  static const rule = Color(0xFFA9C8EC);
+  static const rule = Color(0xFFBFD6F1);
   static const margin = Color(0xFFE57373);
 
   /// Blue-black ballpoint: the learner's / app's normal writing.
@@ -86,6 +86,9 @@ abstract final class NotebookFonts {
 
   /// Titles, tab labels: Caveat Bold (Latin + Cyrillic).
   static const title = 'Caveat';
+
+  /// The signature on the Settings page, and only its letters: Great Vibes.
+  static const signature = 'GreatVibes';
 
   /// Tried in order for characters the primary family lacks (then the
   /// bundled script fonts, so a native glyph inside a handwritten note still

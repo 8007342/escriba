@@ -43,7 +43,11 @@ class FakeGrader {
     this.beauty,
     this.completeness = Completeness.plausible,
     this.highlight,
+    this.even,
   });
+
+  /// Every quality of legible attempts, and their mean (null: a plain hand).
+  double? even;
 
   /// Builds the error highlight from the graded strokes (null: none).
   InkHighlight Function(List<GradingStroke> strokes)? highlight;
@@ -92,7 +96,14 @@ class FakeGrader {
       scores: legible ? s : Stage0Scores.zero,
       feedbackKeys: feedbackKeys,
       quality: legible
-          ? const QualityResult(features: {}, scores: {'size': .8, 'slant': .6}, beauty: .7, feedbackKeys: [])
+          ? even == null
+                ? const QualityResult(features: {}, scores: {'size': .8, 'slant': .6}, beauty: .7, feedbackKeys: [])
+                : QualityResult(
+                    features: const {},
+                    scores: {for (final k in QualityFeature.all.take(6)) k: even!},
+                    beauty: even!,
+                    feedbackKeys: const [],
+                  )
           : null,
       beauty: legible ? beauty : null,
       highlight: highlight?.call(strokes) ?? InkHighlight.none,
@@ -137,10 +148,10 @@ Future<AppServices> testServices({
     repo: r,
     persistent: persistent,
     grade: g.grade,
-    gradeWord: ({required strokes, required frame, required word, required style, styleKey, script}) =>
+    gradeWord: ({required strokes, required frame, required word, required style, styleKey, script, track}) =>
         g.grade(strokes: strokes, frame: frame, glyph: word, style: style, styleKey: styleKey),
     estimate: g.estimate,
-    estimateWord: ({required strokes, required frame, required word, required style, styleKey, script}) =>
+    estimateWord: ({required strokes, required frame, required word, required style, styleKey, script, track}) =>
         g.estimate(strokes: strokes, frame: frame, glyph: word, style: style, styleKey: styleKey, script: script),
     refs: refFinder ?? (glyph, sets) async => refs[glyph],
     speech: speech,
@@ -207,6 +218,14 @@ List<Offset> strokeIn(WidgetTester tester, Key key) {
   // Kept on the surface (a right-to-left box can start at its left edge).
   final shift = math.max(0.0, rect.left + 1 - (x0 - h * .2)) - math.max(0.0, (x0 + h * .2) - (rect.right - 1));
   return [for (var i = 0; i < 6; i++) Offset(x0 + shift - h * .2 + i * h * .08, y0 - h * .2 + i * h * .08)];
+}
+
+/// Waits, frame by frame, until the box shows [step] by itself.
+Future<void> pumpToHint(WidgetTester tester, PracticeViewModel p, learning.HintStep step) async {
+  for (var i = 0; i < 500 && p.hint.step != step; i++) {
+    await tester.pump(const Duration(milliseconds: 50));
+  }
+  expect(p.hint.step, step);
 }
 
 learning.ItemState stateFor(AppServices s, String key) => s.states[key] ?? learning.ItemState(key: key);

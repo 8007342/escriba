@@ -58,7 +58,7 @@ Future<void> drawStroke(
 /// (the default test font is much wider).
 Future<void> loadUiFonts() async {
   TestWidgetsFlutterBinding.ensureInitialized();
-  for (final (family, file) in const [('Kalam', 'Kalam-Regular.ttf'), ('Caveat', 'Caveat-Bold.ttf')]) {
+  for (final (family, file) in const [('Kalam', 'Kalam-Regular.ttf'), ('Caveat', 'Caveat-Bold.ttf'), ('GreatVibes', 'GreatVibes-Regular.ttf')]) {
     final bytes = File('assets/fonts/ui/$file').readAsBytesSync();
     final loader = FontLoader(family)..addFont(Future.value(ByteData.sublistView(bytes)));
     await loader.load();

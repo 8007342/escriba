@@ -1,0 +1,7 @@
+github.webp  "Tillandsias GitHub App.png" from the owner's repository
+             github.com/8007342/macron.dev (assets/), 1254x1254 on a white square.
+             Cut 3 px inside the edge of its circle, transparent outside, 96x96:
+  magick app.png \( +clone -fill black -colorize 100 -fill white -draw 'circle 626.3,627 626.3,87' \) \
+      -alpha off -compose CopyOpacity -composite -crop 1082x1082+85+86 +repage \
+      -filter Lanczos -resize 96x96 -strip -quality 92 -define webp:method=6 \
+      -define webp:alpha-quality=100 github.webp

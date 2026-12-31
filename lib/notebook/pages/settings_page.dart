@@ -5,6 +5,11 @@ import '../../notebook_ui/notebook_ui.dart';
 import '../paper_painter.dart';
 import 'common.dart';
 import 'pages.dart';
+import 'settings/drive_draft.dart' as drive_draft;
+import 'settings/latin_words.dart' as latin_words;
+import 'settings/scribble_beta.dart' as scribble_beta;
+import 'settings/shine.dart' as shine;
+import 'signature.dart';
 
 /// Settings as notebook interactions: ticks, a scribbled "recalibrate",
 /// and a data-erase item that must be crossed out *and* confirmed with a
@@ -57,6 +62,7 @@ class _SettingsPageState extends State<SettingsPage> {
             onChanged: (v) => vm.calligraphyFeedback = v,
           ),
           const PencilLine("(only style notes: it never changes what counts as right)"),
+          ...shine.rows(context, vm),
           CheckLine(
             key: const Key('setting-autocheck'),
             boxKey: const Key('setting-autocheck-box'),
@@ -155,6 +161,26 @@ class _SettingsPageState extends State<SettingsPage> {
             PageRow(
               child: RedPenNoteLine(key: const Key('erased-note'), text: 'all erased. a fresh notebook!'),
             ),
+          ...drive_draft.rows(context, vm),
+          const BlankLine(),
+          const Heading('What is beta', highlight: NotebookPalette.orange),
+          const PencilLine('letter shapes: published open fonts, listed below'),
+          PencilLine('${vm.authorLanguageNames.join(', ')}: the author reads and writes these natively', key: const Key('author-languages')),
+          PageRow(
+            child: HandText(
+              'beta: ${vm.betaLanguageNames.join(', ')}. No native reader has checked their words and notes yet',
+              key: const Key('beta-languages'),
+              style: HandStyles.body(m, color: NotebookPalette.redPen).copyWith(fontSize: m.bodySize * 0.9),
+            ),
+          ),
+          const PencilLine('stroke order: open stroke data and handwriting books, not checked by a teacher. A red "beta" beside a demo means the sources are thin'),
+          const PencilLine('Latin letters are compared with real handwriting. A right letter unlike the model can be good, not yet "woah!"', key: Key('beta-latin-letters')),
+          ...shine.betaRows(context, vm),
+          ...scribble_beta.rows(context, vm),
+          ...latin_words.rows(context, vm),
+          const PencilLine('if your teacher says otherwise, trust your teacher'),
+          const BlankLine(),
+          const Signature(),
           const BlankLine(),
           const Heading('Thanks to'),
           for (final (i, a) in vm.attributions.indexed)

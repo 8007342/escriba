@@ -1,14 +1,12 @@
-import 'dart:math' as math;
-
 import 'package:flutter/widgets.dart';
 
 import '../../app/view_models.dart';
 import '../../ink/ink_surface.dart' show GuideKind;
-import '../../ink/model.dart' show InkSample;
 import '../../ink/writing_canvas.dart';
 import '../../notebook_ui/notebook_ui.dart';
 import '../paper_painter.dart';
 import 'common.dart';
+import 'ink_drop.dart';
 import 'pages.dart';
 import 'run_pages.dart' show BackToCard;
 
@@ -81,15 +79,7 @@ class _PenPageState extends State<PenPage> {
           onChanged: (v) => vm.setPen(pen.copyWith(tilt: v)),
         ),
         const Heading('Ink', highlight: NotebookPalette.blue),
-        ChoiceRow<InkColor>(
-          label: 'colour:',
-          values: InkColor.values,
-          selected: pen.color,
-          textOf: (v) => v.label,
-          childOf: (v) => InkDab(pen.copyWith(color: v, shimmer: Shimmer.none)),
-          keyPrefix: 'pen-ink',
-          onSelected: (v) => vm.setPen(pen.copyWith(color: v)),
-        ),
+        InkDrops(selected: pen.color, onSelected: (v) => vm.setPen(pen.copyWith(color: v))),
         ChoiceRow<Shimmer>(
           label: 'a drop of:',
           values: Shimmer.values,
@@ -106,6 +96,13 @@ class _PenPageState extends State<PenPage> {
         nibWidth: target?.nibWidth ?? 0.075,
         nibAngle: target?.nibAngle ?? -0.61,
       );
+      // Under the title (or two blank lines) and the line that names it: the
+      // rules stop around the paper to try the pen on.
+      List<RuleClearing> clearing(double width, int lines) {
+        final r = Rect.fromLTRB(m.marginX - 2 + m.lineSpacing * 0.35, 3 * m.lineSpacing, width - m.lineSpacing * 0.5, (3 + lines) * m.lineSpacing);
+        return [RuleClearing(r.inflate(r.height * 0.1))];
+      }
+
       List<Widget> tryIt(int lines) => [
         PencilLine(
           target == null ? 'try it here' : 'try it here, held as for ${target.scriptName}',
@@ -145,60 +142,22 @@ class _PenPageState extends State<PenPage> {
       return switch (widget.side) {
         PageSide.left => RuledPage(key: const Key('pen-page'), children: [title, ...choices]),
         PageSide.right => LayoutBuilder(
-          builder: (context, c) => RuledPage(
-            children: [
-              const BlankLine(lines: 2),
-              ...tryIt(((c.maxHeight / m.lineSpacing).floor() - 7).clamp(4, 14)),
-              back,
-            ],
-          ),
+          builder: (context, c) {
+            final lines = ((c.maxHeight / m.lineSpacing).floor() - 7).clamp(4, 14);
+            return RuledPage(
+              clearings: clearing(c.maxWidth, lines),
+              children: [const BlankLine(lines: 2), ...tryIt(lines), back],
+            );
+          },
         ),
-        PageSide.single => RuledPage(
-          key: const Key('pen-page'),
-          children: [title, ...tryIt(4), ...choices, back],
+        PageSide.single => LayoutBuilder(
+          builder: (context, c) => RuledPage(
+            key: const Key('pen-page'),
+            clearings: clearing(c.maxWidth, 4),
+            children: [title, ...tryIt(4), ...choices, back],
+          ),
         ),
       };
     },
   );
-}
-
-/// A short wave of ink, written with [pen].
-class InkDab extends StatelessWidget {
-  const InkDab(this.pen, {super.key});
-
-  final PenSettings pen;
-
-  @override
-  Widget build(BuildContext context) {
-    final m = RulesScope.of(context);
-    return SizedBox(
-      width: m.lineSpacing * 1.1,
-      height: m.lineSpacing * 0.7,
-      child: CustomPaint(painter: _DabPainter(pen)),
-    );
-  }
-}
-
-class _DabPainter extends CustomPainter {
-  const _DabPainter(this.pen);
-
-  final PenSettings pen;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    const n = 24;
-    final wave = [
-      for (var i = 0; i <= n; i++)
-        InkSample(
-          x: size.width * (0.14 + 0.72 * i / n),
-          y: size.height * (0.5 - 0.26 * math.sin(i / n * math.pi * 2)),
-          tMicros: i * 12000,
-          pressure: 0.6,
-        ),
-    ];
-    pen.brushOn(unit: size.height * 3.4, nibWidth: 0.075, nibAngle: -0.61).paintStroke(canvas, wave);
-  }
-
-  @override
-  bool shouldRepaint(_DabPainter old) => old.pen != pen;
 }

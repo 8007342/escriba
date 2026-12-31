@@ -64,6 +64,16 @@ flutter:
     - assets/refs/deva/
     - assets/refs/grek/
     - assets/models/
+    # nf-share-scribble: the GitHub icon
+    - assets/icons/
+    # nf-strokes: stroke data (refs/hant, refs/hebr)
+    - assets/refs/hant/
+    - assets/refs/hebr/
+    # nf-latin-letters: grading templates
+    - assets/grading/
+    # nf-opening: the cover
+    # nf-scribbles: sentences, templates and art
+    # nf-pace-and-hands: Latin cursive fonts loaded on demand
   # Handwriting UI fonts (OFL, subsetted; see assets/fonts/ui/SOURCES.txt).
   fonts:
     - family: Kalam
@@ -73,6 +83,9 @@ flutter:
       fonts:
         - asset: assets/fonts/ui/Caveat-Bold.ttf
           weight: 700
+    - family: GreatVibes
+      fonts:
+        - asset: assets/fonts/ui/GreatVibes-Regular.ttf
   # Script fonts (OFL, subsetted; see assets/fonts/script/SOURCES.txt).
     - family: NotoSans
       fonts:
@@ -107,6 +120,7 @@ flutter:
     - family: MarckScript
       fonts:
         - asset: assets/fonts/script/MarckScript-Regular.ttf
+    # nf-pace-and-hands: Latin cursive fonts
 
   # To add assets to your application, add an assets section, like this:
   # assets:

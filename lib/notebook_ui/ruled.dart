@@ -1,5 +1,7 @@
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 
@@ -82,27 +84,71 @@ class RenderOnRules extends RenderShiftedBox {
 /// Paints the ruled lines (rules at every multiple of the spacing, starting
 /// one spacing below the top) behind [child], across its whole width.
 class RuledSheet extends StatelessWidget {
-  const RuledSheet({super.key, required this.child, this.rules = true});
+  const RuledSheet({super.key, required this.child, this.rules = true, this.clearings = const []});
 
   final Widget child;
   final bool rules;
+
+  /// Where the rules stop, in this sheet's coordinates.
+  final List<RuleClearing> clearings;
 
   @override
   Widget build(BuildContext context) {
     final m = RulesScope.of(context);
     if (!rules) return child;
     return CustomPaint(
-      painter: RulesPainter(spacing: m.lineSpacing),
+      painter: RulesPainter(spacing: m.lineSpacing, clearings: clearings),
       child: child,
     );
   }
 }
 
+/// An area the paper's rules keep out of: a writing box with its margin,
+/// turned by [angle] (radians, about its centre).
+@immutable
+class RuleClearing {
+  const RuleClearing(this.rect, {this.angle = 0});
+
+  final Rect rect;
+  final double angle;
+
+  /// Where the horizontal line at [y] runs through the area (null: not).
+  (double, double)? spanAt(double y) {
+    if (angle == 0) return y < rect.top || y > rect.bottom ? null : (rect.left, rect.right);
+    // The line in the area's own frame: p = a + x·u, clipped to both slabs.
+    final c = rect.center;
+    final ux = math.cos(angle), uy = -math.sin(angle);
+    final dy = y - c.dy;
+    final ax = dy * math.sin(angle), ay = dy * math.cos(angle);
+    var lo = double.negativeInfinity, hi = double.infinity;
+    for (final (a, u, half) in [(ax, ux, rect.width / 2), (ay, uy, rect.height / 2)]) {
+      if (u.abs() < 1e-9) {
+        if (a.abs() > half) return null;
+        continue;
+      }
+      final t0 = (-half - a) / u, t1 = (half - a) / u;
+      lo = math.max(lo, math.min(t0, t1));
+      hi = math.min(hi, math.max(t0, t1));
+    }
+    return lo >= hi ? null : (c.dx + lo, c.dx + hi);
+  }
+
+  @override
+  bool operator ==(Object other) => other is RuleClearing && other.rect == rect && other.angle == angle;
+
+  @override
+  int get hashCode => Object.hash(rect, angle);
+}
+
 class RulesPainter extends CustomPainter {
-  const RulesPainter({required this.spacing, this.color = NotebookPalette.rule});
+  const RulesPainter({required this.spacing, this.color = NotebookPalette.rule, this.clearings = const []});
 
   final double spacing;
   final Color color;
+  final List<RuleClearing> clearings;
+
+  /// How far before a cleared area a rule begins to fade.
+  static const double fade = 12;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -110,12 +156,55 @@ class RulesPainter extends CustomPainter {
       ..color = color
       ..strokeWidth = 1;
     for (var y = spacing; y < size.height - 2; y += spacing) {
-      canvas.drawLine(Offset(0, y), Offset(size.width, y), p);
+      final gaps = [for (final c in clearings) ?c.spanAt(y)]..sort((a, b) => a.$1.compareTo(b.$1));
+      if (gaps.isEmpty) {
+        canvas.drawLine(Offset(0, y), Offset(size.width, y), p);
+        continue;
+      }
+      var x = 0.0;
+      var faded = false;
+      for (final (from, to) in gaps) {
+        _segment(canvas, y, x, math.min(from, size.width), faded, true);
+        if (to > x) {
+          x = to;
+          faded = true;
+        }
+      }
+      _segment(canvas, y, x, size.width, faded, false);
     }
   }
 
+  /// The rule from [a] to [b], fading out towards the ends that meet a
+  /// cleared area.
+  void _segment(Canvas canvas, double y, double a, double b, bool fadeStart, bool fadeEnd) {
+    final length = b - a;
+    if (length <= 0) return;
+    double strength(double x) => math.min(1, math.min(fadeStart ? (x - a) / fade : 1, fadeEnd ? (b - x) / fade : 1));
+    final stops = <double>[
+      a,
+      if (fadeStart && fadeEnd && length < 2 * fade) (a + b) / 2 else ...[
+        if (fadeStart && length > fade) a + fade,
+        if (fadeEnd && length > fade) b - fade,
+      ],
+      b,
+    ];
+    canvas.drawLine(
+      Offset(a, y),
+      Offset(b, y),
+      Paint()
+        ..strokeWidth = 1
+        ..shader = ui.Gradient.linear(
+          Offset(a, y),
+          Offset(b, y),
+          [for (final x in stops) color.withValues(alpha: color.a * strength(x))],
+          [for (final x in stops) (x - a) / length],
+        ),
+    );
+  }
+
   @override
-  bool shouldRepaint(RulesPainter old) => old.spacing != spacing || old.color != color;
+  bool shouldRepaint(RulesPainter old) => 
+      old.spacing != spacing || old.color != color || !listEquals(old.clearings, clearings);
 }
 
 /// Handwritten text on the rules. Long text wraps onto the next rules.
@@ -212,7 +301,10 @@ class PageRow extends StatelessWidget implements RuledRow {
 /// A page's content: rows on the rule grid, scrolling when longer than the
 /// page (the rules scroll with the writing, like on paper).
 class RuledPage extends StatelessWidget {
-  const RuledPage({super.key, required this.children, this.scroll = true});
+  const RuledPage({super.key, required this.children, this.scroll = true, this.clearings = const []});
+
+  /// Where the rules stop, from the top left of the content.
+  final List<RuleClearing> clearings;
 
   /// Rows; any child that is not a [PageRow] is put right of the margin.
   final List<Widget> children;
@@ -223,6 +315,7 @@ class RuledPage extends StatelessWidget {
     final rows = [for (final c in children) c is RuledRow ? c : PageRow(child: c)];
     if (!scroll) {
       return RuledSheet(
+        clearings: clearings,
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: rows),
       );
     }
@@ -231,6 +324,7 @@ class RuledPage extends StatelessWidget {
         child: ConstrainedBox(
           constraints: BoxConstraints(minHeight: c.maxHeight),
           child: RuledSheet(
+            clearings: clearings,
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: rows),
           ),
         ),

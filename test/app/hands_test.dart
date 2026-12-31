@@ -309,7 +309,13 @@ void main() {
         }
         final vms = await pumpReal(tester, size, s);
         final p = vms.practice as PracticeController;
-        final box = tester.getRect(find.byType(InkSurface));
+        // The box starts at the same corner on every card.
+        Offset corner() {
+          final f = p.inkFor(PracticeSlot.target).frame!;
+          return tester.getTopLeft(find.byType(InkSurface)) + Offset(f.left, f.top);
+        }
+
+        final box = corner();
         for (final (name, want) in <(String, bool Function(learning.Card))>[
           ('letter', (c) => c.hand != null && !c.isWord && c.assistance != learning.Assistance.recall),
           ('word', (c) => c.hand != null && c.isWord),
@@ -330,7 +336,7 @@ void main() {
             expect(p.feedback, isNull);
             expect(find.byKey(const Key('practice-cannot-read')), findsOneWidget);
           }
-          expect(tester.getRect(find.byType(InkSurface)), box, reason: 'the box stays');
+          expect(corner(), box, reason: 'the box stays');
           expect(tester.takeException(), isNull);
           await shot('$script-$name-$at');
         }

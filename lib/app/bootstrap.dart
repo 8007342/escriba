@@ -9,6 +9,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../content/asset_loader.dart';
 import '../content/catalog.dart';
+import '../notebook/opening/cover_opening.dart';
 import '../notebook/paper_page.dart';
 import '../notebook/paper_painter.dart';
 import '../notebook/wood_painter.dart';
@@ -89,10 +90,13 @@ class _EscribaBootstrapState extends State<EscribaBootstrap> {
   @override
   Widget build(BuildContext context) {
     final vms = _vms;
-    if (vms != null) return EscribaApp(viewModels: vms);
-    return Directionality(
-      textDirection: TextDirection.ltr,
-      child: LoadingNotebook(error: _error),
+    return CoverOpening(
+      child: vms != null
+          ? EscribaApp(viewModels: vms)
+          : Directionality(
+              textDirection: TextDirection.ltr,
+              child: LoadingNotebook(error: _error),
+            ),
     );
   }
 }

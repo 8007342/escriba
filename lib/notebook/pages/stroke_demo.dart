@@ -10,6 +10,8 @@ import '../../notebook_ui/notebook_ui.dart';
 /// pen, from its start (numbered) to its end with a subtle directional
 /// arrowhead, inside [box]. Stroke duration scales proportionally to arc length
 /// so short dots play crisply while longer strokes stay easy to follow.
+/// In a word the numbers start again at each character, and a finished
+/// character loses its numbers.
 class StrokeOrderDemo extends StatefulWidget {
   const StrokeOrderDemo({
     super.key,
@@ -102,7 +104,7 @@ class StrokeOrderDemoState extends State<StrokeOrderDemo> with SingleTickerProvi
       child: AnimatedBuilder(
         animation: _c,
         builder: (context, _) =>
-            CustomPaint(painter: StrokeDemoPainter(widget.demo, widget.box, _c.value), size: Size.infinite),
+            CustomPaint(painter: StrokeDemoPainter(widget.demo, widget.box, _c.value, allNumbers: reduceMotionOf(context)), size: Size.infinite),
       ),
     );
   }
@@ -112,11 +114,24 @@ bool reduceMotionOf(BuildContext context) =>
     context.getInheritedWidgetOfExactType<MediaQuery>()?.data.disableAnimations ?? false;
 
 class StrokeDemoPainter extends CustomPainter {
-  StrokeDemoPainter(this.demo, this.box, this.t);
+  StrokeDemoPainter(this.demo, this.box, this.t, {this.allNumbers = false});
 
   final StrokeDemoView demo;
   final Rect box;
   final double t;
+
+  /// Numbers on every character, for a demo that shows all strokes at once.
+  final bool allNumbers;
+
+  /// The number of stroke [i] within its character (null: not shown, the
+  /// demo has gone on to another character). [at] is the stroke being drawn.
+  int? numberOf(int i, int at) {
+    final starts = demo.charStarts;
+    final char = starts.lastIndexWhere((s) => s <= i);
+    if (char < 0) return i + 1;
+    final next = char + 1 < starts.length ? starts[char + 1] : demo.strokes.length;
+    return allNumbers || at < next ? i - starts[char] + 1 : null;
+  }
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -137,10 +152,18 @@ class StrokeDemoPainter extends CustomPainter {
     final weights = strokeWeights(demo.strokes);
     final totalWeight = weights.fold<double>(0, (s, w) => s + w);
     var elapsed = t * totalWeight;
+    // The stroke being drawn: the last one begun.
+    var at = 0;
+    for (var begun = 0.0; at < n - 1; at++) {
+      begun += weights[at];
+      if (begun >= elapsed) break;
+    }
     // A word reaches past the em box on both sides, a tail below it.
     final area = box.expandToInclude(Offset.zero & size).inflate(-2);
 
     final labels = <Rect>[];
+    // Smaller in a word, where the characters stand close.
+    final fontSize = demo.charStarts.length > 1 ? (box.width * 0.1).clamp(10.0, 11.0) : math.max(11.0, box.width * 0.1);
 
     for (var i = 0; i < n; i++) {
       final pts = demo.strokes[i];
@@ -166,20 +189,25 @@ class StrokeDemoPainter extends CustomPainter {
         }
       }
 
+      final number = numberOf(i, at);
+      if (number == null) continue;
       final tp = TextPainter(
         text: TextSpan(
-          text: '${i + 1}',
+          text: '$number',
           style: TextStyle(
             fontFamily: NotebookFonts.hand,
-            fontSize: math.max(11, box.width * 0.1),
+            fontSize: fontSize,
             color: NotebookPalette.redPen,
           ),
         ),
         textDirection: TextDirection.ltr,
       )..layout();
       final s = map(pts.first);
-      // Two strokes from one point: the second number goes to the right.
-      final taken = labels.any((r) => r.overlaps(Offset(s.dx - tp.width - 2, s.dy - tp.height - 2) & tp.size));
+      // Two strokes from about one point: the second number goes to the
+      // right, or 1 and 2 would read as 12.
+      final left = Offset(s.dx - tp.width - 2, s.dy - tp.height - 2) & tp.size;
+      final taken = labels.any((r) =>
+          r.overlaps(left) || (r.top - left.top).abs() < tp.height / 3 && r.inflate(4).overlaps(left));
       final lx = (taken ? s.dx + 2 : s.dx - tp.width - 2).clamp(area.left, math.max(area.left, area.right - tp.width)).toDouble();
       final ly = (s.dy - tp.height - 2).clamp(area.top, math.max(area.top, area.bottom - tp.height)).toDouble();
       labels.add(Offset(lx, ly) & tp.size);
@@ -201,5 +229,5 @@ class StrokeDemoPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(StrokeDemoPainter old) => old.t != t || old.demo != demo || old.box != box;
+  bool shouldRepaint(StrokeDemoPainter old) => old.t != t || old.demo != demo || old.box != box || old.allNumbers != allNumbers;
 }
