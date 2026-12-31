@@ -20,18 +20,21 @@ class PageFlip extends StatelessWidget {
     required this.forward,
     required this.front,
     required Widget this.back,
-  }) : pageRect = null,
+  }) : mirrored = false,
+       pageRect = null,
        single = false;
 
   /// Portrait single page, hinged on the spiral at its left edge. Forward:
   /// [front] (the old page) lifts and turns away over the spiral. Backward:
-  /// [front] (the new page) turns back in over the old one.
+  /// [front] (the new page) turns back in over the old one. [mirrored]: the
+  /// spiral is on the right.
   const PageFlip.single({
     super.key,
     required this.animation,
     required Rect this.pageRect,
     required this.forward,
     required this.front,
+    this.mirrored = false,
   }) : leftRect = null,
        rightRect = null,
        back = null,
@@ -43,6 +46,7 @@ class PageFlip extends StatelessWidget {
   final Rect? pageRect;
   final bool forward;
   final bool single;
+  final bool mirrored;
   final Widget front;
   final Widget? back;
 
@@ -122,13 +126,14 @@ class PageFlip extends StatelessWidget {
     final lift = math.sin(math.min(theta, math.pi / 2));
     final firstHalf = theta < math.pi / 2;
     final fade = firstHalf ? 1.0 : (1 - (theta - math.pi / 2) / (maxTheta - math.pi / 2)).clamp(0.0, 1.0);
-    final backRect = Rect.fromLTWH(p.left - p.width, p.top, p.width, p.height);
+    final backRect = p.shift(Offset(mirrored ? p.width : -p.width, 0));
+    final way = mirrored ? -1 : 1;
     return Stack(
       clipBehavior: Clip.none,
       children: [
         Positioned.fromRect(
           rect: p,
-          child: IgnorePointer(child: _castShadow(lift * fade, fromLeft: true)),
+          child: IgnorePointer(child: _castShadow(lift * fade, fromLeft: !mirrored)),
         ),
         Positioned.fromRect(
           rect: firstHalf ? p : backRect,
@@ -136,14 +141,14 @@ class PageFlip extends StatelessWidget {
             child: Opacity(
               opacity: fade,
               child: Transform(
-                alignment: firstHalf ? Alignment.centerLeft : Alignment.centerRight,
+                alignment: firstHalf != mirrored ? Alignment.centerLeft : Alignment.centerRight,
                 transform: Matrix4.identity()
                   ..setEntry(3, 2, _perspective)
-                  ..rotateY(firstHalf ? theta : theta - math.pi),
+                  ..rotateY(way * (firstHalf ? theta : theta - math.pi)),
                 child: _shaded(
                   firstHalf ? front : const CustomPaint(painter: PaperBackPainter(), child: SizedBox.expand()),
                   lift,
-                  hingeOnLeft: firstHalf,
+                  hingeOnLeft: firstHalf != mirrored,
                   backFace: !firstHalf,
                 ),
               ),

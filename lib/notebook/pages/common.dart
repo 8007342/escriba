@@ -23,13 +23,10 @@ class PageTitle extends StatelessWidget implements RuledRow {
   @override
   Widget build(BuildContext context) {
     final m = RulesScope.of(context);
-    final sticker = StickerRoom.of(context);
-    final note = margin;
     return PageRow(
-      // Under a sticker the note goes to the free line below.
-      margin: note == null || sticker == 0 ? note : Transform.translate(offset: Offset(0, m.lineSpacing), child: note),
+      margin: margin,
       child: Padding(
-        padding: EdgeInsets.only(bottom: m.lineSpacing, left: math.max(0, sticker - m.marginX - 10)),
+        padding: EdgeInsets.only(bottom: m.lineSpacing),
         child: OnRules(
           child: Align(
             alignment: AlignmentDirectional.centerStart,
@@ -48,19 +45,6 @@ class PageTitle extends StatelessWidget implements RuledRow {
       ),
     );
   }
-}
-
-/// How far a sticker on the page's top left corner reaches from its left
-/// edge; the title and its note keep clear of it.
-class StickerRoom extends InheritedWidget {
-  const StickerRoom({super.key, required this.width, required super.child});
-
-  final double width;
-
-  static double of(BuildContext context) => context.dependOnInheritedWidgetOfExactType<StickerRoom>()?.width ?? 0;
-
-  @override
-  bool updateShouldNotify(StickerRoom oldWidget) => oldWidget.width != width;
 }
 
 /// A title in black marker, a little askew, over two strokes of a wide

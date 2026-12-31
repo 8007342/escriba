@@ -23,9 +23,9 @@ import 'practice_page.dart' show PracticeSlotView;
 /// Side of the lifted corner's tap area; nothing is written there.
 const double kCornerTap = 72;
 
-/// Whether the corner lifts on the left page: for a left hand on a spread,
-/// away from the hand.
-bool cornerAtLeft({required bool landscape, required bool leftHanded}) => landscape && leftHanded;
+/// Whether the corner lifts on the left: for a left hand, whose notebook has
+/// its free edge there.
+bool cornerAtLeft({required bool leftHanded}) => leftHanded;
 
 /// The page of Scribbles ([PracticeLeaf.scribble], `nf-scribbles`): a page of
 /// somebody's notebook with one gap to write in. Nothing else is on it but
@@ -167,7 +167,9 @@ class _WrittenState extends State<_Written> {
             leftHanded: pen.leftHanded,
             rail: const Size(CardLayout.tap, 3 * CardLayout.tap),
             keepOut: [
-              if (!cornerAtLeft(landscape: !single, leftHanded: pen.leftHanded))
+              if (cornerAtLeft(leftHanded: pen.leftHanded)) ...[
+                if (single) Rect.fromLTRB(0, paper.height + l * 1.1 - kCornerTap, kCornerTap + ShareScribble.tap, paper.height + l * 1.1),
+              ] else
                 // The corner, and the share icon beside it.
                 Rect.fromLTRB(
                   page.width + kTabEdgeZone - kCornerTap - ShareScribble.tap,
@@ -202,8 +204,7 @@ class _WrittenState extends State<_Written> {
               ),
               if (fb != null)
                 Positioned(
-                  // Beside the sticker, which lies over this page's corner.
-                  left: single ? math.max(textLeft, phone ? 112 : 146) : textLeft,
+                  left: textLeft,
                   top: 0,
                   right: 8,
                   height: l,

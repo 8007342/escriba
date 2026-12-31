@@ -119,6 +119,7 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
        _competitors = competitors {
     ink.onEvent = _inkEvent;
     hint
+      ..prefs = (() => s.hintPrefs)
       ..onHelp = () {
         _detector.helpShown();
         _wake();
@@ -324,7 +325,8 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
     if (old != null && last != null) {
       final written = ink.strokes.isNotEmpty;
       bool near(double a, double b) => (a - b).abs() <= (written ? b * 0.08 : 0.01);
-      if (last.leftHanded == page.leftHanded &&
+      // What is written stays where it is when the other hand is chosen.
+      if ((written || last.leftHanded == page.leftHanded) &&
           near(page.size.width, last.size.width) &&
           near(page.size.height, last.size.height)) {
         return old;

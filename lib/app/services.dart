@@ -786,6 +786,9 @@ class AppServices extends ChangeNotifier {
   Future<void> setSetting(String key, Object? value) =>
       updateProfile(profile.copyWith(settings: {...profile.settings, key: value}));
 
+  /// How fast and how far the help in the writing box comes by itself.
+  learning.HintPrefs get hintPrefs => learning.HintPrefs.of((k) => profile.settings[k]);
+
   /// The exercise to open on: the card, or a scribble. The run's other pages
   /// are not exercises and leave it as it was.
   PracticeLeaf get openLeaf => switch (profile.settings[SettingKeys.openLast]) {

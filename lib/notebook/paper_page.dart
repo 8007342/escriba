@@ -17,16 +17,20 @@ const double kTabEdgeZone = 10;
 /// below the top edge, so the first rule falls 1.5 lines down, and stops one
 /// line above the bottom, where the page number is written.
 class PaperPage extends StatelessWidget {
-  const PaperPage({super.key, required this.side, required this.number, required this.child});
+  const PaperPage({super.key, required this.side, required this.number, required this.child, this.mirrored = false});
 
   final PageSide side;
   final int number;
+
+  /// [PageSide.single] with the spiral on its right edge (a left hand).
+  final bool mirrored;
   final Widget child;
 
   @override
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, c) {
+        final side = mirrored ? PageSide.left : this.side;
         final m = RuleMetrics.forPage(c.biggest, spiralEdge: side != PageSide.left);
         final inner = side == PageSide.left ? kSpineZone : 0.0;
         // Pages carrying the section tabs keep text clear of their tucked edge.
