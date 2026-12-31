@@ -99,3 +99,11 @@ Research, then one design pass (Fable) written as OpenSpec changes, then buildin
 - Latin, chosen from `docs/research/latin-recognition/README.md` (told to the owner, can be changed): letters matched against real people's letters; words read by a small on-device model fetched once, about 6 MB, only for learners of a language that needs it; cursive counts fully on any card; children may start with either hand too. If the word model is not solid in time it is left out of the release and the letters go alone.
 - Rewards, chosen from `docs/research/flow-and-rewards/README.md` with one change: its backoff settles near one effect a day, too few for "here and there". Instead the gap starts at 3 cards each practice day and doubles after every effect: about three or four in a day's first 30 cards, then ever rarer. Arabic praise stays neutral (no "ما شاء الله"). The thermometer uses the best 10 attempts per quality. Children get effects but no fire.
 - For the owner, not blocking: about 50 cursive words written on the iPad as test data; final name, public support email, state of the Apple membership.
+
+## After the release: asked by the native iPad app
+
+A second session (macbookair-macos) builds `ios/` on `work/native-ios`, from `main`, and rebases after this release. It leaves `lib/` to us and asks for:
+
+1. A conditional export for `lib/storage/default_repository.dart` with a persistent native factory (`openspec/changes/native-apps/design.md` D2).
+2. Then native speech (D4).
+3. An answer to why 12 grading and layout tests fail on the Mac (Flutter 3.50.1), most just past a threshold, while the suite passes on Linux with 3.47.7. Either Flutter's version or macOS text rendering; if it is the rendering, an iPad app may judge differently.
