@@ -20,6 +20,6 @@ Group 1 can go with wave 1. Groups 2 to 4 follow `nf-scribbles` groups 5 to 7.
 ## 4. The icon and proof
 
 - [x] 4.1a The share icon as a widget of its own (`ShareScribble`) with the 6 s wait
-- [ ] 4.1b Placed on the Scribbles page beside the corner (design D7), when `nf-scribbles` groups 5 to 7 are merged
+- [x] 4.1b Placed on the Scribbles page beside the corner (design D7), with `nf-scribbles` groups 5 to 7
 - [x] 4.2 Tests of design D6, items 1 to 6 (1 and 2 with a stand-in page)
 - [ ] 4.3 (owner) Item 7 on the iPad

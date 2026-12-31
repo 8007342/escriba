@@ -4,7 +4,7 @@ R = `docs/research/scribbles/README.md` (catalogue of 22 detailed and 34 simple 
 
 ## D1. The sticker and the way in
 
-- **Sticker.** A torn strip of masking tape with "scribbles" in black sharpie: uneven capitals and small letters, the e mirrored, the last s falling off the line, a star scratched after it. Lime highlighter behind, torn white edges, turned −7°. It lies at the top left of the notebook's first page, over the page corner, 6 px in from the paper's edge. It is there from the first day for every profile that learns a language with scribbles (D9).
+- **Sticker.** A torn strip of masking tape with "scribbles" in black sharpie: uneven capitals and small letters, the e mirrored, the last s falling off the line, a star scratched after it. Lime highlighter behind, torn white edges, turned −7°. It lies at the top left of the notebook's first page, over the page corner, 6 px in from the paper's edge. While the cover opens it slides in from above, with the tabs. It is there from the first day for every profile that learns a language with scribbles (D9).
 
 | Screen | Sticker (w×h) | Tap area |
 |---|---|---|
@@ -12,6 +12,7 @@ R = `docs/research/scribbles/README.md` (catalogue of 22 detailed and 34 simple 
 | iPad portrait | 132×54 | 132×54 |
 | phone | 104×44 | 104×48 |
 
+- Titles of the run's pages keep clear of it: they start right of the sticker, and the note in the margin (the assistance level) goes one rule down (`StickerRoom`).
 - It is shown on the Practice section only (all leaves). On a scribble it reads the same and a tap gives another scribble.
 - **Tap:** `unlockFromGesture()`, the riffle sound starts, `PageRiffle` runs, the app lands on a scribble. When no language being learned has scribbles the sticker is not shown (D9), so a tap always leads to a scribble. If the language files have not arrived yet (first minutes offline), the tap riffles onto one pencil line, "the scribbles are still arriving", and the next tap tries again.
 - **Leaving:** the tags (start, so far, now, calligraphy), the mode stickers and the section tabs all work on a scribble, as on any page. There is no skip, no "next" and no close button.
@@ -98,9 +99,12 @@ A drawing of `colour: ink` is one colour: its path is filled with an ink of the 
 The blank is a real writing box, the same `PracticeSlotView` as on a card, with the hint sequence of `nf-hint-breathing` and the layers of wave 0.
 
 - Height at least 1/5 of the page width and at least 96 px; width by the answer's length (`k = 1.10` per character as `nf-practice-page` D1) and at most 80% of the page width. Its text line is given that height.
-- Turned with its line, at most 8°. The ink is turned back upright before grading (`uprightInk(strokes, angle)`); the eraser, the model and the wipe are drawn in the box's own turned frame.
+- Turned with its line, at most 8°. The whole slot is turned (`Transform.rotate`), so the pen's points arrive in the box's own upright frame and need no turning back before grading; the model, the wipe and the marks are drawn in that frame too.
+- A letter missing inside an Arabic word is asked for in its joined shape: the text judged has joiners on the sides that join, and the word grader reads it. The letter as it stands alone passes too. Either way the letter is credited.
+- The sentence is written in the notebook's own handwriting (Kalam, Amiri, Klee, Noto Hebrew); only a second hand that is being practised changes it. The box always uses the hand's own model.
+- The first rule of the page is kept for the verdict or the praise; the ✓ or ✗ stays inside the box, off the words beside it. The tick of the rail never turns into an arrow: it is faint once checked.
 - The paper's rules are cleared around it with `RuleClearing(rect, angle:)` (`nf-practice-page` D8); inside are the script's own guidelines.
-- The hand written is the one being practised; the model in the box uses that hand's font.
+- The hand written is the one being practised (the second hand when the learner writes mostly in it and has met this letter in it); the model in the box uses that hand's font. The script's other open hand passes too, and is credited as itself.
 - Controls: the rail's three icons of `nf-practice-page` D4 beside the box, on its right for a right hand and on its left for a left hand, turned upright. No other control on the page, except the share icon of `nf-share-scribble` after a woah.
 - The page has no title, no instructions, no spot, no theme word, no tally.
 
@@ -123,6 +127,10 @@ Nothing has to be met or unlocked. Any sentence of a language being learned can 
 
 **A wrong answer** shows the usual correction and is recorded only in the attempt history, marked `meta.scribble`. It changes no item state, no review date, no gate, no strain and no heat, and creates no item. The learner may erase and write again as often as they like.
 
+Once a wrong answer was corrected the model has been seen, so the right answer after it counts as written with the model (a copy at most).
+
+A right answer moves the item and its review date but not the learner's estimated level (Elo), which belongs to the planner's own cards. The planner is told of the new state (`SessionPlanner.adopt`).
+
 **An abandoned scribble** (left by any tag, tab, sticker or by closing the app) records nothing at all.
 
 Scribble answers never feed `HandReader`'s start time and never raise the Director's strain.
@@ -132,7 +140,7 @@ Scribble answers never feed `HandReader`'s start time and never raise the Direct
 1. The verdict and praise as on a card; the grey model is wiped (`finish()`).
 2. The sentence is read aloud with the answer in place (`sentenceSpoken`, by the language's voice). With no voice it is skipped.
 3. The bottom outer corner of the page lifts: a curl of 56×56 px (44×44 on a phone) drawn still, with a soft shadow; it rises over 300 ms `easeOut`. Its tap area is 72×72. On the left page edge for a left hand in landscape. It is the only thing at the page's foot, and it appears only when the writing is done.
-4. **NextScribble** (quick settings): `Off` waits for a tap on the corner. `Slow` (the default) turns 4.0 s after the speech ends (or after the verdict when nothing is spoken). `Fast` turns after 1.2 s. One `Timer`, no ticker; the pen coming down, or a touch anywhere, cancels it, and then the corner waits for a tap. An effect of `nf-ink-and-bling` is waited for first.
+4. **NextScribble** (quick settings): `Off` waits for a tap on the corner. `Slow` (the default) turns 4.0 s after the speech ends (or after the verdict when nothing is spoken). `Fast` turns after 1.2 s. After a "woah!" the page stays at least 7 s (`ScribbleConfig.woahStays`: the share icon comes a little after the verdict and has its 6), so that `nf-share-scribble` has its time; `ScribbleController.answer` holds what that change needs (sentence, seed, template, upright strokes, frame, level) and `holdTurn()` stops the timer. One `Timer`, no ticker; the pen coming down, or a touch anywhere, cancels it, and then the corner waits for a tap. An effect of `nf-ink-and-bling` is waited for first.
 5. The turn is the 3-leaf riffle of D2 onto the next scribble of the shuffle.
 
 ## D8. Topics and the shuffle
@@ -224,7 +232,7 @@ Quick settings, section "Scribbles" (`quick/next_scribble.dart` holds its three 
 
 - They are never inside the composed scribble, so they cannot cover the box or a drawing, and never below the box's top edge on the page the hand writes on, so they are not under the palm.
 - They are there from the start of the scribble and do not move. They are separate from the box's timed hint: reading them costs no credit, and the box's own sequence (glimpse, fade in, model, strokes) runs as on any card.
-- Notes are rastered with the page.
+- Notes are rastered with the page. In portrait the band takes only the rules it needs, and while there is ink in the box a new setting waits for the next scribble, so the box does not move. A gloss keeps at least two rules; longer notes before it are cut or left out.
 
 ## D11. Drawing cheaply, and the download
 
@@ -270,7 +278,7 @@ The red margin line and the paper's rules stay; text lines are turned against th
 
 **Owned:** `lib/scribbles/` (`sticker.dart`, `model.dart`, `library.dart`, `compose.dart`, `mulberry.dart`, `deck.dart`, `painter.dart`, `hints.dart`, `scribble_controller.dart`), `lib/notebook/pages/scribble_page.dart`, `lib/notebook/page_riffle.dart`, `lib/audio/riffle_sound.dart`, `lib/notebook/pages/quick/next_scribble.dart`, `lib/notebook/pages/settings/scribble_beta.dart`, `assets/scribbles/`, `tool/scribbles/`, `test/scribbles/`.
 
-**Touched at a seam:** `lib/app/practice_controller.dart` (one method, `commitScribble(...)`, calling `_commitAttempt` with the facts of D6; added in wave 0 as a stub); `lib/notebook/pages/languages_page.dart` and its view model (which topics are listed, the pencil line of D9); `tool/pwa/precache.sh` (the `lang` key of D11); `assets/content/domains.json` (the ten topics and their words, written by the build step); font subsets (characters named by the build step); `pubspec.yaml` under its comment line; the attributions list.
+**Touched at a seam:** `lib/app/practice_controller.dart` (one getter, `scribbles`, in place of the stub `commitScribble`: the page has its own `ScribbleController`, with what an answer does in `scribble_progress.dart`); `lib/app/view_models.dart` and `card/*_layer.dart` (`WritingBoxView`: what a box's layers read, on a card and on a scribble); `card/rail.dart` (`goesOn`); `notebook.dart` (tells the controller what lies open, gives the old pages as pictures); `pages/common.dart` (`StickerRoom`); `lib/notebook/pages/languages_page.dart` and its view model (which topics are listed, the pencil line of D9); `tool/pwa/precache.sh` (the `lang` key of D11); `assets/content/domains.json` (the ten topics and their words, written by the build step); font subsets (characters named by the build step); `pubspec.yaml` under its comment line; the attributions list.
 
 ## D16. Replaces
 

@@ -572,6 +572,8 @@ const bundledAttributions = <Attribution>[
     author: 'F. Prat, M. J. Castro, D. Llorens, A. Marzal, J. M. Vilar',
     licence: 'CC BY 4.0',
   ),
+  Attribution(work: 'Scribbles: sentences and drawings', author: 'Escriba', licence: 'GPL-3.0-only'),
+  Attribution(work: 'FLUX.2 klein 4B (made some of the pictures that were traced)', author: 'Black Forest Labs', licence: 'Apache-2.0'),
   Attribution(work: 'Flutter, Flame', author: 'Google, Blue Fire', licence: 'BSD-3 / MIT'),
 ];
 

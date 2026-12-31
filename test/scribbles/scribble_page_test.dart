@@ -1,0 +1,457 @@
+// The page of Scribbles in the app: the way in and out, the box, what an
+// answer does, and when the page turns.
+import 'dart:convert';
+import 'dart:math' as math;
+
+import 'dart:typed_data';
+
+import 'package:escriba/app/app.dart';
+import 'package:escriba/app/bootstrap.dart' show openingPlace;
+import 'package:escriba/app/platform/share_image.dart';
+import 'package:escriba/app/real_view_models.dart';
+import 'package:escriba/app/section.dart';
+import 'package:escriba/app/services.dart';
+import 'package:escriba/app/view_models.dart';
+import 'package:escriba/audio/audio.dart';
+import 'package:escriba/learning/learning.dart' as learning;
+import 'package:escriba/notebook/notebook.dart';
+import 'package:escriba/notebook/page_riffle.dart';
+import 'package:escriba/notebook/pages/scribble_page.dart';
+import 'package:escriba/notebook/pages/settings/scribble_beta.dart';
+import 'package:escriba/scribbles/compose.dart' as compose;
+import 'package:escriba/scribbles/model.dart';
+import 'package:escriba/scribbles/scribble_controller.dart';
+import 'package:escriba/scribbles/share/share_scribble.dart';
+import 'package:escriba/scribbles/share/share_sheet.dart';
+import 'package:escriba/storage/storage.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../app/app_helpers.dart';
+import '../helpers.dart' show finishFlip, loadScriptFonts, loadUiFonts;
+import '../perf/idle_frames_test.dart' show expectIdle;
+import 'scribble_app.dart';
+import 'scribble_helpers.dart';
+
+
+class Shares extends PictureSharing {
+  @override
+  PictureWays get ways => (share: true, copy: true, save: true);
+  @override
+  Future<PictureOutcome> share(Uint8List png, String text) async => PictureOutcome.done;
+  @override
+  Future<PictureOutcome> copy(Uint8List png) async => PictureOutcome.done;
+  @override
+  Future<PictureOutcome> save(Uint8List png) async => PictureOutcome.done;
+}
+
+const cat = 'es.home.5', letterA = 'es.animals.10', noItem = 'es.animals.9';
+
+void main() {
+  setUpAll(() async {
+    await loadUiFonts();
+    await loadScriptFonts();
+    await testCatalog();
+  });
+  final sharing = PictureSharing.instance;
+  setUp(() => PictureSharing.instance = Shares());
+  tearDown(() {
+    ScribbleController.source = const ScribbleSource();
+    PictureSharing.instance = sharing;
+  });
+
+  late FakeGrader grader;
+  late AppServices s;
+  late NotebookViewModels vms;
+  late ScribbleController c;
+
+  Future<void> open(
+    WidgetTester tester, {
+    Size size = ipad,
+    String? only = cat,
+    List<String> targets = const ['latn-es'],
+    Map<String, Object?> settings = const {},
+    SpeechService? speech,
+    Repository? repo,
+    bool go = true,
+  }) async {
+    if (only != null) ScribbleController.source = FileScribbles(only: sentenceOf(only));
+    grader = FakeGrader();
+    s = await testServices(
+      grader: grader,
+      speech: speech,
+      repo: repo,
+      profile: repo != null ? null : calibratedProfile(targets: targets).copyWith(settings: {ScribbleKeys.deck: {'seed': 7}, ...settings}),
+    );
+    vms = await pumpReal(tester, size, s);
+    c = scribblesOf(vms);
+    await tester.pump(const Duration(milliseconds: 50));
+    if (go) await toScribble(tester);
+  }
+
+  Future<void> answer(WidgetTester tester, {bool right = true}) async {
+    grader.legible = right;
+    await writeInBox(tester, c);
+    await check(tester);
+    expect(c.phase, right ? ScribblePhase.right : ScribblePhase.wrong);
+    // The grace of a check is over.
+    await tester.pump(const Duration(milliseconds: 900));
+  }
+
+  Future<List<StoredAttempt>> scribbled() async => [
+    for (final a in await s.repo.attempts())
+      if (a.meta['scribble'] != null) a,
+  ];
+  String states() => jsonEncode({for (final e in s.states.entries) e.key: e.value.toJson()});
+
+  group('the sticker', () {
+    testWidgets('only for a language with scribbles', (tester) async {
+      ScribbleController.source = FileScribbles();
+      await open(tester, only: null, targets: ['cyrl'], go: false);
+      expect(find.byKey(const Key('scribble-sticker')), findsNothing);
+      await s.updateProfile(s.profile.copyWith(targetScripts: ['cyrl', 'latn-es', 'hebr']));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(find.byKey(const Key('scribble-sticker')), findsOneWidget);
+      // The sentences of every language learned, before they are asked for.
+      expect((ScribbleController.source as FileScribbles).asked.toSet(), {'es', 'he'});
+      await closeApp(tester, s);
+    });
+
+    testWidgets('always gives another, and leaving too', (tester) async {
+      ScribbleController.source = FileScribbles();
+      for (final size in [ipad, phone]) {
+        await open(tester, only: null, size: size);
+        final seen = [c.sentence!.id];
+        for (var i = 0; i < 4; i++) {
+          if (i.isOdd) {
+            await tester.tap(find.byKey(const Key('tab-practice-now')));
+            await finishFlip(tester);
+          }
+          await toScribble(tester);
+          expect(seen, isNot(contains(c.sentence!.id)));
+          seen.add(c.sentence!.id);
+          expect(tester.takeException(), isNull);
+        }
+        await closeApp(tester, s);
+      }
+    });
+
+    testWidgets('says so while the files are not here, and tries again', (tester) async {
+      final files = FileScribbles(only: sentenceOf(cat), offline: true);
+      ScribbleController.source = files;
+      await open(tester, only: null);
+      expect(find.byKey(const Key('scribbles-missing')), findsOneWidget);
+      files.offline = false;
+      await toScribble(tester);
+      await tester.pump();
+      expect(c.sentence?.id, cat);
+      expect(find.byKey(const Key('slot-scribble')), findsOneWidget);
+      await closeApp(tester, s);
+    });
+  });
+
+  testWidgets('there is no way past it: only the rail, the sticker and the tabs', (tester) async {
+    for (final size in [ipad, portrait, phone]) {
+      await open(tester, size: size);
+      Set<String> buttons() => {
+        for (final e in find.descendant(of: find.byType(ScribblePage), matching: find.byType(GestureDetector)).evaluate())
+          if ((e.widget as GestureDetector).onTap != null)
+            for (final id in ['practice-check', 'ink-reset', 'practice-hint', 'practice-model'])
+              if (find.ancestor(of: find.byWidget(e.widget), matching: find.byKey(Key(id))).evaluate().isNotEmpty) id,
+      };
+      final all = find.descendant(of: find.byType(ScribblePage), matching: find.byType(GestureDetector)).evaluate().where((e) => (e.widget as GestureDetector).onTap != null);
+      expect(all.length, buttons().length);
+      for (final key in ['practice-next', 'practice-know', 'practice-not-now', 'dogear-next', 'dogear-previous', 'scribble-corner']) {
+        expect(find.byKey(Key(key)), findsNothing, reason: key);
+      }
+      await answer(tester, right: false);
+      expect(find.byKey(const Key('scribble-corner')), findsNothing);
+      expect(find.byKey(const Key('practice-next')), findsNothing);
+      await tester.tap(find.byKey(const Key('ink-reset')));
+      await tester.pump();
+      await answer(tester);
+      expect(find.byKey(const Key('scribble-corner')), findsOneWidget);
+      expect(find.byKey(const Key('practice-next')), findsNothing);
+      await closeApp(tester, s);
+    }
+  });
+
+  group('what an answer does:', () {
+    testWidgets('never met, from memory: met, with one recall and no introduction', (tester) async {
+      await open(tester);
+      expect(c.hint.reached.index, lessThanOrEqualTo(learning.HintStep.flash.index));
+      final introduced = (vms.practice.done, vms.practice.planned);
+      await answer(tester);
+      final st = s.states[c.itemKey]!;
+      expect(st.met, isTrue);
+      expect(st.recent.single.level, learning.Assistance.recall);
+      expect(st.recent.single.legible, isTrue);
+      // Its next card asks from memory.
+      expect(st.progress.level, learning.Assistance.recall);
+      expect((vms.practice.done, vms.practice.planned), introduced);
+      final a = (await scribbled()).single;
+      expect(a.meta['scribble'], {'id': cat, 'seed': c.seed, 'template': c.answer!.template});
+      expect(a.meta['help'], isNotNull);
+      expect((s.profile.settings[ScribbleKeys.done] as Map).keys, ['es']);
+      await closeApp(tester, s);
+    });
+
+    testWidgets('never met, with the model shown: introduced', (tester) async {
+      await open(tester);
+      for (var i = 0; i < 400 && c.hint.reached.index < learning.HintStep.full.index; i++) {
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+      await answer(tester);
+      final st = s.states[c.itemKey]!;
+      expect(st.met, isFalse);
+      expect(st.recent.single.level, learning.Assistance.copy);
+      expect(st.state.isAcquiredOrBetter, isFalse);
+      await closeApp(tester, s);
+    });
+
+    testWidgets('a letter inside a word credits the letter', (tester) async {
+      await open(tester, only: letterA);
+      await answer(tester);
+      expect(s.states.keys, [c.itemKey]);
+      expect(c.itemKey, contains('latin.a'));
+      await closeApp(tester, s);
+    });
+
+    testWidgets('a word nobody teaches: only the attempt', (tester) async {
+      await open(tester, only: noItem);
+      await answer(tester);
+      expect(s.states, isEmpty);
+      expect(await scribbled(), hasLength(1));
+      await closeApp(tester, s);
+    });
+
+    testWidgets('wrong: nothing but the attempt, and it can be written again', (tester) async {
+      await open(tester);
+      final before = states(), heat = vms.practice.fire;
+      await answer(tester, right: false);
+      expect(states(), before);
+      expect(vms.practice.fire, heat);
+      expect(s.profile.settings[ScribbleKeys.done], isNull);
+      expect(await scribbled(), hasLength(1));
+      // New ink is the next try.
+      await writeInBox(tester, c, at: .7);
+      expect(c.phase, ScribblePhase.writing);
+      await answer(tester);
+      // The correction showed the model.
+      expect(s.states[c.itemKey]!.recent.single.level, learning.Assistance.copy);
+      expect(await scribbled(), hasLength(2));
+      await closeApp(tester, s);
+    });
+
+    testWidgets('left before it is done: nothing', (tester) async {
+      await open(tester);
+      final before = states();
+      await writeInBox(tester, c);
+      await tester.tap(find.byKey(const Key('tab-practice-now')));
+      await finishFlip(tester);
+      expect(states(), before);
+      expect(await scribbled(), isEmpty);
+      await closeApp(tester, s);
+    });
+  });
+
+  group('the page turns', () {
+    Future<String> right(WidgetTester tester, {String? next, SpeechService? speech}) async {
+      ScribbleController.source = FileScribbles(only: (x) => const {cat, letterA, noItem}.contains(x.id));
+      await open(tester, only: null, settings: {ScribbleKeys.next: ?next}, speech: speech);
+      grader.legible = true;
+      await writeInBox(tester, c);
+      await check(tester);
+      expect(c.phase, ScribblePhase.right);
+      return c.sentence!.id;
+    }
+
+    testWidgets('off: only by the corner', (tester) async {
+      final id = await right(tester, next: 'off');
+      await tester.pump(const Duration(seconds: 30));
+      expect(c.sentence!.id, id);
+      await tester.tap(find.byKey(const Key('scribble-corner')));
+      await landed(tester);
+      expect(c.sentence!.id, isNot(id));
+      expect(c.phase, ScribblePhase.writing);
+      expect(c.ink.strokes, isEmpty);
+      await closeApp(tester, s);
+    });
+
+    testWidgets('slowly by itself, after the reading, with no frames in between', (tester) async {
+      final voice = StubSpeechService(speakDuration: const Duration(seconds: 2));
+      final id = await right(tester, speech: voice);
+      expect(voice.spoken.map((r) => r.text).join(' '), contains(c.sentence!.answer));
+      await tester.pump(const Duration(milliseconds: 2100));
+      expect(c.turnsByItself, isTrue);
+      expect(tester.binding.hasScheduledFrame, isFalse);
+      await tester.pump(const Duration(milliseconds: 3700));
+      expect(c.sentence!.id, id);
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(find.byType(PageRiffle), findsOneWidget);
+      await landed(tester);
+      expect(c.sentence!.id, isNot(id));
+      await closeApp(tester, s);
+    });
+
+    testWidgets('fast; a hand on the page stops it', (tester) async {
+      var id = await right(tester, next: 'fast');
+      await tester.pump(const Duration(milliseconds: 1300));
+      await landed(tester);
+      expect(c.sentence!.id, isNot(id));
+      id = c.sentence!.id;
+      await writeInBox(tester, c);
+      await check(tester);
+      await tester.tapAt(tester.getCenter(find.byKey(const Key('slot-scribble'))));
+      await tester.pump(const Duration(seconds: 20));
+      expect(c.sentence!.id, id);
+      expect(find.byKey(const Key('scribble-corner')), findsOneWidget);
+      await closeApp(tester, s);
+    });
+
+    testWidgets('a woah stays long enough to be shared', (tester) async {
+      ScribbleController.source = FileScribbles(only: (x) => x.id == letterA || x.id == cat && c.answer != null);
+      await open(tester, only: letterA, settings: {ScribbleKeys.next: 'fast'});
+      grader.even = 0.97;
+      await writeInBox(tester, c);
+      await check(tester);
+      final a = c.answer!;
+      expect(a.level, RewardLevel.woah);
+      expect(a.strokes, hasLength(1));
+      // The same look on another paper.
+      final card = compose.compose(a.sentence, c.library!, compose.ScribblePage(const Size(1080, 1350)), a.seed, template: a.template);
+      expect(card.seed, a.seed);
+      final icon = tester.getRect(find.byType(ShareScribble)), corner = tester.getRect(find.byKey(const Key('scribble-corner')));
+      expect(icon.size, const Size.square(ShareScribble.tap));
+      expect(icon.overlaps(corner), isFalse);
+      await tester.pump(const Duration(milliseconds: 6800));
+      expect(identical(c.answer, a), isTrue);
+      await tester.pump(const Duration(milliseconds: 400));
+      await landed(tester);
+      expect(c.answer, isNull);
+      await closeApp(tester, s);
+    });
+  });
+
+  testWidgets('sharing keeps the page', (tester) async {
+    await open(tester, only: letterA, settings: {ScribbleKeys.next: 'fast'});
+    grader.even = 0.97;
+    await writeInBox(tester, c);
+    await check(tester);
+    final a = c.answer;
+    await tester.tapAt(tester.getCenter(find.byType(ShareScribble)));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.byType(ShareSheet), findsOneWidget);
+    await tester.pump(const Duration(seconds: 30));
+    expect(identical(c.answer, a), isTrue);
+    await closeApp(tester, s);
+  });
+
+  testWidgets('opens on a scribble; on the card when no language has any', (tester) async {
+    for (final (targets, leaf) in [(['latn-es'], PracticeLeaf.scribble), (['cyrl'], PracticeLeaf.now)]) {
+      ScribbleController.source = FileScribbles();
+      s = await testServices(profile: calibratedProfile(targets: targets).copyWith(settings: {SettingKeys.openLast: {'leaf': 'scribble'}}));
+      vms = realViewModels(s);
+      c = scribblesOf(vms);
+      tester.view.physicalSize = ipad;
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(EscribaApp(viewModels: vms, initial: openingPlace(vms.practice)));
+      for (var i = 0; i < 4; i++) {
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+      expect(tester.state<NotebookState>(find.byType(Notebook)).practiceLeaf, leaf);
+      expect(c.sentence, leaf == PracticeLeaf.scribble ? isNotNull : isNull);
+      await closeApp(tester, s);
+    }
+  });
+
+  group('the look', () {
+    testWidgets('comes back after a reload, and not after an hour', (tester) async {
+      ScribbleController.source = FileScribbles();
+      await open(tester, only: null);
+      String look() => jsonEncode(
+        c.layOut(compose.ScribblePage(const Size(500, 700), margin: 70, leastBox: 96))!.toJson(),
+      );
+      final id = c.sentence!.id, seed = c.seed, repo = s.repo;
+      await tester.pump(const Duration(seconds: 1));
+      final template = (s.profile.settings[ScribbleKeys.deck] as Map)['recentTemplates'][0];
+      final first = look();
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 1));
+      await open(tester, only: null, repo: repo, go: false);
+      c.reopen();
+      expect((c.sentence!.id, c.seed), (id, seed));
+      expect(look(), first);
+      expect((s.profile.settings[ScribbleKeys.deck] as Map)['recentTemplates'][0], template);
+      await closeApp(tester, s);
+    });
+
+    testWidgets('a turned box gives the grader upright ink', (tester) async {
+      ScribbleController.source = FileScribbles();
+      await open(tester, only: null, size: portrait);
+      var most = 0.0;
+      for (var i = 0; i < 25 && most < 2.5; i++) {
+        await toScribble(tester);
+        final t = tester.widget<Transform>(find.ancestor(of: find.byKey(const Key('slot-scribble')), matching: find.byType(Transform)).first);
+        most = math.atan2(t.transform.entry(1, 0), t.transform.entry(0, 0)).abs() * 180 / math.pi;
+      }
+      expect(most, greaterThan(2.4));
+      await writeInBox(tester, c);
+      final f = c.ink.frame!, ink = c.ink.inkStrokes.single.samples;
+      for (final (p, i) in [(ink.first, 0), (ink.last, 5)]) {
+        expect(p.x, closeTo(f.left + f.width * .5 + (i - 3) * f.height * .06, 0.5));
+        expect(p.y, closeTo(f.top + f.height * (.3 + i * .08), 0.5));
+      }
+      await closeApp(tester, s);
+    });
+  });
+
+  testWidgets('no frames while it lies there, written, wrong and right', (tester) async {
+    for (final size in [ipad, phone]) {
+      await open(tester, size: size, settings: {ScribbleKeys.next: 'off'});
+      await expectIdle(tester, 'a scribble');
+      await answer(tester, right: false);
+      await expectIdle(tester, 'a wrong scribble');
+      await tester.tap(find.byKey(const Key('ink-reset')));
+      await answer(tester);
+      await expectIdle(tester, 'a right scribble');
+      await closeApp(tester, s);
+    }
+  });
+
+  testWidgets('quick settings: next, hints and a topic', (tester) async {
+    ScribbleController.source = FileScribbles();
+    await open(tester, only: null);
+    tester.state<NotebookState>(find.byType(Notebook)).toggleQuickSettings(true);
+    await tester.pumpAndSettle();
+    final scroll = find.descendant(of: find.byKey(const Key('quick-settings-sheet')), matching: find.byType(Scrollable)).first;
+    Future<void> tap(String key) async {
+      await tester.scrollUntilVisible(find.byKey(Key(key)), 80, scrollable: scroll);
+      await tester.ensureVisible(find.byKey(Key(key)));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(Key(key)));
+      await tester.pumpAndSettle();
+    }
+
+    final ticks = s.profile.interests;
+    await tap('quick-next-scribble-off');
+    await tap('quick-scribble-hints-lots');
+    await tap('quick-about-more');
+    await tap('quick-topic-business');
+    expect((c.nextScribble, c.hints, c.topic), (NextScribble.off, ScribbleHints.lots, 'business'));
+    expect(find.byKey(const Key('quick-topic-business')), findsNothing);
+    expect(s.profile.interests, ticks);
+    await toScribble(tester);
+    expect(c.sentence!.topics, contains('business'));
+    await closeApp(tester, s);
+  });
+
+  test('settings name only the unchecked languages one learns', () {
+    final index = ScribbleIndex.parse(readScribbles('index.json'));
+    expect(scribbleNote(index, ['arab', 'latn-es', 'cyrl']), allOf(contains('Arabic'), isNot(contains('Hebrew'))));
+    expect(scribbleNote(index, ['latn-es']), isNull);
+    expect(scribbleNote(index, ['cyrl']), allOf(contains('English'), contains('Hebrew')));
+  });
+}

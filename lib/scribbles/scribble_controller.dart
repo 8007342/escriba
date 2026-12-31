@@ -1,0 +1,1014 @@
+// ignore_for_file: prefer_initializing_formals
+
+/// The scribble on the page: which one it is, what is written in its box, the
+/// check, what is recorded, and when the page turns (`nf-scribbles` D5 to D8,
+/// D13). The pages, the sticker and the quick settings read it.
+library;
+
+import 'dart:async';
+
+import 'package:clock/clock.dart' as pkg_clock;
+import 'package:flutter/foundation.dart';
+import 'package:flutter/painting.dart';
+import 'package:flutter/services.dart' show rootBundle;
+
+import '../app/adapters.dart';
+import '../app/demo_loader.dart';
+import '../app/hint_sequence.dart';
+import '../app/practice_controller.dart' show highlightView, toneFeedback;
+import '../app/reading_margin.dart';
+import '../app/rewards.dart';
+import '../app/script_info.dart';
+import '../app/services.dart';
+import '../app/view_models.dart';
+import '../audio/audio.dart' show adaptedSpeechRate;
+import '../audio/riffle_sound.dart';
+import '../content/content.dart' show Item, ScriptDirection;
+import '../grading/grading_core.dart';
+import '../ink/model.dart';
+import '../learning/learning.dart' as learning;
+import 'compose.dart';
+import 'deck.dart';
+import 'face.dart';
+import 'items.dart';
+import 'library.dart';
+import 'model.dart';
+import 'scribble_config.dart';
+import 'scribble_progress.dart';
+import 'spec.dart';
+
+/// Where the files come from.
+class ScribbleSource {
+  const ScribbleSource();
+
+  Future<ScribbleIndex> index() async => ScribbleIndex.parse(await rootBundle.loadString('$scribbleAssets/index.json'));
+  Future<ScribbleLibrary> library() => ScribbleLibrary.load();
+
+  /// Null: not arrived yet.
+  Future<List<ScribbleSentence>?> sentences(String lang) => ScribbleLibrary.loadSentences(lang);
+}
+
+/// The settings of Scribbles in `Profile.settings`.
+abstract final class ScribbleKeys {
+  static const deck = 'scribble.deck', done = 'scribble.done';
+  static const next = 'scribble.next', hints = 'scribble.hints', topic = 'scribble.topic';
+}
+
+/// Whether the page turns by itself, and how long after the reading.
+enum NextScribble {
+  off(null),
+  slow(Duration(milliseconds: 4000)),
+  fast(Duration(milliseconds: 1200));
+
+  const NextScribble(this.wait);
+  final Duration? wait;
+}
+
+enum ScribbleHints { off, few, lots }
+
+/// How far the scribble is.
+enum ScribblePhase { writing, wrong, right }
+
+/// What is written in the gap: [text] in [style], of the hand [hand] (null:
+/// the script's first).
+class _Writing {
+  const _Writing(this.text, this.style, this.hand);
+
+  final String text;
+  final ScriptStyle style;
+  final String? hand;
+}
+
+/// A scribble answered right, for the postcard of `nf-share-scribble`:
+/// `compose` with the same sentence, [seed] and [template] gives its look on
+/// another paper, and [strokes] stand in its box as they stood in [frame].
+@immutable
+class ScribbleAnswer {
+  const ScribbleAnswer({
+    required this.sentence,
+    required this.seed,
+    required this.template,
+    required this.strokes,
+    required this.frame,
+    required this.level,
+  });
+
+  final ScribbleSentence sentence;
+  final int seed;
+  final String template;
+
+  /// Upright, in the coordinates of [frame].
+  final List<InkStroke> strokes;
+  final LessonFrame frame;
+  final RewardLevel level;
+}
+
+class ScribbleController extends ChangeNotifier implements WritingBoxView {
+  /// [planner]: the session under way, told of every item that changes.
+  /// [card]: the box of the practice card, which knows whether a pen is used.
+  /// [confusables] and [competitors]: the letters one may be taken for.
+  ScribbleController(
+    this.s, {
+    required learning.SessionPlanner? Function() planner,
+    required InkController card,
+    required List<String> Function(Item item, String? hand) confusables,
+    required List<String> Function(String track, Item item) competitors,
+  }) : _planner = planner,
+       _card = card,
+       _confusables = confusables,
+       _competitors = competitors {
+    ink.onEvent = _inkEvent;
+    hint
+      ..onHelp = () {
+        _detector.helpShown();
+        _wake();
+        notifyListeners();
+      }
+      ..setShown(false);
+    s.addListener(_servicesChanged);
+  }
+
+  /// Tests give their own.
+  static ScribbleSource source = const ScribbleSource();
+
+  final AppServices s;
+  final learning.SessionPlanner? Function() _planner;
+  final InkController _card;
+  final List<String> Function(Item item, String? hand) _confusables;
+  final List<String> Function(String track, Item item) _competitors;
+
+  late final Rewards _rewards = Rewards(s);
+  late final _scheduler = learning.ReviewScheduler(config: _planner()?.config ?? const learning.PacingConfig());
+
+  @override
+  final HintSequence hint = HintSequence();
+  final InkController ink = InkController();
+  late final CompletionDetector _detector = CompletionDetector(clock: pkg_clock.clock.now);
+  Timer? _check;
+
+  // ------------------------------------------------------------- the files
+
+  ScribbleIndex? index;
+  ScribbleLibrary? library;
+  final Map<String, List<ScribbleSentence>> _sentences = {};
+  Future<void>? _loading;
+  bool _disposed = false;
+
+  /// The languages learned that have scribbles, as in [index].
+  List<String> get languages => [for (final t in s.targets) ?index?.ofTrack(t)];
+
+  /// There is a sticker, and a page behind it.
+  bool get offered => languages.isNotEmpty;
+
+  /// The files are not here, and nothing is on its way.
+  bool get missing => offered && sentence == null && _asked && _loading == null;
+  bool _asked = false;
+
+  /// Asks which languages have scribbles: enough for the sticker.
+  Future<void> loadIndex() async {
+    if (index != null) return;
+    try {
+      index = await source.index();
+    } catch (_) {
+      return;
+    }
+    if (_disposed) return;
+    notifyListeners();
+    // The notebook opens on a scribble: it is there when the cover is.
+    if (_opened || _here) unawaited(load());
+  }
+
+  /// Fetches what is missing: the sentences of every language learned too, so
+  /// that they are there without a network.
+  Future<void> load() => _loading ??= _load().whenComplete(() {
+    _loading = null;
+    _asked = true;
+    if (_disposed) return;
+    if (_here && sentence == null && _deckNow != null) reopen();
+    notifyListeners();
+  });
+
+  Future<void> _load() async {
+    try {
+      index ??= await source.index();
+      for (var tried = <String>{}; ;) {
+        final lang = languages.where((l) => !_sentences.containsKey(l) && tried.add(l)).firstOrNull;
+        if (lang == null) break;
+        final l = await source.sentences(lang);
+        if (l != null) _sentences[lang] = l;
+      }
+      if (offered) library ??= await source.library();
+    } catch (_) {
+      // Not here yet: the next tap asks again.
+    }
+  }
+
+  void _servicesChanged() {
+    _detector
+      ..auto = s.autoCheck
+      ..pace = s.checkPace;
+    if (_touch != s.touchWriting) {
+      _touch = s.touchWriting;
+      ink.allowTouch = s.touchWriting;
+    }
+    if (_opened && _loading == null && languages.any((l) => !_sentences.containsKey(l))) unawaited(load());
+    notifyListeners();
+  }
+
+  late bool _touch = s.touchWriting;
+
+  // ----------------------------------------------------------- the settings
+
+  T _choice<T extends Enum>(List<T> of, String key, T or) => of.asNameMap()[s.profile.settings[key]] ?? or;
+
+  NextScribble get nextScribble => _choice(NextScribble.values, ScribbleKeys.next, NextScribble.slow);
+  set nextScribble(NextScribble v) {
+    unawaited(s.setSetting(ScribbleKeys.next, v.name));
+    holdTurn();
+  }
+
+  ScribbleHints get hints => _choice(ScribbleHints.values, ScribbleKeys.hints, ScribbleHints.few);
+  set hints(ScribbleHints v) => unawaited(s.setSetting(ScribbleKeys.hints, v.name));
+
+  /// The topic picked for Scribbles alone (null: the learner's topics).
+  String? get topic {
+    final t = s.profile.settings[ScribbleKeys.topic];
+    return t is String && topics.any((x) => x.$1 == t) ? t : null;
+  }
+
+  set topic(String? v) => unawaited(s.setSetting(ScribbleKeys.topic, v));
+
+  /// The topics to pick from: id and name.
+  List<(String, String)> get topics {
+    final some = index?.topicsFor(languages).toSet() ?? const <String>{};
+    return [
+      for (final d in s.catalog.domains?.domains ?? const [])
+        if (some.contains(d.id)) (d.id, s.nameOf(d.name, d.id).toLowerCase()),
+    ];
+  }
+
+  // ------------------------------------------------------------ which one
+
+  ScribbleSentence? sentence;
+  int seed = 0;
+  ScribbleDeck? _deck;
+  String? _deckOf;
+  ScribbleSpec? _spec;
+  String? _template;
+
+  /// The look is made anew when the paper changes.
+  ScribblePage? _page;
+
+  /// The deck for today's languages, topics and files (null: no files yet).
+  ScribbleDeck? get _deckNow {
+    final here = {for (final l in languages) l: ?_sentences[l]};
+    if (here.isEmpty || library == null) return null;
+    final p = s.profile;
+    final of = '${here.keys}|${p.interests}|$topic';
+    if (_deck != null && _deckOf == of) return _deck;
+    _deckOf = of;
+    final now = s.clock();
+    return _deck = ScribbleDeck(
+      languages: here,
+      ticked: p.interests.toSet(),
+      picked: topic,
+      levels: {for (final l in here.keys) l: scribbleLevel(_acquired(index!.languages[l]!.track))},
+      deck: p.settings[ScribbleKeys.deck],
+      done: p.settings[ScribbleKeys.done],
+      newSeed: now.microsecondsSinceEpoch & 0xFFFFFFFF,
+    );
+  }
+
+  int _acquired(String track) => [
+    for (final i in [...s.itemsFor(track), for (final w in s.wordsFor(track)) w.item])
+      if (s.states[i.stateKey]?.state.isAcquiredOrBetter ?? false) i,
+  ].length;
+
+  /// Another one. Nothing is recorded of the one before, unless it was right.
+  void next() => _show((deck, now) => deck.next(now));
+
+  /// The app opens on a scribble: the last one, if that was a moment ago.
+  void reopen() => _show((deck, now) => deck.reopen(now));
+
+  void _show(ScribbleSentence? Function(ScribbleDeck deck, DateTime now) pick) {
+    _clear();
+    final deck = _deckNow;
+    if (deck == null) {
+      sentence = null;
+      unawaited(load());
+      notifyListeners();
+      return;
+    }
+    final before = deck.seed, now = s.clock();
+    final x = pick(deck, now);
+    // The same showing again looks the same.
+    _template = deck.seed == before ? deck.recentTemplates.firstOrNull : null;
+    sentence = x;
+    seed = deck.seed;
+    if (x != null) _begin(x, now);
+    _keepDeck();
+    notifyListeners();
+  }
+
+  void _keepDeck() {
+    final deck = _deck;
+    if (deck != null) unawaited(s.setSetting(ScribbleKeys.deck, deck.deckJson));
+  }
+
+  /// The page of the scribble as it is laid out on [page]. The same paper
+  /// gives the same page; what is written stays while the paper changes only a
+  /// little (a browser bar that comes and goes).
+  ScribbleSpec? layOut(ScribblePage page) {
+    final x = sentence, lib = library, old = _spec, last = _page;
+    if (x == null || lib == null) return null;
+    if (old != null && last != null) {
+      final written = ink.strokes.isNotEmpty;
+      bool near(double a, double b) => (a - b).abs() <= (written ? b * 0.08 : 0.01);
+      if (last.leftHanded == page.leftHanded &&
+          near(page.size.width, last.size.width) &&
+          near(page.size.height, last.size.height)) {
+        return old;
+      }
+      // Other paper, another box: what was written lay in the old one.
+      if (written) scheduleMicrotask(_phase == ScribblePhase.right ? () {} : erase);
+    }
+    final known = _template;
+    final spec = compose(
+      x,
+      lib,
+      page,
+      seed,
+      face: ScribbleFace.of(x.lang, family: family),
+      recent: _deck?.recentTemplates ?? const [],
+      template: known,
+    );
+    if (known == null) {
+      _template = spec.template;
+      _deck?.showed(spec.template);
+      scheduleMicrotask(_disposed ? () {} : _keepDeck);
+    }
+    _page = page;
+    return _spec = spec;
+  }
+
+  // ----------------------------------------------------------- what is asked
+
+  late String track;
+
+  /// The key of the item asked for (null: nothing the app teaches), and the
+  /// item.
+  String? itemKey;
+  learning.LearningItem? _item;
+
+  /// What stands in the gap when it is right; a letter inside an Arabic word
+  /// has its joined shape there.
+  late _Writing _writing;
+  ({String text, ScriptStyle style, String? hand}) get writing =>
+      (text: _writing.text, style: _writing.style, hand: _writing.hand);
+
+  /// The font of the whole sentence: a second hand's own (null: the
+  /// notebook's handwriting).
+  String? get family => _writing.hand == null ? null : _writing.style.fontFamily;
+
+  /// The other ways of writing it that are right too: the letter as it stands
+  /// alone, and the script's other hand.
+  List<_Writing> _also = const [];
+
+  @override
+  StrokeDemoView? demo;
+  RefGlyph? _judged;
+
+  ScriptInfo get info => ScriptInfo.of(track);
+
+  /// One character, judged as a letter.
+  Item? get _glyph => _item == null || _item!.isWord ? null : s.catalog.item(_item!.id);
+  bool get isSingle => sentence!.isLetter || sentence!.answer.runes.length == 1;
+  bool get square => info.cjk;
+  TextDirection get direction =>
+      s.catalog.trackOrScript(track)?.direction == ScriptDirection.rtl ? TextDirection.rtl : TextDirection.ltr;
+
+  void _begin(ScribbleSentence x, DateTime now) {
+    track = index!.languages[x.lang]!.track;
+    final items = {
+      for (final w in s.wordsFor(track)) w.item.stateKey: w.item,
+      for (final i in s.itemsFor(track)) i.stateKey: i,
+    };
+    itemKey = scribbleItemKey(x, track, items.containsKey);
+    _item = items[itemKey];
+    final second = info.secondHand;
+    final open = second != null && (_planner()?.handOpen(track) ?? false);
+    final practised = open && s.handChoice(track) == HandChoice.mostly && _knowsHand(second.id) ? second.id : null;
+    final text = _joined(x);
+    _Writing by(String? hand, String text) => _Writing(text, s.modelStyle(track, hand: hand), hand);
+    _writing = by(practised, text);
+    _also = [
+      if (text != x.answer) by(practised, x.answer),
+      if (open) by(practised == null ? second.id : null, x.answer),
+    ];
+    _misses = 0;
+    _corrected = false;
+    _phase = ScribblePhase.writing;
+    hint
+      ..start(_hintInputs(x))
+      ..setShown(_shown);
+    _rewards.cardShown();
+    _configure();
+    ink
+      ..allowTouch = s.touchWriting && _card.allowTouch
+      ..onFirstPen = _pen
+      ..startAttempt(presentedAt: now);
+    _loadDemo(x);
+  }
+
+  void _pen() {
+    if (ink.activeStroke?.kind == InkPointerKind.touch) ink.cancelStroke();
+    _card.notePen();
+  }
+
+  /// The learner has written it in the hand [id] before.
+  bool _knowsHand(String id) {
+    final item = _item;
+    if (item == null) return false;
+    return (item.isWord ? item.components : [item.stateKey]).every((k) => s.states.containsKey('$k@$id'));
+  }
+
+  static String _joined(ScribbleSentence x) {
+    if (!x.isLetter || x.lang != 'ar') return x.answer;
+    final [before, after] = x.text.split('{}');
+    final (a, b) = arabicJoins(before, x.answer, after);
+    return '${a == before ? '' : '\u200D'}${x.answer}${b == after ? '' : '\u200D'}';
+  }
+
+  learning.ItemState? get _state => itemKey == null ? null : s.states[_storeKey(_writing.hand)];
+
+  /// A letter in a second hand has its own record.
+  String _storeKey(String? hand) => hand == null || _item!.isWord ? itemKey! : '$itemKey@$hand';
+
+  HintInputs _hintInputs(ScribbleSentence x) {
+    final st = _state;
+    final tries = [
+      for (final r in st?.recent ?? const <learning.AttemptRecord>[])
+        if (r.level == learning.Assistance.recall) r.legible,
+    ];
+    return HintInputs(
+      state: st?.state ?? learning.MasteryState.newItem,
+      strokes: _item?.strokeCount ?? 2 * x.answer.runes.length,
+      characters: x.isLetter ? 1 : x.answer.runes.length,
+      known: tries.isEmpty ? 0.5 : tries.where((l) => l).length / tries.length,
+      fullShown: st?.fullShown ?? 0,
+      patience: s.handReader.patience,
+      rtl: direction == TextDirection.rtl,
+      square: square,
+      byItself: true,
+    );
+  }
+
+  void _loadDemo(ScribbleSentence x) {
+    final item = _item;
+    // The strokes are of the letter as it stands alone.
+    if (item == null || _writing.text != x.answer) return;
+    unawaited(
+      loadDemo(
+        s,
+        learning.Card(itemId: item.id, script: track, assistance: learning.Assistance.recall, isNew: false, isReview: false, hand: _writing.hand),
+        item: _glyph,
+        word: item.isWord ? s.wordEntry(item.id) : null,
+        isCurrent: () => !_disposed && identical(sentence, x),
+        show: (d, {judged}) {
+          if (d.glyph != _writing.text) return;
+          demo = d;
+          if (judged != null) _judged = judged;
+          hint.strokesReady();
+          notifyListeners();
+        },
+      ),
+    );
+  }
+
+  // --------------------------------------------------------------- the state
+
+  ScribblePhase _phase = ScribblePhase.writing;
+  ScribblePhase get phase => _phase;
+  bool _busy = false;
+  bool get busy => _busy;
+
+  AttemptFeedbackView? feedback;
+
+  @override
+  RewardView? reward;
+
+  /// Never lit here: a scribble is outside the round's heat.
+  @override
+  bool get fire => false;
+
+  /// The one just answered right (null: not yet).
+  ScribbleAnswer? answer;
+
+  /// Wrong answers checked so far, and whether the model was shown for one.
+  int _misses = 0;
+  bool _corrected = false;
+
+  /// The verdict is shown; recording waits for the grace window.
+  VoidCallback? _record;
+
+  /// It is the page now open, and nothing lies over it.
+  bool _here = false, _shown = false;
+  bool _open = false, _opened = false, _covered = false;
+
+  /// The notebook lies on this page ([here]), and it can be seen ([open]).
+  /// Leaving it for another page leaves the scribble for good.
+  void setShown({required bool open, required bool here}) {
+    if (_disposed) return;
+    if (open && !_opened) {
+      _opened = true;
+      // Once the notebook lies open, not while it opens.
+      scheduleMicrotask(() => _disposed ? null : unawaited(load()));
+    }
+    _open = open;
+    final left = _here && !here, came = here && !_here;
+    _here = here;
+    if (!_showing() && !left && !came) return;
+    if (left) {
+      _settle();
+      s.speechScheduler.cancel();
+      _left = true;
+    }
+    // The notebook says so while it builds.
+    if (came) {
+      scheduleMicrotask(() {
+        if (!_disposed && _here && sentence == null) reopen();
+        if (!_disposed && _here && _left) next();
+      });
+    }
+  }
+
+  bool _left = false;
+
+  /// Pages run past over it: the box waits with its help until they lie.
+  set covered(bool v) {
+    if (_disposed) return;
+    _covered = v;
+    _showing();
+  }
+
+  /// Tells the box whether it can be seen; false: as before.
+  bool _showing() {
+    final shown = _open && _here && !_covered;
+    if (shown == _shown) return false;
+    _shown = shown;
+    hint.setShown(shown);
+    if (!shown) holdTurn();
+    _wake();
+    return true;
+  }
+
+  /// Stores a verdict that still waited for its grace.
+  void _settle() {
+    _detector.markRecorded();
+    final r = _record;
+    _record = null;
+    r?.call();
+  }
+
+  void _clear() {
+    if (_record != null) _settle();
+    holdTurn();
+    _check?.cancel();
+    _check = null;
+    _seq++;
+    _detector.reset();
+    hint.stop();
+    s.speechScheduler.cancel();
+    feedback = null;
+    reward = null;
+    answer = null;
+    demo = null;
+    _judged = null;
+    _spec = null;
+    _page = null;
+    _left = false;
+    _busy = false;
+    _held = false;
+  }
+
+  @override
+  void dispose() {
+    if (_disposed) return;
+    if (_record != null) _settle();
+    _disposed = true;
+    _check?.cancel();
+    _turn?.cancel();
+    s.removeListener(_servicesChanged);
+    ink
+      ..onEvent = null
+      ..dispose();
+    hint.dispose();
+    super.dispose();
+  }
+
+  // ---------------------------------------------------------------- the pen
+
+  void _configure() => _detector
+    ..reset()
+    ..auto = s.autoCheck
+    ..pace = s.checkPace
+    ..tier = isSingle ? CompletionTier.glyph : CompletionTier.word
+    ..gap = s.gapEstimator(track, GapGroup.memory).estimate;
+
+  int _seq = 0;
+
+  void _inkEvent(InkEvent e) {
+    if (sentence == null) return;
+    switch (e) {
+      case InkEvent.penDown:
+        holdTurn();
+        s.speechScheduler
+          ..unlockFromGesture()
+          ..cancel();
+        final f = ink.frame, at = ink.activeStroke?.samples.firstOrNull;
+        s.noteInput(ink.activeStroke?.kind == InkPointerKind.touch ? InputClass.coarse : InputClass.fine);
+        if (_detector.phase == CheckPhase.recorded) {
+          // More ink on a right answer changes nothing; on a wrong one it is
+          // the next try.
+          if (_phase == ScribblePhase.right) return;
+          _writeOn();
+        }
+        hint.penDown(f == null || at == null ? null : Offset((at.x - f.left) / f.width, (at.y - f.top) / f.height));
+        final a = _detector.penDown();
+        unawaited(s.addGaps(track, GapGroup.memory, _detector.takeGaps()));
+        if (a != null) _handle(a);
+        _wake();
+      case InkEvent.penUp || InkEvent.cancel:
+        s.speechScheduler.unlockFromGesture();
+        if (_detector.phase == CheckPhase.recorded) return;
+        unawaited(_estimate(pkg_clock.clock.now()));
+      case InkEvent.hover:
+        final held = _detector.held;
+        _detector.hover();
+        if (_detector.held != held) {
+          _wake();
+          notifyListeners();
+        }
+      case InkEvent.undo || InkEvent.clear:
+        break;
+    }
+  }
+
+  /// The verdict goes, the ink stays.
+  void _writeOn() {
+    _configure();
+    _phase = ScribblePhase.writing;
+    feedback = null;
+    reward = null;
+    answer = null;
+    ink.unread = const {};
+    notifyListeners();
+  }
+
+  /// The eraser: an empty box, and the help begins again.
+  void erase() {
+    if (_disposed || sentence == null || _busy || _phase == ScribblePhase.right) return;
+    if (_record != null) _settle();
+    _seq++;
+    _writeOn();
+    hint.restart();
+    ink.startAttempt(presentedAt: s.clock());
+    _wake();
+  }
+
+  bool get canErase => !_busy && _phase != ScribblePhase.right;
+
+  LessonFrame get _frame => ink.frame ?? LessonFrame.fitted(ink.surfaceWidth, ink.surfaceHeight);
+
+  Future<void> _estimate(DateTime at) async {
+    final n = ++_seq, frame = _frame, w = _writing, glyph = _glyph;
+    final strokes = gradingStrokes(readInk(ink.inkStrokes, frame));
+    final style = TextStyle(fontFamily: w.style.fontFamily, fontSize: frame.unit);
+    CompletionEstimate est;
+    try {
+      est = strokes.isEmpty
+          ? CompletionEstimate.empty
+          : glyph == null || w.text != glyph.glyph
+          ? await s.estimateWord(
+              strokes: strokes,
+              frame: gradingFrame(frame),
+              word: w.text,
+              style: style,
+              styleKey: w.style.id,
+              script: info.gradingKey,
+              track: track,
+            )
+          : await s.estimate(
+              strokes: strokes,
+              frame: gradingFrame(frame),
+              glyph: glyph.glyph,
+              style: style,
+              confusables: _confusables(glyph, w.hand),
+              styleKey: w.style.id,
+              script: info.gradingKey,
+              reference: _judged,
+            );
+    } catch (_) {
+      // The check is then left to the tick or the stall.
+      est = const CompletionEstimate(Completeness.plausible);
+    }
+    if (n != _seq || _disposed || ink.activeStroke != null) return;
+    _detector.penUp(est, at: at);
+    // Unfinished writing gets the next help, and is not judged before.
+    if (est.completeness == Completeness.incomplete) {
+      if (hint.penRest()) _detector.awaitHelp();
+    } else if (est.completeness != Completeness.complete && _detector.nextWake == null) {
+      hint.penRest();
+    }
+    _wake();
+    notifyListeners();
+  }
+
+  void _wake() {
+    _check?.cancel();
+    _check = null;
+    if (!_shown || _disposed) return;
+    final w = _detector.nextWake;
+    if (w == null) return;
+    _check = Timer(w, () {
+      final a = _detector.tick();
+      if (a != null) _handle(a);
+      _wake();
+      notifyListeners();
+    });
+  }
+
+  void _handle(CheckAction a) {
+    switch (a) {
+      case CommitAction():
+        unawaited(_commit(a));
+      case RecordAction():
+        final r = _record;
+        _record = null;
+        r?.call();
+      case ReopenAction() || RetryAction():
+        // Within the grace: the verdict goes, nothing is recorded.
+        _record = null;
+        _phase = ScribblePhase.writing;
+        feedback = null;
+        reward = null;
+        answer = null;
+        ink.unread = const {};
+    }
+    notifyListeners();
+  }
+
+  /// A pending automatic check (null: none).
+  AutoCheckView? get autoCheck {
+    final since = _detector.pendingSince, until = _detector.deadline;
+    if (_detector.phase != CheckPhase.pending || since == null || until == null) return null;
+    return AutoCheckView(since: since, wait: until.difference(since), held: _detector.held);
+  }
+
+  // --------------------------------------------------------------- the check
+
+  /// The tick: check now (null: nothing to check).
+  VoidCallback? get check => _busy || feedback != null || ink.inkStrokes.isEmpty ? null : () => unawaited(_checkNow());
+
+  Future<void> _checkNow() async {
+    if (_detector.phase == CheckPhase.empty) _detector.penDown();
+    final a = _detector.checkNow();
+    _wake();
+    if (a != null) await _commit(a);
+  }
+
+  Future<Assessment> _grade(_Writing w, List<GradingStroke> strokes, LessonFrame frame) {
+    final glyph = _glyph;
+    final style = TextStyle(fontFamily: w.style.fontFamily, fontSize: frame.unit);
+    return glyph == null || w.text != glyph.glyph
+        ? s.gradeWord(
+            strokes: strokes,
+            frame: gradingFrame(frame),
+            word: w.text,
+            style: style,
+            styleKey: w.style.id,
+            script: StyleProfile.defaultFor(info.gradingKey).script,
+            track: track,
+          )
+        : s.grade(
+            strokes: strokes,
+            frame: gradingFrame(frame),
+            glyph: glyph.glyph,
+            style: style,
+            confusables: _confusables(glyph, w.hand),
+            competitors: _competitors(track, glyph),
+            styleKey: w.style.id,
+            profile: StyleProfile.forStyle(w.style.id, info.gradingKey),
+            reference: w.hand == _writing.hand ? _judged : null,
+          );
+  }
+
+  Future<void> _commit(CommitAction commit) async {
+    final x = sentence;
+    if (x == null) return;
+    final frame = _frame;
+    final read = readInk(ink.inkStrokes, frame);
+    if (read.isEmpty) return;
+    // After a correction the model has been seen.
+    final reached = _corrected && hint.reached.index < HintStep.full.index ? HintStep.full : hint.reached;
+    unawaited(hint.finish());
+    _busy = true;
+    notifyListeners();
+    final strokes = gradingStrokes(read);
+    var w = _writing;
+    Assessment a;
+    try {
+      a = await _grade(w, strokes, frame);
+      for (final other in a.legible ? const <_Writing>[] : _also) {
+        final b = await _grade(other, strokes, frame);
+        if (!b.legible) continue;
+        a = b;
+        w = other;
+        break;
+      }
+    } finally {
+      _busy = false;
+    }
+    if (_disposed || !identical(x, sentence)) return;
+    if (_detector.phase != CheckPhase.committed && _detector.phase != CheckPhase.recorded) {
+      // Written on while it was judged.
+      notifyListeners();
+      return;
+    }
+    final before = itemKey == null ? null : s.states[_storeKey(w.hand)];
+    final facts = AttemptFacts(
+      assessment: a,
+      script: track,
+      itemKey: itemKey ?? '',
+      text: x.answer,
+      isWord: !isSingle,
+      square: square,
+      strokes: read.length,
+      firstTry: _misses == 0,
+      reached: reached,
+      recall: true,
+      state: before?.state ?? learning.MasteryState.newItem,
+      met: before?.met ?? false,
+      bestBeauty: before?.bestBeauty,
+      hand: w.hand,
+      unfinished: commit.unfinished,
+    );
+    _phase = a.legible ? ScribblePhase.right : ScribblePhase.wrong;
+    _held = false;
+    ink.unread = read.length == ink.inkStrokes.length ? const {} : ink.inkStrokes.toSet().difference(read.toSet());
+    feedback = toneFeedback(
+      legible: a.legible,
+      keys: [
+        for (final k in a.feedbackKeys)
+          if (s.calligraphyFeedback || !k.startsWith('grading.quality.')) k,
+      ],
+      confusedWith: a.confusedWith,
+      unfinished: commit.unfinished,
+      facts: facts,
+    ).withHighlight(highlightView(a, strokes, w.text));
+    reward = _rewards.decide(facts);
+    final spec = _spec;
+    if (a.legible) {
+      answer = ScribbleAnswer(
+        sentence: x,
+        seed: seed,
+        template: spec?.template ?? '',
+        strokes: [for (final k in read) k.copy()],
+        frame: frame,
+        level: reward?.level ?? RewardLevel.pass,
+      );
+    }
+    _record = _recorder(x, a, w, facts, reward, read, frame);
+    if (commit.grace == null) _settle();
+    if (a.legible) unawaited(_read(x));
+    notifyListeners();
+  }
+
+  /// Stores the attempt, and what a right one changes. Taken down now, done
+  /// when the grace is over.
+  VoidCallback _recorder(
+    ScribbleSentence x,
+    Assessment a,
+    _Writing w,
+    AttemptFacts facts,
+    RewardView? shown,
+    List<InkStroke> read,
+    LessonFrame frame,
+  ) {
+    final now = s.clock();
+    final planner = _planner(), item = _item;
+    final key = itemKey == null ? null : _storeKey(w.hand);
+    final snapshot = ink.toAttempt(
+      id: '${planner?.sessionId}-scribble-${now.microsecondsSinceEpoch}',
+      itemId: key ?? 'scribble.${x.id}',
+      script: track,
+      styleId: w.style.id,
+      assistance: learning.Assistance.recall,
+      frame: frame,
+    );
+    final kin = computeKinematics(gradingStrokes(read));
+    final duration = writingTime(read);
+    final meta = <String, Object?>{
+      'session': ?planner?.sessionId,
+      'durationMs': duration.inMilliseconds,
+      'assessment': a.toJson(),
+      'retry': !facts.firstTry,
+      'help': facts.reached.name,
+      'hand': ?w.hand,
+      'scribble': {'id': x.id, 'seed': seed, 'template': ?_template},
+    };
+    return () {
+      if (!a.legible) {
+        _misses++;
+        _corrected = true;
+      } else {
+        _deck?.answered(x);
+        if (_deck case final deck?) unawaited(s.setSetting(ScribbleKeys.done, deck.doneJson));
+        _rewards.recorded(facts, shown, hot: false);
+        meta.addAll(_rewards.metaOf(shown));
+        if (key != null && item != null && planner != null) {
+          final st = afterScribble(
+            s.states[key],
+            key: key,
+            item: item,
+            reached: facts.reached,
+            planner: planner,
+            scheduler: _scheduler,
+            hand: w.hand,
+            beauty: a.quality?.beauty,
+            attempt: (level, {required hinted, required scheduled}) => attemptOutcome(
+              a,
+              itemId: item.id,
+              script: track,
+              level: level,
+              duration: duration,
+              at: now,
+              rhythmVariance: kin.rhythmVariance,
+              smoothness: kin.smoothness,
+              hinted: hinted,
+              scheduled: scheduled,
+            ),
+          );
+          planner.adopt(st);
+          unawaited(s.saveState(st));
+        }
+      }
+      unawaited(s.addAttempt(storedAttempt(snapshot, itemId: snapshot.itemId, extraMeta: meta)));
+    };
+  }
+
+  // ---------------------------------------------------------- right: onwards
+
+  late final RiffleSound _riffle = RiffleSound(s.speech);
+
+  /// The pages run past. [gesture]: a tap brought it.
+  void playRiffle(RiffleTiming timing, {required bool gesture}) {
+    if (gesture) s.speechScheduler.unlockFromGesture();
+    _riffle.play(timing, muted: s.ttsMuted, gesture: gesture);
+  }
+
+  Timer? _turn;
+
+  /// Turns the page; set by who lies over the pages. [asked]: by a tap.
+  void Function({required bool asked})? onTurn;
+
+  /// Reads the sentence aloud, then waits for the page to turn.
+  Future<void> _read(ScribbleSentence x) async {
+    final spoken = answer;
+    final since = pkg_clock.clock.now();
+    if (!s.ttsMuted && s.hasVoice(track)) {
+      try {
+        await s.speechScheduler.speakText(
+          text: x.full.replaceAll('\n', ' '),
+          locale: s.ttsLocaleFor(track),
+          fallbackLocales: s.ttsFallbacksFor(track),
+          rate: adaptedSpeechRate(preset: SpeechRateOption.values.asNameMap()[s.speechRate] ?? SpeechRateOption.normal),
+        );
+      } catch (_) {
+        // No voice: on without it.
+      }
+    }
+    final wait = nextScribble.wait;
+    if (_disposed || wait == null || !_shown || !identical(spoken, answer) || spoken == null || _held) return;
+    // The shine is seen to its end, and a "woah!" can be shared.
+    final passed = pkg_clock.clock.now().difference(since);
+    var rest = wait;
+    for (final least in [reward?.hold ?? Duration.zero, if (spoken.level == RewardLevel.woah) ScribbleConfig.woahStays]) {
+      if (least - passed > rest) rest = least - passed;
+    }
+    _turn?.cancel();
+    _turn = Timer(rest, () => onTurn?.call(asked: false));
+  }
+
+  bool _held = false;
+
+  /// The page stays until the learner turns it: a hand is on it.
+  void holdTurn() {
+    _turn?.cancel();
+    _turn = null;
+    _held = _phase == ScribblePhase.right && answer != null;
+  }
+
+  @visibleForTesting
+  bool get turnsByItself => _turn != null;
+}

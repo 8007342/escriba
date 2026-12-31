@@ -18,18 +18,20 @@ import 'paper_painter.dart';
 class PageRiffle extends StatefulWidget {
   /// [page]: the right page of a spread, or the only page. [left]: the left
   /// page of a spread. [leaving]: the page that lay there, on the first leaf.
+  /// [leavingLeft]: what lay on the left, until the first leaf lands on it.
   const PageRiffle({
     super.key,
     required this.page,
     this.left,
     this.leaving,
+    this.leavingLeft,
     this.timing,
     required this.onDone,
   });
 
   final Rect page;
   final Rect? left;
-  final Widget? leaving;
+  final Widget? leaving, leavingLeft;
   final RiffleTiming? timing;
   final VoidCallback onDone;
 
@@ -91,7 +93,7 @@ class _PageRiffleState extends State<PageRiffle> with SingleTickerProviderStateM
 
   @override
   Widget build(BuildContext context) {
-    final leaving = widget.leaving;
+    final leaving = widget.leaving, leavingLeft = widget.left == null ? null : widget.leavingLeft;
     return AbsorbPointer(
       child: Stack(
         clipBehavior: Clip.none,
@@ -99,12 +101,22 @@ class _PageRiffleState extends State<PageRiffle> with SingleTickerProviderStateM
           // Takes the taps, over the whole notebook.
           const Positioned.fill(child: ColoredBox(color: Color(0x00000000))),
           if (_still) ...[
-            if (leaving != null)
-              Positioned.fromRect(
-                rect: widget.page,
-                child: FadeTransition(opacity: ReverseAnimation(_run), child: RepaintBoundary(child: leaving)),
-              ),
+            for (final (rect, old) in [(widget.page, leaving), (widget.left, leavingLeft)])
+              if (old != null)
+                Positioned.fromRect(
+                  rect: rect!,
+                  child: FadeTransition(opacity: ReverseAnimation(_run), child: RepaintBoundary(child: old)),
+                ),
           ] else ...[
+            if (leavingLeft != null)
+              Positioned.fromRect(
+                rect: widget.left!,
+                child: AnimatedBuilder(
+                  animation: _run,
+                  child: RepaintBoundary(child: leavingLeft),
+                  builder: (context, child) => Visibility(visible: _angle(_timing, 0, _run.value) < math.pi, child: child!),
+                ),
+              ),
             Positioned.fill(
               child: RepaintBoundary(
                 child: CustomPaint(

@@ -93,7 +93,7 @@ ShareScribble(
     template: answer.template,
     strokes: answer.strokes,
     frame: answer.frame,
-    font: c.writing.style.fontFamily,
+    font: c.family,
     brush: pen.brushOn(unit: answer.frame.unit, nibWidth: c.writing.style.nibWidth, nibAngle: c.writing.style.nibAngle),
   ),
   library: c.library!,

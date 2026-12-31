@@ -20,8 +20,8 @@ List<ScribbleSentence> loadShippedSentences(String lang) => parseSentences(readS
 
 /// The pages a scribble is laid out on, with what the app keeps for itself.
 ScribblePage testPage(String name, {bool left = false}) => switch (name) {
-  'ipad' => ScribblePage(const Size(524, 748), margin: 74, leastBox: 96, leftHanded: left, rail: const Size(40, 96), keepOut: const [Rect.fromLTWH(460, 684, 64, 64)]),
-  'portrait' => ScribblePage(const Size(730, 990), margin: 80, leastBox: 96, leftHanded: left, rail: const Size(40, 96), keepOut: const [Rect.fromLTWH(666, 926, 64, 64)]),
-  'phone' => ScribblePage(const Size(337, 580), margin: 40, leastBox: 96, leftHanded: left, rail: const Size(40, 96), keepOut: const [Rect.fromLTWH(281, 524, 56, 56)]),
+  'ipad' => ScribblePage(const Size(524, 748), margin: 74, leastBox: 96, leftHanded: left, rail: const Size(44, 132), keepOut: const [Rect.fromLTWH(416, 684, 108, 64)]),
+  'portrait' => ScribblePage(const Size(730, 990), margin: 80, leastBox: 96, leftHanded: left, rail: const Size(44, 132), keepOut: const [Rect.fromLTWH(622, 926, 108, 64)]),
+  'phone' => ScribblePage(const Size(337, 580), margin: 40, leastBox: 96, leftHanded: left, rail: const Size(44, 132), keepOut: const [Rect.fromLTWH(237, 524, 100, 56)]),
   _ => const ScribblePage(Size(1080, 1350), margin: 90, keepOut: [Rect.fromLTWH(0, 1190, 1080, 160)]),
 };

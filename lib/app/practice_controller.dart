@@ -17,6 +17,7 @@ import '../content/model.dart' as content;
 import '../grading/grading_core.dart';
 import '../ink/model.dart';
 import '../learning/learning.dart' as learning;
+import '../scribbles/scribble_controller.dart';
 import 'adapters.dart';
 import 'arabic_joining.dart';
 import 'demo_loader.dart';
@@ -252,9 +253,14 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   @override
   bool get fire => _rewards.fire;
 
-  /// Stub: `nf-scribbles` calls [_commitAttempt] with the facts of a scribble.
   @override
-  Future<AttemptFeedbackView> commitScribble(ScribbleAnswer answer) => throw UnimplementedError('nf-scribbles');
+  late final ScribbleController scribbles = ScribbleController(
+    s,
+    planner: () => _planner,
+    card: _target,
+    confusables: _confusables,
+    competitors: _competitors,
+  );
 
   @override
   PracticeLeaf get openLeaf => s.openLeaf;
@@ -520,6 +526,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     _target.onEvent = null;
     _known.onEvent = null;
     s.removeListener(_servicesChanged);
+    scribbles.dispose();
     hint.dispose();
     _known.dispose();
     _target.dispose();

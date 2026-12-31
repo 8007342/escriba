@@ -62,9 +62,9 @@ Future<NotebookViewModels> startEngines({
   return realViewModels(services);
 }
 
-/// Whether [PracticeLeaf.scribble] has a page to open on. Until `nf-scribbles`
-/// fills it, a stored scribble opens the mixed practice.
-const scribblePageReady = false;
+/// Whether [PracticeLeaf.scribble] has a page to open on; without, a stored
+/// scribble opens the mixed practice.
+const scribblePageReady = true;
 
 /// Where the cover opens: the exercise last used, never another section.
 NotebookPlace openingPlace(PracticeViewModel practice, {bool scribbles = scribblePageReady}) {
