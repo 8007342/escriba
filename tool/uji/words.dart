@@ -6,7 +6,7 @@
 /// `places` prints the heights of the letters, `nets` trains five nets, each
 /// without a fifth of the writers, `write` writes the files of the app and
 /// the held-out capitals; with a number it prints the table the limits are
-/// read off (it needs `nets`, and the word lists in `build/tracks.json`).
+/// read off (it needs `nets`, and the word lists `tracks_test.dart` writes).
 ///
 /// Only the 40 writers of the templates are read, each judged without their
 /// own letters. The 20 held-out writers are for `print_words_test.dart` alone.
