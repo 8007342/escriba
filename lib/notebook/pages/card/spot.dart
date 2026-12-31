@@ -7,6 +7,7 @@ import '../../../notebook_ui/notebook_ui.dart';
 import '../common.dart';
 import 'card_layout.dart' show arabicReach;
 import 'card_theme.dart';
+import 'hand_fade.dart';
 import 'rail_icons.dart';
 
 /// The one place that says what to write, over a highlighter swash: the
@@ -134,7 +135,13 @@ class WriteSpot extends StatelessWidget {
           Positioned(
             left: swash.left + 6 + before,
             top: line - baseline,
-            child: Text.rich(piecesSpan(content.text, style), textDirection: direction, maxLines: 1, softWrap: false),
+            child: HandFade(
+              second: content.native && (card.hand?.second ?? false),
+              builder: (context, shown) => Opacity(
+                opacity: shown,
+                child: Text.rich(piecesSpan(content.text, style), textDirection: direction, maxLines: 1, softWrap: false),
+              ),
+            ),
           ),
         if (showNote)
           Positioned(

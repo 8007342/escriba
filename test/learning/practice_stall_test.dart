@@ -187,7 +187,7 @@ void main() {
     expect(c2.every((c) => c.purpose == CardPurpose.consolidation || c.isReview), isTrue);
   });
 
-  test('words come once 3 letters are acquired, built only from acquired letters', () {
+  test('words come once 3 letters are met, built only from met letters', () {
     final clock = Clock(start);
     final p = planner(clock, const {}, 's1');
     for (var i = 0; i < 80; i++) {
@@ -195,9 +195,10 @@ void main() {
       if (c == null) break;
       if (c.isWord) {
         final w = words['cyrl']!.firstWhere((w) => w.id == c.itemId);
-        expect(p.acquiredCount('cyrl'), greaterThanOrEqualTo(3));
+        expect(p.states.values.where((s) => s.met || s.state.isAcquiredOrBetter).length, greaterThanOrEqualTo(3));
         for (final k in w.components) {
-          expect(p.states[k]?.state.isAcquiredOrBetter, isTrue, reason: '${c.itemId} uses $k');
+          final st = p.states[k];
+          expect(st != null && (st.met || st.state.isAcquiredOrBetter), isTrue, reason: '${c.itemId} uses $k');
         }
       }
       clock.advance(const Duration(seconds: 20));
@@ -325,7 +326,7 @@ void main() {
               at: clock.t));
         }
         expect(probeCards, lessThanOrEqualTo(report == null ? 1 : 0), reason: '$report');
-        expect(cards.any((c) => c.isWord), isFalse, reason: 'letters first ($report)');
+        expect(cards.take(10).any((c) => c.isWord), isFalse, reason: 'letters first ($report)');
         expect(p.states.values.any((s) => s.progress.placed), isFalse);
         expect(cards.where((c) => c.assistance == Assistance.trace), isNotEmpty);
       }

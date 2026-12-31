@@ -19,4 +19,31 @@ void main() {
     expect(boot, isNot(contains('serviceWorkerSettings:')));
     expect(boot, contains('canvaskit/'));
   });
+
+  group('the closed notebook in the page', () {
+    final page = read('web/index.html');
+
+    test('is there before any script, with nothing from elsewhere', () {
+      expect(page.indexOf('id="cover"'), inInclusiveRange(0, page.indexOf('flutter_bootstrap.js" async')));
+      expect(page.indexOf('</template>'), lessThan(page.indexOf('</head>')), reason: 'a page still arriving is never a bare desk');
+      expect(RegExp(r'''(?:src|href)=["']https?:|url\(["']?https?:''').hasMatch(page), isFalse);
+      for (final f in ['cover-wide', 'cover-tall', 'press-wide', 'press-tall']) {
+        expect(File('assets/cover/$f.webp').existsSync(), isTrue, reason: f);
+      }
+      expect(page, contains("'assets/assets/cover/' + kind + '-' + a + '.webp'"));
+    });
+
+    test('never outlives the first frame of an app that does not know it', () {
+      // In a script of its own, before the one that draws the cover.
+      final guard = page.indexOf("addEventListener('flutter-first-frame'");
+      expect(guard, greaterThan(0));
+      expect(page.substring(guard, page.indexOf('window.__escribaCover = {')), contains('</script>'));
+    });
+
+    test('its pictures come from the device first', () {
+      final worker = read('web/sw.js');
+      expect(worker, contains("new URL('assets/assets/cover/'"));
+      expect(worker, contains('Date.now() < slowUntil || cover'));
+    });
+  });
 }

@@ -44,7 +44,11 @@ class FakeGrader {
     this.completeness = Completeness.plausible,
     this.highlight,
     this.even,
+    this.judge,
   });
+
+  /// Who gave the verdict ([Assessment.eye]: only the eye can compare it).
+  String? judge;
 
   /// Every quality of legible attempts, and their mean (null: a plain hand).
   double? even;
@@ -93,6 +97,7 @@ class FakeGrader {
     const s = Stage0Scores(shape: .9, proportion: .9, position: .9, coverage: .9, extraInk: 0, iou: .8, match: .9);
     return Assessment(
       legible: legible,
+      judge: judge,
       scores: legible ? s : Stage0Scores.zero,
       feedbackKeys: feedbackKeys,
       quality: legible
@@ -132,6 +137,7 @@ Future<AppServices> testServices({
   String? deviceLanguage,
 }) async {
   installScriptFonts();
+  AppServices.handFontsByThemselves = false;
   final r = repo ?? MemoryRepository();
   await r.open();
   if (profile != null) await r.saveProfile(profile);

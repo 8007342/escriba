@@ -53,7 +53,7 @@ class SlotGeometry {
 
 /// Fills the slot, or null when it has nothing to draw. It must let the pen
 /// through ([IgnorePointer]) and schedule nothing while idle.
-typedef SlotLayerBuilder = Widget? Function(BuildContext context, SlotGeometry g, PracticeViewModel vm);
+typedef SlotLayerBuilder = Widget? Function(BuildContext context, SlotGeometry g, WritingBoxView vm);
 
 /// Under the ink and the guidelines, bottom first.
 const List<SlotLayerBuilder> layersUnderInk = [fireLayer, breathLayer];

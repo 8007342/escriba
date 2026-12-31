@@ -24,7 +24,7 @@ class MockPractice extends ChangeNotifier implements PracticeViewModel {
   bool get fire => false;
 
   @override
-  Future<AttemptFeedbackView> commitScribble(ScribbleAnswer answer) => throw UnimplementedError('nf-scribbles');
+  Null get scribbles => null;
 
   @override
   PracticeLeaf openLeaf = PracticeLeaf.now;
@@ -538,6 +538,9 @@ class MockLanguages extends ChangeNotifier implements LanguagesViewModel {
 
   @override
   List<InterestOption> get interests => List.unmodifiable(_interests);
+
+  @override
+  String? get topicsNote => null;
 
   @override
   void setInterest(String id, bool selected) {

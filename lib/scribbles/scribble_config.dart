@@ -1,0 +1,37 @@
+/// The numbers of Scribbles (`nf-scribbles`), as shares of the page's width
+/// unless it says otherwise.
+library;
+
+abstract final class ScribbleConfig {
+  /// The writing box: its height, its widest, and in degrees its largest turn.
+  static const boxHeight = 0.2, boxWidest = 0.8, boxTurn = 8.0;
+
+  /// Text sizes.
+  static const leastText = 0.045, mostText = 0.105;
+
+  /// Free paper: at the page's edges, and around a line of text (of its height).
+  static const edge = 0.02, aroundText = 0.04;
+
+  /// How much of itself a drawing may lay over another.
+  static const adornmentOver = 0.25, mainOver = 0.15;
+
+  /// The most ink on the paper that is neither text nor box, by the drawings'
+  /// weight.
+  static const mostInk = 0.18;
+
+  /// Templates not shown again at once.
+  static const recentTemplates = 5;
+
+  /// A learner's topics are filled up to this many sentences in a language.
+  static const enough = 30;
+
+  /// Acquired items at which the level of a language's sentences rises.
+  static const levels = [10, 40, 120, 300];
+
+  /// The least a page stays after a "woah!", from the verdict on: the share
+  /// icon comes a little later and has its 6 s (`ShareScribble.stays`).
+  static const woahStays = Duration(seconds: 7);
+
+  /// How long a scribble comes back the same after a restart.
+  static const sameFor = Duration(minutes: 30);
+}

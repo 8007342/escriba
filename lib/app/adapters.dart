@@ -557,6 +557,7 @@ learning.AttemptOutcome attemptOutcome(
     letters: a.letters,
     hinted: hinted,
     scheduled: scheduled,
+    inOtherHand: a.otherHand != null,
   );
 }
 

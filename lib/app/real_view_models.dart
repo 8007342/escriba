@@ -68,7 +68,9 @@ class RealLanguages extends _ServicesVm implements LanguagesViewModel {
   }, _targetOrder)));
 
   @override
-  void selectAllTopics() => s.updateProfile(s.profile.copyWith(interests: [for (final topic in interests) topic.id]));
+  void selectAllTopics() => s.updateProfile(
+    s.profile.copyWith(interests: _ordered({...s.profile.interests, for (final topic in interests) topic.id}, _topicOrder)),
+  );
 
   RealLanguages(super.s);
 
@@ -106,10 +108,60 @@ class RealLanguages extends _ServicesVm implements LanguagesViewModel {
     );
   }
 
+  List<content.Domain> get _topics => [
+    for (final d in s.catalog.domains?.domains ?? const <content.Domain>[])
+      if (d.id != worldWords) d,
+  ];
+
+  List<String> get _topicOrder => [for (final d in s.catalog.domains?.domains ?? const <content.Domain>[]) d.id];
+
+  static bool _has(content.Domain d, String tag) =>
+      d.words.any((w) => w.meanings.containsKey(tag) || w.spellings.containsKey(tag));
+
+  List<String> get _learned => [
+    for (final l in s.catalog.languages)
+      if (s.profile.targetScripts.contains(l.trackId)) l.tag,
+  ];
+
+  /// The topics that lead somewhere; all of them when none does.
+  List<content.Domain> get _listed {
+    final all = _topics, learned = _learned;
+    final some = [
+      for (final d in all)
+        if (learned.any((l) => _has(d, l))) d,
+    ];
+    return some.isEmpty ? all : some;
+  }
+
+  @override
+  String? get topicsNote {
+    final all = _topics;
+    // A language without any topic words says nothing about a topic.
+    final able = [
+      for (final l in s.catalog.languages)
+        if (all.any((d) => _has(d, l.tag))) l,
+    ];
+    final learned = [
+      for (final l in able)
+        if (s.profile.targetScripts.contains(l.trackId)) l,
+    ];
+    final partial = [
+      for (final d in all)
+        if (learned.any((l) => !_has(d, l.tag))) d,
+    ];
+    if (partial.isEmpty) return null;
+    final names = [for (final d in partial) s.nameOf(d.name, d.id).toLowerCase()];
+    final where = [
+      for (final l in able)
+        if (_has(partial.first, l.tag)) s.nameOf(l.names, l.tag),
+    ];
+    final what = names.length <= 3 ? names.join(', ') : '${names.take(2).join(', ')} and ${names.length - 2} more';
+    return '$what: so far in ${where.join(', ')}';
+  }
+
   @override
   List<InterestOption> get interests => [
-    for (final d in s.catalog.domains?.domains ?? const <content.Domain>[])
-      if (d.id != worldWords)
+    for (final d in _listed)
         InterestOption(
           id: d.id,
           label: s.nameOf(d.name, d.id).toLowerCase(),
@@ -150,8 +202,7 @@ class RealLanguages extends _ServicesVm implements LanguagesViewModel {
 
   @override
   void setInterest(String id, bool selected) {
-    final order = [for (final d in s.catalog.domains?.domains ?? const <content.Domain>[]) d.id];
-    s.updateProfile(s.profile.copyWith(interests: _toggle(s.profile.interests, id, selected, order)));
+    s.updateProfile(s.profile.copyWith(interests: _toggle(s.profile.interests, id, selected, _topicOrder)));
   }
 }
 
@@ -252,7 +303,7 @@ class RealAlphabets extends _ServicesVm implements AlphabetsViewModel {
       ],
       // Notes are written in English only.
       note: it.notes.isNotEmpty && s.understood.contains('en') ? it.notes.first : null,
-      state: uiState(s.states[it.stateKey]?.state),
+      state: uiState(s.knownStates[it.stateKey]?.state),
     );
   }
 
@@ -291,9 +342,10 @@ class RealAlphabets extends _ServicesVm implements AlphabetsViewModel {
   List<GlyphCellView> get glyphs {
     final page = _page;
     if (page == null) return const [];
+    final known = s.knownStates;
     return [
       for (final it in _items(page.$1, page.$2))
-        GlyphCellView(id: it.id, glyph: it.glyph, state: uiState(s.states[it.stateKey]?.state), label: it.translit),
+        GlyphCellView(id: it.id, glyph: it.glyph, state: uiState(known[it.stateKey]?.state), label: it.translit),
     ];
   }
 
@@ -322,25 +374,20 @@ class RealAlphabets extends _ServicesVm implements AlphabetsViewModel {
   @override
   HandsView? get hands {
     final page = _page;
-    final hand = page == null ? null : ScriptInfo.of(page.$1.id).secondHand;
+    final hand = page == null ? null : s.secondHandOf(page.$1.id);
     if (page == null || hand == null) return null;
     final id = page.$1.id;
     final keys = _handKeys(s, id);
-    const config = learning.PacingConfig();
-    final first = {for (final i in s.itemsFor(id)) i.stateKey};
-    final met = first.where((k) => s.states[k]?.state.isAcquiredOrBetter ?? false).length;
     return HandsView(
       first: hand.firstName,
       second: hand.name,
       sample: hand.sample,
       scriptCode: page.$2.script,
       firstFont: s.modelStyle(id).fontFamily,
-      secondFont: hand.style.fontFamily,
+      secondFont: hand.styleFor(id).fontFamily,
       choice: s.handChoice(id),
       known: keys.where((k) => s.states[k]?.state.isAcquiredOrBetter ?? false).length,
       total: keys.length,
-      open: keys.any(s.states.containsKey) || met >= config.handOpensAfter,
-      opensAfter: config.handOpensAfter,
     );
   }
 
@@ -353,7 +400,7 @@ class RealAlphabets extends _ServicesVm implements AlphabetsViewModel {
 
 /// The state keys of a script's letters in its second hand.
 List<String> _handKeys(AppServices s, String scriptId) {
-  final spec = s.handSpec(scriptId, evenPaused: true);
+  final spec = s.handSpec(scriptId);
   return spec == null ? const [] : [for (final k in spec.shapes.keys) spec.keyOf(k)];
 }
 
@@ -384,12 +431,12 @@ class RealProgress extends _ServicesVm implements ProgressViewModel {
     return s.nameOf(sc.packIds.length > 1 ? sc.language?.names ?? sc.name : sc.name, scriptId);
   }
 
-  Map<MasteryState, int> _counts(String scriptId) => _tally({for (final i in s.itemsFor(scriptId)) i.stateKey});
+  Map<MasteryState, int> _counts(String scriptId) => _tally({for (final i in s.itemsFor(scriptId)) i.stateKey}, s.knownStates);
 
-  Map<MasteryState, int> _tally(Iterable<String> keys) {
+  Map<MasteryState, int> _tally(Iterable<String> keys, Map<String, learning.ItemState> states) {
     final out = <MasteryState, int>{};
     for (final key in keys) {
-      final st = uiState(s.states[key]?.state);
+      final st = uiState(states[key]?.state);
       if (st != MasteryState.unseen) out[st] = (out[st] ?? 0) + 1;
     }
     return out;
@@ -401,7 +448,7 @@ class RealProgress extends _ServicesVm implements ProgressViewModel {
       ScriptProgressView(name: _name(t), counts: _counts(t), total: {for (final i in s.itemsFor(t)) i.stateKey}.length),
       // The second hand has a line of its own once it has started.
       if (_handKeys(s, t) case final keys when keys.any(s.states.containsKey))
-        ScriptProgressView(name: '${_name(t)}, ${ScriptInfo.of(t).secondHand!.name}', counts: _tally(keys), total: keys.length),
+        ScriptProgressView(name: '${_name(t)}, ${ScriptInfo.of(t).secondHand!.name}', counts: _tally(keys, s.states), total: keys.length),
     ],
   ];
 
@@ -431,7 +478,7 @@ class RealProgress extends _ServicesVm implements ProgressViewModel {
     final items = s.itemsFor(t);
     final statuses = learning.UnlockEvaluator(config: config).tierStatuses(
       scriptItems: items,
-      states: s.states,
+      states: s.knownStates,
       baseline: s.baseline,
     );
     final unlockedGates = {
@@ -475,7 +522,7 @@ class RealProgress extends _ServicesVm implements ProgressViewModel {
     if (t == null) return null;
     final f = learning.scriptFluency(
       {for (final i in s.itemsFor(t)) i.stateKey},
-      s.states,
+      s.knownStates,
       s.baseline,
       window: config.recentSpeedWindow,
     );
@@ -511,6 +558,11 @@ const bundledAttributions = <Attribution>[
   Attribution(work: 'Gveret Levin', author: 'The Gveret Levin Project Authors', licence: 'SIL OFL 1.1'),
   Attribution(work: 'Marck Script', author: 'Denis Masharov, Marck Fogel', licence: 'SIL OFL 1.1'),
   Attribution(
+    work: 'Playwrite US Modern, Playwrite ES, Playwrite FR Moderne',
+    author: 'The Playwrite Project Authors (TypeTogether)',
+    licence: 'SIL OFL 1.1',
+  ),
+  Attribution(
     work: 'Make Me a Hanzi stroke data',
     author: 'Shaunak Kishore; Arphic Technology',
     licence: 'Arphic Public License',
@@ -521,6 +573,8 @@ const bundledAttributions = <Attribution>[
     author: 'F. Prat, M. J. Castro, D. Llorens, A. Marzal, J. M. Vilar',
     licence: 'CC BY 4.0',
   ),
+  Attribution(work: 'Scribbles: sentences and drawings', author: 'Escriba', licence: 'GPL-3.0-only'),
+  Attribution(work: 'FLUX.2 klein 4B (made some of the pictures that were traced)', author: 'Black Forest Labs', licence: 'Apache-2.0'),
   Attribution(work: 'Flutter, Flame', author: 'Google, Blue Fire', licence: 'BSD-3 / MIT'),
 ];
 

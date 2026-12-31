@@ -85,19 +85,21 @@ class MarginNote extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final m = RulesScope.of(context);
+    final style = HandStyles.small(m, color: color).copyWith(height: 1.05);
     return OnRules(
       child: Align(
         alignment: Alignment.centerRight,
         child: Transform.rotate(
           angle: angle,
           alignment: Alignment.centerRight,
-          child: Text(
-            text,
-            maxLines: 2,
-            softWrap: true,
-            textAlign: TextAlign.right,
-            style: HandStyles.small(m, color: color).copyWith(height: 1.05),
-          ),
+          // A single long word ("Hiragana") is written smaller, never broken.
+          child: text.contains(' ')
+              ? Text(text, maxLines: 2, softWrap: true, textAlign: TextAlign.right, style: style)
+              : FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerRight,
+                  child: Text(text, maxLines: 1, softWrap: false, style: style),
+                ),
         ),
       ),
     );
@@ -558,10 +560,16 @@ class _BarPainter extends CustomPainter {
 /// excellent attempt) or ✗, drawn with an animated stroke in the pen of its
 /// [tone] (red mistake, amber maybe, green good, blue excellent).
 class PenMark extends StatefulWidget {
-  const PenMark({super.key, required this.correct, this.size = 40, FeedbackTone? tone})
+  const PenMark({super.key, required this.correct, this.size = 40, this.untidy = false, FeedbackTone? tone, this.open = false})
     : tone = tone ?? (correct ? FeedbackTone.good : FeedbackTone.problem);
 
   final bool correct;
+
+  /// Neither right nor wrong: a wavy tick.
+  final bool untidy;
+
+  /// Nothing to say of it, it is compared by eye: a pencil tilde.
+  final bool open;
   final double size;
   final FeedbackTone tone;
 
@@ -595,7 +603,7 @@ class _PenMarkState extends State<PenMark> with SingleTickerProviderStateMixin {
   Widget build(BuildContext context) {
     final star = widget.correct && widget.tone == FeedbackTone.excellent;
     return Semantics(
-      label: widget.correct ? (star ? 'excellent' : 'correct') : 'not yet',
+      label: widget.open ? 'compare it' : widget.untidy ? 'almost' : widget.correct ? (star ? 'excellent' : 'correct') : 'not yet',
       child: SizedBox.square(
         dimension: widget.size,
         child: AnimatedBuilder(
@@ -604,6 +612,8 @@ class _PenMarkState extends State<PenMark> with SingleTickerProviderStateMixin {
             painter: SketchPainter(
               build: (s) {
                 final r = (Offset.zero & s).deflate(s.width * 0.12);
+                if (widget.open) return Hand(24).tilde(r);
+                if (widget.untidy) return _wavyTick(r);
                 if (!widget.correct) return Hand(22).cross(r);
                 final p = Hand(21).tick(r);
                 if (star) {
@@ -612,16 +622,32 @@ class _PenMarkState extends State<PenMark> with SingleTickerProviderStateMixin {
                 }
                 return p;
               },
-              color: FeedbackInk.of(widget.tone),
+              color: widget.open ? NotebookPalette.pencil : FeedbackInk.of(widget.tone),
               width: 3,
               progress: _c.value,
-              repaintKey: (widget.correct, widget.tone),
+              repaintKey: (widget.correct, widget.untidy, widget.tone, widget.open),
             ),
           ),
         ),
       ),
     );
   }
+}
+
+/// A tick whose long stroke wavers.
+Path _wavyTick(Rect r) {
+  Offset at(double x, double y) => Offset(r.left + r.width * x, r.top + r.height * y);
+  final p = Path()..moveTo(at(0.05, 0.55).dx, at(0.05, 0.55).dy);
+  final foot = at(0.36, 0.92), top = at(1.02, 0.02);
+  p.lineTo(foot.dx, foot.dy);
+  final along = top - foot, side = Offset(-along.dy, along.dx) / along.distance * r.width * 0.075;
+  const steps = 24;
+  for (var i = 1; i <= steps; i++) {
+    final t = i / steps;
+    final q = foot + along * t + side * math.sin(t * 3 * 2 * math.pi);
+    p.lineTo(q.dx, q.dy);
+  }
+  return p;
 }
 
 /// A small hand-drawn five-pointed star centred on [c].

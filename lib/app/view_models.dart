@@ -15,12 +15,12 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
 import '../ink/ink_controller.dart';
-import '../ink/model.dart' show InkStroke, LessonFrame;
 import '../ink/render/ink_painters.dart' show GuideKind;
 import '../ink/render/pen.dart' show PenSettings;
 import '../learning/assistance.dart';
 import '../learning/practice_focus.dart' show PracticeMode;
 import '../notebook_ui/theme.dart' show FeedbackTone;
+import '../scribbles/scribble_controller.dart' show ScribbleController;
 import 'hint_sequence.dart';
 import 'rewards.dart' show RewardView;
 import 'script_info.dart' show HandChoice;
@@ -421,7 +421,11 @@ class HandTagView {
     this.twinGlyph = '',
     this.twinName = '',
     this.changed = false,
+    this.second = false,
   });
+
+  /// The script's second hand, not its first.
+  final bool second;
 
   /// "cursive", and what a tap changes to ("print").
   final String name, otherName;
@@ -756,11 +760,17 @@ class AttemptFeedbackView {
     FeedbackTone? paceTone,
     this.highlight,
     this.spokenGloss,
+    this.untidy = false,
+    this.compare = false,
   }) : verdictTone = verdictTone ?? (legible ? FeedbackTone.good : FeedbackTone.problem),
        paceTone = paceTone ?? FeedbackTone.good;
 
   /// Verdict; slow but legible attempts are legible.
   final bool legible;
+
+  /// Known, but written so that it could be missed: an amber tick, neither
+  /// right nor wrong.
+  final bool untidy;
 
   /// Tone of the verdict mark and word: problem (✗ "not yet"), good
   /// (✓ "good!") or excellent (✓ with a star, "excellent!").
@@ -787,6 +797,9 @@ class AttemptFeedbackView {
   /// legible single-letter completion (e.g. `بيت · bayt · house`).
   final String? spokenGloss;
 
+  /// No verdict: the learner compares the ink with the model laid over it.
+  final bool compare;
+
   AttemptFeedbackView withHighlight(InkHighlightView? h) => AttemptFeedbackView(
     legible: legible,
     hints: hints,
@@ -795,7 +808,9 @@ class AttemptFeedbackView {
     verdictTone: verdictTone,
     paceTone: paceTone,
     highlight: h,
+    untidy: untidy,
     spokenGloss: spokenGloss,
+    compare: compare,
   );
 
   AttemptFeedbackView withSpokenGloss(String? gloss) => AttemptFeedbackView(
@@ -807,10 +822,13 @@ class AttemptFeedbackView {
     paceTone: paceTone,
     highlight: highlight,
     spokenGloss: gloss,
+    untidy: untidy,
+    compare: compare,
   );
 
   /// The verdict word in the verdict's tone.
   String get verdictWord => switch (verdictTone) {
+    _ when compare => 'compare it with the model',
     FeedbackTone.excellent => 'excellent!',
     _ when legible => 'good!',
     FeedbackTone.maybe => 'almost',
@@ -904,55 +922,26 @@ class StrokeDemoView {
   final bool cellSpace;
 }
 
-/// A scribble written by the learner (`nf-scribbles` D6).
-@immutable
-class ScribbleAnswer {
-  const ScribbleAnswer({
-    required this.sentenceId,
-    required this.seed,
-    required this.template,
-    required this.script,
-    required this.text,
-    required this.isWord,
-    required this.itemId,
-    required this.reached,
-    required this.strokes,
-    required this.frame,
-    this.hand,
-    this.firstTry = true,
-  });
-
-  /// Stored with the attempt.
-  final String sentenceId, template;
-  final int seed;
-
-  /// The track, what belongs in the blank, and its item (null: not taught).
-  final String script, text;
-  final bool isWord;
-  final String? itemId;
-  final String? hand;
-
-  /// The help used.
-  final HintStep reached;
-
-  /// The ink, turned upright, and the box it was written in.
-  final List<InkStroke> strokes;
-  final LessonFrame frame;
-  final bool firstTry;
-}
-
-abstract interface class PracticeViewModel implements Listenable {
+/// What the layers of a writing box read (`slot_layers.dart`), on a card and
+/// on a scribble.
+abstract interface class WritingBoxView implements Listenable {
   /// The help in the writing box. It notifies by itself.
   HintSequence get hint;
+
+  /// Stroke data for the demo animation, when the target glyph has some.
+  StrokeDemoView? get demo;
 
   /// What the checked attempt earned (null: nothing, or not checked).
   RewardView? get reward;
 
   /// The warm edge around the box is lit.
   bool get fire;
+}
 
-  /// Checks a scribble and records what counts of it.
-  Future<AttemptFeedbackView> commitScribble(ScribbleAnswer answer);
+abstract interface class PracticeViewModel implements WritingBoxView {
+  /// The page of Scribbles, with its own box and its own records (null: none
+  /// here).
+  ScribbleController? get scribbles;
 
   /// The page of Practice to open on, and remembering it.
   PracticeLeaf get openLeaf;
@@ -979,9 +968,6 @@ abstract interface class PracticeViewModel implements Listenable {
 
   /// Ink of a writing slot.
   InkController inkFor(PracticeSlot slot);
-
-  /// Stroke data for the demo animation, when the target glyph has some.
-  StrokeDemoView? get demo;
 
   /// True during `coverWriteCompare` once the learner begins writing so
   /// the model hides until checked.
@@ -1166,8 +1152,11 @@ abstract interface class LanguagesViewModel implements Listenable {
   /// The table "I understand | Language | I'm learning", in a fixed order.
   List<LanguageRow> get rows;
 
-  /// Topic domains (generic and hobby).
+  /// Topic domains (generic and hobby) that a language being learned has.
   List<InterestOption> get interests;
+
+  /// Which topics exist so far in some languages only (null: none).
+  String? get topicsNote;
 
   /// Explanations come in the languages understood. One always stays ticked.
   void setUnderstood(String tag, bool on);
@@ -1274,7 +1263,7 @@ abstract interface class AlphabetsViewModel implements Listenable {
   void chooseHands(HandChoice choice);
 }
 
-/// A script's two hands and what the learner does with the second.
+/// A script's two hands, and which of them the cards show.
 @immutable
 class HandsView {
   const HandsView({
@@ -1287,8 +1276,6 @@ class HandsView {
     required this.choice,
     required this.known,
     required this.total,
-    required this.open,
-    required this.opensAfter,
   });
 
   final String first, second, sample, scriptCode, firstFont, secondFont;
@@ -1296,10 +1283,6 @@ class HandsView {
 
   /// Letters known in the second hand, of [total].
   final int known, total;
-
-  /// Whether it has started; it does after [opensAfter] letters of the first.
-  final bool open;
-  final int opensAfter;
 }
 
 // ---------------------------------------------------------------- progress

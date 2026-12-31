@@ -25,6 +25,9 @@ abstract final class LatinJudgeConfig {
   /// The print models a letter's marks and quality may be measured against
   /// beside the one shown: style key and font.
   static const forms = {'latn-print': 'NotoSans', 'latn-school': 'Kalam'};
+
+  /// A joined hand of the schools, which few of the judge's writers used.
+  static bool taught(String? style) => style == 'latn-cursive';
 }
 
 /// What the judge says of one letter.

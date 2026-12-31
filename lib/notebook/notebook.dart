@@ -1,10 +1,14 @@
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
+import 'package:flutter/foundation.dart' show kDebugMode;
+import 'package:flutter/rendering.dart' show RenderRepaintBoundary;
 import 'package:flutter/semantics.dart';
 import 'package:flutter/widgets.dart';
 
 import '../app/section.dart';
 import '../app/view_models.dart';
+import '../notebook_ui/fountain_pen.dart';
 import '../notebook_ui/marker_tab.dart';
 import '../notebook_ui/marks.dart';
 import '../notebook_ui/raster_paint.dart';
@@ -218,9 +222,19 @@ class NotebookState extends State<Notebook> with TickerProviderStateMixin {
 
   void _revealed(AnimationStatus _) => _tellCardShown();
 
-  void _tellCardShown() => widget.viewModels.practice.setCardShown(
-    (widget.reveal?.isCompleted ?? true) && !_quickOpen && _section == Section.practice && _leaf == PracticeLeaf.now,
-  );
+  void _tellCardShown() {
+    final practice = widget.viewModels.practice;
+    final open = (widget.reveal?.isCompleted ?? true) && !_quickOpen;
+    practice.setCardShown(open && _section == Section.practice && _leaf == PracticeLeaf.now);
+    practice.scribbles?.setShown(open: open, here: _section == Section.practice && _leaf == PracticeLeaf.scribble);
+  }
+
+  /// The page now lying on [side], as a picture (null: not painted yet).
+  ui.Image? pictureOf(PageSide side, double dpr) {
+    final page = _key(_here, side).currentContext?.findRenderObject();
+    if (page is! RenderRepaintBoundary || !page.attached || kDebugMode && page.debugNeedsPaint) return null;
+    return page.toImageSync(pixelRatio: dpr);
+  }
 
   /// [child] moved by [hidden] while [Notebook.reveal] is at 0.
   Widget _slideOut(Offset hidden, Widget child) {
@@ -299,7 +313,9 @@ class NotebookState extends State<Notebook> with TickerProviderStateMixin {
   void dispose() {
     widget.viewModels.practice.removeListener(_focusMoved);
     widget.reveal?.removeStatusListener(_revealed);
-    widget.viewModels.practice.setCardShown(false);
+    widget.viewModels.practice
+      ..setCardShown(false)
+      ..scribbles?.setShown(open: false, here: true);
     _flip.dispose();
     _quickAnim.dispose();
     super.dispose();
@@ -351,18 +367,22 @@ class NotebookState extends State<Notebook> with TickerProviderStateMixin {
   Widget _page(NotebookPlace p, PageSide side) {
     final s = p.section;
     final number = side == PageSide.single ? s.index + 1 : s.index * 2 + (side == PageSide.left ? 1 : 2);
-    return KeyedSubtree(
+    return RepaintBoundary(
       key: _key(p, side),
       child: PaperPage(
         side: side,
         number: number,
-        child: SectionPage(
-          section: s,
-          side: side,
-          viewModels: widget.viewModels,
-          practiceLeaf: p.leaf,
-          onPracticeLeaf: (leaf) => openPracticeLeaf(leaf),
-          onSection: (s) => goTo(s),
+        child: underSticker(
+          this,
+          on: s == Section.practice && side != PageSide.right,
+          child: SectionPage(
+            section: s,
+            side: side,
+            viewModels: widget.viewModels,
+            practiceLeaf: p.leaf,
+            onPracticeLeaf: (leaf) => openPracticeLeaf(leaf),
+            onSection: (s) => goTo(s),
+          ),
         ),
       ),
     );
@@ -523,11 +543,11 @@ class NotebookState extends State<Notebook> with TickerProviderStateMixin {
           ),
         ),
       for (final t in tags)
-        _edgeTag(t, color: t.leaf.color, seed: t.leaf.tabId, active: t.leaf == _leaf, label: t.leaf.label, slip: t.leaf.slip),
+        _edgeTag(t, color: t.leaf.color, seed: t.leaf.tabId, active: t.leaf == _leaf, label: t.leaf.label, drawing: t.leaf == PracticeLeaf.pen ? const FountainPen() : null),
     ];
   }
 
-  Widget _edgeTag(EdgeTag t, {required Color color, required String seed, bool active = false, String? label, (String, String, String)? slip}) =>
+  Widget _edgeTag(EdgeTag t, {required Color color, required String seed, bool active = false, String? label, Widget? drawing}) =>
       Positioned.fromRect(
         rect: t.rect(active: active),
         child: _slideOut(
@@ -535,7 +555,7 @@ class NotebookState extends State<Notebook> with TickerProviderStateMixin {
           MarkerTab(
             color: color,
             label: label,
-            slip: slip,
+            drawing: drawing,
             edge: t.atLeft ? TabEdge.left : TabEdge.right,
             active: active,
             underlap: EdgeTag.under,
@@ -720,7 +740,7 @@ class NotebookState extends State<Notebook> with TickerProviderStateMixin {
 
   List<Widget> _dogEars(NotebookLayout layout) {
     // No corner to turn while a card is written: the palm lies on it.
-    if (_from != null || _section == Section.practice && _leaf == PracticeLeaf.now) return const [];
+    if (_from != null || _section == Section.practice && (_leaf == PracticeLeaf.now || _leaf == PracticeLeaf.scribble)) return const [];
     final i = _section.index;
     final prev = i > 0 ? Section.values[i - 1] : null;
     final next = i < Section.values.length - 1 ? Section.values[i + 1] : null;

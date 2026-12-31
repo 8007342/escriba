@@ -21,3 +21,4 @@ export 'scheduling.dart' hide cardFromJson, cardToJson;
 export 'session_planner.dart';
 export 'stats.dart';
 export 'unlocks.dart';
+export 'untidy.dart';

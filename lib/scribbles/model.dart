@@ -1,0 +1,365 @@
+/// What Scribbles is made of, as `tool/scribbles/build.lua` writes it: the
+/// sentences of a language, the drawings and the templates.
+library;
+
+import 'dart:convert';
+
+List<String> _strings(Object? v) => [for (final x in v as List? ?? const []) x as String];
+double _num(Object? v, double or) => (v as num?)?.toDouble() ?? or;
+
+/// A word or a sentence with its meanings, by language.
+class Glossed {
+  const Glossed(this.text, this.meanings);
+
+  final String text;
+  final Map<String, String> meanings;
+}
+
+/// One sentence with a gap (the record of `plan/scribbles-content.md`).
+class ScribbleSentence {
+  const ScribbleSentence({
+    required this.lang,
+    required this.number,
+    required this.id,
+    required this.text,
+    required this.answer,
+    this.isLetter = false,
+    this.item,
+    this.kind = 'saying',
+    this.topics = const ['world'],
+    this.level = 1,
+    this.mood = 'calm',
+    this.title,
+    this.reading,
+    this.gloss = const {},
+    this.words = const [],
+    this.related,
+    this.tags = const [],
+    this.avoid = const {},
+  });
+
+  factory ScribbleSentence.fromRow(String lang, List<String> glosses, List<Object?> r) {
+    Map<String, String> meanings(List<Object?> l, int from) => {
+      for (final (i, g) in glosses.indexed) g: l[from + i]! as String,
+    };
+    Glossed glossed(Object? v) => Glossed((v as List)[0] as String, meanings(v, 1));
+    return ScribbleSentence(
+      lang: lang,
+      number: r[0]! as int,
+      id: r[1]! as String,
+      // Some verses mark the end of a line with a stroke.
+      text: (r[2]! as String).replaceAll(RegExp(r'\s*/\s+'), '\n'),
+      answer: r[3]! as String,
+      isLetter: r[4] == 1,
+      item: r[5] as String?,
+      kind: r[6]! as String,
+      topics: _strings(r[7]),
+      level: r[8]! as int,
+      mood: r[9]! as String,
+      title: r[10] as String?,
+      reading: r[11] as String?,
+      gloss: meanings(r[12]! as List, 0),
+      words: [for (final w in r[13]! as List) glossed(w)],
+      related: glossed(r[14]),
+      tags: _strings(r[15]),
+      avoid: _strings(r[16]).toSet(),
+    );
+  }
+
+  final String lang;
+
+  /// Its place among all sentences ever shipped in this language: the bit of
+  /// `scribble.done`.
+  final int number;
+  final String id;
+
+  /// With one `{}` where the gap is; a line break starts a new line.
+  final String text;
+  final String answer;
+
+  /// A letter is missing, and the word around the gap stands in [text].
+  final bool isLetter;
+
+  /// The pack's id of what is asked (`latin.s`, `food.egg`), or null.
+  final String? item;
+  final String kind;
+
+  /// The main one first.
+  final List<String> topics;
+
+  /// 1 (a few easy words) to 5 (native).
+  final int level;
+  final String mood;
+  final String? title;
+  final String? reading;
+
+  /// The whole text in each language that explains. It holds the answer.
+  final Map<String, String> gloss;
+  final List<Glossed> words;
+  final Glossed? related;
+
+  /// Drawings that suit it, the best first.
+  final List<String> tags;
+
+  /// Tags and topic words of drawings that would give the answer away.
+  final Set<String> avoid;
+
+  /// The sentence with the answer written in, to read aloud.
+  String get full => text.replaceFirst('{}', answer);
+}
+
+/// Reads `assets/scribbles/<lang>.json`.
+List<ScribbleSentence> parseSentences(String source) {
+  final j = jsonDecode(source) as Map<String, Object?>;
+  final lang = j['lang']! as String, glosses = _strings(j['glosses']);
+  return [
+    for (final r in j['sentences']! as List) ScribbleSentence.fromRow(lang, glosses, r as List<Object?>),
+  ];
+}
+
+/// One drawing of the library, without its lines (`ScribbleLibrary.paths`).
+class ScribbleArt {
+  const ScribbleArt({
+    required this.id,
+    required this.tags,
+    required this.width,
+    required this.height,
+    this.offset = 0,
+    this.length = 0,
+    this.role = 'main',
+    this.kind = 'main',
+    this.spoils = const {},
+    this.moods = const {},
+    this.weight = 0.12,
+    this.anchor = 'any',
+    this.corners = const [],
+    this.size = 0.24,
+    this.minSize = 0.08,
+    this.maxSize = 0.40,
+    this.rotate = 8,
+    this.fullColour = false,
+    this.mirror = false,
+    this.overlap = true,
+    this.bleed = false,
+    this.licence = '',
+    this.source = '',
+  });
+
+  factory ScribbleArt.fromJson(Map<String, Object?> j) {
+    final id = j['id'], tags = _strings(j['tags']);
+    if (id is! String || tags.isEmpty) throw FormatException('a drawing without id or tags: $id');
+    final box = j['box'] as List? ?? (throw FormatException('$id has no box'));
+    final at = j['at'] as List? ?? const [0, 0];
+    final size = _num(j['size'], (_num(j['minSize'], 0.08) + _num(j['maxSize'], 0.40)) / 2);
+    return ScribbleArt(
+      id: id,
+      tags: tags.toSet(),
+      width: _num(box[0], 1),
+      height: _num(box[1], 1),
+      offset: at[0] as int,
+      length: at[1] as int,
+      role: j['role'] as String? ?? 'main',
+      kind: j['kind'] as String? ?? 'main',
+      spoils: _strings(j['spoils']).toSet(),
+      moods: _strings(j['mood']).toSet(),
+      weight: _num(j['weight'], 0.12),
+      anchor: j['anchor'] as String? ?? 'any',
+      corners: _strings(j['corners']),
+      size: size,
+      minSize: _num(j['minSize'], 0.08),
+      maxSize: _num(j['maxSize'], 0.40),
+      rotate: _num(j['rotate'], 8),
+      fullColour: j['colour'] == 'full',
+      mirror: j['mirror'] as bool? ?? false,
+      overlap: j['overlap'] as bool? ?? true,
+      bleed: j['bleed'] as bool? ?? false,
+      licence: j['licence'] as String? ?? '',
+      source: j['source'] as String? ?? '',
+    );
+  }
+
+  final String id;
+  final Set<String> tags;
+
+  /// In the units of its lines.
+  final double width, height;
+  double get aspect => width / height;
+
+  /// Where its lines are in `art.bin`.
+  final int offset, length;
+
+  /// `main`, `adornment` or `mark`.
+  final String role;
+
+  /// `main`, `adornment`, `landscape`, `frame`, `mark` or `flag`.
+  final String kind;
+
+  /// The topic words whose answer it gives away.
+  final Set<String> spoils;
+
+  /// Empty: every mood.
+  final Set<String> moods;
+
+  /// The share of its box covered by ink.
+  final double weight;
+
+  /// `corner`, `edge` or `any`, and the corners it looks well in (`tl`, …).
+  /// A corner drawing is drawn for the top left.
+  final String anchor;
+  final List<String> corners;
+
+  /// Widths as shares of the page's.
+  final double size, minSize, maxSize;
+
+  /// The largest turn, in degrees.
+  final double rotate;
+
+  /// Has its own colours: never recoloured, mirrored, covered or turned far.
+  final bool fullColour;
+  final bool mirror, overlap, bleed;
+  final String licence, source;
+
+  bool get isFlag => kind == 'flag';
+
+  /// Whether it shows something of [avoid].
+  bool shows(Set<String> avoid) => avoid.isNotEmpty && (tags.any(avoid.contains) || spoils.any(avoid.contains));
+}
+
+/// One row of a template, from the top of the page down.
+class ScribbleRow {
+  const ScribbleRow(this._j);
+
+  final Map<String, Object?> _j;
+
+  /// `title`, `body`, `art`, `land`, `prop` or `side` (title beside drawing).
+  String get type => _j['t']! as String;
+
+  /// Text size, or a drawing's height, as a share of the page's width.
+  double get size => _num(_j['size'], 0.07);
+
+  /// Least and greatest angle in degrees; negative rises to the right.
+  (double, double) get angle {
+    final a = _j['angle'];
+    if (a is num) return (a.toDouble(), a.toDouble());
+    if (a is List) return (_num(a[0], 0), _num(a[1], 0));
+    return (-2, 2);
+  }
+
+  /// `write`, `second`, `accent` or `pencil`.
+  String get ink => _j['ink'] as String? ?? 'write';
+
+  /// `ballpoint`, `sharpie` or `pencil`.
+  String get pen => _j['pen'] as String? ?? 'ballpoint';
+
+  /// `start`, `center`, `end` or `any`.
+  String get align => _j['align'] as String? ?? 'any';
+
+  /// What the text stands on, or what is around it; one of them.
+  List<String> get frame => _any(_j['frame']);
+
+  /// Marks at the title or in the text; one of them.
+  List<String> get marks => _any(_j['mark']);
+
+  /// The sign before each line of a list: `check`, `dash`, `dot`, `number`.
+  String? get list => _j['list'] as String?;
+
+  /// Every line has a speech bubble of its own.
+  bool get bubbles => _j['bubbles'] == true;
+
+  /// The last line in the accent ink: the punchline.
+  bool get punch => _j['punch'] == true;
+
+  /// How many drawings.
+  int get count => _j['n'] as int? ?? 1;
+
+  /// Tags to look for when the sentence names none.
+  List<String> get want => _strings(_j['want']);
+
+  /// The kinds of a prop; one of them.
+  List<String> get props => _any(_j['kind']);
+
+  /// Left out when there is no room.
+  bool get optional => _j['optional'] == true;
+
+  static List<String> _any(Object? v) => v is String ? [v] : _strings(v);
+}
+
+/// A way to arrange a page. It has no words and no sizes in pixels.
+class ScribbleTemplate {
+  ScribbleTemplate.fromJson(Map<String, Object?> j)
+    : id = j['id']! as String,
+      detailed = j['detail'] == 'high',
+      kinds = _strings(j['kinds']).toSet(),
+      moods = _strings(j['moods']).toSet(),
+      title = j['title'] as String? ?? 'may',
+      lines = j['lines'] as bool?,
+      langs = _strings(j['langs']).toSet(),
+      decor = j['decor'] as int?,
+      rows = [for (final r in j['rows'] as List? ?? const []) ScribbleRow((r as Map).cast())];
+
+  final String id;
+  final bool detailed;
+
+  /// The kinds and moods of sentence it suits (no moods: all).
+  final Set<String> kinds, moods;
+
+  /// `must`: only for a sentence with a title. `none`: only without.
+  final String title;
+
+  /// Only for a text of several lines (true), or of one (false).
+  final bool? lines;
+
+  /// Only for these languages (empty: all).
+  final Set<String> langs;
+
+  /// The most adornments (null: by detail and mood).
+  final int? decor;
+  final List<ScribbleRow> rows;
+
+  bool suits(ScribbleSentence s) =>
+      kinds.contains(s.kind) &&
+      (moods.isEmpty || moods.contains(s.mood)) &&
+      (langs.isEmpty || langs.contains(s.lang)) &&
+            switch (title) {
+        'must' => s.title != null,
+        'none' => s.title == null,
+        _ => true,
+      };
+}
+
+/// `assets/scribbles/index.json`: which languages have scribbles.
+class ScribbleIndex {
+  ScribbleIndex(this.languages);
+
+  factory ScribbleIndex.parse(String source) => ScribbleIndex({
+    for (final e in ((jsonDecode(source) as Map)['languages'] as Map).entries)
+      e.key as String: (
+        track: (e.value as Map)['track'] as String,
+        beta: e.value['beta'] as bool,
+        sentences: e.value['sentences'] as int,
+        numbers: e.value['numbers'] as int,
+        topics: (e.value['topics'] as Map).cast<String, int>(),
+      ),
+  });
+
+  /// By language: its track in the app, whether a native reader has checked it
+  /// (not beta), how many sentences it has, how many numbers were ever given,
+  /// and the sentences of each topic.
+  final Map<String, ({String track, bool beta, int sentences, int numbers, Map<String, int> topics})> languages;
+
+  /// The language taught by the app's [track], when it has scribbles.
+  String? ofTrack(String track) {
+    for (final e in languages.entries) {
+      if (e.value.track == track) return e.key;
+    }
+    return null;
+  }
+
+  /// Topics worth offering for Scribbles alone: at least [least] sentences in
+  /// one of [langs].
+  List<String> topicsFor(Iterable<String> langs, {int least = 10}) => {
+    for (final l in langs)
+      for (final t in (languages[l]?.topics ?? const <String, int>{}).entries)
+        if (t.value >= least) t.key,
+  }.toList();
+}

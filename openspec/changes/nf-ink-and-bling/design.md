@@ -27,15 +27,12 @@ R = `docs/research/flow-and-rewards/README.md`. Its numbers are starting values;
 
 The owner asked for contrasting darks and lights at both ends, so the three light inks go below the usual floor: every ink has a contrast of at least 3.5:1 against the paper `FFFEFB`, the light ones at least 2.2:1 (a test computes it). The row runs from dark to light: black, midnight, blue-black, ... rose, mint, sky, blossom. The grader reads strokes, not colour, so a light ink changes no verdict. The mockup still shows twelve.
 
-**Drops.** `InkDrop` replaces `InkDab` in the colour row of the calligraphy page (the wave stays in the try-out box, which shows the real stroke). A drop is a teardrop, point up and leaning 8° to the right, filled with the ink, with one small paper-white glint at its lower left and a hairline of the same ink at 60% along its right side; its outline wobbles by the `Hand` jitter, seeded by the ink's name.
+**Lines and drops** (corrected by the owner after trying it on the iPad; the first version showed the inks themselves as drops). `lib/notebook/pages/ink_drop.dart`:
 
-| Screen | Drop (w×h) | Pitch | Rows | Tap area |
-|---|---|---|---|---|
-| iPad landscape (left page, text width about 430) | 20×28 | 30 | two rows of 8 under "colour:" | 30×44 |
-| iPad portrait | 24×34 | 40 | one row of 16 if it fits, else two of 8 | 40×44 |
-| phone | 20×28 | what eight need of the page, 28 to 32 (30 at 390 px) | two rows of 8 | the pitch × 44 |
+- **`InkLines`**, "colour:": each ink is a squiggle painted by the learner's own brush (tip and size), without shimmer. Two rows of 8, the pitch what the page allows from 28 to 58 px, tap areas at least 44 high. A page under 224 px takes rows of 4.
+- **`InkDrops`**, "a drop of:", below: one drop of 30x42 for each accent, its name underneath. Every drop is of the chosen ink, so all change with it. The accent is drawn as seen from close by (flakes 1.7 times larger, the sheen gathering at the foot of the drop), because at true size gold, silver and rose look the same.
 
-The chosen ink keeps the hand-drawn circle of `ChoiceRow`, as now. The shimmer row ("a drop of: none, gold, silver, rose") is unchanged. The brushes, the stroke renderer and the shimmer are not touched.
+Both keep the hand-drawn circle. The brushes, the stroke renderer and the shimmer are not touched.
 
 ## D2. Three levels, on every card
 

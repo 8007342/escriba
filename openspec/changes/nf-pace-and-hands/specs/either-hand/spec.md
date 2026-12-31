@@ -38,6 +38,17 @@ Latin tracks SHALL have a cursive hand with an openly licensed joined school han
 - **WHEN** a learner of Spanish switches the tag to cursive
 - **THEN** the spot and the box show the word in a joined school hand
 
+### Requirement: A doubtful joined word counts for nothing
+A Latin word written joined up SHALL be right when every stretch of it clearly fits the model. When a stretch is doubtful, the app SHALL give no verdict: it asks the learner to compare the ink with the model, counts and stores nothing, and does not ask the word again in that session unless the learner writes it again on the same card.
+
+#### Scenario: A doubtful stretch
+- **WHEN** a joined word fits its model but one stretch only loosely
+- **THEN** the learner is asked to compare it with the model, and no progress or schedule changes
+
+#### Scenario: Clear joined writing
+- **WHEN** a joined word follows its model all along
+- **THEN** it is right and counts like any other
+
 ### Requirement: The hand never changes the verdict
 Which hand was written SHALL choose the model shown and where progress is recorded. It SHALL NOT make an answer right that is not legible, and it SHALL NOT make a legible answer wrong.
 

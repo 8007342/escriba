@@ -12,6 +12,7 @@ import '../../notebook_ui/notebook_ui.dart';
 import '../paper_painter.dart';
 import 'card/card_layout.dart';
 import 'card/card_theme.dart';
+import 'card/hand_fade.dart';
 import 'card/lift_hint.dart';
 import 'card/praise_note.dart';
 import 'card/rail.dart';
@@ -112,6 +113,7 @@ class PracticePage extends StatelessWidget {
           // On a memory card the notes stand alone: the answer is hidden.
           glyph: asks ? null : t.glyph,
           fontFamily: t.promptFont,
+          secondHand: card.hand?.second ?? false,
           scriptCode: t.scriptCode,
           direction: t.direction,
           lines: [
@@ -382,7 +384,11 @@ class _GlyphBlock extends StatelessWidget {
     required this.lines,
     this.direction,
     this.fontFamily,
+    this.secondHand = false,
   });
+
+  /// [glyph] is in the script's second hand.
+  final bool secondHand;
 
   /// Font of [glyph] (null: the script's own).
   final String? fontFamily;
@@ -411,7 +417,13 @@ class _GlyphBlock extends StatelessWidget {
           children: [
             SizedBox(
               width: width,
-              child: FitLine(glyph, direction: direction, style: scriptIn(fontFamily, scriptCode, big)),
+              child: HandFade(
+                second: secondHand,
+                builder: (context, shown) => Opacity(
+                  opacity: shown,
+                  child: FitLine(glyph, direction: direction, style: scriptIn(fontFamily, scriptCode, big)),
+                ),
+              ),
             ),
             SizedBox(width: m.lineSpacing * 0.3),
             Expanded(
@@ -604,6 +616,7 @@ class _WritingPageState extends State<_WritingPage> {
     final knownFont = fontFamilyFor(k.scriptCode);
     final hint = card.movementHint;
     final canPeek = card.knownReference == KnownReferenceMode.hidden && !vm.hintRevealed;
+    final sticker = StickerRoom.of(context);
     return LayoutBuilder(
       builder: (context, c) {
         final layout = CardLayout.of(
@@ -632,9 +645,9 @@ class _WritingPageState extends State<_WritingPage> {
             clipBehavior: Clip.none,
             children: [
               if (widget.portrait) ...[
-                margin(0, MarginNote(card.level.label, key: const Key('assistance-level'))),
+                margin(sticker > 0 ? m.lineSpacing : 0, MarginNote(card.level.label, key: const Key('assistance-level'))),
                 at(
-                  layout.title,
+                  Rect.fromLTRB(math.max(layout.title.left, sticker), layout.title.top, layout.title.right, layout.title.bottom),
                   OnRules(
                     child: Align(
                       alignment: Alignment.centerLeft,
@@ -941,7 +954,11 @@ class PracticeSlotView extends StatelessWidget {
     this.mark,
     this.strokeHint,
     this.showModel = false,
+    this.amongText = false,
   });
+
+  /// Words stand close beside the box: the ✓ / ✗ stays off them.
+  final bool amongText;
 
   final InkController ink;
 
@@ -959,7 +976,7 @@ class PracticeSlotView extends StatelessWidget {
 
   /// Feeds [layersUnderInk] and [layersOverInk]; null for the known slot,
   /// which has none.
-  final PracticeViewModel? vm;
+  final WritingBoxView? vm;
   final double nibAngle;
   final double nibWidth;
   final PenSettings pen;
@@ -1048,12 +1065,16 @@ class PracticeSlotView extends StatelessWidget {
         ...layers(layersOverInk),
         if (mark case final fb?)
           Positioned(
-            left: pen.leftHanded ? box.right - markSide * 0.75 : math.max(pageLeft + 2, box.left - markSide * 0.6),
+            left: amongText
+                ? (pen.leftHanded ? box.right - markSide * 0.9 : box.left - markSide * 0.1)
+                : pen.leftHanded
+                ? box.right - markSide * 0.75
+                : math.max(pageLeft + 2, box.left - markSide * 0.6),
             top: box.top,
             width: markSide,
             height: markSide,
             child: IgnorePointer(
-              child: PenMark(key: const Key('attempt-mark'), correct: fb.legible, tone: fb.verdictTone, size: markSide),
+              child: PenMark(key: const Key('attempt-mark'), correct: fb.legible, untidy: fb.untidy, tone: fb.verdictTone, size: markSide, open: fb.compare),
             ),
           ),
         // A right-to-left line, on the side away from the icons, low.
@@ -1116,7 +1137,7 @@ class _Feedback extends StatelessWidget {
     Widget verdict(String paceText) => Text.rich(
       TextSpan(
         children: [
-          TextSpan(text: fb.verdictWord, style: pen(fb.verdictTone)),
+          TextSpan(text: fb.verdictWord, style: fb.compare ? HandStyles.body(m, color: NotebookPalette.pencil) : pen(fb.verdictTone)),
           if (paceText.isNotEmpty) ...[
             TextSpan(text: ' · ', style: HandStyles.body(m, color: NotebookPalette.pencil)),
             TextSpan(text: paceText, style: pen(fb.paceTone)),
@@ -1146,8 +1167,10 @@ class _Feedback extends StatelessWidget {
       ),
     ];
     PenMark mark(double size) => PenMark(
-      key: Key(fb.legible ? 'verdict-correct' : 'verdict-wrong'),
+      key: Key(fb.compare ? 'verdict-compare' : fb.untidy ? 'verdict-untidy' : fb.legible ? 'verdict-correct' : 'verdict-wrong'),
       correct: fb.legible,
+      untidy: fb.untidy,
+      open: fb.compare,
       tone: fb.verdictTone,
       size: m.lineSpacing * size,
     );

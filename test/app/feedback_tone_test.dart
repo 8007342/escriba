@@ -7,10 +7,11 @@ import 'package:escriba/notebook_ui/theme.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// An attempt whose every quality scored [beauty].
-AttemptFacts facts(double beauty, {bool unfinished = false}) => AttemptFacts(
+AttemptFacts facts(double beauty, {bool unfinished = false, double match = .9, bool ownShape = false}) => AttemptFacts(
   assessment: Assessment(
     legible: true,
-    scores: const Stage0Scores(shape: .9, proportion: .9, position: .9, coverage: .9, extraInk: 0, match: .9),
+    scores: Stage0Scores(shape: match, proportion: .9, position: .9, coverage: .9, extraInk: 0, match: match),
+    ownShape: ownShape,
     feedbackKeys: const [],
     quality: QualityResult(
       features: const {},
@@ -104,6 +105,34 @@ void main() {
       expect(fb.verdictTone, FeedbackTone.good);
       expect(fb.paceNote, 'speed comes with practice');
       expect(fb.paceTone, FeedbackTone.maybe);
+    });
+
+    test('quick is praised only for a letter that is well formed', () {
+      String? note(AttemptFacts f, [double ratio = 0.5]) => toneFeedback(legible: true, keys: const [], facts: f, paceRatio: ratio).paceNote;
+      expect(note(facts(0.6)), 'nice and quick');
+      expect(note(facts(0.6, match: .75)), isNull);
+      expect(toneFeedback(legible: true, keys: const [], facts: facts(0.6, match: .75), paceRatio: 0.5).paceTone, FeedbackTone.good);
+      // A shape of the learner's own is not measured against the model.
+      expect(note(facts(0.6, match: 0, ownShape: true)), isNull);
+      expect(note(facts(0.8, match: 0, ownShape: true)), 'nice and quick');
+    });
+
+    test('praise takes the place of the pace: that it was slow is a note', () {
+      for (final beauty in [0.8, 0.95]) {
+        final fb = toneFeedback(legible: true, keys: const [], facts: facts(beauty), paceRatio: 3);
+        expect(fb.hints, [const FeedbackNote('speed comes with practice', FeedbackTone.maybe)]);
+        expect(fb.paceNote, isNull, reason: 'said once');
+      }
+      final plain = toneFeedback(legible: true, keys: const [], facts: facts(0.6), paceRatio: 3);
+      expect(plain.paceNote, 'speed comes with practice');
+      expect(plain.hints, [const FeedbackNote('easy to read', FeedbackTone.good)]);
+    });
+
+    test('known, untidy: neither right nor wrong', () {
+      final fb = toneFeedback(legible: false, untidy: true, keys: [FeedbackKeys.shape], paceRatio: 0.5);
+      expect((fb.legible, fb.untidy, fb.verdictTone), (false, true, FeedbackTone.maybe));
+      expect(fb.hints, [const FeedbackNote('I can read it. Now the shape', FeedbackTone.maybe)]);
+      expect(fb.paceNote, isNull);
     });
 
     test('an auto-checked unfinished attempt leads with an amber "unfinished?", keeps two notes', () {

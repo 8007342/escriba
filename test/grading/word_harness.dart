@@ -50,6 +50,48 @@ List<GradingStroke> wordInk(WordReference ref, GradingFrame frame, int seed, {bo
   ];
 }
 
+/// [strokes] without lifting the pen where they touch (closer than [reach]):
+/// the hand goes back over its ink to branch.
+List<GradingStroke> joinUp(List<GradingStroke> strokes, double reach) {
+  double left(GradingStroke s) => s.points.map((p) => p.x).reduce(math.min);
+  final rest = [...strokes]..sort((a, b) => left(a).compareTo(left(b)));
+  final out = <GradingStroke>[];
+  while (rest.isNotEmpty) {
+    final path = [...rest.removeAt(0).points];
+    while (true) {
+      (int, int, int)? touch;
+      var near = reach * reach;
+      for (final (i, s) in rest.indexed) {
+        for (final (j, p) in s.points.indexed) {
+          for (var k = path.length - 1; k >= 0; k--) {
+            final dx = p.x - path[k].x, dy = p.y - path[k].y;
+            if (dx * dx + dy * dy < near) {
+              near = dx * dx + dy * dy;
+              touch = (i, j, k);
+            }
+          }
+        }
+      }
+      if (touch == null) break;
+      final (i, j, k) = touch;
+      final line = rest.removeAt(i).points;
+      path.addAll(path.sublist(k).reversed.toList());
+      if (line.length - 1 - j < j) {
+        path
+          ..addAll(line.sublist(j))
+          ..addAll(line.reversed);
+      } else {
+        path
+          ..addAll(line.sublist(0, j + 1).reversed)
+          ..addAll(line);
+      }
+    }
+    var t = 0;
+    out.add(GradingStroke([for (final p in path) GPoint(p.x, p.y, tMicros: t += 8000)]));
+  }
+  return out;
+}
+
 /// The practice slot, model font and grader of a script's words.
 class WordBench {
   WordBench(this.catalog, this.script, {this.family, this.hand});

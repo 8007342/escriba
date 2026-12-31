@@ -6,9 +6,15 @@ library;
 /// A second hand: whether its letters join, and the letters that look alike
 /// in it (those of the first hand are in the content packs).
 class HandGrading {
-  const HandGrading({required this.joined, required this.alike});
+  const HandGrading({required this.joined, required this.alike, this.joinedStretch = 0});
 
   final bool joined;
+
+  /// How well every stretch of a word whose letters join must fit: with the
+  /// joins drawn, a word follows its model closely, and one wrong letter
+  /// hides in the average. Measured on simulated hands: the strictest value
+  /// that loses no more right words than print does.
+  final double joinedStretch;
 
   /// Sets of letters that resemble each other in this hand.
   final List<String> alike;
@@ -25,8 +31,14 @@ const handGrading = <String, HandGrading>{
     joined: false,
     alike: ['יוןז', 'רכב', 'דר', 'סם', 'גז', 'חתה', 'עצ'],
   ),
+  'latn-cursive': HandGrading(
+    joined: true,
+    joinedStretch: 0.68,
+    alike: ['gyq', 'lt', 'ao', 'un', 'æœ', 'rv', 'hk', 'bl'],
+  ),
   'cyrl-cursive': HandGrading(
     joined: true,
+    joinedStretch: 0.76,
     alike: ['ишщцлмтпнй', 'аоеёсяэюь', 'гзчтпэ', 'вбдыьъюфя', 'руздчц', 'жхкн', 'ъьыбв', 'уцдзр'],
   ),
 };

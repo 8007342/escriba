@@ -6,10 +6,12 @@ import 'pacing_config.dart';
 
 /// FSRS grade mapping (design D7):
 /// Again = illegible; Easy = within 1.0× expected and shape ≥ 0.9;
-/// Good = legible within 1.5×; Hard = legible but slower than 1.5×.
+/// Good = legible within 1.5×; Hard = legible but slower than 1.5×,
+/// or written after a glimpse of the model.
 fsrs.Rating gradeFor(AttemptRecord r,
     {PacingConfig config = const PacingConfig()}) {
   if (!r.legible) return fsrs.Rating.again;
+  if (r.hinted) return fsrs.Rating.hard;
   final ratio = r.timeRatio;
   if (ratio <= config.easyTimeRatio && r.shapeScore >= config.easyShapeScore) {
     return fsrs.Rating.easy;

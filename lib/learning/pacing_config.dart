@@ -10,10 +10,11 @@ class PacingConfig {
     this.noveltyStart = 1.5,
     this.noveltyEnd = 1.0,
     this.noveltyHalfLifeMastered = 10,
-    this.newItemsAdult = 4,
+    this.newItemsAdult = 5,
     this.newItemsChild = 2,
     this.recentRecallWindow = 20,
-    this.recallAccuracyGate = 0.85,
+    this.recallAccuracyGateAdult = 0.75,
+    this.recallAccuracyGateChild = 0.85,
     this.reviewShare = 0.70,
     this.stopNewBelowAccuracy = 0.70,
     this.minAttemptsForStopNew = 5,
@@ -51,11 +52,11 @@ class PacingConfig {
     this.batchGrowAccuracy = 0.95,
     this.batchQuickAbove = 6,
     this.batchQuickTimeRatio = 1.2,
-    this.sessionNewItemsAdult = 12,
+    this.sessionNewItemsAdult = 24,
     this.sessionNewItemsChild = 4,
     this.sessionNewItemsStepAdult = 4,
     this.sessionNewItemsStepChild = 0,
-    this.sessionNewItemsCeilingAdult = 24,
+    this.sessionNewItemsCeilingAdult = 32,
     this.sessionNewItemsCeilingChild = 4,
     this.roundCardsAdult = 30,
     this.roundCardsChild = 12,
@@ -73,6 +74,7 @@ class PacingConfig {
     this.wordShare = 0.25,
     this.wordShareProficient = 0.5,
     this.wordShareCruising = 0.5,
+    this.wordShareMeeting = 0.25,
     this.probeMaxCardsAdult = 8,
     this.probeMaxCardsChild = 5,
     this.probePassScore = 0.7,
@@ -91,9 +93,17 @@ class PacingConfig {
     this.recheckGap = 3,
     this.reviewRoundCards = 10,
     this.setAsideAfterFails = 3,
-    this.handOpensAfter = 8,
-    this.handGap = 3,
-    this.handShareAfter = 0.5,
+    this.metAfterCards = 3,
+    this.metNotAcquiredMax = 12,
+    this.shortLadderAccuracy = 0.85,
+    this.metGap = 6,
+    this.gapGrowth = 3,
+    this.wordHelpsBeforeRest = 2,
+    this.helpedGap = 4,
+    this.untidyLow = 0.60,
+    this.untidyCoverage = 0.65,
+    this.untidyScripts = const {'arab', 'cyrl', 'hebr', 'grek', 'deva', 'telu', 'hang', 'hani', 'jpan', 'latn'},
+    this.handFollowsAfter = 2,
     this.handReadingAfter = 5,
     this.handReadingEvery = 6,
   })  : assert(newItemsAdult >= 3 && newItemsAdult <= 5),
@@ -111,7 +121,7 @@ class PacingConfig {
   final double noveltyHalfLifeMastered;
 
   // --- New-item limits and gates ------------------------------------------
-  /// New items per session for adults (spec: default 4, configurable 3–5).
+  /// Letters an adult learns at once, to begin with (configurable 3–5).
   final int newItemsAdult;
 
   /// New items per session for children (spec: 2–3).
@@ -121,7 +131,43 @@ class PacingConfig {
   final int recentRecallWindow;
 
   /// New items only when recent recall accuracy is at least this.
-  final double recallAccuracyGate;
+  final double recallAccuracyGateAdult, recallAccuracyGateChild;
+  double recallAccuracyGate(LearnerProfile p) =>
+      p == LearnerProfile.child ? recallAccuracyGateChild : recallAccuracyGateAdult;
+
+  /// An adult's letter is met, and its place among those being learned free,
+  /// once it was written from memory this many cards after its model was seen.
+  final int metAfterCards;
+
+  /// Letters met and not yet acquired: at this many no new one opens.
+  final int metNotAcquiredMax;
+
+  /// Adults whose recent recalls are right at least this often climb the
+  /// ladder with fewer models (an order nobody judged costs no rung, a letter
+  /// forgotten is copied once).
+  final double shortLadderAccuracy;
+
+  /// Cards on other items before a met letter is asked again.
+  final int metGap;
+
+  /// Cards added to that gap each time an adult is asked the same item again
+  /// in one session, from the third time on.
+  final int gapGrowth;
+
+  /// Times a word may need its model before it rests until the next session.
+  final int wordHelpsBeforeRest;
+
+  // --- Help and untidy writing ---------------------------------------------
+  /// Cards on other items after an answer that needed its model, or was
+  /// "known, untidy".
+  final int helpedGap;
+
+  /// "Known, untidy": shape match from here up to the grader's own limit, with
+  /// at least [untidyCoverage] of the letter written.
+  final double untidyLow, untidyCoverage;
+
+  /// Scripts whose wrong-letter tests allow that answer (design D4).
+  final Set<String> untidyScripts;
 
   // --- Session shape -------------------------------------------------------
   /// Minimum share of review cards while reviews are available.
@@ -165,15 +211,8 @@ class PacingConfig {
   final int setAsideAfterFails;
 
   // --- A second hand (cursive next to block or print) ----------------------
-  /// First-hand letters acquired before an adult's second hand opens.
-  final int handOpensAfter;
-
-  /// Cards between two askings of one letter in different hands.
-  final int handGap;
-
-  /// Largest share of second-hand cards once every first-hand letter is
-  /// acquired.
-  final double handShareAfter;
+  /// Answers in a row in the other hand after which the model follows.
+  final int handFollowsAfter;
 
   /// Letters met in the second hand before words are read in it.
   final int handReadingAfter;
@@ -181,18 +220,11 @@ class PacingConfig {
   /// One card in this many words is a word to read in the second hand.
   final int handReadingEvery;
 
-  /// Largest share of second-hand cards while the first hand has letters to
-  /// learn.
-  double handShare(LearnerProfile p) => p == LearnerProfile.child ? 0.2 : 0.3;
-
-  /// Second-hand letters being learned at once, per script.
+  /// Letters known in one hand and being learned in the other, at once.
   int handLearning(LearnerProfile p) => p == LearnerProfile.child ? 1 : 3;
 
-  /// Letters of another shape begun per session.
+  /// Such letters begun per session.
   int handNewItems(LearnerProfile p) => p == LearnerProfile.child ? 2 : 8;
-
-  /// Letters of the same shape checked per session.
-  int handProbes(LearnerProfile p) => p == LearnerProfile.child ? 4 : 12;
 
   // --- Mastery and fluency -------------------------------------------------
   final int masteryDays;
@@ -292,6 +324,9 @@ class PacingConfig {
   final double wordShare;
   final double wordShareProficient;
   final double wordShareCruising;
+
+  /// The most words an adult gets while the script has letters left to meet.
+  final double wordShareMeeting;
 
   // --- Placement probe ------------------------------------------------------
   final int probeMaxCardsAdult;

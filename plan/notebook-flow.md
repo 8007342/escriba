@@ -65,7 +65,7 @@ Written 2026-12-31. This is the source for the researchers and the designer. The
 
 ### Ink
 - The owner uses the wide pen all the time and loves how the ink flows and mixes: leave the strokes themselves alone.
-- Ink colours sit closer together, each drawn as a drop, with more of them: a few more contrasting dark ones and light ones at the two ends. The chosen ink stays highlighted as now.
+- Ink colours sit closer together, each a **squiggly line**, and below them every "a drop of" drop shows the chosen ink with that accent (corrected by the owner; the inks themselves are not drops). The calligraphy tag is a small ballpoint fountain pen. More inks: a few more contrasting dark ones and light ones at the two ends. The chosen ink stays highlighted as now.
 
 ### Bling
 - The moment after the grey model and the red strokes are wiped, when only the learner's calligraphy is left, is the thing to celebrate. Skilled, careful writing gets shines, glows and sparkles here and there.
@@ -96,8 +96,9 @@ Research, then one design pass (Fable) written as OpenSpec changes, then buildin
 
 - **Design:** done, `openspec/changes/nf-*` (eleven changes, the last is `nf-share-scribble`). Build plan in `nf-practice-page/design.md`, brief for builders in `notebook-flow-builders.md`.
 - **Wave 0:** done, `0a9a26d`.
-- **Wave 1, merged** (whole suite green at `d842a71`): strokes, small-things, hint-breathing, ink-and-bling, practice-page, latin-letters. Their worktrees are removed, their branches stay.
-- **Wave 1, still building** in `/home/forge/.cache/tillandsias-project/worktrees/<name>`: opening, pace-and-hands, scribbles (groups 1 to 4). Also latin-words, which may be left out.
+- **All merged, release 1.2.0+4:** strokes, small-things, hint-breathing, ink-and-bling (group 6, effects on words, still to do), practice-page, latin-letters, opening, scribbles, share-scribble, pace-and-hands. Checked on Flutter 3.47.7 and on the newest stable.
+- **Left out of the release:** latin-words (`e66ae7a` on `work/nf-latin-words`, reader switched off by `LineModelConfig.enabled`): it accepts 67 to 83% of right joined words, and the bar is 94%. Joined Latin words are judged by the rule of pace-and-hands: 89% of right ones accepted on simulated ink (12% before), 3.1% of wrong ones; doubtful ones are "compare it with the model" and count for nothing.
+- **Known limits:** cursive j on a print card (English, French), Spanish ú and ü, French ù and sometimes French q are still refused too often.
 - **Disk:** the forge's search index keeps a 1.5 GB copy for every commit in `/home/forge/.cache/tillandsias-project/spec-index`. Commit in batches; ask the owner before deleting old copies.
 - **Wave 2, after wave 1 is merged:** `nf-scribbles` groups 5 to 7; then `nf-share-scribble` groups 2 to 4; `nf-ink-and-bling` group 6; `nf-latin-words` only if there is time.
 - **Content:** done. 2,428 sentences in six languages, 182 drawings, fonts rebuilt to cover them.

@@ -12,6 +12,7 @@
 library;
 
 export 'cross_out.dart';
+export 'fountain_pen.dart';
 export 'gestures.dart';
 export 'ink_checkbox.dart';
 export 'marker_tab.dart';

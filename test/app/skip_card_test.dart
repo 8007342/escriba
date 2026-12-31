@@ -86,7 +86,8 @@ void main() {
       expect(a.overlaps(b), isFalse);
       expect(a.overlaps(box) || b.overlaps(box), isFalse);
       final title = find.byKey(const Key('page-title'));
-      expect(tester.getRect(title).overlaps(a), isFalse);
+      // The title is tilted: its bounds reach a little into the next line.
+      expect(tester.getRect(title).deflate(3).overlaps(a), isFalse);
       expect(b.right, lessThan(size.width));
       // At their full size: not squeezed to fit.
       expect(a.width, closeTo(tester.getSize(know).width, .5));

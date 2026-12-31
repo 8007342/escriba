@@ -1,4 +1,4 @@
-// Learning a second hand (cursive) beside the first (writing-hands spec).
+// Two hands of a script: either is right from the first card (either-hand spec).
 import 'package:escriba/learning/learning.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -20,10 +20,9 @@ void main() {
       ),
   ];
   // In turn: same, near, another shape.
-  HandSpec spec({bool joined = true, bool wordsHere = true, HandShape Function(int i)? shape}) => HandSpec(
+  HandSpec spec({HandChoice choice = HandChoice.auto, HandShape Function(int i)? shape}) => HandSpec(
     id: h,
-    joined: joined,
-    wordsHere: wordsHere,
+    choice: choice,
     shapes: {for (final (i, l) in letters.indexed) l.id: shape?.call(i) ?? HandShape.values[i % 3]},
   );
 
@@ -50,7 +49,7 @@ void main() {
     },
   };
 
-  AttemptOutcome outcome(Card c, Clock clock, {bool legible = true}) => AttemptOutcome(
+  AttemptOutcome outcome(Card c, Clock clock, {bool legible = true, bool other = false}) => AttemptOutcome(
     itemId: c.itemId,
     script: c.script,
     level: c.assistance,
@@ -58,148 +57,146 @@ void main() {
     shapeScore: 0.9,
     duration: const Duration(milliseconds: 1500),
     at: clock.now(),
+    inOtherHand: other,
   );
+
+  /// Answers [n] cards in cursive ([cursive]), or in print.
+  List<Card> write(SessionPlanner p, Clock clock, int n, {required bool cursive}) {
+    final out = <Card>[];
+    for (var i = 0; i < n; i++) {
+      final c = p.next();
+      if (c == null) break;
+      out.add(c);
+      clock.advance(const Duration(seconds: 20));
+      p.recordOutcome(outcome(c, clock, other: c.reads == null && (c.hand != null) != cursive));
+    }
+    return out;
+  }
 
   bool second(Card c) => c.hand != null || c.reads != null;
 
-  test('opens after eight letters, and only with letters known before today', () {
-    final few = planner(Clock(start), known(7), 'a', hand: spec());
-    expect(simulate(few, Clock(start), 12, legible: (c, _) => true).take(3).where(second), isEmpty);
-
-    final clock = Clock(start);
-    final p = planner(clock, known(8), 'b', hand: spec());
-    final cards = simulate(p, clock, 60, legible: (c, _) => true);
-    final started = {for (final c in cards) if (c.hand != null && !c.isWord) c.itemId};
-    expect(started, isNotEmpty);
-    expect(started.difference({for (final l in letters.take(8)) l.id}), isEmpty, reason: 'one sleep behind');
-  });
-
-  test('a script without a second hand is planned as before', () {
-    final c1 = Clock(start), c2 = Clock(start);
-    final a = simulate(planner(c1, known(8), 's'), c1, 60, legible: (c, n) => n % 7 != 0);
-    final b = simulate(planner(c2, known(8), 's', hand: null), c2, 60, legible: (c, n) => n % 7 != 0);
-    expect('$a', '$b');
-    expect(a.where(second), isEmpty);
-  });
-
-  test('pace follows the shape: one card, two, or the ladder', () {
-    for (final (shape, most) in [(HandShape.same, 1), (HandShape.near, 2), (HandShape.fresh, 8)]) {
+  for (final profile in LearnerProfile.values) {
+    test('$profile: the first card is right in cursive, and kept there', () {
       final clock = Clock(start);
-      final p = planner(clock, known(8), 's', hand: spec(shape: (_) => shape), withWords: false);
-      final cards = simulate(p, clock, 70, legible: (c, _) => true);
-      final done = [for (final l in letters.take(8)) if (p.states['${l.id}@$h']?.state.isAcquiredOrBetter ?? false) l.id];
-      expect(done, isNotEmpty, reason: '$shape');
-      final first = cards.where((c) => c.hand != null).first;
-      expect(first.assistance, shape == HandShape.fresh ? Assistance.trace : Assistance.recall);
-      final n = cards.where((c) => c.hand != null && c.itemId == done.first).length;
-      expect(n, lessThanOrEqualTo(most), reason: '$shape');
-    }
-  });
-
-  test('a failed check of a same letter goes on as teaching, not as a loss', () {
-    final clock = Clock(start);
-    final p = planner(clock, known(8), 's', hand: spec(shape: (_) => HandShape.same), withWords: false);
-    var failed = false;
-    final cards = simulate(p, clock, 30, legible: (c, _) {
-      if (c.hand == null || failed) return true;
-      return !(failed = true);
+      final p = planner(clock, const {}, 's', hand: spec(shape: (_) => HandShape.near), profile: profile);
+      final c = p.next()!;
+      expect(c.hand, isNull, reason: 'the model starts in print');
+      expect(p.canSwitchHand(c), isTrue);
+      final st = p.recordOutcome(outcome(c, clock, other: true));
+      expect(st.key, '${c.itemId}@$h');
+      expect(p.states.keys, ['${c.itemId}@$h'], reason: 'nothing is noted against print');
+      expect(p.stateOf(c.itemId)!.state, MasteryState.learning, reason: 'the letter is begun');
+      expect(p.sessionAccuracy, 1.0);
     });
-    final bad = cards.firstWhere((c) => c.hand != null).itemId;
-    final again = cards.where((c) => c.hand != null && c.itemId == bad).skip(1).first;
-    expect(again.assistance, Assistance.copy);
-    expect(p.states[bad]!.state.isAcquiredOrBetter, isTrue, reason: 'the first hand is untouched');
+  }
+
+  test('the model follows after two answers in a row, never on the same card', () {
+    final clock = Clock(start);
+    final p = planner(clock, known(8), 's', hand: spec(shape: (_) => HandShape.near));
+    final c = write(p, clock, 3, cursive: true);
+    expect([for (final x in c) x.hand], [null, null, h]);
+    expect(p.inSecondHand('cyrl'), isTrue);
+    // And back.
+    final back = write(p, clock, 3, cursive: false).where((c) => c.reads == null).toList();
+    expect([for (final x in back) x.hand], [h, h, null]);
   });
 
-  test('failing every cursive card costs print nothing', () {
-    // Cards until the last print letter is acquired: print ones, and all.
-    (int, int) run(HandSpec? hand, int perDay) {
-      var states = known(8);
-      var print = 0, all = 0;
-      for (var day = 0; day < 20; day++) {
-        final clock = Clock(start.add(Duration(days: day)));
-        final p = planner(clock, states, 'd$day', hand: hand, withWords: false);
-        for (var i = 0; i < perDay; i++) {
-          final c = p.next();
-          if (c == null) break;
-          clock.advance(const Duration(seconds: 20));
-          p.recordOutcome(outcome(c, clock, legible: !second(c)));
-          all++;
-          if (!second(c)) print++;
-          if (letters.every((l) => p.states[l.id]?.state.isAcquiredOrBetter ?? false)) return (print, all);
-        }
-        states = Map.of(p.states);
+  test('one answer in the other hand changes nothing, nor does a shape both share', () {
+    final clock = Clock(start);
+    final p = planner(clock, known(8), 's', hand: spec(shape: (_) => HandShape.near), withWords: false);
+    write(p, clock, 1, cursive: true);
+    expect(write(p, clock, 4, cursive: false).every((c) => c.hand == null), isTrue);
+  });
+
+  test('a chosen hand stays, whatever is written', () {
+    for (final (choice, hand) in [(HandChoice.first, null), (HandChoice.second, h)]) {
+      final clock = Clock(start);
+      final p = planner(clock, known(8), 's', hand: spec(choice: choice, shape: (_) => HandShape.near), withWords: false);
+      final cards = write(p, clock, 20, cursive: choice == HandChoice.first);
+      expect({for (final c in cards) c.hand}, {hand}, reason: '$choice');
+    }
+  });
+
+  test('a new session shows the hand written last', () {
+    final clock = Clock(start);
+    final a = planner(clock, known(8), 'a', hand: spec(shape: (_) => HandShape.near), withWords: false);
+    write(a, clock, 8, cursive: true);
+    clock.advance(const Duration(hours: 20));
+    final b = planner(clock, Map.of(a.states), 'b', hand: spec(shape: (_) => HandShape.near), withWords: false);
+    expect(b.next()!.hand, h);
+  });
+
+  test('someone who writes only cursive gets on as fast as someone who writes only print', () {
+    int acquired(bool cursive) {
+      final clock = Clock(start);
+      final p = planner(clock, const {}, 's', hand: spec(shape: (_) => HandShape.near));
+      write(p, clock, 90, cursive: cursive);
+      return letters.where((l) => p.stateOf(l.id)?.state.isAcquiredOrBetter ?? false).length;
+    }
+
+    final print = acquired(false), cursive = acquired(true);
+    expect(print, greaterThan(10));
+    expect(cursive, greaterThanOrEqualTo(print - 1));
+  });
+
+  test('a script without a second hand has no other hand', () {
+    final clock = Clock(start);
+    final p = planner(clock, known(8), 's');
+    final c = p.next()!;
+    expect(p.hasTwoHands(c), isFalse);
+    expect(p.canSwitchHand(c), isFalse);
+    expect(simulate(p, clock, 60, legible: (c, _) => true).where(second), isEmpty);
+  });
+
+  group('having changed to cursive', () {
+    test('letters known in print are learned there, alike ones first, one card in three', () {
+      final clock = Clock(start);
+      final p = planner(clock, known(12), 's', hand: spec(choice: HandChoice.second), withWords: false);
+      final cards = write(p, clock, 60, cursive: true);
+      final taught = [for (final (i, c) in cards.indexed) if (c.teaches) i];
+      expect(taught, isNotEmpty);
+      for (final (n, i) in taught.indexed.skip(1)) {
+        expect(i - taught[n - 1], greaterThanOrEqualTo(3));
       }
-      return (9999, 9999);
-    }
+      expect(spec().shapes[cards[taught.first].itemId], HandShape.same);
+      expect(cards[taught.first].assistance, Assistance.recall, reason: 'one shape: asked at once');
+    });
 
-    // Within one session print takes exactly the cards it takes alone.
-    final alone = run(null, 200), beside = run(spec(), 200);
-    expect(beside.$1, alone.$1);
-    expect(beside.$2, lessThanOrEqualTo((alone.$1 / 0.7).ceil()));
+    test('one recall is enough where the shape is one', () {
+      final clock = Clock(start);
+      final p = planner(clock, known(8), 's', hand: spec(choice: HandChoice.second, shape: (_) => HandShape.same), withWords: false);
+      final c = write(p, clock, 1, cursive: true).single;
+      expect(p.states['${c.itemId}@$h']!.state, MasteryState.acquired);
+    });
 
-    // Over days there are a few more: a new session goes over the letters
-    // that were half learned when the last one ended (measured 62 for 55).
-    final split = run(spec(), 60);
-    expect(split.$1, lessThanOrEqualTo((alone.$1 * 1.2).ceil()));
-  });
-
-  test('no more than three cards in ten while print has letters to learn', () {
-    final clock = Clock(start);
-    final p = planner(clock, known(12), 's', hand: spec());
-    final cards = simulate(p, clock, 70, legible: (c, _) => true);
-    for (var i = 0; i + 10 <= cards.length; i++) {
-      expect(cards.skip(i).take(10).where(second).length, lessThanOrEqualTo(3), reason: 'from card $i');
-    }
-    expect(cards.where(second).length, greaterThan(8));
-  });
-
-  test('the same letter is not asked in both hands within three cards', () {
-    final clock = Clock(start);
-    final cards = simulate(planner(clock, known(12), 's', hand: spec()), clock, 70, legible: (c, _) => true);
-    for (final (i, c) in cards.indexed) {
-      if (c.hand == null || c.isWord) continue;
-      final before = cards.sublist(i < 3 ? 0 : i - 3, i).where((o) => o.hand == null && o.itemId == c.itemId);
-      expect(before, isEmpty, reason: 'card $i $c');
-    }
+    test('a letter failed there keeps its print', () {
+      final clock = Clock(start);
+      final p = planner(clock, known(8), 's', hand: spec(choice: HandChoice.second, shape: (_) => HandShape.fresh), withWords: false);
+      Card c;
+      do {
+        c = p.next()!;
+        p.recordOutcome(outcome(c, clock, legible: !c.teaches));
+        clock.advance(const Duration(seconds: 20));
+      } while (!c.teaches);
+      expect(p.states[c.itemId]!.state.isAcquiredOrBetter, isTrue);
+      expect(p.states['${c.itemId}@$h']!.state, MasteryState.learning);
+    });
   });
 
   group('words', () {
-    test('three in four in cursive once every letter is known there', () {
+    test('are right in either hand, and shown in the hand written', () {
       final clock = Clock(start);
-      final p = planner(clock, known(30, cursive: true), 's', hand: spec(joined: false));
-      final w = simulate(p, clock, 75, legible: (c, _) => true).where((c) => c.isWord && c.reads == null).toList();
-      final cursive = w.where((c) => c.hand != null).length;
-      expect(w.length, greaterThan(8));
-      // ignore: avoid_print
-      print('words in cursive: $cursive of ${w.length}');
-      expect(cursive / w.length, inInclusiveRange(0.65, 0.8));
-    });
-
-    test('never in cursive with a letter missing there', () {
-      final clock = Clock(start);
-      final states = known(30, cursive: true)..remove('cyrl-0@$h');
-      final p = planner(clock, states, 's', hand: spec(shape: (_) => HandShape.fresh));
-      for (final c in simulate(p, clock, 20, legible: (c, _) => c.isWord)) {
-        if (c.isWord && c.hand != null) {
-          expect(words.firstWhere((w) => w.id == c.itemId).components, isNot(contains('cyrl-0')));
-        }
-      }
-    });
-
-    test('a joined word is traced first', () {
-      final clock = Clock(start);
-      final cards = simulate(planner(clock, known(30, cursive: true), 's', hand: spec()), clock, 70, legible: (c, _) => true);
-      final first = <String, Assistance>{};
-      for (final c in cards.where((c) => c.isWord && c.hand != null)) {
-        first.putIfAbsent(c.itemId, () => c.assistance);
-      }
-      expect(first, isNotEmpty);
-      expect(first.values.toSet(), {Assistance.trace});
+      final p = planner(clock, known(30), 's', hand: spec(shape: (_) => HandShape.near));
+      final w = write(p, clock, 40, cursive: true).where((c) => c.isWord).toList();
+      expect(w, isNotEmpty);
+      expect(w.last.hand, h);
+      expect(p.states[w.last.itemId]!.recent.last.legible, isTrue);
+      expect(p.states.keys.where((k) => k.startsWith('word.') && k.contains('@')), isEmpty, reason: 'a word has one record');
     });
 
     test('words in cursive are read, and "I can\'t read it" brings them back sooner', () {
       final clock = Clock(start);
-      final p = planner(clock, known(30, cursive: true), 's', hand: spec());
+      final p = planner(clock, known(30, cursive: true), 's', hand: spec(choice: HandChoice.first));
       Card? read;
       for (var i = 0; i < 70 && read == null; i++) {
         final c = p.next()!;
@@ -219,43 +216,29 @@ void main() {
     });
   });
 
-  group('changing hand', () {
-    test('ten switches leave every record as it was', () {
-      final clock = Clock(start);
-      final p = planner(clock, known(8), 's', hand: spec());
-      p.next();
-      final before = {for (final e in p.states.entries) e.key: e.value.toJson().toString()};
-      for (var i = 0; i < 10; i++) {
-        final c = p.switchHand(i.isEven ? h : null);
-        expect(c.hand, i.isEven ? h : null);
-      }
-      expect({for (final e in p.states.entries) e.key: e.value.toJson().toString()}, before);
-      expect(p.takeChanged(), isEmpty);
-    });
+  test('ten switches leave every record as it was, and the help asked too', () {
+    final clock = Clock(start);
+    final p = planner(clock, known(8), 's', hand: spec());
+    final first = p.next()!;
+    final before = {for (final e in p.states.entries) e.key: e.value.toJson().toString()};
+    for (var i = 0; i < 10; i++) {
+      final c = p.switchHand(i.isEven ? h : null);
+      expect(c.hand, i.isEven ? h : null);
+      expect(c.assistance, first.assistance);
+    }
+    expect({for (final e in p.states.entries) e.key: e.value.toJson().toString()}, before);
+    expect(p.takeChanged(), isEmpty);
+  });
 
-    test('a letter not begun there starts by copying, and counts only there', () {
-      final clock = Clock(start);
-      final p = planner(clock, known(8), 's', hand: spec());
-      final c = p.next()!;
-      final print = p.states[c.itemId]?.toJson().toString();
-      final there = p.switchHand(h);
-      expect(there.assistance, Assistance.copy);
-      p.recordOutcome(outcome(there, clock, legible: false));
-      expect(p.states[c.itemId]?.toJson().toString(), print);
-      expect(p.states['${c.itemId}@$h']!.recent, hasLength(1));
+  test('a letter counts by the better of its hands', () {
+    final better = byBetterHand({
+      'a': const ItemState(key: 'a'),
+      'a@$h': acquiredState('a@$h', start),
+      'b': acquiredState('b', start),
+      'b@$h': const ItemState(key: 'b@$h'),
     });
-
-    test('the right letter in the other hand is neither a pass nor a failure', () {
-      final clock = Clock(start);
-      final p = planner(clock, known(30), 's', hand: spec(), withWords: false);
-      final c = p.next()!;
-      final before = p.states[c.itemId]!.toJson().toString();
-      p.answeredInOtherHand(h, clock.now());
-      expect(p.states[c.itemId]!.toJson().toString(), before);
-      expect(p.sessionAccuracy, 1.0);
-      final next = [for (var i = 0; i < 3; i++) p.next()!];
-      expect(next.map((n) => n.itemId), isNot(contains(c.itemId)));
-    });
+    expect(better.keys.toSet(), {'a', 'b'});
+    expect(better.values.every((s) => s.state.isAcquiredOrBetter), isTrue);
   });
 
   test('a second-hand key never collides with a first-hand one', () {

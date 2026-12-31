@@ -225,7 +225,7 @@ void main() {
 
   test('domains pack', () {
     final d = catalog.domains!;
-    expect(d.domains, hasLength(23));
+    expect(d.domains, hasLength(33));
     final mother = d.domains.first.words.first;
     expect(mother.meanings['fr'], 'mère');
     expect(mother.spellings['ru']!['text'], 'мама');

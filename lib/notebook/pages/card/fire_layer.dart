@@ -8,7 +8,7 @@ import 'slot_layers.dart';
 
 /// The warm edge around the box (`nf-ink-and-bling` D6). `Rewards.fire`
 /// decides when it is lit; it is never lit for a child.
-Widget? fireLayer(BuildContext context, SlotGeometry g, PracticeViewModel vm) =>
+Widget? fireLayer(BuildContext context, SlotGeometry g, WritingBoxView vm) =>
     FireLayer(key: const ValueKey('fire'), box: g.box, lit: vm.fire && !reduceMotionOf(context));
 
 /// Fades in and out slowly and stands still between: no flicker, and no

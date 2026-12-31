@@ -17,6 +17,7 @@ import 'preference.dart';
 import 'ref_strokes.dart';
 import 'reference_mask.dart';
 import 'render/reference_renderer.dart';
+import 'stage0.dart';
 import 'style_profile.dart';
 
 /// Another hand of the script an attempt may have been written in.
@@ -112,13 +113,13 @@ class HandwritingGrader {
     ]);
     final latin = await _latinFor(glyph, profile?.script);
     final forms = latin == null
-        ? const <ReferenceMask>[]
-        : await Future.wait([
+        ? const <String, ReferenceMask>{}
+        : {
             for (final MapEntry(key: id, value: family) in LatinJudgeConfig.forms.entries)
               if (family != style.fontFamily)
-                renderer.render(glyph, TextStyle(fontFamily: family, fontSize: style.fontSize), frame, styleKey: id),
-            for (final hand in otherHands) renderer.render(glyph, hand.style, frame, styleKey: hand.id),
-          ]);
+                id: await renderer.render(glyph, TextStyle(fontFamily: family, fontSize: style.fontSize), frame, styleKey: id),
+            for (final hand in otherHands) hand.id: await renderer.render(glyph, hand.style, frame, styleKey: hand.id),
+          };
     final base = GradingPipeline(config: config).run(
       strokes: strokes,
       frame: frame,
@@ -129,15 +130,24 @@ class HandwritingGrader {
       reference: reference,
       preference: preference ?? this.preference,
       latin: latin,
-      forms: forms,
+      forms: [...forms.values],
     );
+    if (latin != null && base.legible) {
+      return base.copyWith(otherHand: _writtenIn(base, strokes, frame, target, forms, otherHands));
+    }
 
-    // The right letter, written in another hand of the script?
+    // The right letter in another hand of the script is right: judged against
+    // the hand it was written in.
     if (!base.legible && !base.feedbackKeys.contains(FeedbackKeys.tooLittleInk)) {
-      for (final hand in otherHands) {
-        if (await _isRightIn(hand, strokes, frame, glyph, [...confs, ...comps], competitors, profile)) {
-          return Assessment(legible: false, scores: base.scores, feedbackKeys: const [], otherHand: hand.id);
-        }
+      // The judge learnt from people who mostly print: it may not know a
+      // letter of the cursive that is taught, asked for here or not.
+      final shown = latin != null && LatinJudgeConfig.taught(styleKey) ? OtherHand(styleKey!, style) : null;
+      for (final hand in [?shown, ...otherHands]) {
+        final there = await _rightIn(hand, strokes, frame, glyph, [...confs, ...comps], competitors, profile);
+        if (there == null) continue;
+        // One it reads as another letter is right only as a copy of a model.
+        if (latin != null && base.confusedWith != null && there.scores.match < LatinJudgeConfig.copied) continue;
+        return hand == shown ? there : there.copyWith(otherHand: hand.id);
       }
     }
 
@@ -178,10 +188,34 @@ class HandwritingGrader {
     return base;
   }
 
-  /// Whether [strokes] clearly are [glyph] in [hand]: legible there, and a
+  /// The one of [otherHands] a right Latin letter was written in: it does not
+  /// fit the [target], and of the [forms] it fits that hand's best (null: the
+  /// hand asked for, or a shape of the learner's own).
+  String? _writtenIn(
+    Assessment a,
+    List<GradingStroke> strokes,
+    GradingFrame frame,
+    ReferenceMask target,
+    Map<String, ReferenceMask> forms,
+    List<OtherHand> otherHands,
+  ) {
+    if (a.ownShape || otherHands.isEmpty) return null;
+    Assessment fit(ReferenceMask m) => Stage0Verifier(config).assess(strokes, frame, m, const [], script: 'latn');
+    if (fit(target).legible) return null;
+    for (final MapEntry(key: id, value: mask) in forms.entries) {
+      final there = fit(mask);
+      if (!there.legible || there.scores.match < a.scores.match) continue;
+      // Every print model is the print hand.
+      final print = LatinJudgeConfig.forms.containsKey(id);
+      return otherHands.where((h) => h.id == id || print && LatinJudgeConfig.forms.containsKey(h.id)).firstOrNull?.id;
+    }
+    return null;
+  }
+
+  /// The answer when [strokes] clearly are [glyph] in [hand]: legible there, and a
   /// better fit than any other letter ([others]) of the hand asked for, so
   /// that a wrong letter is never excused as another hand.
-  Future<bool> _isRightIn(
+  Future<Assessment?> _rightIn(
     OtherHand hand,
     List<GradingStroke> strokes,
     GradingFrame frame,
@@ -204,11 +238,12 @@ class HandwritingGrader {
       ],
       profile: profile,
     );
-    if (!there.legible) return false;
-    return others.every((o) {
+    if (!there.legible) return null;
+    final clear = others.every((o) {
       final a = pipeline.run(strokes: strokes, frame: frame, target: o, profile: profile);
       return a.scores.match + otherHandLead < there.scores.match;
     });
+    return clear ? there : null;
   }
 
   /// How much better the other hand's letter must fit than any other

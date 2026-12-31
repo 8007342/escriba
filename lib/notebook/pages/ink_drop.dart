@@ -1,27 +1,28 @@
 import 'dart:math' as math;
+import 'dart:ui' show Gradient;
 
-import 'package:flutter/widgets.dart';
+import 'package:flutter/widgets.dart' hide Gradient;
 
+import '../../ink/model.dart' show InkSample;
+import '../../ink/render/filters.dart' show InkPoint;
 import '../../ink/render/pen.dart';
+import '../../ink/render/shimmer.dart' show paintSparkles;
 import '../../notebook_ui/notebook_ui.dart';
 
-/// The inks as drops, close together, from dark to light; the chosen one is
-/// circled (`nf-ink-and-bling` D1).
-class InkDrops extends StatelessWidget implements RuledRow {
-  const InkDrops({super.key, required this.selected, required this.onSelected});
+/// The inks as squiggly lines written with the learner's own tip, close
+/// together, from dark to light; the chosen one is circled
+/// (`nf-ink-and-bling` D1).
+class InkLines extends StatelessWidget implements RuledRow {
+  const InkLines({super.key, required this.pen, required this.onSelected});
 
-  final InkColor selected;
+  final PenSettings pen;
   final ValueChanged<InkColor> onSelected;
 
-  /// The drop, its tap width and the inks on a line, for lines [width] wide.
-  static ({Size drop, double pitch, int columns}) sizesFor(double width) {
-    const inks = 16;
-    if (width >= 500) {
-      return (drop: const Size(24, 34), pitch: 40, columns: width >= 40 * inks ? inks : inks ~/ 2);
-    }
-    // Eight on a line down to 28 px each; a very narrow page takes four.
+  /// The tap width of a line and the lines in a row, on a page [width] wide.
+  static ({double pitch, int columns}) sizesFor(double width) {
+    // Eight in a row down to 28 px each; a very narrow page takes four.
     final columns = width >= 28 * 8 ? 8 : 4;
-    return (drop: const Size(20, 28), pitch: width >= 360 ? 30 : math.min(32, width / columns), columns: columns);
+    return (pitch: math.min(58, width / columns), columns: columns);
   }
 
   @override
@@ -34,7 +35,7 @@ class InkDrops extends StatelessWidget implements RuledRow {
         PageRow(
           child: LayoutBuilder(
             builder: (context, c) {
-              final (:drop, :pitch, :columns) = sizesFor(c.maxWidth);
+              final (:pitch, :columns) = sizesFor(c.maxWidth);
               final rows = (InkColor.values.length / columns).ceil();
               // Whole rules, and every tap area at least 44 high.
               final lines = (rows * 44 / m.lineSpacing).ceil();
@@ -47,12 +48,14 @@ class InkDrops extends StatelessWidget implements RuledRow {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         for (final ink in InkColor.values.skip(r * columns).take(columns))
-                          _Drop(
+                          _Choice(
                             key: Key('pen-ink-${ink.label}'),
-                            ink: ink,
-                            size: drop,
+                            seed: 'pen-ink-${ink.label}',
+                            label: 'colour: ${ink.label}',
+                            painter: InkLinePainter(pen.copyWith(color: ink, shimmer: Shimmer.none)),
+                            size: Size(pitch * 0.8, 24),
                             tap: Size(pitch, height),
-                            selected: ink == selected,
+                            selected: ink == pen.color,
                             onTap: () => onSelected(ink),
                           ),
                       ],
@@ -67,17 +70,83 @@ class InkDrops extends StatelessWidget implements RuledRow {
   }
 }
 
-class _Drop extends StatelessWidget {
-  const _Drop({
+/// "a drop of:" what makes the ink shine. Every drop is of the chosen ink,
+/// with that accent in it, so all of them change with the ink.
+class InkDrops extends StatelessWidget implements RuledRow {
+  const InkDrops({super.key, required this.ink, required this.selected, required this.onSelected});
+
+  final InkColor ink;
+  final Shimmer selected;
+  final ValueChanged<Shimmer> onSelected;
+
+  static const drop = Size(30, 42);
+
+  @override
+  Widget build(BuildContext context) {
+    final m = RulesScope.of(context);
+    // Whole rules for the drops, with room for the circle.
+    final height = ((drop.height + 14) / m.lineSpacing).ceil() * m.lineSpacing;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        PageRow(child: OnRules(child: Text('a drop of:', style: HandStyles.small(m)))),
+        PageRow(
+          child: LayoutBuilder(
+            builder: (context, c) {
+              final pitch = math.min(76.0, c.maxWidth / Shimmer.values.length);
+              return Row(
+                children: [
+                  for (final v in Shimmer.values)
+                    Column(
+                      children: [
+                        _Choice(
+                          key: Key('pen-shimmer-${v.label}'),
+                          seed: 'pen-shimmer-${v.label}',
+                          label: 'a drop of: ${v.label}',
+                          painter: InkDropPainter(ink, v),
+                          size: drop,
+                          tap: Size(pitch, height),
+                          selected: v == selected,
+                          onTap: () => onSelected(v),
+                        ),
+                        ExcludeSemantics(
+                          child: GestureDetector(
+                            behavior: HitTestBehavior.opaque,
+                            onTap: () => onSelected(v),
+                            child: SizedBox(
+                              width: pitch,
+                              height: m.lineSpacing,
+                              child: Center(child: Text(v.label, maxLines: 1, softWrap: false, style: HandStyles.small(m, color: NotebookPalette.ink))),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                ],
+              );
+            },
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// A small drawing to pick, circled by hand when it is the chosen one.
+class _Choice extends StatelessWidget {
+  const _Choice({
     super.key,
-    required this.ink,
+    required this.seed,
+    required this.label,
+    required this.painter,
     required this.size,
     required this.tap,
     required this.selected,
     required this.onTap,
   });
 
-  final InkColor ink;
+  final String seed, label;
+  final CustomPainter painter;
   final Size size, tap;
   final bool selected;
   final VoidCallback onTap;
@@ -87,7 +156,7 @@ class _Drop extends StatelessWidget {
     identifier: semanticsIdOf(key),
     button: true,
     selected: selected,
-    label: 'colour: ${ink.label}',
+    label: label,
     onTap: onTap,
     child: GestureDetector(
       behavior: HitTestBehavior.opaque,
@@ -102,17 +171,17 @@ class _Drop extends StatelessWidget {
                 ? null
                 : SketchPainter(
                     build: (s) => Hand.of(
-                      'pen-ink-${ink.label}',
+                      seed,
                     ).loop(Rect.fromCenter(center: s.center(Offset.zero), width: size.width - 2, height: size.height)),
                     color: NotebookPalette.ink,
                     width: 1.8,
                     progress: circled,
-                    repaintKey: ink,
+                    repaintKey: seed,
                   ),
             child: child,
           ),
           child: Center(
-            child: CustomPaint(size: size, painter: InkDropPainter(ink)),
+            child: CustomPaint(size: size, painter: painter),
           ),
         ),
       ),
@@ -120,16 +189,45 @@ class _Drop extends StatelessWidget {
   );
 }
 
-/// A drop of [ink]: a teardrop, point up and leaning a little to the right,
-/// with a glint of paper at its lower left.
-class InkDropPainter extends CustomPainter {
-  const InkDropPainter(this.ink);
+/// A squiggle written with [pen].
+class InkLinePainter extends CustomPainter {
+  const InkLinePainter(this.pen);
 
-  final InkColor ink;
+  final PenSettings pen;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final hand = Hand.of(ink.name);
+    const n = 36;
+    final wave = [
+      for (var i = 0; i <= n; i++)
+        InkSample(
+          x: size.width * (0.06 + 0.88 * i / n),
+          y: size.height * (0.5 - 0.27 * math.sin(i / n * math.pi * 3)),
+          tMicros: i * 12000,
+          pressure: 0.6,
+        ),
+    ];
+    pen.brushOn(unit: 62, nibWidth: 0.075, nibAngle: -0.61).paintStroke(canvas, wave);
+  }
+
+  @override
+  bool shouldRepaint(InkLinePainter old) => old.pen != pen;
+}
+
+/// A drop of [ink] with [shimmer] in it: a teardrop, point up and leaning a
+/// little to the right, with a glint of paper at its lower left.
+class InkDropPainter extends CustomPainter {
+  const InkDropPainter(this.ink, this.shimmer);
+
+  final InkColor ink;
+  final Shimmer shimmer;
+
+  /// How much larger than in a stroke the flakes are.
+  static const _near = 1.7;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final hand = Hand.of(shimmer.name);
     final w = size.width, h = size.height;
     // Of a drop 2 wide and 2.8 high about its middle, wobbled by the hand.
     Offset p(double x, double y) => Offset(x * w / 2, y * h / 2.8) + hand.jo(w * 0.018);
@@ -144,7 +242,27 @@ class InkDropPainter extends CustomPainter {
     curve(p(0.86, 1.02), p(0.48, 1.36), foot);
     curve(p(-0.48, 1.36), p(-0.86, 1.02), left);
     curve(p(-0.86, -0.16), p(-0.16, -0.78), tip);
-    canvas.drawPath(body, Paint()..color = ink.color);
+    final fill = Paint()..color = ink.color;
+    // The sheen and flakes of a stroke of this ink, seen from close by: the
+    // accent gathers where the drop is full.
+    if (shimmer.sheen case final sheen?) {
+      fill.shader = Gradient.linear(
+        Offset(-w * 0.3, -h * 0.3),
+        Offset(w * 0.32, h * 0.4),
+        [ink.color, ink.color, Color.lerp(ink.color, sheen, 0.8)!],
+        const [0, 0.4, 1],
+      );
+    }
+    canvas
+      ..drawPath(body, fill)
+      ..save()
+      ..scale(_near);
+    paintSparkles(canvas, body.transform((Matrix4.identity()..scaleByDouble(1 / _near, 1 / _near, 1, 1)).storage), [
+      for (var row = 0; row <= 8; row++)
+        for (final x in row.isEven ? const [-0.5, 0.5] : const [0.5, -0.5])
+          InkPoint(x * w / _near, (row / 8 - 0.5) * h / _near, 0, 0.5),
+    ], 13 / _near, shimmer);
+    canvas.restore();
     // The hairline where the wet edge ends, a little outside its right side.
     final edge = Path()
       ..moveTo(w * 0.2, -h * 0.24)
@@ -159,5 +277,5 @@ class InkDropPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(InkDropPainter old) => old.ink != ink;
+  bool shouldRepaint(InkDropPainter old) => old.ink != ink || old.shimmer != shimmer;
 }

@@ -1,25 +1,23 @@
-/// Startup: loads the catalog and opens the learner's repository behind a
-/// notebook-styled loading page, then shows the notebook.
+/// Startup: loads the catalog and opens the learner's repository behind the
+/// closed notebook, which then opens onto the exercise last used.
 library;
 
 import 'dart:async';
 import 'dart:ui' show PlatformDispatcher;
 
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/widgets.dart';
 
 import '../content/asset_loader.dart';
 import '../content/catalog.dart';
+import '../notebook/notebook.dart' show NotebookPlace;
 import '../notebook/opening/cover_opening.dart';
-import '../notebook/paper_page.dart';
-import '../notebook/paper_painter.dart';
-import '../notebook/wood_painter.dart';
-import '../notebook_ui/notebook_ui.dart';
 import '../storage/storage.dart';
 import '../storage/default_repository.dart';
 import 'app.dart';
 import 'e2e.dart';
 import 'real_view_models.dart';
 import 'script_info.dart';
+import 'section.dart';
 import 'services.dart';
 import 'view_models.dart';
 
@@ -64,6 +62,20 @@ Future<NotebookViewModels> startEngines({
   return realViewModels(services);
 }
 
+/// Whether [PracticeLeaf.scribble] has a page to open on; without, a stored
+/// scribble opens the mixed practice.
+const scribblePageReady = true;
+
+/// Where the cover opens: the exercise last used, never another section.
+NotebookPlace openingPlace(PracticeViewModel practice, {bool scribbles = scribblePageReady}) {
+  var leaf = practice.openLeaf;
+  if (leaf == PracticeLeaf.scribble && !scribbles) {
+    practice.setMode(PracticeMode.mix);
+    leaf = PracticeLeaf.now;
+  }
+  return (section: Section.practice, leaf: leaf);
+}
+
 class EscribaBootstrap extends StatefulWidget {
   const EscribaBootstrap({super.key, this.start});
 
@@ -76,66 +88,58 @@ class EscribaBootstrap extends StatefulWidget {
 
 class _EscribaBootstrapState extends State<EscribaBootstrap> {
   NotebookViewModels? _vms;
+  NotebookPlace? _place;
+  bool? _leftHanded;
   Object? _error;
 
   @override
   void initState() {
     super.initState();
-    (widget.start ?? startEngines)().then(
-      (v) => mounted ? setState(() => _vms = v) : null,
+    _start();
+  }
+
+  @override
+  void dispose() {
+    _vms?.practice.removeListener(_handChanged);
+    super.dispose();
+  }
+
+  void _start() {
+    Future.sync(widget.start ?? startEngines).then(
+      (v) {
+        if (!mounted) return;
+        // Nothing is read aloud or checked behind the cover.
+        v.practice.setCardShown(false);
+        v.practice.addListener(_handChanged);
+        setState(() {
+          _place = openingPlace(v.practice);
+          _leftHanded = v.practice.quickSettings.pen.leftHanded;
+          _vms = v;
+        });
+      },
       onError: (Object e) => mounted ? setState(() => _error = e) : null,
     );
+  }
+
+  void _retry() {
+    setState(() => _error = null);
+    _start();
+  }
+
+  /// The closed notebook of the next start lies where this hand has it.
+  void _handChanged() {
+    final left = _vms!.practice.quickSettings.pen.leftHanded;
+    if (left != _leftHanded) setState(() => _leftHanded = left);
   }
 
   @override
   Widget build(BuildContext context) {
     final vms = _vms;
     return CoverOpening(
-      child: vms != null
-          ? EscribaApp(viewModels: vms)
-          : Directionality(
-              textDirection: TextDirection.ltr,
-              child: LoadingNotebook(error: _error),
-            ),
-    );
-  }
-}
-
-/// A single sheet on the desk: "opening your notebook…".
-class LoadingNotebook extends StatelessWidget {
-  const LoadingNotebook({super.key, this.error});
-
-  final Object? error;
-
-  @override
-  Widget build(BuildContext context) {
-    return DefaultTextStyle(
-      style: const TextStyle(fontFamily: NotebookFonts.hand, color: NotebookPalette.ink, fontSize: 18),
-      child: Stack(
-        children: [
-          const Positioned.fill(child: RasterizedPaint(painter: WoodPainter())),
-          Center(
-            child: SizedBox(
-              width: 340,
-              height: 260,
-              child: PaperPage(
-                side: PageSide.single,
-                number: 0,
-                child: RuledPage(
-                  scroll: false,
-                  children: [
-                    HandText('escriba', title: true),
-                    if (error == null)
-                      const HandText('opening your notebook…', key: Key('loading'))
-                    else
-                      HandText("the notebook didn't open: $error", color: NotebookPalette.redPen),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
+      open: vms == null ? null : (reveal) => EscribaApp(viewModels: vms, initial: _place, reveal: reveal),
+      leftHanded: _leftHanded,
+      error: _error,
+      onRetry: _retry,
     );
   }
 }
