@@ -205,9 +205,8 @@ class Assessment {
   /// The confusable glyph the attempt resembles more than the target, if any.
   final String? confusedWith;
 
-  /// The hand this attempt is the right letter in, when that is not the hand
-  /// asked for (the attempt is then not [legible] as what was asked, but
-  /// nothing is wrong with it either).
+  /// The hand this attempt was written in, when that is not the hand of the
+  /// model shown. It is right all the same, and measured against that hand.
   final String? otherHand;
 
   /// Match score per confusable glyph.
@@ -230,6 +229,7 @@ class Assessment {
   final InkHighlight highlight;
 
   Assessment copyWith({
+    String? otherHand,
     List<String>? feedbackKeys,
     StrokeOrderResult? order,
     QualityResult? quality,
@@ -242,7 +242,7 @@ class Assessment {
     scores: scores,
     feedbackKeys: feedbackKeys ?? this.feedbackKeys,
     confusedWith: confusedWith,
-    otherHand: otherHand,
+    otherHand: otherHand ?? this.otherHand,
     confusableMatches: confusableMatches,
     order: order ?? this.order,
     quality: quality ?? this.quality,

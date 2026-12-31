@@ -65,12 +65,6 @@ class WordGrader {
   List<String> _alike(String script, String? styleKey, String letter) =>
       handGrading[styleKey]?.lookalikesOf(letter) ?? lookalikes?.call(script, letter) ?? const [];
 
-  /// How well every stretch of a word whose letters join must fit: with the
-  /// joins drawn, a word follows its model closely, and one wrong letter
-  /// hides in the average. Measured on simulated hands: no right word lost,
-  /// a third fewer wrong ones than at the usual limit.
-  static const _joinedWindowMatch = 0.76;
-
   static bool isCellWord(String? script) => cellScripts.contains(script);
 
   static List<String> _characters(String word) => [
@@ -419,8 +413,7 @@ class WordGrader {
     // a good fit everywhere, rather say the strokes were shared out wrongly.)
     final off = apart?.letters.where((a) => !a.legible).toList() ?? const <Assessment>[];
     final misread = off.length == 1 && off.single.scores.match < _clearlyRead && cmp.worst < _clearlyRead;
-    final joined = handGrading[styleKey]?.joined ?? false;
-    var passes = cmp.passes(t) && !misread && !(joined && cmp.worst < _joinedWindowMatch);
+    var passes = cmp.passes(t) && !misread && cmp.worst >= (handGrading[styleKey]?.joinedStretch ?? 0);
     String? confusedWith;
     if (passes && script != null) {
       for (final other in _lookalikeWords(script, styleKey, word)) {

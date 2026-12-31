@@ -95,12 +95,12 @@ class HandwritingGrader {
       preference: preference ?? this.preference,
     );
 
-    // The right letter, written in another hand of the script?
+    // The right letter in another hand of the script is right: judged against
+    // the hand it was written in.
     if (!base.legible && !base.feedbackKeys.contains(FeedbackKeys.tooLittleInk)) {
       for (final hand in otherHands) {
-        if (await _isRightIn(hand, strokes, frame, glyph, [...confs, ...comps], competitors, profile)) {
-          return Assessment(legible: false, scores: base.scores, feedbackKeys: const [], otherHand: hand.id);
-        }
+        final there = await _rightIn(hand, strokes, frame, glyph, [...confs, ...comps], competitors, profile);
+        if (there != null) return there.copyWith(otherHand: hand.id);
       }
     }
 
@@ -141,10 +141,10 @@ class HandwritingGrader {
     return base;
   }
 
-  /// Whether [strokes] clearly are [glyph] in [hand]: legible there, and a
+  /// The answer when [strokes] clearly are [glyph] in [hand]: legible there, and a
   /// better fit than any other letter ([others]) of the hand asked for, so
   /// that a wrong letter is never excused as another hand.
-  Future<bool> _isRightIn(
+  Future<Assessment?> _rightIn(
     OtherHand hand,
     List<GradingStroke> strokes,
     GradingFrame frame,
@@ -167,11 +167,12 @@ class HandwritingGrader {
       ],
       profile: profile,
     );
-    if (!there.legible) return false;
-    return others.every((o) {
+    if (!there.legible) return null;
+    final clear = others.every((o) {
       final a = pipeline.run(strokes: strokes, frame: frame, target: o, profile: profile);
       return a.scores.match + otherHandLead < there.scores.match;
     });
+    return clear ? there : null;
   }
 
   /// How much better the other hand's letter must fit than any other

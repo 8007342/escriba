@@ -69,6 +69,9 @@ flutter:
     # nf-opening: the cover
     # nf-scribbles: sentences, templates and art
     # nf-pace-and-hands: Latin cursive fonts loaded on demand
+    - assets/fonts/script/PlaywriteUSModern-Regular.ttf
+    - assets/fonts/script/PlaywriteES-Regular.ttf
+    - assets/fonts/script/PlaywriteFRModerne-Regular.ttf
   # Handwriting UI fonts (OFL, subsetted; see assets/fonts/ui/SOURCES.txt).
   fonts:
     - family: Kalam
@@ -115,7 +118,7 @@ flutter:
     - family: MarckScript
       fonts:
         - asset: assets/fonts/script/MarckScript-Regular.ttf
-    # nf-pace-and-hands: Latin cursive fonts
+    # nf-pace-and-hands: Latin cursive fonts are assets, loaded on demand
 
   # To add assets to your application, add an assets section, like this:
   # assets:

@@ -178,6 +178,14 @@ class Stage0Verifier {
         }
       }
     }
+    // A near miss: how well the other letters fit, for "known, untidy". The
+    // verdict does not depend on it.
+    if (!passes && beatsConfusables && cmpT.match >= t.matchThreshold - 0.10 && cmpT.match < t.matchThreshold) {
+      for (final c in competitors) {
+        if (c.isEmpty || c.glyph == target.glyph || matches.containsKey(c.glyph) || indistinct(target, c, t)) continue;
+        matches[c.glyph] = compare(grid, c, t).match;
+      }
+    }
     final legible = passes && beatsConfusables;
 
     final feedback = <String>[];

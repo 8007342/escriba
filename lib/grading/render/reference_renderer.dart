@@ -34,6 +34,9 @@ class ReferenceMaskRenderer {
         '${r(frame.box.width * m.scale)}x${r(frame.box.height * m.scale)}$layout';
   }
 
+  /// One hand may be drawn in several fonts (Latin cursive by language).
+  static String _fontKey(TextStyle style, String? styleKey) => [?styleKey, ?style.fontFamily].join('/');
+
   /// Returns the cached reference or renders it. [style] supplies the font
   /// family (and weight); its size is replaced by `frame.unit`.
   ///
@@ -41,7 +44,7 @@ class ReferenceMaskRenderer {
   /// (a window of a word: the grid covers [frame], the word sits where the
   /// whole word's frame puts it).
   Future<ReferenceMask> render(String glyph, TextStyle style, GradingFrame frame, {String? styleKey, GRect? layoutBox}) {
-    final key = cacheKey(glyph, styleKey ?? style.fontFamily ?? 'default', frame, layoutBox: layoutBox);
+    final key = cacheKey(glyph, _fontKey(style, styleKey), frame, layoutBox: layoutBox);
     final hit = _cache.remove(key);
     if (hit != null) {
       _cache[key] = hit; // LRU: move to the end
@@ -58,7 +61,7 @@ class ReferenceMaskRenderer {
   /// The whole [word] at letter scale (`word_shape.dart`), cached: it does
   /// not depend on the frame.
   Future<WordReference> renderWord(String word, TextStyle style, {String? styleKey}) {
-    final key = '${styleKey ?? style.fontFamily ?? 'default'}|$word';
+    final key = '${_fontKey(style, styleKey)}|$word';
     final hit = _words.remove(key);
     if (hit != null) return _words[key] = hit;
     if (_words.length >= 48) _words.remove(_words.keys.first);
