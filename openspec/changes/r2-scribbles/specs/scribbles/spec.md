@@ -1,0 +1,42 @@
+# Spec Delta: Scribbles
+
+## ADDED Requirements
+
+### Requirement: A marker follows the voice
+While a sentence is read aloud, the page SHALL mark the word being spoken where it stands, the gap included. It SHALL mark nothing when the place is not known, and SHALL draw no frames once speech ends.
+
+#### Scenario: A line break inside the sentence
+- **WHEN** the spoken word stands on the second line
+- **THEN** it is marked there
+
+#### Scenario: No place
+- **WHEN** the voice gives no place, or a place in another text
+- **THEN** nothing is marked
+
+### Requirement: One estimate for Mix and Scribbles
+What a scribble asks for SHALL follow from the estimate that drives the Mix, and answers on scribbles SHALL change that estimate. A learner likely to write words SHALL no longer be asked for single letters.
+
+#### Scenario: A quick learner
+- **WHEN** a learner writes the first letters from memory
+- **THEN** whole words follow within a few scribbles
+
+### Requirement: The seeded answer
+Only the word seeded in the sentence SHALL be right. A readable other word SHALL be told which word was meant and SHALL NOT be called bad writing.
+
+#### Scenario: Another word
+- **WHEN** the learner clearly writes "gato" where "perro" is missing
+- **THEN** one line says that it reads "gato" and that "perro" was meant
+
+### Requirement: A letter has its own box
+A missing letter SHALL be asked in a box that is narrower than a word's, close to its neighbours, with a dashed outline.
+
+#### Scenario: Inside a word
+- **WHEN** a letter is missing inside a word
+- **THEN** its box is narrower than high and dashed, and a word's box is solid
+
+### Requirement: Notes around the page
+Hints SHALL be small notes at different angles and sizes on free paper, in the same places when the page is opened again. They SHALL NOT cover the sentence, the box, the art or the controls. Some SHALL show a believable mistake struck out beside the right word. No note SHALL show the answer.
+
+#### Scenario: Off
+- **WHEN** hints are off
+- **THEN** there are no notes
