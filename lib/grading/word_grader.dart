@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/painting.dart';
+import 'package:flutter/services.dart';
 
 import 'assessment.dart';
 import 'completion.dart';
@@ -9,6 +10,10 @@ import 'geometry/geometry.dart';
 import 'hands.dart';
 import 'highlight.dart';
 import 'input.dart';
+import 'latin_judge.dart';
+import 'latin_word.dart';
+import 'latin_word_config.dart';
+import 'letter_net.dart';
 import 'neural_recognizer.dart';
 import 'reference_mask.dart' show ReferenceMask;
 import 'pipeline.dart';
@@ -27,6 +32,9 @@ typedef CellReferenceFinder = Future<RefGlyph?> Function(String track, String gl
 /// Finds the characters easily taken for another one of a grading script.
 typedef LookalikeFinder = List<String> Function(String script, String glyph);
 
+/// The letters of a track (its id), as they are written in words.
+typedef AlphabetFinder = List<String> Function(String track);
+
 /// Scripts whose characters each fill a square cell (grading keys).
 const cellScripts = {'hani', 'hans', 'hant', 'jpan', 'hang'};
 
@@ -40,6 +48,8 @@ const cellScripts = {'hani', 'hans', 'hant', 'jpan', 'hang'};
 /// * Every script but the first kind: the whole word at letter scale, aligned elastically
 ///   along the line, dots counted where they belong (`word_shape.dart`); a
 ///   confident [neural] reading can also pass it.
+/// * Latin words in separate letters: read with real people's letters first
+///   (`latin_word.dart`), and only what that does not pass by their outline.
 ///
 /// Failed words always populate [Assessment.highlight], and only where the
 /// ink departs from the model, in the learner's writing-slot coordinates.
@@ -50,7 +60,11 @@ class WordGrader {
     this.neural,
     this.references,
     this.lookalikes,
-  }) : renderer = renderer ?? ReferenceMaskRenderer();
+    this.alphabet,
+    this.readsLatin = WordConfig.enabled,
+    AssetBundle? bundle,
+  }) : _bundle = bundle ?? rootBundle,
+       renderer = renderer ?? ReferenceMaskRenderer();
 
   final ReferenceMaskRenderer renderer;
   final GradingConfig config;
@@ -61,6 +75,53 @@ class WordGrader {
   /// look-alike: the better fit wins.
   final LookalikeFinder? lookalikes;
   static const _maxLookalikes = 12;
+
+  /// The letters a Latin word may be misspelt with (null: a to z).
+  final AlphabetFinder? alphabet;
+
+  /// Latin words in separate letters are read with real people's letters.
+  final bool readsLatin;
+  final AssetBundle _bundle;
+  Future<LatinWordJudge?>? _latin;
+
+  /// The judge of [word] in separate letters, loaded with the first Latin
+  /// word (null: a letter it does not know, or its files cannot be read; the
+  /// next word tries again).
+  Future<LatinWordJudge?> _latinFor(String word) async {
+    if (!readsLatin) return null;
+    final judge = await (_latin ??= () async {
+      try {
+        final letters = await _bundle.load(LatinJudgeConfig.asset), more = await _bundle.load(WordConfig.letters), net = await _bundle.load(WordConfig.net);
+        return LatinWordJudge(LatinJudge.parse(letters), LatinJudge.parse(more), LetterNet.parse(net));
+      } catch (_) {
+        return null;
+      }
+    }());
+    if (judge == null) _latin = null;
+    return judge != null && judge.knows(word) ? judge : null;
+  }
+
+  /// Whether [word] has nearly as many strokes of a letter's size as letters:
+  /// print, though the pen may have run on from one letter to the next.
+  static bool _mostlyApart(List<GradingStroke> strokes, String word) {
+    double height(GradingStroke s) => Bounds.of([for (final p in s.points) P2(p.x, p.y)])?.height ?? 0;
+    final heights = [for (final s in strokes) height(s)], tallest = heights.fold(0.0, math.max);
+    final letters = LatinWordJudge.lettersIn(word).length;
+    return letters > 2 && heights.where((h) => h > 0.25 * tallest).length >= 0.6 * letters;
+  }
+
+  /// What [strokes] say when they are read letter by letter (null: they are
+  /// joined, or cannot be read that way).
+  Future<WordVerdict?> _readLatin(List<GradingStroke> strokes, String word, WordReference model, TextStyle style, String? styleKey, String? track) async {
+    if (handGrading[styleKey]?.joined ?? false) return null;
+    final judge = await _latinFor(word);
+    if (judge == null || !_mostlyApart(strokes, word) && await _isJoined(strokes, word, model, style, styleKey)) return null;
+    return judge.judge(
+      [for (final s in strokes) [for (final p in s.points) P2(p.x, p.y)]],
+      word,
+      alphabet: (track == null ? null : alphabet?.call(track)) ?? WordConfig.plain,
+    );
+  }
 
   /// The look-alikes of [letter] in the hand [styleKey] asks for.
   List<String> _alike(String script, String? styleKey, String letter) =>
@@ -97,7 +158,7 @@ class WordGrader {
     bool? rtl,
   }) async {
     if (isCellWord(script)) return _gradeCells(strokes, frame, word, style, styleKey, script!, track);
-    return _gradeLine(strokes, frame, word, style, styleKey, script, rtl ?? _isRtl(word));
+    return _gradeLine(strokes, frame, word, style, styleKey, script, rtl ?? _isRtl(word), track);
   }
 
   /// Whether letters of the Latin [word] are joined: some stroke is much wider
@@ -135,7 +196,7 @@ class WordGrader {
     if (strokes.every((s) => s.points.isEmpty)) return CompletionEstimate.empty;
     return isCellWord(script)
         ? _estimateCells(strokes, frame, word, style, styleKey, script!, track)
-        : _estimateLine(strokes, frame, word, style, styleKey, script);
+        : _estimateLine(strokes, frame, word, style, styleKey, script, track);
   }
 
   // ------------------------------------------------------------ cells
@@ -426,6 +487,96 @@ class WordGrader {
     String? styleKey,
     String? script,
     bool rtl,
+    String? track,
+  ) async {
+    final v = script == 'latn' ? await _readLatin(strokes, word, await renderer.renderWord(word, style, styleKey: styleKey), style, styleKey, track) : null;
+    final a = v?.answer == WordAnswer.right ? null : await _gradeOutline(strokes, frame, word, style, styleKey, script, rtl);
+    if (v == null) return a!;
+    if (a != null && a.feedbackKeys.contains(FeedbackKeys.tooLittleInk)) return a;
+    // A copy of the model is right in every letter: somebody drew the model.
+    // A looser fit is right only as long as its letters say nothing else.
+    if (a != null && a.legible && (v.answer == WordAnswer.unsure || await _copies(a, strokes, frame, word, style, styleKey))) return a;
+    return _asRead(v, a, strokes, frame, word, style, styleKey);
+  }
+
+  /// Whether the word [a] passed follows the model closely everywhere: one
+  /// wrong letter hides in the average.
+  Future<bool> _copies(Assessment a, List<GradingStroke> strokes, GradingFrame frame, String word, TextStyle style, String? styleKey) async {
+    if (a.scores.match < LatinJudgeConfig.copied) return false;
+    if (a.letters != null) return true;
+    final cmp = WordComparison.of(strokes, frame, await renderer.renderWord(word, style, styleKey: styleKey), config.stage0For('latn'));
+    return cmp != null && cmp.worst >= LatinJudgeConfig.copied;
+  }
+
+  /// The assessment of a Latin word read letter by letter; [outline] is what
+  /// its outline says (null when it was not asked).
+  Future<Assessment> _asRead(
+    WordVerdict v,
+    Assessment? outline,
+    List<GradingStroke> strokes,
+    GradingFrame frame,
+    String word,
+    TextStyle style,
+    String? styleKey,
+  ) async {
+    final cmp = WordComparison.of(strokes, frame, await renderer.renderWord(word, style, styleKey: styleKey), config.stage0For('latn'));
+    final right = v.answer == WordAnswer.right, unsure = v.answer == WordAnswer.unsure;
+    final off = [for (final l in v.letters) if (!l.right) l];
+    final scores = Stage0Scores(
+      // How near its letters are to other people's: the outline of one font
+      // says little about them.
+      shape: right ? 0.7 + 0.3 * v.letters.fold(0.0, (a, l) => a + l.closeness) / v.letters.length : outline?.scores.shape ?? 0,
+      proportion: cmp == null ? 0 : gaussLog(cmp.sizeRatio, 0.3) * gaussLog(cmp.aspectRatio, 0.45),
+      position: cmp == null ? 0 : math.exp(-math.pow(cmp.offset.x / 0.6, 2)) * math.exp(-math.pow(cmp.offset.y / 0.3, 2)),
+      coverage: cmp?.coverage ?? 0,
+      extraInk: cmp?.extraInk ?? 0,
+      match: right ? 0 : outline?.scores.match ?? 0,
+    );
+    final looks = off.length == 1 && (off.single.looksLike ?? '').isNotEmpty ? off.single.looksLike : null;
+    // Which letters are off, when most are not; else what the outline finds.
+    final marks = [if (off.length * 2 <= v.letters.length) for (final l in off) ...l.ink];
+    final keys = <String>[
+      if (looks != null) FeedbackKeys.confusable,
+      if (off.any((l) => l.looksLike == LetterReading.notThere && l.ink.isNotEmpty)) FeedbackKeys.extraInk,
+      if (off.any((l) => l.ink.isEmpty)) FeedbackKeys.missingParts,
+      if (looks == null) ...?outline?.feedbackKeys,
+    ];
+    return Assessment(
+      legible: right,
+      scores: scores,
+      feedbackKeys: right
+          ? [
+              if ((cmp?.sizeRatio ?? 1) < 0.7) FeedbackKeys.writeLarger,
+              if ((cmp?.sizeRatio ?? 1) > 1.4) FeedbackKeys.writeSmaller,
+            ]
+          : unsure
+          ? const []
+          : keys.isEmpty
+          ? const [FeedbackKeys.shape]
+          : keys.toSet().take(config.maxFeedback).toList(),
+      confusedWith: right || unsure ? null : looks,
+      highlight: right
+          ? InkHighlight.none
+          : unsure
+          ? InkHighlight(model: cmp?.modelOnInk ?? const [])
+          : marks.isNotEmpty
+          ? InkHighlight(extra: marks)
+          : outline?.highlight ?? InkHighlight.none,
+      letters: [for (final l in v.letters) l.right],
+      reading: v.letters,
+      judge: unsure ? Assessment.eye : 'elastic',
+      ownShape: right,
+    );
+  }
+
+  Future<Assessment> _gradeOutline(
+    List<GradingStroke> strokes,
+    GradingFrame frame,
+    String word,
+    TextStyle style,
+    String? styleKey,
+    String? script,
+    bool rtl,
   ) async {
     final apart = await _bestLetters(strokes, frame, word, style, styleKey, script, rtl);
     if (apart != null) {
@@ -559,6 +710,7 @@ class WordGrader {
     TextStyle style,
     String? styleKey,
     String? script,
+    String? track,
   ) async {
     final apart = await _bestLetters(strokes, frame, word, style, styleKey, script, _isRtl(word));
     if (apart != null && apart.letters.every((a) => a.legible)) {
@@ -568,6 +720,11 @@ class WordGrader {
     final ref = await renderer.renderWord(word, style, styleKey: styleKey);
     final cmp = WordComparison.of(strokes, frame, ref, t);
     if (cmp == null) return CompletionEstimate.empty;
+    // A finished word in the learner's own letters: the outline of a font
+    // finds parts missing, other people's letters do not.
+    if (script == 'latn' && (await _readLatin(strokes, word, ref, style, styleKey, track))?.answer == WordAnswer.right) {
+      return const CompletionEstimate(Completeness.complete);
+    }
     // Devanagari: the headline is a stroke of its own, often the last.
     var headline = 1.0;
     if (script == 'deva') {

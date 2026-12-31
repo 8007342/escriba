@@ -204,12 +204,14 @@ class AppServices extends ChangeNotifier {
         );
     final loader = RefGlyphLoader();
     this.refs = refs ?? loader.find;
+    final letters = LookalikeIndex(catalog);
     final words = WordGrader(
       renderer: grader.renderer,
       config: grader.config,
       neural: this.neural,
       references: (script, glyph) => this.refs(glyph, ScriptInfo.refSetsForGrading(script)),
-      lookalikes: LookalikeIndex(catalog).of,
+      lookalikes: letters.of,
+      alphabet: letters.alphabetOf,
     );
     this.gradeWord = gradeWord ?? words.grade;
     this.estimate = estimate ?? grader.estimate;
