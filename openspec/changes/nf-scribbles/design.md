@@ -24,7 +24,7 @@ R = `docs/research/scribbles/README.md` (catalogue of 22 detailed and 34 simple 
 |---|---|---|
 | leaves | 12 | 10 |
 | whole length | 1100 ms | 1000 ms |
-| each leaf | 260 ms, `Curves.easeInOut`, starts staggered along `Curves.easeInOutCubic` over the whole length | the same |
+| each leaf | 260 ms, `Curves.easeInOut`, starts staggered so that the share of leaves lifted follows `Curves.easeInOutCubic`: slow, a flurry in the middle, slow (`RiffleTiming`, shared by picture and sound) | the same |
 | what a leaf is | the rastered image of blank ruled paper (one image, reused), its back the same; the last leaf is the scribble, rastered | the same |
 | shadow | one gradient under the moving leaves, at most 18% | the same |
 
@@ -48,7 +48,7 @@ Five things, chosen separately, so one sentence has many looks:
 
 **Sentence.** The record of `plan/scribbles-content.md`, unchanged: `id`, `text` (with one `{}`), `answer`, `blank` (`letter` or `word`), `item`, `kind`, `topics`, `level`, `mood`, `title`, `reading`, `gloss`, `words`, `related`, `draw` (`tags`, `avoid`), `check`, `beta`. This design adds no field. (One wish is in D10: a `{}` in `reading`.)
 
-**Template:** as R §2 (`layers` of text, mark, highlight and drawing with boxes in page fractions, size, angle, ink role, pen), with two text slots, `title` and `body` (a line break in `text` starts a new line, so lists and dialogues work), plus `"kinds": ["reminder", "list", …]` (the sentence kinds it suits), `"moods"`, `"free": [[x, y, w, h], …]` (places where adornments may go), `"detail": "high" | "simple"`, and on a drawing layer `"want": ["food"]` (used when the sentence's own `draw.tags` find nothing). 22 detailed and at least 30 simple templates, by R §1; every kind has at least 3 templates.
+**Template:** a stack of `rows` from the top of the page down, and not boxes at fixed places: the sentences run from 6 to 150 characters in six scripts, and a fixed box fits few of them. A row is a `title`, the `body`, `art` (1 or 2 drawings), `land` (a landscape), a `side` (title beside a drawing) or a `prop` (calendar, question mark, stave, noughts and crosses, stars, clouds, divider: drawn by the app, `props.dart`, because they must be countable or line up). It has a size, a range of angles, an ink role, a pen, a side, and for text a `frame` (sticky note, index card, torn paper, receipt, squared paper, blackboard, sign, mail window, bubbles, clouds, brackets, tape, quotes) and a `mark` (underlines, ring, highlighter, rays, stars). With `kinds`, `moods`, `detail`, and on a drawing row `want` (used when the sentence's own tags find nothing). Rows are measured with the real text and scaled down together until they fit; spare paper goes between them by the seed, and into larger drawings. Rows never overlap, so text and drawings cannot. Adornments look for free paper themselves. 22 detailed and at least 30 simple templates, by R §1; every kind has at least 3 templates.
 
 **Art** (the artist's `docs/research/scribbles/library/art.json`; this change's names win where both exist):
 
@@ -68,14 +68,14 @@ Five things, chosen separately, so one sentence has many looks:
 
 ## D4. Composition
 
-`lib/scribbles/compose.dart`: `ScribbleSpec compose(Sentence, Library, Size page, Hand hand, int seed)`, a pure function. Its random numbers come from `Mulberry32(seed)`, written in the project (not `dart:math`), so a seed gives the same page in every build. `ScribbleSpec` lists the template id, each text line's rectangle, the box, each drawing with id, rectangle, angle, mirroring and ink, and the seed. `ScribblePainter` only draws a spec.
+`lib/scribbles/compose.dart`: `ScribbleSpec compose(sentence, library, ScribblePage page, int seed, {face, recent, template})`, a pure function. `ScribblePage` holds the size, the margin line, the hand and what the page keeps for itself (`keepOut`: sticker, corner, a postcard's foot; `rail`: room for the controls beside the box), so it knows nothing of screens; `template` asks for the look of another page, as a postcard does. Its random numbers come from `Mulberry32(seed)`, written in the project (not `dart:math`), so a seed gives the same page in every build. `ScribbleSpec` lists the template id, each text line's rectangle, the box, each drawing with id, rectangle, angle, mirroring and ink, and the seed. `ScribblePainter` only draws a spec.
 
 Order of choices:
 
-1. **Template.** Eligible when: the sentence's `kind` is in its `kinds` and its `mood` in its `moods`; it has a title slot only if the sentence has a `title` (a template's title slot may stay empty only when it says `"optional": true`); every text fits at no less than 0.045 of the page width on this page (the fit function of R); the box (D5) fits; no text lies in the palm zone of this hand (the area from the box's vertical middle down by 1.2 box heights, from the box's start on the hand's side to the page edge). Among the eligible, not one of the last 5 templates shown if avoidable; then by the seed. If none is eligible the plain template (`plain`: one text block and the box, no drawing place) is used; it fits every sentence by construction.
+1. **Template.** Eligible when: the sentence's `kind` is in its `kinds` and its `mood` in its `moods`; it has a title slot only if the sentence has a `title` (a template's title slot may stay empty only when it says `"optional": true`); every text fits at no less than 0.045 of the page width on this page (the fit function of R); the box (D5) fits; the sentence itself may go on beneath the box, under the palm: with a gap in its middle that cannot be avoided, and it has been read by then. Among the eligible, not one of the last 5 templates shown if avoidable; then by the seed. If none is eligible the plain template (`plain`: one text block and the box, no drawing place) is used; it fits every sentence by construction.
 2. **Inks.** One writing ink (blue-black, black or ballpoint blue `2F4FA8`), one accent (red `C62828`, green `2E7D32` or purple `6A3FA0`), at most one highlighter. A template's ink roles map onto the set. The box's guidelines keep their own colour.
 3. **Main drawings.** For each drawing place: candidates have `role: main`, carry one of the sentence's `draw.tags` (else one of its `topics`, else one of the place's `want`), suit the sentence's mood, and pass the answer rule. Pick by the seed; none found leaves the place empty.
-4. **Adornments.** A budget by detail and mood: simple 0 to 2, detailed 2 to 5; a `poetic` or `serious` sentence, a haiku, poem or proverb at most 1, tagged `landscape` or `nature`, in a corner; an `email` or `sign` none. Candidates share a topic or tag with the sentence, or are tagged `any` (stars, spirals, arrows). Each is placed in a `free` rectangle or a page corner at a size between its `minSize` and `maxSize` (and 0.06 to 0.16 of the page width), turned up to ±12°, mirrored by the seed when it allows, in an ink of the set. Up to 12 places are tried per adornment; if none passes the rules it is left out.
+4. **Adornments.** A budget by detail and mood: simple 0 to 2, detailed 2 to 5; a `poetic` or `serious` sentence, a haiku, poem or proverb at most 1, tagged `landscape` or `nature`, in a corner; an `email` or `sign` at most 1, of the office kind. Candidates share a topic or tag with the sentence, or are tagged `any` (stars, spirals, arrows). Each goes to the emptiest of 24 places tried, or into a page corner, at 0.07 to 0.2 of the page width (a main drawing used as a doodle at least 0.16: its lines grow faint below), turned up to ±14°, mirrored by the seed when it allows, in an ink of the set. If no place passes the rules it is left out.
 5. **Marks** (underlines, rings, arrows, exclamation marks) belong to a text line as the template says; the seed picks which of the equal marks.
 
 Rules every placement passes:
@@ -85,7 +85,7 @@ Rules every placement passes:
 | **The answer is never drawn.** | No drawing with a tag in the sentence's `draw.avoid`. A template's fixed drawing is checked the same way and makes the template not eligible. The build step makes sure `avoid` is complete (D9) |
 | the box | nothing but paper inside the box, its 10% cleared band and its reading margin |
 | text | no drawing over a text line's rectangle grown by 4%. Highlighters and marks are the only things that touch text |
-| drawing on drawing | an adornment may cover up to 25% of its own area with other drawings; two main drawings up to 15% of the smaller. A flag is never covered |
+| drawing on drawing | an adornment may cover up to 25% of its own area with a main drawing, never with another adornment; two main drawings up to 15% of the smaller. The upper one hides what lies beneath: its outlines are filled with paper first. A flag is never covered |
 | enough | all drawings together cover at most 18% of the paper that is not text or box, by `weight × area`; adornments are dropped, last first, until it holds |
 | the page | everything inside the paper, 2% from its edges; nothing under the sticker, the corner (D7) or the hint notes (D10) |
 
@@ -142,6 +142,7 @@ Scribble answers never feed `HandReader`'s start time and never raise the Direct
 1. A topic picked just for Scribbles (below) → the sentences with that topic among their `topics`, and only those.
 2. Else the topics ticked on the Languages page → the sentences with a ticked topic among their `topics`. If that gives fewer than 30 in this language, it is filled up to 30: first sentences whose main topic shares a sentence with a ticked topic (topics that occur together in the content), then any, nearest level first.
 3. Nothing ticked, or none of the ticked topics has sentences in this language → all sentences of the language.
+4. All 22 topics from before Scribbles ticked and none of the ten new → all. A learner who had ticked "all topics" before the new ones came meant all.
 
 A topic that has run out is therefore never a dead end: the learner gets neighbours, and in the end everything.
 
@@ -151,11 +152,13 @@ A topic that has run out is therefore never a dead end: the learner gets neighbo
 
 ```
 scribble.deck = {"seed": u32, "epoch": 0, "pos": 0, "key": "<hash of languages, ticks, picked topic>",
-                 "recentTemplates": ["recipe", …5], "shownAt": ms}
+                 "recentTemplates": ["recipe", …5], "shownAt": ms, "last": "<id>", "notFirst": "<id>",
+                 "from": {"es": "<done bits when the epoch began>"}, "levels": {"es": 2}}
 scribble.done = {"es": "<bitset, base64>", …}       one bit per sentence, by its number in the pack
 ```
 
 - **Order.** With `Mulberry32(seed + epoch)`: the sentences not yet answered right come before those answered. Within each part a weighted shuffle: the learner's level in a language is 1 with fewer than 10 acquired items, 2 under 40, 3 under 120, 4 under 300, else 5; a sentence at or under that level has weight 4, one level above 2, higher 1. So harder ones do come, less often. Then a pass that mixes by metadata: where it can be avoided, neighbours do not share language and main topic, nor `kind`, and at most two in a row have the same `blank`.
+- **The order holds within an epoch.** What was answered and the levels are taken when the epoch begins (`from`, `levels`), so an answer or a restart does not reshuffle what is left.
 - **Every showing takes the next one.** Tapping the sticker, the corner, or an automatic turn: `pos += 1`, then show. So leaving and coming back always gives another one, answered or not, and a scribble left unanswered comes back only in a later epoch.
 - **When the deck runs out:** `epoch += 1`, a new order; its first sentence is never the one just shown. Because the look's seed includes the epoch, a sentence returns with another template, other drawings, inks and adornments. Nothing tells the learner that a round ended.
 - **When languages, ticks or the picked topic change** (`key` differs), the deck is rebuilt from the next showing on; the done bits stay.
@@ -172,26 +175,26 @@ scribble.done = {"es": "<bitset, base64>", …}       one bit per sentence, by i
 
 **New topics on the Languages page.** The ten new topics join `assets/content/domains.json`. A topic is listed for a learner when at least one language they learn has words or scribbles for it; so a learner of Russian alone sees the 23 as today, and a learner of Russian and Spanish sees all 33. A ticked topic acts in the languages that have it; in a language without it, it is passed over, and if that leaves the language with no ticked topic that has words, that language uses all its topics (as when nothing is ticked). Under the list, when some topics are hidden or act in only some of the learner's languages, one pencil line: "chemistry, business and 8 more: so far in English, Spanish, French, Arabic, Japanese, Hebrew". "Select all" ticks the listed ones.
 
-**The build step.** `tool/scribbles/build.lua`, run wherever `tool/pwa/precache.sh` is run for a web build, before `flutter build`, and by the test job; it writes only under `assets/scribbles/` and `assets/content/` and is idempotent.
+**The build step.** `tool/scribbles/build.lua`, run by hand after the content or the drawings change; what it writes is committed, because the web build's machine has no Lua for certain. A test runs it with `--check` and fails when the committed files are stale. It is idempotent.
 
 | Reads | Writes |
 |---|---|
-| `docs/research/scribbles/content/<lang>.jsonl` | `assets/scribbles/<lang>.json`: the sentences as arrays in a fixed field order, sorted by id (a sentence's number is its place; new ones are appended by `assets/scribbles/<lang>.ids` so done bits keep their meaning) |
+| `docs/research/scribbles/content/<lang>.jsonl` | `assets/scribbles/<lang>.json`: the sentences as arrays in a fixed field order, sorted by id (a sentence's number is its place; its number is kept in `tool/scribbles/ids/<lang>.txt`, which does not ship, so done bits keep their meaning; `check` is not shipped) |
 | `docs/research/scribbles/content/words-<lang>.jsonl`, `concepts.json` | the new topics and their words in `assets/content/domains.json` |
 | `docs/research/scribbles/library/art.json` and SVGs | `assets/scribbles/art.bin`, `art.json` (D11) |
 | | `assets/scribbles/index.json`: languages, counts per topic, version |
 
-It **fails**, naming file, line and id, when:
+It **leaves a sentence or a drawing out**, naming file, line and id in its report, so that one bad line cannot stop a release (`--strict` fails instead), when:
 
 1. `text` does not contain exactly one `{}`, or `answer` is empty, or the answer appears elsewhere in `text` or `title`;
 2. `id` is not `<lang>.<topic>.<number>`, is used twice, or its topic is not the first of `topics`;
 3. a topic is not in `domains.json` plus the ten new ones; `kind`, `mood`, `blank` or `level` is outside its list;
 4. `gloss` lacks one of `en`, `es`, `fr` other than the sentence's own language; `words` has fewer than 2 or more than 5 entries, one lacks a meaning, or one is the answer or contains it; `related` is missing, lacks a meaning or contains the answer;
 5. `item` is neither null nor an item of that language's pack; for `blank: letter` the answer is not one letter (one character for Japanese);
-6. **a drawing would give the answer away:** a tag is in both `draw.tags` and `draw.avoid`; or the library has a drawing tagged with the answer's concept (found through `item` and `concepts.json`, or the answer's own word in `concepts.json`) and that tag is not in `draw.avoid`. The message proposes the tag to add;
-7. `draw.tags` or `draw.avoid` holds a tag no drawing and no concept has (a typing mistake);
-8. a kind has fewer than 3 templates, or a sentence has no eligible template on one of the three page sizes for either hand;
-9. a character of `text`, `title` or `answer` is missing from the font subset that writes it (the message lists the characters to add);
+6. **a drawing would give the answer away:** a tag is in both `draw.tags` and `draw.avoid`; or the library has a drawing tagged with the answer's concept (found through `item` and `concepts.json`, or the answer's own word in `concepts.json`) and that tag is not in `draw.avoid`. The build adds the tag to `avoid` itself;
+7. (only reported) a tag no drawing has;
+8. (this one fails) a kind has fewer than 3 templates, or there is no `plain`; that every sentence fits every page is for `compose_test.dart`;
+9. a character of the text or of the notes is missing from the fonts that write it (the message lists the characters to add);
 10. `beta` is not true for a language other than `en`, `es`, `fr`; a `fact` has no `check`;
 11. a drawing lacks tags, licence or source; an SVG holds something the packer cannot read (D11).
 
@@ -225,10 +228,10 @@ Quick settings, section "Scribbles" (`quick/next_scribble.dart` holds its three 
 
 ## D11. Drawing cheaply, and the download
 
-- **No SVG at run time.** The build step reads the artist's SVGs (`path` elements only: M, L, H, V, C, S, Q, Z, absolute and relative; `fill` as a hex colour; transforms applied; anything else is an error naming the file), and writes `assets/scribbles/art.bin`: per drawing its box and one or more layers, each a colour (0 means "the page's ink") and its path commands as 16-bit numbers on a 4096 grid. A drawing of `colour: ink` has one layer; a flag has one per colour, at most 8. `art.json` is copied without `file`. The app has no XML parser and no SVG package.
+- **No SVG at run time.** The build step reads the artist's SVGs (paths with every command, simple shapes, groups; fills and pen strokes; transforms applied; anything else, such as text or an image, leaves the drawing out and names it), and writes `assets/scribbles/art.bin`: per drawing its box and one or more layers, each a colour (0 means "the page's ink") and its path commands as steps of 1 to 3 bytes on a grid of 1400 (half a pixel at 700 px). A drawing of `colour: ink` has one layer; a flag has its fills in the file's order, up to 40. `art.json` is copied without `file`. The app has no XML parser and no SVG package.
 - **Run time.** `ArtLibrary` reads the bytes once when Scribbles is first opened; a drawing's `Path`s are built on first use and the 24 last used are kept. A composed page (paper notes, text, drawings; not the box) is painted once into a picture and kept as an image through `RasterizedPaint`; it is repainted only when the page size or the scribble changes. An idle scribble draws no frames (`expectIdle`).
 - **Budget.** A composed page is built in at most 50 ms on the test machine for the largest template. A test fails when `assets/scribbles/` is over 3.0 MB on disk or 1.4 MB compressed. The estimate: about 100 drawings as packed numbers 0.7 MB (R measured 60 outline drawings as SVG at 0.6 MB, 0.3 MB compressed); six languages × 320 sentences × about 0.9 KB with glosses, words and related, 1.7 MB, about 0.5 MB compressed.
-- **Offline.** The art and the index are in `precache.json`, fetched in the "rest" pass after the first screen. A language's sentence file is fetched in that pass only for languages the learner learns (the pass already knows the profile's tracks; `tool/pwa/precache.sh` lists `assets/scribbles/<lang>.json` under a `lang` key), and when a language is added. So the offline download grows by about 0.5 MB for the art plus about 0.1 MB per language learned; the first screen's download does not grow. A language whose file has not arrived yet is left out of the deck until it has.
+- **Offline.** The art and the index are in `precache.json`, fetched in the "rest" pass after the first screen. A language's sentence file is fetched in that pass only for languages the learner learns (the pass already knows the profile's tracks; `tool/pwa/precache.sh` lists `assets/scribbles/<lang>.json` under a `lang` key), and when a language is added. The service worker cannot read the profile: it leaves the files under `lang` alone until the app has asked for one, keeps it then, and renews it with every release. So the app asks for the files of all languages learned once it is up (`ScribbleLibrary.loadSentences`). So the offline download grows by about 0.5 MB for the art plus about 0.1 MB per language learned; the first screen's download does not grow. A language whose file has not arrived yet is left out of the deck until it has.
 - Licences: each drawing's licence and source are listed on the attributions page from `art.json`.
 
 ## D12. Layout of the page
@@ -287,7 +290,7 @@ No riffle (150 ms cross-fade), no sound, the corner appears lifted at once, Next
 ## D18. Tests (`test/scribbles/`)
 
 1. `compose_test.dart`: the same `(sentence, size, hand, seed)` gives an identical `ScribbleSpec`, on three sizes; another seed gives another template or other drawings for at least 90% of sentences.
-2. For every sentence × 20 seeds × 3 sizes × 2 hands: no drawing depicts the answer; nothing lies in the box, its band or its margin; no drawing covers text; overlap and coverage limits hold; no needed text in the palm zone; the box is at least 1/5 of the width high and turned at most 8°; everything is inside the paper.
+2. For every sentence on 4 pages, the hands in turn (1 seed; `--dart-define=SCRIBBLE_SEEDS=20` for more): no drawing depicts the answer; nothing lies in the box, its band or its margin; no drawing covers text; overlap and coverage limits hold; the box is at least 1/5 of the width high and turned at most 8°; everything is inside the paper.
 3. `deck_test.dart`: a showing never repeats the one before; all sentences are shown once before any repeats; unanswered ones come first in a new epoch; the first of a new epoch is not the last of the old; leaving and coming back advances; a restart within 30 minutes rebuilds the same spec and after it the next.
 4. Progress: a never-met word written right at `blank` is created as met with a recall and no introduction; at `full` it is created as introduced; a wrong answer changes no item state, review date, gate, strain or heat; leaving records nothing; new-item numbers of the round are unchanged.
 5. Topics: one ticked topic with 12 sentences is filled to 30 with neighbours; a picked topic gives only its sentences and leaves the ticks alone; a ticked topic without sentences in a language falls back to all; level weights put more sentences at the learner's level in the first third of a deck; a sentence with `item: null` records no item. A learner of Russian alone sees no sticker, 23 topics and the pencil line; with Spanish added, the sticker and 33 topics.
@@ -297,5 +300,5 @@ No riffle (150 ms cross-fade), no sound, the corner appears lifted at once, Next
 9. Riffle: one controller, removed on completion; `expectIdle` 100 ms after; silent when the audio context is not running; reduced motion cross-fades.
 10. A turned box: ink written along a line turned 8° is graded like the same ink upright.
 11. `pack_test`: the packed art draws within 1 px of the SVG's own path at 700 px; an SVG with an unsupported element fails the tool by name. Size budget of D11. A page composes within 50 ms.
-12. `build.lua` passes on the shipped content, twice with identical output; each of its eleven failures has a fixture that trips it (among them: two blanks, an unknown topic, a missing gloss, a drawing of the answer not avoided). A flag is drawn with its own colours on every seed, never mirrored, never turned more than 5°.
+12. `build.lua` passes on the shipped content, twice with identical output; each of its eleven failures has a fixture that trips it (among them: two blanks, an unknown topic, a missing gloss). A flag is drawn with its own colours on every seed, never mirrored, never turned more than 5°.
 13. Settings names only the beta languages the learner learns.

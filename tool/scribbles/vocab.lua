@@ -195,4 +195,10 @@ M.kinds = { 'reminder', 'list', 'recipe', 'fact', 'joke', 'pun', 'riddle', 'tong
   'poem', 'dialogue', 'email', 'sign', 'diary' }
 M.moods = { 'funny', 'calm', 'warm', 'excited', 'serious', 'poetic' }
 
+-- Topic words that are not practised in a language, by id.
+M.untaught = {
+  -- جزيء: its last letter reaches below the writing box.
+  ar = { ['chemistry.molecule'] = true },
+}
+
 return M

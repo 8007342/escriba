@@ -13727,10 +13727,6 @@
             "fr": "molécule"
           },
           "spellings": {
-            "ar": {
-              "translit": "juzayʾ",
-              "text": "جزيء"
-            },
             "he": {
               "translit": "molekula",
               "text": "מולקולה"
@@ -13741,7 +13737,6 @@
             }
           },
           "letters": {
-            "ar": 4,
             "he": 7,
             "ja_kana": 3
           }

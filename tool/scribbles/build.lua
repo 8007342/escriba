@@ -203,7 +203,8 @@ if next(wordRows) then
         local w = (wordRows[l[1]] or {})[key]
         if w then
           first = first or w
-          if #l.packs > 0 and l.packs[1] ~= 'latin' then
+          local skip = (vocab.untaught[l[1]] or {})[t[1] .. '.' .. slug(en)]
+          if not skip and #l.packs > 0 and l.packs[1] ~= 'latin' then
             local r = text(w.reading) and w.reading or nil
             if l[1] == 'ja' then
               spell.ja = { text = w.word, kana = r }

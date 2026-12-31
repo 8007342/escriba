@@ -4,27 +4,27 @@ Groups 1 to 4 start after wave 0 of `nf-practice-page`. Groups 5 to 7 wait for `
 
 ## 1. Data and the build step (wave 1)
 
-- [ ] 1.1 `model.dart`: sentence (the record of `plan/scribbles-content.md`), template, art; readers; defaults for missing art fields
-- [ ] 1.2 `tool/scribbles/build.lua`: packs, `index.json`, `.ids`, the topics and words into `domains.json`; the eleven failures and the report of design D9, a fixture per failure
-- [ ] 1.3 Art packing in the build step: layers, colours, the 4096 grid; `pack_test`
-- [ ] 1.4 `templates.json`: 22 detailed and 30 simple by the research catalogue, plus `plain`; `kinds`, `moods`, `free`, `want`; at least 3 per kind
+- [x] 1.1 `model.dart`: sentence (the record of `plan/scribbles-content.md`), template, art; readers; defaults for missing art fields
+- [x] 1.2 `tool/scribbles/build.lua`: packs, `index.json`, `.ids`, the topics and words into `domains.json`; the eleven failures and the report of design D9, a fixture per failure
+- [x] 1.3 Art packing in the build step: layers, colours, the grid; `pack_test`
+- [x] 1.4 `templates.json`: 22 detailed and 30 simple by the research catalogue, plus `plain`; `kinds`, `moods`, `want`; at least 3 per kind
 
 ## 2. Topics (wave 1)
 
-- [ ] 2.1 Languages page: topics listed only where a learned language has them; the pencil line; "select all"
-- [ ] 2.2 A ticked topic passed over in a language without it
-- [ ] 2.3 `precache.sh`: sentence files by language
+- [x] 2.1 Languages page: topics listed only where a learned language has them; the pencil line; "select all"
+- [x] 2.2 A ticked topic passed over in a language without it
+- [x] 2.3 `precache.sh`: sentence files by language
 
 ## 3. Composition (wave 1)
 
-- [ ] 3.1 `mulberry.dart`, `compose.dart` by design D4; `ScribbleSpec`; flags
-- [ ] 3.2 `painter.dart` with `RasterizedPaint`; `library.dart` with lazy paths
-- [ ] 3.3 `compose_test.dart` (design D18 items 1, 2, 11, 12)
+- [x] 3.1 `mulberry.dart`, `compose.dart` by design D4; `ScribbleSpec`; flags
+- [x] 3.2 `painter.dart` with `RasterizedPaint`; `library.dart` with lazy paths
+- [x] 3.3 `compose_test.dart` (design D18 items 1, 2, 11, 12)
 
 ## 4. Shuffle and sound (wave 1)
 
-- [ ] 4.1 `deck.dart`: selection by topics, fill, levels, mixing, epochs; `deck_test.dart` (items 3, 5)
-- [ ] 4.2 `riffle_sound.dart`; `page_riffle.dart`
+- [x] 4.1 `deck.dart`: selection by topics, fill, levels, mixing, epochs; `deck_test.dart` (items 3, 5)
+- [x] 4.2 `riffle_sound.dart`; `page_riffle.dart`
 
 ## 5. The page (wave 2)
 
