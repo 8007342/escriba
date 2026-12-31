@@ -15,11 +15,16 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
 import '../ink/ink_controller.dart';
+import '../ink/model.dart' show InkStroke, LessonFrame;
+import '../ink/render/ink_painters.dart' show GuideKind;
 import '../ink/render/pen.dart' show PenSettings;
 import '../learning/assistance.dart';
 import '../learning/practice_focus.dart' show PracticeMode;
 import '../notebook_ui/theme.dart' show FeedbackTone;
+import 'hint_sequence.dart';
+import 'rewards.dart' show RewardView;
 import 'script_info.dart' show HandChoice;
+import 'section.dart' show PracticeLeaf;
 import 'writing_size.dart' show InputClass, WritingSize;
 
 export '../ink/ink_controller.dart' show InkController, InkEvent;
@@ -27,6 +32,8 @@ export '../ink/render/pen.dart';
 export '../learning/assistance.dart' show Assistance;
 export '../learning/practice_focus.dart' show PracticeMode;
 export '../notebook_ui/theme.dart' show FeedbackTone;
+export 'hint_sequence.dart' show HintIcon, HintSequence, HintStep;
+export 'rewards.dart' show RewardLevel, RewardView;
 export 'script_info.dart' show HandChoice;
 export 'writing_size.dart' show InputClass, WritingSize;
 
@@ -110,6 +117,7 @@ class TargetGlyphView {
     this.modelFontFamily,
     this.promptFont,
     this.squareCell = false,
+    this.guide,
     this.beta = false,
     this.nibAngle = -0.61,
     this.nibWidth = 0.075,
@@ -149,6 +157,9 @@ class TargetGlyphView {
 
   /// Han/kana: a square 米字格 cell with the glyph centred.
   final bool squareCell;
+
+  /// The guidelines in the box (null: by [squareCell]).
+  final GuideKind? guide;
 
   /// Its language has not been checked by a native writer yet.
   final bool beta;
@@ -872,7 +883,10 @@ class StrokeHintView {
 /// centrelines in a 0..1 box (y down), in writing order.
 @immutable
 class StrokeDemoView {
-  const StrokeDemoView({required this.glyph, required this.strokes, this.cellSpace = false, this.beta = false});
+  const StrokeDemoView({required this.glyph, required this.strokes, this.cellSpace = false, this.beta = false, this.charStarts = const []});
+
+  /// Index of each character's first stroke (empty: not known; `nf-strokes`).
+  final List<int> charStarts;
 
   /// The order of the strokes rests on thin evidence.
   final bool beta;
@@ -884,7 +898,65 @@ class StrokeDemoView {
   final bool cellSpace;
 }
 
+/// A scribble written by the learner (`nf-scribbles` D6).
+@immutable
+class ScribbleAnswer {
+  const ScribbleAnswer({
+    required this.sentenceId,
+    required this.seed,
+    required this.template,
+    required this.script,
+    required this.text,
+    required this.isWord,
+    required this.itemId,
+    required this.reached,
+    required this.strokes,
+    required this.frame,
+    this.hand,
+    this.firstTry = true,
+  });
+
+  /// Stored with the attempt.
+  final String sentenceId, template;
+  final int seed;
+
+  /// The track, what belongs in the blank, and its item (null: not taught).
+  final String script, text;
+  final bool isWord;
+  final String? itemId;
+  final String? hand;
+
+  /// The help used.
+  final HintStep reached;
+
+  /// The ink, turned upright, and the box it was written in.
+  final List<InkStroke> strokes;
+  final LessonFrame frame;
+  final bool firstTry;
+}
+
 abstract interface class PracticeViewModel implements Listenable {
+  /// The help in the writing box. It notifies by itself.
+  HintSequence get hint;
+
+  /// What the checked attempt earned (null: nothing, or not checked).
+  RewardView? get reward;
+
+  /// The warm edge around the box is lit.
+  bool get fire;
+
+  /// Checks a scribble and records what counts of it.
+  Future<AttemptFeedbackView> commitScribble(ScribbleAnswer answer);
+
+  /// The page of Practice to open on, and remembering it.
+  PracticeLeaf get openLeaf;
+  void noteLeaf(PracticeLeaf leaf);
+
+  /// A stored setting by its key in `Profile.settings`, for features with
+  /// settings of their own (`scribble.next`, ...). Null: never set.
+  Object? setting(String key);
+  void setSetting(String key, Object? value);
+
   bool get cardShown;
 
   /// "Across languages": the next card is a word of another language that
@@ -1257,7 +1329,22 @@ class TierView {
   final String? hint;
 }
 
+/// A quality of the learner's writing at its best (`nf-ink-and-bling` D8).
+@immutable
+class BestQualityView {
+  const BestQualityView({required this.feature, required this.value});
+
+  /// A `QualityFeature`, or "match" or "order".
+  final String feature;
+
+  /// 0..1 (null: this pen does not measure it).
+  final double? value;
+}
+
 abstract interface class ProgressViewModel implements Listenable {
+  /// For the thermometer, in its order (empty: nothing measured yet).
+  List<BestQualityView> get bestQualities;
+
   List<ScriptProgressView> get scripts;
 
   /// Tier map of the selected target script.
@@ -1318,6 +1405,16 @@ class Attribution {
 }
 
 abstract interface class SettingsViewModel implements Listenable {
+  /// See [PracticeViewModel.setting].
+  Object? setting(String key);
+  void setSetting(String key, Object? value);
+
+  /// The profile is a child's.
+  bool get childProfile;
+
+  /// The tracks being learned ('arab', 'latn-es', ...).
+  List<String> get learnedTracks;
+
   /// Accept finger/touch writing (not just a stylus).
   bool get touchWriting;
   set touchWriting(bool v);

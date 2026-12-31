@@ -4,6 +4,7 @@ import 'assistance.dart';
 import 'baseline.dart';
 import 'director.dart';
 import 'hand_reader.dart';
+import 'heat.dart';
 import 'item_state.dart';
 import 'mastery.dart';
 import 'models.dart';
@@ -853,7 +854,7 @@ class SessionPlanner {
             score: attemptScore(legible: true, timeRatio: record.timeRatio), scheduler: _scheduler, config: config)
         : prior ?? _initialState(item, CardPurpose.ladder);
     final updated = ItemState(
-        key: key, progress: base.progress, card: base.card, facets: base.facets, recent: knows ? keep : base.recent);
+        key: key, progress: base.progress, card: base.card, facets: base.facets, recent: knows ? keep : base.recent).following(prior);
     _states[key] = updated;
     _changed.add(key);
     _outcomeKeys.add(key);
@@ -1198,7 +1199,7 @@ class SessionPlanner {
         if (last == null || !last.legible || last.level != Assistance.recall) continue;
         final placed = ItemState.placed(i.stateKey, now, score: score, scheduler: _scheduler, config: config);
         _states[i.stateKey] = ItemState(
-            key: placed.key, progress: placed.progress, card: placed.card, recent: st.recent);
+            key: placed.key, progress: placed.progress, card: placed.card, recent: st.recent).following(st);
         _changed.add(i.stateKey);
       }
     }
@@ -1343,7 +1344,7 @@ class SessionPlanner {
       }
       if (e.value) {
         _states[e.key] = ItemState.placed(e.key, o.at,
-            score: attemptScore(legible: true, timeRatio: record.timeRatio), scheduler: _scheduler, config: config);
+            score: attemptScore(legible: true, timeRatio: record.timeRatio), scheduler: _scheduler, config: config).following(_states[e.key]);
         _changed.add(e.key);
       } else {
         _askAlone.add(e.key);
@@ -2003,7 +2004,24 @@ class SessionPlanner {
   // ------------------------------------------------------------ director
 
   /// A new round of [cards] cards.
-  void startRound(int cards) => director?.startRound(cards);
+  void startRound(int cards) {
+    director?.startRound(cards);
+    heat.startRound();
+  }
+
+  /// How well this round is going.
+  final Heat heat = Heat();
+
+  /// Changes what is remembered about the item [key] beside its mastery
+  /// (`fullShown`, `bestBeauty`).
+  void amend(String key, ItemState Function(ItemState st) change) {
+    final before = _states[key];
+    if (before == null) return;
+    final after = change(before);
+    if (after.fullShown == before.fullShown && after.met == before.met && after.bestBeauty == before.bestBeauty) return;
+    _states[key] = after;
+    _changed.add(key);
+  }
 
   /// The model or a hint was shown on the open card.
   void noteHint() => _hinted = true;

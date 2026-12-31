@@ -157,6 +157,7 @@ class ScriptInfo {
     this.demoFont,
     this.gradingScript,
     this.cjk = false,
+    this.guide = GuideKind.box,
   });
 
   /// Catalog script id (`arab`, `cyrl`, ...).
@@ -194,7 +195,8 @@ class ScriptInfo {
 
   String get gradingKey => gradingScript ?? id;
 
-  GuideKind get guide => cjk ? GuideKind.miZiGe : GuideKind.box;
+  /// The guidelines in the writing box.
+  final GuideKind guide;
 
   /// The style a Latin language is learned in unless the learner chooses
   /// another: the print its stroke demos are drawn for.
@@ -278,6 +280,7 @@ class ScriptInfo {
       refSets: ['han', 'strokes'],
       gradingScript: 'hani',
       cjk: true,
+      guide: GuideKind.miZiGe,
     ),
     'hant': ScriptInfo(
       id: 'hant',
@@ -286,6 +289,7 @@ class ScriptInfo {
       refSets: ['han', 'strokes'],
       gradingScript: 'hani',
       cjk: true,
+      guide: GuideKind.miZiGe,
     ),
     'jpan': ScriptInfo(
       id: 'jpan',
@@ -293,6 +297,7 @@ class ScriptInfo {
       styles: [ScriptStyle('jpan-textbook', 'textbook', ScriptFontFamilies.kleeOne, nibAngle: _kaiNib, nibWidth: 0.062)],
       refSets: ['kana', 'kanji', 'han'],
       cjk: true,
+      guide: GuideKind.miZiGe,
     ),
     'hebr': ScriptInfo(
       id: 'hebr',
@@ -329,6 +334,7 @@ class ScriptInfo {
       styles: [ScriptStyle('hang-print', 'handwritten print', ScriptFontFamilies.gowunDodum, nibAngle: _kaiNib, nibWidth: 0.062)],
       refSets: ['hangul'],
       cjk: true,
+      guide: GuideKind.miZiGe,
     ),
   };
 

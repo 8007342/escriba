@@ -16,6 +16,7 @@ import '../storage/storage.dart';
 import 'adapters.dart';
 import 'platform/pwa_install.dart';
 import 'script_info.dart';
+import 'section.dart' show PracticeLeaf;
 import 'writing_size.dart';
 
 /// Grades one attempt (signature of `HandwritingGrader.grade`, so tests can
@@ -40,6 +41,7 @@ typedef GradeWordFn = Future<Assessment> Function({
   required TextStyle style,
   String? styleKey,
   String? script,
+  String? track,
 });
 
 /// Estimates whether an attempt is complete after a pen-up (signature of
@@ -64,6 +66,7 @@ typedef EstimateWordFn = Future<CompletionEstimate> Function({
   required TextStyle style,
   String? styleKey,
   String? script,
+  String? track,
 });
 
 /// Finds reference strokes for a glyph in the given sets (null: none).
@@ -730,6 +733,11 @@ class AppServices extends ChangeNotifier {
 
   Future<void> setSetting(String key, Object? value) =>
       updateProfile(profile.copyWith(settings: {...profile.settings, key: value}));
+
+  /// The page of Practice to open on, and storing it. Stub, always the card:
+  /// `nf-opening` reads and writes `open.last`.
+  PracticeLeaf get openLeaf => PracticeLeaf.now;
+  Future<void> saveOpenLeaf(PracticeLeaf leaf) async {}
 
   /// Stores what the app has learned about how the learner writes.
   Future<void> saveHandReader() => repo.putPref(PrefKeys.handReader, handReader.toJson());

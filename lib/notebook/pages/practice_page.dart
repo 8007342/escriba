@@ -12,6 +12,8 @@ import '../../ink/model.dart' show LessonFrame;
 import '../../ink/writing_canvas.dart';
 import '../../notebook_ui/notebook_ui.dart';
 import '../paper_painter.dart';
+import 'card/praise_note.dart';
+import 'card/slot_layers.dart';
 import 'common.dart';
 import 'error_highlight.dart';
 import 'fluency_strip.dart';
@@ -908,6 +910,8 @@ class _WritingPageState extends State<_WritingPage> {
                   guideScript: t.scriptCode,
                   modelFont: t.modelFontFamily,
                   square: t.squareCell,
+                  guides: t.guide,
+                  vm: vm,
                   level: card.level,
                   nibWidth: t.nibWidth,
                   nibAngle: t.nibAngle,
@@ -963,6 +967,8 @@ class _WritingPageState extends State<_WritingPage> {
                 guideScript: t.scriptCode,
                 modelFont: t.modelFontFamily,
                 square: t.squareCell,
+                guides: t.guide,
+                vm: vm,
                 level: card.level,
                 nibWidth: t.nibWidth,
                 nibAngle: t.nibAngle,
@@ -1357,6 +1363,8 @@ class PracticeSlotView extends StatelessWidget {
     required this.level,
     this.modelFont,
     this.square = false,
+    this.guides,
+    this.vm,
     this.nibAngle = -0.61,
     this.nibWidth = 0.075,
     this.pen = const PenSettings(),
@@ -1378,6 +1386,13 @@ class PracticeSlotView extends StatelessWidget {
   final AssistanceLevel level;
   final String? modelFont;
   final bool square;
+
+  /// The guidelines (null: by [square]).
+  final GuideKind? guides;
+
+  /// Feeds [layersUnderInk] and [layersOverInk]; null for the known slot,
+  /// which has none.
+  final PracticeViewModel? vm;
   final double nibAngle;
   final double nibWidth;
   final PenSettings pen;
@@ -1451,16 +1466,34 @@ class PracticeSlotView extends StatelessWidget {
           final box = Rect.fromLTWH(frame.left, frame.top, frame.width, frame.height);
           final emRect = refEmBox(frame);
           final brush = pen.brushOn(unit: frame.unit, nibWidth: nibWidth, nibAngle: nibAngle);
+          final geometry = SlotGeometry(
+            frame: frame,
+            box: box,
+            emRect: emRect,
+            reading: box.inflate(box.height * 0.1),
+            direction: direction,
+            ink: ink,
+            brush: brush,
+            text: guide,
+            glyphStyle: glyphStyle.copyWith(fontSize: frame.unit),
+            square: square,
+            leftHanded: pen.leftHanded,
+          );
+          List<Widget> layers(List<SlotLayerBuilder> of) => [
+            if (vm != null)
+              for (final l in of) ?l(context, geometry, vm!),
+          ];
           return Stack(
             fit: StackFit.expand,
             children: [
+              ...layers(layersUnderInk),
               TweenAnimationBuilder<double>(
                 duration: Duration(milliseconds: reduceMotionOf(context) ? 0 : 360),
                 tween: Tween(end: revealGuide ? 1.0 : 0.0),
                 builder: (context, opacity, _) => WritingCanvas(
                 controller: ink,
                 brush: brush,
-                guide: square ? GuideKind.miZiGe : GuideKind.box,
+                guide: guides ?? (square ? GuideKind.miZiGe : GuideKind.box),
                 frame: frame,
                 semanticsIdentifier: semanticsIdOf(key),
                 traceGlyph: trace || (revealGuide && opacity > 0) ? guide : null,
@@ -1503,6 +1536,7 @@ class PracticeSlotView extends StatelessWidget {
                     size: Size.infinite,
                   ),
                 ),
+              ...layers(layersOverInk),
               if (mark case final fb?)
                 Positioned(
                   left: math.min(box.right - box.height * 0.1, c.maxWidth - box.height * 0.4),
@@ -1582,6 +1616,7 @@ class _Feedback extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          if (vm.reward case final r?) ?praiseNote(context, r),
           PenMark(
             key: Key(fb.legible ? 'verdict-correct' : 'verdict-wrong'),
             correct: fb.legible,

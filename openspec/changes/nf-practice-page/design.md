@@ -230,23 +230,42 @@ Task group 1 of this change creates these, as stubs that keep today's behaviour,
 
 | Seam | File (owner) | Shape | Called from |
 |---|---|---|---|
-| Hint sequence | `lib/app/hint_sequence.dart` (`nf-hint-breathing`) | `class HintSequence extends ChangeNotifier { HintStep get step; HintStep get reached; double get model; double get sweep; bool get strokes; HintIcon get icon; void start(HintInputs i); void tap(); void penDown(); void penRest(); void finish(); }` | `PracticeViewModel.hint`; the rail's third icon; `breathLayer` |
+| Hint sequence | `lib/app/hint_sequence.dart` (`nf-hint-breathing`) | `class HintSequence extends ChangeNotifier { HintStep get step; HintStep get reached; double get model; double get sweep; bool get strokes; HintIcon get icon; void start(HintInputs i); void restart(); void stop(); void setShown(bool); void strokesReady(); void tap(); void penDown(Offset? at); void penRest(); Future<void> finish(); String? get help; bool get startCounts; }` | `PracticeViewModel.hint`; every event of the controller; the rail's third icon; `breathLayer` |
 | Hint timing | `lib/learning/hint_timing.dart` (`nf-hint-breathing`) | `enum HintStep { blank, flash, blankAgain, fadeIn, full, strokes }`, `HintWaits hintWaits(HintInputs)` | `HintSequence` |
-| Credit | `lib/app/help_credit.dart` (`nf-hint-breathing`) | `HelpCredit creditFor(Assistance cardLevel, HintStep reached)` | `_commitAttempt`, replacing the two lines that compute `assisted` and `level` |
-| Slot layers | `lib/notebook/pages/card/slot_layers.dart` (here) | `class SlotGeometry { Rect box, emRect, reading; double unit, baselineY; TextDirection direction; InkController ink; }`; `const slotLayers = [breathLayer, wipeLayer, blingLayer, fireLayer];` each `Widget? Function(BuildContext, SlotGeometry, PracticeViewModel)` | `PracticeSlotView`'s `Stack`, in that order, above the ink for bling, below it for breath and fire |
-| Breath, wipe | `card/breath_layer.dart`, `card/wipe_layer.dart` (`nf-hint-breathing`) | as above | `slotLayers` |
-| Bling, fire | `card/bling_layer.dart`, `card/fire_layer.dart` (`nf-ink-and-bling`) | as above | `slotLayers` |
-| Rewards | `lib/app/rewards.dart` (`nf-ink-and-bling`) | `class Rewards { RewardView? decide(AttemptFacts f); void cardShown(); }`; `PracticeViewModel.reward`, `PracticeViewModel.fire` | one line after `_feedback =` in `_commitAttempt`; one line in `_show` |
+| Credit | `lib/app/help_credit.dart` (`nf-hint-breathing`) | `HelpCredit creditFor(Assistance cardLevel, HintStep reached, {required bool known})`, `int fullShownAfter(...)` | `_commitAttempt`, replacing the two lines that compute `assisted` and `level`; `record()` |
+| Reading margin | `lib/app/reading_margin.dart` (`nf-hint-breathing`) | `List<InkStroke> readInk(strokes, frame)`, never empty for ink | `_commitAttempt`, `_estimateThen` |
+| Heat | `lib/learning/heat.dart` (`nf-pace-and-hands`) | `class Heat { bool get hot; Duration pause(Duration); void startRound(); }`, held by `SessionPlanner.heat` | `_scheduleAutoAdvance`, `record()` |
+| Slot layers | `lib/notebook/pages/card/slot_layers.dart` (here) | `class SlotGeometry { LessonFrame frame; Rect box, emRect, reading; double unit, baselineY; TextDirection direction; InkController ink; Brush brush; String text; TextStyle glyphStyle; bool square, leftHanded; }`; `const layersUnderInk = [fireLayer, breathLayer]; const layersOverInk = [wipeLayer, blingLayer];` each `Widget? Function(BuildContext, SlotGeometry, PracticeViewModel)` | `PracticeSlotView`'s `Stack`, before and after the canvas |
+| Breath, wipe | `card/breath_layer.dart`, `card/wipe_layer.dart` (`nf-hint-breathing`) | as above | the layer lists |
+| Bling, fire | `card/bling_layer.dart`, `card/fire_layer.dart` (`nf-ink-and-bling`) | as above | the layer lists |
+| Rewards | `lib/app/rewards.dart` (`nf-ink-and-bling`) | `class Rewards { RewardView? decide(AttemptFacts f); void recorded(f, shown, {hot}); Map metaOf(shown); double? bestBeautyAfter(before, a); bool get fire; void cardShown(); void roundStarted(); }`; `PracticeViewModel.reward`, `PracticeViewModel.fire` | after `_feedback =` in `_commitAttempt`; `record()`; `_opened`; `_newRound` |
 | Praise in the notes strip | `card/praise_note.dart` (`nf-ink-and-bling`) | `Widget? praiseNote(BuildContext, RewardView)` | `_Feedback`, first child |
-| Demo loading | `lib/app/demo_loader.dart` (`nf-strokes`) | `Future<StrokeDemoView?> loadDemo(AppServices s, Card c, {Item? item, Word? word})` (the body of `_loadDemo`, moved) | the two `_loadDemo(` call sites |
+| Demo loading | `lib/app/demo_loader.dart` (`nf-strokes`) | `Future<void> loadDemo(AppServices s, Card c, {Item? item, WordEntry? word, isCurrent, show})` (the body of `_loadDemo`, moved) | the two `_loadDemo(` call sites |
 | Tags and sticker | `lib/notebook/edge_tags.dart` (here), `lib/scribbles/sticker.dart` (`nf-scribbles`) | `List<Widget> scribbleSticker(NotebookLayout, NotebookState)` | `NotebookState.build` |
 | Scribble leaf | `lib/app/section.dart` | `PracticeLeaf.scribble` (no tag of its own); `lib/notebook/pages/scribble_page.dart` (`nf-scribbles`) | `NotebookState._page` |
-| Opening | `lib/notebook/opening/` (`nf-opening`) | `Notebook(initial: NotebookPlace?)`; `EscribaBootstrap` wraps the app in `CoverOpening` | `bootstrap.dart`, `app.dart` (both owned by `nf-opening`) |
-| Settings rows | `lib/notebook/pages/settings/drive_draft.dart` (`nf-drive-draft`), `settings/shine.dart` (`nf-ink-and-bling`), `settings/scribble_beta.dart` (`nf-scribbles`) | each `List<Widget> rows(BuildContext, SettingsViewModel)` | `settings_page.dart`, three call lines in a fixed order |
+| Opening | `lib/notebook/opening/` (`nf-opening`) | `Notebook(initial: NotebookPlace?, reveal: Animation<double>?)`, both also on `Desk`; `PracticeViewModel.openLeaf` and `noteLeaf`, over `AppServices.openLeaf` and `saveOpenLeaf`; `EscribaBootstrap` wraps the app in `CoverOpening` | `bootstrap.dart`, `app.dart` (both owned by `nf-opening`) |
+| Settings rows | `lib/notebook/pages/settings/drive_draft.dart` (`nf-drive-draft`), `settings/shine.dart` (`nf-ink-and-bling`), `settings/scribble_beta.dart` (`nf-scribbles`), `settings/latin_words.dart` (`nf-latin-words`) | each `List<Widget> rows(BuildContext, SettingsViewModel)` | `settings_page.dart`, four call lines: shine after the calligraphy note, the draft at the end of "My data", the other two under "What is beta" |
 | Quick settings row | `lib/notebook/pages/quick/next_scribble.dart` (`nf-scribbles`) | `List<Widget> rows(BuildContext, PracticeViewModel)` | `quick_settings_sheet.dart`, last |
 | Thermometer | `lib/notebook/pages/progress/thermometer.dart` (`nf-ink-and-bling`) | `List<Widget> thermometer(BuildContext, ProgressViewModel)` | `progress_page.dart`, top of the right page |
 | Config | each change keeps its numbers in its own class (`HintTimingConfig`, `RewardConfig`, `ScribbleConfig`). `lib/learning/pacing_config.dart` and `lib/learning/session_planner.dart` are edited only by `nf-pace-and-hands` | | |
 | Ink colours | `lib/ink/render/pen.dart`, `lib/notebook/pages/pen_page.dart`: `nf-ink-and-bling` owns the `InkColor` enum and the "Ink" rows; this change edits only the try-out box's clearing in `pen_page.dart` | | |
+
+### Choices made in wave 0
+
+Where two designs disagreed, or a seam could not work as written:
+
+- **Credit** takes `known`, as `nf-hint-breathing` D5 has it, and `finish()` returns a future. `penDown` is given where the pen came down, because the race compares it with the sweep.
+- **Slot layers** are two lists and not one: the canvas is one widget, so a layer lies before or after it. The wipe layer, which draws the red strokes, lies over the ink as today's demo does.
+- **`loadDemo`** reports through `show` instead of returning a view: today a demo appears at once and is fitted to the font afterwards, and the data the grader may judge by comes with it.
+- **Fire.** `nf-pace-and-hands` D6 and `nf-ink-and-bling` D6 both set `PracticeViewModel.fire`. It is `Rewards.fire` (heat and the backoff); heat alone is `SessionPlanner.heat.hot`.
+- **`Rewards.decide` stores nothing**, since a verdict can be reopened within the grace window; `Rewards.recorded` counts the first try.
+- **`Assessment.letters` already existed**, as each letter's legibility. The letters' quality of `nf-ink-and-bling` D2 is `Assessment.letterQualities` (null). `Assessment.judge` and `ownShape` are there for `nf-latin-letters` D8.
+- **Help reaches the planner** as `AttemptOutcome.hinted` and `scheduled` (`HelpCredit` lives in `lib/app`); `AttemptRecord.hinted` is stored. `SessionPlanner.amend` changes `fullShown` and `bestBeauty`.
+- **The track** goes to `gradeWord` and `estimateWord` as `track:`, for `nf-strokes` D4: their signature is in `services.dart`, which that change does not own.
+- **Settings of a feature's own** go through `setting(key)` and `setSetting(key, value)` on the practice and settings view models.
+- **`Notebook(reveal:)`** works already: it slides the tabs out and holds the card back until it completes. `NotebookLayout.of(leftHanded:)` exists and does nothing yet. `goTo` and `openPracticeLeaf` take `flip: false` for the riffle.
+- **`StrokeDemoView.charStarts`** is empty until `nf-strokes` fills it, also for a letter.
+- **`commitScribble`** takes a `ScribbleAnswer` and is on `PracticeViewModel`, which is all a page has.
 
 ## D12. Files
 
@@ -314,11 +333,11 @@ Sizes: XS under 1 h, S 1–2 h, M 2–4 h, L 4–8 h of an agent's work.
 | `nf-drive-draft` | XS | nothing |
 | `nf-scribbles` groups 1–4 (build step, topics, composition, shuffle, sound) | L | `pubspec.yaml` assets, `languages_page.dart` (topics listed), `tool/pwa/precache.sh`, `domains.json` |
 
-`script_info.dart` is edited by three changes, each in a different map entry, plus the `guide` field added in wave 0. `pubspec.yaml` is edited by `nf-strokes`, `nf-scribbles`, `nf-opening` and `nf-latin-letters`, each adding asset lines under its own comment line, which wave 0 writes.
+`script_info.dart` is edited by three changes, each in a different map entry, plus the `guide` field added in wave 0. `pubspec.yaml` is edited by `nf-strokes`, `nf-scribbles`, `nf-opening`, `nf-pace-and-hands` and `nf-latin-letters`, each adding asset lines under its own comment line, which wave 0 writes.
 
 `web/sw.js` is edited by `nf-opening` (cover rule) and, in wave 2, `nf-latin-words` (models rule). `tool/pwa/precache.sh` is edited by `nf-scribbles` (sentence files by language) and `nf-latin-words` (skip `models/`). `adapters.dart` `toneFeedback` is edited by `nf-ink-and-bling` (levels), `nf-pace-and-hands` (the amber verdict) and `nf-latin-words` (the neutral verdict): each adds one branch; merge in that order.
 
-**Wave 0 also adds**, because later designs count on them: `ItemState.fullShown`, `ItemState.met` and `ItemState.bestBeauty` in `lib/learning/item_state.dart` (stored, unused); `StrokeDemoView.charStarts` (empty); `Notebook(reveal:)` for the opening; `PracticeController.commitScribble` (a stub that throws); `Assessment.letters` (null); the three rows of the quick-settings seam file.
+**Wave 0 also adds**, because later designs count on them: `ItemState.fullShown`, `ItemState.met` and `ItemState.bestBeauty` in `lib/learning/item_state.dart` (stored, unused); `StrokeDemoView.charStarts` (empty); `Notebook(reveal:)` for the opening; `PracticeController.commitScribble` (a stub that throws); `Assessment.letterQualities` (null); the three rows of the quick-settings seam file.
 
 **Wave 2, after wave 1 is merged:**
 

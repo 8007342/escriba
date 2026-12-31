@@ -137,10 +137,10 @@ Future<AppServices> testServices({
     repo: r,
     persistent: persistent,
     grade: g.grade,
-    gradeWord: ({required strokes, required frame, required word, required style, styleKey, script}) =>
+    gradeWord: ({required strokes, required frame, required word, required style, styleKey, script, track}) =>
         g.grade(strokes: strokes, frame: frame, glyph: word, style: style, styleKey: styleKey),
     estimate: g.estimate,
-    estimateWord: ({required strokes, required frame, required word, required style, styleKey, script}) =>
+    estimateWord: ({required strokes, required frame, required word, required style, styleKey, script, track}) =>
         g.estimate(strokes: strokes, frame: frame, glyph: word, style: style, styleKey: styleKey, script: script),
     refs: refFinder ?? (glyph, sets) async => refs[glyph],
     speech: speech,

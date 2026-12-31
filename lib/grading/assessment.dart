@@ -172,7 +172,22 @@ class Assessment {
     this.beauty,
     this.highlight = InkHighlight.none,
     this.letters,
+    this.letterQualities,
+    this.judge,
+    this.ownShape = false,
   });
+
+  /// Words judged letter by letter: the quality of each letter, in reading
+  /// order (`nf-ink-and-bling`; null: not measured apart).
+  final List<QualityResult?>? letterQualities;
+
+  /// Who gave the verdict, when it was not stage 0: "elastic"
+  /// (`nf-latin-letters`) or "line" (`nf-latin-words`).
+  final String? judge;
+
+  /// The right letter in a shape of the learner's own, unlike every model:
+  /// only the model-free qualities were measured (`nf-latin-letters`).
+  final bool ownShape;
 
   /// Words judged letter by letter: whether each letter is legible, in
   /// reading order (null: the word was judged as a whole).
@@ -235,6 +250,9 @@ class Assessment {
     beauty: beauty ?? this.beauty,
     highlight: highlight ?? this.highlight,
     letters: letters,
+    letterQualities: letterQualities,
+    judge: judge,
+    ownShape: ownShape,
   );
 
   Map<String, Object?> toJson() => {
@@ -249,6 +267,8 @@ class Assessment {
     'quality': quality?.toJson(),
     'preference': preference,
     'beauty': beauty,
+    'judge': ?judge,
+    if (ownShape) 'ownShape': true,
   };
 }
 

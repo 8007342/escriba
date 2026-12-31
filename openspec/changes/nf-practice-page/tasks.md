@@ -2,12 +2,12 @@
 
 ## 1. Seams (wave 0: merge before any other nf-* builder starts)
 
-- [ ] 1.1 Create every file of design D11 as a stub that keeps today's behaviour; add the getters to `PracticeViewModel`, the controller and the mock
-- [ ] 1.2 Move `_loadDemo`'s body to `lib/app/demo_loader.dart`; replace the `assisted`/`level` lines with `creditFor`; add the `Rewards` call lines
-- [ ] 1.3 `slotLayers` in `PracticeSlotView`; call lines in Settings, Quick Settings, Progress, `NotebookState.build`; `PracticeLeaf.scribble`; `Notebook(initial:)`
-- [ ] 1.4 Comment lines in `pubspec.yaml` under which each change adds its assets; `guide` field in `ScriptInfo`
-- [ ] 1.5 The fields and stubs listed under "Wave 0 also adds" in the build plan (`fullShown`, `met`, `bestBeauty`, `charStarts`, `Notebook(reveal:)`, `commitScribble`, `Assessment.letters`)
-- [ ] 1.6 The whole suite is green and behaviour is unchanged; merge
+- [x] 1.1 Create every file of design D11 as a stub that keeps today's behaviour; add the getters to `PracticeViewModel`, the controller and the mock
+- [x] 1.2 Move `_loadDemo`'s body to `lib/app/demo_loader.dart`; replace the `assisted`/`level` lines with `creditFor`; add the `Rewards` call lines
+- [x] 1.3 `slotLayers` in `PracticeSlotView`; call lines in Settings, Quick Settings, Progress, `NotebookState.build`; `PracticeLeaf.scribble`; `Notebook(initial:)`
+- [x] 1.4 Comment lines in `pubspec.yaml` under which each change adds its assets; `guide` field in `ScriptInfo`
+- [x] 1.5 The fields and stubs listed under "Wave 0 also adds" in the build plan (`fullShown`, `met`, `bestBeauty`, `charStarts`, `Notebook(reveal:)`, `commitScribble`, `Assessment.letters`)
+- [x] 1.6 The whole suite is green and behaviour is unchanged; merge
 
 ## 2. Layout
 

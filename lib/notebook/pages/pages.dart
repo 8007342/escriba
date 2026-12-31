@@ -10,6 +10,7 @@ import 'pen_page.dart';
 import 'practice_page.dart';
 import 'progress_page.dart';
 import 'run_pages.dart';
+import 'scribble_page.dart';
 import 'settings_page.dart';
 
 /// The content of one page of a section: the left or right page of its
@@ -48,6 +49,7 @@ class SectionPage extends StatelessWidget {
         PracticeLeaf.pen => PenPage(vm: vm.practice, side: side, onLeaf: onPracticeLeaf),
         PracticeLeaf.start => RunStartPage(vm: vm.practice, side: side, onLeaf: onPracticeLeaf),
         PracticeLeaf.overview => RunOverviewPage(vm: vm.practice, side: side, onLeaf: onPracticeLeaf),
+        PracticeLeaf.scribble => ScribblePage(vm: vm.practice, side: side, onLeaf: onPracticeLeaf),
       },
       Section.alphabets => AlphabetsPage(vm: vm.alphabets, side: side, onLanguages: toLanguages),
       Section.languages => LanguagesPage(vm: vm.languages, side: side),

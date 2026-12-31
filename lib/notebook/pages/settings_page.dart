@@ -5,6 +5,10 @@ import '../../notebook_ui/notebook_ui.dart';
 import '../paper_painter.dart';
 import 'common.dart';
 import 'pages.dart';
+import 'settings/drive_draft.dart' as drive_draft;
+import 'settings/latin_words.dart' as latin_words;
+import 'settings/scribble_beta.dart' as scribble_beta;
+import 'settings/shine.dart' as shine;
 import 'signature.dart';
 
 /// Settings as notebook interactions: ticks, a scribbled "recalibrate",
@@ -58,6 +62,7 @@ class _SettingsPageState extends State<SettingsPage> {
             onChanged: (v) => vm.calligraphyFeedback = v,
           ),
           const PencilLine("(only style notes: it never changes what counts as right)"),
+          ...shine.rows(context, vm),
           CheckLine(
             key: const Key('setting-autocheck'),
             boxKey: const Key('setting-autocheck-box'),
@@ -156,6 +161,7 @@ class _SettingsPageState extends State<SettingsPage> {
             PageRow(
               child: RedPenNoteLine(key: const Key('erased-note'), text: 'all erased. a fresh notebook!'),
             ),
+          ...drive_draft.rows(context, vm),
           const BlankLine(),
           const Heading('What is beta', highlight: NotebookPalette.orange),
           const PencilLine('letter shapes: published open fonts, listed below'),
@@ -168,6 +174,8 @@ class _SettingsPageState extends State<SettingsPage> {
             ),
           ),
           const PencilLine('stroke order: open stroke data and handwriting books, not checked by a teacher. A red "beta" beside a demo means the sources are thin'),
+          ...scribble_beta.rows(context, vm),
+          ...latin_words.rows(context, vm),
           const PencilLine('if your teacher says otherwise, trust your teacher'),
           const BlankLine(),
           const Signature(),

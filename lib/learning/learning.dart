@@ -6,6 +6,8 @@ export 'assistance.dart';
 export 'baseline.dart';
 export 'fluency.dart';
 export 'hand_reader.dart';
+export 'heat.dart';
+export 'hint_timing.dart';
 export 'item_state.dart';
 export 'mastery.dart';
 export 'models.dart';

@@ -106,7 +106,13 @@ class AttemptOutcome {
     this.smoothness,
     this.letters,
     this.skipped = false,
+    this.hinted = false,
+    this.scheduled = true,
   });
+
+  /// Written after a glimpse of the model; and whether the answer moves the
+  /// review schedule (`HelpCredit`). Not read yet: `nf-pace-and-hands`.
+  final bool hinted, scheduled;
 
   /// Words: whether each letter (in [LearningItem.components] order) was
   /// legible, when the grader judged the letters apart.
@@ -153,6 +159,7 @@ class AttemptRecord {
     this.initiationLatencyMs,
     this.rhythmVariance,
     this.smoothness,
+    this.hinted = false,
   });
 
   factory AttemptRecord.fromOutcome(
@@ -176,6 +183,7 @@ class AttemptRecord {
         initiationLatencyMs: o.initiationLatencyMs,
         rhythmVariance: o.rhythmVariance,
         smoothness: o.smoothness,
+        hinted: o.hinted,
       );
 
   final Assistance level;
@@ -206,6 +214,9 @@ class AttemptRecord {
   final double? rhythmVariance;
   final double? smoothness;
 
+  /// [AttemptOutcome.hinted].
+  final bool hinted;
+
   /// Attempt time divided by expected time.
   double get timeRatio => expected.inMicroseconds <= 0
       ? 1.0
@@ -226,6 +237,7 @@ class AttemptRecord {
         initiationLatencyMs: initiationLatencyMs,
         rhythmVariance: rhythmVariance,
         smoothness: smoothness,
+        hinted: hinted,
       );
 
   AttemptRecord withGate(bool g) => AttemptRecord(
@@ -243,6 +255,7 @@ class AttemptRecord {
         initiationLatencyMs: initiationLatencyMs,
         rhythmVariance: rhythmVariance,
         smoothness: smoothness,
+        hinted: hinted,
       );
 
   Map<String, dynamic> toJson() => {
@@ -260,6 +273,7 @@ class AttemptRecord {
         if (initiationLatencyMs != null) 'latencyMs': initiationLatencyMs,
         if (rhythmVariance != null) 'rhythmVar': rhythmVariance,
         if (smoothness != null) 'smoothness': smoothness,
+        if (hinted) 'hinted': true,
       };
 
   factory AttemptRecord.fromJson(Map<String, dynamic> j) => AttemptRecord(
@@ -277,5 +291,6 @@ class AttemptRecord {
         initiationLatencyMs: (j['latencyMs'] as num?)?.toInt(),
         rhythmVariance: (j['rhythmVar'] as num?)?.toDouble(),
         smoothness: (j['smoothness'] as num?)?.toDouble(),
+        hinted: j['hinted'] as bool? ?? false,
       );
 }

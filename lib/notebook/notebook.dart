@@ -9,6 +9,8 @@ import '../notebook_ui/marker_tab.dart';
 import '../notebook_ui/marks.dart';
 import '../notebook_ui/raster_paint.dart';
 import '../notebook_ui/theme.dart';
+import '../scribbles/sticker.dart';
+import 'edge_tags.dart';
 import 'page_flip.dart';
 import 'paper_page.dart';
 import 'paper_painter.dart';
@@ -39,7 +41,9 @@ class NotebookLayout {
   /// Landscape: two-page spread, spiral down the middle. Portrait: the
   /// notebook folded back on itself, one page with the spiral on its left
   /// edge and the folded-under back half peeking out behind it.
-  factory NotebookLayout.of(Size s) {
+  ///
+  /// [leftHanded] changes nothing yet: `nf-practice-page` group 5.
+  factory NotebookLayout.of(Size s, {bool leftHanded = false}) {
     final landscape = s.width >= s.height;
     final shortest = math.min(s.width, s.height);
     // Desk margin on the edges without tabs.
@@ -88,6 +92,10 @@ class NotebookLayout {
     );
   }
 
+  /// Gap between, and width of, the labelled notes on a page [width] wide.
+  static double noteGap(double width) => width < 480 ? 8.0 : 12.0;
+  static double noteWidth(double width) => math.min((width - 16 - 4 * noteGap(width)) / 5, 84.0);
+
   final bool landscape;
 
   /// Page rectangles: [left, right] or [single].
@@ -111,10 +119,17 @@ class NotebookLayout {
 /// The open notebook: cover, pages, spiral, sticky-tab navigation and page
 /// turning between sections.
 class Notebook extends StatefulWidget {
-  const Notebook({super.key, required this.viewModels, this.initial = Section.practice});
+  const Notebook({super.key, required this.viewModels, this.initial, this.reveal});
 
   final NotebookViewModels viewModels;
-  final Section initial;
+
+  /// Where it opens (null: the active card).
+  final NotebookPlace? initial;
+
+  /// While the cover opens (0 to 1): the tabs and notes slide out from under
+  /// the pages, and the card counts as shown only once it has completed.
+  /// Null: open from the start.
+  final Animation<double>? reveal;
 
   @override
   State<Notebook> createState() => NotebookState();
@@ -125,8 +140,8 @@ class Notebook extends StatefulWidget {
 typedef NotebookPlace = ({Section section, PracticeLeaf leaf});
 
 class NotebookState extends State<Notebook> with TickerProviderStateMixin {
-  late Section _section = widget.initial;
-  PracticeLeaf _leaf = PracticeLeaf.now;
+  late Section _section = widget.initial?.section ?? Section.practice;
+  late PracticeLeaf _leaf = _section == Section.practice ? widget.initial?.leaf ?? PracticeLeaf.now : PracticeLeaf.now;
   NotebookPlace? _from;
   bool _forward = true;
   bool _quickOpen = false;
@@ -155,7 +170,7 @@ class NotebookState extends State<Notebook> with TickerProviderStateMixin {
     } else {
       _quickAnim.reverse();
     }
-    widget.viewModels.practice.setCardShown(!_quickOpen && _section == Section.practice && _leaf == PracticeLeaf.now);
+    _tellCardShown();
   }
 
   // One key per page so a page keeps its state when it moves between the
@@ -180,9 +195,36 @@ class NotebookState extends State<Notebook> with TickerProviderStateMixin {
   @override
   void initState() {
     super.initState();
-    widget.viewModels.practice.setCardShown(_section == Section.practice);
+    _tellCardShown();
+    widget.reveal?.addStatusListener(_revealed);
     widget.viewModels.practice.addListener(_focusMoved);
     _focus = _focusNow();
+  }
+
+  @override
+  void didUpdateWidget(Notebook oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (identical(oldWidget.reveal, widget.reveal)) return;
+    oldWidget.reveal?.removeStatusListener(_revealed);
+    widget.reveal?.addStatusListener(_revealed);
+    _tellCardShown();
+  }
+
+  void _revealed(AnimationStatus _) => _tellCardShown();
+
+  void _tellCardShown() => widget.viewModels.practice.setCardShown(
+    (widget.reveal?.isCompleted ?? true) && !_quickOpen && _section == Section.practice && _leaf == PracticeLeaf.now,
+  );
+
+  /// [child] moved by [hidden] while [Notebook.reveal] is at 0.
+  Widget _slideOut(Offset hidden, Widget child) {
+    final reveal = widget.reveal;
+    if (reveal == null) return child;
+    return AnimatedBuilder(
+      animation: reveal,
+      builder: (context, child) => Transform.translate(offset: hidden * (1 - reveal.value), child: child),
+      child: child,
+    );
   }
 
   /// What the notes on the top edge show: the mode in force, and the modes
@@ -215,7 +257,8 @@ class NotebookState extends State<Notebook> with TickerProviderStateMixin {
 
   /// Turns to [to] with a page flip (instant when reduce-motion is on). In
   /// Practice, [leaf] picks the run's page (default: the active card).
-  void goTo(Section to, {PracticeLeaf leaf = PracticeLeaf.now}) {
+  /// Without [flip] it is there at once (the caller turned the pages).
+  void goTo(Section to, {PracticeLeaf leaf = PracticeLeaf.now, bool flip = true}) {
     final target = (section: to, leaf: to == Section.practice ? leaf : PracticeLeaf.now);
     if (target == _here && _from == null) return;
     if (_flip.isAnimating) {
@@ -226,7 +269,7 @@ class NotebookState extends State<Notebook> with TickerProviderStateMixin {
     setState(() {
       _section = target.section;
       _leaf = target.leaf;
-      if (reduceMotion(context) || from == target) {
+      if (!flip || reduceMotion(context) || from == target) {
         _from = null;
       } else {
         _from = from;
@@ -238,16 +281,18 @@ class NotebookState extends State<Notebook> with TickerProviderStateMixin {
       _quickOpen = false;
       _quickAnim.value = 0;
     }
+    if (_section == Section.practice) widget.viewModels.practice.noteLeaf(_leaf);
     // Away from the card, an automatic check waits for the learner.
-    widget.viewModels.practice.setCardShown(!_quickOpen && _section == Section.practice && _leaf == PracticeLeaf.now);
+    _tellCardShown();
   }
 
   /// Turns to one of the practice run's pages.
-  void openPracticeLeaf(PracticeLeaf leaf) => goTo(Section.practice, leaf: leaf);
+  void openPracticeLeaf(PracticeLeaf leaf, {bool flip = true}) => goTo(Section.practice, leaf: leaf, flip: flip);
 
   @override
   void dispose() {
     widget.viewModels.practice.removeListener(_focusMoved);
+    widget.reveal?.removeStatusListener(_revealed);
     widget.viewModels.practice.setCardShown(false);
     _flip.dispose();
     _quickAnim.dispose();
@@ -258,7 +303,7 @@ class NotebookState extends State<Notebook> with TickerProviderStateMixin {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, c) {
-        final layout = NotebookLayout.of(c.biggest);
+        final layout = NotebookLayout.of(c.biggest, leftHanded: _leftHanded);
         return SizedBox.fromSize(
           size: c.biggest,
           child: Stack(
@@ -281,6 +326,7 @@ class NotebookState extends State<Notebook> with TickerProviderStateMixin {
               ..._sectionTabs(layout, under: true),
               ..._pages(layout),
               ..._edgeTabTouch(layout, c.biggest),
+              ...scribbleSticker(layout, this),
               if (_section == Section.practice) _quickSettingsOverlay(layout),
               if (_from == null) ..._sectionTabs(layout, under: false),
               _spiral(layout),
@@ -291,6 +337,8 @@ class NotebookState extends State<Notebook> with TickerProviderStateMixin {
       },
     );
   }
+
+  bool get _leftHanded => widget.viewModels.practice.quickSettings.pen.leftHanded;
 
   // ------------------------------------------------------------------ pages
 
@@ -307,8 +355,8 @@ class NotebookState extends State<Notebook> with TickerProviderStateMixin {
           side: side,
           viewModels: widget.viewModels,
           practiceLeaf: p.leaf,
-          onPracticeLeaf: openPracticeLeaf,
-          onSection: goTo,
+          onPracticeLeaf: (leaf) => openPracticeLeaf(leaf),
+          onSection: (s) => goTo(s),
         ),
       ),
     );
@@ -388,17 +436,20 @@ class NotebookState extends State<Notebook> with TickerProviderStateMixin {
             top: y,
             width: protrude + underlap,
             height: h,
-            child: MarkerTab(
-              key: Key('tab-${s.name}'),
-              color: s.color,
-              label: s.label,
-              edge: TabEdge.right,
-              active: active,
-              verticalLabel: layout.verticalTabLabels,
-              // The longest label ("Languages") must fit the protruding part.
-              labelSize: layout.verticalTabLabels ? (layout.tabProtrude * 0.4).clamp(15.0, 20.0) : math.min(h * 0.42, layout.tabProtrude / 4.9).clamp(12.0, 28.0),
-              seed: s.name,
-              onTap: () => goTo(s),
+            child: _slideOut(
+              Offset(-protrude, 0),
+              MarkerTab(
+                key: Key('tab-${s.name}'),
+                color: s.color,
+                label: s.label,
+                edge: TabEdge.right,
+                active: active,
+                verticalLabel: layout.verticalTabLabels,
+                // The longest label ("Languages") must fit the protruding part.
+                labelSize: layout.verticalTabLabels ? (layout.tabProtrude * 0.4).clamp(15.0, 20.0) : math.min(h * 0.42, layout.tabProtrude / 4.9).clamp(12.0, 28.0),
+                seed: s.name,
+                onTap: () => goTo(s),
+              ),
             ),
           ),
         );
@@ -432,7 +483,7 @@ class NotebookState extends State<Notebook> with TickerProviderStateMixin {
     const under = 10.0;
     Widget tab(Rect r, Color c, TabEdge e, String seed) => Positioned.fromRect(
       rect: r,
-      child: MarkerTab(color: c, edge: e, seed: seed),
+      child: _slideOut(Offset(0, e == TabEdge.top ? stick : -stick), MarkerTab(color: c, edge: e, seed: seed)),
     );
     if (_section != Section.practice) {
       return [
@@ -457,16 +508,19 @@ class NotebookState extends State<Notebook> with TickerProviderStateMixin {
       for (final n in _notes(layout, screen))
         Positioned.fromRect(
           rect: n.rect(stick * (n.active ? 1 : 0.82), under),
-          child: MarkerTab(
-            color: n.color,
-            label: n.label,
-            slip: n.slip,
-            edge: n.top ? TabEdge.top : TabEdge.bottom,
-            active: n.active,
-            faint: n.faint,
-            underlap: under,
-            labelSize: labelSize,
-            seed: n.id,
+          child: _slideOut(
+            Offset(0, n.top ? stick : -stick),
+            MarkerTab(
+              color: n.color,
+              label: n.label,
+              slip: n.slip,
+              edge: n.top ? TabEdge.top : TabEdge.bottom,
+              active: n.active,
+              faint: n.faint,
+              underlap: under,
+              labelSize: labelSize,
+              seed: n.id,
+            ),
           ),
         ),
     ];
@@ -479,16 +533,11 @@ class NotebookState extends State<Notebook> with TickerProviderStateMixin {
   List<_Note> _notes(NotebookLayout layout, Size screen) {
     final top = layout.pages.last;
     final bottom = layout.pages.first;
-    final gap = top.width < 480 ? 8.0 : 12.0;
-    final w = math.min((top.width - 16 - 4 * gap) / 5, 84.0);
+    final gap = NotebookLayout.noteGap(top.width);
+    final w = NotebookLayout.noteWidth(top.width);
     final modes = _focus.$3 ? PracticeMode.values : const <PracticeMode>[];
     final right = top.right - 8;
     double topX(int i) => right - (modes.length + 1 - i) * w - (modes.length - i) * gap;
-    // The last one is wider: it has a longer word, with a slip in it.
-    final leaves = PracticeLeaf.values.length;
-    double leafWidth(PracticeLeaf l) => l.slip == null ? w : w * 1.45;
-    final bottomLeft = bottom.left + math.min(bottom.width * 0.2, bottom.width - 8 - (leaves + 0.45) * w - (leaves - 1) * gap);
-    double bottomX(int i) => bottomLeft + i * (w + gap);
     return [
       _Note(
         id: 'practice-quick',
@@ -526,14 +575,14 @@ class NotebookState extends State<Notebook> with TickerProviderStateMixin {
           faint: _focus.$2.contains(m),
           onTap: () => _onMode(m),
         ),
-      for (final (i, leaf) in PracticeLeaf.values.indexed)
+      for (final EdgeTag(:leaf, :left, :width) in edgeTags(layout, leftHanded: _leftHanded))
         _Note(
           id: leaf.tabId,
           label: leaf.label,
           spoken: leaf.spoken,
           color: leaf.color,
-          left: bottomX(i),
-          width: leafWidth(leaf),
+          left: left,
+          width: width,
           slip: leaf.slip,
           edge: bottom.bottom,
           top: false,

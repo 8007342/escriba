@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
+import 'section.dart' show PracticeLeaf;
 import 'view_models.dart';
 
 /// In-memory sample data behind every page, until the engines are wired.
@@ -13,6 +14,35 @@ NotebookViewModels mockViewModels() => NotebookViewModels(
 );
 
 class MockPractice extends ChangeNotifier implements PracticeViewModel {
+  @override
+  final HintSequence hint = HintSequence();
+
+  @override
+  RewardView? get reward => null;
+
+  @override
+  bool get fire => false;
+
+  @override
+  Future<AttemptFeedbackView> commitScribble(ScribbleAnswer answer) => throw UnimplementedError('nf-scribbles');
+
+  @override
+  PracticeLeaf openLeaf = PracticeLeaf.now;
+
+  @override
+  void noteLeaf(PracticeLeaf leaf) => openLeaf = leaf;
+
+  final Map<String, Object?> _settings = {};
+
+  @override
+  Object? setting(String key) => _settings[key];
+
+  @override
+  void setSetting(String key, Object? value) {
+    _settings[key] = value;
+    notifyListeners();
+  }
+
   @override
   bool get canGoAcross => false;
 
@@ -275,6 +305,7 @@ class MockPractice extends ChangeNotifier implements PracticeViewModel {
 
   @override
   void dispose() {
+    hint.dispose();
     for (final c in _ink.values) {
       c.dispose();
     }
@@ -637,6 +668,9 @@ class MockAlphabets extends ChangeNotifier implements AlphabetsViewModel {
 
 class MockProgress extends ChangeNotifier implements ProgressViewModel {
   @override
+  List<BestQualityView> get bestQualities => const [];
+
+  @override
   List<ScriptProgressView> get scripts => const [
     ScriptProgressView(
       name: 'Cyrillic',
@@ -682,6 +716,23 @@ class MockProgress extends ChangeNotifier implements ProgressViewModel {
 }
 
 class MockSettings extends ChangeNotifier implements SettingsViewModel {
+  final Map<String, Object?> _settings = {};
+
+  @override
+  Object? setting(String key) => _settings[key];
+
+  @override
+  void setSetting(String key, Object? value) {
+    _settings[key] = value;
+    notifyListeners();
+  }
+
+  @override
+  bool childProfile = false;
+
+  @override
+  List<String> get learnedTracks => const ['cyrl', 'arab', 'deva'];
+
   bool _touch = true;
   bool _callig = true;
   int erased = 0;

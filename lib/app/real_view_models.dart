@@ -459,6 +459,10 @@ class RealProgress extends _ServicesVm implements ProgressViewModel {
     ];
   }
 
+  /// Stub: `nf-ink-and-bling`.
+  @override
+  List<BestQualityView> get bestQualities => const [];
+
   @override
   int get sessions => s.practiceDays.length;
 
@@ -514,6 +518,18 @@ const bundledAttributions = <Attribution>[
 
 class RealSettings extends _ServicesVm implements SettingsViewModel {
   RealSettings(super.s);
+
+  @override
+  Object? setting(String key) => s.profile.settings[key];
+
+  @override
+  void setSetting(String key, Object? value) => s.setSetting(key, value);
+
+  @override
+  bool get childProfile => s.learnerProfile == learning.LearnerProfile.child;
+
+  @override
+  List<String> get learnedTracks => s.targets;
 
   @override
   bool get touchWriting => s.touchWriting;

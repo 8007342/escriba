@@ -80,6 +80,9 @@ class WordGrader {
 
   static bool _isRtl(String word) => word.runes.any((r) => r >= 0x0590 && r <= 0x08FF);
 
+  ///
+  /// [track]: the track practised, where [script] is only the grading key
+  /// ('hani' for both Han tracks). Not used yet: `nf-strokes`.
   Future<Assessment> grade({
     required List<GradingStroke> strokes,
     required GradingFrame frame,
@@ -87,6 +90,7 @@ class WordGrader {
     required TextStyle style,
     String? styleKey,
     String? script,
+    String? track,
     bool? rtl,
   }) => isCellWord(script)
       ? _gradeCells(strokes, frame, word, style, styleKey, script!)
@@ -100,6 +104,7 @@ class WordGrader {
     required TextStyle style,
     String? styleKey,
     String? script,
+    String? track,
   }) async {
     if (strokes.every((s) => s.points.isEmpty)) return CompletionEstimate.empty;
     return isCellWord(script)

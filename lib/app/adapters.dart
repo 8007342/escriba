@@ -530,6 +530,8 @@ learning.AttemptOutcome attemptOutcome(
   int? initiationLatencyMs,
   double? rhythmVariance,
   double? smoothness,
+  bool hinted = false,
+  bool scheduled = true,
 }) {
   final s = a.scores;
   // Shape score: stage-0 match, with stroke shape folded in when graded.
@@ -549,6 +551,8 @@ learning.AttemptOutcome attemptOutcome(
     rhythmVariance: rhythmVariance,
     smoothness: smoothness,
     letters: a.letters,
+    hinted: hinted,
+    scheduled: scheduled,
   );
 }
 
