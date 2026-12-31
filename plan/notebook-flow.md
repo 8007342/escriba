@@ -92,11 +92,13 @@ Research, then one design pass (Fable) written as OpenSpec changes, then buildin
 
 ## State (update this when work moves; a new session starts here)
 
-2026-12-31, afternoon. Branch `work/notebook-flow`; nothing pushed since `0d1eed3`.
+2026-12-31, afternoon. Branch `work/notebook-flow`, shared on the remote for the native iPad session; `main` is still at `0d1eed3`.
 
 - **Design:** done, `openspec/changes/nf-*` (eleven changes, the last is `nf-share-scribble`). Build plan in `nf-practice-page/design.md`, brief for builders in `notebook-flow-builders.md`.
 - **Wave 0:** done, `0a9a26d`.
-- **Wave 1:** nine builders at work, each in `/home/forge/.cache/tillandsias-project/worktrees/<name>` on `work/nf-<name>`: practice-page, hint-breathing, ink-and-bling, opening, strokes, pace-and-hands, latin-letters, scribbles (groups 1 to 4), small-things (`nf-drive-draft` and the GitHub icon). Merge each into `work/notebook-flow` after review.
+- **Wave 1, merged** (whole suite green at `d842a71`): strokes, small-things, hint-breathing, ink-and-bling, practice-page, latin-letters. Their worktrees are removed, their branches stay.
+- **Wave 1, still building** in `/home/forge/.cache/tillandsias-project/worktrees/<name>`: opening, pace-and-hands, scribbles (groups 1 to 4). Also latin-words, which may be left out.
+- **Disk:** the forge's search index keeps a 1.5 GB copy for every commit in `/home/forge/.cache/tillandsias-project/spec-index`. Commit in batches; ask the owner before deleting old copies.
 - **Wave 2, after wave 1 is merged:** `nf-scribbles` groups 5 to 7; then `nf-share-scribble` groups 2 to 4; `nf-ink-and-bling` group 6; `nf-latin-words` only if there is time.
 - **Content:** done. 2,428 sentences in six languages, 182 drawings, fonts rebuilt to cover them.
 - **Release checks:** the live build takes the CURRENT stable Flutter (3.50.4 now) and the newest packages, while the forge has 3.47.7. Test the final code on both. The newer SDK is in `/home/forge/.cache/tillandsias-project/flutter-stable-check/flutter`, its worktree is `worktrees/stable-check`. On `05c47c5` the whole suite and the web build pass with it.
