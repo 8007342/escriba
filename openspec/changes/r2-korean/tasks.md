@@ -10,4 +10,4 @@
 - [x] 8 Pictures on iPad landscape, portrait and phone, looked at
 - [x] 9 What still depends on the language: listed, removed where small
 - [x] 10 Table of the other languages, measured
-- [ ] 11 Analyze and the whole suite
+- [x] 11 Analyze and the whole suite
