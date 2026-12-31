@@ -11,6 +11,8 @@ import '../ink/ink_surface.dart' show GuideKind;
 import '../learning/learning.dart' show HandShape;
 import '../notebook_ui/theme.dart';
 
+export '../learning/learning.dart' show HandChoice;
+
 /// Bundled script font families (assets/fonts/script, see SOURCES.txt).
 abstract final class ScriptFontFamilies {
   static const notoSans = 'NotoSans';
@@ -26,6 +28,12 @@ abstract final class ScriptFontFamilies {
   /// Cursive hands: Hebrew, and Russian.
   static const gveretLevin = 'GveretLevin';
   static const marckScript = 'MarckScript';
+
+  /// Latin cursive as schools teach it, by country. Not in the pubspec's font
+  /// list: each is loaded when a language that uses it is learned.
+  static const playwriteUS = 'PlaywriteUSModern';
+  static const playwriteES = 'PlaywriteES';
+  static const playwriteFR = 'PlaywriteFRModerne';
 }
 
 /// The resolver installed at startup: ISO 15924 code → font family.
@@ -102,6 +110,8 @@ class ScriptHand {
     required this.same,
     required this.near,
     required this.fresh,
+    this.fontOf = const {},
+    this.onDemand = false,
   });
 
   /// The hand's id, also the style key of its attempts.
@@ -110,6 +120,17 @@ class ScriptHand {
   /// "cursive".
   final String name;
   final ScriptStyle style;
+
+  /// The font for some tracks, when not that of [style].
+  final Map<String, String> fontOf;
+
+  /// Its fonts are loaded only when they are needed.
+  final bool onDemand;
+
+  ScriptStyle styleFor(String track) => switch (fontOf[track]) {
+    final font? => ScriptStyle(style.id, style.name, font, nibAngle: style.nibAngle, nibWidth: style.nibWidth),
+    _ => style,
+  };
 
   /// What the script's first hand is called next to this one ("block").
   final String firstName;
@@ -131,18 +152,6 @@ class ScriptHand {
       : fresh.contains(letter)
       ? HandShape.fresh
       : null;
-}
-
-/// What the learner does with a script's second hand.
-enum HandChoice {
-  /// Learned beside the first; most words are written in it.
-  mostly,
-
-  /// Learned beside the first; most words are written in the first.
-  some,
-
-  /// Not asked for now; what was learned is kept.
-  paused,
 }
 
 class ScriptInfo {
@@ -213,6 +222,18 @@ class ScriptInfo {
         ScriptStyle('latn-print', 'print', ScriptFontFamilies.notoSans),
         ScriptStyle('latn-quick', 'quick hand', NotebookFonts.title, nibWidth: 0.055),
       ],
+      secondHand: ScriptHand(
+        id: 'latn-cursive',
+        name: 'cursive',
+        firstName: 'print',
+        sample: 'fk',
+        style: ScriptStyle('latn-cursive', 'cursive', ScriptFontFamilies.playwriteUS, nibWidth: 0.055),
+        fontOf: {'latn-es': ScriptFontFamilies.playwriteES, 'latn-fr': ScriptFontFamilies.playwriteFR},
+        onDemand: true,
+        same: 'acdgimnqtuzçàâáíîïúùûüñæœ',
+        near: 'ehjlopsvwxyéèêëóôÿ',
+        fresh: 'bfkr',
+      ),
       refSets: ['latn'],
       demoOnly: true,
       demoFont: ScriptFontFamilies.notoSans,

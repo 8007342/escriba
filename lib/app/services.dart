@@ -5,6 +5,7 @@ library;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
+import 'package:flutter/services.dart' show FontLoader, rootBundle;
 
 import '../audio/audio.dart';
 import '../content/catalog.dart';
@@ -141,9 +142,12 @@ abstract final class SettingKeys {
   /// Enable local-only personal-hand prototype adaptation (default on, stays strictly on device).
   static const localAdaptation = 'localAdaptation';
 
-  /// The learner's choice per script with a second hand ([HandChoice] names;
-  /// absent: learned, and most words written in it).
+  /// What earlier versions stored per script with a second hand: `mostly`,
+  /// `some` or `paused`. Only read.
   static const hands = 'hands';
+
+  /// And the track's id: which hand its cards show (`HandChoice`).
+  static const hand = 'hand.';
 }
 
 class AppServices extends ChangeNotifier {
@@ -243,6 +247,7 @@ class AppServices extends ChangeNotifier {
       deviceLanguage: deviceLanguage,
     );
     await s._load();
+    s._loadHandFonts();
     return s;
   }
 
@@ -657,7 +662,7 @@ class AppServices extends ChangeNotifier {
   /// the first style not thumbed down.
   ScriptStyle modelStyle(String scriptId, {String? hand}) {
     final info = ScriptInfo.of(scriptId);
-    if (hand != null && info.secondHand?.id == hand) return info.secondHand!.style;
+    if (hand != null && info.secondHand?.id == hand) return info.secondHand!.styleFor(scriptId);
     for (final s in info.styles) {
       if (styleVoteState[s.id] == true) return s;
     }
@@ -670,26 +675,64 @@ class AppServices extends ChangeNotifier {
 
   // ------------------------------------------------------------ hands
 
+  /// The hand the cards of [scriptId] are shown in. Either is right.
   HandChoice handChoice(String scriptId) {
-    final m = profile.settings[SettingKeys.hands];
-    return HandChoice.values.asNameMap()[m is Map ? m[scriptId] : null] ?? HandChoice.mostly;
+    final chosen = HandChoice.values.asNameMap()[profile.settings['${SettingKeys.hand}$scriptId']];
+    if (chosen != null) return chosen;
+    // Before either hand was right, the second one could be put off.
+    final before = profile.settings[SettingKeys.hands];
+    return before is Map && before[scriptId] == 'paused' ? HandChoice.first : HandChoice.auto;
   }
 
-  Future<void> setHandChoice(String scriptId, HandChoice choice) {
-    final m = profile.settings[SettingKeys.hands];
-    return setSetting(SettingKeys.hands, {if (m is Map) ...m.cast<String, Object?>(), scriptId: choice.name});
+  Future<void> setHandChoice(String scriptId, HandChoice choice) =>
+      setSetting('${SettingKeys.hand}$scriptId', choice.name);
+
+  final Map<String, Future<void>> _fontsAsked = {};
+  final Set<String> _fontsHere = {};
+
+  /// Loads the fonts of second hands that are not loaded with the app, for
+  /// the languages being learned. They are bundled: nothing is fetched.
+  void _loadHandFonts() {
+    for (final t in targets) {
+      final hand = ScriptInfo.of(t).secondHand;
+      if (hand == null || !hand.onDemand) continue;
+      final font = hand.styleFor(t).fontFamily;
+      _fontsAsked[font] ??= () async {
+        try {
+          await (FontLoader(font)..addFont(rootBundle.load('assets/fonts/script/$font-Regular.ttf'))).load();
+        } catch (_) {
+          return; // Without it the script has one hand.
+        }
+        _fontsHere.add(font);
+        fontsChanged();
+        notifyListeners();
+      }();
+    }
   }
 
-  /// The second hand of [scriptId] as the planner sees it (null: none, or
-  /// paused).
-  learning.HandSpec? handSpec(String scriptId, {bool evenPaused = false}) {
+  /// Loads what the second hands of the languages learned need (tests).
+  Future<void> handFontsLoaded() {
+    _loadHandFonts();
+    return Future.wait(_fontsAsked.values);
+  }
+
+  /// The second hand of [scriptId], when it can be written now.
+  ScriptHand? secondHandOf(String scriptId) {
     final hand = ScriptInfo.of(scriptId).secondHand;
-    final choice = handChoice(scriptId);
-    if (hand == null || choice == HandChoice.paused && !evenPaused) return null;
+    return hand == null || hand.onDemand && !_fontsHere.contains(hand.styleFor(scriptId).fontFamily) ? null : hand;
+  }
+
+  /// Every item's state, a letter with two hands by the better one: what the
+  /// learner knows.
+  Map<String, learning.ItemState> get knownStates => learning.byBetterHand(states);
+
+  /// The second hand of [scriptId] as the planner sees it (null: none).
+  learning.HandSpec? handSpec(String scriptId) {
+    final hand = secondHandOf(scriptId);
+    if (hand == null) return null;
     return learning.HandSpec(
       id: hand.id,
-      joined: hand.joined,
-      wordsHere: choice != HandChoice.some,
+      choice: handChoice(scriptId),
       shapes: {
         for (final i in itemsFor(scriptId))
           i.stateKey: ?switch (catalog.item(i.id)?.glyph) {
@@ -703,30 +746,31 @@ class AppServices extends ChangeNotifier {
   /// The hands [glyph] may have been written in instead of the one with
   /// [styleKey].
   List<OtherHand> otherHandsOf(String? styleKey, String glyph, double unit) {
-    for (final id in const ['hebr', 'cyrl']) {
-      final info = ScriptInfo.of(id), second = info.secondHand!;
+    final out = <String, OtherHand>{};
+    for (final id in targets) {
+      final info = ScriptInfo.of(id), second = secondHandOf(id);
+      if (second == null) continue;
       final isSecond = second.id == styleKey;
       if (!isSecond && !info.styles.any((x) => x.id == styleKey) || second.shapeOf(glyph) == null) continue;
-      final other = isSecond ? modelStyle(id) : second.style;
-      return [
-        OtherHand(
-          other.id,
-          TextStyle(fontFamily: other.fontFamily, fontSize: unit),
-          confusables: [
-            if (isSecond)
-              for (final it in catalog.itemsForScript(id).where((i) => i.glyph == glyph).take(1))
-                for (final x in catalog.confusablesOf(it)) x.glyph,
-          ],
-        ),
-      ];
+      final other = isSecond ? modelStyle(id) : second.styleFor(id);
+      out[other.fontFamily] ??= OtherHand(
+        other.id,
+        TextStyle(fontFamily: other.fontFamily, fontSize: unit),
+        confusables: [
+          if (isSecond)
+            for (final it in catalog.itemsForScript(id).where((i) => i.glyph == glyph).take(1))
+              for (final x in catalog.confusablesOf(it)) x.glyph,
+        ],
+      );
     }
-    return const [];
+    return [...out.values];
   }
 
   // ------------------------------------------------------------ writes
 
   Future<void> updateProfile(Profile p) async {
     profile = p;
+    _loadHandFonts();
     notifyListeners();
     await repo.saveProfile(p);
   }

@@ -38,11 +38,39 @@ Adult profiles. Children keep today's numbers for all of D3.
 | 4 | Word share while characters are left to meet (`wordShare*` capped by new `wordShareMeeting`) | up to 0.5 | at most 0.25 |
 | 5 | **Met frees a place.** A place in "learning now" frees after one legible recall (credit `blank` or `flash`) at least 3 cards after the item's model was last seen. The item is then `met`; it is acquired by the existing rules, and reviews go on | place frees at acquisition | new `metAfterCards = 3` |
 | 6 | At most 12 items met but not acquired; when reached, no new item opens (`metNotAcquiredMax = 12`) | – | new |
-| 7 | Stroke order "not judged" counts like "right" for the jump from trace to recall. A wrong order gets its correction note and costs no rung | not judged = no jump | changed in `stepMastery` |
+| 7 | Stroke order "not judged" counts like "right" for the jump from trace to recall. A wrong order gets its correction note and costs no rung. A known letter that slips is copied once, then asked again | not judged = no jump; two copies and two cover-writes | changed in `stepMastery` |
+| 8 | Rule 7 is only for a learner whose recent recalls are right at least 85% of the time (`shortLadderAccuracy`). Anyone else takes every rung | - | new |
+| 9 | A met letter is asked again after 6 other cards, and each further time in the same day waits 3 cards more (`metGap`, `gapGrowth`). The easy cards at both ends of a round go to the letters asked least that day | 3 cards, always the surest letter | new |
+| 10 | A word that needed its model twice rests for the session, and its due letters are asked alone (`wordHelpsBeforeRest`) | - | new |
 
 `met` is a bool in the item's state (`ItemState.met`, absent = false; the field is added in wave 0 beside `fullShown`).
 
 **What it must do, in the simulator of `find-your-level`** (R §3; the copy with Simplified Chinese is rebuilt in `test/learning/sim/`): after 300 cards the learner with shape 0.70 has met at least 45 characters (today 39.3; R's "all of these" 51.8, with a stronger rule 5), the learner whom the grader refuses 15% at least 30 (today 24.3), and no learner's share of failed cards is more than 2 points above today's.
+
+**Measured** (`test/learning/sim/sessions_test.dart`; Simplified Chinese, 300 cards, 12 seeds):
+
+| Learner | Met before | Met now | Bar | Failed before | Failed now |
+|---|---|---|---|---|---|
+| shape 0.70 | 41.2 | 50.9 | 45 | 6.9% | 8.2% |
+| shape 0.70, refused 15% | 26.5 | 34.7 | 30 | 17.6% | 18.9% |
+
+Whole sessions, 6 seeds, before → now:
+
+| Script, learner | Different in 40 cards | New in 40 | Most cards for one item in 40 | Different in ten days of 60 | Letters met | Most for one letter in a day | Most for one letter in ten days | Item back within 4 cards | Failed |
+|---|---|---|---|---|---|---|---|---|---|
+| Chinese, quick | 13.5 → 15.3 | 11.8 → 13.0 | 5.7 → 4.8 | 99.8 → 118.7 | 63.7 → 84.2 | 7.0 → 6.7 | 13.5 → 14.5 | 10.7 → 5.1% | 7.9 → 9.0% |
+| Chinese, steady | 10.3 → 11.7 | 10.0 → 11.0 | 6.8 → 5.3 | 75.2 → 85.3 | 46.3 → 60.3 | 8.3 → 7.8 | 19.3 → 22.8 | 9.7 → 5.5% | 11.7 → 13.5% |
+| Chinese, struggling | 9.0 → 10.5 | 9.0 → 10.5 | 8.3 → 6.2 | 40.2 → 45.7 | 26.2 → 34.0 | 10.2 → 7.7 | 32.2 → 33.7 | 15.2 → 11.6% | 20.1 → 22.1% |
+| Arabic, quick | 13.5 → 15.7 | 11.8 → 12.8 | 5.8 → 5.5 | 150.5 → 166.7 | 32 → 32 | 7.0 → 6.3 | 12.2 → 12.7 | 3.9 → 3.1% | 6.9 → 7.0% |
+| Arabic, steady | 10.5 → 12.7 | 10.2 → 11.3 | 6.3 → 5.2 | 141.2 → 117.7 | 32 → 32 | 7.8 → 6.5 | 19.0 → 19.8 | 5.2 → 4.4% | 11.2 → 12.5% |
+| Arabic, struggling | 9.2 → 10.7 | 9.2 → 10.5 | 8.3 → 6.2 | 66.2 → 59.8 | 24.7 → 31.3 | 10.0 → 7.5 | 30.8 → 28.2 | 13.0 → 10.9% | 20.9 → 21.3% |
+| Latin, quick | 12.3 → 13.8 | 11.8 → 12.7 | 6.0 → 4.8 | 157.8 → 166.3 | 33 → 33 | 7.2 → 6.2 | 12.7 → 11.3 | 3.6 → 3.3% | 5.8 → 6.5% |
+| Latin, steady | 10.0 → 11.0 | 10.0 → 10.7 | 7.0 → 5.8 | 131.0 → 121.2 | 33 → 33 | 8.2 → 7.5 | 20.5 → 19.2 | 7.2 → 5.0% | 12.4 → 12.3% |
+| Latin, struggling | 8.8 → 10.3 | 8.8 → 10.3 | 8.3 → 6.2 | 61.0 → 59.2 | 25.8 → 33.0 | 10.2 → 7.3 | 37.5 → 30.5 | 14.3 → 9.8% | 20.8 → 21.9% |
+
+What did not get better: in Arabic and Latin a steady or struggling learner sees fewer different words in ten days, because words stay at 25% while letters are left. In Chinese the letter asked most over all ten days is asked a little more often.
+
+Rule 8 came from `director_sim_test.dart`, two scripts at once: without it the struggling learner got 81.5% of the cards right instead of 85.8% before; with it 82.7%, and learns as many letters (365). A lower met limit, a stricter accuracy gate, fewer new letters per session and words only from acquired letters did not help.
 
 **Mastery does not choose what is asked.** Shape ≥ 0.85 on 3 days still sets `mastered`, the Progress page, praise and corrections. No gate of D3 and no choice of the next card reads the shape score, with one exception: `stepMastery`'s rung skip.
 
@@ -50,10 +78,11 @@ Adult profiles. Children keep today's numbers for all of D3.
 
 A third answer between right and not legible, for every script:
 
-- **When:** the grader says not legible, and `match` is from 0.60 to under 0.70, `coverage` is at least 0.65, no other letter or character fits better (`confusedWith` is null and no competitor scored above the target), the card is at recall level and the item is `met` or better. `bool knownUntidy(Assessment a, {required bool met})` in `lib/learning/untidy.dart`. The grader and its thresholds are not changed.
+- **When:** the grader says not legible, and `match` is from 0.60 to under 0.70, `coverage` is at least 0.65, no other letter or character fits better (`confusedWith` is null and no competitor scored above the target; for a near miss `Stage0Verifier` now also notes how well the other letters fit, which does not change its verdict), the card is at recall level and the item is `met` or better. `bool knownUntidy(Assessment a, {required bool met})` in `lib/learning/untidy.dart`. The grader and its thresholds are not changed.
 - **Shown:** the amber wavy tick; the note "I can read it. Now the shape:" and the correction as for a not-legible attempt. It is not shown as correct.
 - **Counted:** not a pass: no rung, no review credit. Not a failure either: not in the accuracy gate, not toward stopping new items, not toward dropping a rung or setting aside, and the review schedule is untouched. The item is asked again after 4 cards.
 - **Gate (tasks.md 3.1).** It ships only if, on the grader's wrong-letter tests (`test/grading`, every listed confusable and every other letter of the script written in place of the target) and on the UJI letters of `nf-latin-letters` for Latin, the rule calls a wrong letter "known, untidy" in under 1% of cases, and in no case for a listed confusable pair. **Fallback:** if the gate fails for a script, the rule is off for that script (`PacingConfig.untidyScripts`), and that script keeps two answers.
+- **Measured** (`flutter test --dart-define=UNTIDY_FULL=true test/grading/untidy_gate_test.dart`), wrong letters called untidy: Arabic 1 of 794 (0.13%, not a look-alike), Cyrillic 0 of 792, Hebrew 0 of 682, Greek 0 of 822, Devanagari 0 of 1074, Telugu 0 of 1092, Hangul 0 of 2856, Simplified 0 of 2112, Traditional 0 of 2112, Japanese 0 of 4880, Latin 0 of 624. Every script passes. The rule is careful more than generous: of 458 right letters written so badly that the grader refused them, it caught 41 (Hebrew none). The UJI letters are not here yet: `nf-latin-letters` must run the gate on them.
 
 ## D5. Helped answers
 
@@ -93,8 +122,10 @@ For Cyrillic, Hebrew and Latin; adults and children.
 - **Model shown.** `profile.settings['hand.<script>']`: `"auto"` (default), `"first"` or `"second"`. With `auto` the model follows the learner: after two answers in a row in the other hand for a script, cards of that script show that hand's model, in the spot, the box and the demo. The hand tag on the title line shows the hand of the model and a tap switches it; a tap sets the setting to that hand. The tag is there from the first card of a script with two hands.
 - **Opening rules go.** No count of print letters, no share limit, no "all letters acquired in that hand" for words, no retry for "the other hand".
 - **Shape class** (same, near, fresh) no longer gates anything; it still orders which second-hand letters `auto` teaches first when a learner switches hands.
-- **Latin gets a second hand** in `ScriptInfo` `latn`: `ScriptHand(id: 'latn-cursive', name: 'cursive', firstName: 'print', sample: 'ab', …)` with the model font by track language: English Playwrite US Modern, Spanish Playwrite ES, French Playwrite FR Moderne, every other Latin track Playwrite US Modern (all SIL OFL; fetched by `tool/fonts/playwrite.lua`, subset to the track's letters, licence files beside them, loaded only when a Latin track is learned).
-- **How ink in each hand is judged** is not this change: Cyrillic and Hebrew use the forms of both hands in the existing grader (`OtherHand` counts as right); Latin letters use `nf-latin-letters`; Latin and Cyrillic joined words use `nf-latin-words`, with the behaviour before it arrives defined there.
+- **Latin gets a second hand** in `ScriptInfo` `latn`: `ScriptHand(id: 'latn-cursive', name: 'cursive', firstName: 'print', sample: 'fk', …)` with the model font by track language: English Playwrite US Modern, Spanish Playwrite ES, French Playwrite FR Moderne, every other Latin track Playwrite US Modern (all SIL OFL; fetched by `tool/fonts/playwrite.lua`, subset to the track's letters, licence files beside them, loaded only when a Latin track is learned).
+- The sample is "fk", not "ab": in the American hand a and b look like print.
+- A script has its second hand only once its font is loaded. A learner who had put cursive off (`hands`: `paused`) starts with `"first"`.
+- **How ink in each hand is judged** is not this change: Cyrillic and Hebrew use the forms of both hands in the existing grader (`OtherHand` counts as right); Latin letters use `nf-latin-letters`; Latin and Cyrillic joined words use `nf-latin-words`, with the behaviour before it arrives defined there. Until then `HandGrading` has an entry `latn-cursive`, and a joined word also passes only if its worst stretch fits (`joinedStretch`). Measured on simulated ink: letters written apart 99% of right words accepted; joined 94% in English, 97% in Spanish, 85% in French, with 9 to 15% of words with one wrong letter accepted. This is the weakest part and `nf-latin-words` should replace it.
 - **Quality** is scored against the hand written (`nf-latin-letters` D6 for the case where the ink resembles neither model).
 
 ## D8. States and transitions
@@ -112,16 +143,16 @@ For Cyrillic, Hebrew and Latin; adults and children.
 | `met` | item state | bool |
 | `hand.<script>` | `profile.settings` | "auto" \| "first" \| "second" |
 | heat | memory, per round | double |
-| numbers of D3 to D6 | `PacingConfig` | new fields: `wordShareMeeting`, `metAfterCards`, `metNotAcquiredMax`, `helpedGap`, `untidyLow`, `untidyCoverage`, `untidyScripts`, `heat*` |
+| numbers of D3 to D6 | `PacingConfig` | new fields: `wordShareMeeting`, `metAfterCards`, `metNotAcquiredMax`, `helpedGap`, `shortLadderAccuracy`, `metGap`, `gapGrowth`, `wordHelpsBeforeRest`, `handFollowsAfter`, `untidyLow`, `untidyCoverage`, `untidyScripts`, `heat*` |
 | order and groups | `assets/content/hans.json`, `hant.json` | `order` of the 40 items; `teachingGroups` |
 
 `handOpensAfter`, `handShareAfter` and `handGap` are removed from `PacingConfig`.
 
 ## D10. Files
 
-**Owned:** `lib/learning/pacing_config.dart`, `session_planner.dart`, `hand_path.dart`, `mastery.dart`, `director.dart`, `heat.dart`, `untidy.dart`, `assets/content/hans.json`, `hant.json`, `tool/fonts/playwrite.lua`, the three fonts, `test/learning/sim/`, `test/learning/intake_test.dart`, `test/learning/chinese_order_test.dart`, `test/app/either_hand_test.dart`.
+**Owned:** `lib/learning/pacing_config.dart`, `session_planner.dart`, `hand_path.dart`, `mastery.dart`, `director.dart`, `heat.dart`, `untidy.dart`, `assets/content/hans.json`, `hant.json`, `tool/fonts/playwrite.lua`, the three fonts, `test/learning/sim/`, `test/learning/intake_test.dart`, `test/learning/chinese_order_test.dart`, `test/learning/stored_progress_test.dart`, `test/learning/untidy_test.dart`, `test/grading/untidy_gate_test.dart`, `test/app/either_hand_test.dart`.
 
-**Touched at a seam:** `lib/app/script_info.dart` (entry `latn` only); `lib/learning/item_state.dart` (`met`, added in wave 0); `lib/app/practice_controller.dart` — only inside `record()` in `_commitAttempt` (the other-hand branch and the untidy branch) and `switchHand`; `lib/app/adapters.dart` — `toneFeedback` gets the untidy case (one branch); `pubspec.yaml` under its comment line.
+**Touched at a seam:** `lib/app/script_info.dart` (entry `latn` only); `lib/learning/item_state.dart` (`met`, added in wave 0); `lib/app/practice_controller.dart` — only inside `record()` in `_commitAttempt` (the other-hand branch and the untidy branch) and `switchHand`; `toneFeedback` in the same file gets the untidy case (one branch); `lib/app/services.dart` (hand choice, fonts on demand); in `lib/grading` `hands.dart`, `handwriting_grader.dart`, `stage0.dart` and one line each in `word_grader.dart` and `render/reference_renderer.dart`; `pubspec.yaml` under its comment line.
 
 ## D11. Replaces
 

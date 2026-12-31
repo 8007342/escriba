@@ -421,7 +421,11 @@ class HandTagView {
     this.twinGlyph = '',
     this.twinName = '',
     this.changed = false,
+    this.second = false,
   });
+
+  /// The script's second hand, not its first.
+  final bool second;
 
   /// "cursive", and what a tap changes to ("print").
   final String name, otherName;
@@ -751,11 +755,16 @@ class AttemptFeedbackView {
     FeedbackTone? paceTone,
     this.highlight,
     this.spokenGloss,
+    this.untidy = false,
   }) : verdictTone = verdictTone ?? (legible ? FeedbackTone.good : FeedbackTone.problem),
        paceTone = paceTone ?? FeedbackTone.good;
 
   /// Verdict; slow but legible attempts are legible.
   final bool legible;
+
+  /// Known, but written so that it could be missed: an amber tick, neither
+  /// right nor wrong.
+  final bool untidy;
 
   /// Tone of the verdict mark and word: problem (✗ "not yet"), good
   /// (✓ "good!") or excellent (✓ with a star, "excellent!").
@@ -790,6 +799,7 @@ class AttemptFeedbackView {
     verdictTone: verdictTone,
     paceTone: paceTone,
     highlight: h,
+    untidy: untidy,
     spokenGloss: spokenGloss,
   );
 
@@ -802,6 +812,7 @@ class AttemptFeedbackView {
     paceTone: paceTone,
     highlight: highlight,
     spokenGloss: gloss,
+    untidy: untidy,
   );
 
   /// The verdict word in the verdict's tone.
@@ -1275,7 +1286,7 @@ abstract interface class AlphabetsViewModel implements Listenable {
   void chooseHands(HandChoice choice);
 }
 
-/// A script's two hands and what the learner does with the second.
+/// A script's two hands, and which of them the cards show.
 @immutable
 class HandsView {
   const HandsView({
@@ -1288,8 +1299,6 @@ class HandsView {
     required this.choice,
     required this.known,
     required this.total,
-    required this.open,
-    required this.opensAfter,
   });
 
   final String first, second, sample, scriptCode, firstFont, secondFont;
@@ -1297,10 +1306,6 @@ class HandsView {
 
   /// Letters known in the second hand, of [total].
   final int known, total;
-
-  /// Whether it has started; it does after [opensAfter] letters of the first.
-  final bool open;
-  final int opensAfter;
 }
 
 // ---------------------------------------------------------------- progress

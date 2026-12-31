@@ -99,8 +99,22 @@ AttemptFeedbackView toneFeedback({
   bool unfinished = false,
   double? paceRatio,
   bool hard = false,
+  bool untidy = false,
   AttemptFacts? facts,
 }) {
+  if (untidy) {
+    return AttemptFeedbackView(
+      legible: false,
+      untidy: true,
+      verdictTone: FeedbackTone.maybe,
+      hints: [
+        const FeedbackNote('I can read it. Now the shape:', FeedbackTone.maybe),
+        if (keys.isNotEmpty) FeedbackNote(hintFor(keys.first), FeedbackTone.maybe),
+      ],
+    );
+  }
+  // Quick is only praised for a letter that is also well formed.
+  if (paceRatio != null && paceRatio < 0.8 && (facts?.assessment.scores.match ?? 1) < 0.85) paceRatio = 1;
   final hints = [
     if (unfinished) const FeedbackNote(unfinishedHint, FeedbackTone.maybe),
     for (final k in keys.take(unfinished ? 1 : 2)) FeedbackNote(hintFor(k, confusedWith: confusedWith), feedbackToneFor(k, legible: legible)),
@@ -279,7 +293,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     // How often each character was legible without help, of its last five.
     double known(String key) {
       final tries = [
-        for (final r in s.states[key]?.recent ?? const <learning.AttemptRecord>[])
+        for (final r in (_planner?.stateOf(key) ?? s.states[key])?.recent ?? const <learning.AttemptRecord>[])
           if (r.level == learning.Assistance.recall) r.legible,
       ];
       final last = tries.skip(math.max(0, tries.length - 5)).toList();
@@ -292,7 +306,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
       strokes: li?.strokeCount ?? 2,
       characters: text.runes.length,
       known: keys.isEmpty ? 0.5 : keys.map(known).reduce((a, b) => a + b) / keys.length,
-      fullShown: s.states[_keyOf(c)]?.fullShown ?? 0,
+      fullShown: _itemState(c)?.fullShown ?? 0,
       patience: s.handReader.patience,
       rtl: _view?.target.direction == TextDirection.rtl,
       square: info.cjk,
@@ -334,9 +348,6 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
 
   // ------------------------------------------------------------ two hands
 
-  /// The second hand of the open card's script, when it is being learned.
-  ScriptHand? _openHand(String script) => (_planner?.handOpen(script) ?? false) ? ScriptInfo.of(script).secondHand : null;
-
   ScriptStyle _styleOf(learning.Card c) => s.modelStyle(c.script, hand: c.hand);
 
   /// Whether the card before this one asked for another hand.
@@ -347,17 +358,19 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     final c = _card;
     if (c == null || _feedback != null || _busy || c.reads != null) return false;
     if (_activeMorphLine != null || _activeClozeScene != null || _stripTargets != null) return false;
-    if (!(_planner?.canSwitchHand(c) ?? false)) return false;
-    final hand = _openHand(c.script);
-    final text = _item?.glyph ?? _word?.text;
-    return hand != null && text != null && text.split('').every((l) => hand.shapeOf(l) != null);
+    return _planner?.canSwitchHand(c) ?? false;
   }
 
   @override
   void switchHand() {
     if (!canSwitchHand) return;
     final before = _card!;
-    final c = _planner!.switchHand(before.hand == null ? _openHand(before.script)!.id : null);
+    final second = before.hand == null;
+    final c = _planner!.switchHand(second ? ScriptInfo.of(before.script).secondHand!.id : null);
+    // The cards after it too, until the learner taps again.
+    final choice = second ? learning.HandChoice.second : learning.HandChoice.first;
+    _planner!.chooseHand(before.script, choice);
+    unawaited(s.setHandChoice(before.script, choice));
     E2e.log('card hand ${c.hand ?? 'first'} ${c.script}:${c.itemId} level=${c.assistance.name}');
     // The ink stays; only what it is compared with changes.
     _estimateSeq++;
@@ -403,12 +416,13 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   }
 
   HandTagView? _handTag(learning.Card c, String text) {
-    final hand = _openHand(c.script);
-    if (hand == null) return null;
+    final hand = s.secondHandOf(c.script);
+    if (hand == null || !(_planner?.hasTwoHands(c) ?? false)) return null;
     final second = c.hand != null;
     final st = _stateOf(c);
     final fresh = second && !c.isWord && c.assistance != learning.Assistance.recall &&
-        st != learning.MasteryState.mastered && hand.shapeOf(text) != learning.HandShape.same;
+        st != learning.MasteryState.mastered && hand.shapeOf(text) != learning.HandShape.same &&
+        s.states.containsKey(_learningItem(c)?.stateKey);
     // Letters to recognise the hand by, never the one asked for.
     final sample = {for (final l in '${hand.sample}${hand.fresh}'.split('')) if (!text.contains(l)) l}.take(2).join();
     return HandTagView(
@@ -420,6 +434,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
       twinGlyph: text,
       twinName: hand.firstName,
       changed: _handChanged,
+      second: second,
     );
   }
 
@@ -474,7 +489,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
 
   // ------------------------------------------------------------ lifecycle
 
-  String _sig() => ['${s.erasures}', ...s.targets, s.profile.knownLanguages.join(','), for (final t in s.targets) s.handChoice(t).name].join('|');
+  String _sig() => ['${s.erasures}', ...s.targets, s.profile.knownLanguages.join(',')].join('|');
 
   // A service notification (including noteInput on the first stroke) must
   // never undo automatic palm rejection. Only an explicit toggle may do so.
@@ -506,6 +521,13 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     if (sig != _signature) {
       _signature = sig;
       _start();
+    } else if (_planner case final p?) {
+      // The hand to show changes from the next card on.
+      for (final t in s.targets) {
+        if (s.secondHandOf(t) == null) continue;
+        if (!p.hasSecondHand(t)) p.addHand(t, s.handSpec(t)!);
+        p.chooseHand(t, s.handChoice(t));
+      }
     }
     notifyListeners();
   }
@@ -705,8 +727,10 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
       silentScripts: {for (final t in all) if (!s.hasVoice(t)) t},
       confusablesByItem: confusables,
       hands: {for (final t in all) t: ?s.handSpec(t)},
+      squareScripts: {for (final t in all) if (ScriptInfo.of(t).cjk) t},
+      heat: midRound ? _planner?.heat : null,
     );
-    midRound ? _planner!.startRound(math.max(1, roundCards - _done)) : _newRound();
+    midRound ? _planner!.startRound(math.max(1, roundCards - _done), goesOn: true) : _newRound();
     unawaited(_persist(_planner!));
   }
 
@@ -728,10 +752,10 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     _roundWords = 0;
   }
 
-  Set<String> _acquiredLetters() => {
+  Set<String> _acquiredLetters([Map<String, learning.ItemState>? states]) => {
     for (final t in s.targets)
       for (final i in s.itemsFor(t))
-        if (s.states[i.stateKey]?.state.isAcquiredOrBetter ?? false) i.stateKey,
+        if ((states ??= s.knownStates)[i.stateKey]?.state.isAcquiredOrBetter ?? false) i.stateKey,
   };
 
   /// Stores every state and proficiency record the planner changed.
@@ -791,10 +815,11 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   /// The letters learned this round, with their script codes.
   List<(String, String)> _learnedGlyphs() {
     final seen = {..._roundKnown};
+    final known = s.knownStates;
     return [
       for (final t in s.targets)
         for (final i in s.itemsFor(t))
-          if ((s.states[i.stateKey]?.state.isAcquiredOrBetter ?? false) && seen.add(i.stateKey))
+          if ((known[i.stateKey]?.state.isAcquiredOrBetter ?? false) && seen.add(i.stateKey))
             (s.catalog.item(i.id)!.glyph, s.isoFor(i.id, t)),
     ];
   }
@@ -1078,9 +1103,14 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     });
   }
 
+  /// The state of what [c] asks: a letter with two hands counts by the better.
+  learning.ItemState? _itemState(learning.Card c) {
+    final key = _learningItem(c)?.stateKey ?? c.itemId;
+    return _planner?.stateOf(key) ?? s.states[key];
+  }
+
   learning.MasteryState _stateOf(learning.Card c) {
-    final key = _keyOf(c);
-    return s.states[key]?.state ?? learning.MasteryState.newItem;
+    return _itemState(c)?.state ?? learning.MasteryState.newItem;
   }
 
   KnownReferenceMode _knownReferenceFor(learning.Card c) {
@@ -2108,15 +2138,15 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
               profile: StyleProfile.forStyle(style.id, info.gradingKey),
               reference: ref,
             );
-      // The right word, written in the other hand?
-      final second = _openHand(c.script);
+      // The right word in the other hand is right.
+      final second = planner.hasTwoHands(c) && c.reads == null ? s.secondHandOf(c.script) : null;
       if (word != null && second != null && !a.legible && !a.feedbackKeys.contains(FeedbackKeys.tooLittleInk)) {
-        final other = c.hand == null ? second.style : s.modelStyle(c.script);
-        if ((await gradeWord(other)).legible) {
-          a = Assessment(legible: false, scores: a.scores, feedbackKeys: const [], otherHand: other.id);
-        }
+        final other = c.hand == null ? second.styleFor(c.script) : s.modelStyle(c.script);
+        final there = await gradeWord(other);
+        if (there.legible) a = there.copyWith(otherHand: other.id);
       }
-      final otherHand = a.otherHand;
+      // The hand it was written in, where its record is kept.
+      final written = (c.hand == null) == (a.otherHand == null) ? null : c.hand ?? second?.id ?? ScriptInfo.of(c.script).secondHand?.id;
       // Reopened (or moved on) while grading: drop this verdict.
       if (!identical(c, _card) || _detector.phase != CheckPhase.committed && _detector.phase != CheckPhase.recorded) {
         return;
@@ -2134,11 +2164,11 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         for (final k in a.feedbackKeys)
           if (s.calligraphyFeedback || !k.startsWith('grading.quality.')) k,
       ];
-      final before = s.states[_keyOf(c)];
+      final before = _itemState(c);
       final facts = AttemptFacts(
         assessment: a,
         script: c.script,
-        itemKey: _keyOf(c),
+        itemKey: _keyOf(c, written),
         text: item?.glyph ?? word!.text,
         isWord: word != null,
         square: info.cjk,
@@ -2151,16 +2181,24 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         bestBeauty: before?.bestBeauty,
       );
       _assessment = a;
-      _feedback = otherHand != null
-          ? _otherHandFeedback(c, otherHand).withHighlight(highlightView(a, gradingStrokes(ink), item?.glyph ?? word!.text))
-          : toneFeedback(
+      // Known, but written so that it could be missed: neither right nor wrong.
+      final untidy = !retry &&
+          item != null &&
+          _atRecall(c) &&
+          creditFor(c.assistance, reached, known: true).level == learning.Assistance.recall &&
+          config.accelerates(_learnerProfile) &&
+          config.untidyScripts.contains(info.gradingKey) &&
+          learning.knownUntidy(a, met: facts.met || facts.state.isAcquiredOrBetter, config: config);
+      _feedback = toneFeedback(
         legible: a.legible,
         keys: keys,
         confusedWith: a.confusedWith,
         beauty: a.beauty,
-        unfinished: commit.unfinished,
+        // Judged against the wrong hand, it only looked unfinished.
+        unfinished: commit.unfinished && a.otherHand == null,
         paceRatio: ratio,
         hard: hard,
+        untidy: untidy,
         facts: facts,
       ).withHighlight(highlightView(a, gradingStrokes(ink), item?.glyph ?? word!.text));
       final reward = _reward = _rewards.decide(facts);
@@ -2200,7 +2238,8 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         if (c.reads != null) 'reads': c.reads,
         if (!retry && planner.isEarly) 'early': true,
         if (!retry) 'phase': ?planner.openPhase?.name,
-        'otherHand': ?otherHand,
+        'otherHand': ?a.otherHand,
+        if (untidy) 'untidy': true,
         'kinematics': {
           if (kin.initiationLatencyMs != null) 'initiationLatencyMs': kin.initiationLatencyMs,
           'rhythmVariance': kin.rhythmVariance,
@@ -2215,9 +2254,9 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
           final synthetic = _activeMorphLine != null || _activeClozeScene != null || _stripTargets != null;
           Duration? exp;
           String storeKey = c.itemId;
-          if (!synthetic && otherHand != null) {
-            planner.answeredInOtherHand(otherHand == ScriptInfo.of(c.script).secondHand?.id ? otherHand : null, now);
-            storeKey = _keyOf(c);
+          if (!synthetic && untidy) {
+            planner.answeredUntidy();
+            storeKey = _keyOf(c, written);
           } else if (!synthetic) {
             final outcome = attemptOutcome(
               a,
@@ -2253,7 +2292,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
           // during that write starts a retry on this same card.
           _firstExpected = exp;
           _firstRecorded = true;
-          _rewards.recorded(facts, reward, hot: planner.heat.hot);
+          if (!untidy) _rewards.recorded(facts, reward, hot: planner.heat.hot);
           _log(c, legible: a.legible, ratio: ratio, hard: hard);
           _done++;
           if (c.isWord) _roundWords++;
@@ -2274,14 +2313,14 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
           _attemptId = id;
           if (a.legible) {
             // The learner's own shapes are kept for the first hand only.
-            if (item != null && s.localAdaptation && c.hand == null) {
+            if (item != null && s.localAdaptation && written == null) {
               unawaited(s.recordPersonalHand(c.script, item.glyph, gStrokes));
             }
             _scheduleAutoAdvance(c, ratio);
           }
         } else {
           // Only the first attempt counts: a retry is practice only.
-          final key = _keyOf(c);
+          final key = _keyOf(c, written);
           final id = await s.addAttempt(
             storedAttempt(
               snapshot,
@@ -2311,23 +2350,11 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
 
   /// Expected time for [c] before its first attempt is recorded.
   /// The planner's item behind [c] (a letter, or a word).
-  /// Where the record of [c] is kept: a letter in its second hand has its own.
-  String _keyOf(learning.Card c) {
+  /// Where the record of [c], written in [hand], is kept: a letter in its
+  /// second hand has its own.
+  String _keyOf(learning.Card c, [String? hand]) {
     final key = _learningItem(c)?.stateKey ?? c.itemId;
-    return c.hand == null || c.isWord ? key : '$key@${c.hand}';
-  }
-
-  /// The right letter or word in the other hand: said once, kindly, with the
-  /// model shown; nothing is held against the learner.
-  AttemptFeedbackView _otherHandFeedback(learning.Card c, String written) {
-    final hand = ScriptInfo.of(c.script).secondHand!;
-    final inSecond = written == hand.id;
-    final (got, want) = inSecond ? (hand.name, hand.firstName) : (hand.firstName, hand.name);
-    return AttemptFeedbackView(
-      legible: false,
-      verdictTone: FeedbackTone.maybe,
-      hints: [FeedbackNote('right ${c.isWord ? 'word' : 'letter'}, in $got. Here it is in $want', FeedbackTone.maybe)],
-    );
+    return hand == null || c.isWord ? key : '$key@$hand';
   }
 
   learning.LearningItem? _learningItem(learning.Card c) =>
@@ -2622,7 +2649,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     if (_view!.hidesModel && _feedback == null) return const [];
     // Where the hands are two, the tag on the slot says which; one model
     // leaves nothing to choose.
-    if (_view!.hand != null && ScriptInfo.of(c.script).styles.length < 2) return const [];
+    if (c.hand != null || _view!.hand != null && ScriptInfo.of(c.script).styles.length < 2) return const [];
     final t = _view!.target;
     return [
       for (final st in ScriptInfo.of(c.script).styles)

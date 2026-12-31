@@ -251,7 +251,7 @@ class RealAlphabets extends _ServicesVm implements AlphabetsViewModel {
       ],
       // Notes are written in English only.
       note: it.notes.isNotEmpty && s.understood.contains('en') ? it.notes.first : null,
-      state: uiState(s.states[it.stateKey]?.state),
+      state: uiState(s.knownStates[it.stateKey]?.state),
     );
   }
 
@@ -290,9 +290,10 @@ class RealAlphabets extends _ServicesVm implements AlphabetsViewModel {
   List<GlyphCellView> get glyphs {
     final page = _page;
     if (page == null) return const [];
+    final known = s.knownStates;
     return [
       for (final it in _items(page.$1, page.$2))
-        GlyphCellView(id: it.id, glyph: it.glyph, state: uiState(s.states[it.stateKey]?.state), label: it.translit),
+        GlyphCellView(id: it.id, glyph: it.glyph, state: uiState(known[it.stateKey]?.state), label: it.translit),
     ];
   }
 
@@ -321,25 +322,20 @@ class RealAlphabets extends _ServicesVm implements AlphabetsViewModel {
   @override
   HandsView? get hands {
     final page = _page;
-    final hand = page == null ? null : ScriptInfo.of(page.$1.id).secondHand;
+    final hand = page == null ? null : s.secondHandOf(page.$1.id);
     if (page == null || hand == null) return null;
     final id = page.$1.id;
     final keys = _handKeys(s, id);
-    const config = learning.PacingConfig();
-    final first = {for (final i in s.itemsFor(id)) i.stateKey};
-    final met = first.where((k) => s.states[k]?.state.isAcquiredOrBetter ?? false).length;
     return HandsView(
       first: hand.firstName,
       second: hand.name,
       sample: hand.sample,
       scriptCode: page.$2.script,
       firstFont: s.modelStyle(id).fontFamily,
-      secondFont: hand.style.fontFamily,
+      secondFont: hand.styleFor(id).fontFamily,
       choice: s.handChoice(id),
       known: keys.where((k) => s.states[k]?.state.isAcquiredOrBetter ?? false).length,
       total: keys.length,
-      open: keys.any(s.states.containsKey) || met >= config.handOpensAfter,
-      opensAfter: config.handOpensAfter,
     );
   }
 
@@ -352,7 +348,7 @@ class RealAlphabets extends _ServicesVm implements AlphabetsViewModel {
 
 /// The state keys of a script's letters in its second hand.
 List<String> _handKeys(AppServices s, String scriptId) {
-  final spec = s.handSpec(scriptId, evenPaused: true);
+  final spec = s.handSpec(scriptId);
   return spec == null ? const [] : [for (final k in spec.shapes.keys) spec.keyOf(k)];
 }
 
@@ -383,12 +379,12 @@ class RealProgress extends _ServicesVm implements ProgressViewModel {
     return s.nameOf(sc.packIds.length > 1 ? sc.language?.names ?? sc.name : sc.name, scriptId);
   }
 
-  Map<MasteryState, int> _counts(String scriptId) => _tally({for (final i in s.itemsFor(scriptId)) i.stateKey});
+  Map<MasteryState, int> _counts(String scriptId) => _tally({for (final i in s.itemsFor(scriptId)) i.stateKey}, s.knownStates);
 
-  Map<MasteryState, int> _tally(Iterable<String> keys) {
+  Map<MasteryState, int> _tally(Iterable<String> keys, Map<String, learning.ItemState> states) {
     final out = <MasteryState, int>{};
     for (final key in keys) {
-      final st = uiState(s.states[key]?.state);
+      final st = uiState(states[key]?.state);
       if (st != MasteryState.unseen) out[st] = (out[st] ?? 0) + 1;
     }
     return out;
@@ -400,7 +396,7 @@ class RealProgress extends _ServicesVm implements ProgressViewModel {
       ScriptProgressView(name: _name(t), counts: _counts(t), total: {for (final i in s.itemsFor(t)) i.stateKey}.length),
       // The second hand has a line of its own once it has started.
       if (_handKeys(s, t) case final keys when keys.any(s.states.containsKey))
-        ScriptProgressView(name: '${_name(t)}, ${ScriptInfo.of(t).secondHand!.name}', counts: _tally(keys), total: keys.length),
+        ScriptProgressView(name: '${_name(t)}, ${ScriptInfo.of(t).secondHand!.name}', counts: _tally(keys, s.states), total: keys.length),
     ],
   ];
 
@@ -430,7 +426,7 @@ class RealProgress extends _ServicesVm implements ProgressViewModel {
     final items = s.itemsFor(t);
     final statuses = learning.UnlockEvaluator(config: config).tierStatuses(
       scriptItems: items,
-      states: s.states,
+      states: s.knownStates,
       baseline: s.baseline,
     );
     final unlockedGates = {
@@ -472,7 +468,7 @@ class RealProgress extends _ServicesVm implements ProgressViewModel {
     if (t == null) return null;
     final f = learning.scriptFluency(
       {for (final i in s.itemsFor(t)) i.stateKey},
-      s.states,
+      s.knownStates,
       s.baseline,
       window: config.recentSpeedWindow,
     );
@@ -507,6 +503,11 @@ const bundledAttributions = <Attribution>[
   Attribution(work: 'Gowun Dodum', author: 'The Gowun Dodum Project Authors (Yanghee Ryu)', licence: 'SIL OFL 1.1'),
   Attribution(work: 'Gveret Levin', author: 'The Gveret Levin Project Authors', licence: 'SIL OFL 1.1'),
   Attribution(work: 'Marck Script', author: 'Denis Masharov, Marck Fogel', licence: 'SIL OFL 1.1'),
+  Attribution(
+    work: 'Playwrite US Modern, Playwrite ES, Playwrite FR Moderne',
+    author: 'The Playwrite Project Authors (TypeTogether)',
+    licence: 'SIL OFL 1.1',
+  ),
   Attribution(
     work: 'Make Me a Hanzi stroke data',
     author: 'Shaunak Kishore; Arphic Technology',

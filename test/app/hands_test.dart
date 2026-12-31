@@ -1,6 +1,6 @@
-// Two ways of writing a script, side by side (writing-hands spec): the hand
-// asked is shown and graded, switching costs nothing, the right letter in the
-// other hand is not a mistake, and words are read in cursive too.
+// Two ways of writing a script, side by side (writing-hands and either-hand
+// specs): the hand chosen is shown, switching costs nothing, a word in the
+// other hand is right, and words are read in cursive too.
 import 'dart:io';
 
 import 'package:escriba/app/app.dart';
@@ -18,12 +18,10 @@ import 'package:flutter_test/flutter_test.dart';
 import '../helpers.dart' show finishFlip, loadScriptFonts, loadUiFonts;
 import 'app_helpers.dart';
 
-/// Every attempt is the right letter in the hand it was not asked in; words
-/// are legible only in [wordsIn].
-class _OtherHandGrader extends FakeGrader {
-  _OtherHandGrader(this.other, {this.wordsIn});
-  final String? other;
-  final String? wordsIn;
+/// Words are legible only in [wordsIn]; letters always.
+class _WordsInGrader extends FakeGrader {
+  _WordsInGrader(this.wordsIn);
+  final String wordsIn;
   final styles = <String>[];
 
   @override
@@ -39,11 +37,8 @@ class _OtherHandGrader extends FakeGrader {
     RefGlyph? reference,
   }) async {
     styles.add(styleKey!);
-    if (glyph.length > 1) {
-      legible = styleKey == wordsIn;
-      return super.grade(strokes: strokes, frame: frame, glyph: glyph, style: style, styleKey: styleKey);
-    }
-    return Assessment(legible: false, scores: Stage0Scores.zero, feedbackKeys: const [], otherHand: other);
+    legible = glyph.length == 1 || styleKey == wordsIn;
+    return super.grade(strokes: strokes, frame: frame, glyph: glyph, style: style, styleKey: styleKey);
   }
 }
 
@@ -87,10 +82,17 @@ void main() {
   Map<String, String> stored(AppServices s) => {for (final e in s.states.entries) e.key: '${e.value.toJson()}'};
 
   group('the scripts', () {
-    test('Hebrew and Russian have a second hand, the others one', () {
+    test('Hebrew, Russian and Latin have a second hand, the others one', () {
       expect(ScriptInfo.of('hebr').secondHand!.id, 'hebr-cursive');
       expect(ScriptInfo.of('cyrl').secondHand!.id, 'cyrl-cursive');
-      for (final id in ['arab', 'latn', 'latn-en', 'deva', 'hans', 'jpan', 'hang']) {
+      for (final (id, font) in [
+        ('latn-en', ScriptFontFamilies.playwriteUS),
+        ('latn-es', ScriptFontFamilies.playwriteES),
+        ('latn-fr', ScriptFontFamilies.playwriteFR),
+      ]) {
+        expect(ScriptInfo.of(id).secondHand!.styleFor(id).fontFamily, font);
+      }
+      for (final id in ['arab', 'deva', 'hans', 'jpan', 'hang']) {
         expect(ScriptInfo.of(id).secondHand, isNull, reason: id);
       }
     });
@@ -130,8 +132,8 @@ void main() {
 
   group('the card', () {
     test('a cursive letter is shown, graded and stored in cursive', () async {
-      final g = _OtherHandGrader(null);
-      final s = await learner('cyrl', 12, grader: g);
+      final s = await learner('cyrl', 12);
+      await s.setHandChoice('cyrl', HandChoice.second);
       final p = PracticeController(s);
       final c = until(p, (c) => c.hand != null && !c.isWord);
       expect(p.card!.target.modelFontFamily, ScriptFontFamilies.marckScript);
@@ -148,17 +150,14 @@ void main() {
       final p = PracticeController(await learner('arab', 12));
       expect(p.card!.hand, isNull);
       expect(p.canSwitchHand, isFalse);
-      final few = PracticeController(await learner('cyrl', 3));
-      expect(few.card!.hand, isNull, reason: 'not open yet');
     });
 
-    test('paused: no cursive, and what was learned is kept', () async {
+    test('print chosen: no cursive model, and what was learned is kept', () async {
       final s = await learner('cyrl', 12, cursive: 4);
-      await s.setHandChoice('cyrl', HandChoice.paused);
+      await s.setHandChoice('cyrl', HandChoice.first);
       final p = PracticeController(s);
       for (var i = 0; i < 25 && p.plannerCard != null; i++) {
         expect(p.plannerCard!.hand, isNull);
-        expect(p.plannerCard!.reads, isNull);
         p.recordForTest(p.plannerCard!, legible: true);
       }
       expect(s.states.keys.where((k) => k.contains('@')).length, 4);
@@ -191,48 +190,21 @@ void main() {
     await tester.pump(const Duration(seconds: 5));
   });
 
-  testWidgets('the right letter in the other hand: said kindly, nothing recorded', (tester) async {
-    final s = await learner('cyrl', 12, grader: _OtherHandGrader('cyrl-cursive'));
-    final p = (await pumpReal(tester, const Size(390, 844), s)).practice as PracticeController;
-    while (p.plannerCard!.hand != null || p.plannerCard!.isWord || !p.canSwitchHand) {
-      p.recordForTest(p.plannerCard!, legible: true);
-    }
-    await tester.pump();
-    final before = stored(s), id = p.plannerCard!.itemId;
-    await writeStroke(tester, strokeIn(tester, const Key('slot-target')), start: Duration.zero, ms: 10);
-    await tester.tap(find.byKey(const Key('practice-check')));
-    for (var i = 0; i < 6; i++) {
-      await tester.pump(const Duration(milliseconds: 100));
-    }
-    expect(p.feedback!.verdictTone, FeedbackTone.maybe);
-    expect(p.feedback!.verdictWord, 'almost');
-    expect(p.feedback!.hints.single.text, 'right letter, in cursive. Here it is in print');
-    expect(stored(s), before);
-    final attempts = await s.repo.attempts();
-    expect(attempts.single.meta['otherHand'], 'cyrl-cursive');
-    p.next();
-    for (var i = 0; i < 3; i++) {
-      expect(p.plannerCard!.itemId, isNot(id));
-      p.recordForTest(p.plannerCard!, legible: true);
-    }
-    await tester.pump(const Duration(seconds: 5));
-  });
-
-  testWidgets('a print word answered in cursive is known by grading it there', (tester) async {
-    final g = _OtherHandGrader(null, wordsIn: 'cyrl-cursive');
+  testWidgets('a print word answered in cursive is right', (tester) async {
+    final g = _WordsInGrader('cyrl-cursive');
     final s = await learner('cyrl', 33, cursive: 33, grader: g);
     final p = (await pumpReal(tester, const Size(390, 844), s)).practice as PracticeController;
-    until(p, (c) => c.isWord && c.hand == null && c.reads == null);
+    final c = until(p, (c) => c.isWord && c.hand == null && c.reads == null);
     await tester.pump();
-    final before = stored(s);
     await writeStroke(tester, strokeIn(tester, const Key('slot-target')), start: Duration.zero, ms: 10);
     await tester.tap(find.byKey(const Key('practice-check')));
     for (var i = 0; i < 6; i++) {
       await tester.pump(const Duration(milliseconds: 100));
     }
     expect(g.styles, ['cyrl-print', 'cyrl-cursive']);
-    expect(p.feedback!.hints.single.text, startsWith('right word, in cursive'));
-    expect(stored(s), before);
+    expect(p.feedback!.legible, isTrue);
+    expect(s.states[c.itemId]!.recent.last.legible, isTrue);
+    expect((await s.repo.attempts()).single.meta['otherHand'], 'cyrl-cursive');
     await tester.pump(const Duration(seconds: 5));
   });
 
@@ -303,6 +275,7 @@ void main() {
       for (final script in ['cyrl', 'hebr']) {
         final n = script == 'cyrl' ? 33 : 27;
         final s = await learner(script, n, cursive: n);
+        await s.setHandChoice(script, HandChoice.second);
         // A few letters still to learn in cursive.
         for (final it in s.itemsFor(script).where((i) => 'дтבא'.contains(s.catalog.item(i.id)!.glyph))) {
           s.states.remove('${it.stateKey}@${ScriptInfo.of(script).secondHand!.id}');
@@ -315,6 +288,8 @@ void main() {
           ('word', (c) => c.hand != null && c.isWord),
           ('reading', (c) => c.reads != null),
         ]) {
+          // Cursive is read by someone who writes print.
+          if (name == 'reading') await s.setHandChoice(script, HandChoice.first);
           until(p, want);
           await tester.pump(const Duration(milliseconds: 100));
           final tag = tester.getRect(find.byKey(const Key('hand-tag')));

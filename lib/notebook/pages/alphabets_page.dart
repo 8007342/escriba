@@ -117,9 +117,9 @@ class AlphabetsPage extends StatelessWidget {
       style: HandStyles.script(h.scriptCode, m.lineSpacing * 0.8).copyWith(fontFamily: font),
     );
     final choices = {
-      HandChoice.mostly: 'both, words mostly in ${h.second}',
-      HandChoice.some: 'both, words mostly in ${h.first}',
-      HandChoice.paused: 'only ${h.first} for now',
+      HandChoice.auto: 'the one I write in',
+      HandChoice.first: h.first,
+      HandChoice.second: h.second,
     };
     return [
       Heading('$name: ${h.first} and ${h.second}', highlight: NotebookPalette.lime),
@@ -132,14 +132,11 @@ class AlphabetsPage extends StatelessWidget {
         ],
       ),
       PencilLine(
-        h.choice == HandChoice.paused
-            ? '${h.second}: ${h.known} of ${h.total} letters, kept for later'
-            : h.open
-            ? '${h.second}: ${h.known} of ${h.total} letters'
-            : '${h.second} starts after ${h.opensAfter} letters in ${h.first}',
+        'both are right, on every card. ${h.known} of ${h.total} letters known in ${h.second}',
         key: const Key('hands-status'),
         maxLines: 1,
       ),
+      PencilLine('the cards show me:', maxLines: 1),
       for (final e in choices.entries)
         PageRow(
           child: SizedBox(

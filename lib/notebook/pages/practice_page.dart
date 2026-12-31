@@ -104,6 +104,7 @@ class PracticePage extends StatelessWidget {
           glyph: hide && !card.isReading ? recallCue(t.exampleMeaning) : t.glyph,
           hidden: hide && !card.isReading,
           fontFamily: t.promptFont,
+          secondHand: card.hand?.second ?? false,
           scriptCode: t.scriptCode,
           direction: t.direction,
           lines: [
@@ -460,7 +461,11 @@ class _GlyphBlock extends StatelessWidget {
     this.direction,
     this.hidden = false,
     this.fontFamily,
+    this.secondHand = false,
   });
+
+  /// Shown in the script's second hand.
+  final bool secondHand;
 
   /// Font of [glyph] (null: the script's own).
   final String? fontFamily;
@@ -488,7 +493,13 @@ class _GlyphBlock extends StatelessWidget {
               width: width,
               child: hidden
                   ? OnRules(child: recallMark(m, big, glyph))
-                  : FitLine(glyph, direction: direction, style: _scriptIn(fontFamily, scriptCode, big)),
+                  : HandFade(
+                      second: secondHand,
+                      builder: (_, shown) => Opacity(
+                        opacity: shown,
+                        child: FitLine(glyph, direction: direction, style: _scriptIn(fontFamily, scriptCode, big)),
+                      ),
+                    ),
             ),
             SizedBox(width: m.lineSpacing * 0.3),
             Expanded(
@@ -909,6 +920,7 @@ class _WritingPageState extends State<_WritingPage> {
                   guide: t.glyph,
                   guideScript: t.scriptCode,
                   modelFont: t.modelFontFamily,
+                  secondHand: card.hand?.second ?? false,
                   square: t.squareCell,
                   guides: t.guide,
                   vm: vm,
@@ -966,6 +978,7 @@ class _WritingPageState extends State<_WritingPage> {
                 guide: t.glyph,
                 guideScript: t.scriptCode,
                 modelFont: t.modelFontFamily,
+                  secondHand: card.hand?.second ?? false,
                 square: t.squareCell,
                 guides: t.guide,
                 vm: vm,
@@ -1152,7 +1165,10 @@ class _WritingPageState extends State<_WritingPage> {
           key: const Key('target-glyph'),
           child: hide && !card.isReading
               ? OnRules(child: recallMark(m, big, recallCue(t.exampleMeaning)))
-              : glyph(t.glyph, target, t.direction),
+              : HandFade(
+                  second: card.hand?.second ?? false,
+                  builder: (_, shown) => Opacity(opacity: shown, child: glyph(t.glyph, target, t.direction)),
+                ),
         ),
         hide && !card.isReading ? '?' : t.glyph,
         target,
@@ -1247,6 +1263,27 @@ class _HandTag extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Fades a model in when the hand it is drawn in changes: what is on screen
+/// is in the new hand at once, and nothing is rebuilt under the pen.
+class HandFade extends StatelessWidget {
+  const HandFade({super.key, required this.second, required this.builder});
+
+  final bool second;
+
+  /// Given how much of the model to show, 0 to 1.
+  final Widget Function(BuildContext context, double shown) builder;
+
+  @override
+  Widget build(BuildContext context) {
+    final end = second ? 1.0 : 0.0;
+    return TweenAnimationBuilder<double>(
+      duration: Duration(milliseconds: reduceMotionOf(context) ? 0 : 120),
+      tween: Tween(end: end),
+      builder: (context, v, _) => builder(context, 1 - (v - end).abs()),
     );
   }
 }
@@ -1362,6 +1399,7 @@ class PracticeSlotView extends StatelessWidget {
     required this.guideScript,
     required this.level,
     this.modelFont,
+    this.secondHand = false,
     this.square = false,
     this.guides,
     this.vm,
@@ -1385,6 +1423,9 @@ class PracticeSlotView extends StatelessWidget {
   final String guideScript;
   final AssistanceLevel level;
   final String? modelFont;
+
+  /// The model is in the script's second hand.
+  final bool secondHand;
   final bool square;
 
   /// The guidelines (null: by [square]).
@@ -1490,7 +1531,9 @@ class PracticeSlotView extends StatelessWidget {
               TweenAnimationBuilder<double>(
                 duration: Duration(milliseconds: reduceMotionOf(context) ? 0 : 360),
                 tween: Tween(end: revealGuide ? 1.0 : 0.0),
-                builder: (context, opacity, _) => WritingCanvas(
+                builder: (context, opacity, _) => HandFade(
+                second: secondHand,
+                builder: (context, shown) => WritingCanvas(
                 controller: ink,
                 brush: brush,
                 guide: guides ?? (square ? GuideKind.miZiGe : GuideKind.box),
@@ -1500,7 +1543,8 @@ class PracticeSlotView extends StatelessWidget {
                 glyphDirection: direction,
                 glyphStyle: glyphStyle.copyWith(
                   fontSize: frame.unit,
-                  color: Color.fromARGB(trace ? 51 : (opacity * 51).round(), 0, 0, 0),
+                  color: Color.fromARGB((shown * (trace ? 51 : opacity * 51)).round(), 0, 0, 0),
+                ),
                 ),
                 ),
               ),
@@ -1547,6 +1591,7 @@ class PracticeSlotView extends StatelessWidget {
                     child: PenMark(
                       key: const Key('attempt-mark'),
                       correct: fb.legible,
+                      untidy: fb.untidy,
                       tone: fb.verdictTone,
                       size: box.height * 0.4,
                     ),
@@ -1618,8 +1663,9 @@ class _Feedback extends StatelessWidget {
         children: [
           if (vm.reward case final r?) ?praiseNote(context, r),
           PenMark(
-            key: Key(fb.legible ? 'verdict-correct' : 'verdict-wrong'),
+            key: Key(fb.untidy ? 'verdict-untidy' : fb.legible ? 'verdict-correct' : 'verdict-wrong'),
             correct: fb.legible,
+            untidy: fb.untidy,
             tone: fb.verdictTone,
             size: m.lineSpacing * 1.6,
           ),

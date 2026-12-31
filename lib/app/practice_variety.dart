@@ -19,7 +19,7 @@ learning.Card? pickRelated(
     for (final word in s.wordsFor(script).where((w) => _related(source, w))) {
       final item = word.item;
       if (item.id == current.itemId || seen.contains(item.id)) continue;
-      final state = s.states[item.stateKey]?.state ?? learning.MasteryState.newItem;
+      final state = s.knownStates[item.stateKey]?.state ?? learning.MasteryState.newItem;
       final card = learning.Card(
         itemId: item.id,
         script: script,
