@@ -3,8 +3,10 @@
 name: iOS check
 
 on:
+  # Never on an ordinary push: the owner wants few cloud minutes used.
+  # By hand once this file is on main; before that, push a tag ios-check-<n>.
   push:
-    branches: [work/native-ios]
+    tags: ["ios-check-*"]
   workflow_dispatch:
 
 permissions:
@@ -18,13 +20,9 @@ env:
   FLUTTER_SUPPRESS_ANALYTICS: "true"
 
 jobs:
-  device-build:
-    # Two images: on 2026-12-31 no xcode-27 machine picked the job up in 15 minutes.
-    strategy:
-      fail-fast: false
-      matrix:
-        image: [macos-26, xcode-27]
-    runs-on: ${{ matrix.image }}
+  ipad:
+    # On 2026-12-31 no xcode-27 machine picked the job up in 15 minutes.
+    runs-on: macos-26
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
@@ -44,17 +42,6 @@ jobs:
         run: |
           du -sh build/ios/iphoneos/Runner.app
           plutil -p build/ios/iphoneos/Runner.app/Info.plist | grep -E 'DTSDKName|DTXcode|MinimumOSVersion|CFBundleIdentifier'
-
-  ipad-simulator:
-    runs-on: macos-26
-    timeout-minutes: 45
-    steps:
-      - uses: actions/checkout@v4
-      - name: Flutter stable
-        run: |
-          git clone --depth 1 --branch stable https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
-          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
-      - run: flutter pub get
       - run: flutter build ios --simulator --debug
       - name: Start on an iPad (A16)
         run: |
