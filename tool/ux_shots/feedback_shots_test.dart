@@ -1,0 +1,143 @@
+// ignore_for_file: invalid_use_of_visible_for_testing_member
+// Renders the teacher's notes with the real grader into docs/ux: a red, a
+// yellow and a green one on a letter, a long word, an Arabic word and a
+// Chinese character, and two on the page of Scribbles.
+//   flutter test --update-goldens tool/ux_shots/feedback_shots_test.dart
+// --dart-define=SHOTS=<folder> renders them there instead, on every screen.
+import 'package:escriba/app/app.dart';
+import 'package:escriba/app/practice_controller.dart';
+import 'package:escriba/app/script_info.dart';
+import 'package:escriba/app/view_models.dart' show PracticeSlot;
+import 'package:escriba/app/services.dart';
+import 'package:escriba/grading/grading.dart';
+import 'package:escriba/ink/ink_controller.dart' as ink;
+import 'package:escriba/ink/ink_surface.dart';
+import 'package:escriba/learning/learning.dart' as learning;
+import 'package:escriba/storage/storage.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../../test/app/app_helpers.dart';
+import '../../test/grading/variant_harness.dart' show loadRef;
+import '../../test/grading/word_harness.dart';
+import '../../test/helpers.dart' show loadScriptFonts, loadUiFonts;
+import '../feedback/hands.dart';
+
+typedef Ink = List<List<P2>>;
+
+const screens = {'tablet-landscape': Size(1180, 820), 'tablet-portrait': Size(820, 1180), 'phone': Size(390, 844)};
+
+/// Fault of one letter: [box] is its own.
+typedef Spoil = Ink Function(Ink ink, Bounds box);
+
+Ink move(Ink i, double dx, double dy) => [for (final s in i) [for (final p in s) P2(p.x + dx, p.y + dy)]];
+
+void main() {
+  const define = String.fromEnvironment('SHOTS');
+  const extra = define == '' ? null : define;
+  late WordBench Function(String) bench;
+  setUpAll(() async {
+    await loadUiFonts();
+    await loadScriptFonts();
+    final catalog = await testCatalog();
+    bench = (script) => WordBench(catalog, script);
+  });
+
+  Future<AppServices> services(String script) async {
+    installScriptFonts();
+    AppServices.handFontsByThemselves = false;
+    final r = MemoryRepository();
+    await r.open();
+    await r.saveProfile(calibratedProfile(targets: [script]));
+    await r.putPref(PrefKeys.proficiency, {
+      script: learning.ScriptProficiency.fromReport(script, learning.SelfReport.never).copyWith(placedAt: DateTime.utc(2026), placedLevel: -1).toJson(),
+    });
+    return AppServices.open(catalog: await testCatalog(), repo: r, persistent: true, refs: (g, sets) async => loadRef(g, sets));
+  }
+
+  /// [strokes] laid from the bench's frame into the box on screen.
+  Future<void> write(WidgetTester tester, ink.InkController c, WordBench b, String text, Ink strokes) async {
+    final surface = find.byWidgetPredicate((w) => w is InkSurface && identical(w.controller, c));
+    final at = tester.getTopLeft(surface.first), to = c.frame!, from = b.frameOf(text);
+    final k = to.unit / from.unit;
+    var t = Duration.zero;
+    for (final s in strokes) {
+      final pts = pathLength(s) < 3 ? [s.first, s.first + const P2(1, 1)] : resample(s, 28);
+      await writeStroke(tester, [
+        for (final p in pts)
+          at + Offset(to.left + to.width / 2 + (p.x - from.box.centerX) * k, to.baselineY + (p.y - from.baselineY) * k),
+      ], start: t, ms: 12);
+      t += const Duration(milliseconds: 500);
+    }
+  }
+
+  Future<Ink> hand(WidgetTester tester, WordBench b, String text, int seed, Map<int, Spoil> spoil, Spoil? all) async {
+    final strokes = (await tester.runAsync(() async {
+      final joined = b.script == 'arab' || b.script == 'deva';
+      return pointsOf(await letters(b, [for (final r in text.runes) String.fromCharCode(r)], seed, joined,
+          spoil: (i, ink) => spoil[i]?.call(ink, Bounds.of(ink.expand((s) => s))!) ?? ink));
+    }))!;
+    return all?.call(strokes, Bounds.of(strokes.expand((s) => s))!) ?? strokes;
+  }
+
+  void shot(String name, String script, String text, {Map<int, Spoil> spoil = const {}, Spoil? all, bool thenRight = false, int seed = 3, bool scribble = false}) {
+    for (final MapEntry(key: screen, value: size) in screens.entries) {
+      if (extra == null && screen == 'tablet-portrait') continue;
+      testWidgets('$screen $name', (tester) async {
+        final s = await services(script);
+        final b = bench(script);
+        final word = text.runes.length > 1;
+        final vms = await pumpReal(tester, size, s);
+        final p = vms.practice as PracticeController..setAutoAdvance(false);
+        final id = word ? s.wordsFor(script).firstWhere((w) => w.text == text).item.id : s.itemsFor(script).firstWhere((i) => s.catalog.item(i.id)!.glyph == text).id;
+        p.present(learning.Card(itemId: id, script: script, assistance: learning.Assistance.copy, isNew: false, isReview: false, isWord: word));
+        await tester.pump(const Duration(milliseconds: 400));
+        Future<void> attempt(Ink ink) async {
+          await write(tester, p.inkFor(PracticeSlot.target), b, text, ink);
+          // The look at whether it is finished runs while the pen rests.
+          for (var i = 0; i < 6; i++) {
+            await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 60)));
+            await tester.pump(const Duration(milliseconds: 120));
+          }
+          await tester.runAsync(p.submitAttempt);
+          for (var i = 0; i < 8; i++) {
+            await tester.pump(const Duration(milliseconds: 150));
+          }
+        }
+
+        await attempt(await hand(tester, b, text, seed, spoil, all));
+        if (thenRight) {
+          p.resetInk();
+          await tester.pump(const Duration(milliseconds: 600));
+          await attempt(await hand(tester, b, text, seed, const {}, null));
+        }
+        expect(tester.takeException(), isNull);
+        // ignore: avoid_print
+        print('$screen $name: ${p.feedback?.hints}');
+        await expectLater(find.byType(EscribaApp), matchesGoldenFile('${extra ?? '../../docs/ux'}/note-$screen-$name.png'));
+        await tester.pumpWidget(const SizedBox());
+        s.dispose();
+      });
+    }
+  }
+
+  // A line across, a part lost: what a learner might do.
+  Ink stray(Ink i, Bounds b) => [
+    ...i,
+    [for (var k = 0; k <= 10; k++) P2(b.minX + b.width * (0.05 + 0.09 * k), b.minY + b.height * (0.95 - 0.09 * k))],
+  ];
+  Ink without(Ink i, int k) => [...i]..removeAt(k);
+
+  shot('letter-red', 'cyrl', 'ф', all: (i, b) => without(i, i.length - 1));
+  shot('letter-yellow', 'cyrl', 'ф', all: (i, b) => [for (final s in i) [for (final p in s) P2(p.x + 0.45 * (b.maxY - p.y), p.y)]]);
+  shot('letter-green', 'cyrl', 'ф', all: (i, b) => without(i, i.length - 1), thenRight: true);
+  shot('word-red', 'cyrl', 'медведь', spoil: {1: stray, 2: (i, b) => without(i, i.length - 1)});
+  shot('word-yellow', 'cyrl', 'медведь', all: (i, b) => [for (final s in i) [for (final p in s) P2(b.centerX + (p.x - b.centerX) * .5, b.maxY + (p.y - b.maxY) * .5)]]);
+  shot('word-green', 'cyrl', 'медведь', spoil: {1: stray, 2: (i, b) => without(i, i.length - 1)}, thenRight: true);
+  shot('arabic-red', 'arab', 'بيت', all: (i, b) => without(i, i.length - 1));
+  shot('arabic-green', 'arab', 'بيت', all: (i, b) => without(i, i.length - 1), thenRight: true);
+  shot('hebrew-red', 'hebr', 'ד', all: (i, b) => i);
+  shot('han-red', 'hans', '我', all: (i, b) => without(i, 3));
+  shot('han-yellow', 'hans', '我', all: (i, b) => [i[0], i[1], i[2].reversed.toList(), ...i.skip(3)]);
+  shot('han-green', 'hans', '我', all: (i, b) => without(i, 3), thenRight: true);
+}

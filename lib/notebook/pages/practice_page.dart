@@ -14,10 +14,10 @@ import 'card/card_layout.dart';
 import 'card/card_theme.dart';
 import 'card/hand_fade.dart';
 import 'card/lift_hint.dart';
-import 'card/praise_note.dart';
 import 'card/rail.dart';
 import 'card/slot_layers.dart';
 import 'card/spot.dart';
+import 'card/teacher_note.dart';
 import 'common.dart';
 import 'error_highlight.dart';
 import 'fluency_strip.dart';
@@ -699,7 +699,7 @@ class _WritingPageState extends State<_WritingPage> {
                     ),
                   ),
                 ),
-              if (fb != null) at(layout.notes, _Feedback(fb: fb, vm: vm, portrait: widget.portrait)),
+              if (fb != null) at(layout.notes, TeacherNoteStrip(fb: fb, vm: vm, portrait: widget.portrait)),
               if (known != null) ...[
                 at(layout.knownLabel!, HandText('first ${k.glyph}, as you know it', maxLines: 1, style: HandStyles.small(m))),
                 at(
@@ -1036,7 +1036,7 @@ class PracticeSlotView extends StatelessWidget {
           glyphDirection: direction,
           glyphStyle: glyphStyle,
         ),
-        if (mark?.highlight case final h? when h.hasErrors || showModel && h.hasModel)
+        if (mark?.highlight case final h? when h.hasMarks || showModel && h.hasModel)
           IgnorePointer(
             child: RepaintBoundary(
               child: CustomPaint(
@@ -1085,168 +1085,6 @@ class PracticeSlotView extends StatelessWidget {
             child: IgnorePointer(child: Text('←', key: const Key('rtl-arrow'), style: HandStyles.small(m))),
           ),
       ],
-    );
-  }
-}
-
-/// The teacher's coloured pens: ✓ / ✗ and the verdict, the pace, at most
-/// two notes, and the learner's thumbs on how the attempt looks (trains the
-/// preference model). Each item is written in the pen of its tone: red
-/// mistakes, amber maybes on a highlighter swash, green good, blue
-/// excellent. The verdict line has the full width; the thumbs sit at the
-/// end of the notes line, and both lines shrink to fit rather than clip.
-class _Feedback extends StatelessWidget {
-  const _Feedback({required this.fb, required this.vm, required this.portrait});
-
-  /// The lines above already say what the word sounds like and means.
-  final bool portrait;
-
-  final AttemptFeedbackView fb;
-  final PracticeViewModel vm;
-
-  @override
-  Widget build(BuildContext context) {
-    final m = RulesScope.of(context);
-    final pace = fb.paceRatio == null ? null : '${fb.paceRatio!.toStringAsFixed(1)}× the expected time';
-    TextStyle pen(FeedbackTone t) => HandStyles.body(m, color: FeedbackInk.of(t));
-    Widget fit(Widget child) => FittedBox(
-      fit: BoxFit.scaleDown,
-      alignment: AlignmentDirectional.centerStart,
-      child: child,
-    );
-    final reward = vm.reward;
-    final praised = [?reward?.gloss, ?reward?.bestYet].join(' · ');
-    Widget pencil(String text, String key) =>
-        Text(text, key: Key(key), style: HandStyles.small(m, color: NotebookPalette.pencil));
-    // One line, shrunk to fit: the feedback box is two lines high, and
-    // wrapped notes would be clipped on a phone.
-    Widget line(List<Widget> parts) =>
-        fit(Row(mainAxisSize: MainAxisSize.min, spacing: m.lineSpacing * 0.6, children: parts));
-    // Praise takes the place of the verdict's words and the pace, never of
-    // the notes: with notes below, its gloss stands beside it.
-    final note = reward?.note == null ? null : praiseText(m, reward!);
-    final woah = note != null && reward!.level == RewardLevel.woah;
-    final beside = note != null && !woah && fb.hints.isNotEmpty;
-    final gloss = praised.isEmpty ? null : pencil(praised, 'praise-gloss');
-    Widget under({required bool withGloss}) => line([
-      if (withGloss) ?gloss,
-      for (final (i, h) in fb.hints.take(2).indexed)
-        PenNote(h.text, key: Key('feedback-note-$i'), tone: h.tone, circled: true),
-      if (fb.spokenGloss case final g? when g.isNotEmpty && !portrait) pencil(g, 'feedback-spoken-gloss'),
-    ]);
-    Widget verdict(String paceText) => Text.rich(
-      TextSpan(
-        children: [
-          TextSpan(text: fb.verdictWord, style: fb.compare ? HandStyles.body(m, color: NotebookPalette.pencil) : pen(fb.verdictTone)),
-          if (paceText.isNotEmpty) ...[
-            TextSpan(text: ' · ', style: HandStyles.body(m, color: NotebookPalette.pencil)),
-            TextSpan(text: paceText, style: pen(fb.paceTone)),
-          ],
-        ],
-      ),
-      key: const Key('feedback-verdict'),
-      maxLines: 1,
-      softWrap: false,
-    );
-    final thumbs = [
-      SizedBox(width: m.lineSpacing * 0.3),
-      ThumbDoodle(
-        key: const Key('rate-up'),
-        up: true,
-        chosen: vm.rating == true,
-        size: m.lineSpacing * 0.8,
-        onTap: () => vm.rate(vm.rating == true ? null : true),
-      ),
-      SizedBox(width: m.lineSpacing * 0.2),
-      ThumbDoodle(
-        key: const Key('rate-down'),
-        up: false,
-        chosen: vm.rating == false,
-        size: m.lineSpacing * 0.8,
-        onTap: () => vm.rate(vm.rating == false ? null : false),
-      ),
-    ];
-    PenMark mark(double size) => PenMark(
-      key: Key(fb.compare ? 'verdict-compare' : fb.untidy ? 'verdict-untidy' : fb.legible ? 'verdict-correct' : 'verdict-wrong'),
-      correct: fb.legible,
-      untidy: fb.untidy,
-      open: fb.compare,
-      tone: fb.verdictTone,
-      size: m.lineSpacing * size,
-    );
-    return LayoutBuilder(
-      key: const Key('feedback'),
-      builder: (context, c) {
-        // On a phone the second line has the whole width, so that it can be
-        // read: the thumbs go up beside the praise, which is short.
-        if (c.maxWidth < m.lineSpacing * 9) {
-          // The word for the pace says enough.
-          final short = fb.paceNote ?? pace ?? '';
-          final first = m.lineSpacing * (woah ? 1.2 : 1);
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              SizedBox(
-                height: first,
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    mark(1),
-                    SizedBox(width: m.lineSpacing * 0.3),
-                    Expanded(
-                      child: woah
-                          ? FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: WoahNote(note))
-                          : OnRules(child: note == null ? fit(verdict(short)) : line([note])),
-                    ),
-                    if (fb.legible && note != null) OnRules(child: Row(mainAxisSize: MainAxisSize.min, children: thumbs)),
-                  ],
-                ),
-              ),
-              SizedBox(
-                height: 2 * m.lineSpacing - first,
-                child: Row(
-                  children: [
-                    Expanded(child: under(withGloss: true)),
-                    if (fb.legible && note == null) ...thumbs,
-                  ],
-                ),
-              ),
-            ],
-          );
-        }
-        return Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            mark(portrait ? 1.1 : 1.6),
-            SizedBox(width: m.lineSpacing * 0.3),
-            if (woah) ...[
-              Expanded(child: WoahPraise(note: note, under: under(withGloss: true))),
-              Padding(
-                padding: EdgeInsets.only(top: m.lineSpacing),
-                child: OnRules(child: Row(mainAxisSize: MainAxisSize.min, children: thumbs)),
-              ),
-            ] else
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    OnRules(
-                      child: note == null ? fit(verdict([?pace, ?fb.paceNote].join(' · '))) : line([note, if (beside) ?gloss]),
-                    ),
-                    OnRules(
-                      child: Row(
-                        children: [
-                          Expanded(child: under(withGloss: !beside)),
-                          if (fb.legible) ...thumbs,
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-          ],
-        );
-      },
     );
   }
 }
