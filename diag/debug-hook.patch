@@ -1,0 +1,20 @@
+diff --git a/lib/grading/word_grader.dart b/lib/grading/word_grader.dart
+index 909682f..bba13e0 100644
+--- a/lib/grading/word_grader.dart
++++ b/lib/grading/word_grader.dart
+@@ -44,6 +44,7 @@ const cellScripts = {'hani', 'hans', 'hant', 'jpan', 'hang'};
+ /// Failed words always populate [Assessment.highlight], and only where the
+ /// ink departs from the model, in the learner's writing-slot coordinates.
+ class WordGrader {
++  static String debugOff = '';
+   WordGrader({
+     ReferenceMaskRenderer? renderer,
+     this.config = const GradingConfig(),
+@@ -392,6 +393,7 @@ class WordGrader {
+   Assessment _fromLetters(LetterSplit split, List<Assessment> letters) {
+     final legible = letters.every((a) => a.legible);
+     final off = letters.where((a) => !a.legible).toList();
++    debugOff = [for (final (i, x) in letters.indexed) if (!x.legible) '#$i match=${x.scores.match.toStringAsFixed(3)} rival=${x.confusedWith} all=${(x.confusableMatches.entries.toList()..sort((p, q) => q.value.compareTo(p.value))).take(4).map((e) => '${e.key}:${e.value.toStringAsFixed(3)}').join(' ')}'].join(' ; ');
+     return Assessment(
+       legible: legible,
+       scores: Stage0Scores(

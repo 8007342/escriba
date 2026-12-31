@@ -2,45 +2,85 @@ MASK macos ח ink 409 of 64x64
 MASK macos ם ink 457 of 64x64
 MASK macos כ ink 282 of 64x64
 MASK macos ש ink 515 of 64x64
-GRADE on=macos ink=macos ים/0 NO match=0.899 shape=0.847 proportion=0.992 position=0.904 coverage=0.953 extraInk=0.051 letters=[true, false] fb=[grading.confusable]
-GRADE on=macos ink=macos ים/1 ok match=0.892 shape=0.795 proportion=0.966 position=0.973 coverage=0.989 extraInk=0.012 letters=[true, true] fb=[]
-GRADE on=macos ink=macos ים/2 NO match=0.838 shape=0.733 proportion=0.840 position=0.901 coverage=0.939 extraInk=0.052 letters=[true, false] fb=[grading.confusable]
-GRADE on=macos ink=macos כוח/0 NO match=0.897 shape=0.836 proportion=0.938 position=0.927 coverage=0.958 extraInk=0.044 letters=[true, true, false] fb=[grading.confusable]
-GRADE on=macos ink=macos כוח/1 NO match=0.899 shape=0.833 proportion=0.932 position=0.895 coverage=0.966 extraInk=0.036 letters=[true, true, false] fb=[grading.confusable]
-GRADE on=macos ink=macos כוח/2 NO match=0.898 shape=0.813 proportion=0.940 position=0.963 coverage=0.991 extraInk=0.027 letters=[true, true, false] fb=[grading.confusable]
-GRADE on=macos ink=macos משחק/0 NO match=0.887 shape=0.807 proportion=0.936 position=0.932 coverage=0.968 extraInk=0.033 letters=[true, true, false, true] fb=[grading.confusable]
-GRADE on=macos ink=macos משחק/1 NO match=0.877 shape=0.790 proportion=0.957 position=0.839 coverage=0.959 extraInk=0.027 letters=[true, true, false, true] fb=[grading.confusable]
-GRADE on=macos ink=macos משחק/2 NO match=0.853 shape=0.776 proportion=0.933 position=0.940 coverage=0.943 extraInk=0.089 letters=[true, true, false, true] fb=[grading.confusable]
-GRADE on=macos ink=macos ירח/0 NO match=0.870 shape=0.808 proportion=0.987 position=0.710 coverage=0.928 extraInk=0.063 letters=[true, true, false] fb=[grading.confusable]
-GRADE on=macos ink=macos ירח/1 NO match=0.870 shape=0.778 proportion=0.924 position=0.866 coverage=0.963 extraInk=0.040 letters=[true, true, false] fb=[grading.confusable]
-GRADE on=macos ink=macos ירח/2 NO match=0.858 shape=0.751 proportion=0.917 position=0.819 coverage=0.978 extraInk=0.052 letters=[true, true, false] fb=[grading.confusable]
-GRADE on=macos ink=macos לוח שנה/0 NO match=0.894 shape=0.827 proportion=0.912 position=0.919 coverage=0.964 extraInk=0.042 letters=[true, true, false, true, true, true] fb=[grading.confusable]
-GRADE on=macos ink=macos לוח שנה/1 NO match=0.872 shape=0.793 proportion=0.938 position=0.963 coverage=0.947 extraInk=0.043 letters=[true, true, false, true, true, true] fb=[grading.confusable]
-GRADE on=macos ink=macos לוח שנה/2 NO match=0.900 shape=0.825 proportion=0.910 position=0.939 coverage=0.978 extraInk=0.029 letters=[true, true, false, true, true, true] fb=[grading.confusable]
-GRADE on=macos ink=macos שנה חדשה/0 ok match=0.874 shape=0.777 proportion=0.951 position=0.909 coverage=0.972 extraInk=0.031 letters=[true, true, true, true, true, true, true] fb=[]
-GRADE on=macos ink=macos שנה חדשה/1 NO match=0.624 shape=0.624 proportion=0.782 position=0.911 coverage=0.665 extraInk=0.260 letters=null fb=[grading.missingParts, grading.shape]
-GRADE on=macos ink=macos שנה חדשה/2 NO match=0.760 shape=0.760 proportion=0.962 position=0.994 coverage=0.812 extraInk=0.155 letters=null fb=[grading.missingParts, grading.shape]
-GRADE on=macos ink=macos בית/0 ok match=0.923 shape=0.859 proportion=0.933 position=0.989 coverage=0.980 extraInk=0.005 letters=[true, true, true] fb=[]
-GRADE on=macos ink=macos בית/1 ok match=0.871 shape=0.773 proportion=0.972 position=0.802 coverage=0.972 extraInk=0.036 letters=[true, true, true] fb=[]
-GRADE on=macos ink=macos בית/2 ok match=0.897 shape=0.826 proportion=0.962 position=0.961 coverage=0.966 extraInk=0.027 letters=[true, true, true] fb=[]
-GRADE on=macos ink=ios ים/0 NO match=0.894 shape=0.845 proportion=0.995 position=0.911 coverage=0.934 extraInk=0.047 letters=[true, false] fb=[grading.confusable]
-GRADE on=macos ink=ios ים/1 NO match=0.662 shape=0.662 proportion=0.089 position=0.926 coverage=0.801 extraInk=0.286 letters=null fb=[grading.shape]
-GRADE on=macos ink=ios ים/2 NO match=0.842 shape=0.754 proportion=0.866 position=0.894 coverage=0.922 extraInk=0.058 letters=[true, false] fb=[grading.confusable]
-GRADE on=macos ink=ios כוח/0 NO match=0.889 shape=0.820 proportion=0.905 position=0.932 coverage=0.960 extraInk=0.045 letters=[true, true, false] fb=[grading.confusable]
-GRADE on=macos ink=ios כוח/1 NO match=0.888 shape=0.818 proportion=0.916 position=0.897 coverage=0.960 extraInk=0.047 letters=[true, true, false] fb=[grading.confusable]
-GRADE on=macos ink=ios כוח/2 NO match=0.901 shape=0.828 proportion=0.924 position=0.957 coverage=0.972 extraInk=0.024 letters=[true, true, false] fb=[grading.confusable]
-GRADE on=macos ink=ios משחק/0 ok match=0.829 shape=0.829 proportion=0.947 position=0.999 coverage=0.915 extraInk=0.094 letters=null fb=[]
-GRADE on=macos ink=ios משחק/1 NO match=0.872 shape=0.792 proportion=0.964 position=0.837 coverage=0.957 extraInk=0.055 letters=[true, true, false, true] fb=[grading.confusable]
-GRADE on=macos ink=ios משחק/2 NO match=0.854 shape=0.787 proportion=0.943 position=0.943 coverage=0.923 extraInk=0.083 letters=[true, true, false, true] fb=[grading.confusable]
-GRADE on=macos ink=ios ירח/0 ok match=0.798 shape=0.798 proportion=0.224 position=0.924 coverage=0.934 extraInk=0.201 letters=null fb=[grading.size.smaller]
-GRADE on=macos ink=ios ירח/1 NO match=0.869 shape=0.791 proportion=0.927 position=0.855 coverage=0.952 extraInk=0.059 letters=[true, true, false] fb=[grading.confusable]
-GRADE on=macos ink=ios ירח/2 NO match=0.877 shape=0.788 proportion=0.933 position=0.795 coverage=0.965 extraInk=0.035 letters=[true, true, false] fb=[grading.confusable]
-GRADE on=macos ink=ios לוח שנה/0 NO match=0.896 shape=0.817 proportion=0.891 position=0.925 coverage=0.976 extraInk=0.028 letters=[true, true, false, true, true, true] fb=[grading.confusable]
-GRADE on=macos ink=ios לוח שנה/1 NO match=0.863 shape=0.780 proportion=0.926 position=0.961 coverage=0.942 extraInk=0.049 letters=[true, true, false, true, true, true] fb=[grading.confusable]
-GRADE on=macos ink=ios לוח שנה/2 NO match=0.900 shape=0.832 proportion=0.912 position=0.935 coverage=0.964 extraInk=0.026 letters=[true, true, false, true, true, true] fb=[grading.confusable]
-GRADE on=macos ink=ios שנה חדשה/0 NO match=0.873 shape=0.782 proportion=0.942 position=0.914 coverage=0.969 extraInk=0.041 letters=[true, true, true, false, true, true, true] fb=[grading.confusable]
-GRADE on=macos ink=ios שנה חדשה/1 NO match=0.634 shape=0.634 proportion=0.783 position=0.911 coverage=0.674 extraInk=0.236 letters=null fb=[grading.missingParts, grading.shape]
-GRADE on=macos ink=ios שנה חדשה/2 NO match=0.874 shape=0.778 proportion=0.971 position=0.925 coverage=0.975 extraInk=0.038 letters=[true, true, true, false, true, true, true] fb=[grading.confusable]
-GRADE on=macos ink=ios בית/0 ok match=0.922 shape=0.859 proportion=0.954 position=0.988 coverage=0.978 extraInk=0.002 letters=[true, true, true] fb=[]
-GRADE on=macos ink=ios בית/1 ok match=0.883 shape=0.794 proportion=0.980 position=0.798 coverage=0.974 extraInk=0.031 letters=[true, true, true] fb=[]
-GRADE on=macos ink=ios בית/2 ok match=0.910 shape=0.855 proportion=0.974 position=0.958 coverage=0.957 extraInk=0.023 letters=[true, true, true] fb=[]
+DIST macos unit=card ח~ם 0.744 dots 0/0
+DIST macos unit=card ם~ח 0.540 dots 0/0
+DIST macos unit=card ם~ס 0.986 dots 0/0
+DIST macos unit=card ס~ם 0.915 dots 0/0
+DIST macos unit=card ח~ה 0.910 dots 0/0
+DIST macos unit=card ה~ח 0.944 dots 0/0
+DIST macos unit=card ח~ס 1.332 dots 0/0
+DIST macos unit=card ח~ת 1.263 dots 0/0
+DIST macos unit=card ת~ח 1.178 dots 0/0
+DIST macos unit=card ם~ה 1.393 dots 0/0
+DIST macos unit=50.0 ח~ם 0.605 dots 0/0
+DIST macos unit=50.0 ם~ח 0.541 dots 0/0
+DIST macos unit=50.0 ם~ס 0.594 dots 0/0
+DIST macos unit=50.0 ס~ם 0.581 dots 0/0
+DIST macos unit=50.0 ח~ה 0.748 dots 0/0
+DIST macos unit=50.0 ה~ח 0.705 dots 0/0
+DIST macos unit=50.0 ח~ס 1.184 dots 0/0
+DIST macos unit=50.0 ח~ת 0.848 dots 0/0
+DIST macos unit=50.0 ת~ח 0.850 dots 0/0
+DIST macos unit=50.0 ם~ה 0.894 dots 0/0
+DIST macos unit=90.0 ח~ם 0.605 dots 0/0
+DIST macos unit=90.0 ם~ח 0.541 dots 0/0
+DIST macos unit=90.0 ם~ס 0.594 dots 0/0
+DIST macos unit=90.0 ס~ם 0.581 dots 0/0
+DIST macos unit=90.0 ח~ה 0.748 dots 0/0
+DIST macos unit=90.0 ה~ח 0.705 dots 0/0
+DIST macos unit=90.0 ח~ס 1.184 dots 0/0
+DIST macos unit=90.0 ח~ת 0.848 dots 0/0
+DIST macos unit=90.0 ת~ח 0.850 dots 0/0
+DIST macos unit=90.0 ם~ה 0.894 dots 0/0
+DIST macos unit=130.0 ח~ם 0.605 dots 0/0
+DIST macos unit=130.0 ם~ח 0.541 dots 0/0
+DIST macos unit=130.0 ם~ס 0.594 dots 0/0
+DIST macos unit=130.0 ס~ם 0.581 dots 0/0
+DIST macos unit=130.0 ח~ה 0.748 dots 0/0
+DIST macos unit=130.0 ה~ח 0.705 dots 0/0
+DIST macos unit=130.0 ח~ס 1.184 dots 0/0
+DIST macos unit=130.0 ח~ת 0.848 dots 0/0
+DIST macos unit=130.0 ת~ח 0.850 dots 0/0
+DIST macos unit=130.0 ם~ה 0.894 dots 0/0
+GRADE on=macos ink=macos ים/0 NO match=0.899 shape=0.847 proportion=0.992 position=0.904 coverage=0.953 extraInk=0.051 off=[#1 match=0.835 rival=ס all=ס:0.899] letters=[true, false] fb=[grading.confusable]
+GRADE on=macos ink=macos ים/1 ok match=0.892 shape=0.795 proportion=0.966 position=0.973 coverage=0.989 extraInk=0.012 off=[] letters=[true, true] fb=[]
+GRADE on=macos ink=macos ים/2 NO match=0.838 shape=0.733 proportion=0.840 position=0.901 coverage=0.939 extraInk=0.052 off=[#1 match=0.799 rival=ס all=ס:0.853] letters=[true, false] fb=[grading.confusable]
+GRADE on=macos ink=macos כוח/0 NO match=0.897 shape=0.836 proportion=0.938 position=0.927 coverage=0.958 extraInk=0.044 off=[#2 match=0.808 rival=ת all=ת:0.907 ה:0.744] letters=[true, true, false] fb=[grading.confusable]
+GRADE on=macos ink=macos כוח/1 NO match=0.899 shape=0.833 proportion=0.932 position=0.895 coverage=0.966 extraInk=0.036 off=[#2 match=0.775 rival=ת all=ת:0.803 ה:0.710] letters=[true, true, false] fb=[grading.confusable]
+GRADE on=macos ink=macos כוח/2 NO match=0.898 shape=0.813 proportion=0.940 position=0.963 coverage=0.991 extraInk=0.027 off=[#2 match=0.856 rival=ת all=ת:0.896 ה:0.793] letters=[true, true, false] fb=[grading.confusable]
+GRADE on=macos ink=macos משחק/0 NO match=0.887 shape=0.807 proportion=0.936 position=0.932 coverage=0.968 extraInk=0.033 off=[#2 match=0.808 rival=ת all=ת:0.907 ה:0.744] letters=[true, true, false, true] fb=[grading.confusable]
+GRADE on=macos ink=macos משחק/1 NO match=0.877 shape=0.790 proportion=0.957 position=0.839 coverage=0.959 extraInk=0.027 off=[#2 match=0.775 rival=ת all=ת:0.803 ה:0.710] letters=[true, true, false, true] fb=[grading.confusable]
+GRADE on=macos ink=macos משחק/2 NO match=0.853 shape=0.776 proportion=0.933 position=0.940 coverage=0.943 extraInk=0.089 off=[#2 match=0.856 rival=ת all=ת:0.896 ה:0.793] letters=[true, true, false, true] fb=[grading.confusable]
+GRADE on=macos ink=macos ירח/0 NO match=0.870 shape=0.808 proportion=0.987 position=0.710 coverage=0.928 extraInk=0.063 off=[#2 match=0.808 rival=ת all=ת:0.907 ה:0.744] letters=[true, true, false] fb=[grading.confusable]
+GRADE on=macos ink=macos ירח/1 NO match=0.870 shape=0.778 proportion=0.924 position=0.866 coverage=0.963 extraInk=0.040 off=[#2 match=0.775 rival=ת all=ת:0.803 ה:0.710] letters=[true, true, false] fb=[grading.confusable]
+GRADE on=macos ink=macos ירח/2 NO match=0.858 shape=0.751 proportion=0.917 position=0.819 coverage=0.978 extraInk=0.052 off=[#2 match=0.856 rival=ת all=ת:0.896 ה:0.793] letters=[true, true, false] fb=[grading.confusable]
+GRADE on=macos ink=macos לוח שנה/0 NO match=0.894 shape=0.827 proportion=0.912 position=0.919 coverage=0.964 extraInk=0.042 off=[#2 match=0.808 rival=ת all=ת:0.907 ה:0.744] letters=[true, true, false, true, true, true] fb=[grading.confusable]
+GRADE on=macos ink=macos לוח שנה/1 NO match=0.872 shape=0.793 proportion=0.938 position=0.963 coverage=0.947 extraInk=0.043 off=[#2 match=0.775 rival=ת all=ת:0.803 ה:0.710] letters=[true, true, false, true, true, true] fb=[grading.confusable]
+GRADE on=macos ink=macos לוח שנה/2 NO match=0.900 shape=0.825 proportion=0.910 position=0.939 coverage=0.978 extraInk=0.029 off=[#2 match=0.856 rival=ת all=ת:0.896 ה:0.793] letters=[true, true, false, true, true, true] fb=[grading.confusable]
+GRADE on=macos ink=macos שנה חדשה/0 ok match=0.874 shape=0.777 proportion=0.951 position=0.909 coverage=0.972 extraInk=0.031 off=[] letters=[true, true, true, true, true, true, true] fb=[]
+GRADE on=macos ink=macos שנה חדשה/1 NO match=0.624 shape=0.624 proportion=0.782 position=0.911 coverage=0.665 extraInk=0.260 off=[#3 match=0.896 rival=ת all=ת:0.894 ה:0.692] letters=null fb=[grading.missingParts, grading.shape]
+GRADE on=macos ink=macos שנה חדשה/2 NO match=0.760 shape=0.760 proportion=0.962 position=0.994 coverage=0.812 extraInk=0.155 off=[#3 match=0.849 rival=ת all=ת:0.858 ה:0.739] letters=null fb=[grading.missingParts, grading.shape]
+GRADE on=macos ink=macos בית/0 ok match=0.923 shape=0.859 proportion=0.933 position=0.989 coverage=0.980 extraInk=0.005 off=[] letters=[true, true, true] fb=[]
+GRADE on=macos ink=macos בית/1 ok match=0.871 shape=0.773 proportion=0.972 position=0.802 coverage=0.972 extraInk=0.036 off=[] letters=[true, true, true] fb=[]
+GRADE on=macos ink=macos בית/2 ok match=0.897 shape=0.826 proportion=0.962 position=0.961 coverage=0.966 extraInk=0.027 off=[] letters=[true, true, true] fb=[]
+GRADE on=macos ink=ios ים/0 NO match=0.894 shape=0.845 proportion=0.995 position=0.911 coverage=0.934 extraInk=0.047 off=[#1 match=0.835 rival=ס all=ס:0.901] letters=[true, false] fb=[grading.confusable]
+GRADE on=macos ink=ios ים/1 NO match=0.662 shape=0.662 proportion=0.089 position=0.926 coverage=0.801 extraInk=0.286 off=[#1 match=0.826 rival=ס all=ס:0.845] letters=null fb=[grading.shape]
+GRADE on=macos ink=ios ים/2 NO match=0.842 shape=0.754 proportion=0.866 position=0.894 coverage=0.922 extraInk=0.058 off=[#1 match=0.768 rival=ס all=ס:0.825] letters=[true, false] fb=[grading.confusable]
+GRADE on=macos ink=ios כוח/0 NO match=0.889 shape=0.820 proportion=0.905 position=0.932 coverage=0.960 extraInk=0.045 off=[#2 match=0.802 rival=ת all=ת:0.917 ה:0.759] letters=[true, true, false] fb=[grading.confusable]
+GRADE on=macos ink=ios כוח/1 NO match=0.888 shape=0.818 proportion=0.916 position=0.897 coverage=0.960 extraInk=0.047 off=[#2 match=0.766 rival=ת all=ת:0.822 ה:0.685] letters=[true, true, false] fb=[grading.confusable]
+GRADE on=macos ink=ios כוח/2 NO match=0.901 shape=0.828 proportion=0.924 position=0.957 coverage=0.972 extraInk=0.024 off=[#2 match=0.846 rival=ת all=ת:0.911 ה:0.794] letters=[true, true, false] fb=[grading.confusable]
+GRADE on=macos ink=ios משחק/0 ok match=0.829 shape=0.829 proportion=0.947 position=0.999 coverage=0.915 extraInk=0.094 off=[] letters=null fb=[]
+GRADE on=macos ink=ios משחק/1 NO match=0.872 shape=0.792 proportion=0.964 position=0.837 coverage=0.957 extraInk=0.055 off=[#2 match=0.766 rival=ת all=ת:0.822 ה:0.685] letters=[true, true, false, true] fb=[grading.confusable]
+GRADE on=macos ink=ios משחק/2 NO match=0.854 shape=0.787 proportion=0.943 position=0.943 coverage=0.923 extraInk=0.083 off=[#2 match=0.846 rival=ת all=ת:0.911 ה:0.794] letters=[true, true, false, true] fb=[grading.confusable]
+GRADE on=macos ink=ios ירח/0 ok match=0.798 shape=0.798 proportion=0.224 position=0.924 coverage=0.934 extraInk=0.201 off=[] letters=null fb=[grading.size.smaller]
+GRADE on=macos ink=ios ירח/1 NO match=0.869 shape=0.791 proportion=0.927 position=0.855 coverage=0.952 extraInk=0.059 off=[#2 match=0.766 rival=ת all=ת:0.822 ה:0.685] letters=[true, true, false] fb=[grading.confusable]
+GRADE on=macos ink=ios ירח/2 NO match=0.877 shape=0.788 proportion=0.933 position=0.795 coverage=0.965 extraInk=0.035 off=[#2 match=0.846 rival=ת all=ת:0.911 ה:0.794] letters=[true, true, false] fb=[grading.confusable]
+GRADE on=macos ink=ios לוח שנה/0 NO match=0.896 shape=0.817 proportion=0.891 position=0.925 coverage=0.976 extraInk=0.028 off=[#2 match=0.802 rival=ת all=ת:0.917 ה:0.759] letters=[true, true, false, true, true, true] fb=[grading.confusable]
+GRADE on=macos ink=ios לוח שנה/1 NO match=0.863 shape=0.780 proportion=0.926 position=0.961 coverage=0.942 extraInk=0.049 off=[#2 match=0.766 rival=ת all=ת:0.822 ה:0.685] letters=[true, true, false, true, true, true] fb=[grading.confusable]
+GRADE on=macos ink=ios לוח שנה/2 NO match=0.900 shape=0.832 proportion=0.912 position=0.935 coverage=0.964 extraInk=0.026 off=[#2 match=0.846 rival=ת all=ת:0.911 ה:0.794] letters=[true, true, false, true, true, true] fb=[grading.confusable]
+GRADE on=macos ink=ios שנה חדשה/0 NO match=0.873 shape=0.782 proportion=0.942 position=0.914 coverage=0.969 extraInk=0.041 off=[#3 match=0.862 rival=ת all=ת:0.911 ה:0.706] letters=[true, true, true, false, true, true, true] fb=[grading.confusable]
+GRADE on=macos ink=ios שנה חדשה/1 NO match=0.634 shape=0.634 proportion=0.783 position=0.911 coverage=0.674 extraInk=0.236 off=[#3 match=0.864 rival=ת all=ת:0.899 ה:0.694] letters=null fb=[grading.missingParts, grading.shape]
+GRADE on=macos ink=ios שנה חדשה/2 NO match=0.874 shape=0.778 proportion=0.971 position=0.925 coverage=0.975 extraInk=0.038 off=[#3 match=0.839 rival=ת all=ת:0.870 ה:0.741] letters=[true, true, true, false, true, true, true] fb=[grading.confusable]
+GRADE on=macos ink=ios בית/0 ok match=0.922 shape=0.859 proportion=0.954 position=0.988 coverage=0.978 extraInk=0.002 off=[] letters=[true, true, true] fb=[]
+GRADE on=macos ink=ios בית/1 ok match=0.883 shape=0.794 proportion=0.980 position=0.798 coverage=0.974 extraInk=0.031 off=[] letters=[true, true, true] fb=[]
+GRADE on=macos ink=ios בית/2 ok match=0.910 shape=0.855 proportion=0.974 position=0.958 coverage=0.957 extraInk=0.023 off=[] letters=[true, true, true] fb=[]
