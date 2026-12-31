@@ -1355,4 +1355,9 @@ abstract interface class SettingsViewModel implements Listenable {
   void eraseAll();
 
   List<Attribution> get attributions;
+
+  /// Names of the languages the author reads natively, and of the others,
+  /// whose texts no native reader has checked.
+  List<String> get authorLanguageNames;
+  List<String> get betaLanguageNames;
 }

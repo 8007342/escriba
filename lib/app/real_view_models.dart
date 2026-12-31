@@ -491,6 +491,7 @@ class RealProgress extends _ServicesVm implements ProgressViewModel {
 const bundledAttributions = <Attribution>[
   Attribution(work: 'Kalam (UI font)', author: 'Indian Type Foundry', licence: 'SIL OFL 1.1'),
   Attribution(work: 'Caveat (UI font)', author: 'The Caveat Project Authors', licence: 'SIL OFL 1.1'),
+  Attribution(work: 'Great Vibes (signature)', author: 'The Great Vibes Pro Project Authors', licence: 'SIL OFL 1.1'),
   Attribution(
     work: 'Noto Sans, Noto Sans Hebrew, Noto Sans Devanagari',
     author: 'The Noto Project Authors',
@@ -568,4 +569,15 @@ class RealSettings extends _ServicesVm implements SettingsViewModel {
       ),
     ...bundledAttributions,
   ];
+
+  List<String> _names({required bool author}) => [
+    for (final l in s.catalog.languages)
+      if (authorLanguages.contains(l.tag) == author) s.nameOf(l.names, l.ownName),
+  ];
+
+  @override
+  List<String> get authorLanguageNames => _names(author: true);
+
+  @override
+  List<String> get betaLanguageNames => _names(author: false);
 }

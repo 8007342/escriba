@@ -5,6 +5,7 @@ import '../../notebook_ui/notebook_ui.dart';
 import '../paper_painter.dart';
 import 'common.dart';
 import 'pages.dart';
+import 'signature.dart';
 
 /// Settings as notebook interactions: ticks, a scribbled "recalibrate",
 /// and a data-erase item that must be crossed out *and* confirmed with a
@@ -155,6 +156,21 @@ class _SettingsPageState extends State<SettingsPage> {
             PageRow(
               child: RedPenNoteLine(key: const Key('erased-note'), text: 'all erased. a fresh notebook!'),
             ),
+          const BlankLine(),
+          const Heading('What is beta', highlight: NotebookPalette.orange),
+          const PencilLine('letter shapes: published open fonts, listed below'),
+          PencilLine('${vm.authorLanguageNames.join(', ')}: the author reads and writes these natively', key: const Key('author-languages')),
+          PageRow(
+            child: HandText(
+              'beta: ${vm.betaLanguageNames.join(', ')}. No native reader has checked their words and notes yet',
+              key: const Key('beta-languages'),
+              style: HandStyles.body(m, color: NotebookPalette.redPen).copyWith(fontSize: m.bodySize * 0.9),
+            ),
+          ),
+          const PencilLine('stroke order: open stroke data and handwriting books, not checked by a teacher. A red "beta" beside a demo means the sources are thin'),
+          const PencilLine('if your teacher says otherwise, trust your teacher'),
+          const BlankLine(),
+          const Signature(),
           const BlankLine(),
           const Heading('Thanks to'),
           for (final (i, a) in vm.attributions.indexed)

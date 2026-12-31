@@ -12,3 +12,9 @@ Subset (fonttools 4.69, hinting dropped, all layout features kept):
       --layout-features='*' --no-hinting --output-file=Kalam-Regular.ttf
   pyftsubset 'Caveat[wght].ttf' --unicodes="$U,U+0400-04FF" --layout-features='*' --no-hinting --output-file=Caveat-Variable.ttf
   fonttools varLib.instancer Caveat-Variable.ttf wght=700 -o Caveat-Bold.ttf
+
+GreatVibes-Regular.ttf  Great Vibes by The Great Vibes Pro Project Authors, from
+                   github.com/google/fonts ofl/greatvibes. Only the letters of the
+                   signature on the Settings page:
+  pyftsubset GreatVibes-Regular.ttf --text='Made with love by Tlatoāni tlatoani.net' \
+      --layout-features='*' --no-hinting --name-IDs='*' --output-file=GreatVibes-Regular.ttf

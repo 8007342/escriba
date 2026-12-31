@@ -73,6 +73,9 @@ flutter:
       fonts:
         - asset: assets/fonts/ui/Caveat-Bold.ttf
           weight: 700
+    - family: GreatVibes
+      fonts:
+        - asset: assets/fonts/ui/GreatVibes-Regular.ttf
   # Script fonts (OFL, subsetted; see assets/fonts/script/SOURCES.txt).
     - family: NotoSans
       fonts:

@@ -755,4 +755,10 @@ class MockSettings extends ChangeNotifier implements SettingsViewModel {
     Attribution(work: 'Caveat (UI font)', author: 'The Caveat Project Authors', licence: 'SIL OFL 1.1'),
     Attribution(work: 'Flutter, Flame', author: 'Google, Blue Fire', licence: 'BSD-3 / MIT'),
   ];
+
+  @override
+  List<String> get authorLanguageNames => const ['English', 'Spanish', 'French'];
+
+  @override
+  List<String> get betaLanguageNames => const ['Japanese', 'Arabic', 'Hebrew'];
 }

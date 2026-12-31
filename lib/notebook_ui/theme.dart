@@ -87,6 +87,9 @@ abstract final class NotebookFonts {
   /// Titles, tab labels: Caveat Bold (Latin + Cyrillic).
   static const title = 'Caveat';
 
+  /// The signature on the Settings page, and only its letters: Great Vibes.
+  static const signature = 'GreatVibes';
+
   /// Tried in order for characters the primary family lacks (then the
   /// bundled script fonts, so a native glyph inside a handwritten note still
   /// renders); the platform's own fonts come last.

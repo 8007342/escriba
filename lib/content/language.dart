@@ -4,6 +4,10 @@ library;
 
 import 'model.dart';
 
+/// The languages the author reads and writes natively. The texts of every
+/// other one are beta: compiled from sources, with no native reader yet.
+const authorLanguages = {'en', 'es', 'fr'};
+
 /// A language the learner can tick: one row of the Languages table.
 class Language {
   const Language({
