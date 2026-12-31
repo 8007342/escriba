@@ -123,73 +123,13 @@ local moods = set {"funny", "calm", "warm", "excited", "serious", "poetic"}
 local known = set {"id", "text", "answer", "blank", "item", "kind", "topics", "level", "mood", "title", "reading",
   "gloss", "words", "related", "draw", "check", "beta"}
 local glossLangs = {"en", "es", "fr"}
-local needsReading = set {"ar", "ja", "he"}
 
 ---------------------------------------------------------------- text
-local lower = {}
-do
-  local up = "ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÑÒÓÔÕÖØÙÚÛÜÝŒŸ"
-  local lo = "àáâãäåæçèéêëìíîïñòóôõöøùúûüýœÿ"
-  local a, b = {}, {}
-  for _, c in utf8.codes(up) do a[#a + 1] = c end
-  for _, c in utf8.codes(lo) do b[#b + 1] = c end
-  for i = 1, #a do lower[a[i]] = b[i] end
-end
-local function isMark(c)            -- vowel points and joiners do not count
-  return c >= 0x0591 and c <= 0x05C7 and c ~= 0x05BE or c >= 0x064B and c <= 0x065F or c == 0x0670
-    or c == 0x0640 or c >= 0x200B and c <= 0x200F or c >= 0x0300 and c <= 0x036F
-end
-local function isLetter(c)
-  if c < 0x80 then return c >= 48 and c <= 57 or c >= 97 and c <= 122 end
-  if c < 0xC0 or c == 0xD7 or c == 0xF7 then return false end
-  if c >= 0x2000 and c <= 0x2BFF or c >= 0x3000 and c <= 0x3004 or c >= 0x3008 and c <= 0x303F then return false end
-  if c == 0x060C or c == 0x061B or c == 0x061F or c == 0x05BE or c == 0x05F3 or c == 0x05F4 then return false end
-  if c == 0x30FB or c >= 0xFF00 and c <= 0xFF0F or c >= 0xFF1A and c <= 0xFF20 then return false end
-  return c < 0x1F000
-end
-local function tokens(s)
-  local out, cur = {}, {}
-  for _, c in utf8.codes(s) do
-    if c >= 65 and c <= 90 then c = c + 32 end
-    c = lower[c] or c
-    if isLetter(c) then cur[#cur + 1] = utf8.char(c)
-    elseif not isMark(c) and #cur > 0 then out[#out + 1] = table.concat(cur); cur = {} end
-  end
-  if #cur > 0 then out[#out + 1] = table.concat(cur) end
-  return out
-end
-local function letters(s) return utf8.len(s) or #s end
-
--- Does `text` give `answer` away? Whole words; for Arabic and Hebrew also behind a joined "the", "and", "in";
--- for Japanese anywhere, unless the answer is a single kana.
-local prefixes = {
-  ar = {"ال", "و", "ف", "ب", "ك", "ل", "وال", "بال", "لل", "فال", "كال"},
-  he = {"ה", "ו", "ב", "ל", "מ", "ש", "כ", "וה", "שה", "מה", "כש"},
-}
-local function gives(lang, text, answer)
-  local a = tokens(answer)
-  if #a == 0 then return false end
-  if lang == "ja" then
-    local w = table.concat(a)
-    local only = letters(w) == 1 and utf8.codepoint(w) >= 0x3040 and utf8.codepoint(w) <= 0x30FF
-    if only then return false end
-    return table.concat(tokens(text)):find(w, 1, true) ~= nil
-  end
-  local t = tokens(text)
-  for i = 1, #t - #a + 1 do
-    local all = true
-    for j = 1, #a do
-      local same = t[i + j - 1] == a[j]
-      if not same and j == 1 then
-        for _, p in ipairs(prefixes[lang] or {}) do if t[i] == p .. a[1] then same = true end end
-      end
-      if not same and #a == 1 and not prefixes[lang] and (t[i] == a[1] .. "s" or t[i] == a[1] .. "es") then same = true end
-      if not same then all = false; break end
-    end
-    if all then return true end
-  end
-  return false
-end
+package.path = here .. "/../../../../tool/scribbles/?.lua;" .. package.path
+local vocab, txt = require "vocab", require "text"
+local tokens, letters = txt.words, txt.letters
+local rows = {}                     -- lang -> its row in tool/scribbles/vocab.lua
+for _, l in ipairs(vocab.languages) do rows[l[1]] = l end
 
 local function shingles(s)
   local cs, t, n = {}, {}, 0
@@ -232,6 +172,7 @@ local function glosses(lang, t, where, what)
 end
 
 local function sentences(lang)
+  local row = rows[lang]
   local all, ids = {}, {}
   local name = lang .. ".jsonl"
   local found = lines(here .. "/" .. name, name, function(s, where)
@@ -248,24 +189,13 @@ local function sentences(lang)
     if blanks ~= 1 then return err(where, blanks .. " blanks, not 1") end
     if s.answer:find("[{}]") then err(where, "braces in the answer") end
 
-    local full = s.answer             -- the whole word around the blank
-    local head, tail = "", ""
+    local full, from, to = s.answer, a, b      -- the whole word around the blank
     if s.blank == "letter" then
-      if letters(s.answer) > 2 then err(where, "a letter blank with answer '" .. s.answer .. "'") end
-      local first, last
-      for p, c in utf8.codes(s.text:sub(1, a - 1)) do
-        if isLetter(lower[c] or (c >= 65 and c <= 90 and c + 32) or c) or isMark(c) then first = first or p else first = nil end
-      end
-      local rest = s.text:sub(b + 1)
-      for p, c in utf8.codes(rest) do
-        if not (isLetter(lower[c] or (c >= 65 and c <= 90 and c + 32) or c) or isMark(c)) then break end
-        last = p + #utf8.char(c) - 1
-      end
-      head, tail = first and s.text:sub(first, a - 1) or "", last and rest:sub(1, last) or ""
-      if head .. tail == "" then err(where, "a letter blank with no word around it") end
-      full = head .. s.answer .. tail
+      if letters(s.answer) > (row.most or 1) then err(where, "a letter blank with answer '" .. s.answer .. "'") end
+      full, from, to = txt.whole(s.text, a, b, s.answer)
+      if full == s.answer then err(where, "a letter blank with no word around it") end
     elseif s.blank ~= "word" then err(where, "blank is '" .. tostring(s.blank) .. "'") end
-    if lang == "ja" and s.blank == "letter" then full = "" end   -- the word's ends are not marked
+    if row.solid and s.blank == "letter" then full = "" end   -- the word's ends are not marked
 
     if s.item ~= null and not itemIds[s.item] then err(where, "item '" .. tostring(s.item) .. "' is not in assets/content") end
     if not kinds[s.kind] then err(where, "kind '" .. tostring(s.kind) .. "'") end
@@ -279,14 +209,14 @@ local function sentences(lang)
 
     if s.title ~= null and not isText(s.title) then err(where, "title is empty (use null)") end
     if s.reading ~= null and not isText(s.reading) then err(where, "reading is empty (use null)") end
-    if needsReading[lang] and s.reading == null then warn(where, "no reading") end
+    if rows[lang].reading and s.reading == null then warn(where, "no reading") end
     glosses(lang, s.gloss, where, "gloss")
 
     if full ~= "" then
-      if gives(lang, s.text:sub(1, a - 1 - #head) .. " \u{2022} " .. s.text:sub(b + 1 + #tail), full) then
+      if txt.gives(row, s.text:sub(1, from - 1) .. " \u{2022} " .. s.text:sub(to + 1), full) then
         warn(where, "'" .. full .. "' stands elsewhere in the text")
       end
-      if s.title ~= null and gives(lang, s.title, full) then err(where, "the title gives '" .. full .. "' away") end
+      if s.title ~= null and txt.gives(row, s.title, full) then err(where, "the title gives '" .. full .. "' away") end
     end
 
     if type(s.words) ~= "table" or #s.words < 2 or #s.words > 5 then err(where, "words: 2 to 5 are needed")
@@ -295,14 +225,14 @@ local function sentences(lang)
         if type(w) ~= "table" or not isText(w.text) then err(where, "a word without text")
         else
           glosses(lang, w, where, "word '" .. w.text .. "'")
-          if full ~= "" and gives(lang, w.text, full) then err(where, "the word '" .. w.text .. "' gives the answer") end
+          if full ~= "" and txt.gives(row, w.text, full) then err(where, "the word '" .. w.text .. "' gives the answer") end
         end
       end
     end
     if type(s.related) ~= "table" or not isText(s.related.text) then err(where, "no related sentence")
     else
       glosses(lang, s.related, where, "related")
-      if full ~= "" and gives(lang, s.related.text, full) then err(where, "related gives '" .. full .. "' away") end
+      if full ~= "" and txt.gives(row, s.related.text, full) then err(where, "related gives '" .. full .. "' away") end
     end
 
     if type(s.draw) ~= "table" or type(s.draw.tags) ~= "table" or #s.draw.tags == 0 then err(where, "draw has no tags")
@@ -351,16 +281,16 @@ local function sentences(lang)
     end
   end
   print(("\n%-18s %4s   L1  L2  L3  L4  L5   letter word"):format(lang, "all"))
-  local function row(label, c)
+  local function line(label, c)
     print(("%-18s %4d  %3d %3d %3d %3d %3d    %4d %4d"):format(label, c.all, c[1], c[2], c[3], c[4], c[5], c.letter, c.word))
   end
   for _, t in ipairs(topicOrder) do
     local c = by[t] or {0, 0, 0, 0, 0, letter = 0, word = 0, all = 0}
-    row(t, c)
+    line(t, c)
     local need = big[t] and 20 or 10
     if c.all < need then warn(lang .. "." .. t, c.all .. " of " .. need .. " sentences") end
   end
-  row("total", sum)
+  line("total", sum)
   if sum.all > 0 then
     local p = function(n) return math.floor(100 * n / sum.all + 0.5) end
     print(("levels 1-2 %d%%, 3 %d%%, 4-5 %d%% (a third each); letters %d%% (a third)")
@@ -386,7 +316,7 @@ local function wordList(lang)
     if not concepts[w.topic] then return err(where, "topic '" .. tostring(w.topic) .. "' is not in concepts.json") end
     if not isText(w.word) then err(where, "no word") end
     if w.reading == nil then err(where, "field 'reading' is missing (use null)") end
-    if w.reading == null and needsReading[lang] then warn(where, "no reading") end
+    if w.reading == null and rows[lang].reading then warn(where, "no reading") end
     for _, g in ipairs(glossLangs) do if not isText(w[g]) then err(where, "no " .. g) end end
     if isText(w.en) then
       if set(glossLangs)[lang] and w.word ~= tostring(w[lang]):gsub(" %(.*$", "") then warn(where, "word and " .. lang .. " differ") end
@@ -412,6 +342,9 @@ if #langs == 0 then
   end
   table.sort(langs)
 end
-for _, l in ipairs(langs) do sentences(l); wordList(l) end
+for _, l in ipairs(langs) do
+  if not rows[l] then print(l .. " has no row in tool/scribbles/vocab.lua") os.exit(1) end
+  sentences(l); wordList(l)
+end
 print(("%d errors, %d warnings"):format(errors, warnings))
 os.exit(errors == 0 and 0 or 1)
