@@ -19,7 +19,12 @@ env:
 
 jobs:
   device-build:
-    runs-on: xcode-27
+    # Two images: on 2026-12-31 no xcode-27 machine picked the job up in 15 minutes.
+    strategy:
+      fail-fast: false
+      matrix:
+        image: [macos-26, xcode-27]
+    runs-on: ${{ matrix.image }}
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
@@ -41,7 +46,7 @@ jobs:
           plutil -p build/ios/iphoneos/Runner.app/Info.plist | grep -E 'DTSDKName|DTXcode|MinimumOSVersion|CFBundleIdentifier'
 
   ipad-simulator:
-    runs-on: xcode-27
+    runs-on: macos-26
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
