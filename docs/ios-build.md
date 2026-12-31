@@ -106,7 +106,7 @@ Escriba 1.2.0 (`87b3cea`, Flutter 3.50.4) on this Mac: 11 of the 12 above fail a
 | Words apart, Hebrew | ירח, כוח, משחק, לוח שנה never accepted | every word accepted |
 | Words apart, Hebrew cursive | גיטרה, עגבנייה never accepted | every word accepted |
 
-`test/scribbles/build_test.dart` needs Lua: `brew install lua`.
+`test/scribbles/build_test.dart` needs Lua 5.4 as `lua` on the PATH (`brew install lua@5.4`). With Lua 5.5, `tool/scribbles/build.lua` line 484 stops with "attempt to assign to const variable".
 
 ## Before a tester relies on the app
 
