@@ -1,5 +1,6 @@
 // The end of the Settings page: what is beta, the signature and its link.
 import 'package:escriba/app/platform/open_link_stub.dart';
+import 'package:escriba/notebook/pages/signature.dart';
 import 'package:escriba/notebook_ui/notebook_ui.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -35,12 +36,23 @@ void main() {
         moreOrLessEquals(tester.getTopLeft(find.byKey(const Key('beta-languages'), skipOffstage: false)).dx, epsilon: 1),
       );
 
+      // The version is written once, under the link.
+      final version = find.byKey(const Key('app-version'));
+      expect(find.textContaining('version ', skipOffstage: false), findsOneWidget);
+      expect(tester.getTopLeft(version).dy, greaterThan(tester.getBottomLeft(find.text('tlatoani.net')).dy - 1));
+      expect(tester.getBottomLeft(version).dy, lessThan(tester.getTopLeft(credits).dy));
+
       await tester.tap(link);
       expect(openedLinks, [Uri.parse('https://tlatoani.net')]);
       expect(tester.binding.hasScheduledFrame, isFalse, reason: 'an idle page renders no frames');
       s.dispose();
     });
   }
+
+  test('the version line names the release and its day', () {
+    expect(versionLine(version: '1.1.1+3', date: '2026-12-31'), 'version 1.1.1+3 · 2026-12-31');
+    expect(versionLine(version: 'dev', date: ''), 'version dev');
+  });
 
   testWidgets('only the author\'s languages are free of the beta note', (tester) async {
     final s = await testServices(profile: calibratedProfile(targets: ['cyrl']));

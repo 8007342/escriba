@@ -19,3 +19,10 @@ Above the credits the Settings page SHALL show "Made with love" and "by Tlatoān
 #### Scenario: The link
 - **WHEN** the learner taps tlatoani.net
 - **THEN** the site opens in a new tab and Escriba stays open
+
+### Requirement: Version
+The version and build date SHALL be written once, small and in pencil, under the link of the signature, and nowhere else on the screen.
+
+#### Scenario: Any other page
+- **WHEN** a released build shows a page other than Settings
+- **THEN** no version is drawn over the desk or the notebook

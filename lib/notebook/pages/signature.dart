@@ -6,8 +6,14 @@ import '../../notebook_ui/notebook_ui.dart';
 /// Where the signature's link goes.
 final Uri signatureUrl = Uri.parse('https://tlatoani.net');
 
+/// The release this is, given by the build (scripts/cf-build.sh).
+String versionLine({
+  String version = const String.fromEnvironment('APP_VERSION', defaultValue: 'dev'),
+  String date = const String.fromEnvironment('BUILD_DATE'),
+}) => ['version $version', if (date.isNotEmpty) date].join(' · ');
+
 /// "Made with love / by Tlatoāni", in the finest pen of the notebook, over
-/// a flourish and a small link. Each line keeps to whole rules.
+/// a flourish, a small link and the version. Each line keeps to whole rules.
 class Signature extends StatelessWidget implements RuledRow {
   const Signature({super.key});
 
@@ -51,37 +57,51 @@ class Signature extends StatelessWidget implements RuledRow {
             height: m.lineSpacing,
             child: const RepaintBoundary(child: CustomPaint(painter: _FlourishPainter(_inks))),
           ),
-          Center(
-            child: Semantics(
-              link: true,
-              linkUrl: signatureUrl,
-              label: 'tlatoani.net, opens in a new tab',
-              excludeSemantics: true,
-              onTap: () => openInNewTab(signatureUrl),
-              child: MouseRegion(
-                cursor: SystemMouseCursors.click,
-                child: GestureDetector(
-                  key: const Key('signature-link'),
-                  behavior: HitTestBehavior.opaque,
-                  onTap: () => openInNewTab(signatureUrl),
-                  // Tiny to read, but a whole finger wide and two rules high.
-                  child: SizedBox(
-                    height: m.lineSpacing * 2,
-                    width: m.lineSpacing * 6,
-                    child: Align(
-                      alignment: Alignment.topCenter,
-                      child: Text(
-                        'tlatoani.net',
-                        style: HandStyles.small(m, color: FeedbackInk.blue).copyWith(
-                          decoration: TextDecoration.underline,
-                          decorationColor: FeedbackInk.blue,
+          Stack(
+            alignment: Alignment.topCenter,
+            children: [
+              Semantics(
+                link: true,
+                linkUrl: signatureUrl,
+                label: 'tlatoani.net, opens in a new tab',
+                excludeSemantics: true,
+                onTap: () => openInNewTab(signatureUrl),
+                child: MouseRegion(
+                  cursor: SystemMouseCursors.click,
+                  child: GestureDetector(
+                    key: const Key('signature-link'),
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => openInNewTab(signatureUrl),
+                    // Tiny to read, but a whole finger wide and two rules high.
+                    child: SizedBox(
+                      height: m.lineSpacing * 2,
+                      width: m.lineSpacing * 6,
+                      child: Align(
+                        alignment: Alignment.topCenter,
+                        child: Text(
+                          'tlatoani.net',
+                          style: HandStyles.small(
+                            m,
+                            color: FeedbackInk.blue,
+                          ).copyWith(decoration: TextDecoration.underline, decorationColor: FeedbackInk.blue),
                         ),
                       ),
                     ),
                   ),
                 ),
               ),
-            ),
+              // On the rule under the link, inside its tall tap area.
+              Positioned(
+                top: m.lineSpacing,
+                child: IgnorePointer(
+                  child: Text(
+                    versionLine(),
+                    key: const Key('app-version'),
+                    style: HandStyles.small(m).copyWith(fontSize: m.lineSpacing * 0.4),
+                  ),
+                ),
+              ),
+            ],
           ),
         ],
       ),
@@ -101,8 +121,7 @@ class _FlourishPainter extends CustomPainter {
     final h = size.height;
     final w = size.width < h * 9 ? size.width : h * 9;
     final c = Offset(size.width / 2, h * 0.45);
-    final pen = Paint()
-      ..shader = LinearGradient(colors: inks).createShader(Rect.fromCenter(center: c, width: w, height: h));
+    final pen = Paint()..shader = LinearGradient(colors: inks).createShader(Rect.fromCenter(center: c, width: w, height: h));
     for (final side in [-1.0, 1.0]) {
       Offset at(double x, double y) => c + Offset(side * x * w, y * h);
       final path = Path()..moveTo(at(0.06, 0.02).dx, at(0.06, 0.02).dy);
