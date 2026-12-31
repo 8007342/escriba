@@ -4,7 +4,7 @@ Starts after wave 0 of `nf-practice-page`.
 
 ## 1. Inks
 
-- [ ] 1.1 `InkColor`: the twelve of design D1, old names kept
+- [ ] 1.1 `InkColor`: the sixteen of design D1, old names kept
 - [ ] 1.2 `InkDrop` and the row at three sizes; `test/app/ink_drops_test.dart`
 
 ## 2. Backoff and levels

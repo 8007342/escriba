@@ -101,7 +101,7 @@ The blank is a real writing box, the same `PracticeSlotView` as on a card, with 
 - Turned with its line, at most 8°. The ink is turned back upright before grading (`uprightInk(strokes, angle)`); the eraser, the model and the wipe are drawn in the box's own turned frame.
 - The paper's rules are cleared around it with `RuleClearing(rect, angle:)` (`nf-practice-page` D8); inside are the script's own guidelines.
 - The hand written is the one being practised; the model in the box uses that hand's font.
-- Controls: the rail's three icons of `nf-practice-page` D4 beside the box, on the side away from the hand, turned upright. No other control on the page.
+- Controls: the rail's three icons of `nf-practice-page` D4 beside the box, on its right for a right hand and on its left for a left hand, turned upright. No other control on the page.
 - The page has no title, no instructions, no spot, no theme word, no tally.
 
 ## D6. Open to everybody; what an answer does

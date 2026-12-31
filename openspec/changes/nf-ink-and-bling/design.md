@@ -4,7 +4,7 @@ R = `docs/research/flow-and-rewards/README.md`. Its numbers are starting values;
 
 ## D1. Inks
 
-`InkColor` keeps its six names (stored settings keep working) and gains six. Order in the row: darkest at one end, lightest at the other. No red, no green and no amber: the teacher writes in them. None is near the model's second ink (`3B82C4`) or the "excellent" blue (`1565C0`).
+`InkColor` keeps its six names (stored settings keep working) and gains ten. Order in the row: darkest at one end, lightest at the other. No red, no green and no amber: the teacher writes in them. None is near the model's second ink (`3B82C4`) or the "excellent" blue (`1565C0`).
 
 | # | Name | Label | Value | New |
 |---|---|---|---|---|
@@ -20,16 +20,20 @@ R = `docs/research/flow-and-rewards/README.md`. Its numbers are starting values;
 | 10 | `turquoise` | turquoise | `1E8A9A` | yes |
 | 11 | `lilac` | lilac | `7A5BC0` | yes |
 | 12 | `rose` | rose | `A04474` | yes |
+| 13 | `mint` | mint | `45B39A` | yes, light |
+| 14 | `sky` | sky | `5AA8DC` | yes, light |
+| 15 | `blossom` | blossom | `E07FB0` | yes, light |
+| 16 | `midnight` | midnight | `0F2F38` | yes, second in the row, after black |
 
-Every ink has a contrast of at least 3.5:1 against the paper `FFFEFB` (a test computes it).
+The owner asked for contrasting darks and lights at both ends, so the three light inks go below the usual floor: every ink has a contrast of at least 3.5:1 against the paper `FFFEFB`, the light ones at least 2.2:1 (a test computes it). The row runs from dark to light: black, midnight, blue-black, ... rose, mint, sky, blossom. The grader reads strokes, not colour, so a light ink changes no verdict. The mockup still shows twelve.
 
 **Drops.** `InkDrop` replaces `InkDab` in the colour row of the calligraphy page (the wave stays in the try-out box, which shows the real stroke). A drop is a teardrop, point up and leaning 8° to the right, filled with the ink, with one small paper-white glint at its lower left and a hairline of the same ink at 60% along its right side; its outline wobbles by the `Hand` jitter, seeded by the ink's name.
 
 | Screen | Drop (w×h) | Pitch | Rows | Tap area |
 |---|---|---|---|---|
-| iPad landscape (left page, text width about 430) | 20×28 | 30 | one row of 12 after "colour:" | 30×44 |
-| iPad portrait | 24×34 | 40 | one row | 40×44 |
-| phone | 20×28 | 40 | two rows of 6 | 40×44 |
+| iPad landscape (left page, text width about 430) | 20×28 | 30 | two rows of 8 under "colour:" | 30×44 |
+| iPad portrait | 24×34 | 40 | one row of 16 if it fits, else two of 8 | 40×44 |
+| phone | 20×28 | 32 | two rows of 8 | 32×44 |
 
 The chosen ink keeps the hand-drawn circle of `ChoiceRow`, as now. The shimmer row ("a drop of: none, gold, silver, rose") is unchanged. The brushes, the stroke renderer and the shimmer are not touched.
 
@@ -172,7 +176,7 @@ Row heights: one line each (36, 57 and 35 px on the three screens); nine rows fi
 
 | Change, capability | Requirement | What happens |
 |---|---|---|
-| `calligraphy-pens`, calligraphy-pens | "The learner's pen" | The list of inks becomes the twelve of D1, shown as drops. Tip, size, hand, pressure, tilt, shimmer stand |
+| `calligraphy-pens`, calligraphy-pens | "The learner's pen" | The list of inks becomes the sixteen of D1, shown as drops. Tip, size, hand, pressure, tilt, shimmer stand |
 | same | "Shimmer is still", "The pen never changes a grade" | Stand. Effects also end still, and no ink or effect changes a grade |
 | `design-learning-runtime`, practice-session | "Feedback tones" | The tones stand. "excellent" (beauty ≥ 0.75 and no note) is replaced by the levels of D2 |
 | same | "Immediate feedback" | Stands; "at most two improvement hints" still holds, a praise note is not a hint |
@@ -198,7 +202,7 @@ Row heights: one line each (36, 57 and 35 px on the three screens); nine rows fi
 
 ## D13. Tests
 
-1. `ink_drops_test.dart`: twelve inks; the six old names decode from stored settings; contrast ≥ 3.5:1 each; no ink within ΔE 12 of red pen, green pen, amber, the second ink or the excellent blue; twelve drops with tap areas of the table at three sizes; the chosen one is circled; the try-out stroke's pixels with `blueBlack` equal those before this change.
+1. `ink_drops_test.dart`: sixteen inks; the six old names decode from stored settings; contrast ≥ 3.5:1 each, ≥ 2.2:1 for the three light ones; no ink within ΔE 12 of red pen, green pen, amber, the second ink or the excellent blue; sixteen drops with tap areas of the table at three sizes; the chosen one is circled; the try-out stroke's pixels with `blueBlack` equal those before this change.
 2. `reward_backoff_test.dart`: the two lines of D5's table exactly; a new local date resets; a miss, a new script and a restart of the app change nothing; fire lighting consumes the same gap.
 3. `rewards_test.dart`: the level rules of D2 on made-up scores (including "right place, shaky line" at beauty 0.72 with weakest 0.1: passes only; "flowing, wrong proportions" at 0.76 with weakest 0.29: passes only); one or two strokes need 0.95; a second try is never woah; credit `fadeIn` is never woah.
 4. Words: letter scores are averaged; one letter at beauty 0.55 blocks good; a word judged whole is never woah.
