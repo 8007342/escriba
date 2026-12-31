@@ -60,9 +60,9 @@ Tools that build iOS apps on Linux exist (xtool, xcross), but the xcross project
 
 ## Results
 
-Workflow: `.github/workflows/ios-check.yml`. It signs nothing and uses no secrets. Standard macOS runners are free for public repositories.
+The GitHub results come from a workflow that signed nothing and used no secrets. Standard macOS runners are free for public repositories.
 
-It runs only on request (a tag `ios-check-<n>`, or by hand once it is on `main`): the owner wants few cloud minutes used.
+The workflow is **not in the repository**: the owner allows only `release.yml` there, and wants few cloud minutes used. Its last version can be read with `git show 757fd17:.github/workflows/ios-check.yml` (from `work/native-ios`), for whoever adds iOS to `release.yml` one day.
 
 | 2026-12-31, unsigned | GitHub `macos-26` | GitHub `xcode-27` | This Mac (Xcode 27.3) |
 |---|---|---|---|
@@ -96,6 +96,17 @@ At `0d1eed3`, 12 tests that the forge reports passing on Linux fail on macOS 27.
 | Half-height attempt | 0.7976 | more than 0.8 |
 | Stroke demo, Latin `v` | rejected | accepted |
 | Arabic layout, امرأة | 45 | at least 50 |
+
+Escriba 1.2.0 (`87b3cea`, Flutter 3.50.4) on this Mac: 11 of the 12 above fail again (variant harness half 2 now passes), together with the Amiri guide height (-0.468 against -0.470) and the two cursive tests below.
+
+| Test, 1.2.0 | Measured on macOS | Needed |
+|---|---|---|
+| Latin cursive, read as its own hand | 0.909 (30 of 33) | at least 0.93 |
+| French cursive, joined words | 0.0526 | at most 0.045 |
+| Words apart, Hebrew | ירח, כוח, משחק, לוח שנה never accepted | every word accepted |
+| Words apart, Hebrew cursive | גיטרה, עגבנייה never accepted | every word accepted |
+
+`test/scribbles/build_test.dart` needs Lua 5.4 as `lua` on the PATH (`brew install lua@5.4`). With Lua 5.5, `tool/scribbles/build.lua` line 484 stops with "attempt to assign to const variable".
 
 ## Before a tester relies on the app
 

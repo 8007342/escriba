@@ -48,7 +48,7 @@ Each group ships on its own and leaves the PWA working. Tasks marked **(owner)**
 - [ ] 4.6 Record the size of the first builds (download and installed) in `docs/research/app-stores/native-port.md`
 
 - [x] 4.7 `tool/ios/build.sh`: check, simulator, install and export on a Mac; all four run 2026-12-31 with Xcode 27.3 and Flutter 3.50.4
-- [x] 4.8 `.github/workflows/ios-check.yml`: unsigned build and simulator start on `macos-26`, only on request
+- [x] 4.8 Unsigned build and simulator start shown once on GitHub's `macos-26` (2026-12-31). The workflow is not kept: the owner allows only `release.yml` (`docs/ios-build.md`)
 - [ ] 4.9 Export with `ESCRIBA_EXPORT=store` once the paid membership exists, and upload the first TestFlight build
 - [ ] 4.10 iPad build from the commit of the live web release, for the owner's side by side comparison
 
