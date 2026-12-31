@@ -56,6 +56,7 @@ class CardLayout {
     required this.spot,
     required this.slot,
     required this.rail,
+    required this.railColumns,
     required this.lift,
     required this.target,
     required this.mirrored,
@@ -63,6 +64,9 @@ class CardLayout {
 
   /// Side of an icon's tap area, and the rail's distance from the box.
   static const double tap = 44, railGap = 10;
+
+  /// Check, eraser, start over the shape, eye.
+  static const int icons = 4;
 
   /// Lays the card out on a page of [page] (the area with the rules), whose
   /// red margin is at [marginX].
@@ -83,6 +87,7 @@ class CardLayout {
     required ({double up, double down})? reach,
     int knownChars = 0,
     double? knownEms,
+    int columns = 1,
   }) {
     final l = m.lineSpacing;
     final left = marginX + 10, right = page.width - 10;
@@ -98,7 +103,7 @@ class CardLayout {
     final notesRow = row;
     row += 2;
 
-    const railWidth = tap;
+    final railWidth = tap * columns;
     final widest = math.max(1.0, right - left - railGap - railWidth);
     final total = (page.height / l + 0.01).floor();
     // Spot, lift hint, and room for the palm where the page has it.
@@ -169,15 +174,34 @@ class CardLayout {
     // Beside the box, and never lower than three quarters down it. On a very
     // low page it must start above the spot, and then goes to the far end so
     // that the notes keep their line.
-    const railHeight = 3 * tap;
+    final railHeight = icons / columns * tap;
     final lowest = box.top + 0.75 * box.height - railHeight;
     final squeezed = lowest < spot.top;
+    // Too low for a column: two by two, with a little less room for the box.
+    if (squeezed && columns == 1) {
+      return of(
+        page: page,
+        m: m,
+        marginX: marginX,
+        leftHanded: leftHanded,
+        portrait: portrait,
+        chars: chars,
+        ems: ems,
+        square: square,
+        cellPx: cellPx,
+        reach: reach,
+        knownChars: knownChars,
+        knownEms: knownEms,
+        columns: 2,
+      );
+    }
     final beside = leftHanded
         ? math.min(box.left, spot.left) - railGap - railWidth
         : math.max(box.right, spot.right) + railGap;
     final rail = Rect.fromLTWH(
       squeezed ? (leftHanded ? left : right - railWidth) : beside,
-      squeezed ? math.max(l, lowest) : spot.top,
+      // The notes above hang a little below their line.
+      squeezed ? math.max(l, lowest) : math.min(spot.top + 0.15 * l, lowest),
       railWidth,
       railHeight,
     );
@@ -196,6 +220,7 @@ class CardLayout {
       spot: spot,
       slot: lines(slotRow, count),
       rail: rail,
+      railColumns: columns,
       lift: Rect.fromLTWH(spot.left, (slotRow + count) * l, spot.width, 2 * l),
       target: target,
       mirrored: leftHanded,
@@ -209,6 +234,9 @@ class CardLayout {
   /// What to write, the lines of the box, the icons, and the pencil line
   /// under the box (two rules, written on the second).
   final Rect spot, slot, rail, lift;
+
+  /// How many icons lie beside each other in [rail]: 1 or 2.
+  final int railColumns;
 
   /// The known script's line and box, while it is asked too.
   final Rect? knownLabel;

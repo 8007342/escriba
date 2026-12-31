@@ -374,6 +374,12 @@ class MockPractice extends ChangeNotifier implements PracticeViewModel {
   void anotherRound() {}
 
   @override
+  void startOverShape() {
+    resetInk();
+    hint.restart(shape: true);
+  }
+
+  @override
   void resetInk() {
     inkFor(PracticeSlot.target).startAttempt();
     _feedback = null;

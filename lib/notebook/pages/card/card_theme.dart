@@ -46,7 +46,7 @@ enum CardTheme {
 /// The letter's name in Latin letters ("alif"), never the letter itself:
 /// empty when its name would show it.
 String spokenName(TargetGlyphView t) {
-  final roman = RegExp(r'\(([^)]+)\)').firstMatch(t.name)?.group(1);
+  final roman = RegExp(r'\((.+)\)').firstMatch(t.name)?.group(1);
   final name = roman ?? t.name;
   return name.toLowerCase().contains(t.glyph.toLowerCase()) ? '' : name;
 }
@@ -94,7 +94,9 @@ class LiftHintContent {
     final t = card.target;
     final meaning = t.exampleMeaning;
     final picture = recallCue(meaning);
-    String join(Iterable<String> parts) => parts.where((p) => p.isNotEmpty).toSet().join(' · ');
+    // A name in brackets is the same name.
+    String join(Iterable<String> parts) =>
+        {for (final p in parts) if (p.isNotEmpty) p.replaceAll(RegExp(r'^\(|\)$'), ''): p}.values.join(' · ');
     final (text, native) = switch (CardTheme.of(card)) {
       CardTheme.reading => ('', false),
       CardTheme.letter => (join([spokenName(t), t.transliteration]), false),
