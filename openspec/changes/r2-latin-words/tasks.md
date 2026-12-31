@@ -5,4 +5,4 @@
 - [x] 3 Limits chosen on the template writers
 - [x] 4 Into `word_grader.dart`, with the three answers and the letters
 - [x] 5 Measured once on the held-out writers; the test and the table
-- [ ] 6 Existing tests keep their results; analyze; whole suite
+- [x] 6 Existing tests keep their results; analyze; whole suite
