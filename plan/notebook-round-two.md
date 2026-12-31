@@ -60,3 +60,13 @@ the auto-tuning for new learners, the eye and the pencil, the reset button.
 ## Release
 - The owner re-enabled Cloudflare's builds; a push to main deploys the site.
 - The Mac session puts the finished build on the owner's iPad.
+
+## The owner's answers, 2026-12-31
+- The broken cards of item 9 are the practice cards with one letter or word
+  (writing box, eye, pencil). The Quick Settings page is broken as well: rows
+  off the lines, circles overlapping.
+- Voices on the web: download the better voice by itself on Wi-Fi. Safari does
+  not say which connection it is on, so say plainly how that case is handled.
+- Scribbles: the learner may write anything, but until a local model can judge
+  it only the word seeded in the template counts as correct.
+- Erasing by scribbling: every stroke it touches goes.
