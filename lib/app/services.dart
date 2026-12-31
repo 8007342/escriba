@@ -250,7 +250,7 @@ class AppServices extends ChangeNotifier {
       deviceLanguage: deviceLanguage,
     );
     await s._load();
-    s._loadHandFonts();
+    if (handFontsByThemselves) s._loadHandFonts();
     return s;
   }
 
@@ -690,6 +690,11 @@ class AppServices extends ChangeNotifier {
   Future<void> setHandChoice(String scriptId, HandChoice choice) =>
       setSetting('${SettingKeys.hand}$scriptId', choice.name);
 
+  /// Tests turn it off: a font that arrives after a test's last frame is an
+  /// error there. They ask with [handFontsLoaded].
+  @visibleForTesting
+  static bool handFontsByThemselves = true;
+
   final Map<String, Future<void>> _fontsAsked = {};
   final Set<String> _fontsHere = {};
 
@@ -773,7 +778,7 @@ class AppServices extends ChangeNotifier {
 
   Future<void> updateProfile(Profile p) async {
     profile = p;
-    _loadHandFonts();
+    if (handFontsByThemselves) _loadHandFonts();
     notifyListeners();
     await repo.saveProfile(p);
   }

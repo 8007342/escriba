@@ -137,6 +137,7 @@ Future<AppServices> testServices({
   String? deviceLanguage,
 }) async {
   installScriptFonts();
+  AppServices.handFontsByThemselves = false;
   final r = repo ?? MemoryRepository();
   await r.open();
   if (profile != null) await r.saveProfile(profile);
