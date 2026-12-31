@@ -1,0 +1,81 @@
+character	status	strokes MMAH	strokes AnimCJK ZhHant	difference (AnimCJK position of each MMAH stroke; machine-matched, not reviewed)
+我	taught	7	7	order 1,2,3,4,5,7,6
+花	taught	7	8	strokes 7 vs 8
+國	taught	11	11	order 1,2,3,4,5,6,7,8,10,9,11
+學	taught	16	16	order 5,6,7,8,1,2,3,4,9,10,11,12,13,14,15,16
+媽	growth	13	13	order 1,2,3,5,4,6,7,8,9,10,11,12,13
+奶	growth	5	5	order 1,2,3,5,4
+蘋	growth	20	20	order 1,2,4,3,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
+茶	growth	9	10	strokes 9 vs 10
+戶	growth	4	4	order 1,3,4,2
+匙	growth	11	11	direction of 10
+嘴	growth	16	16	order 1,2,3,4,5,6,7,8,9,10,11,12,13,14,16,15; direction of 8
+臟	growth	22	22	order 1,2,3,4,5,6,8,7,9,10,11,12,13,14,15,16,17,18,19,20,22,21
+藥	growth	19	19	order 1,2,4,3,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19
+陽	growth	11	12	strokes 11 vs 12
+海	growth	10	10	order 1,2,3,4,5,6,7,8,10,9
+貓	growth	16	16	order 1,2,3,4,5,6,7,8,9,11,10,12,13,14,15,16
+馬	growth	10	10	order 2,1,3,4,5,6,7,8,9,10
+老	growth	6	6	direction of 5
+熊	growth	14	14	direction of 7,9
+藍	growth	18	18	order 1,2,4,3,5,6,7,8,9,10,11,12,13,14,15,16,17,18
+黑	growth	12	12	order 1,2,3,4,5,7,6,8,9,10,11,12
+角	growth	7	7	order 1,2,3,4,5,7,6
+城	growth	9	9	order 1,2,3,4,5,6,7,9,8
+機	growth	16	16	order 1,2,3,4,5,6,7,8,9,10,11,12,13,14,16,15
+錢	growth	16	16	order 1,2,3,4,5,6,7,8,9,10,12,11,13,14,16,15
+議	growth	20	20	order 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,20,19
+母	growth	5	5	order 1,2,3,5,4
+興	growth	16	16	order 7,8,9,10,1,2,3,4,5,6,11,12,13,14,15,16
+過	growth	12	13	strokes 12 vs 13
+害	growth	10	10	order 1,2,3,4,5,7,6,8,9,10; direction of 4
+怕	growth	8	8	order 1,3,2,4,5,6,7,8
+驚	growth	23	23	order 1,2,4,3,5,6,7,8,9,10,11,12,13,15,14,16,17,18,19,20,21,22,23
+望	growth	11	11	direction of 8; shape 0.25
+快	growth	7	7	order 1,3,2,4,5,6,7
+連	growth	10	11	strokes 10 vs 11
+襪	growth	20	20	order 1,2,3,4,5,6,7,9,8,10,11,12,13,14,15,16,17,18,20,19
+套	growth	10	10	order 1,2,3,5,4,6,7,8,9,10
+扣	growth	6	-	not in AnimCJK ZhHant
+雪	growth	11	11	shape 0.14
+風	growth	9	9	direction of 3
+暴	growth	15	-	not in AnimCJK ZhHant
+虹	growth	9	-	not in AnimCJK ZhHant
+睡	growth	13	14	strokes 13 vs 14
+覺	growth	20	20	order 5,6,7,8,1,2,3,4,9,10,11,12,13,14,15,16,17,18,19,20
+說	growth	14	14	shape 0.14
+種	growth	14	14	order 1,2,3,4,5,6,7,8,9,10,11,13,12,14
+葉	growth	13	13	order 1,2,4,3,5,6,7,8,9,10,11,12,13
+瑰	growth	13	14	strokes 13 vs 14
+草	growth	9	10	strokes 9 vs 10
+蔬	growth	15	15	order 2,1,4,5,6,7,8,9,3,10,11,12,13,14,15; shape 0.22
+菜	growth	11	12	strokes 11 vs 12
+番	growth	12	-	not in AnimCJK ZhHant
+茄	growth	8	-	not in AnimCJK ZhHant
+鉤	growth	13	-	not in AnimCJK ZhHant
+織	growth	18	18	order 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,18,17
+毯	growth	12	-	not in AnimCJK ZhHant
+鍋	growth	17	17	order 1,2,3,4,5,6,7,8,9,10,12,11,13,14,15,16,17
+勺	growth	3	-	not in AnimCJK ZhHant
+盤	growth	15	15	order 1,2,3,4,6,5,7,8,9,10,11,12,13,14,15
+譜	growth	19	-	not in AnimCJK ZhHant
+蹈	growth	17	-	not in AnimCJK ZhHant
+笛	growth	11	-	not in AnimCJK ZhHant
+隊	growth	11	12	strokes 11 vs 12
+比	growth	4	4	direction of 3
+贏	growth	20	20	order 1,2,3,4,5,6,14,15,16,17,7,8,9,10,11,12,13,18,19,20
+進	growth	11	12	strokes 11 vs 12
+彗	growth	11	11	shape 0.15
+遠	growth	13	14	strokes 13 vs 14
+道	growth	12	13	strokes 12 vs 13
+出	growth	5	5	order 2,3,1,4,5
+薩	growth	17	-	not in AnimCJK ZhHant
+蕉	growth	15	16	strokes 15 vs 16
+檸	growth	18	-	not in AnimCJK ZhHant
+檬	growth	17	-	not in AnimCJK ZhHant
+素	growth	10	-	not in AnimCJK ZhHant
+鐵	growth	21	21	order 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,21,20; direction of 15
+爾	growth	14	14	order 1,2,3,6,4,5,7,8,9,10,11,12,13,14
+芒	growth	6	7	strokes 6 vs 7
+毒	growth	9	8	strokes 9 vs 8
+再	growth	6	6	order 1,2,3,5,4,6
