@@ -334,7 +334,8 @@ class ScribbleIndex {
   factory ScribbleIndex.parse(String source) => ScribbleIndex({
     for (final e in ((jsonDecode(source) as Map)['languages'] as Map).entries)
       e.key as String: (
-        track: (e.value as Map)['track'] as String,
+        name: (e.value as Map)['name'] as String,
+        track: e.value['track'] as String,
         beta: e.value['beta'] as bool,
         sentences: e.value['sentences'] as int,
         numbers: e.value['numbers'] as int,
@@ -342,10 +343,10 @@ class ScribbleIndex {
       ),
   });
 
-  /// By language: its track in the app, whether a native reader has checked it
+  /// By language: its English name, its track in the app, whether a native reader has checked it
   /// (not beta), how many sentences it has, how many numbers were ever given,
   /// and the sentences of each topic.
-  final Map<String, ({String track, bool beta, int sentences, int numbers, Map<String, int> topics})> languages;
+  final Map<String, ({String name, String track, bool beta, int sentences, int numbers, Map<String, int> topics})> languages;
 
   /// The language taught by the app's [track], when it has scribbles.
   String? ofTrack(String track) {

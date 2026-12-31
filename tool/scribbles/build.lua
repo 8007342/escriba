@@ -281,6 +281,8 @@ for tag, by in pairs(vocab.countries) do if tagOf[plain(tag)] then countryNames[
 
 local big = set { 'food', 'travel_places', 'business', 'countries', 'chemistry', 'animals' }
 local index = { schema = 1, languages = {} }
+local names = {} -- in English, for Settings
+for _, x in ipairs(json.read('assets/content/languages.json').languages) do names[x.tag] = x.names.en end
 
 for _, l in ipairs(vocab.languages) do
   local lang = l[1]
@@ -498,7 +500,7 @@ for _, l in ipairs(vocab.languages) do
   end
   emit(opt.ids .. '/' .. lang .. '.txt', table.concat(order, '\n') .. '\n')
   if #out < 40 then note(lang .. ': under 40 sentences, so the language has no scribbles') goto next end
-  index.languages[lang] = { track = l.track, beta = beta, sentences = #out, numbers = #order, topics = count }
+  index.languages[lang] = { name = names[lang], track = l.track, beta = beta, sentences = #out, numbers = #order, topics = count }
   emit(opt.out .. '/' .. lang .. '.json', '{"schema":1,"lang":"' .. lang .. '","glosses":' .. compact(json.arr(meanings))
     .. ',\n"sentences":' .. rows(out) .. '}\n')
   ::next::

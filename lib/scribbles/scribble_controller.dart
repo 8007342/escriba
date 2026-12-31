@@ -438,7 +438,7 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
   }
 
   static String _joined(ScribbleSentence x) {
-    if (!x.isLetter || x.lang != 'ar') return x.answer;
+    if (!x.isLetter || !ScribbleFace.of(x.lang).joined) return x.answer;
     final [before, after] = x.text.split('{}');
     final (a, b) = arabicJoins(before, x.answer, after);
     return '${a == before ? '' : '\u200D'}${x.answer}${b == after ? '' : '\u200D'}';

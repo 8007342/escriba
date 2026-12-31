@@ -5,7 +5,7 @@ import 'package:escriba/scribbles/library.dart';
 import 'package:escriba/scribbles/model.dart';
 import 'package:flutter/widgets.dart';
 
-const scribbleLangs = ['en', 'es', 'fr', 'ar', 'ja', 'he'];
+const scribbleLangs = ['en', 'es', 'fr', 'ar', 'ja', 'he', 'ko'];
 
 String readScribbles(String name) => File('assets/scribbles/$name').readAsStringSync();
 
