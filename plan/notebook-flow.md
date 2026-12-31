@@ -116,3 +116,6 @@ A second session (macbookair-macos) builds `ios/` on `work/native-ios`, from `ma
 1. A conditional export for `lib/storage/default_repository.dart` with a persistent native factory (`openspec/changes/native-apps/design.md` D2).
 2. Then native speech (D4).
 3. An answer to why 12 grading and layout tests fail on the Mac (Flutter 3.50.1), most just past a threshold, while the suite passes on Linux with 3.47.7. Either Flutter's version or macOS text rendering; if it is the rendering, an iPad app may judge differently. **Settled:** it is macOS and not Flutter; the values are on `work/native-ios`. The Mac session compares rendered masks of Hebrew ח and Latin v with the iPad simulator and asks for the same two masks from Linux.
+4. Red demo strokes that lie on the grey letter: KanjiVG and Klee One draw kana differently (あ, お, ね, か), and `fitStrokes` only moves and scales. Bend the strokes onto the font's own centre lines. Seen on Linux and on the iPad simulator alike.
+
+Also for later: the flag of Mexico with its eagle, Brazil, Portugal, Egypt; Scribbles in the other languages; stroke numbers that do not crowd in dense characters such as 學.
