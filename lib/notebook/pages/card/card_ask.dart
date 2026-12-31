@@ -8,6 +8,7 @@ import 'look_alikes.dart';
 
 /// The words of the question that name its kind: under marker.
 String askMarkOf(PromptCardView card) => switch (CardTheme.of(card)) {
+  CardTheme.copy when card.fluencyStrip != null => 'in one easy go',
   CardTheme.copy => switch (card.level) {
     Assistance.demo || Assistance.trace => 'Trace',
     Assistance.coverWriteCompare => 'Look at',
@@ -29,6 +30,8 @@ String askOf(PromptCardView card) {
   // "కా" is asked on its base, or nobody could know that the base is wanted.
   final write = base == null ? 'Write the $what' : 'Write $base with the $script sign';
   switch (CardTheme.of(card)) {
+    case CardTheme.copy when card.fluencyStrip != null:
+      return 'Write this $what in one easy go.';
     case CardTheme.copy:
       final twin = card.isWord ? null : falseTwinOf(t.glyph);
       final note = twin == null ? '' : ' It is not a Latin $twin.';

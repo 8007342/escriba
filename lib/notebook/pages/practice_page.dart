@@ -80,7 +80,7 @@ class PracticePage extends StatelessWidget {
     return [
       PageTitle(theme.titleOf(card), color: theme.color, margin: MarginNote(card.level.label, key: const Key('assistance-level'))),
       if (showKnownFull) ...[
-        PencilLine('you know  (${card.knownScriptName})'),
+        PencilLine(card.isWord ? 'in ${card.knownScriptName} letters' : 'you know  (${card.knownScriptName})'),
         PageRow(
           child: _GlyphBlock(
             glyph: k.glyph,
@@ -124,7 +124,8 @@ class PracticePage extends StatelessWidget {
           direction: t.direction,
           lines: [
             if (card.isReading && hide) const _Line('what does it say?', pencil: true),
-            if (asks) _Line(askOf(card), pencil: true),
+            if (asks && theme == CardTheme.hear) _Line(askOf(card), pencil: true),
+            if (asks && theme == CardTheme.name) _Line('called ${spokenName(t)}'),
             if (card.hand?.twinFont != null && !hide) _Line('in ${card.hand!.twinName}: ${card.hand!.twinGlyph}', fontFamily: card.hand!.twinFont, key: const Key('hand-twin')),
             if (!card.isWord && !hide) _Line(t.name, scriptCode: t.scriptCode),
             if (!card.isWord && !hide && falseTwinOf(t.glyph) != null) _Line('looks like a Latin ${falseTwinOf(t.glyph)}, but is not', key: const Key('false-twin')),
@@ -368,8 +369,7 @@ String _meaningLine(PromptCardView card, CardTheme theme, bool hide) {
   return word.isEmpty ? 'it is in the word for “${t.exampleMeaning}”' : 'as in $word = ${t.exampleMeaning}';
 }
 
-/// In the place of a hidden letter: the drawing of the meaning asked for, or
-/// the card's icon on its marker.
+/// In the place of a hidden letter: the card's icon on its marker.
 class _KindLead extends StatelessWidget {
   const _KindLead({required this.card});
 
@@ -378,17 +378,14 @@ class _KindLead extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final side = RulesScope.of(context).lineSpacing * 2;
-    final art = wordArtFor(card);
     final theme = CardTheme.of(card);
     return SizedBox.square(
       dimension: side,
-      child: art != null
-          ? WordArt(art)
-          : Highlighter(
-              color: theme.color,
-              seed: 'lead-${theme.name}',
-              child: Padding(padding: EdgeInsets.all(side * 0.1), child: CustomPaint(painter: KindIconPainter(theme))),
-            ),
+      child: Highlighter(
+        color: theme.color,
+        seed: 'lead-${theme.name}',
+        child: Padding(padding: EdgeInsets.all(side * 0.1), child: CustomPaint(painter: KindIconPainter(theme))),
+      ),
     );
   }
 }
@@ -712,7 +709,7 @@ class _WritingPageState extends State<_WritingPage> {
                   child: AnimatedOpacity(
                     opacity: fb == null ? 1 : 0,
                     duration: Duration(milliseconds: fb == null || reduceMotion(context) ? 0 : 100),
-                    child: AskLine(card: card),
+                    child: AskLine(card: card, mirrored: left),
                   ),
                 ),
               ),
@@ -744,7 +741,7 @@ class _WritingPageState extends State<_WritingPage> {
                   covered: card.level == Assistance.coverWriteCompare && vm.cwcCovered && fb == null,
                   onSpeak: speaks ? vm.speakPrompt : null,
                   showArt: layout.drawing == null,
-                  showNote: speaks && theme != CardTheme.hear && !vm.quickSettings.ttsMuted,
+                  showNote: speaks && !const {CardTheme.hear, CardTheme.sound, CardTheme.name}.contains(theme) && !vm.quickSettings.ttsMuted,
                 ),
               ),
               if ((layout.drawing, wordArtFor(card)) case (final room?, final art?)) at(room, WordArt(art)),
@@ -862,7 +859,12 @@ class _About extends StatelessWidget {
     ].join(' ');
     final first = [
       [t.scriptName, if (facts.isNotEmpty) facts].join(' · '),
-      if (t.exampleMeaning.isNotEmpty && !asks) '= ${t.exampleMeaning}',
+      if (t.exampleMeaning.isNotEmpty && !asks)
+        if (card.isWord || !hide || facts.isNotEmpty || CardTheme.of(card) == CardTheme.meaning)
+          '= ${t.exampleMeaning}'
+        // The question says it.
+        else if (CardTheme.of(card) != CardTheme.missing)
+          '· in the word for “${t.exampleMeaning}”',
     ].join(' ');
     final showKnown = card.knownReference == KnownReferenceMode.full || vm.hintRevealed;
     final Widget second;

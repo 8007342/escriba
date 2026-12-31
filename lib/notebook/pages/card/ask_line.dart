@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/widgets.dart';
 
 import '../../../app/view_models.dart';
@@ -10,7 +12,10 @@ import 'card_theme.dart';
 /// movement hint of a joined script gets the first of them; where it needs
 /// both to stay readable, the question is left to the title and the icon.
 class AskLine extends StatelessWidget {
-  const AskLine({super.key, required this.card});
+  const AskLine({super.key, required this.card, this.mirrored = false});
+
+  /// Ends over the spot's end, for a left hand.
+  final bool mirrored;
 
   final PromptCardView card;
 
@@ -19,6 +24,8 @@ class AskLine extends StatelessWidget {
     final m = RulesScope.of(context);
     final style = HandStyles.small(m).copyWith(fontSize: m.bodySize * 0.9);
     final ink = style.copyWith(color: NotebookPalette.ink);
+    // As the system's Bold Text will draw it.
+    final bold = MediaQuery.boldTextOf(context) ? const TextStyle(fontWeight: FontWeight.bold) : null;
     final hint = card.movementHint;
     final then = askOf(card);
     final ask = card.showKnownSlot
@@ -26,12 +33,13 @@ class AskLine extends StatelessWidget {
         : then;
     return LayoutBuilder(
       builder: (context, c) {
-        double share(String s) => c.maxWidth / FitLine.widthOf(s, style, TextDirection.ltr);
+        double share(String s) => c.maxWidth / FitLine.widthOf(s, style.merge(bold), TextDirection.ltr);
         Widget question(int lines, TextStyle style) => OnRules(
           child: Text.rich(
             _marked(ask, style),
             key: const Key('card-ask'),
             textDirection: TextDirection.ltr,
+            textAlign: mirrored ? TextAlign.right : TextAlign.left,
             maxLines: lines,
             overflow: TextOverflow.ellipsis,
             strutStyle: StrutStyle(fontFamily: style.fontFamily, fontSize: style.fontSize, height: m.lineSpacing / style.fontSize!, forceStrutHeight: true),
@@ -49,15 +57,25 @@ class AskLine extends StatelessWidget {
             question(1, share(ask) < 1 ? ink.copyWith(fontSize: ink.fontSize! * share(ask) * 0.97) : ink),
           ]);
         }
-        // Two lines are left where one is not enough, without breaking a word.
+        // Two lines where one is not enough, and smaller where two are not.
         final two = share(ask) < 0.94;
-        final small = share(ask) < 0.55 ? ink.copyWith(fontSize: ink.fontSize! * share(ask) / 0.55) : ink;
+        var small = two ? ink : ink.copyWith(fontSize: ink.fontSize! * math.min(1, share(ask) * 0.98));
+        while (two && small.fontSize! > ink.fontSize! * 0.5 && !_fits(ask, small.merge(bold), c.maxWidth)) {
+          small = small.copyWith(fontSize: small.fontSize! * 0.95);
+        }
         return Padding(
           padding: EdgeInsets.only(top: two ? 0 : m.lineSpacing),
-          child: question(two ? 2 : 1, small),
+          child: SizedBox(width: double.infinity, child: question(two ? 2 : 1, small)),
         );
       },
     );
+  }
+
+  static bool _fits(String text, TextStyle style, double width) {
+    final tp = TextPainter(text: TextSpan(text: text, style: style), textDirection: TextDirection.ltr, maxLines: 2)..layout(maxWidth: width - 1);
+    final fits = !tp.didExceedMaxLines;
+    tp.dispose();
+    return fits;
   }
 
   /// The words that name the kind stand on its marker.

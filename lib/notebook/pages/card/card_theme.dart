@@ -42,7 +42,8 @@ enum CardTheme {
   static CardTheme of(PromptCardView card) {
     final t = card.target;
     if (card.isReading) return reading;
-    if (!card.hidesModel) return copy;
+    // The strip shows what to write in each of its cells.
+    if (!card.hidesModel || card.fluencyStrip != null) return copy;
     if (card.isDictation) return hear;
     if (card.isWord) {
       if (t.exampleMeaning.isNotEmpty) return meaning;
@@ -61,6 +62,7 @@ enum CardTheme {
   }
 
   String titleOf(PromptCardView card) => switch (this) {
+    copy when card.fluencyStrip != null => 'write it fluently',
     copy => card.isWord ? 'copy a word' : 'copy a letter',
     missing when card.isWord => 'missing letters',
     _ => _title,

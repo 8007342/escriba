@@ -171,7 +171,8 @@ class CardLayout {
     final frame = frameAt(slotRow, count, chars, ems, square, reach);
     final target = boxOf(frame);
     final box = target.box;
-    final spotWidth = math.min(widest, math.max(box.width, 4 * l));
+    // The icon of the card's kind and a clue like "samekh" at full size.
+    final spotWidth = math.min(widest, math.max(box.width, 5.5 * l));
     final spot = leftHanded
         ? Rect.fromLTWH(box.right - spotWidth, spotRow * l, spotWidth, 2 * l)
         : Rect.fromLTWH(box.left, spotRow * l, spotWidth, 2 * l);

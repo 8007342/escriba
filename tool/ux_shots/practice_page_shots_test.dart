@@ -9,6 +9,8 @@ import 'package:escriba/app/app.dart';
 import 'package:escriba/app/practice_controller.dart';
 import 'package:escriba/app/view_models.dart';
 import 'package:escriba/learning/learning.dart' as learning;
+import 'package:escriba/notebook/pages/card/word_art.dart';
+import 'package:escriba/scribbles/library.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -36,10 +38,15 @@ void main() {
     }
     await loadScriptFonts();
     await testCatalog();
+    WordArt.library = ScribbleLibrary.parse(
+      art: File('assets/scribbles/art.json').readAsStringSync(),
+      templates: File('assets/scribbles/templates.json').readAsStringSync(),
+      lines: File('assets/scribbles/art.bin').readAsBytesSync(),
+    );
   });
 
   void shot(String name, String script, String text, learning.Assistance level,
-      {bool word = false, bool left = false, bool check = false, bool legible = true, Map<String, Size> on = screens}) {
+      {bool word = false, bool left = false, bool check = false, bool legible = true, learning.CardFacet facet = learning.CardFacet.form, String? reads, Map<String, Size> on = screens}) {
     for (final MapEntry(key: screen, value: size) in on.entries) {
       testWidgets('$screen $name', (tester) async {
         final s = await testServices(
@@ -52,7 +59,7 @@ void main() {
             ? s.wordsFor(script).firstWhere((w) => w.text == text || text.isEmpty).item.id
             : s.itemsFor(script).firstWhere((i) => s.catalog.item(i.id)!.glyph == text).id;
         p.present(learning.Card(
-          itemId: id, script: script, assistance: level, isNew: false, isReview: false, isWord: word,
+          itemId: id, script: script, assistance: level, isNew: false, isReview: false, isWord: word, facet: facet, reads: reads,
         ));
         await tester.pump(const Duration(milliseconds: 400));
         if (check) {
@@ -76,6 +83,13 @@ void main() {
   shot('card-memory', 'cyrl', 'мама', recall, word: true);
   shot('card-checked', 'cyrl', 'ж', copy, check: true);
   shot('card-left-hand', 'cyrl', 'мама', copy, word: true, left: true, on: {'tablet-landscape': screens['tablet-landscape']!});
+  final two = {'tablet-landscape': screens['tablet-landscape']!, 'phone-portrait': screens['phone-portrait']!};
+  shot('kind-copy', 'cyrl', 'р', copy, on: two);
+  shot('kind-sound', 'jpan', 'お', recall, on: two);
+  shot('kind-name', 'hebr', 'ס', recall, on: two);
+  shot('kind-meaning', 'grek', 'γάτα', recall, word: true, on: two);
+  shot('kind-ear', 'arab', 'بيت', recall, word: true, facet: learning.CardFacet.dictation, on: two);
+  shot('kind-missing', 'cyrl', 'к', recall, facet: learning.CardFacet.meaningToWrite, on: two);
   if (extra == null) return;
   shot('x-latin', 'latn-fr', 'b', recall);
   shot('x-han', 'hans', '人', copy);

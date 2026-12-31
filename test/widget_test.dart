@@ -20,7 +20,7 @@ void main() {
     final spiral = tester.getRect(find.byKey(const Key('spiral')));
     expect((spiral.center.dx - left.right).abs(), lessThan(2));
     expect((left.right - right.left).abs(), lessThan(1));
-    expect(pageTitle(tester), 'a letter');
+    expect(pageTitle(tester), 'copy a letter');
   });
 
   testWidgets('portrait: one page with the spiral on its left edge', (tester) async {
@@ -54,7 +54,7 @@ void main() {
 
     // Backwards too.
     await openTab(tester, 'practice');
-    expect(pageTitle(tester), 'a letter', reason: 'the open card names itself');
+    expect(pageTitle(tester), 'copy a letter', reason: 'the open card names itself');
   });
 
   testWidgets('portrait flip lands on the right page', (tester) async {

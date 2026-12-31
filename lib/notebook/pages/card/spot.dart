@@ -117,7 +117,7 @@ class WriteSpot extends StatelessWidget {
     final line = middle + (up - down) / 2 * style.fontSize!;
     final seed = stableSeed('spot-${t.scriptCode}-${t.glyph}');
     final left = size.width - whole;
-    final art = showArt && !mirrored && left > l * 1.3 ? wordArtFor(card) : null;
+    final art = showArt && left > l * 1.3 ? wordArtFor(card) : null;
     return Stack(
       clipBehavior: Clip.none,
       children: [
@@ -185,7 +185,13 @@ class WriteSpot extends StatelessWidget {
             child: const CustomPaint(painter: NotePainter(NotebookPalette.pencil)),
           ),
         if (art != null)
-          Positioned(left: whole + 6, top: l * 0.25, bottom: 0, right: 0, child: WordArt(art, alignment: Alignment.centerLeft)),
+          Positioned(
+            left: mirrored ? 0 : whole + 6,
+            right: mirrored ? whole + 6 : 0,
+            top: l * 0.25,
+            bottom: 0,
+            child: WordArt(art, alignment: mirrored ? Alignment.centerRight : Alignment.centerLeft),
+          ),
         // The slip slides in from the start of the clue, and is gone at once.
         if (covered)
           Positioned.fromRect(

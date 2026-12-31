@@ -58,7 +58,7 @@ No source was found that tested an ear or a mouth for these very meanings, and n
 
 ## D4. Where it stands
 
-In the spot of `CardLayout`: icon and clue on one swash; the verb goes. The sentence stands on the two lines above, until the check. With an Arabic movement hint each gets one line. A drawing takes `CardLayout.drawing`, or what is left of the spot. On the left page of a memory card the place of the letter holds the drawing or the icon, larger.
+In the spot of `CardLayout`: icon and clue on one swash; the verb goes. The sentence stands on the two lines above, until the check. With an Arabic movement hint each gets one line. A drawing takes `CardLayout.drawing`, or what is left of the spot. On the left page of a memory card the icon stands larger in the place of the letter. The spot is at least 5.5 rules wide (was 4), so that a name like "samekh" keeps its size.
 
 ## D5. Drawings
 
