@@ -34,7 +34,7 @@ Each group ships on its own and leaves the PWA working. Tasks marked **(owner)**
 - [ ] 2.10 Safe areas and status bar on iPad and phone sizes; rerun the touch-alignment tests
 
 ## 3. Native speech
-- [ ] 3.1 `lib/audio/speech_native.dart` on `flutter_tts`, selected by the conditional export; unit tests with a fake engine for speak, cancel, prefetch and status
+- [x] 3.1 `lib/audio/speech_native.dart` on `ios/Runner/SpeechChannel.swift` (iOS; Android has no channel yet), selected by the conditional export; unit tests with a fake engine for speak, cancel, prefetch and status
 - [ ] 3.2 Language check per locale; use only voices that work offline; silent "no voice" state where none exists
 - [ ] 3.3 Flush-and-cancel timing and auto-advance after speech match the web behaviour within the scheduler's tests
 - [ ] 3.4 **(owner)** On the iPad, listen to one word in each taught language and note any missing voice

@@ -50,7 +50,7 @@ Constraints that stay:
 - **Rule:** no third-party GPL, LGPL-with-static-linking or share-alike *code* enters the native binary. In particular no espeak-ng and no `piper1-gpl`. Every new package or data set gets a licence line in the notices before it merges.
 
 ### D4. Speech on native: system voices only
-`speech_native.dart` implements `SpeechService` on `flutter_tts` (AVSpeechSynthesizer on iOS, TextToSpeech on Android). `voiceStatus` reports "ready" when the system has a voice for the locale and "none" otherwise. `upgradeVoice` returns false. On Android only voices that do not need the network are used.
+`speech_native.dart` implements `SpeechService` on a small method channel of our own: `ios/Runner/SpeechChannel.swift` (AVSpeechSynthesizer) on iOS, TextToSpeech on Android later. `flutter_tts` 4.2.5 was looked at and not taken: it has no Swift package, so it would bring CocoaPods into the build, and its end and cancel events do not say which word they belong to. `voiceStatus` reports "ready" when the system has a voice for the locale and "none" otherwise. `upgradeVoice` returns false. On Android only voices that do not need the network are used.
 
 - *Why:* offline at once, nothing to download, nothing to license, and no network request, which keeps the privacy answers at "no data collected".
 - *Alternative rejected for now:* a bundled neural voice engine. Size, licences per voice, and the App Store licence rule (D3) all speak against it.

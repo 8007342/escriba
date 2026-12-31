@@ -11,7 +11,7 @@ library;
 import 'package:flutter/foundation.dart';
 
 /// Which local synthesis engine produced an utterance.
-enum SpeechBackend { piper, webSpeech, stub, none }
+enum SpeechBackend { piper, webSpeech, system, stub, none }
 
 /// Piper neural voice quality tier.
 enum VoiceTier {
