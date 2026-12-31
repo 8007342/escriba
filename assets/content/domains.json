@@ -13439,6 +13439,3356 @@
           }
         }
       ]
+    },
+    {
+      "id": "chemistry",
+      "kind": "generic",
+      "name": {
+        "en": "Chemistry",
+        "es": "Química",
+        "fr": "Chimie"
+      },
+      "words": [
+        {
+          "id": "chemistry.beaker",
+          "meanings": {
+            "en": "beaker",
+            "es": "vaso de precipitados",
+            "fr": "bécher"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "kaʾs mikhbariyya",
+              "text": "كأس مخبرية"
+            },
+            "he": {
+              "translit": "kos kimit",
+              "text": "כוס כימית"
+            },
+            "ja": {
+              "text": "ビーカー",
+              "kana": "ビーカー"
+            }
+          },
+          "letters": {
+            "ar": 10,
+            "he": 9,
+            "ja_kana": 4
+          }
+        },
+        {
+          "id": "chemistry.flask",
+          "meanings": {
+            "en": "flask",
+            "es": "matraz",
+            "fr": "fiole"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "dawraq",
+              "text": "دورق"
+            },
+            "he": {
+              "translit": "bakbuk ma'abada",
+              "text": "בקבוק מעבדה"
+            },
+            "ja": {
+              "text": "フラスコ",
+              "kana": "フラスコ"
+            }
+          },
+          "letters": {
+            "ar": 4,
+            "he": 11,
+            "ja_kana": 4
+          }
+        },
+        {
+          "id": "chemistry.acid",
+          "meanings": {
+            "en": "acid",
+            "es": "ácido",
+            "fr": "acide"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "ḥamḍ",
+              "text": "حمض"
+            },
+            "he": {
+              "translit": "chumtsa",
+              "text": "חומצה"
+            },
+            "ja": {
+              "text": "酸",
+              "kana": "さん"
+            }
+          },
+          "letters": {
+            "ar": 3,
+            "he": 5,
+            "ja_kana": 2
+          }
+        },
+        {
+          "id": "chemistry.salt",
+          "meanings": {
+            "en": "salt",
+            "es": "sal",
+            "fr": "sel"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "milḥ",
+              "text": "ملح"
+            },
+            "he": {
+              "translit": "melach",
+              "text": "מלח"
+            },
+            "ja": {
+              "text": "塩",
+              "kana": "しお"
+            }
+          },
+          "letters": {
+            "ar": 3,
+            "he": 3,
+            "ja_kana": 2
+          }
+        },
+        {
+          "id": "chemistry.gas",
+          "meanings": {
+            "en": "gas",
+            "es": "gas",
+            "fr": "gaz"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "ghāz",
+              "text": "غاز"
+            },
+            "he": {
+              "translit": "gaz",
+              "text": "גז"
+            },
+            "ja": {
+              "text": "気体",
+              "kana": "きたい"
+            }
+          },
+          "letters": {
+            "ar": 3,
+            "he": 2,
+            "ja_kana": 3
+          }
+        },
+        {
+          "id": "chemistry.liquid",
+          "meanings": {
+            "en": "liquid",
+            "es": "líquido",
+            "fr": "liquide"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "sāʾil",
+              "text": "سائل"
+            },
+            "he": {
+              "translit": "nozel",
+              "text": "נוזל"
+            },
+            "ja": {
+              "text": "液体",
+              "kana": "えきたい"
+            }
+          },
+          "letters": {
+            "ar": 4,
+            "he": 4,
+            "ja_kana": 4
+          }
+        },
+        {
+          "id": "chemistry.metal",
+          "meanings": {
+            "en": "metal",
+            "es": "metal",
+            "fr": "métal"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "maʿdin",
+              "text": "معدن"
+            },
+            "he": {
+              "translit": "matechet",
+              "text": "מתכת"
+            },
+            "ja": {
+              "text": "金属",
+              "kana": "きんぞく"
+            }
+          },
+          "letters": {
+            "ar": 4,
+            "he": 4,
+            "ja_kana": 4
+          }
+        },
+        {
+          "id": "chemistry.gold",
+          "meanings": {
+            "en": "gold",
+            "es": "oro",
+            "fr": "or"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "dhahab",
+              "text": "ذهب"
+            },
+            "he": {
+              "translit": "zahav",
+              "text": "זהב"
+            },
+            "ja": {
+              "text": "金",
+              "kana": "きん"
+            }
+          },
+          "letters": {
+            "ar": 3,
+            "he": 3,
+            "ja_kana": 2
+          }
+        },
+        {
+          "id": "chemistry.oxygen",
+          "meanings": {
+            "en": "oxygen",
+            "es": "oxígeno",
+            "fr": "oxygène"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "uksijīn",
+              "text": "أكسجين"
+            },
+            "he": {
+              "translit": "chamtsan",
+              "text": "חמצן"
+            },
+            "ja": {
+              "text": "酸素",
+              "kana": "さんそ"
+            }
+          },
+          "letters": {
+            "ar": 6,
+            "he": 4,
+            "ja_kana": 3
+          }
+        },
+        {
+          "id": "chemistry.reaction",
+          "meanings": {
+            "en": "reaction",
+            "es": "reacción",
+            "fr": "réaction"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "tafāʿul",
+              "text": "تفاعل"
+            },
+            "he": {
+              "translit": "tguva",
+              "text": "תגובה"
+            },
+            "ja": {
+              "text": "反応",
+              "kana": "はんのう"
+            }
+          },
+          "letters": {
+            "ar": 5,
+            "he": 5,
+            "ja_kana": 4
+          }
+        },
+        {
+          "id": "chemistry.molecule",
+          "meanings": {
+            "en": "molecule",
+            "es": "molécula",
+            "fr": "molécule"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "juzayʾ",
+              "text": "جزيء"
+            },
+            "he": {
+              "translit": "molekula",
+              "text": "מולקולה"
+            },
+            "ja": {
+              "text": "分子",
+              "kana": "ぶんし"
+            }
+          },
+          "letters": {
+            "ar": 4,
+            "he": 7,
+            "ja_kana": 3
+          }
+        },
+        {
+          "id": "chemistry.laboratory",
+          "meanings": {
+            "en": "laboratory",
+            "es": "laboratorio",
+            "fr": "laboratoire"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "mukhtabar",
+              "text": "مختبر"
+            },
+            "he": {
+              "translit": "ma'abada",
+              "text": "מעבדה"
+            },
+            "ja": {
+              "text": "実験室",
+              "kana": "じっけんしつ"
+            }
+          },
+          "letters": {
+            "ar": 5,
+            "he": 5,
+            "ja_kana": 6
+          }
+        }
+      ]
+    },
+    {
+      "id": "physics",
+      "kind": "generic",
+      "name": {
+        "en": "Physics",
+        "es": "Física",
+        "fr": "Physique"
+      },
+      "words": [
+        {
+          "id": "physics.light",
+          "meanings": {
+            "en": "light",
+            "es": "luz",
+            "fr": "lumière"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "ḍawʾ",
+              "text": "ضوء"
+            },
+            "he": {
+              "translit": "or",
+              "text": "אור"
+            },
+            "ja": {
+              "text": "光",
+              "kana": "ひかり"
+            }
+          },
+          "letters": {
+            "ar": 3,
+            "he": 3,
+            "ja_kana": 3
+          }
+        },
+        {
+          "id": "physics.sound",
+          "meanings": {
+            "en": "sound",
+            "es": "sonido",
+            "fr": "son"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "ṣawt",
+              "text": "صوت"
+            },
+            "he": {
+              "translit": "kol",
+              "text": "קול"
+            },
+            "ja": {
+              "text": "音",
+              "kana": "おと"
+            }
+          },
+          "letters": {
+            "ar": 3,
+            "he": 3,
+            "ja_kana": 2
+          }
+        },
+        {
+          "id": "physics.force",
+          "meanings": {
+            "en": "force",
+            "es": "fuerza",
+            "fr": "force"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "quwwa",
+              "text": "قوة"
+            },
+            "he": {
+              "translit": "ko'ach",
+              "text": "כוח"
+            },
+            "ja": {
+              "text": "力",
+              "kana": "ちから"
+            }
+          },
+          "letters": {
+            "ar": 3,
+            "he": 3,
+            "ja_kana": 3
+          }
+        },
+        {
+          "id": "physics.speed",
+          "meanings": {
+            "en": "speed",
+            "es": "velocidad",
+            "fr": "vitesse"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "surʿa",
+              "text": "سرعة"
+            },
+            "he": {
+              "translit": "mehirut",
+              "text": "מהירות"
+            },
+            "ja": {
+              "text": "速さ",
+              "kana": "はやさ"
+            }
+          },
+          "letters": {
+            "ar": 4,
+            "he": 6,
+            "ja_kana": 3
+          }
+        },
+        {
+          "id": "physics.heat",
+          "meanings": {
+            "en": "heat",
+            "es": "calor",
+            "fr": "chaleur"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "ḥarāra",
+              "text": "حرارة"
+            },
+            "he": {
+              "translit": "chom",
+              "text": "חום"
+            },
+            "ja": {
+              "text": "熱",
+              "kana": "ねつ"
+            }
+          },
+          "letters": {
+            "ar": 5,
+            "he": 3,
+            "ja_kana": 2
+          }
+        },
+        {
+          "id": "physics.energy",
+          "meanings": {
+            "en": "energy",
+            "es": "energía",
+            "fr": "énergie"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "ṭāqa",
+              "text": "طاقة"
+            },
+            "he": {
+              "translit": "energya",
+              "text": "אנרגיה"
+            },
+            "ja": {
+              "text": "エネルギー",
+              "kana": "エネルギー"
+            }
+          },
+          "letters": {
+            "ar": 4,
+            "he": 6,
+            "ja_kana": 5
+          }
+        },
+        {
+          "id": "physics.magnet",
+          "meanings": {
+            "en": "magnet",
+            "es": "imán",
+            "fr": "aimant"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "maghnāṭīs",
+              "text": "مغناطيس"
+            },
+            "he": {
+              "translit": "magnet",
+              "text": "מגנט"
+            },
+            "ja": {
+              "text": "磁石",
+              "kana": "じしゃく"
+            }
+          },
+          "letters": {
+            "ar": 7,
+            "he": 4,
+            "ja_kana": 4
+          }
+        },
+        {
+          "id": "physics.mirror",
+          "meanings": {
+            "en": "mirror",
+            "es": "espejo",
+            "fr": "miroir"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "mirʾāh",
+              "text": "مرآة"
+            },
+            "he": {
+              "translit": "mar'a",
+              "text": "מראה"
+            },
+            "ja": {
+              "text": "鏡",
+              "kana": "かがみ"
+            }
+          },
+          "letters": {
+            "ar": 4,
+            "he": 4,
+            "ja_kana": 3
+          }
+        },
+        {
+          "id": "physics.shadow",
+          "meanings": {
+            "en": "shadow",
+            "es": "sombra",
+            "fr": "ombre"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "ẓill",
+              "text": "ظل"
+            },
+            "he": {
+              "translit": "tsel",
+              "text": "צל"
+            },
+            "ja": {
+              "text": "影",
+              "kana": "かげ"
+            }
+          },
+          "letters": {
+            "ar": 2,
+            "he": 2,
+            "ja_kana": 2
+          }
+        },
+        {
+          "id": "physics.weight",
+          "meanings": {
+            "en": "weight",
+            "es": "peso",
+            "fr": "poids"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "wazn",
+              "text": "وزن"
+            },
+            "he": {
+              "translit": "mishkal",
+              "text": "משקל"
+            },
+            "ja": {
+              "text": "重さ",
+              "kana": "おもさ"
+            }
+          },
+          "letters": {
+            "ar": 3,
+            "he": 4,
+            "ja_kana": 3
+          }
+        },
+        {
+          "id": "physics.wave",
+          "meanings": {
+            "en": "wave",
+            "es": "onda",
+            "fr": "onde"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "mawja",
+              "text": "موجة"
+            },
+            "he": {
+              "translit": "gal",
+              "text": "גל"
+            },
+            "ja": {
+              "text": "波",
+              "kana": "なみ"
+            }
+          },
+          "letters": {
+            "ar": 4,
+            "he": 2,
+            "ja_kana": 2
+          }
+        },
+        {
+          "id": "physics.electricity",
+          "meanings": {
+            "en": "electricity",
+            "es": "electricidad",
+            "fr": "électricité"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "kahrabāʾ",
+              "text": "كهرباء"
+            },
+            "he": {
+              "translit": "chashmal",
+              "text": "חשמל"
+            },
+            "ja": {
+              "text": "電気",
+              "kana": "でんき"
+            }
+          },
+          "letters": {
+            "ar": 6,
+            "he": 4,
+            "ja_kana": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "biology",
+      "kind": "generic",
+      "name": {
+        "en": "Biology",
+        "es": "Biología",
+        "fr": "Biologie"
+      },
+      "words": [
+        {
+          "id": "biology.cell",
+          "meanings": {
+            "en": "cell",
+            "es": "célula",
+            "fr": "cellule"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "khaliyya",
+              "text": "خلية"
+            },
+            "he": {
+              "translit": "ta",
+              "text": "תא"
+            },
+            "ja": {
+              "text": "細胞",
+              "kana": "さいぼう"
+            }
+          },
+          "letters": {
+            "ar": 4,
+            "he": 2,
+            "ja_kana": 4
+          }
+        },
+        {
+          "id": "biology.seed",
+          "meanings": {
+            "en": "seed",
+            "es": "semilla",
+            "fr": "graine"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "bidhra",
+              "text": "بذرة"
+            },
+            "he": {
+              "translit": "zera",
+              "text": "זרע"
+            },
+            "ja": {
+              "text": "種",
+              "kana": "たね"
+            }
+          },
+          "letters": {
+            "ar": 4,
+            "he": 3,
+            "ja_kana": 2
+          }
+        },
+        {
+          "id": "biology.root",
+          "meanings": {
+            "en": "root",
+            "es": "raíz",
+            "fr": "racine"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "jidhr",
+              "text": "جذر"
+            },
+            "he": {
+              "translit": "shoresh",
+              "text": "שורש"
+            },
+            "ja": {
+              "text": "根",
+              "kana": "ね"
+            }
+          },
+          "letters": {
+            "ar": 3,
+            "he": 4,
+            "ja_kana": 1
+          }
+        },
+        {
+          "id": "biology.leaf",
+          "meanings": {
+            "en": "leaf",
+            "es": "hoja",
+            "fr": "feuille"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "waraqa",
+              "text": "ورقة"
+            },
+            "he": {
+              "translit": "ale",
+              "text": "עלה"
+            },
+            "ja": {
+              "text": "葉",
+              "kana": "は"
+            }
+          },
+          "letters": {
+            "ar": 4,
+            "he": 3,
+            "ja_kana": 1
+          }
+        },
+        {
+          "id": "biology.bone",
+          "meanings": {
+            "en": "bone",
+            "es": "hueso",
+            "fr": "os"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "ʿaẓm",
+              "text": "عظم"
+            },
+            "he": {
+              "translit": "etsem",
+              "text": "עצם"
+            },
+            "ja": {
+              "text": "骨",
+              "kana": "ほね"
+            }
+          },
+          "letters": {
+            "ar": 3,
+            "he": 3,
+            "ja_kana": 2
+          }
+        },
+        {
+          "id": "biology.blood",
+          "meanings": {
+            "en": "blood",
+            "es": "sangre",
+            "fr": "sang"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "dam",
+              "text": "دم"
+            },
+            "he": {
+              "translit": "dam",
+              "text": "דם"
+            },
+            "ja": {
+              "text": "血",
+              "kana": "ち"
+            }
+          },
+          "letters": {
+            "ar": 2,
+            "he": 2,
+            "ja_kana": 1
+          }
+        },
+        {
+          "id": "biology.brain",
+          "meanings": {
+            "en": "brain",
+            "es": "cerebro",
+            "fr": "cerveau"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "dimāgh",
+              "text": "دماغ"
+            },
+            "he": {
+              "translit": "mo'ach",
+              "text": "מוח"
+            },
+            "ja": {
+              "text": "脳",
+              "kana": "のう"
+            }
+          },
+          "letters": {
+            "ar": 4,
+            "he": 3,
+            "ja_kana": 2
+          }
+        },
+        {
+          "id": "biology.skin",
+          "meanings": {
+            "en": "skin",
+            "es": "piel",
+            "fr": "peau"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "jild",
+              "text": "جلد"
+            },
+            "he": {
+              "translit": "or",
+              "text": "עור"
+            },
+            "ja": {
+              "text": "皮膚",
+              "kana": "ひふ"
+            }
+          },
+          "letters": {
+            "ar": 3,
+            "he": 3,
+            "ja_kana": 2
+          }
+        },
+        {
+          "id": "biology.egg",
+          "meanings": {
+            "en": "egg",
+            "es": "huevo",
+            "fr": "œuf"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "bayḍa",
+              "text": "بيضة"
+            },
+            "he": {
+              "translit": "beitsa",
+              "text": "ביצה"
+            },
+            "ja": {
+              "text": "卵",
+              "kana": "たまご"
+            }
+          },
+          "letters": {
+            "ar": 4,
+            "he": 4,
+            "ja_kana": 3
+          }
+        },
+        {
+          "id": "biology.bacteria",
+          "meanings": {
+            "en": "bacteria",
+            "es": "bacteria",
+            "fr": "bactérie"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "baktīriyā",
+              "text": "بكتيريا"
+            },
+            "he": {
+              "translit": "chaidakim",
+              "text": "חיידקים"
+            },
+            "ja": {
+              "text": "細菌",
+              "kana": "さいきん"
+            }
+          },
+          "letters": {
+            "ar": 7,
+            "he": 7,
+            "ja_kana": 4
+          }
+        },
+        {
+          "id": "biology.species",
+          "meanings": {
+            "en": "species",
+            "es": "especie",
+            "fr": "espèce"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "nawʿ",
+              "text": "نوع"
+            },
+            "he": {
+              "translit": "min",
+              "text": "מין"
+            },
+            "ja": {
+              "text": "種",
+              "kana": "しゅ"
+            }
+          },
+          "letters": {
+            "ar": 3,
+            "he": 3,
+            "ja_kana": 2
+          }
+        },
+        {
+          "id": "biology.life",
+          "meanings": {
+            "en": "life",
+            "es": "vida",
+            "fr": "vie"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "ḥayāh",
+              "text": "حياة"
+            },
+            "he": {
+              "translit": "chayim",
+              "text": "חיים"
+            },
+            "ja": {
+              "text": "生命",
+              "kana": "せいめい"
+            }
+          },
+          "letters": {
+            "ar": 4,
+            "he": 4,
+            "ja_kana": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "countries",
+      "kind": "generic",
+      "name": {
+        "en": "Countries",
+        "es": "Países",
+        "fr": "Pays"
+      },
+      "words": [
+        {
+          "id": "countries.country",
+          "meanings": {
+            "en": "country",
+            "es": "país",
+            "fr": "pays"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "balad",
+              "text": "بلد"
+            },
+            "he": {
+              "translit": "erets",
+              "text": "ארץ"
+            },
+            "ja": {
+              "text": "国",
+              "kana": "くに"
+            }
+          },
+          "letters": {
+            "ar": 3,
+            "he": 3,
+            "ja_kana": 2
+          }
+        },
+        {
+          "id": "countries.capital_city",
+          "meanings": {
+            "en": "capital city",
+            "es": "capital",
+            "fr": "capitale"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "ʿāṣima",
+              "text": "عاصمة"
+            },
+            "he": {
+              "translit": "ir bira",
+              "text": "עיר בירה"
+            },
+            "ja": {
+              "text": "首都",
+              "kana": "しゅと"
+            }
+          },
+          "letters": {
+            "ar": 5,
+            "he": 8,
+            "ja_kana": 3
+          }
+        },
+        {
+          "id": "countries.flag",
+          "meanings": {
+            "en": "flag",
+            "es": "bandera",
+            "fr": "drapeau"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "ʿalam",
+              "text": "علم"
+            },
+            "he": {
+              "translit": "degel",
+              "text": "דגל"
+            },
+            "ja": {
+              "text": "国旗",
+              "kana": "こっき"
+            }
+          },
+          "letters": {
+            "ar": 3,
+            "he": 3,
+            "ja_kana": 3
+          }
+        },
+        {
+          "id": "countries.border",
+          "meanings": {
+            "en": "border",
+            "es": "frontera",
+            "fr": "frontière"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "ḥudūd",
+              "text": "حدود"
+            },
+            "he": {
+              "translit": "gvul",
+              "text": "גבול"
+            },
+            "ja": {
+              "text": "国境",
+              "kana": "こっきょう"
+            }
+          },
+          "letters": {
+            "ar": 4,
+            "he": 4,
+            "ja_kana": 5
+          }
+        },
+        {
+          "id": "countries.island",
+          "meanings": {
+            "en": "island",
+            "es": "isla",
+            "fr": "île"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "jazīra",
+              "text": "جزيرة"
+            },
+            "he": {
+              "translit": "i",
+              "text": "אי"
+            },
+            "ja": {
+              "text": "島",
+              "kana": "しま"
+            }
+          },
+          "letters": {
+            "ar": 5,
+            "he": 2,
+            "ja_kana": 2
+          }
+        },
+        {
+          "id": "countries.language",
+          "meanings": {
+            "en": "language",
+            "es": "idioma",
+            "fr": "langue"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "lugha",
+              "text": "لغة"
+            },
+            "he": {
+              "translit": "safa",
+              "text": "שפה"
+            },
+            "ja": {
+              "text": "言語",
+              "kana": "げんご"
+            }
+          },
+          "letters": {
+            "ar": 3,
+            "he": 3,
+            "ja_kana": 3
+          }
+        },
+        {
+          "id": "countries.map",
+          "meanings": {
+            "en": "map",
+            "es": "mapa",
+            "fr": "carte"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "kharīṭa",
+              "text": "خريطة"
+            },
+            "he": {
+              "translit": "mapa",
+              "text": "מפה"
+            },
+            "ja": {
+              "text": "地図",
+              "kana": "ちず"
+            }
+          },
+          "letters": {
+            "ar": 5,
+            "he": 3,
+            "ja_kana": 2
+          }
+        },
+        {
+          "id": "countries.passport",
+          "meanings": {
+            "en": "passport",
+            "es": "pasaporte",
+            "fr": "passeport"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "jawāz safar",
+              "text": "جواز سفر"
+            },
+            "he": {
+              "translit": "darkon",
+              "text": "דרכון"
+            },
+            "ja": {
+              "text": "パスポート",
+              "kana": "パスポート"
+            }
+          },
+          "letters": {
+            "ar": 8,
+            "he": 5,
+            "ja_kana": 5
+          }
+        },
+        {
+          "id": "countries.river",
+          "meanings": {
+            "en": "river",
+            "es": "río",
+            "fr": "fleuve"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "nahr",
+              "text": "نهر"
+            },
+            "he": {
+              "translit": "nahar",
+              "text": "נהר"
+            },
+            "ja": {
+              "text": "川",
+              "kana": "かわ"
+            }
+          },
+          "letters": {
+            "ar": 3,
+            "he": 3,
+            "ja_kana": 2
+          }
+        },
+        {
+          "id": "countries.king",
+          "meanings": {
+            "en": "king",
+            "es": "rey",
+            "fr": "roi"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "malik",
+              "text": "ملك"
+            },
+            "he": {
+              "translit": "melech",
+              "text": "מלך"
+            },
+            "ja": {
+              "text": "王",
+              "kana": "おう"
+            }
+          },
+          "letters": {
+            "ar": 3,
+            "he": 3,
+            "ja_kana": 2
+          }
+        },
+        {
+          "id": "countries.culture",
+          "meanings": {
+            "en": "culture",
+            "es": "cultura",
+            "fr": "culture"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "thaqāfa",
+              "text": "ثقافة"
+            },
+            "he": {
+              "translit": "tarbut",
+              "text": "תרבות"
+            },
+            "ja": {
+              "text": "文化",
+              "kana": "ぶんか"
+            }
+          },
+          "letters": {
+            "ar": 5,
+            "he": 5,
+            "ja_kana": 3
+          }
+        },
+        {
+          "id": "countries.world",
+          "meanings": {
+            "en": "world",
+            "es": "mundo",
+            "fr": "monde"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "ʿālam",
+              "text": "عالم"
+            },
+            "he": {
+              "translit": "olam",
+              "text": "עולם"
+            },
+            "ja": {
+              "text": "世界",
+              "kana": "せかい"
+            }
+          },
+          "letters": {
+            "ar": 4,
+            "he": 4,
+            "ja_kana": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "business",
+      "kind": "generic",
+      "name": {
+        "en": "Business",
+        "es": "Negocios",
+        "fr": "Affaires"
+      },
+      "words": [
+        {
+          "id": "business.meeting",
+          "meanings": {
+            "en": "meeting",
+            "es": "reunión",
+            "fr": "réunion"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "ijtimāʿ",
+              "text": "اجتماع"
+            },
+            "he": {
+              "translit": "pgisha",
+              "text": "פגישה"
+            },
+            "ja": {
+              "text": "会議",
+              "kana": "かいぎ"
+            }
+          },
+          "letters": {
+            "ar": 6,
+            "he": 5,
+            "ja_kana": 3
+          }
+        },
+        {
+          "id": "business.client",
+          "meanings": {
+            "en": "client",
+            "es": "cliente",
+            "fr": "client"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "ʿamīl",
+              "text": "عميل"
+            },
+            "he": {
+              "translit": "lako'ach",
+              "text": "לקוח"
+            },
+            "ja": {
+              "text": "取引先",
+              "kana": "とりひきさき"
+            }
+          },
+          "letters": {
+            "ar": 4,
+            "he": 4,
+            "ja_kana": 6
+          }
+        },
+        {
+          "id": "business.contract",
+          "meanings": {
+            "en": "contract",
+            "es": "contrato",
+            "fr": "contrat"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "ʿaqd",
+              "text": "عقد"
+            },
+            "he": {
+              "translit": "choze",
+              "text": "חוזה"
+            },
+            "ja": {
+              "text": "契約",
+              "kana": "けいやく"
+            }
+          },
+          "letters": {
+            "ar": 3,
+            "he": 4,
+            "ja_kana": 4
+          }
+        },
+        {
+          "id": "business.price",
+          "meanings": {
+            "en": "price",
+            "es": "precio",
+            "fr": "prix"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "siʿr",
+              "text": "سعر"
+            },
+            "he": {
+              "translit": "mechir",
+              "text": "מחיר"
+            },
+            "ja": {
+              "text": "価格",
+              "kana": "かかく"
+            }
+          },
+          "letters": {
+            "ar": 3,
+            "he": 4,
+            "ja_kana": 3
+          }
+        },
+        {
+          "id": "business.offer",
+          "meanings": {
+            "en": "offer",
+            "es": "oferta",
+            "fr": "offre"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "ʿarḍ",
+              "text": "عرض"
+            },
+            "he": {
+              "translit": "hatsa'a",
+              "text": "הצעה"
+            },
+            "ja": {
+              "text": "提案",
+              "kana": "ていあん"
+            }
+          },
+          "letters": {
+            "ar": 3,
+            "he": 4,
+            "ja_kana": 4
+          }
+        },
+        {
+          "id": "business.report",
+          "meanings": {
+            "en": "report",
+            "es": "informe",
+            "fr": "rapport"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "taqrīr",
+              "text": "تقرير"
+            },
+            "he": {
+              "translit": "doch",
+              "text": "דוח"
+            },
+            "ja": {
+              "text": "報告書",
+              "kana": "ほうこくしょ"
+            }
+          },
+          "letters": {
+            "ar": 5,
+            "he": 3,
+            "ja_kana": 6
+          }
+        },
+        {
+          "id": "business.team",
+          "meanings": {
+            "en": "team",
+            "es": "equipo",
+            "fr": "équipe"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "farīq",
+              "text": "فريق"
+            },
+            "he": {
+              "translit": "tsevet",
+              "text": "צוות"
+            },
+            "ja": {
+              "text": "チーム",
+              "kana": "チーム"
+            }
+          },
+          "letters": {
+            "ar": 4,
+            "he": 4,
+            "ja_kana": 3
+          }
+        },
+        {
+          "id": "business.deadline",
+          "meanings": {
+            "en": "deadline",
+            "es": "plazo",
+            "fr": "délai"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "mawʿid nihāʾī",
+              "text": "موعد نهائي"
+            },
+            "he": {
+              "translit": "mo'ed acharon",
+              "text": "מועד אחרון"
+            },
+            "ja": {
+              "text": "締め切り",
+              "kana": "しめきり"
+            }
+          },
+          "letters": {
+            "ar": 10,
+            "he": 10,
+            "ja_kana": 4
+          }
+        },
+        {
+          "id": "business.invoice",
+          "meanings": {
+            "en": "invoice",
+            "es": "factura",
+            "fr": "facture"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "fātūra",
+              "text": "فاتورة"
+            },
+            "he": {
+              "translit": "cheshbonit",
+              "text": "חשבונית"
+            },
+            "ja": {
+              "text": "請求書",
+              "kana": "せいきゅうしょ"
+            }
+          },
+          "letters": {
+            "ar": 6,
+            "he": 7,
+            "ja_kana": 7
+          }
+        },
+        {
+          "id": "business.project",
+          "meanings": {
+            "en": "project",
+            "es": "proyecto",
+            "fr": "projet"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "mashrūʿ",
+              "text": "مشروع"
+            },
+            "he": {
+              "translit": "proyekt",
+              "text": "פרויקט"
+            },
+            "ja": {
+              "text": "プロジェクト",
+              "kana": "プロジェクト"
+            }
+          },
+          "letters": {
+            "ar": 5,
+            "he": 6,
+            "ja_kana": 6
+          }
+        },
+        {
+          "id": "business.agreement",
+          "meanings": {
+            "en": "agreement",
+            "es": "acuerdo",
+            "fr": "accord"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "ittifāq",
+              "text": "اتفاق"
+            },
+            "he": {
+              "translit": "heskem",
+              "text": "הסכם"
+            },
+            "ja": {
+              "text": "合意",
+              "kana": "ごうい"
+            }
+          },
+          "letters": {
+            "ar": 5,
+            "he": 4,
+            "ja_kana": 3
+          }
+        },
+        {
+          "id": "business.company",
+          "meanings": {
+            "en": "company",
+            "es": "empresa",
+            "fr": "entreprise"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "sharika",
+              "text": "شركة"
+            },
+            "he": {
+              "translit": "chevra",
+              "text": "חברה"
+            },
+            "ja": {
+              "text": "会社",
+              "kana": "かいしゃ"
+            }
+          },
+          "letters": {
+            "ar": 4,
+            "he": 4,
+            "ja_kana": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "technology",
+      "kind": "generic",
+      "name": {
+        "en": "Technology",
+        "es": "Tecnología",
+        "fr": "Technologie"
+      },
+      "words": [
+        {
+          "id": "technology.computer",
+          "meanings": {
+            "en": "computer",
+            "es": "computadora",
+            "fr": "ordinateur"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "ḥāsūb",
+              "text": "حاسوب"
+            },
+            "he": {
+              "translit": "machshev",
+              "text": "מחשב"
+            },
+            "ja": {
+              "text": "パソコン",
+              "kana": "パソコン"
+            }
+          },
+          "letters": {
+            "ar": 5,
+            "he": 4,
+            "ja_kana": 4
+          }
+        },
+        {
+          "id": "technology.screen",
+          "meanings": {
+            "en": "screen",
+            "es": "pantalla",
+            "fr": "écran"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "shāsha",
+              "text": "شاشة"
+            },
+            "he": {
+              "translit": "masach",
+              "text": "מסך"
+            },
+            "ja": {
+              "text": "画面",
+              "kana": "がめん"
+            }
+          },
+          "letters": {
+            "ar": 4,
+            "he": 3,
+            "ja_kana": 3
+          }
+        },
+        {
+          "id": "technology.keyboard",
+          "meanings": {
+            "en": "keyboard",
+            "es": "teclado",
+            "fr": "clavier"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "lawḥat mafātīḥ",
+              "text": "لوحة مفاتيح"
+            },
+            "he": {
+              "translit": "mikledet",
+              "text": "מקלדת"
+            },
+            "ja": {
+              "text": "キーボード",
+              "kana": "キーボード"
+            }
+          },
+          "letters": {
+            "ar": 11,
+            "he": 5,
+            "ja_kana": 5
+          }
+        },
+        {
+          "id": "technology.password",
+          "meanings": {
+            "en": "password",
+            "es": "contraseña",
+            "fr": "mot de passe"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "kalimat murūr",
+              "text": "كلمة مرور"
+            },
+            "he": {
+              "translit": "sisma",
+              "text": "סיסמה"
+            },
+            "ja": {
+              "text": "パスワード",
+              "kana": "パスワード"
+            }
+          },
+          "letters": {
+            "ar": 9,
+            "he": 5,
+            "ja_kana": 5
+          }
+        },
+        {
+          "id": "technology.battery",
+          "meanings": {
+            "en": "battery",
+            "es": "batería",
+            "fr": "batterie"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "baṭṭāriyya",
+              "text": "بطارية"
+            },
+            "he": {
+              "translit": "solela",
+              "text": "סוללה"
+            },
+            "ja": {
+              "text": "電池",
+              "kana": "でんち"
+            }
+          },
+          "letters": {
+            "ar": 6,
+            "he": 5,
+            "ja_kana": 3
+          }
+        },
+        {
+          "id": "technology.cable",
+          "meanings": {
+            "en": "cable",
+            "es": "cable",
+            "fr": "câble"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "silk",
+              "text": "سلك"
+            },
+            "he": {
+              "translit": "kevel",
+              "text": "כבל"
+            },
+            "ja": {
+              "text": "ケーブル",
+              "kana": "ケーブル"
+            }
+          },
+          "letters": {
+            "ar": 3,
+            "he": 3,
+            "ja_kana": 4
+          }
+        },
+        {
+          "id": "technology.message",
+          "meanings": {
+            "en": "message",
+            "es": "mensaje",
+            "fr": "message"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "risāla",
+              "text": "رسالة"
+            },
+            "he": {
+              "translit": "hoda'a",
+              "text": "הודעה"
+            },
+            "ja": {
+              "text": "メッセージ",
+              "kana": "メッセージ"
+            }
+          },
+          "letters": {
+            "ar": 5,
+            "he": 5,
+            "ja_kana": 5
+          }
+        },
+        {
+          "id": "technology.robot",
+          "meanings": {
+            "en": "robot",
+            "es": "robot",
+            "fr": "robot"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "rūbūt",
+              "text": "روبوت"
+            },
+            "he": {
+              "translit": "robot",
+              "text": "רובוט"
+            },
+            "ja": {
+              "text": "ロボット",
+              "kana": "ロボット"
+            }
+          },
+          "letters": {
+            "ar": 5,
+            "he": 5,
+            "ja_kana": 4
+          }
+        },
+        {
+          "id": "technology.network",
+          "meanings": {
+            "en": "network",
+            "es": "red",
+            "fr": "réseau"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "shabaka",
+              "text": "شبكة"
+            },
+            "he": {
+              "translit": "reshet",
+              "text": "רשת"
+            },
+            "ja": {
+              "text": "ネットワーク",
+              "kana": "ネットワーク"
+            }
+          },
+          "letters": {
+            "ar": 4,
+            "he": 3,
+            "ja_kana": 6
+          }
+        },
+        {
+          "id": "technology.file",
+          "meanings": {
+            "en": "file",
+            "es": "archivo",
+            "fr": "fichier"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "milaff",
+              "text": "ملف"
+            },
+            "he": {
+              "translit": "kovets",
+              "text": "קובץ"
+            },
+            "ja": {
+              "text": "ファイル",
+              "kana": "ファイル"
+            }
+          },
+          "letters": {
+            "ar": 3,
+            "he": 4,
+            "ja_kana": 4
+          }
+        },
+        {
+          "id": "technology.button",
+          "meanings": {
+            "en": "button",
+            "es": "botón",
+            "fr": "bouton"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "zirr",
+              "text": "زر"
+            },
+            "he": {
+              "translit": "kaftor",
+              "text": "כפתור"
+            },
+            "ja": {
+              "text": "ボタン",
+              "kana": "ボタン"
+            }
+          },
+          "letters": {
+            "ar": 2,
+            "he": 5,
+            "ja_kana": 3
+          }
+        },
+        {
+          "id": "technology.camera",
+          "meanings": {
+            "en": "camera",
+            "es": "cámara",
+            "fr": "appareil photo"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "kāmīrā",
+              "text": "كاميرا"
+            },
+            "he": {
+              "translit": "matslema",
+              "text": "מצלמה"
+            },
+            "ja": {
+              "text": "カメラ",
+              "kana": "カメラ"
+            }
+          },
+          "letters": {
+            "ar": 6,
+            "he": 5,
+            "ja_kana": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "money_shopping",
+      "kind": "generic",
+      "name": {
+        "en": "Money & shopping",
+        "es": "Dinero y compras",
+        "fr": "Argent et achats"
+      },
+      "words": [
+        {
+          "id": "money_shopping.money",
+          "meanings": {
+            "en": "money",
+            "es": "dinero",
+            "fr": "argent"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "māl",
+              "text": "مال"
+            },
+            "he": {
+              "translit": "kesef",
+              "text": "כסף"
+            },
+            "ja": {
+              "text": "お金",
+              "kana": "おかね"
+            }
+          },
+          "letters": {
+            "ar": 3,
+            "he": 3,
+            "ja_kana": 3
+          }
+        },
+        {
+          "id": "money_shopping.coin",
+          "meanings": {
+            "en": "coin",
+            "es": "moneda",
+            "fr": "pièce"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "ʿumla",
+              "text": "عملة"
+            },
+            "he": {
+              "translit": "matbe'a",
+              "text": "מטבע"
+            },
+            "ja": {
+              "text": "硬貨",
+              "kana": "こうか"
+            }
+          },
+          "letters": {
+            "ar": 4,
+            "he": 4,
+            "ja_kana": 3
+          }
+        },
+        {
+          "id": "money_shopping.shop",
+          "meanings": {
+            "en": "shop",
+            "es": "tienda",
+            "fr": "magasin"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "matjar",
+              "text": "متجر"
+            },
+            "he": {
+              "translit": "chanut",
+              "text": "חנות"
+            },
+            "ja": {
+              "text": "店",
+              "kana": "みせ"
+            }
+          },
+          "letters": {
+            "ar": 4,
+            "he": 4,
+            "ja_kana": 2
+          }
+        },
+        {
+          "id": "money_shopping.market",
+          "meanings": {
+            "en": "market",
+            "es": "mercado",
+            "fr": "marché"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "sūq",
+              "text": "سوق"
+            },
+            "he": {
+              "translit": "shuk",
+              "text": "שוק"
+            },
+            "ja": {
+              "text": "市場",
+              "kana": "いちば"
+            }
+          },
+          "letters": {
+            "ar": 3,
+            "he": 3,
+            "ja_kana": 3
+          }
+        },
+        {
+          "id": "money_shopping.bag",
+          "meanings": {
+            "en": "bag",
+            "es": "bolsa",
+            "fr": "sac"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "kīs",
+              "text": "كيس"
+            },
+            "he": {
+              "translit": "sakit",
+              "text": "שקית"
+            },
+            "ja": {
+              "text": "袋",
+              "kana": "ふくろ"
+            }
+          },
+          "letters": {
+            "ar": 3,
+            "he": 4,
+            "ja_kana": 3
+          }
+        },
+        {
+          "id": "money_shopping.receipt",
+          "meanings": {
+            "en": "receipt",
+            "es": "recibo",
+            "fr": "reçu"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "īṣāl",
+              "text": "إيصال"
+            },
+            "he": {
+              "translit": "kabala",
+              "text": "קבלה"
+            },
+            "ja": {
+              "text": "レシート",
+              "kana": "レシート"
+            }
+          },
+          "letters": {
+            "ar": 5,
+            "he": 4,
+            "ja_kana": 4
+          }
+        },
+        {
+          "id": "money_shopping.discount",
+          "meanings": {
+            "en": "discount",
+            "es": "descuento",
+            "fr": "remise"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "khaṣm",
+              "text": "خصم"
+            },
+            "he": {
+              "translit": "hanacha",
+              "text": "הנחה"
+            },
+            "ja": {
+              "text": "割引",
+              "kana": "わりびき"
+            }
+          },
+          "letters": {
+            "ar": 3,
+            "he": 4,
+            "ja_kana": 4
+          }
+        },
+        {
+          "id": "money_shopping.customer",
+          "meanings": {
+            "en": "customer",
+            "es": "cliente",
+            "fr": "client"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "zabūn",
+              "text": "زبون"
+            },
+            "he": {
+              "translit": "kone",
+              "text": "קונה"
+            },
+            "ja": {
+              "text": "お客さん",
+              "kana": "おきゃくさん"
+            }
+          },
+          "letters": {
+            "ar": 4,
+            "he": 4,
+            "ja_kana": 6
+          }
+        },
+        {
+          "id": "money_shopping.wallet",
+          "meanings": {
+            "en": "wallet",
+            "es": "cartera",
+            "fr": "portefeuille"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "miḥfaẓa",
+              "text": "محفظة"
+            },
+            "he": {
+              "translit": "arnak",
+              "text": "ארנק"
+            },
+            "ja": {
+              "text": "財布",
+              "kana": "さいふ"
+            }
+          },
+          "letters": {
+            "ar": 5,
+            "he": 4,
+            "ja_kana": 3
+          }
+        },
+        {
+          "id": "money_shopping.gift",
+          "meanings": {
+            "en": "gift",
+            "es": "regalo",
+            "fr": "cadeau"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "hadiyya",
+              "text": "هدية"
+            },
+            "he": {
+              "translit": "matana",
+              "text": "מתנה"
+            },
+            "ja": {
+              "text": "プレゼント",
+              "kana": "プレゼント"
+            }
+          },
+          "letters": {
+            "ar": 4,
+            "he": 4,
+            "ja_kana": 5
+          }
+        },
+        {
+          "id": "money_shopping.cheap",
+          "meanings": {
+            "en": "cheap",
+            "es": "barato",
+            "fr": "bon marché"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "rakhīṣ",
+              "text": "رخيص"
+            },
+            "he": {
+              "translit": "zol",
+              "text": "זול"
+            },
+            "ja": {
+              "text": "安い",
+              "kana": "やすい"
+            }
+          },
+          "letters": {
+            "ar": 4,
+            "he": 3,
+            "ja_kana": 3
+          }
+        },
+        {
+          "id": "money_shopping.expensive",
+          "meanings": {
+            "en": "expensive",
+            "es": "caro",
+            "fr": "cher"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "ghālin",
+              "text": "غال"
+            },
+            "he": {
+              "translit": "yakar",
+              "text": "יקר"
+            },
+            "ja": {
+              "text": "高い",
+              "kana": "たかい"
+            }
+          },
+          "letters": {
+            "ar": 3,
+            "he": 3,
+            "ja_kana": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "art_books",
+      "kind": "generic",
+      "name": {
+        "en": "Art & books",
+        "es": "Arte y libros",
+        "fr": "Art et livres"
+      },
+      "words": [
+        {
+          "id": "art_books.book",
+          "meanings": {
+            "en": "book",
+            "es": "libro",
+            "fr": "livre"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "kitāb",
+              "text": "كتاب"
+            },
+            "he": {
+              "translit": "sefer",
+              "text": "ספר"
+            },
+            "ja": {
+              "text": "本",
+              "kana": "ほん"
+            }
+          },
+          "letters": {
+            "ar": 4,
+            "he": 3,
+            "ja_kana": 2
+          }
+        },
+        {
+          "id": "art_books.story",
+          "meanings": {
+            "en": "story",
+            "es": "cuento",
+            "fr": "histoire"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "qiṣṣa",
+              "text": "قصة"
+            },
+            "he": {
+              "translit": "sipur",
+              "text": "סיפור"
+            },
+            "ja": {
+              "text": "物語",
+              "kana": "ものがたり"
+            }
+          },
+          "letters": {
+            "ar": 3,
+            "he": 5,
+            "ja_kana": 5
+          }
+        },
+        {
+          "id": "art_books.poem",
+          "meanings": {
+            "en": "poem",
+            "es": "poema",
+            "fr": "poème"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "qaṣīda",
+              "text": "قصيدة"
+            },
+            "he": {
+              "translit": "shir",
+              "text": "שיר"
+            },
+            "ja": {
+              "text": "詩",
+              "kana": "し"
+            }
+          },
+          "letters": {
+            "ar": 5,
+            "he": 3,
+            "ja_kana": 1
+          }
+        },
+        {
+          "id": "art_books.painting",
+          "meanings": {
+            "en": "painting",
+            "es": "cuadro",
+            "fr": "tableau"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "lawḥa",
+              "text": "لوحة"
+            },
+            "he": {
+              "translit": "tsiyur",
+              "text": "ציור"
+            },
+            "ja": {
+              "text": "絵",
+              "kana": "え"
+            }
+          },
+          "letters": {
+            "ar": 4,
+            "he": 4,
+            "ja_kana": 1
+          }
+        },
+        {
+          "id": "art_books.colour",
+          "meanings": {
+            "en": "colour",
+            "es": "color",
+            "fr": "couleur"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "lawn",
+              "text": "لون"
+            },
+            "he": {
+              "translit": "tseva",
+              "text": "צבע"
+            },
+            "ja": {
+              "text": "色",
+              "kana": "いろ"
+            }
+          },
+          "letters": {
+            "ar": 3,
+            "he": 3,
+            "ja_kana": 2
+          }
+        },
+        {
+          "id": "art_books.brush",
+          "meanings": {
+            "en": "brush",
+            "es": "pincel",
+            "fr": "pinceau"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "furshāh",
+              "text": "فرشاة"
+            },
+            "he": {
+              "translit": "michchol",
+              "text": "מכחול"
+            },
+            "ja": {
+              "text": "筆",
+              "kana": "ふで"
+            }
+          },
+          "letters": {
+            "ar": 5,
+            "he": 5,
+            "ja_kana": 2
+          }
+        },
+        {
+          "id": "art_books.page",
+          "meanings": {
+            "en": "page",
+            "es": "página",
+            "fr": "page"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "ṣafḥa",
+              "text": "صفحة"
+            },
+            "he": {
+              "translit": "amud",
+              "text": "עמוד"
+            },
+            "ja": {
+              "text": "ページ",
+              "kana": "ページ"
+            }
+          },
+          "letters": {
+            "ar": 4,
+            "he": 4,
+            "ja_kana": 3
+          }
+        },
+        {
+          "id": "art_books.letter_written_message",
+          "meanings": {
+            "en": "letter (written message)",
+            "es": "carta",
+            "fr": "lettre"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "risāla",
+              "text": "رسالة"
+            },
+            "he": {
+              "translit": "michtav",
+              "text": "מכתב"
+            },
+            "ja": {
+              "text": "手紙",
+              "kana": "てがみ"
+            }
+          },
+          "letters": {
+            "ar": 5,
+            "he": 4,
+            "ja_kana": 3
+          }
+        },
+        {
+          "id": "art_books.museum",
+          "meanings": {
+            "en": "museum",
+            "es": "museo",
+            "fr": "musée"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "matḥaf",
+              "text": "متحف"
+            },
+            "he": {
+              "translit": "muze'on",
+              "text": "מוזיאון"
+            },
+            "ja": {
+              "text": "美術館",
+              "kana": "びじゅつかん"
+            }
+          },
+          "letters": {
+            "ar": 4,
+            "he": 7,
+            "ja_kana": 6
+          }
+        },
+        {
+          "id": "art_books.theatre",
+          "meanings": {
+            "en": "theatre",
+            "es": "teatro",
+            "fr": "théâtre"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "masraḥ",
+              "text": "مسرح"
+            },
+            "he": {
+              "translit": "te'atron",
+              "text": "תיאטרון"
+            },
+            "ja": {
+              "text": "劇場",
+              "kana": "げきじょう"
+            }
+          },
+          "letters": {
+            "ar": 4,
+            "he": 7,
+            "ja_kana": 5
+          }
+        },
+        {
+          "id": "art_books.song",
+          "meanings": {
+            "en": "song",
+            "es": "canción",
+            "fr": "chanson"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "ughniya",
+              "text": "أغنية"
+            },
+            "he": {
+              "translit": "shir",
+              "text": "שיר"
+            },
+            "ja": {
+              "text": "歌",
+              "kana": "うた"
+            }
+          },
+          "letters": {
+            "ar": 5,
+            "he": 3,
+            "ja_kana": 2
+          }
+        },
+        {
+          "id": "art_books.library",
+          "meanings": {
+            "en": "library",
+            "es": "biblioteca",
+            "fr": "bibliothèque"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "maktaba",
+              "text": "مكتبة"
+            },
+            "he": {
+              "translit": "sifriya",
+              "text": "ספרייה"
+            },
+            "ja": {
+              "text": "図書館",
+              "kana": "としょかん"
+            }
+          },
+          "letters": {
+            "ar": 5,
+            "he": 6,
+            "ja_kana": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "holidays",
+      "kind": "generic",
+      "name": {
+        "en": "Celebrations",
+        "es": "Fiestas",
+        "fr": "Fêtes"
+      },
+      "words": [
+        {
+          "id": "holidays.birthday",
+          "meanings": {
+            "en": "birthday",
+            "es": "cumpleaños",
+            "fr": "anniversaire"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "ʿīd mīlād",
+              "text": "عيد ميلاد"
+            },
+            "he": {
+              "translit": "yom huledet",
+              "text": "יום הולדת"
+            },
+            "ja": {
+              "text": "誕生日",
+              "kana": "たんじょうび"
+            }
+          },
+          "letters": {
+            "ar": 9,
+            "he": 9,
+            "ja_kana": 6
+          }
+        },
+        {
+          "id": "holidays.party",
+          "meanings": {
+            "en": "party",
+            "es": "fiesta",
+            "fr": "fête"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "ḥafla",
+              "text": "حفلة"
+            },
+            "he": {
+              "translit": "mesiba",
+              "text": "מסיבה"
+            },
+            "ja": {
+              "text": "パーティー",
+              "kana": "パーティー"
+            }
+          },
+          "letters": {
+            "ar": 4,
+            "he": 5,
+            "ja_kana": 5
+          }
+        },
+        {
+          "id": "holidays.cake",
+          "meanings": {
+            "en": "cake",
+            "es": "pastel",
+            "fr": "gâteau"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "kaʿka",
+              "text": "كعكة"
+            },
+            "he": {
+              "translit": "uga",
+              "text": "עוגה"
+            },
+            "ja": {
+              "text": "ケーキ",
+              "kana": "ケーキ"
+            }
+          },
+          "letters": {
+            "ar": 4,
+            "he": 4,
+            "ja_kana": 3
+          }
+        },
+        {
+          "id": "holidays.candle",
+          "meanings": {
+            "en": "candle",
+            "es": "vela",
+            "fr": "bougie"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "shamʿa",
+              "text": "شمعة"
+            },
+            "he": {
+              "translit": "ner",
+              "text": "נר"
+            },
+            "ja": {
+              "text": "ろうそく",
+              "kana": "ろうそく"
+            }
+          },
+          "letters": {
+            "ar": 4,
+            "he": 2,
+            "ja_kana": 4
+          }
+        },
+        {
+          "id": "holidays.gift",
+          "meanings": {
+            "en": "gift",
+            "es": "regalo",
+            "fr": "cadeau"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "hadiyya",
+              "text": "هدية"
+            },
+            "he": {
+              "translit": "matana",
+              "text": "מתנה"
+            },
+            "ja": {
+              "text": "プレゼント",
+              "kana": "プレゼント"
+            }
+          },
+          "letters": {
+            "ar": 4,
+            "he": 4,
+            "ja_kana": 5
+          }
+        },
+        {
+          "id": "holidays.dance",
+          "meanings": {
+            "en": "dance",
+            "es": "baile",
+            "fr": "danse"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "raqṣ",
+              "text": "رقص"
+            },
+            "he": {
+              "translit": "rikud",
+              "text": "ריקוד"
+            },
+            "ja": {
+              "text": "踊り",
+              "kana": "おどり"
+            }
+          },
+          "letters": {
+            "ar": 3,
+            "he": 5,
+            "ja_kana": 3
+          }
+        },
+        {
+          "id": "holidays.fireworks",
+          "meanings": {
+            "en": "fireworks",
+            "es": "fuegos artificiales",
+            "fr": "feu d'artifice"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "alʿāb nāriyya",
+              "text": "ألعاب نارية"
+            },
+            "he": {
+              "translit": "zikukim",
+              "text": "זיקוקים"
+            },
+            "ja": {
+              "text": "花火",
+              "kana": "はなび"
+            }
+          },
+          "letters": {
+            "ar": 11,
+            "he": 7,
+            "ja_kana": 3
+          }
+        },
+        {
+          "id": "holidays.lantern",
+          "meanings": {
+            "en": "lantern",
+            "es": "farol",
+            "fr": "lanterne"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "fānūs",
+              "text": "فانوس"
+            },
+            "he": {
+              "translit": "panas",
+              "text": "פנס"
+            },
+            "ja": {
+              "text": "ちょうちん",
+              "kana": "ちょうちん"
+            }
+          },
+          "letters": {
+            "ar": 5,
+            "he": 3,
+            "ja_kana": 5
+          }
+        },
+        {
+          "id": "holidays.guest",
+          "meanings": {
+            "en": "guest",
+            "es": "invitado",
+            "fr": "invité"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "ḍayf",
+              "text": "ضيف"
+            },
+            "he": {
+              "translit": "ore'ach",
+              "text": "אורח"
+            },
+            "ja": {
+              "text": "お客さん",
+              "kana": "おきゃくさん"
+            }
+          },
+          "letters": {
+            "ar": 3,
+            "he": 4,
+            "ja_kana": 6
+          }
+        },
+        {
+          "id": "holidays.family",
+          "meanings": {
+            "en": "family",
+            "es": "familia",
+            "fr": "famille"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "ʿāʾila",
+              "text": "عائلة"
+            },
+            "he": {
+              "translit": "mishpacha",
+              "text": "משפחה"
+            },
+            "ja": {
+              "text": "家族",
+              "kana": "かぞく"
+            }
+          },
+          "letters": {
+            "ar": 5,
+            "he": 5,
+            "ja_kana": 3
+          }
+        },
+        {
+          "id": "holidays.new_year",
+          "meanings": {
+            "en": "new year",
+            "es": "año nuevo",
+            "fr": "nouvel an"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "raʾs as-sana",
+              "text": "رأس السنة"
+            },
+            "he": {
+              "translit": "shana chadasha",
+              "text": "שנה חדשה"
+            },
+            "ja": {
+              "text": "正月",
+              "kana": "しょうがつ"
+            }
+          },
+          "letters": {
+            "ar": 9,
+            "he": 8,
+            "ja_kana": 5
+          }
+        },
+        {
+          "id": "holidays.wish",
+          "meanings": {
+            "en": "wish",
+            "es": "deseo",
+            "fr": "vœu"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "umniya",
+              "text": "أمنية"
+            },
+            "he": {
+              "translit": "mish'ala",
+              "text": "משאלה"
+            },
+            "ja": {
+              "text": "願い",
+              "kana": "ねがい"
+            }
+          },
+          "letters": {
+            "ar": 5,
+            "he": 5,
+            "ja_kana": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "sea",
+      "kind": "generic",
+      "name": {
+        "en": "The sea",
+        "es": "El mar",
+        "fr": "La mer"
+      },
+      "words": [
+        {
+          "id": "sea.sea",
+          "meanings": {
+            "en": "sea",
+            "es": "mar",
+            "fr": "mer"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "baḥr",
+              "text": "بحر"
+            },
+            "he": {
+              "translit": "yam",
+              "text": "ים"
+            },
+            "ja": {
+              "text": "海",
+              "kana": "うみ"
+            }
+          },
+          "letters": {
+            "ar": 3,
+            "he": 2,
+            "ja_kana": 2
+          }
+        },
+        {
+          "id": "sea.wave",
+          "meanings": {
+            "en": "wave",
+            "es": "ola",
+            "fr": "vague"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "mawja",
+              "text": "موجة"
+            },
+            "he": {
+              "translit": "gal",
+              "text": "גל"
+            },
+            "ja": {
+              "text": "波",
+              "kana": "なみ"
+            }
+          },
+          "letters": {
+            "ar": 4,
+            "he": 2,
+            "ja_kana": 2
+          }
+        },
+        {
+          "id": "sea.fish",
+          "meanings": {
+            "en": "fish",
+            "es": "pez",
+            "fr": "poisson"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "samaka",
+              "text": "سمكة"
+            },
+            "he": {
+              "translit": "dag",
+              "text": "דג"
+            },
+            "ja": {
+              "text": "魚",
+              "kana": "さかな"
+            }
+          },
+          "letters": {
+            "ar": 4,
+            "he": 2,
+            "ja_kana": 3
+          }
+        },
+        {
+          "id": "sea.boat",
+          "meanings": {
+            "en": "boat",
+            "es": "barco",
+            "fr": "bateau"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "qārib",
+              "text": "قارب"
+            },
+            "he": {
+              "translit": "sira",
+              "text": "סירה"
+            },
+            "ja": {
+              "text": "船",
+              "kana": "ふね"
+            }
+          },
+          "letters": {
+            "ar": 4,
+            "he": 4,
+            "ja_kana": 2
+          }
+        },
+        {
+          "id": "sea.sand",
+          "meanings": {
+            "en": "sand",
+            "es": "arena",
+            "fr": "sable"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "raml",
+              "text": "رمل"
+            },
+            "he": {
+              "translit": "chol",
+              "text": "חול"
+            },
+            "ja": {
+              "text": "砂",
+              "kana": "すな"
+            }
+          },
+          "letters": {
+            "ar": 3,
+            "he": 3,
+            "ja_kana": 2
+          }
+        },
+        {
+          "id": "sea.beach",
+          "meanings": {
+            "en": "beach",
+            "es": "playa",
+            "fr": "plage"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "shāṭiʾ",
+              "text": "شاطئ"
+            },
+            "he": {
+              "translit": "chof",
+              "text": "חוף"
+            },
+            "ja": {
+              "text": "浜辺",
+              "kana": "はまべ"
+            }
+          },
+          "letters": {
+            "ar": 4,
+            "he": 3,
+            "ja_kana": 3
+          }
+        },
+        {
+          "id": "sea.shell",
+          "meanings": {
+            "en": "shell",
+            "es": "caracola",
+            "fr": "coquillage"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "ṣadafa",
+              "text": "صدفة"
+            },
+            "he": {
+              "translit": "tsedef",
+              "text": "צדף"
+            },
+            "ja": {
+              "text": "貝",
+              "kana": "かい"
+            }
+          },
+          "letters": {
+            "ar": 4,
+            "he": 3,
+            "ja_kana": 2
+          }
+        },
+        {
+          "id": "sea.whale",
+          "meanings": {
+            "en": "whale",
+            "es": "ballena",
+            "fr": "baleine"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "ḥūt",
+              "text": "حوت"
+            },
+            "he": {
+              "translit": "livyatan",
+              "text": "לווייתן"
+            },
+            "ja": {
+              "text": "くじら",
+              "kana": "くじら"
+            }
+          },
+          "letters": {
+            "ar": 3,
+            "he": 7,
+            "ja_kana": 3
+          }
+        },
+        {
+          "id": "sea.island",
+          "meanings": {
+            "en": "island",
+            "es": "isla",
+            "fr": "île"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "jazīra",
+              "text": "جزيرة"
+            },
+            "he": {
+              "translit": "i",
+              "text": "אי"
+            },
+            "ja": {
+              "text": "島",
+              "kana": "しま"
+            }
+          },
+          "letters": {
+            "ar": 5,
+            "he": 2,
+            "ja_kana": 2
+          }
+        },
+        {
+          "id": "sea.harbour",
+          "meanings": {
+            "en": "harbour",
+            "es": "puerto",
+            "fr": "port"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "mīnāʾ",
+              "text": "ميناء"
+            },
+            "he": {
+              "translit": "namal",
+              "text": "נמל"
+            },
+            "ja": {
+              "text": "港",
+              "kana": "みなと"
+            }
+          },
+          "letters": {
+            "ar": 5,
+            "he": 3,
+            "ja_kana": 3
+          }
+        },
+        {
+          "id": "sea.salt",
+          "meanings": {
+            "en": "salt",
+            "es": "sal",
+            "fr": "sel"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "milḥ",
+              "text": "ملح"
+            },
+            "he": {
+              "translit": "melach",
+              "text": "מלח"
+            },
+            "ja": {
+              "text": "塩",
+              "kana": "しお"
+            }
+          },
+          "letters": {
+            "ar": 3,
+            "he": 3,
+            "ja_kana": 2
+          }
+        },
+        {
+          "id": "sea.storm",
+          "meanings": {
+            "en": "storm",
+            "es": "tormenta",
+            "fr": "tempête"
+          },
+          "spellings": {
+            "ar": {
+              "translit": "ʿāṣifa",
+              "text": "عاصفة"
+            },
+            "he": {
+              "translit": "se'ara",
+              "text": "סערה"
+            },
+            "ja": {
+              "text": "嵐",
+              "kana": "あらし"
+            }
+          },
+          "letters": {
+            "ar": 5,
+            "he": 4,
+            "ja_kana": 3
+          }
+        }
+      ]
     }
   ],
   "shortWords": {
