@@ -113,7 +113,7 @@ async function piece({ voice, url, size, sha256 }) {
 let ortReady = null;
 function ort() {
   return ortReady ??= (async () => {
-    const o = await import(HERE + 'ort.wasm.bundle.min.mjs');
+    const o = await import(HERE + 'ort.js');
     o.env.wasm.numThreads = 1;
     o.env.wasm.wasmPaths = { wasm: HERE + 'ort-wasm-simd-threaded.wasm' };
     o.env.logLevel = 'error';

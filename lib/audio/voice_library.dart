@@ -163,10 +163,10 @@ class VoiceLibrary {
         ];
         return _show(open.isEmpty || fetching == Fetching.never ? null : VoiceOffer(open, _left(open)));
       }
-      _show(_tapped.contains(next.id) ? VoiceOffer(missing, _left(missing), progress: _have[next.id]! / next.size) : null);
+      _show(_tapped.contains(next.id) ? VoiceOffer(missing, _left(missing), progress: (_have[next.id] ?? 0) / next.size) : null);
       await store.idle();
       if (_off || store.fetching == Fetching.never) continue;
-      final before = _have[next.id]!;
+      final before = _have[next.id] ?? 0;
       final now = await store.piece(next);
       if (now == null) {
         if (_failed < retries.length) _later = Timer(retries[_failed++], () => unawaited(run()));

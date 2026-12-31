@@ -232,9 +232,9 @@ class WebSpeechService implements SpeechService {
     await _ask({'type': 'prefetch', 'voice': v.id, 'text': 'a', 'rate': 1.0}, const Duration(seconds: 30));
   }
 
-  PiperVoice? _piper(String locale) {
+  PiperVoice? _piper(String locale, [String text = '']) {
     final v = PiperVoice.of(locale);
-    return v != null && _ready.contains(v.id) ? v : null;
+    return v != null && _ready.contains(v.id) && PiperVoice.canSay(text) ? v : null;
   }
 
   @override
@@ -342,7 +342,7 @@ class WebSpeechService implements SpeechService {
     final seq = _seq;
     _speaking.value = true;
     try {
-      if (_piper(request.locale) case final v?) {
+      if (_piper(request.locale, request.text) case final v?) {
         if (await _speakPiper(request, v, seq)) return _seq == seq;
         if (_seq != seq) return false;
       }
@@ -412,7 +412,7 @@ class WebSpeechService implements SpeechService {
   Future<void> prefetch(SpeechRequest request) async {
     try {
       if (!_loaded) _loaded = _browser?.synth.voices.isNotEmpty ?? true;
-      if (_piper(request.locale) case final v?) await _ask(_order('prefetch', request, v), const Duration(seconds: 20));
+      if (_piper(request.locale, request.text) case final v?) await _ask(_order('prefetch', request, v), const Duration(seconds: 20));
     } catch (_) {}
   }
 

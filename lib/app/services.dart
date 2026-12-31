@@ -321,12 +321,15 @@ class AppServices extends ChangeNotifier {
     };
   }
 
-  /// Better voices for the languages being learned (none while muted).
-  void _wantVoices() => speech.wantVoices([
-    if (!ttsMuted)
-      for (final t in targets)
-        if (hasVoice(t)) ttsLocaleFor(t),
-  ]);
+  /// Better voices for the languages being learned: those ticked and written
+  /// at least once, as a new profile has many ticked. None while muted.
+  void _wantVoices() {
+    speech.wantVoices([
+      if (!ttsMuted)
+        for (final t in targets)
+          if (hasVoice(t) && itemsFor(t).any((i) => states.containsKey(i.stateKey))) ttsLocaleFor(t),
+    ]);
+  }
 
   /// Fallback BCP-47 TTS locales declared for [scriptId].
   List<String> ttsFallbacksFor(String scriptId) {
@@ -813,7 +816,9 @@ class AppServices extends ChangeNotifier {
 
   /// Stores an updated item state (under its state key).
   Future<void> saveState(learning.ItemState s) async {
+    final fresh = !states.containsKey(s.key);
     states[s.key] = s;
+    if (fresh) _wantVoices();
     await repo.putItemState(s.key, s.toJson().cast<String, Object?>());
   }
 

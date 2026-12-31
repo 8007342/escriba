@@ -10,9 +10,11 @@ import 'package:flutter/foundation.dart';
 import 'speech_text.dart';
 import 'spoken.dart';
 
-/// How long [word] takes to say, in letters of an ordinary alphabet.
+/// How long [word] takes to say, in letters of an ordinary alphabet. These
+/// numbers were fitted to 1480 words of the scribbles in English, Spanish and
+/// French, as Piper says them; those of other scripts are rough.
 double wordLength(String word) {
-  var n = 0.8;
+  var n = 1.2;
   for (final r in word.runes) {
     n += switch (r) {
       >= 0x300 && <= 0x36F => 0, // accents
@@ -21,10 +23,10 @@ double wordLength(String word) {
       >= 0x5D0 && <= 0x5EA => 1.3,
       >= 0x620 && <= 0x6FF => 1.1,
       >= 0x900 && <= 0xD7F => 1.2,
-      >= 0x3040 && <= 0x30FF => 2,
-      >= 0x3400 && <= 0x9FFF => 3.4,
-      >= 0xAC00 && <= 0xD7A3 => 2.6,
-      >= 0x30 && <= 0x39 => 4,
+      >= 0x3040 && <= 0x30FF => 2.5,
+      >= 0x3400 && <= 0x9FFF => 4.5,
+      >= 0xAC00 && <= 0xD7A3 => 3.2,
+      >= 0x30 && <= 0x39 => 4.3,
       _ => 1,
     };
   }
@@ -33,13 +35,15 @@ double wordLength(String word) {
 
 /// The silence that [between] two words stands for, in the same letters.
 double pauseLength(String between) {
-  if (between.contains(RegExp('[.!?…。！？؟।]'))) return 6;
-  return between.contains(RegExp('[,;:،؛、，；：()–—]')) ? 3.5 : 0;
+  if (between.contains(RegExp('[.!?…。！？؟।]'))) return 14;
+  return between.contains(RegExp('[,;:،؛、，；：()–—]')) ? 5.5 : 0;
 }
 
 /// Milliseconds one letter takes at normal speed, before a voice has shown
 /// its own pace.
-const double letterMs = 68;
+const double letterMs = 48;
+
+const double _tail = 10;
 
 class SpokenTracker {
   SpokenTracker(this.range);
@@ -133,11 +137,12 @@ class SpokenTracker {
 
   /// What the part took per letter, once it was said to its end.
   double? pace() {
-    var n = 0.0;
+    // The last word is drawn out, and silence lies around it all.
+    var n = _tail;
     for (var k = _first; k <= _last; k++) {
       n += _length[k];
     }
-    return _last < 0 || n < 4 ? null : (_part.elapsedMilliseconds / n).clamp(letterMs * 0.35, letterMs * 3);
+    return _last < 0 || n < _tail + 8 ? null : (_part.elapsedMilliseconds / n).clamp(letterMs * 0.35, letterMs * 3);
   }
 
   /// Everything is known beforehand: at which offset the voice is when, in

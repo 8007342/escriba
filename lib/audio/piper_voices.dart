@@ -32,6 +32,14 @@ class PiperVoice {
   /// The voice that reads [locale], or null.
   static PiperVoice? of(String locale) => all[voiceTag(locale).split('-').first];
 
+  /// Whether a voice can say [text]: Arabic is read as it is written, so
+  /// without its vowels it would come out as a row of consonants. The voices
+  /// of browsers and systems supply them.
+  static bool canSay(String text) {
+    final letters = RegExp('[\u0621-\u064a]').allMatches(text).length;
+    return letters == 0 || RegExp('[\u064b-\u0652\u0670]').allMatches(text).length >= letters * 0.3;
+  }
+
   static const all = <String, PiperVoice>{
     'en': PiperVoice(
       'en/en_US/joe/medium/en_US-joe-medium',

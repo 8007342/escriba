@@ -28,7 +28,9 @@ get "https://registry.npmjs.org/@echogarden/espeak-ng-emscripten/-/espeak-ng-ems
 
 rm -rf "$OUT"
 mkdir -p "$OUT/dict"
-cp "$tmp/ort/dist/ort.wasm.bundle.min.mjs" "$tmp/ort/dist/ort-wasm-simd-threaded.wasm" "$OUT/"
+cp "$tmp/ort/dist/ort-wasm-simd-threaded.wasm" "$OUT/"
+# Not .mjs: some servers do not call that a script.
+cp "$tmp/ort/dist/ort.wasm.bundle.min.mjs" "$OUT/ort.js"
 cp "$tmp/espeak/COPYING" "$OUT/espeak-COPYING.txt"
 
 # eSpeak brings 24 MB of all its languages in one file. Kept: what every

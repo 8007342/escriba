@@ -141,4 +141,10 @@ void main() {
     expect(PiperVoice.of('ar_SA')!.id, startsWith('ar_JO'));
     expect(PiperVoice.of('zh-HK'), isNull);
   });
+
+  test('Arabic without its vowels is left to the system', () {
+    expect(PiperVoice.canSay('ذَهَبَ الوَلَدُ إِلَى المَدْرَسَةِ.'), isTrue);
+    expect(PiperVoice.canSay('من ابنة أبي وأمي'), isFalse);
+    expect(PiperVoice.canSay('gato'), isTrue);
+  });
 }
