@@ -79,15 +79,8 @@ class _PenPageState extends State<PenPage> {
           onChanged: (v) => vm.setPen(pen.copyWith(tilt: v)),
         ),
         const Heading('Ink', highlight: NotebookPalette.blue),
-        InkDrops(selected: pen.color, onSelected: (v) => vm.setPen(pen.copyWith(color: v))),
-        ChoiceRow<Shimmer>(
-          label: 'a drop of:',
-          values: Shimmer.values,
-          selected: pen.shimmer,
-          textOf: (v) => v.label,
-          keyPrefix: 'pen-shimmer',
-          onSelected: (v) => vm.setPen(pen.copyWith(shimmer: v)),
-        ),
+        InkLines(pen: pen, onSelected: (v) => vm.setPen(pen.copyWith(color: v))),
+        InkDrops(ink: pen.color, selected: pen.shimmer, onSelected: (v) => vm.setPen(pen.copyWith(shimmer: v))),
       ];
       // Held as for the card that is open, and as wide as there.
       final target = vm.card?.target;

@@ -38,7 +38,8 @@ void main() {
       final note = tester.getRect(find.byKey(const Key('tab-practice-pen')));
       expect(note.right, lessThanOrEqualTo(size.width));
       expect(note.top, greaterThan(tester.getRect(find.byKey(const Key('tab-practice-now'))).bottom));
-      expect(find.byType(SlipText), findsOneWidget);
+      expect(find.byType(FountainPen), findsOneWidget);
+      expect(find.text('calligraphy'), findsNothing);
 
       await openPen(tester);
       expect(tester.takeException(), isNull);

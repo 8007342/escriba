@@ -65,7 +65,7 @@ Written 2026-12-31. This is the source for the researchers and the designer. The
 
 ### Ink
 - The owner uses the wide pen all the time and loves how the ink flows and mixes: leave the strokes themselves alone.
-- Ink colours sit closer together, each drawn as a drop, with more of them: a few more contrasting dark ones and light ones at the two ends. The chosen ink stays highlighted as now.
+- Ink colours sit closer together, each a **squiggly line**, and below them every "a drop of" drop shows the chosen ink with that accent (corrected by the owner; the inks themselves are not drops). The calligraphy tag is a small ballpoint fountain pen. More inks: a few more contrasting dark ones and light ones at the two ends. The chosen ink stays highlighted as now.
 
 ### Bling
 - The moment after the grey model and the red strokes are wiped, when only the learner's calligraphy is left, is the thing to celebrate. Skilled, careful writing gets shines, glows and sparkles here and there.

@@ -39,13 +39,9 @@ enum PracticeLeaf {
   /// The pages with a tag, in page order.
   static const tagged = [start, overview, now, pen];
 
-  /// Handwritten on the sticky note.
+  /// Handwritten on the sticky note; [pen] has a small drawing instead.
   final String label;
   final Color color;
-
-  /// A slip of the pen, crossed out and written on: what comes before it, the
-  /// slip, and the rest.
-  (String, String, String)? get slip => this == PracticeLeaf.pen ? ('ca', 'li', 'lligraphy') : null;
 
   /// Its accessibility label.
   final String spoken;

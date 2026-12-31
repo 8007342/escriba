@@ -1,7 +1,8 @@
-// The inks and their drops (nf-ink-and-bling D1).
+// The inks as squiggly lines, and the accents as drops of the chosen ink
+// (nf-ink-and-bling D1).
 import 'dart:math' as math;
 
-import 'package:escriba/app/view_models.dart' show InkColor, PenSettings;
+import 'package:escriba/app/view_models.dart' show InkColor, PenSettings, Shimmer;
 import 'package:escriba/notebook/pages/ink_drop.dart';
 import 'package:escriba/notebook_ui/notebook_ui.dart';
 import 'package:flutter/widgets.dart';
@@ -78,13 +79,13 @@ void main() {
     expect(const PenSettings().color, InkColor.blueBlack);
   });
 
-  for (final (size, width) in const [(Size(1180, 820), 30.0), (Size(820, 1180), 40.0), (Size(390, 844), 28.0)]) {
-    testWidgets('sixteen drops in rows, easy to tap, at $size', (tester) async {
+  for (final (size, width) in const [(Size(1180, 820), 30.0), (Size(820, 1180), 44.0), (Size(390, 844), 28.0)]) {
+    testWidgets('sixteen lines in rows and drops of the chosen ink below, easy to tap, at $size', (tester) async {
       final s = await testServices(grader: FakeGrader(), profile: calibratedProfile(targets: ['cyrl']));
       await pumpReal(tester, size, s);
       await tester.tap(find.byKey(const Key('tab-practice-pen')));
       await finishFlip(tester);
-      final page = tester.getRect(find.byType(InkDrops));
+      final page = tester.getRect(find.byType(InkLines));
       final areas = <Rect>[];
       for (final ink in InkColor.values) {
         final drop = find.byKey(Key('pen-ink-${ink.label}'));
@@ -103,6 +104,25 @@ void main() {
       await tester.tap(find.byKey(const Key('pen-ink-mint')));
       await tester.pump(const Duration(milliseconds: 500));
       expect(s.pen.color, InkColor.mint);
+
+      // Every drop is of the ink just chosen, each with its own accent.
+      final lines = tester.getRect(find.byType(InkLines));
+      for (final v in Shimmer.values) {
+        final drop = find.byKey(Key('pen-shimmer-${v.label}'));
+        final r = tester.getRect(drop);
+        expect(r.top, greaterThanOrEqualTo(lines.bottom), reason: v.label);
+        expect(r.width, greaterThanOrEqualTo(44), reason: v.label);
+        expect(r.height, greaterThanOrEqualTo(44), reason: v.label);
+        final painters = [
+          for (final p in tester.widgetList<CustomPaint>(find.descendant(of: drop, matching: find.byType(CustomPaint)))) p.painter,
+        ].whereType<InkDropPainter>();
+        expect([for (final p in painters) (p.ink, p.shimmer)], [(InkColor.mint, v)]);
+      }
+      await tester.ensureVisible(find.byKey(const Key('pen-shimmer-gold')));
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('pen-shimmer-gold')));
+      await tester.pump(const Duration(milliseconds: 500));
+      expect((s.pen.color, s.pen.shimmer), (InkColor.mint, Shimmer.gold));
       expect(tester.takeException(), isNull);
     });
   }

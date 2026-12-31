@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 
 import '../app/section.dart';
 import '../app/view_models.dart';
+import '../notebook_ui/fountain_pen.dart';
 import '../notebook_ui/marker_tab.dart';
 import '../notebook_ui/marks.dart';
 import '../notebook_ui/raster_paint.dart';
@@ -523,11 +524,11 @@ class NotebookState extends State<Notebook> with TickerProviderStateMixin {
           ),
         ),
       for (final t in tags)
-        _edgeTag(t, color: t.leaf.color, seed: t.leaf.tabId, active: t.leaf == _leaf, label: t.leaf.label, slip: t.leaf.slip),
+        _edgeTag(t, color: t.leaf.color, seed: t.leaf.tabId, active: t.leaf == _leaf, label: t.leaf.label, drawing: t.leaf == PracticeLeaf.pen ? const FountainPen() : null),
     ];
   }
 
-  Widget _edgeTag(EdgeTag t, {required Color color, required String seed, bool active = false, String? label, (String, String, String)? slip}) =>
+  Widget _edgeTag(EdgeTag t, {required Color color, required String seed, bool active = false, String? label, Widget? drawing}) =>
       Positioned.fromRect(
         rect: t.rect(active: active),
         child: _slideOut(
@@ -535,7 +536,7 @@ class NotebookState extends State<Notebook> with TickerProviderStateMixin {
           MarkerTab(
             color: color,
             label: label,
-            slip: slip,
+            drawing: drawing,
             edge: t.atLeft ? TabEdge.left : TabEdge.right,
             active: active,
             underlap: EdgeTag.under,
