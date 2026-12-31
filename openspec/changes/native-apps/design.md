@@ -81,6 +81,7 @@ A page reachable from settings shows: the name and version, the licence and the 
 - *Why GitHub:* standard macOS runners are free for public repositories. *Fallback:* Codemagic's 250 free minutes if the repository is private or the runner image lags.
 - *Not Xcode Cloud:* its first workflow must be made in Xcode on a Mac.
 - Secrets are entered by the owner only. No secret is written into the repository, a log or a chat.
+- **Since 2026-12-31 the owner's Mac is the everyday build machine** and the cloud is the fallback. `tool/ios/build.sh` builds, installs and exports; `.github/workflows/ios-check.yml` proves an unsigned build on GitHub and starts only on request. *Why:* the Mac needs well under a minute and has no queue, while GitHub's macOS machines took 5 to 10 minutes to arrive and `xcode-27` ones did not arrive at all (`docs/ios-build.md`). The goal of a release without a Mac stays; signing and uploading from GitHub are still to be shown.
 
 ### D10. Store listings and declarations live in the repository
 `store/` holds, per store and language: name, subtitle, short and long description, keywords, release notes, review notes, the privacy answers and the age-rating answers as text, and the screenshots. Screenshots are produced by the existing `tool/ux_shots` at the store sizes.
@@ -121,7 +122,7 @@ Nothing migrates for PWA users. A learner who wants to move exports from the PWA
 
 1. Which licence way, and "only" or "or later" (owner).
 2. Ship KanjiVG and Make Me a Hanzi data inside the iOS app, or fetch on first use (owner, after upstream answers).
-3. Bundle identifier and store name; "Escriba" may be taken (owner).
+3. Store name; "Escriba" may be taken (owner). The bundle identifier is decided: `escriba.tlatoani.net` (owner, 2026-12-31).
 4. Trader or non-trader on both stores (owner).
-5. Whether the GitHub repository is public, which decides the build service.
+5. Answered 2026-12-31: the GitHub repository is public, so standard macOS runners are free there.
 6. Whether state age-assurance laws ask anything of an app without accounts (owner; `apple.md` section 4).

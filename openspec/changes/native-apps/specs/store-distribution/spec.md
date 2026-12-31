@@ -17,6 +17,42 @@ The repository SHALL contain workflows that build, sign and upload the iOS app o
 - **WHEN** a commit is pushed to `main`
 - **THEN** the PWA is deployed as before and no store build is started
 
+### Requirement: The iPad app is built with one command on a Mac
+The repository SHALL contain a script, `tool/ios/build.sh`, that can compile the iOS app unsigned, start it on an iPad simulator, install it signed on a connected iPad, and export a signed `.ipa`. It SHALL name the commit, the Flutter version and the Xcode version it builds with, and SHALL say what to do when something is missing.
+
+#### Scenario: A new iPad build months later
+- **WHEN** someone runs `tool/ios/build.sh install` on a Mac with Xcode, Flutter, one signing certificate and one connected, unlocked and trusted iPad
+- **THEN** the app of the checked-out commit is installed and opened, without editing any project file
+
+#### Scenario: Something is missing
+- **WHEN** Xcode, Flutter, the certificate or the iPad is missing
+- **THEN** the script stops with a non-zero exit code and names what is missing
+
+#### Scenario: Account details stay out of the repository
+- **WHEN** a signed build has finished
+- **THEN** no team identifier, account name, email address or device identifier has been written to a tracked file
+
+### Requirement: The identifier of the app is escriba.tlatoani.net
+Store builds SHALL use the bundle identifier `escriba.tlatoani.net`, the same as the public address. Builds signed by a team without a paid membership SHALL use `escriba.tlatoani.net.dev`, so that such a team never claims the store identifier.
+
+#### Scenario: Installing with a free team
+- **WHEN** `tool/ios/build.sh install` runs with no identifier given
+- **THEN** the installed app is `escriba.tlatoani.net.dev` and the project file still says `escriba.tlatoani.net`
+
+### Requirement: An iPad build can match the website
+An iPad build meant for comparison SHALL be made from the commit the website serves, with the same Flutter version and the same date and version labels as `scripts/cf-build.sh`.
+
+#### Scenario: Side by side
+- **WHEN** a web release is live and its commit is known
+- **THEN** the iPad build contains that commit's `lib/` and `assets/` unchanged, and any other difference is listed for the owner
+
+### Requirement: Cloud builds run only on request
+Workflows on hosted macOS runners SHALL NOT start on an ordinary push.
+
+#### Scenario: Pushing a work branch
+- **WHEN** a commit is pushed to any branch
+- **THEN** no macOS runner is started
+
 ### Requirement: Secrets are entered only by the owner
 Signing keys and store API keys SHALL exist only as secrets of the build service, entered by the owner, and SHALL NOT appear in the repository, in logs or in messages.
 

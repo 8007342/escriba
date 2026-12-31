@@ -3,14 +3,14 @@
 Each group ships on its own and leaves the PWA working. Tasks marked **(owner)** can only be done by the owner; `owner-checklist.md` explains each in plain language.
 
 ## 0. Decisions and account checks
-- [ ] 0.1 **(owner)** Apple: confirm the membership is active, whether it is individual or organisation, and which seller name it shows
+- [ ] 0.1 **(owner)** Apple: confirm the membership is active, whether it is individual or organisation, and which seller name it shows. 2026-12-31: the Apple ID signed in on the owner's Mac shows only a free Personal Team, so the paid membership still has to be found or bought
 - [ ] 0.2 **(owner)** Apple: open Users and Access > Integrations and see whether a team API key can be created
 - [ ] 0.3 **(owner)** Google: find out whether a Play Console account exists, its kind, its creation date and whether it is verified
 - [ ] 0.4 **(owner)** Choose the licence way (plan assumes GPL-3.0 with a store permission) and `GPL-3.0-only` or `GPL-3.0-or-later`
-- [ ] 0.5 **(owner)** Choose the store name (with a second choice) and the bundle identifier
+- [ ] 0.5 **(owner)** Choose the store name (with a second choice) and the bundle identifier. Identifier chosen 2026-12-31: `escriba.tlatoani.net`; the store name is open
 - [ ] 0.6 **(owner)** Decide trader or non-trader for both stores
 - [ ] 0.7 Read again, in a browser, the five Apple pages listed in `docs/research/app-stores/apple.md` section 12 and the four Google pages in `google-play.md` section 12; correct the research files where they differ
-- [ ] 0.8 Confirm whether the GitHub repository is public; choose GitHub Actions or Codemagic accordingly
+- [x] 0.8 (2026-12-31: public; GitHub Actions) Confirm whether the GitHub repository is public; choose GitHub Actions or Codemagic accordingly
 
 ## 1. Licence and notices (improves the PWA too)
 - [ ] 1.1 Add the store permission file beside `LICENSE`; state one licence identifier in `README.md`, `package.json` and the content packs
@@ -22,8 +22,8 @@ Each group ships on its own and leaves the PWA working. Tasks marked **(owner)**
 - [ ] 1.7 Note in the README that contributions are accepted under the project licence with the store permission
 
 ## 2. Native shell
-- [ ] 2.1 Add `ios/` and `android/` with `flutter create --platforms=ios,android .`; set the bundle identifier, display name, minimum versions, orientations and `ITSAppUsesNonExemptEncryption = NO`; verify `flutter build web` output is unchanged
-- [ ] 2.2 App icons and launch screens for both platforms from `tool/pwa/generate_icons.go`
+- [ ] 2.1 Add `ios/` and `android/` with `flutter create --platforms=ios,android .`; set the bundle identifier, display name, minimum versions, orientations and `ITSAppUsesNonExemptEncryption = NO`; verify `flutter build web` output is unchanged. Done for `ios/` 2026-12-31 except the web check; `android/` is open
+- [ ] 2.2 App icons and launch screens for both platforms from `tool/pwa/generate_icons.go`. iOS icon done 2026-12-31; launch screens and Android are open. On the web the cover is painted by `web/index.html` before Flutter starts, so iOS needs a matching launch screen
 - [ ] 2.3 Move `createDefaultRepository` behind a conditional export; native factory on `idb_sqflite` in the backed-up folder; run the repository contract tests against it; test write, close, reopen, read
 - [ ] 2.4 Make `openRepository` report persistence truthfully on native; show the existing "not saved" notice when it is not
 - [ ] 2.5 Keep the backed-up data under Android's 25 MB: cap or separate the attempt history; test with a large synthetic history
@@ -47,8 +47,13 @@ Each group ships on its own and leaves the PWA working. Tasks marked **(owner)**
 - [ ] 4.5 Build number from the run number; version from `pubspec.yaml`; optional Flutter version input; triggers by hand and by `v*` tags only
 - [ ] 4.6 Record the size of the first builds (download and installed) in `docs/research/app-stores/native-port.md`
 
+- [x] 4.7 `tool/ios/build.sh`: check, simulator, install and export on a Mac; all four run 2026-12-31 with Xcode 27.3 and Flutter 3.50.4
+- [x] 4.8 `.github/workflows/ios-check.yml`: unsigned build and simulator start on `macos-26`, only on request
+- [ ] 4.9 Export with `ESCRIBA_EXPORT=store` once the paid membership exists, and upload the first TestFlight build
+- [ ] 4.10 iPad build from the commit of the live web release, for the owner's side by side comparison
+
 ## 5. Test on real devices
-- [ ] 5.1 **(owner)** Install from TestFlight on an iPad and run `docs/devices.md` with an Apple Pencil; record sample rate, pressure, tilt, hover and palm rejection
+- [ ] 5.1 **(owner)** Install from TestFlight on an iPad and run `docs/devices.md` with an Apple Pencil; record sample rate, pressure, tilt, hover and palm rejection. First try 2026-12-31, installed by cable (iPad A16, Pencil USB-C, no pressure): the owner found the pen excellent and the app quick; nothing was measured
 - [ ] 5.2 Fix what the test shows; make a hovering Pencil reported as a mouse harmless (no ink, no mute of finger writing)
 - [ ] 5.3 Pen gate: if ink arrives below 200 Hz or kinematic scores differ from Safari beyond tolerance, run a spike with the `stylet` plugin and decide
 - [ ] 5.4 **(owner)** Close the app, restart the iPad, confirm progress is still there; restore a backup if a second device is at hand

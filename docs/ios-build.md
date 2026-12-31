@@ -2,6 +2,38 @@
 
 Written 2026-12-31 on branch `work/native-ios`. It complements `openspec/changes/native-apps/` (the plan) and `docs/research/app-stores/` (the rules). "Tested" means it was run for this repository; everything else names its source or says it is untested.
 
+## Build it
+
+Once per Mac:
+
+1. Install Xcode from the App Store, then run `sudo xcode-select --switch /Applications/Xcode.app/Contents/Developer`, `sudo xcodebuild -license accept` and `sudo xcodebuild -runFirstLaunch`.
+2. `xcodebuild -downloadPlatform iOS` for the simulator, and `brew install --cask flutter`.
+3. Xcode > Settings > Apple Accounts: sign in, open your team, Manage Certificates, "+", Apple Development.
+
+Once per iPad: connect it by cable, tap Trust, and turn on Settings > Privacy & Security > Developer Mode. After the first install, trust the developer in Settings > General > VPN & Device Management.
+
+Then:
+
+```bash
+tool/ios/build.sh check      # does it compile? unsigned, no account needed
+tool/ios/build.sh simulator  # start it on an iPad (A16) simulator
+tool/ios/build.sh install    # sign it, install it on the connected iPad, open it
+tool/ios/build.sh export     # signed .ipa in build/ios/ipa
+```
+
+Each takes under a minute on the owner's Mac. Keep the iPad unlocked for `install`.
+
+With a free Personal Team the app is installed as `escriba.tlatoani.net.dev` and stops opening after 7 days; run `install` again. TestFlight and the App Store need the paid membership: then `ESCRIBA_EXPORT=store tool/ios/build.sh export` should write the store file. That path is **not tested**.
+
+### A build that matches the website
+
+1. Take the commit the site serves and merge it into the iOS branch.
+2. `git diff <commit> -- lib assets pubspec.yaml` must print nothing.
+3. `flutter --version` must be the version in the Cloudflare build log; the site takes the newest stable, so `flutter upgrade` usually does it.
+4. `tool/ios/build.sh install`.
+
+Known differences until they are built for iOS: speech, saved progress, sharing, links in Settings, and the cover that the website paints before Flutter starts.
+
 ## Can it be done without owning a Mac?
 
 A Mac has to compile the app, but it can be GitHub's. The owner needs a browser and an iPad.
@@ -15,7 +47,7 @@ A Mac has to compile the app, but it can be GitHub's. The owner needs a browser 
 | Run on an iPad simulator | **no** | yes, tested | yes, tested | |
 | Create the signing key and certificate request | yes, with `openssl` (untested) | yes | yes | |
 | Certificate and profile through Apple's API | yes in principle (untested) | yes, with fastlane (untested) | yes | needs the API key |
-| Sign and export the store build | not planned | yes (untested) | yes | |
+| Sign and export | not planned | yes (untested) | yes; tested for a development build, not for the store | |
 | Upload to TestFlight | possible: Apple says its upload API works from any platform (untested) | yes (untested) | yes | |
 | Live debugging on a cabled iPad | **no** | **no** | yes | |
 | Membership, agreements, app record, API key | | | | browser |
@@ -42,7 +74,9 @@ GitHub's note on the run: "Due to capacity constraints, jobs targeting macOS arm
 
 `macos-26` has Xcode 26, which Apple accepts today. From April 2027 the iOS 27 SDK is expected to be required (`docs/research/app-stores/apple.md` section 1), so `xcode-27` machines must be obtainable by then, or the owner's Mac does the release.
 
-Not tested anywhere yet: signing, upload, a real iPad, writing with a Pencil, saved progress, speech.
+Also on 2026-12-31: signed with a free team, installed on the owner's iPad (A16, iPadOS 27.2) and written on with an Apple Pencil (USB-C).
+
+Not tested anywhere yet: signing for the store, upload, signing on GitHub.
 
 ## Grading differs on macOS
 
@@ -67,4 +101,4 @@ At `0d1eed3`, 12 tests that the forge reports passing on Linux fail on macOS 27.
 
 - Native storage: `lib/storage/default_repository.dart` has no persistent native factory, so progress is expected to be lost on exit (design D2).
 - Speech is silent on native (design D4).
-- The bundle identifier is `escriba.tlatoani.net`, chosen by the owner on 2026-12-31; icons and launch screen are Flutter's defaults.
+- The bundle identifier is `escriba.tlatoani.net`, chosen by the owner on 2026-12-31. The launch screen is still Flutter's default.
