@@ -101,7 +101,7 @@ The blank is a real writing box, the same `PracticeSlotView` as on a card, with 
 - Turned with its line, at most 8°. The ink is turned back upright before grading (`uprightInk(strokes, angle)`); the eraser, the model and the wipe are drawn in the box's own turned frame.
 - The paper's rules are cleared around it with `RuleClearing(rect, angle:)` (`nf-practice-page` D8); inside are the script's own guidelines.
 - The hand written is the one being practised; the model in the box uses that hand's font.
-- Controls: the rail's three icons of `nf-practice-page` D4 beside the box, on its right for a right hand and on its left for a left hand, turned upright. No other control on the page.
+- Controls: the rail's three icons of `nf-practice-page` D4 beside the box, on its right for a right hand and on its left for a left hand, turned upright. No other control on the page, except the share icon of `nf-share-scribble` after a woah.
 - The page has no title, no instructions, no spot, no theme word, no tally.
 
 ## D6. Open to everybody; what an answer does
@@ -292,7 +292,7 @@ No riffle (150 ms cross-fade), no sound, the corner appears lifted at once, Next
 4. Progress: a never-met word written right at `blank` is created as met with a recall and no introduction; at `full` it is created as introduced; a wrong answer changes no item state, review date, gate, strain or heat; leaving records nothing; new-item numbers of the round are unchanged.
 5. Topics: one ticked topic with 12 sentences is filled to 30 with neighbours; a picked topic gives only its sentences and leaves the ticks alone; a ticked topic without sentences in a language falls back to all; level weights put more sentences at the learner's level in the first third of a deck; a sentence with `item: null` records no item. A learner of Russian alone sees no sticker, 23 topics and the pencil line; with Spanish added, the sticker and 33 topics.
 6. Hints: off shows none; few shows at most 3 glosses; lots adds the related sentence and translation; the language follows "I understand" with English as fallback; gloss and reading only at lots; no note intersects the box or lies below it; on landscape the notes are on the facing page.
-7. No skip: the scribble page has no tappable widget besides the rail's three icons, the sticker, the tags and tabs, and (after a right answer) the corner.
+7. No skip: the scribble page has no tappable widget besides the rail's three icons, the sticker, the tags and tabs, (after a right answer) the corner, and (after a woah) the share icon.
 8. NextScribble: off never turns; slow 4.0 s after speech; fast 1.2 s; pen down cancels; no ticker runs while waiting.
 9. Riffle: one controller, removed on completion; `expectIdle` 100 ms after; silent when the audio context is not running; reduced motion cross-fades.
 10. A turned box: ink written along a line turned 8° is graded like the same ink upright.
