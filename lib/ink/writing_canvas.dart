@@ -19,6 +19,8 @@ class WritingCanvas extends StatefulWidget {
     this.controller,
     this.brush = const PressurePenBrush(),
     this.guide = GuideKind.ruled,
+    this.guideHeights,
+    this.framed = true,
     this.traceGlyph,
     this.glyphStyle,
     this.glyphDirection,
@@ -29,6 +31,13 @@ class WritingCanvas extends StatefulWidget {
   final InkController? controller;
   final Brush brush;
   final GuideKind guide;
+
+  /// See [InkSurface.guideHeights].
+  final GuideHeights? guideHeights;
+
+  /// With its own border, which also cuts the ink off. False: only the
+  /// lesson box shows, and a stroke that leaves the surface is not cut.
+  final bool framed;
   final String? traceGlyph;
   final TextStyle? glyphStyle;
   final TextDirection? glyphDirection;
@@ -57,6 +66,18 @@ class _WritingCanvasState extends State<WritingCanvas> {
 
   @override
   Widget build(BuildContext context) {
+    final surface = InkSurface(
+      controller: _controller,
+      brush: widget.brush,
+      guide: widget.guide,
+      guideHeights: widget.guideHeights,
+      traceGlyph: widget.traceGlyph,
+      glyphStyle: widget.glyphStyle,
+      glyphDirection: widget.glyphDirection,
+      frame: widget.frame,
+      semanticsIdentifier: widget.semanticsIdentifier,
+    );
+    if (!widget.framed) return surface;
     return DecoratedBox(
       decoration: BoxDecoration(
         border: Border.all(color: const Color(0x553E6FB0), width: 1),
@@ -64,16 +85,7 @@ class _WritingCanvasState extends State<WritingCanvas> {
       ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(6),
-        child: InkSurface(
-          controller: _controller,
-          brush: widget.brush,
-          guide: widget.guide,
-          traceGlyph: widget.traceGlyph,
-          glyphStyle: widget.glyphStyle,
-          glyphDirection: widget.glyphDirection,
-          frame: widget.frame,
-          semanticsIdentifier: widget.semanticsIdentifier,
-        ),
+        child: surface,
       ),
     );
   }

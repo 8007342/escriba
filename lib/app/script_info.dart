@@ -208,6 +208,7 @@ class ScriptInfo {
     'latn': ScriptInfo(
       id: 'latn',
       iso: 'Latn',
+      guide: GuideKind.fourLine,
       styles: [
         ScriptStyle('latn-school', 'school hand', NotebookFonts.hand),
         ScriptStyle('latn-print', 'print', ScriptFontFamilies.notoSans),
@@ -220,6 +221,7 @@ class ScriptInfo {
     'cyrl': ScriptInfo(
       id: 'cyrl',
       iso: 'Cyrl',
+      guide: GuideKind.fourLine,
       styles: [
         ScriptStyle('cyrl-print', 'print', ScriptFontFamilies.notoSans),
       ],
@@ -241,6 +243,7 @@ class ScriptInfo {
     'cyrl-': ScriptInfo(
       id: 'cyrl',
       iso: 'Cyrl',
+      guide: GuideKind.fourLine,
       styles: [
         ScriptStyle('cyrl-print', 'print', ScriptFontFamilies.notoSans),
       ],
@@ -251,6 +254,7 @@ class ScriptInfo {
     'grek': ScriptInfo(
       id: 'grek',
       iso: 'Grek',
+      guide: GuideKind.fourLine,
       styles: [
         ScriptStyle('grek-print', 'print', ScriptFontFamilies.notoSans),
       ],
@@ -261,6 +265,7 @@ class ScriptInfo {
     'telu': ScriptInfo(
       id: 'telu',
       iso: 'Telu',
+      guide: GuideKind.headline,
       styles: [
         ScriptStyle('telu-print', 'print', ScriptFontFamilies.telugu),
       ],
@@ -268,6 +273,7 @@ class ScriptInfo {
     'arab': ScriptInfo(
       id: 'arab',
       iso: 'Arab',
+      guide: GuideKind.baselineHeights,
       styles: [ScriptStyle('arab-naskh', 'naskh', ScriptFontFamilies.amiri, nibAngle: _naskhNib, nibWidth: 0.08)],
       betaStrokes: 'هةءكفق',
       refSets: ['arab'],
@@ -297,11 +303,12 @@ class ScriptInfo {
       styles: [ScriptStyle('jpan-textbook', 'textbook', ScriptFontFamilies.kleeOne, nibAngle: _kaiNib, nibWidth: 0.062)],
       refSets: ['kana', 'kanji', 'han'],
       cjk: true,
-      guide: GuideKind.miZiGe,
+      guide: GuideKind.tianZiGe,
     ),
     'hebr': ScriptInfo(
       id: 'hebr',
       iso: 'Hebr',
+      guide: GuideKind.baselineHeights,
       styles: [
         ScriptStyle('hebr-block', 'block print', ScriptFontFamilies.notoSansHebrew, nibAngle: _hebrewNib, nibWidth: 0.08),
       ],
@@ -319,6 +326,7 @@ class ScriptInfo {
     'deva': ScriptInfo(
       id: 'deva',
       iso: 'Deva',
+      guide: GuideKind.headline,
       styles: [
         ScriptStyle('deva-print', 'print', ScriptFontFamilies.notoSansDevanagari, nibAngle: _nagariNib),
         ScriptStyle('deva-hand', 'handwritten', NotebookFonts.hand, nibAngle: _nagariNib),
@@ -334,7 +342,7 @@ class ScriptInfo {
       styles: [ScriptStyle('hang-print', 'handwritten print', ScriptFontFamilies.gowunDodum, nibAngle: _kaiNib, nibWidth: 0.062)],
       refSets: ['hangul'],
       cjk: true,
-      guide: GuideKind.miZiGe,
+      guide: GuideKind.tianZiGe,
     ),
   };
 
