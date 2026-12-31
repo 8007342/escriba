@@ -1,0 +1,11 @@
+n	effect	tier	what the learner sees	trigger (besides the tier rule)	length_ms	peak	eye goes to	reduced motion
+1	Glint	good	one soft highlight runs once along the strokes in the order and direction they were written	smoothness >= .90 or fluency >= .90	700 (up to 900 for a word)	lightens ink by 35%, width of the ink only	the strokes, in writing order	none: note only
+2	Wet ink	good	the ink looks wet, then dries to its own colour from first stroke to last	width >= .85 with real pen pressure, else match >= .85	900	sheen over 40% of the ink width, 25% lighter	the strokes	a still sheen for the rest of the card
+3	Line light	good	a thin pencil-gold line appears under the word and stays	baseline >= .95	400	1 px line, 60% opacity	where the word sits	line appears at once
+4	Ink bloom	good	a faint halo of the ink's own colour spreads into the paper and stays	size >= .90 and aspect >= .90	800	halo 3 to 6 px, 10% opacity	the outline of the word	halo appears at once
+5	Gold leaf	woah	the strokes turn to gold in writing order and stay gold until the next card	beauty >= .93	1200	ink colour only; burnish is a still gradient	the strokes	gold at once
+6	Raised light	woah	the ink seems raised: light from the top left, a small shadow below	aspect >= .90 and size >= .90	900	shadow 2 px, 25% opacity	the form	still relief at once
+7	Star points	woah	3 to 5 small four-point sparkles, one after another, at stroke ends and turns	match >= .90	1100	each 6 to 10 px, 300 ms up and down, never two at one place	ends and turns of the strokes	3 still points
+8	Seal	woah	Chinese, Japanese, Korean: a small red seal is pressed at the lower left; it stays	order correct and match >= .85	350	4% of the box; one press, no bounce	beside the work, after it	seal appears at once
+9	Illumination	woah	Latin, Cyrillic, Arabic, Hebrew, Devanagari: a fine pen-and-gold ornament grows in the margin beside the first letter; it stays	baseline >= .90 and size >= .90	1400	outside the box, under 6% of its area	beside the work	ornament appears at once
+10	Slow page	woah	not an effect of its own: the page waits before turning while 5 to 9 plays	always with a woah	hold 1600 to 2200 in all	no motion	the finished word	the same wait

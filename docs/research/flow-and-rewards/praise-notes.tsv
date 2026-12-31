@@ -1,0 +1,79 @@
+script	feature	note	gloss	native_reader
+Arabic	baseline	الكتابة على السطر تمامًا	exactly on the line	needed
+Arabic	size	حجم مضبوط	well-judged size	needed
+Arabic	aspect	تناسب جميل	lovely proportion	needed
+Arabic	slant	ميل منتظم	even slant	needed
+Arabic	fluency	حركة قلم واثقة	a confident movement of the pen	needed
+Arabic	smoothness	خط سلس	a smooth line	needed
+Arabic	width	تدرّج جميل في سُمك الخط	lovely gradation in the thickness of the line	needed
+Arabic	match	الشكل واضح ومتقن	the shape is clear and well made	needed
+Arabic	order	ترتيب الكتابة صحيح	the writing order is right	needed
+Arabic	whole	ما شاء الله، خط جميل!	mashallah, beautiful handwriting! (religious phrase: owner to decide)	needed
+Hebrew	baseline	יושב יפה על השורה	sits nicely on the line	needed
+Hebrew	size	גודל מדויק	exact size	needed
+Hebrew	aspect	פרופורציות יפות	lovely proportions	needed
+Hebrew	slant	זקוף ויציב	upright and steady (block letters only)	needed
+Hebrew	fluency	תנועה בטוחה	a confident movement	needed
+Hebrew	smoothness	קו חלק	a smooth line	needed
+Hebrew	width	עובי קו יפה	lovely line weight	needed
+Hebrew	match	צורה ברורה ומדויקת	a clear, exact shape	needed
+Hebrew	whole	איזה כתב יפה!	what beautiful handwriting!	needed
+Japanese	size	大きさがちょうどいい	the size is just right	needed
+Japanese	aspect	形のバランスがいい	the form is well balanced	needed
+Japanese	baseline	位置がきれいにそろっています	the placing is neatly aligned	needed
+Japanese	slant	傾きがなく、まっすぐです	straight, no leaning	needed
+Japanese	fluency	筆の運びがいいですね	the brush moves well	needed
+Japanese	smoothness	線がなめらか	the line is smooth	needed
+Japanese	width	線の強弱がきれい	beautiful strong and soft in the line	needed
+Japanese	match	字の形が整っています	the shape of the character is in good order	needed
+Japanese	order	書き順もばっちり	the stroke order is spot on too	needed
+Japanese	whole	見事な字です!	a splendid character!	needed
+Chinese	size	大小合适	the size is right	needed
+Chinese	aspect	比例匀称	well proportioned	needed
+Chinese	baseline	位置端正	squarely placed	needed
+Chinese	slant	字形端正	the form is upright	needed
+Chinese	fluency	运笔流畅	the brush moves fluently	needed
+Chinese	smoothness	线条流畅	flowing lines	needed
+Chinese	width	粗细有致	thick and thin are well varied	needed
+Chinese	match	写得很工整	very neatly written	needed
+Chinese	order	笔顺正确	the stroke order is right	needed
+Chinese	whole	好字!	a fine character!	needed
+Korean	size	크기가 딱 좋아요	the size is just right	needed
+Korean	aspect	균형이 잘 잡혔어요	well balanced	needed
+Korean	baseline	줄이 반듯해요	the line is straight	needed
+Korean	slant	글씨가 반듯해요	the writing is upright	needed
+Korean	fluency	획이 시원시원해요	the strokes are bold and free	needed
+Korean	smoothness	선이 매끄러워요	the line is smooth	needed
+Korean	width	선의 굵기가 고와요	the line weight is lovely	needed
+Korean	match	모양이 또렷해요	the shape is clear	needed
+Korean	order	획순도 정확해요	the stroke order is exact too	needed
+Korean	whole	글씨가 정말 예뻐요!	really beautiful writing!	needed
+Devanagari	size	आकार बिल्कुल सही है	the size is just right	needed
+Devanagari	aspect	अनुपात सुंदर है	the proportion is lovely	needed
+Devanagari	baseline	अक्षर सही जगह पर है	the letter is in the right place	needed
+Devanagari	slant	अक्षर सीधा खड़ा है	the letter stands straight	needed
+Devanagari	fluency	कलम अच्छी चली	the pen moved well	needed
+Devanagari	smoothness	रेखा साफ़ और सहज है	the line is clean and easy	needed
+Devanagari	width	रेखा की मोटाई सुंदर है	the line weight is lovely	needed
+Devanagari	match	बनावट साफ़ है	the form is clear	needed
+Devanagari	whole	वाह, सुंदर लिखावट!	wow, beautiful handwriting!	needed
+Cyrillic	size	Размер точный	exact size	needed
+Cyrillic	aspect	Красивые пропорции	beautiful proportions	needed
+Cyrillic	baseline	Ровно по строке	straight along the line	needed
+Cyrillic	slant	Хороший наклон	good slant	needed
+Cyrillic	fluency	Уверенное движение	confident movement	needed
+Cyrillic	smoothness	Плавная линия	a smooth line	needed
+Cyrillic	width	Красивый нажим	beautiful pen pressure	needed
+Cyrillic	match	Чёткая форма	a clear shape	needed
+Cyrillic	order	Порядок письма верный	the writing order is right	needed
+Cyrillic	whole	Какой красивый почерк!	what beautiful handwriting!	needed
+Latin (English)	size	just the right size	as written	needed
+Latin (English)	aspect	lovely proportions	as written	needed
+Latin (English)	baseline	sits right on the line	as written	needed
+Latin (English)	slant	a good, even slant	as written	needed
+Latin (English)	fluency	a confident hand	as written	needed
+Latin (English)	smoothness	such a smooth line	as written	needed
+Latin (English)	width	nice thick and thin	as written	needed
+Latin (English)	match	a clear, well-made shape	as written	needed
+Latin (English)	order	every stroke in order	as written	needed
+Latin (English)	whole	what a beautiful hand!	as written	needed
