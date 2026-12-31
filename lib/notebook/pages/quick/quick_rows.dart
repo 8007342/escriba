@@ -14,7 +14,7 @@ int touchRules(RuleMetrics m) => (44 / m.lineSpacing - 1e-6).ceil();
 /// A row of a settings page that knows its height.
 abstract interface class SettingRow implements Widget {
   /// Whole rules on a page with [width] beside its margin.
-  int rulesOn(RuleMetrics m, double width, TextDirection direction);
+  int rulesOn(RuleMetrics m, double width, {required bool bold});
 }
 
 /// The rules a page of [height] has.
@@ -82,7 +82,7 @@ class Pick extends StatelessWidget {
                 ? null
                 : SketchPainter(
                     // About the middle of the letters, a rule high.
-                    build: (size) => _ring(Offset(size.width / 2, (last ? rules : 1) * l - l * 0.31), size.width / 2 - 1, math.min(l * 0.52, rules > 1 ? 23 : l * 0.47)),
+                    build: (size) => ring(size, l),
                     color: NotebookPalette.ink,
                     width: 1.8,
                     progress: t,
@@ -106,11 +106,20 @@ class Pick extends StatelessWidget {
     );
   }
 
-  /// A loop by hand about [c], never further out than [rx] and [ry].
-  Path _ring(Offset c, double rx, double ry) {
-    // `Hand.loop` goes 6 and 5 outside of its rectangle, and grows a tenth.
-    final w = 2 * (rx / 1.1 - 6), h = 2 * (ry / 1.1 - 5);
-    return Hand.of('pick-$text').loop(Rect.fromCenter(center: c, width: math.max(4, w), height: math.max(4, h)));
+  /// The loop by hand about the word, on a place of [size] with rules [l]
+  /// apart: within its width, and clear of what is written above and below.
+  Path ring(Size size, double l) {
+    final c = Offset(size.width / 2, (last ? rules : 1) * l - l * 0.31);
+    final rx = size.width / 2 - 1, ry = math.min(l * 0.5, 23.0);
+    final to = Rect.fromCenter(center: c, width: 2 * rx, height: 2 * ry);
+    // The hand strays by as much as it likes; then the loop is fitted.
+    final loop = Hand.of('pick-$text').loop(to.deflate(4)), drawn = loop.getBounds();
+    return loop.transform(
+      (Matrix4.translationValues(to.left, to.top, 0)
+            ..scaleByDouble(to.width / drawn.width, to.height / drawn.height, 1, 1)
+            ..translateByDouble(-drawn.left, -drawn.top, 0, 1))
+          .storage,
+    );
   }
 }
 
@@ -145,28 +154,29 @@ class PickRow<T> extends StatelessWidget implements RuledRow, SettingRow {
   final ValueChanged<T> onSelected;
 
   TextStyle _small(RuleMetrics m) => HandStyles.small(m).copyWith(fontSize: m.bodySize * 0.88);
-  double _name(RuleMetrics m, TextDirection d) => FitLine.widthOf(label, _small(m), d) + m.lineSpacing * 0.3;
-  double _words(RuleMetrics m, TextDirection d) =>
-      values.fold(0.0, (a, v) => a + FitLine.widthOf(textOf(v), HandStyles.body(m), d));
+  static double _width(String text, TextStyle style, bool bold) =>
+      FitLine.widthOf(text, FitLine.inked(style, bold: bold), TextDirection.ltr).ceilToDouble();
+  double _name(RuleMetrics m, bool bold) => _width(label, _small(m), bold) + m.lineSpacing * 0.3;
+  double _words(RuleMetrics m, bool bold) => values.fold(0.0, (a, v) => a + _width(textOf(v), HandStyles.body(m), bold));
 
   /// Beside its name when every circle keeps some air.
-  bool _beside(RuleMetrics m, double width, TextDirection d) => _name(m, d) + _words(m, d) + values.length * 2 * 11 <= width;
+  bool _beside(RuleMetrics m, double width, bool bold) => _name(m, bold) + _words(m, bold) + values.length * 2 * 11 <= width;
 
   @override
-  int rulesOn(RuleMetrics m, double width, TextDirection direction) =>
-      math.max(touchRules(m), _beside(m, width, direction) ? 1 : 2);
+  int rulesOn(RuleMetrics m, double width, {required bool bold}) =>
+      math.max(touchRules(m), _beside(m, width, bold) ? 1 : 2);
 
   @override
   Widget build(BuildContext context) {
     final m = RulesScope.of(context), l = m.lineSpacing;
-    final direction = Directionality.of(context);
+    final bold = MediaQuery.boldTextOf(context);
     return PageRow(
       child: LayoutBuilder(
         builder: (context, c) {
           final body = HandStyles.body(m), small = _small(m);
-          final words = _words(m, direction), name = _name(m, direction);
-          final beside = _beside(m, c.maxWidth, direction);
-          final rules = rulesOn(m, c.maxWidth, direction);
+          final words = _words(m, bold), name = _name(m, bold);
+          final beside = _beside(m, c.maxWidth, bold);
+          final rules = rulesOn(m, c.maxWidth, bold: bold);
           final free = (c.maxWidth - (beside ? name : 0) - words) / values.length / 2;
           final pad = math.min(Pick.roomy, free);
           final choices = Row(
@@ -175,7 +185,7 @@ class PickRow<T> extends StatelessWidget implements RuledRow, SettingRow {
                 Pick(
                   key: Key('$keyPrefix-${textOf(v).replaceAll(' ', '-')}'),
                   text: textOf(v),
-                  style: pad >= 9 ? body : body.copyWith(fontSize: body.fontSize! * (c.maxWidth - 18 * values.length) / words),
+                  style: pad >= 9 ? body : body.copyWith(fontSize: body.fontSize! * (c.maxWidth - 18 * values.length) / words * 0.98),
                   selected: v == selected,
                   semanticLabel: '$label ${textOf(v)}',
                   pad: math.max(9, pad),
@@ -217,7 +227,7 @@ class TickRow extends StatelessWidget implements SettingRow {
   final ValueChanged<bool> onChanged;
 
   @override
-  int rulesOn(RuleMetrics m, double width, TextDirection direction) => touchRules(m);
+  int rulesOn(RuleMetrics m, double width, {required bool bold}) => touchRules(m);
 
   @override
   Widget build(BuildContext context) {
@@ -229,7 +239,7 @@ class TickRow extends StatelessWidget implements SettingRow {
       onTap: () => onChanged(!value),
       child: Padding(
         padding: EdgeInsets.only(bottom: (touchRules(m) - 1) * m.lineSpacing),
-        child: CheckLine(boxKey: Key('$id-box'), label: label, value: value, onChanged: onChanged),
+        child: CheckLine(boxKey: Key('$id-box'), fit: true, label: label, value: value, onChanged: onChanged),
       ),
     );
   }

@@ -119,16 +119,17 @@ void main() {
       await closeApp(tester, s);
     });
 
-    testWidgets('always gives another, and leaving too', (tester) async {
+    testWidgets('gives another each time it is opened, and keeps the open one', (tester) async {
       ScribbleController.source = FileScribbles();
       for (final size in [ipad, phone]) {
         await open(tester, only: null, size: size);
         final seen = [c.sentence!.id];
         for (var i = 0; i < 4; i++) {
-          if (i.isOdd) {
-            await tester.tap(find.byKey(const Key('tab-practice-now')));
-            await finishFlip(tester);
-          }
+          // The open tab does nothing.
+          await toScribble(tester);
+          expect(c.sentence!.id, seen.last);
+          await tester.tap(find.byKey(Key(i.isOdd ? 'tab-practice-now' : 'tab-alphabets')));
+          await finishFlip(tester);
           await toScribble(tester);
           expect(seen, isNot(contains(c.sentence!.id)));
           seen.add(c.sentence!.id);
@@ -414,6 +415,8 @@ void main() {
       await open(tester, only: null, size: portrait);
       var most = 0.0;
       for (var i = 0; i < 25 && most < 2.5; i++) {
+        if (i > 0) await tester.tap(find.byKey(const Key('tab-practice-now')));
+        await finishFlip(tester);
         await toScribble(tester);
         final t = tester.widget<Transform>(find.ancestor(of: find.byKey(const Key('slot-scribble')), matching: find.byType(Transform)).first);
         most = math.atan2(t.transform.entry(1, 0), t.transform.entry(0, 0)).abs() * 180 / math.pi;
@@ -442,28 +445,25 @@ void main() {
     }
   });
 
-  testWidgets('quick settings: next, hints and a topic', (tester) async {
+  testWidgets('the ideas page: next, hints and a topic', (tester) async {
     ScribbleController.source = FileScribbles();
     await open(tester, only: null);
-    tester.state<NotebookState>(find.byType(Notebook)).toggleQuickSettings(true);
-    await tester.pumpAndSettle();
-    final scroll = find.descendant(of: find.byKey(const Key('quick-settings-sheet')), matching: find.byType(Scrollable)).first;
+    await tester.tap(find.byKey(const Key('tab-practice-ideas')));
+    await finishFlip(tester);
     Future<void> tap(String key) async {
-      await tester.scrollUntilVisible(find.byKey(Key(key)), 80, scrollable: scroll);
-      await tester.ensureVisible(find.byKey(Key(key)));
-      await tester.pumpAndSettle();
       await tester.tap(find.byKey(Key(key)));
-      await tester.pumpAndSettle();
+      await tester.pump(const Duration(milliseconds: 500));
     }
 
     final ticks = s.profile.interests;
     await tap('quick-next-scribble-off');
     await tap('quick-scribble-hints-lots');
-    await tap('quick-about-more');
     await tap('quick-topic-business');
     expect((c.nextScribble, c.hints, c.topic), (NextScribble.off, ScribbleHints.lots, 'business'));
-    expect(find.byKey(const Key('quick-topic-business')), findsNothing);
     expect(s.profile.interests, ticks);
+    // The open one is kept; the next is about it.
+    await tester.tap(find.byKey(const Key('tab-practice-now')));
+    await finishFlip(tester);
     await toScribble(tester);
     expect(c.sentence!.topics, contains('business'));
     await closeApp(tester, s);

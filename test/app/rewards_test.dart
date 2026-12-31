@@ -542,10 +542,10 @@ void main() {
       s.dispose();
     });
 
-    testWidgets('"shine" is a line in Settings', (tester) async {
+    testWidgets('"shine" is a line on the eye page', (tester) async {
       final s = await services();
       await pumpReal(tester, const Size(1180, 820), s);
-      await openTab(tester, 'settings');
+      await openTab(tester, 'practice-eye');
       await tester.tap(find.byKey(const Key('setting-shine-box')));
       await tester.pump(const Duration(milliseconds: 500));
       expect(s.profile.settings[RewardKeys.shine], false);

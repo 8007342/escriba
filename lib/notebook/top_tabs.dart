@@ -105,8 +105,8 @@ List<TopTab> topTabs(
     // The coils of the spine need their room.
     final width = first.width - 34;
     gap = width < 480 ? 6 : 10;
-    label = (width * 0.36).clamp(88.0, 196.0);
-    icon = ((width - label - gap * 5) / 5).clamp(40.0, 60.0);
+    label = math.min((width * 0.36).clamp(76.0, 196.0), width - 5 * (44 + gap));
+    icon = ((width - label - gap * 5) / 5).clamp(44.0, 60.0);
     mode = math.min((last.width - 40 - gap * 3) / 4, 92);
   } else {
     final width = first.width - 8;

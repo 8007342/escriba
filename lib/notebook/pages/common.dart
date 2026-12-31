@@ -302,8 +302,12 @@ class FitLine extends StatelessWidget {
     return w;
   }
 
+  /// [style] as it is written, with the system's bold text.
+  static TextStyle inked(TextStyle style, {required bool bold}) => bold ? style.copyWith(fontWeight: FontWeight.bold) : style;
+
   @override
   Widget build(BuildContext context) {
+    final style = inked(this.style, bold: MediaQuery.boldTextOf(context));
     return LayoutBuilder(
       builder: (context, c) {
         var s = style;

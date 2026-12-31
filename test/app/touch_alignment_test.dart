@@ -246,9 +246,9 @@ void main() {
       expect(side(pc), closeTo(42 * 96 / 25.4, 0.5));
     });
 
-    testWidgets('the quick settings sheet offers the writing size', (tester) async {
+    testWidgets('the eye page offers the writing size', (tester) async {
       final pc = await card(tester, laptop);
-      await tester.tap(find.byKey(const Key('practice-quick')));
+      await tester.tap(find.byKey(const Key('tab-practice-eye')));
       await tester.pumpAndSettle();
       final small = find.byKey(const Key('quick-writing-size-small'));
       expect(small, findsOneWidget);
@@ -258,26 +258,18 @@ void main() {
     });
   });
 
-  testWidgets('the tap that closes Quick Settings does not ink the slot beneath', (tester) async {
+  testWidgets('a tap on the slot while its page turns in does not ink it', (tester) async {
     final pc = await card(tester, phone);
     final ink = pc.inkFor(PracticeSlot.target);
     final r = surfaceOf(tester, slot('slot-target'));
-    await tester.tap(find.byKey(const Key('practice-quick')));
+    await tester.tap(find.byKey(const Key('tab-practice-pen')));
     await tester.pumpAndSettle();
-    expect(find.byKey(const Key('quick-settings-sheet')), findsOneWidget);
-    // Tap the dimmed lower half of the pad, over the writing slot.
-    final sheet = tester.getRect(
-      find.ancestor(of: find.byKey(const Key('quick-settings-sheet')), matching: find.byType(PaperPage)).first,
-    );
-    final below = Offset(r.center.dx, (math.max(r.top, sheet.bottom) + r.bottom) / 2);
-    expect(
-      r.contains(below) && !sheet.contains(below),
-      isTrue,
-      reason: 'the tap is over the slot, below the sheet ($r, $sheet)',
-    );
-    await tester.tapAt(below);
+    await tester.tap(find.byKey(const Key('quick-settings-close')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.tapAt(r.center);
     await tester.pumpAndSettle();
-    expect(find.byKey(const Key('quick-settings-sheet')), findsNothing);
+    expect(find.byKey(const Key('slot-target')), findsOneWidget);
     expect(ink.strokes, isEmpty);
     expect(ink.activeStroke, isNull);
   });

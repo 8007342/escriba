@@ -74,11 +74,12 @@ void main() {
     });
   }
 
-  testWidgets('outside Practice the notes and tags are plain decoration', (tester) async {
+  testWidgets('every tab works outside Practice too', (tester) async {
     await pumpApp(tester, const Size(1280, 720));
     await openTab(tester, 'alphabets');
-    expect(find.byKey(const Key('tab-practice-start')), findsNothing);
-    expect(find.byKey(const Key('tab-practice-now')), findsNothing);
+    await tapTab(tester, 'tab-practice-start');
+    expect(find.byKey(const Key('run-start')), findsOneWidget);
+    await openTab(tester, 'alphabets');
     // The Practice tab always lands on the active card.
     await tapTab(tester, 'tab-practice');
     expect(find.byKey(const Key('slot-target')), findsOneWidget);

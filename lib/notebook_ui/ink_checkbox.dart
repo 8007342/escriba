@@ -155,8 +155,11 @@ class CheckLine extends StatelessWidget {
     this.enabled = true,
     this.boxKey,
     this.textDirection,
+    this.fit = false,
   });
 
+  /// A label too long for its line is written smaller, not on two.
+  final bool fit;
   final String label;
   final bool value;
   final ValueChanged<bool>? onChanged;
@@ -178,6 +181,22 @@ class CheckLine extends StatelessWidget {
     if (scriptCode != null) {
       labelStyle = labelStyle.merge(HandStyles.script(scriptCode!, m.bodySize * 1.05, color: color));
     }
+    if (!fit) return _line(m, labelStyle);
+    return LayoutBuilder(
+      builder: (context, c) {
+        final bold = MediaQuery.boldTextOf(context);
+        final written = TextPainter(
+          text: TextSpan(text: label, style: bold ? labelStyle.copyWith(fontWeight: FontWeight.bold) : labelStyle),
+          textDirection: TextDirection.ltr,
+        )..layout();
+        final room = c.maxWidth - m.lineSpacing * 1.15, k = room / written.width;
+        written.dispose();
+        return _line(m, k < 1 ? labelStyle.copyWith(fontSize: labelStyle.fontSize! * k * 0.98) : labelStyle);
+      },
+    );
+  }
+
+  Widget _line(RuleMetrics m, TextStyle labelStyle) {
     return OnRules(
       child: Text.rich(
         TextSpan(

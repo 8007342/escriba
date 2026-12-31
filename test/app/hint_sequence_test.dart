@@ -85,6 +85,51 @@ void main() {
       expect(SchedulerBinding.instance.hasScheduledFrame, isFalse);
     });
 
+    sequenceTest('stop where the learner chose, and a tap still shows more', (t) async {
+      for (final reduce in [false, true]) {
+        for (final (progress, last) in [
+          (learning.HintProgress.tap, HintStep.blank),
+          (learning.HintProgress.glimpse, reduce ? HintStep.blank : HintStep.blankAgain),
+          (learning.HintProgress.letter, HintStep.full),
+          (learning.HintProgress.strokes, HintStep.strokes),
+        ]) {
+          final h = HintSequence()
+            ..prefs = (() => learning.HintPrefs(progress: progress))
+            ..reduceMotion = reduce
+            ..attach()
+            ..start(inputs())
+            ..strokesReady();
+          opened.add(h);
+          await t.pump(const Duration(seconds: 1));
+          for (var i = 0; i < 400; i++) {
+            await t.pump(ms * 100);
+          }
+          expect(h.step, last, reason: '${progress.name}, reduced: $reduce');
+          if (last == HintStep.blank) {
+            h.tap();
+            await t.pump(ms * 50);
+            expect(h.step, isNot(HintStep.blank));
+          }
+        }
+      }
+    });
+
+    sequenceTest('wait longer or shorter, as the learner chose', (t) async {
+      final i = inputs(), blank = hintWaits(i).blank;
+      for (final speed in learning.HintSpeed.values) {
+        final h = HintSequence()
+          ..prefs = (() => learning.HintPrefs(speed: speed))
+          ..attach()
+          ..start(i);
+        opened.add(h);
+        var at = 0;
+        for (; h.step == HintStep.blank && at < 60000; at += 10) {
+          await t.pump(ms * 10);
+        }
+        expect(at, closeTo(blank.inMilliseconds * speed.waits, 60), reason: speed.name);
+      }
+    });
+
     sequenceTest('the glimpse comes and goes, the model appears along the way', (t) async {
       final h = open(inputs());
       expect((h.model, h.icon), (0, HintIcon.closedEye));

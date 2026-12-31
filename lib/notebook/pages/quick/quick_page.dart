@@ -88,10 +88,10 @@ class _QuickPageState extends State<QuickPage> {
         // The rest of the page is paper to try the pen on, or the topics.
         final fills = widget.side != PageSide.left && widget.leaf != PracticeLeaf.voice && widget.leaf != PracticeLeaf.eye;
         if (!fills) return RuledPage(key: key, children: rows);
-        final paper = c.maxWidth - m.marginX + 2 - m.lineSpacing * 0.85, direction = Directionality.of(context);
+        final paper = c.maxWidth - m.marginX + 2 - m.lineSpacing * 0.85, bold = MediaQuery.boldTextOf(context);
         final used = !single
             ? 2 + second.length
-            : [...first, ...second].fold(2 + (tabbed ? touchRules(m) : 0), (a, row) => a + _rulesOf(row, m, paper, direction));
+            : [...first, ...second].fold(2 + (tabbed ? touchRules(m) : 0), (a, row) => a + _rulesOf(row, m, paper, bold));
         if (widget.leaf == PracticeLeaf.ideas) {
           return RuledPage(key: key, children: [...rows, _Topics(vm.scribbles, rules: all - used, noted: tabbed)]);
         }
@@ -111,8 +111,8 @@ class _QuickPageState extends State<QuickPage> {
     ),
   );
 
-  static int _rulesOf(Widget row, RuleMetrics m, double paper, TextDirection direction) => switch (row) {
-    final SettingRow r => r.rulesOn(m, paper, direction),
+  static int _rulesOf(Widget row, RuleMetrics m, double paper, bool bold) => switch (row) {
+    final SettingRow r => r.rulesOn(m, paper, bold: bold),
     InkLines() => InkLines.rulesFor(m, paper),
     InkDrops() => InkDrops.rulesFor(m),
     Row() => touchRules(m),
@@ -576,7 +576,7 @@ class _Topics extends StatelessWidget implements RuledRow {
       builder: (context, box) {
         // One circle's room between two of them.
         double size = 1, pad = 13;
-        final body = HandStyles.body(m);
+        final body = FitLine.inked(HandStyles.body(m), bold: MediaQuery.boldTextOf(context));
         // Each goes to the first line with room for it.
         List<List<(String?, String)>> lines() {
           final out = <(List<(String?, String)>, double)>[];
