@@ -57,7 +57,20 @@ class PracticePage extends StatelessWidget {
           return NothingToLearn(title: 'Practice', onLanguages: onLanguages);
         }
         return switch (side) {
-          PageSide.left => RuledPage(children: _promptRows(context, card, hide: hidesModelNow(vm, card))),
+          PageSide.left => LayoutBuilder(
+            builder: (context, c) {
+              final l = RulesScope.of(context).lineSpacing;
+              // Whole rows only: what does not fit is below, not cut in half.
+              final rows = (c.maxHeight / l + 0.01).floor();
+              return Align(
+                alignment: Alignment.topCenter,
+                child: SizedBox(
+                  height: rows * l,
+                  child: RuledPage(children: _promptRows(context, card, hide: hidesModelNow(vm, card), tight: rows < 17)),
+                ),
+              );
+            },
+          ),
           PageSide.right => _WritingPage(vm: vm, card: card, portrait: false),
           PageSide.single => _WritingPage(vm: vm, card: card, portrait: true),
         };
@@ -65,7 +78,8 @@ class PracticePage extends StatelessWidget {
     );
   }
 
-  List<Widget> _promptRows(BuildContext context, PromptCardView card, {bool hide = false}) {
+  /// [tight]: the page has few rows, so none stays blank.
+  List<Widget> _promptRows(BuildContext context, PromptCardView card, {bool hide = false, bool tight = false}) {
     final m = RulesScope.of(context);
     final k = card.known, t = card.target;
     final what = card.isWord ? 'new word' : 'new letter';
@@ -87,7 +101,7 @@ class PracticePage extends StatelessWidget {
             ],
           ),
         ),
-        const BlankLine(),
+        if (!tight) const BlankLine(),
       ] else if (showKnownSubtle) ...[
         PencilLine(
           '${card.knownScriptName}: ${k.glyph}  (${k.names.first})',
@@ -171,7 +185,7 @@ class PracticePage extends StatelessWidget {
         ),
       ),
       if (vm.styles.isNotEmpty && !asks) ...[
-        const BlankLine(),
+        if (!tight) const BlankLine(),
         PencilLine('which hand do you like?', margin: MarginNote('style', color: NotebookPalette.pencil)),
         for (final st in vm.styles) _StyleVote(vm: vm, style: st, size: m.lineSpacing * 0.7),
       ],
@@ -1068,7 +1082,14 @@ class PracticeSlotView extends StatelessWidget {
             // In the red margin for a right hand.
             left: pen.leftHanded ? box.right - m.smallSize * 1.3 : box.left - 14 - m.smallSize * 1.2,
             top: box.bottom - m.smallSize * 1.6,
-            child: IgnorePointer(child: Text('←', key: const Key('rtl-arrow'), style: HandStyles.small(m))),
+            child: IgnorePointer(
+              // The arrow that brings ink back has its place meanwhile.
+              child: ListenableBuilder(
+                listenable: ink,
+                builder: (context, child) => ink.canRestore ? const SizedBox.shrink() : child!,
+                child: Text('←', key: const Key('rtl-arrow'), style: HandStyles.small(m)),
+              ),
+            ),
           ),
       ],
     );

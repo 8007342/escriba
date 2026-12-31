@@ -8,6 +8,7 @@ import 'dart:io';
 import 'package:escriba/app/app.dart';
 import 'package:escriba/app/practice_controller.dart';
 import 'package:escriba/app/view_models.dart';
+import 'package:escriba/ink/model.dart' show InkPointerKind, InkSample;
 import 'package:escriba/learning/learning.dart' as learning;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
@@ -39,9 +40,11 @@ void main() {
   });
 
   void shot(String name, String script, String text, learning.Assistance level,
-      {bool word = false, bool left = false, bool check = false, bool legible = true, Map<String, Size> on = screens}) {
+      {bool word = false, bool left = false, bool check = false, bool legible = true, bool rubbed = false, double textSize = 1, Map<String, Size> on = screens}) {
     for (final MapEntry(key: screen, value: size) in on.entries) {
       testWidgets('$screen $name', (tester) async {
+        tester.platformDispatcher.textScaleFactorTestValue = textSize;
+        addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
         final s = await testServices(
           grader: FakeGrader(legible: legible, beauty: 0.6, feedbackKeys: legible ? ['grading.baseline'] : ['grading.shape']),
           profile: calibratedProfile(targets: [script]),
@@ -63,6 +66,22 @@ void main() {
             await tester.pump(const Duration(milliseconds: 100));
           }
         }
+        if (rubbed) {
+          final ink = p.inkFor(PracticeSlot.target), f = ink.frame!;
+          void stroke(List<Offset> at, int t) {
+            for (final (i, q) in at.indexed) {
+              final sample = InkSample(x: f.centerX + q.dx * f.unit, y: f.baselineY + q.dy * f.unit, tMicros: t + i * 20000);
+              i == 0 ? ink.beginStroke(InkPointerKind.pen, sample) : ink.addSample(sample);
+            }
+            ink.endStroke();
+          }
+
+          stroke(const [Offset(-0.5, -0.5), Offset(-0.45, -0.2), Offset(-0.5, 0)], 0);
+          stroke(const [Offset(0.1, -0.3), Offset(0.3, -0.3), Offset(0.5, -0.3)], 500000);
+          stroke([for (var i = 0; i <= 24; i++) Offset(0.15 + i * 0.012, (i ~/ 2).isEven ? -0.55 : -0.05)], 1000000);
+          await tester.pump(const Duration(milliseconds: 50));
+          await tester.pump(const Duration(milliseconds: 400));
+        }
         expect(tester.takeException(), isNull);
         await expectLater(find.byType(EscribaApp), matchesGoldenFile('${extra ?? '../../docs/ux'}/$screen-$name.png'));
         await tester.pumpWidget(const SizedBox());
@@ -76,6 +95,8 @@ void main() {
   shot('card-memory', 'cyrl', 'мама', recall, word: true);
   shot('card-checked', 'cyrl', 'ж', copy, check: true);
   shot('card-left-hand', 'cyrl', 'мама', copy, word: true, left: true, on: {'tablet-landscape': screens['tablet-landscape']!});
+  shot('card-larger-text', 'arab', 'بيت', copy, word: true, textSize: 1.35);
+  shot('card-rubbed-out', 'arab', 'بيت', recall, word: true, rubbed: true);
   if (extra == null) return;
   shot('x-latin', 'latn-fr', 'b', recall);
   shot('x-han', 'hans', '人', copy);
