@@ -22,6 +22,7 @@ class Stage0Thresholds {
     this.requireDots = false,
     this.wordWindowMatch = 0.6,
     this.wordWindowCoverage = 0.55,
+    this.fitToLines = false,
   });
 
   /// Total centreline length below which the attempt is "too little ink" (a tap).
@@ -83,6 +84,13 @@ class Stage0Thresholds {
   final double wordWindowMatch;
   final double wordWindowCoverage;
 
+  /// Ink is fitted to the extent of the reference's fine centrelines, the
+  /// shape it is compared with, and not to that of the 64² skeleton, which
+  /// moves by a whole pixel when a system draws the letter a little thinner.
+  /// Hebrew only: the limits of the other scripts were measured with the
+  /// skeleton, and Latin words lose 5 to 8% with the lines.
+  final bool fitToLines;
+
   /// Confusables whose own skeleton chamfer to the target is below this are
   /// treated as indistinguishable by shape (for example へ/ヘ) and skipped.
   final double indistinctChamfer;
@@ -130,6 +138,7 @@ class Stage0Thresholds {
     requireDots: requireDots ?? this.requireDots,
     wordWindowMatch: wordWindowMatch,
     wordWindowCoverage: wordWindowCoverage,
+    fitToLines: fitToLines,
   );
 }
 
@@ -173,7 +182,11 @@ class GradingConfig {
       // Right letters leaning a little lost to the look-alike whose foot
       // sticks out on that side (ח to ת, ם to ס), always for some words
       // where the system draws letters thinner (iOS, macOS).
-      'hebr': Stage0Thresholds(confusableMargin: 0.03, slants: [-0.25, -0.15, -0.07, 0.07, 0.15, 0.25]),
+      'hebr': Stage0Thresholds(
+        fitToLines: true,
+        confusableMargin: 0.03,
+        slants: [-0.25, -0.15, -0.07, 0.07, 0.15, 0.25],
+      ),
       'cyrl': Stage0Thresholds(wordWindowMatch: 0.66, wordWindowCoverage: 0.6),
       // Allow narrower handwritten forms under the headline. The same
       // fit applies to competing letters, with all pass thresholds intact.
