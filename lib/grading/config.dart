@@ -170,6 +170,10 @@ class GradingConfig {
     this.stage0PerScript = const {
       'arab': Stage0Thresholds(requireDots: true),
       'jpan': Stage0Thresholds(requireDots: true),
+      // Right letters leaning a little lost to the look-alike whose foot
+      // sticks out on that side (ח to ת, ם to ס), always for some words
+      // where the system draws letters thinner (iOS, macOS).
+      'hebr': Stage0Thresholds(confusableMargin: 0.03, slants: [-0.25, -0.15, -0.07, 0.07, 0.15, 0.25]),
       'cyrl': Stage0Thresholds(wordWindowMatch: 0.66, wordWindowCoverage: 0.6),
       // Allow narrower handwritten forms under the headline. The same
       // fit applies to competing letters, with all pass thresholds intact.
