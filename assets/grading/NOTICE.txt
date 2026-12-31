@@ -10,5 +10,16 @@ fitted into a unit box by tool/uji/import.dart, from:
   Creative Commons Attribution 4.0 International (CC BY 4.0),
   https://creativecommons.org/licenses/by/4.0/
 
-Each letter also has one example from the app's own stroke demos
+latn-uji-words.bin
+
+More of the same people's letters, made in the same way by tool/uji/words.dart:
+capitals, apostrophe and hyphen, and đ, ß, œ and æ put together from two of
+one writer's letters or signs.
+
+latn-net.bin
+
+A small classifier trained on the letters of these 40 people only, by
+tool/uji/words.dart.
+
+In latn-uji.bin each letter also has one example from the app's own stroke demos
 (assets/refs/latn). The changes made to the data are those named above.
