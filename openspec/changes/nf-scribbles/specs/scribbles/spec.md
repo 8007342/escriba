@@ -120,7 +120,7 @@ A scribble SHALL be composed of a sentence, a template, drawings, inks and adorn
 - **THEN** the two pages are identical
 
 ### Requirement: Composition rules
-No drawing SHALL depict the answer. Nothing SHALL be drawn in the box or the cleared band around it, and no drawing SHALL cover text. Drawings MAY overlap each other within set limits, and decoration SHALL cover at most 18% of the free paper. No text SHALL lie where the writing hand rests.
+No drawing SHALL depict the answer. Nothing SHALL be drawn in the box or the cleared band around it, and no drawing SHALL cover text. Drawings MAY overlap each other within set limits, and decoration SHALL cover at most 18% of the free paper.
 
 #### Scenario: The answer is "cat"
 - **WHEN** a scribble's missing word means cat
@@ -141,15 +141,15 @@ Drawings SHALL be shipped as prepared path data, not parsed from SVG in the app.
 - **THEN** no frame is scheduled
 
 ### Requirement: The build step checks the content
-A build step SHALL turn the writers' sentence files into packs and SHALL fail when a text does not have exactly one blank, a topic is unknown, a gloss or a context word's meaning is missing, a note or the text gives the answer away, or a drawing that shows the answer is not excluded for that sentence. Languages not checked by a native reader SHALL be named as beta on the Settings page.
+A build step SHALL turn the writers' sentence files into packs and SHALL leave a sentence out, naming it, when a text does not have exactly one blank, a topic is unknown, a gloss or a context word's meaning is missing, a note or the text gives the answer away, or a character is missing from the fonts of its page. It SHALL exclude for each sentence every drawing that shows the answer. Languages not checked by a native reader SHALL be named as beta on the Settings page.
 
 #### Scenario: Two blanks
 - **WHEN** a sentence has two blanks
-- **THEN** the build fails and names the sentence
+- **THEN** the sentence is left out and named, and the others are built
 
 #### Scenario: A drawing of the answer
 - **WHEN** the library has a drawing tagged with a sentence's answer and the sentence does not avoid that tag
-- **THEN** the build fails and proposes the tag
+- **THEN** the build excludes that drawing for the sentence
 
 ### Requirement: The riffle is finite and may be silent
 The riffle SHALL run once and stop. Its sound SHALL be made on the device, SHALL play only when the browser allows sound, and nothing SHALL wait for it. With reduced motion the pages SHALL cross-fade without riffle or sound.

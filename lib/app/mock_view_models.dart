@@ -540,6 +540,9 @@ class MockLanguages extends ChangeNotifier implements LanguagesViewModel {
   List<InterestOption> get interests => List.unmodifiable(_interests);
 
   @override
+  String? get topicsNote => null;
+
+  @override
   void setInterest(String id, bool selected) {
     final i = _interests.indexWhere((o) => o.id == id);
     if (i < 0) return;

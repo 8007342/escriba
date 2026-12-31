@@ -52,7 +52,7 @@ class Profile {
   factory Profile.defaults() => const Profile(
         knownLanguages: DefaultSelection.knownLanguages,
         targetScripts: DefaultSelection.targetScripts,
-        interests: ['people_family', 'food', 'home', 'body_health', 'nature', 'animals', 'colors_shapes', 'numbers_math', 'time_calendar', 'travel_places', 'work', 'school_science', 'feelings', 'clothing', 'weather', 'actions', 'gardening', 'crochet_knitting', 'cooking', 'music', 'sports', 'astronomy', ],
+        interests: ['people_family', 'food', 'home', 'body_health', 'nature', 'animals', 'colors_shapes', 'numbers_math', 'time_calendar', 'travel_places', 'work', 'school_science', 'feelings', 'clothing', 'weather', 'actions', 'gardening', 'crochet_knitting', 'cooking', 'music', 'sports', 'astronomy', 'chemistry', 'physics', 'biology', 'countries', 'business', 'technology', 'money_shopping', 'art_books', 'holidays', 'sea'],
       );
 
   final int schemaVersion;

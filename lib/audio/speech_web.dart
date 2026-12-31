@@ -52,6 +52,9 @@ class WebSpeechService implements SpeechService {
   final Map<int, Completer<JSObject>> _pending = {};
   _JsWorker? _worker;
   JSObject? _audioCtx;
+
+  /// The app's one audio context (null before the first touch).
+  JSObject? get audioContext => _audioCtx;
   JSObject? _activeSource;
   JSObject? _activeGain;
   int _reqId = 0;

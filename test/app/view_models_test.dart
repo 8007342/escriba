@@ -68,6 +68,7 @@ void main() {
       final langs = RealLanguages(s);
       expect([for (final r in langs.rows) if (r.understood) r.tag], ['en', 'es', 'fr']);
       expect(langs.interests.where((i) => i.hobby), isNotEmpty);
+      expect(langs.interests, hasLength(32), reason: 'every topic but the world words');
       expect(langs.interests.every((i) => i.selected), isTrue);
       langs.setInterest('gardening', false);
       langs.setUnderstood('fr', false);
