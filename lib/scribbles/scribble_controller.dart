@@ -778,7 +778,15 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
 
   void _inkEvent(InkEvent e) {
     if (sentence == null) return;
-    if (e == InkEvent.penDown || e == InkEvent.penUp || e == InkEvent.cancel) flow.pen = e == InkEvent.penDown;
+    // A stroke ends in a lifted pen, or in ink rubbed out or put back.
+    switch (e) {
+      case InkEvent.penDown:
+        flow.pen = true;
+      case InkEvent.penUp || InkEvent.cancel || InkEvent.erase || InkEvent.restore:
+        flow.pen = false;
+      case InkEvent.undo || InkEvent.clear || InkEvent.hover:
+        break;
+    }
     switch (e) {
       case InkEvent.penDown:
         holdTurn();
