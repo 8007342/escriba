@@ -22,7 +22,7 @@ import '../../test/scribbles/scribble_app.dart';
 import '../../test/scribbles/scribble_page_test.dart' show Shares;
 
 /// What to do before the picture.
-enum Then { nothing, tap, tapTwice, quiet, flash, spoken, guessed, demo, settings, right, ugly, wrong, riffle }
+enum Then { nothing, tap, tapTwice, quiet, flash, spoken, guessed, demo, settings, right, ugly, closer, wrong, riffle }
 
 void main() {
   setUpAll(() async {
@@ -59,7 +59,7 @@ void main() {
       refFinder: loader.find,
       speech: voice,
       grader: FakeGrader(
-        legible: then != Then.wrong && then != Then.ugly,
+        legible: !const [Then.wrong, Then.ugly, Then.closer].contains(then),
         even: 0.97,
         highlight: then != Then.ugly ? null : (strokes) => InkHighlight(extra: [[for (final p in strokes.last.points.skip(strokes.last.points.length ~/ 2)) P2(p.x, p.y)]]),
       )..canBeRead = then == Then.ugly,
@@ -77,6 +77,11 @@ void main() {
       c.next();
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 100));
+    }
+    if (then == Then.closer) {
+      await writeInBox(tester, c, at: .3);
+      await tester.tap(find.byKey(const Key('practice-check')));
+      await tester.pump();
     }
     if (then == Then.right || then == Then.ugly || then == Then.wrong || then == Then.riffle) {
       await writeInBox(tester, c, at: .3);
@@ -157,6 +162,7 @@ void main() {
     }
   }
   testWidgets('ugly, but readable', (t) => shot(t, 'phone-ugly', phone, track: es, id: 'es.home.5', hints: ScribbleHints.off, then: Then.ugly));
+  testWidgets('a second look', (t) => shot(t, 'phone-closer', phone, track: es, id: 'es.home.5', hints: ScribbleHints.off, then: Then.closer));
   testWidgets('left hand', (t) => shot(t, 'landscape-left-hand', ipad, track: en, id: 'en.gardening.1', left: true, then: Then.right));
   testWidgets('arabic', (t) => shot(t, 'landscape-arabic', ipad, track: ar, id: 'ar.travel_places.15'));
   testWidgets('hebrew', (t) => shot(t, 'phone-hebrew', phone, track: he, id: 'he.clothing.2'));

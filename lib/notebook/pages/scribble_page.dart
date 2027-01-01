@@ -12,6 +12,7 @@ import '../../scribbles/hint_plan.dart';
 import '../../scribbles/hints.dart';
 import '../../scribbles/model.dart' show ScribbleSentence;
 import '../../scribbles/painter.dart';
+import '../../scribbles/reading.dart' show lookingCloser;
 import '../../scribbles/scribble_controller.dart';
 import '../../scribbles/share/share_scribble.dart' show ShareScribble;
 import '../../scribbles/spec.dart';
@@ -237,6 +238,18 @@ class _WrittenState extends State<_Written> {
                   right: 8,
                   height: top,
                   child: ScribbleVerdict(fb: fb, reward: c.reward),
+                )
+              else if (c.looksCloser)
+                Positioned(
+                  key: const Key('scribble-looks-closer'),
+                  left: textLeft,
+                  top: 0,
+                  right: 8,
+                  height: top,
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: Semantics(liveRegion: true, child: Text(lookingCloser, style: HandStyles.small(m))),
+                  ),
                 ),
               ..._box(context, spec, down, pen),
             ],
