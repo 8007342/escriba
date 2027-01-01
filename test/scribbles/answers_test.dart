@@ -102,6 +102,44 @@ void main() {
     expect('$clean', isNot(contains('ugly')));
   });
 
+  testWidgets('a second look is announced before it is taken, and only when needed', (tester) async {
+    final note = find.byKey(const Key('scribble-looks-closer'));
+    await open(tester, only: sentenceOf('es.home.5'), strong: true);
+    await writeInBox(tester, c);
+    grader
+      ..legible = false
+      ..canBeRead = true;
+    await tester.tap(find.byKey(const Key('practice-check')));
+    await tester.pump();
+    expect(note, findsOneWidget);
+    expect((c.busy, c.feedback), (true, null));
+    for (var i = 0; i < 4; i++) {
+      await tester.pump(const Duration(milliseconds: 20));
+    }
+    expect(note, findsNothing);
+    expect(c.phase, ScribblePhase.right);
+    await tester.pump(const Duration(milliseconds: 900));
+    // Left in the middle of it: nothing is held against the next one.
+    c.next();
+    await tester.pump();
+    await writeInBox(tester, c);
+    await tester.tap(find.byKey(const Key('practice-check')));
+    await tester.pump();
+    c.next();
+    await tester.pump(const Duration(milliseconds: 100));
+    expect((c.busy, c.looksCloser, c.feedback), (false, false, null));
+    // Plainly right: no note at any time.
+    await writeInBox(tester, c);
+    grader.legible = true;
+    await tester.tap(find.byKey(const Key('practice-check')));
+    for (var i = 0; i < 4; i++) {
+      await tester.pump(const Duration(milliseconds: 20));
+      expect(note, findsNothing);
+    }
+    expect(c.phase, ScribblePhase.right);
+    await closeApp(tester, s);
+  });
+
   testWidgets('what cannot be read does not pass', (tester) async {
     await open(tester, only: sentenceOf('es.home.5'), strong: true);
     await answer(tester, right: false);

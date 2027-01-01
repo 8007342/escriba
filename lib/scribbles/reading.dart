@@ -2,6 +2,8 @@
 /// read is right, however ugly.
 library;
 
+import 'package:flutter/scheduler.dart';
+
 import '../app/view_models.dart' show AttemptFeedbackView, FeedbackNote, FeedbackTone;
 import '../grading/grading_core.dart';
 import 'mulberry.dart';
@@ -32,6 +34,19 @@ extension Reading on Assessment {
           judge: byEye ? null : judge,
           ownShape: ownShape,
         );
+}
+
+/// Said while the grader takes its second look.
+const lookingCloser = 'hm, let me look closer ...';
+
+/// Until what was just changed is on the screen: the second look takes up to a
+/// second or two of the one thread there is, and nothing can be drawn then.
+Future<void> untilDrawn() async {
+  final b = SchedulerBinding.instance;
+  if (!b.framesEnabled) return;
+  await b.endOfFrame;
+  // The browser shows a frame only once its callback has returned.
+  await Future<void>.delayed(const Duration(milliseconds: 8));
 }
 
 /// What is said of writing that can just be read.

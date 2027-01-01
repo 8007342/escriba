@@ -611,6 +611,10 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
   bool _busy = false;
   bool get busy => _busy;
 
+  /// Not plainly right, and so looked at again: can it be read?
+  bool _closer = false;
+  bool get looksCloser => _closer;
+
   AttemptFeedbackView? feedback;
 
   @override
@@ -709,6 +713,7 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
     _page = null;
     _left = false;
     _busy = false;
+    _closer = false;
     _held = false;
   }
 
@@ -904,7 +909,7 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
   }
 
   /// [forReading]: whether it can be read, however ugly.
-  Future<Assessment> _grade(_Writing w, List<GradingStroke> strokes, LessonFrame frame, {bool forReading = true}) {
+  Future<Assessment> _grade(_Writing w, List<GradingStroke> strokes, LessonFrame frame, {required bool forReading}) {
     final glyph = _glyph;
     final style = TextStyle(fontFamily: w.style.fontFamily, fontSize: frame.unit);
     return glyph == null || w.text != glyph.glyph
@@ -949,14 +954,28 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
     Assessment seen;
     String? other;
     try {
-      var a = await _grade(w, strokes, frame);
+      // Most answers are plainly right; only the others are read slowly.
+      var a = await _grade(w, strokes, frame, forReading: false);
       for (final other in a.legible ? const <_Writing>[] : _also) {
-        final b = await _grade(other, strokes, frame);
-        // Well written in the other hand beats just readable in the first.
-        if (!b.legible && (a.reads || !b.reads && (!b.byEye || a.byEye))) continue;
+        final b = await _grade(other, strokes, frame, forReading: false);
+        if (!b.legible) continue;
         a = b;
         w = other;
-        if (b.legible) break;
+        break;
+      }
+      if (!a.legible) {
+        _closer = true;
+        notifyListeners();
+        await untilDrawn();
+        if (_disposed || !identical(x, sentence)) return;
+        a = await _grade(w, strokes, frame, forReading: true);
+        for (final other in a.reads ? const <_Writing>[] : _also) {
+          final b = await _grade(other, strokes, frame, forReading: true);
+          if (!b.reads && (!b.byEye || a.byEye)) continue;
+          a = b;
+          w = other;
+          if (b.reads) break;
+        }
       }
       if (!a.reads && !a.byEye) {
         if (await _otherWord(x, strokes, frame) case (final word, final b, final by)?) {
@@ -970,7 +989,8 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
       }
       seen = a;
     } finally {
-      _busy = false;
+      // Another scribble has its own check.
+      if (identical(x, sentence)) _busy = _closer = false;
     }
     if (_disposed || !identical(x, sentence)) return;
     if (_detector.phase != CheckPhase.committed && _detector.phase != CheckPhase.recorded) {
