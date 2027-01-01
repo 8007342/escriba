@@ -17,7 +17,7 @@ import '../app/adapters.dart';
 import '../app/demo_loader.dart';
 import '../app/help_credit.dart';
 import '../app/hint_sequence.dart';
-import '../app/practice_controller.dart' show highlightView, toneFeedback;
+import '../app/teacher_feedback.dart';
 import '../app/reading_margin.dart';
 import '../app/rewards.dart';
 import '../app/script_info.dart';
@@ -637,6 +637,9 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
 
   AttemptFeedbackView? feedback;
 
+  /// What the teacher said last of each item.
+  final _notes = NoteMemory();
+
   @override
   RewardView? reward;
 
@@ -1055,6 +1058,22 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
     _phase = a.legible ? ScribblePhase.right : ScribblePhase.wrong;
     _held = false;
     ink.unread = read.length == ink.inkStrokes.length ? const {} : ink.inkStrokes.toSet().difference(read.toSet());
+    final teacher = TeacherVerdict.of(
+      a,
+      context: NoteContext(
+        text: w.text,
+        script: info.gradingKey,
+        ink: pointsOfInk(strokes),
+        isWord: !isSingle,
+        met: facts.met,
+        calligraphy: s.calligraphyFeedback,
+        print: w.hand == null,
+        memory: _notes,
+        itemKey: itemKey ?? '',
+      ),
+      facts: facts,
+      unfinished: commit.unfinished,
+    );
     // Joined writing only the eye can compare is neither right nor wrong.
     feedback = other != null
         ? AttemptFeedbackView(
@@ -1068,14 +1087,9 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
         ? uglyFeedback(hash32([seed, read.length]))
         : toneFeedback(
       legible: a.legible,
-      keys: [
-        for (final k in a.feedbackKeys)
-          if (s.calligraphyFeedback || !k.startsWith('grading.quality.')) k,
-      ],
-      confusedWith: a.confusedWith,
-      unfinished: commit.unfinished,
+      teacher: teacher,
       facts: facts,
-    )).withHighlight(highlightView(seen, strokes, w.text));
+    )).withHighlight(other == null && !seen.ugly ? teacher.highlight(a, w.text) : teacher.highlight(a, w.text)?.withoutMarks);
     reward = a.byEye || other != null ? null : _rewards.decide(facts);
     final spec = _spec;
     if (a.legible) {

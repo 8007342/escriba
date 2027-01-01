@@ -12,13 +12,14 @@ import '../app/adapters.dart';
 import '../app/guide_heights.g.dart';
 import '../app/platform/pen_watch.dart';
 import '../app/platform/save_text.dart';
-import '../app/practice_controller.dart' show highlightView;
 import '../app/reading_margin.dart';
 import '../app/script_info.dart';
 import '../app/services.dart';
+import '../app/teacher_feedback.dart';
 import '../app/writing_size.dart';
 import '../content/asset_loader.dart';
 import '../content/catalog.dart';
+import '../grading/grading_core.dart' show NoteContext;
 import '../ink/ink_controller.dart';
 import '../ink/ink_surface.dart' show GuideKind;
 import '../ink/input/capability_probe.dart';
@@ -400,7 +401,15 @@ class _BenchPageState extends State<BenchPage> {
       final cell = writingCellPx(WritingSize.auto, InputClass.fine)!;
       final frame = shiftFrame(benchFrame(s, t.track, t.text, Size(c.maxWidth - 2 * indent, c.maxHeight), cell: cell), Offset(indent, 0));
       final r = _record, a = _reading?.a;
-      final marks = r == null || a == null ? null : highlightView(a, gradingStrokes(readInk(_ink.inkStrokes, r.frame)), r.asked);
+      final marks = r == null || a == null ? null : TeacherVerdict.of(
+        a,
+        context: NoteContext(
+          text: r.asked,
+          script: 'latn',
+          ink: pointsOfInk(gradingStrokes(readInk(_ink.inkStrokes, r.frame))),
+          isWord: r.asked.length > 1,
+        ),
+      ).highlight(a, r.asked);
       return DecoratedBox(
         key: _paper,
         decoration: BoxDecoration(border: Border.all(color: NotebookPalette.rule), borderRadius: BorderRadius.circular(6)),

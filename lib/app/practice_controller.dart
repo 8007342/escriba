@@ -32,161 +32,10 @@ import 'rivals.dart';
 import 'script_info.dart';
 import 'section.dart' show PracticeLeaf;
 import 'services.dart';
+import 'teacher_feedback.dart';
 import 'view_models.dart';
 
-/// Short red-pen notes for grader feedback keys.
-String hintFor(String key, {String? confusedWith}) => switch (key) {
-  FeedbackKeys.tooLittleInk => 'write a bit more',
-  FeedbackKeys.scribble => 'no scribbles: slow down',
-  FeedbackKeys.shape => 'look at the model again',
-  FeedbackKeys.missingParts => 'a part is missing',
-  FeedbackKeys.extraInk => 'extra marks',
-  FeedbackKeys.confusable => confusedWith == null ? 'looks like another letter' : 'that looks like $confusedWith',
-  FeedbackKeys.confusableDots => 'check the dots',
-  FeedbackKeys.writeLarger => 'write it larger',
-  FeedbackKeys.writeSmaller => 'write it smaller',
-  FeedbackKeys.aspect => 'mind its width',
-  FeedbackKeys.baseline => 'sit it on the line',
-  FeedbackKeys.moveIntoBox => 'write inside the box',
-  FeedbackKeys.strokeCount => 'count the strokes',
-  FeedbackKeys.strokeOrder => 'stroke order: watch the demo',
-  FeedbackKeys.strokeDirection => 'a stroke runs the wrong way',
-  FeedbackKeys.slant => 'keep it upright',
-  FeedbackKeys.fluency => 'one smooth movement',
-  FeedbackKeys.smoothness => 'steadier lines',
-  FeedbackKeys.widthRhythm => 'vary the pressure',
-  _ => key,
-};
-
-/// Tone of a grader feedback key for an attempt that was [legible] or not.
-///
-/// * problem (red): illegible marks, wrong stroke count, order or direction,
-///   and shape faults that made the attempt illegible;
-/// * maybe (amber): the attempt is legible but its shape, size, position or
-///   calligraphy could be better.
-FeedbackTone feedbackToneFor(String key, {required bool legible}) => switch (key) {
-  FeedbackKeys.tooLittleInk ||
-  FeedbackKeys.scribble ||
-  FeedbackKeys.strokeCount ||
-  FeedbackKeys.strokeOrder ||
-  FeedbackKeys.strokeDirection => FeedbackTone.problem,
-  FeedbackKeys.shape ||
-  FeedbackKeys.missingParts ||
-  FeedbackKeys.extraInk ||
-  FeedbackKeys.confusable ||
-  FeedbackKeys.confusableDots => legible ? FeedbackTone.maybe : FeedbackTone.problem,
-  FeedbackKeys.writeLarger ||
-  FeedbackKeys.writeSmaller ||
-  FeedbackKeys.aspect ||
-  FeedbackKeys.baseline ||
-  FeedbackKeys.moveIntoBox => FeedbackTone.maybe,
-  _ when key.startsWith('grading.quality.') => FeedbackTone.maybe,
-  _ => legible ? FeedbackTone.maybe : FeedbackTone.problem,
-};
-
-/// The toned feedback for an attempt: the verdict, at most two notes and
-/// the pace. The level of [facts] sets the tone: a woah is written in blue
-/// and needs no notes, a good attempt has the praise of `Rewards`, and one
-/// that passes with nothing to improve gets a green "easy to read". An
-/// attempt graded while it still looked [unfinished] leads with an amber
-/// "unfinished?" note. [untidy] is neither right nor wrong.
-AttemptFeedbackView toneFeedback({
-  required bool legible,
-  required List<String> keys,
-  String? confusedWith,
-  bool unfinished = false,
-  double? paceRatio,
-  bool hard = false,
-  bool untidy = false,
-  AttemptFacts? facts,
-}) {
-  if (untidy) {
-    return AttemptFeedbackView(
-      legible: false,
-      untidy: true,
-      verdictTone: FeedbackTone.maybe,
-      hints: [
-        // "Look at the model again" would say the same twice, in small print.
-        if (keys.isEmpty || keys.first == FeedbackKeys.shape)
-          const FeedbackNote('I can read it. Now the shape', FeedbackTone.maybe)
-        else ...[
-          const FeedbackNote('I can read it. Now the shape:', FeedbackTone.maybe),
-          FeedbackNote(hintFor(keys.first), FeedbackTone.maybe),
-        ],
-      ],
-    );
-  }
-  final level = facts == null ? RewardLevel.pass : levelOf(facts);
-  final woah = legible && !unfinished && level == RewardLevel.woah;
-  // Quick is only praised for a letter that is also well formed.
-  final a = facts?.assessment;
-  final formed = a == null || (a.ownShape ? level != RewardLevel.pass : a.scores.match >= 0.85);
-  final hints = [
-    if (unfinished) const FeedbackNote(unfinishedHint, FeedbackTone.maybe),
-    if (!woah)
-      for (final k in keys.take(unfinished ? 1 : 2)) FeedbackNote(hintFor(k, confusedWith: confusedWith), feedbackToneFor(k, legible: legible)),
-  ];
-  final clean = legible && hints.isEmpty;
-  final verdict = !legible
-      ? FeedbackTone.problem
-      : woah
-      ? FeedbackTone.excellent
-      : FeedbackTone.good;
-  if (clean && hard) {
-    hints.add(const FeedbackNote('that was a hard one', FeedbackTone.excellent));
-  } else if (clean && level == RewardLevel.pass) {
-    hints.add(const FeedbackNote('easy to read', FeedbackTone.good));
-  }
-  // Praise takes the place of the pace: that it was slow is then a note.
-  final slow = legible && paceRatio != null && paceRatio > 1.5 && level != RewardLevel.pass && hints.length < 2;
-  if (slow) hints.add(FeedbackNote(paceNoteFor(paceRatio)!, FeedbackTone.maybe));
-  return AttemptFeedbackView(
-    legible: legible,
-    verdictTone: verdict,
-    hints: hints,
-    paceRatio: paceRatio,
-    paceNote: paceRatio == null || slow || paceRatio < 0.8 && !(legible && formed) ? null : paceNoteFor(paceRatio),
-    paceTone: paceRatio == null || legible && paceRatio < 0.8 && !formed ? FeedbackTone.good : paceToneFor(paceRatio, legible: legible),
-  );
-}
-
-/// The error highlight of assessment [a] of [strokes] (the graded ink,
-/// slot coordinates) for [glyph]: the regions only on a not-legible attempt,
-/// the strokes the stroke matcher rejected on any attempt, and the model
-/// placed on the ink (null: nothing to show).
-InkHighlightView? highlightView(Assessment a, List<GradingStroke> strokes, String glyph) {
-  final h = a.highlight;
-  List<Offset> line(List<P2> l) => [for (final p in l) Offset(p.x, p.y)];
-  final t = h.fontTransform;
-  final view = InkHighlightView(
-    extra: a.legible ? const [] : [for (final l in h.extra) line(l)],
-    missing: a.legible ? const [] : [for (final l in h.missing) line(l)],
-    strokes: [
-      for (final i in h.strokes)
-        if (i < strokes.length) [for (final p in strokes[i].points) Offset(p.x, p.y)],
-    ],
-    model: t == null ? [for (final l in h.model) line(l)] : const [],
-    modelGlyph: t == null ? null : glyph,
-    modelTransform: t == null ? null : (t.sx, t.kx, t.sy, t.dx, t.dy),
-    showErrors: !a.legible,
-    ownShape: a.ownShape,
-  );
-  return view.hasErrors || view.hasModel ? view : null;
-}
-
-/// Tone of the pace: quick is excellent, slow a maybe ("speed comes with
-/// practice"), the rest good. Speed is not praised on an illegible attempt:
-/// its pace is written in the verdict's red.
-FeedbackTone paceToneFor(double ratio, {bool legible = true}) {
-  if (ratio > 1.5) return FeedbackTone.maybe;
-  if (!legible) return FeedbackTone.problem;
-  if (ratio < 0.8) return FeedbackTone.excellent;
-  return FeedbackTone.good;
-}
-
-/// The hint added when an attempt was graded while it still looked
-/// unfinished (the incomplete wait ran out).
-const unfinishedHint = 'unfinished?';
+export 'teacher_feedback.dart';
 
 /// Longest pause between strokes of [strokes] (null: fewer than two).
 Duration? longestPause(List<InkStroke> strokes) {
@@ -497,6 +346,9 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   WordEntry? _word;
   PromptCardView? _view;
   AttemptFeedbackView? _feedback;
+
+  /// What the teacher said last of each item.
+  final _notes = NoteMemory();
   Assessment? _assessment;
   int? _attemptId;
   bool? _rating;
@@ -2241,10 +2093,6 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
       final ratio = expected == null || expected.inMicroseconds <= 0
           ? null
           : duration.inMicroseconds / expected.inMicroseconds;
-      final keys = [
-        for (final k in a.feedbackKeys)
-          if (s.calligraphyFeedback || !k.startsWith('grading.quality.')) k,
-      ];
       final before = _itemState(c);
       final facts = AttemptFacts(
         assessment: a,
@@ -2275,18 +2123,33 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
           learning.knownUntidy(a, met: facts.met || facts.state.isAcquiredOrBetter, config: config);
       // Ink too far outside the box was not read: it says so by being faint.
       _target.unread = ink.length == _target.inkStrokes.length ? const {} : _target.inkStrokes.toSet().difference(ink.toSet());
+      final teacher = TeacherVerdict.of(
+        a,
+        context: NoteContext(
+          text: facts.text,
+          script: info.gradingKey,
+          ink: pointsOfInk(gradingStrokes(ink)),
+          isWord: facts.isWord,
+          met: facts.met,
+          calligraphy: s.calligraphyFeedback,
+          print: written == null,
+          memory: _notes,
+          itemKey: facts.itemKey,
+        ),
+        facts: facts,
+        untidy: untidy,
+        unfinished: facts.unfinished,
+      );
       _feedback = (byEye
           ? const AttemptFeedbackView(legible: false, verdictTone: FeedbackTone.maybe, compare: true)
           : toneFeedback(
         legible: a.legible,
-        keys: keys,
-        confusedWith: a.confusedWith,
-        unfinished: facts.unfinished,
+        teacher: teacher,
         paceRatio: ratio,
         hard: hard,
         untidy: untidy,
         facts: facts,
-      )).withHighlight(highlightView(a, gradingStrokes(ink), item?.glyph ?? word!.text));
+      )).withHighlight(teacher.highlight(a, facts.text));
       final reward = _reward = byEye ? null : _rewards.decide(facts);
       E2e.log(
         'attempt graded legible=${a.legible} ${c.script}:${c.itemId} reason=${commit.reason.name}${retry ? ' retry' : ''}',

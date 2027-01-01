@@ -32,7 +32,7 @@ abstract final class LatinJudgeConfig {
 
 /// What the judge says of one letter.
 class LetterVerdict {
-  const LetterVerdict({required this.right, required this.distance, this.looksLike});
+  const LetterVerdict({required this.right, required this.distance, this.looksLike, this.nearer});
 
   final bool right;
 
@@ -43,6 +43,10 @@ class LetterVerdict {
   /// Another letter that is nearer than the one asked (also said of a right
   /// one, which may be "nearly the nearest").
   final String? looksLike;
+
+  /// How sure [looksLike] is, as far as it was measured: its distance over
+  /// that of the letter asked, and over the limit.
+  final ({double ratio, double distance})? nearer;
 
   /// How near it is, 1 (a letter somebody wrote) to 0.7 (just near enough).
   double get closeness => 1 - 0.3 * (distance / ElasticConfig.absolute).clamp(0.0, 1.0);
@@ -200,6 +204,12 @@ class LatinJudge {
       right: false,
       distance: math.max(first.own, ElasticConfig.absolute),
       looksLike: first.letter,
+      nearer: first.letter == null
+          ? null
+          : (
+              ratio: first.own.isFinite ? first.other / first.own : first.other / ElasticConfig.absolute,
+              distance: first.other / ElasticConfig.absolute,
+            ),
     );
   }
 

@@ -1,6 +1,7 @@
 /// Assessment result types. Pure Dart.
 library;
 
+import 'detail.dart';
 import 'highlight.dart';
 import 'latin_word.dart' show LetterReading;
 
@@ -86,6 +87,7 @@ class StrokeOrderResult {
     required this.strokeMatches,
     required this.inversions,
     required this.matchedOrder,
+    this.late,
   });
 
   final int expectedCount;
@@ -109,6 +111,10 @@ class StrokeOrderResult {
 
   /// Index into the reference's accepted orders that fitted best (0 = canonical).
   final int matchedOrder;
+
+  /// The first stroke that came too late: its learner stroke index, and the
+  /// number (from 1) it should have had.
+  final ({int stroke, int number})? late;
 
   double get countScore => expectedCount == 0
       ? 1
@@ -172,6 +178,7 @@ class Assessment {
     this.preference,
     this.beauty,
     this.highlight = InkHighlight.none,
+    this.detail = AssessmentDetail.none,
     this.letters,
     this.letterQualities,
     this.reading,
@@ -252,6 +259,9 @@ class Assessment {
   /// after a check; not stored: it is recomputed from the strokes).
   final InkHighlight highlight;
 
+  /// What the teacher's sentence is chosen from (not stored).
+  final AssessmentDetail detail;
+
   Assessment copyWith({
     String? otherHand,
     List<String>? feedbackKeys,
@@ -260,6 +270,7 @@ class Assessment {
     double? preference,
     double? beauty,
     InkHighlight? highlight,
+    AssessmentDetail? detail,
     Map<String, Object>? measures,
     bool? readable,
   }) => Assessment(
@@ -275,6 +286,7 @@ class Assessment {
     preference: preference ?? this.preference,
     beauty: beauty ?? this.beauty,
     highlight: highlight ?? this.highlight,
+    detail: detail ?? this.detail,
     letters: letters,
     letterQualities: letterQualities,
     reading: reading,

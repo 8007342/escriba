@@ -14,6 +14,7 @@ library;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
+import '../grading/teacher_note.dart' show MarkForm;
 import '../ink/ink_controller.dart';
 import '../ink/render/ink_painters.dart' show GuideKind;
 import '../ink/render/pen.dart' show PenSettings;
@@ -32,6 +33,7 @@ export '../ink/render/pen.dart';
 export '../learning/assistance.dart' show Assistance;
 export '../learning/practice_focus.dart' show PracticeMode;
 export '../notebook_ui/theme.dart' show FeedbackTone;
+export '../grading/teacher_note.dart' show MarkForm;
 export 'hint_sequence.dart' show HintIcon, HintSequence, HintStep;
 export 'rewards.dart' show RewardLevel, RewardView;
 export 'script_info.dart' show HandChoice;
@@ -707,31 +709,37 @@ class FeedbackNote {
   String toString() => '$text (${tone.name})';
 }
 
-/// The error highlight on a checked attempt, in the writing slot's
-/// coordinates (practice-session spec, "Error highlight"): the learner's
-/// own ink stays as written; the teacher marks it.
+/// One mark of the teacher on the ink, in the writing slot's coordinates.
+@immutable
+class InkMark {
+  const InkMark(this.form, this.points, {required this.tone, this.radius = 0, this.main = true});
+
+  final MarkForm form;
+  final List<Offset> points;
+  final FeedbackTone tone;
+
+  /// Of a [MarkForm.ring] around a single point.
+  final double radius;
+
+  /// The place the sentence is about; the others are drawn fainter.
+  final bool main;
+}
+
+/// The marks on a checked attempt, in the writing slot's coordinates
+/// (practice-session spec, "Error highlight"): the learner's own ink stays as
+/// written; the teacher marks it.
 @immutable
 class InkHighlightView {
   const InkHighlightView({
-    this.extra = const [],
-    this.missing = const [],
-    this.strokes = const [],
+    this.marks = const [],
     this.model = const [],
     this.modelGlyph,
     this.modelTransform,
-    this.showErrors = true,
     this.ownShape = false,
   });
 
-  /// Learner ink far from the model: a neon pink highlighter swash over it.
-  final List<List<Offset>> extra;
-
-  /// Model parts with no ink near them: dashed red ghost lines.
-  final List<List<Offset>> missing;
-
-  /// Whole learner strokes the stroke matcher rejected (wrong direction,
-  /// no matching stroke): a yellow highlighter swash.
-  final List<List<Offset>> strokes;
+  /// The places the teacher's sentence is about: red, yellow or green.
+  final List<InkMark> marks;
 
   /// The model's centrelines placed on the ink (used when there is no
   /// [modelGlyph] placement, e.g. reference strokes).
@@ -744,14 +752,15 @@ class InkHighlightView {
   /// `(sx, kx, sy, dx, dy)`: x' = sx·x + kx·y + dx, y' = sy·y + dy.
   final (double, double, double, double, double)? modelTransform;
 
-  /// Highlight the errors (not-legible attempts); else only the model.
-  final bool showErrors;
+  /// Only the model, where the sentence is not about a place.
+  InkHighlightView get withoutMarks =>
+      InkHighlightView(model: model, modelGlyph: modelGlyph, modelTransform: modelTransform, ownShape: ownShape);
 
   /// A right letter unlike the model: the model is laid over it only when the
   /// learner asks.
   final bool ownShape;
 
-  bool get hasErrors => showErrors && (extra.isNotEmpty || missing.isNotEmpty || strokes.isNotEmpty);
+  bool get hasMarks => marks.isNotEmpty;
   bool get hasModel => modelGlyph != null && modelTransform != null || model.isNotEmpty;
 }
 

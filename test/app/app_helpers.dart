@@ -32,6 +32,12 @@ Map<String, RefGlyph> loadRefs(List<String> glyphs, {String set = 'han'}) => {
     ),
 };
 
+/// Ink as large as its model and in its place, but leaning by [lean].
+AssessmentDetail leaning(List<GradingStroke> strokes, [double lean = 0.6]) {
+  final box = Bounds.of([for (final s in strokes) for (final p in s.points) P2(p.x, p.y)])!;
+  return AssessmentDetail(home: box, footY: box.maxY, lean: lean);
+}
+
 /// A grader stub: every attempt is legible unless [legible] is false.
 ///
 /// Completion estimates use the real (pure) stroke matcher when reference
@@ -45,6 +51,7 @@ class FakeGrader {
     this.highlight,
     this.even,
     this.judge,
+    this.detail,
   });
 
   /// Whether what is not [legible] can be read, when that is asked.
@@ -61,6 +68,9 @@ class FakeGrader {
 
   /// Builds the error highlight from the graded strokes (null: none).
   InkHighlight Function(List<GradingStroke> strokes)? highlight;
+
+  /// Builds what was seen beside the verdict (null: nothing).
+  AssessmentDetail Function(List<GradingStroke> strokes)? detail;
 
   bool legible;
   List<String> feedbackKeys;
@@ -107,7 +117,7 @@ class FakeGrader {
       legible: legible,
       readable: legible || forReading && canBeRead,
       judge: judge,
-      scores: legible ? s : Stage0Scores.zero,
+      scores: legible ? s : const Stage0Scores(shape: 0, proportion: 0, position: 0, coverage: 0, extraInk: 0),
       feedbackKeys: feedbackKeys,
       quality: legible
           ? even == null
@@ -121,6 +131,7 @@ class FakeGrader {
           : null,
       beauty: legible ? beauty : null,
       highlight: highlight?.call(strokes) ?? InkHighlight.none,
+      detail: detail?.call(strokes) ?? AssessmentDetail.none,
     );
   }
 }

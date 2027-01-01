@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:escriba/app/note_texts.dart';
 import 'package:escriba/app/practice_controller.dart';
 import 'package:escriba/learning/learning.dart' as learning;
 import 'package:escriba/app/services.dart' show SettingKeys;
@@ -61,7 +62,7 @@ void main() {
   });
 
   testWidgets('calligraphy notes are on by default', (tester) async {
-    final grader = FakeGrader(feedbackKeys: [FeedbackKeys.slant]);
+    final grader = FakeGrader(detail: leaning);
     final s = await testServices(grader: grader, profile: calibratedProfile(targets: ['cyrl']));
     expect(s.calligraphyFeedback, isTrue);
     await pumpReal(tester, ipad, s);
@@ -70,11 +71,11 @@ void main() {
     for (var i = 0; i < 5; i++) {
       await tester.pump(const Duration(milliseconds: 100));
     }
-    expect(find.text('keep it upright'), findsOneWidget);
+    expect(find.textContaining(noteTexts['leansRight']!, findRichText: true), findsOneWidget);
   });
 
   testWidgets('7.3 a slow but legible attempt is shown as correct, with pace and hints', (tester) async {
-    final grader = FakeGrader(feedbackKeys: [FeedbackKeys.baseline, FeedbackKeys.slant]);
+    final grader = FakeGrader(detail: leaning);
     final s = await testServices(grader: grader, profile: calibratedProfile(targets: ['cyrl']));
     await s.setSetting(SettingKeys.calligraphyFeedback, false); // on by default
     final vms = await pumpReal(tester, ipad, s);
@@ -90,8 +91,7 @@ void main() {
     expect(find.textContaining('good!'), findsOneWidget);
     expect(vms.practice.feedback!.paceRatio, greaterThan(1.5));
     expect(find.textContaining('speed comes with practice'), findsOneWidget);
-    expect(find.text('sit it on the line'), findsOneWidget);
-    expect(find.text('keep it upright'), findsNothing, reason: 'calligraphy notes are off');
+    expect(find.textContaining(noteTexts['leansRight']!, findRichText: true), findsNothing, reason: 'calligraphy notes are off');
 
     // Persisted: item state and the attempt with its assessment.
     expect(await s.repo.attemptCount(), 1);
@@ -133,15 +133,12 @@ void main() {
       void expectFeedbackShown(String when) {
         expect(find.byKey(const Key('feedback')), findsOneWidget, reason: when);
         expect(find.byKey(const Key('verdict-wrong')), findsOneWidget, reason: when);
-        expect(find.text('look at the model again'), findsOneWidget, reason: when);
-        expect(find.text('write it larger'), findsOneWidget, reason: when);
-        expect(find.textContaining('not yet'), findsOneWidget, reason: when);
+        expect(find.textContaining(noteTexts['different']!, findRichText: true), findsOneWidget, reason: when);
         // On screen, not clipped away.
         final r = tester.getRect(find.byKey(const Key('feedback')));
         final screen = Offset.zero & size;
         expect(screen.contains(r.topLeft) && screen.contains(r.bottomRight - const Offset(1, 1)), isTrue,
             reason: '$when: feedback at $r inside $screen');
-        expect(tester.getSize(find.text('write it larger')).height, greaterThan(0));
       }
 
       expectFeedbackShown('right after check');

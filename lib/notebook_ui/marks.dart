@@ -697,7 +697,7 @@ class PenNote extends StatelessWidget {
   Widget build(BuildContext context) {
     final m = RulesScope.of(context);
     final color = FeedbackInk.of(tone);
-    final t = Text(text, style: HandStyles.body(m, color: color));
+    final t = Text.rich(TextSpan(children: spansOf(text)), style: HandStyles.body(m, color: color));
     final s = stableSeed(text);
     switch (tone) {
       case FeedbackTone.problem:
@@ -748,3 +748,19 @@ class PenNote extends StatelessWidget {
 
 /// The original red-pen name; the colour now follows the tone.
 typedef RedPenNote = PenNote;
+
+final _cyrillic = RegExp('[\u0400-\u04FF]+');
+
+/// [text] with its Cyrillic letters in an upright hand: a single one in the
+/// small handwriting of the notes cannot be told from its neighbours.
+List<TextSpan> spansOf(String text) {
+  final out = <TextSpan>[];
+  var at = 0;
+  for (final m in _cyrillic.allMatches(text)) {
+    if (m.start > at) out.add(TextSpan(text: text.substring(at, m.start)));
+    out.add(TextSpan(text: m[0], style: const TextStyle(fontFamily: 'NotoSans')));
+    at = m.end;
+  }
+  if (at < text.length) out.add(TextSpan(text: text.substring(at)));
+  return out;
+}

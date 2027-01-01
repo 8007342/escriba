@@ -1,0 +1,238 @@
+// ignore_for_file: invalid_use_of_visible_for_testing_member
+// Renders the teacher's notes with the real grader into docs/ux: a red, a
+// yellow and a green one on a letter, a long word, an Arabic word and a
+// Chinese character, and two on the page of Scribbles.
+//   flutter test --update-goldens tool/ux_shots/feedback_shots_test.dart
+// --dart-define=SHOTS=<folder> renders them there instead, on every screen.
+import 'dart:async';
+
+import 'package:escriba/app/app.dart';
+import 'package:escriba/app/practice_controller.dart';
+import 'package:escriba/app/script_info.dart';
+import 'package:escriba/app/view_models.dart' show PracticeSlot;
+import 'package:escriba/app/services.dart';
+import 'package:escriba/grading/grading.dart';
+import 'package:escriba/ink/ink_controller.dart' as ink;
+import 'package:escriba/ink/ink_surface.dart';
+import 'package:escriba/learning/learning.dart' as learning;
+import 'package:escriba/scribbles/scribble_controller.dart';
+import 'package:escriba/storage/storage.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../../test/app/app_helpers.dart';
+import '../../test/grading/variant_harness.dart' show loadRef;
+import '../../test/grading/word_harness.dart';
+import '../../test/scribbles/scribble_app.dart';
+import '../../test/helpers.dart' show loadScriptFonts, loadUiFonts;
+import '../feedback/hands.dart';
+
+typedef Ink = List<List<P2>>;
+
+const screens = {'tablet-landscape': Size(1180, 820), 'tablet-portrait': Size(820, 1180), 'phone': Size(390, 844)};
+
+/// Fault of one letter: [box] is its own.
+typedef Spoil = Ink Function(Ink ink, Bounds box);
+
+Ink move(Ink i, double dx, double dy) => [
+  for (final s in i) [for (final p in s) P2(p.x + dx, p.y + dy)],
+];
+
+void main() {
+  const define = String.fromEnvironment('SHOTS');
+  const extra = define == '' ? null : define;
+  late WordBench Function(String) bench;
+  setUpAll(() async {
+    await loadUiFonts();
+    await loadScriptFonts();
+    final catalog = await testCatalog();
+    bench = (script) => WordBench(catalog, script);
+  });
+
+  Future<AppServices> services(String script) async {
+    installScriptFonts();
+    AppServices.handFontsByThemselves = false;
+    final r = MemoryRepository();
+    await r.open();
+    await r.saveProfile(calibratedProfile(targets: [script]));
+    await r.putPref(PrefKeys.proficiency, {
+      script: learning.ScriptProficiency.fromReport(
+        script,
+        learning.SelfReport.never,
+      ).copyWith(placedAt: DateTime.utc(2026), placedLevel: -1).toJson(),
+    });
+    return AppServices.open(catalog: await testCatalog(), repo: r, persistent: true, refs: (g, sets) async => loadRef(g, sets));
+  }
+
+  /// [strokes] laid from the bench's frame into the box on screen.
+  Future<void> write(WidgetTester tester, ink.InkController c, WordBench b, String text, Ink strokes) async {
+    final surface = find.byWidgetPredicate((w) => w is InkSurface && identical(w.controller, c));
+    final at = tester.getTopLeft(surface.first), to = c.frame!, from = b.frameOf(text);
+    final k = to.unit / from.unit;
+    var t = Duration.zero;
+    for (final s in strokes) {
+      final pts = pathLength(s) < 3 ? [s.first, s.first + const P2(1, 1)] : resample(s, 28);
+      await writeStroke(
+        tester,
+        [
+          for (final p in pts)
+            at + Offset(to.left + to.width / 2 + (p.x - from.box.centerX) * k, to.baselineY + (p.y - from.baselineY) * k),
+        ],
+        start: t,
+        ms: 12,
+      );
+      t += const Duration(milliseconds: 500);
+    }
+  }
+
+  Future<Ink> hand(WidgetTester tester, WordBench b, String text, int seed, Map<int, Spoil> spoil, Spoil? all) async {
+    final strokes = (await tester.runAsync(() async {
+      final joined = b.script == 'arab' || b.script == 'deva';
+      return pointsOf(
+        await letters(
+          b,
+          [for (final r in text.runes) String.fromCharCode(r)],
+          seed,
+          joined,
+          spoil: (i, ink) => spoil[i]?.call(ink, Bounds.of(ink.expand((s) => s))!) ?? ink,
+        ),
+      );
+    }))!;
+    return all?.call(strokes, Bounds.of(strokes.expand((s) => s))!) ?? strokes;
+  }
+
+  void shot(
+    String name,
+    String script,
+    String text, {
+    Map<int, Spoil> spoil = const {},
+    Spoil? all,
+    bool thenRight = false,
+    int seed = 3,
+    bool scribble = false,
+  }) {
+    for (final MapEntry(key: screen, value: size) in screens.entries) {
+      if (extra == null && screen == 'tablet-portrait') continue;
+      testWidgets('$screen $name', (tester) async {
+        final s = await services(script);
+        final b = bench(script);
+        final word = text.runes.length > 1;
+        final vms = await pumpReal(tester, size, s);
+        final p = vms.practice as PracticeController..setAutoAdvance(false);
+        final id = word
+            ? s.wordsFor(script).firstWhere((w) => w.text == text).item.id
+            : s.itemsFor(script).firstWhere((i) => s.catalog.item(i.id)!.glyph == text).id;
+        p.present(
+          learning.Card(itemId: id, script: script, assistance: learning.Assistance.copy, isNew: false, isReview: false, isWord: word),
+        );
+        await tester.pump(const Duration(milliseconds: 400));
+        Future<void> attempt(Ink ink) async {
+          await write(tester, p.inkFor(PracticeSlot.target), b, text, ink);
+          // The look at whether it is finished runs while the pen rests.
+          for (var i = 0; i < 6; i++) {
+            await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 60)));
+            await tester.pump(const Duration(milliseconds: 120));
+          }
+          // Joined writing is read over several frames.
+          unawaited(p.submitAttempt());
+          for (var i = 0; i < 100 && p.feedback == null; i++) {
+            await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+            await tester.pump(const Duration(milliseconds: 50));
+          }
+          for (var i = 0; i < 8; i++) {
+            await tester.pump(const Duration(milliseconds: 150));
+          }
+        }
+
+        await attempt(await hand(tester, b, text, seed, spoil, all));
+        if (thenRight) {
+          p.resetInk();
+          await tester.pump(const Duration(milliseconds: 600));
+          await attempt(await hand(tester, b, text, seed, const {}, null));
+        }
+        expect(tester.takeException(), isNull);
+        // ignore: avoid_print
+        print('$screen $name: ${p.feedback?.hints}');
+        await expectLater(find.byType(EscribaApp), matchesGoldenFile('${extra ?? '../../docs/ux'}/note-$screen-$name.png'));
+        await tester.pumpWidget(const SizedBox());
+        s.dispose();
+      });
+    }
+  }
+
+  Ink without(Ink i, int k) => [...i]..removeAt(k);
+
+  Ink small(Ink i, Bounds b) => [
+    for (final s in i) [for (final p in s) P2(b.centerX + (p.x - b.centerX) * .55, b.maxY + (p.y - b.maxY) * .55)],
+  ];
+  Ink last(Ink i, Bounds b) => without(i, i.length - 1);
+
+  shot('letter-red', 'cyrl', 'ф', all: (i, b) => without(i, 0));
+  shot('letter-yellow', 'cyrl', 'к', all: (i, b) => move(i, 0, -b.height * .5));
+  shot('letter-green', 'cyrl', 'ф', all: (i, b) => without(i, 0), thenRight: true);
+  shot('word-red', 'cyrl', 'медведь', spoil: {3: last, 6: last});
+  shot('word-yellow', 'hans', '大学生', all: (i, b) => [i[0], i[1], i[2].reversed.toList(), ...i.skip(3)]);
+  shot('word-green', 'cyrl', 'медведь', spoil: {3: last, 6: last}, thenRight: true);
+  shot('arabic-red', 'arab', 'بيت', all: last);
+  shot('arabic-yellow', 'arab', 'بيت', all: small);
+  shot('arabic-green', 'arab', 'بيت', all: last, thenRight: true);
+  shot('han-red', 'hans', '学', all: (i, b) => without(i, 7));
+  shot('han-yellow', 'hans', '我', all: (i, b) => [i[0], i[1], i[2].reversed.toList(), ...i.skip(3)]);
+  shot('han-green', 'hans', '学', all: (i, b) => without(i, 7), thenRight: true);
+
+  // On the page of Scribbles, with what was seen given.
+  // --dart-define=PAGES=track:id,track:id looks at other pages.
+  const pages = String.fromEnvironment('PAGES', defaultValue: 'latn-es:es.cooking.8');
+  for (final [track, id] in [for (final p in pages.split(',')) p.split(':')]) {
+    for (final red in [true, false]) {
+      for (final MapEntry(key: screen, value: size) in screens.entries) {
+        if (extra == null && screen == 'tablet-portrait') continue;
+        testWidgets('$screen scribble ${pages.contains(',') ? '$id ' : ''}${red ? 'red' : 'yellow'}', (tester) async {
+          ScribbleController.source = FileScribbles(only: sentenceOf(id));
+          final s = await testServices(
+            grader: FakeGrader(
+              legible: !red,
+              feedbackKeys: [if (red) FeedbackKeys.shape],
+              highlight: red
+                  ? (s) => InkHighlight(
+                      model: [
+                        for (final l in s) [for (final p in l.points) P2(p.x + 8, p.y - 6)],
+                      ],
+                    )
+                  : null,
+              detail: red
+                  ? null
+                  : (s) {
+                      final b = Bounds.of([
+                        for (final l in s)
+                          for (final p in l.points) P2(p.x, p.y),
+                      ])!;
+                      final up = 0.4 * b.width;
+                      return AssessmentDetail(home: Bounds(b.minX, b.minY - up, b.maxX, b.maxY - up), footY: b.maxY - up);
+                    },
+            ),
+            profile: calibratedProfile(targets: [track]).copyWith(
+              settings: {
+                ScribbleKeys.deck: {'seed': 1},
+              },
+            ),
+          );
+          final vms = await pumpReal(tester, size, s), c = scribblesOf(vms);
+          await tester.pump(const Duration(milliseconds: 100));
+          await toScribble(tester);
+          await writeInBox(tester, c, at: .3);
+          await writeInBox(tester, c, at: pages.contains(',') ? .97 : .55);
+          await check(tester);
+          await tester.pump(const Duration(milliseconds: 1500));
+          await expectLater(
+            find.byType(EscribaApp),
+            matchesGoldenFile(
+              '${extra ?? '../../docs/ux'}/note-$screen-scribble-${pages.contains(',') ? '$id-' : ''}${red ? 'red' : 'yellow'}.png',
+            ),
+          );
+          await closeApp(tester, s);
+        });
+      }
+    }
+  }
+}
