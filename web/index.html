@@ -138,6 +138,7 @@
         if (gone) return;
         gone = true;
         timers.forEach(clearTimeout);
+        box.querySelectorAll('canvas').forEach(function (c) { c.width = c.height = 0; });
         if (box.parentNode) box.parentNode.removeChild(box);
       }
       function later(ms, f) { timers.push(setTimeout(f, ms)); }
@@ -383,7 +384,8 @@
           place($('.leather'), r[0], r[1], cw, ch);
           // The engraving's own box, and the drawing in it: moved, and not
           // drawn anew, when the app says that it lies elsewhere.
-          art = [ox + A.art[0] * px, oy + A.art[1] * py, A.art[2] * px, A.art[3] * py];
+          var whole1 = function (v) { return Math.round(v * dpr) / dpr; };
+          art = [whole1(ox + A.art[0] * px), whole1(oy + A.art[1] * py), whole1(A.art[2] * px), whole1(A.art[3] * py)];
           place($('.whole'), art[0], art[1], art[2], art[3]);
           if (drawn) $('.ink').style.transform = 'translate(' + art[0] + 'px,' + art[1] + 'px) scale(' + art[2] / drawn[0] + ',' + art[3] / drawn[1] + ')';
           place($('.glint'), ox, oy, A.w * px, A.h * py);
@@ -419,6 +421,7 @@
               $('.glint').style.webkitMaskImage = $('.glint').style.maskImage = 'url(' + imgs[1].src + ')';
               glow();
               box.classList.add('draw');
+              rest();
             } catch (_) { whole(); }
           });
         }
@@ -428,16 +431,31 @@
           var c = $('.whole'), g;
           c.width = Math.round(art[2] * dpr);
           c.height = Math.round(art[3] * dpr);
-          g = c.getContext('2d');
+          g = c.getContext('2d', { willReadFrequently: true });
           g.imageSmoothingQuality = 'high';
           g.drawImage(img, from[0], from[1], from[2], from[3], 0, 0, c.width, c.height);
           g.globalAlpha = 0.4;
           g.drawImage(img, from[0], from[1], from[2], from[3], 0, 0, c.width, c.height);
         }
+        // The drawing is whole and dry: one picture takes the place of its
+        // pieces, and the browser has their memory back.
+        function rest() {
+          later(ink.ms - inkAt() + 50, function () {
+            if (!ink || ink.hurried) return;
+            if (inkAt() < ink.ms) return rest();
+            box.classList.remove('fade');
+            box.classList.add('all');
+            clear();
+          });
+        }
+        function clear() {
+          ink = null;
+          $('.ink').querySelectorAll('canvas').forEach(function (c) { c.width = c.height = 0; });
+          $('.ink').textContent = '';
+        }
         // At once, nothing moving.
         function whole() {
-          ink = null;
-          $('.ink').textContent = '';
+          clear();
           $('.glint').hidden = true;
           box.classList.remove('draw');
           box.classList.add('all');
@@ -455,111 +473,147 @@
         var INK = '26 745 643 -3 12 -3 11 -3 12 -4 11 -4 12 -5 11 -5 10 -6 11 -7 10 -7 9 -8 9 -9 8 -10 6 -11 6 -11 4 -12 2 -12 1 -12 -2 -12 -2 -11 -4 -11 -6 -10 -6 -10 -6 -10 -8 -8 -8 -9 -8 -8 -10 -7 -9 -4 -12 0 -11 6 -11 9 -7 11 -6 10 -7 9 -8 8 -8 8 -9 8 -10 7 -9 9 -7 12 -1 12 -2 1 -9 -10 -5 7 -8 10 -8 -4 -8 -12 4 -10 2 2 -11 4 -11 -9 -4 -7 9 -8 8 -5 -10 -10 -1 -1 12 -2 12 -6 10 -9 8 -9 8 -9 8 -10 6 -12 3 -12 -2 -10 -6 -8 -9 -5 -11 -3 -12 -3 -11 -2 -12 -2 -12 -2 -12 -3 -11 -2 -12 0 -12 4 -11 9 -9 10 -6 11 -4 11 -5 11 -6 9 -7 10 -8 8 -8 9 -8 10 -7 11 -3 12 1 10 -6 -9 -7 -1 -8 10 -6 6 -9 -11 -2 -11 4 -5 -6 6 -11 -1 -11 -10 6 -7 9 -8 -3 -6 -9 -7 9 -1 12 -4 11 -10 7 -10 7 -10 7 -10 5 -11 5 -12 1 -12 0 -12 -3 -11 -5 -10 -7 -9 -7 -9 -9 -8 -9 -7 -9 -6 -11 -5 -10 -4 -12 -2 -12 0 -12 2 -12 1 -11 2 -12 1 -12 0 -12 -3 -12 -3 -11 -6 -11 -6 -10 -8 -9 -9 -8 -10 -7 -11 -4 -12 -3 -12 -1 -12 0 -12 2 -12 2 -11 3 -12 3 -11 5 -11 5 -10 6 -10 7 -10 7 -9 8 -8 9 -8 9 -7 9 -7 10 -5 11 -5 11 -3 12 -1 12 1 11 3 12 4 11 6 11 7 9 9 9 9 7 11 6 11 5 11 3 12 4 11 4 11 6 9 7 6 10 2 12 -3 12 -6 10 -7 10 -9 8 -8 8 -8 10 -6 10 -4 11 -4 12 -3 11 -3 12 -2 12 -7 10 -10 6 -9 8 7 6 11 2 -5 10 -4 12 9 3 7 -10 9 -5 3 12 3 11 8 -3 2 -12 5 -9 9 7 6 -7 -5 -11 -4 -11 2 -12 4 -11 5 -11 5 -11 7 -10 10 -7 11 -1 11 5 9 8 5 11 5 11 4 11 4 11 4 12 4 11 4 11 2 12 -1 12 -5 11 -6 10 -9 9 -8 8 -8 9 -7 10 -5 11 -4 11 -2 12 -2 12 -1 12 0 12 -2 12 -7 9 -9 7 -5 10 12 1 6 5 -5 11 1 12 10 -6 6 -10 8 2 2 11 7 8 5 -10 0 -12 8 -3 10 4 0 -11 -7 -10 -3 -11 2 -12 3 -12 2 -12 4 -11 5 -11 9 -8 10 -6 12 -2 12 2 10 5 9 8 7 10 7 10 7 10 7 10 7 9 7 9 8 10 8 8 9 9 8 8 10 8 9 7 10 7 10 7 10 6 11 5 11 5 11 4 12 3 12 3 11 2 12 1 12 0 12 -1 12 -1 12 -3 11 -4 11 -4 11 -6 10 -6 10 -7 9 -8 9 -8 7 -9 7 -10 7 -10 5 -11 5 -11 3 -11 4 -12 2 -12 2 -12 1 -12 0 -12 1 -12 -1 -12;124 331 193 7 -32 11 -30 15 -28 19 -26 23 -22;124 371 221 23 -19 24 -19 26 -15 28 -14 28 -10 30 -6;124 387 268 32 -3 31 0 32 2 31 6 30 8;124 142 310 -31 -7 -32 -3 -32 1 -31 6 -30 11;124 151 359 -28 12 -27 14 -26 16 -23 19 -22 21 -19 24;124 186 394 -17 27 -14 28 -12 30 -8 30 -6 31;50 304 224 1 2;50 182 300 1 2;28 222 297 12 4 12 2 12 -3 10 -7 8 -9 7 -11 5 -11;76 751 695 27 -55 27 -54 26 -55 27 -54 27 -55 27 -54 26 -55 27 -54 27 -55';
         // Drawn in this order, each after a hop of so many ms, in so many ms.
         var PLAY = [[7, 80, 50], [8, 60, 50], [9, 60, 150], [1, 70, 80], [2, 25, 80], [3, 25, 80], [4, 70, 80], [5, 25, 80], [6, 25, 80], [0, 100, 1500], [10, 30, 230]];
-        var ink = null;
+        var ink = null, CUTTING = 400;
         function ease(el, frames, ms) { return el.animate(frames, { duration: ms, fill: 'both' }); }
 
-        // Cuts the engraving (the canvas `whole`, drawn at s device px a css
-        // px) and plays it. The ink's box is the art's, in css px.
+        /*
+          Cuts the engraving (the canvas `whole`, s of its pixels a css px) and
+          plays it. Every pixel knows its place along the nearest stroke;
+          neighbouring pieces overlap and fade into each other there, and what
+          lies over each other adds up to the engraving exactly: no seams.
+        */
         function draw(whole, s) {
           drawn = [art[2], art[3]];
           $('.ink').style.transform = 'translate(' + art[0] + 'px,' + art[1] + 'px)';
-          var W = whole.width, H = whole.height, host = $('.ink'), cut = [], all = [], t = 0, prior = [];
-          var U = W / 1080, V = H / 900;
-          var strokes = INK.split(';').map(function (l) {
-            var n = l.split(' ').map(Number), x = 0, y = 0, p = [];
+          var began = performance.now(), W = whole.width, H = whole.height, host = $('.ink'), all = [], t = 0;
+          // Too much for this device: the whole engraving is shown at once.
+          function check() { if (performance.now() - began > CUTTING) throw 0; }
+          var U = W / 1080, V = H / 900, px = new Uint32Array(whole.getContext('2d').getImageData(0, 0, W, H).data.buffer);
+          var who = new Uint8Array(W * H), far = new Float32Array(W * H), along = new Float32Array(W * H);
+          var strokes = INK.split(';').map(function (l, me) {
+            var n = l.split(' ').map(Number), x = 0, y = 0, p = [], len = [0], R = n[0] * U / 2;
             for (var i = 1; i < n.length; i += 2) p.push([(x += n[i]) * U + 50 * U, (y += n[i + 1]) * V]);
-            return { w: n[0] * U, p: p };
-          });
-          // Pieces. What two strokes cover belongs to the first of them.
-          strokes.forEach(function (k, at) {
-            var step = at ? 1 : 4;
-            k.cut = [];
-            for (var i = 0; i < k.p.length - 1; i += step) {
-              var p = k.p.slice(i, i + step + 1), xs = p.map(function (q) { return q[0]; }), ys = p.map(function (q) { return q[1]; }), m = k.w / 2 + 2;
-              var l = Math.max(0, Math.floor(Math.min.apply(0, xs) - m)), u = Math.max(0, Math.floor(Math.min.apply(0, ys) - m));
-              var r = Math.min(W, Math.ceil(Math.max.apply(0, xs) + m)), b = Math.min(H, Math.ceil(Math.max.apply(0, ys) + m));
-              var c = { l: l, u: u, r: r, b: b, p: p, w: k.w, cap: k.p.length < 3 ? 'round' : 'butt', from: i, to: Math.min(i + step, k.p.length - 1) };
-              if (r > l && b > u) { k.cut.push(c); cut.push(c); }
+            // The outline comes first and keeps what it covers. A gill does not
+            // reach back over its root, into the head.
+            var root = p[0], out = me > 0 && me < 7 ? [p[1][0] - root[0], p[1][1] - root[1]] : [0, 0];
+            for (i = 1; i < p.length; i++) {
+              var a = p[i - 1], b = p[i], dx = b[0] - a[0], dy = b[1] - a[1], q = dx * dx + dy * dy, d = Math.sqrt(q);
+              len[i] = len[i - 1] + d;
+              var x1 = Math.min(W, Math.ceil(Math.max(a[0], b[0]) + R)), y1 = Math.min(H, Math.ceil(Math.max(a[1], b[1]) + R));
+              for (var py = Math.max(0, Math.floor(Math.min(a[1], b[1]) - R)); py < y1; py++) {
+                for (var qx = Math.max(0, Math.floor(Math.min(a[0], b[0]) - R)), at = py * W + qx; qx < x1; qx++, at++) {
+                  if (!(px[at] >>> 24) || me && who[at] === 1 || (qx - root[0]) * out[0] + (py - root[1]) * out[1] < 0) continue;
+                  var u = Math.min(1, Math.max(0, ((qx - a[0]) * dx + (py - a[1]) * dy) / q));
+                  var ex = qx - a[0] - u * dx, ey = py - a[1] - u * dy, e = ex * ex + ey * ey;
+                  if (e < R * R && (!who[at] || e < far[at])) { who[at] = me + 1; far[at] = e; along[at] = len[i - 1] + u * d; }
+                }
+              }
             }
+            check();
+            return { p: p, len: len, all: len[len.length - 1], R: R };
           });
-          function trace(g, c) {
-            g.lineWidth = c.w;
-            g.lineCap = c.cap;
-            g.lineJoin = 'round';
-            g.beginPath();
-            c.p.forEach(function (q, i) { i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); });
-            g.stroke();
-          }
-          function tile(l, u, r, b, f) {
-            var c = document.createElement('canvas'), g;
-            c.width = r - l;
-            c.height = b - u;
-            c.style.left = l / s + 'px';
-            c.style.top = u / s + 'px';
-            c.style.width = c.width / s + 'px';
-            c.style.height = c.height / s + 'px';
-            g = c.getContext('2d');
-            g.translate(-l, -u);
-            f(g);
-            g.globalCompositeOperation = 'source-in';
-            g.drawImage(whole, 0, 0);
-            host.appendChild(c);
-            return c;
-          }
-          // The body, pressed in less deep, and all that no stroke covers.
-          var body = tile(0, 0, W, H, function (g) {
-            g.fillRect(0, 0, W, H);
-            g.globalCompositeOperation = 'destination-out';
-            cut.forEach(function (c) { trace(g, c); });
-          });
-          cut.forEach(function (c) {
-            c.el = tile(c.l, c.u, c.r, c.b, function (g) {
-              trace(g, c);
-              g.globalCompositeOperation = 'destination-out';
-              prior.forEach(function (o) { if (o.l < c.r && o.r > c.l && o.u < c.b && o.b > c.u) trace(g, o); });
+
+          var order = [], body = piece(), soft = function (x) { return x * x * (3 - 2 * x); };
+          function piece(light) { var c = { l: W, u: H, r: 0, b: 0, light: light }; order.push(c); return c; }
+          // Pieces of `size` of the drawing's units, each fading into the next.
+          function cut(size, light) {
+            strokes.forEach(function (k) {
+              var n = Math.max(1, Math.round(k.all / U / size)), list = [];
+              for (var i = 0; i < n; i++) { list[i] = piece(light); list[i].from = (i + 0.4) / n; list[i].to = (i + 1.4) / n; }
+              (k.cuts = k.cuts || []).push(list);
             });
-            prior.push(c);
+          }
+          cut(120);
+          cut(200, true);
+          // First how large each piece is, then its pixels, straight into it.
+          function grow(c, x, y) {
+            if (x < c.l) c.l = x;
+            if (x >= c.r) c.r = x + 1;
+            if (y < c.u) c.u = y;
+            if (y >= c.b) c.b = y + 1;
+          }
+          function put(c, x, y, rgb, v) { c.px[(y - c.u) * c.w + x - c.l] = (c.light ? 0xAEE2FF : rgb) | Math.round(v * 255) << 24; }
+          function each(fill) {
+            for (var y = 0, at = 0; y < H; y++) {
+              for (var x = 0; x < W; x++, at++) {
+                var rgba = px[at], A = (rgba >>> 24) / 255, below = 0, rgb = rgba & 0xFFFFFF;
+                if (!A) continue;
+                if (who[at]) {
+                  var k = strokes[who[at] - 1], to = fill ? A * Math.min(1, (k.R - Math.sqrt(far[at])) / (2.5 * U)) : 0;
+                  for (var layer = 0; layer < 2; layer++) {
+                    var list = k.cuts[layer], f = Math.max(0, along[at] / k.all * list.length - 0.5), i = Math.floor(f), next = list[i + 1];
+                    if (!fill) { grow(list[i], x, y); if (next) grow(next, x, y); continue; }
+                    // The ink: this piece has its share, the next the rest of it
+                    // as seen through the first. The wet light only looks alike.
+                    var w = next ? soft(f - i) : 0, one = to * (1 - w);
+                    put(list[i], x, y, rgb, one);
+                    if (next) put(next, x, y, rgb, layer ? to * w : (to - one) / (1 - one || 1));
+                  }
+                  below = to;
+                }
+                // The body, pressed in less deep, and all that no stroke covers.
+                if (!fill) grow(body, x, y);
+                else if (below < A) put(body, x, y, rgb, (A - below) / (1 - below));
+              }
+            }
+            check();
+          }
+          each(false);
+          order.forEach(function (c) {
+            if (c.r <= c.l) return;
+            var e = c.el = document.createElement('canvas');
+            c.w = e.width = c.r - c.l;
+            e.height = c.b - c.u;
+            c.img = new ImageData(c.w, e.height);
+            c.px = new Uint32Array(c.img.data.buffer);
           });
+          each(true);
+          function show(c, f) {
+            var e = c.el;
+            if (!e) return;
+            check();
+            e.getContext('2d').putImageData(c.img, 0, 0);
+            e.style.left = c.l / s + 'px';
+            e.style.top = c.u / s + 'px';
+            e.style.width = c.w / s + 'px';
+            e.style.height = e.height / s + 'px';
+            host.appendChild(e);
+            var o = { el: e, f: f };
+            o.a = ease(e, f.map(function (k) { return { offset: Math.min(1, k[0] / ink.ms), opacity: k[1] }; }), ink.ms);
+            all.push(o);
+          }
 
           // When the pen is where: slower where the line bends, as a hand is
           // (speed as the cube root of the bend's radius), and from and to rest.
           var way = [];
           PLAY.forEach(function (row) {
-            var k = strokes[row[0]], p = k.p, sum = 0, w = [0], len = [0];
-            t += row[1];
-            for (var i = 1; i < p.length; i++) len[i] = len[i - 1] + Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]);
-            for (i = 1; i < p.length; i++) {
+            var k = strokes[row[0]], p = k.p, len = k.len, sum = 0, w = [0], start = t += row[1];
+            for (var i = 1; i < p.length; i++) {
               var a = p[Math.max(0, i - 2)], m = p[i - 1], z = p[Math.min(p.length - 1, i + 1)];
-              var bend = Math.abs(Math.atan2(Math.sin(Math.atan2(z[1] - m[1], z[0] - m[0]) - Math.atan2(m[1] - a[1], m[0] - a[0])), Math.cos(Math.atan2(z[1] - m[1], z[0] - m[0]) - Math.atan2(m[1] - a[1], m[0] - a[0]))));
-              var d = (len[i] - len[i - 1]) / U, end = Math.min(len[i], len[p.length - 1] - len[i - 1]) / U;
-              w[i] = sum += d * (Math.cbrt(Math.min(0.08, Math.max(0.002, (i > 2 && i < p.length - 1 ? bend : 0) / 26))) + (row[0] ? 0.1 : 0.45) * Math.exp(-end / 70));
+              var turn = Math.atan2(z[1] - m[1], z[0] - m[0]) - Math.atan2(m[1] - a[1], m[0] - a[0]);
+              var bend = i > 2 && i < p.length - 1 ? Math.abs(Math.atan2(Math.sin(turn), Math.cos(turn))) : 0;
+              var end = Math.min(len[i], k.all - len[i - 1]) / U;
+              w[i] = sum += (len[i] - len[i - 1]) / U * (Math.cbrt(Math.min(0.08, Math.max(0.002, bend / 26))) + (row[0] ? 0.1 : 0.45) * Math.exp(-end / 70));
             }
-            var at = function (i) { return t + row[2] * w[i] / sum; };
-            p.forEach(function (q, i) { if (row[0] || i % 2 === 0 || i === p.length - 1) way.push([at(i), q[0] / s, q[1] / s]); });
-            k.cut.forEach(function (c) { c.t0 = at(c.from); c.t1 = at(c.to); });
+            p.forEach(function (q, i) { if (row[0] || i % 2 === 0 || i === p.length - 1) way.push([start + row[2] * w[i] / sum, q[0] / s, q[1] / s]); });
+            k.when = function (part) {
+              var l = Math.min(1, part) * k.all, i = 1;
+              while (i < p.length - 1 && len[i] < l) i++;
+              return start + row[2] * (w[i - 1] + (w[i] - w[i - 1]) * (l - len[i - 1]) / (len[i] - len[i - 1])) / sum;
+            };
             t += row[2];
           });
           ink = { all: all, way: way, end: t + 260, ms: t + 620 };
-          function play(el, f) {
-            var o = { el: el, f: f };
-            o.a = ease(el, f.map(function (k) { return { offset: Math.min(1, k[0] / ink.ms), opacity: k[1] }; }), ink.ms);
-            all.push(o);
-          }
-          cut.forEach(function (c) { play(c.el, [[0, 0], [c.t0, 0], [c.t1 + 50, 1], [ink.ms, 1]]); });
-          play(body, [[0, 0], [t - 900, 0], [t - 300, 0.6], [t + 250, 1], [ink.ms, 1]]);
-
+          show(body, [[0, 0], [t - 900, 0], [t - 300, 0.6], [t + 250, 1], [ink.ms, 1]]);
+          strokes.forEach(function (k) {
+            k.cuts[0].forEach(function (c) { show(c, [[0, 0], [k.when(c.from), 0], [k.when(c.to) + 40, 1], [ink.ms, 1]]); });
+          });
           // The ink is wet for a moment after the pen.
-          PLAY.forEach(function (row) {
-            var k = strokes[row[0]].cut;
-            for (var i = 0; i < k.length; i += 2) {
-              var c = k[i], d = k[i + 1] || c, l = Math.min(c.l, d.l), u = Math.min(c.u, d.u);
-              var el = tile(l, u, Math.max(c.r, d.r), Math.max(c.b, d.b), function (g) { trace(g, c); trace(g, d); });
-              var g = el.getContext('2d');
-              g.globalCompositeOperation = 'source-atop';
-              g.fillStyle = '#FFE2AE';
-              g.fillRect(l, u, el.width, el.height);
-              play(el, [[0, 0], [c.t0, 0], [(c.t0 + d.t1) / 2 + 20, 0.62], [d.t1 + 130, 0.3], [d.t1 + 560, 0], [ink.ms, 0]]);
-            }
+          strokes.forEach(function (k) {
+            k.cuts[1].forEach(function (c) {
+              var a = k.when(c.from), b = k.when(c.to);
+              show(c, [[0, 0], [a, 0], [(a + b) / 2 + 20, 0.62], [b + 110, 0.3], [b + 530, 0], [ink.ms, 0]]);
+            });
           });
 
           // Its point of light: lifts off the leather between two strokes.
