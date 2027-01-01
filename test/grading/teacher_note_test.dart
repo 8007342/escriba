@@ -78,7 +78,7 @@ void main() {
 
   test('characters are told the number of strokes and which one is wrong', () {
     StrokeOrderResult order({int strokes = 3, List<int> back = const [], ({int stroke, int number})? late}) =>
-        StrokeOrderResult(expectedCount: 3, actualCount: strokes, orderErrors: [?late?.stroke], directionErrors: back, late: late, assignment: const [0, 1, 2], strokeMatches: const [null, null, null], cost: 0);
+        StrokeOrderResult(expectedCount: 3, actualCount: strokes, countOk: strokes == 3, inversions: 0, matchedOrder: 3, orderErrors: [?late?.stroke], directionErrors: back, late: late, assignment: const [0, 1, 2], strokeMatches: const [null, null, null]);
     final many = chooseNote(letter(scores: well, order: order(strokes: 5)), at(all, script: 'hani', text: '工'))!;
     expect((many.id, many.want, many.have), (NoteId.strokeCount, 3, 5));
     // One that passed is asked to do better, in yellow.

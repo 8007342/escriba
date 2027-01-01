@@ -58,11 +58,16 @@ class SentenceOnRules extends StatelessWidget {
         }
 
         TextSpan? best;
-        for (final size in [m.bodySize, (m.bodySize + m.smallSize) / 2, m.smallSize, m.smallSize * 0.88]) {
-          for (final withLead in [if (lead != null && size == m.bodySize) true, false]) {
-            final s = span(size, withLead: withLead);
-            if (best == null && fits(s)) best = s;
+        final sizes = [m.bodySize, (m.bodySize + m.smallSize) / 2, m.smallSize, m.smallSize * 0.88];
+        for (final size in sizes) {
+          // The praise goes before the size of the words, as long as they stay
+          // easy to read.
+          if (best == null && lead != null && size >= 14) {
+            if (span(size, withLead: true) case final s when fits(s)) best = s;
           }
+        }
+        for (final size in sizes) {
+          if (best == null && fits(span(size, withLead: false))) best = span(size, withLead: false);
         }
         return Text.rich(
           best ?? span(m.smallSize * 0.88, withLead: false),

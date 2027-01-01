@@ -50,7 +50,6 @@ class TeacherVerdict {
   static const _missing = {
     NoteId.tapOnly,
     NoteId.missingPart,
-    NoteId.lineShort,
     NoteId.dotMissing,
     NoteId.headlineMissing,
     NoteId.letterMissing,

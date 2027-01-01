@@ -6,6 +6,7 @@
 // and the stroke data, and letters of real people (UJI, the writers held out).
 // Words: one letter of a word wrong or faulty. What it cannot show: the faults
 // that real learners make, and how often each of them is made.
+import 'dart:convert';
 import 'dart:io';
 import 'dart:math' as math;
 
@@ -19,6 +20,8 @@ import '../../test/grading/real_ink.dart';
 import '../../test/grading/variant_harness.dart';
 import '../../test/grading/word_harness.dart';
 import '../../test/helpers.dart';
+import '../uji/print_words.dart' show PrintWord, Slip, askedFor, handsOf, printWord;
+import '../uji/uji.dart';
 import 'hands.dart';
 
 /// What was planted.
@@ -122,7 +125,7 @@ bool isTrue(TeacherNote n, Trial t) {
   final b = Bounds.of(t.c.ink.expand((s) => s))!;
   // Ghosts are laid on the size of the ink that is there, so they are less
   // exact than marks on the ink; and people's letters are less like the font.
-  final wide = t.set.startsWith('latn ') || const {NoteId.missingPart, NoteId.lineShort}.contains(n.id);
+  final wide = t.set.startsWith('latn ') || const {NoteId.missingPart}.contains(n.id);
   final tol = (wide ? 0.18 : 0.12) * (t.c.isWord ? b.height : math.max(b.width, b.height));
   final main = n.marks.where((m) => m.main && m.form != MarkForm.underline);
   final ghosts = main.where((m) => m.form == MarkForm.ghost), rings = main.where((m) => m.form == MarkForm.ring);
@@ -143,7 +146,7 @@ bool isTrue(TeacherNote n, Trial t) {
     if (n.letter != t.set.split('|').last) return false;
     if (n.id == NoteId.letterUnclear || !f.kind.startsWith('letter: ')) return true;
     return switch (n.id) {
-      NoteId.missingPart || NoteId.lineShort => f.kind.contains('left out') || f.kind.contains('cut short'),
+      NoteId.missingPart => f.kind.contains('left out') || f.kind.contains('cut short'),
       NoteId.strokeShort => f.kind.contains('cut short'),
       NoteId.extraPart => f.kind.contains('too many'),
       NoteId.outOfPlace => f.kind.contains('moved'),
@@ -160,8 +163,6 @@ bool isTrue(TeacherNote n, Trial t) {
       return f.written == n.other;
     case NoteId.missingPart:
       return const {'part left out', 'stroke cut short'}.contains(f.kind) && there(ghosts, f.at) || f.kind == 'no headline' || helps();
-    case NoteId.lineShort:
-      return const {'part left out', 'stroke cut short'}.contains(f.kind) && there(ghosts, f.at) || helps();
     case NoteId.extraPart:
       return const {'a line too many', 'scribbled over'}.contains(f.kind) && there(rings, f.at) || helps();
     case NoteId.outOfPlace:
@@ -195,7 +196,7 @@ bool isTrue(TeacherNote n, Trial t) {
       return f.kind == 'no headline' ||
           const {'part left out', 'stroke cut short', 'part moved'}.contains(f.kind) && at(n.marks, f.from.isEmpty ? f.at : f.from, tol) >= 0.25;
     case NoteId.letterMissing:
-      return false;
+      return f.kind == 'letter left out' && n.letter == t.set.split('|').last;
     case NoteId.letterUnclear:
       return f.letter != null && n.letter == t.set.split('|').last;
     case NoteId.stretch:
@@ -259,7 +260,7 @@ void main() {
   const per = int.fromEnvironment('PER', defaultValue: 12);
   // By the kind of ink, then by note.
   final asCandidate = <String, Map<String, Tally>>{}, asShown = <String, Map<String, Tally>>{};
-  final failed = <String, int>{}, looks = <String>[], leans = <String>[], miss = <String>[];
+  final failed = <String, int>{}, looks = <String>[], leans = <String>[], miss = <String>[], words = <String>[];
 
   // [own]: what the notes said of the hand itself, before a fault was planted
   // in it: whether that was true nobody knows, so it is not counted again.
@@ -282,10 +283,18 @@ void main() {
     }
     if (chooseNote(a, t.c) case final n? when !own.contains(n.id)) tally(asShown, n);
     for (final n in redNotes(a, t.c)) {
-      if (!a.legible && const {NoteId.missingPart, NoteId.lineShort}.contains(n.id)) {
+      if (!a.legible && n.id == NoteId.missingPart) {
         final h = a.highlight;
         miss.add('$group ${t.fault.kind}\t${t.set}\t${isTrue(n, t)}\t${totalLength(n.marks.map((m) => m.points)) / a.detail.modelLength}\t'
             '${n.marks.length}\t${h.extra.length}\t${a.scores.extraInk}\t${a.scores.coverage}\t${a.scores.match}\t${a.detail.inkLength / a.detail.modelLength}');
+      }
+    }
+    if (!a.legible && !a.byEye && a.reading != null && group.startsWith('print')) {
+      final n = chooseNote(a, t.c)!;
+      if (n.letter != null) {
+        final off = a.reading!.where((l) => !l.right).toList();
+        final l = off.firstWhere((l) => l.letter == n.letter);
+        words.add('${n.id.name}\t${isTrue(n, t)}\t${l.closeness}\t${off.length}\t${a.reading!.length}\t${a.reading!.where((l) => l.right).map((l) => l.closeness).fold(1.0, math.min)}\t${t.fault.kind}\t${t.set}\t${n.other}');
       }
     }
     if (a.detail.lean case final l?) leans.add('$group ${t.fault.kind}\t${t.fault.sign}\t$l\t${t.set}');
@@ -507,6 +516,67 @@ void main() {
     });
   }, timeout: const Timeout(Duration(minutes: 28)));
 
+  testWidgets('print words of real people', (tester) async {
+    await tester.runAsync(() async {
+      await loadUiFonts();
+      await loadScriptFonts();
+      final catalog = await WordBench.loadCatalog();
+      final hands = handsOf([
+        ...heldOut(),
+        for (final j in jsonDecode(File('test/grading/data/uji/held_out_more.json').readAsStringSync()) as List)
+          UjiSample(j['char'] as String, j['writer'] as String, j['session'] as int)
+            ..strokes.addAll([
+              for (final l in j['strokes'] as List)
+                [for (var i = 0; i + 1 < (l as List).length; i += 2) P2((l[i] as int) / 100, (l[i + 1] as int) / 100)],
+            ]),
+      ]);
+      for (final track in ['latn-en', 'latn-es', 'latn-fr']) {
+        final b = WordBench(catalog, track);
+        final words = [for (final w in b.words) if (w.length > 2 && w.length <= 10) w];
+        for (final (h, MapEntry(key: writer, value: hand)) in hands.entries.indexed) {
+          final r = math.Random(seed * 1000 + h);
+          for (var n = 0, tries = 0; n < per ~/ 5 && tries < 60; tries++) {
+            final word = words[r.nextInt(words.length)], ink = printWord(word, writer, hand, r);
+            if (ink == null) continue;
+            n++;
+            Future<void> ask(PrintWord ink, String asked, Fault f, String letter) async {
+              final frame = b.frameOf(ink.word), k = 0.536 / 5.2 * frame.unit, box = Bounds.of(ink.strokes.expand((s) => s))!;
+              final strokes = strokesOf([
+                for (final l in ink.strokes) [for (final p in l) P2(frame.box.centerX + (p.x - box.centerX) * k, frame.baselineY + p.y * k)],
+              ]);
+              count('print words, letters of real people', (
+                set: '$track $asked|$letter',
+                fault: f,
+                a: await b.grade(strokes, ink.word, asked),
+                c: NoteContext(text: asked, script: 'latn', ink: pointsOf(strokes), isWord: true),
+                again: null,
+              ));
+            }
+
+            for (final MapEntry(key: slip, value: asked) in askedFor(word, words, b.letters, r).entries) {
+              final w = word.split(''), a = asked.split('');
+              switch (slip) {
+                case Slip.right:
+                  await ask(ink, asked, const Fault('nothing'), '');
+                case Slip.alike || Slip.random || Slip.accent when w.length == a.length:
+                  final k = [for (var i = 0; i < w.length; i++) if (w[i] != a[i]) i].firstOrNull;
+                  if (k != null) await ask(ink, asked, Fault('another letter', written: w[k], letter: k), a[k]);
+                case Slip.dropped when a.length == w.length + 1:
+                  var k = 0;
+                  while (k < w.length && w[k] == a[k]) {
+                    k++;
+                  }
+                  await ask(ink, asked, Fault('letter left out', letter: k), a[k]);
+                default:
+                  break;
+              }
+            }
+          }
+        }
+      }
+    });
+  }, timeout: const Timeout(Duration(minutes: 28)));
+
   tearDownAll(() {
     final sb = StringBuffer();
     void table(String title, Map<String, Map<String, Tally>> of) {
@@ -528,6 +598,7 @@ void main() {
       File(out).writeAsStringSync(sb.toString());
       File('$out.looks').writeAsStringSync(looks.join('\n'));
       File('$out.miss').writeAsStringSync(miss.join('\n'));
+      File('$out.words').writeAsStringSync(words.join('\n'));
       File('$out.leans').writeAsStringSync(leans.join('\n'));
     }
   });

@@ -26,7 +26,6 @@ enum NoteId {
   outOfPlace,
   missingPart,
   extraPart,
-  lineShort,
   strokeShort,
   letterUnclear,
 
@@ -181,7 +180,7 @@ abstract final class NoteLimits {
 
   /// ...and the shares of that at which they are mildly off and right again.
   static const mildShare = 0.8, rightShare = 0.5;
-  static const headline = 0.35, headlineShort = 0.75;
+  static const headline = 0.25, headlineShort = 0.75;
 
   /// Places marked in one word.
   static const places = 3;
@@ -308,7 +307,7 @@ List<TeacherNote> redNotes(Assessment a, NoteContext c) {
   final small = covered <= NoteLimits.mostMarked && ghosts.length + rings.length <= NoteLimits.places + 1;
 
   // Of one letter, only when the letter itself is there to count them on.
-  // A hamza is easily taken for a dot.
+  // A hamza is easily taken for a dot, and the two dots of ة for three.
   final counts = c.isWord
       ? !_hamza.hasMatch(c.text) && (d.dots?.places.isNotEmpty ?? false)
       : a.scores.match >= NoteLimits.dotMatch;
@@ -336,8 +335,7 @@ List<TeacherNote> redNotes(Assessment a, NoteContext c) {
     if (missing.length == 1 && extra.length == 1 && missed >= NoteLimits.moved && strayed >= NoteLimits.moved && _moved(extra.single, missing.single, h.model)) {
       parts.add(red(NoteId.outOfPlace, marks: [...rings, ...ghosts]));
     } else if (missed >= NoteLimits.run && extra.isEmpty && a.scores.extraInk <= NoteLimits.stray) {
-      final short = missing.length == 1 && _stopsShort(missing.single, h.model);
-      parts.add(red(short ? NoteId.lineShort : NoteId.missingPart, marks: ghosts));
+      parts.add(red(NoteId.missingPart, marks: ghosts));
     } else if (strayed >= NoteLimits.extra && missing.isEmpty && a.judge == null) {
       // Not for Latin letters: their judge knows more forms than the model.
       // (A hook on j is no stray line.)
@@ -377,7 +375,7 @@ List<TeacherNote> redNotes(Assessment a, NoteContext c) {
   return out;
 }
 
-final _hamza = RegExp('[أإآؤئء]');
+final _hamza = RegExp('[أإآؤئءة]');
 
 /// The named look-alike is a surer thing than the verdict.
 bool looksSurely(Assessment a) {
@@ -396,21 +394,6 @@ bool _moved(List<P2> ink, List<P2> gap, List<List<P2>> model) {
       x.fold(0.0, (s, p) => s + y.map((q) => q.distanceTo(p)).reduce(math.min)) / x.length;
   final to = [for (final p in a) p + by];
   return math.max(off(to, b), off(b, to)) < 0.05 * size;
-}
-
-/// Whether [run] is the free end of a line whose other part was written.
-bool _stopsShort(List<P2> run, List<List<P2>> model) {
-  for (final l in model) {
-    final i = l.indexOf(run.first), j = l.indexOf(run.last);
-    if (i < 0 || j < 0) continue;
-    final starts = i == 0, ends = j == l.length - 1;
-    if (starts == ends) return false;
-    if (pathLength(run) > 0.6 * pathLength(l)) return false;
-    final tip = starts ? l.first : l.last;
-    final size = diagonal(Bounds.of(model.expand((x) => x))!);
-    return !model.any((x) => !identical(x, l) && x.any((p) => p.distanceTo(tip) < 0.06 * size));
-  }
-  return false;
 }
 
 /// Direction, order and a stroke that is far too short, for a letter whose
@@ -507,10 +490,11 @@ List<TeacherNote> yellowNotes(Assessment a, NoteContext c, {Set<NoteId> before =
   }
 
   final form = Form.of(a, c);
-  if (form == null) {
+  // Print letters of Latin words come in sizes of their own.
+  if (form == null && d.home == null && !(c.isWord && c.script == 'latn')) {
     if (a.feedbackKeys.contains(FeedbackKeys.writeLarger)) out.add(yellow(NoteId.larger));
     if (a.feedbackKeys.contains(FeedbackKeys.writeSmaller)) out.add(yellow(NoteId.smaller));
-  } else {
+  } else if (form != null) {
     final size = form.size < 0 ? NoteId.larger : NoteId.smaller;
     if (off(size, form.sizeOff)) out.add(yellow(size));
     if (c.cells) {
@@ -631,7 +615,7 @@ bool _gone(TeacherNote last, Assessment a, NoteContext c) {
   final extra = letter?.assessment.scores.extraInk ?? a.scores.extraInk;
   return switch (last.id) {
     NoteId.different || NoteId.tapOnly || NoteId.closeTo || NoteId.fixed => false,
-    NoteId.missingPart || NoteId.lineShort || NoteId.strokeShort => coverage >= 0.8,
+    NoteId.missingPart || NoteId.strokeShort => coverage >= 0.8,
     NoteId.extraPart || NoteId.scribble => extra <= 0.2,
     NoteId.outOfPlace => coverage >= 0.8 && extra <= 0.2,
     NoteId.strokeCount || NoteId.oneStrokeTooMany => letter != null || (o?.countOk ?? false),
