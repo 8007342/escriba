@@ -1,10 +1,14 @@
+import 'package:escriba/app/script_info.dart' show ScriptFontFamilies;
 import 'package:escriba/learning/learning.dart';
+import 'package:escriba/notebook/pages/common.dart' show FitLine;
+import 'package:escriba/notebook/pages/scribble_page.dart' show boxFrame;
 import 'package:escriba/scribbles/answer_judge.dart';
 import 'package:escriba/scribbles/compose.dart';
 import 'package:escriba/scribbles/deck.dart';
 import 'package:escriba/scribbles/level.dart';
 import 'package:escriba/scribbles/model.dart';
 import 'package:escriba/scribbles/steps.dart';
+import 'package:flutter/painting.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../helpers.dart' show loadScriptFonts, loadUiFonts;
@@ -66,6 +70,16 @@ void main() {
         }
       }
     }
+  });
+
+  test('a whole Korean sentence is written small enough for its box', () {
+    const box = Rect.fromLTWH(0, 0, 340, 110), text = '부모는 늘 걱정이 많아요';
+    final f = boxFrame(box, text: text, single: false, square: true, font: ScriptFontFamilies.gowunDodum, direction: TextDirection.ltr);
+    final wide = FitLine.widthOf(text, TextStyle(fontFamily: ScriptFontFamilies.gowunDodum, fontSize: f.unit), TextDirection.ltr);
+    expect(wide, lessThanOrEqualTo(box.width));
+    expect(f.unit, greaterThan(24));
+    // One syllable keeps the size it has on a card.
+    expect(boxFrame(const Rect.fromLTWH(0, 0, 110, 110), text: '머', single: true, square: true, font: ScriptFontFamilies.gowunDodum, direction: TextDirection.ltr).unit, closeTo(88, 0.1));
   });
 
   group('from', () {

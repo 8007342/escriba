@@ -1,6 +1,6 @@
 // Contact sheets of random scribbles, to look at by eye:
 //   flutter test --no-pub tool/scribbles/sheet_test.dart --update-goldens
-// The pictures go to build/scribbles/. --dart-define=SCRIBBLE_SEED=n shows other pages.
+// The pictures go to build/scribbles/. --dart-define=SCRIBBLE_SEED=n shows other pages, SCRIBBLE_LANG=ko one language.
 import 'dart:io';
 import 'dart:math' as math;
 
@@ -36,7 +36,8 @@ void main() {
       templates: read('templates.json'),
       lines: File('assets/scribbles/art.bin').readAsBytesSync(),
     );
-    for (final l in ['en', 'es', 'fr', 'ar', 'ja', 'he']) {
+    const only = String.fromEnvironment('SCRIBBLE_LANG');
+    for (final l in only.isEmpty ? ScribbleIndex.parse(read('index.json')).languages.keys : [only]) {
       langs[l] = parseSentences(read('$l.json'));
     }
   });
@@ -56,7 +57,7 @@ void main() {
       final watch = Stopwatch();
       var slowest = 0;
       for (var i = 0; i < across * down; i++) {
-        final s = r.pick(langs[langs.keys.elementAt(i % 6)]!);
+        final s = r.pick(langs[langs.keys.elementAt(i % langs.length)]!);
         watch
           ..reset()
           ..start();

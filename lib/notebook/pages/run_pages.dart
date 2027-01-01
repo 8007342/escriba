@@ -66,7 +66,9 @@ class _RunStartPageState extends State<RunStartPage> {
               key: const Key('run-check'),
             ),
           ),
-          const PencilLine('(the checking pace is on the Settings page)'),
+          const PencilLine('(the hand on the top edge sets the wait)'),
+          for (final e in vm.focus.closed.entries)
+            if (vm.focus.offersModes) PencilLine('${e.key.name}: ${e.value}', key: Key('run-closed-${e.key.name}')),
           const Heading('Where you started', highlight: NotebookPalette.yellow),
           for (final s in run.scripts)
             _NoteRow(

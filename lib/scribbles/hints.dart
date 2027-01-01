@@ -127,7 +127,9 @@ class _Gap {
     if (_dense) return false;
     // "perro" beside "perros".
     final stem = _word.length >= 7 ? _word.substring(0, _word.length - 2) : _word.length >= 5 ? _word.substring(0, _word.length - 1) : _word;
-    return t.split(RegExp(r"[\s'’.,!?]+")).any((w) => w.length >= 4 && (w.startsWith(stem) || _word.startsWith(w)));
+    // Korean words are short, and particles hang on them.
+    final least = s.lang == 'ko' ? 2 : 4;
+    return t.split(RegExp(r"[\s'’.,!?]+")).any((w) => w.length >= least && (w.startsWith(stem) || _word.startsWith(w)));
   }
 
   /// [text] with a line where it would show the answer.
@@ -137,10 +139,27 @@ class _Gap {
     return text.replaceAll(RegExp(_dense ? it : '(?<![\\p{L}\\p{M}])$it(?![\\p{L}\\p{M}])', caseSensitive: false, unicode: true), blank);
   }
 
+  /// A reading in Latin letters spells the answer too: its word at the gap is
+  /// left out, and the same word elsewhere (null: the words do not pair up).
+  String? _hideWord(String text) {
+    final gap = RegExp(r'\s+');
+    final read = text.trim().split(gap), full = s.full.trim();
+    if (full.split(gap).length != read.length) return null;
+    final lead = s.full.length - s.full.trimLeft().length;
+    final first = gap.allMatches(full.substring(0, _from - lead)).length;
+    final count = s.answer.split(gap).length;
+    String bare(String w) => w.toLowerCase().replaceAll(RegExp(r'[^\p{L}\p{M}ʿʾ]', unicode: true), '');
+    final out = {for (final w in read.skip(first).take(count)) bare(w)};
+    return [
+      for (final w in read) out.contains(bare(w)) ? '$blank${RegExp(r'[.,!?…]*$').stringMatch(w)}' : w,
+    ].join(' ');
+  }
+
   /// The reading in kana holds a missing kana among many: only the one at the
   /// gap is hidden (null: it is not found).
   String? hideReading(String text) {
-    if (!_dense || !s.isLetter) return hide(text);
+    if (!_dense) return _hideWord(text);
+    if (!s.isLetter) return hide(text);
     if (!RegExp(r'^[ぁ-ヿ]+$').hasMatch(s.answer)) return text;
     final [before, after] = s.text.split('{}');
     final kana = RegExp(r'[ぁ-ヿ]*$').stringMatch(before)!, next = RegExp(r'^[ぁ-ヿ]*').stringMatch(after)!;

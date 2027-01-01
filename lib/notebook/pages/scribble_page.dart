@@ -26,9 +26,9 @@ import 'stroke_demo.dart' show reduceMotionOf;
 /// Side of the lifted corner's tap area; nothing is written there.
 const double kCornerTap = 72;
 
-/// Whether the corner lifts on the left page: for a left hand on a spread,
-/// away from the hand.
-bool cornerAtLeft({required bool landscape, required bool leftHanded}) => landscape && leftHanded;
+/// Whether the corner lifts on the left: for a left hand, whose notebook has
+/// its free edge there.
+bool cornerAtLeft({required bool leftHanded}) => leftHanded;
 
 /// The page of Scribbles ([PracticeLeaf.scribble], `nf-scribbles`): a page of
 /// somebody's notebook with one gap to write in. Nothing else is on it but
@@ -97,7 +97,7 @@ class _HintsPageState extends State<_HintsPage> {
           _of = of;
           final notes = x == null ? const <ScribbleNote>[] : notesFor(x, c.hints, c.s.understood, seed: c.seed);
           final there = _beside(notes);
-          final area = Rect.fromLTRB(m.marginX + 6, 2 * l, box.maxWidth - 8, box.maxHeight * 0.86);
+          final area = Rect.fromLTRB(m.marginX + 6, 0.7 * l, box.maxWidth - 8, box.maxHeight * 0.86);
           _notes = area.width < 80 || area.height < l
               ? const []
               : placeNotes(
@@ -266,7 +266,10 @@ class _WrittenState extends State<_Written> {
 
   /// The corner that lifts, and the share icon beside it.
   List<Rect> _keepOut(Size paper, RuleMetrics m) => [
-    if (!cornerAtLeft(landscape: widget.side != PageSide.single, leftHanded: widget.vm.quickSettings.pen.leftHanded))
+    if (cornerAtLeft(leftHanded: widget.vm.quickSettings.pen.leftHanded)) ...[
+      if (widget.side == PageSide.single)
+        Rect.fromLTRB(0, paper.height + m.lineSpacing * 1.1 - kCornerTap, kCornerTap + ShareScribble.tap, paper.height + m.lineSpacing * 1.1),
+    ] else
       Rect.fromLTRB(
         paper.width + kTabEdgeZone - kCornerTap - ShareScribble.tap,
         paper.height + m.lineSpacing * 1.1 - kCornerTap,
@@ -352,13 +355,13 @@ LessonFrame boxFrame(
   final h = box.height;
   final (unit: share, :line) = lineFor(arabicReach(text.replaceAll('\u200D', '')));
   var unit = h * share;
-  if (!square) {
+  if (!square || !single) {
     final ems = FitLine.widthOf(
       text,
       TextStyle(fontFamily: font, fontFamilyFallback: NotebookFonts.fallback, height: 1, fontSize: 100),
       direction,
     ) / 100;
-    unit = math.min(unit, box.width / (ems + (single ? 0.16 : 0.5)));
+    unit = math.min(unit, box.width / (ems + (single ? 0.16 : square ? 0.2 : 0.5)));
   }
   return LessonFrame(
     left: box.left,

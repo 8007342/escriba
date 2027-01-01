@@ -250,6 +250,9 @@ class AppServices extends ChangeNotifier {
       deviceLanguage: deviceLanguage,
     );
     await s._load();
+    s
+      ..addListener(s._wantVoices)
+      .._wantVoices();
     if (handFontsByThemselves) s._loadHandFonts();
     return s;
   }
@@ -317,6 +320,13 @@ class AppServices extends ChangeNotifier {
       _ => 'en-US',
     };
   }
+
+  /// Better voices for the languages being learned (none while muted).
+  void _wantVoices() => speech.wantVoices([
+    if (!ttsMuted)
+      for (final t in targets)
+        if (hasVoice(t)) ttsLocaleFor(t),
+  ]);
 
   /// Fallback BCP-47 TTS locales declared for [scriptId].
   List<String> ttsFallbacksFor(String scriptId) {
@@ -785,6 +795,9 @@ class AppServices extends ChangeNotifier {
 
   Future<void> setSetting(String key, Object? value) =>
       updateProfile(profile.copyWith(settings: {...profile.settings, key: value}));
+
+  /// How fast and how far the help in the writing box comes by itself.
+  learning.HintPrefs get hintPrefs => learning.HintPrefs.of((k) => profile.settings[k]);
 
   /// The exercise to open on: the card, or a scribble. The run's other pages
   /// are not exercises and leave it as it was.

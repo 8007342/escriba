@@ -7,14 +7,18 @@ import '../../../scribbles/model.dart' show ScribbleTask;
 import '../../../scribbles/scribble_controller.dart';
 import '../common.dart';
 import '../pages.dart' show Listen;
+import 'quick_rows.dart' show SettingRow, touchRules;
 
 /// The setting "Scribbles from" (`r2-scribbles` D8): the least a scribble asks
 /// for, as four drawings with their names, and in plain words what the one in
-/// force means. It takes [rules] rules.
-class ScribblesFromRow extends StatelessWidget implements RuledRow {
-  const ScribblesFromRow(this.c, {super.key});
+/// force means.
+class ScribblesFromRow extends StatelessWidget implements RuledRow, SettingRow {
+  const ScribblesFromRow(this.c, {super.key, this.compact = false});
 
   final ScribbleController c;
+
+  /// Where the topics need the room: only the drawings, after what they mean.
+  final bool compact;
 
   static String nameOf(ScribbleTask t) => switch (t) {
     ScribbleTask.letter => 'crumb',
@@ -30,30 +34,34 @@ class ScribblesFromRow extends StatelessWidget implements RuledRow {
     ScribbleTask.sentence => 'small sentences',
   };
 
-  /// Whether a page of [width] beside its margin is a phone's: "from:" then
-  /// stands beside the drawings, and what they mean is left out.
-  static bool narrow(RuleMetrics m, double width) => width < 12 * m.lineSpacing;
+  /// In few words, before the drawings where there is little room.
+  static String shortOf(ScribbleTask t) => switch (t) {
+    ScribbleTask.letter => 'from letters:',
+    ScribbleTask.word => 'from words:',
+    ScribbleTask.words => 'from phrases:',
+    ScribbleTask.sentence => 'sentences:',
+  };
 
   /// At least a fingertip for the drawings, and a rule for the words.
-  static int rules(RuleMetrics m, double width) => (narrow(m, width) ? 0 : 1) + math.max(2, (44 / m.lineSpacing - 1e-6).ceil());
+  static int rules(RuleMetrics m, {required bool compact}) => compact ? touchRules(m) : 1 + math.max(2, touchRules(m));
 
-  /// The height, as the settings pages ask for it.
-  int rulesOn(RuleMetrics m, double width, {required bool bold}) => rules(m, width);
+  @override
+  int rulesOn(RuleMetrics m, double width, {required bool bold}) => rules(m, compact: compact);
 
   @override
   Widget build(BuildContext context) => Listen(
     listenable: c,
-    builder: (context) => PageRow(child: LayoutBuilder(builder: (context, box) => _row(RulesScope.of(context), box.maxWidth))),
+    builder: (context) => PageRow(child: _row(RulesScope.of(context))),
   );
 
-  Widget _row(RuleMetrics m, double width) {
-    final l = m.lineSpacing, now = c.from, small = narrow(m, width);
+  Widget _row(RuleMetrics m) {
+    final l = m.lineSpacing, now = c.from;
     return SizedBox(
-      height: rules(m, width) * l,
+      height: rules(m, compact: compact) * l,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          if (!small)
+          if (!compact)
             SizedBox(
               height: l,
               child: FitLine('scribbles from: ${meaningOf(now)}', style: HandStyles.small(m)),
@@ -61,7 +69,18 @@ class ScribblesFromRow extends StatelessWidget implements RuledRow {
           Expanded(
             child: Row(
               children: [
-                if (small) Text('from:', style: HandStyles.small(m)),
+                if (compact)
+                  SizedBox(
+                    width: l * 2.6,
+                    height: rules(m, compact: true) * l,
+                    child: Align(
+                      alignment: Alignment.topLeft,
+                      child: Padding(
+                        padding: const EdgeInsets.only(right: 8),
+                        child: SizedBox(height: l, child: FitLine(shortOf(now), style: HandStyles.small(m))),
+                      ),
+                    ),
+                  ),
                 for (final t in ScribbleTask.values)
                   Expanded(
                     child: Semantics(
@@ -76,8 +95,8 @@ class ScribblesFromRow extends StatelessWidget implements RuledRow {
                         behavior: HitTestBehavior.opaque,
                         onTap: () => c.from = t,
                         child: CustomPaint(
-                          painter: _StepPainter(t, selected: t == now),
-                          child: Align(
+                          painter: _StepPainter(t, selected: t == now, named: !compact),
+                          child: compact ? const SizedBox.expand() : Align(
                             alignment: Alignment.bottomCenter,
                             child: Padding(
                               padding: EdgeInsets.only(bottom: l * 0.06),
@@ -103,19 +122,22 @@ class ScribblesFromRow extends StatelessWidget implements RuledRow {
 /// Crumbs, a bitten biscuit, a full spoon, a cake: in ballpoint, the one in
 /// force circled.
 class _StepPainter extends CustomPainter {
-  const _StepPainter(this.step, {required this.selected});
+  const _StepPainter(this.step, {required this.selected, required this.named});
+
+  /// With its name below the drawing.
+  final bool named;
 
   final ScribbleTask step;
   final bool selected;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final side = math.min(size.height * 0.62, size.width * 0.6);
+    final side = named ? math.min(size.height * 0.62, size.width * 0.6) : math.min(math.min(size.height * 0.72, 38.0), size.width * 0.68);
     final hand = Hand.of('step-${step.name}');
     final colour = selected ? NotebookPalette.ink : NotebookPalette.pencil;
     canvas
       ..save()
-      ..translate(size.width / 2 - side / 2, size.height * 0.03)
+      ..translate(size.width / 2 - side / 2, named ? size.height * 0.03 : (size.height - side) / 2)
       ..scale(side / 32);
     final pen = penPaint(colour, width: 1.7);
     final fine = penPaint(colour, width: 1.2);
@@ -195,8 +217,12 @@ class _StepPainter extends CustomPainter {
     }
     canvas.restore();
     if (!selected) return;
-    final r = Rect.fromLTRB(math.max(4, size.width / 2 - side), 0, math.min(size.width - 4, size.width / 2 + side), size.height);
-    canvas.drawPath(Hand.of('from-${step.name}').loop(r.deflate(6)), penPaint(NotebookPalette.ink, width: 1.6));
+    final r = Rect.fromCenter(
+      center: size.center(Offset.zero),
+      width: math.min(size.width, 2 * side),
+      height: named ? size.height : math.min(size.height, side * 1.6),
+    );
+    canvas.drawPath(Hand.of('from-${step.name}').loop(r.deflate(named ? 6 : 3)), penPaint(NotebookPalette.ink, width: 1.6));
   }
 
   @override

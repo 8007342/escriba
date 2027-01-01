@@ -181,11 +181,36 @@ final Map<String, (RegExp inside, Set<String> whole)> _rude = {
     RegExp('זין|אונן|משגל|שכור|שיכור|נאצ|זיון|זונ|שרמוט|כוס|קוס|תחת|טחת|חרא|כרא|חרה|קקי|ככי|כקי|קכי|ציצי|דפק|דפוק|מניא|מזדי|פות|שתן|סקס|שקס|הומו|כושי|קושי|מוות|רצח'),
     {'גז', 'פין', 'אנס', 'מת', 'מתה', 'מט', 'שד', 'שדיים'},
   ),
+  'ko': (
+    RegExp('시발|씨발|씨팔|시팔|병신|븅신|새끼|세끼|좆|좃|보지|자지|섹스|섹쓰|지랄|똥|씹|젖|창녀|창년|미친|죽|게새|개새|엿먹|후장|고자|변태'),
+    {'년', '놈', '좀', '갈보', '빙신', '씨', '게자식', '개자식'},
+  ),
   'ja': (
     RegExp('しぬ|ちんこ|ちんぽ|ちんち|チンコ|チンポ|チンチ|まんこ|マンコ|うんこ|うんち|ウンコ|ウンチ|しね|死|ころす|殺|ばか|バカ|あほ|アホ|くそ|クソ|おっぱい|けつ|ケツ|しり|尻|えっち|エッチ|セックス|せっくす|きんたま|レイプ|れいぷ|ぶす|ブス|でぶ|デブ|くさい|ちび|チビ|おなら|しっこ|はげ|ハゲ|きちがい|ころし'),
     {'いく', 'いぬき', 'かんこ', 'はか'},
   ),
 };
+
+/// Korean: what sounds alike, one jamo of a syllable for another (vowels by
+/// their number, then finals).
+const _vowels = [(1, 5), (5, 1), (10, 11), (11, 10), (15, 11), (3, 7), (7, 5)];
+const _finals = [(20, 19), (6, 4), (15, 8), (9, 1), (11, 8), (18, 17), (2, 1), (26, 17), (23, 22), (25, 19), (24, 1), (22, 19), (27, 19)];
+
+/// Syllables that the shipped Korean font (a subset) cannot draw; a test finds
+/// those the shipped words need.
+const _undrawn = '갓깍깟꺽끈널넛넹놉놋늣떼뚤랏릅멥벡뻬삿샌섹셍쇄쌋얏엥왠잇쩨찻쳉탤텍헷헹홰';
+
+Iterable<String> _jamoOff(String word) sync* {
+  final all = word.runes.toList();
+  for (final (list, step, count) in const [(_finals, 1, 28), (_vowels, 28, 21)]) {
+    for (final (from, to) in list) {
+      final at = all.indexWhere((c) => c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) ~/ step % count == from);
+      if (at < 0) continue;
+      final other = all[at] + (to - from) * step;
+      if (!_undrawn.contains(String.fromCharCode(other))) yield String.fromCharCodes([...all]..[at] = other);
+    }
+  }
+}
 
 final _compiled = {
   for (final e in _slips.entries)
@@ -210,8 +235,14 @@ List<String> mistakesOf(String lang, String text) {
   if (words.length > 3) return const [];
   final at = words.indexed.reduce((a, b) => b.$2.length > a.$2.length ? b : a).$1;
   final word = words[at];
-  final least = lang == 'ja' ? 2 : 4;
+  final least = lang == 'ja' || lang == 'ko' ? 2 : 4;
   if (word.runes.length < least) return const [];
+  if (lang == 'ko') {
+    for (final wrong in _jamoOff(word)) {
+      final whole = ([...words]..[at] = wrong).join(' ');
+      if (!isRude(lang, whole)) out.add(whole);
+    }
+  }
   for (final (from, to) in _compiled[lang] ?? const <(RegExp, String)>[]) {
     final m = from.firstMatch(word);
     if (m == null) continue;

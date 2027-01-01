@@ -72,6 +72,7 @@ const Map<String, Map<String, String>> _ofWord = {
     'いぬ': 'dog', 'ささ': 'bamboo', 'たこ': 'octopus', 'とけい': 'clock', '赤ちゃん': 'baby', 'にんじん': 'carrot', '灯台': 'lighthouse', //
     '心ぞう': 'heart', '石橋': 'bridge', '春雨': 'rain', 'あめ': 'rain', '本': 'book', '北極星': 'star', '光': 'lamp',
   },
+  'ko': {'고슴도치': 'hedgehog', '책': 'book', '웃음': 'smile'},
   'he': {
     'העץ': 'tree', 'השיניים': 'tooth', 'כוכבים': 'stars', 'שעון': 'clock', 'הקפה': 'coffee', 'החיוך': 'smile', 'מתנה': 'gift', //
     'השמש': 'sun', 'הלב': 'heart', 'מגף': 'boots', 'חמניות': 'sunflower', 'הסיפור': 'book',

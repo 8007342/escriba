@@ -32,7 +32,8 @@ One font only: tool/fonts/subset_one.sh <dir> NotoSans ... (fetches fonttools th
 
 Sizes (bytes) at the time of writing: NotoSans 234896, Amiri 146324, LXGWWenKai 572632,
 LXGWWenKaiTC 541928, KleeOne 561764, NotoSansHebrew 35276, NotoSansDevanagari 152636,
-GowunDodum 185504 (Amiri, the Chinese, Japanese and Korean fonts rebuilt 2026-12-31 for
-the praise notes of assets/content/praise.json).
+GowunDodum 426068 (Amiri, the Chinese, Japanese and Korean fonts rebuilt 2026-12-31 for
+the praise notes of assets/content/praise.json; GowunDodum again the same day, with
+every syllable of assets/scribbles/ko.json and of the Korean words in domains.json).
 The Hangul stroke references (assets/refs/hangul) are fitted to GowunDodum's outlines by
 tool/refs/hangul.lua (ttx dump of the subset font); rerun it after re-subsetting.

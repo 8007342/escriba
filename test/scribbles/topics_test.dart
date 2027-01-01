@@ -18,7 +18,7 @@ void main() {
     final ru = await learning(['cyrl']);
     expect(ru.interests, hasLength(22));
     expect(ru.interests.map((i) => i.id), isNot(contains('chemistry')));
-    expect(ru.topicsNote, 'chemistry, physics and 8 more: so far in English, Spanish, French, Japanese, Arabic, Hebrew');
+    expect(ru.topicsNote, 'chemistry, physics and 8 more: so far in English, Spanish, French, Japanese, Arabic, Hebrew, Korean');
     final both = await learning(['cyrl', 'latn-es']);
     expect(both.interests, hasLength(32));
     expect(both.topicsNote, isNotNull);

@@ -14,7 +14,7 @@ import '../helpers.dart';
 import 'app_helpers.dart';
 
 const _notes = [
-  'practice-quick', 'practice-mode-mix', 'practice-mode-letters', 'practice-mode-words', 'practice-mode-review',
+  'tab-practice-pen', 'practice-mode-mix', 'practice-mode-letters', 'practice-mode-words', 'practice-mode-review',
   'tab-practice-start', 'tab-practice-sofar', 'tab-practice-now',
 ];
 
@@ -47,7 +47,7 @@ void main() {
         final r = e.value;
         expect(r.left >= 0 && r.top >= 0 && r.right <= size.width && r.bottom <= size.height, isTrue, reason: '${e.key} $r');
         expect(r.width, greaterThanOrEqualTo(44), reason: e.key);
-        expect(r.height, greaterThanOrEqualTo(tall ? 43.9 : 23), reason: e.key);
+        expect(r.height, greaterThanOrEqualTo(tall || size.height >= 700 ? 43.9 : 30), reason: e.key);
         for (final o in rects.entries) {
           if (o.key != e.key) expect(r.overlaps(o.value), isFalse, reason: '${e.key} and ${o.key}');
         }
@@ -152,12 +152,14 @@ void main() {
     s.dispose();
   });
 
-  testWidgets('quick settings: one language and back, without the Languages page', (tester) async {
+  testWidgets('the voice page: one language and back, without the Languages page', (tester) async {
     final s = await _learner(targets: ['cyrl', 'arab', 'hebr']);
     final pc = (await pumpReal(tester, const Size(390, 844), s)).practice as PracticeController;
-    await tester.tap(find.byKey(const Key('practice-quick')));
+    await tester.tap(find.byKey(const Key('tab-practice-pen')));
     await tester.pumpAndSettle();
-    for (final id in ['quick-scope-all', 'quick-scope-arab', 'quick-mode-words', 'quick-mode-mix']) {
+    await tester.tap(find.byKey(const Key('quick-tab-voice')));
+    await tester.pumpAndSettle();
+    for (final id in ['quick-scope-all', 'quick-scope-arab', 'practice-mode-words', 'practice-mode-mix']) {
       final r = tester.getRect(find.byKey(Key(id)));
       expect(r.height > 43.9 && r.width > 43.9, isTrue, reason: '$id $r');
     }
@@ -172,9 +174,9 @@ void main() {
     expect(pc.focus.allLanguages, isTrue, reason: 'all three circled is all');
     // It is there again after a restart.
     pc.toggleLanguage('arab');
-    await tester.tap(find.byKey(const Key('quick-mode-words')));
+    await tester.tap(find.byKey(const Key('practice-mode-words')));
     await tester.pumpAndSettle();
-    expect(find.byKey(const Key('quick-settings-sheet')), findsNothing);
+    expect(find.byKey(const Key('quick-voice')), findsNothing);
     final again = await testServices(repo: s.repo);
     expect(again.practiceFocus, const learning.PracticeFocus(mode: PracticeMode.words, scripts: {'arab'}));
     s.dispose();
@@ -200,10 +202,7 @@ void main() {
     final s = await testServices(profile: calibratedProfile(targets: const ['cyrl']).copyWith(ageBand: AgeBand.child));
     await pumpReal(tester, const Size(390, 844), s);
     expect(find.byKey(const Key('practice-mode-mix')), findsNothing);
-    expect(find.byKey(const Key('practice-quick')), findsOneWidget);
-    await tester.tap(find.byKey(const Key('practice-quick')));
-    await tester.pumpAndSettle();
-    expect(find.byKey(const Key('quick-mode-mix')), findsNothing);
+    expect(find.byKey(const Key('tab-practice-pen')), findsOneWidget);
     s.dispose();
   });
 

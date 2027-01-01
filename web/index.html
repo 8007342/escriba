@@ -178,14 +178,21 @@
 
         // The cover [left, top, right, bottom] and the coils' [top, bottom].
         function coverRect(w, h) {
+          var r = right(w, h);
+          // For a left hand the notebook lies the other way round.
+          if (!left) return r;
+          if (w < h) return [w - r[2], r[1], w - r[0], r[3], r[4], r[5] ];
+          return [w - r[0], r[1], w - clamp(Math.min(w, h) * 0.012, 4, 12), r[3], r[4], r[5] ];
+        }
+        function right(w, h) {
           var short = Math.min(w, h), pad = clamp(short * 0.012, 4, 12);
           if (w >= h) {
-            var edge = clamp(short * 0.028, 14, 26), x = clamp(w * 0.01, 6, 16), y = clamp(h * 0.014, 6, 16);
-            var l = pad + x, r = w - pad - clamp(w * 0.085, 60, 132), t = edge + y, b = h - edge - y * 1.25;
+            var edge = clamp(short * 0.056, 22, 48), low = clamp(short * 0.028, 14, 26), x = clamp(w * 0.01, 6, 16), y = clamp(h * 0.014, 6, 16);
+            var l = pad + x, r = w - pad - clamp(w * 0.085, 60, 132), t = edge + y, b = h - low - y * 1.25;
             return [l + (r - l) / 2, t - y, r + x, b + y * 1.25, t, b];
           }
-          var tab = clamp(w * 0.05, 18, 30), fold = clamp(w * 0.008, 3, 7);
-          var top = tab + fold, bottom = h - tab - fold * 1.6;
+          var fold = clamp(w * 0.008, 3, 7);
+          var top = clamp(w * 0.066, 38, 60) + fold, bottom = h - clamp(w * 0.05, 18, 30) - fold * 1.6;
           return [pad + 18, top, w - pad - clamp(w * 0.065, 26, 52) + fold * 1.6, bottom + fold * 1.6, top, bottom];
         }
 
@@ -376,7 +383,14 @@
           o.scale(dpr, dpr);
           o.translate(-bx, -r[4]);
           coils(o, dpr, r, wide);
-          canvas('.coils', w, h, dpr).drawImage(own, bx, r[4], bw, bh);
+          var on = canvas('.coils', w, h, dpr);
+          if (left && !wide) {
+            // The spiral is on the right.
+            on.translate(w, 0);
+            on.scale(-1, 1);
+            bx = w - r[2] - 18;
+          }
+          on.drawImage(own, bx, r[4], bw, bh);
 
           var low = $('.low');
           place(low, r[0], r[1], cw, ch);
@@ -471,6 +485,7 @@
              moves this one there, and keeps the place for the next start. */
           up: function (r, w, h, leftHand) {
             isUp = this.isUp = true;
+            if (left !== leftHand) { left = leftHand; rect = null; }
             try {
               kept[Math.round(w) + 'x' + Math.round(h)] = r;
               var ks = Object.keys(kept);

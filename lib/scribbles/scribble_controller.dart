@@ -126,6 +126,7 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
        _competitors = competitors {
     ink.onEvent = _inkEvent;
     hint
+      ..prefs = (() => s.hintPrefs)
       ..onHelp = () {
         _detector.helpShown();
         _wake();
@@ -148,7 +149,11 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
   late final _scheduler = learning.ReviewScheduler(config: _planner()?.config ?? const learning.PacingConfig());
 
   @override
-  final HintSequence hint = HintSequence();
+  final HintSequence hint = HintSequence(
+    // Longer on the whole model than a card stands before the strokes come.
+    config: const HintTimingConfig(fullBase: 2.4, fullBaseNew: 1.6, fullMax: 8),
+    strokesYield: true,
+  );
   final InkController ink = InkController();
   late final CompletionDetector _detector = CompletionDetector(clock: pkg_clock.clock.now);
   Timer? _check;
@@ -306,7 +311,7 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
   bool _fits(ScribbleSentence x) {
     if (!x.isWhole) return true;
     final room = math.min(_width * ScribbleConfig.boxWidest, _width * 0.88 - 84);
-    return room / (x.answer.length * 0.6 + 0.5) >= ScribbleConfig.leastWriting;
+    return room / (x.answer.length * (ScribbleFace.of(x.lang).square ? 0.95 : 0.6) + 0.5) >= ScribbleConfig.leastWriting;
   }
 
   /// How well this learner's writing was read in a language: `ok` words read
@@ -403,8 +408,8 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
     if (old != null && last != null) {
       final written = ink.strokes.isNotEmpty;
       bool near(double a, double b) => (a - b).abs() <= (written ? b * 0.08 : 0.01);
-      if (last.leftHanded == page.leftHanded &&
-          (written || last.spare == page.spare && last.pictures == page.pictures) &&
+      // What is written stays where it is when the other hand is chosen.
+      if ((written || last.leftHanded == page.leftHanded && last.spare == page.spare && last.pictures == page.pictures) &&
           near(page.size.width, last.size.width) &&
           near(page.size.height, last.size.height)) {
         return old;
@@ -523,7 +528,7 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
   }
 
   static String _joined(ScribbleSentence x) {
-    if (!x.isLetter || x.lang != 'ar') return x.answer;
+    if (!x.isLetter || !ScribbleFace.of(x.lang).joined) return x.answer;
     final [before, after] = x.text.split('{}');
     final (a, b) = arabicJoins(before, x.answer, after);
     return '${a == before ? '' : '\u200D'}${x.answer}${b == after ? '' : '\u200D'}';
@@ -555,14 +560,16 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
 
   void _loadDemo(ScribbleSentence x) {
     final item = _item;
-    // The strokes are of the letter as it stands alone.
-    if (item == null || _writing.text != x.answer) return;
+    // The strokes are of the letter as it stands alone, on the font they
+    // were fitted to.
+    if (_writing.text != x.answer || (info.demoFont ?? _writing.style.fontFamily) != _writing.style.fontFamily) return;
     unawaited(
       loadDemo(
         s,
-        learning.Card(itemId: item.id, script: track, assistance: learning.Assistance.recall, isNew: false, isReview: false, hand: _writing.hand),
+        learning.Card(itemId: item?.id ?? x.answer, script: track, assistance: learning.Assistance.recall, isNew: false, isReview: false, hand: _writing.hand),
         item: _glyph,
-        word: item.isWord ? s.wordEntry(item.id) : null,
+        // Any answer, whether the app teaches the word or not.
+        text: x.answer,
         isCurrent: () => !_disposed && identical(sentence, x),
         show: (d, {judged}) {
           if (d.glyph != _writing.text) return;

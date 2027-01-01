@@ -44,9 +44,11 @@ The present word grader is weak at this. Measured with `flutter test --no-pub to
 | simulated hands, traced from the model font | 66/66 | 62/62 | 84/84 | 78/80 | 64/96 | 62/80 |
 | letters of real writers (UJI), set in a line | 0/99 | 0/93 | 0/72 | - | - | - |
 
-The second row is what counts. It is not the length alone: with the same real letters "on" passes 9 of 40 times, "cat" 3 of 40, and no word from four letters on passes at all (0 of 40 each), against 91% for the line model measured in `docs/research/latin-recognition/`. A word passes only when each of its letters does, so a sentence multiplies the error. Size is a second limit: at a readable letter height a line holds about 32 characters on an iPad upright, 21 on its right page, 13 to 15 on a phone. So whole sentences are guarded:
+The second row is what counts. It is not the length alone: with the same real letters "on" passes 9 of 40 times, "cat" 3 of 40, and no word from four letters on passes at all (0 of 40 each), against 91% for the line model measured in `docs/research/latin-recognition/`. A word passes only when each of its letters does, so a sentence multiplies the error. Size is a second limit: at a readable letter height a line holds about 32 characters on an iPad upright, 21 on its right page, 13 to 15 on a phone. Korean was measured after its sentences came: 59/64 right sentences accepted, 1 wrong one of about 150 accepted (simulated hands; no real ones at hand). That is as good as Hebrew, so it has whole sentences.
 
-- They exist only for the languages in `wholeSentencesIn` (English, Spanish, French, Hebrew). One line takes them away again. Elsewhere, and where a sentence cannot be written large enough, several words are asked, then one.
+So whole sentences are guarded:
+
+- They exist only for the languages in `wholeSentencesIn` (English, Spanish, French, Hebrew, Korean). One line takes them away again. Elsewhere, and where a sentence cannot be written large enough, several words are asked, then one.
 - By level they come only after the learner passed five words or longer gaps in that language at the first or second try. Two sentences refused in a row bring several words back for twelve scribbles. Who chose them in the settings gets them at once and keeps them.
 - A refused sentence does not lower the estimate, since the reader may be wrong.
 
@@ -64,12 +66,14 @@ The second row is what counts. It is not the length alone: with the same real le
 
 Mistakes: `misspell.dart` has a short list of the mistakes people make in each language (Spanish b/v, silent h; French accents and double letters; Hebrew ת/ט; Arabic ة/ه; Japanese small っ, long vowels, シ/ツ). A mistake is struck out in red beside the right word with its meaning. It is never the answer, never a rude word (a list per language, and every mistake that the shipped sentences can give is checked by a test).
 
-A note that holds the answer, or for a letter the whole word around the gap, is not written; in the reading and the explanation of "lots" the answer is replaced by a line.
+A note that holds the answer, or for a letter the whole word around the gap, is not written; in the reading and the explanation of "lots" the answer is replaced by a line. A reading in Latin letters (Arabic, Hebrew, Korean) loses its word at the gap; where its words do not pair up with the sentence's, it is not shown.
+
+Korean mistakes are one jamo away (ㅐ/ㅔ, ㅙ/ㅚ, final consonants that sound alike). The shipped font is a subset, so those with a syllable it cannot draw are left out; a test names them.
 
 ## D7. A picture of the word (request 21)
 
-`pictures.dart` finds a drawing of the missing word among the art. It is drawn small on free paper at "few" and "lots", and only when another drawing stands on the page, so that it does not point at the answer. The lists were written by hand: a drawing shows the word itself, not something near it. It exists for this many of the words asked for (in brackets: found a place on an iPad upright): en 46 (39) of 236, es 45 (39) of 223, fr 43 (39) of 283, ar 30 (29) of 255, he 25 (24) of 245, ja 38 (32) of 268.
+`pictures.dart` finds a drawing of the missing word among the art. It is drawn small on free paper at "few" and "lots", and only when another drawing stands on the page, so that it does not point at the answer. The lists were written by hand: a drawing shows the word itself, not something near it. It exists for this many of the words asked for (in brackets: found a place on an iPad upright): en 46 (39) of 236, es 45 (39) of 223, fr 43 (39) of 283, ar 30 (29) of 255, he 25 (24) of 245, ja 38 (32) of 268, ko 24 (21) of 229.
 
 ## D8. Scribbles from (request 19)
 
-A setting with four steps, the least a scribble asks for: crumb (a letter), bite (a word), mouthful (several words), feast (small sentences). Above it the level decides. Where a language has nothing for a step, the nearest step is taken, the easier one first, so the page is never empty. `ScribblesFromRow` draws it: three rules, two on a phone.
+A setting with four steps, the least a scribble asks for: crumb (a letter), bite (a word), mouthful (several words), feast (small sentences). Above it the level decides. Where a language has nothing for a step, the nearest step is taken, the easier one first, so the page is never empty. `ScribblesFromRow` draws it on the page "Ideas", after "word notes:"; on a single page only the drawings, after what they mean, so that the topics still fit.

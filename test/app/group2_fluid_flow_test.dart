@@ -115,7 +115,7 @@ void main() {
     expect(pc.feedback?.legible, isFalse);
   });
 
-  testWidgets('2.4 Quick Settings top sticky note unrolls half-pad, preserves ink, pauses check, and pins script', (tester) async {
+  testWidgets('2.4 a settings tab keeps the ink, pauses the check, and pins a script', (tester) async {
     final s = await testServices(profile: calibratedProfile(targets: const ['cyrl', 'arab']));
     final vms = await pumpReal(tester, const Size(1280, 720), s);
     final pc = vms.practice as PracticeController;
@@ -125,10 +125,9 @@ void main() {
     await writeStroke(tester, strokeIn(tester, slotKey), start: Duration.zero, ms: 30);
     expect(pc.inkFor(PracticeSlot.target).inkStrokes, hasLength(1));
 
-    // Open Quick Settings from the top-edge sticky note.
-    await tester.tap(find.byKey(const Key('practice-quick')));
+    await tester.tap(find.byKey(const Key('tab-practice-voice')));
     await tester.pumpAndSettle();
-    expect(find.byKey(const Key('quick-settings-sheet')), findsOneWidget);
+    expect(find.byKey(const Key('quick-voice')), findsOneWidget);
     expect(pc.cardShown, isFalse);
 
     // Toggle mute and pin Arabic.
@@ -140,10 +139,10 @@ void main() {
     await tester.pump();
     expect(s.practiceFocus.scripts, {'arab'});
 
-    // Close Quick Settings → returns to card cleanly and resumes cardShown.
+    // Back to the card with its ink.
     await tester.tap(find.byKey(const Key('quick-settings-close')));
     await tester.pumpAndSettle();
-    expect(find.byKey(const Key('quick-settings-sheet')), findsNothing);
+    expect(pc.inkFor(PracticeSlot.target).inkStrokes, hasLength(1));
     expect(pc.cardShown, isTrue);
   });
 }

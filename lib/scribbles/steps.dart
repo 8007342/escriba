@@ -3,6 +3,7 @@
 /// short related sentence asked for whole.
 library;
 
+import 'face.dart';
 import 'hints.dart' show noteLanguage;
 import 'misspell.dart' show isRude;
 import 'model.dart';
@@ -11,7 +12,7 @@ import 'mulberry.dart';
 /// Where whole sentences are asked for: the word grader reads them there
 /// (`tool/scribbles/sentence_grading_test.dart`). Take a language out and it
 /// stops at several words.
-const Set<String> wholeSentencesIn = {'en', 'es', 'fr', 'he'};
+const Set<String> wholeSentencesIn = {'en', 'es', 'fr', 'he', 'ko'};
 
 /// Added to the number of the sentence it is made from, for the bits of
 /// `scribble.done`.
@@ -50,7 +51,8 @@ ScribbleSentence? wider(ScribbleSentence s) {
     if (r != null) ('', r),
   ].where((o) {
     final long = o.$1.length + o.$2.length;
-    return s.answer.length + long <= (s.lang == 'ja' ? 7 : 15) && long >= (s.lang == 'ja' ? 1 : 2);
+    final square = ScribbleFace.of(s.lang).square;
+    return s.answer.length + long <= (square ? 7 : 15) && long >= (square ? 1 : 2);
   }).toList();
   if (options.isEmpty) return null;
   final (a, b) = options[hashText(s.id) % options.length];

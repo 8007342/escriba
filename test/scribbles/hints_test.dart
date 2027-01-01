@@ -44,7 +44,8 @@ void main() {
         expect(lots, contains(NoteKind.gloss), reason: s.id);
         expect(lots.length, greaterThanOrEqualTo(few.length));
       }
-      expect(mistakes / all, greaterThan(0.5), reason: lang);
+      // Korean is spelt nearly as it sounds, and its font is a subset.
+      expect(mistakes / all, greaterThan(lang == 'ko' ? 0.25 : 0.5), reason: lang);
     }
     final en = loadShippedSentences('en').firstWhere((s) => s.words.any((w) => w.text == 'friend'), orElse: () => loadShippedSentences('en').first);
     expect(notesFor(en, ScribbleHints.few, ['en']).every((n) => n.meaning == null), isTrue);
@@ -70,6 +71,23 @@ void main() {
           }
         }
       }
+    }
+  });
+
+  test('a reading in Latin letters leaves the answer out too', () {
+    for (final lang in ['ar', 'he', 'ko']) {
+      final all = [for (final s in loadShippedSentences(lang)) if (s.reading != null) s];
+      var shown = 0;
+      for (final s in all) {
+        final n = notesFor(s, ScribbleHints.lots, ['en']).where((n) => n.kind == NoteKind.reading).firstOrNull;
+        if (n == null) continue;
+        shown++;
+        expect(n.text, contains('___'), reason: s.id);
+        final read = s.reading!.trim().split(RegExp(r'\s+')), at = s.text.split('{}').first.trimLeft().split(RegExp(r'\s+')).length - 1;
+        final word = read[at].toLowerCase().replaceAll(RegExp(r'[^\p{L}ʿʾ]', unicode: true), '');
+        expect(n.text.toLowerCase().split(RegExp(r'[^\p{L}ʿʾ]+', unicode: true)), isNot(contains(word)), reason: '${s.id}: ${n.text}');
+      }
+      expect(shown / all.length, greaterThan(0.6), reason: lang);
     }
   });
 

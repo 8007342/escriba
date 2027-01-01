@@ -4,7 +4,6 @@ import 'package:escriba/app/view_models.dart';
 import 'package:escriba/ink/ink_surface.dart';
 import 'package:escriba/notebook/pages/common.dart';
 import 'package:escriba/notebook/pages/practice_page.dart';
-import 'package:escriba/notebook_ui/notebook_ui.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -35,12 +34,6 @@ void main() {
     testWidgets('a pen chosen on the calligraphy page writes the card and is kept, at $size', (tester) async {
       final s = await testServices(grader: FakeGrader(), profile: calibratedProfile(targets: ['cyrl']));
       final pc = (await pumpReal(tester, size, s)).practice as PracticeController;
-      final note = tester.getRect(find.byKey(const Key('tab-practice-pen')));
-      expect(note.right, lessThanOrEqualTo(size.width));
-      expect(note.top, greaterThan(tester.getRect(find.byKey(const Key('tab-practice-now'))).bottom));
-      expect(find.byType(FountainPen), findsOneWidget);
-      expect(find.text('calligraphy'), findsNothing);
-
       await openPen(tester);
       expect(tester.takeException(), isNull);
       await tapOn(tester, 'pen-ink-sepia');

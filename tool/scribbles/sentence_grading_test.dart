@@ -34,7 +34,7 @@ List<GradingStroke> line(List<List<GradingStroke>> parts, double Function(int i)
 }
 
 void main() {
-  const tracks = {'en': 'latn-en', 'es': 'latn-es', 'fr': 'latn-fr', 'ar': 'arab', 'he': 'hebr', 'ja': 'jpan'};
+  const tracks = {'en': 'latn-en', 'es': 'latn-es', 'fr': 'latn-fr', 'ar': 'arab', 'he': 'hebr', 'ja': 'jpan', 'ko': 'hang'};
   setUpAll(() async {
     await loadUiFonts();
     await loadScriptFonts();
@@ -56,7 +56,7 @@ void main() {
             (real['${s.writer}/${s.session}'] ??= {})[s.char] = s;
           }
         }
-        for (final (least, most) in lang == 'ja' ? const [(4, 6), (7, 9), (10, 14)] : const [(6, 10), (11, 15), (16, 20), (21, 28)]) {
+        for (final (least, most) in lang == 'ja' || lang == 'ko' ? const [(4, 6), (7, 9), (10, 14)] : const [(6, 10), (11, 15), (16, 20), (21, 28)]) {
           final some = [for (final t in all) if (t.length >= least && t.length <= most && t.contains(' ')) t];
           if (some.isEmpty) continue;
           final step = math.max(1, some.length ~/ 12);
@@ -78,7 +78,7 @@ void main() {
               final r = math.Random(i * 77 + seed);
               Future<List<GradingStroke>> hand(String w) async {
                 final wf = b.frameOf(w);
-                final ink = lang == 'ar' || lang == 'ja' || w.length == 1 ? await b.write(w, seed * 100 + i) : await b.writeApart(w, seed * 100 + i);
+                final ink = lang == 'ar' || lang == 'ja' || lang == 'ko' || w.length == 1 ? await b.write(w, seed * 100 + i) : await b.writeApart(w, seed * 100 + i);
                 final k = f.unit / wf.unit;
                 return [for (final s in ink) GradingStroke([for (final p in s.points) GPoint(p.x * k, f.baselineY + (p.y - wf.baselineY) * k, tMicros: p.tMicros)])];
               }
