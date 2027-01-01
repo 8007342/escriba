@@ -202,7 +202,6 @@ class TeacherNoteStrip extends StatelessWidget {
                   if (t is ThumbDoodle) t,
               ],
             )
-          // Clear of the icons, which begin right under the two rules.
           : Padding(
               padding: EdgeInsets.only(top: m.lineSpacing),
               child: Row(mainAxisSize: MainAxisSize.min, children: thumbs),
@@ -284,13 +283,14 @@ class TeacherNoteStrip extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     OnRules(child: note == null ? fit(verdict([?pace, ?fb.paceNote].join(' · '))) : line([note, if (beside) ?gloss])),
-                    OnRules(
-                      child: Row(
-                        children: [
-                          Expanded(child: under(withGloss: !beside)),
-                          if (fb.legible) ...thumbs,
-                        ],
-                      ),
+                    // The thumbs stand clear of the icons, which begin right
+                    // under the two rules, whatever the words beside them.
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(child: OnRules(child: under(withGloss: !beside))),
+                        if (fb.legible) ...thumbs,
+                      ],
                     ),
                   ],
                 ),

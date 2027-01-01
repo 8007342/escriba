@@ -32,16 +32,16 @@ Map<String, RefGlyph> loadRefs(List<String> glyphs, {String set = 'han'}) => {
     ),
 };
 
-/// A grader stub: every attempt is legible unless [legible] is false.
-///
-/// Completion estimates use the real (pure) stroke matcher when reference
-/// strokes exist, else [completeness].
 /// Ink as large as its model and in its place, but leaning by [lean].
 AssessmentDetail leaning(List<GradingStroke> strokes, [double lean = 0.6]) {
   final box = Bounds.of([for (final s in strokes) for (final p in s.points) P2(p.x, p.y)])!;
   return AssessmentDetail(home: box, footY: box.maxY, lean: lean);
 }
 
+/// A grader stub: every attempt is legible unless [legible] is false.
+///
+/// Completion estimates use the real (pure) stroke matcher when reference
+/// strokes exist, else [completeness].
 class FakeGrader {
   FakeGrader({
     this.legible = true,
