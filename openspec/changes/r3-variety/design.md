@@ -47,8 +47,10 @@ What it says:
 - **D4 One unknown letter, shown.** While fewer than a handful of new words can be written, a short word with exactly one letter not known yet, begun or among the next ones, is offered to copy. It changes nothing in what the app believes of that letter.
 - **D5 A mixed order.** New words are sorted by length and by how well they are understood, which is the same order for everybody and every day. Each session now moves them by up to a letter or so.
 - **D6 Scribbles words.** About a thousand words per Scribbles language stand there already, explained by the writers. Words whose meaning the packs already have are left out. They are read at run time from `assets/scribbles/<lang>.json`, so nothing is stored twice. For scripts other than Latin the sound is taken from the sentence's reading when both have the same number of words, and a word without a sound is left out. Arabic is not read at all: its readings carry the endings of the sentence, which the word alone does not have.
+The meaning is cut to its first senses, 24 characters at most, and words of more than five kana are left out: on a phone both got too small to read.
 - **D7 Korean blocks.** A syllable block is known when its letters are. Before, each block of a word had to be learned as an item of its own.
 - **D8 Another example.** The example word on a letter's card follows the number of times the letter was met.
+- **D9 A word two languages share.** A word written the same in another language of the learner (casa) rests there for the day as well, unless it is due.
 
 ## After
 
@@ -92,12 +94,12 @@ latn-es  strong     713 |    13   35   65  334|  629  713  713  713|  13    96% 
 hebr     weak       929 |     1    9   16  104|    0   16   87  929|  41    58%   54  22%  1.7    12    1%(1)   67%|        35.5        63.9    13   41    66
 hebr     average    929 |     2   14   26  222|    1   71  483  929|  41    76%   83   9%  1.5    11    1%(1)   81%|        37.6       155.4    21   41   137
 hebr     strong     929 |     5   17   32  296|    6  306  901  929|  41    83%  104   4%  1.3     7    0%(1)   90%|        38.1       238.1    31   41   229
-jpan     weak       725 |     1   12   19  106|    0   14   39  482|  75    35%   31  28%  2.0    13    3%(1)   57%|        49.3        24.9    14   68    15
-jpan     average    725 |     3   15   24  148|    3   31   79  545| 121    29%   73  10%  1.5    13    2%(1)   62%|        90.1        63.7    21  115    24
-jpan     strong     725 |     5   19   32  156|    5   55  123  591| 161    28%   99   4%  1.2    14    2%(1)   68%|       131.5        97.9    28  160    32
-hang     weak       462 |     0    7   14  111|    0    7   20  441|  98    36%   42  23%  1.8    13    2%(1)   62%|        69.6        32.0    18   93    22
-hang     average    462 |     0   13   23  190|    1   21   77  462| 105    57%  114   8%  1.4    12    1%(1)   76%|        98.0       125.5    36  108   105
-hang     strong     462 |     0   14   30  245|    1   40  193  462| 102    68%  125   4%  1.1     9    0%(1)   85%|       100.1       199.6    47  108   178
+jpan     weak       714 |     1   12   19  106|    0   14   39  479|  75    35%   31  28%  2.0    13    3%(1)   57%|        49.3        24.9    14   68    15
+jpan     average    714 |     3   15   24  143|    3   31   79  539| 121    29%   72  10%  1.5    13    2%(1)   62%|        90.5        61.7    21  115    24
+jpan     strong     714 |     5   19   32  154|    5   55  123  590| 163    27%  106   4%  1.2    14    2%(1)   68%|       129.7        96.7    28  157    33
+hang     weak       459 |     0    7   14  112|    0    7   20  438|  98    37%   41  24%  1.8    12    2%(1)   63%|        70.5        32.6    18   92    22
+hang     average    459 |     0   13   23  188|    1   21   77  459| 105    57%  114   8%  1.4    12    1%(1)   77%|        97.9       126.9    36  108   109
+hang     strong     459 |     0   14   30  250|    1   40  191  459| 102    69%  132   4%  1.1     9    0%(1)   85%|       101.0       204.1    47  108   182
 ```
 
 - Nobody keeps fewer words a week later than before, nor fewer letters, but for 0.1 letter in Spanish with the words of the Scribbles (6.4 to 6.3). Letters known after five sessions are the same to within two, and more in Korean.
@@ -105,6 +107,46 @@ hang     strong     462 |     0   14   30  245|    1   40  193  462| 102    68% 
 - The words of the Scribbles widen what can be written far more than what is met in 30 sessions: the number of cards is then the limit.
 
 What this cannot show: whether it is less boring; real times; real forgetting. The memory of the learners is our own model. It assumes that a Korean block is nearly known with its letters, and that a letter copied inside a word teaches half of what it teaches alone. Compare the rows, do not read them as people.
+
+## Two languages
+
+`varietyPairs` in `variety_sim.dart`, words of the packs; who learns French with Italian reads English, Spanish with English reads French. The columns are explained at `pairHeader`. Before (5286bc8):
+
+```
+pair               learner  |  share  least |   words  lett kept word kept |  both   day  soon
+latn-fr+latn-it    weak    |  52/48    35% |   34/47      13/5     21/28 | 135.8  25.4  24.9
+latn-fr+latn-it    average |  51/49    38% |  77/104      13/5     49/59 | 173.8  53.0  52.4
+latn-fr+latn-it    strong  |  50/50    38% |  98/132      12/5     72/94 | 183.0  57.9  59.0
+latn-es+latn-en    weak    |  52/48    28% |   36/34       4/0     23/24 | 107.8  39.3  41.1
+latn-es+latn-en    average |  53/47    38% |  118/73       5/0     66/47 | 206.4  67.8  70.4
+latn-es+latn-en    strong  |  55/46    35% |  159/89       5/0    111/64 | 193.8  48.8  51.0
+cyrl+hebr          weak    |  51/49    42% |   39/24     25/25     18/10 |   0.0   0.0   0.0
+cyrl+hebr          average |  52/48    38% |   90/40     30/37     54/29 |   0.0   0.0   0.0
+cyrl+hebr          strong  |  53/47    33% |  111/50     31/37     82/40 |   0.0   0.0   0.0
+```
+
+After:
+
+```
+pair               learner  |  share  least |   words  lett kept word kept |  both   day  soon
+latn-fr+latn-it    weak    |  52/48    37% |   62/70      13/5     36/46 |  99.5   4.6   4.8
+latn-fr+latn-it    average |  51/49    40% | 106/124      14/6     80/92 | 100.4   4.4   6.3
+latn-fr+latn-it    strong  |  49/51    38% | 148/172      14/6   117/137 |  76.1   2.1   3.6
+latn-es+latn-en    weak    |  52/48    33% |   70/76       4/0     46/48 | 103.3  10.4  12.1
+latn-es+latn-en    average |  53/47    38% | 133/115       5/0     95/89 | 132.9   7.9   9.6
+latn-es+latn-en    strong  |  55/45    35% | 185/159       5/0   146/125 | 102.0   2.9   4.3
+cyrl+hebr          weak    |  52/48    40% |   67/52     26/26     23/15 |   0.0   0.0   0.0
+cyrl+hebr          average |  52/48    35% |  118/80     31/37     77/54 |   0.0   0.0   0.0
+cyrl+hebr          strong  |  53/47    37% | 155/108     31/38    122/87 |   0.0   0.0   0.0
+
+```
+
+- Each language has about half of the cards, and on no day less than a third.
+- A word both languages share came often before: with the average learner of French and Italian 53 times on a day the other language had asked for it. Now 4 times; three in four of what is left are words that are due, the others reviews ahead of their date.
+
+## Progress from 1.2.1
+
+`test/app/stored_words_test.dart` opens a store written by 1.2.1 (4005056, twelve days of two simulated learners). There 114 of 144 Russian words, and 170 of 212 Spanish ones, are one good recall away from learned. Nothing is recalculated when the store is opened: on the first day exactly as much is due as 1.2.1 would have asked. Each half learned word is learned when it is next written, a few a day, and only then gets a date. In the two weeks after, the fullest round of eight runs starts with 24 to 30 items due for Russian and 15 to 24 for Spanish, of 60 cards a day: reviews do grow, as words are now reviewed at all. After two months away, 37 (Russian) and 58 (Spanish) are due on the first day; they were due in 1.2.1 as well, and are worked off in two days.
 
 ## Words for a beginner
 
@@ -115,14 +157,14 @@ track     letters  words | with the first 5   10   15   20   30 letters
 latn-en       26    702 |               4   34   98  440  702         
 latn-es       33    713 |               2   25   67  434  678         
 latn-fr       42    781 |               2   11   63  461  673         
-jpan         262    725 |               6   16   40   78  120         
+jpan         262    714 |               6   16   40   78  120         
 arab          32    352 |               4   21   49   99  254         
 hans          88     50 |               2    4    9   10   14         
 hant          88     50 |               2    4    9   10   14         
 cyrl          33    263 |               5   28   54  113  206         
 hebr          41    929 |               5   19  126  465  919         
 deva          69    294 |               7   22   47   66  109         
-hang         108    462 |               0   15   33   33   33         
+hang         108    459 |               0   15   33   33   33         
 grek          32    203 |               1    2   38   74  196         
 latn-hr       27    226 |               0   18   83  159  226         
 latn-it       28    209 |               1   46  136  197  209         
@@ -137,7 +179,7 @@ For the content writers, most needed first:
 
 1. **Chinese, both scripts**: 50 words, 14 of them with the first 30 items. 72 of the 88 items stand in fewer than three words. Needed: words made only of characters that are taught.
 2. **Korean**: none with the first 5 letters, 33 with the first 30. Needed: words of open syllables from the first letters.
-3. **Japanese**: 139 of 262 items stand in fewer than three short words, most of them katakana, joined sounds and kanji.
+3. **Japanese**: 140 of 262 items stand in fewer than three short words, most of them katakana, joined sounds and kanji.
 4. **Nahuatl, Telugu, Greek**: 138, 184 and 203 words; one or two can be written with the first 5 letters, and 5, 2 and 2 with the first 10.
 5. **Russian, Hindi** and the other languages without Scribbles: 200 to 300 words.
 6. **Arabic**: the sound of each word alone for the words of the Scribbles; then they can be used here.

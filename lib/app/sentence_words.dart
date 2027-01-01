@@ -25,6 +25,8 @@ List<SentenceWord> wordsOfSentences(List<ScribbleSentence> sentences, {required 
     List<String>? said, read;
     for (final w in s.words) {
       if (w.text.contains(RegExp(r'\s')) || out.containsKey(w.text)) continue;
+      final meanings = {for (final e in w.meanings.entries) e.key: shortMeaning(e.value)};
+      if (meanings.containsValue(null) || _kana.hasMatch(w.text) && w.text.length > _mostKana) continue;
       var sound = '';
       if (needsSound) {
         said ??= [for (final t in s.full.split(_gap)) ?_bare(t)];
@@ -34,12 +36,33 @@ List<SentenceWord> wordsOfSentences(List<ScribbleSentence> sentences, {required 
             (at < 0 || !_latin.hasMatch(read[at]) ? '' : read[at].toLowerCase());
         if (sound.isEmpty) continue;
       }
-      out[w.text] = SentenceWord(text: w.text, meanings: w.meanings, topics: s.topics, sound: sound);
+      out[w.text] = SentenceWord(text: w.text, meanings: {for (final e in meanings.entries) e.key: e.value!}, topics: s.topics, sound: sound);
     }
   }
   return out.values.toList();
 }
 
+/// A card asks for a word by its meaning in one line, on a phone too: the
+/// first senses of [meaning] that are still readable there, null when not even
+/// the first is.
+String? shortMeaning(String meaning) {
+  String? out;
+  for (final sense in meaning.split(_senses)) {
+    final next = out == null ? sense : '$out, $sense';
+    if (next.length > _longestMeaning) break;
+    out = next;
+  }
+  return out;
+}
+
+const _longestMeaning = 24;
+
+/// Commas outside brackets.
+final _senses = RegExp(r',\s*(?![^(]*\))');
+
+/// More kana than this get too small in the writing box of a phone.
+const _mostKana = 5;
+final _kana = RegExp(r'[\u3040-\u30ff]');
 final _gap = RegExp(r'\s+');
 final _latin = RegExp("^[\\p{Script=Latin}\\p{M}ʿʾʼ'’]+\$", unicode: true);
 final _edge = RegExp(r'^[^\p{L}\p{M}]+|[^\p{L}\p{M}]+$', unicode: true);

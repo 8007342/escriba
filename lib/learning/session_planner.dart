@@ -1880,11 +1880,15 @@ class SessionPlanner {
         final st = _state(w.stateKey);
         final state = st?.state ?? MasteryState.newItem;
         if (state == MasteryState.newItem) {
-          if (fresh++ >= 3) continue;
-          yield _Cand(w, _Kind.word, st?.level ?? _wordStart(w).level, CardPurpose.word);
+          final c = _Cand(w, _Kind.word, st?.level ?? _wordStart(w).level, CardPurpose.word);
+          if (_choice.elsewhere(w) > 0) {
+            resting.add(c);
+          } else if (fresh++ < 3) {
+            yield c;
+          }
         } else if (state == MasteryState.learning) {
           final c = _Cand(w, _Kind.word, st!.progress.levelForSession(sessionId), CardPurpose.word);
-          if (_choice.rests(st)) {
+          if (_choice.rests(st) || _choice.elsewhere(w) > 0) {
             resting.add(c);
           } else {
             yield c;

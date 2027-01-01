@@ -12,6 +12,7 @@ import 'package:escriba/ink/model.dart' show InkPointerKind, InkSample;
 import 'package:escriba/learning/learning.dart' as learning;
 import 'package:escriba/notebook/pages/card/word_art.dart';
 import 'package:escriba/scribbles/library.dart';
+import 'package:escriba/scribbles/model.dart' show parseSentences;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -47,7 +48,7 @@ void main() {
   });
 
   void shot(String name, String script, String text, learning.Assistance level,
-      {bool word = false, bool left = false, bool check = false, bool legible = true, learning.CardFacet facet = learning.CardFacet.form, String? reads, bool rubbed = false, double textSize = 1, Map<String, Size> on = screens}) {
+      {bool word = false, bool left = false, bool check = false, bool legible = true, learning.CardFacet facet = learning.CardFacet.form, String? reads, bool rubbed = false, double textSize = 1, Map<String, Size> on = screens, String? knows}) {
     for (final MapEntry(key: screen, value: size) in on.entries) {
       testWidgets('$screen $name', (tester) async {
         tester.platformDispatcher.textScaleFactorTestValue = textSize;
@@ -56,6 +57,17 @@ void main() {
           grader: FakeGrader(legible: legible, beauty: 0.6, feedbackKeys: legible ? ['grading.baseline'] : ['grading.shape']),
           profile: calibratedProfile(targets: [script]),
         );
+        // The words of the Scribbles sentences, as the app has them.
+        s.sentencesOf = (lang) async {
+          final f = File('assets/scribbles/$lang.json');
+          return f.existsSync() ? parseSentences(f.readAsStringSync()) : null;
+        };
+        await s.loadSentenceWords(script);
+        for (final i in s.itemsFor(script)) {
+          if (knows?.contains(s.catalog.item(i.id)!.glyph) ?? false) {
+            await s.saveState(learning.ItemState.placed(i.stateKey, s.clock(), score: 0.9, scheduler: learning.ReviewScheduler(enableFuzzing: false)));
+          }
+        }
         final p = (await pumpReal(tester, size, s)).practice as PracticeController..setAutoAdvance(false);
         if (left) p.setPen(const PenSettings(leftHanded: true));
         final id = word
@@ -114,6 +126,17 @@ void main() {
   shot('card-larger-text', 'arab', 'بيت', copy, word: true, textSize: 1.35);
   shot('card-rubbed-out', 'arab', 'بيت', recall, word: true, rubbed: true);
   if (extra == null) return;
+  // Words of the Scribbles on the regular cards, and words with one letter not
+  // known yet (the letters known: [knows]).
+  for (final (script, text, level) in const [
+    ('latn-es', 'uña', copy), ('latn-es', 'nopal', recall), ('latn-es', 'disfraz', recall), //
+    ('hebr', 'גר', copy), ('hebr', 'להתווכח', recall), ('hebr', 'נעלה', recall), //
+    ('jpan', 'かさ', copy), ('jpan', 'ひとつまみ', copy), ('jpan', 'せっかく', recall),
+  ]) {
+    shot('w-$script-$text', script, text, level, word: true, on: two);
+  }
+  shot('n-cyrl', 'cyrl', 'кот', copy, word: true, knows: 'кт', on: two);
+  shot('n-hebr', 'hebr', 'יש', copy, word: true, knows: 'יאל', on: two);
   shot('x-latin', 'latn-fr', 'b', recall);
   shot('x-han', 'hans', '人', copy);
   shot('x-kana', 'jpan', 'あ', recall);

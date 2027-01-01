@@ -28,14 +28,14 @@ const varietyScripts = {
 
 /// What the app gives a learner of [script] who understands English; with
 /// [explained], the words of the Scribbles sentences too.
-Deck varietyDeck(Catalog cat, String script, {bool explained = true}) {
-  final letters = learningItemsFor(cat, script, understood: const ['en']);
+Deck varietyDeck(Catalog cat, String script, {bool explained = true, List<String> understood = const ['en']}) {
+  final letters = learningItemsFor(cat, script, understood: understood);
   final lang = varietyScripts[script];
   final more = !explained || lang == null
       ? const <SentenceWord>[]
       : wordsOfSentences(parseSentences(File('assets/scribbles/$lang.json').readAsStringSync()), needsSound: !script.startsWith('latn'));
   return Deck(script, letters,
-      [for (final w in wordEntriesFor(cat, script, letters, knownLanguages: const ['en'], explained: more)) w.item]);
+      [for (final w in wordEntriesFor(cat, script, letters, knownLanguages: understood, explained: more)) w.item]);
 }
 
 const cardsPerSession = 30, sessionsPerDay = 2;
@@ -120,6 +120,22 @@ class Variety {
   /// Letters the planner takes for known after each session.
   final List<int> known = [];
   int wordsAcquired = 0;
+
+  /// With two languages, by script: cards, different words, and the letters
+  /// and words kept; the smallest share of a language in one day.
+  final Map<String, int> cardsOf = {};
+  final Map<String, Set<String>> wordsOf = {};
+  final Map<String, double> lettersKeptOf = {}, wordsKeptOf = {};
+  double leastShare = 1;
+
+  /// Words written the same in both languages: cards that asked for one,
+  /// those that asked for it on a day the other language had asked for it
+  /// too, and the same within 30 cards.
+  int twins = 0, twinDay = 0, twinSoon = 0;
+
+  /// Items whose review is due at the start of each session: letters, words.
+  final List<(int, int)> due = [];
+  Map<String, ItemState> states = {};
 }
 
 Variety practise(
@@ -129,19 +145,24 @@ Variety practise(
   int sessions = 30,
   PacingConfig config = const PacingConfig(),
   PracticeMode mode = PracticeMode.mix,
+  Deck? also,
+  Map<String, ItemState>? stored,
+  DateTime? start,
   void Function(int session, Card card, LearningItem item)? onCard,
 }) {
   final out = Variety();
   final rnd = math.Random(seed);
   double gauss() => math.sqrt(-2 * math.log(1 - rnd.nextDouble())) * math.cos(2 * math.pi * rnd.nextDouble());
-  final clock = Clock(DateTime(2026, 12, 1, 9));
-  final byId = {for (final i in [...deck.letters, ...deck.words]) i.id: i};
-  final letters = <String, _Memory>{for (final i in deck.letters) i.stateKey: _Memory()};
+  final clock = Clock(start ?? DateTime(2026, 12, 1, 9));
+  final decks = [deck, ?also];
+  final allLetters = [for (final d in decks) ...d.letters];
+  final byId = {for (final d in decks) for (final i in [...d.letters, ...d.words]) (d.script, i.id): i};
+  final letters = <String, _Memory>{for (final i in allLetters) i.stateKey: _Memory()};
   final words = <String, _Memory>{};
   // One letter in six is a hard one for this person.
-  final hard = {for (final i in deck.letters) if (rnd.nextDouble() < 1 / 6) i.stateKey};
+  final hard = {for (final i in allLetters) if (rnd.nextDouble() < 1 / 6) i.stateKey};
   if (who.literate) {
-    for (final i in deck.letters) {
+    for (final i in allLetters) {
       if (i.unfamiliar) continue;
       letters[i.stateKey]!
         ..strength = 1000
@@ -149,21 +170,29 @@ Variety practise(
     }
   }
   // A Korean block is nearly as well known as its letters.
-  final madeOf = {for (final i in deck.letters) if (i.madeOf.isNotEmpty) i.stateKey: i.madeOf};
+  final madeOf = {for (final i in allLetters) if (i.madeOf.isNotEmpty) i.stateKey: i.madeOf};
   double able(String key, DateTime now) {
     final own = letters[key]!.chance(now), of = madeOf[key];
     return of == null ? own : math.max(own, of.fold(0.95, (p, k) => p * letters[k]!.chance(now)));
   }
 
   final reader = HandReader(), director = Director();
-  var states = <String, ItemState>{};
-  var prof = {deck.script: ScriptProficiency.fromReport(deck.script, who.literate ? SelfReport.fluent : SelfReport.never)};
+  // Who comes with stored progress remembers what it says was learned.
+  for (final MapEntry(:key, value: st) in (stored ?? const <String, ItemState>{}).entries) {
+    final last = st.recent.lastOrNull;
+    if (last == null || !st.state.isAcquiredOrBetter && !st.met) continue;
+    (letters[key] ?? (words[key] ??= _Memory()))
+      ..strength = who.holds * 4
+      ..at = last.at;
+  }
+  var states = {...?stored};
+  var prof = {for (final d in decks) d.script: ScriptProficiency.fromReport(d.script, who.literate ? SelfReport.fluent : SelfReport.never)};
   SessionPlanner open(int n) => SessionPlanner(
-    itemsByScript: {deck.script: deck.letters},
-    wordsByScript: {deck.script: deck.words},
+    itemsByScript: {for (final d in decks) d.script: d.letters},
+    wordsByScript: {for (final d in decks) d.script: d.words},
     states: states,
     proficiency: prof,
-    targets: [deck.script],
+    targets: [for (final d in decks) d.script],
     baseline: _baseline,
     config: config,
     now: clock.now,
@@ -178,6 +207,9 @@ Variety practise(
   SessionPlanner? planner;
   var opened = 0, run = 0;
   final lastAt = <String, int>{}, dayOf = <String, int>{};
+  final twins = also == null ? const <String>{} : {for (final w in deck.words) w.text}.intersection({for (final w in also.words) w.text});
+  final twinAt = <(String, String), (int, int)>{};
+  var today = <String, int>{};
 
   for (var session = 0; session < sessions; session++) {
     if (session % sessionsPerDay == 0) {
@@ -186,6 +218,10 @@ Variety practise(
     final day = session ~/ sessionsPerDay;
     planner ??= open(opened++);
     planner.startRound(cardsPerSession);
+    out.due.add((
+      {for (final i in allLetters) if (states[i.stateKey]?.isDue(clock.t) ?? false) i.stateKey}.length,
+      {for (final d in decks) for (final w in d.words) if (states[w.stateKey]?.isDue(clock.t) ?? false) w.stateKey}.length,
+    ));
     final inSession = <String, int>{};
     for (var n = 0; n < cardsPerSession; n++) {
       var c = planner!.next();
@@ -196,7 +232,7 @@ Variety practise(
         c = planner.next();
         if (c == null) break;
       }
-      final item = byId[c.itemId]!, key = item.stateKey, now = clock.t;
+      final item = byId[(c.script, c.itemId)]!, key = item.stateKey, now = clock.t;
       onCard?.call(session, c, item);
 
       // Counted.
@@ -222,6 +258,18 @@ Variety practise(
         }
       } else {
         out.letters.add(key);
+      }
+      today.update(c.script, (n) => n + 1, ifAbsent: () => 1);
+      out.cardsOf.update(c.script, (n) => n + 1, ifAbsent: () => 1);
+      if (item.isWord) {
+        (out.wordsOf[c.script] ??= {}).add(key);
+        if (twins.contains(item.text)) {
+          out.twins++;
+          final other = twinAt[(decks.firstWhere((d) => d.script != item.script).script, item.text!)];
+          if (other != null && other.$1 == day) out.twinDay++;
+          if (other != null && out.cards - other.$2 <= 30) out.twinSoon++;
+          twinAt[(item.script, item.text!)] = (day, out.cards);
+        }
       }
       lastAt[key] = out.cards++;
 
@@ -277,6 +325,12 @@ Variety practise(
     out.wordsBy.add(out.words.length);
     out.lettersBy.add(out.letters.length);
     out.most.add(inSession.values.fold(0, math.max));
+    if (session % sessionsPerDay == sessionsPerDay - 1) {
+      for (final d in decks) {
+        out.leastShare = math.min(out.leastShare, (today[d.script] ?? 0) / (cardsPerSession * sessionsPerDay));
+      }
+      today = {};
+    }
     final p = planner!;
     out.known.add(deck.letters.where((i) => _knows(p, i.stateKey)).length);
     final can = {for (final i in deck.letters) if (spells(p, i.stateKey)) i.stateKey};
@@ -288,6 +342,15 @@ Variety practise(
   final later = clock.t.add(const Duration(days: 7));
   out.lettersKept = letters.values.where((m) => m.strength < 1000).fold(0, (a, m) => a + (m.at == null || m.strength <= 0 ? 0 : m.chance(later)));
   out.wordsKept = words.values.fold(0, (a, m) => a + (m.strength <= 0 ? 0 : m.chance(later)));
+  for (final d in decks) {
+    double kept(Iterable<String> keys, Map<String, _Memory> of) => keys.toSet().fold(0, (a, k) {
+          final m = of[k];
+          return a + (m == null || m.at == null || m.strength <= 0 || m.strength >= 1000 ? 0 : m.chance(later));
+        });
+    out.lettersKeptOf[d.script] = kept(d.letters.map((i) => i.stateKey), letters);
+    out.wordsKeptOf[d.script] = kept(d.words.map((i) => i.stateKey), words);
+  }
+  out.states = states;
   out.wordsAcquired = deck.words.where((w) => states[w.stateKey]?.state.isAcquiredOrBetter ?? false).length;
   return out;
 }
@@ -327,3 +390,23 @@ String varietyRow(Deck d, Forgetter who, List<Variety> r) {
       '${pct(avg(r.map((v) => v.legible / math.max(1, v.graded))), 6)}|'
       '${avg(r.map((v) => v.lettersKept)).toStringAsFixed(1).padLeft(12)}${avg(r.map((v) => v.wordsKept)).toStringAsFixed(1).padLeft(12)}${n(at((v) => v.known, 5), 6)}${n(at((v) => v.known, 30))}${n(avg(r.map((v) => v.wordsAcquired)), 6)}';
 }
+
+/// For two languages. share: of the cards, and least: its smallest share of
+/// one day, in any run. words: different ones met; kept: letters and words still
+/// written from memory a week after the end. both: cards with a word the two
+/// languages write the same; day, soon: of those, the ones the other language
+/// had asked the same day, and within 30 cards.
+const pairHeader = 'pair               learner  |  share  least |   words  lett kept word kept |  both   day  soon';
+
+String pairRow(Deck a, Deck b, Forgetter who, List<Variety> r) {
+  String two(double Function(Variety v, String script) f, [int digits = 0]) =>
+      [for (final d in [a, b]) avg(r.map((v) => f(v, d.script))).toStringAsFixed(digits)].join('/');
+  String n(num Function(Variety v) f) => avg(r.map(f)).toStringAsFixed(1).padLeft(6);
+  return '${'${a.script}+${b.script}'.padRight(18)} ${who.name.padRight(8)}|'
+      '${two((v, s) => 100 * (v.cardsOf[s] ?? 0) / v.cards).padLeft(7)}${'${(100 * r.map((v) => v.leastShare).reduce(math.min)).round()}%'.padLeft(7)} |'
+      '${two((v, s) => (v.wordsOf[s]?.length ?? 0).toDouble()).padLeft(8)}${two((v, s) => v.lettersKeptOf[s]!).padLeft(10)}${two((v, s) => v.wordsKeptOf[s]!).padLeft(10)} |'
+      '${n((v) => v.twins)}${n((v) => v.twinDay)}${n((v) => v.twinSoon)}';
+}
+
+/// The pairs of the tables, and the language the learner reads already.
+const varietyPairs = [('latn-fr', 'latn-it', 'en'), ('latn-es', 'latn-en', 'fr'), ('cyrl', 'hebr', 'en')];

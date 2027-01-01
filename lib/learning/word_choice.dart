@@ -7,6 +7,7 @@ class _WordChoice {
 
   final SessionPlanner p;
   PacingConfig get config => p.config;
+
   /// As the app plans for adults; the fixed rules keep the words as listed.
   bool get _adult => p.reader != null && config.accelerates(p.profile);
 
@@ -42,10 +43,29 @@ class _WordChoice {
     list.sort((a, b) => a.order.compareTo(b.order));
     p._difficulty.addAll(difficultyPriors(p._byScript[script] ?? const [], list));
     _ordered.remove(script);
+    _spelled = null;
   }
 
   /// Times [key] came today, or in this session.
   int today(String key) => math.max(p._askedToday(key), p._issuedKeys.where((k) => k == key).length);
+
+  /// The words of each spelling: two languages may write one the same.
+  Map<String, List<String>>? _spelled;
+
+  /// Times [w] came today in another language, where it is written the same.
+  int elsewhere(LearningItem w) {
+    if (!turns || p._words.length < 2 || w.text == null) return 0;
+    final by = _spelled ??= () {
+      final m = <String, List<String>>{};
+      for (final l in p._words.values) {
+        for (final i in l) {
+          if (i.text != null) (m[i.text!] ??= []).add(i.stateKey);
+        }
+      }
+      return m;
+    }();
+    return by[w.text]!.fold(0, (n, k) => k == w.stateKey ? n : n + today(k));
+  }
 
   /// Written today, with help or without: the next time teaches more tomorrow.
   bool rests(ItemState st) {
@@ -95,7 +115,7 @@ class _WordChoice {
       var n = 0;
       for (final w in ordered(script)) {
         if (n == 2) return;
-        if (w.components.length > config.shownWordMaxLetters || p._has(w.stateKey) || p._issuedKeys.contains(w.stateKey)) continue;
+        if (w.components.length > config.shownWordMaxLetters || p._has(w.stateKey) || p._issuedKeys.contains(w.stateKey) || elsewhere(w) > 0) continue;
         final missing = {for (final k in w.components) if (!p._spells(k)) k};
         if (missing.length != 1 || !reach.contains(missing.single)) continue;
         n++;
@@ -124,6 +144,7 @@ class _WordChoice {
       if (p.isSetAside(id) || p._wordRests(id) || p._held(id) || p._rechecks.containsKey(id) || today(id) > 0) continue;
       final st = p._state(id);
       final due = st != null && st.isDue(p._now());
+      if (!due && elsewhere(w) > 0) continue;
       final level = st == null
           ? p._wordStart(w).level
           : st.state.isAcquiredOrBetter
@@ -147,5 +168,5 @@ class _WordChoice {
   /// today come after the others.
   double reviews(LearningItem w, int due, ItemState? st) => !turns
       ? 10.0 * due - w.components.length + (st == null ? 0 : 1)
-      : 10.0 * due - w.components.length + (st == null ? 6 : 0) - 12 * today(w.stateKey);
+      : 10.0 * due - w.components.length + (st == null ? 6 : 0) - 12 * (today(w.stateKey) + elsewhere(w));
 }

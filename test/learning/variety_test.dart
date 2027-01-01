@@ -146,6 +146,16 @@ void main() {
     expect(p.states['l3']?.state.isAcquiredOrBetter ?? false, isFalse);
   });
 
+  test('with words enough to write, none asks for an unknown letter', () {
+    final words = [...pairs, for (var k = 5; k < 8; k++) for (var a = 0; a < 5; a++) word('u$a$k', [a, k], order: 900)];
+    final clock = Clock(start), p = planner(clock, known(5), words: words);
+    for (var i = 0; i < 12; i++) {
+      final c = p.next()!;
+      expect(c.itemId, isNot(startsWith('u')));
+      answer(p, clock, c);
+    }
+  });
+
   test('a Korean block of known letters can stand in a word', () {
     final blocks = {for (final i in learningItemsFor(cat, 'hang')) cat.item(i.id)!.glyph: i};
     expect(blocks['나']!.madeOf, [blocks['ㄴ']!.stateKey, blocks['ㅏ']!.stateKey]);
@@ -172,6 +182,13 @@ void main() {
       expect(kanaSound('上'), isNull);
     });
 
+    test('a meaning is cut to what a phone shows', () {
+      expect(shortMeaning('noble, put on (shoes), locked'), 'noble, put on (shoes)');
+      expect(shortMeaning('kind, precious (offer, gift)'), 'kind');
+      expect(shortMeaning('cat'), 'cat');
+      expect(shortMeaning('scissors (rock-paper-scissors)'), isNull);
+    });
+
     test('each has a sound, one word, and a meaning no other word has', () {
       for (final MapEntry(key: script, value: lang) in {'hebr': 'he', 'jpan': 'ja', 'hang': 'ko', 'latn-es': 'es'}.entries) {
         final latin = script.startsWith('latn');
@@ -179,6 +196,7 @@ void main() {
         expect(more.length, greaterThan(200));
         for (final w in more) {
           expect(w.text, isNot(contains(' ')));
+          expect(w.meanings.values.every((m) => m.isNotEmpty && m.length <= 24), isTrue, reason: '${w.meanings}');
           expect(w.sound.isEmpty, latin, reason: w.text);
         }
         final l = learningItemsFor(cat, script);
@@ -218,4 +236,40 @@ void main() {
       expect(r.every((v) => v.withNew / v.wordCards < 0.1 && v.mostNew <= 1), isTrue, reason: script);
     }
   }, timeout: const Timeout(Duration(minutes: 3)));
+
+  // In brackets: before r3-variety, with its halfway state.
+  test('two languages each get their share, and a word they share rests in the other', () {
+    for (final (one, two, reads) in varietyPairs) {
+      final a = varietyDeck(cat, one, explained: false, understood: [reads]), b = varietyDeck(cat, two, explained: false, understood: [reads]);
+      final who = one.startsWith('latn') ? average.writing() : average;
+      final r = [for (var seed = 1; seed <= 3; seed++) practise(a, who, also: b, seed: seed)];
+      for (final v in r) {
+        expect(v.leastShare, greaterThanOrEqualTo(0.25), reason: '$one $two');
+        expect(v.cardsOf[two]! / v.cards, inInclusiveRange(0.4, 0.6), reason: '$one $two');
+      }
+      // French with Italian 53 (12) → 4, Spanish with English 68 (22) → 8.
+      expect(avg(r.map((v) => v.twinDay)), lessThanOrEqualTo(14), reason: '$one $two');
+    }
+  }, timeout: const Timeout(Duration(minutes: 2)));
+
+  test('a word written in one language rests in the other until tomorrow', () {
+    final clock = Clock(start);
+    LearningItem of(LearningItem i, String script) =>
+        LearningItem(id: '$script.${i.id}', script: script, strokeCount: 4, order: i.order, components: i.components, text: i.id);
+    final latin = {for (final t in ['latn-fr', 'latn-it']) t: [for (final l in letters) item(l.id, t, order: l.order, group: l.teachingGroup)]};
+    final words = {for (final t in ['latn-fr', 'latn-it']) t: [for (final w in pairs) of(w, t)]};
+    final p = SessionPlanner(
+      itemsByScript: latin, wordsByScript: words, states: known(5), targets: const ['latn-fr', 'latn-it'],
+      baseline: baseline, config: guided, now: clock.now, sessionId: 's1', scheduler: testScheduler(), reader: HandReader(),
+    );
+    final seen = <String>[];
+    for (var i = 0; i < 30; i++) {
+      final c = p.next();
+      if (c == null) break;
+      if (c.isWord) seen.add(c.itemId.split('.').last);
+      answer(p, clock, c);
+    }
+    expect(seen.length, greaterThan(5));
+    expect(seen.toSet(), hasLength(seen.length));
+  });
 }
