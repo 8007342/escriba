@@ -13,6 +13,11 @@ class PenWatch {
     }
   }
 
+  /// Whether a press that begins at this place of the page is writing (null: all
+  /// are). A tap on a button with the mouse says nothing about the pen.
+  bool Function(double x, double y)? writing;
+  bool _counts = false;
+
   static final _options = web.AddEventListenerOptions(capture: true, passive: true);
   late final JSFunction _on = _see.toJS;
 
@@ -24,7 +29,11 @@ class PenWatch {
   static (double, double) _wide((double, double)? r, double v) => r == null ? (v, v) : (math.min(r.$1, v), math.max(r.$2, v));
 
   void _see(web.PointerEvent e) {
-    if (e.type == 'pointerdown') _since = e.timeStamp;
+    if (e.type == 'pointerdown') {
+      _counts = writing?.call(e.clientX.toDouble(), e.clientY.toDouble()) ?? true;
+      _since = e.timeStamp;
+    }
+    if (!_counts) return;
     if (e.buttons == 0) {
       if (e.type == 'pointerup' && _since > 0) _down += e.timeStamp - _since;
       _since = 0;

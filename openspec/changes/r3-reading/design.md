@@ -6,7 +6,7 @@
 
 `Assessment.measures` carries what the verdict rests on (size, drop, costs, margin, the nearest word) for this page and the replay. It is not stored with attempts.
 
-The browser's own pointer events are counted beside what Flutter gives (`pen_watch_web.dart`), so that a driver that hides pressure can be told from a fault of ours.
+The browser's own pointer events on the paper are counted beside what Flutter gives (`pen_watch_web.dart`), so that a driver that hides pressure can be told from a fault of ours.
 
 The replay is a Flutter test (`tool/bench/replay_test.dart`), since the models are drawn with Flutter.
 

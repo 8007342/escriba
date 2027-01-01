@@ -123,7 +123,7 @@ class BenchPage extends StatefulWidget {
 
 class _BenchPageState extends State<BenchPage> {
   final _ink = InkController();
-  final _watch = PenWatch();
+  late final _watch = PenWatch()..writing = _onPaper;
   late final _tasks = [...shortList, ...longList];
   final _keys = FocusNode();
   bool _lines = true, _busy = false, _askedToForget = false;
@@ -141,6 +141,8 @@ class _BenchPageState extends State<BenchPage> {
   void initState() {
     super.initState();
     _ink.addListener(_written);
+    // Listens from now on, not from the first answer.
+    _watch.take();
     s.addListener(_written);
   }
 
@@ -151,6 +153,12 @@ class _BenchPageState extends State<BenchPage> {
     _keys.dispose();
     _ink.dispose();
     super.dispose();
+  }
+
+  final _paper = GlobalKey();
+  bool _onPaper(double x, double y) {
+    final box = _paper.currentContext?.findRenderObject();
+    return box is RenderBox && box.hasSize && (Offset.zero & box.size).contains(box.globalToLocal(Offset(x, y)));
   }
 
   bool _hadInk = false;
@@ -394,6 +402,7 @@ class _BenchPageState extends State<BenchPage> {
       final r = _record, a = _reading?.a;
       final marks = r == null || a == null ? null : highlightView(a, gradingStrokes(readInk(_ink.inkStrokes, r.frame)), r.asked);
       return DecoratedBox(
+        key: _paper,
         decoration: BoxDecoration(border: Border.all(color: NotebookPalette.rule), borderRadius: BorderRadius.circular(6)),
         child: Stack(
           fit: StackFit.expand,

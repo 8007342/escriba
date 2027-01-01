@@ -5,7 +5,7 @@
 - [x] 1.2 The page, the list, the store, the file
 - [x] 1.3 Device and pen facts, the notice about pressure
 - [x] 1.4 The replay, `docs/pen-bench.md`, recordings out of git
-- [ ] 1.5 Tried in real browsers
+- [x] 1.5 Tried in Chromium with a simulated pen: writing, reload, saving, the notice (Firefox, Safari and a real pen: by the owner)
 
 ## 2 Lines that follow the writer (24)
 - [ ] 2.1 Measure the cost of size and place, in every script

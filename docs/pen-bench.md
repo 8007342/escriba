@@ -20,13 +20,9 @@ The file notes the system, browser, pointer type, pressure, tilt, points a secon
 
 ## Where to open it
 
-**Once it is released** (Windows, Linux, iPad; Chrome, Edge, Firefox, Safari): <https://escriba.tlatoani.net/?bench>. Nothing to install. No page links to it.
+<https://escriba.tlatoani.net/?bench>, from release 1.3.0 on: on the Windows and the Linux computer with the Wacom display, and on the iPad, in Chrome, Edge, Firefox or Safari. Nothing to install. It is a hidden page of the normal site: nothing links to it, and without `?bench` nothing of it runs.
 
-**Before that, a test build:**
-
-- On any computer, the easiest: the address Cloudflare gives a branch that is not `main` (`preview_urls` in `wrangler.jsonc`), with `/?bench` behind it. This works on Windows with nothing installed. Somebody has to push the branch.
-- On the Linux computer that has the project: `bash scripts/cf-build.sh`, then `python3 -m http.server 8080 -d build/web`, then open <http://localhost:8080/?bench>.
-- On the Windows computer, from that Linux one: open `http://<address of the Linux computer>:8080/?bench` (same network; `ip -4 addr` shows the address). This only shows that the page works: over plain http browsers leave out part of the pen's points, and the page says so. For recordings use an https address.
+To try a build before a release, on a computer that has the project: `bash scripts/cf-build.sh`, then `python3 -m http.server 8080 -d build/web`, then open <http://localhost:8080/?bench>. Not from another computer over plain http: browsers then leave out part of the pen's points, and the page says so.
 
 ## Reading a recording again
 
