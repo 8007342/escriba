@@ -187,6 +187,8 @@ class PencilLine extends StatelessWidget implements RuledRow {
                 ],
               ),
             )
+          : maxLines == 1
+          ? FitLine(text, style: _style(m))
           : HandText(text, maxLines: maxLines, style: _style(m)),
     );
   }

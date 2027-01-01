@@ -89,10 +89,15 @@ class PracticePage extends StatelessWidget {
     final m = RulesScope.of(context);
     final k = card.known, t = card.target;
     final what = card.isWord ? 'new word' : 'new letter';
-    final showKnownFull = card.knownReference == KnownReferenceMode.full || vm.hintRevealed;
-    final showKnownSubtle = card.knownReference == KnownReferenceMode.subtle && !vm.hintRevealed;
+    final showKnown = card.knownReference == KnownReferenceMode.full || vm.hintRevealed;
+    // On a page of few rows one line says it.
+    final showKnownFull = showKnown && !tight;
+    final showKnownSubtle = showKnown && tight || card.knownReference == KnownReferenceMode.subtle && !vm.hintRevealed;
     final theme = CardTheme.of(card);
     final asks = hide && !card.isReading;
+    final more = [
+      if ((!hide || card.isWord) && card.enrichment != null && !card.enrichment!.isEmpty) ..._enrichmentBlock(context, card.enrichment!),
+    ];
     return [
       PageTitle(theme.titleOf(card), color: theme.color, margin: MarginNote(card.level.label, key: const Key('assistance-level'))),
       if (showKnownFull) ...[
@@ -107,7 +112,7 @@ class PracticePage extends StatelessWidget {
             ],
           ),
         ),
-        if (!tight) const BlankLine(),
+        const BlankLine(),
       ] else if (showKnownSubtle) ...[
         PencilLine(
           '${card.knownScriptName}: ${k.glyph}  (${k.names.first})',
@@ -163,7 +168,7 @@ class PracticePage extends StatelessWidget {
           ],
         ),
       ),
-      if ((!hide || card.isWord) && card.enrichment != null && !card.enrichment!.isEmpty) ..._enrichmentBlock(context, card.enrichment!),
+      if (!tight) ...more,
       if (!(card.isReading && hide)) PageRow(
         child: SizedBox(
           height: m.lineSpacing,
@@ -198,8 +203,10 @@ class PracticePage extends StatelessWidget {
       if (vm.styles.isNotEmpty && !asks) ...[
         if (!tight) const BlankLine(),
         PencilLine('which hand do you like?', margin: MarginNote('style', color: NotebookPalette.pencil)),
-        for (final st in vm.styles) _StyleVote(vm: vm, style: st, size: m.lineSpacing * 0.7),
+        for (final st in vm.styles) _StyleVote(vm: vm, style: st, size: m.lineSpacing * 0.62),
       ],
+      // What may not fit comes last; the page scrolls.
+      if (tight) ...more,
     ];
   }
 
@@ -259,8 +266,9 @@ class PracticePage extends StatelessWidget {
               spacing: 8,
               children: [
                 for (final (i, st) in line.steps.indexed) ...[
-                  if (i > 0) OnRules(child: Text('→', style: HandStyles.small(m, color: NotebookPalette.pencil))),
+                  if (i > 0) OnRules(hug: true, child: Text('→', style: HandStyles.small(m, color: NotebookPalette.pencil))),
                   OnRules(
+                    hug: true,
                     child: Text(
                       st.meaning.isEmpty ? st.text : '${st.text} (${st.meaning})',
                       key: Key('morph-step-$i'),
@@ -296,6 +304,7 @@ class PracticePage extends StatelessWidget {
                 for (final (i, tok) in tokens.indexed)
                   if (tok.contains('_'))
                     OnRules(
+                    hug: true,
                       child: Text(
                         tok,
                         key: Key('cloze-blank-$i'),
@@ -308,6 +317,7 @@ class PracticePage extends StatelessWidget {
                       behavior: HitTestBehavior.opaque,
                       onTap: () => vm.lookupReadingWord(tok.replaceAll(RegExp(r'[،。؟?!.,]'), '')),
                       child: OnRules(
+                    hug: true,
                         child: Text(
                           tok,
                           style: HandStyles.script(scriptCode, m.bodySize, color: NotebookPalette.ink).copyWith(
@@ -508,7 +518,7 @@ class _GlyphBlock extends StatelessWidget {
     if (l.scriptCode != null) {
       // A fading line is clipped above and below too, which cuts dots and
       // tails off: shrink it instead.
-      return FitLine(l.text, key: l.key, style: style, direction: l.direction, minScale: 0.4);
+      return FitLine(l.text, key: l.key, style: style, direction: l.direction, minScale: 0.3);
     }
     // Long names and meanings go on to the next rule.
     return HandText(l.text, key: l.key, style: style, textDirection: l.direction);
