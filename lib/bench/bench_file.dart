@@ -86,7 +86,7 @@ class BenchRecord {
           'kind': s.kind.name,
           if (s.cancelled) 'cancelled': true,
           // x, y, milliseconds, pressure, tilt and azimuth in radians.
-          'points': [
+          'samples': [
             for (final p in s.samples)
               _short([_round(p.x, 2), _round(p.y, 2), _round(p.tMicros / 1000, 2), _round(p.pressure, 3), _round(p.tilt, 3), _round(p.azimuth, 3)]),
           ],
@@ -114,7 +114,7 @@ class BenchRecord {
             InkPointerKind.values.byName(s['kind'] as String),
             cancelled: s['cancelled'] == true,
             samples: [
-              for (final p in (s['points'] as List).cast<List>())
+              for (final p in (s['samples'] as List).cast<List>())
                 InkSample(
                   x: at(p, 0)!,
                   y: at(p, 1)!,

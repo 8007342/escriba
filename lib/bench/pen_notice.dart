@@ -14,6 +14,6 @@ String? penNotice(Map<String, Object?> device, Map<String, Object?> input) {
       : 'Unplug the tablet and plug it in again, and load this page again; or try the other browser.';
   if (types.contains('mouse') && !types.contains('pen')) return 'This arrived as a mouse, without pressure. If you wrote with the pen: $fix';
   if (types.contains('pen') && flat) return 'The pen arrives without pressure. $fix';
-  if (device['secure'] == false) return 'This address is not secure (https): the browser leaves out part of the pen\'s points.';
+  if (device['secure'] == false) return 'This address is not secure (https): the browser leaves out part of what the pen does.';
   return null;
 }

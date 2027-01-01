@@ -56,7 +56,7 @@ class PenWatch {
       'pointerTypes': [..._types],
       'events': _events,
       // With those the browser had put together into one event.
-      'points': _points,
+      'samples': _points,
       'pressedMs': _down.round(),
       if (_down > 0) 'pointsPerSecond': (_points * 1000 / _down).round(),
       'pressure': both(_pressure),
