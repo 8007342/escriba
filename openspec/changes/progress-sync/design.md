@@ -37,7 +37,7 @@ It becomes possible if those inputs are stored and the spread gets a fixed seed.
 ## D3. Proficiency, languages, settings
 
 - Proficiency per script: one unit per script, as D1.
-- Languages and alphabets: one unit, as D1, if the owner agrees.
+- Languages and alphabets: one unit, as D1.
 - Pen, hand side, text size, practice mode, how the learner writes: stay on the device.
 - Style votes: later.
 

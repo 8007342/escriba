@@ -24,14 +24,14 @@ Not everything moves only forward. An item falls back after failed recalls, and 
 ## What it needs
 
 - The paid Apple Developer Program: the owner joined on 2027-01-01.
-- The iCloud capability and a container, for example `iCloud.escriba.tlatoani.net`. Our notes say that a container can never be renamed or deleted, so the owner confirms the name first.
+- The iCloud capability and a container, `iCloud.escriba.tlatoani.net`. Our notes say that a container can never be renamed or deleted.
 - iOS 17 for Apple's sync engine. Escriba supports iOS 15: older devices keep working, without sharing.
 - A change to the store answers and the privacy policy, which plan for an app without network use.
 
-## Questions for the owner
+## The owner's answers, 2027-01-01
 
-1. First TestFlight build without sharing, then add it? Recommended: yes.
-2. Is `iCloud.escriba.tlatoani.net` right as the permanent name?
-3. Should sharing be on from the start, with a switch in Settings? Recommended: yes.
-4. Should the chosen languages and alphabets be shared too? Recommended: yes. Pen, hand side and text size stay on each device.
-5. Should "erase everything" erase on all devices? Recommended: yes, and the button says so.
+- The container is `iCloud.escriba.tlatoani.net`.
+- Sharing is on from the start, with a switch in Settings. Languages and alphabets are shared; pen, hand side and text size stay on each device.
+- "Erase everything" erases on all devices.
+
+Uploads to TestFlight for internal testing need no further question. The App Store does.
