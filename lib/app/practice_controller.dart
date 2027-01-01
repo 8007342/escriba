@@ -27,6 +27,7 @@ import 'hint_sequence.dart';
 import 'practice_variety.dart';
 import 'reading_margin.dart';
 import 'rewards.dart';
+import 'rivals.dart';
 import 'script_info.dart';
 import 'section.dart' show PracticeLeaf;
 import 'services.dart';
@@ -281,8 +282,8 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     s,
     planner: () => _planner,
     card: _target,
-    confusables: _confusables,
-    competitors: _competitors,
+    confusables: (item, hand) => confusablesOf(s.catalog, item, hand),
+    competitors: (track, item) => competitorsOf(s.catalog, track, item),
   );
 
   @override
@@ -1980,7 +1981,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
             frame: gradingFrame(frame),
             glyph: item!.glyph,
             style: TextStyle(fontFamily: style.fontFamily, fontSize: frame.unit),
-            confusables: _confusables(item, c.hand),
+            confusables: confusablesOf(s.catalog, item, c.hand),
             styleKey: style.id,
             script: ScriptInfo.of(c.script).gradingKey,
             reference: ref,
@@ -2069,31 +2070,6 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     notifyListeners();
   }
 
-  /// The script's letters a learner may write instead of [item]: up to
-  /// [maxCompetitors] single glyphs of the same kind family nearest to it in
-  /// teaching order (the ones met before it first).
-  List<String> _competitors(String script, content.Item item) {
-    final all = [
-      for (final it in s.catalog.itemsForScript(script))
-        if (it.glyph.runes.length == 1 && it.glyph != item.glyph && it.kind == item.kind) it,
-    ];
-    final at = s.catalog.itemsForScript(script).indexOf(item);
-    all.sort((a, b) {
-      final ia = s.catalog.itemsForScript(script).indexOf(a), ib = s.catalog.itemsForScript(script).indexOf(b);
-      return (ia - at).abs().compareTo((ib - at).abs());
-    });
-    return [for (final it in all.take(maxCompetitors)) it.glyph];
-  }
-
-  static const maxCompetitors = 24;
-
-  List<String> _confusables(content.Item item, String? hand) => hand != null
-      ? handGrading[hand]!.lookalikesOf(item.glyph)
-      : <String>[
-    for (final x in s.catalog.confusablesOf(item)) x.glyph,
-    ?s.catalog.falseFriendOf(item)?.glyph,
-  ];
-
   // ------------------------------------------------------------ grading
 
   /// The check tick: grade now ("check now").
@@ -2162,8 +2138,8 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
               frame: gradingFrame(frame),
               glyph: item!.glyph,
               style: TextStyle(fontFamily: style.fontFamily, fontSize: frame.unit),
-              confusables: _confusables(item, c.hand),
-              competitors: _competitors(c.script, item),
+              confusables: confusablesOf(s.catalog, item, c.hand),
+              competitors: competitorsOf(s.catalog, c.script, item),
               styleKey: style.id,
               profile: StyleProfile.forStyle(style.id, info.gradingKey),
               reference: ref,

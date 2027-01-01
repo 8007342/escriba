@@ -177,7 +177,12 @@ class Assessment {
     this.reading,
     this.judge,
     this.ownShape = false,
+    this.measures = const {},
   });
+
+  /// What the verdict rests on, for the pen bench and its replay: numbers, and
+  /// under `nearest` what the ink resembles most. Not stored.
+  final Map<String, Object> measures;
 
   /// Words judged letter by letter: the quality of each letter, in reading
   /// order (`nf-ink-and-bling`; null: not measured apart).
@@ -249,6 +254,7 @@ class Assessment {
     double? preference,
     double? beauty,
     InkHighlight? highlight,
+    Map<String, Object>? measures,
   }) => Assessment(
     graderVersion: graderVersion,
     legible: legible,
@@ -267,6 +273,7 @@ class Assessment {
     reading: reading,
     judge: judge,
     ownShape: ownShape,
+    measures: measures ?? this.measures,
   );
 
   Map<String, Object?> toJson() => {
