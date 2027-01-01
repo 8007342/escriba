@@ -64,3 +64,9 @@ As D1. "Page" is the page's own thread, as busy as before; "screen" is the beat 
 ## D5. Seams
 
 An older page under a new app has no `hurry` and no `turn`: `finish` does it all and the app turns its cover. An older app under this page calls `finish`, which hurries by itself.
+
+## After a look in WebKit
+
+- The page leaves the safe area free, as the app's `SafeArea` does, so the cover no longer moves on a first start. Flutter passes those insets on the web from 3.50 (the release's); an older local Flutter does not, and there the cover still moves on a screen that has them.
+- `.low` has the leather's colour behind its small picture, which is not decoded yet in the first frame.
+- `sw.js` answered only when the copy of a file was written, or after 4 s; a failed write made the answer fail. Now the copy is made on the side. This fits the one start in five fast reloads that had not ended after 6.3 s, but that start was not reproduced.

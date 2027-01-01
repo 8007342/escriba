@@ -77,7 +77,8 @@
     #cover .leather, #cover .whole { opacity: 0; }
     #cover.shown .leather, #cover.all .whole { opacity: 1; }
     #cover.fade .leather, #cover.fade .whole { transition: opacity 120ms linear; }
-    #cover .low { background-size: 100% 100%; }
+    /* The colour is there in the very first frame, before the small picture is decoded. */
+    #cover .low { background: #28314A; background-size: 100% 100%; }
     #cover .ink { transform-origin: 0 0; }
     #cover .ink > * { opacity: 0; will-change: opacity; }
     #cover .ink > i { width: 56px; height: 56px; margin: -28px 0 0 -28px; will-change: opacity, transform;
@@ -168,6 +169,15 @@
           if (!left) return r;
           if (w < h) return [w - r[2], r[1], w - r[0], r[3], r[4], r[5] ];
           return [w - r[0], r[1], w - clamp(Math.min(w, h) * 0.012, 4, 12), r[3], r[4], r[5] ];
+        }
+        // The same in what the screen leaves free (the status bar, the home
+        // bar), as the app's SafeArea does.
+        function free(w, h) {
+          var p = box.appendChild(document.createElement('div'));
+          p.style.cssText = 'visibility:hidden;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';
+          var c = getComputedStyle(p), v = ['Left', 'Top', 'Right', 'Bottom'].map(function (k) { return parseFloat(c['padding' + k]) || 0; });
+          box.removeChild(p);
+          return coverRect(w - v[0] - v[2], h - v[1] - v[3]).map(function (x, i) { return x + (i === 0 || i === 2 ? v[0] : v[1]); });
         }
         function right(w, h) {
           var short = Math.min(w, h), pad = clamp(short * 0.012, 4, 12);
@@ -338,7 +348,7 @@
           var b = box.getBoundingClientRect(), w = b.width, h = b.height, dpr = window.devicePixelRatio || 1;
           if (!w || !h) return;
           var was = kept[Math.round(w) + 'x' + Math.round(h)];
-          var r = given || (Array.isArray(was) && was.length === 6 && was.every(isFinite) ? was : coverRect(w, h));
+          var r = given || (Array.isArray(was) && was.length === 6 && was.every(isFinite) ? was : free(w, h));
           rect = r;
           var cw = r[2] - r[0], ch = r[3] - r[1], a = off(cw / ch, 976 / 1380) <= off(cw / ch, 620 / 1380) ? 'wide' : 'tall', A = ART[a];
 
@@ -378,6 +388,7 @@
 
           var low = $('.low');
           place(low, r[0], r[1], cw, ch);
+          low.style.borderRadius = cw * 0.026 + 'px';
           low.style.backgroundImage = 'url(' + A.low + ')';
 
           // The engraving keeps its shape where the cover is stretched much.

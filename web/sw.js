@@ -29,9 +29,13 @@ const keepable = (res) => res && res.status === 200 && res.type === 'basic' && !
 // the name of a script, a font or a lesson.
 const isPage = (res) => (res.headers.get('content-type') || '').includes('text/html');
 
-async function keep(cache, req, res) {
-  const page = req.mode === 'navigate';
-  if (keepable(res) && isPage(res) === page) await cache.put(page ? self.registration.scope : req.url, res.clone());
+// Keeps a copy on the side: the page does not wait for it, and has its answer
+// also when it cannot be written (a full disk, a store busy with the last start).
+function keep(e, cache, res) {
+  const page = e.request.mode === 'navigate';
+  if (keepable(res) && isPage(res) === page) {
+    e.waitUntil(cache.put(page ? self.registration.scope : e.request.url, res.clone()).catch(() => {}));
+  }
   return res;
 }
 
@@ -44,11 +48,11 @@ async function answer(e) {
   if (Date.now() < slowUntil || cover) {
     const hit = await kept();
     if (hit) {
-      if (cover) e.waitUntil(fetch(req).then((res) => keep(cache, req, res)).catch(() => {}));
+      if (cover) e.waitUntil(fetch(req).then((res) => keep(e, cache, res)).catch(() => {}));
       return hit;
     }
   }
-  const net = fetch(req).then((res) => keep(cache, req, res));
+  const net = fetch(req).then((res) => keep(e, cache, res));
   e.waitUntil(net.catch(() => {}));
   const late = new Promise((ok) => setTimeout(ok, page ? PAGE_PATIENCE : PATIENCE));
   let res;
