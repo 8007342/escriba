@@ -202,11 +202,10 @@ class TeacherNoteStrip extends StatelessWidget {
                   if (t is ThumbDoodle) t,
               ],
             )
+          // Clear of the icons, which begin right under the two rules.
           : Padding(
               padding: EdgeInsets.only(top: m.lineSpacing),
-              child: OnRules(
-                child: Row(mainAxisSize: MainAxisSize.min, children: thumbs),
-              ),
+              child: Row(mainAxisSize: MainAxisSize.min, children: thumbs),
             );
       return LayoutBuilder(
         key: const Key('feedback'),
