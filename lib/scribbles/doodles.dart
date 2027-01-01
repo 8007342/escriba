@@ -43,7 +43,8 @@ class DoodleMemory {
     final key = '${spec.seed}${beside ? 'b' : ''}';
     _pages.removeWhere((p) => p.$1 == key);
     _pages.insert(0, (key, doodlesOf(spec)));
-    final keep = _latest(pages);
+    // And the one on the table, which may have a second page yet to lay out.
+    final keep = _latest(pages + 1);
     _pages.removeWhere((p) => !keep.contains(_seedOf(p.$1)));
   }
 

@@ -12,7 +12,7 @@ FLUX.2 klein draws nine doodles on a sheet; `tool/scribbles/trace` cuts them out
 An accent or a scene whose names or taught words are in the sentence's `avoid`, or is its item, is not drawn. Scenes name what they show as well ("sleep", "fish"). As a hint, `picturesOf` finds accents by taught word or by a list of untaught answers; the rule that the hint is never the only drawing stays.
 
 ## D4. Repetition
-`DoodleMemory` holds the last 300 accents and 30 scenes shown, and the next page takes others. Kept with the learner's progress on the device.
+`DoodleMemory` holds what the last 30 Scribbles showed, and the next one takes other accents. Scenes rest for at least 8. Two pages side by side count as one Scribble: each has its own half of the drawings, so they never share one, whichever is laid out first. Kept with the learner's progress on the device.
 
 ## D5. Figures
 A pose is twelve angles. From them come joints, strokes with a little wobble, and anchors: hands, head, mouth, seat, feet. Hands reach: the arm bends to a point wherever it is, so no pair needs its own numbers. A drawing's anchors are measured from its own lines: the height of its upper and lower edge at any place, and its sides. Only the faces that may get a moustache are noted, once per drawing.

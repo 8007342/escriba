@@ -1,0 +1,60 @@
+diff --git a/lib/notebook/pages/scribble_page.dart b/lib/notebook/pages/scribble_page.dart
+index 4a59522..9926895 100644
+--- a/lib/notebook/pages/scribble_page.dart
++++ b/lib/notebook/pages/scribble_page.dart
+@@ -78,6 +78,7 @@ class _HintsPage extends StatefulWidget {
+ class _HintsPageState extends State<_HintsPage> {
+   Object? _of;
+   HintPlan _plan = const HintPlan();
++  ScribbleSpec? _doodles;
+ 
+   @override
+   Widget build(BuildContext context) {
+@@ -91,13 +92,27 @@ class _HintsPageState extends State<_HintsPage> {
+           final area = Rect.fromLTRB(m.marginX + 6, 0.7 * l, box.maxWidth - 8, box.maxHeight * 0.86);
+           final share = x == null ? null : HintShare.split(notesOf(x, c.s.understood, seed: c.seed), c.seed, single: false).left;
+           _plan = share == null ? const HintPlan() : HintPlan.make(share, area: area, size: _noteSize(m) * 1.4, icon: _iconSize(m), seed: c.seed);
++          final h = box.maxHeight - 1.6 * l;
++          _doodles = c.sprinkledBeside(
++            // Free: the corner that lifts for a left hand, and its share icon.
++            compose.ScribblePage(Size(box.maxWidth, h), margin: m.marginX, keepOut: [Rect.fromLTRB(0, h - kCornerTap, kCornerTap + ShareScribble.tap, h)]),
++            _plan.taken,
++          );
+         }
+         return RuledSheet(
+-          child: HintLayer(
+-            plan: _plan,
+-            shown: c.flow.notes,
+-            onMore: c.moreHints,
+-            reduceMotion: reduceMotionOf(context),
++          child: Stack(
++            children: [
++              if (_doodles case final d?)
++                Positioned.fromRect(rect: Offset.zero & d.size, child: RasterizedPaint(painter: ScribblePainter(d, c.library!))),
++              Positioned.fill(
++                child: HintLayer(
++                  plan: _plan,
++                  shown: c.flow.notes,
++                  onMore: c.moreHints,
++                  reduceMotion: reduceMotionOf(context),
++                ),
++              ),
++            ],
+           ),
+         );
+       },
+@@ -255,8 +270,12 @@ class _WrittenState extends State<_Written> {
+       margin: Rect.fromLTRB(m.marginX - kHintTap, 0, m.marginX + 2, h),
+     );
+     final hint = laid.drawings.where((d) => d.hint).firstOrNull;
+-    final spec = laid.without({...plan.gone, ?hint});
+-    // r3-doodles: sprinkle(spec, ..., taken: [...plan.taken, ?hint?.place]).
++    final spec = c.sprinkled(
++      laid.without({...plan.gone, ?hint}),
++      compose.ScribblePage(laid.size, margin: m.marginX, keepOut: _keepOut(laid.size, m)),
++      [...plan.taken, ?hint?.place],
++      spread: !single,
++    );
+     return _planned = (
+       spec: spec,
+       plan: plan,

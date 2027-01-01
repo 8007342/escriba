@@ -236,7 +236,7 @@ void main() {
     });
 
     test('a learner meets no small drawing twice in thirty pages', () {
-      for (final name in ['ipad', 'portrait', 'phone']) {
+      for (final (name, spread) in [('ipad', false), ('ipad', true), ('portrait', false), ('phone', false)]) {
         final page = testPage(name), r = Mulberry32(8);
         final memory = DoodleMemory();
         final accents = <String, int>{}, scenes = <String, int>{};
@@ -245,9 +245,11 @@ void main() {
         for (var i = 0; i < 300; i++) {
           final s = r.pick(sentences[scribbleLangs[i % 3]]!);
           final bare = compose(s, library, page, r.nextInt32());
-          final spec = sprinkle(bare, s, library, page: page, memory: memory);
+          final spec = sprinkle(bare, s, library, page: page, memory: memory, spread: spread);
           memory.showed(spec);
-          for (final p in spec.parts.skip(bare.parts.length)) {
+          final beside = spread ? sprinkleBeside(s, bare.seed, library, page: page, memory: memory) : null;
+          if (beside != null) memory.showed(beside, beside: true);
+          for (final p in [...spec.parts.skip(bare.parts.length), ...?beside?.parts]) {
             if (p is SpecDrawing) {
               if (accents[p.id] case final last?) gaps.add(i - last);
               accents[p.id] = i;
@@ -266,7 +268,7 @@ void main() {
         gaps.sort();
         sceneGaps.sort();
         // ignore: avoid_print
-        print('$name, 300 pages: ${all.length} small ones met, ${perWeek.length} in the first 30; back after ${gaps.first} pages at the soonest, '
+        print('$name${spread ? ', two pages' : ''}, 300 scribbles: ${all.length} small ones met, ${perWeek.length} in the first 30; back after ${gaps.first} pages at the soonest, '
             '${gaps[gaps.length ~/ 2]} in the middle; ${scenes.length} scenes, back after ${sceneGaps.first} and ${sceneGaps[sceneGaps.length ~/ 2]}; $things held');
         expect(gaps.first, greaterThan(DoodleMemory.pages));
         expect(sceneGaps.first, greaterThan(8));

@@ -10,6 +10,7 @@ Research for the designer, 2026-12-31. The brief is "Scribbles" in `plan/noteboo
 | Sentences, 6 per language | `sample/{en,es,fr,ar,ja,he}.json` |
 | Drawings | `drawings/*.svg` |
 | Model output, comparison, workflow | `art/` |
+| Small drawings, stick figures, scenes | [doodles.md](doodles.md), `accents/`, `sheets/` |
 
 ## 1. Template catalogue
 

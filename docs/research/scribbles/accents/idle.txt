@@ -86,8 +86,6 @@
 [geometry]
 - circles-chain circle @colors_shapes.circle
 [geometry]
-- square square @colors_shapes.square
-[geometry]
 - squares-turned square @colors_shapes.square
 [geometry]
 - triangle triangle @colors_shapes.triangle
