@@ -19,6 +19,7 @@ export 'local_hand_adapter.dart';
 export 'pipeline.dart';
 export 'preference.dart';
 export 'quality.dart';
+export 'reading.dart' show Look;
 export 'ref_strokes.dart';
 export 'reference_mask.dart';
 export 'stage0.dart';
