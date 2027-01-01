@@ -47,6 +47,34 @@ typedef GradeWordFn = Future<Assessment> Function({
   bool forReading,
 });
 
+/// The second look at a letter or a word that was refused: the first verdict on
+/// the same ink, with `readable` judged (`HandwritingGrader.read`,
+/// `WordGrader.read`).
+typedef ReadFn = Future<Assessment> Function(
+  Assessment first, {
+  required List<GradingStroke> strokes,
+  required GradingFrame frame,
+  required String glyph,
+  required TextStyle style,
+  List<String> confusables,
+  List<String> competitors,
+  String? styleKey,
+  StyleProfile? profile,
+  RefGlyph? reference,
+  Look? look,
+});
+typedef ReadWordFn = Future<Assessment> Function(
+  Assessment first, {
+  required List<GradingStroke> strokes,
+  required GradingFrame frame,
+  required String word,
+  required TextStyle style,
+  String? styleKey,
+  String? script,
+  String? track,
+  Look? look,
+});
+
 /// Estimates whether an attempt is complete after a pen-up (signature of
 /// `HandwritingGrader.estimate`, so tests can pass a fake).
 typedef EstimateFn = Future<CompletionEstimate> Function({
@@ -218,6 +246,33 @@ class AppServices extends ChangeNotifier {
       alphabet: letters.alphabetOf,
     );
     this.gradeWord = gradeWord ?? words.grade;
+    // A fake grader is asked again, as it has no second look of its own.
+    read = grade == null
+        ? grader.read
+        : (first, {required strokes, required frame, required glyph, required style, confusables = const [], competitors = const [], styleKey, profile, reference, look}) => grade(
+            strokes: strokes,
+            frame: frame,
+            glyph: glyph,
+            style: style,
+            confusables: confusables,
+            competitors: competitors,
+            styleKey: styleKey,
+            profile: profile,
+            reference: reference,
+            forReading: true,
+          );
+    readWord = gradeWord == null
+        ? words.read
+        : (first, {required strokes, required frame, required word, required style, styleKey, script, track, look}) => gradeWord(
+            strokes: strokes,
+            frame: frame,
+            word: word,
+            style: style,
+            styleKey: styleKey,
+            script: script,
+            track: track,
+            forReading: true,
+          );
     this.estimate = estimate ?? grader.estimate;
     this.estimateWord = estimateWord ?? words.estimate;
   }
@@ -274,6 +329,8 @@ class AppServices extends ChangeNotifier {
   final DateTime Function() clock;
   late final GradeFn grade;
   late final GradeWordFn gradeWord;
+  late final ReadFn read;
+  late final ReadWordFn readWord;
 
   /// Completion estimate of a written word (the detector's word
   /// estimator over the rendered word).

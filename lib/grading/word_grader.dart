@@ -164,8 +164,34 @@ class WordGrader {
     final a = isCellWord(script)
         ? await _gradeCells(strokes, frame, word, style, styleKey, script!, track)
         : await _gradeLine(strokes, frame, word, style, styleKey, script, rtl ?? _isRtl(word), track);
-    if (!forReading || a.legible || a.feedbackKeys.contains(FeedbackKeys.tooLittleInk)) return a;
-    return _read(a, strokes, frame, word, style, styleKey, script, rtl ?? _isRtl(word), track);
+    if (!forReading) return a;
+    return read(a, strokes: strokes, frame: frame, word: word, style: style, styleKey: styleKey, script: script, track: track);
+  }
+
+  /// The second look alone: [first], the plain verdict on the same ink, with
+  /// `readable` judged (`r3-reading` D3). [look] bounds it: given up, [first]
+  /// stands.
+  Future<Assessment> read(
+    Assessment first, {
+    required List<GradingStroke> strokes,
+    required GradingFrame frame,
+    required String word,
+    required TextStyle style,
+    String? styleKey,
+    String? script,
+    String? track,
+    Look? look,
+  }) async {
+    if (first.readable || first.feedbackKeys.contains(FeedbackKeys.tooLittleInk)) return first;
+    final l = look ?? Look();
+    try {
+      await l.rest();
+      return await _read(l, first, strokes, frame, word, style, styleKey, script, track);
+    } on LookOver {
+      return first.copyWith(measures: {...first.measures, 'read.over': 1});
+    } finally {
+      l.done();
+    }
   }
 
   /// Whether letters of the Latin [word] are joined: some stroke is much wider

@@ -2,6 +2,7 @@
 /// (`r3-reading` D3). The rates per script: `tool/reading/reads_test.dart`.
 library;
 
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:escriba/grading/grading.dart';
@@ -47,13 +48,45 @@ void main() {
     expect(b.feedbackKeys, [FeedbackKeys.shape]);
   });
 
+  test('a look rests between its pieces, and ends at its limit or when nobody waits', () async {
+    void work() {
+      final c = Stopwatch()..start();
+      while (c.elapsedMilliseconds < 10) {}
+    }
+
+    var beats = 0, stop = false;
+    final pulse = Timer.periodic(Duration.zero, (_) => beats++);
+    final look = Look(limit: const Duration(milliseconds: 60), cancelled: () => stop);
+    work();
+    await look.rest();
+    await look.rest();
+    expect(beats, greaterThan(0), reason: 'the page had its turn');
+    stop = true;
+    await expectLater(look.rest(), throwsA(isA<LookOver>()));
+    stop = false;
+    for (var i = 0; i < 6; i++) {
+      work();
+    }
+    await expectLater(look.rest(), throwsA(isA<LookOver>()));
+    pulse.cancel();
+  });
+
   for (final (track, least) in const [('latn-es', .7), ('cyrl', .7), ('hebr', .6), ('arab', .75), ('deva', .6), ('hans', .7), ('jpan', .75), ('hang', .55)]) {
     testWidgets('$track: untidy words are read, unfinished and wrong ones are not', (tester) async {
       await tester.runAsync(() async {
         await loadScriptFonts();
         final b = WordBench(await WordBench.loadCatalog(), track), hands = handsOf(heldOut()).entries.toList();
-        Future<Assessment> read(List<GradingStroke> ink, String written, String asked, {bool reading = true}) => b.grader.grade(
-          strokes: ink, frame: b.frameOf(written), word: asked, style: b.style, script: b.info.gradingKey, track: track, forReading: reading);
+        Future<Assessment> read(List<GradingStroke> ink, String written, String asked, {Look? look}) async => b.grader.read(
+          await b.grade(ink, written, asked),
+          strokes: ink,
+          frame: b.frameOf(written),
+          word: asked,
+          style: b.style,
+          script: b.info.gradingKey,
+          track: track,
+          // Nothing here depends on how busy the computer is.
+          look: look ?? Look(limit: const Duration(minutes: 1)),
+        );
         final words = [for (final w in b.words) if (w.runes.length > 1 && !w.contains(' ')) w];
         var n = 0, strict = 0, reads = 0, wrong = 0, wrongStrict = 0, asked = 0;
         for (var i = 0; i < 8; i++) {
@@ -71,7 +104,9 @@ void main() {
             final ink = ugly(tidy, f.unit, .8, r);
             final a = await read(ink, w, w);
             expect(a.readable || !a.legible, isTrue, reason: 'what is right can be read');
-            expect((await read(ink, w, w, reading: false)).readable, a.legible, reason: 'only Scribbles read');
+            expect((await b.grade(ink, w, w)).readable, a.legible, reason: 'only Scribbles read');
+            final given = await read(ink, w, w, look: Look(cancelled: () => true));
+            expect(given.readable, a.legible, reason: 'given up, the plain verdict stands');
             n++;
             if (a.legible) strict++;
             if (a.readable) reads++;

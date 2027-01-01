@@ -20,6 +20,7 @@ import 'reference_mask.dart';
 import 'render/reference_renderer.dart';
 import 'stage0.dart';
 import 'style_profile.dart';
+import 'word_grader.dart' show likenessTo;
 
 /// Another hand of the script an attempt may have been written in.
 class OtherHand {
@@ -119,8 +120,61 @@ class HandwritingGrader {
       scriptId: scriptId,
       otherHands: otherHands,
     );
-    if (!forReading || a.legible || a.feedbackKeys.contains(FeedbackKeys.tooLittleInk)) return a;
-    final rivals = {...confusables, ...competitors}..remove(glyph);
+    if (!forReading) return a;
+    return read(
+      a,
+      strokes: strokes,
+      frame: frame,
+      glyph: glyph,
+      style: style,
+      confusables: confusables,
+      competitors: competitors,
+      styleKey: styleKey,
+      profile: profile,
+      reference: reference,
+    );
+  }
+
+  /// The second look alone: [first], the plain verdict on the same ink, with
+  /// `readable` judged (`r3-reading` D3). [look] bounds it: given up, [first]
+  /// stands.
+  Future<Assessment> read(
+    Assessment first, {
+    required List<GradingStroke> strokes,
+    required GradingFrame frame,
+    required String glyph,
+    required TextStyle style,
+    List<String> confusables = const [],
+    List<String> competitors = const [],
+    String? styleKey,
+    StyleProfile? profile,
+    RefGlyph? reference,
+    Look? look,
+  }) async {
+    if (first.readable || first.feedbackKeys.contains(FeedbackKeys.tooLittleInk)) return first;
+    final l = look ?? Look();
+    try {
+      await l.rest();
+      return await _read(l, first, strokes, frame, glyph, style, {...confusables, ...competitors}..remove(glyph), styleKey, profile, reference);
+    } on LookOver {
+      return first.copyWith(measures: {...first.measures, 'read.over': 1});
+    } finally {
+      l.done();
+    }
+  }
+
+  Future<Assessment> _read(
+    Look look,
+    Assessment a,
+    List<GradingStroke> strokes,
+    GradingFrame frame,
+    String glyph,
+    TextStyle style,
+    Set<String> rivals,
+    String? styleKey,
+    StyleProfile? profile,
+    RefGlyph? reference,
+  ) async {
     final latin = await _latinFor(glyph, profile?.script);
     if (latin != null) {
       final v = latin.judge(
@@ -132,15 +186,18 @@ class HandwritingGrader {
       );
       if (v != null) return v.right ? a.asReadable : a;
     }
-    final loose = GradingPipeline(config: ReadingConfig.grading(config, profile?.script)).run(
+    final l = await likenessTo(
+      look,
+      GradingPipeline(config: ReadingConfig.grading(config, profile?.script)),
+      ReadingConfig.letter,
       strokes: strokes,
       frame: frame,
       target: await renderer.render(glyph, style, frame, styleKey: styleKey),
-      confusables: [for (final r in rivals) await renderer.render(r, style, frame, styleKey: styleKey)],
+      rivals: rivals,
+      draw: (r) => renderer.render(r, style, frame, styleKey: styleKey),
       profile: profile,
       reference: reference,
     );
-    final l = Likeness.of(loose);
     final b = a.copyWith(measures: {...a.measures, ...l.measures('read')});
     return l.passes(ReadingConfig.letter) ? b.asReadable : b;
   }

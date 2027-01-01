@@ -21,3 +21,10 @@ Asked with `forReading`, the graders SHALL say beside `legible` whether the ink 
 #### Scenario: Joined words
 - **WHEN** a joined word is doubtful to the strict grader and reads well
 - **THEN** it is readable, and the learner is not asked to compare it by eye
+
+### Requirement: The second look never holds the page
+The second look SHALL be available by itself, starting from the plain verdict. It SHALL give the thread back between small pieces of work, SHALL stop as soon as the answer is refused for certain, and SHALL be given up after one second or when it is cancelled. Given up, the plain verdict SHALL stand.
+
+#### Scenario: The learner writes on
+- **WHEN** the pen comes down while the ink is looked at again
+- **THEN** the look ends at its next piece and the plain verdict stands

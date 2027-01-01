@@ -3,10 +3,49 @@
 /// Pure Dart.
 library;
 
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'assessment.dart';
 import 'config.dart';
+
+/// One look at ink that was refused: it lets the page draw between its pieces,
+/// and is given up when it takes too long or nobody waits for it any more.
+class Look {
+  Look({this.limit = ReadingConfig.time, this.cancelled});
+
+  final Duration limit;
+
+  /// Asked between the pieces: whether the answer is no longer wanted.
+  final bool Function()? cancelled;
+
+  final _all = Stopwatch()..start(), _piece = Stopwatch()..start();
+
+  /// The longest piece so far, in milliseconds.
+  int longest = 0;
+  Duration get spent => _all.elapsed;
+
+  /// Between two pieces; throws [LookOver].
+  Future<void> rest() async {
+    _check();
+    if (_piece.elapsedMilliseconds < 8) return;
+    done();
+    await Future<void>.delayed(Duration.zero);
+    _piece.reset();
+    _check();
+  }
+
+  void done() => longest = math.max(longest, _piece.elapsedMilliseconds);
+
+  void _check() {
+    if (_all.elapsed > limit || (cancelled?.call() ?? false)) throw const LookOver();
+  }
+}
+
+/// A [Look] was given up: the plain verdict stands.
+class LookOver implements Exception {
+  const LookOver();
+}
 
 /// What speaks for one letter, or for a word seen as one shape. Shares of 1;
 /// [lead] is how much better the asked one fits than the best of its rivals.
@@ -21,6 +60,16 @@ class Likeness {
     extra: a.scores.extraInk,
     lead: a.scores.match - a.confusableMatches.values.fold(0.0, math.max),
     dots: a.confusedWith == null && !a.feedbackKeys.contains(FeedbackKeys.confusableDots),
+  );
+
+  /// The weaker of both in everything.
+  Likeness and(Likeness o) => Likeness(
+    match: math.min(match, o.match),
+    worst: math.min(worst, o.worst),
+    coverage: math.min(coverage, o.coverage),
+    extra: math.max(extra, o.extra),
+    lead: math.min(lead, o.lead),
+    dots: dots && o.dots,
   );
 
   final double match, worst, coverage, extra, lead;
@@ -48,6 +97,13 @@ class ReadingLimits {
 }
 
 abstract final class ReadingConfig {
+  /// The longest a [Look] may take.
+  static const time = Duration(seconds: 1);
+
+  /// Letters of the alphabet tried in a word, those most like the ink first,
+  /// and rivals weighed in one piece.
+  static const tried = 8, atOnce = 6;
+
   /// Chosen with `tool/reading/reads_test.dart` (design D3): a letter by
   /// itself, the weakest character of a word in cells, and a word as one shape.
   static const letter = ReadingLimits(match: 0.62, coverage: 0.8, extra: 0.35);

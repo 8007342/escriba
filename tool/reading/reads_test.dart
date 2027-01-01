@@ -11,6 +11,7 @@
 /// other half.
 library;
 
+import 'dart:async';
 import 'dart:io';
 import 'dart:math' as math;
 
@@ -41,7 +42,7 @@ void main() {
       final catalog = await WordBench.loadCatalog(), s = await benchServices(catalog);
       final all = handsOf(heldOut()).entries.toList(), half = all.length ~/ 2;
       final hands = seed0 == 0 ? all.take(half).toList() : all.skip(half).toList();
-      var spent = 0, slowest = 0;
+      final times = <String, List<int>>{}, pieces = <String, int>{}, over = <String, int>{};
       final text = StringBuffer(), rows = StringBuffer(), drawn = <(String, List<GradingStroke>)>[];
       for (final track in tracks.split(',')) {
         final b = WordBench(catalog, track), info = b.info, latin = info.gradingKey == 'latn', rtl = track == 'arab' || track == 'hebr';
@@ -52,10 +53,22 @@ void main() {
         final tally = <String, List<int>>{};
         Future<void> ask(String kind, String slip, double amount, String asked, GradingFrame f, List<GradingStroke> ink) async {
           final style = b.style.copyWith(fontSize: f.unit);
-          final Assessment a;
-          final clock = Stopwatch()..start();
+          Assessment a;
+          // How long the thread is not given back, as the page would feel it.
+          final beat = Stopwatch()..start();
+          var held = 0;
+          final pulse = Timer.periodic(const Duration(milliseconds: 1), (_) {
+            held = math.max(held, beat.elapsedMilliseconds);
+            beat.reset();
+          });
+          late Look look;
           if (kind == 'word') {
-            a = await s.gradeWord(strokes: ink, frame: f, word: asked, style: style, styleKey: info.styles.first.id, script: info.gradingKey, track: track, forReading: true);
+            a = await s.gradeWord(strokes: ink, frame: f, word: asked, style: style, styleKey: info.styles.first.id, script: info.gradingKey, track: track);
+            await Future<void>.delayed(Duration.zero);
+            held = 0;
+            beat.reset();
+            look = Look(limit: const Duration(milliseconds: int.fromEnvironment('LIMIT', defaultValue: 1000)));
+            a = await s.readWord(a, look: look, strokes: ink, frame: f, word: asked, style: style, styleKey: info.styles.first.id, script: info.gradingKey, track: track);
           } else {
             final it = items.firstWhere((i) => i.glyph == asked);
             a = await s.grade(
@@ -68,16 +81,36 @@ void main() {
               styleKey: info.styles.first.id,
               profile: StyleProfile.forStyle(info.styles.first.id, info.gradingKey),
               reference: loadRef(asked, ScriptInfo.refSetsForGrading(track)),
-              forReading: true,
+            );
+            await Future<void>.delayed(Duration.zero);
+            held = 0;
+            beat.reset();
+            look = Look(limit: const Duration(milliseconds: int.fromEnvironment('LIMIT', defaultValue: 1000)));
+            a = await s.read(
+              a,
+              look: look,
+              strokes: ink,
+              frame: f,
+              glyph: asked,
+              style: style,
+              confusables: confusablesOf(catalog, it, null),
+              competitors: competitorsOf(catalog, track, it),
+              styleKey: info.styles.first.id,
+              profile: StyleProfile.forStyle(info.styles.first.id, info.gradingKey),
+              reference: loadRef(asked, ScriptInfo.refSetsForGrading(track)),
             );
           }
-          spent += clock.elapsedMilliseconds;
-          slowest = math.max(slowest, clock.elapsedMilliseconds);
+          final ms = look.spent.inMilliseconds;
+          held = math.max(held, beat.elapsedMilliseconds);
+          pulse.cancel();
+          if (!a.legible) (times['$track $kind'] ??= []).add(ms);
+          pieces['$track $kind'] = math.max(pieces['$track $kind'] ?? 0, held);
+          if (a.measures.containsKey('read.over')) over['$track $kind'] = (over['$track $kind'] ?? 0) + 1;
           final n = tally['$kind\t$slip\t${slip == 'right' ? amount : 'all'}'] ??= [0, 0, 0];
           n[0]++;
           if (a.legible) n[1]++;
           if (a.readable) n[2]++;
-          rows.writeln([track, kind, slip, amount, asked, a.legible ? 1 : 0, a.readable ? 1 : 0, 'ms=${clock.elapsedMilliseconds}', for (final e in a.measures.entries) if (e.key.startsWith('read')) '${e.key}=${e.value is double ? (e.value as double).toStringAsFixed(3) : e.value}'].join('\t'));
+          rows.writeln([track, kind, slip, amount, asked, a.legible ? 1 : 0, a.readable ? 1 : 0, 'ms=$ms', 'piece=$held', for (final e in a.measures.entries) if (e.key.startsWith('read')) '${e.key}=${e.value is double ? (e.value as double).toStringAsFixed(3) : e.value}'].join('\t'));
         }
 
         List<GradingStroke>? real(String w, GradingFrame f, int seed) {
@@ -143,7 +176,10 @@ void main() {
           text.writeln('${track.padRight(8)} ${e.key.split('\t').map((c) => c.padRight(16)).join()} n=${'$n'.padRight(4)} strict ${pc(strict)}  read ${pc(read)}');
         }
       }
-      text.writeln('all $spent ms, slowest $slowest ms');
+      for (final MapEntry(key: k, value: v) in times.entries) {
+        v.sort();
+        text.writeln('second look, $k: median ${v[v.length ~/ 2]} ms, 95% ${v[v.length * 95 ~/ 100]}, longest ${v.last}, longest piece ${pieces[k]}, given up ${over[k] ?? 0} of ${v.length}');
+      }
       File(out).writeAsStringSync('$text');
       File('$out.tsv').writeAsStringSync('$rows');
       final svg = StringBuffer('<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="${(drawn.length / 4).ceil() * 130}"><rect width="100%" height="100%" fill="white"/>');

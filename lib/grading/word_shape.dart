@@ -374,6 +374,15 @@ class WordComparison {
     return (extra: extra, missing: missing);
   }
 
+  /// The ink of the stretch around [x] (in the reference), as it was fitted.
+  List<List<P2>> inkAround(double x, double half) {
+    final w = _near(windows, x), out = <List<P2>>[];
+    for (final s in _ink) {
+      _runs(s, (p) => (p.x - w.dx - x).abs() <= half, out.add);
+    }
+    return out;
+  }
+
   /// The model's lines at the ink's size and place (canvas).
   List<List<P2>> get modelOnInk => [
     for (final l in ref.lines) [for (final q in l) _fit.toCanvas(q)],

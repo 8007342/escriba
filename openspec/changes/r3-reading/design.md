@@ -48,25 +48,29 @@ A readable verdict keeps the marks, says only "shape", and names no other word.
 
 `tool/reading/reads_test.dart`, 40 letters and 40 words a script, strict > read, in percent. Latin is written by held-out writers, the other scripts by simulated hands; `tool/reading/ugly.dart` makes it ugly: 0.6 untidy, 1.0 ugly, 1.4 hard to read for a person too. Wrong: another letter in a place, one letter more or fewer than asked, or the end missing.
 
-| | tidy | 0.6 | 1.0 | 1.4 | wrong | end missing |
-|---|---|---|---|---|---|---|
-| Latin letters | 90 > 90 | 95 > 95 | 92 > 95 | 92 > 95 | 3 > 5 | 14 > 19 |
-| Latin words | 82 > 90 | 88 > 90 | 52 > 72 | 58 > 65 | 2 > 4 | 1 > 3 |
-| Cyrillic letters | 98 > 100 | 92 > 100 | 75 > 75 | 48 > 75 | 3 > 3 | 3 > 9 |
-| Cyrillic words | 98 > 98 | 82 > 92 | 32 > 38 | 5 > 20 | 3 > 6 | 0 > 0 |
-| Hebrew letters | 95 > 98 | 90 > 90 | 78 > 80 | 50 > 58 | 12 > 13 | 3 > 9 |
-| Hebrew words | 100 > 100 | 72 > 82 | 35 > 42 | 18 > 20 | 8 > 10 | 6 > 6 |
-| Arabic letters | 100 > 100 | 98 > 100 | 80 > 90 | 65 > 75 | 1 > 1 | 9 > 11 |
-| Arabic words | 100 > 100 | 90 > 92 | 65 > 70 | 52 > 58 | 5 > 6 | 0 > 0 |
-| Hindi letters | 100 > 100 | 98 > 98 | 60 > 72 | 52 > 58 | 11 > 12 | 1 > 2 |
-| Hindi words | 98 > 98 | 80 > 92 | 32 > 40 | 5 > 20 | 11 > 13 | 2 > 2 |
-| Chinese letters | 100 > 100 | 95 > 100 | 75 > 88 | 50 > 70 | 6 > 10 | 4 > 8 |
-| Chinese words | 100 > 100 | 90 > 95 | 48 > 72 | 12 > 48 | 1 > 2 | 2 > 4 |
-| Japanese letters | 100 > 100 | 92 > 98 | 70 > 85 | 48 > 58 | 6 > 7 | 2 > 6 |
-| Japanese words | 98 > 100 | 88 > 92 | 50 > 70 | 12 > 30 | 1 > 2 | 1 > 1 |
-| Korean letters | 98 > 98 | 90 > 95 | 65 > 80 | 38 > 55 | 6 > 9 | 4 > 7 |
-| Korean words | 100 > 100 | 70 > 80 | 22 > 48 | 18 > 25 | 3 > 5 | 0 > 1 |
+| | tidy | 0.6 | 1.0 | 1.4 | wrong | end missing | look: median, 95%, longest ms |
+|---|---|---|---|---|---|---|---|
+| Latin letters | 90 > 90 | 95 > 95 | 92 > 95 | 92 > 95 | 3 > 5 | 14 > 19 | 5, 12, 24 |
+| Latin words | 82 > 90 | 88 > 90 | 52 > 72 | 58 > 65 | 2 > 4 | 1 > 3 | 16, 32, 64 |
+| Cyrillic letters | 98 > 100 | 92 > 100 | 75 > 75 | 48 > 75 | 3 > 3 | 3 > 9 | 2, 26, 37 |
+| Cyrillic words | 98 > 98 | 82 > 95 | 32 > 38 | 5 > 20 | 3 > 7 | 0 > 0 | 30, 326, 983 |
+| Hebrew letters | 95 > 98 | 90 > 90 | 78 > 80 | 50 > 58 | 12 > 13 | 3 > 9 | 5, 30, 49 |
+| Hebrew words | 100 > 100 | 72 > 85 | 35 > 42 | 18 > 20 | 8 > 11 | 6 > 6 | 27, 182, 489 |
+| Arabic letters | 100 > 100 | 98 > 100 | 80 > 90 | 65 > 78 | 1 > 1 | 9 > 11 | 3, 29, 43 |
+| Arabic words | 100 > 100 | 90 > 92 | 65 > 70 | 52 > 58 | 5 > 6 | 0 > 0 | 8, 44, 416 |
+| Hindi letters | 100 > 100 | 98 > 98 | 60 > 72 | 52 > 58 | 11 > 12 | 1 > 2 | 3, 33, 171 |
+| Hindi words | 98 > 98 | 80 > 92 | 32 > 45 | 5 > 18 | 11 > 14 | 2 > 2 | 16, 178, 529 |
+| Chinese letters | 100 > 100 | 95 > 100 | 75 > 88 | 50 > 70 | 6 > 10 | 4 > 8 | 7, 46, 67 |
+| Chinese words | 100 > 100 | 90 > 95 | 48 > 72 | 12 > 48 | 1 > 2 | 2 > 4 | 24, 175, 481 |
+| Japanese letters | 100 > 100 | 92 > 98 | 70 > 85 | 48 > 58 | 6 > 7 | 2 > 6 | 10, 59, 152 |
+| Japanese words | 98 > 100 | 88 > 92 | 50 > 70 | 12 > 30 | 1 > 2 | 1 > 1 | 34, 166, 436 |
+| Korean letters | 98 > 98 | 90 > 95 | 65 > 80 | 38 > 55 | 6 > 9 | 4 > 7 | 10, 51, 92 |
+| Korean words | 100 > 100 | 70 > 80 | 22 > 48 | 18 > 25 | 3 > 5 | 0 > 1 | 30, 152, 470 |
 
 The limits were chosen on other words and half of the Latin writers. Two were then made stricter after seeing this table (the Latin margin from 4.5 to 3.5, Hindi no doubt at all), so those two rows are not a blind test.
 
-Limits: a part missing from a single letter often leaves another good letter or nearly the same one. Hindi words let in the most wrong ones (13%), as they do when strict (11%). The second look comes only after a refusal and took up to 1.4 s here, on a desktop outside the browser.
+Limits: a part missing from a single letter often leaves another good letter or nearly the same one. Hindi words let in the most wrong ones (13%), as they do when strict (11%).
+
+### Time
+
+The second look starts from the plain verdict (`WordGrader.read`, `HandwritingGrader.read`) and reuses what that read of a Latin word. Cheap refusals come first. Of the alphabet only the 8 letters most like the ink in the doubtful place are put into the word, where all were before (up to 1.4 s, now 1.0 s at the very most and given up then). Between pieces a `Look` gives the thread back once 8 ms have passed. The times in the table include the plain grade before the look, on a desktop in a test run with other jobs beside it; the parts that are plain Dart take about as long compiled to JavaScript (node). Drawing the models in a browser, and an iPad, were not measured.

@@ -201,6 +201,31 @@ class LatinWordJudge {
     }
     return v ?? WordVerdict(WordAnswer.wrong, [for (final l in asked) LetterReading(l, const [], right: false, closeness: 0)], cost: double.infinity);
   }
+
+  /// [judge] in pieces, with [rest] between them.
+  Future<WordVerdict?> judgeInPieces(List<List<P2>> strokes, String word, Future<void> Function() rest, {Iterable<String> alphabet = WordConfig.plain}) async {
+    final asked = lettersIn(word);
+    if (asked.isEmpty || !knows(word)) return null;
+    final others = {...asked, for (final l in alphabet) if (_formOf(l) != null) l}.toList();
+    final ink = [for (final s in strokes) if (s.isNotEmpty) s];
+    if (ink.isEmpty) return null;
+    Future<WordVerdict?> read(_Reading r) async {
+      await r.prepare(rest);
+      final v = r.verdict();
+      await rest();
+      return v;
+    }
+
+    final first = _Reading(this, ink, asked, others, cut: false);
+    var v = await read(first);
+    if (v != null && v.answer == WordAnswer.right) return v;
+    final second = _Reading(this, ink, asked, others, cut: true);
+    if (second.pieces.length > first.pieces.length) {
+      final w = await read(second);
+      if (w != null && (v == null || w.answer == WordAnswer.right || w.cost < v.cost)) v = w;
+    }
+    return v ?? WordVerdict(WordAnswer.wrong, [for (final l in asked) LetterReading(l, const [], right: false, closeness: 0)], cost: double.infinity);
+  }
 }
 
 /// One reading of one ink.
@@ -221,6 +246,20 @@ class _Reading {
     }
     order.sort((a, b) => a.$1 != b.$1 ? a.$1.compareTo(b.$1) : a.$2.stroke != b.$2.stroke ? a.$2.stroke - b.$2.stroke : a.$2.from - b.$2.from);
     pieces = [for (final (_, p) in order) p];
+  }
+
+  /// Works out ahead what [verdict] will ask for.
+  Future<void> prepare(Future<void> Function() rest) async {
+    for (var i = 0; i < pieces.length; i++) {
+      for (var j = i + 1; j <= math.min(pieces.length, i + _most); j++) {
+        final g = group(i, j);
+        if (g == null) continue;
+        for (final l in asked.toSet()) {
+          cost(g, l, null);
+        }
+        await rest();
+      }
+    }
   }
 
   final LatinWordJudge judge;
