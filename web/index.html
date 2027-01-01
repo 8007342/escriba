@@ -72,11 +72,13 @@
       thread is busy starting the app.
     */
     #cover.gone { opacity: 0; transition: opacity 140ms linear; }
-    #cover > *, #cover .ink > * { position: absolute; left: 0; top: 0; }
+    #cover > *, #cover .leaf > *, #cover .ink > * { position: absolute; left: 0; top: 0; }
+    #cover .leaf { width: 100%; height: 100%; will-change: transform; }
     #cover .leather, #cover .whole { opacity: 0; }
     #cover.shown .leather, #cover.all .whole { opacity: 1; }
     #cover.fade .leather, #cover.fade .whole { transition: opacity 120ms linear; }
-    #cover .low { background-size: 100% 100%; }
+    /* The colour is there in the very first frame, before the small picture is decoded. */
+    #cover .low { background: #28314A; background-size: 100% 100%; }
     #cover .ink { transform-origin: 0 0; }
     #cover .ink > * { opacity: 0; will-change: opacity; }
     #cover .ink > i { width: 56px; height: 56px; margin: -28px 0 0 -28px; will-change: opacity, transform;
@@ -97,11 +99,13 @@
   -->
   <template id="cover-page"><div id="cover">
     <canvas class="desk"></canvas>
-    <div class="low"></div>
-    <img class="leather" alt="">
-    <canvas class="whole"></canvas>
-    <div class="ink"></div>
-    <div class="glint"><i></i></div>
+    <div class="leaf">
+      <div class="low"></div>
+      <img class="leather" alt="">
+      <canvas class="whole"></canvas>
+      <div class="ink"></div>
+      <div class="glint"><i></i></div>
+    </div>
     <canvas class="coils"></canvas>
     <div class="slip" role="status" hidden></div>
   </div></template>
@@ -133,13 +137,14 @@
     window.__coverStart = function () {
       document.body.appendChild(document.importNode(document.getElementById('cover-page').content, true));
       var box = document.getElementById('cover');
-      var gone = false, isUp = false, shownAt = 0, left = false, kept = {}, rect = null, timers = [];
+      var gone = false, turning = null, isUp = false, shownAt = 0, left = false, kept = {}, rect = null, timers = [];
       function drop() {
         if (gone) return;
         gone = true;
         timers.forEach(clearTimeout);
         box.querySelectorAll('canvas').forEach(function (c) { c.width = c.height = 0; });
         if (box.parentNode) box.parentNode.removeChild(box);
+        if (turning) turning();
       }
       function later(ms, f) { timers.push(setTimeout(f, ms)); }
       try {
@@ -164,6 +169,15 @@
           if (!left) return r;
           if (w < h) return [w - r[2], r[1], w - r[0], r[3], r[4], r[5] ];
           return [w - r[0], r[1], w - clamp(Math.min(w, h) * 0.012, 4, 12), r[3], r[4], r[5] ];
+        }
+        // The same in what the screen leaves free (the status bar, the home
+        // bar), as the app's SafeArea does.
+        function free(w, h) {
+          var p = box.appendChild(document.createElement('div'));
+          p.style.cssText = 'visibility:hidden;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';
+          var c = getComputedStyle(p), v = ['Left', 'Top', 'Right', 'Bottom'].map(function (k) { return parseFloat(c['padding' + k]) || 0; });
+          box.removeChild(p);
+          return coverRect(w - v[0] - v[2], h - v[1] - v[3]).map(function (x, i) { return x + (i === 0 || i === 2 ? v[0] : v[1]); });
         }
         function right(w, h) {
           var short = Math.min(w, h), pad = clamp(short * 0.012, 4, 12);
@@ -334,7 +348,7 @@
           var b = box.getBoundingClientRect(), w = b.width, h = b.height, dpr = window.devicePixelRatio || 1;
           if (!w || !h) return;
           var was = kept[Math.round(w) + 'x' + Math.round(h)];
-          var r = given || (Array.isArray(was) && was.length === 6 && was.every(isFinite) ? was : coverRect(w, h));
+          var r = given || (Array.isArray(was) && was.length === 6 && was.every(isFinite) ? was : free(w, h));
           rect = r;
           var cw = r[2] - r[0], ch = r[3] - r[1], a = off(cw / ch, 976 / 1380) <= off(cw / ch, 620 / 1380) ? 'wide' : 'tall', A = ART[a];
 
@@ -374,6 +388,7 @@
 
           var low = $('.low');
           place(low, r[0], r[1], cw, ch);
+          low.style.borderRadius = cw * 0.026 + 'px';
           low.style.backgroundImage = 'url(' + A.low + ')';
 
           // The engraving keeps its shape where the cover is stretched much.
@@ -716,6 +731,12 @@
 
         // ------------------------------------------------------- the app
 
+        function ready() {
+          clearTimeout(watch);
+          stuck = false;
+          $('.slip').hidden = true;
+          box.style.pointerEvents = 'none';
+        }
         window.__escribaCover = {
           rect: function () { return rect; },
           formula: coverRect,
@@ -739,14 +760,85 @@
           /* The app is ready and makes its last preparations: completes the
              engraving meanwhile. */
           hurry: hurry,
+          /*
+            Instead of finish: turns the cover over the spiral, as
+            cover_opening.dart does on the iPad, but by the compositor. The app
+            has painted the open notebook under this page. In landscape `back`
+            (w by h, RGBA) is its left page, which lies at `at` and comes over
+            on the back of the cover. Calls began when the cover starts to
+            move, and done when it lies and this page is gone.
+          */
+          turn: function (back, w, h, at, began, done) {
+            if (gone || still || !rect || !box.animate) return false;
+            ready();
+            hurry();
+            turning = done;
+            var r = rect, cw = r[2] - r[0], ch = r[3] - r[1], wide = !!at, mirrored = left && !wide;
+            var page = null;
+            var add = function (name, l, t, w, h, css) {
+              var e = document.createElement(name);
+              place(e, l, t, w, h);
+              for (var k in css) e.style[k] = css[k];
+              return e;
+            };
+            var far = function (x) { return 'perspective(2381px) rotateY(' + x + 'deg)'; };
+            var shade = function (from, a, b, c) { return { opacity: 0, background: 'linear-gradient(to ' + from + ', rgba(0,0,0,' + a + '), rgba(0,0,0,' + b + ') 55%, ' + c + ')' }; };
+            var leaf = $('.leaf'), cast = add('div', r[0], r[1], cw, ch, { opacity: 0,
+              background: 'linear-gradient(to ' + (mirrored ? 'left' : 'right') + ', rgba(0,0,0,.32), rgba(0,0,0,.08) 40%, rgba(0,0,0,0))' });
+            leaf.style.transformOrigin = (mirrored ? r[2] : r[0]) + 'px ' + (r[1] + ch / 2) + 'px';
+            var lit = leaf.appendChild(add('div', r[0], r[1], cw, ch, shade(mirrored ? 'left' : 'right', 0.3, 0.1, 'rgba(255,255,255,.14)')));
+            lit.style.borderRadius = cw * 0.026 + 'px';
+            box.insertBefore(cast, leaf);
+            if (wide) {
+              page = box.insertBefore(add('div', at[0], at[1], at[2] - at[0], at[3] - at[1],
+                { transform: far(90), transformOrigin: '100% 50%', borderRadius: '7px 0 0 7px', background: '#FDFBF4', boxShadow: '5px 9px 28px rgba(0,0,0,.4)', willChange: 'transform' }), $('.coils'));
+              if (back) {
+                var c = page.appendChild(add('canvas', 0, 0, 0, 0, { width: '100%', height: '100%', borderRadius: 'inherit', display: 'block' }));
+                c.width = w;
+                c.height = h;
+                c.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(back.buffer, back.byteOffset, w * h * 4), w, h), 0, 0);
+              }
+              var dark = page.appendChild(add('div', 0, 0, 0, 0, shade('left', 0.3, 0.1, 'rgba(255,255,255,.14)')));
+              dark.style.cssText += ';position:absolute;width:100%;height:100%;border-radius:inherit';
+            }
+            setTimeout(function () {
+              if (gone) return;
+              var b = box.getBoundingClientRect(), ms = wide ? 650 : 600, all = ms + 140, N = 26;
+              var f = { leaf: [], page: [], cast: [], lit: [], dark: [] };
+              for (var i = 0; i <= N; i++) {
+                var t = i / N, e = wide ? (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(2 - 2 * t, 3) / 2) : Math.pow(t, 1.75);
+                var deg = e * (wide ? 180 : 90), lift = Math.sin(deg * Math.PI / 180), front = deg < 90, o = t * ms / all;
+                f.leaf.push({ offset: o, transform: far((mirrored ? 1 : -1) * Math.min(90, deg)) });
+                f.lit.push({ offset: o, opacity: front ? lift : 1 });
+                f.page.push({ offset: o, transform: far(180 - Math.max(90, deg)) });
+                f.dark.push({ offset: o, opacity: front ? 1 : lift });
+                f.cast.push({ offset: o, opacity: wide ? lift * (front ? 1 : 0.5) : 1 - lift });
+              }
+              for (var k in f) f[k].push(Object.assign({}, f[k][N], { offset: 1 }));
+              // From here the app's open notebook is seen where nothing of this
+              // page lies: on the left the desk stays until the leaf lies.
+              box.style.background = 'none';
+              var half = 'inset(0 ' + (b.width - r[0]) + 'px 0 0)';
+              if (wide) $('.desk').style.clipPath = half;
+              else {
+                $('.desk').style.display = 'none';
+                $('.coils').style.clipPath = mirrored ? 'inset(0 0 0 ' + r[2] + 'px)' : half;
+              }
+              ease(leaf, f.leaf, all);
+              ease(lit, f.lit, all);
+              ease(cast, f.cast, all);
+              if (page) { ease(page, f.page, all); ease(dark, f.dark, all); }
+              ease(box, [{ offset: 0, opacity: 1 }, { offset: ms / all, opacity: 1 }, { offset: 1, opacity: 0 }], all);
+              began();
+              setTimeout(drop, all + 20);
+            }, inkLeft());
+            return true;
+          },
           /* The app is ready: completes the engraving, goes, then calls done. */
           finish: function (done) {
             var end = function () { drop(); done(); };
             if (gone) return done();
-            clearTimeout(watch);
-            stuck = false;
-            $('.slip').hidden = true;
-            box.style.pointerEvents = 'none';
+            ready();
             if (still) return end();
             hurry();
             // The ink has a short rest when it is done, then the cover goes.
@@ -758,7 +850,7 @@
           }
         };
         layout();
-        var again = function () { if (!gone) layout(); };
+        var again = function () { turning ? drop() : gone || layout(); };
         window.addEventListener('resize', again);
       } catch (e) {
         window.__escribaCover = null;

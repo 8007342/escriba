@@ -29,13 +29,30 @@ class FakePage implements CoverPage {
   /// Null: it never answers.
   final Duration? goes;
   final places = <Rect>[];
-  int finished = 0;
+  int finished = 0, hurried = 0;
 
   @override
   bool leftHanded = false;
 
   @override
   void up(Rect cover, (double, double) coils, Size size, {required bool leftHanded}) => places.add(cover);
+
+  /// Whether it turns its cover itself, as the page does now.
+  @override
+  bool turns = false;
+  final backs = <Rect?>[];
+
+  @override
+  void hurry() => hurried++;
+
+  @override
+  bool turn({CoverBack? back, Rect? at, required void Function() began, required void Function() done}) {
+    if (!turns) return false;
+    backs.add(at);
+    Timer(const Duration(milliseconds: 320), began);
+    Timer(const Duration(milliseconds: 1110), done);
+    return true;
+  }
 
   @override
   Future<void> finish() {
@@ -127,7 +144,7 @@ void main() {
         await start(tester, () => Future.delayed(Duration(milliseconds: ready), mockViewModels));
         expect(phase(tester), CoverPhase.closed);
         final at = await pumpUntil(tester, () => phase(tester) == CoverPhase.turning);
-        expect(at, inInclusiveRange(turns, turns + 60));
+        expect(at, inInclusiveRange(turns, turns + 100));
         await tester.pumpAndSettle();
         expect(phase(tester), CoverPhase.open);
       });
@@ -138,10 +155,66 @@ void main() {
       final page = FakePage();
       await startWith(tester, page, vms: mockViewModels());
       expect(page.places, [ClosedCoverLayout.of(ipadWide).cover]);
-      expect(await pumpUntil(tester, () => phase(tester) == CoverPhase.turning), inInclusiveRange(180, 260));
-      expect(page.finished, 1);
+      expect(await pumpUntil(tester, () => phase(tester) == CoverPhase.turning), inInclusiveRange(180, 320));
+      expect((page.hurried, page.finished), (1, 1));
       await tester.pumpAndSettle();
     });
+
+    testWidgets('the page stays, its ink going on, until the turn is ready and frames come evenly', (tester) async {
+      screen(tester, ipadWide);
+      final page = FakePage();
+      await startWith(tester, page, vms: mockViewModels());
+      await pumpUntil(tester, () => page.hurried == 1);
+      // An older page, and something heavy: frames 80 ms apart.
+      for (var i = 0; i < 8; i++) {
+        await tester.pump(const Duration(milliseconds: 80));
+        expect((phase(tester), page.finished), (CoverPhase.closed, 0));
+      }
+      // At last it opens all the same.
+      for (var ms = 0; page.finished == 0; ms += 80) {
+        expect(ms, lessThan(1000));
+        await tester.pump(const Duration(milliseconds: 80));
+      }
+      await pumpUntil(tester, () => phase(tester) == CoverPhase.open);
+    });
+
+    testWidgets('a late frame delays the turn and jumps over nothing', (tester) async {
+      screen(tester, ipadWide);
+      await start(tester, () async => mockViewModels());
+      await pumpUntil(tester, () => phase(tester) == CoverPhase.turning);
+      for (var i = 0; i < 10; i++) {
+        await tester.pump(const Duration(milliseconds: 300));
+      }
+      expect(phase(tester), CoverPhase.turning);
+      await tester.pumpAndSettle();
+      expect(phase(tester), CoverPhase.open);
+    });
+
+    for (final size in const [ipadWide, ipadTall]) {
+      testWidgets('the page turns its own cover at $size: the notebook lies open under it', (tester) async {
+        screen(tester, size);
+        final page = FakePage()..turns = true;
+        await startWith(tester, page, vms: mockViewModels());
+        // The picture of the left page is made outside the test's clock.
+        for (var i = 0; page.backs.isEmpty && i < 50; i++) {
+          await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 5)));
+          await tester.pump(const Duration(milliseconds: 10));
+        }
+        final l = ClosedCoverLayout.of(size);
+        expect(page.backs, [l.landscape ? l.leftPage : null]);
+        expect(find.byKey(const Key('cover-closed')), findsNothing);
+        expect(find.byKey(const Key('cover-turning')), findsNothing);
+        expect(phase(tester), CoverPhase.closed);
+        expect(await pumpUntil(tester, () => phase(tester) == CoverPhase.turning), inInclusiveRange(300, 340));
+        final turn = l.landscape ? CoverOpening.landscapeTurn : CoverOpening.portraitTurn;
+        expect(
+          await pumpUntil(tester, () => phase(tester) == CoverPhase.open),
+          inInclusiveRange(turn.inMilliseconds - 10, turn.inMilliseconds + 40),
+        );
+        expect(page.finished, 0);
+        await tester.pump(const Duration(seconds: 1));
+      });
+    }
 
     testWidgets('a page that does not answer, a picture that does not come: it opens', (tester) async {
       screen(tester, phone);

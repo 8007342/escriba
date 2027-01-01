@@ -45,6 +45,38 @@ class _Page implements CoverPage {
   }
 
   @override
+  void hurry() {
+    try {
+      _o.callMethod<JSAny?>('hurry'.toJS);
+    } catch (_) {} // An older page: finish() does it.
+  }
+
+  @override
+  bool get turns {
+    try {
+      return _o.has('turn');
+    } catch (_) {
+      return false;
+    }
+  }
+
+  @override
+  bool turn({CoverBack? back, Rect? at, required void Function() began, required void Function() done}) {
+    try {
+      return _o.callMethodVarArgs<JSBoolean>('turn'.toJS, [
+        back?.pixels.toJS,
+        (back?.width ?? 0).toJS,
+        (back?.height ?? 0).toJS,
+        at == null ? null : [for (final v in [at.left, at.top, at.right, at.bottom]) v.toJS].toJS,
+        began.toJS,
+        done.toJS,
+      ]).toDart;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  @override
   Future<void> finish() {
     final gone = Completer<void>();
     void done() {

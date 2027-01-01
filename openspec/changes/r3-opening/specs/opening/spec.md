@@ -23,8 +23,12 @@ After the cover has turned, and in the app's own closed cover once it is drawn, 
 ## ADDED Requirements
 
 ### Requirement: The cover turns smoothly
-What the turn needs SHALL be made before it starts, and it SHALL start only when frames come evenly or 700 ms have passed. A late frame SHALL delay the turn, which SHALL NOT jump over the part that was not shown.
+What the turn needs SHALL be made before it starts. On the web the browser's compositor SHALL turn the cover, so that no work of the app holds it up. Where the app turns it, it SHALL start only when frames come evenly or 700 ms have passed, and a late frame SHALL delay the turn, which SHALL NOT jump over the part that was not shown.
 
-#### Scenario: Something heavy during the turn
+#### Scenario: Something heavy during the turn, on the web
+- **WHEN** the page's main thread is busy while the cover turns
+- **THEN** the cover turns on evenly
+
+#### Scenario: Something heavy during the turn, in the iPad app
 - **WHEN** a frame of the turn comes 300 ms late
 - **THEN** the cover goes on from where it was last seen

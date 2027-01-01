@@ -34,4 +34,21 @@ void main() {
     expect(_Counting.paints, 3);
     expect(tester.getSize(find.byType(RawImage)), const Size(300, 100));
   });
+
+  testWidgets('the same painter at the same size in two places is rasterised once', (tester) async {
+    _Counting.paints = 0;
+    final painter = _Counting(3);
+    Widget both(List<Key> keys) => Directionality(
+      textDirection: TextDirection.ltr,
+      child: Stack(children: [for (final k in keys) SizedBox(key: k, width: 50, height: 50, child: RasterizedPaint(painter: painter))]),
+    );
+    await tester.pumpWidget(both(const [Key('a')]));
+    await tester.pumpWidget(both(const [Key('a'), Key('b')]));
+    expect(_Counting.paints, 1);
+    // The first goes, the second still has its picture; a third takes it over.
+    await tester.pumpWidget(both(const [Key('b')]));
+    await tester.pumpWidget(both(const [Key('c')]));
+    expect(_Counting.paints, 1);
+    expect(tester.takeException(), isNull);
+  });
 }
