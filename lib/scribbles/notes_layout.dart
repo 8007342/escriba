@@ -1,5 +1,6 @@
 /// Scatters the notes over the free paper of a page (`r2-scribbles` D6): at
-/// their own angles and sizes, clear of everything else, in the same places
+/// their own angles and sizes, each in its own hand and ink
+/// (`r3-scribble-flow` D5), clear of everything else, in the same places
 /// for the same seed.
 library;
 
@@ -7,6 +8,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 
+import '../app/script_info.dart' show ScriptFontFamilies;
 import '../notebook_ui/sketch.dart';
 import '../notebook_ui/theme.dart';
 import 'hints.dart';
@@ -26,13 +28,40 @@ class PlacedNote {
   double get size => _look.size;
 }
 
+/// Who wrote a note: a font, its size against Caveat's, and an ink.
+typedef NoteHand = ({String font, double scale, Color ink});
+
+const _hands = [
+  (NotebookFonts.title, 1.0),
+  (NotebookFonts.hand, 0.84),
+  (ScriptFontFamilies.marckScript, 0.98),
+  (ScriptFontFamilies.kleeOne, 0.8),
+];
+const _inks = [
+  Color(0xFF2F4FA8), // blue
+  Color(0xFF1F2E5A), // blue-black
+  Color(0xFF2E7D32), // green
+  Color(0xFF6A3FA0), // purple
+  Color(0xFFB4501A), // burnt orange
+  NotebookPalette.pencil,
+];
+
+/// The hand of the [index]th note on a page: neighbours never share one.
+NoteHand noteHand(int seed, int index) {
+  final r = Mulberry32.stream(seed, 'hands');
+  final hands = r.shuffled(_hands), inks = r.shuffled(_inks);
+  final (font, scale) = hands[index % hands.length];
+  return (font: font, scale: scale, ink: inks[index % inks.length]);
+}
+
 /// A note measured: [struck] is the piece of its text to cross out.
 class _Look {
-  _Look(this.text, this.size, this.struck);
+  _Look(this.text, this.size, this.struck, this.ink);
 
   final TextPainter text;
   final double size;
   final (int, int)? struck;
+  final Color ink;
 }
 
 /// Each side keeps its own direction.
@@ -40,23 +69,24 @@ String _own(String t) => '\u2068$t\u2069';
 
 /// [n] in the size [px]; [broken]: the meaning on a line of its own; [wide]:
 /// the longest line.
-_Look _measure(ScribbleNote n, double px, {bool broken = false, double wide = double.infinity}) {
-  final pencil = TextStyle(
-    fontFamily: NotebookFonts.title,
+_Look _measure(ScribbleNote n, double size, NoteHand hand, {bool broken = false, double wide = double.infinity}) {
+  final px = size * hand.scale;
+  final pen = TextStyle(
+    fontFamily: hand.font,
     fontFamilyFallback: NotebookFonts.fallback,
-    fontWeight: FontWeight.w700,
+    fontWeight: hand.font == NotebookFonts.title ? FontWeight.w700 : FontWeight.w400,
     fontSize: px,
-    height: 1.08,
-    color: NotebookPalette.pencil,
+    height: hand.font == NotebookFonts.title ? 1.08 : 1.22,
+    color: hand.ink,
   );
   final wrong = n.wrong == null ? '' : _own(n.wrong!);
   final meaning = n.meaning == null ? '' : '${broken ? '\n' : ' '}= ${n.meaning}';
   return _Look(
     TextPainter(
       text: TextSpan(
-        style: pencil,
+        style: pen,
         children: [
-          if (wrong.isNotEmpty) TextSpan(text: '$wrong  ', style: TextStyle(color: NotebookPalette.pencil.withValues(alpha: 0.85))),
+          if (wrong.isNotEmpty) TextSpan(text: '$wrong  ', style: TextStyle(color: hand.ink.withValues(alpha: 0.8))),
           TextSpan(text: '${_own(n.text)}$meaning'),
         ],
       ),
@@ -65,12 +95,14 @@ _Look _measure(ScribbleNote n, double px, {bool broken = false, double wide = do
     )..layout(maxWidth: wide),
     px,
     wrong.isEmpty ? null : (1, wrong.length - 1),
+    hand.ink,
   );
 }
 
 /// Places [notes] on [area], written about [size] large, clear of [taken].
 /// The [doodles] there may make way: those in `gone` must be left out. A note
-/// without a place is left out too.
+/// without a place is left out too. [first]: how many notes the page has
+/// already, so that the hands go on from there.
 ({List<PlacedNote> notes, Set<SpecPart> gone}) placeNotes(
   List<ScribbleNote> notes, {
   required Rect area,
@@ -78,18 +110,20 @@ _Look _measure(ScribbleNote n, double px, {bool broken = false, double wide = do
   required int seed,
   List<Turned> taken = const [],
   List<SpecPart> doodles = const [],
+  int first = 0,
 }) {
   final placed = <PlacedNote>[], gone = <SpecPart>{};
   // The long ones need the largest places; what they are worth is their order.
   bool long(ScribbleNote n) => n.kind.index >= NoteKind.related.index;
-  for (final n in [...notes.where(long), ...notes.where((n) => !long(n))]) {
+  for (final (i, n) in [...notes.where(long), ...notes.where((n) => !long(n))].indexed) {
+    final hand = noteHand(seed, first + i);
     final r = Mulberry32.stream(seed, 'note.${n.kind.name}.${n.text}');
     final looks = [
       for (final f in [r.between(0.95, 1.22), 0.92, 0.8])
         for (final w in long(n) ? r.shuffled(const [0.42, 0.55, 0.7, 0.9]) : const [1.0, 0.0])
           long(n)
-              ? _measure(n, size * f * 0.94, broken: true, wide: area.width * w)
-              : _measure(n, size * f, broken: w == 0),
+              ? _measure(n, size * f * 0.94, hand, broken: true, wide: area.width * w)
+              : _measure(n, size * f, hand, broken: w == 0),
     ];
     PlacedNote? got;
     for (final asIs in const [true, false]) {
@@ -151,38 +185,39 @@ Turned? _place(_Look look, Rect area, List<Turned> fixed, Mulberry32 r, {require
   return best;
 }
 
-class NotesPainter extends CustomPainter {
-  const NotesPainter(this.notes);
+/// One note, its place being [origin] on the canvas.
+class NotePainter extends CustomPainter {
+  const NotePainter(this.note, this.origin);
 
-  final List<PlacedNote> notes;
+  final PlacedNote note;
+  final Offset origin;
 
   @override
   void paint(Canvas canvas, Size size) {
-    for (final p in notes) {
-      final t = p._look.text, u = p.size, hand = Hand(p.seed);
-      canvas
-        ..save()
-        ..translate(p.place.center.dx, p.place.center.dy)
-        ..rotate(p.place.angle)
-        ..translate(-t.width / 2, -t.height / 2);
-      t.paint(canvas, Offset.zero);
-      final r = Offset.zero & t.size;
-      if (p._look.struck case (final a, final b)) {
-        for (final q in t.getBoxesForSelection(TextSelection(baseOffset: a, extentOffset: b))) {
-          final w = q.toRect().deflate(u * 0.04);
-          canvas.drawPath(hand.strike(Rect.fromLTRB(w.left, w.top + w.height * 0.16, w.right, w.bottom + w.height * 0.16)), penPaint(NotebookPalette.redPen, width: math.max(1.5, u * 0.085)));
-        }
-      } else if (p.note.kind == NoteKind.gloss) {
-        canvas.drawPath(_ring(Rect.fromLTRB(r.left - u * 0.5, r.top - u * 0.34, r.right + u * 0.5, r.bottom + u * 0.34)), penPaint(NotebookPalette.pencil.withValues(alpha: 0.6), width: 1.3));
-      } else if (p.note.kind == NoteKind.word && p.seed % 3 == 0) {
-        canvas.drawPath(hand.underline(r.translate(0, -u * 0.12), amp: 1.1), penPaint(NotebookPalette.pencil.withValues(alpha: 0.6), width: 1.2));
+    final p = note, t = p._look.text, u = p.size, hand = Hand(p.seed), faint = p._look.ink.withValues(alpha: 0.6);
+    final at = p.place.center - origin;
+    canvas
+      ..save()
+      ..translate(at.dx, at.dy)
+      ..rotate(p.place.angle)
+      ..translate(-t.width / 2, -t.height / 2);
+    t.paint(canvas, Offset.zero);
+    final r = Offset.zero & t.size;
+    if (p._look.struck case (final a, final b)) {
+      for (final q in t.getBoxesForSelection(TextSelection(baseOffset: a, extentOffset: b))) {
+        final w = q.toRect().deflate(u * 0.04);
+        canvas.drawPath(hand.strike(Rect.fromLTRB(w.left, w.top + w.height * 0.16, w.right, w.bottom + w.height * 0.16)), penPaint(NotebookPalette.redPen, width: math.max(1.5, u * 0.085)));
       }
-      canvas.restore();
+    } else if (p.note.kind == NoteKind.gloss) {
+      canvas.drawPath(_ring(Rect.fromLTRB(r.left - u * 0.5, r.top - u * 0.34, r.right + u * 0.5, r.bottom + u * 0.34)), penPaint(faint, width: 1.3));
+    } else if (p.note.kind == NoteKind.word && p.seed % 3 == 0) {
+      canvas.drawPath(hand.underline(r.translate(0, -u * 0.12), amp: 1.1), penPaint(faint, width: 1.2));
     }
+    canvas.restore();
   }
 
   @override
-  bool shouldRepaint(NotesPainter old) => !identical(old.notes, notes);
+  bool shouldRepaint(NotePainter old) => !identical(old.note, note) || old.origin != origin;
 }
 
 /// Round a few lines of text in one stroke: flatter than a circle, which

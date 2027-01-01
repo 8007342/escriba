@@ -19,7 +19,7 @@ import '../app/app_helpers.dart';
 import '../learning/helpers.dart' show baseline;
 import 'scribble_helpers.dart';
 
-typedef Run = ({int lastLetter, int firstWord, int several, int whole, int letters});
+typedef Run = ({double length, int lastLetter, int firstWord, int several, int whole, int letters});
 
 void main() {
   late SessionPlanner Function(ScriptProficiency p) planner;
@@ -41,16 +41,19 @@ void main() {
   Run run({required double able, required double grows, required SelfReport says, required int seed}) {
     final r = math.Random(seed), p = planner(ScriptProficiency.fromReport(track, says));
     final byKey = {for (final i in p.groupsOf(track).expand((g) => g)) i.stateKey: i};
-    var read = 0;
+    var read = 0, singles = 0;
     ScribbleLevel level() => ScribbleLevel(
       p.proficiency[track]!,
       sentences: read >= ScribbleConfig.readBefore,
+      singles: singles,
+      words: read,
       letterDifficulty: (s) => switch (byKey[scribbleItemKey(s, track, byKey.containsKey)]) {
         final i? => p.difficultyOf(i),
         _ => 0,
       },
     );
     final deck = ScribbleDeck(languages: {'es': sentences}, ticked: {}, level: (_) => level(), newSeed: seed);
+    final first = <int>[];
     var lastLetter = 0, firstWord = 0, several = 0, whole = 0, letters = 0;
     for (var n = 1; n <= 300; n++) {
       final s = deck.next(DateTime(2026))!, l = level();
@@ -60,20 +63,21 @@ void main() {
       } else if (firstWord == 0) {
         firstWord = n;
       }
+      if (!s.isLetter && first.length < 10) first.add(answerLength(s));
       if (several == 0 && s.task == ScribbleTask.words) several = n;
       if (whole == 0 && s.isWhole) whole = n;
-      final b = l.difficultyOf(s), knows = r.nextDouble() < Elo.sigmoid(able - b);
+      final b = l.difficultyOf(s), ahead = l.isAhead(s), knows = r.nextDouble() < Elo.sigmoid(able - b);
       final credit = creditFor(Assistance.recall, knows ? HintStep.blank : HintStep.full, known: false);
       // One in twenty is not read, right or not.
       if (r.nextDouble() < 0.05) {
-        if (!s.isWhole) p.wroteOutside(track, b: b, word: !s.isLetter, legible: false, level: credit.level);
+        if (!s.isWhole && !ahead) p.wroteOutside(track, b: b, word: !s.isLetter, legible: false, level: credit.level);
       } else {
-        if (!s.isLetter) read++;
-        p.wroteOutside(track, b: b, word: !s.isLetter, legible: true, level: credit.level);
+        s.isLetter ? singles += ScribbleConfig.pointsFor(unaided: knows) : read++;
+        if (knows || !ahead) p.wroteOutside(track, b: b, word: !s.isLetter, legible: true, level: credit.level);
       }
       able += grows;
     }
-    return (lastLetter: lastLetter, firstWord: firstWord, several: several == 0 ? 999 : several, whole: whole == 0 ? 999 : whole, letters: letters);
+    return (length: first.fold(0, (a, b) => a + b) / first.length, lastLetter: lastLetter, firstWord: firstWord, several: several == 0 ? 999 : several, whole: whole == 0 ? 999 : whole, letters: letters);
   }
 
   int median(Iterable<int> l) => (l.toList()..sort())[l.length ~/ 2];
@@ -88,6 +92,7 @@ void main() {
     ]) {
       final all = [for (var seed = 1; seed <= 40; seed++) run(able: able, grows: grows, says: says, seed: seed)];
       final m = out[name] = (
+        length: all.fold(0.0, (a, x) => a + x.length) / all.length,
         lastLetter: median(all.map((x) => x.lastLetter)),
         firstWord: median(all.map((x) => x.firstWord)),
         several: median(all.map((x) => x.several)),
@@ -95,14 +100,16 @@ void main() {
         letters: median(all.map((x) => x.letters)),
       );
       // ignore: avoid_print
-      print('$name: first word at ${m.firstWord}, last single letter at ${m.lastLetter} (${m.letters} in all), several words from ${m.several}, a sentence from ${m.whole}, of 300 (999: never)');
+      print('$name: first word at ${m.firstWord}, last single letter at ${m.lastLetter} (${m.letters} in all), several words from ${m.several}, a sentence from ${m.whole}, of 300 (999: never); the first ten words have ${m.length.toStringAsFixed(1)} letters');
     }
-    expect(out['strong, new to the app']!.lastLetter, lessThanOrEqualTo(20));
-    expect(out['strong, knows the letters']!.lastLetter, lessThanOrEqualTo(6));
-    expect(out['average']!.lastLetter, greaterThan(out['strong, new to the app']!.lastLetter));
-    expect(out['new']!.letters, greaterThan(100));
+    for (final m in out.values) {
+      // Two or three characters, seldom one more for a slip of the reader.
+      expect(m.lastLetter, lessThanOrEqualTo(6));
+      expect(m.firstWord, lessThanOrEqualTo(4));
+    }
+    // Short words for who is new; sentences still wait for the estimate.
+    expect(out['new']!.length, lessThan(4.5));
     expect(out['strong, new to the app']!.whole, lessThanOrEqualTo(60));
     expect(out['average']!.whole, greaterThan(out['strong, new to the app']!.whole));
-    expect(out.values.map((m) => m.firstWord), everyElement(lessThanOrEqualTo(8)));
   });
 }

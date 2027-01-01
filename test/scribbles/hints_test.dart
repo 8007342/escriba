@@ -35,12 +35,12 @@ void main() {
       var mistakes = 0, all = 0;
       for (final s in loadShippedSentences(lang)) {
         expect(notesFor(s, ScribbleHints.off, ['en', 'fr']), isEmpty);
-        final few = notesFor(s, ScribbleHints.few, ['en', 'fr'], seed: 5);
+        final few = notesFor(s, ScribbleHints.low, ['en', 'fr'], seed: 5);
         expect(few.length, lessThanOrEqualTo(3));
         expect(few.every((n) => n.kind == NoteKind.word || n.kind == NoteKind.mistake), isTrue);
         all++;
         if (few.any((n) => n.kind == NoteKind.mistake)) mistakes++;
-        final lots = notesFor(s, ScribbleHints.lots, ['en', 'fr'], seed: 5).map((n) => n.kind);
+        final lots = notesFor(s, ScribbleHints.full, ['en', 'fr'], seed: 5).map((n) => n.kind);
         expect(lots, contains(NoteKind.gloss), reason: s.id);
         expect(lots.length, greaterThanOrEqualTo(few.length));
       }
@@ -48,7 +48,7 @@ void main() {
       expect(mistakes / all, greaterThan(lang == 'ko' ? 0.25 : 0.5), reason: lang);
     }
     final en = loadShippedSentences('en').firstWhere((s) => s.words.any((w) => w.text == 'friend'), orElse: () => loadShippedSentences('en').first);
-    expect(notesFor(en, ScribbleHints.few, ['en']).every((n) => n.meaning == null), isTrue);
+    expect(notesFor(en, ScribbleHints.low, ['en']).every((n) => n.meaning == null), isTrue);
   });
 
   test('no note shows the answer, at no level', () {
@@ -79,7 +79,7 @@ void main() {
       final all = [for (final s in loadShippedSentences(lang)) if (s.reading != null) s];
       var shown = 0;
       for (final s in all) {
-        final n = notesFor(s, ScribbleHints.lots, ['en']).where((n) => n.kind == NoteKind.reading).firstOrNull;
+        final n = notesFor(s, ScribbleHints.full, ['en']).where((n) => n.kind == NoteKind.reading).firstOrNull;
         if (n == null) continue;
         shown++;
         expect(n.text, contains('___'), reason: s.id);
@@ -103,7 +103,7 @@ void main() {
           final base = testPage(name);
           final page = ScribblePage(base.size, margin: base.margin, leastBox: base.leastBox, rail: base.rail, keepOut: base.keepOut, spare: 0.12);
           final spec = compose(s, library, page, i);
-          final notes = notesFor(s, ScribbleHints.few, ['en', 'fr'], seed: i);
+          final notes = notesFor(s, ScribbleHints.low, ['en', 'fr'], seed: i);
           final area = Rect.fromLTRB(page.margin, 0, page.size.width - 6, page.size.height - 6);
           final taken = [spec.reading, ?spec.rail, for (final p in spec.parts) if (p is! SpecDrawing || !p.adornment) p.place];
           final doodles = [for (final d in spec.drawings) if (d.adornment) d];

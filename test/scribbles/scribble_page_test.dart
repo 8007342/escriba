@@ -457,9 +457,9 @@ void main() {
 
     final ticks = s.profile.interests;
     await tap('quick-next-scribble-off');
-    await tap('quick-scribble-hints-lots');
+    await tap('quick-scribble-hints-full');
     await tap('quick-topic-business');
-    expect((c.nextScribble, c.hints, c.topic), (NextScribble.off, ScribbleHints.lots, 'business'));
+    expect((c.nextScribble, c.hints, c.topic), (NextScribble.off, ScribbleHints.full, 'business'));
     expect(s.profile.interests, ticks);
     // The open one is kept; the next is about it.
     await tester.tap(find.byKey(const Key('tab-practice-now')));

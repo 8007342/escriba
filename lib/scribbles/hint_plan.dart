@@ -1,0 +1,156 @@
+/// Where every hint of a page will lie, settled when the page is laid out
+/// (`r3-scribble-flow` D4): the icons, the Low notes and what Full adds. What
+/// is not shown yet has its paper already, so nothing moves when it comes.
+library;
+
+import 'dart:math' as math;
+
+import 'package:flutter/widgets.dart';
+
+import 'hint_icons.dart';
+import 'hints.dart';
+import 'mulberry.dart';
+import 'notes_layout.dart';
+import 'spec.dart';
+
+/// What one page is to hold of a scribble's hints.
+class HintShare {
+  const HintShare({this.low = const [], this.more = const [], this.icons = const []});
+
+  final List<ScribbleNote> low, more;
+
+  /// Each drawing, and whether it leads to Full.
+  final List<(HintDoodle, bool)> icons;
+
+  /// Everything on one page, or on the written one and the left one beside it.
+  static ({HintShare written, HintShare? left}) split(({List<ScribbleNote> low, List<ScribbleNote> more}) notes, int seed, {required bool single}) {
+    final r = Mulberry32.stream(seed, 'hint share');
+    final [a, b, full] = doodlesFor(seed);
+    final two = r.chance(0.5), fullLeft = r.chance(0.4);
+    // Only mistakes and words are short enough to stand beside the sentence.
+    final hasMore = notes.more.isNotEmpty;
+    if (single) {
+      return (
+        written: HintShare(low: notes.low, more: notes.more, icons: [(a, false), if (two) (b, false), if (hasMore) (full, true)]),
+        left: null,
+      );
+    }
+    final beside = {?notes.low.where((n) => n.kind == NoteKind.mistake).firstOrNull ?? notes.low.firstOrNull};
+    final besideMore = {?notes.more.where((n) => n.kind == NoteKind.word).firstOrNull};
+    return (
+      written: HintShare(
+        low: [...beside],
+        more: [...besideMore],
+        icons: [(a, false), if (hasMore && !fullLeft) (full, true)],
+      ),
+      left: HintShare(
+        low: [for (final n in notes.low) if (!beside.contains(n)) n],
+        more: [for (final n in notes.more) if (!besideMore.contains(n)) n],
+        icons: [if (two) (b, false), if (hasMore && fullLeft) (full, true)],
+      ),
+    );
+  }
+}
+
+class HintPlan {
+  const HintPlan({this.icons = const [], this.low = const [], this.more = const [], this.gone = const {}});
+
+  final List<PlacedIcon> icons;
+  final List<PlacedNote> low, more;
+
+  /// The doodles that had to make way.
+  final Set<SpecPart> gone;
+
+  /// All the paper that is spoken for, shown or not, with some air round the
+  /// icons: no doodle may lie there.
+  List<Turned> get taken => [
+    for (final i in icons) i.place.grow(10),
+    for (final n in [...low, ...more]) n.place,
+  ];
+
+  /// Places [share] on [area]. [taken]: what nothing may touch. [doodles] may
+  /// make way. [margin]: paper beside [area] where an icon may go when there
+  /// is no other.
+  static HintPlan make(
+    HintShare share, {
+    required Rect area,
+    required double size,
+    required double icon,
+    required int seed,
+    List<Turned> taken = const [],
+    List<SpecPart> doodles = const [],
+    Rect? margin,
+  }) {
+    final gone = <SpecPart>{}, fixed = [...taken], icons = <PlacedIcon>[];
+    List<SpecPart> left() => [for (final d in doodles) if (!gone.contains(d)) d];
+    for (final (i, (doodle, toFull)) in share.icons.indexed) {
+      final r = Mulberry32.stream(seed, 'icon $i');
+      final place = _iconPlace(r, icon, area, fixed, [for (final d in left()) d.place], margin, [for (final x in icons) x.place]);
+      if (place == null) continue;
+      icons.add(PlacedIcon(doodle, place, r.nextInt32(), toFull: toFull));
+      gone.addAll(left().where((d) => d.place.hits(place)));
+      fixed.add(place.grow(4));
+    }
+    var written = 0;
+    List<PlacedNote> put(List<ScribbleNote> notes) {
+      if (notes.isEmpty || area.width < 80 || area.height < size) return const [];
+      final got = placeNotes(notes, area: area, size: size, seed: seed, taken: fixed, doodles: left(), first: written);
+      gone.addAll(got.gone);
+      fixed.addAll([for (final n in got.notes) n.place]);
+      written += notes.length;
+      return got.notes;
+    }
+
+    // The translation needs the largest place, so it is the first to get one.
+    bool gloss(ScribbleNote n) => n.kind == NoteKind.gloss;
+    final whole = put(share.more.where(gloss).toList()), low = put(share.low);
+    return HintPlan(icons: icons, low: low, more: [...whole, ...put([for (final n in share.more) if (!gloss(n)) n])], gone: gone);
+  }
+
+  /// Anywhere on free paper, rather where there is air and far from [others];
+  /// then where a doodle lies; then in the margin.
+  static Turned? _iconPlace(Mulberry32 r, double side, Rect area, List<Turned> fixed, List<Turned> doodles, Rect? margin, List<Turned> others) {
+    Turned? find(Rect on, double side, List<Turned> taken) {
+      if (on.width < side || on.height < side) return null;
+      Turned? best;
+      var top = 0.0;
+      // Every part of the page is tried: a grid, shaken a little.
+      final nx = math.max(1, (on.width - side) / (side * 0.3)).ceil(), ny = math.max(1, (on.height - side) / (side * 0.3)).ceil();
+      for (var i = 0; i <= nx; i++) {
+        for (var j = 0; j <= ny; j++) {
+          final p = Turned(
+            Offset(
+              on.left + side / 2 + (on.width - side) * ((i + r.between(-0.5, 0.5)) / nx).clamp(0.0, 1.0),
+              on.top + side / 2 + (on.height - side) * ((j + r.between(-0.5, 0.5)) / ny).clamp(0.0, 1.0),
+            ),
+            Size.square(side),
+          );
+          if (taken.any(p.hits)) continue;
+          // Much air is no better than some: the places stay random.
+          var air = side * 0.35;
+          for (final t in taken) {
+            final b = t.bounds, q = p.bounds;
+            air = math.min(
+              air,
+              math.max(math.max(b.left - q.right, q.left - b.right), math.max(b.top - q.bottom, q.top - b.bottom)),
+            );
+          }
+          var score = (math.max(0, air) + side * 0.2) * r.between(0.3, 1);
+          for (final o in others) {
+            score *= ((o.center - p.center).distance / (on.longestSide * 0.4)).clamp(0.1, 1.0);
+          }
+          if (score > top) {
+            top = score;
+            best = p;
+          }
+        }
+      }
+      return best;
+    }
+
+    return find(area, side, [...fixed, ...doodles]) ??
+        find(area, kHintTap, [...fixed, ...doodles]) ??
+        find(area, kHintTap, fixed) ??
+        (margin == null ? null : find(margin, math.min(kHintTap, margin.width), fixed));
+  }
+}

@@ -37,7 +37,7 @@ void main() {
     Size size, {
     required String track,
     required String id,
-    ScribbleHints hints = ScribbleHints.few,
+    ScribbleHints hints = ScribbleHints.low,
     int seed = 1,
     ScribbleTask from = ScribbleTask.letter,
     bool left = false,
@@ -105,9 +105,9 @@ void main() {
 
   const shots = String.fromEnvironment('IDS');
   if (shots.isNotEmpty) {
-    // Any sentences: --dart-define=IDS=track:id,track:id, and HINTS=lots,
+    // Any sentences: --dart-define=IDS=track:id,track:id, and HINTS=full,
     // FROM=words, THEN=spoken, SEED=3
-    final hints = ScribbleHints.values.byName(const String.fromEnvironment('HINTS', defaultValue: 'few'));
+    final hints = ScribbleHints.values.byName(const String.fromEnvironment('HINTS', defaultValue: 'off'));
     final from = ScribbleTask.values.byName(const String.fromEnvironment('FROM', defaultValue: 'letter'));
     final then = Then.values.byName(const String.fromEnvironment('THEN', defaultValue: 'nothing'));
     const seed = int.fromEnvironment('SEED', defaultValue: 1);
@@ -120,13 +120,13 @@ void main() {
     return;
   }
   const es = 'latn-es', en = 'latn-en', ar = 'arab', he = 'hebr', ja = 'jpan';
-  testWidgets('landscape', (t) => shot(t, 'landscape', ipad, track: es, id: 'es.holidays.8', hints: ScribbleHints.lots));
-  testWidgets('portrait', (t) => shot(t, 'portrait', portrait, track: es, id: 'es.weather.6', hints: ScribbleHints.lots, seed: 4));
-  testWidgets('phone', (t) => shot(t, 'phone', phone, track: es, id: 'es.numbers_math.2', hints: ScribbleHints.lots));
+  testWidgets('landscape', (t) => shot(t, 'landscape', ipad, track: es, id: 'es.holidays.8', hints: ScribbleHints.full));
+  testWidgets('portrait', (t) => shot(t, 'portrait', portrait, track: es, id: 'es.weather.6', hints: ScribbleHints.full, seed: 4));
+  testWidgets('phone', (t) => shot(t, 'phone', phone, track: es, id: 'es.numbers_math.2', hints: ScribbleHints.full));
   testWidgets('left hand', (t) => shot(t, 'landscape-left-hand', ipad, track: en, id: 'en.gardening.1', left: true, then: Then.right));
   testWidgets('arabic', (t) => shot(t, 'landscape-arabic', ipad, track: ar, id: 'ar.travel_places.15'));
   testWidgets('hebrew', (t) => shot(t, 'phone-hebrew', phone, track: he, id: 'he.clothing.2'));
-  testWidgets('japanese', (t) => shot(t, 'portrait-japanese', portrait, track: ja, id: 'ja.sports.4', hints: ScribbleHints.lots));
+  testWidgets('japanese', (t) => shot(t, 'portrait-japanese', portrait, track: ja, id: 'ja.sports.4', hints: ScribbleHints.full));
   testWidgets('korean', (t) => shot(t, 'landscape-korean', ipad, track: 'hang', id: 'ko.countries.6'));
   testWidgets('korean upright', (t) => shot(t, 'portrait-korean', portrait, track: 'hang', id: 'ko.travel_places.19'));
   testWidgets('korean on a phone', (t) => shot(t, 'phone-korean', phone, track: 'hang', id: 'ko.food.19'));
