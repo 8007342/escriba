@@ -10,5 +10,5 @@ Measured (design, D1): on a second start with a processor four times slower, 103
 
 - The ink on the web cover is played by the browser's compositor alone, by its own clock and in the rhythm of a hand. Nothing the app does while loading can slow it.
 - Ready early: the pen hurries along the rest of its way. Late: a light passes over the pressed lines now and then.
-- The app makes everything the turn needs under the closed cover, and turns it only when its frames come evenly. A late frame delays the turn and is not jumped over.
+- On the web the compositor turns the cover too. On the iPad the app makes everything the turn needs first, and turns it only when its frames come evenly. A late frame delays the turn and is not jumped over.
 - Less work at the start: the wood of the desk is painted once and not twice.

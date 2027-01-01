@@ -1,8 +1,10 @@
 import 'dart:async';
 import 'dart:math' as math;
+import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter/rendering.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../notebook_ui/theme.dart';
@@ -46,6 +48,15 @@ class CoverOpening extends StatefulWidget {
   static const landscapeTurn = Duration(milliseconds: 900);
   static const portraitTurn = Duration(milliseconds: 600);
 
+  /// The turn starts when three frames came no later than [even] apart, or
+  /// after [settle] all the same.
+  static const even = Duration(milliseconds: 25);
+  static const settle = Duration(milliseconds: 700);
+
+  /// A late frame moves the turn on by this much at most: it is delayed, and
+  /// nothing of it is jumped over.
+  static const longestStep = Duration(milliseconds: 34);
+
   /// The tabs slide out at the end of the turn, for this long.
   static const tabs = Duration(milliseconds: 250);
 
@@ -59,7 +70,7 @@ class CoverOpening extends StatefulWidget {
 
 enum CoverPhase { closed, turning, open }
 
-class CoverOpeningState extends State<CoverOpening> with SingleTickerProviderStateMixin {
+class CoverOpeningState extends State<CoverOpening> with TickerProviderStateMixin {
   CoverPhase get phase => _phase;
   CoverPhase _phase = CoverPhase.closed;
 
@@ -75,9 +86,21 @@ class CoverOpeningState extends State<CoverOpening> with SingleTickerProviderSta
 
   final _app = GlobalKey();
 
-  /// The open notebook, for the back of the cover (landscape).
+  /// The app, built anew only when the one above this does so: not for each
+  /// step of the opening.
+  Widget? _notebook;
+
+  /// The left page, for the back of the cover (landscape).
   ui.Image? _picture;
-  double _pictureScale = 1;
+
+  /// The turning cover is there; at the start of the turn it looks as the
+  /// closed one does.
+  bool _set = false;
+
+  /// The web page turns its cover, and this one's is no longer drawn.
+  bool _byPage = false;
+  Timer? _tabsTimer;
+  Ticker? _clock;
 
   final _seen = Completer<void>();
   Timer? _seenTimer, _slowTimer;
@@ -100,6 +123,7 @@ class CoverOpeningState extends State<CoverOpening> with SingleTickerProviderSta
   @override
   void didUpdateWidget(CoverOpening oldWidget) {
     super.didUpdateWidget(oldWidget);
+    _notebook = null;
     if (oldWidget.error != null && widget.error == null) {
       _slow = false;
       _waitSlow();
@@ -111,6 +135,8 @@ class CoverOpeningState extends State<CoverOpening> with SingleTickerProviderSta
   void dispose() {
     _seenTimer?.cancel();
     _slowTimer?.cancel();
+    _tabsTimer?.cancel();
+    _clock?.dispose();
     _turn.dispose();
     _picture?.dispose();
     super.dispose();
@@ -183,28 +209,116 @@ class CoverOpeningState extends State<CoverOpening> with SingleTickerProviderSta
       await WidgetsBinding.instance.endOfFrame;
       return _pageGoes();
     }
-    await (_page == null ? _seen.future : _pageGoes());
-    if (!mounted) return;
-    final landscape = _layout().landscape;
+    _page?.hurry();
+    final l = _layout();
     _turnSize = MediaQuery.sizeOf(context);
-    if (landscape) _takePicture();
-    _turn.duration = landscape ? CoverOpening.landscapeTurn : CoverOpening.portraitTurn;
+    _turn.duration = l.landscape ? CoverOpening.landscapeTurn : CoverOpening.portraitTurn;
     _tabsFrom = 1 - CoverOpening.tabs.inMilliseconds / _turn.duration!.inMilliseconds;
+    if (await _pageTurns(l) || !mounted) return;
+    if (l.landscape) _takePicture(l);
+    setState(() => _set = true);
+    await WidgetsBinding.instance.endOfFrame;
+    await _evenFrames();
+    await (_page == null ? _seen.future : _pageGoes());
+    if (!mounted || _phase == CoverPhase.open) return;
     setState(() => _phase = CoverPhase.turning);
-    unawaited(_turn.forward());
+    _go();
   }
 
-  void _takePicture() {
+  /// On the web the browser's compositor turns the page's own cover. This one
+  /// only lays the open notebook under it, and brings out the tabs. False if
+  /// the page is an older one that does not know how.
+  Future<bool> _pageTurns(ClosedCoverLayout l) async {
+    final page = _page;
+    if (page == null || !page.turns) return false;
+    final back = l.landscape ? await _bytes(l) : null;
+    if (!mounted) return true;
+    setState(() => _set = _byPage = true);
+    for (var i = 0; i < 2; i++) {
+      await WidgetsBinding.instance.endOfFrame;
+    }
+    if (!mounted) return true;
+    final began = Completer<void>();
+    final can = page.turn(
+      back: back,
+      at: l.landscape ? l.leftPage : null,
+      began: () => began.isCompleted ? null : began.complete(),
+      done: () {
+        _pageGone = true;
+        if (!began.isCompleted) began.complete();
+      },
+    );
+    if (!can) {
+      setState(() => _byPage = false);
+      return false;
+    }
+    await began.future.timeout(const Duration(seconds: 3));
+    if (!mounted) return true;
+    _phase = CoverPhase.turning;
+    _tabsTimer = Timer(_turn.duration! * _tabsFrom, () {
+      if (!mounted || _phase == CoverPhase.open) return;
+      _turn.value = _tabsFrom;
+      _go();
+    });
+    return true;
+  }
+
+  /// The left page for the page's cover. It moves, and then the real one is
+  /// seen: it need not be as sharp as the screen.
+  Future<CoverBack?> _bytes(ClosedCoverLayout l) async {
+    _takePicture(l, sharp: 1.5);
+    final image = _picture;
+    _picture = null;
+    if (image == null) return null;
+    try {
+      final b = await image.toByteData();
+      return b == null ? null : (pixels: Uint8List.sublistView(b), width: image.width, height: image.height);
+    } catch (_) {
+      return null;
+    } finally {
+      image.dispose();
+    }
+  }
+
+  /// Waits until nothing heavy is left that would hold up the turn.
+  Future<void> _evenFrames() async {
+    final s = SchedulerBinding.instance;
+    await s.endOfFrame;
+    final from = s.currentSystemFrameTimeStamp;
+    var last = from;
+    for (var even = 0; mounted && even < 3 && last - from < CoverOpening.settle;) {
+      await s.endOfFrame;
+      final now = s.currentSystemFrameTimeStamp;
+      even = now - last <= CoverOpening.even ? even + 1 : 0;
+      last = now;
+    }
+  }
+
+  void _go() {
+    var last = Duration.zero;
+    _clock = createTicker((now) {
+      final step = now - last;
+      last = now;
+      final most = step < CoverOpening.longestStep ? step : CoverOpening.longestStep;
+      _turn.value += most.inMicroseconds / _turn.duration!.inMicroseconds;
+    })..start();
+  }
+
+  void _takePicture(ClosedCoverLayout l, {double sharp = double.infinity}) {
     try {
       final o = _app.currentContext!.findRenderObject()! as RenderRepaintBoundary;
-      _pictureScale = MediaQuery.devicePixelRatioOf(context);
-      _picture = o.toImageSync(pixelRatio: _pictureScale);
+      // Only that page: on the web the picture is read back from the graphics
+      // card. `RenderRepaintBoundary.toImageSync` takes the whole screen.
+      // ignore: invalid_use_of_protected_member
+      final layer = o.layer! as OffsetLayer;
+      _picture = layer.toImageSync(l.leftPage, pixelRatio: math.min(sharp, MediaQuery.devicePixelRatioOf(context)));
     } catch (_) {
       _picture = null; // The back of the cover is then plain paper.
     }
   }
 
   void _opened() {
+    _clock?.stop();
     if (!mounted || _phase == CoverPhase.open) return;
     setState(() => _phase = CoverPhase.open);
     final p = _picture;
@@ -216,13 +330,13 @@ class CoverOpeningState extends State<CoverOpening> with SingleTickerProviderSta
   Widget build(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
     final layout = _layout();
+    final shut = _phase != CoverPhase.open;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       _tellPage(layout);
-      if (_phase == CoverPhase.turning && size != _turnSize) _turn.value = 1;
+      if (_set && shut && size != _turnSize) _turn.value = 1;
     });
-    final open = widget.open;
-    final shut = _phase != CoverPhase.open;
+    final open = _notebook ??= widget.open?.call(_reveal);
     return Directionality(
       textDirection: TextDirection.ltr,
       child: Stack(
@@ -232,9 +346,9 @@ class CoverOpeningState extends State<CoverOpening> with SingleTickerProviderSta
             ExcludeSemantics(
               key: const Key('cover-app'),
               excluding: shut,
-              child: AbsorbPointer(absorbing: shut, child: RepaintBoundary(key: _app, child: open(_reveal))),
+              child: AbsorbPointer(absorbing: shut, child: RepaintBoundary(key: _app, child: open)),
             ),
-          if (_phase == CoverPhase.closed) ...[
+          if (shut && !_set) ...[
             RepaintBoundary(key: const Key('cover-closed'), child: _closed(layout)),
             if (_slip() case final slip?)
               Positioned(
@@ -243,7 +357,7 @@ class CoverOpeningState extends State<CoverOpening> with SingleTickerProviderSta
                 child: slip,
               ),
           ],
-          if (_phase == CoverPhase.turning)
+          if (shut && _set && !_byPage)
             AnimatedBuilder(
               key: const Key('cover-turning'),
               animation: _turn,
@@ -287,7 +401,6 @@ class CoverOpeningState extends State<CoverOpening> with SingleTickerProviderSta
     final theta = t * math.pi;
     final lift = math.sin(theta);
     final front = theta < math.pi / 2;
-    final left = Rect.fromLTRB(l.open.left, l.cover.top, l.cover.left, l.cover.bottom);
     return Stack(
       fit: StackFit.expand,
       children: [
@@ -300,13 +413,13 @@ class CoverOpeningState extends State<CoverOpening> with SingleTickerProviderSta
           _leaf(l.cover, theta, lift, BorderRadius.all(l.corner), CoverFace(layout: l))
         else
           _leaf(
-            left,
+            l.leftPage,
             theta - math.pi,
             lift,
             const BorderRadius.horizontal(left: Radius.circular(7)),
             _picture == null
                 ? const ColoredBox(color: NotebookPalette.paper)
-                : CustomPaint(painter: _Part(_picture!, _pictureScale, left)),
+                : RawImage(image: _picture, fit: BoxFit.fill, filterQuality: FilterQuality.medium),
           ),
         // The leaf brings the open notebook's coils with it.
         Opacity(
@@ -404,26 +517,6 @@ class _Side extends CustomClipper<Rect> {
 
   @override
   bool shouldReclip(_Side old) => old.x != x || old.left != left;
-}
-
-/// [part] of a picture of the whole screen.
-class _Part extends CustomPainter {
-  const _Part(this.image, this.scale, this.part);
-
-  final ui.Image image;
-  final double scale;
-  final Rect part;
-
-  @override
-  void paint(Canvas canvas, Size size) => canvas.drawImageRect(
-    image,
-    Rect.fromLTRB(part.left * scale, part.top * scale, part.right * scale, part.bottom * scale),
-    Offset.zero & size,
-    Paint()..filterQuality = FilterQuality.medium,
-  );
-
-  @override
-  bool shouldRepaint(_Part old) => !identical(old.image, image) || old.part != part;
 }
 
 /// Still until [from], then easing out to the end.

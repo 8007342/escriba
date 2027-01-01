@@ -14,6 +14,12 @@ void main() {
     expect(read('web/_headers'), allOf(contains('/sw.js'), contains('/precache.json')));
   });
 
+  test('no answer waits until its copy is written', () {
+    final worker = read('web/sw.js');
+    expect(worker, isNot(contains('await cache.put(page')));
+    expect(worker, contains('e.waitUntil(cache.put('));
+  });
+
   test("Flutter's own worker stays off and its engine comes from the site", () {
     final boot = read('web/flutter_bootstrap.js');
     expect(boot, isNot(contains('serviceWorkerSettings:')));
@@ -31,6 +37,13 @@ void main() {
         expect(File('assets/cover/$f.webp').existsSync(), isTrue, reason: f);
       }
       expect(page, contains("'assets/assets/cover/' + kind + '-' + a + '.webp'"));
+    });
+
+    test('leaves the same edges free as the app, and has a colour before any picture', () {
+      for (final side in ['top', 'right', 'bottom', 'left']) {
+        expect(page, contains('env(safe-area-inset-$side,0px)'));
+      }
+      expect(page, contains('#cover .low { background: #'));
     });
 
     test('never outlives the first frame of an app that does not know it', () {

@@ -17,7 +17,7 @@ The turn lasts 900 ms: more than half of it was one frozen frame, then a jump. W
 
 ## D2. The ink is the compositor's
 
-`stroke-dashoffset`, a mask and `left` are painted by the main thread. Only opacity and transform are not. So the finished engraving is cut once, on a canvas, into some 100 short pieces along its strokes and 1 for the rest (the body's shallow press), no pixel in two of them; each fades in as the pen passes. Over them lie half as many pieces in the colour of light that come up with the pen and fade within half a second: the ink is wet, then sets. A point of light is the pen's tip.
+`stroke-dashoffset`, a mask and `left` are painted by the main thread. Only opacity and transform are not. So the finished engraving is cut once, on a canvas, into some 50 pieces along its strokes and 1 for the rest (the body's shallow press). Neighbours overlap and fade into each other, so that together they add up to the engraving pixel by pixel: pieces cut edge to edge showed hairlines in WebKit. Each fades in as the pen passes. Over them lie about half as many pieces in the colour of light that come up with the pen and fade within half a second: the ink is wet, then sets. A point of light is the pen's tip.
 
 - **No delays.** WebKit gives an animation to the compositor only when its active time begins, and that needs the main thread. So every animation begins at once, lasts as long as the whole drawing, and has its moment in its keyframes. For the same reason no `steps()` and no playback rate.
 - **Strokes as numbers** (`INK`, 2.2 KB, made by `docs/research/cover-art/src/ink.lua`) instead of SVG paths (10.5 KB).
@@ -28,24 +28,45 @@ The turn lasts 900 ms: more than half of it was one frozen frame, then a jump. W
 
 Reduced motion, no picture, a page that is turned while closed: the whole engraving at once, as before. A cover that the app finds elsewhere is moved with its drawing and not drawn anew.
 
-## D3. The turn
+## D3. The turn, on the web
 
-Once the notebook is built under the cover, while the page still shows ink:
+Prepared by the app alone, the turn no longer froze, but at 4× slower each of its frames still took 50 to 100 ms: the whole screen is painted anew for each. So the page turns its own cover, with the same geometry, shading and times as `CoverOpening`, as transform and opacity (`window.__escribaCover.turn`).
 
 1. `hurry()`.
-2. The left page's picture is taken (only that half).
-3. The turning cover is built and, on the web, rehearsed: one frame each at four angles, so that its shaders and textures are there. Then back to 0, where it looks like the closed one.
-4. It waits for three even frames, at most 700 ms.
-5. `finish()`: the page goes, the cover turns.
+2. In landscape the app makes a picture of the left page only, at most 1.5 pixels to a point, and gives its bytes to the page for the back of the cover.
+3. The app takes its closed cover away: the open notebook lies painted under the page.
+4. `turn(...)`: when the ink is done the cover turns (650 ms, portrait 600), then fades in 140 ms onto the real page. The tabs come out meanwhile, drawn by the app.
 
-The turn has its own clock: a frame moves it on by what has passed, but never by more than 34 ms.
+The desk on the left stays the page's until the cover lies. Turned or resized meanwhile: the page's cover goes at once and the notebook is open. Nothing heard from the page for 3 s: `finish`, and it is open.
 
-`RasterizedPaint` shares the last large pictures, so that the closed notebook's desk and the open one's are one.
+After the drawing, one picture takes the place of the pieces (78 canvases, 4 MB at 2×), and their memory is given back. If cutting them takes more than 400 ms the whole engraving fades in instead.
 
-## D4. The iPad app
+## D4. The turn in the iPad app, and under an older page
 
-Same code from D3, without a page: the closed cover has the whole engraving, the picture is made by the graphics card at once, and there is no rehearsal (Impeller compiles its shaders beforehand).
+`CoverOpening` turns its own cover. Its picture and the turning cover are made before it starts, it waits for three even frames (at most 700 ms), and its clock goes on by at most 34 ms a frame: a late frame delays the turn and is not jumped over. The notebook underneath is no longer built anew at each step of the opening.
+
+`RasterizedPaint`: the same constant painter at the same size has one image, so the desk is painted once and not twice, and the coils are not painted again in the middle of the turn.
+
+Not done for the iPad: the ink. There the closed cover has the whole engraving from its first frame, as before; Flutter has no animation that runs without its own thread.
+
+## D6. Measured after
+
+As D1. "Page" is the page's own thread, as busy as before; "screen" is the beat of the browser's compositor, read from a worker, which now draws all three parts. The browser tool allows no trace, so the compositor's frames are not counted directly.
+
+| Start | Ink: page / screen | Turn: page / screen | App ready to cover moving |
+|---|---|---|---|
+| second, 4× | 600 ms / 19 ms, 0 lost (one run of three: 92 ms, 5) | 83 ms / 18 ms, 0 lost | 0.42 s (before 0.3, then 0.5 frozen) |
+| second, 6× | 900 ms / 44 ms, 2 lost | 83 ms / 17 ms, 0 | 0.64 s (before 0.4, then 0.7 frozen) |
+| second, not slowed | 234 ms / 31 ms, 1 lost | 17 ms / 17 ms, 0 | 0.32 s (before 0.33 by its timers) |
+| first, 4× | 217 ms / 188 ms at its very start, 10 lost | 67 ms / 17 ms, 0 | 0.46 s |
+| first, 6× | 262 ms / 178 ms at its very start, 15 lost | 134 ms / 17 ms, 0 | 0.70 s |
 
 ## D5. Seams
 
-An older page under a new app has no `hurry`: `finish` does it all. An older app under this page calls `finish`, which hurries by itself.
+An older page under a new app has no `hurry` and no `turn`: `finish` does it all and the app turns its cover. An older app under this page calls `finish`, which hurries by itself.
+
+## After a look in WebKit
+
+- The page leaves the safe area free, as the app's `SafeArea` does, so the cover no longer moves on a first start. Flutter passes those insets on the web from 3.50 (the release's); an older local Flutter does not, and there the cover still moves on a screen that has them.
+- `.low` has the leather's colour behind its small picture, which is not decoded yet in the first frame.
+- `sw.js` answered only when the copy of a file was written, or after 4 s; a failed write made the answer fail. Now the copy is made on the side. This fits the one start in five fast reloads that had not ended after 6.3 s, but that start was not reproduced.
