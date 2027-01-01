@@ -314,7 +314,8 @@ MasteryProgress replayMastery(Iterable<AttemptRecord> history,
 ///   later session starts one rung below the one reached.
 /// - **Quick** items (words, single strokes): one legible trace, then one
 ///   copy, then recall; [PacingConfig.quickRecallsToAcquire] legible recalls,
-///   1 interleaved, acquire them.
+///   1 interleaved, acquire them; an adult's fast-track recalls count across
+///   sessions when the gap between them is known.
 /// - **Relapse** ([adult]): an acquired item that fell back is copied once,
 ///   then asked from memory again.
 /// - **Stroke order** ([adult]): an order nobody judged counts
@@ -340,10 +341,13 @@ MasteryProgress stepMastery(MasteryProgress p, AttemptRecord r,
     p = p.copyWith(state: MasteryState.learning, ladderSession: r.sessionId);
   } else if (p.state == MasteryState.learning &&
       p.ladderSession != r.sessionId) {
+    // A word may rest until the next day between its two recalls: then the
+    // gap is known although the session is new.
+    final goesOn = adult && quick && p.fastTrack && r.gap != null;
     p = p._rung(p._resumeLevel).copyWith(
         ladderSession: r.sessionId,
-        recalls: 0,
-        interleavedRecalls: 0,
+        recalls: goesOn ? p.recalls : 0,
+        interleavedRecalls: goesOn ? p.interleavedRecalls : 0,
         consecutiveRecallFails: 0);
   }
 

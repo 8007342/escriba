@@ -1,3 +1,4 @@
+import '../content/model.dart' show Example, Item;
 import '../learning/learning.dart' as learning;
 import 'adapters.dart';
 import 'services.dart';
@@ -43,4 +44,12 @@ bool _related(WordEntry a, WordEntry b) {
     if (gloss.isNotEmpty && gloss == b.meanings[entry.key]?.trim().toLowerCase()) return true;
   }
   return false;
+}
+
+/// The example word on the card of [item] when it was written [times] times
+/// before: each meeting shows the next one.
+Example? exampleAt(Item item, String iso, int times) {
+  final own = item.examplesFor(iso);
+  final l = own.isEmpty ? item.examples : own;
+  return l.isEmpty ? null : l[times % l.length];
 }

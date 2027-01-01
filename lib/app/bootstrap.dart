@@ -11,6 +11,7 @@ import '../content/asset_loader.dart';
 import '../content/catalog.dart';
 import '../notebook/notebook.dart' show NotebookPlace;
 import '../notebook/opening/cover_opening.dart';
+import '../scribbles/library.dart' show ScribbleLibrary;
 import '../storage/storage.dart';
 import '../storage/default_repository.dart';
 import 'app.dart';
@@ -58,6 +59,7 @@ Future<NotebookViewModels> startEngines({
     estimate: estimate,
     deviceLanguage: deviceLanguage ?? PlatformDispatcher.instance.locale.languageCode,
   );
+  services.sentencesOf = ScribbleLibrary.loadSentences;
   PaintingBinding.instance.systemFonts.addListener(services.fontsChanged);
   return realViewModels(services);
 }
