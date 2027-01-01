@@ -175,4 +175,6 @@ beside `legible`; reading fills it, scribble-flow uses it.
     session designs it on its own branch, to be built after 1.3.0. States can
     fall back and due dates move both ways, so merge the history of answers, or
     whole item states by the newest answer, never field by field. Handwriting
-    stays on the device. The web app cannot take part.
+    stays on the device. The web app could take part later through CloudKit JS
+    (sign in with Apple, plan/apple-sign-in.md); Android cannot. Design: branch
+    work/progress-sync, openspec/changes/progress-sync.
