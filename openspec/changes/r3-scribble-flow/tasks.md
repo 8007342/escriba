@@ -9,4 +9,4 @@
 - [x] 7 Readable passes: lines, marks, reward, against `canBeRead` (the judging itself is r3-reading's)
 - [x] 8 The voice's line
 - [x] 9 Screenshots over time on three pages, looked at
-- [ ] 10 Analyze and the whole suite
+- [x] 10 Analyze and the whole suite
