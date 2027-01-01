@@ -116,3 +116,51 @@ and so do the few beta testers.
     second look.
 28. Reminder: the Scribbles sticker stands on top like the other tabs, the
     "cherry on top" (built in round two, `r2-tabs`).
+
+## More for the next batch, 2027-01-01
+
+Two learning phases. **Scribbles: understanding new words in context, and flow.
+Regular cards (letters, words, mix, review): studious guides, fine calligraphy.**
+
+29. Scribble hints start Off. A setting chooses the start: Off, Low or Full.
+    - The page opens simple: the learner looks, thinks and enjoys the drawings.
+      Wait much longer than on a regular card.
+    - Small ballpoint hint icons stand in random places of the page. A tap goes
+      from Off to Low; Low brings in a new icon that goes to Full.
+    - Untouched, the Low hints fade in by themselves after a good while. The word
+      flashes once, after a still longer wait.
+    - Hints fade in scattered, at different angles, in different hands and colours.
+30. Scribbles move to whole words quickly.
+31. Scribbles pass what can be read: "hmm, I can read it, but it is quite ugly"
+    is a pass, with no lower score, and still shows where it was ugly.
+    Incomplete or wrong does not pass.
+32. Regular cards fine-tune the calligraphy. They also need more variety in
+    words early on: a broader pool even with few letters unlocked, since
+    repeating the same few words is boring.
+33. A test build on a computer with a Wacom pen display, where the owner writes
+    words in Spanish (with ñ) and English, to test and tune Latin input. "This
+    should have been the easiest." English and Spanish must work out of the box.
+34. Art everywhere: hundreds of tiny ballpoint drawings (stars, cars, flowers and
+    so on), so that they seldom repeat, made with our local models if they serve.
+    A library of ballpoint stick figures in many poses (walking, running, sitting
+    and so on) that can be composed: holding other drawings, crushed by them,
+    fighting, drawing a moustache on another drawing. The aftermath of idle hands
+    in an old notebook: new drawings bring mayhem over old ones. Find out how
+    composable and reusable this can be, for the art and for telling stories.
+
+## Builders of the next batch (from 2027-01-01)
+
+Same rules as round two. Worktree `r3-<name>`, branch `work/r3-<name>`, change
+`openspec/changes/r3-<name>/`.
+
+| name | requests | owns |
+|---|---|---|
+| reading | 24 (design first), 31 (the grader's side), 33 | `lib/grading/`, a test page for writing |
+| scribble-flow | 29, 30, 31 (the page's side), 27 | `lib/scribbles/` but the art, `pages/scribble_page.dart` |
+| doodles | 34 | drawings and their build, `lib/scribbles/art*`, stick figures |
+| variety | 32 | `lib/learning/`, the choice of words |
+| languages (later) | 25, 26 | Italian, Croatian, Macedonian, Turkish |
+
+Seam for 31: `WordGrader.grade(..., forReading: true)` and the same for single
+characters. The assessment says `readable` (complete and correct, however ugly)
+beside `legible`; reading fills it, scribble-flow uses it.
