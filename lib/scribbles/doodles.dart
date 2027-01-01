@@ -24,27 +24,35 @@ class DoodleMemory {
     final m = DoodleMemory();
     if (stored is! String) return m;
     for (final page in stored.split(';')) {
-      final w = page.split(' '), seed = int.tryParse(w.first);
-      if (seed != null && m._pages.length < pages) m._pages.add((seed, w.sublist(1)));
+      final w = page.split(' ');
+      if (RegExp(r'^\d+b?$').hasMatch(w.first)) m._pages.add((w.first, w.sublist(1)));
     }
     return m;
   }
 
-  /// How many pages it holds: no small drawing comes back sooner.
+  /// How many scribbles it holds: no small drawing comes back sooner.
   static const pages = 30;
 
-  /// The latest first.
-  final List<(int, List<String>)> _pages = [];
+  /// The latest first: the seed, with a `b` the page beside it.
+  final List<(String, List<String>)> _pages = [];
 
-  void showed(ScribbleSpec spec) {
-    _pages.removeWhere((p) => p.$1 == spec.seed);
-    _pages.insert(0, (spec.seed, doodlesOf(spec)));
-    if (_pages.length > pages) _pages.removeLast();
+  static int _seedOf(String key) => int.parse(key.replaceFirst('b', ''));
+  Set<int> _latest(int n, [int? but]) => {for (final p in _pages) if (_seedOf(p.$1) != but) _seedOf(p.$1)}.take(n).toSet();
+
+  void showed(ScribbleSpec spec, {bool beside = false}) {
+    final key = '${spec.seed}${beside ? 'b' : ''}';
+    _pages.removeWhere((p) => p.$1 == key);
+    _pages.insert(0, (key, doodlesOf(spec)));
+    final keep = _latest(pages);
+    _pages.removeWhere((p) => !keep.contains(_seedOf(p.$1)));
   }
 
   /// What the [last] pages had, but for the page with [seed] itself: laid out
   /// again it stays the same.
-  Set<String> before(int seed, [int last = pages]) => {for (final p in _pages.where((p) => p.$1 != seed).take(last)) ...p.$2};
+  Set<String> before(int seed, [int last = pages]) {
+    final of = _latest(last, seed);
+    return {for (final p in _pages) if (of.contains(_seedOf(p.$1))) ...p.$2};
+  }
 
   String encode() => [for (final (seed, l) in _pages) [seed, ...l].join(' ')].join(';');
 }
@@ -61,7 +69,8 @@ List<String> doodlesOf(ScribbleSpec spec) => [
 
 /// [spec] with small drawings and scenes on the paper that is still free.
 /// [taken]: where the app will put something else, such as the hints. The same
-/// [spec], [taken] and [memory] give the same page.
+/// [spec], [taken] and [memory] give the same page. [spread]: it has a page
+/// beside it ([sprinkleBeside]), and each has drawings of its own.
 ScribbleSpec sprinkle(
   ScribbleSpec spec,
   ScribbleSentence s,
@@ -69,23 +78,41 @@ ScribbleSpec sprinkle(
   required ScribblePage page,
   List<Turned> taken = const [],
   DoodleMemory? memory,
-}) => library.accents.isEmpty ? spec : _Sprinkler(spec, s, library, page, taken, memory).run();
+  bool spread = false,
+}) => library.accents.isEmpty ? spec : _Sprinkler(spec, s, library, page, taken, memory, half: spread ? 0 : null).run();
+
+/// The left page, where only hints will come ([taken]): a scene and a few
+/// small drawings, so the notes keep their paper. Its spiral is at the right.
+ScribbleSpec sprinkleBeside(
+  ScribbleSentence s,
+  int seed,
+  ScribbleLibrary library, {
+  required ScribblePage page,
+  List<Turned> taken = const [],
+  DoodleMemory? memory,
+}) {
+  final bare = _blank(page.size, seed, s.id);
+  return library.accents.isEmpty ? bare : _Sprinkler(bare, s, library, page, taken, memory, half: 1).beside();
+}
+
+/// Paper with nothing on it.
+ScribbleSpec _blank(Size size, int seed, [String sentence = '']) => ScribbleSpec(
+  sentence: sentence,
+  template: '',
+  seed: seed,
+  size: size,
+  box: const Turned(Offset(-1e4, -1e4), Size(1, 1)),
+  rail: null,
+  parts: const [],
+  cleared: false,
+  ink: const Color(0xFF1F2E5A),
+);
 
 /// A scene and two or three small drawings on free paper of [size], away from
 /// any scribble: at the foot of a page. [avoid]: names and taught words that
 /// must not be drawn there.
 ScribbleSpec doodleStrip(Size size, int seed, ScribbleLibrary library, {Set<String> avoid = const {}}) {
-  final bare = ScribbleSpec(
-    sentence: '',
-    template: '',
-    seed: seed,
-    size: size,
-    box: const Turned(Offset(-1e4, -1e4), Size(1, 1)),
-    rail: null,
-    parts: const [],
-    cleared: false,
-    ink: const Color(0xFF1F2E5A),
-  );
+  final bare = _blank(size, seed);
   final s = ScribbleSentence(lang: '', number: 0, id: '', text: '', answer: '', mood: 'warm', avoid: avoid);
   return library.accents.isEmpty ? bare : _Sprinkler(bare, s, library, ScribblePage(size), const [], null).strip();
 }
@@ -148,10 +175,10 @@ class FreePaper {
 }
 
 class _Sprinkler {
-  _Sprinkler(this.spec, this.s, this.lib, this.page, this.taken, DoodleMemory? memory)
+  _Sprinkler(this.spec, this.s, this.lib, this.page, this.taken, DoodleMemory? memory, {this.half})
     : W = spec.size.width,
       H = spec.size.height,
-      r = Mulberry32.stream(spec.seed, 'doodles'),
+      r = Mulberry32.stream(spec.seed, half == 1 ? 'doodles beside' : 'doodles'),
       old = memory?.before(spec.seed) ?? const {},
       lately = memory?.before(spec.seed, 8) ?? const {};
 
@@ -162,6 +189,11 @@ class _Sprinkler {
   final List<Turned> taken;
   final double W, H;
   final Mulberry32 r;
+
+  /// Of two pages side by side each has one half of all drawings, another one
+  /// every time: 0 the page that is written on, 1 the one beside it.
+  final int? half;
+  bool _mine(String id) => half == null || (hashText(id) ^ spec.seed) & 1 == half;
 
   /// Shown on the pages before, and on the last few of them.
   final Set<String> old, lately;
@@ -179,8 +211,29 @@ class _Sprinkler {
     for (final p in spec.parts)
       (p, p is SpecText ? p.place.grow(W * 0.012, p.place.size.height * ScribbleConfig.aroundText) : p.place),
   ];
-  late final Rect _paper = Rect.fromLTRB(W * 0.022, H * 0.014, W * 0.978, H * 0.986);
+  /// Clear of the spiral, which goes through the margin, or at the other side
+  /// through the page beside it.
+  late final Rect _paper = Rect.fromLTRB(
+    half == 1 ? W * 0.022 : math.max(W * 0.022, page.margin * 0.4),
+    H * 0.014,
+    half == 1 ? W - math.max(W * 0.022, page.margin * 0.5) : W * 0.978,
+    H * 0.986,
+  );
   late final FreePaper _free = FreePaper(Size(W, H), [for (final (_, t) in _solid) t.grow(W * 0.012)], within: _paper);
+
+  /// The same without the lines of the sentence: what has no more shape than a
+  /// letter or a dash (a square, a border) would be read along with them.
+  late final FreePaper _offLines = FreePaper(
+    Size(W, H),
+    [
+      for (final (_, t) in _solid) t.grow(W * 0.012),
+      for (final x in spec.texts)
+        if (!x.title) Turned.rect(Rect.fromLTRB(page.margin * 0.9, x.place.bounds.top, W, x.place.bounds.bottom)),
+      Turned.rect(Rect.fromLTRB(page.margin * 0.9, spec.box.bounds.top, W, spec.box.bounds.bottom)),
+    ],
+    within: _paper,
+  );
+  static const _plain = {'borders', 'geometry', 'arrows', 'swirls'};
 
   final List<SpecPart> _new = [];
   final Set<String> _used = {};
@@ -197,6 +250,7 @@ class _Sprinkler {
       !a.tags.contains(s.answer.toLowerCase()) &&
       !_answer.contains(a.id) &&
       (a.moods.isEmpty || a.moods.contains(s.mood)) &&
+      _mine(a.id) &&
       !_used.contains(a.id);
 
   /// What is inked so far, and how much may be.
@@ -218,16 +272,23 @@ class _Sprinkler {
     return _new.isEmpty ? spec : spec.plus(_new);
   }
 
+  ScribbleSpec beside() {
+    if (!_formal && (!_quiet || r.chance(0.5))) _alone();
+    _accents(_formal || _quiet ? 2 : 3);
+    return spec.plus(_new);
+  }
+
   ScribbleSpec strip() {
     _alone();
     _accents(r.chance(0.5) ? 2 : 3);
     return spec.plus(_new);
   }
 
-  void _add(SpecPart p, double ink, {bool block = true}) {
+  void _add(SpecPart p, double ink) {
     _new.add(p);
     _inked += ink;
-    if (block) _free.block(p.place.grow(W * 0.018));
+    _free.block(p.place.grow(W * 0.018));
+    _offLines.block(p.place.grow(W * 0.018));
   }
 
   // ----------------------------------------------------------------- scenes
@@ -235,7 +296,7 @@ class _Sprinkler {
   List<Scene> _fitting(bool Function(Scene) where) {
     final l = [
       for (final x in allScenes)
-        if (where(x) && !_used.contains('!${x.id}') && (!_quiet && !_formal || x.quiet) && (!x.wild || _wild || s.mood == 'calm' && r.chance(0.3)) && !_tells(x.says)) x,
+        if (where(x) && _mine(x.id) && !_used.contains('!${x.id}') && (!_quiet && !_formal || x.quiet) && (!x.wild || _wild || s.mood == 'calm' && r.chance(0.3)) && !_tells(x.says)) x,
     ];
     final fresh = [for (final x in l) if (!old.contains('!${x.id}')) x];
     return r.shuffled(fresh.length >= 4 ? fresh : [for (final x in l) if (!lately.contains('!${x.id}')) x]);
@@ -358,7 +419,7 @@ class _Sprinkler {
         final ink = size.width * size.height * a.weight;
         if (_inked + ink > _most) continue;
         final angle = r.between(-a.rotate, a.rotate) * math.pi / 180;
-        final places = _free.places(Turned(Offset.zero, size, angle).bounds.size);
+        final places = (_plain.contains(a.group) ? _offLines : _free).places(Turned(Offset.zero, size, angle).bounds.size);
         if (places.isEmpty) continue;
         // Of a few places the one farthest from the other small ones.
         Offset? best;
@@ -404,7 +465,7 @@ class _Sprinkler {
   /// A new drawing in another ink over the corner of an older one.
   void _mayhem(List<ScribbleArt> pool) {
     final under = [for (final d in _new.whereType<SpecDrawing>()) if (lib.byId[d.id]!.group != 'borders') d];
-    final over = [for (final a in pool) if (_allowed(a) && a.group != 'borders') a];
+    final over = [for (final a in pool) if (_allowed(a) && !_plain.contains(a.group)) a];
     if (under.isEmpty || over.isEmpty) return;
     for (var i = 0; i < 8; i++) {
       final d = r.pick(under), a = r.pick(over);

@@ -405,12 +405,19 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
 
   /// [spec] with the small drawings of idle hands where nothing else is or
   /// will be ([taken]), and none of the last pages'.
-  ScribbleSpec sprinkled(ScribbleSpec spec, ScribblePage page, List<Turned> taken) {
+  ScribbleSpec sprinkled(ScribbleSpec spec, ScribblePage page, List<Turned> taken, {required bool spread}) =>
+      _doodled(spec, false, (x, lib, m) => sprinkle(spec, x, lib, page: page, taken: taken, memory: m, spread: spread));
+
+  /// The same for the left page of two; null while there is no scribble.
+  ScribbleSpec? sprinkledBeside(ScribblePage page, List<Turned> taken) =>
+      _doodled<ScribbleSpec?>(null, true, (x, lib, m) => sprinkleBeside(x, seed, lib, page: page, taken: taken, memory: m));
+
+  T _doodled<T extends ScribbleSpec?>(T none, bool beside, T Function(ScribbleSentence, ScribbleLibrary, DoodleMemory) make) {
     final x = sentence, lib = library;
-    if (x == null || lib == null) return spec;
+    if (x == null || lib == null) return none;
     final memory = _doodles ??= DoodleMemory.parse(s.profile.settings[_doodlesKey]), before = memory.encode();
-    final out = sprinkle(spec, x, lib, page: page, taken: taken, memory: memory);
-    memory.showed(out);
+    final out = make(x, lib, memory);
+    if (out != null) memory.showed(out, beside: beside);
     final now = memory.encode();
     if (now != before) scheduleMicrotask(_disposed ? () {} : () => unawaited(s.setSetting(_doodlesKey, now)));
     return out;

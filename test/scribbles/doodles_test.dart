@@ -178,6 +178,12 @@ void main() {
                 final scene = allScenes.firstWhere((x) => x.id == p.scene);
                 if (scene.says.any(s.avoid.contains)) wrong.add('${s.id}: ${p.scene} gives it away');
               }
+              // The spiral goes through the margin.
+              if (b.left < page.margin * 0.35) wrong.add('${s.id}: ${p.toJson().take(2)} under the spiral');
+              if (p is SpecDrawing && const {'borders', 'geometry', 'arrows', 'swirls'}.contains(library.byId[p.id]!.group)) {
+                final beside = spec.texts.where((t) => !t.title && b.right > page.margin && b.top < t.place.bounds.bottom - 2 && b.bottom > t.place.bounds.top + 2);
+                if (beside.isNotEmpty) wrong.add('${s.id}: ${p.id} reads on from "${beside.first.text}"');
+              }
               if (p is SpecDrawing) inked += p.place.area * library.byId[p.id]!.weight;
             }
             for (final d in bare.drawings) {
@@ -204,6 +210,29 @@ void main() {
       memory.showed(one);
       final again = sprinkle(bare, s, library, page: page, memory: DoodleMemory.parse(memory.encode()));
       expect(again.toJson(), one.toJson());
+    });
+
+    test('two pages side by side have different drawings, whichever is laid out first', () {
+      final page = testPage('ipad');
+      for (final (i, s) in sentences['es']!.take(40).indexed) {
+        final bare = compose(s, library, page, i + 500), a = DoodleMemory(), b = DoodleMemory();
+        final notes = [Turned.rect(const Rect.fromLTWH(90, 60, 260, 80))];
+        ScribbleSpec right(DoodleMemory m) => sprinkle(bare, s, library, page: page, memory: m, spread: true);
+        ScribbleSpec left(DoodleMemory m) => sprinkleBeside(s, bare.seed, library, page: page, taken: notes, memory: m);
+        final one = right(a);
+        a.showed(one);
+        final two = left(a);
+        final other = left(b);
+        b.showed(other, beside: true);
+        expect(two.toJson(), other.toJson());
+        expect(right(b).toJson(), one.toJson());
+        final mine = doodlesOf(one.without(bare.parts.toSet()));
+        expect(mine.toSet().intersection(doodlesOf(two).toSet()), isEmpty);
+        for (final p in two.parts) {
+          expect(p.place.hits(notes.single), isFalse);
+          expect(p.place.bounds.right, lessThan(page.size.width - page.margin * 0.4));
+        }
+      }
     });
 
     test('a learner meets no small drawing twice in thirty pages', () {
