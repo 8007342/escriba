@@ -20,6 +20,7 @@ import 'package:escriba/notebook/page_riffle.dart';
 import 'package:escriba/notebook/pages/scribble_page.dart';
 import 'package:escriba/notebook/pages/settings/scribble_beta.dart';
 import 'package:escriba/scribbles/compose.dart' as compose;
+import 'package:escriba/scribbles/hint_icons.dart' show HintDoodle;
 import 'package:escriba/scribbles/model.dart';
 import 'package:escriba/scribbles/scribble_controller.dart';
 import 'package:escriba/scribbles/share/share_scribble.dart';
@@ -153,13 +154,13 @@ void main() {
     });
   });
 
-  testWidgets('there is no way past it: only the rail, the sticker and the tabs', (tester) async {
+  testWidgets('there is no way past it: only the rail, the hint icons, the sticker and the tabs', (tester) async {
     for (final size in [ipad, portrait, phone]) {
       await open(tester, size: size);
       Set<String> buttons() => {
         for (final e in find.descendant(of: find.byType(ScribblePage), matching: find.byType(GestureDetector)).evaluate())
           if ((e.widget as GestureDetector).onTap != null)
-            for (final id in ['practice-check', 'ink-reset', 'practice-hint', 'practice-model'])
+            for (final id in ['practice-check', 'ink-reset', 'practice-hint', 'practice-model', 'hint-icon-full', for (final d in HintDoodle.values) 'hint-icon-${d.name}'])
               if (find.ancestor(of: find.byWidget(e.widget), matching: find.byKey(Key(id))).evaluate().isNotEmpty) id,
       };
       final all = find.descendant(of: find.byType(ScribblePage), matching: find.byType(GestureDetector)).evaluate().where((e) => (e.widget as GestureDetector).onTap != null);
@@ -201,7 +202,8 @@ void main() {
 
     testWidgets('never met, with the model shown: introduced', (tester) async {
       await open(tester);
-      for (var i = 0; i < 400 && c.hint.reached.index < learning.HintStep.full.index; i++) {
+      await tester.tap(find.byKey(const Key('practice-hint')));
+      for (var i = 0; i < 100 && c.hint.step != learning.HintStep.full; i++) {
         await tester.pump(const Duration(milliseconds: 50));
       }
       await answer(tester);
@@ -432,6 +434,94 @@ void main() {
     });
   });
 
+  group('hints', () {
+    Finder icon({bool full = false}) => find.byWidgetPredicate((w) {
+      final k = w.key;
+      return k is ValueKey<String> && k.value.startsWith('hint-icon-') && (k.value == 'hint-icon-full') == full;
+    });
+
+    testWidgets('off, then a tap, then another: nothing else moves', (tester) async {
+      for (final size in [ipad, portrait, phone]) {
+        await open(tester, size: size, only: 'es.weather.6');
+        expect(find.byKey(const Key('scribble-notes')), findsNothing);
+        expect(icon(), findsAtLeastNWidgets(1));
+        expect(icon(full: true), findsNothing);
+        await expectIdle(tester, 'a page with its icons');
+        final box = tester.getRect(find.byKey(const Key('slot-scribble')));
+        final first = tester.getRect(icon().first);
+        expect(first.shortestSide, greaterThanOrEqualTo(44));
+        await tester.tap(icon().first);
+        await tester.pump();
+        // One after another: at first hardly anything is there.
+        expect(c.flow.notes, ScribbleHints.low);
+        expect(tester.binding.hasScheduledFrame, isTrue);
+        await tester.pump(const Duration(seconds: 4));
+        expect(find.byKey(const Key('scribble-notes')), findsAtLeastNWidgets(1));
+        expect(icon(), findsNothing);
+        expect(icon(full: true), findsOneWidget);
+        expect(tester.getRect(icon(full: true)).overlaps(first), isFalse);
+        await expectIdle(tester, 'low hints');
+        await tester.tap(icon(full: true));
+        await tester.pump();
+        await tester.pump(const Duration(seconds: 6));
+        expect(c.flow.notes, ScribbleHints.full);
+        expect(icon(full: true), findsNothing);
+        expect(tester.getRect(find.byKey(const Key('slot-scribble'))), box);
+        await expectIdle(tester, 'full hints');
+        // The notes cost nothing.
+        await answer(tester);
+        expect(s.states[c.itemKey]?.recent.single.level ?? learning.Assistance.recall, learning.Assistance.recall);
+        await closeApp(tester, s);
+      }
+    });
+
+    testWidgets('untouched they come late; a tap on the paper puts them off', (tester) async {
+      await open(tester);
+      final calm = c.flow.calm;
+      await tester.pump(calm - const Duration(seconds: 2));
+      await tester.tapAt(tester.getTopRight(find.byKey(const Key('scribble-sheet'))) + const Offset(-30, 6));
+      await tester.pump(calm - const Duration(seconds: 2));
+      expect(c.flow.notes, ScribbleHints.off);
+      await tester.pump(const Duration(seconds: 3));
+      expect(c.flow.notes, ScribbleHints.low);
+      expect(c.hint.step, learning.HintStep.blank);
+      await tester.pump(calm * 1.25);
+      await tester.pump(const Duration(seconds: 1));
+      expect(c.hint.step, learning.HintStep.blankAgain);
+      await closeApp(tester, s);
+    });
+
+    testWidgets('the start that was chosen, once under another name', (tester) async {
+      for (final (stored, shown) in [('few', ScribbleHints.low), ('lots', ScribbleHints.full), ('off', ScribbleHints.off)]) {
+        await open(tester, settings: {ScribbleKeys.hints: stored});
+        expect((c.hints, c.flow.notes), (shown, shown));
+        await closeApp(tester, s);
+      }
+    });
+  });
+
+  testWidgets('a word in two or three characters', (tester) async {
+    ScribbleController.source = FileScribbles();
+    await open(tester, only: null, settings: {ScribbleKeys.read: {'es': {'one': 3}}});
+    for (var i = 0; i < 30 && !c.sentence!.isLetter; i++) {
+      c.next();
+    }
+    await tester.pump();
+    expect(c.sentence!.isLetter, isTrue);
+    await answer(tester);
+    for (var i = 0; i < 12; i++) {
+      c.next();
+      expect(c.sentence!.isLetter, isFalse);
+      expect(c.sentence!.answer.length, lessThanOrEqualTo(6));
+    }
+    // The estimate is not lowered by a word asked that early.
+    final before = vms.practice.scribbles!.s.proficiency['latn-es']?.toJson().toString();
+    await tester.pump();
+    await answer(tester, right: false);
+    expect(s.proficiency['latn-es']?.toJson().toString(), before);
+    await closeApp(tester, s);
+  });
+
   testWidgets('no frames while it lies there, written, wrong and right', (tester) async {
     for (final size in [ipad, phone]) {
       await open(tester, size: size, settings: {ScribbleKeys.next: 'off'});
@@ -457,9 +547,9 @@ void main() {
 
     final ticks = s.profile.interests;
     await tap('quick-next-scribble-off');
-    await tap('quick-scribble-hints-lots');
+    await tap('quick-scribble-hints-full');
     await tap('quick-topic-business');
-    expect((c.nextScribble, c.hints, c.topic), (NextScribble.off, ScribbleHints.lots, 'business'));
+    expect((c.nextScribble, c.hints, c.topic), (NextScribble.off, ScribbleHints.full, 'business'));
     expect(s.profile.interests, ticks);
     // The open one is kept; the next is about it.
     await tester.tap(find.byKey(const Key('tab-practice-now')));

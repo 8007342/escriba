@@ -156,6 +156,7 @@ class WordGrader {
     String? script,
     String? track,
     bool? rtl,
+    bool forReading = false,
   }) async {
     if (isCellWord(script)) return _gradeCells(strokes, frame, word, style, styleKey, script!, track);
     return _gradeLine(strokes, frame, word, style, styleKey, script, rtl ?? _isRtl(word), track);
