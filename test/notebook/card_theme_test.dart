@@ -53,6 +53,7 @@ void main() {
 
   for (final (what, c, kind, title, spot, lift) in <(String, PromptCardView, CardTheme, String, String, String?)>[
     ('a letter to copy', card(level: Assistance.copy), CardTheme.copy, 'copy a letter', 'ا', 'alif · ā'),
+    ('a letter to trace', card(level: Assistance.trace), CardTheme.copy, 'trace a letter', 'ا', 'alif · ā'),
     ('a word to copy', card(glyph: 'بيت', word: true, meaning: 'house', level: Assistance.copy), CardTheme.copy, 'copy a word', 'بيت', 'house'),
     ('dictation', card(glyph: 'بيت', word: true, dictation: true, meaning: 'house'), CardTheme.hear, 'by ear', '', 'house'),
     ('a letter by its name', card(example: 'ab'), CardTheme.name, 'by its name', 'alif', 'as in ab'),
