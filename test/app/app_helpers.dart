@@ -155,6 +155,8 @@ Future<AppServices> testServices({
   PwaInstallBridge? pwaInstall,
   bool placed = true,
   String? deviceLanguage,
+  bool sharing = false,
+  DateTime Function()? clock,
 }) async {
   installScriptFonts();
   AppServices.handFontsByThemselves = false;
@@ -183,6 +185,8 @@ Future<AppServices> testServices({
     speech: speech,
     pwaInstall: pwaInstall,
     deviceLanguage: deviceLanguage,
+    sharing: sharing,
+    clock: clock,
   );
 }
 

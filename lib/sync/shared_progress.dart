@@ -88,6 +88,17 @@ Map<String, Object?> sharedAnswer(StoredAttempt a) {
 
 T? _as<T>(Object? v) => v is T ? v : null;
 
+/// A newer version of the app wrote this. It is to be left alone: neither
+/// read nor written over.
+class NewerFormat implements Exception {
+  const NewerFormat(this.version);
+
+  final Object? version;
+
+  @override
+  String toString() => 'NewerFormat($version)';
+}
+
 /// Everything that devices share. [merge] gives the same result in whatever
 /// order and however often devices meet.
 class SharedProgress {
@@ -103,6 +114,8 @@ class SharedProgress {
   /// Progress after "erase everything": all that is older is dropped, on
   /// every device.
   const SharedProgress.erased(Stamp at) : this(generation: at);
+
+  static const version = 1;
 
   final Stamp generation;
   final Map<String, SharedItem> items;
@@ -130,7 +143,7 @@ class SharedProgress {
   }
 
   Map<String, Object?> toJson() => {
-        'v': 1,
+        'v': version,
         'generation': generation.toJson(),
         'items': {for (final e in items.entries) e.key: e.value.toJson()},
         'proficiency': {for (final e in proficiency.entries) e.key: e.value.toJson()},
@@ -139,7 +152,11 @@ class SharedProgress {
         'answers': answers,
       };
 
-  factory SharedProgress.fromJson(Map j) => SharedProgress(
+  /// Throws [NewerFormat].
+  factory SharedProgress.fromJson(Map j) {
+    final v = j['v'];
+    if (v is! int || v > version) throw NewerFormat(v);
+    return SharedProgress(
         generation: Stamp.fromJson(j['generation']),
         items: {for (final e in (j['items'] as Map).entries) '${e.key}': SharedItem.fromJson(e.value as Map)},
         proficiency: {for (final e in (j['proficiency'] as Map).entries) '${e.key}': Shared.fromJson(e.value as Map)},
@@ -147,6 +164,7 @@ class SharedProgress {
         days: {...(j['days'] as List).cast<String>()},
         answers: {for (final e in (j['answers'] as Map).entries) '${e.key}': (e.value as Map).cast<String, Object?>()},
       );
+  }
 }
 
 Map<String, V> _unite<V>(Map<String, V> a, Map<String, V> b, V Function(V, V) both) {

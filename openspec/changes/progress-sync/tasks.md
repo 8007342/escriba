@@ -6,11 +6,11 @@
 
 ## 2. The merge, without iCloud (after 1.3.0)
 - [ ] 2.1 Measure real item and answer sizes
-- [ ] 2.2 Stamps beside the item states, written on every change; existing progress is stamped with its own last answer
+- [x] 2.2 Stamps in the records of the item states, written on every change; existing progress is stamped with its own last answer
 - [x] 2.3 The merge in plain Dart (`lib/sync`); tests with devices meeting in random order, twice, and with wrong clocks
-- [ ] 2.4 Answers without strokes, per device and day; practice days
-- [ ] 2.5 Generations and erasing
-- [ ] 2.6 Two app instances sharing through a pretend cloud, in tests
+- [ ] 2.4 Answers without strokes, per device and day (practice days are done)
+- [x] 2.5 Generations and erasing
+- [x] 2.6 Two app instances sharing in tests, over real databases
 
 ## 3. iCloud (needs 1.2)
 - [ ] 3.1 The capability and the container, under the agreed name

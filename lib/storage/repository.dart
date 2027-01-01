@@ -63,7 +63,9 @@ abstract class Repository {
 
   // ---- erase
   /// Removes every stored record; the app returns to first-run defaults.
-  Future<void> eraseAll();
+  /// Erases everything; what is in [keep] is there as prefs afterwards, in
+  /// the same step.
+  Future<void> eraseAll({Map<String, Object?> keep = const {}});
 
 }
 

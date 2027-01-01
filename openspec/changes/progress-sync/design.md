@@ -16,7 +16,7 @@ Each state gets a stamp from a hybrid logical clock: the device's time, but neve
 
 States from before the stamps get the time of their own last answer (or the last review of their card; without either, the oldest stamp there is), not the time of the update. So a device that was only updated last does not win over one that was practised more recently.
 
-The stamp changes with every change of a state, not only with an answer: "I know this" and placement change it too. It is kept beside the state, not in it.
+The stamp changes with every change of a state, not only with an answer: "I know this" and placement change it too. Saving the same state again is no change. The stamp is stored inside the record of its state, under `~at`, in one write: a crash cannot leave a new state with an old stamp, and the database keeps its format. The stamp of the languages lies in the profile's settings in the same way.
 
 Cost: if the same item is practised on two devices before they meet, one of the two states is dropped. Its answers stay in the history (D2), but do not count toward the step or the review date.
 
@@ -37,13 +37,13 @@ It becomes possible if those inputs are stored and the spread gets a fixed seed.
 ## D3. Proficiency, languages, settings
 
 - Proficiency per script: one unit per script, as D1.
-- Languages and alphabets: one unit, as D1.
+- Languages and alphabets: one unit, as D1. Only a choice by the learner gets a stamp. A profile that is merely stored gets none, so a fresh install never wins; languages chosen before the stamps get the oldest stamp there is.
 - Pen, hand side, text size, practice mode, how the learner writes: stay on the device.
 - Style votes: later.
 
 ## D4. Erasing
 
-Progress has a generation. "Erase everything" starts a new one, and everything of an older generation is dropped wherever it turns up. Practice on a device that did not yet know of the erasure is dropped too: erasing must win.
+Progress has a generation. "Erase everything" starts a new one, and everything of an older generation is dropped wherever it turns up. Practice on a device that did not yet know of the erasure is dropped too: erasing must win. The device's name and the new generation are written in the same step that erases the rest.
 
 ## D5. iCloud
 
@@ -57,6 +57,10 @@ Progress has a generation. "Erase everything" starts a new one, and everything o
 - **Not chosen: iCloud key-value storage.** It holds 1 MB and 1024 keys in all, and keeps one side of a conflict without asking us.
 
 ## D6. Things to know
+
+- Only named fields of a state are sent (`sharedStateFields`). A test fails when a state gets a new field, until someone has looked at it.
+- The place up to which iCloud was read may be stored only after `adopt` is done; otherwise a crash between the two would lose changes.
+- Nothing in the app reads answers of other devices yet.
 
 - Fields in the production database can never be removed. Keep each document in one versioned field.
 - A newer app may write what an older one cannot read: the older one leaves such a record alone.
