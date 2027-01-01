@@ -36,13 +36,108 @@ What it says:
 
 - **From the third session on the pool is not the problem, the choice is.** With Russian, 139 words could be written after session 5 and 15 had been asked. Words are a quarter of the cards while letters are left, the same three come back for every due letter, and a letter that is met is asked alone three to five times.
 - **In sessions 1 and 2 the pool is the problem.** Two or three words at most can be written with the first letters; in Korean two after session 3.
+- **Words were hardly ever learned.** A word needs two good recalls, and the count began again with every session, so after 30 sessions an average learner of Russian had 12 words that spaced repetition looked after.
 - **Chinese has 50 words in all**, and an average learner has met every one after 30 sessions.
 
 ## Decisions
 
 - **D1 A letter in a word.** When the planner picks a letter to be asked from memory that was met before (learning, or practice ahead of its date), it looks for a word of known letters that holds it and asks that instead: first words never asked, then those longest ago, never one of today. The word's answer is already counted for each of its letters (`_reviewLetters`). Missed letters, letters not met and look-alike pairs stay alone. Words are at most half of the cards while letters are left.
 - **D2 Words in turn.** The word that reviews due letters was the one holding most of them, which is the same one tomorrow. Words of today count far less, and words not met yet more.
-- **D3 A rest for the word written well today.** Its second recall counts tomorrow, when it also teaches more.
+- **D3 A rest for the word written well today.** Its second recall counts tomorrow, when it also teaches more. For that, an adult's word keeps its count of recalls from one session to the next (`mastery.dart`); from then on spaced repetition decides when it is due. A word missed comes back after a few other cards, no longer as the next but one.
 - **D4 One unknown letter, shown.** While fewer than a handful of new words can be written, a short word with exactly one letter not known yet, begun or among the next ones, is offered to copy. It changes nothing in what the app believes of that letter.
 - **D5 A mixed order.** New words are sorted by length and by how well they are understood, which is the same order for everybody and every day. Each session now moves them by up to a letter or so.
-- **D6 Scribbles words.** About a thousand words per Scribbles language stand there already, explained by the writers. They are read at run time from `assets/scribbles/<lang>.json`, so nothing is stored twice. For scripts other than Latin the sound is taken from the sentence's reading when both have the same number of words, and a word without a sound is left out.
+- **D6 Scribbles words.** About a thousand words per Scribbles language stand there already, explained by the writers. Words whose meaning the packs already have are left out. They are read at run time from `assets/scribbles/<lang>.json`, so nothing is stored twice. For scripts other than Latin the sound is taken from the sentence's reading when both have the same number of words, and a word without a sound is left out. Arabic is not read at all: its readings carry the endings of the sentence, which the word alone does not have.
+- **D7 Korean blocks.** A syllable block is known when its letters are. Before, each block of a word had to be learned as an item of its own.
+- **D8 Another example.** The example word on a letter's card follows the number of times the letter was met.
+
+## After
+
+The same learners and seeds, with the words of the packs only. `known5`, `30`: letters known after 5 and 30 sessions; `wacq`: words learned, so that spaced repetition looks after them.
+
+```
+script   learner   deck |words1    3    5   30|pool1    3    5   30|lett  share  gap  day  max stale    new  right| letters kept  words kept known5  30  wacq
+latn-es  weak       295 |     9   19   28  127|  246  278  290  295|  30    86%   60  19%  2.1     9    0%(0)   77%|         6.4        90.5    32   33   101
+latn-es  average    295 |    14   34   53  230|  253  290  295  295|  15    94%   83   9%  1.6     7    0%(0)   88%|         6.6       175.4    33   33   183
+latn-es  strong     295 |    14   38   66  295|  265  295  295  295|  10    96%   76   4%  1.4     5    0%(0)   94%|         6.5       239.1    33   33   288
+hebr     weak       355 |     1   10   18  115|    0   10   52  355|  41    61%   55  21%  1.8    13    2%(1)   69%|        35.8        65.6    13   41    69
+hebr     average    355 |     2   13   24  203|    1   41  229  355|  41    76%   85   9%  1.5     9    1%(1)   82%|        38.2       151.9    23   41   149
+hebr     strong     355 |     4   17   31  284|    3  110  338  355|  41    83%   93   4%  1.2     9    1%(1)   89%|        37.8       229.3    32   41   237
+arab     weak       352 |     1   12   22  140|    1   18   52  352|  32    70%   52  22%  1.8    12    1%(1)   71%|        29.9        75.0    15   32    73
+arab     average    352 |     2   16   26  215|    4   41  127  352|  32    82%   89  10%  1.6     9    1%(1)   84%|        30.4       159.7    22   32   150
+arab     strong     352 |     3   17   31  288|    4   74  265  352|  32    87%  104   4%  1.4     8    0%(1)   90%|        30.7       235.3    29   32   243
+cyrl     weak       263 |     2   10   17  110|    0   16   64  263|  33    69%   56  20%  1.9    12    1%(1)   70%|        30.5        74.6    15   33    81
+cyrl     average    263 |     2   14   23  205|    1   47  138  263|  33    82%   80   8%  1.4     9    1%(1)   84%|        31.2       159.4    23   33   168
+cyrl     strong     263 |     4   17   31  263|    4   97  219  263|  33    87%   76   5%  1.4     8    1%(1)   90%|        31.6       214.7    30   33   258
+jpan     weak       409 |     1   11   19  101|    0    8   24  229|  78    34%   39  25%  1.9    13    4%(1)   58%|        53.1        27.7    13   73    18
+jpan     average    409 |     3   13   22  130|    2   20   47  261| 118    31%   66  12%  1.6    12    3%(1)   62%|        88.4        60.4    21  113    30
+jpan     strong     409 |     4   15   25  139|    3   30   63  284| 154    29%   97   6%  1.3    13    2%(1)   67%|       124.4        91.6    26  151    39
+hans     weak        50 |     1    6    8   47|    0    3    5   48|  73    31%   39  31%  2.1    17    8%(1)   60%|        50.2        24.3    13   67    20
+hans     average     50 |     2    7   12   50|    0    5   10   50|  88    36%   62  20%  1.6    15    4%(1)   72%|        75.6        43.9    21   88    50
+hans     strong      50 |     2    9   15   50|    1    8   13   50|  88    39%   60  18%  1.5    13    4%(1)   82%|        77.3        46.4    27   88    50
+hang     weak       295 |     0    6   12  108|    0    4   15  290| 101    35%   43  24%  1.8    14    3%(1)   64%|        75.0        33.3    19   98    21
+hang     average    295 |     0   11   20  170|    1   16   50  295| 103    57%   95   9%  1.4    11    1%(1)   75%|        98.3       118.0    36  108   101
+hang     strong     295 |     0   13   25  232|    1   26  107  295| 103    67%  107   4%  1.2     8    0%(1)   85%|       100.4       189.2    46  108   177
+deva     weak       294 |     1   11   17  108|    1   15   44  291|  69    41%   44  24%  1.9    12    2%(1)   62%|        52.0        40.3    15   68    36
+deva     average    294 |     2   16   25  195|    3   40   74  294|  69    62%   97   8%  1.4    10    1%(1)   77%|        62.5       134.2    23   69   115
+deva     strong     294 |     4   17   31  244|    6   48  100  294|  69    72%  108   5%  1.1     9    0%(1)   84%|        63.8       200.7    29   69   195
+```
+
+With the words of the Scribbles, where they are used:
+
+```
+script   learner   deck |words1    3    5   30|pool1    3    5   30|lett  share  gap  day  max stale    new  right| letters kept  words kept known5  30  wacq
+latn-es  weak       713 |     9   20   31  131|  559  679  707  713|  30    86%   59  19%  2.0     9    0%(0)   78%|         6.2        92.3    33   33   100
+latn-es  average    713 |    11   29   49  238|  613  707  713  713|  17    93%   85   9%  1.7     7    0%(0)   88%|         6.3       178.1    33   33   177
+latn-es  strong     713 |    13   35   65  334|  629  713  713  713|  13    96%   84   4%  1.4     5    0%(0)   94%|         6.4       265.5    33   33   265
+hebr     weak       929 |     1    9   16  104|    0   16   87  929|  41    58%   54  22%  1.7    12    1%(1)   67%|        35.5        63.9    13   41    66
+hebr     average    929 |     2   14   26  222|    1   71  483  929|  41    76%   83   9%  1.5    11    1%(1)   81%|        37.6       155.4    21   41   137
+hebr     strong     929 |     5   17   32  296|    6  306  901  929|  41    83%  104   4%  1.3     7    0%(1)   90%|        38.1       238.1    31   41   229
+jpan     weak       725 |     1   12   19  106|    0   14   39  482|  75    35%   31  28%  2.0    13    3%(1)   57%|        49.3        24.9    14   68    15
+jpan     average    725 |     3   15   24  148|    3   31   79  545| 121    29%   73  10%  1.5    13    2%(1)   62%|        90.1        63.7    21  115    24
+jpan     strong     725 |     5   19   32  156|    5   55  123  591| 161    28%   99   4%  1.2    14    2%(1)   68%|       131.5        97.9    28  160    32
+hang     weak       462 |     0    7   14  111|    0    7   20  441|  98    36%   42  23%  1.8    13    2%(1)   62%|        69.6        32.0    18   93    22
+hang     average    462 |     0   13   23  190|    1   21   77  462| 105    57%  114   8%  1.4    12    1%(1)   76%|        98.0       125.5    36  108   105
+hang     strong     462 |     0   14   30  245|    1   40  193  462| 102    68%  125   4%  1.1     9    0%(1)   85%|       100.1       199.6    47  108   178
+```
+
+- Nobody keeps fewer letters or words a week later than before. Letters known after five sessions are the same to within two, and more in Korean.
+- The cost: 1 to 4% of the word cards hold one letter not known yet (8% for the weak learner of Chinese), and never two.
+- The words of the Scribbles widen what can be written far more than what is met in 30 sessions: the number of cards is then the limit.
+
+What this cannot show: whether it is less boring; real times; real forgetting. The memory of the learners is our own model. It assumes that a Korean block is nearly known with its letters, and that a letter copied inside a word teaches half of what it teaches alone. Compare the rows, do not read them as people.
+
+## Words for a beginner
+
+Words of two to seven letters, with those of the Scribbles where they are used, and how many can be written with the first 5 to 30 letters taught (`test/learning/word_counts_test.dart`).
+
+```
+track     letters  words | with the first 5   10   15   20   30 letters 
+latn-en       26    702 |               4   34   98  440  702         
+latn-es       33    713 |               2   25   67  434  678         
+latn-fr       42    781 |               2   11   63  461  673         
+jpan         262    725 |               6   16   40   78  120         
+arab          32    352 |               4   21   49   99  254         
+hans          88     50 |               2    4    9   10   14         
+hant          88     50 |               2    4    9   10   14         
+cyrl          33    263 |               5   28   54  113  206         
+hebr          41    929 |               5   19  126  465  919         
+deva          69    294 |               7   22   47   66  109         
+hang         108    462 |               0   15   33   33   33         
+grek          32    203 |               1    2   38   74  196         
+latn-hr       27    226 |               0   18   83  159  226         
+latn-it       28    209 |               1   46  136  197  209         
+cyrl-mk       31    222 |               4   28   69  146  219         
+latn-nah      26    138 |               1    5   35   55  138         
+latn-pt       38    220 |               1   28   94  145  209         
+latn-ro       31    223 |               2   17   95  161  222         
+telu          66    184 |               2    2   24   54   93         
+```
+
+For the content writers, most needed first:
+
+1. **Chinese, both scripts**: 50 words, 14 of them with the first 30 items. 72 of the 88 items stand in fewer than three words. Needed: words made only of characters that are taught.
+2. **Korean**: none with the first 5 letters, 33 with the first 30. Needed: words of open syllables from the first letters.
+3. **Japanese**: 139 of 262 items stand in fewer than three short words, most of them katakana, joined sounds and kanji.
+4. **Nahuatl, Telugu, Greek**: 138, 184 and 203 words; one or two can be written with the first 5 letters, and 5, 2 and 2 with the first 10.
+5. **Russian, Hindi** and the other languages without Scribbles: 200 to 300 words.
+6. **Arabic**: the sound of each word alone for the words of the Scribbles; then they can be used here.

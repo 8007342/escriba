@@ -751,6 +751,14 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     );
     midRound ? _planner!.startRound(math.max(1, roundCards - _done), goesOn: true) : _newRound();
     unawaited(_persist(_planner!));
+    unawaited(_moreWords(all));
+  }
+
+  /// The words of the Scribbles sentences join once they are read.
+  Future<void> _moreWords(List<String> tracks) async {
+    for (final t in tracks) {
+      if (await s.loadSentenceWords(t)) _planner?.addWords(t, [for (final w in s.wordsFor(t)) w.item]);
+    }
   }
 
   /// The app reads the learner's hand to choose letters and their pace. For
@@ -1552,7 +1560,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     final name = native == null
         ? (roman ?? item.glyph)
         : (latin || roman == null || roman == native ? native : '$native ($roman)');
-    final ex = item.examplesFor(iso).firstOrNull ?? item.examples.firstOrNull;
+    final ex = exampleAt(item, iso, s.knownStates[item.stateKey]?.progress.attempts ?? 0);
     final meaning = (ex == null
             ? _meaning(item.meanings, c.script) ?? (item.names['en'] == null ? null : _meaning({'en': item.names['en']!}, c.script))
             : _meaning(ex.meanings, c.script))
@@ -1677,7 +1685,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     final item = _item;
     if (c == null || item == null || item.examples.isEmpty) return;
     s.speechScheduler.unlockFromGesture();
-    final ex = item.examples.first;
+    final ex = item.examples.firstWhere((e) => e.text == _view?.target.exampleWord, orElse: () => item.examples.first);
     final rate = adaptedSpeechRate(preset: _speechRatePreset, state: _stateOf(c));
     _audioCard = null;
     unawaited(s.speechScheduler.speakText(

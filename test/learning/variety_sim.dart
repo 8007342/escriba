@@ -9,12 +9,34 @@
 // They cannot say what bores a person, nor how long anyone needs.
 //
 // Printed by variety_tables_test.dart; held by variety_test.dart.
+import 'dart:io';
 import 'dart:math' as math;
 
+import 'package:escriba/app/adapters.dart';
+import 'package:escriba/app/sentence_words.dart';
+import 'package:escriba/content/catalog.dart';
 import 'package:escriba/learning/learning.dart';
+import 'package:escriba/scribbles/model.dart' show parseSentences;
 
 import 'helpers.dart' show Clock, testScheduler;
 import 'level_and_pace_sim.dart' show Deck;
+
+/// The scripts of the tables and the language whose Scribbles give them words.
+const varietyScripts = {
+  'latn-es': 'es', 'hebr': 'he', 'arab': null, 'cyrl': null, 'jpan': 'ja', 'hans': null, 'hang': 'ko', 'deva': null, //
+};
+
+/// What the app gives a learner of [script] who understands English; with
+/// [explained], the words of the Scribbles sentences too.
+Deck varietyDeck(Catalog cat, String script, {bool explained = true}) {
+  final letters = learningItemsFor(cat, script, understood: const ['en']);
+  final lang = varietyScripts[script];
+  final more = !explained || lang == null
+      ? const <SentenceWord>[]
+      : wordsOfSentences(parseSentences(File('assets/scribbles/$lang.json').readAsStringSync()), needsSound: !script.startsWith('latn'));
+  return Deck(script, letters,
+      [for (final w in wordEntriesFor(cat, script, letters, knownLanguages: const ['en'], explained: more)) w.item]);
+}
 
 const cardsPerSession = 30, sessionsPerDay = 2;
 
@@ -43,6 +65,7 @@ class Forgetter {
 
   /// Writes the letters of the script already (Spanish for who reads English).
   final bool literate;
+  Forgetter writing() => Forgetter(name, learns: learns, speed: speed, shape: shape, slip: slip, holds: holds, literate: true);
 }
 
 const weak = Forgetter('weak', learns: 0.22, speed: 2.0, shape: 0.80, slip: 0.14, holds: 0.7);
@@ -94,7 +117,9 @@ class Variety {
   /// Letters and words still written from memory a week after the last card:
   /// the sum of the chances.
   double lettersKept = 0, wordsKept = 0;
-  int acquired = 0;
+  /// Letters the planner takes for known after each session.
+  final List<int> known = [];
+  int wordsAcquired = 0;
 }
 
 Variety practise(
@@ -123,6 +148,13 @@ Variety practise(
         ..at = clock.t;
     }
   }
+  // A Korean block is nearly as well known as its letters.
+  final madeOf = {for (final i in deck.letters) if (i.madeOf.isNotEmpty) i.stateKey: i.madeOf};
+  double able(String key, DateTime now) {
+    final own = letters[key]!.chance(now), of = madeOf[key];
+    return of == null ? own : math.max(own, of.fold(0.95, (p, k) => p * letters[k]!.chance(now)));
+  }
+
   final reader = HandReader(), director = Director();
   var states = <String, ItemState>{};
   var prof = {deck.script: ScriptProficiency.fromReport(deck.script, who.literate ? SelfReport.fluent : SelfReport.never)};
@@ -142,6 +174,7 @@ Variety practise(
     reader: reader,
     focus: PracticeFocus(mode: mode),
   );
+  bool spells(SessionPlanner p, String k) => _knows(p, k) || madeOf[k] != null && madeOf[k]!.every((j) => _knows(p, j));
   SessionPlanner? planner;
   var opened = 0, run = 0;
   final lastAt = <String, int>{}, dayOf = <String, int>{};
@@ -181,7 +214,7 @@ Variety practise(
         inSession[key] = (inSession[key] ?? 0) + 1;
         final unknown = {
           for (final k in item.components)
-            if (!_knows(planner, k)) k,
+            if (!spells(planner, k)) k,
         }.length;
         if (unknown > 0 && c.purpose != CardPurpose.placement) {
           out.withNew++;
@@ -195,7 +228,7 @@ Variety practise(
       // The answer. Whoever does not know it waits, and writes over the model.
       final memory = c.assistance == Assistance.recall;
       final parts = item.isWord ? item.components : [key];
-      final knows = [for (final k in parts) rnd.nextDouble() < letters[k]!.chance(now)];
+      final knows = [for (final k in parts) rnd.nextDouble() < able(k, now)];
       final waits = memory && knows.contains(false);
       final slips = rnd.nextDouble() < who.slip * (item.isWord ? 1.5 : 1);
       final legible = !slips;
@@ -245,8 +278,9 @@ Variety practise(
     out.lettersBy.add(out.letters.length);
     out.most.add(inSession.values.fold(0, math.max));
     final p = planner!;
-    final able = {for (final i in deck.letters) if (_knows(p, i.stateKey)) i.stateKey};
-    out.pool.add(deck.words.where((w) => w.components.every(able.contains)).length);
+    out.known.add(deck.letters.where((i) => _knows(p, i.stateKey)).length);
+    final can = {for (final i in deck.letters) if (spells(p, i.stateKey)) i.stateKey};
+    out.pool.add(deck.words.where((w) => w.components.every(can.contains)).length);
     states = {...p.states};
     prof = {...p.proficiency};
     clock.advance(session % sessionsPerDay == sessionsPerDay - 1 ? const Duration(hours: 13) : const Duration(hours: 10));
@@ -254,7 +288,7 @@ Variety practise(
   final later = clock.t.add(const Duration(days: 7));
   out.lettersKept = letters.values.where((m) => m.strength < 1000).fold(0, (a, m) => a + (m.at == null || m.strength <= 0 ? 0 : m.chance(later)));
   out.wordsKept = words.values.fold(0, (a, m) => a + (m.strength <= 0 ? 0 : m.chance(later)));
-  out.acquired = {for (final i in deck.letters) if (states[i.stateKey]?.state.isAcquiredOrBetter ?? false) i.stateKey}.length;
+  out.wordsAcquired = deck.words.where((w) => states[w.stateKey]?.state.isAcquiredOrBetter ?? false).length;
   return out;
 }
 
@@ -275,7 +309,9 @@ num middle(List<num> xs) => xs.isEmpty ? 0 : (xs..sort())[xs.length ~/ 2];
 /// the 30 cards before them. new: word cards with a letter not known yet (most
 /// such letters in one word). right: answers from memory that were right.
 /// kept: letters and words still written from memory a week after the end.
-const varietyHeader = 'script   learner   deck |words1    3    5   30|pool1    3    5   30|lett  share  gap  day  max stale    new  right| letters kept  words kept acq';
+/// known: letters the planner takes for known after sessions 5 and 30; wacq:
+/// words it takes for learned.
+const varietyHeader = 'script   learner   deck |words1    3    5   30|pool1    3    5   30|lett  share  gap  day  max stale    new  right| letters kept  words kept known5  30  wacq';
 
 String varietyRow(Deck d, Forgetter who, List<Variety> r) {
   String n(num v, [int w = 5]) => v.round().toString().padLeft(w);
@@ -289,5 +325,5 @@ String varietyRow(Deck d, Forgetter who, List<Variety> r) {
       '${avg(r.map((v) => avg(v.most.take(10)))).toStringAsFixed(1).padLeft(5)}${n(avg(r.map((v) => v.stale)), 6)}'
       '${pct(avg(r.map((v) => v.withNew / math.max(1, v.wordCards))), 6)}(${r.map((v) => v.mostNew).fold(0, math.max)})'
       '${pct(avg(r.map((v) => v.legible / math.max(1, v.graded))), 6)}|'
-      '${avg(r.map((v) => v.lettersKept)).toStringAsFixed(1).padLeft(12)}${avg(r.map((v) => v.wordsKept)).toStringAsFixed(1).padLeft(12)}${n(avg(r.map((v) => v.acquired)))}';
+      '${avg(r.map((v) => v.lettersKept)).toStringAsFixed(1).padLeft(12)}${avg(r.map((v) => v.wordsKept)).toStringAsFixed(1).padLeft(12)}${n(at((v) => v.known, 5), 6)}${n(at((v) => v.known, 30))}${n(avg(r.map((v) => v.wordsAcquired)), 6)}';
 }

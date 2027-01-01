@@ -16,6 +16,7 @@ import 'scheduling.dart';
 import 'stats.dart';
 
 part 'hand_path.dart';
+part 'word_choice.dart';
 
 /// Why a card is in the queue (practice-session "Never-empty practice
 /// queue").
@@ -406,6 +407,10 @@ class SessionPlanner {
   /// the accelerated path are open.
   bool get isCruising => config.accelerates(profile) && zpdZone == ZpdZone.accelerate;
   late final _Hands _hands;
+  late final _WordChoice _choice = _WordChoice(this);
+
+  /// More words of [script] to choose from (they arrived later).
+  void addWords(String script, Iterable<LearningItem> words) => _choice.add(script, words);
 
   /// Whether the cards of [script] show its second hand now.
   bool inSecondHand(String script) => _hands.model[script] ?? false;
@@ -437,6 +442,18 @@ class SessionPlanner {
     final st = _state(key);
     return st != null && (st.state.isAcquiredOrBetter || config.accelerates(profile) && st.met);
   }
+
+  /// Whether the learner can write [key] inside a word: it is known, or made
+  /// of known letters.
+  bool _spells(String key) {
+    if (_knows(key)) return true;
+    final of = _letterByKey[key]?.madeOf ?? const <String>[];
+    return of.isNotEmpty && config.accelerates(profile) && of.every(_knows);
+  }
+
+  /// No word asks for letters that are not known, however it came to be one of
+  /// the learner's own (a placement asked for it, say).
+  bool _canAsk(LearningItem i) => !i.isWord || !_choice.turns || i.components.every(_spells);
 
   final Map<String, List<LearningItem>> _byScript = {};
   final Map<String, String> _sharedOwner = {};
@@ -911,7 +928,12 @@ class SessionPlanner {
     final written = _hands.written(open, o);
     final own = _hands.keyIn(item, written);
     final last = _outcomeKeys.lastIndexOf(key);
-    final gap = last < 0 ? null : _outcomeKeys.length - 1 - last;
+    final gap = last >= 0
+        ? _outcomeKeys.length - 1 - last
+        // A word written on another day comes after plenty of others.
+        : item.isWord && _choice.turns && (_state(key)?.recent.isNotEmpty ?? false)
+        ? _sinceBefore
+        : null;
     final expected = expectedTime(
         item, baseline, config.noveltyFactor(masteredCount(item.script)));
     final card = open;
@@ -957,7 +979,7 @@ class SessionPlanner {
       rungSkip: effectiveRungSkip,
       quick: item.isQuick,
       cruising: isCruising,
-      adult: config.accelerates(profile) && !_unsure,
+      adult: config.accelerates(profile) && (item.isWord && _choice.turns || !_unsure),
       schedule: schedule,
       facet: card?.facet.name ?? 'form',
     );
@@ -972,6 +994,7 @@ class SessionPlanner {
     if (written != null && item.isWord && o.legible && o.level == Assistance.recall) {
       updated = updated.withFacetReview('form@$written', record, _scheduler);
     }
+    if (_choice.skipsRungs(item, o, updated)) updated = updated.withProgress(updated.progress.straightToRecall());
     if (helped && prior.isDue(o.at)) updated = _forgottenByNow(updated, o, record);
     updated = _meet(key, updated, o);
     _states[own] = updated;
@@ -990,6 +1013,8 @@ class SessionPlanner {
       _comeBack(key);
       if (config.accelerates(profile) && item.isWord) _wordHelped(item);
     }
+    // A missed word comes back after a few others, not at once.
+    if (!o.legible && item.isWord && _choice.turns) _heldUntil[key] = _issued.length + config.helpedGap;
     if (!schedule && !o.legible) {
       _slips.add(key);
       _rechecks[key] = _issued.length + config.recheckGap;
@@ -1105,6 +1130,8 @@ class SessionPlanner {
     return _states[own]!;
   }
 
+  static const _sinceBefore = 30;
+
   /// Words that needed their model, and how often this session.
   final Map<String, int> _helpedWords = {};
 
@@ -1116,8 +1143,11 @@ class SessionPlanner {
   void _wordHelped(LearningItem w) {
     final now = _now();
     // One of its letters may be gone: those due are asked alone, or the same
-    // words would be chosen for them again and again.
-    _askAlone.addAll(w.components.where((k) => _state(k)?.isDue(now) ?? false));
+    // words would be chosen for them again and again; so are those on their way.
+    _askAlone.addAll(w.components.where((k) {
+      final st = _state(k);
+      return st != null && (st.isDue(now) || _choice.turns && !st.state.isAcquiredOrBetter);
+    }));
     final n = _helpedWords[w.stateKey] = (_helpedWords[w.stateKey] ?? 0) + 1;
     if (n < config.wordHelpsBeforeRest) return;
     double known(String k) {
@@ -1187,7 +1217,7 @@ class SessionPlanner {
       final st = _state(e.key);
       if (st == null) continue;
       final item = _items.values.where((i) => i.stateKey == e.key && _activeScripts.contains(i.script)).firstOrNull;
-      if (item == null || st.isDue(_now()) || !_scriptAllowed(item.script) || _cardsSince(e.key) == 0) continue;
+      if (item == null || !_canAsk(item) || st.isDue(_now()) || !_scriptAllowed(item.script) || _cardsSince(e.key) == 0) continue;
       final card = _toCard(_Cand(item, _Kind.extra, st.level, CardPurpose.consolidation));
       if (admits(card)) return card;
     }
@@ -1476,8 +1506,8 @@ class SessionPlanner {
 
   // ---- letters reviewed in words
 
-  /// A word that reviews letters due now: the one with the most of them, the
-  /// shortest of those. (In the first hand, whose letters are due.)
+  /// A word that reviews letters due now: the one with the most of them, and
+  /// not the same one every time. (In the first hand, whose letters are due.)
   Card? _reviewWord(Band? band) {
     if (!focus.mode.admitsWords || focus.mode == PracticeMode.review || !config.accelerates(profile)) return null;
     final now = _now();
@@ -1494,7 +1524,7 @@ class SessionPlanner {
       };
       if (due.isEmpty) continue;
       _Cand? best;
-      var top = 0;
+      var top = double.negativeInfinity;
       for (final w in _words[script] ?? const <LearningItem>[]) {
         if (isSetAside(w.stateKey) || _rechecks.containsKey(w.stateKey) || _cardsSince(w.stateKey) < config.reviewWordGap) continue;
         if (_wordRests(w.stateKey)) continue;
@@ -1508,7 +1538,7 @@ class SessionPlanner {
             ? st.level
             : st.progress.levelForSession(sessionId);
         if (level != Assistance.recall) continue;
-        final score = 10 * n - w.components.length + (st == null ? 0 : 1);
+        final score = _choice.reviews(w, n, st);
         if (score <= top) continue;
         final c = _Cand(w, st != null && st.state.isAcquiredOrBetter && st.isDue(now) ? _Kind.review : _Kind.word, level,
             CardPurpose.word);
@@ -1536,7 +1566,7 @@ class SessionPlanner {
       final known = st.state.isAcquiredOrBetter;
       if (known ? !st.isDue(o.at) : !st.met || !config.accelerates(profile)) continue;
       if (!(verdicts?[key] ?? false)) {
-        if (known) _askAlone.add(key);
+        if (known || _choice.turns) _askAlone.add(key);
         continue;
       }
       if (st.key != _hands.keyIn(letter, written)) {
@@ -1825,35 +1855,45 @@ class SessionPlanner {
     return out;
   }
 
-  /// Words of [script] spelled only with acquired letters (once the script
-  /// has enough acquired letters): due word reviews, words being learned,
-  /// and the next few new words, shortest first.
+  /// Words of [script] spelled only with known letters (once the script has
+  /// enough of them): due word reviews, words being learned, and the next few
+  /// new words, short ones first. While there are hardly any new ones, also
+  /// words with one letter still unknown, shown.
   Iterable<_Cand> _wordCandidates(String script, DateTime now, Set<String> seen) sync* {
     final words = _words[script];
     if (words == null || words.isEmpty) return;
     final letters = _byScript[script] ?? const <LearningItem>[];
-    if ({for (final i in letters) if (_knows(i.stateKey)) i.stateKey}.length < config.wordsMinAcquiredLetters) return;
-    // 2–3 letter words from 3 acquired letters; longer ones once 80% of
-    // the first teaching group is acquired (content unlocks).
-    final first = (_groups[script] ?? const <List<LearningItem>>[]).firstOrNull ?? const <LearningItem>[];
-    final firstAcquired = first.where((i) => _knows(i.stateKey)).length;
-    final longOk = first.isNotEmpty && firstAcquired / first.length >= config.wordsUnlockAcquiredShare;
     var fresh = 0;
-    for (final w in reader == null ? words : _friendliestFirst(script)) {
-      if (w.components.length > 3 && !longOk && !(reader != null && w.familiarity >= 0.6)) continue;
-      if (!seen.add(w.stateKey)) continue;
-      if (!w.components.every(_knows)) continue;
-      final st = _state(w.stateKey);
-      final state = st?.state ?? MasteryState.newItem;
-      if (state == MasteryState.newItem) {
-        if (fresh++ >= 3) continue;
-        yield _Cand(w, _Kind.word, st?.level ?? _wordStart(w).level, CardPurpose.word);
-      } else if (state == MasteryState.learning) {
-        yield _Cand(w, _Kind.word, st!.progress.levelForSession(sessionId), CardPurpose.word);
-      } else if (st!.isDue(now)) {
-        yield _Cand(w, _Kind.review, st.level, CardPurpose.review);
+    if ({for (final i in letters) if (_knows(i.stateKey)) i.stateKey}.length >= config.wordsMinAcquiredLetters) {
+      // 2–3 letter words from 3 acquired letters; longer ones once 80% of
+      // the first teaching group is acquired (content unlocks).
+      final first = (_groups[script] ?? const <List<LearningItem>>[]).firstOrNull ?? const <LearningItem>[];
+      final firstAcquired = first.where((i) => _knows(i.stateKey)).length;
+      final longOk = first.isNotEmpty && firstAcquired / first.length >= config.wordsUnlockAcquiredShare;
+      final resting = <_Cand>[];
+      for (final w in reader == null ? words : _choice.ordered(script)) {
+        if (w.components.length > 3 && !longOk && !(reader != null && w.familiarity >= 0.6)) continue;
+        if (!seen.add(w.stateKey)) continue;
+        if (!w.components.every(_spells)) continue;
+        final st = _state(w.stateKey);
+        final state = st?.state ?? MasteryState.newItem;
+        if (state == MasteryState.newItem) {
+          if (fresh++ >= 3) continue;
+          yield _Cand(w, _Kind.word, st?.level ?? _wordStart(w).level, CardPurpose.word);
+        } else if (state == MasteryState.learning) {
+          final c = _Cand(w, _Kind.word, st!.progress.levelForSession(sessionId), CardPurpose.word);
+          if (_choice.rests(st)) {
+            resting.add(c);
+          } else {
+            yield c;
+          }
+        } else if (st!.isDue(now)) {
+          yield _Cand(w, _Kind.review, st.level, CardPurpose.review);
+        }
       }
+      if (fresh == 0) yield* resting;
     }
+    if (fresh < config.shownWordsUnder) yield* _choice.shown(script);
   }
 
   /// Early reviews: the weakest acquired items of the active scripts
@@ -1875,7 +1915,7 @@ class SessionPlanner {
         if (!_owns(script, item.stateKey) || !seen.add(item.stateKey)) continue;
         final st = _state(item.stateKey);
         if (!(item.isWord ? focus.mode.admitsWords : focus.mode.admitsLetters)) continue;
-        if (st == null || !st.state.isAcquiredOrBetter || st.isDue(now) || isSetAside(item.stateKey)) continue;
+        if (st == null || !st.state.isAcquiredOrBetter || st.isDue(now) || isSetAside(item.stateKey) || !_canAsk(item)) continue;
         var weak = st.card == null ? 0.5 : _scheduler.retrievability(st.card!, now);
         weak -= 0.2 * st.progress.recentFailures.length;
         out.add((weak, _Cand(item, _Kind.extra, st.level, CardPurpose.consolidation)));
@@ -2132,16 +2172,6 @@ class SessionPlanner {
     q.setRange(0, next.length, next);
   }
 
-  /// Short words first; one the learner understands on hearing it counts as
-  /// two letters shorter. (A word costs its place in the list to a fixed
-  /// planner.)
-  double _wordCost(LearningItem w) =>
-      reader == null ? w.order.toDouble() : w.order - 200000 * (w.familiarity >= 0.6 ? w.familiarity : 0);
-
-  final Map<String, List<LearningItem>> _friendly = {};
-  List<LearningItem> _friendliestFirst(String script) => _friendly.putIfAbsent(
-      script, () => [...?_words[script]]..sort((a, b) => _wordCost(a).compareTo(_wordCost(b))));
-
   /// How much each letter of [among] does for a word the learner
   /// understands from another language: 1 when it is the last one missing.
   Map<String, double> _opensFriendlyWords(String script, Set<String> among) {
@@ -2378,7 +2408,7 @@ class SessionPlanner {
           final st = _state(item.stateKey);
           if (st == null || !st.state.isAcquiredOrBetter || st.level != Assistance.recall) continue;
           if (isSetAside(item.stateKey) || _rechecks.containsKey(item.stateKey) || _cardsSince(item.stateKey) < 8) continue;
-          if (!_owns(script, item.stateKey) || !seen.add(item.stateKey)) continue;
+          if (!_canAsk(item) || !_owns(script, item.stateKey) || !seen.add(item.stateKey)) continue;
           // A due review is never spent on copying.
           if (shown && st.isDue(_now())) continue;
           final c = _Cand(item, st.isDue(_now()) ? _Kind.review : _Kind.extra, shown ? Assistance.copy : st.level,
@@ -2412,12 +2442,13 @@ class SessionPlanner {
     final pair = _letterExtras ? _nextContrast() : null;
     if (pair != null) return pair;
     if (focus.mode.admitsWords) {
-      LearningItem? asked, long;
+      LearningItem? asked;
+      _Cand? long;
       for (final script in _activeScripts) {
         if (!_scriptAllowed(script)) continue;
         for (final w in _words[script] ?? const <LearningItem>[]) {
           final st = _state(w.stateKey);
-          if (st == null || !st.state.isAcquiredOrBetter || isSetAside(w.stateKey) || _cardsSince(w.stateKey) < 8) continue;
+          if (st == null || !st.state.isAcquiredOrBetter || isSetAside(w.stateKey) || _cardsSince(w.stateKey) < 8 || !_canAsk(w)) continue;
           if (!st.facets.containsKey(CardFacet.meaningToWrite.name) ||
               _heard(w) && !st.facets.containsKey(CardFacet.dictation.name)) {
             asked ??= w;
@@ -2425,12 +2456,12 @@ class SessionPlanner {
         }
         for (final c in _wordCandidates(script, _now(), {})) {
           if (_state(c.item.stateKey) == null && !isSetAside(c.item.stateKey) &&
-              c.item.components.length > (long?.components.length ?? 2)) {
-            long = c.item;
+              c.item.components.length > (long?.item.components.length ?? 2)) {
+            long = c;
           }
         }
       }
-      if (long != null) return _toCard(_Cand(long, _Kind.word, _wordStart(long).level, CardPurpose.word));
+      if (long != null) return _toCard(long);
       // Known words asked another way are for who has nothing left to learn.
       if (asked != null && !_candidates().any((c) => c.kind != _Kind.extra && c.kind != _Kind.review)) {
         return _toCard(_Cand(asked, _Kind.extra, Assistance.recall, CardPurpose.consolidation));
@@ -2505,13 +2536,13 @@ class SessionPlanner {
         // Script-major: each script in turn gives its best card.
         final pick = _pickRoundRobin(
             cands.where((c) => pass >= 1 || _ready(c)), pass >= 2);
-        if (pick != null) return _toCard(pick);
+        if (pick != null) return _toCard(_choice.holding(pick) ?? pick);
         continue;
       }
       for (final kind in order) {
         final pick = _pickRoundRobin(cands.where((c) =>
             c.kind == kind && (pass >= 1 || _ready(c))), pass >= 2);
-        if (pick != null) return _toCard(pick);
+        if (pick != null) return _toCard(_choice.holding(pick) ?? pick);
       }
     }
     return null;
@@ -2556,7 +2587,7 @@ class SessionPlanner {
         case _Kind.word:
           // Unseen words, then the longest unseen active word.
           final c = _cardsSince(b.item.stateKey).compareTo(_cardsSince(a.item.stateKey));
-          return c != 0 ? c : _wordCost(a.item).compareTo(_wordCost(b.item));
+          return c != 0 ? c : _choice.cost(a.item).compareTo(_choice.cost(b.item));
         case _Kind.fresh:
           final ra = _freshRank[a.item.stateKey], rb = _freshRank[b.item.stateKey];
           if (ra != null && rb != null && ra != rb) return ra.compareTo(rb);
@@ -2695,6 +2726,7 @@ class SessionPlanner {
     }
     final key = _items[card.itemId]!.stateKey;
     _hands.issued(card);
+    _choice.issued(card);
     if (card.isNew && !card.isWord) {
       _introduced.add(key);
       _batch.add(key);
