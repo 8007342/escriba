@@ -228,10 +228,13 @@ class IdbRepository extends Repository {
 
   // ---- erase
   @override
-  Future<void> eraseAll() async {
+  Future<void> eraseAll({Map<String, Object?> keep = const {}}) async {
     final txn = _d.transactionList(_allStores, idbModeReadWrite);
     for (final name in _allStores) {
       await txn.objectStore(name).clear();
+    }
+    for (final e in keep.entries) {
+      await txn.objectStore(storePrefs).put(jsonCopy<Object?>(e.value)!, e.key);
     }
     await txn.completed;
   }

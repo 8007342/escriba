@@ -138,6 +138,13 @@ void repositoryContract(String name, Repository Function() create) {
       expect(await repo.styleVotes(), isEmpty);
     });
 
+    test('erase keeps only what it is told to', () async {
+      await repo.putPref('weights', [1, 2]);
+      await repo.putPref('name', 'old');
+      await repo.eraseAll(keep: {'name': 'new', 'at': [1, 0, 'x']});
+      expect(await repo.allPrefs(), {'name': 'new', 'at': [1, 0, 'x']});
+    });
+
     test('closed repository throws', () async {
       await repo.close();
       expect(() => repo.loadProfile(), throwsA(isA<RepositoryClosedException>()));

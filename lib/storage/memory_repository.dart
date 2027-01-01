@@ -156,12 +156,14 @@ class MemoryRepository extends Repository {
   }
 
   @override
-  Future<void> eraseAll() async {
+  Future<void> eraseAll({Map<String, Object?> keep = const {}}) async {
     _check();
     _profile = null;
     _items.clear();
     _attempts.clear();
-    _prefs.clear();
+    _prefs
+      ..clear()
+      ..addAll(jsonCopyMap(keep));
     _nextId = 1;
   }
 }
