@@ -194,7 +194,7 @@ class PracticePage extends StatelessWidget {
       if (vm.styles.isNotEmpty && !asks) ...[
         if (!tight) const BlankLine(),
         PencilLine('which hand do you like?', margin: MarginNote('style', color: NotebookPalette.pencil)),
-        for (final st in vm.styles) _StyleVote(vm: vm, style: st, size: m.lineSpacing * 0.7),
+        for (final st in vm.styles) _StyleVote(vm: vm, style: st, size: m.lineSpacing * 0.62),
       ],
       // What may not fit comes last; the page scrolls.
       if (tight) ...more,

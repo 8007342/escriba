@@ -19,4 +19,4 @@
 
 ## 4. Proof
 - [x] 4.1 Screenshots looked at
-- [ ] 4.2 analyze and the whole suite
+- [x] 4.2 analyze and the whole suite
