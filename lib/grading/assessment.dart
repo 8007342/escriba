@@ -178,7 +178,13 @@ class Assessment {
     this.judge,
     this.ownShape = false,
     this.measures = const {},
-  });
+    bool? readable,
+  }) : readable = readable ?? legible;
+
+  /// It can be read: complete, and the right letter or word, however ugly
+  /// (`r3-reading`). Judged only when it was graded for reading; else the same
+  /// as [legible]. A readable answer that is not [legible] still has its marks.
+  final bool readable;
 
   /// What the verdict rests on, for the pen bench and its replay: numbers, and
   /// under `nearest` what the ink resembles most. Not stored.
@@ -200,7 +206,7 @@ class Assessment {
   /// [judge] of joined writing nothing here can read: it is no pass and no
   /// failure either, and counts for nothing.
   static const eye = 'eye';
-  bool get byEye => judge == eye;
+  bool get byEye => judge == eye && !readable;
 
   /// The right letter in a shape of the learner's own, unlike every model:
   /// only the model-free qualities were measured (`nf-latin-letters`).
@@ -255,6 +261,7 @@ class Assessment {
     double? beauty,
     InkHighlight? highlight,
     Map<String, Object>? measures,
+    bool? readable,
   }) => Assessment(
     graderVersion: graderVersion,
     legible: legible,
@@ -274,6 +281,7 @@ class Assessment {
     judge: judge,
     ownShape: ownShape,
     measures: measures ?? this.measures,
+    readable: readable ?? this.readable,
   );
 
   Map<String, Object?> toJson() => {
@@ -290,6 +298,7 @@ class Assessment {
     'beauty': beauty,
     'judge': ?judge,
     if (ownShape) 'ownShape': true,
+    if (readable != legible) 'readable': readable,
   };
 }
 

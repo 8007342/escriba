@@ -35,6 +35,7 @@ class _WordsInGrader extends FakeGrader {
     String? styleKey,
     StyleProfile? profile,
     RefGlyph? reference,
+    bool forReading = false,
   }) async {
     styles.add(styleKey!);
     legible = glyph.length == 1 || styleKey == wordsIn;

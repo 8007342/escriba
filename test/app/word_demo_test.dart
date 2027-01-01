@@ -308,6 +308,7 @@ class _Spy extends FakeGrader {
     String? styleKey,
     StyleProfile? profile,
     RefGlyph? reference,
+    bool forReading = false,
   }) {
     offered.add(reference);
     return super.grade(strokes: strokes, frame: frame, glyph: glyph, style: style, reference: reference);
