@@ -101,7 +101,9 @@ void main() {
   shot('card-copy', 'arab', 'بيت', copy, word: true);
   shot('card-memory', 'cyrl', 'мама', recall, word: true);
   shot('card-checked', 'cyrl', 'ж', copy, check: true);
-  shot('card-left-hand', 'cyrl', 'мама', copy, word: true, left: true, on: {'tablet-landscape': screens['tablet-landscape']!});
+  shot('card-left-hand', 'cyrl', 'мама', copy, word: true, left: true, on: {'tablet-landscape': screens['tablet-landscape']!, 'phone-portrait': screens['phone-portrait']!});
+  shot('card-left-hand', 'arab', 'بيت', recall, word: true, left: true, on: {'tablet-portrait': screens['tablet-portrait']!});
+  shot('card-left-hand-larger-text', 'cyrl', 'ж', copy, left: true, textSize: 1.35, on: {'tablet-portrait': screens['tablet-portrait']!});
   final two = {'tablet-landscape': screens['tablet-landscape']!, 'phone-portrait': screens['phone-portrait']!};
   shot('kind-copy', 'cyrl', 'р', copy, on: two);
   shot('kind-sound', 'jpan', 'お', recall, on: two);

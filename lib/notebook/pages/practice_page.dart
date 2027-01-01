@@ -11,7 +11,6 @@ import '../../ink/writing_canvas.dart';
 import '../../notebook_ui/notebook_ui.dart';
 import '../paper_painter.dart';
 import 'card/ask_line.dart';
-import 'card/card_ask.dart';
 import 'card/card_layout.dart';
 import 'card/card_theme.dart';
 import 'card/erased_ink.dart';
@@ -147,7 +146,6 @@ class PracticePage extends StatelessWidget {
           direction: t.direction,
           lines: [
             if (card.isReading && hide) const _Line('what does it say?', pencil: true),
-            if (asks && theme == CardTheme.hear) _Line(askOf(card), pencil: true),
             if (asks && theme == CardTheme.name) _Line('called ${spokenName(t)}'),
             if (card.hand?.twinFont != null && !hide) _Line('in ${card.hand!.twinName}: ${card.hand!.twinGlyph}', fontFamily: card.hand!.twinFont, key: const Key('hand-twin')),
             if (!card.isWord && !hide) _Line(t.name, scriptCode: t.scriptCode),
@@ -741,7 +739,7 @@ class _WritingPageState extends State<_WritingPage> {
               ),
               if (fb != null) at(layout.notes, _Feedback(fb: fb, vm: vm, portrait: widget.portrait)),
               if (known != null) ...[
-                at(layout.knownLabel!, HandText('first ${k.glyph}, as you know it', maxLines: 1, style: HandStyles.small(m))),
+                at(layout.knownLabel!, FitLine('first ${k.glyph}, as you know it', direction: TextDirection.ltr, style: HandStyles.small(m))),
                 at(
                   known.surface,
                   PracticeSlotView(

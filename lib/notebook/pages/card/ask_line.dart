@@ -28,11 +28,13 @@ class AskLine extends StatelessWidget {
     final bold = MediaQuery.boldTextOf(context) ? const TextStyle(fontWeight: FontWeight.bold) : null;
     final hint = card.movementHint;
     final then = askOf(card);
-    final ask = card.showKnownSlot
+    final both = card.showKnownSlot
         ? 'First write ${card.known.glyph}, as you know it. Then ${then[0].toLowerCase()}${then.substring(1)}'
         : then;
     return LayoutBuilder(
       builder: (context, c) {
+        // The line over the first box says it too.
+        final ask = _fits(both, _less(ink, 0.8).merge(bold), c.maxWidth) ? both : then;
         double share(String s) => c.maxWidth / FitLine.widthOf(s, style.merge(bold), TextDirection.ltr);
         Widget question(int lines, TextStyle style) => OnRules(
           child: Text.rich(
@@ -47,7 +49,7 @@ class AskLine extends StatelessWidget {
         );
         if (hint != null) {
           if (share(hint) < 0.72 || share(ask) < 0.72) {
-            return HandText(hint, key: const Key('movement-hint'), maxLines: 2, style: style);
+            return HandText(hint, key: const Key('movement-hint'), maxLines: 2, style: _toFit(hint, style, bold, c.maxWidth));
           }
           return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             SizedBox(
@@ -59,16 +61,24 @@ class AskLine extends StatelessWidget {
         }
         // Two lines where one is not enough, and smaller where two are not.
         final two = share(ask) < 0.94;
-        var small = two ? ink : ink.copyWith(fontSize: ink.fontSize! * math.min(1, share(ask) * 0.98));
-        while (two && small.fontSize! > ink.fontSize! * 0.5 && !_fits(ask, small.merge(bold), c.maxWidth)) {
-          small = small.copyWith(fontSize: small.fontSize! * 0.95);
-        }
+        final small = two ? _toFit(ask, ink, bold, c.maxWidth) : _less(ink, math.min(1, share(ask) * 0.98));
         return Padding(
           padding: EdgeInsets.only(top: two ? 0 : m.lineSpacing),
           child: SizedBox(width: double.infinity, child: question(two ? 2 : 1, small)),
         );
       },
     );
+  }
+
+  static TextStyle _less(TextStyle s, double by) => s.copyWith(fontSize: s.fontSize! * by);
+
+  /// [style], smaller where [text] needs it to stand on two lines.
+  static TextStyle _toFit(String text, TextStyle style, TextStyle? bold, double width) {
+    var by = 1.0;
+    while (by > 0.5 && !_fits(text, _less(style, by).merge(bold), width)) {
+      by *= 0.95;
+    }
+    return _less(style, by);
   }
 
   static bool _fits(String text, TextStyle style, double width) {

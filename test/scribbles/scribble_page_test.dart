@@ -47,6 +47,23 @@ class Shares extends PictureSharing {
   Future<PictureOutcome> save(Uint8List png) async => PictureOutcome.done;
 }
 
+/// Scribbles over the last stroke in the box.
+Future<void> rubOut(WidgetTester tester, ScribbleController c) async {
+  final f = c.ink.frame!;
+  final box = tester.renderObject<RenderBox>(find.byKey(const Key('slot-scribble')));
+  final old = c.ink.inkStrokes.last.samples;
+  final mid = old[old.length ~/ 2];
+  // Along the stroke's own direction and across it, so that it is crossed.
+  await writeStroke(tester, [
+    for (var i = 0; i <= 10; i++)
+      for (final k in const [0.0, 0.5])
+        box.localToGlobal(Offset(
+          mid.x + f.unit * (0.03 * (i + k) - 0.15),
+          mid.y + f.unit * (i.isEven ? -0.3 + 0.6 * k : 0.3 - 0.6 * k),
+        )),
+  ], start: Duration(milliseconds: DateTime.now().millisecondsSinceEpoch % 100000), ms: 8, kind: PointerDeviceKind.stylus);
+}
+
 const cat = 'es.home.5', letterA = 'es.animals.10', noItem = 'es.animals.9';
 
 void main() {
@@ -269,31 +286,15 @@ void main() {
 
     testWidgets('rubbed out by scribbling: a wrong one goes on, a right one counts once', (tester) async {
       await open(tester);
-      Future<void> rub() async {
-        final f = c.ink.frame!;
-        final box = tester.renderObject<RenderBox>(find.byKey(const Key('slot-scribble')));
-        final old = c.ink.inkStrokes.last.samples;
-        final mid = old[old.length ~/ 2];
-        // Along the stroke's own direction and across it, so that it is crossed.
-        await writeStroke(tester, [
-          for (var i = 0; i <= 10; i++)
-            for (final k in const [0.0, 0.5])
-              box.localToGlobal(Offset(
-                mid.x + f.unit * (0.03 * (i + k) - 0.15),
-                mid.y + f.unit * (i.isEven ? -0.3 + 0.6 * k : 0.3 - 0.6 * k),
-              )),
-        ], start: Duration(milliseconds: DateTime.now().millisecondsSinceEpoch % 100000), ms: 8, kind: PointerDeviceKind.stylus);
-      }
-
       await answer(tester, right: false);
-      await rub();
+      await rubOut(tester, c);
       expect(c.phase, ScribblePhase.writing);
       expect(c.ink.inkStrokes, isEmpty);
       expect(find.byKey(const Key('ink-bring-back')), findsOneWidget);
 
       await answer(tester);
       final kept = states();
-      await rub();
+      await rubOut(tester, c);
       expect(c.phase, ScribblePhase.writing);
       expect(c.answer, isNull);
       await answer(tester);
@@ -301,6 +302,41 @@ void main() {
       expect([for (final a in await scribbled()) a.meta['retry']], [false, true, true]);
       await closeApp(tester, s);
     });
+
+    for (final (what, id, from, size) in [
+      ('one letter, dashed box', letterA, ScribbleTask.letter, ipad),
+      ('one letter on a phone', letterA, ScribbleTask.letter, phone),
+      ('a whole sentence', null, ScribbleTask.sentence, ipad),
+      ('a whole sentence, upright', null, ScribbleTask.sentence, portrait),
+    ]) {
+      testWidgets('rubbed out and brought back: $what', (tester) async {
+        ScribbleController.source = FileScribbles();
+        await open(tester, only: id, size: size, settings: {ScribbleKeys.from: from.name});
+        for (var i = 0; i < 6 && c.sentence!.task != from; i++) {
+          c.next();
+          await tester.pump();
+          await tester.pump(const Duration(milliseconds: 100));
+        }
+        expect(c.sentence!.task, from);
+        await writeInBox(tester, c, at: .25);
+        await writeInBox(tester, c, at: .75);
+        final before = c.ink.inkStrokes;
+        expect(before, hasLength(2));
+        await rubOut(tester, c);
+        expect(c.ink.inkStrokes, [before.first], reason: 'only what was touched');
+        // The arrow is on the paper and takes the tap there.
+        await tester.tap(find.byKey(const Key('ink-bring-back')));
+        await tester.pump();
+        expect(c.ink.inkStrokes, before);
+        await rubOut(tester, c);
+        await rubOut(tester, c);
+        expect(c.ink.inkStrokes, isEmpty);
+        expect(c.phase, ScribblePhase.writing);
+        await answer(tester);
+        expect(tester.takeException(), isNull);
+        await closeApp(tester, s);
+      });
+    }
 
     testWidgets('left before it is done: nothing', (tester) async {
       await open(tester);

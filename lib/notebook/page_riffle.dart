@@ -64,7 +64,7 @@ class _PageRiffleState extends State<PageRiffle> with SingleTickerProviderStateM
       final dpr = MediaQuery.devicePixelRatioOf(context);
       final scale = PaperScale.of(context);
       final spread = widget.left != null;
-      _front = _blank(spread ? PageSide.right : widget.mirrored ? PageSide.left : PageSide.single, widget.page.size, dpr, scale);
+      _front = _blank(spread ? PageSide.right : widget.mirrored ? PageSide.left : PageSide.single, widget.page.size, dpr, scale, tabs: widget.mirrored);
       _back = spread ? _blank(PageSide.left, widget.left!.size, dpr, scale) : null;
     }
     _run
@@ -72,8 +72,8 @@ class _PageRiffleState extends State<PageRiffle> with SingleTickerProviderStateM
       ..forward();
   }
 
-  static ui.Image _blank(PageSide side, Size size, double dpr, double textScale) {
-    final m = RuleMetrics.forPage(size, spiralEdge: side != PageSide.left, textScale: textScale);
+  static ui.Image _blank(PageSide side, Size size, double dpr, double textScale, {bool tabs = false}) {
+    final m = RuleMetrics.forPage(size, spiralEdge: tabs || side != PageSide.left, textScale: textScale);
     final recorder = ui.PictureRecorder();
     // A leaf in motion needs no more than two dots to a pixel.
     final k = math.min(dpr, 2.0);

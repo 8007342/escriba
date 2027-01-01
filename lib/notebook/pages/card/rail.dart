@@ -100,7 +100,7 @@ class CardRail extends StatelessWidget {
                   onTap: hint.canTap || canHint ? onHint : null,
                 ),
                 if (strokesBeta && hint.strokes)
-                  const Positioned(right: -2, top: 0, child: IgnorePointer(child: BetaMark(key: Key('demo-beta')))),
+                  const Positioned(right: -2, top: 0, child: IgnorePointer(child: BetaMark(key: Key('demo-beta'), small: true))),
               ],
             ),
           );

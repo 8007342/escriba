@@ -107,10 +107,14 @@ class MarginNote extends StatelessWidget {
           alignment: Alignment.centerRight,
           // On two lines when it has words for them; what is too long ("Hiragana")
           // is written smaller, never broken or cut off.
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            alignment: Alignment.centerRight,
-            child: Text(inTwo(text), softWrap: false, textAlign: TextAlign.right, style: style),
+          // One rule high, off the note on the next line.
+          child: ConstrainedBox(
+            constraints: BoxConstraints(maxHeight: m.lineSpacing, maxWidth: math.max(24, m.marginX - 2 - m.outer)),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerRight,
+              child: Text(inTwo(text), softWrap: false, textAlign: TextAlign.right, style: style),
+            ),
           ),
         ),
       ),

@@ -137,11 +137,12 @@ String? fontFamilyFor(String scriptCode) => ScriptFonts.resolver(scriptCode);
 /// on the ruled lines. Provided by [RulesScope] for the current page.
 @immutable
 class RuleMetrics {
-  const RuleMetrics({this.lineSpacing = 32, this.marginX = 64, this.topLines = 1.5});
+  const RuleMetrics({this.lineSpacing = 32, this.marginX = 64, this.topLines = 1.5, this.outer = 0});
 
   /// Sizes the ruling to a page: about 20 lines per page, 24–36 px apart.
-  /// [spiralEdge]: the spiral runs down the left edge (portrait), so the
-  /// margin moves right to clear the coils.
+  /// [spiralEdge]: the spiral runs down the left edge (portrait), or the
+  /// coloured tabs stand there (portrait, left hand), so the margin moves
+  /// right to clear them.
   /// The spacing grows with the page (up to 60 px on large screens), so the
   /// content scales with a notebook that fills the screen, but never gets
   /// wider than about a tenth of the page width (narrow pages keep room
@@ -156,7 +157,7 @@ class RuleMetrics {
     final most = math.min(page.height / leastLines, page.width / leastWidth);
     final spacing = textScale <= 1 ? plain : math.max(plain, math.min(plain * textScale, most));
     final margin = (page.width * 0.11).clamp(40.0, 96.0) + (spiralEdge ? 16 : 0);
-    return RuleMetrics(lineSpacing: spacing.roundToDouble(), marginX: margin.roundToDouble());
+    return RuleMetrics(lineSpacing: spacing.roundToDouble(), marginX: margin.roundToDouble(), outer: spiralEdge ? 18 : 0);
   }
 
   static const double leastLines = 16, leastWidth = 9.5;
@@ -166,6 +167,9 @@ class RuleMetrics {
 
   /// Distance from the page's left (outer) edge to the red margin line.
   final double marginX;
+
+  /// How much of the margin the spiral or the tabs take: no note goes there.
+  final double outer;
 
   /// Blank band above the first rule, in lines.
   final double topLines;
@@ -186,10 +190,11 @@ class RuleMetrics {
       other is RuleMetrics &&
       other.lineSpacing == lineSpacing &&
       other.marginX == marginX &&
+      other.outer == outer &&
       other.topLines == topLines;
 
   @override
-  int get hashCode => Object.hash(lineSpacing, marginX, topLines);
+  int get hashCode => Object.hash(lineSpacing, marginX, outer, topLines);
 }
 
 /// The system's text size, which the paper grows with ([RuleMetrics.forPage]).

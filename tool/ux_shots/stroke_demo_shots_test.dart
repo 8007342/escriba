@@ -81,11 +81,20 @@ void main() {
     ('phone-portrait', const Size(390, 844), 'hans', '中国'),
     ('tablet-landscape-spanish', const Size(1180, 820), 'latn-es', 'hablar'),
     ('tablet-portrait-arabic', const Size(820, 1180), 'arab', 'مكتبة'),
+    ('tablet-landscape-larger-text', const Size(1180, 820), 'hant', '學生'),
+    ('tablet-portrait-larger-text', const Size(820, 1180), 'latn-es', 'hablar'),
     ('phone-portrait-hindi', const Size(390, 844), 'deva', 'बुनना'),
     ('phone-portrait-korean', const Size(390, 844), 'hang', '사람'),
     ('phone-portrait-hebrew', const Size(390, 844), 'hebr', 'ש'),
   ]) {
     testWidgets(name, (tester) async {
+      if (name.endsWith('larger-text')) {
+        tester.platformDispatcher
+          ..textScaleFactorTestValue = 1.35
+          ..accessibilityFeaturesTestValue = const FakeAccessibilityFeatures(boldText: true);
+        addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+        addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+      }
       final s = await tester.runAsync(() => open(track)) as AppServices;
       final p = (await pumpReal(tester, size, s)).practice as PracticeController;
       p.present(card(s, track, text).$1);

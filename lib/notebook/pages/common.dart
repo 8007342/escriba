@@ -183,7 +183,10 @@ class PencilLine extends StatelessWidget implements RuledRow {
 
 /// A small red "beta": new, and it may be wrong.
 class BetaMark extends StatelessWidget {
-  const BetaMark({super.key});
+  const BetaMark({super.key, this.small = false});
+
+  /// Beside an icon, which does not grow with the text.
+  final bool small;
 
   @override
   Widget build(BuildContext context) {
@@ -191,12 +194,12 @@ class BetaMark extends StatelessWidget {
     return Padding(
       padding: EdgeInsets.only(left: m.lineSpacing * 0.15),
       child: Transform.translate(
-        offset: Offset(0, -m.lineSpacing * 0.16),
+        offset: Offset(0, small ? -5 : -m.lineSpacing * 0.16),
         child: Transform.rotate(
           angle: -0.08,
           child: Text(
             'beta',
-            style: HandStyles.small(m, color: NotebookPalette.redPen).copyWith(fontSize: m.lineSpacing * 0.42, height: 1),
+            style: HandStyles.small(m, color: NotebookPalette.redPen).copyWith(fontSize: math.min(m.lineSpacing * 0.42, small ? 15 : 60), height: 1),
             maxLines: 1,
             softWrap: false,
           ),
