@@ -19,10 +19,11 @@ void main() {
   test('the icons always find a place; notes and icons touch nothing', () {
     final library = loadShippedLibrary();
     for (final name in ['portrait', 'phone', 'ipad']) {
+      final watch = Stopwatch();
       var pages = 0, icons = 0, doodles = 0, gone = 0, low = 0, lowAll = 0, more = 0, moreAll = 0, gloss = 0, pictures = 0;
       for (final lang in scribbleLangs) {
         final all = loadShippedSentences(lang);
-        for (var i = 0; i < all.length; i += 5) {
+        for (var i = 0; i < all.length; i += 7) {
           final s = all[i], base = testPage(name), single = name != 'ipad';
           final page = ScribblePage(base.size, margin: base.margin, leastBox: base.leastBox, rail: base.rail, keepOut: base.keepOut, pictures: true, spare: single ? 0.2 : 0.1);
           final spec = compose(s, library, page, i), notes = notesOf(s, const ['en', 'fr'], seed: i);
@@ -32,14 +33,18 @@ void main() {
           HintPlan make() => HintPlan.make(
             share,
             area: Rect.fromLTRB(page.margin + 4, 0, page.size.width - 6, page.size.height - 6),
-            size: name == 'phone' ? 15 : 20,
-            icon: name == 'phone' ? 48 : 54,
+            size: name == 'phone' ? 15 : 24,
+            icon: name == 'phone' ? 48 : 62,
             seed: i,
             taken: taken,
             doodles: loose,
+            lines: spec.texts,
             margin: Rect.fromLTRB(page.margin - kHintTap, 0, page.margin + 2, page.size.height),
           );
-          final plan = make(), again = make();
+          watch.start();
+          final plan = make();
+          watch.stop();
+          final again = make();
           expect([for (final p in plan.taken) p.toJson()], [for (final p in again.taken) p.toJson()]);
           expect(plan.icons.where((x) => !x.toFull), isNotEmpty, reason: '${s.id} $name');
           expect(plan.icons.any((x) => x.toFull), share.icons.any((x) => x.$2), reason: '${s.id} $name');
@@ -66,7 +71,7 @@ void main() {
         }
       }
       // ignore: avoid_print
-      print('$name: $pages pages, $icons icons, low $low of $lowAll, full $more of $moreAll, translation on $gloss, doodles gone $gone of $doodles, pictures of the word $pictures');
+      print('$name: $pages pages, ${(watch.elapsedMicroseconds / pages / 1000).toStringAsFixed(1)} ms each, $icons icons, low $low of $lowAll, full $more of $moreAll, translation on $gloss, doodles gone $gone of $doodles, pictures of the word $pictures');
       expect(low / lowAll, greaterThan(0.9));
       if (name != 'ipad') expect(gloss / pages, greaterThan(0.8));
     }

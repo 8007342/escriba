@@ -62,7 +62,7 @@ void main() {
   double theta() => s.proficiency['latn-es']!.theta + s.proficiency['latn-es']!.wordOffset;
 
   testWidgets('right answers raise the estimate of the Mix, a miss lowers it', (tester) async {
-    await open(tester, only: sentenceOf('es.home.5'), settings: {ScribbleKeys.from: 'word'});
+    await open(tester, only: sentenceOf('es.home.5'), strong: true);
     final before = theta();
     await answer(tester, right: false);
     final low = theta();
@@ -74,6 +74,25 @@ void main() {
     await tester.pump();
     await answer(tester);
     expect(theta(), greaterThan(low));
+    await closeApp(tester, s);
+  });
+
+  testWidgets('a word asked ahead of the estimate only raises it', (tester) async {
+    await open(tester, only: sentenceOf('es.home.5'), settings: {ScribbleKeys.from: 'word'});
+    final before = theta();
+    await answer(tester, right: false);
+    expect(theta(), before);
+    c.next();
+    await tester.pump();
+    // With its model: still nothing.
+    await tester.tap(find.byKey(const Key('practice-hint')));
+    await tester.pump(const Duration(seconds: 4));
+    await answer(tester);
+    expect(theta(), before);
+    c.next();
+    await tester.pump();
+    await answer(tester);
+    expect(theta(), greaterThan(before));
     await closeApp(tester, s);
   });
 

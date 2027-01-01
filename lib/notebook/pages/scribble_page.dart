@@ -90,7 +90,7 @@ class _HintsPageState extends State<_HintsPage> {
           _of = of;
           final area = Rect.fromLTRB(m.marginX + 6, 0.7 * l, box.maxWidth - 8, box.maxHeight * 0.86);
           final share = x == null ? null : HintShare.split(notesOf(x, c.s.understood, seed: c.seed), c.seed, single: false).left;
-          _plan = share == null ? const HintPlan() : HintPlan.make(share, area: area, size: _noteSize(m) * 1.2, icon: _iconSize(m), seed: c.seed);
+          _plan = share == null ? const HintPlan() : HintPlan.make(share, area: area, size: _noteSize(m) * 1.4, icon: _iconSize(m), seed: c.seed);
         }
         return RuledSheet(
           child: HintLayer(
@@ -251,6 +251,7 @@ class _WrittenState extends State<_Written> {
         for (final k in _keepOut(Size(w, h), m)) Turned.rect(k),
       ],
       doodles: [for (final d in laid.drawings) if (d.adornment && !d.hint) d],
+      lines: laid.texts,
       margin: Rect.fromLTRB(m.marginX - kHintTap, 0, m.marginX + 2, h),
     );
     final hint = laid.drawings.where((d) => d.hint).firstOrNull;

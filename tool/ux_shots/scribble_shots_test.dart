@@ -21,7 +21,7 @@ import '../../test/scribbles/scribble_app.dart';
 import '../../test/scribbles/scribble_page_test.dart' show Shares;
 
 /// What to do before the picture.
-enum Then { nothing, spoken, guessed, demo, settings, right, wrong, riffle }
+enum Then { nothing, tap, tapTwice, quiet, flash, spoken, guessed, demo, settings, right, wrong, riffle }
 
 void main() {
   setUpAll(() async {
@@ -76,8 +76,23 @@ void main() {
       voice.spokenRange.value = SpokenRange(text, w.start, w.end, certain: then == Then.spoken);
       await tester.pump();
     }
+    Finder icon() => find.byWidgetPredicate((w) => w.key is ValueKey<String> && (w.key! as ValueKey<String>).value.startsWith('hint-icon-'));
+    for (var n = switch (then) { Then.tap => 1, Then.tapTwice => 2, _ => 0 }; n > 0; n--) {
+      await tester.tap(icon().first);
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 6));
+    }
+    if (then == Then.quiet || then == Then.flash) {
+      await tester.pump(c.flow.calm);
+      // In the middle of fading in.
+      await tester.pump(const Duration(milliseconds: 1100));
+    }
+    if (then == Then.flash) {
+      await tester.pump(c.flow.calm * 1.25 - const Duration(milliseconds: 800));
+      await tester.pump(const Duration(milliseconds: 200));
+    }
     if (then == Then.demo) {
-      for (var i = 0; i < 900 && !c.hint.strokes; i++) {
+      for (var i = 0; i < 4000 && !c.hint.strokes; i++) {
         await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 1)));
         await tester.pump(const Duration(milliseconds: 50));
       }

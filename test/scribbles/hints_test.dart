@@ -1,4 +1,6 @@
-import 'package:escriba/scribbles/compose.dart';
+import 'package:escriba/notebook/pages/scribble_page.dart';
+import 'package:escriba/scribbles/compose.dart' hide ScribblePage;
+import 'package:escriba/scribbles/compose.dart' as paper show ScribblePage;
 import 'package:escriba/scribbles/hints.dart';
 import 'package:escriba/scribbles/model.dart';
 import 'package:escriba/scribbles/notes_layout.dart';
@@ -101,7 +103,7 @@ void main() {
         final s = all[i];
         for (final name in ['portrait', 'phone']) {
           final base = testPage(name);
-          final page = ScribblePage(base.size, margin: base.margin, leastBox: base.leastBox, rail: base.rail, keepOut: base.keepOut, spare: 0.12);
+          final page = paper.ScribblePage(base.size, margin: base.margin, leastBox: base.leastBox, rail: base.rail, keepOut: base.keepOut, spare: 0.12);
           final spec = compose(s, library, page, i);
           final notes = notesFor(s, ScribbleHints.low, ['en', 'fr'], seed: i);
           final area = Rect.fromLTRB(page.margin, 0, page.size.width - 6, page.size.height - 6);
@@ -136,7 +138,7 @@ void main() {
       var shown = 0;
       for (final s in with_) {
         final base = testPage('portrait');
-        final page = ScribblePage(base.size, margin: base.margin, leastBox: base.leastBox, rail: base.rail, keepOut: base.keepOut, pictures: true, spare: 0.12);
+        final page = paper.ScribblePage(base.size, margin: base.margin, leastBox: base.leastBox, rail: base.rail, keepOut: base.keepOut, pictures: true, spare: 0.12);
         final spec = compose(s, library, page, s.number);
         final hints = spec.drawings.where((d) => d.hint).toList();
         expect(hints.length, lessThanOrEqualTo(1));
@@ -167,7 +169,8 @@ void main() {
         // The verdict keeps the top two rules.
         final page = tester.getRect(find.byKey(const Key('scribble-notes')).last);
         final sheet = tester.getRect(find.byKey(const Key('scribble-sheet')));
-        expect(sheet.top - page.top, greaterThan(40));
+        expect(page.top, sheet.top);
+        expect(sheet.top - tester.getRect(find.byType(ScribblePage).last).top, greaterThan(40));
         scribblesOf(vms).hints = ScribbleHints.off;
         await tester.pump();
         await tester.pump();

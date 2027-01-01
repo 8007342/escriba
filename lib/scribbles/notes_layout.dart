@@ -35,7 +35,7 @@ const _hands = [
   (NotebookFonts.title, 1.0),
   (NotebookFonts.hand, 0.84),
   (ScriptFontFamilies.marckScript, 0.98),
-  (ScriptFontFamilies.kleeOne, 0.8),
+  (ScriptFontFamilies.kleeOne, 0.86),
 ];
 const _inks = [
   Color(0xFF2F4FA8), // blue
@@ -119,7 +119,7 @@ _Look _measure(ScribbleNote n, double size, NoteHand hand, {bool broken = false,
     final hand = noteHand(seed, first + i);
     final r = Mulberry32.stream(seed, 'note.${n.kind.name}.${n.text}');
     final looks = [
-      for (final f in [r.between(0.95, 1.22), 0.92, 0.8])
+      for (final f in [r.between(0.95, 1.22), 0.92, 0.8, if (long(n)) 0.68])
         for (final w in long(n) ? r.shuffled(const [0.42, 0.55, 0.7, 0.9]) : const [1.0, 0.0])
           long(n)
               ? _measure(n, size * f * 0.94, hand, broken: true, wide: area.width * w)
@@ -153,9 +153,10 @@ Turned? _place(_Look look, Rect area, List<Turned> fixed, Mulberry32 r, {require
   final s = Size(look.text.width + 2 * air, look.text.height + 1.1 * air);
   if (s.width > area.width || s.height > area.height) return null;
   final most = long ? 5.0 : 13.0;
+  final solid = [for (final f in fixed) (f, f.bounds)];
   Turned? best;
   var top = 0.0;
-  const tries = 260;
+  const tries = 160;
   for (var i = 0; i < tries; i++) {
     // The page in strips, so that every part of it is tried.
     final y = (i % 20 + r.next()) / 20;
@@ -169,10 +170,9 @@ Turned? _place(_Look look, Rect area, List<Turned> fixed, Mulberry32 r, {require
     );
     final b = p.bounds;
     if (b.left < area.left || b.right > area.right || b.top < area.top || b.bottom > area.bottom) continue;
-    if (fixed.any(p.hits)) continue;
+    if (solid.any((f) => f.$2.overlaps(b) && p.hits(f.$1))) continue;
     var near = look.size * 1.6;
-    for (final f in fixed) {
-      final o = f.bounds;
+    for (final (_, o) in solid) {
       final dx = math.max(0.0, math.max(o.left - b.right, b.left - o.right)), dy = math.max(0.0, math.max(o.top - b.bottom, b.top - o.bottom));
       near = math.min(near, dx + dy);
     }

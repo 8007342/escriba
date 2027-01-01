@@ -30,7 +30,7 @@ void main() {
   }
 
   for (final (id, track) in [('es.home.5', 'latn-es'), ('fr.people_family.1', 'latn-fr'), ('ja.people_family.1', 'jpan'), ('he.people_family.1', 'hebr')]) {
-    testWidgets('$id: the strokes come by themselves, late, and stop at the pen', (tester) async {
+    testWidgets('$id: the strokes come last, and stop at the pen', (tester) async {
       ScribbleController.source = FileScribbles(only: sentenceOf(id));
       // One each: files asked for in one test's clock never arrive in the next.
       final loader = RefGlyphLoader(bundle: SpaFallbackBundle());
@@ -42,9 +42,15 @@ void main() {
       await toScribble(tester);
       expect(find.byType(StrokeOrderDemo), findsNothing);
 
-      // Longer on the whole model than a card stands.
+      // Long after everything else.
+      await until(tester, () => c.demo != null);
+      await tester.pump(const Duration(seconds: 40));
+      expect(c.hint.step, HintStep.blank);
+      // Who taps the eye has the model at once, and then the strokes, later
+      // than on a card.
+      await tester.tap(find.byKey(const Key('practice-hint')));
       await until(tester, () => c.hint.step == HintStep.full);
-      await tester.pump(const Duration(milliseconds: 1500));
+      await tester.pump(const Duration(milliseconds: 1300));
       expect(c.hint.strokes, isFalse);
       await until(tester, () => c.hint.strokes);
       final StrokeDemoView demo = c.demo!;

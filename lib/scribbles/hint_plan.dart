@@ -69,7 +69,8 @@ class HintPlan {
   ];
 
   /// Places [share] on [area]. [taken]: what nothing may touch. [doodles] may
-  /// make way. [margin]: paper beside [area] where an icon may go when there
+  /// make way. [lines]: the sentence's own lines, beside which a note would
+  /// read on as a part of it. [margin]: paper beside [area] where an icon may go when there
   /// is no other.
   static HintPlan make(
     HintShare share, {
@@ -79,6 +80,7 @@ class HintPlan {
     required int seed,
     List<Turned> taken = const [],
     List<SpecPart> doodles = const [],
+    Iterable<SpecText> lines = const [],
     Rect? margin,
   }) {
     final gone = <SpecPart>{}, fixed = [...taken], icons = <PlacedIcon>[];
@@ -91,10 +93,14 @@ class HintPlan {
       gone.addAll(left().where((d) => d.place.hits(place)));
       fixed.add(place.grow(4));
     }
+    final beside = [
+      for (final t in lines)
+        if (!t.title) Turned(Offset(area.center.dx, t.place.center.dy), Size(area.width * 1.2, t.size * 0.9), t.place.angle),
+    ];
     var written = 0;
     List<PlacedNote> put(List<ScribbleNote> notes) {
       if (notes.isEmpty || area.width < 80 || area.height < size) return const [];
-      final got = placeNotes(notes, area: area, size: size, seed: seed, taken: fixed, doodles: left(), first: written);
+      final got = placeNotes(notes, area: area, size: size, seed: seed, taken: [...fixed, ...beside], doodles: left(), first: written);
       gone.addAll(got.gone);
       fixed.addAll([for (final n in got.notes) n.place]);
       written += notes.length;
@@ -114,8 +120,9 @@ class HintPlan {
       if (on.width < side || on.height < side) return null;
       Turned? best;
       var top = 0.0;
+      final solid = [for (final t in taken) (t, t.bounds)];
       // Every part of the page is tried: a grid, shaken a little.
-      final nx = math.max(1, (on.width - side) / (side * 0.3)).ceil(), ny = math.max(1, (on.height - side) / (side * 0.3)).ceil();
+      final nx = math.max(1, (on.width - side) / (side * 0.45)).ceil(), ny = math.max(1, (on.height - side) / (side * 0.45)).ceil();
       for (var i = 0; i <= nx; i++) {
         for (var j = 0; j <= ny; j++) {
           final p = Turned(
@@ -125,11 +132,11 @@ class HintPlan {
             ),
             Size.square(side),
           );
-          if (taken.any(p.hits)) continue;
+          final q = p.flat;
+          if (solid.any((t) => t.$2.overlaps(q) && p.hits(t.$1))) continue;
           // Much air is no better than some: the places stay random.
           var air = side * 0.35;
-          for (final t in taken) {
-            final b = t.bounds, q = p.bounds;
+          for (final (_, b) in solid) {
             air = math.min(
               air,
               math.max(math.max(b.left - q.right, q.left - b.right), math.max(b.top - q.bottom, q.top - b.bottom)),
