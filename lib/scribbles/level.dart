@@ -5,6 +5,7 @@ library;
 import 'dart:math' as math;
 
 import '../learning/learning.dart' show ScriptProficiency, wordDifficulty;
+import 'face.dart';
 import 'model.dart';
 import 'scribble_config.dart';
 
@@ -13,9 +14,19 @@ int answerLength(ScribbleSentence s) => s.answer.runes.length;
 
 class ScribbleLevel {
   /// [from]: the least the learner wants to be asked. [sentences]: this
-  /// learner's writing was read well enough for whole ones.
-  ScribbleLevel(this.estimate, {double Function(ScribbleSentence s)? letterDifficulty, this.from = ScribbleTask.letter, this.sentences = false})
-    : _letter = letterDifficulty ?? ((_) => 0);
+  /// learner's writing was read well enough for whole ones. [singles]: the
+  /// points for single characters passed, [words]: how many words were read
+  /// (`r3-scribble-flow` D7).
+  ScribbleLevel(
+    this.estimate, {
+    double Function(ScribbleSentence s)? letterDifficulty,
+    this.from = ScribbleTask.letter,
+    this.sentences = false,
+    this.singles = 0,
+    this.words = 0,
+  }) : _letter = letterDifficulty ?? ((_) => 0);
+
+  final int singles, words;
 
   final ScribbleTask from;
   final bool sentences;
@@ -40,11 +51,24 @@ class ScribbleLevel {
   double _rising(double c) =>
       ((c - ScribbleConfig.maybe) / (ScribbleConfig.surely - ScribbleConfig.maybe)).clamp(0.0, 1.0);
 
+  /// The estimate alone would still ask for single letters.
+  late final bool _beginner = _rising(_word(2)) < 1;
+
+  /// Words come all the same: a few characters were passed.
+  late final bool _soon = singles >= ScribbleConfig.singlesPassed || words >= ScribbleConfig.wordsRead;
+
+  /// [s] is asked ahead of the estimate.
+  bool isAhead(ScribbleSentence s) => _beginner && !s.isLetter;
+
+  /// How long a word may be that is asked ahead.
+  int _longest(ScribbleSentence s) =>
+      ScribbleConfig.firstWord - (ScribbleFace.of(s.lang).square ? 1 : 0) + words ~/ ScribbleConfig.longerAfter;
+
   /// How often each is asked: single letters mostly for a beginner, and none
-  /// once short words probably succeed; then in the same way several words
-  /// come in, and whole sentences.
+  /// once two or three were passed or short words probably succeed; then in
+  /// the same way several words come in, and whole sentences.
   late final Map<ScribbleTask, double> _shares = () {
-    final letters = ScribbleConfig.mostLetters * (1 - _rising(_word(2)));
+    final letters = _soon ? 0.0 : ScribbleConfig.mostLetters * (1 - _rising(_word(2)));
     final several = ScribbleConfig.mostSeveral * _rising(_word(6));
     final whole = sentences ? ScribbleConfig.mostSentences * _rising(_word(8)) : 0.0;
     final all = {
@@ -66,6 +90,9 @@ class ScribbleLevel {
   /// How badly [s] suits now (0: well).
   double misfit(ScribbleSentence s) {
     final above = s.level - reading;
+    if (isAhead(s)) {
+      return 2.0 * math.max(0, above) + ScribbleConfig.tooLong * math.max(0, answerLength(s) - _longest(s));
+    }
     return (above > 0 ? 2.0 * above : -0.7 * above) + 12 * math.max(0, (chanceOf(s) - ScribbleConfig.aim).abs() - 0.1);
   }
 }

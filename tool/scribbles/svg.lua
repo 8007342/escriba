@@ -3,7 +3,7 @@
 -- an error naming what was found, so a drawing is never packed half-read.
 local M = {}
 
-M.GRID = 1400 -- the longer side of a drawing, in units
+M.GRID = 1400 -- the longer side of a drawing, in units; an accent keeps its own
 
 ---------------------------------------------------------------- matrices
 local function mul(a, b)
@@ -189,8 +189,8 @@ local function colour(v)
 end
 
 -- { box = {w, h}, layers = { {colour, pen, evenodd, ops} } } on the grid.
--- colour 0 is the page's ink; pen 0 is a filled shape.
-function M.read(source)
+-- colour 0 is the page's ink; pen 0 is a filled shape. [grid]: M.GRID.
+function M.read(source, grid)
   source = source:gsub('<%?.-%?>', ''):gsub('<!%-%-.-%-%->', '')
   if source:find('<!') then error('a doctype', 0) end
   local stack = { { fill = 'currentColor', m = { 1, 0, 0, 1, 0, 0 } } }
@@ -212,7 +212,7 @@ function M.read(source)
       if name == 'svg' then
         local v = numbers(a.viewBox or '')
         if #v ~= 4 or v[3] <= 0 or v[4] <= 0 then error('no viewBox', 0) end
-        k = M.GRID / math.max(v[3], v[4])
+        k = (grid or M.GRID) / math.max(v[3], v[4])
         box = { math.floor(v[3] * k + 0.5), math.floor(v[4] * k + 0.5) }
         stack[1].m = { k, 0, 0, k, -v[1] * k, -v[2] * k }
       end

@@ -258,7 +258,7 @@ class _QuickPageState extends State<QuickPage> {
               onSelected: (v) => c.nextScribble = v,
             ),
             PickRow<ScribbleHints>(
-              label: 'word notes:',
+              label: 'hints start:',
               values: ScribbleHints.values,
               selected: c.hints,
               textOf: (v) => v.name,

@@ -6,6 +6,7 @@ import 'dart:math' as math;
 
 import 'package:escriba/notebook_ui/theme.dart';
 import 'package:escriba/scribbles/compose.dart';
+import 'package:escriba/scribbles/doodles.dart';
 import 'package:escriba/scribbles/library.dart';
 import 'package:escriba/scribbles/model.dart';
 import 'package:escriba/scribbles/mulberry.dart';
@@ -55,22 +56,27 @@ void main() {
       final specs = <ScribbleSpec>[];
       final recent = <String>[];
       final watch = Stopwatch();
-      var slowest = 0;
+      var slowest = 0, slowestDoodles = 0;
+      final memory = DoodleMemory();
       for (var i = 0; i < across * down; i++) {
         final s = r.pick(langs[langs.keys.elementAt(i % langs.length)]!);
         watch
           ..reset()
           ..start();
-        final spec = compose(s, library, page, r.nextInt32(), recent: recent);
+        final bare = compose(s, library, page, r.nextInt32(), recent: recent);
+        final composed = watch.elapsedMilliseconds;
+        final spec = sprinkle(bare, s, library, page: page, memory: memory);
+        memory.showed(spec);
+        slowestDoodles = math.max(slowestDoodles, watch.elapsedMilliseconds - composed);
         slowest = math.max(slowest, watch.elapsedMilliseconds);
         recent.insert(0, spec.template);
         if (recent.length > 5) recent.removeLast();
         specs.add(spec);
         // ignore: avoid_print
-        print('$name $i ${s.id} ${s.kind} ${spec.template}');
+        print('$name $i ${s.id} ${s.kind} ${spec.template}: ${doodlesOf(spec).where((d) => d.startsWith('!')).join(' ')}');
       }
       // ignore: avoid_print
-      print('$name slowest $slowest ms');
+      print('$name slowest $slowest ms, of it doodles $slowestDoodles ms');
       await tester.pumpWidget(
         Directionality(
           textDirection: TextDirection.ltr,

@@ -12,6 +12,7 @@ import '../notebook_ui/sketch.dart';
 import '../notebook_ui/theme.dart';
 import 'face.dart';
 import 'model.dart';
+import 'mulberry.dart';
 import 'spec.dart';
 
 /// The text of [s] as it is read aloud.
@@ -141,15 +142,19 @@ class SpokenPlaces {
   }
 }
 
-/// The highlighter over what is being said. It draws nothing, and asks for no
+/// Whether the voice's word is underlined on the page of [seed], instead of
+/// highlighted (`r3-scribble-flow` D9).
+bool underlinesVoice(int seed) => Mulberry32.stream(seed, 'voice').chance(0.4);
+
+/// The highlighter over what is being said, or the line under it. It draws nothing, and asks for no
 /// frame, while nothing is said.
 class SpokenMarker extends StatefulWidget {
-  const SpokenMarker({super.key, required this.spoken, required this.spec, required this.sentence, this.reduceMotion = false});
+  const SpokenMarker({super.key, required this.spoken, required this.spec, required this.sentence, this.underline = false, this.reduceMotion = false});
 
   final ValueListenable<SpokenRange?> spoken;
   final ScribbleSpec spec;
   final ScribbleSentence sentence;
-  final bool reduceMotion;
+  final bool underline, reduceMotion;
 
   @override
   State<SpokenMarker> createState() => SpokenMarkerState();
@@ -251,6 +256,10 @@ class SpokenMarkerState extends State<SpokenMarker> with SingleTickerProviderSta
     }
   }
 
+  /// The line's pen: another than the sentence's.
+  Color get _pen => widget.spec.ink == _lines.first ? _lines.last : _lines.first;
+  static const _lines = [Color(0xFF2F4FA8), Color(0xFFC2571A)];
+
   @override
   Widget build(BuildContext context) {
     final now = _now, places = _places;
@@ -262,6 +271,7 @@ class SpokenMarkerState extends State<SpokenMarker> with SingleTickerProviderSta
               painter: SpokenPainter(
                 places.strokes(now.$1, now.$2),
                 soft: _soft,
+                line: widget.underline ? _pen : null,
                 dark: widget.spec.parts.any((p) => p is SpecSketch && p.kind == 'board'),
                 // Another colour than the word already marked there.
                 colour: widget.spec.parts.any((p) => p is SpecSketch && p.kind == 'swash') ? NotebookPalette.blue : NotebookPalette.yellow,
@@ -272,11 +282,31 @@ class SpokenMarkerState extends State<SpokenMarker> with SingleTickerProviderSta
 }
 
 class SpokenPainter extends CustomPainter {
-  const SpokenPainter(this.strokes, {required this.soft, required this.dark, required this.colour});
+  const SpokenPainter(this.strokes, {required this.soft, required this.dark, required this.colour, this.line});
 
   final List<Turned> strokes;
   final bool soft, dark;
   final Color colour;
+
+  /// The ink of a ballpoint line under the words (null: the highlighter).
+  final Color? line;
+
+  /// Two passes of the pen under [r], not quite on each other. It is drawn
+  /// from the left end on, so that a gliding line does not wobble.
+  void _underline(Canvas canvas, Rect r, double turn) {
+    final h = r.height, y = r.bottom - h * 0.1;
+    Path pass(double dy, double lean) {
+      final p = Path()..moveTo(r.left, y + dy);
+      for (var x = 6.0; x < r.width; x += 6) {
+        p.lineTo(r.left + x, y + dy + lean * x + math.sin(x / 19 + turn) * h * 0.018);
+      }
+      return p..lineTo(r.right, y + dy + lean * r.width);
+    }
+
+    final pen = penPaint(dark ? const Color(0xFFF7F5EC) : line!, width: math.max(1.6, h * 0.05));
+    canvas.drawPath(pass(0, -0.006), pen);
+    if (!soft) canvas.drawPath(pass(h * 0.085, 0.004), pen..strokeWidth *= 0.8);
+  }
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -289,6 +319,11 @@ class SpokenPainter extends CustomPainter {
         ..save()
         ..translate(s.center.dx, s.center.dy)
         ..rotate(s.angle);
+      if (line != null) {
+        _underline(canvas, r, i * 1.7);
+        canvas.restore();
+        continue;
+      }
       soft
           // The edge that glides has no ragged end, or it would flicker.
           ? canvas.drawRRect(RRect.fromRectAndRadius(r.deflate(s.size.height * 0.06), Radius.circular(s.size.height * 0.3)), paint)

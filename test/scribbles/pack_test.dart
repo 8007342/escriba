@@ -120,8 +120,9 @@ void main() {
       disk += b.length;
       sent += gzip.encode(b).length;
     }
-    expect(disk, lessThan(3.0e6));
-    expect(sent, lessThan(1.4e6));
+    // The small drawings came with r3-doodles: 0.35 MB, 0.2 MB sent.
+    expect(disk, lessThan(3.4e6));
+    expect(sent, lessThan(1.65e6));
   });
 
   test('every template has its place and every kind enough of them', () {

@@ -4,6 +4,7 @@ import '../../app/view_models.dart';
 import '../../notebook_ui/notebook_ui.dart';
 import '../paper_painter.dart';
 import 'common.dart';
+import 'doodle_row.dart';
 import 'pages.dart';
 import 'settings/drive_draft.dart' as drive_draft;
 import 'settings/latin_words.dart' as latin_words;
@@ -81,6 +82,7 @@ class _SettingsPageState extends State<SettingsPage> {
           const Heading('My speed', highlight: NotebookPalette.blue),
           PageRow(child: OnRules(child: Text('about ${vm.baseline}', key: const Key('my-speed'), style: HandStyles.body(m)))),
           const PencilLine('found out as I write'),
+          const DoodleRow('settings'),
         ];
         final right = <Widget>[
           const Heading('My data', highlight: NotebookPalette.lime),

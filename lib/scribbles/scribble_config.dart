@@ -35,6 +35,17 @@ abstract final class ScribbleConfig {
   /// more words, `PacingConfig.probeFirstChance`), and where they thin out.
   static const mostLetters = 0.75, surely = 0.6, maybe = 0.45;
 
+  /// Points for a single character passed, unaided or with its model, and from
+  /// how many on a language asks for words alone: two or three characters. So
+  /// do [wordsRead] words read.
+  static const singlesPassed = 6, wordsRead = 3;
+  static int pointsFor({required bool unaided}) => unaided ? 3 : 2;
+
+  /// The longest word for who got there ahead of the estimate (square
+  /// characters: one less), one letter more for every [longerAfter] words
+  /// read, and what each letter above it costs.
+  static const firstWord = 3, longerAfter = 3, tooLong = 3.0;
+
   /// The largest shares of several words and of whole sentences, and how much
   /// harder each word more makes it.
   static const mostSeveral = 0.4, mostSentences = 0.5, anotherWord = 0.12;

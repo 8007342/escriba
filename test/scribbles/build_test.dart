@@ -118,7 +118,7 @@ void main() {
     add('unlicensed', '<path d="M0 0L9 9"/>', {'licence': null});
     File('${lib.path}/art.json').writeAsStringSync(jsonEncode({'art': art}));
     final text = report([base], library: lib.path);
-    expect(text, contains('drawings: 1\n'));
+    expect(text, contains('drawings: 1, '));
     for (final id in ['words', 'photo', 'untagged', 'unlicensed']) {
       expect(text, contains('drawing $id'));
     }

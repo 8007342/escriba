@@ -154,7 +154,39 @@ class ScribbleArt {
     this.bleed = false,
     this.licence = '',
     this.source = '',
+    this.group,
+    this.alike = false,
+    this.names = const {},
   });
+
+  /// A small drawing, from its row in `art.json` (`tool/scribbles/accents.lua`).
+  /// Its topics are those of the taught words it shows.
+  factory ScribbleArt.accent(List<Object?> r, int offset) {
+    final items = _strings(r[7]), group = r[1]! as String, width = _num(r[2], 1), height = _num(r[3], 1);
+    final border = group == 'borders';
+    return ScribbleArt(
+      id: r[0]! as String,
+      tags: {..._strings(r[6]), for (final i in items) i.split('.').first},
+      width: width,
+      height: height,
+      offset: offset,
+      length: r[4]! as int,
+      weight: (r[5]! as int) / 100,
+      spoils: items.toSet(),
+      moods: _strings(r[8]).toSet(),
+      alike: r[9] == 1,
+      names: _strings(r[6]).toSet(),
+      role: 'accent',
+      kind: 'accent',
+      group: group,
+      minSize: border ? 0.3 : 0.075,
+      maxSize: border ? 0.5 : 0.17,
+      size: border ? 0.4 : 0.12,
+      rotate: border ? 4 : 12,
+      // An arrow or a note the wrong way round would still be one.
+      mirror: !const {'music', 'money', 'borders'}.contains(group),
+    );
+  }
 
   factory ScribbleArt.fromJson(Map<String, Object?> j) {
     final id = j['id'], tags = _strings(j['tags']);
@@ -199,8 +231,17 @@ class ScribbleArt {
   /// Where its lines are in `art.bin`.
   final int offset, length;
 
-  /// `main`, `adornment` or `mark`.
+  /// `main`, `adornment`, `mark` or `accent`.
   final String role;
+
+  /// Of an accent: `animals`, `stars`, `borders`, … and whether another one
+  /// shows the same thing.
+  final String? group;
+  final bool alike;
+
+  /// Of an accent: what it shows, without its topics.
+  final Set<String> names;
+  bool get isAccent => role == 'accent';
 
   /// `main`, `adornment`, `landscape`, `frame`, `mark` or `flag`.
   final String kind;
