@@ -17,7 +17,7 @@ The turn lasts 900 ms: more than half of it was one frozen frame, then a jump. W
 
 ## D2. The ink is the compositor's
 
-`stroke-dashoffset`, a mask and `left` are painted by the main thread. Only opacity and transform are not. So the finished engraving is cut once, on a canvas, into some 100 short pieces along its strokes and 1 for the rest (the body's shallow press), no pixel in two of them; each fades in as the pen passes. Over them lie half as many pieces in the colour of light that come up with the pen and fade within half a second: the ink is wet, then sets. A point of light is the pen's tip.
+`stroke-dashoffset`, a mask and `left` are painted by the main thread. Only opacity and transform are not. So the finished engraving is cut once, on a canvas, into some 50 pieces along its strokes and 1 for the rest (the body's shallow press). Neighbours overlap and fade into each other, so that together they add up to the engraving pixel by pixel: pieces cut edge to edge showed hairlines in WebKit. Each fades in as the pen passes. Over them lie about half as many pieces in the colour of light that come up with the pen and fade within half a second: the ink is wet, then sets. A point of light is the pen's tip.
 
 - **No delays.** WebKit gives an animation to the compositor only when its active time begins, and that needs the main thread. So every animation begins at once, lasts as long as the whole drawing, and has its moment in its keyframes. For the same reason no `steps()` and no playback rate.
 - **Strokes as numbers** (`INK`, 2.2 KB, made by `docs/research/cover-art/src/ink.lua`) instead of SVG paths (10.5 KB).
@@ -39,7 +39,7 @@ Prepared by the app alone, the turn no longer froze, but at 4× slower each of i
 
 The desk on the left stays the page's until the cover lies. Turned or resized meanwhile: the page's cover goes at once and the notebook is open. Nothing heard from the page for 3 s: `finish`, and it is open.
 
-After the drawing, one picture takes the place of the pieces (199 canvases, 6.3 MB on an iPad at 2×), and their memory is given back. If cutting them takes more than 250 ms the whole engraving fades in instead.
+After the drawing, one picture takes the place of the pieces (78 canvases, 4 MB at 2×), and their memory is given back. If cutting them takes more than 400 ms the whole engraving fades in instead.
 
 ## D4. The turn in the iPad app, and under an older page
 
