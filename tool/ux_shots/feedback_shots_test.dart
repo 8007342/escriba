@@ -183,7 +183,7 @@ void main() {
   // On the page of Scribbles, with what was seen given.
   // --dart-define=PAGES=track:id,track:id looks at other pages.
   const pages = String.fromEnvironment('PAGES', defaultValue: 'latn-es:es.cooking.8');
-  for (final [track, id] in [for (final p in pages.split(',')) p.split(':')])
+  for (final [track, id] in [for (final p in pages.split(',')) p.split(':')]) {
     for (final red in [true, false]) {
       for (final MapEntry(key: screen, value: size) in screens.entries) {
         if (extra == null && screen == 'tablet-portrait') continue;
@@ -234,4 +234,5 @@ void main() {
         });
       }
     }
+  }
 }
