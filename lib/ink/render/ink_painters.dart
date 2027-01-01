@@ -83,8 +83,12 @@ class GuidePainter extends CustomPainter {
     this.glyphStyle,
     this.glyphDirection = TextDirection.ltr,
     this.heights,
+    this.dashedBox = false,
     super.repaint,
   });
+
+  /// The outline is dashed: one letter among others is asked, not a word.
+  final bool dashedBox;
 
   /// The lines of [GuideKind.fourLine], [GuideKind.baselineHeights] and
   /// [GuideKind.headline] besides the baseline.
@@ -142,7 +146,7 @@ class GuidePainter extends CustomPainter {
           }
         }
       case GuideKind.box:
-        canvas.drawRect(box, thin);
+        _outline(canvas, box, thin);
         canvas.drawLine(Offset(f.left, f.baselineY), Offset(f.right, f.baselineY), strong);
       case GuideKind.miZiGe:
         _square(canvas, f, pen(1.5, 0.40), pen(1, 0.22));
@@ -152,13 +156,13 @@ class GuidePainter extends CustomPainter {
         _square(canvas, f, pen(1.5, 0.40), pen(1, 0.22));
       case GuideKind.fourLine:
       case GuideKind.baselineHeights:
-        canvas.drawRect(box, pen(1, 0.22));
+        _outline(canvas, box, pen(1, 0.22));
         at(heights?.ascender, pen(1, 0.22), dash: 1);
         at(heights?.x, pen(1, 0.30), dash: 6);
         at(0, pen(1.5, 0.45));
         at(heights?.descender, pen(1, 0.22), dash: 1);
       case GuideKind.headline:
-        canvas.drawRect(box, pen(1, 0.22));
+        _outline(canvas, box, pen(1, 0.22));
         final hangs = heights?.headline != null;
         at(heights?.headline, pen(1.5, 0.45));
         at(0, hangs ? pen(1, 0.30) : pen(1.5, 0.45), dash: hangs ? 6 : 0);
@@ -168,9 +172,25 @@ class GuidePainter extends CustomPainter {
 
   static const _guideBlue = Color(0xFF3E6FB0);
 
+  void _outline(Canvas canvas, Rect box, Paint paint) {
+    if (!dashedBox) return canvas.drawRect(box, paint);
+    final pen = Paint()
+      ..color = _guideBlue.withValues(alpha: 0.7)
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round
+      ..strokeWidth = 1.8;
+    final line = Path()..addRRect(RRect.fromRectAndRadius(box, Radius.circular(box.height * 0.1)));
+    for (final m in line.computeMetrics()) {
+      final n = (m.length / 11).round(), step = m.length / n;
+      for (var i = 0; i < n; i++) {
+        canvas.drawPath(m.extractPath(i * step, (i + 0.5) * step), pen);
+      }
+    }
+  }
+
   /// The box with its centre cross.
   void _square(Canvas canvas, LessonFrame f, Paint outline, Paint cross) {
-    canvas.drawRect(Rect.fromLTWH(f.left, f.top, f.width, f.height), outline);
+    _outline(canvas, Rect.fromLTWH(f.left, f.top, f.width, f.height), outline);
     _dashed(canvas, Offset(f.centerX, f.top), Offset(f.centerX, f.bottom), cross);
     _dashed(canvas, Offset(f.left, f.centerY), Offset(f.right, f.centerY), cross);
   }
@@ -209,6 +229,7 @@ class GuidePainter extends CustomPainter {
       old.guide != guide ||
       old.guideColor != guideColor ||
       old.heights != heights ||
+      old.dashedBox != dashedBox ||
       old.frame != frame ||
       old.traceGlyph != traceGlyph ||
       old.glyphStyle != glyphStyle ||

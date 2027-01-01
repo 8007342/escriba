@@ -74,6 +74,9 @@ flutter:
     # nf-strokes: stroke data (refs/hant, refs/hebr)
     - assets/refs/hant/
     - assets/refs/hebr/
+    # r2-word-strokes: syllables only words have; Hindi words
+    - assets/refs/hangul_words/
+    - assets/refs/deva_words/
     # nf-latin-letters: grading templates
     - assets/grading/
     # nf-opening: the cover

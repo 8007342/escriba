@@ -146,7 +146,7 @@ void main() {
       // The coloured tabs lie over the page's edge.
       for (final e in find.byType(MarkerTab).evaluate()) {
         final r = tester.getRect(find.byWidget(e.widget));
-        if (r.center.dx > at.right) things.add(Painted('tab', r, tap: true));
+        if (r.center.dx > at.right || r.center.dx < at.left) things.add(Painted('tab', r, tap: true));
       }
 
       final m = RulesScope.of(tester.element(page.evaluate().isEmpty ? page : on(find.byType(RuledSheet)).first));

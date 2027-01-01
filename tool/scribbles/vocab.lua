@@ -17,15 +17,30 @@ M.topics = {
 
 -- packs: where a letter's item may come from. fonts: what the page is written
 -- with, `notes` what its hint notes are (their meanings are in Latin letters).
--- join: the letters around a gap keep their joined shapes.
+-- How its words behave (text.lua reads it):
+--   before        what is written joined before a word ("the", "and")
+--   after         what is written joined behind a word: a plural, a particle
+--   agglutinates  several of `after` may follow each other
+--   solid         no spaces between words; a single character between these two
+--                 codes says nothing by itself
+--   most          the most characters of a missing "letter" (1)
+local plural = { 's', 'es' }
+local particles = {} -- of Korean
+for w in ([[은 는 이 가 을 를 에 에서 에게 한테 께 께서 의 도 만 로 으로 와 과 랑 이랑 하고 부터 까지 보다 처럼 마다 밖에 들 나 이나
+  이다 다 였다 이었다 입니다 이에요 예요 이야 야 아 이요 요 라고 이라고 이고 고 라서 이라서]]):gmatch('%S+') do particles[#particles + 1] = w end
 local latin = { 'assets/fonts/ui/Kalam-Regular.ttf', 'assets/fonts/ui/Caveat-Bold.ttf' }
 M.languages = {
-  { 'en', track = 'latn-en', packs = { 'latin' }, fonts = latin },
-  { 'es', track = 'latn-es', packs = { 'latin' }, fonts = latin },
-  { 'fr', track = 'latn-fr', packs = { 'latin' }, fonts = latin },
-  { 'ar', track = 'arab', packs = { 'arab' }, fonts = { 'assets/fonts/script/Amiri-Regular.ttf' }, reading = true },
-  { 'ja', track = 'jpan', packs = { 'hira', 'kana', 'jpan-kanji' }, fonts = { 'assets/fonts/script/KleeOne-Regular.ttf' }, reading = true },
-  { 'he', track = 'hebr', packs = { 'hebr' }, fonts = { 'assets/fonts/script/NotoSansHebrew-Regular.ttf' }, reading = true },
+  { 'en', track = 'latn-en', packs = { 'latin' }, fonts = latin, after = plural },
+  { 'es', track = 'latn-es', packs = { 'latin' }, fonts = latin, after = plural },
+  { 'fr', track = 'latn-fr', packs = { 'latin' }, fonts = latin, after = plural },
+  { 'ar', track = 'arab', packs = { 'arab' }, fonts = { 'assets/fonts/script/Amiri-Regular.ttf' }, reading = true,
+    before = { 'ال', 'و', 'ف', 'ب', 'ك', 'ل', 'وال', 'بال', 'لل', 'فال', 'كال' } },
+  { 'ja', track = 'jpan', packs = { 'hira', 'kana', 'jpan-kanji' }, fonts = { 'assets/fonts/script/KleeOne-Regular.ttf' }, reading = true,
+    solid = { 0x3040, 0x30FF }, most = 2 },
+  { 'he', track = 'hebr', packs = { 'hebr' }, fonts = { 'assets/fonts/script/NotoSansHebrew-Regular.ttf' }, reading = true,
+    before = { 'ה', 'ו', 'ב', 'ל', 'מ', 'ש', 'כ', 'וה', 'שה', 'מה', 'כש' } },
+  { 'ko', track = 'hang', packs = { 'hang-ko' }, fonts = { 'assets/fonts/script/GowunDodum-Regular.ttf' }, reading = true,
+    after = particles, agglutinates = true },
 }
 M.notes = latin
 M.glosses = { 'en', 'es', 'fr' }
@@ -163,32 +178,32 @@ for _, l in pairs(M.alias) do table.sort(l) end
 -- The countries that have a flag, as each language writes them. A sentence that
 -- names one gets its flag; one that asks for it never does.
 M.countries = {
-  France = { en = 'France', es = 'Francia', fr = 'France', ar = 'فرنسا', ja = 'フランス', he = 'צרפת' },
-  Italy = { en = 'Italy', es = 'Italia', fr = 'Italie', ar = 'إيطاليا', ja = 'イタリア', he = 'איטליה' },
-  Romania = { en = 'Romania', es = 'Rumanía', fr = 'Roumanie', ar = 'رومانيا', ja = 'ルーマニア', he = 'רומניה' },
-  Germany = { en = 'Germany', es = 'Alemania', fr = 'Allemagne', ar = 'ألمانيا', ja = 'ドイツ', he = 'גרמניה' },
-  Russia = { en = 'Russia', es = 'Rusia', fr = 'Russie', ar = 'روسيا', ja = 'ロシア', he = 'רוסיה' },
-  Ukraine = { en = 'Ukraine', es = 'Ucrania', fr = 'Ukraine', ar = 'أوكرانيا', ja = 'ウクライナ', he = 'אוקראינה' },
-  Colombia = { en = 'Colombia', es = 'Colombia', fr = 'Colombie', ar = 'كولومبيا', ja = 'コロンビア', he = 'קולומביה' },
-  Spain = { en = 'Spain', es = 'España', fr = 'Espagne', ar = 'إسبانيا', ja = 'スペイン', he = 'ספרד' },
-  Japan = { en = 'Japan', es = 'Japón', fr = 'Japon', ar = 'اليابان', ja = '日本', he = 'יפן' },
-  Sweden = { en = 'Sweden', es = 'Suecia', fr = 'Suède', ar = 'السويد', ja = 'スウェーデン', he = 'שוודיה' },
-  Switzerland = { en = 'Switzerland', es = 'Suiza', fr = 'Suisse', ar = 'سويسرا', ja = 'スイス', he = 'שווייץ' },
-  ['United Arab Emirates'] = { en = 'United Arab Emirates', es = 'Emiratos', fr = 'Émirats', ar = 'الإمارات', ja = 'アラブ首長国連邦', he = 'איחוד האמירויות' },
-  Chile = { en = 'Chile', es = 'Chile', fr = 'Chili', ar = 'تشيلي', ja = 'チリ', he = "צ'ילה" },
-  Senegal = { en = 'Senegal', es = 'Senegal', fr = 'Sénégal', ar = 'السنغال', ja = 'セネガル', he = 'סנגל' },
-  China = { en = 'China', es = 'China', fr = 'Chine', ar = 'الصين', ja = '中国', he = 'סין' },
-  Greece = { en = 'Greece', es = 'Grecia', fr = 'Grèce', ar = 'اليونان', ja = 'ギリシャ', he = 'יוון' },
-  ['United Kingdom'] = { en = 'United Kingdom', es = 'Reino Unido', fr = 'Royaume-Uni', ar = 'بريطانيا', ja = 'イギリス', he = 'בריטניה' },
-  ['United States'] = { en = 'United States', es = 'Estados Unidos', fr = 'États-Unis', ar = 'الولايات المتحدة', ja = 'アメリカ', he = 'ארצות הברית' },
-  Canada = { en = 'Canada', es = 'Canadá', fr = 'Canada', ar = 'كندا', ja = 'カナダ', he = 'קנדה' },
-  ['North Macedonia'] = { en = 'North Macedonia', es = 'Macedonia del Norte', fr = 'Macédoine du Nord', ar = 'مقدونيا', ja = '北マケドニア', he = 'מקדוניה' },
-  Morocco = { en = 'Morocco', es = 'Marruecos', fr = 'Maroc', ar = 'المغرب', ja = 'モロッコ', he = 'מרוקו' },
-  Tunisia = { en = 'Tunisia', es = 'Túnez', fr = 'Tunisie', ar = 'تونس', ja = 'チュニジア', he = 'תוניסיה' },
-  Israel = { en = 'Israel', es = 'Israel', fr = 'Israël', ar = 'إسرائيل', ja = 'イスラエル', he = 'ישראל' },
-  India = { en = 'India', es = 'India', fr = 'Inde', ar = 'الهند', ja = 'インド', he = 'הודו' },
-  ['South Korea'] = { en = 'South Korea', es = 'Corea del Sur', fr = 'Corée du Sud', ar = 'كوريا الجنوبية', ja = '韓国', he = 'דרום קוריאה' },
-  ['South Africa'] = { en = 'South Africa', es = 'Sudáfrica', fr = 'Afrique du Sud', ar = 'جنوب أفريقيا', ja = '南アフリカ', he = 'דרום אפריקה' },
+  France = { en = 'France', es = 'Francia', fr = 'France', ar = 'فرنسا', ja = 'フランス', he = 'צרפת', ko = '프랑스' },
+  Italy = { en = 'Italy', es = 'Italia', fr = 'Italie', ar = 'إيطاليا', ja = 'イタリア', he = 'איטליה', ko = '이탈리아' },
+  Romania = { en = 'Romania', es = 'Rumanía', fr = 'Roumanie', ar = 'رومانيا', ja = 'ルーマニア', he = 'רומניה', ko = '루마니아' },
+  Germany = { en = 'Germany', es = 'Alemania', fr = 'Allemagne', ar = 'ألمانيا', ja = 'ドイツ', he = 'גרמניה', ko = '독일' },
+  Russia = { en = 'Russia', es = 'Rusia', fr = 'Russie', ar = 'روسيا', ja = 'ロシア', he = 'רוסיה', ko = '러시아' },
+  Ukraine = { en = 'Ukraine', es = 'Ucrania', fr = 'Ukraine', ar = 'أوكرانيا', ja = 'ウクライナ', he = 'אוקראינה', ko = '우크라이나' },
+  Colombia = { en = 'Colombia', es = 'Colombia', fr = 'Colombie', ar = 'كولومبيا', ja = 'コロンビア', he = 'קולומביה', ko = '콜롬비아' },
+  Spain = { en = 'Spain', es = 'España', fr = 'Espagne', ar = 'إسبانيا', ja = 'スペイン', he = 'ספרד', ko = '스페인' },
+  Japan = { en = 'Japan', es = 'Japón', fr = 'Japon', ar = 'اليابان', ja = '日本', he = 'יפן', ko = '일본' },
+  Sweden = { en = 'Sweden', es = 'Suecia', fr = 'Suède', ar = 'السويد', ja = 'スウェーデン', he = 'שוודיה', ko = '스웨덴' },
+  Switzerland = { en = 'Switzerland', es = 'Suiza', fr = 'Suisse', ar = 'سويسرا', ja = 'スイス', he = 'שווייץ', ko = '스위스' },
+  ['United Arab Emirates'] = { en = 'United Arab Emirates', es = 'Emiratos', fr = 'Émirats', ar = 'الإمارات', ja = 'アラブ首長国連邦', he = 'איחוד האמירויות', ko = '아랍에미리트' },
+  Chile = { en = 'Chile', es = 'Chile', fr = 'Chili', ar = 'تشيلي', ja = 'チリ', he = "צ'ילה", ko = '칠레' },
+  Senegal = { en = 'Senegal', es = 'Senegal', fr = 'Sénégal', ar = 'السنغال', ja = 'セネガル', he = 'סנגל', ko = '세네갈' },
+  China = { en = 'China', es = 'China', fr = 'Chine', ar = 'الصين', ja = '中国', he = 'סין', ko = '중국' },
+  Greece = { en = 'Greece', es = 'Grecia', fr = 'Grèce', ar = 'اليونان', ja = 'ギリシャ', he = 'יוון', ko = '그리스' },
+  ['United Kingdom'] = { en = 'United Kingdom', es = 'Reino Unido', fr = 'Royaume-Uni', ar = 'بريطانيا', ja = 'イギリス', he = 'בריטניה', ko = '영국' },
+  ['United States'] = { en = 'United States', es = 'Estados Unidos', fr = 'États-Unis', ar = 'الولايات المتحدة', ja = 'アメリカ', he = 'ארצות הברית', ko = '미국' },
+  Canada = { en = 'Canada', es = 'Canadá', fr = 'Canada', ar = 'كندا', ja = 'カナダ', he = 'קנדה', ko = '캐나다' },
+  ['North Macedonia'] = { en = 'North Macedonia', es = 'Macedonia del Norte', fr = 'Macédoine du Nord', ar = 'مقدونيا', ja = '北マケドニア', he = 'מקדוניה', ko = '북마케도니아' },
+  Morocco = { en = 'Morocco', es = 'Marruecos', fr = 'Maroc', ar = 'المغرب', ja = 'モロッコ', he = 'מרוקו', ko = '모로코' },
+  Tunisia = { en = 'Tunisia', es = 'Túnez', fr = 'Tunisie', ar = 'تونس', ja = 'チュニジア', he = 'תוניסיה', ko = '튀니지' },
+  Israel = { en = 'Israel', es = 'Israel', fr = 'Israël', ar = 'إسرائيل', ja = 'イスラエル', he = 'ישראל', ko = '이스라엘' },
+  India = { en = 'India', es = 'India', fr = 'Inde', ar = 'الهند', ja = 'インド', he = 'הודו', ko = '인도' },
+  ['South Korea'] = { en = 'South Korea', es = 'Corea del Sur', fr = 'Corée du Sud', ar = 'كوريا الجنوبية', ja = '韓国', he = 'דרום קוריאה', ko = '한국' },
+  ['South Africa'] = { en = 'South Africa', es = 'Sudáfrica', fr = 'Afrique du Sud', ar = 'جنوب أفريقيا', ja = '南アフリカ', he = 'דרום אפריקה', ko = '남아프리카 공화국' },
 }
 
 M.kinds = { 'reminder', 'list', 'recipe', 'fact', 'joke', 'pun', 'riddle', 'tongue_twister', 'proverb', 'saying', 'haiku',

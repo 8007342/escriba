@@ -27,7 +27,12 @@ class RefGlyph {
     this.acceptedOrders = const [],
     this.space,
     this.thinEvidence = false,
+    this.parts = const [0],
   });
+
+  /// In a word: the index of the first stroke of each letter, or group of
+  /// strokes written together.
+  final List<int> parts;
 
   /// No source shows how this letter is written: its order follows the
   /// general rule.
@@ -41,6 +46,7 @@ class RefGlyph {
     license: (j['license'] as String?) ?? '',
     space: j['space'] as String?,
     thinEvidence: j['evidence'] == 'general rule',
+    parts: (j['parts'] as List?)?.cast<int>() ?? const [0],
     strokes: [
       for (final s in (j['strokes'] as List).cast<Map<String, dynamic>>())
         RefStroke(
@@ -91,5 +97,6 @@ class RefGlyph {
         },
     ],
     'acceptedOrders': acceptedOrders,
+    if (parts.length > 1) 'parts': parts,
   };
 }

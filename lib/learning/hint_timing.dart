@@ -11,6 +11,36 @@ import 'mastery.dart';
 /// a later step is more help.
 enum HintStep { blank, flash, blankAgain, fadeIn, full, strokes }
 
+/// How fast the help comes, as the learner chose it: a share of the waits.
+enum HintSpeed {
+  slow(1.7),
+  normal(1),
+  fast(0.55);
+
+  const HintSpeed(this.waits);
+  final double waits;
+}
+
+/// The last step that comes by itself; a tap on the eye shows more.
+enum HintProgress { tap, glimpse, letter, strokes }
+
+/// The learner's choices for the help, from the stored settings.
+class HintPrefs {
+  const HintPrefs({this.speed = HintSpeed.normal, this.progress = HintProgress.strokes});
+
+  factory HintPrefs.of(Object? Function(String key) setting) => HintPrefs(
+    speed: HintSpeed.values.asNameMap()[setting(speedKey)] ?? HintSpeed.normal,
+    progress: HintProgress.values.asNameMap()[setting(progressKey)] ?? HintProgress.strokes,
+  );
+
+  static const speedKey = 'hint.speed', progressKey = 'hint.progress';
+
+  final HintSpeed speed;
+  final HintProgress progress;
+
+  bool upTo(HintProgress p) => progress.index >= p.index;
+}
+
 /// Every timing and size of the breathing box, to tune in one place. Times
 /// are in seconds unless they say milliseconds; lengths are in ems of the
 /// letters in the box.

@@ -90,11 +90,13 @@ class MarkerTab extends StatelessWidget {
 
   EdgeInsets _labelPadding() {
     final u = underlap;
+    // A slim tab with its word along the edge has no room to spare.
+    final (inner, outer) = verticalLabel ? (1.0, 3.0) : (4.0, 8.0);
     switch (edge) {
       case TabEdge.right:
-        return EdgeInsets.fromLTRB(4 + u, 3, 8, 3);
+        return EdgeInsets.fromLTRB(inner + u, 3, outer, 3);
       case TabEdge.left:
-        return EdgeInsets.fromLTRB(8, 3, 4 + u, 3);
+        return EdgeInsets.fromLTRB(outer, 3, inner + u, 3);
       case TabEdge.top:
         return EdgeInsets.fromLTRB(4, 3, 4, 1 + u);
       case TabEdge.bottom:

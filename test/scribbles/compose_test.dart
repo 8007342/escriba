@@ -128,6 +128,26 @@ void main() {
     expect(scribbleLines(s('joke', 'Why?\n{}!')), ['Why?', '{}!']);
   });
 
+  test('one letter has a narrow box close to its word, the same for every letter', () {
+    for (final lang in scribbleLangs) {
+      final wide = <int>{};
+      for (final s in sentences.where((s) => s.lang == lang && s.isLetter)) {
+        final spec = compose(s, library, testPage('portrait'), 3);
+        expect(spec.letter, isTrue);
+        wide.add((spec.box.size.width * 10).round());
+        final near = [
+          for (final t in spec.texts)
+            if (!t.title && (t.place.center - spec.box.center).dy.abs() < spec.box.size.height * 0.4) t,
+        ];
+        // The rest of its word begins closer than half a letter away.
+        if (near.isEmpty) continue;
+        final gap = near.map((t) => (t.place.center - spec.box.center).distance - (t.place.size.width + spec.box.size.width) / 2).reduce(math.min);
+        expect(gap, lessThan(spec.box.size.height * 0.2), reason: s.id);
+      }
+      expect(wide, hasLength(1), reason: lang);
+    }
+  });
+
   test('a page paints, with every template and every sketch', () {
     final seen = <String>{};
     for (var i = 0; i < sentences.length && seen.length < library.templates.length; i += 5) {
@@ -149,13 +169,14 @@ List<String> _faults(ScribbleSentence s, ScribbleSpec spec, ScribblePage page, S
   bool inside(Rect r, [double by = 0]) =>
       r.left >= paper.left + by && r.top >= paper.top + by && r.right <= paper.right - by && r.bottom <= paper.bottom - by;
   // The box.
-  if (spec.box.size.height < math.max(w * ScribbleConfig.boxHeight, page.leastBox) - 0.01) out.add('low box');
+  final small = s.isLetter && s.lang == 'ja' ? ScribbleConfig.letterSquare : 1;
+  if (spec.box.size.height < math.max(w * ScribbleConfig.boxHeight, page.leastBox) * small - 0.01) out.add('low box');
   if (spec.box.angle.abs() > ScribbleConfig.boxTurn * math.pi / 180 + 1e-9) out.add('turned box');
   if (spec.box.size.width > w * ScribbleConfig.boxWidest + 0.5) out.add('wide box');
   if (s.answer.runes.length > 2 && spec.box.size.width < spec.box.size.height * 0.95) out.add('narrow box');
   if (!inside(spec.box.bounds, w * ScribbleConfig.edge * 0.5)) out.add('box off the paper');
   if (page.rail != Size.zero && spec.rail == null) out.add('no room for controls');
-  final reading = spec.box.grow(spec.box.size.height * 0.08);
+  final reading = spec.box.grow(spec.box.size.height * (s.isLetter ? 0.03 : 0.08));
   for (final k in page.keepOut) {
     if (spec.parts.any((p) => p is! SpecSketch && p.place.hits(Turned.rect(k)))) out.add('under the corner');
   }

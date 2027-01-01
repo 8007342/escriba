@@ -109,6 +109,7 @@ class WordBench {
   late final style = TextStyle(fontFamily: family ?? (script.startsWith('latn-') ? info.trackStyle : info.styles.first).fontFamily, height: 1.0);
   late final grader = WordGrader(renderer: renderer, references: (t, g) async => loadRef(g, ScriptInfo.refSetsForGrading(t)),
       lookalikes: LookalikeIndex(catalog).of,
+      alphabet: LookalikeIndex(catalog).alphabetOf,
       neural: LocalNeuralRecognizer(
         readString: (p) => File(p).readAsString(),
         readBytes: (p) => File(p).readAsBytes(),

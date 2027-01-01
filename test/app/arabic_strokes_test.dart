@@ -98,7 +98,7 @@ void main() {
     expect(b.x, lessThan(a.x), reason: 'ء ends at the lower left');
   });
 
-  test('one stroke per connected piece, late stems, then every dot', () async {
+  test('one stroke per connected piece, late stems, then every dot, then every hamza', () async {
     final cat = await Catalog.load((f) => File('assets/content/$f').readAsString());
     final letters = learningItemsFor(cat, 'arab');
     var words = 0;
@@ -113,8 +113,9 @@ void main() {
       final stems = t.split('').where('طظ'.contains).length;
       final pieces = arabicPieces(t).length;
       // The top stroke or the mark of ك, and the alif of لا, are strokes of their own.
+      final hamzas = t.split('').where('أإؤئ'.contains).length;
       final tops = 'ك'.allMatches(t).length + 'لا'.allMatches(t).length;
-      expect(r.strokes.length, pieces + stems + tops + dots, reason: t);
+      expect(r.strokes.length, pieces + stems + tops + dots + hamzas, reason: t);
       double length(RefStroke s) {
         var l = 0.0;
         for (var i = 1; i < s.median.length; i++) {
@@ -123,7 +124,7 @@ void main() {
         return l;
       }
 
-      final tail = r.strokes.skip(r.strokes.length - dots);
+      final tail = r.strokes.skip(r.strokes.length - dots - hamzas).take(dots);
       expect(tail.every((s) => length(s) < 0.12), isTrue, reason: '$t: dots come last');
       if (t.contains('لا')) continue;
       final starts = [for (final s in r.strokes.take(pieces)) s.median.map((p) => p.x).reduce(math.max)];
@@ -131,6 +132,6 @@ void main() {
         expect(starts[i], lessThan(starts[i - 1]), reason: '$t: pieces run right to left');
       }
     }
-    expect(words, greaterThan(140));
+    expect(words, greaterThan(260));
   });
 }

@@ -69,7 +69,7 @@ void main() {
     testWidgets('the practice run pages are idle once settled at $size', (tester) async {
       final s = await testServices(grader: FakeGrader(), profile: calibratedProfile(targets: ['cyrl', 'arab']));
       await pumpReal(tester, size, s);
-      for (final id in ['tab-practice-start', 'tab-practice-sofar', 'tab-practice-pen', 'tab-practice-now']) {
+      for (final id in ['tab-practice-start', 'tab-practice-sofar', for (final l in PracticeLeaf.settings) if (l != PracticeLeaf.ideas && size.width > 530) l.tabId, 'tab-practice-now']) {
         await tester.tap(find.byKey(Key(id)));
         await expectIdle(tester, id);
       }
@@ -128,12 +128,12 @@ void main() {
     expect(find.byKey(const Key('practice-check-arc')), findsNothing);
     await expectIdle(tester, 'after the automatic check and advance');
 
-    // Quick Settings half-unrolled overlay also settles to zero idle frames.
-    await tester.tap(find.byKey(const Key('practice-quick')));
+    // A settings page settles to zero idle frames.
+    await tester.tap(find.byKey(const Key('tab-practice-voice')));
     await tester.pumpAndSettle();
-    await expectIdle(tester, 'with Quick Settings open');
+    await expectIdle(tester, 'with a settings page open');
     await tester.tap(find.byKey(const Key('quick-settings-close')));
     await tester.pumpAndSettle();
-    await expectIdle(tester, 'after Quick Settings closes');
+    await expectIdle(tester, 'back on the card');
   });
 }

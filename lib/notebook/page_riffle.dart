@@ -18,6 +18,7 @@ import 'paper_painter.dart';
 class PageRiffle extends StatefulWidget {
   /// [page]: the right page of a spread, or the only page. [left]: the left
   /// page of a spread. [leaving]: the page that lay there, on the first leaf.
+  /// [mirrored]: an only page with its spiral on the right.
   /// [leavingLeft]: what lay on the left, until the first leaf lands on it.
   const PageRiffle({
     super.key,
@@ -26,6 +27,7 @@ class PageRiffle extends StatefulWidget {
     this.leaving,
     this.leavingLeft,
     this.timing,
+    this.mirrored = false,
     required this.onDone,
   });
 
@@ -33,6 +35,7 @@ class PageRiffle extends StatefulWidget {
   final Rect? left;
   final Widget? leaving, leavingLeft;
   final RiffleTiming? timing;
+  final bool mirrored;
   final VoidCallback onDone;
 
   static const fade = Duration(milliseconds: 150);
@@ -61,7 +64,7 @@ class _PageRiffleState extends State<PageRiffle> with SingleTickerProviderStateM
       final dpr = MediaQuery.devicePixelRatioOf(context);
       final scale = PaperScale.of(context);
       final spread = widget.left != null;
-      _front = _blank(spread ? PageSide.right : PageSide.single, widget.page.size, dpr, scale);
+      _front = _blank(spread ? PageSide.right : widget.mirrored ? PageSide.left : PageSide.single, widget.page.size, dpr, scale);
       _back = spread ? _blank(PageSide.left, widget.left!.size, dpr, scale) : null;
     }
     _run
@@ -129,6 +132,7 @@ class _PageRiffleState extends State<PageRiffle> with SingleTickerProviderStateM
                     front: _front!,
                     back: _back,
                     firstToo: leaving == null,
+                    mirrored: widget.mirrored,
                   ),
                 ),
               ),
@@ -143,7 +147,11 @@ class _PageRiffleState extends State<PageRiffle> with SingleTickerProviderStateM
                     final a = _angle(_timing, 0, _run.value);
                     return Visibility(
                       visible: a < math.pi / 2,
-                      child: Transform(alignment: Alignment.centerLeft, transform: _tilt(a), child: child),
+                      child: Transform(
+                        alignment: widget.mirrored ? Alignment.centerRight : Alignment.centerLeft,
+                        transform: _tilt(widget.mirrored ? -a : a),
+                        child: child,
+                      ),
                     );
                   },
                 ),
@@ -175,6 +183,7 @@ class _Leaves extends CustomPainter {
     required this.front,
     required this.back,
     required this.firstToo,
+    required this.mirrored,
   }) : super(repaint: run);
 
   final Animation<double> run;
@@ -186,6 +195,7 @@ class _Leaves extends CustomPainter {
 
   /// The first leaf is blank too, and not somebody's page.
   final bool firstToo;
+  final bool mirrored;
 
   static final _paper = Paint()..filterQuality = FilterQuality.low;
 
@@ -228,7 +238,7 @@ class _Leaves extends CustomPainter {
     // Leaves that still lie there hide the new page; those that have landed
     // hide the left one.
     if (angles.any((a) => a == 0)) _leaf(canvas, front, page);
-    _shadow(canvas, page, lift, fromLeft: true);
+    _shadow(canvas, page, lift, fromLeft: !mirrored);
     final l = left;
     if (l != null) {
       if (angles.any((a) => a >= math.pi)) _leaf(canvas, back!, l);
@@ -236,7 +246,7 @@ class _Leaves extends CustomPainter {
     }
     for (var i = n - 1; i >= 0; i--) {
       if (angles[i] > 0 && angles[i] < math.pi / 2 && (i > 0 || firstToo)) {
-        _leaf(canvas, front, page, angle: angles[i]);
+        _leaf(canvas, front, page, angle: mirrored ? -angles[i] : angles[i], toRight: !mirrored);
       }
     }
     if (l == null) return;

@@ -233,11 +233,13 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     _target.onFirstPen = _lockToPen;
     _target.onEvent = _targetEvent;
     _known.onEvent = _knownEvent;
-    hint.onHelp = () {
-      _detector.helpShown();
-      _reschedule();
-      notifyListeners();
-    };
+    hint
+      ..prefs = (() => s.hintPrefs)
+      ..onHelp = () {
+        _detector.helpShown();
+        _reschedule();
+        notifyListeners();
+      };
     _start();
   }
 

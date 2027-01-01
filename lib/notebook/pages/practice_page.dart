@@ -72,7 +72,7 @@ class PracticePage extends StatelessWidget {
                 child: SizedBox(
                   // With the last rule itself.
                   height: math.min(rows * l + 3, c.maxHeight),
-                  child: RuledPage(children: _promptRows(context, card, hide: hidesModelNow(vm, card), tight: rows < 17)),
+                  child: RuledPage(children: _promptRows(context, card, hide: hidesModelNow(vm, card), tight: rows < 19)),
                 ),
               );
             },
@@ -168,7 +168,6 @@ class PracticePage extends StatelessWidget {
           ],
         ),
       ),
-      if (!tight) ...more,
       if (!(card.isReading && hide)) PageRow(
         child: SizedBox(
           height: m.lineSpacing,
@@ -206,7 +205,7 @@ class PracticePage extends StatelessWidget {
         for (final st in vm.styles) _StyleVote(vm: vm, style: st, size: m.lineSpacing * 0.62),
       ],
       // What may not fit comes last; the page scrolls.
-      if (tight) ...more,
+      ...more,
     ];
   }
 
@@ -664,7 +663,6 @@ class _WritingPageState extends State<_WritingPage> {
     final font = t.modelFontFamily ?? fontFamilyFor(t.scriptCode);
     final knownFont = fontFamilyFor(k.scriptCode);
     final canPeek = card.knownReference == KnownReferenceMode.hidden && !vm.hintRevealed;
-    final sticker = StickerRoom.of(context);
     return LayoutBuilder(
       builder: (context, c) {
         final layout = CardLayout.of(
@@ -693,9 +691,9 @@ class _WritingPageState extends State<_WritingPage> {
             clipBehavior: Clip.none,
             children: [
               if (widget.portrait) ...[
-                margin(sticker > 0 ? m.lineSpacing : 0, MarginNote(card.level.label, key: const Key('assistance-level'))),
+                margin(0, MarginNote(card.level.label, key: const Key('assistance-level'))),
                 at(
-                  Rect.fromLTRB(math.max(layout.title.left, sticker), layout.title.top, layout.title.right, layout.title.bottom),
+                  layout.title,
                   OnRules(
                     child: Align(
                       alignment: Alignment.centerLeft,
@@ -1009,10 +1007,14 @@ class PracticeSlotView extends StatelessWidget {
     this.strokeHint,
     this.showModel = false,
     this.amongText = false,
+    this.dashedBox = false,
   });
 
   /// Words stand close beside the box: the ✓ / ✗ stays off them.
   final bool amongText;
+
+  /// One letter inside a word is asked.
+  final bool dashedBox;
 
   final InkController ink;
 
@@ -1085,6 +1087,7 @@ class PracticeSlotView extends StatelessWidget {
           brush: brush,
           guide: guides ?? (square ? GuideKind.miZiGe : GuideKind.box),
           guideHeights: guideHeightsFor(scriptCode, font),
+          dashedBox: dashedBox,
           frame: frame,
           semanticsIdentifier: semanticsIdOf(key),
           glyphDirection: direction,
