@@ -8,6 +8,8 @@
 - [x] 1.5 Tried in Chromium with a simulated pen: writing, reload, saving, the notice (Firefox, Safari and a real pen: by the owner)
 
 ## 2 Lines that follow the writer (24)
+- [x] 2.0 Ink over the edge of the box is read (D2)
+- [ ] 2.0b The pen may begin outside the box on the pages
 - [ ] 2.1 Measure the cost of size and place, in every script
 - [ ] 2.2 Design and spec
 - [ ] 2.3 The estimate, its memory, its store
