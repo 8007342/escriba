@@ -164,3 +164,7 @@ Same rules as round two. Worktree `r3-<name>`, branch `work/r3-<name>`, change
 Seam for 31: `WordGrader.grade(..., forReading: true)` and the same for single
 characters. The assessment says `readable` (complete and correct, however ugly)
 beside `legible`; reading fills it, scribble-flow uses it.
+
+35. (2027-01-01) The book opening while the app loads is very pretty but not
+    smooth: it seems to move with the loading and looks like a glitchy drawing.
+    Make it smooth and beautiful whatever the loading speed. Builder: `opening`.
