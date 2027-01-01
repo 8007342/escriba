@@ -191,21 +191,34 @@ class TeacherNoteStrip extends StatelessWidget {
           : reward?.note != null
           ? _praiseSpan(m, reward!)
           : TextSpan(text: fb.verdictWord, style: pen(fb.verdictTone));
-      return Row(
-        key: const Key('feedback'),
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          mark(1.1),
-          SizedBox(width: m.lineSpacing * 0.3),
-          Expanded(child: SentenceOnRules(say, lead: lead)),
-          if (fb.legible)
-            Padding(
+      // On a phone the thumbs stand one above the other, so that the words
+      // keep the width.
+      Widget rate(double width) => width < m.lineSpacing * 9
+          ? Column(
+              mainAxisSize: MainAxisSize.min,
+              spacing: m.lineSpacing * 0.2,
+              children: [
+                for (final t in thumbs)
+                  if (t is ThumbDoodle) t,
+              ],
+            )
+          : Padding(
               padding: EdgeInsets.only(top: m.lineSpacing),
               child: OnRules(
                 child: Row(mainAxisSize: MainAxisSize.min, children: thumbs),
               ),
-            ),
-        ],
+            );
+      return LayoutBuilder(
+        key: const Key('feedback'),
+        builder: (context, c) => Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            mark(1.1),
+            SizedBox(width: m.lineSpacing * 0.3),
+            Expanded(child: SentenceOnRules(say, lead: lead)),
+            if (fb.legible) rate(c.maxWidth),
+          ],
+        ),
       );
     }
     return LayoutBuilder(

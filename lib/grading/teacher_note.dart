@@ -449,6 +449,14 @@ TeacherNote _redWord(Assessment a, NoteContext c) {
   if (off.where((l) => l.ink.isEmpty).firstOrNull case final gone?) {
     return TeacherNote(NoteId.letterMissing, NoteTone.red, asked: gone.letter, letter: gone.letter, word: true);
   }
+  // Two letters side by side in a word that was read whole: one may have been
+  // left out, and then neither is what is wrong.
+  if (c.script == 'latn') {
+    final all = a.detail.letters;
+    for (var i = 1; i < all.length; i++) {
+      if (!all[i - 1].assessment.legible && !all[i].assessment.legible) return _different(c);
+    }
+  }
   final marks = [
     for (final (i, (l, n)) in notes.indexed)
       for (final m in marksOf(l, n)) i == 0 ? m : m.aside(),

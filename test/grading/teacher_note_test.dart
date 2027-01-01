@@ -61,7 +61,8 @@ void main() {
   test('what it cannot name it does not guess: nothing is marked, only the model stands there', () {
     // Here and there a little is off.
     final n = chooseNote(letter(missing: const [bar], extra: const [left, right]), at(all))!;
-    expect((n.id, n.marks), (NoteId.different, isEmpty));
+    expect(n.id, NoteId.different);
+    expect(n.marks, isEmpty);
   });
 
   test('a look-alike is named only when it is the surer reading', () {
@@ -154,7 +155,8 @@ void main() {
 
     test('most of it is off: no letter is picked out', () {
       final n = on([clear, clear, clear, clear, ok, ok]);
-      expect((n.id, n.marks), (NoteId.different, isEmpty));
+      expect(n.id, NoteId.different);
+    expect(n.marks, isEmpty);
     });
   });
 

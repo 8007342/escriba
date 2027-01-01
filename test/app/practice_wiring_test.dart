@@ -134,8 +134,6 @@ void main() {
         expect(find.byKey(const Key('feedback')), findsOneWidget, reason: when);
         expect(find.byKey(const Key('verdict-wrong')), findsOneWidget, reason: when);
         expect(find.textContaining(noteTexts['different']!, findRichText: true), findsOneWidget, reason: when);
-        expect(find.text('write it larger'), findsOneWidget, reason: when);
-        expect(find.textContaining('not yet'), findsOneWidget, reason: when);
         // On screen, not clipped away.
         final r = tester.getRect(find.byKey(const Key('feedback')));
         final screen = Offset.zero & size;

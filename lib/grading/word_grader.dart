@@ -603,8 +603,10 @@ class WordGrader {
         feedbackKeys: [if (!l.right) FeedbackKeys.shape],
         confusedWith: looks,
         judge: 'elastic',
-        // The word reads better with the other letter than with its own.
-        detail: AssessmentDetail(look: looks == null ? null : (ratio: 0, distance: 0)),
+        // The word reads better with the other letter than with its own. The
+        // letter is named right in 97 of 100 words only where its own is far
+        // off (tool/feedback); else the note says that it is not clear.
+        detail: AssessmentDetail(look: looks == null || l.closeness > 0.1 ? null : (ratio: 0, distance: 0)),
       ),
     );
   }

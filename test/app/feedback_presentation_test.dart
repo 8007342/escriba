@@ -95,6 +95,27 @@ void main() {
     expect(find.byKey(const Key('rate-up')), findsNothing);
   });
 
+  testWidgets('every sentence fits on a phone, whole', (tester) async {
+    await check(tester, const Size(390, 844), FakeGrader(legible: false, feedbackKeys: [FeedbackKeys.shape]));
+    final context = tester.element(find.byKey(const Key('feedback-note-0')));
+    final m = RulesScope.of(context), red = tester.getSize(find.byKey(const Key('feedback-note-0'))).width;
+    final strip = tester.getSize(find.byKey(const Key('feedback'))).width - 1.4 * m.lineSpacing;
+    expect(red, lessThanOrEqualTo(strip + 1));
+    const yellow = {'larger', 'smaller', 'tooHigh', 'tooLow', 'centre', 'wider', 'narrower', 'leansRight', 'leansLeft', 'headlineShort', 'movement', 'strokeDirection', 'strokeOrder', 'strokeCount'};
+    for (final MapEntry(:key, :value) in noteTexts.entries) {
+      final text = value.replaceAll(RegExp('{(asked|letter|other)}'), 'щ').replaceAll(RegExp('{(want|have)}'), '12').replaceAll('{where}', ' above');
+      final width = yellow.contains(key.split('.').first) ? strip - m.lineSpacing : strip;
+      await tester.pumpWidget(RulesScope(
+        metrics: m,
+        child: Directionality(
+          textDirection: TextDirection.ltr,
+          child: Center(child: SizedBox(width: width, child: SentenceOnRules(FeedbackNote(text, FeedbackTone.maybe)))),
+        ),
+      ));
+      expect(sentence(tester).didExceedMaxLines, isFalse, reason: '$text in $width');
+    }
+  });
+
   testWidgets('a woah: blue ✓ with a star, and the praise in blue across both lines', (tester) async {
     await check(tester, const Size(1920, 1080), FakeGrader(even: 0.97));
     expect(mark(tester, 'verdict-correct').tone, FeedbackTone.excellent);
