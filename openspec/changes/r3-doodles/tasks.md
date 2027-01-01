@@ -1,0 +1,8 @@
+- [x] 1. Accents: sheets, tracer, idle patterns, lists, build
+- [ ] 2. Accents in the app: library, painter, picture hints for many more words
+- [ ] 3. Figures: skeleton, poses, faces, hats, anchors, pose sheet
+- [ ] 4. Scenes: data, solver, on the page and alone, scene sheet
+- [ ] 5. `sprinkle`, memory, joined to the Scribble page and the postcard
+- [ ] 6. Accents on other pages, sparingly
+- [ ] 7. `docs/research/scribbles/doodles.md`, contact sheets, README
+- [ ] 8. 30 pages looked at, numbers on repetition, full suite

@@ -1,0 +1,143 @@
+# Written by tool/scribbles/idle.lua.
+[stars]
+- star-line star @nature.star
+[stars]
+- star-open star @nature.star
+[stars]
+- star-double star @nature.star
+[stars]
+- star-hatched star @nature.star
+[stars]
+- star-six star
+[stars]
+- star-burst star
+[stars]
+- stars-three star,stars @nature.star
+[stars]
+- stars-field star,stars,night,constellation @nature.star,astronomy.constellation
+[stars]
+- star-shooting shooting star,comet @astronomy.comet,holidays.wish
+[stars]
+- sparkles sparkle
+[hearts]
+- heart-line heart,love @body_health.heart,feelings.love
+[hearts]
+- heart-in-heart heart,love @body_health.heart,feelings.love
+[hearts]
+- heart-arrow heart,love @body_health.heart,feelings.love
+[hearts]
+- hearts-two heart,hearts,love @body_health.heart,feelings.love
+[hearts]
+- hearts-string heart,hearts @body_health.heart,feelings.love
+[arrows]
+- arrow-curl arrow,go @actions.go
+[arrows]
+- arrow-zigzag arrow,go @actions.go
+[arrows]
+- arrow-bow arrow
+[arrows]
+- arrow-block arrow
+[arrows]
+- arrow-round arrow,turn,again
+[swirls]
+- swirl spiral
+[swirls]
+- spiral-square spiral,square @colors_shapes.square
+[swirls]
+- loops line @colors_shapes.line
+[swirls]
+- spring spring
+[swirls]
+- tangle thread,tangle
+[swirls]
+- endless infinity
+[borders]
+- border-waves wave
+[borders]
+- border-scrolls wave,sea
+[borders]
+- border-zigzag line,triangle
+[borders]
+- border-triangles triangle @colors_shapes.triangle
+[borders]
+- border-loops line
+[borders]
+- border-vine leaf,leaves,plant
+[borders]
+- border-hearts heart,hearts @body_health.heart,feelings.love
+[borders]
+- border-stars star,stars @nature.star
+[borders]
+- border-bricks wall,brick
+[borders]
+- border-flowers flower,flowers @nature.flower
+[borders]
+- border-bunting party,flags @holidays.party
+[borders]
+- border-rope rope,thread
+[geometry]
+- cube cube,square
+[geometry]
+- cubes-stack cube
+[geometry]
+- circles-target circle @colors_shapes.circle
+[geometry]
+- circle circle @colors_shapes.circle
+[geometry]
+- circles-chain circle @colors_shapes.circle
+[geometry]
+- square square @colors_shapes.square
+[geometry]
+- squares-turned square @colors_shapes.square
+[geometry]
+- triangle triangle @colors_shapes.triangle
+[geometry]
+- triangles-nested triangle @colors_shapes.triangle
+[geometry]
+- triangles-split triangle @colors_shapes.triangle
+[geometry]
+- honeycomb honeycomb,honey
+[geometry]
+- string-curve line @colors_shapes.line
+[geometry]
+- gem diamond,gem
+[geometry]
+- mandala flower,pattern
+[geometry]
+- circle-flower circle,flower
+[geometry]
+- steps-drawn stairs,steps
+[geometry]
+- maze maze,way
+[geometry]
+- scales scales,pattern
+[geometry]
+- basketweave pattern,basket
+[geometry]
+- bubbles bubbles,foam,gas @chemistry.gas
+[music]
+- note-single musical note,note,music @music.musical_note,music.music
+[music]
+- note-pair musical note,notes,music @music.musical_note,music.music
+[music]
+- notes-flying musical note,notes,song,tune @music.musical_note,music.song
+[money]
+- receipt-paper receipt,invoice,bill @money_shopping.receipt,business.invoice
+[money]
+- ticket-stub ticket,tickets @travel_places.ticket
+[tools]
+- magnet magnet @physics.magnet
+[craft]
+- crochet-hook crochet hook,yarn @crochet_knitting.crochet_hook,crochet_knitting.yarn
+[school]
+- calendar-sheet calendar,day,week,month,tomorrow,today @time_calendar.calendar,time_calendar.week,time_calendar.month,time_calendar.day
+[weather]
+- fog-bank fog,cloud @weather.fog
+[tools]
+- scales-justice scales,weight,balance @physics.weight
+[space]
+- moon-stars moon,night,stars @nature.moon,time_calendar.night,nature.star
+[weather]
+- sun-drawn sun,summer,day @nature.sun,time_calendar.day,weather.hot
+[weather]
+- sunrise sunrise,morning,dawn,sun @time_calendar.morning,nature.sun

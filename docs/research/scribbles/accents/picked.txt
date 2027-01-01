@@ -1,0 +1,432 @@
+# The traced doodles that were kept: sheet.seed.cell, id, what it shows (the
+# first word names it), @taught words, !moods (none: any). A line ending in ~
+# is one of two alike: shown less.
+[body]
+01.1.1 hand hand,hands,palm,five @body_health.hand
+47.1.9 hand-wave hand,hands,wave,hello,goodbye @body_health.hand
+01.2.2 foot foot,feet,toes @body_health.foot
+01.2.3 nose nose @body_health.nose
+01.2.4 smile mouth,smile,teeth,laugh @body_health.mouth
+01.2.5 eye eye,eyes @body_health.eye
+01.1.6 ear ear,ears,hear @body_health.ear
+01.2.7 bone bone,bones @biology.bone
+01.2.8 thumb-up thumb,good
+47.2.1 tooth tooth,teeth,dentist
+47.2.2 tongue tongue,mouth @body_health.mouth
+47.2.3 leg leg,legs,knee
+47.2.8 hand-point finger,point,there
+47.2.5 hands-up hands,clap @body_health.hand
+35.2.8 brain brain,mind @biology.brain
+47.2.7 moustache moustache !funny
+[food]
+02.1.1 water-glass water,glass,drink,thirst @food.water,actions.drink
+02.2.2 salt-shaker salt @food.salt,sea.salt,chemistry.salt
+02.2.3 milk-bottle milk @food.milk
+02.2.4 egg-cup egg,eggs,breakfast @food.egg
+02.2.5 apple apple,fruit @food.apple
+02.2.6 bread bread,loaf,baker @food.bread
+02.2.7 rice-bowl rice,bowl,chopsticks @food.rice
+02.1.9 egg-pan omelette,pan,egg,frying @food.egg,cooking.pot
+03.1.1 pear pear,fruit
+03.2.2 orange orange,fruit
+03.2.3 strawberry strawberry,fruit
+03.2.4 grapes grape,grapes,fruit
+03.1.5 watermelon watermelon,fruit
+03.2.6 lemon lemon,fruit,sour @world.lemon
+03.2.7 banana banana,fruit @world.banana
+03.2.8 avocado avocado
+03.2.9 pineapple pineapple,fruit
+04.1.1 garlic garlic
+04.2.2 onion onion,onions
+04.1.3 potato potato
+04.2.4 chilli chilli,pepper,hot pepper,spicy
+04.1.5 tomato tomato @gardening.tomato
+04.2.6 mushroom mushroom,fungi
+04.1.7 corn corn
+04.1.8 pumpkin pumpkin
+04.2.9 lettuce lettuce,salad @gardening.vegetable
+05.2.1 ice-cream ice cream,cone
+05.2.2 cupcake cupcake,cake !funny,warm,excited,calm
+05.2.4 doughnut doughnut
+05.2.5 lollipop lollipop,sweets
+05.2.6 cookie cookie,biscuit
+05.2.7 cheese cheese
+05.1.8 toast toast,bread,breakfast @food.bread
+05.2.9 pudding pudding,dessert
+46.2.3 candy candy,sweets
+37.1.1 burger burger
+37.1.2 hot-dog hot dog,sausage
+37.2.3 noodles noodles,bowl
+37.2.4 pancakes pancakes,crepes
+37.2.5 popcorn popcorn,cinema
+37.2.6 juice juice,drink,straw,glass @actions.drink
+37.1.7 honey-jar honey,jar
+37.2.8 steak meat,steak @food.meat
+37.1.9 sugar-bowl sugar @cooking.sugar
+38.2.1 persimmon persimmon,fruit
+38.1.2 papaya papaya,fruit
+38.1.3 kiwi kiwi,fruit
+38.2.4 peas peas,pea pod
+38.1.5 aubergine aubergine
+38.1.6 radish radish,beet
+38.1.8 dumpling-skewer dango,skewer,dumpling
+49.2.1 soup-bowl soup,broth,bowl @food.soup
+49.1.3 carrot carrot,vegetable @gardening.vegetable
+49.2.4 cherries cherry,cherries,fruit
+49.2.5 croissant-small croissant
+49.2.6 sandwich sandwich
+49.1.8 beans bean,beans
+49.1.9 olives olive,oil @cooking.oil
+[animals]
+06.1.1 cow cow,milk @animals.cow
+06.2.1 cow-smile cow @animals.cow !funny,warm,excited,calm ~
+06.1.2 horse horse @animals.horse
+06.1.3 bird bird,sparrow @animals.bird
+06.2.4 frog frog
+06.1.5 hen hen,chicken
+06.2.6 elephant elephant
+06.2.7 tortoise tortoise,turtle
+06.2.8 bee bee,bees
+06.1.9 squirrel squirrel
+07.1.1 crab crab
+07.2.2 ladybird ladybird,ladybug
+07.2.3 butterfly butterfly,butterflies
+07.1.4 spider spider
+07.2.5 worm worm,earthworm
+07.1.6 giraffe giraffe
+07.2.7 pig pig
+07.1.8 lamb lamb,sheep @animals.sheep
+07.2.8 goat goat,horns
+45.1.1 fox fox
+08.2.1 deer deer,stag
+45.1.4 parrot parrot
+08.2.3 swan swan
+08.2.4 chick chick
+08.1.5 tiger tiger
+08.2.6 monkey monkey
+45.1.2 kangaroo kangaroo
+45.1.3 camel camel,caravan
+09.1.7 crocodile crocodile
+09.1.8 koala koala
+09.2.9 hippo hippo
+10.1.1 cat cat,cats @animals.cat
+10.1.2 dog dog,puppy @animals.dog
+10.2.3 mouse mouse,mice @animals.mouse
+10.1.4 rabbit rabbit,hare
+10.2.5 sheep sheep,wool @animals.sheep
+10.1.6 duck duck,ducks
+10.1.7 eagle eagle,hawk,wings
+10.2.8 swallow swallow,bird,fly,wings @animals.bird
+10.2.9 bat bat,night !funny
+41.2.1 polar-bear bear,polar bear @animals.bear
+41.1.3 penguin penguin
+41.1.4 hedgehog hedgehog
+41.2.5 cat-asleep cat,sleep,nap @animals.cat,actions.sleep
+41.1.6 dog-walking dog,wolf @animals.dog
+41.1.7 snail snail
+41.2.8 toucan toucan
+41.2.9 flamingo flamingo
+42.2.1 lion lion @animals.lion
+42.1.2 zebra zebra,stripes
+42.1.3 raccoon raccoon
+42.1.5 dragonfly dragonfly
+42.1.8 peacock peacock
+42.2.9 donkey donkey
+42.2.4 grasshopper grasshopper,cicada,cricket
+36.2.9 caterpillar caterpillar
+36.1.6 web web,spider web
+36.1.7 nest nest,eggs @food.egg
+36.1.8 feather feather
+36.1.5 beehive beehive,honey
+[sea]
+31.1.9 fish fish,jump @animals.fish,sea.fish
+08.2.9 fish-striped fish @animals.fish,sea.fish
+08.1.9 goldfish goldfish,fish @animals.fish,sea.fish
+08.1.8 dolphin dolphin
+09.1.1 seahorse seahorse
+09.2.2 starfish starfish
+45.1.8 octopus-happy octopus,squid
+09.2.4 jellyfish jellyfish
+45.1.9 lobster lobster
+45.1.5 seal seal
+31.1.1 shell shell,shells,seashells @sea.shell
+31.2.2 wave wave,sea,tide @sea.wave,sea.sea,nature.sea
+31.2.3 whale whale @sea.whale
+31.1.5 seaweed seaweed
+31.1.6 sandcastle sandcastle,sand,beach @sea.sand,sea.beach
+31.1.8 oyster oyster,pearl
+24.1.7 anchor anchor,harbour @sea.harbour
+23.1.1 sailing-boat boat,sail,ship @sea.boat
+23.2.2 rowing-boat boat,oars @sea.boat
+25.1.9 paper-boat paper boat,boat @sea.boat
+27.2.9 lighthouse lighthouse,harbour
+[weather]
+11.1.1 wind-cloud wind,cloud @weather.wind
+11.2.2 storm-cloud storm,lightning,thunder,cloud @weather.storm,sea.storm,physics.electricity
+11.2.3 rain-cloud rain,cloud @weather.rain
+11.1.4 rainbow rainbow,colours,cloud @weather.rainbow
+11.2.5 snowflake snowflake,snow,winter,cold @weather.snow,weather.cold
+11.1.6 sun-smile sun,hot,summer @nature.sun,weather.hot
+11.2.6 sun-calm sun,summer @nature.sun ~
+11.1.7 tornado tornado,wind
+11.2.8 thermometer thermometer,degrees,fever @physics.heat
+11.1.9 umbrella umbrella,rain
+02.1.8 drop drop,water,drops @food.water
+[plants]
+12.2.1 leaf leaf,leaves @gardening.leaf,biology.leaf
+12.2.2 rose rose,flower @gardening.rose
+12.1.2 rose-stem rose,flower @gardening.rose ~
+12.1.3 tulip tulip,flower @nature.flower
+12.2.4 tree tree,oak @nature.tree
+12.1.5 pine pine,tree,forest @nature.tree
+12.1.6 stump stump,wood
+12.2.7 acorn acorn
+12.2.8 clover clover,luck
+12.1.9 grass grass @gardening.grass
+13.2.1 watering-can watering can,garden @gardening.garden
+13.2.2 spade spade,trowel,soil @gardening.soil
+13.1.3 pot-plant plant
+13.2.3 pot-spiky plant ~
+13.2.4 vase vase,flowers @nature.flower
+13.1.5 seeds seed,seeds @gardening.seed,biology.seed
+13.1.6 seedling-small seedling,root,plant,sprout @gardening.root
+13.1.7 pine-cone pine cone
+13.1.8 blossom blossom,blossoms,branch,spring
+13.1.9 dandelion dandelion
+40.1.1 daisy-stem daisy,flower @nature.flower
+40.2.2 sunflower-small sunflower
+40.1.3 cactus cactus,thorns
+40.1.4 hibiscus hibiscus,flower @nature.flower
+40.1.5 lavender lavender
+40.2.6 thistle thistle,thorns
+40.2.7 wreath wreath,leaves
+40.2.8 palm palm,island
+40.2.9 bamboo-stalk bamboo
+50.1.9 maple-leaf maple leaf,leaf,leaves,autumn @gardening.leaf,biology.leaf
+49.2.9 olive-branch olive,branch
+[landscape]
+36.2.1 stone stone,rock @nature.stone !funny,warm,excited
+36.2.2 campfire fire,campfire
+36.2.3 mountains mountain,mountains @nature.mountain
+36.1.4 river river,hills @nature.river,countries.river
+27.1.7 volcano volcano
+[home]
+14.2.1 window window,curtains @home.window
+14.1.2 door door @home.door
+14.1.3 key key,keys @home.key
+14.2.4 padlock lock,password @technology.password
+14.2.5 chair chair @home.chair
+14.1.6 table table @home.table
+14.2.7 oven oven,stove @cooking.oven
+14.2.8 fridge fridge
+14.2.9 sofa sofa
+15.1.1 ladder ladder,stairs,steps
+39.2.2 stairs stairs,steps
+15.1.2 bathtub bath,bathtub,bubbles,soap
+15.1.3 mirror mirror @physics.mirror
+15.2.4 comb comb
+15.1.5 broom broom
+15.1.6 bucket bucket
+15.2.7 bin bin,rubbish
+15.2.8 candle candle,light @holidays.candle
+15.2.9 oil-lamp lantern,lamp,light @home.lamp,holidays.lantern
+39.2.1 mantel-clock clock,hour,time @time_calendar.hour
+39.1.3 toaster toaster
+39.2.4 towel towel,blanket @crochet_knitting.blanket
+39.1.7 basket basket
+39.2.8 trolley trolley,shopping @money_shopping.market
+39.1.9 paper-bag bag @money_shopping.bag
+44.2.7 desk-lamp lamp,light @home.lamp
+44.2.8 fan-electric fan
+29.2.8 suitcase suitcase,travel,trip
+[kitchen]
+16.2.1 spoon spoon @cooking.spoon
+16.2.2 knife knife @cooking.knife
+16.2.3 fork fork @cooking.fork
+16.1.4 plate plate @cooking.plate
+16.1.5 cup cup,teacup,tea,coffee @food.tea
+16.1.6 teapot teapot,tea @food.tea
+16.1.7 kettle kettle,steam,tea
+16.2.8 whisk whisk
+16.1.9 jam-jar jam,jar
+[clothes]
+17.1.1 button button,buttons @clothing.button
+17.1.2 hat hat @clothing.hat
+17.2.3 mitten mitten,glove,gloves @clothing.glove
+17.2.4 sock sock,socks @clothing.sock
+17.1.5 boot boot,boots
+17.2.6 glasses glasses
+17.2.7 trousers trousers @clothing.trousers
+17.2.8 dress dress @clothing.dress
+17.2.9 belt belt
+18.1.1 t-shirt shirt,t-shirt @clothing.shirt
+18.2.2 coat coat,jacket @clothing.coat
+18.2.3 woolly-hat hat,cap @clothing.hat
+18.1.4 ring ring,jewellery @chemistry.gold
+18.2.5 necklace necklace
+18.2.6 high-heel shoe,shoes @clothing.shoe
+46.1.6 fan-folded fan
+[craft]
+18.1.7 needle needle,needles @crochet_knitting.needle
+18.2.9 thread-spool thread @crochet_knitting.thread
+43.2.4 scissors scissors @crochet_knitting.scissors
+43.1.3 brush brush,paint @art_books.brush,art_books.painting
+43.1.5 glue glue
+43.1.6 paper-clip paper clip
+[tools]
+19.2.1 hammer hammer
+19.1.2 saw saw
+19.2.3 screwdriver screwdriver
+19.2.6 plug plug,cable,electricity @technology.cable,physics.electricity
+44.2.9 socket socket,current
+19.1.7 bulb light bulb,light,idea @physics.light
+19.1.8 camera camera,photo,photos @technology.camera,world.photo
+19.1.9 radio radio @world.radio
+20.1.1 sand-timer hourglass,time
+20.1.2 stopwatch stopwatch,watch,time,clock
+20.1.3 microphone microphone,sing,song @music.sing
+20.2.4 computer-mouse mouse (computer)
+43.2.7 compass compass,north
+43.1.8 binoculars binoculars,see @actions.see
+44.1.1 laptop laptop,computer,screen @work.computer,technology.computer,technology.screen
+44.1.2 mobile mobile,telephone,phone @work.telephone
+44.1.4 television television,tv
+44.2.5 headphones-small headphones,listen
+44.1.6 controller game controller,game
+[school]
+20.2.7 ruler ruler
+20.1.8 stamp stamp,stamps
+20.2.9 backpack backpack,bag,school @school_science.school
+21.2.1 book-open book,books,read,page,pages @school_science.book,art_books.book,actions.read
+21.1.2 pencil pencil,write @school_science.pen,actions.write
+21.2.3 fountain-pen pen,write @school_science.pen,actions.write
+21.2.4 eraser eraser
+21.1.5 paper-plane paper plane,send
+21.1.6 notebook notebook,page @art_books.page
+21.2.8 envelope envelope,letter (mail),message,mail @art_books.letter_written_message,technology.message
+21.2.9 magnifier magnifying glass,search
+35.1.9 test-tube test tube,experiment,chemistry @school_science.science
+[music]
+22.2.1 drum drum,drummer @music.drum
+22.2.9 drum-snare drum @music.drum ~
+22.1.2 flute flute,flutes @music.flute
+22.1.3 trumpet trumpet
+22.1.4 violin violin
+22.1.5 maracas maracas
+22.2.6 bell bell,bells
+22.1.7 triangle-music triangle @colors_shapes.triangle
+22.1.8 saxophone saxophone
+[vehicles]
+23.1.3 plane plane,airport,flight @travel_places.plane,travel_places.airport
+23.1.4 car-sedan car,taxi @travel_places.car,world.taxi
+24.1.1 car-small car,cars @travel_places.car
+23.1.5 jeep jeep,car ~
+23.1.6 van van,bus
+23.1.7 helicopter helicopter
+23.1.8 hot-air-balloon hot air balloon,balloon
+23.1.9 submarine submarine
+24.2.2 scooter scooter
+24.2.3 skateboard skateboard
+24.1.4 motorbike motorbike
+24.1.5 lorry lorry,delivery
+24.2.6 crane-truck truck
+24.2.8 traffic-light traffic light,red light
+24.2.9 steering-wheel steering wheel,drive
+50.2.6 bus bus @world.bus
+50.1.7 train train,station @travel_places.train
+[toys]
+25.2.1 kite kite,wind
+25.1.2 teddy teddy bear,teddy
+25.1.4 dice dice,game,luck
+25.1.6 balloon balloon
+25.2.7 rocking-horse rocking horse
+25.1.8 puzzle puzzle
+46.1.5 yo-yo yo-yo
+50.2.3 slide slide
+[sport]
+26.2.1 ball-baseball ball,baseball @sports.ball
+26.2.2 basketball basketball,ball @sports.ball
+26.2.3 skis ski,skis
+26.1.4 trophy trophy,win,winner @sports.win
+26.1.5 medal medal,win,first @sports.win
+26.1.8 goal goal,net @sports.goal
+26.1.9 roller-skate roller skate
+[buildings]
+27.2.1 castle castle
+27.2.2 igloo igloo,ice
+27.1.3 windmill windmill
+27.1.4 hut hut,house @home.house
+27.2.5 city city,buildings,skyscraper @home.house,travel_places.city
+27.2.6 well well
+27.2.8 fountain fountain
+28.1.1 pyramids pyramid,pyramids,desert,egypt
+28.1.2 pisa tower,pisa,italy
+28.1.3 eiffel tower,paris,france
+28.1.4 torii japan,gate
+28.1.5 bridge bridge @travel_places.bridge
+28.1.6 house house,home @home.house
+28.1.7 signpost signpost,way,street,road @travel_places.street
+28.2.8 mailbox mailbox,mail,letter (mail)
+28.2.9 fence fence,garden
+50.1.1 street-lamp street lamp,street,light
+50.1.2 bench bench,park
+50.1.4 tent tent,camping
+50.1.5 colosseum colosseum,rome,italy
+[money]
+29.2.1 passport passport @countries.passport,world.visa
+29.2.2 flag-plain flag,country @countries.flag
+29.2.3 coins coin,coins,money @money_shopping.coin,money_shopping.money,work.money
+29.1.5 purse purse,wallet @money_shopping.wallet
+29.2.9 price-tag price tag,price,discount @business.price,money_shopping.discount
+[space]
+30.1.2 ufo ufo,flying saucer !funny,excited,calm,warm
+30.1.3 planet planet,saturn @astronomy.planet
+30.1.4 moon-asleep moon,night,sleep @nature.moon,time_calendar.night
+30.2.5 rocket rocket,space @astronomy.space
+30.2.6 alien alien !funny,excited,warm,calm
+30.1.7 earth earth,world,globe @astronomy.earth,countries.world
+30.1.8 space-helmet astronaut,helmet
+30.1.9 dish satellite dish,satellite
+[party]
+32.1.1 snowman snowman,snow,winter @weather.snow
+32.1.2 christmas-tree christmas tree,christmas
+32.1.3 pumpkin-lantern pumpkin
+32.1.4 firework fireworks @holidays.fireworks
+32.2.6 paper-lantern lantern @holidays.lantern
+32.1.7 gift gift,present @holidays.gift,money_shopping.gift
+32.1.8 birthday-cake cake,birthday,candles @holidays.cake,holidays.birthday
+32.1.9 party-hat party hat,party @holidays.party
+50.2.8 snow-globe snow globe
+[tales]
+33.1.1 ghost ghost !funny,excited,calm,warm
+33.1.2 dragon-small dragon
+33.1.3 unicorn unicorn
+33.1.4 wizard-hat wizard hat,magic
+33.2.5 wand magic wand,magic
+33.2.6 treasure-chest treasure,chest
+33.1.7 monster monster !funny,excited,warm
+33.1.8 robot robot @technology.robot,world.robot
+33.1.9 shield shield
+[faces]
+34.1.1 face-laugh laugh,happy,joy @feelings.happy,feelings.joy !funny,warm,excited
+34.1.2 face-cry cry,tears,sad @feelings.sad !funny
+34.1.3 face-oh surprise @feelings.surprise !funny,excited
+34.1.4 face-asleep sleep,tired @feelings.tired,actions.sleep !funny,calm,warm
+34.1.5 face-cross angry @feelings.angry !funny
+34.1.6 face-love love @feelings.love !funny,warm,excited
+34.1.7 face-wink wink !funny
+34.1.9 face-tongue silly,tongue !funny
+48.1.1 king king @countries.king
+48.1.3 firefighter firefighter
+48.1.4 farmer farmer @work.farmer
+48.1.5 doctor doctor @body_health.doctor
+48.2.6 pirate pirate !funny,excited
+48.1.7 granny grandmother,glasses
+48.1.9 listener music,headphones @music.music
+35.1.3 stethoscope stethoscope,doctor @body_health.doctor
+35.1.5 pills pills,medicine @body_health.medicine
+35.2.6 toothbrush toothbrush,teeth
+35.2.7 virus virus @world.virus,biology.bacteria !funny,warm,excited,calm
+35.1.1 fire-helmet helmet,firefighter
+43.1.2 clapperboard film,cinema @world.film
+43.1.1 mask mask,theatre @art_books.theatre

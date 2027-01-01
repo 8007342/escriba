@@ -3,11 +3,12 @@
 -- ships. Run it again whenever one of them changed; the same input gives the
 -- same files.
 --
---   lua tool/scribbles/build.lua [--check] [--strict] [--content DIR] [--library DIR]
+--   lua tool/scribbles/build.lua [--check] [--strict] [--content DIR] [--library DIR] [--accents DIR]
 --                                [--out DIR] [--domains FILE] [--ids DIR]
 --
 -- Reads   docs/research/scribbles/content/<lang>.jsonl, words-<lang>.jsonl, concepts.json
 --         docs/research/scribbles/library/art.json and its SVGs
+--         docs/research/scribbles/accents/ (the small drawings: two lists and their SVGs)
 --         assets/scribbles/templates.json (checked, not written)
 -- Writes  assets/scribbles/<lang>.json, art.bin, art.json, index.json
 --         assets/content/domains.json (the ten topics and their words)
@@ -21,11 +22,12 @@
 local here = arg[0]:match('^(.*)/[^/]*$') or '.'
 local root = here .. '/../..'
 package.path = here .. '/?.lua;' .. root .. '/tool/content/?.lua;' .. package.path
-local json, svg, vocab, cmap, txt = require('json'), require('svg'), require('vocab'), require('cmap'), require('text')
+local json, svg, vocab, cmap, txt, small = require('json'), require('svg'), require('vocab'), require('cmap'), require('text'), require('accents')
 local null = json.null
 
 local opt = {
   content = root .. '/docs/research/scribbles/content', library = root .. '/docs/research/scribbles/library',
+  accents = root .. '/docs/research/scribbles/accents',
   out = root .. '/assets/scribbles', domains = root .. '/assets/content/domains.json', ids = here .. '/ids',
 }
 do
@@ -231,6 +233,34 @@ do
   end
 end
 if #art == 0 then die('no drawing could be read from ' .. opt.library) end
+
+-- The small drawings. A row: id, group, width, height, length in art.bin, ink,
+-- names, taught words, moods, alike. They lie one after the other behind the
+-- drawings above.
+local accents, accentsFrom = json.arr({}), at
+do
+  local taken = {}
+  for _, a in ipairs(art) do taken[a.id] = true end
+  for _, a in ipairs(small.list(opt.accents, slurp)) do
+    local ok, err = pcall(function()
+      if taken[a.id] then error('the id is used twice', 0) end
+      local s = slurp(opt.accents .. '/' .. a.id .. '.svg') or error('no SVG', 0)
+      local w, h = s:match('viewBox="0 0 (%d+) (%d+)"')
+      local d = svg.read(s, math.max(tonumber(w), tonumber(h)))
+      local packed = svg.pack(d)
+      at = at + #packed
+      blob[#blob + 1] = packed
+      accents[#accents + 1] = json.arr({ a.id, a.group, d.box[1], d.box[2], #packed, small.ink(d), json.arr(a.names), json.arr(a.items),
+        json.arr(a.moods), a.alike and 1 or 0 })
+      for _, t in ipairs(a.names) do know(t) end
+      for _, x in ipairs(a.items) do
+        if not english[x] then error("the word '" .. x .. "' is not taught", 0) end
+        spoilt[x] = true
+      end
+    end)
+    if not ok then leave('accent ' .. a.id, err) end
+  end
+end
 
 -- words.json: the taught words a tag shows, as each script writes them.
 local shows = {}
@@ -525,7 +555,7 @@ end
 
 ---------------------------------------------------------------- write
 emit(opt.out .. '/art.bin', table.concat(blob))
-emit(opt.out .. '/art.json', '{"schema":1,"grid":' .. svg.GRID .. ',"art":' .. rows(art) .. '}\n')
+emit(opt.out .. '/art.json', '{"schema":1,"grid":' .. svg.GRID .. ',"art":' .. rows(art) .. ',"from":' .. accentsFrom .. ',"accents":' .. rows(accents) .. '}\n')
 do
   local langs = {}
   for _, k in ipairs(sorted(index.languages)) do langs[#langs + 1] = json.encode(k):gsub('\n', '') .. ':' .. compact(index.languages[k]) end
@@ -555,7 +585,7 @@ for _, f in ipairs(files) do
 end
 
 ---------------------------------------------------------------- report
-print('drawings: ' .. #art)
+print(('drawings: %d, small ones: %d'):format(#art, #accents))
 for _, a in ipairs(amounts) do print(a) end
 if #notes > 0 then print('\nworth a look (' .. #notes .. ')') for _, m in ipairs(notes) do print('  ' .. m) end end
 if #left > 0 then print('\nWARNING, left out (' .. #left .. ')') for _, m in ipairs(left) do print('  ' .. m) end end
