@@ -3,7 +3,7 @@
 //   flutter test --no-pub --update-goldens tool/feedback/pairs_test.dart --dart-define=OUT=<folder>
 import 'package:escriba/app/letter_differences.dart';
 import 'package:escriba/app/script_info.dart';
-import 'package:flutter/material.dart' show Colors;
+import 'package:material_ui/material_ui.dart' show Colors;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
