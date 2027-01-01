@@ -114,6 +114,8 @@ class TargetGlyphView {
     required this.exampleWord,
     required this.exampleTransliteration,
     required this.exampleMeaning,
+    this.meaningKey = '',
+    this.askName = '',
     this.recallHint = '',
     this.direction = TextDirection.ltr,
     this.modelFontFamily,
@@ -142,6 +144,13 @@ class TargetGlyphView {
   final String exampleWord;
   final String exampleTransliteration;
   final String exampleMeaning;
+
+  /// [exampleMeaning] in English, by which its drawing is found.
+  final String meaningKey;
+
+  /// What the question calls the script or the language, in English
+  /// (empty: [scriptName]).
+  final String askName;
 
   /// Shown while the model is hidden, beside the "?": the example word with
   /// a gap for the letter ("_ibou").
@@ -743,6 +752,10 @@ class InkHighlightView {
   /// `(sx, kx, sy, dx, dy)`: x' = sx·x + kx·y + dx, y' = sy·y + dy.
   final (double, double, double, double, double)? modelTransform;
 
+  /// Only the model, where the sentence is not about a place.
+  InkHighlightView get withoutMarks =>
+      InkHighlightView(model: model, modelGlyph: modelGlyph, modelTransform: modelTransform, ownShape: ownShape);
+
   /// A right letter unlike the model: the model is laid over it only when the
   /// learner asks.
   final bool ownShape;
@@ -1082,6 +1095,10 @@ abstract interface class PracticeViewModel implements WritingBoxView {
 
   /// Wipe this attempt without changing the card or awarding a grade.
   void resetInk();
+
+  /// [resetInk], and the grey shape is in the box to write over: help, as
+  /// when the eye shows the whole model.
+  void startOverShape();
 
   /// Styles of the current target script.
   List<StyleSampleView> get styles;

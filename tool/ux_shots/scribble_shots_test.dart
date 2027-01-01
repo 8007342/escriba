@@ -3,18 +3,25 @@
 import 'package:escriba/app/app.dart';
 import 'package:escriba/app/platform/share_image.dart';
 import 'package:escriba/app/view_models.dart';
+import 'package:escriba/app/section.dart';
+import 'package:escriba/grading/handwriting_grader.dart' show RefGlyphLoader;
+import 'package:escriba/notebook/notebook.dart';
 import 'package:escriba/notebook/page_riffle.dart';
+import 'package:escriba/audio/audio.dart';
+import 'package:escriba/scribbles/model.dart';
 import 'package:escriba/scribbles/scribble_controller.dart';
+import 'package:escriba/scribbles/spoken_place.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../test/app/app_helpers.dart';
-import '../../test/helpers.dart' show loadScriptFonts, loadUiFonts;
+import '../../test/grading/ref_loader_test.dart' show SpaFallbackBundle;
+import '../../test/helpers.dart' show finishFlip, loadScriptFonts, loadUiFonts;
 import '../../test/scribbles/scribble_app.dart';
 import '../../test/scribbles/scribble_page_test.dart' show Shares;
 
 /// What to do before the picture.
-enum Then { nothing, right, wrong, riffle }
+enum Then { nothing, spoken, guessed, demo, settings, right, wrong, riffle }
 
 void main() {
   setUpAll(() async {
@@ -32,26 +39,67 @@ void main() {
     required String id,
     ScribbleHints hints = ScribbleHints.few,
     int seed = 1,
+    ScribbleTask from = ScribbleTask.letter,
     bool left = false,
     Then then = Then.nothing,
   }) async {
+    // The system's larger, bold text: --dart-define=TEXT=1.35
+    if (const String.fromEnvironment('TEXT') case final big when big.isNotEmpty) {
+      tester.platformDispatcher
+        ..textScaleFactorTestValue = double.parse(big)
+        ..accessibilityFeaturesTestValue = const FakeAccessibilityFeatures(boldText: true);
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+    }
     ScribbleController.source = FileScribbles(only: sentenceOf(id));
-    final s = await testServices(
+    final voice = StubSpeechService();
+    final loader = RefGlyphLoader(bundle: SpaFallbackBundle());
+    final s = (await tester.runAsync(() => testServices(
+      refFinder: loader.find,
+      speech: voice,
       grader: FakeGrader(legible: then != Then.wrong, even: 0.97),
       profile: calibratedProfile(targets: [track]).copyWith(
-        settings: {ScribbleKeys.deck: {'seed': seed}},
+        settings: {ScribbleKeys.deck: {'seed': seed}, ScribbleKeys.from: from.name},
       ),
-    );
+    )))!;
     final vms = await pumpReal(tester, size, s);
     if (left) vms.practice.setPen(const PenSettings(leftHanded: true));
     final c = scribblesOf(vms)..hints = hints;
     await tester.pump(const Duration(milliseconds: 100));
     await toScribble(tester);
-    if (then != Then.nothing) {
+    if (from == ScribbleTask.sentence) {
+      // Whether one fits is known once a page was laid out.
+      c.next();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    if (then == Then.right || then == Then.wrong || then == Then.riffle) {
       await writeInBox(tester, c, at: .3);
       await writeInBox(tester, c, at: .55);
       await check(tester);
       await tester.pump(const Duration(milliseconds: 1500));
+    }
+    if (then == Then.spoken || then == Then.guessed) {
+      final text = spokenText(c.sentence!), words = RegExp(r'\S+').allMatches(text).toList(), w = words[words.length ~/ 2];
+      voice.spokenRange.value = SpokenRange(text, w.start, w.end, certain: then == Then.spoken);
+      await tester.pump();
+    }
+    if (then == Then.demo) {
+      for (var i = 0; i < 900 && !c.hint.strokes; i++) {
+        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 1)));
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+      // Fitted to the model by now.
+      for (var i = 0; i < 20; i++) {
+        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 40)));
+        await tester.pump();
+      }
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 1500));
+    }
+    if (then == Then.settings) {
+      tester.state<NotebookState>(find.byType(Notebook)).openPracticeLeaf(PracticeLeaf.ideas);
+      await finishFlip(tester);
     }
     if (then == Then.riffle) {
       await tester.tap(find.byKey(const Key('scribble-corner')));
@@ -59,17 +107,22 @@ void main() {
       await tester.pump(const Duration(milliseconds: 250));
       expect(find.byType(PageRiffle), findsOneWidget);
     }
-    await expectLater(find.byType(EscribaApp), matchesGoldenFile('../../docs/ux/scribble-$name.png'));
+    await expectLater(find.byType(EscribaApp), matchesGoldenFile('${const String.fromEnvironment('DIR', defaultValue: '../../docs/ux')}/scribble-$name.png'));
     await closeApp(tester, s);
   }
 
   const shots = String.fromEnvironment('IDS');
   if (shots.isNotEmpty) {
-    // Any sentences: --dart-define=IDS=track:id,track:id
+    // Any sentences: --dart-define=IDS=track:id,track:id, and HINTS=lots,
+    // FROM=words, THEN=spoken, SEED=3
+    final hints = ScribbleHints.values.byName(const String.fromEnvironment('HINTS', defaultValue: 'few'));
+    final from = ScribbleTask.values.byName(const String.fromEnvironment('FROM', defaultValue: 'letter'));
+    final then = Then.values.byName(const String.fromEnvironment('THEN', defaultValue: 'nothing'));
+    const seed = int.fromEnvironment('SEED', defaultValue: 1);
     for (final x in shots.split(',')) {
       final [track, id] = x.split(':');
       for (final (n, size) in [('ipad', ipad), ('portrait', portrait), ('phone', phone)]) {
-        testWidgets('$id $n', (t) => shot(t, 'try-$id-$n', size, track: track, id: id));
+        testWidgets('$id $n', (t) => shot(t, 'try-$id-$n', size, track: track, id: id, hints: hints, from: from, seed: seed, then: then));
       }
     }
     return;

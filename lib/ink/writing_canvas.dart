@@ -20,6 +20,7 @@ class WritingCanvas extends StatefulWidget {
     this.brush = const PressurePenBrush(),
     this.guide = GuideKind.ruled,
     this.guideHeights,
+    this.dashedBox = false,
     this.framed = true,
     this.traceGlyph,
     this.glyphStyle,
@@ -34,6 +35,9 @@ class WritingCanvas extends StatefulWidget {
 
   /// See [InkSurface.guideHeights].
   final GuideHeights? guideHeights;
+
+  /// See [GuidePainter.dashedBox].
+  final bool dashedBox;
 
   /// With its own border, which also cuts the ink off. False: only the
   /// lesson box shows, and a stroke that leaves the surface is not cut.
@@ -71,6 +75,7 @@ class _WritingCanvasState extends State<WritingCanvas> {
       brush: widget.brush,
       guide: widget.guide,
       guideHeights: widget.guideHeights,
+      dashedBox: widget.dashedBox,
       traceGlyph: widget.traceGlyph,
       glyphStyle: widget.glyphStyle,
       glyphDirection: widget.glyphDirection,

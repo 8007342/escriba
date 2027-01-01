@@ -60,6 +60,9 @@ class FakeGrader {
   /// Every quality of legible attempts, and their mean (null: a plain hand).
   double? even;
 
+  /// These are read when they are asked for, though nothing else is.
+  Set<String> reads = const {};
+
   /// Builds the error highlight from the graded strokes (null: none).
   InkHighlight Function(List<GradingStroke> strokes)? highlight;
 
@@ -104,6 +107,7 @@ class FakeGrader {
   }) async {
     calls++;
     lastGlyph = glyph;
+    final legible = this.legible || reads.contains(glyph);
     const s = Stage0Scores(shape: .9, proportion: .9, position: .9, coverage: .9, extraInk: 0, iou: .8, match: .9);
     return Assessment(
       legible: legible,

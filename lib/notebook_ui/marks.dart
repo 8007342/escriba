@@ -78,6 +78,19 @@ class HandUnderline extends StatelessWidget {
 class MarginNote extends StatelessWidget {
   const MarginNote(this.text, {super.key, this.color = NotebookPalette.redPen, this.angle = -0.06});
 
+  /// [text] broken at the space that leaves the shortest lines.
+  static String inTwo(String text) {
+    var best = text, longest = text.length;
+    for (var i = text.indexOf(' '); i > 0; i = text.indexOf(' ', i + 1)) {
+      final most = math.max(i, text.length - i - 1);
+      if (most < longest) {
+        longest = most;
+        best = text.replaceRange(i, i + 1, '\n');
+      }
+    }
+    return best;
+  }
+
   final String text;
   final Color color;
   final double angle;
@@ -92,14 +105,17 @@ class MarginNote extends StatelessWidget {
         child: Transform.rotate(
           angle: angle,
           alignment: Alignment.centerRight,
-          // A single long word ("Hiragana") is written smaller, never broken.
-          child: text.contains(' ')
-              ? Text(text, maxLines: 2, softWrap: true, textAlign: TextAlign.right, style: style)
-              : FittedBox(
-                  fit: BoxFit.scaleDown,
-                  alignment: Alignment.centerRight,
-                  child: Text(text, maxLines: 1, softWrap: false, style: style),
-                ),
+          // On two lines when it has words for them; what is too long ("Hiragana")
+          // is written smaller, never broken or cut off.
+          // One rule high, off the note on the next line.
+          child: ConstrainedBox(
+            constraints: BoxConstraints(maxHeight: m.lineSpacing, maxWidth: math.max(24, m.marginX - 2 - m.outer)),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerRight,
+              child: Text(inTwo(text), softWrap: false, textAlign: TextAlign.right, style: style),
+            ),
+          ),
         ),
       ),
     );

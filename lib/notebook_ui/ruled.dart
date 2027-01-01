@@ -13,7 +13,10 @@ import 'theme.dart';
 ///
 /// Works inside any column whose top is on the rule grid ([RuledSheet]).
 class OnRules extends SingleChildRenderObjectWidget {
-  const OnRules({super.key, super.child, this.lift});
+  const OnRules({super.key, super.child, this.lift, this.hug = false});
+
+  /// As wide as the child, for words beside each other; else as the line.
+  final bool hug;
 
   /// Gap between baseline and rule (descenders hang below). Defaults to
   /// 12% of the spacing.
@@ -22,7 +25,7 @@ class OnRules extends SingleChildRenderObjectWidget {
   @override
   RenderObject createRenderObject(BuildContext context) {
     final m = RulesScope.of(context);
-    return RenderOnRules(spacing: m.lineSpacing, lift: lift ?? m.lineSpacing * 0.12);
+    return RenderOnRules(spacing: m.lineSpacing, lift: lift ?? m.lineSpacing * 0.12, hug: hug);
   }
 
   @override
@@ -30,21 +33,30 @@ class OnRules extends SingleChildRenderObjectWidget {
     final m = RulesScope.of(context);
     renderObject
       ..spacing = m.lineSpacing
-      ..lift = lift ?? m.lineSpacing * 0.12;
+      ..lift = lift ?? m.lineSpacing * 0.12
+      ..hug = hug;
   }
 }
 
 // ignore_for_file: prefer_initializing_formals
 class RenderOnRules extends RenderShiftedBox {
-  RenderOnRules({required double spacing, required double lift, RenderBox? child})
+  RenderOnRules({required double spacing, required double lift, bool hug = false, RenderBox? child})
     : _spacing = spacing,
       _lift = lift,
+      _hug = hug,
       super(child);
 
   double _spacing;
   set spacing(double v) {
     if (v == _spacing) return;
     _spacing = v;
+    markNeedsLayout();
+  }
+
+  bool _hug;
+  set hug(bool v) {
+    if (v == _hug) return;
+    _hug = v;
     markNeedsLayout();
   }
 
@@ -69,7 +81,7 @@ class RenderOnRules extends RenderShiftedBox {
     final dy = k * _spacing - _lift - baseline;
     final h = math.max(1, ((dy + c.size.height) / _spacing - 0.35).ceil()) * _spacing;
     (c.parentData! as BoxParentData).offset = Offset(0, dy);
-    size = constraints.constrain(Size(constraints.hasBoundedWidth ? constraints.maxWidth : c.size.width, h));
+    size = constraints.constrain(Size(constraints.hasBoundedWidth && !_hug ? constraints.maxWidth : c.size.width, h));
   }
 
   @override
