@@ -954,10 +954,14 @@ class PracticeSlotView extends StatelessWidget {
     this.strokeHint,
     this.showModel = false,
     this.amongText = false,
+    this.dashedBox = false,
   });
 
   /// Words stand close beside the box: the ✓ / ✗ stays off them.
   final bool amongText;
+
+  /// One letter inside a word is asked.
+  final bool dashedBox;
 
   final InkController ink;
 
@@ -1030,6 +1034,7 @@ class PracticeSlotView extends StatelessWidget {
           brush: brush,
           guide: guides ?? (square ? GuideKind.miZiGe : GuideKind.box),
           guideHeights: guideHeightsFor(scriptCode, font),
+          dashedBox: dashedBox,
           frame: frame,
           semanticsIdentifier: semanticsIdOf(key),
           glyphDirection: direction,

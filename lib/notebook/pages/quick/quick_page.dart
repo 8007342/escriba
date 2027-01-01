@@ -16,6 +16,7 @@ import '../../paper_painter.dart';
 import '../common.dart';
 import '../ink_drop.dart';
 import 'quick_rows.dart';
+import 'scribbles_from.dart';
 
 /// The drawing of a settings page.
 DrawnIcon iconOf(PracticeLeaf leaf) => switch (leaf) {
@@ -264,6 +265,7 @@ class _QuickPageState extends State<QuickPage> {
               keyPrefix: 'quick-scribble-hints',
               onSelected: (v) => c.hints = v,
             ),
+            ScribblesFromRow(c, compact: widget.side == PageSide.single),
           ],
           [if (!tabbed) const Heading('Scribbles about', highlight: NotebookPalette.lime)],
         );
@@ -595,9 +597,15 @@ class _Topics extends StatelessWidget implements RuledRow {
         }
 
         var written = lines();
-        while (written.length > rules && size > 0.6) {
+        while (written.length > rules && size > 0.57) {
           size -= 0.03;
-          pad = math.max(8, pad - 0.6);
+          pad = math.max(5, pad - 0.6);
+          written = lines();
+        }
+        if (written.length > rules) {
+          // The long ones first: the short ones fill what they leave.
+          double wide((String?, String) t) => FitLine.widthOf(t.$2, body, direction);
+          topics.setRange(1, topics.length, topics.sublist(1)..sort((a, b) => wide(b).compareTo(wide(a))));
           written = lines();
         }
         return Column(

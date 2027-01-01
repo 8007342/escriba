@@ -51,7 +51,7 @@ void main() {
     'arab': (352, 265),
     // Letters and signs no source settles (tool/refs/print).
     'deva': (294, 45),
-    'hang': (222, 222),
+    'hang': (295, 295),
     'jpan': (409, 409),
     'hans': (50, 50),
     'hant': (50, 50),

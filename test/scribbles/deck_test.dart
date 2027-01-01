@@ -1,8 +1,10 @@
 import 'dart:convert';
 
+import 'package:escriba/learning/learning.dart';
 import 'package:escriba/scribbles/compose.dart';
 import 'package:escriba/scribbles/deck.dart';
 import 'package:escriba/scribbles/items.dart';
+import 'package:escriba/scribbles/level.dart';
 import 'package:escriba/scribbles/model.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -18,14 +20,14 @@ void main() {
     Map<String, List<ScribbleSentence>>? languages,
     Set<String> ticked = all,
     String? picked,
-    Map<String, int> levels = const {},
+    ScriptProficiency? as,
     Object? deck,
     Object? done,
   }) => ScribbleDeck(
     languages: languages ?? {'es': es},
     ticked: ticked,
     picked: picked,
-    levels: levels,
+    level: as == null ? null : (_) => ScribbleLevel(as),
     // As storage gives it back.
     deck: jsonDecode(jsonEncode(deck)),
     done: jsonDecode(jsonEncode(done)),
@@ -37,6 +39,7 @@ void main() {
     final n = es.length + en.length;
     final first = [for (var i = 0; i < n; i++) d.next(_now)!.id];
     expect(first.toSet(), hasLength(n));
+    expect(d.epoch, 0);
     final second = [for (var i = 0; i < n; i++) d.next(_now)!.id];
     expect(second.toSet(), hasLength(n));
     expect(second, isNot(first));
@@ -60,19 +63,26 @@ void main() {
     }
   });
 
-  test('those not answered yet come first in a new round; the order holds while answering', () {
-    var d = deal();
-    final order = [for (final s in d.cards) s.id];
+  test('those not answered yet come first in a new round, and a restart changes nothing', () {
+    var d = deal(), e = deal();
     for (var i = 0; i < es.length; i++) {
       final s = d.next(_now)!;
-      expect(s.id, order[i]);
-      if (i.isEven) d.answered(s);
-      // A restart in the middle changes nothing.
-      if (i % 50 == 7) d = deal(deck: d.deckJson, done: d.doneJson, levels: {'es': 4});
+      expect(s.id, e.next(_now)!.id);
+      if (i.isEven) {
+        d.answered(s);
+        e.answered(s);
+      }
+      if (i % 50 == 7) d = deal(deck: d.deckJson, done: d.doneJson);
+      expect(d.current!.id, s.id);
     }
-    d.next(_now);
-    final done = [for (final s in d.cards) d.isDone(s)];
-    expect(done.indexOf(true), done.where((x) => !x).length);
+    final done = [
+      for (var i = 0; i < es.length; i++)
+        d.isDone(d.next(_now)!),
+    ];
+    expect(d.epoch, 1);
+    // A kind of blank can run out of new ones a little before the other.
+    expect(done.take(es.length ~/ 5).where((x) => x), isEmpty);
+    expect(done.skip(es.length * 9 ~/ 10).where((x) => !x), isEmpty);
   });
 
   test('the app opened again soon shows the same page, later the next one', () {
@@ -90,35 +100,54 @@ void main() {
     expect(deal().reopen(_now), isNotNull, reason: 'the first time ever');
   });
 
-  test('neighbours differ in topic, kind and blank nearly always', () {
-    final c = deal(languages: {'es': es, 'en': en}).cards;
-    var topic = 0, kind = 0, blank = 0;
-    for (var i = 2; i < c.length; i++) {
+  test('neighbours differ in topic and kind nearly always', () {
+    final d = deal(languages: {'es': es, 'en': en});
+    final c = [for (var i = 0; i < 200; i++) d.next(_now)!];
+    var topic = 0, kind = 0;
+    for (var i = 1; i < c.length; i++) {
       if (c[i].lang == c[i - 1].lang && c[i].topics.first == c[i - 1].topics.first) topic++;
       if (c[i].kind == c[i - 1].kind) kind++;
-      if (c[i].isLetter == c[i - 1].isLetter && c[i].isLetter == c[i - 2].isLetter) blank++;
     }
     expect(topic / c.length, lessThan(0.02));
     expect(kind / c.length, lessThan(0.05));
-    expect(blank / c.length, lessThan(0.05));
   });
 
-  test('the shuffle leans towards the level', () {
-    expect([for (final n in [0, 9, 10, 39, 40, 120, 299, 300]) scribbleLevel(n)], [1, 1, 2, 2, 3, 4, 4, 5]);
-    double hard(int level) {
-      final c = deal(levels: {'es': level}).cards;
-      final third = c.take(c.length ~/ 3).toList();
-      return third.where((s) => s.level >= 4).length / third.length;
+  group('the learner', () {
+    ScriptProficiency able(double theta, [double words = 0]) => ScriptProficiency(script: 'latn-es', theta: theta, wordOffset: words);
+    List<ScribbleSentence> first(ScriptProficiency p, [int n = 60]) {
+      final d = deal(as: p);
+      return [for (var i = 0; i < n; i++) d.next(_now)!];
     }
 
-    expect(hard(1), lessThan(hard(5)));
-    expect(hard(1), greaterThan(0), reason: 'harder ones come too');
+    test('a beginner mostly gets letters, who writes words gets none', () {
+      final beginner = first(able(-2.5)).where((s) => s.isLetter).length / 60;
+      expect(beginner, inInclusiveRange(0.6, 0.9));
+      expect(first(able(2.1)).where((s) => s.isLetter), isEmpty);
+      expect(first(able(-2.5, 5)).where((s) => s.isLetter), isEmpty, reason: 'the words decide');
+      // Not even when all words of the round were shown.
+      expect(first(able(2.1), 400).where((s) => s.isLetter), isEmpty);
+    });
+
+    test('stronger learners get longer words and harder sentences', () {
+      double mean(Iterable<num> l) => l.reduce((a, b) => a + b) / l.length;
+      final weak = first(able(1.7)), strong = first(able(4));
+      expect(mean(strong.map((s) => s.level)), greaterThan(mean(weak.map((s) => s.level)) + 1));
+      expect(mean(strong.map(answerLength)), greaterThan(mean([for (final s in weak) if (!s.isLetter) answerLength(s)]) + 0.5));
+    });
+
+    test('a change counts from the next one on', () {
+      var now = able(-2.5);
+      final d = ScribbleDeck(languages: {'es': es}, ticked: all, newSeed: 3, level: (_) => ScribbleLevel(now));
+      expect([for (var i = 0; i < 10; i++) d.next(_now)!].any((s) => s.isLetter), isTrue);
+      now = able(3);
+      expect([for (var i = 0; i < 30; i++) d.next(_now)!].any((s) => s.isLetter), isFalse);
+    });
   });
 
   group('topics', () {
     test('one small topic is filled with its neighbours', () {
       final small = [...es.where((s) => s.topics.contains('chemistry')).take(12), ...es.where((s) => !s.topics.contains('chemistry'))];
-      final got = sentencesFor(small, ticked: {'chemistry'}, level: 2);
+      final got = sentencesFor(small, ticked: {'chemistry'});
       expect(got, hasLength(30));
       expect(got.where((s) => s.topics.contains('chemistry')), hasLength(12));
       final near = {for (final s in got.take(12)) ...s.topics};

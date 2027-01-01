@@ -14,6 +14,7 @@ import 'face.dart';
 import 'library.dart';
 import 'model.dart';
 import 'mulberry.dart';
+import 'pictures.dart';
 import 'scribble_config.dart';
 import 'spec.dart';
 
@@ -26,6 +27,8 @@ class ScribblePage {
     this.keepOut = const [],
     this.leastBox = 0,
     this.rail = Size.zero,
+    this.spare = 0,
+    this.pictures = false,
   });
 
   final Size size;
@@ -42,6 +45,13 @@ class ScribblePage {
 
   /// Room for the controls, at the end of the box's line on the hand's side.
   final Size rail;
+
+  /// The share of the height to leave free for notes, where the sentence can
+  /// spare it.
+  final double spare;
+
+  /// Whether a drawing of the word asked for may stand among the others.
+  final bool pictures;
 }
 
 const _gapMark = '\uFFFC';
@@ -147,7 +157,8 @@ class _Composer {
   final double W, H;
   final List<String> lines;
 
-  late final double boxH = math.max(W * ScribbleConfig.boxHeight, page.leastBox);
+  late final double boxH =
+      math.max(W * ScribbleConfig.boxHeight, page.leastBox) * (s.isLetter && face.dense ? ScribbleConfig.letterSquare : 1);
 
   // ------------------------------------------------------------------- inks
 
@@ -181,7 +192,7 @@ class _Composer {
     final many = lines.length > 1;
     final fit = [
       for (final t in lib.templates)
-        if (t.suits(s) && (t.lines == null || t.lines == many) && t.id != 'plain') t,
+        if (t.suits(s) && (!s.isWhole || t.rows.any((r) => r.type == 'title' || r.type == 'side')) && (t.lines == null || t.lines == many) && t.id != 'plain') t,
     ];
     // Detailed pages come more often, and the fewer kinds a template is made
     // for, the better it knows this one.
@@ -340,7 +351,14 @@ class _Composer {
   ScribbleSpec? _fit(ScribbleTemplate t, List<_Row> rows, Rect area, double start, Mulberry32 r, Mulberry32 art, Set<String> used, bool plain) {
     final least = W * 0.022;
     final steps = plain ? 26 : 15;
-    for (var i = 0; i <= steps; i++) {
+    // With room for the notes first, at the cost of a few sizes at most.
+    const forNotes = 9;
+    final all = area.height;
+    for (final (i, high) in [
+      if (page.spare > 0)
+        for (var i = 0; i < forNotes; i++) (i, all * (1 - page.spare)),
+      for (var i = 0; i <= steps; i++) (i, all),
+    ]) {
       final k = start - i * 0.05;
       var total = 0.0, ok = true;
       for (final row in rows) {
@@ -348,14 +366,14 @@ class _Composer {
         if (!ok) break;
         total += row.bandHeight;
       }
-      if (!ok || total + least * (rows.length - 1) > area.height) continue;
+      if (!ok || total + least * (rows.length - 1) > high) continue;
       // Much paper left: larger drawings.
       for (final row in rows) {
         if (row.of.type != 'art' && row.of.type != 'land') continue;
         final before = row.bandHeight;
         for (final g in const [1.6, 1.4, 1.2, 1.0]) {
           row.grow = g;
-          if (_measure(row, k, area, plain) && total - before + row.bandHeight < area.height * 0.84 || g == 1) break;
+          if (_measure(row, k, area, plain) && total - before + row.bandHeight < high * 0.84 || g == 1) break;
         }
         if (row.grow == 1) _measure(row, k, area, plain);
         total += row.bandHeight - before;
@@ -436,10 +454,9 @@ class _Composer {
   }
 
   /// A drawn line of words, its rectangle [r] being the line's full height.
-  void _write1(_Block b, String text, Rect r, String family, double size, Color ink, String pen, {bool title = false}) {
-    final rtl = face.rtl;
+  void _write1(_Block b, String text, Rect r, String family, double size, Color ink, String pen, {bool title = false, bool? rtl}) {
     b.parts.add((
-      (p) => SpecText(p, text, size: size, family: family, ink: ink, pen: pen, rtl: rtl, title: title),
+      (p) => SpecText(p, text, size: size, family: family, ink: ink, pen: pen, rtl: rtl ?? face.rtl, title: title),
       r,
     ));
   }
@@ -493,7 +510,13 @@ class _Composer {
 
   double _boxWidth(double room) {
     final n = s.answer.runes.where((c) => c >= 0x20 && !(c >= 0x0591 && c <= 0x05C7) && !(c >= 0x064B && c <= 0x065F)).length;
+    // The same for every letter of a script, so that it does not tell i from m.
+    if (s.isLetter) {
+      return boxH * (face.square ? 1 : face.joined ? ScribbleConfig.letterWideJoined : ScribbleConfig.letterWide);
+    }
     if (n <= 1) return boxH;
+    // A whole sentence takes what there is.
+    if (s.isWhole) return math.min(W * ScribbleConfig.boxWidest, room);
     final each = face.square ? 0.94 : 0.55;
     return math.min(math.min(boxH * (0.3 + each * n * 1.1), W * ScribbleConfig.boxWidest), room);
   }
@@ -632,7 +655,9 @@ class _Composer {
   };
 
   /// Between the letters and the box: the band the reader looks at stays clear.
-  double _gap(bool space, double size) => math.max(size * (space ? 0.3 : 0.18), boxH * (_patched ? 0.15 : space ? 0.13 : 0.105));
+  double _gap(bool space, double size) => s.isLetter && !space
+      ? math.max(size * 0.05, boxH * (ScribbleConfig.letterBand + (_patched ? 0.02 : 0.0)))
+      : math.max(size * (space ? 0.3 : 0.18), boxH * (_patched ? 0.15 : space ? 0.13 : 0.105));
 
   /// White paper is laid under the box: a joined letter must not reach it.
   bool _patched = false;
@@ -704,6 +729,9 @@ class _Composer {
   }
 
   _Block? _title(_Row row, double k, double room) {
+    // A meaning in Latin letters over a sentence in another script.
+    final foreign = (this.face.rtl || this.face.square) && !RegExp(r'[\u0590-\u08FF\u3040-\u9FFF\uAC00-\uD7A3]').hasMatch(s.title!);
+    final face = foreign ? ScribbleFace.of('en') : this.face;
     final sharpie = row.of.pen != 'ballpoint';
     final family = sharpie && !face.dense ? face.title : face.body;
     final scale = family == face.title ? face.titleScale * (face.title == face.body ? face.scale : 1) : face.scale;
@@ -728,7 +756,7 @@ class _Composer {
         }
       }
       // A word alone on the second line looks lost: a size smaller holds all.
-      if (!fits || l.length > 2 || l.length == 2 && size > wanted * 0.72) continue;
+      if (!fits || l.length > (s.isWhole ? 4 : 2) || l.length == 2 && size > wanted * 0.72) continue;
       final b = _Block();
       final w = [for (final x in l) widthOf(x, family, px)];
       final widest = w.reduce(math.max);
@@ -736,12 +764,12 @@ class _Composer {
       final role = row.frame == 'board' ? const Color(0xFFF7F5EC) : ink(row.of.ink);
       for (final (i, x) in l.indexed) {
         final lead = row.align == 'center' ? (widest - w[i]) / 2 : 0.0;
-        final r = Rect.fromLTWH(face.rtl ? widest - lead - w[i] : lead, i * h, w[i], h);
+        final r = Rect.fromLTWH(this.face.rtl ? widest - lead - w[i] : lead, i * h, w[i], h);
         if (row.mark == 'highlight') {
           final own = hash32([row.seed, i]);
           b.parts.insert(0, ((p) => SpecSketch(p, 'swash', ink: write, seed: own, unit: px, paper: highlighter), Rect.fromLTRB(r.left - px * 0.18, r.top + px * 0.06, r.right + px * 0.18, r.bottom - px * 0.02)));
         }
-        _write1(b, x, r, family, px, role, row.of.pen, title: true);
+        _write1(b, x, r, family, px, role, row.of.pen, title: true, rtl: this.face.rtl && !foreign);
       }
       b
         ..w = widest
@@ -753,7 +781,7 @@ class _Composer {
         case 'underline' || 'underline2' || 'wavy' || 'zigzag':
           final last = l.length - 1;
           final lead = row.align == 'center' ? (widest - w[last]) / 2 : 0.0;
-          final x = face.rtl ? widest - lead - w[last] : lead;
+          final x = this.face.rtl ? widest - lead - w[last] : lead;
           final kind = row.mark!;
           b.h += px * 0.26;
           b.parts.add(((p) => SpecSketch(p, kind, ink: markInk, seed: own, unit: px), Rect.fromLTWH(x - px * 0.1, h * l.length - px * 0.04, w[last] + px * 0.2, px * 0.24)));
@@ -766,9 +794,9 @@ class _Composer {
             b.pad(px * 0.5, px * 0.42, px * 0.5, px * 0.2);
             b.parts.add(((p) => SpecSketch(p, 'rays', ink: markInk, seed: own, unit: px), Rect.fromLTWH(0, 0, b.w, b.h)));
           } else {
-            b.pad(kind == 'stars' || face.rtl ? side : 0, 0, kind == 'stars' || !face.rtl ? side : 0, 0);
+            b.pad(kind == 'stars' || this.face.rtl ? side : 0, 0, kind == 'stars' || !this.face.rtl ? side : 0, 0);
             final y = b.h / 2 - side * 0.35;
-            for (final (i, x) in [if (kind == 'stars' || face.rtl) 0.0, if (kind == 'stars' || !face.rtl) b.w - side * 0.7].indexed) {
+            for (final (i, x) in [if (kind == 'stars' || this.face.rtl) 0.0, if (kind == 'stars' || !this.face.rtl) b.w - side * 0.7].indexed) {
               final one = hash32([own, i]);
               b.parts.add(((p) => SpecSketch(p, kind == 'stars' ? 'star' : 'bang', ink: markInk, seed: one, unit: px), Rect.fromLTWH(x, y, side * 0.7, side * 0.7)));
             }
@@ -930,7 +958,7 @@ class _Composer {
       y += row.size.height + gaps[i + 1];
     }
     if (box == null) return null;
-    final reading = box.grow(box.size.height * 0.1);
+    final reading = box.grow(box.size.height * (s.isLetter ? ScribbleConfig.letterBand : ScribbleConfig.readBand));
 
     // The box and the words must be clear of what the app keeps.
     for (final k in page.keepOut) {
@@ -954,6 +982,8 @@ class _Composer {
     while (keep.isNotEmpty && inked([...pictures.cast(), ...keep]) > free * ScribbleConfig.mostInk) {
       keep.removeLast();
     }
+    // Alone it would be the answer.
+    if (![...pictures.cast<SpecDrawing>(), ...keep].any((d) => !d.hint && _drawn(lib.byId[d.id]!))) keep.removeWhere((d) => d.hint);
     return ScribbleSpec(
       sentence: s.id,
       template: t.id,
@@ -964,6 +994,7 @@ class _Composer {
       parts: [...grounds, ...pictures, ...keep, ...texts, ...marks],
       cleared: cleared,
       ink: write,
+      letter: s.isLetter,
     );
   }
 
@@ -1057,6 +1088,18 @@ class _Composer {
       if (p != null) out.add(SpecDrawing(p, a.id, ink: write, adornment: true));
     }
 
+    // What is asked for, as one picture among others. It comes first here, so
+    // that it finds a place.
+    if (page.pictures) {
+      final shows = picturesOf(s, lib);
+      if (shows.isNotEmpty) {
+        final a = r.pick(shows);
+        used.addAll([for (final x in shows) x.id]);
+        final p = _spot(a, r, clear, [...fixed, ...mains.map((d) => d.place)], tries: 90, from: 0.15, to: 0.3);
+        if (p != null) out.insert(0, SpecDrawing(p, a.id, ink: r.pick([second, write, accent]), flipX: a.mirror && r.chance(0.5), adornment: true, hint: true));
+      }
+    }
+
     final pool = [
       for (final a in lib.art)
         if (allowed(a) && !used.contains(a.id) && (a.role == 'adornment' && a.kind != 'frame' || _small(a)))
@@ -1097,6 +1140,9 @@ class _Composer {
     }
     return out;
   }
+
+  /// A thing, not a flourish at the page's edge.
+  static bool _drawn(ScribbleArt a) => a.kind != 'mark' && a.anchor != 'corner' && a.anchor != 'edge' && !a.isFlag;
 
   /// Main drawings that also do as a little doodle at the side.
   bool _small(ScribbleArt a) =>
