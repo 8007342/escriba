@@ -49,10 +49,14 @@ void main() {
   );
   TextSpan spanOf(RenderParagraph p, String text) {
     TextSpan? found;
-    p.text.visitChildren((s) {
-      if (s is TextSpan && s.text == text) found = s;
-      return found == null;
-    });
+    // Its style is that of the span round it.
+    void look(InlineSpan s) {
+      if (s is! TextSpan) return;
+      if (s.style != null && s.toPlainText() == text) found = s;
+      s.children?.forEach(look);
+    }
+
+    look(p.text);
     return found!;
   }
 

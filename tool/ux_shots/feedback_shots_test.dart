@@ -13,6 +13,7 @@ import 'package:escriba/grading/grading.dart';
 import 'package:escriba/ink/ink_controller.dart' as ink;
 import 'package:escriba/ink/ink_surface.dart';
 import 'package:escriba/learning/learning.dart' as learning;
+import 'package:escriba/scribbles/scribble_controller.dart';
 import 'package:escriba/storage/storage.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -20,6 +21,7 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../test/app/app_helpers.dart';
 import '../../test/grading/variant_harness.dart' show loadRef;
 import '../../test/grading/word_harness.dart';
+import '../../test/scribbles/scribble_app.dart';
 import '../../test/helpers.dart' show loadScriptFonts, loadUiFonts;
 import '../feedback/hands.dart';
 
@@ -121,23 +123,44 @@ void main() {
     }
   }
 
-  // A line across, a part lost: what a learner might do.
-  Ink stray(Ink i, Bounds b) => [
-    ...i,
-    [for (var k = 0; k <= 10; k++) P2(b.minX + b.width * (0.05 + 0.09 * k), b.minY + b.height * (0.95 - 0.09 * k))],
-  ];
   Ink without(Ink i, int k) => [...i]..removeAt(k);
 
-  shot('letter-red', 'cyrl', 'ф', all: (i, b) => without(i, i.length - 1));
-  shot('letter-yellow', 'cyrl', 'ф', all: (i, b) => [for (final s in i) [for (final p in s) P2(p.x + 0.45 * (b.maxY - p.y), p.y)]]);
-  shot('letter-green', 'cyrl', 'ф', all: (i, b) => without(i, i.length - 1), thenRight: true);
-  shot('word-red', 'cyrl', 'медведь', spoil: {1: stray, 2: (i, b) => without(i, i.length - 1)});
-  shot('word-yellow', 'cyrl', 'медведь', all: (i, b) => [for (final s in i) [for (final p in s) P2(b.centerX + (p.x - b.centerX) * .5, b.maxY + (p.y - b.maxY) * .5)]]);
-  shot('word-green', 'cyrl', 'медведь', spoil: {1: stray, 2: (i, b) => without(i, i.length - 1)}, thenRight: true);
-  shot('arabic-red', 'arab', 'بيت', all: (i, b) => without(i, i.length - 1));
-  shot('arabic-green', 'arab', 'بيت', all: (i, b) => without(i, i.length - 1), thenRight: true);
-  shot('hebrew-red', 'hebr', 'ד', all: (i, b) => i);
-  shot('han-red', 'hans', '我', all: (i, b) => without(i, 3));
+  Ink small(Ink i, Bounds b) => [for (final s in i) [for (final p in s) P2(b.centerX + (p.x - b.centerX) * .36, b.maxY + (p.y - b.maxY) * .36)]];
+  Ink last(Ink i, Bounds b) => without(i, i.length - 1);
+
+  shot('letter-red', 'cyrl', 'н', all: last);
+  shot('letter-yellow', 'cyrl', 'к', all: (i, b) => move(i, 0, -b.height * .5));
+  shot('letter-green', 'cyrl', 'н', all: last, thenRight: true);
+  shot('word-red', 'cyrl', 'медведь', spoil: {3: last, 6: last});
+  shot('word-yellow', 'cyrl', 'медведь', all: small);
+  shot('word-green', 'cyrl', 'медведь', spoil: {3: last, 6: last}, thenRight: true);
+  shot('arabic-red', 'arab', 'بيت', all: last);
+  shot('arabic-yellow', 'arab', 'بيت', all: small);
+  shot('arabic-green', 'arab', 'بيت', all: last, thenRight: true);
+  shot('han-red', 'hans', '学', all: (i, b) => without(i, 7));
   shot('han-yellow', 'hans', '我', all: (i, b) => [i[0], i[1], i[2].reversed.toList(), ...i.skip(3)]);
-  shot('han-green', 'hans', '我', all: (i, b) => without(i, 3), thenRight: true);
+  shot('han-green', 'hans', '学', all: (i, b) => without(i, 7), thenRight: true);
+
+  // On the page of Scribbles, with what was seen given.
+  for (final red in [true, false]) {
+    for (final MapEntry(key: screen, value: size) in screens.entries) {
+      if (extra == null && screen == 'tablet-portrait') continue;
+      testWidgets('$screen scribble ${red ? 'red' : 'yellow'}', (tester) async {
+        ScribbleController.source = FileScribbles(only: sentenceOf('es.cooking.8'));
+        final s = await testServices(
+          grader: FakeGrader(legible: !red, feedbackKeys: [if (red) FeedbackKeys.shape], detail: red ? null : leaning),
+          profile: calibratedProfile(targets: ['latn-es']).copyWith(settings: {ScribbleKeys.deck: {'seed': 1}}),
+        );
+        final vms = await pumpReal(tester, size, s), c = scribblesOf(vms);
+        await tester.pump(const Duration(milliseconds: 100));
+        await toScribble(tester);
+        await writeInBox(tester, c, at: .3);
+        await writeInBox(tester, c, at: .55);
+        await check(tester);
+        await tester.pump(const Duration(milliseconds: 1500));
+        await expectLater(find.byType(EscribaApp), matchesGoldenFile('${extra ?? '../../docs/ux'}/note-$screen-scribble-${red ? 'red' : 'yellow'}.png'));
+        await closeApp(tester, s);
+      });
+    }
+  }
 }

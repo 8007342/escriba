@@ -35,7 +35,7 @@ class SentenceOnRules extends StatelessWidget {
           children: [
             if (withLead) ...[lead!, TextSpan(text: '   ', style: HandStyles.body(m))],
             TextSpan(
-              text: note.text,
+              children: spansOf(note.text),
               style: HandStyles.body(m, color: color).copyWith(
                 fontSize: size,
                 height: m.lineSpacing / size,
@@ -58,7 +58,7 @@ class SentenceOnRules extends StatelessWidget {
         }
 
         TextSpan? best;
-        final sizes = [m.bodySize, (m.bodySize + m.smallSize) / 2, m.smallSize, m.smallSize * 0.88];
+        final sizes = [m.bodySize, (m.bodySize + m.smallSize) / 2, m.smallSize, m.smallSize * 0.88, m.smallSize * 0.78];
         for (final size in sizes) {
           // The praise goes before the size of the words, as long as they stay
           // easy to read.
@@ -70,7 +70,7 @@ class SentenceOnRules extends StatelessWidget {
           if (best == null && fits(span(size, withLead: false))) best = span(size, withLead: false);
         }
         return Text.rich(
-          best ?? span(m.smallSize * 0.88, withLead: false),
+          best ?? span(sizes.last, withLead: false),
           key: const Key('feedback-note-0'),
           maxLines: 2,
           textScaler: TextScaler.noScaling,

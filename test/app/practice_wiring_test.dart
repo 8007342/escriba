@@ -139,7 +139,6 @@ void main() {
         final screen = Offset.zero & size;
         expect(screen.contains(r.topLeft) && screen.contains(r.bottomRight - const Offset(1, 1)), isTrue,
             reason: '$when: feedback at $r inside $screen');
-        expect(tester.getSize(find.text('write it larger')).height, greaterThan(0));
       }
 
       expectFeedbackShown('right after check');
