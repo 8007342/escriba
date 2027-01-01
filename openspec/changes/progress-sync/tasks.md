@@ -1,0 +1,25 @@
+# Tasks
+
+## 1. Decide
+- [ ] 1.1 **(owner)** The six questions in `proposal.md`
+- [ ] 1.2 **(owner)** Join the Apple Developer Program
+
+## 2. The merge, without iCloud (after 1.3.0)
+- [ ] 2.1 Measure real item and answer sizes
+- [ ] 2.2 Stamps beside the item states, written on every change; existing progress gets its first stamp
+- [ ] 2.3 The merge in plain Dart; tests with devices meeting in random order, twice, and with wrong clocks
+- [ ] 2.4 Answers without strokes, per device and day; practice days
+- [ ] 2.5 Generations and erasing
+- [ ] 2.6 Two app instances sharing through a pretend cloud, in tests
+
+## 3. iCloud (needs 1.2)
+- [ ] 3.1 The capability and the container, under the agreed name
+- [ ] 3.2 The Swift channel on `CKSyncEngine`; nothing on iOS 15 and 16
+- [ ] 3.3 No account, changed account, full storage, reset keychain
+- [ ] 3.4 The switch in Settings; the wording of "erase everything"
+- [ ] 3.5 Put the record types into the production database
+
+## 4. Check
+- [ ] 4.1 Two simulators with a test account
+- [ ] 4.2 **(owner)** iPad and iPhone: practise on one, see it on the other; once without a network
+- [ ] 4.3 Store privacy answers and the privacy policy
