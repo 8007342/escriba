@@ -95,3 +95,24 @@ the auto-tuning for new learners, the eye and the pencil, the reset button.
     2026-12-31 (UJI letters side by side: words of 4 or more letters 0 of 40).
     Single letters are fine. Scribbles now ask for words sooner, so this must
     be repaired in this round (`work/r2-latin-words`).
+
+# Next batch: requests of 2027-01-01 (after round two is live)
+
+The owner tried Spanish on the released 1.2.1. A native who has written by hand
+all their life, and still often refused. They write much smaller than the lines,
+and so do the few beta testers.
+
+24. **Lines that follow the writer.** The top and bottom line of the writing box
+    adapt to the learner's own size, from their history, with a SHORT memory:
+    another posture or way of holding the tablet changes the size. Consistent
+    size of the input is a strong signal, stronger than matching the expected
+    size. Needs serious specifying and design first. After the rest.
+25. Scribbles in Italian (an easy one), Croatian and Macedonian (rare ones).
+    Use them to learn the relative size and cost of each further language, since
+    many share the Latin or Cyrillic alphabet.
+26. Turkish: full support in the app, all the way to Scribbles.
+27. Reading aloud while the text is highlighted, or sometimes underlined. Flow
+    is "a massive thing". Round two has the highlight; add the underline as a
+    second look.
+28. Reminder: the Scribbles sticker stands on top like the other tabs, the
+    "cherry on top" (built in round two, `r2-tabs`).
