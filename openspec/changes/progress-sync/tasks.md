@@ -14,7 +14,7 @@
 
 ## 3. iCloud (needs 1.2)
 - [ ] 3.1 The capability and the container, under the agreed name
-- [ ] 3.2 The Swift channel on `CKSyncEngine`; nothing on iOS 15 and 16 (written and compiled; never yet run against iCloud)
+- [ ] 3.2 The Swift channel on `CKSyncEngine`; nothing on iOS 15 and 16 (runs in the simulator; without an account it does nothing. Not yet run against iCloud)
 - [ ] 3.3 No account, changed account, full storage, reset keychain
 - [ ] 3.4 The switch in Settings; the wording of "erase everything"
 - [ ] 3.5 Put the record types into the production database

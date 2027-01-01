@@ -51,6 +51,9 @@ class CloudSharing with WidgetsBindingObserver {
     } on MissingPluginException {
       state.value = CloudState.unsupported;
       return;
+    } on PlatformException {
+      state.value = CloudState.offline;
+      return;
     }
     state.value = CloudState.values.asNameMap()[answer] ?? CloudState.unsupported;
     if (state.value != CloudState.on) return;

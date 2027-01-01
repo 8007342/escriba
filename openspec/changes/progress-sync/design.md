@@ -61,6 +61,8 @@ Progress has a generation. "Erase everything" starts a new one, and everything o
 - Only named fields of a state are sent (`sharedStateFields`). A test fails when a state gets a new field, until someone has looked at it.
 - The place up to which iCloud was read may be stored only after `adopt` is done; otherwise a crash between the two would lose changes.
 - A document that arrived is sent back only if its stamp (or best beauty, or days) differs from ours, not if only its text does: two versions of the app could otherwise send one state to and fro without end.
+- Without the iCloud entitlement `CKContainer` ends the app at once (seen in the simulator), and that cannot be caught. `tool/ios/build.sh export` refuses such an app.
+- `sharingReady` in `bootstrap.dart` keeps all of it off until two devices have shared through the real iCloud.
 - With sharing off, erasing starts no new generation. It would erase the other devices on the day sharing is switched on.
 - Data deleted in the iCloud settings switches sharing off on that device; it is not put back by itself.
 

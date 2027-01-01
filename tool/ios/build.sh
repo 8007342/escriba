@@ -86,6 +86,13 @@ for d in json.load(open(sys.argv[1]))["result"]["devices"]:
   printf '%s' "$ids"
 }
 
+# CloudKit ends an app that asks for a container it has no entitlement for,
+# and nothing in the app can catch that.
+has_icloud() {
+  codesign -d --entitlements - --xml "$1" 2>/dev/null | grep -q 'iCloud\.escriba\.tlatoani\.net' \
+    || die "no iCloud entitlement in $1: the app would end at its start once sharing is on"
+}
+
 signed_xcodebuild() {
   logged xcodebuild -workspace ios/Runner.xcworkspace -scheme Runner -configuration Release \
     -derivedDataPath "$OUT/derived" -allowProvisioningUpdates -allowProvisioningDeviceRegistration \
@@ -133,6 +140,7 @@ case "${1:-}" in
     prepare
     logged flutter build ios --release --config-only --no-codesign "${DEFINES[@]}"
     signed_xcodebuild -destination "generic/platform=iOS" -archivePath "$OUT/Escriba.xcarchive" archive
+    has_icloud "$OUT/Escriba.xcarchive/Products/Applications/Runner.app"
     plist="$OUT/export.plist"
     rm -f "$plist"
     /usr/libexec/PlistBuddy -c "Add :method string $method" -c "Add :teamID string $TEAM" \

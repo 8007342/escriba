@@ -13,5 +13,6 @@ import UIKit
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
     _ = SpeechChannel(messenger: engineBridge.applicationRegistrar.messenger())
+    _ = CloudChannel(messenger: engineBridge.applicationRegistrar.messenger())
   }
 }

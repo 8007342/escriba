@@ -5,6 +5,7 @@ library;
 import 'dart:async';
 import 'dart:ui' show PlatformDispatcher;
 
+import 'package:flutter/foundation.dart' show TargetPlatform, defaultTargetPlatform, kIsWeb;
 import 'package:flutter/widgets.dart';
 
 import '../content/asset_loader.dart';
@@ -14,6 +15,7 @@ import '../notebook/opening/cover_opening.dart';
 import '../scribbles/library.dart' show ScribbleLibrary;
 import '../storage/storage.dart';
 import '../storage/default_repository.dart';
+import '../sync/cloud_sharing.dart';
 import 'platform/status_bar_room.dart';
 import 'app.dart';
 import 'e2e.dart';
@@ -37,6 +39,10 @@ Future<(Repository, bool)> openRepository(Repository Function() primary) async {
   }
 }
 
+/// Off until two devices have shared through the real iCloud
+/// (openspec/changes/progress-sync). To try it: --dart-define=ESCRIBA_SHARE=true
+const sharingReady = bool.fromEnvironment('ESCRIBA_SHARE');
+
 /// Builds the real view models (catalog + repository + engines).
 Future<NotebookViewModels> startEngines({
   Future<Catalog> Function()? catalog,
@@ -51,6 +57,8 @@ Future<NotebookViewModels> startEngines({
   E2e.log('catalog loaded scripts=${cat.scripts.length}');
   final (repo, persistent) = await openRepository(repository ?? createDefaultRepository);
   E2e.log('repository opened ${persistent ? 'idb' : 'memory'}');
+  // Only where there is iCloud, and never from a store that is gone tomorrow.
+  final sharing = sharingReady && persistent && !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS;
   final services = await AppServices.open(
     catalog: cat,
     repo: repo,
@@ -59,7 +67,10 @@ Future<NotebookViewModels> startEngines({
     refs: refs,
     estimate: estimate,
     deviceLanguage: deviceLanguage ?? PlatformDispatcher.instance.locale.languageCode,
+    sharing: sharing,
   );
+  // Not waited for: the notebook opens the same without iCloud.
+  if (sharing) unawaited(CloudSharing(services).start());
   services.sentencesOf = ScribbleLibrary.loadSentences;
   PaintingBinding.instance.systemFonts.addListener(services.fontsChanged);
   return realViewModels(services);
