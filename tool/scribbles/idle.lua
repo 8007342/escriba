@@ -126,7 +126,7 @@ draw('arrow-round', 'arrows', 'arrow,turn,again', function() round(50, 50, 42, 4
 draw('swirl', 'swirls', 'spiral', function() spiral(50, 50, 48, 4.2) end)
 draw('spiral-square', 'swirls', 'spiral,square @colors_shapes.square', function() local p, x, y, l, d = { { 50, 50 } }, 50, 50, 8, 0 for i = 1, 13 do x, y = x + cos(d) * l, y + sin(d) * l p[#p + 1] = { x, y } d = d + pi / 2 if i % 2 == 0 then l = l + 14 end end hard(p) end)
 draw('loops', 'swirls', 'line @colors_shapes.line', function() local p = {} for i = 0, 74 do local t = i / 74 * 2 * pi * 6 p[#p + 1] = { 8 + i * 1.5 - 12 * sin(t), 24 - 17 * cos(t) } end soft(p) end)
-draw('spring', 'swirls', 'spring', function() for i = 0, 7 do round(20 + i * 12, 30, 9, 24, pi / 2, 2 * pi + 0.5) end end)
+draw('spring', 'swirls', 'coil', function() for i = 0, 7 do round(20 + i * 12, 30, 9, 24, pi / 2, 2 * pi + 0.5) end end)
 draw('tangle', 'swirls', 'thread,tangle', function() local p = {} for i = 0, 92 do local t = i / 92 * 2 * pi p[#p + 1] = { 50 + 46 * sin(3 * t + 0.4) * (0.75 + 0.25 * cos(7 * t)), 42 + 38 * sin(4 * t) * (0.8 + 0.2 * sin(5 * t)) } end soft(p) end)
 draw('endless', 'swirls', 'infinity', function() for k = 0, 1 do local p = {} for i = 0, 34 do local t = 2 * pi * i / 32 + 0.3 * k p[#p + 1] = { 60 + (52 - 7 * k) * cos(t), 30 + (48 - 12 * k) * sin(t) * cos(t) } end soft(p) end end)
 -- borders
@@ -165,7 +165,7 @@ geo('circle-flower', 'circle,flower', function() round(50, 50, 22) for k = 0, 5 
 geo('steps-drawn', 'stairs,steps', function() local p = { { 2, 92 } } for i = 0, 4 do p[#p + 1] = { 2 + i * 18, 92 - (i + 1) * 17 } p[#p + 1] = { 20 + i * 18, 92 - (i + 1) * 17 } end p[#p + 1] = { 92, 92 } p[#p + 1] = { 2, 92 } hard(p) hatch(0, 0, 92, 92, 10, inpoly(p)) end)
 geo('maze', 'maze,way', function() hard { { 40, 4 }, { 4, 4 }, { 4, 96 }, { 96, 96 }, { 96, 4 }, { 56, 4 } } hard { { 20, 20 }, { 20, 80 }, { 60, 80 } } hard { { 20, 20 }, { 64, 20 }, { 64, 36 } } hard { { 80, 20 }, { 80, 96 } } hard { { 36, 36 }, { 36, 64 }, { 64, 64 }, { 64, 50 }, { 50, 50 } } end)
 geo('scales', 'scales,pattern', function() for r = 0, 3 do for c = 0, 4 - r % 2 do round(12 + c * 22 + r % 2 * 11, 8 + r * 15, 11, 13, 0, pi) end end end)
-geo('basketweave', 'pattern,basket', function() for r = 0, 2 do for c = 0, 3 do local x, y = 4 + c * 24, 4 + r * 24 for k = 0, 3 do if (r + c) % 2 == 0 then line(x, y + 3 + k * 6, x + 21, y + 3 + k * 6) else line(x + 2 + k * 6, y, x + 2 + k * 6, y + 21) end end end end end)
+geo('basketweave', 'pattern', function() for r = 0, 2 do for c = 0, 3 do local x, y = 4 + c * 24, 4 + r * 24 for k = 0, 3 do if (r + c) % 2 == 0 then line(x, y + 3 + k * 6, x + 21, y + 3 + k * 6) else line(x + 2 + k * 6, y, x + 2 + k * 6, y + 21) end end end end end)
 geo('bubbles', 'bubbles,foam,gas @chemistry.gas', function() for _, b in ipairs { { 30, 66, 24 }, { 66, 44, 17 }, { 40, 24, 10 }, { 82, 78, 11 }, { 72, 12, 7 } } do round(b[1], b[2], b[3]) round(b[1], b[2], b[3] * 0.66, nil, pi * 1.05, 0.8) end end)
 -- music
 draw('note-single', 'music', 'musical note,note,music @music.musical_note,music.music', function() for k = 0, 1 do round(24, 82, 15 - k * 6, 10 - k * 4) end line(38, 80, 38, 8) soft { { 38, 8 }, { 48, 28 }, { 64, 32 }, { 58, 50 } } end)

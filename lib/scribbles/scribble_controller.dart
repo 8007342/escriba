@@ -32,6 +32,7 @@ import '../learning/learning.dart' as learning;
 import 'answer_judge.dart';
 import 'compose.dart';
 import 'deck.dart';
+import 'doodles.dart';
 import 'face.dart';
 import 'items.dart';
 import 'level.dart';
@@ -397,6 +398,22 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
   void _keepDeck() {
     final deck = _deck;
     if (deck != null) unawaited(s.setSetting(ScribbleKeys.deck, deck.deckJson));
+  }
+
+  static const _doodlesKey = 'scribble.doodles';
+  DoodleMemory? _doodles;
+
+  /// [spec] with the small drawings of idle hands where nothing else is or
+  /// will be ([taken]), and none of the last pages'.
+  ScribbleSpec sprinkled(ScribbleSpec spec, ScribblePage page, List<Turned> taken) {
+    final x = sentence, lib = library;
+    if (x == null || lib == null) return spec;
+    final memory = _doodles ??= DoodleMemory.parse(s.profile.settings[_doodlesKey]), before = memory.encode();
+    final out = sprinkle(spec, x, lib, page: page, taken: taken, memory: memory);
+    memory.showed(out);
+    final now = memory.encode();
+    if (now != before) scheduleMicrotask(_disposed ? () {} : () => unawaited(s.setSetting(_doodlesKey, now)));
+    return out;
   }
 
   /// The page of the scribble as it is laid out on [page]. The same paper

@@ -5,6 +5,7 @@ library;
 import 'dart:math' as math;
 import 'dart:ui';
 
+import 'mulberry.dart';
 import 'scribble_config.dart';
 
 /// A rectangle turned about its centre.
@@ -152,6 +153,76 @@ class SpecSketch extends SpecPart {
   List<Object?> toJson() => ['sketch', kind, ...place.toJson(), ink.toARGB32(), paper?.toARGB32(), seed];
 }
 
+/// What a [SpecInk] holds, relative to its middle, in painting order.
+sealed class InkItem {
+  const InkItem();
+}
+
+/// One stroke of a pen.
+class PenLine extends InkItem {
+  const PenLine(this.points, {this.width = 1, this.soft = true, this.cover = false, this.fill = false, this.ink});
+
+  final List<Offset> points;
+
+  /// Against the pen's own.
+  final double width;
+
+  /// Curved by its points, or straight from one to the next.
+  final bool soft;
+
+  /// A closed shape that hides what lies beneath, or is filled with ink.
+  final bool cover, fill;
+
+  /// Another pen than the rest.
+  final Color? ink;
+
+  PenLine to(Offset Function(Offset) f) => PenLine([for (final p in points) f(p)], width: width, soft: soft, cover: cover, fill: fill, ink: ink);
+}
+
+/// A drawing of the library that somebody holds, sits on, or lies under.
+class PenStamp extends InkItem {
+  const PenStamp(this.id, this.place, {required this.ink, this.flipX = false, this.over = false});
+
+  final String id;
+  final Turned place;
+  final Color ink;
+  final bool flipX, over;
+}
+
+/// A scene: stick figures, and the drawings they have to do with
+/// (`scenes.dart`). One part, so it stays or goes as a whole.
+class SpecInk extends SpecPart {
+  const SpecInk(super.place, this.items, {required this.ink, required this.pen, required this.scene, this.host});
+
+  final List<InkItem> items;
+  final Color ink;
+
+  /// The width of the pen.
+  final double pen;
+
+  /// The scene's id.
+  final String scene;
+
+  /// The drawing of the page it plays with: its ink lies over that one.
+  final String? host;
+
+  Iterable<PenStamp> get stamps => items.whereType();
+
+  @override
+  List<Object?> toJson() => [
+    'ink',
+    scene,
+    host,
+    ...place.toJson(),
+    ink.toARGB32(),
+    for (final s in stamps) ...[s.id, ...s.place.toJson(), s.flipX],
+    hash32([
+      for (final s in items.whereType<PenLine>())
+        for (final p in s.points) ...[(p.dx * 100).round(), (p.dy * 100).round()],
+    ]),
+  ];
+}
+
 /// A composed page.
 class ScribbleSpec {
   const ScribbleSpec({
@@ -207,6 +278,20 @@ class ScribbleSpec {
     box: box,
     rail: rail,
     parts: [for (final p in parts) if (!gone.contains(p)) p],
+    cleared: cleared,
+    ink: ink,
+    letter: letter,
+  );
+
+  /// With [more] on top: the newest ink.
+  ScribbleSpec plus(List<SpecPart> more) => ScribbleSpec(
+    sentence: sentence,
+    template: template,
+    seed: seed,
+    size: size,
+    box: box,
+    rail: rail,
+    parts: [...parts, ...more],
     cleared: cleared,
     ink: ink,
     letter: letter,

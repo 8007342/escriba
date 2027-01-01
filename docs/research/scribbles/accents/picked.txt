@@ -3,7 +3,7 @@
 # is one of two alike: shown less.
 [body]
 01.1.1 hand hand,hands,palm,five @body_health.hand
-47.1.9 hand-wave hand,hands,wave,hello,goodbye @body_health.hand
+47.1.9 hand-wave hand,hands,waving,hello,goodbye @body_health.hand
 01.2.2 foot foot,feet,toes @body_health.foot
 01.2.3 nose nose @body_health.nose
 01.2.4 smile mouth,smile,teeth,laugh @body_health.mouth
@@ -12,7 +12,6 @@
 01.2.7 bone bone,bones @biology.bone
 01.2.8 thumb-up thumb,good
 47.2.1 tooth tooth,teeth,dentist
-47.2.2 tongue tongue,mouth @body_health.mouth
 47.2.3 leg leg,legs,knee
 47.2.8 hand-point finger,point,there
 47.2.5 hands-up hands,clap @body_health.hand
@@ -26,7 +25,7 @@
 02.2.5 apple apple,fruit @food.apple
 02.2.6 bread bread,loaf,baker @food.bread
 02.2.7 rice-bowl rice,bowl,chopsticks @food.rice
-02.1.9 egg-pan omelette,pan,egg,frying @food.egg,cooking.pot
+02.1.9 egg-pan omelette,pan,egg,frying @food.egg
 03.1.1 pear pear,fruit
 03.2.2 orange orange,fruit
 03.2.3 strawberry strawberry,fruit
@@ -132,8 +131,6 @@
 42.1.5 dragonfly dragonfly
 42.1.8 peacock peacock
 42.2.9 donkey donkey
-42.2.4 grasshopper grasshopper,cicada,cricket
-36.2.9 caterpillar caterpillar
 36.1.6 web web,spider web
 36.1.7 nest nest,eggs @food.egg
 36.1.8 feather feather
@@ -145,7 +142,7 @@
 08.1.8 dolphin dolphin
 09.1.1 seahorse seahorse
 09.2.2 starfish starfish
-45.1.8 octopus-happy octopus,squid
+45.1.8 octopus-happy octopus
 09.2.4 jellyfish jellyfish
 45.1.9 lobster lobster
 45.1.5 seal seal
@@ -154,16 +151,15 @@
 31.2.3 whale whale @sea.whale
 31.1.5 seaweed seaweed
 31.1.6 sandcastle sandcastle,sand,beach @sea.sand,sea.beach
-31.1.8 oyster oyster,pearl
 24.1.7 anchor anchor,harbour @sea.harbour
 23.1.1 sailing-boat boat,sail,ship @sea.boat
 23.2.2 rowing-boat boat,oars @sea.boat
 25.1.9 paper-boat paper boat,boat @sea.boat
 27.2.9 lighthouse lighthouse,harbour
 [weather]
-11.1.1 wind-cloud wind,cloud @weather.wind
+11.1.1 wind-cloud wind,cloud @weather.wind,weather.cloud
 11.2.2 storm-cloud storm,lightning,thunder,cloud @weather.storm,sea.storm,physics.electricity
-11.2.3 rain-cloud rain,cloud @weather.rain
+11.2.3 rain-cloud rain,cloud @weather.rain,weather.cloud
 11.1.4 rainbow rainbow,colours,cloud @weather.rainbow
 11.2.5 snowflake snowflake,snow,winter,cold @weather.snow,weather.cold
 11.1.6 sun-smile sun,hot,summer @nature.sun,weather.hot
@@ -276,7 +272,6 @@
 [tools]
 19.2.1 hammer hammer
 19.1.2 saw saw
-19.2.3 screwdriver screwdriver
 19.2.6 plug plug,cable,electricity @technology.cable,physics.electricity
 44.2.9 socket socket,current
 19.1.7 bulb light bulb,light,idea @physics.light
@@ -286,7 +281,6 @@
 20.1.2 stopwatch stopwatch,watch,time,clock
 20.1.3 microphone microphone,sing,song @music.sing
 20.2.4 computer-mouse mouse (computer)
-43.2.7 compass compass,north
 43.1.8 binoculars binoculars,see @actions.see
 44.1.1 laptop laptop,computer,screen @work.computer,technology.computer,technology.screen
 44.1.2 mobile mobile,telephone,phone @work.telephone
@@ -342,7 +336,6 @@
 25.2.7 rocking-horse rocking horse
 25.1.8 puzzle puzzle
 46.1.5 yo-yo yo-yo
-50.2.3 slide slide
 [sport]
 26.2.1 ball-baseball ball,baseball @sports.ball
 26.2.2 basketball basketball,ball @sports.ball
@@ -353,7 +346,7 @@
 26.1.9 roller-skate roller skate
 [buildings]
 27.2.1 castle castle
-27.2.2 igloo igloo,ice
+27.2.2 igloo igloo
 27.1.3 windmill windmill
 27.1.4 hut hut,house @home.house
 27.2.5 city city,buildings,skyscraper @home.house,travel_places.city
@@ -418,7 +411,6 @@
 34.1.9 face-tongue silly,tongue !funny
 48.1.1 king king @countries.king
 48.1.3 firefighter firefighter
-48.1.4 farmer farmer @work.farmer
 48.1.5 doctor doctor @body_health.doctor
 48.2.6 pirate pirate !funny,excited
 48.1.7 granny grandmother,glasses
@@ -429,4 +421,3 @@
 35.2.7 virus virus @world.virus,biology.bacteria !funny,warm,excited,calm
 35.1.1 fire-helmet helmet,firefighter
 43.1.2 clapperboard film,cinema @world.film
-43.1.1 mask mask,theatre @art_books.theatre

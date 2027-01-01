@@ -19,6 +19,7 @@ import 'card/rail.dart';
 import 'card/slot_layers.dart';
 import 'card/spot.dart';
 import 'common.dart';
+import 'doodle_row.dart';
 import 'error_highlight.dart';
 import 'fluency_strip.dart';
 import 'pages.dart';
@@ -1289,6 +1290,7 @@ class _RoundEndPage extends StatelessWidget {
         onChanged: (_) => vm.anotherRound(),
       ),
       const PencilLine('or turn to another page: your progress is saved'),
+      DoodleRow('round ${view.cards} ${view.learned} ${view.words}'),
     ];
     return switch (side) {
       PageSide.left => RuledPage(children: summary),

@@ -46,7 +46,7 @@
 [swirls]
 - loops line @colors_shapes.line
 [swirls]
-- spring spring
+- spring coil
 [swirls]
 - tangle thread,tangle
 [swirls]
@@ -112,7 +112,7 @@
 [geometry]
 - scales scales,pattern
 [geometry]
-- basketweave pattern,basket
+- basketweave pattern
 [geometry]
 - bubbles bubbles,foam,gas @chemistry.gas
 [music]

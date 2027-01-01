@@ -79,9 +79,46 @@ const Map<String, Map<String, String>> _ofWord = {
   },
 };
 
+/// Answers no topic teaches as they stand → a name of a small drawing.
+/// `-`: none, though one has that name in another sense.
+const Map<String, Map<String, String>> _names = {
+  'en': {
+    'rings': '-', 'degrees': '-', 'hours': 'clock', 'gold': 'coins', 'bulbs': '-', 'waved': 'waving', 'cloud': 'cloud', 'weed': 'dandelion', 'paid': 'coins', 'bright': 'sun', 'altitude': 'mountains',
+  },
+  'es': {
+    'pera': 'pear', 'naranja': 'orange', 'ajo': 'garlic', 'aguacate': 'avocado', 'llaves': 'key', 'huesos': 'bone', 'lengua': 'tongue', 'gallina': 'hen', 'araña': 'spider', 'tigres': 'tiger', 'pies': 'foot', 'cinturón': 'belt', 'amanece': 'sunrise', 'verano': 'summer', 'Roma': 'colosseum', 'flautas': 'flute', 'panadero': 'bread', 'bombero': 'firefighter', 'zapatos': 'shoe', 'cascabel': 'bell', 'goma': 'eraser', 'imanes': 'magnet', 'risa': 'laugh', 'lombriz': 'worm', 'cebolla': 'onion', 'lechugas': 'lettuce', 'vientos': 'wind', 'agujas': 'needle', 'navaja': 'knife', 'duerme': 'sleep', 'copo': 'snowflake', 'platos': 'plate', 'tortilla': 'omelette', 'madera': 'wood', 'escalera': 'stairs', 'toalla': 'towel', 'imán': 'magnet', 'rana': 'frog', 'celular': 'mobile', 'abeja': 'bee', 'Italia': 'pisa', 'águila': 'eagle', 'volcán': 'volcano', 'carro': 'car', 'velas': 'candle', 'uvas': 'grape', 'basura': 'rubbish', 'marea': 'wave', 'olmo': 'tree',
+  },
+  'fr': {
+    'œufs': 'egg', 'kiwi': 'kiwi', 'omelette': 'omelette', 'crêpes': 'pancakes', 'dessert': 'pudding', 'pleurer': 'cry', 'pouce': 'thumb', 'oreilles': 'ear', 'hirondelle': 'swallow', 'caravane': 'caravan', 'éléphant': 'elephant', 'ceinture': 'belt', 'nuages': 'cloud', 'bateaux': 'boat', 'Rome': 'colosseum', 'chandelle': 'candle', 'boulanger': 'bread', 'pompier': 'firefighter', 'courant': 'socket', 'dors': 'sleep', 'larmes': 'tears', 'papillons': 'butterfly', 'papillon': 'butterfly', 'éclair': 'lightning', 'arroser': 'watering can', 'langue': 'tongue', 'épines': 'thorns', 'coccinelle': 'ladybird', 'oignons': 'onion', 'aiguilles': 'needle', 'bois': 'wood', 'filet': 'net', 'anneaux': 'ring', 'filante': 'shooting star', 'tube': 'test tube', 'racines': 'root', 'poussin': 'chick', 'feuilles': 'leaf', 'plante': 'plant', 'tour': 'eiffel', 'Italie': 'pisa', 'pyramides': 'pyramid', 'kangourou': 'kangaroo', 'satellites': 'satellite', 'ticket': 'ticket', 'rivières': 'river', 'yeux': 'eye', 'or': 'coins', 'pages': 'page', 'bougies': 'candle', 'Noël': 'christmas', 'crabe': 'crab', 'feu': 'fire', 'voiles': 'sail', 'goutte': 'drop', 'salades': 'salad', 'serviette': 'towel', 'boule': 'ball', 'heures': 'clock', 'samedi': 'calendar', 'jeudis': 'calendar', 'février': 'calendar', 'jours': 'calendar', 'tirelire': 'coins', 'euros': 'coins', 'gagné': 'winner', 'lune': 'moon', 'épineux': 'thorns', 'dent': 'tooth',
+  },
+  'ar': {
+    'البصلة': 'onion', 'العنب': 'grape', 'نباتا': 'plant', 'فنجان': 'cup', 'الفم': 'mouth', 'حامض': 'lemon', 'بيضا': 'egg', 'الكرسي': 'chair', 'المفتاح': 'key', 'النوم': 'sleep', 'القفل': 'lock', 'المشط': 'comb', 'العينان': 'eye', 'النهر': 'river', 'العشب': 'grass', 'الخريف': 'autumn', 'قطرة': 'drop', 'السلحفاة': 'tortoise', 'غزال': 'deer', 'ببغاء': 'parrot', 'النافذة': 'window', 'الربيع': 'spring', 'الطريق': 'road', 'الإطفاء': 'firefighter', 'الخباز': 'bread', 'حزينة': 'sad', 'مياو': 'cat', 'القفاز': 'glove', 'الرياح': 'wind', 'الرعد': 'thunder', 'الضباب': 'fog', 'نظارة': 'glasses', 'البذرة': 'seed', 'أشواكه': 'thorns', 'الصوف': 'sheep', 'الإبرة': 'needle', 'جوارب': 'sock', 'بالملعقة': 'spoon', 'الفرن': 'oven', 'فيلما': 'film', 'بخار': 'steam', 'الذهب': 'coins', 'بركان': 'volcano', 'التجربة': 'experiment', 'المرآة': 'mirror', 'جذورها': 'root', 'الفراشة': 'butterfly', 'العظام': 'bone', 'باريس': 'eiffel', 'مصر': 'pyramid', 'بيزا': 'pisa', 'إيطاليا': 'colosseum', 'الكركديه': 'hibiscus', 'كنغر': 'kangaroo', 'جواز': 'passport', 'رسالة': 'letter (mail)', 'النقود': 'money', 'قصة': 'book', 'الحلوى': 'sweets', 'فرحا': 'happy', 'الموجة': 'wave', 'الصدفة': 'shell', 'فيروسا': 'virus', 'يديك': 'hand', 'الوقت': 'clock', 'الحظ': 'luck', 'بالماء': 'water', 'يطير': 'bird', 'أرغفة': 'bread', 'ألوان': 'rainbow', 'المكتبة': 'books',
+  },
+  'ja': {
+    'パパイヤ': 'papaya', 'いちご': 'strawberry', 'フライパン': 'frying', '柿': 'persimmon', 'だんご': 'dango', 'みかん': 'orange', 'ぞう': 'elephant', 'イルカ': 'dolphin', 'にわとり': 'hen', 'かえる': 'frog', '蛙': 'frog', 'さる': 'monkey', '鷹': 'hawk', '小判': 'coins', '道': 'road', '七色': 'rainbow', '時': 'clock', '消防士': 'firefighter', '歯医者': 'dentist', '筆': 'brush', 'なみだ': 'tears', '笑う': 'laugh', '晴れ': 'sun', '梨': 'pear', 'てんとう虫': 'ladybird', 'あみ': 'needles', 'ニャー': 'cat', '玉ねぎ': 'onion', 'ハンマー': 'hammer', 'スキー': 'ski', '実験': 'experiment', 'ひよこ': 'chick', 'タツノオトシゴ': 'seahorse', 'エジプト': 'pyramid', 'イタリア': 'pisa', '夏': 'summer', 'ベル': 'bell', 'マウス': 'mouse (computer)', '衛星': 'satellite', 'ちょきん': 'coins', '金魚': 'goldfish', 'かに': 'crab', '森': 'forest', '寒さ': 'snowflake', 'ふろ': 'bath', '鯛': 'fish', '波': 'wave',
+  },
+  'he': {
+    'ענב': 'grape', 'בסל': 'basket', 'הגרב': 'sock', 'הרגל': 'foot', 'התרופה': 'medicine', 'היער': 'forest', 'יער': 'forest', 'הציפור': 'bird', 'צב': 'tortoise', 'זרועות': 'octopus', 'האף': 'nose', 'חגורה': 'belt', 'טיפה': 'drop', 'הדרך': 'road', 'מכוניות': 'car', 'הבוקר': 'sunrise', 'האופה': 'bread', 'מחברת': 'notebook', 'האהבה': 'heart', 'גרביים': 'sock', 'הדלת': 'door', 'הסערה': 'storm', 'סופה': 'storm', 'ישן': 'sleep', 'תמונות': 'photo', 'התמונות': 'photos', 'ביצים': 'eggs', 'לבכות': 'cry', 'טבעות': 'ring', 'כוכבי': 'star', 'בועות': 'bubbles', 'פריז': 'eiffel', 'איטליה': 'pisa', 'מקלות': 'chopsticks', 'הדרכון': 'passport', 'זהב': 'coins', 'הזמן': 'clock', 'זמן': 'clock', 'צוחקים': 'laugh', 'סבתא': 'grandmother', 'המפתח': 'key',
+  },
+  'ko': {
+    '수박': 'watermelon', '콩': 'beans', '고추': 'hot pepper', '냉장고': 'fridge', '계단': 'stairs', '화산': 'volcano', '바위': 'stone', '코끼리': 'elephant', '거북': 'tortoise', '호랑이': 'tiger', '우물': 'well', '닭': 'hen', '다람쥐': 'squirrel', '사공': 'oars', '소방관': 'firefighter', '눈물': 'tears', '슬픔': 'sad', '여름': 'summer', '번개': 'lightning', '읽어': 'read', '지렁이': 'worm', '봄': 'spring', '일등': 'medal', '토성': 'saturn', '배달': 'delivery', '실험': 'experiment', '파리': 'eiffel', '이탈리아': 'pisa', '이집트': 'pyramid', '마이크': 'microphone', '게': 'crab', '물': 'water', '불꽃': 'fireworks', '잘 자': 'sleep', '목요일': 'calendar',
+  },
+};
+
+/// The small drawings that show it: by the word a topic teaches, or by their
+/// English name.
+List<ScribbleArt> smallPicturesOf(ScribbleSentence s, ScribbleLibrary library) {
+  final name = s.item != null ? null : _names[s.lang]?[s.answer] ?? _names[s.lang]?[s.answer.toLowerCase()] ?? (s.lang == 'en' ? s.answer.toLowerCase() : null);
+  return [
+    for (final a in library.accents)
+      if (a.group != 'borders' && (s.item != null ? a.spoils.contains(s.item) : name != null && (a.names.contains(name) || a.id == name))) a,
+  ];
+}
+
 /// The drawings of [library] that show the answer of [s], the best first.
 List<ScribbleArt> picturesOf(ScribbleSentence s, ScribbleLibrary library) {
   if (s.task != ScribbleTask.word) return const [];
   final what = _ofItem[s.item] ?? _ofWord[s.lang]?[s.answer] ?? _ofWord[s.lang]?[s.answer.toLowerCase()];
-  return [for (final id in _shows[what] ?? const <String>[]) ?library.byId[id]];
+  final small = smallPicturesOf(s, library);
+  return [for (final id in _shows[what] ?? const <String>[]) ?library.byId[id], ...small];
 }

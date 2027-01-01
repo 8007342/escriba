@@ -948,6 +948,7 @@ class _Composer {
             if (_framing.contains(kind)) solid.add(part.place);
           case SpecSketch():
             marks.add(part);
+          case SpecInk(): // only `sprinkle` makes them, later
         }
       }
       if (b.box != null) {
