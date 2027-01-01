@@ -6,6 +6,7 @@ library;
 import 'package:flutter/widgets.dart';
 
 import '../../app/view_models.dart';
+import 'common.dart';
 import '../../notebook_ui/notebook_ui.dart';
 
 /// Pure helper computing which horizontal cell index `[0..cellCount-1]` an
@@ -45,14 +46,7 @@ class FluencyStripRow extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          OnRules(
-            child: Text(
-              strip.title,
-              style: HandStyles.small(m, color: NotebookPalette.pencil),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            ),
-          ),
+          FitLine(strip.title, style: HandStyles.small(m, color: NotebookPalette.pencil)),
           const SizedBox(height: 4),
           Row(
             children: [

@@ -5,16 +5,19 @@ import 'package:flutter/widgets.dart';
 import '../../../app/view_models.dart';
 import '../../../notebook_ui/notebook_ui.dart';
 import '../common.dart';
+import 'card_ask.dart';
 import 'card_layout.dart' show arabicReach;
 import 'card_theme.dart';
 import 'hand_fade.dart';
+import 'kind_icons.dart';
+import 'look_alikes.dart';
 import 'rail_icons.dart';
+import 'word_art.dart';
 
-/// The one place that says what to write, over a highlighter swash: the
-/// letter or word itself on a copy card, the clue on a memory card. A tap
-/// says it aloud.
+/// The one place that says what to write: the icon of the card's kind and
+/// the clue, on its marker. A tap says it aloud.
 class WriteSpot extends StatelessWidget {
-  const WriteSpot({super.key, required this.card, required this.mirrored, required this.covered, this.onSpeak, this.showNote = false});
+  const WriteSpot({super.key, required this.card, required this.mirrored, required this.covered, this.onSpeak, this.showNote = false, this.showArt = false});
 
   final PromptCardView card;
 
@@ -30,22 +33,24 @@ class WriteSpot extends StatelessWidget {
   /// A small note at the end says that it can be heard.
   final bool showNote;
 
+  /// The drawing of a meaning, when room is left: there is none elsewhere.
+  final bool showArt;
+
   @override
   Widget build(BuildContext context) {
     final t = card.target;
     final theme = CardTheme.of(card);
     final key = switch (theme) {
-      CardTheme.letter || CardTheme.word => const Key('target-glyph'),
+      CardTheme.copy => const Key('target-glyph'),
       CardTheme.reading => const Key('reading-prompt'),
       _ => const Key('recall-prompt'),
     };
     final content = SpotContent.of(card);
-    final said = content.text.isEmpty ? 'what you hear' : content.text;
     return Semantics(
       identifier: onSpeak == null ? null : _speakId,
       container: true,
       button: onSpeak != null,
-      label: covered ? 'write it from memory' : theme == CardTheme.reading ? 'read this, then write it' : 'write $said',
+      label: covered ? 'write it from memory' : [askOf(card), if (content.text.isNotEmpty) content.text].join(' '),
       hint: onSpeak == null ? null : 'hear it',
       onTap: onSpeak,
       excludeSemantics: true,
@@ -62,24 +67,26 @@ class WriteSpot extends StatelessWidget {
 
   String get _speakId => card.isDictation ? 'dictation-replay' : 'practice-speak';
 
+  /// The icon of the card's kind and its clue, on one swash of its marker.
+  /// The clue stands in the form of its kind: a bubble, a tag, a wave.
   Widget _line(BuildContext context, Size size, SpotContent content, CardTheme theme, TargetGlyphView t) {
     final m = RulesScope.of(context);
     final l = m.lineSpacing;
-    final small = HandStyles.small(m);
-    final verb = theme == CardTheme.reading ? 'read' : 'write';
-    final verbWidth = FitLine.widthOf(verb, small, TextDirection.ltr) + 14;
+    final icon = l * 1.25;
     final noteWidth = showNote ? l * 0.6 : 0.0;
-    final inner = l * 0.75;
-    final before = content.note ? inner + (content.text.isEmpty ? 0 : 6) : 0.0;
-    // Six px of swash on each side of the text, and its ragged ends.
-    final room = math.max(l, size.width - verbWidth - noteWidth - 16 - before);
+    final form = ClueFormPainter.roomFor(theme);
+    final formWidth = (form.start + form.end) * l;
+    const edge = 5.0;
+    final gap = l * 0.18;
+    // The swash with its ragged ends, less all that is not the clue.
+    final room = math.max(l * 0.8, size.width - icon - gap - noteWidth - 3 * edge - formWidth);
 
     final direction = content.native ? t.direction : TextDirection.ltr;
     var style = content.native
         ? scriptIn(t.promptFont ?? t.modelFontFamily, t.scriptCode, content.size * l)
-        : HandStyles.body(m).copyWith(fontSize: content.size * l);
+        : HandStyles.body(m).copyWith(fontSize: content.size * l * (formWidth > 0 ? 0.9 : 1));
     // Heights above and below the line, to centre what is written.
-    final reach = content.native ? arabicReach(t.glyph) : null;
+    final reach = content.native ? arabicReach(content.text) : null;
     final (:up, :down) = reach ?? (t.squareCell && content.native ? (up: 0.86, down: 0.10) : (up: 0.72, down: 0.0));
     if (reach != null) style = style.copyWith(fontSize: math.min(style.fontSize!, 1.8 * l / (up + down)));
     final tp = TextPainter(text: piecesSpan(content.text, style), textDirection: direction, maxLines: 1)..layout();
@@ -90,18 +97,27 @@ class WriteSpot extends StatelessWidget {
         ..text = piecesSpan(content.text, style)
         ..layout();
     }
-    final textWidth = content.text.isEmpty ? 0.0 : tp.width;
+    final heard = content.text.isEmpty;
+    final textWidth = heard ? math.min(room, l * 2) : tp.width;
     final baseline = tp.computeDistanceToActualBaseline(TextBaseline.alphabetic);
     tp.dispose();
 
+    // What it is taken for, beside a look-alike in sight: "≠ p".
+    final twin = theme == CardTheme.copy && !card.isWord ? falseTwinOf(t.glyph) : null;
+    final twinStyle = HandStyles.body(m, color: NotebookPalette.pencil);
+    var twinWidth = twin == null ? 0.0 : FitLine.widthOf(twin, twinStyle, TextDirection.ltr) + l * 0.85;
+    if (textWidth + twinWidth > room) twinWidth = 0;
+
     final middle = size.height / 2;
-    final swashWidth = textWidth + before + 12;
-    final whole = verbWidth + swashWidth + noteWidth + 4;
+    final swashWidth = edge + icon + gap + formWidth + textWidth + twinWidth + edge;
+    final whole = swashWidth + noteWidth + 4;
     final start = mirrored ? size.width - whole : 0.0;
-    final swash = Rect.fromLTWH(start + verbWidth, middle - 0.625 * l, swashWidth, 1.25 * l);
+    final swash = Rect.fromLTWH(start, middle - 0.68 * l, swashWidth, 1.36 * l);
+    final clue = Rect.fromLTWH(swash.left + edge + icon + gap, middle - 0.56 * l, formWidth + textWidth, 1.12 * l);
     final line = middle + (up - down) / 2 * style.fontSize!;
-    final verbBaseline = middle + 0.2 * l;
     final seed = stableSeed('spot-${t.scriptCode}-${t.glyph}');
+    final left = size.width - whole;
+    final art = showArt && left > l * 1.3 ? wordArtFor(card) : null;
     return Stack(
       clipBehavior: Clip.none,
       children: [
@@ -114,26 +130,25 @@ class WriteSpot extends StatelessWidget {
               color: theme.color.withValues(alpha: 0.7),
               fill: true,
               blendMode: BlendMode.multiply,
-              repaintKey: (seed, swash.width),
+              repaintKey: (seed, swash.width, theme),
             ),
           ),
         ),
         Positioned(
-          left: start,
-          top: verbBaseline - m.smallSize,
-          child: Baseline(baseline: m.smallSize, baselineType: TextBaseline.alphabetic, child: Text(verb, style: small, maxLines: 1)),
+          left: swash.left + edge,
+          top: middle - icon / 2,
+          width: icon,
+          height: icon,
+          child: CustomPaint(key: Key('kind-${theme.name}'), painter: KindIconPainter(theme)),
         ),
-        if (content.note)
-          Positioned(
-            left: swash.left + 6,
-            top: middle - inner / 2,
-            width: inner,
-            height: inner,
-            child: const CustomPaint(painter: NotePainter(NotebookPalette.ink)),
+        if (formWidth > 0 || heard)
+          Positioned.fromRect(
+            rect: clue,
+            child: CustomPaint(painter: ClueFormPainter(theme)),
           ),
-        if (content.text.isNotEmpty)
+        if (!heard)
           Positioned(
-            left: swash.left + 6 + before,
+            left: clue.left + form.start * l,
             top: line - baseline,
             child: HandFade(
               second: content.native && (card.hand?.second ?? false),
@@ -141,6 +156,24 @@ class WriteSpot extends StatelessWidget {
                 opacity: shown,
                 child: Text.rich(piecesSpan(content.text, style), textDirection: direction, maxLines: 1, softWrap: false),
               ),
+            ),
+          ),
+        if (twinWidth > 0)
+          Positioned(
+            left: clue.right + l * 0.35,
+            top: middle - l * 0.2,
+            width: l * 0.36,
+            height: l * 0.4,
+            child: const CustomPaint(painter: UnequalPainter(NotebookPalette.pencil)),
+          ),
+        if (twinWidth > 0)
+          Positioned(
+            left: clue.right + l * 0.8,
+            top: middle + 0.36 * twinStyle.fontSize! - m.bodySize,
+            child: Baseline(
+              baseline: m.bodySize,
+              baselineType: TextBaseline.alphabetic,
+              child: Text(twin!, key: const Key('spot-twin'), style: twinStyle, maxLines: 1, softWrap: false),
             ),
           ),
         if (showNote)
@@ -151,10 +184,18 @@ class WriteSpot extends StatelessWidget {
             height: l * 0.42,
             child: const CustomPaint(painter: NotePainter(NotebookPalette.pencil)),
           ),
-        // The slip slides in from the start of the swash, and is gone at once.
+        if (art != null)
+          Positioned(
+            left: mirrored ? 0 : whole + 6,
+            right: mirrored ? whole + 6 : 0,
+            top: l * 0.25,
+            bottom: 0,
+            child: WordArt(art, alignment: mirrored ? Alignment.centerRight : Alignment.centerLeft),
+          ),
+        // The slip slides in from the start of the clue, and is gone at once.
         if (covered)
           Positioned.fromRect(
-            rect: swash.inflate(8),
+            rect: Rect.fromLTRB(clue.left - 2, swash.top - 8, swash.right + 8, swash.bottom + 8),
             child: TweenAnimationBuilder<double>(
               key: const Key('spot-slip'),
               duration: Duration(milliseconds: reduceMotion(context) ? 0 : 160),

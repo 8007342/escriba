@@ -9,8 +9,9 @@ import '../common.dart' show BetaMark;
 import 'card_layout.dart' show CardLayout;
 import 'rail_icons.dart';
 
-/// The three quiet icons beside a writing box: check or next, the eraser,
-/// and the hint eye, which after the check compares with the model. A null
+/// The quiet icons beside a writing box: check or next, the eraser, starting
+/// again over the grey shape ([onShape]) where that is offered, and the hint
+/// eye, which after the check compares with the model. A null
 /// callback draws its icon faint.
 class CardRail extends StatelessWidget {
   const CardRail({
@@ -27,7 +28,17 @@ class CardRail extends StatelessWidget {
     this.modelShown = false,
     this.onModel,
     this.goesOn = true,
+    this.shape = false,
+    this.onShape,
+    this.columns = 1,
   });
+
+  /// Whether starting again over the shape is offered, and doing it.
+  final bool shape;
+  final VoidCallback? onShape;
+
+  /// Icons beside each other: 1 or 2.
+  final int columns;
 
   /// The tick becomes the way to the next card once it is checked.
   final bool goesOn;
@@ -56,48 +67,51 @@ class CardRail extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final rtl = Directionality.of(context) == TextDirection.rtl;
+    final check = PendingCheckArc(
+      pending: checked ? null : pending,
+      child: checked && goesOn
+          ? RailButton(id: 'practice-next', label: 'next', icon: RailIcon.arrow, rtl: rtl, color: NotebookPalette.ink, onTap: onNext)
+          : RailButton(id: 'practice-check', label: 'check', icon: RailIcon.tick, color: NotebookPalette.ink, onTap: onCheck),
+    );
+    final eraser = RailButton(id: 'ink-reset', label: 'erase', icon: RailIcon.eraser, onTap: onErase);
+    final over = RailButton(id: 'practice-clear-trace', label: 'start again over the grey shape', icon: RailIcon.shape, onTap: onShape);
+    final eye = checked
+        ? RailButton(
+            id: onModel == null ? null : 'practice-model',
+            label: 'compare with the model',
+            icon: modelShown ? RailIcon.openEye : RailIcon.closedEye,
+            selected: modelShown,
+            onTap: onModel,
+          )
+        : ListenableBuilder(
+            listenable: hint,
+            builder: (context, _) => Stack(
+              clipBehavior: Clip.none,
+              children: [
+                RailButton(
+                  id: 'practice-hint',
+                  label: 'show a hint',
+                  icon: switch (hint.icon) {
+                    HintIcon.closedEye => RailIcon.closedEye,
+                    HintIcon.openEye => RailIcon.openEye,
+                    HintIcon.pencil => RailIcon.pencil,
+                  },
+                  color: hint.icon == HintIcon.pencil ? NotebookPalette.redPen : NotebookPalette.pencil,
+                  onTap: hint.canTap || canHint ? onHint : null,
+                ),
+                if (strokesBeta && hint.strokes)
+                  const Positioned(right: -2, top: 0, child: IgnorePointer(child: BetaMark(key: Key('demo-beta'), small: true))),
+              ],
+            ),
+          );
+    // Two by two the erasers stay together, and the eye beside the tick.
+    final icons = columns == 2 ? [check, eye, eraser, if (shape) over] : [check, eraser, if (shape) over, eye];
     return SizedBox(
-      width: CardLayout.tap,
-      height: 3 * CardLayout.tap,
+      width: columns * CardLayout.tap,
+      height: (icons.length / columns).ceil() * CardLayout.tap,
       child: Column(
         children: [
-          PendingCheckArc(
-            pending: checked ? null : pending,
-            child: checked && goesOn
-                ? RailButton(id: 'practice-next', label: 'next', icon: RailIcon.arrow, rtl: rtl, color: NotebookPalette.ink, onTap: onNext)
-                : RailButton(id: 'practice-check', label: 'check', icon: RailIcon.tick, color: NotebookPalette.ink, onTap: onCheck),
-          ),
-          RailButton(id: 'ink-reset', label: 'erase', icon: RailIcon.eraser, onTap: onErase),
-          if (checked)
-            RailButton(
-              id: onModel == null ? null : 'practice-model',
-              label: 'compare with the model',
-              icon: modelShown ? RailIcon.openEye : RailIcon.closedEye,
-              selected: modelShown,
-              onTap: onModel,
-            )
-          else
-            ListenableBuilder(
-              listenable: hint,
-              builder: (context, _) => Stack(
-                clipBehavior: Clip.none,
-                children: [
-                  RailButton(
-                id: 'practice-hint',
-                label: 'show a hint',
-                icon: switch (hint.icon) {
-                  HintIcon.closedEye => RailIcon.closedEye,
-                  HintIcon.openEye => RailIcon.openEye,
-                  HintIcon.pencil => RailIcon.pencil,
-                },
-                color: hint.icon == HintIcon.pencil ? NotebookPalette.redPen : NotebookPalette.pencil,
-                onTap: hint.canTap || canHint ? onHint : null,
-              ),
-                  if (strokesBeta && hint.strokes)
-                    const Positioned(right: -2, top: 0, child: IgnorePointer(child: BetaMark(key: Key('demo-beta')))),
-                ],
-              ),
-            ),
+          for (var i = 0; i < icons.length; i += columns) Row(mainAxisSize: MainAxisSize.min, children: icons.sublist(i, i + columns)),
         ],
       ),
     );

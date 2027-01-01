@@ -20,6 +20,7 @@ import '../learning/learning.dart' as learning;
 import '../scribbles/scribble_controller.dart';
 import 'adapters.dart';
 import 'arabic_joining.dart';
+import 'ask_name.dart';
 import 'demo_loader.dart';
 import 'e2e.dart';
 import 'help_credit.dart';
@@ -467,6 +468,18 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   /// The verdict is shown; recording waits for the grace window.
   Future<void> Function()? _pendingRecord;
 
+  /// The verdict in [_pendingRecord] was asked by the clock, over writing that
+  /// was not finished.
+  bool _pendingUnfinished = false;
+
+  /// The record a pen-down in the grace dropped. If that stroke rubs ink out,
+  /// the learner answers the verdict, so it counts (`r2-card` D7).
+  Future<void> Function()? _answered;
+
+  /// The card was about to turn when the pen came down.
+  bool _turnWaits = false;
+  double? _turnPace;
+
   /// Expected time of the card's first attempt (retries reuse it).
   Duration? _firstExpected;
   bool _firstRecorded = false;
@@ -903,14 +916,18 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   }
 
   @override
-  void resetInk() {
+  void startOverShape() => resetInk(shape: true);
+
+  @override
+  void resetInk({bool shape = false}) {
     final c = _card;
     if (c == null || _busy) return;
     _cancelAutoAdvance();
     _timer?.cancel();
     _timer = null;
     _estimateSeq++;
-    _pendingRecord = null;
+    _pendingRecord = _answered = null;
+    _turnWaits = false;
     _detector.reset();
     _configureDetector(c);
     _strokeHint = null;
@@ -918,7 +935,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     _assessment = null;
     _rating = null;
     _attemptId = null;
-    hint.restart();
+    hint.restart(shape: shape);
     _target.startAttempt(presentedAt: s.clock());
     notifyListeners();
   }
@@ -932,7 +949,8 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     _audioSpeaking = false;
     hint.stop();
     _estimateSeq++;
-    _pendingRecord = null;
+    _pendingRecord = _answered = null;
+    _turnWaits = false;
     _firstExpected = null;
     _firstRecorded = false;
     _byEye = false;
@@ -1097,6 +1115,11 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
 
   void _scheduleAutoAdvance(learning.Card c, double? paceRatio) {
     _cancelAutoAdvance();
+    _turnPace = paceRatio;
+    if (_target.activeStroke != null) {
+      _turnWaits = true;
+      return;
+    }
     if (!s.autoAdvance || !_cardShown || _feedback == null || !_feedback!.legible) return;
     final state = _stateOf(c);
     final usual = autoAdvanceDelay(state: state, paceRatio: paceRatio);
@@ -1474,6 +1497,8 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         exampleWord: '',
         exampleTransliteration: '',
         exampleMeaning: meaning,
+        meaningKey: w.meanings['en'] ?? '',
+        askName: askNameOf(script),
         direction: script.direction == content.ScriptDirection.rtl ? TextDirection.rtl : TextDirection.ltr,
         modelFontFamily: style.fontFamily,
         promptFont: reads != null
@@ -1581,6 +1606,8 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         exampleWord: ex?.text ?? '',
         exampleTransliteration: ex?.translit ?? ex?.reading ?? '',
         exampleMeaning: meaning,
+        meaningKey: (ex?.meanings ?? item.meanings)['en'] ?? '',
+        askName: askNameOf(script, pack: pack),
         recallHint: latin && ex != null ? ex.text.replaceAll(RegExp(RegExp.escape(item.glyph), caseSensitive: false), '_') : '',
         direction: script.direction == content.ScriptDirection.rtl ? TextDirection.rtl : TextDirection.ltr,
         modelFontFamily: style.fontFamily,
@@ -1889,7 +1916,13 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         }
         // Ink over a recorded verdict leaves it standing: no help returns.
         if (_detector.phase != CheckPhase.recorded) hint.penDown(_penInBox());
+        if (_autoAdvanceTimer != null || _advanceAfterAudio) {
+          _cancelAutoAdvance();
+          _turnWaits = true;
+        }
+        final shown = _pendingUnfinished ? null : _pendingRecord;
         final a = _detector.penDown();
+        _answered = a is ReopenAction ? shown : null;
         unawaited(s.addGaps(c.script, _groupOf(c.assistance), _detector.takeGaps()));
         if (a != null) _handle(a);
         _reschedule();
@@ -1897,6 +1930,11 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         // Lifting the finger is what browsers count as a tap that may make
         // sound; putting it down often is not.
         s.speechScheduler.unlockFromGesture();
+        _answered = null;
+        if (_turnWaits) {
+          _turnWaits = false;
+          _scheduleAutoAdvance(c, _turnPace);
+        }
         final at = _checkClock();
         _estimateThen((est) {
           _detector.penUp(est, at: at);
@@ -1915,6 +1953,29 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
             _restHint(est);
           });
         }
+      case InkEvent.erase || InkEvent.restore:
+        s.speechScheduler.unlockFromGesture();
+        _cancelAutoAdvance();
+        _turnWaits = false;
+        final answered = _answered;
+        _answered = null;
+        if (e == InkEvent.erase && answered != null) unawaited(answered());
+        // The verdict was about other ink: it goes at once.
+        if (_detector.phase == CheckPhase.recorded) hint.penDown(null);
+        final a = _detector.clear();
+        _strokeHint = null;
+        if (a != null) _handle(a);
+        if (_target.inkStrokes.isEmpty) {
+          _estimateSeq++;
+          _detector.undo(null);
+        } else {
+          _estimateThen((est) {
+            _detector.undo(est);
+            _restHint(est);
+          });
+        }
+        _reschedule();
+        notifyListeners();
       case InkEvent.clear:
         _cancelAutoAdvance();
         final a = _detector.clear();
@@ -2368,6 +2429,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         await record();
       } else {
         _pendingRecord = record;
+        _pendingUnfinished = commit.unfinished;
         notifyListeners();
       }
     } finally {

@@ -24,6 +24,14 @@ void main() {
   const small = Size(656, 944);
 
   Future<void> shots(WidgetTester tester, Size size, String name, List<NotebookPlace> places, String Function(NotebookPlace) file, {bool left = false}) async {
+    // The system's larger, bold text: --dart-define=TEXT=1.35
+    if (const String.fromEnvironment('TEXT') case final big when big.isNotEmpty) {
+      tester.platformDispatcher
+        ..textScaleFactorTestValue = double.parse(big)
+        ..accessibilityFeaturesTestValue = const FakeAccessibilityFeatures(boldText: true);
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+    }
     ScribbleController.source = FileScribbles(only: sentenceOf('es.cooking.8'));
     final s = await testServices(grader: FakeGrader(), profile: calibratedProfile(targets: ['latn-es', 'cyrl', 'arab']));
     final vms = await pumpReal(tester, size, s);

@@ -43,6 +43,14 @@ void main() {
     bool left = false,
     Then then = Then.nothing,
   }) async {
+    // The system's larger, bold text: --dart-define=TEXT=1.35
+    if (const String.fromEnvironment('TEXT') case final big when big.isNotEmpty) {
+      tester.platformDispatcher
+        ..textScaleFactorTestValue = double.parse(big)
+        ..accessibilityFeaturesTestValue = const FakeAccessibilityFeatures(boldText: true);
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+    }
     ScribbleController.source = FileScribbles(only: sentenceOf(id));
     final voice = StubSpeechService();
     final loader = RefGlyphLoader(bundle: SpaFallbackBundle());
@@ -99,7 +107,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 250));
       expect(find.byType(PageRiffle), findsOneWidget);
     }
-    await expectLater(find.byType(EscribaApp), matchesGoldenFile('../../docs/ux/scribble-$name.png'));
+    await expectLater(find.byType(EscribaApp), matchesGoldenFile('${const String.fromEnvironment('DIR', defaultValue: '../../docs/ux')}/scribble-$name.png'));
     await closeApp(tester, s);
   }
 
