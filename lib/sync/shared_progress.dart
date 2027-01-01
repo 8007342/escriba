@@ -16,7 +16,7 @@ class Shared {
     final c = stamp.compareTo(o.stamp);
     if (c != 0) return c > 0 ? this : o;
     // The same stamp twice: a device restored from the backup of another.
-    return _text(value).compareTo(_text(o.value)) >= 0 ? this : o;
+    return stableText(value).compareTo(stableText(o.value)) >= 0 ? this : o;
   }
 
   Map<String, Object?> toJson() => {'at': stamp.toJson(), 'value': value};
@@ -138,7 +138,7 @@ class SharedProgress {
       proficiency: _unite(proficiency, o.proficiency, (a, b) => a.merge(b)),
       languages: l == null ? m : (m == null ? l : l.merge(m)),
       days: {...days, ...o.days},
-      answers: _unite(answers, o.answers, (a, b) => _text(a).compareTo(_text(b)) >= 0 ? a : b),
+      answers: _unite(answers, o.answers, (a, b) => stableText(a).compareTo(stableText(b)) >= 0 ? a : b),
     );
   }
 
@@ -177,7 +177,7 @@ Map<String, V> _unite<V>(Map<String, V> a, Map<String, V> b, V Function(V, V) bo
 }
 
 /// JSON with its keys in order, so that equal content is equal text.
-String _text(Object? v) => jsonEncode(_sorted(v));
+String stableText(Object? v) => jsonEncode(_sorted(v));
 
 Object? _sorted(Object? v) => switch (v) {
       Map() => {for (final k in v.keys.cast<String>().toList()..sort()) k: _sorted(v[k])},

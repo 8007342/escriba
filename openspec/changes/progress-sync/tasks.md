@@ -8,13 +8,13 @@
 - [ ] 2.1 Measure real item and answer sizes
 - [x] 2.2 Stamps in the records of the item states, written on every change; existing progress is stamped with its own last answer
 - [x] 2.3 The merge in plain Dart (`lib/sync`); tests with devices meeting in random order, twice, and with wrong clocks
-- [ ] 2.4 Answers without strokes, per device and day (practice days are done)
+- [x] 2.4 Practice days; answers are left for later (D2)
 - [x] 2.5 Generations and erasing
 - [x] 2.6 Two app instances sharing in tests, over real databases
 
 ## 3. iCloud (needs 1.2)
 - [ ] 3.1 The capability and the container, under the agreed name
-- [ ] 3.2 The Swift channel on `CKSyncEngine`; nothing on iOS 15 and 16
+- [ ] 3.2 The Swift channel on `CKSyncEngine`; nothing on iOS 15 and 16 (written and compiled; never yet run against iCloud)
 - [ ] 3.3 No account, changed account, full storage, reset keychain
 - [ ] 3.4 The switch in Settings; the wording of "erase everything"
 - [ ] 3.5 Put the record types into the production database

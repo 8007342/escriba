@@ -2223,6 +2223,9 @@ class SessionPlanner {
   /// already.
   void adopt(ItemState st) => _states[st.key] = st;
 
+  /// Likewise a level, practised on another device.
+  void adoptLevel(ScriptProficiency level) => _prof[level.script] = level;
+
   /// The time [item] should take this learner to write.
   Duration expectedFor(LearningItem item) => expectedTime(item, baseline, config.noveltyFactor(masteredCount(item.script)));
 

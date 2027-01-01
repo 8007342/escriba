@@ -221,6 +221,17 @@ void main() {
     expect(drawn['recent'], [{'level': 'recall'}]);
   });
 
+  test('every field of a level and of a card is known', () {
+    final level = learning.ScriptProficiency(
+      script: 'cyrl', theta: 1, attempts: 1, wordOffset: 1, selfReport: learning.SelfReport.never, silent: true,
+      placedAt: DateTime.utc(2027), placedLevel: 1, lapses: const {'1': 1}, dropped: const {1},
+    ).toJson().cast<String, Object?>();
+    expect(level.keys.toSet(), sharedLevelFields);
+    expect(sharedLevel({...level, 'ink': 1}), level);
+    final state = learning.ItemState(key: 'a', card: learning.ReviewScheduler().newCard('a', DateTime.utc(2027))).toJson();
+    expect((state['card'] as Map).keys.toSet(), {'cardId', 'state', 'step', 'stability', 'difficulty', 'due', 'lastReview'});
+  });
+
   test('the pen bench is not stamped', () async {
     final s = await benchServices(await testCatalog());
     expect((s.sharing, s.shared), (false, null));

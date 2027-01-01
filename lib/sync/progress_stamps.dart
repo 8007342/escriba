@@ -3,6 +3,7 @@ import 'dart:math';
 
 import '../storage/records.dart';
 import '../storage/repository.dart';
+import 'cloud_docs.dart';
 import 'shared_progress.dart';
 import 'stamp.dart';
 
@@ -26,6 +27,13 @@ class ProgressStamps {
   final Map<String, Stamp> items = {}, proficiency = {};
   Stamp? languages;
 
+  /// Whether the learner shares progress. Off, this device keeps to itself.
+  bool shares = true;
+  static const offPref = 'sync.off';
+
+  /// The documents (lib/sync/cloud_docs.dart) that changed here.
+  final Set<String> changed = {};
+
   String get device => clock.device;
 
   /// Reads the stamps of everything stored in [repo]; names the device on
@@ -35,6 +43,7 @@ class ProgressStamps {
     if (device is! String) await repo.putPref(devicePref, device = _newDevice());
     final g = await repo.pref(generationPref);
     final s = ProgressStamps._(StampClock(device, now: now), g == null ? Stamp.zero : Stamp.fromJson(g));
+    s.shares = await repo.pref(offPref) != true;
     for (final e in (await repo.allItemStates()).entries) {
       s.items[e.key] = _read(e.value[key]) ?? firstStamp(e.value, device);
     }
@@ -69,6 +78,7 @@ class ProgressStamps {
     final old = of[id];
     if (old == null || before == null || jsonEncode(before) != jsonEncode(json)) {
       of[id] = clock.next(replaces: old ?? Stamp.zero);
+      changed.add(identical(of, items) ? itemDoc(id) : levelDoc(id));
     }
     return {...json, key: of[id]!.toJson()};
   }
@@ -79,7 +89,10 @@ class ProgressStamps {
   Profile chosen(Profile before, Profile next) {
     final same = _list(before.knownLanguages) == _list(next.knownLanguages) &&
         _list(before.targetScripts) == _list(next.targetScripts);
-    if (!same) languages = clock.next(replaces: languages ?? Stamp.zero);
+    if (!same) {
+      languages = clock.next(replaces: languages ?? Stamp.zero);
+      changed.add(languagesDoc);
+    }
     final at = languages;
     return at == null ? next : next.copyWith(settings: {...next.settings, languagesKey: at.toJson()});
   }
@@ -93,7 +106,7 @@ class ProgressStamps {
     items.clear();
     proficiency.clear();
     languages = null;
-    return {devicePref: device, generationPref: g.toJson()};
+    return {devicePref: device, generationPref: g.toJson(), if (!shares) offPref: true};
   }
 }
 
@@ -117,6 +130,15 @@ Map<String, Object?> sharedState(Map<String, Object?> state) => {
                         if (sharedRecentFields.contains(f.key)) '${f.key}': f.value,
                     },
                 ],
+    };
+
+const sharedLevelFields = {
+  'v', 'script', 'theta', 'n', 'wordOffset', 'selfReport', 'silent', 'placedAt', 'placedLevel', 'lapses', 'dropped', //
+};
+
+Map<String, Object?> sharedLevel(Map<String, Object?> level) => {
+      for (final e in level.entries)
+        if (sharedLevelFields.contains(e.key)) e.key: e.value,
     };
 
 /// The languages as they are shared.

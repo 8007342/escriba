@@ -15,6 +15,7 @@ import '../ink/render/pen.dart' show PenSettings;
 import '../learning/learning.dart' as learning;
 import '../scribbles/model.dart' show ScribbleSentence;
 import '../storage/storage.dart';
+import '../sync/cloud_docs.dart';
 import '../sync/progress_stamps.dart';
 import '../sync/shared_progress.dart';
 import '../sync/stamp.dart';
@@ -662,6 +663,7 @@ class AppServices extends ChangeNotifier {
       _stamps?.change(_stamps!.proficiency, r.script, r.toJson(), proficiency[r.script]?.toJson());
       proficiency[r.script] = r;
     }
+    _sharedChange();
     await _putProficiency();
   }
 
@@ -899,6 +901,7 @@ class AppServices extends ChangeNotifier {
   Future<void> updateProfile(Profile next) async {
     final p = _stamps?.chosen(profile, next) ?? next;
     profile = p;
+    _sharedChange();
     if (handFontsByThemselves) _loadHandFonts();
     notifyListeners();
     await repo.saveProfile(p);
@@ -930,6 +933,7 @@ class AppServices extends ChangeNotifier {
     final json = s.toJson(), stamps = _stamps;
     final stored = stamps == null ? json : stamps.change(stamps.items, s.key, json, states[s.key]?.toJson());
     states[s.key] = s;
+    _sharedChange();
     await repo.putItemState(s.key, stored);
   }
 
@@ -937,7 +941,11 @@ class AppServices extends ChangeNotifier {
   Future<int> addAttempt(StoredAttempt a) async {
     final id = await repo.addAttempt(a);
     final day = a.createdAt.toLocal().toIso8601String().substring(0, 10);
-    if (practiceDays.add(day)) await repo.putPref(PrefKeys.practiceDays, practiceDays.toList()..sort());
+    if (practiceDays.add(day)) {
+      _stamps?.changed.add(daysDoc);
+      _sharedChange();
+      await repo.putPref(PrefKeys.practiceDays, practiceDays.toList()..sort());
+    }
     if (!await repo.hasProfile()) await repo.saveProfile(profile);
     return id;
   }
@@ -1014,7 +1022,10 @@ class AppServices extends ChangeNotifier {
   /// Erases every record and returns to first-run defaults.
   Future<void> eraseAll() async {
     final stamps = _stamps;
-    await _startAgain(stamps?.clock.next(replaces: stamps.generation));
+    // Not shared: erased here only. A new generation would erase the other
+    // devices on the day sharing is switched on.
+    await _startAgain(stamps == null || !stamps.shares ? stamps?.generation : stamps.clock.next(replaces: stamps.generation));
+    await onErased?.call();
   }
 
   Future<void> _startAgain(Stamp? generation) async {
@@ -1026,9 +1037,41 @@ class AppServices extends ChangeNotifier {
 
   // ------------------------------------------------------------ sharing
 
+  /// Something shared changed here: see [takeSharedChanges].
+  VoidCallback? onSharedChange;
+
+  /// Everything was erased here, by the learner.
+  Future<void> Function()? onErased;
+
+  /// Another device's states and levels were taken over and stored.
+  void Function(List<learning.ItemState>, List<learning.ScriptProficiency>)? onArrived;
+
+  void _sharedChange() {
+    if (_stamps?.changed.isNotEmpty ?? false) onSharedChange?.call();
+  }
+
+  /// The names of the documents that changed since the last call.
+  Set<String> takeSharedChanges() {
+    final changed = {...?_stamps?.changed};
+    _stamps?.changed.clear();
+    return changed;
+  }
+
+  bool get sharesProgress => _stamps?.shares ?? false;
+  Future<void> setSharesProgress(bool on) async {
+    final at = _stamps;
+    if (at == null) return;
+    at.shares = on;
+    notifyListeners();
+    await repo.putPref(ProgressStamps.offPref, on ? null : true);
+  }
+
   /// The progress on this device as other devices may see it. Answers are
-  /// not in it: they are sent by themselves, day by day.
-  SharedProgress? get shared {
+  /// not in it: nothing reads those of another device yet.
+  SharedProgress? get shared => sharedOnly(null);
+
+  /// Of items and levels only those whose documents are [named].
+  SharedProgress? sharedOnly(Set<String>? named) {
     final at = _stamps;
     if (at == null) return null;
     final l = at.languages;
@@ -1036,21 +1079,27 @@ class AppServices extends ChangeNotifier {
       generation: at.generation,
       items: {
         for (final e in states.entries)
-          e.key: SharedItem.of(at.items[e.key]!, sharedState(e.value.toJson())),
+          if (named == null || named.contains(itemDoc(e.key)))
+            e.key: SharedItem.of(at.items[e.key]!, sharedState(e.value.toJson())),
       },
-      proficiency: {for (final e in proficiency.entries) e.key: Shared(at.proficiency[e.key]!, e.value.toJson())},
+      proficiency: {
+        for (final e in proficiency.entries)
+          if (named == null || named.contains(levelDoc(e.key)))
+            e.key: Shared(at.proficiency[e.key]!, sharedLevel(e.value.toJson())),
+      },
       languages: l == null ? null : sharedLanguages(l, profile),
       days: {...practiceDays},
     );
   }
 
-  /// Takes over what is newer in [other]. To be called between two cards: an
-  /// open one keeps the state it began with.
+  /// Takes over what is newer in [other]. An open practice round gets it
+  /// through [onArrived], and the next answer builds on it.
   Future<void> adopt(SharedProgress other) async {
     if (_stamps == null) return;
     if (other.generation > _stamps!.generation) await _startAgain(other.generation);
+    final named = {...other.items.keys.map(itemDoc), ...other.proficiency.keys.map(levelDoc)};
     // From here to the first write nothing waits, so no change gets between.
-    final at = _stamps!, mine = shared!, all = mine.merge(other);
+    final at = _stamps!, mine = sharedOnly(named)!, all = mine.merge(other);
     final changed = <String, Map<String, Object?>>{};
     for (final e in all.items.entries) {
       final old = mine.items[e.key], now = e.value;
@@ -1060,13 +1109,13 @@ class AppServices extends ChangeNotifier {
       at.clock.see(now.state.stamp);
       changed[e.key] = {...now.value!, ProgressStamps.key: now.state.stamp.toJson()};
     }
-    var levels = false;
+    final levels = <learning.ScriptProficiency>[];
     for (final e in all.proficiency.entries) {
       if (e.value.value == null || e.value.stamp == at.proficiency[e.key]) continue;
       proficiency[e.key] = learning.ScriptProficiency.fromJson(e.value.value!);
       at.proficiency[e.key] = e.value.stamp;
       at.clock.see(e.value.stamp);
-      levels = true;
+      levels.add(proficiency[e.key]!);
     }
     final l = all.languages, chosen = l?.value;
     final languages = chosen != null && l!.stamp != at.languages;
@@ -1081,13 +1130,14 @@ class AppServices extends ChangeNotifier {
     }
     final days = all.days.length > practiceDays.length;
     practiceDays = {...all.days};
-    if (changed.isEmpty && !levels && !languages && !days) return;
+    if (changed.isEmpty && levels.isEmpty && !languages && !days) return;
     if (languages && handFontsByThemselves) _loadHandFonts();
+    onArrived?.call([for (final k in changed.keys) states[k]!], levels);
     notifyListeners();
     final p = profile;
     await Future.wait([
       if (changed.isNotEmpty) repo.putItemStates(changed),
-      if (levels) _putProficiency(),
+      if (levels.isNotEmpty) _putProficiency(),
       if (languages) repo.saveProfile(p),
       if (days) repo.putPref(PrefKeys.practiceDays, practiceDays.toList()..sort()),
     ]);

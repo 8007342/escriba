@@ -77,6 +77,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   PracticeController(this.s, {this.config = const learning.PacingConfig(), DateTime Function()? checkClock})
     : _checkClock = checkClock ?? pkg_clock.clock.now {
     s.addListener(_servicesChanged);
+    s.onArrived = _arrived;
     _signature = _sig();
     _syncTouch();
     _known.onFirstPen = _lockToPen;
@@ -396,6 +397,14 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     _target.allowTouch = s.touchWriting;
   }
 
+  /// Practised on another device: the open round goes on from there.
+  void _arrived(List<learning.ItemState> states, List<learning.ScriptProficiency> levels) {
+    final p = _planner;
+    if (p == null) return;
+    states.forEach(p.adopt);
+    levels.forEach(p.adoptLevel);
+  }
+
   void _servicesChanged() {
     _syncTouch();
     _detector
@@ -418,6 +427,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
 
   @override
   void dispose() {
+    if (s.onArrived == _arrived) s.onArrived = null;
     _timer?.cancel();
     _timer = null;
     _autoAdvanceTimer?.cancel();

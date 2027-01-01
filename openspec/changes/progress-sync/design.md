@@ -31,8 +31,8 @@ It becomes possible if those inputs are stored and the spread gets a fixed seed.
 
 ## D2. What only grows is united
 
-- **Answers**, without strokes: item, time, step, legible, time taken, expected time. Kept in one record per device and day, which only that device writes, so they cannot conflict.
-- **Practice days**: all of them.
+- **Practice days**: all of them, in one record.
+- **Answers: not in the first version.** Nothing in the app reads the answers of another device, and no progress depends on them. They are never trimmed on the device, so they can be added later, without strokes, in one record per device and day.
 
 ## D3. Proficiency, languages, settings
 
@@ -48,7 +48,7 @@ Progress has a generation. "Erase everything" starts a new one, and everything o
 ## D5. iCloud
 
 - CloudKit, private database, one zone, through `CKSyncEngine` (iOS 17). Our own method channel in Swift, as for speech.
-- One record per item, one per device and day, one per script, one for the generation. A record may hold 1 MB (checked); an item is a few kB (estimate).
+- One record per item, one per script, one for the languages, one for the practice days, one for the generation. Each says its format and its generation, for records arrive alone and in any order; the record's name is a hash, as CloudKit could read it. A record may hold 1 MB (checked); an item is a few kB (estimate).
 - Two devices saving the same record: Apple reports `serverRecordChanged` and leaves the merge to us (checked). Merge by D1 into the server's record and save again.
 - Fields go into `encryptedValues`. If the learner resets their iCloud Keychain, the zone is gone: upload again from the device.
 - The device's own database stays the truth for the app. No page ever waits for iCloud.
@@ -60,7 +60,9 @@ Progress has a generation. "Erase everything" starts a new one, and everything o
 
 - Only named fields of a state are sent (`sharedStateFields`). A test fails when a state gets a new field, until someone has looked at it.
 - The place up to which iCloud was read may be stored only after `adopt` is done; otherwise a crash between the two would lose changes.
-- Nothing in the app reads answers of other devices yet.
+- A document that arrived is sent back only if its stamp (or best beauty, or days) differs from ours, not if only its text does: two versions of the app could otherwise send one state to and fro without end.
+- With sharing off, erasing starts no new generation. It would erase the other devices on the day sharing is switched on.
+- Data deleted in the iCloud settings switches sharing off on that device; it is not put back by itself.
 
 - Fields in the production database can never be removed. Keep each document in one versioned field.
 - A newer app may write what an older one cannot read: the older one leaves such a record alone.
@@ -68,5 +70,4 @@ Progress has a generation. "Erase everything" starts a new one, and everything o
 
 ## Open
 
-- Does an open practice session take a merged state at once, or at its next start? Proposal: never for the card on the page.
-- How large are real items and a real year of answers? Measure before fixing the record layout.
+- How large are real items? Measure before the record types go into the production database.

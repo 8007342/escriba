@@ -21,19 +21,26 @@ When two devices hold different states of an item, the merge SHALL keep the whol
 - **WHEN** three devices with different states share in any order, and more than once
 - **THEN** all three end with the same states
 
-### Requirement: Answers and practice days are united
-Answers of all devices SHALL be kept once each, and the practice days SHALL be those of all devices.
+### Requirement: Practice days are united
+The practice days SHALL be those of all devices.
 
-#### Scenario: Both used on one day
-- **WHEN** the learner answers 10 cards on the iPad and 5 on the iPhone without a network
-- **THEN** after sharing both know of 15 answers
+#### Scenario: Different days
+- **WHEN** the learner practises on Monday on the iPad and on Tuesday on the iPhone
+- **THEN** after sharing both show two practice days
+
+### Requirement: An open round goes on from what arrives
+When a state arrives during a practice round, the next answer to that item SHALL build on it and SHALL NOT bring back the state the round began with.
+
+#### Scenario: Practised on the iPhone while the iPad is open
+- **WHEN** a letter of the open round on the iPad was practised on the iPhone and has arrived
+- **THEN** the next answer on the iPad counts on top of that practice
 
 ### Requirement: Handwriting stays on the device
 Strokes, ink samples and the learner's own letter shapes SHALL NOT be sent.
 
 #### Scenario: What is sent
-- **WHEN** an answer is shared
-- **THEN** its record holds no points, strokes or pictures
+- **WHEN** a state or a level is shared
+- **THEN** only the fields named for sharing are in it, and it holds no points, strokes or pictures
 
 ### Requirement: Erasing wins
 After "erase everything", progress from before it SHALL NOT come back from any device.
@@ -41,6 +48,10 @@ After "erase everything", progress from before it SHALL NOT come back from any d
 #### Scenario: An old device returns
 - **WHEN** progress is erased on the iPad and an iPhone that was off at the time shares again
 - **THEN** the erased progress is gone on both
+
+#### Scenario: Erased with sharing off
+- **WHEN** the learner switched sharing off on the iPad and erases everything there
+- **THEN** the iPhone keeps its progress, and the iPad gets it if sharing is switched on again
 
 ### Requirement: The app never waits for sharing
 Practice SHALL work the same without a network, without an iCloud account and on systems without support, and no page SHALL wait for iCloud.
