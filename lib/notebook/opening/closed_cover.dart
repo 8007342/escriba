@@ -86,6 +86,10 @@ class ClosedCoverLayout {
   /// The open notebook's cover.
   final Rect open;
 
+  /// Landscape: the open notebook's left page, which comes over on the back of
+  /// the cover.
+  Rect get leftPage => Rect.fromLTRB(open.left, cover.top, cover.left, cover.bottom);
+
   /// Top and bottom of the spiral.
   final (double, double) coils;
   final CoverArt art;

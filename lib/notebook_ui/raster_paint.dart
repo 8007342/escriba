@@ -11,7 +11,8 @@ import 'package:flutter/widgets.dart';
 /// per pen sample) or a page turns, a heavy background is re-rasterised on
 /// each frame; an image is one cheap blit. The image is rebuilt only when
 /// the size, the pixel ratio or the painter (by [CustomPainter.shouldRepaint])
-/// changes.
+/// changes. Two of these with the same (constant) painter, size and ratio have
+/// one image: the desk under the closed notebook and the app's own.
 class RasterizedPaint extends StatefulWidget {
   const RasterizedPaint({super.key, required this.painter});
 
@@ -22,6 +23,9 @@ class RasterizedPaint extends StatefulWidget {
 }
 
 class _RasterizedPaintState extends State<RasterizedPaint> {
+  /// The states that have an image now.
+  static final _all = <_RasterizedPaintState>{};
+
   ui.Image? _image;
   Size? _size;
   double? _dpr;
@@ -32,6 +36,7 @@ class _RasterizedPaintState extends State<RasterizedPaint> {
 
   @override
   void dispose() {
+    _all.remove(this);
     _image?.dispose();
     super.dispose();
   }
@@ -46,6 +51,24 @@ class _RasterizedPaintState extends State<RasterizedPaint> {
         (!identical(p, widget.painter) &&
             (p.runtimeType != widget.painter.runtimeType || widget.painter.shouldRepaint(p)));
     if (!stale) return _image;
+    final image = _shared(size, dpr) ?? _rasterise(size, dpr);
+    _image?.dispose();
+    _image = image;
+    _size = size;
+    _dpr = dpr;
+    _painter = widget.painter;
+    _all.add(this);
+    return image;
+  }
+
+  ui.Image? _shared(Size size, double dpr) {
+    for (final o in _all) {
+      if (!identical(o, this) && identical(o._painter, widget.painter) && o._size == size && o._dpr == dpr) return o._image!.clone();
+    }
+    return null;
+  }
+
+  ui.Image _rasterise(Size size, double dpr) {
     final w = (size.width * dpr).ceil();
     final h = (size.height * dpr).ceil();
     final recorder = ui.PictureRecorder();
@@ -54,11 +77,6 @@ class _RasterizedPaintState extends State<RasterizedPaint> {
     final picture = recorder.endRecording();
     final image = picture.toImageSync(w, h);
     picture.dispose();
-    _image?.dispose();
-    _image = image;
-    _size = size;
-    _dpr = dpr;
-    _painter = widget.painter;
     rasterisations++;
     return image;
   }
