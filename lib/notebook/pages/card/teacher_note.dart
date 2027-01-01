@@ -58,7 +58,7 @@ class SentenceOnRules extends StatelessWidget {
         }
 
         TextSpan? best;
-        final sizes = [m.bodySize, (m.bodySize + m.smallSize) / 2, m.smallSize, m.smallSize * 0.88, m.smallSize * 0.78];
+        final sizes = [m.bodySize, (m.bodySize + m.smallSize) / 2, m.smallSize, m.smallSize * 0.88, m.smallSize * 0.78, m.smallSize * 0.7];
         for (final size in sizes) {
           // The praise goes before the size of the words, as long as they stay
           // easy to read.

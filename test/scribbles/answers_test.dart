@@ -7,6 +7,7 @@ import 'package:escriba/learning/learning.dart' as learning;
 import 'package:escriba/notebook/pages/quick/scribbles_from.dart';
 import 'package:escriba/notebook_ui/notebook_ui.dart';
 import 'package:escriba/scribbles/model.dart';
+import 'package:escriba/scribbles/reading.dart';
 import 'package:escriba/scribbles/scribble_controller.dart';
 import 'package:escriba/scribbles/spoken_place.dart';
 import 'package:escriba/storage/storage.dart';
@@ -62,7 +63,7 @@ void main() {
   double theta() => s.proficiency['latn-es']!.theta + s.proficiency['latn-es']!.wordOffset;
 
   testWidgets('right answers raise the estimate of the Mix, a miss lowers it', (tester) async {
-    await open(tester, only: sentenceOf('es.home.5'), settings: {ScribbleKeys.from: 'word'});
+    await open(tester, only: sentenceOf('es.home.5'), strong: true);
     final before = theta();
     await answer(tester, right: false);
     final low = theta();
@@ -74,6 +75,65 @@ void main() {
     await tester.pump();
     await answer(tester);
     expect(theta(), greaterThan(low));
+    await closeApp(tester, s);
+  });
+
+  testWidgets('ugly but readable: right, said kindly, and the same score', (tester) async {
+    Future<(String, double, Map<String, Object?>)> once({required bool ugly}) async {
+      await open(tester, only: sentenceOf('es.home.5'), strong: true);
+      grader.canBeRead = ugly;
+      await answer(tester, right: !ugly);
+      expect(c.phase, ScribblePhase.right);
+      expect(c.feedback!.legible, isTrue);
+      expect(c.reward, isNotNull);
+      final a = (await s.repo.attempts()).single;
+      final got = (c.feedback!.hints.firstOrNull?.text ?? '', theta(), a.toJson());
+      await closeApp(tester, s);
+      return got;
+    }
+
+    final (said, score, kept) = await once(ugly: true);
+    final (_, fine, clean) = await once(ugly: false);
+    expect(uglyLines, contains(said));
+    expect(score, fine);
+    expect(kept['legible'], clean['legible']);
+    expect(kept['rating'], clean['rating']);
+    expect('$kept', contains('ugly'));
+    expect('$clean', isNot(contains('ugly')));
+  });
+
+  testWidgets('what cannot be read does not pass', (tester) async {
+    await open(tester, only: sentenceOf('es.home.5'), strong: true);
+    await answer(tester, right: false);
+    expect(c.phase, ScribblePhase.wrong);
+    await closeApp(tester, s);
+  });
+
+  test('ugly in many words, short and without blame', () {
+    expect(uglyLines.toSet().length, greaterThanOrEqualTo(8));
+    for (final l in uglyLines) {
+      expect(l.length, lessThanOrEqualTo(60));
+      expect(l, isNot(contains('\u2014')));
+    }
+    expect({for (var i = 0; i < 200; i++) uglyFeedback(i).hints.single.text}, uglyLines.toSet());
+  });
+
+  testWidgets('a word asked ahead of the estimate only raises it', (tester) async {
+    await open(tester, only: sentenceOf('es.home.5'), settings: {ScribbleKeys.from: 'word'});
+    final before = theta();
+    await answer(tester, right: false);
+    expect(theta(), before);
+    c.next();
+    await tester.pump();
+    // With its model: still nothing.
+    await tester.tap(find.byKey(const Key('practice-hint')));
+    await tester.pump(const Duration(seconds: 4));
+    await answer(tester);
+    expect(theta(), before);
+    c.next();
+    await tester.pump();
+    await answer(tester);
+    expect(theta(), greaterThan(before));
     await closeApp(tester, s);
   });
 

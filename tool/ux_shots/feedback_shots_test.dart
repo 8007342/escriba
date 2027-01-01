@@ -181,52 +181,57 @@ void main() {
   shot('han-green', 'hans', '学', all: (i, b) => without(i, 7), thenRight: true);
 
   // On the page of Scribbles, with what was seen given.
-  for (final red in [true, false]) {
-    for (final MapEntry(key: screen, value: size) in screens.entries) {
-      if (extra == null && screen == 'tablet-portrait') continue;
-      testWidgets('$screen scribble ${red ? 'red' : 'yellow'}', (tester) async {
-        ScribbleController.source = FileScribbles(only: sentenceOf('es.cooking.8'));
-        final s = await testServices(
-          grader: FakeGrader(
-            legible: !red,
-            feedbackKeys: [if (red) FeedbackKeys.shape],
-            highlight: red
-                ? (s) => InkHighlight(
-                    model: [
-                      for (final l in s) [for (final p in l.points) P2(p.x + 8, p.y - 6)],
-                    ],
-                  )
-                : null,
-            detail: red
-                ? null
-                : (s) {
-                    final b = Bounds.of([
-                      for (final l in s)
-                        for (final p in l.points) P2(p.x, p.y),
-                    ])!;
-                    final up = 0.4 * b.width;
-                    return AssessmentDetail(home: Bounds(b.minX, b.minY - up, b.maxX, b.maxY - up), footY: b.maxY - up);
-                  },
-          ),
-          profile: calibratedProfile(targets: ['latn-es']).copyWith(
-            settings: {
-              ScribbleKeys.deck: {'seed': 1},
-            },
-          ),
-        );
-        final vms = await pumpReal(tester, size, s), c = scribblesOf(vms);
-        await tester.pump(const Duration(milliseconds: 100));
-        await toScribble(tester);
-        await writeInBox(tester, c, at: .3);
-        await writeInBox(tester, c, at: .55);
-        await check(tester);
-        await tester.pump(const Duration(milliseconds: 1500));
-        await expectLater(
-          find.byType(EscribaApp),
-          matchesGoldenFile('${extra ?? '../../docs/ux'}/note-$screen-scribble-${red ? 'red' : 'yellow'}.png'),
-        );
-        await closeApp(tester, s);
-      });
+  // --dart-define=PAGES=track:id,track:id looks at other pages.
+  const pages = String.fromEnvironment('PAGES', defaultValue: 'latn-es:es.cooking.8');
+  for (final [track, id] in [for (final p in pages.split(',')) p.split(':')])
+    for (final red in [true, false]) {
+      for (final MapEntry(key: screen, value: size) in screens.entries) {
+        if (extra == null && screen == 'tablet-portrait') continue;
+        testWidgets('$screen scribble ${pages.contains(',') ? '$id ' : ''}${red ? 'red' : 'yellow'}', (tester) async {
+          ScribbleController.source = FileScribbles(only: sentenceOf(id));
+          final s = await testServices(
+            grader: FakeGrader(
+              legible: !red,
+              feedbackKeys: [if (red) FeedbackKeys.shape],
+              highlight: red
+                  ? (s) => InkHighlight(
+                      model: [
+                        for (final l in s) [for (final p in l.points) P2(p.x + 8, p.y - 6)],
+                      ],
+                    )
+                  : null,
+              detail: red
+                  ? null
+                  : (s) {
+                      final b = Bounds.of([
+                        for (final l in s)
+                          for (final p in l.points) P2(p.x, p.y),
+                      ])!;
+                      final up = 0.4 * b.width;
+                      return AssessmentDetail(home: Bounds(b.minX, b.minY - up, b.maxX, b.maxY - up), footY: b.maxY - up);
+                    },
+            ),
+            profile: calibratedProfile(targets: [track]).copyWith(
+              settings: {
+                ScribbleKeys.deck: {'seed': 1},
+              },
+            ),
+          );
+          final vms = await pumpReal(tester, size, s), c = scribblesOf(vms);
+          await tester.pump(const Duration(milliseconds: 100));
+          await toScribble(tester);
+          await writeInBox(tester, c, at: .3);
+          await writeInBox(tester, c, at: pages.contains(',') ? .97 : .55);
+          await check(tester);
+          await tester.pump(const Duration(milliseconds: 1500));
+          await expectLater(
+            find.byType(EscribaApp),
+            matchesGoldenFile(
+              '${extra ?? '../../docs/ux'}/note-$screen-scribble-${pages.contains(',') ? '$id-' : ''}${red ? 'red' : 'yellow'}.png',
+            ),
+          );
+          await closeApp(tester, s);
+        });
+      }
     }
-  }
 }

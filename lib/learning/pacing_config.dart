@@ -75,6 +75,11 @@ class PacingConfig {
     this.wordShareProficient = 0.5,
     this.wordShareCruising = 0.5,
     this.wordShareMeeting = 0.25,
+    this.letterInWordShare = 0.5,
+    this.shownWordsUnder = 4,
+    this.shownWordEvery = 6,
+    this.shownWordMaxLetters = 5,
+    this.wordOrderNudge = 1,
     this.probeMaxCardsAdult = 8,
     this.probeMaxCardsChild = 5,
     this.probePassScore = 0.7,
@@ -327,6 +332,21 @@ class PacingConfig {
 
   /// The most words an adult gets while the script has letters left to meet.
   final double wordShareMeeting;
+
+  /// An adult's met letter is asked inside a word, another one each time,
+  /// while words are less than this share of the cards (0: always alone).
+  final double letterInWordShare;
+
+  /// While fewer new words than this can be written, one card in
+  /// [shownWordEvery] may be a word of at most [shownWordMaxLetters] letters,
+  /// one of them not known yet, with the model in sight (0: never).
+  final int shownWordsUnder;
+  final int shownWordEvery;
+  final int shownWordMaxLetters;
+
+  /// How far, in letters of length, a session moves new words from their
+  /// place in the list.
+  final double wordOrderNudge;
 
   // --- Placement probe ------------------------------------------------------
   final int probeMaxCardsAdult;

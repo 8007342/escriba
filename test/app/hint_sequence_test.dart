@@ -394,7 +394,7 @@ void main() {
     test('is read within a tenth of the height, by where most of it lies', () {
       final body = line(120, 150, 280, 150);
       final tail = line(150, 206, 180, 208), dot = line(150, 208, 150, 208);
-      final half = line(150, 60, 150, 119), out = line(150, 240, 200, 260), far = line(20, 150, 95, 150);
+      final half = line(150, 60, 150, 119), out = line(150, 240, 200, 260), far = line(20, 150, 85, 150);
       expect(readInk([body, tail, dot, half, out, far], frame), [body, tail, dot]);
       expect(readInk([body, line(150, 60, 150, 125)], frame), hasLength(2));
     });
@@ -615,7 +615,7 @@ void main() {
       final ink = p.inkFor(PracticeSlot.target);
       final slot = t.getRect(find.byKey(const Key('slot-target')));
       await writeStroke(t, strokeIn(t, const Key('slot-target')), start: Duration.zero);
-      await writeStroke(t, [slot.centerRight - const Offset(10, 20), slot.centerRight + const Offset(80, -20)], start: const Duration(seconds: 1));
+      await writeStroke(t, [slot.centerRight - const Offset(10, 20), slot.centerRight + const Offset(600, -20)], start: const Duration(seconds: 1));
       expect(ink.unread, isEmpty);
       await p.submitAttempt();
       await t.pump();

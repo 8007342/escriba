@@ -15,6 +15,7 @@ import '../../ink/model.dart';
 import '../../ink/render/brushes.dart';
 import '../../notebook_ui/notebook_ui.dart';
 import '../compose.dart';
+import '../doodles.dart';
 import '../face.dart';
 import '../library.dart';
 import '../model.dart';
@@ -54,15 +55,16 @@ class WrittenScribble {
 /// Where everything on the card goes.
 class PostcardLayout {
   factory PostcardLayout(WrittenScribble w, ScribbleLibrary library) {
-    final spec = compose(
+    const page = ScribblePage(Size(width, height - foot), margin: margin);
+    final bare = compose(
       w.sentence,
       library,
-      const ScribblePage(Size(width, height - foot), margin: margin),
+      page,
       w.seed,
       face: ScribbleFace.of(w.sentence.lang, family: w.font),
       template: w.template,
     );
-    return PostcardLayout._(w, spec);
+    return PostcardLayout._(w, sprinkle(bare, w.sentence, library, page: page));
   }
 
   PostcardLayout._(this.written, this.spec);

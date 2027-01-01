@@ -13,11 +13,13 @@ import '../content/explain.dart';
 import '../grading/grading.dart';
 import '../ink/render/pen.dart' show PenSettings;
 import '../learning/learning.dart' as learning;
+import '../scribbles/model.dart' show ScribbleSentence;
 import '../storage/storage.dart';
 import 'adapters.dart';
 import 'platform/pwa_install.dart';
 import 'script_info.dart';
 import 'section.dart' show PracticeLeaf;
+import 'sentence_words.dart';
 import 'writing_size.dart';
 
 /// Grades one attempt (signature of `HandwritingGrader.grade`, so tests can
@@ -32,6 +34,7 @@ typedef GradeFn = Future<Assessment> Function({
   String? styleKey,
   StyleProfile? profile,
   RefGlyph? reference,
+  bool forReading,
 });
 
 /// Grades a written word (signature of `WordGrader.grade`).
@@ -43,6 +46,7 @@ typedef GradeWordFn = Future<Assessment> Function({
   String? styleKey,
   String? script,
   String? track,
+  bool forReading,
 });
 
 /// Estimates whether an attempt is complete after a pen-up (signature of
@@ -187,6 +191,7 @@ class AppServices extends ChangeNotifier {
           styleKey,
           profile,
           reference,
+          forReading = false,
         }) => grader.grade(
           strokes: strokes,
           frame: frame,
@@ -201,6 +206,7 @@ class AppServices extends ChangeNotifier {
           guidedCalligraphy: !(styleKey?.contains('cursive') ?? false),
           scriptId: profile?.script,
           otherHands: otherHandsOf(styleKey, glyph, frame.unit),
+          forReading: forReading,
         );
     final loader = RefGlyphLoader();
     this.refs = refs ?? loader.find;
@@ -538,12 +544,33 @@ class AppServices extends ChangeNotifier {
         itemsFor(scriptId),
         interests: profile.interests,
         knownLanguages: understood,
+        explained: _sentenceWords[scriptId] ?? const [],
       );
       for (final w in l) {
         _wordById[w.item.id] = w;
       }
       return l;
     });
+  }
+
+  /// The Scribbles sentences of a language (null: not there). Set at startup.
+  Future<List<ScribbleSentence>?> Function(String lang)? sentencesOf;
+  final Map<String, List<SentenceWord>> _sentenceWords = {};
+
+  /// Languages whose sentences give the regular cards no words: an Arabic
+  /// word's reading there carries the endings of its place in the sentence.
+  static const _noSentenceWords = {'ar'};
+
+  /// Takes in the words the Scribbles sentences of [track] explain. Whether
+  /// [wordsFor] has more than before.
+  Future<bool> loadSentenceWords(String track) async {
+    final load = sentencesOf, lang = catalog.track(track)?.language?.tag;
+    if (load == null || lang == null || _noSentenceWords.contains(lang) || _sentenceWords.containsKey(track)) return false;
+    final sentences = await load(lang);
+    if (sentences == null || _sentenceWords.containsKey(track)) return false;
+    _sentenceWords[track] = wordsOfSentences(sentences, needsSound: !catalog.track(track)!.isLatin);
+    _words.remove(track);
+    return true;
   }
 
   /// The word with planner item id [id] (null: not a word).

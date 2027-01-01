@@ -34,6 +34,7 @@ class _WrittenIn extends FakeGrader {
     String? styleKey,
     StyleProfile? profile,
     RefGlyph? reference,
+    bool forReading = false,
   }) async {
     final a = await super.grade(strokes: strokes, frame: frame, glyph: glyph, style: style, styleKey: styleKey);
     return styleKey == hand ? a : a.copyWith(otherHand: hand);
@@ -207,6 +208,7 @@ class _NearMiss extends FakeGrader {
     String? styleKey,
     StyleProfile? profile,
     RefGlyph? reference,
+    bool forReading = false,
   }) async => const Assessment(
     legible: false,
     scores: Stage0Scores(shape: 0.65, proportion: 1, position: 1, coverage: 0.7, extraInk: 0.1, iou: 0, match: 0.65),

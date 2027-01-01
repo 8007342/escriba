@@ -148,6 +148,7 @@ class GradingPipeline {
     StyleProfile style,
     PreferenceModel? preference,
   ) {
+    final measures = <String, Object>{...s0.measures, 'distance': verdict.distance, 'copies': s0.scores.match, 'nearest': ?verdict.looksLike};
     if (!verdict.right && !copiesModel(s0)) {
       final keys = [
         if (verdict.looksLike != null) FeedbackKeys.confusable,
@@ -163,6 +164,7 @@ class GradingPipeline {
         highlight: s0.highlight,
         judge: 'elastic',
         detail: s0.detail.copyWith(look: verdict.nearer),
+        measures: measures,
       );
     }
     final nearer = verdict.right ? verdict.looksLike : null;
@@ -203,6 +205,7 @@ class GradingPipeline {
       judge: 'elastic',
       detail: s0.detail.copyWith(lean: ownShape ? null : _lean(quality, strokes, frame, form)),
       ownShape: ownShape,
+      measures: measures,
     );
   }
 }

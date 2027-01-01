@@ -17,6 +17,7 @@ import '../storage/records.dart' as storage;
 import 'arabic_joining.dart';
 import 'familiar_words.dart';
 import 'script_info.dart';
+import 'sentence_words.dart';
 
 // ------------------------------------------------------------ content → learning
 
@@ -77,6 +78,11 @@ List<learning.LearningItem> learningItemsFor(
   final packOrder = script?.packIds ?? const <String>[];
   final out = <learning.LearningItem>[];
   final items = catalog.itemsForScript(scriptId);
+  final jamo = {
+    if (scriptId == 'hang')
+      for (final it in items)
+        if (it.glyph.runes.length == 1 && decomposeHangulSyllable(it.glyph.runes.single) == null) it.glyph: it.stateId ?? it.id,
+  };
   for (var i = 0; i < items.length; i++) {
     final it = items[i];
     String? variantOf;
@@ -105,6 +111,7 @@ List<learning.LearningItem> learningItemsFor(
             : _packIndex(packOrder, it) * 10000 + it.order + (unfamiliar ? 1000 : 0),
         teachingGroup: unfamiliar && group != null ? '$group.unfamiliar' : group,
         unfamiliar: unfamiliar,
+        madeOf: jamo.isEmpty || it.glyph.runes.length != 1 ? const [] : _blockOf(it.glyph.runes.single, jamo),
         variantOf: variantOf,
         lookalike: switch (it.anchors.relation) {
           'true_friend' => learning.Lookalike.trueFriend,
@@ -228,6 +235,13 @@ List<String>? decomposeHangulSyllable(int rune) {
   return [_hangulLead[l], _hangulVowel[v], ..._hangulTail[t]];
 }
 
+/// The state keys of the jamo of a Hangul block ([jamo]: by letter); empty for
+/// anything else, or when one is not taught.
+List<String> _blockOf(int rune, Map<String, String> jamo) {
+  final parts = decomposeHangulSyllable(rune) ?? const <String>[];
+  return parts.every(jamo.containsKey) ? [for (final j in parts) jamo[j]!] : const [];
+}
+
 /// Language keys of a target script in the domains pack: spellings key,
 /// short-words key and the field holding the text there.
 ({String spelling, String short, List<String> shortText})? _wordKeys(String scriptId, String? tag) => switch (scriptId) {
@@ -322,12 +336,15 @@ const worldWords = 'world';
 /// letters' example words; only words made entirely of the script's letters
 /// (2–7 characters/syllables), shortest first. Ids are `word.<script>.<text>`.
 /// A Latin track writes the topic words as its own language spells them.
+/// [explained]: words the Scribbles sentences explain, after the others of
+/// their length, and only those that mean something new.
 List<WordEntry> wordEntriesFor(
   Catalog catalog,
   String scriptId,
   List<learning.LearningItem> letters, {
   List<String> interests = const [],
   List<String> knownLanguages = const ['en', 'fr', 'es'],
+  List<SentenceWord> explained = const [],
 }) {
   final keyOf = <String, String>{};
   // A Chinese item names both its forms; a track teaches one of them.
@@ -477,6 +494,17 @@ List<WordEntry> wordEntriesFor(
     for (final e in it?.examplesFor(iso) ?? const <Example>[]) {
       add(e.text, e.translit ?? e.reading, e.meanings, bonus: 8000, ttsText: e.speakText, cognateOf: e.cognateOf);
     }
+  }
+  // Two words for one meaning could not be told apart on a card.
+  final by = own == 'en' ? 'es' : 'en';
+  final meant = {for (final w in out) ?w.meanings[by]?.toLowerCase()};
+  for (final w in explained) {
+    final m = w.meanings[by]?.toLowerCase();
+    if (m != null && !meant.add(m)) continue;
+    add(latin == null ? w.text : latinWord(w.text, latin), w.sound, w.meanings,
+        bonus: w.topics.any(interests.contains) ? 5000 : 9000,
+        domainId: w.topics.firstOrNull,
+        knownForms: [for (final l in knownLanguages) if (l != own) ?w.meanings[l]]);
   }
   out.sort((a, b) => a.item.order.compareTo(b.item.order));
   return out;

@@ -525,10 +525,12 @@ class _Composer {
     var (pl, pt, pr, pb) = _padding(row.frame);
     if (face.rtl) (pl, pr) = (pr, pl);
     _patched = _solid(row.frame);
-    final least = plain ? 0.026 : ScribbleConfig.leastText;
+    // Before the text gets small, the box gets narrower.
+    final tiny = plain && _yield;
+    final least = tiny ? 0.026 : ScribbleConfig.leastText;
     final size = (row.of.size * k).clamp(least, ScribbleConfig.mostText) * W * face.scale;
     // Smaller than the smallest: the same try again would not fit either.
-    if (!plain && row.of.size * k < least * 0.92) return null;
+    if (!tiny && row.of.size * k < least * 0.92) return null;
     final pad = W * 1.0;
     final signs = row.of.list != null && row.lines.length > 1;
     final indent = signs ? size * 1.15 : 0.0;
@@ -948,6 +950,7 @@ class _Composer {
             if (_framing.contains(kind)) solid.add(part.place);
           case SpecSketch():
             marks.add(part);
+          case SpecInk(): // only `sprinkle` makes them, later
         }
       }
       if (b.box != null) {

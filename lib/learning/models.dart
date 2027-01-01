@@ -13,6 +13,7 @@ class LearningItem {
     this.sharedId,
     this.variantOf,
     this.components = const [],
+    this.madeOf = const [],
     this.text,
     this.joinedForms = const {},
     this.lookalike = Lookalike.none,
@@ -49,6 +50,10 @@ class LearningItem {
   /// writing order (empty for glyph items). A word is offered only when
   /// every one of them is acquired.
   final List<String> components;
+
+  /// Glyph items built from others (the Korean block 나): their state keys.
+  /// Who knows those can write it, though it is a card of its own.
+  final List<String> madeOf;
 
   /// Word items: the text the learner writes.
   final String? text;

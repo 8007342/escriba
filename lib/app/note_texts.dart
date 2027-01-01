@@ -65,7 +65,7 @@ const noteTexts = <String, String>{
   'strokeDirection.letter': 'A stroke of {letter} runs backwards. Start at the dot.',
   'strokeOrder': 'The marked stroke should be number {want}.',
   'strokeOrder.letter': 'In {letter}, the marked stroke is number {want}.',
-  'different': 'This does not look right yet. Compare it with the green model.',
+  'different': 'This is not right yet. Compare it with the green model.',
   'closeTo': 'It is close to {other}. Keep the two apart.',
   'larger': 'Write it larger. Fill the lines.',
   'larger.box': 'Write it larger. Fill the box.',

@@ -54,6 +54,9 @@ class FakeGrader {
     this.detail,
   });
 
+  /// Whether what is not [legible] can be read, when that is asked.
+  bool canBeRead = false;
+
   /// Who gave the verdict ([Assessment.eye]: only the eye can compare it).
   String? judge;
 
@@ -104,6 +107,7 @@ class FakeGrader {
     String? styleKey,
     StyleProfile? profile,
     RefGlyph? reference,
+    bool forReading = false,
   }) async {
     calls++;
     lastGlyph = glyph;
@@ -111,6 +115,7 @@ class FakeGrader {
     const s = Stage0Scores(shape: .9, proportion: .9, position: .9, coverage: .9, extraInk: 0, iou: .8, match: .9);
     return Assessment(
       legible: legible,
+      readable: legible || forReading && canBeRead,
       judge: judge,
       scores: legible ? s : const Stage0Scores(shape: 0, proportion: 0, position: 0, coverage: 0, extraInk: 0),
       feedbackKeys: feedbackKeys,
@@ -169,8 +174,8 @@ Future<AppServices> testServices({
     repo: r,
     persistent: persistent,
     grade: g.grade,
-    gradeWord: ({required strokes, required frame, required word, required style, styleKey, script, track}) =>
-        g.grade(strokes: strokes, frame: frame, glyph: word, style: style, styleKey: styleKey),
+    gradeWord: ({required strokes, required frame, required word, required style, styleKey, script, track, forReading = false}) =>
+        g.grade(strokes: strokes, frame: frame, glyph: word, style: style, styleKey: styleKey, forReading: forReading),
     estimate: g.estimate,
     estimateWord: ({required strokes, required frame, required word, required style, styleKey, script, track}) =>
         g.estimate(strokes: strokes, frame: frame, glyph: word, style: style, styleKey: styleKey, script: script),

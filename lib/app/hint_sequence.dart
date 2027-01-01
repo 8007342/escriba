@@ -197,6 +197,16 @@ class HintSequence extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Shows the glimpse now, for who keeps the waits themselves
+  /// (`scribbles/hint_flow.dart`). Nothing when there is more on the page
+  /// already, or with reduced motion.
+  void glimpse() {
+    if (_inputs == null || _finished || reduceMotion || _step != HintStep.blank) return;
+    _endRest();
+    _enter(HintStep.flash);
+    notifyListeners();
+  }
+
   /// The pen comes down at [at], as fractions of the box (0,0 its top left;
   /// null: the box is not laid out).
   void penDown(Offset? at) {

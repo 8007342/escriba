@@ -1,16 +1,16 @@
 /// The pencil notes that help to read a scribble (`nf-scribbles` D10,
 /// `r2-scribbles` D6): words with their meaning, a mistake struck out beside
-/// the right spelling, and with lots of hints a related sentence, the reading
+/// the right spelling, and with full hints a related sentence, the reading
 /// and what it all means. None of them shows what stands in the gap. Where
 /// they lie is up to `notes_layout.dart`.
 library;
 
 import 'package:flutter/foundation.dart' show immutable;
 
+import 'hint_flow.dart' show ScribbleHints;
 import 'misspell.dart';
 import 'model.dart';
 import 'mulberry.dart';
-import 'scribble_controller.dart' show ScribbleHints;
 
 enum NoteKind { word, mistake, related, reading, gloss }
 
@@ -49,7 +49,12 @@ String? noteLanguage(String lang, List<String> understood) {
 /// mistakes: the same page has the same ones.
 List<ScribbleNote> notesFor(ScribbleSentence s, ScribbleHints level, List<String> understood, {int seed = 0}) {
   if (level == ScribbleHints.off) return const [];
-  final lots = level == ScribbleHints.lots;
+  final (:low, :more) = notesOf(s, understood, seed: seed);
+  return [...low, if (level == ScribbleHints.full) ...more];
+}
+
+/// The Low notes for [s], and what Full adds to them.
+({List<ScribbleNote> low, List<ScribbleNote> more}) notesOf(ScribbleSentence s, List<String> understood, {int seed = 0}) {
   final lang = noteLanguage(s.lang, understood);
   final r = Mulberry32.stream(seed, 'notes');
   final gap = _Gap(s);
@@ -70,7 +75,7 @@ List<ScribbleNote> notesFor(ScribbleSentence s, ScribbleHints level, List<String
 
   final mistakes = <Glossed, ScribbleNote>{};
   for (final w in r.shuffled(words)) {
-    if (mistakes.length >= (lots ? 2 : 1)) break;
+    if (mistakes.length >= 2) break;
     if (mistaken(w) case final n?) mistakes[w] = n;
   }
   final plain = [
@@ -78,18 +83,18 @@ List<ScribbleNote> notesFor(ScribbleSentence s, ScribbleHints level, List<String
       if (!mistakes.containsKey(w))
         if (meaning(w) case final m?) ScribbleNote(NoteKind.word, w.text, meaning: m),
   ];
-  return [
-    if (lots)
+  final spelt = [...mistakes.values], few = [...spelt.take(1), ...plain, ...spelt.skip(1)].take(3).toList();
+  return (
+    low: few,
+    more: [
       if (s.gloss[lang] case final g? when g.isNotEmpty)
         ScribbleNote(NoteKind.gloss, gap.hide(g.replaceAll(RegExp(r'\s*\n\s*'), ' '))),
-    ...mistakes.values,
-    ...lots ? plain : plain.take(3 - mistakes.length),
-    if (lots) ...[
+      for (final n in [...spelt, ...plain]) if (!few.contains(n)) n,
       if (s.related case final r? when !gap.shownBy(r.text)) ScribbleNote(NoteKind.related, r.text, meaning: meaning(r)),
       if (s.reading case final r? when r.isNotEmpty)
         if (gap.hideReading(r) case final t?) ScribbleNote(NoteKind.reading, t),
     ],
-  ];
+  );
 }
 
 /// What stands in the gap, and how to keep it out of a note.

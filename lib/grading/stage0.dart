@@ -225,6 +225,7 @@ class Stage0Verifier {
       confusedWith: confusedWith,
       confusableMatches: matches,
       highlight: InkHighlight.of(strokes, frame, cmpT, t, fontModel: identical(cmpT.ref, target)),
+      measures: {'size': placement.size, 'drop': placement.drop},
       detail: _detail(strokes, frame, target, cmpT, 
         dotsOk: dotsOk && !((requireDots ?? t.requireDots) && target.dots == 0 && (winner?.dots ?? 0) > 0),
       ),
@@ -444,7 +445,7 @@ class Stage0Verifier {
     } else if (dc > 0.25) {
       fb.add(FeedbackKeys.moveIntoBox);
     }
-    return _Placement(proportion, position, fb);
+    return _Placement(proportion, position, fb, sizeRatio, dBase);
   }
 }
 
@@ -456,10 +457,14 @@ double gaussLog(double r, double sigma) {
 }
 
 class _Placement {
-  const _Placement(this.proportion, this.position, this.feedback);
+  const _Placement(this.proportion, this.position, this.feedback, this.size, this.drop);
   final double proportion;
   final double position;
   final List<String> feedback;
+
+  /// Written size over the model's, and how far the ink's foot is under the
+  /// model's, in sizes of the model.
+  final double size, drop;
 }
 
 /// Converts a reference skeleton into grading strokes in canvas coordinates

@@ -84,6 +84,20 @@ void main() {
       expect(t.binding.hasScheduledFrame, isFalse);
     });
 
+    testWidgets('on some pages a line under the word, in the same place', (t) async {
+      expect([for (var i = 0; i < 200; i++) if (underlinesVoice(i)) i].length, inInclusiveRange(55, 105));
+      expect(underlinesVoice(12), underlinesVoice(12));
+      spec = compose(s, library, testPage('portrait'), 1);
+      voice = ValueNotifier(at(1));
+      await t.pumpWidget(Directionality(
+        textDirection: TextDirection.ltr,
+        child: SpokenMarker(spoken: voice, spec: spec, sentence: s, underline: true),
+      ));
+      final paint = t.widget<CustomPaint>(find.descendant(of: find.byType(SpokenMarker), matching: find.byType(CustomPaint)));
+      expect((paint.painter! as SpokenPainter).line, isNot(spec.ink));
+      expect(t.binding.hasScheduledFrame, isFalse);
+    });
+
     testWidgets('another text is not on this page', (t) async {
       final m = await show(t);
       voice.value = const SpokenRange('something else', 0, 5);

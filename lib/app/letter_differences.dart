@@ -117,8 +117,8 @@ const _differences = <String, String>{
   'qd': 'The long line goes down, not up.',
   'gq': 'Curve the tail to the left.',
   'qg': 'Let the tail go straight down.',
-  'vw': 'Write only one point at the bottom.',
-  'wv': 'Write two points at the bottom.',
+  'vw': 'Write only one corner at the bottom.',
+  'wv': 'Write two corners at the bottom.',
 };
 
 /// Every pair with a reason, as the letter asked and the one it looks like.
