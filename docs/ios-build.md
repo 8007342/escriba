@@ -128,4 +128,4 @@ The saved inks, masks and scores are on the branch `work/ios-hebrew-diagnosis`, 
 
 - Progress is kept in `Documents/escriba.db` (design D2). Tested on a real SQLite file and seen being created on the simulator; surviving a restart on a real iPad is not confirmed yet.
 - Speech uses the system's voices (design D4). On the simulator there was a voice for every language tried except Macedonian, which stays silent. Silent Mode mutes it.
-- The bundle identifier is `escriba.tlatoani.net`, chosen by the owner on 2026-12-31. The launch screen is still Flutter's default.
+- The bundle identifier is `escriba.tlatoani.net`, chosen by the owner on 2026-12-31. The launch screen is the plain colour of the desk (`#8B5A2B`, as in `web/index.html`), until the cover is drawn.
