@@ -34,6 +34,7 @@ typedef GradeFn = Future<Assessment> Function({
   String? styleKey,
   StyleProfile? profile,
   RefGlyph? reference,
+  bool forReading,
 });
 
 /// Grades a written word (signature of `WordGrader.grade`).
@@ -45,6 +46,7 @@ typedef GradeWordFn = Future<Assessment> Function({
   String? styleKey,
   String? script,
   String? track,
+  bool forReading,
 });
 
 /// Estimates whether an attempt is complete after a pen-up (signature of
@@ -189,6 +191,7 @@ class AppServices extends ChangeNotifier {
           styleKey,
           profile,
           reference,
+          forReading = false,
         }) => grader.grade(
           strokes: strokes,
           frame: frame,
@@ -203,6 +206,7 @@ class AppServices extends ChangeNotifier {
           guidedCalligraphy: !(styleKey?.contains('cursive') ?? false),
           scriptId: profile?.script,
           otherHands: otherHandsOf(styleKey, glyph, frame.unit),
+          forReading: forReading,
         );
     final loader = RefGlyphLoader();
     this.refs = refs ?? loader.find;

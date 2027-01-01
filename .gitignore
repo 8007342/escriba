@@ -49,3 +49,7 @@ package-lock.json
 # Rust tools
 /tool/refs/arabic/target/
 /tool/refs/arabic/Cargo.lock
+
+# Recordings of a person's handwriting (docs/pen-bench.md): never in git
+/recordings/
+escriba-pen-*.json

@@ -8,15 +8,26 @@ import '../ink/model.dart';
 /// Ink this share of the box's height outside the box is still read.
 const readingMargin = 0.1;
 
+/// A stroke outside the margin still belongs to the answer when it is this near
+/// (in letter sizes) to ink that does: the first letter of a word begun beside
+/// the box, a deep tail, a high accent (`r3-reading` D2).
+const readingReach = 0.35;
+
+/// But no further out than this, in box heights: beside the box, and above or
+/// below it.
+const readingFarBeside = 1.5, readingFarBelow = 0.6;
+
 /// The strokes of [strokes] that belong to the answer in [frame]: those with
-/// at least half of their length in the box and its margin. Never empty when
-/// [strokes] is not, since the callers grade what comes back: when all of the
-/// ink is outside, all of it is read, and the grader says where to write.
+/// at least half of their length in the box and its margin, and the ones
+/// outside that stand with them as letters and marks do. A finger beside a pen
+/// is the hand, and never does. Never empty when [strokes] is not, since the
+/// callers grade what comes back: when all of the ink is outside, all of it is
+/// read, and the grader says where to write.
 List<InkStroke> readInk(List<InkStroke> strokes, LessonFrame frame) {
   final by = frame.height * readingMargin;
   if (by <= 0) return strokes;
-  final (l, t, r, b) = (frame.left - by, frame.top - by, frame.right + by, frame.bottom + by);
-  bool within(InkStroke s) {
+  bool within(InkStroke s, double beside, double below) {
+    final (l, t, r, b) = (frame.left - beside, frame.top - below, frame.right + beside, frame.bottom + below);
     final p = s.samples;
     if (p.isEmpty) return false;
     var length = 0.0, inside = 0.0;
@@ -30,8 +41,43 @@ List<InkStroke> readInk(List<InkStroke> strokes, LessonFrame frame) {
     return inside >= length / 2;
   }
 
-  final kept = [for (final s in strokes) if (within(s)) s];
-  return kept.isEmpty || kept.length == strokes.length ? strokes : kept;
+  final kept = {for (final s in strokes) if (within(s, by, by)) s};
+  if (kept.isEmpty || kept.length == strokes.length) return strokes;
+  final pen = kept.any((s) => s.kind == InkPointerKind.pen);
+  final left = [
+    for (final s in strokes)
+      if (!kept.contains(s) && !(pen && s.kind == InkPointerKind.touch) && within(s, frame.height * readingFarBeside, frame.height * readingFarBelow)) s,
+  ];
+  final reach = frame.unit * readingReach;
+  // One letter brings the next.
+  for (var grown = true; grown;) {
+    grown = false;
+    for (final s in [...left]) {
+      if (!kept.any((k) => _near(s, k, reach))) continue;
+      kept.add(s);
+      left.remove(s);
+      grown = true;
+    }
+  }
+  return kept.length == strokes.length ? strokes : [for (final s in strokes) if (kept.contains(s)) s];
+}
+
+/// Whether [a] and [b] come within [reach] of each other.
+bool _near(InkStroke a, InkStroke b, double reach) {
+  bool from(List<InkSample> p, List<InkSample> q) {
+    for (final s in p) {
+      for (var i = 0; i < q.length; i++) {
+        final u = q[i], v = q[math.min(i + 1, q.length - 1)];
+        final dx = v.x - u.x, dy = v.y - u.y, d2 = dx * dx + dy * dy;
+        final t = d2 == 0 ? 0.0 : (((s.x - u.x) * dx + (s.y - u.y) * dy) / d2).clamp(0.0, 1.0);
+        final ex = u.x + t * dx - s.x, ey = u.y + t * dy - s.y;
+        if (ex * ex + ey * ey <= reach * reach) return true;
+      }
+    }
+    return false;
+  }
+
+  return from(a.samples, b.samples) || from(b.samples, a.samples);
 }
 
 /// The share of the segment from [a] to [b] inside a rectangle.

@@ -101,6 +101,7 @@ class HandwritingGrader {
     bool guidedCalligraphy = true,
     String? scriptId,
     List<OtherHand> otherHands = const [],
+    bool forReading = false,
   }) async {
     final target = await renderer.render(glyph, style, frame, styleKey: styleKey);
     final confs = await Future.wait([

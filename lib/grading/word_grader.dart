@@ -156,6 +156,7 @@ class WordGrader {
     String? script,
     String? track,
     bool? rtl,
+    bool forReading = false,
   }) async {
     if (isCellWord(script)) return _gradeCells(strokes, frame, word, style, styleKey, script!, track);
     return _gradeLine(strokes, frame, word, style, styleKey, script, rtl ?? _isRtl(word), track);
@@ -566,8 +567,13 @@ class WordGrader {
       reading: v.letters,
       judge: unsure ? Assessment.eye : 'elastic',
       ownShape: right,
+      measures: {..._measures(cmp), 'cost': v.cost, 'worst': v.worst, 'margin': v.margin, 'nearest': ?v.nearest},
     );
   }
+
+  static Map<String, Object> _measures(WordComparison? c) => c == null
+      ? const {}
+      : {'size': c.sizeRatio, 'drop': c.offset.y, 'outline': c.match, 'outlineWorst': c.worst};
 
   Future<Assessment> _gradeOutline(
     List<GradingStroke> strokes,
@@ -631,6 +637,7 @@ class WordGrader {
         feedbackKeys: const [],
         highlight: InkHighlight(model: cmp.modelOnInk),
         judge: Assessment.eye,
+        measures: _measures(cmp),
       );
     }
     if (passes) {
@@ -641,6 +648,7 @@ class WordGrader {
           if (cmp.sizeRatio < 0.7) FeedbackKeys.writeLarger,
           if (cmp.sizeRatio > 1.4) FeedbackKeys.writeSmaller,
         ],
+        measures: _measures(cmp),
       );
     }
 
@@ -684,6 +692,7 @@ class WordGrader {
       feedbackKeys: keys.take(config.maxFeedback).toList(),
       confusedWith: confusedWith,
       highlight: highlight,
+      measures: {..._measures(cmp), 'nearest': ?confusedWith},
     );
   }
 
