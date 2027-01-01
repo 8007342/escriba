@@ -1,0 +1,152 @@
+SPEAK en-US The white cat jumps over the table
+  MARK 147 Instance of 'SpokenRange' [The]
+  MARK 352 Instance of 'SpokenRange' [white]
+  MARK 649 Instance of 'SpokenRange' [cat]
+  MARK 1164 Instance of 'SpokenRange' [cat]
+  MARK 1430 Instance of 'SpokenRange' [jumps]
+  MARK 1761 Instance of 'SpokenRange' [over]
+  MARK 2007 Instance of 'SpokenRange' [the]
+  MARK 2124 Instance of 'SpokenRange' [table]
+  MARK 2808 none
+  END ok=true 2862ms mark=null
+SPEAK en-US The 🐈 white cat 🏠 jumps over the table
+  MARK 46 Instance of 'SpokenRange' [The]
+  MARK 61 Instance of 'SpokenRange' [The]
+  MARK 157 Instance of 'SpokenRange' [white]
+  MARK 434 Instance of 'SpokenRange' [cat]
+  MARK 690 Instance of 'SpokenRange' [jumps]
+  MARK 1021 Instance of 'SpokenRange' [over]
+  MARK 1256 Instance of 'SpokenRange' [the]
+  MARK 1373 Instance of 'SpokenRange' [table]
+  MARK 2055 none
+  END ok=true 2109ms mark=null
+SPEAK ar-SA القطة البيضاء فوق الطاولة
+  MARK 30 Instance of 'SpokenRange' [القطة]
+  MARK 126 Instance of 'SpokenRange' [القطة]
+  MARK 451 Instance of 'SpokenRange' [البيضاء]
+  MARK 873 Instance of 'SpokenRange' [البيضاء]
+  MARK 1608 Instance of 'SpokenRange' [فوق]
+  MARK 2131 Instance of 'SpokenRange' [الطاولة]
+  MARK 3018 none
+  END ok=true 3072ms mark=null
+SPEAK he-IL החתול הלבן על השולחן
+  MARK 32 Instance of 'SpokenRange' [החתול]
+  MARK 103 Instance of 'SpokenRange' [החתול]
+  MARK 584 Instance of 'SpokenRange' [הלבן]
+  MARK 925 Instance of 'SpokenRange' [על]
+  MARK 1117 Instance of 'SpokenRange' [השולחן]
+  MARK 1906 none
+  END ok=true 1959ms mark=null
+SPEAK ja-JP 白い猫がテーブルの上にいる
+  MARK 23 Instance of 'SpokenRange' [白い]
+  MARK 106 Instance of 'SpokenRange' [白い]
+  MARK 480 Instance of 'SpokenRange' [猫が]
+  MARK 1045 Instance of 'SpokenRange' [テーブル]
+  MARK 1748 Instance of 'SpokenRange' [の]
+  MARK 1749 Instance of 'SpokenRange' [上にいる]
+  MARK 2528 none
+  END ok=true 2582ms mark=null
+SPEAK ko-KR 하얀 고양이가 탁자 위에 있다
+  MARK 29 Instance of 'SpokenRange' [하얀]
+  MARK 92 Instance of 'SpokenRange' [하얀]
+  MARK 403 Instance of 'SpokenRange' [고양이가]
+  MARK 936 Instance of 'SpokenRange' [탁자]
+  MARK 1330 Instance of 'SpokenRange' [위에]
+  MARK 1628 Instance of 'SpokenRange' [있다]
+  MARK 2248 none
+  END ok=true 2302ms mark=null
+SPEAK ru-RU дом
+  MARK 30 Instance of 'SpokenRange' [дом]
+  MARK 81 Instance of 'SpokenRange' [дом]
+  MARK 701 none
+  END ok=true 756ms mark=null
+SPEAK hi-IN घर
+  MARK 32 Instance of 'SpokenRange' [घर]
+  MARK 82 Instance of 'SpokenRange' [घर]
+  MARK 627 none
+  END ok=true 679ms mark=null
+SPEAK zh-CN 学生
+  MARK 32 Instance of 'SpokenRange' [学生]
+  MARK 94 Instance of 'SpokenRange' [学生]
+  MARK 917 none
+  END ok=true 971ms mark=null
+SPEAK zh-TW 學生
+  MARK 31 Instance of 'SpokenRange' [學生]
+  MARK 93 Instance of 'SpokenRange' [學生]
+  MARK 979 none
+  END ok=true 1032ms mark=null
+SPEAK fr-FR maison
+  MARK 31 Instance of 'SpokenRange' [maison]
+  MARK 95 Instance of 'SpokenRange' [maison]
+  MARK 735 none
+  END ok=true 790ms mark=null
+SPEAK es-ES casa
+  MARK 31 Instance of 'SpokenRange' [casa]
+  MARK 93 Instance of 'SpokenRange' [casa]
+  MARK 659 none
+  END ok=true 713ms mark=null
+SPEAK bn-IN ঘর
+  MARK 16 Instance of 'SpokenRange' [ঘর]
+  MARK 51 Instance of 'SpokenRange' [ঘর]
+  MARK 563 none
+  END ok=true 616ms mark=null
+SPEAK te-IN ఇల్లు
+  MARK 30 Instance of 'SpokenRange' [ఇల్లు]
+  MARK 84 Instance of 'SpokenRange' [ఇల్లు]
+  MARK 671 none
+  END ok=true 725ms mark=null
+SPEAK ta-IN வீடு
+  MARK 30 Instance of 'SpokenRange' [வீடு]
+  MARK 82 Instance of 'SpokenRange' [வீடு]
+  MARK 691 none
+  END ok=true 745ms mark=null
+SPEAK el-GR σπίτι
+  MARK 22 Instance of 'SpokenRange' [σπίτι]
+  MARK 83 Instance of 'SpokenRange' [σπίτι]
+  MARK 820 none
+  END ok=true 874ms mark=null
+SPEAK mk-MK куќа
+  END ok=false 54ms mark=null
+CANCEL
+  MARK 28 Instance of 'SpokenRange' [a]
+  MARK 38 Instance of 'SpokenRange' [a]
+  MARK 134 Instance of 'SpokenRange' [rather]
+  MARK 465 Instance of 'SpokenRange' [long]
+  MARK 721 Instance of 'SpokenRange' [sentence]
+  MARK 1233 Instance of 'SpokenRange' [that]
+  MARK 1303 none
+  cancelled at 1304 mark=null
+  first=false
+  later mark=null speaking=false
+BACKGROUND
+  MARK 30 Instance of 'SpokenRange' [another]
+  MARK 55 Instance of 'SpokenRange' [another]
+  MARK 396 Instance of 'SpokenRange' [long]
+  MARK 653 Instance of 'SpokenRange' [sentence]
+  MARK 1175 Instance of 'SpokenRange' [that]
+  MARK 1346 Instance of 'SpokenRange' [is]
+  MARK 1473 Instance of 'SpokenRange' [cut]
+  MARK 1708 Instance of 'SpokenRange' [off]
+  MARK 1953 Instance of 'SpokenRange' [by]
+  MARK 2113 Instance of 'SpokenRange' [leaving]
+  MARK 2465 Instance of 'SpokenRange' [the]
+  MARK 2593 Instance of 'SpokenRange' [app]
+  MARK 2807 Instance of 'SpokenRange' [in]
+  MARK 2924 Instance of 'SpokenRange' [the]
+  MARK 2999 Instance of 'SpokenRange' [middle]
+  MARK 3297 Instance of 'SpokenRange' [of]
+  MARK 3404 Instance of 'SpokenRange' [it]
+  MARK 3511 Instance of 'SpokenRange' [all]
+  MARK 4087 none
+  first=true speaking=false
+  states=[inactive, hidden, paused, hidden, inactive, resumed]
+SPEAK en-US The white cat is back
+  MARK 15 Instance of 'SpokenRange' [The]
+  MARK 40 Instance of 'SpokenRange' [The]
+  MARK 125 Instance of 'SpokenRange' [white]
+  MARK 435 Instance of 'SpokenRange' [cat]
+  MARK 701 Instance of 'SpokenRange' [is]
+  MARK 829 Instance of 'SpokenRange' [back]
+  MARK 1427 none
+  END ok=true 1482ms mark=null
+DONE
