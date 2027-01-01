@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'assessment.dart';
 import 'config.dart';
+import 'detail.dart';
 import 'highlight.dart';
 import 'geometry/geometry.dart';
 import 'input.dart';
@@ -224,6 +225,64 @@ class Stage0Verifier {
       confusedWith: confusedWith,
       confusableMatches: matches,
       highlight: InkHighlight.of(strokes, frame, cmpT, t, fontModel: identical(cmpT.ref, target)),
+      measures: {'size': placement.size, 'drop': placement.drop},
+      detail: _detail(strokes, frame, target, cmpT, 
+        dotsOk: dotsOk && !((requireDots ?? t.requireDots) && target.dots == 0 && (winner?.dots ?? 0) > 0),
+      ),
+    );
+  }
+
+  AssessmentDetail _detail(
+    List<GradingStroke> strokes,
+    GradingFrame frame,
+    ReferenceMask target,
+    ShapeComparison c, {
+    required bool dotsOk,
+  }) {
+    final ref = c.ref, sf = c.frame;
+    if (ref == null || sf == null || c.fit == null) return AssessmentDetail.none;
+    final m = GridMapping(frame);
+    P2 canvas(P2 grid) => P2(grid.x / m.scale + m.originX, grid.y / m.scale + m.originY);
+    P2 place(P2 onModel) => canvas(c.fromShape(sf.toShape(onModel)));
+    final ink = [for (final s in strokes) [for (final p in s.points) P2(p.x, p.y)]];
+    return AssessmentDetail(
+      inkLength: totalLength(ink),
+      modelLength: totalLength([for (final l in ref.centrelines) [for (final p in l) place(p)]]),
+      footY: frame.baselineY,
+      home: switch (target.skeletonBounds) {
+        final r? => Bounds.of([canvas(P2(r.minX, r.minY)), canvas(P2(r.maxX, r.maxY))]),
+        null => null,
+      },
+      dots: dotsOk ? null : _dotDetail(ink, target, m.scale, place),
+    );
+  }
+
+  /// What is wrong with the dots of an attempt whose number is not right
+  /// (null: it cannot be told).
+  static DotDetail? _dotDetail(List<List<P2>> ink, ReferenceMask target, double scale, P2 Function(P2) place) {
+    final all = Bounds.of(ink.expand((s) => s)), r = target.skeletonBounds;
+    if (all == null || r == null) return null;
+    final size = math.max(r.width, r.height) / scale;
+    final sc = aScale(all, Bounds(0, 0, r.width / scale, r.height / scale));
+    // A letter without dots has no mark to measure by.
+    final longest = target.dotComponents.isEmpty ? 0.2 * size : target.markExtent * sc / scale;
+    final small = [
+      for (final s in ink)
+        if (Bounds.of(s) case final b? when math.max(b.width, b.height) < longest) s,
+    ];
+    final have = dotsOfStrokes(small, target.strokeWidth * sc / scale, maxExtent: longest);
+    if (have == target.dots) return null;
+    final wanted = [for (final d in target.dotComponents) (place(centroid(d.points) * target.detailScale), d.count)];
+    final diff = compareDots(wanted, [for (final s in small) centroid(s)], 0.3 * size);
+    final body = centroid(target.skeletonPoints).y;
+    final ups = {for (final d in target.dotComponents) centroid(d.points).y * target.detailScale < body};
+    return DotDetail(
+      fault: have < target.dots ? DotFault.missing : DotFault.extra,
+      want: target.dots,
+      have: have,
+      above: ups.length == 1 ? ups.single : null,
+      places: have < target.dots ? diff.missing : diff.extra,
+      radius: 0.14 * size,
     );
   }
 
@@ -386,7 +445,7 @@ class Stage0Verifier {
     } else if (dc > 0.25) {
       fb.add(FeedbackKeys.moveIntoBox);
     }
-    return _Placement(proportion, position, fb);
+    return _Placement(proportion, position, fb, sizeRatio, dBase);
   }
 }
 
@@ -398,10 +457,14 @@ double gaussLog(double r, double sigma) {
 }
 
 class _Placement {
-  const _Placement(this.proportion, this.position, this.feedback);
+  const _Placement(this.proportion, this.position, this.feedback, this.size, this.drop);
   final double proportion;
   final double position;
   final List<String> feedback;
+
+  /// Written size over the model's, and how far the ink's foot is under the
+  /// model's, in sizes of the model.
+  final double size, drop;
 }
 
 /// Converts a reference skeleton into grading strokes in canvas coordinates

@@ -5,6 +5,9 @@ library;
 import 'dart:math' as math;
 import 'dart:ui';
 
+import 'mulberry.dart';
+import 'scribble_config.dart';
+
 /// A rectangle turned about its centre.
 class Turned {
   const Turned(this.center, this.size, [this.angle = 0]);
@@ -114,7 +117,7 @@ class SpecText extends SpecPart {
 
 /// A drawing of the library.
 class SpecDrawing extends SpecPart {
-  const SpecDrawing(super.place, this.id, {required this.ink, this.flipX = false, this.flipY = false, this.over = false, this.adornment = false});
+  const SpecDrawing(super.place, this.id, {required this.ink, this.flipX = false, this.flipY = false, this.over = false, this.adornment = false, this.hint = false});
 
   final String id;
   final Color ink;
@@ -123,6 +126,9 @@ class SpecDrawing extends SpecPart {
   /// Lies over another drawing: the paper hides what is beneath.
   final bool over;
   final bool adornment;
+
+  /// It shows the word asked for (`pictures.dart`).
+  final bool hint;
 
   @override
   List<Object?> toJson() => ['art', id, ...place.toJson(), ink.toARGB32(), flipX, flipY, over];
@@ -147,6 +153,76 @@ class SpecSketch extends SpecPart {
   List<Object?> toJson() => ['sketch', kind, ...place.toJson(), ink.toARGB32(), paper?.toARGB32(), seed];
 }
 
+/// What a [SpecInk] holds, relative to its middle, in painting order.
+sealed class InkItem {
+  const InkItem();
+}
+
+/// One stroke of a pen.
+class PenLine extends InkItem {
+  const PenLine(this.points, {this.width = 1, this.soft = true, this.cover = false, this.fill = false, this.ink});
+
+  final List<Offset> points;
+
+  /// Against the pen's own.
+  final double width;
+
+  /// Curved by its points, or straight from one to the next.
+  final bool soft;
+
+  /// A closed shape that hides what lies beneath, or is filled with ink.
+  final bool cover, fill;
+
+  /// Another pen than the rest.
+  final Color? ink;
+
+  PenLine to(Offset Function(Offset) f) => PenLine([for (final p in points) f(p)], width: width, soft: soft, cover: cover, fill: fill, ink: ink);
+}
+
+/// A drawing of the library that somebody holds, sits on, or lies under.
+class PenStamp extends InkItem {
+  const PenStamp(this.id, this.place, {required this.ink, this.flipX = false, this.over = false});
+
+  final String id;
+  final Turned place;
+  final Color ink;
+  final bool flipX, over;
+}
+
+/// A scene: stick figures, and the drawings they have to do with
+/// (`scenes.dart`). One part, so it stays or goes as a whole.
+class SpecInk extends SpecPart {
+  const SpecInk(super.place, this.items, {required this.ink, required this.pen, required this.scene, this.host});
+
+  final List<InkItem> items;
+  final Color ink;
+
+  /// The width of the pen.
+  final double pen;
+
+  /// The scene's id.
+  final String scene;
+
+  /// The drawing of the page it plays with: its ink lies over that one.
+  final String? host;
+
+  Iterable<PenStamp> get stamps => items.whereType();
+
+  @override
+  List<Object?> toJson() => [
+    'ink',
+    scene,
+    host,
+    ...place.toJson(),
+    ink.toARGB32(),
+    for (final s in stamps) ...[s.id, ...s.place.toJson(), s.flipX],
+    hash32([
+      for (final s in items.whereType<PenLine>())
+        for (final p in s.points) ...[(p.dx * 100).round(), (p.dy * 100).round()],
+    ]),
+  ];
+}
+
 /// A composed page.
 class ScribbleSpec {
   const ScribbleSpec({
@@ -159,6 +235,7 @@ class ScribbleSpec {
     required this.parts,
     required this.cleared,
     required this.ink,
+    this.letter = false,
   });
 
   /// Ids of the sentence and of the template.
@@ -171,6 +248,10 @@ class ScribbleSpec {
 
   /// Kept free for the controls beside the box (null: none asked for).
   final Turned? rail;
+
+  /// One letter inside a word is asked: its box stands close to its
+  /// neighbours.
+  final bool letter;
 
   /// In painting order.
   final List<SpecPart> parts;
@@ -186,7 +267,35 @@ class ScribbleSpec {
   Iterable<SpecDrawing> get drawings => parts.whereType();
 
   /// The box with the band around it whose ink is still read.
-  Turned get reading => box.grow(box.size.height * 0.1);
+  Turned get reading => box.grow(box.size.height * (letter ? ScribbleConfig.letterBand : ScribbleConfig.readBand));
+
+  /// Without some of its [parts].
+  ScribbleSpec without(Set<SpecPart> gone) => ScribbleSpec(
+    sentence: sentence,
+    template: template,
+    seed: seed,
+    size: size,
+    box: box,
+    rail: rail,
+    parts: [for (final p in parts) if (!gone.contains(p)) p],
+    cleared: cleared,
+    ink: ink,
+    letter: letter,
+  );
+
+  /// With [more] on top: the newest ink.
+  ScribbleSpec plus(List<SpecPart> more) => ScribbleSpec(
+    sentence: sentence,
+    template: template,
+    seed: seed,
+    size: size,
+    box: box,
+    rail: rail,
+    parts: [...parts, ...more],
+    cleared: cleared,
+    ink: ink,
+    letter: letter,
+  );
 
   Map<String, Object?> toJson() => {
     'sentence': sentence,

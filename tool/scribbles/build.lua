@@ -3,11 +3,12 @@
 -- ships. Run it again whenever one of them changed; the same input gives the
 -- same files.
 --
---   lua tool/scribbles/build.lua [--check] [--strict] [--content DIR] [--library DIR]
+--   lua tool/scribbles/build.lua [--check] [--strict] [--content DIR] [--library DIR] [--accents DIR]
 --                                [--out DIR] [--domains FILE] [--ids DIR]
 --
 -- Reads   docs/research/scribbles/content/<lang>.jsonl, words-<lang>.jsonl, concepts.json
 --         docs/research/scribbles/library/art.json and its SVGs
+--         docs/research/scribbles/accents/ (the small drawings: two lists and their SVGs)
 --         assets/scribbles/templates.json (checked, not written)
 -- Writes  assets/scribbles/<lang>.json, art.bin, art.json, index.json
 --         assets/content/domains.json (the ten topics and their words)
@@ -21,11 +22,12 @@
 local here = arg[0]:match('^(.*)/[^/]*$') or '.'
 local root = here .. '/../..'
 package.path = here .. '/?.lua;' .. root .. '/tool/content/?.lua;' .. package.path
-local json, svg, vocab, cmap = require('json'), require('svg'), require('vocab'), require('cmap')
+local json, svg, vocab, cmap, txt, small = require('json'), require('svg'), require('vocab'), require('cmap'), require('text'), require('accents')
 local null = json.null
 
 local opt = {
   content = root .. '/docs/research/scribbles/content', library = root .. '/docs/research/scribbles/library',
+  accents = root .. '/docs/research/scribbles/accents',
   out = root .. '/assets/scribbles', domains = root .. '/assets/content/domains.json', ids = here .. '/ids',
 }
 do
@@ -88,79 +90,7 @@ local function leave(where, why) left[#left + 1] = where .. ': ' .. why end
 local function note(m) notes[#notes + 1] = m end
 
 ---------------------------------------------------------------- text
-local folded = {}
-do
-  local up, lo = {}, {}
-  for _, c in utf8.codes('ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÑÒÓÔÕÖØÙÚÛÜÝŒŸ') do up[#up + 1] = c end
-  for _, c in utf8.codes('àáâãäåæçèéêëìíîïñòóôõöøùúûüýœÿ') do lo[#lo + 1] = c end
-  for i = 1, #up do folded[up[i]] = lo[i] end
-end
-local function low(c) return c >= 65 and c <= 90 and c + 32 or folded[c] or c end
-local function mark(c) -- vowel points and joiners
-  return c >= 0x0591 and c <= 0x05C7 and c ~= 0x05BE or c >= 0x064B and c <= 0x065F or c == 0x0670 or c == 0x0640
-    or c >= 0x200B and c <= 0x200F or c >= 0x0300 and c <= 0x036F
-end
-local function letter(c)
-  if c < 0x80 then return c >= 48 and c <= 57 or c >= 97 and c <= 122 end
-  if c < 0xC0 or c == 0xD7 or c == 0xF7 or c >= 0x1F000 then return false end
-  if c >= 0x2000 and c <= 0x2BFF or c >= 0x3000 and c <= 0x3004 or c >= 0x3008 and c <= 0x303F then return false end
-  if c == 0x060C or c == 0x061B or c == 0x061F or c == 0x05BE or c == 0x05F3 or c == 0x05F4 then return false end
-  return not (c == 0x30FB or c >= 0xFF00 and c <= 0xFF0F or c >= 0xFF1A and c <= 0xFF20)
-end
-local function words(s)
-  local out, cur = {}, {}
-  for _, c in utf8.codes(s) do
-    c = low(c)
-    if letter(c) then cur[#cur + 1] = utf8.char(c)
-    elseif not mark(c) and #cur > 0 then out[#out + 1] = table.concat(cur) cur = {} end
-  end
-  if #cur > 0 then out[#out + 1] = table.concat(cur) end
-  return out
-end
-local function letters(s)
-  local n = 0
-  for _, c in utf8.codes(s) do if not mark(c) then n = n + 1 end end
-  return n
-end
-
-local prefixes = {
-  ar = { '', 'ال', 'و', 'ف', 'ب', 'ك', 'ل', 'وال', 'بال', 'لل', 'فال', 'كال' },
-  he = { '', 'ה', 'ו', 'ב', 'ל', 'מ', 'ש', 'כ', 'וה', 'שה', 'מה', 'כש' },
-}
--- Whether `s` holds the word or words `answer`, also behind a joined article.
-local function gives(lang, s, answer)
-  local a = words(answer)
-  if #a == 0 then return false end
-  if lang == 'ja' then
-    local w = table.concat(a)
-    if letters(w) == 1 and utf8.codepoint(w) >= 0x3040 and utf8.codepoint(w) <= 0x30FF then return false end
-    return table.concat(words(s)):find(w, 1, true) ~= nil
-  end
-  local t = words(s)
-  for i = 1, #t - #a + 1 do
-    local first = false
-    for _, p in ipairs(prefixes[lang] or { '' }) do first = first or t[i] == p .. a[1] end
-    if not prefixes[lang] and #a == 1 then first = first or t[i] == a[1] .. 's' or t[i] == a[1] .. 'es' end
-    for j = 2, #a do first = first and t[i + j - 1] == a[j] end
-    if first then return true end
-  end
-  return false
-end
-
--- The whole word around a letter's gap.
-local function whole(s, a, b, answer)
-  local first
-  for p, c in utf8.codes(s:sub(1, a - 1)) do
-    if letter(low(c)) or mark(c) then first = first or p else first = nil end
-  end
-  local tail = ''
-  for _, c in utf8.codes(s:sub(b + 1)) do
-    if not (letter(low(c)) or mark(c)) then break end
-    tail = tail .. utf8.char(c)
-  end
-  local head = first and s:sub(first, a - 1) or ''
-  return head .. answer .. tail, a - #head, b + #tail
-end
+local words, letters, gives, whole = txt.words, txt.letters, txt.gives, txt.whole
 
 ---------------------------------------------------------------- the packs
 local domains = read(opt.domains)
@@ -304,6 +234,34 @@ do
 end
 if #art == 0 then die('no drawing could be read from ' .. opt.library) end
 
+-- The small drawings. A row: id, group, width, height, length in art.bin, ink,
+-- names, taught words, moods, alike. They lie one after the other behind the
+-- drawings above.
+local accents, accentsFrom = json.arr({}), at
+do
+  local taken = {}
+  for _, a in ipairs(art) do taken[a.id] = true end
+  for _, a in ipairs(small.list(opt.accents, slurp)) do
+    local ok, err = pcall(function()
+      if taken[a.id] then error('the id is used twice', 0) end
+      local s = slurp(opt.accents .. '/' .. a.id .. '.svg') or error('no SVG', 0)
+      local w, h = s:match('viewBox="0 0 (%d+) (%d+)"')
+      local d = svg.read(s, math.max(tonumber(w), tonumber(h)))
+      local packed = svg.pack(d)
+      at = at + #packed
+      blob[#blob + 1] = packed
+      accents[#accents + 1] = json.arr({ a.id, a.group, d.box[1], d.box[2], #packed, small.ink(d), json.arr(a.names), json.arr(a.items),
+        json.arr(a.moods), a.alike and 1 or 0 })
+      for _, t in ipairs(a.names) do know(t) end
+      for _, x in ipairs(a.items) do
+        if not english[x] then error("the word '" .. x .. "' is not taught", 0) end
+        spoilt[x] = true
+      end
+    end)
+    if not ok then leave('accent ' .. a.id, err) end
+  end
+end
+
 -- words.json: the taught words a tag shows, as each script writes them.
 local shows = {}
 do
@@ -353,6 +311,8 @@ for tag, by in pairs(vocab.countries) do if tagOf[plain(tag)] then countryNames[
 
 local big = set { 'food', 'travel_places', 'business', 'countries', 'chemistry', 'animals' }
 local index = { schema = 1, languages = {} }
+local names = {} -- in English, for Settings
+for _, x in ipairs(json.read('assets/content/languages.json').languages) do names[x.tag] = x.names.en end
 
 for _, l in ipairs(vocab.languages) do
   local lang = l[1]
@@ -391,15 +351,15 @@ for _, l in ipairs(vocab.languages) do
     local a, b = s.text:find('{}', 1, true)
     local full, from, to = s.answer, a, b
     if s.blank == 'letter' then
-      if letters(s.answer) ~= 1 and not (lang == 'ja' and letters(s.answer) == 2) then no('a letter blank with the answer ' .. s.answer) end
+      if letters(s.answer) < 1 or letters(s.answer) > (l.most or 1) then no('a letter blank with the answer ' .. s.answer) end
       full, from, to = whole(s.text, a, b, s.answer)
     end
-    local hidden = not (s.blank == 'letter' and lang == 'ja') -- there a word's ends are not marked
+    local hidden = not (s.blank == 'letter' and l.solid) -- there a word's ends are not marked
     local title = s.title ~= null and s.title or nil
     if title and not text(title) then no('an empty title') end
     if hidden then
-      if gives(lang, s.text:sub(1, from - 1) .. ' ' .. dot .. ' ' .. s.text:sub(to + 1), full) then no("the text gives '" .. full .. "' away") end
-      if title and gives(lang, title, full) then no("the title gives '" .. full .. "' away") end
+      if gives(l, s.text:sub(1, from - 1) .. ' ' .. dot .. ' ' .. s.text:sub(to + 1), full) then no("the text gives '" .. full .. "' away") end
+      if title and gives(l, title, full) then no("the title gives '" .. full .. "' away") end
     end
 
     local function means(t, what)
@@ -418,14 +378,14 @@ for _, l in ipairs(vocab.languages) do
     for i, w in ipairs(s.words) do
       if not text(w.text) then no('a context word without text') end
       local m = means(w, "the word '" .. w.text .. "'")
-      if hidden and gives(lang, w.text, full) then no("the word '" .. w.text .. "' gives the answer away") end
+      if hidden and gives(l, w.text, full) then no("the word '" .. w.text .. "' gives the answer away") end
       ws[i] = json.arr({ w.text, table.unpack(m) })
       own[#own + 1] = w.text
       for _, x in ipairs(m) do latinText[#latinText + 1] = x end
     end
     if type(s.related) ~= 'table' or not text(s.related.text) then no('no related sentence') end
     local rm = means(s.related, 'the related sentence')
-    if hidden and gives(lang, s.related.text, full) then no("the related sentence gives '" .. full .. "' away") end
+    if hidden and gives(l, s.related.text, full) then no("the related sentence gives '" .. full .. "' away") end
     own[#own + 1] = s.related.text
     for _, x in ipairs(rm) do latinText[#latinText + 1] = x end
     local reading = s.reading ~= null and s.reading or nil
@@ -453,9 +413,10 @@ for _, l in ipairs(vocab.languages) do
       else no("the item '" .. tostring(item) .. "' is not taught in this language") end
     end
     local bare = table.concat(words(full), ' ')
+    local stems = set(s.blank == 'letter' and hidden and txt.stems(l, bare) or { bare })
     for id, w in pairs(wordItems[lang]) do
       for _, x in ipairs(w) do
-        if table.concat(words(x), ' ') == bare then
+        if stems[table.concat(words(x), ' ')] then
           concept[english[id]] = true
           asked[id] = true
           -- Topic words came after the sentences: the writers could not name them.
@@ -520,7 +481,7 @@ for _, l in ipairs(vocab.languages) do
     for _, c in ipairs(sorted(countryNames)) do
       local name = countryNames[c][lang]
       if table.concat(words(name), ' ') == bare then avoid[c] = true
-      elseif gives(lang, s.text, name) then draws(c) end
+      elseif gives(l, s.text, name) then draws(c) end
     end
     if next(added) then s.added = sorted(added) end
 
@@ -569,7 +530,7 @@ for _, l in ipairs(vocab.languages) do
   end
   emit(opt.ids .. '/' .. lang .. '.txt', table.concat(order, '\n') .. '\n')
   if #out < 40 then note(lang .. ': under 40 sentences, so the language has no scribbles') goto next end
-  index.languages[lang] = { track = l.track, beta = beta, sentences = #out, numbers = #order, topics = count }
+  index.languages[lang] = { name = names[lang], track = l.track, beta = beta, sentences = #out, numbers = #order, topics = count }
   emit(opt.out .. '/' .. lang .. '.json', '{"schema":1,"lang":"' .. lang .. '","glosses":' .. compact(json.arr(meanings))
     .. ',\n"sentences":' .. rows(out) .. '}\n')
   ::next::
@@ -594,7 +555,7 @@ end
 
 ---------------------------------------------------------------- write
 emit(opt.out .. '/art.bin', table.concat(blob))
-emit(opt.out .. '/art.json', '{"schema":1,"grid":' .. svg.GRID .. ',"art":' .. rows(art) .. '}\n')
+emit(opt.out .. '/art.json', '{"schema":1,"grid":' .. svg.GRID .. ',"art":' .. rows(art) .. ',"from":' .. accentsFrom .. ',"accents":' .. rows(accents) .. '}\n')
 do
   local langs = {}
   for _, k in ipairs(sorted(index.languages)) do langs[#langs + 1] = json.encode(k):gsub('\n', '') .. ':' .. compact(index.languages[k]) end
@@ -624,7 +585,7 @@ for _, f in ipairs(files) do
 end
 
 ---------------------------------------------------------------- report
-print('drawings: ' .. #art)
+print(('drawings: %d, small ones: %d'):format(#art, #accents))
 for _, a in ipairs(amounts) do print(a) end
 if #notes > 0 then print('\nworth a look (' .. #notes .. ')') for _, m in ipairs(notes) do print('  ' .. m) end end
 if #left > 0 then print('\nWARNING, left out (' .. #left .. ')') for _, m in ipairs(left) do print('  ' .. m) end end

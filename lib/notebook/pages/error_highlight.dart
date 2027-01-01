@@ -7,12 +7,12 @@ import '../../app/view_models.dart';
 import '../../notebook_ui/theme.dart';
 
 /// The teacher's marks on a checked attempt (practice-session spec, "Error
-/// highlight"): a neon pink highlighter over ink that strays from the
-/// model, a yellow one over strokes the stroke matcher rejected, dashed
-/// red-pen ghosts where the model has no ink, and, when shown, the model
-/// itself in faint green pen, placed on the learner's ink (same centre,
-/// size and aspect as the grader's fit). Static: it repaints only when the
-/// highlight or the toggle changes.
+/// highlight"): in thin red pen what went wrong, a line around stray ink,
+/// dashes where the model has no ink, a line under a letter; in a broad
+/// highlighter what could be better (yellow) or is right again (green). When
+/// shown, the model itself in faint green pen, placed on the learner's ink
+/// (same centre, size and aspect as the grader's fit). Static: it repaints
+/// only when the highlight or the toggle changes.
 class ErrorHighlightPainter extends CustomPainter {
   ErrorHighlightPainter({
     required this.highlight,
@@ -34,39 +34,83 @@ class ErrorHighlightPainter extends CustomPainter {
   final String? modelFont;
   final TextDirection direction;
 
-  /// Fluorescent highlighters (translucent, multiplied over the ink).
-  static const neonPink = Color(0xFFFF2DA6);
+  /// Highlighters (translucent, multiplied over the ink).
   static const neonYellow = Color(0xFFFFE600);
+  static const neonGreen = Color(0xFF6FE07A);
 
   @override
   void paint(Canvas canvas, Size size) {
     final h = highlight;
     final side = math.min(box.width, box.height);
-    final swash = math.max(8.0, side * 0.085);
-    if (h.showErrors) {
-      _polylines(canvas, h.extra, _marker(neonPink, swash));
+    // Highlighters under the model, pen lines over it.
+    for (final m in h.marks) {
+      if (m.form == MarkForm.swash) _swash(canvas, m, math.max(9.0, side * 0.085));
     }
-    _polylines(canvas, h.strokes, _marker(neonYellow, swash));
     if (showModel) _model(canvas, side);
-    if (h.showErrors) {
-      final pen = Paint()
-        ..color = FeedbackInk.red.withValues(alpha: 0.9)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = math.max(2.0, side * 0.022)
-        ..strokeCap = StrokeCap.round;
-      for (final l in h.missing) {
-        _dashed(canvas, l, pen, dash: math.max(5.0, side * 0.045), gap: math.max(4.0, side * 0.03));
-      }
+    for (final m in h.marks) {
+      if (m.form != MarkForm.swash) _pen(canvas, m, side);
     }
   }
 
-  Paint _marker(Color c, double width) => Paint()
-    ..color = c.withValues(alpha: 0.42)
-    ..style = PaintingStyle.stroke
-    ..strokeWidth = width
-    ..strokeCap = StrokeCap.round
-    ..strokeJoin = StrokeJoin.round
-    ..blendMode = BlendMode.multiply;
+  static double _strength(InkMark m) => m.main ? 1 : 0.5;
+
+  void _swash(Canvas canvas, InkMark m, double width) => _polylines(
+    canvas,
+    [m.points],
+    Paint()
+      ..color = (m.tone == FeedbackTone.good ? neonGreen : neonYellow).withValues(alpha: 0.55 * _strength(m))
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = width
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round
+      ..blendMode = BlendMode.multiply,
+  );
+
+  void _pen(Canvas canvas, InkMark m, double side) {
+    final thin = math.max(2.0, side * 0.02);
+    final color = FeedbackInk.of(m.tone).withValues(alpha: 0.9 * _strength(m));
+    final pen = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = thin
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+    switch (m.form) {
+      case MarkForm.ghost:
+        _dashed(canvas, m.points, pen..strokeWidth = thin * 1.3, dash: math.max(5.0, side * 0.045), gap: math.max(5.0, side * 0.04));
+      case MarkForm.underline:
+        final drop = Offset(0, math.max(6.0, side * 0.06));
+        final line = [for (final p in m.points) p + drop];
+        _polylines(canvas, [line], pen..strokeWidth = thin * 1.4);
+      case MarkForm.dot:
+        canvas.drawCircle(m.points.first, math.max(5.0, side * 0.04), Paint()..color = color);
+      case MarkForm.ring when m.points.length < 2:
+        canvas.drawCircle(m.points.first, math.max(9.0, m.radius), pen);
+      case MarkForm.ring:
+        _around(canvas, m.points, math.max(14.0, side * 0.13), pen);
+      case MarkForm.swash:
+        break;
+    }
+  }
+
+  /// A line around a piece of ink, as a pen would loop it.
+  void _around(Canvas canvas, List<Offset> l, double width, Paint pen) {
+    var area = Rect.fromPoints(l.first, l.first);
+    for (final p in l) {
+      area = area.expandToInclude(Rect.fromPoints(p, p));
+    }
+    Paint broad(double w, Color c, BlendMode mode) => Paint()
+      ..color = c
+      ..blendMode = mode
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = w
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+    canvas.saveLayer(area.inflate(width + 4), Paint()..color = Color.fromRGBO(0, 0, 0, pen.color.a));
+    _polylines(canvas, [l], broad(width, pen.color.withValues(alpha: 1), BlendMode.srcOver));
+    _polylines(canvas, [l], broad(width - 2 * pen.strokeWidth, const Color(0xFF000000), BlendMode.clear));
+    canvas.restore();
+  }
 
   void _model(Canvas canvas, double side) {
     final h = highlight;

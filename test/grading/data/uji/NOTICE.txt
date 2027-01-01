@@ -1,8 +1,8 @@
-held_out.json
+held_out.json, held_out_more.json (capitals and signs, every other point)
 
 Letters of the 20 writers the donors set apart for tests, as written, in
 hundredths of a millimetre from the top left of the writing box. Test data, not
-part of the app. Extracted by tool/uji/import.dart from:
+part of the app. Extracted by tool/uji/import.dart and tool/uji/words.dart from:
 
   UJI Pen Characters (Version 2) data set, 2008.
   F. Prat, M. J. Castro, D. Llorens, A. Marzal, J. M. Vilar.

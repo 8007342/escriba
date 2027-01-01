@@ -10,15 +10,21 @@ import '../../ink/ink_surface.dart' show GuideKind;
 import '../../ink/writing_canvas.dart';
 import '../../notebook_ui/notebook_ui.dart';
 import '../paper_painter.dart';
+import 'card/ask_line.dart';
 import 'card/card_layout.dart';
 import 'card/card_theme.dart';
+import 'card/erased_ink.dart';
 import 'card/hand_fade.dart';
+import 'card/kind_icons.dart';
 import 'card/lift_hint.dart';
-import 'card/praise_note.dart';
+import 'card/look_alikes.dart';
 import 'card/rail.dart';
 import 'card/slot_layers.dart';
 import 'card/spot.dart';
+import 'card/teacher_note.dart';
+import 'card/word_art.dart';
 import 'common.dart';
+import 'doodle_row.dart';
 import 'error_highlight.dart';
 import 'fluency_strip.dart';
 import 'pages.dart';
@@ -56,7 +62,21 @@ class PracticePage extends StatelessWidget {
           return NothingToLearn(title: 'Practice', onLanguages: onLanguages);
         }
         return switch (side) {
-          PageSide.left => RuledPage(children: _promptRows(context, card, hide: hidesModelNow(vm, card))),
+          PageSide.left => LayoutBuilder(
+            builder: (context, c) {
+              final l = RulesScope.of(context).lineSpacing;
+              // Whole rows only: what does not fit is below, not cut in half.
+              final rows = (c.maxHeight / l + 0.01).floor();
+              return Align(
+                alignment: Alignment.topCenter,
+                child: SizedBox(
+                  // With the last rule itself.
+                  height: math.min(rows * l + 3, c.maxHeight),
+                  child: RuledPage(children: _promptRows(context, card, hide: hidesModelNow(vm, card), tight: rows < 19)),
+                ),
+              );
+            },
+          ),
           PageSide.right => _WritingPage(vm: vm, card: card, portrait: false),
           PageSide.single => _WritingPage(vm: vm, card: card, portrait: true),
         };
@@ -64,18 +84,24 @@ class PracticePage extends StatelessWidget {
     );
   }
 
-  List<Widget> _promptRows(BuildContext context, PromptCardView card, {bool hide = false}) {
+  /// [tight]: the page has few rows, so none stays blank.
+  List<Widget> _promptRows(BuildContext context, PromptCardView card, {bool hide = false, bool tight = false}) {
     final m = RulesScope.of(context);
     final k = card.known, t = card.target;
     final what = card.isWord ? 'new word' : 'new letter';
-    final showKnownFull = card.knownReference == KnownReferenceMode.full || vm.hintRevealed;
-    final showKnownSubtle = card.knownReference == KnownReferenceMode.subtle && !vm.hintRevealed;
+    final showKnown = card.knownReference == KnownReferenceMode.full || vm.hintRevealed;
+    // On a page of few rows one line says it.
+    final showKnownFull = showKnown && !tight;
+    final showKnownSubtle = showKnown && tight || card.knownReference == KnownReferenceMode.subtle && !vm.hintRevealed;
     final theme = CardTheme.of(card);
     final asks = hide && !card.isReading;
+    final more = [
+      if ((!hide || card.isWord) && card.enrichment != null && !card.enrichment!.isEmpty) ..._enrichmentBlock(context, card.enrichment!),
+    ];
     return [
       PageTitle(theme.titleOf(card), color: theme.color, margin: MarginNote(card.level.label, key: const Key('assistance-level'))),
       if (showKnownFull) ...[
-        PencilLine('you know  (${card.knownScriptName})'),
+        PencilLine(card.isWord ? 'in ${card.knownScriptName} letters' : 'you know  (${card.knownScriptName})'),
         PageRow(
           child: _GlyphBlock(
             glyph: k.glyph,
@@ -106,21 +132,25 @@ class PracticePage extends StatelessWidget {
         margin: MarginNote(t.scriptName, color: NotebookPalette.pencil),
       ),
       if (card.clozeScene != null) ..._clozePrompt(context, card.clozeScene!, t.scriptCode),
+      // Right under the word that was tapped.
+      if (vm.activeMarginGloss != null) _marginGlossBanner(context, vm.activeMarginGloss!),
       if (card.morphLine != null) ..._morphLinePrompt(context, card.morphLine!, t.scriptCode),
       if (card.fluencyStrip != null) FluencyStripRow(strip: card.fluencyStrip!, scriptCode: t.scriptCode),
       PageRow(
         child: _GlyphBlock(
           // On a memory card the notes stand alone: the answer is hidden.
           glyph: asks ? null : t.glyph,
+          lead: asks ? _KindLead(card: card) : null,
           fontFamily: t.promptFont,
           secondHand: card.hand?.second ?? false,
           scriptCode: t.scriptCode,
           direction: t.direction,
           lines: [
             if (card.isReading && hide) const _Line('what does it say?', pencil: true),
-            if (asks) _Line(recallPrompt(card), pencil: true),
+            if (asks && theme == CardTheme.name) _Line('called ${spokenName(t)}'),
             if (card.hand?.twinFont != null && !hide) _Line('in ${card.hand!.twinName}: ${card.hand!.twinGlyph}', fontFamily: card.hand!.twinFont, key: const Key('hand-twin')),
             if (!card.isWord && !hide) _Line(t.name, scriptCode: t.scriptCode),
+            if (!card.isWord && !hide && falseTwinOf(t.glyph) != null) _Line('looks like a Latin ${falseTwinOf(t.glyph)}, but is not', key: const Key('false-twin')),
             if (t.transliteration.isNotEmpty && !((card.hidesTransliteration || card.isReading) && hide))
               _Line('sounds like “${t.transliteration}”'),
             // The known shape matters more here than an example.
@@ -132,17 +162,20 @@ class PracticePage extends StatelessWidget {
                 direction: TextDirection.ltr,
               ),
             if (hide && t.recallHint.isNotEmpty) _Line(t.recallHint, scriptCode: t.scriptCode),
-            if (t.exampleMeaning.isNotEmpty && !(card.isReading && hide) && (card.isWord || card.hand?.twinFont == null)) _Line('= ${t.exampleMeaning}', pencil: true),
+            if (t.exampleMeaning.isNotEmpty && !(card.isReading && hide) && (card.isWord || card.hand?.twinFont == null))
+              _Line(_meaningLine(card, theme, hide), pencil: true),
           ],
         ),
       ),
-      if ((!hide || card.isWord) && card.enrichment != null && !card.enrichment!.isEmpty) ..._enrichmentBlock(context, card.enrichment!),
-      if (vm.activeMarginGloss != null) _marginGlossBanner(context, vm.activeMarginGloss!),
       if (!(card.isReading && hide)) PageRow(
         child: SizedBox(
           height: m.lineSpacing,
-          child: Row(
-            children: [
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: AlignmentDirectional.centerStart,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
               ScribbleButton(
                 key: const Key('practice-hear'),
                 label: card.isDictation ? 'listen again' : 'hear it',
@@ -161,14 +194,17 @@ class PracticePage extends StatelessWidget {
                 ),
               ],
             ],
+            ),
           ),
         ),
       ),
       if (vm.styles.isNotEmpty && !asks) ...[
-        const BlankLine(),
+        if (!tight) const BlankLine(),
         PencilLine('which hand do you like?', margin: MarginNote('style', color: NotebookPalette.pencil)),
-        for (final st in vm.styles) _StyleVote(vm: vm, style: st, size: m.lineSpacing * 0.95),
+        for (final st in vm.styles) _StyleVote(vm: vm, style: st, size: m.lineSpacing * 0.62),
       ],
+      // What may not fit comes last; the page scrolls.
+      ...more,
     ];
   }
 
@@ -181,45 +217,29 @@ class PracticePage extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             if (e.ipa != null && e.ipa!.isNotEmpty)
-              OnRules(
-                child: Text(
+              HandText(
                   'IPA  ${e.ipa!}',
-                  key: const Key('enrichment-ipa'),
-                  style: HandStyles.small(m, color: NotebookPalette.pencil),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
+                key: const Key('enrichment-ipa'),
+                style: HandStyles.small(m, color: NotebookPalette.pencil),
               ),
             if ((e.etymology != null && e.etymology!.isNotEmpty) ||
                 (e.morphology != null && e.morphology!.isNotEmpty))
-              OnRules(
-                child: Text(
+              HandText(
                   [if (e.morphology != null) e.morphology!, if (e.etymology != null) e.etymology!].join(' · '),
-                  key: const Key('enrichment-etymology'),
-                  style: HandStyles.small(m, color: NotebookPalette.ink),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
+                key: const Key('enrichment-etymology'),
+                style: HandStyles.small(m, color: NotebookPalette.ink),
               ),
             if (e.echoes.isNotEmpty)
-              OnRules(
-                child: Text(
+              HandText(
                   'echoes: ${e.echoes.map((x) => '${x.text} (${x.translit})').join(' ↔ ')}',
-                  key: const Key('enrichment-echoes'),
-                  style: HandStyles.small(m, color: NotebookPalette.pencil),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
+                key: const Key('enrichment-echoes'),
+                style: HandStyles.small(m, color: NotebookPalette.pencil),
               ),
             if (e.idioms.isNotEmpty || e.examples.isNotEmpty)
-              OnRules(
-                child: Text(
+              HandText(
                   e.idioms.isNotEmpty ? e.idioms.first : e.examples.first,
-                  key: const Key('enrichment-idioms'),
-                  style: HandStyles.small(m, color: NotebookPalette.pencil),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
+                key: const Key('enrichment-idioms'),
+                style: HandStyles.small(m, color: NotebookPalette.pencil),
               ),
           ],
         ),
@@ -235,22 +255,19 @@ class PracticePage extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            OnRules(
-              child: Text(
-                [line.root, if (line.title.isNotEmpty) line.title].join('  ·  '),
-                style: HandStyles.small(m, color: NotebookPalette.pencil),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
+            HandText(
+              [line.root, if (line.title.isNotEmpty) line.title].join('  ·  '),
+              style: HandStyles.small(m, color: NotebookPalette.pencil),
             ),
-            OnRules(
-              child: Wrap(
-                spacing: 8,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                children: [
-                  for (final (i, st) in line.steps.indexed) ...[
-                    if (i > 0) Text('→', style: HandStyles.small(m, color: NotebookPalette.pencil)),
-                    Text(
+            // Each on the rules, so that a second row falls on the next one.
+            Wrap(
+              spacing: 8,
+              children: [
+                for (final (i, st) in line.steps.indexed) ...[
+                  if (i > 0) OnRules(hug: true, child: Text('→', style: HandStyles.small(m, color: NotebookPalette.pencil))),
+                  OnRules(
+                    hug: true,
+                    child: Text(
                       st.meaning.isEmpty ? st.text : '${st.text} (${st.meaning})',
                       key: Key('morph-step-$i'),
                       style: HandStyles.script(
@@ -259,9 +276,9 @@ class PracticePage extends StatelessWidget {
                         color: i == line.activeIndex ? NotebookPalette.ink : NotebookPalette.pencil,
                       ),
                     ),
-                  ],
+                  ),
                 ],
-              ),
+              ],
             ),
           ],
         ),
@@ -279,41 +296,42 @@ class PracticePage extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             TlatoaniMacronScene(sceneKey: scene.sceneKey, title: scene.title, height: m.lineSpacing * 3.0),
-            const SizedBox(height: 4),
             Wrap(
               spacing: 6,
-              runSpacing: 2,
               children: [
                 for (final (i, tok) in tokens.indexed)
                   if (tok.contains('_'))
-                    Text(
-                      tok,
-                      key: Key('cloze-blank-$i'),
-                      style: HandStyles.body(m, color: NotebookPalette.redPen),
+                    OnRules(
+                    hug: true,
+                      child: Text(
+                        tok,
+                        key: Key('cloze-blank-$i'),
+                        style: HandStyles.body(m, color: NotebookPalette.redPen),
+                      ),
                     )
                   else
                     GestureDetector(
                       key: Key('reading-word-$i'),
+                      behavior: HitTestBehavior.opaque,
                       onTap: () => vm.lookupReadingWord(tok.replaceAll(RegExp(r'[،。؟?!.,]'), '')),
-                      child: Text(
-                        tok,
-                        style: HandStyles.script(scriptCode, m.bodySize, color: NotebookPalette.ink).copyWith(
-                          decoration: TextDecoration.underline,
-                          decorationStyle: TextDecorationStyle.dotted,
-                          decorationColor: NotebookPalette.pencil,
+                      child: OnRules(
+                    hug: true,
+                        child: Text(
+                          tok,
+                          style: HandStyles.script(scriptCode, m.bodySize, color: NotebookPalette.ink).copyWith(
+                            decoration: TextDecoration.underline,
+                            decorationStyle: TextDecorationStyle.dotted,
+                            decorationColor: NotebookPalette.pencil,
+                          ),
                         ),
                       ),
                     ),
               ],
             ),
-            OnRules(
-              child: Text(
+            HandText(
                 'blank ${scene.activeBlankIndex + 1}/${scene.blanks.length}: ${scene.blanks[scene.activeBlankIndex]}  ·  ${scene.meaning}',
                 style: HandStyles.small(m, color: NotebookPalette.pencil),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
               ),
-            ),
           ],
         ),
       ),
@@ -327,14 +345,10 @@ class PracticePage extends StatelessWidget {
       child: Row(
         children: [
           Expanded(
-            child: OnRules(
-              child: Text(
+            child: HandText(
                 '${gloss.word}${gloss.translit.isNotEmpty ? ' (${gloss.translit})' : ''}${gloss.meaning.isNotEmpty ? ' = ${gloss.meaning}' : ''}',
                 style: HandStyles.small(m, color: NotebookPalette.ink),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
               ),
-            ),
           ),
           ScribbleButton(
             label: 'ok',
@@ -371,10 +385,36 @@ class _Line {
   final Key? key;
 }
 
-/// What a card that hides its model asks for, in pencil.
-String recallPrompt(PromptCardView card) => card.isDictation
-    ? 'listen and write what you hear'
-    : (card.isWord ? 'write this word from memory' : 'write this letter from memory');
+/// What the word means. On a card that hides a letter it is said to be the
+/// meaning of the example, not of the letter.
+String _meaningLine(PromptCardView card, CardTheme theme, bool hide) {
+  final t = card.target;
+  if (card.isWord || !hide || t.exampleWord.isEmpty || theme == CardTheme.meaning) return '= ${t.exampleMeaning}';
+  if (theme == CardTheme.missing) return 'the word means “${t.exampleMeaning}”';
+  final word = card.hidesTransliteration ? '' : t.exampleTransliteration;
+  return word.isEmpty ? 'it is in the word for “${t.exampleMeaning}”' : 'as in $word = ${t.exampleMeaning}';
+}
+
+/// In the place of a hidden letter: the card's icon on its marker.
+class _KindLead extends StatelessWidget {
+  const _KindLead({required this.card});
+
+  final PromptCardView card;
+
+  @override
+  Widget build(BuildContext context) {
+    final side = RulesScope.of(context).lineSpacing * 2;
+    final theme = CardTheme.of(card);
+    return SizedBox.square(
+      dimension: side,
+      child: Highlighter(
+        color: theme.color,
+        seed: 'lead-${theme.name}',
+        child: Padding(padding: EdgeInsets.all(side * 0.1), child: CustomPaint(painter: KindIconPainter(theme))),
+      ),
+    );
+  }
+}
 
 /// A big glyph with its notes on the rules beside it.
 class _GlyphBlock extends StatelessWidget {
@@ -385,7 +425,11 @@ class _GlyphBlock extends StatelessWidget {
     this.direction,
     this.fontFamily,
     this.secondHand = false,
+    this.lead,
   });
+
+  /// Stands in the place of a hidden [glyph], two rules high.
+  final Widget? lead;
 
   /// [glyph] is in the script's second hand.
   final bool secondHand;
@@ -405,7 +449,12 @@ class _GlyphBlock extends StatelessWidget {
     final big = m.lineSpacing * 2.4;
     final glyph = this.glyph;
     if (glyph == null) {
-      return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [for (final l in lines) _line(context, l)]);
+      final notes = Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [for (final l in lines) _line(context, l)]);
+      if (lead == null) return notes;
+      return Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [lead!, SizedBox(width: m.lineSpacing * 0.4), Expanded(child: notes)],
+      );
     }
     return LayoutBuilder(
       builder: (context, c) {
@@ -447,40 +496,34 @@ class _GlyphBlock extends StatelessWidget {
       final n = l.highlight!.length;
       return OnRules(
         key: l.key,
-        child: Row(
-          children: [
-            Highlighter(
-              color: l.color!,
-              seed: l.text,
-              child: Text(l.text.substring(0, n), style: style),
-            ),
-            Flexible(
-              child: Text(l.text.substring(n), style: style, maxLines: 1, overflow: TextOverflow.fade, softWrap: false),
-            ),
-          ],
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: AlignmentDirectional.centerStart,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Highlighter(
+                color: l.color!,
+                seed: l.text,
+                child: Text(l.text.substring(0, n), style: style),
+              ),
+              Text(l.text.substring(n), style: style, maxLines: 1, softWrap: false),
+            ],
+          ),
         ),
       );
     }
     if (l.scriptCode != null) {
       // A fading line is clipped above and below too, which cuts dots and
       // tails off: shrink it instead.
-      return FitLine(l.text, key: l.key, style: style, direction: l.direction, minScale: 0.6);
+      return FitLine(l.text, key: l.key, style: style, direction: l.direction, minScale: 0.3);
     }
-    return OnRules(
-      key: l.key,
-      child: Text(
-        l.text,
-        style: style,
-        textDirection: l.direction,
-        maxLines: 1,
-        overflow: TextOverflow.fade,
-        softWrap: false,
-      ),
-    );
+    // Long names and meanings go on to the next rule.
+    return HandText(l.text, key: l.key, style: style, textDirection: l.direction);
   }
 }
 
-class _StyleVote extends StatelessWidget {
+class _StyleVote extends StatelessWidget implements RuledRow {
   const _StyleVote({required this.vm, required this.style, required this.size});
 
   final PracticeViewModel vm;
@@ -496,8 +539,12 @@ class _StyleVote extends StatelessWidget {
         child: Row(
           children: [
             SizedBox(
-              width: m.lineSpacing * 3.6,
-              child: Text(style.name, style: HandStyles.small(m), maxLines: 1),
+              width: m.lineSpacing * 2.6,
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: AlignmentDirectional.centerStart,
+                child: Text(style.name, style: HandStyles.small(m), maxLines: 1),
+              ),
             ),
             // A long word shrinks to fit between the name and the thumbs.
             Expanded(
@@ -614,9 +661,7 @@ class _WritingPageState extends State<_WritingPage> {
     final cell = _writingCell(context);
     final font = t.modelFontFamily ?? fontFamilyFor(t.scriptCode);
     final knownFont = fontFamilyFor(k.scriptCode);
-    final hint = card.movementHint;
     final canPeek = card.knownReference == KnownReferenceMode.hidden && !vm.hintRevealed;
-    final sticker = StickerRoom.of(context);
     return LayoutBuilder(
       builder: (context, c) {
         final layout = CardLayout.of(
@@ -645,9 +690,9 @@ class _WritingPageState extends State<_WritingPage> {
             clipBehavior: Clip.none,
             children: [
               if (widget.portrait) ...[
-                margin(sticker > 0 ? m.lineSpacing : 0, MarginNote(card.level.label, key: const Key('assistance-level'))),
+                margin(0, MarginNote(card.level.label, key: const Key('assistance-level'))),
                 at(
-                  Rect.fromLTRB(math.max(layout.title.left, sticker), layout.title.top, layout.title.right, layout.title.bottom),
+                  layout.title,
                   OnRules(
                     child: Align(
                       alignment: Alignment.centerLeft,
@@ -682,26 +727,20 @@ class _WritingPageState extends State<_WritingPage> {
                 ),
               ),
               // Until the attempt is checked, the verdict's place holds the
-              // movement hint.
-              if (hint != null)
-                at(
-                  layout.notes,
-                  IgnorePointer(
-                    child: AnimatedOpacity(
-                      opacity: fb == null ? 1 : 0,
-                      duration: Duration(milliseconds: fb == null || reduceMotion(context) ? 0 : 100),
-                      child: HandText(
-                        hint,
-                        key: const Key('movement-hint'),
-                        maxLines: 2,
-                        style: HandStyles.small(m).copyWith(fontSize: m.bodySize * 0.9),
-                      ),
-                    ),
+              // question and the movement hint.
+              at(
+                layout.notes,
+                IgnorePointer(
+                  child: AnimatedOpacity(
+                    opacity: fb == null ? 1 : 0,
+                    duration: Duration(milliseconds: fb == null || reduceMotion(context) ? 0 : 100),
+                    child: AskLine(card: card, mirrored: left),
                   ),
                 ),
-              if (fb != null) at(layout.notes, _Feedback(fb: fb, vm: vm, portrait: widget.portrait)),
+              ),
+              if (fb != null) at(layout.notes, TeacherNoteStrip(fb: fb, vm: vm, portrait: widget.portrait)),
               if (known != null) ...[
-                at(layout.knownLabel!, HandText('first ${k.glyph}, as you know it', maxLines: 1, style: HandStyles.small(m))),
+                at(layout.knownLabel!, FitLine('first ${k.glyph}, as you know it', direction: TextDirection.ltr, style: HandStyles.small(m))),
                 at(
                   known.surface,
                   PracticeSlotView(
@@ -726,13 +765,18 @@ class _WritingPageState extends State<_WritingPage> {
                   mirrored: left,
                   covered: card.level == Assistance.coverWriteCompare && vm.cwcCovered && fb == null,
                   onSpeak: speaks ? vm.speakPrompt : null,
-                  showNote: speaks && CardTheme.of(card) != CardTheme.sound && !vm.quickSettings.ttsMuted,
+                  showArt: layout.drawing == null,
+                  showNote: speaks && !const {CardTheme.hear, CardTheme.sound, CardTheme.name}.contains(theme) && !vm.quickSettings.ttsMuted,
                 ),
               ),
-              at(layout.lift, LiftHint(key: const Key('lift-hint'), card: card, mirrored: left)),
+              if ((layout.drawing, wordArtFor(card)) case (final room?, final art?)) at(room, WordArt(art)),
+              at(layout.lift, LiftHint(key: const Key('lift-hint'), card: card)),
               at(
                 layout.rail,
                 CardRail(
+                  columns: layout.railColumns,
+                  shape: true,
+                  onShape: vm.busy ? null : vm.startOverShape,
                   checked: fb != null,
                   pending: vm.autoCheck,
                   onCheck: vm.busy ? null : vm.submit,
@@ -777,6 +821,8 @@ class _WritingPageState extends State<_WritingPage> {
                   pen: pen,
                 ),
               ),
+              if (known != null) BringBack.beside(known.box, ink: vm.inkFor(PracticeSlot.known), marginX: m.marginX),
+              BringBack.beside(layout.box, ink: vm.inkFor(PracticeSlot.target), marginX: m.marginX),
             ],
           ),
         );
@@ -840,7 +886,12 @@ class _About extends StatelessWidget {
     ].join(' ');
     final first = [
       [t.scriptName, if (facts.isNotEmpty) facts].join(' · '),
-      if (t.exampleMeaning.isNotEmpty && !asks) '= ${t.exampleMeaning}',
+      if (t.exampleMeaning.isNotEmpty && !asks)
+        if (card.isWord || !hide || facts.isNotEmpty || CardTheme.of(card) == CardTheme.meaning)
+          '= ${t.exampleMeaning}'
+        // The question says it.
+        else if (CardTheme.of(card) != CardTheme.missing)
+          '· in the word for “${t.exampleMeaning}”',
     ].join(' ');
     final showKnown = card.knownReference == KnownReferenceMode.full || vm.hintRevealed;
     final Widget second;
@@ -955,10 +1006,14 @@ class PracticeSlotView extends StatelessWidget {
     this.strokeHint,
     this.showModel = false,
     this.amongText = false,
+    this.dashedBox = false,
   });
 
   /// Words stand close beside the box: the ✓ / ✗ stays off them.
   final bool amongText;
+
+  /// One letter inside a word is asked.
+  final bool dashedBox;
 
   final InkController ink;
 
@@ -1031,12 +1086,14 @@ class PracticeSlotView extends StatelessWidget {
           brush: brush,
           guide: guides ?? (square ? GuideKind.miZiGe : GuideKind.box),
           guideHeights: guideHeightsFor(scriptCode, font),
+          dashedBox: dashedBox,
           frame: frame,
           semanticsIdentifier: semanticsIdOf(key),
           glyphDirection: direction,
           glyphStyle: glyphStyle,
         ),
-        if (mark?.highlight case final h? when h.hasErrors || showModel && h.hasModel)
+        ErasedInk(ink: ink, brush: brush),
+        if (mark?.highlight case final h? when h.hasMarks || showModel && h.hasModel)
           IgnorePointer(
             child: RepaintBoundary(
               child: CustomPaint(
@@ -1068,7 +1125,8 @@ class PracticeSlotView extends StatelessWidget {
             left: amongText
                 ? (pen.leftHanded ? box.right - markSide * 0.9 : box.left - markSide * 0.1)
                 : pen.leftHanded
-                ? box.right - markSide * 0.75
+                // The coloured tabs begin right behind the box.
+                ? box.right - markSide * 0.9
                 : math.max(pageLeft + 2, box.left - markSide * 0.6),
             top: box.top,
             width: markSide,
@@ -1080,173 +1138,19 @@ class PracticeSlotView extends StatelessWidget {
         // A right-to-left line, on the side away from the icons, low.
         if (direction == TextDirection.rtl)
           Positioned(
-            left: pen.leftHanded ? box.right - m.smallSize * 1.3 : box.left - m.smallSize * 1.2,
+            // In the red margin for a right hand.
+            left: pen.leftHanded ? box.right - m.smallSize * 1.3 : box.left - 14 - m.smallSize * 1.2,
             top: box.bottom - m.smallSize * 1.6,
-            child: IgnorePointer(child: Text('←', key: const Key('rtl-arrow'), style: HandStyles.small(m))),
+            child: IgnorePointer(
+              // The arrow that brings ink back has its place meanwhile.
+              child: ListenableBuilder(
+                listenable: ink,
+                builder: (context, child) => ink.canRestore ? const SizedBox.shrink() : child!,
+                child: Text('←', key: const Key('rtl-arrow'), style: HandStyles.small(m)),
+              ),
+            ),
           ),
       ],
-    );
-  }
-}
-
-/// The teacher's coloured pens: ✓ / ✗ and the verdict, the pace, at most
-/// two notes, and the learner's thumbs on how the attempt looks (trains the
-/// preference model). Each item is written in the pen of its tone: red
-/// mistakes, amber maybes on a highlighter swash, green good, blue
-/// excellent. The verdict line has the full width; the thumbs sit at the
-/// end of the notes line, and both lines shrink to fit rather than clip.
-class _Feedback extends StatelessWidget {
-  const _Feedback({required this.fb, required this.vm, required this.portrait});
-
-  /// The lines above already say what the word sounds like and means.
-  final bool portrait;
-
-  final AttemptFeedbackView fb;
-  final PracticeViewModel vm;
-
-  @override
-  Widget build(BuildContext context) {
-    final m = RulesScope.of(context);
-    final pace = fb.paceRatio == null ? null : '${fb.paceRatio!.toStringAsFixed(1)}× the expected time';
-    TextStyle pen(FeedbackTone t) => HandStyles.body(m, color: FeedbackInk.of(t));
-    Widget fit(Widget child) => FittedBox(
-      fit: BoxFit.scaleDown,
-      alignment: AlignmentDirectional.centerStart,
-      child: child,
-    );
-    final reward = vm.reward;
-    final praised = [?reward?.gloss, ?reward?.bestYet].join(' · ');
-    Widget pencil(String text, String key) =>
-        Text(text, key: Key(key), style: HandStyles.small(m, color: NotebookPalette.pencil));
-    // One line, shrunk to fit: the feedback box is two lines high, and
-    // wrapped notes would be clipped on a phone.
-    Widget line(List<Widget> parts) =>
-        fit(Row(mainAxisSize: MainAxisSize.min, spacing: m.lineSpacing * 0.6, children: parts));
-    // Praise takes the place of the verdict's words and the pace, never of
-    // the notes: with notes below, its gloss stands beside it.
-    final note = reward?.note == null ? null : praiseText(m, reward!);
-    final woah = note != null && reward!.level == RewardLevel.woah;
-    final beside = note != null && !woah && fb.hints.isNotEmpty;
-    final gloss = praised.isEmpty ? null : pencil(praised, 'praise-gloss');
-    Widget under({required bool withGloss}) => line([
-      if (withGloss) ?gloss,
-      for (final (i, h) in fb.hints.take(2).indexed)
-        PenNote(h.text, key: Key('feedback-note-$i'), tone: h.tone, circled: true),
-      if (fb.spokenGloss case final g? when g.isNotEmpty && !portrait) pencil(g, 'feedback-spoken-gloss'),
-    ]);
-    Widget verdict(String paceText) => Text.rich(
-      TextSpan(
-        children: [
-          TextSpan(text: fb.verdictWord, style: fb.compare ? HandStyles.body(m, color: NotebookPalette.pencil) : pen(fb.verdictTone)),
-          if (paceText.isNotEmpty) ...[
-            TextSpan(text: ' · ', style: HandStyles.body(m, color: NotebookPalette.pencil)),
-            TextSpan(text: paceText, style: pen(fb.paceTone)),
-          ],
-        ],
-      ),
-      key: const Key('feedback-verdict'),
-      maxLines: 1,
-      softWrap: false,
-    );
-    final thumbs = [
-      SizedBox(width: m.lineSpacing * 0.3),
-      ThumbDoodle(
-        key: const Key('rate-up'),
-        up: true,
-        chosen: vm.rating == true,
-        size: m.lineSpacing * 0.8,
-        onTap: () => vm.rate(vm.rating == true ? null : true),
-      ),
-      SizedBox(width: m.lineSpacing * 0.2),
-      ThumbDoodle(
-        key: const Key('rate-down'),
-        up: false,
-        chosen: vm.rating == false,
-        size: m.lineSpacing * 0.8,
-        onTap: () => vm.rate(vm.rating == false ? null : false),
-      ),
-    ];
-    PenMark mark(double size) => PenMark(
-      key: Key(fb.compare ? 'verdict-compare' : fb.untidy ? 'verdict-untidy' : fb.legible ? 'verdict-correct' : 'verdict-wrong'),
-      correct: fb.legible,
-      untidy: fb.untidy,
-      open: fb.compare,
-      tone: fb.verdictTone,
-      size: m.lineSpacing * size,
-    );
-    return LayoutBuilder(
-      key: const Key('feedback'),
-      builder: (context, c) {
-        // On a phone the second line has the whole width, so that it can be
-        // read: the thumbs go up beside the praise, which is short.
-        if (c.maxWidth < m.lineSpacing * 9) {
-          // The word for the pace says enough.
-          final short = fb.paceNote ?? pace ?? '';
-          final first = m.lineSpacing * (woah ? 1.2 : 1);
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              SizedBox(
-                height: first,
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    mark(1),
-                    SizedBox(width: m.lineSpacing * 0.3),
-                    Expanded(
-                      child: woah
-                          ? FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: WoahNote(note))
-                          : OnRules(child: note == null ? fit(verdict(short)) : line([note])),
-                    ),
-                    if (fb.legible && note != null) OnRules(child: Row(mainAxisSize: MainAxisSize.min, children: thumbs)),
-                  ],
-                ),
-              ),
-              SizedBox(
-                height: 2 * m.lineSpacing - first,
-                child: Row(
-                  children: [
-                    Expanded(child: under(withGloss: true)),
-                    if (fb.legible && note == null) ...thumbs,
-                  ],
-                ),
-              ),
-            ],
-          );
-        }
-        return Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            mark(portrait ? 1.1 : 1.6),
-            SizedBox(width: m.lineSpacing * 0.3),
-            if (woah) ...[
-              Expanded(child: WoahPraise(note: note, under: under(withGloss: true))),
-              Padding(
-                padding: EdgeInsets.only(top: m.lineSpacing),
-                child: OnRules(child: Row(mainAxisSize: MainAxisSize.min, children: thumbs)),
-              ),
-            ] else
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    OnRules(
-                      child: note == null ? fit(verdict([?pace, ?fb.paceNote].join(' · '))) : line([note, if (beside) ?gloss]),
-                    ),
-                    OnRules(
-                      child: Row(
-                        children: [
-                          Expanded(child: under(withGloss: !beside)),
-                          if (fb.legible) ...thumbs,
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-          ],
-        );
-      },
     );
   }
 }
@@ -1285,6 +1189,7 @@ class _RoundEndPage extends StatelessWidget {
         onChanged: (_) => vm.anotherRound(),
       ),
       const PencilLine('or turn to another page: your progress is saved'),
+      DoodleRow('round ${view.cards} ${view.learned} ${view.words}'),
     ];
     return switch (side) {
       PageSide.left => RuledPage(children: summary),

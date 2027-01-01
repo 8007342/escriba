@@ -161,6 +161,8 @@ class ScriptInfo {
     required this.styles,
     this.secondHand,
     this.refSets = const [],
+    this.wordRefSets = const [],
+    this.joinedWords = false,
     this.demoOnly = false,
     this.betaStrokes = '',
     this.demoFont,
@@ -183,6 +185,14 @@ class ScriptInfo {
 
   /// `assets/refs/<set>` folders to look in for stroke data, in order.
   final List<String> refSets;
+
+  /// Folders looked in first for the characters of a word: shown, never handed
+  /// to the grader.
+  final List<String> wordRefSets;
+
+  /// Letters change with their neighbours: a word's strokes come from a file
+  /// of the whole word, never from those of its letters.
+  final bool joinedWords;
 
   /// The stroke data is shown but never judged: writers of Arabic, Latin,
   /// Cyrillic and Devanagari lift in many ways, so order must not reach the
@@ -298,6 +308,7 @@ class ScriptInfo {
       styles: [ScriptStyle('arab-naskh', 'naskh', ScriptFontFamilies.amiri, nibAngle: _naskhNib, nibWidth: 0.08)],
       betaStrokes: 'هةءكفق',
       refSets: ['arab'],
+      joinedWords: true,
       demoOnly: true,
     ),
     'hans': ScriptInfo(
@@ -361,6 +372,8 @@ class ScriptInfo {
         ScriptStyle('deva-hand', 'handwritten', NotebookFonts.hand, nibAngle: _nagariNib),
       ],
       refSets: ['deva'],
+      wordRefSets: ['deva_words'],
+      joinedWords: true,
       demoOnly: true,
       demoFont: ScriptFontFamilies.notoSansDevanagari,
     ),
@@ -370,6 +383,7 @@ class ScriptInfo {
       iso: 'Hang',
       styles: [ScriptStyle('hang-print', 'handwritten print', ScriptFontFamilies.gowunDodum, nibAngle: _kaiNib, nibWidth: 0.062)],
       refSets: ['hangul'],
+      wordRefSets: ['hangul_words'],
       cjk: true,
       guide: GuideKind.tianZiGe,
     ),

@@ -1,0 +1,6 @@
+Reference medians for the Hangul jamo and syllable blocks, drawn for escriba by
+tool/refs/hangul.lua (original work, no upstream stroke data; see
+docs/research/hangul.md). Stroke order: the standard school order (top to bottom,
+left to right; initial, vowel, final). Positions are fitted to the outlines of
+Gowun Dodum (SIL OFL 1.1, assets/fonts/script/OFL-GowunDodum.txt); no outline data
+is stored here. Same licence as escriba (GPL-3.0).

@@ -26,6 +26,7 @@ class EyeGrader extends FakeGrader {
     String? styleKey,
     StyleProfile? profile,
     RefGlyph? reference,
+    bool forReading = false,
   }) async => readable
       ? super.grade(strokes: strokes, frame: frame, glyph: glyph, style: style)
       : const Assessment(legible: false, scores: Stage0Scores.zero, feedbackKeys: [], judge: Assessment.eye);

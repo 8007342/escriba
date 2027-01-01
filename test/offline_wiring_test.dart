@@ -40,6 +40,21 @@ void main() {
       expect(page.substring(guard, page.indexOf('window.__escribaCover = {')), contains('</script>'));
     });
 
+    test('moves by opacity and transform alone, all of it from the start', () {
+      final style = page.substring(page.indexOf('#cover {'), page.indexOf('@font-face'));
+      expect(style, isNot(anyOf(contains('@keyframes'), contains('animation:'))));
+      for (final m in RegExp(r'transition: (\w+)').allMatches(style)) {
+        expect(m[1], 'opacity');
+      }
+      final script = page.substring(page.indexOf('window.__coverStart ='), page.indexOf('</head>'));
+      expect(script, isNot(contains('requestAnimationFrame')));
+      // The one place that animates, without a delay: WebKit begins a delayed
+      // animation from the main thread, which is busy.
+      expect('.animate('.allMatches(script), hasLength(1));
+      expect(script, contains("el.animate(frames, { duration: ms, fill: 'both' })"));
+      expect(script, isNot(contains('steps(')));
+    });
+
     test('its pictures come from the device first', () {
       final worker = read('web/sw.js');
       expect(worker, contains("new URL('assets/assets/cover/'"));

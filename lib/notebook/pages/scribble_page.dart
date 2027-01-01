@@ -6,31 +6,41 @@ import '../../app/view_models.dart';
 import '../../ink/model.dart' show LessonFrame;
 import '../../notebook_ui/notebook_ui.dart';
 import '../../scribbles/compose.dart' as compose show ScribblePage;
+import '../../scribbles/hint_icons.dart' show kHintTap;
+import '../../scribbles/hint_layer.dart';
+import '../../scribbles/hint_plan.dart';
 import '../../scribbles/hints.dart';
+import '../../scribbles/model.dart' show ScribbleSentence;
 import '../../scribbles/painter.dart';
+import '../../scribbles/reading.dart' show lookingCloser;
 import '../../scribbles/scribble_controller.dart';
 import '../../scribbles/share/share_scribble.dart' show ShareScribble;
 import '../../scribbles/spec.dart';
+import '../../scribbles/spoken_place.dart';
 import '../paper_page.dart' show kTabEdgeZone;
 import '../paper_painter.dart';
 import 'card/card_layout.dart';
-import 'card/praise_note.dart';
 import 'card/rail.dart';
+import 'card/erased_ink.dart';
+import 'card/teacher_note.dart';
 import 'common.dart';
 import 'pages.dart';
 import 'practice_page.dart' show PracticeSlotView;
+import 'stroke_demo.dart' show reduceMotionOf;
 
 /// Side of the lifted corner's tap area; nothing is written there.
 const double kCornerTap = 72;
 
-/// Whether the corner lifts on the left page: for a left hand on a spread,
-/// away from the hand.
-bool cornerAtLeft({required bool landscape, required bool leftHanded}) => landscape && leftHanded;
+/// Whether the corner lifts on the left: for a left hand, whose notebook has
+/// its free edge there.
+bool cornerAtLeft({required bool leftHanded}) => leftHanded;
 
 /// The page of Scribbles ([PracticeLeaf.scribble], `nf-scribbles`): a page of
 /// somebody's notebook with one gap to write in. Nothing else is on it but
 /// the three icons beside the box and, once it is right, the lifted corner
-/// (`scribbles/sticker.dart`). In landscape the left page has the hints.
+/// (`scribbles/sticker.dart`). In landscape most hints come on the left page.
+/// Where the hints lie is settled by `scribbles/hint_plan.dart`, when they
+/// come by `scribbles/hint_flow.dart`.
 class ScribblePage extends StatelessWidget {
   const ScribblePage({super.key, required this.vm, required this.side, this.onLeaf});
 
@@ -46,42 +56,64 @@ class ScribblePage extends StatelessWidget {
     if (c == null) return const RuledPage(children: []);
     return Listen(
       listenable: c,
-      builder: (context) => side == PageSide.left ? _HintsPage(c) : _Written(vm: vm, c: c, side: side),
+      // A touch anywhere: whoever does something needs no help yet.
+      builder: (context) => Listener(
+        onPointerDown: (_) => c.flow.touched(),
+        child: side == PageSide.left ? _HintsPage(c) : _Written(vm: vm, c: c, side: side),
+      ),
     );
   }
 }
 
-/// [notes] at [at], as one still picture.
-Widget _notes(NotesSheet sheet, Rect at) => Positioned.fromRect(
-  rect: at.inflate(NotesPainter.around),
-  child: IgnorePointer(
-    child: Semantics(
-      label: sheet.spoken,
-      child: RasterizedPaint(key: const Key('scribble-notes'), painter: NotesPainter(sheet)),
-    ),
-  ),
-);
+double _noteSize(RuleMetrics m) => m.bodySize * 0.86;
+double _iconSize(RuleMetrics m) => math.max(kHintTap, m.bodySize * 2.3);
 
-class _HintsPage extends StatelessWidget {
+class _HintsPage extends StatefulWidget {
   const _HintsPage(this.c);
 
   final ScribbleController c;
 
   @override
+  State<_HintsPage> createState() => _HintsPageState();
+}
+
+class _HintsPageState extends State<_HintsPage> {
+  Object? _of;
+  HintPlan _plan = const HintPlan();
+  ScribbleSpec? _doodles;
+
+  @override
   Widget build(BuildContext context) {
     final m = RulesScope.of(context), l = m.lineSpacing;
-    final x = c.sentence;
+    final c = widget.c, x = c.sentence;
     return LayoutBuilder(
       builder: (context, box) {
-        final left = m.marginX + 10, width = box.maxWidth - left - 6;
-        final most = (box.maxHeight * 0.55 / l).floor() - 2;
-        final sheet = x == null || most < 1
-            ? null
-            : NotesSheet(notesFor(x, c.hints, c.s.understood), width: width, m: m, most: most, each: true);
+        final of = (x?.id, c.seed, c.s.understood.join(), box.biggest, l);
+        if (_of != of) {
+          _of = of;
+          final area = Rect.fromLTRB(m.marginX + 6, 0.7 * l, box.maxWidth - 8, box.maxHeight * 0.86);
+          final share = x == null ? null : HintShare.split(notesOf(x, c.s.understood, seed: c.seed), c.seed, single: false).left;
+          _plan = share == null ? const HintPlan() : HintPlan.make(share, area: area, size: _noteSize(m) * 1.4, icon: _iconSize(m), seed: c.seed);
+          final h = box.maxHeight - 1.6 * l;
+          _doodles = c.sprinkledBeside(
+            // Free: the corner that lifts for a left hand, and its share icon.
+            compose.ScribblePage(Size(box.maxWidth, h), margin: m.marginX, keepOut: [Rect.fromLTRB(0, h - kCornerTap, kCornerTap + ShareScribble.tap, h)]),
+            _plan.taken,
+          );
+        }
         return RuledSheet(
           child: Stack(
             children: [
-              if (sheet != null && sheet.rules > 0) _notes(sheet, Rect.fromLTWH(left, 2 * l, width, sheet.rules * l)),
+              if (_doodles case final d?)
+                Positioned.fromRect(rect: Offset.zero & d.size, child: RasterizedPaint(painter: ScribblePainter(d, c.library!))),
+              Positioned.fill(
+                child: HintLayer(
+                  plan: _plan,
+                  shown: c.flow.notes,
+                  onMore: c.moreHints,
+                  reduceMotion: reduceMotionOf(context),
+                ),
+              ),
             ],
           ),
         );
@@ -89,6 +121,8 @@ class _HintsPage extends StatelessWidget {
     );
   }
 }
+
+typedef _Planned = ({ScribbleSpec spec, HintPlan plan, ScribbleSpec? picture});
 
 /// The page that is written on.
 class _Written extends StatefulWidget {
@@ -106,11 +140,6 @@ class _WrittenState extends State<_Written> {
   /// The learner's "compare with the model" for [_modelFor].
   bool? _modelChoice;
   AttemptFeedbackView? _modelFor;
-
-  /// The hints of this showing: while it holds ink they stay as they are, so
-  /// that the box does.
-  ScribbleHints? _hints;
-  (String, int)? _hintsOf;
 
   ScribbleController get c => widget.c;
 
@@ -133,52 +162,28 @@ class _WrittenState extends State<_Written> {
     }
     final single = widget.side == PageSide.single;
     final pen = widget.vm.quickSettings.pen;
-    final showing = (x.id, c.seed);
-    if (_hintsOf != showing || c.ink.strokes.isEmpty) {
-      _hintsOf = showing;
-      _hints = c.hints;
-    }
     return LayoutBuilder(
       builder: (context, box) {
         final page = box.biggest;
-        final phone = page.width < 11.5 * l;
-        // One rule for the verdict, then the hints, then the scribble.
-        var top = l;
+        // The top two rules are the verdict's.
+        final top = 2 * l;
         final textLeft = m.marginX + 10;
-        NotesSheet? sheet;
-        if (single) {
-          final most = switch (_hints!) {
-            ScribbleHints.off => 0,
-            ScribbleHints.few => 2,
-            ScribbleHints.lots => phone ? 6 : 5,
-          };
-          if (most > 0) {
-            sheet = NotesSheet(notesFor(x, _hints!, c.s.understood), width: page.width - textLeft - 6, m: m, most: most);
-          }
-        }
-        final band = Rect.fromLTWH(textLeft, top, page.width - textLeft - 6, (sheet?.rules ?? 0) * l);
-        top = band.bottom;
         final paper = Size(page.width, page.height - top);
-        final spec = c.layOut(
+        final laid = c.layOut(
           compose.ScribblePage(
             paper,
             margin: m.marginX,
             leastBox: 96,
             leftHanded: pen.leftHanded,
             rail: const Size(CardLayout.tap, 3 * CardLayout.tap),
-            keepOut: [
-              if (!cornerAtLeft(landscape: !single, leftHanded: pen.leftHanded))
-                // The corner, and the share icon beside it.
-                Rect.fromLTRB(
-                  page.width + kTabEdgeZone - kCornerTap - ShareScribble.tap,
-                  paper.height + l * 1.1 - kCornerTap,
-                  page.width + kTabEdgeZone,
-                  paper.height + l * 1.1,
-                ),
-            ],
+            pictures: true,
+            // Some paper stays free for the hints, shown or not.
+            spare: single ? 0.2 : 0.1,
+            keepOut: _keepOut(paper, m),
           ),
         );
-        if (spec == null) return const RuledSheet(child: SizedBox.expand());
+        if (laid == null) return const RuledSheet(child: SizedBox.expand());
+        final (:spec, :plan, :picture) = _withHints(x, laid, m, single: single);
         final down = Offset(0, top);
         final reading = spec.reading;
         return RuledSheet(
@@ -186,7 +191,6 @@ class _WrittenState extends State<_Written> {
           child: Stack(
             clipBehavior: Clip.none,
             children: [
-              if (sheet != null && sheet.rules > 0) _notes(sheet, band),
               Positioned(
                 left: 0,
                 top: top,
@@ -200,14 +204,52 @@ class _WrittenState extends State<_Written> {
                   ),
                 ),
               ),
+              Positioned(
+                left: 0,
+                top: top,
+                width: spec.size.width,
+                height: spec.size.height,
+                child: SpokenMarker(
+                  key: const Key('spoken-marker'),
+                  spoken: c.s.speech.spokenRange,
+                  spec: spec,
+                  sentence: x,
+                  underline: underlinesVoice(c.seed),
+                  reduceMotion: reduceMotionOf(context),
+                ),
+              ),
+              Positioned(
+                left: 0,
+                top: top,
+                width: spec.size.width,
+                height: spec.size.height,
+                child: HintLayer(
+                  plan: plan,
+                  shown: c.flow.notes,
+                  onMore: c.moreHints,
+                  picture: picture == null ? null : (picture, c.library!),
+                  reduceMotion: reduceMotionOf(context),
+                ),
+              ),
               if (fb != null)
                 Positioned(
-                  // Beside the sticker, which lies over this page's corner.
-                  left: single ? math.max(textLeft, phone ? 112 : 146) : textLeft,
+                  left: textLeft,
                   top: 0,
                   right: 8,
-                  height: l,
-                  child: _Verdict(fb: fb, reward: c.reward),
+                  height: top,
+                  child: ScribbleVerdict(fb: fb, reward: c.reward),
+                )
+              else if (c.looksCloser)
+                Positioned(
+                  key: const Key('scribble-looks-closer'),
+                  left: textLeft,
+                  top: 0,
+                  right: 8,
+                  height: top,
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: Semantics(liveRegion: true, child: Text(lookingCloser, style: HandStyles.small(m))),
+                  ),
                 ),
               ..._box(context, spec, down, pen),
             ],
@@ -217,11 +259,66 @@ class _WrittenState extends State<_Written> {
     );
   }
 
+  /// The page as it opens, the places of its hints, and the drawing that
+  /// comes with them: settled once for each layout.
+  _Planned _withHints(ScribbleSentence x, ScribbleSpec laid, RuleMetrics m, {required bool single}) {
+    final of = (laid, c.s.understood.join(), single);
+    if (_plannedOf == of) return _planned!;
+    _plannedOf = of;
+    final w = laid.size.width, h = laid.size.height;
+    final plan = HintPlan.make(
+      HintShare.split(notesOf(x, c.s.understood, seed: laid.seed), laid.seed, single: single).written,
+      area: Rect.fromLTRB(m.marginX + 4, 0, w - 6, h - 6),
+      size: _noteSize(m),
+      icon: _iconSize(m),
+      seed: laid.seed,
+      taken: [
+        laid.reading.grow(5),
+        ?laid.rail?.grow(2),
+        for (final p in laid.parts)
+          if (p is! SpecDrawing || !p.adornment || p.hint) placeOf(p),
+        for (final k in _keepOut(Size(w, h), m)) Turned.rect(k),
+      ],
+      doodles: [for (final d in laid.drawings) if (d.adornment && !d.hint) d],
+      lines: laid.texts,
+      margin: Rect.fromLTRB(m.marginX - kHintTap, 0, m.marginX + 2, h),
+    );
+    final hint = laid.drawings.where((d) => d.hint).firstOrNull;
+    final spec = c.sprinkled(
+      laid.without({...plan.gone, ?hint}),
+      compose.ScribblePage(laid.size, margin: m.marginX, keepOut: _keepOut(laid.size, m)),
+      [...plan.taken, ?hint?.place],
+      spread: !single,
+    );
+    return _planned = (
+      spec: spec,
+      plan: plan,
+      picture: hint == null ? null : laid.without({for (final p in laid.parts) if (!identical(p, hint)) p}),
+    );
+  }
+
+  Object? _plannedOf;
+  _Planned? _planned;
+
+  /// The corner that lifts, and the share icon beside it.
+  List<Rect> _keepOut(Size paper, RuleMetrics m) => [
+    if (cornerAtLeft(leftHanded: widget.vm.quickSettings.pen.leftHanded)) ...[
+      if (widget.side == PageSide.single)
+        Rect.fromLTRB(0, paper.height + m.lineSpacing * 1.1 - kCornerTap, kCornerTap + ShareScribble.tap, paper.height + m.lineSpacing * 1.1),
+    ] else
+      Rect.fromLTRB(
+        paper.width + kTabEdgeZone - kCornerTap - ShareScribble.tap,
+        paper.height + m.lineSpacing * 1.1 - kCornerTap,
+        paper.width + kTabEdgeZone,
+        paper.height + m.lineSpacing * 1.1,
+      ),
+  ];
+
   List<Widget> _box(BuildContext context, ScribbleSpec spec, Offset down, PenSettings pen) {
     final reading = spec.reading;
     final surface = reading.flat.shift(down);
     final w = c.writing;
-    final info = c.info;
+    final info = c.info, x = c.sentence!;
     final place = CardBox(
       frame: boxFrame(spec.box.flat.shift(down), text: w.text, single: c.isSingle, square: c.square, font: w.style.fontFamily, direction: c.direction),
       reading: surface,
@@ -256,6 +353,7 @@ class _WrittenState extends State<_Written> {
             mark: fb,
             showModel: showModel,
             amongText: true,
+            dashedBox: x.isLetter,
           ),
         ),
       ),
@@ -275,6 +373,7 @@ class _WrittenState extends State<_Written> {
           onModel: hasModel ? () => setState(() => _modelChoice = !showModel) : null,
         ),
       ),
+      BringBack.beside(surface, ink: c.ink, marginX: RulesScope.of(context).marginX),
     ];
   }
 }
@@ -293,13 +392,13 @@ LessonFrame boxFrame(
   final h = box.height;
   final (unit: share, :line) = lineFor(arabicReach(text.replaceAll('\u200D', '')));
   var unit = h * share;
-  if (!single) {
+  if (!square || !single) {
     final ems = FitLine.widthOf(
       text,
       TextStyle(fontFamily: font, fontFamilyFallback: NotebookFonts.fallback, height: 1, fontSize: 100),
       direction,
     ) / 100;
-    unit = math.min(unit, box.width / (ems + 0.5));
+    unit = math.min(unit, box.width / (ems + (single ? 0.16 : square ? 0.2 : 0.5)));
   }
   return LessonFrame(
     left: box.left,
@@ -313,42 +412,4 @@ LessonFrame boxFrame(
         : box.top + h * line,
     unit: unit,
   );
-}
-
-/// The verdict or the praise in one line, and what to look at.
-class _Verdict extends StatelessWidget {
-  const _Verdict({required this.fb, required this.reward});
-
-  final AttemptFeedbackView fb;
-  final RewardView? reward;
-
-  @override
-  Widget build(BuildContext context) {
-    final m = RulesScope.of(context);
-    final r = reward;
-    final note = r?.note == null ? null : praiseText(m, r!);
-    final gloss = [?r?.gloss, ?r?.bestYet].join(' · ');
-    return Align(
-      key: const Key('scribble-verdict'),
-      alignment: Alignment.centerLeft,
-      child: FittedBox(
-        fit: BoxFit.scaleDown,
-        alignment: Alignment.centerLeft,
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          spacing: m.lineSpacing * 0.5,
-          children: [
-            if (note == null)
-              Text(fb.verdictWord, style: HandStyles.body(m, color: fb.compare ? NotebookPalette.pencil : FeedbackInk.of(fb.verdictTone)))
-            else if (r!.level == RewardLevel.woah)
-              WoahNote(note)
-            else
-              note,
-            if (gloss.isNotEmpty) Text(gloss, style: HandStyles.small(m)),
-            for (final h in fb.hints.take(2)) PenNote(h.text, tone: h.tone, circled: true),
-          ],
-        ),
-      ),
-    );
-  }
 }

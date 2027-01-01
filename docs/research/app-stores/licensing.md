@@ -12,7 +12,7 @@ How far the sources were checked: the files in this repository were read directl
 2. To make that clean, and to let anyone else do the same with a fork, add a written **additional permission** for app stores to the GPL-3.0 notice. This is what other GPL apps on the App Store do.
 3. Two bundled data sets are not the owner's and carry share-alike terms that have the same kind of conflict: **KanjiVG** (CC BY-SA 3.0) and **Make Me a Hanzi** (Arphic Public License). The owner cannot give permission for them. This is the one real licensing risk, and it is uncertain, not a clear prohibition. Section 5 gives the options.
 4. One font, **LXGW WenKai**, has a reserved name whose exception is written for web delivery. In a native app the subset should carry another internal name. This is cheap to fix.
-5. Nothing GPL from a third party is in the product today. In particular no espeak-ng and no Piper engine is bundled. It must stay that way on iOS.
+5. Nothing GPL from a third party is in the iPad app. The website has carried eSpeak NG (GPL-3.0) for the downloaded voices since r2-speech (section 4.5). It must stay out of iOS.
 6. Google Play has no such conflict.
 
 ## 2. The known conflict
@@ -128,6 +128,7 @@ See section 5.
 
 ### 4.5 Audio
 
+- **Changed by r2-speech, on the website only:** `tool/tts/runtime.sh` puts ONNX Runtime Web (MIT) and eSpeak NG (GPL-3.0) into `build/web/workers/voice/` as files of their own, with `NOTICE.txt` and the licence texts. Neither is in the repository, and `tool/ios/build.sh` does not run it. The rest of this item describes the time before.
 - **Nothing is bundled.** No espeak-ng, no Piper engine, no ONNX runtime and no voice file is in the repository or in the build. `web/workers/tts_worker.js` contains a catalogue of Piper voice addresses on Hugging Face and code that would run them, but nothing loads the ONNX runtime it needs, so that path never runs today (`native-port.md` 2.2). Speech comes from the browser's own voices.
 - The existing proposal `fluid-learning-tts-and-ml` speaks of "`piper1-gpl` / `espeak-ng` WASM (GPLv3)". **If either were ever built into the iOS app, the App Store route would be closed**, because they are GPL code owned by others and the owner cannot give permission for them. The native app must use system voices, or an engine under a permissive licence.
 - Piper voices have their own licences, set by the data each was trained on, and some forbid commercial use [Mem]. Any future download of voices needs a check per voice. The native plan avoids the question by using system voices.

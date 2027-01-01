@@ -32,7 +32,7 @@ With a free Personal Team the app is installed as `escriba.tlatoani.net.dev` and
 3. `flutter --version` must be the version in the Cloudflare build log; the site takes the newest stable, so `flutter upgrade` usually does it.
 4. `tool/ios/build.sh install`.
 
-Known differences until they are built for iOS: speech, saved progress, sharing, links in Settings, and the cover that the website paints before Flutter starts.
+Known differences until they are built for iOS: sharing, links in Settings, and the cover that the website paints before Flutter starts.
 
 ## Can it be done without owning a Mac?
 
@@ -80,7 +80,7 @@ Not tested anywhere yet: signing for the store, upload, signing on GitHub.
 
 ## Grading differs on macOS
 
-At `0d1eed3`, 12 tests that the forge reports passing on Linux fail on macOS 27.3. The values are identical with Flutter 3.47.7 and 3.50.1, so the Flutter version is not the cause. Different glyph rendering is the likely reason and is untested; so is whether an iPad behaves the same. Do not loosen the thresholds to hide it.
+At `0d1eed3`, 12 tests that the forge reports passing on Linux fail on macOS 27.3. The values are identical with Flutter 3.47.7 and 3.50.1, so the Flutter version is not the cause. Different glyph rendering is the likely reason. iOS does not behave like macOS: see "Grading inside iOS". Do not loosen the thresholds to hide it.
 
 | Test | Measured on macOS | Needed |
 |---|---|---|
@@ -108,8 +108,24 @@ Escriba 1.2.0 (`87b3cea`, Flutter 3.50.4) on this Mac: 11 of the 12 above fail a
 
 `test/scribbles/build_test.dart` needs Lua 5.4 as `lua` on the PATH (`brew install lua@5.4`). With Lua 5.5, `tool/scribbles/build.lua` line 484 stops with "attempt to assign to const variable".
 
+## Grading inside iOS
+
+The original test files can run inside iOS: a file in `integration_test/` sets `Directory.current` to the checkout, which a simulator can read, and calls their `main`. Everything here ran on the iPad (A16) simulator, iOS 27.3, Flutter 3.50.4, debug build. A real iPad has not been measured.
+
+Most tests that fail on macOS pass on iOS: Hebrew, Cyrillic and Latin cursive, joined French, the Latin v, the half-height letter (on 1.2.0). Printed Hebrew was the exception:
+
+| | 1.2.0 | 1.2.1+7 (`4005056`) |
+|---|---|---|
+| Right words accepted | 480 of 534 | 512 of 534 |
+| Words never accepted | ים, כוח, לוח שנה, שנה חדשה | none |
+| Wrong look-alike letters accepted (`variant_harness`) | 1 of 40 | 3 of 40 |
+
+ח lost to ת, and final ם to ס. The masks of iOS and Linux differ by a few edge pixels, and the ink was fitted to the box of the coarse skeleton, where one pixel counts. `Stage0Thresholds.fitToLines` fixed that for Hebrew. Still open: `hebrew_leaning_test` fails on iOS, because ם in ים still loses to ס.
+
+The saved inks, masks and scores are on the branch `work/ios-hebrew-diagnosis`, which is not for merging.
+
 ## Before a tester relies on the app
 
-- Native storage: `lib/storage/default_repository.dart` has no persistent native factory, so progress is expected to be lost on exit (design D2).
-- Speech is silent on native (design D4).
-- The bundle identifier is `escriba.tlatoani.net`, chosen by the owner on 2026-12-31. The launch screen is still Flutter's default.
+- Progress is kept in `Documents/escriba.db` (design D2). Tested on a real SQLite file and seen being created on the simulator; surviving a restart on a real iPad is not confirmed yet.
+- Speech uses the system's voices (design D4). On the simulator there was a voice for every language tried except Macedonian, which stays silent. Silent Mode mutes it.
+- The bundle identifier is `escriba.tlatoani.net`, chosen by the owner on 2026-12-31. The launch screen is the plain colour of the desk (`#8B5A2B`, as in `web/index.html`), until the cover is drawn.

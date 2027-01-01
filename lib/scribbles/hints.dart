@@ -1,20 +1,35 @@
-/// The pencil notes that help to read a scribble (`nf-scribbles` D10): words
-/// with their meaning, and with lots of hints the reading, a related sentence
-/// and what it all means.
+/// The pencil notes that help to read a scribble (`nf-scribbles` D10,
+/// `r2-scribbles` D6): words with their meaning, a mistake struck out beside
+/// the right spelling, and with full hints a related sentence, the reading
+/// and what it all means. None of them shows what stands in the gap. Where
+/// they lie is up to `notes_layout.dart`.
 library;
 
-import 'dart:math' as math;
+import 'package:flutter/foundation.dart' show immutable;
 
-import 'package:flutter/widgets.dart';
-
-import '../notebook_ui/sketch.dart';
-import '../notebook_ui/theme.dart';
+import 'hint_flow.dart' show ScribbleHints;
+import 'misspell.dart';
 import 'model.dart';
-import 'scribble_controller.dart' show ScribbleHints;
+import 'mulberry.dart';
 
-enum NoteKind { word, related, reading, gloss }
+enum NoteKind { word, mistake, related, reading, gloss }
 
-typedef ScribbleNote = ({NoteKind kind, String text});
+@immutable
+class ScribbleNote {
+  const ScribbleNote(this.kind, this.text, {this.meaning, this.wrong});
+
+  final NoteKind kind;
+  final String text;
+
+  /// Of [text], in a language the learner understands.
+  final String? meaning;
+
+  /// A spelling to strike out ([NoteKind.mistake]).
+  final String? wrong;
+
+  /// For who listens to the page: without the mistake.
+  String get spoken => [text, ?meaning].join(' = ');
+}
 
 /// The languages the sentences are explained in.
 const _explains = ['en', 'es', 'fr'];
@@ -30,169 +45,140 @@ String? noteLanguage(String lang, List<String> understood) {
   return lang == 'en' ? null : 'en';
 }
 
-List<ScribbleNote> notesFor(ScribbleSentence s, ScribbleHints level, List<String> understood) {
+/// The notes for [s] at [level], the most useful first. [seed] picks the
+/// mistakes: the same page has the same ones.
+List<ScribbleNote> notesFor(ScribbleSentence s, ScribbleHints level, List<String> understood, {int seed = 0}) {
   if (level == ScribbleHints.off) return const [];
-  final lots = level == ScribbleHints.lots;
+  final (:low, :more) = notesOf(s, understood, seed: seed);
+  return [...low, if (level == ScribbleHints.full) ...more];
+}
+
+/// The Low notes for [s], and what Full adds to them.
+({List<ScribbleNote> low, List<ScribbleNote> more}) notesOf(ScribbleSentence s, List<String> understood, {int seed = 0}) {
   final lang = noteLanguage(s.lang, understood);
-  // Each side keeps its own direction.
-  String own(String t) => '\u2068$t\u2069';
+  final r = Mulberry32.stream(seed, 'notes');
+  final gap = _Gap(s);
   String? meaning(Glossed g) => switch (g.meanings[lang]) {
     null || '' => null,
-    final m => '${own(g.text)} = $m',
+    final m => gap.hide(m),
   };
-  return [
-    for (final w in (lots ? s.words : s.words.take(3)))
-      if (meaning(w) case final t?) (kind: NoteKind.word, text: t),
-    if (lots) ...[
-      if (s.related case final r?) (kind: NoteKind.related, text: meaning(r) ?? own(r.text)),
-      if (s.reading case final r? when r.isNotEmpty) (kind: NoteKind.reading, text: r),
-      if (s.gloss[lang] case final g? when g.isNotEmpty) (kind: NoteKind.gloss, text: g.replaceAll(RegExp(r'\s*\n\s*'), ' ')),
-    ],
+  final words = [for (final w in s.words) if (!gap.shownBy(w.text)) w];
+
+  // A word that is easily misspelt, and how.
+  ScribbleNote? mistaken(Glossed w) {
+    final wrong = [for (final x in mistakesOf(s.lang, w.text)) if (!gap.shownBy(x) && !s.full.contains(x)) x];
+    if (wrong.isEmpty) return null;
+    // The most typical one more often.
+    final x = wrong[wrong.length > 1 && r.chance(0.35) ? 1 : 0];
+    return ScribbleNote(NoteKind.mistake, w.text, meaning: meaning(w), wrong: x);
+  }
+
+  final mistakes = <Glossed, ScribbleNote>{};
+  for (final w in r.shuffled(words)) {
+    if (mistakes.length >= 2) break;
+    if (mistaken(w) case final n?) mistakes[w] = n;
+  }
+  final plain = [
+    for (final w in words)
+      if (!mistakes.containsKey(w))
+        if (meaning(w) case final m?) ScribbleNote(NoteKind.word, w.text, meaning: m),
   ];
+  final spelt = [...mistakes.values], few = [...spelt.take(1), ...plain, ...spelt.skip(1)].take(3).toList();
+  return (
+    low: few,
+    more: [
+      if (s.gloss[lang] case final g? when g.isNotEmpty)
+        ScribbleNote(NoteKind.gloss, gap.hide(g.replaceAll(RegExp(r'\s*\n\s*'), ' '))),
+      for (final n in [...spelt, ...plain]) if (!few.contains(n)) n,
+      if (s.related case final r? when !gap.shownBy(r.text)) ScribbleNote(NoteKind.related, r.text, meaning: meaning(r)),
+      if (s.reading case final r? when r.isNotEmpty)
+        if (gap.hideReading(r) case final t?) ScribbleNote(NoteKind.reading, t),
+    ],
+  );
 }
 
-typedef _Placed = ({TextPainter text, Offset at, bool ring});
-
-/// The notes written on rules [m] apart, [width] wide.
-class NotesSheet {
-  NotesSheet._(this._placed, this.rules, this.notes, this.spacing);
-
-  /// At most [most] rules. [each]: every note starts a rule of its own; else
-  /// words stand side by side.
-  factory NotesSheet(List<ScribbleNote> notes, {required double width, required RuleMetrics m, required int most, bool each = false}) {
-    final l = m.lineSpacing;
-    final placed = <_Placed>[];
-    final shown = <ScribbleNote>[];
-    var rule = 0;
-    var x = 0.0;
-    for (final n in notes) {
-      final ring = n.kind == NoteKind.gloss;
-      final inset = ring ? l * 0.45 : 0.0;
-      TextPainter written(String text, int lines) => TextPainter(
-        text: TextSpan(text: text, style: _style(n.kind, m)),
-        textDirection: TextDirection.ltr,
-        maxLines: lines,
-        strutStyle: StrutStyle(fontFamily: NotebookFonts.title, fontSize: m.bodySize * 0.8, height: l / (m.bodySize * 0.8), forceStrutHeight: true),
-      )..layout(maxWidth: math.max(1, width - 2 * inset - 6));
-      if (n.kind == NoteKind.word && !each && x > 0) {
-        final t = written(n.text, 1);
-        if (!t.didExceedMaxLines && x + t.width <= width) {
-          placed.add((text: t, at: Offset(x, rule * l), ring: false));
-          shown.add(n);
-          x += t.width + l * 0.9;
-          continue;
-        }
-        t.dispose();
-      }
-      if (x > 0) {
-        rule++;
-        x = 0;
-      }
-      // What it all means is worth more than the rest: it keeps two rules.
-      final int last = notes.last.kind == NoteKind.gloss && !ring ? most - math.min<int>(2, most ~/ 2) : most;
-      final int room = math.min<int>(last - rule, switch (n.kind) {
-        NoteKind.word => 1,
-        NoteKind.gloss => 5,
-        _ => 2,
-      });
-      if (room < 1) continue;
-      var text = n.text;
-      var t = written(text, room);
-      while (t.didExceedMaxLines) {
-        final cut = text.replaceFirst(RegExp(r'[\s,;:.]*(\s\S+|\S{3})$'), '');
-        if (cut.isEmpty || cut == text) break;
-        text = cut;
-        t.dispose();
-        t = written('$text…', room);
-      }
-      placed.add((text: t, at: Offset(inset, rule * l), ring: ring));
-      shown.add(n);
-      if (n.kind == NoteKind.word) {
-        x = t.width + l * 0.9;
-        if (!each) continue;
-      }
-      rule += math.max(1, (t.height / l).round());
-      x = 0;
-    }
-    return NotesSheet._(placed, rule + (x > 0 ? 1 : 0), shown, l);
-  }
-
-  static TextStyle _style(NoteKind kind, RuleMetrics m) => kind == NoteKind.reading
-      ? HandStyles.small(m)
-      : TextStyle(
-          fontFamily: NotebookFonts.title,
-          fontFamilyFallback: NotebookFonts.fallback,
-          fontWeight: FontWeight.w700,
-          fontSize: m.bodySize * 0.8,
-          color: NotebookPalette.pencil,
-        );
-
-  final List<_Placed> _placed;
-
-  /// How many rules they take.
-  final int rules;
-
-  /// Those written, in order.
-  final List<ScribbleNote> notes;
-  final double spacing;
-
-  /// For who listens to the page.
-  String get spoken => notes.map((n) => n.text).join('. ');
-
-  void paint(Canvas canvas) {
-    for (final p in _placed) {
-      // Down onto its rule.
-      final at = p.at + Offset(0, spacing * 0.86 - p.text.computeDistanceToActualBaseline(TextBaseline.alphabetic));
-      final r = at & p.text.size;
-      canvas
-        ..save()
-        ..translate(r.center.dx, r.center.dy)
-        // A long line turned as far would leave its rule.
-        ..rotate(-math.min(1.5 * math.pi / 180, spacing * 0.12 / math.max(1, r.width / 2)))
-        ..translate(-r.center.dx, -r.center.dy);
-      p.text.paint(canvas, at);
-      if (p.ring) {
-        canvas.drawPath(
-          _ring(Rect.fromLTRB(r.left - spacing * 0.4, r.top + spacing * 0.06, r.right + spacing * 0.4, r.bottom + spacing * 0.06)),
-          penPaint(NotebookPalette.pencil.withValues(alpha: 0.7), width: 1.3),
-        );
-      }
-      canvas.restore();
+/// What stands in the gap, and how to keep it out of a note.
+class _Gap {
+  _Gap(this.s) {
+    final [before, after] = s.text.split('{}');
+    _from = before.length;
+    if (!s.isLetter) {
+      _word = s.answer.toLowerCase();
+    } else {
+      // The word the letter completes.
+      final a = RegExp(r'[^\s.,!?:;…«»"“”「」、。！？—()،؟¡¿\-]*$').stringMatch(before)!;
+      final b = RegExp(r'^[^\s.,!?:;…«»"“”「」、。！？—()،؟¡¿\-]*').stringMatch(after)!;
+      _word = '$a${s.answer}$b'.toLowerCase();
     }
   }
-}
 
-/// Round a few lines of text in one stroke: flatter than a circle, which
-/// would cut through their ends, and not quite closed.
-Path _ring(Rect r) {
-  final hand = Hand.of('gloss');
-  final path = Path();
-  const steps = 64;
-  // Straight along the lines, round at the ends.
-  final power = 2 / math.max(4.0, math.min(9.0, 2.2 * r.width / r.height));
-  double bend(double v, double p) => v.sign * math.pow(v.abs(), p);
-  for (var i = 0; i <= steps + 3; i++) {
-    final a = -math.pi * 0.7 + 2 * math.pi * i / steps, grow = 1 + 0.012 * i / steps;
-    final p = r.center + Offset(bend(math.cos(a), power) * r.width / 2 * grow, bend(math.sin(a), 0.62) * r.height / 2 * grow) + hand.jo(0.35);
-    i == 0 ? path.moveTo(p.dx, p.dy) : path.lineTo(p.dx, p.dy);
-  }
-  return path;
-}
+  final ScribbleSentence s;
+  late final int _from;
+  late final String _word;
 
-class NotesPainter extends CustomPainter {
-  const NotesPainter(this.sheet);
+  /// Shown where a note would tell.
+  static const blank = '___';
 
-  /// The picture reaches this far beyond the rules, for the ring and tails.
-  static const around = 14.0;
+  bool get _dense => s.lang == 'ja';
 
-  final NotesSheet sheet;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    canvas.translate(around, around);
-    sheet.paint(canvas);
+  /// Whether [text] holds what is asked for, or a form of it.
+  bool shownBy(String text) {
+    final t = text.toLowerCase(), full = s.full.toLowerCase();
+    if (t.contains(_word)) return true;
+    // It runs through the gap.
+    for (var i = full.indexOf(t); i >= 0; i = full.indexOf(t, i + 1)) {
+      if (i < _from + s.answer.length && i + t.length > _from) return true;
+    }
+    if (_dense) return false;
+    // "perro" beside "perros".
+    final stem = _word.length >= 7 ? _word.substring(0, _word.length - 2) : _word.length >= 5 ? _word.substring(0, _word.length - 1) : _word;
+    // Korean words are short, and particles hang on them.
+    final least = s.lang == 'ko' ? 2 : 4;
+    return t.split(RegExp(r"[\s'’.,!?]+")).any((w) => w.length >= least && (w.startsWith(stem) || _word.startsWith(w)));
   }
 
-  @override
-  bool shouldRepaint(NotesPainter old) => !identical(old.sheet, sheet);
+  /// [text] with a line where it would show the answer.
+  String hide(String text) {
+    if (_word.length < 2 && !_dense) return text;
+    final it = RegExp.escape(_word);
+    return text.replaceAll(RegExp(_dense ? it : '(?<![\\p{L}\\p{M}])$it(?![\\p{L}\\p{M}])', caseSensitive: false, unicode: true), blank);
+  }
+
+  /// A reading in Latin letters spells the answer too: its word at the gap is
+  /// left out, and the same word elsewhere (null: the words do not pair up).
+  String? _hideWord(String text) {
+    final gap = RegExp(r'\s+');
+    final read = text.trim().split(gap), full = s.full.trim();
+    if (full.split(gap).length != read.length) return null;
+    final lead = s.full.length - s.full.trimLeft().length;
+    final first = gap.allMatches(full.substring(0, _from - lead)).length;
+    final count = s.answer.split(gap).length;
+    String bare(String w) => w.toLowerCase().replaceAll(RegExp(r'[^\p{L}\p{M}ʿʾ]', unicode: true), '');
+    final out = {for (final w in read.skip(first).take(count)) bare(w)};
+    return [
+      for (final w in read) out.contains(bare(w)) ? '$blank${RegExp(r'[.,!?…]*$').stringMatch(w)}' : w,
+    ].join(' ');
+  }
+
+  /// The reading in kana holds a missing kana among many: only the one at the
+  /// gap is hidden (null: it is not found).
+  String? hideReading(String text) {
+    if (!_dense) return _hideWord(text);
+    if (!s.isLetter) return hide(text);
+    if (!RegExp(r'^[ぁ-ヿ]+$').hasMatch(s.answer)) return text;
+    final [before, after] = s.text.split('{}');
+    final kana = RegExp(r'[ぁ-ヿ]*$').stringMatch(before)!, next = RegExp(r'^[ぁ-ヿ]*').stringMatch(after)!;
+    for (var n = 4; n >= 1; n--) {
+      final a = kana.substring(kana.length - (n < kana.length ? n : kana.length));
+      final b = next.substring(0, n < next.length ? n : next.length);
+      final at = text.indexOf('$a${s.answer}$b');
+      if (a.isEmpty && b.isEmpty) return null;
+      if (at < 0) continue;
+      final from = at + a.length;
+      final out = text.replaceRange(from, from + s.answer.length, blank);
+      // The same word may be said twice.
+      return _word.length < 2 ? out : out.replaceAll(_word, blank);
+    }
+    return null;
+  }
 }

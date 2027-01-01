@@ -1,19 +1,24 @@
-/// Web implementation of [SpeechService]:
-/// 1. Primary tier: Piper ONNX/WASM voices in `web/workers/tts_worker.js` cached
-///    in OPFS (defaulting to small `low` voices <25 MiB, with optional direct
-///    Hugging Face `medium` upgrades).
-/// 2. Immediate zero-download fallback: `window.speechSynthesis` gated by exact
-///    language match (`pickVoice`), synchronous user-gesture unlock, `<180`-char
-///    chunking (in `SpeechScheduler`), and 20 ms WebAudio gain fade on cancel.
+/// Speech in the browser: a downloaded Piper voice (`web/workers/
+/// tts_worker.js`), else the browser's own ([BrowserSpeech]). Here is only
+/// what touches the page; what can go wrong is handled, and tested, in
+/// `browser_speech.dart` and `voice_library.dart`.
 library;
 
 import 'dart:async';
+import 'dart:convert';
 import 'dart:js_interop';
 import 'dart:js_interop_unsafe';
 
 import 'package:flutter/foundation.dart';
 
+import 'browser_speech.dart';
+import 'piper_voices.dart';
 import 'speech_service.dart';
+import 'speech_text.dart';
+import 'spoken.dart';
+import 'spoken_tracker.dart';
+import 'voice_choice.dart';
+import 'voice_library.dart';
 
 SpeechService createPlatformSpeechService() => WebSpeechService();
 
@@ -40,388 +45,480 @@ extension type _JsUtterance._(JSObject _) implements JSObject {
   external set onstart(JSFunction? handler);
   external set onend(JSFunction? handler);
   external set onerror(JSFunction? handler);
+  external set onboundary(JSFunction? handler);
+}
+
+JSObject? _object(JSObject of, String name) {
+  final v = of.getProperty<JSAny?>(name.toJS);
+  return v != null && v.isA<JSObject>() ? v as JSObject : null;
+}
+
+String _string(JSObject of, String name) {
+  final v = of.getProperty<JSAny?>(name.toJS);
+  return v != null && v.isA<JSString>() ? (v as JSString).toDart : '';
+}
+
+double? _number(JSObject of, String name) {
+  final v = of.getProperty<JSAny?>(name.toJS);
+  return v != null && v.isA<JSNumber>() ? (v as JSNumber).toDartDouble : null;
+}
+
+bool _flag(JSObject of, String name) {
+  final v = of.getProperty<JSAny?>(name.toJS);
+  return v != null && v.isA<JSBoolean>() && (v as JSBoolean).toDart;
+}
+
+void _listen(JSObject on, String event, void Function() f, {bool capture = false}) =>
+    on.callMethod<JSAny?>('addEventListener'.toJS, event.toJS, ((JSAny? _) => f()).toJS, capture.toJS);
+
+/// `window.speechSynthesis`.
+class _WindowSynth implements BrowserSynth {
+  _WindowSynth(this._synth);
+
+  static _WindowSynth? find() => switch (_object(_window, 'speechSynthesis')) {
+    final s? => _WindowSynth(s),
+    null => null,
+  };
+
+  final JSObject _synth;
+  _JsUtterance? _kept;
+
+  @override
+  bool get wantsGesture {
+    final nav = _object(_window, 'navigator');
+    return nav != null && _string(nav, 'vendor').startsWith('Apple');
+  }
+
+  @override
+  bool get speaking => _flag(_synth, 'speaking');
+  @override
+  bool get pending => _flag(_synth, 'pending');
+
+  @override
+  List<BrowserVoice> get voices {
+    final v = _synth.callMethod<JSAny?>('getVoices'.toJS);
+    if (v == null || !v.isA<JSArray>()) return const [];
+    return [
+      for (final x in (v as JSArray).toDart)
+        if (x != null && x.isA<JSObject>())
+          if (x as JSObject case final o)
+            BrowserVoice(
+              name: _string(o, 'name'),
+              lang: _string(o, 'lang'),
+              local: _flag(o, 'localService'),
+              uri: _string(o, 'voiceURI'),
+              isDefault: _flag(o, 'default'),
+              handle: o,
+            ),
+    ];
+  }
+
+  @override
+  void speak(BrowserUtterance u) {
+    final js = _JsUtterance(u.text)
+      ..rate = u.rate
+      ..pitch = u.pitch
+      ..volume = u.volume
+      ..onstart = ((JSAny? _) => u.onStart?.call()).toJS
+      ..onend = ((JSAny? _) => u.onEnd?.call()).toJS
+      ..onerror = ((JSObject e) => u.onError?.call(_string(e, 'error'))).toJS
+      ..onboundary = ((JSObject e) => u.onBoundary?.call(_string(e, 'name'), _number(e, 'charIndex')?.toInt() ?? -1)).toJS;
+    if (u.lang.isNotEmpty) js.lang = u.lang;
+    if (u.voice?.handle case final JSObject v) js.voice = v;
+    if (u.volume > 0) _kept = js;
+    _synth.callMethod<JSAny?>('speak'.toJS, js);
+  }
+
+  @override
+  void cancel() {
+    _kept = null;
+    _synth.callMethod<JSAny?>('cancel'.toJS);
+  }
+
+  @override
+  void resume() {
+    if (_flag(_synth, 'paused')) _synth.callMethod<JSAny?>('resume'.toJS);
+  }
+
+  /// The utterance being spoken: it must not be collected.
+  bool get keeps => _kept != null;
 }
 
 class WebSpeechService implements SpeechService {
   WebSpeechService() {
-    _initWorker();
+    try {
+      if (_WindowSynth.find() case final s?) {
+        _browser = BrowserSpeech(
+          s,
+          _tracker,
+          cutter: _segmenter(),
+          online: () {
+            final nav = _object(_window, 'navigator')!;
+            return !nav.has('onLine') || _flag(nav, 'onLine');
+          },
+        );
+        // Asking makes the browser load them.
+        _loaded = s.voices.isNotEmpty;
+      }
+    } catch (_) {}
+    try {
+      _startWorker();
+      _watchPage();
+    } catch (_) {}
   }
 
-  final ValueNotifier<bool> _speaking = ValueNotifier<bool>(false);
-  final Map<String, VoiceStatus> _statuses = {};
-  final Map<int, Completer<JSObject>> _pending = {};
-  _JsWorker? _worker;
-  JSObject? _audioCtx;
-
-  /// The app's one audio context (null before the first touch).
-  JSObject? get audioContext => _audioCtx;
-  JSObject? _activeSource;
-  JSObject? _activeGain;
-  int _reqId = 0;
-  int _speakSeq = 0;
-  bool _unlocked = false;
-
-  /// This device listed no voice at all: later words do not wait for one.
-  bool _noVoices = false;
-
-  /// The utterance being spoken. Chrome drops an utterance nobody refers to
-  /// in the middle of a word, and its `onend` with it.
-  // ignore: unused_field
-  _JsUtterance? _utterance;
-
-  /// Locales whose Piper voice is downloaded and can run. Every other one
-  /// goes to the browser's own voices without asking the worker first.
-  final Set<String> _piper = {};
-  final Set<String> _piperAsked = {};
-
+  final ValueNotifier<bool> _speaking = ValueNotifier(false);
   @override
   ValueListenable<bool> get isSpeaking => _speaking;
 
-  void _initWorker() {
-    try {
-      if (!_window.has('Worker')) return;
-      final w = _JsWorker('workers/tts_worker.js');
-      w.onmessage = ((JSObject event) {
-        final data = event.getProperty<JSAny?>('data'.toJS);
-        if (data == null || !data.isA<JSObject>()) return;
-        final obj = data as JSObject;
-        final idVal = obj.getProperty<JSAny?>('id'.toJS);
-        if (idVal != null && idVal.isA<JSNumber>()) {
-          final id = (idVal as JSNumber).toDartInt;
-          final c = _pending.remove(id);
-          if (c != null && !c.isCompleted) c.complete(obj);
-        }
-        final typeVal = obj.getProperty<JSAny?>('type'.toJS);
-        if (typeVal != null && typeVal.isA<JSString>() && (typeVal as JSString).toDart == 'status') {
-          _updateStatusFromJs(obj);
-        }
-      }).toJS;
-      w.onerror = ((JSObject _) {
-        for (final c in _pending.values) {
-          if (!c.isCompleted) c.completeError('tts_worker error');
-        }
-        _pending.clear();
-        // A worker that failed to load never answers: do not wait for it.
-        _worker = null;
-        _piper.clear();
-      }).toJS;
-      _worker = w;
-    } catch (_) {
+  @override
+  final ValueNotifier<SpokenRange?> spokenRange = ValueNotifier(null);
+  late final SpokenTracker _tracker = SpokenTracker(spokenRange);
+
+  BrowserSpeech? _browser;
+  bool _loaded = false;
+  int _seq = 0;
+
+  // ------------------------------------------------------------- the worker
+
+  _JsWorker? _worker;
+  final Map<int, Completer<JSObject>> _pending = {};
+  int _asked = 0;
+
+  void _startWorker() {
+    if (!_window.has('Worker')) return;
+    final w = _JsWorker('workers/tts_worker.js');
+    w.onmessage = ((JSObject event) {
+      final data = _object(event, 'data');
+      if (data != null) _pending.remove(_number(data, 'id')?.toInt())?.complete(data);
+    }).toJS;
+    w.onerror = ((JSObject _) {
+      // It failed to load, and never answers.
       _worker = null;
-    }
+      for (final c in _pending.values) {
+        c.completeError('tts_worker');
+      }
+      _pending.clear();
+    }).toJS;
+    _worker = w;
   }
 
-  void _updateStatusFromJs(JSObject obj) {
-    final loc = (obj.getProperty<JSAny?>('locale'.toJS) as JSString?)?.toDart;
-    if (loc == null || loc.isEmpty) return;
-    final cached = (obj.getProperty<JSAny?>('cached'.toJS) as JSBoolean?)?.toDart ?? false;
-    final tierStr = (obj.getProperty<JSAny?>('tier'.toJS) as JSString?)?.toDart ?? 'low';
-    final model = (obj.getProperty<JSAny?>('model'.toJS) as JSString?)?.toDart;
-    final ready = (obj.getProperty<JSAny?>('ready'.toJS) as JSBoolean?)?.toDart ?? false;
-    ready ? _piper.add(loc) : _piper.remove(loc);
-    _statuses[loc] = VoiceStatus(
-      locale: loc,
-      cached: cached,
-      tier: tierStr == 'medium' ? VoiceTier.medium : VoiceTier.low,
-      backend: cached ? SpeechBackend.piper : SpeechBackend.webSpeech,
-      huggingFaceModel: model,
-    );
-  }
-
-  Future<JSObject?> _askWorker(Map<String, Object?> msg, {Duration timeout = const Duration(seconds: 12)}) async {
+  /// The answer, or null when it is "no", or late.
+  Future<JSObject?> _ask(Map<String, Object> msg, Duration within) async {
     final w = _worker;
     if (w == null) return null;
-    final id = ++_reqId;
-    final c = Completer<JSObject>();
-    _pending[id] = c;
-    final jsObj = JSObject();
-    jsObj.setProperty('id'.toJS, id.toJS);
-    for (final e in msg.entries) {
-      final v = e.value;
-      if (v is String) {
-        jsObj.setProperty(e.key.toJS, v.toJS);
-      } else if (v is num) {
-        jsObj.setProperty(e.key.toJS, v.toJS);
-      } else if (v is bool) {
-        jsObj.setProperty(e.key.toJS, v.toJS);
-      }
-    }
+    final id = ++_asked;
+    final c = _pending[id] = Completer<JSObject>();
     try {
-      w.postMessage(jsObj);
-      return await c.future.timeout(timeout);
+      w.postMessage({...msg, 'id': id}.jsify());
+      final res = await c.future.timeout(within);
+      return _flag(res, 'ok') ? res : null;
     } catch (_) {
-      _pending.remove(id);
       return null;
+    } finally {
+      _pending.remove(id);
     }
+  }
+
+  // ------------------------------------------------------------- the voices
+
+  final Set<String> _ready = {};
+  late final VoiceLibrary _library = VoiceLibrary(
+    _PageStore(this),
+    onReady: _arrived,
+    needs: (l) => !(_browser?.readsWell(l) ?? false),
+  );
+
+  /// Opening a voice takes a second or two: done before the first word asks
+  /// for it, for the language practised now.
+  bool _opened = false;
+  Future<void> _arrived(PiperVoice v) async {
+    _ready.add(v.id);
+    if (_opened) return;
+    _opened = true;
+    await _PageStore(this).idle();
+    await _ask({'type': 'prefetch', 'voice': v.id, 'text': 'a', 'rate': 1.0}, const Duration(seconds: 30));
+  }
+
+  PiperVoice? _piper(String locale, [String text = '']) {
+    final v = PiperVoice.of(locale);
+    return v != null && _ready.contains(v.id) && PiperVoice.canSay(text) ? v : null;
+  }
+
+  @override
+  ValueListenable<VoiceOffer?> get voiceOffer => _library.offer;
+
+  @override
+  void wantVoices(List<String> locales) => _library.want(locales);
+
+  @override
+  void fetchVoices([String? locale]) => _library.accept(locale);
+
+  @override
+  VoiceStatus voiceStatus(String locale) => VoiceStatus(
+    locale: locale,
+    cached: _piper(locale) != null,
+    backend: _piper(locale) != null
+        ? SpeechBackend.piper
+        : ((_browser?.reads(locale) ?? false) ? SpeechBackend.webSpeech : SpeechBackend.none),
+  );
+
+  // --------------------------------------------------------------- the page
+
+  /// Milliseconds since the page began when the pen or a finger last moved.
+  double _touched = -1e9;
+  static double get _now => _object(_window, 'performance')!.callMethod<JSNumber>('now'.toJS).toDartDouble;
+
+  bool get _hidden => _string(_object(_window, 'document')!, 'visibilityState') == 'hidden';
+
+  void _watchPage() {
+    final document = _object(_window, 'document')!;
+    _listen(document, 'visibilitychange', () {
+      if (_hidden) {
+        // The voice would be cut off, or go on unseen.
+        cancel();
+      } else {
+        _back();
+      }
+    });
+    _listen(_window, 'pageshow', _back);
+    for (final e in ['pointerdown', 'pointermove']) {
+      _listen(_window, e, () => _touched = _now, capture: true);
+    }
+    final navigator = _object(_window, 'navigator')!;
+    if (_object(navigator, 'connection') case final c?) _listen(c, 'change', () => unawaited(_library.run()));
+    _listen(_window, 'online', () => unawaited(_library.run()));
+  }
+
+  void _back() {
+    try {
+      if (!_speaking.value) _browser?.back();
+      _wakeAudio();
+    } catch (_) {}
+  }
+
+  static WordCutter? _segmenter() {
+    final intl = _object(_window, 'Intl');
+    final make = intl?.getProperty<JSAny?>('Segmenter'.toJS);
+    if (make == null || !make.isA<JSFunction>()) return null;
+    final byLang = <String, JSObject>{};
+    return (run) {
+      final lang = run.contains(RegExp('[\u3040-\u30ff]')) ? 'ja' : 'zh';
+      final s = byLang[lang] ??= (make as JSFunction).callAsConstructor<JSObject>(lang.toJS, {'granularity': 'word'}.jsify());
+      final all = _object(_window, 'Array')!.callMethod<JSArray>('from'.toJS, s.callMethod<JSAny?>('segment'.toJS, run.toJS));
+      return [
+        for (final x in all.toDart)
+          if (x as JSObject case final o)
+            if (_flag(o, 'isWordLike'))
+              (start: _number(o, 'index')!.toInt(), end: _number(o, 'index')!.toInt() + _string(o, 'segment').length),
+      ];
+    };
+  }
+
+  // ------------------------------------------------------------- the sound
+
+  JSObject? _audio;
+
+  /// The app's one audio context (null before the first touch).
+  JSObject? get audioContext => _audio;
+  JSObject? _source;
+  JSObject? _gain;
+
+  /// It is suspended again by another app or a locked screen (Safari says
+  /// "interrupted").
+  void _wakeAudio() {
+    if (_audio case final a? when _string(a, 'state') != 'running') a.callMethod<JSAny?>('resume'.toJS);
   }
 
   @override
   void unlockFromGesture() {
     try {
-      // The context can be suspended again (another app, a locked screen).
-      if (_audioCtx case final ctx?) {
-        if ((ctx.getProperty<JSAny?>('state'.toJS) as JSString?)?.toDart == 'suspended') {
-          ctx.callMethod<JSAny?>('resume'.toJS);
-        }
+      if (_audio == null) {
+        final make = _window.getProperty<JSAny?>('AudioContext'.toJS) ?? _window.getProperty<JSAny?>('webkitAudioContext'.toJS);
+        if (make != null && make.isA<JSFunction>()) _audio = (make as JSFunction).callAsConstructor<JSObject>();
       }
+      _wakeAudio();
     } catch (_) {}
-    if (_unlocked) return;
-    _unlocked = true;
     try {
-      final ctor = _window.getProperty<JSAny?>('AudioContext'.toJS) ??
-          _window.getProperty<JSAny?>('webkitAudioContext'.toJS);
-      if (ctor != null && ctor.isA<JSFunction>()) {
-        _audioCtx ??= (ctor as JSFunction).callAsConstructor<JSObject>();
-        final state = (_audioCtx!.getProperty<JSAny?>('state'.toJS) as JSString?)?.toDart;
-        if (state == 'suspended') {
-          _audioCtx!.callMethod<JSAny?>('resume'.toJS);
-        }
-      }
-      final synth = _window.getProperty<JSAny?>('speechSynthesis'.toJS);
-      if (synth != null && synth.isA<JSObject>()) {
-        (synth as JSObject).callMethod<JSAny?>('getVoices'.toJS);
-        // iOS speaks on its own later only once something was spoken inside
-        // a gesture: a silent space.
-        synth.callMethod<JSAny?>('speak'.toJS, _JsUtterance(' ')..volume = 0);
-      }
+      _browser?.unlock();
     } catch (_) {}
   }
 
   @override
   Future<bool> speak(SpeechRequest request) async {
     cancel();
-    final seq = ++_speakSeq;
+    final seq = _seq;
     _speaking.value = true;
+    _library.use(request.locale);
     try {
-      // 1. A downloaded Piper voice.
-      _askPiper(request.locale);
-      final workerRes = !_piper.contains(request.locale) ? null : await _askWorker({
-        'type': 'synthesize',
-        'text': request.text,
-        'locale': request.locale,
-        'rate': request.rate,
-      }, timeout: const Duration(seconds: 4));
-      if (_speakSeq != seq) return false;
-      if (workerRes != null) {
-        final ok = (workerRes.getProperty<JSAny?>('ok'.toJS) as JSBoolean?)?.toDart ?? false;
-        final pcm = workerRes.getProperty<JSAny?>('pcm'.toJS);
-        final sr = (workerRes.getProperty<JSAny?>('sampleRate'.toJS) as JSNumber?)?.toDartInt ?? 22050;
-        if (ok && pcm != null && pcm.isA<JSFloat32Array>()) {
-          final played = await _playPcm(pcm as JSFloat32Array, sr, seq);
-          if (played) return true;
-        }
+      if (_piper(request.locale, request.text) case final v?) {
+        if (await _speakPiper(request, v, seq)) return _seq == seq;
+        if (_seq != seq) return false;
       }
-      if (_speakSeq != seq) return false;
-      // 2. Zero-download immediate fallback: Web Speech API gated by exact voice.lang prefix.
-      return await _speakWebSpeech(request, seq);
-    } finally {
-      if (_speakSeq == seq) _speaking.value = false;
-    }
-  }
-
-  /// Asks once per locale, in the background, whether its Piper voice is
-  /// downloaded and can run.
-  void _askPiper(String locale) {
-    if (_worker == null || !_piperAsked.add(locale)) return;
-    unawaited(_askWorker({'type': 'status', 'locale': locale}));
-  }
-
-  Future<bool> _playPcm(JSFloat32Array pcm, int sampleRate, int seq) async {
-    try {
-      unlockFromGesture();
-      final ctx = _audioCtx;
-      if (ctx == null) return false;
-      final samples = pcm.toDart;
-      if (samples.isEmpty) return false;
-      final buf = ctx.callMethod<JSObject>(
-        'createBuffer'.toJS,
-        1.toJS,
-        samples.length.toJS,
-        sampleRate.toJS,
-      );
-      buf.callMethod<JSAny?>('copyToChannel'.toJS, pcm, 0.toJS);
-      final src = ctx.callMethod<JSObject>('createBufferSource'.toJS);
-      src.setProperty('buffer'.toJS, buf);
-      final gain = ctx.callMethod<JSObject>('createGain'.toJS);
-      src.callMethod<JSAny?>('connect'.toJS, gain);
-      final dest = ctx.getProperty<JSObject>('destination'.toJS);
-      gain.callMethod<JSAny?>('connect'.toJS, dest);
-
-      final completer = Completer<bool>();
-      src.setProperty(
-        'onended'.toJS,
-        ((JSAny? _) {
-          if (!completer.isCompleted) completer.complete(_speakSeq == seq);
-        }).toJS,
-      );
-      _activeSource = src;
-      _activeGain = gain;
-      src.callMethod<JSAny?>('start'.toJS);
-      return await completer.future;
+      return await _browser?.speak(request) ?? false;
     } catch (_) {
       return false;
-    }
-  }
-
-  JSObject? get _synth {
-    final s = _window.getProperty<JSAny?>('speechSynthesis'.toJS);
-    return s != null && s.isA<JSObject>() ? s as JSObject : null;
-  }
-
-  static bool _flag(JSObject o, String name) => (o.getProperty<JSAny?>(name.toJS) as JSBoolean?)?.toDart ?? false;
-
-  static Future<void> _pause(int ms) => Future<void>.delayed(Duration(milliseconds: ms));
-
-  List<JSObject> _voices(JSObject synth) {
-    final v = synth.callMethod<JSAny?>('getVoices'.toJS);
-    if (v == null || !v.isA<JSArray>()) return const [];
-    return [
-      for (final x in (v as JSArray).toDart)
-        if (x != null && x.isA<JSObject>()) x as JSObject,
-    ];
-  }
-
-  Future<bool> _speakWebSpeech(SpeechRequest request, int seq) async {
-    try {
-      final synth = _synth;
-      if (synth == null) return false;
-      // Browsers load their voices after the page: the first word would find
-      // an empty list. Wait for them a moment.
-      var voices = _voices(synth);
-      for (var i = 0; voices.isEmpty && !_noVoices && i < 15; i++) {
-        await _pause(100);
-        if (_speakSeq != seq) return false;
-        voices = _voices(synth);
-      }
-      _noVoices = voices.isEmpty;
-      if (_noVoices) return false;
-      // A word right after a cancel is dropped by Chrome and Safari.
-      for (var i = 0; (_flag(synth, 'speaking') || _flag(synth, 'pending')) && i < 6; i++) {
-        await _pause(40);
-      }
-      if (_speakSeq != seq) return false;
-      final langs = [
-        for (final v in voices)
-          (lang: (v.getProperty<JSAny?>('lang'.toJS) as JSString?)?.toDart ?? '', local: _flag(v, 'localService')),
-      ];
-      final failed = <int>{};
-      for (var attempt = 0; attempt < 2; attempt++) {
-        final i = pickVoice(langs, [request.locale, ...request.fallbackLocales], skip: failed);
-        // Voices are listed but none speaks the language: silence is better
-        // than Arabic read by an English voice.
-        if (i == null) return false;
-        final spoken = await _utter(synth, request, seq, voices[i], langs[i].lang);
-        if (_speakSeq != seq) return false;
-        if (spoken) return true;
-        failed.add(i);
-        synth.callMethod<JSAny?>('cancel'.toJS);
-        await _pause(80);
-        if (_speakSeq != seq) return false;
-      }
-      return false;
-    } catch (_) {
-      return false;
-    }
-  }
-
-  /// Speaks [request] with [voice]; false when it failed or never started.
-  Future<bool> _utter(JSObject synth, SpeechRequest request, int seq, JSObject voice, String lang) async {
-    final done = Completer<bool>();
-    void finish(bool ok) {
-      if (!done.isCompleted) done.complete(ok);
-    }
-
-    var started = false;
-    final u = _JsUtterance(request.text)
-      ..lang = lang.replaceAll('_', '-')
-      ..rate = request.rate.clamp(0.5, 2.0)
-      ..pitch = request.pitch.clamp(0.5, 2.0)
-      ..voice = voice;
-    u.onstart = ((JSAny? _) {
-      started = true;
-    }).toJS;
-    u.onend = ((JSAny? _) => finish(true)).toJS;
-    u.onerror = ((JSAny? _) => finish(false)).toJS;
-    _utterance = u;
-    // Left paused by a hidden tab, the queue takes words and says nothing.
-    synth.callMethod<JSAny?>('resume'.toJS);
-    synth.callMethod<JSAny?>('speak'.toJS, u);
-    final watchdog = Timer(const Duration(milliseconds: 2500), () {
-      if (!started && !_flag(synth, 'speaking')) finish(false);
-    });
-    try {
-      return await done.future.timeout(const Duration(seconds: 15), onTimeout: () => started);
     } finally {
-      watchdog.cancel();
-      if (_speakSeq == seq) _utterance = null;
+      if (_seq == seq) _speaking.value = false;
     }
+  }
+
+  static Map<String, Object> _order(String type, SpeechRequest r, PiperVoice v) {
+    final text = SpeechText(r.text).spoken;
+    return {
+      'type': type,
+      'voice': v.id,
+      'text': text,
+      'rate': BrowserSpeech.naturalRate(r.rate, wordsOf(text).length),
+    };
+  }
+
+  Future<bool> _speakPiper(SpeechRequest r, PiperVoice v, int seq) async {
+    // Late, it is ready the next time; now the browser speaks.
+    final res = await _ask(_order('synthesize', r, v), const Duration(milliseconds: 1500));
+    final ctx = _audio;
+    if (res == null || ctx == null || _seq != seq) return false;
+    for (var i = 0; _string(ctx, 'state') != 'running' && i < 6; i++) {
+      _wakeAudio();
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+    }
+    if (_string(ctx, 'state') != 'running' || _seq != seq) return false;
+    final pcm = _object(res, 'pcm')! as JSFloat32Array;
+    final samples = pcm.toDart.length, rate = _number(res, 'sampleRate')!;
+    final buffer = ctx.callMethod<JSObject>('createBuffer'.toJS, 1.toJS, samples.toJS, rate.toJS);
+    buffer.callMethod<JSAny?>('copyToChannel'.toJS, pcm, 0.toJS);
+    final source = ctx.callMethod<JSObject>('createBufferSource'.toJS)..setProperty('buffer'.toJS, buffer);
+    final gain = ctx.callMethod<JSObject>('createGain'.toJS);
+    source.callMethod<JSAny?>('connect'.toJS, gain);
+    gain.callMethod<JSAny?>('connect'.toJS, _object(ctx, 'destination'));
+    final done = Completer<void>();
+    source.setProperty(
+      'onended'.toJS,
+      ((JSAny? _) {
+        if (!done.isCompleted) done.complete();
+      }).toJS,
+    );
+    _source = source;
+    _gain = gain;
+    source.callMethod<JSAny?>('start'.toJS);
+    // The loudspeaker is behind, over Bluetooth by a good part of a second.
+    final behind = (_number(ctx, 'outputLatency') ?? _number(ctx, 'baseLatency') ?? 0) * 1000;
+    final words = (_object(res, 'words')! as JSFloat64Array).toDart;
+    _tracker.begin(r.text, wordsOf(r.text, cutter: _browser?.cutter));
+    _tracker.timedAt([
+      for (var i = 0; i + 1 < words.length; i += 2) (SpeechText(r.text).toOriginal(words[i].toInt()), words[i + 1] * 1000 + behind),
+    ], certain: _flag(res, 'exact'));
+    try {
+      // A context stopped by the system never says that it ended.
+      await done.future.timeout(Duration(milliseconds: (samples / rate * 1000 + behind).round() + 1500), onTimeout: () {});
+    } finally {
+      if (_seq == seq) _tracker.end();
+    }
+    return true;
   }
 
   @override
   Future<void> prefetch(SpeechRequest request) async {
-    // Asking for the voices now makes the browser load them.
     try {
-      if (_synth case final synth?) _voices(synth);
+      if (!_loaded) _loaded = _browser?.synth.voices.isNotEmpty ?? true;
+      if (_piper(request.locale, request.text) case final v?) await _ask(_order('prefetch', request, v), const Duration(seconds: 20));
     } catch (_) {}
-    _askPiper(request.locale);
-    if (!_piper.contains(request.locale)) return;
-    await _askWorker({
-      'type': 'prefetch',
-      'text': request.text,
-      'locale': request.locale,
-      'rate': request.rate,
-    }, timeout: const Duration(seconds: 3));
   }
 
   @override
   void cancel() {
-    _speakSeq++;
-    if (_speaking.value) _speaking.value = false;
-    // 20 ms linear fade-out on active WebAudio PCM buffer to avoid clicks.
+    _seq++;
+    _speaking.value = false;
+    _tracker.end();
     try {
-      final ctx = _audioCtx;
-      final gain = _activeGain;
-      final src = _activeSource;
-      _activeGain = null;
-      _activeSource = null;
-      if (ctx != null && gain != null && src != null) {
-        final now = (ctx.getProperty<JSAny?>('currentTime'.toJS) as JSNumber?)?.toDartDouble ?? 0.0;
-        final param = gain.getProperty<JSObject>('gain'.toJS);
-        param.callMethod<JSAny?>('cancelScheduledValues'.toJS, now.toJS);
-        param.callMethod<JSAny?>('setValueAtTime'.toJS, 1.0.toJS, now.toJS);
-        param.callMethod<JSAny?>('linearRampToValueAtTime'.toJS, 0.0.toJS, (now + 0.02).toJS);
-        src.callMethod<JSAny?>('stop'.toJS, (now + 0.025).toJS);
+      final ctx = _audio, gain = _gain, source = _source;
+      _gain = _source = null;
+      if (ctx != null && gain != null && source != null) {
+        // 20 ms down to silence, against the click.
+        final now = _number(ctx, 'currentTime') ?? 0;
+        _object(gain, 'gain')!
+          ..callMethod<JSAny?>('setValueAtTime'.toJS, 1.toJS, now.toJS)
+          ..callMethod<JSAny?>('linearRampToValueAtTime'.toJS, 0.toJS, (now + 0.02).toJS);
+        source.callMethod<JSAny?>('stop'.toJS, (now + 0.025).toJS);
       }
     } catch (_) {}
     try {
-      final synth = _synth;
-      if (synth != null && (_flag(synth, 'speaking') || _flag(synth, 'pending'))) {
-        synth.callMethod<JSAny?>('cancel'.toJS);
-      }
+      _browser?.cancel();
     } catch (_) {}
-  }
-
-  @override
-  VoiceStatus voiceStatus(String locale) =>
-      _statuses[locale] ?? VoiceStatus(locale: locale, cached: false, backend: SpeechBackend.webSpeech);
-
-  @override
-  Future<bool> upgradeVoice(String locale, {VoiceTier tier = VoiceTier.medium}) async {
-    final res = await _askWorker({
-      'type': 'download',
-      'locale': locale,
-      'tier': tier.name,
-    }, timeout: const Duration(minutes: 2));
-    if (res == null) return false;
-    _updateStatusFromJs(res);
-    return (res.getProperty<JSAny?>('ok'.toJS) as JSBoolean?)?.toDart ?? false;
   }
 
   @override
   void dispose() {
     cancel();
+    _library.dispose();
     _worker?.terminate();
     _worker = null;
     _speaking.dispose();
+    spokenRange.dispose();
+  }
+}
+
+/// The voices' files, kept by the worker.
+class _PageStore implements VoiceStore {
+  _PageStore(this.page);
+
+  final WebSpeechService page;
+
+  @override
+  Fetching get fetching {
+    final nav = _object(_window, 'navigator')!;
+    final c = _object(nav, 'connection');
+    final type = c == null ? '' : _string(c, 'type');
+    return fetchingOn(
+      type: type.isEmpty ? null : type,
+      saveData: c != null && _flag(c, 'saveData'),
+      online: !nav.has('onLine') || _flag(nav, 'onLine'),
+    );
+  }
+
+  @override
+  Future<({int free, Map<String, int> have})?> look() async {
+    final res = await page._ask({
+      'type': 'probe',
+      'voices': jsonEncode([
+        for (final v in PiperVoice.all.values) {'id': v.id, 'size': v.size},
+      ]),
+    }, const Duration(seconds: 20));
+    if (res == null || !_flag(res, 'runtime')) return null;
+    // Whether a better voice is needed depends on the browser's own.
+    for (var i = 0; i < 20 && !(page._loaded = page._loaded || (page._browser?.synth.voices.isNotEmpty ?? true)); i++) {
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+    }
+    return (
+      free: _number(res, 'free')!.toInt(),
+      have: (jsonDecode(_string(res, 'have')) as Map<String, dynamic>).map((k, v) => MapEntry(k, (v as num).toInt())),
+    );
+  }
+
+  @override
+  Future<int?> piece(PiperVoice v) async {
+    final res = await page._ask({
+      'type': 'piece',
+      'voice': v.id,
+      'url': v.url,
+      'size': v.size,
+      'sha256': v.sha256,
+    }, const Duration(minutes: 3));
+    return res == null ? null : _number(res, 'have')?.toInt();
+  }
+
+  @override
+  Future<void> idle() async {
+    while (page._speaking.value || page._hidden || WebSpeechService._now - page._touched < 2000) {
+      await Future<void>.delayed(const Duration(milliseconds: 500));
+    }
+    if (!_window.has('requestIdleCallback')) return;
+    final done = Completer<void>();
+    _window.callMethod<JSAny?>(
+      'requestIdleCallback'.toJS,
+      ((JSAny? _) => done.complete()).toJS,
+      {'timeout': 5000}.jsify(),
+    );
+    await done.future;
   }
 }

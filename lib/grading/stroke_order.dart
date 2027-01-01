@@ -56,6 +56,7 @@ class StrokeOrderMatcher {
     var bestErrors = <int>[];
     var bestInv = -1;
     var bestOrder = 0;
+    ({int stroke, int number})? late;
     final orders = ref.allOrders;
     for (var o = 0; o < orders.length; o++) {
       final rank = {for (var k = 0; k < orders[o].length; k++) orders[o][k]: k};
@@ -75,6 +76,10 @@ class StrokeOrderMatcher {
         bestInv = inv;
         bestErrors = errs;
         bestOrder = o;
+        final first = [for (var k = 0; k < seq.length; k++) k].where((k) => seq[k] != expected[k]).firstOrNull;
+        late = first == null
+            ? null
+            : (stroke: seqIdx[seq.indexOf(expected[first])], number: rank[expected[first]]! + 1);
       }
     }
 
@@ -90,6 +95,7 @@ class StrokeOrderMatcher {
       strokeMatches: matches,
       inversions: math.max(0, bestInv),
       matchedOrder: bestOrder,
+      late: late,
     );
   }
 

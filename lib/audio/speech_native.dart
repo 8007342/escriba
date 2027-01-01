@@ -9,14 +9,42 @@ import 'dart:io' show Platform;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
+import 'browser_speech.dart' show BrowserSpeech;
 import 'speech_service.dart';
+import 'speech_text.dart';
+import 'spoken.dart';
+import 'spoken_tracker.dart';
+import 'voice_library.dart' show VoiceOffer;
 
 SpeechService createPlatformSpeechService() => Platform.isIOS ? NativeSpeechService() : StubSpeechService();
 
 class NativeSpeechService implements SpeechService {
   NativeSpeechService() {
+    channel.setMethodCallHandler(_told);
     unawaited(_languages());
   }
+
+  @override
+  final ValueNotifier<SpokenRange?> spokenRange = ValueNotifier(null);
+  late final SpokenTracker _tracker = SpokenTracker(spokenRange);
+  SpeechText? _text;
+
+  /// The system says when a text begins and which word comes next. [_seq]
+  /// goes with every text: a late word of the one before is not taken.
+  Future<void> _told(MethodCall call) async {
+    final args = call.arguments;
+    final text = _text;
+    if (args is! Map || args['id'] != _seq || text == null) return;
+    switch (call.method) {
+      case 'started':
+        _tracker.part(0, text.original.length, _pace / _rate);
+      case 'word':
+        if (args['start'] case final int i) _tracker.heard(text.toOriginal(i));
+    }
+  }
+
+  double _pace = letterMs;
+  double _rate = 1;
 
   static const channel = MethodChannel('escriba/speech');
 
@@ -66,15 +94,26 @@ class NativeSpeechService implements SpeechService {
     try {
       final language = _pick(await _languages(), [request.locale, ...request.fallbackLocales]);
       if (_seq != seq || language == null) return false;
+      final text = SpeechText(request.text);
+      if (text.spoken.isEmpty) return false;
+      _text = text;
+      _rate = BrowserSpeech.naturalRate(request.rate, wordsOf(text.spoken).length);
+      _tracker.begin(request.text, wordsOf(request.text));
       final spoken = await _ask<bool>('speak', {
-        'text': request.text,
+        'id': seq,
+        'text': text.spoken,
         'language': language,
-        'rate': systemRate(request.rate),
+        'rate': systemRate(_rate),
         'pitch': request.pitch.clamp(0.5, 2.0),
       });
-      return spoken == true && _seq == seq;
+      if (spoken != true || _seq != seq) return false;
+      if (_tracker.pace() case final real?) _pace = (_pace + real * _rate) / 2;
+      return true;
     } finally {
-      if (_seq == seq) _speaking.value = false;
+      if (_seq == seq) {
+        _speaking.value = false;
+        _tracker.end();
+      }
     }
   }
 
@@ -86,6 +125,7 @@ class NativeSpeechService implements SpeechService {
   @override
   void cancel() {
     _seq++;
+    _tracker.end();
     if (!_speaking.value) return;
     _speaking.value = false;
     unawaited(_ask<void>('stop'));
@@ -100,13 +140,20 @@ class NativeSpeechService implements SpeechService {
     return VoiceStatus(locale: locale, cached: has, backend: has ? SpeechBackend.system : SpeechBackend.none);
   }
 
-  /// The voices are the system's: more of them come from its settings.
+  /// The voices are the system's: better ones come from its settings.
   @override
-  Future<bool> upgradeVoice(String locale, {VoiceTier tier = VoiceTier.medium}) async => false;
+  final ValueNotifier<VoiceOffer?> voiceOffer = ValueNotifier(null);
+
+  @override
+  void wantVoices(List<String> locales) {}
+
+  @override
+  void fetchVoices([String? locale]) {}
 
   @override
   void dispose() {
     cancel();
+    channel.setMethodCallHandler(null);
     _speaking.dispose();
   }
 }

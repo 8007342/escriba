@@ -15,6 +15,9 @@ class Glossed {
   final Map<String, String> meanings;
 }
 
+/// What a scribble asks for, the easiest first.
+enum ScribbleTask { letter, word, words, sentence }
+
 /// One sentence with a gap (the record of `plan/scribbles-content.md`).
 class ScribbleSentence {
   const ScribbleSentence({
@@ -24,6 +27,7 @@ class ScribbleSentence {
     required this.text,
     required this.answer,
     this.isLetter = false,
+    this.asks,
     this.item,
     this.kind = 'saying',
     this.topics = const ['world'],
@@ -79,6 +83,13 @@ class ScribbleSentence {
 
   /// A letter is missing, and the word around the gap stands in [text].
   final bool isLetter;
+
+  /// Set when it is made from another (`steps.dart`).
+  final ScribbleTask? asks;
+  ScribbleTask get task => asks ?? (isLetter ? ScribbleTask.letter : ScribbleTask.word);
+
+  /// All of the text is written; what it means is its [title].
+  bool get isWhole => asks == ScribbleTask.sentence;
 
   /// The pack's id of what is asked (`latin.s`, `food.egg`), or null.
   final String? item;
@@ -143,7 +154,39 @@ class ScribbleArt {
     this.bleed = false,
     this.licence = '',
     this.source = '',
+    this.group,
+    this.alike = false,
+    this.names = const {},
   });
+
+  /// A small drawing, from its row in `art.json` (`tool/scribbles/accents.lua`).
+  /// Its topics are those of the taught words it shows.
+  factory ScribbleArt.accent(List<Object?> r, int offset) {
+    final items = _strings(r[7]), group = r[1]! as String, width = _num(r[2], 1), height = _num(r[3], 1);
+    final border = group == 'borders';
+    return ScribbleArt(
+      id: r[0]! as String,
+      tags: {..._strings(r[6]), for (final i in items) i.split('.').first},
+      width: width,
+      height: height,
+      offset: offset,
+      length: r[4]! as int,
+      weight: (r[5]! as int) / 100,
+      spoils: items.toSet(),
+      moods: _strings(r[8]).toSet(),
+      alike: r[9] == 1,
+      names: _strings(r[6]).toSet(),
+      role: 'accent',
+      kind: 'accent',
+      group: group,
+      minSize: border ? 0.3 : 0.075,
+      maxSize: border ? 0.5 : 0.17,
+      size: border ? 0.4 : 0.12,
+      rotate: border ? 4 : 12,
+      // An arrow or a note the wrong way round would still be one.
+      mirror: !const {'music', 'money', 'borders'}.contains(group),
+    );
+  }
 
   factory ScribbleArt.fromJson(Map<String, Object?> j) {
     final id = j['id'], tags = _strings(j['tags']);
@@ -188,8 +231,17 @@ class ScribbleArt {
   /// Where its lines are in `art.bin`.
   final int offset, length;
 
-  /// `main`, `adornment` or `mark`.
+  /// `main`, `adornment`, `mark` or `accent`.
   final String role;
+
+  /// Of an accent: `animals`, `stars`, `borders`, … and whether another one
+  /// shows the same thing.
+  final String? group;
+  final bool alike;
+
+  /// Of an accent: what it shows, without its topics.
+  final Set<String> names;
+  bool get isAccent => role == 'accent';
 
   /// `main`, `adornment`, `landscape`, `frame`, `mark` or `flag`.
   final String kind;
@@ -334,7 +386,8 @@ class ScribbleIndex {
   factory ScribbleIndex.parse(String source) => ScribbleIndex({
     for (final e in ((jsonDecode(source) as Map)['languages'] as Map).entries)
       e.key as String: (
-        track: (e.value as Map)['track'] as String,
+        name: (e.value as Map)['name'] as String,
+        track: e.value['track'] as String,
         beta: e.value['beta'] as bool,
         sentences: e.value['sentences'] as int,
         numbers: e.value['numbers'] as int,
@@ -342,10 +395,10 @@ class ScribbleIndex {
       ),
   });
 
-  /// By language: its track in the app, whether a native reader has checked it
+  /// By language: its English name, its track in the app, whether a native reader has checked it
   /// (not beta), how many sentences it has, how many numbers were ever given,
   /// and the sentences of each topic.
-  final Map<String, ({String track, bool beta, int sentences, int numbers, Map<String, int> topics})> languages;
+  final Map<String, ({String name, String track, bool beta, int sentences, int numbers, Map<String, int> topics})> languages;
 
   /// The language taught by the app's [track], when it has scribbles.
   String? ofTrack(String track) {

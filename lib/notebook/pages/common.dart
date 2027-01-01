@@ -23,13 +23,10 @@ class PageTitle extends StatelessWidget implements RuledRow {
   @override
   Widget build(BuildContext context) {
     final m = RulesScope.of(context);
-    final sticker = StickerRoom.of(context);
-    final note = margin;
     return PageRow(
-      // Under a sticker the note goes to the free line below.
-      margin: note == null || sticker == 0 ? note : Transform.translate(offset: Offset(0, m.lineSpacing), child: note),
+      margin: margin,
       child: Padding(
-        padding: EdgeInsets.only(bottom: m.lineSpacing, left: math.max(0, sticker - m.marginX - 10)),
+        padding: EdgeInsets.only(bottom: m.lineSpacing),
         child: OnRules(
           child: Align(
             alignment: AlignmentDirectional.centerStart,
@@ -48,19 +45,6 @@ class PageTitle extends StatelessWidget implements RuledRow {
       ),
     );
   }
-}
-
-/// How far a sticker on the page's top left corner reaches from its left
-/// edge; the title and its note keep clear of it.
-class StickerRoom extends InheritedWidget {
-  const StickerRoom({super.key, required this.width, required super.child});
-
-  final double width;
-
-  static double of(BuildContext context) => context.dependOnInheritedWidgetOfExactType<StickerRoom>()?.width ?? 0;
-
-  @override
-  bool updateShouldNotify(StickerRoom oldWidget) => oldWidget.width != width;
 }
 
 /// A title in black marker, a little askew, over two strokes of a wide
@@ -94,12 +78,19 @@ class SharpieTitle extends StatelessWidget {
           blendMode: BlendMode.multiply,
           repaintKey: s,
         ),
-        child: Text(
-          text,
-          key: const Key('page-title'),
-          style: HandStyles.title(m, color: _ink),
-          maxLines: 1,
-          softWrap: false,
+        child: LayoutBuilder(
+          builder: (context, c) {
+            // Beside a sticker or in large letters it is written smaller.
+            final style = HandStyles.title(m, color: _ink);
+            final w = FitLine.widthOf(text, style, TextDirection.ltr);
+            return Text(
+              text,
+              key: const Key('page-title'),
+              style: w > c.maxWidth ? style.copyWith(fontSize: style.fontSize! * c.maxWidth / w * 0.98) : style,
+              maxLines: 1,
+              softWrap: false,
+            );
+          },
         ),
       ),
     );
@@ -175,11 +166,13 @@ class PencilLine extends StatelessWidget implements RuledRow {
                 crossAxisAlignment: CrossAxisAlignment.baseline,
                 textBaseline: TextBaseline.alphabetic,
                 children: [
-                  Flexible(child: Text(text, style: _style(m), maxLines: 1, overflow: TextOverflow.ellipsis)),
+                  Flexible(child: FitLine(text, style: _style(m))),
                   const BetaMark(),
                 ],
               ),
             )
+          : maxLines == 1
+          ? FitLine(text, style: _style(m))
           : HandText(text, maxLines: maxLines, style: _style(m)),
     );
   }
@@ -190,7 +183,10 @@ class PencilLine extends StatelessWidget implements RuledRow {
 
 /// A small red "beta": new, and it may be wrong.
 class BetaMark extends StatelessWidget {
-  const BetaMark({super.key});
+  const BetaMark({super.key, this.small = false});
+
+  /// Beside an icon, which does not grow with the text.
+  final bool small;
 
   @override
   Widget build(BuildContext context) {
@@ -198,12 +194,12 @@ class BetaMark extends StatelessWidget {
     return Padding(
       padding: EdgeInsets.only(left: m.lineSpacing * 0.15),
       child: Transform.translate(
-        offset: Offset(0, -m.lineSpacing * 0.16),
+        offset: Offset(0, small ? -5 : -m.lineSpacing * 0.16),
         child: Transform.rotate(
           angle: -0.08,
           child: Text(
             'beta',
-            style: HandStyles.small(m, color: NotebookPalette.redPen).copyWith(fontSize: m.lineSpacing * 0.42, height: 1),
+            style: HandStyles.small(m, color: NotebookPalette.redPen).copyWith(fontSize: math.min(m.lineSpacing * 0.42, small ? 15 : 60), height: 1),
             maxLines: 1,
             softWrap: false,
           ),
@@ -318,8 +314,12 @@ class FitLine extends StatelessWidget {
     return w;
   }
 
+  /// [style] as it is written, with the system's bold text.
+  static TextStyle inked(TextStyle style, {required bool bold}) => bold ? style.copyWith(fontWeight: FontWeight.bold) : style;
+
   @override
   Widget build(BuildContext context) {
+    final style = inked(this.style, bold: MediaQuery.boldTextOf(context));
     return LayoutBuilder(
       builder: (context, c) {
         var s = style;

@@ -20,7 +20,7 @@ void main() {
     final spiral = tester.getRect(find.byKey(const Key('spiral')));
     expect((spiral.center.dx - left.right).abs(), lessThan(2));
     expect((left.right - right.left).abs(), lessThan(1));
-    expect(pageTitle(tester), 'a letter');
+    expect(pageTitle(tester), 'trace a letter');
   });
 
   testWidgets('portrait: one page with the spiral on its left edge', (tester) async {
@@ -54,7 +54,7 @@ void main() {
 
     // Backwards too.
     await openTab(tester, 'practice');
-    expect(pageTitle(tester), 'a letter', reason: 'the open card names itself');
+    expect(pageTitle(tester), 'trace a letter', reason: 'the open card names itself');
   });
 
   testWidgets('portrait flip lands on the right page', (tester) async {
@@ -96,7 +96,7 @@ void main() {
       final layout = NotebookLayout.of(size);
       expect(l.left, lessThanOrEqualTo(28), reason: 'thin desk margin and cover edge on the left');
       expect(size.width - r.right, lessThanOrEqualTo(layout.tabProtrude + 14), reason: 'only the tabs on the right');
-      expect(l.top, lessThan(42));
+      expect(l.top, lessThan(66), reason: 'a fingertip of tabs');
       expect(size.height - l.bottom, lessThan(48));
       expect((l.width - r.width).abs(), lessThan(1));
       // Every tab is fully on screen, and the ruling scales with the page.
@@ -120,7 +120,7 @@ void main() {
       expect(spiral.left, greaterThanOrEqualTo(0));
       expect(page.left, lessThan(36));
       expect(page.width, greaterThan(size.width * 0.82));
-      expect(page.height, greaterThan(size.height * 0.92));
+      expect(page.height, greaterThan(size.height * 0.9));
       // The folded-under back half peeks out below and right of the page.
       final cover = tester
           .widgetList<CustomPaint>(find.byType(CustomPaint))

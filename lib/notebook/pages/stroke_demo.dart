@@ -11,7 +11,8 @@ import '../../notebook_ui/notebook_ui.dart';
 /// arrowhead, inside [box]. Stroke duration scales proportionally to arc length
 /// so short dots play crisply while longer strokes stay easy to follow.
 /// In a word the numbers start again at each character, and a finished
-/// character loses its numbers.
+/// character loses its numbers and steps back to a lighter red until the
+/// word is done.
 class StrokeOrderDemo extends StatefulWidget {
   const StrokeOrderDemo({
     super.key,
@@ -46,6 +47,21 @@ List<double> strokeWeights(List<List<Offset>> strokes) {
   return out;
 }
 
+/// How long [demo] plays.
+Duration demoDuration(StrokeDemoView demo, Duration perStroke) {
+  final d = demoDurationFor(demo.strokes, perStroke);
+  return demo.charStarts.length > 1 ? wordPace(d) : d;
+}
+
+/// A word plays at a letter's pace up to six seconds; what is longer goes
+/// three times as fast, and none lasts more than twelve.
+Duration wordPace(Duration d) {
+  const easy = Duration(seconds: 6), most = Duration(seconds: 12);
+  if (d <= easy) return d;
+  final paced = easy + (d - easy) ~/ 3;
+  return paced < most ? paced : most;
+}
+
 Duration demoDurationFor(List<List<Offset>> strokes, Duration perStroke) {
   if (strokes.isEmpty) return perStroke;
   final weights = strokeWeights(strokes);
@@ -60,7 +76,7 @@ Duration demoDurationFor(List<List<Offset>> strokes, Duration perStroke) {
 class StrokeOrderDemoState extends State<StrokeOrderDemo> with SingleTickerProviderStateMixin {
   late final AnimationController _c = AnimationController(
     vsync: this,
-    duration: demoDurationFor(widget.demo.strokes, widget.perStroke),
+    duration: demoDuration(widget.demo, widget.perStroke),
   );
 
   /// 0..1 over the whole demo.
@@ -87,7 +103,7 @@ class StrokeOrderDemoState extends State<StrokeOrderDemo> with SingleTickerProvi
   void didUpdateWidget(StrokeOrderDemo oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.demo.glyph != widget.demo.glyph) {
-      _c.duration = demoDurationFor(widget.demo.strokes, widget.perStroke);
+      _c.duration = demoDuration(widget.demo, widget.perStroke);
       play();
     }
   }
@@ -133,6 +149,10 @@ class StrokeDemoPainter extends CustomPainter {
     return allNumbers || at < next ? i - starts[char] + 1 : null;
   }
 
+  /// Stroke [i] belongs to a character that is finished while the word is
+  /// still being written: it must not hide the one that follows.
+  bool stepsBack(int i, int at) => t < 1 && !allNumbers && numberOf(i, at) == null;
+
   @override
   void paint(Canvas canvas, Size size) {
     final n = demo.strokes.length;
@@ -144,6 +164,7 @@ class StrokeDemoPainter extends CustomPainter {
       ..strokeWidth = strokeWidth
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round;
+    final faint = Paint.from(ink)..color = NotebookPalette.redPen.withValues(alpha: 0.35);
     final arrowPaint = Paint()
       ..color = NotebookPalette.redPen.withValues(alpha: 0.9)
       ..style = PaintingStyle.fill;
@@ -172,6 +193,7 @@ class StrokeDemoPainter extends CustomPainter {
       final frac = (elapsed / w).clamp(0.0, 1.0);
       elapsed -= w;
 
+      final back = stepsBack(i, at);
       final path = Path()..moveTo(map(pts.first).dx, map(pts.first).dy);
       for (final p in pts.skip(1)) {
         final q = map(p);
@@ -179,9 +201,9 @@ class StrokeDemoPainter extends CustomPainter {
       }
       for (final PathMetric m in path.computeMetrics()) {
         final len = m.length * frac;
-        canvas.drawPath(m.extractPath(0, len), ink);
+        canvas.drawPath(m.extractPath(0, len), back ? faint : ink);
         // Subtle directional arrowhead at the tip of strokes long enough to read.
-        if (len > math.max(8.0, box.width * 0.08)) {
+        if (!back && len > math.max(8.0, box.width * 0.08)) {
           final tangent = m.getTangentForOffset(len);
           if (tangent != null) {
             _drawArrowhead(canvas, tangent.position, -tangent.angle, strokeWidth * 1.45, arrowPaint);

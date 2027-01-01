@@ -60,6 +60,25 @@ void main() {
     expect(h.step, step);
   }
 
+  group('strokes that yield to the pen', () {
+    sequenceTest('go at once, count as help, and come back when the pen rests', (t) async {
+      final h = HintSequence(strokesYield: true)
+        ..attach()
+        ..start(inputs())
+        ..strokesReady();
+      opened.add(h);
+      await until(t, h, HintStep.strokes);
+      h.penDown(null);
+      expect((h.strokes, h.step, h.model), (false, HintStep.full, 1));
+      expect(h.reached, HintStep.strokes);
+      await t.pump(const Duration(seconds: 20));
+      expect(h.strokes, isFalse);
+      h.penRest();
+      await until(t, h, HintStep.strokes);
+      expect(h.strokesRun, 2);
+    });
+  });
+
   group('the steps', () {
     sequenceTest('come in order at the computed times, and then nothing is left', (t) async {
       final i = inputs(), w = hintWaits(i), h = open(i);
@@ -83,6 +102,51 @@ void main() {
       expect((h.strokes, h.moving, h.icon), (true, false, HintIcon.pencil));
       expect(h.reached, HintStep.blank, reason: 'the pen needed none of it');
       expect(SchedulerBinding.instance.hasScheduledFrame, isFalse);
+    });
+
+    sequenceTest('stop where the learner chose, and a tap still shows more', (t) async {
+      for (final reduce in [false, true]) {
+        for (final (progress, last) in [
+          (learning.HintProgress.tap, HintStep.blank),
+          (learning.HintProgress.glimpse, reduce ? HintStep.blank : HintStep.blankAgain),
+          (learning.HintProgress.letter, HintStep.full),
+          (learning.HintProgress.strokes, HintStep.strokes),
+        ]) {
+          final h = HintSequence()
+            ..prefs = (() => learning.HintPrefs(progress: progress))
+            ..reduceMotion = reduce
+            ..attach()
+            ..start(inputs())
+            ..strokesReady();
+          opened.add(h);
+          await t.pump(const Duration(seconds: 1));
+          for (var i = 0; i < 400; i++) {
+            await t.pump(ms * 100);
+          }
+          expect(h.step, last, reason: '${progress.name}, reduced: $reduce');
+          if (last == HintStep.blank) {
+            h.tap();
+            await t.pump(ms * 50);
+            expect(h.step, isNot(HintStep.blank));
+          }
+        }
+      }
+    });
+
+    sequenceTest('wait longer or shorter, as the learner chose', (t) async {
+      final i = inputs(), blank = hintWaits(i).blank;
+      for (final speed in learning.HintSpeed.values) {
+        final h = HintSequence()
+          ..prefs = (() => learning.HintPrefs(speed: speed))
+          ..attach()
+          ..start(i);
+        opened.add(h);
+        var at = 0;
+        for (; h.step == HintStep.blank && at < 60000; at += 10) {
+          await t.pump(ms * 10);
+        }
+        expect(at, closeTo(blank.inMilliseconds * speed.waits, 60), reason: speed.name);
+      }
     });
 
     sequenceTest('the glimpse comes and goes, the model appears along the way', (t) async {
@@ -330,7 +394,7 @@ void main() {
     test('is read within a tenth of the height, by where most of it lies', () {
       final body = line(120, 150, 280, 150);
       final tail = line(150, 206, 180, 208), dot = line(150, 208, 150, 208);
-      final half = line(150, 60, 150, 119), out = line(150, 240, 200, 260), far = line(20, 150, 95, 150);
+      final half = line(150, 60, 150, 119), out = line(150, 240, 200, 260), far = line(20, 150, 85, 150);
       expect(readInk([body, tail, dot, half, out, far], frame), [body, tail, dot]);
       expect(readInk([body, line(150, 60, 150, 125)], frame), hasLength(2));
     });
@@ -551,7 +615,7 @@ void main() {
       final ink = p.inkFor(PracticeSlot.target);
       final slot = t.getRect(find.byKey(const Key('slot-target')));
       await writeStroke(t, strokeIn(t, const Key('slot-target')), start: Duration.zero);
-      await writeStroke(t, [slot.centerRight - const Offset(10, 20), slot.centerRight + const Offset(80, -20)], start: const Duration(seconds: 1));
+      await writeStroke(t, [slot.centerRight - const Offset(10, 20), slot.centerRight + const Offset(600, -20)], start: const Duration(seconds: 1));
       expect(ink.unread, isEmpty);
       await p.submitAttempt();
       await t.pump();

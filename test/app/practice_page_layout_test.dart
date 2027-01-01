@@ -19,7 +19,7 @@ import '../helpers.dart' show loadScriptFonts, loadUiFonts;
 import 'app_helpers.dart';
 
 const screens = [Size(1180, 820), Size(820, 1180), Size(390, 844)];
-const tags = ['tab-practice-start', 'tab-practice-sofar', 'tab-practice-now', 'tab-practice-pen'];
+const tags = ['tab-practice-start', 'tab-practice-sofar', 'tab-practice-now'];
 
 void main() {
   setUpAll(() async {
@@ -122,7 +122,7 @@ void main() {
         p.s.dispose();
       });
 
-      testWidgets('the four tags at $at', (tester) async {
+      testWidgets('the three tags at $at', (tester) async {
         final before = await open(tester, size);
         final wide = tester.getRect(find.byKey(Key(size.width > size.height ? 'page-left' : 'page-single')));
         await tester.pumpWidget(const SizedBox());
@@ -131,7 +131,7 @@ void main() {
         await tester.pump();
         final landscape = size.width > size.height;
         final page = tester.getRect(find.byKey(Key(landscape ? 'page-left' : 'page-single')));
-        final atLeft = left && landscape;
+        final atLeft = left;
         Rect? above;
         for (final id in tags) {
           final r = tester.getRect(find.byKey(Key(id)));
@@ -142,7 +142,7 @@ void main() {
           if (above != null) expect(r.top, greaterThanOrEqualTo(above.bottom));
           above = r;
         }
-        expect(page.width, atLeft ? lessThan(wide.width - 20) : wide.width);
+        expect(page.width, closeTo(wide.width, 0.01), reason: 'the notebook is only turned round');
         await tester.pumpWidget(const SizedBox());
         p.s.dispose();
       });

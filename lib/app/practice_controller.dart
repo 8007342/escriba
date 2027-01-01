@@ -20,6 +20,7 @@ import '../learning/learning.dart' as learning;
 import '../scribbles/scribble_controller.dart';
 import 'adapters.dart';
 import 'arabic_joining.dart';
+import 'ask_name.dart';
 import 'demo_loader.dart';
 import 'e2e.dart';
 import 'help_credit.dart';
@@ -27,164 +28,14 @@ import 'hint_sequence.dart';
 import 'practice_variety.dart';
 import 'reading_margin.dart';
 import 'rewards.dart';
+import 'rivals.dart';
 import 'script_info.dart';
 import 'section.dart' show PracticeLeaf;
 import 'services.dart';
+import 'teacher_feedback.dart';
 import 'view_models.dart';
 
-/// Short red-pen notes for grader feedback keys.
-String hintFor(String key, {String? confusedWith}) => switch (key) {
-  FeedbackKeys.tooLittleInk => 'write a bit more',
-  FeedbackKeys.scribble => 'no scribbles: slow down',
-  FeedbackKeys.shape => 'look at the model again',
-  FeedbackKeys.missingParts => 'a part is missing',
-  FeedbackKeys.extraInk => 'extra marks',
-  FeedbackKeys.confusable => confusedWith == null ? 'looks like another letter' : 'that looks like $confusedWith',
-  FeedbackKeys.confusableDots => 'check the dots',
-  FeedbackKeys.writeLarger => 'write it larger',
-  FeedbackKeys.writeSmaller => 'write it smaller',
-  FeedbackKeys.aspect => 'mind its width',
-  FeedbackKeys.baseline => 'sit it on the line',
-  FeedbackKeys.moveIntoBox => 'write inside the box',
-  FeedbackKeys.strokeCount => 'count the strokes',
-  FeedbackKeys.strokeOrder => 'stroke order: watch the demo',
-  FeedbackKeys.strokeDirection => 'a stroke runs the wrong way',
-  FeedbackKeys.slant => 'keep it upright',
-  FeedbackKeys.fluency => 'one smooth movement',
-  FeedbackKeys.smoothness => 'steadier lines',
-  FeedbackKeys.widthRhythm => 'vary the pressure',
-  _ => key,
-};
-
-/// Tone of a grader feedback key for an attempt that was [legible] or not.
-///
-/// * problem (red): illegible marks, wrong stroke count, order or direction,
-///   and shape faults that made the attempt illegible;
-/// * maybe (amber): the attempt is legible but its shape, size, position or
-///   calligraphy could be better.
-FeedbackTone feedbackToneFor(String key, {required bool legible}) => switch (key) {
-  FeedbackKeys.tooLittleInk ||
-  FeedbackKeys.scribble ||
-  FeedbackKeys.strokeCount ||
-  FeedbackKeys.strokeOrder ||
-  FeedbackKeys.strokeDirection => FeedbackTone.problem,
-  FeedbackKeys.shape ||
-  FeedbackKeys.missingParts ||
-  FeedbackKeys.extraInk ||
-  FeedbackKeys.confusable ||
-  FeedbackKeys.confusableDots => legible ? FeedbackTone.maybe : FeedbackTone.problem,
-  FeedbackKeys.writeLarger ||
-  FeedbackKeys.writeSmaller ||
-  FeedbackKeys.aspect ||
-  FeedbackKeys.baseline ||
-  FeedbackKeys.moveIntoBox => FeedbackTone.maybe,
-  _ when key.startsWith('grading.quality.') => FeedbackTone.maybe,
-  _ => legible ? FeedbackTone.maybe : FeedbackTone.problem,
-};
-
-/// The toned feedback for an attempt: the verdict, at most two notes and
-/// the pace. The level of [facts] sets the tone: a woah is written in blue
-/// and needs no notes, a good attempt has the praise of `Rewards`, and one
-/// that passes with nothing to improve gets a green "easy to read". An
-/// attempt graded while it still looked [unfinished] leads with an amber
-/// "unfinished?" note. [untidy] is neither right nor wrong.
-AttemptFeedbackView toneFeedback({
-  required bool legible,
-  required List<String> keys,
-  String? confusedWith,
-  bool unfinished = false,
-  double? paceRatio,
-  bool hard = false,
-  bool untidy = false,
-  AttemptFacts? facts,
-}) {
-  if (untidy) {
-    return AttemptFeedbackView(
-      legible: false,
-      untidy: true,
-      verdictTone: FeedbackTone.maybe,
-      hints: [
-        // "Look at the model again" would say the same twice, in small print.
-        if (keys.isEmpty || keys.first == FeedbackKeys.shape)
-          const FeedbackNote('I can read it. Now the shape', FeedbackTone.maybe)
-        else ...[
-          const FeedbackNote('I can read it. Now the shape:', FeedbackTone.maybe),
-          FeedbackNote(hintFor(keys.first), FeedbackTone.maybe),
-        ],
-      ],
-    );
-  }
-  final level = facts == null ? RewardLevel.pass : levelOf(facts);
-  final woah = legible && !unfinished && level == RewardLevel.woah;
-  // Quick is only praised for a letter that is also well formed.
-  final a = facts?.assessment;
-  final formed = a == null || (a.ownShape ? level != RewardLevel.pass : a.scores.match >= 0.85);
-  final hints = [
-    if (unfinished) const FeedbackNote(unfinishedHint, FeedbackTone.maybe),
-    if (!woah)
-      for (final k in keys.take(unfinished ? 1 : 2)) FeedbackNote(hintFor(k, confusedWith: confusedWith), feedbackToneFor(k, legible: legible)),
-  ];
-  final clean = legible && hints.isEmpty;
-  final verdict = !legible
-      ? FeedbackTone.problem
-      : woah
-      ? FeedbackTone.excellent
-      : FeedbackTone.good;
-  if (clean && hard) {
-    hints.add(const FeedbackNote('that was a hard one', FeedbackTone.excellent));
-  } else if (clean && level == RewardLevel.pass) {
-    hints.add(const FeedbackNote('easy to read', FeedbackTone.good));
-  }
-  // Praise takes the place of the pace: that it was slow is then a note.
-  final slow = legible && paceRatio != null && paceRatio > 1.5 && level != RewardLevel.pass && hints.length < 2;
-  if (slow) hints.add(FeedbackNote(paceNoteFor(paceRatio)!, FeedbackTone.maybe));
-  return AttemptFeedbackView(
-    legible: legible,
-    verdictTone: verdict,
-    hints: hints,
-    paceRatio: paceRatio,
-    paceNote: paceRatio == null || slow || paceRatio < 0.8 && !(legible && formed) ? null : paceNoteFor(paceRatio),
-    paceTone: paceRatio == null || legible && paceRatio < 0.8 && !formed ? FeedbackTone.good : paceToneFor(paceRatio, legible: legible),
-  );
-}
-
-/// The error highlight of assessment [a] of [strokes] (the graded ink,
-/// slot coordinates) for [glyph]: the regions only on a not-legible attempt,
-/// the strokes the stroke matcher rejected on any attempt, and the model
-/// placed on the ink (null: nothing to show).
-InkHighlightView? highlightView(Assessment a, List<GradingStroke> strokes, String glyph) {
-  final h = a.highlight;
-  List<Offset> line(List<P2> l) => [for (final p in l) Offset(p.x, p.y)];
-  final t = h.fontTransform;
-  final view = InkHighlightView(
-    extra: a.legible ? const [] : [for (final l in h.extra) line(l)],
-    missing: a.legible ? const [] : [for (final l in h.missing) line(l)],
-    strokes: [
-      for (final i in h.strokes)
-        if (i < strokes.length) [for (final p in strokes[i].points) Offset(p.x, p.y)],
-    ],
-    model: t == null ? [for (final l in h.model) line(l)] : const [],
-    modelGlyph: t == null ? null : glyph,
-    modelTransform: t == null ? null : (t.sx, t.kx, t.sy, t.dx, t.dy),
-    showErrors: !a.legible,
-    ownShape: a.ownShape,
-  );
-  return view.hasErrors || view.hasModel ? view : null;
-}
-
-/// Tone of the pace: quick is excellent, slow a maybe ("speed comes with
-/// practice"), the rest good. Speed is not praised on an illegible attempt:
-/// its pace is written in the verdict's red.
-FeedbackTone paceToneFor(double ratio, {bool legible = true}) {
-  if (ratio > 1.5) return FeedbackTone.maybe;
-  if (!legible) return FeedbackTone.problem;
-  if (ratio < 0.8) return FeedbackTone.excellent;
-  return FeedbackTone.good;
-}
-
-/// The hint added when an attempt was graded while it still looked
-/// unfinished (the incomplete wait ran out).
-const unfinishedHint = 'unfinished?';
+export 'teacher_feedback.dart';
 
 /// Longest pause between strokes of [strokes] (null: fewer than two).
 Duration? longestPause(List<InkStroke> strokes) {
@@ -232,11 +83,13 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     _target.onFirstPen = _lockToPen;
     _target.onEvent = _targetEvent;
     _known.onEvent = _knownEvent;
-    hint.onHelp = () {
-      _detector.helpShown();
-      _reschedule();
-      notifyListeners();
-    };
+    hint
+      ..prefs = (() => s.hintPrefs)
+      ..onHelp = () {
+        _detector.helpShown();
+        _reschedule();
+        notifyListeners();
+      };
     _start();
   }
 
@@ -279,8 +132,8 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     s,
     planner: () => _planner,
     card: _target,
-    confusables: _confusables,
-    competitors: _competitors,
+    confusables: (item, hand) => confusablesOf(s.catalog, item, hand),
+    competitors: (track, item) => competitorsOf(s.catalog, track, item),
   );
 
   @override
@@ -464,6 +317,18 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   /// The verdict is shown; recording waits for the grace window.
   Future<void> Function()? _pendingRecord;
 
+  /// The verdict in [_pendingRecord] was asked by the clock, over writing that
+  /// was not finished.
+  bool _pendingUnfinished = false;
+
+  /// The record a pen-down in the grace dropped. If that stroke rubs ink out,
+  /// the learner answers the verdict, so it counts (`r2-card` D7).
+  Future<void> Function()? _answered;
+
+  /// The card was about to turn when the pen came down.
+  bool _turnWaits = false;
+  double? _turnPace;
+
   /// Expected time of the card's first attempt (retries reuse it).
   Duration? _firstExpected;
   bool _firstRecorded = false;
@@ -481,6 +346,9 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   WordEntry? _word;
   PromptCardView? _view;
   AttemptFeedbackView? _feedback;
+
+  /// What the teacher said last of each item.
+  final _notes = NoteMemory();
   Assessment? _assessment;
   int? _attemptId;
   bool? _rating;
@@ -749,6 +617,14 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     );
     midRound ? _planner!.startRound(math.max(1, roundCards - _done), goesOn: true) : _newRound();
     unawaited(_persist(_planner!));
+    unawaited(_moreWords(all));
+  }
+
+  /// The words of the Scribbles sentences join once they are read.
+  Future<void> _moreWords(List<String> tracks) async {
+    for (final t in tracks) {
+      if (await s.loadSentenceWords(t)) _planner?.addWords(t, [for (final w in s.wordsFor(t)) w.item]);
+    }
   }
 
   /// The app reads the learner's hand to choose letters and their pace. For
@@ -900,14 +776,18 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   }
 
   @override
-  void resetInk() {
+  void startOverShape() => resetInk(shape: true);
+
+  @override
+  void resetInk({bool shape = false}) {
     final c = _card;
     if (c == null || _busy) return;
     _cancelAutoAdvance();
     _timer?.cancel();
     _timer = null;
     _estimateSeq++;
-    _pendingRecord = null;
+    _pendingRecord = _answered = null;
+    _turnWaits = false;
     _detector.reset();
     _configureDetector(c);
     _strokeHint = null;
@@ -915,7 +795,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     _assessment = null;
     _rating = null;
     _attemptId = null;
-    hint.restart();
+    hint.restart(shape: shape);
     _target.startAttempt(presentedAt: s.clock());
     notifyListeners();
   }
@@ -929,7 +809,8 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     _audioSpeaking = false;
     hint.stop();
     _estimateSeq++;
-    _pendingRecord = null;
+    _pendingRecord = _answered = null;
+    _turnWaits = false;
     _firstExpected = null;
     _firstRecorded = false;
     _byEye = false;
@@ -1094,6 +975,11 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
 
   void _scheduleAutoAdvance(learning.Card c, double? paceRatio) {
     _cancelAutoAdvance();
+    _turnPace = paceRatio;
+    if (_target.activeStroke != null) {
+      _turnWaits = true;
+      return;
+    }
     if (!s.autoAdvance || !_cardShown || _feedback == null || !_feedback!.legible) return;
     final state = _stateOf(c);
     final usual = autoAdvanceDelay(state: state, paceRatio: paceRatio);
@@ -1471,6 +1357,8 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         exampleWord: '',
         exampleTransliteration: '',
         exampleMeaning: meaning,
+        meaningKey: w.meanings['en'] ?? '',
+        askName: askNameOf(script),
         direction: script.direction == content.ScriptDirection.rtl ? TextDirection.rtl : TextDirection.ltr,
         modelFontFamily: style.fontFamily,
         promptFont: reads != null
@@ -1550,7 +1438,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     final name = native == null
         ? (roman ?? item.glyph)
         : (latin || roman == null || roman == native ? native : '$native ($roman)');
-    final ex = item.examplesFor(iso).firstOrNull ?? item.examples.firstOrNull;
+    final ex = exampleAt(item, iso, s.knownStates[item.stateKey]?.progress.attempts ?? 0);
     final meaning = (ex == null
             ? _meaning(item.meanings, c.script) ?? (item.names['en'] == null ? null : _meaning({'en': item.names['en']!}, c.script))
             : _meaning(ex.meanings, c.script))
@@ -1578,6 +1466,8 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         exampleWord: ex?.text ?? '',
         exampleTransliteration: ex?.translit ?? ex?.reading ?? '',
         exampleMeaning: meaning,
+        meaningKey: (ex?.meanings ?? item.meanings)['en'] ?? '',
+        askName: askNameOf(script, pack: pack),
         recallHint: latin && ex != null ? ex.text.replaceAll(RegExp(RegExp.escape(item.glyph), caseSensitive: false), '_') : '',
         direction: script.direction == content.ScriptDirection.rtl ? TextDirection.rtl : TextDirection.ltr,
         modelFontFamily: style.fontFamily,
@@ -1675,7 +1565,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     final item = _item;
     if (c == null || item == null || item.examples.isEmpty) return;
     s.speechScheduler.unlockFromGesture();
-    final ex = item.examples.first;
+    final ex = item.examples.firstWhere((e) => e.text == _view?.target.exampleWord, orElse: () => item.examples.first);
     final rate = adaptedSpeechRate(preset: _speechRatePreset, state: _stateOf(c));
     _audioCard = null;
     unawaited(s.speechScheduler.speakText(
@@ -1886,7 +1776,13 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         }
         // Ink over a recorded verdict leaves it standing: no help returns.
         if (_detector.phase != CheckPhase.recorded) hint.penDown(_penInBox());
+        if (_autoAdvanceTimer != null || _advanceAfterAudio) {
+          _cancelAutoAdvance();
+          _turnWaits = true;
+        }
+        final shown = _pendingUnfinished ? null : _pendingRecord;
         final a = _detector.penDown();
+        _answered = a is ReopenAction ? shown : null;
         unawaited(s.addGaps(c.script, _groupOf(c.assistance), _detector.takeGaps()));
         if (a != null) _handle(a);
         _reschedule();
@@ -1894,6 +1790,11 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         // Lifting the finger is what browsers count as a tap that may make
         // sound; putting it down often is not.
         s.speechScheduler.unlockFromGesture();
+        _answered = null;
+        if (_turnWaits) {
+          _turnWaits = false;
+          _scheduleAutoAdvance(c, _turnPace);
+        }
         final at = _checkClock();
         _estimateThen((est) {
           _detector.penUp(est, at: at);
@@ -1912,6 +1813,29 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
             _restHint(est);
           });
         }
+      case InkEvent.erase || InkEvent.restore:
+        s.speechScheduler.unlockFromGesture();
+        _cancelAutoAdvance();
+        _turnWaits = false;
+        final answered = _answered;
+        _answered = null;
+        if (e == InkEvent.erase && answered != null) unawaited(answered());
+        // The verdict was about other ink: it goes at once.
+        if (_detector.phase == CheckPhase.recorded) hint.penDown(null);
+        final a = _detector.clear();
+        _strokeHint = null;
+        if (a != null) _handle(a);
+        if (_target.inkStrokes.isEmpty) {
+          _estimateSeq++;
+          _detector.undo(null);
+        } else {
+          _estimateThen((est) {
+            _detector.undo(est);
+            _restHint(est);
+          });
+        }
+        _reschedule();
+        notifyListeners();
       case InkEvent.clear:
         _cancelAutoAdvance();
         final a = _detector.clear();
@@ -1978,7 +1902,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
             frame: gradingFrame(frame),
             glyph: item!.glyph,
             style: TextStyle(fontFamily: style.fontFamily, fontSize: frame.unit),
-            confusables: _confusables(item, c.hand),
+            confusables: confusablesOf(s.catalog, item, c.hand),
             styleKey: style.id,
             script: ScriptInfo.of(c.script).gradingKey,
             reference: ref,
@@ -2067,31 +1991,6 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     notifyListeners();
   }
 
-  /// The script's letters a learner may write instead of [item]: up to
-  /// [maxCompetitors] single glyphs of the same kind family nearest to it in
-  /// teaching order (the ones met before it first).
-  List<String> _competitors(String script, content.Item item) {
-    final all = [
-      for (final it in s.catalog.itemsForScript(script))
-        if (it.glyph.runes.length == 1 && it.glyph != item.glyph && it.kind == item.kind) it,
-    ];
-    final at = s.catalog.itemsForScript(script).indexOf(item);
-    all.sort((a, b) {
-      final ia = s.catalog.itemsForScript(script).indexOf(a), ib = s.catalog.itemsForScript(script).indexOf(b);
-      return (ia - at).abs().compareTo((ib - at).abs());
-    });
-    return [for (final it in all.take(maxCompetitors)) it.glyph];
-  }
-
-  static const maxCompetitors = 24;
-
-  List<String> _confusables(content.Item item, String? hand) => hand != null
-      ? handGrading[hand]!.lookalikesOf(item.glyph)
-      : <String>[
-    for (final x in s.catalog.confusablesOf(item)) x.glyph,
-    ?s.catalog.falseFriendOf(item)?.glyph,
-  ];
-
   // ------------------------------------------------------------ grading
 
   /// The check tick: grade now ("check now").
@@ -2160,8 +2059,8 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
               frame: gradingFrame(frame),
               glyph: item!.glyph,
               style: TextStyle(fontFamily: style.fontFamily, fontSize: frame.unit),
-              confusables: _confusables(item, c.hand),
-              competitors: _competitors(c.script, item),
+              confusables: confusablesOf(s.catalog, item, c.hand),
+              competitors: competitorsOf(s.catalog, c.script, item),
               styleKey: style.id,
               profile: StyleProfile.forStyle(style.id, info.gradingKey),
               reference: ref,
@@ -2194,10 +2093,6 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
       final ratio = expected == null || expected.inMicroseconds <= 0
           ? null
           : duration.inMicroseconds / expected.inMicroseconds;
-      final keys = [
-        for (final k in a.feedbackKeys)
-          if (s.calligraphyFeedback || !k.startsWith('grading.quality.')) k,
-      ];
       final before = _itemState(c);
       final facts = AttemptFacts(
         assessment: a,
@@ -2228,18 +2123,33 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
           learning.knownUntidy(a, met: facts.met || facts.state.isAcquiredOrBetter, config: config);
       // Ink too far outside the box was not read: it says so by being faint.
       _target.unread = ink.length == _target.inkStrokes.length ? const {} : _target.inkStrokes.toSet().difference(ink.toSet());
+      final teacher = TeacherVerdict.of(
+        a,
+        context: NoteContext(
+          text: facts.text,
+          script: info.gradingKey,
+          ink: pointsOfInk(gradingStrokes(ink)),
+          isWord: facts.isWord,
+          met: facts.met,
+          calligraphy: s.calligraphyFeedback,
+          print: written == null,
+          memory: _notes,
+          itemKey: facts.itemKey,
+        ),
+        facts: facts,
+        untidy: untidy,
+        unfinished: facts.unfinished,
+      );
       _feedback = (byEye
           ? const AttemptFeedbackView(legible: false, verdictTone: FeedbackTone.maybe, compare: true)
           : toneFeedback(
         legible: a.legible,
-        keys: keys,
-        confusedWith: a.confusedWith,
-        unfinished: facts.unfinished,
+        teacher: teacher,
         paceRatio: ratio,
         hard: hard,
         untidy: untidy,
         facts: facts,
-      )).withHighlight(highlightView(a, gradingStrokes(ink), item?.glyph ?? word!.text));
+      )).withHighlight(teacher.highlight(a, facts.text));
       final reward = _reward = byEye ? null : _rewards.decide(facts);
       E2e.log(
         'attempt graded legible=${a.legible} ${c.script}:${c.itemId} reason=${commit.reason.name}${retry ? ' retry' : ''}',
@@ -2390,6 +2300,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         await record();
       } else {
         _pendingRecord = record;
+        _pendingUnfinished = commit.unfinished;
         notifyListeners();
       }
     } finally {

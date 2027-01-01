@@ -205,18 +205,21 @@ class CoverPainter extends CustomPainter {
           ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 2.5),
       );
       canvas.drawRect(back, Paint()..color = NotebookPalette.paperBack);
-      canvas.drawLine(back.topRight, back.bottomRight, line);
+      // It shows on the edge away from the spiral.
+      final atLeft = back.left < p.left;
+      void side(Rect r) => atLeft ? canvas.drawLine(r.topLeft, r.bottomLeft, line) : canvas.drawLine(r.topRight, r.bottomRight, line);
+      side(back);
       canvas.drawLine(back.bottomLeft, back.bottomRight, line);
       for (var i = 3; i >= 1; i--) {
         final t = i / 4;
         final r = Rect.fromLTRB(
-          p.left + 2,
+          atLeft ? p.left + (back.left - p.left) * t : p.left + 2,
           p.top + (back.top - p.top) * t,
-          p.right + (back.right - p.right) * t,
+          atLeft ? p.right - 2 : p.right + (back.right - p.right) * t,
           p.bottom + (back.bottom - p.bottom) * t,
         );
         canvas.drawRect(r, edge);
-        canvas.drawLine(r.topRight, r.bottomRight, line);
+        side(r);
         canvas.drawLine(r.bottomLeft, r.bottomRight, line);
       }
     }

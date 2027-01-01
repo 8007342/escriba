@@ -5,7 +5,7 @@ import 'package:flutter/widgets.dart';
 import '../app/section.dart';
 import 'notebook.dart' show NotebookLayout;
 
-/// Where a run tag (start, so far, now, calligraphy) sticks out: below the
+/// Where a run tag (start, so far, now) sticks out: below the
 /// section tabs, smaller than them.
 @immutable
 class EdgeTag {
@@ -40,7 +40,7 @@ class EdgeTag {
   final bool vertical;
   final double labelSize;
 
-  double out({bool active = false}) => math.max(18.0, protrude * (active ? activeOut : restOut));
+  double out({bool active = false}) => math.max(active ? 24.0 : 21.0, protrude * (active ? activeOut : restOut));
 
   Rect _past(double out, double into, double top, double height) =>
       Rect.fromLTWH(atLeft ? edge - out : edge - into, top, out + into, height);
@@ -58,11 +58,10 @@ class EdgeTag {
 }
 
 /// The run's tags, in page order, on the lower third of the edge with the
-/// section tabs. For a left hand in landscape they are on the left edge; in
-/// portrait the spiral is there, and they stay.
-List<EdgeTag> edgeTags(NotebookLayout layout, {required bool leftHanded}) {
-  final atLeft = leftHanded && layout.landscape;
-  final page = atLeft ? layout.pages.first : layout.tabPage;
+/// section tabs.
+List<EdgeTag> edgeTags(NotebookLayout layout) {
+  final atLeft = layout.leftHanded;
+  final page = layout.tabPage;
   const leaves = PracticeLeaf.tagged;
   final height = page.height * (0.97 - 0.66) / leaves.length;
   return [

@@ -1,7 +1,9 @@
 /// Assessment result types. Pure Dart.
 library;
 
+import 'detail.dart';
 import 'highlight.dart';
+import 'latin_word.dart' show LetterReading;
 
 /// Version of the grading pipeline; stored with every assessment so attempts
 /// can be re-graded when the grader improves.
@@ -85,6 +87,7 @@ class StrokeOrderResult {
     required this.strokeMatches,
     required this.inversions,
     required this.matchedOrder,
+    this.late,
   });
 
   final int expectedCount;
@@ -108,6 +111,10 @@ class StrokeOrderResult {
 
   /// Index into the reference's accepted orders that fitted best (0 = canonical).
   final int matchedOrder;
+
+  /// The first stroke that came too late: its learner stroke index, and the
+  /// number (from 1) it should have had.
+  final ({int stroke, int number})? late;
 
   double get countScore => expectedCount == 0
       ? 1
@@ -171,15 +178,33 @@ class Assessment {
     this.preference,
     this.beauty,
     this.highlight = InkHighlight.none,
+    this.detail = AssessmentDetail.none,
     this.letters,
     this.letterQualities,
+    this.reading,
     this.judge,
     this.ownShape = false,
-  });
+    this.measures = const {},
+    bool? readable,
+  }) : readable = readable ?? legible;
+
+  /// It can be read: complete, and the right letter or word, however ugly
+  /// (`r3-reading`). Judged only when it was graded for reading; else the same
+  /// as [legible]. A readable answer that is not [legible] still has its marks.
+  final bool readable;
+
+  /// What the verdict rests on, for the pen bench and its replay: numbers, and
+  /// under `nearest` what the ink resembles most. Not stored.
+  final Map<String, Object> measures;
 
   /// Words judged letter by letter: the quality of each letter, in reading
   /// order (`nf-ink-and-bling`; null: not measured apart).
   final List<QualityResult?>? letterQualities;
+
+  /// Latin words read letter by letter (`r2-latin-words`): for each letter of
+  /// the word, in reading order, its ink, whether it was read, and what it
+  /// looks like instead (null: another judge).
+  final List<LetterReading>? reading;
 
   /// Who gave the verdict, when it was not stage 0: "elastic"
   /// (`nf-latin-letters`), "line" (`nf-latin-words`), or [eye].
@@ -188,7 +213,7 @@ class Assessment {
   /// [judge] of joined writing nothing here can read: it is no pass and no
   /// failure either, and counts for nothing.
   static const eye = 'eye';
-  bool get byEye => judge == eye;
+  bool get byEye => judge == eye && !readable;
 
   /// The right letter in a shape of the learner's own, unlike every model:
   /// only the model-free qualities were measured (`nf-latin-letters`).
@@ -234,6 +259,9 @@ class Assessment {
   /// after a check; not stored: it is recomputed from the strokes).
   final InkHighlight highlight;
 
+  /// What the teacher's sentence is chosen from (not stored).
+  final AssessmentDetail detail;
+
   Assessment copyWith({
     String? otherHand,
     List<String>? feedbackKeys,
@@ -242,6 +270,9 @@ class Assessment {
     double? preference,
     double? beauty,
     InkHighlight? highlight,
+    AssessmentDetail? detail,
+    Map<String, Object>? measures,
+    bool? readable,
   }) => Assessment(
     graderVersion: graderVersion,
     legible: legible,
@@ -255,10 +286,14 @@ class Assessment {
     preference: preference ?? this.preference,
     beauty: beauty ?? this.beauty,
     highlight: highlight ?? this.highlight,
+    detail: detail ?? this.detail,
     letters: letters,
     letterQualities: letterQualities,
+    reading: reading,
     judge: judge,
     ownShape: ownShape,
+    measures: measures ?? this.measures,
+    readable: readable ?? this.readable,
   );
 
   Map<String, Object?> toJson() => {
@@ -275,6 +310,7 @@ class Assessment {
     'beauty': beauty,
     'judge': ?judge,
     if (ownShape) 'ownShape': true,
+    if (readable != legible) 'readable': readable,
   };
 }
 

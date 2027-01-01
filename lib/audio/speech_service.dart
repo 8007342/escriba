@@ -1,45 +1,27 @@
-/// Browser-side offline multilingual TTS interfaces and deterministic test stub.
+/// What speaks: the contract, and a silent stand-in for tests.
 ///
-/// Pure-Dart contract used by `AppServices`, `PracticeController`, and
-/// `AlphabetsController`. On web, [createPlatformSpeechService] binds to
-/// Piper ONNX/WASM in `web/workers/tts_worker.js` (OPFS-cached, defaulting to
-/// small `low` voices with optional Hugging Face `medium` upgrades) plus a
-/// zero-download `window.speechSynthesis` immediate fallback. On VM/tests, it
-/// returns a silent deterministic [StubSpeechService].
+/// On the web `WebSpeechService`: a downloaded Piper voice, else the browser's
+/// own. On iOS `NativeSpeechService`: the voices of the system.
 library;
 
 import 'package:flutter/foundation.dart';
+import 'spoken.dart';
+import 'voice_choice.dart';
+import 'voice_library.dart' show VoiceOffer;
 
 /// Which local synthesis engine produced an utterance.
 enum SpeechBackend { piper, webSpeech, system, stub, none }
 
-/// Piper neural voice quality tier.
-enum VoiceTier {
-  /// Compact ONNX voice (<25 MiB, default).
-  low,
-
-  /// Higher-fidelity voice optionally downloaded directly from Hugging Face.
-  medium,
-}
-
-/// Download/cache status of a language's local voice.
+/// Which voice reads a language now.
 @immutable
 class VoiceStatus {
-  const VoiceStatus({
-    required this.locale,
-    this.cached = false,
-    this.tier = VoiceTier.low,
-    this.downloading = false,
-    this.backend = SpeechBackend.none,
-    this.huggingFaceModel,
-  });
+  const VoiceStatus({required this.locale, this.cached = false, this.backend = SpeechBackend.none});
 
   final String locale;
+
+  /// It is on the device.
   final bool cached;
-  final VoiceTier tier;
-  final bool downloading;
   final SpeechBackend backend;
-  final String? huggingFaceModel;
 }
 
 /// One TTS utterance request.
@@ -95,26 +77,17 @@ class SpeechRequest {
 /// streams from a server, which is slow to start and silent offline.
 /// [skip]: voices that already failed.
 int? pickVoice(List<({String lang, bool local})> voices, List<String> locales, {Set<int> skip = const {}}) {
-  String norm(String l) {
-    final t = l.toLowerCase().replaceAll('_', '-');
-    return t.startsWith('cmn') ? 'zh${t.substring(3)}' : (t.startsWith('iw') ? 'he${t.substring(2)}' : t);
-  }
-
   int? best;
   var bestScore = 1 << 30;
   for (final (i, v) in voices.indexed) {
     if (skip.contains(i)) continue;
-    final lang = norm(v.lang);
-    for (final (rank, loc) in locales.indexed) {
-      final want = norm(loc), primary = want.split('-').first;
-      final exact = lang == want || lang.startsWith('$want-');
-      if (!exact && lang.split('-').first != primary) continue;
-      // The region first (zh-TW is not zh-CN), then on-device voices.
-      final score = (exact ? rank * 4 : 100 + rank * 4) + (v.local ? 0 : 2);
-      if (score < bestScore) {
-        bestScore = score;
-        best = i;
-      }
+    final rank = regionRank(v.lang, locales);
+    if (rank == null) continue;
+    // The region first (zh-TW is not zh-CN), then on-device voices.
+    final score = rank * 4 + (v.local ? 0 : 2);
+    if (score < bestScore) {
+      bestScore = score;
+      best = i;
     }
   }
   return best;
@@ -124,6 +97,9 @@ int? pickVoice(List<({String lang, bool local})> voices, List<String> locales, {
 abstract class SpeechService {
   /// True while an utterance is actively playing.
   ValueListenable<bool> get isSpeaking;
+
+  /// The word being spoken; null when nothing is, or the place is not known.
+  ValueListenable<SpokenRange?> get spokenRange;
 
   /// Unlocks WebAudio / SpeechSynthesis synchronously inside a user gesture.
   void unlockFromGesture() {}
@@ -142,9 +118,17 @@ abstract class SpeechService {
   /// Local cache status for [locale].
   VoiceStatus voiceStatus(String locale);
 
-  /// Downloads/caches a Piper voice for [locale] directly from Hugging Face
-  /// (`rhasspy/piper-voices`) into OPFS.
-  Future<bool> upgradeVoice(String locale, {VoiceTier tier = VoiceTier.medium});
+  /// Better voices to be had with one tap, or on their way after one; null
+  /// when there is nothing to show.
+  ValueListenable<VoiceOffer?> get voiceOffer;
+
+  /// The languages being learned, the one practised now first: better voices
+  /// for them are fetched where that costs nothing, else offered.
+  void wantVoices(List<String> locales);
+
+  /// The tap on [voiceOffer]: fetches the voice of [locale], or all that are
+  /// offered. From Hugging Face, in the background.
+  void fetchVoices([String? locale]);
 
   /// Releases worker/audio resources.
   void dispose();
@@ -152,6 +136,9 @@ abstract class SpeechService {
 
 /// Deterministic in-memory stub for VM tests and headless environments.
 class StubSpeechService implements SpeechService {
+  @override
+  final ValueNotifier<SpokenRange?> spokenRange = ValueNotifier(null);
+
   StubSpeechService({this.speakDuration = Duration.zero, this.succeed = true});
 
   /// Optional simulated playback duration (defaults to immediate in unit tests).
@@ -163,7 +150,6 @@ class StubSpeechService implements SpeechService {
   final ValueNotifier<bool> _speaking = ValueNotifier<bool>(false);
   final List<SpeechRequest> spoken = [];
   final List<SpeechRequest> prefetched = [];
-  final Map<String, VoiceStatus> _voices = {};
   int cancelCount = 0;
   int unlockCount = 0;
   int _seq = 0;
@@ -208,19 +194,18 @@ class StubSpeechService implements SpeechService {
 
   @override
   VoiceStatus voiceStatus(String locale) =>
-      _voices[locale] ?? VoiceStatus(locale: locale, cached: false, backend: SpeechBackend.stub);
+      VoiceStatus(locale: locale, backend: SpeechBackend.stub);
 
   @override
-  Future<bool> upgradeVoice(String locale, {VoiceTier tier = VoiceTier.medium}) async {
-    _voices[locale] = VoiceStatus(
-      locale: locale,
-      cached: true,
-      tier: tier,
-      backend: SpeechBackend.piper,
-      huggingFaceModel: 'rhasspy/piper-voices:$locale:${tier.name}',
-    );
-    return true;
-  }
+  final ValueNotifier<VoiceOffer?> voiceOffer = ValueNotifier(null);
+
+  List<String> wanted = const [];
+
+  @override
+  void wantVoices(List<String> locales) => wanted = locales;
+
+  @override
+  void fetchVoices([String? locale]) {}
 
   @override
   void dispose() {

@@ -13,11 +13,13 @@ import '../content/explain.dart';
 import '../grading/grading.dart';
 import '../ink/render/pen.dart' show PenSettings;
 import '../learning/learning.dart' as learning;
+import '../scribbles/model.dart' show ScribbleSentence;
 import '../storage/storage.dart';
 import 'adapters.dart';
 import 'platform/pwa_install.dart';
 import 'script_info.dart';
 import 'section.dart' show PracticeLeaf;
+import 'sentence_words.dart';
 import 'writing_size.dart';
 
 /// Grades one attempt (signature of `HandwritingGrader.grade`, so tests can
@@ -32,6 +34,7 @@ typedef GradeFn = Future<Assessment> Function({
   String? styleKey,
   StyleProfile? profile,
   RefGlyph? reference,
+  bool forReading,
 });
 
 /// Grades a written word (signature of `WordGrader.grade`).
@@ -43,6 +46,35 @@ typedef GradeWordFn = Future<Assessment> Function({
   String? styleKey,
   String? script,
   String? track,
+  bool forReading,
+});
+
+/// The second look at a letter or a word that was refused: the first verdict on
+/// the same ink, with `readable` judged (`HandwritingGrader.read`,
+/// `WordGrader.read`).
+typedef ReadFn = Future<Assessment> Function(
+  Assessment first, {
+  required List<GradingStroke> strokes,
+  required GradingFrame frame,
+  required String glyph,
+  required TextStyle style,
+  List<String> confusables,
+  List<String> competitors,
+  String? styleKey,
+  StyleProfile? profile,
+  RefGlyph? reference,
+  Look? look,
+});
+typedef ReadWordFn = Future<Assessment> Function(
+  Assessment first, {
+  required List<GradingStroke> strokes,
+  required GradingFrame frame,
+  required String word,
+  required TextStyle style,
+  String? styleKey,
+  String? script,
+  String? track,
+  Look? look,
 });
 
 /// Estimates whether an attempt is complete after a pen-up (signature of
@@ -187,6 +219,7 @@ class AppServices extends ChangeNotifier {
           styleKey,
           profile,
           reference,
+          forReading = false,
         }) => grader.grade(
           strokes: strokes,
           frame: frame,
@@ -201,17 +234,47 @@ class AppServices extends ChangeNotifier {
           guidedCalligraphy: !(styleKey?.contains('cursive') ?? false),
           scriptId: profile?.script,
           otherHands: otherHandsOf(styleKey, glyph, frame.unit),
+          forReading: forReading,
         );
     final loader = RefGlyphLoader();
     this.refs = refs ?? loader.find;
+    final letters = LookalikeIndex(catalog);
     final words = WordGrader(
       renderer: grader.renderer,
       config: grader.config,
       neural: this.neural,
       references: (script, glyph) => this.refs(glyph, ScriptInfo.refSetsForGrading(script)),
-      lookalikes: LookalikeIndex(catalog).of,
+      lookalikes: letters.of,
+      alphabet: letters.alphabetOf,
     );
     this.gradeWord = gradeWord ?? words.grade;
+    // A fake grader is asked again, as it has no second look of its own.
+    read = grade == null
+        ? grader.read
+        : (first, {required strokes, required frame, required glyph, required style, confusables = const [], competitors = const [], styleKey, profile, reference, look}) => grade(
+            strokes: strokes,
+            frame: frame,
+            glyph: glyph,
+            style: style,
+            confusables: confusables,
+            competitors: competitors,
+            styleKey: styleKey,
+            profile: profile,
+            reference: reference,
+            forReading: true,
+          );
+    readWord = gradeWord == null
+        ? words.read
+        : (first, {required strokes, required frame, required word, required style, styleKey, script, track, look}) => gradeWord(
+            strokes: strokes,
+            frame: frame,
+            word: word,
+            style: style,
+            styleKey: styleKey,
+            script: script,
+            track: track,
+            forReading: true,
+          );
     this.estimate = estimate ?? grader.estimate;
     this.estimateWord = estimateWord ?? words.estimate;
   }
@@ -250,6 +313,9 @@ class AppServices extends ChangeNotifier {
       deviceLanguage: deviceLanguage,
     );
     await s._load();
+    s
+      ..addListener(s._wantVoices)
+      .._wantVoices();
     if (handFontsByThemselves) s._loadHandFonts();
     return s;
   }
@@ -265,6 +331,8 @@ class AppServices extends ChangeNotifier {
   final DateTime Function() clock;
   late final GradeFn grade;
   late final GradeWordFn gradeWord;
+  late final ReadFn read;
+  late final ReadWordFn readWord;
 
   /// Completion estimate of a written word (the detector's word
   /// estimator over the rendered word).
@@ -317,6 +385,13 @@ class AppServices extends ChangeNotifier {
       _ => 'en-US',
     };
   }
+
+  /// Better voices for the languages being learned (none while muted).
+  void _wantVoices() => speech.wantVoices([
+    if (!ttsMuted)
+      for (final t in targets)
+        if (hasVoice(t)) ttsLocaleFor(t),
+  ]);
 
   /// Fallback BCP-47 TTS locales declared for [scriptId].
   List<String> ttsFallbacksFor(String scriptId) {
@@ -526,12 +601,33 @@ class AppServices extends ChangeNotifier {
         itemsFor(scriptId),
         interests: profile.interests,
         knownLanguages: understood,
+        explained: _sentenceWords[scriptId] ?? const [],
       );
       for (final w in l) {
         _wordById[w.item.id] = w;
       }
       return l;
     });
+  }
+
+  /// The Scribbles sentences of a language (null: not there). Set at startup.
+  Future<List<ScribbleSentence>?> Function(String lang)? sentencesOf;
+  final Map<String, List<SentenceWord>> _sentenceWords = {};
+
+  /// Languages whose sentences give the regular cards no words: an Arabic
+  /// word's reading there carries the endings of its place in the sentence.
+  static const _noSentenceWords = {'ar'};
+
+  /// Takes in the words the Scribbles sentences of [track] explain. Whether
+  /// [wordsFor] has more than before.
+  Future<bool> loadSentenceWords(String track) async {
+    final load = sentencesOf, lang = catalog.track(track)?.language?.tag;
+    if (load == null || lang == null || _noSentenceWords.contains(lang) || _sentenceWords.containsKey(track)) return false;
+    final sentences = await load(lang);
+    if (sentences == null || _sentenceWords.containsKey(track)) return false;
+    _sentenceWords[track] = wordsOfSentences(sentences, needsSound: !catalog.track(track)!.isLatin);
+    _words.remove(track);
+    return true;
   }
 
   /// The word with planner item id [id] (null: not a word).
@@ -785,6 +881,9 @@ class AppServices extends ChangeNotifier {
 
   Future<void> setSetting(String key, Object? value) =>
       updateProfile(profile.copyWith(settings: {...profile.settings, key: value}));
+
+  /// How fast and how far the help in the writing box comes by itself.
+  learning.HintPrefs get hintPrefs => learning.HintPrefs.of((k) => profile.settings[k]);
 
   /// The exercise to open on: the card, or a scribble. The run's other pages
   /// are not exercises and leave it as it was.

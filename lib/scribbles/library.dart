@@ -27,17 +27,23 @@ class ArtLayer {
 }
 
 class ScribbleLibrary {
-  ScribbleLibrary({required this.art, required this.templates, required this.lines, this.kept = 24})
-    : byId = {for (final a in art) a.id: a};
+  ScribbleLibrary({required this.art, required this.templates, required this.lines, this.accents = const [], this.kept = 64})
+    : byId = {for (final a in accents) a.id: a, for (final a in art) a.id: a};
 
-  factory ScribbleLibrary.parse({required String art, required String templates, required Uint8List lines}) =>
-      ScribbleLibrary(
-        art: [for (final a in (jsonDecode(art) as Map)['art'] as List) ScribbleArt.fromJson((a as Map).cast())],
-        templates: [
-          for (final t in (jsonDecode(templates) as Map)['templates'] as List) ScribbleTemplate.fromJson((t as Map).cast()),
-        ],
-        lines: lines,
-      );
+  factory ScribbleLibrary.parse({required String art, required String templates, required Uint8List lines}) {
+    final j = jsonDecode(art) as Map;
+    var at = j['from'] as int? ?? 0;
+    return ScribbleLibrary(
+      art: [for (final a in j['art'] as List) ScribbleArt.fromJson((a as Map).cast())],
+      accents: [
+        for (final r in j['accents'] as List? ?? const []) ScribbleArt.accent(r as List, (at += r[4] as int) - (r[4] as int)),
+      ],
+      templates: [
+        for (final t in (jsonDecode(templates) as Map)['templates'] as List) ScribbleTemplate.fromJson((t as Map).cast()),
+      ],
+      lines: lines,
+    );
+  }
 
   static Future<ScribbleLibrary> load({AssetBundle? bundle}) async {
     final b = bundle ?? rootBundle;
@@ -49,6 +55,14 @@ class ScribbleLibrary {
     return ScribbleLibrary.parse(art: art, templates: templates, lines: Uint8List.sublistView(lines));
   }
 
+  /// One for the whole app, for pages that have only a drawing or two.
+  static ScribbleLibrary? shared;
+  static Future<ScribbleLibrary?>? _coming;
+  static Future<ScribbleLibrary?> share() => _coming ??= load().then<ScribbleLibrary?>((l) => shared = l).catchError((Object _) {
+    _coming = null; // not arrived yet: the next page asks again
+    return null;
+  });
+
   /// The sentences of [lang] (null: its file has not arrived yet).
   static Future<List<ScribbleSentence>?> loadSentences(String lang, {AssetBundle? bundle}) async {
     try {
@@ -59,6 +73,9 @@ class ScribbleLibrary {
   }
 
   final List<ScribbleArt> art;
+
+  /// The small drawings of idle hands: `doodles.dart` scatters them.
+  final List<ScribbleArt> accents;
   final Map<String, ScribbleArt> byId;
   final List<ScribbleTemplate> templates;
 
