@@ -496,7 +496,7 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
       if (open) by(practised == null ? second.id : null, x.answer),
     ];
     _misses = 0;
-    _corrected = false;
+    _corrected = _counted = false;
     _phase = ScribblePhase.writing;
     hint
       ..start(_hintInputs(x))
@@ -607,6 +607,12 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
 
   /// The verdict is shown; recording waits for the grace window.
   VoidCallback? _record;
+
+  /// Rubbing out by scribbling (`r2-card` D7): the record a pen-down in the
+  /// grace dropped, stored if that stroke rubs out; and a right answer was
+  /// stored, so nothing more counts.
+  VoidCallback? _answered;
+  bool _unfinished = false, _counted = false;
 
   /// It is the page now open, and nothing lies over it.
   bool _here = false, _shown = false;
@@ -731,14 +737,24 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
           _writeOn();
         }
         hint.penDown(f == null || at == null ? null : Offset((at.x - f.left) / f.width, (at.y - f.top) / f.height));
+        final shown = _unfinished ? null : _record;
         final a = _detector.penDown();
+        _answered = a is ReopenAction ? shown : null;
         unawaited(s.addGaps(track, GapGroup.memory, _detector.takeGaps()));
         if (a != null) _handle(a);
         _wake();
       case InkEvent.penUp || InkEvent.cancel:
         s.speechScheduler.unlockFromGesture();
+        _answered = null;
         if (_detector.phase == CheckPhase.recorded) return;
         unawaited(_estimate(pkg_clock.clock.now()));
+      case InkEvent.erase || InkEvent.restore:
+        final answered = _answered;
+        _answered = null;
+        if (e == InkEvent.erase) answered?.call();
+        _record = null;
+        _writeOn();
+        unawaited(_estimate(pkg_clock.clock.now(), rubbed: true));
       case InkEvent.hover:
         final held = _detector.held;
         _detector.hover();
@@ -777,7 +793,8 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
 
   LessonFrame get _frame => ink.frame ?? LessonFrame.fitted(ink.surfaceWidth, ink.surfaceHeight);
 
-  Future<void> _estimate(DateTime at) async {
+  /// [rubbed]: ink was rubbed out or put back, not written.
+  Future<void> _estimate(DateTime at, {bool rubbed = false}) async {
     final n = ++_seq, frame = _frame, w = _writing, glyph = _glyph;
     final strokes = gradingStrokes(readInk(ink.inkStrokes, frame));
     final style = TextStyle(fontFamily: w.style.fontFamily, fontSize: frame.unit);
@@ -810,7 +827,11 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
       est = const CompletionEstimate(Completeness.plausible);
     }
     if (n != _seq || _disposed || ink.activeStroke != null) return;
-    _detector.penUp(est, at: at);
+    if (rubbed) {
+      _detector.undo(strokes.isEmpty ? null : est);
+    } else {
+      _detector.penUp(est, at: at);
+    }
     // Unfinished writing gets the next help, and is not judged before.
     if (est.completeness == Completeness.incomplete) {
       if (hint.penRest()) _detector.awaitHelp();
@@ -952,7 +973,7 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
       isWord: !isSingle,
       square: square,
       strokes: read.length,
-      firstTry: _misses == 0,
+      firstTry: _misses == 0 && !_counted,
       reached: reached,
       recall: true,
       state: before?.state ?? learning.MasteryState.newItem,
@@ -995,6 +1016,7 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
         level: reward?.level ?? RewardLevel.pass,
       );
     }
+    _unfinished = commit.unfinished;
     // Another word, well written, is no miss: only the model is known now.
     _record = other != null ? () => _corrected = true : _recorder(x, a, w, facts, reward, read, frame);
     if (commit.grace == null) _settle();
@@ -1089,7 +1111,8 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
       if (!a.legible) {
         _misses++;
         _corrected = true;
-      } else {
+      } else if (!_counted) {
+        _counted = true;
         _deck?.answered(x);
         if (_deck case final deck?) unawaited(s.setSetting(ScribbleKeys.done, deck.doneJson));
         _rewards.recorded(facts, shown, hot: false);

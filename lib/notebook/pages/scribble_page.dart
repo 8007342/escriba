@@ -18,6 +18,7 @@ import '../paper_painter.dart';
 import 'card/card_layout.dart';
 import 'card/praise_note.dart';
 import 'card/rail.dart';
+import 'card/erased_ink.dart';
 import 'common.dart';
 import 'pages.dart';
 import 'practice_page.dart' show PracticeSlotView;
@@ -337,6 +338,7 @@ class _WrittenState extends State<_Written> {
           onModel: hasModel ? () => setState(() => _modelChoice = !showModel) : null,
         ),
       ),
+      BringBack.beside(surface, ink: c.ink, marginX: RulesScope.of(context).marginX),
     ];
   }
 }

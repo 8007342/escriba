@@ -137,26 +137,39 @@ String? fontFamilyFor(String scriptCode) => ScriptFonts.resolver(scriptCode);
 /// on the ruled lines. Provided by [RulesScope] for the current page.
 @immutable
 class RuleMetrics {
-  const RuleMetrics({this.lineSpacing = 32, this.marginX = 64, this.topLines = 1.5});
+  const RuleMetrics({this.lineSpacing = 32, this.marginX = 64, this.topLines = 1.5, this.outer = 0});
 
   /// Sizes the ruling to a page: about 20 lines per page, 24–36 px apart.
-  /// [spiralEdge]: the spiral runs down the left edge (portrait), so the
-  /// margin moves right to clear the coils.
+  /// [spiralEdge]: the spiral runs down the left edge (portrait), or the
+  /// coloured tabs stand there (portrait, left hand), so the margin moves
+  /// right to clear them.
   /// The spacing grows with the page (up to 60 px on large screens), so the
   /// content scales with a notebook that fills the screen, but never gets
   /// wider than about a tenth of the page width (narrow pages keep room
   /// for a line of text).
-  factory RuleMetrics.forPage(Size page, {bool spiralEdge = false}) {
-    final spacing = math.min(page.height / 21, math.max(24.0, page.width / 9.5)).clamp(24.0, 60.0);
+  ///
+  /// [textScale]: the system's text size ([PaperScale]). Rules, rows and text
+  /// grow with it together, as long as the page keeps [leastLines] rules and
+  /// is [leastWidth] of them wide: with fewer, a writing card has no room
+  /// (`test/notebook/card_overlap_test.dart`). A phone's page is there already.
+  factory RuleMetrics.forPage(Size page, {bool spiralEdge = false, double textScale = 1}) {
+    final plain = math.min(page.height / 21, math.max(24.0, page.width / 9.5)).clamp(24.0, 60.0);
+    final most = math.min(page.height / leastLines, page.width / leastWidth);
+    final spacing = textScale <= 1 ? plain : math.max(plain, math.min(plain * textScale, most));
     final margin = (page.width * 0.11).clamp(40.0, 96.0) + (spiralEdge ? 16 : 0);
-    return RuleMetrics(lineSpacing: spacing.roundToDouble(), marginX: margin.roundToDouble());
+    return RuleMetrics(lineSpacing: spacing.roundToDouble(), marginX: margin.roundToDouble(), outer: spiralEdge ? 18 : 0);
   }
+
+  static const double leastLines = 16, leastWidth = 9.5;
 
   /// Distance between ruled lines.
   final double lineSpacing;
 
   /// Distance from the page's left (outer) edge to the red margin line.
   final double marginX;
+
+  /// How much of the margin the spiral or the tabs take: no note goes there.
+  final double outer;
 
   /// Blank band above the first rule, in lines.
   final double topLines;
@@ -177,10 +190,33 @@ class RuleMetrics {
       other is RuleMetrics &&
       other.lineSpacing == lineSpacing &&
       other.marginX == marginX &&
+      other.outer == outer &&
       other.topLines == topLines;
 
   @override
-  int get hashCode => Object.hash(lineSpacing, marginX, topLines);
+  int get hashCode => Object.hash(lineSpacing, marginX, outer, topLines);
+}
+
+/// The system's text size, which the paper grows with ([RuleMetrics.forPage]).
+/// The texts themselves are not scaled again: every row has the height of a
+/// rule, and larger text would leave it.
+class PaperScale extends InheritedWidget {
+  const PaperScale({super.key, required this.scale, required super.child});
+
+  /// Takes the text size from the [MediaQuery] and gives it to the paper.
+  static Widget fromSystem({required Widget child}) => Builder(
+    builder: (context) => PaperScale(
+      scale: MediaQuery.textScalerOf(context).scale(20) / 20,
+      child: MediaQuery.withNoTextScaling(child: child),
+    ),
+  );
+
+  final double scale;
+
+  static double of(BuildContext context) => context.dependOnInheritedWidgetOfExactType<PaperScale>()?.scale ?? 1;
+
+  @override
+  bool updateShouldNotify(PaperScale oldWidget) => oldWidget.scale != scale;
 }
 
 /// Provides the [RuleMetrics] of the page being built.

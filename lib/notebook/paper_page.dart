@@ -31,7 +31,7 @@ class PaperPage extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, c) {
         final side = mirrored ? PageSide.left : this.side;
-        final m = RuleMetrics.forPage(c.biggest, spiralEdge: side != PageSide.left);
+        final m = RuleMetrics.forPage(c.biggest, spiralEdge: mirrored || side != PageSide.left, textScale: PaperScale.of(context));
         final inner = side == PageSide.left ? kSpineZone : 0.0;
         // Pages carrying the section tabs keep text clear of their tucked edge.
         final tabs = side == PageSide.left ? 0.0 : kTabEdgeZone;

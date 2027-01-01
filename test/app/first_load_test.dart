@@ -29,7 +29,7 @@ void main() {
   });
 
   for (final (label, size) in [('tablet', ipad), ('phone', phone)]) {
-    testWidgets('a new word written from memory asks by its picture, with a way out ($label)', (tester) async {
+    testWidgets('a new word written from memory asks by its meaning, with a way out ($label)', (tester) async {
       final s = await testServices(profile: calibratedProfile(targets: ['cyrl']));
       final vms = await pumpReal(tester, size, s);
       final p = vms.practice as PracticeController;
@@ -48,7 +48,7 @@ void main() {
       expect(find.byKey(const Key('recall-prompt')), findsOneWidget);
       expect(find.byKey(const Key('target-glyph')), findsNothing);
       expect(find.text('мама'), findsNothing);
-      expect(pageTitle(tester), 'by picture');
+      expect(pageTitle(tester), 'by its meaning');
       expect(find.textContaining('mother'), findsWidgets, reason: 'its meaning is the prompt');
       expect(find.byKey(const Key('practice-next')), findsNothing);
       expect(find.text('ма__'), findsOneWidget, reason: 'its first letters, under the hand');
