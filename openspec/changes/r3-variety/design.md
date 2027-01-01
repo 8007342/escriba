@@ -100,7 +100,7 @@ hang     average    462 |     0   13   23  190|    1   21   77  462| 105    57% 
 hang     strong     462 |     0   14   30  245|    1   40  193  462| 102    68%  125   4%  1.1     9    0%(1)   85%|       100.1       199.6    47  108   178
 ```
 
-- Nobody keeps fewer letters or words a week later than before. Letters known after five sessions are the same to within two, and more in Korean.
+- Nobody keeps fewer words a week later than before, nor fewer letters, but for 0.1 letter in Spanish with the words of the Scribbles (6.4 to 6.3). Letters known after five sessions are the same to within two, and more in Korean.
 - The cost: 1 to 4% of the word cards hold one letter not known yet (8% for the weak learner of Chinese), and never two.
 - The words of the Scribbles widen what can be written far more than what is met in 30 sessions: the number of cards is then the limit.
 

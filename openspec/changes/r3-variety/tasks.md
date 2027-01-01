@@ -7,4 +7,4 @@
 - [x] 5 The words of the Scribbles sentences
 - [x] 6 Measure again, with retention; hold the gains with tests
 - [x] 7 Words per language for a beginner; the list for the writers
-- [ ] 8 Whole suite and analyze
+- [x] 8 Whole suite and analyze

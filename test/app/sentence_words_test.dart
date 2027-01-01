@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:escriba/scribbles/model.dart';
 import 'package:escriba/storage/storage.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:escriba/app/practice_controller.dart';
 import 'package:escriba/app/services.dart';
 
 import 'app_helpers.dart';
@@ -29,5 +30,16 @@ void main() {
     expect(s.wordsFor('arab'), hasLength(arabic));
     expect(await s.loadSentenceWords('cyrl'), isFalse, reason: 'no Scribbles in Russian');
     expect(asked, ['es', 'ru']);
+  });
+
+  test('the practice asks for them, and goes on with its card', () async {
+    final s = await testServices(profile: calibratedProfile(targets: ['latn-es']));
+    final before = s.wordsFor('latn-es').length;
+    s.sentencesOf = (lang) async => parseSentences(File('assets/scribbles/$lang.json').readAsStringSync());
+    final p = PracticeController(s), card = p.plannerCard;
+    await pumpEventQueue();
+    expect(s.wordsFor('latn-es').length, greaterThan(before + 200));
+    expect(p.plannerCard, same(card));
+    p.dispose();
   });
 }
