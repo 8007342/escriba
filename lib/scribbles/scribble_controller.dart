@@ -903,7 +903,8 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
     if (a != null) await _commit(a);
   }
 
-  Future<Assessment> _grade(_Writing w, List<GradingStroke> strokes, LessonFrame frame) {
+  /// [forReading]: whether it can be read, however ugly.
+  Future<Assessment> _grade(_Writing w, List<GradingStroke> strokes, LessonFrame frame, {bool forReading = true}) {
     final glyph = _glyph;
     final style = TextStyle(fontFamily: w.style.fontFamily, fontSize: frame.unit);
     return glyph == null || w.text != glyph.glyph
@@ -915,6 +916,7 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
             styleKey: w.style.id,
             script: StyleProfile.defaultFor(info.gradingKey).script,
             track: track,
+            forReading: forReading,
           )
         : s.grade(
             strokes: strokes,
@@ -926,6 +928,7 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
             styleKey: w.style.id,
             profile: StyleProfile.forStyle(w.style.id, info.gradingKey),
             reference: w.hand == _writing.hand ? _judged : null,
+            forReading: forReading,
           );
   }
 
@@ -1055,7 +1058,8 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
       if (since.elapsed > AnswerJudge.patience || _disposed) break;
       try {
         final by = _Writing(w, _writing.style, _writing.hand);
-        final a = await _grade(by, strokes, frame);
+        // Only what is well written names another word.
+        final a = await _grade(by, strokes, frame, forReading: false);
         if (a.legible) return (w, a, by);
       } catch (_) {
         return null;

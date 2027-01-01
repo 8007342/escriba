@@ -247,7 +247,7 @@ class _WrittenState extends State<_Written> {
         laid.reading.grow(5),
         ?laid.rail?.grow(2),
         for (final p in laid.parts)
-          if (p is! SpecDrawing || !p.adornment || p.hint) p.place,
+          if (p is! SpecDrawing || !p.adornment || p.hint) placeOf(p),
         for (final k in _keepOut(Size(w, h), m)) Turned.rect(k),
       ],
       doodles: [for (final d in laid.drawings) if (d.adornment && !d.hint) d],

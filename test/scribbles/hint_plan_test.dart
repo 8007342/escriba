@@ -28,7 +28,7 @@ void main() {
           final page = ScribblePage(base.size, margin: base.margin, leastBox: base.leastBox, rail: base.rail, keepOut: base.keepOut, pictures: true, spare: single ? 0.2 : 0.1);
           final spec = compose(s, library, page, i), notes = notesOf(s, const ['en', 'fr'], seed: i);
           final share = HintShare.split(notes, i, single: single).written;
-          final taken = [spec.reading, ?spec.rail, for (final k in page.keepOut) Turned.rect(k), for (final p in spec.parts) if (p is! SpecDrawing || !p.adornment || p.hint) p.place];
+          final taken = [spec.reading, ?spec.rail, for (final k in page.keepOut) Turned.rect(k), for (final p in spec.parts) if (p is! SpecDrawing || !p.adornment || p.hint) placeOf(p)];
           final loose = [for (final d in spec.drawings) if (d.adornment && !d.hint) d];
           HintPlan make() => HintPlan.make(
             share,

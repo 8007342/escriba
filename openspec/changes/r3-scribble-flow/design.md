@@ -29,13 +29,13 @@ As before: the flash, the model and the strokes through `HintStep` and `creditFo
 
 ## D4. Everything has its place from the start
 
-`hint_plan.dart` places the icons, the Low notes and the further notes of Full when the page is laid out, shown or not, on free paper. So nothing moves when a hint comes, and `r3-doodles` fills only what stays free. Order: icons, the translation, Low, the rest of Full. Small doodles make way, drawings of the template never. An icon always finds a place; the margin is the last resort. The picture of the missing word belongs to Low: it is left out of the sheet and fades in with it.
+`hint_plan.dart` places the icons, the Low notes and the further notes of Full when the page is laid out, shown or not, on free paper. So nothing moves when a hint comes, and `r3-doodles` fills only what stays free. Order: icons, the translation, Low, the rest of Full. Small doodles make way, drawings of the template never, and no note stands beside a line of the sentence, where it would read on as a part of it. An icon always finds a place; the margin is the last resort. The picture of the missing word belongs to Low: it is left out of the sheet and fades in with it.
 
 Full contains Low: a note that stands does not go or move.
 
 ## D5. Notes in many hands
 
-Each note has its own hand (Caveat, Kalam, Marck Script, Klee; Arabic, Hebrew, Japanese and Korean words in their own fonts), its own ink, size and angle, from the seed. They fade in one after another: 0.9 s each, 0.45 s apart. With reduced motion they stand there at once. Once they lie, they are one picture and ask for no frames.
+Each note has its own hand (Caveat, Kalam, Marck Script, Klee; Arabic, Hebrew, Japanese and Korean words in their own fonts; transcriptions with dotted letters in the one font that has them), its own ink, size and angle, from the seed. They fade in one after another: 0.9 s each, 0.45 s apart. With reduced motion they stand there at once. Once they lie, they are one picture and ask for no frames.
 
 ## D6. The setting
 
@@ -47,9 +47,20 @@ Per language, `scribble.read` counts single characters passed: 3 points unaided,
 
 While the estimate alone would still ask for characters, the words are chosen short: 3 letters at first, one more for every 3 words read, and easy to read. A word asked that early tells the shared estimate only when it goes well: a miss, or a copy, says nothing, so that the Mix keeps its pace.
 
+The simulation, first scribble at which each comes (300 scribbles; in brackets how many single characters in all):
+
+| learner | | first word | last character | several words | sentence |
+|---|---|---|---|---|---|
+| strong, new to the app | before | 3 | 18 (13) | 27 | 31 |
+| | after | 3 | 2 (2) | 24 | 29 |
+| average | before | 3 | 41 (29) | 63 | 77 |
+| | after | 3 | 2 (2) | 73 | 79 |
+| new | before | 3 | 203 (154) | 259 | 281 |
+| | after | 3 | 3 (3) | 250 | 279 |
+
 ## D8. Readable is right (request 31)
 
-Scribbles ask the grader `forReading` and pass what is `readable`. When it is readable but not legible the page says so in one of several kind lines, the marks stay on the ink, and the reward is that of any pass.
+Scribbles ask the grader `forReading` and pass what is `readable`. When it is readable but not legible the page says so in one of several kind lines, the marks stay on the ink, and the reward is that of any pass. Another word is named only when it is written well.
 
 ## D9. The voice's line (request 27)
 

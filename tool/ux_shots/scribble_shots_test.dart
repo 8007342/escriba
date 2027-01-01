@@ -8,6 +8,7 @@ import 'package:escriba/grading/handwriting_grader.dart' show RefGlyphLoader;
 import 'package:escriba/notebook/notebook.dart';
 import 'package:escriba/notebook/page_riffle.dart';
 import 'package:escriba/audio/audio.dart';
+import 'package:escriba/grading/grading_core.dart' show InkHighlight, P2;
 import 'package:escriba/scribbles/model.dart';
 import 'package:escriba/scribbles/scribble_controller.dart';
 import 'package:escriba/scribbles/spoken_place.dart';
@@ -21,7 +22,7 @@ import '../../test/scribbles/scribble_app.dart';
 import '../../test/scribbles/scribble_page_test.dart' show Shares;
 
 /// What to do before the picture.
-enum Then { nothing, tap, tapTwice, quiet, flash, spoken, guessed, demo, settings, right, wrong, riffle }
+enum Then { nothing, tap, tapTwice, quiet, flash, spoken, guessed, demo, settings, right, ugly, wrong, riffle }
 
 void main() {
   setUpAll(() async {
@@ -49,7 +50,11 @@ void main() {
     final s = (await tester.runAsync(() => testServices(
       refFinder: loader.find,
       speech: voice,
-      grader: FakeGrader(legible: then != Then.wrong, even: 0.97),
+      grader: FakeGrader(
+        legible: then != Then.wrong && then != Then.ugly,
+        even: 0.97,
+        highlight: then != Then.ugly ? null : (strokes) => InkHighlight(extra: [[for (final p in strokes.last.points.skip(strokes.last.points.length ~/ 2)) P2(p.x, p.y)]]),
+      )..canBeRead = then == Then.ugly,
       profile: calibratedProfile(targets: [track]).copyWith(
         settings: {ScribbleKeys.deck: {'seed': seed}, ScribbleKeys.from: from.name},
       ),
@@ -65,7 +70,7 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 100));
     }
-    if (then == Then.right || then == Then.wrong || then == Then.riffle) {
+    if (then == Then.right || then == Then.ugly || then == Then.wrong || then == Then.riffle) {
       await writeInBox(tester, c, at: .3);
       await writeInBox(tester, c, at: .55);
       await check(tester);
@@ -138,6 +143,12 @@ void main() {
   testWidgets('landscape', (t) => shot(t, 'landscape', ipad, track: es, id: 'es.holidays.8', hints: ScribbleHints.full));
   testWidgets('portrait', (t) => shot(t, 'portrait', portrait, track: es, id: 'es.weather.6', hints: ScribbleHints.full, seed: 4));
   testWidgets('phone', (t) => shot(t, 'phone', phone, track: es, id: 'es.numbers_math.2', hints: ScribbleHints.full));
+  for (final (n, size) in [('landscape', ipad), ('portrait', portrait), ('phone', phone)]) {
+    for (final then in [Then.nothing, Then.tap, Then.tapTwice, Then.quiet]) {
+      testWidgets('$n over time: ${then.name}', (t) => shot(t, '$n-time-${then.index}', size, track: es, id: 'es.weather.6', hints: ScribbleHints.off, seed: 3, then: then));
+    }
+  }
+  testWidgets('ugly, but readable', (t) => shot(t, 'phone-ugly', phone, track: es, id: 'es.home.5', hints: ScribbleHints.off, then: Then.ugly));
   testWidgets('left hand', (t) => shot(t, 'landscape-left-hand', ipad, track: en, id: 'en.gardening.1', left: true, then: Then.right));
   testWidgets('arabic', (t) => shot(t, 'landscape-arabic', ipad, track: ar, id: 'ar.travel_places.15'));
   testWidgets('hebrew', (t) => shot(t, 'phone-hebrew', phone, track: he, id: 'he.clothing.2'));

@@ -7,9 +7,8 @@ import '../grading/grading_core.dart';
 import 'mulberry.dart';
 
 extension Reading on Assessment {
-  /// Complete and the right word. STUB: `r3-reading` brings
-  /// `Assessment.readable`; use it here.
-  bool get reads => legible;
+  /// Complete and the right word (judged by the grader, `r3-reading`).
+  bool get reads => readable;
 
   /// Readable, and no more than that.
   bool get ugly => reads && !legible;

@@ -52,6 +52,10 @@ class HintShare {
   }
 }
 
+/// Where no hint may lie for the sake of [p]: the rings of a calendar stand out
+/// of its place.
+Turned placeOf(SpecPart p) => p is SpecSketch && p.kind == 'calendar' ? p.place.grow(4, p.place.size.height * 0.1) : p.place;
+
 class HintPlan {
   const HintPlan({this.icons = const [], this.low = const [], this.more = const [], this.gone = const {}});
 

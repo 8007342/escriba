@@ -86,7 +86,7 @@ void main() {
       print('$name: $pages pages, ${watch.elapsedMilliseconds / pages} ms each, $plain plain, $small with small text');
       expect(wrong, isEmpty, reason: '${wrong.length} of $pages:\n${wrong.take(25).join('\n')}');
       expect(plain / pages, lessThan(0.04));
-      expect(small / pages, lessThan(0.04));
+      expect(small / pages, lessThan(0.002));
       expect(watch.elapsedMilliseconds / pages, lessThan(50));
     });
   }

@@ -46,6 +46,8 @@ const _inks = [
   NotebookPalette.pencil,
 ];
 
+final _dotted = RegExp('[\u1e00-\u1eff]');
+
 /// The hand of the [index]th note on a page: neighbours never share one.
 NoteHand noteHand(int seed, int index) {
   final r = Mulberry32.stream(seed, 'hands');
@@ -116,7 +118,9 @@ _Look _measure(ScribbleNote n, double size, NoteHand hand, {bool broken = false,
   // The long ones need the largest places; what they are worth is their order.
   bool long(ScribbleNote n) => n.kind.index >= NoteKind.related.index;
   for (final (i, n) in [...notes.where(long), ...notes.where((n) => !long(n))].indexed) {
-    final hand = noteHand(seed, first + i);
+    var hand = noteHand(seed, first + i);
+    // Letters with a dot below are only in this one.
+    if (_dotted.hasMatch('${n.text}${n.meaning}')) hand = (font: ScriptFontFamilies.wenKai, scale: 0.86, ink: hand.ink);
     final r = Mulberry32.stream(seed, 'note.${n.kind.name}.${n.text}');
     final looks = [
       for (final f in [r.between(0.95, 1.22), 0.92, 0.8, if (long(n)) 0.68])
@@ -209,7 +213,7 @@ class NotePainter extends CustomPainter {
         canvas.drawPath(hand.strike(Rect.fromLTRB(w.left, w.top + w.height * 0.16, w.right, w.bottom + w.height * 0.16)), penPaint(NotebookPalette.redPen, width: math.max(1.5, u * 0.085)));
       }
     } else if (p.note.kind == NoteKind.gloss) {
-      canvas.drawPath(_ring(Rect.fromLTRB(r.left - u * 0.5, r.top - u * 0.34, r.right + u * 0.5, r.bottom + u * 0.34)), penPaint(faint, width: 1.3));
+      canvas.drawPath(_ring(r, u * 0.5, u * 0.34), penPaint(faint, width: 1.3));
     } else if (p.note.kind == NoteKind.word && p.seed % 3 == 0) {
       canvas.drawPath(hand.underline(r.translate(0, -u * 0.12), amp: 1.1), penPaint(faint, width: 1.2));
     }
@@ -222,16 +226,21 @@ class NotePainter extends CustomPainter {
 
 /// Round a few lines of text in one stroke: flatter than a circle, which
 /// would cut through their ends, and not quite closed.
-Path _ring(Rect r) {
+Path _ring(Rect text, double dx, double dy) {
+  final r = Rect.fromLTRB(text.left - dx, text.top - dy, text.right + dx, text.bottom + dy);
   final hand = Hand.of('gloss');
   final path = Path();
   const steps = 64;
-  // Straight along the lines, round at the ends.
-  final power = 2 / math.max(4.0, math.min(9.0, 2.2 * r.width / r.height));
+  // As round as the corners of the text allow.
+  var n = 3.5;
+  while (n < 14 && math.pow(text.width / r.width, n) + math.pow(text.height / r.height, n) > 0.92) {
+    n += 0.5;
+  }
+  final power = 2 / n;
   double bend(double v, double p) => v.sign * math.pow(v.abs(), p);
   for (var i = 0; i <= steps + 3; i++) {
     final a = -math.pi * 0.7 + 2 * math.pi * i / steps, grow = 1 + 0.012 * i / steps;
-    final p = r.center + Offset(bend(math.cos(a), power) * r.width / 2 * grow, bend(math.sin(a), 0.62) * r.height / 2 * grow) + hand.jo(0.35);
+    final p = r.center + Offset(bend(math.cos(a), power) * r.width / 2 * grow, bend(math.sin(a), power) * r.height / 2 * grow) + hand.jo(0.35);
     i == 0 ? path.moveTo(p.dx, p.dy) : path.lineTo(p.dx, p.dy);
   }
   return path;
