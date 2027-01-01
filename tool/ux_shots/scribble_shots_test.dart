@@ -173,5 +173,6 @@ void main() {
   testWidgets('right', (t) => shot(t, 'portrait-right', portrait, track: en, id: 'en.chemistry.18', then: Then.right, seed: 2));
   testWidgets('right on a phone', (t) => shot(t, 'phone-right', phone, track: es, id: 'es.holidays.8', then: Then.right));
   testWidgets('wrong', (t) => shot(t, 'landscape-wrong', ipad, track: es, id: 'es.cooking.8', then: Then.wrong));
+  testWidgets('wrong, among everything', (t) => shot(t, 'portrait-wrong-full', portrait, track: es, id: 'es.home.5', hints: ScribbleHints.full, seed: 3, then: Then.wrong));
   testWidgets('riffle', (t) => shot(t, 'landscape-riffle', ipad, track: es, id: 'es.cooking.8', then: Then.riffle));
 }

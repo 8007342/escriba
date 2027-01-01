@@ -39,8 +39,8 @@ extension Reading on Assessment {
 /// Said while the grader takes its second look.
 const lookingCloser = 'hm, let me look closer ...';
 
-/// Until what was just changed is on the screen: the second look takes up to a
-/// second or two of the one thread there is, and nothing can be drawn then.
+/// Until what was just changed is on the screen, before the second look takes
+/// its time.
 Future<void> untilDrawn() async {
   final b = SchedulerBinding.instance;
   if (!b.framesEnabled) return;
