@@ -1,18 +1,18 @@
 # The traced doodles that were kept: sheet.seed.cell, id, what it shows (the
-# first word names it), @taught words, !moods (none: any). A line ending in ~
+# first word names it), @taught words, !moods (without: any). A line ending in ~
 # is one of two alike: shown less.
 [body]
 01.1.1 hand hand,hands,palm,five @body_health.hand
 47.1.9 hand-wave hand,hands,waving,hello,goodbye @body_health.hand
-01.2.2 foot foot,feet,toes @body_health.foot
-01.2.3 nose nose @body_health.nose
+01.2.2 foot foot,feet,toes @body_health.foot !hint
+01.2.3 nose nose @body_health.nose !hint
 01.2.4 smile mouth,smile,teeth,laugh @body_health.mouth
 01.2.5 eye eye,eyes @body_health.eye
 01.1.6 ear ear,ears,hear @body_health.ear
 01.2.7 bone bone,bones @biology.bone
 01.2.8 thumb-up thumb,good
 47.2.1 tooth tooth,teeth,dentist
-47.2.3 leg leg,legs,knee
+47.2.3 leg leg,legs,knee !hint
 47.2.8 hand-point finger,point,there
 47.2.5 hands-up hands,clap @body_health.hand
 35.2.8 brain brain,mind @biology.brain
