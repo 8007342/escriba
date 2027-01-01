@@ -277,7 +277,6 @@ class SessionPlanner {
       _groups[entry.key] = _teachingGroups(list);
       for (final (gi, g) in _groups[entry.key]!.indexed) {
         for (final i in g) {
-          _groupIndex.putIfAbsent(i.stateKey, () => gi);
           (_groupsHolding[i.stateKey] ??= {})[entry.key] = gi;
         }
       }
@@ -443,7 +442,6 @@ class SessionPlanner {
   final Map<String, List<LearningItem>> _words = {};
   final Map<String, LearningItem> _items = {};
   final Map<String, List<List<LearningItem>>> _groups = {};
-  final Map<String, int> _groupIndex = {};
   final Map<String, double> _difficulty = {};
   final Map<String, ScriptProficiency> _prof = {};
   final Map<String, PlacementProbe> _probes = {};
@@ -553,7 +551,7 @@ class SessionPlanner {
     _hands.released(card);
     if (card.purpose == CardPurpose.contrast) _contrastQueue.clear();
     if (card.purpose == CardPurpose.burst) _burstScheduled.remove(key);
-    if (card.purpose == CardPurpose.probeFirst && _testedOutGroups.contains('${card.script}|${_groupIndex[key]}')) {
+    if (card.purpose == CardPurpose.probeFirst && _testedOutGroups.contains('${card.script}|${_groupOf(key, card.script)}')) {
       _groupTestOutQueue.insert(0, card);
     }
     _answered = true;
@@ -1002,7 +1000,7 @@ class SessionPlanner {
       // Group test-out: 4 of 5 consecutive distinct-item probe/recall cards in
       // a teaching group, legible and at a quick pace, probes the
       // remaining items of that group directly (respecting session caps & interleaving).
-      final gi = _groupIndex[key];
+      final gi = _groupOf(key, item.script);
       if (!item.isWord && gi != null) {
         final gKey = '${item.script}|$gi';
         if (!_testedOutGroups.contains(gKey)) {
@@ -1068,7 +1066,7 @@ class SessionPlanner {
         b: difficultyOf(item), score: score, weight: weight, word: item.isWord,
         probe: purpose == CardPurpose.placement);
     if (prior.progress.placed && o.level == Assistance.recall && !o.legible) {
-      final g = '${_groupIndex[key] ?? -1}';
+      final g = '${_groupOf(key, script) ?? -1}';
       final n = (prof.lapses[g] ?? 0) + 1;
       prof = prof.copyWith(lapses: {...prof.lapses, g: n});
       if (n == 2) prof = prof.copyWith(theta: prof.theta - Elo.lapsePenalty);
@@ -1340,6 +1338,10 @@ class SessionPlanner {
   /// The teaching group of a form in each script that has it.
   final Map<String, Map<String, int>> _groupsHolding = {};
 
+  /// The teaching group of [key] in [script]. Languages that share a letter
+  /// (é in French and Italian) teach it in different groups.
+  int? _groupOf(String key, String script) => _groupsHolding[key]?[script];
+
   /// Presumed known, in [i]'s script or in another one with the same form
   /// (English and French share their base letters).
   bool _presumes(LearningItem i) {
@@ -1569,7 +1571,7 @@ class SessionPlanner {
   /// in a row start the probe above them, once a session.
   void _knewUntaught(LearningItem item, bool knew) {
     final script = item.script;
-    final g = _groupIndex[item.stateKey];
+    final g = _groupOf(item.stateKey, script);
     if (item.isWord || g == null || !config.accelerates(profile)) return;
     if (!knew) {
       _silentStreak[script] = 0;
@@ -1659,7 +1661,7 @@ class SessionPlanner {
     final p = _prof[item.script];
     if (p == null || item.unfamiliar) return false;
     final placed = p.placedLevel;
-    final group = _groupIndex[item.stateKey];
+    final group = _groupOf(item.stateKey, item.script);
     if (placed != null && placed >= 0 && group == placed + 1) return true;
     // Two groups in a row that proved easy: the next one is probed whole.
     bool easy(int g) =>
@@ -2032,7 +2034,7 @@ class SessionPlanner {
       }
     }
     var family = 0.0, n = 0;
-    final g = _groupIndex[key];
+    final g = _groupOf(key, item.script);
     for (final i in g == null ? const <LearningItem>[] : _groups[item.script]?[g] ?? const <LearningItem>[]) {
       final st = _state(i.stateKey);
       if (i.stateKey == key || st == null) continue;
