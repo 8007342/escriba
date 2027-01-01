@@ -23,7 +23,10 @@ import 'stage0.dart';
 import 'style_profile.dart';
 import 'word_cells.dart';
 import 'word_letters.dart';
+import 'reading.dart';
 import 'word_shape.dart';
+
+part 'word_reading.dart';
 
 /// Finds a character's reference strokes for a track, or a grading script
 /// where the track is not known (null: none).
@@ -158,8 +161,11 @@ class WordGrader {
     bool? rtl,
     bool forReading = false,
   }) async {
-    if (isCellWord(script)) return _gradeCells(strokes, frame, word, style, styleKey, script!, track);
-    return _gradeLine(strokes, frame, word, style, styleKey, script, rtl ?? _isRtl(word), track);
+    final a = isCellWord(script)
+        ? await _gradeCells(strokes, frame, word, style, styleKey, script!, track)
+        : await _gradeLine(strokes, frame, word, style, styleKey, script, rtl ?? _isRtl(word), track);
+    if (!forReading || a.legible || a.feedbackKeys.contains(FeedbackKeys.tooLittleInk)) return a;
+    return _read(a, strokes, frame, word, style, styleKey, script, rtl ?? _isRtl(word), track);
   }
 
   /// Whether letters of the Latin [word] are joined: some stroke is much wider

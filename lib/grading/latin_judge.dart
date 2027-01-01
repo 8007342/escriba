@@ -117,7 +117,17 @@ class LatinJudge {
   /// Judges [strokes] as [asked]. [competitors] are the other letters of the
   /// track: an é is no e where é is a letter too. Null: this letter, or this
   /// ink, is not for this judge (ß; a ç written in one stroke).
-  LetterVerdict? judge(List<List<P2>> strokes, String asked, {Iterable<String> competitors = const []}) {
+  ///
+  /// [absolute] and [ratio] are how far the letter may be, and how much
+  /// farther than the nearest ([ElasticConfig]).
+  LetterVerdict? judge(
+    List<List<P2>> strokes,
+    String asked, {
+    Iterable<String> competitors = const [],
+    double absolute = ElasticConfig.absolute,
+    double ratio = ElasticConfig.ratio,
+  }) {
+    LetterVerdict nearest(List<List<P2>> ink, String letter) => _nearest(ink, letter, absolute, ratio);
     final ink = [for (final s in strokes) if (s.isNotEmpty) s];
     if (ink.isEmpty) return null;
     final marked = markedLetter(asked);
@@ -127,19 +137,19 @@ class LatinJudge {
       if (split == null) {
         // Marks under a letter are often joined to it; one over it is not.
         if (marked.mark == LatinMark.cedilla || marked.mark == LatinMark.comma) return null;
-        final plain = _nearest(ink, marked.base);
+        final plain = nearest(ink, marked.base);
         return LetterVerdict(
           right: false,
           distance: ElasticConfig.absolute,
           looksLike: plain.right ? marked.base : plain.looksLike,
         );
       }
-      final v = _nearest(split.body, marked.base == 'i' ? dotless : marked.base);
+      final v = nearest(split.body, marked.base == 'i' ? dotless : marked.base);
       if (!v.right || isMark(marked.mark, split.mark, _sizeOf(split.body))) return v;
       return LetterVerdict(right: false, distance: v.distance, looksLike: _withMark(marked.base, split, competitors));
     }
     if (asked == dotless || !_letters.containsKey(asked)) return null;
-    final v = _nearest(ink, asked);
+    final v = nearest(ink, asked);
     final other = _markedAs(ink, asked, competitors);
     return other == null ? v : LetterVerdict(right: false, distance: v.distance, looksLike: other);
   }
@@ -184,21 +194,21 @@ class LatinJudge {
   /// People who learned to write in another script order and turn the strokes
   /// their own way, so an ink of up to three strokes is then tried in every
   /// order and direction; there [asked] must be the nearest of all.
-  LetterVerdict _nearest(List<List<P2>> ink, String asked) {
+  LetterVerdict _nearest(List<List<P2>> ink, String asked, double absolute, double ratio) {
     final written = prepareElastic(ink);
-    if (written == null) return const LetterVerdict(right: false, distance: ElasticConfig.absolute);
-    final first = _rank([written], asked, ElasticConfig.absolute);
-    if (first.own <= ElasticConfig.absolute && first.own <= ElasticConfig.ratio * first.other) {
+    if (written == null) return LetterVerdict(right: false, distance: absolute);
+    final first = _rank([written], asked, absolute);
+    if (first.own <= absolute && first.own <= ratio * first.other) {
       return LetterVerdict(right: true, distance: first.own, looksLike: first.own > first.other ? first.letter : null);
     }
     if (ink.length <= 3) {
       // It must beat what the ink is nearest to as written, too.
-      final any = _rank([for (final o in _orders(ink)) ?prepareElastic(o)], asked, math.min(first.other, ElasticConfig.absolute));
+      final any = _rank([for (final o in _orders(ink)) ?prepareElastic(o)], asked, math.min(first.other, absolute));
       if (any.own.isFinite && any.own <= any.other) return LetterVerdict(right: true, distance: any.own);
     }
     return LetterVerdict(
       right: false,
-      distance: math.max(first.own, ElasticConfig.absolute),
+      distance: math.max(first.own, absolute),
       looksLike: first.letter,
     );
   }
