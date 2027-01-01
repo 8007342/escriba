@@ -4,6 +4,8 @@
 // Chinese character, and two on the page of Scribbles.
 //   flutter test --update-goldens tool/ux_shots/feedback_shots_test.dart
 // --dart-define=SHOTS=<folder> renders them there instead, on every screen.
+import 'dart:async';
+
 import 'package:escriba/app/app.dart';
 import 'package:escriba/app/practice_controller.dart';
 import 'package:escriba/app/script_info.dart';
@@ -32,7 +34,9 @@ const screens = {'tablet-landscape': Size(1180, 820), 'tablet-portrait': Size(82
 /// Fault of one letter: [box] is its own.
 typedef Spoil = Ink Function(Ink ink, Bounds box);
 
-Ink move(Ink i, double dx, double dy) => [for (final s in i) [for (final p in s) P2(p.x + dx, p.y + dy)]];
+Ink move(Ink i, double dx, double dy) => [
+  for (final s in i) [for (final p in s) P2(p.x + dx, p.y + dy)],
+];
 
 void main() {
   const define = String.fromEnvironment('SHOTS');
@@ -52,7 +56,10 @@ void main() {
     await r.open();
     await r.saveProfile(calibratedProfile(targets: [script]));
     await r.putPref(PrefKeys.proficiency, {
-      script: learning.ScriptProficiency.fromReport(script, learning.SelfReport.never).copyWith(placedAt: DateTime.utc(2026), placedLevel: -1).toJson(),
+      script: learning.ScriptProficiency.fromReport(
+        script,
+        learning.SelfReport.never,
+      ).copyWith(placedAt: DateTime.utc(2026), placedLevel: -1).toJson(),
     });
     return AppServices.open(catalog: await testCatalog(), repo: r, persistent: true, refs: (g, sets) async => loadRef(g, sets));
   }
@@ -65,10 +72,15 @@ void main() {
     var t = Duration.zero;
     for (final s in strokes) {
       final pts = pathLength(s) < 3 ? [s.first, s.first + const P2(1, 1)] : resample(s, 28);
-      await writeStroke(tester, [
-        for (final p in pts)
-          at + Offset(to.left + to.width / 2 + (p.x - from.box.centerX) * k, to.baselineY + (p.y - from.baselineY) * k),
-      ], start: t, ms: 12);
+      await writeStroke(
+        tester,
+        [
+          for (final p in pts)
+            at + Offset(to.left + to.width / 2 + (p.x - from.box.centerX) * k, to.baselineY + (p.y - from.baselineY) * k),
+        ],
+        start: t,
+        ms: 12,
+      );
       t += const Duration(milliseconds: 500);
     }
   }
@@ -76,13 +88,29 @@ void main() {
   Future<Ink> hand(WidgetTester tester, WordBench b, String text, int seed, Map<int, Spoil> spoil, Spoil? all) async {
     final strokes = (await tester.runAsync(() async {
       final joined = b.script == 'arab' || b.script == 'deva';
-      return pointsOf(await letters(b, [for (final r in text.runes) String.fromCharCode(r)], seed, joined,
-          spoil: (i, ink) => spoil[i]?.call(ink, Bounds.of(ink.expand((s) => s))!) ?? ink));
+      return pointsOf(
+        await letters(
+          b,
+          [for (final r in text.runes) String.fromCharCode(r)],
+          seed,
+          joined,
+          spoil: (i, ink) => spoil[i]?.call(ink, Bounds.of(ink.expand((s) => s))!) ?? ink,
+        ),
+      );
     }))!;
     return all?.call(strokes, Bounds.of(strokes.expand((s) => s))!) ?? strokes;
   }
 
-  void shot(String name, String script, String text, {Map<int, Spoil> spoil = const {}, Spoil? all, bool thenRight = false, int seed = 3, bool scribble = false}) {
+  void shot(
+    String name,
+    String script,
+    String text, {
+    Map<int, Spoil> spoil = const {},
+    Spoil? all,
+    bool thenRight = false,
+    int seed = 3,
+    bool scribble = false,
+  }) {
     for (final MapEntry(key: screen, value: size) in screens.entries) {
       if (extra == null && screen == 'tablet-portrait') continue;
       testWidgets('$screen $name', (tester) async {
@@ -91,8 +119,12 @@ void main() {
         final word = text.runes.length > 1;
         final vms = await pumpReal(tester, size, s);
         final p = vms.practice as PracticeController..setAutoAdvance(false);
-        final id = word ? s.wordsFor(script).firstWhere((w) => w.text == text).item.id : s.itemsFor(script).firstWhere((i) => s.catalog.item(i.id)!.glyph == text).id;
-        p.present(learning.Card(itemId: id, script: script, assistance: learning.Assistance.copy, isNew: false, isReview: false, isWord: word));
+        final id = word
+            ? s.wordsFor(script).firstWhere((w) => w.text == text).item.id
+            : s.itemsFor(script).firstWhere((i) => s.catalog.item(i.id)!.glyph == text).id;
+        p.present(
+          learning.Card(itemId: id, script: script, assistance: learning.Assistance.copy, isNew: false, isReview: false, isWord: word),
+        );
         await tester.pump(const Duration(milliseconds: 400));
         Future<void> attempt(Ink ink) async {
           await write(tester, p.inkFor(PracticeSlot.target), b, text, ink);
@@ -101,7 +133,12 @@ void main() {
             await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 60)));
             await tester.pump(const Duration(milliseconds: 120));
           }
-          await tester.runAsync(p.submitAttempt);
+          // Joined writing is read over several frames.
+          unawaited(p.submitAttempt());
+          for (var i = 0; i < 100 && p.feedback == null; i++) {
+            await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+            await tester.pump(const Duration(milliseconds: 50));
+          }
           for (var i = 0; i < 8; i++) {
             await tester.pump(const Duration(milliseconds: 150));
           }
@@ -125,14 +162,16 @@ void main() {
 
   Ink without(Ink i, int k) => [...i]..removeAt(k);
 
-  Ink small(Ink i, Bounds b) => [for (final s in i) [for (final p in s) P2(b.centerX + (p.x - b.centerX) * .36, b.maxY + (p.y - b.maxY) * .36)]];
+  Ink small(Ink i, Bounds b) => [
+    for (final s in i) [for (final p in s) P2(b.centerX + (p.x - b.centerX) * .55, b.maxY + (p.y - b.maxY) * .55)],
+  ];
   Ink last(Ink i, Bounds b) => without(i, i.length - 1);
 
-  shot('letter-red', 'cyrl', 'н', all: last);
+  shot('letter-red', 'cyrl', 'ф', all: (i, b) => without(i, 0));
   shot('letter-yellow', 'cyrl', 'к', all: (i, b) => move(i, 0, -b.height * .5));
-  shot('letter-green', 'cyrl', 'н', all: last, thenRight: true);
+  shot('letter-green', 'cyrl', 'ф', all: (i, b) => without(i, 0), thenRight: true);
   shot('word-red', 'cyrl', 'медведь', spoil: {3: last, 6: last});
-  shot('word-yellow', 'cyrl', 'медведь', all: small);
+  shot('word-yellow', 'hans', '大学生', all: (i, b) => [i[0], i[1], i[2].reversed.toList(), ...i.skip(3)]);
   shot('word-green', 'cyrl', 'медведь', spoil: {3: last, 6: last}, thenRight: true);
   shot('arabic-red', 'arab', 'بيت', all: last);
   shot('arabic-yellow', 'arab', 'بيت', all: small);
@@ -148,8 +187,32 @@ void main() {
       testWidgets('$screen scribble ${red ? 'red' : 'yellow'}', (tester) async {
         ScribbleController.source = FileScribbles(only: sentenceOf('es.cooking.8'));
         final s = await testServices(
-          grader: FakeGrader(legible: !red, feedbackKeys: [if (red) FeedbackKeys.shape], detail: red ? null : leaning),
-          profile: calibratedProfile(targets: ['latn-es']).copyWith(settings: {ScribbleKeys.deck: {'seed': 1}}),
+          grader: FakeGrader(
+            legible: !red,
+            feedbackKeys: [if (red) FeedbackKeys.shape],
+            highlight: red
+                ? (s) => InkHighlight(
+                    model: [
+                      for (final l in s) [for (final p in l.points) P2(p.x + 8, p.y - 6)],
+                    ],
+                  )
+                : null,
+            detail: red
+                ? null
+                : (s) {
+                    final b = Bounds.of([
+                      for (final l in s)
+                        for (final p in l.points) P2(p.x, p.y),
+                    ])!;
+                    final up = 0.4 * b.width;
+                    return AssessmentDetail(home: Bounds(b.minX, b.minY - up, b.maxX, b.maxY - up), footY: b.maxY - up);
+                  },
+          ),
+          profile: calibratedProfile(targets: ['latn-es']).copyWith(
+            settings: {
+              ScribbleKeys.deck: {'seed': 1},
+            },
+          ),
         );
         final vms = await pumpReal(tester, size, s), c = scribblesOf(vms);
         await tester.pump(const Duration(milliseconds: 100));
@@ -158,7 +221,10 @@ void main() {
         await writeInBox(tester, c, at: .55);
         await check(tester);
         await tester.pump(const Duration(milliseconds: 1500));
-        await expectLater(find.byType(EscribaApp), matchesGoldenFile('${extra ?? '../../docs/ux'}/note-$screen-scribble-${red ? 'red' : 'yellow'}.png'));
+        await expectLater(
+          find.byType(EscribaApp),
+          matchesGoldenFile('${extra ?? '../../docs/ux'}/note-$screen-scribble-${red ? 'red' : 'yellow'}.png'),
+        );
         await closeApp(tester, s);
       });
     }

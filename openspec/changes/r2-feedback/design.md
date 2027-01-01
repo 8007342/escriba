@@ -35,3 +35,20 @@ One table from id and parameters to a sentence, nothing built from pieces, so th
 ## D7 Measuring
 
 `tool/feedback/measure_test.dart` plants one known fault in simulated ink (a part left out, cut short, moved, added, turned round, swapped; dots; size, width, place, lean; one letter of a word replaced) and asks whether the note names it in its place. Real ink: the UJI writers held out, the saved Hebrew ink. Bars: red 90 %, yellow 80 %, named look-alike 95 %.
+
+## D8 What measuring changed
+
+Limits were tuned on seeds 1 to 9 and tested on seed 10. Only the silence about a missing part of a Latin letter was decided after that, from seeds 6, 9 and 10 together.
+
+- Silent: "close to another letter" and "check the dots" (nothing to measure them with), "stroke too short", "part out of place" (true in one of ten), the missing headline (82 and 86 %), movement (nothing to measure it with), a stretch in Hebrew and Devanagari.
+- Silent for a letter by itself: a line too many (about 90 %, not surely over the bar). In a word it held.
+- Silent for Latin letters: lean (76 % for people's own letters), width, a part missing of a letter by itself (34 of 39), everything about the size of f.
+- "This line stops too soon" went into "one part is not there yet": the two could not be told apart.
+- In Latin words a letter is read as another only where its own is far off (closeness at most 0.03); else it is "not clear yet". Two letters side by side are not marked: one may have been left out.
+- The dots of an Arabic word with a hamza or ة are not counted: both are read as other numbers of dots.
+
+What the measurement cannot show: nearly all of it is simulated ink with one planted fault; only Latin letters and words have people's ink. Of 989 right Latin letters by people that passed, 55 got a yellow note (25 "too low").
+
+## D9 The look-alike pairs
+
+Each pair was drawn from the app's model fonts side by side with its sentence (`tool/feedback/pairs_test.dart`) and looked at. Pairs that the app does not teach were taken out (Greek, 未 末, 王 玉, 由 甲 with 田).

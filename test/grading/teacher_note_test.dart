@@ -51,11 +51,12 @@ void main() {
     expect(n.marks.single.points, bar);
   });
 
-  test('a line too many is ringed; a Latin letter has more forms than its model and is not told so', () {
+  test('of a letter by itself a line too many is not claimed, nor a part missing of a Latin one', () {
     const stray = [P2(0, 0), P2(100, 100)];
     final n = chooseNote(letter(extra: const [stray]), at(const [...all, stray]))!;
-    expect((n.id, n.marks.single.form), (NoteId.extraPart, MarkForm.ring));
-    expect(chooseNote(letter(extra: const [stray], judge: 'elastic'), at(const [...all, stray], script: 'latn', text: 'h'))!.id, NoteId.different);
+    expect(n.id, NoteId.different);
+    expect(n.marks, isEmpty);
+    expect(chooseNote(letter(missing: const [bar]), at(const [left, right], script: 'latn', text: 'h'))!.id, NoteId.different);
   });
 
   test('what it cannot name it does not guess: nothing is marked, only the model stands there', () {
@@ -151,6 +152,12 @@ void main() {
       final lines = n.marks.where((m) => m.form == MarkForm.underline).toList();
       expect(lines, hasLength(2));
       expect(lines.where((m) => m.main), hasLength(1));
+    });
+
+    test('a line too many in a letter of a word is ringed', () {
+      final n = on([ok, letter(extra: const [bar]), ok, ok, ok, ok]);
+      expect((n.id, n.letter), (NoteId.extraPart, 'б'));
+      expect(n.marks.map((m) => m.form), contains(MarkForm.ring));
     });
 
     test('most of it is off: no letter is picked out', () {

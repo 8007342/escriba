@@ -136,7 +136,14 @@ class TeacherNote {
 /// `tool/feedback/measure_test.dart`.
 abstract final class NoteLimits {
   /// Notes that were not true often enough when they fired: never shown.
-  static const silent = <NoteId>{NoteId.closeTo, NoteId.dotsCheck, NoteId.strokeShort, NoteId.outOfPlace};
+  static const silent = <NoteId>{
+    NoteId.closeTo, NoteId.dotsCheck, NoteId.strokeShort, NoteId.outOfPlace, NoteId.headlineMissing, //
+    // Nothing to measure it with.
+    NoteId.movement,
+  };
+
+  /// Of a letter by itself; in a word it is true often enough.
+  static const silentAlone = <NoteId>{NoteId.extraPart};
 
   /// A named look-alike: how much better than the letter asked it must fit,
   /// and how well by itself.
@@ -270,6 +277,10 @@ TeacherNote? chooseNote(Assessment a, NoteContext c) {
   return note;
 }
 
+/// Of people's own Latin letters a part was missing in 34 of 39 cases: too few.
+bool _silentAlone(TeacherNote n, NoteContext c) =>
+    NoteLimits.silentAlone.contains(n.id) || c.script == 'latn' && n.id == NoteId.missingPart;
+
 bool _speaks(TeacherNote n) => !NoteLimits.silent.contains(n.id);
 
 // ---------------------------------------------------------------- errors
@@ -278,7 +289,7 @@ bool _speaks(TeacherNote n) => !NoteLimits.silent.contains(n.id);
 TeacherNote redNote(Assessment a, NoteContext c) {
   final d = a.detail;
   if (d.letters.isNotEmpty) return _redWord(a, c);
-  final all = redNotes(a, c).where(_speaks).toList();
+  final all = redNotes(a, c).where((n) => _speaks(n) && (c.isWord || !_silentAlone(n, c))).toList();
   return all.firstOrNull ?? _different(c);
 }
 
@@ -517,7 +528,8 @@ List<TeacherNote> yellowNotes(Assessment a, NoteContext c, {Set<NoteId> before =
     }
     if (!a.ownShape) {
       var leans = false;
-      if (d.lean case final lean? when c.calligraphy) {
+      // Hands lean Latin letters as they like.
+      if (d.lean case final lean? when c.calligraphy && c.script != 'latn') {
         final id = lean > 0 ? NoteId.leansRight : NoteId.leansLeft;
         if (off(id, lean.abs() / NoteLimits.lean)) {
           leans = true;
