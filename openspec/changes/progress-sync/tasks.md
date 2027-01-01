@@ -1,12 +1,12 @@
 # Tasks
 
 ## 1. Decide
-- [ ] 1.1 **(owner)** The six questions in `proposal.md`
-- [ ] 1.2 **(owner)** Join the Apple Developer Program
+- [ ] 1.1 **(owner)** The five questions in `proposal.md`
+- [x] 1.2 **(owner)** Join the Apple Developer Program (2027-01-01; Xcode sees the paid team)
 
 ## 2. The merge, without iCloud (after 1.3.0)
 - [ ] 2.1 Measure real item and answer sizes
-- [ ] 2.2 Stamps beside the item states, written on every change; existing progress gets its first stamp
+- [ ] 2.2 Stamps beside the item states, written on every change; existing progress is stamped with its own last answer
 - [ ] 2.3 The merge in plain Dart; tests with devices meeting in random order, twice, and with wrong clocks
 - [ ] 2.4 Answers without strokes, per device and day; practice days
 - [ ] 2.5 Generations and erasing

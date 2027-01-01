@@ -13,6 +13,10 @@ When two devices hold different states of an item, the merge SHALL keep the whol
 - **WHEN** a device returns after a month with an older state of an item that was practised elsewhere since it last shared
 - **THEN** the newer state stays
 
+#### Scenario: Progress from before the stamps
+- **WHEN** a device with old, little practice gets the update last
+- **THEN** its states do not replace more recently practised ones from another device
+
 #### Scenario: Any order
 - **WHEN** three devices with different states share in any order, and more than once
 - **THEN** all three end with the same states

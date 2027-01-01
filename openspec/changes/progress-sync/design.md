@@ -12,7 +12,9 @@ Read at `cfb93b0`. "Checked" means read in the code or in Apple's documentation;
 
 States are never mixed field by field: a step from one device with a review date from another describes nobody.
 
-Each state gets a stamp: time, device, and a counter that is always higher than any stamp seen for that item. The higher counter wins, then the later time, then the device name, so all devices choose alike, and a wrong clock cannot beat a device that had already seen the newer state.
+Each state gets a stamp from a hybrid logical clock: the device's time, but never lower than any stamp the device has made or seen, a counter for equal times, and the device's id to break ties. So all devices choose alike, a stamp never runs backwards, and a device whose clock is slow still beats the state it had already seen. A clock far ahead would win for as long as it is ahead: a stamp more than a day in the future is not taken over into a device's own clock.
+
+States from before the stamps get the time of their own last answer (or the last review of their card; without either, the oldest stamp there is), not the time of the update. So a device that was only updated last does not win over one that was practised more recently.
 
 The stamp changes with every change of a state, not only with an answer: "I know this" and placement change it too. It is kept beside the state, not in it.
 
