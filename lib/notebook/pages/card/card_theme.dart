@@ -63,7 +63,8 @@ enum CardTheme {
 
   String titleOf(PromptCardView card) => switch (this) {
     copy when card.fluencyStrip != null => 'write it fluently',
-    copy => card.isWord ? 'copy a word' : 'copy a letter',
+    // As the sentence below says it.
+    copy => '${card.level == Assistance.demo || card.level == Assistance.trace ? 'trace' : 'copy'} a ${card.isWord ? 'word' : 'letter'}',
     missing when card.isWord => 'missing letters',
     _ => _title,
   };
