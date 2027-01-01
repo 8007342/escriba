@@ -1,0 +1,161 @@
+/// Every sentence the teacher writes on a checked attempt, in one place and
+/// with its parameters, so that they can be translated. Which one is written
+/// is decided by `lib/grading/teacher_note.dart`.
+///
+/// Rules (`docs/research/handwriting-feedback.md`): say what is seen and what
+/// to do, one thing, in plain words, and in at most [longestNote] characters,
+/// which is two lines on a phone.
+library;
+
+import '../grading/teacher_note.dart';
+import 'letter_differences.dart';
+
+const longestNote = 72;
+
+/// Shown when an attempt was judged before it looked finished.
+const unfinishedHint = 'It looks unfinished. Write the rest of it.';
+
+/// A letter that is known and was written so that it could be missed.
+const untidyHint = 'I can read it. Compare the shape with the model.';
+
+/// By [NoteId]. `.letter`: of a letter in a word, named; `.word`: of a word;
+/// `.one`, `.none`: with that number. Parameters: `{asked}` the letter asked,
+/// `{letter}` the letter of a word, `{other}` what it looks like, `{want}` and
+/// `{have}` numbers, `{where}` one of [_where].
+const noteTexts = <String, String>{
+  'tapOnly': 'That is only a tap. Write the whole letter.',
+  'tapOnly.word': 'That is only a tap. Write the whole word.',
+  'scribble': 'There are extra lines over it. Write it once, cleanly.',
+  'readsAs': 'This reads as {other}, not {asked}.',
+  'readsAs.letter': 'This {letter} reads as {other}.',
+  // Added to the two above where no difference is known.
+  'readsAs.compare': 'Compare it with the green model.',
+  'dotMissing': 'This letter has {want} dots{where}. You wrote {have}.',
+  'dotMissing.one': 'This letter has one dot{where}. Add it.',
+  'dotMissing.none': 'This letter has {want} dots{where}. Add them.',
+  'dotMissing.word': 'There are dots missing. Add them in the red ring.',
+  'dotMissing.word.nowhere': 'This word needs {want} dots. You wrote {have}.',
+  'dotExtra': 'This letter has {want} dots{where}. You wrote {have}.',
+  'dotExtra.one': 'This letter has one dot{where}. You wrote {have}.',
+  'dotExtra.none': 'This letter has no dots. Leave them out.',
+  'dotExtra.word': 'There are too many dots. Leave out the ringed ones.',
+  'dotExtra.word.nowhere': 'This word needs {want} dots. You wrote {have}.',
+  'dotsMisplaced': 'The dots sit on the wrong letter. Move them into the ring.',
+  'dotsCheck': 'Check the dots.',
+  'strokeCount': 'Write it in {want} strokes. You used {have}.',
+  'strokeCount.one': 'Write it in one stroke. You used {have}.',
+  'strokeCount.letter': 'Write {letter} in {want} strokes. You used {have}.',
+  'strokeCount.letter.one': 'Write {letter} in one stroke. You used {have}.',
+  'oneStrokeTooMany': 'It has only {want} strokes. You wrote {have}.',
+  'oneStrokeTooMany.one': 'It has only one stroke. You wrote {have}.',
+  'oneStrokeTooMany.letter': '{letter} has only {want} strokes. You wrote {have}.',
+  'oneStrokeTooMany.letter.one': '{letter} has only one stroke. You wrote {have}.',
+  'headlineMissing': 'The top line is missing. Draw it over the whole letter.',
+  'outOfPlace': 'The ringed part is out of place. Put it on the dashed line.',
+  'outOfPlace.letter': 'A part of {letter} is out of place. Put it on the dashed line.',
+  'missingPart': 'One part is not there yet. Add the dashed line.',
+  'missingPart.letter': '{letter} is missing a part. Add the dashed line.',
+  'extraPart': 'The ringed line does not belong here. Leave it out.',
+  'extraPart.letter': 'The ringed line is not part of {letter}. Leave it out.',
+  'strokeShort': 'The ringed stroke is too short. Carry it to its end.',
+  'letterUnclear': 'The {letter} is not clear yet. Compare it with the green model.',
+  'letterMissing': 'The {letter} is missing. Write the word again with it.',
+  'stretch': 'The underlined part is not right yet. Follow the green model.',
+  'strokeDirection': 'This stroke runs backwards. Start at the dot.',
+  'strokeDirection.letter': 'A stroke of {letter} runs backwards. Start at the dot.',
+  'strokeOrder': 'The marked stroke should be number {want}.',
+  'strokeOrder.letter': 'In {letter}, the marked stroke is number {want}.',
+  'different': 'This is not right yet. Compare it with the green model.',
+  'closeTo': 'It is close to {other}. Keep the two apart.',
+  'larger': 'Write it larger. Fill the lines.',
+  'larger.box': 'Write it larger. Fill the box.',
+  'smaller': 'Write it smaller. Keep it between the lines.',
+  'smaller.box': 'Write it smaller. Keep it inside the box.',
+  'tooHigh': 'It is too high. Bring it down to the yellow line.',
+  'tooLow': 'It is too low. Lift it up to the yellow line.',
+  'centre': 'It is off to one side. Write it in the middle.',
+  'wider': 'It is too narrow. Make it wider.',
+  'narrower': 'It is too wide. Make it narrower.',
+  'leansRight': 'It leans to the right. Stand it up a little.',
+  'leansLeft': 'It leans to the left. Stand it up a little.',
+  'headlineShort': 'The top line is too short. Draw it to the end.',
+  'movement': 'The pen stopped. Write each stroke in one go.',
+  // What was wrong last time, and is right now.
+  'fixed': 'That fixed it.',
+  'fixed.readsAs': 'Now it is clearly {asked}.',
+  'fixed.letter': 'The {letter} is clear now.',
+  'fixed.dots': 'The dots are right now.',
+  'fixed.strokeCount': 'The number of strokes is right now.',
+  'fixed.strokeOrder': 'The strokes come in the right order now.',
+  'fixed.strokeDirection': 'Every stroke starts at the right end now.',
+  'fixed.headline': 'The top line is whole now.',
+  'fixed.missing': 'Every part is there now.',
+  'fixed.extra': 'No extra lines this time.',
+  'fixed.place': 'Every part is in its place now.',
+  'fixed.size': 'The size is right now.',
+  'fixed.height': 'It sits on the line now.',
+  'fixed.centre': 'It is in the middle now.',
+  'fixed.width': 'The width is right now.',
+  'fixed.lean': 'It stands straight now.',
+  'fixed.movement': 'That was one smooth movement.',
+};
+
+const _where = {true: ' above', false: ' below'};
+
+/// The sentence of [n]. [print]: the letters are the script's print, so that
+/// what is known of their shapes can be said.
+String noteText(TeacherNote n, {bool print = true, bool cells = false}) {
+  String fill(String key) => noteTexts[key]!
+      .replaceAll('{asked}', _own(n.asked ?? ''))
+      .replaceAll('{letter}', _own(n.letter ?? n.asked ?? ''))
+      .replaceAll('{other}', _own(n.other ?? ''))
+      .replaceAll('{want}', '${n.want}')
+      .replaceAll('{have}', '${n.have}')
+      .replaceAll('{where}', _where[n.above] ?? '');
+  final id = n.id.name, named = n.letter != null;
+  switch (n.id) {
+    case NoteId.readsAs:
+      final said = fill(named ? 'readsAs.letter' : 'readsAs');
+      final how = print ? letterDifference(n.letter ?? n.asked ?? '', n.other ?? '') : null;
+      return '$said ${how == null ? noteTexts['readsAs.compare']! : how.replaceAll('{it}', _own(n.letter ?? n.asked ?? ''))}';
+    case NoteId.dotMissing || NoteId.dotExtra:
+      if (n.word) return fill(n.marks.isEmpty ? '$id.word.nowhere' : '$id.word');
+      if (n.want == 0) return fill('dotExtra.none');
+      if (n.want == 1) return fill('$id.one');
+      return fill(n.id == NoteId.dotMissing && n.have == 0 ? '$id.none' : id);
+    case NoteId.strokeCount || NoteId.oneStrokeTooMany:
+      return fill('$id${named ? '.letter' : ''}${n.want == 1 ? '.one' : ''}');
+    case NoteId.larger || NoteId.smaller:
+      return fill(cells ? '$id.box' : id);
+    case NoteId.fixed:
+      if (n.letter != null) return fill('fixed.letter');
+      return fill(switch (n.was) {
+        NoteId.readsAs when n.asked != null && !n.word => 'fixed.readsAs',
+        NoteId.dotMissing || NoteId.dotExtra || NoteId.dotsMisplaced || NoteId.dotsCheck => 'fixed.dots',
+        NoteId.strokeCount || NoteId.oneStrokeTooMany => 'fixed.strokeCount',
+        NoteId.strokeOrder => 'fixed.strokeOrder',
+        NoteId.strokeDirection => 'fixed.strokeDirection',
+        NoteId.headlineMissing || NoteId.headlineShort => 'fixed.headline',
+        NoteId.missingPart || NoteId.strokeShort => 'fixed.missing',
+        NoteId.extraPart || NoteId.scribble => 'fixed.extra',
+        NoteId.outOfPlace => 'fixed.place',
+        NoteId.larger || NoteId.smaller => 'fixed.size',
+        NoteId.tooHigh || NoteId.tooLow => 'fixed.height',
+        NoteId.centre => 'fixed.centre',
+        NoteId.wider || NoteId.narrower => 'fixed.width',
+        NoteId.leansRight || NoteId.leansLeft => 'fixed.lean',
+        NoteId.movement => 'fixed.movement',
+        _ => 'fixed',
+      });
+    default:
+      for (final key in [if (named) '$id.letter', if (n.word) '$id.word', id]) {
+        if (noteTexts.containsKey(key)) return fill(key);
+      }
+      return noteTexts['different']!;
+  }
+}
+
+final _rtl = RegExp(r'[\u0590-\u08FF]');
+
+/// A letter of a right-to-left script keeps its place in the sentence.
+String _own(String s) => _rtl.hasMatch(s) ? '\u2068$s\u2069' : s;

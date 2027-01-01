@@ -168,3 +168,13 @@ beside `legible`; reading fills it, scribble-flow uses it.
 35. (2027-01-01) The book opening while the app loads is very pretty but not
     smooth: it seems to move with the loading and looks like a glitchy drawing.
     Make it smooth and beautiful whatever the loading speed. Builder: `opening`.
+
+36. (2027-01-01, told to the Mac session) Share progress between Apple devices
+    with Apple's own libraries, "since our progress is just forward we'll just
+    merge forward progress". Replaces "no syncing" for Apple devices. The Mac
+    session designs it on its own branch, to be built after 1.3.0. States can
+    fall back and due dates move both ways, so merge the history of answers, or
+    whole item states by the newest answer, never field by field. Handwriting
+    stays on the device. The web app could take part later through CloudKit JS
+    (sign in with Apple, plan/apple-sign-in.md); Android cannot. Design: branch
+    work/progress-sync, openspec/changes/progress-sync.

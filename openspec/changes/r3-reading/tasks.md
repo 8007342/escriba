@@ -17,9 +17,9 @@
 - [ ] 2.5 The part for the pages
 
 ## 3 Reading mode (31)
-- [ ] 3.1 The signatures
-- [ ] 3.2 Ugly writing to measure on
-- [ ] 3.3 `readable`, for every script
+- [x] 3.1 The signatures
+- [x] 3.2 Ugly writing to measure on
+- [x] 3.3 `readable`, for every script
 
 ## 4 Joined and run-on Latin letters
 - [ ] 4.1 Find what is wrong; repair what can be, without a download

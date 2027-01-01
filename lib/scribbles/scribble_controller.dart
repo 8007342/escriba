@@ -17,7 +17,7 @@ import '../app/adapters.dart';
 import '../app/demo_loader.dart';
 import '../app/help_credit.dart';
 import '../app/hint_sequence.dart';
-import '../app/practice_controller.dart' show highlightView, toneFeedback;
+import '../app/teacher_feedback.dart';
 import '../app/reading_margin.dart';
 import '../app/rewards.dart';
 import '../app/script_info.dart';
@@ -27,6 +27,7 @@ import '../audio/audio.dart' show adaptedSpeechRate;
 import '../audio/riffle_sound.dart';
 import '../content/content.dart' show Item, ScriptDirection;
 import '../grading/grading_core.dart';
+import '../grading/reading.dart' show ReadingConfig;
 import '../ink/model.dart';
 import '../learning/learning.dart' as learning;
 import 'answer_judge.dart';
@@ -635,7 +636,14 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
   bool _busy = false;
   bool get busy => _busy;
 
+  /// Not plainly right, and so looked at again: can it be read?
+  bool _closer = false;
+  bool get looksCloser => _closer;
+
   AttemptFeedbackView? feedback;
+
+  /// What the teacher said last of each item.
+  final _notes = NoteMemory();
 
   @override
   RewardView? reward;
@@ -739,6 +747,7 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
     _page = null;
     _left = false;
     _busy = false;
+    _closer = false;
     _held = false;
   }
 
@@ -956,34 +965,51 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
     if (a != null) await _commit(a);
   }
 
-  /// [forReading]: whether it can be read, however ugly.
-  Future<Assessment> _grade(_Writing w, List<GradingStroke> strokes, LessonFrame frame, {bool forReading = true}) {
-    final glyph = _glyph;
+  /// The plain verdict; with [first], that verdict, the second look at it:
+  /// can it be read, however ugly? [look] bounds it.
+  Future<Assessment> _grade(_Writing w, List<GradingStroke> strokes, LessonFrame frame, {Assessment? first, Look? look}) {
+    final glyph = _glyph, on = gradingFrame(frame);
     final style = TextStyle(fontFamily: w.style.fontFamily, fontSize: frame.unit);
-    return glyph == null || w.text != glyph.glyph
-        ? s.gradeWord(
+    if (glyph == null || w.text != glyph.glyph) {
+      final script = StyleProfile.defaultFor(info.gradingKey).script;
+      return first == null
+          ? s.gradeWord(strokes: strokes, frame: on, word: w.text, style: style, styleKey: w.style.id, script: script, track: track)
+          : s.readWord(first, look: look, strokes: strokes, frame: on, word: w.text, style: style, styleKey: w.style.id, script: script, track: track);
+    }
+    final confusables = _confusables(glyph, w.hand), competitors = _competitors(track, glyph);
+    final profile = StyleProfile.forStyle(w.style.id, info.gradingKey), reference = w.hand == _writing.hand ? _judged : null;
+    return first == null
+        ? s.grade(
             strokes: strokes,
-            frame: gradingFrame(frame),
-            word: w.text,
-            style: style,
-            styleKey: w.style.id,
-            script: StyleProfile.defaultFor(info.gradingKey).script,
-            track: track,
-            forReading: forReading,
-          )
-        : s.grade(
-            strokes: strokes,
-            frame: gradingFrame(frame),
+            frame: on,
             glyph: glyph.glyph,
             style: style,
-            confusables: _confusables(glyph, w.hand),
-            competitors: _competitors(track, glyph),
+            confusables: confusables,
+            competitors: competitors,
             styleKey: w.style.id,
-            profile: StyleProfile.forStyle(w.style.id, info.gradingKey),
-            reference: w.hand == _writing.hand ? _judged : null,
-            forReading: forReading,
+            profile: profile,
+            reference: reference,
+          )
+        : s.read(
+            first,
+            look: look,
+            strokes: strokes,
+            frame: on,
+            glyph: glyph.glyph,
+            style: style,
+            confusables: confusables,
+            competitors: competitors,
+            styleKey: w.style.id,
+            profile: profile,
+            reference: reference,
           );
   }
+
+  /// How long the second look at an answer may take, over all hands.
+  @visibleForTesting
+  static Duration readingTime = ReadingConfig.time;
+
+  int _checks = 0;
 
   Future<void> _commit(CommitAction commit) async {
     final x = sentence;
@@ -997,22 +1023,49 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
     flow.stop();
     _busy = true;
     notifyListeners();
+    // Nobody waits for the verdict any more: the pen is down again, ink was
+    // rubbed out, or another scribble lies there.
+    final written = _seq, check = ++_checks;
+    bool stale() =>
+        _disposed ||
+        !identical(x, sentence) ||
+        check != _checks ||
+        written != _seq ||
+        _detector.phase != CheckPhase.committed && _detector.phase != CheckPhase.recorded;
     final strokes = gradingStrokes(read);
     var w = _writing;
     Assessment seen;
     String? other;
     try {
+      // Most answers are plainly right; only the others are read slowly.
       var a = await _grade(w, strokes, frame);
+      final plain = [(w, a)];
       for (final other in a.legible ? const <_Writing>[] : _also) {
+        if (stale()) break;
         final b = await _grade(other, strokes, frame);
-        // Well written in the other hand beats just readable in the first.
-        if (!b.legible && (a.reads || !b.reads && (!b.byEye || a.byEye))) continue;
+        plain.add((other, b));
+        if (!b.legible) continue;
         a = b;
         w = other;
-        if (b.legible) break;
+        break;
       }
-      if (!a.reads && !a.byEye) {
-        if (await _otherWord(x, strokes, frame) case (final word, final b, final by)?) {
+      if (!a.legible && !stale()) {
+        _closer = true;
+        notifyListeners();
+        await untilDrawn();
+        // One for all hands.
+        final look = Look(limit: readingTime, cancelled: stale);
+        for (final (hand, first) in plain) {
+          if (stale()) break;
+          final b = await _grade(hand, strokes, frame, first: first, look: look);
+          if (!b.reads && (!b.byEye || a.byEye)) continue;
+          a = b;
+          w = hand;
+          if (b.reads) break;
+        }
+      }
+      if (!a.reads && !a.byEye && !stale()) {
+        if (await _otherWord(x, strokes, frame, stale, unfinished: commit.unfinished) case (final word, final b, final by)?) {
           if (AnswerJudge.completes(x, word)) {
             a = b;
             w = by;
@@ -1023,10 +1076,11 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
       }
       seen = a;
     } finally {
-      _busy = false;
+      // Another scribble, or newer ink, has its own check.
+      if (identical(x, sentence) && check == _checks) _busy = _closer = false;
     }
-    if (_disposed || !identical(x, sentence)) return;
-    if (_detector.phase != CheckPhase.committed && _detector.phase != CheckPhase.recorded) {
+    if (_disposed || !identical(x, sentence) || check != _checks) return;
+    if (stale()) {
       // Written on while it was judged.
       flow.on = true;
       notifyListeners();
@@ -1055,6 +1109,23 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
     _phase = a.legible ? ScribblePhase.right : ScribblePhase.wrong;
     _held = false;
     ink.unread = read.length == ink.inkStrokes.length ? const {} : ink.inkStrokes.toSet().difference(read.toSet());
+    final teacher = TeacherVerdict.of(
+      a,
+      context: NoteContext(
+        text: w.text,
+        script: info.gradingKey,
+        ink: pointsOfInk(strokes),
+        isWord: !isSingle,
+        met: facts.met,
+        calligraphy: s.calligraphyFeedback,
+        print: w.hand == null,
+        memory: _notes,
+        itemKey: itemKey ?? '',
+      ),
+      facts: facts,
+      // What can be read has nothing missing.
+      unfinished: commit.unfinished && !a.legible,
+    );
     // Joined writing only the eye can compare is neither right nor wrong.
     feedback = other != null
         ? AttemptFeedbackView(
@@ -1068,14 +1139,9 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
         ? uglyFeedback(hash32([seed, read.length]))
         : toneFeedback(
       legible: a.legible,
-      keys: [
-        for (final k in a.feedbackKeys)
-          if (s.calligraphyFeedback || !k.startsWith('grading.quality.')) k,
-      ],
-      confusedWith: a.confusedWith,
-      unfinished: commit.unfinished,
+      teacher: teacher,
       facts: facts,
-    )).withHighlight(highlightView(seen, strokes, w.text));
+    )).withHighlight(other == null && !seen.ugly ? teacher.highlight(a, w.text) : teacher.highlight(a, w.text)?.withoutMarks);
     reward = a.byEye || other != null ? null : _rewards.decide(facts);
     final spec = _spec;
     if (a.legible) {
@@ -1098,7 +1164,7 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
 
   /// The other word of the language that [strokes] show, when the one asked
   /// for was not read in them.
-  Future<(String, Assessment, _Writing)?> _otherWord(ScribbleSentence x, List<GradingStroke> strokes, LessonFrame frame) async {
+  Future<(String, Assessment, _Writing)?> _otherWord(ScribbleSentence x, List<GradingStroke> strokes, LessonFrame frame, bool Function() stale, {required bool unfinished}) async {
     var least = double.infinity, most = -double.infinity;
     for (final k in strokes) {
       for (final p in k.points) {
@@ -1107,19 +1173,24 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
       }
     }
     final letters = (most - least) / frame.unit / (square ? 1 : 0.52);
-    final since = Stopwatch()..start();
+    final look = Look(limit: AnswerJudge.patience, cancelled: stale);
+    // The one that fits best: a short word is easily seen in another.
+    (String, Assessment, _Writing)? best;
     for (final w in AnswerJudge.others(x, [for (final e in s.wordsFor(track)) e.text], letters)) {
-      if (since.elapsed > AnswerJudge.patience || _disposed) break;
+      // The beginning of a word is not a shorter one.
+      if (unfinished && w.runes.length < x.answer.runes.length) continue;
       try {
+        await look.rest();
         final by = _Writing(w, _writing.style, _writing.hand);
         // Only what is well written names another word.
-        final a = await _grade(by, strokes, frame, forReading: false);
-        if (a.legible) return (w, a, by);
+        final a = await _grade(by, strokes, frame);
+        if (a.legible && a.scores.match > (best?.$2.scores.match ?? -1)) best = (w, a, by);
       } catch (_) {
-        return null;
+        // The time is over, or nobody waits.
+        break;
       }
     }
-    return null;
+    return best;
   }
 
   /// Stores the attempt, and what a right one changes. Taken down now, done

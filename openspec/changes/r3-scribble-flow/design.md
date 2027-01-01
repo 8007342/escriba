@@ -62,6 +62,8 @@ The simulation, first scribble at which each comes (300 scribbles; in brackets h
 
 Scribbles ask the grader `forReading` and pass what is `readable`. When it is readable but not legible the page says so in one of several kind lines, the marks stay on the ink, and the reward is that of any pass. Another word is named only when it is written well.
 
+The grader's look for reading can take a second or more on the one thread there is. So the plain check comes first, and only when it refuses does the page write "hm, let me look closer ..." in pencil, wait until that is on the screen, and take the second look at the plain verdicts it already has. One `Look` covers all hands, a second at most, and is given up when the pen comes down, ink is rubbed out or another scribble lies there; then there is no verdict. Of the other words that fit, the best is named, and never a shorter one while the writing looks unfinished. `real_judge_test.dart` tries the page with the judge that ships.
+
 ## D9. The voice's line (request 27)
 
 On about two pages in five the spoken word gets a ballpoint line below it in place of the highlighter. It glides like the marker when the place is a guess.

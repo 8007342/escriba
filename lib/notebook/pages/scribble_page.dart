@@ -12,6 +12,7 @@ import '../../scribbles/hint_plan.dart';
 import '../../scribbles/hints.dart';
 import '../../scribbles/model.dart' show ScribbleSentence;
 import '../../scribbles/painter.dart';
+import '../../scribbles/reading.dart' show lookingCloser;
 import '../../scribbles/scribble_controller.dart';
 import '../../scribbles/share/share_scribble.dart' show ShareScribble;
 import '../../scribbles/spec.dart';
@@ -19,9 +20,9 @@ import '../../scribbles/spoken_place.dart';
 import '../paper_page.dart' show kTabEdgeZone;
 import '../paper_painter.dart';
 import 'card/card_layout.dart';
-import 'card/praise_note.dart';
 import 'card/rail.dart';
 import 'card/erased_ink.dart';
+import 'card/teacher_note.dart';
 import 'common.dart';
 import 'pages.dart';
 import 'practice_page.dart' show PracticeSlotView;
@@ -236,7 +237,19 @@ class _WrittenState extends State<_Written> {
                   top: 0,
                   right: 8,
                   height: top,
-                  child: _Verdict(fb: fb, reward: c.reward),
+                  child: ScribbleVerdict(fb: fb, reward: c.reward),
+                )
+              else if (c.looksCloser)
+                Positioned(
+                  key: const Key('scribble-looks-closer'),
+                  left: textLeft,
+                  top: 0,
+                  right: 8,
+                  height: top,
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: Semantics(liveRegion: true, child: Text(lookingCloser, style: HandStyles.small(m))),
+                  ),
                 ),
               ..._box(context, spec, down, pen),
             ],
@@ -399,42 +412,4 @@ LessonFrame boxFrame(
         : box.top + h * line,
     unit: unit,
   );
-}
-
-/// The verdict or the praise in one line, and what to look at.
-class _Verdict extends StatelessWidget {
-  const _Verdict({required this.fb, required this.reward});
-
-  final AttemptFeedbackView fb;
-  final RewardView? reward;
-
-  @override
-  Widget build(BuildContext context) {
-    final m = RulesScope.of(context);
-    final r = reward;
-    final note = r?.note == null ? null : praiseText(m, r!);
-    final gloss = [?r?.gloss, ?r?.bestYet].join(' · ');
-    return Align(
-      key: const Key('scribble-verdict'),
-      alignment: Alignment.centerLeft,
-      child: FittedBox(
-        fit: BoxFit.scaleDown,
-        alignment: Alignment.centerLeft,
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          spacing: m.lineSpacing * 0.5,
-          children: [
-            if (note == null)
-              Text(fb.verdictWord, style: HandStyles.body(m, color: fb.compare ? NotebookPalette.pencil : FeedbackInk.of(fb.verdictTone)))
-            else if (r!.level == RewardLevel.woah)
-              WoahNote(note)
-            else
-              note,
-            if (gloss.isNotEmpty) Text(gloss, style: HandStyles.small(m)),
-            for (final h in fb.hints.take(2)) PenNote(h.text, tone: h.tone, circled: true),
-          ],
-        ),
-      ),
-    );
-  }
 }

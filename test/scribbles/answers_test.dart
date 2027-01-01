@@ -1,8 +1,11 @@
 // What an answer on the page of Scribbles changes for the next ones, and what
 // is said of another word.
+import 'dart:async';
+
 import 'package:escriba/app/services.dart';
 import 'package:escriba/app/view_models.dart';
 import 'package:escriba/audio/audio.dart';
+import 'package:escriba/grading/grading.dart';
 import 'package:escriba/learning/learning.dart' as learning;
 import 'package:escriba/notebook/pages/quick/scribbles_from.dart';
 import 'package:escriba/notebook_ui/notebook_ui.dart';
@@ -18,6 +21,36 @@ import '../app/app_helpers.dart';
 import '../helpers.dart' show loadScriptFonts, loadUiFonts;
 import 'scribble_app.dart';
 
+/// Ugly and readable; the second look waits for [gate].
+class _SlowReader extends FakeGrader {
+  _SlowReader() : super(legible: false) {
+    canBeRead = true;
+  }
+
+  final gate = Completer<void>();
+  int asked = 0;
+
+  @override
+  Future<Assessment> grade({
+    required List<GradingStroke> strokes,
+    required GradingFrame frame,
+    required String glyph,
+    required TextStyle style,
+    List<String> confusables = const [],
+    List<String> competitors = const [],
+    String? styleKey,
+    StyleProfile? profile,
+    RefGlyph? reference,
+    bool forReading = false,
+  }) async {
+    if (forReading) {
+      asked++;
+      await gate.future;
+    }
+    return super.grade(strokes: strokes, frame: frame, glyph: glyph, style: style, forReading: forReading);
+  }
+}
+
 void main() {
   setUpAll(() async {
     await loadUiFonts();
@@ -31,9 +64,9 @@ void main() {
   late NotebookViewModels vms;
   late ScribbleController c;
 
-  Future<void> open(WidgetTester tester, {bool Function(ScribbleSentence)? only, Map<String, Object?> settings = const {}, Size size = ipad, SpeechService? speech, bool strong = false}) async {
+  Future<void> open(WidgetTester tester, {bool Function(ScribbleSentence)? only, Map<String, Object?> settings = const {}, Size size = ipad, SpeechService? speech, bool strong = false, FakeGrader? by}) async {
     ScribbleController.source = FileScribbles(only: only);
-    grader = FakeGrader();
+    grader = by ?? FakeGrader();
     final repo = MemoryRepository();
     await repo.open();
     await repo.putPref(PrefKeys.proficiency, {
@@ -100,6 +133,68 @@ void main() {
     expect(kept['rating'], clean['rating']);
     expect('$kept', contains('ugly'));
     expect('$clean', isNot(contains('ugly')));
+  });
+
+  testWidgets('a second look is announced before it is taken, and only when needed', (tester) async {
+    final note = find.byKey(const Key('scribble-looks-closer'));
+    await open(tester, only: sentenceOf('es.home.5'), strong: true);
+    await writeInBox(tester, c);
+    grader
+      ..legible = false
+      ..canBeRead = true;
+    await tester.tap(find.byKey(const Key('practice-check')));
+    await tester.pump();
+    expect(note, findsOneWidget);
+    expect((c.busy, c.feedback), (true, null));
+    for (var i = 0; i < 4; i++) {
+      await tester.pump(const Duration(milliseconds: 20));
+    }
+    expect(note, findsNothing);
+    expect(c.phase, ScribblePhase.right);
+    await tester.pump(const Duration(milliseconds: 900));
+    // Left in the middle of it: nothing is held against the next one.
+    c.next();
+    await tester.pump();
+    await writeInBox(tester, c);
+    await tester.tap(find.byKey(const Key('practice-check')));
+    await tester.pump();
+    c.next();
+    await tester.pump(const Duration(milliseconds: 100));
+    expect((c.busy, c.looksCloser, c.feedback), (false, false, null));
+    // Plainly right: no note at any time.
+    await writeInBox(tester, c);
+    grader.legible = true;
+    await tester.tap(find.byKey(const Key('practice-check')));
+    for (var i = 0; i < 4; i++) {
+      await tester.pump(const Duration(milliseconds: 20));
+      expect(note, findsNothing);
+    }
+    expect(c.phase, ScribblePhase.right);
+    await closeApp(tester, s);
+  });
+
+  testWidgets('pen down in the second look: the look is given up, the new ink counts', (tester) async {
+    final slow = _SlowReader();
+    await open(tester, only: sentenceOf('es.home.5'), strong: true, by: slow);
+    await writeInBox(tester, c, at: .3);
+    await tester.tap(find.byKey(const Key('practice-check')));
+    for (var i = 0; i < 4; i++) {
+      await tester.pump(const Duration(milliseconds: 20));
+    }
+    expect((c.looksCloser, slow.asked), (true, 1));
+    await writeInBox(tester, c, at: .6);
+    // Found readable, but of ink that is no longer all there is.
+    slow.gate.complete();
+    await tester.pump(const Duration(milliseconds: 20));
+    await tester.pump();
+    expect((c.busy, c.looksCloser, c.feedback, c.phase), (false, false, null, ScribblePhase.writing));
+    expect(await s.repo.attempts(), isEmpty);
+    // The next check is of both strokes.
+    await check(tester);
+    await tester.pump(const Duration(milliseconds: 900));
+    expect((c.phase, c.ink.inkStrokes.length), (ScribblePhase.right, 2));
+    expect((await s.repo.attempts()).length, 1);
+    await closeApp(tester, s);
   });
 
   testWidgets('what cannot be read does not pass', (tester) async {
