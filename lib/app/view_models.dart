@@ -112,6 +112,8 @@ class TargetGlyphView {
     required this.exampleWord,
     required this.exampleTransliteration,
     required this.exampleMeaning,
+    this.meaningKey = '',
+    this.askName = '',
     this.recallHint = '',
     this.direction = TextDirection.ltr,
     this.modelFontFamily,
@@ -140,6 +142,13 @@ class TargetGlyphView {
   final String exampleWord;
   final String exampleTransliteration;
   final String exampleMeaning;
+
+  /// [exampleMeaning] in English, by which its drawing is found.
+  final String meaningKey;
+
+  /// What the question calls the script or the language, in English
+  /// (empty: [scriptName]).
+  final String askName;
 
   /// Shown while the model is hidden, beside the "?": the example word with
   /// a gap for the letter ("_ibou").
@@ -1077,6 +1086,10 @@ abstract interface class PracticeViewModel implements WritingBoxView {
 
   /// Wipe this attempt without changing the card or awarding a grade.
   void resetInk();
+
+  /// [resetInk], and the grey shape is in the box to write over: help, as
+  /// when the eye shows the whole model.
+  void startOverShape();
 
   /// Styles of the current target script.
   List<StyleSampleView> get styles;

@@ -9,10 +9,14 @@ import 'package:flutter/foundation.dart';
 
 import 'input/capability_probe.dart';
 import 'model.dart';
+import 'scribble_erase.dart';
 
 /// Writing activity in a slot (ink-capture spec, "Writing activity
 /// events"), reported as it happens for automatic checking.
-enum InkEvent { penDown, penUp, cancel, undo, clear, hover }
+///
+/// [erase]: the stroke that ended rubbed out older ink, and is gone with it;
+/// it comes in place of [penUp]. [restore]: that ink is back.
+enum InkEvent { penDown, penUp, cancel, undo, clear, hover, erase, restore }
 
 class InkController extends ChangeNotifier {
   InkController({DateTime? presentedAt, DateTime Function()? clock})
@@ -34,6 +38,13 @@ class InkController extends ChangeNotifier {
   final List<UndoEvent> _undoLog = [];
   final List<InkSample> _hover = [];
   InkStroke? _active;
+
+  /// The strokes before the last rubbing out, until the next one is written.
+  List<InkStroke>? _before;
+  List<InkStroke> _erased = const [];
+
+  /// Tells a scribble that rubs out from writing.
+  static const _scribbleErase = ScribbleErase();
 
   bool _allowTouch = true;
   bool _penSeen = false;
@@ -83,6 +94,10 @@ class InkController extends ChangeNotifier {
 
   /// Bumps only when the set of finished ink strokes changes.
   int get dryRevision => _dryRevision;
+
+  /// What the last scribble rubbed out, itself included, while [canRestore].
+  List<InkStroke> get erased => _erased;
+  bool get canRestore => _before != null;
 
   bool get canUndo => _strokes.any((s) => !s.cancelled);
 
@@ -181,11 +196,45 @@ class InkController extends ChangeNotifier {
       }
     }
     a.normalizePressure(epsilon: CapabilityProbe.pressureEpsilon);
-    _strokes.add(a);
     _active = null;
+    final f = frame;
+    final gone = f == null ? null : _scribbleErase.rubbedOut(a, inkStrokes, f.unit);
+    if (gone != null && gone.isNotEmpty) return _rubOut(gone, a);
+    _strokes.add(a);
+    _forgetErased();
     _dryRevision++;
     _changed();
     onEvent?.call(InkEvent.penUp);
+  }
+
+  void _rubOut(List<InkStroke> gone, InkStroke scribble) {
+    _before = List.of(_strokes);
+    _erased = [...gone, scribble];
+    _strokes.removeWhere(gone.contains);
+    // The log knows "undo" of several strokes; older versions read it too.
+    _undoLog.add(UndoEvent(UndoAction.undo, scribble.upT, gone.length));
+    _dryRevision++;
+    _changed();
+    onEvent?.call(InkEvent.erase);
+  }
+
+  /// Puts back what the last scribble rubbed out; returns whether it did.
+  bool restore() {
+    final before = _before;
+    if (before == null || _active != null) return false;
+    _strokes
+      ..clear()
+      ..addAll(before);
+    _forgetErased();
+    _dryRevision++;
+    _changed();
+    onEvent?.call(InkEvent.restore);
+    return true;
+  }
+
+  void _forgetErased() {
+    _before = null;
+    _erased = const [];
   }
 
   /// Cancels the active stroke (palm rejection, pointer cancel). It is kept
@@ -204,6 +253,7 @@ class InkController extends ChangeNotifier {
   bool undo() {
     final i = _strokes.lastIndexWhere((s) => !s.cancelled);
     if (i < 0) return false;
+    _forgetErased();
     _strokes.removeAt(i);
     _undoLog.add(UndoEvent(UndoAction.undo, _nowMicros(), 1));
     _dryRevision++;
@@ -217,6 +267,7 @@ class InkController extends ChangeNotifier {
     final removed = _strokes.where((s) => !s.cancelled).length;
     if (_active != null && !_active!.cancelled) cancelStroke();
     _strokes.removeWhere((s) => !s.cancelled);
+    _forgetErased();
     _undoLog.add(UndoEvent(UndoAction.clear, _nowMicros(), removed));
     _dryRevision++;
     _changed();
@@ -227,6 +278,7 @@ class InkController extends ChangeNotifier {
   /// Palm-rejection state (pen seen, allow touch) persists for the session.
   void startAttempt({DateTime? presentedAt}) {
     _strokes.clear();
+    _forgetErased();
     _unread = const {};
     _undoLog.clear();
     _hover.clear();

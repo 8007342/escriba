@@ -5,13 +5,12 @@ import '../../../notebook_ui/notebook_ui.dart';
 import '../common.dart';
 import 'card_theme.dart';
 
-/// The line under the box, on the second of its two rules, starting at the
-/// edge the spot and the box share.
+/// The line where the hand rests ([CardLayout.lift]), on the second of its
+/// two rules: seen when the hand is lifted.
 class LiftHint extends StatelessWidget {
-  const LiftHint({super.key, required this.card, required this.mirrored});
+  const LiftHint({super.key, required this.card});
 
   final PromptCardView card;
-  final bool mirrored;
 
   @override
   Widget build(BuildContext context) {
@@ -27,14 +26,14 @@ class LiftHint extends StatelessWidget {
       child: Padding(
         padding: EdgeInsets.only(top: m.lineSpacing),
         child: Align(
-          alignment: mirrored ? Alignment.topRight : Alignment.topLeft,
+          alignment: Alignment.topCenter,
           child: LayoutBuilder(
             builder: (context, c) {
               final direction = hint.native ? t.direction : TextDirection.ltr;
               final w = FitLine.widthOf(hint.text, style, direction);
               return OnRules(
                 child: Align(
-                  alignment: mirrored ? Alignment.centerRight : Alignment.centerLeft,
+                  alignment: Alignment.center,
                   heightFactor: 1,
                   child: Text(
                     hint.text,

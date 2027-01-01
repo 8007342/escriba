@@ -39,7 +39,7 @@ class EscribaApp extends StatelessWidget {
             fontSize: 18,
             decoration: TextDecoration.none,
           ),
-          child: Desk(viewModels: viewModels, initial: initial, reveal: reveal),
+          child: PaperScale.fromSystem(child: Desk(viewModels: viewModels, initial: initial, reveal: reveal)),
         ),
       ),
     );

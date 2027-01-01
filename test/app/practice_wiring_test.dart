@@ -286,7 +286,7 @@ void main() {
   });
 
   testWidgets(
-    'memory starts blank with its name as the clue, and nothing gives it away', (tester) async {
+    'memory starts blank with its sound as the clue, and nothing gives it away', (tester) async {
     final s = await testServices(refs: refs, profile: calibratedProfile(targets: ['jpan']));
     final p = (await pumpReal(tester, phone, s)).practice as PracticeController;
     void recall() => p.present(learning.Card(
@@ -296,7 +296,7 @@ void main() {
     await tester.pump();
     expect(p.hint.model, 0);
     expect(find.textContaining('あ'), findsNothing);
-    expect(find.descendant(of: find.byKey(const Key('recall-prompt')), matching: find.text('a')), findsOneWidget);
+    expect(find.descendant(of: find.byKey(const Key('recall-prompt')), matching: find.text('“a”')), findsOneWidget);
     expect(find.descendant(of: find.byKey(const Key('lift-hint')), matching: find.text('as in ame')), findsOneWidget);
     await pumpToHint(tester, p, HintStep.full);
     expect((p.hint.model, p.hint.sweep), (1, 1));

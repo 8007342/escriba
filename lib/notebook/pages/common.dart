@@ -78,12 +78,19 @@ class SharpieTitle extends StatelessWidget {
           blendMode: BlendMode.multiply,
           repaintKey: s,
         ),
-        child: Text(
-          text,
-          key: const Key('page-title'),
-          style: HandStyles.title(m, color: _ink),
-          maxLines: 1,
-          softWrap: false,
+        child: LayoutBuilder(
+          builder: (context, c) {
+            // Beside a sticker or in large letters it is written smaller.
+            final style = HandStyles.title(m, color: _ink);
+            final w = FitLine.widthOf(text, style, TextDirection.ltr);
+            return Text(
+              text,
+              key: const Key('page-title'),
+              style: w > c.maxWidth ? style.copyWith(fontSize: style.fontSize! * c.maxWidth / w * 0.98) : style,
+              maxLines: 1,
+              softWrap: false,
+            );
+          },
         ),
       ),
     );
@@ -159,11 +166,13 @@ class PencilLine extends StatelessWidget implements RuledRow {
                 crossAxisAlignment: CrossAxisAlignment.baseline,
                 textBaseline: TextBaseline.alphabetic,
                 children: [
-                  Flexible(child: Text(text, style: _style(m), maxLines: 1, overflow: TextOverflow.ellipsis)),
+                  Flexible(child: FitLine(text, style: _style(m))),
                   const BetaMark(),
                 ],
               ),
             )
+          : maxLines == 1
+          ? FitLine(text, style: _style(m))
           : HandText(text, maxLines: maxLines, style: _style(m)),
     );
   }
@@ -174,7 +183,10 @@ class PencilLine extends StatelessWidget implements RuledRow {
 
 /// A small red "beta": new, and it may be wrong.
 class BetaMark extends StatelessWidget {
-  const BetaMark({super.key});
+  const BetaMark({super.key, this.small = false});
+
+  /// Beside an icon, which does not grow with the text.
+  final bool small;
 
   @override
   Widget build(BuildContext context) {
@@ -182,12 +194,12 @@ class BetaMark extends StatelessWidget {
     return Padding(
       padding: EdgeInsets.only(left: m.lineSpacing * 0.15),
       child: Transform.translate(
-        offset: Offset(0, -m.lineSpacing * 0.16),
+        offset: Offset(0, small ? -5 : -m.lineSpacing * 0.16),
         child: Transform.rotate(
           angle: -0.08,
           child: Text(
             'beta',
-            style: HandStyles.small(m, color: NotebookPalette.redPen).copyWith(fontSize: m.lineSpacing * 0.42, height: 1),
+            style: HandStyles.small(m, color: NotebookPalette.redPen).copyWith(fontSize: math.min(m.lineSpacing * 0.42, small ? 15 : 60), height: 1),
             maxLines: 1,
             softWrap: false,
           ),

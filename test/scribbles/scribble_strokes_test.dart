@@ -11,6 +11,7 @@ import '../grading/ref_loader_test.dart' show SpaFallbackBundle;
 import '../helpers.dart' show loadScriptFonts, loadUiFonts;
 import '../perf/idle_frames_test.dart' show expectIdle;
 import 'scribble_app.dart';
+import 'scribble_page_test.dart' show rubOut;
 
 /// The stroke order on the page of Scribbles (`r2-word-strokes` D5).
 void main() {
@@ -62,6 +63,19 @@ void main() {
       await tester.pump();
       expect(find.byType(StrokeOrderDemo), findsNothing);
       expect(c.hint.help, HintStep.strokes.name);
+
+      // Played again over the ink, and rubbed out meanwhile: the strokes go
+      // at the pen, the ink too, and the help comes back in its time.
+      c.hint.tap();
+      await tester.pump();
+      expect(c.hint.strokes, isTrue);
+      await tester.pump(const Duration(milliseconds: 200));
+      await rubOut(tester, c);
+      await tester.pump();
+      expect(c.ink.inkStrokes, isEmpty);
+      expect(find.byType(StrokeOrderDemo), findsNothing);
+      expect(tester.takeException(), isNull);
+      await until(tester, () => c.hint.strokes);
       await closeApp(tester, s);
     });
   }
