@@ -31,7 +31,8 @@ local there = { direct = J.direct(B, all), reason = J.reason(B, all), blind = J.
 local again = { direct = J.direct(B, back), reason = J.reason(B, back), blind = J.blind(B, back) }
 -- SMALL=1: the small model too. Not while somebody else holds the big one: both do not fit.
 local small = os.getenv('SMALL') and { direct = J.direct(S, all), reason = J.reason(S, all) } or { direct = {}, reason = {} }
-local bge, qwen = J.near('bge-m3', all), J.near('qwen3-embedding:4b', all)
+local none = setmetatable({}, { __index = function() return { cos = 1 } end })
+local bge, qwen = J.near('bge-m3', all), os.getenv('SMALL') and J.near('qwen3-embedding:4b', all) or none
 
 local function wrong(t) return function(p) return J.accuses(t[J.key(p)], p.b) end end
 local function wrongBack(t) return function(p) return J.accuses(t[J.key(J.swap(p))], p.a) end end

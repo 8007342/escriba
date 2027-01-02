@@ -35,16 +35,17 @@ for _, p in ipairs(require('pairs').all(sentences)) do
     else list[#list + 1] = p count[name] = (count[name] or 0) + 1 end
   end
 end
--- The best two together in measure.lua: the same question both ways.
+-- The best in measure.lua: between English, Spanish and French the same question
+-- both ways; into English one way finds nearly all.
 local B = os.getenv('MODEL') or 'qwen2.5:14b'
-local back = {}
-for i, p in ipairs(list) do back[i] = J.swap(p) end
+local ours, back = { en = true, es = true, fr = true }, {}
+for _, p in ipairs(list) do if ours[p.al] then back[#back + 1] = J.swap(p) end end
 local there, again = J.direct(B, list), J.direct(B, back)
 
 local flagged, by = 0, {}
 local out = accept and assert(io.open(REVIEWED, 'a'))
-for i, p in ipairs(list) do
-  local d, r = there[J.key(p)], again[J.key(back[i])]
+for _, p in ipairs(list) do
+  local d, r = there[J.key(p)], ours[p.al] and again[J.key(J.swap(p))] or nil
   local one, two = J.accuses(d, p.b), J.accuses(r, p.a)
   if one or two then
     flagged = flagged + 1

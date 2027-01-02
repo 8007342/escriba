@@ -15,6 +15,26 @@ Needs Ollama (`OLLAMA=http://host:11434`, qwen2.5:14b). Every answer is kept in 
 - `gold.txt`: pairs known to be right or wrong. Add to it what a judge gets wrong.
 - `reviewed.txt`: accused pairs that a person found right. `--accept` writes them there.
 
+## How good the judges are
+
+Measured on `gold.txt` with qwen2.5:14b: errors found, and good pairs accused.
+
+| Judge | en-es found | accused | en-fr found | accused | 9 others into en found | accused |
+|---|---|---|---|---|---|---|
+| asked straight out | 40/50 | 3/45 | 44/50 | 4/43 | 87/90 | 9/90 |
+| the same, backwards | 33/50 | 1/45 | 35/50 | 3/43 | 87/90 | 8/90 |
+| **both of these** | 45/50 | 4/45 | 47/50 | 6/43 | 89/90 | 14/90 |
+| says the meanings first | 44/50 | 9/45 | 43/50 | 7/43 | 88/90 | 7/90 |
+| translates without seeing ours | 37/50 | 1/45 | 39/50 | 3/43 | 87/90 | 4/90 |
+| all six questions, any | 49/50 | 11/45 | 48/50 | 14/43 | 90/90 | 34/90 |
+| bge-m3 nearer than .6 | 21/50 | 13/45 | 15/50 | 14/43 | 49/90 | 24/90 |
+
+Others: it pt ru ar he hi ko ja zh. Their errors in the set are coarser than the Spanish and French ones, so the numbers flatter.
+
+- On our own data the judges are weaker than on the set: of the 103 Spanish and French pairs that were changed, they had pointed at 31. They say nothing when a translation is right but fits two words, and they passed "mañana (madrugada)" for morning. Read the list as well.
+- Do not trust them for Telugu: 5 of 8 good pairs are accused. Nahuatl is weak, and Croatian, Romanian and Macedonian were not measured.
+- Embeddings are of no use here.
+
 ## Correcting one
 
 Never change an id. A note in brackets ("pièce (de monnaie)") is safe everywhere. Changing the word itself is not, where it is a word to write in English, Spanish or French.
