@@ -3,6 +3,8 @@ import 'completion.dart';
 import 'config.dart';
 import 'detail.dart';
 import 'geometry/geometry.dart';
+import 'hangul.dart';
+import 'highlight.dart';
 import 'input.dart';
 import 'latin_judge.dart';
 import 'preference.dart';
@@ -68,6 +70,7 @@ class GradingPipeline {
       final h = headlineOf(strokes, frame, target);
       if (h != null) s0 = s0.copyWith(detail: s0.detail.copyWith(headline: h));
     }
+    if (style.script == 'hang') s0 = _spelled(s0, strokes, target.glyph);
     if (latin != null && !s0.feedbackKeys.contains(FeedbackKeys.tooLittleInk)) {
       final verdict = latin.judge(
         [for (final s in strokes) [for (final p in s.points) P2(p.x, p.y)]],
@@ -103,6 +106,38 @@ class GradingPipeline {
       beauty: beauty,
       detail: s0.detail.copyWith(lean: _lean(quality, strokes, frame, target)),
       highlight: flagged.isEmpty ? null : s0.highlight.withStrokes(flagged),
+    );
+  }
+
+  /// [a], were it not that [other] is written.
+  static Assessment _other(Assessment a, String? other) => Assessment(
+    legible: false,
+    scores: a.scores,
+    feedbackKeys: const [FeedbackKeys.confusable],
+    confusedWith: other,
+    confusableMatches: a.confusableMatches,
+    highlight: a.highlight,
+    detail: a.detail,
+    measures: a.measures,
+  );
+
+  /// The verdict [a] on the Hangul [glyph] after a look at each of its letters
+  /// (`r4-hangul` D1): one that clearly is another is wrong, which the outline of
+  /// a syllable hides; and letters all written well are right, which the outline
+  /// of one font refuses.
+  static Assessment _spelled(Assessment a, List<GradingStroke> strokes, String glyph) {
+    if (a.feedbackKeys.contains(FeedbackKeys.tooLittleInk)) return a;
+    final r = HangulReader.read([for (final s in strokes) [for (final p in s.points) P2(p.x, p.y)]], glyph);
+    if (r == null || (a.legible ? !r.taken : !r.good)) return a;
+    if (a.legible) return _other(a, r.rival);
+    return Assessment(
+      legible: true,
+      scores: a.scores,
+      feedbackKeys: const [],
+      confusableMatches: a.confusableMatches,
+      highlight: InkHighlight(model: a.highlight.model),
+      detail: a.detail,
+      measures: {...a.measures, ...r.measures},
     );
   }
 

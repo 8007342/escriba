@@ -8,6 +8,7 @@ import 'completion.dart';
 import 'config.dart';
 import 'geometry/geometry.dart';
 import 'hands.dart';
+import 'hangul.dart';
 import 'highlight.dart';
 import 'input.dart';
 import 'latin_judge.dart';
@@ -185,6 +186,10 @@ class HandwritingGrader {
         ratio: ReadingConfig.ratio,
       );
       if (v != null) return v.right ? a.asReadable : a;
+    }
+    if (profile?.script == 'hang' && hangulLetters(glyph) != null) {
+      final r = await HangulReader.readInPieces([for (final s in strokes) [for (final p in s.points) P2(p.x, p.y)]], glyph, look.rest);
+      return r == null ? a : r.reads ? a.copyWith(measures: {...a.measures, ...r.measures}).asReadable : a.copyWith(measures: {...a.measures, ...r.measures});
     }
     final l = await likenessTo(
       look,

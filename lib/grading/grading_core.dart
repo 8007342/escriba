@@ -10,6 +10,7 @@ export 'detail.dart';
 export 'elastic.dart';
 export 'geometry/geometry.dart';
 export 'hands.dart';
+export 'hangul.dart';
 export 'highlight.dart';
 export 'input.dart';
 export 'kinematics.dart';

@@ -10,6 +10,7 @@ import 'config.dart';
 import 'detail.dart';
 import 'geometry/geometry.dart';
 import 'hands.dart';
+import 'hangul.dart';
 import 'highlight.dart';
 import 'input.dart';
 import 'latin_judge.dart';
@@ -275,7 +276,8 @@ class WordGrader {
     List<Assessment>? best;
     List<List<int>>? split;
     double score(List<Assessment> l) => l.fold(0.0, (a, x) => a + x.scores.match + (x.legible ? 1 : 0));
-    for (final s in cellSplits(strokes, frame, chars.length, counts: [for (final r in refs) r?.strokes.length])) {
+    final splits = cellSplits(strokes, frame, chars.length, counts: [for (final r in refs) r?.strokes.length]);
+    for (final s in script == 'hang' ? [?_bestHangul(splits, strokes, chars)] : splits) {
       final graded = [
         for (final (i, _) in chars.indexed)
           _strict(pipeline.run(
@@ -331,6 +333,15 @@ class WordGrader {
       ),
       letters: [for (final a in best) a.legible],
     );
+  }
+
+  /// How the strokes are best shared out over the syllables [chars].
+  static List<List<int>>? _bestHangul(List<List<List<int>>> splits, List<GradingStroke> strokes, List<String> chars) {
+    if (splits.length < 2) return splits.firstOrNull;
+    final left = [
+      for (final s in splits) chars.indexed.fold(0.0, (a, c) => a + HangulReader.costOf(_lines([for (final k in s[c.$1]) strokes[k]]), c.$2)),
+    ];
+    return splits[left.indexOf(left.reduce(math.min))];
   }
 
   /// 三 is not a careless 二: in a character of up to three strokes, one

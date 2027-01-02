@@ -53,6 +53,9 @@ extension _WordReading on WordGrader {
     String? track,
   ) async {
     final loose = ReadingConfig.grading(config, script);
+    if (script == 'hang' && WordGrader._characters(word).every((c) => hangulLetters(c) != null)) {
+      return _readHangul(look, a, strokes, frame, word, track);
+    }
     if (WordGrader.isCellWord(script)) {
       final l = await _cellsLike(look, loose, strokes, frame, word, style, styleKey, script!, track);
       if (l == null) return a;
@@ -89,6 +92,27 @@ extension _WordReading on WordGrader {
     }
     final b = a.copyWith(measures: {...a.measures, ...seen});
     return reads ? b.asReadable : b;
+  }
+
+  /// Hangul: every syllable by its letters, as the strokes are best shared out
+  /// (`r4-hangul` D2).
+  Future<Assessment> _readHangul(Look look, Assessment a, List<GradingStroke> strokes, GradingFrame frame, String word, String? track) async {
+    final chars = WordGrader._characters(word), refs = await _references(track ?? 'hang', chars);
+    final split = WordGrader._bestHangul(
+      cellSplits(strokes, frame, chars.length, counts: [for (final r in refs) r?.strokes.length]),
+      strokes,
+      chars,
+    );
+    await look.rest();
+    if (split == null) return a;
+    HangulReading? worst;
+    for (final (i, c) in chars.indexed) {
+      final r = await HangulReader.readInPieces(WordGrader._lines([for (final k in split[i]) strokes[k]]), c, look.rest);
+      if (r == null) return a;
+      if (!r.reads) return a.copyWith(measures: {...a.measures, ...r.measures});
+      if (worst == null || r.cost > worst.cost) worst = r;
+    }
+    return a.copyWith(measures: {...a.measures, ...worst!.measures}).asReadable;
   }
 
   /// The word seen as one shape, against every word it could be instead.
@@ -159,32 +183,17 @@ extension _WordReading on WordGrader {
 
   List<String> _alphabetOf(String? script, String? track) => alphabet?.call(track ?? script ?? '') ?? const [];
 
-  /// What a character in a cell may be instead: its look-alikes, the syllables
-  /// one letter away, and its neighbours among those taught.
+  /// What a character in a cell may be instead: its look-alikes and its neighbours among those taught.
   Set<String> _cellRivalsOf(String script, String? styleKey, String char, String? track) {
     final out = {..._alike(script, styleKey, char)}, c = char.runes.single;
-    if (c >= 0xAC00 && c <= 0xD7A3) {
-      final i = c - 0xAC00, first = i ~/ 588, middle = i % 588 ~/ 28, last = i % 28;
-      String of(int f, int m, int l) => String.fromCharCode(0xAC00 + f * 588 + m * 28 + l);
-      for (final f in const [0, 2, 3, 5, 6, 7, 9, 11, 12, 14, 15, 16, 17, 18]) {
-        out.add(of(f, middle, last));
-      }
-      for (final m in const [0, 1, 2, 4, 5, 6, 8, 12, 13, 17, 18, 20]) {
-        out.add(of(first, m, last));
-      }
-      for (final l in const [0, 1, 4, 7, 8, 16, 17, 19, 21]) {
-        out.add(of(first, middle, l));
-      }
-    } else {
-      // A kana of the other set says the same.
-      bool kana(int r) => r >= 0x3040 && r <= 0x30FF;
-      final all = [
-        for (final l in _alphabetOf(script, track))
-          if (l.runes.single case final r when kana(r) == kana(c) && (!kana(r) || r ~/ 0x60 == c ~/ 0x60)) l,
-      ];
-      final at = all.indexOf(char);
-      out.addAll(all.skip(math.max(0, at - 30)).take(60));
-    }
+    // A kana of the other set says the same.
+    bool kana(int r) => r >= 0x3040 && r <= 0x30FF;
+    final all = [
+      for (final l in _alphabetOf(script, track))
+        if (l.runes.single case final r when kana(r) == kana(c) && (!kana(r) || r ~/ 0x60 == c ~/ 0x60)) l,
+    ];
+    final at = all.indexOf(char);
+    out.addAll(all.skip(math.max(0, at - 30)).take(60));
     return out..remove(char);
   }
 
