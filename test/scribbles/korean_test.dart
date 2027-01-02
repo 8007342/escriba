@@ -82,9 +82,8 @@ void main() {
       // ignore: avoid_print
       print('Korean answers: right ${n - rejected.length}/$n, rejected $rejected; one jamo off accepted ${accepted.length}/$m $accepted');
       expect(rejected.length / n, lessThanOrEqualTo(0.05));
-      // Known and not good: without strokes to compare, a syllable one jamo
-      // off often passes (docs/research/scribbles/other-languages.md).
-      expect(accepted.length / m, lessThanOrEqualTo(0.45));
+      // Each syllable is read letter by letter (`r4-hangul`).
+      expect(accepted.length / m, lessThanOrEqualTo(0.05));
     });
   }, timeout: const Timeout(Duration(minutes: 3)));
 }
