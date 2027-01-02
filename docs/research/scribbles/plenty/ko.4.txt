@@ -19,7 +19,7 @@ R 그래도 점점 올라간다. | Still, it keeps going up. | Al menos va subie
 G In Korea the new school year starts in March. The wind in the playground is still cold and the friends in the classroom are still strangers. | En Corea el curso empieza en marzo. En el patio el viento aún es frío y en el aula los amigos aún son desconocidos. | En Corée, l'année scolaire commence en mars. Dans la cour, le vent est encore froid et, en classe, les amis sont encore des inconnus.
 R 사월이면 모두 시끄럽다. | By April everybody is noisy. | En abril ya todos hacen ruido. | En avril, tout le monde est bruyant.
 K 교실 | classroom | aula | salle de classe
-C Korean Ministry of Education, "Education System"
+C Korean Wikipedia, "학년"
 
 @school_science,work,people_family saying 3 warm school,book
 선생님도 {학생=pupil=alumna=élève}이었다. 우리 [외할머니=(mother's) grandmother=abuela materna=grand-mère maternelle]가 <가르치셨다=taught=enseñó=a enseigné>. 그래서 숙제가 많다.
@@ -49,7 +49,7 @@ G Jikji is the oldest surviving book in the world printed with metal type. It wa
 R 지금은 파리에 있다. | It is in Paris now. | Ahora está en París. | Il se trouve aujourd'hui à Paris.
 K 금속 | metal | metal | métal
 K 세계 | world | mundo | monde
-C UNESCO Memory of the World, "Baegun hwasang chorok buljo jikji simche yojeol"
+C Wikipedia, "Jikji"
 
 @art_books,music,work dialogue 3 funny film,popcorn
 "{영화=film=película=film} 어땠어?" "음악은 좋았고 배우도 [좋았어=was good=estuvo bien=était bien]." "<이야기=story=historia=histoire>는?" "몰라. 너무 푹신한 의자였어."
@@ -81,7 +81,7 @@ R 점심은 생각해 보겠다. | I will think about lunch. | El almuerzo, ya v
 한국에서는 {동지=winter solstice=solsticio de invierno=solstice d'hiver}에 [팥죽=red bean porridge=gachas de judía roja=bouillie de haricots rouges]을 먹는다. 옛사람들은 붉은색이 <귀신=ghosts=fantasmas=fantômes>을 쫓는다고 믿었다.
 G In Korea people eat red bean porridge at the winter solstice. People of old believed that red drives ghosts away. | En Corea se comen gachas de judía roja en el solsticio de invierno. Antiguamente creían que el rojo ahuyenta a los fantasmas. | En Corée, on mange de la bouillie de haricots rouges au solstice d'hiver. Les anciens croyaient que le rouge chasse les fantômes.
 R 배고픈 귀신은 안 도망간다. | A hungry ghost does not run away. | Un fantasma con hambre no huye. | Un fantôme affamé ne s'enfuit pas.
-C National Folk Museum of Korea, Encyclopedia of Korean Folk Culture, "Dongji"
+C Korean Wikipedia, "동지팥죽"
 
 @holidays,world,music list 2 funny song,cake
 생일 축하 {노래=song=canción=chanson}: 가사는 [쉽다=is easy=es fácil=est facile], 음은 <다르다=differ=son distintos=diffèrent>, 촛농은 떨어진다. 빨리 불어!
@@ -127,7 +127,7 @@ K 현금 | cash | efectivo | liquide
 한국의 오백 원 {동전=coin=moneda=pièce}에는 날아가는 [학=crane=grulla=grue]이 새겨져 있다. <주머니=pocket=bolsillo=poche> 속에서도 날고 있다.
 G On the Korean 500-won coin there is a flying crane. It goes on flying in your pocket. | En la moneda coreana de 500 wones hay una grulla volando. Sigue volando en el bolsillo. | Sur la pièce coréenne de 500 wons, il y a une grue en vol. Elle vole même dans la poche.
 R 가끔 소파 밑에 내려앉는다. | Sometimes it lands under the sofa. | A veces aterriza bajo el sofá. | Parfois, elle se pose sous le canapé.
-C Bank of Korea, "Coins in circulation"
+C Korean Wikipedia, "500원 주화"
 
 @money_shopping,work,sports email 3 warm shoe,shop
 고객님, 주문하신 {신발=shoes=zapatos=chaussures}이 [오늘=today=hoy=aujourd'hui] 출발했습니다. 발은 빨리 걷지만, <트럭=lorry=camión=camion>은 차가 막힙니다. 이틀만 기다려 주세요.
@@ -155,7 +155,7 @@ R 그러고는 충전하러 갔다. | Then it went off to charge. | Se fue a car
 한글은 {휴대폰=mobile phone=teléfono móvil=téléphone portable} [자판=keys=teclas=touches] 몇 개로 모두 쓸 수 있다. <모음=vowels=vocales=voyelles>을 점 하나와 두 선으로 만들기 때문이다.
 G On a phone you can write all of Hangul with a few keys, because vowels are made of one dot and two lines. | En el teléfono se puede escribir todo el hangul con unas pocas teclas, porque las vocales se forman con un punto y dos rayas. | Sur un téléphone, on écrit tout le hangeul avec quelques touches, car les voyelles se font avec un point et deux traits.
 R 하늘, 땅, 사람이라는 뜻이다. | They stand for sky, earth, person. | Significan cielo, tierra y persona. | Ils signifient ciel, terre et homme.
-C National Hangeul Museum, "Cheonjiin keyboard"
+C Korean Wikipedia, "한글"
 
 @technology,body_health,time_calendar reminder 3 warm phone,eye
 한 {시간=hour=hora=heure} 화면을 봤으면 [먼=distant=lejano=lointain] 산을 본다. 산이 <없으면=if there is none=si no hay=s'il n'y en a pas> 옆 사람 머리를 본다.
@@ -229,7 +229,7 @@ R 사실은 내가 밀고 있다. | In fact I am pushing him. | En realidad lo e
 {대나무=bamboo=bambú=bambou}는 이름에 '나무'가 있지만 사실은 [풀=grass=hierba=herbe]이다. 어떤 것은 하루에 거의 일 <미터=metre=metro=mètre>나 자란다.
 G Bamboo has "tree" in its Korean name, but it is really a grass. Some kinds grow almost a metre a day. | El bambú lleva «árbol» en su nombre coreano, pero en realidad es una hierba. Algunos crecen casi un metro al día. | Le bambou a « arbre » dans son nom coréen, mais c'est une herbe. Certains poussent de presque un mètre par jour.
 R 판다는 벌써 알고 있다. | The panda already knows. | El panda ya lo sabe. | Le panda le sait déjà.
-C Encyclopaedia Britannica, "bamboo"
+C Wikipedia, "Bamboo"
 
 @nature,animals,money_shopping saying 4 funny squirrel,tree
 {다람쥐=squirrel=ardilla=écureuil}는 [가을=autumn=otoño=automne] 내내 저축하고, 어디에 두었는지 <잊는다=forgets=olvida=oublie>. 그래서 숲이 자란다.
@@ -274,7 +274,7 @@ K 편지 | letter | carta | lettre
 G Yawning is catching. You do it just from seeing somebody yawn, or from reading about it. Like now. | El bostezo se contagia. Sale con solo ver a otro hacerlo, o con solo leerlo. Como ahora. | Le bâillement est contagieux. Il vient rien qu'à voir quelqu'un bâiller, ou rien qu'à le lire. Comme maintenant.
 R 혹시 벌써 했나요? | Did you do it already? | ¿Ya lo hizo? | Vous l'avez déjà fait ?
 K 지금 | now | ahora | maintenant
-C Encyclopaedia Britannica, "yawning"
+C Wikipedia, "Yawn"
 
 @world,people_family,food dialogue 1 warm tea,friend
 "[안녕=hello=hola=salut]!" "어서 와! {차=tea=té=thé} 마실래, 커피 마실래?" "<둘=both, two=los dos=les deux> 다!"
@@ -298,7 +298,7 @@ K 웃음 | laugh | risa | rire
 G There are about three trillion trees in the world. That is more than the stars of the Milky Way. Those who counted are remarkable, too. | En el mundo hay unos tres billones de árboles. Son más que las estrellas de la Vía Láctea. Quienes los contaron también son admirables. | Il y a environ trois mille milliards d'arbres dans le monde, plus que d'étoiles dans la Voie lactée. Ceux qui les ont comptés sont épatants aussi.
 R 한 그루는 우리 마당에 있다. | One of them is in our yard. | Uno está en nuestro patio. | L'un d'eux est dans notre cour.
 K 은하수 | Milky Way | Vía Láctea | Voie lactée
-C Crowther et al., Nature (2015), "Mapping tree density at a global scale"
+C Wikipedia, "Tree"; Wikipedia, "Milky Way"
 
 @world,clothing,weather diary 2 funny market,hat
 {시장=market=mercado=marché}에서 할머니가 모자를 [골라=choose=eligió=a choisi] 주셨다. "이게 <시원해=is cool=es fresco=c'est frais>!" 파인애플 모양이었다.
@@ -348,7 +348,7 @@ R 일등은 할아버지였다. | Grandpa came first. | Ganó el abuelo. | C'est
 G It snows a lot in Pyeongchang. The Winter Olympics were held here in 2018. The mascot was a tiger. | En Pyeongchang nieva mucho. Aquí se celebraron los Juegos de invierno en 2018. La mascota era un tigre. | Il neige beaucoup à Pyeongchang. Les Jeux d'hiver y ont eu lieu en 2018. La mascotte était un tigre.
 R 이름은 수호랑이에요. | Its name is Soohorang. | Se llama Soohorang. | Elle s'appelle Soohorang.
 K 눈 | snow | nieve | neige
-C International Olympic Committee, "PyeongChang 2018"
+C Wikipedia, "Soohorang and Bandabi"
 
 @travel_places,nature,body_health sign 3 calm bath,water
 [온천=hot spring=aguas termales=source chaude]에서는 {수영=swimming=nadar=nager}을 하지 마세요. 원숭이도 가만히 <앉아=sitting=sentado=assis> 있습니다.

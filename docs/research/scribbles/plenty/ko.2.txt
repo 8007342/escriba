@@ -128,14 +128,14 @@ R 손가락 사이도 꼼꼼히! | Between the fingers too! | ¡También entre l
 G People have seven neck bones. So does the long-necked giraffe. Only its scarf has to be longer. | El ser humano tiene siete huesos en el cuello. La jirafa, también. Solo la bufanda ha de ser más larga. | L'être humain a sept os dans le cou. La girafe aussi, malgré son long cou. Seule l'écharpe doit être plus longue.
 R 뼈 하나가 아주 길다. | Each bone is very long. | Cada hueso es muy largo. | Chaque os est très long.
 K 목뼈 | neck bones | huesos del cuello | os du cou
-C Encyclopaedia Britannica, "giraffe"
+C Wikipedia, "Cervical vertebrae"; Wikipedia, "Giraffe"
 
 @body_health,music,physics fact 3 calm ear,voice
 녹음한 내 {목소리=voice=voz=voix}가 낯선 까닭은, 평소에는 [뼈=bones=huesos=os]로 전해지는 <소리=sound=sonido=son>도 함께 듣기 때문이다.
 G My recorded voice sounds strange because normally I also hear the sound that comes through my bones. | Mi voz grabada me suena rara porque normalmente oigo también el sonido que llega por los huesos. | Ma voix enregistrée me paraît étrange parce que d'habitude j'entends aussi le son qui passe par les os.
 R 친구들은 똑같다고 한다. | My friends say it is the same. | Mis amigos dicen que es igual. | Mes amis disent que c'est pareil.
 K 녹음한 | recorded | grabada | enregistrée
-C Encyclopaedia Britannica, "human ear" (bone conduction)
+C Wikipedia, "Bone conduction"
 
 @body_health,food,work proverb 4 warm bread,office
 {금강산=Mount Geumgang=el monte Geumgang=le mont Geumgang} 구경도 배가 [불러야=must be full=debe estar lleno=doit être plein] 즐겁다는데, <보고서=report=informe=rapport>는 말할 것도 없다.
@@ -182,7 +182,7 @@ R 그래도 모자는 샀다. | I bought the hat anyway. | Aun así, compré el 
 G The gat, the hat of a Joseon scholar, is made of horsehair and bamboo, so it is very light. | El gat, el sombrero de los letrados de Joseon, se hace con crin de caballo y bambú, y pesa muy poco. | Le gat, chapeau des lettrés de Joseon, est fait de crin de cheval et de bambou ; il est très léger.
 R 바람 부는 날은 끈을 꽉! | On windy days, tie it tight! | ¡Con viento, átalo fuerte! | Les jours de vent, attachez-le bien !
 K 가볍다 | is light | es ligero | est léger
-C National Folk Museum of Korea, "Gat"
+C Wikipedia, "Gat (hat)"
 
 @clothing,technology,body_health joke 3 funny shoe,phone
 새 {운동화=trainers=zapatillas=baskets}가 내 <걸음=steps=pasos=pas>을 세어 준다. 오늘은 [만=ten thousand=diez mil=dix mille] 보! 사실은 강아지에게 신겼다.
@@ -205,7 +205,7 @@ K 세모 | triangle | triángulo | triangle
 G The octopus has blue blood and three hearts. When it falls in love it is busy. | El pulpo tiene la sangre azul y tres corazones. Cuando se enamora, está muy ocupado. | La pieuvre a le sang bleu et trois cœurs. Quand elle tombe amoureuse, elle est très occupée.
 R 팔도 여덟 개나 된다. | It has eight arms, too. | Y tiene ocho brazos. | Et elle a huit bras.
 K 심장 | heart | corazón | cœur
-C Smithsonian Ocean, "Cephalopods"
+C Wikipedia, "Octopus"
 
 @colors_shapes,clothing,feelings saying 3 warm clothes,sun
 회색 <하늘=sky=cielo=ciel>에는 {노란=yellow=amarillo=jaune} 비옷이 최고다. 걸어 다니는 [해=sun=sol=soleil] 같다.
@@ -245,7 +245,7 @@ K 점심 | lunch | almuerzo | déjeuner
 G The classic football is made of twelve pentagons and twenty hexagons. Feet do not know that. | El balón clásico tiene doce pentágonos y veinte hexágonos. Los pies no lo saben. | Le ballon classique est fait de douze pentagones et de vingt hexagones. Les pieds n'en savent rien.
 R 머리로는 셀 수 있다. | A head can count them. | Con la cabeza se pueden contar. | Avec la tête, on peut compter.
 K 축구공 | football | balón de fútbol | ballon de foot
-C Encyclopaedia Britannica, "truncated icosahedron"
+C Wikipedia, "Ball (association football)"
 
 @numbers_math,home,cooking dialogue 3 funny cake,knife
 "케이크를 {똑같이=equally=en partes iguales=en parts égales} 나눠 줘." 동생이 [자=ruler=regla=règle]를 가져왔다. 그리고 <저울=scales=balanza=balance>도 가져왔다.
@@ -279,7 +279,7 @@ R 나는 커피를 두 잔 마셨다. | I drank two coffees. | Me tomé dos caf�
 한국이 {아침=morning=mañana=matin} 아홉 시일 때 런던은 [밤=night=noche=nuit] 열두 시이다. <해=sun=sol=soleil>는 한 번에 한쪽만 깨운다.
 G When it is nine in the morning in Korea, it is midnight in London. The sun wakes only one side at a time. | Cuando en Corea son las nueve de la mañana, en Londres es medianoche. El sol solo despierta un lado a la vez. | Quand il est neuf heures du matin en Corée, il est minuit à Londres. Le soleil ne réveille qu'un côté à la fois.
 R 여름에는 런던이 한 시이다. | In summer it is one o'clock in London. | En verano, en Londres es la una. | En été, il est une heure à Londres.
-C Korea Standard Time, UTC+9
+C Wikipedia, "Korea Standard Time"
 
 @weather,animals,actions riddle 1 calm frog,rain
 <비=rain=lluvia=pluie>가 오면 나는 [노래=song=canción=chanson]해요. 개굴개굴! 나는 누구일까요? {개구리=frog=rana=grenouille}!
@@ -295,7 +295,7 @@ R 올해만 벌써 네 번째다. | The fourth one this year. | Ya es el cuarto 
 한국 사람들은 [비=rain=lluvia=pluie] 오는 날에 {파전=spring onion pancake=tortita de cebolleta=crêpe à la ciboule}을 즐겨 먹는다. <부치는=frying=al freírse=à la cuisson> 소리가 <빗소리=sound of rain=sonido de lluvia=bruit de pluie>와 <닮았다고=is like=se parece=ressemble>들 한다.
 G Koreans like to eat pajeon on rainy days. People say that its sizzle sounds like rain. | A los coreanos les gusta comer pajeon los días de lluvia. Dicen que al freírse suena como la lluvia. | Les Coréens aiment manger du pajeon les jours de pluie. On dit que son grésillement ressemble à la pluie.
 R 냄새는 비보다 좋다. | It smells better than rain. | Huele mejor que la lluvia. | Ça sent meilleur que la pluie.
-C Korea Tourism Organization, "Pajeon"
+C Search results: pajeon on rainy days
 
 @weather,physics,home riddle 3 calm wind,window
 나는 {손=hands=manos=mains}이 없어도 [문=door=puerta=porte]을 닫고, 입이 없어도 <휘파람=whistling=silbido=sifflement>을 불어요. 바람이에요!

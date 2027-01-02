@@ -19,7 +19,7 @@ R 라디오가 대신 말한다. | The radio talks for us. | La radio habla por 
 G Knitting charts are written in symbols. So people can knit together even if their languages differ. | Los patrones de punto se escriben con símbolos. Por eso se puede tejer juntos aunque se hablen otras lenguas. | Les diagrammes de tricot sont écrits en symboles. On peut donc tricoter ensemble même sans parler la même langue.
 R 네모는 겉뜨기 한 코. | A square is one knit stitch. | Un cuadro es un punto del derecho. | Un carré, c'est une maille endroit.
 K 도안 | pattern, chart | patrón | diagramme
-C Craft Yarn Council, "Knit Chart Symbols"
+C Wikipedia, "Knitting chart"
 
 @crochet_knitting,travel_places,time_calendar saying 3 funny train,yarn
 기차가 {늦어도=even if late=aunque tarde=même en retard} 화가 안 난다. 세 [줄=rows=vueltas=rangs]만 더 뜨면 <소매=sleeve=manga=manche>가 끝난다.
@@ -60,7 +60,7 @@ R 별점은 네 개를 주었다. | I gave it four stars. | Le di cuatro estrell
 G Of garlic we eat not the root but a bulb, a changed stem with leaves. In the soup nobody asks. | Del ajo no comemos la raíz, sino un bulbo, un tallo con hojas transformado. En la sopa nadie pregunta. | De l'ail, on ne mange pas la racine mais un bulbe, une tige et des feuilles transformées. Dans la soupe, personne ne demande.
 R 드라큘라는 묻는다. | Dracula does ask. | Drácula sí pregunta. | Dracula, lui, demande.
 K 국 | soup | sopa | soupe
-C Encyclopaedia Britannica, "garlic" and "bulb"
+C Wikipedia, "Bulb"
 
 @cooking,sea,time_calendar diary 2 warm soup,birthday
 내 생일 아침에는 늘 {미역국=seaweed soup=sopa de algas=soupe d'algues}이 있다. 오늘은 내가 [끓였다=cooked=la hice=je l'ai faite]. 조금 <짜다=is salty=está salada=est salée>.
@@ -103,7 +103,7 @@ K 귀마개 | earplugs | tapones | bouchons d'oreilles
 사물놀이는 꽹과리, 징, 장구, {북=drum=tambor=tambour}, 이렇게 네 [악기=instruments=instrumentos=instruments]로 연주한다. 가까이 앉으면 <가슴=chest=pecho=poitrine>도 울린다.
 G Samulnori is played on four instruments: small gong, large gong, hourglass drum and barrel drum. Sit close and your chest rings too. | El samulnori se toca con cuatro instrumentos: gong pequeño, gong grande, tambor de reloj de arena y tambor. De cerca, también resuena el pecho. | Le samulnori se joue avec quatre instruments : petit gong, grand gong, tambour en sablier et tambour. De près, la poitrine résonne aussi.
 R 발이 먼저 움직인다. | Your feet start moving first. | Los pies se mueven solos. | Les pieds bougent les premiers.
-C National Gugak Center, "Samulnori"
+C Wikipedia, "Samul nori"
 
 @music,feelings,time_calendar poem 4 poetic song,night
 [노래=song=canción=chanson]가 끝나도 / 아무도 일어서지 않는 / {삼=three=tres=trois} 초가 <좋다=is good=me gusta=j'aime>
@@ -131,7 +131,7 @@ R 메아리가 대답해요. 야호! | The echo answers: yahoo! | El eco contest
 G The Olympic flag has five rings. They look as if they were holding hands. | La bandera olímpica tiene cinco anillos. Parece que se dan la mano. | Le drapeau olympique a cinq anneaux. On dirait qu'ils se tiennent la main.
 R 파랑, 노랑, 검정, 초록, 빨강. | Blue, yellow, black, green, red. | Azul, amarillo, negro, verde, rojo. | Bleu, jaune, noir, vert, rouge.
 K 고리 | ring | anillo, aro | anneau
-C International Olympic Committee, "The Olympic Rings"
+C Wikipedia, "Olympic symbols"
 
 @sports,people_family,money_shopping joke 2 funny ball,money
 "아빠, 야구 {글러브=(baseball) glove=guante de béisbol=gant de baseball} 사 주세요." "<야구=baseball=béisbol=baseball> 좋아하니?" "아니요, 공보다 <용돈=pocket money=paga=argent de poche>을 잘 받으려고요."
@@ -171,14 +171,14 @@ R 아빠는 한 쪽을 읽고 잔다. | Dad reads one page and sleeps. | Papá l
 G The haenyeo of Jeju dive without oxygen tanks. When they come up, their breath sounds like a whistle. | Las haenyeo de Jeju bucean sin oxígeno. Al subir, su aliento suena como un silbido. | Les haenyeo de Jeju plongent sans bouteille. En remontant, leur souffle sonne comme un sifflement.
 R 할머니가 나보다 잘하신다. | Grandma does it better than me. | La abuela lo hace mejor que yo. | Mamie le fait mieux que moi.
 K 산소통 | oxygen tank | bombona de oxígeno | bouteille d'oxygène
-C UNESCO Intangible Cultural Heritage, "Culture of Jeju Haenyeo"
+C Wikipedia, "Haenyeo"
 
 @sea,animals,actions fact 3 warm otter,sea
 해달은 잘 때 서로 {손=hands, paws=manos, patas=mains, pattes}을 잡기도 한다. 그러면 [파도=waves=olas=vagues]에 <떠내려가지=drift away=ir a la deriva=dériver> 않는다.
 G Sea otters sometimes hold each other's paws while they sleep. Then the waves do not carry them apart. | Las nutrias marinas a veces se toman de las patas al dormir. Así las olas no las separan. | Les loutres de mer se tiennent parfois par la patte en dormant. Ainsi les vagues ne les séparent pas.
 R 해초를 이불처럼 덮는다. | They cover themselves with seaweed. | Se tapan con algas. | Elles se couvrent d'algues.
 K 해달 | sea otter | nutria marina | loutre de mer
-C Monterey Bay Aquarium, "Sea otter"
+C Wikipedia, "Sea otter"
 
 @sea,travel_places,feelings diary 3 funny boat,sea
 {배=ship=barco=bateau}를 처음 탔다. 선장님은 바다가 [잔잔하다=is calm=está en calma=est calme]고 했다. 내 <아침밥=breakfast=desayuno=petit déjeuner>은 그렇게 생각하지 않았다.
@@ -190,7 +190,7 @@ K 선장님 | captain | capitán | capitaine
 깊은 바다의 지도는 {소리=sound=sonido=son}로 그린다. 그것을 보내고 [메아리=echo=eco=écho]가 돌아오는 <시간=time=tiempo=temps>을 잰다.
 G Maps of the deep sea are drawn with sound. You send a sound and measure how long the echo takes to come back. | Los mapas del mar profundo se dibujan con sonido. Se envía uno y se mide cuánto tarda en volver el eco. | On dessine les cartes des grands fonds avec le son. On en envoie un et on mesure le temps que met l'écho à revenir.
 R 산과 골짜기가 나타난다. | Mountains and valleys appear. | Aparecen montañas y valles. | Des montagnes et des vallées apparaissent.
-C NOAA Ocean Service, "What is sonar?"
+C Wikipedia, "Sonar"
 
 @astronomy,animals,home diary 1 funny moon,dog
 {달=moon=luna=lune}이 떴어요. [강아지=puppy=cachorro=chiot]가 "멍!" 해요. 하늘은 <조용해요=is quiet=está callado=est silencieux>.
@@ -202,14 +202,14 @@ R 강아지가 다시 물어봐요. | The puppy asks again. | El cachorro pregun
 G The solar system has eight planets. The biggest is Jupiter and the smallest is Mercury. | El sistema solar tiene ocho planetas. El más grande es Júpiter y el más pequeño, Mercurio. | Le système solaire a huit planètes. La plus grande est Jupiter et la plus petite, Mercure.
 R 우리 것이 제일 예뻐요. | Ours is the prettiest. | El nuestro es el más bonito. | La nôtre est la plus jolie.
 K 태양계 | solar system | sistema solar | système solaire
-C NASA, "Planet Sizes"
+C Wikipedia, "Planet"; Wikipedia, "Mercury (planet)"
 
 @astronomy,body_health,physics fact 3 funny astronaut,rocket
 우주에서는 {키=body height=estatura=taille}가 몇 센티미터 [커진다=gets bigger=crece=grandit]. 돌아오면 다시 <작아진다=gets smaller=encoge=rétrécit>. 그래서 바지는 그대로 둔다.
 G In space you grow a few centimetres. Back home you shrink again. So keep your trousers. | En el espacio creces unos centímetros. Al volver, encoges otra vez. Así que guarda los pantalones. | Dans l'espace, on grandit de quelques centimètres. Au retour, on rétrécit. Gardez donc vos pantalons.
 R 등뼈가 쉬는 덕분이다. | It is because the spine relaxes. | Es porque la columna descansa. | C'est que la colonne se détend.
 K 우주 | space | espacio | espace
-C NASA, "Human body in space"
+C Wikipedia, "Effect of spaceflight on the human body"
 
 @astronomy,food,travel_places joke 2 funny astronaut,bread
 "우주에서는 {국=soup=sopa=soupe}을 어떻게 먹어요?" "[빨리=fast=rápido=vite] 먹어야 해요. 안 그러면 숟가락보다 <먼저=first=antes=avant> 가요."
@@ -222,7 +222,7 @@ K 우주 | space | espacio | espace
 G In 2022 Korea put satellites into space with the rocket Nuri. The name means "the whole world". | En 2022 Corea llevó satélites al espacio con el cohete Nuri. El nombre significa «todo el mundo». | En 2022, la Corée a mis des satellites en orbite avec la fusée Nuri. Son nom veut dire « le monde entier ».
 R 할머니도 손뼉을 치셨다. | Grandma clapped as well. | La abuela también aplaudió. | Mamie aussi a applaudi.
 K 뜻 | meaning | significado | sens
-C Korea Aerospace Research Institute, "KSLV-II Nuri"
+C Wikipedia, "Nuri (rocket)"
 
 @astronomy,feelings,people_family dialogue 2 warm star,night
 "저 별은 {이름=name=nombre=nom}이 뭐야?" "<몰라=I do not know=no sé=je ne sais pas>." "그럼 내 [동생=little sibling=hermano menor=petit frère ou petite sœur]처럼 '민호'라고 하자."
@@ -239,7 +239,7 @@ R 어느 것이 더 먼지 모른다. | I cannot tell which is farther. | No sé
 G On the space station the sun rises sixteen times a day. Sixteen Monday mornings would be a problem. | En la estación espacial sale el sol dieciséis veces al día. Dieciséis mañanas de lunes serían un problema. | Dans la station spatiale, le soleil se lève seize fois par jour. Seize lundis matin, ce serait embêtant.
 R 커피가 많이 필요하겠다. | You would need a lot of coffee. | Haría falta mucho café. | Il faudrait beaucoup de café.
 K 월요일 | Monday | lunes | lundi
-C NASA, "International Space Station" (one orbit in 90 minutes)
+C Wikipedia, "International Space Station"
 
 @biology,animals,gardening riddle 2 calm butterfly,leaf
 처음에는 [애벌레=caterpillar=oruga=chenille], 그다음에는 번데기, 마지막에는 <날개=wings=alas=ailes>가 생겨요. 뭘까요? {나비=butterfly=mariposa=papillon}!
@@ -252,17 +252,17 @@ G I lost a tooth. Now when I smile the wind comes in. | Se me cayó un diente. A
 R 혀가 자꾸 거기로 가요. | My tongue keeps going there. | La lengua va siempre ahí. | Ma langue y va tout le temps.
 
 @biology,nature,sea fact 3 excited whale,sea
-{흰수염고래=blue whale=ballena azul=baleine bleue}는 지금까지 살았던 [동물=animals=animales=animaux] 가운데 가장 크다. 그런데 먹는 것은 아주 <작은=tiny=pequeño=petit> 크릴이다.
-G The blue whale is the largest animal that has ever lived. And yet it eats tiny krill. | La ballena azul es el animal más grande que ha existido. Y sin embargo come kril diminuto. | La baleine bleue est le plus grand animal qui ait jamais vécu. Et pourtant elle mange du minuscule krill.
+{흰수염고래=blue whale=ballena azul=baleine bleue}는 지금까지 알려진 [동물=animals=animales=animaux] 가운데 가장 크다. 그런데 먹는 것은 아주 <작은=tiny=pequeño=petit> 크릴이다.
+G The blue whale is the largest animal known to have lived. And yet it eats tiny krill. | La ballena azul es el animal más grande que se conoce, de todos los tiempos. Y sin embargo come kril diminuto. | La baleine bleue est le plus grand animal connu de tous les temps. Et pourtant elle mange du minuscule krill.
 R 한 입에 아주 많이 먹는다. | It eats a great many at a bite. | Come muchísimos de un bocado. | Elle en mange énormément en une bouchée.
-C NOAA Fisheries, "Blue Whale"
+C Wikipedia, "Blue whale"
 
 @biology,food,chemistry fact 3 funny banana,table
 잘 익은 {바나나=banana=plátano=banane}는 둘레의 <과일=fruit=fruta=fruits>도 빨리 익게 한다. 과일 <그릇=bowl=frutero=corbeille>의 반장이다.
 G A ripe banana makes the fruit around it ripen faster, too. It is the class leader of the fruit bowl. | Un plátano maduro hace madurar antes la fruta de alrededor. Es el delegado del frutero. | Une banane mûre fait mûrir plus vite les fruits autour. C'est la déléguée de la corbeille.
 R 에틸렌이라는 기체 때문이다. | It is because of a gas, ethylene. | Es por un gas, el etileno. | C'est à cause d'un gaz, l'éthylène.
 K 반장 | class leader | delegado de clase | délégué de classe
-C Encyclopaedia Britannica, "ethylene" (plant hormone)
+C Wikipedia, "Ethylene"
 
 @biology,school_science,feelings dialogue 2 funny school,frog
 "개구리는 왜 {겨울잠=winter sleep=hibernación=hibernation}을 자?" "겨울에는 <방학=school holidays=vacaciones=vacances>이니까요!" "음, [절반=half=la mitad=à moitié]만 맞았다."
@@ -300,14 +300,14 @@ R 얼음, 물, 수증기. | Ice, water, steam. | Hielo, agua, vapor. | Glace, ea
 G The green of fireworks comes from the metal barium, the red from strontium. They are paints for the night sky. | El verde de los fuegos artificiales viene del bario y el rojo del estroncio, dos metales. Son las pinturas del cielo nocturno. | Le vert des feux d'artifice vient du baryum, le rouge du strontium, deux métaux. Ce sont les peintures du ciel nocturne.
 R 파란색이 제일 어렵다. | Blue is the hardest one. | El azul es el más difícil. | Le bleu est le plus difficile.
 K 물감 | paint | pintura | peinture
-C American Chemical Society, "The Chemistry of Fireworks"
+C Wikipedia, "Firework"
 
 @chemistry,technology,time_calendar fact 3 calm phone,battery
 추운 날 휴대폰 {배터리=battery=batería=batterie}가 빨리 닳는 것은 안의 [화학=chemical=química=chimique] 반응이 <느려지기=getting slower=hacerse más lento=ralentir> 때문이다. 주머니에 넣어 주자.
 G A phone battery runs down fast on cold days because the chemical reaction inside gets slower. Put it in your pocket. | La batería del teléfono dura menos con frío porque la reacción química de dentro se hace más lenta. Métela en el bolsillo. | La batterie du téléphone se vide vite par temps froid, car la réaction chimique à l'intérieur ralentit. Mets-la dans ta poche.
 R 사람도 겨울에는 느리다. | People are slow in winter too. | La gente también va lenta en invierno. | Les gens aussi sont lents en hiver.
 K 주머니 | pocket | bolsillo | poche
-C Battery University, "Discharging at High and Low Temperatures"
+C Wikipedia, "Electric battery"
 
 @chemistry,people_family,holidays diary 1 funny candle,cake
 {촛불=candle flame=vela encendida=bougie allumée}을 후 불어요. 불이 [꺼져요=goes out=se apaga=s'éteint]. <연기=smoke=humo=fumée>가 춤을 춰요.
@@ -330,14 +330,14 @@ A kettle,teapot
 기차가 다가올 때는 소리가 {높게=high=agudo=aigu}, 멀어질 때는 [낮게=low=grave=grave] 들린다. <기차=train=tren=train>는 아무것도 바꾸지 않았다.
 G When a train comes closer it sounds higher, when it moves away it sounds lower. The train has changed nothing. | Cuando el tren se acerca suena más agudo; cuando se aleja, más grave. El tren no cambió nada. | Quand le train approche, le son est plus aigu ; quand il s'éloigne, plus grave. Le train n'a rien changé.
 R 이것을 도플러 효과라고 한다. | This is called the Doppler effect. | Se llama efecto Doppler. | C'est l'effet Doppler.
-C Encyclopaedia Britannica, "Doppler effect"
+C Wikipedia, "Doppler effect"
 
 @physics,colors_shapes,nature fact 3 calm sky,sun
 {하늘=sky=cielo=ciel}이 파란 것은 공기가 파란 [빛=light=luz=lumière]을 더 많이 흩뜨리기 때문이다. <바다=sea=mar=mer>에 비친 것이 아니다.
 G The sky is blue because the air scatters blue light more. It is not a reflection of the sea. | El cielo es azul porque el aire dispersa más la luz azul. No es el reflejo del mar. | Le ciel est bleu parce que l'air diffuse davantage la lumière bleue. Ce n'est pas le reflet de la mer.
 R 저녁에는 붉은색 차례다. | In the evening it is red's turn. | Al atardecer le toca al rojo. | Le soir, c'est le tour du rouge.
 K 공기 | air | aire | air
-C NASA Space Place, "Why Is the Sky Blue?"
+C Wikipedia, "Diffuse sky radiation"
 
 @physics,money_shopping,food saying 3 funny scales,cake
 {체중계=bathroom scales=báscula=pèse-personne}는 [거짓말=lies=mentiras=mensonges]을 안 한다. 그래서 명절이 지나면 그것을 <침대=bed=cama=lit> 밑에 넣는다.

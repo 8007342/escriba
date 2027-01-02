@@ -9,13 +9,15 @@
 --
 -- One block for each sentence, its text in the second line; meanings are in en | es | fr without the
 -- sentence's own language:
---   @topic,topic kind level mood tag,tag | Title     `@- topic`: an id not used any more
+--   @topic,topic kind level mood tag,tag | Title     `@- topic`: an id not used any more;
+--                                                         `Title = how it is read`
 --   The {answer=meaning=meaning}, [another gap=..=..] and a <key word=..=..>.   ` / ` ends a line
 --   G gloss | gloss            the whole text
 --   R related | .. | ..        a short sentence of its own, asked for whole
 --   C where a fact can be checked
 --   K key word | .. | ..       one that needs no mark in the text
 --   A tag,tag                  drawings that would tell
+--   Y how it is read           in Latin letters, a word for each of the text (not Korean: made here)
 --   N                          its translation misleads: not to be shown
 --   ! ~ T                      as in help/<lang>.txt
 -- Ids are .101 and on in each topic, in the order of the files: take one away
@@ -52,7 +54,7 @@ local function one(l)
       local where = lang .. '.' .. n .. '.txt:' .. at
       if s:sub(1, 1) == '@' then b = { where = where, head = s:sub(2), K = {}, extra = {} } blocks[#blocks + 1] = b
       elseif s:find('%S') and s:sub(1, 1) ~= '#' then
-        local mark, rest = s:match('^([GRCKA]) (.*)$')
+        local mark, rest = s:match('^([GRCKAY]) (.*)$')
         if not b then wrong(where, 'no sentence')
         elseif not b.text then b.text = s
         elseif s == 'N' then b.N = true
@@ -71,6 +73,8 @@ local function one(l)
     local head, title = b.head, nil
     local h, t = head:match('^(.-)%s*|%s*(.*)$')
     if h then head, title = h, t end
+    local said
+    if title and title:find(' = ', 1, true) then title, said = title:match('^(.-) = (.*)$') end
     local gone = head:match('^%- (%S+)')
     local ts, kind, level, mood, tags = head:match('^(%S+) (%S+) (%d) (%S+) (%S+)$')
     if gone then count[gone] = (count[gone] or 0) + 1
@@ -117,20 +121,16 @@ local function one(l)
       local gj = {}
       for i, g in ipairs(gaps) do gj[i] = ('{"id":"%s","answer":%s}'):format(string.char(97 + i), str(g[1])) end
       local full = text:gsub('{}', function() return answer[1] end)
+      local read = b.Y and b.Y:gsub(' / ', '\n') or romanize and romanize(full) or nil
+      if title and romanize then said = romanize(title) end
+      if b.Y and select(2, read:gsub('%S+', '')) ~= select(2, full:gsub('%S+', '')) then wrong(b.where, 'Y has another number of words') end
       jl[#jl + 1] = ('{"id":"%s.%s","text":%s,"answer":%s,"blank":"word","item":null,"kind":"%s","topics":%s,"level":%s,"mood":"%s","title":%s,"reading":%s%s,"gloss":{%s},"words":[%s],"related":%s,"draw":{"tags":%s,"avoid":%s},"check":%s,"beta":%s%s}')
         :format(lang, id, str(text), str(answer[1]), kind, list(ts), level, mood, title and str(title) or 'null',
-          romanize and str((romanize(full))) or 'null', romanize and title and ',"title_translit":' .. str((romanize(title))) or '',
+          read and str((read)) or 'null', said and ',"title_translit":' .. str((said)) or '',
           table.concat(gs, ','), table.concat(words, ','), record(related), list(tags), list(b.A and split(b.A, ',') or {}),
           b.C and str(b.C) or 'null', tostring(not own), #gj > 0 and ',"gaps":[' .. table.concat(gj, ',') .. ']' or '')
       hl[#hl + 1] = '@' .. id .. (b.N and ' no' or '')
       hl[#hl + 1] = '= ' .. table.concat(answer, ' | ', 2)
-      -- Korean joins endings to a word: the key word is then longer than the gap,
-      -- which needs its meaning said by itself.
-      for i, g in ipairs(lang == 'ko' and gaps or {}) do
-        local _, to = full:find(g[1], 1, true)
-        local after = utf8.codepoint(full .. ' ', to + 1)
-        if after >= 0xAC00 and after <= 0xD7A3 then hl[#hl + 1] = '=' .. string.char(97 + i) .. ' ' .. table.concat(g, ' | ', 2) end
-      end
       for _, k in ipairs(more) do hl[#hl + 1] = k end
       for _, x in ipairs(b.extra) do hl[#hl + 1] = x end
     end
