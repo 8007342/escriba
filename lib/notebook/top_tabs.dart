@@ -14,6 +14,7 @@ import 'notebook.dart' show NotebookLayout, NotebookPlace;
 int placeInBook(NotebookPlace p, PracticeMode mode) {
   if (p.section != Section.practice) return 20 + p.section.index;
   return switch (p.leaf) {
+    PracticeLeaf.hello => -1,
     PracticeLeaf.scribble => 0,
     PracticeLeaf.start => 8,
     PracticeLeaf.overview => 9,
@@ -56,18 +57,22 @@ class TopTab {
   DrawnIcon? get icon => switch (leaf) {
     PracticeLeaf.pen => DrawnIcon.pen,
     PracticeLeaf.hand => DrawnIcon.hand,
+    PracticeLeaf.pace => DrawnIcon.rabbit,
     PracticeLeaf.voice => DrawnIcon.mouth,
     PracticeLeaf.eye => DrawnIcon.eye,
-    PracticeLeaf.ideas => DrawnIcon.bulb,
+    PracticeLeaf.ideas => DrawnIcon.book,
     _ => null,
   };
+
+  /// The name below the drawing, where the edge is high enough.
+  bool named(double room) => leaf != null && !isScribbles && room >= 42;
 
   /// Pixels tucked under the page.
   static const double under = 10;
 
   /// How far it stands out of the page, of the [room] above.
   double out(double room, {required bool active}) =>
-      room * (isScribbles ? 0.98 : active ? 0.84 : 0.74);
+      room * (isScribbles || named(room) && active ? 0.98 : named(room) ? 0.9 : active ? 0.84 : 0.74);
 
   Rect rect(double room, {required bool active}) {
     final o = out(room, active: active);
@@ -82,9 +87,9 @@ class TopTab {
   }
 }
 
-/// Whether the settings pages share one tab: ten tabs a fingertip wide have
-/// no room on a phone held upright.
-bool settingsShareOneTab(NotebookLayout layout) => !layout.landscape && layout.pages.first.width < 530;
+/// Whether the settings pages share one tab: eleven tabs a fingertip wide
+/// have no room on a phone or in a small window.
+bool settingsShareOneTab(NotebookLayout layout) => layout.pages.first.width < (layout.landscape ? 410 : 600);
 
 /// The tabs of the top edge, from left to right: the Scribbles label, the
 /// settings pages, the practice [modes]. [scribbles]: a language learned has
@@ -98,15 +103,15 @@ List<TopTab> topTabs(
 }) {
   final settings = settingsShareOneTab(layout)
       ? [shared]
-      : [for (final l in PracticeLeaf.settings) if (scribbles || l != PracticeLeaf.ideas) l];
+      : PracticeLeaf.settings;
   final first = layout.pages.first, last = layout.pages.last;
   final double label, icon, mode, gap;
   if (layout.landscape) {
     // The coils of the spine need their room.
     final width = first.width - 34;
     gap = width < 480 ? 6 : 10;
-    label = math.min((width * 0.36).clamp(76.0, 196.0), width - 5 * (44 + gap));
-    icon = ((width - label - gap * 5) / 5).clamp(44.0, 60.0);
+    label = math.min((width * 0.36).clamp(76.0, 196.0), width - settings.length * (44 + gap));
+    icon = ((width - label - gap * settings.length) / settings.length).clamp(44.0, 60.0);
     mode = math.min((last.width - 40 - gap * 3) / 4, 92);
   } else {
     final width = first.width - 8;

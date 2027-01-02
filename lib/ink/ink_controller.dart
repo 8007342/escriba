@@ -198,8 +198,8 @@ class InkController extends ChangeNotifier {
     a.normalizePressure(epsilon: CapabilityProbe.pressureEpsilon);
     _active = null;
     final f = frame;
-    final gone = f == null ? null : _scribbleErase.rubbedOut(a, inkStrokes, f.unit);
-    if (gone != null && gone.isNotEmpty) return _rubOut(gone, a);
+    final out = f == null ? null : _scribbleErase.judge(a, inkStrokes, f.unit, gone: _erased);
+    if (out != null) return _rubOut(out, a);
     _strokes.add(a);
     _forgetErased();
     _dryRevision++;
@@ -207,12 +207,17 @@ class InkController extends ChangeNotifier {
     onEvent?.call(InkEvent.penUp);
   }
 
-  void _rubOut(List<InkStroke> gone, InkStroke scribble) {
-    _before = List.of(_strokes);
-    _erased = [...gone, scribble];
+  void _rubOut(RubOut out, InkStroke scribble) {
+    final gone = {...out.ink, ...out.parts};
+    // What comes back is the writing, without any stroke of the scratch.
+    _before = [
+      for (final s in out.goesOn ? _before! : _strokes)
+        if (!out.parts.contains(s)) s,
+    ];
+    _erased = [if (out.goesOn) ..._erased, ...gone, scribble];
     _strokes.removeWhere(gone.contains);
     // The log knows "undo" of several strokes; older versions read it too.
-    _undoLog.add(UndoEvent(UndoAction.undo, scribble.upT, gone.length));
+    if (gone.isNotEmpty) _undoLog.add(UndoEvent(UndoAction.undo, scribble.upT, gone.length));
     _dryRevision++;
     _changed();
     onEvent?.call(InkEvent.erase);

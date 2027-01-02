@@ -159,6 +159,9 @@ bool isTrue(TeacherNote n, Trial t) {
   switch (n.id) {
     case NoteId.different:
       return f.kind != 'nothing';
+    case NoteId.letterCase:
+      // No case here writes a big letter for a small one.
+      return false;
     case NoteId.readsAs:
       return f.written == n.other;
     case NoteId.missingPart:

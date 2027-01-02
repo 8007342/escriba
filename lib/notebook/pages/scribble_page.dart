@@ -111,6 +111,7 @@ class _HintsPageState extends State<_HintsPage> {
                   plan: _plan,
                   shown: c.flow.notes,
                   onMore: c.moreHints,
+                  asked: c.flow.asked,
                   reduceMotion: reduceMotionOf(context),
                 ),
               ),
@@ -227,6 +228,7 @@ class _WrittenState extends State<_Written> {
                   plan: plan,
                   shown: c.flow.notes,
                   onMore: c.moreHints,
+                  asked: c.flow.asked,
                   picture: picture == null ? null : (picture, c.library!),
                   reduceMotion: reduceMotionOf(context),
                 ),
@@ -327,7 +329,7 @@ class _WrittenState extends State<_Written> {
     final fb = c.feedback;
     final highlight = fb?.highlight;
     final hasModel = highlight != null && highlight.hasModel;
-    final showModel = hasModel && (_modelChoice ?? !fb!.legible);
+    final showModel = hasModel && (_modelChoice ?? fb!.showsModel);
     final rail = spec.rail ?? Turned.rect(Rect.fromLTWH(spec.box.bounds.right + 10, spec.box.bounds.top, CardLayout.tap, 3 * CardLayout.tap));
     return [
       Positioned.fromRect(

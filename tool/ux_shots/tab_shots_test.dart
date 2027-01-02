@@ -45,6 +45,12 @@ void main() {
         book.goTo(p.section, leaf: p.leaf);
       }
       await finishFlip(tester);
+      // The example of a settings page has played.
+      if (p.leaf.isSettings) {
+        for (var i = 0; i < 14; i++) {
+          await tester.pump(const Duration(seconds: 1));
+        }
+      }
       await expectLater(find.byType(EscribaApp), matchesGoldenFile(file(p)));
     }
     await closeApp(tester, s);
@@ -54,7 +60,25 @@ void main() {
 
   const all = String.fromEnvironment('ALL');
   if (all.isNotEmpty) {
-    for (final (n, size) in [('land', ipad), ('port', portrait), ('small', small), ('phone', phone)]) {
+    for (final (n, size) in [('land', ipad), ('port', portrait), ('small', small), ('phone', phone), ('mini', Size(744, 1133)), ('miniland', Size(1024, 768)), ('phoneland', Size(844, 390))]) {
+      // A note that comes once, and the ink while none is picked.
+      testWidgets('$n note', (t) async {
+        final s = await testServices(grader: FakeGrader(legible: false), profile: calibratedProfile(targets: ['latn-es', 'cyrl', 'arab']));
+        final vms = await pumpReal(t, size, s);
+        await t.pump(const Duration(milliseconds: 300));
+        await writeStroke(t, strokeIn(t, const Key('slot-target')), start: Duration.zero);
+        for (var i = 0; i < 40 && vms.practice.feedback == null; i++) {
+          await t.pump(const Duration(milliseconds: 250));
+        }
+        await t.pump(const Duration(milliseconds: 500));
+        await t.pump(const Duration(milliseconds: 500));
+        await expectLater(find.byType(EscribaApp), matchesGoldenFile('$all/$n-note.png'));
+        t.state<NotebookState>(find.byType(Notebook)).openPracticeLeaf(PracticeLeaf.pen);
+        await finishFlip(t);
+        await t.pump(const Duration(seconds: 2));
+        await expectLater(find.byType(EscribaApp), matchesGoldenFile('$all/$n-unpicked.png'));
+        await closeApp(t, s);
+      });
       for (final left in [false, true]) {
         testWidgets('$n $left', (t) => shots(
           t,
@@ -76,10 +100,10 @@ void main() {
   }
   for (final (n, size, leaves, left) in [
     ('landscape', ipad, PracticeLeaf.settings, false),
-    ('portrait', portrait, [PracticeLeaf.pen, PracticeLeaf.ideas], false),
-    ('phone', phone, [PracticeLeaf.pen, PracticeLeaf.eye, PracticeLeaf.ideas], false),
+    ('portrait', portrait, [PracticeLeaf.pen, PracticeLeaf.pace, PracticeLeaf.ideas], false),
+    ('phone', phone, [PracticeLeaf.pen, PracticeLeaf.pace, PracticeLeaf.eye, PracticeLeaf.ideas], false),
     ('small', small, [PracticeLeaf.voice], false),
-    ('landscape-left', ipad, [PracticeLeaf.hand], true),
+    ('landscape-left', ipad, [PracticeLeaf.hand, PracticeLeaf.pace], true),
     ('portrait-left', portrait, [PracticeLeaf.hand, PracticeLeaf.scribble], true),
   ]) {
     testWidgets(n, (t) => shots(t, size, n, leaves.map(at).toList(), (p) => '../../docs/ux/tab-$n-${p.leaf.name}.png', left: left));

@@ -607,19 +607,25 @@ void main() {
     }
   });
 
-  testWidgets('the ideas page: next, hints and a topic', (tester) async {
+  testWidgets('the settings of Scribbles: next, notes and a topic', (tester) async {
     ScribbleController.source = FileScribbles();
     await open(tester, only: null);
-    await tester.tap(find.byKey(const Key('tab-practice-ideas')));
-    await finishFlip(tester);
+    Future<void> page(String leaf) async {
+      await tester.tap(find.byKey(Key('tab-practice-$leaf')));
+      await finishFlip(tester);
+    }
+
     Future<void> tap(String key) async {
       await tester.tap(find.byKey(Key(key)));
       await tester.pump(const Duration(milliseconds: 500));
     }
 
     final ticks = s.profile.interests;
+    await page('pace');
     await tap('quick-next-scribble-off');
+    await page('eye');
     await tap('quick-scribble-hints-full');
+    await page('ideas');
     await tap('quick-topic-business');
     expect((c.nextScribble, c.hints, c.topic), (NextScribble.off, ScribbleHints.full, 'business'));
     expect(s.profile.interests, ticks);

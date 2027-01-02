@@ -152,12 +152,12 @@ void main() {
     s.dispose();
   });
 
-  testWidgets('the voice page: one language and back, without the Languages page', (tester) async {
+  testWidgets('the page of topics: one language and back, without the Languages page', (tester) async {
     final s = await _learner(targets: ['cyrl', 'arab', 'hebr']);
     final pc = (await pumpReal(tester, const Size(390, 844), s)).practice as PracticeController;
     await tester.tap(find.byKey(const Key('tab-practice-pen')));
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('quick-tab-voice')));
+    await tester.tap(find.byKey(const Key('quick-tab-ideas')));
     await tester.pumpAndSettle();
     for (final id in ['quick-scope-all', 'quick-scope-arab', 'practice-mode-words', 'practice-mode-mix']) {
       final r = tester.getRect(find.byKey(Key(id)));
@@ -176,7 +176,7 @@ void main() {
     pc.toggleLanguage('arab');
     await tester.tap(find.byKey(const Key('practice-mode-words')));
     await tester.pumpAndSettle();
-    expect(find.byKey(const Key('quick-voice')), findsNothing);
+    expect(find.byKey(const Key('quick-ideas')), findsNothing);
     final again = await testServices(repo: s.repo);
     expect(again.practiceFocus, const learning.PracticeFocus(mode: PracticeMode.words, scripts: {'arab'}));
     s.dispose();

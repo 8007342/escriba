@@ -1,0 +1,59 @@
+// Temporary probe (r4-feedback research): how far a dot may move.
+import 'dart:math' as math;
+
+import 'package:escriba/app/script_info.dart';
+import 'package:escriba/grading/grading.dart';
+import 'package:flutter/painting.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../../test/grading/variant_harness.dart';
+import '../../test/grading/word_harness.dart';
+import '../../test/helpers.dart';
+import 'hands.dart';
+
+void main() {
+  testWidgets('dots moved', (tester) async {
+    await tester.runAsync(() async {
+      await loadUiFonts();
+      await loadScriptFonts();
+      final catalog = await WordBench.loadCatalog();
+      final info = ScriptInfo.of('arab');
+      final items = [for (final it in catalog.itemsForScript('arab')) if (it.glyph.runes.length == 1) it];
+      final renderer = ReferenceMaskRenderer(maxEntries: 400);
+      final st = info.styles.first;
+      final font = st.fontFamily, style = TextStyle(fontFamily: font);
+      final total = <double, List<int>>{};
+      for (final g in 'بتثنيجخذزضظغفقش'.split('')) {
+        final it = items.where((x) => x.glyph == g).firstOrNull;
+        if (it == null) continue;
+        final frame = harnessFrame(text: g);
+        final target = await renderer.render(g, style, frame, styleKey: font);
+        final confs = [for (final c in catalog.confusablesOf(it)) if (c.glyph != g && c.glyph.runes.length == 1) await renderer.render(c.glyph, style, frame, styleKey: font)];
+        final comps = [for (final o in items) if (o.glyph != g && !confs.any((c) => c.glyph == o.glyph)) await renderer.render(o.glyph, style, frame, styleKey: font)];
+        Assessment grade(List<List<P2>> ink) => const GradingPipeline().run(
+          strokes: strokesOf(ink), frame: frame, target: target, confusables: confs, competitors: comps,
+          profile: StyleProfile.forStyle(st.id, info.gradingKey));
+        final row = StringBuffer('$g ');
+        for (final dot in [-0.3, -0.2, -0.15, -0.1, -0.05, 0.0, 0.05, 0.1, 0.15, 0.2, 0.3]) {
+          var pass = 0, n = 0;
+          for (var s = 0; s < 6; s++) {
+            final base = pointsOf(strokesFromMask(target, frame, Variant('hand', natural(300 + s))));
+            final b = Bounds.of(base.expand((x) => x))!;
+            final size = math.max(b.width, b.height);
+            if (!grade(base).legible) continue;
+            n++;
+            final ink = [for (final l in base) [for (final p in l) p + P2(0, (pathLength(l) < 0.12 * size ? dot : 0) * size)]];
+            if (grade(ink).legible) pass++;
+          }
+          row.write(' $dot:$pass/$n');
+          (total[dot] ??= [0, 0])[0] += pass;
+          total[dot]![1] += n;
+        }
+        // ignore: avoid_print
+        print(row);
+      }
+      // ignore: avoid_print
+      print('all ${total.map((k, v) => MapEntry(k, '${v[0]}/${v[1]}'))}');
+    });
+  }, timeout: const Timeout(Duration(minutes: 20)));
+}

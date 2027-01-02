@@ -59,6 +59,7 @@ class InkLines extends StatelessWidget implements RuledRow {
                             size: Size(pitch * 0.8, 24),
                             tap: Size(pitch, height),
                             selected: ink == pen.color,
+                            lent: !pen.picked,
                             onTap: () => onSelected(ink),
                           ),
                       ],
@@ -76,7 +77,10 @@ class InkLines extends StatelessWidget implements RuledRow {
 /// "a drop of:" what makes the ink shine. Every drop is of the chosen ink,
 /// with that accent in it, so all of them change with the ink.
 class InkDrops extends StatelessWidget implements RuledRow {
-  const InkDrops({super.key, required this.ink, required this.selected, required this.onSelected});
+  const InkDrops({super.key, required this.ink, required this.selected, required this.onSelected, this.lent = false});
+
+  /// Nobody picked it: it is this launch's.
+  final bool lent;
 
   final InkColor ink;
   final Shimmer selected;
@@ -113,6 +117,7 @@ class InkDrops extends StatelessWidget implements RuledRow {
                           size: drop,
                           tap: Size(pitch, height),
                           selected: v == selected,
+                          lent: lent,
                           onTap: () => onSelected(v),
                         ),
                         ExcludeSemantics(
@@ -149,7 +154,11 @@ class _Choice extends StatelessWidget {
     required this.tap,
     required this.selected,
     required this.onTap,
+    this.lent = false,
   });
+
+  /// Circled in pencil only: it goes again unless it is picked.
+  final bool lent;
 
   final String seed, label;
   final CustomPainter painter;
@@ -179,10 +188,10 @@ class _Choice extends StatelessWidget {
                     build: (s) => Hand.of(
                       seed,
                     ).loop(Rect.fromCenter(center: s.center(Offset.zero), width: size.width - 2, height: size.height)),
-                    color: NotebookPalette.ink,
-                    width: 1.8,
+                    color: lent ? NotebookPalette.pencil.withValues(alpha: 0.7) : NotebookPalette.ink,
+                    width: lent ? 1.3 : 1.8,
                     progress: circled,
-                    repaintKey: seed,
+                    repaintKey: (seed, lent),
                   ),
             child: child,
           ),

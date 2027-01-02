@@ -128,6 +128,34 @@ void main() {
       await closeApp(tester, s);
     });
 
+    for (final (also, off, notes) in [
+      // The capital is asked of the word that was written, for its own reason.
+      ('Soccer', [0], ['that fits too! the sentence had: Football', 'A sentence starts with a big letter: Soccer.']),
+      ('Soccer', <int>[], ['that fits too! the sentence had: Football']),
+      ('Hungary', [0], ['that fits too! the sentence had: Football', 'Hungary is a country, so it starts with a big H.']),
+      ('chess', [0], ['that fits too! the sentence had: Football', 'I can read it. Here chess starts with a small c.']),
+    ]) {
+      testWidgets('another word in another case is right: $also, $off', (tester) async {
+        ScribbleController.source = _Source(
+          OtherAnswers.parse('{"schema":1,"also":[["en.sports.2","Football",["$also"],[]]]}'),
+          only: sentenceOf('en.sports.2'),
+        );
+        grader = FakeGrader(legible: false)..otherCase = {also: off, 'Football': const [0]};
+        s = await testServices(
+          grader: grader,
+          profile: calibratedProfile(targets: ['latn-en']).copyWith(settings: {ScribbleKeys.deck: {'seed': 7}, ScribbleKeys.next: 'off'}),
+        );
+        c = scribblesOf(await pumpReal(tester, ipad, s));
+        await tester.pump(const Duration(milliseconds: 50));
+        await toScribble(tester);
+        await write(tester, also);
+        expect(c.phase, ScribblePhase.right);
+        expect([for (final h in c.feedback!.hints) h.text.replaceAll(RegExp('[\u2068\u2069]'), '')], notes);
+        expect(c.said!.answer, also);
+        await closeApp(tester, s);
+      });
+    }
+
     testWidgets('a word that is not listed is not right, nor any without the file', (tester) async {
       await open(tester);
       await write(tester, 'perrazo');

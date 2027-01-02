@@ -261,7 +261,7 @@ void main() {
     expect(find.byType(StrokeOrderDemo), findsOneWidget);
   });
 
-  testWidgets('writing lets strokes already on screen continue', (
+  testWidgets('strokes being played stop at the pen; once played they are wiped around it', (
     tester,
   ) async {
     final s = await testServices(
@@ -271,15 +271,50 @@ void main() {
     final vms = await pumpReal(tester, ipad, s);
     await pumpToHint(tester, vms.practice, HintStep.strokes);
     await tester.pump();
-    final demo = tester.state<StrokeOrderDemoState>(
-      find.byType(StrokeOrderDemo),
-    );
-    final pen = await tester.startGesture(
-      strokeIn(tester, const Key('slot-target')).first,
-    );
+    vms.practice.setAutoCheck(false);
+    await writeStroke(tester, strokeIn(tester, const Key('slot-target')), start: Duration.zero);
+    expect(find.byType(StrokeOrderDemo), findsNothing);
+    for (var i = 0; i < 100; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(vms.practice.hint.strokes, isFalse, reason: 'nor do they come back');
+    }
+    // Asked for, and looked at to the end.
+    (vms.practice as PracticeController).resetInk();
+    vms.practice.hint
+      ..tap()
+      ..tap();
+    await tester.pump();
+    final demo = tester.state<StrokeOrderDemoState>(find.byType(StrokeOrderDemo));
+    for (var i = 0; i < 100 && !demo.finished; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    final pen = await tester.startGesture(strokeIn(tester, const Key('slot-target')).first);
     await tester.pump(const Duration(milliseconds: 100));
     expect(tester.state<StrokeOrderDemoState>(find.byType(StrokeOrderDemo)), same(demo));
     await pen.up();
+  });
+
+  testWidgets('over the grey shape the strokes wait, and a pen keeps them away', (tester) async {
+    final s = await testServices(refs: refs, grader: FakeGrader(completeness: Completeness.incomplete), profile: calibratedProfile(targets: ['jpan']));
+    final p = (await pumpReal(tester, ipad, s)).practice as PracticeController..setAutoCheck(false);
+    Future<int> untilStrokes() async {
+      var at = 0;
+      for (; at < 30000 && !p.hint.strokes; at += 50) {
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+      return at;
+    }
+
+    await writeStroke(tester, strokeIn(tester, const Key('slot-target')), start: Duration.zero);
+    await tester.tap(find.byKey(const Key('practice-clear-trace')));
+    await tester.pump();
+    expect(p.hint.step, HintStep.full);
+    expect(await untilStrokes(), inInclusiveRange(1950, 2600));
+    await tester.tap(find.byKey(const Key('practice-clear-trace')));
+    await tester.pump(const Duration(milliseconds: 500));
+    await writeStroke(tester, strokeIn(tester, const Key('slot-target')), start: const Duration(seconds: 9));
+    expect(await untilStrokes(), 30000, reason: 'never');
+    expect(p.hint.step, HintStep.full);
   });
 
   testWidgets(

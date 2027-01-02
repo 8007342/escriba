@@ -66,6 +66,9 @@ class FakeGrader {
   /// These are read when they are asked for, though nothing else is.
   Set<String> reads = const {};
 
+  /// Letters in the wrong case when the key is asked for.
+  Map<String, List<int>> otherCase = const {};
+
   /// Builds the error highlight from the graded strokes (null: none).
   InkHighlight Function(List<GradingStroke> strokes)? highlight;
 
@@ -130,6 +133,7 @@ class FakeGrader {
                   )
           : null,
       beauty: legible ? beauty : null,
+      otherCase: otherCase[glyph] ?? const [],
       highlight: highlight?.call(strokes) ?? InkHighlight.none,
       detail: detail?.call(strokes) ?? AssessmentDetail.none,
     );

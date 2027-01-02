@@ -138,6 +138,22 @@ void main() {
     }, prefs: const HintPrefs(speed: HintSpeed.slow));
   });
 
+  test('strokes never come over writing by themselves', () => run((t) {
+    box.tap();
+    flow
+      ..touched()
+      ..pen = true;
+    box.penDown(null);
+    flow.pen = false;
+    t.elapse(const Duration(minutes: 10));
+    expect((box.step, flow.waits), (HintStep.full, false));
+    // An empty box begins anew.
+    box.restart();
+    flow.touched();
+    t.elapse(const Duration(minutes: 10));
+    expect(box.step, HintStep.strokes);
+  }, from: ScribbleHints.low));
+
   test('a choice from before', () {
     expect([for (final v in [null, 'off', 'few', 'lots', 'low', 'full', 3]) ScribbleHints.of(v).name], ['off', 'off', 'low', 'full', 'low', 'full', 'off']);
   });

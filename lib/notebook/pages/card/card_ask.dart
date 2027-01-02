@@ -2,7 +2,9 @@
 /// It names the script and says what the clue is: a sound, a name, a meaning.
 library;
 
+import '../../../app/case_reason.dart';
 import '../../../app/view_models.dart';
+import '../../../grading/letter_case.dart';
 import 'card_theme.dart';
 import 'look_alikes.dart';
 
@@ -27,6 +29,8 @@ String askOf(PromptCardView card) {
   final script = t.askName.isEmpty ? t.scriptName.replaceFirst(RegExp(r' \(.*\)$'), '') : t.askName;
   final what = '$script ${_nounOf(card)}';
   final base = card.isWord ? null : signBase(t.glyph);
+  // The case cannot be known from a meaning or a sound.
+  final said = card.isWord ? caseCue(t.glyph) : null, cue = said == null ? '' : ', $said';
   // "కా" is asked on its base, or nobody could know that the base is wanted.
   final write = base == null ? 'Write the $what' : 'Write $base with the $script sign';
   switch (CardTheme.of(card)) {
@@ -43,16 +47,16 @@ String askOf(PromptCardView card) {
     case CardTheme.reading:
       return 'Read this, then write it in ${card.hand?.name ?? 'your own hand'}.';
     case CardTheme.hear:
-      return 'Listen, then write the $what you hear.';
+      return 'Listen, then write the $what you hear$cue.';
     case CardTheme.name:
       return signUse(t).isEmpty ? '$write called:' : '$write for:';
     case CardTheme.meaning:
-      return card.isWord ? '$write for:' : '$write that means:';
+      return card.isWord ? '$write for${cue.isEmpty ? '' : ' this$cue'}:' : '$write that means:';
     case CardTheme.missing:
       final means = t.exampleMeaning.isEmpty ? '' : ' The word means “${t.exampleMeaning}”.';
-      return 'Write the ${card.isWord ? 'whole word' : 'missing $what'}.$means';
+      return 'Write the ${card.isWord ? 'whole word$cue' : 'missing $what'}.$means';
     case CardTheme.sound:
-      if (card.isWord) return '$write that sounds like:';
+      if (card.isWord) return '$write that sounds like${cue.isEmpty ? '' : ' this$cue'}:';
       if (_which[t.glyph] case final which?) return '$write that sounds like this, $which:';
       final word = t.exampleTransliteration;
       if (word.isEmpty) return '$write that sounds like:';
@@ -85,7 +89,8 @@ String _nounOf(PromptCardView card) {
   final r = t.glyph.runes;
   if (r.length == 1 && r.first >= 0xAC00 && r.first <= 0xD7A3) return 'syllable';
   if (r.length > 2 && r.any((c) => c == 0x94D || c == 0xC4D)) return 'joined letter';
-  return 'letter';
+  // The model is not in sight: which of the two forms is wanted.
+  return card.hidesModel && turnedCase(t.glyph) != null && !isBig(t.glyph) ? 'small letter' : 'letter';
 }
 
 /// The letter under a vowel sign or dot that is taught on it ("క" of "కా"),

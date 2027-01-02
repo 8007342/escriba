@@ -7,6 +7,7 @@ import 'dart:ui' show PlatformDispatcher;
 
 import 'package:flutter/widgets.dart';
 
+import '../axolotl/first_launch.dart';
 import '../content/asset_loader.dart';
 import '../content/catalog.dart';
 import '../notebook/notebook.dart' show NotebookPlace;
@@ -62,7 +63,7 @@ Future<NotebookViewModels> startEngines({
   );
   services.sentencesOf = ScribbleLibrary.loadSentences;
   PaintingBinding.instance.systemFonts.addListener(services.fontsChanged);
-  return realViewModels(services);
+  return realViewModels(services, hello: await FirstLaunch.of(services));
 }
 
 /// Whether [PracticeLeaf.scribble] has a page to open on; without, a stored
@@ -115,7 +116,7 @@ class _EscribaBootstrapState extends State<EscribaBootstrap> {
         v.practice.setCardShown(false);
         v.practice.addListener(_handChanged);
         setState(() {
-          _place = openingPlace(v.practice);
+          _place = v.hello?.due ?? false ? (section: Section.practice, leaf: PracticeLeaf.hello) : openingPlace(v.practice);
           _leftHanded = v.practice.quickSettings.pen.leftHanded;
           _vms = v;
         });
