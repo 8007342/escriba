@@ -529,7 +529,7 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
     // learner writes in, or chose.
     final open = second != null && _hasTwoHands(x);
     final practised = open && (_planner()?.inSecondHand(track) ?? false) ? second.id : null;
-    final text = _joined(x);
+    final text = joined(x);
     _Writing by(String? hand, String text) => _Writing(text, s.modelStyle(track, hand: hand), hand);
     _writing = by(practised, text);
     _also = [
@@ -572,7 +572,9 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
     );
   }
 
-  static String _joined(ScribbleSentence x) {
+  /// What is written for [x]: a letter inside an Arabic word keeps the joined
+  /// form it has there.
+  static String joined(ScribbleSentence x) {
     if (!x.isLetter || !ScribbleFace.of(x.lang).joined) return x.answer;
     final [before, after] = x.text.split('{}');
     final (a, b) = arabicJoins(before, x.answer, after);
@@ -606,16 +608,17 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
 
   void _loadDemo(ScribbleSentence x) {
     final item = _item;
-    // The strokes are of the letter as it stands alone, on the font they
-    // were fitted to.
-    if (_writing.text != x.answer || (info.demoFont ?? _writing.style.fontFamily) != _writing.style.fontFamily) return;
+    // Strokes lie on the font they were fitted to. A letter inside an Arabic
+    // word has those of its joined form.
+    final joined = _writing.text != x.answer;
+    if ((info.demoFont ?? _writing.style.fontFamily) != _writing.style.fontFamily) return;
     unawaited(
       loadDemo(
         s,
         learning.Card(itemId: item?.id ?? x.answer, script: track, assistance: learning.Assistance.recall, isNew: false, isReview: false, hand: _writing.hand),
-        item: _glyph,
+        item: joined ? null : _glyph,
         // Any answer, whether the app teaches the word or not.
-        text: x.answer,
+        text: _writing.text,
         isCurrent: () => !_disposed && identical(sentence, x),
         show: (d, {judged}) {
           if (d.glyph != _writing.text) return;

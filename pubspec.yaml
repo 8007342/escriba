@@ -77,6 +77,7 @@ flutter:
     # r2-word-strokes: syllables only words have; Hindi words
     - assets/refs/hangul_words/
     - assets/refs/deva_words/
+    - assets/refs/kanji_words/
     # nf-latin-letters: grading templates
     - assets/grading/
     # nf-opening: the cover
