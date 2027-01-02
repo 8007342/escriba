@@ -1,0 +1,494 @@
+# English 3: physics, sports, work, world, technology, money, gardening, numbers, the sea, countries, business.
+@physics,home riddle 1 funny lamp,night
+Press me and it is [day=día=jour] in your room. Press me again and it is {night=noche=nuit}. I am the <light switch=el interruptor de la luz=l'interrupteur>.
+G Apriétame y es de día en tu cuarto. Apriétame otra vez y es de noche. Soy el interruptor de la luz. | Appuie sur moi et il fait jour dans ta chambre. Appuie encore et il fait nuit. Je suis l'interrupteur.
+R I live on the wall. | Vivo en la pared. | J'habite sur le mur.
+K Press | aprieta, pulsa | appuie
+
+@physics,food diary 1 funny bread,cat
+My <toast=tostada=tartine> always {falls=se cae=tombe} on the [butter=mantequilla=beurre] side. My cat is very <happy=contento=content>.
+G Mi tostada siempre se cae del lado de la mantequilla. Mi gato está muy contento. | Ma tartine tombe toujours du côté du beurre. Mon chat est très content.
+R The floor is clean again. | El suelo vuelve a estar limpio. | Le sol est de nouveau propre.
+K always | siempre | toujours
+
+@physics,actions fact 2 calm soap,bath
+Ice is <slippery=resbaladizo=glissant>. So in [winter=invierno=hiver] we throw {sand=arena=sable} on the [roads=carreteras=routes], and we walk like penguins.
+G El hielo es resbaladizo. Por eso en invierno echamos arena en las carreteras y andamos como pingüinos. | La glace est glissante. Alors en hiver on jette du sable sur les routes, et on marche comme des pingouins.
+R My boots have small teeth. | Mis botas tienen dientecitos. | Mes bottes ont de petites dents.
+C Any school physics book (friction)
+
+@physics,sea dialogue 2 funny boat,sea
+"Why does the ship not <sink=se hunde=coule>? It is made of [iron=hierro=fer]!" / "It is mostly full of {air=aire=air}." / "Like my [brother=hermano=frère]."
+G —¿Por qué no se hunde el barco? ¡Es de hierro! / —Está lleno sobre todo de aire. / —Como mi hermano. | « Pourquoi le bateau ne coule pas ? Il est en fer ! » / « Il est surtout plein d'air. » / « Comme mon frère. »
+R Small stones go straight down. | Las piedras pequeñas bajan enseguida. | Les petites pierres descendent tout droit.
+K mostly | sobre todo | surtout
+
+@physics,weather fact 2 excited sun,rain
+No <sun=sol=soleil>, no {rainbow=arcoíris=arc-en-ciel}. No [rain=lluvia=pluie], no luck either. You need <both=los dos=les deux>, and the sun must be <behind=detrás de=derrière> you.
+G Sin sol no hay arcoíris. Sin lluvia, tampoco hay suerte. Hacen falta los dos, y el sol tiene que estar detrás de ti. | Pas de soleil, pas d'arc-en-ciel. Pas de pluie, pas de chance non plus. Il faut les deux, et le soleil doit être derrière toi.
+R Seven colours in the sky. | Siete colores en el cielo. | Sept couleurs dans le ciel.
+C Met Office, "What causes a rainbow?"
+
+@physics,home riddle 3 funny kitchen,night
+Close my <door=puerta=porte> and my light goes out. You cannot see it, so you will never be {sure=seguro=sûr}. I am <cold=frío=froid> and full of [cheese=queso=fromage].
+G Cierra mi puerta y se apaga mi luz. No puedes verlo, así que nunca estarás seguro. Soy frío y estoy lleno de queso. | Ferme ma porte et ma lumière s'éteint. Tu ne peux pas le voir, donc tu n'en seras jamais sûr. Je suis froid et plein de fromage.
+R I hum all day long. | Zumbo todo el día. | Je ronronne toute la journée.
+K goes out | se apaga | s'éteint
+!usage It is the fridge talking: its light goes out when the door closes. | Habla la nevera: su luz se apaga al cerrar la puerta. | C'est le frigo qui parle : sa lumière s'éteint quand on ferme la porte.
+
+@physics,sports fact 3 calm ball,sport
+On the <moon=la Luna=la Lune> you weigh much less. A little [jump=salto=saut] there takes you as {high=alto=haut} as a <bus=autobús=bus>, and your [teddy=osito de peluche=nounours] even higher.
+G En la Luna pesas mucho menos. Un saltito allí te lleva tan alto como un autobús, y a tu osito todavía más. | Sur la Lune, tu pèses beaucoup moins. Un petit saut t'y emmène aussi haut qu'un bus, et ton nounours encore plus haut.
+R Landing takes a little longer. | Bajar tarda un poco más. | Redescendre prend un peu plus longtemps.
+K weigh | pesas | pèses
+C NASA, "Moon Facts" (gravity one sixth of the Earth's)
+
+@physics,technology joke 3 funny lamp,laboratory
+How many physicists does it take to change a {light bulb=bombilla=ampoule}? Two: one to <hold=sujetar=tenir> it and one to turn the whole [universe=universo=univers].
+G ¿Cuántos físicos hacen falta para cambiar una bombilla? Dos: uno la sujeta y el otro hace girar todo el universo. | Combien de physiciens faut-il pour changer une ampoule ? Deux : un pour la tenir et un pour faire tourner tout l'univers.
+R The room is still dark. | El cuarto sigue a oscuras. | La pièce est toujours dans le noir.
+K change | cambiar | changer
+!joke You turn a bulb to screw it in. Holding it still and turning everything else would do the same, only with more work. | Una bombilla se enrosca girándola. Sujetarla quieta y girar todo lo demás serviría igual, pero con más trabajo. | Une ampoule se visse en tournant. La tenir et faire tourner tout le reste donnerait le même résultat, avec plus de travail.
+
+@physics,time_calendar diary 3 funny clock,school
+The physics <lesson=clase=cours> was about time. It [began=empezó=a commencé] at nine and {ended=terminó=a fini} at ten, but not for those of us who <watched=mirábamos=regardaient> the clock.
+G La clase de física trataba del tiempo. Empezó a las nueve y terminó a las diez, pero no para los que mirábamos el reloj. | Le cours de physique parlait du temps. Il a commencé à neuf heures et fini à dix, mais pas pour ceux qui regardaient l'horloge.
+R My pen did not move at all. | Mi bolígrafo no se movió nada. | Mon stylo n'a pas bougé du tout.
+
+@physics,people_family saying 4 funny ball,family
+<What goes up=lo que sube=ce qui monte> must come {down=abajo=descendre}, says my little [brother=hermano=frère], waiting under the tree for his <kite=cometa=cerf-volant>, his ball and his left [shoe=zapato=chaussure].
+G Todo lo que sube tiene que bajar, dice mi hermanito, esperando bajo el árbol su cometa, su pelota y su zapato izquierdo. | Tout ce qui monte doit redescendre, dit mon petit frère en attendant sous l'arbre son cerf-volant, son ballon et sa chaussure gauche.
+R Bring the long ladder. | Trae la escalera larga. | Apporte la grande échelle.
+
+@physics,music riddle 4 calm guitar,wave
+I am faster in <water=agua=eau> than in air, and I cannot cross empty space at all. [Walls=las paredes=les murs] send me back, and your {ear=oído=oreille} is my last stop. I am <sound=el sonido=le son>.
+G Soy más rápido en el agua que en el aire, y no puedo cruzar el vacío. Las paredes me devuelven y tu oído es mi última parada. Soy el sonido. | Je vais plus vite dans l'eau que dans l'air, et je ne peux pas traverser le vide. Les murs me renvoient et ton oreille est mon dernier arrêt. Je suis le son.
+R Whales use me to talk. | Las ballenas me usan para hablar. | Les baleines me prennent pour parler.
+K empty space | el vacío | le vide
+
+@physics,nature haiku 5 poetic leaf,pond
+A [leaf=hoja=feuille] touches down. / The <pond=estanque=étang> counts its weight in {rings=anillos=ronds} / and gives the sky [back=de vuelta=rend (give back)].
+G Una hoja se posa. / El estanque cuenta su peso en anillos / y devuelve el cielo. | Une feuille se pose. / L'étang compte son poids en ronds / et rend le ciel.
+R The frog says nothing. | La rana no dice nada. | La grenouille ne dit rien.
+K weight | peso | poids
+
+@sports,animals joke 1 funny dog,football
+My <dog=perro=chien> plays [football=fútbol=football]. He never gives the {ball=pelota, balón=ballon} <back=de vuelta=rend (give back)>.
+G Mi perro juega al fútbol. Nunca devuelve la pelota. | Mon chien joue au foot. Il ne rend jamais le ballon.
+R He is a very good boy. | Es muy buen chico. | C'est un très bon chien.
+
+@sports,actions sign 1 calm pool,sign
+Do not {run=corras=cours} at the [pool=piscina=piscine]! The floor is <wet=mojado=mouillé>.
+G ¡No corras en la piscina! El suelo está mojado. | Ne cours pas à la piscine ! Le sol est mouillé.
+R Dive only at the deep end. | Tírate solo en lo hondo. | Plonge seulement là où c'est profond.
+K floor | suelo | sol
+
+@sports,weather list 2 funny bicycle,rain
+Bike <ride=paseo=balade> today: a helmet, a [map=mapa=carte], water, a {raincoat=impermeable=imperméable}, because it is July and we live [here=aquí=ici].
+G Paseo en bici hoy: casco, mapa, agua y un impermeable, porque es julio y vivimos aquí. | Balade à vélo aujourd'hui : un casque, une carte, de l'eau et un imperméable, parce qu'on est en juillet et qu'on habite ici.
+R The hill is very long. | La cuesta es muy larga. | La côte est très longue.
+K helmet | casco | casque
+!joke July should be dry and sunny. Where the writer lives it rains all the same. | En julio debería hacer sol. Donde vive quien escribe llueve igual. | En juillet, il devrait faire beau. Là où habite l'auteur, il pleut quand même.
+
+@sports,numbers_math riddle 2 calm tennis,ball
+In <tennis=tenis=tennis> nobody says [zero=cero=zéro]. We say {love=amor=amour}, fifteen, thirty. It is a <kind=amable=gentil> way to have nothing.
+G En el tenis nadie dice «cero». Decimos «love» (amor), quince, treinta. Es una forma amable de no tener nada. | Au tennis, personne ne dit « zéro ». On dit « love » (amour), quinze, trente. C'est une façon gentille de n'avoir rien.
+R Mind the net. | Cuidado con la red. | Attention au filet.
+!usage In tennis, love is the word for no points. | En el tenis, «love» quiere decir cero puntos. | Au tennis, « love » veut dire zéro point.
+
+@sports,school_science diary 2 warm medal,school
+I was <last=última=dernière> in the race, but my friends [waited=esperaron=attendu] for me at the {finish=meta=arrivée}. We all got ice <cream=helado (ice cream)=glace (ice cream)>.
+G Llegué la última, pero mis amigos me esperaron en la meta. Todos tomamos helado. | Je suis arrivée dernière, mais mes amis m'ont attendue à l'arrivée. On a tous eu une glace.
+R My legs were so heavy. | Me pesaban mucho las piernas. | J'avais les jambes si lourdes.
+K race | carrera | course
+
+@sports,body_health reminder 3 funny sport,clock
+Gym at [seven=siete=sept]. This time do not only {pay=pagues=paies} for it. <Go there=ve=vas-y>. The [treadmill=cinta de correr=tapis roulant] has started asking about you.
+G Gimnasio a las siete. Esta vez no te limites a pagarlo. Ve. La cinta de correr ya pregunta por ti. | Salle de sport à sept heures. Cette fois, ne fais pas que payer. Vas-y. Le tapis roulant commence à demander de tes nouvelles.
+R My towel is still folded. | Mi toalla sigue doblada. | Ma serviette est encore pliée.
+K This time | esta vez | cette fois
+
+@sports,colors_shapes fact 3 calm football,ball
+A <classic=clásico=classique> football is sewn from [twenty=veinte=vingt] white and twelve {black=negras=noires} pieces, so that people could see it well on old [television=televisión=télévision] sets.
+G Un balón clásico está cosido con veinte piezas blancas y doce negras, para que se viera bien en los televisores antiguos. | Un ballon classique est cousu avec vingt pièces blanches et douze noires, pour qu'on le voie bien sur les vieilles télévisions.
+R Mine is flat and muddy. | El mío está desinflado y con barro. | Le mien est dégonflé et plein de boue.
+K sewn | cosido | cousu
+C FIFA, history of the World Cup balls (1970)
+
+@sports,people_family dialogue 3 funny chess,king
+"I took your [queen=dama, reina=dame]!" / "Grandma, this is <football=fútbol=football>." / "Then why is it {called=se llama=s'appelle} a match, and why do I have a [horse=caballo=cheval]?"
+G —¡Te comí la dama! / —Abuela, esto es fútbol. / —Entonces, ¿por qué se llama partido y por qué tengo un caballo? | « J'ai pris ta dame ! » / « Mamie, c'est du foot. » / « Alors pourquoi ça s'appelle un match, et pourquoi j'ai un cheval ? »
+R She never loses. | Ella nunca pierde. | Elle ne perd jamais.
+
+@sports,nature proverb 4 calm mountain,walk
+<Every=cada=chaque> mountain is climbed one {step=paso=pas} at a time, says my [aunt=tía=tante], and at every stop she opens a <sandwich=sándwich=sandwich>.
+G Toda montaña se sube paso a paso, dice mi tía, y en cada parada abre un sándwich. | On gravit chaque montagne un pas à la fois, dit ma tante, et à chaque arrêt elle ouvre un sandwich.
+R We will be up by Friday. | Estaremos arriba el viernes. | On sera en haut vendredi.
+
+@sports,sea haiku 5 poetic sea,sun
+The {swimmer=nadadora=nageuse} turns home. / Behind her the [water=agua=eau] closes / its long silver <zip=cremallera=fermeture éclair>.
+G La nadadora vuelve. / Detrás de ella el agua cierra / su larga cremallera de plata. | La nageuse rentre. / Derrière elle l'eau referme / sa longue fermeture d'argent.
+R Her towel waits on a rock. | Su toalla espera en una roca. | Sa serviette attend sur un rocher.
+K silver | de plata | d'argent
+
+@sports,business saying 5 calm goal,team
+The plan was <good=bueno=bon> until the client moved the {goalposts=postes de la portería=poteaux de but}: now he wants the [house=casa=maison] on the <other=otro=autre> side of the river.
+G El plan era bueno hasta que el cliente cambió las reglas a mitad de partido: ahora quiere la casa al otro lado del río. | Le plan était bon jusqu'à ce que le client change les règles en cours de route : maintenant, il veut la maison de l'autre côté de la rivière.
+R We need a bigger bridge. | Necesitamos un puente más grande. | Il nous faut un plus grand pont.
+!idiom To move the goalposts means to change the rules after the game has begun. | «Mover los postes de la portería» es cambiar las reglas cuando el juego ya ha empezado. | « Déplacer les poteaux de but », c'est changer les règles une fois le jeu commencé.
+N
+
+@work,time_calendar reminder 1 calm clock,coffee
+{Work=trabajo=travail} starts at [nine=nueve=neuf]. The <coffee=café=café> starts at eight.
+G El trabajo empieza a las nueve. El café, a las ocho. | Le travail commence à neuf heures. Le café, à huit heures.
+R Friday is a short day. | El viernes es un día corto. | Vendredi est une petite journée.
+K starts | empieza | commence
+
+@work,food riddle 1 calm bread,clock
+I get up at <three=tres=trois> in the night. I make your [bread=pan=pain]. I am a {baker=panadero=boulanger}.
+G Me levanto a las tres de la noche. Hago tu pan. Soy panadero. | Je me lève à trois heures du matin. Je fais ton pain. Je suis boulanger.
+R My hands are white. | Tengo las manos blancas. | J'ai les mains blanches.
+K get up | me levanto | me lève
+
+@work,animals diary 2 funny cat,computer
+I work at <home=en casa=à la maison>. My [boss=jefe=chef] is the {cat=gato=chat}. He sits on the keyboard and <writes=escribe=écrit> "kkkkkk".
+G Trabajo en casa. Mi jefe es el gato. Se sienta en el teclado y escribe «kkkkkk». | Je travaille à la maison. Mon chef, c'est le chat. Il s'assoit sur le clavier et écrit « kkkkkk ».
+R He wants lunch at eleven. | Quiere comer a las once. | Il veut déjeuner à onze heures.
+
+@work,clothing riddle 2 excited fire,truck
+I wear a [helmet=casco=casque] and big boots. I come in a <red=rojo=rouge> truck with a very long <ladder=escalera=échelle>. I put out [fires=incendios=incendies]. I am a {firefighter=bombera, bombero=pompier}.
+G Llevo casco y botas grandes. Llego en un camión rojo con una escalera larguísima. Apago incendios. Soy bombera. | Je porte un casque et de grosses bottes. J'arrive dans un camion rouge avec une très longue échelle. J'éteins les incendies. Je suis pompier.
+R I also help cats in trees. | También ayudo a los gatos en los árboles. | J'aide aussi les chats dans les arbres.
+
+@work,technology sign 2 funny paper,office
+The <printer=impresora=imprimante> is [broken=rota=cassée] again. Please do not {kick=des patadas=donnes de coups de pied} it. It can <feel=sentir=sentir> that.
+G La impresora está rota otra vez. Por favor, no le den patadas. Lo nota. | L'imprimante est encore cassée. Merci de ne pas lui donner de coups de pied. Elle le sent.
+R Talk to it softly. | Háblale con suavidad. | Parle-lui doucement.
+
+@work,school_science dialogue 3 funny school,teacher
+"What do you want to <be=ser=devenir> when you grow [up=mayor (grow up)=grande (grow up)]?" / "{Retired=jubilado=à la retraite}, like Grandpa. He is busy all [day=día=jour]."
+G —¿Qué quieres ser de mayor? / —Jubilado, como el abuelo. Está ocupado todo el día. | « Que veux-tu faire quand tu seras grand ? » / « Retraité, comme papi. Il est occupé toute la journée. »
+R He goes fishing every Monday. | Va a pescar todos los lunes. | Il va pêcher tous les lundis.
+
+@work,business email 3 calm calendar,office
+I will be out of the <office=oficina=bureau> until [Monday=lunes=lundi]. For anything {urgent=urgente=urgent}, please <call=llame=appelez> Ms Park. For anything fun, please call me.
+G Estaré fuera de la oficina hasta el lunes. Para algo urgente, llame a la señora Park. Para algo divertido, llámeme a mí. | Je suis absent du bureau jusqu'à lundi. Pour toute urgence, appelez Mme Park. Pour tout ce qui est amusant, appelez-moi.
+R Thank you for your patience. | Gracias por su paciencia. | Merci de votre patience.
+
+@work,gardening haiku 4 calm garden,office
+The {boss=jefa=cheffe} is away. / Nobody <tells=dice=dit> the small [plant=planta=plante] / on the office <desk=escritorio=bureau>.
+G La jefa no está. / Nadie se lo dice a la plantita / del escritorio. | La cheffe est absente. / Personne ne le dit à la petite plante / sur le bureau.
+R It grew a little anyway. | Creció un poco de todos modos. | Elle a poussé un peu quand même.
+
+@work,money_shopping saying 4 funny money,office
+I do it for the {love=amor=amour} of the work, and on the <last=último=dernier> day of the month I also do it for the [money=dinero=argent].
+G Lo hago por amor al trabajo y, el último día del mes, lo hago también por el dinero. | Je le fais par amour du travail et, le dernier jour du mois, je le fais aussi pour l'argent.
+R My rent is due on the first. | Mi alquiler vence el día uno. | Mon loyer est dû le premier.
+
+@work,home proverb 4 funny home,wood
+A good carpenter never <blames=echa la culpa a=accuse> his {tools=herramientas=outils}. He blames the [wood=madera=bois], the light and his <brother-in-law=cuñado=beau-frère>.
+G Un buen carpintero nunca echa la culpa a sus herramientas. Se la echa a la madera, a la luz y a su cuñado. | Un bon menuisier n'accuse jamais ses outils. Il accuse le bois, la lumière et son beau-frère.
+R The table still wobbles. | La mesa todavía cojea. | La table est encore bancale.
+!joke The real proverb stops after the first sentence: a good worker does not look for excuses. | El refrán de verdad acaba en la primera frase: quien trabaja bien no busca excusas. | Le vrai proverbe s'arrête à la première phrase : un bon ouvrier ne cherche pas d'excuses.
+
+@work,feelings poem 5 warm office,evening
+The [stairs=escaleras=escalier] are mopped, the <bins=papeleras=poubelles> are light, / the last {lamp=lámpara=lampe} hums. She says [good night=buenas noches=bonne nuit].
+G Las escaleras fregadas, las papeleras ligeras, / zumba la última lámpara. Ella dice buenas noches. | L'escalier est lavé, les poubelles sont légères, / la dernière lampe ronronne. Elle dit bonne nuit.
+R The cleaner knows every desk. | La limpiadora conoce cada escritorio. | La femme de ménage connaît chaque bureau.
+
+@world,countries fact 1 calm globe,map
+Our world has <seven=siete=sept> continents. The biggest is {Asia=Asia=l'Asie}, and the [coldest=más frío=plus froid] is <Antarctica=la Antártida=l'Antarctique>.
+G Nuestro mundo tiene siete continentes. El más grande es Asia y el más frío, la Antártida. | Notre monde a sept continents. Le plus grand est l'Asie et le plus froid, l'Antarctique.
+R Only penguins like it there. | Solo a los pingüinos les gusta eso. | Seuls les manchots s'y plaisent.
+C Encyclopaedia Britannica, "continent"
+
+@world,nature diary 1 warm tree,hand
+We <plant=plantamos=plantons> a little [tree=árbol=arbre] today. It is as <tall=alto=grand> as me. Next year it will be {taller=más alto=plus grand}!
+G Hoy plantamos un arbolito. Es tan alto como yo. ¡El año que viene será más alto! | Aujourd'hui, on plante un petit arbre. Il est aussi grand que moi. L'an prochain, il sera plus grand !
+R Its name is Oscar. | Se llama Óscar. | Il s'appelle Oscar.
+
+@world,travel_places dialogue 2 funny globe,map
+"Where are you <from=de=d'où (from)>?" / "From [here=aquí=ici]." / "And before that?" / "From <upstairs=arriba=à l'étage>. I am your new {neighbour=vecino=voisin}."
+G —¿De dónde eres? / —De aquí. / —¿Y antes? / —De arriba. Soy tu nuevo vecino. | « Tu viens d'où ? » / « D'ici. » / « Et avant ? » / « De l'étage au-dessus. Je suis ton nouveau voisin. »
+R Come in and have some cake. | Pasa y come un poco de pastel. | Entre et prends du gâteau.
+
+@world,food saying 2 warm bread,people
+Every <country=país=pays> has its own [bread=pan=pain], and every [grandmother=abuela=grand-mère] makes the {best=mejor=meilleur} one.
+G Cada país tiene su pan, y cada abuela hace el mejor. | Chaque pays a son pain, et chaque grand-mère fait le meilleur.
+R Ours has seeds on top. | El nuestro lleva semillas encima. | Le nôtre a des graines dessus.
+
+@world,feelings riddle 2 warm world,smile
+<Everybody=todo el mundo=tout le monde> in the world does it in the same [language=idioma=langue]. Babies can do it, and it often makes you <cry=llorar=pleurer>. You {laugh=ríes=ris}!
+G Todo el mundo lo hace en el mismo idioma. Los bebés saben hacerlo, y a veces te hace llorar. ¡Te ríes! | Tout le monde le fait dans la même langue. Les bébés savent le faire, et souvent cela te fait pleurer. Tu ris !
+R It starts in the belly. | Empieza en la barriga. | Ça commence dans le ventre.
+
+@world,astronomy fact 3 calm globe,sun
+When you have <breakfast=desayunas=petit déjeuner>, someone on the <other=otro=autre> side of the [Earth=Tierra=Terre] is brushing their {teeth=dientes=dents} for the [night=noche=nuit].
+G Cuando tú desayunas, alguien al otro lado de la Tierra se cepilla los dientes para dormir. | Quand tu prends ton petit déjeuner, quelqu'un de l'autre côté de la Terre se brosse les dents pour la nuit.
+R Say good morning quietly. | Di buenos días bajito. | Dis bonjour tout bas.
+K brushing | cepillándose | se brosse
+C Any school atlas (time zones)
+
+@world,animals fact 4 excited bird,globe
+The Arctic <tern=charrán=sterne> flies from one {pole=polo=pôle} to the [other=otro=autre] and back every [year=año=année], and it weighs less than an <apple=manzana=pomme>.
+G El charrán ártico vuela de un polo al otro y vuelve cada año, y pesa menos que una manzana. | La sterne arctique vole d'un pôle à l'autre et revient chaque année, et elle pèse moins qu'une pomme.
+R It sees two summers. | Ve dos veranos. | Elle voit deux étés.
+C Cornell Lab of Ornithology, "Arctic Tern"
+
+@world,people_family proverb 4 warm home,family
+Many {hands=manos=mains} make light <work=trabajo=travail>, so we all painted the [fence=valla=clôture], and it is now <five=cinco=cinq> different greens.
+G Muchas manos hacen ligero el trabajo, así que pintamos la valla entre todos y ahora tiene cinco verdes distintos. | À plusieurs, le travail est léger : on a tous peint la clôture, et elle a maintenant cinq verts différents.
+R The neighbours like the third one. | A los vecinos les gusta el tercero. | Les voisins préfèrent le troisième.
+K light | ligero | léger
+
+@world,travel_places saying 5 warm suitcase,home
+He had <seen=visto=vu> the whole {world=mundo=monde} and could not remember where he had left his [glasses=gafas=lunettes]. They were on his <nose=nariz=nez>, as at home.
+G Había visto el mundo entero y no recordaba dónde había dejado las gafas. Las llevaba en la nariz, como en casa. | Il avait vu le monde entier et ne savait plus où il avait laissé ses lunettes. Elles étaient sur son nez, comme chez lui.
+R Every trip ends somewhere. | Todo viaje acaba en algún sitio. | Tout voyage finit quelque part.
+
+@technology,people_family dialogue 1 funny phone,grandmother
+"Grandma, where is your {phone=teléfono=téléphone}?" / "In the <fridge=nevera=frigo>. It was very [hot=caliente=chaud]."
+G —Abuela, ¿dónde está tu teléfono? / —En la nevera. Estaba muy caliente. | « Mamie, où est ton téléphone ? » / « Dans le frigo. Il était très chaud. »
+R Next to the milk. | Al lado de la leche. | À côté du lait.
+
+@technology,home riddle 2 funny robot,home
+I eat <dust=polvo=poussière> under the [bed=cama=lit]. I am round and I have no hands. The <cat=gato=chat> rides on me. I am a {robot=robot=robot}.
+G Como polvo debajo de la cama. Soy redondo y no tengo manos. El gato viaja encima de mí. Soy un robot. | Je mange la poussière sous le lit. Je suis rond et je n'ai pas de mains. Le chat voyage sur moi. Je suis un robot.
+R I am afraid of stairs. | Me dan miedo las escaleras. | J'ai peur des escaliers.
+K rides | viaja encima | se promène
+
+@technology,feelings email 3 funny phone,letter
+Sorry for my <strange=extraño=bizarre> message. I wrote "see you soon", and my phone made it "see you <spoon=cuchara=cuillère>". I am still <coming=vengo=viens>, but {without=sin=sans} a spoon.
+G Perdona mi mensaje extraño. Escribí «see you soon» (hasta pronto) y mi teléfono puso «see you spoon» (cuchara). Sigo yendo, pero sin cuchara. | Désolé pour mon message bizarre. J'ai écrit « see you soon » (à bientôt) et mon téléphone a mis « see you spoon » (cuillère). Je viens toujours, mais sans cuillère.
+R Shall I bring the soup? | ¿Llevo la sopa? | J'apporte la soupe ?
+!pun Soon and spoon differ by one letter, and the phone corrected what was right. | «Soon» (pronto) y «spoon» (cuchara) se distinguen por una letra, y el teléfono corrigió lo que estaba bien. | « Soon » (bientôt) et « spoon » (cuillère) n'ont qu'une lettre de différence, et le téléphone a corrigé ce qui était juste.
+~ soon | in a short time | pronto | bientôt
+~ spoon | a tool for eating soup | cuchara | cuillère
+
+@technology,animals fact 3 funny computer,mouse
+People have called a <small=pequeño=petite> mistake in a machine a {bug=bicho, error=insecte, bogue} for over a hundred years. Once, in 1947, it <really=de verdad=vraiment> was a dead [moth=polilla=papillon de nuit].
+G Desde hace más de cien años, a un pequeño error de una máquina se le llama en inglés «bug» (bicho). Una vez, en 1947, fue de verdad una polilla muerta. | Depuis plus de cent ans, on appelle en anglais une petite erreur de machine un « bug » (insecte). Une fois, en 1947, c'était vraiment un papillon de nuit mort.
+R They kept it in a book. | La guardaron en un libro. | On l'a gardé dans un cahier.
+K mistake | error | erreur
+C Smithsonian, National Museum of American History: log book with computer bug (1947)
+
+@technology,work saying 4 funny robot,coffee
+<Artificial=artificial=artificielle> intelligence can [write=escribir=écrire] my letters and plan my week, but it still cannot find the other {sock=calcetín=chaussette}.
+G La inteligencia artificial puede escribir mis cartas y planear mi semana, pero todavía no encuentra el otro calcetín. | L'intelligence artificielle peut écrire mes lettres et prévoir ma semaine, mais elle ne trouve toujours pas l'autre chaussette.
+R Mine are both blue. | Los míos son los dos azules. | Les miennes sont toutes les deux bleues.
+K find | encontrar | trouver
+
+@technology,time_calendar proverb 4 funny computer,clock
+To <err=errar=se tromper> is {human=humano=humain}; to delete the whole [folder=carpeta=dossier] at five on a <Friday=viernes=vendredi> takes a computer, too.
+G Errar es humano; para borrar toda la carpeta un viernes a las cinco hace falta también un ordenador. | L'erreur est humaine ; pour effacer tout le dossier un vendredi à cinq heures, il faut en plus un ordinateur.
+R Save everything twice. | Guarda todo dos veces. | Enregistre tout deux fois.
+K delete | borrar | effacer
+
+@technology,nature haiku 5 poetic phone,moon
+No {signal=señal=réseau} up here. / I hold the phone to the [stars=estrellas=étoiles] / and they <pick up=contestan=décrochent> first.
+G Aquí arriba no hay señal. / Acerco el teléfono a las estrellas / y contestan primero. | Pas de réseau ici. / Je tends le téléphone aux étoiles / et elles décrochent les premières.
+R The battery is almost empty. | La batería está casi vacía. | La batterie est presque vide.
+K hold | sostengo | tiens
+
+@money_shopping,food dialogue 1 funny apple,market
+"Three <apples=manzanas=pommes>, please." / "That is two {euros=euros=euros}." / "And for a [smile=sonrisa=sourire]?" / "Then <four=cuatro=quatre> apples."
+G —Tres manzanas, por favor. / —Son dos euros. / —¿Y con una sonrisa? / —Entonces cuatro manzanas. | « Trois pommes, s'il vous plaît. » / « Ça fait deux euros. » / « Et avec un sourire ? » / « Alors quatre pommes. »
+R The pears are good today. | Hoy las peras están buenas. | Les poires sont bonnes aujourd'hui.
+
+@money_shopping,animals riddle 2 funny pig,coin
+I am a <pig=cerdo=cochon> but I never say oink. I eat only [coins=monedas=pièces]. When I am {full=lleno=plein}, you buy a <bike=bici=vélo>.
+G Soy un cerdo, pero nunca digo oinc. Solo como monedas. Cuando estoy lleno, te compras una bici. | Je suis un cochon, mais je ne dis jamais groin. Je ne mange que des pièces. Quand je suis plein, tu achètes un vélo.
+R Please do not shake me. | Por favor, no me agites. | Ne me secoue pas, s'il te plaît.
+
+@money_shopping,clothing diary 3 funny shoe,shop
+I went <out=salí (went out)=suis sortie (went out)> to buy <milk=leche=lait>. I <came home=volví a casa=suis rentrée> with [red=rojos=rouges] {shoes=zapatos=chaussures}, size <thirty-eight=treinta y ocho=trente-huit>, and no milk.
+G Salí a comprar leche. Volví a casa con unos zapatos rojos, talla treinta y ocho, y sin leche. | Je suis sortie acheter du lait. Je suis rentrée avec des chaussures rouges, taille trente-huit, et sans lait.
+R We drink black coffee now. | Ahora tomamos café solo. | On boit du café noir maintenant.
+
+@money_shopping,numbers_math saying 4 funny money,shop
+Two for the <price=precio=prix> of one! So I [saved=ahorré=économisé] ten euros on a second {umbrella=paraguas=parapluie}, and it has not <rained=llovido=plu> since.
+G ¡Dos por el precio de uno! Así que ahorré diez euros con un segundo paraguas, y desde entonces no ha llovido. | Deux pour le prix d'un ! J'ai donc économisé dix euros sur un deuxième parapluie, et il n'a pas plu depuis.
+R Would you like one? | ¿Quieres uno? | Tu en veux un ?
+
+@money_shopping,feelings proverb 4 calm coin,friend
+<Money=el dinero=l'argent> cannot buy {happiness=la felicidad=le bonheur}, but it does buy [cheese=queso=fromage], and have you ever seen a <sad=triste=triste> person with a fondue?
+G El dinero no compra la felicidad, pero sí compra queso, y ¿has visto alguna vez a alguien triste con una fondue? | L'argent ne fait pas le bonheur, mais il achète du fromage, et as-tu déjà vu quelqu'un de triste devant une fondue ?
+R Pass me the bread. | Pásame el pan. | Passe-moi le pain.
+
+@gardening,weather dialogue 2 funny flower,rain
+"Are you <crying=llorando=pleures>?" / "No, I am [watering=regando=arrose] the {flowers=flores=fleurs}. It was a <sad=triste=triste> film."
+G —¿Estás llorando? / —No, estoy regando las flores. Era una película triste. | « Tu pleures ? » / « Non, j'arrose les fleurs. C'était un film triste. »
+R The roses were thirsty. | Las rosas tenían sed. | Les roses avaient soif.
+
+@gardening,animals fact 3 calm worm,garden
+{Worms=las lombrices=les vers de terre} are the best <gardeners=jardineras=jardiniers>. They dig, they bring [air=aire=air] to the roots and they never borrow your [spade=pala=pelle].
+G Las lombrices son las mejores jardineras. Cavan, llevan aire a las raíces y nunca te piden prestada la pala. | Les vers de terre sont les meilleurs jardiniers. Ils creusent, ils apportent de l'air aux racines et n'empruntent jamais ta pelle.
+R The birds like them too. | A los pájaros también les gustan. | Les oiseaux les aiment aussi.
+K dig | cavan | creusent
+K roots | raíces | racines
+C Royal Horticultural Society, "Earthworms"
+
+@gardening,food joke 3 funny tomato,garden
+I talk to my <tomatoes=tomates=tomates> every day. They have gone {red=rojos=rouges}, but that may be because of what I [told=conté=raconté] them about the <neighbours=vecinos=voisins>.
+G Hablo con mis tomates todos los días. Se han puesto rojos, pero quizá sea por lo que les conté de los vecinos. | Je parle à mes tomates tous les jours. Elles sont devenues rouges, mais c'est peut-être à cause de ce que je leur ai raconté sur les voisins.
+R The peas heard it too. | Los guisantes también lo oyeron. | Les petits pois ont entendu aussi.
+!joke Tomatoes go red when they are ripe. People go red when they are embarrassed. | Los tomates se ponen rojos al madurar. La gente, cuando le da vergüenza. | Les tomates rougissent quand elles sont mûres. Les gens, quand ils sont gênés.
+
+@gardening,business email 4 calm garden,office
+Dear <tenants=inquilinos=locataires>, from [April=abril=avril] on you may use the garden {behind=detrás de=derrière} the house. Whoever plants mint is <responsible=responsable=responsable> for the whole [street=calle=rue].
+G Estimados inquilinos: desde abril pueden usar el jardín de detrás de la casa. Quien plante menta responde de toda la calle. | Chers locataires, à partir d'avril vous pouvez utiliser le jardin derrière la maison. Qui plante de la menthe est responsable de toute la rue.
+R The shed needs a new roof. | El cobertizo necesita un techo nuevo. | La cabane a besoin d'un nouveau toit.
+K mint | menta | menthe
+!joke Mint grows so fast that it soon leaves the garden. | La menta crece tan deprisa que pronto sale del jardín. | La menthe pousse si vite qu'elle sort bientôt du jardin.
+
+@gardening,home saying 4 funny garden,house
+My <grandfather=abuelo=grand-père> calls a <spade=pala=pelle> a spade and everything else in the [shed=cobertizo=cabane] "that {thing=cosa=truc}".
+G Mi abuelo llama al pan, pan, y a todo lo demás del cobertizo, «esa cosa». | Mon grand-père appelle un chat un chat, et tout le reste de la cabane « ce truc ».
+R He finds it every time. | La encuentra siempre. | Il le retrouve à chaque fois.
+!idiom To call a spade a spade means to say things as they are. | «Llamar pala a la pala» es decir las cosas como son: al pan, pan, y al vino, vino. | « Appeler une pelle une pelle », c'est dire les choses comme elles sont : appeler un chat un chat.
+N
+
+@numbers_math,animals riddle 2 funny spider,shoe
+A spider <buys=compra=achète> shoes for all her feet. How many {pairs=pares=paires}? [Four=cuatro=quatre]! And then it <rains=llueve=pleut>.
+G Una araña compra zapatos para todos sus pies. ¿Cuántos pares? ¡Cuatro! Y entonces llueve. | Une araignée achète des chaussures pour tous ses pieds. Combien de paires ? Quatre ! Et puis il pleut.
+R She has eight feet. | Tiene ocho pies. | Elle a huit pieds.
+K spider | araña | araignée
+
+@numbers_math,body_health fact 2 calm hand,number
+We <count=contamos=comptons> in {tens=decenas, de diez en diez=dizaines} because we have ten [fingers=dedos=doigts]. Ask a <spider=araña=araignée> and you get another [answer=respuesta=réponse].
+G Contamos de diez en diez porque tenemos diez dedos. Pregúntale a una araña y te dará otra respuesta. | On compte par dizaines parce qu'on a dix doigts. Demande à une araignée et tu auras une autre réponse.
+R Hold up your hands. | Levanta las manos. | Lève les mains.
+C Encyclopaedia Britannica, "decimal system"
+
+@numbers_math,food riddle 3 funny pizza,friend
+We cut the pizza into <eight=ocho=huit> slices for [four=cuatro=quatre] friends. Everyone should have got {two=dos=deux}. Tom says maths is not his [subject=asignatura=matière].
+G Cortamos la pizza en ocho trozos para cuatro amigos. A cada uno le tocaban dos. Tom dice que las mates no son lo suyo. | On a coupé la pizza en huit parts pour quatre amis. Chacun devait en avoir deux. Tom dit que les maths, ce n'est pas son truc.
+R His plate is very full. | Su plato está muy lleno. | Son assiette est très pleine.
+K slices | trozos | parts
+
+@numbers_math,nature fact 4 excited flower,spiral
+<Count=cuenta=compte> the [petals=pétalos=pétales] of a daisy and you often find 21, 34 or 55. Each of these numbers is the {sum=suma=somme} of the two <before=anteriores=précédents> it in a famous row.
+G Cuenta los pétalos de una margarita y a menudo saldrán 21, 34 o 55. Cada uno de esos números es la suma de los dos anteriores en una serie famosa. | Compte les pétales d'une marguerite : tu trouves souvent 21, 34 ou 55. Chacun de ces nombres est la somme des deux précédents dans une suite célèbre.
+R It is called the Fibonacci sequence. | Se llama la serie de Fibonacci. | Elle s'appelle la suite de Fibonacci.
+K daisy | margarita | marguerite
+C Encyclopaedia Britannica, "Fibonacci sequence"
+
+@sea,people_family diary 2 warm sea,sand
+We built a <castle=castillo=château> with [four=cuatro=quatre] towers. Then the {sea=mar=mer} came and took it. Tomorrow we <build=construimos=construisons> a bigger one.
+G Hicimos un castillo con cuatro torres. Luego vino el mar y se lo llevó. Mañana hacemos uno más grande. | On a construit un château avec quatre tours. Puis la mer est venue et l'a pris. Demain, on en construit un plus grand.
+R There is sand in my shoes. | Tengo arena en los zapatos. | J'ai du sable dans les chaussures.
+K towers | torres | tours
+
+@sea,animals joke 3 funny crab,sea
+Why does the {crab=cangrejo=crabe} never <share=comparte=partage>? Because he is a little [shellfish=marisco (suena como selfish, egoísta)=crustacé (ressemble à selfish, égoïste)].
+G ¿Por qué el cangrejo nunca comparte? Porque es un poco «shellfish». | Pourquoi le crabe ne partage-t-il jamais ? Parce qu'il est un peu « shellfish ».
+R He also walks sideways. | También camina de lado. | En plus, il marche de côté.
+K Because | porque | parce que
+!pun Shellfish, animals with a shell, sounds like selfish, thinking only of yourself. | «Shellfish» (marisco) suena como «selfish» (egoísta). | « Shellfish » (crustacé) sonne comme « selfish » (égoïste).
+~ shellfish | sea animals with a shell | marisco | crustacés
+~ selfish | thinking only of yourself | egoísta | égoïste
+N
+
+@sea,travel_places fact 4 calm lighthouse,boat
+Before there were <lighthouses=faros=phares>, people lit [fires=hogueras=feux] on the hills, so that the {ships=barcos=bateaux} could find the harbour in the [dark=oscuridad=noir].
+G Antes de que hubiera faros, la gente encendía hogueras en las colinas para que los barcos encontraran el puerto en la oscuridad. | Avant les phares, on allumait des feux sur les collines pour que les bateaux trouvent le port dans le noir.
+R Somebody had to stay awake. | Alguien tenía que quedarse despierto. | Quelqu'un devait rester éveillé.
+K harbour | puerto | port
+C Encyclopaedia Britannica, "lighthouse"
+
+@sea,feelings haiku 5 poetic shell,sea
+I hold the {shell=caracola=coquillage} close. / The [sea=mar=mer] in it is my blood, / <says=dice=dit> Grandpa. Still: waves.
+G Me acerco la caracola. / El mar que suena es mi sangre, / dice el abuelo. Aun así: olas. | J'approche le coquillage. / La mer dedans, c'est mon sang, / dit papi. Quand même : des vagues.
+R Listen a little longer. | Escucha un poco más. | Écoute encore un peu.
+K blood | sangre | sang
+
+@countries,food riddle 2 calm flag,rice
+I am a <country=país=pays> of [islands=islas=îles]. People eat rice and fish, and the trains are never <late=tarde=en retard>. I am {Japan=Japón=le Japon}.
+G Soy un país de islas. La gente come arroz y pescado, y los trenes nunca llegan tarde. Soy Japón. | Je suis un pays d'îles. On y mange du riz et du poisson, et les trains ne sont jamais en retard. Je suis le Japon.
+R My highest mountain is Fuji. | Mi montaña más alta es el Fuji. | Ma plus haute montagne est le Fuji.
+
+@countries,holidays fact 2 excited skull,flower
+In {Mexico=México=au Mexique}, families put [flowers=flores=fleurs], bread and candles on a table in November, to <remember=recordar=se souvenir de> those who are [gone=ya no están=partis].
+G En México, en noviembre, las familias ponen flores, pan y velas en una mesa para recordar a quienes ya no están. | Au Mexique, en novembre, les familles mettent des fleurs, du pain et des bougies sur une table pour se souvenir de ceux qui ne sont plus là.
+R The paper flags are so bright. | Las banderitas de papel son muy vivas. | Les petits drapeaux de papier sont si vifs.
+C UNESCO Intangible Cultural Heritage, "Indigenous festivity dedicated to the dead"
+
+@countries,art_books fact 3 calm book,sheep
+In {Iceland=Islandia=Islande} people give each other [books=libros=livres] on the night before <Christmas=Navidad=Noël> and then read in <bed=la cama=le lit>. It is the best idea since [blankets=mantas=couvertures].
+G En Islandia la gente se regala libros en Nochebuena y luego lee en la cama. Es la mejor idea desde las mantas. | En Islande, on s'offre des livres la veille de Noël, puis on lit au lit. C'est la meilleure idée depuis les couvertures.
+R The nights are long there. | Allí las noches son largas. | Les nuits y sont longues.
+C Reykjavik UNESCO City of Literature, "Jólabókaflóð"
+
+@countries,music riddle 4 calm guitar,dance
+My <capital=capital=capitale> is Buenos Aires, my dance is the [tango=tango=tango], and my <grandfathers=abuelos=grands-pères> can talk about {football=fútbol=football} until breakfast. I am <Argentina=Argentina=l'Argentine>.
+G Mi capital es Buenos Aires, mi baile es el tango y mis abuelos pueden hablar de fútbol hasta el desayuno. Soy Argentina. | Ma capitale est Buenos Aires, ma danse est le tango et mes grands-pères peuvent parler de football jusqu'au petit déjeuner. Je suis l'Argentine.
+R My south is very cold. | Mi sur es muy frío. | Mon sud est très froid.
+
+@business,money_shopping dialogue 2 calm receipt,coffee
+"Can I have the {bill=cuenta=addition}, please?" / "Of <course=claro (of course)=bien sûr (of course)>. Together or [separate=por separado=séparément]?" / "My colleague <pays=paga=paie>. He does not know it [yet=todavía=encore]."
+G —¿Me trae la cuenta, por favor? / —Claro. ¿Junto o por separado? / —Paga mi colega. Todavía no lo sabe. | « L'addition, s'il vous plaît. » / « Bien sûr. Ensemble ou séparément ? » / « C'est mon collègue qui paie. Il ne le sait pas encore. »
+R The coffee was very good. | El café estaba muy bueno. | Le café était très bon.
+
+@business,technology dialogue 3 funny computer,meeting
+"We cannot {hear=oír=entendre} you. You are on [mute=silencio=muet]." / "I said: this <meeting=reunión=réunion> could have been an [email=correo=e-mail]."
+G —No te oímos. Estás en silencio. / —Decía que esta reunión podría haber sido un correo. | « On ne t'entend pas. Ton micro est coupé. » / « Je disais : cette réunion aurait pu être un e-mail. »
+R Let us finish at ten. | Terminemos a las diez. | Finissons à dix heures.
+
+@business,time_calendar email 4 calm clock,calendar
+I am <writing=escribo=écris> to {confirm=confirmar=confirmer} our appointment on [Thursday=jueves=jeudi] at half past two. Our new <address=dirección=adresse> is below; the [lift=ascensor=ascenseur] is working again.
+G Le escribo para confirmar nuestra cita del jueves a las dos y media. Abajo encontrará la nueva dirección; el ascensor ya funciona. | Je vous écris pour confirmer notre rendez-vous de jeudi à quatorze heures trente. Notre nouvelle adresse est ci-dessous ; l'ascenseur remarche.
+R We look at the plans together. | Miramos los planos juntos. | On regarde les plans ensemble.
+K appointment | cita | rendez-vous
+
+@biology,colors_shapes fact 2 calm leaf,autumn
+In <autumn=otoño=automne> the {green=verde=vert} leaves the leaves. The yellow was <there=ahí=là> all [summer=verano=été], only nobody <saw=vio=voyait> it.
+G En otoño el verde se va de las hojas. El amarillo estuvo ahí todo el verano, solo que nadie lo veía. | En automne, le vert quitte les feuilles. Le jaune était là tout l'été, seulement personne ne le voyait.
+R Then the tree sleeps. | Después el árbol duerme. | Ensuite, l'arbre dort.
+K leaves | hojas (y también: se va) | feuilles (et aussi : s'en va)
+C US Forest Service, "Why Leaves Change Color"
+!pun The word leaves is there twice: to leave is to go away, and leaves grow on trees. | «Leaves» está dos veces: «to leave» es irse y «leaves» son las hojas. | « Leaves » y est deux fois : « to leave », c'est partir, et « leaves », ce sont les feuilles.
+~ leaves | goes away | se va | s'en va
+~ leaves | the green parts of a tree | hojas | feuilles
+
+@biology,technology fact 4 excited plant,seed
+<Velcro=el velcro=le velcro> was copied from a [plant=planta=plante]: an engineer looked at the little hooks that stuck to his {dog=perro=chien} after a <walk=paseo=promenade> in the [mountains=montañas=montagnes].
+G El velcro se copió de una planta: un ingeniero miró los ganchitos que se le pegaban al perro después de pasear por la montaña. | Le velcro a été copié sur une plante : un ingénieur a regardé les petits crochets collés à son chien après une promenade en montagne.
+R Nature had the idea first. | La naturaleza tuvo la idea primero. | La nature a eu l'idée la première.
+K hooks | ganchos | crochets
+C Encyclopaedia Britannica, "Velcro" (George de Mestral)
+
+@biology,people_family saying 4 warm family,mirror
+<Nobody=nadie=personne> taught me to laugh like my [grandfather=abuelo=grand-père]. I never met him; it must be in the {genes=genes=gènes}, next to the <big=grandes=grandes> ears.
+G Nadie me enseñó a reír como mi abuelo. Nunca lo conocí; debe de estar en los genes, al lado de las orejas grandes. | Personne ne m'a appris à rire comme mon grand-père. Je ne l'ai jamais connu ; ce doit être dans les gènes, à côté des grandes oreilles.
+R We also share a nose. | También compartimos la nariz. | On a aussi le même nez.
+
+@weather,time_calendar riddle 2 calm calendar,rain
+I am a [month=mes=mois]. My showers bring <May=mayo=mai> flowers. On my first day, do not <believe=creas=crois> [anyone=a nadie=personne]. I am {April=abril=avril}.
+G Soy un mes. Mis lluvias traen las flores de mayo. En mi primer día, no creas a nadie. Soy abril. | Je suis un mois. Mes averses apportent les fleurs de mai. Mon premier jour, ne crois personne. Je suis avril.
+R There is a fish on your back. | Llevas un pez en la espalda. | Tu as un poisson dans le dos.
+K showers | chubascos | averses
+!usage On the first of April people play tricks: April Fools' Day. | El uno de abril se gastan bromas, como el 28 de diciembre en España. | Le premier avril, on fait des farces : le poisson d'avril.
+
+@weather,animals saying 3 funny cat,umbrella
+The <forecast=pronóstico=météo> says [sun=sol=soleil]. The {cat=gato=chat} has looked out of the door, turned around and gone back to <bed=la cama=au lit>. I trust her.
+G El pronóstico dice sol. La gata miró por la puerta, dio media vuelta y volvió a la cama. Yo me fío de ella. | La météo annonce du soleil. La chatte a regardé dehors, a fait demi-tour et est retournée au lit. Je lui fais confiance.
+R Take the big umbrella. | Llévate el paraguas grande. | Prends le grand parapluie.
+K trust | me fío de | fais confiance à
+
+@nature,animals fact 1 calm bird,nest
+In spring the birds build a {nest=nido=nid}. Soon there are <small=pequeños=petits> blue [eggs=huevos=œufs] in it.
+G En primavera los pájaros hacen un nido. Pronto hay dentro huevecitos azules. | Au printemps, les oiseaux font un nid. Bientôt, il y a dedans de petits œufs bleus.
+R Be very quiet here. | Aquí, mucho silencio. | Ici, pas de bruit.
+K spring | primavera | printemps
+C RSPB, "Blackbird" and "Starling"
+
+@travel_places,food saying 3 warm suitcase,cheese
+I <travel=viajo=voyage> light: one [shirt=camisa=chemise], one book, and an empty {suitcase=maleta=valise} for the <cheese=queso=fromage> on the way home.
+G Viajo ligero: una camisa, un libro y una maleta vacía para el queso de la vuelta. | Je voyage léger : une chemise, un livre et une valise vide pour le fromage du retour.
+R The whole train can smell it. | Todo el tren lo huele. | Tout le train le sent.
+K empty | vacía | vide
+
+@home,feelings sign 3 warm door,home
+<Come in=pase=entrez>. The {floor=suelo=sol} is not clean, but the [coffee=café=café] is hot and the <dog=perro=chien> has been waiting for you all [morning=mañana=matin].
+G Pasa. El suelo no está limpio, pero el café está caliente y el perro lleva toda la mañana esperándote. | Entre. Le sol n'est pas propre, mais le café est chaud et le chien t'attend depuis ce matin.
+R Keep your shoes on. | Déjate los zapatos puestos. | Garde tes chaussures.
