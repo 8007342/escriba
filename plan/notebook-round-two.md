@@ -178,3 +178,5 @@ beside `legible`; reading fills it, scribble-flow uses it.
     stays on the device. The web app could take part later through CloudKit JS
     (sign in with Apple, plan/apple-sign-in.md); Android cannot. Design: branch
     work/progress-sync, openspec/changes/progress-sync.
+
+Requests 37 and on: `plan/notebook-round-four.md`.
