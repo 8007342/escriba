@@ -90,7 +90,11 @@ void main() {
       final before = run(known, track, average, before: true, sessions: 30), after = run(known, track, average, sessions: 30);
       expect(after.map((v) => v.reviews.reduce(math.max)).reduce(math.max), lessThan(cardsPerSession), reason: track);
       expect(avg(after.map((v) => v.wordsKept)), greaterThan(avg(before.map((v) => v.wordsKept)) * 0.95), reason: track);
-      expect(avg(after.map((v) => v.lettersKept)), greaterThan(avg(before.map((v) => v.lettersKept)) * 0.93), reason: track);
+      // A Korean block has no cards of its own any more, so it counts as its
+      // letters let the learner write it.
+      for (final f in <double Function(Variety)>[(v) => v.plainKept, (v) => v.writable]) {
+        expect(avg(after.map(f)), greaterThan(avg(before.map(f)) * 0.95), reason: track);
+      }
     }
   });
 
