@@ -32,7 +32,8 @@ enum PracticeLeaf {
   /// Reached by its own large label.
   scribble('scribbles', NotebookPalette.lime, 'scribbles'),
   pen('Pen & ink', NotebookPalette.orange, 'ink: the pen and its colour', 'ink'),
-  hand('My hand', NotebookPalette.purple, 'hand: left hand, finger, size, checking and going on', 'hand'),
+  hand('My hand', NotebookPalette.purple, 'hand: left hand, finger, and the size of the box', 'hand'),
+  pace('Pace', NotebookPalette.mint, 'pace: checking and going on, by itself or not, and how soon', 'pace'),
   voice('Voice', NotebookPalette.pink, 'voice: what is read aloud', 'voice'),
   eye('Help', NotebookPalette.blue, 'help: hints and notes on my writing', 'help'),
   ideas('What I practise', NotebookPalette.lime, 'topics: languages, and what Scribbles are about', 'topics');
@@ -43,7 +44,7 @@ enum PracticeLeaf {
   static const tagged = [start, overview, now];
 
   /// The settings pages, in the order of their tabs.
-  static const settings = [pen, hand, voice, eye, ideas];
+  static const settings = [pen, hand, pace, voice, eye, ideas];
 
   bool get isSettings => settings.contains(this);
 

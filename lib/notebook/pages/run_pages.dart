@@ -68,7 +68,7 @@ class _RunStartPageState extends State<RunStartPage> {
               key: const Key('run-check'),
             ),
           ),
-          WayRow(key: const Key('run-to-hand'), icon: DrawnIcon.hand, text: 'change it', onTap: () => widget.onLeaf?.call(PracticeLeaf.hand)),
+          WayRow(key: const Key('run-to-pace'), icon: DrawnIcon.rabbit, text: 'change it', onTap: () => widget.onLeaf?.call(PracticeLeaf.pace)),
           for (final e in vm.focus.closed.entries)
             if (vm.focus.offersModes) PencilLine('${e.key.name}: ${e.value}', key: Key('run-closed-${e.key.name}')),
           const Heading('Where you started', highlight: NotebookPalette.yellow),

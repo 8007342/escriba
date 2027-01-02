@@ -56,6 +56,7 @@ class TopTab {
   DrawnIcon? get icon => switch (leaf) {
     PracticeLeaf.pen => DrawnIcon.pen,
     PracticeLeaf.hand => DrawnIcon.hand,
+    PracticeLeaf.pace => DrawnIcon.rabbit,
     PracticeLeaf.voice => DrawnIcon.mouth,
     PracticeLeaf.eye => DrawnIcon.eye,
     PracticeLeaf.ideas => DrawnIcon.book,
@@ -85,9 +86,9 @@ class TopTab {
   }
 }
 
-/// Whether the settings pages share one tab: ten tabs a fingertip wide have
-/// no room on a phone held upright.
-bool settingsShareOneTab(NotebookLayout layout) => !layout.landscape && layout.pages.first.width < 530;
+/// Whether the settings pages share one tab: eleven tabs a fingertip wide
+/// have no room on a phone or in a small window.
+bool settingsShareOneTab(NotebookLayout layout) => layout.pages.first.width < (layout.landscape ? 410 : 600);
 
 /// The tabs of the top edge, from left to right: the Scribbles label, the
 /// settings pages, the practice [modes]. [scribbles]: a language learned has
@@ -108,8 +109,8 @@ List<TopTab> topTabs(
     // The coils of the spine need their room.
     final width = first.width - 34;
     gap = width < 480 ? 6 : 10;
-    label = math.min((width * 0.36).clamp(76.0, 196.0), width - 5 * (44 + gap));
-    icon = ((width - label - gap * 5) / 5).clamp(44.0, 60.0);
+    label = math.min((width * 0.36).clamp(76.0, 196.0), width - settings.length * (44 + gap));
+    icon = ((width - label - gap * settings.length) / settings.length).clamp(44.0, 60.0);
     mode = math.min((last.width - 40 - gap * 3) / 4, 92);
   } else {
     final width = first.width - 8;

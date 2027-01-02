@@ -23,6 +23,7 @@ import 'scribbles_from.dart';
 /// The drawing of a settings page.
 DrawnIcon iconOf(PracticeLeaf leaf) => switch (leaf) {
   PracticeLeaf.hand => DrawnIcon.hand,
+  PracticeLeaf.pace => DrawnIcon.rabbit,
   PracticeLeaf.voice => DrawnIcon.mouth,
   PracticeLeaf.eye => DrawnIcon.eye,
   PracticeLeaf.ideas => DrawnIcon.book,
@@ -30,7 +31,7 @@ DrawnIcon iconOf(PracticeLeaf leaf) => switch (leaf) {
 };
 
 /// One of the settings pages behind the drawn tabs (`r2-tabs` D6, grouped as
-/// in `r4-journeys` D3): ink, hand, voice, help, and what is practised. In
+/// in `r4-journeys` D3): ink, hand, pace, voice, help, and what is practised. In
 /// landscape its second half is on the right page.
 class QuickPage extends StatefulWidget {
   const QuickPage({
@@ -77,8 +78,10 @@ class _QuickPageState extends State<QuickPage> {
         final m = RulesScope.of(context);
         final single = widget.side == PageSide.single;
         final all = rulesIn(c.maxHeight, m);
-        final tabbed = single && widget.tabs.isNotEmpty;
-        final (first, second) = _halves(m, tabbed: tabbed);
+        final tabbed = widget.tabs.isNotEmpty && widget.side != PageSide.right;
+        // A phone, or large text in a small window: few words.
+        final narrow = single && (c.maxWidth < 420 || tabbed && all < 16);
+        final (first, second) = _halves(m, tabbed: narrow);
         final head = [
           _Head(leaf: widget.leaf, onBack: widget.onBack, drawing: !tabbed),
           if (tabbed) _Tabs(tabs: widget.tabs, open: widget.leaf, onLeaf: widget.onLeaf),
@@ -96,9 +99,9 @@ class _QuickPageState extends State<QuickPage> {
         final used = count(), free = all - used;
         final last = widget.side != PageSide.left;
         if (widget.leaf == PracticeLeaf.ideas) {
-          return RuledPage(key: key, children: [...rows, if (last && (vm.scribbles?.offered ?? false)) _Topics(vm.scribbles, rules: free, noted: tabbed)]);
+          return RuledPage(key: key, children: [...rows, if (last && (vm.scribbles?.offered ?? false)) _Topics(vm.scribbles, rules: free, noted: narrow)]);
         }
-        if (widget.leaf == PracticeLeaf.pen) return last ? _paper(c, m, rows, used, free, key) : RuledPage(key: key, children: rows);
+        if (widget.leaf == PracticeLeaf.pen) return last && free >= 3 ? _paper(c, m, rows, used, free, key) : RuledPage(key: key, children: rows);
         // The example where there is room beside what it shows.
         final here = single || widget.side == (widget.leaf == PracticeLeaf.eye ? PageSide.left : PageSide.right);
         if (!here || free < 3) return RuledPage(key: key, children: rows);
@@ -124,7 +127,7 @@ class _QuickPageState extends State<QuickPage> {
 
   /// [rows], and below them paper to try the pen on.
   Widget _paper(BoxConstraints c, RuleMetrics m, List<Widget> rows, int used, int free, Key? key) {
-    final lines = (free - 1).clamp(3, 14);
+    final lines = (free - 1).clamp(2, 14);
     final box = Rect.fromLTRB(
       m.marginX - 2 + m.lineSpacing * 0.35,
       (used + 0.6) * m.lineSpacing,
@@ -155,7 +158,6 @@ class _QuickPageState extends State<QuickPage> {
     final q = vm.quickSettings, pen = q.pen;
     switch (widget.leaf) {
       case PracticeLeaf.hand:
-        final c = vm.scribbles;
         return (
           [
             _ticks([
@@ -170,7 +172,14 @@ class _QuickPageState extends State<QuickPage> {
               keyPrefix: 'quick-writing-size',
               onSelected: vm.setWritingSize,
             ),
-            const Heading('When I stop writing', highlight: NotebookPalette.purple),
+          ],
+          const [],
+        );
+      case PracticeLeaf.pace:
+        final c = vm.scribbles;
+        return (
+          [
+            const Heading('When I stop writing', highlight: NotebookPalette.mint),
             TickRow(id: 'quick-auto-check', label: 'check it by itself', value: q.autoCheck, onChanged: vm.setAutoCheck),
             PickRow<CheckPaceOption>(
               label: 'after a wait:',
@@ -183,7 +192,7 @@ class _QuickPageState extends State<QuickPage> {
             ),
           ],
           [
-            if (!tabbed) const Heading('When it is right', highlight: NotebookPalette.lime),
+            const Heading('When it is right', highlight: NotebookPalette.lime),
             PickRow<bool>(
               label: 'next card:',
               values: const [false, true],
@@ -521,19 +530,19 @@ class _Tabs extends StatelessWidget implements RuledRow {
                         foregroundPainter: t != open
                             ? null
                             : SketchPainter(
-                                build: (s) => Hand.of(t.name).loop(Rect.fromCenter(center: s.center(Offset.zero), width: 42, height: 50)),
+                                build: (s) => Hand.of(t.name).loop(Rect.fromCenter(center: s.center(Offset.zero), width: 33, height: 50)),
                                 color: NotebookPalette.ink,
                                 width: 1.8,
                                 repaintKey: t,
                               ),
                         child: SizedBox(
-                          width: 46,
+                          width: 42,
                           height: 54,
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               DrawnIconView(iconOf(t), size: 27),
-                              Text(t.short, maxLines: 1, softWrap: false, style: HandStyles.title(m).copyWith(fontSize: 17, height: 0.95)),
+                              FittedBox(child: Text(t.short, maxLines: 1, softWrap: false, style: HandStyles.title(m).copyWith(fontSize: 15, height: 1))),
                             ],
                           ),
                         ),

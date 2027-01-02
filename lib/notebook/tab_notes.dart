@@ -18,14 +18,8 @@ abstract final class KnownMenus {
 
   /// The settings of each page. Whoever changed one has been there.
   static const _of = {
-    PracticeLeaf.hand: [
-      SettingKeys.touchWriting,
-      SettingKeys.writingSize,
-      SettingKeys.autoCheck,
-      SettingKeys.checkPace,
-      SettingKeys.autoAdvance,
-      ScribbleKeys.next,
-    ],
+    PracticeLeaf.hand: [SettingKeys.touchWriting, SettingKeys.writingSize],
+    PracticeLeaf.pace: [SettingKeys.autoCheck, SettingKeys.checkPace, SettingKeys.autoAdvance, ScribbleKeys.next],
     PracticeLeaf.voice: [SettingKeys.ttsMuted, SettingKeys.autoSpeakWords, SettingKeys.letterAudioMode, SettingKeys.speechRate],
     PracticeLeaf.eye: [
       HintPrefs.speedKey,
@@ -182,7 +176,7 @@ class TabNotesState extends State<TabNotes> {
     final card = vm.card, fb = vm.feedback;
     final verdict = fb != null, changed = !identical(card, _card);
     if (tell && changed && _right && _byItself && ++_turns >= 2) {
-      _tell(PracticeLeaf.hand, 'it turns by itself. or not: here');
+      _tell(PracticeLeaf.pace, 'it turns by itself. or not: here');
     }
     if (tell && verdict && !_verdict) _checked(right: fb.legible, word: card?.isWord ?? false);
     _card = card;
@@ -199,7 +193,7 @@ class TabNotesState extends State<TabNotes> {
       _checked(right: phase == ScribblePhase.right, word: false);
     }
     if (tell && _phase == ScribblePhase.right && !identical(sentence, _sentence) && _byItself && ++_turns >= 2) {
-      _tell(PracticeLeaf.hand, 'it turns by itself. or not: here');
+      _tell(PracticeLeaf.pace, 'it turns by itself. or not: here');
     }
     _phase = phase;
     _sentence = sentence;
@@ -209,7 +203,7 @@ class TabNotesState extends State<TabNotes> {
     final due = _due;
     _due = null;
     if (!right && _byItself && due != null && !_now.isBefore(due)) {
-      _tell(PracticeLeaf.hand, 'checked too soon? the wait is here');
+      _tell(PracticeLeaf.pace, 'checked too soon? the wait is here');
     }
     final q = vm.quickSettings;
     if (right && word && q.autoSpeakWords && !q.ttsMuted && ++_words >= 2) {

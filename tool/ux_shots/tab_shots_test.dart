@@ -60,7 +60,7 @@ void main() {
 
   const all = String.fromEnvironment('ALL');
   if (all.isNotEmpty) {
-    for (final (n, size) in [('land', ipad), ('port', portrait), ('small', small), ('phone', phone)]) {
+    for (final (n, size) in [('land', ipad), ('port', portrait), ('small', small), ('phone', phone), ('mini', Size(744, 1133)), ('miniland', Size(1024, 768)), ('phoneland', Size(844, 390))]) {
       // A note that comes once, and the ink while none is picked.
       testWidgets('$n note', (t) async {
         final s = await testServices(grader: FakeGrader(legible: false), profile: calibratedProfile(targets: ['latn-es', 'cyrl', 'arab']));
@@ -100,10 +100,10 @@ void main() {
   }
   for (final (n, size, leaves, left) in [
     ('landscape', ipad, PracticeLeaf.settings, false),
-    ('portrait', portrait, [PracticeLeaf.pen, PracticeLeaf.ideas], false),
-    ('phone', phone, [PracticeLeaf.pen, PracticeLeaf.eye, PracticeLeaf.ideas], false),
+    ('portrait', portrait, [PracticeLeaf.pen, PracticeLeaf.pace, PracticeLeaf.ideas], false),
+    ('phone', phone, [PracticeLeaf.pen, PracticeLeaf.pace, PracticeLeaf.eye, PracticeLeaf.ideas], false),
     ('small', small, [PracticeLeaf.voice], false),
-    ('landscape-left', ipad, [PracticeLeaf.hand], true),
+    ('landscape-left', ipad, [PracticeLeaf.hand, PracticeLeaf.pace], true),
     ('portrait-left', portrait, [PracticeLeaf.hand, PracticeLeaf.scribble], true),
   ]) {
     testWidgets(n, (t) => shots(t, size, n, leaves.map(at).toList(), (p) => '../../docs/ux/tab-$n-${p.leaf.name}.png', left: left));
