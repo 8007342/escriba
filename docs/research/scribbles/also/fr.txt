@@ -29,7 +29,7 @@ travel_places.18 ronronne = chante, murmure, chantonne
 work.1 café = thé, jus
 work.7 pansement = sparadrap
 school_science.1 livre = roman, bouquin
-school_science.2 gomme = colle
+school_science.2 gomme
 school_science.6 avion = bateau, chapeau
 school_science.8 notes = fiches, papiers
 feelings.1 heureux = content, contente, joyeux ~ heureuse
@@ -155,7 +155,7 @@ time_calendar.4d dentiste = piano, judo, danse
 travel_places.1b Passeport = Serviette, Pyjama, Billets
 travel_places.3b gare = mairie, poste, plage, mer
 travel_places.3c gauche = droite
-travel_places.6c samedi = dimanche
+travel_places.6c samedi
 travel_places.8b glaces = crêpes, moules, gaufres
 travel_places.8c papa = maman, tonton
 travel_places.9 réveil = pull
@@ -231,7 +231,7 @@ biology.9c petits = bébés
 biology.10c courte = brève
 countries.2b dessiner = peindre, retenir, colorier
 countries.8b volcans = geysers
-countries.11b route = ville
+countries.11b route
 countries.15b tramway ~ tram
 countries.15c colline = rue, côte
 business.1b lundi = mardi, jeudi, demain, vendredi

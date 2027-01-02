@@ -396,7 +396,7 @@ business.19b 영업
 business.19c 오후 = 저녁
 technology.1b 휴대폰 = 노트북, 전화기 ~ 핸드폰, 휴대 전화
 technology.1c 지금 = 현재, 겨우
-technology.2c 직원 = 주인, 사장님
+technology.2c 직원 = 주인
 technology.9b 휴대폰 = 내비게이션 ~ 핸드폰, 휴대 전화
 technology.9c 신호 = 전파
 money_shopping.2b 모자 = 신발, 옷, 가방

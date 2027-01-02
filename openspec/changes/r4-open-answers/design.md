@@ -12,8 +12,9 @@ The gap's id without its language (a further gap of a sentence has its own, `foo
 
 ## D2 The tools, `tool/scribbles/also/`
 
+- `propose.lua --listed` has the model judge the words already listed and prints those it refuses, to be read again.
 - `propose.lua` asks the local models for candidates and judges them, for gaps not looked at yet or whose word has changed. It prints a list to be read, never the writer's file. Answers are kept, so it goes on where it was.
-- `build.lua` checks the writer's file and ships it. It fails when an id is gone, the missing word has changed, the sentence is a saying, proverb, tongue twister, pun, joke or verse, an alternate stands in the sentence or is one of the words or meanings shown before the answer, has a letter no sentence has, or differs from the asked word by one letter only.
+- `build.lua` checks the writer's file and ships it. It fails when an id is gone, the missing word has changed, the sentence is a saying, proverb, tongue twister, pun, joke or verse, an alternate stands in the sentence or is one of the words or meanings shown before the answer, has a letter no sentence has, does not go with the article, elision or particle beside the gap, or differs from the asked word by one letter only.
 - `trial.lua` and `candidates_test.dart` are the measurements of the research.
 
 ## D3 The shipped file

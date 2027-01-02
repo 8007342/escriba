@@ -1,0 +1,234 @@
+# Open answers: more than one right word
+
+2027-01-02, for requests 61 and 62 of `plan/notebook-round-four.md`. A Scribble asks for one missing word. Often another
+word is just as right. This note says how well models on our own computer judge that, what shipped, what every further
+word costs the handwriting reader, and what a model on the learner's own device could add.
+
+**In short**
+
+- Shipped: lists. Every gap whose sentence allows it has up to five other words, read one by one by me. No model runs in the app.
+- No model we have is accurate enough to accept or refuse a word alone. The best way (14B, rules and examples) takes one
+  wrong word in four as right, and refuses one right word in fourteen.
+- The same model is good at **ranking**: in 94 of 100 pairs it puts the word that fits above the one that does not. That
+  is enough to propose words to a person, and for "that could fit", never for "wrong".
+- A model small enough for a browser tab (0.5B) says yes to nearly everything. Asked for the likelihood of the sentence
+  instead, it ranks 74 of 100 pairs rightly. Too weak.
+- One next step: try one small fill-in-the-blank model (mmBERT-small, 143 MB, MIT) on our test set, on this computer.
+
+Markers: **[opened]** I read the source; **[search]** seen in search results only, not relied on.
+
+## 1. How well models judge
+
+### The test
+
+Five languages (en, es, fr, ar, ko), made by hand: `tool/scribbles/also/trial/<lang>.txt`. Each gap has words of seven kinds:
+
+| Sign | Kind | Should be |
+|---|---|---|
+| `=` | means the same | accepted |
+| `+` | another meaning, still a good sentence | accepted |
+| `~` | near in meaning, but not what one says there | refused |
+| `-` | opposite, or against the rest of the text | refused |
+| `g` | wrong gender, number or article | refused |
+| `x` | wrong form or kind of word | refused |
+| `0` | nonsense | refused |
+
+1,033 answers. Every second gap was kept apart: limits were set on the first half, and the table shows only the other
+half (122 words that fit, 394 that do not). Made by one person, so a few points up or down mean nothing; Arabic (12 that
+fit) and Korean (14) are thin.
+
+The ways of asking: **plain**: does it fit as well? **same**: do both sentences mean the same? **rules**: the rules of a
+kind teacher. **shots**: those rules and nine examples. **split**: grammar and sense asked apart, the lower counts.
+**think**: one sentence about each first (only 18 gaps of en, es, fr). **weigh**: nothing is asked, the likelihood
+of the finished sentence is compared with that of the original (en). **words**, **texts**: how alike an embedding finds
+the two words, or the two sentences.
+
+### Results
+
+"At one half": yes is likelier than no. "Strict": the limit that let through at most 2% on the first half. "Order": how
+often a word that fits ranks above one that does not, in the same gap; 50% is chance.
+
+| Way | Wrong accepts | Wrong refusals | Strict: wrong accepts | Strict: wrong refusals | Order |
+|---|---|---|---|---|---|
+| 14B plain | 0% | 83% | 3% | 56% | 76% |
+| 14B same | 2% | 59% | 2% | 59% | 78% |
+| 14B rules | 27% | 12% | 2% | 69% | 92% |
+| **14B shots** | **26%** | **7%** | 2% | 65% | **94%** |
+| 14B split | 0% | 97% | 4% | 86% | 89% |
+| 14B think | 24% | 10% | - | - | 83% |
+| 7B plain | 1% | 79% | 2% | 71% | 74% |
+| 7B shots | 41% | 10% | 1% | 82% | 87% |
+| **7B split** | **18%** | **20%** | 4% | 63% | **94%** |
+| 3B plain | 1% | 96% | 4% | 75% | 75% |
+| 3B shots | 51% | 10% | 2% | 94% | 78% |
+| 3B split | 10% | 53% | 2% | 89% | 93% |
+| 3B weigh (en) | - | - | 6% | 93% | 80% |
+| 0.5B plain | 100% | 0% | 2% | 94% | 56% |
+| 0.5B shots | 91% | 1% | 3% | 93% | 67% |
+| 0.5B weigh (en) | - | - | 1% | 100% | 74% |
+| bge-m3, words / texts | - | - | 1% / 5% | 98% / 100% | 51% / 58% |
+| qwen3-embedding 4B, words / texts | - | - | 1% / 3% | 100% / 100% | 53% / 62% |
+| 14B and 7B shots, both yes | 20% | 15% | 0% | 87% | |
+| 14B shots and split, both yes | 0% | 97% | 0% | 98% | |
+
+Models: qwen2.5 (14B, 7B, 3B, 0.5B) in Ollama. "Weigh" is a rough measure, as Ollama cuts the forced text into
+pieces a little differently.
+
+By language, 14B shots (wrong accepts / wrong refusals / order): en 23 / 7 / 97, es 24 / 3 / 97, fr 25 / 6 / 95,
+ar 38 / 17 / 81, ko 24 / 14 / 88.
+
+By kind, how many were judged rightly at one half:
+
+| Way | `=` same | `+` other, fits | `~` near | `-` opposite | `g` gender | `x` form | `0` nonsense |
+|---|---|---|---|---|---|---|---|
+| 14B plain | 36% | 1% | 99% | 100% | 99% | 100% | 100% |
+| 14B shots | 95% | 94% | 72% | 33% | 68% | 82% | 94% |
+| 7B split | 86% | 80% | 76% | 72% | 82% | 90% | 94% |
+| 3B split | 49% | 36% | 89% | 88% | 81% | 93% | 98% |
+| 0.5B shots | 98% | 98% | 4% | 14% | 5% | 7% | 17% |
+
+### What this means
+
+- **Accurate enough:** nonsense (94% and more, from 3B up with the right question), and words that mean the same when a
+  miss is harmless.
+- **Not accurate enough:** opposites and words that contradict another part of the text (33%), gender and number (68%),
+  near words nobody says there (72%). These are just what a learner must be told rightly.
+- **Combining does not help:** whenever wrong accepts come near zero, nine of ten right words are refused.
+- **Embeddings cannot do it at all.** To bge-m3 a word in the wrong gender is nearer (0.78) than one that means the same
+  (0.68), and an opposite hardly further (0.59).
+- Small models know more than they say: 3B hardly ranks by its plain answer (75%), but well by two narrow questions (93%).
+
+## 2. What shipped: lists
+
+The words are made by hand in `docs/research/scribbles/also/<lang>.txt`, checked by `tool/scribbles/also/build.lua`, and
+shipped as `assets/scribbles/<lang>.also.json`. A gap that is not listed asks for its exact word. Sayings, proverbs,
+tongue twisters, puns, jokes and verses never have other words.
+
+The build refuses a list when an id is gone, the missing word has changed, a word stands in the sentence or is shown
+before the answer, or it does not go with what stands beside the gap (a or an, l' and d', Korean particles). That last
+check found over thirty mistakes of mine. Gender and number it cannot see; those rest on the reader.
+
+As a last look the 14B model judged all 2,654 listed words. It refused 149; I read those again and took out 20, among
+them a real mistake in Arabic (a cat's sentence given to a dog). The other 129 I kept: one more reason to
+let it point, not decide.
+
+For new sentences: `propose.lua` lets the 14B model propose and rank words, a person reads them, `build.lua` ships them.
+
+## 3. What every further word costs the reader
+
+Measured with `tool/scribbles/also/candidates_test.dart`: 120 words for each language, written once tidy and once
+careless, then compared with the asked word and up to eight others. Latin ink is from real writers no limit was made
+from; Arabic and Korean are simulated hands. Times are from this computer, not from an iPad.
+
+Time until the verdict, in ms, middle / slowest 5%:
+
+| Further words | 0 | 1 | 2 | 3 | 5 | 8 |
+|---|---|---|---|---|---|---|
+| English | 22 / 50 | 47 / 93 | 70 / 140 | 91 / 189 | 137 / 280 | 205 / 410 |
+| Spanish | 28 / 78 | 56 / 167 | 88 / 250 | 119 / 310 | 181 / 449 | 274 / 672 |
+| French | 22 / 58 | 44 / 105 | 66 / 159 | 90 / 217 | 140 / 343 | 209 / 505 |
+| Arabic | 5 / 11 | 10 / 21 | 16 / 31 | 21 / 39 | 33 / 53 | 51 / 73 |
+| Korean | 12 / 51 | 28 / 86 | 45 / 107 | 62 / 132 | 95 / 188 | 143 / 285 |
+
+A quite different wrong word taken for one of them, tidy writing: English, Spanish and French 0% at any number; Arabic 0%
+up to five, 1.7% at eight; Korean 0.8% with one, 1.7% with three, 2.5% with five, 4.2% with eight. Careless writing: at
+most 0.8% in Latin letters, 2.5% in Arabic with five.
+
+The worst case is a word one letter away from a listed one. It is accepted in 1 to 4% of cases in Latin letters, 6 to 9%
+in Arabic and 12 to 22% in Korean, where one stroke makes another word. This is the reader's own limit, not one of lists.
+
+So: about 25 ms and almost no wrong accepts for each further word. Five is a good limit. The app pays it only when
+the ink is not plainly the word asked for, and the lists mostly have one to three.
+
+**For open answers this is the real wall.** The reader compares ink with words it is given; it does not read freely.
+A model can only judge a word somebody has guessed first. With hundreds of candidates a verdict would take seconds and
+wrong accepts would grow. So a model would have to propose its words *before* the learner writes.
+
+## 4. A model on the learner's device
+
+### Without a download
+
+| | Where | Languages | Needs | On iPad |
+|---|---|---|---|---|
+| Edge, Prompt API **[opened]** [1] | developer preview; Windows 10/11, macOS 13.3+, Linux from Edge 159 | en, de, es, pt, it, fr, zh, ja; not Arabic, not Korean | 20 GB free, 3 GB graphics memory | no |
+| Chrome, Prompt API **[opened]** [2][3] | experimental; desktop, from 138 | not read at the source | 22 GB free, more than 4 GB graphics memory or 16 GB of memory (third-party page) | no |
+| Apple's own model | see [apple-on-device-model.md](apple-on-device-model.md), measured on a Mac with this same test set | | | only from the native app |
+
+Edge's model is Aion Instruct, 2.3B, MIT, and its page says data never leaves the device. By section 1 a model of that
+size ranks well when asked narrow questions and must not decide alone. Chrome's own pages could not be opened from here.
+That note on Apple's model is written by the Mac session and arrives on its own branch. The test set has not changed
+its format.
+
+### With a download, in the browser
+
+- **WebGPU** is on by default in Safari 26 on iPadOS, in Chrome on desktop and Android, and in Firefox on Windows and
+  Mac **[opened]** [4].
+- **Memory is the wall, not speed.** A tab on iOS was killed at 2,048 MB; while it loads, a model takes about twice its
+  size, unless it is streamed from the tab's own storage. 0.8 GB fitted that way, 1.09 GB did not **[opened]** [5].
+  The same limit is open against ONNX Runtime Web 1.31.1, the version we ship **[opened]** [6].
+- WebKit's memory also grows from answer to answer with WebGPU (0.5 to about 5 GB over ten); a setting helps **[opened]** [7].
+- Our worker runs voices of about 63 MB on WASM, one thread. It can carry an encoder of 100 to 150 MB in the same way.
+  A chat model of 500 MB would need WebGPU, streaming and its own worker, beside the page's own memory.
+
+| Model | Download | Languages | Licence | Verdict |
+|---|---|---|---|---|
+| mmBERT-small, int8 | 143 MB | over 1,800 | MIT | fills blanks by design: **try this first** |
+| multilingual-e5-small, int8 | 118 MB | many | not seen | embedding: section 1 rules the kind out |
+| Qwen2.5 0.5B, q4f16 | 483 MB | many | Apache 2.0 | too weak (56 to 74% order) |
+| Qwen3 0.6B, q4f16 | 570 MB | over 100 | Apache 2.0 | not measured; same class |
+| Qwen2.5 1.5B, q4f16 | 1.22 GB | many | not seen | over the iPad's limit |
+| Qwen2.5 3B | larger | many | research only | licence rules it out |
+
+Sizes are from the models' pages **[opened]** [8]. Time to first answer on an iPad: nobody has measured it for us, and I
+found no source I could open. One paper gives about 42 tokens a second for the 0.5B on a Mac in Safari **[search]**.
+
+### Lists or a model?
+
+| | Lists (shipped) | Small model on the device |
+|---|---|---|
+| Size | about 15 KB for each language | 143 MB and more |
+| Time | 25 ms for each word, for the reader | the same, and the model's own time |
+| Memory | nothing to speak of | 0.3 to 2 GB while it loads |
+| Languages | those somebody has read | many, unevenly: Arabic and Korean worst |
+| Wrong answers | only mistakes of the reader of the list | one in four, for the best model of 9 GB |
+| New sentences | need a person | work at once |
+
+## 5. How open answers could work
+
+A second opinion, never a judge:
+
+1. The asked word and the list decide, as now.
+2. While the page is idle, a model ranks words of the sentence's own topic for the gap and keeps the best few. The
+   reader needs these, since it cannot read freely.
+3. If the ink is surely one of these, the page says "that could fit. the sentence had: meal". It does not
+   count as an error, nor as the word learnt.
+4. Everything else stays as it is. The model never refuses, and never says "right".
+
+It would be a switch, off until wanted, and not shown where the device cannot do it. The app works fully without it and
+offline, and the writing stays on the device: the model only ever sees the printed sentence and words from our own lists.
+
+### The one next step
+
+Run **mmBERT-small** (`onnx-community/mmBERT-small-ONNX`, int8, 143 MB, MIT) on this computer over the 1,033 answers, as
+"weigh" was. It costs one download, which needs the owner's yes, and no change to the app. Go on to a trial on
+an iPad only if it ranks at least 90 of 100 pairs rightly in en, es and fr. If it does not, stay with lists: the gain of
+a model is then smaller than its download.
+
+A word of several pieces needs several passes, and a long and a short word do not compare fairly; the trial must settle that.
+
+## Not known
+
+- Time and memory of any of this on a real iPad.
+- How the lists read to other native speakers. Arabic and Korean above all want one more reader.
+- Whether qwen2.5 stands for newer models of its size. Nothing else was on this computer, and nothing was downloaded.
+
+## Sources
+
+1. learn.microsoft.com, Edge Prompt API, updated 2026-11-23
+2. github.com/webmachinelearning/prompt-api, the explainer
+3. github.com/Ar9av/gemini-nano-chrome, a third party's notes on Chrome's needs
+4. github.com/gpuweb/gpuweb/wiki/Implementation-Status
+5. github.com/huggingface/transformers.js issue 1827 (iPhone 16 Pro Max)
+6. github.com/microsoft/onnxruntime issue 33793
+7. github.com/Silinx-ISE, pull request 1094
+8. huggingface.co, the pages of the models named
