@@ -592,3 +592,317 @@ sea.5b baby
 body_health.8b fingers = hands
 numbers_math.8b volume
 crochet_knitting.6b socks = gloves, mittens, slippers
+actions.101c laughs = giggles, claps, smiles
+actions.103 jump = hop
+actions.103b pocket = pouch
+actions.104b water = pool, sea, lake
+actions.105 shout = yell, scream, talk, speak
+actions.106b mouth ~ mouths
+actions.107 bite = chomp
+actions.107c chew = swallow
+actions.108b dark = out
+art_books.101 draw = paint, colour, sketch ~ color
+art_books.101c window = garden, doorway, kitchen, yard
+art_books.102 sleep = bed
+art_books.102b page = chapter, story, poem
+art_books.103b disappear = vanish
+art_books.104 hungry = starving, peckish
+art_books.105 end = ending
+astronomy.101b night = dusk, nightfall
+astronomy.102 count
+astronomy.102b two hundred = one hundred, three hundred, a hundred, a thousand, fifty
+astronomy.103b rust = iron
+astronomy.104b soup = dinner, lunch, sandwich, pizza, breakfast
+astronomy.105c fit = go
+astronomy.106b sea = ocean, water ~ seas, oceans
+astronomy.107b honey = fish, berries
+astronomy.107c north = sky
+astronomy.108c hello = hi, goodnight
+astronomy.110b look = stare, gaze
+biology.102 light = sunlight, sunshine, sun
+biology.102c homework = shoes, television, money, friends, music
+biology.104 ribbit = croak
+biology.104b water = pond
+biology.106 rope = tree, branch, wire, cable
+biology.108 Trees = Plants, Forests
+biology.109 colour = shape, appearance ~ color
+chemistry.101 drink = swallow, taste
+chemistry.101b soap = shampoo, bleach, detergent
+chemistry.102 eat = taste
+chemistry.103 green = greenish
+chemistry.104b smell = stink, stench
+chemistry.104c window = door
+chemistry.106b sun = sunshine, heat
+chemistry.108 mistake = accident, chance
+chemistry.108b laboratory = lab
+chemistry.108c medicine = cure, drug
+cooking.101 eggs = pancakes, pasta, pizza, soup, sandwiches
+cooking.101b Dad = Grandpa, Grandma, Mum, Daddy ~ Mom
+cooking.101c dinner = supper, tea
+cooking.102 hot
+cooking.102b Wait
+cooking.103 rice = quinoa, couscous, lentils
+cooking.103c look = peek, stir, touch
+cooking.104 dog = cat, puppy
+cooking.104b plates = dishes, pans, bowls, pots
+cooking.105 crust = outside
+cooking.106 cook = baker, chef
+cooking.108 half
+cooking.108b packet = block, pack, package
+cooking.108c small = tiny, short
+cooking.110 microwave = kitchen, fridge
+cooking.110c office = building, company, team
+crochet_knitting.101b sweater = jumper, scarf, pullover, cardigan
+crochet_knitting.102 wool = yarn
+crochet_knitting.103 sweater = jumper, scarf, pullover, cardigan
+crochet_knitting.103b dress = coat, blanket, skirt
+crochet_knitting.104 seconds = minutes
+crochet_knitting.104b cat = kitten, dog, rabbit, hamster
+crochet_knitting.104c teddy = doll, dog, brother, baby
+crochet_knitting.105c tea = coffee, cocoa, biscuits, cake
+crochet_knitting.108 crochet = knit, sew, juggle
+crochet_knitting.108b questions
+holidays.101b candles
+holidays.102 surprise = secret, present, gift
+holidays.102b barked = meowed, moved, sneezed, squeaked ~ miaowed
+holidays.103b sheet = tablecloth, bedsheet
+holidays.104b minute = second, moment
+holidays.105 price = sticker, tag, label
+holidays.105b present = gift
+holidays.105c four = two, three, five, six
+holidays.106 powder = paint
+holidays.107 pancakes
+holidays.107b run = race
+holidays.107c pan = frying pan
+holidays.108 noise = music, dancing, singing, laughter
+holidays.108c cake = food, wine, champagne, ice cream
+music.101 song = band, singer, tune, music
+music.102 guitar = drums, piano, trumpet, violin, trombone
+music.102b midnight = late, bedtime, night
+music.103b song = tune, melody
+music.105 water = tea, lemonade, juice
+music.105b voice = music, songbook
+music.106b fast = quickly, rapidly
+music.108b row = line
+music.108c wrong = strange, empty, odd, bad
+music.109 train
+music.109b violin = guitar, flute, saxophone, accordion, cello
+music.110b faster = quicker
+clothing.101b puddles = rain, mud, water
+clothing.103 pocket
+clothing.103b jeans = coat, jacket, trousers ~ pants
+clothing.103c love = care, attention, enthusiasm
+physics.101b day = bright, daytime
+physics.102 falls = lands
+physics.102b butter = buttered
+physics.103 sand = grit, gravel
+physics.103c roads = pavements ~ sidewalks
+physics.104b iron = steel, metal
+physics.104c brother = sister, uncle, cousin, boss, head
+physics.106 sure = certain
+physics.106b cheese = food, milk, yoghurt, butter, vegetables ~ yogurt
+physics.107 high = far
+physics.107b jump = leap, hop
+physics.109 ended = finished, stopped
+physics.109b began = started
+sports.102b pool = poolside
+sports.103b map = sandwich, pump, snack, phone
+sports.103c here = in England, in Ireland, in Scotland
+sports.105 finish = end, line ~ finish line, finishing line
+sports.105b waited = cheered, clapped, looked
+sports.106b seven = six, eight, noon, five
+sports.107c television = TV ~ televisions
+sports.108 called = named
+work.101 coffee = tea, snack
+work.102b bread = rolls, buns, cakes
+work.103b boss = manager, colleague, supervisor ~ coworker
+work.105 kick = hit, punch, shake, insult
+work.105b broken = jammed, stuck, down
+work.106c day = week, year
+work.107 urgent = important, serious, pressing
+work.107b Monday = Tuesday, Wednesday, Thursday, Friday, tomorrow
+world.102 taller = bigger
+world.102b tree = oak, apple tree
+world.106b Earth = world, planet, globe
+world.106c night = bed
+world.107c year
+technology.101 phone = tablet, laptop, telephone ~ mobile, cell phone
+technology.101b hot = warm
+technology.102b bed = sofa, table, couch, cupboard
+money_shopping.101 euros = dollars, pounds
+money_shopping.101b smile = song, joke, kiss, hug
+money_shopping.102b coins = money, change
+money_shopping.103 shoes = boots, trainers, sandals, slippers, heels ~ sneakers
+money_shopping.103b red = blue, green, new, black, yellow
+gardening.101 crying = weeping
+gardening.101b sad = terrible, romantic
+gardening.102 Worms = Earthworms
+gardening.102b air = oxygen
+gardening.102c spade = shovel, tools, rake, gloves, hose
+gardening.104 garden = yard, land, courtyard
+gardening.104b April = March, June, Monday
+gardening.104c street = neighbourhood, building, town, block ~ neighborhood
+numbers_math.102c answer = system
+sea.101 sea = tide, waves, water, wave
+sea.101b four = two, three, five, six
+sea.103 ships = boats, sailors, fishermen
+sea.103c dark = night, fog, storm ~ darkness
+countries.102 Mexico
+countries.102b flowers = fruit, photos, water, food, marigolds
+countries.102c gone = dead
+countries.103b blankets = chocolate, sliced bread, pyjamas, fireplaces ~ pajamas
+business.101 bill = check ~ cheque
+business.101b separate = separately
+business.102 hear = understand
+business.102c email ~ e-mail
+business.103 confirm = change, cancel, postpone, arrange, move
+business.103b Thursday = Monday, Tuesday, Wednesday, Friday
+business.103c lift = heating, doorbell, coffee machine, door ~ elevator
+biology.112b summer = spring, season
+biology.113 dog = trousers, socks, clothes, jacket
+biology.113c mountains = woods, country, fields, hills, forest
+nature.101b eggs
+home.101 floor = kitchen, house, carpet, table, sofa
+home.101b coffee = tea, soup
+home.101c morning = day, afternoon, week, evening
+actions.101 walk
+actions.101b steps
+actions.102 Push
+actions.102b pull
+actions.104 swim
+actions.105b whisper
+actions.106 Yawning
+actions.107b open
+actions.108 turn
+art_books.101b roof
+art_books.103 eraser
+art_books.103c pencil
+art_books.104b apple
+art_books.105b book
+art_books.106 green
+art_books.106b yellow
+art_books.106c puddle
+astronomy.101 moon
+astronomy.103 red
+astronomy.104 catch
+astronomy.105 Jupiter
+astronomy.105b planet
+astronomy.106 tides
+astronomy.106c wet
+astronomy.107 stars
+astronomy.108 Pluto
+astronomy.108b planet
+astronomy.109 born
+astronomy.109b light
+astronomy.110 sun
+biology.101 kid
+biology.101b goat
+biology.102b water
+biology.103 bones
+biology.103b up
+biology.104c frog
+biology.105 banana
+biology.105b ask
+biology.106b hair
+biology.106c own
+biology.108b oxygen
+biology.108c bill
+biology.109b hide
+chemistry.102b oven
+chemistry.104 open
+chemistry.105 tears
+chemistry.105b eyes
+chemistry.106 salt
+cooking.103b water
+cooking.105b oven
+cooking.105c bread
+cooking.106b two
+cooking.110b fish
+crochet_knitting.101 sheep
+crochet_knitting.102b hat
+crochet_knitting.105 two
+crochet_knitting.105b hook
+crochet_knitting.111 wash
+crochet_knitting.111b flat
+holidays.101 birthday
+holidays.103 ghost
+holidays.104 New Year
+holidays.106b India
+holidays.106c white
+holidays.108b celebrate
+music.101b radio
+music.103 bird
+music.106 low
+music.106c high
+music.108 play
+music.109c next
+music.110 hearts
+music.110c slower
+clothing.101 boots
+clothing.102 button
+clothing.102b many
+clothing.102c shirt
+clothing.102d few
+physics.101 night
+physics.103b winter
+physics.104 air
+physics.105 rainbow
+physics.105b rain
+physics.107c teddy
+physics.111 ear
+physics.111b Walls
+sports.102 run
+sports.103 raincoat
+sports.104 love
+sports.104b zero
+sports.106 pay
+sports.106c treadmill
+sports.107 black
+sports.107b twenty
+sports.108b queen
+sports.108c horse
+work.101b office
+work.102 baker
+work.103 cat
+work.104 firefighter
+work.104b helmet
+work.104c fires
+work.106 Retired
+work.106b up
+world.101 Asia
+world.101b coldest
+world.103 neighbour
+world.103b here
+world.105 laugh
+world.105b language
+world.106 teeth
+world.107 pole
+world.107b other
+technology.102 robot
+technology.103 without
+technology.104 bug
+technology.104b moth
+money_shopping.102 full
+numbers_math.101 pairs
+numbers_math.101b Four
+numbers_math.102 tens
+numbers_math.102b fingers
+numbers_math.103 two
+numbers_math.103b four
+numbers_math.103c subject
+numbers_math.104 sum
+numbers_math.104b petals
+sea.103b fires
+countries.101 Japan
+countries.101b islands
+countries.103 books
+countries.104 Argentina
+countries.104b tango
+business.101c yet
+business.102b mute
+biology.112 green
+biology.113b plant
+weather.101 April
+weather.101b month
+weather.101c anyone
+nature.101 nest
