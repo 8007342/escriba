@@ -35,6 +35,8 @@ Others: it pt ru ar he hi ko ja zh. Their errors in the set are coarser than the
 - Do not trust them for Telugu: 5 of 8 good pairs are accused. Nahuatl is weak, and Croatian, Romanian and Macedonian were not measured.
 - Embeddings are of no use here.
 
+The help words, one sentence in a request and only the wrong ones named (`gold-help.txt`): 54 of 60 found, 49 of 292 good ones accused, 2.4 s a sentence. Asked for a verdict on each word: 55 of 60 and 42 of 292, in four times the time. On the real help in English, Spanish and French 2,428 of 16,053 words were accused, and a person who read them all found none wrong.
+
 ## Words that are rude somewhere
 
 Keep out of Spanish what is harmless in one country and rude in another: coger (tomar, agarrar), concha alone (concha de mar, caracola), capullo, raja, chupar; out of French chatte and gosse. `translations_test.dart` holds the short list.
