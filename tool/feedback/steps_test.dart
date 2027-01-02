@@ -47,6 +47,7 @@ void main() {
         final renderer = ReferenceMaskRenderer(maxEntries: 500), sets = ScriptInfo.refSetsForGrading(script);
         var two = 0, named = 0, early = 0, leads = 0, leadRight = 0, still = 0, falseLead = 0;
         final wrong = <String, int>{};
+        final took = <int>[];
         for (var seed = from; seed < from + seeds; seed++) {
           for (var k = 0; k < math.min(per, items.length); k++) {
             final i = (k * math.max(1, items.length / per) + seed).floor() % items.length, it = items[i];
@@ -111,7 +112,9 @@ void main() {
                 if (first == null) continue;
                 Future<TeacherNote?> note(List<List<P2>> ink, NoteMemory m) async {
                   final a = grade(ink), c = NoteContext(text: it.glyph, script: info.gradingKey, ink: ink, memory: m, itemKey: 'x');
+                  final w = Stopwatch()..start();
                   final causes = a.legible ? const <Cause>[] : await findCauses(a, c, grade, look: Look(limit: const Duration(minutes: 1)));
+                  if (!a.legible) took.add(w.elapsedMicroseconds);
                   return chooseNote(a, c, causes: causes);
                 }
 
@@ -153,7 +156,7 @@ void main() {
             }
           }
         }
-        print('${script.padRight(8)} two faults refused $two, one named $named, the earlier rank $early; leads $leads, of what was put right $leadRight; nothing put right $still, leads $falseLead  $wrong');
+        print('${script.padRight(8)} two faults refused $two, one named $named, the earlier rank $early; leads $leads, of what was put right $leadRight; nothing put right $still, leads $falseLead; search ${[for (final p in [0.5, 0.95]) (took..sort())[((took.length - 1) * p).round()] ~/ 1000]} ms (middle, 95 of 100)  $wrong');
       }
     });
   }, timeout: const Timeout(Duration(minutes: 20)));

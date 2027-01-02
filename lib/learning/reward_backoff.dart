@@ -18,6 +18,7 @@ class RewardConfig {
     this.woahWordWeakest = 0.75,
     this.woahWordMatch = 0.94,
     this.woahWordLikeness = 0.97,
+    this.goodWordMarks = 0.15,
     this.goodWordMean = 0.80,
     this.goodWordWeakest = 0.60,
     this.goodWordMatch = 0.90,
@@ -41,6 +42,10 @@ class RewardConfig {
 
   /// Of a word: the mean and the weakest of its size, proportions and place on
   /// the line, and how well it fits the model.
+  /// [goodWordMarks]: how far a mark may be from its place, as a share of the
+  /// letter.
+  final double goodWordMarks;
+
   /// [woahWordLikeness]: of a word compared with real hands, which are all
   /// more alike.
   final double woahWordMean, woahWordWeakest, woahWordMatch, woahWordLikeness, goodWordMean, goodWordWeakest, goodWordMatch;

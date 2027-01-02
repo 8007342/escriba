@@ -89,6 +89,30 @@ void main() {
     });
   });
 
+  group('which fault, and for how long', () {
+    const ink = [[P2(0, 0), P2(0, 100)], [P2(100, 0), P2(100, 100)], [P2(50, 120), P2(52, 120)]];
+    final a = _refused();
+    NoteContext about(NoteMemory m, {bool unread = false}) => NoteContext(text: 'ب', script: 'arab', ink: ink, memory: m, itemKey: 'ب', unread: unread);
+    Cause dot(CauseId id) => Cause(id, by: .3, gain: .1, ink: [ink[2]], goal: const [[P2(50, 90), P2(52, 90)]]);
+    final narrow = Cause(CauseId.narrow, by: .4, gain: .2, ink: ink, goal: ink);
+
+    test('the earlier rank first, though the other repair helps more', () {
+      expect(chooseNote(a, about(NoteMemory()), causes: [narrow, dot(CauseId.marksLow)])!.id, NoteId.marksLow);
+    });
+
+    test('the same fault stays, in other words, and its dot, place and way are marked', () {
+      final m = NoteMemory();
+      final first = chooseNote(a, about(m), causes: [dot(CauseId.marksLow)])!;
+      expect([for (final x in first.marks) x.form], [MarkForm.ring, MarkForm.place, MarkForm.arrow]);
+      final second = chooseNote(a, about(m), causes: [dot(CauseId.marksLow)])!;
+      expect((second.id, second.again, second.lead), (NoteId.marksLow, true, null));
+    });
+
+    test('ink that was not read is said first', () {
+      expect(chooseNote(a, about(NoteMemory(), unread: true), causes: [dot(CauseId.marksLow)])!.id, NoteId.unreadInk);
+    });
+  });
+
   /// [planned]: the card the planner has chosen.
   Future<(AppServices, PracticeController, FakeGrader)> card(WidgetTester tester, {bool planned = false}) async {
     final grader = FakeGrader(legible: false, completeness: Completeness.complete)..highlight = _missing;
@@ -144,6 +168,17 @@ void main() {
     }
     expect(views, hasLength(2), reason: 'the note kept, then the new one: one change for the check');
     await wait(tester, 30);
+  });
+
+  testWidgets('a page at rest with a kept note draws no frames', (tester) async {
+    final (_, p, _) = await card(tester);
+    await write(tester, 0, 0);
+    p.submit();
+    await wait(tester, 3);
+    p.resetInk();
+    await wait(tester, 10);
+    expect(p.keptFeedback, isNotNull);
+    expect(tester.binding.hasScheduledFrame, isFalse);
   });
 
   testWidgets('"but I wrote it right!" keeps the writing here, and changes nothing else', (tester) async {

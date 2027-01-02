@@ -197,8 +197,10 @@ void main() {
     final low = dots(.5);
     shot('dots-low', 'arab', 'ت', all: low);
     shot('dots-low-left', 'arab', 'ت', all: low, left: true);
-    shot('word-dots', 'arab', 'باب', all: (i, b) => [for (final s in i) if (pathLength(s) < .2 * b.width && centroid(s).y > b.centerY) ...move([s], 0, .4 * b.height) else s]);
-    shot('accent', 'latn-es', 'é', all: (i, b) => [...i.take(i.length - 1), ...move([i.last], 0, .3 * b.height)]);
+    // The dot of one letter far too low, or too high.
+    Spoil dotOf(int k, double by) => (i, b) => [for (final (j, s) in i.indexed) if (j == k) ...move([s], 0, by * b.height) else s];
+    shot('word-dots', 'arab', 'بيانو', all: dotOf(3, .3));
+    shot('word-dots-left', 'arab', 'بيانو', all: dotOf(6, -.4), left: true);
     shot('remark', 'arab', 'ت', all: last, times: 4);
     shot('remark-left', 'arab', 'ت', all: last, times: 4, left: true);
     shot('first-met', 'arab', 'ب', none: true);

@@ -194,7 +194,9 @@ RewardLevel? levelOf(AttemptFacts f, {RewardConfig config = const RewardConfig()
 
 RewardLevel _levelOfWord(AttemptFacts f, QualityResult q, RewardConfig config) {
   final form = [for (final k in const [QualityFeature.size, QualityFeature.aspect, QualityFeature.baseline]) ?q.scores[k]];
-  if (form.isEmpty || f.assessment.confusedWith != null) return RewardLevel.pass;
+  // Dots that are read, but far from their letter, are not fine.
+  final astray = f.assessment.detail.marks.any((m) => m.off.length > config.goodWordMarks);
+  if (form.isEmpty || astray || f.assessment.confusedWith != null) return RewardLevel.pass;
   final mean = form.reduce((a, b) => a + b) / form.length, weakest = form.reduce(math.min);
   if (f.mayShine &&
       f.firstTry &&

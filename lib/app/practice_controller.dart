@@ -2228,7 +2228,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
       // Why it was refused, before it is shown, so that the sentence changes
       // once for each check. Given up when the ink changes meanwhile.
       bool stale() => !identical(c, _card) || n != _checks || _detector.phase != CheckPhase.committed && _detector.phase != CheckPhase.recorded;
-      final causes = a.legible || byEye || commit.unfinished || a.otherCase.isNotEmpty || stale()
+      final causes = a.legible || byEye || a.otherCase.isNotEmpty || stale()
           ? const <Cause>[]
           : await findCauses(
               a,
@@ -2274,7 +2274,8 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         bestBeauty: before?.bestBeauty,
         hand: written,
         // Judged against the wrong hand, it only looked unfinished.
-        unfinished: commit.unfinished && a.otherHand == null,
+        // And what is all there but out of its place only seems to lack a part.
+        unfinished: commit.unfinished && a.otherHand == null && causes.isEmpty,
         wordQuality: word == null ? null : wordQuality(a, gradingStrokes(ink), StyleProfile.forStyle(style.id, info.gradingKey), letters: word.text.runes.length),
         mayShine: _rewards.mayShine,
       );
@@ -2295,7 +2296,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         a,
         causes: causes,
         missing: commit.estimate.missing,
-        remarkOn: (n) => remarkFor(n, script: info.gradingKey, track: c.script, text: facts.text, hand: written, last: _lastRemark),
+        remarkOn: (n) => remarkFor(n, script: info.gradingKey, track: c.script, text: facts.text, hand: written, last: _cardsSinceRemark == 0 ? null : _lastRemark),
         context: NoteContext(
           text: facts.text,
           script: info.gradingKey,
