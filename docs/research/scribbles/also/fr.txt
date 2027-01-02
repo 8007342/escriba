@@ -73,7 +73,7 @@ biology.2 poussin = caneton, oisillon
 biology.3 cœur ~ coeur
 biology.5 père = mâle, papa
 countries.15 grinçant = couinant, cahotant
-countries.17 étroit = mince
+countries.17 étroit
 countries.18 invités = hôtes
 business.1 Salle = Bureau
 business.2 merci = parfait
@@ -696,7 +696,7 @@ holidays.6b couronne
 holidays.6c galette
 holidays.7 dragon
 holidays.7b rues
-holidays.7c tissu
+holidays.7c tissu = soie, papier
 holidays.8c ans
 holidays.10 bougie
 holidays.10b huitième
@@ -714,3 +714,223 @@ sea.7 coquillage
 sea.7b oreille
 sea.7c mer
 sea.8 interdite
+actions.101 partir = sortir
+actions.101b chat = chien, poisson, lapin
+actions.108 chuchote = murmure
+actions.108b étagères = rayons ~ étagère
+actions.109b pardon = son nom, conseil
+actions.110 donne = offre
+home.101 cuisine = maison, pièce
+home.101b gâteau = pain, poulet, rôti, gratin
+home.103 compté = surveillé, réservé
+home.103b frigo = réfrigérateur
+home.107 aimons = apprécions, admirons, adorons
+home.107b trompette = musique, batterie, guitare, piano, violon
+home.109 panne = réparation, révision, travaux
+home.109b café = thé, chocolat, verre, biscuit, jus
+people_family.101 recette = nom
+people_family.101b mamie = grand-mère, papi, maman, papa, mémé
+people_family.103 rond = cercle, triangle, cœur, losange, soleil
+people_family.103b carré = rectangle, triangle, losange
+people_family.105 grand-père = papi, mamie, papa, maman
+people_family.105b cage = maison, niche, nourriture
+people_family.106b blancs = gris
+people_family.108 Maman = Papa, Mamie, Papi
+people_family.108b facture = note
+clothing.102 bureau = bal, travail, théâtre, mariage
+clothing.102b costume = habit, smoking
+clothing.103b aboyé = grogné, fui, hurlé, reculé
+clothing.104 allure = élégance, classe
+clothing.104b bien
+clothing.105 chemises = vestes, robes, cravates, écharpes, ceintures
+clothing.105b jupe = robe, veste, cravate, chemise, écharpe
+clothing.108 fabrique = produit, crée
+crochet_knitting.101 tricote = fais, prépare, couds
+crochet_knitting.101b chien = python, serpent, teckel, cousin, frère
+crochet_knitting.102 chat = chaton, chien
+crochet_knitting.102b volé = pris, mangé, caché, emporté
+crochet_knitting.104 téléphone = réveil, facteur, voisin
+crochet_knitting.105 cols
+crochet_knitting.105b tante = mamie, marraine, maman, cousine, belle-mère
+crochet_knitting.107b outil = instrument
+crochet_knitting.110 modèle = patron
+crochet_knitting.110b attaché
+crochet_knitting.112 finie = terminée, trouée, complète
+crochet_knitting.112b moitié = idée
+body_health.101 Mangez = Consommez, Prenez
+body_health.102 secoué = agité, balancé, bougé, remué
+body_health.102b pas
+body_health.103 bébé = nouveau-né, nourrisson
+body_health.103b perdus = tombés, disparus, cassés
+body_health.106b docteur = médecin
+work.101 travaille = bosse
+work.101b assiste = participe
+work.103 salé = sucré, chaud, froid, cuit, épicé
+work.103b café = thé, dessert, jus, chocolat
+work.106 cantine = cafétéria, cafet
+work.106b fromage = jambon, papier, chocolat, beurre
+work.110 mordre = parler, crier, bouger, pleurer
+technology.101 Mamie = Papi, Maman, Papa, Tatie
+technology.101b oreille
+technology.102 clavier
+technology.104 wifi = réseau ~ Wi-Fi
+technology.104b chance = aubaine
+art_books.102 page = histoire, ligne
+art_books.102b chevalier = prince, héros, dragon, roi
+astronomy.101 rouge
+astronomy.103 Lune ~ lune
+astronomy.107b marée
+biology.102b seconde = minute
+biology.104 yeux = oreilles, joues, cheveux
+biology.104b voix
+biology.105b air = oxygène
+biology.107b Zéro = Aucune
+chemistry.102b touches = attrapes, piques, prends
+chemistry.103b gaz
+chemistry.104b cuivre
+chemistry.107 médicament = remède, vaccin, traitement
+chemistry.107b erreur = accident, hasard
+chemistry.109 goûter = toucher, boire, manger, lécher
+chemistry.109b sentir = regarder, respirer, renifler
+colors_shapes.101b mercredi = mardi, jeudi, hier
+colors_shapes.102 anneaux = cercles, ronds
+cooking.101b deuxième = seconde
+cooking.102 casserole = poêle, marmite, cocotte
+cooking.102b fort
+cooking.104 cuisine
+cooking.104b part = tranche
+gardening.101 escargot
+gardening.101b salade = laitue
+gardening.102 Récolte = Résultat, Bilan
+gardening.102b tomates = radis, carottes, courgettes, haricots, fraises
+holidays.101 emballer = offrir, envoyer
+holidays.101b prix
+holidays.102 respirez = patientez, attendez, dormez
+holidays.102b buvez = prenez, préparez, sirotez
+holidays.104b poudres = pigments
+holidays.105 nuit = soirée
+music.102 grave = profond
+music.102b épaisse = grosse
+music.103 violon = accordéon, piano, saxophone, violoncelle
+music.103b train = bus
+music.104 chœur = groupe ~ choeur
+music.104b accélérer
+music.105b place = chaise, banquette
+music.106 chaussures = souliers, pantoufles, chaussons
+music.106b salon = couloir, bal
+physics.102 frottement = friction
+school_science.101 cahier = crayon, stylo, livre, goûter
+school_science.101b cartable = sac, tiroir, bureau
+sports.101 cours
+sports.101b minute = seconde
+sports.104 football = foot, rugby, tennis, basket, judo
+sports.104b apporté
+time_calendar.101 Dimanche = Samedi, Vacances
+travel_places.101 bonjour = salut, merci, coucou
+travel_places.101b jour
+world.101 plage = mer, chaleur, canicule
+world.101b neige = glace, montagne
+world.104b bout = côté
+world.105 voisine = gardienne, concierge, amie
+world.105b chante = siffle
+nature.101 saute
+business.101 prix = mot, tarif
+business.101b avant-dernier = premier
+holidays.106 bouquet = cadeau, parfum, collier, gâteau
+actions.102 marcher
+actions.102b bras
+actions.103 sautes
+actions.103b tourne
+actions.105 bâiller
+actions.105b envie
+actions.107 peur
+actions.107b poche
+actions.109 Creuser
+actions.110b rend
+home.105 montes
+home.105b lit
+home.106 assis
+home.106b terre
+people_family.106 encore
+clothing.101 Parapluies
+clothing.101b gauche
+clothing.103 déguisé
+clothing.108b tienne
+crochet_knitting.103 printemps
+crochet_knitting.103b pousse
+crochet_knitting.104b sonné
+crochet_knitting.107 main
+body_health.101b jour
+body_health.104 soir
+body_health.104b bain
+body_health.106 dernière
+body_health.110 os
+body_health.110b cou
+work.102 tôt
+work.102b pleines
+work.105 cours
+work.105b côté
+work.110b dentiste
+technology.102b collègue
+technology.103 chiffres
+technology.103b zéro
+technology.107 français
+technology.107b anglais
+art_books.103 petit
+art_books.103b travaille
+art_books.106 Braille
+art_books.106b écriture
+astronomy.101b rouille
+astronomy.102 Jupiter
+astronomy.102b mille
+astronomy.103b fois
+astronomy.106 Huit
+astronomy.106b changé
+astronomy.107 tire
+biology.101 plumes
+biology.101b bas
+biology.102 couleur
+biology.103 banane
+biology.103b fraise
+biology.105 plante
+biology.106 feuille
+biology.106b jaune
+biology.107 pattes
+chemistry.102 bulle
+chemistry.103 oignon
+chemistry.104 vert
+chemistry.105 mer
+chemistry.105b soleil
+colors_shapes.101 tomate
+colors_shapes.102b rouge
+colors_shapes.104 vent
+colors_shapes.104b bleu
+cooking.101 crêpe
+cooking.103 bout
+cooking.103b sommet
+countries.101 croissant
+countries.101b Vienne
+countries.102 chaleur
+countries.102b tour
+gardening.103 racines
+gardening.103b creuse
+holidays.104 Holi
+holidays.105b compte
+music.105 Musiciens
+physics.102b merci
+physics.103 ballon
+physics.103b mouton
+physics.104 jour
+physics.104b nuit
+physics.105 mètre
+physics.105b chemin
+physics.107 aimant
+physics.107b fer
+sports.102 Tour
+sports.102b maillot
+time_calendar.101b avant
+world.103 sterne
+world.103b pomme
+world.104 déjeuner
+nature.101b verte
+holidays.106b anniversaire
