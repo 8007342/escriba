@@ -1,0 +1,352 @@
+# Made by tool/scribbles/plenty.lua from ../plenty: change it there.
+@actions.101
+= leaving | salir
+@actions.102
+= to walk | caminar
+@actions.103
+= jump | saltas
+@actions.104
+= dance | baila
+@actions.105
+= to yawn | bostezar
+@actions.106
+= climb | suben
+@actions.107
+= fear | miedo
+@actions.108
+= whispers | susurra
+@actions.109
+= dig | cavar
+@actions.110
+= gives | da
+@actions.111
+= to wait | esperar
+@actions.112 no
+= seller | vendedor
+@actions.113
+= says | dice
+@home.101
+= kitchen | cocina
+@home.102
+= ate | se comió
+@home.103
+= counted | contado
+@home.104
+= roof | tejado
+@home.105
+= climb | subes
+@home.106
+= sitting | sentados
+@home.107
+= like | nos gusta
+@home.108
+= captain | capitán
+@home.109
+= broken down (en panne) | averiado (en panne)
+@people_family.101
+= recipe | receta
+@people_family.102
+= late (en retard) | tarde (en retard)
+@people_family.103
+= circle | círculo
+@people_family.104
+= jumper | suéter
+@people_family.105
+= Grandpa | el abuelo
+@people_family.106
+= again, more | otra vez
+@people_family.107
+= steps | pasos
+@people_family.108
+= Mum | mamá
+@people_family.109
+= learns | aprende
+@people_family.110
+= organised | organizó
+@clothing.101
+= umbrellas | paraguas
+@clothing.102
+= office | oficina
+@clothing.103
+= dressed up | disfrazado
+@clothing.104
+= style | estilo
+@clothing.105
+= shirts | camisas
+@clothing.106
+= trainers | zapatillas
+@clothing.107
+= sewn on again | cosido de nuevo
+@clothing.108
+= makes | fabrica
+@clothing.109
+= coat | abrigo
+@crochet_knitting.101 no
+= knit | tejo
+@crochet_knitting.102
+= cat | gato
+@crochet_knitting.103
+= spring | primavera
+@crochet_knitting.104
+= telephone | teléfono
+@crochet_knitting.105
+= collars | cuellos
+@crochet_knitting.106
+= mistake | error
+@crochet_knitting.107
+= hand | mano
+@crochet_knitting.108
+= listens | escucha
+@crochet_knitting.109
+= noise | ruido
+@crochet_knitting.110
+= pattern | modelo
+@crochet_knitting.111
+= joy | alegría
+@crochet_knitting.112
+= finished | terminado
+@body_health.101
+= eat | coman
+@body_health.102
+= shaken | sacudido
+@body_health.103
+= baby | bebé
+@body_health.104
+= evening | noche
+@body_health.105
+= laughing | reír
+@body_health.106
+= last | última
+@body_health.107
+= eight | ocho
+@body_health.108
+= chair | silla
+@body_health.109
+= pillow | almohada
+@body_health.110
+= bones | huesos
+@work.101
+= work | trabajo
+@work.102
+= early | temprano
+@work.103
+= salty | salado
+@work.104
+= printer | impresora
+@work.105
+= in progress (en cours) | en curso
+@work.106
+= canteen | comedor
+@work.107
+= rise | aumento
+@work.108
+= work | trabajo
+@work.109
+= fish | peces
+@work.110
+= bite | morder
+@technology.101
+= Grandma | abuela
+@technology.102
+= keyboard | teclado
+@technology.103
+= digits | cifras
+@technology.104
+= Wi-Fi | wifi
+@technology.105
+= homework | deberes
+@technology.106
+= roads | carreteras
+@technology.107
+= French | franceses
+@technology.108
+= are writing | escribes
+@technology.109 no
+= mouse | ratón
+!pun Sans fil, "without a wire", is how French says wireless. The answer treats the mouse as a real one. | Sans fil, «sin hilo», es como se dice inalámbrico. La respuesta trata al ratón como a uno de verdad.
+~ sans fil | wireless; without a wire | inalámbrico; sin hilo
+@art_books.101
+= cow | vaca
+@art_books.102
+= page | página
+@art_books.103
+= small | pequeño
+!usage Une mine is the lead of a pencil and also the look on a face: avoir triste mine is to look sad. | Una mine es la mina del lápiz y también la cara que se tiene: avoir triste mine es tener mala cara.
+@art_books.104
+= library | biblioteca
+@art_books.105 no
+= key; clef (in music) | llave; clave (en música)
+!pun Une clé opens a door. In music, la clé de sol and la clé de fa are the signs at the start of a line of notes. | Una clé abre una puerta. En música, la clé de sol y la clé de fa son los signos al principio del pentagrama.
+~ clé | a key for a door | una llave
+~ clé de sol | the treble clef | la clave de sol
+@art_books.106
+= Braille | Braille
+@art_books.107
+= kiss | beso
+@astronomy.101
+= red | rojo
+@astronomy.102
+= Jupiter | Júpiter
+@astronomy.103
+= moon | Luna
+@astronomy.104
+= superb | soberbia
+@astronomy.105
+= light | luz
+@astronomy.106
+= eight | ocho
+@astronomy.107
+= pulls | tira
+@biology.101
+= feathers | plumas
+@biology.102
+= colour | color
+@biology.103
+= banana | plátano
+@biology.104
+= eyes | ojos
+@biology.105
+= plant | planta
+@biology.106
+= leaf | hoja
+@biology.107
+= legs | patas
+@biology.108
+= hedgehog | erizo
+@chemistry.101
+= chemistry | química
+@chemistry.102
+= bubble | burbuja
+@chemistry.103
+= onion | cebolla
+@chemistry.104
+= green | verde
+@chemistry.105
+= sea | mar
+@chemistry.106
+= label | etiqueta
+@chemistry.107
+= medicine | medicamento
+@chemistry.108
+= frost | helada
+@chemistry.109
+= taste | probar
+@colors_shapes.101
+= tomato | tomate
+@colors_shapes.102
+= rings | anillos
+@colors_shapes.103
+= white | blanco
+@colors_shapes.104
+= wind | viento
+@colors_shapes.105
+= voice | voz
+@cooking.101
+= pancake | crepe
+@cooking.102
+= saucepan | cacerola
+@cooking.103
+= boils | hierve
+@cooking.104
+= kitchen | cocina
+@cooking.105
+= boils | hierve
+@countries.101
+= croissant | cruasán
+@countries.102
+= heat | calor
+@countries.103
+= ninety | noventa
+!usage Quatre-vingt-dix is four times twenty plus ten. In Belgium and Switzerland people say nonante for 90. | Quatre-vingt-dix es cuatro por veinte más diez. En Bélgica y Suiza se dice nonante para 90.
+@gardening.101
+= snail | caracol
+@gardening.102
+= harvest | cosecha
+@gardening.103
+= roots | raíces
+@gardening.104
+= walnut tree | nogal
+@gardening.105
+= drawer | cajón
+@gardening.106
+= match | partido
+@holidays.101
+= wrap | envolver
+@holidays.102 no
+= breathe | respire
+@holidays.103
+= breathes | respira
+@holidays.104
+= Holi | Holi
+@holidays.105
+= night | noche
+@music.101
+= audience | público
+@music.102
+= low | grave
+@music.103
+= violin | violín
+@music.104
+= choir | coro
+@music.105
+= musicians | músicos
+@music.106
+= shoes | zapatos
+@physics.101
+= sugar | azúcar
+@physics.102
+= friction | rozamiento
+@physics.103
+= balloon | globo
+@physics.104
+= day | día
+@physics.105
+= metre | metro
+@physics.106
+= pond | estanque
+@physics.107
+= magnet | imán
+@school_science.101
+= exercise book | cuaderno
+@school_science.102
+= snows | nieva
+@sports.101
+= lesson | clase
+@sports.102
+= Tour (de France) | Tour (de Francia)
+@sports.103
+= last | último
+@sports.104
+= football | fútbol
+@time_calendar.101
+= Sunday | domingo
+@time_calendar.102
+= Friday | viernes
+@travel_places.101
+= hello | hola
+@travel_places.102
+= suitcase | maleta
+@world.101
+= beach | playa
+@world.102
+= bread | pan
+@world.103
+= tern | charrán
+@world.104
+= breakfast (petit déjeuner) | desayuno (petit déjeuner)
+@world.105
+= neighbour | vecina
+@nature.101
+= jump | salto
+@nature.102
+= summit | cumbre
+@business.101
+= price | precio
+@business.102
+= hours | horas
+@crochet_knitting.113
+= square | cuadrado
+@holidays.106
+= bunch of flowers | ramo
+@sports.105
+= flat (vélo d'appartement: exercise bike) | piso (vélo d'appartement: bicicleta estática)
