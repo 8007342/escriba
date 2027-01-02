@@ -44,7 +44,7 @@ abstract final class ScribbleConfig {
 
   /// What a letter the learner has not met costs, and a word not yet written
   /// on a card (`r4-pace` D8).
-  static const unmetLetter = 5.0, unmetWord = 4.0;
+  static const unmetLetter = 5.0, unmetWord = 8.0;
 
   /// Of letters all met a word may be this much longer.
   static const metLonger = 2;

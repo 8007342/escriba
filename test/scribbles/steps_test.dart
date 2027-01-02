@@ -31,26 +31,16 @@ void main() {
     expect(w.answer.split(' ').length, greaterThan(1));
     expect(w.task, ScribbleTask.words);
     expect(wider(_s('Sí, {}!', 'claro')), isNull);
-    expect(wider(_s('b{}sos', 'e', letter: true)), isNull);
   });
 
-  test('where a letter is missing, its whole word is asked for', () {
-    final w = wordOf(_s('Ordena tus b{}sos, ya.', 'e', letter: true))!;
-    expect((w.text, w.answer, w.isLetter, w.id, w.number, w.item), ('Ordena tus {}, ya.', 'besos', false, 'es.x.1', 1, null));
-    expect(wordOf(_s('هذا بي{}ك', 'ت', lang: 'ar', letter: true))!.answer, 'بيتك');
-    expect(wordOf(_s('おば{}ちゃんの たんじょうび', 'あ', lang: 'ja', letter: true)), isNull, reason: 'six are too long');
-    expect(wordOf(_s('の{}を まく。', 'り', lang: 'ja', letter: true))!.full, 'のりを まく。');
-    expect(wordOf(_s('の{}を まく。', 'り', lang: 'ja', letter: true))!.answer, 'のり');
+  test('no sentence asks for a letter, and a wider gap is still of its sentence', () {
     for (final lang in scribbleLangs) {
-      final shipped = loadShippedSentences(lang), all = withSteps(shipped, const ['en']);
-      expect(all.where((s) => s.isLetter), isEmpty);
-      final words = {for (final s in all) if (s.task == ScribbleTask.word) s.id: s};
-      for (final s in shipped) {
-        if (words[s.id] case final w?) expect(w.full, s.full);
+      final all = withSteps(loadShippedSentences(lang), const ['en']), byId = {for (final s in all) s.id: s};
+      expect(all.where((s) => s.isLetter), isEmpty, reason: lang);
+      for (final s in all.where((s) => s.task == ScribbleTask.words)) {
+        final one = byId[s.id.substring(0, s.id.length - 1)]!;
+        expect((s.sentence, s.full, s.translit), (one.sentence, one.full, one.translit));
       }
-      // ignore: avoid_print
-      print('$lang: ${shipped.length - words.length} of ${shipped.length} wait for their word');
-      expect(words.length, greaterThan(shipped.length * 0.85), reason: lang);
     }
   });
 

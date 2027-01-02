@@ -19,7 +19,7 @@ Research and numbers: `docs/research/pace-by-distance.md`.
   - *What it counts for*: with the model a word is recorded as copied. It never lowers or raises the estimate, and Practice still teaches its letters.
   - *The same alphabet*: no model; words of 5 to 7 letters by nearness; several words after 5 read, sentences after 10.
   - *From before*: `from: letter` reads as words. The points for single characters stay stored and unused. A sentence answered stays answered, with its id and number.
-  - *Sentences with a letter gap* become word gaps when read (`wordOf`), until the content files have them. Where the word cannot be told or is long they are left out.
+  - The word gaps themselves, with their ids, come from `r4-content`.
 - **D11 Nothing stored changes its meaning.** No state or date is rewritten, so nothing becomes due that was not.
 
 ## Numbers
