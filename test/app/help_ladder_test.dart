@@ -76,8 +76,10 @@ void main() {
       }
       m.reopened('н');
       expect(m.refusals('н'), 3);
-      check(m, counts: false);
+      check(m, named: false, counts: false);
       expect(m.refusals('н'), 3, reason: 'it only looked unfinished');
+      check(m, counts: false);
+      expect(m.refusals('н'), 4, reason: 'unfinished, and told what is missing');
       m.leave();
       expect(m.refusals('н'), 0);
       check(m);

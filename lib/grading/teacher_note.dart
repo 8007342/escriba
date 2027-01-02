@@ -375,6 +375,10 @@ class NoteMemory {
   }
 }
 
+/// Whether the note says what unfinished writing still lacks.
+bool saysMissing(NoteId? id) =>
+    const {NoteId.tapOnly, NoteId.missingPart, NoteId.dotMissing, NoteId.headlineMissing, NoteId.letterMissing}.contains(id);
+
 /// The note for [a], or null: the verdict says enough. [causes]: those that
 /// were proven (`cause.dart`).
 TeacherNote? chooseNote(Assessment a, NoteContext c, {List<Cause> causes = const []}) {
@@ -396,7 +400,7 @@ TeacherNote? chooseNote(Assessment a, NoteContext c, {List<Cause> causes = const
     note = _progress(a, c, before) ?? yellowNotes(a, c, before: before?.mild ?? const {}, mild: mild).where(_speaks).firstOrNull;
   }
   // What only looks unfinished is told so, and this note is not shown.
-  if (a.legible || c.counts) {
+  if (a.legible || c.counts || saysMissing(note?.id)) {
     c.memory?._keep(
       c.itemKey,
       a.legible

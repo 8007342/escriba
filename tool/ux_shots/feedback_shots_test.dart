@@ -168,7 +168,7 @@ void main() {
         }
         expect(tester.takeException(), isNull);
         // ignore: avoid_print
-        print('$screen $name: ${p.feedback?.hints}');
+        print('$screen $name: ${p.feedback?.hints} remark ${p.feedback?.remark?.id}');
         await expectLater(find.byType(EscribaApp), matchesGoldenFile('${extra ?? '../../docs/ux'}/note-$screen-$name.png'));
         await tester.pumpWidget(const SizedBox());
         s.dispose();
@@ -199,8 +199,8 @@ void main() {
     shot('dots-low-left', 'arab', 'ت', all: low, left: true);
     shot('word-dots', 'arab', 'باب', all: (i, b) => [for (final s in i) if (pathLength(s) < .2 * b.width && centroid(s).y > b.centerY) ...move([s], 0, .4 * b.height) else s]);
     shot('accent', 'latn-es', 'é', all: (i, b) => [...i.take(i.length - 1), ...move([i.last], 0, .3 * b.height)]);
-    shot('remark', 'arab', 'ت', all: last, times: 3);
-    shot('remark-left', 'arab', 'ت', all: last, times: 3, left: true);
+    shot('remark', 'arab', 'ت', all: last, times: 4);
+    shot('remark-left', 'arab', 'ت', all: last, times: 4, left: true);
     shot('first-met', 'arab', 'ب', none: true);
     shot('first-met-left', 'cyrl', 'д', none: true, left: true);
     shot('kept', 'cyrl', 'медведь', spoil: {3: last, 6: last}, then: (_, p) async => p.inkFor(PracticeSlot.target).undo());

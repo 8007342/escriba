@@ -719,9 +719,10 @@ class _WritingPageState extends State<_WritingPage> {
                     ? Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          ConstrainedBox(
-                            constraints: BoxConstraints(maxWidth: layout.title.width * 0.6),
-                            child: SizedBox(height: layout.title.height, child: title),
+                          SizedBox(
+                            width: math.min(layout.title.width * 0.6, FitLine.widthOf(theme.titleOf(card), HandStyles.title(m), TextDirection.ltr) + 2),
+                            height: layout.title.height,
+                            child: title,
                           ),
                           SizedBox(width: m.lineSpacing * 0.8),
                           Expanded(child: _waysOut(context)),
@@ -887,7 +888,8 @@ class _WritingPageState extends State<_WritingPage> {
         if (!card.isClaim) button('practice-know', 'I know this', vm.claimKnown),
         button('practice-not-now', 'not now', vm.notNow),
       ],
-      if (hand != null) _HandTag(hand: hand, scriptCode: t.scriptCode, direction: t.direction, onTap: vm.canSwitchHand ? vm.switchHand : null),
+      // No hand to choose while help is offered: it needs the room.
+      if (hand != null && vm.feedback?.help == null) _HandTag(hand: hand, scriptCode: t.scriptCode, direction: t.direction, onTap: vm.canSwitchHand ? vm.switchHand : null),
     ];
     if (ways.isEmpty) return const SizedBox.shrink();
     return Align(

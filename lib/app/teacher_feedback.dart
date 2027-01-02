@@ -55,13 +55,16 @@ class TeacherVerdict {
     // A woah needs no notes. One that stopped too early is told what is
     // missing where that is known, else only that.
     if (woah && note?.tone == NoteTone.yellow && note?.id != NoteId.letterCase) note = null;
-    if (unfinished && !_missing.contains(note?.id)) note = null;
     if (untidy && note?.id == NoteId.different) note = null;
     FeedbackHelp? help;
     Remark? remark;
-    if (!a.legible && !untidy && !unfinished && note != null) {
+    // Unfinished writing is no refusal before the learner asks for the check, or
+    // what it lacks is known.
+    final known = saysMissing(note?.id);
+    if (!a.legible && !untidy && note != null && (!unfinished || context.counts || known)) {
       (note, help, remark) = _ladder(note, context, remarkOn);
     }
+    if (unfinished && !known && help == null) note = remark = null;
     return TeacherVerdict._(note, context, untidy: untidy, woah: woah, unfinished: unfinished, missing: missing, help: help, remark: remark);
   }
 
@@ -79,14 +82,6 @@ class TeacherVerdict {
     if (!c.memory!.named(c.itemKey)) return (say(NoteId.cannotTell), FeedbackHelp.writeOver, null);
     return (n, row > writeOverAt ? FeedbackHelp.writeOver : null, remarkOn?.call(n));
   }
-
-  static const _missing = {
-    NoteId.tapOnly,
-    NoteId.missingPart,
-    NoteId.dotMissing,
-    NoteId.headlineMissing,
-    NoteId.letterMissing,
-  };
 
   final TeacherNote? note;
   final NoteContext context;

@@ -2290,7 +2290,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
       // Ink too far outside the box was not read: it says so by being faint.
       _target.unread = ink.length == _target.inkStrokes.length ? const {} : _target.inkStrokes.toSet().difference(ink.toSet());
       final counts = !facts.unfinished || commit.reason == CommitReason.manual;
-      _counted = a.legible || !counts ? null : facts.itemKey;
+      final refusals = _notes.refusals(facts.itemKey);
       final teacher = TeacherVerdict.of(
         a,
         causes: causes,
@@ -2314,6 +2314,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         untidy: untidy,
         unfinished: facts.unfinished,
       );
+      _counted = _notes.refusals(facts.itemKey) > refusals ? facts.itemKey : null;
       _feedback = (byEye
           ? const AttemptFeedbackView(legible: false, verdictTone: FeedbackTone.maybe, compare: true)
           : toneFeedback(

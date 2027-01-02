@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/widgets.dart';
 
 import '../../app/view_models.dart';
@@ -42,23 +44,36 @@ class _MyDisputesState extends State<MyDisputes> {
           PageRow(
             child: SizedBox(
               height: 2 * m.lineSpacing,
-              child: Row(
-                children: [
-                  SizedBox(
-                    width: 4.5 * m.lineSpacing,
-                    height: 1.8 * m.lineSpacing,
-                    child: CustomPaint(key: Key('dispute-ink-$i'), painter: _InkPainter(r)),
-                  ),
-                  SizedBox(width: m.lineSpacing * 0.4),
-                  Expanded(
-                    child: FitLine(
-                      '${r.asked}  ${r.at.toLocal().year}-${two(r.at.toLocal().month)}-${two(r.at.toLocal().day)}',
-                      direction: TextDirection.ltr,
-                      style: HandStyles.body(m),
+              child: LayoutBuilder(
+                builder: (context, c) => Row(
+                  children: [
+                    SizedBox(
+                      width: math.min(4.5 * m.lineSpacing, c.maxWidth * 0.35),
+                      height: 1.8 * m.lineSpacing,
+                      child: CustomPaint(key: Key('dispute-ink-$i'), painter: _InkPainter(r)),
                     ),
-                  ),
-                  ScribbleButton(key: Key('dispute-delete-$i'), small: true, arrow: false, label: 'delete', color: NotebookPalette.redPen, onPressed: () => widget.vm.removeDispute(r)),
-                ],
+                    SizedBox(width: m.lineSpacing * 0.4),
+                    Expanded(
+                      child: FitLine(
+                        // On a phone the day has no room.
+                        [
+                          r.asked,
+                          if (c.maxWidth > 11 * m.lineSpacing) '${r.at.toLocal().year}-${two(r.at.toLocal().month)}-${two(r.at.toLocal().day)}',
+                        ].join('  '),
+                        direction: TextDirection.ltr,
+                        style: HandStyles.body(m),
+                      ),
+                    ),
+                    ScribbleButton(
+                      key: Key('dispute-delete-$i'),
+                      small: true,
+                      arrow: false,
+                      label: 'delete',
+                      color: NotebookPalette.redPen,
+                      onPressed: () => widget.vm.removeDispute(r),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
