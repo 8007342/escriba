@@ -9,8 +9,10 @@ import '../app/section.dart';
 import '../app/services.dart' show SettingKeys;
 import '../app/view_models.dart';
 import '../learning/hint_timing.dart' show HintPrefs;
+import '../notebook_ui/drawn_icons.dart';
 import '../notebook_ui/notebook_ui.dart';
 import '../scribbles/scribble_controller.dart';
+import 'pages/quick/quick_page.dart' show iconOf;
 
 /// Which settings pages the learner knows: nothing is said about them any more.
 abstract final class KnownMenus {
@@ -49,9 +51,24 @@ abstract final class KnownMenus {
   }
 }
 
-/// A strip of paper with one line, from under a settings tab, at the moment
-/// that page would help (`r4-journeys` D5): once, never while the pen is down,
-/// and gone at the next touch.
+/// The notes, and the page each leads to.
+enum TabNote {
+  tooSoon(PracticeLeaf.pace, 'checked too soon? the wait is here'),
+  turns(PracticeLeaf.pace, 'it turns by itself. or not: here'),
+  help(PracticeLeaf.eye, 'more help, or less: here'),
+  voice(PracticeLeaf.voice, 'louder, slower, silent: here'),
+  ink(PracticeLeaf.pen, 'a new ink each time, until I pick one here'),
+  topics(PracticeLeaf.ideas, 'other topics are here');
+
+  const TabNote(this.leaf, this.text);
+
+  final PracticeLeaf leaf;
+  final String text;
+}
+
+/// A strip of paper at the foot of the page, with one line and a small copy of
+/// a settings tab, at the moment that page would help (`r4-journeys` D5):
+/// once, never while the pen is down, and gone at the next touch.
 class TabNotes extends StatefulWidget {
   const TabNotes({
     super.key,
@@ -59,15 +76,19 @@ class TabNotes extends StatefulWidget {
     required this.page,
     required this.open,
     required this.lies,
-    required this.tabs,
+    required this.room,
+    required this.depth,
+    required this.atRight,
     required this.onOpen,
   });
 
   final PracticeViewModel practice;
 
-  /// The page below the settings tabs, and the middle of each of them.
+  /// The page at whose foot they lie, in a notebook [room] wide and [depth]
+  /// high, and the corner: the one away from the hand that writes.
   final Rect page;
-  final Map<PracticeLeaf, double> tabs;
+  final double room, depth;
+  final bool atRight;
 
   /// The page of Practice that is open (null: another section), and whether
   /// it lies still.
@@ -87,7 +108,7 @@ class TabNotesState extends State<TabNotes> {
   PracticeViewModel get vm => widget.practice;
   ScribbleController? get scribbles => vm.scribbles;
 
-  (PracticeLeaf, String)? _note;
+  TabNote? _note;
   DateTime? _since, _last;
   Timer? _gone;
 
@@ -164,7 +185,7 @@ class TabNotesState extends State<TabNotes> {
   void _hint() {
     final strokes = vm.hint.strokes;
     if (strokes && !_strokes && _byItself && vm.cardShown && ++_helped >= 2) {
-      _tell(PracticeLeaf.eye, 'more help, or less: here');
+      _tell(TabNote.help);
     }
     _strokes = strokes;
   }
@@ -176,7 +197,7 @@ class TabNotesState extends State<TabNotes> {
     final card = vm.card, fb = vm.feedback;
     final verdict = fb != null, changed = !identical(card, _card);
     if (tell && changed && _right && _byItself && ++_turns >= 2) {
-      _tell(PracticeLeaf.pace, 'it turns by itself. or not: here');
+      _tell(TabNote.turns);
     }
     if (tell && verdict && !_verdict) _checked(right: fb.legible, word: card?.isWord ?? false);
     _card = card;
@@ -188,12 +209,12 @@ class TabNotesState extends State<TabNotes> {
     final phase = c.phase, sentence = c.sentence;
     if (tell && phase != _phase && phase != ScribblePhase.writing) {
       if (phase == ScribblePhase.right && ++_scribbles >= 3) {
-        _tell(PracticeLeaf.ideas, 'other topics are here');
+        _tell(TabNote.topics);
       }
       _checked(right: phase == ScribblePhase.right, word: false);
     }
     if (tell && _phase == ScribblePhase.right && !identical(sentence, _sentence) && _byItself && ++_turns >= 2) {
-      _tell(PracticeLeaf.pace, 'it turns by itself. or not: here');
+      _tell(TabNote.turns);
     }
     _phase = phase;
     _sentence = sentence;
@@ -203,25 +224,32 @@ class TabNotesState extends State<TabNotes> {
     final due = _due;
     _due = null;
     if (!right && _byItself && due != null && !_now.isBefore(due)) {
-      _tell(PracticeLeaf.pace, 'checked too soon? the wait is here');
+      _tell(TabNote.tooSoon);
     }
     final q = vm.quickSettings;
     if (right && word && q.autoSpeakWords && !q.ttsMuted && ++_words >= 2) {
-      _tell(PracticeLeaf.voice, 'louder, slower, silent: here');
+      _tell(TabNote.voice);
     }
-    if (!q.pen.picked && q.pen.lentBefore) _tell(PracticeLeaf.pen, 'a new ink each time, until I pick one here');
+    if (!q.pen.picked && q.pen.lentBefore) _tell(TabNote.ink);
   }
 
-  void _tell(PracticeLeaf leaf, String text) {
+  /// Shows [note] as it lies, whatever is known.
+  @visibleForTesting
+  void show(TabNote? note) => setState(() {
+    _since = _now;
+    _note = note;
+  });
+
+  void _tell(TabNote note) {
     final now = _now;
-    if (_note != null || _down > 0 || !mounted || !widget.lies || !widget.tabs.containsKey(leaf) || KnownMenus.has(vm, leaf)) return;
+    if (_note != null || _down > 0 || !mounted || !widget.lies || KnownMenus.has(vm, note.leaf)) return;
     if (widget.open != PracticeLeaf.now && widget.open != PracticeLeaf.scribble) return;
     if (_last != null && now.difference(_last!) < TabNotes.between) return;
     _last = _since = now;
     _gone = Timer(TabNotes.stays, _hide);
     // The exercise may say so while the page builds.
     WidgetsBinding.instance
-      ..addPostFrameCallback((_) => mounted && _gone != null ? setState(() => _note = (leaf, text)) : null)
+      ..addPostFrameCallback((_) => mounted && _gone != null ? setState(() => _note = note) : null)
       ..ensureVisualUpdate();
   }
 
@@ -232,67 +260,102 @@ class TabNotesState extends State<TabNotes> {
     final note = _note;
     if (note == null) return;
     setState(() => _note = null);
-    if (_now.difference(_since!) >= TabNotes.read) KnownMenus.add(vm, note.$1);
+    if (_now.difference(_since!) >= TabNotes.read) KnownMenus.add(vm, note.leaf);
   }
 
   @override
   Widget build(BuildContext context) {
-    final note = _note, at = note == null ? null : widget.tabs[note.$1];
-    if (note == null || at == null) return const SizedBox.shrink();
+    final note = _note;
+    if (note == null) return const SizedBox.shrink();
     final page = widget.page, l = RuleMetrics.forPage(page.size).lineSpacing;
-    // Between the page's edge and its title.
-    final height = l * 0.68;
+    // The foot of a page keeps 1.6 rules for its number: no exercise, no title
+    // and no button is ever there (`PaperPage`).
+    final height = math.min(math.max(44.0, l * 0.9), l * 1.5);
     final style = TextStyle(
       fontFamily: NotebookFonts.hand,
       fontFamilyFallback: NotebookFonts.fallback,
-      fontSize: math.max(14, l * 0.44),
-      height: 1,
+      fontSize: math.max(15, l * 0.44),
+      height: 1.1,
       color: NotebookPalette.ink,
       decoration: TextDecoration.none,
     );
-    final tp = TextPainter(text: TextSpan(text: note.$2, style: style), textDirection: TextDirection.ltr, maxLines: 1)..layout();
-    // The arrow stands at one end, under its tab; the line goes where there is
-    // more room, and is written smaller where that is too little.
-    final arrow = height * 1.1, end = arrow / 2 + 4, want = tp.width + arrow + 18;
-    tp.dispose();
-    final after = page.right - 8 - (at - end), before = at + end - page.left - 4, toRight = after >= want || after >= before;
-    final width = math.min(want, toRight ? after : before);
-    final left = toRight ? at - end : at + end - width;
-    final box = SizedBox(
-      key: _strip,
-      width: width,
-      height: height,
-      child: CustomPaint(
-        painter: _StripPainter(at - left, arrow),
-        child: Padding(
-          padding: EdgeInsets.only(left: toRight ? arrow + 6 : 10, right: toRight ? 10 : arrow + 6),
-          child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: Text(note.$2, style: style, maxLines: 1)),
-        ),
+    final tab = Container(
+      width: height * 0.96,
+      height: height - 8,
+      alignment: Alignment.center,
+      color: note.leaf.color,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          DrawnIconView(iconOf(note.leaf), size: height * 0.44),
+          Text(
+            note.leaf.short,
+            maxLines: 1,
+            softWrap: false,
+            style: TextStyle(
+              fontFamily: NotebookFonts.title,
+              fontWeight: FontWeight.w700,
+              fontSize: height * 0.3,
+              height: 0.9,
+              color: NotebookPalette.ink,
+              decoration: TextDecoration.none,
+            ),
+          ),
+        ],
       ),
     );
+    // Clear of the coils, and of the hand that writes.
+    const side = 28.0;
     return Stack(
       children: [
         Positioned(
-          left: left,
-          top: page.top,
-          child: Semantics(
-            key: const Key('tab-note'),
-            liveRegion: true,
-            button: true,
-            label: '${note.$2}. ${note.$1.spoken}',
-            excludeSemantics: true,
-            onTap: () => widget.onOpen(note.$1),
-            child: GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: () => widget.onOpen(note.$1),
-              // It slides from under the tab.
-              child: ClipRect(
-                child: TweenAnimationBuilder<double>(
-                  tween: Tween(begin: reduceMotion(context) ? 0 : 1, end: 0),
-                  duration: const Duration(milliseconds: 320),
-                  curve: Curves.easeOut,
-                  builder: (context, v, child) => FractionalTranslation(translation: Offset(0, -v), child: child),
-                  child: box,
+          left: page.left + side,
+          right: widget.room - page.right + side,
+          bottom: widget.depth - page.bottom + l * 0.05,
+          child: Align(
+            alignment: widget.atRight ? Alignment.centerRight : Alignment.centerLeft,
+            heightFactor: 1,
+            child: Semantics(
+              key: const Key('tab-note'),
+              liveRegion: true,
+              button: true,
+              label: '${note.text}. ${note.leaf.spoken}',
+              excludeSemantics: true,
+              onTap: () => widget.onOpen(note.leaf),
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => widget.onOpen(note.leaf),
+                // It slides up from the foot of the page.
+                child: ClipRect(
+                  child: TweenAnimationBuilder<double>(
+                    tween: Tween(begin: reduceMotion(context) ? 0 : 1, end: 0),
+                    duration: const Duration(milliseconds: 320),
+                    curve: Curves.easeOut,
+                    builder: (context, v, child) => FractionalTranslation(translation: Offset(0, v), child: child),
+                    child: CustomPaint(
+                      key: _strip,
+                      painter: const _StripPainter(),
+                      child: SizedBox(
+                        height: height,
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 10),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Flexible(
+                                child: FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  child: Text(note.text, style: style, maxLines: 1, softWrap: false, textScaler: TextScaler.noScaling),
+                                ),
+                              ),
+                              const SizedBox(width: 10),
+                              MediaQuery.withNoTextScaling(child: tab),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
                 ),
               ),
             ),
@@ -303,32 +366,25 @@ class TabNotesState extends State<TabNotes> {
   }
 }
 
-/// A strip of yellow paper and the arrow up to the tab at [at].
+/// A strip of yellow paper.
 class _StripPainter extends CustomPainter {
-  const _StripPainter(this.at, this.arrow);
-
-  final double at, arrow;
+  const _StripPainter();
 
   @override
   void paint(Canvas canvas, Size size) {
-    final hand = Hand.of('tab note'), h = size.height;
+    final hand = Hand.of('tab note'), w = size.width, h = size.height;
     final paper = Path()
-      ..moveTo(0, 0)
-      ..lineTo(size.width, 0)
-      ..lineTo(size.width - 2, h - 2 + hand.j(1))
-      ..lineTo(size.width * 0.5, h - 1 + hand.j(1))
+      ..moveTo(2, 2)
+      ..lineTo(w * 0.5, 1 + hand.j(0.8))
+      ..lineTo(w - 1.5, 2)
+      ..lineTo(w - 2, h - 2)
       ..lineTo(1.5, h - 2)
       ..close();
     canvas
       ..drawShadow(paper, const Color(0xFF000000), 2, false)
       ..drawPath(paper, Paint()..color = const Color(0xFFFFF6C9));
-    final p = Path();
-    hand.line(p, Offset(at, h * 0.84), Offset(at, h * 0.16), wobble: 0.6, overshoot: 0);
-    hand.line(p, Offset(at, h * 0.14), Offset(at - arrow * 0.2, h * 0.42), wobble: 0.4, overshoot: 0.3);
-    hand.line(p, Offset(at, h * 0.14), Offset(at + arrow * 0.2, h * 0.42), wobble: 0.4, overshoot: 0.3);
-    canvas.drawPath(p, penPaint(NotebookPalette.ink, width: 1.8));
   }
 
   @override
-  bool shouldRepaint(_StripPainter old) => old.at != at || old.arrow != arrow;
+  bool shouldRepaint(_StripPainter old) => false;
 }

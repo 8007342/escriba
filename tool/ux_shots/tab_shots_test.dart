@@ -62,9 +62,11 @@ void main() {
   if (all.isNotEmpty) {
     for (final (n, size) in [('land', ipad), ('port', portrait), ('small', small), ('phone', phone), ('mini', Size(744, 1133)), ('miniland', Size(1024, 768)), ('phoneland', Size(844, 390))]) {
       // A note that comes once, and the ink while none is picked.
-      testWidgets('$n note', (t) async {
+      for (final left in [false, true]) {
+        testWidgets('$n note $left', (t) async {
         final s = await testServices(grader: FakeGrader(legible: false), profile: calibratedProfile(targets: ['latn-es', 'cyrl', 'arab']));
         final vms = await pumpReal(t, size, s);
+        vms.practice.setPen(vms.practice.quickSettings.pen.copyWith(leftHanded: left));
         await t.pump(const Duration(milliseconds: 300));
         await writeStroke(t, strokeIn(t, const Key('slot-target')), start: Duration.zero);
         for (var i = 0; i < 40 && vms.practice.feedback == null; i++) {
@@ -72,13 +74,14 @@ void main() {
         }
         await t.pump(const Duration(milliseconds: 500));
         await t.pump(const Duration(milliseconds: 500));
-        await expectLater(find.byType(EscribaApp), matchesGoldenFile('$all/$n-note.png'));
+        await expectLater(find.byType(EscribaApp), matchesGoldenFile('$all/$n-note${left ? '-left' : ''}.png'));
         t.state<NotebookState>(find.byType(Notebook)).openPracticeLeaf(PracticeLeaf.pen);
         await finishFlip(t);
         await t.pump(const Duration(seconds: 2));
         await expectLater(find.byType(EscribaApp), matchesGoldenFile('$all/$n-unpicked.png'));
         await closeApp(t, s);
-      });
+        });
+      }
       for (final left in [false, true]) {
         testWidgets('$n $left', (t) => shots(
           t,
