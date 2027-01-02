@@ -20,10 +20,10 @@ M.topics = {
 -- How its words behave (text.lua reads it):
 --   before        what is written joined before a word ("the", "and")
 --   after         what is written joined behind a word: a plural, a particle
+--   joins         what else may stand joined behind a gap: a verb made of a noun
 --   agglutinates  several of `after` may follow each other
 --   solid         no spaces between words; a single character between these two
 --                 codes says nothing by itself
---   most          the most characters of a missing "letter" (1)
 local plural = { 's', 'es' }
 local particles = {} -- of Korean
 for w in ([[은 는 이 가 을 를 에 에서 에게 한테 께 께서 의 도 만 로 으로 와 과 랑 이랑 하고 부터 까지 보다 처럼 마다 밖에 들 나 이나
@@ -36,11 +36,12 @@ M.languages = {
   { 'ar', track = 'arab', packs = { 'arab' }, fonts = { 'assets/fonts/script/Amiri-Regular.ttf' }, reading = true,
     before = { 'ال', 'و', 'ف', 'ب', 'ك', 'ل', 'وال', 'بال', 'لل', 'فال', 'كال' } },
   { 'ja', track = 'jpan', packs = { 'hira', 'kana', 'jpan-kanji' }, fonts = { 'assets/fonts/script/KleeOne-Regular.ttf' }, reading = true,
-    solid = { 0x3040, 0x30FF }, most = 2 },
+    solid = { 0x3040, 0x30FF } },
   { 'he', track = 'hebr', packs = { 'hebr' }, fonts = { 'assets/fonts/script/NotoSansHebrew-Regular.ttf' }, reading = true,
     before = { 'ה', 'ו', 'ב', 'ל', 'מ', 'ש', 'כ', 'וה', 'שה', 'מה', 'כש' } },
   { 'ko', track = 'hang', packs = { 'hang-ko' }, fonts = { 'assets/fonts/script/GowunDodum-Regular.ttf' }, reading = true,
-    after = particles, agglutinates = true },
+    after = particles, agglutinates = true,
+    joins = { '이면', '이라는', '인', '해', '해요', '해야지', '한', '하다', '하는', '드립니다', '드리겠습니다' } },
 }
 M.notes = latin
 M.glosses = { 'en', 'es', 'fr' }

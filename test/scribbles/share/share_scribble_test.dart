@@ -63,7 +63,7 @@ class FakePageState extends State<FakePage> {
   late Timer? turn = widget.own == null ? null : Timer(widget.own!, _turn);
   bool turned = false;
   final List<Duration?> held = [];
-  late final scribble = crossed(loadShippedSentences('es').firstWhere((s) => s.isLetter));
+  late final scribble = crossed(loadShippedSentences('es').first);
 
   void _turn() => setState(() => turned = true);
 

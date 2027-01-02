@@ -57,9 +57,10 @@ made | hizo | a faite
 me | me, a mí | me, moi
 = huevo | œuf
 @food.3 no
+peeling | pelando(se) | (de) s'éplucher
 Why | por qué | pourquoi
 go to | fue a | est allée chez
-= pelar(se) | peler, éplucher
+= médico | médecin
 !pun "I am not feeling well" means "I am a bit ill". A banana peels, and "peeling" sounds almost like "feeling". | «Not feeling well» significa «no sentirse bien». El plátano se pela, y «peeling» suena casi como «feeling». | « Not feeling well » veut dire « ne pas se sentir bien ». La banane se pèle, et « peeling » sonne presque comme « feeling ».
 ~ peeling | losing or taking off the skin | pelarse, quitar la piel | se peler, enlever la peau
 ~ feeling | being in a certain health or mood | sentirse | se sentir
@@ -242,12 +243,13 @@ every | todos, cada | tous, chaque
 street | calle | rue
 !idiom "A heart of gold" belongs to a very kind person. | «Un corazón de oro» lo tiene una persona muy buena. | « Un cœur d'or », c'est une personne très gentille.
 @body_health.10
+wristwatch | reloj de pulsera | montre-bracelet
 wrist | la muñeca | le poignet
 my | mi | mon, ma
 Irish | irlandés | irlandais
 Slowly | despacio | lentement
 fast | rápido | vite
-= reloj de pulsera | montre-bracelet
+= lavar | laver
 !usage A tongue twister: the sense is not important. W and R change places: wish, wash, wrist, Irish. The W in "wrist" is silent. | Un trabalenguas: el sentido no importa. Cambian la W y la R: wish, wash, wrist, Irish. La W de «wrist» no suena. | Un virelangue : le sens importe peu. Le W et le R alternent : wish, wash, wrist, Irish. Le W de « wrist » est muet.
 @nature.1
 but | pero | mais
@@ -654,12 +656,13 @@ hundred | cien | cent
 Venice | Venecia | Venise
 = islas | îles
 @travel_places.12
+windmill | molino de viento | moulin à vent
 says | dice | dit
 map | mapa | carte
 passed | pasado | passé
 now | ya, ahora | maintenant
 Holiday | vacaciones | vacances
-= molino | moulin à vent
+= veces | fois
 !joke Four times the same windmill: they are going round in circles. Dad does need a map. | Cuatro veces el mismo molino: dan vueltas en círculo. Papá sí necesita un mapa. | Quatre fois le même moulin : ils tournent en rond. Papa a bien besoin d'une carte.
 @travel_places.13
 expired < to expire
@@ -680,6 +683,8 @@ single | solo | seul
 = paso | pas
 !idiom Even a very big task starts with something small: just begin. | Hasta la tarea más grande empieza con algo pequeño: hay que empezar. | Même la plus grande tâche commence par une petite chose : il faut s'y mettre.
 @travel_places.16
+scarf | bufanda | écharpe
+= tiempo, momento | moment, temps
 arrived | llegamos | nous sommes arrivés
 closed < to close
 train | tren | train
@@ -957,10 +962,11 @@ cold | fría | froide
 fall | caigo | je tombe
 Children | los niños | les enfants
 @weather.3 no
+Thunderwear | ropa interior de trueno | sous-vêtements de tonnerre
 What | qué | que
 wear | lleva | porte
 its | su, sus | son, sa
-= ropa interior de trueno | sous-vêtements de tonnerre
+= nube | nuage
 !misspelt "Thunderwear" is not a word. It is made from "thunder" and "underwear". | «Thunderwear» no existe. Está hecha de «thunder» y «underwear». | « Thunderwear » n'existe pas. C'est un mélange de « thunder » et « underwear ».
 ~ thunder | the loud noise in a storm | trueno | tonnerre
 ~ underwear | clothes under your other clothes | ropa interior | sous-vêtements
@@ -1080,10 +1086,10 @@ love | adoran | adorent
 = zanahoria | carotte
 !usage "Orange" is the colour here. It is also the name of the fruit. | «Orange» aquí es el color naranja. También es la fruta. | « Orange » est ici la couleur. C'est aussi le fruit.
 @gardening.4 no
+beets | remolachas | betteraves
 What | cuál, qué | quel
-> music | música | musique
 good | buenas | de bonnes
-= remolachas | betteraves
+= música | musique
 !pun Gardeners grow beets, a red root. "Beets" sounds just like "beats", the rhythm of music. | El jardinero cultiva «beets», remolachas. Suena igual que «beats», los ritmos de la música. | Le jardinier cultive des « beets », des betteraves. Cela sonne comme « beats », les rythmes de la musique.
 ~ beets | red root vegetables | remolachas | betteraves
 ~ beats | the rhythm in music | ritmos | rythmes
@@ -1315,12 +1321,13 @@ please | por favor | s'il vous plaît
 = fútbol | football
 !usage In Britain "football" is the game without hands. In the USA that game is "soccer", and "football" is another one. | En Gran Bretaña «football» es el fútbol. En Estados Unidos se llama «soccer», y «football» es otro deporte. | En Grande-Bretagne, « football » est le foot. Aux États-Unis, on dit « soccer », et « football » est un autre sport.
 @sports.3 no
+tired | cansada | fatigué
 Why | por qué | pourquoi
 can't | no puede | ne peut pas
 on its own | sola | toute seule
 Because | porque | parce que
 > two | dos | deux
-= de (dos) ruedas; suena a «cansada» | à (deux) pneus ; sonne comme « fatigué »
+= bicicleta | vélo
 !pun A bicycle has two tyres, so it is "two-tyred", in American spelling "two-tired". That sounds like "too tired". | La bicicleta tiene dos neumáticos: es «two-tyred», en Estados Unidos «two-tired». Suena como «too tired», demasiado cansada. | Le vélo a deux pneus : il est « two-tyred », aux États-Unis « two-tired ». Cela sonne comme « too tired », trop fatigué.
 ~ two-tyred, two-tired | with two tyres | con dos neumáticos | à deux pneus
 ~ too tired | so tired that you cannot go on | demasiado cansado | trop fatigué
@@ -1388,9 +1395,10 @@ three | tres | trois
 sun | sol | soleil
 Venus | Venus | Vénus
 @astronomy.3 no
+Eclipse | eclipse | éclipse
 How | cómo | comment
 does | (pregunta) | (question)
-= eclipse | éclipse
+= luna | lune
 !pun "Eclipse it" sounds like "he clips it". To clip hair is to cut it short. An eclipse is when the moon covers the sun, or the earth's shadow covers the moon. | «Eclipse it» suena como «he clips it», él lo recorta. En un eclipse la Luna tapa el Sol, o la sombra de la Tierra cubre la Luna. | « Eclipse it » sonne comme « he clips it », il le coupe. Une éclipse, c'est quand la Lune cache le Soleil, ou que l'ombre de la Terre couvre la Lune.
 ~ eclipse | the sun or the moon goes dark | eclipse | éclipse
 ~ he clips | he cuts short | él recorta | il coupe court
@@ -1579,6 +1587,7 @@ home | a casa | à la maison
 eight | ocho | huit
 all | todas | tous
 @chemistry.13
+= agua | eau
 need | necesitas | il te faut
 no | ningún | pas de
 baby brother | hermanito | petit frère
@@ -1611,11 +1620,11 @@ Grandma | la abuela | mamie
 asked for | pidió | a demandé
 !idiom "The acid test" shows whether something is really good. It comes from testing gold with acid. | «The acid test» es la prueba decisiva. Viene de probar el oro con ácido. | « The acid test » est l'épreuve décisive. Cela vient de l'or qu'on testait à l'acide.
 @chemistry.18
+= agua | eau
 Blue | azul | bleue
 glass | vaso | verre
 second | segundo | seconde
 then | luego | puis
-water | agua | eau
 @chemistry.19
 Someone | alguien | quelqu'un
 salt | sal | sel
@@ -2030,10 +2039,11 @@ paper | de papel | en papier
 is at | está al | est à
 the | el, la | le, la
 @technology.2 no
+byte | byte | octet
 What | qué | que
 at | a, en | à
 has | tiene, toma | a, prend
-= byte | octet
+= ordenador | ordinateur
 !pun A byte is a small piece of data in a computer. It sounds like "bite". "To have a bite" is to eat something small. | Un «byte» es una pequeña unidad de datos. Suena como «bite», bocado. «To have a bite» es comer algo. | Un « byte », un octet, est une petite unité de données. Cela sonne comme « bite », bouchée. « To have a bite », c'est manger un morceau.
 ~ byte | eight bits of data | byte, ocho bits | octet, huit bits
 ~ bite | a piece that you take with your teeth | bocado | bouchée
@@ -2060,10 +2070,10 @@ caught < to catch
 !pun People catch a virus and become ill. A computer virus is a bad program. | La gente se contagia de un virus. Un virus informático es un programa dañino. | Les gens attrapent un virus. Un virus informatique est un programme nuisible.
 ~ virus | what makes people ill; also: a bad program | virus: el que enferma y el informático | virus : celui qui rend malade et celui de l'ordinateur
 @technology.6
-people | personas | personnes
+don't | no (entienden) | ne (comprennent) pas
 those who | los que | ceux qui
 There are | hay | il y a
-= no (entienden) | ne (comprennent) pas
+= personas | personnes
 !pun Computers count with 0 and 1 only. Written that way, "10" is not ten: it is two. So there are two kinds of people. | Los ordenadores cuentan solo con 0 y 1. Así escrito, «10» no es diez, sino dos. Hay, pues, dos tipos de personas. | Les ordinateurs comptent avec 0 et 1 seulement. Écrit ainsi, « 10 » n'est pas dix mais deux. Il y a donc deux sortes de gens.
 ~ 10 | ten in everyday numbers | diez en los números de siempre | dix dans les nombres de tous les jours
 ~ 10 | two in binary | dos en binario | deux en binaire
@@ -2125,10 +2135,11 @@ get | llévate, recibe | reçois
 = gratis | gratuit
 !joke "Buy one, get one free" is a usual offer in shops. Here the reason is not money: the fish should have a friend. | «Compre uno y llévese otro gratis» es una oferta habitual. Aquí el motivo es otro: que el pez tenga un amigo. | « Un acheté, un offert » est une promotion habituelle. Ici, la raison est autre : que le poisson ait un ami.
 @money_shopping.5 no
+cattle | ganado | bétail
 go shopping | van de compras | font leurs courses
 from | de, en | dans, à
 They | ellas | elles
-= ganado (en una palabra inventada) | bétail (dans un mot inventé)
+= vacas | vaches
 !misspelt "Cattle-ogue" is not a word. It is made from "cattle" and "catalogue", and sounds almost like "catalogue". | «Cattle-ogue» no existe. Está hecha de «cattle» y «catalogue», y suena casi como «catalogue». | « Cattle-ogue » n'existe pas. C'est un mélange de « cattle » et « catalogue », et cela sonne presque comme « catalogue ».
 ~ cattle | cows | ganado vacuno | bétail, vaches
 ~ catalogue | a book of things to buy | catálogo | catalogue
@@ -2253,10 +2264,10 @@ glow | brillan | brillent
 At | en, durante | à, pendant
 = lámparas | lampes
 @holidays.5 no
+flakes | copos | flocons, pétales
 What | qué | que
-snowmen < snowman
 eat | comen, desayunan | mangent
-= copos | flocons, pétales
+= muñecos de nieve | bonshommes de neige
 !pun Flakes are thin pieces of cereal for breakfast, and snow falls in flakes too. Frosted cereal has sugar on it; frost is also white ice. | «Flakes» son copos de cereal y también copos de nieve. «Frosted» es azucarado y también cubierto de escarcha. | « Flakes », ce sont des pétales de céréales et aussi des flocons de neige. « Frosted » veut dire glacé au sucre et aussi couvert de givre.
 ~ flakes | thin pieces of cereal, or of snow | copos de cereal o de nieve | pétales de céréales, ou flocons de neige
 ~ frosted | covered with sugar, or with frost | azucarado, o con escarcha | glacé au sucre, ou givré
@@ -2329,6 +2340,8 @@ baby | cría | petit
 car | coche | voiture
 than | que | que
 @sea.6
+hat | sombrero | chapeau
+= sándwiches | sandwichs
 Do not | no | ne... pas
 eaten | comido | mangé
 two | dos | deux
@@ -2358,12 +2371,42 @@ birds | pájaros | oiseaux
 ~ leaves | here: lets stay; also: parts of a tree | aquí: deja; también: hojas | ici : laisse ; aussi : feuilles
 !usage Not the leaves of a tree: the sea goes away and lets its treasures lie. | No son hojas de árbol: el mar se va y deja sus tesoros. | Ce ne sont pas des feuilles d'arbre : la mer s'en va et laisse ses trésors.
 @sea.10
+duck | pato | canard
 broke | se rompió | s'est cassée
 cook | cocinero | cuisinier
-fell asleep | se durmió | s'est endormi
 following | siguiendo | en train de suivre
 since | desde | depuis
 > Ship's log | diario de a bordo | journal de bord
 very | muy | très
-= pato | canard
+= dormido | endormi
 !joke Nobody knows the way any more, so they trust the only one who looks sure: a duck. | Ya nadie sabe el camino, así que confían en el único que parece seguro: un pato. | Plus personne ne connaît la route : ils font confiance au seul qui a l'air sûr de lui, un canard.
+@home.5
+built | construimos | avons monté
+shelf | estante | étagère
+left | (que) sobran | (qui) restent
+= hablar | parler
+!joke Screws that are left over mean that something is missing in the shelf. So nobody mentions them. | Si sobran tornillos, algo falta en el estante. Por eso nadie los menciona. | S'il reste des vis, il manque quelque chose à l'étagère. Alors personne n'en parle.
+
+@animals.10 no
+much | cuánta | combien
+would | (condicional) | (conditionnel)
+chuck | tirar, lanzar | lancer
+if | si | si
+= cuánta (how much) | combien (how much)
+!usage A tongue twister. A woodchuck is an animal, a groundhog. It chucks no wood: the sounds of its name are played with. | Un trabalenguas. «Woodchuck» es la marmota. No lanza madera: se juega con los sonidos de su nombre. | Un virelangue. « Woodchuck », c'est la marmotte. Elle ne lance pas de bois : on joue avec les sons de son nom.
+~ woodchuck | an animal, also called groundhog | marmota | marmotte
+~ to chuck | to throw | tirar, lanzar | lancer
+~ wood | what trees are made of | madera | bois
+
+@travel_places.20
+free | libres | libres
+through | directos (trenes) | directs (trains)
+threaded | se abrieron paso | se sont faufilés
+thick | espesos | épais
+= trenes | trains
+!usage A tongue twister with "th" and "tr": three, through, threaded, thick, thickets. A through train goes all the way without a change. | Un trabalenguas con «th» y «tr». Un «through train» es un tren directo, sin transbordo. | Un virelangue avec « th » et « tr ». Un « through train » est un train direct, sans changement.
+
+@clothing.5
+comes | sale | sort
+= (salir) fuera | dehors, ressortir
+!joke Everybody loses single socks in the wash. Here they are said to live somewhere together. | A todos se nos pierden calcetines en la lavadora. Aquí se dice que viven juntos en algún lugar. | Tout le monde perd des chaussettes au lavage. Ici, on dit qu'elles vivent ensemble quelque part.

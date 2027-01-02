@@ -81,7 +81,7 @@ void main() {
   });
 
   test('ink that ran far over the box is made smaller, not cut', () {
-    final s = sentences['en']!.firstWhere((s) => s.isLetter);
+    final s = sentences['en']!.first;
     final f = frameOf(const Size(100, 100));
     final wild = crossed(s, frame: f, line: [Offset(f.left - 80, f.top), Offset(f.right + 150, f.bottom + 60)]);
     final card = PostcardLayout(wild, library);
@@ -102,7 +102,7 @@ void main() {
         return (raw, png);
       }
 
-      final s = sentences['he']!.firstWhere((s) => s.isLetter);
+      final s = sentences['he']!.first;
       final w = crossed(s);
       final (raw, png) = await card(w);
       expect((await card(crossed(s))).$2, png);

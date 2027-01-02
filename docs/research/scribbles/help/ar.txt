@@ -684,16 +684,18 @@
 = it dissolved | se disolvió | il a fondu
 !joke The sentence should hold the word "sugar". The pupil says that the sugar is there: it has dissolved in the tea. | La frase debía tener la palabra «azúcar». El alumno dice que está: se ha disuelto en el té. | La phrase devait contenir le mot « sucre ». L'élève dit qu'il y est : il a fondu dans le thé.
 @school_science.7
+مريم | Maryam, a name | Mariam, un nombre | Maryam, un prénom
 لا تنسي | do not forget (to a woman or girl) | no olvides (a una mujer o niña) | n'oublie pas (à une femme ou une fille)
 قبل | before | antes de | avant
-= Maryam, a name | Mariam, un nombre | Maryam, un prénom
+= the book of | el libro de | le livre de
 @school_science.8
-قلم الرصاص | the pencil | el lápiz | le crayon
+بالغرافيت | with graphite | con grafito | avec du graphite
+الرصاص | the lead | el plomo | le plomb
 خادع | misleading | engañoso | trompeur
 اسم | a name | un nombre | un nom
 بل | but rather | sino | mais
 > بالرصاص | with lead | con plomo | avec du plomb
-= graphite | grafito | graphite
+= pen | pluma | plume, stylo
 !usage In Arabic a pencil is called "pen of lead", but there is no lead in it. | En árabe el lápiz se llama «pluma de plomo», pero no tiene plomo. | En arabe, le crayon s'appelle « plume de plomb », mais il n'en contient pas.
 ~ قلم الرصاص [qalam ar-raṣāṣ] | pencil; word for word: pen of lead | lápiz; literalmente: pluma de plomo | crayon ; mot à mot : plume de plomb
 @school_science.9

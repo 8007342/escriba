@@ -19,7 +19,7 @@
 --   Tidy < to tidy           the same, with the meaning the sentence's `words` give for "to tidy"
 --   > word | ...             a key word that tells the answer: only after it
 --   - word                   not a key word, though `words` has it
---   = papá | papa            what the answer means, or the word its letter completes
+--   = papá | papa            what the answer means
 --   T text | text            a better translation than the gloss; `-` keeps the gloss
 --   !pun why | why | why     the note: pun, joke, untrue, misspelt, idiom, usage
 --   ~ word [reading] | ...   a word the note is about, as it is spelled, and its meaning
@@ -244,10 +244,6 @@ local function one(l)
     local full = text:sub(1, a - 1) .. s.answer .. text:sub(a + 2)
     local gapFrom, gapTo = a, a + #s.answer - 1
     local word, wordFrom, wordTo = s.answer, gapFrom, gapTo
-    if s.blank == 'letter' and not l.solid then
-      local x, y, z = txt.whole(text, a, a + 1, s.answer)
-      word, wordFrom, wordTo = x, y, z - 2 + #s.answer
-    end
 
     local keys, taken, lost = {}, {}, {}
     local title = s.title ~= json.null and s.title or ''
@@ -289,7 +285,6 @@ local function one(l)
     if not m then
       m = taught[lang] and taught[lang][table.concat(txt.words(word), ' ')] or nil
       guessed = m
-      if l.solid and s.blank == 'letter' then m = nil end
     end
     if m then put(wordFrom, wordTo, m, true, true) end
     if b.why and b.sort == 'pun' and #b.plays == 0 then wrong(b.where, 'a pun without the words it plays on') end
@@ -307,7 +302,7 @@ local function one(l)
           local tells = {}
           for _, src in ipairs { m and m[g] or '', word } do for _, x in ipairs(txt.words(src)) do if not small[g][x] then tells[x] = true end end end
           for _, k in ipairs(keys) do
-            local after = k.after or l.solid and s.blank == 'word' and k.s:find(word, 1, true) or not l.solid and txt.gives(l, k.s, word)
+            local after = k.after or l.solid and k.s:find(word, 1, true) or not l.solid and txt.gives(l, k.s, word)
             for _, x in ipairs(txt.words(k.m[g])) do
               for t in pairs(tells) do
                 after = after or x == t or #t > 2 and (x == t .. 's' or x == t .. 'es' or t == x .. 's' or t == x .. 'es')

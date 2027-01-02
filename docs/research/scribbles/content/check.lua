@@ -127,7 +127,7 @@ local glossLangs = {"en", "es", "fr"}
 ---------------------------------------------------------------- text
 package.path = here .. "/../../../../tool/scribbles/?.lua;" .. package.path
 local vocab, txt = require "vocab", require "text"
-local tokens, letters = txt.words, txt.letters
+local tokens = txt.words
 local rows = {}                     -- lang -> its row in tool/scribbles/vocab.lua
 for _, l in ipairs(vocab.languages) do rows[l[1]] = l end
 
@@ -189,13 +189,10 @@ local function sentences(lang)
     if blanks ~= 1 then return err(where, blanks .. " blanks, not 1") end
     if s.answer:find("[{}]") then err(where, "braces in the answer") end
 
-    local full, from, to = s.answer, a, b      -- the whole word around the blank
-    if s.blank == "letter" then
-      if letters(s.answer) > (row.most or 1) then err(where, "a letter blank with answer '" .. s.answer .. "'") end
-      full, from, to = txt.whole(s.text, a, b, s.answer)
-      if full == s.answer then err(where, "a letter blank with no word around it") end
+    local full = s.answer
+    if s.blank == "letter" then err(where, "a single letter is asked for, not a word")
     elseif s.blank ~= "word" then err(where, "blank is '" .. tostring(s.blank) .. "'") end
-    if row.solid and s.blank == "letter" then full = "" end   -- the word's ends are not marked
+    if txt.cut(row, s.text, a, b) then err(where, "the gap is not a whole word") end
 
     if s.item ~= null and not itemIds[s.item] then err(where, "item '" .. tostring(s.item) .. "' is not in assets/content") end
     if not kinds[s.kind] then err(where, "kind '" .. tostring(s.kind) .. "'") end
@@ -212,12 +209,10 @@ local function sentences(lang)
     if rows[lang].reading and s.reading == null then warn(where, "no reading") end
     glosses(lang, s.gloss, where, "gloss")
 
-    if full ~= "" then
-      if txt.gives(row, s.text:sub(1, from - 1) .. " \u{2022} " .. s.text:sub(to + 1), full) then
-        warn(where, "'" .. full .. "' stands elsewhere in the text")
-      end
-      if s.title ~= null and txt.gives(row, s.title, full) then err(where, "the title gives '" .. full .. "' away") end
+    if txt.gives(row, s.text:sub(1, a - 1) .. " \u{2022} " .. s.text:sub(b + 1), full) then
+      warn(where, "'" .. full .. "' stands elsewhere in the text")
     end
+    if s.title ~= null and txt.gives(row, s.title, full) then err(where, "the title gives '" .. full .. "' away") end
 
     if type(s.words) ~= "table" or #s.words < 2 or #s.words > 5 then err(where, "words: 2 to 5 are needed")
     else
@@ -225,14 +220,14 @@ local function sentences(lang)
         if type(w) ~= "table" or not isText(w.text) then err(where, "a word without text")
         else
           glosses(lang, w, where, "word '" .. w.text .. "'")
-          if full ~= "" and txt.gives(row, w.text, full) then err(where, "the word '" .. w.text .. "' gives the answer") end
+          if txt.gives(row, w.text, full) then err(where, "the word '" .. w.text .. "' gives the answer") end
         end
       end
     end
     if type(s.related) ~= "table" or not isText(s.related.text) then err(where, "no related sentence")
     else
       glosses(lang, s.related, where, "related")
-      if full ~= "" and txt.gives(row, s.related.text, full) then err(where, "related gives '" .. full .. "' away") end
+      if txt.gives(row, s.related.text, full) then err(where, "related gives '" .. full .. "' away") end
     end
 
     if type(s.draw) ~= "table" or type(s.draw.tags) ~= "table" or #s.draw.tags == 0 then err(where, "draw has no tags")
@@ -263,15 +258,14 @@ local function sentences(lang)
   end
 
   -- amounts
-  local by, sum = {}, {0, 0, 0, 0, 0, letter = 0, word = 0, all = 0}
+  local by, sum = {}, {0, 0, 0, 0, 0, all = 0}
   local kindCount, answers = {}, {}
   for _, e in ipairs(all) do
     local s = e.s
-    local t = by[s.topics[1]] or {0, 0, 0, 0, 0, letter = 0, word = 0, all = 0}
+    local t = by[s.topics[1]] or {0, 0, 0, 0, 0, all = 0}
     by[s.topics[1]] = t
     for _, c in ipairs {t, sum} do
       if c[s.level] then c[s.level] = c[s.level] + 1 end
-      if c[s.blank] then c[s.blank] = c[s.blank] + 1 end
       c.all = c.all + 1
     end
     if s.kind then kindCount[s.kind] = (kindCount[s.kind] or 0) + 1 end
@@ -280,12 +274,12 @@ local function sentences(lang)
       answers[k] = (answers[k] or 0) + 1
     end
   end
-  print(("\n%-18s %4s   L1  L2  L3  L4  L5   letter word"):format(lang, "all"))
+  print(("\n%-18s %4s   L1  L2  L3  L4  L5"):format(lang, "all"))
   local function line(label, c)
-    print(("%-18s %4d  %3d %3d %3d %3d %3d    %4d %4d"):format(label, c.all, c[1], c[2], c[3], c[4], c[5], c.letter, c.word))
+    print(("%-18s %4d  %3d %3d %3d %3d %3d"):format(label, c.all, c[1], c[2], c[3], c[4], c[5]))
   end
   for _, t in ipairs(topicOrder) do
-    local c = by[t] or {0, 0, 0, 0, 0, letter = 0, word = 0, all = 0}
+    local c = by[t] or {0, 0, 0, 0, 0, all = 0}
     line(t, c)
     local need = big[t] and 20 or 10
     if c.all < need then warn(lang .. "." .. t, c.all .. " of " .. need .. " sentences") end
@@ -293,8 +287,8 @@ local function sentences(lang)
   line("total", sum)
   if sum.all > 0 then
     local p = function(n) return math.floor(100 * n / sum.all + 0.5) end
-    print(("levels 1-2 %d%%, 3 %d%%, 4-5 %d%% (a third each); letters %d%% (a third)")
-      :format(p(sum[1] + sum[2]), p(sum[3]), p(sum[4] + sum[5]), p(sum.letter)))
+    print(("levels 1-2 %d%%, 3 %d%%, 4-5 %d%% (a third each)")
+      :format(p(sum[1] + sum[2]), p(sum[3]), p(sum[4] + sum[5])))
   end
   if sum.all < 320 then warn(lang, sum.all .. " of 320 sentences") end
   local function top(counts, min)

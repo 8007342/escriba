@@ -67,7 +67,8 @@ void main() {
       'not in the fonts of the page: 猫': {'title': '猫'},
       'beta must be false': {'beta': true},
       'a fact without check': {'kind': 'fact', 'check': null},
-      'a letter blank with the answer': {'blank': 'letter'},
+      'a single letter is asked for': {'blank': 'letter'},
+      'the gap is not a whole word': {'text': 'He is my half-un{}.', 'answer': 'cle'},
       'the id is used twice': {'id': 'en.people_family.2'},
       'the id is not en.people_family': {'id': 'en.food.99'},
     };

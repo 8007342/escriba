@@ -91,19 +91,25 @@ function M.gives(l, s, answer)
   return false
 end
 
--- The whole word around a letter's gap at a to b, and where it starts and ends.
-function M.whole(s, a, b, answer)
-  local first
-  for p, c in utf8.codes(s:sub(1, a - 1)) do
-    if letter(low(c)) or mark(c) then first = first or p else first = nil end
+-- Whether the gap at a to b cuts a word: letters touch it that are neither
+-- what this language writes joined before a word nor a particle behind it.
+-- Where words have no spaces between them nobody can tell.
+function M.cut(l, s, a, b)
+  if l.solid then return false end
+  local head, tail, open = {}, {}, true
+  for _, c in utf8.codes(s:sub(1, a - 1)) do
+    if letter(low(c)) or mark(c) then head[#head + 1] = utf8.char(c) else head = {} end
   end
-  local tail = ''
   for _, c in utf8.codes(s:sub(b + 1)) do
-    if not (letter(low(c)) or mark(c)) then break end
-    tail = tail .. utf8.char(c)
+    open = open and (letter(low(c)) or mark(c))
+    if open then tail[#tail + 1] = utf8.char(c) end
   end
-  local head = first and s:sub(first, a - 1) or ''
-  return head .. answer .. tail, a - #head, b + #tail
+  head, tail = table.concat(head), table.concat(tail)
+  local known = head == ''
+  for _, x in ipairs(l.before or {}) do known = known or x == head end
+  local ends = tail == '' or l.agglutinates and endings(l, tail)
+  for _, x in ipairs(l.joins or {}) do ends = ends or x == tail end
+  return not (known and ends)
 end
 
 return M
