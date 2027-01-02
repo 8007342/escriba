@@ -72,7 +72,7 @@ void main() {
             final o = at(find.byWidget(w)).topLeft;
             // The hint picture has a page of its own.
             if (p.spec.drawings.any((d) => d.hint)) continue;
-            if (p.spec.box.size.width > 2) solid.addAll([('box', p.spec.box.shift(o)), if (p.spec.rail case final r?) ('rail', r.shift(o))]);
+            if (p.spec.box.size.width > 2) solid.addAll([('box', p.spec.box.shift(o)), if (p.spec.buttons case final r?) ('rail', r.shift(o))]);
             solid.addAll([for (final t in p.spec.texts) ('"${t.text}"', t.place.shift(o))]);
             for (final d in p.spec.parts) {
               if (d is SpecInk) mine.add((d.scene, d.place.shift(o)));

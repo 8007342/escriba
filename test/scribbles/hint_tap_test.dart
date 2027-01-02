@@ -1,5 +1,6 @@
 // How soon a tapped hint icon answers (r4-ink D5).
 import 'package:escriba/scribbles/hint_layer.dart';
+import 'package:escriba/scribbles/labels.dart';
 import 'package:escriba/scribbles/scribble_controller.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -22,6 +23,9 @@ void main() {
 
   /// How far each part of the hints has come in.
   List<double> parts(WidgetTester tester) => [
+    for (final e in find.descendant(of: find.byType(HintLayer), matching: find.byType(CustomPaint)).evaluate())
+      if ((e.widget as CustomPaint).painter case final LabelPainter p)
+        for (var i = 0; i < p.labels.length; i++) p.shown!(i),
     for (final e in find.descendant(of: find.byType(HintLayer), matching: find.byType(FadeTransition)).evaluate())
       if (e.findAncestorWidgetOfExactType<AnimatedSwitcher>() == null) (e.widget as FadeTransition).opacity.value,
   ];
@@ -38,7 +42,6 @@ void main() {
         await tester.pump(ms * 500);
 
         for (var tap = 0; tap < 2; tap++) {
-          final still = parts(tester).length;
           final finger = await tester.startGesture(tester.getCenter(icon.first));
           await tester.pump();
           final pressed = tester.widget<Transform>(find.descendant(of: icon.first, matching: find.byType(Transform)).first);
@@ -46,7 +49,7 @@ void main() {
           await finger.up();
           await tester.pump();
           await tester.pump(ms * 100);
-          final seen = parts(tester).skip(tap == 0 ? 0 : still).toList();
+          final seen = [for (final v in parts(tester)) if (v < 1) v];
           expect(seen.where((v) => v > 0.6), isNotEmpty, reason: 'tap ${tap + 1}: $seen');
           if (seen.length > 2) expect(seen.where((v) => v < 0.05), isNotEmpty, reason: 'the others follow');
           await tester.pump(const Duration(seconds: 12));

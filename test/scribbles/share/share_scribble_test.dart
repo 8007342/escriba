@@ -149,12 +149,12 @@ void main() {
     fail('the picture was never ready');
   }
 
-  testWidgets('offered after a woah alone, and only where a picture can go anywhere', (tester) async {
+  testWidgets('offered after every right answer, and only where a picture can go anywhere', (tester) async {
     final semantics = tester.ensureSemantics();
     for (final l in RewardLevel.values) {
       final page = await show(tester, level: l);
-      expect(icon, l == RewardLevel.woah ? findsOneWidget : findsNothing, reason: l.name);
-      expect(page.held, l == RewardLevel.woah ? [ShareScribble.stays] : isEmpty);
+      expect(icon, findsOneWidget, reason: l.name);
+      expect(page.held, [ShareScribble.stays]);
     }
     await show(tester);
     expect(tester.getSize(find.byType(ShareScribble)).shortestSide, greaterThanOrEqualTo(44));

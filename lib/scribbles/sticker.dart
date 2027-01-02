@@ -168,7 +168,7 @@ class _OverState extends State<_Over> {
     return (atLeft ? layout.pages.first : layout.pages.last, atLeft);
   }
 
-  /// Beside the corner after a "woah!" (`nf-share-scribble`).
+  /// Beside the corner once it is right (`r4-page` D6).
   Widget _share(ScribbleAnswer answer) {
     final (page, atLeft) = _cornerPage;
     final style = c.writing.style;
@@ -189,8 +189,9 @@ class _OverState extends State<_Over> {
         library: c.library!,
         languages: c.s.understood,
         onHold: (least) {
-          if (least == null) c.holdTurn();
+          if (least == null) c.sharing(open: true);
         },
+        onClosed: () => c.sharing(open: false),
       ),
     );
   }

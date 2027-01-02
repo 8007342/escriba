@@ -20,7 +20,7 @@ void main() {
     final library = loadShippedLibrary();
     for (final name in ['portrait', 'phone', 'ipad']) {
       final watch = Stopwatch();
-      var pages = 0, icons = 0, doodles = 0, gone = 0, low = 0, lowAll = 0, more = 0, moreAll = 0, gloss = 0, pictures = 0;
+      var pages = 0, icons = 0, doodles = 0, gone = 0, low = 0, lowAll = 0, more = 0, moreAll = 0, pictures = 0;
       for (final lang in scribbleLangs) {
         final all = loadShippedSentences(lang);
         for (var i = 0; i < all.length; i += 7) {
@@ -28,7 +28,7 @@ void main() {
           final page = ScribblePage(base.size, margin: base.margin, leastBox: base.leastBox, rail: base.rail, keepOut: base.keepOut, pictures: true, spare: single ? 0.2 : 0.1);
           final spec = compose(s, library, page, i), notes = notesOf(s, const ['en', 'fr'], seed: i);
           final share = HintShare.split(notes, i, single: single).written;
-          final taken = [spec.reading, ?spec.rail, for (final k in page.keepOut) Turned.rect(k), for (final p in spec.parts) if (p is! SpecDrawing || !p.adornment || p.hint) placeOf(p)];
+          final taken = [spec.reading, ?spec.buttons, for (final k in page.keepOut) Turned.rect(k), for (final p in spec.parts) if (p is! SpecDrawing || !p.adornment || p.hint) placeOf(p)];
           final loose = [for (final d in spec.drawings) if (d.adornment && !d.hint) d];
           HintPlan make() => HintPlan.make(
             share,
@@ -66,14 +66,13 @@ void main() {
           lowAll += share.low.length;
           more += plan.more.length;
           moreAll += share.more.length;
-          if (plan.more.any((n) => n.note.kind == NoteKind.gloss)) gloss++;
           if (spec.drawings.any((d) => d.hint)) pictures++;
         }
       }
       // ignore: avoid_print
-      print('$name: $pages pages, ${(watch.elapsedMicroseconds / pages / 1000).toStringAsFixed(1)} ms each, $icons icons, low $low of $lowAll, full $more of $moreAll, translation on $gloss, doodles gone $gone of $doodles, pictures of the word $pictures');
+      print('$name: $pages pages, ${(watch.elapsedMicroseconds / pages / 1000).toStringAsFixed(1)} ms each, $icons icons, low $low of $lowAll, full $more of $moreAll, doodles gone $gone of $doodles, pictures of the word $pictures');
       expect(low / lowAll, greaterThan(0.9));
-      if (name != 'ipad') expect(gloss / pages, greaterThan(0.8));
+      expect(more / moreAll, greaterThan(0.7));
     }
   });
 }

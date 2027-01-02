@@ -98,6 +98,11 @@ class TabNotes extends StatefulWidget {
 
   /// How long a note stays, how long until it counts as read, and the least
   /// time between two.
+  /// How high a note is on paper with rules [l] apart, and how far over the
+  /// foot of the page it lies, in rules.
+  static double heightOn(double l) => math.min(math.max(44.0, l * 0.9), l * 1.5);
+  static const lift = 0.05;
+
   static const stays = Duration(seconds: 9), read = Duration(seconds: 3), between = Duration(minutes: 2);
 
   @override
@@ -270,7 +275,7 @@ class TabNotesState extends State<TabNotes> {
     final page = widget.page, l = RuleMetrics.forPage(page.size).lineSpacing;
     // The foot of a page keeps 1.6 rules for its number: no exercise, no title
     // and no button is ever there (`PaperPage`).
-    final height = math.min(math.max(44.0, l * 0.9), l * 1.5);
+    final height = TabNotes.heightOn(l);
     final style = TextStyle(
       fontFamily: NotebookFonts.hand,
       fontFamilyFallback: NotebookFonts.fallback,
@@ -311,7 +316,7 @@ class TabNotesState extends State<TabNotes> {
         Positioned(
           left: page.left + side,
           right: widget.room - page.right + side,
-          bottom: widget.depth - page.bottom + l * 0.05,
+          bottom: widget.depth - page.bottom + l * TabNotes.lift,
           child: Align(
             alignment: widget.atRight ? Alignment.centerRight : Alignment.centerLeft,
             heightFactor: 1,

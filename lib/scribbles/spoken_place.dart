@@ -4,7 +4,7 @@ library;
 
 import 'dart:math' as math;
 
-import 'package:flutter/foundation.dart' show ValueListenable;
+import 'package:flutter/foundation.dart' show ValueGetter, ValueListenable;
 import 'package:flutter/widgets.dart';
 
 import '../audio/spoken.dart';
@@ -17,6 +17,35 @@ import 'spec.dart';
 
 /// The text of [s] as it is read aloud.
 String spokenText(ScribbleSentence s) => s.full.replaceAll('\n', ' ');
+
+/// The words of [s] in [spokenText], without the marks around them; in
+/// Japanese a word of [known], else characters with the kana behind them.
+List<(int, int)> wordsIn(ScribbleSentence s, [Iterable<KeyWord> known = const []]) {
+  final text = spokenText(s);
+  if (s.lang != 'ja') {
+    return [for (final m in RegExp(r"[\p{L}\p{M}\p{N}](?:[\p{L}\p{M}\p{N}'’\-]*[\p{L}\p{M}\p{N}])?", unicode: true).allMatches(text)) (m.start, m.end)];
+  }
+  final out = [for (final k in known) if (!k.inTitle) (k.start, k.end)];
+  for (final m in RegExp(r'[一-龯々]+[ぁ-ん]*|[ァ-ヶー]+|[ぁ-ん]+|[A-Za-z0-9]+').allMatches(text)) {
+    if (!out.any((w) => w.$1 < m.end && w.$2 > m.start)) out.add((m.start, m.end));
+  }
+  return out;
+}
+
+/// The boxes of the page with the words of [answer] in them. It may be another
+/// one than the page was made for: then each box has as many words as before,
+/// and the last one all the rest.
+List<SpecCell> sharedOut(ScribbleSpec spec, String answer) {
+  if (spec.cells.length < 2) return [(place: spec.box, text: answer)];
+  if (spec.cells.map((c) => c.text).join(' ') == answer) return spec.cells;
+  final words = answer.split(' '), out = <SpecCell>[];
+  for (final (i, c) in spec.cells.indexed) {
+    final n = i == spec.cells.length - 1 ? words.length : math.min(words.length, c.text.split(' ').length);
+    if (n > 0) out.add((place: c.place, text: words.take(n).join(' ')));
+    words.removeRange(0, n);
+  }
+  return out;
+}
 
 /// The characters of [spokenText] on a page.
 class SpokenPlaces {
@@ -53,9 +82,14 @@ class SpokenPlaces {
 
     void passGap(bool rtl) {
       if (i != gap) return;
-      final w = spec.box.size.width / 2;
-      lines.add(Turned(spec.box.center, Size(spec.box.size.width, spec.box.size.height * 0.62), spec.box.angle));
-      place(gap, end, lines.length - 1, -w, w, rtl);
+      // Each word of the answer where it is written.
+      var from = gap;
+      for (final c in sharedOut(spec, s.answer)) {
+        final w = c.place.size.width / 2, to = math.min(end, from + c.text.length);
+        lines.add(Turned(c.place.center, Size(c.place.size.width, c.place.size.height * 0.62), c.place.angle));
+        place(from, to, lines.length - 1, -w, w, rtl);
+        from = to < end && text[to] == ' ' ? to + 1 : to;
+      }
       i = end;
     }
 
@@ -123,6 +157,25 @@ class SpokenPlaces {
 
   List<(int, double, double, bool)?> get at => _at;
 
+  /// The range of [words] nearest to [p], within [reach] of its ink (null:
+  /// none).
+  (int, int)? wordAt(Offset p, Iterable<(int, int)> words, {double reach = 22}) {
+    (int, int)? best;
+    var least = reach;
+    for (final w in words) {
+      for (final t in strokes(w.$1.toDouble(), w.$2.toDouble())) {
+        final d = p - t.center, c = math.cos(-t.angle), n = math.sin(-t.angle);
+        final x = math.max(0.0, (d.dx * c - d.dy * n).abs() - t.size.width / 2), y = math.max(0.0, (d.dx * n + d.dy * c).abs() - t.size.height / 2);
+        final away = math.sqrt(x * x + y * y);
+        if (away < least) {
+          least = away;
+          best = w;
+        }
+      }
+    }
+    return best;
+  }
+
   /// What to cover for a place that is only guessed: its word and a little of
   /// the next one, never past the last word.
   (double, double) around(SpokenRange r) {
@@ -149,12 +202,16 @@ bool underlinesVoice(int seed) => Mulberry32.stream(seed, 'voice').chance(0.4);
 /// The highlighter over what is being said, or the line under it. It draws nothing, and asks for no
 /// frame, while nothing is said.
 class SpokenMarker extends StatefulWidget {
-  const SpokenMarker({super.key, required this.spoken, required this.spec, required this.sentence, this.underline = false, this.reduceMotion = false});
+  const SpokenMarker({super.key, required this.spoken, required this.spec, required this.sentence, this.from, this.underline = false, this.reduceMotion = false});
 
   final ValueListenable<SpokenRange?> spoken;
   final ScribbleSpec spec;
   final ScribbleSentence sentence;
   final bool underline, reduceMotion;
+
+  /// Where in the text of the page what is said now begins: one word, or the
+  /// part before or after the gap.
+  final ValueGetter<int>? from;
 
   @override
   State<SpokenMarker> createState() => SpokenMarkerState();
@@ -212,8 +269,13 @@ class SpokenMarkerState extends State<SpokenMarker> with SingleTickerProviderSta
 
   void _moved() {
     if (!mounted) return;
-    final r = widget.spoken.value;
-    if (r == null || r.end <= r.start || r.text != spokenText(widget.sentence)) {
+    var said = widget.spoken.value;
+    final all = spokenText(widget.sentence), at = said == null || said.text == all ? 0 : widget.from?.call() ?? 0;
+    if (said case final part? when at >= 0 && all.startsWith(part.text, at)) {
+      said = SpokenRange(all, part.start + at, part.end + at, certain: part.certain);
+    }
+    final r = said;
+    if (r == null || r.end <= r.start || r.text != all) {
       if (_to != null) {
         _glide.value = 1;
         setState(() => _to = _from = null);

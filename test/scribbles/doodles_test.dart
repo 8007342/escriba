@@ -164,7 +164,7 @@ void main() {
             scenes += extra.whereType<SpecInk>().length;
             final hint = {for (final a in picturesOf(s, library)) a.id};
             final paper = (Offset.zero & page.size).inflate(0.5);
-            final keep = [spec.reading, ?spec.rail, for (final k in page.keepOut) Turned.rect(k), ...taken, for (final t in spec.texts) t.place];
+            final keep = [spec.reading, ?spec.buttons, for (final k in page.keepOut) Turned.rect(k), ...taken, for (final t in spec.texts) t.place];
             var inked = 0.0;
             for (final p in extra) {
               final b = p.place.bounds;

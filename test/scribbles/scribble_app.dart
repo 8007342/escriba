@@ -49,6 +49,15 @@ class FileScribbles extends ScribbleSource {
     if (offline) return null;
     return [for (final s in loadShippedSentences(lang)) if (only?.call(s) ?? true) s];
   }
+
+  @override
+  Future<Map<int, ScribbleHelp>> help(String lang, String within, List<ScribbleSentence> of) async {
+    final f = File('assets/scribbles/$lang.$within.json');
+    return helpless || !f.existsSync() ? const {} : parseHelp(f.readAsStringSync(), of);
+  }
+
+  /// No help has arrived.
+  bool helpless = false;
 }
 
 /// A sentence of [lang] that asks for a known word or letter of the packs.
@@ -75,9 +84,9 @@ Future<void> landed(WidgetTester tester) async {
 }
 
 /// Writes a stroke in the box, in the box's own frame, whatever its turn.
-Future<void> writeInBox(WidgetTester tester, ScribbleController c, {double at = 0.5}) async {
-  final box = tester.renderObject<RenderBox>(find.byKey(const Key('slot-scribble')));
-  final f = c.ink.frame!;
+Future<void> writeInBox(WidgetTester tester, ScribbleController c, {double at = 0.5, int cell = 0}) async {
+  final box = tester.renderObject<RenderBox>(find.byKey(Key(cell == 0 ? 'slot-scribble' : 'slot-scribble-$cell')));
+  final f = c.cells[cell].ink.frame!;
   await writeStroke(tester, [
     for (var i = 0; i < 6; i++)
       box.localToGlobal(Offset(f.left + f.width * at + (i - 3) * f.height * .06, f.top + f.height * (.3 + i * .08))),

@@ -9,13 +9,14 @@ import '../notebook_ui/raster_paint.dart';
 import 'hint_flow.dart';
 import 'hint_icons.dart';
 import 'hint_plan.dart';
+import 'labels.dart';
 import 'library.dart';
 import 'notes_layout.dart';
 import 'painter.dart';
 import 'spec.dart';
 
 class HintLayer extends StatefulWidget {
-  const HintLayer({super.key, required this.plan, required this.shown, required this.onMore, this.picture, this.asked = false, this.reduceMotion = false});
+  const HintLayer({super.key, required this.plan, required this.shown, required this.onMore, this.picture, this.asked = false, this.reduceMotion = false, this.done = false, this.dark = false});
 
   final HintPlan plan;
   final ScribbleHints shown;
@@ -27,6 +28,12 @@ class HintLayer extends StatefulWidget {
   /// only part of its page, and the library it is from.
   final (ScribbleSpec, ScribbleLibrary)? picture;
   final bool reduceMotion;
+
+  /// It is answered: no icon asks for more.
+  final bool done;
+
+  /// The sentence stands on a blackboard.
+  final bool dark;
 
   /// What is [shown] came by a tap: its first part is there at once.
   final bool asked;
@@ -54,7 +61,9 @@ class _HintLayerState extends State<HintLayer> with TickerProviderStateMixin {
   bool get _isFull => widget.shown == ScribbleHints.full;
 
   /// The notes, the picture, and the icon that leads on.
-  int get _lows => widget.plan.low.length + (widget.picture == null ? 0 : 1) + 1;
+  /// The meanings over the words come first.
+  int get _lows => widget.plan.lowOver.length + widget.plan.low.length + (widget.picture == null ? 0 : 1) + 1;
+  int get _mores => widget.plan.moreOver.length + widget.plan.more.length;
 
   @override
   void initState() {
@@ -76,7 +85,7 @@ class _HintLayerState extends State<HintLayer> with TickerProviderStateMixin {
       return;
     }
     if (_isLow != wasLow) _run(_low, _isLow, _lows);
-    if (_isFull != wasFull) _run(_full, _isFull, widget.plan.more.length);
+    if (_isFull != wasFull) _run(_full, _isFull, _mores);
   }
 
   void _run(AnimationController c, bool come, int n) {
@@ -117,31 +126,49 @@ class _HintLayerState extends State<HintLayer> with TickerProviderStateMixin {
     );
   }
 
+  List<Widget> _over(AnimationController c, List<PlacedLabel> labels, int n) {
+    if (labels.isEmpty) return const [];
+    double shown(int i) => _step(c, i, n).value;
+    return [
+      for (final p in [
+        LabelMarkPainter(labels, dark: widget.dark, shown: shown, repaint: c),
+        LabelPainter(labels, shown: shown, repaint: c),
+      ])
+        Positioned.fill(
+          child: IgnorePointer(child: RepaintBoundary(child: CustomPaint(painter: p))),
+        ),
+    ];
+  }
+
   @override
   Widget build(BuildContext context) {
-    final plan = widget.plan, picture = widget.picture;
+    final plan = widget.plan, picture = widget.picture, a = plan.lowOver.length, b = plan.moreOver.length;
     final notes = [if (_isLow) ...plan.low, if (_isFull) ...plan.more];
-    final lows = _lows;
+    final over = [if (_isLow) ...plan.lowOver, if (_isFull) ...plan.moreOver];
+    final lows = _lows, mores = _mores;
     return Stack(
       clipBehavior: Clip.none,
       children: [
-        if (notes.isNotEmpty)
+        if (_isLow) ..._over(_low, plan.lowOver, lows),
+        if (_isFull) ..._over(_full, plan.moreOver, mores),
+        if (notes.isNotEmpty || over.isNotEmpty)
           Positioned.fill(
             key: const Key('scribble-notes'),
             child: Semantics(
-              label: [for (final n in notes) n.note.spoken].join('. '),
+              label: [for (final l in over) '${l.word} = ${l.text}', for (final n in notes) n.note.spoken].join('. '),
               child: Stack(
                 clipBehavior: Clip.none,
                 children: [
-                  for (final (i, n) in plan.low.indexed) _still(n.place, _step(_low, i, lows), (o) => NotePainter(n, o)),
+                  for (final (i, n) in plan.low.indexed) _still(n.place, _step(_low, a + i, lows), (o) => NotePainter(n, o)),
                   if (_isFull)
-                    for (final (i, n) in plan.more.indexed) _still(n.place, _step(_full, i, plan.more.length), (o) => NotePainter(n, o)),
+                    for (final (i, n) in plan.more.indexed) _still(n.place, _step(_full, b + i, mores), (o) => NotePainter(n, o)),
                 ],
               ),
             ),
           ),
         if (_isLow && picture != null)
-          _still(picture.$1.parts.single.place, _step(_low, plan.low.length, lows), (o) => _PicturePainter(picture.$1, picture.$2, o)),
+          _still(picture.$1.parts.single.place, _step(_low, a + plan.low.length, lows), (o) => _PicturePainter(picture.$1, picture.$2, o)),
+        if (!widget.done)
         for (final icon in plan.icons)
           Positioned.fromRect(
             key: ValueKey(icon),

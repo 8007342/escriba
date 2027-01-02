@@ -7,6 +7,7 @@ import 'package:escriba/scribbles/other_answers.dart';
 import 'package:escriba/scribbles/scribble_controller.dart';
 import 'package:escriba/scribbles/spoken_place.dart';
 import 'package:escriba/scribbles/steps.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../app/app_helpers.dart';
@@ -175,6 +176,52 @@ void main() {
         await closeApp(tester, s);
       });
     }
+
+    testWidgets('the page shows the word that was written, and nothing that belongs to the missing one', (tester) async {
+      await open(tester);
+      expect(c.also, ['felino']);
+      final box = tester.getRect(find.byKey(const Key('slot-scribble')));
+      await write(tester, 'felino');
+      final labels = tester.widget<Semantics>(find.ancestor(of: find.byKey(const Key('scribble-labels')), matching: find.byType(Semantics)).first).properties.label!;
+      expect(labels, contains('felino'));
+      expect(labels, isNot(contains('gato')));
+      expect(labels, isNot(contains('=')), reason: 'the meaning is that of the missing word');
+      expect(c.readings.where((w) => !w.inTitle && w.start >= c.sentence!.text.indexOf('{}') && w.end <= c.sentence!.text.indexOf('{}') + 4), isEmpty);
+      expect(tester.getRect(find.byKey(const Key('slot-scribble'))), box);
+      await closeApp(tester, s);
+    });
+
+    testWidgets('another word in one of several boxes', (tester) async {
+      ScribbleController.source = _Source(OtherAnswers.parse('{"schema":1,"also":[["es.home.5","gato",["felino"],[]]]}'), only: sentenceOf('es.home.5'));
+      grader = FakeGrader()..legible = false;
+      s = await testServices(
+        grader: grader,
+        profile: calibratedProfile(targets: ['latn-es']).copyWith(
+          settings: {ScribbleKeys.deck: {'seed': 7}, ScribbleKeys.next: 'off', ScribbleKeys.from: 'words', ScribbleKeys.read: {'es': {'ok': 5}}},
+        ),
+      );
+      c = scribblesOf(await pumpReal(tester, ipad, s));
+      await tester.pump(const Duration(milliseconds: 50));
+      await toScribble(tester);
+      for (var i = 0; i < 20 && c.cells.length < 2; i++) {
+        c.next();
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+      expect(c.sentence!.task, ScribbleTask.words);
+      expect(c.cells.length, greaterThan(1), reason: c.sentence!.answer);
+      final wanted = c.also.single;
+      grader.reads = {wanted};
+      for (var i = 0; i < c.cells.length; i++) {
+        await writeInBox(tester, c, cell: i);
+      }
+      await check(tester);
+      await tester.pump(const Duration(milliseconds: 900));
+      expect(c.phase, ScribblePhase.right);
+      expect(c.said!.answer, wanted);
+      expect(c.cells.every((x) => x.right == true), isTrue);
+      expect(c.feedback!.hints.single.text, contains('the sentence had: ${c.sentence!.answer}'));
+      await closeApp(tester, s);
+    });
 
     testWidgets('a word that is not listed is not right, nor any without the file', (tester) async {
       await open(tester);

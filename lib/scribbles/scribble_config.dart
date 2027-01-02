@@ -11,6 +11,22 @@ abstract final class ScribbleConfig {
   /// whose ink is read, against [readBand] for words.
   static const letterWide = 0.72, letterWideJoined = 0.9, letterSquare = 0.86, letterBand = 0.045, readBand = 0.1;
 
+  /// An answer this much longer than its line is still written on one. A line
+  /// of several is this high against a box of one, and two boxes stand this
+  /// far apart (in heights).
+  static const squeeze = 1.5, lineOfMany = 0.84, betweenBoxes = 0.26;
+
+  /// The most lines of a box, and until how many answers of a word or more
+  /// were read each of several words has its own.
+  static const mostLines = 3, apartUntil = 8;
+
+  /// A sentence made from another (`steps.dart`) has its number and this much
+  /// more.
+  static const stepsApart = 4096;
+
+  /// Paper lower than this has room for the plainest page only.
+  static const lowPaper = 320.0;
+
   /// Text sizes.
   static const leastText = 0.045, mostText = 0.105;
 

@@ -43,7 +43,7 @@ void main() {
         all++;
         if (few.any((n) => n.kind == NoteKind.mistake)) mistakes++;
         final lots = notesFor(s, ScribbleHints.full, ['en', 'fr'], seed: 5).map((n) => n.kind);
-        expect(lots, contains(NoteKind.gloss), reason: s.id);
+        expect(lots.toSet().difference({NoteKind.word, NoteKind.mistake, NoteKind.related}), isEmpty, reason: 'no translation before the answer');
         expect(lots.length, greaterThanOrEqualTo(few.length));
       }
       // Korean is spelt nearly as it sounds, and its font is a subset. Many
@@ -77,20 +77,21 @@ void main() {
     }
   });
 
-  test('a reading in Latin letters leaves the answer out too', () {
-    for (final lang in ['ar', 'he', 'ko']) {
-      final all = [for (final s in loadShippedSentences(lang)) if (s.reading != null) s];
-      var shown = 0;
+  test('with help the words have their meaning over them; a trick is named, not told', () {
+    for (final lang in scribbleLangs) {
+      final all = withSteps(loadShippedSentences(lang), const ['fr']);
+      final help = loadShippedHelp(lang, lang == 'fr' ? 'en' : 'fr');
       for (final s in all) {
-        final n = notesFor(s, ScribbleHints.full, ['en']).where((n) => n.kind == NoteKind.reading).firstOrNull;
-        if (n == null) continue;
-        shown++;
-        expect(n.text, contains('___'), reason: s.id);
-        final read = s.reading!.trim().split(RegExp(r'\s+')), at = s.text.split('{}').first.trimLeft().split(RegExp(r'\s+')).length - 1;
-        final word = read[at].toLowerCase().replaceAll(RegExp(r'[^\p{L}ʿʾ]', unicode: true), '');
-        expect(n.text.toLowerCase().split(RegExp(r'[^\p{L}ʿʾ]+', unicode: true)), isNot(contains(word)), reason: '${s.id}: ${n.text}');
+        final h = help[s.number];
+        if (h == null || h.keys.isEmpty) continue;
+        final (:low, :more) = notesOf(s, const ['fr', 'en'], help: h);
+        expect([...low, ...more].any((n) => n.kind == NoteKind.word), isFalse, reason: s.id);
+        final tips = [for (final n in more) if (n.kind == NoteKind.tip) n.text];
+        expect(tips, [?tipOf(h.note?.sort)]);
+        if (h.note?.sort == NoteSort.pun && lang == 'en') {
+          expect(tips.single.toLowerCase().split(RegExp('[^a-z]+')), isNot(contains(s.answer.toLowerCase())), reason: s.id);
+        }
       }
-      expect(shown / all.length, greaterThan(0.6), reason: lang);
     }
   });
 
@@ -108,7 +109,7 @@ void main() {
           final spec = compose(s, library, page, i);
           final notes = notesFor(s, ScribbleHints.low, ['en', 'fr'], seed: i);
           final area = Rect.fromLTRB(page.margin, 0, page.size.width - 6, page.size.height - 6);
-          final taken = [spec.reading, ?spec.rail, for (final p in spec.parts) if (p is! SpecDrawing || !p.adornment) p.place];
+          final taken = [spec.reading, ?spec.buttons, for (final p in spec.parts) if (p is! SpecDrawing || !p.adornment) p.place];
           final doodles = [for (final d in spec.drawings) if (d.adornment) d];
           ({List<PlacedNote> notes, Set<SpecPart> gone}) put() =>
               placeNotes(notes, area: area, size: name == 'phone' ? 15 : 22, seed: i, taken: taken, doodles: doodles);

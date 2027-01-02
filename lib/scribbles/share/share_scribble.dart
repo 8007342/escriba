@@ -22,10 +22,11 @@ class ShareScribble extends StatefulWidget {
     required this.library,
     required this.languages,
     required this.onHold,
+    this.onClosed,
     this.side = tap,
   });
 
-  /// How well it was written: only a "woah!" is offered.
+  /// How well it was written.
   final RewardLevel level;
   final WrittenScribble scribble;
   final ScribbleLibrary library;
@@ -35,8 +36,11 @@ class ShareScribble extends StatefulWidget {
   final List<String> languages;
 
   /// Holds the page. With a time: it does not turn by itself before that has
-  /// passed from now. With null (the icon was tapped): not at all any more.
+  /// passed from now. With null (the icon was tapped): not before [onClosed].
   final void Function(Duration? least) onHold;
+
+  /// The sheet is closed again.
+  final VoidCallback? onClosed;
 
   /// Side of the icon's tap area.
   final double side;
@@ -65,7 +69,7 @@ class _ShareScribbleState extends State<ShareScribble> {
   ScribbleLibrary? _axolotl;
   late Future<void> _files;
 
-  bool get _offered => widget.level == RewardLevel.woah && ShareScribble.possible;
+  bool get _offered => ShareScribble.possible;
 
   @override
   void initState() {
@@ -76,9 +80,8 @@ class _ShareScribbleState extends State<ShareScribble> {
   @override
   void didUpdateWidget(ShareScribble old) {
     super.didUpdateWidget(old);
-    final was = old.level == RewardLevel.woah && ShareScribble.possible;
     final another = old.scribble.seed != widget.scribble.seed || old.scribble.sentence.id != widget.scribble.sentence.id;
-    if (_offered && (!was || another)) _offer();
+    if (_offered && another) _offer();
   }
 
   void _offer() {
@@ -121,7 +124,10 @@ class _ShareScribbleState extends State<ShareScribble> {
           },
           lines: lines,
           language: lines.languageOf(widget.languages),
-          onClose: _sheet.hide,
+          onClose: () {
+            _sheet.hide();
+            widget.onClosed?.call();
+          },
         );
       },
       child: Semantics(

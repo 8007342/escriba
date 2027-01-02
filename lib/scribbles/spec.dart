@@ -223,6 +223,9 @@ class SpecInk extends SpecPart {
   ];
 }
 
+/// Where a part of the answer is written, and which.
+typedef SpecCell = ({Turned place, String text});
+
 /// A composed page.
 class ScribbleSpec {
   const ScribbleSpec({
@@ -236,6 +239,10 @@ class ScribbleSpec {
     required this.cleared,
     required this.ink,
     this.letter = false,
+    this.cells = const [],
+    this.stacked = false,
+    this.foot,
+    this.cue,
   });
 
   /// Ids of the sentence and of the template.
@@ -243,8 +250,22 @@ class ScribbleSpec {
   final int seed;
   final Size size;
 
-  /// Where the answer is written, turned with its line.
+  /// Where the answer is written, turned with its line; the first box, when
+  /// each word has its own.
   final Turned box;
+
+  /// The parts the answer is written in, in reading order. Empty: all of it in
+  /// [box].
+  final List<SpecCell> cells;
+
+  /// The [cells] are the lines of [box]; else each is a box.
+  final bool stacked;
+
+  /// Kept free for the tools under the sentence (null: none asked for).
+  final Turned? foot;
+
+  /// Where a word about the box stands, under it.
+  final Turned? cue;
 
   /// Kept free for the controls beside the box (null: none asked for).
   final Turned? rail;
@@ -267,34 +288,45 @@ class ScribbleSpec {
   Iterable<SpecDrawing> get drawings => parts.whereType();
 
   /// The box with the band around it whose ink is still read.
-  Turned get reading => box.grow(box.size.height * (letter ? ScribbleConfig.letterBand : ScribbleConfig.readBand));
+  Turned get reading =>
+      box.grow((stacked ? cells.first.place.size.height : box.size.height) * (letter ? ScribbleConfig.letterBand : ScribbleConfig.readBand));
+
+  /// Where the controls beside the box can be touched: they stand upright
+  /// however the box is turned.
+  Turned? get buttons => buttonsAt(rail);
+  static Turned? buttonsAt(Turned? rail) => rail == null
+      ? null
+      : Turned.rect(Rect.fromCenter(center: rail.center, width: rail.size.width / railShown, height: rail.size.height));
+
+  /// The controls are drawn on this much of the width they take.
+  static const railShown = 0.86;
+
+  /// The same for every box.
+  List<Turned> get readings => stacked || cells.length < 2
+      ? [reading]
+      : [for (final c in cells) c.place.grow(c.place.size.height * ScribbleConfig.readBand)];
 
   /// Without some of its [parts].
-  ScribbleSpec without(Set<SpecPart> gone) => ScribbleSpec(
-    sentence: sentence,
-    template: template,
-    seed: seed,
-    size: size,
-    box: box,
-    rail: rail,
-    parts: [for (final p in parts) if (!gone.contains(p)) p],
-    cleared: cleared,
-    ink: ink,
-    letter: letter,
-  );
+  ScribbleSpec without(Set<SpecPart> gone) => _with([for (final p in parts) if (!gone.contains(p)) p]);
 
   /// With [more] on top: the newest ink.
-  ScribbleSpec plus(List<SpecPart> more) => ScribbleSpec(
+  ScribbleSpec plus(List<SpecPart> more) => _with([...parts, ...more]);
+
+  ScribbleSpec _with(List<SpecPart> parts) => ScribbleSpec(
     sentence: sentence,
     template: template,
     seed: seed,
     size: size,
     box: box,
     rail: rail,
-    parts: [...parts, ...more],
+    parts: parts,
     cleared: cleared,
     ink: ink,
     letter: letter,
+    cells: cells,
+    stacked: stacked,
+    foot: foot,
+    cue: cue,
   );
 
   Map<String, Object?> toJson() => {
@@ -304,6 +336,9 @@ class ScribbleSpec {
     'size': [size.width, size.height],
     'box': box.toJson(),
     'rail': rail?.toJson(),
+    if (cells.isNotEmpty) 'cells': [for (final c in cells) [c.text, ...c.place.toJson()]],
+    'foot': ?foot?.toJson(),
+    'cue': ?cue?.toJson(),
     'parts': [for (final p in parts) p.toJson()],
   };
 }

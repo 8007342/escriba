@@ -1,8 +1,9 @@
 /// The pencil notes that help to read a scribble (`nf-scribbles` D10,
-/// `r2-scribbles` D6): words with their meaning, a mistake struck out beside
-/// the right spelling, and with full hints a related sentence, the reading
-/// and what it all means. None of them shows what stands in the gap. Where
-/// they lie is up to `notes_layout.dart`.
+/// `r4-page` D3): a mistake struck out beside the right spelling, words with
+/// their meaning that have no room over them, and with full hints a related
+/// sentence and what kind of trick is played. None of them shows what stands
+/// in the gap, and none says what it all means. Where they lie is up to
+/// `notes_layout.dart`.
 library;
 
 import 'package:flutter/foundation.dart' show immutable;
@@ -12,7 +13,7 @@ import 'misspell.dart';
 import 'model.dart';
 import 'mulberry.dart';
 
-enum NoteKind { word, mistake, related, reading, gloss }
+enum NoteKind { word, mistake, related, tip }
 
 @immutable
 class ScribbleNote {
@@ -53,8 +54,25 @@ List<ScribbleNote> notesFor(ScribbleSentence s, ScribbleHints level, List<String
   return [...low, if (level == ScribbleHints.full) ...more];
 }
 
-/// The Low notes for [s], and what Full adds to them.
-({List<ScribbleNote> low, List<ScribbleNote> more}) notesOf(ScribbleSentence s, List<String> understood, {int seed = 0}) {
+/// What may be said of a note before the answer: that there is a trick, and of
+/// what kind. Never which word.
+String? tipOf(NoteSort? sort) => switch (sort) {
+  NoteSort.pun => 'word play! it sounds like something else',
+  NoteSort.joke => 'this is a joke',
+  NoteSort.untrue => 'do not believe it!',
+  NoteSort.misspelt => 'a word is spelled wrong on purpose',
+  NoteSort.idiom => 'the words do not mean what they say',
+  NoteSort.usage || null => null,
+};
+
+/// The Low notes for [s], and what Full adds to them. With [help] its words
+/// have their meaning over them instead.
+({List<ScribbleNote> low, List<ScribbleNote> more}) notesOf(
+  ScribbleSentence s,
+  List<String> understood, {
+  int seed = 0,
+  ScribbleHelp? help,
+}) {
   final lang = noteLanguage(s.lang, understood);
   final r = Mulberry32.stream(seed, 'notes');
   final gap = _Gap(s);
@@ -78,21 +96,19 @@ List<ScribbleNote> notesFor(ScribbleSentence s, ScribbleHints level, List<String
     if (mistakes.length >= 2) break;
     if (mistaken(w) case final n?) mistakes[w] = n;
   }
+  final over = help != null && help.keys.isNotEmpty;
   final plain = [
-    for (final w in words)
+    for (final w in over ? const <Glossed>[] : words)
       if (!mistakes.containsKey(w))
         if (meaning(w) case final m?) ScribbleNote(NoteKind.word, w.text, meaning: m),
   ];
-  final spelt = [...mistakes.values], few = [...spelt.take(1), ...plain, ...spelt.skip(1)].take(3).toList();
+  final spelt = [...mistakes.values], few = [...spelt.take(1), ...plain, ...spelt.skip(1)].take(over ? 1 : 3).toList();
   return (
     low: few,
     more: [
-      if (s.gloss[lang] case final g? when g.isNotEmpty)
-        ScribbleNote(NoteKind.gloss, gap.hide(g.replaceAll(RegExp(r'\s*\n\s*'), ' '))),
+      if (tipOf(help?.note?.sort) case final t?) ScribbleNote(NoteKind.tip, t),
       for (final n in [...spelt, ...plain]) if (!few.contains(n)) n,
       if (s.related case final r? when !gap.shownBy(r.text)) ScribbleNote(NoteKind.related, r.text, meaning: meaning(r)),
-      if (s.reading case final r? when r.isNotEmpty)
-        if (gap.hideReading(r) case final t?) ScribbleNote(NoteKind.reading, t),
     ],
   );
 }
@@ -142,43 +158,5 @@ class _Gap {
     if (_word.length < 2 && !_dense) return text;
     final it = RegExp.escape(_word);
     return text.replaceAll(RegExp(_dense ? it : '(?<![\\p{L}\\p{M}])$it(?![\\p{L}\\p{M}])', caseSensitive: false, unicode: true), blank);
-  }
-
-  /// A reading in Latin letters spells the answer too: its word at the gap is
-  /// left out, and the same word elsewhere (null: the words do not pair up).
-  String? _hideWord(String text) {
-    final gap = RegExp(r'\s+');
-    final read = text.trim().split(gap), full = s.full.trim();
-    if (full.split(gap).length != read.length) return null;
-    final lead = s.full.length - s.full.trimLeft().length;
-    final first = gap.allMatches(full.substring(0, _from - lead)).length;
-    final count = s.answer.split(gap).length;
-    String bare(String w) => w.toLowerCase().replaceAll(RegExp(r'[^\p{L}\p{M}ʿʾ]', unicode: true), '');
-    final out = {for (final w in read.skip(first).take(count)) bare(w)};
-    return [
-      for (final w in read) out.contains(bare(w)) ? '$blank${RegExp(r'[.,!?…]*$').stringMatch(w)}' : w,
-    ].join(' ');
-  }
-
-  /// The reading in kana holds a missing kana among many: only the one at the
-  /// gap is hidden (null: it is not found).
-  String? hideReading(String text) {
-    if (!_dense) return _hideWord(text);
-    if (!s.isLetter) return hide(text);
-    if (!RegExp(r'^[ぁ-ヿ]+$').hasMatch(s.answer)) return text;
-    final [before, after] = s.text.split('{}');
-    final kana = RegExp(r'[ぁ-ヿ]*$').stringMatch(before)!, next = RegExp(r'^[ぁ-ヿ]*').stringMatch(after)!;
-    for (var n = 4; n >= 1; n--) {
-      final a = kana.substring(kana.length - (n < kana.length ? n : kana.length));
-      final b = next.substring(0, n < next.length ? n : next.length);
-      final at = text.indexOf('$a${s.answer}$b');
-      if (a.isEmpty && b.isEmpty) return null;
-      if (at < 0) continue;
-      final from = at + a.length;
-      final out = text.replaceRange(from, from + s.answer.length, blank);
-      // The same word may be said twice.
-      return _word.length < 2 ? out : out.replaceAll(_word, blank);
-    }
-    return null;
   }
 }

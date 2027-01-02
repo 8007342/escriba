@@ -86,7 +86,9 @@ void main() {
       print('$name: $pages pages, ${watch.elapsedMilliseconds / pages} ms each, $plain plain, $small with small text');
       expect(wrong, isEmpty, reason: '${wrong.length} of $pages:\n${wrong.take(25).join('\n')}');
       expect(plain / pages, lessThan(0.04));
-      expect(small / pages, lessThan(0.002));
+      // On a phone the box of a long sentence keeps room for its longest
+      // accepted word; the text gives way before the box does.
+      expect(small / pages, lessThan(0.003));
       expect(watch.elapsedMilliseconds / pages, lessThan(50));
     });
   }
@@ -183,6 +185,7 @@ List<String> _faults(ScribbleSentence s, ScribbleSpec spec, ScribblePage page, S
     ink += x.place.area * a.weight;
     if (a.shows(s.avoid) || a.spoils.contains(s.item)) out.add('${a.id} gives it away');
     if (reading.hits(x.place)) out.add('${a.id} in the box');
+    if (spec.buttons?.hits(x.place) ?? false) out.add('${a.id} on a button');
     if (l.any((t) => t.place.grow(-1, -t.place.size.height * 0.1).hits(x.place))) out.add('${a.id} on text');
     if (!inside(x.place.bounds)) out.add('${a.id} off the paper');
     for (final o in d.skip(i + 1)) {
