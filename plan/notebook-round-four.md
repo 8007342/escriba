@@ -153,6 +153,12 @@ sometimes, even when the guide is traced with great care.
     Whimsicalness under "topics"; the axolotl suggesting settings, and coming
     back after "erase everything".
 
+Measured on 2027-01-02: mmBERT-small ranks the fitting word first in 76 to 78%
+of pairs (bar 90%) and needs about 1.3 GB, so no trial on an iPad; the lists
+stay, and the 14B only proposes words here. Korean accepts 35.5% of tidy words
+with one look-alike letter wrong, with or without lists: to be fixed in the
+reader (work/r4-hangul) before the Hangul testers start.
+
 A first try (qwen2.5:14b in the forge, http://inference:11434): 4 of 4 English and
 Spanish translations judged right, with the false friends; of 4 replaceable words
 it refused 2 good ones (food for meal, hogar for casa).
