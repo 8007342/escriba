@@ -52,7 +52,13 @@ class ScribblePainter extends CustomPainter {
 
   /// Nothing but white paper in the box and the band around it.
   void _clear(Canvas canvas) {
-    final r = spec.reading;
+    final all = spec.readings;
+    for (final (i, r) in all.indexed) {
+      _clearAt(canvas, r, last: i == all.length - 1);
+    }
+  }
+
+  void _clearAt(Canvas canvas, Turned r, {required bool last}) {
     canvas.save();
     canvas.translate(r.center.dx, r.center.dy);
     canvas.rotate(r.angle);
@@ -65,7 +71,7 @@ class ScribblePainter extends CustomPainter {
     );
     // On a dark ground the controls beside the box need white paper too.
     final dark = (_ground?.paper?.computeLuminance() ?? 1) < 0.3;
-    if (spec.rail case final q? when dark) {
+    if (spec.rail case final q? when dark && last) {
       final d = q.center - r.center, c = math.cos(r.angle), n = math.sin(r.angle);
       final x = d.dx * c + d.dy * n, y = d.dy * c - d.dx * n;
       canvas.drawRRect(

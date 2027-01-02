@@ -212,7 +212,7 @@ class NotePainter extends CustomPainter {
         final w = q.toRect().deflate(u * 0.04);
         canvas.drawPath(hand.strike(Rect.fromLTRB(w.left, w.top + w.height * 0.16, w.right, w.bottom + w.height * 0.16)), penPaint(NotebookPalette.redPen, width: math.max(1.5, u * 0.085)));
       }
-    } else if (p.note.kind == NoteKind.gloss) {
+    } else if (p.note.kind == NoteKind.tip) {
       canvas.drawPath(_ring(r, u * 0.5, u * 0.34), penPaint(faint, width: 1.3));
     } else if (p.note.kind == NoteKind.word && p.seed % 3 == 0) {
       canvas.drawPath(hand.underline(r.translate(0, -u * 0.12), amp: 1.1), penPaint(faint, width: 1.2));
@@ -228,7 +228,7 @@ class NotePainter extends CustomPainter {
 /// would cut through their ends, and not quite closed.
 Path _ring(Rect text, double dx, double dy) {
   final r = Rect.fromLTRB(text.left - dx, text.top - dy, text.right + dx, text.bottom + dy);
-  final hand = Hand.of('gloss');
+  final hand = Hand.of('tip');
   final path = Path();
   const steps = 64;
   // As round as the corners of the text allow.

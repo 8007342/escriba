@@ -10,6 +10,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/painting.dart';
 
+import 'cells.dart';
 import 'face.dart';
 import 'library.dart';
 import 'model.dart';
@@ -29,6 +30,15 @@ class ScribblePage {
     this.rail = Size.zero,
     this.spare = 0,
     this.pictures = false,
+    this.lines = 1,
+    this.apart = false,
+    this.above = 0,
+    this.aboveTitle = 0,
+    this.foot = 0,
+    this.under = 0,
+    this.also = const [],
+    this.cue = Size.zero,
+    this.floor = 0,
   });
 
   final Size size;
@@ -52,6 +62,54 @@ class ScribblePage {
 
   /// Whether a drawing of the word asked for may stand among the others.
   final bool pictures;
+
+  /// The most lines a long answer is written on, in one box.
+  final int lines;
+
+  /// Several words have a box each.
+  final bool apart;
+
+  /// Room over every line of the sentence, and of the title, for what stands
+  /// over its words.
+  final double above, aboveTitle;
+
+  /// With less room for what comes beside the sentence.
+  ScribblePage less({double? above, double? foot, double under = 0, double low = 1, bool corner = true, int? lines, bool? apart}) => ScribblePage(
+    size,
+    margin: margin,
+    leftHanded: leftHanded,
+    keepOut: corner ? keepOut : const [],
+    leastBox: leastBox * low,
+    rail: rail,
+    pictures: pictures,
+    lines: lines ?? this.lines,
+    apart: apart ?? this.apart,
+    above: above ?? this.above,
+    aboveTitle: above == null ? aboveTitle : 0,
+    foot: foot ?? this.foot,
+    also: also,
+    cue: low < 1 ? Size.zero : cue,
+    floor: floor,
+    under: under,
+  );
+
+  /// What may be written instead of the answer: the box is wide enough for the
+  /// longest of them.
+  final List<String> also;
+
+  /// From the bottom up, where no button may stand: a small note of the app
+  /// lies there at times.
+  final double floor;
+
+  /// Room under the first box, at its left end, for a word about it.
+  final Size cue;
+
+  /// Room under the sentence for the tools.
+  final double foot;
+
+  /// Paper left under that, for a slip that is laid there later. Notes and
+  /// doodles may lie on it till then.
+  final double under;
 }
 
 const _gapMark = '\uFFFC';
@@ -67,7 +125,44 @@ ScribbleSpec compose(
   ScribbleFace? face,
   List<String> recent = const [],
   String? template,
-}) => _Composer(s, library, page, seed, face ?? ScribbleFace.of(s.lang)).run(recent, template);
+}) {
+  ScribbleSpec? on(ScribblePage p, {bool plainly = true, bool yields = false, double holds = 1, bool flows = false}) =>
+      _Composer(s, library, p, seed, face ?? ScribbleFace.of(s.lang)).run(recent, template, plainly: plainly, yields: yields, holds: holds, flows: flows);
+  // A long sentence on small paper gives up first what comes beside it, then
+  // a part of the width of its box, and at last the size of its letters.
+  final beside = page.under + page.spare > 0;
+  // A phone on its side has room for the plainest page only.
+  if (page.size.height < ScribbleConfig.lowPaper) {
+    return on(page.less(), yields: true, holds: 0.78) ??
+        on(page.less(above: 0, low: 0.75), yields: true, holds: 0.78) ??
+        on(page.less(above: 0, low: 0.75, corner: false), yields: true, holds: 0) ??
+        on(page.less(above: 0, foot: 0, low: 0.75), yields: true, holds: 0) ??
+        on(page.less(above: 0, foot: 0, low: 0.75, corner: false), yields: true, holds: 0) ??
+        on(page.less(above: 0, foot: 0, low: 0.5, corner: false), yields: true, holds: 0) ??
+        on(page.less(above: 0, foot: 0, low: 0.5, corner: false, lines: 1, apart: false), yields: true, holds: 0, flows: true)!;
+  }
+  return on(page, plainly: false) ??
+      (page.under > 0 ? on(page.less(under: page.under * 0.7), plainly: false) : null) ??
+      (page.under > 0 ? on(page.less(under: page.under * 0.55), plainly: false) : null) ??
+      (page.under > 0 ? on(page.less(under: page.under * 0.4), plainly: false) : null) ??
+      (beside ? on(page.less(), plainly: false) : null) ??
+      on(page) ??
+      (beside ? on(page.less()) : null) ??
+      (page.above > 0 ? on(page.less(above: page.above / 2)) : null) ??
+      on(page.less(above: page.above / 2), holds: 0.78) ??
+      (page.under > 0 ? on(page.less(above: page.above / 2, under: page.under * 0.55), yields: true) : null) ??
+      on(page.less(above: page.above / 2), yields: true) ??
+      on(page.less(above: 0), yields: true) ??
+      on(page.less(above: 0), yields: true, holds: 0.78) ??
+      on(page.less(above: 0, foot: 0), yields: true, holds: 0.78) ??
+      on(page.less(above: 0, foot: 0), yields: true, holds: 0) ??
+      // At last lower lines, and some of it under the corner that lifts after
+      // the answer.
+      on(page.less(above: 0, foot: 0, low: 0.75), yields: true, holds: 0) ??
+      on(page.less(above: 0, foot: 0, low: 0.75, corner: false), yields: true, holds: 0) ??
+      on(page.less(above: 0, foot: 0, low: 0.5, corner: false), yields: true, holds: 0) ??
+      on(page.less(above: 0, foot: 0, low: 0.5, corner: false, lines: 1, apart: false), yields: true, holds: 0, flows: true)!;
+}
 
 /// The text as the lines it is written in: its own, or the items of a list and
 /// the turns of a conversation written in one go.
@@ -105,15 +200,18 @@ List<String> scribbleLines(ScribbleSentence s) {
 class _Block {
   double w = 0, h = 0;
   final List<(SpecPart Function(Turned), Rect)> parts = [];
-  Rect? box, rail;
+  List<Rect> boxes = [];
+  Rect? rail, foot, cue;
 
   /// Grows it by [l], [t], [r] and [b].
   void pad(double l, double t, double r, double b) {
     for (var i = 0; i < parts.length; i++) {
       parts[i] = (parts[i].$1, parts[i].$2.translate(l, t));
     }
-    box = box?.translate(l, t);
+    boxes = [for (final x in boxes) x.translate(l, t)];
     rail = rail?.translate(l, t);
+    foot = foot?.translate(l, t);
+    cue = cue?.translate(l, t);
     w += l + r;
     h += t + b;
   }
@@ -160,6 +258,50 @@ class _Composer {
   late final double boxH =
       math.max(W * ScribbleConfig.boxHeight, page.leastBox) * (s.isLetter && face.dense ? ScribbleConfig.letterSquare : 1);
 
+  /// The words with a box each, or all of the answer.
+  late final List<String> boxed = page.apart && !s.isWhole && s.answer.contains(' ') ? s.answer.split(' ') : [s.answer];
+
+  /// The widest text each box must hold: its own, or what may stand there too.
+  late final List<String> longest = [
+    for (final (i, t) in boxed.indexed)
+      [
+        t,
+        for (final o in page.also)
+          if (boxed.length == 1)
+            o
+          else if (o.split(' ') case final w when w.length == boxed.length)
+            w[i],
+      ].reduce((a, b) => _natural(b) > _natural(a) ? b : a),
+  ];
+
+  /// The same for one box.
+  String get _asOne => longest.length == 1 ? longest.single : s.answer;
+
+  /// How wide the box [i] must be at least, so that its text can be written at
+  /// a good size: as wide as its line can be for the longest.
+  double _must(int i) {
+    final n = _signsOf(longest[i]);
+    if (n < 2) return 0;
+    final wish = boxH * (face.square ? 0.62 : face.joined ? 0.24 : 0.28) * n;
+    return _holds * math.min(wish, _widestBox * 0.8) * (stack.length > 1 ? 1 / stack.length : 1);
+  }
+
+  /// A box with a line of its own, beside the controls.
+  late final double _widestBox = math.min(W * ScribbleConfig.boxWidest, W * (1 - ScribbleConfig.edge) - page.margin - W * 0.04 - page.rail.width);
+
+  /// The lines the one box has.
+  late final List<String> stack = () {
+    // A word is never broken; only Japanese has no spaces to go by.
+    final breaks = s.answer.contains(' ') || face.dense && s.answer.runes.length > 5;
+    if (page.lines < 2 || boxed.length > 1 || !breaks) return [s.answer];
+    final wide = _natural(longest.single), most = _widestBox;
+    // A little too long is written a little smaller.
+    return wide <= most * ScribbleConfig.squeeze ? [s.answer] : linesOf(s.answer, math.min(page.lines, (wide / most / ScribbleConfig.squeeze).ceil()));
+  }();
+
+  /// The height of the whole box.
+  late final double tall = stack.length == 1 ? boxH : boxH * ScribbleConfig.lineOfMany * stack.length;
+
   // ------------------------------------------------------------------- inks
 
   static const _write = [Color(0xFF1F2E5A), Color(0xFF26282E), Color(0xFF2F4FA8)];
@@ -180,7 +322,10 @@ class _Composer {
 
   // --------------------------------------------------------------- choosing
 
-  ScribbleSpec run(List<String> recent, String? wanted) {
+  ScribbleSpec? run(List<String> recent, String? wanted, {bool plainly = false, bool yields = false, double holds = 1, bool flows = false}) {
+    _flows = flows;
+    _yield = yields;
+    _holds = holds;
     final r = Mulberry32.stream(seed, 'ink');
     write = r.pick(_write);
     accent = r.pick(_accents);
@@ -210,12 +355,15 @@ class _Composer {
         order.add(t);
       }
     }
-    for (final t in order) {
-      final spec = _try(t, plain: false);
-      if (spec != null) return spec;
+    if (!plainly) {
+      for (final t in order) {
+        final spec = _try(t, plain: false);
+        if (spec != null) return spec;
+      }
+      return null;
     }
     final plain = lib.templates.firstWhere((t) => t.id == 'plain');
-    return _try(plain, plain: true)!;
+    return _try(plain, plain: true);
   }
 
   /// Whether a drawing may be on this page at all.
@@ -268,6 +416,7 @@ class _Composer {
     final used = <String>{};
     final rows = <_Row>[];
     final flip = face.rtl ? -1 : 1;
+    final lines = _flows ? [this.lines.join(' ')] : this.lines, title = _flows && !s.isWhole ? null : s.title;
 
     for (final (i, row) in t.rows.indexed) {
       final (lo, hi) = row.angle;
@@ -282,10 +431,10 @@ class _Composer {
         ..mark = row.marks.isEmpty ? null : r.pick(row.marks);
       switch (row.type) {
         case 'title':
-          if (s.title != null) rows.add(make());
+          if (title != null) rows.add(make());
         case 'side':
           final a = make()..art = _mains(used, row.want, art, 1);
-          if (s.title != null || a.art.isNotEmpty) rows.add(a);
+          if (title != null || a.art.isNotEmpty) rows.add(a);
         case 'body':
           if (row.bubbles && lines.length > 1) {
             for (final (k, l) in lines.indexed) {
@@ -316,12 +465,7 @@ class _Composer {
           if (k.isNotEmpty) rows.add(make()..frame = r.pick(k));
       }
     }
-    if (plain) {
-      final got = _place(t, rows, r, art, used, plain: true);
-      if (got != null) return got;
-      _yield = true;
-      return _place(t, rows, r, art, used, plain: true);
-    }
+    if (plain) return _place(t, rows, r, art, used, plain: true);
     // First everything, then without what can be spared.
     final got = _place(t, rows, r, art, used);
     if (got != null) return got;
@@ -331,12 +475,20 @@ class _Composer {
 
   ScribbleSpec? _place(ScribbleTemplate t, List<_Row> rows, Mulberry32 r, Mulberry32 art, Set<String> used, {bool plain = false}) {
     var top = H * 0.03, bottom = H * 0.97;
+    // What is laid under the buttons later lies above the corner that lifts.
+    if (page.under > 0) {
+      for (final k in page.keepOut) {
+        if (k.center.dy > H / 2) bottom = math.min(bottom, k.top);
+      }
+    }
     final left = page.margin + W * 0.025, right = W * (1 - ScribbleConfig.edge) - W * 0.015;
     final start = r.between(1.12, 1.34);
     for (var round = 0; round < 2; round++) {
       final spec = _fit(t, rows, Rect.fromLTRB(left, top, right, bottom), start, Mulberry32(hash32([seed, round, 7])), art, used, plain);
       if (spec != null) return spec;
-      if (page.keepOut.isEmpty) return null;
+      if (page.keepOut.isEmpty && page.floor == 0) return null;
+      // What is laid under the buttons later may lie on the floor.
+      bottom = math.min(bottom, H - math.max(0, page.floor - page.under));
       for (final k in page.keepOut) {
         if (k.center.dy > H / 2) {
           bottom = math.min(bottom, k.top);
@@ -487,11 +639,13 @@ class _Composer {
           piece += c;
           final mark = '。、！？」!?'.contains(c);
           final far = runes.length - since > 9 && piece.length >= 3 && 'はがをにでともへや'.contains(c);
-          final aside = !s.isLetter && c == _gapMark || '「『'.contains(next) && next.isNotEmpty;
+          final before = !s.isLetter && next == _gapMark;
+          final aside = !s.isLetter && c == _gapMark || before || '「『'.contains(next) && next.isNotEmpty;
           if ((mark || far || aside) && next.isNotEmpty && !_noStart.hasMatch(next) && (next != _gapMark || mark || !s.isLetter) && !_noEnd.hasMatch(piece)) {
             put();
             if (mark) since = i + 1;
             _glue.add(out.length);
+            if (before && !mark && !far) _torn.add(out.length);
           }
         }
         put();
@@ -502,29 +656,63 @@ class _Composer {
     return out;
   }
 
+  /// Of those, before the box: a word may go on there, so a line ends there
+  /// only for want of room.
+  final Set<int> _torn = {};
+
   /// Places in the last [_tokens] where no space stood.
   final Set<int> _glue = {};
 
   /// The plainest page takes a shorter box rather than none.
   bool _yield = false;
 
+  /// Nothing else helps: one box, no title (but for what a whole sentence is asked by),
+  /// and the lines run on.
+  bool _flows = false;
+
+  /// How much of the width its text needs a box must have: all of it, where
+  /// any page comes out.
+  double _holds = 1;
+
+  /// The characters that take room of their own.
+  static int _signsOf(String text) =>
+      text.runes.where((c) => c >= 0x20 && !(c >= 0x0591 && c <= 0x05C7) && !(c >= 0x064B && c <= 0x065F)).length;
+
+  /// The width [text] is written in when there is room.
+  double _natural(String text) {
+    final n = _signsOf(text);
+    return n <= 1 ? boxH : boxH * (0.3 + (face.square ? 0.94 : 0.55) * n * 1.1);
+  }
+
   double _boxWidth(double room) {
-    final n = s.answer.runes.where((c) => c >= 0x20 && !(c >= 0x0591 && c <= 0x05C7) && !(c >= 0x064B && c <= 0x065F)).length;
     // The same for every letter of a script, so that it does not tell i from m.
     if (s.isLetter) {
       return boxH * (face.square ? 1 : face.joined ? ScribbleConfig.letterWideJoined : ScribbleConfig.letterWide);
     }
-    if (n <= 1) return boxH;
-    // A whole sentence takes what there is.
-    if (s.isWhole) return math.min(W * ScribbleConfig.boxWidest, room);
-    final each = face.square ? 0.94 : 0.55;
-    return math.min(math.min(boxH * (0.3 + each * n * 1.1), W * ScribbleConfig.boxWidest), room);
+    // Lines, and a whole sentence, take what there is.
+    if (s.isWhole || stack.length > 1) return math.min(W * ScribbleConfig.boxWidest, room);
+    final wide = _natural(_asOne);
+    return wide == boxH ? boxH : math.min(math.min(wide, W * ScribbleConfig.boxWidest), room);
   }
+
+  /// The boxes of a line, from the [first] on, in [room] for all of them.
+  List<double> _widthsOf(int first, int count, double room) {
+    if (boxed.length == 1) return [_boxWidth(room)];
+    final wide = [for (var i = first; i < first + count; i++) math.min(_natural(longest[i]), W * ScribbleConfig.boxWidest)];
+    final k = math.min(1.0, room / wide.fold(0.0, (a, b) => a + b));
+    return [for (final w in wide) w * k];
+  }
+
+  double _railRoom = 0;
+
+  static int _marks(String line) => _gapMark.allMatches(line).length;
 
   _Block? _body(_Row row, double k, double room, bool plain) {
     var (pl, pt, pr, pb) = _padding(row.frame);
     if (face.rtl) (pl, pr) = (pr, pl);
     _patched = _solid(row.frame);
+    // The controls stand upright beside a turned box.
+    _railRoom = page.rail.width + page.rail.height / 2 * math.sin(row.angle).abs();
     // Before the text gets small, the box gets narrower.
     final tiny = plain && _yield;
     final least = tiny ? 0.026 : ScribbleConfig.leastText;
@@ -539,24 +727,28 @@ class _Composer {
     final b = _Block();
     final rows = <(List<String>, bool, int)>[]; // pieces, starts a paragraph, paragraph
     for (final (p, line) in row.lines.indexed) {
-      final broken = _break(line.replaceFirst('{}', _gapMark), size, inner);
+      final broken = _break(line.replaceFirst('{}', [for (final _ in boxed) _gapMark].join(' ')), size, inner);
       if (broken == null) return null;
       for (final (i, l) in broken.indexed) {
         rows.add(([l], i == 0, p));
       }
     }
-    final widths = <double>[];
+    final widths = <double>[], firsts = <int>[];
+    var seen = 0;
     for (final (l, _, _) in rows) {
-      widths.add(_lineWidth(l.first, size, inner));
+      firsts.add(seen);
+      widths.add(_lineWidth(l.first, seen, size, inner));
+      seen += _marks(l.first);
     }
-    final widest = widths.fold(0.0, math.max);
+    final widest = math.max(widths.fold(0.0, math.max), page.foot > 0 ? math.min(inner, math.max(W * 0.5, 5.6 * 44)) : 0.0);
     final centred = row.align == 'center' && !signs;
     var y = 0.0;
     var number = 0;
     for (final (i, (l, first, para)) in rows.indexed) {
       final line = l.first;
       final hasBox = line.contains(_gapMark);
-      final h = hasBox ? boxH * 1.2 + size * 0.1 : size * face.line;
+      y += page.above;
+      final h = hasBox ? math.max(tall + boxH * 0.2 + size * 0.1, _hasRail(line, firsts[i]) ? page.rail.height : 0.0) : size * face.line;
       if (first && para > 0) y += size * (signs ? 0.28 : 0.2);
       final slack = widest - widths[i];
       final lead = centred ? slack / 2 : 0.0; // from the side the writing starts
@@ -582,36 +774,49 @@ class _Composer {
       if (!hasBox) {
         _write1(b, line, at(0, widths[i]), face.body, size, colour, pen);
       } else {
-        final cut = line.indexOf(_gapMark);
-        var before = line.substring(0, cut), after = line.substring(cut + 1);
-        final gap1 = _gap(before.endsWith(' '), size), gap2 = _gap(after.startsWith(' '), size);
-        before = before.trimRight();
-        after = after.trimLeft();
-        if (face.joined && s.isLetter) (before, after) = arabicJoins(before, s.answer, after);
-        final rail = page.rail.width;
+        final words = line.split(_gapMark), count = words.length - 1, first = firsts[i];
+        if (face.joined && s.isLetter) {
+          final (a, z) = arabicJoins(words[0], s.answer, words[1]);
+          words
+            ..[0] = a
+            ..[1] = z;
+        }
+        final rest = _restWidth(line, first, size), wide = _widthsOf(first, count, inner - rest);
+        final rail = _hasRail(line, first) ? _railRoom : 0.0;
         // The controls stand at the line's end on the hand's side.
         final railFirst = rail > 0 && (page.leftHanded != face.rtl);
         var x = railFirst ? rail : 0.0;
-        if (before.isNotEmpty) {
-          final w = widthOf(before, face.body, size);
-          _write1(b, before, at(x, w), face.body, size, colour, pen);
-          x += w + gap1;
-        }
-        final rest = (before.isEmpty ? 0 : widthOf(before, face.body, size) + gap1) + (after.isEmpty ? 0 : widthOf(after, face.body, size) + gap2);
-        final bw = _boxWidth(inner - rest - rail);
-        final slot = at(x, bw);
-        b.box = Rect.fromCenter(center: slot.center, width: bw, height: boxH);
-        x += bw;
-        if (after.isNotEmpty) {
-          x += gap2;
-          final w = widthOf(after, face.body, size);
-          _write1(b, after, at(x, w), face.body, size, colour, pen);
-          x += w;
+        for (final (j, piece) in words.indexed) {
+          final t = piece.trim();
+          if (t.isNotEmpty) {
+            if (j > 0) x += _gap(piece.startsWith(' '), size);
+            final w = widthOf(t, face.body, size);
+            _write1(b, t, at(x, w), face.body, size, colour, pen);
+            x += w;
+            if (j < count) x += _gap(piece.endsWith(' '), size);
+          } else if (j > 0 && j < count) {
+            x += boxH * ScribbleConfig.betweenBoxes;
+          }
+          if (j == count) break;
+          final bw = wide[j], slot = at(x, bw);
+          b.boxes.add(Rect.fromCenter(center: slot.center, width: bw, height: tall));
+          x += bw;
         }
         if (rail > 0) {
           final spot = at(railFirst ? 0 : x, rail);
-          b.rail = Rect.fromCenter(center: spot.center, width: rail * 0.86, height: math.min(page.rail.height, h));
+          b.rail = Rect.fromCenter(center: spot.center, width: page.rail.width * ScribbleSpec.railShown, height: page.rail.height);
         }
+      }
+      if (hasBox && firsts[i] == 0 && !page.cue.isEmpty) {
+        final box = b.boxes.first;
+        final c = Rect.fromLTWH(
+          math.max(0, math.min(box.left, widest + indent - page.cue.width)),
+          box.bottom + boxH * ScribbleConfig.readBand,
+          page.cue.width,
+          page.cue.height,
+        );
+        b.cue = c;
+        y = math.max(y, c.bottom - h);
       }
       y += h;
     }
@@ -631,6 +836,11 @@ class _Composer {
       final colour = f == 'bubble' || f == 'bubble2' ? (row.first.isEven ? write : second) : f == 'boxed' || f == 'cloudy' ? second : write;
       final own = row.seed, u = size, kind = f == 'bar' && face.rtl ? 'bar2' : f;
       b.parts.insert(0, ((p) => SpecSketch(p, kind, ink: colour, seed: own, unit: u, paper: paper), Rect.fromLTWH(0, 0, b.w, b.h)));
+    }
+    if (page.foot > 0 && row.first + row.lines.length == lines.length) {
+      b
+        ..foot = Rect.fromLTWH(pl * pad, b.h, b.w - (pl + pr) * pad, page.foot)
+        ..h += page.foot + page.under;
     }
     return b;
   }
@@ -664,27 +874,38 @@ class _Composer {
   /// White paper is laid under the box: a joined letter must not reach it.
   bool _patched = false;
 
-  double _lineWidth(String line, double size, double inner) {
-    final w = _restWidth(line, size);
-    return line.contains(_gapMark) ? w + _boxWidth(math.max(0, inner - w)) : w;
+  /// [first]: how many boxes stand in the lines before.
+  double _lineWidth(String line, int first, double size, double inner) {
+    final w = _restWidth(line, first, size), n = _marks(line);
+    return n == 0 ? w : w + _widthsOf(first, n, math.max(0, inner - w)).fold(0.0, (a, b) => a + b);
   }
 
-  /// A line without its box.
-  double _restWidth(String line, double size) {
-    final cut = line.indexOf(_gapMark);
-    if (cut < 0) return widthOf(line, face.body, size);
-    final before = line.substring(0, cut), after = line.substring(cut + 1);
-    var w = page.rail.width;
-    if (before.trim().isNotEmpty) w += widthOf(before.trimRight(), face.body, size) + _gap(before.endsWith(' '), size);
-    if (after.trim().isNotEmpty) w += widthOf(after.trimLeft(), face.body, size) + _gap(after.startsWith(' '), size);
+  /// The controls stand beside the last box.
+  bool _hasRail(String line, int first) => line.contains(_gapMark) && first + _marks(line) == boxed.length;
+
+  /// A line without its boxes.
+  double _restWidth(String line, int first, double size) {
+    if (!line.contains(_gapMark)) return widthOf(line, face.body, size);
+    final words = line.split(_gapMark);
+    var w = _hasRail(line, first) ? _railRoom : 0.0;
+    for (final (j, t) in words.indexed) {
+      if (t.trim().isEmpty) {
+        if (j > 0 && j < words.length - 1) w += boxH * ScribbleConfig.betweenBoxes;
+        continue;
+      }
+      w += widthOf(t.trim(), face.body, size);
+      if (j > 0) w += _gap(t.startsWith(' '), size);
+      if (j < words.length - 1) w += _gap(t.endsWith(' '), size);
+    }
     return w;
   }
 
   /// [line] in lines no wider than [room], as even as they can be.
   List<String>? _break(String line, double size, double room) {
     _glue.clear();
+    _torn.clear();
     final t = _tokens(line);
-    final glue = {..._glue};
+    final glue = {..._glue}, torn = {..._torn};
     String join(int a, int b) {
       final o = StringBuffer(t[a]);
       for (var i = a + 1; i < b; i++) {
@@ -696,26 +917,45 @@ class _Composer {
 
     // What the answer needs; a long one is content with a box of twice its
     // height, or with a whole line.
-    final whole = _boxWidth(room - page.rail.width);
+    final whole = _boxWidth(room - _railRoom);
     // Square characters need no more than their own squares.
     final ideal = _boxWidth(double.infinity);
-    final squares = face.square ? boxH * (0.1 + 0.75 * s.answer.runes.length) : double.infinity;
-    final least = math.min(math.min(whole, squares), math.max(math.min(ideal, boxH * 2), ideal * 0.62)) * (_yield ? 0.6 : 1);
-    final n = t.length;
+    final squares = face.square ? boxH * (0.1 + 0.75 * _signsOf(_asOne)) : double.infinity;
+    final wish = math.min(math.min(whole, squares), math.max(math.min(ideal, boxH * 2), ideal * 0.62)) * (_yield ? 0.6 : 1);
+    final least = math.max(wish, boxed.length == 1 ? _must(0) : 0.0);
+    // No room for the longest text on this paper: another look is needed.
+    if (boxed.length == 1 && least > whole + 0.5) return null;
+    final n = t.length, before = [0];
+    for (final x in t) {
+      before.add(before.last + _marks(x));
+    }
+    // With a box for each word, one that is narrower than its word needs
+    // stands on the next line.
+    double needs(int first, int count) => boxed.length == 1
+        ? least
+        : [for (var i = first; i < first + count; i++) math.min(_natural(longest[i]), W * ScribbleConfig.boxWidest)].fold(0.0, (a, b) => a + b) * (_yield ? 0.5 : 0.8);
+    // Each of the boxes of a line, too.
+    bool roomy(int first, int count, double room) {
+      if (boxed.length == 1 || count == 0) return true;
+      final w = _widthsOf(first, count, room);
+      return [for (var i = 0; i < count; i++) w[i] >= _must(first + i) - 0.5].every((x) => x);
+    }
+
+
     final cost = List.filled(n + 1, double.infinity)..[0] = 0;
     final from = List.filled(n + 1, 0);
     for (var b = 1; b <= n; b++) {
       for (var a = b - 1; a >= 0; a--) {
         final l = join(a, b);
-        final gap = l.contains(_gapMark), rest = _restWidth(l, size);
-        final w = gap ? rest + _boxWidth(math.max(0, room - rest)) : rest;
+        final gap = l.contains(_gapMark), rest = _restWidth(l, before[a], size);
+        final w = _lineWidth(l, before[a], size, room);
         // The gap's line must leave room to write in.
-        if (w > room + 0.5 || gap && room - rest < least - 0.5) {
+        if (w > room + 0.5 || gap && room - rest < needs(before[a], before[b] - before[a]) - 0.5 || gap && !roomy(before[a], before[b] - before[a], room - rest)) {
           if (widthOf(l.replaceAll(_gapMark, ''), face.body, size) > room) break;
           continue;
         }
         final slack = (room - w) / room;
-        final c = cost[a] + 0.12 + (b == n ? slack * slack * 0.25 + (b - a == 1 && n > 2 && !gap ? 0.25 : 0) : slack * slack);
+        final c = cost[a] + 0.12 + (torn.contains(a) ? 1.2 : 0) + (b == n ? slack * slack * 0.25 + (b - a == 1 && n > 2 && !gap ? 0.25 : 0) : slack * slack);
         if (c < cost[b]) {
           cost[b] = c;
           from[b] = a;
@@ -818,6 +1058,7 @@ class _Composer {
         b.parts.insert(0, ((p) => SpecSketch(p, f, ink: write, seed: own, unit: px, paper: paper), Rect.fromLTWH(0, 0, b.w, b.h)));
       }
       assert(all.width <= b.w + 0.01);
+      if (page.aboveTitle > 0) b.pad(0, page.aboveTitle, 0, 0);
       return b;
     }
     return null;
@@ -913,14 +1154,20 @@ class _Composer {
     // The spare paper goes between the rows, by chance; too much of it stays
     // below, where a doodle or the hand can lie.
     final share = [for (var i = 0; i <= rows.length; i++) i == 0 ? r.between(0.25, 0.8) : i == rows.length ? r.between(0.5, 1.1) : r.between(0.7, 1.5)];
+    // For what is laid under the buttons the paper is wanted below.
+    if (page.under > 0) {
+      share.first *= 0.3;
+      share.last *= 2;
+    }
     final sum = share.reduce((a, b) => a + b);
     final most = math.max(W * 0.13, H * 0.1);
     final gaps = [for (final x in share) math.min(spare * x / sum, most)];
     final rest = spare - gaps.reduce((a, b) => a + b);
-    gaps[0] += rest * r.between(0.15, 0.4);
+    gaps[0] += rest * r.between(0.15, 0.4) * (page.under > 0 ? 0.3 : 1);
 
     final texts = <SpecPart>[], pictures = <SpecPart>[], grounds = <SpecPart>[], marks = <SpecPart>[], solid = <Turned>[];
-    Turned? box, rail;
+    Turned? rail, foot, cue;
+    final boxes = <Turned>[];
     var cleared = false;
     var y = area.top + gaps[0];
     for (final (i, row) in rows.indexed) {
@@ -953,34 +1200,67 @@ class _Composer {
           case SpecInk(): // only `sprinkle` makes them, later
         }
       }
-      if (b.box != null) {
-        box = put(b.box!);
+      if (b.boxes.isNotEmpty) {
+        boxes.addAll(b.boxes.map(put));
         cleared = _solid(row.frame);
       }
       if (b.rail != null) rail = put(b.rail!);
+      if (b.foot != null) foot = put(b.foot!);
+      if (b.cue != null) cue = put(b.cue!);
       y += row.size.height + gaps[i + 1];
     }
-    if (box == null) return null;
-    final reading = box.grow(box.size.height * (s.isLetter ? ScribbleConfig.letterBand : ScribbleConfig.readBand));
+    if (boxes.isEmpty) return null;
+    final box = boxes.first;
+    ScribbleSpec made(List<SpecPart> parts) => ScribbleSpec(
+      sentence: s.id,
+      template: t.id,
+      seed: seed,
+      size: page.size,
+      box: box,
+      rail: rail,
+      parts: parts,
+      cleared: cleared,
+      ink: write,
+      letter: s.isLetter,
+      cells: boxes.length > 1
+          ? [for (final (i, b) in boxes.indexed) (place: b, text: boxed[i])]
+          : [
+              if (stack.length > 1)
+                for (final (i, t) in stack.indexed) (place: _strip(box, i), text: t),
+            ],
+      stacked: boxes.length == 1 && stack.length > 1,
+      foot: foot,
+      cue: cue,
+    );
+
+    final readings = made(const []).readings;
 
     // The box and the words must be clear of what the app keeps.
     for (final k in page.keepOut) {
       final z = Turned.rect(k);
-      if (reading.hits(z) || (rail?.hits(z) ?? false) || texts.any((x) => x.place.hits(z)) || pictures.any((x) => x.place.hits(z))) return null;
+      if (readings.any((r) => r.hits(z)) || (rail?.hits(z) ?? false) || (foot?.hits(z) ?? false) || texts.any((x) => x.place.hits(z)) || pictures.any((x) => x.place.hits(z))) return null;
     }
-    if (!plain) _wordMark(t, texts, marks, grounds, reading, rail, r);
+    if (!plain) _wordMark(t, texts, marks, grounds, readings, rail, r);
 
+    final buttons = ScribbleSpec.buttonsAt(rail);
+    if (math.max(foot?.bounds.bottom ?? 0, buttons?.bounds.bottom ?? 0) > H - page.floor) return null;
+    if (pictures.any((x) => (buttons?.hits(x.place) ?? false) || readings.any(x.place.hits))) return null;
     final fixed = [
-      reading,
-      // The controls as they stand, higher than a narrow line.
-      if (rail != null) Turned(rail.center, page.rail, 0),
+      ...readings,
+      ?buttons,
+      ?foot,
+      ?cue,
       ...solid,
       for (final x in texts) x.place.grow(W * 0.012, x.place.size.height * ScribbleConfig.aroundText),
+      // And what will stand over the words.
+      if (page.above > 0)
+        for (final x in texts.cast<SpecText>())
+          if (!x.title) _over(x.place, page.above),
       for (final x in marks) x.place,
       for (final k in page.keepOut) Turned.rect(k),
     ];
     final adorned = plain && s.tags.isEmpty ? const <SpecDrawing>[] : _adorn(t, fixed, pictures.cast(), art, used);
-    final free = W * H - box.area - texts.fold(0.0, (a, x) => a + x.place.area);
+    final free = W * H - boxes.fold(0.0, (a, b) => a + b.area) - texts.fold(0.0, (a, x) => a + x.place.area);
     double inked(Iterable<SpecDrawing> l) => l.fold(0, (a, d) => a + d.place.area * lib.byId[d.id]!.weight);
     final keep = [...adorned];
     while (keep.isNotEmpty && inked([...pictures.cast(), ...keep]) > free * ScribbleConfig.mostInk) {
@@ -988,18 +1268,19 @@ class _Composer {
     }
     // Alone it would be the answer.
     if (![...pictures.cast<SpecDrawing>(), ...keep].any((d) => !d.hint && _drawn(lib.byId[d.id]!))) keep.removeWhere((d) => d.hint);
-    return ScribbleSpec(
-      sentence: s.id,
-      template: t.id,
-      seed: seed,
-      size: page.size,
-      box: box,
-      rail: rail,
-      parts: [...grounds, ...pictures, ...keep, ...texts, ...marks],
-      cleared: cleared,
-      ink: write,
-      letter: s.isLetter,
-    );
+    return made([...grounds, ...pictures, ...keep, ...texts, ...marks]);
+  }
+
+  /// The [i]th line of the [box].
+  Turned _strip(Turned box, int i) {
+    final h = box.size.height / stack.length, y = (i - (stack.length - 1) / 2) * h;
+    return Turned(box.center + Offset(-math.sin(box.angle) * y, math.cos(box.angle) * y), Size(box.size.width, h), box.angle);
+  }
+
+  /// The paper [high] over [p].
+  static Turned _over(Turned p, double high) {
+    final y = -(p.size.height + high) / 2;
+    return Turned(p.center + Offset(-math.sin(p.angle) * y, math.cos(p.angle) * y), Size(p.size.width, high), p.angle);
   }
 
   static const _framing = {
@@ -1008,7 +1289,7 @@ class _Composer {
   };
 
   /// A line, a ring or a highlighter at one word of the sentence.
-  void _wordMark(ScribbleTemplate t, List<SpecPart> texts, List<SpecPart> marks, List<SpecPart> grounds, Turned reading, Turned? rail, Mulberry32 r) {
+  void _wordMark(ScribbleTemplate t, List<SpecPart> texts, List<SpecPart> marks, List<SpecPart> grounds, List<Turned> readings, Turned? rail, Mulberry32 r) {
     final row = t.rows.where((x) => x.type == 'body').firstOrNull;
     if (row == null || row.marks.isEmpty) return;
     final kind = r.pick(row.marks);
@@ -1038,7 +1319,7 @@ class _Composer {
         _ => at(u * 0.56, w + u * 0.12, u * 0.2),
       };
       // It must fit its word, and touch nothing else.
-      if (place.hits(reading) || (rail != null && place.hits(rail))) continue;
+      if (readings.any(place.hits) || (rail != null && place.hits(rail))) continue;
       if (kind != 'highlight' && texts.any((o) => !identical(o, x) && o.place.grow(0, -o.place.size.height * 0.16).hits(place))) continue;
       if (kind == 'ring') {
         final line = x.text;

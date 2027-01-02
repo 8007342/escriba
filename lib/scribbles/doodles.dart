@@ -205,8 +205,10 @@ class _Sprinkler {
 
   late final Color first = r.pick(_pens), second = r.pick([for (final c in _pens) if (c != first) c]);
   late final List<(SpecPart?, Turned)> _solid = [
-    (null, spec.reading),
-    if (spec.rail case final q?) (null, q),
+    for (final r in spec.readings) (null, r),
+    if (spec.foot case final f?) (null, f),
+    if (spec.cue case final q?) (null, q),
+    if (spec.buttons case final q?) (null, q),
     for (final k in page.keepOut) (null, Turned.rect(k)),
     for (final t in taken) (null, t),
     for (final p in spec.parts)
@@ -230,7 +232,7 @@ class _Sprinkler {
       for (final (_, t) in _solid) t.grow(W * 0.012),
       for (final x in spec.texts)
         if (!x.title) Turned.rect(Rect.fromLTRB(page.margin * 0.9, x.place.bounds.top, W, x.place.bounds.bottom)),
-      Turned.rect(Rect.fromLTRB(page.margin * 0.9, spec.box.bounds.top, W, spec.box.bounds.bottom)),
+      for (final b in spec.readings) Turned.rect(Rect.fromLTRB(page.margin * 0.9, b.bounds.top, W, b.bounds.bottom)),
     ],
     within: _paper,
   );

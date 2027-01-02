@@ -9,6 +9,7 @@ import 'package:flutter/widgets.dart';
 
 import 'hint_icons.dart';
 import 'hints.dart';
+import 'labels.dart';
 import 'mulberry.dart';
 import 'notes_layout.dart';
 import 'spec.dart';
@@ -57,10 +58,13 @@ class HintShare {
 Turned placeOf(SpecPart p) => p is SpecSketch && p.kind == 'calendar' ? p.place.grow(4, p.place.size.height * 0.1) : p.place;
 
 class HintPlan {
-  const HintPlan({this.icons = const [], this.low = const [], this.more = const [], this.gone = const {}});
+  const HintPlan({this.icons = const [], this.low = const [], this.more = const [], this.lowOver = const [], this.moreOver = const [], this.gone = const {}});
 
   final List<PlacedIcon> icons;
   final List<PlacedNote> low, more;
+
+  /// The meanings over the words, for Low and for Full.
+  final List<PlacedLabel> lowOver, moreOver;
 
   /// The doodles that had to make way.
   final Set<SpecPart> gone;
@@ -70,6 +74,7 @@ class HintPlan {
   List<Turned> get taken => [
     for (final i in icons) i.place.grow(10),
     for (final n in [...low, ...more]) n.place,
+    for (final l in [...lowOver, ...moreOver]) l.place,
   ];
 
   /// Places [share] on [area]. [taken]: what nothing may touch. [doodles] may
@@ -86,6 +91,8 @@ class HintPlan {
     List<SpecPart> doodles = const [],
     Iterable<SpecText> lines = const [],
     Rect? margin,
+    List<PlacedLabel> lowOver = const [],
+    List<PlacedLabel> moreOver = const [],
   }) {
     final gone = <SpecPart>{}, fixed = [...taken], icons = <PlacedIcon>[];
     List<SpecPart> left() => [for (final d in doodles) if (!gone.contains(d)) d];
@@ -111,10 +118,8 @@ class HintPlan {
       return got.notes;
     }
 
-    // The translation needs the largest place, so it is the first to get one.
-    bool gloss(ScribbleNote n) => n.kind == NoteKind.gloss;
-    final whole = put(share.more.where(gloss).toList()), low = put(share.low);
-    return HintPlan(icons: icons, low: low, more: [...whole, ...put([for (final n in share.more) if (!gloss(n)) n])], gone: gone);
+    final low = put(share.low);
+    return HintPlan(icons: icons, low: low, more: put(share.more), lowOver: lowOver, moreOver: moreOver, gone: gone);
   }
 
   /// Anywhere on free paper, rather where there is air and far from [others];

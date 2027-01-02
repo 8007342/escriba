@@ -26,7 +26,7 @@ class _WordChoice {
           w.stateKey,
           () =>
               w.order + _tooShort(w) -
-              (p._pace.begun(w) ? 30000 : 0) -
+              p._pace.headStart(w) -
               200000 * (w.familiarity >= 0.6 ? w.familiarity : 0) +
               100000 * config.wordOrderNudge * (stableCardId('${p.sessionId}|${w.stateKey}') % 1009) / 1009,
         );

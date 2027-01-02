@@ -69,9 +69,10 @@ void main() {
           // some wait, but never two rounds of them.
           expect(due.take(10).skip(4).reduce(math.max), lessThanOrEqualTo(cardsPerSession), reason: '$due');
           expect(due.skip(10).reduce(math.max), lessThan(2 * cardsPerSession), reason: '$due');
-          // The words half learned go on from there, and are learned.
+          // The words half learned go on from there and are learned, before the
+          // many new ones: hardly any is left behind.
           final half = stored.values.where(halfLearned).map((s) => s.key);
-          expect(half.where((k) => r.states[k]!.state.isAcquiredOrBetter).length, greaterThan(half.length / 2));
+          expect(half.where((k) => r.states[k]!.state.isAcquiredOrBetter).length, greaterThan(half.length * 0.85));
         }
       });
     }

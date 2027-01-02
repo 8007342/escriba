@@ -1047,7 +1047,12 @@ class PracticeSlotView extends StatelessWidget {
     this.showModel = false,
     this.amongText = false,
     this.dashedBox = false,
+    this.ticked = true,
+    this.arrow = true,
   });
+
+  /// The ✓ or ✗ stands at this box, and the arrow of a right-to-left line.
+  final bool ticked, arrow;
 
   /// Words stand close beside the box: the ✓ / ✗ stays off them.
   final bool amongText;
@@ -1160,7 +1165,7 @@ class PracticeSlotView extends StatelessWidget {
             ),
           ),
         ...layers(layersOverInk),
-        if (mark case final fb? when !fb.kept && fb.help != FeedbackHelp.letGo)
+        if (mark case final fb? when ticked && !fb.kept && fb.help != FeedbackHelp.letGo)
           Positioned(
             left: amongText
                 ? (pen.leftHanded ? box.right - markSide * 0.9 : box.left - markSide * 0.1)
@@ -1176,7 +1181,7 @@ class PracticeSlotView extends StatelessWidget {
             ),
           ),
         // A right-to-left line, on the side away from the icons, low.
-        if (direction == TextDirection.rtl)
+        if (direction == TextDirection.rtl && arrow)
           Positioned(
             // In the red margin for a right hand.
             left: pen.leftHanded ? box.right - m.smallSize * 1.3 : box.left - 14 - m.smallSize * 1.2,

@@ -21,6 +21,7 @@ import 'package:escriba/notebook/pages/scribble_page.dart';
 import 'package:escriba/notebook/pages/settings/scribble_beta.dart';
 import 'package:escriba/scribbles/compose.dart' as compose;
 import 'package:escriba/scribbles/hint_icons.dart' show HintDoodle;
+import 'package:escriba/scribbles/labels.dart' show LabelPainter;
 import 'package:escriba/scribbles/model.dart';
 import 'package:escriba/scribbles/scribble_controller.dart';
 import 'package:escriba/scribbles/share/share_scribble.dart';
@@ -36,6 +37,16 @@ import '../perf/idle_frames_test.dart' show expectIdle;
 import 'scribble_app.dart';
 import 'scribble_helpers.dart';
 
+
+/// Until as many words are asked for.
+Future<void> several(WidgetTester tester, ScribbleController c, int words) async {
+  for (var i = 0; i < 20 && c.sentence!.answer.split(' ').length != words; i++) {
+    c.next();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+  }
+  expect(c.sentence!.answer.split(' '), hasLength(words));
+}
 
 class Shares extends PictureSharing {
   @override
@@ -65,7 +76,7 @@ Future<void> rubOut(WidgetTester tester, ScribbleController c) async {
   ], start: Duration(milliseconds: DateTime.now().millisecondsSinceEpoch % 100000), ms: 8, kind: PointerDeviceKind.stylus);
 }
 
-const cat = 'es.home.5', bird = 'es.animals.10', water = 'ko.food.2', noItem = 'es.animals.9';
+const cat = 'es.home.5', ball = 'es.sports.1', noItem = 'es.animals.9';
 
 void main() {
   setUpAll(() async {
@@ -172,13 +183,13 @@ void main() {
     });
   });
 
-  testWidgets('there is no way past it: only the rail, the hint icons, the sticker and the tabs', (tester) async {
+  testWidgets('there is no way past it: only the rail, the tools, the hint icons, the sticker and the tabs', (tester) async {
     for (final size in [ipad, portrait, phone]) {
       await open(tester, size: size);
       Set<String> buttons() => {
         for (final e in find.descendant(of: find.byType(ScribblePage), matching: find.byType(GestureDetector)).evaluate())
           if ((e.widget as GestureDetector).onTap != null)
-            for (final id in ['practice-check', 'ink-reset', 'practice-hint', 'practice-model', 'hint-icon-full', for (final d in HintDoodle.values) 'hint-icon-${d.name}'])
+            for (final id in ['practice-check', 'ink-reset', 'practice-hint', 'practice-model', 'hint-icon-full', 'scribble-read', 'scribble-sounds', 'scribble-meaning', for (final d in HintDoodle.values) 'hint-icon-${d.name}'])
               if (find.ancestor(of: find.byWidget(e.widget), matching: find.byKey(Key(id))).evaluate().isNotEmpty) id,
       };
       final all = find.descendant(of: find.byType(ScribblePage), matching: find.byType(GestureDetector)).evaluate().where((e) => (e.widget as GestureDetector).onTap != null);
@@ -232,11 +243,11 @@ void main() {
       await closeApp(tester, s);
     });
 
-    testWidgets('where a letter was missing, the word is credited', (tester) async {
-      await open(tester, only: bird);
+    testWidgets('a word credits the word', (tester) async {
+      await open(tester, only: ball);
       await answer(tester);
       expect(s.states.keys, [c.itemKey]);
-      expect(c.itemKey, 'word.latn-es.pájaro');
+      expect(c.itemKey, 'word.latn-es.pelota');
       await closeApp(tester, s);
     });
 
@@ -306,8 +317,8 @@ void main() {
     });
 
     for (final (what, id, from, size) in [
-      ('one word', bird, ScribbleTask.word, ipad),
-      ('one word on a phone', bird, ScribbleTask.word, phone),
+      ('one word', ball, ScribbleTask.word, ipad),
+      ('one word on a phone', ball, ScribbleTask.word, phone),
       ('a whole sentence', null, ScribbleTask.sentence, ipad),
       ('a whole sentence, upright', null, ScribbleTask.sentence, portrait),
     ]) {
@@ -354,7 +365,7 @@ void main() {
 
   group('the page turns', () {
     Future<String> right(WidgetTester tester, {String? next, SpeechService? speech}) async {
-      ScribbleController.source = FileScribbles(only: (x) => const {cat, bird, noItem}.contains(x.id));
+      ScribbleController.source = FileScribbles(only: (x) => const {cat, ball, noItem}.contains(x.id));
       await open(tester, only: null, settings: {ScribbleKeys.next: ?next}, speech: speech);
       grader.legible = true;
       await writeInBox(tester, c);
@@ -406,14 +417,13 @@ void main() {
       await closeApp(tester, s);
     });
 
-    testWidgets('a woah stays long enough to be shared', (tester) async {
-      ScribbleController.source = FileScribbles(only: (x) => x.id == water || x.id == 'ko.food.5' && c.answer != null);
-      await open(tester, only: water, targets: const ['hang'], settings: {ScribbleKeys.next: 'fast', learning.HintPrefs.progressKey: 'glimpse'});
+    testWidgets('a right answer can be shared, whatever its level', (tester) async {
+      ScribbleController.source = FileScribbles(only: (x) => x.id == ball || x.id == cat && c.answer != null);
+      await open(tester, only: ball, settings: {ScribbleKeys.next: 'fast'});
       grader.even = 0.97;
       await writeInBox(tester, c);
       await check(tester);
       final a = c.answer!;
-      expect(a.level, RewardLevel.woah);
       expect(a.strokes, hasLength(1));
       // The same look on another paper.
       final card = compose.compose(a.sentence, c.library!, compose.ScribblePage(const Size(1080, 1350)), a.seed, template: a.template);
@@ -421,9 +431,8 @@ void main() {
       final icon = tester.getRect(find.byType(ShareScribble)), corner = tester.getRect(find.byKey(const Key('scribble-corner')));
       expect(icon.size, const Size.square(ShareScribble.tap));
       expect(icon.overlaps(corner), isFalse);
-      await tester.pump(const Duration(milliseconds: 6800));
-      expect(identical(c.answer, a), isTrue);
-      await tester.pump(const Duration(milliseconds: 400));
+      // Left alone, it goes on as chosen.
+      await tester.pump(const Duration(milliseconds: 1300));
       await landed(tester);
       expect(c.answer, isNull);
       await closeApp(tester, s);
@@ -431,7 +440,7 @@ void main() {
   });
 
   testWidgets('sharing keeps the page', (tester) async {
-    await open(tester, only: water, targets: const ['hang'], settings: {ScribbleKeys.next: 'fast', learning.HintPrefs.progressKey: 'glimpse'});
+    await open(tester, only: ball, settings: {ScribbleKeys.next: 'fast'});
     grader.even = 0.97;
     await writeInBox(tester, c);
     await check(tester);
@@ -441,6 +450,11 @@ void main() {
     expect(find.byType(ShareSheet), findsOneWidget);
     await tester.pump(const Duration(seconds: 30));
     expect(identical(c.answer, a), isTrue);
+    // Closed again, the page goes on by itself.
+    tester.widget<ShareSheet>(find.byType(ShareSheet)).onClose();
+    await tester.pump();
+    expect(find.byType(ShareSheet), findsNothing);
+    expect(c.turnsByItself, isTrue);
     await closeApp(tester, s);
   });
 
@@ -569,6 +583,267 @@ void main() {
         expect((c.hints, c.flow.notes), (shown, shown));
         await closeApp(tester, s);
       }
+    });
+  });
+
+  group('a page that explains itself', () {
+    String said(StubSpeechService v) => v.spoken.map((r) => r.text).join(' | ');
+    const three = 'es.food.6', pun = 'en.countries.9', arabic = 'ar.cooking.1';
+
+    testWidgets('says what is asked for, and of what kind it is', (tester) async {
+      final semantics = tester.ensureSemantics();
+      for (final (id, asked) in [(ball, 'one word'), (three, '3 words')]) {
+        await open(tester, only: id, size: phone, settings: {ScribbleKeys.from: id == ball ? 'word' : 'words', ScribbleKeys.read: {'es': {'ok': 100}}});
+        await several(tester, c, id == ball ? 1 : 3);
+        expect(find.bySemanticsLabel(RegExp(asked)), findsAtLeastNWidgets(1), reason: id);
+        expect(find.byKey(Key('scribble-kind-${c.sentence!.kind}')), findsOneWidget);
+        await closeApp(tester, s);
+      }
+      semantics.dispose();
+    });
+
+    testWidgets('a box for each word, each read with its own word', (tester) async {
+      for (final size in [ipad, phone]) {
+        await open(tester, only: three, size: size, settings: {ScribbleKeys.from: 'words', ScribbleKeys.next: 'off'});
+        await several(tester, c, 3);
+        expect(c.cells, hasLength(3));
+        final words = [for (final cell in c.cells) cell.text];
+        expect(words.join(' '), c.sentence!.answer);
+        for (var i = 0; i < 3; i++) {
+          await writeInBox(tester, c, cell: i);
+          expect(c.cells[i].ink.inkStrokes, hasLength(1));
+        }
+        // The second one cannot be read.
+        grader
+          ..legible = false
+          ..reads = {words[0], words[2]};
+        await check(tester);
+        expect(c.phase, ScribblePhase.wrong);
+        expect(c.sentence!.answer.split(' '), contains(words[1]));
+        await tester.pump(const Duration(milliseconds: 900));
+        await expectIdle(tester, 'three boxes, wrong');
+        await tester.tap(find.byKey(const Key('ink-reset')));
+        await tester.pump();
+        expect([for (final cell in c.cells) cell.ink.inkStrokes.length], [0, 0, 0]);
+        grader.reads = words.toSet();
+        for (var i = 0; i < 3; i++) {
+          await writeInBox(tester, c, cell: i);
+        }
+        await check(tester);
+        expect(c.phase, ScribblePhase.right);
+        expect(c.answer!.strokes, hasLength(3));
+        await closeApp(tester, s);
+      }
+    });
+
+    testWidgets('a box left empty is not right', (tester) async {
+      await open(tester, only: three, settings: {ScribbleKeys.from: 'words'});
+      await several(tester, c, 3);
+      grader
+        ..legible = false
+        ..reads = {for (final cell in c.cells) cell.text};
+      await writeInBox(tester, c);
+      await writeInBox(tester, c, cell: 1);
+      await check(tester);
+      expect(c.phase, isNot(ScribblePhase.right));
+      await closeApp(tester, s);
+    });
+
+    testWidgets('lines broken elsewhere than the paper does are right too', (tester) async {
+      await open(tester, only: three, size: phone, settings: {ScribbleKeys.from: 'words', ScribbleKeys.next: 'off', ScribbleKeys.read: {'es': {'ok': 100}}});
+      for (var i = 0; i < 40 && !(c.cells.length > 1 && !c.apart); i++) {
+        c.next();
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      expect(c.apart, isFalse);
+      expect(c.cells.length, greaterThan(1));
+      // Neither line is what was expected there, all of it is.
+      grader
+        ..legible = false
+        ..reads = {c.sentence!.answer};
+      for (var i = 0; i < c.cells.length; i++) {
+        await writeInBox(tester, c, cell: i);
+      }
+      await check(tester);
+      expect(c.phase, ScribblePhase.right);
+      expect(c.answer!.strokes, hasLength(c.cells.length));
+      await closeApp(tester, s);
+    });
+
+    testWidgets('nothing says the missing word before it is there', (tester) async {
+      final voice = StubSpeechService(speakDuration: const Duration(milliseconds: 300));
+      await open(tester, only: three, speech: voice, settings: {ScribbleKeys.next: 'off'});
+      final x = c.sentence!, word = x.answer.split(' ').first;
+      expect(c.aloud, hasLength(2));
+      await tester.tap(find.byKey(const Key('scribble-read')));
+      await tester.pump(const Duration(milliseconds: 310));
+      expect(voice.spoken, hasLength(1));
+      // The pause stands for it.
+      await tester.pump(ScribbleController.gapPause - const Duration(milliseconds: 50));
+      expect(voice.spoken, hasLength(1));
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(voice.spoken, hasLength(2));
+      // A tap that reaches over the gap says nothing of it either.
+      for (var i = 0; i < x.full.length; i++) {
+        c.sayWord(i, x.full.length);
+        await tester.pump(const Duration(milliseconds: 20));
+      }
+      await tester.pump(const Duration(seconds: 1));
+      expect(said(voice), isNot(contains(word)));
+      voice.spoken.clear();
+      await answer(tester);
+      await tester.pump(const Duration(seconds: 2));
+      expect(said(voice), contains(x.answer));
+      voice.spoken.clear();
+      await tester.tap(find.byKey(const Key('scribble-read')));
+      await tester.pump(const Duration(seconds: 2));
+      expect(said(voice), contains(x.answer));
+      await closeApp(tester, s);
+    });
+
+    testWidgets('a tap on a word says that word', (tester) async {
+      final voice = StubSpeechService();
+      await open(tester, only: three, speech: voice);
+      await tester.pump(const Duration(milliseconds: 100));
+      final layer = tester.getRect(find.byKey(const Key('scribble-words')));
+      for (var y = layer.top + 8; y < layer.bottom && voice.spoken.isEmpty; y += 12) {
+        await tester.tapAt(Offset(layer.left + layer.width * 0.4, y));
+        await tester.pump(const Duration(milliseconds: 20));
+      }
+      expect(voice.spoken, isNotEmpty);
+      final t = voice.spoken.first.text;
+      expect('${c.sentence!.title} ${c.sentence!.text}', contains(t));
+      expect(t, isNot(contains(c.sentence!.answer)));
+      await closeApp(tester, s);
+    });
+
+    testWidgets('Latin letters on a tap, kept for the next page; the translation only afterwards', (tester) async {
+      for (final size in [ipad, portrait, phone]) {
+        await open(tester, only: arabic, size: size, targets: ['arab'], settings: {ScribbleKeys.next: 'off'});
+        expect(find.byKey(const Key('scribble-meaning')), findsNothing);
+        final box = tester.getRect(find.byKey(const Key('slot-scribble')));
+        expect(c.soundsShown, isFalse);
+        await tester.tap(find.byKey(const Key('scribble-sounds')));
+        await tester.pump();
+        await tester.pump(const Duration(seconds: 1));
+        expect(c.soundsShown, isTrue);
+        expect(s.profile.settings[ScribbleKeys.sounds], isTrue);
+        final gap = c.sentence!.text.indexOf('{}'), end = gap + c.sentence!.answer.length;
+        expect([for (final r in c.readings) if (!r.inTitle && r.start < end && r.end > gap) r.text], isEmpty);
+        await expectIdle(tester, 'how it sounds');
+        await answer(tester);
+        expect([for (final r in c.readings) if (!r.inTitle && r.start < end && r.end > gap) r.text], isNotEmpty);
+        expect(find.byKey(const Key('scribble-translation')), findsNothing);
+        await tester.tap(find.byKey(const Key('scribble-meaning')));
+        await tester.pump();
+        await tester.pump(const Duration(seconds: 1));
+        expect(find.byKey(const Key('scribble-translation')), findsOneWidget);
+        expect(tester.getRect(find.byKey(const Key('slot-scribble'))), box);
+        await expectIdle(tester, 'the translation');
+        await tester.tap(find.byKey(const Key('scribble-meaning')));
+        await tester.pump();
+        expect(find.byKey(const Key('scribble-translation')), findsNothing);
+        await closeApp(tester, s);
+      }
+    });
+
+    testWidgets('the Latin letters grow pale over known words, and come back on a tap', (tester) async {
+      await open(tester, only: arabic, targets: ['arab'], settings: {ScribbleKeys.next: 'off', ScribbleKeys.sounds: true});
+      final words = [for (final w in c.readings) if (!w.inTitle) w];
+      expect(words.length, greaterThanOrEqualTo(2));
+      String textOf(WordReading w) => c.sentence!.full.substring(w.start, w.end);
+      void know(WordReading w, learning.MasteryState state) =>
+          s.states['word.arab.${textOf(w)}'] = learning.ItemState(key: 'word.arab.${textOf(w)}', progress: learning.MasteryProgress(state: state));
+      know(words[0], learning.MasteryState.mastered);
+      know(words[1], learning.MasteryState.acquired);
+      List<LabelPainter> painted() => [
+        for (final e in find.descendant(of: find.byType(ScribblePage), matching: find.byType(CustomPaint)).evaluate())
+          if (e.widget case CustomPaint(key: const Key('scribble-labels'), :final LabelPainter painter)) painter,
+      ];
+      // What lies there stays as it is.
+      expect([for (final w in words) c.soundOf(w)], everyElement(1));
+      final asked = c.sentence!.id;
+      for (var i = 0; i < 12 && (i == 0 || c.sentence!.id != asked); i++) {
+        c.next();
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      expect([for (final w in c.readings) if (!w.inTitle) w], words);
+      expect([c.soundOf(words[0]), c.soundOf(words[1])], [0, 0.5]);
+      expect([for (final l in painted().single.labels) l.of], isNot(contains(words[0])));
+      c.sayWord(words[0].start, words[0].end);
+      await tester.pump();
+      expect(c.soundOf(words[0]), 1);
+      expect([for (final l in painted().single.labels) l.of], contains(words[0]));
+      expect(c.soundOf(words[1]), 0.5);
+      await closeApp(tester, s);
+    });
+
+    testWidgets('a wanted capital is announced under the box, until it is right', (tester) async {
+      for (final size in [ipad, portrait, phone]) {
+        await open(tester, only: pun, size: size, targets: ['latn-en'], settings: {ScribbleKeys.next: 'off'});
+        final cue = find.byKey(const Key('scribble-case-cue')), box = tester.getRect(find.byKey(const Key('slot-scribble')));
+        expect(tester.widget<Text>(cue).data, c.caseCue);
+        expect(tester.widget<Text>(cue).data!.toLowerCase(), isNot(contains(c.sentence!.answer.toLowerCase())));
+        final r = tester.getRect(cue);
+        // The outer band of the box is turned with it.
+        expect(r.top, greaterThan(box.bottom - 14));
+        expect(r.left, lessThan(box.center.dx));
+        await answer(tester);
+        expect(cue, findsNothing);
+        expect(tester.getRect(find.byKey(const Key('slot-scribble'))), box);
+        await closeApp(tester, s);
+        await open(tester, only: cat, size: size);
+        expect(cue, findsNothing);
+        await closeApp(tester, s);
+      }
+    });
+
+    testWidgets('a refusal leaves a quiet place beside the tools', (tester) async {
+      for (final size in [ipad, portrait, phone]) {
+        for (final (id, track) in [(cat, 'latn-es'), (arabic, 'arab')]) {
+          await open(tester, only: id, size: size, targets: [track]);
+          final free = find.byKey(const Key('scribble-after-refusal'));
+          expect(free, findsNothing);
+          await answer(tester, right: false);
+          expect(tester.getSize(free).width, greaterThanOrEqualTo(100), reason: '$id $size');
+          expect(tester.getSize(free).height, greaterThan(43.99));
+          await closeApp(tester, s);
+        }
+      }
+    });
+
+    testWidgets('the joke is explained after the answer, beside the text and the box', (tester) async {
+      for (final size in [ipad, portrait, phone]) {
+        for (final id in [pun, 'en.food.12', 'en.biology.7']) {
+          await open(tester, only: id, size: size, targets: ['latn-en'], settings: {ScribbleKeys.next: 'off'});
+          expect(c.help?.note, isNotNull, reason: id);
+          expect(find.byKey(const Key('scribble-why')), findsNothing);
+          await answer(tester);
+          final why = find.byKey(const Key('scribble-why'));
+          expect(why, findsOneWidget, reason: '$id $size');
+          final r = tester.getRect(why);
+          expect(r.overlaps(tester.getRect(find.byKey(const Key('slot-scribble'))).deflate(6)), isFalse, reason: '$id $size');
+          expect(r.height, greaterThan(70));
+          expect((Offset.zero & size).contains(r.topLeft) && (Offset.zero & size).contains(r.bottomRight), isTrue);
+          await tester.pump(const Duration(seconds: 2));
+          await expectIdle(tester, 'the explanation');
+          expect(tester.takeException(), isNull);
+          await closeApp(tester, s);
+        }
+      }
+    });
+
+    testWidgets('without help its icons are not there', (tester) async {
+      ScribbleController.source = FileScribbles(only: sentenceOf(cat))..helpless = true;
+      await open(tester, only: null, settings: {ScribbleKeys.next: 'off'});
+      await answer(tester);
+      for (final k in ['scribble-meaning', 'scribble-why', 'scribble-sounds']) {
+        expect(find.byKey(Key(k)), findsNothing, reason: k);
+      }
+      expect(tester.takeException(), isNull);
+      await closeApp(tester, s);
     });
   });
 

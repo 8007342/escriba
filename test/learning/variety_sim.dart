@@ -118,6 +118,10 @@ class Variety {
   /// the sum of the chances.
   double lettersKept = 0, wordsKept = 0;
 
+  /// The letters alone, without blocks made of others; and all of them, where
+  /// a block can also be put together from its letters, as the learner does.
+  double plainKept = 0, writable = 0;
+
   /// And right after the last card.
   double get wordsNow => nowBy.last;
 
@@ -379,6 +383,9 @@ Variety practise(
   }
   final later = clock.t.add(const Duration(days: 7));
   out.lettersKept = letters.values.where((m) => m.strength < 1000).fold(0, (a, m) => a + (m.at == null || m.strength <= 0 ? 0 : m.chance(later)));
+  final learned = [for (final i in deck.letters) if (letters[i.stateKey]!.strength < 1000) i];
+  out.plainKept = learned.where((i) => i.madeOf.isEmpty).fold(0, (a, i) => a + (letters[i.stateKey]!.strength <= 0 ? 0 : letters[i.stateKey]!.chance(later)));
+  out.writable = learned.fold(0, (a, i) => a + (letters[i.stateKey]!.at == null && i.madeOf.isEmpty ? 0 : able(i.stateKey, later)));
   out.wordsKept = words.values.fold(0, (a, m) => a + (m.strength <= 0 ? 0 : m.chance(later)));
   for (final d in decks) {
     double kept(Iterable<String> keys, Map<String, _Memory> of) => keys.toSet().fold(0, (a, k) {

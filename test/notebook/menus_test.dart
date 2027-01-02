@@ -201,7 +201,8 @@ void main() {
   for (final size in [ipad, portrait, const Size(744, 1133), const Size(656, 944), phone, const Size(360, 780), const Size(844, 390)]) {
     for (final left in [false, true]) {
       testWidgets('no note covers anything at $size, ${left ? 'left' : 'right'} hand', (t) async {
-        await open(t, size, grader: FakeGrader(legible: false));
+        // The same scribbles in every run.
+        await open(t, size, grader: FakeGrader(legible: false), settings: {ScribbleKeys.deck: const {'seed': 3}});
         vms.practice.setPen(vms.practice.quickSettings.pen.copyWith(leftHanded: left));
         vms.practice.scribbles!.hints = ScribbleHints.full;
         await t.pump(const Duration(milliseconds: 500));
@@ -257,6 +258,19 @@ void main() {
         expect(c.phase, isNot(ScribblePhase.writing));
         await t.pump(const Duration(milliseconds: 500));
         await clear('a Scribble that was checked');
+        // Where there is least paper: many scribbles, each with its own look.
+        if (size.height < 500) {
+          // The note about the check has gone.
+          await t.pump(TabNotes.stays);
+          final seen = <String>{};
+          for (var i = 0; i < 40; i++) {
+            c.next();
+            await t.pump(const Duration(milliseconds: 300));
+            seen.add(c.sentence!.id);
+            await clear('${c.sentence!.id}, seed ${c.seed}');
+          }
+          expect(seen.length, greaterThan(30));
+        }
         await closeApp(t, s);
       });
     }

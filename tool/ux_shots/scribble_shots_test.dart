@@ -22,7 +22,7 @@ import '../../test/scribbles/scribble_app.dart';
 import '../../test/scribbles/scribble_page_test.dart' show Shares;
 
 /// What to do before the picture.
-enum Then { nothing, tap, tapTwice, quiet, flash, spoken, guessed, demo, settings, right, ugly, closer, wrong, riffle, too }
+enum Then { nothing, tap, tapTwice, quiet, flash, spoken, guessed, demo, settings, right, ugly, closer, wrong, riffle, sounds, rightSounds, meaning, too }
 
 void main() {
   setUpAll(() async {
@@ -67,30 +67,48 @@ void main() {
         ..reads = {if (then == Then.too) fits}
         ..otherCase = {if (fits == 'Soccer') fits: const [0]},
       profile: calibratedProfile(targets: [track]).copyWith(
-        settings: {ScribbleKeys.deck: {'seed': seed}, ScribbleKeys.from: from.name},
+        settings: {ScribbleKeys.deck: {'seed': seed}, ScribbleKeys.from: from.name,
+          // READ=20: as if that many answers had been read.
+          if (const int.fromEnvironment('READ') > 0)
+            ScribbleKeys.read: {id.split('.').first: {'ok': const int.fromEnvironment('READ')}},
+        },
       ),
     )))!;
     final vms = await pumpReal(tester, size, s);
-    if (left) vms.practice.setPen(const PenSettings(leftHanded: true));
+    if (left || const bool.fromEnvironment('LEFT')) vms.practice.setPen(const PenSettings(leftHanded: true));
     final c = scribblesOf(vms)..hints = hints;
     await tester.pump(const Duration(milliseconds: 100));
     await toScribble(tester);
     if (from == ScribbleTask.sentence) {
       // Whether one fits is known once a page was laid out.
-      c.next();
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 100));
+      for (var i = 0; i < 12 && !c.sentence!.isWhole; i++) {
+        c.next();
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 100));
+      }
     }
     if (then == Then.closer) {
       await writeInBox(tester, c, at: .3);
       await tester.tap(find.byKey(const Key('practice-check')));
       await tester.pump();
     }
-    if (then == Then.right || then == Then.ugly || then == Then.wrong || then == Then.riffle || then == Then.too) {
-      await writeInBox(tester, c, at: .3);
-      await writeInBox(tester, c, at: .55);
+    if ((then == Then.sounds || then == Then.rightSounds) && find.byKey(const Key('scribble-sounds')).evaluate().isNotEmpty) {
+      await tester.tap(find.byKey(const Key('scribble-sounds')));
+      await tester.pump();
+    }
+    if (const [Then.right, Then.ugly, Then.wrong, Then.riffle, Then.rightSounds, Then.meaning, Then.too].contains(then)) {
+      for (var i = 0; i < c.cells.length; i++) {
+        await writeInBox(tester, c, at: .3, cell: i);
+        await writeInBox(tester, c, at: .55, cell: i);
+      }
       await check(tester);
       await tester.pump(const Duration(milliseconds: 1500));
+    }
+    // Some have none: a translation would mislead.
+    if (then == Then.meaning && find.byKey(const Key('scribble-meaning')).evaluate().isNotEmpty) {
+      await tester.tap(find.byKey(const Key('scribble-meaning')));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
     }
     if (then == Then.too) {
       // The voice at the learner's own word.
@@ -155,7 +173,7 @@ void main() {
     const seed = int.fromEnvironment('SEED', defaultValue: 1);
     for (final x in shots.split(',')) {
       final [track, id] = x.split(':');
-      for (final (n, size) in [('ipad', ipad), ('portrait', portrait), ('phone', phone)]) {
+      for (final (n, size) in [('ipad', ipad), ('portrait', portrait), ('phone', phone), ('side', const Size(844, 390))]) {
         testWidgets('$id $n', (t) => shot(t, 'try-$id-$n', size, track: track, id: id, hints: hints, from: from, seed: seed, then: then));
       }
     }
