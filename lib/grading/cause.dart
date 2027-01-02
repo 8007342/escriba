@@ -57,18 +57,21 @@ abstract final class CauseLimits {
   /// (`tool/feedback/causes_test.dart`, `r4-feedback` design D11). Everywhere
   /// else it stays silent, also where it was met too seldom to tell.
   static const speaksIn = <CauseId, Set<String>>{
-    CauseId.marksHigh: {'arab', 'grek', 'jpan'},
+    CauseId.marksHigh: {'arab', 'grek'},
     CauseId.marksLow: {'arab', 'grek', 'latn'},
     CauseId.narrow: {'cyrl', 'grek', 'hebr', 'hang'},
   };
 
-  /// Of these it is silent for a letter by itself.
+  /// Of these it is silent for a letter by itself, and for a word.
   static const silentAlone = <CauseId, Set<String>>{
-    CauseId.marksLow: {'arab'},
+    CauseId.marksHigh: {'arab'},
+  };
+  static const silentInWords = <CauseId, Set<String>>{
+    CauseId.narrow: {'cyrl'},
   };
 
   static bool speaks(String script, CauseId id, {bool word = false}) =>
-      (speaksIn[id]?.contains(script) ?? false) && (word || !(silentAlone[id]?.contains(script) ?? false));
+      (speaksIn[id]?.contains(script) ?? false) && !((word ? silentInWords : silentAlone)[id]?.contains(script) ?? false);
 }
 
 /// Grades other ink (canvas coordinates) as the attempt was graded.
@@ -90,6 +93,9 @@ Future<List<Cause>> findCauses(Assessment a, NoteContext c, Regrade grade, {Look
     final b = await grade(whole(s.repaired));
     if (!passes(b)) return;
     final match = at == null ? b.scores.match : b.detail.letters.elementAtOrNull(at)?.assessment.scores.match ?? b.scores.match;
+    // Marks put back where they fit worse than before were not out of place: it
+    // is another letter.
+    if (s.marks.isNotEmpty && match < of.scores.match) return;
     out.add(Cause(s.id, by: s.by, gain: match - of.scores.match, rival: s.rival, letter: letter, at: at, ink: s.ink, goal: s.goal));
   }
 

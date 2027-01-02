@@ -395,21 +395,23 @@ TeacherNote? chooseNote(Assessment a, NoteContext c, {List<Cause> causes = const
   } else {
     note = _progress(a, c, before) ?? yellowNotes(a, c, before: before?.mild ?? const {}, mild: mild).where(_speaks).firstOrNull;
   }
-  final one = c.counts ? 1 : 0;
-  c.memory?._keep(
-    c.itemKey,
-    a.legible
-        ? _Last(note?.tone == NoteTone.green ? null : note, true, mild)
-        : _Last(
-            note,
-            false,
-            mild,
-            refusals: (before?.refusals ?? 0) + one,
-            same: note!.again ? before!.same + one : 1,
-            named: (before?.named ?? false) || note.id != NoteId.different,
-            before: before == null ? null : _Last(before.note, before.legible, before.mild, refusals: before.refusals, same: before.same, named: before.named),
-          ),
-  );
+  // What only looks unfinished is told so, and this note is not shown.
+  if (a.legible || c.counts) {
+    c.memory?._keep(
+      c.itemKey,
+      a.legible
+          ? _Last(note?.tone == NoteTone.green ? null : note, true, mild)
+          : _Last(
+              note,
+              false,
+              mild,
+              refusals: (before?.refusals ?? 0) + 1,
+              same: note!.again ? before!.same + 1 : 1,
+              named: (before?.named ?? false) || note.id != NoteId.different,
+              before: before == null ? null : _Last(before.note, before.legible, before.mild, refusals: before.refusals, same: before.same, named: before.named),
+            ),
+    );
+  }
   if (note?.tone == NoteTone.green) {
     // The same praise twice running is not heard.
     final said = ('', note!.was);
