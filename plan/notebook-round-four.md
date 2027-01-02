@@ -139,6 +139,8 @@ sometimes, even when the guide is traced with great care.
     sentence may ask for a different word another time. One sentence, several
     possible gaps; the same sentence comes back only after others and some days.
 
+74. A menu tab of its own, "pace", with a cute rabbit: checking, going on, waits.
+
 Offered, not yet answered: a button "but I wrote it right!" that saves a refused
 word on the device, to be sent only by the learner's own choice.
 
