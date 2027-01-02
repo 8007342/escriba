@@ -1,0 +1,306 @@
+# Arabic, second part.
+@crochet_knitting,animals riddle 1 calm wool,grass
+آكل [العشب=the grass=la hierba=l'herbe] وأقول: ماع! ومن <شعري=my hair=mi pelo=mon poil> تصنع كنزتك. أنا {الخروف=the sheep=la oveja=le mouton}!
+G I eat grass and say: baa! And from my hair your jumper is made. I am the sheep! | Como hierba y digo: ¡bee! Y de mi pelo se hace tu suéter. ¡Soy la oveja! | Je mange de l'herbe et je dis : bêê ! Et de mon poil on fait ton pull. Je suis le mouton !
+R الصوف أبيض وناعم | The wool is white and soft | La lana es blanca y suave | La laine est blanche et douce
+K كنزتك | your jumper | tu suéter | ton pull
+A sheep
+Y ākulu l-ʿushba wa-aqūl: māʿ! wa-min shaʿrī tuṣnaʿu kanzatuk. anā l-kharūf!
+@crochet_knitting,people_family diary 1 warm scarf,winter
+جدتي {تحيك=knits=teje=tricote} وشاحا أزرق لي. الشتاء [قريب=near=cerca=proche]
+G My grandmother is knitting a blue scarf for me. Winter is near | Mi abuela me teje una bufanda azul. El invierno está cerca | Ma grand-mère me tricote une écharpe bleue. L'hiver est proche
+R يداها سريعتان | Her hands are quick | Sus manos son rápidas | Ses mains sont rapides
+K وشاحا | a scarf | una bufanda | une écharpe
+K أزرق | blue | azul | bleu
+Y jaddatī taḥīku wishāḥan azraqa lī. ash-shitāʾu qarīb
+@crochet_knitting,clothing dialogue 2 funny sweater,mirror
+هل هذا فستان؟ لا، هذه {كنزة=a jumper=un suéter=un pull}، لكنني لم [أتوقف=I stopped=me detuve=je me suis arrêtée] عن <الحياكة=knitting=tejer=tricoter>
+G Is this a dress? No, it is a jumper, but I did not stop knitting | ¿Esto es un vestido? No, es un suéter, pero no paré de tejer | C'est une robe ? Non, c'est un pull, mais je ne me suis pas arrêtée de tricoter
+R هي تدفئ ركبتي | It keeps my knees warm | Me calienta las rodillas | Il me réchauffe les genoux
+K فستان | a dress | un vestido | une robe
+Y hal hādhā fustān? lā, hādhihi kanza, lākinnanī lam atawaqqaf ʿani l-ḥiyāka
+@crochet_knitting,animals diary 2 funny cat,hat
+حكت {قبعة=a hat=un gorro=un bonnet} للقط. لبسها ثانيتين، ثم [نظر=he looked=miró=il a regardé] إلي ساعتين
+G I knitted a hat for the cat. He wore it for two seconds, then looked at me for two hours | Le tejí un gorro al gato. Lo llevó dos segundos y luego me miró dos horas | J'ai tricoté un bonnet pour le chat. Il l'a porté deux secondes, puis il m'a regardé pendant deux heures
+R الدب يلبسها الآن | The teddy wears it now | Ahora lo lleva el osito | L'ours en peluche le porte maintenant
+K ثانيتين | two seconds | dos segundos | deux secondes
+K ساعتين | two hours | dos horas | deux heures
+Y ḥiktu qubbaʿatan li-l-qiṭṭ. labisahā thāniyatayn, thumma naẓara ilayya sāʿatayn
+@crochet_knitting,feelings saying 4 warm blanket,laughing-face
+كل {خطأ=mistake=error=erreur} في هذه البطانية <ضحكة=a laugh=una risa=un rire> مع صديقتي. فيها منها [مئة=a hundred=cien=cent] وثلاث
+G Every mistake in this blanket is a laugh with my friend. It has a hundred and three of them | Cada error de esta manta es una risa con mi amiga. Tiene ciento tres | Chaque erreur de cette couverture est un rire avec mon amie. Il y en a cent trois
+R لن أصلح واحدا منها | I will not mend a single one | No arreglaré ni uno | Je n'en corrigerai aucune
+K البطانية | the blanket | la manta | la couverture
+Y kullu khaṭaʾin fī hādhihi l-baṭṭāniyyati ḍaḥkatun maʿa ṣadīqatī. fīhā minhā miʾatun wa-thalāth
+@crochet_knitting,physics joke 3 funny yarn,sofa
+لماذا تتدحرج [الكرة=the ball=el ovillo=la pelote] دائما تحت {الأريكة=the sofa=el sofá=le canapé}؟ لأن <الخيط=the thread=el hilo=le fil> يحب المغامرة أكثر مني
+G Why does the ball always roll under the sofa? Because the thread loves adventure more than I do | ¿Por qué el ovillo rueda siempre bajo el sofá? Porque el hilo ama la aventura más que yo | Pourquoi la pelote roule-t-elle toujours sous le canapé ? Parce que le fil aime l'aventure plus que moi
+R القط سبقني إليها | The cat got to it before me | El gato llegó antes que yo | Le chat est arrivé avant moi
+K المغامرة | adventure | la aventura | l'aventure
+Y limādhā tatadaḥraju l-kuratu dāʾiman taḥta l-arīka? li-anna l-khayṭa yuḥibbu l-mughāmarata akthara minnī
+@crochet_knitting,work saying 4 funny yarn,meeting
+ضاع <خيط=thread=hilo=fil> الحديث في {الاجتماع=the meeting=la reunión=la réunion}، إلا عند سلمى، فقد [أنهت=she finished=terminó=elle a fini] الكم الثاني
+G The thread of the conversation was lost in the meeting, except for Salma: she finished the second sleeve | En la reunión se perdió el hilo, menos Salma, que terminó la segunda manga | En réunion, tout le monde a perdu le fil, sauf Salma : elle a fini la deuxième manche
+R اللون جميل جدا | The colour is very beautiful | El color es muy bonito | La couleur est très belle
+K الكم | the sleeve | la manga | la manche
+Y ḍāʿa khayṭu l-ḥadīthi fī l-ijtimāʿ, illā ʿinda salmā, fa-qad anhati l-kumma th-thānī
+@crochet_knitting,nature haiku 5 poetic wool,window
+ثلج على [النافذة=the window=la ventana=la fenêtre]، / والصوف {يتعلم=learns=aprende=apprend} ببطء / شكل <يديك=your hands=tus manos=tes mains>
+G Snow on the window, / and the wool is slowly learning / the shape of your hands | Nieve en la ventana, / y la lana aprende despacio / la forma de tus manos | Neige à la fenêtre, / et la laine apprend lentement / la forme de tes mains
+R الشاي ما زال ساخنا | The tea is still hot | El té sigue caliente | Le thé est encore chaud
+K ببطء | slowly | despacio | lentement
+Y thaljun ʿalā n-nāfidha, / wa-ṣ-ṣūfu yataʿallamu bi-buṭʾ / shakla yadayk
+@crochet_knitting,money_shopping reminder 2 calm yarn,basket | للسوق = li-s-sūq
+اشتري الصوف [الأحمر=the red=el rojo=le rouge]! {الجورب=the sock=el calcetín=la chaussette} بلا <كعب=heel=talón=talon>
+G Buy the red wool! The sock has no heel | ¡Compra la lana roja! El calcetín no tiene talón | Achète la laine rouge ! La chaussette n'a pas de talon
+R كرتان تكفيان | Two balls are enough | Dos ovillos bastan | Deux pelotes suffisent
+Y ishtarī ṣ-ṣūfa l-aḥmar! al-jawrabu bi-lā kaʿb
+@crochet_knitting,numbers_math fact 3 calm hook,needles
+تحتاج الحياكة إلى إبرتين، أما {الكروشيه=crochet=el ganchillo=le crochet} فتكفيه [صنارة=a hook=una aguja de gancho=un crochet] واحدة، واليد الأخرى <للشاي=for the tea=para el té=pour le thé>
+G Knitting needs two needles, but for crochet one hook is enough, and the other hand is for the tea | Tejer pide dos agujas, pero al ganchillo le basta un gancho, y la otra mano es para el té | Le tricot demande deux aiguilles, mais pour le crochet un seul crochet suffit, et l'autre main est pour le thé
+R وشاحي الأول كان مائلا | My first scarf was crooked | Mi primera bufanda quedó torcida | Ma première écharpe était de travers
+K إبرتين | two needles | dos agujas | deux aiguilles
+C Wikipedia, "Crochet"
+Y taḥtāju l-ḥiyākatu ilā ibratayn, ammā l-krūshīhu fa-takfīhi ṣinnāratun wāḥida, wa-l-yadu l-ukhrā li-sh-shāy
+@crochet_knitting,clothing email 3 funny hat,pot | شكرا على الهدية = shukran ʿalā l-hadiyya
+<وصلتني=reached me=me llegó=m'est arrivé> هديتك، وغطاء [الإبريق=the teapot=la tetera=la théière] جميل جدا. آه، هذه {قبعة=a hat=un gorro=un bonnet}؟ سألبسها غدا!
+G Your gift reached me, and the cover for the teapot is very beautiful. Oh, this is a hat? I will wear it tomorrow! | Me llegó tu regalo, y la funda de la tetera es preciosa. Ah, ¿es un gorro? ¡Me lo pondré mañana! | Ton cadeau est arrivé, et le couvre-théière est très beau. Ah, c'est un bonnet ? Je le porterai demain !
+R لونها أزرق كعيني | It is blue like my eyes | Es azul como mis ojos | Il est bleu comme mes yeux
+K غطاء | a cover | una funda | un couvercle
+Y waṣalatnī hadiyyatuk, wa-ghiṭāʾu l-ibrīqi jamīlun jiddan. āh, hādhihi qubbaʿa? sa-albasuhā ghadan!
+@crochet_knitting,technology dialogue 3 funny laptop,needles
+قال الحاسوب: اضغط أي {زر=button, key=botón, tecla=bouton, touche}. فأحضرت جدتي [علبة=box=caja=boîte] الخياطة وسألت: هل يجب أن يكون <أبيض=white=blanco=blanc>؟
+G The computer said: press any button. So my grandmother brought the sewing box and asked: does it have to be white? | El ordenador dijo: pulsa cualquier botón. Mi abuela trajo la caja de costura y preguntó: ¿tiene que ser blanco? | L'ordinateur a dit : appuyez sur n'importe quel bouton. Ma grand-mère a apporté la boîte à couture et demandé : faut-il qu'il soit blanc ?
+R عندها واحد من ذهب | She has one made of gold | Tiene uno de oro | Elle en a un en or
+K الخياطة | sewing | la costura | la couture
+A button
+!pun زر is a button on a shirt and a key on a keyboard. | زر es el botón de una camisa y también la tecla de un ordenador. | زر est le bouton d'une chemise, et aussi la touche d'un clavier.
+~ زر [zirr] | button; key | botón; tecla | bouton ; touche
+Y qāla l-ḥāsūb: iḍghaṭ ayya zirr. fa-aḥḍarat jaddatī ʿulbata l-khiyāṭati wa-saʾalat: hal yajibu an yakūna abyaḍ?
+@crochet_knitting,time_calendar poem 4 warm needles,scarf
+تيك تك، تحكي {الإبرتان=the two needles=las dos agujas=les deux aiguilles} طوال [المساء=the evening=la tarde=le soir]، / وفي الصباح وشاح يكفي <اثنين=two=dos=deux> في الشتاء
+G Tick tock, the two needles talk all evening long, / and in the morning a scarf that is enough for two in winter | Tic tac, las dos agujas hablan toda la tarde, / y por la mañana una bufanda que alcanza para dos en invierno | Tic tac, les deux aiguilles bavardent toute la soirée, / et au matin une écharpe assez longue pour deux en hiver
+R البيت دافئ الليلة | The house is warm tonight | La casa está caliente esta noche | La maison est chaude ce soir
+K وشاح | a scarf | una bufanda | une écharpe
+Y tīk tik, taḥkī l-ibratāni ṭawāla l-masāʾ, / wa-fī ṣ-ṣabāḥi wishāḥun yakfī thnayni fī sh-shitāʾ
+@feelings,food diary 1 warm bread,smile
+أنا {جائع=hungry=hambriento=affamé}، وأمي [تبتسم=smiles=sonríe=sourit]: الخبز <جاهز=ready=listo=prêt>!
+G I am hungry, and my mother smiles: the bread is ready! | Tengo hambre, y mi madre sonríe: ¡el pan está listo! | J'ai faim, et ma mère sourit : le pain est prêt !
+R أريد قطعة كبيرة | I want a big piece | Quiero un trozo grande | Je veux un gros morceau
+Y anā jāʾiʿ, wa-ummī tabtasim: al-khubzu jāhiz!
+@feelings,people_family dialogue 1 warm hug,heart
+كم {تحبني=you love me=me quieres=tu m'aimes}؟ من هنا إلى [القمر=the moon=la luna=la lune]! وكم <تبعد=is it far=está de lejos=est-elle loin> يا أمي؟
+G How much do you love me? From here to the moon! And how far is it, Mum? | ¿Cuánto me quieres? ¡De aquí a la luna! ¿Y a cuánto está, mamá? | Tu m'aimes comment ? D'ici à la lune ! Et c'est loin, maman ?
+R تعال إلى حضني | Come into my arms | Ven a mis brazos | Viens dans mes bras
+Y kam tuḥibbunī? min hunā ilā l-qamar! wa-kam tabʿudu yā ummī?
+@feelings,animals dialogue 2 funny hedgehog,balloon
+قال <القنفذ=the hedgehog=el erizo=le hérisson>: هل {أعانقك=I hug you=te abrazo=je te serre dans mes bras}؟ قال [البالون=the balloon=el globo=le ballon]: تكفيني تحية من بعيد!
+G The hedgehog said: shall I hug you? The balloon said: a greeting from afar is enough for me! | El erizo dijo: ¿te abrazo? El globo dijo: ¡me basta un saludo de lejos! | Le hérisson dit : je te serre dans mes bras ? Le ballon dit : un salut de loin me suffit !
+R هما صديقان قديمان | They are two old friends | Son dos viejos amigos | Ce sont deux vieux amis
+K تحية | a greeting | un saludo | un salut
+Y qāla l-qunfudh: hal uʿāniquk? qāla l-bālūn: takfīnī taḥiyyatun min baʿīd!
+@feelings,school_science diary 2 excited friend,school
+اسمها نور، واسمي نور [أيضا=too=también=aussi]! صرنا {صديقتين=two friends=dos amigas=deux amies} قبل أن يرن <الجرس=the bell=el timbre=la cloche>
+G Her name is Nour, and my name is Nour too! We became friends before the bell rang | Se llama Nur, ¡y yo también me llamo Nur! Nos hicimos amigas antes de que sonara el timbre | Elle s'appelle Nour, et moi aussi ! Nous sommes devenues amies avant que la cloche sonne
+R المعلمة تبتسم | The teacher smiles | La maestra sonríe | La maîtresse sourit
+K نور | Nour, "light" | Nur, «luz» | Nour, « lumière »
+Y ismuhā nūr, wa-smī nūrun ayḍan! ṣirnā ṣadīqatayni qabla an yarinna l-jaras
+@feelings,animals saying 3 warm spider,cup
+{الشجاعة=courage=el valor=le courage} أن ترتجف وتفعل. أمس حملت [عنكبوتا=a spider=una araña=une araignée] في كوب إلى الحديقة، وكان <يرتجف=trembling=temblando=tremblait> هو أيضا
+G Courage is to tremble and to do it. Yesterday I carried a spider in a cup to the garden, and he was trembling too | El valor es temblar y hacerlo. Ayer llevé una araña en un vaso al jardín, y ella también temblaba | Le courage, c'est trembler et le faire quand même. Hier j'ai porté une araignée dans un verre jusqu'au jardin, et elle tremblait aussi
+R النافذة مفتوحة | The window is open | La ventana está abierta | La fenêtre est ouverte
+K كوب | a cup | un vaso | un verre
+Y ash-shajāʿatu an tartajifa wa-tafʿal. amsi ḥamaltu ʿankabūtan fī kūbin ilā l-ḥadīqa, wa-kāna yartajifu huwa ayḍan
+@feelings,home reminder 3 warm heart,fridge-door | على الثلاجة = ʿalā th-thallāja
+الغداء في الثلاجة، والمفتاح عند [الجارة=the neighbour=la vecina=la voisine]، {وقبلة=and a kiss=y un beso=et un baiser} على <جبينك=your forehead=tu frente=ton front>
+G The lunch is in the fridge, the key is with the neighbour, and a kiss on your forehead | El almuerzo está en la nevera, la llave la tiene la vecina, y un beso en la frente | Le déjeuner est au frigo, la clé chez la voisine, et un baiser sur ton front
+R سأعود في الخامسة | I will be back at five | Vuelvo a las cinco | Je rentre à cinq heures
+K المفتاح | the key | la llave | la clé
+Y al-ghadāʾu fī th-thallāja, wa-l-miftāḥu ʿinda l-jāra, wa-qublatun ʿalā jabīnik
+@feelings,nature proverb 4 calm cloud,sun
+كل {غيمة=cloud=nube=nuage} تمر، تقول جدتي، ثم <تضيف=she adds=añade=elle ajoute>: لكن خذ معك [مظلة=an umbrella=un paraguas=un parapluie]
+G Every cloud passes, says my grandmother, then she adds: but take an umbrella with you | Toda nube pasa, dice mi abuela, y luego añade: pero llévate un paraguas | Tous les nuages passent, dit ma grand-mère, puis elle ajoute : mais prends un parapluie
+R السماء رمادية الآن | The sky is grey now | El cielo está gris ahora | Le ciel est gris maintenant
+K تمر | passes | pasa | passe
+Y kullu ghaymatin tamurr, taqūlu jaddatī, thumma tuḍīf: lākin khudh maʿaka miẓalla
+@feelings,music pun 4 funny heart,doctor | في العيادة = fī l-ʿiyāda
+قال الطبيب: {قلبك=your heart=tu corazón=ton cœur} ممتاز! قلت: لكنه [يتقلب=it turns, it changes its mind=cambia, da vueltas=il tourne, il change d'avis] كل يوم. قال: وهذا <اسمه=its name=su nombre=son nom>
+G The doctor said: your heart is excellent! I said: but it changes its mind every day. He said: and that is its name | El médico dijo: ¡su corazón está estupendo! Dije: pero cambia de idea cada día. Dijo: y de ahí su nombre | Le médecin a dit : votre cœur est excellent ! J'ai dit : mais il change d'avis tous les jours. Il a dit : c'est bien son nom
+R خذ نفسا عميقا | Take a deep breath | Respire hondo | Respirez profondément
+K الطبيب | the doctor | el médico | le médecin
+N
+!pun قلب, the heart, and يتقلب, to turn this way and that, share their letters. An old Arabic saying takes the one from the other. | قلب, el corazón, y يتقلب, dar vueltas, comparten letras. Un viejo dicho árabe explica uno con el otro. | قلب, le cœur, et يتقلب, se retourner sans cesse, ont les mêmes lettres. Un vieux dicton arabe explique l'un par l'autre.
+~ قلب [qalb] | heart | corazón | cœur
+~ يتقلب [yataqallab] | it keeps turning | da vueltas | il se retourne sans cesse
+Y qāla ṭ-ṭabīb: qalbuka mumtāz! qult: lākinnahu yataqallabu kulla yawm. qāl: wa-hādhā smuh
+@feelings,time_calendar haiku 5 poetic coat,drawer
+في <جيب=pocket=bolsillo=poche> المعطف / {تذكرة=a ticket=una entrada=un billet} من صيف قديم. / [ابتسم=smiled=sonrió=a souri] الشتاء
+G In the pocket of the coat / a ticket from an old summer. / The winter smiled | En el bolsillo del abrigo, / una entrada de un verano antiguo. / El invierno sonrió | Dans la poche du manteau, / un billet d'un vieil été. / L'hiver a souri
+R البحر بعيد الآن | The sea is far now | El mar está lejos ahora | La mer est loin maintenant
+K المعطف | the coat | el abrigo | le manteau
+Y fī jaybi l-miʿṭaf / tadhkiratun min ṣayfin qadīm. / ibtasama sh-shitāʾ
+@feelings,business email 4 calm desk,sun | رسالة إلى نفسي = risālatun ilā nafsī
+عزيزتي، <تم=has been=ha sido=a été> قبول {استقالتك=your resignation=tu dimisión=ta démission} من القلق. نتمنى لك [إجازة=a holiday=unas vacaciones=des congés] طويلة وشايا ساخنا
+G My dear, your resignation from worrying has been accepted. We wish you a long holiday and hot tea | Querida mía: se ha aceptado tu dimisión de las preocupaciones. Te deseamos unas largas vacaciones y té caliente | Ma chère, ta démission du poste d'inquiète a été acceptée. Nous te souhaitons de longs congés et un thé chaud
+R لا ترسلي أي ملف | Do not send any file | No envíes ningún archivo | N'envoie aucun dossier
+K القلق | worry | la preocupación | l'inquiétude
+Y ʿazīzatī, tamma qabūlu stiqālatiki mina l-qalaq. natamannā laki ijāzatan ṭawīlatan wa-shāyan sākhinan
+@feelings,people_family saying 2 funny clock,sofa
+يقول أبي: لست {نائما=asleep=dormido=endormi}، أنا أريح [عيني=my eyes=los ojos=mes yeux]! ثم <يشخر=he snores=ronca=il ronfle>
+G My father says: I am not asleep, I am resting my eyes! Then he snores | Mi padre dice: ¡no estoy dormido, descanso los ojos! Y luego ronca | Mon père dit : je ne dors pas, je repose mes yeux ! Puis il ronfle
+R الفيلم لم ينته | The film is not over | La película no ha terminado | Le film n'est pas fini
+Y yaqūlu abī: lastu nāʾiman, anā urīḥu ʿaynayya! thumma yashkhir
+@holidays,people_family diary 1 excited birthday-cake,candle
+{اليوم=today=hoy=aujourd'hui} عيد ميلاد جدي. عمره <سبعون=seventy=setenta=soixante-dix> سنة! أين [الشموع=the candles=las velas=les bougies]؟
+G Today is my grandfather's birthday. He is seventy years old! Where are the candles? | Hoy es el cumpleaños de mi abuelo. ¡Tiene setenta años! ¿Dónde están las velas? | Aujourd'hui, c'est l'anniversaire de mon grand-père. Il a soixante-dix ans ! Où sont les bougies ?
+R هو ينفخ بقوة | He blows hard | Él sopla con fuerza | Il souffle fort
+Y al-yawma ʿīdu mīlādi jaddī. ʿumruhu sabʿūna sana! ayna sh-shumūʿ?
+@holidays,animals dialogue 2 funny gift,bow
+ماذا في {الصندوق=the box=la caja=la boîte}؟ [مفاجأة=a surprise=una sorpresa=une surprise]! لكنها <تنبح=barks=ladra=aboie>
+G What is in the box? A surprise! But it is barking | ¿Qué hay en la caja? ¡Una sorpresa! Pero ladra | Qu'y a-t-il dans la boîte ? Une surprise ! Mais elle aboie
+R سنسميه فلفل | We will call him Filfil | Lo llamaremos Filfil | On l'appellera Filfil
+Y mādhā fī ṣ-ṣundūq? mufājaʾa! lākinnahā tanbaḥ
+@holidays,time_calendar riddle 2 excited fireworks,clock | من أنا؟ = man anā?
+أنا آخر ليلة في {السنة=the year=el año=l'année}. يعد الناس من <عشرة=ten=diez=dix> إلى واحد، ثم [يصيحون=they shout=gritan=ils crient] جميعا!
+G I am the last night of the year. People count from ten to one, and then they all shout! | Soy la última noche del año. La gente cuenta de diez a uno, ¡y luego gritan todos! | Je suis la dernière nuit de l'année. Les gens comptent de dix à un, puis ils crient tous !
+R السماء مليئة بالضوء | The sky is full of light | El cielo está lleno de luz | Le ciel est plein de lumière
+K يعد | counts | cuenta | compte
+Y anā ākhiru laylatin fī s-sana. yaʿuddu n-nāsu min ʿasharatin ilā wāḥid, thumma yaṣīḥūna jamīʿan!
+@holidays,clothing sign 1 warm shirt,gift
+<عيد=feast=fiesta=fête> مبارك! البس {قميصك=your shirt=tu camisa=ta chemise} الجديد، وافتح [يدك=your hand=tu mano=ta main] للحلوى
+G A blessed feast! Put on your new shirt, and open your hand for the sweets | ¡Feliz fiesta! Ponte tu camisa nueva y abre la mano para los dulces | Bonne fête ! Mets ta chemise neuve et ouvre la main pour les bonbons
+R جدي يعطينا النقود | My grandfather gives us money | Mi abuelo nos da dinero | Mon grand-père nous donne des pièces
+K للحلوى | for the sweets | para los dulces | pour les bonbons
+Y ʿīdun mubārak! ilbas qamīṣaka l-jadīd, wa-ftaḥ yadaka li-l-ḥalwā
+@holidays,food diary 3 funny cookies,plate | كعك العيد = kaʿku l-ʿīd
+خبزنا ستين قطعة للضيوف. جاء {الضيوف=the guests=los invitados=les invités} بعد ساعة، فوجدوا [سبعا=seven=siete=sept] وأطفالا <شبعانين=full, not hungry=llenos=rassasiés>
+G We baked sixty pieces for the guests. The guests came an hour later and found seven, and children who were full | Horneamos sesenta piezas para los invitados. Llegaron una hora después y encontraron siete, y unos niños muy llenos | Nous avons fait soixante gâteaux pour les invités. Ils sont arrivés une heure après et en ont trouvé sept, et des enfants rassasiés
+R من أكل الباقي؟ | Who ate the rest? | ¿Quién se comió el resto? | Qui a mangé le reste ?
+K ساعة | an hour | una hora | une heure
+Y khabaznā sittīna qiṭʿatan li-ḍ-ḍuyūf. jāʾa ḍ-ḍuyūfu baʿda sāʿa, fa-wajadū sabʿan wa-aṭfālan shabʿānīn
+@holidays,money_shopping reminder 3 funny gift,price-tag | قبل الحفلة = qabla l-ḥafla
+انزع {السعر=the price=el precio=le prix} عن [الهدية=the gift=el regalo=le cadeau] قبل أن تلفها. العام الماضي <عرفت=she found out=supo=elle a su> خالتي كل شيء
+G Take the price off the gift before you wrap it. Last year my aunt found out everything | Quita el precio del regalo antes de envolverlo. El año pasado mi tía se enteró de todo | Enlève le prix du cadeau avant de l'emballer. L'an dernier, ma tante a tout su
+R الورق في الدرج | The paper is in the drawer | El papel está en el cajón | Le papier est dans le tiroir
+K تلفها | you wrap it | lo envuelves | tu l'emballes
+Y inziʿi s-siʿra ʿani l-hadiyyati qabla an taluffahā. al-ʿāma l-māḍī ʿarafat khālatī kulla shayʾ
+@holidays,countries fact 4 excited flowers,colour | عيد الألوان = ʿīdu l-alwān
+في عيد هولي في [الهند=India=la India=l'Inde] يرمي الناس {مسحوقا=powder=polvo=poudre} ملونا بعضهم على بعض، فلا يعود أحد إلى بيته <نظيفا=clean=limpio=propre>
+G At the festival of Holi in India, people throw coloured powder at each other, and nobody goes home clean | En la fiesta de Holi, en la India, la gente se lanza polvo de colores y nadie vuelve limpio a casa | À la fête de Holi, en Inde, les gens se lancent de la poudre colorée, et personne ne rentre propre
+R البس قميصا قديما | Wear an old shirt | Ponte una camisa vieja | Mets une vieille chemise
+K ملونا | coloured | de colores | colorée
+C Wikipedia, "Holi"
+Y fī ʿīdi hūlī fī l-hindi yarmī n-nāsu masḥūqan mulawwanan baʿḍuhum ʿalā baʿḍ, fa-lā yaʿūdu aḥadun ilā baytihi naẓīfan
+@holidays,music email 3 warm envelope,cake
+جيراننا {الأعزاء=dear=queridos=chers}، نحتفل الليلة بعيد ميلاد أمي التسعين. سيكون هناك [ضجيج=noise=ruido=bruit]، وسيكون هناك كعك <لكم=for you=para vosotros=pour vous> أيضا
+G Our dear neighbours, tonight we celebrate my mother's ninetieth birthday. There will be noise, and there will be cake for you too | Queridos vecinos: esta noche celebramos los noventa años de mi madre. Habrá ruido, y también pastel para ustedes | Chers voisins, nous fêtons ce soir les quatre-vingt-dix ans de ma mère. Il y aura du bruit, et il y aura aussi du gâteau pour vous
+R الباب الثاني مفتوح | The second door is open | La segunda puerta está abierta | La deuxième porte est ouverte
+K نحتفل | we celebrate | celebramos | nous fêtons
+Y jīrānunā l-aʿizzāʾ, naḥtafilu l-laylata bi-ʿīdi mīlādi ummī t-tisʿīn. sa-yakūnu hunāka ḍajīj, wa-sa-yakūnu hunāka kaʿkun lakum ayḍan
+@holidays,school_science saying 4 funny backpack,sun
+آخر يوم في {العطلة=the holidays=las vacaciones=les vacances} أقصر من [غيره=others=los demás=les autres]. لم يدرس <العلماء=the scientists=los científicos=les savants> هذا بعد
+G The last day of the holidays is shorter than the others. Scientists have not studied this yet | El último día de las vacaciones es más corto que los demás. Los científicos aún no lo han estudiado | Le dernier jour des vacances est plus court que les autres. Les savants ne l'ont pas encore étudié
+R الحقيبة ما زالت فارغة | The bag is still empty | La mochila sigue vacía | Le sac est encore vide
+K أقصر | shorter | más corto | plus court
+Y ākhiru yawmin fī l-ʿuṭlati aqṣaru min ghayrih. lam yadrusi l-ʿulamāʾu hādhā baʿd
+@holidays,astronomy haiku 5 poetic fireworks,stars
+بعد الألعاب النارية / تعود {النجوم=the stars=las estrellas=les étoiles} واحدة واحدة، / [غيورة=jealous=celosas=jalouses] <قليلا=a little=un poco=un peu>
+G After the fireworks / the stars come back, one by one, / a little jealous | Tras los fuegos artificiales / vuelven las estrellas, una a una, / algo celosas | Après le feu d'artifice, / les étoiles reviennent, une à une, / un peu jalouses
+R الدخان فوق البحر | The smoke is over the sea | El humo está sobre el mar | La fumée est sur la mer
+K تعود | they come back | vuelven | reviennent
+Y baʿda l-alʿābi n-nāriyya / taʿūdu n-nujūmu wāḥidatan wāḥida, / ghayūratan qalīlan
+@holidays,cooking list 2 warm lantern,soup | قبل الغروب = qabla l-ghurūb
+<تمر=dates=dátiles=dattes>، حساء، {عصير=juice=zumo=jus} بارد، وكرسي للضيف الذي لم [يخبرنا=he told us=nos avisó=nous a prévenus]
+G Dates, soup, cold juice, and a chair for the guest who did not tell us | Dátiles, sopa, zumo frío y una silla para el invitado que no avisó | Des dattes, de la soupe, du jus froid et une chaise pour l'invité qui n'a pas prévenu
+R المائدة كبيرة | The table is big | La mesa es grande | La table est grande
+K حساء | soup | sopa | soupe
+K كرسي | a chair | una silla | une chaise
+Y tamr, ḥasāʾ, ʿaṣīrun bārid, wa-kursiyyun li-ḍ-ḍayfi lladhī lam yukhbirnā
+@holidays,travel_places joke 3 funny phone,beach
+كتب لي [المدير=the boss=el jefe=le directeur]: استمتع <بإجازتك=your holiday=tus vacaciones=tes congés>! ثم كتب: سؤال {صغير=small=pequeño=petit} فقط. كان في الملف ستون صفحة
+G The boss wrote to me: enjoy your holiday! Then he wrote: just a small question. The file had sixty pages | El jefe me escribió: ¡disfruta de tus vacaciones! Luego escribió: solo una pregunta pequeña. El archivo tenía sesenta páginas | Le directeur m'a écrit : profite de tes congés ! Puis : juste une petite question. Le fichier faisait soixante pages
+R هاتفي تحت الرمل | My phone is under the sand | Mi teléfono está bajo la arena | Mon téléphone est sous le sable
+K الملف | the file | el archivo | le fichier
+Y kataba liya l-mudīr: istamtiʿ bi-ijāzatik! thumma katab: suʾālun ṣaghīrun faqaṭ. kāna fī l-milaffi sittūna ṣafḥa
+@music,school_science diary 1 funny guitar,sock
+هذه أغنيتي [المفضلة=favourite=favorita=préférée]! {أرقص=I dance=bailo=je danse} بالجوارب في <المطبخ=the kitchen=la cocina=la cuisine>
+G This is my favourite song! I dance in my socks in the kitchen | ¡Esta es mi canción favorita! Bailo en calcetines en la cocina | C'est ma chanson préférée ! Je danse en chaussettes dans la cuisine
+R ارفع الصوت قليلا | Turn it up a little | Sube un poco el volumen | Monte un peu le son
+K بالجوارب | in socks | en calcetines | en chaussettes
+Y hādhihi ughniyatī l-mufaḍḍala! arquṣu bi-l-jawāribi fī l-maṭbakh
+@music,home dialogue 2 funny trumpet,moon
+هل تعزف على {البوق=the trumpet=la trompeta=la trompette}؟ نعم! ليس <الآن=now=ahora=maintenant> من فضلك، فالساعة [الثالثة=three, the third=las tres=trois heures] صباحا
+G Do you play the trumpet? Yes! Not now, please, it is three in the morning | ¿Tocas la trompeta? ¡Sí! Ahora no, por favor, son las tres de la mañana | Tu joues de la trompette ? Oui ! Pas maintenant, s'il te plaît, il est trois heures du matin
+R الجيران نائمون | The neighbours are asleep | Los vecinos duermen | Les voisins dorment
+K تعزف | you play | tocas | tu joues
+Y hal taʿzifu ʿalā l-būq? naʿam! laysa l-āna min faḍlik, fa-s-sāʿatu th-thālithatu ṣabāḥan
+@music,animals riddle 2 calm tree,sunrise
+<مغن=a singer=un cantante=un chanteur> صغير بلا معلم، يغني على {الشجرة=the tree=el árbol=l'arbre} قبل أن تشرق الشمس: [العصفور=the little bird=el pajarito=le petit oiseau]!
+G A small singer without a teacher, he sings in the tree before the sun rises: the little bird! | Un pequeño cantante sin maestro, canta en el árbol antes de que salga el sol: ¡el pajarito! | Un petit chanteur sans maître, il chante sur l'arbre avant le lever du soleil : le petit oiseau !
+R الحفلة في الخامسة | The concert is at five | El concierto es a las cinco | Le concert est à cinq heures
+K معلم | a teacher | un maestro | un maître
+Y mughannin ṣaghīrun bi-lā muʿallim, yughannī ʿalā sh-shajarati qabla an tashruqa sh-shams: al-ʿuṣfūr!
+@music,people_family saying 3 funny shower,microphone
+لأبي {صوت=voice=voz=voix} جميل في [الحمام=the bathroom=el baño=la salle de bains]. أما في غرفة <الجلوس=sitting=estar=séjour> فنقول له: الماء ينتظرك
+G My father has a beautiful voice in the bathroom. In the living room we tell him: the water is waiting for you | Mi padre tiene una voz preciosa en el baño. En la sala le decimos: el agua te espera | Mon père a une belle voix dans la salle de bains. Au salon, on lui dit : l'eau t'attend
+R يغني بثلاث لغات | He sings in three languages | Canta en tres idiomas | Il chante en trois langues
+K غرفة | room | cuarto | pièce
+Y li-abī ṣawtun jamīlun fī l-ḥammām. ammā fī ghurfati l-julūsi fa-naqūlu lah: al-māʾu yantaẓiruk
+@music,physics fact 3 calm guitar,ear
+الوتر الغليظ يهتز ببطء فيكون [صوته=its sound=su sonido=son son] {منخفضا=low=grave=grave}، والوتر الرفيع يهتز <بسرعة=fast=rápido=vite> فيكون عاليا
+G The thick string vibrates slowly, so its sound is low, and the thin string vibrates fast, so its sound is high | La cuerda gruesa vibra despacio y su sonido es grave; la fina vibra rápido y su sonido es agudo | La corde épaisse vibre lentement et son son est grave ; la corde fine vibre vite et son son est aigu
+R ضع إصبعك عليه | Put your finger on it | Pon el dedo en ella | Mets ton doigt dessus
+K الوتر | the string | la cuerda | la corde
+C Wikipedia, "String vibration"
+Y al-wataru l-ghalīẓu yahtazzu bi-buṭʾin fa-yakūnu ṣawtuhu munkhafiḍan, wa-l-wataru r-rafīʿu yahtazzu bi-surʿatin fa-yakūnu ʿāliyan
+@music,countries fact 4 calm flat-lute,hand | جد الغيتار = jaddu l-ghītār
+العود من أقدم الآلات [العربية=Arab=árabes=arabes]، ومن اسمه جاءت كلمة {اللوت=the lute=el laúd=le luth} في لغات <أوروبا=Europe=Europa=l'Europe>
+G The oud is one of the oldest Arab instruments, and from its name came the word lute in the languages of Europe | El ud es uno de los instrumentos árabes más antiguos, y de su nombre viene la palabra laúd en las lenguas de Europa | L'oud est l'un des plus anciens instruments arabes, et de son nom vient le mot luth dans les langues d'Europe
+R صوته دافئ | Its sound is warm | Su sonido es cálido | Le son en est chaud
+K العود | the oud | el ud | l'oud
+C Wikipedia, "Oud"; Wikipedia, "Lute"
+Y al-ʿūdu min aqdami l-ālāti l-ʿarabiyya, wa-mini smihi jāʾat kalimatu l-lūti fī lughāti ūrubbā
+@music,people_family pun 4 funny drum,neighbour | دور = dawr
+قال لي أخي: جاء {دورك=your turn, your part=tu turno, tu papel=ton tour, ton rôle} في [المسرحية=the play=la obra de teatro=la pièce]! فرحت كثيرا، ثم <عرفت=I learned=supe=j'ai su>: سأحمل الكراسي
+G My brother told me: your turn in the play has come! I was very happy, then I learned: I will be carrying the chairs | Mi hermano me dijo: ¡ha llegado tu turno en la obra! Me alegré mucho, y luego lo supe: cargaré las sillas | Mon frère m'a dit : ton tour est venu dans la pièce ! J'étais ravi, puis j'ai su : je porterai les chaises
+R أنا في الصف الأخير | I am in the last row | Estoy en la última fila | Je suis au dernier rang
+K الكراسي | the chairs | las sillas | les chaises
+!pun دور is a turn, when it is your go, and also a part that an actor plays. | دور es un turno, cuando te toca, y también el papel de un actor. | دور est un tour, quand c'est à toi, et aussi le rôle d'un acteur.
+~ دور [dawr] | turn; part in a play | turno; papel | tour ; rôle
+Y qāla lī akhī: jāʾa dawruka fī l-masraḥiyya! fariḥtu kathīran, thumma ʿaraft: sa-aḥmilu l-karāsī
+@music,travel_places diary 4 warm violin,train
+عزف رجل غريب على {الكمان=the violin=el violín=le violon} في المحطة. فاتني [قطاري=my train=mi tren=mon train]، ثم فاتني التالي، <احتياطا=just to be safe=por si acaso=par prudence>
+G A stranger played the violin at the station. I missed my train, then I missed the next one, just to be safe | Un desconocido tocó el violín en la estación. Perdí mi tren y luego perdí el siguiente, por si acaso | Un inconnu jouait du violon à la gare. J'ai raté mon train, puis le suivant, par prudence
+R القهوة بردت في يدي | The coffee went cold in my hand | El café se enfrió en mi mano | Le café a refroidi dans ma main
+K المحطة | the station | la estación | la gare
+Y ʿazafa rajulun gharībun ʿalā l-kamāni fī l-maḥaṭṭa. fātanī qiṭārī, thumma fātanī t-tālī, iḥtiyāṭan
+@music,body_health fact 4 warm heart,music
+حين يغني {الكورال=the choir=el coro=la chorale} معا، قد تبدأ [قلوب=hearts=corazones=cœurs] المغنين تسرع <وتبطئ=and slow down=y se frenan=et ralentissent> في الوقت نفسه
+G When the choir sings together, the singers' hearts may begin to speed up and slow down at the same time | Cuando el coro canta a la vez, los corazones de los cantantes pueden acelerarse y frenarse al mismo tiempo | Quand la chorale chante ensemble, les cœurs des chanteurs peuvent se mettre à accélérer et à ralentir en même temps
+R كلهم يتنفسون معا | They all breathe together | Todos respiran juntos | Ils respirent tous ensemble
+K تسرع | they speed up | se aceleran | accélèrent
+C Vickhoff et al. 2013, Music structure determines heart rate variability of singers (abstract)
+Y ḥīna yughannī l-kūrālu maʿan, qad tabdaʾu qulūbu l-mughannīna tusriʿu wa-tubṭiʾu fī l-waqti nafsih
+@music,time_calendar haiku 5 poetic piano,window
+بيانو قديم. / فتحه {أحد=someone=alguien=quelqu'un} فخرج منه / [صيف=a summer=un verano=un été] <كامل=whole=entero=entier>
+G An old piano. / Someone opened it, and out of it came / a whole summer | Un piano viejo. / Alguien lo abrió, y de él salió / un verano entero | Un vieux piano. / Quelqu'un l'a ouvert, et il en est sorti / tout un été
+R الغبار يرقص في الضوء | The dust dances in the light | El polvo baila en la luz | La poussière danse dans la lumière
+Y biyānū qadīm. / fataḥahu aḥadun fa-kharaja minhu / ṣayfun kāmil
+@music,work reminder 2 calm choir-notes,clock | الكورال = al-kūrāl
+التدريب في الرابعة. أحضروا {الماء=the water=agua=de l'eau} والأوراق، [وأصواتكم=and your voices=y vuestras voces=et vos voix] <طبعا=of course=claro=bien sûr>
+G Practice is at four. Bring water, the sheets, and your voices of course | El ensayo es a las cuatro. Traed agua, las hojas y vuestras voces, claro | La répétition est à quatre heures. Apportez de l'eau, les feuilles et vos voix, bien sûr
+R ليلى تعرف الكلمات | Layla knows the words | Layla se sabe la letra | Layla connaît les paroles
+K التدريب | practice | el ensayo | la répétition
+Y at-tadrību fī r-rābiʿa. aḥḍirū l-māʾa wa-l-awrāq, wa-aṣwātakum ṭabʿan
+@music,food joke 3 funny onion,piano
+في الحفلة [بكى=wept=lloró=a pleuré] الجميع من {الجمال=the beauty=la belleza=la beauté}، إلا جدتي. قالت: عندي <بصل=onion=cebolla=oignon> يفعل هذا بسعر أقل
+G At the concert everyone wept at the beauty, except my grandmother. She said: I have onions that do this for less | En el concierto todos lloraron de tanta belleza, menos mi abuela. Dijo: tengo cebollas que hacen eso por menos dinero | Au concert, tout le monde a pleuré devant tant de beauté, sauf ma grand-mère. Elle a dit : j'ai des oignons qui font ça pour moins cher
+R كانت في الصف الأول | She was in the first row | Estaba en la primera fila | Elle était au premier rang
+K بسعر | for a price | por un precio | à un prix
+Y fī l-ḥaflati bakā l-jamīʿu mina l-jamāl, illā jaddatī. qālat: ʿindī baṣalun yafʿalu hādhā bi-siʿrin aqall
+@music,feelings poem 5 warm night,lamp
+حين تنقص {الكلمات=the words=las palabras=les mots} ويطول المساء، / <أقشر=I peel=pelo=j'épluche> لك برتقالة، [وأغني=and I sing=y canto=et je chante]
+G When words are missing and the evening grows long, / I peel you an orange, and I sing | Cuando faltan las palabras y la tarde se alarga, / te pelo una naranja, y canto | Quand les mots manquent et que le soir s'étire, / je t'épluche une orange, et je chante
+R رائحة القشر على يدي | The smell of the peel is on my hand | El olor de la cáscara está en mi mano | L'odeur de l'écorce est sur ma main
+K برتقالة | an orange | una naranja | une orange
+Y ḥīna tanquṣu l-kalimātu wa-yaṭūlu l-masāʾ, / uqashshiru laka burtuqāla, wa-ughannī

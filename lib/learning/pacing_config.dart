@@ -81,6 +81,22 @@ class PacingConfig {
     this.rareLetterEvery = 15,
     this.falseFriendsAtOnce = 2,
     this.firstWords = 4,
+    this.atSight = true,
+    this.sightTimeRatio = 1.5,
+    this.sightTimeRatioNew = 1.2,
+    this.sightShape = 0.8,
+    this.sightNear = 0.6,
+    this.sightFrom = 0,
+    this.sightDays = 5,
+    this.sightNearDays = 15,
+    this.sightAdapts = true,
+    this.reviewsAtMost = 1 / 3,
+    this.canWait = 0.85,
+    this.waitingAtMost = 15,
+    this.sightEasy = 1.5,
+    this.sightMostDays = 21,
+    this.newWordsAtOnce = 3,
+    this.newWordsAfterMiss = 1,
     this.shownWordsUnder = 4,
     this.shownWordEvery = 6,
     this.shownWordMaxLetters = 5,
@@ -355,6 +371,35 @@ class PacingConfig {
   /// Until this many short words can be written, the next letter is one that
   /// completes a word.
   final int firstWords;
+
+  /// A word written right the first time it is asked, unaided, is learned
+  /// (r4-pace D12): within [sightTimeRatio] of the learner's own time where
+  /// they write the alphabet, [sightTimeRatioNew] in letters new to them, and
+  /// with [sightShape]. From [sightNear] on a word is near to one the learner
+  /// understands, and its first review waits longer.
+  final bool atSight;
+  final double sightTimeRatio, sightTimeRatioNew, sightShape, sightNear;
+
+  /// The least likeness to a known word for which this holds at all.
+  final double sightFrom;
+
+  /// Days until the first review of such a word, a near one's
+  /// [sightNearDays]. With [sightAdapts] up to twice as long, or shorter, as
+  /// the learner's first reviews come out.
+  /// Written as fast and well as the best: [sightEasy] times as long. Never
+  /// over [sightMostDays].
+  final double sightDays, sightNearDays, sightEasy, sightMostDays;
+  final bool sightAdapts;
+
+  /// The share of the cards that reviews take while new words go well, and the
+  /// chance of still knowing a word from which its review can wait. With more
+  /// than [waitingAtMost] words due, reviews come first.
+  final double reviewsAtMost, canWait;
+  final int waitingAtMost;
+
+  /// New words offered at a time; after a missed word none, until
+  /// [newWordsAfterMiss] more were written right (three at most).
+  final int newWordsAtOnce, newWordsAfterMiss;
 
   /// While fewer new words than this can be written, one card in
   /// [shownWordEvery] may be a word of at most [shownWordMaxLetters] letters,

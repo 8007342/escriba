@@ -1,0 +1,164 @@
+@À midi, nous avons pris un grand {} et ensuite fait la sieste. | repas
+= déjeuner
++ café
+~ faim, cuisine
+g assiette
+x manger, mangé
+0 fenêtre, bleu
+@La soupe est trop {}. Attends un peu avant de manger ! | chaude
+= brûlante
+~ chaleur, tiède
+- froide, glacée
+g chaud, chaudes
+x chauffer
+0 carrée, lundi
+@Je suis très {} : je n’ai pas dormi de la nuit. Signé : Marie. | fatiguée
+= épuisée
+~ sommeil, paresseuse
+- reposée, réveillée
+g fatigué, fatiguées
+x fatiguer, fatigue
+0 verte, ronde
+@Nos nouveaux voisins sont très {}. Ils nous ont apporté un gâteau. | gentils
+= sympathiques, aimables, généreux
+~ riches
+- méchants, impolis
+g gentil, gentilles
+x gentillesse, gentiment
+0 triangulaires, bouillis
+@S’il te plaît, {} la porte : il fait très froid. | ferme
+~ frappe, éteins
+- ouvre
+g fermez, ferment
+x fermer, fermé
+0 bois, lis
+@Il pleut. Prends ton {} ! | parapluie
+= parapluie pliant
++ imperméable, manteau, chapeau
+~ pluie, soleil
+g bottes, veste
+x mouillé
+0 montagne, petit-déjeuner
+@Une souris est plus {} qu’un chat. | petite
++ légère, silencieuse
+- grande, grosse
+g petit, petites
+x peu, rapetisser
+0 soupe, jeudi
+@Mon {} m’emmène à l’école en voiture tous les jours. Il chante toujours. | père
+= papa
++ grand-père, oncle, frère
+~ mère, parents
+- sœur
+g pères
+x paternel
+0 crayon, lundi
+@Le film était si {} que nous avons tous ri. | drôle
+= amusant, comique, rigolo
+~ rire, blague
+- triste, ennuyeux
+g drôles, amusante
+x drôlement
+0 violet, sept
+@L’eau se transforme en {} quand il fait très froid. | glace
++ glaçons
+~ neige, verre, froid
+- vapeur
+x geler, glacé
+0 pain, musique
+@Mon frère court très {}. Personne ne le rattrape ! | vite
+= rapidement
++ bien
+~ rapide, vitesse
+- lentement, mal
+0 jaune, chaise
+@Je voudrais {} une table pour deux, s’il vous plaît. | réserver
+= retenir
++ acheter
+~ commander, billet
+- annuler
+x réserve, réservé, réservation
+0 chanter, demain
+@Dans ma classe, il y a vingt {} et une maîtresse. | élèves
+= enfants, écoliers
++ garçons, filles, chaises
+~ maîtresses, école
+g élève, enfant
+x scolaire
+0 océans, sucre
+@Je peux avoir un {} d’eau, s’il vous plaît ? | verre
++ litre, pichet, peu
+~ plat, morceau
+g verres, bouteille, tasse
+x boire
+0 nuage, chaussure
+@Mes chaussures sont sales. Je dois les {} avant la fête. | nettoyer
+= laver, cirer, brosser
++ changer
+~ balayer, ranger
+- salir, perdre
+x nettoyé, nettoie, propres
+0 manger, téléphoner
+@C’est une {} journée : le ciel est bleu et les oiseaux chantent. | belle
+= magnifique, superbe
++ bonne, longue
+~ beauté
+- horrible, mauvaise
+g beau, belles
+x bellement, joliment
+0 salée, affamée
+@Le train part dans cinq minutes. Il faut {} ! | courir
+= se dépêcher, se presser, faire vite
+~ vite, rapide
+- attendre, dormir
+x courons, couru
+0 chaise, couleur
+@Je ne {} pas ce que tu dis. Tu peux répéter ? | comprends
+= saisis
++ entends
+~ explique, pense
+g comprend, comprenons
+x comprendre, compris
+0 cuisine, fenêtre
+@Le lion est un animal très {}. Ne t’approche pas ! | dangereux
+= féroce
++ fort, grand, sauvage
+~ danger, peur
+- inoffensif, doux
+g dangereuse
+x dangereusement
+0 rectangulaire, citron
+@Cette boîte est trop {}. Aide-moi à la porter ! | lourde
++ grande, grosse
+~ poids, difficile
+- légère, petite
+g lourd, lourdes
+x lourdement, alourdir
+0 bruyante, vendredi
+@Je veux {} une lettre à ma grand-mère, car elle habite loin. | écrire
+= envoyer, poster
+~ lire, enveloppe
+- recevoir
+x écris, écrivant, écrit
+0 nager, cuisiner
+@Mon chien est {} parce que je lui ai apporté un os. | content
+= heureux, joyeux, ravi
+~ joie, drôle
+- triste, fâché
+g contente, contents
+x contenter
+0 carré, mardi
+@Il fait très {}. Mets ton manteau et tes gants ! | froid
+= frais
+~ neige, hiver
+- chaud, beau
+g froide
+x refroidir
+0 pain, livre
+@Ma sœur habite dans une petite {} avec un jardin. | maison
+= villa
++ ferme, rue, ville
+~ immeuble, famille
+g maisons, appartement
+x habiter
+0 carotte, mardi

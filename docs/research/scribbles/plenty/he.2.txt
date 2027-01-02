@@ -1,0 +1,729 @@
+# Hebrew, second part.
+@world,food saying 3 warm globe
+לכל ארץ יש {לחם=bread=pan=pain} משלה, וכל [סבתא=grandmother=abuela=grand-mère] בעולם תגיד לכם שרק שלה הוא <האמיתי=the real one=el auténtico=le vrai>
+G Every country has its own bread, and every grandmother in the world will tell you that only hers is the real one | Cada país tiene su pan, y cada abuela del mundo les dirá que solo el suyo es el auténtico | Chaque pays a son pain, et chaque grand-mère du monde vous dira que seul le sien est le vrai
+R אל תתווכחו עם פה מלא | Do not argue with your mouth full | No discutan con la boca llena | Ne discutez pas la bouche pleine
+K ארץ | a country | un país | un pays
+A bread
+Y lechol erets yesh lechem mishela, vechol savta ba'olam tagid lachem sherak shela hu ha'amiti
+@world,weather dialogue 1 calm globe
+אצלך {שלג=snow=nieve=de la neige}? אצלי [שמש=sun=sol=du soleil]! אז נתחלף לשבוע, ותביא <מגבת=a towel=una toalla=une serviette>
+G Snow at your place? Sun at mine! Then let us swap for a week, and bring a towel | ¿En tu casa hay nieve? ¡En la mía, sol! Entonces cambiemos una semana, y trae una toalla | Chez toi, de la neige ? Chez moi, du soleil ! Alors échangeons pour une semaine, et apporte une serviette
+R אני מביאה מגפיים | I am bringing boots | Yo llevo botas | J'apporte des bottes
+K נתחלף | let us swap | cambiemos | échangeons
+A snow
+Y etslecha sheleg? etsli shemesh! az nitchalef leshavu'a, vetavi magevet
+@world,time_calendar fact 2 calm globe,bed
+כשאתם אוכלים ארוחת {בוקר=morning (ארוחת בוקר: breakfast)=mañana (ארוחת בוקר: desayuno)=matin (ארוחת בוקר: petit déjeuner)}, בצד השני של [העולם=the world=el mundo=le monde] מישהו מצחצח <שיניים=teeth=dientes=dents> והולך לישון
+G When you eat breakfast, on the other side of the world somebody brushes their teeth and goes to sleep | Cuando desayunan, al otro lado del mundo alguien se lava los dientes y se va a dormir | Quand vous prenez le petit déjeuner, de l'autre côté du monde quelqu'un se brosse les dents et va dormir
+R לילה טוב לו | Good night to them | Buenas noches para él | Bonne nuit à lui
+C Wikipedia, "Time zone"
+Y kshe'atem ochlim aruchat boker, batsad hasheni shel ha'olam mishehu metsachtse'ach shinayim veholech lishon
+@world,animals fact 4 excited tern,globe
+השחפית הארקטית שוקלת פחות {מתפוח=than an apple=que una manzana=qu'une pomme}, ובכל [שנה=year=año=année] היא עפה מקצה אחד של העולם אל השני <וחזרה=and back=y vuelve=et retour>
+G The Arctic tern weighs less than an apple, and every year it flies from one end of the world to the other and back | El charrán ártico pesa menos que una manzana, y cada año vuela de un extremo del mundo al otro y vuelve | La sterne arctique pèse moins qu'une pomme, et chaque année elle vole d'un bout du monde à l'autre, aller et retour
+R היא לא לוקחת מזוודה | It takes no suitcase | No lleva maleta | Elle ne prend pas de valise
+K שוקלת | weighs | pesa | pèse
+C Wikipedia, "Arctic tern"
+Y hashachafit ha'arktit shokelet pachot mitapuach, uvechol shana hi afa miktse echad shel ha'olam el hasheni vachazara
+@world,nature fact 3 calm globe,penguin
+היבשת {הגדולה=the biggest=el más grande=le plus grand} ביותר היא [אסיה=Asia=Asia=l'Asie], והקרה ביותר היא אנטארקטיקה. הפינגווינים לא <מתלוננים=complain=se quejan=se plaignent>
+G The biggest continent is Asia, and the coldest is Antarctica. The penguins do not complain | El continente más grande es Asia, y el más frío, la Antártida. Los pingüinos no se quejan | Le plus grand continent est l'Asie, et le plus froid l'Antarctique. Les manchots ne se plaignent pas
+R החליפה שלהם חמה | Their suit is warm | Su traje abriga | Leur costume est chaud
+K היבשת | the continent | el continente | le continent
+C Wikipedia, "Antarctica"; Wikipedia, "Asia"
+Y hayabeshet hagdola beyoter hi asya, vehakara beyoter hi antarktika. hapingvinim lo mitlonenim
+@world,people_family riddle 2 warm people
+כל אדם בעולם {מבין=understands=entiende=comprend} אותי בלי תרגום, ותינוק [יודע=knows=sabe=sait] אותי לפני מילים. אני <החיוך=the smile=la sonrisa=le sourire>!
+G Every person in the world understands me without a translation, and a baby knows me before words. I am the smile! | Todo el mundo me entiende sin traducción, y un bebé me conoce antes que las palabras. ¡Soy la sonrisa! | Tout le monde me comprend sans traduction, et un bébé me connaît avant les mots. Je suis le sourire !
+R תנסו גם באוטובוס | Try it on the bus too | Pruébenlo también en el autobús | Essayez aussi dans le bus
+K תרגום | a translation | una traducción | une traduction
+A smile
+Y kol adam ba'olam mevin oti bli tirgum, vetinok yode'a oti lifnei milim. ani hachiyuch!
+@world,work saying 3 funny world,bakery
+טסתי עד סוף העולם, ושם מישהו {קרא=called=llamó=a appelé} בשמי. זה היה [האופה=the baker=el panadero=le boulanger] מן הרחוב שלנו, גם הוא <בחופשה=on holiday=de vacaciones=en vacances>
+G I flew to the end of the world, and there somebody called my name. It was the baker from our street, he was on holiday too | Volé hasta el fin del mundo, y allí alguien me llamó por mi nombre. Era el panadero de nuestra calle, también de vacaciones | J'ai volé jusqu'au bout du monde, et là quelqu'un m'a appelé par mon nom. C'était le boulanger de notre rue, lui aussi en vacances
+R הוא שאל אם נגמר הלחם | He asked whether we were out of bread | Preguntó si se había acabado el pan | Il a demandé s'il n'y avait plus de pain
+K בשמי | by my name | por mi nombre | par mon nom
+Y tasti ad sof ha'olam, vesham mishehu kara bishmi. ze haya ha'ofe min harechov shelanu, gam hu bechufsha
+@world,travel_places haiku 5 poetic suitcase
+פותחת מזוודה: / קצת {חול=sand=arena=du sable}, / שתי מילים [חדשות=new=nuevas=nouveaux], / וריח של <גשם=rain=lluvia=pluie> אחר
+G She opens a suitcase: / a little sand, / two new words, / and the smell of another rain | Abre una maleta: / un poco de arena, / dos palabras nuevas, / y olor a otra lluvia | Elle ouvre une valise : / un peu de sable, / deux mots nouveaux, / et l'odeur d'une autre pluie
+R הכביסה יכולה לחכות | The washing can wait | La ropa puede esperar | Le linge peut attendre
+K מזוודה | a suitcase | una maleta | une valise
+A sand
+Y potachat mizvada: / ktsat chol, / shtei milim chadashot, / vere'ach shel geshem acher
+@world,art_books joke 3 funny camera
+הוא ראה את כל {העולם=the world=el mundo=le monde} וחזר ושאל: איפה המשקפיים שלי? בכל [התמונות=the pictures=las fotos=les photos] הם על <האף=the nose=la nariz=le nez> שלו
+G He saw the whole world, came back and asked: where are my glasses? In all the pictures they are on his nose | Vio el mundo entero, volvió y preguntó: ¿dónde están mis gafas? En todas las fotos las lleva en la nariz | Il a vu le monde entier, il est revenu et a demandé : où sont mes lunettes ? Sur toutes les photos, elles sont sur son nez
+R עכשיו הוא מחפש את המצלמה | Now he is looking for the camera | Ahora busca la cámara | Maintenant, il cherche l'appareil photo
+K המשקפיים | the glasses | las gafas | les lunettes
+A glasses
+Y hu ra'a et kol ha'olam vechazar vesha'al: eifo hamishkafayim sheli? bechol hatmunot hem al ha'af shelo
+@world,gardening diary 1 warm hands
+שתלנו {עץ=a tree=un árbol=un arbre} קטן. הוא בגובה [שלי=mine=mío=à moi]. בשנה <הבאה=next=próximo=prochaine> אני אצטרך להסתכל למעלה!
+G We planted a small tree. It is as tall as me. Next year I will have to look up! | Plantamos un árbol pequeño. Es tan alto como yo. ¡El año próximo tendré que mirar hacia arriba! | On a planté un petit arbre. Il est aussi grand que moi. L'année prochaine, je devrai lever les yeux !
+R קראנו לו שמוליק | We called it Shmulik | Lo llamamos Shmulik | On l'a appelé Shmulik
+K שתלנו | we planted | plantamos | nous avons planté
+A tree
+Y shatalnu ets katan. hu bagova sheli. bashana haba'a ani etstarech lehistakel lemala!
+@world,countries list 2 warm globe,hand
+שלום, סלאם, {תודה=thank you=gracias=merci}, שוקרן, ועוד [חיוך=a smile=una sonrisa=un sourire]. עם חמש <מילים=words=palabras=mots> כאלה אפשר להגיע רחוק
+G Shalom, salaam, toda, shukran, and a smile as well. With five words like these you can go far | Shalom, salam, toda, shukran, y una sonrisa más. Con cinco palabras así se llega lejos | Shalom, salam, toda, choukran, et un sourire en plus. Avec cinq mots comme ceux-là, on va loin
+R המילה החמישית היא בלי קול | The fifth word has no sound | La quinta palabra no tiene sonido | Le cinquième mot n'a pas de son
+K רחוק | far | lejos | loin
+Y shalom, salam, toda, shukran, ve'od chiyuch. im chamesh milim ka'ele efshar lehagi'a rachok
+@world,music proverb 4 warm dance,people
+במקום שבו {נגמרות=run out=se acaban=s'arrêtent} המילים, מתחיל [השיר=the song=la canción=la chanson]. במקום שבו נגמר גם הוא, מתחילים <לאכול=to eat=a comer=à manger>
+G Where the words run out, the song begins. Where that runs out too, people begin to eat | Donde se acaban las palabras empieza la canción. Donde también ella se acaba, se empieza a comer | Là où les mots s'arrêtent commence la chanson. Là où elle aussi s'arrête, on se met à manger
+R הלחן קל והעוגה כבדה | The tune is light and the cake is heavy | La melodía es ligera y el pastel, pesado | L'air est léger et le gâteau est lourd
+K מתחיל | begins | empieza | commence
+N
+Y bamakom shebo nigmarot hamilim, matchil hashir. bamakom shebo nigmar gam hu, matchilim le'echol
+@holidays,food diary 2 funny plate
+אפינו {ארבעים=forty=cuarenta=quarante} עוגיות לאורחים. הם הגיעו אחרי שעה [ומצאו=and found=y encontraron=et ont trouvé] שבע, ושני ילדים <שבעים=full=llenos=rassasiés>
+G We baked forty biscuits for the guests. They came after an hour and found seven, and two full children | Hicimos cuarenta galletas para los invitados. Llegaron una hora después y encontraron siete, y dos niños llenos | On a fait quarante biscuits pour les invités. Ils sont arrivés une heure après et en ont trouvé sept, et deux enfants rassasiés
+R הפירורים סיפרו הכול | The crumbs told everything | Las migas lo contaron todo | Les miettes ont tout raconté
+K לאורחים | for the guests | para los invitados | pour les invités
+N
+A cookies
+Y afinu arba'im ugiyot la'orchim. hem higi'u acharei sha'a umats'u sheva, ushnei yeladim sve'im
+@holidays,home riddle 2 warm window
+מדליקים אותי ואני בוכה [שעווה=wax=cera=de la cire]. אני {קטן=small=pequeño=petit}, אבל החדר כולו <מאיר=lights up=se ilumina=s'illumine> ממני. אני הנר!
+G They light me and I weep wax. I am small, but the whole room lights up because of me. I am the candle! | Me encienden y lloro cera. Soy pequeño, pero todo el cuarto se ilumina conmigo. ¡Soy la vela! | On m'allume et je pleure de la cire. Je suis petite, mais toute la pièce s'illumine grâce à moi. Je suis la bougie !
+R אל תנשפו עדיין | Do not blow yet | No soplen todavía | Ne soufflez pas encore
+K הנר | the candle | la vela | la bougie
+A candle
+Y madlikim oti va'ani boche sha'ava. ani katan, aval hacheder kulo me'ir mimeni. ani haner!
+@holidays,business email 4 funny beach,laptop | הודעה אוטומטית = hoda'a otomatit
+אני בחופשה ולא {קורא=read=leo=lis} מיילים. אם זה דחוף, [נשמו=breathe=respiren=respirez] עמוק. אם זה בוער, אני לא <מכבה=put out fires=apago fuegos=éteins les incendies>, מכבי אש כן
+G I am on holiday and do not read emails. If it is urgent, take a deep breath. If it is burning, I do not put fires out, the fire brigade does | Estoy de vacaciones y no leo correos. Si es urgente, respiren hondo. Si arde, yo no apago fuegos; los bomberos, sí | Je suis en vacances et je ne lis pas les mails. Si c'est urgent, respirez à fond. Si ça brûle, je n'éteins pas les incendies, les pompiers si
+R אחזור שזוף ביום ראשון | I will be back with a tan on Sunday | Vuelvo moreno el domingo | Je reviens bronzé dimanche
+K דחוף | urgent | urgente | urgent
+Y ani bechufsha velo kore meilim. im ze dachuf, nishmu amok. im ze bo'er, ani lo mechabe, mechabei esh ken
+@holidays,colors_shapes fact 3 excited paint,laughing-face
+בחג הולי בהודו אנשים זורקים זה על זה {אבקות=powders=polvos=des poudres} צבעוניות, [ואף=and no=y nadie (ואף אחד)=et personne (ואף אחד)] אחד לא חוזר הביתה <נקי=clean=limpio=propre>
+G At the festival of Holi in India people throw coloured powders at one another, and nobody goes home clean | En la fiesta de Holi, en la India, la gente se lanza polvos de colores, y nadie vuelve a casa limpio | À la fête de Holi, en Inde, les gens se lancent des poudres colorées, et personne ne rentre propre
+R גם הפרה יצאה ורודה | The cow came out pink too | Hasta la vaca salió rosa | Même la vache est devenue rose
+K צבעוניות | coloured | de colores | colorées
+C Wikipedia, "Holi"
+Y bechag holi behodu anashim zorkim ze al ze avakot tsiv'oniyot, ve'af echad lo chozer habayta naki
+@holidays,money_shopping reminder 2 funny price-tag
+להוריד את {המחיר=the price=el precio=le prix} מן המתנה לפני [שעוטפים=wrapping=de envolver=d'emballer]! בשנה שעברה דודה שרה <ידעה=knew=supo=a su> הכול
+G Take the price off the present before wrapping it! Last year aunt Sara knew everything | ¡Quitar el precio del regalo antes de envolverlo! El año pasado la tía Sara lo supo todo | Enlever le prix du cadeau avant de l'emballer ! L'an dernier, tante Sara a tout su
+R היא אמרה: באמת לא היה צריך | She said: you really should not have | Dijo: de verdad, no hacía falta | Elle a dit : vraiment, il ne fallait pas
+K המתנה | the present | el regalo | le cadeau
+A gift
+Y lehorid et hamechir min hamatana lifnei she'otfim! bashana she'avra doda sara yad'a hakol
+@holidays,music poem 3 warm party,dance
+הגיטרה {צוחקת=laughs=ríe=rit}, הסבים קמים [לרקוד=to dance=a bailar=danser], / והעוגה מחכה בסבלנות <בצד=at the side=a un lado=sur le côté>
+G The guitar laughs, the grandfathers get up to dance, / and the cake waits patiently at the side | La guitarra ríe, los abuelos se levantan a bailar, / y el pastel espera con paciencia a un lado | La guitare rit, les grands-pères se lèvent pour danser, / et le gâteau attend patiemment sur le côté
+R גם הנעליים נשארו בצד | The shoes stayed behind too | También los zapatos se quedaron aparte | Les chaussures aussi sont restées de côté
+K בסבלנות | patiently | con paciencia | patiemment
+Y hagitara tsocheket, hasabim kamim lirkod, / veha'uga mechaka besavlanut batsad
+@holidays,nature haiku 5 poetic stars
+אחרי {הזיקוקים=the fireworks=los fuegos artificiales=le feu d'artifice} / הכוכבים חוזרים [בשקט=quietly=en silencio=en silence], / קצת <נעלבים=offended=ofendidos=vexés>
+G After the fireworks / the stars come back quietly, / a little offended | Después de los fuegos artificiales / las estrellas vuelven en silencio, / un poco ofendidas | Après le feu d'artifice / les étoiles reviennent en silence, / un peu vexées
+R גם הכלב יוצא מתחת למיטה | The dog comes out from under the bed too | El perro también sale de debajo de la cama | Le chien aussi sort de sous le lit
+K חוזרים | come back | vuelven | reviennent
+A fireworks
+Y acharei hazikukim / hakochavim chozrim besheket, / ktsat ne'elavim
+@holidays,time_calendar saying 3 funny calendar,hammock
+היום {האחרון=last=último=dernier} של החופש תמיד [קצר=short=corto=court] יותר. המדענים עוד לא <בדקו=have checked=han comprobado=ont vérifié> את זה, גם הם בים
+G The last day of the holidays is always shorter. The scientists have not checked this yet, they are at the seaside too | El último día de las vacaciones siempre es más corto. Los científicos aún no lo han comprobado: también están en la playa | Le dernier jour des vacances est toujours plus court. Les savants ne l'ont pas encore vérifié, eux aussi sont à la mer
+R המחר מגיע בשעה שבע | Tomorrow arrives at seven o'clock | El mañana llega a las siete | Demain arrive à sept heures
+K המדענים | the scientists | los científicos | les savants
+Y hayom ha'acharon shel hachofesh tamid katsar yoter. hamad'anim od lo badku et ze, gam hem bayam
+@holidays,people_family dialogue 1 warm cake
+סבא, בן {כמה=how many=cuántos=combien} אתה היום? [שבעים=seventy=setenta=soixante-dix]! אז איפה כל <הנרות=the candles=las velas=les bougies>?
+G Grandpa, how old are you today? Seventy! Then where are all the candles? | Abuelo, ¿cuántos años cumples hoy? ¡Setenta! ¿Y dónde están todas las velas? | Papi, quel âge as-tu aujourd'hui ? Soixante-dix ans ! Alors où sont toutes les bougies ?
+R מכבי האש ביקשו פחות | The fire brigade asked for fewer | Los bomberos pidieron menos | Les pompiers en ont demandé moins
+K היום | today | hoy | aujourd'hui
+A candle
+Y saba, ben kama ata hayom? shiv'im! az eifo kol hanerot?
+@physics,school_science dialogue 2 funny door
+למה {המגנט=the magnet=el imán=l'aimant} נצמד למקרר [ולא=and not=y no=et pas] לאחי? כי אחי לא עשוי <מברזל=of iron=de hierro=en fer>, הוא עשוי משוקולד!
+G Why does the magnet stick to the fridge and not to my brother? Because my brother is not made of iron, he is made of chocolate! | ¿Por qué el imán se pega a la nevera y no a mi hermano? Porque mi hermano no es de hierro, ¡es de chocolate! | Pourquoi l'aimant colle-t-il au frigo et pas à mon frère ? Parce que mon frère n'est pas en fer, il est en chocolat !
+R הוא נמס כשחם לו | He melts when he is hot | Se derrite cuando tiene calor | Il fond quand il a chaud
+K למקרר | to the fridge | a la nevera | au frigo
+C Wikipedia, "Magnet"
+A magnet
+Y lama hamagnet nitsmad lamekarer velo le'achi? ki achi lo asuy mibarzel, hu asuy mishokolad!
+@physics,home riddle 1 funny night
+לוחצים עליי ויש {אור=light=luz=de la lumière}. לוחצים [שוב=again=otra vez=encore] ויש חושך. אני <המתג=the switch=el interruptor=l'interrupteur>!
+G You press me and there is light. You press again and there is darkness. I am the switch! | Me aprietan y hay luz. Me aprietan otra vez y hay oscuridad. ¡Soy el interruptor! | On appuie sur moi et il y a de la lumière. On appuie encore et il fait noir. Je suis l'interrupteur !
+R אני גר על הקיר | I live on the wall | Vivo en la pared | J'habite sur le mur
+K חושך | darkness | oscuridad | le noir
+A switch
+Y lochatsim alay veyesh or. lochatsim shuv veyesh choshech. ani hameteg!
+@physics,sea dialogue 2 funny sea
+איך {הספינה=the ship=el barco=le bateau} צפה, אם היא [מפלדה=of steel=de acero=en acier]? היא מלאה <באוויר=with air=de aire=d'air>. בדיוק כמו הראש של אחי!
+G How does the ship float if it is made of steel? It is full of air. Exactly like my brother's head! | ¿Cómo flota el barco si es de acero? Está lleno de aire. ¡Igual que la cabeza de mi hermano! | Comment le bateau flotte-t-il s'il est en acier ? Il est plein d'air. Exactement comme la tête de mon frère !
+R אחי שוחה מצוין | My brother swims very well | Mi hermano nada muy bien | Mon frère nage très bien
+K צפה | floats | flota | flotte
+C Wikipedia, "Buoyancy"
+A ship
+Y eich hasfina tsafa, im hi mipalada? hi mele'a ba'avir. bediyuk kmo harosh shel achi!
+@physics,music fact 3 calm guitar,thread
+מיתר [עבה=thick=gruesa=épaisse] רועד {לאט=slowly=despacio=lentement} ונשמע נמוך. מיתר דק רועד מהר ונשמע <גבוה=high=agudo=aigu>
+G A thick string trembles slowly and sounds low. A thin string trembles fast and sounds high | Una cuerda gruesa vibra despacio y suena grave. Una cuerda fina vibra rápido y suena aguda | Une corde épaisse vibre lentement et sonne grave. Une corde fine vibre vite et sonne aigu
+R פרטו על שניהם | Pluck them both | Pulsen las dos | Pincez les deux
+K מיתר | a string | una cuerda | une corde
+C Wikipedia, "String vibration"
+Y meitar ave ro'ed le'at venishma namuch. meitar dak ro'ed maher venishma gavoha
+@physics,weather fact 2 calm umbrella
+רוצים לראות {קשת=a rainbow=un arcoíris=un arc-en-ciel}? השמש צריכה להיות [מאחוריכם=behind you=detrás de ustedes=derrière vous], והגשם <לפניכם=in front of you=delante de ustedes=devant vous>
+G Do you want to see a rainbow? The sun has to be behind you, and the rain in front of you | ¿Quieren ver un arcoíris? El sol tiene que estar detrás de ustedes, y la lluvia delante | Vous voulez voir un arc-en-ciel ? Le soleil doit être derrière vous, et la pluie devant vous
+R והמטרייה בצד | And the umbrella at the side | Y el paraguas a un lado | Et le parapluie sur le côté
+K השמש | the sun | el sol | le soleil
+C Wikipedia, "Rainbow"
+A rainbow
+Y rotsim lir'ot keshet? hashemesh tsricha lihyot me'achoreichem, vehageshem lifneichem
+@physics,sports fact 3 funny swing
+על הקרח יש מעט {חיכוך=friction=rozamiento=de frottement}. המחליקה אומרת [תודה=thank you=gracias=merci]. מי שהולך <ברגל=on foot=a pie=à pied>, לא
+G On ice there is little friction. The skater says thank you. Whoever goes on foot does not | Sobre el hielo hay poco rozamiento. La patinadora da las gracias. Quien va a pie, no | Sur la glace, il y a peu de frottement. La patineuse dit merci. Celui qui va à pied, non
+R פזרו קצת חול | Spread a little sand | Esparzan un poco de arena | Répandez un peu de sable
+K הקרח | the ice | el hielo | la glace
+C Wikipedia, "Ice skating"
+A ice
+Y al hakerach yesh me'at chikuch. hamachlika omeret toda. mi sheholech baregel, lo
+@physics,nature haiku 5 poetic leaf,pond
+עלה נופל. / {האגם=the lake=el lago=le lac} שוקל אותו [בעיגולים=in circles=en círculos=en cercles] / ומחזיר את <השמיים=the sky=el cielo=le ciel>
+G A leaf falls. / The lake weighs it in circles / and gives back the sky | Cae una hoja. / El lago la pesa en círculos / y devuelve el cielo | Une feuille tombe. / Le lac la pèse en cercles / et rend le ciel
+R המשקל: אנחה אחת | The weight: one sigh | El peso: un suspiro | Le poids : un soupir
+K עלה | a leaf | una hoja | une feuille
+Y ale nofel. / ha'agam shokel oto ba'igulim / umachzir et hashamayim
+@physics,technology joke 3 funny fridge-door,lamp
+שאלתי אם {האור=the light=la luz=la lumière} במקרר באמת נכבה. אחי נכנס [לבדוק=to check=a comprobar=vérifier]. עכשיו אין אור, אין אח, ואין <עוגה=cake=pastel=de gâteau>
+G I asked whether the light in the fridge really goes out. My brother went in to check. Now there is no light, no brother and no cake | Pregunté si la luz de la nevera se apaga de verdad. Mi hermano entró a comprobarlo. Ahora no hay luz, ni hermano, ni pastel | J'ai demandé si la lumière du frigo s'éteint vraiment. Mon frère est entré vérifier. Maintenant il n'y a plus de lumière, plus de frère et plus de gâteau
+R הוא יצא קר ומרוצה | He came out cold and satisfied | Salió frío y satisfecho | Il est ressorti froid et satisfait
+K במקרר | in the fridge | en la nevera | dans le frigo
+Y sha'alti im ha'or bamekarer be'emet nichbe. achi nichnas livdok. achshav ein or, ein ach, ve'ein uga
+@physics,animals fact 4 excited sheep
+בשנת 1783 עלו לאוויר בסל של {כדור=ball; (with פורח) balloon=pelota; globo=ballon ; montgolfière} פורח כבשה, ברווז ותרנגול. [הברווז=the duck=el pato=le canard] לא הבין על <מה=what=qué=quoi> ההתרגשות
+G In 1783 a sheep, a duck and a cockerel went up in the basket of a hot-air balloon. The duck did not see what the excitement was about | En 1783 una oveja, un pato y un gallo subieron en la cesta de un globo. El pato no entendió a qué venía tanta emoción | En 1783, un mouton, un canard et un coq sont montés dans la nacelle d'une montgolfière. Le canard n'a pas compris pourquoi on s'agitait
+R הם חזרו בריאים ושלמים | They came back safe and sound | Volvieron sanos y salvos | Ils sont revenus sains et saufs
+K כבשה | a sheep | una oveja | un mouton
+C Wikipedia, "Montgolfier brothers"
+A balloon,duck
+Y bishnat 1783 alu la'avir basal shel kadur porech kivsa, barvaz vetarnegol. habarvaz lo hevin al ma hahitragshut
+@physics,food diary 2 funny spoon,coffee
+בתה שלי {הסוכר=the sugar=el azúcar=le sucre} מסתובב, [החלב=the milk=la leche=le lait] מסתובב, ורק אני <יושבת=am sitting=estoy sentada=suis assise>. זה הספורט שלי היום
+G In my tea the sugar turns, the milk turns, and only I am sitting. That is my exercise today | En mi té gira el azúcar, gira la leche, y solo yo estoy sentada. Ese es mi deporte de hoy | Dans mon thé le sucre tourne, le lait tourne, et moi seule suis assise. C'est mon sport d'aujourd'hui
+R מחר נוסיף לימון | Tomorrow we will add lemon | Mañana añadiremos limón | Demain, on ajoutera du citron
+K מסתובב | turns | gira | tourne
+Y bate sheli hasukar mistovev, hachalav mistovev, verak ani yoshevet. ze hasport sheli hayom
+@chemistry,food fact 3 funny chilli
+פלפל חריף לא באמת {שורף=burns=quema=brûle}, הוא מרמה את [הלשון=the tongue=la lengua=la langue]. מים כמעט לא עוזרים, אבל <חלב=milk=la leche=le lait> כן
+G Hot pepper does not really burn, it cheats the tongue. Water hardly helps, but milk does | El chile no quema de verdad, engaña a la lengua. El agua casi no ayuda, pero la leche sí | Le piment ne brûle pas vraiment, il trompe la langue. L'eau n'aide presque pas, mais le lait, si
+R טעמתי רק על קצה המזלג | I only tasted it on the tip of a fork | Solo lo probé con la punta del tenedor | J'y ai goûté du bout de la fourchette
+K מרמה | cheats | engaña | trompe
+C Wikipedia, "Capsaicin"
+A milk
+Y pilpel charif lo be'emet soref, hu merame et halashon. mayim kim'at lo ozrim, aval chalav ken
+@chemistry,cooking fact 2 funny eye
+כשחותכים {בצל=an onion=una cebolla=un oignon}, יוצא ממנו [גז=a gas=un gas=un gaz] שנכנס לעיניים. אני לא בוכה, אני <מבשל=am cooking=cocino=cuisine>!
+G When you cut an onion, a gas comes out of it and gets into your eyes. I am not crying, I am cooking! | Al cortar una cebolla sale de ella un gas que entra en los ojos. ¡No lloro, cocino! | Quand on coupe un oignon, il en sort un gaz qui entre dans les yeux. Je ne pleure pas, je cuisine !
+R תביאו לי משקפת שחייה | Bring me swimming goggles | Tráiganme gafas de nadar | Apportez-moi des lunettes de natation
+K לעיניים | into the eyes | en los ojos | dans les yeux
+C Wikipedia, "Syn-Propanethial-S-oxide"
+A onion
+Y kshechotchim batsal, yotse mimenu gaz shenichnas la'einayim. ani lo boche, ani mevashel!
+@chemistry,clothing fact 4 excited cloth,laboratory
+בשנת 1856 ניסה סטודנט צעיר להכין {תרופה=a medicine=una medicina=un médicament}, ויצא לו [בטעות=by mistake=por error=par erreur] צבע סגול שכבש את <האופנה=fashion=la moda=la mode>
+G In 1856 a young student tried to make a medicine, and by mistake he got a purple dye that conquered fashion | En 1856 un joven estudiante intentó hacer una medicina, y por error le salió un tinte morado que conquistó la moda | En 1856, un jeune étudiant a voulu préparer un médicament, et par erreur il a obtenu une teinture violette qui a conquis la mode
+R הוא היה רק בן שמונה עשרה | He was only eighteen | Solo tenía dieciocho años | Il n'avait que dix-huit ans
+K סגול | purple | morado | violet
+C Wikipedia, "Mauveine"; Wikipedia, "William Henry Perkin"
+Y bishnat 1856 nisa student tsa'ir lehachin trufa, veyatsa lo beta'ut tseva sagol shekavash et ha'ofna
+@chemistry,sea riddle 2 calm cup,sun
+שימו כוס של מי {ים=sea=mar=mer} בשמש. מחר [המים=the water=el agua=l'eau] ילכו, ואני <אישאר=will stay=me quedaré=resterai>. אני המלח!
+G Put a cup of sea water in the sun. Tomorrow the water will go, and I will stay. I am the salt! | Pongan un vaso de agua de mar al sol. Mañana el agua se irá y yo me quedaré. ¡Soy la sal! | Mettez un verre d'eau de mer au soleil. Demain l'eau s'en ira, et moi je resterai. Je suis le sel !
+R הצ'יפס אוהב אותי | Chips love me | Las patatas fritas me quieren | Les frites m'aiment
+K כוס | a cup | un vaso | un verre
+A salt
+Y simu kos shel mei yam bashemesh. machar hamayim yelchu, va'ani isha'er. ani hamelach!
+@chemistry,home diary 1 funny bubble,bath
+בועת {סבון=soap=jabón=savon} עפה במקלחת. [נגעתי=I touched=toqué=j'ai touché] בה באצבע. <פוף=pop=puf=pouf>! עכשיו יש לי אף רטוב
+G A soap bubble flew in the shower. I touched it with a finger. Pop! Now I have a wet nose | Una pompa de jabón volaba en la ducha. La toqué con un dedo. ¡Puf! Ahora tengo la nariz mojada | Une bulle de savon volait dans la douche. Je l'ai touchée du doigt. Pouf ! Maintenant, j'ai le nez mouillé
+R אחותי עושה עוד אחת | My sister is making another one | Mi hermana hace otra | Ma sœur en fait une autre
+K במקלחת | in the shower | en la ducha | dans la douche
+Y bu'at sabon afa bamiklachat. naga'ti ba be'etsba. puf! achshav yesh li af ratuv
+@chemistry,people_family saying 3 warm family
+דוד יעקב ודוד שמעון הם כמו {שמן=oil=aceite=l'huile} ומים. לכן סבתא [יושבת=sits=se sienta=s'assoit] באמצע: היא <הסבון=the soap=el jabón=le savon>
+G Uncle Yaakov and uncle Shimon are like oil and water. So Grandma sits in the middle: she is the soap | El tío Yaakov y el tío Shimon son como el aceite y el agua. Por eso la abuela se sienta en medio: ella es el jabón | Oncle Yaakov et oncle Shimon sont comme l'huile et l'eau. Alors mamie s'assoit au milieu : c'est elle le savon
+R בסוף כולם שרים | In the end everybody sings | Al final todos cantan | À la fin, tout le monde chante
+K באמצע | in the middle | en medio | au milieu
+A oil,soap
+Y dod ya'akov vedod shim'on hem kmo shemen umayim. lachen savta yoshevet ba'emtsa: hi hasabon
+@chemistry,nature haiku 5 poetic ice,pond
+לילה של {קור=cold=frío=froid}. / השלולית הפכה [לחלון=into a window=en ventana=en fenêtre] / באמצע <המדרכה=the pavement=la acera=le trottoir>
+G A night of cold. / The puddle has turned into a window / in the middle of the pavement | Noche de frío. / El charco se ha vuelto ventana / en medio de la acera | Nuit de froid. / La flaque est devenue une fenêtre / au milieu du trottoir
+R אל תדרוך עליו | Do not step on it | No lo pises | Ne marche pas dessus
+K השלולית | the puddle | el charco | la flaque
+Y laila shel kor. / hashlulit hafcha lechalon / be'emtsa hamidracha
+@chemistry,money_shopping joke 4 funny laboratory
+האלכימאי עבד כל חייו כדי להפוך עופרת {לזהב=into gold=en oro=en or}. אשתו [מכרה=sold=vendía=vendait] את הסירים שלו, וזה דווקא <הצליח=worked=funcionó=a marché>
+G The alchemist worked all his life to turn lead into gold. His wife sold his pots, and that did work | El alquimista trabajó toda su vida para convertir el plomo en oro. Su mujer vendía sus ollas, y eso sí funcionó | L'alchimiste a travaillé toute sa vie pour changer le plomb en or. Sa femme vendait ses casseroles, et ça, ça a marché
+R היא גם ניהלה את הספרים | She kept the books too | También llevaba las cuentas | Elle tenait aussi les comptes
+K עופרת | lead | plomo | du plomb
+A gold-bar,gold
+Y ha'alchimai avad kol chayav kedei lahafoch oferet lezahav. ishto machra et hasirim shelo, veze davka hitsliach
+@gardening,animals joke 3 funny leaf,plate
+מי אכל את {החסה=the lettuce=la lechuga=la salade}? לא אני, אמר [החילזון=the snail=el caracol=l'escargot], רק עכשיו <הגעתי=I arrived=llegué=je suis arrivé>. ככה הוא אומר מיום שלישי
+G Who ate the lettuce? Not me, said the snail, I have only just arrived. He has been saying that since Tuesday | ¿Quién se comió la lechuga? Yo no, dijo el caracol, acabo de llegar. Lleva diciéndolo desde el martes | Qui a mangé la salade ? Pas moi, a dit l'escargot, je viens d'arriver. Il dit ça depuis mardi
+R הבית שלו נעשה צר | His house has become tight | La casa se le ha quedado estrecha | Sa maison est devenue étroite
+A snail,salad
+Y mi achal et hachasa? lo ani, amar hachilazon, rak achshav higa'ti. kacha hu omer miyom shlishi
+@gardening,food riddle 1 funny soil
+אני גר {באדמה=in the ground=en la tierra=dans la terre} והשיער שלי ירוק. [הארנב=the rabbit=el conejo=le lapin] אוהב אותי. אני <הגזר=the carrot=la zanahoria=la carotte>
+G I live in the ground and my hair is green. The rabbit loves me. I am the carrot | Vivo en la tierra y mi pelo es verde. El conejo me adora. Soy la zanahoria | J'habite dans la terre et mes cheveux sont verts. Le lapin m'adore. Je suis la carotte
+R משכו אותי בעדינות | Pull me gently | Tiren de mí con cuidado | Tirez-moi doucement
+K השיער | the hair | el pelo | les cheveux
+A rabbit
+Y ani gar ba'adama vehase'ar sheli yarok. ha'arnav ohev oti. ani hagezer
+@gardening,school_science fact 3 funny soil
+{התולעת=the worm=la lombriz=le ver de terre} חופרת, והאוויר [מגיע=reaches=llega=arrive] אל השורשים. גננית מצוינת, בלי ידיים ובלי <הפסקת=a break=una pausa=une pause> קפה
+G The worm digs, and the air reaches the roots. An excellent gardener, without hands and without a coffee break | La lombriz cava, y el aire llega a las raíces. Una jardinera excelente, sin manos y sin pausa para el café | Le ver de terre creuse, et l'air arrive aux racines. Un excellent jardinier, sans mains et sans pause café
+R היא עובדת גם בשבת | She works on Saturdays too | También trabaja los sábados | Il travaille même le samedi
+K השורשים | the roots | las raíces | les racines
+C Wikipedia, "Earthworm"
+A worm
+Y hatola'at choferet, veha'avir magi'a el hashorashim. gananit metsuyenet, bli yadayim uvli hafsakat kafe
+@gardening,time_calendar proverb 4 warm tree,grandfather
+בגיל {שמונים=eighty=ochenta=quatre-vingts} נטע סבא עץ זית. אמר: [אכלתי=I ate=comí=j'ai mangé] מעצים שנטעו אחרים, עכשיו <תורי=my turn=me toca=mon tour>
+G At eighty Grandpa planted an olive tree. He said: I ate from trees that others planted, now it is my turn | A los ochenta años el abuelo plantó un olivo. Dijo: comí de árboles que plantaron otros, ahora me toca a mí | À quatre-vingts ans, papi a planté un olivier. Il a dit : j'ai mangé des arbres que d'autres ont plantés, maintenant c'est mon tour
+R אני משקה אותו ביום שישי | I water it on Fridays | Yo lo riego los viernes | Je l'arrose le vendredi
+K זית | olive | olivo | olivier
+Y begil shmonim nata saba ets zayit. amar: achalti me'etsim shenat'u acherim, achshav tori
+@gardening,weather dialogue 2 funny rain
+למה את {משקה=watering=riegas=arroses} כשיורד גשם? כי היום יום [שני=Monday (יום שני)=lunes (יום שני)=lundi (יום שני)], וביום הזה אני תמיד <בגינה=in the garden=en el jardín=au jardin>!
+G Why are you watering when it is raining? Because today is Monday, and on this day I am always in the garden! | ¿Por qué riegas si está lloviendo? Porque hoy es lunes, ¡y este día siempre estoy en el jardín! | Pourquoi arroses-tu quand il pleut ? Parce qu'aujourd'hui c'est lundi, et ce jour-là je suis toujours au jardin !
+R סבתא אוהבת סדר | Grandma likes order | A la abuela le gusta el orden | Mamie aime l'ordre
+K גשם | rain | lluvia | la pluie
+A watering-can
+Y lama at mashka ksheyored geshem? ki hayom yom sheni, uvayom haze ani tamid bagina!
+@gardening,money_shopping diary 3 funny coin
+אדמה, עציצים, זרעים ומשפך: מאתיים {שקל=shekels=séqueles=shekels}. היבול: ארבע [עגבניות=tomatoes=tomates=tomates]. אכלנו אותן <לאט=slowly=despacio=lentement> מאוד
+G Soil, pots, seeds and a watering can: two hundred shekels. The harvest: four tomatoes. We ate them very slowly | Tierra, macetas, semillas y una regadera: doscientos séqueles. La cosecha: cuatro tomates. Nos los comimos muy despacio | Terre, pots, graines et arrosoir : deux cents shekels. La récolte : quatre tomates. On les a mangées très lentement
+R אחת שמרנו למזכרת | We kept one as a souvenir | Guardamos uno de recuerdo | On en a gardé une en souvenir
+K היבול | the harvest | la cosecha | la récolte
+A tomato
+Y adama, atsitsim, zra'im umashpech: matayim shekel. hayevul: arba agvaniyot. achalnu otan le'at me'od
+@gardening,work joke 3 funny watering-can
+שלוש שנים השקינו את {הצמח=the plant=la planta=la plante} במשרד, והוא נראה [נפלא=wonderful=estupenda=magnifique]. אתמול גילינו שהוא <מפלסטיק=of plastic=de plástico=en plastique>
+G For three years we watered the plant in the office, and it looked wonderful. Yesterday we found out that it is plastic | Regamos tres años la planta de la oficina, y se veía estupenda. Ayer descubrimos que es de plástico | Pendant trois ans, on a arrosé la plante du bureau, et elle était magnifique. Hier, on a découvert qu'elle est en plastique
+R אנחנו ממשיכים, ליתר ביטחון | We are carrying on, to be safe | Seguimos, por si acaso | On continue, par précaution
+K השקינו | we watered | regamos | nous avons arrosé
+A pot-plant,plant
+Y shalosh shanim hishkinu et hatsemach bamisrad, vehu nir'a nifla. etmol gilinu shehu miplastik
+@gardening,nature haiku 4 poetic summer,flowers
+{במגירה=in the drawer=en el cajón=dans le tiroir} / שקית קטנה של [זרעים=seeds=semillas=graines]: / קיץ בקול <נמוך=low=bajo=basse>
+G In the drawer / a little bag of seeds: / summer in a low voice | En el cajón, / una bolsita de semillas: / verano en voz baja | Dans le tiroir, / un petit sachet de graines : / l'été à voix basse
+R האדמה עוד קרה | The ground is still cold | La tierra sigue fría | La terre est encore froide
+K קיץ | summer | verano | l'été
+A drawer,seeds
+Y bamgira / sakit ktana shel zra'im: / kayits bekol namuch
+@gardening,sports sign 2 funny ball,flowers
+לשחקני {הכדורגל=the football=del fútbol=de football}: הפרחים [אינם=are not=no son=ne sont pas] שער. <בתודה=with thanks=con gratitud=avec mes remerciements>, הוורדים
+G To the football players: the flowers are not a goal. With thanks, the roses | A los futbolistas: las flores no son una portería. Con gratitud, las rosas | Aux joueurs de football : les fleurs ne sont pas un but. Avec leurs remerciements, les roses
+R יש לנו קוצים | We have thorns | Tenemos espinas | Nous avons des épines
+K שער | a goal | una portería | un but
+Y lesachkanei hakaduregel: haprachim einam sha'ar. betoda, havradim
+@money_shopping,food dialogue 1 warm market
+כמה עולה {התפוח=the apple=la manzana=la pomme}? שקל. ועם [חיוך=a smile=una sonrisa=un sourire]? אז <קח=take=toma=prends> שניים!
+G How much is the apple? A shekel. And with a smile? Then take two! | ¿Cuánto cuesta la manzana? Un séquel. ¿Y con una sonrisa? ¡Entonces toma dos! | Combien coûte la pomme ? Un shekel. Et avec un sourire ? Alors prends-en deux !
+R האגסים מחייכים לבד | The pears smile by themselves | Las peras sonríen solas | Les poires sourient toutes seules
+K שניים | two | dos | deux
+A apple
+Y kama ole hatapuach? shekel. ve'im chiyuch? az kach shnayim!
+@money_shopping,clothing diary 2 funny shoes
+יצאתי לקנות {חלב=milk=leche=du lait} וחזרתי עם נעליים [אדומות=red=rojos=rouges]. היום נשתה קפה <שחור=black=negro=noir>
+G I went out to buy milk and came back with red shoes. Today we will drink black coffee | Salí a comprar leche y volví con unos zapatos rojos. Hoy beberemos café solo | Je suis sortie acheter du lait et je suis revenue avec des chaussures rouges. Aujourd'hui, on boira du café noir
+R הן מתאימות לכוס | They go with the cup | Hacen juego con la taza | Elles vont bien avec la tasse
+K נעליים | shoes | zapatos | des chaussures
+A milk
+Y yatsati liknot chalav vechazarti im na'alayim adumot. hayom nishte kafe shachor
+@money_shopping,business joke 3 funny handshake,coffee
+זה {המחיר=the price=el precio=le prix} האחרון שלי! ומה היה [הלפני=the one before=el de antes=celui d'avant] אחרון? טוב, <שב=sit down=siéntate=assieds-toi>, נשתה קפה
+G This is my last price! And what was the last but one? All right, sit down, we will drink coffee | ¡Este es mi último precio! ¿Y cuál era el penúltimo? Bueno, siéntate, tomemos un café | C'est mon dernier prix ! Et l'avant-dernier, c'était combien ? Bon, assieds-toi, on va boire un café
+R יצאתי עם שני שטיחים | I came out with two carpets | Salí con dos alfombras | Je suis ressorti avec deux tapis
+Y ze hamechir ha'acharon sheli! uma haya halifnei acharon? tov, shev, nishte kafe
+@money_shopping,art_books saying 3 funny shelf
+קניתי ספר על {חיסכון=saving money=el ahorro=l'épargne}. בעמוד [הראשון=the first=la primera=la première] כתוב: אל תקנו דברים מיותרים. הוא עלה <תשעים=ninety=noventa=quatre-vingt-dix> שקל
+G I bought a book about saving money. On the first page it says: do not buy things you do not need. It cost ninety shekels | Compré un libro sobre el ahorro. En la primera página dice: no compren cosas innecesarias. Costó noventa séqueles | J'ai acheté un livre sur l'épargne. À la première page, il est écrit : n'achetez rien d'inutile. Il a coûté quatre-vingt-dix shekels
+R עכשיו אני חוסך על החלק השני | Now I am saving for the second part | Ahora ahorro para la segunda parte | Maintenant, j'économise pour le tome deux
+K מיותרים | not needed | innecesarias | inutiles
+A book
+Y kaniti sefer al chisachon. ba'amud harishon katuv: al tiknu dvarim meyutarim. hu ala tish'im shekel
+@money_shopping,numbers_math sign 2 funny price-tag
+מבצע! שתי {חולצות=shirts=camisas=chemises} במחיר של [שלוש=three=tres=trois]. המנהל לא חזק <בחשבון=in arithmetic=en aritmética=en calcul>
+G Special offer! Two shirts for the price of three. The manager is not strong in arithmetic | ¡Oferta! Dos camisas al precio de tres. El gerente no es fuerte en aritmética | Promotion ! Deux chemises pour le prix de trois. Le gérant n'est pas fort en calcul
+R קניתי רק אחת | I bought only one | Solo compré una | Je n'en ai acheté qu'une
+K מבצע | special offer | oferta | promotion
+A shirt,numbers
+Y mivtsa! shtei chultsot bamechir shel shalosh. hamenahel lo chazak becheshbon
+@money_shopping,technology diary 3 funny phone,shop
+הזמנתי באינטרנט {שולחן=a table=una mesa=une table} גדול. הגיע אחד נהדר, [בגודל=the size=del tamaño=de la taille] של כף יד. <הבובה=the doll=la muñeca=la poupée> של הבת שלי מרוצה
+G I ordered a big table on the internet. A wonderful table came, the size of a hand. My daughter's doll is pleased | Pedí por internet una mesa grande. Llegó una mesa preciosa, del tamaño de una mano. La muñeca de mi hija está contenta | J'ai commandé une grande table sur Internet. Une table superbe est arrivée, de la taille d'une main. La poupée de ma fille est contente
+R מחר מגיעים הכיסאות | Tomorrow the chairs arrive | Mañana llegan las sillas | Demain arrivent les chaises
+K הזמנתי | I ordered | pedí | j'ai commandé
+Y hizmanti ba'internet shulchan gadol. higi'a echad nehedar, begodel shel kaf yad. habuba shel habat sheli merutsa
+@work,business email 3 funny lift,stairs | בעניין המעלית = be'inyan hama'alit
+הפגישה בקומה {התשיעית=the ninth=la novena=la neuvième}, והמעלית בחופשה. [צאו=leave=salgan=partez] מוקדם, והביאו <מים=water=agua=de l'eau>. בקומה החמישית יש ספה
+G The meeting is on the ninth floor, and the lift is on holiday. Leave early, and bring water. On the fifth floor there is a sofa | La reunión es en la novena planta, y el ascensor está de vacaciones. Salgan temprano y traigan agua. En la quinta planta hay un sofá | La réunion est au neuvième étage, et l'ascenseur est en vacances. Partez tôt et apportez de l'eau. Au cinquième, il y a un canapé
+R חיכינו לכם עד הצהריים | We waited for you until noon | Los esperamos hasta el mediodía | On vous a attendus jusqu'à midi
+K מוקדם | early | temprano | tôt
+Y hapgisha bakoma hatshi'it, vehama'alit bechufsha. tse'u mukdam, vehavi'u mayim. bakoma hachamishit yesh sapa
+@work,home diary 1 funny laptop,cat
+אני {עובד=work=trabajo=travaille} מהבית. החתול [יושב=sits=se sienta=s'assoit] על המקלדת ושולח <מיילים=emails=correos=des mails> במקומי
+G I work from home. The cat sits on the keyboard and sends emails in my place | Trabajo desde casa. El gato se sienta en el teclado y envía correos por mí | Je travaille à la maison. Le chat s'assoit sur le clavier et envoie des mails à ma place
+R הוא כותב קצר ולעניין | He writes short and to the point | Escribe breve y al grano | Il écrit court et va droit au but
+K המקלדת | the keyboard | el teclado | le clavier
+Y ani oved mehabayit. hachatul yoshev al hamikledet vesholeach meilim bimkomi
+@work,animals joke 3 funny hen,egg
+התרנגולת ביקשה {העלאה=a rise=un aumento=une augmentation}. האיכר סירב. למחרת היא הטילה ביצה [אחת=one=uno=un] והשאירה <מכתב=a letter=una carta=une lettre>
+G The hen asked for a rise. The farmer refused. The next day she laid one egg and left a letter | La gallina pidió un aumento. El granjero se negó. Al día siguiente puso un huevo y dejó una carta | La poule a demandé une augmentation. Le fermier a refusé. Le lendemain, elle a pondu un œuf et laissé une lettre
+R עכשיו יש לה שני ימי חופש | Now she has two days off | Ahora tiene dos días libres | Maintenant, elle a deux jours de congé
+K האיכר | the farmer | el granjero | le fermier
+Y hatarnegolet biksha ha'ala'a. ha'ikar serev. lemachorat hi hetila beitsa achat vehish'ira michtav
+@work,technology saying 4 funny office
+{המדפסת=the printer=la impresora=l'imprimante} מריחה פחד: היא מתקלקלת רק [רבע=a quarter=un cuarto=un quart] שעה לפני <הישיבה=the meeting=la reunión=la réunion>
+G The printer smells fear: it breaks down only a quarter of an hour before the meeting | La impresora huele el miedo: solo se estropea un cuarto de hora antes de la reunión | L'imprimante sent la peur : elle ne tombe en panne qu'un quart d'heure avant la réunion
+R דברו אליה יפה | Speak to it nicely | Háblenle con cariño | Parlez-lui gentiment
+K פחד | fear | miedo | la peur
+A printer
+Y hamadpeset merichah pachad: hi mitkalkelet rak reva sha'a lifnei hayeshiva
+@work,people_family dialogue 2 warm fish
+מה תרצה להיות {כשתהיה=when you are=cuando seas=quand tu seras} גדול? פנסיונר, כמו [סבא=Grandpa=el abuelo=papi]. הוא <עסוק=busy=ocupado=occupé> כל היום!
+G What do you want to be when you are big? A pensioner, like Grandpa. He is busy all day! | ¿Qué quieres ser de mayor? Jubilado, como el abuelo. ¡Está ocupado todo el día! | Que veux-tu être quand tu seras grand ? Retraité, comme papi. Il est occupé toute la journée !
+R ביום שלישי הוא דג | On Tuesdays he goes fishing | Los martes va a pescar | Le mardi, il pêche
+K פנסיונר | a pensioner | jubilado | retraité
+A grandfather
+Y ma tirtse lihyot kshetihye gadol? pensyoner, kmo saba. hu asuk kol hayom!
+@work,nature sign 2 calm tree,ladder
+כאן {גוזמים=are pruned=se podan=on taille} עצים. הקן בעץ השלישי [נשאר=stays=se queda=reste] במקומו. יש בו שלוש <ביצים=eggs=huevos=œufs>
+G Trees are being pruned here. The nest in the third tree stays in its place. There are three eggs in it | Aquí se podan árboles. El nido del tercer árbol se queda en su sitio. Hay tres huevos en él | Ici, on taille les arbres. Le nid du troisième arbre reste à sa place. Il y a trois œufs dedans
+R לעבוד בשקט, בבקשה | Work quietly, please | Trabajen en silencio, por favor | Travaillez en silence, s'il vous plaît
+K הקן | the nest | el nido | le nid
+A egg,nest
+Y kan gozmim etsim. haken ba'ets hashlishi nish'ar bimkomo. yesh bo shalosh beitsim
+@work,weather haiku 5 poetic sunrise
+שוק לפני הזריחה. / {הדגים=the fish=los peces=les poissons} על הקרח [שומרים=keep=guardan=gardent] / קצת אור של <ירח=moon=luna=lune>
+G A market before sunrise. / The fish on the ice keep / a little moonlight | Mercado antes del alba. / Los peces sobre el hielo guardan / un poco de luz de luna | Marché avant l'aube. / Les poissons sur la glace gardent / un peu de clair de lune
+R הקפה של המוכר כבר מהביל | The seller's coffee is steaming already | El café del vendedor ya humea | Le café du vendeur fume déjà
+K הזריחה | the sunrise | el alba | l'aube
+A fish
+Y shuk lifnei hazricha. / hadagim al hakerach shomrim / ktsat or shel yare'ach
+@work,body_health proverb 4 funny ladder,hammer
+{מהירות=speed=la velocidad=la vitesse} היא טובה כשתופסים [זבובים=flies=moscas=des mouches]. כשדופקים מסמר, עדיף לשאול את <האצבע=the finger=el dedo=le doigt>
+G Speed is good for catching flies. When you hammer in a nail, better ask your finger | La velocidad es buena para cazar moscas. Al clavar un clavo, mejor pregúntale al dedo | La vitesse est bonne pour attraper les mouches. Quand on plante un clou, mieux vaut demander à son doigt
+R האגודל שלי סגול | My thumb is purple | Tengo el pulgar morado | Mon pouce est violet
+K מסמר | a nail | un clavo | un clou
+Y mehirut hi tova kshetofsim zvuvim. kshedofkim masmer, adif lish'ol et ha'etsba
+@work,feelings pun 4 funny sofa | תורנות = toranut
+המנהל אמר: {קח=take=toma=prends} את הזמן. לקחתי את [השעון=the clock=el reloj=l'horloge] מן הקיר, והוא אמר שלא לזה הוא <התכוון=meant=se refería=pensait>
+G The manager said: take your time. I took the clock off the wall, and he said that was not what he meant | El jefe dijo: tómate tu tiempo. Me llevé el reloj de la pared, y dijo que no se refería a eso | Le patron a dit : prends ton temps. J'ai décroché l'horloge du mur, et il a dit qu'il ne pensait pas à ça
+R היום אני עובד בקצב שלי | Today I work at my own pace | Hoy trabajo a mi ritmo | Aujourd'hui, je travaille à mon rythme
+K הקיר | the wall | la pared | le mur
+!pun קח את הזמן means "do not hurry", word for word "take the time". He took it, clock and all. | קח את הזמן significa «no te apures», literalmente «toma el tiempo». Él se lo llevó, con reloj y todo. | קח את הזמן veut dire « prends ton temps ». Il l'a pris au mot, avec l'horloge.
+~ קח את הזמן [kach et hazman] | do not hurry; take the time | no te apures; toma el tiempo | ne te presse pas ; prends le temps
+A clock
+Y hamenahel amar: kach et hazman. lakachti et hasha'on min hakir, vehu amar shelo leze hu hitkaven
+@business,sports saying 4 funny rope,handshake
+משא ומתן הוא כמו {משיכת=pulling (משיכת חבל: tug of war)=tirar (משיכת חבל: tira y afloja)=tirer (משיכת חבל: tir à la corde)} חבל: מי שמושך חזק [מדי=too=demasiado=trop], נופל על <הגב=the back=la espalda=le dos> עם החוזה ביד
+G Negotiating is like a tug of war: whoever pulls too hard falls on his back with the contract in his hand | Negociar es como tirar de la cuerda: quien tira demasiado fuerte cae de espaldas con el contrato en la mano | Négocier, c'est comme le tir à la corde : celui qui tire trop fort tombe sur le dos, le contrat à la main
+R השאירו קצת חבל לצד השני | Leave the other side a little rope | Dejen un poco de cuerda al otro lado | Laissez un peu de corde à l'autre côté
+K החוזה | the contract | el contrato | le contrat
+Y masa umatan hu kmo meshichat chevel: mi shemoshech chazak midai, nofel al hagav im hachoze bayad
+@business,numbers_math joke 3 funny clock,meeting
+האיחור היה רק {עשר=ten=diez=dix} דקות. היינו שישה, ולכן [הפסדנו=we lost=perdimos=nous avons perdu] שעה. <החשבון=the sum=la cuenta=le calcul> נכון, והעוגה נגמרה
+G We were only ten minutes late in starting. There were six of us, so we lost an hour. The sum is right, and the cake is gone | El retraso fue de solo diez minutos. Éramos seis, así que perdimos una hora. La cuenta es correcta, y el pastel se acabó | Le retard n'était que de dix minutes. Nous étions six, nous avons donc perdu une heure. Le calcul est juste, et il n'y a plus de gâteau
+R המאחרת הביאה עוגה חדשה | The latecomer brought a new cake | La que llegó tarde trajo otro pastel | La retardataire a apporté un nouveau gâteau
+K שעה | an hour | una hora | une heure
+N
+Y ha'ichur haya rak eser dakot. hayinu shisha, velachen hifsadnu sha'a. hacheshbon nachon, veha'uga nigmera
+@business,food dialogue 1 funny coffee
+{חשבון=the bill=la cuenta=l'addition}, בבקשה! השותף שלי [משלם=pays=paga=paie]. הוא עוד לא <יודע=knows=sabe=sait> את זה
+G The bill, please! My partner is paying. He does not know it yet | ¡La cuenta, por favor! Paga mi socio. Todavía no lo sabe | L'addition, s'il vous plaît ! C'est mon associé qui paie. Il ne le sait pas encore
+R גם קינוח אחד, תודה | One dessert as well, thank you | Un postre también, gracias | Un dessert aussi, merci
+K השותף | the partner | el socio | l'associé
+A bill
+Y cheshbon, bevakasha! hashutaf sheli meshalem. hu od lo yode'a et ze
+@business,colors_shapes reminder 2 funny tie,meeting
+{מחר=tomorrow=mañana=demain} פגישה עם הבנק. ללבוש חולצה [לבנה=white=blanca=blanche], לא לאכול <ספגטי=spaghetti=espaguetis=des spaghettis> לפני כן
+G Tomorrow a meeting with the bank. Wear a white shirt, do not eat spaghetti beforehand | Mañana, reunión con el banco. Ponerse camisa blanca, no comer espaguetis antes | Demain, rendez-vous à la banque. Mettre une chemise blanche, ne pas manger de spaghettis avant
+R יש חולצה אדומה בתיק | There is a red shirt in the bag | Hay una camisa roja en la bolsa | Il y a une chemise rouge dans le sac
+K הבנק | the bank | el banco | la banque
+N
+Y machar pgisha im habank. lilbosh chultsa levana, lo le'echol spageti lifnei chen
+@school_science,weather saying 3 funny window,snow
+כשמתחיל לרדת {גשם=rain=lluvia=la pluie}, החלון נעשה התלמיד [הטוב=the best=el mejor=le meilleur] בכיתה: כולם מסתכלים <עליו=at it=en él=lui>
+G When it begins to rain, the window becomes the best pupil in the class: everybody looks at it | Cuando empieza a llover, la ventana se convierte en la mejor alumna de la clase: todos la miran | Quand il commence à pleuvoir, la fenêtre devient la meilleure élève de la classe : tout le monde la regarde
+R גם המורה מציצה | The teacher peeps too | La maestra también echa un vistazo | La maîtresse aussi jette un œil
+K התלמיד | the pupil | el alumno | l'élève
+A rain
+Y kshematchil laredet geshem, hachalon na'ase hatalmid hatov bakita: kulam mistaklim alav
+@school_science,home list 2 funny backpack
+בתיק שלי: {מחברת=an exercise book=un cuaderno=un cahier}, שלוש אבנים, [כריך=a sandwich=un bocadillo=un sandwich] מיום ראשון, <ומכתב=and a letter=y una carta=et une lettre> מן המורה
+G In my bag: an exercise book, three stones, a sandwich from Sunday, and a letter from the teacher | En mi mochila: un cuaderno, tres piedras, un bocadillo del domingo y una carta de la maestra | Dans mon sac : un cahier, trois cailloux, un sandwich de dimanche et une lettre de la maîtresse
+R אמא תתחיל מן הכריך | Mum will start with the sandwich | Mamá empezará por el bocadillo | Maman commencera par le sandwich
+K אבנים | stones | piedras | des cailloux
+N
+A sandwich
+Y batik sheli: machberet, shalosh avanim, karich miyom rishon, umichtav min hamora
+@school_science,art_books sign 1 calm library,book
+הספרים {חוזרים=come back=vuelven=reviennent} לספרייה עד יום [חמישי=Thursday (יום חמישי)=jueves (יום חמישי)=jeudi (יום חמישי)]. הם <מתגעגעים=miss one another=se echan de menos=se manquent>
+G The books come back to the library by Thursday. They miss one another | Los libros vuelven a la biblioteca antes del jueves. Se echan de menos | Les livres reviennent à la bibliothèque avant jeudi. Ils se manquent
+R בלי כתמי שוקולד, בבקשה | Without chocolate stains, please | Sin manchas de chocolate, por favor | Sans taches de chocolat, s'il vous plaît
+K לספרייה | to the library | a la biblioteca | à la bibliothèque
+Y hasfarim chozrim lasifriya ad yom chamishi. hem mitga'ge'im
+@school_science,numbers_math diary 1 funny pizza,friends
+שמונה משולשי פיצה, {ארבעה=four=cuatro=quatre} חברים. כל אחד קיבל [שניים=two=dos=deux]. זה החשבון הכי <טעים=tasty=rico=bon> בעולם
+G Eight slices of pizza, four friends. Each got two. It is the tastiest arithmetic in the world | Ocho trozos de pizza, cuatro amigos. A cada uno le tocaron dos. Es la cuenta más rica del mundo | Huit parts de pizza, quatre amis. Chacun en a eu deux. C'est le calcul le plus délicieux du monde
+R מחר נלמד על עוגה | Tomorrow we will learn about cake | Mañana estudiaremos el pastel | Demain, on étudiera le gâteau
+K חברים | friends | amigos | amis
+Y shmona meshulshei pitsa, arba'a chaverim. kol echad kibel shnayim. ze hacheshbon hachi ta'im ba'olam
+@school_science,technology joke 3 funny backpack
+{הרובוט=the robot=el robot=le robot} שלי עשה את שיעורי [הבית=home (שיעורי בית: homework)=casa (שיעורי בית: deberes)=maison (שיעורי בית: devoirs)]. קיבלתי אפס, והוא קיבל <עונש=a punishment=un castigo=une punition>: לכתוב מאה פעם לא אעתיק
+G My robot did my homework. I got zero, and it got a punishment: to write I will not copy a hundred times | Mi robot hizo mis deberes. Yo saqué un cero, y a él lo castigaron: escribir cien veces no copiaré | Mon robot a fait mes devoirs. J'ai eu zéro, et lui une punition : écrire cent fois je ne copierai pas
+R הוא סיים בשנייה אחת | It finished in one second | Terminó en un segundo | Il a fini en une seconde
+K אפס | zero | cero | zéro
+A robot
+Y harobot sheli asa et shi'urei habayit. kibalti efes, vehu kibel onesh: lichtov me'a pa'am lo a'atik
+@sports,feelings proverb 4 warm finish-line,friends
+הגעתי {אחרונה=last=la última=dernière}, והחברות שלי [חיכו=waited=esperaron=ont attendu] לי. לבד רצים מהר, ביחד יש <סנדוויצ'ים=sandwiches=bocadillos=des sandwichs>
+G I came last, and my friends waited for me. Alone you run fast, together there are sandwiches | Llegué la última, y mis amigas me esperaron. Sola se corre rápido; juntas, hay bocadillos | Je suis arrivée dernière, et mes amies m'ont attendue. Seule, on court vite ; ensemble, il y a des sandwichs
+R שלי היה עם אבוקדו | Mine was with avocado | El mío era de aguacate | Le mien était à l'avocat
+K מהר | fast | rápido | vite
+Y higa'ti achrona, vehachaverot sheli chiku li. levad ratsim maher, beyachad yesh sendvichim
+@sports,animals diary 1 funny dog
+הכלב משחק {איתנו=with us=con nosotros=avec nous} כדורגל. הוא תפס את [הכדור=the ball=la pelota=le ballon], וזהו, <נגמר=it is over=se acabó=c'est fini> המשחק
+G The dog plays football with us. He caught the ball, and that is it, the game is over | El perro juega al fútbol con nosotros. Atrapó la pelota, y ya está, se acabó el partido | Le chien joue au football avec nous. Il a attrapé le ballon, et voilà, le match est fini
+R הוא האלוף שלנו | He is our champion | Es nuestro campeón | C'est notre champion
+K תפס | caught | atrapó | a attrapé
+A ball
+Y hakelev mesachek itanu kaduregel. hu tafas et hakadur, vezehu, nigmar hamischak
+@sports,world fact 2 calm flag-plain,circle
+בדגל האולימפי יש {חמש=five=cinco=cinq} טבעות: כחולה, שחורה, [אדומה=red=rojo=rouge], צהובה וירוקה. הן מחזיקות <ידיים=hands=manos=mains>
+G On the Olympic flag there are five rings: blue, black, red, yellow and green. They are holding hands | En la bandera olímpica hay cinco anillos: azul, negro, rojo, amarillo y verde. Se dan la mano | Sur le drapeau olympique, il y a cinq anneaux : bleu, noir, rouge, jaune et vert. Ils se tiennent par la main
+R אף אחת לא לבד | Not one is alone | Ninguno está solo | Aucun n'est seul
+K טבעות | rings | anillos | anneaux
+C Wikipedia, "Olympic symbols"
+Y badegel ha'olimpi yesh chamesh taba'ot: kchula, shchora, aduma, tsehuba viyruka. hen machzikot yadayim
+@sports,people_family dialogue 3 funny chess
+שח מט! סבא, זה {כדורגל=football=fútbol=du football}. אז למה [הבאתי=I brought=traje=j'ai apporté] את <הסוס=the horse; knight (in chess)=el caballo=le cheval ; cavalier (aux échecs)>?
+G Checkmate! Grandpa, this is football. Then why did I bring the horse? | ¡Jaque mate! Abuelo, esto es fútbol. ¿Entonces para qué traje el caballo? | Échec et mat ! Papi, c'est du football. Alors pourquoi ai-je apporté le cheval ?
+R הוא עומד בשער | He is standing in the goal | Está en la portería | Il est dans le but
+K סבא | Grandpa | abuelo | papi
+A horse
+Y shach mat! saba, ze kaduregel. az lama heveti et hasus?
+@sports,sea haiku 5 poetic wave
+{השחיינית=the swimmer=la nadadora=la nageuse} יוצאת. / הים סוגר מאחוריה / את [הדלת=the door=la puerta=la porte] <הארוכה=long=larga=longue> שלו
+G The swimmer comes out. / Behind her the sea closes / its long door | La nadadora sale. / El mar cierra tras ella / su larga puerta | La nageuse sort. / La mer referme derrière elle / sa longue porte
+R המגבת חיכתה בשקט | The towel waited quietly | La toalla esperó en silencio | La serviette attendait en silence
+K הים | the sea | el mar | la mer
+A swimmer
+Y hasachyanit yotset. / hayam soger me'achoreiha / et hadelet ha'aruka shelo
+@sports,money_shopping saying 3 funny bicycle,laundry
+אופני הכושר היו {יקרים=expensive=cara=cher}, אבל איזה [מתלה=rack=perchero=portemanteau] מצוין! הם מחזיקים שש חולצות ולא <מתעייפים=get tired=se cansan=se fatiguent>
+G The exercise bike was expensive, but what an excellent coat rack! It holds six shirts and does not get tired | La bicicleta estática era cara, ¡pero qué perchero tan bueno! Sostiene seis camisas y no se cansa | Le vélo d'appartement était cher, mais quel excellent portemanteau ! Il tient six chemises et ne se fatigue pas
+R מתחילים לדווש ביום ראשון | We start pedalling on Sunday | El domingo empezamos a pedalear | On commence à pédaler dimanche
+K חולצות | shirts | camisas | chemises
+Y ofanei hakosher hayu yekarim, aval eize mitle metsuyan! hem machzikim shesh chultsot velo mit'ayfim
+@music,animals riddle 2 warm branch
+אין לי {מורה=a teacher=maestro=professeur} ואין לי פסנתר, ואני שר על [העץ=the tree=el árbol=l'arbre] לפני שהשמש <קמה=rises=sale=se lève>. אני הציפור!
+G I have no teacher and no piano, and I sing in the tree before the sun rises. I am the bird! | No tengo maestro ni piano, y canto en el árbol antes de que salga el sol. ¡Soy el pájaro! | Je n'ai ni professeur ni piano, et je chante dans l'arbre avant que le soleil se lève. Je suis l'oiseau !
+R ההופעה בחמש בבוקר | The show is at five in the morning | La función es a las cinco de la mañana | Le spectacle est à cinq heures du matin
+K פסנתר | a piano | un piano | un piano
+A bird
+Y ein li more ve'ein li psanter, va'ani shar al ha'ets lifnei shehashemesh kama. ani hatsipor!
+@music,people_family fact 4 warm choir-notes,heart
+כשמקהלה {שרה=sings=canta=chante} יחד, הלבבות של [הזמרים=the singers=los cantantes=les chanteurs] עשויים להאיץ ולהאט באותו <הזמן=the time (באותו הזמן: at the same time)=el tiempo (באותו הזמן: al mismo tiempo)=le temps (באותו הזמן: en même temps)>
+G When a choir sings together, the singers' hearts may speed up and slow down at the same time | Cuando un coro canta junto, los corazones de los cantantes pueden acelerarse y calmarse al mismo tiempo | Quand un chœur chante ensemble, les cœurs des chanteurs peuvent accélérer et ralentir en même temps
+R גם מי שמזייף שייך | Whoever sings out of tune belongs too | También cuenta el que desafina | Même celui qui chante faux en fait partie
+K הלבבות | the hearts | los corazones | les cœurs
+C Vickhoff et al. 2013, Music structure determines heart rate variability of singers (abstract)
+Y kshemak'hela shara yachad, halevavot shel hazamarim asuyim leha'its uleha'et be'oto hazman
+@music,feelings diary 3 warm station
+בתחנה ניגן מישהו {בכינור=the violin=el violín=du violon}. פספסתי את הרכבת, ואחר כך גם את [הבאה=the next=el siguiente=le suivant]. ככה, <בכוונה=on purpose=a propósito=exprès>
+G In the station somebody was playing the violin. I missed my train, and then the next one too. Just like that, on purpose | En la estación alguien tocaba el violín. Perdí el tren, y luego también el siguiente. Así, a propósito | À la gare, quelqu'un jouait du violon. J'ai raté mon train, puis le suivant aussi. Comme ça, exprès
+R גם הפקח עמד והקשיב | The inspector stood and listened too | El revisor también se paró a escuchar | Le contrôleur aussi s'est arrêté pour écouter
+K פספסתי | I missed | perdí | j'ai raté
+A violin
+Y batachana nigen mishehu bekinor. pisfasti et harakevet, ve'achar kach gam et haba'a. kacha, bechavana
+@music,home reminder 2 funny music,chair
+{חזרה=rehearsal=ensayo=répétition} בארבע. להביא תווים, כיסא, ואת [הקולות=the voices=las voces=les voix]. החתול כבר <מתאמן=is practising=practica=s'entraîne>
+G Rehearsal at four. Bring your music, a chair, and your voices. The cat is practising already | Ensayo a las cuatro. Traer partituras, una silla y las voces. El gato ya practica | Répétition à quatre heures. Apporter les partitions, une chaise et les voix. Le chat s'entraîne déjà
+R הוא שר סולו | He sings solo | Canta de solista | Il chante en solo
+K תווים | sheet music | partituras | des partitions
+Y chazara be'arba. lehavi tavim, kise, ve'et hakolot. hachatul kvar mit'amen
+@music,body_health saying 3 funny shower,microphone
+אבא הוא זמר {נהדר=wonderful=estupendo=formidable} במקלחת. בסלון אנחנו [אומרים=say=decimos=disons] לו: המים <מחכים=are waiting=esperan=attendent> לך
+G Dad is a wonderful singer in the shower. In the living room we tell him: the water is waiting for you | Papá es un cantante estupendo en la ducha. En el salón le decimos: el agua te espera | Papa est un chanteur formidable sous la douche. Au salon, on lui dit : l'eau t'attend
+R הסבון מחזיק את המיקרופון | The soap holds the microphone | El jabón sujeta el micrófono | Le savon tient le micro
+K בסלון | in the living room | en el salón | dans le salon
+Y aba hu zamar nehedar bamiklachat. basalon anachnu omrim lo: hamayim mechakim lecha
+@technology,animals pun 3 funny cat | חברים = chaverim
+החתול יושב ליד {העכבר=the mouse=el ratón=la souris} של המחשב כבר שעה. הוא [מחכה=is waiting=espera=attend] שהוא יזוז <לבד=by itself=solo=tout seul>
+G The cat has been sitting beside the computer mouse for an hour. He is waiting for it to move by itself | El gato lleva una hora sentado junto al ratón del ordenador. Espera que se mueva solo | Le chat est assis à côté de la souris de l'ordinateur depuis une heure. Il attend qu'elle bouge toute seule
+R שכנעתי אותו עם טונה | I persuaded him with tuna | Lo convencí con atún | Je l'ai convaincu avec du thon
+K המחשב | the computer | el ordenador | l'ordinateur
+!pun In Hebrew too עכבר is both the animal and the thing on the desk. | También en hebreo עכבר es el animal y el aparato de la mesa. | En hébreu aussi, עכבר est l'animal et l'objet sur le bureau.
+~ עכבר [achbar] | a mouse, the animal and the one on the desk | un ratón, el animal y el del ordenador | une souris, l'animal et celle du bureau
+A mouse
+Y hachatul yoshev leyad ha'achbar shel hamachshev kvar sha'a. hu mechake shehu yazuz levad
+@technology,numbers_math fact 3 calm laptop,abacus
+{המחשב=the computer=el ordenador=l'ordinateur} סופר רק עם אפס ואחת. יש לו שתי [ספרות=digits=cifras=chiffres], ולי עשר <אצבעות=fingers=dedos=doigts>, ובכל זאת הוא מנצח
+G The computer counts only with zero and one. It has two digits and I have ten fingers, and still it wins | El ordenador cuenta solo con el cero y el uno. Él tiene dos cifras y yo diez dedos, y aun así gana | L'ordinateur ne compte qu'avec le zéro et le un. Il a deux chiffres, et moi dix doigts, et pourtant il gagne
+R לי יש גם בהונות | I have toes as well | Yo también tengo dedos en los pies | Moi, j'ai aussi des orteils
+K מנצח | wins | gana | gagne
+C Wikipedia, "Binary number"
+Y hamachshev sofer rak im efes ve'achat. yesh lo shtei sfarot, veli eser etsba'ot, uvechol zot hu menatse'ach
+@technology,feelings haiku 5 poetic phone,night
+שלוש {נקודות=dots=puntos=points} קטנות. / את כותבת, את [מוחקת=delete=borras=effaces]. / כל הלילה <מהבהב=blinks=parpadea=clignote> איתך
+G Three little dots. / You write, you delete. / The whole night blinks with you | Tres puntitos. / Escribes, borras. / Toda la noche parpadea contigo | Trois petits points. / Tu écris, tu effaces. / Toute la nuit clignote avec toi
+R שלחי גם בלי פסיקים | Send it even without commas | Envíalo aunque sea sin comas | Envoie-le même sans virgules
+K כותבת | write | escribes | écris
+Y shalosh nekudot ktanot. / at kotevet, at mocheket. / kol halaila mehavhev itach
+@time_calendar,school_science saying 3 funny school
+השעה {האחרונה=the last=la última=la dernière} ביום שישי ארוכה [מכל=than all=que todas=que toutes] השעות. אף מדען לא יודע להסביר <למה=why=por qué=pourquoi>
+G The last hour on Friday is longer than all the other hours. No scientist can explain why | La última hora del viernes es más larga que todas las demás. Ningún científico sabe explicar por qué | La dernière heure du vendredi est plus longue que toutes les autres. Aucun savant ne sait expliquer pourquoi
+R השעון הולך על קצות האצבעות | The clock goes on tiptoe | El reloj anda de puntillas | L'horloge marche sur la pointe des pieds
+K להסביר | to explain | explicar | expliquer
+A clock
+Y hasha'a ha'achrona beyom shishi aruka mikol hasha'ot. af mad'an lo yode'a lehasbir lama
+@art_books,colors_shapes joke 3 funny painting
+הציור היה כולו {לבן=white=blanco=blanc}. זאת [פרה=a cow=una vaca=une vache] בשלג, אמרה הציירת. ואיפה היא? <הלכה=went=se fue=est partie>, היה לה קר
+G The painting was all white. It is a cow in the snow, said the painter. And where is she? She went, she was cold | El cuadro era todo blanco. Es una vaca en la nieve, dijo la pintora. ¿Y dónde está? Se fue, tenía frío | Le tableau était tout blanc. C'est une vache dans la neige, a dit la peintre. Et où est-elle ? Elle est partie, elle avait froid
+R המוזיאון קנה גם את המסגרת | The museum bought the frame too | El museo compró también el marco | Le musée a acheté aussi le cadre
+K בשלג | in the snow | en la nieve | dans la neige
+A cow,snow
+Y hatsiyur haya kulo lavan. zot para basheleg, amra hatsayeret. ve'eifo hi? halcha, haya la kar
+@art_books,people_family reminder 2 warm photo,pencil
+לכתוב {שמות=names=nombres=des noms} מאחורי התמונות! אף אחד לא יודע מי [התינוק=the baby=el bebé=le bébé] הקירח. אולי זה <אבא=Dad=papá=papa>
+G Write names behind the photos! Nobody knows who the bald baby is. Perhaps it is Dad | ¡Escribir nombres detrás de las fotos! Nadie sabe quién es el bebé calvo. Quizá es papá | Écrire des noms derrière les photos ! Personne ne sait qui est le bébé chauve. C'est peut-être papa
+R הוא שוב קירח | He is bald again | Ahora vuelve a estar calvo | Il est de nouveau chauve
+K מאחורי | behind | detrás de | derrière
+N
+A baby
+Y lichtov shemot me'achorei hatmunot! af echad lo yode'a mi hatinok hakere'ach. ulai ze aba
+@art_books,countries saying 4 warm book
+ספר טוב הוא {מטוס=a plane=un avión=un avion} קטן: יושבים על הספה [ונוחתים=and land=y se aterriza=et on atterrit] בארץ זרה, בלי <דרכון=a passport=pasaporte=passeport> ובלי תור
+G A good book is a small plane: you sit on the sofa and land in a foreign country, without a passport and without a queue | Un buen libro es un avión pequeño: te sientas en el sofá y aterrizas en un país extranjero, sin pasaporte y sin cola | Un bon livre est un petit avion : on s'assoit sur le canapé et on atterrit dans un pays étranger, sans passeport et sans file d'attente
+R הארוחה על חשבונכם | The meal is at your own expense | La comida corre de su cuenta | Le repas est à vos frais
+K הספה | the sofa | el sofá | le canapé
+A plane
+Y sefer tov hu matos katan: yoshvim al hasapa venochatim be'erets zara, bli darkon uvli tor
+@art_books,nature haiku 5 poetic autumn
+{הסתיו=the autumn=el otoño=l'automne} קורא בגן / עלה אחר עלה, / [בקול=in a voice=en voz=à voix] <שקט=quiet=baja=douce>
+G Autumn reads in the garden / leaf after leaf, / in a quiet voice | El otoño lee en el jardín / hoja tras hoja, / en voz baja | L'automne lit dans le jardin / feuille après feuille, / à voix douce
+R עד שהספר ייגמר | Until the book is finished | Hasta que se acabe el libro | Jusqu'à ce que le livre soit fini
+K בגן | in the garden | en el jardín | dans le jardin
+A leaf
+Y hastav kore bagan / ale achar ale, / bekol shaket
+@numbers_math,home riddle 2 funny wall
+שנינו {רצים=run=corremos=courons} כל היום במעגל, ונפגשים בדיוק [בשתים=at twelve (בשתים עשרה)=a las doce (בשתים עשרה)=à midi (בשתים עשרה)] עשרה. אנחנו <המחוגים=the hands=las agujas=les aiguilles> של השעון!
+G The two of us run in a circle all day, and meet exactly at twelve. We are the hands of the clock! | Los dos corremos en círculo todo el día, y nos encontramos justo a las doce. ¡Somos las agujas del reloj! | Tous les deux, nous courons en rond toute la journée, et nous nous retrouvons à midi juste. Nous sommes les aiguilles de l'horloge !
+R הגבוה תמיד מנצח | The tall one always wins | El alto siempre gana | Le grand gagne toujours
+K במעגל | in a circle | en círculo | en rond
+A clock
+Y shneinu ratsim kol hayom bama'agal, venifgashim bediyuk bishteim esre. anachnu hamechogim shel hasha'on!
+@numbers_math,nature fact 4 calm flower,numbers
+{ספרו=count=cuenten=comptez} עלי כותרת של חיננית: לפעמים יש [שלושים=thirty=treinta=trente] וארבעה. המספר הזה הוא <סכום=the sum=la suma=la somme> שני המספרים שלפניו בסדרה מפורסמת
+G Count the petals of a daisy: sometimes there are thirty-four. This number is the sum of the two numbers before it in a famous series | Cuenten los pétalos de una margarita: a veces hay treinta y cuatro. Ese número es la suma de los dos anteriores en una serie famosa | Comptez les pétales d'une marguerite : parfois il y en a trente-quatre. Ce nombre est la somme des deux précédents dans une suite célèbre
+R אוהב, לא אוהב, אוהב | Loves me, loves me not, loves me | Me quiere, no me quiere, me quiere | Il m'aime, un peu, beaucoup
+K חיננית | a daisy | una margarita | une marguerite
+C Wikipedia, "Fibonacci sequence"
+Y sifru alei koteret shel chinanit: lif'amim yesh shloshim ve'arba'a. hamispar haze hu schum shnei hamisparim shelefanav besidra mefursemet
+@feelings,weather proverb 4 warm cloud
+כל ענן {עובר=passes=pasa=passe}, אומרת סבתא, [ומוסיפה=and adds=y añade=et ajoute]: אבל קחי איתך <מטרייה=an umbrella=un paraguas=un parapluie>
+G Every cloud passes, says Grandma, and adds: but take an umbrella with you | Toda nube pasa, dice la abuela, y añade: pero lleva un paraguas | Tout nuage passe, dit mamie, et elle ajoute : mais prends un parapluie
+R היא נתנה לי את שלה | She gave me hers | Me dio el suyo | Elle m'a donné le sien
+K ענן | a cloud | una nube | un nuage
+A umbrella
+Y kol anan over, omeret savta, umosifa: aval kchi itach mitriya
+@feelings,animals joke 2 funny hedgehog
+הקיפוד שאל: אפשר {חיבוק=a hug=un abrazo=un câlin}? [הבלון=the balloon=el globo=le ballon] ענה: שלום <מרחוק=from a distance=de lejos=de loin> זה גם נחמד
+G The hedgehog asked: may I have a hug? The balloon answered: hello from a distance is nice too | El erizo preguntó: ¿me das un abrazo? El globo contestó: un saludo de lejos también está bien | Le hérisson a demandé : un câlin ? Le ballon a répondu : bonjour de loin, c'est bien aussi
+R הם שולחים גלויות | They send postcards | Se mandan postales | Ils s'envoient des cartes postales
+K הקיפוד | the hedgehog | el erizo | le hérisson
+A balloon
+Y hakipod sha'al: efshar chibuk? habalon ana: shalom merachok ze gam nechmad
+@feelings,home list 1 warm blanket
+{ספה=a sofa=un sofá=un canapé}, שמיכה, תה חם [וחתול=and a cat=y un gato=et un chat]. זה <מספיק=enough=basta=suffit> להיום
+G A sofa, a blanket, hot tea and a cat. That is enough for today | Un sofá, una manta, té caliente y un gato. Con eso basta por hoy | Un canapé, une couverture, du thé chaud et un chat. Ça suffit pour aujourd'hui
+R הטלפון בחדר השני | The telephone is in the other room | El teléfono está en el otro cuarto | Le téléphone est dans l'autre pièce
+K שמיכה | a blanket | una manta | une couverture
+A sofa,cat
+Y sapa, smicha, te cham vechatul. ze maspik lehayom
+@colors_shapes,animals riddle 1 funny savanna,pattern
+אני כמו {סוס=a horse=un caballo=un cheval} בפיג'מה: פס לבן, פס [שחור=black=negro=noir]. אני <הזברה=the zebra=la cebra=le zèbre>!
+G I am like a horse in pyjamas: a white stripe, a black stripe. I am the zebra! | Soy como un caballo en pijama: raya blanca, raya negra. ¡Soy la cebra! | Je suis comme un cheval en pyjama : une rayure blanche, une rayure noire. Je suis le zèbre !
+R אני לא מורידה אותה אף פעם | I never take it off | No me lo quito nunca | Je ne l'enlève jamais
+K פס | a stripe | una raya | une rayure
+A zebra,horse
+Y ani kmo sus bepijama: pas lavan, pas shachor. ani hazebra!
+@countries,music saying 3 funny map,car
+הטלפון מכיר כל {כביש=road=carretera=route} במדינה, חוץ מן הדרך אל דוד [משה=Moshe=Moshe=Moshe], שמתחילה אחרי הפרה <השנייה=second=segunda=deuxième>
+G The phone knows every road in the country, except the way to uncle Moshe, which begins after the second cow | El teléfono conoce todas las carreteras del país, menos el camino a casa del tío Moshe, que empieza después de la segunda vaca | Le téléphone connaît toutes les routes du pays, sauf le chemin vers oncle Moshe, qui commence après la deuxième vache
+R הפרה זזה קצת | The cow has moved a little | La vaca se ha movido un poco | La vache a un peu bougé
+K הפרה | the cow | la vaca | la vache
+Y hatelefon makir kol kvish bamedina, chuts min haderech el dod moshe, shematchila acharei hapara hashniya
+@crochet_knitting,sea riddle 3 funny fish,needle
+יש בי אלף {חורים=holes=agujeros=trous} וחוט אחד. הדייג [תופר=sews=cose=coud] אותי, והדגים לא <אוהבים=like=quieren=aiment> אותי. אני הרשת!
+G I have a thousand holes and one thread. The fisherman sews me, and the fish do not like me. I am the net! | Tengo mil agujeros y un solo hilo. El pescador me cose, y los peces no me quieren. ¡Soy la red! | J'ai mille trous et un seul fil. Le pêcheur me coud, et les poissons ne m'aiment pas. Je suis le filet !
+R תלו אותי לייבוש | Hang me up to dry | Cuélguenme a secar | Accrochez-moi pour sécher
+K הדייג | the fisherman | el pescador | le pêcheur
+Y yesh bi elef chorim vechut echad. hadayag tofer oti, vehadagim lo ohavim oti. ani hareshet!
+@astronomy,body_health riddle 3 warm hand
+הברזל {בדם=in the blood=en la sangre=dans le sang} שלך והסידן בשיניים נולדו בתוכי לפני [זמן=time=tiempo=temps] רב. אני <כוכב=a star=una estrella=une étoile>!
+G The iron in your blood and the calcium in your teeth were born inside me a long time ago. I am a star! | El hierro de tu sangre y el calcio de tus dientes nacieron dentro de mí hace mucho tiempo. ¡Soy una estrella! | Le fer de ton sang et le calcium de tes dents sont nés en moi il y a bien longtemps. Je suis une étoile !
+R תצחצחו יפה את המתנה שלי | Brush my present well | Cepillen bien mi regalo | Brossez bien mon cadeau
+K הברזל | the iron | el hierro | le fer
+C Wikipedia, "Geology of the Moon"
+A star,stars
+Y habarzel badam shelcha vehasidan bashinayim noldu betochi lifnei zman rav. ani kochav!
+@astronomy,food dialogue 2 funny moon
+הירח עשוי {מגבינה=of cheese=de queso=en fromage}? לא, הוא עשוי [מאבן=of stone=de piedra=en pierre]. אז בשביל מה <לקחתי=did I take=tomé=ai-je pris> קרקרים?
+G Is the moon made of cheese? No, it is made of stone. Then what did I take the crackers for? | ¿La Luna está hecha de queso? No, está hecha de piedra. ¿Entonces para qué tomé galletas saladas? | La Lune est-elle en fromage ? Non, elle est en pierre. Alors pourquoi ai-je pris des crackers ?
+R נאכל אותם בדרך | We will eat them on the way | Nos los comeremos por el camino | On les mangera en route
+K הירח | the moon | la Luna | la Lune
+C Wikipedia, "Geology of the Moon"
+A cheese
+Y hayareach asuy migvina? lo, hu asuy me'even. az bishvil ma lakachti krakerim?
+@biology,home diary 1 warm plant,window
+הצמח שלי {גדל=grows=crece=pousse} אל החלון. סובבתי את [העציץ=the pot=la maceta=le pot], ועכשיו הוא <חוזר=is turning back=vuelve=revient>!
+G My plant grows towards the window. I turned the pot round, and now it is turning back! | Mi planta crece hacia la ventana. Giré la maceta, ¡y ahora vuelve! | Ma plante pousse vers la fenêtre. J'ai tourné le pot, et maintenant elle revient !
+R שנינו אוהבים שמש | We both love the sun | A los dos nos gusta el sol | On aime le soleil tous les deux
+K החלון | the window | la ventana | la fenêtre
+Y hatsemach sheli gadel el hachalon. sovavti et ha'atsits, ve'achshav hu chozer!
+@colors_shapes,food saying 2 funny pizza,box
+פיצה היא {עיגול=a circle=un círculo=un cercle}, הקופסה שלה [ריבוע=a square=un cuadrado=un carré], והפרוסה היא <משולש=a triangle=un triángulo=un triangle>. ככה לומדים הנדסה בתיאבון
+G A pizza is a circle, its box is a square, and the slice is a triangle. That is how to learn geometry with a good appetite | La pizza es un círculo, su caja es un cuadrado y la porción es un triángulo. Así se aprende geometría con apetito | Une pizza est un cercle, sa boîte est un carré et la part est un triangle. Voilà comment apprendre la géométrie avec appétit
+R אני מבקש עוד משפט | I ask for one more theorem | Pido otro teorema | Je demande encore un théorème
+K הקופסה | the box | la caja | la boîte
+Y pitsa hi igul, hakufsa shela ribu'a, vehaprusa hi meshulash. kacha lomdim handasa bete'avon
+@cooking,body_health dialogue 2 funny soup
+כמה {שום=garlic=ajo=d'ail} לשים במרק? [שן=a clove; a tooth=un diente=une gousse ; une dent] אחת. לא של סבא! הוא <צריך=needs=necesita=a besoin> אותה
+G How much garlic goes into the soup? One clove (tooth). Not one of Grandpa's! He needs it | ¿Cuánto ajo se pone en la sopa? Un diente. ¡No del abuelo! Él lo necesita | Combien d'ail faut-il mettre dans la soupe ? Une gousse (une dent). Pas une de papi ! Il en a besoin
+R סבא צחק בפה סגור | Grandpa laughed with his mouth shut | El abuelo se rió con la boca cerrada | Papi a ri la bouche fermée
+K במרק | in the soup | en la sopa | dans la soupe
+A garlic
+!pun In Hebrew a clove of garlic is a tooth: שן שום. | Como en español, el ajo tiene dientes: שן שום. | En hébreu, une gousse d'ail est une dent : שן שום.
+~ שן [shen] | a tooth | un diente | une dent
+~ שן שום [shen shum] | a clove of garlic | un diente de ajo | une gousse d'ail
+Y kama shum lasim bamarak? shen achat. lo shel saba! hu tsarich ota
+@holidays,travel_places email 2 warm postcard,suitcase | שלום מן הכפר = shalom min hakfar
+הכול {נפלא=wonderful=estupendo=merveilleux} כאן. ישנים עד מאוחר, [שוחים=swim=nadamos=nage], אוכלים. שכחנו את <המפתח=the key=la llave=la clé> בדלת, תציצו בבקשה
+G Everything is wonderful here. We sleep late, swim, eat. We forgot the key in the door, please take a look | Aquí todo es estupendo. Dormimos hasta tarde, nadamos, comemos. Olvidamos la llave en la puerta; echen un vistazo, por favor | Tout est merveilleux ici. On dort tard, on nage, on mange. On a oublié la clé dans la porte, jetez un œil s'il vous plaît
+R השכנים השקו גם את הפרחים | The neighbours watered the flowers too | Los vecinos también regaron las flores | Les voisins ont aussi arrosé les fleurs
+K בדלת | in the door | en la puerta | dans la porte
+Y hakol nifla kan. yeshenim ad me'uchar, sochim, ochlim. shachachnu et hamafte'ach badelet, tatsitsu bevakasha
+@school_science,food fact 2 calm milk,fridge-door
+{מדענים=scientists=científicos=des savants} חיממו יין וחלב כדי שלא יתקלקלו. השיטה [נקראת=is called=se llama=s'appelle] פסטור, על <שם=the name=el nombre=le nom> לואי פסטר
+G Scientists warmed wine and milk so that they would not go off. The method is called pasteurisation, after Louis Pasteur | Los científicos calentaron vino y leche para que no se estropearan. El método se llama pasteurización, por Louis Pasteur | Des savants ont chauffé du vin et du lait pour qu'ils ne se gâtent pas. La méthode s'appelle pasteurisation, du nom de Louis Pasteur
+R השוקו שלי מודה לו | My chocolate milk thanks him | Mi leche con cacao se lo agradece | Mon lait au chocolat le remercie
+K חיממו | warmed | calentaron | ont chauffé
+C Wikipedia, "Pasteurization"
+Y mad'anim chimemu yayin vechalav kedei shelo yitkalkelu. hashita nikret pistur, al shem lu'i paster

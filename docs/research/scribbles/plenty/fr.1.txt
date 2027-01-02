@@ -1,0 +1,478 @@
+# French, first part: actions, home, family, clothes, yarn, body, work, technology. The format: tool/scribbles/plenty.lua.
+@actions,home reminder 1 funny door,cat
+Avant de {partir=leaving=salir} : fermer la fenêtre, éteindre la <lampe=lamp=lámpara>, dire au revoir au [chat=cat=gato].
+G Before leaving: close the window, switch off the lamp, say goodbye to the cat. | Antes de salir: cerrar la ventana, apagar la lámpara, despedirse del gato.
+R Il ne répond jamais. | He never answers. | Nunca contesta.
+
+@actions,people_family diary 1 warm baby,hand
+Mon petit frère sait {marcher=to walk=caminar} ! Trois pas, et il <tombe=falls=se cae> dans mes [bras=arms=brazos].
+G My little brother can walk! Three steps, and he falls into my arms. | ¡Mi hermanito sabe caminar! Tres pasos, y se cae en mis brazos.
+R Maman pleure de joie. | Mum cries with joy. | Mamá llora de alegría.
+
+@actions,sports riddle 2 funny jump,rope
+Tu me tiens par les deux bouts, je [tourne=turn=giro] autour de toi et tu {sautes=jump=saltas}. Je suis la <corde=rope=cuerda> !
+G You hold me by both ends, I turn around you and you jump. I am the rope! | Me sujetas por las dos puntas, giro a tu alrededor y tú saltas. ¡Soy la cuerda!
+R Compte jusqu’à vingt. | Count to twenty. | Cuenta hasta veinte.
+
+@actions,music poem 3 warm dance,broom
+{Danse=dance=baila} avec le balai, il ne marche sur aucun [pied=foot=pie] ; / <chante=sing=canta> sous la douche, l’eau applaudit.
+G Dance with the broom, it steps on nobody's foot; / sing in the shower, the water claps. | Baila con la escoba, no pisa ningún pie; / canta en la ducha, el agua aplaude.
+R Les voisins connaissent la chanson. | The neighbours know the song. | Los vecinos ya conocen la canción.
+K applaudit | claps | aplaude
+
+@actions,body_health fact 2 funny yawn,mouth
+Le simple fait de lire le mot « {bâiller=to yawn=bostezar} » peut donner [envie=the wish=ganas] de le faire. <Pardon=sorry=perdón> !
+G Just reading the word "yawn" can make you want to do it. Sorry! | Solo leer la palabra «bostezar» puede dar ganas de hacerlo. ¡Perdón!
+R Mets la main devant la bouche. | Put your hand over your mouth. | Tápate la boca con la mano.
+C Wikipedia, "Yawn"
+
+@actions,work saying 4 funny ladder,hammer
+Il y a ceux qui {montent=climb=suben} à l’échelle, ceux qui la <tiennent=hold=sujetan>, et Bernard, qui [explique=explains=explica] comment faire.
+G There are those who climb the ladder, those who hold it, and Bernard, who explains how to do it. | Están los que suben a la escalera, los que la sujetan, y Bernard, que explica cómo se hace.
+R Bernard a toujours les mains propres. | Bernard always has clean hands. | Bernard siempre tiene las manos limpias.
+
+@actions,clothing dialogue 2 funny coat,key
+— Que <cherches-tu=are you looking for=buscas> ? / — Mes clés. / — Tu as regardé dans la [poche=pocket=bolsillo] ? / — Non, j’ai {peur=fear=miedo} : c’est le dernier endroit.
+G "What are you looking for?" / "My keys." / "Did you look in your pocket?" / "No, I am afraid to: it is the last place." | —¿Qué buscas? / —Mis llaves. / —¿Miraste en el bolsillo? / —No, me da miedo: es el último sitio.
+R Elles étaient sur la porte. | They were in the door. | Estaban en la puerta.
+
+@actions,school_science sign 1 calm library,whisper
+Ici, on {chuchote=whispers=susurra}. Les livres <dorment=are sleeping=duermen> sur leurs [étagères=shelves=estantes].
+G We whisper here. The books are sleeping on their shelves. | Aquí se susurra. Los libros duermen en sus estantes.
+R Surtout les dictionnaires. | The dictionaries above all. | Sobre todo los diccionarios.
+
+@actions,gardening list 3 funny worm,soil
+{Creuser=dig=cavar} un trou, trouver un ver, lui demander [pardon=forgiveness=perdón], <reboucher=fill in again=volver a tapar>, recommencer plus loin.
+G Dig a hole, find a worm, ask its forgiveness, fill the hole in, start again further on. | Cavar un hoyo, encontrar una lombriz, pedirle perdón, taparlo, volver a empezar más allá.
+R Il a eu peur, moi aussi. | It was scared, and so was I. | Se asustó, y yo también.
+
+@actions,world riddle 2 warm smile,people
+On me {donne=gives=da} sans me perdre, et souvent on me [rend=gives back=devuelve] tout de <suite=at once (tout de suite)=enseguida (tout de suite)>. Je suis le sourire !
+G You give me without losing me, and often you get me back at once. I am the smile! | Me dan sin perderme, y a menudo me devuelven enseguida. ¡Soy la sonrisa!
+R Essaie dans le bus demain. | Try it on the bus tomorrow. | Pruébalo mañana en el autobús.
+K perdre | to lose | perder
+
+@actions,feelings haiku 5 poetic bench,evening
+{Attendre=to wait=esperar}. / Le banc le fait depuis trente [ans=years=años] / sans <soupirer=sighing=suspirar>.
+G To wait. / The bench has done it for thirty years / without a sigh. | Esperar. / El banco lleva treinta años haciéndolo / sin suspirar.
+R Assieds-toi, il t’apprendra. | Sit down, it will teach you. | Siéntate, él te enseñará.
+
+@actions,money_shopping saying 3 funny shop,coin
+Je suis entrée pour regarder. Seulement regarder. Le {vendeur=seller=vendedor} m’appelle déjà par mon <prénom=first name=nombre de pila>.
+G I went in to look. Only to look. The shop assistant already calls me by my first name. | Entré a mirar. Solo a mirar. El vendedor ya me llama por mi nombre.
+N
+K regarder | to look | mirar
+R J’ai deux sacs et un chapeau. | I have two bags and a hat. | Tengo dos bolsas y un sombrero.
+
+@actions,biology joke 3 funny caterpillar,butterfly
+Une chenille {dit=says=dice} à sa [copine=friend=amiga] : je vais dormir un peu. Et elle se <réveille=wakes up=despierta> avec des ailes. Moi, avec un torticolis.
+G A caterpillar says to her friend: I am going to sleep a little. And she wakes up with wings. I wake up with a stiff neck. | Una oruga le dice a su amiga: voy a dormir un poco. Y se despierta con alas. Yo, con tortícolis.
+R Je voudrais un autre oreiller. | I would like another pillow. | Quiero otra almohada.
+K ailes | wings | alas
+K torticolis | a stiff neck | tortícolis
+
+@home,cooking diary 1 funny oven
+Le [gâteau=cake=pastel] est dans le four. La {cuisine=kitchen=cocina} sent bon. <Papa=Dad=papá> a fermé la fenêtre pour garder l’odeur.
+G The cake is in the oven. The kitchen smells good. Dad has closed the window to keep the smell. | El pastel está en el horno. La cocina huele bien. Papá cerró la ventana para guardar el olor.
+R Encore dix minutes. | Ten more minutes. | Diez minutos más.
+A cake
+
+@home,technology joke 3 funny robot,sock
+Notre aspirateur robot a {mangé=ate=se comió} une [chaussette=sock=calcetín]. Il est resté sous le lit toute la journée. <Nous=we=nosotros> pensons qu’il a honte.
+G Our robot vacuum cleaner ate a sock. It stayed under the bed all day. We think it is ashamed. | Nuestro robot aspirador se comió un calcetín. Se quedó todo el día debajo de la cama. Creemos que le da vergüenza.
+R Nous lui avons pardonné. | We have forgiven it. | Ya lo perdonamos.
+K aspirateur | vacuum cleaner | aspirador
+K honte | shame | vergüenza
+
+@home,people_family sign 2 funny fridge-door,cheese
+Sur le [frigo=fridge=nevera] : « Le fromage est {compté=counted=contado}. <Signé=signed=firmado> : maman. »
+G On the fridge: "The cheese has been counted. Signed: Mum." | En la nevera: «El queso está contado. Firmado: mamá».
+R Il manque deux tranches. | Two slices are missing. | Faltan dos lonchas.
+A fridge
+
+@home,weather haiku 4 calm rain,window
+Pluie sur le {toit=roof=tejado}, / la [maison=house=casa] écoute avec moi / sans allumer la <radio=radio=radio>.
+G Rain on the roof, / the house listens with me / without turning on the radio. | Lluvia en el tejado, / la casa escucha conmigo / sin encender la radio.
+R Le chat ronronne en rythme. | The cat purrs in time. | El gato ronronea al compás.
+
+@home,numbers_math riddle 2 funny foot
+Nous sommes quinze, et tu nous {montes=climb=subes} pour aller au [lit=bed=cama]. Nous sommes les marches de l’<escalier=staircase=escalera> !
+G There are fifteen of us, and you climb us to go to bed. We are the steps of the staircase! | Somos quince, y nos subes para ir a la cama. ¡Somos los peldaños de la escalera!
+R La septième grince toujours. | The seventh always creaks. | La séptima siempre cruje.
+A stairs
+
+@home,animals dialogue 2 funny cat,sofa
+— À qui est ce <canapé=sofa=sofá> ? / — Au chat. / — Et vous, où êtes-vous {assis=sitting=sentados} ? / — Par [terre=on the floor (par terre)=en el suelo (par terre)].
+G "Whose sofa is this?" / "The cat's." / "And where do you sit?" / "On the floor." | —¿De quién es este sofá? / —Del gato. / —¿Y ustedes dónde se sientan? / —En el suelo.
+R Il nous prête un coussin. | He lends us a cushion. | Nos presta un cojín.
+
+@home,music email 3 funny neighbour | Bonsoir
+Cher voisin, nous {aimons=like=nos gusta} beaucoup votre [trompette=trumpet=trompeta]. Nous l’aimerions encore plus <après=after=después de> neuf heures.
+G Dear neighbour, we like your trumpet very much. We would like it even more after nine o'clock. | Querido vecino, nos gusta mucho su trompeta. Nos gustaría aún más después de las nueve.
+R Le dimanche, plutôt dix heures. | On Sundays, rather ten o'clock. | Los domingos, mejor a las diez.
+A trumpet
+
+@home,sea saying 3 calm ship,bath
+Dans la baignoire, mon fils est {capitaine=captain=capitán}. Il y a souvent une [tempête=storm=tormenta], et c’est toujours moi qui <éponge=mop up=seco con la esponja>.
+G In the bath my son is a captain. There is often a storm, and it is always me who mops up. | En la bañera, mi hijo es capitán. A menudo hay tormenta, y siempre soy yo quien seca el suelo.
+R Le canard a survécu. | The duck survived. | El pato sobrevivió.
+
+@home,business email 4 funny lift,stairs | Ascenseur
+L’ascenseur est en {panne=broken down (en panne)=averiado (en panne)} jusqu’à lundi. Le monsieur du sixième offre un [café=coffee=café] à chaque <arrivée=arrival=llegada>.
+G The lift is out of order until Monday. The gentleman on the sixth floor offers a coffee at every arrival. | El ascensor está averiado hasta el lunes. El señor del sexto ofrece un café a cada llegada.
+R Prévoir un biscuit au quatrième. | Plan for a biscuit on the fourth. | Conviene llevar una galleta para el cuarto.
+K Ascenseur | lift | ascensor
+
+@people_family,food diary 2 warm grandmother,soup
+La soupe de [mamie=Grandma=la abuela] n’a pas de {recette=recipe=receta}. Elle dit : « Je mets ce que <disent=say=dicen> les légumes. »
+G Grandma's soup has no recipe. She says: "I put in what the vegetables tell me." | La sopa de la abuela no tiene receta. Dice: «Pongo lo que dicen las verduras».
+R J’ai écouté une carotte, en vain. | I listened to a carrot, in vain. | Escuché a una zanahoria, en vano.
+
+@people_family,holidays joke 3 funny party,cake
+Mon oncle arrive toujours en {retard=late (en retard)=tarde (en retard)}. Cette année, on l’a [invité=invited=invitado] la <veille=day before=víspera>. Il est arrivé à l’heure, le lendemain.
+G My uncle always arrives late. This year we invited him for the day before. He arrived on time, the next day. | Mi tío siempre llega tarde. Este año lo invitamos para la víspera. Llegó puntual, al día siguiente.
+R Il a apporté du dessert. | He brought dessert. | Trajo el postre.
+K lendemain | the day after | el día siguiente
+
+@people_family,colors_shapes diary 1 funny drawing,family
+J’ai dessiné ma famille. Papa est un [carré=square=cuadrado], maman est un {rond=circle=círculo}, et moi, je suis une <étoile=star=estrella>.
+G I have drawn my family. Dad is a square, Mum is a circle, and I am a star. | Dibujé a mi familia. Papá es un cuadrado, mamá es un círculo y yo soy una estrella.
+R Le chien est un nuage. | The dog is a cloud. | El perro es una nube.
+A star
+
+@people_family,clothing saying 3 warm brother
+Le {pull=jumper=suéter} de mon frère est devenu le mien, puis celui de ma [sœur=sister=hermana]. Le <chien=dog=perro> attend son tour.
+G My brother's jumper became mine, then my sister's. The dog is waiting for his turn. | El suéter de mi hermano pasó a ser mío, luego de mi hermana. El perro espera su turno.
+R Il reste un seul bouton. | Only one button is left. | Queda un solo botón.
+A sweater
+
+@people_family,travel_places list 2 funny car,suitcase
+Deux valises, un vélo, la [cage=cage=jaula] du lapin, et {grand-père=Grandpa=el abuelo}. Dans cet <ordre=order=orden>, sinon ça ne rentre pas.
+G Two suitcases, a bicycle, the rabbit's cage, and Grandpa. In this order, or it will not fit. | Dos maletas, una bicicleta, la jaula del conejo y el abuelo. En este orden, o no cabe.
+R Le lapin est devant. | The rabbit sits in front. | El conejo va delante.
+
+@people_family,time_calendar riddle 2 warm clock
+Il a les cheveux [blancs=white=blancos], il raconte la <même=same=misma> histoire chaque dimanche, et nous demandons {encore=again, more=otra vez} ! Qui est-ce ? Papi !
+G He has white hair, he tells the same story every Sunday, and we ask for more! Who is it? Grandpa! | Tiene el pelo blanco, cuenta la misma historia cada domingo, ¡y pedimos otra vez! ¿Quién es? ¡El abuelo!
+R La fin change un peu. | The end changes a little. | El final cambia un poco.
+A grandfather
+
+@people_family,sea haiku 5 poetic beach,hand
+Sur le sable, / deux {pas=steps=pasos} grands, deux [petits=small=pequeños]... / puis les grands <seuls=alone=solos>, plus profonds.
+G On the sand, / two big steps, two small ones... / then the big ones alone, deeper. | En la arena, / dos pasos grandes, dos pequeños... / luego solo los grandes, más hondos.
+R Elle dort sur mes épaules. | She is asleep on my shoulders. | Duerme sobre mis hombros.
+
+@people_family,astronomy dialogue 2 warm star,child
+— {Maman=Mum=mamá}, qui allume les étoiles ? / — La nuit. / — Et qui <paie=pays=paga> la [facture=bill=factura] ?
+G "Mum, who switches on the stars?" / "The night." / "And who pays the bill?" | —Mamá, ¿quién enciende las estrellas? / —La noche. / —¿Y quién paga la factura?
+R Éteins ta lampe, s’il te plaît. | Switch off your lamp, please. | Apaga tu lámpara, por favor.
+
+@people_family,school_science proverb 4 warm grandmother,laptop
+On {apprend=learns=aprende} à tout âge : ma grand-mère [envoie=sends=envía] des cœurs, et mon grand-père les <imprime=prints=imprime>.
+G You learn at any age: my grandmother sends hearts, and my grandfather prints them. | Se aprende a cualquier edad: mi abuela envía corazones, y mi abuelo los imprime.
+R Le tiroir est plein. | The drawer is full. | El cajón está lleno.
+K cœurs | hearts | corazones
+K âge | age | edad
+A heart
+
+@people_family,work joke 3 funny baby,meeting
+Le bébé a {organisé=organised=organizó} une réunion à trois heures du matin. Tout le monde était [présent=present=presente]. Personne n’a <compris=understood=entendió> le sujet.
+G The baby organised a meeting at three in the morning. Everybody was present. Nobody understood what it was about. | El bebé organizó una reunión a las tres de la mañana. Todo el mundo estaba presente. Nadie entendió el tema.
+R La prochaine est demain. | The next one is tomorrow. | La próxima es mañana.
+
+@clothing,weather sign 2 funny hat
+{Parapluies=umbrellas=paraguas} perdus : sept. Chapeaux perdus : trois. <Gants=gloves=guantes> perdus : toujours le [gauche=left=izquierdo].
+G Lost umbrellas: seven. Lost hats: three. Lost gloves: always the left one. | Paraguas perdidos: siete. Sombreros perdidos: tres. Guantes perdidos: siempre el izquierdo.
+R Demander au guichet deux. | Ask at counter two. | Pregunte en la ventanilla dos.
+A umbrella
+
+@clothing,animals riddle 1 funny ice
+Je porte un [costume=suit=traje] noir et blanc, mais je ne vais pas au {bureau=office=oficina}. Je glisse sur la <glace=ice=hielo>. Le manchot !
+G I wear a black and white suit, but I do not go to the office. I slide on the ice. The penguin! | Llevo un traje blanco y negro, pero no voy a la oficina. Me deslizo sobre el hielo. ¡El pingüino!
+R J’ai déjà mes palmes. | I have my flippers already. | Ya llevo puestas las aletas.
+A penguin
+
+@clothing,holidays diary 2 funny party-hat,mirror
+Je me suis {déguisé=dressed up=disfrazado} en fantôme. Mon chien a [aboyé=barked=ladró], puis il a reconnu mes <pantoufles=slippers=pantuflas>.
+G I dressed up as a ghost. My dog barked, then he recognised my slippers. | Me disfracé de fantasma. Mi perro ladró y luego reconoció mis pantuflas.
+R Le drap a deux trous. | The sheet has two holes. | La sábana tiene dos agujeros.
+
+@clothing,money_shopping dialogue 3 funny shoes,mirror
+— Elles vous vont très [bien=well=bien]. / — Elles me font <mal=pain=daño>. / — Oui, mais quelle {allure=style=estilo} !
+G "They suit you very well." / "They hurt me." / "Yes, but what style!" | —Le quedan muy bien. / —Me hacen daño. / —Sí, ¡pero qué estilo!
+R Je les ai prises en vert. | I took them in green. | Me las llevé en verde.
+
+@clothing,colors_shapes list 1 calm washing-line,sock
+Une [jupe=skirt=falda] rouge, deux {chemises=shirts=camisas} bleues, et une chaussette <jaune=yellow=amarillo> toute seule.
+G A red skirt, two blue shirts, and one yellow sock all alone. | Una falda roja, dos camisas azules y un calcetín amarillo solito.
+R Le soleil sèche tout. | The sun dries everything. | El sol lo seca todo.
+A shirt
+
+@clothing,sports saying 3 funny shop
+J’ai acheté des {baskets=trainers=zapatillas} très rapides. Mes [jambes=legs=piernas], elles, sont d’un <ancien=old=antiguo> modèle.
+G I bought very fast trainers. My legs, however, are an old model. | Compré unas zapatillas muy rápidas. Mis piernas, en cambio, son de un modelo antiguo.
+R Elles brillent dans la nuit. | They shine in the dark. | Brillan en la noche.
+A running-shoe
+
+@clothing,people_family proverb 4 warm coat,button
+Un bouton {recousu=sewn on again=cosido de nuevo} à temps en sauve neuf. Ma tante ajoute : et un bouton [perdu=lost=perdido] se retrouve sous le <frigo=fridge=nevera>.
+G A button sewn on again in time saves nine. My aunt adds: and a lost button is found under the fridge. | Un botón cosido a tiempo salva nueve. Mi tía añade: y un botón perdido aparece debajo de la nevera.
+R Elle a une boîte pleine. | She has a box full of them. | Tiene una caja llena.
+
+@clothing,physics fact 4 calm wool,sweater
+Un pull ne {fabrique=makes=fabrica} pas de chaleur : il garde la [tienne=yours=tuya]. L’air <pris=caught=atrapado> dans la laine fait le travail.
+G A jumper does not make heat: it keeps yours. The air caught in the wool does the work. | Un suéter no fabrica calor: guarda el tuyo. El aire atrapado en la lana hace el trabajo.
+R Merci quand même, petit mouton. | Thank you all the same, little sheep. | Gracias de todos modos, ovejita.
+K chaleur | heat | calor
+C Wikipedia, "Wool"
+
+@clothing,time_calendar haiku 5 poetic autumn
+Premier froid. / Dans la poche du {manteau=coat=abrigo}, / un [ticket=ticket=billete] de manège du <printemps=spring=primavera>.
+G First cold day. / In the pocket of the coat, / a merry-go-round ticket from spring. | Primer frío. / En el bolsillo del abrigo, / un boleto de tiovivo de la primavera.
+R Je le remets à sa place. | I put it back in its place. | Lo devuelvo a su sitio.
+A coat
+
+@crochet_knitting,animals diary 1 funny scarf,dog
+Je {tricote=knit=tejo} une écharpe pour mon [chien=dog=perro]. Il est très long, et l’écharpe <aussi=too=también>.
+G I am knitting a scarf for my dog. He is very long, and so is the scarf. | Tejo una bufanda para mi perro. Es muy largo, y la bufanda también.
+R C’est un teckel. | He is a dachshund. | Es un perro salchicha.
+N
+
+@crochet_knitting,home sign 1 funny wool
+Attention au {chat=cat=gato} : il a déjà [volé=stolen=robado] deux pelotes de <laine=wool=lana>.
+G Beware of the cat: he has already stolen two balls of wool. | Cuidado con el gato: ya ha robado dos ovillos de lana.
+R Il travaille la nuit. | He works at night. | Trabaja de noche.
+A cat
+
+@crochet_knitting,colors_shapes riddle 2 funny wool
+Mon manteau [pousse=grows=crece] tout seul. Au {printemps=spring=primavera}, on me le prend, et tu en fais un <bonnet=woolly hat=gorro>. Je suis le mouton !
+G My coat grows by itself. In spring they take it from me, and you make a hat of it. I am the sheep! | Mi abrigo crece solo. En primavera me lo quitan, y tú haces con él un gorro. ¡Soy la oveja!
+R Je suis frisé et blanc. | I am curly and white. | Soy rizado y blanco.
+A sheep
+
+@crochet_knitting,numbers_math diary 3 funny needles,numbers
+J’ai compté cent vingt mailles. Le {téléphone=telephone=teléfono} a [sonné=rang=sonó]. J’ai compté cent vingt mailles, encore une <fois=time=vez>.
+G I counted a hundred and twenty stitches. The telephone rang. I counted a hundred and twenty stitches, once again. | Conté ciento veinte puntos. Sonó el teléfono. Conté ciento veinte puntos, otra vez.
+R C’était un faux numéro. | It was a wrong number. | Era un número equivocado.
+K mailles | stitches | puntos
+
+@crochet_knitting,holidays email 3 funny sweater,gift | Merci pour le pull
+Chère [tante=aunt=tía], le pull est magnifique. Il a deux {cols=collars=cuellos}. Nous en avons <parlé=talked=hablado>, et nous l’aimons ainsi.
+G Dear aunt, the jumper is magnificent. It has two collars. We have talked about it, and we like it this way. | Querida tía, el suéter es magnífico. Tiene dos cuellos. Lo hemos hablado, y nos gusta así.
+R Paul passe la tête dans l’un. | Paul puts his head through one. | Paul mete la cabeza por uno.
+
+@crochet_knitting,people_family saying 4 warm grandmother
+Dans chaque [couverture=blanket=manta] de mamie, il y a une {erreur=mistake=error}. Elle dit que c’est par là qu’entre la <chaleur=warmth=calor>.
+G In each of Grandma's blankets there is a mistake. She says that is where the warmth comes in. | En cada manta de la abuela hay un error. Dice que por ahí entra el calor.
+R Je cherche toujours le petit trou. | I always look for the little hole. | Siempre busco el agujerito.
+A blanket
+
+@crochet_knitting,world fact 3 calm hook
+Pour faire du crochet, il faut un seul [outil=tool=instrumento]. L’autre {main=hand=mano} tient le fil, ou la <tasse=cup=taza> de thé.
+G To crochet you need only one tool. The other hand holds the yarn, or the cup of tea. | Para hacer ganchillo hace falta un solo instrumento. La otra mano sujeta el hilo, o la taza de té.
+R Le thé est encore chaud. | The tea is still hot. | El té sigue caliente.
+K fil | yarn, thread | hilo
+C Wikipedia, "Crochet"
+A hand
+
+@crochet_knitting,work joke 3 funny needles,meeting
+En réunion, Nadia {écoute=listens=escucha} et tricote. Hier, nous n’avons rien [décidé=decided=decidido], mais il y a une <manche=sleeve=manga> de plus.
+G In meetings Nadia listens and knits. Yesterday we decided nothing, but there is one more sleeve. | En las reuniones Nadia escucha y teje. Ayer no decidimos nada, pero hay una manga más.
+R Elle propose une autre réunion. | She suggests another meeting. | Propone otra reunión.
+
+@crochet_knitting,nature haiku 5 poetic wool,snow
+Il neige sans {bruit=noise=ruido}. / Les aiguilles se [disent=tell each other=se cuentan] tout / à voix <basse=low=baja>.
+G It snows without a sound. / The needles tell each other everything / in a low voice. | Nieva sin ruido. / Las agujas se lo cuentan todo / en voz baja.
+R La pelote devient petite. | The ball of wool gets small. | El ovillo se hace pequeño.
+
+@crochet_knitting,technology dialogue 2 funny wool
+— Grand-mère, tu cherches un {modèle=pattern=modelo} sur Internet ? / — Oui. / — Et pourquoi tu as [attaché=tied up=atado] la <souris=mouse=ratón> ?
+G "Grandma, are you looking for a pattern on the internet?" / "Yes." / "And why have you tied up the mouse?" | —Abuela, ¿buscas un modelo en internet? / —Sí. / —¿Y por qué has atado el ratón?
+R Elle voulait partir. | It wanted to leave. | Quería irse.
+A mouse
+
+@crochet_knitting,feelings poem 4 warm needles,lamp
+Un rang pour la {joie=joy=alegría}, un rang pour l’[ennui=boredom=aburrimiento], / et la pelote roule au fond de la <nuit=night=noche>.
+G One row for joy, one row for boredom, / and the ball rolls to the far end of the night. | Una vuelta para la alegría, otra para el aburrimiento, / y el ovillo rueda hasta el fondo de la noche.
+R Il fait déjà jour. | It is already light. | Ya es de día.
+K rang | a row | una vuelta
+
+@crochet_knitting,clothing list 2 funny wool
+Une chaussette {finie=finished=terminado}, une [moitié=half=mitad] de chaussette, et beaucoup de <bonnes=good=buenas> intentions.
+G One finished sock, half a sock, and plenty of good intentions. | Un calcetín terminado, medio calcetín y muchas buenas intenciones.
+K chaussette | sock | calcetín
+R Le pied droit a froid. | The right foot is cold. | El pie derecho tiene frío.
+A sock
+
+@body_health,food sign 2 funny apple,tooth
+{Mangez=eat=coman} cinq fruits et légumes par [jour=day=día]. La tarte aux pommes <compte=counts=cuenta> pour un demi.
+G Eat five fruits and vegetables a day. Apple tart counts as a half. | Coman cinco frutas y verduras al día. La tarta de manzana cuenta como media.
+R Le médecin a souri. | The doctor smiled. | El médico sonrió.
+
+@body_health,sports diary 3 funny running-shoe,bench
+Mon application dit que j’ai fait dix mille [pas=steps=pasos]. J’ai surtout {secoué=shaken=sacudido} mon <bras=arm=brazo> devant la télé.
+G My app says I took ten thousand steps. Mostly I shook my arm in front of the television. | Mi aplicación dice que di diez mil pasos. Sobre todo sacudí el brazo delante de la tele.
+R Mon bras est en pleine forme. | My arm is in great shape. | Mi brazo está en plena forma.
+
+@body_health,biology fact 3 excited bone
+Un {bébé=baby=bebé} a environ 270 os, et un adulte 206. Ils ne sont pas [perdus=lost=perdidos] : ils se sont <soudés=joined, fused=soldado>.
+G A baby has about 270 bones, and an adult 206. They are not lost: they have joined together. | Un bebé tiene unos 270 huesos, y un adulto 206. No se han perdido: se han soldado.
+R Le crâne en a plusieurs. | The skull has several of them. | El cráneo tiene varios.
+C Wikipedia, "Human skeleton"
+K os | bones | huesos
+A baby
+
+@body_health,home riddle 1 funny mirror
+Je vis dans la salle de [bain=bath=baño]. Matin et {soir=evening=noche}, je danse sur tes dents. La <brosse=brush=cepillo> à dents !
+G I live in the bathroom. Morning and evening I dance on your teeth. The toothbrush! | Vivo en el cuarto de baño. Por la mañana y por la noche bailo sobre tus dientes. ¡El cepillo de dientes!
+R Deux minutes, pas moins. | Two minutes, not less. | Dos minutos, no menos.
+A toothbrush
+
+@body_health,feelings saying 2 warm laugh,friend
+{Rire=laughing=reír} avec un ami, c’est du sport : on a mal au [ventre=belly=barriga], et on veut <recommencer=start again=empezar otra vez>.
+G Laughing with a friend is exercise: your belly hurts, and you want to start again. | Reír con un amigo es deporte: te duele la barriga y quieres empezar otra vez.
+R Apporte ton eau. | Bring your water. | Trae tu agua.
+
+@body_health,school_science dialogue 2 funny eye,glasses
+— Lisez la {dernière=last=última} ligne. / — Quelle ligne ? / — Sur le tableau. / — Quel tableau ? / — Je <vois=see=veo>, dit le [docteur=doctor=doctor].
+G "Read the last line." / "What line?" / "On the board." / "What board?" / "I see," says the doctor. | —Lea la última línea. / —¿Qué línea? / —En el tablero. / —¿Qué tablero? / —Ya veo —dice el doctor.
+K tableau | the board | el tablero
+R Moi, je ne vois rien. | I see nothing. | Yo no veo nada.
+
+@body_health,time_calendar joke 3 funny bed,alarm-clock
+Le docteur m’a dit de dormir {huit=eight=ocho} heures. Par [nuit=night=noche], a-t-il ajouté <vite=quickly=deprisa>.
+G The doctor told me to sleep eight hours. Per night, he added quickly. | El doctor me dijo que durmiera ocho horas. Por noche, añadió deprisa.
+R J’avais commencé à midi. | I had started at noon. | Yo había empezado al mediodía.
+
+@body_health,work saying 3 funny back
+Mon dos et ma {chaise=chair=silla} ne se [parlent=talk to each other=se hablan] plus. Je me lève toutes les <heures=hours=horas> pour négocier.
+G My back and my chair are no longer on speaking terms. I get up every hour to negotiate. | Mi espalda y mi silla ya no se hablan. Me levanto cada hora para negociar.
+R Le coussin fait ce qu’il peut. | The cushion does what it can. | El cojín hace lo que puede.
+K dos | back | espalda
+A chair
+
+@body_health,music haiku 5 poetic night
+Oreille sur l’{oreiller=pillow=almohada} : / mon [cœur=heart=corazón] joue du tambour / pour une <salle=hall=sala> vide.
+G Ear on the pillow: / my heart plays the drum / for an empty hall. | La oreja en la almohada: / mi corazón toca el tambor / para una sala vacía.
+R Demain, il joue encore. | Tomorrow it plays again. | Mañana toca otra vez.
+A heart
+
+@body_health,animals fact 4 funny giraffe,neck
+La girafe a autant d’{os=bones=huesos} dans le [cou=neck=cuello] que toi : sept. Les siens sont simplement plus <longs=long=largos>.
+G The giraffe has as many bones in its neck as you: seven. Its own are simply longer. | La jirafa tiene tantos huesos en el cuello como tú: siete. Los suyos son simplemente más largos.
+R Son écharpe coûte cher. | Her scarf is expensive. | Su bufanda sale cara.
+C Wikipedia, "Giraffe"; Wikipedia, "Cervical vertebrae"
+A bone
+
+@work,home diary 1 funny laptop,cat
+Je {travaille=work=trabajo} à la maison. Mon chat [assiste=attends=asiste] à toutes les réunions, mais il ne dit <rien=nothing=nada>.
+G I work at home. My cat attends all the meetings, but he says nothing. | Trabajo en casa. Mi gato asiste a todas las reuniones, pero no dice nada.
+R Il connaît tous nos secrets. | He knows all our secrets. | Conoce todos nuestros secretos.
+
+@work,gardening riddle 2 warm flower,shop
+Je me lève {tôt=early=temprano}, j’ai les mains [pleines=full=llenas] de roses, et je parle d’<amour=love=amor> toute la journée. La fleuriste !
+G I get up early, my hands are full of roses, and I talk about love all day. The florist! | Me levanto temprano, tengo las manos llenas de rosas y hablo de amor todo el día. ¡La florista!
+R J’ai aussi quelques épines. | I also have a few thorns. | También tengo algunas espinas.
+
+@work,food dialogue 2 funny cook,salt
+— Chef, le client dit que c’est trop {salé=salty=salado}. / — Et que voulait-il ? / — Un [café=coffee=café], <chef=chef=jefe>.
+G "Chef, the customer says it is too salty." / "And what did he want?" / "A coffee, chef." | —Chef, el cliente dice que está demasiado salado. / —¿Y qué quería? / —Un café, chef.
+R Le sucre est dans l’autre pot. | The sugar is in the other jar. | El azúcar está en el otro bote.
+K client | the customer | el cliente
+
+@work,technology saying 4 funny office
+L’{imprimante=printer=impresora} sent la peur : elle ne tombe en [panne=breakdown=avería] qu’un <quart=quarter=cuarto> d’heure avant la réunion.
+G The printer can smell fear: it only breaks down a quarter of an hour before the meeting. | La impresora huele el miedo: solo se estropea un cuarto de hora antes de la reunión.
+R Parle-lui doucement. | Speak to it softly. | Háblale con suavidad.
+A printer
+
+@work,nature sign 2 calm tree,ladder
+Élagage en {cours=in progress (en cours)=en curso} : passez de l’autre [côté=side=lado]. Le <nid=nest=nido> du troisième arbre reste où il est.
+G Tree cutting in progress: go by on the other side. The nest in the third tree stays where it is. | Poda en curso: pase por el otro lado. El nido del tercer árbol se queda donde está.
+R Trois œufs, zéro bruit. | Three eggs, no noise. | Tres huevos, cero ruido.
+K Élagage | cutting branches | poda
+
+@work,art_books email 3 funny book,office | Trouvé ce midi
+J’ai trouvé un roman à la {cantine=canteen=comedor}. Il s’arrête à la page 80, avec du [fromage=cheese=queso] comme <marque-page=bookmark=marcapáginas>. À qui est-il ?
+G I found a novel in the canteen. It stops at page 80, with cheese as a bookmark. Whose is it? | Encontré una novela en el comedor. Se queda en la página 80, con queso como marcapáginas. ¿De quién es?
+R Ne me dites pas la fin. | Do not tell me the end. | No me cuenten el final.
+K roman | a novel | una novela
+
+@work,animals joke 3 funny hen,egg
+La poule demande une {augmentation=rise=aumento}. Le [fermier=farmer=granjero] refuse. Le lendemain, elle pond un œuf, et <garde=keeps=guarda> l’autre.
+G The hen asks for a rise. The farmer refuses. The next day she lays one egg, and keeps the other. | La gallina pide un aumento. El granjero se niega. Al día siguiente pone un huevo y se guarda el otro.
+R On négocie encore. | They are still negotiating. | Siguen negociando.
+K pond | lays | pone
+K poule | hen | gallina
+
+@work,money_shopping proverb 4 funny coin,tie
+Tout {travail=work=trabajo} mérite salaire. Mon fils a [rangé=tidied=ordenado] sa chambre et m’a remis une <facture=bill=factura> de trois pages.
+G All work deserves pay. My son tidied his room and handed me a bill of three pages. | Todo trabajo merece un salario. Mi hijo ordenó su cuarto y me entregó una factura de tres páginas.
+R J’ai demandé une remise. | I asked for a discount. | Pedí un descuento.
+
+@work,weather haiku 5 poetic sunrise
+Cinq heures, le marché. / Sur la glace, les {poissons=fish=peces} gardent / un peu de la [lumière=light=luz] du <matin=morning=mañana>.
+G Five o'clock, the market. / On the ice the fish keep / a little of the morning light. | Las cinco, el mercado. / Sobre el hielo, los peces guardan / un poco de la luz de la mañana.
+R Le café fume déjà. | The coffee is already steaming. | El café ya humea.
+A fish
+
+@work,body_health list 3 funny dentist,tooth
+Chez le [dentiste=dentist=dentista] : ouvrir la bouche, ne pas {mordre=bite=morder}, répondre aux <questions=questions=preguntas> avec les sourcils.
+G At the dentist's: open your mouth, do not bite, answer the questions with your eyebrows. | En el dentista: abrir la boca, no morder, responder a las preguntas con las cejas.
+R Il me parle de ses vacances. | He tells me about his holidays. | Me habla de sus vacaciones.
+K sourcils | eyebrows | cejas
+
+@technology,people_family dialogue 1 funny phone
+— {Mamie=Grandma=abuela}, je ne vois que ton [oreille=ear=oreja] ! / — C’est normal, je <téléphone=am on the phone=hablo por teléfono> !
+G "Grandma, I can only see your ear!" / "Of course, I am on the telephone!" | —¡Abuela, solo veo tu oreja! / —¡Claro, estoy hablando por teléfono!
+R Tourne l’écran vers toi. | Turn the screen towards you. | Gira la pantalla hacia ti.
+A ear,grandmother
+
+@technology,animals riddle 2 funny cat
+Je m’assois sur ton {clavier=keyboard=teclado} dès que tu écris. J’envoie des messages comme « kkkkl ». Je suis un [collègue=colleague=colega] à <poils=fur=pelo>.
+G I sit down on your keyboard as soon as you write. I send messages like "kkkkl". I am a furry colleague. | Me siento en tu teclado en cuanto escribes. Envío mensajes como «kkkkl». Soy un colega peludo.
+R Mon travail est terminé, miaou. | My work is done, miaow. | Mi trabajo está terminado, miau.
+A keyboard
+
+@technology,numbers_math fact 3 funny laptop
+Un ordinateur ne compte qu’avec deux {chiffres=digits=cifras}, le [zéro=zero=cero] et le un. Il va <simplement=simply=simplemente> très, très vite.
+G A computer counts with only two digits, zero and one. It simply goes very, very fast. | Un ordenador cuenta solo con dos cifras, el cero y el uno. Simplemente va muy, muy rápido.
+R Moi, j’ai aussi mes orteils. | I have my toes as well. | Yo también tengo los dedos de los pies.
+C Wikipedia, "Binary number"
+A numbers
+
+@technology,home sign 2 funny router,plant
+Le {wifi=Wi-Fi=wifi} ne passe pas aux toilettes. C’est une [chance=piece of luck=suerte] : <profitez=make the most=aprovechen> du silence.
+G The Wi-Fi does not reach the toilet. That is lucky: make the most of the silence. | El wifi no llega al baño. Es una suerte: aprovechen el silencio.
+R Il y a un vieux journal. | There is an old newspaper. | Hay un periódico viejo.
+
+@technology,school_science joke 3 funny robot,backpack
+Mon robot a fait mes {devoirs=homework=deberes}. J’ai eu zéro, et lui, il a eu une [retenue=detention=castigo] : il <recopie=copies out=copia> cent fois « je ne dois pas ».
+G My robot did my homework. I got zero, and he got a detention: he is copying out "I must not" a hundred times. | Mi robot hizo mis deberes. Yo saqué un cero, y a él lo castigaron: copia cien veces «no debo».
+R Il a fini en une seconde. | He finished in one second. | Terminó en un segundo.
+
+@technology,travel_places saying 4 funny map,car
+Le GPS connaît toutes les {routes=roads=carreteras}, sauf celle du [cousin=cousin=primo] Michel, qui <commence=begins=empieza> après la deuxième vache.
+G The GPS knows all the roads, except the one to cousin Michel's, which begins after the second cow. | El GPS conoce todas las carreteras, menos la del primo Michel, que empieza después de la segunda vaca.
+R La vache a bougé. | The cow has moved. | La vaca se ha movido.
+
+@technology,world fact 4 calm keyboard,letter
+Les claviers {français=French=franceses} commencent par AZERTY, les [anglais=English=ingleses] par QWERTY. En vacances, mes <mots=words=palabras> de passe ne me croient plus.
+G French keyboards begin with AZERTY, English ones with QWERTY. On holiday my passwords no longer believe me. | Los teclados franceses empiezan por AZERTY, los ingleses por QWERTY. En vacaciones, mis contraseñas ya no me creen.
+R Je tape toujours un q pour un a. | I always type a q for an a. | Siempre escribo una q por una a.
+C Wikipedia, "AZERTY"; Wikipedia, "QWERTY"
+
+@technology,feelings haiku 5 poetic phone,night
+Trois petits points. / Tu {écris=are writing=escribes}... tu effaces... / la nuit [clignote=blinks=parpadea] avec <toi=you=contigo>.
+G Three little dots. / You write... you delete... / the night blinks with you. | Tres puntitos. / Escribes... borras... / la noche parpadea contigo.
+R Dis-le quand même. | Say it all the same. | Dilo de todos modos.
+K effaces | delete | borras
+
+@technology,business pun 4 funny cheese
+Au bureau, ma {souris=mouse=ratón} ne répondait plus. Le technicien a demandé : « Sans [fil=wire, lead=cable] ? » J’ai dit : « Sans <fromage=cheese=queso>, surtout. »
+G At the office my mouse no longer responded. The technician asked: "Wireless?" I said: "Cheeseless, above all." | En la oficina, mi ratón ya no respondía. El técnico preguntó: «¿Sin cable?». Dije: «Sobre todo, sin queso».
+N
+R La pile était morte. | The battery was dead. | La pila estaba muerta.
+!pun Sans fil, "without a wire", is how French says wireless. The answer treats the mouse as a real one. | Sans fil, «sin hilo», es como se dice inalámbrico. La respuesta trata al ratón como a uno de verdad.
+~ sans fil | wireless; without a wire | inalámbrico; sin hilo
+A mouse

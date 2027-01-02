@@ -1,0 +1,691 @@
+# Other answers that fit as well. id, the missing word = other words ~ other forms and spellings of it.
+# An id with its word alone: looked at, and only that word is right. Checked and shipped by tool/scribbles/also/build.lua.
+people_family.1 أختي = شقيقتي
+people_family.3 جدتي = أمي, خالتي, عمتي
+people_family.9 الطفل = الرضيع, الصغير
+food.1 جبن = بيض
+food.2 الحليب = اللبن
+food.5 سكر = عسل
+food.11 بيتزا = كعك, حلوى
+food.12 فنجان = كوب
+food.13 يفسد = يتلف
+food.16 قشرتها = سطحها
+home.1 بيتك = منزلك
+home.2 النافذة = الشباك, الباب
+home.4 المفتاح ~ مفتاحي
+home.5 اطرق = دق, اقرع
+home.7 النوم = الاستلقاء, القفز
+home.9 الوقت = الزمن
+home.10 الضجيج = الإزعاج, الضوضاء
+body_health.1 طبيبة = ممرضة
+nature.6 الزهور = الورود ~ الأزهار
+animals.13 حصان = كلب, جواد
+animals.17 إصلاح = ترميم, تصليح
+colors_shapes.2 زرقاء = صافية, جميلة
+colors_shapes.6 انطلق = اعبر, تحرك, امش
+time_calendar.4 تتأخر = تنس
+travel_places.6 تذكرتي = حقيبتي, محفظتي
+travel_places.15 محجوز = مشغول
+travel_places.17 القوارب = الزوارق, المراكب
+travel_places.18 رحلة = إجازة, عطلة, إقامة
+travel_places.20 الخريطة ~ الخارطة
+work.1 المكتب = العمل, الشركة
+work.2 الطباخ = الطاهي, النادل
+school_science.1 دفتر = كراس, مسطرة, ممحاة
+school_science.7 كتاب = دفتر, كراس
+feelings.1 سعيد = فرحان, مسرور ~ سعيدة
+feelings.3 متعب = مرهق, تعبان ~ متعبة
+feelings.6 الضوء = النور, النهار
+clothing.1 معطفك = سترتك, وشاحك, قفازك
+clothing.5 موضة = صيحة
+weather.4 السحابة = الغيمة
+weather.5 الريح = العاصفة ~ الرياح
+weather.7 الجليد = الثلج
+actions.1 أقرأ = أطالع, أكتب
+actions.2 سأنام = سأرتاح, سأستريح
+actions.3 أكل = التهم
+actions.4 تركض = تقفز, تلعب
+gardening.4 شمس = ضوء, سماد
+gardening.5 طماطم = بندورة, فراولة, بطاطا
+gardening.6 بهدوء = بصمت
+gardening.7 التربة ~ التراب
+crochet_knitting.1 الصوف = القطن
+crochet_knitting.2 الصوف = الخيط
+crochet_knitting.10 بطانية = كنزة, قبعة, سترة
+cooking.1 تطبخ = تطهو, تعد, تحضر
+cooking.7 المعكرونة = الأرز ~ المكرونة
+music.1 تعزف = تتدرب
+music.2 أغنية = موسيقى, مقطوعة
+sports.1 فاز = ربح, انتصر
+sports.3 المباراة = التدريب, التمرين
+sports.6 الحافلة = الباص
+astronomy.9 ريح ~ رياح
+world.1 قهوة = شاي
+world.10 ابتسامة = كلمة, ضحكة
+chemistry.2 يذوب = ينحل, يختفي
+physics.10 مكسورة = معوجة ~ منكسرة
+biology.2 الزهرة = الوردة
+business.1 جزيلا = كثيرا
+business.2 اجتماع = موعد, لقاء, مقابلة
+business.5 التأخير ~ التأخر
+business.6 الموعد = الحضور, الحجز
+business.7 المرفقات ~ المرفق
+business.9 تأجيل = نقل, إرجاء
+business.10 العقد = الاتفاق
+business.12 خصم = تخفيض, حسم
+business.16 عرضا = سعرا, حلا
+technology.1 هاتفي = جوالي
+technology.5 تشغيله = فتحه
+technology.7 يركبه = يمتطيه
+technology.9 الملف = المستند, العمل
+money_shopping.3 محفظتي = حقيبتي
+money_shopping.7 كلام = سعر, عرض
+art_books.1 لوحة = صورة, رسمة
+art_books.2 قصة = حكاية, رواية
+holidays.7 الفوانيس = المصابيح, الأنوار, الزينة
+holidays.10 فرحا = سرورا, سعادة, شرفا
+sea.1 البحر = الماء, المحيط
+sea.2 قلعة = مدينة
+sea.7 كريم = مرهم
+people_family.3b قصة = حكاية, حكايات
+people_family.5b الرسائل = الصور
+people_family.9b الجرس = الباب, الهاتف
+food.1b خبز = بيض, بصل
+food.1c طماطم = خيار, بيض, بندورة
+food.2b القط = الطفل, الصغير
+food.2c الماء = الشاي, العصير, القهوة
+food.6b الكعك = الجبن, البيتزا, الحلوى
+food.11b تفاحة = موزة, برتقالة
+food.19 يلين = يطرى
+home.2b بارد = عاصف
+home.4b الباب = جيبي, يدي, الدرج, القفل
+home.4c ساعة = طويلا, كثيرا
+home.7b السرير = الفراش
+home.7c الصحون = الأطباق, الملابس
+home.10b الأثاث = البيانو, السرير
+home.10c السبت = الجمعة, الأحد, الخميس
+body_health.8b القلب = الدماغ
+nature.6b صورة ~ صورا
+nature.7 الجبل = التلة
+nature.7b قريتنا = مدينتنا, سيارتنا
+animals.1 كلبي = جروي
+animals.5b الحليب = اللبن
+animals.13b خروف = حمار, عجل
+animals.13c بقرة = خروفان, بطة
+colors_shapes.1b الشمس = الليمون
+numbers_math.4b يدي = الثلاجة, حقيبتي
+time_calendar.3c الزهور = الطيور, الورود ~ الأزهار
+time_calendar.4c الرياضيات = الامتحان, الدرس
+time_calendar.10c الشاي = الغداء, القهوة, النوم, العودة
+travel_places.1 المطار = الطائرة, الحافلة
+travel_places.2 الفندق = البيت, النزل
+travel_places.2b ننام = نستريح, نرتاح
+travel_places.2c متعبون = مرهقون
+travel_places.4 حقيبة = شنطة
+travel_places.4b تذكرة = خريطة, منشفة, نقود
+travel_places.5 جسر = طريق
+travel_places.6b القطار = الباص, المفتش
+travel_places.6c دقيقة = ساعة, قليل
+travel_places.9 شاي = حليب
+travel_places.9b السوق = الحي
+travel_places.13b البحر = النهر, البحيرة, الحديقة, الجبل
+travel_places.15b حقيبتي = معطفي, كتبي
+travel_places.17b السيارات = الحافلات
+travel_places.18b حقيبتي = أمتعتي
+travel_places.18c سعيدة = موفقة, ممتعة, طيبة
+travel_places.20b الطريق = الدرب
+travel_places.20c جبل = نهر, واد, بحيرة
+work.1b أمي = أختي, خالتي, المديرة, عمتي
+work.1c تكتب = تعمل
+work.2c المطعم = المطبخ
+work.4c الشمس = الفجر, الجميع, الناس
+work.9 اسمي = عمري
+school_science.1b كتاب = مسطرة, ممحاة
+school_science.1c قلم = مسطرة, ممحاة, تفاحة
+school_science.2b أزرق = جديد, جميل, أحمر, أسود
+school_science.3b معلمتي = أستاذتي, آنستي
+school_science.3c الاستراحة = العطلة, الفسحة, الرحلة
+school_science.7b الخميس = الأحد, الجمعة, السبت, الثلاثاء
+feelings.1b اليوم = جدا, الآن
+feelings.3b أمس = جيدا, كفاية ~ البارحة
+feelings.5b سريري = السرير, الطاولة
+clothing.1b بارد = ماطر, مثلج
+clothing.5b قميصي = معطفي, كنزتي, سترتي
+clothing.7c قمصان = جوارب, ملابس
+weather.1b مظلتي = معطفي ~ شمسيتي
+weather.2b مثلجات = عصيرا, بوظة
+weather.3b الجزرة = القبعة, الوشاح ~ جزرته
+weather.3c حديقتنا = الحديقة, الشارع, شارعنا
+weather.5b شجرة = قطة, النهر, البحر
+weather.5c قبعتي = مظلتي, وشاحي
+weather.7c الطريق = الشارع, الرصيف, الدرج
+actions.1b كتابا = نصا, شعرا
+actions.1c جميلا = جديدا, ممتعا, طويلا
+actions.2b الآن = قليلا, مبكرا, باكرا
+actions.3b القط
+actions.3c السمك = الطعام, الجبن, اللحم
+actions.4b الأرض = الأرضية
+actions.8b وجهي = أسناني, يدي
+gardening.1b تفاح = ليمون, تين, زيتون, برتقال
+gardening.2b الأزهار = النباتات, الورود, الأشجار
+gardening.2c الصباح = المساء
+gardening.5b لذيذة = رائعة, شهية, كبيرة
+crochet_knitting.1b جدتي = أمي, خالتي, عمتي
+crochet_knitting.1c كنزة = قبعة, سترة, جوارب
+crochet_knitting.10b دافئة = ناعمة, جديدة, جميلة
+cooking.1b الأرز = العشاء, الغداء, الحساء, المعكرونة
+cooking.2b الحساء = الشوربة
+cooking.3c الكعكة = البيتزا, الفطيرة
+cooking.4b ملح = فلفل, جبن
+music.1b البيانو = العود, الغيتار, الكمان, الناي
+music.1c أختي = أمي, صديقتي, ابنتي
+music.2b جميلة = رائعة, جديدة, قديمة
+music.5 الحمام = الدش
+sports.2b المدرسة = الغداء, العصر
+sports.3b حذاءك = الكرة, قميصك
+sports.4b كلبي = أخي
+sports.4c المدرسة = الحديقة, العمل, السوق
+sports.9b شايه = قهوته
+astronomy.1b كبير = جميل
+astronomy.8c هاتفي = ساعتي
+world.3 بيتزا = فطيرة
+world.4b المطار = المستشفى, المحطة, الفندق
+world.6b الحافلة = الباص
+chemistry.7c المطبخ = البيت, الصف, المختبر
+money_shopping.1b القميص = الكتاب, الفستان, المعطف
+money_shopping.3b نقودي = أموالي, بطاقاتي
+money_shopping.4b الحلوى = الخبز, الألعاب
+money_shopping.8b الحذاء = القميص, المعطف, البنطال
+holidays.3b كعكة
+holidays.7b الشارع = البيت, الحي
+holidays.10b ابنتنا
+business.1c مساعدتكم = حضوركم, دعمكم, تعاونكم
+business.2c المديرة = الزميلة, العميلة
+business.4b الملف = التقرير, العقد, المستند
+business.5b الطريق = الشارع
+business.6b الثلاثاء = الأحد, الاثنين, الخميس
+business.7b التقرير = الملف, العقد, العرض
+business.9b سفر = اجتماع, موعد
+business.9c الأحد = الاثنين, الأسبوع, الخميس
+business.10b التوقيع = الموافقة
+business.14 الاحترام = الشكر
+business.16b ميزانيتكم = احتياجاتكم
+technology.1b يدك = جيبك, حقيبتك
+technology.2b صديقي = أخي
+technology.2c الباب = البيت
+technology.5b الجهاز = الهاتف, الحاسوب
+technology.7b الأرض = البيت, الغرفة
+art_books.1b جميلة = رائعة, غريبة
+art_books.2c أمي = جدتي, خالتي
+art_books.7b قصة = حكاية
+art_books.10b أقرأ = أطالع
+art_books.10c الرواية = القصة
+sea.1b السمك = الحوت, الدلفين
+sea.1c الأزرق = الكبير, الواسع
+sea.2c كبيرة = جميلة, عالية
+sea.6b الأسماك = الحيتان
+sea.7b منشفة = مظلة, نظارة
+people_family.1b أبي
+people_family.2 خالي
+people_family.2b عمي
+people_family.3c ليلة
+people_family.4 اسمي
+people_family.4b جدي
+people_family.5 صوتك
+food.4 البصلة
+food.4b فأبكي
+food.5b ماء
+food.6 لي
+food.7 العنب
+food.7b الزبيب
+food.9 نباتا
+food.11c العشاء
+food.12b قهوة
+food.12c شكرا
+food.13b العسل
+food.16b الفراولة
+food.19b ليلة
+food.20 بيضا
+food.20b دجاجة
+home.1b أهلا
+home.3 الكرسي
+home.3b أربع
+home.3c يمشي
+home.5b الباب
+home.5c بسكويتا
+home.7d الأرض
+home.8 القفل
+home.8b الباب
+home.9b ساعة
+body_health.1b معطفا
+body_health.1c أبيض
+body_health.2 يديك
+body_health.2b الصابون
+body_health.2c بالماء
+body_health.3 أسنانك
+body_health.3b الصباح
+body_health.3c النوم
+body_health.4 المشط
+body_health.4b أسنان
+body_health.4c شعرك
+body_health.5 العينان
+body_health.5b الأنف
+body_health.8 الجلد
+body_health.10 أذنك
+body_health.10b أرز
+body_health.10c عظمة
+nature.1 النجوم
+nature.1b القمر
+nature.1c الليل
+nature.2 المساء
+nature.2b الشمس
+nature.2c الصباح
+nature.3 النهر
+nature.3b رجل
+nature.3c فم
+nature.4 العشب
+nature.4b شجرة
+nature.9 شجرة
+nature.9b عمرها
+animals.1b قطتي
+animals.2 الفيل
+animals.2b أذنان
+animals.3 السمكة
+animals.3b عيناها
+animals.4 السلحفاة
+animals.4b بيتها
+animals.4c ظهرها
+animals.5 بقرة
+animals.8 قلوب
+animals.8b ثلاثة
+animals.8c عظم
+animals.9 البومة
+animals.9b رأسها
+animals.12 أسود
+animals.12b الأبيض
+animals.14 ببغاء
+animals.14b أخضر
+animals.14c الخير
+animals.15 الدهن
+animals.15b الماء
+animals.15c الجمل
+animals.17b السقف
+animals.19 دب
+animals.19b العسل
+animals.19c النوم
+animals.20 بصمات
+animals.20b أصابعنا
+colors_shapes.1 أصفر
+colors_shapes.1c الموز
+colors_shapes.2b السماء
+colors_shapes.3 أخضر
+colors_shapes.3b الأزرق
+colors_shapes.3c الأصفر
+colors_shapes.4 مثلث
+colors_shapes.4b ثلاثة
+colors_shapes.4c زوايا
+colors_shapes.6b الأصفر
+colors_shapes.6c قف
+colors_shapes.7 ألوان
+colors_shapes.7b سبعة
+colors_shapes.7c الأحمر
+colors_shapes.8 الهائج
+colors_shapes.8b البحر
+colors_shapes.10 ستة
+colors_shapes.10b النحلة
+numbers_math.2 خمسة
+numbers_math.2b أصابع
+numbers_math.2c يدي
+numbers_math.3 خمسة
+numbers_math.3b اثنان
+numbers_math.3c العشرة
+numbers_math.4 أربع
+numbers_math.5 صفر
+numbers_math.9 العربية
+numbers_math.9b الجبر
+numbers_math.10 ثلاثة
+time_calendar.1 غدا
+time_calendar.1b الأحد
+time_calendar.1c الاثنين
+time_calendar.2 الأسبوع
+time_calendar.2b سبعة
+time_calendar.2c أيام
+time_calendar.3 الربيع
+time_calendar.3b الشتاء
+time_calendar.4b الساعة
+time_calendar.8 يوم
+time_calendar.8b السنة
+time_calendar.9 القاف
+time_calendar.9b الدقيقة
+time_calendar.9c السنة
+time_calendar.10 ظل
+time_calendar.10b ساعة
+travel_places.1b جواز
+travel_places.3 سريع
+travel_places.3b بطيء
+travel_places.3c القطار
+travel_places.4c أسنان
+travel_places.5b النهر
+travel_places.5c قديم
+travel_places.8 المنبه
+travel_places.8b الطائرة
+travel_places.8c السادسة
+travel_places.9c بالنعناع
+travel_places.10 الجمال
+travel_places.10b السيارات
+travel_places.13 غرفة
+travel_places.13c الخير
+travel_places.19 بطوطة
+travel_places.19b المغرب
+travel_places.19c الصين
+work.2b المدرسة
+work.2d المعلمة
+work.3 الإطفاء
+work.3b ماء
+work.3c سيارة
+work.4 الخباز
+work.4b النجار
+work.9b أسماء
+school_science.2 قلم
+school_science.2c أكتب
+school_science.3 سؤال
+school_science.8 قلم
+school_science.8b بالطين
+feelings.2 حزينة
+feelings.2b تلعب
+feelings.2c تضحك
+feelings.3c حالك
+feelings.5 مياو
+feelings.10 أحبك
+feelings.10b ماما
+clothing.2 لرأسي
+clothing.2b الحذاء
+clothing.2c القبعة
+clothing.3 القفاز
+clothing.3b أصابع
+clothing.3c خمس
+clothing.7 أحمر
+clothing.7b وردي
+clothing.8 دودة
+clothing.8b الحرير
+clothing.8c أوراق
+weather.1 المطر
+weather.2 حار
+weather.3 الثلج
+weather.4b تبكي
+weather.4c جناح
+weather.7b البطريق
+weather.8 الرعد
+weather.8b البرق
+weather.8c الصوت
+weather.10 نظارة
+weather.10b شتاء
+weather.10c صيف
+actions.7 لإصبعها
+actions.7b بالهاتف
+actions.7c صورة
+actions.8 جديد
+gardening.1 شجرة
+gardening.1c حديقتي
+gardening.2 بالماء
+gardening.3 البذرة
+gardening.3b شجرة
+gardening.3c التراب
+gardening.4b ماء
+gardening.4c بذور
+gardening.4d تراب
+gardening.5c أشهر
+gardening.6b البذور
+gardening.7b الهواء
+gardening.7c الماء
+crochet_knitting.3 مقص
+crochet_knitting.3b إبرة
+crochet_knitting.3c أزرار
+crochet_knitting.6 الإبرة
+crochet_knitting.6b عين
+crochet_knitting.7 جديد
+crochet_knitting.7b مربعا
+cooking.2 بالملعقة
+cooking.2c بالسكين
+cooking.2d الخبز
+cooking.3 الفرن
+cooking.3b الباب
+cooking.4 مقلاة
+cooking.4c بيضتان
+cooking.7b الملح
+cooking.7c الماء
+cooking.8 غرام
+cooking.8b ألف
+cooking.8c الكيلو
+music.2c اسمها
+music.3 العود
+music.3b خشب
+music.5b فالصابون
+music.6 سوداء
+music.6b بيضاء
+music.6c البيانو
+music.8 وتر
+music.8b غيتار
+music.8c حزينة
+sports.1b فريقنا
+sports.2 القدم
+sports.2c كرة
+sports.3c الساعة
+sports.4 دراجتي
+sports.6b دقيقة
+sports.7 لاعبا
+sports.7b عشر
+sports.7c فريق
+sports.9 الشطرنج
+sports.9c ملك
+sports.10 تنفسوا
+sports.10b الهواء
+sports.10c الدقيقة
+astronomy.1 القمر
+astronomy.1c الليلة
+astronomy.2 الأرض
+astronomy.2b كوكب
+astronomy.3 الأحمر
+astronomy.3b المريخ
+astronomy.3c الصدأ
+astronomy.4 الشمس
+astronomy.4b النافذة
+astronomy.4c الزجاج
+astronomy.6 سنتها
+astronomy.6b يوم
+astronomy.7 نجم
+astronomy.7b الصيف
+astronomy.8 الشهاب
+astronomy.8b السماء
+astronomy.9b القمر
+astronomy.9c الأقدام
+world.1b بالحليب
+world.2 فيلما
+world.2b السينما
+world.3b بالجبن
+world.3c بالزيتون
+world.4 بسرعة
+world.6 أصل
+world.7 الخيزران
+world.7b الباندا
+world.10b الأبواب
+world.10c لغته
+chemistry.1 ملح
+chemistry.1b البحر
+chemistry.1c سكر
+chemistry.2b السكر
+chemistry.2c الماء
+chemistry.3 بخار
+chemistry.3b الماء
+chemistry.3c أبيض
+chemistry.4 الأكل
+chemistry.4b الشرب
+chemistry.5 الذهب
+chemistry.5b أصفر
+chemistry.5c الخواتم
+chemistry.7 بركان
+chemistry.7b الخل
+chemistry.8 الأكسجين
+chemistry.9 لونه
+chemistry.9b الأحمر
+chemistry.9c الليمون
+chemistry.10 معدن
+chemistry.10b الغرفة
+chemistry.11 التجربة
+chemistry.11b لشعرك
+chemistry.12 الكيمياء
+chemistry.12b التجربة
+chemistry.15 الكربون
+chemistry.15b الماس
+chemistry.15c قلمك
+chemistry.16 الحديد
+chemistry.16b الصدأ
+chemistry.16c الهواء
+chemistry.18 الواقية
+chemistry.18b المختبر
+chemistry.20 العناصر
+chemistry.20b سريري
+chemistry.21 تشربه
+physics.1 ثقيل
+physics.1b خفيفة
+physics.1c الحجر
+physics.2 المغناطيس
+physics.2b الحديد
+physics.2c بالخشب
+physics.3 ظلي
+physics.3b الشمس
+physics.3c الظلام
+physics.5 الصوت
+physics.5b هواء
+physics.6 المرآة
+physics.7 دقائق
+physics.7b الشمس
+physics.10b الملعقة
+physics.10c الضوء
+biology.1 قلب
+biology.1b صدري
+biology.2b النحلة
+biology.3 أرجل
+biology.3b ست
+biology.4 جذورها
+biology.4b الشجرة
+biology.4c الأرض
+biology.5 قطرة
+biology.5b ماء
+biology.5c مدينة
+biology.6 الفراشة
+biology.6b ورقة
+biology.6c أطير
+biology.7 الضوء
+biology.7b الماء
+biology.7c أوراق
+biology.9 الثدييات
+biology.9b الخفاش
+biology.10 أزرق
+biology.10b أحمر
+countries.1 القاهرة
+countries.1b مصر
+countries.2 باريس
+countries.2b برج
+countries.3 المغرب
+countries.3b مدينة
+countries.4 النيل
+countries.4b نهر
+countries.5 مصر
+countries.5b الأهرام
+countries.6 أرز
+countries.6b خضراء
+countries.6c شجرة
+countries.7 حمراء
+countries.7b أبيض
+countries.7c الشمس
+countries.8 البرتغالية
+countries.8b الإسبانية
+countries.9 بيزا
+countries.9b ينام
+countries.9c برج
+countries.11 الأطلسي
+countries.11b المتوسط
+countries.12 إيطاليا
+countries.12b حذاء
+countries.12c البيتزا
+countries.13 الكركديه
+countries.13b أحمر
+countries.14 الصخر
+countries.15 كنغر
+countries.15b أستراليا
+countries.16 الاستواء
+countries.16b الإكوادور
+countries.17 جواز
+countries.17b صورة
+countries.17c السفر
+countries.19 أوروبا
+countries.19b آسيا
+countries.20 لغات
+countries.20b أربع
+countries.20c الفرنسية
+business.1b شكرا
+business.2b الساعة
+business.3 رقم
+business.3b هاتفي
+business.3c بطاقتي
+business.4 فضلك
+business.6c الساعة
+business.8 وقت
+business.13 فاتورة
+business.13b اليوم
+business.15 موعد
+business.18 الأخرى
+business.18b الأسعار
+business.19 الكاميرا
+business.19b قطك
+business.19c نعم
+technology.2 رسالة
+technology.3 شاحن
+technology.3b البطارية
+technology.7c الحصان
+technology.9b الكهرباء
+money_shopping.1 بكم
+money_shopping.2 رخيص
+money_shopping.2b غال
+money_shopping.4 النقود
+money_shopping.4c عين
+money_shopping.8 بالإيصال
+money_shopping.9 ترد
+art_books.1c رسمها
+art_books.2b النوم
+art_books.4 الموناليزا
+art_books.4b لوحة
+art_books.6 المكتبة
+art_books.6b الكتب
+art_books.7 شهرزاد
+art_books.10 تنتهي
+holidays.1 سعيد
+holidays.1b ميلاد
+holidays.3 شموع
+holidays.3c سبع
+holidays.4 مفاجأة
+holidays.4b حفلة
+holidays.5 الحظ
+holidays.5b الأحمر
+holidays.5c السنة
+holidays.6 كعكا
+holidays.6b بالتمر
+holidays.8 الألعاب
+holidays.8b التاسعة
+holidays.8c الأطفال
+holidays.9 الحلوى
+holidays.9b الأطفال
+holidays.9c ورق
+sea.2b الرمل
+sea.4 الصدفة
+sea.4b أذنك
+sea.4c البحر
+sea.5 الحوت
+sea.5b سمكة
+sea.5c البحر
+sea.6 مالح
+sea.6c الأطفال
+sea.7c الشمس
+sea.8 القمر
+sea.8b المد

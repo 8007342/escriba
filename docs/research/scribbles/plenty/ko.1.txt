@@ -1,0 +1,82 @@
+# Korean 1. Written by an agent, NOT checked by a native speaker. The format: tool/scribbles/plenty.lua.
+@weather,body_health,nature pun 1 calm snow,eye
+겨울에 [하늘=sky=cielo=ciel]에서 내려요. 얼굴에도 <두 개=two=dos=deux> 있어요. 뭘까요? {눈=snow; eye=nieve; ojo=neige ; œil}!
+G It falls from the sky in winter. There are two in your face as well. What is it? Nun! | En invierno cae del cielo. También hay dos en la cara. ¿Qué es? ¡Nun! | En hiver, cela tombe du ciel. Il y en a aussi deux sur le visage. Qu'est-ce que c'est ? Nun !
+R 둘 다 반짝거려요. | Both of them sparkle. | Los dos brillan. | Les deux brillent.
+K 겨울 | winter | invierno | hiver
+K 얼굴 | face | cara | visage
+N
+!pun One word, two things: nun is snow and nun is also an eye. | Una palabra, dos cosas: nun es nieve y nun es también ojo. | Un mot, deux choses : nun, c'est la neige et aussi l'œil.
+~ 눈 [nun] | snow | nieve | neige
+~ 눈 [nun] | eye | ojo | œil
+
+@food,travel_places,home pun 1 calm tea,train
+[마시기=drinking=beber=boire]도 하고 <타기=riding=subir, montar=monter dedans>도 해요. 뭘까요? {차=tea; car=té; coche=thé ; voiture}!
+G You drink it and you also ride in it. What is it? Cha! | Se bebe y también se viaja en él. ¿Qué es? ¡Cha! | On le boit et on roule aussi dedans. Qu'est-ce que c'est ? Cha !
+R 하나는 아주 뜨거워요. | One of them is very hot. | Uno está muy caliente. | L'un est très chaud.
+N
+!pun Cha is tea, and cha is also a car. | Cha es té, y cha es también coche. | Cha, c'est le thé, et cha, c'est aussi la voiture.
+~ 차 [cha] | tea | té | thé
+~ 차 [cha] | car | coche | voiture
+
+@home,body_health,travel_places pun 2 calm bridge,table
+<강=river=río=rivière>에도 있고 [책상=desk=escritorio=bureau]에도 있고 나에게도 있어요. 뭘까요? {다리=bridge; leg=puente; pierna=pont ; jambe}!
+G A river has one, a desk has some, and so have I. What is it? Dari! | El río tiene uno, el escritorio tiene varias y yo también. ¿Qué es? ¡Dari! | La rivière en a un, le bureau en a, et moi aussi. Qu'est-ce que c'est ? Dari !
+R 내 것은 두 개예요. | I have two of them. | Yo tengo dos. | Moi, j'en ai deux.
+N
+!pun Dari is a bridge, and dari is also a leg, of a person or a desk. | Dari es un puente y también una pierna o una pata. | Dari, c'est un pont et aussi une jambe ou un pied de meuble.
+~ 다리 [dari] | bridge | puente | pont
+~ 다리 [dari] | leg | pierna, pata | jambe, pied
+
+@school_science,animals,nature pun 2 funny rabbit,paper
+[토끼=rabbit=conejo=lapin]는 먹고, 나는 <종이=paper=papel=papier>에 발라요. 뭘까요? {풀=grass; glue=hierba; pegamento=herbe ; colle}!
+G The rabbit eats it and I spread it on paper. What is it? Pul! | El conejo se la come y yo lo pongo en el papel. ¿Qué es? ¡Pul! | Le lapin le mange et moi, je l'étale sur le papier. Qu'est-ce que c'est ? Pul !
+R 바꾸면 큰일 나요. | Do not mix them up. | No hay que confundirlos. | Il ne faut pas les confondre.
+K 발라요 | spread | lo pongo, unto | étale
+N
+!pun Pul is grass, and pul is also glue. | Pul es hierba y pul es también pegamento. | Pul, c'est l'herbe, et pul, c'est aussi la colle.
+~ 풀 [pul] | grass | hierba | herbe
+~ 풀 [pul] | glue | pegamento | colle
+
+@feelings,food,people_family pun 3 warm apple,hug
+싸운 뒤에 [형=(older) brother=hermano mayor=grand frère]이 <과일=fruit=fruta=fruit>을 내밀었다. "이거, {사과=apple; apology=manzana; disculpa=pomme ; excuses}야." 둘 다 받았다.
+G After our fight my brother held out a fruit. "This is a sagwa." I accepted both. | Después de la pelea, mi hermano me tendió una fruta. «Esto es una sagwa». Acepté las dos cosas. | Après la dispute, mon frère m'a tendu un fruit. « C'est une sagwa. » J'ai accepté les deux.
+R 우리는 다시 웃었다. | We laughed again. | Volvimos a reír. | On a ri de nouveau.
+K 싸운 뒤에 | after we had fought | después de pelear | après la dispute
+K 받았다 | accepted | acepté | ai accepté
+N
+!pun Sagwa is an apple, and sagwa is also an apology. He gave both at once. | Sagwa es manzana y también disculpa. Le dio las dos a la vez. | Sagwa, c'est une pomme, et aussi des excuses. Il a donné les deux à la fois.
+~ 사과 [sagwa] | apple | manzana | pomme
+~ 사과 [sagwa] | apology | disculpa | excuses
+
+@food,people_family,countries pun 3 funny rice,people
+[밥=rice=arroz=riz]을 싸 먹는 바다 음식인데, 한국에서 가장 <많은=common, many=abundante=répandu> 성이기도 해요. 뭘까요? {김=dried seaweed; Kim=alga seca; Kim=algue séchée ; Kim}!
+G It comes from the sea, you wrap rice in it, and it is also the most common surname in Korea. What is it? Gim! | Viene del mar, con ella se envuelve el arroz, y es además el apellido más común de Corea. ¿Qué es? ¡Gim! | Cela vient de la mer, on y roule le riz, et c'est aussi le nom de famille le plus courant en Corée. Qu'est-ce que c'est ? Gim !
+R 우리 반에 여섯 명이 있어요. | There are six of them in my class. | En mi clase hay seis. | Il y en a six dans ma classe.
+K 바다 | sea | mar | mer
+K 성 | surname | apellido | nom de famille
+N
+!pun Gim is the dried seaweed around gimbap. The surname Kim is the same word in Korean letters. | Gim es el alga seca del gimbap. El apellido Kim se escribe igual en coreano. | Gim, c'est l'algue séchée du gimbap. Le nom Kim s'écrit pareil en coréen.
+~ 김 [gim] | dried seaweed | alga seca | algue séchée
+~ 김 [Gim] | the surname Kim | el apellido Kim | le nom de famille Kim
+
+@nature,food,time_calendar pun 2 calm moon,tree
+<어두울=dark=oscuro=noir> 때 오고, 가을에는 [구워=roast=asar=griller] 먹어요. 뭘까요? {밤=night; chestnut=noche; castaña=nuit ; châtaigne}!
+G It comes when it is dark, and in autumn you roast and eat it. What is it? Bam! | Viene cuando oscurece y en otoño se come asada. ¿Qué es? ¡Bam! | Elle vient quand il fait noir, et en automne on la mange grillée. Qu'est-ce que c'est ? Bam !
+R 하나는 가시 옷을 입어요. | One of them wears a coat of thorns. | Una lleva un abrigo de espinas. | L'une porte un manteau d'épines.
+K 가을 | autumn | otoño | automne
+N
+!pun Bam is the night, and bam is also a chestnut. | Bam es la noche y también una castaña. | Bam, c'est la nuit, et aussi une châtaigne.
+~ 밤 [bam] | night | noche | nuit
+~ 밤 [bam] | chestnut | castaña | châtaigne
+
+@sea,food,body_health pun 3 funny pear,boat
+바다에 <떠=float=flota=flotte> 있고, [나무=tree=árbol=arbre]에 달려 있고, 많이 먹으면 나와요. {배=boat; pear; belly=barco; pera; barriga=bateau ; poire ; ventre}!
+G One floats on the sea, one hangs on a tree, and one sticks out when you eat a lot. Bae! | Uno flota en el mar, otra cuelga del árbol y otra sale cuando comes mucho. ¡Bae! | L'un flotte sur la mer, l'autre pend à l'arbre, et le dernier sort quand on mange beaucoup. Bae !
+R 나는 셋 다 좋아해요. | I like all three. | Me gustan los tres. | J'aime les trois.
+K 바다 | sea | mar | mer
+N
+!pun Bae is a boat, a pear and the belly. | Bae es un barco, una pera y la barriga. | Bae, c'est un bateau, une poire et le ventre.
+~ 배 [bae] | boat | barco | bateau
+~ 배 [bae] | pear | pera | poire
+~ 배 [bae] | belly | barriga | ventre

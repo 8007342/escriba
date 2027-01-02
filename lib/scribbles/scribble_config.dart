@@ -27,8 +27,13 @@ abstract final class ScribbleConfig {
   /// Templates not shown again at once.
   static const recentTemplates = 5;
 
-  /// A learner's topics are filled up to this many sentences in a language.
-  static const enough = 30;
+  /// How long a sentence rests before it comes back with another word missing,
+  /// and before the same word is asked again: unanswered, or answered. Until
+  /// then the topic's neighbours fill in, and then every other topic.
+  static const apart = Duration(days: 3), restsOpen = Duration(days: 21), restsDone = Duration(days: 28);
+
+  /// What was shown less than this ago comes only when there is nothing else.
+  static const session = Duration(hours: 4);
 
   /// The chance of a word from which longer answers come as a rule (the Mix's
   /// own limit for more words, `PacingConfig.probeFirstChance`), and from
@@ -46,6 +51,10 @@ abstract final class ScribbleConfig {
   /// on a card (`r4-pace` D8).
   static const unmetLetter = 5.0, unmetWord = 8.0;
 
+  /// What a word already written on a card is worth to who writes the
+  /// alphabet: its next meeting is in a sentence (`r4-pace` D14).
+  static const fromCards = 1.5;
+
   /// Of letters all met a word may be this much longer.
   static const metLonger = 2;
 
@@ -56,7 +65,7 @@ abstract final class ScribbleConfig {
   /// Who writes these letters gets several words after this many read, and
   /// whole sentences after this many, whatever the estimate; at these shares
   /// of the most.
-  static const severalAfter = 5, sentencesAfter = 10, early = 0.5;
+  static const severalAfter = 3, sentencesAfter = 6, early = 0.5;
 
   /// The largest shares of several words and of whole sentences, and how much
   /// harder each word more makes it.

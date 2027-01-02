@@ -1,0 +1,450 @@
+# Made by tool/scribbles/plenty.lua from ../plenty: change it there.
+@actions.101
+= walks | camina | marche
+@actions.102
+= you swim | nadas | tu nages
+@actions.103
+= push | empuje | poussez
+@actions.104
+= I turn | paso | je tourne
+@actions.105
+= I hear | oigo | j'entends
+@actions.106
+= waiting | la espera | l'attente
+@actions.107
+= dance | baila | danse
+@actions.108
+= bite | muerde | mords
+@actions.109
+= I smile | sonrío | je souris
+@actions.110
+= whisper | susurra | chuchote
+@actions.111
+= I am yawning | bostezo | je bâille
+@actions.112
+= a step | paso | pas
+@actions.113
+= threads | hilos | fils
+@art_books.101
+= I draw | dibujo | je dessine
+@art_books.102 no
+= rent | alquiler | loyer
+!pun The word بيت means a house, and also a line of a poem. So a poet owns a great many of them. | La palabra بيت significa casa, y también verso de un poema. Por eso un poeta tiene muchísimos. | Le mot بيت veut dire maison, et aussi vers d'un poème. Un poète en possède donc énormément.
+~ بيت [bayt] | house; line of a poem | casa; verso | maison ; vers
+@art_books.103
+= the end | el final | la fin
+@art_books.104
+= I painted it | lo pinté | je l'ai peint
+@art_books.105
+= the book | el libro | le livre
+@art_books.106
+= the snow | la nieve | la neige
+@art_books.107
+= autumn | el otoño | l'automne
+@astronomy.101
+= walks | camina | marche
+@astronomy.102
+= planets | planetas | planètes
+@astronomy.103
+= Aldebaran, "the follower" | Aldebarán, «el que sigue» | Aldébaran, « le suiveur »
+@astronomy.104
+= delicious | delicioso | délicieux
+@astronomy.105
+= the night | la noche | la nuit
+@astronomy.106
+= month | mes | mois
+@astronomy.107
+= the view | la vista | la vue
+@astronomy.108
+= the neighbourhood | el barrio | le quartier
+@astronomy.109
+= the past | el pasado | le passé
+@astronomy.110
+= a planet | un planeta | une planète
+@biology.101
+= the chick | el pollito | le poussin
+@biology.102
+= your bones | tus huesos | tes os
+@biology.103
+= the frog | la rana | la grenouille
+@biology.104
+= the strawberry | la fresa | la fraise
+@biology.105 no
+= a brother | un hermano | un frère
+!pun The word خال means my mother's brother, and also a mole on the skin. | La palabra خال significa el hermano de la madre, y también un lunar en la piel. | Le mot خال veut dire le frère de la mère, et aussi un grain de beauté.
+~ خال [khāl] | mother's brother; mole | tío materno; lunar | oncle maternel ; grain de beauté
+@biology.106
+= the microscope | el microscopio | le microscope
+@biology.107
+= the trees | los árboles | les arbres
+@biology.108
+= my heart | mi corazón | mon cœur
+@biology.109
+= shoe | zapato | chaussure
+@biology.110
+= my nose | mi nariz | mon nez
+@biology.111
+= the water | el agua | l'eau
+@biology.112
+= the green | el verde | le vert
+@crochet_knitting.101
+= the sheep | la oveja | le mouton
+@crochet_knitting.102
+= knits | teje | tricote
+@crochet_knitting.103
+= a jumper | un suéter | un pull
+@crochet_knitting.104
+= a hat | un gorro | un bonnet
+@crochet_knitting.105
+= mistake | error | erreur
+@crochet_knitting.106
+= the sofa | el sofá | le canapé
+@crochet_knitting.107
+= the meeting | la reunión | la réunion
+@crochet_knitting.108
+= learns | aprende | apprend
+@crochet_knitting.109
+= the sock | el calcetín | la chaussette
+@crochet_knitting.110
+= crochet | el ganchillo | le crochet
+@crochet_knitting.111
+= a hat | un gorro | un bonnet
+@crochet_knitting.112
+= button, key | botón, tecla | bouton, touche
+!pun زر is a button on a shirt and a key on a keyboard. | زر es el botón de una camisa y también la tecla de un ordenador. | زر est le bouton d'une chemise, et aussi la touche d'un clavier.
+~ زر [zirr] | button; key | botón; tecla | bouton ; touche
+@crochet_knitting.113
+= the two needles | las dos agujas | les deux aiguilles
+@feelings.101
+= hungry | hambriento | affamé
+@feelings.102
+= you love me | me quieres | tu m'aimes
+@feelings.103
+= I hug you | te abrazo | je te serre dans mes bras
+@feelings.104
+= two friends | dos amigas | deux amies
+@feelings.105
+= courage | el valor | le courage
+@feelings.106
+= and a kiss | y un beso | et un baiser
+@feelings.107
+= cloud | nube | nuage
+@feelings.108 no
+= your heart | tu corazón | ton cœur
+!pun قلب, the heart, and يتقلب, to turn this way and that, share their letters. An old Arabic saying takes the one from the other. | قلب, el corazón, y يتقلب, dar vueltas, comparten letras. Un viejo dicho árabe explica uno con el otro. | قلب, le cœur, et يتقلب, se retourner sans cesse, ont les mêmes lettres. Un vieux dicton arabe explique l'un par l'autre.
+~ قلب [qalb] | heart | corazón | cœur
+~ يتقلب [yataqallab] | it keeps turning | da vueltas | il se retourne sans cesse
+@feelings.109
+= a ticket | una entrada | un billet
+@feelings.110
+= your resignation | tu dimisión | ta démission
+@feelings.111
+= asleep | dormido | endormi
+@holidays.101
+= today | hoy | aujourd'hui
+@holidays.102
+= the box | la caja | la boîte
+@holidays.103
+= the year | el año | l'année
+@holidays.104
+= your shirt | tu camisa | ta chemise
+@holidays.105
+= the guests | los invitados | les invités
+@holidays.106
+= the price | el precio | le prix
+@holidays.107
+= powder | polvo | poudre
+@holidays.108
+= dear | queridos | chers
+@holidays.109
+= the holidays | las vacaciones | les vacances
+@holidays.110
+= the stars | las estrellas | les étoiles
+@holidays.111
+= juice | zumo | jus
+@holidays.112
+= small | pequeño | petit
+@music.101
+= I dance | bailo | je danse
+@music.102
+= the trumpet | la trompeta | la trompette
+@music.103
+= the tree | el árbol | l'arbre
+@music.104
+= voice | voz | voix
+@music.105
+= low | grave | grave
+@music.106
+= the lute | el laúd | le luth
+@music.107
+= your turn, your part | tu turno, tu papel | ton tour, ton rôle
+!pun دور is a turn, when it is your go, and also a part that an actor plays. | دور es un turno, cuando te toca, y también el papel de un actor. | دور est un tour, quand c'est à toi, et aussi le rôle d'un acteur.
+~ دور [dawr] | turn; part in a play | turno; papel | tour ; rôle
+@music.108
+= the violin | el violín | le violon
+@music.109
+= the choir | el coro | la chorale
+@music.110
+= someone | alguien | quelqu'un
+@music.111
+= the water | agua | de l'eau
+@music.112
+= the beauty | la belleza | la beauté
+@music.113
+= the words | las palabras | les mots
+@physics.101
+= the night | la noche | la nuit
+@physics.102
+= the butter | la mantequilla | le beurre
+@physics.103
+= the boat | el barco | le bateau
+@physics.104
+= the light | la luz | la lumière
+@physics.105
+= high | alto | haut
+@physics.106
+= cold | fría | froide
+@physics.107
+= was drawn | se sintió atraído | est attiré
+!joke الجذب is the pull of the Earth, and also the pull of anything you cannot resist. | الجذب es la atracción de la Tierra, y también la de cualquier cosa irresistible. | الجذب est l'attraction de la Terre, et aussi celle de tout ce qui est irrésistible.
+~ الجذب [al-jadhb] | the pull | la atracción | l'attraction
+@physics.108
+= time | el tiempo | le temps
+@physics.109
+= the pond | el estanque | l'étang
+@physics.110
+= bow, arch | arco | arc
+@sports.101
+= the ball | la pelota | au ballon
+@sports.102
+= little, shallow | poco | peu profonde
+@sports.103
+= the pitch | el campo | le terrain
+@sports.104
+= the shoes | los zapatos | les chaussures
+@sports.105
+= last | el último | le dernier
+@sports.106
+= racing camels | camellos de carreras | dromadaires de course
+@sports.107
+= the ball | la pelota | la balle
+@sports.108
+= the sea | el mar | la mer
+@sports.109
+= a coat | un abrigo | un manteau
+@technology.101
+= round | redondo | rond
+@technology.102
+= the telephone | el teléfono | le téléphone
+@technology.103
+= the mouse | el ratón | la souris
+!pun As in English, الفأرة is the animal and also the mouse of a computer. | Como en español, الفأرة es el animal y también el ratón del ordenador. | Comme en français, الفأرة est l'animal et aussi la souris de l'ordinateur.
+~ الفأرة [al-faʾra] | the mouse | el ratón | la souris
+@technology.104
+= a scholar | un sabio | un savant
+@technology.105
+= my phone | mi teléfono | mon téléphone
+!joke الكتب, the books, and الكبة, kibbeh (balls of bulgur and meat), look alike, and phones mix them up. | الكتب, los libros, y الكبة, el kibbe (bolas de trigo y carne), se parecen, y el teléfono las confunde. | الكتب, les livres, et الكبة, la kebbé (boulettes de boulgour et de viande), se ressemblent, et le téléphone les confond.
+~ الكتب [al-kutub] | the books | los libros | les livres
+~ الكبة [al-kubba] | the kibbeh | el kibbe | la kebbé
+@technology.106
+= anyone | nadie | personne
+@technology.107
+= the stars | las estrellas | les étoiles
+@technology.108
+= and the one | y el uno | et le un
+@technology.109
+= out of order | averiada | en panne
+@technology.110
+= left | a la izquierda | à gauche
+@numbers_math.101
+= two pieces | dos trozos | deux parts
+@numbers_math.102
+= India | la India | l'Inde
+@numbers_math.103
+= the sum | la suma | la somme
+@numbers_math.104
+= I count them | los cuento | je les compte
+@numbers_math.105
+= two, the second | las doce | midi
+!usage The hands of a clock are called عقارب in Arabic: scorpions. | En árabe las agujas del reloj se llaman عقارب: escorpiones. | En arabe, les aiguilles d'une horloge s'appellent عقارب : des scorpions.
+~ عقرب [ʿaqrab] | scorpion; hand of a clock | escorpión; aguja del reloj | scorpion ; aiguille d'horloge
+@numbers_math.106
+= three | tres | trois
+@numbers_math.107
+= ten | diez | dix
+@numbers_math.108
+= a rooster | un gallo | un coq
+@world.101
+= your neighbour | tu vecino | ton voisin
+@world.102
+= a tree | un árbol | un arbre
+@world.103
+= the smile | la sonrisa | le sourire
+@world.104
+= bread | pan | pain
+@world.105
+= his teeth | los dientes | ses dents
+@world.106
+= pole | polo | pôle
+@world.107
+= polar | polar | polaire
+@world.108
+= the world | el mundo | le monde
+@world.109
+= the work | el trabajo | le travail
+@world.110
+= the world | el mundo | le monde
+@world.111
+= the sand | la arena | le sable
+@world.112
+= a picture | una foto | une photo
+@weather.101
+= the umbrella | el paraguas | le parapluie
+@weather.102
+= the cat | la gata | le chat
+@weather.103
+= the ice cream | el helado | la glace
+@weather.104
+= the sea | el mar | la mer
+@weather.105
+= the window | la ventana | la fenêtre
+@weather.106
+= snow | la nieve | la neige
+@weather.107
+= a cloud | una nube | un nuage
+@weather.108
+= letters | cartas | des lettres
+@weather.109
+= winter | el invierno | l'hiver
+@weather.110
+= the wind | el viento | le vent
+@chemistry.101
+= soap | jabón | savon
+@chemistry.102
+= we eat it | nos la comemos | on la mange
+@chemistry.103
+= the smell | el olor | l'odeur
+@chemistry.104
+= the salt | la sal | le sel
+@chemistry.105
+= my grandmother | mi abuela | ma grand-mère
+@chemistry.106
+= a dye | un tinte | une teinture
+@chemistry.107
+= your tongue | tu lengua | ta langue
+@chemistry.108 no
+= gold; it went | oro; se fue | de l'or ; il est parti
+!pun ذهب is gold, and it is also "he went, it is gone". Without vowel signs both are written the same. | ذهب es oro, y también «se fue». Sin las vocales, las dos palabras se escriben igual. | ذهب, c'est l'or, et aussi « il est parti ». Sans les voyelles, les deux s'écrivent pareil.
+~ ذهب [dhahab] | gold | oro | or
+~ ذهب [dhahaba] | he went | se fue | il est parti
+@chemistry.109
+= the pond, the puddle | el charco | la flaque
+@work.101
+= the bread | el pan | le pain
+@work.102
+= my boss | mi jefe | mon chef
+@work.103
+= you grow up | seas mayor | tu seras grand
+@work.104
+= the office | la oficina | le bureau
+@work.105
+= his tools | sus herramientas | ses outils
+@work.106 no
+= your age; your tooth | tu edad; tu diente | ton âge ; ta dent
+!pun سن means age, and also a tooth. The doctor asked for the age, he counted his teeth. | سن significa edad, y también diente. El médico preguntó la edad, y él contó sus dientes. | سن veut dire âge, et aussi dent. Le médecin demandait l'âge, il a compté ses dents.
+~ سن [sinn] | age; tooth | edad; diente | âge ; dent
+@work.107
+= lamp | lámpara | lampe
+!usage تصبحين على خير means good night: "may you wake to something good". This is said to a woman; to a man it is تصبح على خير. | تصبحين على خير es «buenas noches»: «que amanezcas con bien». Así se dice a una mujer; a un hombre, تصبح على خير. | تصبحين على خير veut dire bonne nuit : « que tu te réveilles avec du bien ». On le dit à une femme ; à un homme, تصبح على خير.
+@work.108
+= politics | la política | la politique
+@gardening.101
+= waters | riega | arrose
+@gardening.102
+= the carrot | la zanahoria | la carotte
+@gardening.103
+= today | hoy | aujourd'hui
+@gardening.104
+= a plant | la planta | la plante
+@gardening.105
+= worm | lombriz | ver
+@gardening.106
+= the date palm | la palmera | le palmier-dattier
+@gardening.107
+= olive | de olivo | d'olivier
+@gardening.108
+= seeds | semillas | graines
+@gardening.109 no
+= spring; eye | manantial; ojo | source ; œil
+!pun عين is an eye, and also a spring where water comes out of the ground. | عين es un ojo, y también un manantial. | عين est un œil, et aussi une source.
+~ عين [ʿayn] | eye; spring | ojo; manantial | œil ; source
+@cooking.101
+= water | agua | eau
+@cooking.102
+= the plates | los platos | les assiettes
+@cooking.103
+= the flour | la harina | la farine
+@cooking.104
+= fish | pescado | poisson
+@cooking.105
+= hot | caliente | chaud
+@cooking.106
+= the glass | el cristal | la vitre
+@colors_shapes.101
+= the donkey | el burro; la cebra | l'âne ; le zèbre
+!usage In Arabic the zebra is the "wild donkey", الحمار الوحشي. | En árabe la cebra es el «burro salvaje», الحمار الوحشي. | En arabe, le zèbre est « l'âne sauvage », الحمار الوحشي.
+~ الوحشي [al-waḥshī] | wild | salvaje | sauvage
+@colors_shapes.102
+= black | negro | noir
+@colors_shapes.103
+= rings | anillos | anneaux
+@colors_shapes.104
+= pink | de color de rosa | en rose
+@money_shopping.101
+= for three | a tres | à trois
+@money_shopping.102
+= the milk | la leche | le lait
+@money_shopping.103
+= happiness | la felicidad | le bonheur
+@money_shopping.104
+= saving money | el ahorro | les économies
+@money_shopping.105
+= with the tea | con el té | par le thé
+@business.101
+= the bill | la cuenta | l'addition
+@business.102
+= our appointment | nuestra cita | notre rendez-vous
+@business.103
+= the rope | la cuerda | la corde
+@body_health.101
+= honey | miel | du miel
+@body_health.102
+= ten, the tenth | las diez | dix heures
+@body_health.103
+= shoe, boots | zapato, botas | chaussure, bottes
+@clothing.101
+= a shirt | camisa | une chemise
+@sea.101
+= dead | muerto | mort
+@sea.102
+= the waves | las olas | les vagues
+@sea.103
+= the octopus | el pulpo | la pieuvre
+@sea.104 no
+= camels | camellos | chameaux
+!pun الجمال without vowel signs can be read al-jamāl, beauty, or al-jimāl, the camels. | الجمال, sin las vocales, puede leerse al-jamāl, la belleza, o al-jimāl, los camellos. | الجمال, sans les voyelles, peut se lire al-jamāl, la beauté, ou al-jimāl, les chameaux.
+~ الجمال [al-jamāl] | beauty | la belleza | la beauté
+~ الجمال [al-jimāl] | the camels | los camellos | les chameaux
+@sea.105
+= the summer | el verano | l'été
+@art_books.108
+= the names | los nombres | les noms
+@world.113
+= baker | panadero | boulanger
+@school_science.101
+= your homework | tus deberes | tes devoirs
+@clothing.102
+= one | uno | un
+@clothing.103
+= a ghost | un fantasma | un fantôme

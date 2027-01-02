@@ -199,3 +199,22 @@ The Mac session works on progress sharing and owns `lib/sync/`, and for now
 `lib/app/services.dart`, `bootstrap.dart` and the Settings page's sharing
 switch. `practice_controller.dart` and `session_planner.dart`: small changes.
 Nothing goes to `integration` until the owner has merged 1.3.0.
+
+## Where it stands (2027-01-02, morning)
+
+Merged, full suite passed, pushed (6cb8336): ink, menus with the pace tab, first
+launch, capitals, words first (first round), Scribbles help, translations of the
+words, Arabic marks, accepted alternates.
+Merged into work/notebook-flow after that, full suite still to run: plenty (6805447).
+
+Still on their own branches:
+- r4-page: the new Scribbles page, built; has to take in 6cb8336 and plenty.
+- r4-open-answers 427c6e1: lists for the new sentences; merge plenty's final
+  commit, check the lists again (es.sea.1 still says "conchas"), then he and ja.
+- r4-translations f0d6f7c: rude regional words out; its suite is still to run; conflicts
+  with plenty in the sentence and help files: rebuild with build.lua, help.lua.
+- r4-pace 0d5e9a4: second round, faster words; not reported yet.
+- r4-hangul: wrong look-alike letters in Korean; then Hebrew points.
+- r4-feedback-build: openspec/changes/r4-feedback, requests 40-44 and 75.
+Not started: Whimsicalness (57, 58), after the page. Then version 1.4.0+9, both
+Flutter versions, web build, integration, the owner's pull request, the Mac.

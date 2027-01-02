@@ -508,7 +508,7 @@ prends < prendre
 Trois | three | tres
 Attention | careful | cuidado
 = how many | cuántas
-!joke One is left on the table, but the question is how many you have. You took two. | En la mesa queda una, pero se pregunta cuántas tienes tú. Cogiste dos.
+!joke One is left on the table, but the question is how many you have. You took two. | En la mesa queda una, pero se pregunta cuántas tienes tú. Tomaste dos.
 @numbers_math.6
 Multiplie < multiplier
 n’importe quel | any | cualquier
@@ -1223,7 +1223,7 @@ dimanche | Sunday | domingo
 sel | salt | sal
 dit | says | dice
 secret | secret | secreto
-!joke A pinch is as much as you hold between two fingers. A big hand holds more, so how much is it? | Una pizca es lo que se coge entre dos dedos. Una mano grande coge más: ¿cuánto es entonces?
+!joke A pinch is as much as you hold between two fingers. A big hand holds more, so how much is it? | Una pizca es lo que cabe entre dos dedos. En una mano grande cabe más: ¿cuánto es entonces?
 @cooking.7
 remplit < remplir
 dore | turn golden | me doro
@@ -1811,8 +1811,8 @@ deux | two | dos
 Europe | Europe | Europa
 = Asia | Asia
 @countries.17
-parfois | sometimes | a veces
-voit | can see | ve
+pays | country | país
+autre | other | otro
 couloir | corridor | pasillo
 = narrow | estrecho
 @countries.18
@@ -1972,7 +1972,7 @@ mange | eat | como
 cours < courir
 clique < cliquer
 bureau | desk | escritorio
-bête | animal | bicho
+bête | animal | animalito
 @technology.4
 Mots de passe < mot de passe
 éviter | to avoid | evitar
@@ -2043,12 +2043,12 @@ dos | back | espalda
 garde < garder
 = piggy bank | hucha
 @money_shopping.5
-fêlé | cracked | rajado
+fêlé | cracked | agrietado
 Dix | ten | diez
-fêlure | crack | raja
+fêlure | crack | grieta
 deux | two | dos
 = old, antique | antigua
-!joke Old things are worth more. So he asks eight euros for the crack. | Lo antiguo vale más. Así que pide ocho euros por la raja.
+!joke Old things are worth more. So he asks eight euros for the crack. | Lo antiguo vale más. Así que pide ocho euros por la grieta.
 @money_shopping.6
 caisse | till | caja
 petit | small | pequeño
@@ -2187,7 +2187,7 @@ janvier | January | enero
 danse < danser
 rues | streets | calles
 porté < porter
-dix | ten | diez
+équipe | team | equipo
 = dragon | dragón
 @holidays.8
 =c years | años

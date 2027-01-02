@@ -1,0 +1,24 @@
+# Korean 5. Written by an agent, NOT checked by a native speaker.
+@cooking,crochet_knitting,home saying 3 funny yarn,pot
+국은 {냄비=pot=olla=casserole}에서, 목도리는 [바늘=needle=aguja=aiguille]에서 나온다. 둘 다 서두르면 <구멍=hole=agujero=trou>이 난다.
+G Soup comes from the pot, a scarf from the needle. Hurry either of them and you get a hole. | La sopa sale de la olla y la bufanda, de la aguja. Si te apuras, a las dos les sale un agujero. | La soupe sort de la casserole, l'écharpe de l'aiguille. Si on se presse, les deux ont un trou.
+R 나는 둘 다 해 봤다. | I have done both. | Ya me pasó con las dos. | J'ai déjà réussi les deux.
+K 목도리 | scarf | bufanda | écharpe
+
+@cooking,business,world sign 1 warm restaurant,table
+어서 오세요! 오늘의 메뉴: {국수=noodles=fideos=nouilles}. 내일의 메뉴: 같은 것. [주인=the owner=el dueño=le patron]은 그것만 <잘해요=does well=hace bien=fait bien>.
+G Welcome! Today's menu: noodles. Tomorrow's menu: the same. The owner is good only at that. | ¡Bienvenidos! Menú de hoy: fideos. Menú de mañana: lo mismo. Al dueño solo le sale bien eso. | Bienvenue ! Menu du jour : nouilles. Menu de demain : pareil. Le patron ne sait bien faire que ça.
+R 정말 맛있어요. | They are really good. | Están riquísimos. | Elles sont vraiment bonnes.
+K 내일 | tomorrow | mañana | demain
+
+@crochet_knitting,world,animals dialogue 2 funny octopus,yarn
+"뜨개질을 제일 [빨리=fast=rápido=vite] 하는 동물은?" "{문어=octopus=pulpo=pieuvre}! 팔이 <여덟=eight=ocho=huit> 개니까." "장갑을 뜨면 아주 오래 걸릴걸."
+G "Which animal knits fastest?" "The octopus! It has eight arms." "But its gloves take ages." | «¿Qué animal teje más rápido?». «¡El pulpo! Tiene ocho brazos». «Pero sus guantes llevan muchísimo tiempo». | « Quel animal tricote le plus vite ? » « La pieuvre ! Elle a huit bras. » « Mais ses gants prennent un temps fou. »
+R 겨울은 벌써 끝났다. | The winter is already over. | El invierno ya se acabó. | L'hiver est déjà fini.
+K 장갑 | gloves | guantes | gants
+
+@crochet_knitting,cooking,feelings diary 3 warm yarn,tea
+저녁 내내 {담요=blanket=manta=couverture}를 떴다. [차=tea=té=thé]는 식었고, 고양이는 벌써 그 위에서 <자고=sleeping=durmiendo=en train de dormir> 있다.
+G I knitted the blanket all evening. The tea has gone cold and the cat is already sleeping on it. | Tejí la manta toda la noche. El té se enfrió y el gato ya duerme encima. | J'ai tricoté la couverture toute la soirée. Le thé a refroidi et le chat dort déjà dessus.
+R 누구를 위한 것인지 이제 안다. | Now I know who it is for. | Ya sé para quién es. | Je sais maintenant pour qui elle est.
+K 저녁 | evening | tarde-noche | soir

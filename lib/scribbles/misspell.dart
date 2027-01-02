@@ -155,6 +155,14 @@ const Map<String, List<_Slip>> _slips = {
     (r'入', '人'),
     (r'人', '入'),
     (r'目', '日'),
+    // A tail too short (新い), a letter that looks like another, the marks of
+    // a voiced one forgotten.
+    (r'(?<=[一-龥])しい', 'い'),
+    (r'れ', 'ね'),
+    (r'(?<=.)ど', 'と'),
+    (r'(?<=.)だ', 'た'),
+    (r'(?<=.)ぶ', 'ふ'),
+    (r'(?<=.)び', 'ひ'),
   ],
 };
 
