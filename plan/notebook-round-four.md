@@ -141,8 +141,17 @@ sometimes, even when the guide is traced with great care.
 
 74. A menu tab of its own, "pace", with a cute rabbit: checking, going on, waits.
 
-Offered, not yet answered: a button "but I wrote it right!" that saves a refused
-word on the device, to be sent only by the learner's own choice.
+75. "But I wrote it right!": a button on a refusal that saves the refused word on
+    the device. Only the learner can send it, by their own choice.
+76. Transliteration can be switched on or off, and while it is on it slowly
+    appears less over words the learner knows well.
+77. Approved on 2027-01-02: the tone of the new Scribbles, so Arabic, French,
+    Hebrew and Japanese follow in it (Arabic first); alternates from lists, with
+    a model only ever as a friendly second opinion; a trial of mmBERT-small
+    (143 MB, MIT) on our computer with the same test set; letting go of a letter
+    after ten refusals and offering to write over the model at the fifth;
+    Whimsicalness under "topics"; the axolotl suggesting settings, and coming
+    back after "erase everything".
 
 A first try (qwen2.5:14b in the forge, http://inference:11434): 4 of 4 English and
 Spanish translations judged right, with the false friends; of 4 replaceable words
