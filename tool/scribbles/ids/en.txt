@@ -567,3 +567,8 @@ en.weather.102
 en.nature.101
 en.travel_places.101
 en.home.101
+en.body_health.8
+en.animals.3
+en.numbers_math.8
+en.crochet_knitting.6
+en.physics.6

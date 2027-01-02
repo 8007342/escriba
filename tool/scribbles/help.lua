@@ -108,12 +108,12 @@ local function stands(l, s, w, gapFrom, gapTo, nth)
   end
   local t, x = tokens(s), txt.words(w)
   if #x == 0 then return nil end
-  for loose = 0, 1 do
+  for loose = 0, l.agglutinates and 2 or 1 do -- 2: a Korean word with any ending, as 물 in 물은
     for i = 1, #t - #x + 1 do
       local all = true
       for j = 1, #x do
         local a, b = t[i + j - 1].w, x[j]
-        all = all and (a == b or loose == 1 and (j == 1 and prefixed(l, a, b) or j == #x and ended(l, a, b)))
+        all = all and (a == b or loose == 1 and (j == 1 and prefixed(l, a, b) or j == #x and ended(l, a, b)) or loose == 2 and j == #x and a:sub(1, #b) == b)
       end
       if all and free(t[i].from, t[i + #x - 1].to) then
         nth = nth - 1
@@ -313,7 +313,7 @@ local function one(l)
       local there, _, _, x, y = txt.gap(l, { text = text, answer = s.answer }, g)
       if there then
         local place
-        for i, k in ipairs(keys) do if not k.head and k.from == x and k.to == y then place = i end end
+        for i, k in ipairs(keys) do if not k.head and k.from == x and (k.to == y or l.agglutinates and k.to > y) then place = i end end
         local means = b.gaps[g.id] or not place and taught[lang] and taught[lang][table.concat(txt.words(g.answer), ' ')] or nil
         if place and b.gaps[g.id] then wrong(b.where, "'" .. g.answer .. "' is a key word already: no =" .. g.id) end
         if not place and not means and not draft then wrong(s.id, "no meaning for the gap " .. g.id .. " '" .. g.answer .. "'") end

@@ -117,7 +117,7 @@ void main() {
         for (var y = at.dy.round() - 6; y <= at.dy.round() + 6; y++)
           raw.sublist((y * 1080 + at.dx.round()) * 4, (y * 1080 + at.dx.round()) * 4 + 3),
       ];
-      expect(near, contains(rose));
+      expect(near, contains(equals(rose)));
 
       // It says nothing but pixels: no text, time or Exif.
       expect(chunks(png).toSet().difference({'IHDR', 'IDAT', 'IEND', 'sRGB', 'sBIT', 'iCCP', 'cICP', 'gAMA', 'cHRM'}), isEmpty);

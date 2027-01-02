@@ -15,6 +15,7 @@ Hi | hola | salut
 ~ hungry | wanting food | con hambre | qui a faim
 ~ I'm | I am | soy, estoy; aquí: tengo | je suis ; ici : j'ai
 @people_family.4
+=c de papá | de papa
 not | no | pas
 = hermano | frère
 @people_family.5
@@ -30,6 +31,7 @@ Shhh | chis, silencio | chut
 = dormido | endormi
 !joke A threat in a friendly form: if you wake the baby, you have to sing him to sleep again. | Una amenaza amable: si despiertas al bebé, tienes que volver a dormirlo cantando. | Une menace gentille : si tu réveilles le bébé, à toi de le rendormir en chantant.
 @people_family.7
+=b grande | grand
 too big | demasiado grande | trop grand
 three | tres | trois
 = quedar bien (de talla) | aller (à la bonne taille)
@@ -74,6 +76,7 @@ Now | ahora | maintenant
 = migas | miettes
 !joke Crumbs on both noses: the dog got a cookie too, so that it would tell nobody. | Migas en las dos narices: el perro también recibió galleta, para que no contara nada. | Des miettes sur les deux nez : le chien a eu un cookie aussi, pour qu'il ne dise rien.
 @food.6
+=c ver | voir
 but | pero | mais
 cannot see | no puedo ver | je ne vois pas
 or | o | ou
@@ -107,6 +110,7 @@ about | sobre | sur
 ~ spread butter | to put it on bread | untar mantequilla | tartiner du beurre
 ~ spread a joke | to tell it to everybody | difundir un chiste | répandre une blague
 @food.13
+=c sándwich | sandwich
 Anything | algo | quelque chose
 with | con | avec
 Just | solo | juste
@@ -260,6 +264,7 @@ picked | corté | j'ai cueilli
 for | para | pour
 Mum | mamá | maman
 @nature.3 no
+=b piernas | jambes
 all day | todo el día | toute la journée
 but | pero | mais
 never | nunca | jamais
@@ -300,6 +305,7 @@ a lot of | muchas | beaucoup de
 = musgo | mousse
 !idiom Said of someone who never stays in one place: they own little. The end is ours, as a joke: they see a lot. | Se dice de quien nunca se queda en un lugar: tiene poco. El final es nuestro, en broma: ve mucho mundo. | Se dit de quelqu'un qui ne reste jamais en place : il possède peu. La fin est de nous, pour rire : il voit du pays.
 @nature.9
+=c ojos | yeux
 without | sin | sans
 fly | vuelo | je vole
 meet | encuentro | je rencontre
@@ -316,6 +322,7 @@ my | mi | mon, ma
 eat | como | je mange
 give | doy | je donne
 @animals.4
+=c prisa | pressé
 house | casa | maison
 never | nunca | jamais
 in a hurry | con prisa | pressé
@@ -713,6 +720,7 @@ singing < to sing
 stop | dejen de | arrêtez de
 !idiom "In the same boat" means in the same difficult situation. Here they also seem to sit in a real boat. | «In the same boat» significa en la misma situación difícil. Aquí parece que además están en un barco de verdad. | « In the same boat » veut dire dans la même situation difficile. Ici, ils semblent aussi être dans un vrai bateau.
 @work.1
+=b entrar (come in) | entrer (come in)
 you | tú, usted | tu, vous
 On the door | en la puerta | sur la porte
 = tocar, llamar | frapper
@@ -826,6 +834,7 @@ But | pero | mais
 comes close | casi lo es | en est proche
 !idiom "There is no such thing as a silly question": always dare to ask. The example in brackets is a joke. | «There is no such thing as a silly question»: atrévete siempre a preguntar. El ejemplo entre paréntesis es una broma. | « There is no such thing as a silly question » : ose toujours demander. L'exemple entre parenthèses est une blague.
 @school_science.9
+=b recordar | me rappeler
 learned < to learn
 > poem | poema | poème
 only | solo | seulement
@@ -876,6 +885,7 @@ new | nuevo | nouveau
 ~ in need | in trouble, needing help | en apuros | dans le besoin
 ~ indeed | really | de verdad | vraiment
 @feelings.7
+=c sándwiches | sandwichs
 had | tenía, tuve | j'avais, j'ai eu
 there | allí | là
 too | también | aussi
@@ -937,6 +947,7 @@ have | tienes | tu as
 = zapatos | chaussures
 !idiom "Put yourself in my shoes" means: imagine that you were me. The joke takes the shoes for real. | «Put yourself in my shoes» significa «ponte en mi lugar». La broma habla de zapatos de verdad. | « Put yourself in my shoes » veut dire « mets-toi à ma place ». La blague parle de vraies chaussures.
 @clothing.8
+=b tiempo | temps
 !idiom Mend a small hole now and you will not have to mend a big one later: solve problems early. | Arregla pronto lo pequeño y no tendrás que arreglar lo grande. | Répare vite un petit problème et tu n'en auras pas un grand.
 ~ nine | here: nine stitches | aquí: nueve puntadas | ici : neuf points
 @clothing.9
@@ -971,6 +982,7 @@ its | su, sus | son, sa
 ~ thunder | the loud noise in a storm | trueno | tonnerre
 ~ underwear | clothes under your other clothes | ropa interior | sous-vêtements
 @weather.4
+=c puertas | portes
 never | nunca | jamais
 what I do | lo que hago | ce que je fais
 slam | doy portazos con | je claque
@@ -1043,6 +1055,7 @@ than | que | que
 = palabras | mots, paroles
 !idiom What people do tells more than what they say. | Lo que uno hace dice más que lo que promete. | Ce que l'on fait en dit plus que ce que l'on dit.
 @actions.7
+=b libros | livres
 library books | libros de la biblioteca | livres de la bibliothèque
 or | o | ou
 look | mirar | regarder
@@ -1076,6 +1089,7 @@ No | no hay | pas de
 the | las, los | les
 = plantas | plantes
 @gardening.2
+=b descanso | repos
 Do not | no | ne... pas
 It is having a rest | está descansando | elle se repose
 on | sobre | sur
@@ -1166,6 +1180,7 @@ cross | cruzas | tu croises
 ~ jumper | a pullover | suéter | pull
 ~ jumper | one who jumps | saltador | sauteur
 @crochet_knitting.7
+=b metros | mètres
 Knitting | tejer, hacer punto | tricoter
 shouting < to shout
 now | ya, ahora | maintenant
@@ -1200,6 +1215,7 @@ it | lo, la | le, la
 Pancakes | tortitas, panqueques | crêpes
 = mezcla | mélange
 @cooking.2
+=b esperar | attendre
 Turn on | enciende | allume
 Chocolate | de chocolate | au chocolat
 Try | intenta | essaie
@@ -1267,6 +1283,8 @@ single | sola, ni una | seule
 say | dicen | disent
 My | mi, mis | mon, mes
 @music.3
+=c si | si
+=b sol | sol
 Sing < to sing
 @music.4 no
 makes | hace | fait
@@ -1315,6 +1333,7 @@ into | dentro de, en | dans
 roll | ruedo | je roule
 me | me, a mí | me, moi
 @sports.2
+=b manos | mains
 players | jugadores | joueurs
 no hands | sin manos | sans les mains
 please | por favor | s'il vous plaît
@@ -1409,6 +1428,7 @@ that | ese | ce
 Monday | lunes | lundi
 Venus | Venus | Vénus
 @astronomy.5
+=c años | ans
 moon | luna | lune
 can | pueden | peuvent
 millions | millones | millions
@@ -1635,6 +1655,7 @@ whole | todo el | tout le
 !joke Sodium chloride is the chemical name of salt. So both jars now say "salt" and "sugar" the wrong way round. | El cloruro de sodio es la sal. Así que los dos frascos tienen el nombre cambiado. | Le chlorure de sodium, c'est le sel. Les deux pots ont donc leurs noms échangés.
 ~ sodium chloride | the chemical name of table salt | cloruro de sodio: sal de mesa | chlorure de sodium : sel de table
 @chemistry.20
+=b parar | arrêter
 chemist | químico | chimiste
 whose | cuya, cuyo | dont le, dont la
 decided | decidió | a décidé
@@ -1846,6 +1867,7 @@ called | llamados | appelés
 !usage Three things have one name. People from New Zealand use "Kiwi" for themselves in a friendly way. | Tres cosas con un solo nombre. Los neozelandeses se llaman a sí mismos «Kiwis» con cariño. | Trois choses portent un seul nom. Les Néo-Zélandais s'appellent eux-mêmes « Kiwis », avec humour.
 = Zelanda | Zélande
 @countries.12
+=b gracias (thank you) | merci (thank you)
 How do you say | cómo se dice | comment dit-on
 First | primera | premier
 evening | noche, tarde | soir
@@ -1902,17 +1924,20 @@ sides | lados | côtés
 red | rojas | rouges
 poppies < poppy
 @countries.20
+=c veces | fois
 read | leí | j'ai lu
 three times | tres veces | trois fois
 all | todo | tout
 = griego | grec
 !idiom "It is all Greek to me" means: I understand nothing of it. | «It is all Greek to me» significa: no entiendo nada, me suena a chino. | « It is all Greek to me » veut dire : je n'y comprends rien, c'est du chinois.
 @business.1
+=b gracias (thank you) | merci (thank you)
 Dear | estimada | chère
 Ms | señora | madame
 can we | podemos | pouvons-nous
 = reunirnos | nous voir
 @business.2
+=b conocer | rencontrer
 you | usted, tú | vous, tu
 My | mi | mon
 @business.3
@@ -1975,6 +2000,7 @@ went | fui | je suis allé
 = a casa | à la maison
 !joke "Have a good day" is a polite goodbye in the morning. The worker takes it as an order, and his good day is at home. | «Have a good day» es un saludo cortés. El empleado lo toma como una orden: su buen día es en casa. | « Have a good day » est une formule polie. L'employé la prend pour un ordre : sa bonne journée, c'est à la maison.
 @business.13
+=b por ciento (per cent) | pour cent (per cent)
 If | si | si
 give | dar | accorder
 Yes | sí | oui
@@ -2235,6 +2261,7 @@ pressed | prensada | pressée
 somebody's | de alguien | de quelqu'un
 > book | libro | livre
 @art_books.10
+=c visitar | rendre visite
 Between | entre | entre
 said | decía | disait
 something else | otra cosa | autre chose
@@ -2410,3 +2437,34 @@ thick | espesos | épais
 comes | sale | sort
 = (salir) fuera | dehors, ressortir
 !joke Everybody loses single socks in the wash. Here they are said to live somewhere together. | A todos se nos pierden calcetines en la lavadora. Aquí se dice que viven juntos en algún lugar. | Tout le monde perd des chaussettes au lavage. Ici, on dit qu'elles vivent ensemble quelque part.
+@body_health.8
+teacher | la profesora | la prof
+feet | pies | pieds
+still | todavía | toujours
+strangers | desconocidos | des inconnus
+= dedos de los pies | orteils
+!joke Strangers have never met. Her fingers have never met her toes: she cannot reach them. | Los desconocidos no se han visto nunca. Sus manos nunca han llegado hasta los pies. | Des inconnus ne se sont jamais rencontrés. Ses doigts n'ont jamais touché ses orteils.
+@animals.3 no
+call < to call
+with no | sin | sans
+= dientes | dents
+!pun Gums are the pink part that holds the teeth. Gummy is "only gums, no teeth", and a gummy bear is a sweet. | «Gums» son las encías. «Gummy» es «solo encías, sin dientes», y un «gummy bear» es un osito de goma. | « Gums », ce sont les gencives. « Gummy » veut dire « que des gencives », et un « gummy bear » est un ourson en gélatine.
+~ gummy | without teeth; soft and chewy | sin dientes; de goma | sans dents ; en gélatine
+~ gummy bear | a sweet | osito de goma | ourson en gélatine
+@numbers_math.8
+Dinner | la cena | le dîner
+is served | está servida | est servi
+= altura | hauteur
+!joke Read the formula without the dots: pi z z a. Mathematicians like this pizza. | Lee la fórmula sin los puntos: pi z z a. A los matemáticos les gusta esta pizza. | Lis la formule sans les points : pi z z a. Les mathématiciens aiment cette pizza.
+@crochet_knitting.6
+Finish < to finish
+Grandpa | el abuelo | papi
+before | antes de | avant
+to go | que falta | à faire
+= cumpleaños | anniversaire
+@physics.6
+cross < to cross
+road | calle, carretera | route
+stay | se quedan | restent
+= empujada | poussée
+!joke Newton's first law: a thing at rest stays at rest until something pushes it. So the chicken did not want to cross. | La primera ley de Newton: lo que está en reposo sigue en reposo hasta que algo lo empuja. La gallina no quería cruzar. | La première loi de Newton : ce qui est au repos y reste tant que rien ne le pousse. La poule ne voulait pas traverser.
