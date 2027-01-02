@@ -209,19 +209,20 @@ class CompletionEstimator {
     final t = config.stage0For(script);
     final grid = GridMapping(frame).strokes(strokes).where((s) => s.isNotEmpty).toList();
     final dotStrokes = <List<P2>>[], body = <List<P2>>[];
-    final dotLimit = dotExtentFor(target);
-    for (final s in grid) {
-      (isDotStroke(s, maxExtent: dotLimit) ? dotStrokes : body).add(s);
+    final dotLimit = dotExtentFor(target), dotted = grid.isNotEmpty && target.letter != null;
+    final at = dotted ? Stage0Verifier.dotStrokes(grid, target) : null;
+    for (final (i, s) in grid.indexed) {
+      ((at?.contains(i) ?? isDotStroke(s, maxExtent: dotLimit)) ? dotStrokes : body).add(s);
     }
-    final dots = _dotsOfStrokes(dotStrokes, target.strokeWidth);
+    final dots = dotted ? Stage0Verifier.dotsFor(grid, target).count : _dotsOfStrokes(dotStrokes, target.strokeWidth);
     final cmp = grid.isEmpty || target.isEmpty ? null : const Stage0Verifier().compare(grid, target, t);
     final headline = script == 'deva' ? headlineOf(target) : null;
     return GlyphEvidence(
       bodyStrokes: body.length,
       attemptDots: dots,
       refDots: target.dots,
-      attemptMarks: dotStrokes.length,
-      refMarks: target.dotComponents.length,
+      attemptMarks: dotted ? dots : dotStrokes.length,
+      refMarks: dotted ? target.dots : target.dotComponents.length,
       refComponents: target.bodyComponents,
       match: cmp?.match ?? 0,
       coverage: cmp?.coverage ?? 0,

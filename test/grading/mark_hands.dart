@@ -6,11 +6,11 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:math' as math;
 
+import 'package:escriba/grading/arabic_dots.dart' show kArabicDots;
 import 'package:escriba/grading/geometry/geometry.dart';
 import 'package:escriba/grading/handwriting_grader.dart' show RefGlyphLoader;
 import 'package:escriba/grading/input.dart';
 import 'package:escriba/grading/ref_strokes.dart';
-import 'package:escriba/grading/word_shape.dart' show kArabicDots;
 
 
 /// One letter's dots: where they are, in letter sizes.
@@ -158,7 +158,12 @@ List<List<P2>> dotsBy(DotHand hand, DotGroup g, math.Random r) {
   ];
 }
 
-/// The round ة of a hand that prints: the o of ö.
-List<List<P2>> ringBody() => [
-  [for (var i = 0; i <= 16; i++) P2(0.16 * math.sin(i * math.pi / 8), -0.16 - 0.16 * math.cos(i * math.pi / 8))],
-];
+/// The round ة of a hand that prints: the o of ö, standing where [like] does.
+List<P2> ring([List<P2>? like]) {
+  final b = like == null ? null : Bounds.of(like);
+  final foot = b?.maxY ?? 0.0, x = b?.centerX ?? 0.0;
+  return [for (var i = 0; i <= 16; i++) P2(x + 0.15 * math.sin(i * math.pi / 8), foot - 0.15 - 0.15 * math.cos(i * math.pi / 8))];
+}
+
+/// Letters that differ in their dots alone, or nearly.
+const dotFamilies = ['بتث', 'تن', 'بن', 'جحخ', 'دذ', 'رز', 'سش', 'صض', 'طظ', 'عغ', 'هة', 'يى', 'قف', 'فو', 'قو'];

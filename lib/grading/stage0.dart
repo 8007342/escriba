@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 import 'dart:typed_data';
 
+import 'arabic_dots.dart';
 import 'assessment.dart';
 import 'config.dart';
 import 'detail.dart';
@@ -85,6 +86,22 @@ class ShapeComparison {
   final double shear;
   final double shearY;
 
+  ShapeComparison _with({required Float64List attemptDt}) => ShapeComparison(
+    shape: shape,
+    coverage: coverage,
+    extraInk: extraInk,
+    iou: iou,
+    chamfer: chamfer,
+    dotsMatch: dotsMatch,
+    match: match,
+    ref: ref,
+    frame: frame,
+    fit: fit,
+    attemptDt: attemptDt,
+    shear: shear,
+    shearY: shearY,
+  );
+
   /// Attempt grid point → shape frame (shear, then [fit]).
   P2 toShape(P2 p) => fit!.map(P2(p.x + shear * (shearY - p.y), p.y));
 
@@ -131,13 +148,14 @@ class Stage0Verifier {
     }
 
     final inkBounds = Bounds.of(grid.expand((s) => s))!;
-    double placed(ReferenceMask r, double match) => match + t.placementWeight * placementSimilarity(inkBounds, r);
+    double placed(ReferenceMask r, double match) => match + t.placementWeight * _placementOf(grid, inkBounds, r);
     var cmpT = compare(grid, target, t);
     for (final alt in alternates) {
       if (alt.isEmpty) continue;
       final c = compare(grid, alt, t);
       if (c.match > cmpT.match) cmpT = c;
     }
+    if (cmpT.ref case final r? when r.letter != null) cmpT = _wholeInk(grid, cmpT);
     final placement = _placement(grid, target);
     // Weighed against confusables with where the ink sits.
     final targetScore = placed(target, cmpT.match);
@@ -253,24 +271,27 @@ class Stage0Verifier {
         final r? => Bounds.of([canvas(P2(r.minX, r.minY)), canvas(P2(r.maxX, r.maxY))]),
         null => null,
       },
-      dots: dotsOk ? null : _dotDetail(ink, target, m.scale, place),
+      dots: dotsOk ? null : _dotDetail(ink, m.strokes(strokes), target, m.scale, place),
     );
   }
 
   /// What is wrong with the dots of an attempt whose number is not right
   /// (null: it cannot be told).
-  static DotDetail? _dotDetail(List<List<P2>> ink, ReferenceMask target, double scale, P2 Function(P2) place) {
+  static DotDetail? _dotDetail(List<List<P2>> ink, List<List<P2>> grid, ReferenceMask target, double scale, P2 Function(P2) place) {
     final all = Bounds.of(ink.expand((s) => s)), r = target.skeletonBounds;
     if (all == null || r == null) return null;
     final size = math.max(r.width, r.height) / scale;
     final sc = aScale(all, Bounds(0, 0, r.width / scale, r.height / scale));
     // A letter without dots has no mark to measure by.
     final longest = target.dotComponents.isEmpty ? 0.2 * size : target.markExtent * sc / scale;
-    final small = [
-      for (final s in ink)
-        if (Bounds.of(s) case final b? when math.max(b.width, b.height) < longest) s,
-    ];
-    final have = dotsOfStrokes(small, target.strokeWidth * sc / scale, maxExtent: longest);
+    final own = target.letter == null ? null : dotsFor(grid, target);
+    final small = own != null
+        ? [for (final i in dotStrokes(grid, target)) ink[i]]
+        : [
+            for (final s in ink)
+              if (Bounds.of(s) case final b? when math.max(b.width, b.height) < longest) s,
+          ];
+    final have = own?.count ?? dotsOfStrokes(small, target.strokeWidth * sc / scale, maxExtent: longest);
     if (have == target.dots) return null;
     final wanted = [for (final d in target.dotComponents) (place(centroid(d.points) * target.detailScale), d.count)];
     final diff = compareDots(wanted, [for (final s in small) centroid(s)], 0.3 * size);
@@ -292,6 +313,11 @@ class Stage0Verifier {
   /// aspect do not affect the shape score. The attempt is also tried
   /// sheared by each of the thresholds' slants; the best fit is kept.
   ShapeComparison compare(List<List<P2>> grid, ReferenceMask ref, Stage0Thresholds t) {
+    if (ref.letter case final letter?) return _compareDotted(grid, ref, letter, t);
+    return _compareWhole(grid, ref, t);
+  }
+
+  ShapeComparison _compareWhole(List<List<P2>> grid, ReferenceMask ref, Stage0Thresholds t) {
     var best = _compare(grid, ref, t);
     if (t.slants.isEmpty) return best;
     final b = Bounds.of(grid.expand((s) => s));
@@ -305,6 +331,80 @@ class Stage0Verifier {
       if (c.match > best.match) best = c;
     }
     return best;
+  }
+
+  static final Expando<Map<ReferenceMask, Set<int>>> _dotSplits = Expando();
+
+  /// Which strokes of an attempt are the dots of [ref], once per attempt.
+  static Set<int> dotStrokes(List<List<P2>> grid, ReferenceMask ref) =>
+      (_dotSplits[grid] ??= {}).putIfAbsent(ref, () => dotStrokesOf(grid, ref.letter!.skeletonBounds!, ref.em!));
+
+  /// The dots of the attempt [grid] for [ref]: the strokes, their letter size,
+  /// how many there are, and whether all are where they belong.
+  static ({List<List<P2>> strokes, double em, int count, bool placed}) dotsFor(List<List<P2>> grid, ReferenceMask ref) {
+    final at = dotStrokes(grid, ref), model = ref.letter!.skeletonBounds!;
+    final strokes = [for (final i in at) grid[i]];
+    final body = Bounds.of([for (final (i, s) in grid.indexed) if (!at.contains(i)) ...s])!;
+    final k = aScale(body, model).clamp(0.5, 2.0), em = ref.em! * k;
+    final home = P2(body.centerX + (ref.dotCentre.x - model.centerX) * k, body.centerY + (ref.dotCentre.y - model.centerY) * k);
+    final up = ref.dotCentre.y - model.centerY, above = kArabicDots[ref.glyph]!.$2;
+    return (
+      strokes: strokes,
+      em: em,
+      count: countOfDots(strokes, ref.dots, em),
+      placed: strokes.every((s) {
+        final c = centroid(s), side = c.y - body.centerY;
+        // On the other side of the letter it is another letter. The dot of ج
+        // has no side.
+        final wrong = up.abs() > 0.15 * ref.em! && side * up < 0 && side.abs() > 0.08 * em ||
+            (above ? c.y > body.maxY : c.y < body.minY);
+        return !wrong && c.distanceTo(home) <= DotSizes.reach * em;
+      }),
+    );
+  }
+
+  /// A dotted Arabic letter: the letters are compared without their dots, and
+  /// the dots by their number and place (`r4-marks` D2).
+  ShapeComparison _compareDotted(List<List<P2>> grid, ReferenceMask ref, ReferenceMask letter, Stage0Thresholds t) {
+    final at = dotStrokes(grid, ref);
+    final c = compare([for (final (i, s) in grid.indexed) if (!at.contains(i)) s], letter, t);
+    final sf = c.frame, fit = c.fit;
+    if (sf == null || fit == null) return c;
+    final dots = dotsFor(grid, ref), right = dots.placed && dots.count == ref.dots;
+    // The same fit, in the frame of the whole letter.
+    final whole = ref.shapeFrame(t.shapeSize), k = whole.k / sf.k;
+    if (right && c.match < t.matchThreshold + 0.1) {
+      // A small letter is hard to compare by itself: with its dots where the
+      // model has them, all of it says more.
+      final w = _compareWhole(grid, ref, t);
+      if (w.dotsMatch && w.match > c.match) return w;
+    }
+    return ShapeComparison(
+      shape: c.shape,
+      coverage: c.coverage,
+      extraInk: c.extraInk,
+      iou: 0,
+      chamfer: c.chamfer,
+      dotsMatch: right,
+      match: (0.5 * c.shape + 0.3 * c.coverage + 0.2 * (1 - c.extraInk)) * (right ? 1 : t.dotMismatchFactor),
+      ref: ref,
+      frame: whole,
+      fit: AxisFit(fit.from, whole.toShape(sf.toGrid(fit.to)), fit.sx * k, fit.sy * k),
+      shear: c.shear,
+      shearY: c.shearY,
+    );
+  }
+
+  /// [c] with the distances of all the ink, for the marks on it.
+  ShapeComparison _wholeInk(List<List<P2>> grid, ShapeComparison c) => c.fit == null
+      ? c
+      : c._with(attemptDt: distanceTransform(rasterizeStrokes([for (final s in grid) [for (final p in s) c.toShape(p)]], penWidth: 1.5)));
+
+  double _placementOf(List<List<P2>> grid, Bounds ink, ReferenceMask r) {
+    final letter = r.letter;
+    if (letter == null) return placementSimilarity(ink, r);
+    final at = dotStrokes(grid, r);
+    return placementSimilarity(Bounds.of([for (final (i, s) in grid.indexed) if (!at.contains(i)) ...s])!, letter);
   }
 
   /// Attempt size over reference size (larger sides).
@@ -371,7 +471,8 @@ class Stage0Verifier {
     // A reference's small marks are counted as dots by their shape, which
     // reads an accent or a dakuten tick as several: one learner mark per
     // reference mark matches too.
-    final dotsMatch = _rasterDots(w, ref.strokeWidth) == ref.dots ||
+    // (A letter compared without its dots has them checked by themselves.)
+    final dotsMatch = ref.glyph.isEmpty || _rasterDots(w, ref.strokeWidth) == ref.dots ||
         ref.dots > 0 &&
             (dotsOfStrokes(w, ref.strokeWidth * sc, maxExtent: ref.markExtent * sc) == ref.dots ||
                 marksOfStrokes(w, maxExtent: ref.markExtent * sc) == ref.dotComponents.length);

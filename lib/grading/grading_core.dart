@@ -1,6 +1,7 @@
 /// Pure-Dart grading core (no Flutter imports): safe for isolates/workers.
 library;
 
+export 'arabic_dots.dart';
 export 'assessment.dart';
 export 'completion.dart';
 export 'config.dart';

@@ -72,7 +72,7 @@ void main() {
             for (final i in letters) {
               final f = b.frameOf(i.text);
               await ask(['letter ${i.text}', 'letters by hand ${hand.name}', 'letters'], hand.name, i.text, f, i.write(f, seed, hand));
-              if (i.text == 'ة') await ask(['letter ة as ö', 'letter ة as ö ${hand.name}'], hand.name, 'ة', f, i.write(f, seed, hand, body: ringBody(), groups: [(dots: const [P2(0.06, -0.48), P2(-0.06, -0.48)], above: true)]));
+              if (i.text == 'ة') await ask(['letter ة as ö', 'letter ة as ö ${hand.name}'], hand.name, 'ة', f, i.write(f, seed, hand, body: [ring()], groups: [(dots: const [P2(0.06, -0.48), P2(-0.06, -0.48)], above: true)]));
             }
           }
           if (part.contains('words')) {
@@ -87,6 +87,20 @@ void main() {
                 for (var c = 0; c < t.length; c++) if ('تيقة'.contains(t[c])) 'word with ${t[c]} ${c == t.length - 1 ? 'last, ' : c == 0 ? 'first, ' : 'inside, '}${form(t, c)}',
                 'words',
               ], hand.name, t, f, i.write(f, seed, hand));
+              if (t.endsWith('ة') && form(t, t.length - 1) == 'after a gap' && !t.contains(RegExp('[طظكل]'))) {
+                await ask(['word with a round ة'], hand.name, t, f, i.write(f, seed, hand, body: [...i.body.take(i.body.length - 1), ring(i.body.last)]));
+              }
+            }
+          }
+          if (part.contains('wrong') && hand != DotHand.shortDash) {
+            for (final family in dotFamilies) {
+              for (final w in family.split('')) {
+                for (final asked in family.split('')) {
+                  final i = ArabicInk.of(w);
+                  if (w == asked || i == null || !items.containsKey(asked)) continue;
+                  await ask(['WRONG asked $asked, written $w', 'WRONG letter for its sister'], hand.name, asked, b.frameOf(asked), i.write(b.frameOf(asked), seed, hand));
+                }
+              }
             }
           }
           if (part.contains('wrong') && const {DotHand.touch, DotHand.tap, DotHand.ticks, DotHand.blobs, DotHand.large}.contains(hand)) {

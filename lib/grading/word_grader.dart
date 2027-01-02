@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/painting.dart';
 import 'package:flutter/services.dart';
 
+import 'arabic_dots.dart';
 import 'assessment.dart';
 import 'completion.dart';
 import 'config.dart';
@@ -794,6 +795,8 @@ class WordGrader {
         // Hindi writes ङ in words only joined to the next letter (गङ्गा): on its
         // own it is no rival of ड (झंडा).
         if (o == 'ङ' && chars.elementAtOrNull(i + 1) != '्') continue;
+        // Their dots are counted, and nothing else tells them apart.
+        if (script == 'arab' && sameBody(chars[i], o, last: i == chars.length - 1)) continue;
         if (o != chars[i]) out.add([...chars.take(i), o, ...chars.skip(i + 1)].join());
       }
     }

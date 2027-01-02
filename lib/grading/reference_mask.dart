@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 import 'dart:typed_data';
 
+import 'arabic_dots.dart';
 import 'geometry/geometry.dart';
 import 'input.dart';
 
@@ -14,7 +15,7 @@ const int kHiResFactor = 4;
 /// Small marks (Arabic nuqta, dakuten) often merge at 64², so dots are
 /// counted on an optional [hiRes] mask (64·[kHiResFactor] pixels a side).
 class ReferenceMask {
-  ReferenceMask._(this.glyph, this.styleKey, this.mask, this.skeleton, this.hiRes, [this._lines])
+  ReferenceMask._(this.glyph, this.styleKey, this.mask, this.skeleton, this.hiRes, [this._lines, this.em])
     : skeletonDt = distanceTransform(skeleton),
       maskDt = distanceTransform(mask),
       skeletonBounds = skeleton.bounds,
@@ -23,6 +24,19 @@ class ReferenceMask {
     final f = hiRes != null ? kHiResFactor : 1;
     final comps = connectedComponents(src, eight: false);
     final total = comps.fold<int>(0, (s, c) => s + c.length);
+    final spelled = em == null ? null : kArabicDots[glyph];
+    if (spelled != null && comps.length > 1) {
+      // The spelling says how many, and the largest part is the letter: the
+      // dots of ة are half as large as it is.
+      comps.sort((a, b) => b.length - a.length);
+      final small = [for (final c in comps.skip(1)) if (c.length > 2 * f * f) c];
+      for (final c in small) {
+        dotComponents.add(DotComponent(c, small.length == 1 ? spelled.$1 : 1, src.width));
+      }
+      dots = small.isEmpty ? 0 : spelled.$1;
+      bodyComponents = 1;
+      return;
+    }
     var n = 0;
     var body = 0;
     for (final c in comps) {
@@ -40,9 +54,10 @@ class ReferenceMask {
   }
 
   /// Builds the reference from a binary 64² glyph mask (thinned here), and
-  /// optionally the same glyph at [kHiResFactor]× resolution.
-  factory ReferenceMask.fromMask(String glyph, String styleKey, Mask mask, {Mask? hiRes}) =>
-      ReferenceMask._(glyph, styleKey, mask, zhangSuenThin(mask), hiRes);
+  /// optionally the same glyph at [kHiResFactor]× resolution. [em]: the letter
+  /// size in grid pixels, with which Arabic dots are read by their size.
+  factory ReferenceMask.fromMask(String glyph, String styleKey, Mask mask, {Mask? hiRes, double? em}) =>
+      ReferenceMask._(glyph, styleKey, mask, zhangSuenThin(mask), hiRes, null, em);
 
   /// The glyph as written by reference strokes ([medians] in a 0..1 em box,
   /// y down) placed on the em square of [frame]: the shape a learner who
@@ -86,6 +101,26 @@ class ReferenceMask {
   final Mask skeleton;
   final Float64List skeletonDt;
   final Float64List maskDt;
+
+  /// The letter size in grid pixels (null: not known).
+  final double? em;
+
+  /// An Arabic letter without its dots (null: it has none, or they were not
+  /// found).
+  late final ReferenceMask? letter = () {
+    if (em == null || dotComponents.isEmpty || !kArabicDots.containsKey(glyph)) return null;
+    final bare = (hiRes ?? mask).copy();
+    for (final d in dotComponents) {
+      for (final i in d.pixels) {
+        bare.data[i] = 0;
+      }
+    }
+    final low = hiRes == null ? bare : downsample(bare, kHiResFactor);
+    return ReferenceMask._('', '$styleKey/letter', low, zhangSuenThin(low), hiRes == null ? null : bare);
+  }();
+
+  /// The middle of the dots, in grid pixels.
+  late final P2 dotCentre = centroid(dotComponents.expand((d) => d.points)) * detailScale;
 
   /// Optional high-resolution mask (same frame, [kHiResFactor]× pixels).
   final Mask? hiRes;
