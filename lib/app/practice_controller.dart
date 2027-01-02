@@ -990,7 +990,9 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
       return;
     }
     if (!s.autoAdvance || !_cardShown || _feedback == null || !_feedback!.legible) return;
-    final state = _stateOf(c);
+    // A word learned at first sight was seen once: it gets the pause of a new one.
+    final once = c.isWord && (_itemState(c)?.recent.length ?? 0) < 2;
+    final state = once ? learning.MasteryState.learning : _stateOf(c);
     final usual = autoAdvanceDelay(state: state, paceRatio: paceRatio);
     var delay = _planner?.heat.pause(usual) ?? usual;
     final hold = reward?.hold ?? Duration.zero;
