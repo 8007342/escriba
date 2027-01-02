@@ -1,0 +1,273 @@
+# More English sentences. The format: tool/scribbles/plenty.lua.
+@actions,people_family diary 1 funny family,laugh
+My baby sister can {walk=caminar=marcher}! Three [steps=pasos=pas], then she <sits down=se sienta=s'assoit> and [laughs=se ríe=rit].
+G ¡Mi hermanita ya sabe caminar! Tres pasos, luego se sienta y se ríe. | Ma petite sœur sait marcher ! Trois pas, puis elle s'assoit et elle rit.
+R We all clap our hands. | Todos aplaudimos. | On applaudit tous.
+
+@actions,home sign 2 funny door
+{Push=empuja=pousse} the <door=la puerta=la porte>. Do not [pull=tires=tire]. It has been <a long day=un día largo=une longue journée> for the door, too.
+G Empuja la puerta. No tires de ella. La puerta también ha tenido un día largo. | Pousse la porte. Ne tire pas. La porte aussi a eu une longue journée.
+R The handle is very old. | El picaporte es muy viejo. | La poignée est très vieille.
+
+@actions,animals riddle 2 calm kangaroo,desert
+I have two big <feet=pies=pieds>, a long <tail=cola=queue> and a [pocket=bolsillo=poche] for my baby. I do not walk, I {jump=salto=saute}.
+G Tengo dos pies grandes, una cola larga y un bolsillo para mi bebé. No camino: salto. | J'ai deux grands pieds, une longue queue et une poche pour mon bébé. Je ne marche pas, je saute.
+R Can you guess my name? | ¿Adivinas cómo me llamo? | Tu devines mon nom ?
+
+@actions,sea dialogue 2 funny sea,shark
+"Can you {swim=nadar=nager}?" / "Only when I am in the [water=agua=eau]."
+G —¿Sabes nadar? / —Solo cuando estoy en el agua. | « Tu sais nager ? » / « Seulement quand je suis dans l'eau. »
+R The pool opens at ten. | La piscina abre a las diez. | La piscine ouvre à dix heures.
+K Can you | sabes | tu sais
+K Only when | solo cuando | seulement quand
+
+@actions,school_science sign 2 funny book,sleep
+In the library we [whisper=susurramos=chuchotons]. If you must {shout=gritar=crier}, please do it <on paper=en papel=sur papier>.
+G En la biblioteca susurramos. Si tienes que gritar, hazlo en papel, por favor. | À la bibliothèque, on chuchote. Si tu dois crier, fais-le sur papier, s'il te plaît.
+R The books are sleeping. | Los libros están durmiendo. | Les livres dorment.
+
+@actions,body_health fact 3 calm face,tired
+{Yawning=bostezar=bâiller} is <catching=contagioso=contagieux>: one person does it, and soon the whole room has an open [mouth=boca=bouche].
+G Bostezar es contagioso: una persona lo hace y pronto toda la sala tiene la boca abierta. | Bâiller, c'est contagieux : une personne le fait, et bientôt toute la salle a la bouche ouverte.
+R I am not even tired. | Ni siquiera tengo sueño. | Je ne suis même pas fatigué.
+C Wikipedia, "Yawn"
+K soon | pronto | bientôt
+
+@actions,food list 2 funny sandwich,plate
+How to eat a sandwich: [open=abre=ouvre] your mouth, {bite=muerde=mords}, [chew=mastica=mâche], <look for the tomato=busca el tomate=cherche la tomate> on your shirt.
+G Cómo comer un sándwich: abre la boca, muerde, mastica, busca el tomate en tu camisa. | Comment manger un sandwich : ouvre la bouche, mords, mâche, cherche la tomate sur ta chemise.
+R Take a napkin with you. | Llévate una servilleta. | Prends une serviette.
+
+@actions,home riddle 3 funny key,door
+You do it to a <light=luz=lumière> at night and to a <page=página=page> in a book. You {turn=apagas (turn off); pasas (turn)=éteins (turn off) ; tournes (turn)} them both, but only one of them goes [dark=oscuro=noir].
+G Se lo haces a una luz por la noche y a una página de un libro. En inglés las dos cosas se dicen «turn», pero solo una se queda a oscuras. | Tu le fais à une lumière le soir et à une page d'un livre. En anglais, les deux se disent « turn », mais une seule devient noire.
+R One more chapter tonight. | Un capítulo más esta noche. | Encore un chapitre ce soir.
+!pun You turn a page, and you turn off a light: one short verb for two different things. | «Turn a page» es pasar la página y «turn off a light» es apagar la luz: un mismo verbo para dos cosas. | « Turn a page », c'est tourner la page ; « turn off a light », c'est éteindre : un seul verbe pour deux choses.
+~ turn | to move a page over | pasar (la página) | tourner (la page)
+~ turn off | to stop a light or a machine | apagar | éteindre
+
+@actions,time_calendar proverb 4 serious clock,question
+<Better late=más vale tarde=mieux vaut tard> than {never=nunca=jamais}, I said. The [teacher=profesora=professeure] pointed at the <clock=reloj=horloge> and said it back to me, slowly.
+G «Más vale tarde que nunca», dije. La profesora señaló el reloj y me lo repitió, despacio. | « Mieux vaut tard que jamais », ai-je dit. La professeure a montré l'horloge et me l'a répété, lentement.
+R My bus was early today. | Hoy mi autobús llegó temprano. | Mon bus était en avance aujourd'hui.
+
+@actions,sports saying 4 funny football,goal
+He threw in the {towel=toalla=serviette} after ten <minutes=minutos=minutes>. It was only a [game=juego=jeu] of cards, but he had brought one anyway.
+G Tiró la toalla a los diez minutos. Solo era una partida de cartas, pero se había traído una de todos modos. | Il a jeté l'éponge au bout de dix minutes. Ce n'était qu'une partie de cartes, mais il en avait apporté une quand même.
+R He will win next time. | La próxima vez ganará. | Il gagnera la prochaine fois.
+!idiom To throw in the towel means to give up. It comes from boxing. Here he has a real one with him. | «Throw in the towel» es rendirse, igual que «tirar la toalla». Viene del boxeo. Aquí, además, lleva una de verdad. | « Throw in the towel » veut dire abandonner, comme « jeter l'éponge ». Cela vient de la boxe. Ici, il a une vraie serviette avec lui.
+
+@actions,music poem 4 warm dance,music
+{Dance=baila=danse} as if the kitchen were a [ballroom=salón de baile=salle de bal], / <sing=canta=chante> as if the [neighbours=vecinos=voisins] were on holiday.
+G Baila como si la cocina fuera un salón de baile, / canta como si los vecinos estuvieran de vacaciones. | Danse comme si la cuisine était une salle de bal, / chante comme si les voisins étaient en vacances.
+R The floor does not mind. | Al suelo no le importa. | Le sol s'en moque.
+
+@actions,clothing tongue_twister 4 funny shoe,sock
+If you {untie=desatas=dénoues} two tight-tied shoelaces, tie <both=los dos=les deux> [tightly=bien fuerte=bien serré] two times <too=también=aussi>.
+G Si desatas dos cordones bien atados, átalos los dos bien fuerte dos veces también. | Si tu dénoues deux lacets bien noués, noue-les tous les deux bien serré deux fois aussi.
+R Barefoot is easier. | Descalzo es más fácil. | Pieds nus, c'est plus simple.
+
+@actions,feelings haiku 5 poetic calm,wave
+Learning to {breathe=respirar=respirer}: / <in=hacia dentro=inspirer>, the smell of [rain=lluvia=pluie], and <out=hacia fuera=expirer>, / the whole long [Tuesday=martes=mardi].
+G Aprender a respirar: / entra el olor de la lluvia, y sale / todo el largo martes. | Apprendre à respirer : / on prend l'odeur de la pluie, on rend / tout ce long mardi.
+R The window stays open. | La ventana se queda abierta. | La fenêtre reste ouverte.
+
+@art_books,colors_shapes diary 1 excited paint,house
+I {draw=dibujo=dessine} a house. The [roof=techo=toit] is <red=rojo=rouge>. The door is green. My dog is in the [window=ventana=fenêtre]!
+G Dibujo una casa. El techo es rojo. La puerta es verde. ¡Mi perro está en la ventana! | Je dessine une maison. Le toit est rouge. La porte est verte. Mon chien est à la fenêtre !
+R I like my new pencils. | Me gustan mis lápices nuevos. | J'aime mes nouveaux crayons.
+
+@art_books,home reminder 1 calm book,bed
+One more [page=página=page], then <lights out=se apaga la luz=on éteint la lumière> and {sleep=a dormir=dodo}!
+G Una página más, luego se apaga la luz ¡y a dormir! | Encore une page, puis on éteint la lumière et dodo !
+R The story can wait. | El cuento puede esperar. | L'histoire peut attendre.
+
+@art_books,school_science riddle 2 funny pencil,paper
+I make your <mistakes=errores=fautes> [disappear=desaparecer=disparaître], and every time I get <smaller=más pequeña=plus petite>. I live at the end of a [pencil=lápiz=crayon]. I am an {eraser=goma de borrar=gomme}.
+G Hago desaparecer tus errores y cada vez me hago más pequeña. Vivo en la punta de un lápiz. Soy una goma de borrar. | Je fais disparaître tes fautes et, à chaque fois, je rapetisse. J'habite au bout d'un crayon. Je suis une gomme.
+R Nobody is perfect. | Nadie es perfecto. | Personne n'est parfait.
+
+@art_books,food dialogue 2 funny painting,apple
+"Why did you paint only half an [apple=manzana=pomme]?" / "I was {hungry=con hambre=affamé}."
+G —¿Por qué pintaste solo media manzana? / —Tenía hambre. | « Pourquoi n'as-tu peint qu'une demi-pomme ? » / « J'avais faim. »
+R The pear was still hard. | La pera aún estaba dura. | La poire était encore dure.
+K paint | pintar | peindre
+K half | media | la moitié de
+
+@art_books,school_science email 3 warm book,letter
+Dear library, I am <sorry=lo siento=désolé>, the [book=libro=livre] is late. I had to read the {end=final=fin} twice, because I did not <want=quería=voulais> it to be over.
+G Querida biblioteca: lo siento, el libro llega tarde. Tuve que leer el final dos veces, porque no quería que se acabara. | Chère bibliothèque, désolé, le livre est en retard. J'ai dû lire la fin deux fois, parce que je ne voulais pas que ça s'arrête.
+R I read it in one night. | Lo leí en una noche. | Je l'ai lu en une nuit.
+
+@art_books,colors_shapes fact 3 calm paint,red
+Mix <blue=azul=bleu> and [yellow=amarillo=jaune] paint and you get {green=verde=vert}. Mix <all=todos=toutes> the colours and you get the colour of an old [puddle=charco=flaque].
+G Mezcla pintura azul y amarilla y sale verde. Mezcla todos los colores y sale el color de un charco viejo. | Mélange de la peinture bleue et jaune, tu obtiens du vert. Mélange toutes les couleurs, tu obtiens la couleur d'une vieille flaque.
+R My fingers are a rainbow. | Mis dedos son un arcoíris. | Mes doigts sont un arc-en-ciel.
+C Wikipedia, "Green"
+
+@art_books,money_shopping joke 3 funny painting,money
+The painter wanted a thousand [euros=euros=euros] for a <white=blanco=blanc> picture called "Snow". For two thousand, there was also a polar {bear=oso=ours} in it.
+G El pintor pedía mil euros por un cuadro blanco llamado «Nieve». Por dos mil, también había un oso polar dentro. | Le peintre demandait mille euros pour un tableau blanc appelé « Neige ». Pour deux mille, il y avait aussi un ours polaire dedans.
+R Look a little closer. | Mira un poco más de cerca. | Regarde d'un peu plus près.
+K picture | cuadro | tableau
+!joke Both pictures are just white: a white animal in white snow cannot be seen. | Los dos cuadros son blancos sin más: un animal blanco en la nieve no se ve. | Les deux tableaux sont tout blancs : un animal blanc dans la neige ne se voit pas.
+
+@art_books,work saying 4 funny pen,clock
+A [picture=imagen=image] is worth a thousand {words=palabras=mots}, so I sent my <boss=jefe=chef> a drawing of a bed and stayed [home=en casa=à la maison].
+G Una imagen vale más que mil palabras, así que le mandé a mi jefe el dibujo de una cama y me quedé en casa. | Une image vaut mille mots, alors j'ai envoyé à mon chef le dessin d'un lit et je suis resté à la maison.
+R He sent me a clock. | Él me mandó un reloj. | Il m'a envoyé une horloge.
+
+@art_books,time_calendar saying 4 calm book,hourglass
+It is never too {late=tarde=tard} to <turn over=pasar=tourner> a new [leaf=hoja=feuille], especially when the last one has a coffee [stain=mancha=tache] on it.
+G Nunca es demasiado tarde para pasar página, sobre todo si la última tiene una mancha de café. | Il n'est jamais trop tard pour tourner la page, surtout quand la dernière a une tache de café.
+R Begin with your name. | Empieza con tu nombre. | Commence par ton nom.
+!idiom To turn over a new leaf means to start again and do better. A leaf is also a sheet of a book. | «Turn over a new leaf» es empezar de nuevo y hacerlo mejor. «Leaf» es hoja, también la de un libro. | « Turn over a new leaf », c'est repartir du bon pied. « Leaf », c'est une feuille, aussi celle d'un livre.
+
+@art_books,feelings haiku 5 poetic book,rain
+<Last=última=dernière> {page=página=page}. Outside, <rain=lluvia=pluie>. / The people I have <lived=vivido=vécu> with / [close=cierran=ferment] their paper [door=puerta=porte].
+G Última página. Fuera, lluvia. / La gente con la que he vivido / cierra su puerta de papel. | Dernière page. Dehors, la pluie. / Les gens avec qui j'ai vécu / ferment leur porte de papier.
+R I miss them already. | Ya los echo de menos. | Ils me manquent déjà.
+
+@astronomy,colors_shapes riddle 1 calm moon,night
+I am <round=redonda=ronde> and white. I come at [night=noche=nuit]. Sometimes I am only <half=media=une moitié>. I am the {moon=la luna=la lune}.
+G Soy redonda y blanca. Vengo de noche. A veces soy solo la mitad. Soy la luna. | Je suis ronde et blanche. Je viens la nuit. Parfois je ne suis qu'une moitié. Je suis la lune.
+R The sky is very dark. | El cielo está muy oscuro. | Le ciel est très noir.
+
+@astronomy,people_family diary 2 warm telescope,night
+Dad and I lie in the <grass=hierba=herbe> and {count=contamos=comptons} the stars. He is at [two hundred=doscientos=deux cents]. I am <asleep=dormida=endormie>.
+G Papá y yo nos acostamos en la hierba y contamos las estrellas. Él va por doscientas. Yo estoy dormida. | Papa et moi, on se couche dans l'herbe et on compte les étoiles. Lui en est à deux cents. Moi, je dors.
+R It was a warm evening. | Era una tarde cálida. | C'était une soirée douce.
+K stars | estrellas | étoiles
+
+@astronomy,colors_shapes fact 2 calm planet,space
+Mars <looks=parece=a l'air> {red=rojo=rouge} because there is [rust=óxido=rouille] in its <dust=polvo=poussière>, like on an old bicycle.
+G Marte parece rojo porque hay óxido en su polvo, como en una bicicleta vieja. | Mars a l'air rouge parce qu'il y a de la rouille dans sa poussière, comme sur un vieux vélo.
+R Nobody has been there yet. | Nadie ha estado allí todavía. | Personne n'y est encore allé.
+C Wikipedia, "Mars"
+
+@astronomy,food dialogue 2 funny astronaut,sandwich
+"What do you eat in <space=el espacio=l'espace>?" / "Anything, if I can {catch=atrapar=attraper} it. My [soup=sopa=soupe] is over there."
+G —¿Qué comes en el espacio? / —Cualquier cosa, si puedo atraparla. Mi sopa está por allá. | « Tu manges quoi dans l'espace ? » / « N'importe quoi, si j'arrive à l'attraper. Ma soupe est là-bas. »
+R Here everything floats. | Aquí todo flota. | Ici, tout flotte.
+K Anything | cualquier cosa | n'importe quoi
+
+@astronomy,numbers_math fact 3 excited planet,space
+{Jupiter=Júpiter=Jupiter} is the biggest [planet=planeta=planète] of them all. More than a thousand <Earths=Tierras=Terres> would [fit=caber=tenir] inside it.
+G Júpiter es el planeta más grande de todos. Dentro cabrían más de mil Tierras. | Jupiter est la plus grosse planète de toutes. Plus de mille Terres tiendraient dedans.
+R It has a huge storm. | Tiene una tormenta enorme. | Il y a une énorme tempête.
+C Wikipedia, "Jupiter"
+
+@astronomy,sea fact 3 calm moon,wave
+The moon <pulls=tira de=tire sur> on the [sea=mar=mer], and that is why we have high and low {tides=mareas=marées}. It never even gets [wet=mojada=mouillée].
+G La luna tira del mar, y por eso hay marea alta y marea baja. Y ella ni se moja. | La lune tire sur la mer, et c'est pourquoi il y a des marées hautes et basses. Elle n'est même jamais mouillée.
+R The boats go up and down. | Los barcos suben y bajan. | Les bateaux montent et descendent.
+C Wikipedia, "Tide"
+
+@astronomy,animals riddle 3 calm space,bear
+I am a <bear=osa=ourse>, but I have no fur and I never eat [honey=miel=miel]. I have seven bright {stars=estrellas=étoiles} and I walk around the [north=norte=nord] all night.
+G Soy una osa, pero no tengo pelo y nunca como miel. Tengo siete estrellas brillantes y doy vueltas al norte toda la noche. | Je suis une ourse, mais je n'ai pas de fourrure et je ne mange jamais de miel. J'ai sept étoiles brillantes et je tourne autour du nord toute la nuit.
+R My little sister is near. | Mi hermanita está cerca. | Ma petite sœur est tout près.
+K fur | pelo | fourrure
+
+@astronomy,school_science email 3 funny planet,letter
+Dear {Pluto=Plutón=Pluton}, we are sorry that you are no longer a [planet=planeta=planète]. You are still on our old <poster=póster=affiche>, and we still say [hello=hola=bonjour]. Class 4B
+G Querido Plutón: sentimos que ya no seas un planeta. Sigues en nuestro póster viejo y todavía te saludamos. La clase 4B | Cher Pluton, nous sommes désolés que tu ne sois plus une planète. Tu es toujours sur notre vieille affiche et on te dit encore bonjour. La classe de 4B
+R It is small and far away. | Es pequeño y está lejos. | Il est petit et très loin.
+K no longer | ya no | ne plus
+!usage In 2006 astronomers decided that Pluto is a dwarf planet: round, but too small to clear its path. | En 2006 los astrónomos decidieron que Plutón es un planeta enano: redondo, pero demasiado pequeño para limpiar su camino. | En 2006, les astronomes ont décidé que Pluton est une planète naine : ronde, mais trop petite pour dégager son chemin.
+
+@astronomy,technology fact 4 calm telescope,space
+A <telescope=telescopio=télescope> is a kind of time machine: the [light=luz=lumière] it catches left some stars long before you were {born=naciste=né}.
+G Un telescopio es una especie de máquina del tiempo: la luz que atrapa salió de algunas estrellas mucho antes de que nacieras. | Un télescope est une sorte de machine à remonter le temps : la lumière qu'il capte a quitté certaines étoiles bien avant ta naissance.
+R Clean the glass gently. | Limpia el vidrio con cuidado. | Nettoie le verre doucement.
+K long before | mucho antes | bien avant
+C Wikipedia, "Andromeda Galaxy"
+
+@astronomy,weather riddle 4 calm sun,calendar
+I am <loved=querido=aimé> in winter and avoided in <summer=verano=été>. You must never [look=mirar=regarder] straight at me, though I see you every day. I am the {sun=el sol=le soleil}.
+G En invierno me quieren y en verano me evitan. Nunca debes mirarme de frente, aunque yo te veo todos los días. Soy el sol. | On m'aime en hiver et on m'évite en été. Il ne faut jamais me regarder en face, pourtant je te vois tous les jours. Je suis le soleil.
+R Take your dark glasses. | Lleva tus gafas oscuras. | Prends tes lunettes noires.
+
+@astronomy,feelings saying 4 warm moon,happy
+When the results came, she was over the {moon=luna=lune}; her [mother=madre=mère] had to <ring=llamar=appeler> three times to get her back down.
+G Cuando llegaron los resultados estaba loca de alegría; su madre tuvo que llamar tres veces para que bajara de la luna. | Quand les résultats sont arrivés, elle était folle de joie ; sa mère a dû appeler trois fois pour la faire redescendre de la lune.
+R She passed every exam. | Aprobó todos los exámenes. | Elle a réussi tous ses examens.
+!idiom Over the moon means very, very happy. | «Over the moon» quiere decir loca de alegría, contentísima. | « Over the moon » veut dire folle de joie, aux anges.
+N
+
+@biology,animals fact 2 funny mouse,feather
+A <baby=bebé=bébé> hedgehog is called a hoglet, a baby swan is a cygnet, and a baby [goat=cabra=chèvre] is just a {kid=cabrito (y también: niño)=chevreau (et aussi : enfant)}.
+G La cría del erizo se llama «hoglet», la del cisne «cygnet», y la de la cabra es simplemente «kid». | Le petit du hérisson s'appelle « hoglet », celui du cygne « cygnet », et celui de la chèvre, simplement « kid ».
+R My parents call me that. | Mis padres me llaman así. | Mes parents m'appellent comme ça.
+K hedgehog | erizo | hérisson
+K swan | cisne | cygne
+C Wikipedia, "Hedgehog"; Wikipedia, "Goat"; Wikipedia, "Swan"
+!pun Kid is a young goat, and in everyday English also a child. | «Kid» es un cabrito y, en el inglés de cada día, también un niño. | « Kid », c'est un chevreau et, dans l'anglais de tous les jours, un enfant.
+~ kid | a young goat | cabrito | chevreau
+~ kid | a child | niño, niña | enfant
+N
+
+@biology,gardening fact 1 calm plant,sun
+A <plant=planta=plante> needs [water=agua=eau], air and {light=luz=lumière}. It does not need [homework=deberes=devoirs].
+G Una planta necesita agua, aire y luz. No necesita deberes. | Une plante a besoin d'eau, d'air et de lumière. Elle n'a pas besoin de devoirs.
+R My flowers grow slowly. | Mis flores crecen despacio. | Mes fleurs poussent doucement.
+C Wikipedia, "Photosynthesis"
+
+@biology,body_health riddle 2 calm skeleton,person
+You have more than two hundred of us. We are <hard=duros=durs> and white, and we hold you [up=de pie=debout]. We are your {bones=huesos=os}.
+G Tienes más de doscientos de nosotros. Somos duros y blancos y te mantenemos de pie. Somos tus huesos. | Tu en as plus de deux cents. Nous sommes durs et blancs, et nous te tenons debout. Nous sommes tes os.
+R Milk is good for us. | La leche nos hace bien. | Le lait nous fait du bien.
+K hold | sostenemos | tenons
+
+@biology,animals riddle 2 calm frog,water
+First I have a tail and live in the [water=agua=eau]. Then I get <legs=patas=pattes> and I say {ribbit=croac=coâ}. I am a [frog=rana=grenouille].
+G Primero tengo cola y vivo en el agua. Luego me salen patas y digo croac. Soy una rana. | D'abord j'ai une queue et je vis dans l'eau. Puis il me pousse des pattes et je dis coâ. Je suis une grenouille.
+R I love flies for lunch. | Me encantan las moscas de almuerzo. | J'adore les mouches au déjeuner.
+K tail | cola | queue
+
+@biology,food fact 3 funny fruit,tree
+A <strawberry=fresa=fraise> is not really a berry, but a {banana=plátano, banana=banane} is. Plants did not [ask=preguntaron=demandé] us first.
+G La fresa no es realmente una baya, pero el plátano sí. Las plantas no nos preguntaron antes. | La fraise n'est pas vraiment une baie, mais la banane, si. Les plantes ne nous ont pas demandé notre avis.
+R It is long and yellow. | Es larga y amarilla. | C'est long et jaune.
+K berry | baya | baie
+C Wikipedia, "Berry (botany)"
+
+@biology,school_science diary 3 funny microscope,school
+Under the <microscope=microscopio=microscope> my [hair=pelo=cheveu] looks like a {rope=cuerda=corde}. Under the microscope my friend's sandwich looks like a good <reason=razón=raison> to bring my [own=propio=propre].
+G Bajo el microscopio mi pelo parece una cuerda. Bajo el microscopio el sándwich de mi amigo parece una buena razón para traer el mío. | Au microscope, mon cheveu ressemble à une corde. Au microscope, le sandwich de mon ami ressemble à une bonne raison d'apporter le mien.
+R We also looked at salt. | También miramos la sal. | On a aussi regardé du sel.
+
+@biology,animals joke 3 funny fish,school
+Why are fish so <clever=listos=malins>? Because they live in {schools=bancos de peces (y también: escuelas)=bancs de poissons (et aussi : écoles)}, and nobody there can [forget=olvidar=oublier] their swimming things.
+G ¿Por qué los peces son tan listos? Porque viven en «schools», y allí nadie puede olvidar sus cosas de nadar. | Pourquoi les poissons sont-ils si malins ? Parce qu'ils vivent dans des « schools », et que personne n'y oublie ses affaires de natation.
+R They never raise a hand. | Nunca levantan la mano. | Ils ne lèvent jamais la main.
+!pun A school is where children learn, and also a large group of fish. | «School» es una escuela y también un banco de peces. | « School », c'est une école, et aussi un banc de poissons.
+~ school | a place to learn | escuela | école
+~ school | a big group of fish | banco de peces | banc de poissons
+N
+
+@biology,nature fact 4 calm tree,leaf
+{Trees=los árboles=les arbres} breathe out the [oxygen=oxígeno=oxygène] we need. It is a good <exchange=intercambio=échange>, and nobody has ever sent a [bill=factura=facture].
+G Los árboles sueltan el oxígeno que nosotros necesitamos. Es un buen intercambio, y nadie ha mandado nunca una factura. | Les arbres rejettent l'oxygène dont nous avons besoin. C'est un bon échange, et personne n'a jamais envoyé de facture.
+R Their leaves do the work. | Sus hojas hacen el trabajo. | Leurs feuilles font le travail.
+C Wikipedia, "Photosynthesis"
+
+@biology,animals,sea fact 4 calm octopus,sea
+An octopus can change its {colour=color=couleur} in less than a <second=segundo=seconde>. That makes [hide=escondite (jugar al)=cache-cache (jouer à)] and seek a very long game.
+G Un pulpo puede cambiar de color en menos de un segundo. Así el escondite se vuelve un juego muy largo. | Une pieuvre peut changer de couleur en moins d'une seconde. À cache-cache, la partie est donc très longue.
+R It is behind that rock. | Está detrás de esa roca. | Elle est derrière ce rocher.
+K octopus | pulpo | pieuvre
+C Wikipedia, "Cephalopod"
+
+@biology,body_health haiku 5 poetic heart,night
+In the quiet bed / the {heart=corazón=cœur} goes on [knocking=llamando=frapper], / <asking=pidiendo=demander> for nothing.
+G En la cama quieta / el corazón sigue llamando / sin pedir nada. | Dans le lit tranquille / le cœur continue de frapper, / sans rien demander.
+R Good night to both of us. | Buenas noches a los dos. | Bonne nuit à nous deux.
+K quiet | quieta, en silencio | tranquille, silencieux
+
+@biology,gardening saying 4 calm garden,friend
+He has green {fingers=dedos=doigts}: even the [umbrella=paraguas=parapluie] he left in the <garden=jardín=jardin> grew two new leaves.
+G Tiene muy buena mano con las plantas: hasta al paraguas que dejó en el jardín le salieron dos hojas nuevas. | Il a la main verte : même le parapluie qu'il a laissé dans le jardin a fait deux nouvelles feuilles.
+R Mine has only thumbs. | El mío solo tiene pulgares. | Le mien n'a que des pouces.
+!idiom To have green fingers means that plants grow well for you. In American English it is a green thumb. | «Tener dedos verdes» es tener buena mano para las plantas. En Estados Unidos se dice «green thumb», pulgar verde. | « Avoir les doigts verts », c'est avoir la main verte. Aux États-Unis, on dit « green thumb », le pouce vert.
+N

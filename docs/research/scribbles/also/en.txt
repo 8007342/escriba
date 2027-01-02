@@ -450,7 +450,7 @@ astronomy.1c night
 astronomy.2 Earth
 astronomy.2b three
 astronomy.4 day
-astronomy.4b year
+astronomy.4b months
 astronomy.5b moon
 astronomy.5c years
 astronomy.6 comet

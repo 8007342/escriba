@@ -1569,9 +1569,9 @@
 많이 | a lot | mucho | beaucoup
 = vitamin | la vitamina | la vitamine
 @world.10
-넓고 < 넓다
+둥글고 < 둥글다
+누웠다 < 눕다
 오늘 | today | hoy | aujourd'hui
-할 일 | things to do | cosas que hacer | choses à faire
 = the world | el mundo | le monde
 !joke A big thought, and then a nap. | Un gran pensamiento, y luego una siesta. | Une grande pensée, puis une sieste.
 @chemistry.1
@@ -2063,7 +2063,7 @@
 왜 | why | por qué | pourquoi
 갔을까 | did it go | habrá ido | est-il allé
 = virus | virus | virus
-!pun 바이러스에 걸리다 is to catch a virus, and it is said of people and of computers. | 바이러스에 걸리다 es «contraer un virus», y se dice de personas y de ordenadores. | 바이러스에 걸리다, c'est attraper un virus, et cela se dit des gens et des ordinateurs.
+!pun 바이러스에 걸리다 is to catch a virus, and it is said of people and of computers. | 바이러스에 걸리다 es «pillar un virus», y se dice de personas y de ordenadores. | 바이러스에 걸리다, c'est attraper un virus, et cela se dit des gens et des ordinateurs.
 ~ 바이러스 [baireoseu] | virus | virus | virus
 ~ 걸리다 [geollida] | to catch (an illness) | contraer (una enfermedad) | attraper (une maladie)
 @technology.4
@@ -2337,7 +2337,7 @@
 빈 < 비다
 대니 < 대다
 살고 < 살다
-껍데기 | shell | concha de mar | coquille
+껍데기 | shell | cáscara, caracola | coquille
 귀 | ear | oído | oreille
 아직 | still | todavía | encore
 = sea | el mar | la mer

@@ -329,7 +329,7 @@
 ~ 林 [hayashi] | grove, small wood | arboleda | bosquet
 ~ 森 [mori] | forest | bosque | forêt
 @nature.4
-とらないで | don't pick | no cojáis | ne cueillez pas
+とらないで | don't pick | no corten | ne cueillez pas
 = packed lunch | el almuerzo | pique-nique
 @nature.5
 ねぼけた | sleepy, half awake | medio dormido | mal réveillé
@@ -1216,7 +1216,7 @@
 = ladybird | mariquita | coccinelle
 @gardening.9
 たくさん | a lot | muchos | beaucoup
-とれました | were picked | hemos recogido | on a cueilli
+とれました | were picked | hemos recolectado | on a cueilli
 ドア | door | puerta | porte
 十本 | ten (long things) | diez (cosas largas) | dix (choses longues)
 明日 | tomorrow | mañana | demain

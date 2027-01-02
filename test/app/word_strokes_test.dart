@@ -48,7 +48,7 @@ void main() {
     // Left out: 13 with vowel points.
     'hebr': (355, 342),
     // Letters whose joined form no source settles (tool/refs/arabic).
-    'arab': (352, 267),
+    'arab': (352, 268),
     // Letters and signs no source settles (tool/refs/print).
     'deva': (294, 45),
     'hang': (295, 295),

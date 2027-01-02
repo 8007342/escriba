@@ -748,10 +748,10 @@
 شيئا | anything | nada | rien
 = it means | significa | il signifie
 @feelings.9
-كرسي | a chair | una silla | une chaise
-طوال | all through | durante todo | tout au long de
-أي مكان | any place | ningún sitio | nulle part
-= it takes you | te lleva | il t'emmène
+ضيف | a guest | un huésped | un invité
+يأتي | it comes | viene | il vient
+بلا | without | sin | sans
+= it has its fill | se sacia | il est rassasié
 @feelings.10
 = I love you | te quiero | je t'aime
 @clothing.1
@@ -1029,7 +1029,7 @@
 الماء | water | agua | de l'eau
 درس | the lesson of | la lección de | la leçon de
 = big | grande | grande
-!joke They took the big spoon, and the food is so salty that everybody is thirsty. | Cogieron la cuchara grande, y la comida está tan salada que todos tienen sed. | Ils ont pris la grande cuillère, et le plat est si salé que tout le monde a soif.
+!joke They took the big spoon, and the food is so salty that everybody is thirsty. | Tomaron la cuchara grande, y la comida está tan salada que todos tienen sed. | Ils ont pris la grande cuillère, et le plat est si salé que tout le monde a soif.
 @cooking.10
 أول من | the first who | el primero que | le premier qui
 وآخر من | and the last who | y el último que | et le dernier qui

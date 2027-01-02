@@ -696,7 +696,7 @@ holidays.6b couronne
 holidays.6c galette
 holidays.7 dragon
 holidays.7b rues
-holidays.7c papier
+holidays.7c tissu
 holidays.8c ans
 holidays.10 bougie
 holidays.10b huitième

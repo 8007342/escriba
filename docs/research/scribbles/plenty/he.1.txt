@@ -1,0 +1,461 @@
+# Hebrew, first part. The format: tool/scribbles/plenty.lua.
+@actions,people_family diary 1 warm baby,hand
+אחותי הקטנה [הולכת=walks=camina=marche]! שלושה צעדים, ואז היא {יושבת=sits down=se sienta=s'assoit} <וצוחקת=and laughs=y se ríe=et rit>
+G My little sister is walking! Three steps, and then she sits down and laughs | ¡Mi hermanita camina! Tres pasos, y entonces se sienta y se ríe | Ma petite sœur marche ! Trois pas, puis elle s'assoit et rit
+R כולנו מחאנו כפיים | We all clapped | Todos aplaudimos | On a tous applaudi
+K צעדים | steps | pasos | pas
+Y achoti haktana holechet! shlosha tse'adim, ve'az hi yoshevet vetsocheket
+@actions,sea dialogue 1 funny swimmer,water
+אתה יודע {לשחות=to swim=nadar=nager}? כן, אם יש [מים=water=agua=de l'eau] <ומציל=and a lifeguard=y socorrista=et un maître-nageur>
+G Can you swim? Yes, if there is water and a lifeguard | ¿Sabes nadar? Sí, si hay agua y socorrista | Tu sais nager ? Oui, s'il y a de l'eau et un maître-nageur
+R הכפכפים נשארו בחול | The flip-flops stayed in the sand | Las chanclas se quedaron en la arena | Les tongs sont restées dans le sable
+Y ata yode'a lischot? ken, im yesh mayim umatsil
+@actions,home sign 2 funny door,hand
+{למשוך=pull=tirar=tirer}, לא [לדחוף=push=empujar=pousser]. הדלת עייפה מן <הוויכוח=the argument=la discusión=la dispute>
+G Pull, do not push. The door is tired of the argument | Tirar, no empujar. La puerta está cansada de la discusión | Tirer, ne pas pousser. La porte est fatiguée de la dispute
+R גם אני טעיתי הבוקר | I got it wrong this morning too | Yo también me equivoqué esta mañana | Moi aussi, je me suis trompé ce matin
+K הדלת | the door | la puerta | la porte
+Y limshoch, lo lidchof. hadelet ayefa min havikuach
+@actions,art_books riddle 2 funny pillow,lamp
+פותחים אותי ולא נכנסים, {הופכים=turn over=dan la vuelta=on tourne} לי דפים ולא [זזים=move=se mueven=on bouge]. אני <הספר=the book=el libro=le livre>!
+G People open me and do not go in, they turn my pages and do not move. I am the book! | Me abren y no entran, pasan mis páginas y no se mueven. ¡Soy el libro! | On m'ouvre sans entrer, on tourne mes pages sans bouger. Je suis le livre !
+R אל תקפלו לי אוזן | Do not fold my ear | No me doblen la oreja | Ne me cornez pas l'oreille
+K דפים | pages | páginas | des pages
+A book
+Y potchim oti velo nichnasim, hofchim li dapim velo zazim. ani hasefer!
+@actions,technology joke 3 funny phone,shower
+הוא אמר: אני כבר {בדרך=on the way=en camino=en route}! מאחורי [הקול=the voice=la voz=la voix] שלו שמעתי <מקלחת=a shower=una ducha=une douche>
+G He said: I am already on my way! Behind his voice I heard a shower | Dijo: ¡ya voy en camino! Detrás de su voz oí una ducha | Il a dit : je suis déjà en route ! Derrière sa voix, j'ai entendu une douche
+R יש לו קצף על האוזן | He has foam on his ear | Tiene espuma en la oreja | Il a de la mousse sur l'oreille
+K מאחורי | behind | detrás de | derrière
+N
+Y hu amar: ani kvar baderech! me'achorei hakol shelo shamati miklachat
+@actions,nature haiku 5 poetic tree,bench
+{לחכות=to wait=esperar=attendre}. / העץ עושה את זה [טוב=well=bien=bien] ממני, / בלי <שעון=a clock, a watch=reloj=montre>
+G To wait. / The tree does it better than I do, / without a watch | Esperar. / El árbol lo hace mejor que yo, / sin reloj | Attendre. / L'arbre le fait mieux que moi, / sans montre
+R שבי לידו קצת | Sit beside it a little | Siéntate un rato a su lado | Assieds-toi un peu à côté de lui
+Y lechakot. / ha'ets ose et ze tov mimeni, / bli sha'on
+@actions,music poem 3 warm dance,broom
+{רקדי=dance=baila=danse} עם המטאטא, הוא לא דורך על [רגליים=feet=pies=pieds], / <שירי=sing=canta=chante> במקלחת, המים מוחאים כפיים
+G Dance with the broom, it does not step on feet, / sing in the shower, the water claps its hands | Baila con la escoba, no pisa los pies, / canta en la ducha, el agua aplaude | Danse avec le balai, il ne marche pas sur les pieds, / chante sous la douche, l'eau applaudit
+R השכן מבקש הדרן | The neighbour asks for an encore | El vecino pide un bis | Le voisin demande un bis
+K המטאטא | the broom | la escoba | le balai
+Y rikdi im hamat'ate, hu lo dorech al raglayim, / shiri bamiklachat, hamayim mochaim kapayim
+@actions,cooking list 2 funny sandwich,mouth
+לפתוח [פה=mouth=boca=bouche], {לנגוס=bite=morder=mordre}, ללעוס, ואז לחפש את הטחינה על <החולצה=the shirt=la camisa=la chemise>
+G Open your mouth, bite, chew, and then look for the tahini on your shirt | Abrir la boca, morder, masticar y luego buscar la tahina en la camisa | Ouvrir la bouche, mordre, mâcher, puis chercher la tahina sur sa chemise
+R הפיתה הייתה מלאה מדי | The pita was too full | La pita estaba demasiado llena | La pita était trop pleine
+K ללעוס | chew | masticar | mâcher
+Y liftoach pe, lingos, lil'os, ve'az lechapes et hatchina al hachultsa
+@actions,feelings diary 2 warm smile
+כל בוקר אני [מחייך=smile=sonrío=souris] אל האיש {במראה=in the mirror=en el espejo=dans le miroir}. עד היום הוא תמיד החזיר לי <חיוך=a smile=una sonrisa=un sourire>
+G Every morning I smile at the man in the mirror. So far he has always given me a smile back | Cada mañana le sonrío al hombre del espejo. Hasta hoy siempre me ha devuelto la sonrisa | Chaque matin, je souris à l'homme du miroir. Jusqu'ici, il m'a toujours rendu mon sourire
+R גם השיער שלו לא מסודר | His hair is untidy too | Él también va despeinado | Lui aussi est mal coiffé
+A mirror
+Y kol boker ani mechayech el ha'ish bamar'a. ad hayom hu tamid hechzir li chiyuch
+@actions,school_science sign 1 calm library,whisper
+{ששש=shhh=chsss=chut}! כאן [לוחשים=people whisper=se susurra=on chuchote]. הספרים <ישנים=are asleep=duermen=dorment>
+G Shhh! Here people whisper. The books are asleep | ¡Chsss! Aquí se susurra. Los libros duermen | Chut ! Ici, on chuchote. Les livres dorment
+R המילון כבר נוחר | The dictionary is snoring already | El diccionario ya ronca | Le dictionnaire ronfle déjà
+K הספרים | the books | los libros | les livres
+Y shshsh! kan lochashim. hasfarim yeshenim
+@actions,biology riddle 2 funny mouth,hand
+הפה שלי נפתח, אבל אני לא מדבר ולא [אוכל=eat=como=mange]. עוד שנייה גם {אתה=you=tú=toi} תעשה את זה. אני <מפהק=am yawning=bostezo=bâille>!
+G My mouth opens, but I am not talking and not eating. In a second you will do it too. I am yawning! | Se me abre la boca, pero no hablo ni como. En un segundo tú también lo harás. ¡Bostezo! | Ma bouche s'ouvre, mais je ne parle pas et je ne mange pas. Dans une seconde, toi aussi tu le feras. Je bâille !
+R לילה טוב לשנינו | Good night to both of us | Buenas noches a los dos | Bonne nuit à tous les deux
+K הפה | the mouth | la boca | la bouche
+Y hape sheli niftach, aval ani lo medaber velo ochel. od shniya gam ata ta'ase et ze. ani mefahek!
+@actions,world saying 4 warm sandwich
+דודה שלי אומרת: {הר=a mountain=una montaña=une montagne} גדול עולים צעד אחר צעד. אחרי כל [שעה=hour=hora=heure] היא פותחת <סנדוויץ'=a sandwich=un bocadillo=un sandwich>
+G My aunt says: you climb a big mountain step by step. After every hour she opens a sandwich | Mi tía dice: una montaña grande se sube paso a paso. Después de cada hora abre un bocadillo | Ma tante dit : une grande montagne se monte pas à pas. Après chaque heure, elle ouvre un sandwich
+R הגענו לפסגה בלי אוכל | We reached the top with no food left | Llegamos a la cima sin comida | On est arrivés au sommet sans rien à manger
+N
+A mountain
+Y doda sheli omeret: har gadol olim tsa'ad achar tsa'ad. acharei kol sha'a hi potachat sendvich
+@actions,work joke 3 funny ladder
+כמה אנשים צריך כדי להחליף {נורה=a bulb=una bombilla=une ampoule}? [אחד=one=uno=un] על הסולם, ושישה למטה שאומרים לו <איך=how=cómo=comment>
+G How many people does it take to change a bulb? One on the ladder, and six below who tell him how | ¿Cuánta gente hace falta para cambiar una bombilla? Uno en la escalera y seis abajo que le dicen cómo | Combien de personnes faut-il pour changer une ampoule ? Une sur l'échelle, et six en bas qui lui disent comment
+R בינתיים יש לנו נר | Meanwhile we have a candle | Mientras tanto, tenemos una vela | En attendant, on a une bougie
+K הסולם | the ladder | la escalera | l'échelle
+A lamp
+Y kama anashim tsarich kedei lehachlif nura? echad al hasulam, veshisha lemata she'omrim lo eich
+@actions,gardening dialogue 2 funny dog,soil
+למה הכלב {חופר=is digging=cava=creuse}? הוא מחפש [עצם=a bone=un hueso=un os]. ומה הוא מצא? את <המפתחות=the keys=las llaves=les clés> שלנו!
+G Why is the dog digging? He is looking for a bone. And what has he found? Our keys! | ¿Por qué cava el perro? Busca un hueso. ¿Y qué encontró? ¡Nuestras llaves! | Pourquoi le chien creuse-t-il ? Il cherche un os. Et qu'a-t-il trouvé ? Nos clés !
+R עכשיו הוא מקבל ביסקוויט | Now he gets a biscuit | Ahora recibe una galleta | Maintenant, il a droit à un biscuit
+K מצא | found | encontró | a trouvé
+Y lama hakelev chofer? hu mechapes etsem. uma hu matsa? et hamaftechot shelanu!
+@astronomy,people_family diary 1 warm walk
+הירח {הולך=walks=camina=marche} איתי [הביתה=home=a casa=à la maison]. אני עומד, וגם הוא <עומד=stands still=se para=s'arrête>!
+G The moon walks home with me. I stand still, and it stands still too! | La Luna camina conmigo a casa. Yo me paro, ¡y ella también! | La Lune rentre à la maison avec moi. Je m'arrête, et elle aussi !
+R הוא לא נכנס לבית | It does not come into the house | No entra en casa | Elle n'entre pas dans la maison
+K הירח | the moon | la Luna | la Lune
+N
+A moon
+Y hayareach holech iti habayta. ani omed, vegam hu omed!
+@astronomy,school_science fact 2 calm planet,sun
+סביב השמש יש {שמונה=eight=ocho=huit} כוכבי לכת. [צדק=Jupiter=Júpiter=Jupiter] הוא הגדול, וכוכב חמה הוא <הקטן=the small one=el pequeño=la petite>
+G Around the sun there are eight planets. Jupiter is the big one, and Mercury is the small one | Alrededor del Sol hay ocho planetas. Júpiter es el grande y Mercurio el pequeño | Autour du Soleil, il y a huit planètes. Jupiter est la grande, et Mercure la petite
+R אנחנו השלישיים מן השמש | We are the third from the sun | Somos los terceros desde el Sol | Nous sommes les troisièmes à partir du Soleil
+K כוכבי לכת | planets | planetas | planètes
+C Wikipedia, "Planet"; Wikipedia, "Mercury (planet)"; Wikipedia, "Jupiter"
+Y sviv hashemesh yesh shmona kochvei lechet. tsedek hu hagadol, vekochav chama hu hakatan
+@astronomy,physics fact 3 excited bus,jump
+על {הירח=the moon=la Luna=la Lune} אתם שוקלים פי שישה [פחות=less=menos=moins]. קפיצה טובה יכולה להביא אתכם לגובה של <אוטובוס=a bus=un autobús=un bus>
+G On the moon you weigh six times less. A good jump can take you to the height of a bus | En la Luna pesan seis veces menos. Un buen salto puede llevarlos a la altura de un autobús | Sur la Lune, vous pesez six fois moins. Un bon saut peut vous amener à la hauteur d'un bus
+R רק אל תשכחו לרדת | Just do not forget to come down | Pero no olviden bajar | N'oubliez pas de redescendre
+K קפיצה | a jump | un salto | un saut
+C Wikipedia, "Gravitation of the Moon"
+Y al hayareach atem shoklim pi shisha pachot. kfitsa tova yechola lehavi etchem legova shel otobus
+@astronomy,colors_shapes fact 2 calm planet,bicycle
+מאדים {אדום=red=rojo=rouge} כי יש [חלודה=rust=óxido=de la rouille] באבק שלו, כמו על <אופניים=a bicycle=una bicicleta=un vélo> ישנים
+G Mars is red because there is rust in its dust, as on an old bicycle | Marte es rojo porque hay óxido en su polvo, como en una bicicleta vieja | Mars est rouge parce qu'il y a de la rouille dans sa poussière, comme sur un vieux vélo
+R גם השם שלו קשור לזה | Its name has to do with this too | Su nombre también tiene que ver con esto | Son nom aussi a un rapport avec ça
+K באבק | in the dust | en el polvo | dans la poussière
+!usage The Hebrew name of Mars, מאדים, comes from the same root as אדום, red. | El nombre hebreo de Marte, מאדים, viene de la misma raíz que אדום, rojo. | Le nom hébreu de Mars, מאדים, vient de la même racine que אדום, rouge.
+C Wikipedia, "Mars"
+Y ma'adim adom ki yesh chaluda ba'avak shelo, kmo al ofanayim yeshanim
+@astronomy,travel_places joke 3 funny rocket,hotel
+נפתח מלון על הירח. {החדרים=the rooms=las habitaciones=les chambres} זולים, [הנוף=the view=la vista=la vue] נהדר, אבל הפיצה מגיעה אחרי שלושה <ימים=days=días=jours>
+G A hotel has opened on the moon. The rooms are cheap, the view is wonderful, but the pizza arrives after three days | Han abierto un hotel en la Luna. Las habitaciones son baratas, la vista es magnífica, pero la pizza llega a los tres días | Un hôtel a ouvert sur la Lune. Les chambres sont bon marché, la vue est magnifique, mais la pizza arrive au bout de trois jours
+R היא קפואה, אבל עפה יפה | It is frozen, but it flies nicely | Está helada, pero vuela bien | Elle est gelée, mais elle vole bien
+K נהדר | wonderful | magnífico | magnifique
+Y niftach malon al hayareach. hachadarim zolim, hanof nehedar, aval hapitsa magi'a acharei shlosha yamim
+@astronomy,home haiku 5 poetic lamp
+הפסקת {חשמל=electricity (הפסקת חשמל: power cut)=electricidad (הפסקת חשמל: apagón)=électricité (הפסקת חשמל: panne de courant)}. / כל [הרחוב=the street=la calle=la rue] יוצא החוצה / לראות <כוכבים=stars=estrellas=des étoiles>
+G A power cut. / The whole street goes outside / to see stars | Un apagón. / Toda la calle sale / a ver estrellas | Panne de courant. / Toute la rue sort / voir les étoiles
+R השכנים סוף סוף נפגשו | The neighbours met at last | Por fin los vecinos se conocieron | Les voisins se sont enfin rencontrés
+A star,stars
+Y hafsakat chashmal. / kol harechov yotse hachutsa / lir'ot kochavim
+@astronomy,time_calendar fact 4 poetic star,hourglass
+{טלסקופ=a telescope=un telescopio=un télescope} הוא מין מכונת [זמן=time=tiempo=temps]: האור של גלקסיות רחוקות יצא לדרך לפני מיליוני <שנים=years=años=années>
+G A telescope is a kind of time machine: the light of distant galaxies set out millions of years ago | Un telescopio es una especie de máquina del tiempo: la luz de galaxias lejanas partió hace millones de años | Un télescope est une sorte de machine à remonter le temps : la lumière de galaxies lointaines est partie il y a des millions d'années
+R תגידו שלום לעבר | Say hello to the past | Saluden al pasado | Dites bonjour au passé
+K האור | the light | la luz | la lumière
+C Wikipedia, "Andromeda Galaxy"
+Y teleskop hu min mechonat zman: ha'or shel galaksiyot rechokot yatsa laderech lifnei milyonei shanim
+@astronomy,sea fact 3 warm moon,wave
+הירח {מושך=pulls=tira=tire} את הים בלי לגעת בו, ולכן יש [גאות=high tide=marea alta=marée haute] ושפל, ולכן <המגבת=the towel=la toalla=la serviette> שלך רטובה
+G The moon pulls the sea without touching it, and so there is high tide and low tide, and so your towel is wet | La Luna tira del mar sin tocarlo, y por eso hay marea alta y baja, y por eso tu toalla está mojada | La Lune tire la mer sans la toucher : voilà pourquoi il y a marée haute et marée basse, et pourquoi ta serviette est mouillée
+R תזוז קצת אחורה | Move back a little | Échate un poco atrás | Recule un peu
+K רטובה | wet | mojada | mouillée
+C Wikipedia, "Tide"
+Y hayareach moshech et hayam bli laga'at bo, velachen yesh ge'ut veshefel, velachen hamagevet shelcha retuva
+@astronomy,business email 4 funny letter | מכתב לפלוטו = michtav lepluto
+פלוטו היקר, לצערנו אינך עוד {כוכב=star; (with לכת) planet=estrella; planeta=étoile ; planète} לכת. נשמח לראותך בכל זאת [בפגישות=at the meetings=en las reuniones=aux réunions], ויש לך אצלנו <כיסא=a chair=una silla=une chaise> קבוע
+G Dear Pluto, we are sorry to say you are no longer a planet. We will be glad to see you at the meetings all the same, and you have a chair of your own with us | Querido Plutón: lamentamos decirle que ya no es un planeta. Aun así nos alegrará verlo en las reuniones, y aquí tiene su silla fija | Cher Pluton, nous avons le regret de vous dire que vous n'êtes plus une planète. Nous serons tout de même heureux de vous voir aux réunions, et vous avez chez nous une chaise attitrée
+R הוא ענה: אני רחוק | He answered: I am far away | Contestó: estoy lejos | Il a répondu : je suis loin
+K לצערנו | to our regret | lamentablemente | à notre regret
+A planet
+Y pluto hayakar, letsa'arenu eincha od kochav lechet. nismach lir'otcha bechol zot bapgishot, veyesh lecha etslenu kise kavu'a
+@biology,animals fact 1 excited nest
+האפרוח שובר את {הביצה=the egg=el huevo=l'œuf} מבפנים [ואומר=and says=y dice=et dit]: ציף ציף! זאת <הדלת=the door=la puerta=la porte> הראשונה שלו
+G The chick breaks the egg from the inside and says: cheep cheep! It is his first door | El pollito rompe el huevo desde dentro y dice: ¡pío, pío! Es su primera puerta | Le poussin casse l'œuf de l'intérieur et dit : cui-cui ! C'est sa première porte
+R אמא שלו מחכה בחוץ | His mother is waiting outside | Su mamá lo espera fuera | Sa maman l'attend dehors
+K האפרוח | the chick | el pollito | le poussin
+C Wikipedia, "Egg tooth"
+A egg
+Y ha'efroach shover et habeitsa mibifnim ve'omer: tsif tsif! zot hadelet harishona shelo
+@biology,body_health riddle 2 funny leg
+אנחנו יותר ממאתיים, {גרות=live=vivimos=habitons} מתחת [לעור=the skin=la piel=la peau] שלך ומחזיקות אותך ישר. אנחנו <העצמות=the bones=los huesos=les os>!
+G We are more than two hundred, we live under your skin and hold you upright. We are the bones! | Somos más de doscientos, vivimos bajo tu piel y te mantenemos derecho. ¡Somos los huesos! | Nous sommes plus de deux cents, nous habitons sous ta peau et te tenons droit. Nous sommes les os !
+R תנו לנו לנוח קצת | Let us rest a little | Déjennos descansar un poco | Laissez-nous nous reposer un peu
+K מחזיקות | hold | sostenemos | tenons
+C Wikipedia, "Human skeleton"
+A skeleton,bone
+Y anachnu yoter mimatayim, garot mitachat la'or shelcha umachzikot otcha yashar. anachnu ha'atsamot!
+@biology,nature fact 3 calm leaf,autumn
+בסתיו הירוק {עוזב=leaves=se va de=quitte} את העלים. [הצהוב=the yellow=el amarillo=le jaune] היה שם כל <הקיץ=the summer=el verano=l'été>, רק לא ראו אותו
+G In autumn the green leaves the leaves. The yellow was there all summer, only nobody saw it | En otoño el verde se va de las hojas. El amarillo estuvo ahí todo el verano, solo que no se veía | En automne, le vert quitte les feuilles. Le jaune était là tout l'été, seulement on ne le voyait pas
+R סבלנות היא צבע יפה | Patience is a beautiful colour | La paciencia es un color bonito | La patience est une belle couleur
+K בסתיו | in autumn | en otoño | en automne
+C Wikipedia, "Autumn leaf color"
+Y bastav hayarok ozev et ha'alim. hatsahov haya sham kol hakayits, rak lo ra'u oto
+@biology,gardening fact 1 calm plant,sun
+הצמח צריך {מים=water=agua=de l'eau}, אוויר [ואור=and light=y luz=et de la lumière]. הוא לא צריך <נעליים=shoes=zapatos=de chaussures>
+G A plant needs water, air and light. It does not need shoes | La planta necesita agua, aire y luz. No necesita zapatos | La plante a besoin d'eau, d'air et de lumière. Elle n'a pas besoin de chaussures
+R הוא אף פעם לא ממהר | It is never in a hurry | Nunca tiene prisa | Elle n'est jamais pressée
+K הצמח | the plant | la planta | la plante
+C Wikipedia, "Photosynthesis"
+Y hatsemach tsarich mayim, avir ve'or. hu lo tsarich na'alayim
+@biology,sea fact 3 funny octopus,colour
+תמנון יכול להחליף {צבע=colour=color=couleur} בפחות [משנייה=than a second=de un segundo=d'une seconde]. אל תשחקו איתו <מחבואים=hide and seek=al escondite=à cache-cache>
+G An octopus can change colour in less than a second. Do not play hide and seek with it | Un pulpo puede cambiar de color en menos de un segundo. No jueguen con él al escondite | Une pieuvre peut changer de couleur en moins d'une seconde. Ne jouez pas à cache-cache avec elle
+R אולי הוא עומד מאחוריכם | Perhaps it is standing behind you | Quizá está detrás de ustedes | Elle est peut-être derrière vous
+K תמנון | an octopus | un pulpo | une pieuvre
+C Wikipedia, "Cephalopod"
+Y tamnun yachol lehachlif tseva befachot mishniya. al tesachaku ito machbo'im
+@biology,food fact 4 funny strawberry
+בשביל בוטנאי, {הבננה=the banana=el plátano=la banane} היא ענבה, אבל [התות=the strawberry=la fresa=la fraise] לא. אף אחד לא סיפר את זה <לריבה=to the jam=a la mermelada=à la confiture>
+G To a botanist the banana is a berry, but the strawberry is not. Nobody told the jam | Para un botánico el plátano es una baya, pero la fresa no. Nadie se lo contó a la mermelada | Pour un botaniste, la banane est une baie, mais pas la fraise. Personne ne l'a dit à la confiture
+R שניהם טעימים ביוגורט | Both are good in yoghurt | Los dos están ricos con yogur | Les deux sont bonnes dans le yaourt
+K ענבה | a berry (in botany) | una baya (en botánica) | une baie (en botanique)
+C Wikipedia, "Berry (botany)"
+A banana
+Y bishvil botanai, habanana hi anava, aval hatut lo. af echad lo siper et ze lariba
+@biology,people_family saying 3 warm family,nose
+האף שלי {מאבא=from Dad=de papá=de papa}, העיניים מאמא, [והעקשנות=and the stubbornness=y la terquedad=et l'entêtement] מסבתא, ולה עוד נשאר <הרבה=a lot=mucho=beaucoup>
+G My nose is from Dad, my eyes from Mum and my stubbornness from Grandma, and she still has a lot left | La nariz es de papá, los ojos de mamá y la terquedad de la abuela, y a ella todavía le queda mucha | Mon nez vient de papa, mes yeux de maman et mon entêtement de mamie, et il lui en reste encore beaucoup
+R היא אומרת שלא | She says no | Ella dice que no | Elle dit que non
+K האף | the nose | la nariz | le nez
+Y ha'af sheli me'aba, ha'einayim me'ima, veha'akshanut misavta, vela od nish'ar harbe
+@biology,weather diary 2 warm seed,rain
+זרענו {עדשים=lentils=lentejas=des lentilles} על צמר גפן. אחרי שלושה ימים [יצא=came out=salió=est sorti] זנב ירוק, ואני כבר קורא לו <יוסי=Yossi=Yosi=Yossi>
+G We sowed lentils on cotton wool. After three days a green tail came out, and I already call him Yossi | Sembramos lentejas en algodón. A los tres días salió un rabito verde, y ya lo llamo Yosi | On a semé des lentilles sur du coton. Trois jours après, une queue verte est sortie, et je l'appelle déjà Yossi
+R יוסי אוהב חלון עם שמש | Yossi loves a window with sun | A Yosi le gusta la ventana con sol | Yossi aime la fenêtre au soleil
+K צמר גפן | cotton wool | algodón | du coton
+Y zaranu adashim al tsemer gefen. acharei shlosha yamim yatsa zanav yarok, ve'ani kvar kore lo yosi
+@biology,school_science dialogue 2 funny hair
+מה רואים {במיקרוסקופ=in the microscope=en el microscopio=au microscope}? שערה של [המורה=the teacher=la maestra=la maîtresse], והיא נראית כמו <חבל=a rope=una cuerda=une corde>!
+G What do you see in the microscope? A hair of the teacher's, and it looks like a rope! | ¿Qué se ve en el microscopio? Un pelo de la maestra, ¡y parece una cuerda! | Qu'est-ce qu'on voit au microscope ? Un cheveu de la maîtresse, et on dirait une corde !
+R עכשיו נבדוק את הסנדוויץ' | Now we will check the sandwich | Ahora miraremos el bocadillo | Maintenant, on examine le sandwich
+K שערה | a hair | un pelo | un cheveu
+A microscope
+Y ma ro'im bamikroskop? sa'ara shel hamora, vehi nir'et kmo chevel!
+@biology,feelings haiku 5 poetic night
+לילה שקט. / {הלב=the heart=el corazón=le cœur} סופר לעצמו / ולא מגלה [כמה=how many=cuántos=combien]
+G A quiet night. / The heart counts to itself / and does not tell how many | Noche tranquila. / El corazón cuenta para sí / y no dice cuántos | Nuit tranquille. / Le cœur compte pour lui / et ne dit pas combien
+R אני מקשיבה בכל זאת | I listen all the same | Yo escucho de todos modos | J'écoute quand même
+K סופר | counts | cuenta | compte
+A heart
+Y laila shaket. / halev sofer le'atsmo / velo megale kama
+@body_health,animals fact 3 funny scarf
+בצוואר של {ג'ירפה=a giraffe=una jirafa=une girafe} יש שבע חוליות, בדיוק כמו אצלך. היא רק צריכה [צעיף=a scarf=una bufanda=une écharpe] <ארוך=long=largo=long> מאוד
+G In a giraffe's neck there are seven vertebrae, exactly as in yours. She only needs a very long scarf | En el cuello de una jirafa hay siete vértebras, igual que en el tuyo. Solo necesita una bufanda muy larga | Dans le cou d'une girafe, il y a sept vertèbres, exactement comme dans le tien. Il lui faut seulement une très longue écharpe
+R סבתא כבר סורגת | Grandma is knitting already | La abuela ya está tejiendo | Mamie tricote déjà
+K חוליות | vertebrae | vértebras | vertèbres
+C Wikipedia, "Giraffe"; Wikipedia, "Cervical vertebrae"
+A giraffe
+Y batsavar shel jirafa yesh sheva chulyot, bediyuk kmo etslech. hi rak tsricha tsa'if aroch me'od
+@body_health,food dialogue 2 funny doctor,cake
+דוקטור, מה מותר לי {לאכול=to eat=comer=manger}? הכול, אבל [חצי=half=la mitad=la moitié]. אז אני אקח שני <חצאים=halves=medios=moitiés>
+G Doctor, what am I allowed to eat? Everything, but half of it. Then I will take two halves | Doctor, ¿qué puedo comer? Todo, pero la mitad. Entonces tomaré dos medios | Docteur, qu'est-ce que j'ai le droit de manger ? Tout, mais la moitié. Alors je prends deux moitiés
+R הרופא גם לקח חתיכה | The doctor took a piece too | El médico también tomó un trozo | Le médecin aussi a pris une part
+K הכול | everything | todo | tout
+Y doktor, ma mutar li le'echol? hakol, aval chetsi. az ani ekach shnei chatsa'im
+@body_health,sports diary 3 funny running-shoe,sofa
+האפליקציה אומרת שהלכתי עשרת {אלפים=thousands (עשרת אלפים: ten thousand)=miles (עשרת אלפים: diez mil)=milliers (עשרת אלפים: dix mille)} צעדים. אני בעיקר [ניענעתי=shook=sacudí=secoué] את <היד=the hand=la mano=la main> מול הטלוויזיה
+G The app says I walked ten thousand steps. Mostly I shook my hand in front of the television | La aplicación dice que caminé diez mil pasos. Sobre todo sacudí la mano delante de la tele | L'application dit que j'ai fait dix mille pas. J'ai surtout secoué la main devant la télé
+R היד שלי בכושר מצוין | My hand is in great shape | Mi mano está en plena forma | Ma main est en pleine forme
+K צעדים | steps | pasos | pas
+Y ha'aplikatsya omeret shehalachti aseret alafim tse'adim. ani be'ikar ni'anati et hayad mul hatelevizya
+@body_health,work saying 4 funny chair,coffee
+הגב והכיסא שלי כבר לא {מדברים=talk=se hablan=se parlent}. כל שעה אני [קמה=get up=me levanto=me lève] כדי לעשות <ביניהם=between them=entre ellos=entre eux> שלום
+G My back and my chair are no longer talking. Every hour I get up to make peace between them | Mi espalda y mi silla ya no se hablan. Cada hora me levanto para poner paz entre ellas | Mon dos et ma chaise ne se parlent plus. Toutes les heures, je me lève pour faire la paix entre eux
+R השלום עובר דרך המקרר | Peace goes by way of the fridge | La paz pasa por la nevera | La paix passe par le frigo
+K הגב | the back | la espalda | le dos
+Y hagav vehakise sheli kvar lo medabrim. kol sha'a ani kama kedei la'asot beineihem shalom
+@body_health,home sign 1 funny hands
+נא {לרחוץ=wash=lavar=laver} ידיים עם [סבון=soap=jabón=du savon]. גם <סבא=Grandpa=el abuelo=papi>!
+G Please wash your hands with soap. Grandpa too! | Por favor, lavarse las manos con jabón. ¡El abuelo también! | Se laver les mains avec du savon, s'il vous plaît. Papi aussi !
+R המים כבר חמים | The water is warm already | El agua ya está caliente | L'eau est déjà chaude
+K ידיים | hands | manos | les mains
+A soap
+Y na lirchots yadayim im sabon. gam saba!
+@body_health,feelings proverb 4 warm laugh,friend
+{צחוק=laughter=la risa=le rire} הוא תרופה טובה, והוא לא מר. הוא רק [כואב=hurts=duele=fait mal] קצת <בבטן=in the belly=en la barriga=au ventre>
+G Laughter is a good medicine, and it is not bitter. It only hurts a little in the belly | La risa es una buena medicina, y no es amarga. Solo duele un poco en la barriga | Le rire est un bon médicament, et il n'est pas amer. Il fait seulement un peu mal au ventre
+R שלוש פעמים ביום | Three times a day | Tres veces al día | Trois fois par jour
+K תרופה | a medicine | una medicina | un médicament
+Y tschok hu trufa tova, vehu lo mar. hu rak ko'ev ktsat babeten
+@body_health,time_calendar joke 3 funny bed,doctor
+הרופאה אמרה לי לישון {שמונה=eight=ocho=huit} שעות. אחרי רגע היא [הוסיפה=added=añadió=a ajouté]: <בלילה=at night=por la noche=la nuit>!
+G The doctor told me to sleep eight hours. After a moment she added: at night! | La doctora me dijo que durmiera ocho horas. Al rato añadió: ¡por la noche! | La docteure m'a dit de dormir huit heures. Après un instant, elle a ajouté : la nuit !
+R בדיוק התעוררתי בחדר ההמתנה | I had just woken up in the waiting room | Acababa de despertarme en la sala de espera | Je venais de me réveiller dans la salle d'attente
+K הרופאה | the doctor (a woman) | la doctora | la docteure
+Y harof'a amra li lishon shmone sha'ot. acharei rega hi hosifa: balaila!
+@body_health,school_science pun 4 funny hair,scissors | תספורת = tisporet
+הלכתי אל {הספר=the barber; the book=el barbero; el libro=le coiffeur ; le livre} ויצאתי עם סוף [חדש=new=nuevo=nouvelle]: קצר, <מפתיע=surprising=sorprendente=surprenante>, ובלי המשך
+G I went to the barber (the book) and came out with a new ending: short, surprising, and with nothing to follow | Fui al barbero (al libro) y salí con un final nuevo: corto, sorprendente y sin continuación | Je suis allé chez le coiffeur (au livre) et j'en suis sorti avec une fin nouvelle : courte, surprenante et sans suite
+R הכובע נשאר על הראש | The hat stays on my head | El sombrero se queda puesto | Le chapeau reste sur ma tête
+K קצר | short | corto | courte
+N
+!pun Without vowel signs ספר can be read sapar, a barber, or sefer, a book. | Sin vocales, ספר puede leerse sapar, barbero, o sefer, libro. | Sans voyelles, ספר peut se lire sapar, le coiffeur, ou sefer, le livre.
+~ ספר [sapar] | a barber | un barbero | un coiffeur
+~ ספר [sefer] | a book | un libro | un livre
+Y halachti el hasapar veyatsati im sof chadash: katsar, mafti'a, uvli hemshech
+@cooking,people_family recipe 3 warm flour,grandmother | הסוד של המשפחה = hasod shel hamishpacha
+שמים {קמח=flour=harina=de la farine} עד שזה מספיק. ומתי זה מספיק, [סבתא=Grandma=abuela=mamie]? כשאני <אומרת=say=digo=dis>!
+G You put in flour until it is enough. And when is it enough, Grandma? When I say so! | Se pone harina hasta que basta. ¿Y cuándo basta, abuela? ¡Cuando yo lo digo! | On met de la farine jusqu'à ce que ça suffise. Et quand est-ce que ça suffit, mamie ? Quand je le dis !
+R הכף שלה ענקית | Her spoon is huge | Su cuchara es enorme | Sa cuillère est énorme
+K שמים | you put | se pone | on met
+K מספיק | enough | basta | suffit
+N
+Y samim kemach ad sheze maspik. umatai ze maspik, savta? kshe'ani omeret!
+@cooking,animals dialogue 1 funny plate
+מי שטף את {הצלחות=the plates=los platos=les assiettes}? [הכלב=the dog=el perro=le chien]! הוא <מהיר=fast=rápido=rapide> מאוד
+G Who washed the plates? The dog! He is very fast | ¿Quién lavó los platos? ¡El perro! Es muy rápido | Qui a lavé les assiettes ? Le chien ! Il est très rapide
+R נשטוף אותן שוב | We will wash them again | Las lavaremos otra vez | On va les laver encore
+K שטף | washed | lavó | a lavé
+A dog
+Y mi shataf et hatsalachot? hakelev! hu mahir me'od
+@cooking,home sign 1 funny pot,fridge-door
+המרק על {הכיריים=the stove=la cocina=la cuisinière}. מותר [לטעום=taste=probar=goûter]. אסור <לגמור=finish=terminar=finir>!
+G The soup is on the stove. Tasting is allowed. Finishing it is not! | La sopa está en la cocina. Se permite probar. ¡Se prohíbe terminar! | La soupe est sur la cuisinière. Permis de goûter. Interdit de finir !
+R אני בודק את הסיר | I am checking the pot | Yo reviso la olla | Je vérifie la casserole
+K המרק | the soup | la sopa | la soupe
+Y hamarak al hakirayim. mutar lit'om. asur ligmor!
+@cooking,numbers_math recipe 2 calm rice,pot
+{כוס=a cup=una taza=une tasse} אורז, [שתי=two=dos=deux] כוסות מים, מעט <מלח=salt=sal=de sel>. לא להרים את המכסה!
+G A cup of rice, two cups of water, a little salt. Do not lift the lid! | Una taza de arroz, dos tazas de agua, un poco de sal. ¡No levantar la tapa! | Une tasse de riz, deux tasses d'eau, un peu de sel. Ne pas soulever le couvercle !
+R גם לא לרגע קטן | Not even for a little moment | Ni siquiera un momentito | Pas même un petit instant
+K אורז | rice | arroz | riz
+Y kos orez, shtei kosot mayim, me'at melach. lo leharim et hamichse!
+@cooking,work email 3 funny meeting | אל כל הקומה = el kol hakoma
+מישהו חימם דג {במיקרוגל=in the microwave=en el microondas=au micro-ondes}. הדג כבר [אכול=eaten=comido=mangé], אבל הריח הגיע לישיבה <לפנינו=before us=antes que nosotros=avant nous>
+G Somebody warmed up fish in the microwave. The fish has been eaten, but the smell reached the meeting before us | Alguien calentó pescado en el microondas. El pescado ya está comido, pero el olor llegó a la reunión antes que nosotros | Quelqu'un a réchauffé du poisson au micro-ondes. Le poisson est mangé, mais l'odeur est arrivée à la réunion avant nous
+R מחר יום סלט, בבקשה | Tomorrow is salad day, please | Mañana, día de ensalada, por favor | Demain, journée salade, s'il vous plaît
+K הריח | the smell | el olor | l'odeur
+K דג | fish | pescado | du poisson
+N
+A fish
+Y mishehu chimem dag bamikrogal. hadag kvar achul, aval hare'ach higi'a layeshiva lefaneinu
+@cooking,weather haiku 4 warm window
+אדים מן {המרק=the soup=la sopa=la soupe}. / על החלון [האצבע=the finger=el dedo=le doigt] שלי / כותבת את <שמך=your name=tu nombre=ton nom>
+G Steam from the soup. / On the window my finger / writes your name | Vapor de la sopa. / En la ventana mi dedo / escribe tu nombre | Vapeur de la soupe. / Sur la vitre, mon doigt / écrit ton nom
+R בואי, לפני שיתקרר | Come, before it gets cold | Ven, antes de que se enfríe | Viens, avant que ça refroidisse
+K אדים | steam | vapor | vapeur
+A soup
+Y edim min hamarak. / al hachalon ha'etsba sheli / kotevet et shmech
+@cooking,physics joke 3 funny bread,cat
+הלחם נפל על צד {החמאה=the butter=la mantequilla=le beurre}, [כמו=like=como=comme] תמיד. החתול <מאמין=believes=cree=croit> גדול בחוק הזה
+G The bread fell on the butter side, as always. The cat is a great believer in this law | El pan cayó por el lado de la mantequilla, como siempre. El gato cree mucho en esta ley | Le pain est tombé du côté du beurre, comme toujours. Le chat croit beaucoup à cette loi
+R אני מורחת עוד פרוסה | I am buttering another slice | Unto otra rebanada | J'en beurre une autre tranche
+K נפל | fell | cayó | est tombé
+Y halechem nafal al tsad hachem'a, kmo tamid. hachatul ma'amin gadol bachok haze
+@cooking,chemistry saying 4 funny flour,bubble
+{המטבח=the kitchen=la cocina=la cuisine} הוא מעבדה שבה מותר ללקק את [הכף=the spoon=la cuchara=la cuillère]. במעבדה של <בית=house; (with הספר) school=casa; escuela=maison ; école> הספר, בשום אופן לא
+G The kitchen is a laboratory where you may lick the spoon. In the school laboratory, by no means | La cocina es un laboratorio donde se puede lamer la cuchara. En el laboratorio de la escuela, de ninguna manera | La cuisine est un laboratoire où l'on a le droit de lécher la cuillère. Au laboratoire de l'école, en aucun cas
+R העוגה יצאה הצלחה מדעית | The cake came out a scientific success | El pastel fue un éxito científico | Le gâteau est une réussite scientifique
+K ללקק | to lick | lamer | lécher
+N
+Y hamitbach hu ma'abada sheba mutar lelakek et hakaf. bama'abada shel beit hasefer, beshum ofen lo
+@cooking,countries list 2 warm salad,table
+חומוס, פיתה, [ירקות=vegetables=verduras=des légumes], {זיתים=olives=aceitunas=des olives}, ועוד צלחת בשביל מי <שיבוא=who will come=quien venga=qui viendra>
+G Hummus, pita, vegetables, olives, and one more plate for whoever comes | Humus, pita, verduras, aceitunas y un plato más para quien venga | Du houmous, de la pita, des légumes, des olives, et une assiette de plus pour qui viendra
+R תמיד מישהו בא | Somebody always comes | Siempre viene alguien | Il vient toujours quelqu'un
+K צלחת | a plate | un plato | une assiette
+Y chumus, pita, yerakot, zeitim, ve'od tsalachat bishvil mi sheyavo
+@cooking,holidays diary 2 funny pan,pancake
+הלביבה {הראשונה=the first=la primera=la première} נשרפה, השנייה [נפלה=fell=se cayó=est tombée], והשלישית נעלמה. הכלב נראה <מאושר=happy=feliz=heureux>
+G The first latke burned, the second fell, and the third disappeared. The dog looks happy | La primera tortita se quemó, la segunda se cayó y la tercera desapareció. El perro parece feliz | La première galette a brûlé, la deuxième est tombée et la troisième a disparu. Le chien a l'air heureux
+R יש עוד תפוחי אדמה | There are more potatoes | Quedan más patatas | Il reste des pommes de terre
+K הלביבה | the potato pancake | la tortita de patata | la galette de pomme de terre
+Y halevivva harishona nisrefa, hashniya nafla, vehashlishit ne'elma. hakelev nir'e me'ushar
+@crochet_knitting,animals riddle 1 funny grass
+אני אוכל [עשב=grass=hierba=de l'herbe] ואומר מה. מן {הצמר=the wool=la lana=la laine} שלי עושים לך <סוודר=a sweater=un suéter=un pull>. אני כבש!
+G I eat grass and say baa. From my wool they make you a sweater. I am a sheep! | Como hierba y digo beee. Con mi lana te hacen un suéter. ¡Soy una oveja! | Je mange de l'herbe et je dis bêê. Avec ma laine, on te fait un pull. Je suis un mouton !
+R גם לי חם לפעמים | I am hot sometimes too | Yo también tengo calor a veces | Moi aussi, j'ai chaud parfois
+K כבש | a sheep | una oveja | un mouton
+A sweater
+Y ani ochel esev ve'omer me. min hatsemer sheli osim lecha sveder. ani keves!
+@crochet_knitting,people_family diary 1 warm needles,grandfather
+סבא [סורג=knits=teje=tricote] לי {כובע=a hat=un gorro=un bonnet} כחול. אני יושבת לידו ומחזיקה את <הכדור=the ball=el ovillo=la pelote>
+G Grandpa is knitting me a blue hat. I sit beside him and hold the ball | El abuelo me teje un gorro azul. Yo me siento a su lado y sujeto el ovillo | Papi me tricote un bonnet bleu. Je suis assise à côté de lui et je tiens la pelote
+R אולי הוא יתאים לשנינו | Perhaps it will fit us both | Quizá nos sirva a los dos | Il nous ira peut-être à tous les deux
+K מחזיקה | hold | sujeto | tiens
+A hat
+Y saba soreg li kova kachol. ani yoshevet lido umachzika et hakadur
+@crochet_knitting,colors_shapes joke 3 funny wool,sofa
+רציתי לסרוג {ריבוע=a square=un cuadrado=un carré} קטן. עכשיו הוא מכסה את [הספה=the sofa=el sofá=le canapé], והחתול כבר לא יוצא <משם=from there=de ahí=de là>
+G I wanted to knit a small square. Now it covers the sofa, and the cat no longer comes out from there | Quería tejer un cuadrado pequeño. Ahora cubre el sofá, y el gato ya no sale de ahí | Je voulais tricoter un petit carré. Maintenant il couvre le canapé, et le chat n'en sort plus
+R נשאר עוד צמר ירוק | There is still green wool left | Todavía queda lana verde | Il reste encore de la laine verte
+K מכסה | covers | cubre | couvre
+Y ratsiti lisrog ribu'a katan. achshav hu mechase et hasapa, vehachatul kvar lo yotse misham
+@crochet_knitting,home sign 1 funny wool,cat
+לא {לשבת=sit=sentarse=s'asseoir} כאן! [המסרגות=the knitting needles=las agujas=les aiguilles] על <הכורסה=the armchair=el sillón=le fauteuil>
+G Do not sit here! The knitting needles are on the armchair | ¡No sentarse aquí! Las agujas están en el sillón | Ne pas s'asseoir ici ! Les aiguilles sont sur le fauteuil
+R סבא כבר קפץ פעם | Grandpa has already jumped once | El abuelo ya saltó una vez | Papi a déjà sauté une fois
+A needles
+Y lo lashevet kan! hamasregot al hakursa
+@crochet_knitting,numbers_math diary 2 funny needles
+ספרתי {מאה=a hundred=cien=cent} לולאות. הטלפון [צלצל=rang=sonó=a sonné]. ספרתי שוב <מהתחלה=from the start=desde el principio=depuis le début>
+G I counted a hundred stitches. The telephone rang. I counted again from the start | Conté cien puntos. Sonó el teléfono. Volví a contar desde el principio | J'ai compté cent mailles. Le téléphone a sonné. J'ai recompté depuis le début
+R זאת הייתה טעות במספר | It was a wrong number | Era un número equivocado | C'était un faux numéro
+K לולאות | stitches | puntos | mailles
+A numbers
+Y safarti me'a lula'ot. hatelefon tsiltsel. safarti shuv mehatchala
+@crochet_knitting,clothing email 3 funny hat,gift | תודה על המתנה = toda al hamatana
+דודה יקרה, {החולצה=the shirt, the top=la camiseta=le haut} שסרגת נהדרת. יש בה שלושה [שרוולים=sleeves=mangas=manches], אז מדדנו אותה על <התמנון=the octopus=el pulpo=la pieuvre>
+G Dear aunt, the top you knitted is wonderful. It has three sleeves, so we tried it on the octopus | Querida tía, la prenda que tejiste es preciosa. Tiene tres mangas, así que se la probamos al pulpo | Chère tante, le haut que tu as tricoté est superbe. Il a trois manches, alors on l'a essayé sur la pieuvre
+R הוא מבקש עוד חמישה | He asks for five more | Pide cinco más | Elle en demande cinq de plus
+K שסרגת | that you knitted | que tejiste | que tu as tricoté
+Y doda yekara, hachultsa shesaragt nehederet. yesh ba shlosha sharvulim, az madadnu ota al hatamnun
+@crochet_knitting,work saying 3 funny needles,meeting
+בישיבה הארוכה כולם {דיברו=talked=hablaron=ont parlé}. רק רינה [סיימה=finished=terminó=a fini] משהו: <גרב=a sock=un calcetín=une chaussette>
+G In the long meeting everybody talked. Only Rina finished something: a sock | En la larga reunión todos hablaron. Solo Rina terminó algo: un calcetín | Pendant la longue réunion, tout le monde a parlé. Seule Rina a fini quelque chose : une chaussette
+R נקבעה ישיבה לגרב השני | A meeting was set for the second sock | Se fijó una reunión para el segundo calcetín | Une réunion est prévue pour la deuxième chaussette
+K בישיבה | in the meeting | en la reunión | à la réunion
+Y bayeshiva ha'aruka kulam dibru. rak rina siyma mashehu: gerev
+@crochet_knitting,nature haiku 5 poetic wool
+{שלג=snow=nieve=neige} על החלון. / [האצבעות=the fingers=los dedos=les doigts] לומדות לאט / את צורת <ידיך=your hands=tus manos=tes mains>
+G Snow on the window. / The fingers learn slowly / the shape of your hands | Nieve en la ventana. / Los dedos aprenden despacio / la forma de tus manos | Neige à la fenêtre. / Les doigts apprennent lentement / la forme de tes mains
+R הכפפות יהיו מוכנות באביב | The gloves will be ready in spring | Los guantes estarán listos en primavera | Les gants seront prêts au printemps
+K צורת | the shape of | la forma de | la forme de
+A snow
+Y sheleg al hachalon. / ha'etsba'ot lomdot le'at / et tsurat yadayich
+@crochet_knitting,world fact 3 calm hook,tea
+לסריגה במסרגות צריך {שתיים=two=dos=deux}. לסריגה במסרגה [אחת=one=una=une], הקרושה, מספיקה יד פנויה, והשנייה מחזיקה את <התה=the tea=el té=le thé>
+G To knit with needles you need two. To work with one hook, crochet, one free hand is enough, and the other holds the tea | Para tejer con agujas hacen falta dos. Para el ganchillo, con una sola, basta una mano libre, y la otra sujeta el té | Pour tricoter aux aiguilles, il en faut deux. Avec une seule, au crochet, une main libre suffit, et l'autre tient le thé
+R שמרי על הצמר הלבן | Watch out for the white wool | Cuidado con la lana blanca | Attention à la laine blanche
+K קרושה | crochet | ganchillo | crochet
+C Wikipedia, "Crochet"; Wikipedia, "Knitting"
+Y lisriga bemasregot tsarich shtayim. lisriga bemasrega achat, hakrosha, maspika yad pnuya, vehashniya machzika et hate
+@crochet_knitting,feelings proverb 4 warm heart
+בכל שורה של {צעיף=a scarf=una bufanda=une écharpe} יש מחשבה [טובה=good=bueno=bonne] אחת. בשורה שבה טעיתי <יש=there are=hay=il y a> שתיים
+G In every row of a scarf there is one good thought. In the row where I went wrong there are two | En cada vuelta de una bufanda hay un buen pensamiento. En la vuelta donde me equivoqué hay dos | Dans chaque rang d'une écharpe, il y a une bonne pensée. Dans le rang où je me suis trompée, il y en a deux
+R החור הקטן שם בכוונה | The little hole is there on purpose | El agujerito está ahí a propósito | Le petit trou est là exprès
+K מחשבה | a thought | un pensamiento | une pensée
+N
+A scarf
+Y bechol shura shel tsa'if yesh machshava tova achat. bashura sheba ta'iti yesh shtayim
+@crochet_knitting,technology dialogue 2 funny laptop
+המחשב אומר: לחץ על כל {כפתור=button=botón=bouton}. סבתא הביאה את [קופסת=the box of=la caja de=la boîte de] התפירה ושאלה: <גם=also=también=aussi> אדום?
+G The computer says: press any button. Grandma brought her sewing box and asked: a red one too? | El ordenador dice: pulse cualquier botón. La abuela trajo la caja de costura y preguntó: ¿uno rojo también? | L'ordinateur dit : appuyez sur n'importe quel bouton. Mamie a apporté la boîte à couture et a demandé : un rouge aussi ?
+R יש לה מאתיים | She has two hundred | Tiene doscientos | Elle en a deux cents
+K התפירה | the sewing | la costura | la couture
+A button
+Y hamachshev omer: lechats al kol kaftor. savta hevi'a et kufsat hatfira vesha'ala: gam adom?
+@crochet_knitting,money_shopping joke 3 funny wool,shop
+נכנסתי לקנות כדור {אחד=one=uno=un} של צמר. יצאתי עם [תיק=a bag=una bolsa=un sac] מלא, כי הם היו <לבד=alone=solos=tout seuls>
+G I went in to buy one ball of wool. I came out with a full bag, because they were all alone | Entré a comprar un ovillo de lana. Salí con una bolsa llena, porque estaban solos | Je suis entrée acheter une pelote de laine. Je suis sortie avec un sac plein, parce qu'elles étaient toutes seules
+R המוכרת מבינה אותי | The saleswoman understands me | La vendedora me entiende | La vendeuse me comprend
+K כדור | a ball | un ovillo | une pelote
+Y nichnasti liknot kadur echad shel tsemer. yatsati im tik male, ki hem hayu levad
+@crochet_knitting,music poem 4 warm needles,clock
+תיק תק, מספרות {המסרגות=the needles=las agujas=les aiguilles}, / שורה לזמר ושורה [לחלום=for the dream=para el sueño=pour le rêve], / ובבוקר יש לך <שמיכה=a blanket=una manta=une couverture>
+G Tick tock, tell the needles, / a row for the tune and a row for the dream, / and in the morning you have a blanket | Tic tac, cuentan las agujas, / una vuelta para la canción y otra para el sueño, / y por la mañana tienes una manta | Tic tac, racontent les aiguilles, / un rang pour la chanson et un rang pour le rêve, / et le matin tu as une couverture
+R גם החתול ישן בתוכה | The cat sleeps in it too | El gato también duerme en ella | Le chat aussi dort dedans
+K שורה | a row | una vuelta | un rang
+N
+Y tik tak, mesaprot hamasregot, / shura lazemer veshura lachalom, / uvaboker yesh lach smicha
+@home,technology sign 2 funny plant,phone
+{האינטרנט=the internet=internet=internet} לא מגיע לשירותים. [תיהנו=enjoy=disfruten=profitez] מן <השקט=the quiet=el silencio=du silence>
+G The internet does not reach the toilet. Enjoy the quiet | Internet no llega al baño. Disfruten del silencio | Internet n'arrive pas aux toilettes. Profitez du silence
+R יש שם עיתון ישן | There is an old newspaper there | Allí hay un periódico viejo | Il y a un vieux journal là-bas
+K לשירותים | to the toilet | al baño | aux toilettes
+Y ha'internet lo magi'a lasherutim. tehanu min hasheket
+@home,numbers_math riddle 2 funny building,foot
+אנחנו עשרים, ואתה {עולה=go up=subes=montes} עלינו כל יום. אנחנו לא [עייפות=tired=cansados=fatiguées]. אנחנו <המדרגות=the stairs=los escalones=les marches>!
+G We are twenty, and you climb us every day. We are not tired. We are the stairs! | Somos veinte, y nos subes cada día. No estamos cansados. ¡Somos los escalones! | Nous sommes vingt, et tu nous montes chaque jour. Nous ne sommes pas fatiguées. Nous sommes les marches !
+R גם החתול סופר אותן | The cat counts them too | El gato también los cuenta | Le chat aussi les compte
+K עשרים | twenty | veinte | vingt
+A stairs
+Y anachnu esrim, ve'ata ole aleinu kol yom. anachnu lo ayefot. anachnu hamadregot!
+@home,weather reminder 1 calm washing-line,rain
+{להכניס=bring in=meter=rentrer} את [הכביסה=the washing=la ropa=le linge]! <העננים=the clouds=las nubes=les nuages> שחורים
+G Bring in the washing! The clouds are black | ¡Meter la ropa! Las nubes están negras | Rentrer le linge ! Les nuages sont noirs
+R הגרביים אוהבים גשם, אני לא | The socks love rain, I do not | A los calcetines les gusta la lluvia; a mí no | Les chaussettes aiment la pluie, pas moi
+Y lehachnis et hakvisa! ha'ananim shchorim
+@home,music email 3 funny neighbour,night | שכן יקר = shachen yakar
+אנחנו אוהבים את {החצוצרה=the trumpet=la trompeta=la trompette} שלך. היינו אוהבים אותה עוד [יותר=more=más=plus] אחרי תשע <בבוקר=in the morning=de la mañana=du matin>
+G We love your trumpet. We would love it even more after nine in the morning | Nos gusta tu trompeta. Nos gustaría aún más después de las nueve de la mañana | Nous aimons ta trompette. Nous l'aimerions encore plus après neuf heures du matin
+R בשבת אפשר גם בעשר | On Saturday ten is fine too | El sábado también vale a las diez | Le samedi, dix heures, c'est bien aussi
+K אוהבים | love | nos gusta | aimons
+Y anachnu ohavim et hachatsotsra shelcha. hayinu ohavim ota od yoter acharei tesha baboker
+@home,food diary 2 funny fridge-door,cheese
+{פתחתי=opened=abrí=ouvert} את המקרר, הסתכלתי, [סגרתי=closed=cerré=refermé]. אחרי חמש דקות בדקתי שוב אם <צמחה=has grown=creció=a poussé> שם עוגה
+G I opened the fridge, looked, closed it. After five minutes I checked again whether a cake had grown in there | Abrí la nevera, miré, cerré. A los cinco minutos volví a comprobar si había crecido un pastel | J'ai ouvert le frigo, j'ai regardé, j'ai refermé. Cinq minutes après, j'ai revérifié si un gâteau y avait poussé
+R בינתיים יש רק חסה | For now there is only lettuce | De momento solo hay lechuga | Pour l'instant, il n'y a que de la salade
+K המקרר | the fridge | la nevera | le frigo
+Y patachti et hamekarer, histakalti, sagarti. acharei chamesh dakot badakti shuv im tsamcha sham uga

@@ -1,0 +1,33 @@
+# Spanish 3: the last ones, for topics still a little short.
+@gardening,cooking,biology dialogue 2 funny garden,kitchen
+—¿Qué pusiste en la {ensalada=salad=salade}? / —Todo lo verde del [jardín=garden=jardin]. / —¿Y dónde está la <rana=frog=grenouille>?
+G "What did you put in the salad?" / "Everything green in the garden." / "And where is the frog?" | « Tu as mis quoi dans la salade ? » / « Tout ce qui est vert dans le jardin. » / « Et où est la grenouille ? »
+R La rana ya saltó por la ventana. | The frog has already jumped out of the window. | La grenouille a déjà sauté par la fenêtre.
+K verde | green | vert
+
+@gardening,biology,art_books riddle 2 calm leaf,garden
+Tengo <hojas=leaves; pages=feuilles> y no soy árbol. Si me abres, hablo sin [voz=voice=voix]. Vivo en la <biblioteca=library=bibliothèque>. Soy el {libro=book=livre}.
+G I have leaves and I am not a tree. If you open me, I speak without a voice. I live in the library. I am the book. | J'ai des feuilles et je ne suis pas un arbre. Si tu m'ouvres, je parle sans voix. J'habite à la bibliothèque. Je suis le livre.
+R Nunca me riegues, por favor. | Never water me, please. | Ne m'arrose jamais, s'il te plaît.
+!pun Hojas are the leaves of a tree and also the sheets of a book. | « Hojas », ce sont les feuilles de l'arbre et aussi celles du livre.
+~ hojas | the leaves of a tree | les feuilles d'un arbre
+~ hojas | the sheets of a book | les feuilles d'un livre
+
+@holidays,crochet_knitting,world saying 3 warm gift,yarn
+Un regalo hecho a <mano=hand=main> lleva dentro muchas {tardes=afternoons=après-midi}, dijo la [tía=aunt=tante], y me dio un gorro con dos <pompones=pompoms=pompons>.
+G A present made by hand has many afternoons inside, said my aunt, and gave me a hat with two pompoms. | Un cadeau fait main contient beaucoup d'après-midi, dit ma tante, et elle me donna un bonnet à deux pompons.
+R Lo llevé hasta junio. | I wore it until June. | Je l'ai porté jusqu'en juin.
+K gorro | (woolly) hat | bonnet
+
+@crochet_knitting,physics,home joke 3 funny yarn,cat
+La <ley=law=loi> de la {gravedad=gravity=gravité} dice que todo cae al suelo. La ley del [ovillo=ball of yarn=pelote] añade: y luego rueda debajo del <sofá=sofa=canapé>.
+G The law of gravity says that everything falls to the floor. The law of the ball of yarn adds: and then it rolls under the sofa. | La loi de la gravité dit que tout tombe par terre. La loi de la pelote ajoute : puis ça roule sous le canapé.
+R El gato estudia las dos leyes. | The cat studies both laws. | Le chat étudie les deux lois.
+K suelo | floor | sol
+!joke Only the first one is a real law. Anyone who knits knows the second. | Seule la première est une vraie loi. Ceux qui tricotent connaissent la seconde.
+
+@crochet_knitting,people_family reminder 1 warm yarn,baby
+Tejer para el {bebé=baby=bébé}: dos <zapatitos=little shoes=petits chaussons>, un [gorro=hat=bonnet] y una manta azul. ¡Llega en <mayo=May=mai>!
+G To knit for the baby: two little shoes, a hat and a blue blanket. It is coming in May! | À tricoter pour le bébé : deux petits chaussons, un bonnet et une couverture bleue. Il arrive en mai !
+R Ya terminé un zapatito. | I have finished one little shoe. | J'ai déjà fini un petit chausson.
+K manta | blanket | couverture
