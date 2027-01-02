@@ -5,4 +5,4 @@
 - [x] 3 The strokes wait longer and stop at the pen
 - [x] 4 Strokes for what Scribbles ask: counts per language, Arabic, kanji
 - [x] 5 The tap on a hint answers at once
-- [ ] 6 Analyze and the whole suite
+- [x] 6 Analyze and the whole suite
