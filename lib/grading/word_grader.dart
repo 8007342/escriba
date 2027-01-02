@@ -11,6 +11,7 @@ import 'detail.dart';
 import 'geometry/geometry.dart';
 import 'hands.dart';
 import 'hangul.dart';
+import 'hebrew.dart';
 import 'highlight.dart';
 import 'input.dart';
 import 'latin_judge.dart';
@@ -503,6 +504,50 @@ class WordGrader {
     return best;
   }
 
+  /// What the ink says of a Hebrew [word], letter by letter (`r4-hebrew` D1);
+  /// null when it cannot be shared out.
+  static HebrewReading? _hebrew(List<GradingStroke> strokes, GradingFrame frame, String word) {
+    final plain = lettersOf(withoutMarks(word)).join();
+    if (plain.length < 2) return null;
+    final all = HebrewReader.read(_lines(strokes), plain), drawn = [for (final s in strokes) if (!_isPoint(s, frame)) s];
+    if (plain.length == word.length || drawn.length == strokes.length) return all;
+    // With vowel points: they are left aside.
+    final without = HebrewReader.read(_lines(drawn), plain);
+    return all == null || without != null && without.sum < all.sum ? without : all;
+  }
+
+  /// The verdict where its letters are clear: each as asked, or one another.
+  Assessment? _asHebrew(HebrewReading r, _Letters? apart) {
+    final taken = r.taken;
+    final a = apart == null || apart.letters.length != r.letters.length ? null : _fromLetters((
+      split: apart.split,
+      chars: apart.chars,
+      ink: apart.ink,
+      letters: [
+        for (final (i, l) in apart.letters.indexed)
+          i == taken
+              ? Assessment(
+                  legible: false,
+                  scores: l.scores,
+                  feedbackKeys: const [FeedbackKeys.confusable],
+                  confusedWith: r.letters[i].rival,
+                  highlight: InkHighlight(extra: r.letters[i].ink, model: l.highlight.model),
+                )
+              : l.legible ? l : Assessment(legible: true, scores: l.scores, feedbackKeys: const [], beauty: l.beauty ?? l.scores.match),
+      ],
+    ));
+    if (taken == null) return a;
+    return a ??
+        Assessment(
+          legible: false,
+          scores: Stage0Scores.zero,
+          feedbackKeys: const [FeedbackKeys.confusable],
+          confusedWith: r.letters[taken].rival,
+          highlight: InkHighlight(extra: r.letters[taken].ink),
+          letters: [for (var i = 0; i < r.letters.length; i++) i != taken],
+        );
+  }
+
   /// Small enough for a vowel point (a י is larger).
   static bool _isPoint(GradingStroke s, GradingFrame frame) {
     final b = Bounds.of([for (final p in s.points) P2(p.x, p.y)]);
@@ -562,7 +607,16 @@ class WordGrader {
     String? track,
   ) async {
     final v = script == 'latn' ? await _readLatin(strokes, word, await renderer.renderWord(word, style, styleKey: styleKey), style, styleKey, track) : null;
-    final a = v?.answer == WordAnswer.right ? null : await _gradeOutline(strokes, frame, word, style, styleKey, script, rtl);
+    final hebrew = script == 'hebr' ? _hebrew(strokes, frame, word) : null, known = HebrewReader.knows(script, styleKey);
+    final a = v?.answer == WordAnswer.right ? null : await _gradeOutline(strokes, frame, word, style, styleKey, script, rtl, known ? hebrew : null);
+    if (hebrew != null && !a!.feedbackKeys.contains(FeedbackKeys.tooLittleInk)) {
+      // A wrong word in block letters is no word of the other hand.
+      if (!known) return a.legible && hebrew.plainlyTaken ? _asHebrew(hebrew, null)! : a;
+      final b = a.legible || !hebrew.good
+          ? a
+          : Assessment(legible: true, scores: a.scores, feedbackKeys: const [], highlight: InkHighlight(model: a.highlight.model), detail: a.detail);
+      return b.copyWith(measures: {...b.measures, ...hebrew.measures});
+    }
     if (v == null) return a!.legible || a.feedbackKeys.contains(FeedbackKeys.tooLittleInk) ? a : await _inOtherCase(a, strokes, frame, word, style, styleKey, script, rtl);
     if (a != null && a.feedbackKeys.contains(FeedbackKeys.tooLittleInk)) return a;
     // A copy of the model is right in every letter: somebody drew the model.
@@ -719,9 +773,14 @@ class WordGrader {
     TextStyle style,
     String? styleKey,
     String? script,
-    bool rtl,
-  ) async {
+    bool rtl, [
+    HebrewReading? hebrew,
+  ]) async {
     final apart = await _bestLetters(strokes, frame, word, style, styleKey, script, rtl);
+    if (hebrew != null && (hebrew.taken != null || hebrew.good)) {
+      final a = _asHebrew(hebrew, apart);
+      if (a != null) return a;
+    }
     if (apart != null) {
       final a = _fromLetters(apart);
       if (a.legible) return a;

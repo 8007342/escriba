@@ -62,6 +62,8 @@ extension _WordReading on WordGrader {
       final b = a.copyWith(measures: {...a.measures, ...l.measures('read')});
       return l.passes(ReadingConfig.cell) ? b.asReadable : b;
     }
+    // The plain verdict has read its Hebrew letters already.
+    if (a.measures['read.right'] case final num right) return right > 0 ? a.asReadable : a;
     final seen = <String, Object>{};
     var reads = false;
     ({double cost, double worst, double margin, String? nearest})? v;

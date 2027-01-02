@@ -12,6 +12,7 @@ export 'elastic.dart';
 export 'geometry/geometry.dart';
 export 'hands.dart';
 export 'hangul.dart';
+export 'hebrew.dart';
 export 'hebrew_points.dart';
 export 'highlight.dart';
 export 'input.dart';

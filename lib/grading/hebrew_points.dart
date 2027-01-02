@@ -20,6 +20,16 @@ String? otherPoints(List<List<P2>> strokes, String asked) {
   return seen == null || seen == asked[1] ? null : asked[0] + seen;
 }
 
+/// The strokes that are the letter itself, its points aside.
+List<List<P2>> lettersIn(List<List<P2>> strokes) {
+  double size(List<P2> s) => s.isEmpty ? 0 : math.max(Bounds.of(s)!.width, Bounds.of(s)!.height);
+  final most = strokes.map(size).fold(0.0, math.max);
+  return [for (final s in strokes) if (size(s) > _pointSize * most) s];
+}
+
+/// A point is smaller than this share of the letter's largest stroke.
+const _pointSize = 0.55;
+
 /// The point [strokes] have beside their letter, when it is clear. [side]: the
 /// letter is ש, whose dot is told by its side.
 String? pointsIn(List<List<P2>> strokes, {bool side = false}) {
@@ -27,10 +37,10 @@ String? pointsIn(List<List<P2>> strokes, {bool side = false}) {
   double size(Bounds b) => math.max(b.width, b.height);
   final most = boxes.map(size).fold(0.0, math.max);
   if (most <= 0) return null;
-  final body = Bounds.of([for (final (i, s) in lines.indexed) if (size(boxes[i]) > 0.55 * most) ...s])!, h = math.max(body.height, 0.7 * body.width);
+  final body = Bounds.of([for (final (i, s) in lines.indexed) if (size(boxes[i]) > _pointSize * most) ...s])!, h = math.max(body.height, 0.7 * body.width);
   final under = <int>[], over = <int>[];
   for (final (i, b) in boxes.indexed) {
-    if (size(b) > 0.55 * most) continue;
+    if (size(b) > _pointSize * most) continue;
     if (b.centerY > body.maxY - 0.02 * h) under.add(i);
     if (b.centerY < body.minY + 0.02 * h) over.add(i);
   }
