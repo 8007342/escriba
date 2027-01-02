@@ -137,8 +137,8 @@ R Petit déjeuner en avril. | Breakfast in April. | Desayuno en abril.
 A hedgehog
 
 @chemistry,cooking saying 3 funny flour,cake
-La cuisine, c’est de la {chimie=chemistry=química} que l’on [mange=eats=come]. Au laboratoire, en revanche, on ne <lèche=licks=chupa> pas la cuillère.
-G Cooking is chemistry you eat. In the laboratory, on the other hand, you do not lick the spoon. | Cocinar es química que se come. En el laboratorio, en cambio, no se chupa la cuchara.
+La cuisine, c’est de la {chimie=chemistry=química} que l’on [mange=eats=come]. Au laboratoire, en revanche, on ne <lèche=licks=lame> pas la cuillère.
+G Cooking is chemistry you eat. In the laboratory, on the other hand, you do not lick the spoon. | Cocinar es química que se come. En el laboratorio, en cambio, no se lame la cuchara.
 R Le gâteau sent meilleur. | The cake smells better. | El pastel huele mejor.
 
 @chemistry,home riddle 1 funny bath

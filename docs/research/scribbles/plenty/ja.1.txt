@@ -463,7 +463,7 @@ A onion
 Y tamanegi_o kiru_to gasu_ga dete, me_ni hairu. kanashiku_wa nai.
 @chemistry,cooking saying 4 funny flour,spoon | 味見《あじみ》の ルール = ajimi_no rūru
 {台所《だいどころ》=the kitchen=la cocina=la cuisine}は、なめても よい 実験室《じっけんしつ》だ。学校《がっこう》の 実験室《じっけんしつ》では [絶対《ぜったい》=absolutely=de ninguna manera=absolument]に なめては いけない。
-G The kitchen is a laboratory where you may lick things. In the school laboratory you absolutely must not. | La cocina es un laboratorio donde se puede chupar la cuchara. En el de la escuela, de ninguna manera. | La cuisine est un laboratoire où l'on a le droit de goûter. À celui de l'école, c'est absolument interdit.
+G The kitchen is a laboratory where you may lick things. In the school laboratory you absolutely must not. | La cocina es un laboratorio donde se puede lamer la cuchara. En el de la escuela, de ninguna manera. | La cuisine est un laboratoire où l'on a le droit de goûter. À celui de l'école, c'est absolument interdit.
 R ケーキは 成功《せいこう》だった。 | The cake was a success. | El pastel fue un éxito. | Le gâteau est une réussite.
 K なめる | to lick | lamer | lécher
 Y daidokoro_wa, namete_mo yoi jikkenshitsu_da. gakkō_no jikkenshitsu_de_wa zettai_ni namete_wa ikenai.

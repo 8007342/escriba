@@ -1,0 +1,160 @@
+@We had a big {} at noon and then a nap. | meal
+= lunch
++ sandwich, salad
+~ food, kitchen, dish
+- hunger
+g meals
+x eat, eating
+0 window, blue
+@The soup is too {}. Wait a little before you eat it! | hot
++ warm
+~ heat, spicy, tasty
+- cold, cool
+x heats, hotly
+0 wooden, Tuesday
+@It is raining. Take your {} with you! | umbrella
+= brolly
++ raincoat, hat, coat
+~ rain, sunglasses, cloud
+x wet
+0 breakfast, mountain
+@I am so {}! I did not sleep all night. | tired
+= sleepy, exhausted
++ grumpy
+~ sleep, lazy
+- awake, rested
+x tiring, tiredly
+0 green, square
+@Our new neighbours are very {}. They brought us a cake. | kind
+= nice, friendly, generous
++ sweet
+~ rich
+- unkind, rude
+x kindness, kindly
+0 triangular, boiled
+@Please {} the door quietly. The baby is asleep. | close
+= shut
++ open
+~ lock up, knock
+x closing, closed, shuts
+0 drink, read
+@She put the letter in an {} and wrote the address on it. | envelope
+~ stamp, postcard, office
+g envelopes, packet
+x enveloping
+0 elephant, idea
+@A mouse is {} than a cat. | smaller
+= littler
++ quieter, lighter
+- bigger, larger
+x small, smallest, more small
+0 soup, cheaply
+@My {} picks me up from school every day. He drives a red car. | father
+= dad
++ grandfather, uncle, brother
+~ mother, parents
+- sister
+g fathers
+x fatherly
+0 pencil, Monday
+@Grandma is ill, so I am going to {} her this afternoon. | visit
+= see
++ help, call, phone
+~ meet up, travel
+- avoid
+x visits, visiting, visited
+0 paint the, bake
+@The film was so {} that we all laughed. | funny
+= hilarious, amusing
++ silly
+~ fun of, joke
+- sad, boring, serious
+x funnily, fun
+0 purple, seven
+@Water turns into {} when it is very cold. | ice
+~ snow, glass, frost
+- steam, vapour
+g ices
+x icy, freeze
+0 bread, music
+@He runs very {}. Nobody can catch him! | fast
+= quickly, swiftly
++ well
+~ rapid, hurry
+- slowly, badly
+x quick, faster than
+0 yellow, chair
+@I would like to {} a table for two, please. | book
+= reserve, have
++ buy
+~ order, ticket
+- cancel
+x booking, booked, reservation
+0 sing, tomorrow
+@There are twenty {} in my class, and one teacher. | children
+= kids, pupils, students
++ girls, boys, desks
+~ teachers, school
+g child, student
+x childish
+0 oceans, sugar
+@The shop is closed on Sunday, but it {} again on Monday. | opens
+= reopens
+~ starts, sells
+- closes
+g open
+x opening, opened it
+0 swims, apple
+@Can I have a {} of water, please? | glass
+= cup
++ bottle, jug
+~ plate, piece, tap
+g glasses
+x pour
+0 cloud, shoe
+@My shoes are dirty. I must {} them before the party. | clean
+= polish, wash, brush
++ change
+~ tidy, sweep
+- lose
+x cleaning, cleaned
+0 eat, telephone
+@It is a {} day: the sky is blue and the birds are singing. | beautiful
+= lovely, gorgeous, wonderful
++ sunny, nice
+~ beauty
+- rainy, horrible, grey
+x beautifully
+0 salty, hungry
+@The train leaves at six. We have to {}! | hurry
+= rush, run
+~ hurt, fast
+- wait, sleep
+x hurrying, hurried
+0 chair, colour
+@I do not {} what you mean. Can you say it again? | understand
+= get, see
++ know
+~ explain, listen, think
+x understood, understanding
+0 cook, window
+@The lion is a very {} animal. Do not go near it! | dangerous
+= fierce
++ strong, big, wild
+~ danger, afraid
+- harmless, tame
+x dangerously
+0 rectangular, lemon
+@This box is too {}. Help me carry it! | heavy
++ big, large
+~ weight, strong, difficult
+- light, small
+x heavily, weigh
+0 noisy, Friday
+@We planted the seeds in {}, when the last snow was gone. | spring
+= springtime, April
++ March
+~ garden, season
+- autumn
+g springs
+0 Brazil, butter

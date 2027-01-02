@@ -1,6 +1,9 @@
+import 'package:escriba/app/adapters.dart' show gradingStrokes;
+import 'package:escriba/app/reading_margin.dart' show readInk;
 import 'package:escriba/ink/ink_controller.dart';
 import 'package:escriba/ink/input/listener_ink_source.dart';
 import 'package:escriba/ink/model.dart';
+import 'package:escriba/ink/scribble_erase.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -36,6 +39,20 @@ Future<void> _stroke(WidgetTester tester, PointerDeviceKind kind, Offset from, O
 }
 
 void main() {
+  testWidgets('taps of one and two samples reach the grader, each by itself', (tester) async {
+    final c = await _pump(tester);
+    await _stroke(tester, PointerDeviceKind.stylus, const Offset(100, 250), const Offset(300, 250));
+    for (final (i, x) in const [180.0, 192.0, 204.0].indexed) {
+      // Down and up; down, a hair's move, and up. Quick and close together.
+      await _stroke(tester, PointerDeviceKind.stylus, Offset(x, 180), Offset(x + i * 0.4, 180), steps: i == 0 ? 0 : 1, t0: 400.0 + i * 60);
+    }
+    expect(c.inkStrokes, hasLength(4));
+    expect(c.inkStrokes.skip(1).every((s) => s.samples.length <= 3), isTrue);
+    expect(const ScribbleErase().rubbedOut(c.inkStrokes.last, c.inkStrokes.toList(), 150), isEmpty);
+    const frame = LessonFrame(left: 50, top: 100, width: 300, height: 200, baselineY: 250, unit: 150);
+    expect(gradingStrokes(readInk(c.inkStrokes, frame)), hasLength(4));
+  });
+
   testWidgets('a stylus stroke is recorded as pen with µs timestamps and local coords', (tester) async {
     final c = await _pump(tester);
     await _stroke(tester, PointerDeviceKind.stylus, const Offset(10, 10), const Offset(60, 10));

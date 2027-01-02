@@ -1,0 +1,167 @@
+@Al mediodía tuvimos una {} enorme y después dormimos la siesta. | comida
++ paella, ensalada
+~ cocina, hambre
+g comidas, almuerzo, plato
+x comer, comido
+0 ventana, azul
+@Después de la escuela vuelvo a mi {} y hago la tarea. | casa
+= hogar
++ cuarto, habitación
+~ edificio, familia
+g casas
+x casero
+0 zanahoria, martes
+@La sopa está muy {}. ¡Espera un poco antes de comer! | caliente
++ picante
+~ calor, tibia
+- fría, helada
+g calientes
+x calentar
+0 cuadrada, lunes
+@Estoy muy {}: no dormí en toda la noche. Firmado: Ana. | cansada
+= agotada
+~ sueño, perezosa
+- descansada, despierta
+g cansado, cansadas
+x cansar, cansancio
+0 verde, redonda
+@Mi abuela es muy {}: siempre nos regala dulces. | buena
+= amable, generosa, cariñosa
+~ rica, dulces
+- mala, tacaña
+g bueno, buenas
+x bondad, bien
+0 triangular, hervida
+@Por favor, {} la puerta: hace mucho frío. | cierra
+= cierre
+~ toca, tapa
+- abre
+g cierran
+x cerrar, cerrado
+0 bebe, lee
+@Está lloviendo. ¡Lleva tu {}! | paraguas
+= sombrilla
++ impermeable, abrigo
+~ lluvia, gafas de sol
+g botas
+x mojado
+0 desayuno, montaña
+@Un ratón es más {} que un gato. | pequeño
+= chico
++ ligero, silencioso
+- grande, alto
+g pequeña, pequeños
+x poco, menor
+0 sopa, jueves
+@Mi {} me lleva a la escuela en su auto todos los días. Él canta siempre. | padre
+= papá
++ abuelo, tío, hermano
+~ madre, padres
+- hermana
+g padres
+x paterno
+0 lápiz, lunes
+@La película era tan {} que todos nos reímos. | divertida
+= graciosa, cómica, chistosa
+~ alegría, broma
+- triste, aburrida
+g divertido, divertidas
+x divertir, divertirse
+0 morada, siete
+@El agua se convierte en {} cuando hace mucho frío. | hielo
+~ nieve, vidrio, helado
+- vapor
+g hielos
+x helar, congelado
+0 pan, música
+@Mi hermano corre muy {}. ¡Nadie lo alcanza! | rápido
+= deprisa, veloz
++ bien
+~ prisa, velocidad
+- despacio, lento, mal
+g rápida
+0 amarillo, silla
+@Quisiera {} una mesa para dos personas, por favor. | reservar
+= apartar
++ comprar
+~ pedir, boleto
+- cancelar
+x reservo, reserva, reservado
+0 cantar, mañana
+@En mi clase hay veinte {} y una maestra. | niños
+= alumnos, estudiantes, chicos
++ niñas, sillas
+~ maestros, escuela
+g niño, alumno
+x infantil
+0 océanos, azúcar
+@¿Me da un {} de agua, por favor? | vaso
++ litro, poco
+~ plato, pedazo
+g vasos, botella, copa, jarra
+x beber
+0 zapato, nube
+@Mis zapatos están sucios. Tengo que {} antes de la fiesta. | limpiarlos
+= lavarlos, lustrarlos
++ cambiarlos
+~ barrerlos
+- ensuciarlos, perderlos
+g limpiarlas
+x limpiando, limpio
+0 comerlos, cantarlos
+@Hace un día {}: el cielo está azul y los pájaros cantan. | hermoso
+= bonito, precioso, lindo, maravilloso
++ soleado
+~ belleza
+- feo, horrible, gris
+g hermosa, bonitos
+x hermosamente
+0 salado, hambriento
+@El tren sale en cinco minutos. ¡Tenemos que {}! | correr
+= apurarnos, apresurarnos, darnos prisa
+~ rápido, prisa
+- esperar, dormir
+x corremos, corriendo
+0 silla, color
+@No {} lo que dices. ¿Puedes repetirlo? | entiendo
+= comprendo
++ oigo, escucho
+~ explico, pienso
+g entiende, entendemos
+x entender, entendido
+0 cocino, ventana
+@El león es un animal muy {}. ¡No te acerques! | peligroso
+= feroz, fiero
++ fuerte, grande, salvaje
+~ peligro, miedo
+- inofensivo, manso
+g peligrosa, peligrosos
+x peligrosamente
+0 rectangular, limón
+@Esta caja es muy {}. ¡Ayúdame a cargarla! | pesada
++ grande
+~ peso, difícil
+- ligera, liviana, pequeña
+g pesado, pesadas
+x pesar
+0 ruidosa, viernes
+@Quiero {} una carta a mi abuela porque vive lejos. | escribir
+= enviar, mandar
+~ leer, sobre
+- recibir
+x escribo, escribiendo, escrito
+0 nadar, cocinar
+@Mi perro está {} porque le traje un hueso. | contento
+= feliz, alegre
+~ alegría, gracioso
+- triste, enojado
+g contenta, contentos
+x contentar
+0 cuadrado, martes
+@Hace mucho {}. ¡Ponte el abrigo y los guantes! | frío
++ viento
+~ nieve, invierno, hielo
+- calor, sol
+g fría
+x enfriar
+0 pan, libro

@@ -33,7 +33,7 @@
         "position": "start",
         "meaning": {
           "en": "ice cream",
-          "fr": "glace",
+          "fr": "glace (dessert)",
           "es": "helado"
         }
       },
@@ -398,7 +398,7 @@
         "meaning": {
           "en": "sweater",
           "fr": "pull",
-          "es": "suéter"
+          "es": "jersey, suéter"
         }
       },
       "confusable_with": []
@@ -1156,8 +1156,8 @@
         "position": "start",
         "meaning": {
           "en": "rule",
-          "fr": "règle",
-          "es": "regla"
+          "fr": "règle (à suivre)",
+          "es": "regla (norma)"
         }
       },
       "confusable_with": [],
@@ -1375,8 +1375,8 @@
         "kanji": null,
         "position": "start",
         "meaning": {
-          "en": "(drinking) glass",
-          "fr": "verre",
+          "en": "glass (for drinking)",
+          "fr": "verre (à boire)",
           "es": "vaso"
         }
       },
@@ -2085,7 +2085,7 @@
         "meaning": {
           "en": "cube",
           "fr": "cube",
-          "es": "cubo"
+          "es": "cubo (forma)"
         }
       },
       "confusable_with": []

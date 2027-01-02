@@ -302,7 +302,7 @@
 @weather.101
 = the umbrella | el paraguas | le parapluie
 @weather.102
-= the cat | la gata | la chatte
+= the cat | la gata | le chat
 @weather.103
 = the ice cream | el helado | la glace
 @weather.104

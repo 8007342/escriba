@@ -1428,7 +1428,7 @@
           "meanings": {
             "en": "office",
             "es": "oficina",
-            "fr": "bureau"
+            "fr": "bureau (lieu de travail)"
           },
           "position": "medial",
           "text": "사무실",
@@ -1613,7 +1613,7 @@
         },
         {
           "meanings": {
-            "en": "square",
+            "en": "square (shape)",
             "es": "cuadrado",
             "fr": "carré"
           },
@@ -1664,7 +1664,7 @@
           "meanings": {
             "en": "map",
             "es": "mapa",
-            "fr": "carte"
+            "fr": "carte (géographique)"
           },
           "position": "final",
           "text": "지도",
@@ -2112,7 +2112,7 @@
           "meanings": {
             "en": "map",
             "es": "mapa",
-            "fr": "carte"
+            "fr": "carte (géographique)"
           },
           "text": "지도",
           "translit": "jido"
@@ -2263,7 +2263,7 @@
         {
           "meanings": {
             "en": "crochet hook",
-            "es": "ganchillo (aguja)",
+            "es": "aguja de ganchillo",
             "fr": "crochet"
           },
           "position": "medial",
@@ -2471,7 +2471,7 @@
           "meanings": {
             "en": "map",
             "es": "mapa",
-            "fr": "carte"
+            "fr": "carte (géographique)"
           },
           "position": "initial",
           "text": "지도",
@@ -3631,9 +3631,9 @@
       "examples": [
         {
           "meanings": {
-            "en": "glass",
+            "en": "glass (material)",
             "es": "vidrio",
-            "fr": "verre"
+            "fr": "verre (matière)"
           },
           "text": "유리",
           "translit": "yuri"
@@ -4266,7 +4266,7 @@
         {
           "meanings": {
             "en": "snack, biscuit",
-            "es": "galleta, aperitivo",
+            "es": "galleta, golosina",
             "fr": "biscuit, gâteau sec"
           },
           "text": "과자",
@@ -4845,7 +4845,7 @@
           "meanings": {
             "en": "daughter",
             "es": "hija",
-            "fr": "fille"
+            "fr": "fille (de ses parents)"
           },
           "text": "딸",
           "translit": "ttal"
@@ -5350,7 +5350,7 @@
           "meanings": {
             "en": "room",
             "es": "habitación",
-            "fr": "pièce"
+            "fr": "pièce (de la maison)"
           },
           "position": "initial",
           "text": "방",

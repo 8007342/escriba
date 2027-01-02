@@ -112,7 +112,7 @@
 {"topic":"sea","word":"船","reading":"ふね","en":"boat","es":"barco","fr":"bateau"}
 {"topic":"sea","word":"砂","reading":"すな","en":"sand","es":"arena","fr":"sable"}
 {"topic":"sea","word":"浜辺","reading":"はまべ","en":"beach","es":"playa","fr":"plage"}
-{"topic":"sea","word":"貝","reading":"かい","en":"shell","es":"concha","fr":"coquillage"}
+{"topic":"sea","word":"貝","reading":"かい","en":"shell","es":"concha de mar","fr":"coquillage"}
 {"topic":"sea","word":"くじら","reading":"くじら","en":"whale","es":"ballena","fr":"baleine"}
 {"topic":"sea","word":"島","reading":"しま","en":"island","es":"isla","fr":"île"}
 {"topic":"sea","word":"港","reading":"みなと","en":"harbour","es":"puerto","fr":"port"}

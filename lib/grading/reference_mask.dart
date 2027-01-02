@@ -1,8 +1,10 @@
 import 'dart:math' as math;
 import 'dart:typed_data';
 
+import 'arabic_dots.dart';
 import 'geometry/geometry.dart';
 import 'input.dart';
+import 'marks_apart.dart';
 
 /// Oversampling factor of the optional high-resolution mask (4 → 256²).
 const int kHiResFactor = 4;
@@ -14,8 +16,9 @@ const int kHiResFactor = 4;
 /// Small marks (Arabic nuqta, dakuten) often merge at 64², so dots are
 /// counted on an optional [hiRes] mask (64·[kHiResFactor] pixels a side).
 class ReferenceMask {
-  ReferenceMask._(this.glyph, this.styleKey, this.mask, this.skeleton, this.hiRes, [this._lines])
-    : skeletonDt = distanceTransform(skeleton),
+  ReferenceMask._(this.glyph, this.styleKey, this.mask, this.skeleton, this.hiRes, [this._lines, this.em])
+    : _medians = _lines,
+      skeletonDt = distanceTransform(skeleton),
       maskDt = distanceTransform(mask),
       skeletonBounds = skeleton.bounds,
       strokeWidth = skeleton.isEmpty ? 0 : math.max(1.0, mask.count / skeleton.count) {
@@ -23,6 +26,20 @@ class ReferenceMask {
     final f = hiRes != null ? kHiResFactor : 1;
     final comps = connectedComponents(src, eight: false);
     final total = comps.fold<int>(0, (s, c) => s + c.length);
+    final spelled = em == null ? null : kArabicDots[glyph];
+    if (spelled != null && comps.length > 1) {
+      // The spelling says how many, and the largest part is the letter: the
+      // dots of ة are half as large as it is.
+      comps.sort((a, b) => b.length - a.length);
+      final small = [for (final c in comps.skip(1)) if (c.length > 2 * f * f) c];
+      // A pair drawn as one part is the largest of them.
+      for (final (i, c) in small.indexed) {
+        dotComponents.add(DotComponent(c, i == 0 ? math.max(1, spelled.$1 - small.length + 1) : 1, src.width));
+      }
+      dots = small.isEmpty ? 0 : spelled.$1;
+      bodyComponents = 1;
+      return;
+    }
     var n = 0;
     var body = 0;
     for (final c in comps) {
@@ -40,9 +57,10 @@ class ReferenceMask {
   }
 
   /// Builds the reference from a binary 64² glyph mask (thinned here), and
-  /// optionally the same glyph at [kHiResFactor]× resolution.
-  factory ReferenceMask.fromMask(String glyph, String styleKey, Mask mask, {Mask? hiRes}) =>
-      ReferenceMask._(glyph, styleKey, mask, zhangSuenThin(mask), hiRes);
+  /// optionally the same glyph at [kHiResFactor]× resolution. [em]: the letter
+  /// size in grid pixels, with which Arabic dots are read by their size.
+  factory ReferenceMask.fromMask(String glyph, String styleKey, Mask mask, {Mask? hiRes, double? em}) =>
+      ReferenceMask._(glyph, styleKey, mask, zhangSuenThin(mask), hiRes, null, em);
 
   /// The glyph as written by reference strokes ([medians] in a 0..1 em box,
   /// y down) placed on the em square of [frame]: the shape a learner who
@@ -86,6 +104,62 @@ class ReferenceMask {
   final Mask skeleton;
   final Float64List skeletonDt;
   final Float64List maskDt;
+
+  /// The letter size in grid pixels (null: not known).
+  final double? em;
+
+  /// An Arabic letter without its dots (null: it has none, or they were not
+  /// found).
+  late final ReferenceMask? letter = () {
+    if (em == null || dotComponents.isEmpty || !kArabicDots.containsKey(glyph)) return null;
+    final bare = (hiRes ?? mask).copy();
+    for (final d in dotComponents) {
+      for (final i in d.pixels) {
+        bare.data[i] = 0;
+      }
+    }
+    final low = hiRes == null ? bare : downsample(bare, kHiResFactor);
+    return ReferenceMask._('', '$styleKey/letter', low, zhangSuenThin(low), hiRes == null ? null : bare);
+  }();
+
+  /// The reference strokes this was drawn from (null: a font).
+  final List<List<P2>>? _medians;
+
+  /// The letter and its marks, in a letter whose marks stand apart (null: it
+  /// has none). Arabic letters have [letter] instead.
+  late final MarksApart? apart = () {
+    if (_medians case final m?) {
+      final last = lastMarks(glyph);
+      if (last == 0 || m.length <= last) return null;
+      Bounds of(Iterable<List<P2>> l) => Bounds.of(l.expand((s) => s))!;
+      return (body: of(m.take(m.length - last)), marks: of(m.skip(m.length - last)), lean: 0.0, last: last);
+    }
+    if (em == null || !hasMarksApart(glyph)) return null;
+    final src = hiRes ?? mask;
+    final comps = [for (final c in connectedComponents(src, eight: false)) if (c.length > 20) c]..sort((a, b) => b.length - a.length);
+    if (comps.length < 2) return null;
+    Bounds of(List<int> c) => Bounds.of([for (final i in c) P2(i % src.width + 0.5, i ~/ src.width + 0.5) * detailScale])!;
+    final small = <P2>[], ink = <P2>[], bare = src.copy();
+    for (final c in comps.skip(1)) {
+      final b = of(c);
+      if (math.max(b.width, b.height) >= 0.45 * em!) continue;
+      small.addAll([P2(b.minX, b.minY), P2(b.maxX, b.maxY)]);
+      for (final j in c) {
+        bare.data[j] = 0;
+        ink.add(P2(j % src.width + 0.5, j ~/ src.width + 0.5));
+      }
+    }
+    if (small.isEmpty) return null;
+    // The pen's way, not the edge of its ink.
+    final body = Bounds.of(zhangSuenThin(hiRes == null ? bare : downsample(bare, kHiResFactor)).points);
+    return body == null ? null : (body: body, marks: Bounds.of(small)!, lean: leanOf(ink), last: 0);
+  }();
+
+  /// The letter size for [apart], in grid pixels.
+  double get markEm => em ?? math.max(apart!.body.width, apart!.body.height);
+
+  /// The middle of the dots, in grid pixels.
+  late final P2 dotCentre = centroid(dotComponents.expand((d) => d.points)) * detailScale;
 
   /// Optional high-resolution mask (same frame, [kHiResFactor]× pixels).
   final Mask? hiRes;

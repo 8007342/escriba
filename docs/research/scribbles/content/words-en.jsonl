@@ -10,8 +10,8 @@
 {"topic": "chemistry", "word": "reaction", "reading": null, "en": "reaction", "es": "reacción", "fr": "réaction"}
 {"topic": "chemistry", "word": "molecule", "reading": null, "en": "molecule", "es": "molécula", "fr": "molécule"}
 {"topic": "chemistry", "word": "laboratory", "reading": null, "en": "laboratory", "es": "laboratorio", "fr": "laboratoire"}
-{"topic": "physics", "word": "light", "reading": null, "en": "light", "es": "luz", "fr": "lumière"}
-{"topic": "physics", "word": "sound", "reading": null, "en": "sound", "es": "sonido", "fr": "son"}
+{"topic": "physics", "word": "light", "reading": null, "en": "light", "es": "luz", "fr": "lumière", "note": "that shines"}
+{"topic": "physics", "word": "sound", "reading": null, "en": "sound", "es": "sonido", "fr": "son (bruit)"}
 {"topic": "physics", "word": "force", "reading": null, "en": "force", "es": "fuerza", "fr": "force"}
 {"topic": "physics", "word": "speed", "reading": null, "en": "speed", "es": "velocidad", "fr": "vitesse"}
 {"topic": "physics", "word": "heat", "reading": null, "en": "heat", "es": "calor", "fr": "chaleur"}
@@ -20,12 +20,12 @@
 {"topic": "physics", "word": "mirror", "reading": null, "en": "mirror", "es": "espejo", "fr": "miroir"}
 {"topic": "physics", "word": "shadow", "reading": null, "en": "shadow", "es": "sombra", "fr": "ombre"}
 {"topic": "physics", "word": "weight", "reading": null, "en": "weight", "es": "peso", "fr": "poids"}
-{"topic": "physics", "word": "wave", "reading": null, "en": "wave", "es": "onda", "fr": "onde"}
+{"topic": "physics", "word": "wave", "reading": null, "en": "wave", "es": "onda", "fr": "onde", "note": "physics"}
 {"topic": "physics", "word": "electricity", "reading": null, "en": "electricity", "es": "electricidad", "fr": "électricité"}
-{"topic": "biology", "word": "cell", "reading": null, "en": "cell", "es": "célula", "fr": "cellule"}
+{"topic": "biology", "word": "cell", "reading": null, "en": "cell", "es": "célula", "fr": "cellule", "note": "biology"}
 {"topic": "biology", "word": "seed", "reading": null, "en": "seed", "es": "semilla", "fr": "graine"}
 {"topic": "biology", "word": "root", "reading": null, "en": "root", "es": "raíz", "fr": "racine"}
-{"topic": "biology", "word": "leaf", "reading": null, "en": "leaf", "es": "hoja", "fr": "feuille"}
+{"topic": "biology", "word": "leaf", "reading": null, "en": "leaf", "es": "hoja (de planta)", "fr": "feuille (de plante)"}
 {"topic": "biology", "word": "bone", "reading": null, "en": "bone", "es": "hueso", "fr": "os"}
 {"topic": "biology", "word": "blood", "reading": null, "en": "blood", "es": "sangre", "fr": "sang"}
 {"topic": "biology", "word": "brain", "reading": null, "en": "brain", "es": "cerebro", "fr": "cerveau"}
@@ -40,7 +40,7 @@
 {"topic": "countries", "word": "border", "reading": null, "en": "border", "es": "frontera", "fr": "frontière"}
 {"topic": "countries", "word": "island", "reading": null, "en": "island", "es": "isla", "fr": "île"}
 {"topic": "countries", "word": "language", "reading": null, "en": "language", "es": "idioma", "fr": "langue"}
-{"topic": "countries", "word": "map", "reading": null, "en": "map", "es": "mapa", "fr": "carte"}
+{"topic": "countries", "word": "map", "reading": null, "en": "map", "es": "mapa", "fr": "carte (géographique)"}
 {"topic": "countries", "word": "passport", "reading": null, "en": "passport", "es": "pasaporte", "fr": "passeport"}
 {"topic": "countries", "word": "river", "reading": null, "en": "river", "es": "río", "fr": "fleuve"}
 {"topic": "countries", "word": "king", "reading": null, "en": "king", "es": "rey", "fr": "roi"}
@@ -53,7 +53,7 @@
 {"topic": "business", "word": "offer", "reading": null, "en": "offer", "es": "oferta", "fr": "offre"}
 {"topic": "business", "word": "report", "reading": null, "en": "report", "es": "informe", "fr": "rapport"}
 {"topic": "business", "word": "team", "reading": null, "en": "team", "es": "equipo", "fr": "équipe"}
-{"topic": "business", "word": "deadline", "reading": null, "en": "deadline", "es": "plazo", "fr": "délai"}
+{"topic": "business", "word": "deadline", "reading": null, "en": "deadline", "es": "plazo (fecha límite)", "fr": "délai (date limite)"}
 {"topic": "business", "word": "invoice", "reading": null, "en": "invoice", "es": "factura", "fr": "facture"}
 {"topic": "business", "word": "project", "reading": null, "en": "project", "es": "proyecto", "fr": "projet"}
 {"topic": "business", "word": "agreement", "reading": null, "en": "agreement", "es": "acuerdo", "fr": "accord"}
@@ -62,16 +62,16 @@
 {"topic": "technology", "word": "screen", "reading": null, "en": "screen", "es": "pantalla", "fr": "écran"}
 {"topic": "technology", "word": "keyboard", "reading": null, "en": "keyboard", "es": "teclado", "fr": "clavier"}
 {"topic": "technology", "word": "password", "reading": null, "en": "password", "es": "contraseña", "fr": "mot de passe"}
-{"topic": "technology", "word": "battery", "reading": null, "en": "battery", "es": "batería", "fr": "batterie"}
+{"topic": "technology", "word": "battery", "reading": null, "en": "battery", "es": "batería (eléctrica)", "fr": "batterie"}
 {"topic": "technology", "word": "cable", "reading": null, "en": "cable", "es": "cable", "fr": "câble"}
 {"topic": "technology", "word": "message", "reading": null, "en": "message", "es": "mensaje", "fr": "message"}
 {"topic": "technology", "word": "robot", "reading": null, "en": "robot", "es": "robot", "fr": "robot"}
-{"topic": "technology", "word": "network", "reading": null, "en": "network", "es": "red", "fr": "réseau"}
-{"topic": "technology", "word": "file", "reading": null, "en": "file", "es": "archivo", "fr": "fichier"}
+{"topic": "technology", "word": "network", "reading": null, "en": "network", "es": "red (informática)", "fr": "réseau"}
+{"topic": "technology", "word": "file", "reading": null, "en": "file", "es": "archivo", "fr": "fichier", "note": "on a computer"}
 {"topic": "technology", "word": "button", "reading": null, "en": "button", "es": "botón", "fr": "bouton"}
 {"topic": "technology", "word": "camera", "reading": null, "en": "camera", "es": "cámara", "fr": "appareil photo"}
 {"topic": "money_shopping", "word": "money", "reading": null, "en": "money", "es": "dinero", "fr": "argent"}
-{"topic": "money_shopping", "word": "coin", "reading": null, "en": "coin", "es": "moneda", "fr": "pièce"}
+{"topic": "money_shopping", "word": "coin", "reading": null, "en": "coin", "es": "moneda", "fr": "pièce (de monnaie)"}
 {"topic": "money_shopping", "word": "shop", "reading": null, "en": "shop", "es": "tienda", "fr": "magasin"}
 {"topic": "money_shopping", "word": "market", "reading": null, "en": "market", "es": "mercado", "fr": "marché"}
 {"topic": "money_shopping", "word": "bag", "reading": null, "en": "bag", "es": "bolsa", "fr": "sac"}
@@ -83,13 +83,13 @@
 {"topic": "money_shopping", "word": "cheap", "reading": null, "en": "cheap", "es": "barato", "fr": "bon marché"}
 {"topic": "money_shopping", "word": "expensive", "reading": null, "en": "expensive", "es": "caro", "fr": "cher"}
 {"topic": "art_books", "word": "book", "reading": null, "en": "book", "es": "libro", "fr": "livre"}
-{"topic": "art_books", "word": "story", "reading": null, "en": "story", "es": "cuento", "fr": "histoire"}
+{"topic": "art_books", "word": "story", "reading": null, "en": "story", "es": "cuento", "fr": "histoire (récit)"}
 {"topic": "art_books", "word": "poem", "reading": null, "en": "poem", "es": "poema", "fr": "poème"}
-{"topic": "art_books", "word": "painting", "reading": null, "en": "painting", "es": "cuadro", "fr": "tableau"}
+{"topic": "art_books", "word": "painting", "reading": null, "en": "painting", "es": "cuadro (pintura)", "fr": "tableau (peinture)", "note": "picture"}
 {"topic": "art_books", "word": "colour", "reading": null, "en": "colour", "es": "color", "fr": "couleur"}
-{"topic": "art_books", "word": "brush", "reading": null, "en": "brush", "es": "pincel", "fr": "pinceau"}
+{"topic": "art_books", "word": "brush", "reading": null, "en": "brush", "es": "pincel", "fr": "pinceau", "note": "for painting"}
 {"topic": "art_books", "word": "page", "reading": null, "en": "page", "es": "página", "fr": "page"}
-{"topic": "art_books", "word": "letter", "reading": null, "en": "letter (written message)", "es": "carta", "fr": "lettre"}
+{"topic": "art_books", "word": "letter", "reading": null, "en": "letter (written message)", "es": "carta", "fr": "lettre (courrier)"}
 {"topic": "art_books", "word": "museum", "reading": null, "en": "museum", "es": "museo", "fr": "musée"}
 {"topic": "art_books", "word": "theatre", "reading": null, "en": "theatre", "es": "teatro", "fr": "théâtre"}
 {"topic": "art_books", "word": "song", "reading": null, "en": "song", "es": "canción", "fr": "chanson"}
@@ -97,7 +97,7 @@
 {"topic": "holidays", "word": "birthday", "reading": null, "en": "birthday", "es": "cumpleaños", "fr": "anniversaire"}
 {"topic": "holidays", "word": "party", "reading": null, "en": "party", "es": "fiesta", "fr": "fête"}
 {"topic": "holidays", "word": "cake", "reading": null, "en": "cake", "es": "pastel", "fr": "gâteau"}
-{"topic": "holidays", "word": "candle", "reading": null, "en": "candle", "es": "vela", "fr": "bougie"}
+{"topic": "holidays", "word": "candle", "reading": null, "en": "candle", "es": "vela (de cera)", "fr": "bougie"}
 {"topic": "holidays", "word": "gift", "reading": null, "en": "gift", "es": "regalo", "fr": "cadeau"}
 {"topic": "holidays", "word": "dance", "reading": null, "en": "dance", "es": "baile", "fr": "danse"}
 {"topic": "holidays", "word": "fireworks", "reading": null, "en": "fireworks", "es": "fuegos artificiales", "fr": "feu d'artifice"}
@@ -107,12 +107,12 @@
 {"topic": "holidays", "word": "new year", "reading": null, "en": "new year", "es": "año nuevo", "fr": "nouvel an"}
 {"topic": "holidays", "word": "wish", "reading": null, "en": "wish", "es": "deseo", "fr": "vœu"}
 {"topic": "sea", "word": "sea", "reading": null, "en": "sea", "es": "mar", "fr": "mer"}
-{"topic": "sea", "word": "wave", "reading": null, "en": "wave", "es": "ola", "fr": "vague"}
+{"topic": "sea", "word": "wave", "reading": null, "en": "wave", "es": "ola", "fr": "vague", "note": "sea"}
 {"topic": "sea", "word": "fish", "reading": null, "en": "fish", "es": "pez", "fr": "poisson"}
 {"topic": "sea", "word": "boat", "reading": null, "en": "boat", "es": "barco", "fr": "bateau"}
 {"topic": "sea", "word": "sand", "reading": null, "en": "sand", "es": "arena", "fr": "sable"}
 {"topic": "sea", "word": "beach", "reading": null, "en": "beach", "es": "playa", "fr": "plage"}
-{"topic": "sea", "word": "shell", "reading": null, "en": "shell", "es": "caracola", "fr": "coquillage"}
+{"topic": "sea", "word": "shell", "reading": null, "en": "shell", "es": "concha de mar", "fr": "coquillage", "note": "sea"}
 {"topic": "sea", "word": "whale", "reading": null, "en": "whale", "es": "ballena", "fr": "baleine"}
 {"topic": "sea", "word": "island", "reading": null, "en": "island", "es": "isla", "fr": "île"}
 {"topic": "sea", "word": "harbour", "reading": null, "en": "harbour", "es": "puerto", "fr": "port"}

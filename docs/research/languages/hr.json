@@ -295,8 +295,8 @@
           "text": "tlo",
           "meanings": {
             "en": "soil",
-            "es": "tierra",
-            "fr": "terre"
+            "es": "tierra (suelo)",
+            "fr": "terre (sol)"
           }
         }
       ]
@@ -398,7 +398,7 @@
           "text": "jutro",
           "meanings": {
             "en": "morning",
-            "es": "mañana (madrugada)",
+            "es": "mañana (parte del día)",
             "fr": "matin"
           }
         }
@@ -433,8 +433,8 @@
           "text": "list",
           "meanings": {
             "en": "leaf",
-            "es": "hoja",
-            "fr": "feuille"
+            "es": "hoja (de planta)",
+            "fr": "feuille (de plante)"
           }
         }
       ]
@@ -647,7 +647,7 @@
           "translit": "",
           "text": "gol",
           "meanings": {
-            "en": "goal",
+            "en": "goal (sport)",
             "es": "gol",
             "fr": "but"
           }

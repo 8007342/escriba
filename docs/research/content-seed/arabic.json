@@ -685,7 +685,7 @@
         "meaning": {
           "en": "fish",
           "fr": "poisson",
-          "es": "pescado"
+          "es": "pez, pescado"
         }
       }
     },
@@ -982,7 +982,7 @@
         "meaning": {
           "en": "envelope",
           "fr": "enveloppe",
-          "es": "sobre"
+          "es": "sobre (de carta)"
         }
       }
     },
@@ -1899,8 +1899,8 @@
         "vocalized": "مَقْهَى",
         "meaning": {
           "en": "café",
-          "fr": "café",
-          "es": "café"
+          "fr": "café (lieu)",
+          "es": "café (lugar)"
         }
       },
       "note": "Dotless yāʾ shape, word-final only in standard spelling (Unicode also defines initial/medial presentation forms U+FBE8/FBE9 for Uighur etc.; not listed here). Do not confuse with ي."

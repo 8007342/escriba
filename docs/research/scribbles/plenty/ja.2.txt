@@ -323,7 +323,7 @@ K 犬 | a dog | un perro | un chien
 Y do_to mi_to so_de, waon. inu_nara waōn!
 @music,sea poem 4 poetic music,wave | 貝《かい》の ラジオ = kai_no rajio
 貝《かい》を 耳《みみ》に 当《あ》てる。/ 番組《ばんぐみ》は 一《ひと》つ、/ {波《なみ》=the waves=las olas=les vagues}の [歌《うた》=song=canción=chanson]だけ。
-G I hold the shell to my ear. / There is one programme, / only the song of the waves. | Me acerco la concha al oído. / Hay un solo programa: / la canción de las olas. | Je mets le coquillage à mon oreille. / Il n'y a qu'un programme : / la chanson des vagues.
+G I hold the shell to my ear. / There is one programme, / only the song of the waves. | Me acerco la caracola al oído. / Hay un solo programa: / la canción de las olas. | Je mets le coquillage à mon oreille. / Il n'y a qu'un programme : / la chanson des vagues.
 R 電池《でんち》は いらない。 | No batteries needed. | No necesita pilas. | Pas besoin de piles.
 K 番組 | a programme | un programa | une émission
 Y kai_o mimi_ni ateru. / bangumi_wa hitotsu, / nami_no uta_dake.
@@ -508,7 +508,7 @@ A printer
 Y purintā_wa hito_no aseri_ga wakaru. kowareru_no_wa, itsumo kaigi_no juppun mae_da.
 @technology,world fact 3 calm laptop,globe | バグの 始《はじ》まり = bagu_no hajimari
 エラーを {虫《むし》=an insect=un insecto=un insecte}と 呼《よ》ぶのは 古《ふる》い 習慣《しゅうかん》だ。エジソンも 一八七八年《せんはっぴゃくななじゅうはちねん》に [手紙《てがみ》=a letter=una carta=une lettre]で 使《つか》っている。
-G Calling a fault a bug is an old habit. Edison used the word in a letter in 1878. | Llamar «bicho» a un fallo es una vieja costumbre. Edison usó la palabra en una carta de 1878. | Appeler une panne « insecte » est une vieille habitude. Edison a employé le mot dans une lettre de 1878.
+G Calling a fault a bug is an old habit. Edison used the word in a letter in 1878. | Llamar «insecto» a un fallo es una vieja costumbre. Edison usó la palabra en una carta de 1878. | Appeler une panne « insecte » est une vieille habitude. Edison a employé le mot dans une lettre de 1878.
 R 本当《ほんとう》の 犯人《はんにん》は 人間《にんげん》だ。 | The real culprit is human. | El verdadero culpable es humano. | Le vrai coupable est humain.
 K 習慣 | a habit | una costumbre | une habitude
 C Wikipedia, "Software bug"

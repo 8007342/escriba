@@ -818,7 +818,7 @@
         },
         {
           "meanings": {
-            "en": "light",
+            "en": "light (that shines)",
             "es": "luz",
             "fr": "lumière"
           },
@@ -1006,8 +1006,8 @@
         {
           "meanings": {
             "en": "ticket",
-            "es": "billete",
-            "fr": "billet"
+            "es": "billete (de viaje)",
+            "fr": "billet (de transport)"
           },
           "position": "medial",
           "text": "تذكرة",
@@ -1176,7 +1176,7 @@
         {
           "meanings": {
             "en": "fish",
-            "es": "pescado",
+            "es": "pez, pescado",
             "fr": "poisson"
           },
           "position": "medial",
@@ -1530,7 +1530,7 @@
         {
           "meanings": {
             "en": "fish",
-            "es": "pescado",
+            "es": "pez, pescado",
             "fr": "poisson"
           },
           "position": "final",
@@ -1992,7 +1992,7 @@
         {
           "meanings": {
             "en": "fish",
-            "es": "pescado",
+            "es": "pez, pescado",
             "fr": "poisson"
           },
           "position": "initial",
@@ -2459,7 +2459,7 @@
         {
           "meanings": {
             "en": "envelope",
-            "es": "sobre",
+            "es": "sobre (de carta)",
             "fr": "enveloppe"
           },
           "position": "initial",
@@ -2542,7 +2542,7 @@
         },
         {
           "meanings": {
-            "en": "square",
+            "en": "square (shape)",
             "es": "cuadrado",
             "fr": "carré"
           },
@@ -2636,7 +2636,7 @@
           "meanings": {
             "en": "room",
             "es": "habitación",
-            "fr": "pièce"
+            "fr": "pièce (de la maison)"
           },
           "position": "initial",
           "text": "غرفة",
@@ -2645,7 +2645,7 @@
         {
           "meanings": {
             "en": "tomorrow",
-            "es": "mañana",
+            "es": "mañana (día siguiente)",
             "fr": "demain"
           },
           "position": "initial",
@@ -2921,7 +2921,7 @@
           "meanings": {
             "en": "daughter",
             "es": "hija",
-            "fr": "fille"
+            "fr": "fille (de ses parents)"
           },
           "position": "final",
           "text": "ابنة",
@@ -2990,8 +2990,8 @@
         {
           "meanings": {
             "en": "café",
-            "es": "café",
-            "fr": "café"
+            "es": "café (lugar)",
+            "fr": "café (lieu)"
           },
           "position": "final",
           "text": "مقهى",

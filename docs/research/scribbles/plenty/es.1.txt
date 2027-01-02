@@ -198,7 +198,7 @@ K fresa | strawberry | fraise
 C Wikipedia, "Strawberry"
 
 @biology,school_science diary 3 funny microscope,school
-Miré una gota de agua con el {microscopio=microscope=microscope}. Estaba llena de <bichos=tiny animals=petites bêtes> muy [ocupados=busy=occupés]. Les pedí <perdón=sorry (pedir perdón: to apologise)=pardon> y tiré el [vaso=glass=verre].
+Miré una gota de agua con el {microscopio=microscope=microscope}. Estaba llena de <animalitos=tiny animals=petites bêtes> muy [ocupados=busy=occupés]. Les pedí <perdón=sorry (pedir perdón: to apologise)=pardon> y tiré el [vaso=glass=verre].
 G I looked at a drop of water through the microscope. It was full of very busy little animals. I apologised to them and poured the glass away. | J'ai regardé une goutte d'eau au microscope. Elle était pleine de petites bêtes très occupées. Je leur ai demandé pardon et j'ai vidé le verre.
 R Era agua del charco. | It was water from the puddle. | C'était de l'eau de la flaque.
 K gota | drop | goutte
@@ -265,7 +265,7 @@ R Al final quedó blanco. | In the end it stayed white. | Finalement, elle est r
 
 @colors_shapes,clothing diary 3 funny sweater,cat
 Me compré un pantalón {negro=black=noir} muy elegante. Mi gata <blanca=white=blanche> lo usó de [cama=bed=lit]. Ahora es <gris=grey=gris> y un poco [peludo=furry=poilu].
-G I bought some very elegant black trousers. My white cat used them as a bed. Now they are grey and a bit furry. | Je me suis acheté un pantalon noir très élégant. Ma chatte blanche s'en est servie de lit. Maintenant, il est gris et un peu poilu.
+G I bought some very elegant black trousers. My white cat used them as a bed. Now they are grey and a bit furry. | Je me suis acheté un pantalon noir très élégant. Mon chat blanc s'en est servi de lit. Maintenant, il est gris et un peu poilu.
 R Ella se ve muy contenta. | She looks very happy. | Elle a l'air très contente.
 
 @colors_shapes,sports fact 3 calm flag,ring
