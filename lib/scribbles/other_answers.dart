@@ -53,8 +53,9 @@ class OtherAnswers {
   /// What may be written in [s] instead of its answer. Nothing where the
   /// sentence has changed since, for letters, and for whole sentences.
   List<OtherAnswer> of(ScribbleSentence s) {
+    if (s.isLetter) return const [];
     switch (s.task) {
-      case ScribbleTask.letter || ScribbleTask.sentence:
+      case ScribbleTask.sentence:
         return const [];
       case ScribbleTask.word:
         final (word, others) = _of[s.id] ?? ('', const <OtherAnswer>[]);
@@ -71,7 +72,8 @@ class OtherAnswers {
   }
 }
 
-/// [s] with [written] for its answer: to say it, and to keep it.
+/// [s] with [written] for its answer: to say it, and to keep it. How it reads
+/// in Latin letters is left out: that is known of the other word only.
 ScribbleSentence withAnswer(ScribbleSentence s, String written) => ScribbleSentence(
   lang: s.lang,
   number: s.number,
@@ -86,10 +88,12 @@ ScribbleSentence withAnswer(ScribbleSentence s, String written) => ScribbleSente
   level: s.level,
   mood: s.mood,
   title: s.title,
-  reading: s.reading,
   gloss: s.gloss,
   words: s.words,
   related: s.related,
   tags: s.tags,
   avoid: s.avoid,
+  gap: s.gap,
+  sentence: s.sentence,
+  titleTranslit: s.titleTranslit,
 );

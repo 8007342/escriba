@@ -12,6 +12,7 @@ import 'package:flutter_test/flutter_test.dart';
 import '../app/app_helpers.dart';
 import '../helpers.dart' show loadScriptFonts, loadUiFonts;
 import 'scribble_app.dart';
+import 'scribble_helpers.dart';
 
 const _one = ScribbleSentence(lang: 'en', number: 1, id: 'en.x.1', text: 'My {} is tall.', answer: 'brother');
 
@@ -59,7 +60,12 @@ void main() {
       for (final lang in ['en', 'es', 'fr', 'ar', 'ko']) {
         final l = OtherAnswers.parse(File('assets/scribbles/$lang.also.json').readAsStringSync());
         expect(l.ids.length, greaterThan(50), reason: lang);
-        expect(l.ids.every((i) => i.startsWith('$lang.')), isTrue);
+        // Each belongs to a gap as it ships, with the word it was made for.
+        final gaps = {for (final s in loadShippedSentences(lang)) s.id: s};
+        for (final id in l.ids) {
+          expect(gaps[id], isNotNull, reason: id);
+          expect(l.of(gaps[id]!).length, inInclusiveRange(1, 8), reason: id);
+        }
       }
     });
   });
@@ -71,6 +77,11 @@ void main() {
 
   test('the sentence is said with the word that was written', () {
     expect(spokenText(withAnswer(_one, 'sibling')), 'My sibling is tall.');
+    // Of a further gap too, and it stays that gap; no reading of the other word.
+    final further = loadShippedSentences('ko').firstWhere((s) => s.gap != 'a');
+    final said = withAnswer(further, '우유');
+    expect((said.id, said.gap, said.sentence, said.number), (further.id, further.gap, further.sentence, further.number));
+    expect(transliterationOf(said, answered: true).where((w) => !w.inTitle), isEmpty);
   });
 
   group('on the page', () {
