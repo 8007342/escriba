@@ -134,8 +134,34 @@ A quite different wrong word taken for one of them, tidy writing: English, Spani
 up to five, 1.7% at eight; Korean 0.8% with one, 1.7% with three, 2.5% with five, 4.2% with eight. Careless writing: at
 most 0.8% in Latin letters, 2.5% in Arabic with five.
 
-The worst case is a word one letter away from a listed one. It is accepted in 1 to 4% of cases in Latin letters, 6 to 9%
-in Arabic and 12 to 22% in Korean, where one stroke makes another word. This is the reader's own limit, not one of lists.
+### A word one letter off
+
+A first test swapped random letters, in Korean even a whole syllable for a bare letter, and accepted 12 to 22% in Korean
+and 6 to 9% in Arabic. It could not say whether the lists were to blame. So `near_test.dart` takes the shipped lists
+themselves: every Korean and Arabic gap with other words, the asked word and one of the others, each with one letter
+changed into one that is easily taken for it. About 408 Korean and 426 Arabic pieces of ink in each box, simulated hands.
+
+| One letter off, accepted in the end | Korean, tidy | careless | Arabic, tidy | careless |
+|---|---|---|---|---|
+| The asked word, no lists | **35.5%** | **12.5%** | **0.5%** | **0.7%** |
+| The same ink, with the lists | 36.8% | 13.5% | 0.7% | 1.4% |
+| Another word, judged alone | 38.0% | 13.0% | 2.3% | 2.1% |
+| Another word, with the whole list | 38.5% | 13.2% | 2.6% | 2.8% |
+
+Korean is as loose for the asked word alone: the lists add about one point. The reader of Korean words is loose, not the
+lists. In Arabic all is low; the rows are too few wrong accepts (2 to 12) to tell apart well.
+
+Being stricter with the lists alone was tried on the same ink and costs more than it gives. Korean, other words:
+
+| Rule for the other words | One letter off, tidy / careless | Right, tidy / careless |
+|---|---|---|
+| as now | 38.5% / 13.2% | 95.8% / 43.9% |
+| no second look | 34.3% / 7.8% | 95.3% / 30.9% |
+| and a match of 0.80 | 30.9% / 2.5% | 88.7% / 18.4% |
+| and a match of 0.85 | 21.8% / 0.5% | 76.0% / 7.4% |
+
+Leaving out every word with a real word one letter away would drop 115 of 436 Korean words and 221 of 417 Arabic ones,
+and the asked words have such neighbours too. So nothing was changed here. The remedy is the reader of Korean.
 
 So: about 25 ms and almost no wrong accepts for each further word. Five is a good limit. The app pays it only when
 the ink is not plainly the word asked for, and the lists mostly have one to three.
