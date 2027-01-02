@@ -74,15 +74,21 @@ double _extent(List<P2> s) {
   return b == null ? 0 : math.max(b.width, b.height);
 }
 
+/// Whether [s] is a dot drawn as a small circle: no letter has such a piece.
+bool isCircle(List<P2> s, double em) {
+  final e = _extent(s), b = Bounds.of(s);
+  return b != null && e <= DotSizes.circle * em && pathLength(s) > 1.15 * e &&
+      math.min(b.width, b.height) > 0.6 * e && s.first.distanceTo(s.last) < 0.5 * e;
+}
+
 /// The fewest and the most dots one stroke can stand for, in a letter of size
 /// [em].
 (int, int) dotsInStroke(List<P2> s, double em) {
   final e = _extent(s) / em;
   if (e <= DotSizes.tap) return (1, 1);
   if (e > DotSizes.pair) return (2, 3);
-  final b = Bounds.of(s)!, bent = pathLength(s) > 1.15 * e * em;
-  // A dot drawn as a small circle.
-  if (e <= DotSizes.circle && bent && math.min(b.width, b.height) > 0.6 * e * em && s.first.distanceTo(s.last) < 0.5 * e * em) return (1, 1);
+  if (isCircle(s, em)) return (1, 1);
+  final bent = pathLength(s) > 1.15 * e * em;
   // A caret or a small triangle, not a dash.
   return (1, e > DotSizes.caret && bent ? 3 : 2);
 }
@@ -140,7 +146,7 @@ Set<int> withoutPieces(List<List<P2>> strokes, Set<int> dots, int want, double e
   bool enough() => areDots([for (final i in left) strokes[i]], want, em);
   while (left.length > 1 && !enough()) {
     final piece = left.where((i) =>
-        _extent(strokes[i]) > DotSizes.tap * em &&
+        _extent(strokes[i]) > DotSizes.tap * em && !isCircle(strokes[i], em) &&
         strokes.indexed.any((o) => !left.contains(o.$1) && strokes[i].any((p) => o.$2.any((q) => q.distanceTo(p) < 0.1 * em)))).firstOrNull;
     if (piece == null) return dots;
     left.remove(piece);

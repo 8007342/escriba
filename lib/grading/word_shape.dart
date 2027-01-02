@@ -620,12 +620,15 @@ class WordComparison {
       if (!out[i]) continue;
       have += _countOf(s, ref).$1;
       final off = s.fold(0.0, (a, p) => a + math.min(20.0, _at(ref.dt, ref.skeleton, p.x, p.y))) / s.length;
-      if (off <= 0.08 * kWordEm) doubtful.add((_distanceToDots(centroid(s), ref), i));
+      // A tap is a dot, and so is a circle.
+      final e = _extentOf(s) / kWordEm;
+      if (e < 0.05 || isCircle(s, kWordEm)) continue;
+      if (off <= (e > DotSizes.circle ? 0.08 : 0.045) * kWordEm) doubtful.add((_distanceToDots(centroid(s), ref), i));
     }
     double toMark(int i) => ref.marks.fold(double.infinity, (a, m) => math.min(a, m.distanceTo(centroid(strokes[i]))));
     final hooks = [
       for (final (i, s) in strokes.indexed)
-        if (out[i] && ref.marks.isNotEmpty && _extentOf(s) > DotSizes.tap * kWordEm && pathLength(s) > 1.4 * _extentOf(s)) i,
+        if (out[i] && ref.marks.isNotEmpty && !isCircle(s, kWordEm) && _extentOf(s) > DotSizes.tap * kWordEm && pathLength(s) > 1.4 * _extentOf(s)) i,
     ]..sort((a, b) => toMark(a).compareTo(toMark(b)));
     for (final i in hooks.take(ref.marks.length)) {
       if (have <= ref.dotCount) break;

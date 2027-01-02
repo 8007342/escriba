@@ -383,7 +383,8 @@ class Stage0Verifier {
       strokes: strokes,
       em: em,
       home: home,
-      count: countOfDots(strokes, ref.dots, em),
+      // A round ة is far larger than the font's, its dots are not.
+      count: countOfDots(strokes, ref.dots, ref.glyph == 'ة' ? math.min(em, ref.em!) : em),
       placed: strokes.every((s) {
         final c = centroid(s), side = c.y - body.centerY;
         // On the other side of the letter it is another letter. The dot of ج
