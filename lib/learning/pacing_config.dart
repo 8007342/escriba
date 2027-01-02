@@ -96,6 +96,7 @@ class PacingConfig {
     this.sightEasy = 1.5,
     this.sightMostDays = 21,
     this.newWordsAtOnce = 3,
+    this.leftBehind = const Duration(days: 3),
     this.newWordsAfterMiss = 1,
     this.shownWordsUnder = 4,
     this.shownWordEvery = 6,
@@ -400,6 +401,9 @@ class PacingConfig {
   /// New words offered at a time; after a missed word none, until
   /// [newWordsAfterMiss] more were written right (three at most).
   final int newWordsAtOnce, newWordsAfterMiss;
+
+  /// A half-learned word not asked for so long comes before any new one.
+  final Duration leftBehind;
 
   /// While fewer new words than this can be written, one card in
   /// [shownWordEvery] may be a word of at most [shownWordMaxLetters] letters,

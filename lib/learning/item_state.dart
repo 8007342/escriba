@@ -130,7 +130,6 @@ class ItemState {
   /// A word written right the first time it was asked, as [r]: learned, and
   /// the next time is its first review, after [days].
   ItemState learnedAtSight(AttemptRecord r, {required double days, required ReviewScheduler scheduler}) {
-    final next = scheduler.firstCard(key, r, days: days);
     return copyWith(
       progress: MasteryProgress(
         state: MasteryState.acquired,
@@ -141,9 +140,17 @@ class ItemState {
         acquiredAt: r.at,
         lastRecallRatios: [r.timeRatio],
       ),
+      recent: [r],
+    ).firstReviewIn(r, days: days, scheduler: scheduler);
+  }
+
+  /// Learned with the answer [r], the last one: its first review in [days].
+  ItemState firstReviewIn(AttemptRecord r, {required double days, required ReviewScheduler scheduler}) {
+    final next = scheduler.firstCard(key, r, days: days);
+    return copyWith(
       card: next,
-      facets: {'form': next},
-      recent: [r.withInterval(intervalDays(next))],
+      facets: {...facets, 'form': next},
+      recent: [...recent.take(recent.length - 1), recent.last.withInterval(intervalDays(next))],
     );
   }
 

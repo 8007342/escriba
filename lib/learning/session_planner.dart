@@ -1005,6 +1005,7 @@ class SessionPlanner {
     final atSight = _pace.atSight(item, prior, card, record, unaided: unaided);
     var updated = atSight ?? apply(schedule);
     if (!schedule && !o.legible && updated.level.index < prior.level.index) updated = apply(schedule = true);
+    if (atSight == null) updated = _pace.finished(item, prior, updated, record, unaided: unaided);
     if (reader != null && !assisted && !item.isWord) updated = _readAhead(item, o, updated);
     if (written != null && item.isWord && o.legible && o.level == Assistance.recall) {
       updated = updated.withFacetReview('form@$written', record, _scheduler);
