@@ -1,4 +1,6 @@
 // The page of Scribbles in the app, with the files as they ship.
+import 'dart:io';
+
 import 'package:escriba/app/section.dart';
 import 'package:escriba/app/services.dart';
 import 'package:escriba/app/view_models.dart';
@@ -7,6 +9,7 @@ import 'package:escriba/notebook/page_flip.dart';
 import 'package:escriba/notebook/page_riffle.dart';
 import 'package:escriba/scribbles/library.dart';
 import 'package:escriba/scribbles/model.dart';
+import 'package:escriba/scribbles/other_answers.dart';
 import 'package:escriba/scribbles/scribble_controller.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/widgets.dart';
@@ -34,6 +37,12 @@ class FileScribbles extends ScribbleSource {
   Future<ScribbleIndex> index() async => _index;
   @override
   Future<ScribbleLibrary> library() async => offline ? throw StateError('offline') : _library;
+  @override
+  Future<OtherAnswers?> others(String lang) async {
+    final f = File('assets/scribbles/$lang.also.json');
+    return f.existsSync() ? OtherAnswers.parse(f.readAsStringSync()) : null;
+  }
+
   @override
   Future<List<ScribbleSentence>?> sentences(String lang) async {
     asked.add(lang);

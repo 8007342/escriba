@@ -1,0 +1,594 @@
+# Other answers that fit as well. id, the missing word = other words ~ other forms and spellings of it.
+# An id with its word alone: looked at, and only that word is right. Checked and shipped by tool/scribbles/also/build.lua.
+people_family.1 room = bedroom
+people_family.4 brother = sibling
+people_family.5 see = find, spot
+people_family.6 asleep = sleeping, napping
+food.4 milk = sugar, cream
+food.14 sugar = honey, syrup
+home.1 window = curtains, shutters ~ windows
+home.2 chair
+home.5 talk = speak
+home.8 steps = footsteps
+nature.2 flower = tulip
+nature.10 footprints = tracks
+animals.1 cat = kitten
+animals.4 snail = tortoise, turtle
+animals.6 dog = puppy
+animals.7 hands = paws
+animals.15 stripes = pattern, markings
+numbers_math.2 Maths = Mathematics ~ Math
+time_calendar.3 sleep = rest
+time_calendar.6 seven = eight, nine
+travel_places.1 hat = cap, sunhat, swimsuit
+travel_places.2 toothbrush = hairbrush, towel
+travel_places.5 view = scenery, landscape, panorama
+travel_places.10 key ~ keys
+work.1 knock = ring
+work.5 day = week, morning
+work.6 respect = courtesy
+school_science.1 book = textbook, notebook, folder
+school_science.5 survive = recover
+feelings.1 happy = glad, excited, thrilled, joyful
+feelings.2 tired = sleepy, exhausted, drowsy
+clothing.1 coat = jacket, scarf, hat
+clothing.2 hat = cap
+clothing.5 out = back
+weather.1 umbrella = raincoat, brolly
+actions.1 read = study, work
+actions.2 sleep = rest, relax, snooze
+actions.7 Return = Renew
+gardening.1 plants = flowers, garden, vegetables, roses
+gardening.2 grass = lawn
+gardening.5 thanks = regards, love, greetings, compliments
+crochet_knitting.1 yarn = wool, thread, cotton
+crochet_knitting.2 cat = kitten
+crochet_knitting.8 mistake = error, hole
+cooking.1 Mix = Stir, Whisk, Beat
+cooking.5 boil = cook, simmer
+music.2 drum = trumpet, violin, recorder, trombone ~ drums
+music.6 heard = had, suffered, endured
+sports.1 ball = football
+sports.2 Football = Soccer
+sports.6 complaint = protest, resignation
+astronomy.5 wind = air, breeze
+astronomy.8 aeroplane = airliner ~ airplane
+world.1 Coffee = Cocoa, Juice
+world.2 pineapple = olives, onions, anchovies
+world.5 bean = seed
+chemistry.1 gloves = goggles, glasses, mask, apron
+chemistry.6 colours ~ colors
+chemistry.8 metal
+chemistry.10 back = away, aside
+chemistry.12 bus = tram, train, metro, subway
+physics.5 swing = oscillation
+physics.7 splits = separates, divides
+biology.1 leaf = shoot, sprout
+biology.2 butterfly = moth
+biology.6 air = soil, warmth
+biology.8 tongue = mouth
+countries.5 hello = hi
+countries.16 mint = green
+business.1 meet = talk, speak, start
+business.3 file = document, attachment, report
+business.4 meeting = conference
+business.5 invoice = bill
+business.7 offer = proposal, quote, suggestion
+business.8 attached = enclosed
+business.9 move = shift, postpone, reschedule, change, switch
+business.11 explain = show
+business.13 discount = reduction, rebate
+technology.1 cable = charger, cord
+technology.3 keyboard = computer, screen, monitor, laptop
+technology.4 password = passcode, code
+art_books.1 sky = sea, lake, river
+art_books.5 hands = fingers
+holidays.2 balloons = cake, presents, dancing
+holidays.4 lamps = lanterns
+sea.6 sandwiches = burgers, pizzas
+sea.10 asleep = ill, sick, overboard
+people_family.1b Sunday = Saturday, Monday, Friday, Wednesday
+people_family.4b son = child, boy
+people_family.4c dad's = father's, mum's, mother's, parents'
+people_family.5b eyes = eyelids
+people_family.6b bell = doorbell
+people_family.7b big = large
+people_family.9c year = parents, age
+food.4b tea = coffee, cereal, porridge
+food.5b cookie = cake, muffin
+food.13c sandwich = meal, food, burger, lunch
+food.14b cold = iced, sparkling, fresh
+food.15b flowers = blossoms, blooms
+home.1b cold = freezing, chilly, windy
+home.5b shelf = wardrobe, bookcase, table, cupboard, bed
+home.9b hotels = tents, airports
+home.10c wetter = damper
+body_health.1c mouth = tongue, chin
+body_health.2b mint = peppermint, strawberry
+body_health.3c taller = bigger
+body_health.8 toes
+nature.1c Birds = Squirrels, Owls
+nature.2b Mum = Grandma, you, Dad ~ Mom, Mummy, Mommy
+nature.10b photos = photographs, pictures, memories
+animals.1b fish = tuna, dinner, lunch
+animals.4b house = home
+animals.4c hurry = rush
+animals.6b homework = essay, notebook
+animals.7b sleep = rest, nap, doze
+animals.11b ball = toys
+animals.11c friendly = nice, kind, sweet, gentle
+animals.15b fingerprints = signatures, thumbprints
+colors_shapes.5b sock = shirt, scarf, towel
+colors_shapes.6b food = algae
+colors_shapes.3b corners = angles
+colors_shapes.10c corners = angles
+numbers_math.2b ruler = pencil, pen, compass
+numbers_math.2c calculator = pencil, pen, compass
+time_calendar.2c cat = koala, kitten, grandpa
+time_calendar.6b alarm = clock, phone
+time_calendar.6c bus = train, taxi, tram
+travel_places.1b beach = seaside, sea, coast
+travel_places.1c towel = swimsuit, drink, sandwich
+travel_places.2b passport = ticket, towel, shorts, sunglasses
+travel_places.2c camera = ticket, towel, shorts, sunglasses
+travel_places.4b return ~ round trip
+travel_places.5b legs = feet, knees
+travel_places.8c museum = station, library, theatre, hotel
+travel_places.10b room = door
+travel_places.11b bridges = boats
+travel_places.12b map = phone, guide
+work.6b plant = flowers, cactus
+work.6c boss = manager, director, owner
+school_science.1b bed = desk, chair, pillow
+school_science.4b window = eyes, garden, face
+school_science.5b shirt = jacket, suit, dress, tie
+school_science.6b apple = orange
+school_science.6c pencils = pens, crayons, erasers
+feelings.1b puppy = baby, kitten, dog, house, teacher
+feelings.2b late = midnight, dark
+feelings.5b chocolate = cookie, cake, biscuit
+clothing.1b cold = freezing, snowing, chilly, windy
+clothing.1c gloves = scarf, hat, mittens, boots
+clothing.6b shoes = trousers, jeans, boots, trainers, gloves
+clothing.6c tight = small
+clothing.10b shirt = jumper, sock
+weather.1b clouds = sky
+weather.4b kites = flags
+actions.1b outside = quietly, softly, later
+actions.1c talk = speak, chat, phone
+actions.7b books = films
+gardening.1b rain = showers
+gardening.2b rest = nap, holiday, break
+gardening.5b rabbits = snails, slugs, birds, hares, caterpillars
+crochet_knitting.1b hook = needle
+crochet_knitting.1c tea = coffee, cocoa
+crochet_knitting.2b scarf = hat, jumper, blanket, sweater
+crochet_knitting.4c wool = yarn
+crochet_knitting.8b jumper = sweater, scarf, cardigan, pullover
+cooking.1b egg = banana, pear
+cooking.2 oven = stove
+cooking.3c soup = porridge, cereal, yoghurt
+cooking.4c eyes = nose
+cooking.5b salt = pepper, butter, herbs, spices
+cooking.5c vegetables = potatoes, carrots, beans
+cooking.9b Bread
+music.2b ears = parents, neighbours, cat
+music.2c brother = sister, cousin, neighbour, friend, uncle
+music.3b sol ~ so, soh
+music.6b window = door, curtains
+music.6c neighbours ~ neighbors
+sports.1c goal = net
+sports.6b legs = feet, knees, lungs, muscles
+sports.8b kilometres ~ kilometers, km
+astronomy.1b moon = planets
+astronomy.8c pilot = passengers, captain
+world.1b tea = juice, cocoa, chocolate
+world.1c Dogs = Cats, Children, Families, Pets, Kids
+world.2b cheese = ham, olives, salami
+world.2c tomato = ham, olives, peppers, salami
+world.3b bamboo = naps
+world.7c town = city, country, village, house
+chemistry.1b food = eating, snacks, running
+chemistry.1c drinks = drinking, snacks, running
+chemistry.2b Drink = Have, Take, Try
+chemistry.2c name = word, formula
+chemistry.3c juice = drink, lemonade, cola
+chemistry.7b salad = lettuce, tomatoes
+chemistry.7c windows = glass, kettles, sinks, mirrors
+chemistry.8b hand = mouth, palm
+chemistry.10b cup = glass, bowl, bottle, jar
+chemistry.12b lunch = dinner, leaving, break
+chemistry.13b spoon = spatula, thermometer
+chemistry.19b tea = coffee, cake, breakfast
+physics.3b fridge = refrigerator, freezer
+physics.5b measure = time, record, note
+physics.10c mountains = caves, canyons, hills, valleys
+biology.1b bean = seed, plant
+biology.1c green = new
+biology.4c holiday = break, rest, vacation, nap
+biology.6c birthday = name
+biology.8b hot = spicy
+countries.2c circle = disc, dot, spot
+countries.3b lights = people, magic, life, tourists
+countries.10b cabbage = vegetable
+countries.10c meal = dinner, lunch
+countries.15b mountains = Andes, hills
+countries.15c town = city, citadel
+business.3b page = chapter, paragraph, section
+business.3c Thanks = Regards, Best, Cheers
+business.5b client = customer, buyer, company
+business.5c month = week, year
+business.6 lunch = dinner, breakfast
+business.7b answer = reply, respond, decide
+business.8b page = signature, document
+business.9b call = meeting, appointment, lunch, interview
+business.9c evening = afternoon, morning, night
+business.10b report = project, application, essay, article
+business.11b slide = point, part, chart, sentence, step
+business.14b time = help, visit, email, call
+business.16b payment = money
+business.16c message = letter, email, notice
+business.17c order = parcel, package, delivery
+business.18b budget = report, plan, offer
+technology.1b phone = tablet, laptop, battery
+technology.4b screen = monitor, laptop, desk, keyboard
+technology.4c note = sticker, paper
+technology.7b play = drama
+money_shopping.1 potatoes = spuds
+money_shopping.1b eggs = tomatoes, lemons, apples, onions
+money_shopping.2b euros = dollars, pounds
+money_shopping.4b goldfish = kitten, canary, hamster, rabbit
+money_shopping.6b shop = store, seller
+money_shopping.6c toaster = kettle, television, lamp, camera
+art_books.1c tree = meadow, field, hill, house
+art_books.2c story = tale
+art_books.5c horse = painting, statue, vase, picture
+holidays.1c Mum = Dad, Grandma ~ Mom, Mummy, Mommy
+holidays.2b garden = park, yard
+holidays.2c games = dancing, cake, races
+holidays.3b Saturday = Sunday, Friday, Monday, Tuesday
+holidays.3c ten = nine, eight, eleven, seven, twelve
+holidays.7 blossoms = flowers
+sea.1c day = morning, summer, afternoon, week
+sea.5c car = bus, van, lorry, truck
+sea.6b seagulls = gulls, birds, pigeons
+sea.10b noon = midnight, sunset, dawn, sunrise
+sea.10c cook = captain, crew, sailor, navigator
+people_family.2 uncle
+people_family.2b brother
+people_family.7 fit
+people_family.9 triplets
+people_family.9b birthday
+people_family.10 Seven
+food.1 bread
+food.1b cheese
+food.2 egg
+food.2b eat
+food.5 crumbs
+food.6 potato
+food.6b eyes
+food.6c see
+food.7 fruit
+food.7b seeds
+food.11 cake
+food.11b candles
+food.13 water
+food.13b ice
+food.14c lemons
+food.15 honey
+home.1c door
+home.2b legs
+home.2c walk
+home.3 key
+home.3b door
+home.3c outside
+home.4 paper
+home.4b toilet
+home.8b stairs
+home.9 home
+home.10 towel
+home.10b bathroom
+body_health.1 nose
+body_health.1b eyes
+body_health.2 teeth
+body_health.3 morning
+body_health.3b night
+body_health.4 bone
+body_health.4b ear
+body_health.4c rice
+nature.1 tree
+nature.1b book
+nature.3 river
+nature.3b legs
+nature.3c sea
+nature.5 rings
+nature.5b age
+nature.5c year
+nature.9 cloud
+nature.9b wings
+nature.9c eyes
+animals.2 cow
+animals.2b milk
+animals.2c grass
+animals.5 hearts
+animals.5b blood
+animals.8 feet
+animals.8b shoes
+animals.8c soup
+animals.11 dog
+animals.16 tell
+colors_shapes.1 red
+colors_shapes.1b yellow
+colors_shapes.1c blueberry
+colors_shapes.2 green
+colors_shapes.2b blue
+colors_shapes.2c yellow
+colors_shapes.3 triangle
+colors_shapes.3c sides
+colors_shapes.5 white
+colors_shapes.5c pink
+colors_shapes.6 pink
+colors_shapes.10 square
+colors_shapes.10b sides
+numbers_math.1 ten
+numbers_math.4 Seven
+numbers_math.5 nine
+numbers_math.7 Nine
+numbers_math.7b sheep
+numbers_math.7c farmer
+numbers_math.8 height = thickness
+numbers_math.10 twelve
+numbers_math.10b days
+numbers_math.10c months
+time_calendar.1 Wednesday
+time_calendar.1b Tuesday
+time_calendar.1c Friday
+time_calendar.2 hours
+time_calendar.2b day
+time_calendar.3b clocks
+time_calendar.3c hour
+time_calendar.4 letter
+time_calendar.4b minute
+time_calendar.8 four
+travel_places.3 map
+travel_places.3b water
+travel_places.3c trees
+travel_places.4 ticket
+travel_places.5c top
+travel_places.6 stamp
+travel_places.6b envelope
+travel_places.6c corner
+travel_places.7 gap
+travel_places.7b platform
+travel_places.7c train
+travel_places.8 left
+travel_places.8b right
+travel_places.10c late
+travel_places.11 islands
+travel_places.12 times
+travel_places.13 passport
+travel_places.13b border
+travel_places.18 flight
+travel_places.18b train
+work.1b come
+work.2 farmer
+work.2b early
+work.2c cows
+work.3 dentist
+work.3b teeth
+work.5b names
+work.5c coffee
+work.10 happened
+work.10b late
+school_science.2 pencil
+school_science.2b wood
+school_science.2c shorter
+school_science.4 sun
+school_science.6 ruler
+feelings.2c eyes
+feelings.3 smile
+feelings.3b face
+feelings.5 sorry
+clothing.2b head
+clothing.2c wind
+clothing.3 gloves
+clothing.3b fingers
+clothing.3c bones
+clothing.6 size
+clothing.10 avalanche
+weather.2 snow
+weather.2b winter
+weather.2c white
+weather.4 wind
+weather.4c doors
+weather.6 thunder
+weather.6b lightning
+weather.6c sound
+weather.6d slower
+actions.3 blink
+actions.3b eyes
+actions.4 keep
+actions.4b secret
+gardening.3 carrot
+gardening.3b orange
+gardening.3c ground
+gardening.6 bulbs
+gardening.6b spring
+gardening.8 bamboo
+gardening.8b day
+gardening.8c metre
+crochet_knitting.3 needle
+crochet_knitting.3b eye
+crochet_knitting.3c Thread
+crochet_knitting.4 row
+crochet_knitting.4b stitches
+crochet_knitting.6 birthday = party, trip
+cooking.1c milk
+cooking.2b wait
+cooking.3 spoon
+cooking.3b knife
+cooking.4 onion
+cooking.4b cry
+cooking.9 yeast
+cooking.9c sugar
+music.1 piano
+music.1b keys
+music.1c door
+music.3 fa
+music.3c ti
+music.5 four
+music.5b strings
+sports.1b round
+sports.2b hands
+sports.2c players
+sports.4 Two
+sports.4b second
+sports.6c ten
+sports.8 Greece
+astronomy.1 stars
+astronomy.1c night
+astronomy.2 Earth
+astronomy.2b three
+astronomy.4 day
+astronomy.4b year
+astronomy.5b moon
+astronomy.5c years
+astronomy.6 comet
+astronomy.6b tail
+astronomy.6c ice
+astronomy.8b star
+world.3 panda
+world.3c white
+world.4 menu
+world.4b page
+world.5b Chocolate
+world.5c fruit
+world.6 salty
+world.6b drink
+world.6c oceans
+world.7 future
+world.7b midnight
+chemistry.2 water
+chemistry.3 ice
+chemistry.3b cold
+chemistry.4 salt
+chemistry.4b sea
+chemistry.4c white
+chemistry.6b red
+chemistry.6c blue
+chemistry.7 vinegar
+chemistry.8c chocolate
+chemistry.11 carbon
+chemistry.11b pencil
+chemistry.11c Diamond
+chemistry.12c home
+chemistry.13 water
+chemistry.15 silver
+chemistry.15b gold
+chemistry.16 liquid
+chemistry.16b metal
+chemistry.19 label
+chemistry.19c salt
+physics.1 shadow
+physics.1b sun
+physics.1c talk
+physics.3 magnet
+physics.3c iron
+physics.4 hear
+physics.4b air
+physics.4c space
+physics.7b rainbow
+physics.7c White
+physics.10 echo
+physics.10b mouth
+biology.2b egg
+biology.2c wings
+biology.4 heart
+biology.4b fist
+biology.5 legs
+biology.5b six
+biology.6b water
+countries.1 Italy
+countries.1b Pizza
+countries.1c pasta
+countries.2 red
+countries.2b sun
+countries.3 Paris
+countries.4 Australia
+countries.4b summer
+countries.5b Spain
+countries.5c Italy
+countries.6 Egypt
+countries.6b pyramids
+countries.6c sand
+countries.7 flag
+countries.7b leaf
+countries.8 Canberra
+countries.8b capital
+countries.10 Korea
+countries.11 Zealand
+countries.11b bird
+countries.11c fruit
+countries.12 Spain
+countries.12b thank
+countries.13 Japan
+countries.13b night
+countries.13c bed
+countries.14 Brazil
+countries.14b language
+countries.14c Portuguese
+countries.15 Peru
+countries.16b tea
+countries.16c glass
+countries.18 Switzerland
+countries.18b languages
+business.1b Thank
+business.2 name
+business.2b meet
+business.4b Back
+business.6b message
+business.10 deadline
+business.13b cent
+business.14 forward
+business.16 paid
+business.17 charge
+business.17b sorry
+business.18 up
+technology.3b cheese
+technology.3c click
+technology.7 robot
+technology.8 on
+technology.8b weekend
+money_shopping.1c fish
+money_shopping.2 much
+money_shopping.3 coin
+money_shopping.3b spend
+money_shopping.3c head
+money_shopping.4 free
+money_shopping.4c lonely
+money_shopping.6 receipt
+art_books.1b sun
+art_books.2 book
+art_books.2b tree
+art_books.5b eyes
+holidays.1 cake
+holidays.1b candles
+holidays.3 birthday
+holidays.4b oil
+holidays.6 grapes
+holidays.6b wish
+holidays.6c clock
+holidays.7b spring
+holidays.7c week
+holidays.8 mooncakes
+holidays.8b night
+sea.1 waves
+sea.1b Sun
+sea.2 fish
+sea.2b feet
+sea.2c sea
+sea.5 whale
+sea.5b baby
+body_health.8b fingers = hands
+numbers_math.8b volume
+crochet_knitting.6b socks = gloves, mittens, slippers

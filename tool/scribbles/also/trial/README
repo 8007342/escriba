@@ -1,0 +1,7 @@
+Hand-made answers for docs/research/open-answers.md. One block for each gap:
+  @text with {} | the seeded word
+  = words that mean the same there      + other words that fit as well
+  ~ near misses: related, yet wrong     - opposites, or against what the text says
+  g wrong gender, number or article     x right idea, wrong form or kind of word
+  0 nonsense
+Every second gap (the even ones) is kept apart: no prompt and no threshold was chosen by it.
