@@ -53,7 +53,7 @@ local C = {
  {'ㅅ','시옷','siot','s','t','[s]; [ɕ] before i','basic',2,{'S (sun); SH before i','S (sol); CH léger devant i','S (sol)','approx'},'s',{'사과','sagwa',M('apple','pomme','manzana')}},
  {'ㅇ','이응','ieung','','ng','silent at the start; [ŋ] at the end','basic',1,{'silent at the start; NG (sing) at the end','muet au début ; NG (parking) à la fin','muda al principio; NG (inglés "sing") al final','none'},nil,{'아이','ai',M('child','enfant','niño')},
    'Silent as a first consonant (it fills the empty place of a block that starts with a vowel); ng as a final consonant.'},
- {'ㅈ','지읒','jieut','j','t','[tɕ] ~ [dʑ]','basic',2,{'J (jeans), soft','DJ (djinn), doux','Y (yo, rioplatense) / CH suave','approx'},'j',{'지도','jido',M('map','carte','mapa')}},
+ {'ㅈ','지읒','jieut','j','t','[tɕ] ~ [dʑ]','basic',2,{'J (jeans), soft','DJ (djinn), doux','Y (yo, rioplatense) / CH suave','approx'},'j',{'지도','jido',M('map','carte (géographique)','mapa')}},
  {'ㅊ','치읓','chieut','ch','t','[tɕʰ]','aspirated',3,{'CH (church) with a puff of air','TCH (tchèque) avec un souffle','CH (chico) con aire','approx'},nil,{'친구','chingu',M('friend','ami','amigo')}},
  {'ㅋ','키읔','kieuk','k','k','[kʰ]','aspirated',2,{'K (kite) with a puff of air','K avec un souffle','K con aire','approx'},'k',{'코','ko',M('nose','nez','nariz')}},
  {'ㅌ','티읕','tieut','t','t','[tʰ]','aspirated',3,{'T (top) with a puff of air','T avec un souffle','T con aire','approx'},'t',{'토마토','tomato',M('tomato','tomate','tomate')}},

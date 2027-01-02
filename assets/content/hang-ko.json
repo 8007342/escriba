@@ -1664,7 +1664,7 @@
           "meanings": {
             "en": "map",
             "es": "mapa",
-            "fr": "carte"
+            "fr": "carte (géographique)"
           },
           "position": "final",
           "text": "지도",
@@ -2112,7 +2112,7 @@
           "meanings": {
             "en": "map",
             "es": "mapa",
-            "fr": "carte"
+            "fr": "carte (géographique)"
           },
           "text": "지도",
           "translit": "jido"
@@ -2471,7 +2471,7 @@
           "meanings": {
             "en": "map",
             "es": "mapa",
-            "fr": "carte"
+            "fr": "carte (géographique)"
           },
           "position": "initial",
           "text": "지도",

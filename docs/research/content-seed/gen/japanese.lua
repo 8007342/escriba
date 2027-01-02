@@ -81,7 +81,7 @@ local HEX = {
   ['さ'] = ex('さかな','魚','sakana','fish','poisson','pez'), ['し'] = ex('しお','塩','shio','salt','sel','sal'),
   ['す'] = ex('すし','寿司','sushi','sushi','sushi','sushi'), ['せ'] = ex('せかい','世界','sekai','world','monde','mundo'),
   ['そ'] = ex('そら','空','sora','sky','ciel','cielo'), ['た'] = ex('たまご','卵','tamago','egg','œuf','huevo'),
-  ['ち'] = ex('ちず','地図','chizu','map','carte','mapa'), ['つ'] = ex('つき','月','tsuki','moon','lune','luna'),
+  ['ち'] = ex('ちず','地図','chizu','map','carte (géographique)','mapa'), ['つ'] = ex('つき','月','tsuki','moon','lune','luna'),
   ['て'] = ex('て','手','te','hand','main','mano'), ['と'] = ex('とり','鳥','tori','bird','oiseau','pájaro'),
   ['な'] = ex('なつ','夏','natsu','summer','été','verano'), ['に'] = ex('にく','肉','niku','meat','viande','carne'),
   ['ぬ'] = ex('ぬの','布','nuno','cloth','tissu','tela'), ['ね'] = ex('ねこ','猫','neko','cat','chat','gato'),

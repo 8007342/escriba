@@ -10,7 +10,7 @@ return {
  {'머리','meori',M('head; hair','tête ; cheveux','cabeza; pelo')},{'모자','moja',M('hat','chapeau','sombrero')},
  {'바지','baji',M('trousers','pantalon','pantalón')},{'사자','saja',M('lion','lion','león')},
  {'아기','agi',M('baby','bébé','bebé')},{'여자','yeoja',M('woman','femme','mujer')},
- {'지도','jido',M('map','carte','mapa')},{'하나','hana',M('one','un','uno')},
+ {'지도','jido',M('map','carte (géographique)','mapa')},{'하나','hana',M('one','un','uno')},
  {'누나','nuna',M('older sister (of a boy)','grande sœur (d\'un garçon)','hermana mayor (de un chico)')},
  {'오리','ori',M('duck','canard','pato')},{'기차','gicha',M('train','train','tren')},
  {'치마','chima',M('skirt','jupe','falda')},{'포도','podo',M('grapes','raisin','uvas')},
