@@ -1,0 +1,524 @@
+# Made by tool/scribbles/plenty.lua from ../plenty: change it there.
+@weather.101 no
+= snow; eye | nieve; ojo | neige ; œil
+=b sky | cielo | ciel
+!pun One word, two things: nun is snow and nun is also an eye. | Una palabra, dos cosas: nun es nieve y nun es también ojo. | Un mot, deux choses : nun, c'est la neige et aussi l'œil.
+~ 눈 [nun] | snow | nieve | neige
+~ 눈 [nun] | eye | ojo | œil
+@food.101 no
+= tea; car | té; coche | thé ; voiture
+=b drinking | beber | boire
+!pun Cha is tea, and cha is also a car. | Cha es té, y cha es también coche. | Cha, c'est le thé, et cha, c'est aussi la voiture.
+~ 차 [cha] | tea | té | thé
+~ 차 [cha] | car | coche | voiture
+@home.101 no
+= bridge; leg | puente; pierna | pont ; jambe
+=b desk | escritorio | bureau
+!pun Dari is a bridge, and dari is also a leg, of a person or a desk. | Dari es un puente y también una pierna o una pata. | Dari, c'est un pont et aussi une jambe ou un pied de meuble.
+~ 다리 [dari] | bridge | puente | pont
+~ 다리 [dari] | leg | pierna, pata | jambe, pied
+@school_science.101 no
+= grass; glue | hierba; pegamento | herbe ; colle
+=b rabbit | conejo | lapin
+!pun Pul is grass, and pul is also glue. | Pul es hierba y pul es también pegamento. | Pul, c'est l'herbe, et pul, c'est aussi la colle.
+~ 풀 [pul] | grass | hierba | herbe
+~ 풀 [pul] | glue | pegamento | colle
+@feelings.101 no
+= apple; apology | manzana; disculpa | pomme ; excuses
+=b (older) brother | hermano mayor | grand frère
+!pun Sagwa is an apple, and sagwa is also an apology. He gave both at once. | Sagwa es manzana y también disculpa. Le dio las dos a la vez. | Sagwa, c'est une pomme, et aussi des excuses. Il a donné les deux à la fois.
+~ 사과 [sagwa] | apple | manzana | pomme
+~ 사과 [sagwa] | apology | disculpa | excuses
+@food.102 no
+= dried seaweed; Kim | alga seca; Kim | algue séchée ; Kim
+=b rice | arroz | riz
+!pun Gim is the dried seaweed around gimbap. The surname Kim is the same word in Korean letters. | Gim es el alga seca del gimbap. El apellido Kim se escribe igual en coreano. | Gim, c'est l'algue séchée du gimbap. Le nom Kim s'écrit pareil en coréen.
+~ 김 [gim] | dried seaweed | alga seca | algue séchée
+~ 김 [Gim] | the surname Kim | el apellido Kim | le nom de famille Kim
+@nature.101 no
+= night; chestnut | noche; castaña | nuit ; châtaigne
+!pun Bam is the night, and bam is also a chestnut. | Bam es la noche y también una castaña. | Bam, c'est la nuit, et aussi une châtaigne.
+~ 밤 [bam] | night | noche | nuit
+~ 밤 [bam] | chestnut | castaña | châtaigne
+@animals.101 no
+= a lie | mentira | mensonge
+=b horse; word | caballo; palabra | cheval ; parole
+!pun Mal is a horse and mal is also a word. A lie, geojinmal, ends in the same mal. | Mal es caballo y también palabra. Mentira, geojinmal, termina en ese mal. | Mal, c'est un cheval et aussi une parole. Mensonge, geojinmal, finit par ce mal.
+~ 말 [mal] | horse | caballo | cheval
+~ 말 [mal] | word, speech | palabra, habla | parole
+~ 거짓말 [geojinmal] | a lie | mentira | mensonge
+@actions.101
+= walk | camino | marche
+@actions.102
+= swimming | natación | natation
+=b legs | piernas | jambes
+@actions.103
+= hug | abraza | serre dans tes bras
+@actions.104
+= clapping | dar (palmas) | taper (des mains)
+@actions.105
+= crosses | cruza | traverse
+=b fallen leaves | hojas caídas | feuilles mortes
+@actions.106
+= let us eat | a comer | mangeons
+@actions.107
+= wake | despierten | réveillez
+@actions.108
+= charging | carga | charge
+@actions.109
+= packed lunch | almuerzo para llevar | pique-nique
+@actions.110
+= reading | leer | lire
+=b door | puerta | porte
+@people_family.101
+= hand | mano | main
+@people_family.102
+= younger sibling | hermano menor | petit frère ou petite sœur
+@people_family.103
+= years old | años | ans
+@people_family.104
+= singer | cantante | chanteur
+=b neighbour | vecino | voisin
+@people_family.105
+= nose | nariz | nez
+@people_family.106
+= seventieth birthday | setenta cumpleaños | soixante-dixième anniversaire
+=b rice cake | pastel de arroz | gâteau de riz
+@home.102
+= kitchen | cocina | cuisine
+=b sound | ruido | bruit
+@home.103
+= window | ventana | fenêtre
+@home.104
+= though small | aunque pequeña | même petite
+=b trip | viaje | voyage
+@home.105
+= electric light | lámpara | lampe électrique
+=b room | cuarto | chambre
+@home.106
+= cake | pastel | gâteau
+@body_health.101
+= getting up | levantarme | me lever
+=b tomorrow | mañana | demain
+@body_health.102
+= soap | jabón | savon
+=b germs | gérmenes | microbes
+@body_health.103
+= seven | siete | sept
+=b giraffe | jirafa | girafe
+@body_health.104
+= voice | voz | voix
+=b bones | huesos | os
+@body_health.105
+= Mount Geumgang | el monte Geumgang | le mont Geumgang
+@body_health.106
+= fast | rápido | vite
+=b heart | corazón | cœur
+@clothing.101
+= nose | nariz | nez
+=b snow | nieve | neige
+@clothing.102
+= dress shoes | zapatos de vestir | chaussures habillées
+@clothing.103
+= laundry | ropa lavada | linge
+@clothing.104
+= sweater | suéter | pull
+=b spare room | de sobra | de la marge
+@clothing.105
+= does it suit | me queda bien | me va
+=b discount | descuento | réduction
+@clothing.106
+= gat (horsehair hat) | gat (sombrero de crin) | gat (chapeau de crin)
+=b horse | caballo | cheval
+@clothing.107
+= trainers | zapatillas | baskets
+@colors_shapes.101
+= green | verde | vert
+@colors_shapes.102
+= house | casa | maison
+@colors_shapes.103
+= blood | sangre | sang
+=b blue | azul | bleu
+@colors_shapes.104
+= yellow | amarillo | jaune
+@colors_shapes.105
+= round and | redondo y | rond et
+=b sea | mar | mer
+@colors_shapes.106
+= blue | azul | bleu
+=b hour | hora | heure
+@numbers_math.101
+= apple | manzana | pomme
+@numbers_math.102
+= ten | diez | dix
+@numbers_math.103
+= twelve | doce | douze
+@numbers_math.104
+= twelve | doce | douze
+@numbers_math.105
+= pieces | trozos | parts
+!joke Cutting the pizza into fewer pieces does not make it smaller. | Cortar la pizza en menos trozos no la hace más pequeña. | Couper la pizza en moins de parts ne la rend pas plus petite.
+@time_calendar.101
+= birthday | cumpleaños | anniversaire
+=b today | hoy | aujourd'hui
+@time_calendar.102
+= winter | invierno | hiver
+@time_calendar.103
+= school holidays | vacaciones | vacances scolaires
+=b bicycle | bicicleta | vélo
+@time_calendar.104
+= minute | minuto | minute
+@time_calendar.105
+= morning | mañana | matin
+@weather.102
+= frog | rana | grenouille
+=b song | canción | chanson
+@weather.103
+= underground | metro | métro
+@weather.104
+= spring onion pancake | tortita de cebolleta | crêpe à la ciboule
+@weather.105
+= hands | manos | mains
+=b door | puerta | porte
+@weather.106
+= knitting | punto, tejer | tricot
+@weather.107
+= boat, ship | barco | bateau
+@gardening.101
+= one | una | une
+=b snail | caracol | escargot
+@gardening.102
+= seed | semilla | graine
+=b water | agua | eau
+@gardening.103
+= persimmon | caqui | kaki
+@gardening.104
+= potted plant | planta en maceta | plante en pot
+@gardening.105
+= rubber boots | botas de goma | bottes en caoutchouc
+=b market day | día de mercado | jour de marché
+@gardening.106
+= summer | verano | été
+@crochet_knitting.101
+= socks | calcetines | chaussettes
+@crochet_knitting.102
+= dyeing | teñido | teinture
+@crochet_knitting.103
+= glasses | gafas | lunettes
+@crochet_knitting.104
+= knitting | tejer | tricot
+=b symbols | símbolos | symboles
+@crochet_knitting.105
+= even if late | aunque tarde | même en retard
+=b rows | vueltas | rangs
+@crochet_knitting.106
+= present | regalo | cadeau
+@cooking.101
+= egg | huevo | œuf
+=b half | la mitad | la moitié
+@cooking.102
+= dough | masa | pâte
+@cooking.103
+= bibimbap | bibimbap | bibimbap
+=b bowl | cuenco | bol
+@cooking.104
+= app | aplicación | appli
+@cooking.105
+= garlic | ajo | ail
+=b root | raíz | racine
+@cooking.106
+= seaweed soup | sopa de algas | soupe d'algues
+@cooking.107
+= rice cake | pastel de arroz | gâteau de riz
+!idiom The proverb means that looks matter too. | El refrán dice que la presentación también cuenta. | Ce proverbe dit que l'apparence compte aussi.
+@cooking.108
+= half moon | media luna | demi-lune
+@music.101
+= bird | pájaro | oiseau
+=b evening | tarde-noche | soir
+@music.102
+= present | regalo | cadeau
+=b one of a pair | uno de un par | un d'une paire
+@music.103
+= piano | piano | piano
+@music.104
+= drum | tambor | tambour
+=b instruments | instrumentos | instruments
+@music.105
+= three | tres | trois
+=b song | canción | chanson
+@music.106
+= sound | sonido | son
+=b ears | oídos | oreilles
+@music.107
+= dance | baile | danse
+=b arms | brazos | bras
+@sports.101
+= mountain | montaña | montagne
+=b top | cima | sommet
+@sports.102
+= Olympics | Olimpiadas | Jeux olympiques
+@sports.103
+= (baseball) glove | guante de béisbol | gant de baseball
+@sports.104 no
+= tortoise | tortuga | tortue
+=b hare, rabbit | liebre, conejo | lièvre, lapin
+@sports.105
+= football | fútbol | football
+=b goalkeeper | portero | gardien de but
+@sports.106
+= wave | ola | vague
+=b seagulls | gaviotas | mouettes
+@sea.101
+= blue and | azul y | bleue et
+@sea.102
+= sea | mar | mer
+@sea.103
+= haenyeo, woman diver | haenyeo, buceadora | haenyeo, plongeuse
+=b whistle | silbido | sifflement
+@sea.104
+= hands, paws | manos, patas | mains, pattes
+=b waves | olas | vagues
+@sea.105
+= ship | barco | bateau
+=b is calm | está en calma | est calme
+@sea.106
+= sound | sonido | son
+=b echo | eco | écho
+@astronomy.101
+= moon | luna | lune
+=b puppy | cachorro | chiot
+@astronomy.102
+= planets | planetas | planètes
+@astronomy.103
+= body height | estatura | taille
+@astronomy.104
+= restaurant | restaurante | restaurant
+!joke The moon has no air, and the restaurant is not cosy. Korean has one word, bunwigi, for the mood of a place. | En la luna no hay aire y el lugar no es acogedor. Bunwigi es el ambiente de un sitio. | La lune n'a pas d'air, et le lieu n'est pas chaleureux. Bunwigi, c'est l'ambiance d'un endroit.
+@astronomy.105
+= rocket | cohete | fusée
+=b satellites | satélites | satellites
+@astronomy.106
+= name | nombre | nom
+=b little sibling | hermano menor | petit frère ou petite sœur
+@astronomy.107
+= stars | estrellas | étoiles
+@astronomy.108
+= space | espacio | espace
+=b morning | mañana | matin
+@biology.101
+= butterfly | mariposa | papillon
+@biology.102
+= tooth | diente | dent
+@biology.103
+= blue whale | ballena azul | baleine bleue
+@biology.104
+= banana | plátano | banane
+@biology.105
+= winter sleep | hibernación | hibernation
+=b half | la mitad | à moitié
+@biology.106
+= heredity | herencia | hérédité
+@biology.107
+= winter buds | yemas de invierno | bourgeons d'hiver
+=b branch | rama | branche
+@chemistry.101
+= shook | agitaste | as secoué
+=b bag | mochila | sac
+@chemistry.102
+= white clothes | ropa blanca | linge blanc
+=b socks | calcetines | chaussettes
+@chemistry.103
+= sky | cielo | ciel
+=b stone | piedra | pierre
+@chemistry.104
+= fireworks | fuegos artificiales | feu d'artifice
+=b metal | metal | métal
+@chemistry.105
+= battery | batería | batterie
+@chemistry.106
+= candle flame | vela encendida | bougie allumée
+@physics.101
+= downhill | cuesta abajo | descente
+=b uphill | cuesta arriba | montée
+@physics.102
+= kettle | tetera, hervidor | bouilloire
+@physics.103
+= high | agudo | aigu
+@physics.104
+= sky | cielo | ciel
+=b light | luz | lumière
+@physics.105
+= bathroom scales | báscula | pèse-personne
+=b lies | mentiras | mensonges
+@physics.106
+= swing | columpio | balançoire
+@physics.107
+= late | tardía | tardive
+=b yesterday | ayer | hier
+@school_science.102
+= question | pregunta | question
+@school_science.103
+= school bag | mochila | cartable
+@school_science.104
+= a hundred | cien | cent
+@school_science.105
+= school term | curso, semestre | semestre
+=b March | marzo | mars
+@school_science.106
+= pupil | alumna | élève
+=b (mother's) grandmother | abuela materna | grand-mère maternelle
+@art_books.101
+= storybook | libro de cuentos | livre de contes
+@art_books.102
+= polar bear | oso polar | ours polaire
+=b picture | cuadro | tableau
+@art_books.103
+= library | biblioteca | bibliothèque
+@art_books.104
+= Jikji | Jikji | Jikji
+@art_books.105
+= film | película | film
+@art_books.106
+= book | libro | livre
+@holidays.101
+= party | fiesta | fête
+@holidays.102
+= New Year | Año Nuevo | Nouvel An
+@holidays.103
+= holiday leave | vacaciones | congés
+@holidays.104
+= winter solstice | solsticio de invierno | solstice d'hiver
+=b red bean porridge | gachas de judía roja | bouillie de haricots rouges
+@holidays.105
+= song | canción | chanson
+@holidays.106
+= holiday | vacaciones | vacances
+=b tomatoes | tomates | tomates
+@holidays.107
+= Christmas | Navidad | Noël
+@money_shopping.101
+= market | mercado | marché
+@money_shopping.102
+= coins | monedas | pièces
+=b belly | barriga | ventre
+@money_shopping.103
+= wear | ponerme | porter
+@money_shopping.104
+= might lose | si lo pierdo | de perdre
+@money_shopping.105
+= coin | moneda | pièce
+=b crane | grulla | grue
+@money_shopping.106
+= shoes | zapatos | chaussures
+@technology.101
+= computer | computadora | ordinateur
+@technology.102
+= right | a la derecha | à droite
+=b left | a la izquierda | à gauche
+@technology.103
+= robot | robot | robot
+@technology.104
+= mobile phone | teléfono móvil | téléphone portable
+@technology.105
+= hour | hora | heure
+@technology.106
+= café | café | café
+=b praise | elogios | compliments
+@technology.107
+= phone | teléfono | téléphone
+@work.101
+= bakery | panadería | boulangerie
+=b dawn | madrugada | aube
+@work.102
+= if I work | si trabajo | si je travaille
+=b going to work | ir al trabajo | aller au travail
+@work.103
+= Monday | lunes | lundi
+=b head | cabeza | tête
+@work.104
+= farmer | agricultor | agriculteur
+=b rain | lluvia | pluie
+@work.105
+= bigger | más grande | plus grand
+=b wall | pared | mur
+@work.106
+= station | estación | gare
+@nature.102
+= red | rojo | rouge
+=b mountain | montaña | montagne
+@nature.103
+= tent | tienda de campaña | tente
+=b rain | lluvia | pluie
+@nature.104
+= is it hard | cansado | c'est dur
+=b mountain | montaña | montagne
+@nature.105
+= bamboo | bambú | bambou
+=b grass | hierba | herbe
+@nature.106
+= squirrel | ardilla | écureuil
+@nature.107
+= rain | lluvia | pluie
+@feelings.102
+= sad | triste | triste
+=b rain | lluvia | pluie
+@feelings.103
+= name | nombre | nom
+@feelings.104
+= praise | elogio | compliment
+=b potted plant | maceta | plante en pot
+@feelings.105
+= courage | valor | courage
+=b spider | araña | araignée
+@feelings.106
+= friend | amiga | amie
+@feelings.107
+= yawn | bostezo | bâillement
+@world.101
+= tea | té | thé
+@world.102
+= round | redondas | ronds
+@world.103
+= photo | foto | photo
+@world.104
+= trees | árboles | arbres
+=b stars | estrellas | étoiles
+@world.105
+= market | mercado | marché
+@world.106
+= fireworks, flame | fuegos artificiales | feux d'artifice
+=b New Year | Año Nuevo | Nouvel An
+@world.107
+= business trip | viaje de trabajo | voyage d'affaires
+@business.101
+= welcome | bienvenida | bienvenue
+@business.102
+= pizza | pizza | pizza
+=b bank | banco | banque
+@business.103
+= pull | tiren | tirez
+@business.104
+= tug of war | juego de la cuerda | tir à la corde
+@countries.101
+= noodles | fideos | nouilles
+=b fork | tenedor | fourchette
+@countries.102
+= Pyeongchang | Pyeongchang | Pyeongchang
+@travel_places.101
+= swimming | nadar | nager
+=b hot spring | aguas termales | source chaude
+@animals.102
+= hedgehog | erizo | hérisson
+=b balloon | globo | ballon
+@cooking.109
+= pot | olla | casserole
+=b needle | aguja | aiguille
+@cooking.110
+= noodles | fideos | nouilles
+=b the owner | el dueño | le patron
+@crochet_knitting.107
+= octopus | pulpo | pieuvre
+@crochet_knitting.108
+= blanket | manta | couverture
+=b tea | té | thé

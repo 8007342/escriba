@@ -93,7 +93,7 @@ local function one(l)
           answer = p
           return '{}'
         end
-        if a == '[' then gaps[#gaps + 1] = p[1] end
+        if a == '[' then gaps[#gaps + 1] = p end
         keys[#keys + 1] = p
         if a == '[' then p.gap = true end
         return p[1]
@@ -115,7 +115,7 @@ local function one(l)
       if #related ~= #cols + 1 then wrong(b.where, 'R: ' .. b.R) end
       local function list(t) local o = {} for i, x in ipairs(t) do o[i] = str(x) end return '[' .. table.concat(o, ',') .. ']' end
       local gj = {}
-      for i, g in ipairs(gaps) do gj[i] = ('{"id":"%s","answer":%s}'):format(string.char(97 + i), str(g)) end
+      for i, g in ipairs(gaps) do gj[i] = ('{"id":"%s","answer":%s}'):format(string.char(97 + i), str(g[1])) end
       local full = text:gsub('{}', function() return answer[1] end)
       jl[#jl + 1] = ('{"id":"%s.%s","text":%s,"answer":%s,"blank":"word","item":null,"kind":"%s","topics":%s,"level":%s,"mood":"%s","title":%s,"reading":%s%s,"gloss":{%s},"words":[%s],"related":%s,"draw":{"tags":%s,"avoid":%s},"check":%s,"beta":%s%s}')
         :format(lang, id, str(text), str(answer[1]), kind, list(ts), level, mood, title and str(title) or 'null',
@@ -124,6 +124,13 @@ local function one(l)
           b.C and str(b.C) or 'null', tostring(not own), #gj > 0 and ',"gaps":[' .. table.concat(gj, ',') .. ']' or '')
       hl[#hl + 1] = '@' .. id .. (b.N and ' no' or '')
       hl[#hl + 1] = '= ' .. table.concat(answer, ' | ', 2)
+      -- Korean joins endings to a word: the key word is then longer than the gap,
+      -- which needs its meaning said by itself.
+      for i, g in ipairs(lang == 'ko' and gaps or {}) do
+        local _, to = full:find(g[1], 1, true)
+        local after = utf8.codepoint(full .. ' ', to + 1)
+        if after >= 0xAC00 and after <= 0xD7A3 then hl[#hl + 1] = '=' .. string.char(97 + i) .. ' ' .. table.concat(g, ' | ', 2) end
+      end
       for _, k in ipairs(more) do hl[#hl + 1] = k end
       for _, x in ipairs(b.extra) do hl[#hl + 1] = x end
     end

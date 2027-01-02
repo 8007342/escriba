@@ -1,0 +1,358 @@
+# Korean 3. Written by an agent, NOT checked by a native speaker.
+@crochet_knitting,clothing,body_health list 1 warm yarn,foot
+실 한 [뭉치=ball (of yarn)=ovillo=pelote], 바늘 두 개, <발=foot=pie=pied> 두 개. {양말=socks=calcetines=chaussettes}을 떠요!
+G One ball of yarn, two needles, two feet. We knit socks! | Un ovillo, dos agujas, dos pies. ¡Tejemos calcetines! | Une pelote, deux aiguilles, deux pieds. On tricote des chaussettes !
+R 한 짝 떴으니 반이에요. | One is done, that is half. | Va uno, ya es la mitad. | Une de faite, c'est la moitié.
+
+@crochet_knitting,animals,colors_shapes dialogue 1 funny sheep,yarn
+"양아, 너는 <왜=why=por qué=pourquoi> 하얘?" "아직 {염색=dyeing=teñido=teinture}을 안 [했어=did=hice=fait]."
+G "Sheep, why are you white?" "I have not been dyed yet." | «Oveja, ¿por qué eres blanca?». «Todavía no me teñí». | « Mouton, pourquoi es-tu blanc ? » « Je ne me suis pas encore teint. »
+R 다음 달에는 분홍이래요. | Next month it will be pink. | El mes que viene, rosa. | Le mois prochain, ce sera rose.
+
+@crochet_knitting,people_family,feelings diary 2 warm yarn,grandmother
+할머니는 {안경=glasses=gafas=lunettes}을 쓰고 뜨개질을 한다. 나는 <옆=beside=al lado=à côté>에서 실을 [잡는다=hold=sujeto=tiens]. 둘 다 말이 없다.
+G Grandma knits with her glasses on. I hold the yarn beside her. Neither of us speaks. | La abuela teje con las gafas puestas. Yo sujeto el hilo a su lado. Ninguna de las dos habla. | Mamie tricote avec ses lunettes. Je tiens la laine à côté d'elle. On ne parle ni l'une ni l'autre.
+R 라디오가 대신 말한다. | The radio talks for us. | La radio habla por nosotras. | La radio parle pour nous.
+
+@crochet_knitting,numbers_math,school_science fact 3 calm yarn,number
+{뜨개질=knitting=tejer=tricot} 도안은 [기호=symbols=símbolos=symboles]로 쓰여 있다. 그래서 말이 <달라도=though different=aunque distinta=même différente> 함께 뜰 수 있다.
+G Knitting charts are written in symbols. So people can knit together even if their languages differ. | Los patrones de punto se escriben con símbolos. Por eso se puede tejer juntos aunque se hablen otras lenguas. | Les diagrammes de tricot sont écrits en symboles. On peut donc tricoter ensemble même sans parler la même langue.
+R 네모는 겉뜨기 한 코. | A square is one knit stitch. | Un cuadro es un punto del derecho. | Un carré, c'est une maille endroit.
+K 도안 | pattern, chart | patrón | diagramme
+C Craft Yarn Council, "Knit Chart Symbols"
+
+@crochet_knitting,travel_places,time_calendar saying 3 funny train,yarn
+기차가 {늦어도=even if late=aunque tarde=même en retard} 화가 안 난다. 세 [줄=rows=vueltas=rangs]만 더 뜨면 <소매=sleeve=manga=manche>가 끝난다.
+G Even if the train is late I do not get angry. Three more rows and the sleeve is finished. | Aunque el tren se retrase, no me enfado. Con tres vueltas más termino la manga. | Même si le train est en retard, je ne me fâche pas. Encore trois rangs et la manche est finie.
+R 옆 사람도 뜨기 시작했다. | The person next to me has started knitting too. | La persona de al lado también empezó a tejer. | Ma voisine s'est mise à tricoter aussi.
+K 기차 | train | tren | train
+
+@crochet_knitting,home,holidays email 3 warm gift,hat
+{선물=present=regalo=cadeau} 고마워요! 냄비 덮개가 정말 [예뻐요=is pretty=es bonito=est joli]. 아, 모자였군요. <잘=well=bien=bien> 쓸게요.
+G Thank you for the present! The pot cover is really pretty. Oh, it is a hat. I will wear it well. | ¡Gracias por el regalo! La funda de olla es muy bonita. Ah, es un gorro. Lo usaré mucho. | Merci pour le cadeau ! Le couvre-casserole est très joli. Ah, c'est un bonnet. Je le porterai bien.
+R 냄비에도 맞아요. | It fits the pot, too. | También le queda a la olla. | Il va aussi à la casserole.
+K 냄비 | pot | olla | casserole
+
+@cooking,home,people_family dialogue 1 funny egg,kitchen
+"{달걀=egg=huevo=œuf} 삶을 줄 알아?" "응, 물은 <끓일=boil=hervir=faire bouillir> 줄 알아." "[반=half=la mitad=la moitié]은 됐네."
+G "Can you boil an egg?" "Yes, I can boil the water." "That is half of it." | «¿Sabes cocer un huevo?». «Sí, sé hervir el agua». «Ya tienes la mitad». | « Tu sais cuire un œuf ? » « Oui, je sais faire bouillir l'eau. » « C'est déjà la moitié. »
+R 나머지 반은 기다리기. | The other half is waiting. | La otra mitad es esperar. | L'autre moitié, c'est attendre.
+
+@cooking,chemistry,physics recipe 2 calm bread,clock
+밀가루, [물=water=agua=eau], 소금, 이스트를 <섞는다=mix=se mezcla=on mélange>. 한 시간 쉰다. {반죽=dough=masa=pâte}도 쉰다.
+G Mix flour, water, salt and yeast. Rest for an hour. The dough rests too. | Se mezclan harina, agua, sal y levadura. Una hora de descanso. La masa también descansa. | On mélange farine, eau, sel et levure. On se repose une heure. La pâte aussi.
+R 오븐은 벌써 뜨겁다. | The oven is already hot. | El horno ya está caliente. | Le four est déjà chaud.
+K 밀가루 | wheat flour | harina | farine
+
+@cooking,food,countries recipe 2 excited rice,bowl
+[그릇=bowl=cuenco=bol]에 밥을 담고 나물을 올린다. 고추장을 넣고 <비빈다=mix=se mezcla=on mélange>. {비빔밥=bibimbap=bibimbap=bibimbap} 완성!
+G Put rice in a bowl and lay vegetables on it. Add chilli paste and mix. The bibimbap is ready! | Se pone arroz en un cuenco y encima las verduras. Se añade pasta de chile y se mezcla. ¡Listo el bibimbap! | On met du riz dans un bol et des légumes dessus. On ajoute la pâte de piment et on mélange. Le bibimbap est prêt !
+R 달걀이 가운데에 앉는다. | The egg sits in the middle. | El huevo se sienta en el centro. | L'œuf s'assoit au milieu.
+K 고추장 | red chilli paste | pasta de chile | pâte de piment
+
+@cooking,technology,work joke 3 funny computer,pot
+요리 {앱=app=aplicación=appli}이 말한다. "이제 십 분간 [쉬세요=rest=descanse=reposez-vous]." 그 사이에 <냄비=pot=olla=casserole>가 탔다.
+G The cooking app says, "Now rest for ten minutes." Meanwhile the pot burned. | La aplicación de cocina dice: «Ahora descanse diez minutos». Mientras tanto se quemó la olla. | L'appli de cuisine dit : « Maintenant, reposez-vous dix minutes. » Pendant ce temps, la casserole a brûlé.
+R 별점은 네 개를 주었다. | I gave it four stars. | Le di cuatro estrellas. | Je lui ai mis quatre étoiles.
+
+@cooking,gardening,biology fact 3 calm garden,kitchen
+{마늘=garlic=ajo=ail}은 [뿌리=root=raíz=racine]가 아니라 <줄기=stem=tallo=tige>와 잎이 변한 비늘줄기를 먹는다. 국에 들어가면 아무도 안 묻는다.
+G Of garlic we eat not the root but a bulb, a changed stem with leaves. In the soup nobody asks. | Del ajo no comemos la raíz, sino un bulbo, un tallo con hojas transformado. En la sopa nadie pregunta. | De l'ail, on ne mange pas la racine mais un bulbe, une tige et des feuilles transformées. Dans la soupe, personne ne demande.
+R 드라큘라는 묻는다. | Dracula does ask. | Drácula sí pregunta. | Dracula, lui, demande.
+K 국 | soup | sopa | soupe
+C Encyclopaedia Britannica, "garlic" and "bulb"
+
+@cooking,sea,time_calendar diary 2 warm soup,birthday
+내 생일 아침에는 늘 {미역국=seaweed soup=sopa de algas=soupe d'algues}이 있다. 오늘은 내가 [끓였다=cooked=la hice=je l'ai faite]. 조금 <짜다=is salty=está salada=est salée>.
+G On the morning of my birthday there is always seaweed soup. Today I cooked it myself. It is a little salty. | La mañana de mi cumpleaños siempre hay sopa de algas. Hoy la hice yo. Está un poco salada. | Le matin de mon anniversaire, il y a toujours de la soupe d'algues. Aujourd'hui, c'est moi qui l'ai faite. Elle est un peu salée.
+R 바다 맛이라고 하자. | Let us say it tastes of the sea. | Digamos que sabe a mar. | Disons qu'elle a le goût de la mer.
+
+@cooking,feelings,body_health proverb 4 warm bread,friend
+보기 좋은 {떡=rice cake=pastel de arroz=gâteau de riz}이 먹기도 <좋다=is good=es bueno=est bon>지만, 내가 만든 것은 못생겨도 [맛있다=is tasty=está rico=est délicieux].
+G A pretty rice cake is also good to eat, but mine are tasty even if ugly. | El pastel de arroz bonito también sabe bien, pero los míos están ricos aunque sean feos. | Un beau gâteau de riz est aussi bon à manger, mais les miens sont délicieux même laids.
+R 눈을 감고 드세요. | Close your eyes and eat. | Cierre los ojos y coma. | Fermez les yeux et mangez.
+K 보기 좋은 | nice to look at | bonito de ver | beau à voir
+!idiom The proverb means that looks matter too. | El refrán dice que la presentación también cuenta. | Ce proverbe dit que l'apparence compte aussi.
+
+@cooking,colors_shapes,holidays diary 3 funny kitchen,moon
+송편은 {반달=half moon=media luna=demi-lune} 모양이다. 내가 만든 것은 [감자=potato=papa=pomme de terre] 모양이다. 맛은 <똑같다=is the same=es igual=est le même>고 할머니가 말했다.
+G Songpyeon are shaped like half moons. Mine are shaped like potatoes. Grandma said they taste the same. | Los songpyeon tienen forma de media luna. Los míos, de papa. La abuela dijo que saben igual. | Les songpyeon ont la forme d'une demi-lune. Les miens, d'une pomme de terre. Mamie a dit que le goût est le même.
+R 그래도 내 것은 안 드셨다. | But she did not eat mine. | Pero no probó los míos. | Mais elle n'a pas mangé les miens.
+K 송편 | songpyeon (rice cake) | songpyeon (pastel de arroz) | songpyeon (gâteau de riz)
+
+@music,animals,nature diary 1 calm bird,song
+아침에 {새=bird=pájaro=oiseau}가 노래해요. [저녁=evening=tarde-noche=soir]에는 귀뚜라미가 노래해요. <나=I, me=yo=moi>는 낮에 노래해요.
+G In the morning the bird sings. In the evening the cricket sings. I sing in the daytime. | Por la mañana canta el pájaro. Por la noche canta el grillo. Yo canto de día. | Le matin, l'oiseau chante. Le soir, le grillon chante. Moi, je chante le jour.
+R 하루 종일 음악이에요. | Music all day long. | Música todo el día. | De la musique toute la journée.
+K 귀뚜라미 | cricket | grillo | grillon
+
+@music,home,actions dialogue 2 funny drum,house
+"이웃이 {선물=present=regalo=cadeau}로 드럼 채를 줬어." "정말 <친절=kindness=amabilidad=gentillesse>하네." "한 [짝=one of a pair=uno de un par=un d'une paire]만 줬어."
+G "The neighbour gave me a drumstick as a present." "How kind." "Only one." | «El vecino me regaló una baqueta». «Qué amable». «Solo una». | « Le voisin m'a offert une baguette de tambour. » « Comme c'est gentil. » « Une seule. »
+R 나는 더 크게 쳤다. | I played louder. | Toqué más fuerte. | J'ai joué plus fort.
+K 이웃 | neighbour | vecino | voisin
+A stick
+
+@music,school_science,people_family list 2 warm piano,school
+음악 시간: 민지는 {피아노=piano=piano=piano}, 준호는 [피리=pipe, recorder=flauta=flûte], 나는 <박수=clapping=aplausos=applaudissements>. 선생님은 귀마개.
+G Music lesson: Minji on the piano, Junho on the pipe, me clapping. The teacher: earplugs. | Clase de música: Minji al piano, Junho con la flauta, yo con las palmas. La maestra, con tapones. | Cours de musique : Minji au piano, Junho à la flûte, moi aux applaudissements. Le professeur : bouchons d'oreilles.
+R 다음 주가 발표회다. | The concert is next week. | La función es la próxima semana. | Le concert est la semaine prochaine.
+K 귀마개 | earplugs | tapones | bouchons d'oreilles
+
+@music,countries,world fact 3 excited drum,dance
+사물놀이는 꽹과리, 징, 장구, {북=drum=tambor=tambour}, 이렇게 네 [악기=instruments=instrumentos=instruments]로 연주한다. 가까이 앉으면 <가슴=chest=pecho=poitrine>도 울린다.
+G Samulnori is played on four instruments: small gong, large gong, hourglass drum and barrel drum. Sit close and your chest rings too. | El samulnori se toca con cuatro instrumentos: gong pequeño, gong grande, tambor de reloj de arena y tambor. De cerca, también resuena el pecho. | Le samulnori se joue avec quatre instruments : petit gong, grand gong, tambour en sablier et tambour. De près, la poitrine résonne aussi.
+R 발이 먼저 움직인다. | Your feet start moving first. | Los pies se mueven solos. | Les pieds bougent les premiers.
+C National Gugak Center, "Samulnori"
+
+@music,feelings,time_calendar poem 4 poetic song,night
+[노래=song=canción=chanson]가 끝나도 / 아무도 일어서지 않는 / {삼=three=tres=trois} 초가 <좋다=is good=me gusta=j'aime>
+G When the song is over / nobody gets up, / and I love those three seconds. | Cuando acaba la canción / nadie se levanta: / me gustan esos tres segundos. | Quand la chanson finit, / personne ne se lève, / et j'aime ces trois secondes.
+R 그리고 박수가 터진다. | Then the applause breaks out. | Y luego estallan los aplausos. | Puis les applaudissements éclatent.
+
+@music,technology,body_health reminder 2 calm ear,music
+{소리=sound=sonido=son}를 조금 줄이기. [귀=ears=oídos=oreilles]는 두 개뿐이고 새로 <살=buy=comprar=acheter> 수 없다.
+G Turn the sound down a little. You have only two ears and cannot buy new ones. | Bajar un poco el sonido. Solo hay dos oídos y no se pueden comprar otros. | Baisser un peu le son. On n'a que deux oreilles et on ne peut pas en racheter.
+R 쉬는 시간도 필요하다. | They need a break, too. | También necesitan descanso. | Elles ont besoin de pauses.
+
+@music,physics,sports saying 3 excited dance,music
+음악이 <없으면=without=si no hay=sans> 체조, 음악이 있으면 {춤=dance=baile=danse}. [팔=arms=brazos=bras]은 똑같은데 신기하다.
+G Without music it is gymnastics, with music it is a dance. The same arms; how curious. | Sin música es gimnasia, con música es baile. Son los mismos brazos; qué curioso. | Sans musique, c'est de la gym ; avec, c'est de la danse. Ce sont les mêmes bras, c'est curieux.
+R 하나, 둘, 셋, 넷! | One, two, three, four! | ¡Uno, dos, tres, cuatro! | Un, deux, trois, quatre !
+K 체조 | gymnastics | gimnasia | gymnastique
+
+@sports,nature,travel_places diary 1 excited mountain,walk
+우리는 {산=mountain=montaña=montagne}에 올라가요. [정상=top=cima=sommet]에서 <김밥=gimbap=gimbap=gimbap>을 먹어요. 야호!
+G We climb the mountain. We eat gimbap at the top. Yahoo! | Subimos a la montaña. En la cima comemos gimbap. ¡Yuju! | On monte sur la montagne. Au sommet, on mange du gimbap. Youpi !
+R 메아리가 대답해요. 야호! | The echo answers: yahoo! | El eco contesta: ¡yuju! | L'écho répond : youpi !
+
+@sports,colors_shapes,countries fact 2 calm ring,sport
+{올림픽=Olympics=Olimpiadas=Jeux olympiques} 깃발에는 고리가 [다섯=five=cinco=cinq] 개 있어요. 서로 손을 <잡은=holding=agarrados=qui se tiennent> 것 같아요.
+G The Olympic flag has five rings. They look as if they were holding hands. | La bandera olímpica tiene cinco anillos. Parece que se dan la mano. | Le drapeau olympique a cinq anneaux. On dirait qu'ils se tiennent la main.
+R 파랑, 노랑, 검정, 초록, 빨강. | Blue, yellow, black, green, red. | Azul, amarillo, negro, verde, rojo. | Bleu, jaune, noir, vert, rouge.
+K 고리 | ring | anillo, aro | anneau
+C International Olympic Committee, "The Olympic Rings"
+
+@sports,people_family,money_shopping joke 2 funny ball,money
+"아빠, 야구 {글러브=(baseball) glove=guante de béisbol=gant de baseball} 사 주세요." "<야구=baseball=béisbol=baseball> 좋아하니?" "아니요, 공보다 <용돈=pocket money=paga=argent de poche>을 잘 받으려고요."
+G "Dad, buy me a baseball glove." "Do you like baseball?" "No, I want to catch pocket money better than balls." | «Papá, cómprame un guante de béisbol». «¿Te gusta el béisbol?». «No, es para atrapar mejor la paga». | « Papa, achète-moi un gant de baseball. » « Tu aimes le baseball ? » « Non, c'est pour mieux attraper l'argent de poche. »
+R 아빠는 공을 던졌다. | Dad threw a ball. | Papá lanzó una pelota. | Papa a lancé une balle.
+
+@sports,animals,time_calendar saying 3 calm turtle,rabbit
+[토끼=hare, rabbit=liebre, conejo=lièvre, lapin]는 낮잠을 자고 {거북이=tortoise=tortuga=tortue}는 이겼다. 나는 <낮잠=nap=siesta=sieste>을 고르겠다.
+G The hare took a nap and the tortoise won. I choose the nap. | La liebre se echó una siesta y ganó la tortuga. Yo elijo la siesta. | Le lièvre a fait la sieste et la tortue a gagné. Moi, je choisis la sieste.
+R 심판도 졸고 있었다. | The referee was dozing too. | El árbitro también dormitaba. | L'arbitre somnolait aussi.
+N
+
+@sports,work,feelings email 3 funny football,office
+금요일 {축구=football=fútbol=football} 시합에 [골키퍼=goalkeeper=portero=gardien de but]가 없습니다. 키가 크거나 <용감한=brave=valiente=courageux> 분은 연락 주세요. 둘 다 아니어도 됩니다.
+G We have no goalkeeper for Friday's football match. If you are tall or brave, get in touch. Neither is fine too. | No tenemos portero para el partido del viernes. Si es alto o valiente, escríbanos. Si no es ninguna de las dos cosas, también. | Il nous manque un gardien pour le match de vendredi. Si vous êtes grand ou courageux, écrivez-nous. Ni l'un ni l'autre, ça va aussi.
+R 끝나고 치킨이 있습니다. | There is fried chicken afterwards. | Después hay pollo frito. | Après, il y a du poulet frit.
+K 시합 | match | partido | match
+
+@sports,weather,sea haiku 5 poetic wave,sun
+{파도=wave=ola=vague}를 기다리는 / 서퍼들, 물 위에 앉은 / [갈매기=seagulls=gaviotas=mouettes]들처럼
+G Surfers waiting / for a wave, sitting on the water / like gulls. | Surfistas que esperan / la ola, sentados en el agua / como gaviotas. | Des surfeurs attendent / la vague, assis sur l'eau / comme des mouettes.
+R 아무도 서두르지 않는다. | Nobody is in a hurry. | Nadie tiene prisa. | Personne n'est pressé.
+K 기다리는 | waiting | que esperan | qui attendent
+
+@sea,food,colors_shapes riddle 1 calm sea,salt
+나는 {파랗고=blue and=azul y=bleue et} 커요. 배가 <다녀요=travel=van=circulent>. 마시면 [짜요=salty=salado=salé]. 나는 바다예요!
+G I am blue and big. Boats travel on me. If you drink me I am salty. I am the sea! | Soy azul y grande. Los barcos van sobre mí. Si me bebes, estoy salado. ¡Soy el mar! | Je suis bleue et grande. Les bateaux passent sur moi. Si on me boit, je suis salée. Je suis la mer !
+R 발부터 담가 보세요. | Put your feet in first. | Mete primero los pies. | Trempe d'abord les pieds.
+
+@sea,clothing,holidays list 1 funny beach,hat
+{바다=sea=mar=mer}에 가요! 수영복, 선글라스, [수건=towel=toalla=serviette]. 아빠는 <책=book=libro=livre> 세 권.
+G We are going to the sea! Swimsuit, sunglasses, towel. Dad: three books. | ¡Vamos al mar! Bañador, gafas de sol, toalla. Papá: tres libros. | On va à la mer ! Maillot, lunettes de soleil, serviette. Papa : trois livres.
+R 아빠는 한 쪽을 읽고 잔다. | Dad reads one page and sleeps. | Papá lee una página y se duerme. | Papa lit une page et s'endort.
+
+@sea,people_family,countries fact 4 warm sea,woman
+제주도의 {해녀=haenyeo, woman diver=haenyeo, buceadora=haenyeo, plongeuse}는 산소통 없이 물속에 들어간다. 물 위에 올라와 내쉬는 <숨=breath=aliento=souffle>은 [휘파람=whistle=silbido=sifflement]처럼 들린다.
+G The haenyeo of Jeju dive without oxygen tanks. When they come up, their breath sounds like a whistle. | Las haenyeo de Jeju bucean sin oxígeno. Al subir, su aliento suena como un silbido. | Les haenyeo de Jeju plongent sans bouteille. En remontant, leur souffle sonne comme un sifflement.
+R 할머니가 나보다 잘하신다. | Grandma does it better than me. | La abuela lo hace mejor que yo. | Mamie le fait mieux que moi.
+K 산소통 | oxygen tank | bombona de oxígeno | bouteille d'oxygène
+C UNESCO Intangible Cultural Heritage, "Culture of Jeju Haenyeo"
+
+@sea,animals,actions fact 3 warm otter,sea
+해달은 잘 때 서로 {손=hands, paws=manos, patas=mains, pattes}을 잡기도 한다. 그러면 [파도=waves=olas=vagues]에 <떠내려가지=drift away=ir a la deriva=dériver> 않는다.
+G Sea otters sometimes hold each other's paws while they sleep. Then the waves do not carry them apart. | Las nutrias marinas a veces se toman de las patas al dormir. Así las olas no las separan. | Les loutres de mer se tiennent parfois par la patte en dormant. Ainsi les vagues ne les séparent pas.
+R 해초를 이불처럼 덮는다. | They cover themselves with seaweed. | Se tapan con algas. | Elles se couvrent d'algues.
+K 해달 | sea otter | nutria marina | loutre de mer
+C Monterey Bay Aquarium, "Sea otter"
+
+@sea,travel_places,feelings diary 3 funny boat,sea
+{배=ship=barco=bateau}를 처음 탔다. 선장님은 바다가 [잔잔하다=is calm=está en calma=est calme]고 했다. 내 <아침밥=breakfast=desayuno=petit déjeuner>은 그렇게 생각하지 않았다.
+G I took a ship for the first time. The captain said the sea was calm. My breakfast did not agree. | Subí a un barco por primera vez. El capitán dijo que el mar estaba en calma. Mi desayuno no opinaba lo mismo. | J'ai pris le bateau pour la première fois. Le capitaine a dit que la mer était calme. Mon petit déjeuner n'était pas de cet avis.
+R 돌아올 때는 굶었다. | I did not eat on the way back. | A la vuelta no comí. | Au retour, je n'ai rien mangé.
+K 선장님 | captain | capitán | capitaine
+
+@sea,physics,technology fact 4 calm ship,wave
+깊은 바다의 지도는 {소리=sound=sonido=son}로 그린다. 그것을 보내고 [메아리=echo=eco=écho]가 돌아오는 <시간=time=tiempo=temps>을 잰다.
+G Maps of the deep sea are drawn with sound. You send a sound and measure how long the echo takes to come back. | Los mapas del mar profundo se dibujan con sonido. Se envía uno y se mide cuánto tarda en volver el eco. | On dessine les cartes des grands fonds avec le son. On en envoie un et on mesure le temps que met l'écho à revenir.
+R 산과 골짜기가 나타난다. | Mountains and valleys appear. | Aparecen montañas y valles. | Des montagnes et des vallées apparaissent.
+C NOAA Ocean Service, "What is sonar?"
+
+@astronomy,animals,home diary 1 funny moon,dog
+{달=moon=luna=lune}이 떴어요. [강아지=puppy=cachorro=chiot]가 "멍!" 해요. 하늘은 <조용해요=is quiet=está callado=est silencieux>.
+G The moon is up. The puppy says "meong!" The sky is quiet. | Salió la luna. El cachorro dice «¡meong!». El cielo está callado. | La lune s'est levée. Le chiot dit « meong ! » Le ciel est silencieux.
+R 강아지가 다시 물어봐요. | The puppy asks again. | El cachorro pregunta otra vez. | Le chiot redemande.
+
+@astronomy,school_science,numbers_math fact 2 calm planet,sun
+태양계의 {행성=planets=planetas=planètes}은 여덟 개예요. 제일 큰 것은 [목성=Jupiter=Júpiter=Jupiter], 제일 <작은=small=pequeño=petit> 것은 수성이에요.
+G The solar system has eight planets. The biggest is Jupiter and the smallest is Mercury. | El sistema solar tiene ocho planetas. El más grande es Júpiter y el más pequeño, Mercurio. | Le système solaire a huit planètes. La plus grande est Jupiter et la plus petite, Mercure.
+R 우리 것이 제일 예뻐요. | Ours is the prettiest. | El nuestro es el más bonito. | La nôtre est la plus jolie.
+K 태양계 | solar system | sistema solar | système solaire
+C NASA, "Planet Sizes"
+
+@astronomy,body_health,physics fact 3 funny astronaut,rocket
+우주에서는 {키=body height=estatura=taille}가 몇 센티미터 [커진다=gets bigger=crece=grandit]. 돌아오면 다시 <작아진다=gets smaller=encoge=rétrécit>. 그래서 바지는 그대로 둔다.
+G In space you grow a few centimetres. Back home you shrink again. So keep your trousers. | En el espacio creces unos centímetros. Al volver, encoges otra vez. Así que guarda los pantalones. | Dans l'espace, on grandit de quelques centimètres. Au retour, on rétrécit. Gardez donc vos pantalons.
+R 등뼈가 쉬는 덕분이다. | It is because the spine relaxes. | Es porque la columna descansa. | C'est que la colonne se détend.
+K 우주 | space | espacio | espace
+C NASA, "Human body in space"
+
+@astronomy,food,travel_places joke 2 funny restaurant,moon
+달에 {식당=restaurant=restaurante=restaurant}이 생겼다. 음식은 [맛있는데=tasty but=rico, pero=bon, mais] <분위기=mood; atmosphere=ambiente; atmósfera=ambiance ; atmosphère>가 없다.
+G A restaurant opened on the moon. The food is good, but there is no atmosphere. | Abrieron un restaurante en la luna. La comida es rica, pero no hay ambiente. | Un restaurant a ouvert sur la lune. C'est bon, mais il n'y a pas d'ambiance.
+R 전망은 정말 좋다. | The view is really good. | La vista es magnífica. | La vue est vraiment belle.
+K 음식 | food | comida | nourriture
+!joke The moon has no air, and the restaurant is not cosy. Korean has one word, bunwigi, for the mood of a place. | En la luna no hay aire y el lugar no es acogedor. Bunwigi es el ambiente de un sitio. | La lune n'a pas d'air, et le lieu n'est pas chaleureux. Bunwigi, c'est l'ambiance d'un endroit.
+
+@astronomy,technology,countries fact 4 excited rocket,globe
+한국은 이천이십이 년에 {로켓=rocket=cohete=fusée} '누리호'로 [위성=satellites=satélites=satellites]을 우주에 올렸다. <이름=name=nombre=nom>은 '온 세상'이라는 뜻이다.
+G In 2022 Korea put satellites into space with the rocket Nuri. The name means "the whole world". | En 2022 Corea llevó satélites al espacio con el cohete Nuri. El nombre significa «todo el mundo». | En 2022, la Corée a mis des satellites en orbite avec la fusée Nuri. Son nom veut dire « le monde entier ».
+R 할머니도 손뼉을 치셨다. | Grandma clapped as well. | La abuela también aplaudió. | Mamie aussi a applaudi.
+K 뜻 | meaning | significado | sens
+C Korea Aerospace Research Institute, "KSLV-II Nuri"
+
+@astronomy,feelings,people_family dialogue 2 warm star,night
+"저 별은 {이름=name=nombre=nom}이 뭐야?" "<몰라=I do not know=no sé=je ne sais pas>." "그럼 내 [동생=little sibling=hermano menor=petit frère ou petite sœur]처럼 '민호'라고 하자."
+G "What is that star called?" "I do not know." "Then let us call it Minho, like my little brother." | «¿Cómo se llama esa estrella?». «No sé». «Entonces llamémosla Minho, como mi hermanito». | « Elle s'appelle comment, cette étoile ? » « Je ne sais pas. » « Alors, appelons-la Minho, comme mon petit frère. »
+R 제일 반짝거리는 별이다. | It is the twinkliest star. | Es la que más brilla. | C'est celle qui scintille le plus.
+
+@astronomy,sea,nature haiku 5 poetic star,boat
+고깃배 [불빛=lights=luces=lumières] / {별=stars=estrellas=étoiles}과 줄을 맞추어 / <밤새=all night=toda la noche=toute la nuit> 흔들린다
+G The fishing boats' lights / in a row with the stars / sway all night. | Las luces de los pesqueros, / en fila con las estrellas, / se mecen toda la noche. | Les lumières des bateaux de pêche, / alignées avec les étoiles, / se balancent toute la nuit.
+R 어느 것이 더 먼지 모른다. | I cannot tell which is farther. | No sé cuáles están más lejos. | Je ne sais pas lesquelles sont plus loin.
+
+@astronomy,work,time_calendar saying 4 funny astronaut,office
+{우주=space=espacio=espace} 정거장에서는 하루에 해가 <열여섯=sixteen=dieciséis=seize> 번 뜬다. 월요일 [아침=morning=mañana=matin]도 열여섯 번이면 곤란하다.
+G On the space station the sun rises sixteen times a day. Sixteen Monday mornings would be a problem. | En la estación espacial sale el sol dieciséis veces al día. Dieciséis mañanas de lunes serían un problema. | Dans la station spatiale, le soleil se lève seize fois par jour. Seize lundis matin, ce serait embêtant.
+R 커피가 많이 필요하겠다. | You would need a lot of coffee. | Haría falta mucho café. | Il faudrait beaucoup de café.
+K 월요일 | Monday | lunes | lundi
+C NASA, "International Space Station" (one orbit in 90 minutes)
+
+@biology,animals,gardening riddle 2 calm butterfly,leaf
+처음에는 [애벌레=caterpillar=oruga=chenille], 그다음에는 번데기, 마지막에는 <날개=wings=alas=ailes>가 생겨요. 뭘까요? {나비=butterfly=mariposa=papillon}!
+G First a caterpillar, then a chrysalis, and at last it gets wings. What is it? A butterfly! | Primero es oruga, luego crisálida y al final le salen alas. ¿Qué es? ¡Una mariposa! | D'abord chenille, puis chrysalide, et enfin des ailes. Qu'est-ce que c'est ? Un papillon !
+R 배추 잎에 구멍이 났어요. | There are holes in the cabbage. | La col tiene agujeros. | Il y a des trous dans le chou.
+
+@biology,body_health,actions diary 1 funny tooth,mouth
+{이=tooth=diente=dent}가 하나 [빠졌어요=came out=se me cayó=est tombée]. 이제 웃으면 <바람=wind=viento=vent>이 들어와요.
+G I lost a tooth. Now when I smile the wind comes in. | Se me cayó un diente. Ahora, cuando sonrío, entra el viento. | J'ai perdu une dent. Maintenant, quand je souris, le vent entre.
+R 혀가 자꾸 거기로 가요. | My tongue keeps going there. | La lengua va siempre ahí. | Ma langue y va tout le temps.
+
+@biology,nature,sea fact 3 excited whale,sea
+{흰수염고래=blue whale=ballena azul=baleine bleue}는 지금까지 살았던 [동물=animals=animales=animaux] 가운데 가장 크다. 그런데 먹는 것은 아주 <작은=tiny=pequeño=petit> 크릴이다.
+G The blue whale is the largest animal that has ever lived. And yet it eats tiny krill. | La ballena azul es el animal más grande que ha existido. Y sin embargo come kril diminuto. | La baleine bleue est le plus grand animal qui ait jamais vécu. Et pourtant elle mange du minuscule krill.
+R 한 입에 아주 많이 먹는다. | It eats a great many at a bite. | Come muchísimos de un bocado. | Elle en mange énormément en une bouchée.
+C NOAA Fisheries, "Blue Whale"
+
+@biology,food,chemistry fact 3 funny banana,table
+잘 익은 {바나나=banana=plátano=banane}는 둘레의 <과일=fruit=fruta=fruits>도 빨리 익게 한다. 과일 <그릇=bowl=frutero=corbeille>의 반장이다.
+G A ripe banana makes the fruit around it ripen faster, too. It is the class leader of the fruit bowl. | Un plátano maduro hace madurar antes la fruta de alrededor. Es el delegado del frutero. | Une banane mûre fait mûrir plus vite les fruits autour. C'est la déléguée de la corbeille.
+R 에틸렌이라는 기체 때문이다. | It is because of a gas, ethylene. | Es por un gas, el etileno. | C'est à cause d'un gaz, l'éthylène.
+K 반장 | class leader | delegado de clase | délégué de classe
+C Encyclopaedia Britannica, "ethylene" (plant hormone)
+
+@biology,school_science,feelings dialogue 2 funny school,frog
+"개구리는 왜 {겨울잠=winter sleep=hibernación=hibernation}을 자?" "겨울에는 <방학=school holidays=vacaciones=vacances>이니까요!" "음, [절반=half=la mitad=à moitié]만 맞았다."
+G "Why does the frog sleep through the winter?" "Because there is no school in winter!" "Hm, only half right." | «¿Por qué hiberna la rana?». «¡Porque en invierno hay vacaciones!». «Mmm, medio correcto». | « Pourquoi la grenouille hiberne-t-elle ? » « Parce qu'en hiver, c'est les vacances ! » « Hum, à moitié juste. »
+R 개구리에게도 물어보자. | Let us ask the frog too. | Preguntemos a la rana. | Demandons aussi à la grenouille.
+
+@biology,people_family,numbers_math saying 4 funny baby,family
+{유전=heredity=herencia=hérédité}은 신기하다. 엄마의 <눈=eyes=ojos=yeux>, 아빠의 코, 그리고 할아버지의 [고집=stubbornness=terquedad=entêtement].
+G Heredity is a curious thing. Mum's eyes, Dad's nose and Grandpa's stubbornness. | La herencia es curiosa. Los ojos de mamá, la nariz de papá y la terquedad del abuelo. | L'hérédité, c'est curieux. Les yeux de maman, le nez de papa et l'entêtement de papi.
+R 할머니만 웃고 계신다. | Only Grandma is smiling. | Solo la abuela sonríe. | Seule mamie sourit.
+
+@biology,nature,time_calendar haiku 5 poetic tree,winter
+빈 [가지=branch=rama=branche]마다 / {겨울눈=winter buds=yemas de invierno=bourgeons d'hiver}이 꼭 <쥐고=holding=apretando=serrant> 있는 / 봄
+G On every bare branch / the winter buds hold tight / the spring. | En cada rama desnuda / las yemas aprietan / la primavera. | Sur chaque branche nue / les bourgeons serrent / le printemps.
+R 손을 펴려면 아직 멀었다. | They will not open for a while. | Falta para que se abran. | Ils ne s'ouvriront pas encore.
+K 봄 | spring | primavera | printemps
+
+@chemistry,food,sports dialogue 2 funny bottle,running
+"콜라를 {흔들었어=shook=agitaste=as secoué}?" "아니. [가방=bag=mochila=sac]에 넣고 <뛰었어=ran=corrí=ai couru>." "그게 그거야!"
+G "Did you shake the cola?" "No. I put it in my bag and ran." "That is the same thing!" | «¿Agitaste la cola?». «No. La metí en la mochila y corrí». «¡Es lo mismo!». | « Tu as secoué le coca ? » « Non. Je l'ai mis dans mon sac et j'ai couru. » « C'est pareil ! »
+R 천장까지 젖었다. | Even the ceiling got wet. | Se mojó hasta el techo. | Même le plafond est mouillé.
+
+@chemistry,clothing,home reminder 2 serious shirt,colour
+{흰옷=white clothes=ropa blanca=linge blanc}과 빨간 [양말=socks=calcetines=chaussettes]은 <따로=separately=aparte=séparément> 빨기! 분홍 셔츠는 이제 다섯 벌이면 충분하다.
+G Wash white clothes and red socks separately! Five pink shirts are enough now. | ¡Lavar aparte la ropa blanca y los calcetines rojos! Cinco camisas rosas ya son suficientes. | Laver séparément le blanc et les chaussettes rouges ! Cinq chemises roses, ça suffit.
+R 찬물이 더 안전하다. | Cold water is safer. | El agua fría es más segura. | L'eau froide est plus sûre.
+
+@chemistry,nature,weather riddle 2 calm ice,cloud
+뜨거우면 {하늘=sky=cielo=ciel}로 날아가고, 추우면 [돌=stone=piedra=pierre]처럼 <단단해져요=gets hard=se pone duro=devient dur>. 이름은 세 개, 사실은 하나. 물이에요!
+G When hot it flies up into the sky, when cold it gets hard as a stone. Three names, in truth one. It is water! | Con calor vuela al cielo; con frío se pone duro como una piedra. Tres nombres, en realidad uno. ¡Es el agua! | Chaude, elle s'envole au ciel ; froide, elle devient dure comme la pierre. Trois noms, en vérité une seule. C'est l'eau !
+R 얼음, 물, 수증기. | Ice, water, steam. | Hielo, agua, vapor. | Glace, eau, vapeur.
+
+@chemistry,art_books,countries fact 4 excited fireworks,colour
+{불꽃놀이=fireworks=fuegos artificiales=feu d'artifice}의 초록색은 바륨, 빨간색은 스트론튬이라는 [금속=metal=metal=métal]에서 나온다. <밤하늘=night sky=cielo nocturno=ciel nocturne>의 물감이다.
+G The green of fireworks comes from the metal barium, the red from strontium. They are paints for the night sky. | El verde de los fuegos artificiales viene del bario y el rojo del estroncio, dos metales. Son las pinturas del cielo nocturno. | Le vert des feux d'artifice vient du baryum, le rouge du strontium, deux métaux. Ce sont les peintures du ciel nocturne.
+R 파란색이 제일 어렵다. | Blue is the hardest one. | El azul es el más difícil. | Le bleu est le plus difficile.
+K 물감 | paint | pintura | peinture
+C American Chemical Society, "The Chemistry of Fireworks"
+
+@chemistry,technology,time_calendar fact 3 calm phone,battery
+추운 날 휴대폰 {배터리=battery=batería=batterie}가 빨리 닳는 것은 안의 [화학=chemical=química=chimique] 반응이 <느려지기=getting slower=hacerse más lento=ralentir> 때문이다. 주머니에 넣어 주자.
+G A phone battery runs down fast on cold days because the chemical reaction inside gets slower. Put it in your pocket. | La batería del teléfono dura menos con frío porque la reacción química de dentro se hace más lenta. Métela en el bolsillo. | La batterie du téléphone se vide vite par temps froid, car la réaction chimique à l'intérieur ralentit. Mets-la dans ta poche.
+R 사람도 겨울에는 느리다. | People are slow in winter too. | La gente también va lenta en invierno. | Les gens aussi sont lents en hiver.
+K 주머니 | pocket | bolsillo | poche
+C Battery University, "Discharging at High and Low Temperatures"
+
+@chemistry,people_family,holidays diary 1 funny candle,cake
+{촛불=candle flame=vela encendida=bougie allumée}을 후 불어요. 불이 [꺼져요=goes out=se apaga=s'éteint]. <연기=smoke=humo=fumée>가 춤을 춰요.
+G I blow on the candle, whoo. The flame goes out. The smoke dances. | Soplo la vela, fuu. El fuego se apaga. El humo baila. | Je souffle la bougie, fou. La flamme s'éteint. La fumée danse.
+R 소원은 비밀이에요. | The wish is a secret. | El deseo es secreto. | Le vœu est un secret.
+
+@physics,sports,school_science dialogue 2 funny bicycle,mountain
+"{내리막=downhill=cuesta abajo=descente}은 왜 쉬워?" "중력이 <밀어=push=empuja=pousse> 줘서." "그럼 [오르막=uphill=cuesta arriba=montée]에서는?" "그때는 중력이 싫어."
+G "Why is downhill easy?" "Gravity pushes us." "And uphill?" "Then I do not like gravity." | «¿Por qué es fácil la bajada?». «Porque nos empuja la gravedad». «¿Y la subida?». «Entonces no me gusta la gravedad». | « Pourquoi la descente est facile ? » « La gravité nous pousse. » « Et la montée ? » « Là, je n'aime pas la gravité. »
+R 자전거는 둘 다 좋아한다. | The bicycle likes both. | A la bicicleta le gustan las dos. | Le vélo aime les deux.
+K 중력 | gravity | gravedad | gravité
+
+@physics,cooking,home riddle 1 funny pot,kitchen
+나는 [뜨거워요=hot=caliente=chaud]. 물이 <끓으면=when it boils=cuando hierve=quand ça bout> "삐이!" 하고 울어요. 뭘까요? {주전자=kettle=tetera, hervidor=bouilloire}!
+G I am hot. When the water boils I cry "peep!" What am I? The kettle! | Estoy caliente. Cuando hierve el agua, grito «¡piii!». ¿Qué soy? ¡El hervidor! | Je suis chaude. Quand l'eau bout, je crie « piii ! » Qui suis-je ? La bouilloire !
+R 차 마실 시간이에요. | It is time for tea. | Es la hora del té. | C'est l'heure du thé.
+A kettle,teapot
+
+@physics,technology,travel_places fact 3 calm train,station
+기차가 다가올 때는 소리가 {높게=high=agudo=aigu}, 멀어질 때는 [낮게=low=grave=grave] 들린다. <기차=train=tren=train>는 아무것도 바꾸지 않았다.
+G When a train comes closer it sounds higher, when it moves away it sounds lower. The train has changed nothing. | Cuando el tren se acerca suena más agudo; cuando se aleja, más grave. El tren no cambió nada. | Quand le train approche, le son est plus aigu ; quand il s'éloigne, plus grave. Le train n'a rien changé.
+R 이것을 도플러 효과라고 한다. | This is called the Doppler effect. | Se llama efecto Doppler. | C'est l'effet Doppler.
+C Encyclopaedia Britannica, "Doppler effect"
+
+@physics,colors_shapes,nature fact 3 calm sky,sun
+{하늘=sky=cielo=ciel}이 파란 것은 공기가 파란 [빛=light=luz=lumière]을 더 많이 흩뜨리기 때문이다. <바다=sea=mar=mer>에 비친 것이 아니다.
+G The sky is blue because the air scatters blue light more. It is not a reflection of the sea. | El cielo es azul porque el aire dispersa más la luz azul. No es el reflejo del mar. | Le ciel est bleu parce que l'air diffuse davantage la lumière bleue. Ce n'est pas le reflet de la mer.
+R 저녁에는 붉은색 차례다. | In the evening it is red's turn. | Al atardecer le toca al rojo. | Le soir, c'est le tour du rouge.
+K 공기 | air | aire | air
+C NASA Space Place, "Why Is the Sky Blue?"
+
+@physics,money_shopping,food saying 3 funny scales,cake
+{체중계=bathroom scales=báscula=pèse-personne}는 [거짓말=lies=mentiras=mensonges]을 안 한다. 그래서 명절이 지나면 그것을 <침대=bed=cama=lit> 밑에 넣는다.
+G Scales do not lie. That is why I put them under the bed after the holidays. | La báscula no miente. Por eso, después de las fiestas, la meto bajo la cama. | Le pèse-personne ne ment pas. C'est pourquoi, après les fêtes, je le range sous le lit.
+R 떡은 아직 남았다. | There are still rice cakes left. | Todavía quedan pasteles. | Il reste encore des gâteaux.
+K 명절 | festive days | fiestas | jours de fête
+
+@physics,people_family,actions diary 1 excited swing,tree
+{그네=swing=columpio=balançoire}를 타요. 아빠가 [밀어요=pushes=empuja=pousse]. 더 <높이=high=alto=haut>!
+G I am on the swing. Dad pushes. Higher! | Me columpio. Papá empuja. ¡Más alto! | Je fais de la balançoire. Papa pousse. Plus haut !
+R 구두가 먼저 날아가요. | My shoe flies off first. | Primero sale volando el zapato. | Ma chaussure s'envole la première.
+
+@physics,art_books,astronomy haiku 5 poetic lamp,night
+[어제=yesterday=ayer=hier]의 별빛 / 이제야 도착했다 / {늦은=late=tardía=tardive} <편지=letter=carta=lettre>처럼
+G Yesterday's starlight / has only now arrived, / like a late letter. | La luz de una estrella de ayer / ha llegado solo ahora, / como una carta tardía. | La lumière d'hier / n'arrive que maintenant, / comme une lettre en retard.
+R 답장은 어디로 보낼까. | Where shall I send the answer? | ¿Adónde mando la respuesta? | Où envoyer la réponse ?
+K 별빛 | starlight | luz de estrella | lumière d'étoile
