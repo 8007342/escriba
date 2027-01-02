@@ -379,10 +379,9 @@ asks | pregunta | demande
 ~ hoo | the call of an owl | el canto del búho | le cri du hibou
 @animals.13
 bird | pájaro | oiseau
-second | segundo | deuxième
-mouse | ratón | souris
+late | tarde, tardío | en retard
 = lombriz, gusano | ver
-!idiom "The early bird catches the worm": who starts early has the best chance. The joke: the first mouse walks into the trap, so the second one gets the cheese. | «The early bird catches the worm»: a quien madruga, Dios le ayuda. La broma: el primer ratón cae en la trampa, y el segundo se lleva el queso. | « The early bird catches the worm » : l'avenir appartient à ceux qui se lèvent tôt. La blague : la première souris tombe dans le piège, la deuxième a le fromage.
+!idiom "The early bird catches the worm": who starts early has the best chance. The joke: whoever sleeps late has breakfast at the table. | «The early bird catches the worm»: a quien madruga, Dios le ayuda. La broma: quien duerme hasta tarde desayuna en la mesa. | « The early bird catches the worm » : l'avenir appartient à ceux qui se lèvent tôt. La blague : celui qui dort tard déjeune à table.
 @animals.14 no
 raining < to rain
 part | parte | partie

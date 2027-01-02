@@ -1811,8 +1811,8 @@ deux | two | dos
 Europe | Europe | Europa
 = Asia | Asia
 @countries.17
-parfois | sometimes | a veces
-voit | can see | ve
+pays | country | país
+autre | other | otro
 couloir | corridor | pasillo
 = narrow | estrecho
 @countries.18
@@ -2187,7 +2187,7 @@ janvier | January | enero
 danse < danser
 rues | streets | calles
 porté < porter
-dix | ten | diez
+équipe | team | equipo
 = dragon | dragón
 @holidays.8
 =c years | años

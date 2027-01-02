@@ -1,0 +1,387 @@
+# Made by tool/scribbles/plenty.lua from ../plenty: change it there.
+@actions.101
+= walked | caminó | a marché
+@actions.102
+= push | empujar | pousser
+@actions.103
+= run | correr | courir
+@actions.104
+= the books | los libros | les livres
+@actions.105
+= stir | remover | remuer
+@actions.106
+= breathe in | inspira | inspire
+@actions.107
+= climbs | sube | monte
+@actions.108
+= digging | cavando | creuse
+@actions.109
+= put on | me puse | mis
+@actions.110
+= dancing | bailando | danses
+@actions.111
+= put down | dejar | poser
+@actions.112
+= to wait | esperar | attendre
+@actions.113
+= say | decir | dit
+@actions.114
+= achoo | achís | atchoum
+@animals.101
+= a frog | una rana | une grenouille
+@animals.102
+= paws, hands | las patas; las manos | les pattes ; les mains
+@art_books.101
+= green | verde | du vert
+@art_books.102
+= the mouth | la boca | la bouche
+@art_books.103
+= Friday | viernes | vendredi
+@art_books.104
+= am read | me leen | on me lit
+@art_books.105
+= plane | avión | avion
+@art_books.106
+= autumn | otoño | automne
+@art_books.107
+= picture | cuadro | tableau
+@art_books.108
+= wrote | escribí | j'ai écrit
+@art_books.109
+= handwriting | letra | écriture
+@art_books.110
+= the thread | el hilo | le fil
+@art_books.111 no
+= the name | el nombre | le nom
+@art_books.112
+= France | Francia | France
+@astronomy.101
+= a sixth | una sexta parte | un sixième
+@astronomy.102
+= Jupiter | Júpiter | Jupiter
+!usage The first sounds of the planets in Japanese, from the sun outwards: children learn them as one word. | Los primeros sonidos de los planetas en japonés, desde el Sol: los niños los aprenden como una palabra. | Les premiers sons des planètes en japonais, à partir du Soleil : les enfants les apprennent comme un seul mot.
+@astronomy.103
+= pulls | tira de | tire
+@astronomy.104
+= light | luz | la lumière
+@astronomy.105
+= stars | estrellas | les étoiles
+@astronomy.106
+= the view | la vista | la vue
+@astronomy.107
+= rust | óxido | de la rouille
+@astronomy.108
+= more than | más de | plus de
+@astronomy.109
+= following | siguiendo | suit
+@astronomy.110
+= iron | hierro | le fer
+@astronomy.111
+= morning | mañana | matin
+@astronomy.112
+= the clouds | las nubes | les nuages
+@biology.101
+= bones | los huesos | les os
+@biology.102
+= colour | color | couleur
+@biology.103
+= yellow | amarillo | le jaune
+@biology.104
+= the earthworm | la lombriz | le ver de terre
+@biology.105
+= the banana | el plátano | la banane
+@biology.106
+= saw | se vio | as vu
+@biology.107
+= a frog | una rana | une grenouille
+@biology.108
+= green | verde | vert
+@biology.109
+= bones | los huesos | les os
+@biology.110
+= the nose | la nariz | le nez
+@biology.111
+= tiny | diminuto | minuscule
+@biology.112
+= the heart | el corazón | le cœur
+@body_health.101
+= walked | caminé | marché
+@body_health.102
+= the chair | la silla | la chaise
+@body_health.103
+= hands | las manos | les mains
+@body_health.104
+= teeth | los dientes | les dents
+@body_health.105
+= medicine | medicina | médicament
+@body_health.106
+= half | la mitad | la moitié
+@body_health.107
+= trousers | los pantalones | pantalon
+@body_health.108
+= height | la estatura | la taille
+@body_health.109 no
+= neck | cuello | cou
+@body_health.110
+= sleep | duerma | dormez
+@business.101
+= reduce | reducir | réduire
+@business.102
+= the bill | la cuenta | l'addition
+@business.103
+= if they wait | si esperan | s'ils attendent
+@business.104
+= arrived | llegué | arrivé
+@business.105
+= do not hit | no golpear | ne pas taper
+@chemistry.101
+= an onion | una cebolla | un oignon
+@chemistry.102
+= the kitchen | la cocina | la cuisine
+@chemistry.103
+= a soap bubble | una pompa de jabón | une bulle de savon
+@chemistry.104
+= a medicine | una medicina | un médicament
+@chemistry.105
+= test tubes | los tubos de ensayo | les tubes à essai
+!pun しけんかん is a test tube, しけん an exam: take away かん, and only the exam is left. | しけんかん es un tubo de ensayo y しけん un examen. | しけんかん est un tube à essai, et しけん un examen.
+~ しけんかん [shikenkan] | a test tube | un tubo de ensayo | un tube à essai
+~ しけん [shiken] | an exam, a test | un examen | un examen
+@chemistry.106
+= salt | la sal | le sel
+@chemistry.107
+= does not rust | no se oxida | ne rouille pas
+@chemistry.108
+= a window | una ventana | une fenêtre
+@clothing.101
+= cold | frío | froid
+@clothing.102
+= kimono | kimono | kimono
+@clothing.103
+= big | grande | grand
+@clothing.104
+= the top | arriba | en haut
+@clothing.105
+= a shirt | una camisa | une chemise
+@clothing.106
+= milk | leche | du lait
+@clothing.107
+= a circle | un círculo | un rond
+@clothing.108
+= hat | gorro | bonnet
+@clothing.109
+= name | nombre | nom
+@clothing.110
+= the kit | el uniforme | le maillot
+@clothing.111
+= clothes | ropa | des vêtements
+!pun きて is "put on" (着て) and "come" (来て): the same sound, other kanji. | きて es «ponte» (着て) y «ven» (来て): suena igual. | きて veut dire « mets » (着て) et « viens » (来て) : le même son.
+~ 着て [kite] | wear, put on | ponerse | mettre, porter
+~ 来て [kite] | come | venir | venir
+@colors_shapes.101
+= round | redondo | rond
+@colors_shapes.102
+= yellow | amarillo | jaune
+@colors_shapes.103
+= colour | color | couleur
+@colors_shapes.104
+= the wall | la pared | le mur
+@colors_shapes.105
+= undecided | dudando | hésite
+@colors_shapes.106
+= blue | azul | bleue
+@colors_shapes.107
+= squares | cuadrados | carrés
+@colors_shapes.108
+= five | cinco | cinq
+@cooking.101
+= the hand | la mano | la main
+@cooking.102
+= France | Francia | France
+@cooking.103
+= one mouthful | un bocado | une bouchée
+@cooking.104
+= rice cakes | mochi | mochis
+@cooking.105
+= boils | hierve | bout
+@countries.101
+= Mexico | México | Mexique
+@countries.102
+= Mexico | México | Mexique
+@countries.103
+= first, the most | el primero | le premier
+@countries.104 no
+= hola | hola | hola
+@countries.105
+= Algeria | Argelia | Algérie
+@crochet_knitting.101
+= a hat | un gorro | un bonnet
+@crochet_knitting.102
+= do not sit | no sentarse | ne pas s'asseoir
+@crochet_knitting.103
+= a hundred | cien | cent
+@crochet_knitting.104
+= a thought | un pensamiento | une pensée
+@crochet_knitting.105
+= first snow | la primera nieve | la première neige
+@crochet_knitting.106
+= the sweater | el suéter | le pull
+@crochet_knitting.107
+= the needles | las agujas | les aiguilles
+@crochet_knitting.108
+= buy | comprar | acheter
+@crochet_knitting.109
+= New Zealand | Nueva Zelanda | la Nouvelle-Zélande
+@feelings.101
+= crying | llorando | pleures
+@feelings.102
+= the window | la ventana | la fenêtre
+@feelings.103
+= name | nombre | nom
+@feelings.104
+= was good | estuvo bien | était bien
+@feelings.105
+= unknown | desconocido | inconnue
+@feelings.106
+= the violin | el violín | du violon
+@feelings.107
+= the same | lo mismo | la même chose
+@feelings.108
+= well | bien | en forme
+@food.101
+= bitter | amarga | amère
+@gardening.101
+= water | agua | de l'eau
+@gardening.102
+= eighty years old | ochenta años | quatre-vingts ans
+@gardening.103
+= three thousand yen | tres mil yenes | trois mille yens
+@gardening.104
+= rain | lluvia | la pluie
+@gardening.105
+= hands | agujas | aiguilles
+@gardening.106
+= the window | la ventana | la fenêtre
+@gardening.107
+= third | tercero | troisième
+@gardening.108
+= summer | verano | l'été
+@gardening.109
+= the flowers | las flores | les fleurs
+@gardening.110
+= the goal | la portería | le but
+@holidays.101
+= bright | luminoso | claire
+@holidays.102
+= seventy | setenta | soixante-dix
+@holidays.103
+= the price tag | la etiqueta | l'étiquette
+@holidays.104
+= will sing | cantamos | chantons
+@holidays.105
+= the stars | las estrellas | les étoiles
+@holidays.106
+= the last | el último | le dernier
+@holidays.107
+= autumn | otoño | l'automne
+@holidays.108
+= urgent | urgente | urgent
+@holidays.109
+= the other side | los rivales | l'adversaire
+@home.101
+= the signal | la señal | le réseau
+@home.102
+= the washing | la ropa | le linge
+@money_shopping.101
+= two | dos | deux
+@money_shopping.102
+= money | dinero | de l'argent
+@money_shopping.103
+= saving money | el ahorro | l'épargne
+@money_shopping.104
+= a desk | un escritorio | un bureau
+@money_shopping.105
+= final | último | dernier
+@music.101
+= a tree | un árbol | un arbre
+@music.102
+= low | grave | grave
+@music.103
+= the bath | el baño | le bain
+@music.104
+= a chord | un acorde | un accord
+!pun 和音 (waon) is a chord, ワオーン (waōn) a dog's howl. | 和音 (waon) es un acorde, y ワオーン (waōn) un aullido. | 和音 (waon) est un accord, ワオーン (waōn) un hurlement.
+~ 和音 [waon] | a chord | un acorde | un accord
+~ ワオーン [waōn] | a howl | un aullido | un hurlement
+@music.105
+= the waves | las olas | les vagues
+@music.106
+= hearts | los corazones | les cœurs
+@nature.101
+= petals | pétalos | pétales
+!usage These are numbers of Fibonacci's series: each is the sum of the two before it. | Son números de la serie de Fibonacci: cada uno es la suma de los dos anteriores. | Ce sont des nombres de la suite de Fibonacci : chacun est la somme des deux précédents.
+@nature.102
+= the sky | el cielo | le ciel
+@nature.103
+= stars | estrellas | étoiles
+@numbers_math.101
+= the foot | el pie | le pied
+@numbers_math.102
+= eight | ocho | huit
+@numbers_math.103
+= pentagons | pentágonos | pentagones
+@numbers_math.104
+= the computer | el ordenador | l'ordinateur
+@numbers_math.105
+= run | corremos | courons
+@numbers_math.106
+= count | contar | compter
+@people_family.101
+= the ceiling | el techo | le plafond
+@people_family.102
+= baseball | béisbol | du base-ball
+!usage 飛車, the "flying chariot", is a piece of shogi, Japanese chess: it moves like a rook. | 飛車, el «carro volador», es una pieza del shogi, el ajedrez japonés: se mueve como la torre. | 飛車, le « char volant », est une pièce du shogi, les échecs japonais : elle se déplace comme la tour.
+@physics.101
+= little brother | mi hermanito | petit frère
+@physics.102
+= floats | flota | flotte
+@physics.103
+= friction | rozamiento | le frottement
+@physics.104
+= the sun | el sol | le soleil
+@physics.105
+= the fridge | la nevera | le frigo
+@physics.106
+= fast | rápido | rapide
+@school_science.101
+= the window | la ventana | la fenêtre
+@sea.101
+= the sea | el mar | la mer
+@sea.102
+= sand | arena | sable
+@sea.103
+= a swimsuit | el bañador | un maillot de bain
+@sea.104
+= does not go | no va | ne va
+@sports.101
+= full | lleno | plein
+@sports.102
+= the marathon | el maratón | le marathon
+@technology.101
+= hurry, panic | las prisas | l'affolement
+@technology.102
+= an insect | un insecto | un insecte
+@technology.103
+= all | todos | toutes
+@time_calendar.101
+= the meeting | la reunión | la réunion
+@weather.101
+= winter | invierno | hiver
+@weather.102
+= the other way | al revés | l'inverse
+@work.101
+= morning | la mañana | le matin
+@work.102
+= what | qué | quoi
+@travel_places.101
+= got lost | nos perdimos | perdus
