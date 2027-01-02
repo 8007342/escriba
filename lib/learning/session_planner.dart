@@ -1,5 +1,7 @@
 import 'dart:math' as math;
 
+import 'package:fsrs/fsrs.dart' as fsrs;
+
 import 'assistance.dart';
 import 'baseline.dart';
 import 'director.dart';
@@ -19,6 +21,7 @@ import 'stats.dart';
 part 'hand_path.dart';
 part 'near_path.dart';
 part 'word_choice.dart';
+part 'word_pace.dart';
 
 /// Why a card is in the queue (practice-session "Never-empty practice
 /// queue").
@@ -414,6 +417,7 @@ class SessionPlanner {
   late final _Hands _hands;
   late final _NearPath _near;
   late final _WordChoice _choice = _WordChoice(this);
+  late final _WordPace _pace = _WordPace(this);
 
   /// More words of [script] to choose from (they arrived later).
   void addWords(String script, Iterable<LearningItem> words) => _choice.add(script, words);
@@ -1000,7 +1004,10 @@ class SessionPlanner {
     // item was only credited, never shown to be known.
     var schedule = card == null || !_isEarly(prior, o) && !helped;
     if (!schedule && !o.legible && (_slips.contains(key) || prior.progress.placed)) schedule = true;
-    var updated = apply(schedule);
+    final unaided = !helped && _retryMisses == 0;
+    if (item.isWord && card?.assistance == Assistance.recall) _pace.wordAnswered(item, isNew: prior.recent.isEmpty, right: o.legible && unaided);
+    final atSight = _pace.atSight(item, prior, card, record, unaided: unaided);
+    var updated = atSight ?? apply(schedule);
     if (!schedule && !o.legible && updated.level.index < prior.level.index) updated = apply(schedule = true);
     if (reader != null && !assisted && !item.isWord) updated = _readAhead(item, o, updated);
     if (written != null && item.isWord && o.legible && o.level == Assistance.recall) {
@@ -1561,7 +1568,7 @@ class SessionPlanner {
             : st.state.isAcquiredOrBetter
             ? st.level
             : st.progress.levelForSession(sessionId);
-        if (level != Assistance.recall) continue;
+        if (level != Assistance.recall || _pace.keepsFor(w, st, now)) continue;
         final score = _choice.reviews(w, n, st);
         if (score <= top) continue;
         final c = _Cand(w, st != null && st.state.isAcquiredOrBetter && st.isDue(now) ? _Kind.review : _Kind.word, level,
@@ -1927,6 +1934,9 @@ class SessionPlanner {
       final firstAcquired = first.where((i) => _knows(i.stateKey)).length;
       final longOk = first.isNotEmpty && firstAcquired / first.length >= config.wordsUnlockAcquiredShare;
       final resting = <_Cand>[];
+      final atOnce = _pace.atOnce(script);
+      _Cand? waiting;
+      var any = false;
       for (final w in reader == null ? words : _choice.ordered(script)) {
         if (w.components.length > 3 && !longOk && !writes && !(reader != null && w.familiarity >= 0.6)) continue;
         if (!seen.add(w.stateKey)) continue;
@@ -1938,20 +1948,29 @@ class SessionPlanner {
           if (_choice.elsewhere(w) > 0) {
             resting.add(c);
           } else if (!_putOff.contains(w.stateKey) && fresh++ < 3) {
-            yield c;
+            if (fresh <= atOnce) {
+              any = true;
+              yield c;
+            } else {
+              waiting ??= c;
+            }
           }
         } else if (state == MasteryState.learning) {
           final c = _Cand(w, _Kind.word, st!.progress.levelForSession(sessionId), CardPurpose.word);
           if (_choice.rests(st) || _choice.elsewhere(w) > 0) {
             resting.add(c);
           } else {
+            any = true;
             yield c;
           }
         } else if (st!.isDue(now)) {
+          any = true;
           yield _Cand(w, _Kind.review, st.level, CardPurpose.review);
         }
       }
       if (fresh == 0) yield* resting;
+      // Nothing else to ask: a new word all the same.
+      if (!any && waiting != null) yield waiting;
     }
     if (fresh < config.shownWordsUnder) yield* _choice.shown(script);
   }
@@ -2400,7 +2419,7 @@ class SessionPlanner {
       return (p * _hitRate).clamp(0.60, 0.99);
     }
     final elo = chanceOf(item).clamp(0.05, 0.95);
-    if (item.isWord) return math.max(elo * _hitRate, 0.62);
+    if (item.isWord) return math.max(st == null ? _pace.chance(item.script, elo * _hitRate) : elo * _hitRate, 0.62);
     if (reader != null) return reader!.chance(_evidence(item));
     if (st != null && st.state == MasteryState.learning) {
       return math.max(elo, 0.80) * _hitRate - 0.1 * math.min(1, st.progress.consecutiveRecallFails);
@@ -2572,6 +2591,7 @@ class SessionPlanner {
     }
     var cands = _candidates();
     var main = cands.where((c) => c.kind != _Kind.extra).toList();
+    _pace.letWait(main);
     // One remaining word used to monopolise the queue. An immediate
     // repeat cannot satisfy its interleaved recall requirement. Fill the
     // gap with a known character, even across language boundaries.

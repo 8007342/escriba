@@ -13,10 +13,11 @@ Today a writer of English who learns Spanish writes á é í ó ú one by one, t
 - Greek and Cyrillic: letters that are the same in Latin are seen once and then written in words; false friends come at most two at a time and without shortcuts.
 - Korean: letters that make a first word come early; a block made of known letters is learned in words, not as a character of its own.
 - Scribbles starts at words by the same measure.
+- Words written right at first sight need one card and then a distant review; the learner's results set how many new ones come.
 
 ## Out of scope
 
-Children keep the guided start. New content. How often a word or a letter must be written before it is known, and when it is due.
+Children keep the guided start. New content. How often a letter must be written before it is known.
 
 ## Capabilities
 

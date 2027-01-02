@@ -22,7 +22,7 @@ import '../../test/scribbles/scribble_app.dart';
 import '../../test/scribbles/scribble_page_test.dart' show Shares;
 
 /// What to do before the picture.
-enum Then { nothing, tap, tapTwice, quiet, flash, spoken, guessed, demo, settings, right, ugly, closer, wrong, riffle }
+enum Then { nothing, tap, tapTwice, quiet, flash, spoken, guessed, demo, settings, right, ugly, closer, wrong, riffle, too }
 
 void main() {
   setUpAll(() async {
@@ -43,6 +43,7 @@ void main() {
     ScribbleTask from = ScribbleTask.word,
     bool left = false,
     Then then = Then.nothing,
+    String fits = '',
   }) async {
     // The system's larger, bold text: --dart-define=TEXT=1.35
     if (const String.fromEnvironment('TEXT') case final big when big.isNotEmpty) {
@@ -59,10 +60,12 @@ void main() {
       refFinder: loader.find,
       speech: voice,
       grader: FakeGrader(
-        legible: !const [Then.wrong, Then.ugly, Then.closer].contains(then),
+        legible: !const [Then.wrong, Then.ugly, Then.closer, Then.too].contains(then),
         even: 0.97,
         highlight: then != Then.ugly ? null : (strokes) => InkHighlight(extra: [[for (final p in strokes.last.points.skip(strokes.last.points.length ~/ 2)) P2(p.x, p.y)]]),
-      )..canBeRead = then == Then.ugly,
+      )..canBeRead = then == Then.ugly
+        ..reads = {if (then == Then.too) fits}
+        ..otherCase = {if (fits == 'Soccer') fits: const [0]},
       profile: calibratedProfile(targets: [track]).copyWith(
         settings: {ScribbleKeys.deck: {'seed': seed}, ScribbleKeys.from: from.name},
       ),
@@ -83,11 +86,17 @@ void main() {
       await tester.tap(find.byKey(const Key('practice-check')));
       await tester.pump();
     }
-    if (then == Then.right || then == Then.ugly || then == Then.wrong || then == Then.riffle) {
+    if (then == Then.right || then == Then.ugly || then == Then.wrong || then == Then.riffle || then == Then.too) {
       await writeInBox(tester, c, at: .3);
       await writeInBox(tester, c, at: .55);
       await check(tester);
       await tester.pump(const Duration(milliseconds: 1500));
+    }
+    if (then == Then.too) {
+      // The voice at the learner's own word.
+      final text = spokenText(c.said!), at = text.indexOf(fits);
+      voice.spokenRange.value = SpokenRange(text, at, at + fits.length);
+      await tester.pump();
     }
     if (then == Then.spoken || then == Then.guessed) {
       final text = spokenText(c.sentence!), words = RegExp(r'\S+').allMatches(text).toList(), w = words[words.length ~/ 2];
@@ -163,6 +172,10 @@ void main() {
   }
   testWidgets('ugly, but readable', (t) => shot(t, 'phone-ugly', phone, track: es, id: 'es.home.5', hints: ScribbleHints.off, then: Then.ugly));
   testWidgets('a second look', (t) => shot(t, 'phone-closer', phone, track: es, id: 'es.home.5', hints: ScribbleHints.off, then: Then.closer));
+  testWidgets('another word that fits', (t) => shot(t, 'landscape-too', ipad, track: en, id: 'en.people_family.4', hints: ScribbleHints.off, then: Then.too, fits: 'sibling'));
+  testWidgets('another word that fits, upright', (t) => shot(t, 'portrait-too', portrait, track: es, id: 'es.cooking.3', hints: ScribbleHints.off, then: Then.too, fits: 'trastes'));
+  testWidgets('another word that fits, its capital missing', (t) => shot(t, 'phone-too-case', phone, track: en, id: 'en.sports.2', hints: ScribbleHints.off, then: Then.too, fits: 'Soccer'));
+  testWidgets('another word that fits, on a phone', (t) => shot(t, 'phone-too', phone, track: en, id: 'en.business.4', hints: ScribbleHints.off, then: Then.too, fits: 'conference'));
   testWidgets('left hand', (t) => shot(t, 'landscape-left-hand', ipad, track: en, id: 'en.gardening.1', left: true, then: Then.right));
   testWidgets('arabic', (t) => shot(t, 'landscape-arabic', ipad, track: ar, id: 'ar.travel_places.15'));
   testWidgets('hebrew', (t) => shot(t, 'phone-hebrew', phone, track: he, id: 'he.clothing.2'));

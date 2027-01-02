@@ -117,6 +117,12 @@ class Variety {
   /// Letters and words still written from memory a week after the last card:
   /// the sum of the chances.
   double lettersKept = 0, wordsKept = 0;
+
+  /// And right after the last card.
+  double get wordsNow => nowBy.last;
+
+  /// The same after each session.
+  final List<double> nowBy = [];
   /// Letters the planner takes for known after each session.
   final List<int> known = [];
   int wordsAcquired = 0;
@@ -157,6 +163,7 @@ Variety practise(
   SelfReport? report,
   Map<String, Nearness> nearness = const {},
   void Function(int session, Card card, LearningItem item)? onCard,
+  bool meanings = false,
 }) {
   final out = Variety();
   final rnd = math.Random(seed);
@@ -296,7 +303,10 @@ Variety practise(
       final memory = c.assistance == Assistance.recall;
       final parts = item.isWord ? item.components : [key];
       final knows = [for (final k in parts) rnd.nextDouble() < able(k, now)];
-      final waits = memory && knows.contains(false);
+      // With [meanings], a word asked by what it means has to come to mind.
+      final had = item.isWord ? words[key] : null;
+      final forgot = meanings && memory && c.facet == CardFacet.meaningToWrite && had != null && had.strength > 0 && rnd.nextDouble() > had.chance(now);
+      final waits = memory && knows.contains(false) || forgot;
       final slips = rnd.nextDouble() < who.slip * (item.isWord ? 1.5 : 1);
       final legible = !slips;
       final each = [for (final _ in parts) true];
@@ -321,8 +331,14 @@ Variety practise(
       if (item.isWord && legible) {
         // The word itself: how it goes and what it means.
         final m = words[key] ??= _Memory();
-        if (m.strength > 0 && rnd.nextDouble() > m.chance(now)) m.strength = 0;
-        alone || m.strength > 0 ? m.recalled(now, who.holds) : (m..strength = who.holds / 2..at = now);
+        // [meanings]: a word nearly the same in a known language stays longer.
+        final holds = who.holds * (meanings && item.familiarity >= 0.6 ? 1 + 3 * item.familiarity : 1);
+        if (meanings) {
+          if (forgot) m.strength = 0;
+        } else if (m.strength > 0 && rnd.nextDouble() > m.chance(now)) {
+          m.strength = 0;
+        }
+        alone || m.strength > 0 ? m.recalled(now, holds) : (m..strength = holds / 2..at = now);
       }
       final ratio = who.speed * (waits ? 1.25 : 1) * math.exp(0.25 * gauss());
       clock.advance(const Duration(seconds: 15));
@@ -344,6 +360,7 @@ Variety practise(
       ));
     }
     out.wordsBy.add(out.words.length);
+    out.nowBy.add(words.values.fold(0, (a, m) => a + (m.strength <= 0 ? 0 : m.chance(clock.t))));
     out.lettersBy.add(out.letters.length);
     out.most.add(inSession.values.fold(0, math.max));
     if (session % sessionsPerDay == sessionsPerDay - 1) {

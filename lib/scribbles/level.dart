@@ -107,7 +107,8 @@ class ScribbleLevel {
   double misfit(ScribbleSentence s) {
     final above = s.level - reading;
     final m = _metOf(s);
-    final strange = m == null ? 0.0 : m.unmet * ScribbleConfig.unmetLetter + (m.written || !_beginner ? 0 : ScribbleConfig.unmetWord);
+    // Who writes the alphabet meets the words of the cards again here.
+    final strange = m == null ? (near.writes && (met?.call(s).written ?? false) ? -ScribbleConfig.fromCards : 0.0) : m.unmet * ScribbleConfig.unmetLetter + (m.written || !_beginner ? 0 : ScribbleConfig.unmetWord);
     if (isAhead(s)) {
       // A word written on the cards is no longer too long.
       final over = m != null && m.written ? 0 : math.max(0, answerLength(s) - _longest(s) - (m?.unmet == 0 ? ScribbleConfig.metLonger : 0));

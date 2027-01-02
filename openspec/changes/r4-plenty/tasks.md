@@ -1,0 +1,11 @@
+- [x] 1.1 The deck remembers gaps and sentences with their time
+- [x] 1.2 Neighbours before repeats
+- [x] 1.3 Simulation of real use, before and after (`test/scribbles/repeat_sim_test.dart`)
+- [x] 2.1 How many sentences each topic needs, and why
+- [x] 2.2 English
+- [x] 2.3 Spanish
+- [x] 2.4 Korean
+- [x] 2.5 Arabic, French, Hebrew, Japanese
+- [x] 2.6 Every fact with a page that bears it out (`docs/research/scribbles/facts.txt`), every known author with dates (`quotations.txt`)
+- [x] 2.7 Strokes and font characters for the new words
+- [ ] 2.8 The model check of the sentences, when the shared model is free

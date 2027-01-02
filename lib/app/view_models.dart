@@ -904,6 +904,19 @@ class AttemptFeedbackView {
     kept: kept,
   );
 
+  AttemptFeedbackView withHints(List<FeedbackNote> notes) => AttemptFeedbackView(
+    legible: legible,
+    hints: notes,
+    paceRatio: paceRatio,
+    paceNote: paceNote,
+    verdictTone: verdictTone,
+    paceTone: paceTone,
+    highlight: highlight,
+    spokenGloss: spokenGloss,
+    untidy: untidy,
+    compare: compare,
+  );
+
   AttemptFeedbackView withSpokenGloss(String? gloss) => AttemptFeedbackView(
     legible: legible,
     hints: hints,

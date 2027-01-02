@@ -23,7 +23,7 @@ FeedbackNote? _sentenceOf(AttemptFeedbackView fb) {
 /// [text] on at most two rules, after [lead] (the praise) when both have room.
 /// The words shrink before they are cut.
 class SentenceOnRules extends StatelessWidget {
-  const SentenceOnRules(this.note, {super.key, this.lead, this.lines = 2});
+  const SentenceOnRules(this.note, {super.key, this.lead, this.right, this.lines = 2});
 
   final int lines;
 
@@ -42,6 +42,9 @@ class SentenceOnRules extends StatelessWidget {
   final FeedbackNote note;
   final TextSpan? lead;
 
+  /// In the place of [lead]: what was right, as small as the words of [note].
+  final FeedbackNote? right;
+
   @override
   Widget build(BuildContext context) {
     final m = RulesScope.of(context);
@@ -50,7 +53,16 @@ class SentenceOnRules extends StatelessWidget {
       builder: (context, c) {
         TextSpan span(double size, {required bool withLead}) => TextSpan(
           children: [
-            if (withLead) ...[lead!, TextSpan(text: '   ', style: HandStyles.body(m))],
+            if (withLead) ...[
+              if (right case final r?)
+                TextSpan(
+                  text: r.text,
+                  style: HandStyles.body(m, color: FeedbackInk.of(r.tone)).copyWith(fontSize: size, height: m.lineSpacing / size),
+                )
+              else
+                lead!,
+              TextSpan(text: '   ', style: HandStyles.body(m)),
+            ],
             TextSpan(
               children: spansOf(note.text),
               style: HandStyles.body(m, color: color).copyWith(
@@ -79,7 +91,7 @@ class SentenceOnRules extends StatelessWidget {
         for (final size in sizes) {
           // The praise goes before the size of the words, as long as they stay
           // easy to read.
-          if (best == null && lead != null && size >= 14) {
+          if (best == null && (lead ?? right) != null && size >= 14) {
             if (span(size, withLead: true) case final s when fits(s)) best = s;
           }
         }
@@ -377,9 +389,12 @@ class ScribbleVerdict extends StatelessWidget {
     final note = r?.note == null ? null : praiseText(m, r!);
     final gloss = [?r?.gloss, ?r?.bestYet].join(' · ');
     if (_sentenceOf(fb) case final say? when !fb.compare && r?.level != RewardLevel.woah) {
+      // What was right besides says more than praise (`r4-open-answers`).
+      final right = fb.hints.where((h) => h.tone == FeedbackTone.good).firstOrNull;
       return SentenceOnRules(
         say,
         key: const Key('scribble-verdict'),
+        right: right,
         lead: !fb.legible
             ? null
             : r?.note != null

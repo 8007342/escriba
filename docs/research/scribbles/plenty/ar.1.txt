@@ -1,0 +1,258 @@
+# Arabic: written for this app, without vowel signs as people write. Facts are checked in ../facts.txt.
+@actions,people_family diary 1 warm baby,shoes
+أختي الصغيرة {تمشي=walks=camina=marche}! [ثلاث=three=tres=trois] خطوات، ثم <تجلس=she sits down=se sienta=elle s'assoit> وتضحك
+G My little sister is walking! Three steps, then she sits down and laughs | ¡Mi hermanita camina! Tres pasos, luego se sienta y se ríe | Ma petite sœur marche ! Trois pas, puis elle s'assoit et rit
+R خذي يدي | Take my hand | Toma mi mano | Prends ma main
+Y ukhtī ṣ-ṣaghīratu tamshī! thalāthu khuṭuwāt, thumma tajlisu wa-taḍḥak
+@actions,sports dialogue 1 funny pool,frog
+هل {تسبح=you swim=nadas=tu nages} جيدا؟ نعم، إذا كان هناك [ماء=water=agua=eau]
+G Do you swim well? Yes, if there is water | ¿Nadas bien? Sí, si hay agua | Tu nages bien ? Oui, s'il y a de l'eau
+R أين نظارتي؟ | Where are my goggles? | ¿Dónde están mis gafas? | Où sont mes lunettes ?
+K جيدا | well | bien | bien
+Y hal tasbaḥu jayyidan? naʿam, idhā kāna hunāka māʾ
+@actions,home sign 2 funny door,sign | على الباب = ʿalā l-bāb
+{ادفع=push=empuje=poussez}، لا تسحب. الباب <متعب=tired=cansado=fatigué> من [المزاح=joking=las bromas=les blagues] كل يوم
+G Push, do not pull. The door is tired of the joking every day | Empuje, no tire. La puerta está cansada de tanta broma cada día | Poussez, ne tirez pas. La porte est fatiguée de ces blagues tous les jours
+R المقبض قديم جدا | The handle is very old | La manija es muy vieja | La poignée est très vieille
+K تسحب | you pull | tira | vous tirez
+Y idfaʿ, lā tasḥab. al-bābu mutʿabun mina l-muzāḥi kulla yawm
+@actions,art_books riddle 2 calm shelf,candle | من أنا؟ = man anā?
+أفتحه كل ليلة ولا أدخله، و{أقلب=I turn=paso=je tourne} صفحاته ولا [أحرك=I move=muevo=je bouge] <قدمي=my foot=mi pie=mon pied>. هو الكتاب!
+G I open it every night and do not go in, I turn its pages and do not move my foot. It is the book! | Lo abro cada noche y no entro en él, paso sus páginas y no muevo el pie. ¡Es el libro! | Je l'ouvre chaque soir sans y entrer, je tourne ses pages sans bouger le pied. C'est le livre !
+R فصل واحد ثم أنام | One chapter, then I sleep | Un capítulo y a dormir | Un chapitre, puis je dors
+K صفحاته | its pages | sus páginas | ses pages
+A book
+Y aftaḥuhu kulla laylatin wa-lā adkhuluh, wa-uqallibu ṣafaḥātihi wa-lā uḥarriku qadamī. huwa l-kitāb!
+@actions,time_calendar saying 3 funny shower,clock
+قال صديقي: أنا في [الطريق=way, road=el camino=la route]! وخلف صوته {أسمع=I hear=oigo=j'entends} ماء <الحمام=the bathroom=el baño=la salle de bains>
+G My friend said: I am on my way! And behind his voice I hear the water of the bathroom | Mi amigo dijo: ¡Voy en camino! Y detrás de su voz oigo el agua del baño | Mon ami a dit : je suis en route ! Et derrière sa voix, j'entends l'eau de la salle de bains
+R سنأكل من دونه | We will eat without him | Comeremos sin él | On mangera sans lui
+K خلف | behind | detrás de | derrière
+Y qāla ṣadīqī: anā fī ṭ-ṭarīq! wa-khalfa ṣawtihi asmaʿu māʾa l-ḥammām
+@actions,feelings haiku 4 poetic tree,bench
+{الانتظار=waiting=la espera=l'attente}: / شجرة تجيده أكثر مني / بلا <ساعة=watch=reloj=montre> ولا [هاتف=telephone=teléfono=téléphone]
+G Waiting: / a tree is better at it than I am, / with no watch and no telephone | La espera: / un árbol la domina más que yo, / sin reloj ni teléfono | L'attente : / un arbre y est meilleur que moi, / sans montre ni téléphone
+R الحافلة لا تأتي | The bus is not coming | El autobús no llega | Le bus n'arrive pas
+Y al-intiẓār: / shajaratun tujīduhu akthara minnī / bi-lā sāʿatin wa-lā hātif
+@actions,music poem 3 excited broom,dance
+{ارقص=dance=baila=danse} مع المكنسة في المطبخ، / وغن [للصحون=to the plates=a los platos=aux assiettes] / فهي لا <تهرب=runs away=huye=s'enfuit>
+G Dance with the broom in the kitchen, / and sing to the plates, / for they do not run away | Baila con la escoba en la cocina, / y canta a los platos, / que ellos no huyen | Danse avec le balai dans la cuisine, / et chante aux assiettes, / elles ne s'enfuient pas
+R الأرض نظيفة الآن | The floor is clean now | El suelo ya está limpio | Le sol est propre maintenant
+K المكنسة | the broom | la escoba | le balai
+Y urquṣ maʿa l-miknasati fī l-maṭbakh, / wa-ghanni li-ṣ-ṣuḥūn / fa-hiya lā tahrub
+@actions,food list 2 funny sandwich,shirt | كيف نأكل الشطيرة؟ = kayfa naʾkulu sh-shaṭīra?
+افتح فمك، {عض=bite=muerde=mords}، <امضغ=chew=mastica=mâche>، ثم ابحث عن الطماطم على [قميصك=your shirt=tu camisa=ta chemise]
+G Open your mouth, bite, chew, then look for the tomato on your shirt | Abre la boca, muerde, mastica, y luego busca el tomate en tu camisa | Ouvre la bouche, mords, mâche, puis cherche la tomate sur ta chemise
+R خذ منديلا معك | Take a napkin with you | Lleva una servilleta | Prends une serviette
+K فمك | your mouth | tu boca | ta bouche
+Y iftaḥ famak, ʿaḍḍ, imḍagh, thumma bḥath ʿani ṭ-ṭamāṭimi ʿalā qamīṣik
+@actions,feelings diary 2 funny mirror,smile
+كل صباح {أبتسم=I smile=sonrío=je souris} للرجل الذي في <المرآة=the mirror=el espejo=le miroir>. هو يرد [دائما=always=siempre=toujours]
+G Every morning I smile at the man in the mirror. He always answers | Cada mañana sonrío al hombre del espejo. Él siempre responde | Chaque matin, je souris à l'homme du miroir. Il répond toujours
+R شعره مضحك اليوم | His hair is funny today | Su pelo está gracioso hoy | Ses cheveux sont drôles aujourd'hui
+K يرد | he answers | responde | il répond
+Y kulla ṣabāḥin abtasimu li-r-rajuli lladhī fī l-mirʾāh. huwa yaruddu dāʾiman
+@actions,school_science sign 1 funny library,whisper
+{اهمس=whisper=susurra=chuchote} في [المكتبة=the library=la biblioteca=la bibliothèque]! الكتب <نائمة=sleeping=dormidos=endormis>
+G Whisper in the library! The books are asleep | ¡Susurra en la biblioteca! Los libros duermen | Chuchote dans la bibliothèque ! Les livres dorment
+R هدوء من فضلكم | Quiet, please | Silencio, por favor | Silence, s'il vous plaît
+Y ihmis fī l-maktaba! al-kutubu nāʾima
+@actions,body_health riddle 3 funny zzz,mouth
+أفتح [فمي=my mouth=mi boca=ma bouche] ولا أتكلم ولا آكل، وصديقي <يفعل=does=hace=fait> مثلي بعد <ثانية=a second=un segundo=une seconde>: أنا {أتثاءب=I am yawning=bostezo=je bâille}!
+G I open my mouth, and I neither speak nor eat, and my friend does the same a second later: I am yawning! | Abro la boca y ni hablo ni como, y mi amigo hace lo mismo un segundo después: ¡bostezo! | J'ouvre la bouche, je ne parle ni ne mange, et mon ami fait comme moi une seconde après : je bâille !
+R حان وقت النوم | It is time to sleep | Es hora de dormir | C'est l'heure de dormir
+Y aftaḥu famī wa-lā atakallamu wa-lā ākul, wa-ṣadīqī yafʿalu mithlī baʿda thāniya: anā atathāʾab!
+@actions,sports proverb 4 funny mountain,sandwich
+نصعد الجبل {خطوة=a step=paso=pas} بعد أخرى، تقول <عمتي=my aunt=mi tía=ma tante>، وعند كل [صخرة=rock=roca=rocher] تفتح كيس الطعام
+G We climb the mountain one step after another, says my aunt, and at every rock she opens the bag of food | Subimos la montaña paso a paso, dice mi tía, y en cada roca abre la bolsa de la comida | On monte la montagne un pas après l'autre, dit ma tante, et à chaque rocher elle ouvre le sac à provisions
+R القمة ليست بعيدة | The top is not far | La cima no está lejos | Le sommet n'est pas loin
+K كيس | bag | bolsa | sac
+Y naṣʿadu l-jabala khuṭwatan baʿda ukhrā, taqūlu ʿammatī, wa-ʿinda kulli ṣakhratin taftaḥu kīsa ṭ-ṭaʿām
+@actions,crochet_knitting tongue_twister 3 funny thread,needle | قلها بسرعة! = qulhā bi-surʿa!
+خاط <خالد=Khalid=Jálid=Khalid> خمسة {خيوط=threads=hilos=fils} في خيمة [خضراء=green=verde=verte]
+G Khalid sewed five threads into a green tent | Jálid cosió cinco hilos en una tienda verde | Khalid a cousu cinq fils dans une tente verte
+R الإبرة في الصندوق | The needle is in the box | La aguja está en la caja | L'aiguille est dans la boîte
+K خيمة | tent | tienda de campaña | tente
+Y khāṭa khālidun khamsata khuyūṭin fī khaymatin khaḍrāʾ
+@art_books,home diary 1 calm house,paint
+{أرسم=I draw=dibujo=je dessine} بيتا. السقف [أحمر=red=rojo=rouge] والباب أخضر، وفي <النافذة=the window=la ventana=la fenêtre> كلبي
+G I draw a house. The roof is red and the door is green, and in the window is my dog | Dibujo una casa. El techo es rojo y la puerta verde, y en la ventana está mi perro | Je dessine une maison. Le toit est rouge et la porte verte, et à la fenêtre il y a mon chien
+R هذه ورقتي | This is my sheet of paper | Esta es mi hoja | C'est ma feuille
+Y arsumu baytan. as-saqfu aḥmaru wa-l-bābu akhḍar, wa-fī n-nāfidhati kalbī
+@art_books,holidays pun 4 funny house,book | بيت بلا باب = baytun bi-lā bāb
+للشاعر ألف بيت ولا يدفع {إيجارا=rent=alquiler=loyer}، وأنا لي [غرفة=a room=una habitación=une chambre] واحدة وأدفع كل <شهر=month=mes=mois>
+G The poet has a thousand lines and pays no rent, and I have one room and pay every month | El poeta tiene mil versos y no paga alquiler, y yo tengo una habitación y pago cada mes | Le poète a mille vers et ne paie pas de loyer, et moi j'ai une chambre et je paie chaque mois
+R صاحب البيت لطيف | The landlord is kind | El casero es amable | Le propriétaire est gentil
+K الشاعر | the poet | el poeta | le poète
+N
+!pun The word بيت means a house, and also a line of a poem. So a poet owns a great many of them. | La palabra بيت significa casa, y también verso de un poema. Por eso un poeta tiene muchísimos. | Le mot بيت veut dire maison, et aussi vers d'un poème. Un poète en possède donc énormément.
+~ بيت [bayt] | house; line of a poem | casa; verso | maison ; vers
+Y li-sh-shāʿiri alfu baytin wa-lā yadfaʿu ījāran, wa-anā lī ghurfatun wāḥidatun wa-adfaʿu kulla shahr
+@art_books,school_science email 3 warm library,book | إلى المكتبة = ilā l-maktaba
+<أعتذر=I apologise=me disculpo=je m'excuse> عن التأخير. قرأت {النهاية=the end=el final=la fin} مرتين، لأنني لم [أرد=I wanted=quise=j'ai voulu] أن أترك أبطالها
+G I apologise for the delay. I read the end twice, because I did not want to leave its heroes | Me disculpo por el retraso. Leí el final dos veces, porque no quería dejar a sus héroes | Je m'excuse du retard. J'ai lu la fin deux fois, parce que je ne voulais pas quitter ses héros
+R الكتاب في حقيبتي | The book is in my bag | El libro está en mi bolso | Le livre est dans mon sac
+K مرتين | twice | dos veces | deux fois
+Y aʿtadhiru ʿani t-taʾkhīr. qaraʾtu n-nihāyata marratayn, li-annanī lam urid an atruka abṭālahā
+@art_books,actions dialogue 2 funny painting,cheese
+أين [الجبن=the cheese=el queso=le fromage] في هذه اللوحة؟ {رسمته=I painted it=lo pinté=je l'ai peint} قبل الغداء، ثم <أكلته=I ate it=me lo comí=je l'ai mangé>
+G Where is the cheese in this picture? I painted it before lunch, then I ate it | ¿Dónde está el queso en este cuadro? Lo pinté antes del almuerzo y luego me lo comí | Où est le fromage dans ce tableau ? Je l'ai peint avant le déjeuner, puis je l'ai mangé
+R الصحن فارغ | The plate is empty | El plato está vacío | L'assiette est vide
+K اللوحة | the picture | el cuadro | le tableau
+Y ayna l-jubnu fī hādhihi l-lawḥa? rasamtuhu qabla l-ghadāʾ, thumma akaltuh
+@art_books,travel_places saying 4 warm book,plane
+{الكتاب=the book=el libro=le livre} طائرة صغيرة: تجلس في [مكانك=your place=tu sitio=ta place] وتصل إلى <بلاد=countries=países=pays> لم ترها
+G A book is a small plane: you sit in your place and arrive in countries you have not seen | El libro es un avión pequeño: te sientas en tu sitio y llegas a países que no has visto | Le livre est un petit avion : assis à ta place, tu arrives dans des pays que tu n'as jamais vus
+R سأقرأ حتى منتصف الليل | I will read until midnight | Leeré hasta la medianoche | Je lirai jusqu'à minuit
+Y al-kitābu ṭāʾiratun ṣaghīra: tajlisu fī makānika wa-taṣilu ilā bilādin lam tarahā
+@art_books,colors_shapes joke 3 funny painting,frame
+سأل الزائر: لماذا هذه اللوحة بيضاء؟ قال الرسام: إنها [بقرة=a cow=una vaca=une vache] تشرب الحليب في {الثلج=the snow=la nieve=la neige}، <وقد=and already=y ya=et déjà> أغمضت عينيها
+G The visitor asked: why is this picture white? The painter said: it is a cow drinking milk in the snow, and she has closed her eyes | El visitante preguntó: ¿por qué este cuadro es blanco? El pintor dijo: es una vaca que bebe leche en la nieve, y ha cerrado los ojos | Le visiteur demanda : pourquoi ce tableau est-il blanc ? Le peintre dit : c'est une vache qui boit du lait dans la neige, et elle a fermé les yeux
+R السعر على الإطار | The price is on the frame | El precio está en el marco | Le prix est sur le cadre
+K الرسام | the painter | el pintor | le peintre
+Y saʾala z-zāʾir: limādhā hādhihi l-lawḥatu bayḍāʾ? qāla r-rassām: innahā baqaratun tashrabu l-ḥalība fī th-thalj, wa-qad aghmaḍat ʿaynayhā
+@art_books,nature haiku 5 poetic leaf,book
+يقرأ {الخريف=autumn=el otoño=l'automne} <الحديقة=the garden=el jardín=le jardin> / ورقة بعد ورقة، / بصوت [خافت=faint, low=bajo=bas]
+G Autumn reads the garden / leaf after leaf, / in a low voice | El otoño lee el jardín / hoja tras hoja, / en voz baja | L'automne lit le jardin / feuille après feuille, / à voix basse
+R الريح باردة اليوم | The wind is cold today | El viento es frío hoy | Le vent est froid aujourd'hui
+Y yaqraʾu l-kharīfu l-ḥadīqa / waraqatan baʿda waraqa, / bi-ṣawtin khāfit
+@astronomy,nature diary 1 calm moon,eyes
+القمر {يمشي=walks=camina=marche} معي في [الطريق=the road=el camino=le chemin]. أقف، <فيقف=so it stops=y se para=alors elle s'arrête>!
+G The moon walks with me on the road. I stop, and it stops! | La luna camina conmigo por el camino. Me paro, ¡y se para! | La lune marche avec moi sur le chemin. Je m'arrête, elle s'arrête !
+R هيا إلى البيت | Let us go home | Vamos a casa | Allons à la maison
+Y al-qamaru yamshī maʿī fī ṭ-ṭarīq. aqifu, fa-yaqif!
+@astronomy,numbers_math fact 2 excited planet,sun
+في مجموعتنا الشمسية ثمانية {كواكب=planets=planetas=planètes}، <أكبرها=the biggest of them=el más grande=la plus grande> المشتري [وأصغرها=and the smallest of them=y el más pequeño=et la plus petite] عطارد
+G In our solar system there are eight planets; the biggest is Jupiter and the smallest is Mercury | En nuestro sistema solar hay ocho planetas; el más grande es Júpiter y el más pequeño, Mercurio | Dans notre système solaire, il y a huit planètes ; la plus grande est Jupiter et la plus petite, Mercure
+R نحن نسكن الثالث | We live on the third | Vivimos en el tercero | Nous habitons la troisième
+C Wikipedia, "Planet"
+Y fī majmūʿatinā sh-shamsiyyati thamāniyatu kawākib, akbaruhā l-mushtarī wa-aṣgharuhā ʿuṭārid
+@astronomy,countries fact 4 excited stars,tent | أسماء في السماء = asmāʾun fī s-samāʾ
+اسم النجم {الدبران=Aldebaran, "the follower"=Aldebarán, «el que sigue»=Aldébaran, « le suiveur »} عربي، لأنه <يدبر=it follows behind=va detrás=il suit>، أي [يتبع=it follows=sigue=il suit] الثريا في السماء
+G The name of the star Aldebaran is Arabic, because it follows the Pleiades in the sky | El nombre de la estrella Aldebarán es árabe, porque sigue a las Pléyades en el cielo | Le nom de l'étoile Aldébaran est arabe, car elle suit les Pléiades dans le ciel
+R يلمع بلون برتقالي | It shines orange | Brilla de color naranja | Elle brille d'une lumière orange
+K الثريا | the Pleiades | las Pléyades | les Pléiades
+C Wikipedia, "Aldebaran"
+Y ismu n-najmi d-dabarāni ʿarabī, li-annahu yadbur, ay yatbaʿu th-thurayyā fī s-samāʾ
+@astronomy,food dialogue 3 funny space,bread
+كيف الطعام في الفضاء؟ {لذيذ=delicious=delicioso=délicieux}، إذا [أمسكته=you caught it=lo atrapas=tu l'attrapes]. هناك، <رغيفي=my loaf=mi pan=mon pain> يمر فوق رأسك
+G How is the food in space? Delicious, if you catch it. There, my bread is passing over your head | ¿Qué tal la comida en el espacio? Deliciosa, si la atrapas. Mira, mi pan pasa sobre tu cabeza | Comment est la nourriture dans l'espace ? Délicieuse, si tu l'attrapes. Tiens, mon pain passe au-dessus de ta tête
+R كل شيء هنا يطير | Everything flies here | Aquí todo vuela | Ici, tout vole
+Y kayfa ṭ-ṭaʿāmu fī l-faḍāʾ? ladhīdhun, idhā amsaktah. hunāka, raghīfī yamurru fawqa raʾsik
+@astronomy,nature riddle 2 calm night,sky
+تظهر في {الليل=the night=la noche=la nuit} بلا <موعد=appointment=cita=rendez-vous>، وتختفي في النهار بلا سرقة. ما هي؟ [النجوم=the stars=las estrellas=les étoiles]!
+G They appear at night without an appointment, and vanish by day without a theft. What are they? The stars! | Aparecen de noche sin cita y desaparecen de día sin robo. ¿Qué son? ¡Las estrellas! | Elles apparaissent la nuit sans rendez-vous et disparaissent le jour sans vol. Qui sont-elles ? Les étoiles !
+R لا تنظر إلى الشمس | Do not look at the sun | No mires al sol | Ne regarde pas le soleil
+K النهار | the day | el día | le jour
+Y taẓharu fī l-layli bi-lā mawʿid, wa-takhtafī fī n-nahāri bi-lā sariqa. mā hiya? an-nujūm!
+@astronomy,time_calendar fact 3 calm moon,calendar
+يبدأ كل {شهر=month=mes=mois} في التقويم الهجري بعد <الغروب=sunset=la puesta de sol=le coucher du soleil>، مع [الهلال=the crescent=la luna creciente=le croissant] الجديد
+G Every month of the Islamic calendar begins after sunset, with the new crescent | Cada mes del calendario islámico empieza tras la puesta de sol, con la nueva luna creciente | Chaque mois du calendrier musulman commence après le coucher du soleil, avec le nouveau croissant
+R انظر نحو الغرب | Look to the west | Mira hacia el oeste | Regarde vers l'ouest
+K التقويم | the calendar | el calendario | le calendrier
+C Wikipedia, "Islamic calendar"
+Y yabdaʾu kullu shahrin fī t-taqwīmi l-hijriyyi baʿda l-ghurūb, maʿa l-hilāli l-jadīd
+@astronomy,money_shopping joke 4 funny moon,hotel
+افتتحوا فندقا على [القمر=the moon=la Luna=la Lune]. الغرف رخيصة و{المنظر=the view=la vista=la vue} رائع، لكن طلب البيتزا يستغرق ثلاثة <أيام=days=días=jours>
+G They opened a hotel on the moon. The rooms are cheap and the view is wonderful, but ordering a pizza takes three days | Abrieron un hotel en la Luna. Las habitaciones son baratas y la vista es magnífica, pero pedir una pizza tarda tres días | On a ouvert un hôtel sur la Lune. Les chambres sont bon marché et la vue superbe, mais une pizza met trois jours à arriver
+R تصل باردة دائما | It always arrives cold | Siempre llega fría | Elle arrive toujours froide
+K رخيصة | cheap | baratas | bon marché
+Y iftataḥū funduqan ʿalā l-qamar. al-ghurafu rakhīṣatun wa-l-manẓaru rāʾiʿ, lākinna ṭalaba l-bītzā yastaghriqu thalāthata ayyām
+@astronomy,feelings haiku 5 poetic night,stars
+انقطعت <الكهرباء=the electricity=la luz=l'électricité>، / فخرج {الحي=the neighbourhood=el barrio=le quartier} كله / ليرى [النجوم=the stars=las estrellas=les étoiles]
+G The power went out, / and the whole neighbourhood came outside / to see the stars | Se fue la luz, / y todo el barrio salió / a ver las estrellas | Panne de courant : / tout le quartier est sorti / voir les étoiles
+R هات الشموع | Bring the candles | Trae las velas | Apporte les bougies
+Y inqaṭaʿati l-kahrabāʾ, / fa-kharaja l-ḥayyu kulluhu / li-yarā n-nujūm
+@astronomy,technology fact 4 excited telescope,stars | آلة زمن = ālatu zaman
+حين تنظر في التلسكوب، ترى {الماضي=the past=el pasado=le passé}: ضوء بعض [المجرات=the galaxies=las galaxias=les galaxies] انطلق قبل ملايين <السنين=the years=años=d'années>
+G When you look through a telescope you see the past: the light of some galaxies set off millions of years ago | Cuando miras por el telescopio ves el pasado: la luz de algunas galaxias salió hace millones de años | Quand tu regardes dans un télescope, tu vois le passé : la lumière de certaines galaxies est partie il y a des millions d'années
+R نظف العدسة أولا | Clean the lens first | Limpia primero la lente | Nettoie d'abord la lentille
+K ضوء | light | luz | lumière
+C Wikipedia, "Andromeda Galaxy"
+Y ḥīna tanẓuru fī t-tiliskūb, tarā l-māḍī: ḍawʾu baʿḍi l-majarrāti nṭalaqa qabla malāyīni s-sinīn
+@astronomy,school_science email 4 warm planet,poster | إلى بلوتو = ilā blūtū
+عزيزي بلوتو، قالوا إنك لم تعد {كوكبا=a planet=un planeta=une planète} كبيرا. أنت ما زلت على [جدار=wall=pared=mur] صفنا، <ونسلم=and we greet=y saludamos=et nous saluons> عليك كل صباح
+G Dear Pluto, they said that you are no longer a full planet. You are still on the wall of our classroom, and we greet you every morning | Querido Plutón: dicen que ya no eres un planeta grande. Sigues en la pared de nuestra clase y te saludamos cada mañana | Cher Pluton, on dit que tu n'es plus une grande planète. Tu es toujours au mur de notre classe, et nous te saluons chaque matin
+R الصف الرابع | Class four | La clase de cuarto | La classe de quatrième année
+K عزيزي | my dear | querido | cher
+Y ʿazīzī blūtū, qālū innaka lam taʿud kawkaban kabīran. anta mā zilta ʿalā jidāri ṣaffinā, wa-nusallimu ʿalayka kulla ṣabāḥ
+@biology,animals fact 1 excited chick,egg
+{الكتكوت=the chick=el pollito=le poussin} يكسر [البيضة=the egg=el huevo=l'œuf] من <الداخل=the inside=dentro=l'intérieur>، ثم يقول: صوصو!
+G The chick breaks the egg from the inside, then says: cheep cheep! | El pollito rompe el huevo desde dentro y luego dice: ¡pío, pío! | Le poussin casse l'œuf de l'intérieur, puis il dit : piou piou !
+R هو أصفر وناعم | It is yellow and soft | Es amarillo y suave | Il est jaune et doux
+K يكسر | breaks | rompe | casse
+C Wikipedia, "Egg tooth"
+Y al-katkūtu yaksiru l-bayḍata mina d-dākhil, thumma yaqūl: ṣūṣū!
+@biology,body_health riddle 3 calm body,hand
+نحن أكثر من مئتين، <نسكن=we live=vivimos=nous habitons> تحت [جلدك=your skin=tu piel=ta peau]، <نحملك=we carry you=te llevamos=nous te portons> طوال النهار ولا نشتكي. نحن {عظامك=your bones=tus huesos=tes os}!
+G There are more than two hundred of us under your skin; we carry you all day long and do not complain. We are your bones! | Somos más de doscientos bajo tu piel, te llevamos todo el día y no nos quejamos. ¡Somos tus huesos! | Nous sommes plus de deux cents sous ta peau, nous te portons toute la journée sans nous plaindre. Nous sommes tes os !
+R الحليب يفيدنا | Milk does us good | La leche nos viene bien | Le lait nous fait du bien
+K مئتين | two hundred | doscientos | deux cents
+C Wikipedia, "Human skeleton"
+Y naḥnu aktharu min miʾatayn, naskunu taḥta jildik, naḥmiluka ṭawāla n-nahāri wa-lā nashtakī. naḥnu ʿiẓāmuk!
+@biology,sea riddle 2 funny pond,leaf
+كان لي <ذيل=tail=cola=queue> وأنا [صغيرة=small=pequeña=petite]، والآن لي أربع أرجل وأقول: نق نق! أنا {الضفدعة=the frog=la rana=la grenouille}
+G I had a tail when I was small, and now I have four legs and say: croak croak! I am the frog | De pequeña tenía cola, y ahora tengo cuatro patas y digo: ¡cruá, cruá! Soy la rana | Petite, j'avais une queue, et maintenant j'ai quatre pattes et je dis : coâ coâ ! Je suis la grenouille
+R البركة بيتي | The pond is my home | El estanque es mi casa | La mare est ma maison
+K أرجل | legs | patas | pattes
+C Wikipedia, "Tadpole"
+A frog
+Y kāna lī dhaylun wa-anā ṣaghīra, wa-l-āna lī arbaʿu arjulin wa-aqūl: naqq naqq! anā ḍ-ḍifdaʿa
+@biology,food fact 4 funny banana,strawberry
+<في=in=en=en> علم النبات، الموزة [ثمرة=a fruit=un fruto=un fruit] لبية، أما {الفراولة=the strawberry=la fresa=la fraise} فلا. لم يسألنا أحد!
+G In botany the banana is one of the berries, but the strawberry is not. Nobody asked us! | En botánica, el plátano es una baya, pero la fresa no lo es. ¡Nadie nos preguntó! | En botanique, la banane est une baie, mais la fraise n'en est pas une. Personne ne nous a demandé !
+R هي حمراء ولذيذة | It is red and delicious | Es roja y deliciosa | Elle est rouge et délicieuse
+K لبية | fleshy (a berry) | carnosa (una baya) | charnue (une baie)
+C Wikipedia, "Berry (botany)"
+Y fī ʿilmi n-nabāt, al-mawzatu thamaratun lubbiyya, ammā l-farāwlatu fa-lā. lam yasʾalnā aḥad!
+@biology,people_family pun 5 funny uncle,mirror | خالان = khālān
+لأمي {أخ=a brother=un hermano=un frère} واحد، لكن لي [خالين=two of them: uncles, moles=dos: tíos, lunares=deux : oncles, grains de beauté]: واحد في الأردن، وواحد على <خدي=my cheek=mi mejilla=ma joue>
+G My mother has one brother, but I have two: one in Jordan and one on my cheek | Mi madre tiene un hermano, pero yo tengo dos: uno en Jordania y otro en la mejilla | Ma mère a un frère, mais moi j'en ai deux : un en Jordanie et un sur la joue
+R الأول يتصل كل جمعة | The first one calls every Friday | El primero llama cada viernes | Le premier appelle chaque vendredi
+N
+!pun The word خال means my mother's brother, and also a mole on the skin. | La palabra خال significa el hermano de la madre, y también un lunar en la piel. | Le mot خال veut dire le frère de la mère, et aussi un grain de beauté.
+~ خال [khāl] | mother's brother; mole | tío materno; lunar | oncle maternel ; grain de beauté
+Y li-ummī akhun wāḥid, lākin lī khālayn: wāḥidun fī l-urdunn, wa-wāḥidun ʿalā khaddī
+@biology,school_science diary 3 funny microscope,sandwich
+وضعنا شعرة من رأسي تحت {المجهر=the microscope=el microscopio=le microscope}، فبدت مثل [حبل=rope=cuerda=corde] غليظ. أما <شطيرة=sandwich=bocadillo=sandwich> سمير فلن أصف لكم ما رأينا
+G We put a hair of my head under the microscope, and it looked like a thick rope. As for Samir's sandwich, I will not describe to you what we saw | Pusimos un pelo mío bajo el microscopio y parecía una cuerda gruesa. En cuanto al bocadillo de Samir, no os contaré lo que vimos | On a mis un de mes cheveux sous le microscope : on aurait dit une grosse corde. Quant au sandwich de Samir, je ne vous dirai pas ce qu'on a vu
+R العدسة صغيرة جدا | The lens is very small | La lente es muy pequeña | La lentille est toute petite
+K شعرة | a hair | un pelo | un cheveu
+Y waḍaʿnā shaʿratan min raʾsī taḥta l-mijhar, fa-badat mithla ḥablin ghalīẓ. ammā shaṭīratu samīrin fa-lan aṣifa lakum mā raʾaynā
+@biology,nature fact 3 calm tree,leaf
+تعطينا {الأشجار=the trees=los árboles=les arbres} الأكسجين ونعطيها نحن [ثاني=second; here: di-=segundo; aquí: di-=deuxième ; ici : di-] أكسيد الكربون. لم يرسل أحد <فاتورة=bill=factura=facture> حتى الآن
+G The trees give us oxygen and we give them carbon dioxide. Nobody has sent a bill so far | Los árboles nos dan oxígeno y nosotros les damos dióxido de carbono. Nadie ha enviado factura todavía | Les arbres nous donnent de l'oxygène et nous leur donnons du dioxyde de carbone. Personne n'a encore envoyé de facture
+R الغابة هادئة | The forest is quiet | El bosque está tranquilo | La forêt est calme
+K الأكسجين | the oxygen | el oxígeno | l'oxygène
+C Wikipedia, "Photosynthesis"
+Y tuʿṭīnā l-ashjāru l-uksijīna wa-nuʿṭīhā naḥnu thāniya uksīdi l-karbūn. lam yursil aḥadun fātūratan ḥattā l-ān
+@biology,feelings haiku 4 warm heart,night
+سرير هادئ، / {قلبي=my heart=mi corazón=mon cœur} يعد وحده / ولا [يخبرني=tells me=me dice=me dit] كم <بلغ=it reached=ha llegado=il a atteint>
+G A quiet bed; / my heart counts on its own / and does not tell me how far it got | Cama en silencio; / mi corazón cuenta solo / y no me dice por cuánto va | Un lit silencieux ; / mon cœur compte tout seul / et ne me dit pas où il en est
+R نم الآن يا صغيري | Sleep now, my little one | Duerme ya, pequeño | Dors maintenant, mon petit
+K يعد | counts | cuenta | compte
+Y sarīrun hādiʾ, / qalbī yaʿuddu waḥdahu / wa-lā yukhbirunī kam balagh
+@biology,animals dialogue 2 funny spider,shoes
+كم {حذاء=shoe=zapato=chaussure} تريد يا [عنكبوت=spider=araña=araignée]؟ ثمانية، وأرجو <السرعة=speed=rapidez=rapidité>، المطر قادم
+G How many shoes do you want, spider? Eight, and quickly please, the rain is coming | ¿Cuántos zapatos quieres, araña? Ocho, y rápido, por favor, que viene la lluvia | Combien de chaussures veux-tu, araignée ? Huit, et vite s'il te plaît, la pluie arrive
+R هذا المتجر صغير | This shop is small | Esta tienda es pequeña | Cette boutique est petite
+Y kam ḥidhāʾan turīdu yā ʿankabūt? thamāniya, wa-arjū s-surʿa, al-maṭaru qādim
+@biology,people_family saying 4 warm baby,mirror
+أخذت {أنفي=my nose=mi nariz=mon nez} من أبي، وعيني من [أمي=my mother=mi madre=ma mère]، <وعنادي=and my stubbornness=y mi terquedad=et mon entêtement> من جدي، وما زال عنده الكثير منه
+G I got my nose from my father, my eyes from my mother and my stubbornness from my grandfather, and he still has plenty of it | Saqué la nariz de mi padre, los ojos de mi madre y la terquedad de mi abuelo, y a él todavía le queda mucha | J'ai pris mon nez à mon père, mes yeux à ma mère et mon entêtement à mon grand-père, et il lui en reste beaucoup
+R نحن نتشابه كثيرا | We look a lot alike | Nos parecemos mucho | On se ressemble beaucoup
+Y akhadhtu anfī min abī, wa-ʿaynayya min ummī, wa-ʿinādī min jaddī, wa-mā zāla ʿindahu l-kathīru minh
+@biology,gardening fact 2 calm plant,sun
+يحتاج النبات إلى {الماء=the water=el agua=l'eau} والهواء [والضوء=and the light=y la luz=et la lumière]، ولا يحتاج إلى <حذاء=a shoe=un zapato=une chaussure>
+G A plant needs water, air and light, and does not need a shoe | La planta necesita agua, aire y luz, y no necesita zapatos | La plante a besoin d'eau, d'air et de lumière, et n'a pas besoin de chaussures
+R زهرتي اسمها ياسمين | My flower is called Yasmin | Mi flor se llama Yasmín | Ma fleur s'appelle Yasmine
+K النبات | the plant | la planta | la plante
+C Wikipedia, "Photosynthesis"
+Y yaḥtāju n-nabātu ilā l-māʾi wa-l-hawāʾi wa-ḍ-ḍawʾ, wa-lā yaḥtāju ilā ḥidhāʾ
+@biology,colors_shapes fact 4 poetic tree,leaf
+في الخريف يغادر اللون {الأخضر=the green=el verde=le vert} أوراق الشجر. أما [الأصفر=the yellow=el amarillo=le jaune] فكان <مختبئا=hidden=escondido=caché> تحته طوال الصيف
+G In autumn the green leaves the leaves of the trees. As for the yellow, it was hidden under it all summer | En otoño el verde abandona las hojas de los árboles. El amarillo estaba escondido debajo todo el verano | En automne, le vert quitte les feuilles des arbres. Le jaune, lui, était caché dessous tout l'été
+R الأرض مثل السجادة | The ground is like a carpet | El suelo es como una alfombra | Le sol est comme un tapis
+K يغادر | leaves, goes away | abandona | quitte
+C Wikipedia, "Autumn leaf color"
+Y fī l-kharīfi yughādiru l-lawnu l-akhḍaru awrāqa sh-shajar. ammā l-aṣfaru fa-kāna mukhtabiʾan taḥtahu ṭawāla ṣ-ṣayf

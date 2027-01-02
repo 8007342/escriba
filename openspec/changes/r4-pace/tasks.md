@@ -10,3 +10,5 @@
 - [x] 8 Progress of today goes on, no flood of reviews
 - [x] 9 After; tests hold the gains
 - [x] 10 Whole suite and analyze
+- [x] 11 Second round: learned at first sight, new words by results, reviews a third (D12 to D15)
+- [x] 12 Simulator: words known in part, words forgotten, 60 sessions; the trade
