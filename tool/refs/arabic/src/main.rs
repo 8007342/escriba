@@ -305,13 +305,24 @@ fn main() {
     for i in list(&read("assets/content/arab.json")["items"]) { words.extend(list(&i["examples"]).iter().map(|e| e["text"].clone())); }
     // And every word a scribble asks for, with those beside its gap: a word is
     // also asked for together with them, and put together from these files.
-    for x in list(&read("assets/scribbles/ar.json")["sentences"]).iter().chain(list(&read("assets/scribbles/ar.json")).iter()) {         let (Some(text), Some(answer)) = (x[2].as_str(), x[3].as_str()) else { continue };
+    for x in list(&read("assets/scribbles/ar.json")["sentences"]) {
+      let (Some(text), Some(first)) = (x[2].as_str(), x[3].as_str()) else { continue };
+      // The first missing word, then the others the same sentence can ask for.
+      let mut asked = vec![(text.to_string(), first.to_string())];
+      let full = text.replacen("{}", first, 1);
+      for g in list(&x[17]) {
+        let (Some(answer), nth) = (g[2].as_str(), g[3].as_u64().unwrap_or(0) as usize) else { continue };
+        let Some((at, _)) = full.match_indices(answer).nth(nth) else { continue };
+        asked.push((format!("{}{{}}{}", &full[..at], &full[at + answer.len()..]), answer.to_string()));
+      }
+      for (text, answer) in &asked {
         words.extend(answer.split(' ').filter(|t| t.chars().count() > 1).map(Value::from));
         let Some((before, after)) = text.split_once("{}") else { continue };
         let plain = |w: &&str| w.chars().count() > 1 && w.chars().all(|c| ('\u{621}'..='\u{652}').contains(&c));
         let end = |c: char| " .,!?:;…»”」)،؟؛".contains(c);
         words.extend(before.strip_suffix(' ').and_then(|b| b.rsplit(' ').next()).filter(plain).map(Value::from));
         words.extend(after.strip_prefix(' ').and_then(|a| a.split(end).next()).filter(plain).map(Value::from));
+      }
     }
     let mut words: Vec<String> = words.iter().filter_map(|w| w.as_str()).filter(|w| !w.contains(' ')).map(String::from).collect();
     words.sort(); words.dedup();
