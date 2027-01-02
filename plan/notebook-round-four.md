@@ -132,6 +132,9 @@ sometimes, even when the guide is traced with great care.
 72. The same axolotl in the quick settings shows speed, auto-advance, box size
     and so on.
 
+    Every one-word prompt gets its list of alternates. The owner would like a
+    model on the learner's device too, even in the browser: researched as a
+    second opinion behind the lists, never needed, never sending anything.
 73. Reuse every Scribble: the former letter ones ask for whole words, and a
     sentence may ask for a different word another time. One sentence, several
     possible gaps; the same sentence comes back only after others and some days.
