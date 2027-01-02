@@ -50,7 +50,7 @@
         "meaning": {
           "en": "one (thing)",
           "fr": "un (objet)",
-          "es": "uno (cosa)"
+          "es": "uno (una cosa)"
         }
       },
       "hanzi_link": {
@@ -833,7 +833,7 @@
         "romaji": "onna no ko",
         "meaning": {
           "en": "girl",
-          "fr": "fille",
+          "fr": "fille (enfant)",
           "es": "niña"
         }
       },
@@ -1197,7 +1197,7 @@
         "romaji": "tegami",
         "meaning": {
           "en": "letter (mail)",
-          "fr": "lettre",
+          "fr": "lettre (courrier)",
           "es": "carta"
         }
       },
@@ -1385,7 +1385,7 @@
       "meaning": {
         "en": "life, birth",
         "fr": "vie, naissance",
-        "es": "vida, nacer"
+        "es": "vida, nacimiento"
       },
       "example": {
         "kanji": "先生",
@@ -1665,7 +1665,7 @@
         ]
       },
       "meaning": {
-        "en": "go out, exit",
+        "en": "to go out",
         "fr": "sortir",
         "es": "salir"
       },
@@ -1930,7 +1930,7 @@
         ]
       },
       "meaning": {
-        "en": "see",
+        "en": "to see",
         "fr": "voir",
         "es": "ver"
       },
@@ -1973,7 +1973,7 @@
         ]
       },
       "meaning": {
-        "en": "come",
+        "en": "to come",
         "fr": "venir",
         "es": "venir"
       },
@@ -2017,8 +2017,8 @@
       },
       "meaning": {
         "en": "car, vehicle",
-        "fr": "voiture",
-        "es": "coche"
+        "fr": "voiture, véhicule",
+        "es": "coche, vehículo"
       },
       "example": {
         "kanji": "電車",
@@ -2192,7 +2192,7 @@
         ]
       },
       "meaning": {
-        "en": "study",
+        "en": "to study",
         "fr": "étudier",
         "es": "estudiar"
       },
@@ -2282,7 +2282,7 @@
         ]
       },
       "meaning": {
-        "en": "eat",
+        "en": "to eat",
         "fr": "manger",
         "es": "comer"
       },

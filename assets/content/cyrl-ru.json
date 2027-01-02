@@ -276,7 +276,7 @@
           "meanings": {
             "en": "room",
             "es": "habitación",
-            "fr": "pièce"
+            "fr": "pièce (de la maison)"
           },
           "position": "medial",
           "text": "комната",
@@ -1301,7 +1301,7 @@
           "meanings": {
             "en": "ice",
             "es": "hielo",
-            "fr": "glace"
+            "fr": "glace (eau gelée)"
           },
           "position": "initial",
           "text": "лёд",
@@ -1374,7 +1374,7 @@
           "meanings": {
             "en": "ice",
             "es": "hielo",
-            "fr": "glace"
+            "fr": "glace (eau gelée)"
           },
           "position": "final",
           "text": "лёд",
@@ -1922,7 +1922,7 @@
           "meanings": {
             "en": "ice",
             "es": "hielo",
-            "fr": "glace"
+            "fr": "glace (eau gelée)"
           },
           "position": "medial",
           "text": "лёд",
@@ -2005,7 +2005,7 @@
           "meanings": {
             "en": "office",
             "es": "oficina",
-            "fr": "bureau"
+            "fr": "bureau (lieu de travail)"
           },
           "position": "medial",
           "text": "офис",
@@ -2401,7 +2401,7 @@
           "meanings": {
             "en": "daughter",
             "es": "hija",
-            "fr": "fille"
+            "fr": "fille (de ses parents)"
           },
           "position": "medial",
           "text": "дочь",
@@ -2576,7 +2576,7 @@
           "meanings": {
             "en": "daughter",
             "es": "hija",
-            "fr": "fille"
+            "fr": "fille (de ses parents)"
           },
           "position": "final",
           "text": "дочь",

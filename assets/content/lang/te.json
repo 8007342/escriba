@@ -625,8 +625,8 @@
           "text": "ఆకు",
           "meanings": {
             "en": "leaf",
-            "es": "hoja",
-            "fr": "feuille"
+            "es": "hoja (de planta)",
+            "fr": "feuille (de plante)"
           },
           "translit": "āku"
         }
@@ -668,7 +668,7 @@
           "meanings": {
             "en": "map",
             "es": "mapa",
-            "fr": "carte"
+            "fr": "carte (géographique)"
           },
           "translit": "paṭaṁ"
         }
@@ -710,7 +710,7 @@
           "meanings": {
             "en": "room",
             "es": "habitación",
-            "fr": "pièce"
+            "fr": "pièce (de la maison)"
           },
           "translit": "gadi"
         }
@@ -1054,7 +1054,7 @@
           "text": "ఉదయం",
           "meanings": {
             "en": "morning",
-            "es": "mañana (madrugada)",
+            "es": "mañana (parte del día)",
             "fr": "matin"
           },
           "translit": "udayaṁ"
@@ -1291,7 +1291,7 @@
           "text": "రేపు",
           "meanings": {
             "en": "tomorrow",
-            "es": "mañana",
+            "es": "mañana (día siguiente)",
             "fr": "demain"
           },
           "translit": "rēpu"
@@ -2070,7 +2070,7 @@
           "meanings": {
             "en": "story",
             "es": "cuento",
-            "fr": "histoire"
+            "fr": "histoire (récit)"
           },
           "translit": "katha"
         }
@@ -2220,9 +2220,9 @@
         {
           "text": "ఋషి",
           "meanings": {
-            "en": "sage",
+            "en": "sage (wise man)",
             "es": "sabio",
-            "fr": "sage"
+            "fr": "sage (homme sage)"
           },
           "translit": "ṛṣi"
         }
@@ -3494,7 +3494,7 @@
       "meaning": {
         "en": "story",
         "es": "cuento",
-        "fr": "histoire"
+        "fr": "histoire (récit)"
       },
       "translit": "katha"
     },
@@ -3528,9 +3528,9 @@
     {
       "text": "ఋషి",
       "meaning": {
-        "en": "sage",
+        "en": "sage (wise man)",
         "es": "sabio",
-        "fr": "sage"
+        "fr": "sage (homme sage)"
       },
       "translit": "ṛṣi"
     },

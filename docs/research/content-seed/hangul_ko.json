@@ -339,7 +339,7 @@
         "rr": "jido",
         "meaning": {
           "en": "map",
-          "fr": "carte",
+          "fr": "carte (géographique)",
           "es": "mapa"
         }
       },
@@ -598,7 +598,7 @@
         "rr": "ttal",
         "meaning": {
           "en": "daughter",
-          "fr": "fille",
+          "fr": "fille (de ses parents)",
           "es": "hija"
         }
       },
@@ -990,8 +990,8 @@
         "ko": "유리",
         "rr": "yuri",
         "meaning": {
-          "en": "glass",
-          "fr": "verre",
+          "en": "glass (material)",
+          "fr": "verre (matière)",
           "es": "vidrio"
         }
       },
@@ -1237,7 +1237,7 @@
         "meaning": {
           "en": "snack, biscuit",
           "fr": "biscuit, gâteau sec",
-          "es": "galleta, aperitivo"
+          "es": "galleta, golosina"
         }
       },
       "confusable_with": ["ㅝ"],
@@ -1906,7 +1906,7 @@
         "rr": "jido",
         "meaning": {
           "en": "map",
-          "fr": "carte",
+          "fr": "carte (géographique)",
           "es": "mapa"
         }
       },

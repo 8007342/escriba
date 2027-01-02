@@ -118,7 +118,7 @@
         "meaning": {
           "en": "station",
           "fr": "gare",
-          "es": "estación"
+          "es": "estación (de tren)"
         }
       },
       "confusable_with": []
@@ -484,7 +484,7 @@
         "position": "start",
         "meaning": {
           "en": "map",
-          "fr": "carte",
+          "fr": "carte (géographique)",
           "es": "mapa"
         }
       },
@@ -1189,7 +1189,7 @@
         "position": "start",
         "meaning": {
           "en": "history",
-          "fr": "histoire",
+          "fr": "histoire (le passé)",
           "es": "historia"
         }
       },
@@ -1361,9 +1361,9 @@
         "kanji": "銀行",
         "position": "start",
         "meaning": {
-          "en": "bank",
+          "en": "bank (money)",
           "fr": "banque",
-          "es": "banco"
+          "es": "banco (de dinero)"
         }
       },
       "confusable_with": []
@@ -1839,8 +1839,8 @@
         "kanji": "勉強",
         "position": "start",
         "meaning": {
-          "en": "study",
-          "fr": "étude",
+          "en": "study, studying",
+          "fr": "études",
           "es": "estudio"
         }
       },
@@ -2437,7 +2437,7 @@
         "position": "start",
         "meaning": {
           "en": "table, chart",
-          "fr": "tableau",
+          "fr": "tableau (de données)",
           "es": "tabla"
         },
         "verify": true

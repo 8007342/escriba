@@ -273,7 +273,7 @@
         "es": {
           "word": "helado",
           "meaning_en": "ice cream",
-          "meaning_fr": "glace",
+          "meaning_fr": "glace (dessert)",
           "position": "start"
         }
       },
@@ -365,7 +365,7 @@
           "word": "kite",
           "meaning_en": "kite",
           "meaning_fr": "cerf-volant",
-          "meaning_es": "cometa",
+          "meaning_es": "cometa (juguete)",
           "position": "start"
         },
         "fr": {

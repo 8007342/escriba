@@ -376,7 +376,7 @@
         "pinyin": "sānyuè",
         "meaning": {
           "en": "March",
-          "fr": "mars",
+          "fr": "mars (mois)",
           "es": "marzo"
         }
       },
@@ -871,7 +871,7 @@
         "pinyin": "nǚ'ér",
         "meaning": {
           "en": "daughter",
-          "fr": "fille (enfant)",
+          "fr": "fille (de ses parents)",
           "es": "hija"
         }
       },
@@ -1534,7 +1534,7 @@
         "meaning": {
           "en": "daytime",
           "fr": "journée",
-          "es": "de día"
+          "es": "día (horas de luz)"
         }
       },
       "stroke_sequence": ["P", "S", "HZ", "H", "H"],
@@ -2300,7 +2300,7 @@
         "meaning": {
           "en": "tomorrow",
           "fr": "demain",
-          "es": "mañana"
+          "es": "mañana (día siguiente)"
         }
       },
       "stroke_sequence": ["S", "HZ", "H", "H", "SP", "HZG", "H", "H"],

@@ -200,7 +200,7 @@
         {
           "meanings": {
             "en": "tomorrow",
-            "es": "mañana",
+            "es": "mañana (día siguiente)",
             "fr": "demain"
           },
           "position": "final",
@@ -480,7 +480,7 @@
         {
           "meanings": {
             "en": "tomorrow",
-            "es": "mañana",
+            "es": "mañana (día siguiente)",
             "fr": "demain"
           },
           "position": "initial",
@@ -607,7 +607,7 @@
           "meanings": {
             "en": "daughter",
             "es": "hija",
-            "fr": "fille (enfant)"
+            "fr": "fille (de ses parents)"
           },
           "position": "initial",
           "script": "Hans",
@@ -618,7 +618,7 @@
           "meanings": {
             "en": "daughter",
             "es": "hija",
-            "fr": "fille (enfant)"
+            "fr": "fille (de ses parents)"
           },
           "position": "initial",
           "script": "Hant",
@@ -1390,7 +1390,7 @@
           "meanings": {
             "en": "Mars",
             "es": "Marte",
-            "fr": "Mars"
+            "fr": "Mars (planète)"
           },
           "position": "initial",
           "text": "火星",
@@ -2048,7 +2048,7 @@
         {
           "meanings": {
             "en": "morning",
-            "es": "mañana (madrugada)",
+            "es": "mañana (parte del día)",
             "fr": "matin"
           },
           "position": "final",
@@ -2698,7 +2698,7 @@
           "meanings": {
             "en": "letter (of the alphabet)",
             "es": "letra",
-            "fr": "lettre"
+            "fr": "lettre (de l'alphabet)"
           },
           "position": "initial",
           "text": "字母",
@@ -2832,7 +2832,7 @@
           "meanings": {
             "en": "March",
             "es": "marzo",
-            "fr": "mars"
+            "fr": "mars (mois)"
           },
           "position": "initial",
           "text": "三月",
@@ -3132,7 +3132,7 @@
           "meanings": {
             "en": "daughter",
             "es": "hija",
-            "fr": "fille"
+            "fr": "fille (de ses parents)"
           },
           "position": "final",
           "text": "女儿",
@@ -3256,8 +3256,8 @@
         {
           "meanings": {
             "en": "soil",
-            "es": "tierra",
-            "fr": "terre"
+            "es": "tierra (suelo)",
+            "fr": "terre (sol)"
           },
           "position": "initial",
           "text": "土",
@@ -3672,7 +3672,7 @@
         {
           "meanings": {
             "en": "daytime",
-            "es": "de día",
+            "es": "día (horas de luz)",
             "fr": "journée"
           },
           "position": "initial",
@@ -4581,7 +4581,7 @@
         {
           "meanings": {
             "en": "comet",
-            "es": "cometa",
+            "es": "cometa (astronomía)",
             "fr": "comète"
           },
           "position": "final",

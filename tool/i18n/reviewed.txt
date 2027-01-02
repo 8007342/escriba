@@ -1,0 +1,2 @@
+# Pairs a judge accused and a person found right. Not asked about again.
+# language | word | language | translation | why it stays

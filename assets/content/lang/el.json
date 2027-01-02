@@ -859,7 +859,7 @@
           "meanings": {
             "en": "daughter",
             "es": "hija",
-            "fr": "fille"
+            "fr": "fille (de ses parents)"
           },
           "translit": "kóri"
         }
@@ -1078,8 +1078,8 @@
           "text": "χώμα",
           "meanings": {
             "en": "soil",
-            "es": "tierra",
-            "fr": "terre"
+            "es": "tierra (suelo)",
+            "fr": "terre (sol)"
           },
           "translit": "chóma"
         }

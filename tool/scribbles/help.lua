@@ -137,6 +137,7 @@ local taught = {} -- lang -> word -> its meanings, false when it has several
 do
   local d = json.read(root .. '/assets/content/domains.json')
   local function add(lang, w, m)
+    w = w:gsub('%s*%b()', '') -- "hoja (de planta)": the note says which sense, nobody writes it
     w = table.concat(txt.words(w), ' ')
     if w == '' then return end
     taught[lang] = taught[lang] or {}
@@ -155,7 +156,7 @@ end
 local function telling(l, g, k, word, m)
   if l.solid and k.s:find(word, 1, true) or not l.solid and txt.gives(l, k.s, word) then return true end
   local tells = {}
-  for _, src in ipairs { m and m[g] or '', word } do for _, x in ipairs(txt.words(src)) do if not small[g][x] then tells[#tells + 1] = x end end end
+  for _, src in ipairs { ((m and m[g] or ''):gsub('%s*%b()', '')), word } do for _, x in ipairs(txt.words(src)) do if not small[g][x] then tells[#tells + 1] = x end end end
   for _, x in ipairs(txt.words(k.m[g])) do
     for _, t in ipairs(tells) do
       if x == t or #t > 2 and (x == t .. 's' or x == t .. 'es' or t == x .. 's' or t == x .. 'es') then return true end

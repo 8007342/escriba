@@ -6,7 +6,7 @@
         {
           "meanings": {
             "en": "one (thing)",
-            "es": "uno (cosa)",
+            "es": "uno (una cosa)",
             "fr": "un (objet)"
           },
           "position": "initial",
@@ -991,7 +991,7 @@
           "meanings": {
             "en": "boss",
             "es": "jefe",
-            "fr": "chef"
+            "fr": "chef (au travail)"
           },
           "position": "initial",
           "text": "上司",
@@ -1154,8 +1154,8 @@
         {
           "meanings": {
             "en": "soil",
-            "es": "tierra",
-            "fr": "terre"
+            "es": "tierra (suelo)",
+            "fr": "terre (sol)"
           },
           "position": "initial",
           "text": "土",
@@ -1220,7 +1220,7 @@
           "meanings": {
             "en": "girl",
             "es": "niña",
-            "fr": "fille"
+            "fr": "fille (enfant)"
           },
           "position": "initial",
           "reading": "おんなのこ",
@@ -1429,7 +1429,7 @@
         {
           "meanings": {
             "en": "tomorrow",
-            "es": "mañana",
+            "es": "mañana (día siguiente)",
             "fr": "demain"
           },
           "position": "final",
@@ -1597,7 +1597,7 @@
           "meanings": {
             "en": "Mars",
             "es": "Marte",
-            "fr": "Mars"
+            "fr": "Mars (planète)"
           },
           "position": "initial",
           "text": "火星",
@@ -1867,7 +1867,7 @@
           "meanings": {
             "en": "letter (mail)",
             "es": "carta",
-            "fr": "lettre"
+            "fr": "lettre (courrier)"
           },
           "position": "initial",
           "reading": "てがみ",
@@ -2227,7 +2227,7 @@
       "kind": "character",
       "meanings": {
         "en": "life, birth",
-        "es": "vida, nacer",
+        "es": "vida, nacimiento",
         "fr": "vie, naissance"
       },
       "names": {
@@ -2476,7 +2476,7 @@
         },
         {
           "meanings": {
-            "en": "square",
+            "en": "square (shape)",
             "es": "cuadrado",
             "fr": "carré"
           },
@@ -2670,7 +2670,7 @@
       "id": "jpan-kanji.u51fa",
       "kind": "character",
       "meanings": {
-        "en": "go out, exit",
+        "en": "to go out",
         "es": "salir",
         "fr": "sortir"
       },
@@ -3062,7 +3062,7 @@
       "id": "jpan-kanji.u898b",
       "kind": "character",
       "meanings": {
-        "en": "see",
+        "en": "to see",
         "es": "ver",
         "fr": "voir"
       },
@@ -3134,7 +3134,7 @@
       "id": "jpan-kanji.u6765",
       "kind": "character",
       "meanings": {
-        "en": "come",
+        "en": "to come",
         "es": "venir",
         "fr": "venir"
       },
@@ -3218,8 +3218,8 @@
       "kind": "character",
       "meanings": {
         "en": "car, vehicle",
-        "es": "coche",
-        "fr": "voiture"
+        "es": "coche, vehículo",
+        "fr": "voiture, véhicule"
       },
       "names": {
         "kana": "くるま",
@@ -3497,7 +3497,7 @@
       "id": "jpan-kanji.u5b66",
       "kind": "character",
       "meanings": {
-        "en": "study",
+        "en": "to study",
         "es": "estudiar",
         "fr": "étudier"
       },
@@ -3644,7 +3644,7 @@
       "id": "jpan-kanji.u98df",
       "kind": "character",
       "meanings": {
-        "en": "eat",
+        "en": "to eat",
         "es": "comer",
         "fr": "manger"
       },

@@ -14,7 +14,7 @@
           "meanings": {
             "en": "ice cream",
             "es": "helado",
-            "fr": "glace"
+            "fr": "glace (dessert)"
           },
           "position": "initial",
           "reading": "アイス",
@@ -711,7 +711,7 @@
         {
           "meanings": {
             "en": "sweater",
-            "es": "suéter",
+            "es": "jersey, suéter",
             "fr": "pull"
           },
           "position": "initial",
@@ -2008,8 +2008,8 @@
         {
           "meanings": {
             "en": "rule",
-            "es": "regla",
-            "fr": "règle"
+            "es": "regla (norma)",
+            "fr": "règle (à suivre)"
           },
           "position": "initial",
           "reading": "ルール",
@@ -2444,9 +2444,9 @@
       "examples": [
         {
           "meanings": {
-            "en": "(drinking) glass",
+            "en": "glass (for drinking)",
             "es": "vaso",
-            "fr": "verre"
+            "fr": "verre (à boire)"
           },
           "position": "initial",
           "reading": "グラス",
@@ -2539,7 +2539,7 @@
         },
         {
           "meanings": {
-            "en": "goal",
+            "en": "goal (sport)",
             "es": "gol",
             "fr": "but"
           },
@@ -3731,7 +3731,7 @@
         {
           "meanings": {
             "en": "cube",
-            "es": "cubo",
+            "es": "cubo (forma)",
             "fr": "cube"
           },
           "position": "initial",
