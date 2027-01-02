@@ -1,8 +1,9 @@
 #!/usr/bin/env lua
 -- Proposes other words for the gaps nobody has looked at yet, and judges them
--- by the best way found (docs/research/open-answers.md). What it prints is to
--- be read by a person; what is kept goes into docs/research/scribbles/also/
--- by hand.
+-- with the same model: the nearer to 1, the likelier the word fits. One wrong
+-- word in four passes at one half (docs/research/open-answers.md), so what it
+-- prints is to be read by a person, and what is kept goes into
+-- docs/research/scribbles/also/ by hand.
 --
 --   lua tool/scribbles/also/propose.lua LANG [--content DIR] [--all] [--most N]
 --   lua tool/scribbles/also/propose.lua LANG [--content DIR] --listed
@@ -13,7 +14,7 @@
 -- --listed: judges the words of the writer's file instead, and prints those the
 -- model would refuse: the ones to read twice.
 -- Prints for each gap: its id and word, the sentence, what passed and, after
--- "no:", what did not, each with the lowest of its marks.
+-- "no:", what did not, each with its mark.
 local here = arg[0]:match('^(.*)/[^/]*$') or '.'
 package.path = here .. '/?.lua;' .. package.path
 local ask, gaps, judges = require('ask'), require('gaps'), require('judges')
@@ -58,16 +59,12 @@ end
 
 local list, _ = gaps.read(lang, content)
 local _, done = gaps.lists(lang)
-local function mark(g, w)
-  local p = judges.shots(L, g, w)
-  return p >= 0.5 and math.min(p, judges.split(L, g, w)) or p
-end
 local n = 0
 if listed then
   local of = 0
   for _, g in ipairs(list) do
     for _, w in ipairs(done[g.id] and done[g.id].seed == g.seed and done[g.id].words or {}) do
-      local p = mark(g, w)
+      local p = judges.shots(L, g, w)
       of = of + 1
       if p < 0.5 then n = n + 1 print(('%.2f %s %s: %s'):format(p, g.id, w, (g.text:gsub('\n', ' / '):gsub('{}', '[' .. g.seed:gsub('%%', '%%%%') .. ']')))) end
     end
@@ -81,7 +78,7 @@ for _, g in ipairs(list) do
     n = n + 1
     local yes, no = {}, {}
     for _, w in ipairs(candidates(g)) do
-      local p = mark(g, w)
+      local p = judges.shots(L, g, w)
       local t = p >= 0.5 and yes or no
       t[#t + 1] = ('%s %.2f'):format(w, p)
     end

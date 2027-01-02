@@ -3,11 +3,12 @@
 --   lua tool/scribbles/also/trial.lua [LANG ...]            asks what was not asked yet, and prints the tables
 --   lua tool/scribbles/also/trial.lua --wrong WAY [LANG..]  the answers it judges wrongly
 --   lua tool/scribbles/also/trial.lua --only 14b [LANG..]   only the ways with this in their name
+--   --quick: without weighing whole sentences or thinking aloud, which takes seconds each
 local here = arg[0]:match('^(.*)/[^/]*$') or '.'
 package.path = here .. '/?.lua;' .. package.path
 local judges = require('judges')
-local langs, wrong, only = {}, nil, nil
-do local i = 1 while arg[i] do if arg[i] == '--wrong' then i = i + 1 wrong = arg[i] elseif arg[i] == '--only' then i = i + 1 only = arg[i] else langs[#langs + 1] = arg[i] end i = i + 1 end end
+local langs, wrong, only, quick = {}, nil, nil, false
+do local i = 1 while arg[i] do if arg[i] == '--wrong' then i = i + 1 wrong = arg[i] elseif arg[i] == '--quick' then quick = true elseif arg[i] == '--only' then i = i + 1 only = arg[i] else langs[#langs + 1] = arg[i] end i = i + 1 end end
 if #langs == 0 then langs = { 'en', 'es', 'fr', 'ar', 'ko' } end
 
 local cases = {}
@@ -33,7 +34,7 @@ local ways = {
   { 'plain 7b', 'plain', M7 }, { 'shots 7b', 'shots', M7 }, { 'split 7b', 'split', M7 },
   { 'plain 3b', 'plain', S }, { 'shots 3b', 'shots', S }, { 'split 3b', 'split', S },
   { 'plain 0.5b', 'plain', XS }, { 'shots 0.5b', 'shots', XS },
-  { 'weigh 3b', 'weigh', S }, { 'weigh 0.5b', 'weigh', XS },
+  { 'weigh 0.5b', 'weigh', XS }, { 'weigh 3b', 'weigh', S },
   { 'words bge-m3', 'words', 'bge-m3' }, { 'texts bge-m3', 'texts', 'bge-m3' },
   { 'words qwen3-e', 'words', 'qwen3-embedding:4b' }, { 'texts qwen3-e', 'texts', 'qwen3-embedding:4b' },
   { 'think 14b', 'think', L },
@@ -41,13 +42,15 @@ local ways = {
 local began, thinks = os.time(), 12
 if only then
   local some = {}
-  for _, w in ipairs(ways) do if w[1]:find(only, 1, true) then some[#some + 1] = w end end
+  for _, w in ipairs(ways) do if w[1]:find(only, 1, true) and not (quick and (w[2] == 'weigh' or w[2] == 'think')) then some[#some + 1] = w end end
   ways = some
 end
 for _, way in ipairs(ways) do
   for _, c in ipairs(cases) do
     -- Thinking aloud takes seconds: only some gaps of the half kept apart.
-    if way[2] ~= 'think' or c.g.apart and c.g.nth <= thinks and (c.g.lang == 'en' or c.g.lang == 'es' or c.g.lang == 'fr') then c[way[1]] = judges[way[2]](way[3], c.g, c.w) end
+    -- So does weighing a sentence: three languages.
+    local latin = c.g.lang == 'en' or c.g.lang == 'es' or c.g.lang == 'fr'
+    if way[2] == 'weigh' and latin or way[2] ~= 'weigh' and way[2] ~= 'think' or way[2] == 'think' and c.g.apart and c.g.nth <= thinks and latin then c[way[1]] = judges[way[2]](way[3], c.g, c.w) end
   end
   io.stderr:write(('%s done, %d s\n'):format(way[1], os.time() - began))
 end
