@@ -185,6 +185,7 @@ class Assessment {
     this.judge,
     this.ownShape = false,
     this.measures = const {},
+    this.otherCase = const [],
     bool? readable,
   }) : readable = readable ?? legible;
 
@@ -192,6 +193,11 @@ class Assessment {
   /// (`r3-reading`). Judged only when it was graded for reading; else the same
   /// as [legible]. A readable answer that is not [legible] still has its marks.
   final bool readable;
+
+  /// The letters (places in the word, spaces not counted) that surely were
+  /// written big where a small one is asked, or small where a big one is
+  /// (`r4-capitals`). They do not change the verdict on a word.
+  final List<int> otherCase;
 
   /// What the verdict rests on, for the pen bench and its replay: numbers, and
   /// under `nearest` what the ink resembles most. Not stored.
@@ -272,6 +278,7 @@ class Assessment {
     InkHighlight? highlight,
     AssessmentDetail? detail,
     Map<String, Object>? measures,
+    List<int>? otherCase,
     bool? readable,
   }) => Assessment(
     graderVersion: graderVersion,
@@ -293,6 +300,7 @@ class Assessment {
     judge: judge,
     ownShape: ownShape,
     measures: measures ?? this.measures,
+    otherCase: otherCase ?? this.otherCase,
     readable: readable ?? this.readable,
   );
 
@@ -310,6 +318,7 @@ class Assessment {
     'beauty': beauty,
     'judge': ?judge,
     if (ownShape) 'ownShape': true,
+    if (otherCase.isNotEmpty) 'otherCase': otherCase,
     if (readable != legible) 'readable': readable,
   };
 }

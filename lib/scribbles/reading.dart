@@ -25,6 +25,7 @@ extension Reading on Assessment {
           scores: scores,
           feedbackKeys: const [],
           otherHand: otherHand,
+          otherCase: otherCase,
           confusableMatches: confusableMatches,
           order: order,
           highlight: highlight,

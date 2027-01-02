@@ -14,6 +14,7 @@ import 'input.dart';
 import 'latin_judge.dart';
 import 'latin_word.dart';
 import 'latin_word_config.dart';
+import 'letter_case.dart';
 import 'letter_net.dart';
 import 'neural_recognizer.dart';
 import 'reference_mask.dart' show ReferenceMask;
@@ -165,9 +166,14 @@ class WordGrader {
     bool? rtl,
     bool forReading = false,
   }) async {
-    final a = isCellWord(script)
+    var a = isCellWord(script)
         ? await _gradeCells(strokes, frame, word, style, styleKey, script!, track)
         : await _gradeLine(strokes, frame, word, style, styleKey, script, rtl ?? _isRtl(word), track);
+    if (a.otherCase.isNotEmpty && !a.highlight.hasErrors) {
+      // How it is spelt, to lay over the ink.
+      final cmp = WordComparison.of(strokes, frame, await renderer.renderWord(word, style, styleKey: styleKey), config.stage0For(script));
+      a = a.copyWith(highlight: InkHighlight(model: cmp?.modelOnInk ?? const []));
+    }
     if (!forReading) return a;
     return read(a, strokes: strokes, frame: frame, word: word, style: style, styleKey: styleKey, script: script, track: track);
   }
@@ -545,12 +551,33 @@ class WordGrader {
   ) async {
     final v = script == 'latn' ? await _readLatin(strokes, word, await renderer.renderWord(word, style, styleKey: styleKey), style, styleKey, track) : null;
     final a = v?.answer == WordAnswer.right ? null : await _gradeOutline(strokes, frame, word, style, styleKey, script, rtl);
-    if (v == null) return a!;
+    if (v == null) return a!.legible || a.feedbackKeys.contains(FeedbackKeys.tooLittleInk) ? a : await _inOtherCase(a, strokes, frame, word, style, styleKey, script, rtl);
     if (a != null && a.feedbackKeys.contains(FeedbackKeys.tooLittleInk)) return a;
     // A copy of the model is right in every letter: somebody drew the model.
     // A looser fit is right only as long as its letters say nothing else.
-    if (a != null && a.legible && (v.answer == WordAnswer.unsure || await _copies(a, strokes, frame, word, style, styleKey))) return a;
+    if (a != null && a.legible && (v.answer == WordAnswer.unsure || await _copies(a, strokes, frame, word, style, styleKey))) return a.copyWith(otherCase: v.otherCase);
     return _asRead(v, a, strokes, frame, word, style, styleKey);
+  }
+
+  /// [refused], or what passes when the word is compared with itself small,
+  /// with a big first letter, and all big (`r4-capitals` D4).
+  Future<Assessment> _inOtherCase(
+    Assessment refused,
+    List<GradingStroke> strokes,
+    GradingFrame frame,
+    String word,
+    TextStyle style,
+    String? styleKey,
+    String? script,
+    bool rtl,
+  ) async {
+    Assessment? best;
+    for (final w in inOtherCases(word)) {
+      final a = await _gradeOutline(strokes, frame, w, style, styleKey, script, rtl);
+      if (a.byEye && best == null && !refused.byEye) best = a;
+      if (a.legible && (best == null || !best.legible || a.scores.match > best.scores.match)) best = a.copyWith(otherCase: otherCases(word, w));
+    }
+    return best ?? refused;
   }
 
   /// Whether the word [a] passed follows the model closely everywhere: one
@@ -619,9 +646,10 @@ class WordGrader {
       detail: right || unsure ? AssessmentDetail.none : AssessmentDetail(letters: [for (final l in v.letters) _asDetail(l)]),
       letters: [for (final l in v.letters) l.right],
       reading: v.letters,
+      otherCase: v.otherCase,
       judge: unsure ? Assessment.eye : 'elastic',
       ownShape: right,
-      measures: {..._measures(cmp), 'cost': v.cost, 'worst': v.worst, 'margin': v.margin, 'nearest': ?v.nearest},
+      measures: {..._measures(cmp), 'cost': v.cost, 'worst': v.worst, 'margin': v.margin, 'nearest': ?v.nearest, 'case': ?v.read},
     );
   }
 
