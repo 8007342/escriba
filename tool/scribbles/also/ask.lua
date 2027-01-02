@@ -31,7 +31,9 @@ local function keep(model, key, v)
   out[model]:flush()
 end
 local body = os.tmpname()
+-- M.only: answers from before, nothing is asked.
 local function post(path, t)
+  if M.only then error({ unasked = true }) end
   for try = 1, 5 do
     local f = assert(io.open(body, 'w'))
     f:write(one(t))

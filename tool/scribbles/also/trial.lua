@@ -3,12 +3,13 @@
 --   lua tool/scribbles/also/trial.lua [LANG ...]            asks what was not asked yet, and prints the tables
 --   lua tool/scribbles/also/trial.lua --wrong WAY [LANG..]  the answers it judges wrongly
 --   lua tool/scribbles/also/trial.lua --only 14b [LANG..]   only the ways with this in their name
+--   --kept: asks nothing, prints what was answered before
 --   --quick: without weighing whole sentences or thinking aloud, which takes seconds each
 local here = arg[0]:match('^(.*)/[^/]*$') or '.'
 package.path = here .. '/?.lua;' .. package.path
 local judges = require('judges')
 local langs, wrong, only, quick = {}, nil, nil, false
-do local i = 1 while arg[i] do if arg[i] == '--wrong' then i = i + 1 wrong = arg[i] elseif arg[i] == '--quick' then quick = true elseif arg[i] == '--only' then i = i + 1 only = arg[i] else langs[#langs + 1] = arg[i] end i = i + 1 end end
+do local i = 1 while arg[i] do if arg[i] == '--wrong' then i = i + 1 wrong = arg[i] elseif arg[i] == '--kept' then require('ask').only = true elseif arg[i] == '--quick' then quick = true elseif arg[i] == '--only' then i = i + 1 only = arg[i] else langs[#langs + 1] = arg[i] end i = i + 1 end end
 if #langs == 0 then langs = { 'en', 'es', 'fr', 'ar', 'ko' } end
 
 local cases = {}
@@ -50,7 +51,10 @@ for _, way in ipairs(ways) do
     -- Thinking aloud takes seconds: only some gaps of the half kept apart.
     -- So does weighing a sentence: three languages.
     local latin = c.g.lang == 'en' or c.g.lang == 'es' or c.g.lang == 'fr'
-    if way[2] == 'weigh' and latin or way[2] ~= 'weigh' and way[2] ~= 'think' or way[2] == 'think' and c.g.apart and c.g.nth <= thinks and latin then c[way[1]] = judges[way[2]](way[3], c.g, c.w) end
+    if way[2] == 'weigh' and latin or way[2] ~= 'weigh' and way[2] ~= 'think' or way[2] == 'think' and c.g.apart and c.g.nth <= thinks and latin then
+      local ok, v = pcall(judges[way[2]], way[3], c.g, c.w)
+      if ok then c[way[1]] = v elseif type(v) ~= 'table' then error(v) end
+    end
   end
   io.stderr:write(('%s done, %d s\n'):format(way[1], os.time() - began))
 end
@@ -104,7 +108,7 @@ local function order(n, of)
   for _, a in ipairs(cases) do
     if a.good and a[n] and of(a) then
       for _, b in ipairs(cases) do
-        if b.g == a.g and not b.good then pairs_ = pairs_ + 1 won = won + (a[n] > b[n] and 1 or a[n] == b[n] and 0.5 or 0) end
+        if b.g == a.g and not b.good and b[n] then pairs_ = pairs_ + 1 won = won + (a[n] > b[n] and 1 or a[n] == b[n] and 0.5 or 0) end
       end
     end
   end
