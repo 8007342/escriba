@@ -38,6 +38,9 @@ Ink move(Ink i, double dx, double dy) => [
   for (final s in i) [for (final p in s) P2(p.x + dx, p.y + dy)],
 ];
 
+/// It asks for بيت.
+const _dotted = 'ar.clothing.9b';
+
 void main() {
   const define = String.fromEnvironment('SHOTS');
   const extra = define == '' ? null : define;
@@ -231,6 +234,80 @@ void main() {
   shot('han-red', 'hans', '学', all: (i, b) => without(i, 7));
   shot('han-yellow', 'hans', '我', all: (i, b) => [i[0], i[1], i[2].reversed.toList(), ...i.skip(3)]);
   shot('han-green', 'hans', '学', all: (i, b) => without(i, 7), thenRight: true);
+
+  // What is said of a refused scribble, with what was seen given: the letter
+  // [off] of the word is not clear, or its dots stand on another letter.
+  void refused(String name, String track, String id, {int times = 1, bool left = false, bool dots = false, bool none = false, bool settle = true, int off = -1, Future<void> Function(WidgetTester, ScribbleController)? then}) {
+    for (final MapEntry(key: screen, value: size) in screens.entries) {
+      testWidgets('$screen scribble-$name', (tester) async {
+        ScribbleController.source = FileScribbles(only: sentenceOf(id));
+        var word = '';
+        final s = await testServices(
+          grader: FakeGrader(
+            legible: false,
+            highlight: (s) => InkHighlight(model: [for (final l in s) [for (final p in l.points) P2(p.x + 8, p.y - 6)]]),
+            detail: (s) {
+              if (off < 0) return AssessmentDetail.none;
+              final ink = [for (final l in s) [for (final p in l.points) P2(p.x, p.y)]];
+              final chars = word.split(''), at = Bounds.of(ink.last)!;
+              return AssessmentDetail(
+                letters: [
+                  for (final (i, x) in chars.indexed)
+                    LetterDetail(
+                      x,
+                      [ink.last],
+                      Assessment(
+                        legible: i != off,
+                        scores: Stage0Scores(shape: .5, proportion: .5, position: .5, coverage: .5, extraInk: 0, match: i == off && !dots ? .1 : .7),
+                        feedbackKeys: const [],
+                        detail: !dots || i != off ? AssessmentDetail.none : AssessmentDetail(dots: DotDetail(fault: DotFault.misplaced, want: 2, have: 2, above: true, places: [P2(at.centerX, at.minY - 12)], radius: 9)),
+                      ),
+                    ),
+                ],
+              );
+            },
+          ),
+          profile: calibratedProfile(targets: [track]).copyWith(settings: {ScribbleKeys.deck: {'seed': 1}, ScribbleKeys.from: 'words'}),
+        );
+        final vms = await pumpReal(tester, size, s), c = scribblesOf(vms);
+        if (left) (vms.practice as PracticeController).setPen(const PenSettings(leftHanded: true));
+        await tester.pump(const Duration(milliseconds: 100));
+        await toScribble(tester);
+        word = c.cells.first.text;
+        for (var i = 0; i < times && !none; i++) {
+          if (i > 0) c.erase();
+          for (var k = 0; k < c.cells.length; k++) {
+            await writeInBox(tester, c, cell: k, at: .3);
+            await writeInBox(tester, c, cell: k, at: .7);
+          }
+          await check(tester);
+          await tester.pump(const Duration(milliseconds: 1500));
+        }
+        await then?.call(tester, c);
+        for (var i = 0; i < (settle ? 4 : 0); i++) {
+          await tester.pump(const Duration(milliseconds: 500));
+        }
+        expect(tester.takeException(), isNull);
+        await expectLater(find.byType(EscribaApp), matchesGoldenFile('${extra ?? '../../docs/ux'}/note-$screen-scribble-$name.png'));
+        await closeApp(tester, s);
+      });
+    }
+  }
+
+  if (extra != null) {
+    refused('note', 'latn-es', 'es.home.5', off: 1);
+    refused('kept', 'latn-es', 'es.home.5', off: 1, settle: false, then: (tester, c) => writeInBox(tester, c, at: .5));
+    refused('fifth', 'latn-es', 'es.home.5', off: 2, times: 5);
+    refused('fifth-left', 'latn-es', 'es.home.5', off: 2, times: 5, left: true);
+    refused('tenth', 'latn-es', 'es.home.5', off: 2, times: 10);
+    refused('disputed', 'latn-es', 'es.home.5', off: 2, then: (_, c) async => c.dispute());
+    refused('boxes', 'latn-es', 'es.food.6', times: 5);
+    refused('arabic-remark', 'arab', _dotted, dots: true, off: 2, times: 3);
+    refused('arabic-fifth', 'arab', _dotted, dots: true, off: 2, times: 6);
+    refused('first-met', 'arab', _dotted, none: true, then: (_, c) async => c
+      ..next()
+      ..next());
+  }
 
   // On the page of Scribbles, with what was seen given.
   // --dart-define=PAGES=track:id,track:id looks at other pages.

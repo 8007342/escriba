@@ -11,6 +11,7 @@ import 'cause.dart';
 import 'config.dart';
 import 'detail.dart';
 import 'geometry/geometry.dart';
+import 'hangul.dart' show hangulLetters;
 import 'letter_case.dart';
 import 'style_profile.dart' show QualityFeature;
 
@@ -595,7 +596,10 @@ List<TeacherNote> redNotes(Assessment a, NoteContext c) {
   }
   // After the dots: ح for خ is one dot too few, and that says what to do.
   final other = a.confusedWith;
-  if (other != null && looksSurely(a)) out.add(red(NoteId.readsAs, other: other, marks: small ? [...ghosts, ...rings] : const []));
+  if (other != null && (looksSurely(a) || _readByLetters(a, c))) {
+    final it = _letterOff(c.text, other);
+    out.add(red(NoteId.readsAs, other: it?.$2 ?? other, marks: small ? [...ghosts, ...rings] : const [])._with(letter: it?.$1));
+  }
 
   final parts = <TeacherNote>[];
   if (!c.isWord && small) {
@@ -649,6 +653,20 @@ bool looksSurely(Assessment a) {
   if (a.detail.look case final l?) return l.ratio <= NoteLimits.lookRatio && l.distance <= NoteLimits.lookDistance;
   final m = a.confusableMatches[a.confusedWith];
   return m != null && m >= NoteLimits.lookMatch && m >= a.scores.match + NoteLimits.lookLead;
+}
+
+/// A Korean syllable was refused by its letters (`r4-hangul`): that reading is
+/// what makes [Assessment.confusedWith] sure, not a likeness of the whole.
+bool _readByLetters(Assessment a, NoteContext c) => c.script == 'hang' && !c.isWord && !a.confusableMatches.containsKey(a.confusedWith);
+
+/// The one letter of the Korean syllable [asked] that [other] has another in
+/// its place, and that one (null: one is missing or too many, or no such pair).
+(String, String)? _letterOff(String asked, String other) {
+  final a = hangulLetters(asked), b = hangulLetters(other);
+  if (a == null || b == null || a.length != 3 || b.length != 3) return null;
+  final off = [for (var i = 0; i < 3; i++) if (a[i] != b[i]) i];
+  if (off.length != 1 || a[off.single].isEmpty || b[off.single].isEmpty) return null;
+  return (a[off.single], b[off.single]);
 }
 
 /// Whether [ink] is the part [gap] of the model, written elsewhere.
@@ -736,7 +754,7 @@ TeacherNote _redWord(Assessment a, NoteContext c, List<Cause> causes, TeacherNot
     for (final (i, (l, n)) in notes.indexed)
       for (final m in marksOf(l, n)) i == 0 ? m : m.aside(),
   ];
-  if (note != null) return note._with(letter: first.letter, word: true, marks: marks);
+  if (note != null) return note._with(letter: note.letter ?? first.letter, word: true, marks: marks);
   if (first.assessment.scores.match >= NoteLimits.letterMatch) return _different(c);
   return TeacherNote(NoteId.letterUnclear, NoteTone.red, asked: first.letter, letter: first.letter, word: true, marks: marks);
 }

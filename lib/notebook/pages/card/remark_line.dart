@@ -27,6 +27,10 @@ class RemarkLine extends StatelessWidget {
     return ((width - headOf(m)) / FitLine.widthOf(r.text, styleOf(m), TextDirection.ltr)).clamp(0.0, 1.0);
   }
 
+  /// Whether it can still be read on one rule of [width], where it has no other
+  /// place.
+  static bool readable(BuildContext context, Remark r, double width) => shareOn(context, r, width) * styleOf(RulesScope.of(context)).fontSize! >= 12.5;
+
   @override
   Widget build(BuildContext context) {
     final m = RulesScope.of(context);

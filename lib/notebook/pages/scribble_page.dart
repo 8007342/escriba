@@ -3,6 +3,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 
+import '../../app/remarks.dart';
 import '../../app/view_models.dart';
 import '../../ink/model.dart' show LessonFrame;
 import '../../notebook_ui/notebook_ui.dart';
@@ -30,6 +31,7 @@ import 'card/card_layout.dart';
 import 'card/card_theme.dart';
 import 'card/kind_icons.dart';
 import 'card/rail.dart';
+import 'card/remark_line.dart';
 import 'card/erased_ink.dart';
 import 'card/teacher_note.dart';
 import 'common.dart';
@@ -315,14 +317,20 @@ class _WrittenState extends State<_Written> {
                   ),
                 ),
               if (fb == null && !c.looksCloser)
-                Positioned(left: textLeft, top: l * 0.7, right: 8, height: l * 1.15, child: _Asked(x)),
+                if (c.keptFeedback case final kept?)
+                  Positioned(left: textLeft, top: 0, right: 8, height: top, child: KeptNote(kept, mark: false))
+                else if (_remarkOn(context, page.width - textLeft - 8) case final r?) ...[
+                  Positioned(left: textLeft, top: 0, right: 8, height: l, child: _Asked(x)),
+                  Positioned(left: textLeft, top: l, right: 8, height: l, child: RemarkLine(r, lines: 1)),
+                ] else
+                  Positioned(left: textLeft, top: l * 0.7, right: 8, height: l * 1.15, child: _Asked(x)),
               if (fb != null)
                 Positioned(
                   left: textLeft,
                   top: 0,
                   right: 8,
                   height: top,
-                  child: ScribbleVerdict(fb: fb, reward: c.reward),
+                  child: ScribbleVerdict(fb: fb, reward: c.reward, onRemark: c.remarkShown),
                 )
               else if (c.looksCloser)
                 Positioned(
@@ -342,7 +350,7 @@ class _WrittenState extends State<_Written> {
                   rect: q.flat.shift(down),
                   child: IgnorePointer(child: Transform.rotate(angle: q.angle, child: _CaseCue(cue, m))),
                 ),
-              if (spec.foot case final f?) ..._tools(context, f, x, spec, down, m),
+              if (spec.foot case final f?) ..._tools(context, f, x, spec, plan, down, m),
               if (single && answered)
                 if (c.help?.note case final n?) ?_why(n, x, spec, down, m, [...sounds, ...right]),
             ],
@@ -350,6 +358,15 @@ class _WrittenState extends State<_Written> {
         );
       },
     );
+  }
+
+  /// The remark met for the first time, where one rule of [width] has room for
+  /// it; then it counts as seen.
+  Remark? _remarkOn(BuildContext context, double width) {
+    final r = c.remark;
+    if (r == null || !RemarkLine.readable(context, r, width)) return null;
+    scheduleMicrotask(() => c.remarkShown(r));
+    return r;
   }
 
   /// The page as it opens, the places of its hints, and the drawing that
@@ -489,7 +506,7 @@ class _WrittenState extends State<_Written> {
   }
 
   /// To hear it, to see how it sounds, and at last what it means.
-  List<Widget> _tools(BuildContext context, Turned foot, ScribbleSentence x, ScribbleSpec spec, Offset down, RuleMetrics m) {
+  List<Widget> _tools(BuildContext context, Turned foot, ScribbleSentence x, ScribbleSpec spec, HintPlan plan, Offset down, RuleMetrics m) {
     final answered = c.answer != null, meaning = answered ? c.help?.translation : null;
     final open = meaning != null && identical(_unfolded, c.answer);
     final tools = [
@@ -524,8 +541,35 @@ class _WrittenState extends State<_Written> {
         ),
     ];
     final place = foot.flat.shift(down);
+    final ways = _waysOut(m), refused = c.phase == ScribblePhase.wrong;
+    // Side by side where they stay easy to read, else the second one under the
+    // icons, where later the meaning unfolds.
+    final free = place.width - tools.length * CardLayout.tap;
+    Rect? under;
+    if (ways.length > 1 && ways.fold(0.0, (w, b) => w + b.$1) * 0.8 > free) {
+      final size = Size(math.min(place.width, ways.skip(1).fold(0.0, (w, b) => w + b.$1)), math.max(30, m.lineSpacing));
+      final top = place.bottom - 2 + foot.angle.abs() * place.width * 0.5, rtl = c.direction == TextDirection.rtl;
+      // Not on the icon of a hint, and not on a hint that is shown.
+      final icons = [for (final i in plan.icons) i.place.grow(-8)];
+      final notes = [for (final n in switch (c.flow.notes) { ScribbleHints.off => plan.low.take(0), ScribbleHints.low => plan.low, ScribbleHints.full => [...plan.low, ...plan.more] }) n.place];
+      // The paper goes on for 1.1 rules under the page that is laid out.
+      bool clear(Rect r, List<Turned> of) => r.bottom <= down.dy + spec.size.height + m.lineSpacing * 0.5 && !of.any((t) => t.hits(Turned.rect(r.shift(-down))));
+      final spare = place.width - size.width;
+      final places = [
+        for (var i = 0; i <= 6; i++) Offset(rtl ? place.right - size.width - spare * i / 6 : place.left + spare * i / 6, top) & size,
+      ];
+      under = places.where((r) => clear(r, [...icons, ...notes])).firstOrNull ?? places.where((r) => clear(r, icons)).firstOrNull;
+      // No room there: until the pen writes again, one icon makes way.
+      if (under == null && tools.length > 1) tools.removeWhere((t) => t.key == const Key('scribble-sounds'));
+    }
+    Widget way(List<(double, Widget)> l) => FittedBox(
+      fit: BoxFit.scaleDown,
+      alignment: c.direction == TextDirection.rtl ? Alignment.centerRight : Alignment.centerLeft,
+      child: Row(mainAxisSize: MainAxisSize.min, children: [for (final b in l) b.$2]),
+    );
     return [
-      if (tools.isNotEmpty || c.phase == ScribblePhase.wrong)
+      if (under != null) Positioned.fromRect(rect: under, child: way(ways.sublist(1))),
+      if (tools.isNotEmpty || refused)
         Positioned.fromRect(
           rect: place,
           child: Transform.rotate(
@@ -535,7 +579,13 @@ class _WrittenState extends State<_Written> {
               children: [
                 ...tools,
                 // Free on a refusal, for what the learner may say to it.
-                if (c.phase == ScribblePhase.wrong) const Expanded(child: SizedBox.expand(key: Key('scribble-after-refusal'))),
+                if (refused)
+                  Expanded(
+                    child: SizedBox.expand(
+                      key: const Key('scribble-after-refusal'),
+                      child: ways.isEmpty ? null : Padding(padding: EdgeInsets.symmetric(horizontal: m.lineSpacing * 0.3), child: way(under != null ? [ways.first] : ways)),
+                    ),
+                  ),
               ],
             ),
           ),
@@ -559,6 +609,36 @@ class _WrittenState extends State<_Written> {
             ),
           );
         }(),
+    ];
+  }
+
+  /// What the learner may say to a refusal, and what is offered after several,
+  /// each with its width; the offer first.
+  List<(double, Widget)> _waysOut(RuleMetrics m) {
+    (double, Widget) button(String id, String label, VoidCallback onPressed, {Color color = NotebookPalette.ink}) => (
+      FitLine.widthOf(label, HandStyles.title(m).copyWith(fontSize: m.lineSpacing * 0.58), TextDirection.ltr) + m.lineSpacing * 0.6,
+      Padding(
+        padding: EdgeInsets.symmetric(horizontal: m.lineSpacing * 0.3),
+        child: ScribbleButton(key: Key(id), small: true, arrow: false, label: label, color: color, onPressed: onPressed),
+      ),
+    );
+    const kept = 'kept only on this device';
+    return [
+      if (c.feedback?.help case final help?)
+        switch (help) {
+          FeedbackHelp.writeOver => button('scribble-write-over', 'write over the model', c.writeOver),
+          FeedbackHelp.letGo => button('scribble-let-go', 'on to the next', c.letGo),
+        },
+      if (c.disputed)
+        (
+          FitLine.widthOf(kept, HandStyles.small(m), TextDirection.ltr) + m.lineSpacing * 0.6,
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: m.lineSpacing * 0.3),
+            child: Text(kept, key: const Key('scribble-disputed'), style: HandStyles.small(m, color: NotebookPalette.pencil)),
+          ),
+        )
+      else if (c.canDispute)
+        button('scribble-dispute', 'but I wrote it right!', c.dispute, color: NotebookPalette.pencil),
     ];
   }
 
@@ -630,7 +710,7 @@ class _WrittenState extends State<_Written> {
 
     final highlights = many ? [for (final cell in c.cells) cell.marks] : [fb?.highlight];
     final hasModel = highlights.any((h) => h != null && h.hasModel);
-    final showModel = hasModel && (_modelChoice ?? fb!.showsModel);
+    final showModel = hasModel && (_modelChoice ?? fb?.showsModel ?? false);
     final rail = spec.rail ?? Turned.rect(Rect.fromLTWH(spec.box.bounds.right + 10, spec.box.bounds.top, CardLayout.tap, 3 * CardLayout.tap));
     final margin = RulesScope.of(context).marginX;
     return [
@@ -662,14 +742,16 @@ class _WrittenState extends State<_Written> {
                 nibAngle: w.style.nibAngle,
                 pen: pen,
                 mark: !many
-                    ? fb
+                    ? fb ?? c.keptFeedback
                     : fb == null
-                    ? null
+                    ? own.kept
                     : AttemptFeedbackView(
                         legible: spec.stacked ? fb.legible : own.right ?? fb.legible,
                         verdictTone: spec.stacked || own.right == fb.legible ? fb.verdictTone : null,
                         untidy: fb.untidy,
                         compare: fb.compare,
+                        // Letting go is no verdict.
+                        help: fb.help,
                         highlight: own.marks,
                       ),
                 ticked: i == 0 || !spec.stacked,

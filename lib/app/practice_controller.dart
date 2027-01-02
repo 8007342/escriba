@@ -30,6 +30,7 @@ import 'hint_sequence.dart';
 import 'nearness.dart';
 import 'practice_variety.dart';
 import 'reading_margin.dart';
+import 'kept_feedback.dart';
 import 'remarks.dart';
 import 'rewards.dart';
 import 'rivals.dart';
@@ -361,14 +362,11 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   /// The item whose refusal was counted and may still be reopened.
   String? _counted;
 
-  /// The check that is being rewritten, its ink, and what is shown of it.
-  (AttemptFeedbackView, List<InkStroke>)? _keptFrom;
-  Set<int> _keptGone = const {};
-  bool _keptEmpty = false;
-  AttemptFeedbackView? _kept;
+  /// The check that is being rewritten.
+  final _kept = KeptFeedback();
 
   @override
-  AttemptFeedbackView? get keptFeedback => _feedback == null ? _kept : null;
+  AttemptFeedbackView? get keptFeedback => _feedback == null ? _kept.view : null;
 
   /// The ink of the verdict on the page.
   List<InkStroke> _checkedInk = const [];
@@ -378,10 +376,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   void _openAgain() {
     final fb = _feedback;
     if (fb != null && _assessment != null) {
-      _keptFrom = (fb, _checkedInk);
-      _keptGone = const {};
-      _keptEmpty = false;
-      _kept = fb.whileRewriting();
+      _kept.open(fb, _checkedInk);
     }
     _feedback = null;
     _assessment = null;
@@ -389,57 +384,27 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     _unmarkRubbedOut();
   }
 
-  /// Marks go with the strokes they lie on. The view stays the same object as
-  /// long as nothing of it changes, so that nothing is drawn again.
-  void _unmarkRubbedOut() {
-    final from = _keptFrom;
-    if (from == null || _kept == null) return;
-    final now = _target.inkStrokes.toSet();
-    final gone = {for (final (i, s) in from.$2.indexed) if (!now.contains(s)) i};
-    final empty = now.isEmpty;
-    // What was rubbed out does not come back with new ink.
-    if (_keptGone.containsAll(gone) && (!empty || _keptEmpty)) return;
-    _keptGone = _keptGone.union(gone);
-    _keptEmpty = _keptEmpty || empty;
-    _kept = from.$1.whileRewriting(gone: _keptGone, empty: _keptEmpty);
-  }
-
-  void _forgetKept() {
-    _keptFrom = null;
-    _kept = null;
-  }
+  void _unmarkRubbedOut() => _kept.rubbed(_target.inkStrokes);
 
   // ------------------------------------------------ remarks, and the learner's word
 
   Remark? _remark;
-  int _cardsSinceRemark = 1;
-  String? _lastRemark;
+  late final _remarks = RemarkMemory(s);
 
   @override
   Remark? get remark => _remark;
-
-  Set<String> get _seenRemarks => {
-    if (s.profile.settings['remarks'] case final List l) ...l.cast<String>(),
-  };
-
-  void _saw(Remark r) {
-    _lastRemark = r.id;
-    _cardsSinceRemark = 0;
-    if (_seenRemarks.contains(r.id)) return;
-    unawaited(s.setSetting('remarks', [..._seenRemarks, r.id]));
-  }
 
   /// The remark for the card that opens, met for the first time: where the
   /// model is there to look at, and not on every card.
   void _remarkFor(learning.Card c) {
     _remark = null;
     final text = _item?.glyph ?? _word?.text;
-    final rested = ++_cardsSinceRemark > 2;
+    final rested = _remarks.opens();
     if (text == null || !rested || c.reads != null || c.isProbe || _view!.hidesModel || c.purpose == learning.CardPurpose.claim) return;
-    final r = firstRemark(script: ScriptInfo.of(c.script).gradingKey, track: c.script, text: text, hand: c.hand, seen: _seenRemarks);
+    final r = firstRemark(script: ScriptInfo.of(c.script).gradingKey, track: c.script, text: text, hand: c.hand, seen: _remarks.seen);
     if (r == null) return;
     _remark = r;
-    _saw(r);
+    _remarks.saw(r);
   }
 
   @override
@@ -943,7 +908,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     _word = null;
     _view = null;
     _feedback = null;
-    _forgetKept();
+    _kept.forget();
     _notes.leave();
     _counted = null;
     _remark = null;
@@ -2243,7 +2208,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
       if (stale()) return;
       // The learner is still rewriting: what was asked for stays on the page,
       // and no new fault is found in half a letter.
-      if (_kept != null && commit.unfinished && commit.reason == CommitReason.stall && !a.legible) {
+      if (_kept.view != null && commit.unfinished && commit.reason == CommitReason.stall && !a.legible) {
         _detector.waitOn();
         return;
       }
@@ -2296,7 +2261,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         a,
         causes: causes,
         missing: commit.estimate.missing,
-        remarkOn: (n) => remarkFor(n, script: info.gradingKey, track: c.script, text: facts.text, hand: written, last: _cardsSinceRemark == 0 ? null : _lastRemark),
+        remarkOn: (n) => remarkFor(n, script: info.gradingKey, track: c.script, text: facts.text, hand: written, last: _remarks.last),
         context: NoteContext(
           text: facts.text,
           script: info.gradingKey,
@@ -2326,9 +2291,9 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         untidy: untidy,
         facts: facts,
       )).withHighlight(teacher.highlight(a, facts.text));
-      if (teacher.remark case final r?) _saw(r);
+      if (teacher.remark case final r?) _remarks.saw(r);
       _checkedInk = ink;
-      _forgetKept();
+      _kept.forget();
       _disputed = false;
       _refused = a.legible || byEye || untidy
           ? null
