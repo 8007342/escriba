@@ -1,5 +1,5 @@
 #!/usr/bin/env lua
--- What build.lua refuses, and what it lets through, in Hebrew and Japanese.
+-- What build.lua refuses, and what it lets through, in Hebrew, Japanese, Spanish and French.
 --   lua tool/scribbles/also/checks_test.lua
 local here = arg[0]:match('^(.*)/[^/]*$') or '.'
 package.path = here .. '/../../content/?.lua;' .. package.path
@@ -21,6 +21,7 @@ local function case(lang, text, answer, words, says, more)
     letters = '猫犬水氷花本人電車'
     for c = 0x3041, 0x30FC do letters = letters .. utf8.char(c) end
   end
+  if lang == 'es' or lang == 'fr' then letters = 'abcdefghijklmnopqrstuvwxyzñ' end
   local all = { id = lang .. '.x.2', text = letters .. ' {}', answer = answer, blank = 'word', kind = 'diary', words = json.arr {} }
   local function line(t) return (json.encode(t):gsub('\n%s*', '')) .. '\n' end
   put(('docs/research/scribbles/content/%s.jsonl'):format(lang), line(s) .. line(all))
@@ -62,6 +63,10 @@ case('ja', '{}な 人。', 'しずか', '= たかい', 'does not go with "な"')
 case('ja', '{}に のる。', 'でんしゃ', '= ﾊﾞｽ', 'another width')
 case('ja', '{}に のる。', 'でんしゃ', '= っふね', 'cannot begin so')
 case('ja', 'バスを おりて {}に のる。', 'でんしゃ', '= バス', 'stands in the sentence')
+case('es', 'Mañana voy a {} el tren.', 'tomar', '= agarrar')
+case('es', 'Mañana voy a {} el tren.', 'tomar', '= coger', 'rude in some countries')
+case('es', 'En la playa hay {}.', 'arena', '= conchas', 'rude in some countries')
+case('fr', 'Il y a une {} noire.', 'robe', '= chatte', 'rude in some countries')
 os.execute(("rm -r '%s'"):format(root))
 print(('%d of %d as they should be'):format(n - failed, n))
 os.exit(failed == 0 and 0 or 1)

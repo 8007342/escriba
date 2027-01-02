@@ -689,3 +689,271 @@ sea.6c الأطفال
 sea.7c الشمس
 sea.8 القمر
 sea.8b المد
+actions.101 تمشي = تسير
+actions.101b ثلاث = أربع, خمس
+actions.102b ماء = بحر, مسبح
+actions.103b المزاح = اللعب, الناس
+actions.108 عض = اقضم
+actions.108b قميصك = ثوبك, ملابسك, سروالك
+actions.109 أبتسم = ألوح, أضحك
+actions.110 اهمس = اصمت, اهدأ, اسكت
+art_books.101 أرسم = ألون
+art_books.101b أحمر = أزرق, بني, أصفر, رمادي, أسود
+art_books.103 النهاية = القصة, الرواية
+art_books.103b أرد = أستطع
+art_books.104b الجبن = الخبز, التفاح, السمك
+astronomy.101 يمشي = يسير
+astronomy.101b الطريق = الشارع, الليل, المساء
+astronomy.104 لذيذ = طيب, شهي, جيد, ممتع
+astronomy.105 الليل = المساء
+astronomy.109b المجرات = النجوم
+astronomy.110b جدار = حائط, باب
+biology.101 الكتكوت = الصوص, الفرخ
+biology.102b جلدك = لحمك, ثيابك
+biology.106 المجهر = الميكروسكوب
+biology.106b حبل = غصن, سلك, جذع
+biology.107 الأشجار = النباتات, الغابات
+biology.109 حذاء = جوربا
+biology.111b والضوء = والشمس, والنور, والتربة
+crochet_knitting.101b العشب = الحشيش, البرسيم
+crochet_knitting.102 تحيك = تنسج, تصنع
+crochet_knitting.102b قريب = قادم, بارد, طويل
+crochet_knitting.103 كنزة = سترة, بلوزة
+crochet_knitting.103b أتوقف = أكف
+crochet_knitting.104 قبعة = كنزة, سترة, طاقية
+crochet_knitting.104b نظر = حدق
+crochet_knitting.109b الأحمر = الأزرق, الأبيض, الأصفر, الأخضر
+crochet_knitting.111 قبعة = طاقية
+crochet_knitting.112b علبة = سلة, حقيبة, صندوق
+feelings.101 جائع = جوعان
+feelings.101b تبتسم = تنادي, تقول, تضحك
+feelings.102b القمر = النجوم, السماء, الشمس
+feelings.103 أعانقك = أحضنك
+feelings.104b أيضا = كذلك
+feelings.106b الجارة = الجيران, جدتك
+feelings.110b إجازة = عطلة, راحة
+holidays.101b الشموع = الكعكة, الهدايا
+holidays.102 الصندوق = العلبة, الكيس, الحقيبة
+holidays.102b مفاجأة = هدية, لعبة
+holidays.103 السنة = العام
+holidays.103b يصيحون = يهتفون, يحتفلون, يصرخون, يفرحون
+holidays.104 قميصك = ثوبك, معطفك, حذاءك
+holidays.105b سبعا = خمسا, ثلاثا, أربعا
+holidays.106 السعر = الثمن
+holidays.107 مسحوقا = ماء
+holidays.108 الأعزاء = الكرام, الأحباء
+holidays.108b ضجيج = غناء, رقص, صخب
+holidays.111 عصير = لبن, ماء, شاي
+holidays.111b يخبرنا = يتصل
+music.101 أرقص = أقفز, أدور
+music.101b المفضلة = الجديدة, الجميلة, المحبوبة
+music.102 البوق = البيانو, الكمان, العود, الطبلة
+music.102b الثالثة = الثانية, الرابعة, الواحدة, الخامسة
+music.103 الشجرة = الغصن, السطح
+music.108 الكمان = العود, الناي, البيانو, القيثارة
+music.108b قطاري = القطار, المترو
+music.109 الكورال = الناس, الأصدقاء
+music.111 الماء = الآلات, الدفاتر, الأقلام
+physics.101 الليل = الظلام
+physics.101b مفتاح = زر
+physics.102b القط = الكلب, كلبي, قطي
+physics.103 المركب = القارب
+physics.103b رأس = دماغ, عقل, بطن
+physics.104b صغير = ضيق
+physics.106 باردة = بيضاء
+physics.108 الزمن = الوقت
+physics.108b الساعة = ساعته
+sports.102 قليل = ضحل, بارد, عميق
+sports.102b تقفز = تغطس, تسبح
+sports.103 الملعب = المباراة, التدريب
+sports.104 الأحذية = الحقيبة, الزجاجة, الكرة, الحافلة
+sports.104b الأريكة = الكنبة, السرير, الكرسي
+sports.105 الأخير = متأخرا, متعبا
+sports.105b المثلجات = البيتزا, البوظة, الحلوى
+sports.106 الهجن = الإبل, الجمال
+sports.109 معطف = مظلة, سترة, غطاء
+sports.109b الربيع = الخريف, الشتاء, نيسان, آذار
+technology.101 مدور = مستدير, دائري
+technology.101b الغبار = الفتات, التراب
+technology.102 الهاتف = هاتفك, الجوال, المحمول, جوالك
+technology.102b ساخنا = حارا, حاميا
+technology.104 عالم = رجل
+technology.105 هاتفي = الهاتف, المصحح, جوالي
+technology.108b فقط = اثنين
+technology.109 معطلة = متوقفة
+technology.109b بذلك = بالألم
+numbers_math.101b بيتزا = كعك, جبن, حلوى
+numbers_math.102b الغرب = أوروبا
+numbers_math.103b بتلات = أوراق
+numbers_math.104 أعدها = أنزلها
+numbers_math.107b يداي = أصابعي, كفاي
+world.102 شجرة = نخلة, زيتونة, نبتة
+world.103b مترجم = ترجمة, قاموس
+world.105b الأخرى = الثانية, المقابلة
+world.110 الدنيا = العالم, الأرض
+world.110b كبيرة = قوية, حارة, ساطعة, دافئة, جميلة
+world.112b ضحكته = رسالته
+weather.101 المظلة = الشمسية
+weather.101b المطر = الشتاء
+weather.104b تعود = ترجع
+weather.105 النافذة = الباب, بابي, الشباك, نافذتي
+weather.109b بحر = شمس, سباحة, بطيخ, سفر
+weather.110 الريح = الأمواج, العاصفة
+weather.110b المركب = القارب, الزورق
+chemistry.101 صابون = شامبو, منظف
+chemistry.101b تشرب = تذق, تبتلع
+chemistry.102b طحين = دقيق
+chemistry.106 صبغة = مادة
+chemistry.106b طالب = كيميائي, رجل
+chemistry.107 لسانك = فمك, دماغك, عقلك
+chemistry.107b يساعد = ينفع, يفيد
+work.101 الخبز = الكعك, المعجنات
+work.101b الثالثة = الرابعة, الثانية
+work.102 مديري = زميلي, رئيسي, شريكي
+work.102b كسول = سمين, أبيض, أسود, صغير, عجوز
+work.104 المكتب = العمل, المدينة, البلاد, الشركة
+work.104b سلمى = ليلى, مريم, فاطمة, نور, هدى
+work.108 السياسة = الخرائط, الشعر
+work.108b طريق = شارع, درب
+gardening.101 تسقي = تروي
+gardening.103b الحديقة = الزهور, النباتات, الأزهار, الورد
+cooking.101b أرز = برغل, عدس
+cooking.102 الصحون = الأطباق, القدور, المقلاة
+cooking.102b الكلب = القط, أخي
+cooking.103 الطحين = الدقيق, السكر, الملح, الحليب
+cooking.103b جدتي = أمي, خالتي, عمتي
+cooking.104 السمك = العدس, الثوم, البصل, الدجاج
+cooking.104b المطبخ = الثلاجة, الميكروويف
+cooking.105 ساخن = حار, حام
+cooking.105b استخدم = استعمل, خذ, أحضر
+colors_shapes.103 حلقات = دوائر
+money_shopping.101 بثلاثة = بأربعة, بخمسة, بستة
+money_shopping.101b خذ = تفضل, إليك, لك
+money_shopping.102 الحليب = اللبن
+money_shopping.102b أحمر = أزرق, جديد, أبيض, أخضر
+business.101 الحساب = الفاتورة
+business.101b يعرف = يعلم
+business.102 موعدنا = اجتماعنا, لقاءنا
+business.102b يعمل = يشتغل
+body_health.101 العسل = الدواء, الشراب
+body_health.101b مريض = تعبان, مزكوم, محموم, متعب
+body_health.103b قدماك = رجلاك
+sea.102 الموج = البحر, المد, الماء
+sea.102b غدا = اليوم, الآن
+art_books.108b الطفل = الصبي, الولد, الرجل, الرضيع
+school_science.101 واجبك = دفترك, كتابك
+school_science.101b والرسم = والكتاب, والدفتر
+clothing.103b يعرفني = يكشفني
+actions.102 تسبح
+actions.103 ادفع
+actions.104 أقلب
+actions.104b أحرك
+actions.109b دائما
+actions.110b المكتبة
+actions.111 أتثاءب
+actions.111b فمي
+art_books.104 رسمته
+astronomy.102 كواكب
+astronomy.102b وأصغرها
+astronomy.103 الدبران
+astronomy.103b يتبع
+astronomy.104b أمسكته
+astronomy.105b النجوم
+astronomy.106 شهر
+astronomy.106b الهلال
+astronomy.109 الماضي
+astronomy.110 كوكبا
+biology.101b البيضة
+biology.102 عظامك
+biology.103 الضفدعة
+biology.103b صغيرة
+biology.104 الفراولة
+biology.104b ثمرة
+biology.107b ثاني
+biology.109b عنكبوت
+biology.111 الماء
+biology.112 الأخضر
+biology.112b الأصفر
+crochet_knitting.101 الخروف
+crochet_knitting.109 الجورب
+crochet_knitting.110 الكروشيه
+crochet_knitting.110b صنارة
+crochet_knitting.111b الإبريق
+crochet_knitting.112 زر
+feelings.102 تحبني
+feelings.103b البالون
+feelings.104 صديقتين
+feelings.106 وقبلة
+feelings.110 استقالتك
+holidays.101 اليوم
+holidays.104b يدك
+holidays.105 الضيوف
+holidays.106b الهدية
+holidays.107b الهند
+music.103b العصفور
+music.105 منخفضا
+music.105b صوته
+music.106 اللوت
+music.106b العربية
+music.109b قلوب
+music.111b وأصواتكم
+physics.102 الزبدة
+physics.104 الضوء
+physics.105 عاليا
+physics.105b القمر
+physics.106b بابي
+physics.110 قوس
+physics.110b الشمس
+sports.103b الحصان
+sports.106b روبوت
+technology.104b بغداد
+technology.105b الكبة
+technology.108 والواحد
+numbers_math.101 قطعتان
+numbers_math.102 الهند
+numbers_math.103 مجموع
+numbers_math.104b درجات
+numbers_math.105 الثانية
+numbers_math.105b الليل
+numbers_math.107 عشرة
+world.101 جارك
+world.101b الجديد
+world.102b طولي
+world.103 الابتسامة
+world.105 أسنانه
+world.106 قطب
+world.106b تفاحة
+world.107 القطبية
+world.107b قارات
+world.112 صورة
+weather.104 البحر
+weather.105b أفتح
+weather.106 الثلج
+weather.106b الصحراء
+weather.109 الشتاء
+chemistry.102 أكلناها
+chemistry.103 الرائحة
+chemistry.103b افتح
+chemistry.104 الملح
+chemistry.104b البحر
+work.103 تكبر
+work.103b متقاعدا
+gardening.101b أقول
+gardening.102 الجزرة
+gardening.102b الأخضر
+gardening.103 اليوم
+gardening.106 النخلة
+gardening.106b جذورها
+cooking.101 الماء
+colors_shapes.101 الحمار
+colors_shapes.101b أسود
+colors_shapes.102 أسود
+colors_shapes.102b رماديا
+colors_shapes.103b أصفر
+body_health.103 حذاء
+sea.101 الميت
+sea.101b ويقرؤون
+art_books.108 الأسماء
+clothing.102 واحدا
+clothing.102b الجوارب
+clothing.103 شبح
