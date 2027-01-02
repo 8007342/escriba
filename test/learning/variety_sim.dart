@@ -136,6 +136,11 @@ class Variety {
   /// Items whose review is due at the start of each session: letters, words.
   final List<(int, int)> due = [];
   Map<String, ItemState> states = {};
+
+  /// Cards until the first word, that one included, and cards that asked for
+  /// a letter alone, per session; cards on what was due, per session.
+  int firstWord = 0;
+  final List<int> alone = [], reviews = [];
 }
 
 Variety practise(
@@ -148,6 +153,8 @@ Variety practise(
   Deck? also,
   Map<String, ItemState>? stored,
   DateTime? start,
+  bool shapes = false,
+  SelfReport? report,
   void Function(int session, Card card, LearningItem item)? onCard,
 }) {
   final out = Variety();
@@ -169,6 +176,10 @@ Variety practise(
         ..at = clock.t;
     }
   }
+  // Letters whose shape the learner writes already: the same letter needs to be
+  // seen once, one that means something else there is learned half as fast.
+  final friend = {for (final i in allLetters) if (shapes && i.lookalike == Lookalike.trueFriend) i.stateKey};
+  final falseFriend = {for (final i in allLetters) if (shapes && i.lookalike == Lookalike.falseFriend) i.stateKey};
   // A Korean block is nearly as well known as its letters.
   final madeOf = {for (final i in allLetters) if (i.madeOf.isNotEmpty) i.stateKey: i.madeOf};
   double able(String key, DateTime now) {
@@ -186,7 +197,7 @@ Variety practise(
       ..at = last.at;
   }
   var states = {...?stored};
-  var prof = {for (final d in decks) d.script: ScriptProficiency.fromReport(d.script, who.literate ? SelfReport.fluent : SelfReport.never)};
+  var prof = {for (final d in decks) d.script: ScriptProficiency.fromReport(d.script, report ?? (who.literate ? SelfReport.fluent : SelfReport.never))};
   SessionPlanner open(int n) => SessionPlanner(
     itemsByScript: {for (final d in decks) d.script: d.letters},
     wordsByScript: {for (final d in decks) d.script: d.words},
@@ -223,6 +234,8 @@ Variety practise(
       {for (final d in decks) for (final w in d.words) if (states[w.stateKey]?.isDue(clock.t) ?? false) w.stateKey}.length,
     ));
     final inSession = <String, int>{};
+    out.alone.add(0);
+    out.reviews.add(0);
     for (var n = 0; n < cardsPerSession; n++) {
       var c = planner!.next();
       if (c == null) {
@@ -239,8 +252,11 @@ Variety practise(
       final ago = lastAt[key] == null ? null : out.cards - lastAt[key]!;
       run = ago != null && ago <= 30 ? run + 1 : 0;
       out.stale = math.max(out.stale, run);
+      if (planner.states[key]?.isDue(now) ?? false) out.reviews.last++;
+      if (!item.isWord) out.alone.last++;
       if (item.isWord) {
         out.wordCards++;
+        if (out.firstWord == 0) out.firstWord = out.cards + 1;
         if (ago != null) {
           out.gaps.add(ago);
           if (dayOf[key] == day) out.sameDay++;
@@ -293,7 +309,9 @@ Variety practise(
             // A model in sight teaches; inside a word it is one letter of
             // several, and teaches half as much.
             if (m.strength > 0) m.lost(now, who.holds);
-            m.today = 1 - (1 - m.today) * (1 - who.learns * (item.isWord ? 0.5 : 1) * (hard.contains(k) ? 0.3 : 1));
+            m.today = friend.contains(k)
+                ? 0.95
+                : 1 - (1 - m.today) * (1 - who.learns * (item.isWord ? 0.5 : 1) * (hard.contains(k) ? 0.3 : 1) * (falseFriend.contains(k) ? 0.5 : 1));
           }
         }
       }
