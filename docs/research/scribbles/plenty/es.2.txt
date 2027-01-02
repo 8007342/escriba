@@ -26,7 +26,7 @@ Las {lombrices=earthworms=vers de terre} cavan túneles que llevan [aire=air=air
 G Earthworms dig tunnels that bring air to the roots. They work at night and nobody pays them overtime. | Les vers de terre creusent des tunnels qui apportent de l'air aux racines. Ils travaillent la nuit et personne ne leur paie les heures supplémentaires.
 R El mirlo las vigila. | The blackbird is watching them. | Le merle les surveille.
 K cavan | dig | creusent
-C Royal Horticultural Society, "Earthworms"
+C Wikipedia, "Earthworm"; Wikipedia, "Lumbricus terrestris"
 
 @gardening,food joke 3 funny tomato,garden
 Les cuento mis secretos a los <tomates=tomatoes=tomates>. Por eso están {rojos=red=rouges}. A las [lechugas=lettuces=laitues] no, porque lo <repiten=repeat=répètent> todo.
@@ -79,14 +79,14 @@ La {piñata=piñata=piñata} se rompe con un <palo=stick=bâton> y los [ojos=eye
 G The piñata is broken with a stick and blindfolded. It is wise for everybody else to take a step back. | On casse la piñata avec un bâton et les yeux bandés. Mieux vaut que les autres fassent un pas en arrière.
 R Llueven dulces y mandarinas. | It rains sweets and mandarins. | Il pleut des bonbons et des mandarines.
 K vendados | covered with a cloth | bandés
-C Encyclopaedia Britannica, "piñata"
+C Wikipedia, "Piñata"
 
 @holidays,food fact 3 warm bread,king
 En México, el <seis=sixth (6)=six> de enero se parte la {rosca=ring-shaped bread=couronne (pain)} de Reyes. Quien encuentra al [muñeco=little doll=petite poupée] invita a los <tamales=tamales=tamales> en febrero.
 G In Mexico, on the sixth of January, people cut the kings' ring bread. Whoever finds the little doll treats everyone to tamales in February. | Au Mexique, le six janvier, on coupe la couronne des rois. Celui qui trouve la petite poupée offre les tamales en février.
 R Mi primo se lo tragó una vez. | My cousin once swallowed it. | Mon cousin l'a avalé une fois.
 K invita | treats | offre
-C Gobierno de México, Secretaría de Cultura, "Rosca de Reyes"
+C Wikipedia, "Candlemas"
 
 @holidays,money_shopping reminder 3 funny gift,paper
 Quitarle el {precio=price=prix} al [regalo=present=cadeau] antes de envolverlo. El año pasado la tía Rosa supo que me costó <cuatro=four=quatre> pesos.
@@ -176,14 +176,14 @@ La cuerda <gruesa=thick=grosse> vibra despacio y suena {grave=low=grave}. La cue
 G The thick string vibrates slowly and sounds low. The thin string vibrates fast and sounds high. | La grosse corde vibre lentement et sonne grave. La corde fine vibre vite et sonne aigu.
 R Escucha con los dedos. | Listen with your fingers. | Écoute avec tes doigts.
 K cuerda | string | corde
-C Encyclopaedia Britannica, "stringed instrument"
+C Wikipedia, "String vibration"
 
 @music,countries fact 3 excited violin,trumpet
 Un <mariachi=mariachi=mariachi> lleva {violines=violins=violons}, guitarras, trompetas y [botones=buttons=boutons] de plata hasta en los pantalones.
 G A mariachi has violins, guitars, trumpets and silver buttons even on the trousers. | Un mariachi a des violons, des guitares, des trompettes et des boutons d'argent jusque sur le pantalon.
 R Cantan bajo tu balcón. | They sing under your balcony. | Ils chantent sous ton balcon.
 K plata | silver | argent
-C UNESCO Intangible Cultural Heritage, "Mariachi, string music, song and trumpet"
+C Wikipedia, "Mariachi"; Wikipedia, "Charro"
 
 @music,colors_shapes riddle 3 calm piano,key
 Tengo teclas <blancas=white=blanches> y {negras=black=noires}, y tres [pedales=pedals=pédales], pero no voy a ninguna <parte=anywhere (a ninguna parte: nowhere)=nulle part (a ninguna parte)>. Soy el piano.
@@ -197,11 +197,11 @@ G A stranger was playing the violin in the underground. I missed my train. Then 
 R Llegué tarde y contenta. | I arrived late and happy. | Je suis arrivée en retard et contente.
 
 @music,body_health fact 4 warm ear,music
-Cuando un coro <canta=sings=chante>, los {corazones=hearts=cœurs} de todos empiezan poco a poco a [latir=beat=battre] al mismo <ritmo=rhythm=rythme>.
-G When a choir sings, everybody's hearts slowly begin to beat in the same rhythm. | Quand une chorale chante, les cœurs de tous se mettent peu à peu à battre au même rythme.
+Cuando un coro <canta=sings=chante> a la vez, los {corazones=hearts=cœurs} pueden empezar a [latir=beat=battre] más rápido y más <despacio=slowly=lentement> todos juntos.
+G When a choir sings together, the hearts can begin to beat faster and slower all at once. | Quand une chorale chante ensemble, les cœurs peuvent se mettre à battre plus vite et moins vite tous à la fois.
 R Respiran todos a la vez. | They all breathe at once. | Ils respirent tous en même temps.
 K coro | choir | chorale
-C Vickhoff et al., Frontiers in Psychology (2013), "Music structure determines heart rate variability of singers"
+C Vickhoff et al. 2013, Music structure determines heart rate variability of singers (abstract)
 
 @music,work saying 4 funny trumpet,office
 El <jefe=boss=chef> lleva la [batuta=baton=baguette], pero la {música=music=musique} la ponen los que <saben=know=savent> dónde está el papel de la impresora.
@@ -236,7 +236,7 @@ R La piedra sí se va al fondo. | The stone does go to the bottom. | La pierre, 
 Sin <lluvia=rain=pluie> no hay {arcoíris=rainbow=arc-en-ciel}. Sin [sol=sun=soleil], tampoco. Hacen falta los dos, y <mirar=to look=regarder> por la ventana.
 G Without rain there is no rainbow. Without sun there is none either. It takes both, and looking out of the window. | Sans pluie, pas d'arc-en-ciel. Sans soleil non plus. Il faut les deux, et regarder par la fenêtre.
 R Cuenta los siete colores. | Count the seven colours. | Compte les sept couleurs.
-C Met Office, "What causes a rainbow?"
+C Wikipedia, "Rainbow"
 
 @physics,sports fact 3 calm moon,ball
 En la <Luna=Moon=Lune> pesas seis veces {menos=less=moins}. El [balón=ball=ballon] llegaría altísimo, y el portero <también=too=aussi>.
@@ -244,7 +244,7 @@ G On the Moon you weigh six times less. The ball would go very high, and so woul
 R El partido duraría horas. | The match would last for hours. | Le match durerait des heures.
 K pesas | weigh | pèses
 K portero | goalkeeper | gardien
-C NASA, "Moon Facts" (gravity one sixth of the Earth's)
+C Wikipedia, "Gravitation of the Moon"
 
 @physics,technology joke 3 funny lamp,laboratory
 La física lo sabía todo sobre la {luz=light=lumière}: lo rápida que es, lo lejos que llega y cuántos [colores=colours=couleurs] tiene. Solo no sabía dónde estaba el <interruptor=switch=interrupteur>.
@@ -309,7 +309,7 @@ R Corrí con zapatos nuevos. | I ran in new shoes. | J'ai couru avec des chaussu
 En una <piscina=pool=piscine> olímpica hay que nadar veinte {largos=lengths=longueurs} para hacer un [kilómetro=kilometre=kilomètre]. El <pez=fish=poisson> no los cuenta.
 G In an Olympic pool you have to swim twenty lengths to do a kilometre. The fish does not count them. | Dans une piscine olympique, il faut nager vingt longueurs pour faire un kilomètre. Le poisson ne les compte pas.
 R Mi gorro es amarillo. | My cap is yellow. | Mon bonnet est jaune.
-C World Aquatics, facility rules (50 m pool)
+C Wikipedia, "Olympic-size swimming pool"
 
 @sports,people_family dialogue 3 funny chess,king
 —¡<Jaque=check=échec> al {rey=king=roi}! / —Abuela, esto es <fútbol=football=football>. / —Por eso [gano=I win=je gagne] siempre.
@@ -343,7 +343,7 @@ La <Tierra=Earth=Terre> es {redonda=round=ronde}, como una [naranja=orange=orang
 G The Earth is round, like an orange, and it turns without getting dizzy. | La Terre est ronde, comme une orange, et elle tourne sans avoir le tournis.
 R Nosotros damos la vuelta con ella. | We go round with it. | On tourne avec elle.
 K gira | turns | tourne
-C Any school atlas
+C Wikipedia, "Earth"
 
 @world,nature diary 1 warm tree,hand
 Hoy plantamos un {árbol=tree=arbre}. Es <pequeño=small=petit> como yo. Le pusimos <nombre=a name=un nom>: [Óscar=Oscar=Oscar].
@@ -366,13 +366,13 @@ Cuando tú <desayunas=have breakfast=prends ton petit déjeuner>, alguien al otr
 G When you have breakfast, somebody on the other side of the world is brushing their teeth to go to sleep. | Quand tu prends ton petit déjeuner, quelqu'un à l'autre bout du monde se brosse les dents pour dormir.
 R Salúdalo en voz baja. | Greet him quietly. | Salue-le tout bas.
 K lado | side | côté
-C Any school atlas (time zones)
+C Wikipedia, "Time zone"
 
 @world,animals fact 4 excited bird,globe
-El <charrán=tern=sterne> ártico viaja cada año de un {polo=pole=pôle} al otro y vuelve. Pesa menos que una [manzana=apple=pomme] y no lleva <maleta=suitcase=valise>.
-G The Arctic tern travels every year from one pole to the other and back. It weighs less than an apple and carries no suitcase. | La sterne arctique voyage chaque année d'un pôle à l'autre et revient. Elle pèse moins qu'une pomme et n'a pas de valise.
+El <charrán=tern=sterne> ártico viaja cada año de cerca de un {polo=pole=pôle} a cerca del otro, y vuelve. Pesa menos que una [manzana=apple=pomme] y no lleva <maleta=suitcase=valise>.
+G The Arctic tern travels every year from near one pole to near the other, and back. It weighs less than an apple and carries no suitcase. | La sterne arctique voyage chaque année des abords d'un pôle à ceux de l'autre, et revient. Elle pèse moins qu'une pomme et n'a pas de valise.
 R Conoce dos veranos al año. | It knows two summers a year. | Elle connaît deux étés par an.
-C Cornell Lab of Ornithology, "Arctic Tern"
+C Wikipedia, "Arctic tern"
 
 @world,feelings riddle 2 warm world,smile
 Se dice igual en todos los [idiomas=languages=langues]. Los <bebés=babies=bébés> la saben antes de hablar. Se hace con la {boca=mouth=bouche} y se queda en los ojos. Es la <sonrisa=smile=sourire>.
@@ -467,7 +467,7 @@ R Mejor lleva las dos cosas. | Better take both. | Mieux vaut prendre les deux.
 De <día=day=jour>, la [brisa=breeze=brise] suele venir del {mar=sea=mer}; de noche, suele ir hacia él. El <aire=air=air> también vuelve a casa a dormir.
 G By day the breeze usually comes from the sea; at night it usually goes towards it. The air goes home to sleep, too. | Le jour, la brise vient souvent de la mer ; la nuit, elle y va plutôt. L'air aussi rentre dormir chez lui.
 R Mi sombrero sabe el camino. | My hat knows the way. | Mon chapeau connaît le chemin.
-C Encyclopaedia Britannica, "sea breeze"
+C Wikipedia, "Sea breeze"
 
 @weather,home haiku 5 poetic rain,window
 Toda la <tarde=afternoon=après-midi> / la {lluvia=rain=pluie} escribe cartas / en mi [ventana=window=fenêtre].
@@ -500,7 +500,7 @@ R Llego a las ocho. | I arrive at eight. | J'arrive à huit heures.
 Una <computadora=computer=ordinateur> lo cuenta todo con dos [cifras=digits=chiffres]: el {cero=zero=zéro} y el uno. Y aun así <llega=arrives=arrive> antes que yo.
 G A computer counts everything with two digits: zero and one. And it still gets there before me. | Un ordinateur compte tout avec deux chiffres : le zéro et le un. Et pourtant il arrive avant moi.
 R Yo uso todos mis dedos. | I use all my fingers. | Moi, j'utilise tous mes doigts.
-C Encyclopaedia Britannica, "binary number system"
+C Wikipedia, "Binary number"
 
 @technology,work saying 4 funny computer,clock
 La computadora {recuerda=remembers=se souvient de} todo lo que guardo. Yo recuerdo que lo <guardé=saved=ai enregistré>. Ninguno de los dos sabe en qué [carpeta=folder=dossier].
@@ -547,14 +547,14 @@ El {chile=chilli=piment} no quema de verdad: una <sustancia=substance=substance>
 G Chilli does not really burn: a substance tricks your tongue. Water does not help; milk does. | Le piment ne brûle pas vraiment : une substance trompe ta langue. L'eau n'aide pas ; le lait, si.
 R Solo probé la salsa verde. | I only tried the green sauce. | J'ai juste goûté la sauce verte.
 K engaña | tricks | trompe
-C Encyclopaedia Britannica, "capsaicin"
+C Wikipedia, "Capsaicin"
 
 @chemistry,colors_shapes,clothing fact 4 excited paint,colour
-El primer tinte <morado=purple=violet> de [laboratorio=laboratory=laboratoire] nació de un {error=mistake=erreur}: un estudiante buscaba una <medicina=medicine=médicament> y manchó la mesa.
-G The first purple laboratory dye was born of a mistake: a student was looking for a medicine and stained the table. | La première teinture violette de laboratoire est née d'une erreur : un étudiant cherchait un médicament et a taché la table.
+En 1856 nació en un [laboratorio=laboratory=laboratoire] un famoso tinte <morado=purple=violet>, y fue por {error=mistake=erreur}: un estudiante buscaba una <medicina=medicine=médicament>.
+G In 1856 a famous purple dye was born in a laboratory, and it was by mistake: a student was looking for a medicine. | En 1856, une célèbre teinture violette est née dans un laboratoire, et ce fut par erreur : un étudiant cherchait un médicament.
 R Su bufanda fue la más famosa. | His scarf was the most famous one. | Son écharpe fut la plus célèbre.
 K tinte | dye | teinture
-C Science History Institute, "William Henry Perkin"
+C Wikipedia, "Mauveine"; Wikipedia, "William Henry Perkin"
 
 @chemistry,people_family saying 4 funny water,friend
 Mis tíos son como el <agua=water=eau> y el {aceite=oil=huile}, así que en la <cena=dinner=dîner> sentamos a la abuela en medio. Ella es el [jabón=soap=savon].
@@ -572,7 +572,7 @@ K piel | skin | peau
 El {oro=gold=or} no se <oxida=rusts=rouille>. El [hierro=iron=fer], sí. Por eso los <piratas=pirates=pirates> nunca entierran [clavos=nails=clous].
 G Gold does not rust. Iron does. That is why pirates never bury nails. | L'or ne rouille pas. Le fer, si. C'est pourquoi les pirates n'enterrent jamais de clous.
 R Mi bici prefiere el sol. | My bike prefers the sun. | Mon vélo préfère le soleil.
-C Encyclopaedia Britannica, "gold"
+C Wikipedia, "Gold"
 
 @clothing,animals riddle 2 funny shoe,foot
 Somos dos <hermanas=sisters=sœurs> y vivimos en tus [pies=feet=pieds]. En la lavadora una de las dos se {pierde=gets lost=perd}. Somos las <medias=socks=chaussettes>.
@@ -633,7 +633,7 @@ K lloras | cry | pleures
 Muchas <tortugas=turtles=tortues> marinas vuelven a poner sus {huevos=eggs=œufs} a la misma [playa=beach=plage] donde <nacieron=were born=sont nées>. Nunca preguntan el camino.
 G Many sea turtles return to lay their eggs on the same beach where they were born. They never ask the way. | Beaucoup de tortues marines reviennent pondre leurs œufs sur la plage où elles sont nées. Elles ne demandent jamais leur chemin.
 R Salen de noche y sin ruido. | They come out at night without a sound. | Elles sortent la nuit, sans bruit.
-C NOAA Fisheries, "Sea Turtles"
+C Wikipedia, "Sea turtle"
 
 @sea,feelings haiku 5 poetic shell,sea
 En la {caracola=conch, sea shell=coquillage} / sigue el <verano=summer=été> hablando. / [Diciembre=December=décembre] escucha.
@@ -657,11 +657,11 @@ R Su plato está muy lleno. | His plate is very full. | Son assiette est très p
 K rebanadas | slices | parts
 
 @numbers_math,body_health fact 2 calm hand,number
-Contamos de <diez=ten=dix> en diez porque tenemos diez {dedos=fingers=doigts}. Una [araña=spider=araignée] contaría de <otra=another=une autre> manera.
-G We count in tens because we have ten fingers. A spider would count another way. | On compte par dizaines parce qu'on a dix doigts. Une araignée compterait autrement.
+Contamos de <diez=ten=dix> en diez, seguramente porque tenemos diez {dedos=fingers=doigts}. Una [araña=spider=araignée] contaría de <otra=another=une autre> manera.
+G We count in tens, probably because we have ten fingers. A spider would count another way. | On compte par dizaines, sans doute parce qu'on a dix doigts. Une araignée compterait autrement.
 R Levanta las manos. | Hold up your hands. | Lève les mains.
 K Contamos | we count | on compte
-C Encyclopaedia Britannica, "decimal system"
+C Wikipedia, "Decimal"
 
 @school_science,food saying 3 funny school,sandwich
 En la <escuela=school=école> aprendí mucho: a [leer=read=lire], a sumar y a cambiar un {sándwich=sandwich=sandwich} de queso por <dos=two=deux> galletas.
@@ -678,7 +678,7 @@ R En casa tenemos hambre. | We are hungry at home. | À la maison, on a faim.
 El {cóndor=condor=condor} vuela sobre los <Andes=Andes=Andes>. Con las [alas=wings=ailes] abiertas mide más que un <coche=car=voiture> de ancho.
 G The condor flies over the Andes. With its wings open it is wider than a car. | Le condor vole au-dessus des Andes. Les ailes ouvertes, il est plus large qu'une voiture.
 R Casi nunca las mueve. | It hardly ever moves them. | Il ne les bouge presque jamais.
-C San Diego Zoo Wildlife Alliance, "Andean Condor"
+C Wikipedia, "Andean condor"
 
 @countries,food dialogue 2 funny corn,market
 —¿De qué es este taco? / —De [pollo=chicken=poulet]. / —¿Y pica? / —No, <nada=not at all=pas du tout>. / —¿Por qué {lloras=cry=pleures}, entonces? / —De <alegría=joy=joie>.

@@ -71,7 +71,7 @@ Con <azul=blue=bleu> y <amarillo=yellow=jaune> se hace el {verde=green=vert}. Co
 G With blue and yellow you make green. With blue and red, purple. With all of them, the colour of the table. | Avec du bleu et du jaune, on fait du vert. Avec du bleu et du rouge, du violet. Avec tout, la couleur de la table.
 R Ponte una camisa vieja. | Put on an old shirt. | Mets une vieille chemise.
 K morado | purple | violet
-C Any school book on mixing paint (subtractive colours)
+C Wikipedia, "Green"
 
 @art_books,food dialogue 2 funny painting,fruit
 —¿Y las <uvas=grapes=raisins> del cuadro? / —Las {pinté=painted=ai peintes} antes del [almuerzo=lunch=déjeuner]. / —Aquí solo hay un <plato=plate=assiette>. / —Por eso.
@@ -123,7 +123,7 @@ R La mía se llama Lupe. | Mine is called Lupe. | La mienne s'appelle Lupe.
 A Marte lo llaman el <planeta=planet=planète> {rojo=red=rouge}. Su [polvo=dust=poussière] tiene <óxido=rust=rouille>, como una bicicleta olvidada bajo la [lluvia=rain=pluie].
 G Mars is called the red planet. Its dust has rust in it, like a bicycle forgotten in the rain. | On appelle Mars la planète rouge. Sa poussière contient de la rouille, comme un vélo oublié sous la pluie.
 R Allí nadie riega las plantas. | Nobody waters the plants there. | Là-bas, personne n'arrose les plantes.
-C NASA Solar System Exploration, "Mars: Facts"
+C Wikipedia, "Mars"
 
 @astronomy,food dialogue 2 funny astronaut,soup
 —¿Qué tal la comida en el {espacio=space=espace}? / —Rica, pero mi [sopa=soup=soupe] se fue por <allá=over there=là-bas>.
@@ -135,7 +135,7 @@ K Rica | tasty | bonne
 La {luna=moon=lune} tira del [mar=sea=mer] sin tocarlo: por eso sube y baja la <marea=tide=marée>, y por eso perdiste tu [toalla=towel=serviette].
 G The moon pulls the sea without touching it: that is why the tide rises and falls, and that is why you lost your towel. | La lune attire la mer sans la toucher : c'est pourquoi la marée monte et descend, et c'est pourquoi tu as perdu ta serviette.
 R El agua llegó hasta las sillas. | The water came up to the chairs. | L'eau est arrivée jusqu'aux chaises.
-C NOAA National Ocean Service, "What causes tides?"
+C Wikipedia, "Tide"
 
 @astronomy,school_science email 3 funny planet,letter
 Querido Plutón: ya no eres un {planeta=planet=planète}, pero aquí te [queremos=love=aimons] igual. Sigues en el <cartel=poster=affiche> de la clase, entre Neptuno y la [puerta=door=porte].
@@ -144,16 +144,16 @@ R Es pequeño y vive lejos. | It is small and lives far away. | Il est petit et 
 !usage In 2006 astronomers decided that Pluto is a dwarf planet. | En 2006, les astronomes ont décidé que Pluton est une planète naine.
 
 @astronomy,technology fact 4 excited telescope,space
-Mirar con un {telescopio=telescope=télescope} es mirar el [pasado=past=passé]: la luz de algunas <estrellas=stars=étoiles> salió antes de que hubiera [dinosaurios=dinosaurs=dinosaures].
-G To look through a telescope is to look at the past: the light of some stars left before there were dinosaurs. | Regarder dans un télescope, c'est regarder le passé : la lumière de certaines étoiles est partie avant qu'il y ait des dinosaures.
+Mirar con un {telescopio=telescope=télescope} es mirar el [pasado=past=passé]: la luz de algunas <galaxias=galaxies=galaxies> salió antes de que hubiera [dinosaurios=dinosaurs=dinosaures].
+G To look through a telescope is to look at the past: the light of some galaxies left before there were dinosaurs. | Regarder dans un télescope, c'est regarder le passé : la lumière de certaines galaxies est partie avant qu'il y ait des dinosaures.
 R Limpia primero el cristal. | Clean the glass first. | Nettoie d'abord le verre.
-C NASA, "How Far Is a Light-Year?" (galaxies hundreds of millions of light-years away)
+C Wikipedia, "Galaxy"; Wikipedia, "Dinosaur"
 
 @astronomy,numbers_math fact 3 calm planet,space
 El sistema solar tiene ocho {planetas=planets=planètes}. El más [grande=big=grand] es Júpiter; el más <ventoso=windy=venteux>, Neptuno; el más [ruidoso=noisy=bruyant], el nuestro.
 G The solar system has eight planets. The biggest is Jupiter; the windiest, Neptune; the noisiest, ours. | Le système solaire a huit planètes. La plus grande est Jupiter ; la plus venteuse, Neptune ; la plus bruyante, la nôtre.
 R Saturno lleva un anillo. | Saturn wears a ring. | Saturne porte un anneau.
-C NASA Solar System Exploration, "Planets"
+C Wikipedia, "Neptune"; Wikipedia, "Planet"
 
 @astronomy,feelings saying 4 funny moon,cloud
 No le pidas la {luna=moon=lune}: el <mes=month=mois> pasado le pediste una [lámpara=lamp=lampe] y todavía la está <buscando=looking for=cherche>.
@@ -169,10 +169,10 @@ R El perro también mira arriba. | The dog looks up too. | Le chien aussi regard
 K nublada | cloudy | nuageuse
 
 @biology,gardening fact 1 calm plant,sun
-Una planta necesita {agua=water=eau}, [luz=light=lumière] y <tierra=soil=terre>. No necesita [zapatos=shoes=chaussures].
-G A plant needs water, light and soil. It does not need shoes. | Une plante a besoin d'eau, de lumière et de terre. Elle n'a pas besoin de chaussures.
+Una planta necesita {agua=water=eau}, [luz=light=lumière] y <aire=air=air>. No necesita [zapatos=shoes=chaussures].
+G A plant needs water, light and air. It does not need shoes. | Une plante a besoin d'eau, de lumière et d'air. Elle n'a pas besoin de chaussures.
 R La mía se llama Flor. | Mine is called Flor. | La mienne s'appelle Flor.
-C Any school biology book (photosynthesis)
+C Wikipedia, "Photosynthesis"
 
 @biology,animals riddle 1 calm duck,egg
 Mamá me puso en un [nido=nest=nid]. Rompí mi casa con el <pico=beak=bec>. Digo pío. Soy un {pollito=chick=poussin}.
@@ -195,7 +195,7 @@ La fresa lleva las {semillas=seeds=graines} por <fuera=outside=dehors>, y el [to
 G The strawberry has its seeds on the outside, and the tomato on the inside. The watermelon has them where they bother you most. | La fraise a ses graines à l'extérieur, et la tomate à l'intérieur. La pastèque les a là où elles gênent le plus.
 R Las cuento en el plato. | I count them on the plate. | Je les compte dans l'assiette.
 K fresa | strawberry | fraise
-C Encyclopaedia Britannica, "strawberry" and "berry"
+C Wikipedia, "Strawberry"
 
 @biology,school_science diary 3 funny microscope,school
 Miré una gota de agua con el {microscopio=microscope=microscope}. Estaba llena de <bichos=tiny animals=petites bêtes> muy [ocupados=busy=occupés]. Les pedí <perdón=sorry (pedir perdón: to apologise)=pardon> y tiré el [vaso=glass=verre].
@@ -208,13 +208,13 @@ El pulpo tiene tres {corazones=hearts=cœurs} y la [sangre=blood=sang] <azul=blu
 G The octopus has three hearts and blue blood. When it gets frightened, it lets out ink. When it falls in love, it does not tell. | La pieuvre a trois cœurs et le sang bleu. Quand elle prend peur, elle lâche de l'encre. Quand elle tombe amoureuse, elle ne le dit pas.
 R Vive solo en una cueva. | It lives alone in a cave. | Elle vit seule dans une grotte.
 K pulpo | octopus | pieuvre
-C Smithsonian Ocean, "Cephalopods"
+C Wikipedia, "Octopus"
 
 @biology,nature fact 4 calm tree,leaf
-Los árboles nos dan el {oxígeno=oxygen=oxygène} que [respiramos=breathe=respirons]. Nunca han <mandado=sent=envoyé> la [factura=bill=facture].
-G Trees give us the oxygen we breathe. They have never sent the bill. | Les arbres nous donnent l'oxygène que nous respirons. Ils n'ont jamais envoyé la facture.
+Los árboles sueltan {oxígeno=oxygen=oxygène}, y nosotros lo [respiramos=breathe=respirons]. Nunca han <mandado=sent=envoyé> la [factura=bill=facture].
+G Trees give off oxygen, and we breathe it. They have never sent the bill. | Les arbres rejettent de l'oxygène, et nous le respirons. Ils n'ont jamais envoyé la facture.
 R Dale un abrazo a uno. | Give one a hug. | Fais un câlin à l'un d'eux.
-C Any school biology book (photosynthesis)
+C Wikipedia, "Photosynthesis"
 
 @biology,people_family saying 4 warm family,nose
 De mi abuelo heredé la {nariz=nose=nez}, el <apellido=surname=nom de famille> y las ganas de [discutir=argue=discuter] con la <radio=radio=radio>.
@@ -273,7 +273,7 @@ La bandera olímpica tiene cinco {anillos=rings=anneaux} entrelazados: azul, <ne
 G The Olympic flag has five linked rings: blue, black, red, yellow and green, on a white background. | Le drapeau olympique a cinq anneaux entrelacés : bleu, noir, rouge, jaune et vert, sur fond blanc.
 R Uno por cada continente. | One for each continent. | Un pour chaque continent.
 K bandera | flag | drapeau
-C International Olympic Committee, "The Olympic rings"
+C Wikipedia, "Olympic symbols"
 
 @colors_shapes,feelings saying 4 warm glasses,rose
 Lo ve todo de color de {rosa=pink, rose=rose}, hasta los lunes; nadie se <atreve=dares=ose> a decirle que le [cambiaron=changed, swapped=a échangé] los <lentes=glasses=lunettes>.
@@ -314,7 +314,7 @@ El pan se dora en el {horno=oven=four} porque el calor <transforma=transforms=tr
 G Bread browns in the oven because the heat transforms its sugars. The smell transforms the neighbours. | Le pain dore au four parce que la chaleur transforme ses sucres. L'odeur transforme les voisins.
 R Alguien toca a la puerta. | Somebody is knocking at the door. | Quelqu'un frappe à la porte.
 K se dora | browns | dore
-C Encyclopaedia Britannica, "Maillard reaction"
+C Wikipedia, "Maillard reaction"
 
 @cooking,people_family recipe 3 warm pot,grandmother
 Receta de la abuela: «Le echas {harina=flour=farine} hasta que esté». ¿Hasta que esté <qué=what=quoi>? «Hasta que esté [bien=right=bien], hija».
@@ -372,7 +372,7 @@ R Ahora lo usa una cebolla. | Now an onion wears it. | Maintenant, c'est un oign
 Para tejer con [agujas=needles=aiguilles] hacen falta {dos=two=deux}. Para el <ganchillo=crochet=crochet> basta un <gancho=hook=crochet>, y la otra mano cuida el [café=coffee=café].
 G To knit with needles you need two. For crochet one hook is enough, and the other hand looks after the coffee. | Pour tricoter, il faut deux aiguilles. Pour le crochet, un seul crochet suffit, et l'autre main surveille le café.
 R Mi primera bufanda quedó torcida. | My first scarf came out crooked. | Ma première écharpe était de travers.
-C Encyclopaedia Britannica, "crochet" and "knitting"
+C Wikipedia, "Crochet"; Wikipedia, "Knitting"
 
 @crochet_knitting,clothing joke 3 funny sweater,doll
 Lavé el suéter con agua {caliente=hot=chaude}. Ahora le queda <perfecto=perfectly=parfaitement> a la [muñeca=doll=poupée].
