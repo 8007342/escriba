@@ -13,7 +13,8 @@ word costs the handwriting reader, and what a model on the learner's own device 
   is enough to propose words to a person, and for "that could fit", never for "wrong".
 - A model small enough for a browser tab (0.5B) says yes to nearly everything. Asked for the likelihood of the sentence
   instead, it ranks 74 of 100 pairs rightly. Too weak.
-- One next step: try one small fill-in-the-blank model (mmBERT-small, 143 MB, MIT) on our test set, on this computer.
+- The next step was tried the same day, with the owner's yes: a small fill-in-the-blank model (mmBERT-small, 177 MB, MIT).
+  It ranks 76 to 78 of 100 pairs rightly. The bar was 90. So no trial on an iPad; stay with lists.
 
 Markers: **[opened]** I read the source; **[search]** seen in search results only, not relied on.
 
@@ -198,7 +199,7 @@ its format.
 
 | Model | Download | Languages | Licence | Verdict |
 |---|---|---|---|---|
-| mmBERT-small, int8 | 143 MB | over 1,800 | MIT | fills blanks by design: **try this first** |
+| mmBERT-small, int8 | 143 MB and a 34 MB tokenizer | over 1,800 | MIT | tried: 76 to 78% order, not enough |
 | multilingual-e5-small, int8 | 118 MB | many | not seen | embedding: section 1 rules the kind out |
 | Qwen2.5 0.5B, q4f16 | 483 MB | many | Apache 2.0 | too weak (56 to 74% order) |
 | Qwen3 0.6B, q4f16 | 570 MB | over 100 | Apache 2.0 | not measured; same class |
@@ -212,7 +213,7 @@ found no source I could open. One paper gives about 42 tokens a second for the 0
 
 | | Lists (shipped) | Small model on the device |
 |---|---|---|
-| Size | about 15 KB for each language | 143 MB and more |
+| Size | about 15 KB for each language | 177 MB and more |
 | Time | 25 ms for each word, for the reader | the same, and the model's own time |
 | Memory | nothing to speak of | 0.3 to 2 GB while it loads |
 | Languages | those somebody has read | many, unevenly: Arabic and Korean worst |
@@ -233,14 +234,33 @@ A second opinion, never a judge:
 It would be a switch, off until wanted, and not shown where the device cannot do it. The app works fully without it and
 offline, and the writing stays on the device: the model only ever sees the printed sentence and words from our own lists.
 
-### The one next step
+### The next step, tried: mmBERT-small
 
-Run **mmBERT-small** (`onnx-community/mmBERT-small-ONNX`, int8, 143 MB, MIT) on this computer over the 1,033 answers, as
-"weigh" was. It costs one download, which needs the owner's yes, and no change to the app. Go on to a trial on
-an iPad only if it ranks at least 90 of 100 pairs rightly in en, es and fr. If it does not, stay with lists: the gain of
-a model is then smaller than its download.
+The step proposed here was to run **mmBERT-small** over the 1,033 answers on this computer, and to go on to an iPad only if
+it ranked at least 90 of 100 pairs rightly in English, Spanish and French. The owner agreed, and it was done.
 
-A word of several pieces needs several passes, and a long and a short word do not compare fairly; the trial must settle that.
+| Way (the half kept apart) | en | es | fr | ar | ko | all |
+|---|---|---|---|---|---|---|
+| The word hidden at once | 80% | 68% | 83% | 71% | 79% | 76% |
+| One piece of the word hidden at a time | 82% | 76% | 82% | 68% | 57% | 76% |
+| One piece of the whole sentence at a time | 89% | 75% | 83% | 61% | 61% | 78% |
+| For comparison: 14B shots | 97% | 97% | 95% | 81% | 88% | 94% |
+
+**The bar is not met**, in any language or by any way. By kind (the word hidden at once, all answers), it ranks the
+right word above nonsense in 92% of pairs and above a wrong form in 85%, but above a word that says the opposite in only
+61% and above a wrong gender or number in 72%: the same weak places as the large model, only worse.
+
+- **The file is a conversion.** It is `onnx/model_int8.onnx` of `onnx-community/mmBERT-small-ONNX`, revision 80c30b2, made
+  smaller (int8) by that group, not the authors' own file (theirs, `jhu-clsp/mmBERT-small`, is a pickle, which we do not
+  load). Part of the poor result may be the conversion, not the model. It was not compared with the full-size file.
+- It was checked that the model works as meant: it fills "The capital of France is ..." with Paris.
+- **Size:** 143 MB, and 34 MB for the tokenizer. **Memory** in Python: about 1.3 GB after the first answers, 0.4 GB of it
+  the tokenizer. In a browser it will differ, but that is near the limit of a tab on an iPad.
+- **Time** for one word, one thread of this processor, while other work ran: 280 ms in the middle, 503 ms for the slowest
+  5%. An iPad was not measured.
+
+So: stay with lists, and use the large model only on our own computer, to propose words. Look again when a small model
+comes that ranks above 90 on this test set. `tool/scribbles/also/fill.py` runs any model of this kind.
 
 ## Not known
 
