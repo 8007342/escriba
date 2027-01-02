@@ -565,9 +565,10 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     _clearCard();
     _planner = null;
     // Someone who understands a language in these letters can write them: no
-    // question, a short probe finds out. Children start guided everywhere.
+    // question, words from the first card, or outside Latin a short probe
+    // that begins with words. Children start guided everywhere.
     final guided = config.startsGuided(_learnerProfile);
-    final writes = guided ? const <String>[] : s.unplacedTargets.where(s.writesAlready).toList();
+    final writes = guided ? const <String>[] : s.unplacedTargets.where((t) => s.nearnessOf(t).sameScript).toList();
     if (writes.isNotEmpty) {
       unawaited(s.saveProficiency([
         for (final t in writes) learning.ScriptProficiency.fromReport(t, learning.SelfReport.fluent),

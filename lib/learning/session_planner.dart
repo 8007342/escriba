@@ -1933,7 +1933,7 @@ class SessionPlanner {
           final c = _Cand(w, _Kind.word, st?.level ?? _wordStart(w).level, CardPurpose.word);
           if (_choice.elsewhere(w) > 0) {
             resting.add(c);
-          } else if (fresh++ < 3) {
+          } else if (!_putOff.contains(w.stateKey) && fresh++ < 3) {
             yield c;
           }
         } else if (state == MasteryState.learning) {
@@ -1965,18 +1965,19 @@ class SessionPlanner {
     }
     int times(_Cand c) => asked[c.item.stateKey] ?? 0;
     final seen = <String>{};
-    final out = <(double, _Cand)>[];
+    final out = <(double, _Cand)>[], easy = <(double, _Cand)>[];
     for (final script in _activeScripts) {
       for (final item in [..._byScript[script] ?? const <LearningItem>[], ..._words[script] ?? const <LearningItem>[]]) {
         if (!_owns(script, item.stateKey) || !seen.add(item.stateKey)) continue;
         final st = _state(item.stateKey);
-        if (!(item.isWord ? focus.mode.admitsWords : focus.mode.admitsLetters) || _near.tooEasy(item)) continue;
+        if (!(item.isWord ? focus.mode.admitsWords : focus.mode.admitsLetters)) continue;
         if (st == null || !st.state.isAcquiredOrBetter || st.isDue(now) || isSetAside(item.stateKey) || !_canAsk(item)) continue;
         var weak = st.card == null ? 0.5 : _scheduler.retrievability(st.card!, now);
         weak -= 0.2 * st.progress.recentFailures.length;
-        out.add((weak, _Cand(item, _Kind.extra, st.level, CardPurpose.consolidation)));
+        (_near.tooEasy(item) ? easy : out).add((weak, _Cand(item, _Kind.extra, st.level, CardPurpose.consolidation)));
       }
     }
+    if (out.isEmpty) out.addAll(easy);
     out.sort((a, b) {
       final c = times(a.$2).compareTo(times(b.$2));
       return c != 0 ? c : a.$1.compareTo(b.$1);

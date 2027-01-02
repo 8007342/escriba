@@ -183,7 +183,7 @@ class _QuickPageState extends State<QuickPage> {
             if (vm.canGoAcross)
               _Action(
                 key: const Key('quick-across'),
-                label: 'this word in another language',
+                label: 'in another language',
                 onTap: () {
                   vm.goAcross();
                   widget.onLeaf?.call(PracticeLeaf.now);
