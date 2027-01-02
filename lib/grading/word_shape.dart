@@ -333,7 +333,7 @@ class WordComparison {
         if (!separateDots || !_isDot(fitted[i], ref)) ...s,
     ]) ?? ib;
 
-    var isDot = [for (final s in fitted) separateDots && _isDot(s, ref)];
+    var isDot = _pieces(fitted, [for (final s in fitted) separateDots && _isDot(s, ref)], ref);
     late List<List<P2>> ink;
     late Float64List inkDt;
     var windows = const <WordWindow>[];
@@ -349,7 +349,8 @@ class WordComparison {
       );
       windows = _align(ref, [for (final s in ink) ...s], inkDt, t);
       if (!separateDots || pass > 0) break;
-      final again = [for (final s in fitted) _isDot(_unshift(s, windows), ref)];
+      final there = [for (final s in fitted) _unshift(s, windows)];
+      final again = _pieces(there, [for (final s in there) _isDot(s, ref)], ref);
       if (Iterable<int>.generate(again.length).every((i) => again[i] == isDot[i])) break;
       isDot = again;
     }
@@ -604,6 +605,31 @@ class WordComparison {
       return onLetters > 2.5 && (onLetters > 6 || toDots < 0.3 * kWordEm || e < 0.06 * kWordEm || !ref.dotsPlaced);
     }
     return toDots < 0.35 * kWordEm && onLetters > (ref.arabic ? 3 : 4);
+  }
+
+  /// [isDot] without the pieces of an Arabic letter, when there are more dots
+  /// than the word has: a hand that lifts at every joint leaves some as small
+  /// as a tap, on the letter and next to its other strokes.
+  static List<bool> _pieces(List<List<P2>> strokes, List<bool> isDot, WordReference ref) {
+    if (!ref.arabic) return isDot;
+    final out = [...isDot];
+    var have = 0;
+    final doubtful = <(double, int)>[];
+    for (final (i, s) in strokes.indexed) {
+      if (!out[i]) continue;
+      have += _countOf(s, ref).$1;
+      final off = s.fold(0.0, (a, p) => a + math.min(20.0, _at(ref.dt, ref.skeleton, p.x, p.y))) / s.length;
+      if (off <= 0.045 * kWordEm) doubtful.add((_distanceToDots(centroid(s), ref), i));
+    }
+    doubtful.sort((a, b) => b.$1.compareTo(a.$1));
+    for (final (_, i) in doubtful) {
+      if (have <= ref.dotCount) break;
+      final joins = strokes.indexed.any((o) => !out[o.$1] && strokes[i].any((p) => o.$2.any((q) => q.distanceTo(p) < 0.08 * kWordEm)));
+      if (!joins) continue;
+      out[i] = false;
+      have -= _countOf(strokes[i], ref).$1;
+    }
+    return out;
   }
 
   /// How many dots one stroke can stand for.
