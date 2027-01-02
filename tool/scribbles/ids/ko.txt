@@ -406,7 +406,7 @@ ko.school_science.101
 ko.feelings.101
 ko.food.102
 ko.nature.101
-ko.animals.101
+ko.sea.101
 ko.actions.101
 ko.actions.102
 ko.actions.103
@@ -496,12 +496,12 @@ ko.sports.103
 ko.sports.104
 ko.sports.105
 ko.sports.106
-ko.sea.101
 ko.sea.102
 ko.sea.103
 ko.sea.104
 ko.sea.105
 ko.sea.106
+ko.sea.107
 ko.astronomy.101
 ko.astronomy.102
 ko.astronomy.103
@@ -593,7 +593,7 @@ ko.business.104
 ko.countries.101
 ko.countries.102
 ko.travel_places.101
-ko.animals.102
+ko.animals.101
 ko.cooking.109
 ko.cooking.110
 ko.crochet_knitting.107

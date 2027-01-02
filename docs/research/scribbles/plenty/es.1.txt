@@ -84,11 +84,10 @@ G Dear library: I am returning the book late, but I read it twice. I think that 
 R Dejé una flor en la página diez. | I left a flower on page ten. | J'ai laissé une fleur à la page dix.
 
 @art_books,money_shopping joke 3 funny painting,money
-—Este cuadro está {vacío=empty=vide} y cuesta mil pesos. / —Se llama «[Vaca=cow=vache] comiendo hierba». / —¿Y la <hierba=grass=herbe>? / —Se la comió.
-G "This picture is empty and it costs a thousand pesos." / "It is called 'Cow eating grass'." / "And the grass?" / "She ate it." | « Ce tableau est vide et il coûte mille pesos. » / « Il s'appelle "Vache mangeant de l'herbe". » / « Et l'herbe ? » / « Elle l'a mangée. »
-R El marco es bonito. | The frame is nice. | Le cadre est joli.
-K cuadro | picture | tableau
-!joke The grass has been eaten, and a cow does not stay where there is no grass: so the picture is white. | L'herbe est mangée, et une vache ne reste pas là où il n'y a plus d'herbe : le tableau est donc blanc.
+—Este {retrato=portrait=portrait} me sigue con los <ojos=eyes=yeux> por toda la sala. / —Claro, señora. Todavía no ha pagado la [entrada=ticket=entrée].
+G "This portrait follows me with its eyes all around the room." / "Of course, madam. You have not paid for your ticket yet." | « Ce portrait me suit des yeux dans toute la salle. » / « Bien sûr, madame. Vous n'avez pas encore payé l'entrée. »
+R La taquilla está a la izquierda. | The ticket office is on the left. | La caisse est à gauche.
+K sala | room | salle
 
 @art_books,feelings saying 4 warm book,friend
 Un buen <libro=book=livre> es como un buen [amigo=friend=ami]: te hace <reír=laugh=rire>, te dice la {verdad=truth=vérité} y nunca te lo devuelven.
@@ -228,12 +227,12 @@ Silencio. Solo / mi {corazón=heart=cœur} sigue [contando=counting=compter]. / 
 G Silence. Only / my heart goes on counting. / It never says how much. | Silence. Seul / mon cœur continue de compter. / Il ne dit jamais combien.
 R Duerme la casa entera. | The whole house is asleep. | Toute la maison dort.
 
-@biology,animals joke 3 funny worm,apple
-¿Qué es peor que encontrar un [gusano=worm=ver] en tu <manzana=apple=pomme>? Encontrar {medio=half a=la moitié d'un}.
-G What is worse than finding a worm in your apple? Finding half a worm. | Qu'y a-t-il de pire que de trouver un ver dans ta pomme ? N'en trouver que la moitié.
-R Ya no tengo hambre. | I am not hungry any more. | Je n'ai plus faim.
-K peor | worse | pire
-!joke If there is only half of it, the other half has been eaten. | S'il n'en reste que la moitié, l'autre a été mangée.
+@biology,animals joke 3 funny caterpillar,leaf
+—Mamá, de mayor quiero {volar=to fly=voler}. / —Claro, hijo. Pero primero termina la <hoja=leaf=feuille>, dijo la [oruga=caterpillar=chenille].
+G "Mum, when I grow up I want to fly." / "Of course, son. But first finish your leaf," said the caterpillar. | « Maman, quand je serai grande, je veux voler. » / « Bien sûr. Mais finis d'abord ta feuille », dit la chenille.
+R Y después, una buena siesta. | And then a good nap. | Et après, une bonne sieste.
+K de mayor | when I am grown up | quand je serai grand
+!joke Caterpillars eat, sleep in a cocoon and really do fly when they grow up. | Les chenilles mangent, dorment dans un cocon et, une fois grandes, volent vraiment.
 
 @biology,gardening,weather saying 4 calm plant,cactus
 El {cactus=cactus=cactus} no se queja de la [sequía=drought=sécheresse]: guarda <agua=water=eau>, echa [espinas=spines, thorns=épines] y espera a que alguien se siente.

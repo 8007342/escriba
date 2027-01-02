@@ -31,8 +31,7 @@
 @art_books.105
 = times | fois
 @art_books.106
-= empty | vide
-!joke The grass has been eaten, and a cow does not stay where there is no grass: so the picture is white. | L'herbe est mangée, et une vache ne reste pas là où il n'y a plus d'herbe : le tableau est donc blanc.
+= portrait | portrait
 @art_books.107
 = truth | vérité
 @art_books.108
@@ -86,8 +85,8 @@
 @biology.110
 = heart | cœur
 @biology.111
-= half a | la moitié d'un
-!joke If there is only half of it, the other half has been eaten. | S'il n'en reste que la moitié, l'autre a été mangée.
+= to fly | voler
+!joke Caterpillars eat, sleep in a cocoon and really do fly when they grow up. | Les chenilles mangent, dorment dans un cocon et, une fois grandes, volent vraiment.
 @biology.112
 = cactus | cactus
 @colors_shapes.101
@@ -241,8 +240,7 @@
 @physics.105
 = less | moins
 @physics.106
-= light bulb | ampoule
-!joke You turn a bulb to screw it in. Turning everything else would do the same, with more work. | Une ampoule se visse en tournant. Faire tourner tout le reste donnerait le même résultat, avec plus de travail.
+= light | lumière
 @physics.107
 = light | lumière
 !usage It is the refrigerator talking. | C'est le réfrigérateur qui parle.
@@ -261,7 +259,7 @@
 @sports.102
 = gym | salle de sport
 @sports.103
-= second | deuxième
+= minutes | minutes
 @sports.104
 = last | dernier
 @sports.105
@@ -322,7 +320,7 @@
 = sun | soleil
 @weather.103
 = heat | chaud
-!untrue No hen can do that. It only says how hot it is. | Aucune poule ne peut faire ça. Ça dit juste combien il fait chaud.
+!untrue Ice cream cannot talk. It only says how hot it is. | La glace ne parle pas. Ça dit juste combien il fait chaud.
 @weather.104
 = March | mars
 !usage A Mexican saying: in February and March the weather changes all day long. | Un dicton mexicain : en février et en mars, le temps change toute la journée.
@@ -342,7 +340,7 @@
 @technology.104
 = zero | zéro
 @technology.105
-= human | humain
+= remembers | se souvient de
 @technology.106
 = hunting | chassant
 !pun Ratón is the animal and also the thing that moves the arrow on a screen. | « Ratón », c'est l'animal et aussi l'objet qui bouge la flèche à l'écran.

@@ -70,13 +70,13 @@ N
 ~ 밤 [bam] | night | noche | nuit
 ~ 밤 [bam] | chestnut | castaña | châtaigne
 
-@animals,feelings,actions pun 3 funny letter,animal
-아무리 <빨라도=however fast it is=por rápido que sea=même très rapide> 탈 수 없는 [말=horse; word=caballo; palabra=cheval ; parole]은? {거짓말=a lie=mentira=mensonge}!
-G Which mal can you never ride, however fast it is? A lie! | ¿Qué mal no se puede montar, por rápido que sea? ¡Una mentira! | Quel mal ne peut-on jamais monter, même s'il est très rapide ? Le mensonge !
-R 금방 들켜요. | You are soon found out. | Enseguida te descubren. | On est vite découvert.
-K 탈 수 없는 | that you cannot ride | que no se puede montar | qu'on ne peut pas monter
+@sea,food,body_health pun 3 funny pear,boat
+바다에도 <떠=float=flota=flotte> 있고, [나무=tree=árbol=arbre]에도 달려 있고, 밥을 많이 먹으면 나와요. 뭘까요? {배=boat; pear; belly=barco; pera; barriga=bateau ; poire ; ventre}!
+G One floats on the sea, one hangs on a tree, and one sticks out when you eat a lot. What is it? Bae! | Uno flota en el mar, otra cuelga del árbol y otra sale cuando comes mucho. ¿Qué es? ¡Bae! | L'un flotte sur la mer, l'autre pend à l'arbre, et le dernier sort quand on mange beaucoup. Qu'est-ce que c'est ? Bae !
+R 나는 셋 다 좋아해요. | I like all three. | Me gustan los tres. | J'aime les trois.
+K 바다 | sea | mar | mer
 N
-!pun Mal is a horse and mal is also a word. A lie, geojinmal, ends in the same mal. | Mal es caballo y también palabra. Mentira, geojinmal, termina en ese mal. | Mal, c'est un cheval et aussi une parole. Mensonge, geojinmal, finit par ce mal.
-~ 말 [mal] | horse | caballo | cheval
-~ 말 [mal] | word, speech | palabra, habla | parole
-~ 거짓말 [geojinmal] | a lie | mentira | mensonge
+!pun Bae is a boat, a pear and the belly. | Bae es un barco, una pera y la barriga. | Bae, c'est un bateau, une poire et le ventre.
+~ 배 [bae] | boat | barco | bateau
+~ 배 [bae] | pear | pera | poire
+~ 배 [bae] | belly | barriga | ventre

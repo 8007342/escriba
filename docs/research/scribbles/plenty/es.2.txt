@@ -247,11 +247,10 @@ K portero | goalkeeper | gardien
 C NASA, "Moon Facts" (gravity one sixth of the Earth's)
 
 @physics,technology joke 3 funny lamp,laboratory
-¿Cuántos <físicos=physicists=physiciens> hacen falta para cambiar una {bombilla=light bulb=ampoule}? Dos: uno la sujeta y el otro gira el [universo=universe=univers].
-G How many physicists does it take to change a light bulb? Two: one holds it and the other turns the universe. | Combien faut-il de physiciens pour changer une ampoule ? Deux : l'un la tient et l'autre fait tourner l'univers.
-R Seguimos a oscuras. | We are still in the dark. | On est toujours dans le noir.
-K sujeta | holds | tient
-!joke You turn a bulb to screw it in. Turning everything else would do the same, with more work. | Une ampoule se visse en tournant. Faire tourner tout le reste donnerait le même résultat, avec plus de travail.
+La física lo sabía todo sobre la {luz=light=lumière}: lo rápida que es, lo lejos que llega y cuántos [colores=colours=couleurs] tiene. Solo no sabía dónde estaba el <interruptor=switch=interrupteur>.
+G The physicist knew everything about light: how fast it is, how far it goes and how many colours it has. She only did not know where the switch was. | La physicienne savait tout sur la lumière : sa vitesse, sa portée et le nombre de ses couleurs. Elle ignorait seulement où était l'interrupteur.
+R Estaba detrás de la puerta. | It was behind the door. | Il était derrière la porte.
+K rápida | fast | rapide
 
 @physics,home riddle 3 funny kitchen,night
 Si <cierras=close=fermes> mi puerta, se apaga mi {luz=light=lumière}, pero nunca podrás estar [seguro=sure=sûr]. Estoy frío y lleno de <queso=cheese=fromage>.
@@ -296,10 +295,10 @@ Hoy, {gimnasio=gym=salle de sport} a las siete. Si <llueve=it rains=il pleut>, [
 G Gym today at seven. If it rains, sofa. It looks like rain. | Aujourd'hui, salle de sport à sept heures. S'il pleut, canapé. On dirait qu'il pleut.
 R La toalla sigue doblada. | The towel is still folded. | La serviette est toujours pliée.
 
-@sports,numbers_math dialogue 2 funny running,medal
-—Llegué {segunda=second=deuxième} en la <carrera=race=course>. / —¡Bravo! ¿Cuántas [corrían=were running=couraient]? / —<Dos=two=deux>.
-G "I came second in the race." / "Bravo! How many were running?" / "Two." | « Je suis arrivée deuxième à la course. » / « Bravo ! Vous étiez combien à courir ? » / « Deux. »
-R La otra era mi abuela. | The other one was my grandmother. | L'autre, c'était ma grand-mère.
+@sports,numbers_math dialogue 2 funny running,clock
+—Hoy corrí <diez=ten=dix> {minutos=minutes=minutes}. / —¡Qué bien! ¿Por el [parque=park=parc]? / —Detrás del <autobús=bus=bus>.
+G "Today I ran for ten minutes." / "Well done! In the park?" / "Behind the bus." | « Aujourd'hui, j'ai couru dix minutes. » / « Bravo ! Au parc ? » / « Derrière le bus. »
+R Mañana salgo antes. | Tomorrow I will leave earlier. | Demain, je pars plus tôt.
 
 @sports,school_science diary 2 warm medal,school
 Llegué el {último=last=dernier}, pero mis [amigos=friends=amis] me esperaron en la <meta=finish=arrivée>. Nadie tuvo <sed=thirst=soif>: había limonada.
@@ -451,11 +450,12 @@ El pronóstico dice {sol=sun=soleil}. La [gata=cat=chatte] miró por la <puerta=
 G The forecast says sun. The cat looked out of the door, turned around and went back to bed. I believe her. | La météo annonce du soleil. La chatte a regardé par la porte, a fait demi-tour et est retournée au lit. Moi, je la crois, elle.
 R Llévate el paraguas grande. | Take the big umbrella. | Prends le grand parapluie.
 
-@weather,food joke 2 funny sun,egg
-Hace tanto {calor=heat=chaud} que las <gallinas=hens=poules> ponen [huevos=eggs=œufs] <cocidos=boiled=durs>.
-G It is so hot that the hens are laying boiled eggs. | Il fait si chaud que les poules pondent des œufs durs.
-R Vamos a la sombra. | Let us go into the shade. | Allons à l'ombre.
-!untrue No hen can do that. It only says how hot it is. | Aucune poule ne peut faire ça. Ça dit juste combien il fait chaud.
+@weather,food joke 2 funny sun,kitchen
+Hace tanto {calor=heat=chaud} que el <helado=ice cream=glace> me pidió una [silla=chair=chaise] en la sombra.
+G It is so hot that the ice cream asked me for a chair in the shade. | Il fait si chaud que la glace m'a demandé une chaise à l'ombre.
+R Y un vaso de agua fría. | And a glass of cold water. | Et un verre d'eau froide.
+K sombra | shade | ombre
+!untrue Ice cream cannot talk. It only says how hot it is. | La glace ne parle pas. Ça dit juste combien il fait chaud.
 
 @weather,time_calendar proverb 3 calm flower,rain
 Febrero <loco=crazy=fou> y {marzo=March=mars} otro poco: por la mañana, [bufanda=scarf=écharpe], y por la tarde, <helado=ice cream=glace>.
@@ -503,10 +503,10 @@ R Yo uso todos mis dedos. | I use all my fingers. | Moi, j'utilise tous mes doig
 C Encyclopaedia Britannica, "binary number system"
 
 @technology,work saying 4 funny computer,clock
-Errar es {humano=human=humain}; <borrar=to delete=effacer> toda la [carpeta=folder=dossier] un <viernes=Friday=vendredi> a las cinco requiere una computadora.
-G To err is human; to delete the whole folder on a Friday at five takes a computer. | L'erreur est humaine ; effacer tout le dossier un vendredi à cinq heures demande un ordinateur.
-R Guarda todo dos veces. | Save everything twice. | Enregistre tout deux fois.
-K Errar | to make mistakes | se tromper
+La computadora {recuerda=remembers=se souvient de} todo lo que guardo. Yo recuerdo que lo <guardé=saved=ai enregistré>. Ninguno de los dos sabe en qué [carpeta=folder=dossier].
+G The computer remembers everything I save. I remember that I saved it. Neither of us knows in which folder. | L'ordinateur se souvient de tout ce que j'enregistre. Moi, je me souviens de l'avoir enregistré. Aucun de nous deux ne sait dans quel dossier.
+R Se llama «Nuevo nuevo final». | It is called "New new final". | Il s'appelle « Nouveau nouveau final ».
+K Ninguno | neither | aucun
 
 @technology,animals joke 3 funny computer,mouse
 Mi <gato=cat=chat> no entiende la tecnología: lleva una semana {cazando=hunting=chassant} el [ratón=mouse=souris] y todavía no <encuentra=finds=trouve> por dónde se come.

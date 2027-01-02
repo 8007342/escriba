@@ -221,7 +221,7 @@ class ScribbleDeck {
   ScribbleSentence? current;
 
   /// The look of this showing.
-  int get seed => hash32([_seed, position]);
+  int get seed => hash32([_seed, 0, position]); // the 0: pages look as they did in 1.3.0
 
   /// The next one, always another than the last.
   ScribbleSentence? next(DateTime now) {

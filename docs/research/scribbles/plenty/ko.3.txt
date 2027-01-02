@@ -211,12 +211,11 @@ R 등뼈가 쉬는 덕분이다. | It is because the spine relaxes. | Es porque 
 K 우주 | space | espacio | espace
 C NASA, "Human body in space"
 
-@astronomy,food,travel_places joke 2 funny restaurant,moon
-달에 {식당=restaurant=restaurante=restaurant}이 생겼다. 음식은 [맛있는데=tasty but=rico, pero=bon, mais] <분위기=mood; atmosphere=ambiente; atmósfera=ambiance ; atmosphère>가 없다.
-G A restaurant opened on the moon. The food is good, but there is no atmosphere. | Abrieron un restaurante en la luna. La comida es rica, pero no hay ambiente. | Un restaurant a ouvert sur la lune. C'est bon, mais il n'y a pas d'ambiance.
-R 전망은 정말 좋다. | The view is really good. | La vista es magnífica. | La vue est vraiment belle.
-K 음식 | food | comida | nourriture
-!joke The moon has no air, and the restaurant is not cosy. Korean has one word, bunwigi, for the mood of a place. | En la luna no hay aire y el lugar no es acogedor. Bunwigi es el ambiente de un sitio. | La lune n'a pas d'air, et le lieu n'est pas chaleureux. Bunwigi, c'est l'ambiance d'un endroit.
+@astronomy,food,travel_places joke 2 funny astronaut,bread
+"우주에서는 {국=soup=sopa=soupe}을 어떻게 먹어요?" "[빨리=fast=rápido=vite] 먹어야 해요. 안 그러면 숟가락보다 <먼저=first=antes=avant> 가요."
+G "How do you eat soup in space?" "You have to be fast. If not, it leaves before the spoon does." | «¿Cómo se come la sopa en el espacio?». «Hay que ser rápido. Si no, se va antes que la cuchara». | « Comment mange-t-on la soupe dans l'espace ? » « Il faut être rapide. Sinon, elle part avant la cuillère. »
+R 저기 당근이 지나가요. | A carrot is going by over there. | Por allá pasa una zanahoria. | Une carotte passe là-bas.
+K 우주 | space | espacio | espace
 
 @astronomy,technology,countries fact 4 excited rocket,globe
 한국은 이천이십이 년에 {로켓=rocket=cohete=fusée} '누리호'로 [위성=satellites=satélites=satellites]을 우주에 올렸다. <이름=name=nombre=nom>은 '온 세상'이라는 뜻이다.

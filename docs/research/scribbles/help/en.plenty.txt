@@ -137,7 +137,7 @@
 = cocinero | cuisinier
 @cooking.107
 = calor | chaud
-!untrue A joke: no hen can do that. It only says that the day is very warm. | Una broma: ninguna gallina puede. Solo dice que hace muchísimo calor. | Une blague : aucune poule ne peut. Cela dit juste qu'il fait très, très chaud.
+!untrue The kitchen is not really hotter than the stove. It only says how hot the day is. | La cocina no está de verdad más caliente que la estufa. Solo dice cuánto calor hace. | La cuisine n'est pas vraiment plus chaude que la cuisinière. Ça dit juste combien il fait chaud.
 @cooking.108
 = media | la moitié de
 @cooking.109
@@ -247,8 +247,7 @@
 @physics.107
 = alto | haut
 @physics.108
-= bombilla | ampoule
-!joke You turn a bulb to screw it in. Holding it still and turning everything else would do the same, only with more work. | Una bombilla se enrosca girándola. Sujetarla quieta y girar todo lo demás serviría igual, pero con más trabajo. | Une ampoule se visse en tournant. La tenir et faire tourner tout le reste donnerait le même résultat, avec plus de travail.
+= luz | lumière
 @physics.109
 = terminó | a fini
 @physics.110
@@ -337,7 +336,7 @@
 @technology.105
 = calcetín | chaussette
 @technology.106
-= humano | humain
+= computadora | ordinateur
 @technology.107
 = señal | réseau
 @money_shopping.101

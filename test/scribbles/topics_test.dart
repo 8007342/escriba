@@ -67,7 +67,8 @@ void main() {
     final s = await testServices();
     for (final e in index.languages.entries) {
       expect(s.catalog.track(e.value.track), isNotNull, reason: e.key);
-      expect(loadShippedSentences(e.key), hasLength(e.value.sentences));
+      // A further gap of a sentence has a letter behind its id.
+      expect(loadShippedSentences(e.key).where((x) => x.id.contains(RegExp(r'\d$'))), hasLength(e.value.sentences));
       expect(File('assets/scribbles/${e.key}.json').existsSync(), isTrue);
     }
     expect(index.topicsFor(['es']), contains('business'));

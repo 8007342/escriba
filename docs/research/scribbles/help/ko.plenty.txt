@@ -40,13 +40,13 @@
 !pun Bam is the night, and bam is also a chestnut. | Bam es la noche y también una castaña. | Bam, c'est la nuit, et aussi une châtaigne.
 ~ 밤 [bam] | night | noche | nuit
 ~ 밤 [bam] | chestnut | castaña | châtaigne
-@animals.101 no
-= a lie | mentira | mensonge
-=b horse; word | caballo; palabra | cheval ; parole
-!pun Mal is a horse and mal is also a word. A lie, geojinmal, ends in the same mal. | Mal es caballo y también palabra. Mentira, geojinmal, termina en ese mal. | Mal, c'est un cheval et aussi une parole. Mensonge, geojinmal, finit par ce mal.
-~ 말 [mal] | horse | caballo | cheval
-~ 말 [mal] | word, speech | palabra, habla | parole
-~ 거짓말 [geojinmal] | a lie | mentira | mensonge
+@sea.101 no
+= boat; pear; belly | barco; pera; barriga | bateau ; poire ; ventre
+=b tree | árbol | arbre
+!pun Bae is a boat, a pear and the belly. | Bae es un barco, una pera y la barriga. | Bae, c'est un bateau, une poire et le ventre.
+~ 배 [bae] | boat | barco | bateau
+~ 배 [bae] | pear | pera | poire
+~ 배 [bae] | belly | barriga | ventre
 @actions.101
 = walk | camino | marche
 @actions.102
@@ -156,8 +156,8 @@
 @numbers_math.104
 = twelve | doce | douze
 @numbers_math.105
-= pieces | trozos | parts
-!joke Cutting the pizza into fewer pieces does not make it smaller. | Cortar la pizza en menos trozos no la hace más pequeña. | Couper la pizza en moins de parts ne la rend pas plus petite.
+= equally | en partes iguales | en parts égales
+=b ruler | regla | règle
 @time_calendar.101
 = birthday | cumpleaños | anniversaire
 =b today | hoy | aujourd'hui
@@ -269,20 +269,20 @@
 @sports.106
 = wave | ola | vague
 =b seagulls | gaviotas | mouettes
-@sea.101
-= blue and | azul y | bleue et
 @sea.102
-= sea | mar | mer
+= blue and | azul y | bleue et
 @sea.103
+= sea | mar | mer
+@sea.104
 = haenyeo, woman diver | haenyeo, buceadora | haenyeo, plongeuse
 =b whistle | silbido | sifflement
-@sea.104
+@sea.105
 = hands, paws | manos, patas | mains, pattes
 =b waves | olas | vagues
-@sea.105
+@sea.106
 = ship | barco | bateau
 =b is calm | está en calma | est calme
-@sea.106
+@sea.107
 = sound | sonido | son
 =b echo | eco | écho
 @astronomy.101
@@ -293,8 +293,7 @@
 @astronomy.103
 = body height | estatura | taille
 @astronomy.104
-= restaurant | restaurante | restaurant
-!joke The moon has no air, and the restaurant is not cosy. Korean has one word, bunwigi, for the mood of a place. | En la luna no hay aire y el lugar no es acogedor. Bunwigi es el ambiente de un sitio. | La lune n'a pas d'air, et le lieu n'est pas chaleureux. Bunwigi, c'est l'ambiance d'un endroit.
+= soup | sopa | soupe
 @astronomy.105
 = rocket | cohete | fusée
 =b satellites | satélites | satellites
@@ -508,7 +507,7 @@
 @travel_places.101
 = swimming | nadar | nager
 =b hot spring | aguas termales | source chaude
-@animals.102
+@animals.101
 = hedgehog | erizo | hérisson
 =b balloon | globo | ballon
 @cooking.109

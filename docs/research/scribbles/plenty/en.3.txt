@@ -44,11 +44,11 @@ K weigh | pesas | pèses
 C NASA, "Moon Facts" (gravity one sixth of the Earth's)
 
 @physics,technology joke 3 funny lamp,laboratory
-How many physicists does it take to change a {light bulb=bombilla=ampoule}? Two: one to <hold=sujetar=tenir> it and one to turn the whole [universe=universo=univers].
-G ¿Cuántos físicos hacen falta para cambiar una bombilla? Dos: uno la sujeta y el otro hace girar todo el universo. | Combien de physiciens faut-il pour changer une ampoule ? Deux : un pour la tenir et un pour faire tourner tout l'univers.
-R The room is still dark. | El cuarto sigue a oscuras. | La pièce est toujours dans le noir.
-K change | cambiar | changer
-!joke You turn a bulb to screw it in. Holding it still and turning everything else would do the same, only with more work. | Una bombilla se enrosca girándola. Sujetarla quieta y girar todo lo demás serviría igual, pero con más trabajo. | Une ampoule se visse en tournant. La tenir et faire tourner tout le reste donnerait le même résultat, avec plus de travail.
+The physicist knew everything about {light=luz=lumière}: how fast it is, how far it goes, and how many [colours=colores=couleurs] it has. She only did not know where the <switch=interruptor=interrupteur> was.
+G La física lo sabía todo sobre la luz: lo rápida que es, lo lejos que llega y cuántos colores tiene. Solo no sabía dónde estaba el interruptor. | La physicienne savait tout sur la lumière : sa vitesse, sa portée et le nombre de ses couleurs. Elle ignorait seulement où était l'interrupteur.
+R It was behind the door. | Estaba detrás de la puerta. | Il était derrière la porte.
+K physicist | física | physicienne
+K fast | rápida | rapide
 
 @physics,time_calendar diary 3 funny clock,school
 The physics <lesson=clase=cours> was about time. It [began=empezó=a commencé] at nine and {ended=terminó=a fini} at ten, but not for those of us who <watched=mirábamos=regardaient> the clock.
@@ -278,11 +278,12 @@ G La inteligencia artificial puede escribir mis cartas y planear mi semana, pero
 R Mine are both blue. | Los míos son los dos azules. | Les miennes sont toutes les deux bleues.
 K find | encontrar | trouver
 
-@technology,time_calendar proverb 4 funny computer,clock
-To <err=errar=se tromper> is {human=humano=humain}; to delete the whole [folder=carpeta=dossier] at five on a <Friday=viernes=vendredi> takes a computer, too.
-G Errar es humano; para borrar toda la carpeta un viernes a las cinco hace falta también una computadora. | L'erreur est humaine ; pour effacer tout le dossier un vendredi à cinq heures, il faut en plus un ordinateur.
-R Save everything twice. | Guarda todo dos veces. | Enregistre tout deux fois.
-K delete | borrar | effacer
+@technology,work saying 4 funny computer,clock
+My {computer=computadora=ordinateur} remembers everything I save. I <remember=recuerdo=me souviens> that I saved it. Neither of us knows in which [folder=carpeta=dossier].
+G Mi computadora recuerda todo lo que guardo. Yo recuerdo que lo guardé. Ninguno de los dos sabe en qué carpeta. | Mon ordinateur se souvient de tout ce que j'enregistre. Moi, je me souviens de l'avoir enregistré. Aucun de nous deux ne sait dans quel dossier.
+R The file is called "New new final". | El archivo se llama «Nuevo nuevo final». | Le fichier s'appelle « Nouveau nouveau final ».
+K everything | todo | tout
+K Neither | ninguno | aucun
 
 @technology,nature haiku 5 poetic phone,moon
 No {signal=señal=réseau} up here. / I hold the phone to the [stars=estrellas=étoiles] / and they <pick up=contestan=décrochent> first.

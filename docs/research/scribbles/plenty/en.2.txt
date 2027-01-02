@@ -85,12 +85,12 @@ G Una cucharada de azúcar para el pastel, una para el cocinero, otra más para 
 R The bowl is almost empty. | El cuenco está casi vacío. | Le bol est presque vide.
 K spoon | cucharada | cuillère
 
-@cooking,weather saying 3 funny sun,egg
-It is so {hot=calor=chaud} today that the [hens=gallinas=poules] are <laying=poniendo=pondent> boiled eggs.
-G Hoy hace tanto calor que las gallinas ponen huevos duros. | Il fait si chaud aujourd'hui que les poules pondent des œufs durs.
-R Let us sit in the shade. | Sentémonos a la sombra. | Asseyons-nous à l'ombre.
-K boiled eggs | huevos duros | œufs durs
-!untrue A joke: no hen can do that. It only says that the day is very warm. | Una broma: ninguna gallina puede. Solo dice que hace muchísimo calor. | Une blague : aucune poule ne peut. Cela dit juste qu'il fait très, très chaud.
+@cooking,weather saying 3 funny sun,pot
+It is so {hot=calor=chaud} today that the [soup=sopa=soupe] is afraid of getting colder when I put it on the <stove=estufa=cuisinière>.
+G Hoy hace tanto calor que la sopa tiene miedo de enfriarse cuando la pongo en la estufa. | Il fait si chaud aujourd'hui que la soupe a peur de refroidir quand je la mets sur la cuisinière.
+R We will eat ice cream. | Comeremos helado. | On mangera de la glace.
+K afraid | miedo | peur
+!untrue The kitchen is not really hotter than the stove. It only says how hot the day is. | La cocina no está de verdad más caliente que la estufa. Solo dice cuánto calor hace. | La cuisine n'est pas vraiment plus chaude que la cuisinière. Ça dit juste combien il fait chaud.
 
 @cooking,people_family recipe 3 warm pot,grandmother
 Grandma's recipe says "a little <butter=mantequilla=beurre>". She means {half=media=la moitié de} the [packet=paquete=paquet]. She is a [small=pequeña=petite] woman with big spoons.

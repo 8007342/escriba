@@ -247,11 +247,12 @@ R 머리로는 셀 수 있다. | A head can count them. | Con la cabeza se puede
 K 축구공 | football | balón de fútbol | ballon de foot
 C Encyclopaedia Britannica, "truncated icosahedron"
 
-@numbers_math,home,cooking joke 3 funny pizza,kitchen
-"피자를 여덟 {조각=pieces=trozos=parts}으로 자를까요, 여섯으로 자를까요?" "<여섯=six=seis=six>이요. 여덟 개는 [너무=too much=demasiado=trop] 많아요."
-G "Shall I cut the pizza into eight pieces or six?" "Six. Eight would be too many." | «¿Corto la pizza en ocho trozos o en seis?». «En seis. Ocho son demasiados». | « Je coupe la pizza en huit parts ou en six ? » « En six. Huit, c'est trop. »
-R 피자 크기는 똑같다. | The pizza is the same size. | La pizza mide lo mismo. | La pizza fait la même taille.
-!joke Cutting the pizza into fewer pieces does not make it smaller. | Cortar la pizza en menos trozos no la hace más pequeña. | Couper la pizza en moins de parts ne la rend pas plus petite.
+@numbers_math,home,cooking dialogue 3 funny cake,knife
+"케이크를 {똑같이=equally=en partes iguales=en parts égales} 나눠 줘." 동생이 [자=ruler=regla=règle]를 가져왔다. 그리고 <저울=scales=balanza=balance>도 가져왔다.
+G "Divide the cake equally, please." My little brother fetched a ruler. And then he fetched the scales. | «Reparte el pastel en partes iguales». Mi hermanito trajo una regla. Y también trajo la balanza. | « Partage le gâteau en parts égales. » Mon petit frère est allé chercher une règle. Et puis la balance.
+R 그 사이에 강아지가 먹었다. | Meanwhile the puppy ate it. | Mientras tanto se lo comió el cachorro. | Pendant ce temps, le chiot l'a mangé.
+K 동생 | little brother | hermanito | petit frère
+K 나눠 | divide | reparte | partage
 
 @time_calendar,holidays,feelings diary 1 excited calendar,birthday
 내 {생일=birthday=cumpleaños=anniversaire}은 내일이에요. [오늘=today=hoy=aujourd'hui]은 너무 <길어요=is long=es largo=est long>!

@@ -24,4 +24,4 @@ Checked with a simulated learner for each topic over six weeks (`repeat_sim_test
 
 ## D4 The short form the sentences are written in
 
-`docs/research/scribbles/plenty/<lang>.<n>.txt`, one block for each sentence: text with the word asked, the further gaps and the key words marked where they stand, each with its meanings; glosses; the related sentence; where a fact can be checked. `tool/scribbles/plenty.lua` makes `content/<lang>.plenty.jsonl` and `help/<lang>.plenty.txt` from it. The head of that file describes the marks. Ids count up within a topic, so a block that goes becomes `@- topic`.
+`docs/research/scribbles/plenty/<lang>.<n>.txt`, one block for each sentence: text with the word asked, the further gaps and the key words marked where they stand, each with its meanings; glosses; the related sentence; where a fact can be checked. `tool/scribbles/plenty.lua` makes `content/<lang>.plenty.jsonl` and `help/<lang>.plenty.txt` from it. The head of that file describes the marks. Jokes that are told everywhere stay out, also without a known author. Ids count up within a topic, so a block that goes becomes `@- topic`.

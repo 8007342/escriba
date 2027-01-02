@@ -5,7 +5,7 @@ ko.school_science.101b
 ko.feelings.101b
 ko.food.102b
 ko.nature.101b
-ko.animals.101b
+ko.sea.101b
 ko.actions.101b
 ko.actions.102b
 ko.actions.103b
@@ -92,12 +92,12 @@ ko.sports.102b
 ko.sports.104b
 ko.sports.105b
 ko.sports.106b
-ko.sea.101b
 ko.sea.102b
 ko.sea.103b
 ko.sea.104b
 ko.sea.105b
 ko.sea.106b
+ko.sea.107b
 ko.astronomy.101b
 ko.astronomy.102b
 ko.astronomy.103b
@@ -185,7 +185,7 @@ ko.business.104b
 ko.countries.101b
 ko.countries.102b
 ko.travel_places.101b
-ko.animals.102b
+ko.animals.101b
 ko.cooking.109b
 ko.cooking.110b
 ko.crochet_knitting.107b
