@@ -18,6 +18,8 @@ import '../app/case_reason.dart' as case_;
 import '../app/demo_loader.dart';
 import '../app/help_credit.dart';
 import '../app/hint_sequence.dart';
+import '../app/kept_feedback.dart';
+import '../app/remarks.dart';
 import '../app/teacher_feedback.dart';
 import '../app/reading_margin.dart';
 import '../app/rewards.dart';
@@ -27,6 +29,7 @@ import '../app/services.dart';
 import '../app/view_models.dart';
 import '../audio/audio.dart' show adaptedSpeechRate;
 import '../audio/riffle_sound.dart';
+import '../bench/bench_file.dart' show BenchRecord, Said;
 import '../content/content.dart' show Item, ScriptDirection;
 import '../grading/grading_core.dart';
 import '../grading/reading.dart' show LookOver, ReadingConfig;
@@ -144,6 +147,11 @@ class ScribbleCell implements WritingBoxView {
   /// After a check: whether this part can be read, and the marks on its ink.
   bool? right;
   InkHighlightView? marks;
+  List<InkStroke> _checked = const [];
+
+  /// Of the check before, while the answer is written again: its marks.
+  final _kept = KeptFeedback();
+  AttemptFeedbackView? get kept => _c.feedback == null ? _kept.view : null;
 
   @override
   HintSequence get hint => _c.hint;
@@ -747,6 +755,8 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
     ];
     _misses = 0;
     _corrected = _counted = false;
+    _notes.leave();
+    _forget();
     _phase = ScribblePhase.writing;
     final inputs = _hintInputs(x);
     hint
@@ -755,6 +765,9 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
     _withModel = _levelIn(x.lang).needsModel(x) && s.hintPrefs.upTo(learning.HintProgress.letter);
     // Seen from the start: it counts as copied, not as known.
     if (_withModel) hint.restart(shape: true);
+    // Without the model it would tell a part of the answer.
+    final rested = _remarks.opens();
+    _remark = !rested || !_withModel ? null : firstRemark(script: info.gradingKey, track: track, text: _writing.text, hand: _writing.hand, seen: _remarks.seen);
     flow.start(hints, inputs);
     _rewards.cardShown();
     _configure();
@@ -887,6 +900,104 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
 
   /// What the teacher said last of each item.
   final _notes = NoteMemory();
+
+  /// The item whose refusal was counted and may still be reopened.
+  String? _refusedKey;
+
+  /// The check that is being rewritten, and the ink of the last one.
+  final _kept = KeptFeedback();
+  List<InkStroke> _checkedInk = const [];
+
+  /// What stays of the last check while the learner writes again.
+  AttemptFeedbackView? get keptFeedback => feedback == null ? _kept.view : null;
+
+  /// Every stroke on the page, in whichever box.
+  List<InkStroke> get _allInk => [for (final c in cells) ...c.ink.inkStrokes];
+
+  /// The verdict goes; its sentence and its marks stay until the next check.
+  void _openAgain() {
+    if (feedback case final fb?) {
+      _kept.open(fb, _checkedInk);
+      if (cells.length > 1) {
+        for (final c in cells) {
+          c._kept.open(fb.withHighlight(c.marks), c._checked);
+        }
+      }
+    }
+    feedback = null;
+    reward = null;
+    answer = null;
+    _unmark();
+    _rubbed();
+  }
+
+  /// Marks go with their strokes.
+  void _rubbed() {
+    final now = _allInk;
+    _kept.rubbed(now);
+    for (final c in cells) {
+      c._kept.rubbed(now);
+    }
+  }
+
+  /// The strokes as they lie on the page: one written over the edge of its
+  /// line was judged as a copy in the next line (`sortLines`).
+  List<InkStroke> _asWritten(List<InkStroke> line) {
+    final all = _allInk, own = all.toSet();
+    return [
+      for (final s in line)
+        own.contains(s) ? s : all.where((o) => o.downT == s.downT && o.upT == s.upT && o.samples.length == s.samples.length).firstOrNull ?? s,
+    ];
+  }
+
+  void _forget() {
+    _kept.forget();
+    for (final c in _allCells) {
+      c._kept.forget();
+    }
+    _refusedKey = null;
+    _refused = null;
+    _disputed = false;
+    _remark = null;
+  }
+
+  // ------------------------------------------------ remarks, and the learner's word
+
+  late final _remarks = RemarkMemory(s);
+  Remark? _remark;
+
+  /// The remark for this scribble, met for the first time, while it is written
+  /// (null: none). The page shows it where it has room, and says so.
+  Remark? get remark => feedback == null && keptFeedback == null ? _remark : null;
+
+  /// [r] stands on the page.
+  void remarkShown(Remark r) => _disposed ? null : _remarks.saw(r);
+
+  BenchRecord? _refused;
+  bool _disputed = false;
+
+  /// "but I wrote it right!" may be said of the verdict on the page.
+  bool get canDispute => _refused != null && feedback != null && !_disputed;
+  bool get disputed => _disputed && feedback != null;
+
+  /// Keeps the refused writing on this device. The verdict and what is known
+  /// of the learner stay as they are.
+  void dispute() {
+    final r = _refused;
+    if (r == null || !canDispute) return;
+    _disputed = true;
+    unawaited(s.disputes.add(r));
+    notifyListeners();
+  }
+
+  /// An empty box, and the model to write over.
+  void writeOver() {
+    erase();
+    if (hint.canTap) hint.tap();
+  }
+
+  /// On to another scribble: this one comes back another day.
+  void letGo() => onTurn == null ? next() : onTurn!(asked: true);
 
   @override
   RewardView? reward;
@@ -1076,6 +1187,7 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
         if (e == InkEvent.erase) answered?.call();
         _record = null;
         _writeOn();
+        _rubbed();
         unawaited(_estimate(pkg_clock.clock.now(), rubbed: true));
       case InkEvent.hover:
         final held = _detector.held;
@@ -1085,7 +1197,7 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
           notifyListeners();
         }
       case InkEvent.undo || InkEvent.clear:
-        break;
+        _rubbed();
     }
   }
 
@@ -1094,10 +1206,7 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
     _configure();
     _phase = ScribblePhase.writing;
     flow.on = true;
-    feedback = null;
-    reward = null;
-    answer = null;
-    _unmark();
+    _openAgain();
     notifyListeners();
   }
 
@@ -1120,6 +1229,7 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
     for (final c in cells) {
       c.ink.startAttempt(presentedAt: s.clock());
     }
+    _rubbed();
     _wake();
   }
 
@@ -1237,12 +1347,11 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
       case ReopenAction() || RetryAction():
         // Within the grace: the verdict goes, nothing is recorded.
         _record = null;
+        if (_refusedKey case final key? when a is ReopenAction) _notes.reopened(key);
+        _refusedKey = null;
         _phase = ScribblePhase.writing;
         flow.on = true;
-        feedback = null;
-        reward = null;
-        answer = null;
-        _unmark();
+        _openAgain();
     }
     notifyListeners();
   }
@@ -1358,6 +1467,8 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
     String? other;
     OtherAnswer? too;
     List<Assessment?>? each;
+    var causes = const <Cause>[];
+    var at = -1, waits = false;
     try {
       if (many) {
         // Part by part; then all of it, for who shared it out in another way.
@@ -1412,13 +1523,34 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
         }
         seen = a;
       }
+      at = each == null ? -1 : each.indexOf(seen);
+      // The learner is still writing it again: no new fault is found in half a
+      // word, and what was asked for stays on the page.
+      waits = _kept.view != null && other == null && commit.unfinished && commit.reason == CommitReason.stall && !seen.passed.legible && !seen.byEye;
+      // Why it was refused, before it is shown.
+      if (!waits && !seen.passed.legible && !seen.byEye && other == null && seen.otherCase.isEmpty && !stale()) {
+        final by = at < 0 ? w : _Writing(parts[at].text, _writing.style, _writing.hand);
+        final on = at < 0 ? frame : lines[at].frame;
+        causes = await findCauses(
+          seen,
+          NoteContext(
+            text: by.text,
+            script: info.gradingKey,
+            ink: pointsOfInk(at < 0 ? strokes : gradingStrokes(lines[at].strokes)),
+            isWord: !(isSingle && by.text.runes.length == 1),
+          ),
+          (ink) => _grade(by, [for (final s in ink) GradingStroke([for (final p in s) GPoint(p.x, p.y)])], on),
+          look: Look(limit: CauseLimits.time, cancelled: stale),
+        );
+      }
     } finally {
       // Another scribble, or newer ink, has its own check.
       if (identical(x, sentence) && check == _checks) _busy = _closer = false;
     }
     if (_disposed || !identical(x, sentence) || check != _checks) return;
-    if (stale()) {
+    if (waits || stale()) {
       // Written on while it was judged.
+      if (waits && !stale()) _detector.waitOn();
       flow.on = true;
       notifyListeners();
       return;
@@ -1445,16 +1577,24 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
       met: before?.met ?? false,
       bestBeauty: before?.bestBeauty,
       hand: w.hand,
-      unfinished: commit.unfinished,
+      // What is all there but out of its place only seems to lack a part.
+      unfinished: commit.unfinished && causes.isEmpty,
+      wordQuality: single || seen.ugly ? null : _qualityOf(a, w, each, parts, lines, strokes),
+      mayShine: _rewards.mayShine,
     );
     _phase = a.legible ? ScribblePhase.right : ScribblePhase.wrong;
     _held = false;
     if (!many) ink.unread = read.length == ink.inkStrokes.length ? const {} : ink.inkStrokes.toSet().difference(read.toSet());
     // What was written, as it is spelt here.
     final spelt = w.text.toLowerCase() == x.answer.toLowerCase() ? x.answer : w.text;
-    // [from]: where the part that was written begins in the answer.
-    TeacherVerdict teach(Assessment a, String text, List<GradingStroke> strokes, [int? from]) => TeacherVerdict.of(
+    final noteKey = taught ?? 'scribble.${x.id}', refusals = _notes.refusals(noteKey);
+    // [from]: where the part that was written begins in the answer. [main]: the
+    // one that is spoken of; only it is remembered.
+    TeacherVerdict teach(Assessment a, String text, List<GradingStroke> strokes, {int? from, bool main = true}) => TeacherVerdict.of(
       a,
+      causes: main ? causes : const [],
+      missing: main ? commit.estimate.missing : const {},
+      remarkOn: !main ? null : (n) => remarkFor(n, script: info.gradingKey, track: track, text: text, hand: w.hand, last: _remarks.last),
       context: NoteContext(
         text: from == null ? spelt : text,
         script: info.gradingKey,
@@ -1463,27 +1603,33 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
         met: facts.met,
         calligraphy: s.calligraphyFeedback,
         print: w.hand == null,
-        memory: _notes,
-        itemKey: taught ?? '',
+        // Another word says nothing about the letters of this one.
+        memory: main && other == null ? _notes : NoteMemory(),
+        itemKey: noteKey,
+        counts: !facts.unfinished || commit.reason == CommitReason.manual,
+        unread: main && !many && _unreadShare(read) > 0.2,
         spelling: (at) => from == null ? _spelt(spelt, at) : _spelt(x.answer, from + at),
       ),
       facts: facts,
       // What can be read has nothing missing.
-      unfinished: commit.unfinished && !a.legible,
+      unfinished: facts.unfinished && !a.legible,
     );
     final starts = <int>[];
     for (final c in parts) {
       final after = starts.isEmpty ? 0 : starts.last + parts[starts.length - 1].text.length;
       starts.add(math.max(after, x.answer.indexOf(c.text, after)));
     }
-    final at = each == null ? -1 : each.indexOf(seen);
-    final teacher = at < 0 ? teach(a, w.text, strokes) : teach(a, parts[at].text, gradingStrokes(lines[at].strokes), starts[at]);
+    final teacher = at < 0 ? teach(a, w.text, strokes) : teach(a, parts[at].text, gradingStrokes(lines[at].strokes), from: starts[at]);
+    _forget();
+    if (_notes.refusals(noteKey) > refusals) _refusedKey = noteKey;
+    _checkedInk = at < 0 ? read : _asWritten(lines[at].strokes);
     if (many) {
       for (final (i, c) in parts.indexed) {
         final own = each?[i];
         c.right = own == null ? a.legible : own.passed.legible;
+        c._checked = _asWritten(lines[i].strokes);
         if (own == null) continue;
-        final t = i == at ? teacher : teach(own.passed, c.text, gradingStrokes(lines[i].strokes), starts[i]);
+        final t = i == at ? teacher : teach(own.passed, c.text, gradingStrokes(lines[i].strokes), from: starts[i], main: false);
         c.marks = own.ugly ? t.highlight(own.passed, c.text)?.withoutMarks : t.highlight(own.passed, c.text);
       }
     }
@@ -1516,6 +1662,18 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
       ]);
     }
     reward = a.byEye || other != null ? null : _rewards.decide(facts);
+    if (!a.legible && !a.byEye) {
+      _refused = BenchRecord(
+        asked: w.text,
+        track: track,
+        at: s.clock(),
+        frame: frame,
+        surface: many ? (frame.width, frame.height) : (ink.surfaceWidth, ink.surfaceHeight),
+        strokes: [for (final k in many ? read : ink.inkStrokes) k.copy()],
+        said: Said.right,
+        result: {'legible': false, 'style': w.style.id, 'said': ?feedback!.hints.firstOrNull?.text, 'scores': a.scores.toJson()},
+      );
+    }
     final spec = _spec;
     if (a.legible) {
       answer = ScribbleAnswer(
@@ -1534,6 +1692,28 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
     if (commit.grace == null) _settle();
     if (a.legible) unawaited(_read(said));
     notifyListeners();
+  }
+
+  /// How finely a whole answer is written: as its worst part (null: not known).
+  QualityResult? _qualityOf(Assessment a, _Writing w, List<Assessment?>? each, List<ScribbleCell> parts, List<LineInk> lines, List<GradingStroke> strokes) {
+    final style = StyleProfile.forStyle(w.style.id, info.gradingKey);
+    if (each == null) return wordQuality(a, strokes, style, letters: w.text.runes.where((r) => r != 0x20).length);
+    QualityResult? worst;
+    for (final (i, own) in each.indexed) {
+      final text = parts[i].text;
+      final q = own == null || own.ugly ? null : wordQuality(own.passed, gradingStrokes(lines[i].strokes), style, letters: text.runes.where((r) => r != 0x20).length);
+      if (q == null) return null;
+      if (worst == null || q.beauty < worst.beauty) worst = q;
+    }
+    return worst;
+  }
+
+  /// The share of the ink that was too far outside the box to be read.
+  double _unreadShare(List<InkStroke> read) {
+    if (read.length == ink.inkStrokes.length) return 0;
+    double length(Iterable<InkStroke> l) => l.fold(0, (sum, s) => sum + pathLength([for (final p in s.samples) P2(p.x, p.y)]));
+    final all = length(ink.inkStrokes);
+    return all <= 0 ? 0 : 1 - length(read) / all;
   }
 
   /// Another word that fits, plainly written; then what can be read at all, the

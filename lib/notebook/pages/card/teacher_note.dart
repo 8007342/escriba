@@ -3,10 +3,12 @@
 /// shrunk to fit a line or cut.
 library;
 
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 
+import '../../../app/remarks.dart';
 import '../../../app/view_models.dart';
 import '../../../notebook_ui/notebook_ui.dart';
 import 'praise_note.dart';
@@ -30,9 +32,10 @@ class SentenceOnRules extends StatelessWidget {
   /// The smallest the words get before [lines] of them are too few.
   static const least = 15.0;
 
-  /// Whether [text] stays easy to read on one rule of [width].
-  static bool fitsOneRule(RuleMetrics m, String text, double width) {
-    final p = TextPainter(text: TextSpan(text: text, style: HandStyles.body(m).copyWith(fontSize: math.max(least, m.smallSize))), textDirection: TextDirection.ltr, maxLines: 1)
+  /// Whether [text] stays easy to read on one rule of [width], as small as
+  /// [size].
+  static bool fitsOneRule(RuleMetrics m, String text, double width, {double? size}) {
+    final p = TextPainter(text: TextSpan(text: text, style: HandStyles.body(m).copyWith(fontSize: size ?? math.max(least, m.smallSize))), textDirection: TextDirection.ltr, maxLines: 1)
       ..layout(maxWidth: math.max(0, width));
     final ok = !p.didExceedMaxLines;
     p.dispose();
@@ -119,9 +122,12 @@ TextSpan _praiseSpan(RuleMetrics m, RewardView r) {
 /// The sentence of the check before while the learner rewrites, at half
 /// strength and where it stood: no verdict beside it.
 class KeptNote extends StatelessWidget {
-  const KeptNote(this.fb, {super.key});
+  const KeptNote(this.fb, {super.key, this.mark = true});
 
   final AttemptFeedbackView fb;
+
+  /// The verdict's mark stood before it.
+  final bool mark;
 
   @override
   Widget build(BuildContext context) {
@@ -130,7 +136,7 @@ class KeptNote extends StatelessWidget {
       key: const Key('feedback-kept'),
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        SizedBox(width: m.lineSpacing * 1.4),
+        if (mark) SizedBox(width: m.lineSpacing * 1.4),
         Expanded(child: Opacity(opacity: 0.5, child: SentenceOnRules(fb.hints.first))),
       ],
     );
@@ -377,9 +383,12 @@ class TeacherNoteStrip extends StatelessWidget {
 
 /// The verdict or the praise in one line, and what to look at.
 class ScribbleVerdict extends StatelessWidget {
-  const ScribbleVerdict({super.key, required this.fb, required this.reward});
+  const ScribbleVerdict({super.key, required this.fb, required this.reward, this.onRemark});
 
   final AttemptFeedbackView fb;
+
+  /// Told of a remark that had room.
+  final ValueChanged<Remark>? onRemark;
   final RewardView? reward;
 
   @override
@@ -390,7 +399,24 @@ class ScribbleVerdict extends StatelessWidget {
     final gloss = [?r?.gloss, ?r?.bestYet].join(' · ');
     if (_sentenceOf(fb) case final say? when !fb.compare && r?.level != RewardLevel.woah) {
       // What was right besides says more than praise (`r4-open-answers`).
-      final right = fb.hints.where((h) => h.tone == FeedbackTone.good).firstOrNull;
+      final right = fb.hints.where((h) => h.tone == FeedbackTone.good).firstOrNull ?? (fb.legible ? null : fb.lead);
+      final only = fb.hints.length == 1 ? fb.remark : null;
+      if (only != null) {
+        return LayoutBuilder(
+          key: const Key('scribble-verdict'),
+          builder: (context, c) {
+            if (!SentenceOnRules.fitsOneRule(m, say.text, c.maxWidth, size: math.max(SentenceOnRules.least, m.smallSize * 0.7)) || !RemarkLine.readable(context, only, c.maxWidth)) return SentenceOnRules(say, right: right);
+            if (onRemark case final f?) scheduleMicrotask(() => f(only));
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                SizedBox(height: m.lineSpacing, child: SentenceOnRules(say, lines: 1)),
+                SizedBox(height: m.lineSpacing, child: RemarkLine(only, lines: 1)),
+              ],
+            );
+          },
+        );
+      }
       return SentenceOnRules(
         say,
         key: const Key('scribble-verdict'),

@@ -36,8 +36,8 @@ At most one remark SHALL be shown on a card. A remark SHALL be shown when the le
 - **THEN** no remark is shown and no room is kept for one
 
 ### Requirement: The same remarks on both pages
-The practice page and the page of Scribbles SHALL show the same remark for the same item and note.
+The practice page and the page of Scribbles SHALL show the same remark for the same item and note, and count it as seen for both. On the page of Scribbles a remark SHALL be shown only where it can be read on one rule, and before the answer is written only while the model lies in the box: it would tell a part of the answer.
 
 #### Scenario: A letter on a scribble
-- **WHEN** a scribble asks for one dotted Arabic letter for the first time
+- **WHEN** a scribble whose model is shown asks for a dotted Arabic letter for the first time, on an iPad
 - **THEN** the remark is the one the practice card shows

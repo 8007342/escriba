@@ -118,6 +118,7 @@ const noteTexts = <String, String>{
   'again.dotMissing': 'Still short of dots. They go in the red ring.',
   'again.dotMissing.one': 'The dot is still missing. It goes in the red ring.',
   'again.dotExtra': 'Still too many dots. Leave out what is ringed.',
+  'again.dotsMisplaced': 'The dots are still on the wrong letter. Move them into the ring.',
   'again.marksHigh': 'The dots are still too high. Follow the arrow.',
   'again.marksHigh.one': 'The dot is still too high. Follow the arrow.',
   'again.marksHigh.mark': 'The small mark is still too high. Follow the arrow.',

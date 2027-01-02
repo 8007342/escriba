@@ -57,7 +57,7 @@ For the builder of `work/r4-feedback`, after `work/r4-marks` is merged. Each tas
   *Done.* Seen with `remarks_sheet_test.dart`; 20 of 62 have no source yet and stay off.
   **Measure:** a remark is a statement about a script, so its truth is not counted but checked once: each against the page named as its source, and each drawing of a pair of letters rendered from the app's own fonts beside its text with `tool/feedback/pairs_test.dart` and looked at. A test fails when a remark without a source can be shown, or a text is over 72 characters.
 - [x] 16 `remark_line.dart` and `remark_icons.dart`; the place on the ask line and under the note; the stars; seen ids in the profile.
-  *Done.* On the cards; Scribbles waits for its new page.
+  *Done.* On the cards, and on the page of Scribbles (design D14).
   **Measure:** tests for "one on a card", "not twice running", "first met once for a learner". Screenshots on iPad landscape, iPad portrait and phone of a letter card with a remark, a refused card with note and remark, and a scribble: looked at. Reduced motion: no frame after the first.
 
 ## Last
