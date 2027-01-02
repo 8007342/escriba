@@ -35,13 +35,11 @@ if helpTexts then
     local al, bl = name:match('^(%w+)%-(%w+)$')
     local groups, n, mine, written = {}, 0, 0, {}
     for _, g in ipairs(require('help').all(al, bl)) do
-      local left = {}
-      for _, p in ipairs(g.pairs) do if not known[id({ al = al, a = p[1], bl = bl, b = p[2] })] then left[#left + 1] = p end end
-      if #left > 0 then g.pairs = left groups[#groups + 1] = g n = n + #left end
+      groups[#groups + 1], n = g, n + #g.pairs -- asked whole: an answer is kept for the whole sentence
     end
     for i, bad in ipairs(J.help(os.getenv('MODEL') or 'qwen2.5:14b', groups)) do
       local lines = {}
-      for j, p in ipairs(groups[i].pairs) do if bad[j] then
+      for j, p in ipairs(groups[i].pairs) do if bad[j] and not known[id({ al = al, a = p[1], bl = bl, b = p[2] })] then
         mine = mine + 1
         lines[#lines + 1] = ('   %s = %s   better: %s'):format(p[1], p[2], bad[j])
         local k = id({ al = al, a = p[1], bl = bl, b = p[2] })
