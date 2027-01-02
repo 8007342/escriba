@@ -1,0 +1,87 @@
+// Temporary probe (r4-feedback research): rough hands moved off the line.
+import 'dart:math' as math;
+
+import 'package:escriba/app/script_info.dart';
+import 'package:escriba/grading/grading.dart';
+import 'package:flutter/painting.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../../test/grading/variant_harness.dart';
+import '../../test/grading/word_harness.dart';
+import '../../test/helpers.dart';
+import 'hands.dart';
+
+void main() {
+  const only = String.fromEnvironment('ONLY', defaultValue: 'ب');
+  testWidgets('rough shifted letters', (tester) async {
+    await tester.runAsync(() async {
+      await loadUiFonts();
+      await loadScriptFonts();
+      final catalog = await WordBench.loadCatalog();
+      const script = 'arab';
+      final info = ScriptInfo.of(script);
+      final items = [for (final it in catalog.itemsForScript(script)) if (it.glyph.runes.length == 1) it];
+      final renderer = ReferenceMaskRenderer(maxEntries: 400);
+      for (final st in info.styles) {
+        final font = st.fontFamily, style = TextStyle(fontFamily: font);
+        for (final (i, it) in items.indexed) {
+          if (!only.contains(it.glyph)) continue;
+          final frame = harnessFrame(text: it.glyph);
+          Future<ReferenceMask> render(String g) => renderer.render(g, style, frame, styleKey: font);
+          final target = await render(it.glyph);
+          final confs = [
+            for (final c in [...catalog.confusablesOf(it), ?catalog.falseFriendOf(it)])
+              if (c.glyph != it.glyph && c.glyph.runes.length == 1) await render(c.glyph),
+          ];
+          final comps = [for (final o in items) if (o.glyph != it.glyph && !confs.any((c) => c.glyph == o.glyph)) await render(o.glyph)];
+          Assessment grade(List<List<P2>> ink) => const GradingPipeline().run(
+            strokes: strokesOf(ink), frame: frame, target: target, confusables: confs, competitors: comps,
+            profile: StyleProfile.forStyle(st.id, info.gradingKey));
+          var n = 0, passAt0 = 0;
+          final flips = <String, int>{}, why = <String, int>{}, told = <String, int>{};
+          for (var s = 0; s < 6; s++) {
+            final base = pointsOf(strokesFromMask(target, frame, Variant('hand', natural(100 + 7 * i + s))));
+            final b = Bounds.of(base.expand((x) => x))!;
+            final size = math.max(b.width, b.height);
+            final c0 = P2(b.centerX, b.centerY);
+            for (final sx in [0.7, 1.0, 1.35]) {
+              for (final sy in [0.75, 1.0, 1.4]) {
+                for (final sh in [-0.25, 0.0, 0.25]) {
+                  for (final dot in [0.0, -0.12, 0.12]) {
+                    // The dot nearer to or further from the body.
+                    final ink = [
+                      for (final l in base)
+                        [
+                          for (final p in l)
+                            P2(c0.x + (p.x - c0.x) * sx + sh * (c0.y - p.y), c0.y + (p.y - c0.y) * sy + (pathLength(l) < 0.12 * size ? dot * size : 0)),
+                        ],
+                    ];
+                    final a0 = grade(ink);
+                    n++;
+                    if (!a0.legible) continue;
+                    passAt0++;
+                    for (final k in [-0.45, -0.3, -0.2, 0.2, 0.3, 0.45]) {
+                      final moved = [for (final l in ink) [for (final p in l) p + P2(0, k * size)]];
+                      final a = grade(moved);
+                      if (a.legible) continue;
+                      final key = k.toStringAsFixed(2);
+                      flips[key] = (flips[key] ?? 0) + 1;
+                      final c = NoteContext(text: it.glyph, script: info.gradingKey, ink: moved);
+                      final note = chooseNote(a, c);
+                      final w = '$key ${a.confusedWith} keys=${a.feedbackKeys.map((x) => x.split('.').last).join('+')}';
+                      why[w] = (why[w] ?? 0) + 1;
+                      final t = '$key ${note?.id.name}';
+                      told[t] = (told[t] ?? 0) + 1;
+                    }
+                  }
+                }
+              }
+            }
+          }
+          // ignore: avoid_print
+          print('${it.glyph} ${st.id} trials=$n passAtLine=$passAt0 flips=$flips\n  why=$why\n  told=$told');
+        }
+      }
+    });
+  }, timeout: const Timeout(Duration(minutes: 20)));
+}

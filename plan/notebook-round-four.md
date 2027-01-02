@@ -86,6 +86,87 @@ a sentence is read; "the dots are the letter"; the small drawings.
   they understand.
 - A word play that cannot be translated is explained, not translated.
 
+## Added later on 2027-01-02
+
+39, more exactly: the two-dot word is ريح (wind). In the guide the ي stands on top
+of the ح and its dots lie in the belly of the ح; they are always called missing.
+ة: the automatic grading calls it incomplete, the check button passes it only
+sometimes, even when the guide is traced with great care.
+
+60. Translations stay hidden until the answer is accepted.
+61. Scribbles that expect one exact word although others fit accept a few
+    alternates and spellings. Sayings keep their exact word.
+62. Research "open answers": words that can be replaced (food, meal). Which
+    completions would a local model judge well enough? Start with small variances.
+63. A few English and Spanish cards had translations that were a bit off. Check
+    all our translations with local models.
+
+64. Capitals in the Latin alphabet: refused at times, and it is not clear when a
+    word expects one. Say so, and accept what is right.
+
+65. A ballpoint icon on Scribbles that shows the transliteration, where there is
+    one, over the words that are there. Never over the missing word: that one
+    comes once the answer is accepted.
+
+66. Scribbles start at words, for everyone. No Scribble asks for a single letter
+    any more: a letter in the middle of a word was hard to read (Arabic) and
+    confuses learners. This replaces the letter step in 37, 46 and 47; the steps
+    are word, a box for each word, several words. Regular Practice still teaches
+    single letters of a new alphabet.
+
+67. Plenty of Scribbles in every language and for every topic one can pick. The
+    owner saw the same card twice within minutes of English. Causes found: about
+    390 a language over 33 topics, so 5 to 20 in most once letter gaps are gone;
+    and a change of topics deals a new deck that forgets what was shown.
+68. The quick settings and their icons are wonderful but unclear to someone who
+    did not ask for them: better context and icons. Design how learners discover
+    the menus and what they do (user journeys).
+69. Until a learner picks an ink colour and accent, each launch takes another one.
+70. The menus grow and overlap (auto-advance, auto-grade, settings shared by
+    several pages): make them clear, put like with like in shared menus.
+    Rearrange and regroup as needed.
+71. First launch, no history: the book opens and shows a circle with whiskers, a
+    very simple axolotl, then the red strokes that draw it. Who has drawn it once
+    knows how the app works; it goes on by itself. No language needed. The axolotl
+    is the Tlatoani's signature figure.
+72. The same axolotl in the quick settings shows speed, auto-advance, box size
+    and so on.
+
+    Every one-word prompt gets its list of alternates. The owner would like a
+    model on the learner's device too, even in the browser: researched as a
+    second opinion behind the lists, never needed, never sending anything.
+73. Reuse every Scribble: the former letter ones ask for whole words, and a
+    sentence may ask for a different word another time. One sentence, several
+    possible gaps; the same sentence comes back only after others and some days.
+
+74. A menu tab of its own, "pace", with a cute rabbit: checking, going on, waits.
+
+75. "But I wrote it right!": a button on a refusal that saves the refused word on
+    the device. Only the learner can send it, by their own choice.
+76. Transliteration can be switched on or off, and while it is on it slowly
+    appears less over words the learner knows well.
+77. Approved on 2027-01-02: the tone of the new Scribbles, so Arabic, French,
+    Hebrew and Japanese follow in it (Arabic first); alternates from lists, with
+    a model only ever as a friendly second opinion; a trial of mmBERT-small
+    (143 MB, MIT) on our computer with the same test set; letting go of a letter
+    after ten refusals and offering to write over the model at the fifth;
+    Whimsicalness under "topics"; the axolotl suggesting settings, and coming
+    back after "erase everything".
+
+A first try (qwen2.5:14b in the forge, http://inference:11434): 4 of 4 English and
+Spanish translations judged right, with the false friends; of 4 replaceable words
+it refused 2 good ones (food for meal, hogar for casa).
+
+## Found by the research on feedback (docs/research/feedback-after-grading.md)
+
+The b was refused for its dot, not its height: single letters are fitted together
+with their dots, so a dot slightly too near pulls the letter off the model. A near
+dot is no longer to be refused (builder marks). 69 to 92% of refusals say nothing
+of the cause. A cause can be proven by undoing it on a copy of the ink and grading
+the copy. Chosen for the builder until the owner says otherwise: the card lets go
+after ten refusals and comes back later; at the fifth, writing over the model is
+offered, not forced; a green line for the step done may stand before the next one.
+
 ## Builders
 
 Rules as in `plan/notebook-round-two-builders.md`. Worktree `r4-<name>`, branch
@@ -93,12 +174,18 @@ Rules as in `plan/notebook-round-two-builders.md`. Worktree `r4-<name>`, branch
 
 | name | requests | owns | when |
 |---|---|---|---|
-| feedback-research (Fable) | 40 to 44 | `docs/research/feedback-after-grading.md`, `openspec/changes/r4-feedback/`; no code | now |
+| feedback-research (Fable) | 40 to 44 | `docs/research/feedback-after-grading.md`, `openspec/changes/r4-feedback/`; no code | done, df049fb |
 | marks | 39 | `lib/grading/`, reading of dots and marks | now |
 | pace | 37, 38 | `lib/learning/`, `lib/scribbles/level.dart` and its steps | now |
 | ink | 45, 54, 55, 56 | `pages/card/`, erasing, `stroke_demo.dart`, `hint_flow.dart` | now |
-| content | 48 to 51 (the words), 53 (which kind) | `docs/research/scribbles/content/`, `tool/scribbles/`, `assets/scribbles/`, `lib/scribbles/model.dart` | now |
-| page | 46, 47, 48 to 53 (the page) | `lib/scribbles/` layout and hints, `scribble_page.dart` | after ink, with content's format |
+| content | 48 to 51 (the words), 53 (which kind), 65 (the transliterations) | `docs/research/scribbles/content/`, `tool/scribbles/`, `assets/scribbles/`, `lib/scribbles/model.dart` | now |
+| translations | 63 | `assets/content/` translations, `tool/i18n/` | now |
+| open-answers | 61, 62 | `docs/research/open-answers.md`, `lib/scribbles/answer_judge.dart`; the lists go into content's format | now |
+| capitals | 64 | `lib/grading/latin_word.dart`, capitals in every script that has them | now |
+| plenty | 67 | `lib/scribbles/deck.dart`; new sentences in files of its own | now |
+| journeys | 68 to 70, 72 | quick settings (`pages/quick/`), settings page, design first | now |
+| axolotl | 71 | new files for the first launch and the figure | now |
+| page | 46, 47, 48 to 53 and 65 (the page) | `lib/scribbles/` layout and hints, `scribble_page.dart` | after ink, with content's format |
 | whimsy | 57, 58 | drawings, `art*`, `doodles.dart`, `figures.dart`, the quick setting, card drawings | after the first ones |
 | feedback | 40 to 44 | `feedback.dart`, `teacher_note.dart`, `error_highlight.dart` | after the research and marks |
 

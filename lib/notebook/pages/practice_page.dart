@@ -1092,7 +1092,6 @@ class PracticeSlotView extends StatelessWidget {
           glyphDirection: direction,
           glyphStyle: glyphStyle,
         ),
-        ErasedInk(ink: ink, brush: brush),
         if (mark?.highlight case final h? when h.hasMarks || showModel && h.hasModel)
           IgnorePointer(
             child: RepaintBoundary(
