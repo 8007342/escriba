@@ -420,6 +420,7 @@ class NotebookState extends State<Notebook> with TickerProviderStateMixin {
     return LayoutBuilder(
       builder: (context, c) {
         final layout = NotebookLayout.of(c.biggest, leftHanded: _leftHanded);
+        _oneSettingsTab = settingsShareOneTab(layout);
         return SizedBox.fromSize(
           size: c.biggest,
           child: Stack(
@@ -472,6 +473,9 @@ class NotebookState extends State<Notebook> with TickerProviderStateMixin {
 
   // ------------------------------------------------------------------ pages
 
+  /// The pages of the settings are chosen on the page itself.
+  bool _oneSettingsTab = false;
+
   Widget _page(NotebookPlace p, PageSide side) {
     final s = p.section;
     final number = side == PageSide.single ? s.index + 1 : s.index * 2 + (side == PageSide.left ? 1 : 2);
@@ -489,7 +493,7 @@ class NotebookState extends State<Notebook> with TickerProviderStateMixin {
           onPracticeLeaf: (leaf) => openPracticeLeaf(leaf),
           onBack: backToExercise,
           onSection: (s) => goTo(s),
-          settingsTabs: side == PageSide.single && MediaQuery.sizeOf(context).width < 600
+          settingsTabs: side != PageSide.right && _oneSettingsTab
               ? PracticeLeaf.settings
               : const [],
         ),

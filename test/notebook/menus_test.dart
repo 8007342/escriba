@@ -8,6 +8,7 @@ import 'package:escriba/notebook/notebook.dart';
 import 'package:escriba/notebook/pages/quick/example.dart';
 import 'package:escriba/notebook/pages/quick/quick_rows.dart';
 import 'package:escriba/notebook/tab_notes.dart';
+import 'package:escriba/notebook_ui/rabbit.dart';
 import 'package:escriba/scribbles/scribble_controller.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
@@ -64,8 +65,11 @@ void main() {
     for (final e in where.entries) {
       expect(e.value, hasLength(1), reason: e.key);
     }
-    for (final id in ['quick-auto-check', 'quick-pace', 'quick-auto-advance', 'quick-next-scribble', 'quick-writing-size']) {
+    for (final id in ['quick-left-handed', 'quick-touch', 'quick-writing-size']) {
       expect(where[id], [PracticeLeaf.hand], reason: id);
+    }
+    for (final id in ['quick-auto-check', 'quick-pace', 'quick-auto-advance', 'quick-next-scribble']) {
+      expect(where[id], [PracticeLeaf.pace], reason: id);
     }
     for (final id in ['quick-hint-speed', 'quick-hint-progress', 'quick-scribble-hints']) {
       expect(where[id], [PracticeLeaf.eye], reason: id);
@@ -93,9 +97,24 @@ void main() {
     }
   });
 
+  testWidgets('on a phone the circle around a page is clear of the names beside it', (t) async {
+    for (final size in [phone, const Size(360, 780)]) {
+      await open(t, size);
+      book(t).openPracticeLeaf(PracticeLeaf.pace);
+      await finishFlip(t);
+      Finder tab(PracticeLeaf l) => find.byKey(Key('quick-tab-${l.name}'));
+      final middle = t.getCenter(tab(PracticeLeaf.pace)).dx;
+      for (final (l, k) in [(PracticeLeaf.hand, -1), (PracticeLeaf.voice, 1)]) {
+        final name = t.getRect(find.descendant(of: tab(l), matching: find.text(l.short)));
+        expect(k < 0 ? name.right : name.left, k < 0 ? lessThan(middle - 19) : greaterThan(middle + 19), reason: '${l.short} at $size');
+      }
+      await closeApp(t, s);
+    }
+  });
+
   testWidgets('going on by itself is chosen for cards and for Scribbles', (t) async {
     await open(t, ipad);
-    book(t).openPracticeLeaf(PracticeLeaf.hand);
+    book(t).openPracticeLeaf(PracticeLeaf.pace);
     await finishFlip(t);
     await t.tap(find.byKey(const Key('quick-auto-advance-off')));
     await t.tap(find.byKey(const Key('quick-next-scribble-off')));
@@ -106,7 +125,7 @@ void main() {
 
   testWidgets('the example plays once, again after a change with the new wait, and then draws no frame', (t) async {
     await open(t, ipad);
-    for (final l in [PracticeLeaf.hand, PracticeLeaf.voice, PracticeLeaf.eye]) {
+    for (final l in [PracticeLeaf.hand, PracticeLeaf.pace, PracticeLeaf.voice, PracticeLeaf.eye]) {
       book(t).openPracticeLeaf(l);
       await finishFlip(t);
       await t.pump(const Duration(milliseconds: 300));
@@ -114,7 +133,7 @@ void main() {
       await t.pumpAndSettle(const Duration(milliseconds: 200), EnginePhase.sendSemanticsUpdate, const Duration(seconds: 20));
       expect(SchedulerBinding.instance.transientCallbackCount, 0, reason: l.name);
     }
-    book(t).openPracticeLeaf(PracticeLeaf.hand);
+    book(t).openPracticeLeaf(PracticeLeaf.pace);
     await finishFlip(t);
     await t.pumpAndSettle();
     ExampleSpec now() => t.widget<MenuExample>(find.byType(MenuExample)).spec;
@@ -127,15 +146,32 @@ void main() {
     await closeApp(t, s);
   });
 
+  test('the rabbit goes as the tempo is set', () {
+    RabbitPose waits(CheckPaceOption p, {bool checks = true}) =>
+        ExampleSpec(leaf: PracticeLeaf.pace, pen: const PenSettings(), pace: p, checks: checks).waits;
+    RabbitPose goes(NextScribble? n, {bool card = true}) =>
+        ExampleSpec(leaf: PracticeLeaf.pace, pen: const PenSettings(), scribbleGoes: n, cardGoes: card).goesOn;
+    expect([for (final p in CheckPaceOption.values) waits(p)], [RabbitPose.dash, RabbitPose.hop, RabbitPose.sit]);
+    expect(waits(CheckPaceOption.quick, checks: false), RabbitPose.sit);
+    expect([goes(NextScribble.slow), goes(NextScribble.fast), goes(NextScribble.off)], [RabbitPose.sit, RabbitPose.dash, RabbitPose.sit]);
+    expect([goes(null), goes(null, card: false)], [RabbitPose.hop, RabbitPose.sit]);
+  });
+
   testWidgets('reduced motion: the example is a still picture', (t) async {
     t.platformDispatcher.accessibilityFeaturesTestValue = const FakeAccessibilityFeatures(disableAnimations: true);
     addTearDown(t.platformDispatcher.clearAccessibilityFeaturesTestValue);
     await open(t, ipad);
-    book(t).openPracticeLeaf(PracticeLeaf.eye);
+    for (final l in [PracticeLeaf.eye, PracticeLeaf.pace]) {
+      book(t).openPracticeLeaf(l);
+      await t.pump();
+      await t.pump();
+      expect(find.byType(MenuExample), findsOneWidget);
+      expect(SchedulerBinding.instance.transientCallbackCount, 0);
+    }
+    await t.tap(find.byKey(const Key('quick-pace-patient')));
     await t.pump();
     await t.pump();
-    expect(find.byType(MenuExample), findsOneWidget);
-    expect(SchedulerBinding.instance.transientCallbackCount, 0);
+    expect(SchedulerBinding.instance.transientCallbackCount, 0, reason: 'the rabbit sits down at once');
     await closeApp(t, s);
   });
 
@@ -148,18 +184,18 @@ void main() {
       expect(page.contains(r.topLeft) && page.contains(r.bottomRight), isTrue, reason: '$r');
       // The arrow is at one end, so the line is clear of it, and points at the tab.
       final text = t.getRect(find.descendant(of: note, matching: find.byType(Text)));
-      final tab = t.getRect(find.byKey(Key('tab-practice-${size == phone ? 'pen' : 'hand'}')));
+      final tab = t.getRect(find.byKey(Key('tab-practice-${size == phone ? 'pen' : 'pace'}')));
       expect(r.left < tab.center.dx && tab.center.dx < r.right, isTrue);
       expect(text.left > tab.center.dx || text.right < tab.center.dx, isTrue, reason: '$text $tab');
       await t.tap(note);
       await finishFlip(t);
       await t.pump();
-      expect(book(t).practiceLeaf, PracticeLeaf.hand);
-      expect(KnownMenus.has(vms.practice, PracticeLeaf.hand), isTrue);
+      expect(book(t).practiceLeaf, PracticeLeaf.pace);
+      expect(KnownMenus.has(vms.practice, PracticeLeaf.pace), isTrue);
       expect(note, findsNothing);
       await closeApp(t, s);
       final again = await testServices(repo: s.repo);
-      expect(KnownMenus.has(PracticeController(again), PracticeLeaf.hand), isTrue);
+      expect(KnownMenus.has(PracticeController(again), PracticeLeaf.pace), isTrue);
       again.dispose();
     });
   }
@@ -173,7 +209,7 @@ void main() {
     await t.pump();
     expect(note, findsNothing);
     expect(pc.inkFor(PracticeSlot.target).inkStrokes, isEmpty);
-    expect(KnownMenus.has(pc, PracticeLeaf.hand), isFalse, reason: 'nobody had time to read it');
+    expect(KnownMenus.has(pc, PracticeLeaf.pace), isFalse, reason: 'nobody had time to read it');
     await closeApp(t, s);
   });
 
@@ -184,7 +220,7 @@ void main() {
     await t.pump(TabNotes.stays);
     await t.pump();
     expect(note, findsNothing);
-    expect(KnownMenus.has(vms.practice, PracticeLeaf.hand), isTrue);
+    expect(KnownMenus.has(vms.practice, PracticeLeaf.pace), isTrue);
     await closeApp(t, s);
   });
 

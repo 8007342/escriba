@@ -11,6 +11,7 @@ import '../../../learning/learning.dart' show MasteryState;
 import '../../../learning/hint_timing.dart';
 import '../../../notebook_ui/drawn_icons.dart';
 import '../../../notebook_ui/notebook_ui.dart';
+import '../../../notebook_ui/rabbit.dart';
 import '../../../scribbles/scribble_controller.dart';
 
 /// What an example shows: the settings of its page, and the times they give.
@@ -20,8 +21,9 @@ class ExampleSpec {
     required this.leaf,
     required this.pen,
     this.size = WritingSize.auto,
+    this.finger = false,
     this.checks = true,
-    this.wait = 1,
+    this.pace = CheckPaceOption.normal,
     this.cardGoes = true,
     this.scribbleGoes,
     this.hints = const HintPrefs(),
@@ -37,8 +39,13 @@ class ExampleSpec {
         leaf: leaf,
         pen: q.pen,
         size: q.writingSize,
+        finger: q.touchWriting,
+      ),
+      PracticeLeaf.pace => ExampleSpec(
+        leaf: leaf,
+        pen: q.pen,
         checks: q.autoCheck,
-        wait: waitOf(q.checkPace),
+        pace: q.checkPace,
         cardGoes: q.autoAdvance,
         scribbleGoes: c?.nextScribble,
       ),
@@ -57,8 +64,9 @@ class ExampleSpec {
   final PracticeLeaf leaf;
   final PenSettings pen;
   final WritingSize size;
-  final bool checks, cardGoes, muted;
-  final double wait;
+  final bool finger, checks, cardGoes, muted;
+  final CheckPaceOption pace;
+  double get wait => waitOf(pace);
 
   /// Null: no Scribbles here.
   final NextScribble? scribbleGoes;
@@ -66,7 +74,21 @@ class ExampleSpec {
   final HintPrefs hints;
   final SpeechRateOption rate;
 
-  // The steps of "hand", in seconds.
+  /// How the rabbit waits for the check, and how it goes on.
+  RabbitPose get waits => !checks
+      ? RabbitPose.sit
+      : switch (pace) {
+          CheckPaceOption.quick => RabbitPose.dash,
+          CheckPaceOption.normal => RabbitPose.hop,
+          CheckPaceOption.patient => RabbitPose.sit,
+        };
+  RabbitPose get goesOn => switch (scribbleGoes) {
+    NextScribble.fast => RabbitPose.dash,
+    NextScribble.slow || NextScribble.off => RabbitPose.sit,
+    null => cardGoes ? RabbitPose.hop : RabbitPose.sit,
+  };
+
+  // The steps of "pace", in seconds.
   static const written = 2.2;
   double get checked => written + (checks ? wait : 0.9);
   double get cardTurns => checked + 0.7;
@@ -92,7 +114,8 @@ class ExampleSpec {
 
   /// How long it plays.
   double get length => switch (leaf) {
-    PracticeLeaf.hand => math.max(cardTurns, scribbleTurns) + 1,
+    PracticeLeaf.hand => written + 0.3,
+    PracticeLeaf.pace => math.max(cardTurns, scribbleTurns) + 1,
     PracticeLeaf.voice => muted ? 0.6 : words * perWord + 0.5,
     PracticeLeaf.eye => switch (hints.progress) {
       HintProgress.tap => 0.6,
@@ -103,7 +126,7 @@ class ExampleSpec {
     _ => 1.8,
   };
 
-  Object get _all => (leaf, pen, size, checks, wait, cardGoes, scribbleGoes, hints.speed, hints.progress, notes, muted, rate);
+  Object get _all => (leaf, pen, size, finger, checks, pace, cardGoes, scribbleGoes, hints.speed, hints.progress, notes, muted, rate);
 
   @override
   bool operator ==(Object other) => other is ExampleSpec && other._all == _all;
@@ -130,6 +153,9 @@ class _MenuExampleState extends State<MenuExample> with SingleTickerProviderStat
 
   /// It waits for the page to lie, or for the circle to be drawn.
   double _lead = 0.9;
+
+  /// What was changed last is about going on, so that is where the rabbit ends.
+  bool _goingOn = false;
   bool _begun = false;
 
   void _start(double lead) {
@@ -154,7 +180,11 @@ class _MenuExampleState extends State<MenuExample> with SingleTickerProviderStat
   @override
   void didUpdateWidget(MenuExample old) {
     super.didUpdateWidget(old);
-    if (old.spec != widget.spec) _start(0.3);
+    final a = old.spec, b = widget.spec;
+    if (a == b) return;
+    if (a.checks != b.checks || a.pace != b.pace) _goingOn = false;
+    if (a.cardGoes != b.cardGoes || a.scribbleGoes != b.scribbleGoes) _goingOn = true;
+    _start(0.3);
   }
 
   @override
@@ -172,7 +202,7 @@ class _MenuExampleState extends State<MenuExample> with SingleTickerProviderStat
         child: CustomPaint(
           key: const Key('menu-example'),
           size: Size.infinite,
-          painter: ExamplePainter(widget.spec, _play, _lead),
+          painter: ExamplePainter(widget.spec, _play, _lead, goingOn: _goingOn),
         ),
       ),
     ),
@@ -180,11 +210,12 @@ class _MenuExampleState extends State<MenuExample> with SingleTickerProviderStat
 }
 
 class ExamplePainter extends CustomPainter {
-  ExamplePainter(this.spec, this.play, this.lead) : super(repaint: play);
+  ExamplePainter(this.spec, this.play, this.lead, {this.goingOn = false}) : super(repaint: play);
 
   final ExampleSpec spec;
   final Animation<double> play;
   final double lead;
+  final bool goingOn;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -192,6 +223,8 @@ class ExamplePainter extends CustomPainter {
     switch (spec.leaf) {
       case PracticeLeaf.hand:
         _hand(canvas, size, t);
+      case PracticeLeaf.pace:
+        _pace(canvas, size, t);
       case PracticeLeaf.voice:
         _voice(canvas, size, t);
       case PracticeLeaf.eye:
@@ -244,9 +277,28 @@ class ExamplePainter extends CustomPainter {
 
   // ------------------------------------------------------------------ hand
 
+  /// The box in its size, and what may write in it, from its own side.
   void _hand(Canvas canvas, Size size, double t) {
-    final h = math.min(size.height, size.width * 0.38), top = (size.height - h) / 2, left = spec.pen.leftHanded;
-    final side = h * switch (spec.size) { WritingSize.small => 0.56, WritingSize.medium => 0.74, WritingSize.large => 1.0, WritingSize.auto => 0.88 };
+    final h = math.min(size.height, size.width * 0.5), top = (size.height - h) / 2, left = spec.pen.leftHanded;
+    final side = h * switch (spec.size) { WritingSize.small => 0.5, WritingSize.medium => 0.72, WritingSize.large => 1.0, WritingSize.auto => 0.86 };
+    final tool = h * 0.4, x0 = left ? size.width - h : 0.0;
+    final box = Rect.fromLTWH(x0 + (h - side) / 2, top + (h - side) / 2, side, side);
+    _box(canvas, box);
+    final part = t / ExampleSpec.written, at = _figure(canvas, box.deflate(side * 0.06), part);
+    final writes = part > 0 && part < 1, k = left ? -1 : 1;
+    // Where it lies when nobody writes.
+    final rest = Offset(left ? x0 - h * 0.14 : x0 + h * 1.14, top + h * (spec.finger ? 0.08 : 0.3));
+    _icon(canvas, DrawnIcon.pen, writes ? at + Offset(-k * tool * 0.15, -tool * 0.86) : rest, tool, mirrored: left);
+    if (spec.finger) _icon(canvas, DrawnIcon.hand, Offset(rest.dx, top + h * 0.56), tool * 0.9, mirrored: left);
+  }
+
+  // ------------------------------------------------------------------ pace
+
+  void _pace(Canvas canvas, Size size, double t) {
+    // Below it all runs the rabbit.
+    const lane = 0.46;
+    final h = math.min(size.height / (1 + lane), size.width * 0.38), top = (size.height - h * (1 + lane)) / 2, left = spec.pen.leftHanded;
+    final side = h * 0.94;
     final tick = h * 0.4, page = Size(h * 0.36, h * 0.45);
     final gap = math.min(h * 0.28, (size.width - h - tick - page.width) / 2);
     // A card is laid out the other way round for a left hand.
@@ -257,6 +309,13 @@ class ExamplePainter extends CustomPainter {
     final part = t / ExampleSpec.written, at = _figure(canvas, box.deflate(side * 0.06), part);
     // The pen from its own side.
     if (part > 0 && part < 1) _icon(canvas, DrawnIcon.pen, at + Offset((left ? 1 : -1) * h * 0.055, -h * 0.31), h * 0.36, mirrored: left);
+    _rabbit(
+      canvas,
+      [for (final p in [h * 0.5, h + gap + tick / 2, h + tick + 2 * gap + page.width / 2]) left ? x0 + wide - p : x0 + p],
+      top + h * (1 + lane),
+      h * 0.5,
+      t,
+    );
 
     // The wait, or a fingertip on the tick.
     final tickAt = Rect.fromLTWH(x(h + gap, tick), top + (h - tick) / 2, tick, tick);
@@ -281,6 +340,32 @@ class ExamplePainter extends CustomPainter {
         _tap(canvas, r.center + Offset(0, r.height * 0.1), tick, done ? _step(t, spec.checked + 0.2, 0.5) : 0);
       }
     }
+  }
+
+  /// It goes from the box to the tick while the check waits, and, after a
+  /// change of what comes next, on to the pages: dashing, hopping, or sitting
+  /// there all the time. [stops]: its three places on the [ground].
+  void _rabbit(Canvas canvas, List<double> stops, double ground, double side, double t) {
+    final on = goingOn && t >= spec.checked;
+    final pose = on ? spec.goesOn : spec.waits, from = stops[on ? 1 : 0], to = stops[on ? 2 : 1];
+    final way = on
+        ? _step(t, spec.checked, math.max(0.35, (spec.scribbleGoes == null ? spec.cardTurns : spec.scribbleTurns) - spec.checked))
+        : _step(t, ExampleSpec.written, spec.wait);
+    final sits = pose == RabbitPose.sit, hops = 3 * way, moves = way > 0 && way < 1;
+    final high = pose == RabbitPose.hop && moves ? hopAt(hops - hops.floor()) : 0.0;
+    final x = sits ? to : from + (to - from) * way;
+    canvas
+      ..save()
+      ..translate(x, ground - side - high * side * 0.3);
+    if (to < from) canvas.scale(-1, 1);
+    canvas
+      ..translate(-side / 2, 0)
+      ..scale(side / 32);
+    // It waits sitting until it goes.
+    final shown = way == 0 ? RabbitPose.sit : pose;
+    if (shown == RabbitPose.dash) paintWind(canvas, NotebookPalette.pencil);
+    paintRabbit(canvas, shown, NotebookPalette.ink);
+    canvas.restore();
   }
 
   /// The learner does it: a finger, and the ring of its tap.
@@ -409,5 +494,5 @@ class ExamplePainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(ExamplePainter old) => old.spec != spec || old.lead != lead;
+  bool shouldRepaint(ExamplePainter old) => old.spec != spec || old.lead != lead || old.goingOn != goingOn;
 }
