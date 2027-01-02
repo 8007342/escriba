@@ -950,8 +950,8 @@
         "romanized": "thali",
         "meaning": {
           "en": "plate (meal platter)",
-          "fr": "plateau-repas",
-          "es": "bandeja"
+          "fr": "assiette (plateau)",
+          "es": "plato (bandeja)"
         }
       }
     },
@@ -1071,7 +1071,7 @@
         "meaning": {
           "en": "kite (toy)",
           "fr": "cerf-volant",
-          "es": "cometa"
+          "es": "cometa (juguete)"
         }
       }
     },
@@ -1251,7 +1251,7 @@
         "meaning": {
           "en": "chariot",
           "fr": "char",
-          "es": "carro"
+          "es": "carro (de guerra)"
         }
       }
     },
@@ -1684,7 +1684,7 @@
         "romanized": "khat",
         "meaning": {
           "en": "letter (mail)",
-          "fr": "lettre",
+          "fr": "lettre (courrier)",
           "es": "carta"
         }
       },

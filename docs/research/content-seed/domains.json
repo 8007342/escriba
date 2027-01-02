@@ -272,7 +272,7 @@
         {
           "id": "people_family.daughter",
           "en": "daughter",
-          "fr": "fille",
+          "fr": "fille (de ses parents)",
           "es": "hija",
           "ru": {
             "text": "дочь",
@@ -1382,7 +1382,7 @@
         {
           "id": "home.room",
           "en": "room",
-          "fr": "pièce",
+          "fr": "pièce (de la maison)",
           "es": "habitación",
           "ru": {
             "text": "комната",
@@ -3406,7 +3406,7 @@
         },
         {
           "id": "colors_shapes.square",
-          "en": "square",
+          "en": "square (shape)",
           "fr": "carré",
           "es": "cuadrado",
           "ru": {
@@ -4362,7 +4362,7 @@
           "id": "time_calendar.tomorrow",
           "en": "tomorrow",
           "fr": "demain",
-          "es": "mañana",
+          "es": "mañana (día siguiente)",
           "ru": {
             "text": "завтра",
             "translit": "zavtra"
@@ -4411,7 +4411,7 @@
           "id": "time_calendar.morning",
           "en": "morning",
           "fr": "matin",
-          "es": "mañana (madrugada)",
+          "es": "mañana (parte del día)",
           "ru": {
             "text": "утро",
             "translit": "utro"
@@ -4818,7 +4818,7 @@
         {
           "id": "travel_places.map",
           "en": "map",
-          "fr": "carte",
+          "fr": "carte (géographique)",
           "es": "mapa",
           "ru": {
             "text": "карта",
@@ -5018,8 +5018,8 @@
         {
           "id": "travel_places.ticket",
           "en": "ticket",
-          "fr": "billet",
-          "es": "billete",
+          "fr": "billet (de transport)",
+          "es": "billete (de viaje)",
           "ru": {
             "text": "билет",
             "translit": "bilet"
@@ -5127,7 +5127,7 @@
         {
           "id": "work.office",
           "en": "office",
-          "fr": "bureau",
+          "fr": "bureau (lieu de travail)",
           "es": "oficina",
           "ru": {
             "text": "офис",
@@ -5377,7 +5377,7 @@
         {
           "id": "work.boss",
           "en": "boss",
-          "fr": "chef",
+          "fr": "chef (au travail)",
           "es": "jefe",
           "ru": {
             "text": "начальник",
@@ -5837,7 +5837,7 @@
         {
           "id": "school_science.letter",
           "en": "letter (of the alphabet)",
-          "fr": "lettre",
+          "fr": "lettre (de l'alphabet)",
           "es": "letra",
           "ru": {
             "text": "буква",
@@ -8224,8 +8224,8 @@
         {
           "id": "gardening.soil",
           "en": "soil",
-          "fr": "terre",
-          "es": "tierra",
+          "fr": "terre (sol)",
+          "es": "tierra (suelo)",
           "ru": {
             "text": "почва",
             "translit": "pochva"
@@ -8273,8 +8273,8 @@
         {
           "id": "gardening.leaf",
           "en": "leaf",
-          "fr": "feuille",
-          "es": "hoja",
+          "fr": "feuille (de plante)",
+          "es": "hoja (de planta)",
           "ru": {
             "text": "лист",
             "translit": "list"
@@ -8729,7 +8729,7 @@
           "id": "crochet_knitting.crochet_hook",
           "en": "crochet hook",
           "fr": "crochet",
-          "es": "ganchillo (aguja)",
+          "es": "aguja de ganchillo",
           "ru": {
             "text": "крючок",
             "translit": "kryuchok"
@@ -8777,9 +8777,9 @@
         },
         {
           "id": "crochet_knitting.stitch",
-          "en": "stitch",
+          "en": "stitch (in knitting)",
           "fr": "maille",
-          "es": "punto",
+          "es": "punto (de tejido)",
           "ru": {
             "text": "петля",
             "translit": "petlya"
@@ -10390,9 +10390,9 @@
         },
         {
           "id": "sports.match",
-          "en": "match",
+          "en": "match (sport)",
           "fr": "match",
-          "es": "partido",
+          "es": "partido (deporte)",
           "ru": {
             "text": "матч",
             "translit": "match"
@@ -10589,7 +10589,7 @@
         },
         {
           "id": "sports.goal",
-          "en": "goal",
+          "en": "goal (sport)",
           "fr": "but",
           "es": "gol",
           "ru": {
@@ -10701,7 +10701,7 @@
           "id": "astronomy.comet",
           "en": "comet",
           "fr": "comète",
-          "es": "cometa",
+          "es": "cometa (astronomía)",
           "ru": {
             "text": "комета",
             "translit": "kometa"
@@ -10897,8 +10897,8 @@
         {
           "id": "astronomy.earth",
           "en": "Earth",
-          "fr": "Terre",
-          "es": "Tierra",
+          "fr": "Terre (planète)",
+          "es": "Tierra (planeta)",
           "ru": {
             "text": "Земля",
             "translit": "Zemlya"
@@ -10946,7 +10946,7 @@
         {
           "id": "astronomy.mars",
           "en": "Mars",
-          "fr": "Mars",
+          "fr": "Mars (planète)",
           "es": "Marte",
           "ru": {
             "text": "Марс",
@@ -11549,9 +11549,9 @@
         },
         {
           "id": "world.bank",
-          "en": "bank",
+          "en": "bank (money)",
           "fr": "banque",
-          "es": "banco",
+          "es": "banco (de dinero)",
           "ru": {
             "text": "банк",
             "translit": "bank"
@@ -12562,7 +12562,7 @@
         "letters": 3,
         "meaning": {
           "en": "ice",
-          "fr": "glace",
+          "fr": "glace (eau gelée)",
           "es": "hielo"
         }
       },
@@ -13074,7 +13074,7 @@
         "meaning": {
           "en": "fish",
           "fr": "poisson",
-          "es": "pescado"
+          "es": "pez, pescado"
         }
       },
       {
@@ -13748,7 +13748,7 @@
         "letters": 2,
         "meaning": {
           "en": "daughter",
-          "fr": "fille",
+          "fr": "fille (de ses parents)",
           "es": "hija"
         }
       },
@@ -14776,7 +14776,7 @@
         "meaning": {
           "en": "tomorrow",
           "fr": "demain",
-          "es": "mañana"
+          "es": "mañana (día siguiente)"
         }
       },
       {

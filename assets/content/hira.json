@@ -755,7 +755,7 @@
         {
           "meanings": {
             "en": "morning",
-            "es": "mañana (madrugada)",
+            "es": "mañana (parte del día)",
             "fr": "matin"
           },
           "position": "final",
@@ -1111,7 +1111,7 @@
         {
           "meanings": {
             "en": "tomorrow",
-            "es": "mañana",
+            "es": "mañana (día siguiente)",
             "fr": "demain"
           },
           "position": "final",
@@ -1163,7 +1163,7 @@
           "meanings": {
             "en": "map",
             "es": "mapa",
-            "fr": "carte"
+            "fr": "carte (géographique)"
           },
           "position": "initial",
           "text": "ちず",
@@ -2018,7 +2018,7 @@
           "meanings": {
             "en": "room",
             "es": "habitación",
-            "fr": "pièce"
+            "fr": "pièce (de la maison)"
           },
           "position": "initial",
           "text": "へや",
@@ -2299,7 +2299,7 @@
           "meanings": {
             "en": "office",
             "es": "oficina",
-            "fr": "bureau"
+            "fr": "bureau (lieu de travail)"
           },
           "position": "medial",
           "text": "じむしょ",
@@ -2383,7 +2383,7 @@
           "meanings": {
             "en": "daughter",
             "es": "hija",
-            "fr": "fille"
+            "fr": "fille (de ses parents)"
           },
           "position": "final",
           "text": "むすめ",
@@ -2518,7 +2518,7 @@
           "meanings": {
             "en": "room",
             "es": "habitación",
-            "fr": "pièce"
+            "fr": "pièce (de la maison)"
           },
           "position": "final",
           "text": "へや",
@@ -2917,7 +2917,7 @@
           "meanings": {
             "en": "history",
             "es": "historia",
-            "fr": "histoire"
+            "fr": "histoire (le passé)"
           },
           "reading": "れきし",
           "text": "歴史",
@@ -3319,8 +3319,8 @@
       "examples": [
         {
           "meanings": {
-            "en": "bank",
-            "es": "banco",
+            "en": "bank (money)",
+            "es": "banco (de dinero)",
             "fr": "banque"
           },
           "reading": "ぎんこう",
@@ -3721,7 +3721,7 @@
           "meanings": {
             "en": "map",
             "es": "mapa",
-            "fr": "carte"
+            "fr": "carte (géographique)"
           },
           "position": "final",
           "text": "ちず",
@@ -4171,7 +4171,7 @@
         {
           "meanings": {
             "en": "crochet hook",
-            "es": "ganchillo (aguja)",
+            "es": "aguja de ganchillo",
             "fr": "crochet"
           },
           "position": "medial",
@@ -4338,9 +4338,9 @@
       "examples": [
         {
           "meanings": {
-            "en": "study",
+            "en": "study, studying",
             "es": "estudio",
-            "fr": "étude"
+            "fr": "études"
           },
           "reading": "べんきょう",
           "text": "勉強",
@@ -4569,8 +4569,8 @@
         {
           "meanings": {
             "en": "ticket",
-            "es": "billete",
-            "fr": "billet"
+            "es": "billete (de viaje)",
+            "fr": "billet (de transport)"
           },
           "position": "final",
           "text": "きっぷ",
@@ -4715,8 +4715,8 @@
         {
           "meanings": {
             "en": "ticket",
-            "es": "billete",
-            "fr": "billet"
+            "es": "billete (de viaje)",
+            "fr": "billet (de transport)"
           },
           "position": "medial",
           "text": "きっぷ",
@@ -4828,8 +4828,8 @@
         {
           "meanings": {
             "en": "Earth",
-            "es": "Tierra",
-            "fr": "Terre"
+            "es": "Tierra (planeta)",
+            "fr": "Terre (planète)"
           },
           "position": "medial",
           "text": "ちきゅう",
@@ -5092,7 +5092,7 @@
           "meanings": {
             "en": "office",
             "es": "oficina",
-            "fr": "bureau"
+            "fr": "bureau (lieu de travail)"
           },
           "position": "final",
           "text": "じむしょ",
@@ -5486,7 +5486,7 @@
           "meanings": {
             "en": "table, chart",
             "es": "tabla",
-            "fr": "tableau"
+            "fr": "tableau (de données)"
           },
           "reading": "ひょう",
           "text": "表",
@@ -6032,7 +6032,7 @@
           "meanings": {
             "en": "boss",
             "es": "jefe",
-            "fr": "chef"
+            "fr": "chef (au travail)"
           },
           "position": "initial",
           "text": "じょうし",

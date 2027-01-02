@@ -307,7 +307,7 @@
           "meanings": {
             "en": "daughter",
             "es": "hija",
-            "fr": "fille"
+            "fr": "fille (de ses parents)"
           },
           "spellings": {
             "ar": {
@@ -1505,7 +1505,7 @@
           "meanings": {
             "en": "room",
             "es": "habitación",
-            "fr": "pièce"
+            "fr": "pièce (de la maison)"
           },
           "spellings": {
             "ar": {
@@ -3688,7 +3688,7 @@
         {
           "id": "colors_shapes.square",
           "meanings": {
-            "en": "square",
+            "en": "square (shape)",
             "es": "cuadrado",
             "fr": "carré"
           },
@@ -4719,7 +4719,7 @@
           "id": "time_calendar.tomorrow",
           "meanings": {
             "en": "tomorrow",
-            "es": "mañana",
+            "es": "mañana (día siguiente)",
             "fr": "demain"
           },
           "spellings": {
@@ -4772,7 +4772,7 @@
           "id": "time_calendar.morning",
           "meanings": {
             "en": "morning",
-            "es": "mañana (madrugada)",
+            "es": "mañana (parte del día)",
             "fr": "matin"
           },
           "spellings": {
@@ -5213,7 +5213,7 @@
           "meanings": {
             "en": "map",
             "es": "mapa",
-            "fr": "carte"
+            "fr": "carte (géographique)"
           },
           "spellings": {
             "ar": {
@@ -5428,8 +5428,8 @@
           "id": "travel_places.ticket",
           "meanings": {
             "en": "ticket",
-            "es": "billete",
-            "fr": "billet"
+            "es": "billete (de viaje)",
+            "fr": "billet (de transport)"
           },
           "spellings": {
             "ar": {
@@ -5546,7 +5546,7 @@
           "meanings": {
             "en": "office",
             "es": "oficina",
-            "fr": "bureau"
+            "fr": "bureau (lieu de travail)"
           },
           "spellings": {
             "ar": {
@@ -5816,7 +5816,7 @@
           "meanings": {
             "en": "boss",
             "es": "jefe",
-            "fr": "chef"
+            "fr": "chef (au travail)"
           },
           "spellings": {
             "ar": {
@@ -6312,7 +6312,7 @@
           "meanings": {
             "en": "letter (of the alphabet)",
             "es": "letra",
-            "fr": "lettre"
+            "fr": "lettre (de l'alphabet)"
           },
           "spellings": {
             "ar": {
@@ -8886,8 +8886,8 @@
           "id": "gardening.soil",
           "meanings": {
             "en": "soil",
-            "es": "tierra",
-            "fr": "terre"
+            "es": "tierra (suelo)",
+            "fr": "terre (sol)"
           },
           "spellings": {
             "ar": {
@@ -8939,8 +8939,8 @@
           "id": "gardening.leaf",
           "meanings": {
             "en": "leaf",
-            "es": "hoja",
-            "fr": "feuille"
+            "es": "hoja (de planta)",
+            "fr": "feuille (de plante)"
           },
           "spellings": {
             "ar": {
@@ -9430,7 +9430,7 @@
           "id": "crochet_knitting.crochet_hook",
           "meanings": {
             "en": "crochet hook",
-            "es": "ganchillo (aguja)",
+            "es": "aguja de ganchillo",
             "fr": "crochet"
           },
           "spellings": {
@@ -9483,8 +9483,8 @@
         {
           "id": "crochet_knitting.stitch",
           "meanings": {
-            "en": "stitch",
-            "es": "punto",
+            "en": "stitch (in knitting)",
+            "es": "punto (de tejido)",
             "fr": "maille"
           },
           "spellings": {
@@ -11224,8 +11224,8 @@
         {
           "id": "sports.match",
           "meanings": {
-            "en": "match",
-            "es": "partido",
+            "en": "match (sport)",
+            "es": "partido (deporte)",
             "fr": "match"
           },
           "spellings": {
@@ -11439,7 +11439,7 @@
         {
           "id": "sports.goal",
           "meanings": {
-            "en": "goal",
+            "en": "goal (sport)",
             "es": "gol",
             "fr": "but"
           },
@@ -11558,7 +11558,7 @@
           "id": "astronomy.comet",
           "meanings": {
             "en": "comet",
-            "es": "cometa",
+            "es": "cometa (astronomía)",
             "fr": "comète"
           },
           "spellings": {
@@ -11771,8 +11771,8 @@
           "id": "astronomy.earth",
           "meanings": {
             "en": "Earth",
-            "es": "Tierra",
-            "fr": "Terre"
+            "es": "Tierra (planeta)",
+            "fr": "Terre (planète)"
           },
           "spellings": {
             "ar": {
@@ -11825,7 +11825,7 @@
           "meanings": {
             "en": "Mars",
             "es": "Marte",
-            "fr": "Mars"
+            "fr": "Mars (planète)"
           },
           "spellings": {
             "ar": {
@@ -12475,8 +12475,8 @@
         {
           "id": "world.bank",
           "meanings": {
-            "en": "bank",
-            "es": "banco",
+            "en": "bank (money)",
+            "es": "banco (de dinero)",
             "fr": "banque"
           },
           "spellings": {
@@ -13842,7 +13842,7 @@
         {
           "id": "physics.light",
           "meanings": {
-            "en": "light",
+            "en": "light (that shines)",
             "es": "luz",
             "fr": "lumière"
           },
@@ -13876,7 +13876,7 @@
           "meanings": {
             "en": "sound",
             "es": "sonido",
-            "fr": "son"
+            "fr": "son (bruit)"
           },
           "spellings": {
             "ar": {
@@ -14162,7 +14162,7 @@
         {
           "id": "physics.wave",
           "meanings": {
-            "en": "wave",
+            "en": "wave (physics)",
             "es": "onda",
             "fr": "onde"
           },
@@ -14237,7 +14237,7 @@
         {
           "id": "biology.cell",
           "meanings": {
-            "en": "cell",
+            "en": "cell (biology)",
             "es": "célula",
             "fr": "cellule"
           },
@@ -14334,8 +14334,8 @@
           "id": "biology.leaf",
           "meanings": {
             "en": "leaf",
-            "es": "hoja",
-            "fr": "feuille"
+            "es": "hoja (de planta)",
+            "fr": "feuille (de plante)"
           },
           "spellings": {
             "ar": {
@@ -14826,7 +14826,7 @@
           "meanings": {
             "en": "map",
             "es": "mapa",
-            "fr": "carte"
+            "fr": "carte (géographique)"
           },
           "spellings": {
             "ar": {
@@ -15252,8 +15252,8 @@
           "id": "business.deadline",
           "meanings": {
             "en": "deadline",
-            "es": "plazo",
-            "fr": "délai"
+            "es": "plazo (fecha límite)",
+            "fr": "délai (date limite)"
           },
           "spellings": {
             "ar": {
@@ -15551,7 +15551,7 @@
           "id": "technology.battery",
           "meanings": {
             "en": "battery",
-            "es": "batería",
+            "es": "batería (eléctrica)",
             "fr": "batterie"
           },
           "spellings": {
@@ -15679,7 +15679,7 @@
           "id": "technology.network",
           "meanings": {
             "en": "network",
-            "es": "red",
+            "es": "red (informática)",
             "fr": "réseau"
           },
           "spellings": {
@@ -15710,7 +15710,7 @@
         {
           "id": "technology.file",
           "meanings": {
-            "en": "file",
+            "en": "file (on a computer)",
             "es": "archivo",
             "fr": "fichier"
           },
@@ -15851,7 +15851,7 @@
           "meanings": {
             "en": "coin",
             "es": "moneda",
-            "fr": "pièce"
+            "fr": "pièce (de monnaie)"
           },
           "spellings": {
             "ar": {
@@ -16246,7 +16246,7 @@
           "meanings": {
             "en": "story",
             "es": "cuento",
-            "fr": "histoire"
+            "fr": "histoire (récit)"
           },
           "spellings": {
             "ar": {
@@ -16308,9 +16308,9 @@
         {
           "id": "art_books.painting",
           "meanings": {
-            "en": "painting",
-            "es": "cuadro",
-            "fr": "tableau"
+            "en": "painting (picture)",
+            "es": "cuadro (pintura)",
+            "fr": "tableau (peinture)"
           },
           "spellings": {
             "ar": {
@@ -16372,7 +16372,7 @@
         {
           "id": "art_books.brush",
           "meanings": {
-            "en": "brush",
+            "en": "brush (for painting)",
             "es": "pincel",
             "fr": "pinceau"
           },
@@ -16438,7 +16438,7 @@
           "meanings": {
             "en": "letter (written message)",
             "es": "carta",
-            "fr": "lettre"
+            "fr": "lettre (courrier)"
           },
           "spellings": {
             "ar": {
@@ -16704,7 +16704,7 @@
           "id": "holidays.candle",
           "meanings": {
             "en": "candle",
-            "es": "vela",
+            "es": "vela (de cera)",
             "fr": "bougie"
           },
           "spellings": {
@@ -17034,7 +17034,7 @@
         {
           "id": "sea.wave",
           "meanings": {
-            "en": "wave",
+            "en": "wave (sea)",
             "es": "ola",
             "fr": "vague"
           },
@@ -17194,8 +17194,8 @@
         {
           "id": "sea.shell",
           "meanings": {
-            "en": "shell",
-            "es": "caracola",
+            "en": "shell (sea)",
+            "es": "concha",
             "fr": "coquillage"
           },
           "spellings": {
@@ -17593,7 +17593,7 @@
         "letters": 3,
         "meaning": {
           "en": "fish",
-          "es": "pescado",
+          "es": "pez, pescado",
           "fr": "poisson"
         }
       },
@@ -18024,7 +18024,7 @@
         "meaning": {
           "en": "daughter",
           "es": "hija",
-          "fr": "fille"
+          "fr": "fille (de ses parents)"
         },
         "pointed": "בַּת"
       },
@@ -19284,7 +19284,7 @@
         "meaning": {
           "en": "ice",
           "es": "hielo",
-          "fr": "glace"
+          "fr": "glace (eau gelée)"
         }
       },
       {
@@ -19714,7 +19714,7 @@
         "identical": true,
         "meaning": {
           "en": "tomorrow",
-          "es": "mañana",
+          "es": "mañana (día siguiente)",
           "fr": "demain"
         },
         "pinyin": "míngtiān",

@@ -446,7 +446,7 @@
           "lang": "es",
           "meanings": {
             "en": "ice cream",
-            "fr": "glace"
+            "fr": "glace (dessert)"
           },
           "position": "initial",
           "text": "helado"
@@ -609,7 +609,7 @@
           "lang": "en",
           "meanings": {
             "en": "kite",
-            "es": "cometa",
+            "es": "cometa (juguete)",
             "fr": "cerf-volant"
           },
           "position": "initial",

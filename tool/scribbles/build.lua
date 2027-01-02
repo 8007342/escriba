@@ -148,7 +148,8 @@ if next(wordRows) then
       end
       if first then
         list[#list + 1] = { id = t[1] .. '.' .. slug(en), letters = count, spellings = spell,
-          meanings = { en = first.en, es = first.es, fr = first.fr } }
+          -- "note": which sense it is, "wave (physics)"; the id stays without it.
+          meanings = { en = first.en .. (text(first.note) and ' (' .. first.note .. ')' or ''), es = first.es, fr = first.fr } }
       end
     end
     if #list > 0 then
@@ -175,7 +176,7 @@ do
     end
     for _, d in ipairs(domains.domains) do
       for _, w in ipairs(d.words) do
-        local own = l.packs[1] == 'latin' and w.meanings[lang] or w.spellings[lang] and w.spellings[lang].text
+        local own = l.packs[1] == 'latin' and w.meanings[lang] and w.meanings[lang]:gsub('%s*%b()', '') or w.spellings[lang] and w.spellings[lang].text
         if own then wordItems[lang][w.id] = { own, w.spellings.ja and lang == 'ja' and w.spellings.ja.kana or nil, topic = d.id } end
       end
     end

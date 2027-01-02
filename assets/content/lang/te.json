@@ -1054,7 +1054,7 @@
           "text": "ఉదయం",
           "meanings": {
             "en": "morning",
-            "es": "mañana (madrugada)",
+            "es": "mañana (parte del día)",
             "fr": "matin"
           },
           "translit": "udayaṁ"
@@ -1291,7 +1291,7 @@
           "text": "రేపు",
           "meanings": {
             "en": "tomorrow",
-            "es": "mañana",
+            "es": "mañana (día siguiente)",
             "fr": "demain"
           },
           "translit": "rēpu"

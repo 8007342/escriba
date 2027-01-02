@@ -129,7 +129,7 @@
           "meanings": {
             "en": "letter (of the alphabet)",
             "es": "letra",
-            "fr": "lettre"
+            "fr": "lettre (de l'alphabet)"
           },
           "position": "initial",
           "text": "अक्षर",
@@ -432,7 +432,7 @@
         {
           "meanings": {
             "en": "chariot",
-            "es": "carro",
+            "es": "carro (de guerra)",
             "fr": "char"
           },
           "position": "initial",
@@ -714,7 +714,7 @@
           "meanings": {
             "en": "daughter",
             "es": "hija",
-            "fr": "fille"
+            "fr": "fille (de ses parents)"
           },
           "position": "final",
           "text": "बेटी",
@@ -934,7 +934,7 @@
         {
           "meanings": {
             "en": "kite (toy)",
-            "es": "cometa",
+            "es": "cometa (juguete)",
             "fr": "cerf-volant"
           },
           "position": "initial",
@@ -1038,7 +1038,7 @@
         {
           "meanings": {
             "en": "comet",
-            "es": "cometa",
+            "es": "cometa (astronomía)",
             "fr": "comète"
           },
           "position": "final",
@@ -1194,8 +1194,8 @@
         {
           "meanings": {
             "en": "Earth",
-            "es": "Tierra",
-            "fr": "Terre"
+            "es": "Tierra (planeta)",
+            "fr": "Terre (planète)"
           },
           "position": "medial",
           "text": "पृथ्वी",
@@ -1268,7 +1268,7 @@
           "meanings": {
             "en": "daughter",
             "es": "hija",
-            "fr": "fille"
+            "fr": "fille (de ses parents)"
           },
           "position": "medial",
           "text": "बेटी",
@@ -1588,7 +1588,7 @@
         },
         {
           "meanings": {
-            "en": "square",
+            "en": "square (shape)",
             "es": "cuadrado",
             "fr": "carré"
           },
@@ -1768,7 +1768,7 @@
           "meanings": {
             "en": "letter (of the alphabet)",
             "es": "letra",
-            "fr": "lettre"
+            "fr": "lettre (de l'alphabet)"
           },
           "position": "medial",
           "text": "अक्षर",
@@ -2158,8 +2158,8 @@
         {
           "meanings": {
             "en": "plate (meal platter)",
-            "es": "bandeja",
-            "fr": "plateau-repas"
+            "es": "plato (bandeja)",
+            "fr": "assiette (plateau)"
           },
           "position": "initial",
           "text": "थाली",
@@ -2673,7 +2673,7 @@
           "meanings": {
             "en": "map",
             "es": "mapa",
-            "fr": "carte"
+            "fr": "carte (géographique)"
           },
           "position": "medial",
           "text": "नक़्शा",
@@ -2961,7 +2961,7 @@
           "meanings": {
             "en": "daughter",
             "es": "hija",
-            "fr": "fille"
+            "fr": "fille (de ses parents)"
           },
           "position": "medial",
           "text": "बेटी",
@@ -4105,7 +4105,7 @@
           "meanings": {
             "en": "map",
             "es": "mapa",
-            "fr": "carte"
+            "fr": "carte (géographique)"
           },
           "position": "medial",
           "text": "नक़्शा",
@@ -4158,7 +4158,7 @@
           "meanings": {
             "en": "letter (mail)",
             "es": "carta",
-            "fr": "lettre"
+            "fr": "lettre (courrier)"
           },
           "position": "initial",
           "text": "ख़त",
@@ -4462,7 +4462,7 @@
           "meanings": {
             "en": "letter (of the alphabet)",
             "es": "letra",
-            "fr": "lettre"
+            "fr": "lettre (de l'alphabet)"
           },
           "position": "medial",
           "text": "अक्षर",
@@ -4764,7 +4764,7 @@
         {
           "meanings": {
             "en": "crochet hook",
-            "es": "ganchillo (aguja)",
+            "es": "aguja de ganchillo",
             "fr": "crochet"
           },
           "position": "initial",

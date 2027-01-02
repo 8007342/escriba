@@ -133,7 +133,7 @@ end
 
 -- niqqud: cp, unicode name suffix, name_he, romanized, sound, example {word, translit, en, fr, es}, note
 local NQ = {
- {0x05B7,'PATAH','פַּתָח','patah','[a]',{'בַּת','bat','daughter','fille','hija'}},
+ {0x05B7,'PATAH','פַּתָח','patah','[a]',{'בַּת','bat','daughter','fille (de ses parents)','hija'}},
  {0x05B8,'QAMATS','קָמָץ','qamats','[a] (qamats qatan: [o])',{'יָד','yad','hand','main','mano'}},
  {0x05B5,'TSERE','צֵירֵה','tsere','[e]',{'לֵב','lev','heart','cœur','corazón'}},
  {0x05B6,'SEGOL','סֶגּוֹל','segol','[e]',{'כֶּלֶב','kelev','dog','chien','perro'}},
