@@ -7,8 +7,8 @@
 import 'dart:math' as math;
 
 import 'package:escriba/app/adapters.dart';
+import 'package:escriba/app/nearness.dart';
 import 'package:escriba/content/catalog.dart';
-import 'package:escriba/learning/learning.dart' show SelfReport;
 
 import 'level_and_pace_sim.dart' show Deck;
 import 'variety_sim.dart';
@@ -44,7 +44,7 @@ bool writesIt(Catalog cat, List<String> understood, String track) =>
 
 Variety learn(Catalog cat, List<String> understood, String track, Forgetter who, {required int seed, int sessions = 30}) =>
     practise(paceDeck(cat, understood, track), writesIt(cat, understood, track) ? who.writing() : who,
-        seed: seed, sessions: sessions, shapes: true, report: track.startsWith('latn') ? null : SelfReport.never);
+        seed: seed, sessions: sessions, shapes: true, nearness: {track: nearnessIn(cat, track, understood)});
 
 /// card: the first word is this card of the first session (or later: 31 is the
 /// first of the second). alone: letters asked alone in session 1, and in 2 to

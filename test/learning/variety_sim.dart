@@ -155,6 +155,7 @@ Variety practise(
   DateTime? start,
   bool shapes = false,
   SelfReport? report,
+  Map<String, Nearness> nearness = const {},
   void Function(int session, Card card, LearningItem item)? onCard,
 }) {
   final out = Variety();
@@ -164,6 +165,7 @@ Variety practise(
   final decks = [deck, ?also];
   final allLetters = [for (final d in decks) ...d.letters];
   final byId = {for (final d in decks) for (final i in [...d.letters, ...d.words]) (d.script, i.id): i};
+  final byKey = {for (final i in allLetters) i.stateKey: i};
   final letters = <String, _Memory>{for (final i in allLetters) i.stateKey: _Memory()};
   final words = <String, _Memory>{};
   // One letter in six is a hard one for this person.
@@ -176,9 +178,9 @@ Variety practise(
         ..at = clock.t;
     }
   }
-  // Letters whose shape the learner writes already: the same letter needs to be
-  // seen once, one that means something else there is learned half as fast.
-  final friend = {for (final i in allLetters) if (shapes && i.lookalike == Lookalike.trueFriend) i.stateKey};
+  // Letters whose shape the learner writes already: the same letter, or a known
+  // one with a mark, needs to be seen once, one that means something else there is learned half as fast.
+  final friend = {for (final i in allLetters) if (shapes && (i.lookalike == Lookalike.trueFriend || i.accentOf != null || who.literate && i.unfamiliar && i.strokeCount < 5)) i.stateKey};
   final falseFriend = {for (final i in allLetters) if (shapes && i.lookalike == Lookalike.falseFriend) i.stateKey};
   // A Korean block is nearly as well known as its letters.
   final madeOf = {for (final i in allLetters) if (i.madeOf.isNotEmpty) i.stateKey: i.madeOf};
@@ -209,12 +211,13 @@ Variety practise(
     now: clock.now,
     sessionId: 's$n',
     scheduler: testScheduler(),
+    nearness: nearness,
     squareScripts: const {'hans', 'hant', 'jpan'},
     director: director,
     reader: reader,
     focus: PracticeFocus(mode: mode),
   );
-  bool spells(SessionPlanner p, String k) => _knows(p, k) || madeOf[k] != null && madeOf[k]!.every((j) => _knows(p, j));
+  bool spells(SessionPlanner p, String k) => who.literate && nearness.isNotEmpty && !p.states.containsKey(k) || (p.states[k]?.recent.any((r) => r.legible) ?? false) && nearness.isNotEmpty && byKey[k]!.lookalike == Lookalike.trueFriend || _knows(p, k) || madeOf[k] != null && madeOf[k]!.every((j) => _knows(p, j));
   SessionPlanner? planner;
   var opened = 0, run = 0;
   final lastAt = <String, int>{}, dayOf = <String, int>{};

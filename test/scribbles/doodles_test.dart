@@ -49,7 +49,7 @@ void main() {
 
     test('at least a third of the missing words have a picture in every language', () {
       for (final l in scribbleLangs) {
-        final words = sentences[l]!.where((s) => s.task == ScribbleTask.word).toList();
+        final words = sentences[l]!.where((s) => !s.isLetter).toList();
         final shown = words.where((s) => picturesOf(s, library).isNotEmpty).length;
         expect(shown / words.length, greaterThan(0.33), reason: l);
       }

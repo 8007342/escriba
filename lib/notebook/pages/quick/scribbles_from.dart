@@ -10,7 +10,7 @@ import '../pages.dart' show Listen;
 import 'quick_rows.dart' show SettingRow, touchRules;
 
 /// The setting "Scribbles from" (`r2-scribbles` D8): the least a scribble asks
-/// for, as four drawings with their names, and in plain words what the one in
+/// for, as three drawings with their names, and in plain words what the one in
 /// force means.
 class ScribblesFromRow extends StatelessWidget implements RuledRow, SettingRow {
   const ScribblesFromRow(this.c, {super.key, this.compact = false});
@@ -21,14 +21,12 @@ class ScribblesFromRow extends StatelessWidget implements RuledRow, SettingRow {
   final bool compact;
 
   static String nameOf(ScribbleTask t) => switch (t) {
-    ScribbleTask.letter => 'crumb',
     ScribbleTask.word => 'bite',
     ScribbleTask.words => 'mouthful',
     ScribbleTask.sentence => 'feast',
   };
 
   static String meaningOf(ScribbleTask t) => switch (t) {
-    ScribbleTask.letter => 'one letter and up',
     ScribbleTask.word => 'one word and up',
     ScribbleTask.words => 'several words and up',
     ScribbleTask.sentence => 'small sentences',
@@ -36,7 +34,6 @@ class ScribblesFromRow extends StatelessWidget implements RuledRow, SettingRow {
 
   /// In few words, before the drawings where there is little room.
   static String shortOf(ScribbleTask t) => switch (t) {
-    ScribbleTask.letter => 'from letters:',
     ScribbleTask.word => 'from words:',
     ScribbleTask.words => 'from phrases:',
     ScribbleTask.sentence => 'sentences:',
@@ -119,7 +116,7 @@ class ScribblesFromRow extends StatelessWidget implements RuledRow, SettingRow {
   }
 }
 
-/// Crumbs, a bitten biscuit, a full spoon, a cake: in ballpoint, the one in
+/// A bitten biscuit, a full spoon, a cake: in ballpoint, the one in
 /// force circled.
 class _StepPainter extends CustomPainter {
   const _StepPainter(this.step, {required this.selected, required this.named});
@@ -148,15 +145,6 @@ class _StepPainter extends CustomPainter {
     }
 
     switch (step) {
-      case ScribbleTask.letter:
-        for (final (x, y, r) in const [(10.0, 19.0, 3.2), (18.0, 22.5, 2.2), (22.0, 14.5, 2.8), (14.5, 11.0, 1.7), (26.0, 21.0, 1.4)]) {
-          final p = Path();
-          for (var i = 0; i < 6; i++) {
-            final a = i * math.pi / 3 + 0.4, q = Offset(x, y) + Offset(math.cos(a), math.sin(a)) * (r + hand.j(0.5));
-            i == 0 ? p.moveTo(q.dx, q.dy) : p.lineTo(q.dx, q.dy);
-          }
-          canvas.drawPath(p..close(), pen);
-        }
       case ScribbleTask.word:
         // A round biscuit with a bite out of its corner.
         final p = Path()

@@ -1,5 +1,6 @@
-/// Several words and small sentences to write, made from the sentences as they
-/// ship (`r2-scribbles` D3): a gap that grows over its neighbours, and the
+/// What can be asked for, made from the sentences as they ship: a whole word
+/// where one letter of it is missing (`r4-pace` D8), and several words and
+/// small sentences (`r2-scribbles` D3): a gap that grows over its neighbours, and the
 /// short related sentence asked for whole.
 library;
 
@@ -18,10 +19,10 @@ const Set<String> wholeSentencesIn = {'en', 'es', 'fr', 'he', 'ko'};
 /// `scribble.done`.
 const int _wider = 4096, _whole = 8192;
 
-/// [all], with what can be made from them. [understood]: the languages a small
+/// [shipped], with what can be made from them; none asks for a letter. [understood]: the languages a small
 /// sentence can be explained in.
-List<ScribbleSentence> withSteps(List<ScribbleSentence> all, List<String> understood) {
-  final whole = <String>{};
+List<ScribbleSentence> withSteps(List<ScribbleSentence> shipped, List<String> understood) {
+  final whole = <String>{}, all = [for (final s in shipped) ?wordOf(s)];
   return [
     ...all,
     for (final s in all) ?wider(s),
@@ -30,6 +31,36 @@ List<ScribbleSentence> withSteps(List<ScribbleSentence> all, List<String> unders
         if (wholeOf(s, understood) case final w?)
           if (whole.add(w.answer)) w,
   ];
+}
+
+/// [s] with the whole word missing where it asks for a letter of it. It stays
+/// the same sentence, with its id and number: what was answered is answered.
+/// Null where the word cannot be told (Japanese has few spaces) or is long.
+ScribbleSentence? wordOf(ScribbleSentence s) {
+  if (!s.isLetter) return s;
+  final [before, after] = s.text.split('{}');
+  var a = RegExp(r'[\p{L}\p{M}ー]*$', unicode: true).stringMatch(before)!;
+  var b = RegExp(r'^[\p{L}\p{M}ー]*', unicode: true).stringMatch(after)!;
+  if (s.lang == 'ja') {
+    // The particle after it stays printed.
+    final tail = RegExp(r'(?:には|では|から|まで|[のはがをにでともへ])$').firstMatch(b);
+    if (tail != null && a.runes.length + 1 + tail.start >= 2) b = b.substring(0, tail.start);
+  }
+  final word = '$a${s.answer}$b';
+  if (word.runes.length > (ScribbleFace.of(s.lang).square ? 5 : 12)) return null;
+  return _made(
+    s,
+    ScribbleTask.word,
+    number: s.number,
+    id: s.id,
+    text: '${before.substring(0, before.length - a.length)}{}${after.substring(b.length)}',
+    answer: word,
+    title: s.title,
+    gloss: s.gloss,
+    words: s.words,
+    related: s.related,
+    reading: s.reading,
+  );
 }
 
 final _onlyLetters = RegExp(r'^[\p{L}\p{M}]+$', unicode: true);

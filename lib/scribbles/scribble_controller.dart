@@ -20,6 +20,7 @@ import '../app/hint_sequence.dart';
 import '../app/teacher_feedback.dart';
 import '../app/reading_margin.dart';
 import '../app/rewards.dart';
+import '../app/nearness.dart';
 import '../app/script_info.dart';
 import '../app/services.dart';
 import '../app/view_models.dart';
@@ -39,6 +40,7 @@ import 'hint_flow.dart';
 import 'items.dart';
 import 'level.dart';
 import 'library.dart';
+import 'met.dart';
 import 'model.dart';
 import 'mulberry.dart' show hash32;
 import 'reading.dart';
@@ -255,7 +257,7 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
   }
 
   /// The least a scribble asks for; the level decides above it.
-  ScribbleTask get from => _choice(ScribbleTask.values, ScribbleKeys.from, ScribbleTask.letter);
+  ScribbleTask get from => _choice(ScribbleTask.values, ScribbleKeys.from, ScribbleTask.word);
   set from(ScribbleTask v) => unawaited(s.setSetting(ScribbleKeys.from, v.name));
 
   /// The topic picked for Scribbles alone (null: the learner's topics).
@@ -297,7 +299,7 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
     _deckOf = of;
     final now = s.clock();
     return _deck = ScribbleDeck(
-      languages: {for (final e in here.entries) e.key: withSteps(e.value, s.understood)},
+      languages: {for (final l in here.keys) l: _steps(l)},
       ticked: p.interests.toSet(),
       picked: topic,
       level: _levelIn,
@@ -328,8 +330,8 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
 
   /// How well this learner's writing was read in a language: `ok` words read
   /// at the first or second try, `no` sentences refused in a row, `rest`
-  /// scribbles before the next sentence, and `one` the points for single
-  /// characters ([ScribbleConfig.singlesPassed]).
+  /// scribbles before the next sentence (`one`, the points for single
+  /// characters of before `r4-pace`, stays as it is).
   Map<String, int> _readIn(String lang) {
     final all = s.profile.settings[ScribbleKeys.read], of = all is Map ? all[lang] : null;
     return {for (final k in const ['ok', 'no', 'rest', 'one']) k: of is Map && of[k] is int ? of[k] as int : 0};
@@ -340,15 +342,9 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
     unawaited(s.setSetting(ScribbleKeys.read, {if (all is Map) ...all.cast<String, Object?>(), lang: v}));
   }
 
-  /// Takes down that an answer of a word or more was [read], at the try
-  /// [_misses] counts from 0; or that a character was, [unaided] or not.
-  void _noteRead(ScribbleSentence x, {required bool read, required bool unaided}) {
-    if (x.isLetter && read) {
-      final v = _readIn(x.lang);
-      v['one'] = math.min(ScribbleConfig.singlesPassed, v['one']! + ScribbleConfig.pointsFor(unaided: unaided));
-      return _setRead(x.lang, v);
-    }
-    if (x.isLetter || !read && !(x.isWhole && _misses == 0)) return;
+  /// Takes down that an answer was [read], at the try [_misses] counts from 0.
+  void _noteRead(ScribbleSentence x, {required bool read}) {
+    if (!read && !(x.isWhole && _misses == 0)) return;
     final v = _readIn(x.lang);
     if (read) {
       if (_misses <= 1) v['ok'] = math.min(99, v['ok']! + 1);
@@ -367,19 +363,46 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
   /// The learner's level in [lang], as the Mix sees them now.
   ScribbleLevel _levelIn(String lang) {
     final track = index!.languages[lang]!.track, planner = _planner();
-    final letters = {for (final i in s.itemsFor(track)) i.stateKey: i};
-    final read = _readIn(lang);
+    final read = _readIn(lang), near = s.nearnessOf(track);
+    final met = near.writes ? null : _metIn(lang, track, planner);
     return ScribbleLevel(
-      planner?.proficiency[track] ?? s.proficiency[track] ?? learning.ScriptProficiency.fromReport(track, learning.SelfReport.never),
-      letterDifficulty: (x) => switch (letters[scribbleItemKey(x, track, letters.containsKey)]) {
-        final i? when planner != null => planner.difficultyOf(i),
-        _ => 0,
-      },
+      planner?.proficiency[track] ??
+          s.proficiency[track] ??
+          learning.ScriptProficiency.fromReport(track, near.writes ? learning.SelfReport.fluent : learning.SelfReport.never),
+      near: near,
+      met: met == null ? null : (x) => met(x.answer),
       from: from,
       sentences: read['ok']! >= ScribbleConfig.readBefore && read['rest'] == 0,
-      singles: read['one']!,
       words: read['ok']!,
     );
+  }
+
+  MetWords _metIn(String lang, String track, learning.SessionPlanner? planner) {
+    final items = s.itemsFor(track), byKey = {for (final i in items) i.stateKey: i};
+    final done = SentenceSet.decode(switch (s.profile.settings[ScribbleKeys.done]) { final Map m => m[lang], _ => null });
+    return MetWords(
+      letterKeys(s.catalog, track, items),
+      hangul: track == 'hang',
+      has: (k) => s.states.containsKey(k) || (planner?.hasMet(byKey[k]!) ?? false),
+      written: [
+        for (final w in s.wordsFor(track))
+          if (s.states.containsKey(w.item.stateKey)) w.text,
+        for (final x in _steps(lang))
+          if (x.task == ScribbleTask.word && done.has(x.number)) x.answer,
+      ],
+      after: ScribbleConfig.metAfter,
+    );
+  }
+
+  /// What can be asked in a language, as its file and the languages understood
+  /// give it.
+  final Map<String, (Object, List<ScribbleSentence>)> _made = {};
+  List<ScribbleSentence> _steps(String lang) {
+    final of = '${s.understood}', made = _made[lang];
+    if (made != null && made.$1 == of) return made.$2;
+    final l = withSteps(_sentences[lang] ?? const [], s.understood);
+    if (_sentences[lang] != null) _made[lang] = (of, l);
+    return l;
   }
 
   /// Another one. Nothing is recorded of the one before, unless it was right.
@@ -545,6 +568,9 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
     hint
       ..start(inputs)
       ..setShown(_shown);
+    _withModel = _levelIn(x.lang).needsModel(x) && s.hintPrefs.upTo(learning.HintProgress.letter);
+    // Seen from the start: it counts as copied, not as known.
+    if (_withModel) hint.restart(shape: true);
     flow.start(hints, inputs);
     _rewards.cardShown();
     _configure();
@@ -554,6 +580,9 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
       ..startAttempt(presentedAt: now);
     _loadDemo(x);
   }
+
+  /// The word is too new to be asked without its model (`r4-pace` D8).
+  bool _withModel = false;
 
   static String _small(String t) => t.isEmpty ? t : t[0].toLowerCase() + t.substring(1);
 
@@ -859,7 +888,7 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
     if (_record != null) _settle();
     _seq++;
     _writeOn();
-    hint.restart();
+    hint.restart(shape: _withModel);
     ink.startAttempt(presentedAt: s.clock());
     _wake();
   }
@@ -1238,7 +1267,7 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
       }
       final credit = creditFor(learning.Assistance.recall, facts.reached, known: false);
       final unaided = credit.level.index >= learning.Assistance.recall.index;
-      _noteRead(x, read: a.legible, unaided: facts.firstTry && unaided);
+      _noteRead(x, read: a.legible);
       // The first try counts; those after it have seen the model. A word
       // asked ahead of the estimate says something only when it comes.
       if (planner != null && facts.firstTry && (a.legible || !x.isWhole) && (!ahead || a.legible && unaided)) {

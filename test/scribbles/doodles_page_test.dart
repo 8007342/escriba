@@ -39,7 +39,7 @@ void main() {
           ScribbleController.source = FileScribbles(only: sentenceOf(x.id));
           final s = (await tester.runAsync(
             () => testServices(
-              profile: calibratedProfile(targets: [track]).copyWith(settings: {ScribbleKeys.deck: {'seed': 40 + i}, ScribbleKeys.from: ScribbleTask.letter.name}),
+              profile: calibratedProfile(targets: [track]).copyWith(settings: {ScribbleKeys.deck: {'seed': 40 + i}, ScribbleKeys.from: ScribbleTask.word.name}),
             ),
           ))!;
           final vms = await pumpReal(tester, size, s);

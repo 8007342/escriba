@@ -76,6 +76,12 @@ class PacingConfig {
     this.wordShareCruising = 0.5,
     this.wordShareMeeting = 0.25,
     this.letterInWordShare = 0.5,
+    this.wordShareWriting = 0.85,
+    this.passingLetterEvery = 5,
+    this.rareLetterEvery = 15,
+    this.falseFriendsAtOnce = 2,
+    this.firstWords = 4,
+    this.sameWordFrom = 0.85,
     this.shownWordsUnder = 4,
     this.shownWordEvery = 6,
     this.shownWordMaxLetters = 5,
@@ -336,6 +342,24 @@ class PacingConfig {
   /// An adult's met letter is asked inside a word, another one each time,
   /// while words are less than this share of the cards (0: always alone).
   final double letterInWordShare;
+
+  // --- Pace by distance (r4-pace) -------------------------------------------
+  /// For who writes the alphabet already: the share of words while letters new
+  /// to them are left, the cards between two such letters, and between two
+  /// letters asked alone because no word holds them.
+  final double wordShareWriting;
+  final int passingLetterEvery, rareLetterEvery;
+
+  /// Letters that look like a known one and sound otherwise, begun and not met.
+  final int falseFriendsAtOnce;
+
+  /// Until this many short words can be written, the next letter is one that
+  /// completes a word.
+  final int firstWords;
+
+  /// From this likeness on a word counts as the same in a language the learner
+  /// writes: one answer from memory teaches it, not two.
+  final double sameWordFrom;
 
   /// While fewer new words than this can be written, one card in
   /// [shownWordEvery] may be a word of at most [shownWordMaxLetters] letters,

@@ -25,6 +25,7 @@ import 'demo_loader.dart';
 import 'e2e.dart';
 import 'help_credit.dart';
 import 'hint_sequence.dart';
+import 'nearness.dart';
 import 'practice_variety.dart';
 import 'reading_margin.dart';
 import 'rewards.dart';
@@ -603,6 +604,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
       targets: all,
       baseline: _reads ? s.plainBaseline : s.baseline,
       reader: _reads ? s.handReader : null,
+      nearness: {for (final t in all) t: s.nearnessOf(t)},
       config: config,
       now: s.clock,
       profile: _learnerProfile,
