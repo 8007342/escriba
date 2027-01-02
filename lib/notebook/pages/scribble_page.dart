@@ -213,7 +213,7 @@ class _WrittenState extends State<_Written> {
                   key: const Key('spoken-marker'),
                   spoken: c.s.speech.spokenRange,
                   spec: spec,
-                  sentence: x,
+                  sentence: c.said ?? x,
                   underline: underlinesVoice(c.seed),
                   reduceMotion: reduceMotionOf(context),
                 ),

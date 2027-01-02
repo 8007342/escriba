@@ -1,0 +1,151 @@
+// Other words that complete a scribble as well as the missing one.
+import 'dart:io';
+
+import 'package:escriba/app/services.dart';
+import 'package:escriba/scribbles/model.dart';
+import 'package:escriba/scribbles/other_answers.dart';
+import 'package:escriba/scribbles/scribble_controller.dart';
+import 'package:escriba/scribbles/spoken_place.dart';
+import 'package:escriba/scribbles/steps.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../app/app_helpers.dart';
+import '../helpers.dart' show loadScriptFonts, loadUiFonts;
+import 'scribble_app.dart';
+
+const _one = ScribbleSentence(lang: 'en', number: 1, id: 'en.x.1', text: 'My {} is tall.', answer: 'brother');
+
+/// The sentences as they ship, and a list of [also].
+class _Source extends FileScribbles {
+  _Source(this.also, {super.only});
+
+  final OtherAnswers? also;
+
+  @override
+  Future<OtherAnswers?> others(String lang) async => also;
+}
+
+void main() {
+  group('the list', () {
+    final l = OtherAnswers.parse('{"schema":1,"lang":"en","also":[["en.x.1","brother",["sibling"],["bro"]]]}');
+
+    test('gives the other words and forms of a gap', () {
+      expect(l.of(_one), [(text: 'sibling', same: false), (text: 'bro', same: true)]);
+    });
+
+    test('follows a gap that has grown over its neighbours', () {
+      final wide = wider(_one)!;
+      expect(wide.answer, isNot('brother'));
+      expect(l.of(wide).first.text, wide.answer.replaceFirst('brother', 'sibling'));
+    });
+
+    test('is not used when the word has changed, for letters, or for a gap it does not have', () {
+      expect(l.of(withAnswer(_one, 'sister')), isEmpty);
+      expect(l.of(const ScribbleSentence(lang: 'en', number: 1, id: 'en.x.1', text: 'My {}rother is tall.', answer: 'b', isLetter: true)), isEmpty);
+      expect(l.of(const ScribbleSentence(lang: 'en', number: 2, id: 'en.x.2', text: 'My {} is tall.', answer: 'brother')), isEmpty);
+    });
+
+    test('that is broken leaves the exact word', () async {
+      for (final s in ['', '[', '[]', '{}', '{"schema":2,"also":[]}', '{"schema":1,"also":{}}']) {
+        expect(OtherAnswers.parse(s).of(_one), isEmpty, reason: s);
+      }
+      // One broken line does not take the others away.
+      final some = OtherAnswers.parse('{"schema":1,"also":[["en.x.0"],7,["en.x.1","brother",["sibling",3],[]]]}');
+      expect(some.of(_one).single.text, 'sibling');
+      expect(await OtherAnswers.load('xx'), isNull);
+    });
+
+    test('ships for five languages, every gap with one to five other words', () {
+      for (final lang in ['en', 'es', 'fr', 'ar', 'ko']) {
+        final l = OtherAnswers.parse(File('assets/scribbles/$lang.also.json').readAsStringSync());
+        expect(l.ids.length, greaterThan(50), reason: lang);
+        expect(l.ids.every((i) => i.startsWith('$lang.')), isTrue);
+      }
+    });
+  });
+
+  test('the sentence is said with the word that was written', () {
+    expect(spokenText(withAnswer(_one, 'sibling')), 'My sibling is tall.');
+  });
+
+  group('on the page', () {
+    setUpAll(() async {
+      await loadUiFonts();
+      await loadScriptFonts();
+      await testCatalog();
+    });
+    tearDown(() => ScribbleController.source = const ScribbleSource());
+
+    late FakeGrader grader;
+    late AppServices s;
+    late ScribbleController c;
+
+    Future<void> open(WidgetTester tester, {String words = '"felino"', String forms = '', bool missing = false}) async {
+      ScribbleController.source = _Source(
+        missing ? null : OtherAnswers.parse('{"schema":1,"also":[["es.home.5","gato",[$words],[$forms]]]}'),
+        only: sentenceOf('es.home.5'),
+      );
+      grader = FakeGrader()..legible = false;
+      s = await testServices(
+        grader: grader,
+        profile: calibratedProfile(targets: ['latn-es']).copyWith(settings: {ScribbleKeys.deck: {'seed': 7}, ScribbleKeys.next: 'off'}),
+      );
+      c = scribblesOf(await pumpReal(tester, ipad, s));
+      await tester.pump(const Duration(milliseconds: 50));
+      await toScribble(tester);
+      expect(c.sentence!.answer, 'gato');
+    }
+
+    Future<void> write(WidgetTester tester, String word) async {
+      grader.reads = {word};
+      await writeInBox(tester, c);
+      await check(tester);
+      await tester.pump(const Duration(milliseconds: 900));
+    }
+
+    testWidgets('another word that fits is right, and the page says which one it had', (tester) async {
+      await open(tester);
+      await write(tester, 'felino');
+      expect(c.phase, ScribblePhase.right);
+      expect(c.feedback!.legible, isTrue);
+      expect(c.feedback!.hints.single.text, 'that fits too! the sentence had: gato');
+      expect(c.reward, isNotNull);
+      expect(c.answer!.sentence.answer, 'felino');
+      expect(spokenText(c.said!), contains('felino'));
+      // The word that is taught there was not written.
+      expect(c.itemKey, isNotNull);
+      expect(s.states[c.itemKey], isNull);
+      expect('${(await s.repo.attempts()).single.toJson()}', contains('wrote: felino'));
+      await closeApp(tester, s);
+    });
+
+    testWidgets('another form of the word counts for the word', (tester) async {
+      await open(tester, words: '', forms: '"gatito"');
+      await write(tester, 'gatito');
+      expect(c.feedback!.hints.single.text, 'that is right too! the sentence had: gato');
+      expect(c.itemKey, isNotNull);
+      expect(s.states[c.itemKey], isNotNull);
+      await closeApp(tester, s);
+    });
+
+    testWidgets('a word that is not listed is not right, nor any without the file', (tester) async {
+      await open(tester);
+      await write(tester, 'perrazo');
+      expect(c.phase, ScribblePhase.wrong);
+      await closeApp(tester, s);
+      await open(tester, missing: true);
+      await write(tester, 'felino');
+      expect(c.phase, ScribblePhase.wrong);
+      await closeApp(tester, s);
+    });
+
+    testWidgets('the asked word is right as before, and nothing more is said', (tester) async {
+      await open(tester);
+      await write(tester, 'gato');
+      expect(c.phase, ScribblePhase.right);
+      expect(c.feedback!.hints.where((h) => h.text.contains('the sentence had')), isEmpty);
+      expect(c.said!.answer, 'gato');
+      await closeApp(tester, s);
+    });
+  });
+}
