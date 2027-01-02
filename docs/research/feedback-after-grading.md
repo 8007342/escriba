@@ -28,13 +28,155 @@ harness of `tool/feedback/`, with simulated hands over the model fonts and one p
 4. **The grader knows more than it tells in four more places**: height and size of a refused letter, the look-alike
    that won only because of where the ink sat, what exactly is missing in "unfinished", and ink left out because it
    lies outside the box (2.2).
-5. **The research supports one correction at a time and changing the help on repeated failure, and it is thin on
-   everything finer**: nobody tested in what order to correct handwriting faults, or what to say at the fifth
-   refusal. Those parts of the design are reasoned, not proven, and are marked so (1, 7).
+5. **The research is firm on two things and silent on the rest.** Firm: feedback that says what is wrong and what
+   to do teaches far more than right or wrong alone (0.49 against 0.05 in a meta-analysis of 40 studies), and
+   feedback belongs after the attempt, not into the moving hand. Silent: nobody tested one correction against
+   several for any motor skill, nor any order of corrections, nor what to do at the fifth refusal. Those parts of
+   the design are reasoned from custom and are marked so (1, 7).
 
 ## 1. What the evidence says
 
-(The literature is being read; this section follows in the next commit.)
+Round two read abstracts only and found no study on how many corrections to give. This round opened what could be
+opened. How each source was read is marked: **FT** full text, **ABS** abstract only, **TLDR** a one-line machine
+summary, **SEC** reported inside another text that was read. The forge's network could not reach PubMed Central or
+most publishers, so several central works are still unread (1.7). The pages were opened by a research agent of this
+session, and the quotations are as it copied them.
+
+### 1.1 How many corrections at once
+
+- **No study compares one correction with several in handwriting or in any motor skill [none].**
+- The nearest tests are in second-language writing, and they do not settle it **[M]**. Wang and Jiang (2015, FT):
+  only two studies compared correcting one kind of error with correcting all within one design; the question
+  "cannot, at this stage, be fully answered". Kassim and Ng (2014, FT, twelve weeks): both ways beat no correction,
+  with "no significant difference" between them. Van Beuningen and colleagues (ABS, 268 learners): correcting
+  everything also helps against correcting nothing. Lee's "less is more" (2019, ABS) is a position paper.
+- What speaks for few: Shute's guidelines (2007, FT): "Present elaborated feedback in manageable units", and a study
+  she reports in which feedback "that was too complex did not promote learning compared to simpler feedback"; she
+  also calls the findings on complexity "inconclusive" **[M]**. Buszard and colleagues (2017, ABS): children of 8
+  to 10 given five instructions at once, and those with less working memory got worse; there was no group with one
+  instruction. Bonneton-Botté and colleagues (2020, FT, 22 kindergarten classes, a handwriting app): weaker pupils
+  "may not be able to handle composite feedback", as the authors' guess. Coaching doctrine says one error at a time
+  **[C]**.
+- So: one correction at a time is custom with indirect support, not a finding. It is also the only choice that fits
+  two lines on a phone. Nothing found argues for two.
+
+### 1.2 In what order
+
+- **No experiment compares orders of correction [none].**
+- Language teaching puts first what blocks understanding **[C]**: Walz (1982, FT) reporting Burt and Kiparsky and
+  Hendrickson (SEC): "Global errors are those that block communication"; a sentence becomes "much more
+  comprehensible when the teacher corrects one global error rather than several local ones"; then errors that
+  stigmatise, then frequent ones.
+- Movement teaching allows several orders **[C]**: Young (1998, FT, a thesis) reporting Knudson and Morrison (SEC):
+  the fault that causes the others first, "to maximize skill improvement", but instructors "can just as easily"
+  take the easiest first, or the order in which they saw them.
+- What hurts legibility most, by script:
+  - Latin, children: poor writers had "more letters with added strokes", smaller letters and more uneven spacing
+    and alignment, and did not differ in the average line or spacing (Graham, Struck, Santoro and Berninger 2006,
+    ABS) **[M]**.
+  - Arabic, foreign learners: of 1143 illegibilities, 50.9 % were misformed letters, "415 of which is caused by
+    asmin and dots", the teeth and the dots (Alfi, Abdul Aziz and Gad 1992, ABS). One study, so a hint and not a
+    result; it is the only number found for any script here, and it says dots first.
+  - Chinese: components misused first, then strokes left out or misplaced (Deng and Hu 2022, ABS).
+  - Hebrew, Devanagari, Hangul: nothing found **[none]**.
+
+### 1.3 How specific
+
+- **Say what is wrong and what to do [S].** Van der Kleij, Feskens and Eggen (2015, ABS, 40 studies of feedback in
+  computer-based learning): explanation 0.49, the right answer 0.32, right or wrong only 0.05. "This is not right
+  yet" is the third kind.
+- Beginners need it plain (Shute, FT): for novices "hints may not be as helpful as more explicit, directive
+  feedback". And she warns against long diagnoses, which "are rarely complete and not always accurate": one cause,
+  and only a sure one.
+- Marking the place works, after the attempt **[M]**: Connan, Jover, Saint-Cast and Danna (2023, FT, 24 adults
+  learning new letters): red dots laid on the finished trace where the movement had faltered, in turn with a changed
+  live trace, gave faster and more fluent writing "without spatial accuracy reduction". Adults, short term.
+
+### 1.4 When to praise
+
+- Praise must follow from what was done, name it and be meant (Brophy 1979, FT); teachers "were specific in only 5 %
+  of their praise statements". Whether specific praise is better was rarely tested: "more empirical work is needed"
+  (Jenkins, Floress and Reinke 2015, FT) **[M]**. Shute: "Use praise sparingly, if at all."
+- No ratio of praise to correction holds: in 151 classrooms "no PRR threshold (e.g., 3:1, 4:1) was found"
+  (Caldarella and colleagues 2020, FT), and the famous 2.9 to 1 is "entirely unfounded" (Brown, Sokal and Friedman
+  2013, ABS) **[S]**.
+- Feedback after good attempts: the learning gain is "small, uncertain, and potentially null" once publication bias
+  is corrected (McKay and colleagues 2023, ABS); learners feel that they learned more without having done so
+  (Carter, Smith and Ste-Marie 2016, TLDR) **[M]**.
+- Errors as such do no harm when they are corrected (Metcalfe 2017, FT, on learning of facts, not of movement).
+- So: green for a step that is done, named; nothing for the person; no quota of praise to keep up.
+
+### 1.5 Repeated failure
+
+- **No source tests what to do at the second, fifth or tenth failure [none].**
+- Failing long predicts failing for good: "wheel-spinning" is ten practice opportunities without mastery, about a
+  third of all student and skill pairs in two tutoring systems; it goes with missing prerequisites (Wan and Beck
+  2015, FT, reporting Beck and Gong 2013). There is "little work in developing interventions"; what is proposed is
+  to step back to what comes before (Mu 2020, FT) **[M]**.
+- Practising without a correction repeats the error: "a child might have practiced the same error 10 or 15 times
+  before being corrected" (Hirsch and Niedermeyer 1972, FT, about fifty kindergartners). In the same study copying
+  from a model taught more than tracing that fades. Tracing is a crutch for one attempt, not a method.
+- Hints: more help for the less able (Razzaq, Heffernan and Lindeman 2007, TLDR); a hint that gives the answer can
+  work as a worked example (Shih, Koedinger and Scheines, ABS); but "Avoid using progressive hints that always
+  terminate with the correct answer" (Shute, FT), because learners then wait for it **[M]**.
+- So: change the help in steps, give the model once and go back to copying, and after about ten let go and return
+  later. The steps are reasoned; only the ten has a number behind it, and that number is a definition, not an
+  optimum.
+
+### 1.6 Feedback while writing
+
+- Feedback during the movement helps while it is there and harms what is kept: it "generally interfered with the
+  learning of an accurate motor program" (Schmidt and Wulf 1997, ABS); in rowing "terminal visual feedback was most
+  effective" and live feedback "fostered the correction of task-irrelevant errors" (Sigrist and colleagues 2013,
+  ABS) **[S]** for simple movements, **[M]** for complex ones.
+- In handwriting: gains under a changed live trace "disappeared in the post-tests" (Connan 2023, FT); an app that
+  gave its feedback "on completion of each letter, so as not to interrupt the child's activity" helped middling
+  pupils, and one that "interrupted the child's writing activity as soon as a mistake occurred" showed no benefit
+  (Bonneton-Botté 2020, FT, the second SEC) **[M]**.
+- Children need feedback for longer than adults before it is thinned out (Sullivan, Kantak and Burtner 2008, ABS).
+- **Nothing was found on when to show feedback after a part was rewritten, or on what constant updating costs
+  [none].** Section 4 is design.
+
+### 1.7 Not opened
+
+Sigrist's review of augmented feedback (2013) and Danna and Velay (2015) beyond abstracts; Koedinger and Aleven's
+"assistance dilemma"; VanLehn (2006) beyond its abstract; Ellis (2008) and Sheen (2007, 2009); Magill, Coker,
+Knudson and Morrison, Burt and Kiparsky and Hendrickson in the original; the studies of LetterSchool and TEGAMI.
+Where these are cited above it is through another text, and marked SEC.
+
+### 1.8 Sources
+
+Full text: Shute 2007, Focus on Formative Feedback, ETS RR-07-11
+([text](https://archive.org/download/ERIC_EJ1111586/ERIC_EJ1111586_djvu.txt)); Bonneton-Botté et al. 2020
+([pdf](https://hal.science/hal-02480182v1/file/LAMPA_CE_2020_fleury.pdf)); Connan et al. 2023
+([pdf](https://hal.science/hal-03900076/document)); Wang and Jiang 2015
+([ERIC](https://archive.org/details/ERIC_EJ1075180)); Kassim and Ng 2014
+([ERIC](https://archive.org/details/ERIC_EJ1075698)); Walz 1982 ([ERIC](https://archive.org/details/ERIC_ED217704));
+Hirsch and Niedermeyer 1972 ([ERIC](https://archive.org/details/ERIC_ED106864)); Wan and Beck 2015
+([ERIC](https://archive.org/details/ERIC_ED560558)); Mu 2020 ([ERIC](https://archive.org/details/ERIC_ED608061));
+Caldarella et al. 2020 ([ERIC](https://archive.org/details/ERIC_ED606564)); Jenkins, Floress and Reinke 2015
+([ERIC](https://archive.org/details/ERIC_ED603902)); Brophy 1979 ([ERIC](https://archive.org/details/ERIC_ED181013));
+Metcalfe 2017 ([ERIC](https://archive.org/details/ERIC_ED574569)); Young 1998
+([thesis](https://archive.org/details/micro_IA41159522_0456)).
+
+Abstracts: Van der Kleij, Feskens and Eggen 2015 ([record](https://api.openalex.org/works/W2110661236)); Van
+Beuningen, De Jong and Kuiken ([record](https://api.openalex.org/works/W1912990323)); Lee 2019
+([record](https://api.openalex.org/works/W2965477437)); Graham, Struck, Santoro and Berninger 2006
+([record](https://api.openalex.org/works/W2115084382)); Alfi, Abdul Aziz and Gad 1992
+([record](https://api.openalex.org/works/W4301123456)); Deng and Hu 2022
+([record](https://www.semanticscholar.org/paper/a69e64291f2c3032554ba77cdda98107cbac6fc3)); Buszard et al. 2017
+([record](https://www.semanticscholar.org/paper/dc9ca68ec78facaa10fc449bda5b760df61b0728)); Schmidt and Wulf 1997
+([record](https://api.openalex.org/works/W2066461332)); Sigrist et al. 2013, rowing
+([record](https://api.openalex.org/works/W2171689108)); McKay et al. 2023
+([record](https://www.semanticscholar.org/paper/a8eff184e2060877f7975c924d96d8f2b686ff4c)); Brown, Sokal and Friedman
+2013 (arXiv 1307.7006); Sullivan, Kantak and Burtner 2008 and Shih, Koedinger and Scheines (found by title search,
+record links not kept).
+
+One-line summaries only: Carter, Smith and Ste-Marie 2016
+([record](https://www.semanticscholar.org/paper/1a1c082b5accfa4f97e8fe56c22ae8b834d84aa5)); Razzaq, Heffernan and
+Lindeman 2007 ([record](https://www.semanticscholar.org/paper/6940b16ffff3e97b19b7869373b3b59ad214a16a)).
+
+For the remarks of section 6, the pages named there were opened for this report.
 
 ## 2. In the code: what the grader knows and does not tell
 
@@ -84,7 +226,7 @@ tenth too high is read by anybody. That is the grader's, and a decision for the 
 | 1 | The model's dot places on the learner's ink (`target.dotComponents` through `place`) and the learner's own small strokes | `stage0.dart:262-287` | only when the number is wrong. A dot in the wrong place: nothing |
 | 2 | Size, drop under the line, position and proportion of every attempt (`measures['size']`, `['drop']`, `scores.position`, `scores.proportion`, `detail.home`, `detail.footY`) | `stage0.dart:426-449`, `:228` | the keys `baseline`, `writeLarger` and so on are added `if (legible)` only (`:211`); `tooHigh`, `larger` are yellow notes only. On a refusal: nothing |
 | 3 | That a look-alike won because of **where** the ink sits: `placed(r, match) = match + 0.15 * placementSimilarity` | `stage0.dart:134`, `:167-183` | `confusable`; the look-alike is named only with a lead of 0.25, which a win by place never has. Nothing |
-| 4 | What is missing in writing that looks unfinished: `CompletionEstimate.missing` holds `dots`, `headline`, `strokes`, `coverage`, `extent` | `completion.dart:165-184` | "It looks unfinished. Write the rest of it." The set is dropped at `CommitAction` |
+| 4 | What is missing in writing that looks unfinished: `CompletionEstimate.missing` holds `dots`, `headline`, `strokes`, `coverage`, `extent` | `completion.dart:165-184` | "It looks unfinished. Write the rest of it." Only `CommitAction.unfinished`, a yes or no, is carried on (`practice_controller.dart:2113`) |
 | 5 | Which strokes were left out because they lie outside the box | `reading_margin.dart:26`, `practice_controller.dart:2125` | the strokes are drawn faint. No sentence |
 | 6 | The shear that fitted best, and how far each axis was bent to fit | `ShapeComparison.shear`, `AxisFit.sx`, `.sy` | nothing; lean and width are measured again later, on passes only |
 | 7 | For a word judged letter by letter: each letter's own keys for place and line | `word_grader.dart:307-309`, `:514-516` | dropped on purpose (`_placement`): "spacing nobody asked them to match" |
@@ -423,7 +565,12 @@ share one.
   untested. They may stay silent.
 - **The ranks** of section 3 are reasoned. No study was found that ranks handwriting faults by their cost to a
   reader for any of these scripts.
-- **The ladder** of section 5: the principle has support, the numbers have none.
+- **The ladder** of section 5: the principle has support, the numbers have none. Shute warns against hints that
+  always end in the answer, because learners wait for it. Here the model comes from refusals and not from asking,
+  and a pass over the model earns only the credit of tracing; whether learners still wait for the fifth is not known.
+- **The literature** was read through a network that blocks most publishers. Fourteen texts were read in full,
+  the rest as abstracts, and several central works not at all (1.7). The quotations were copied by a research agent
+  and not compared with the originals a second time.
 - **Green beside red** is against the advice of round two and for the advice on shaping. The owner should watch
   whether it reads as praise for a failed attempt.
 - **24 remarks** are unchecked, and the owner cannot check the scripts they do not read.

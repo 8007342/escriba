@@ -99,6 +99,8 @@ This takes back one rule of `r2-feedback` ("green never beside a red note"). Tha
 
 - The count is of refusals in a row of one item in one visit of its card. A pass, or leaving the card, ends it. Attempts that were only reopened within the grace window do not count, as today.
 - Writing over the model is help like any other: the credit follows `creditFor` with the hint step reached, so a pass at the fifth is not a pass from memory. Nothing new is recorded.
+- The model is a crutch for one attempt. Copying taught more than tracing in the one study that compared them (research 1.5), so after a pass over the model the item comes back as the planner brings back any helped item, to be copied.
+- The ladder climbs by refusals and never because the learner asks or waits: hints that always end in the answer teach waiting (research 1.5).
 - At ten the item is treated by the planner exactly as a refused attempt is today. No new rule of learning.
 - On Scribbles the same ladder applies to the gap of the sentence; "next" is the scribble's own way on.
 
