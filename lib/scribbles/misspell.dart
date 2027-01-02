@@ -155,6 +155,18 @@ const Map<String, List<_Slip>> _slips = {
     (r'入', '人'),
     (r'人', '入'),
     (r'目', '日'),
+    // The one sound with two spellings, a letter that looks like another, the
+    // marks of a voiced letter forgotten, a tail too short (新い).
+    (r'じ', 'ぢ'),
+    (r'ず', 'づ'),
+    (r'(?<=[一-龥])しい', 'い'),
+    (r'れ', 'ね'),
+    (r'わ(?=.)', 'ね'),
+    (r'(?<=.)ど', 'と'),
+    (r'(?<=.)だ', 'た'),
+    (r'(?<=.)が', 'か'),
+    (r'(?<=.)ぶ', 'ふ'),
+    (r'(?<=.)び', 'ひ'),
   ],
 };
 

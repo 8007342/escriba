@@ -347,12 +347,12 @@ C Wikipedia, "Blue whale"
 A whale
 Y shironagasu_kujira_wa shijō saidai_no dōbutsu_da. taberu_no_wa, chiisana okiami.
 @biology,feelings haiku 5 poetic night | 眠《ねむ》れぬ 夜《よる》 = nemurenu yoru
-{心臓《しんぞう》=the heart=el corazón=le cœur}が / [一人《ひとり》=alone=solo=seul]で 数《かぞ》う / 夜《よる》の 秋《あき》
+{心臓《しんぞう》=the heart=el corazón=le cœur}が / [一人《ひとり》=alone=solo=seul] 数《かぞ》える / 夜《よる》の 秋《あき》
 G The heart / counting by itself, / a night near autumn | El corazón / cuenta a solas, / noche de casi otoño | Le cœur / compte tout seul, / nuit d'avant l'automne
 R 羊《ひつじ》より 正確《せいかく》だ。 | More exact than sheep. | Más exacto que las ovejas. | Plus exact que les moutons.
-K 数う | to count (an old form) | contar (forma antigua) | compter (forme ancienne)
+K 数える | to count | contar | compter
 A heart
-Y shinzō_ga / hitori_de kazou / yoru_no aki
+Y shinzō_ga / hitori kazoeru / yoru_no aki
 @body_health,sports diary 2 funny running-shoe,sofa | 一万歩《いちまんぽ》 = ichimanpo
 今日《きょう》は 一万歩《いちまんぽ》 {歩《ある》いた=walked=caminé=marché}。うそです。テレビの 前《まえ》で [うで=arm=el brazo=le bras]を ふった。
 G Today I walked ten thousand steps. Not true. I swung my arm in front of the TV. | Hoy caminé diez mil pasos. Mentira. Moví el brazo delante de la tele. | Aujourd'hui, j'ai marché dix mille pas. C'est faux. J'ai agité le bras devant la télé.

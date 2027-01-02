@@ -124,8 +124,30 @@ void main() {
     // The help with the sentences came with r4-content, for each pair of
     // languages: a learner loads one or two of its files (`help_test.dart`).
     // Then 3,900 further missing words and romaji for Japanese: 5.25 MB.
-    expect(disk, lessThan(5.6e6));
-    expect(sent, lessThan(2.3e6));
+    // r4-plenty: about 600 sentences a language, two or three gaps each, and
+    // romaji for Japanese: 6.8 MB, 2.9 MB sent. What one learner loads is
+    // measured below.
+    expect(disk, lessThan(7.2e6));
+    expect(sent, lessThan(3.1e6));
+  });
+
+  test('what one learner loads stays small', () {
+    // The sentences of the language and the help in one other. The largest is
+    // Japanese with French: 672 KB, 264 KB sent.
+    (int, int) size(File f) {
+      final b = f.readAsBytesSync();
+      return (b.length, gzip.encode(b).length);
+    }
+
+    final files = Directory('assets/scribbles').listSync().whereType<File>().toList();
+    String name(File f) => f.uri.pathSegments.last;
+    for (final lang in scribbleLangs) {
+      final own = size(files.singleWhere((f) => name(f) == '$lang.json'));
+      final help = [for (final f in files) if (RegExp('^$lang\\.[a-z]+\\.json\$').hasMatch(name(f))) size(f)];
+      expect(help, isNotEmpty, reason: lang);
+      expect(own.$1 + help.map((h) => h.$1).reduce(math.max), lessThan(700e3), reason: lang);
+      expect(own.$2 + help.map((h) => h.$2).reduce(math.max), lessThan(280e3), reason: lang);
+    }
   });
 
   test('every template has its place and every kind enough of them', () {
