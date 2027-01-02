@@ -1702,8 +1702,7 @@ class SessionPlanner {
   ItemState _initialState(LearningItem item, CardPurpose purpose, [String? own]) {
     final key = own ?? item.stateKey;
     if (item.isWord) {
-      final start = _wordStart(item);
-      return ItemState(key: item.stateKey, progress: _near.halfKnown(item) ? start.copyWith(ladderSession: sessionId, recalls: 1, interleavedRecalls: 1) : start);
+      return ItemState(key: item.stateKey, progress: _wordStart(item));
     }
     if (purpose == CardPurpose.probeFirst) {
       return ItemState(key: key, progress: MasteryProgress.probeFirst(fallback: Assistance.trace));

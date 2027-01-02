@@ -9,6 +9,7 @@ import 'dart:math' as math;
 import 'package:escriba/app/adapters.dart';
 import 'package:escriba/app/nearness.dart';
 import 'package:escriba/content/catalog.dart';
+import 'package:escriba/learning/learning.dart';
 
 import 'level_and_pace_sim.dart' show Deck;
 import 'variety_sim.dart';
@@ -42,9 +43,13 @@ Deck paceDeck(Catalog cat, List<String> understood, String track) {
 bool writesIt(Catalog cat, List<String> understood, String track) =>
     understood.any((l) => cat.language(l)?.writingSystem == cat.track(track)!.writingSystem);
 
-Variety learn(Catalog cat, List<String> understood, String track, Forgetter who, {required int seed, int sessions = 30}) =>
+/// [before]: as 1.3.0 did it, for the same people: no nearness, and only Latin
+/// letters are taken for written already.
+Variety learn(Catalog cat, List<String> understood, String track, Forgetter who, {required int seed, int sessions = 30, bool before = false, void Function(int session, Card card, LearningItem item)? onCard}) =>
     practise(paceDeck(cat, understood, track), writesIt(cat, understood, track) ? who.writing() : who,
-        seed: seed, sessions: sessions, shapes: true, nearness: {track: nearnessIn(cat, track, understood)});
+        seed: seed, sessions: sessions, shapes: true, onCard: onCard,
+        report: before && !cat.track(track)!.isLatin ? SelfReport.never : null,
+        nearness: before ? const {} : {track: nearnessIn(cat, track, understood)});
 
 /// card: the first word is this card of the first session (or later: 31 is the
 /// first of the second). alone: letters asked alone in session 1, and in 2 to

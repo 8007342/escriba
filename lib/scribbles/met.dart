@@ -53,10 +53,16 @@ class MetWords {
     }
   }
 
+  late final _glyphs = {for (final e in _keys.keyOf.entries) e.value: e.key};
+  static final _han = RegExp(r'^[\u3400-\u9fff]', unicode: true);
   static final _mark = RegExp(r'^[^\p{L}]$', unicode: true);
 
   WordMet call(String answer) {
     final written = _written.contains(answer.toLowerCase());
-    return (written: written, unmet: written ? 0 : _parts(answer).toSet().where((k) => !_met.contains(k)).length);
+    var unmet = 0;
+    for (final k in _parts(answer).toSet()) {
+      if (!_met.contains(k)) unmet += _han.hasMatch(_glyphs[k] ?? k) ? 3 : 1;
+    }
+    return (written: written, unmet: written ? 0 : unmet);
   }
 }

@@ -13,7 +13,8 @@ import 'scribble_config.dart';
 int answerLength(ScribbleSentence s) => s.answer.runes.length;
 
 /// What the learner has met of an answer: whether the word was [written], on a
-/// card or here, and how many of its letters never were ([unmet]).
+/// card or here, and how many of its letters never were ([unmet]; a Chinese
+/// character counts as several, as there is more to write).
 typedef WordMet = ({bool written, int unmet});
 
 class ScribbleLevel {
@@ -109,7 +110,7 @@ class ScribbleLevel {
     final strange = m == null ? 0.0 : m.unmet * ScribbleConfig.unmetLetter + (m.written || !_beginner ? 0 : ScribbleConfig.unmetWord);
     if (isAhead(s)) {
       // A word written on the cards is no longer too long.
-      final over = m != null && m.written ? 0 : math.max(0, answerLength(s) - _longest(s));
+      final over = m != null && m.written ? 0 : math.max(0, answerLength(s) - _longest(s) - (m?.unmet == 0 ? ScribbleConfig.metLonger : 0));
       // Who has the model before them need not be able to read the sentence.
       return (_beginner ? 0.5 : 2.0) * math.max(0, above) + ScribbleConfig.tooLong * over + strange;
     }

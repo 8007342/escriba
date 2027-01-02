@@ -63,11 +63,6 @@ class _NearPath {
   /// A letter written for years teaches nothing alone while it is not due.
   bool tooEasy(LearningItem i) => !i.isWord && !i.unfamiliar && p.focus.mode == PracticeMode.mix && writes(i.script);
 
-  /// A word nearly the same in a language the learner writes (taxi, foto):
-  /// right at once from memory, it is known; spaced repetition goes on from
-  /// there as for any other.
-  bool halfKnown(LearningItem w) => w.familiarity >= config.sameWordFrom && writes(w.script) && p._wordStart(w).level == Assistance.recall;
-
   int _blanks = 0;
 
   /// Another word did not come at all. Whether that is enough to doubt the

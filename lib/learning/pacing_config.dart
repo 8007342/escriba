@@ -81,7 +81,6 @@ class PacingConfig {
     this.rareLetterEvery = 15,
     this.falseFriendsAtOnce = 2,
     this.firstWords = 4,
-    this.sameWordFrom = 0.85,
     this.shownWordsUnder = 4,
     this.shownWordEvery = 6,
     this.shownWordMaxLetters = 5,
@@ -356,10 +355,6 @@ class PacingConfig {
   /// Until this many short words can be written, the next letter is one that
   /// completes a word.
   final int firstWords;
-
-  /// From this likeness on a word counts as the same in a language the learner
-  /// writes: one answer from memory teaches it, not two.
-  final double sameWordFrom;
 
   /// While fewer new words than this can be written, one card in
   /// [shownWordEvery] may be a word of at most [shownWordMaxLetters] letters,
