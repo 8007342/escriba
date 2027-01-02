@@ -559,8 +559,11 @@ class WordGrader {
     return _asRead(v, a, strokes, frame, word, style, styleKey);
   }
 
+  static const _caseGain = 0.035;
+
   /// [refused], or what passes when the word is compared with itself small,
-  /// with a big first letter, and all big (`r4-capitals` D4).
+  /// with a big first letter, and all big (`r4-capitals` D4). It must fit
+  /// clearly better so: a wrong letter often fits a little better by chance.
   Future<Assessment> _inOtherCase(
     Assessment refused,
     List<GradingStroke> strokes,
@@ -575,7 +578,7 @@ class WordGrader {
     for (final w in inOtherCases(word)) {
       final a = await _gradeOutline(strokes, frame, w, style, styleKey, script, rtl);
       if (a.byEye && best == null && !refused.byEye) best = a;
-      if (a.legible && (best == null || !best.legible || a.scores.match > best.scores.match)) best = a.copyWith(otherCase: otherCases(word, w));
+      if (a.legible && a.scores.match > refused.scores.match + _caseGain && (best == null || !best.legible || a.scores.match > best.scores.match)) best = a.copyWith(otherCase: otherCases(word, w));
     }
     return best ?? refused;
   }

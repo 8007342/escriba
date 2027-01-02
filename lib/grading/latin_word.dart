@@ -408,6 +408,11 @@ class _Reading {
       final o = turnedCase(l);
       if (o != null && twoShapes(l) && judge._formOf(o) != null && _surely(o, l, i, written, shares, tall: true)) out.add(i);
     }
+    // A word that reads as it is spelt: one big letter inside is rather the
+    // stroke that joins it. Half of them big is a word in capitals.
+    bool inside(int i) => i > 0 && !isBig(way.spelt[i]);
+    final may = [for (var i = 0; i < written.length; i++) if (inside(i) && twoShapes(way.spelt[i])) i];
+    if (identical(written, way.spelt) && out.where(inside).length * 2 < may.length) out.removeWhere(inside);
     return out;
   }
 
