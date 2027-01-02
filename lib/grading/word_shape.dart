@@ -320,9 +320,10 @@ class WordComparison {
     if (separateDots) {
       // Now a hamza or a short piece of a letter can be told from a dot:
       // fit again on everything that is a letter.
+      final dot = _pieces(fitted, [for (final s in fitted) _isDot(s, ref)], ref);
       fit = fitOf([
         for (final (i, s) in raw.indexed)
-          if (!_isDot(fitted[i], ref)) s,
+          if (!dot[i]) s,
       ]);
       fitted = apply(fit);
     }
@@ -609,7 +610,7 @@ class WordComparison {
 
   /// [isDot] without the pieces of an Arabic letter, when there are more dots
   /// than the word has: a hand that lifts at every joint leaves some as small
-  /// as a tap, on the letter and next to its other strokes.
+  /// as a tap, on the letter and next to its other strokes. Or it is the hamza.
   static List<bool> _pieces(List<List<P2>> strokes, List<bool> isDot, WordReference ref) {
     if (!ref.arabic) return isDot;
     final out = [...isDot];
@@ -619,11 +620,23 @@ class WordComparison {
       if (!out[i]) continue;
       have += _countOf(s, ref).$1;
       final off = s.fold(0.0, (a, p) => a + math.min(20.0, _at(ref.dt, ref.skeleton, p.x, p.y))) / s.length;
-      if (off <= 0.045 * kWordEm) doubtful.add((_distanceToDots(centroid(s), ref), i));
+      if (off <= 0.08 * kWordEm) doubtful.add((_distanceToDots(centroid(s), ref), i));
+    }
+    double toMark(int i) => ref.marks.fold(double.infinity, (a, m) => math.min(a, m.distanceTo(centroid(strokes[i]))));
+    final hooks = [
+      for (final (i, s) in strokes.indexed)
+        if (out[i] && ref.marks.isNotEmpty && _extentOf(s) > DotSizes.tap * kWordEm && pathLength(s) > 1.4 * _extentOf(s)) i,
+    ]..sort((a, b) => toMark(a).compareTo(toMark(b)));
+    for (final i in hooks.take(ref.marks.length)) {
+      if (have <= ref.dotCount) break;
+      if (toMark(i) > 0.6 * kWordEm) continue;
+      out[i] = false;
+      have -= _countOf(strokes[i], ref).$1;
     }
     doubtful.sort((a, b) => b.$1.compareTo(a.$1));
     for (final (_, i) in doubtful) {
       if (have <= ref.dotCount) break;
+      if (!out[i]) continue;
       final joins = strokes.indexed.any((o) => !out[o.$1] && strokes[i].any((p) => o.$2.any((q) => q.distanceTo(p) < 0.08 * kWordEm)));
       if (!joins) continue;
       out[i] = false;
