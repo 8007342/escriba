@@ -74,7 +74,7 @@ class HeadlineDetail {
 /// Where the marks of a letter are and where they belong on the learner's own
 /// letter (`r4-marks` D8): kept for passes and refusals.
 class MarkPlace {
-  const MarkPlace(this.at, this.home, this.off, {this.above});
+  const MarkPlace(this.at, this.home, this.off, {this.above, this.strokes = const {}});
 
   /// The middle of the marks, and of their place.
   final P2 at, home;
@@ -84,6 +84,9 @@ class MarkPlace {
 
   /// In an Arabic word: whether they belong over their letter.
   final bool? above;
+
+  /// Which of the written strokes they are, empty strokes not counted.
+  final Set<int> strokes;
 }
 
 class AssessmentDetail {
@@ -98,6 +101,8 @@ class AssessmentDetail {
     this.look,
     this.footY,
     this.home,
+    this.letterHome,
+    this.byPlace,
     this.inkLength = 0,
     this.modelLength = 0,
   });
@@ -132,6 +137,14 @@ class AssessmentDetail {
   /// The model's box where it belongs in the lesson frame.
   final Bounds? home;
 
+  /// The same of the letter without its marks (null: it has none, or they
+  /// could not be told).
+  final Bounds? letterHome;
+
+  /// The look-alike that won by nothing but where the ink sits: the letter
+  /// asked fits the ink better and would have passed (`r4-feedback` D2).
+  final String? byPlace;
+
   /// Length of the ink and of the model laid on it.
   final double inkLength, modelLength;
 
@@ -154,6 +167,8 @@ class AssessmentDetail {
     look: look ?? this.look,
     footY: footY,
     home: home,
+    letterHome: letterHome,
+    byPlace: byPlace,
     inkLength: inkLength,
     modelLength: modelLength,
   );

@@ -213,6 +213,12 @@ bool isTrue(TeacherNote n, Trial t) {
       return f.kind == 'height on the line' && (f.sign < 0) == (n.id == NoteId.tooHigh);
     case NoteId.leansRight || NoteId.leansLeft:
       return f.kind == 'lean' && (f.sign > 0) == (n.id == NoteId.leansRight);
+    case NoteId.marksHigh || NoteId.marksLow:
+      return f.kind == 'marks moved' && (f.sign < 0) == (n.id == NoteId.marksHigh);
+    case NoteId.narrow || NoteId.wide:
+      return f.kind == 'width' && (f.sign < 0) == (n.id == NoteId.narrow);
+    case NoteId.unreadInk || NoteId.cannotTell || NoteId.traceOnce || NoteId.letGo:
+      return false;
     case NoteId.centre:
       return f.kind == 'beside the middle' || t.c.cells && f.kind == 'height on the line';
     case NoteId.closeTo || NoteId.movement || NoteId.fixed:
@@ -316,7 +322,7 @@ void main() {
       await loadScriptFonts();
       final catalog = await WordBench.loadCatalog();
       final kinds = {for (final MapEntry(:key, :value) in harnessScripts.entries) key: value.kinds, 'hang': ['jamo', 'syllable', 'letter', 'vowel', 'consonant']};
-      for (final script in ['cyrl', 'arab', 'hebr', 'deva', 'jpan', 'hans', 'hang', 'el']) {
+      for (final script in ['cyrl', 'arab', 'hebr', 'deva', 'jpan', 'hans', 'hang', 'grek']) {
         final info = ScriptInfo.of(script);
         final items = [
           for (final it in catalog.itemsForScript(script))
