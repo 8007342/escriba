@@ -35,7 +35,7 @@ void main() {
   // Words taught, and those with a demo.
   const counts = <String, (int, int)>{
     'latn-en': (312, 312),
-    'latn-es': (296, 296),
+    'latn-es': (295, 295),
     'latn-fr': (304, 304),
     'latn-hr': (226, 226),
     'latn-it': (209, 209),
