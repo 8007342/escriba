@@ -14,6 +14,7 @@ import 'package:flutter/painting.dart';
 import 'package:flutter/services.dart' show rootBundle;
 
 import '../app/adapters.dart';
+import '../app/case_reason.dart' as case_;
 import '../app/demo_loader.dart';
 import '../app/help_credit.dart';
 import '../app/hint_sequence.dart';
@@ -537,6 +538,8 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
       // The full stop is printed, so a small first letter is no mistake.
       if (x.isWhole && _small(x.answer) != x.answer) by(practised, _small(x.answer)),
       if (open) by(practised == null ? second.id : null, x.answer),
+      // One letter has a judge that knows no big ones.
+      if (isSingle) if (turnedAlone(x.answer) case final o?) by(practised, o),
     ];
     _misses = 0;
     _corrected = _counted = false;
@@ -1045,7 +1048,7 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
         final b = await _grade(other, strokes, frame);
         plain.add((other, b));
         if (!b.legible) continue;
-        a = b;
+        a = _spoken(b, other);
         w = other;
         break;
       }
@@ -1059,7 +1062,7 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
           if (stale()) break;
           final b = await _grade(hand, strokes, frame, first: first, look: look);
           if (!b.reads && (!b.byEye || a.byEye)) continue;
-          a = b;
+          a = _spoken(b, hand);
           w = hand;
           if (b.reads) break;
         }
@@ -1112,7 +1115,7 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
     final teacher = TeacherVerdict.of(
       a,
       context: NoteContext(
-        text: w.text,
+        text: w.text.toLowerCase() == x.answer.toLowerCase() ? x.answer : w.text,
         script: info.gradingKey,
         ink: pointsOfInk(strokes),
         isWord: !isSingle,
@@ -1121,6 +1124,7 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
         print: w.hand == null,
         memory: _notes,
         itemKey: itemKey ?? '',
+        spelling: w.text.toLowerCase() == x.answer.toLowerCase() ? _spelt : (at) => case_.speltWord(w.text, at, lang: x.lang),
       ),
       facts: facts,
       // What can be read has nothing missing.
@@ -1161,6 +1165,28 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
     if (a.legible) unawaited(_read(x));
     notifyListeners();
   }
+
+  /// [a] of the answer in its other case: what is off is known by that.
+  Assessment _spoken(Assessment a, _Writing w) => w.text == sentence!.answer || w.text.toLowerCase() != sentence!.answer.toLowerCase()
+      ? a
+      : a.copyWith(otherCase: otherCases(sentence!.answer, w.text));
+
+  /// The word the letter [at] of the answer belongs to, and its rule.
+  SpeltWord _spelt(int at) {
+    final x = sentence!;
+    final [before, after] = x.text.split('{}');
+    if (!x.isLetter) return case_.speltWord(x.answer, at, lang: x.lang, atStart: case_.startsSentence(before));
+    // The word round the gap.
+    final a = RegExp(r'[\p{L}\p{M}]*$', unicode: true).stringMatch(before)!, b = RegExp(r'^[\p{L}\p{M}]*', unicode: true).stringMatch(after)!;
+    return case_.speltWord('$a${x.answer}$b', a.length, lang: x.lang, atStart: case_.startsSentence(before));
+  }
+
+  /// What to say of big letters before the answer is written (null: nothing).
+  /// For the page to show beside the gap (`r4-capitals` D5).
+  String? get caseCue => switch (sentence) {
+    final x? => x.isWhole ? null : case_.caseCue(x.answer, letter: x.isLetter),
+    null => null,
+  };
 
   /// The other word of the language that [strokes] show, when the one asked
   /// for was not read in them.

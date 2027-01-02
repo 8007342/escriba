@@ -59,6 +59,24 @@ const noteTexts = <String, String>{
   'extraPart.letter': 'The ringed line is not part of {letter}. Leave it out.',
   'strokeShort': 'The ringed stroke is too short. Carry it to its end.',
   'letterUnclear': 'The {letter} is not clear yet. Compare it with the green model.',
+  // Big and small letters. `{word}` the word as it is spelt, `{in}` its
+  // language.
+  'case.card': 'That is the big {other}. This card asks for the small {asked}.',
+  'case.sentence': 'A sentence starts with a big letter: {word}.',
+  'case.country': '{word} is a country, so it starts with a big {letter}.',
+  'case.name': '{word} is a name, so it starts with a big {letter}.',
+  'case.day': 'In {in}, days start with a big letter: {word}.',
+  'case.month': 'In {in}, months start with a big letter: {word}.',
+  'case.language': 'In {in}, languages start with a big letter: {word}.',
+  'case.pronoun': 'In {in}, the word I is always big.',
+  'case.big': 'Here the {letter} is a big one: {word}.',
+  'case.small': 'I can read it. Here {word} starts with a small {letter}.',
+  'case.smallDay': 'In {in}, days start with a small letter: {word}.',
+  'case.smallMonth': 'In {in}, months start with a small letter: {word}.',
+  'case.smallLanguage': 'In {in}, languages start with a small letter: {word}.',
+  'case.inside': 'Inside a word the {letter} is small: {word}.',
+  'case.allBig': 'I can read your big letters. In small ones it is {word}.',
+  'case.onlyFirst': 'I can read it. Only the first letter is big: {word}.',
   'letterMissing': 'The {letter} is missing. Write the word again with it.',
   'stretch': 'The underlined part is not right yet. Follow the green model.',
   'strokeDirection': 'This stroke runs backwards. Start at the dot.',
@@ -102,6 +120,9 @@ const noteTexts = <String, String>{
 
 const _where = {true: ' above', false: ' below'};
 
+/// The languages with a rule of their own for big letters.
+const _languages = {'en': 'English', 'es': 'Spanish', 'fr': 'French'};
+
 /// The sentence of [n]. [print]: the letters are the script's print, so that
 /// what is known of their shapes can be said.
 String noteText(TeacherNote n, {bool print = true, bool cells = false}) {
@@ -125,6 +146,10 @@ String noteText(TeacherNote n, {bool print = true, bool cells = false}) {
       return fill(n.id == NoteId.dotMissing && n.have == 0 ? '$id.none' : id);
     case NoteId.strokeCount || NoteId.oneStrokeTooMany:
       return fill('$id${named ? '.letter' : ''}${n.want == 1 ? '.one' : ''}');
+    case NoteId.letterCase:
+      final w = n.spelt;
+      if (w == null) return fill('case.card');
+      return fill('case.${w.why.name}').replaceAll('{word}', w.word).replaceAll('{in}', _languages[w.lang] ?? 'this language');
     case NoteId.larger || NoteId.smaller:
       return fill(cells ? '$id.box' : id);
     case NoteId.fixed:

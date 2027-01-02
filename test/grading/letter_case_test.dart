@@ -21,10 +21,10 @@ void main() {
   });
 
   test('two shapes, or one in two sizes', () {
-    for (final l in ['a', 'É', 'g', 'R', 'ñ', 'а', 'Б', 'η']) {
+    for (final l in ['a', 'É', 'g', 'R', 'ñ', 'а', 'Б', 'η', 'ώ']) {
       expect(twoShapes(l), isTrue, reason: l);
     }
-    for (final l in ['c', 'O', 'ç', 'ó', 'x', 'к', 'Й', 'ο', 'ώ', '-', 'ب']) {
+    for (final l in ['c', 'O', 'ç', 'ó', 'x', 'к', 'Й', 'я', 'ο', '-', 'ب']) {
       expect(twoShapes(l), isFalse, reason: l);
     }
   });
@@ -42,21 +42,27 @@ void main() {
   group('a readable word passes whatever its case, and a wrong one in no case', () {
     for (final (track, cases) in const [
       ('latn-en', [('hungry', 'Hungry', 'hundred'), ('Hungary', 'hungary', 'Germany'), ('bread', 'BREAD', 'GREAT')]),
-      ('cyrl', [('река', 'Река', 'рука'), ('дерево', 'Дерево', 'деревня')]),
+      ('cyrl', [('бумага', 'Бумага', 'бумажка'), ('Анна', 'анна', 'Инна'), ('еда', 'Еда', 'беда')]),
     ]) {
       testWidgets(track, (tester) async {
         await tester.runAsync(() async {
           await loadScriptFonts();
           final b = WordBench(await testCatalog(), track);
+          var said = 0;
           for (final (asked, other, wrong) in cases) {
             Future<Assessment> judged(String written) async => b.grade(await b.writeApart(written, 3), written, asked);
             final right = await judged(asked), turned = await judged(other);
             expect(right.legible, isTrue, reason: asked);
             expect(right.otherCase, isEmpty, reason: asked);
             expect(turned.legible, isTrue, reason: '$asked as $other');
-            expect(turned.otherCase, isNotEmpty, reason: '$asked as $other');
+            // Said where it is sure, and then of the letters it is true of.
+            expect(otherCases(asked, other), containsAll(turned.otherCase), reason: '$asked as $other');
+            if (turned.otherCase.isNotEmpty) expect(turned.highlight.model, isNotEmpty, reason: 'how it is spelt');
+            said += turned.otherCase.isEmpty ? 0 : 1;
             expect((await judged(wrong)).legible, isFalse, reason: '$asked as $wrong');
           }
+          // Joined up, a word that passes as it stands is not looked at again.
+          expect(said, greaterThan(0));
         });
       });
     }

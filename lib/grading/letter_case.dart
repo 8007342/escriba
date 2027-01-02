@@ -16,7 +16,7 @@ bool isBig(String letter) => letter != letter.toLowerCase();
 /// Letters whose two cases differ in size or place alone.
 const _alike =
     'ckopsuvwxyzœ' //
-    'вгджзийклмнопрстуфхцчшщъыьэюяіјљњѓќѕџ' //
+    'вгджзийклмнопрстуфхцчшщъыьэюяєђћіїјљњѓќѕџ' //
     'θικοπρτφχψς';
 
 const _greekMarks = {'ό': 'ο', 'ί': 'ι', 'ϊ': 'ι', 'ΐ': 'ι', 'ύ': 'υ', 'ϋ': 'υ', 'ά': 'α', 'έ': 'ε', 'ή': 'η', 'ώ': 'ω'};

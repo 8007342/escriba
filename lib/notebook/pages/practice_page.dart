@@ -656,7 +656,7 @@ class _WritingPageState extends State<_WritingPage> {
     }
     final highlight = fb?.highlight;
     final hasModel = highlight != null && highlight.hasModel;
-    final showModel = hasModel && (_modelChoice ?? (!fb!.legible || card.level == Assistance.coverWriteCompare && !highlight.ownShape));
+    final showModel = hasModel && (_modelChoice ?? (fb!.showsModel || card.level == Assistance.coverWriteCompare && !highlight.ownShape));
     final hide = hidesModelNow(vm, card);
     final cell = _writingCell(context);
     final font = t.modelFontFamily ?? fontFamilyFor(t.scriptCode);
