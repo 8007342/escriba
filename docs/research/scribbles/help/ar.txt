@@ -748,10 +748,10 @@
 شيئا | anything | nada | rien
 = it means | significa | il signifie
 @feelings.9
-كرسي | a chair | una silla | une chaise
-طوال | all through | durante todo | tout au long de
-أي مكان | any place | ningún sitio | nulle part
-= it takes you | te lleva | il t'emmène
+ضيف | a guest | un huésped | un invité
+يأتي | it comes | viene | il vient
+بلا | without | sin | sans
+= it has its fill | se sacia | il est rassasié
 @feelings.10
 = I love you | te quiero | je t'aime
 @clothing.1

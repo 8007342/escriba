@@ -1,0 +1,563 @@
+# Japanese, second part.
+@crochet_knitting,people_family diary 1 warm needles,grandfather | おじいちゃん = ojīchan
+おじいちゃんが {ぼうし=a hat=un gorro=un bonnet}を あんでいる。わたしは [けいと=the wool=la lana=la laine]を もつ かかり。
+G Grandpa is knitting a hat. My job is to hold the wool. | El abuelo teje un gorro. Yo me encargo de sujetar la lana. | Papi tricote un bonnet. Moi, je suis chargée de tenir la laine.
+R ねこも かかりに なりたい。 | The cat wants a job too. | El gato también quiere ayudar. | Le chat aussi veut aider.
+K かかり | a job, a duty | un encargo | une tâche
+A hat
+Y ojīchan_ga bōshi_o ande_iru. watashi_wa keito_o motsu kakari.
+@crochet_knitting,home sign 1 funny wool,cat | ソファの うえ = sofa_no ue
+{すわらない=do not sit=no sentarse=ne pas s'asseoir}で! あみものの [はり=needles=agujas=des aiguilles]が あります。
+G Do not sit! There are knitting needles. | ¡No sentarse! Hay agujas de tejer. | Ne pas s'asseoir ! Il y a des aiguilles à tricoter.
+R パパは もう とびあがった。 | Papa has already jumped up. | Papá ya ha dado un salto. | Papa a déjà fait un bond.
+K あみもの | knitting | labor de punto | le tricot
+A needles
+Y suwaranaide! amimono_no hari_ga arimasu.
+@crochet_knitting,numbers_math diary 2 funny needles,phone | 電話《でんわ》の せい = denwa_no sei
+目《め》を {百《ひゃく》=a hundred=cien=cent}まで 数《かぞ》えた。電話《でんわ》が 鳴《な》った。また [一《いち》=one=uno=un]から 数《かぞ》えた。
+G I counted the stitches up to a hundred. The telephone rang. I counted again from one. | Conté los puntos hasta cien. Sonó el teléfono. Volví a contar desde uno. | J'ai compté les mailles jusqu'à cent. Le téléphone a sonné. J'ai recompté depuis un.
+R 間違《まちが》い電話《でんわ》だった。 | It was a wrong number. | Era un número equivocado. | C'était un faux numéro.
+K 数える | to count | contar | compter
+Y me_o hyaku_made kazoeta. denwa_ga natta. mata ichi_kara kazoeta.
+@crochet_knitting,feelings proverb 4 warm heart | 編《あ》む 人《ひと》の 言葉《ことば》 = amu hito_no kotoba
+マフラーの 一段《いちだん》ごとに、{思《おも》い=a thought=un pensamiento=une pensée}が 一《ひと》つ。[間違《まちが》えた=went wrong=me equivoqué=trompée] 段《だん》には、二《ふた》つ 入《はい》っている。
+G In each row of a scarf there is one thought. In the row that went wrong there are two. | En cada vuelta de la bufanda hay un pensamiento. En la vuelta equivocada hay dos. | Dans chaque rang de l'écharpe, il y a une pensée. Dans le rang raté, il y en a deux.
+R 穴《あな》は 模様《もよう》です。 | The hole is part of the pattern. | El agujero es parte del dibujo. | Le trou fait partie du motif.
+K 段 | a row | una vuelta | un rang
+A scarf
+Y mafurā_no ichidan_goto_ni, omoi_ga hitotsu. machigaeta dan_ni_wa, futatsu haitte_iru.
+@crochet_knitting,nature haiku 5 poetic wool | 編《あ》みかけ = amikake
+編《あ》みかけの / [手《て》ぶくろ=the gloves=los guantes=les gants]を 待《ま》つ / {初雪《はつゆき》=first snow=la primera nieve=la première neige}や
+G The first snow / is waiting for the gloves / I have half knitted | La primera nieve / espera los guantes / a medio tejer | La première neige / attend les gants / à moitié tricotés
+R 親指《おやゆび》は 明日《あした》。 | The thumb is for tomorrow. | El pulgar, mañana. | Le pouce, c'est pour demain.
+K 編みかけ | half knitted | a medio tejer | à moitié tricoté
+A snow
+Y amikake_no / tebukuro_o matsu / hatsuyuki_ya
+@crochet_knitting,gardening email 2 funny scarecrow | かかしさんへ = kakashi_san_e
+{セーター=the sweater=el suéter=le pull}は にあいますか。[すずめ=the sparrows=los gorriones=les moineaux]が、うでで ひるねを しています。
+G Dear scarecrow, does the sweater suit you? The sparrows are having a nap on your arm. | Querido espantapájaros: ¿le queda bien el suéter? Los gorriones duermen la siesta en su brazo. | Cher épouvantail, le pull vous va-t-il bien ? Les moineaux font la sieste sur votre bras.
+R トマトは ぶじです。 | The tomatoes are safe. | Los tomates están a salvo. | Les tomates vont bien.
+K うで | an arm | el brazo | le bras
+A sweater
+Y sētā_wa niaimasu_ka. suzume_ga, ude_de hirune_o shite_imasu.
+@crochet_knitting,music poem 4 warm needles,clock | 夜《よる》の 歌《うた》 = yoru_no uta
+カチカチ 歌《うた》う {針《はり》=the needles=las agujas=les aiguilles}の 先《さき》、/ 一段《いちだん》は 子守歌《こもりうた》、/ 朝《あさ》には [毛布《もうふ》=a blanket=una manta=une couverture]に なっている。
+G Click click sing the needle tips, / one row is a lullaby, / and by morning it is a blanket. | Clic, clac, cantan las agujas, / una vuelta es una nana, / y por la mañana ya es una manta. | Clic clac chantent les aiguilles, / un rang est une berceuse, / et au matin c'est une couverture.
+R ねこは 先《さき》に ねた。 | The cat fell asleep first. | El gato se durmió primero. | Le chat s'est endormi le premier.
+K 子守歌 | a lullaby | una nana | une berceuse
+Y kachikachi utau hari_no saki, / ichidan_wa komoriuta, / asa_ni_wa mōfu_ni natte_iru.
+@crochet_knitting,money_shopping joke 3 funny wool,shop | 毛糸屋《けいとや》で = keitoya_de
+一玉《ひとたま》だけ {買《か》う=buy=comprar=acheter} つもりだった。でも、棚《たな》の 毛糸《けいと》が [さびし=lonely=solitas=seules]そうだった。今《いま》は 十二玉《じゅうにたま》、仲良《なかよ》しだ。
+G I meant to buy just one ball. But the wool on the shelf looked lonely. Now there are twelve, good friends all. | Iba a comprar un solo ovillo. Pero los del estante parecían tan solitos. Ahora son doce, muy amigos. | Je voulais n'acheter qu'une pelote. Mais celles du rayon avaient l'air si seules. Maintenant elles sont douze, très amies.
+R お店《みせ》の 人《ひと》が 手《て》を ふった。 | The shop lady waved. | La de la tienda me dijo adiós con la mano. | La vendeuse m'a fait signe de la main.
+K 棚 | a shelf | un estante | une étagère
+Y hitotama_dake kau tsumori_datta. demo, tana_no keito_ga sabishi_sō_datta. ima_wa jūnitama, nakayoshi_da.
+@crochet_knitting,world fact 3 calm sweater | 羊《ひつじ》の 島《しま》 = hitsuji_no shima
+{ニュージーランド=New Zealand=Nueva Zelanda=la Nouvelle-Zélande}には、人《ひと》より [多《おお》く=more=más=plus]の 羊《ひつじ》が いる。セーターには 困《こま》らない。
+G In New Zealand there are more sheep than people. They are not short of sweaters. | En Nueva Zelanda hay más ovejas que personas. Suéteres no les faltan. | En Nouvelle-Zélande, il y a plus de moutons que d'habitants. On n'y manque pas de pulls.
+R 眠《ねむ》れない 夜《よる》も 安心《あんしん》だ。 | Sleepless nights are no worry either. | Las noches sin sueño tampoco preocupan. | Les nuits blanches n'inquiètent personne.
+K 島 | an island | una isla | une île
+C Wikipedia, "Agriculture in New Zealand"; Search results: New Zealand sheep and people
+A sheep
+Y nyūjīrando_ni_wa, hito_yori ōku_no hitsuji_ga iru. sētā_ni_wa komaranai.
+@feelings,people_family dialogue 1 warm family | ぎゅっ = gyu
+「なんで {ないて=crying=llorando=pleures} いるの?」「うれしいから。」「[へん=odd=raro=bizarre]なの!」ぎゅっ。
+G "Why are you crying?" "Because I am happy." "That is odd!" A hug. | —¿Por qué lloras? —Porque estoy contenta. —¡Qué raro! Un abrazo. | — Pourquoi pleures-tu ? — Parce que je suis contente. — C'est bizarre ! Un câlin.
+R ハンカチを どうぞ。 | Here, a handkerchief. | Toma un pañuelo. | Tiens, un mouchoir.
+K うれしい | happy, glad | contento | content
+A hug
+Y "nande naite iru_no?" "ureshii_kara." "hen_nano!" gyu.
+@feelings,home saying 3 warm sofa,lamp | 帰《かえ》り道《みち》 = kaerimichi
+{窓《まど》=the window=la ventana=la fenêtre}に 明《あ》かりが ついている。それだけで、かばんが [軽《かる》く=light=ligera=léger] なる。
+G There is a light in the window. That alone makes my bag lighter. | Hay luz en la ventana. Solo con eso la bolsa pesa menos. | Il y a de la lumière à la fenêtre. Rien que ça, et mon sac est plus léger.
+R 今夜《こんや》は 肉《にく》じゃがだ。 | Tonight it is meat and potatoes. | Esta noche hay carne con patatas. | Ce soir, c'est viande et pommes de terre.
+K 明かり | a light | la luz | la lumière
+A window
+Y mado_ni akari_ga tsuite_iru. sore_dake_de, kaban_ga karuku naru.
+@feelings,school_science diary 2 funny backpack,desk | 発表《はっぴょう》の 日《ひ》 = happyō_no hi
+ドキドキして、{名前《なまえ》=name=nombre=nom}を まちがえた。「田中《たなか》 ポチです。」それは うちの [犬《いぬ》=dog=perro=chien]だ。
+G My heart was pounding, and I got my name wrong. "I am Tanaka Pochi." That is our dog. | Con los nervios me equivoqué de nombre. «Soy Tanaka Pochi». Ese es nuestro perro. | Le cœur battant, je me suis trompé de nom. « Je suis Tanaka Pochi. » Ça, c'est notre chien.
+R ポチも はくしゅ した。 | Pochi clapped too. | Pochi también aplaudió. | Pochi aussi a applaudi.
+K まちがえる | to get wrong | equivocarse | se tromper
+Y dokidoki_shite, namae_o machigaeta. "tanaka pochi_desu." sore_wa uchi_no inu_da.
+@feelings,work email 3 warm coffee,desk | 一行《いちぎょう》 = ichigyō
+今日《きょう》の プレゼン、{よかった=was good=estuvo bien=était bien}です。[手《て》=your hands=las manos=les mains]が ふるえて いたのは、私《わたし》しか 知《し》りません。
+G Your presentation today was good. Nobody but me knows that your hands were shaking. | La presentación de hoy estuvo bien. Solo yo sé que te temblaban las manos. | Ta présentation d'aujourd'hui était bien. Je suis seule à savoir que tes mains tremblaient.
+R チョコを 机《つくえ》に 置《お》きました。 | I left some chocolate on your desk. | Te dejé chocolate en la mesa. | J'ai laissé du chocolat sur ton bureau.
+K ふるえる | to tremble | temblar | trembler
+Y kyō_no purezen, yokatta_desu. te_ga furuete ita_no_wa, watashi_shika shirimasen.
+@feelings,weather haiku 4 poetic umbrella | 雨《あめ》やどり = amayadori
+雨《あめ》やどり / {知《し》らない=unknown=desconocido=inconnue} 人《ひと》と / [笑《わら》い=laughing=riendo=rire]あう
+G Out of the rain, / laughing together / with someone I do not know | Bajo un alero, / riendo juntos / con un desconocido | À l'abri de la pluie, / on rit ensemble / entre inconnus
+R 虹《にじ》は 出《で》なかった。 | No rainbow came. | No salió el arcoíris. | Pas d'arc-en-ciel.
+K 雨やどり | sheltering from rain | resguardarse de la lluvia | s'abriter de la pluie
+A rain
+Y amayadori / shiranai hito_to / warai_au
+@feelings,music diary 3 warm station | 駅《えき》の 音《おと》 = eki_no oto
+駅《えき》で だれかが {バイオリン=the violin=el violín=du violon}を 弾《ひ》いていた。電車《でんしゃ》を 一本《いっぽん》 のがした。もう 一本《いっぽん》は、[わざと=on purpose=a propósito=exprès]。
+G Somebody was playing the violin in the station. I missed one train. The next one, on purpose. | Alguien tocaba el violín en la estación. Perdí un tren. El siguiente, a propósito. | Quelqu'un jouait du violon à la gare. J'ai raté un train. Le suivant, exprès.
+R 夕飯《ゆうはん》は 冷《ひ》えていた。 | Supper was cold. | La cena estaba fría. | Le dîner était froid.
+K のがす | to miss | perder | rater
+A violin
+Y eki_de dareka_ga baiorin_o hiite_ita. densha_o ippon nogashita. mō ippon_wa, waza_to.
+@feelings,sea poem 4 calm wave,shell | 波《なみ》 = nami
+[怒《おこ》った=angry=enfadado=en colère] 日《ひ》は 海《うみ》へ 行《い》く。/ 海《うみ》は 何《なに》も 聞《き》かないで、/ {同《おな》じ=the same=lo mismo=la même chose} ことを くり返《かえ》す。
+G On angry days I go to the sea. / The sea asks nothing, / and says the same thing again and again. | Los días de enfado voy al mar. / El mar no pregunta nada / y repite siempre lo mismo. | Les jours de colère, je vais à la mer. / La mer ne demande rien / et répète toujours la même chose.
+R くつに 砂《すな》が 残《のこ》った。 | Sand stayed in my shoes. | Quedó arena en los zapatos. | Il est resté du sable dans mes chaussures.
+K くり返す | to repeat | repetir | répéter
+Y okotta hi_wa umi_e iku. / umi_wa nani_mo kikanaide, / onaji koto_o kurikaesu.
+@feelings,technology joke 2 funny phone,laughing-face | 返事《へんじ》 = henji
+「{元気《げんき》=well=bien=en forme}?」と 送《おく》ったら、なすの [絵文字《えもじ》=emoji=emoji=émoji]が 来《き》た。なすは 楽《たの》しそうだ。
+G I sent "Are you well?" and got the emoji of an aubergine. The aubergine seems to be having fun. | Mandé «¿Estás bien?» y me llegó el emoji de una berenjena. Por lo visto, la berenjena se divierte. | J'ai envoyé « Tu vas bien ? » et j'ai reçu l'émoji d'une aubergine. L'aubergine a l'air de s'amuser.
+R トマトも 送《おく》ろう。 | Let me send a tomato too. | Voy a mandar un tomate. | Je vais envoyer une tomate.
+K なす | an aubergine | una berenjena | une aubergine
+Y "genki?" to okuttara, nasu_no emoji_ga kita. nasu_wa tanoshi_sō_da.
+@food,world fact 3 calm globe | チョコの 昔話《むかしばなし》 = choko_no mukashibanashi
+[チョコレート=chocolate=el chocolate=le chocolat]は 昔《むかし》、中米《ちゅうべい》で 飲《の》まれた {にがい=bitter=amarga=amère} 飲《の》み物《もの》だった。砂糖《さとう》は あとから 来《き》た。
+G Long ago, chocolate was a bitter drink in Central America. The sugar came later. | Hace mucho, el chocolate era una bebida amarga de Centroamérica. El azúcar llegó después. | Autrefois, le chocolat était une boisson amère d'Amérique centrale. Le sucre est venu plus tard.
+R 今夜《こんや》は 甘《あま》いのを 一杯《いっぱい》。 | Tonight, a sweet cup of it. | Esta noche, una taza dulce. | Ce soir, une tasse bien sucrée.
+K 砂糖 | sugar | el azúcar | le sucre
+C Wikipedia, "Chocolate"
+A chocolate
+Y chokorēto_wa mukashi, chūbei_de nomareta nigai nomimono_datta. satō_wa ato_kara kita.
+@gardening,home joke 2 funny pot-plant,watering-can | 強《つよ》い 花《はな》 = tsuyoi hana
+三年《さんねん》 {水《みず》=water=agua=de l'eau}を やった。ずっと きれいだ。きのう、ねふだを 見《み》た。[プラスチック=plastic=plástico=en plastique]だった。
+G I watered it for three years. It has always been beautiful. Yesterday I looked at the tag. It was plastic. | La regué tres años. Siempre estuvo preciosa. Ayer miré la etiqueta. Era de plástico. | Je l'ai arrosée trois ans. Elle a toujours été belle. Hier, j'ai regardé l'étiquette. Elle était en plastique.
+R それでも 名前《なまえ》は ハナコ。 | Her name is Hanako all the same. | Aun así, se llama Hanako. | Elle s'appelle quand même Hanako.
+K きのう | yesterday | ayer | hier
+A plant
+Y sannen mizu_o yatta. zutto kirei_da. kinō, nefuda_o mita. purasuchikku_datta.
+@gardening,people_family proverb 4 warm tree,grandfather | 祖父《そふ》の 木《き》 = sofu_no ki
+{八十歳《はちじゅっさい》=eighty years old=ochenta años=quatre-vingts ans}の 祖父《そふ》が 柿《かき》を 植《う》えた。「人《ひと》の 植《う》えた 木《き》で 育《そだ》った。今度《こんど》は 私《わたし》の [番《ばん》=turn=turno=tour]だ。」
+G Grandfather planted a persimmon at eighty. "I grew up on trees that others planted. Now it is my turn." | A los ochenta años, el abuelo plantó un caqui. «Crecí con árboles que plantaron otros. Ahora me toca a mí». | À quatre-vingts ans, grand-père a planté un kaki. « J'ai grandi avec les arbres des autres. Maintenant, c'est mon tour. »
+R 私《わたし》は 水《みず》を やる 係《かかり》だ。 | I am in charge of the watering. | Yo me encargo de regarlo. | Moi, je suis chargé de l'arroser.
+K 植える | to plant | plantar | planter
+Y hachijussai_no sofu_ga kaki_o ueta. "hito_no ueta ki_de sodatta. kondo_wa watashi_no ban_da."
+@gardening,money_shopping diary 3 funny coin | 家庭《かてい》 菜園《さいえん》 = katei saien
+土《つち》と 鉢《はち》と 苗《なえ》で {三千円《さんぜんえん》=three thousand yen=tres mil yenes=trois mille yens}。とれた トマトは [四《よっ》つ=four=cuatro=quatre]。ゆっくり 味《あじ》わった。
+G Soil, pots and seedlings: three thousand yen. The harvest: four tomatoes. We savoured them slowly. | Tierra, macetas y plantones: tres mil yenes. Cosecha: cuatro tomates. Los saboreamos despacio. | Terre, pots et plants : trois mille yens. Récolte : quatre tomates. On les a savourées lentement.
+R 一《ひと》つは 写真《しゃしん》に 残《のこ》した。 | One we kept in a photo. | Uno lo guardamos en una foto. | On en a gardé une en photo.
+K 味わう | to savour | saborear | savourer
+A tomato
+Y tsuchi_to hachi_to nae_de sanzen'en. toreta tomato_wa yottsu. yukkuri ajiwatta.
+@gardening,weather dialogue 2 funny clock | 月曜日《げつようび》 = getsuyōbi
+「{雨《あめ》=rain=lluvia=la pluie}なのに、どうして [水《みず》やり=watering=regar=l'arrosage]を するの?」「きょうが 当番《とうばん》 だから。」
+G "Why are you watering when it is raining?" "Because today is my turn." | —¿Por qué riegas si llueve? —Porque hoy me toca. | — Pourquoi arroses-tu sous la pluie ? — Parce que c'est mon tour aujourd'hui.
+R 花《はな》は 笑《わら》っている。 | The flowers are laughing. | Las flores se ríen. | Les fleurs rient.
+K 当番 | being on duty | el turno | le tour de service
+A watering-can
+Y "ame_nanoni, dōshite mizuyari_o suru_no?" "kyō_ga tōban dakara."
+@gardening,time_calendar saying 3 calm seed,calendar | 庭《にわ》の 時計《とけい》 = niwa_no tokei
+庭《にわ》の 時計《とけい》には {針《はり》=hands=agujas=aiguilles}が ない。種《たね》が [急《いそ》ぐ=hurry=se dan prisa=se presser] のを、見《み》た ことが ない。
+G The garden's clock has no hands. I have never seen a seed hurry. | El reloj del jardín no tiene agujas. Nunca he visto una semilla con prisa. | L'horloge du jardin n'a pas d'aiguilles. Je n'ai jamais vu une graine se presser.
+R 雑草《ざっそう》だけは 早《はや》い。 | Only the weeds are quick. | Solo las malas hierbas son rápidas. | Seules les mauvaises herbes sont rapides.
+K 種 | a seed | una semilla | une graine
+Y niwa_no tokei_ni_wa hari_ga nai. tane_ga isogu no_o, mita koto_ga nai.
+@gardening,school_science diary 1 warm plant | くるり = kururi
+あさがおが {まど=the window=la ventana=la fenêtre}の ほうへ のびた。はちを まわすと、[また=again=otra vez=encore] まがった。
+G The morning glory grew towards the window. I turned the pot, and it bent again. | La campanilla creció hacia la ventana. Giré la maceta y se dobló otra vez. | Le volubilis a poussé vers la fenêtre. J'ai tourné le pot, et il s'est encore courbé.
+R おひさまが すき。 | It loves the sun. | Le gusta el sol. | Il aime le soleil.
+K のびる | to grow, stretch | crecer, estirarse | pousser, s'étirer
+A window
+Y asagao_ga mado_no hō_e nobita. hachi_o mawasu_to, mata magatta.
+@gardening,work sign 2 calm ladder,tree | 木《き》の 手入《てい》れ = ki_no teire
+木《き》を 切《き》っています。{三番目《さんばんめ》=third=tercero=troisième}の 木《き》は 切《き》りません。[巣《す》=a nest=un nido=un nid]が あるからです。
+G We are pruning the trees. We will not cut the third one. There is a nest in it. | Estamos podando los árboles. El tercero no se corta, porque hay un nido. | Nous taillons les arbres. Le troisième ne sera pas coupé, car il y a un nid.
+R しずかに 通《とお》って ください。 | Please pass quietly. | Pasen en silencio, por favor. | Passez en silence, s'il vous plaît.
+K 切る | to cut | cortar | couper
+A nest
+Y ki_o kitte_imasu. sanbanme_no ki_wa kirimasen. su_ga aru_kara_desu.
+@gardening,nature haiku 4 poetic seeds,packet | 種袋《たねぶくろ》 = tanebukuro
+{夏《なつ》=summer=verano=l'été}の 声《こえ》 / [小《ちい》さく=quietly, small=bajito=tout bas] 鳴《な》らす / 種《たね》ぶくろ
+G A packet of seeds / rattles very softly / the voice of summer | El sobre de semillas / agita muy bajito / la voz del verano | Un sachet de graines / fait sonner tout bas / la voix de l'été
+R 土《つち》は まだ 冷《つめ》たい。 | The ground is still cold. | La tierra sigue fría. | La terre est encore froide.
+K 種 | a seed | una semilla | une graine
+Y natsu_no koe / chiisaku narasu / tanebukuro
+@gardening,music riddle 2 funny flowers,music | 小《ちい》さな お客《きゃく》 = chiisana okyaku
+{花《はな》=the flowers=las flores=les fleurs}の 間《あいだ》を、ブンブン 歌《うた》いながら とぶ。おみやげは [はちみつ=honey=miel=du miel]。みつばち!
+G I fly among the flowers, singing bzz bzz. My present is honey. A bee! | Vuelo entre las flores cantando bzz, bzz. Mi regalo es la miel. ¡Una abeja! | Je vole entre les fleurs en chantant bzz bzz. Mon cadeau, c'est du miel. Une abeille !
+R はりも もっています。 | I have a sting as well. | También tengo aguijón. | J'ai aussi un dard.
+K とぶ | to fly | volar | voler
+Y hana_no aida_o, bunbun utai_nagara tobu. omiyage_wa hachimitsu. mitsubachi!
+@gardening,sports sign 2 funny ball,flowers | ばらより = bara_yori
+サッカーの みなさんへ。ここは {ゴール=the goal=la portería=le but}では ありません。[とげ=thorns=espinas=des épines]も あります。
+G To all footballers. This is not the goal. And we have thorns. Yours, the roses. | A los futbolistas: esto no es la portería. Además, tenemos espinas. Las rosas. | Aux footballeurs : ce n'est pas le but ici. Et nous avons des épines. Les roses.
+R ボールは となりの 家《いえ》です。 | The ball is next door. | La pelota está en casa del vecino. | Le ballon est chez le voisin.
+K ここ | here | aquí | ici
+Y sakkā_no minasan_e. koko_wa gōru_de_wa arimasen. toge_mo arimasu.
+@holidays,home riddle 1 warm window | ひかる もの = hikaru mono
+ひを つけると、わたしは [とける=melts=me derrito=fonds]。でも へやは {あかるい=bright=luminoso=claire}。ろうそく!
+G When you light me, I melt. But the room is bright. A candle! | Si me enciendes, me derrito. Pero el cuarto se ilumina. ¡Una vela! | Quand on m'allume, je fonds. Mais la pièce est claire. Une bougie !
+R まだ ふかないで。 | Do not blow yet. | No soples todavía. | Ne souffle pas encore.
+K へや | a room | el cuarto | la pièce
+A candle
+Y hi_o tsukeru_to, watashi_wa tokeru. demo heya_wa akarui. rōsoku!
+@holidays,people_family dialogue 1 warm cake,party | たんじょうび = tanjōbi
+「おじいちゃん、なんさい?」「{ななじゅう=seventy=setenta=soixante-dix}。」「ろうそくは [どこ=where=dónde=où]?」「へやが あつくなる。」
+G "Grandpa, how old are you?" "Seventy." "Where are the candles?" "The room would get hot." | —Abuelo, ¿cuántos años cumples? —Setenta. —¿Y las velas? —Haría calor en el cuarto. | — Papi, quel âge as-tu ? — Soixante-dix ans. — Où sont les bougies ? — Il ferait chaud dans la pièce.
+R ケーキは まるごと のこっている。 | The cake is still whole. | El pastel sigue entero. | Le gâteau est encore entier.
+K あつい | hot | caliente | chaud
+A candle
+Y "ojīchan, nansai?" "nanajū." "rōsoku_wa doko?" "heya_ga atsuku_naru."
+@holidays,money_shopping reminder 2 funny shop | プレゼント = purezento
+つつむ 前《まえ》に {ねふだ=the price tag=la etiqueta=l'étiquette}を とる! 去年《きょねん》、おばさんは 全部《ぜんぶ》 [知《し》って=knew=sabía=savait] いた。
+G Take the price tag off before wrapping! Last year my aunt knew everything. | ¡Quitar la etiqueta antes de envolver! El año pasado la tía lo supo todo. | Enlever l'étiquette avant d'emballer ! L'an dernier, ma tante savait tout.
+R 安《やす》いねと ほめられた。 | She praised the good price. | Me felicitó por lo barato. | Elle m'a félicité pour le bon prix.
+K つつむ | to wrap | envolver | emballer
+A gift
+Y tsutsumu mae_ni nefuda_o toru! kyonen, obasan_wa zenbu shitte ita.
+@holidays,music sign 2 warm music,chair | 大《おお》みそかの 会《かい》 = ōmisoka_no kai
+みんなで {歌《うた》います=will sing=cantamos=chantons}。上手《じょうず》な 人《ひと》は 前《まえ》、[大声《おおごえ》=a loud voice=voz fuerte=une voix forte]の 人《ひと》は 後《うし》ろへ。
+G We will all sing. Good singers to the front, loud ones to the back. | Cantamos todos. Los que cantan bien, delante; los de voz fuerte, detrás. | Nous chantons tous. Les bons chanteurs devant, les voix fortes derrière.
+R 後《うし》ろは もう 満員《まんいん》です。 | The back is full already. | Detrás ya no cabe nadie. | Derrière, c'est déjà complet.
+K 後ろ | the back | atrás | derrière
+Y minna_de utaimasu. jōzu_na hito_wa mae, ōgoe_no hito_wa ushiro_e.
+@holidays,nature haiku 5 poetic stars | 祭《まつ》りの あと = matsuri_no ato
+[花火《はなび》=fireworks=los fuegos artificiales=le feu d'artifice] すぎ / 少《すこ》し すねたる / {星《ほし》=the stars=las estrellas=les étoiles}の 空《そら》
+G The fireworks over, / a sky of stars / sulking a little | Tras los fuegos, / un cielo de estrellas / algo enfurruñadas | Après le feu d'artifice, / un ciel d'étoiles / qui boudent un peu
+R 犬《いぬ》が 庭《にわ》に もどった。 | The dog came back into the garden. | El perro volvió al jardín. | Le chien est revenu au jardin.
+K すねる | to sulk | enfurruñarse | bouder
+A fireworks
+Y hanabi sugi / sukoshi sunetaru / hoshi_no sora
+@holidays,time_calendar saying 3 funny calendar,hammock | 休《やす》みの 長《なが》さ = yasumi_no nagasa
+夏休《なつやす》みの {最後《さいご》=the last=el último=le dernier}の 日《ひ》は、いつも [短《みじか》い=short=corto=court]。宿題《しゅくだい》の せいでは ないと 思《おも》う。
+G The last day of the summer holidays is always short. I do not think it is because of the homework. | El último día de las vacaciones siempre es corto. No creo que sea por los deberes. | Le dernier jour des grandes vacances est toujours court. Je ne crois pas que ce soit à cause des devoirs.
+R 作文《さくぶん》が 三《みっ》つ 残《のこ》っている。 | Three essays are left. | Quedan tres redacciones. | Il reste trois rédactions.
+K 宿題 | homework | los deberes | les devoirs
+Y natsuyasumi_no saigo_no hi_wa, itsumo mijikai. shukudai_no sei_de_wa nai_to omou.
+@holidays,world fact 2 warm moon,mooncake | まるい お菓子《かし》 = marui okashi
+中国《ちゅうごく》の {秋《あき》=autumn=otoño=l'automne}の お祭《まつ》りでは、月餅《げっぺい》を [切《き》って=cut=se cortan=on coupe]、家族《かぞく》で 分《わ》ける。月《つき》を 見《み》ながら。
+G At the autumn festival in China families cut mooncakes and share them, looking at the moon. | En la fiesta de otoño, en China, las familias cortan y comparten pasteles de luna mirando la luna. | À la fête de l'automne, en Chine, les familles coupent et partagent des gâteaux de lune en regardant la lune.
+R 一番《いちばん》 大《おお》きいのは 弟《おとうと》へ。 | The biggest piece goes to my little brother. | El trozo más grande es para mi hermano. | Le plus gros morceau est pour mon petit frère.
+K 分ける | to share | compartir | partager
+C Wikipedia, "Mid-Autumn Festival"
+Y chūgoku_no aki_no omatsuri_de_wa, geppei_o kitte, kazoku_de wakeru. tsuki_o mi_nagara.
+@holidays,work email 3 funny beach,laptop | 自動《じどう》 返信《へんしん》 = jidō henshin
+休暇中《きゅうかちゅう》です。{急《いそ》ぎ=urgent=urgente=urgent}の 方《かた》は、まず 深呼吸《しんこきゅう》を。それでも だめなら、[火曜日《かようび》=Tuesday=martes=mardi]に どうぞ。
+G I am on holiday. If it is urgent, first take a deep breath. If that does not help, try me on Tuesday. | Estoy de vacaciones. Si es urgente, primero respire hondo. Si no basta, el martes. | Je suis en congé. Si c'est urgent, respirez d'abord à fond. Si ça ne suffit pas, à mardi.
+R おみやげは ありません。 | There will be no souvenirs. | No habrá recuerdos para nadie. | Il n'y aura pas de souvenirs.
+K 休暇 | a holiday | las vacaciones | le congé
+Y kyūkachū_desu. isogi_no kata_wa, mazu shinkokyū_o. soredemo dame_nara, kayōbi_ni dōzo.
+@holidays,sports joke 3 funny party | 町《まち》の 運動会《うんどうかい》 = machi_no undōkai
+つな引《ひ》きで 負《ま》けた。{相手《あいて》=the other side=los rivales=l'adversaire}は お年寄《としよ》りだけだったが、[作戦《さくせん》=a plan=una táctica=une tactique]が あった。全員《ぜんいん》、座《すわ》ったのだ。
+G We lost at tug of war. The other side were all old people, but they had a plan. They all sat down. | Perdimos tirando de la cuerda. Los rivales eran todos ancianos, pero tenían una táctica. Se sentaron todos. | On a perdu au tir à la corde. En face, il n'y avait que des personnes âgées, mais elles avaient une tactique. Elles se sont toutes assises.
+R 来年《らいねん》は 弟子《でし》に なる。 | Next year we will be their pupils. | El año que viene seremos sus alumnos. | L'an prochain, nous serons leurs élèves.
+K 座る | to sit down | sentarse | s'asseoir
+A rope
+Y tsunahiki_de maketa. aite_wa otoshiyori_dake_datta_ga, sakusen_ga atta. zen'in, suwatta_no_da.
+@home,technology sign 2 funny plant | トイレ = toire
+ここは {電波《でんぱ》=the signal=la señal=le réseau}が 来《き》ません。[静《しず》か=quiet=silencio=calme]な 時間《じかん》を お楽《たの》しみ ください。
+G There is no signal here. Please enjoy the quiet time. | Aquí no llega la señal. Disfruten de un rato de silencio. | Ici, pas de réseau. Profitez de ce moment de calme.
+R 古《ふる》い まんがが あります。 | There are old comics. | Hay cómics viejos. | Il y a de vieilles BD.
+K 楽しむ | to enjoy | disfrutar | profiter
+A phone
+Y koko_wa denpa_ga kimasen. shizuka_na jikan_o otanoshimi kudasai.
+@home,weather reminder 1 calm cloud | あさの メモ = asa_no memo
+{せんたくもの=the washing=la ropa=le linge}を [いれる=bring in=meter=rentrer]! くもが まっくろ。
+G Bring in the washing! The clouds are pitch black. | ¡Meter la ropa! Las nubes están negras. | Rentrer le linge ! Les nuages sont tout noirs.
+R くつしたは もう ぬれた。 | The socks are wet already. | Los calcetines ya se mojaron. | Les chaussettes sont déjà mouillées.
+K まっくろ | pitch black | muy negro | tout noir
+A washing-line
+Y sentakumono_o ireru! kumo_ga makkuro.
+@money_shopping,numbers_math sign 2 funny price-tag | 大売《おおう》り出《だ》し = ōuridashi
+シャツ {二枚《にまい》=two=dos=deux}で、三枚《さんまい》分《ぶん》の お値段《ねだん》! 店長《てんちょう》は [算数《さんすう》=arithmetic=las cuentas=le calcul]が にがてです。
+G Two shirts for the price of three! The manager is bad at arithmetic. | ¡Dos camisas al precio de tres! Al gerente no se le dan bien las cuentas. | Deux chemises pour le prix de trois ! Le gérant est mauvais en calcul.
+R だれも 買《か》わなかった。 | Nobody bought any. | Nadie compró ninguna. | Personne n'en a acheté.
+K にがて | bad at | no dársele bien | mauvais en
+A shirt,numbers
+Y shatsu nimai_de, sanmaibun_no onedan! tenchō_wa sansū_ga nigate_desu.
+@money_shopping,people_family dialogue 1 warm piggy-bank,coin | ちょきんばこ = chokinbako
+「{おかね=money=dinero=de l'argent}、ためて どうするの?」「ママに [はな=flowers=flores=des fleurs]を かう。」「まあ!」
+G "What are you saving money for?" "To buy Mummy flowers." "Oh my!" | —¿Para qué ahorras dinero? —Para comprarle flores a mamá. —¡Oh! | — Pourquoi mets-tu de l'argent de côté ? — Pour acheter des fleurs à maman. — Oh !
+R パパには あめを ひとつ。 | For Papa, one sweet. | Para papá, un caramelo. | Pour papa, un bonbon.
+K ためる | to save up | ahorrar | économiser
+Y "okane, tamete dō_suru_no?" "mama_ni hana_o kau." "mā!"
+@money_shopping,school_science saying 3 funny book,wallet | 本《ほん》の 値段《ねだん》 = hon_no nedan
+{節約《せつやく》=saving money=el ahorro=l'épargne}の 本《ほん》を 買《か》った。一行目《いちぎょうめ》に「いらない 本《ほん》を [買《か》うな=do not buy=no compres=n'achetez pas]」と あった。
+G I bought a book about saving money. The first line said: do not buy books you do not need. | Compré un libro sobre el ahorro. La primera línea decía: «No compres libros que no necesites». | J'ai acheté un livre sur l'épargne. La première ligne disait : « N'achetez pas de livres inutiles. »
+R 図書館《としょかん》にも あった。 | The library had it too. | También estaba en la biblioteca. | La bibliothèque l'avait aussi.
+K 一行目 | the first line | la primera línea | la première ligne
+Y setsuyaku_no hon_o katta. ichigyōme_ni "iranai hon_o kau_na" to atta.
+@money_shopping,technology diary 3 funny phone,doll | 大《おお》きさに 注意《ちゅうい》 = ōkisa_ni chūi
+ネットで {机《つくえ》=a desk=un escritorio=un bureau}を 買《か》った。届《とど》いたのは [手《て》のひら=the palm of a hand=la palma de la mano=la paume]の 大《おお》きさ。人形《にんぎょう》が 喜《よろこ》んで いる。
+G I bought a desk online. What arrived was the size of my palm. The doll is delighted. | Compré un escritorio por internet. Llegó uno del tamaño de la palma. La muñeca está encantada. | J'ai acheté un bureau sur Internet. Il est arrivé, grand comme la paume de ma main. La poupée est ravie.
+R いすも 明日《あした》 来《く》る。 | The chair comes tomorrow. | Mañana llega la silla. | La chaise arrive demain.
+K 届く | to arrive | llegar | arriver
+A hand
+Y netto_de tsukue_o katta. todoita_no_wa tenohira_no ōkisa. ningyō_ga yorokonde iru.
+@money_shopping,travel_places dialogue 4 funny carpet | 市場《いちば》で = ichiba_de
+「これが {最後《さいご》=final=último=dernier}の 値段《ねだん》です。」「さっきのも そうでしたね。」「では、[お茶《ちゃ》=tea=un té=un thé]に しましょう。」
+G "This is my final price." "So was the last one." "Then let us have some tea." | —Este es mi último precio. —El de antes también lo era. —Pues tomemos un té. | — C'est mon dernier prix. — L'autre aussi l'était. — Alors, prenons un thé.
+R 帰《かえ》りは じゅうたんが 二枚《にまい》。 | On the way home: two carpets. | De vuelta llevaba dos alfombras. | Au retour, j'avais deux tapis.
+K 値段 | the price | el precio | le prix
+A tea
+Y "kore_ga saigo_no nedan_desu." "sakki_no_mo sō_deshita_ne." "dewa, ocha_ni shimashō."
+@music,nature riddle 2 warm branch | 早《はや》い コンサート = hayai konsāto
+[先生《せんせい》=a teacher=maestro=de professeur]も ピアノも いらない。{木《き》=a tree=un árbol=un arbre}の 上《うえ》で、朝《あさ》 五時《ごじ》から 歌《うた》う。小鳥《ことり》!
+G I need no teacher and no piano. I sing up in a tree from five in the morning. A bird! | No necesito maestro ni piano. Canto en un árbol desde las cinco de la mañana. ¡Un pajarito! | Je n'ai besoin ni de professeur ni de piano. Je chante sur un arbre dès cinq heures du matin. Un oiseau !
+R 切符《きっぷ》は いりません。 | No ticket needed. | No hace falta entrada. | Pas besoin de billet.
+K 歌う | to sing | cantar | chanter
+A bird
+Y sensei_mo piano_mo iranai. ki_no ue_de, asa goji_kara utau. kotori!
+@music,physics fact 3 calm guitar,thread | 弦《げん》の 話《はなし》 = gen_no hanashi
+[太《ふと》い=thick=gruesa=épaisse] 弦《げん》は ゆっくり ふるえて {低《ひく》い=low=grave=grave} 音《おと》を 出《だ》す。細《ほそ》い 弦《げん》は 速《はや》く ふるえて、高《たか》い。
+G A thick string trembles slowly and gives a low sound. A thin one trembles fast, and high. | Una cuerda gruesa vibra despacio y da un sonido grave. Una fina vibra rápido, y aguda. | Une corde épaisse vibre lentement et donne un son grave. Une corde fine vibre vite, et aigu.
+R 輪《わ》ゴムでも ためして。 | Try it with a rubber band. | Prueba con una goma elástica. | Essaie avec un élastique.
+K 弦 | a string | una cuerda | une corde
+C Wikipedia, "String vibration"
+Y futoi gen_wa yukkuri furuete hikui oto_o dasu. hosoi gen_wa hayaku furuete, takai.
+@music,people_family saying 3 funny shower,microphone | 浴室《よくしつ》の 歌手《かしゅ》 = yokushitsu_no kashu
+父《ちち》は {お風呂《ふろ》=the bath=el baño=le bain}では 名歌手《めいかしゅ》だ。居間《いま》で 歌《うた》うと、みんなが「お湯《ゆ》が [冷《さ》める=get cold=se enfría=refroidit]よ」と 言《い》う。
+G Dad is a great singer in the bath. When he sings in the living room, everybody says, "Your bath is getting cold." | Papá es un gran cantante en el baño. Si canta en el salón, todos dicen: «Se te enfría el agua». | Papa est un grand chanteur dans le bain. S'il chante au salon, tout le monde dit : « Ton eau refroidit. »
+R 石《せっ》けんが マイクだ。 | The soap is his microphone. | El jabón es el micrófono. | Le savon lui sert de micro.
+K 居間 | the living room | el salón | le salon
+Y chichi_wa ofuro_de_wa meikashu_da. ima_de utau_to, minna_ga "oyu_ga sameru_yo" to iu.
+@music,school_science pun 2 funny piano,school | 音楽室《おんがくしつ》 = ongakushitsu
+[ド=do=do=do]と ミと ソで、{和音《わおん》=a chord=un acorde=un accord}。犬《いぬ》なら ワオーン!
+G Do, mi and so make a chord: waon. A dog goes waooon! | Do, mi y sol hacen un acorde: waon. El perro hace: ¡guauuu! | Do, mi et sol font un accord : waon. Le chien, lui, fait waouuu !
+R 校長《こうちょう》の 犬《いぬ》が 答《こた》えた。 | The headmaster's dog answered. | Contestó el perro del director. | Le chien du directeur a répondu.
+K 犬 | a dog | un perro | un chien
+!pun 和音 (waon) is a chord, ワオーン (waōn) a dog's howl. | 和音 (waon) es un acorde, y ワオーン (waōn) un aullido. | 和音 (waon) est un accord, ワオーン (waōn) un hurlement.
+~ 和音 [waon] | a chord | un acorde | un accord
+~ ワオーン [waōn] | a howl | un aullido | un hurlement
+Y do_to mi_to so_de, waon. inu_nara waōn!
+@music,sea poem 4 poetic music,wave | 貝《かい》の ラジオ = kai_no rajio
+貝《かい》を 耳《みみ》に 当《あ》てる。/ 番組《ばんぐみ》は 一《ひと》つ、/ {波《なみ》=the waves=las olas=les vagues}の [歌《うた》=song=canción=chanson]だけ。
+G I hold the shell to my ear. / There is one programme, / only the song of the waves. | Me acerco la concha al oído. / Hay un solo programa: / la canción de las olas. | Je mets le coquillage à mon oreille. / Il n'y a qu'un programme : / la chanson des vagues.
+R 電池《でんち》は いらない。 | No batteries needed. | No necesita pilas. | Pas besoin de piles.
+K 番組 | a programme | un programa | une émission
+Y kai_o mimi_ni ateru. / bangumi_wa hitotsu, / nami_no uta_dake.
+@music,world fact 3 calm piano,ear | 二人《ふたり》の 音《おと》 = futari_no oto
+合唱《がっしょう》の 歌手《かしゅ》たちの {心臓《しんぞう》=hearts=los corazones=les cœurs}は、同《おな》じ ときに [速《はや》く=fast=rápido=vite] なったり 遅《おそ》く なったり する ことが ある。
+G The hearts of the singers in a choir can speed up and slow down at the same time. | Los corazones de los cantantes de un coro pueden acelerarse y calmarse a la vez. | Les cœurs des chanteurs d'un chœur peuvent accélérer et ralentir en même temps.
+R 音痴《おんち》の 人《ひと》も 仲間《なかま》だ。 | Those who sing out of tune belong too. | Los que desafinan también cuentan. | Ceux qui chantent faux en font partie aussi.
+K 合唱 | a choir, singing in chorus | un coro | un chœur
+C Search results: Vickhoff 2013, hearts of a choir
+A heart
+Y gasshō_no kashu_tachi_no shinzō_wa, onaji toki_ni hayaku nattari osoku nattari suru koto_ga aru.
+@nature,numbers_math fact 4 calm flower,numbers | ひなぎく = hinagiku
+ひなぎくの {花《はな》びら=petals=pétalos=pétales}は、三十四枚《さんじゅうよんまい》の ことが ある。十三《じゅうさん》と 二十一《にじゅういち》を [足《た》した=added=sumados=additionnés] 数《かず》だ。
+G A daisy sometimes has thirty-four petals. That is thirteen and twenty-one added up. | A veces la margarita tiene treinta y cuatro pétalos. Es la suma de trece y veintiuno. | Une marguerite a parfois trente-quatre pétales. C'est treize et vingt et un additionnés.
+R 好《す》き、嫌《きら》い、好《す》き。 | Loves me, loves me not, loves me. | Me quiere, no me quiere, me quiere. | Il m'aime, il ne m'aime pas, il m'aime.
+K 数 | a number | un número | un nombre
+C Wikipedia, "Fibonacci sequence"
+!usage These are numbers of Fibonacci's series: each is the sum of the two before it. | Son números de la serie de Fibonacci: cada uno es la suma de los dos anteriores. | Ce sont des nombres de la suite de Fibonacci : chacun est la somme des deux précédents.
+Y hinagiku_no hanabira_wa, sanjūyonmai_no koto_ga aru. jūsan_to nijūichi_o tashita kazu_da.
+@nature,weather diary 2 warm puddle,boots | 長《なが》ぐつ = nagagutsu
+水《みず》たまりに {空《そら》=the sky=el cielo=le ciel}が ある。[雲《くも》=the clouds=las nubes=les nuages]を ふんで、学校《がっこう》へ 行《い》った。
+G There is a sky in the puddle. I trod on the clouds and went to school. | Hay un cielo en el charco. Pisé las nubes y fui a la escuela. | Il y a un ciel dans la flaque. J'ai marché sur les nuages et je suis allé à l'école.
+R くつ下《した》まで ぬれた。 | Even my socks got wet. | Se me mojaron hasta los calcetines. | Même mes chaussettes sont mouillées.
+K 水たまり | a puddle | un charco | une flaque
+Y mizutamari_ni sora_ga aru. kumo_o funde, gakkō_e itta.
+@nature,travel_places email 2 warm postcard,mountain | 山小屋《やまごや》から = yamagoya_kara
+ここは {星《ほし》=stars=estrellas=étoiles}が 近《ちか》いです。お湯《ゆ》は 出《で》ません。[朝日《あさひ》=sunrise=el amanecer=le lever du soleil]は 無料《むりょう》です。
+G The stars are close here. There is no hot water. The sunrise is free. | Aquí las estrellas están cerca. No hay agua caliente. El amanecer es gratis. | Ici, les étoiles sont proches. Il n'y a pas d'eau chaude. Le lever du soleil est gratuit.
+R くまには 会《あ》っていません。 | I have not met a bear. | No he visto osos. | Je n'ai pas rencontré d'ours.
+K 近い | near | cerca | proche
+A star
+Y koko_wa hoshi_ga chikai_desu. oyu_wa demasen. asahi_wa muryō_desu.
+@numbers_math,physics riddle 3 funny scales,backpack | 重《おも》さ くらべ = omosa kurabe
+一《いち》キロの 鉄《てつ》と 一《いち》キロの 羽《はね》。重《おも》さは 同《おな》じ。では、{足《あし》=the foot=el pie=le pied}に 落《お》ちて [痛《いた》い=hurts=duele=fait mal]のは?
+G A kilo of iron and a kilo of feathers. They weigh the same. Which hurts when it falls on your foot? | Un kilo de hierro y un kilo de plumas. Pesan lo mismo. ¿Cuál duele si te cae en el pie? | Un kilo de fer et un kilo de plumes. Le même poids. Lequel fait mal s'il tombe sur le pied ?
+R 答《こた》えは 試《ため》さないで。 | Please do not test the answer. | No compruebes la respuesta. | Ne vérifie pas la réponse.
+K 羽 | a feather | una pluma | une plume
+Y ichikiro_no tetsu_to ichikiro_no hane. omosa_wa onaji. dewa, ashi_ni ochite itai_no_wa?
+@numbers_math,school_science diary 1 funny pizza,friends | おいしい さんすう = oishii sansū
+ピザが {やっつ=eight=ocho=huit}。ともだちが よにん。ひとり [ふたつ=two=dos=deux]ずつ!
+G Eight slices of pizza. Four friends. Two each! | Ocho trozos de pizza. Cuatro amigos. ¡Dos para cada uno! | Huit parts de pizza. Quatre amis. Deux chacun !
+R あしたは ケーキで べんきょう。 | Tomorrow we study with cake. | Mañana estudiamos con pastel. | Demain, on étudie avec du gâteau.
+K ともだち | friends | amigos | des amis
+Y piza_ga yattsu. tomodachi_ga yonin. hitori futatsu_zutsu!
+@numbers_math,sports fact 3 calm circle | 白《しろ》と 黒《くろ》 = shiro_to kuro
+よく 見《み》る サッカーボールは、黒《くろ》い {五角形《ごかっけい》=pentagons=pentágonos=pentagones} 十二枚《じゅうにまい》と、白《しろ》い [六角形《ろっかっけい》=hexagons=hexágonos=hexagones] 二十枚《にじゅうまい》で できている。
+G The familiar football is made of twelve black pentagons and twenty white hexagons. | El balón de fútbol clásico tiene doce pentágonos negros y veinte hexágonos blancos. | Le ballon de foot classique est fait de douze pentagones noirs et de vingt hexagones blancs.
+R 数《かぞ》える 前《まえ》に けられた。 | Somebody kicked it before I could count. | Le dieron una patada antes de contar. | On l'a tiré avant que je compte.
+K 黒い | black | negro | noir
+C Wikipedia, "Ball (association football)"
+A ball
+Y yoku miru sakkā_bōru_wa, kuroi gokakkei jūnimai_to, shiroi rokkakkei nijūmai_de dekite_iru.
+@numbers_math,technology fact 3 calm laptop,abacus | ゼロと イチ = zero_to ichi
+{コンピューター=the computer=el ordenador=l'ordinateur}は、0と 1だけで 数《かぞ》える。私《わたし》には [指《ゆび》=fingers=dedos=doigts]が 十本《じゅっぽん》も あるのに、負《ま》ける。
+G The computer counts with only 0 and 1. I have as many as ten fingers, and I lose. | El ordenador cuenta solo con 0 y 1. Yo tengo diez dedos, y pierdo. | L'ordinateur ne compte qu'avec 0 et 1. Moi, j'ai dix doigts, et je perds.
+R 足《あし》の ほうも 使《つか》おうか。 | Shall I use my toes as well? | ¿Uso también los de los pies? | Et si j'utilisais aussi mes orteils ?
+K 負ける | to lose | perder | perdre
+C Wikipedia, "Binary number"
+Y konpyūtā_wa, zero_to ichi_dake_de kazoeru. watashi_ni_wa yubi_ga juppon_mo aru_noni, makeru.
+@numbers_math,time_calendar riddle 2 funny wall | ぐるぐる = guruguru
+わたしたちは まるい 道《みち》を {走《はし》る=run=corremos=courons}。[十二時《じゅうにじ》=twelve o'clock=las doce=midi]に ぴったり 重《かさ》なる。時計《とけい》の はり!
+G We run on a round road. At twelve o'clock we lie exactly on top of each other. The hands of a clock! | Corremos por un camino redondo. A las doce quedamos justo una sobre otra. ¡Las agujas del reloj! | Nous courons sur un chemin rond. À midi, nous sommes juste l'une sur l'autre. Les aiguilles de l'horloge !
+R 長《なが》い ほうが いつも 勝《か》つ。 | The long one always wins. | Siempre gana la larga. | La grande gagne toujours.
+K 道 | a road | un camino | un chemin
+A clock
+Y watashi_tachi_wa marui michi_o hashiru. jūniji_ni pittari kasanaru. tokei_no hari!
+@numbers_math,world fact 4 calm globe,numbers | 人《ひと》の 数《かず》え方《かた》 = hito_no kazoekata
+世界《せかい》で 十《じゅう》ずつ {数《かぞ》える=count=contar=compter} 人《ひと》が 多《おお》いのは、たぶん [両手《りょうて》=both hands=las dos manos=les deux mains]の 指《ゆび》が 十本《じゅっぽん》だからだ。
+G That so many people in the world count in tens is probably because two hands have ten fingers. | Que tanta gente cuente de diez en diez se debe, seguramente, a que las dos manos tienen diez dedos. | Si tant de gens comptent par dix, c'est sans doute parce que les deux mains ont dix doigts.
+R タコなら 八《はち》ずつだ。 | An octopus would use eights. | Un pulpo lo haría de ocho en ocho. | Une pieuvre ferait par huit.
+K 世界 | the world | el mundo | le monde
+C Wikipedia, "Decimal"
+Y sekai_de jū_zutsu kazoeru hito_ga ōi_no_wa, tabun ryōte_no yubi_ga juppon_dakara_da.
+@people_family,technology dialogue 2 funny grandmother,phone | ビデオ 電話《でんわ》 = bideo denwa
+「おばあちゃん、{天井《てんじょう》=the ceiling=el techo=le plafond}しか 見《み》えないよ。」「きれいでしょう。[きのう=yesterday=ayer=hier] そうじしたの。」
+G "Granny, I can only see the ceiling." "Lovely, isn't it? I cleaned it yesterday." | —Abuela, solo veo el techo. —¿A que está bonito? Lo limpié ayer. | — Mamie, je ne vois que le plafond. — Il est beau, hein ? Je l'ai nettoyé hier.
+R 次《つぎ》は 猫《ねこ》が 出《で》た。 | Next the cat appeared. | Luego apareció el gato. | Puis le chat est apparu.
+K そうじする | to clean | limpiar | nettoyer
+Y "obāchan, tenjō_shika mienai_yo." "kirei_deshō. kinō sōji_shita_no."
+@people_family,sports dialogue 3 funny chess,ball | 祖父《そふ》と 将棋《しょうぎ》 = sofu_to shōgi
+「王手《おうて》!」「おじいちゃん、これは {野球《やきゅう》=baseball=béisbol=du base-ball}だよ。」「だから [飛車《ひしゃ》=the rook (in shogi)=la torre (del shogi)=la tour (au shogi)]を 持《も》って 走《はし》った。」
+G "Check!" "Grandpa, this is baseball." "That is why I ran with the rook." | —¡Jaque! —Abuelo, esto es béisbol. —Por eso corrí con la torre. | — Échec ! — Papi, c'est du base-ball. — C'est pour ça que j'ai couru avec la tour.
+R 審判《しんぱん》は 迷《まよ》った。 | The umpire was not sure. | El árbitro dudó. | L'arbitre a hésité.
+K 走る | to run | correr | courir
+!usage 飛車, the "flying chariot", is a piece of shogi, Japanese chess: it moves like a rook. | 飛車, el «carro volador», es una pieza del shogi, el ajedrez japonés: se mueve como la torre. | 飛車, le « char volant », est une pièce du shogi, les échecs japonais : elle se déplace comme la tour.
+Y "ōte!" "ojīchan, kore_wa yakyū_da_yo." "dakara hisha_o motte hashitta."
+@physics,school_science dialogue 2 funny fridge-door | じしゃく = jishaku
+「じしゃくは なぜ {弟《おとうと》=little brother=mi hermanito=petit frère}に つかないの?」「[鉄《てつ》=iron=hierro=en fer]じゃなくて、チョコで できているから。」
+G "Why does the magnet not stick to my little brother?" "Because he is not made of iron but of chocolate." | —¿Por qué el imán no se pega a mi hermanito? —Porque no es de hierro, es de chocolate. | — Pourquoi l'aimant ne colle-t-il pas à mon petit frère ? — Parce qu'il n'est pas en fer, il est en chocolat.
+R 夏《なつ》には とける。 | In summer he melts. | En verano se derrite. | En été, il fond.
+K なぜ | why | por qué | pourquoi
+C Wikipedia, "Magnet"
+A magnet
+Y "jishaku_wa naze otōto_ni tsukanai_no?" "tetsu_janakute, choko_de dekite_iru_kara."
+@physics,sea fact 3 calm anchor | 鉄《てつ》の 船《ふね》 = tetsu_no fune
+鉄《てつ》の 船《ふね》が {うく=floats=flota=flotte}のは、中《なか》に [空気《くうき》=air=aire=de l'air]が たくさん あるからだ。同《おな》じ 重《おも》さの 鉄《てつ》の 玉《たま》は しずむ。
+G A steel ship floats because there is a lot of air in it. A steel ball of the same weight sinks. | Un barco de acero flota porque tiene mucho aire dentro. Una bola de acero del mismo peso se hunde. | Un bateau en acier flotte parce qu'il contient beaucoup d'air. Une boule d'acier du même poids coule.
+R 石《いし》も 船《ふね》に なりたい。 | The stone would like to be a ship too. | La piedra también quisiera ser barco. | La pierre aussi voudrait être un bateau.
+K しずむ | to sink | hundirse | couler
+C Wikipedia, "Buoyancy"
+A ship
+Y tetsu_no fune_ga uku_no_wa, naka_ni kūki_ga takusan aru_kara_da. onaji omosa_no tetsu_no tama_wa shizumu.
+@physics,sports fact 2 funny penguin | スケート = sukēto
+氷《こおり》の 上《うえ》は {摩擦《まさつ》=friction=rozamiento=le frottement}が 少《すく》ない。スケートの 人《ひと》は 喜《よろこ》ぶ。[買《か》い物《もの》=shopping=la compra=les courses]の 人《ひと》は 転《ころ》ぶ。
+G There is little friction on ice. Skaters are glad. Shoppers fall over. | Sobre el hielo hay poco rozamiento. El patinador se alegra. El que va a la compra se cae. | Sur la glace, il y a peu de frottement. Les patineurs sont contents. Ceux qui font leurs courses tombent.
+R 卵《たまご》は 無事《ぶじ》だった。 | The eggs were all right. | Los huevos se salvaron. | Les œufs s'en sont sortis.
+K 転ぶ | to fall over | caerse | tomber
+C Wikipedia, "Ice skating"
+A ice
+Y kōri_no ue_wa masatsu_ga sukunai. sukēto_no hito_wa yorokobu. kaimono_no hito_wa korobu.
+@physics,weather fact 2 calm rainbow | にじの 見《み》つけ方《かた》 = niji_no mitsukekata
+にじを 見《み》たい? {太陽《たいよう》=the sun=el sol=le soleil}は うしろ、[雨《あめ》=the rain=la lluvia=la pluie]は 前《まえ》。
+G You want to see a rainbow? The sun behind you, the rain in front. | ¿Quieres ver un arcoíris? El sol detrás, la lluvia delante. | Tu veux voir un arc-en-ciel ? Le soleil derrière, la pluie devant.
+R かさは よこに おこう。 | Put the umbrella to one side. | Deja el paraguas a un lado. | Pose le parapluie à côté.
+K うしろ | behind | detrás | derrière
+C Wikipedia, "Rainbow"
+A sun
+Y niji_o mitai? taiyō_wa ushiro, ame_wa mae.
+@physics,technology joke 3 funny fridge-door,lamp | 実験《じっけん》 = jikken
+{冷蔵庫《れいぞうこ》=the fridge=la nevera=le frigo}の 明《あ》かりは、閉《し》めると 消《き》えるの? 兄《あに》が 中《なか》に 入《はい》って 調《しら》べた。[プリン=the pudding=el flan=le flan]が 消《き》えた。
+G Does the light in the fridge go out when you close it? My brother got in to check. The pudding went. | ¿Se apaga la luz de la nevera al cerrarla? Mi hermano se metió a comprobarlo. Desapareció el flan. | La lumière du frigo s'éteint-elle quand on le ferme ? Mon frère est entré vérifier. Le flan a disparu.
+R 兄《あに》は 満足《まんぞく》そうだ。 | My brother looks content. | Mi hermano parece satisfecho. | Mon frère a l'air satisfait.
+K 明かり | a light | la luz | la lumière
+Y reizōko_no akari_wa, shimeru_to kieru_no? ani_ga naka_ni haitte shirabeta. purin_ga kieta.
+@physics,travel_places dialogue 3 funny train,globe | 新幹線《しんかんせん》で = shinkansen_de
+「{速《はや》い=fast=rápido=rapide}ね!」「時速《じそく》 二百八十五《にひゃくはちじゅうご》キロだよ。」「でも お弁当《べんとう》は [動《うご》かない=does not move=no se mueve=ne bouge pas]ね。」
+G "It is fast!" "Two hundred and eighty-five kilometres an hour." "But the lunch box does not move." | —¡Qué rápido va! —A doscientos ochenta y cinco kilómetros por hora. —Pero la comida no se mueve. | — C'est rapide ! — Deux cent quatre-vingt-cinq kilomètres à l'heure. — Mais le repas ne bouge pas.
+R 一緒《いっしょ》に 走《はし》って いるから。 | Because it runs along with us. | Porque corre con nosotros. | Parce qu'il file avec nous.
+K 時速 | speed per hour | velocidad por hora | vitesse horaire
+C Wikipedia, "Tokaido Shinkansen"
+Y "hayai_ne!" "jisoku nihyaku_hachijūgo_kiro_da_yo." "demo obentō_wa ugokanai_ne."
+@school_science,weather saying 3 warm snow | 雪《ゆき》の 授業《じゅぎょう》 = yuki_no jugyō
+雪《ゆき》が ふると、{窓《まど》=the window=la ventana=la fenêtre}が いちばんの 先生《せんせい》に なる。[全員《ぜんいん》=everybody=todos=tout le monde] そっちを 見《み》ている。
+G When it snows, the window becomes the best teacher. Everybody is looking that way. | Cuando nieva, la ventana se vuelve la mejor maestra. Todos miran hacia allí. | Quand il neige, la fenêtre devient le meilleur professeur. Tout le monde regarde par là.
+R 校長《こうちょう》も 見《み》ていた。 | The headmaster was watching too. | El director también miraba. | Le directeur regardait aussi.
+K 見る | to look | mirar | regarder
+A window
+Y yuki_ga furu_to, mado_ga ichiban_no sensei_ni naru. zen'in sotchi_o mite_iru.
+@sea,sports haiku 5 poetic swimmer,wave | 夏《なつ》の 終《お》わり = natsu_no owari
+泳《およ》ぎ終《お》え / {海《うみ》=the sea=el mar=la mer}は 静《しず》かに / [戸《と》=a door=la puerta=la porte]を 閉《し》める
+G The swim is over, / the sea closes its door / very quietly | Acabado el baño, / el mar cierra su puerta / muy en silencio | La baignade finie, / la mer ferme sa porte / tout doucement
+R タオルが 待《ま》っていた。 | The towel was waiting. | La toalla esperaba. | La serviette attendait.
+K 閉める | to close | cerrar | fermer
+Y oyogi_oe / umi_wa shizuka_ni / to_o shimeru
+@sea,time_calendar diary 2 warm castle,bucket | お城《しろ》 = oshiro
+朝《あさ》、{砂《すな》=sand=arena=sable}の お城《しろ》を 作《つく》った。昼《ひる》、海《うみ》が 見《み》に 来《き》た。[夕方《ゆうがた》=evening=por la tarde=le soir]、お城《しろ》は 海《うみ》の ものに なった。
+G In the morning I built a sand castle. At noon the sea came to look. By evening the castle belonged to the sea. | Por la mañana hice un castillo de arena. A mediodía vino a verlo el mar. Por la tarde el castillo era del mar. | Le matin, j'ai fait un château de sable. À midi, la mer est venue le voir. Le soir, le château était à la mer.
+R 明日《あした》は 二階建《にかいだ》てに する。 | Tomorrow I will build one with two floors. | Mañana lo haré de dos pisos. | Demain, j'en ferai un à deux étages.
+K 海 | the sea | el mar | la mer
+Y asa, suna_no oshiro_o tsukutta. hiru, umi_ga mi_ni kita. yūgata, oshiro_wa umi_no mono_ni natta.
+@sea,travel_places list 1 warm suitcase,beach | なつやすみ = natsuyasumi
+ぼうし、{みずぎ=a swimsuit=el bañador=un maillot de bain}、すいか。[おとうと=little brother=mi hermanito=petit frère]も わすれない!
+G A hat, a swimsuit, a watermelon. And do not forget my little brother! | El sombrero, el bañador, una sandía. ¡Y no olvidar a mi hermanito! | Un chapeau, un maillot de bain, une pastèque. Et ne pas oublier mon petit frère !
+R くるまは いっぱい。 | The car is full. | El coche está lleno. | La voiture est pleine.
+K すいか | a watermelon | una sandía | une pastèque
+Y bōshi, mizugi, suika. otōto_mo wasurenai!
+@sea,work saying 4 calm ship,night | 灯台《とうだい》の 仕事《しごと》 = tōdai_no shigoto
+灯台《とうだい》は どこへも {行《い》かない=does not go=no va=ne va}。毎晩《まいばん》 同《おな》じ 所《ところ》で、「[ここ=here=aquí=ici]だよ」と 言《い》うだけで、船《ふね》を 助《たす》けている。
+G A lighthouse goes nowhere. Every night, in the same place, it only says "here I am", and helps the ships. | El faro no va a ninguna parte. Cada noche, en el mismo sitio, solo dice «aquí estoy», y ayuda a los barcos. | Le phare ne va nulle part. Chaque nuit, au même endroit, il dit seulement « je suis ici », et il aide les bateaux.
+R 休《やす》みの 日《ひ》は ない。 | It has no days off. | No tiene días libres. | Il n'a pas de jour de congé.
+K 灯台 | a lighthouse | un faro | un phare
+Y tōdai_wa doko_e_mo ikanai. maiban onaji tokoro_de, "koko_da_yo" to iu_dake_de, fune_o tasukete_iru.
+@sports,time_calendar joke 3 funny trophy,calendar | 新年《しんねん》の 決意《けつい》 = shin'nen_no ketsui
+一月《いちがつ》、ジムは {満員《まんいん》=full=lleno=plein}だった。二月《にがつ》、少《すこ》し すいた。三月《さんがつ》、[鏡《かがみ》=the mirror=el espejo=le miroir]と 二人《ふたり》きりだ。
+G In January the gym was full. In February there was some room. In March I am alone with the mirror. | En enero el gimnasio estaba lleno. En febrero, algo menos. En marzo estoy a solas con el espejo. | En janvier, la salle de sport était pleine. En février, un peu moins. En mars, je suis seul avec le miroir.
+R 鏡《かがみ》も やめたそうだ。 | They say the mirror is quitting too. | Dicen que el espejo también lo deja. | Il paraît que le miroir arrête aussi.
+K 一月 | January | enero | janvier
+Y ichigatsu, jimu_wa man'in_datta. nigatsu, sukoshi suita. sangatsu, kagami_to futarikiri_da.
+@sports,world fact 3 calm running-shoe,finish-line | 長《なが》い 道《みち》 = nagai michi
+{マラソン=the marathon=el maratón=le marathon}の 名前《なまえ》は、[ギリシャ=Greece=Grecia=Grèce]の 町《まち》から 来《き》た。走《はし》るのは 四十二《よんじゅうに》キロと 少《すこ》し。
+G The marathon is named after a town in Greece. You run a little over forty-two kilometres. | El maratón debe su nombre a una ciudad de Grecia. Se corren cuarenta y dos kilómetros y pico. | Le marathon tire son nom d'une ville de Grèce. On court un peu plus de quarante-deux kilomètres.
+R 私《わたし》は 応援《おうえん》の 係《かかり》だ。 | I am in charge of cheering. | Yo me encargo de animar. | Moi, je suis chargé d'encourager.
+K 町 | a town | una ciudad | une ville
+C Wikipedia, "Marathon"
+Y marason_no namae_wa, girisha_no machi_kara kita. hashiru_no_wa yonjūni_kiro_to sukoshi.
+@technology,work saying 4 funny clock | 印刷《いんさつ》の 法則《ほうそく》 = insatsu_no hōsoku
+プリンターは 人《ひと》の {あせり=hurry, panic=las prisas=l'affolement}が わかる。こわれるのは、いつも 会議《かいぎ》の [十分《じゅっぷん》=ten minutes=diez minutos=dix minutes] 前《まえ》だ。
+G The printer senses when people are in a hurry. It always breaks down ten minutes before the meeting. | La impresora nota las prisas de la gente. Siempre se estropea diez minutos antes de la reunión. | L'imprimante sent quand les gens sont pressés. Elle tombe toujours en panne dix minutes avant la réunion.
+R やさしく 話《はな》しかけよう。 | Speak to it kindly. | Háblale con cariño. | Parle-lui gentiment.
+K こわれる | to break down | estropearse | tomber en panne
+A printer
+Y purintā_wa hito_no aseri_ga wakaru. kowareru_no_wa, itsumo kaigi_no juppun mae_da.
+@technology,world fact 3 calm laptop,globe | バグの 始《はじ》まり = bagu_no hajimari
+エラーを {虫《むし》=an insect=un insecto=un insecte}と 呼《よ》ぶのは 古《ふる》い 習慣《しゅうかん》だ。エジソンも 一八七八年《せんはっぴゃくななじゅうはちねん》に [手紙《てがみ》=a letter=una carta=une lettre]で 使《つか》っている。
+G Calling a fault a bug is an old habit. Edison used the word in a letter in 1878. | Llamar «bicho» a un fallo es una vieja costumbre. Edison usó la palabra en una carta de 1878. | Appeler une panne « insecte » est une vieille habitude. Edison a employé le mot dans une lettre de 1878.
+R 本当《ほんとう》の 犯人《はんにん》は 人間《にんげん》だ。 | The real culprit is human. | El verdadero culpable es humano. | Le vrai coupable est humain.
+K 習慣 | a habit | una costumbre | une habitude
+C Wikipedia, "Software bug"
+Y erā_o mushi_to yobu_no_wa furui shūkan_da. ejison_mo senhappyaku_nanajūhachinen_ni tegami_de tsukatte_iru.
+@technology,travel_places saying 3 funny map | カーナビ = kānabi
+カーナビは {全部《ぜんぶ》=all=todos=toutes}の 道《みち》を 知《し》っている。ただし、おじさんの 家《いえ》だけは「二頭目《にとうめ》の [牛《うし》=cow=vaca=vache]を 右《みぎ》」だ。
+G The sat nav knows all the roads. Only for my uncle's house it is "right at the second cow". | El navegador conoce todos los caminos. Pero a casa de mi tío es «a la derecha en la segunda vaca». | Le GPS connaît toutes les routes. Sauf pour la maison de mon oncle : « à droite à la deuxième vache ».
+R 今日《きょう》は 牛《うし》が 留守《るす》だ。 | The cow is out today. | Hoy la vaca no está. | Aujourd'hui, la vache est absente.
+K 道 | a road | un camino | une route
+A cow
+Y kānabi_wa zenbu_no michi_o shitte_iru. tadashi, ojisan_no ie_dake_wa "nitōme_no ushi_o migi" da.
+@time_calendar,work reminder 2 funny calendar,tie | 月曜日《げつようび》 = getsuyōbi
+{会議《かいぎ》=the meeting=la reunión=la réunion}は 九時《くじ》。ネクタイを する。[コーヒー=the coffee=el café=le café]を 先《さき》に 飲《の》む。人《ひと》と 話《はな》すのは その 後《あと》。
+G The meeting is at nine. Put on a tie. Drink the coffee first. Talk to people after that. | La reunión es a las nueve. Ponerme corbata. Primero, el café. Hablar con la gente, después. | La réunion est à neuf heures. Mettre une cravate. Boire le café d'abord. Parler aux gens, après.
+R 二杯目《にはいめ》も 用意《ようい》する。 | Have a second cup ready. | Preparar también la segunda taza. | Prévoir une deuxième tasse.
+K 先に | first | primero | d'abord
+Y kaigi_wa kuji. nekutai_o suru. kōhī_o saki_ni nomu. hito_to hanasu_no_wa sono ato.
+@weather,work haiku 5 poetic sunrise | 夜明《よあ》け前《まえ》 = yoake_mae
+[魚屋《さかなや》=the fishmonger=el pescadero=le poissonnier]の / 氷《こおり》に 残《のこ》る / {冬《ふゆ》=winter=invierno=hiver}の 月《つき》
+G The winter moon / lingers on the ice / of the fishmonger | La luna de invierno / se queda en el hielo / del pescadero | La lune d'hiver / s'attarde sur la glace / du poissonnier
+R 日《ひ》の出《で》まで あと 一時間《いちじかん》。 | One more hour until sunrise. | Falta una hora para el amanecer. | Encore une heure avant le lever du soleil.
+K 氷 | ice | el hielo | la glace
+A fish
+Y sakanaya_no / kōri_ni nokoru / fuyu_no tsuki
+@weather,world fact 4 calm wind | 海《うみ》の 風《かぜ》 = umi_no kaze
+晴《は》れた 日《ひ》の [昼《ひる》=by day=de día=le jour]、風《かぜ》は 海《うみ》から 陸《りく》へ ふく。夜《よる》は {反対《はんたい》=the other way=al revés=l'inverse}だ。風《かぜ》も 家《いえ》に 帰《かえ》る。
+G On a fine day the wind blows from sea to land. At night it is the other way. The wind goes home too. | En un día despejado, el viento sopla del mar a la tierra. De noche es al revés. El viento también vuelve a casa. | Par beau temps, le vent souffle de la mer vers la terre. La nuit, c'est l'inverse. Le vent aussi rentre chez lui.
+R 漁師《りょうし》は 昔《むかし》から 知《し》っている。 | Fishermen have always known. | Los pescadores lo saben desde siempre. | Les pêcheurs le savent depuis toujours.
+K 陸 | land | la tierra | la terre
+C Wikipedia, "Sea breeze"
+A wave
+Y hareta hi_no hiru, kaze_wa umi_kara riku_e fuku. yoru_wa hantai_da. kaze_mo ie_ni kaeru.
+@work,world dialogue 1 warm globe | パンやさん = pan'ya_san
+「おはよう!」「ボンジュール!」パンやの {あさ=morning=la mañana=le matin}は、せかいで [おなじ=the same=el mismo=le même] におい。
+G "Good morning!" "Bonjour!" A bakery's morning smells the same all over the world. | —¡Buenos días! —¡Bonjour! La mañana de una panadería huele igual en todo el mundo. | — Ohayō ! — Bonjour ! Le matin d'une boulangerie a la même odeur partout dans le monde.
+R やきたてを ふたつ ください。 | Two fresh from the oven, please. | Dos recién hechos, por favor. | Deux, tout chauds, s'il vous plaît.
+K におい | a smell | el olor | l'odeur
+A bread
+Y "ohayō!" "bonjūru!" pan'ya_no asa_wa, sekai_de onaji nioi.
+@work,people_family dialogue 2 funny fish | しょうらいの ゆめ = shōrai_no yume
+「大《おお》きく なったら、{何《なに》=what=qué=quoi}に なりたい?」「おじいちゃん! まいにち [いそがしい=busy=ocupado=occupé]から。」
+G "What do you want to be when you grow up?" "Grandpa! He is busy every day." | —¿Qué quieres ser de mayor? —¡El abuelo! Está ocupado todos los días. | — Que veux-tu être plus tard ? — Papi ! Il est occupé tous les jours.
+R 火曜日《かようび》は つりの 日《ひ》。 | Tuesday is fishing day. | El martes es día de pesca. | Le mardi, c'est jour de pêche.
+K まいにち | every day | cada día | tous les jours
+A grandfather
+Y "ōkiku nattara, nani_ni naritai?" "ojīchan! mainichi isogashii_kara."
+@travel_places,food dialogue 1 funny map,ice-cream | まいご = maigo
+「ママ、みちに {まよった=got lost=nos perdimos=perdus}の?」「ううん。[アイス=ice cream=un helado=une glace]やさんを さがしているの。」
+G "Mummy, are we lost?" "No, no. We are looking for the ice cream shop." | —Mamá, ¿nos hemos perdido? —No, no. Buscamos la heladería. | — Maman, on est perdus ? — Mais non. On cherche le marchand de glaces.
+R もう さんかいめ。 | For the third time. | Ya es la tercera vez. | C'est la troisième fois.
+K さがす | to look for | buscar | chercher
+Y "mama, michi_ni mayotta_no?" "uun. aisuya_san_o sagashite_iru_no."

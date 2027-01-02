@@ -45,6 +45,9 @@ walk("assets/content", ".json")
 -- The Scribbles sentences, also before the build step has packed them.
 walk("docs/research/scribbles/content", ".jsonl")
 walk("lib", ".dart")
+-- Syllables only the made-up spelling mistakes have (misspell_test.dart names
+-- those that lack).
+for _, cp in utf8.codes("넴벳봣셧졋첵퇘펭헸") do add(cp) end
 
 local list = {}
 for cp in pairs(seen) do list[#list + 1] = cp end

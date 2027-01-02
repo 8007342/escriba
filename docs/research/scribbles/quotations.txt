@@ -1,0 +1,29 @@
+# Lines in the sentences that have a known author, with the dates that make them
+# free to use (looked up in January 2027; pages of the English Wikipedia unless
+# another is named). Everything else is our own, or a proverb without an author.
+#
+# A work is out of copyright where the author has been dead for 70 years or more,
+# and in the United States when it was published before 1932.
+#
+# Form: sentence | author, work, first published | died | where looked up
+
+he.art_books.7 | Hayim Nahman Bialik, "El ha-Tzipor", his first published poem, in the booklet Pardes, Odessa, 1892 (written 1891) | 1934 | "Hayim Nahman Bialik"; the wording compared with the Hebrew Wikipedia's page on the poem
+ar.school_science.9 | Ahmed Shawqi, the poem on the teacher | 1932 | "Ahmed Shawqi"
+ar.school_science.10, ar.art_books.8, ar.weather.6, ar.sea.9 | al-Mutanabbi | 965 | "Al-Mutanabbi"
+ar.physics.8 | Archimedes, handed down by others | 212 BC | "Lever"
+he.feelings.9 | Song of Songs 8:7 | antiquity |
+he.physics.6 | said to be Galileo's; first in print in 1757 (Baretti) | 1642 | "And yet it moves"
+fr.chemistry.15 | after Antoine Lavoisier, Traité élémentaire de chimie, 1789; the sentence says "résume-t-on" because the words are not his | 1794 | "Antoine Lavoisier", in English and French
+fr.actions.5 | Jean de La Fontaine, Fables VI.10 | 1695 | "Jean de La Fontaine", "The Tortoise and the Hare"
+fr.school_science.11 | after Montaigne, Essais I.26; a saying now, not his exact words | 1592 | "Michel de Montaigne"
+en.art_books.8 | Edward Bulwer-Lytton, Richelieu, 1839 (first half; the rest is ours) | 1873 | "The pen is mightier than the sword"
+en.animals.10 | Robert Hobart Davis, "The Woodchuck Song", 1902 | 1942, from memory | "How much wood would a woodchuck chuck"
+en.cooking.10 | Carolyn Wells, The Jingle Book, 1899 | 1942 | "Betty Botter", "Carolyn Wells"
+en.sea.4 | tongue twister in common use around 1900; no author settled | | not found on a page that could be opened
+
+# Free allusions in our own words, no quotation:
+es.travel_places.15 (Antonio Machado, died 1939), ko.physics.7 (a letter of Einstein's)
+
+# Taken out in January 2027 because a living or recent author was likely:
+# ar.feelings.9 (the rocking chair, often credited to Erma Bombeck), ko.world.10
+# (the title of a book of 1989), en.animals.13 (the second mouse gets the cheese).

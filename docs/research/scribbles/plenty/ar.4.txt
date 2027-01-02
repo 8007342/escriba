@@ -1,0 +1,379 @@
+# Arabic, fourth part.
+@chemistry,home sign 1 funny soap,sign
+لا [تشرب=drink=bebas=bois] هذا! هو {صابون=soap=jabón=savon}، وليس <عصيرا=juice=zumo=du jus>
+G Do not drink this! It is soap, not juice | ¡No bebas esto! Es jabón, no es zumo | Ne bois pas ça ! C'est du savon, pas du jus
+R اغسل الصحون به | Wash the plates with it | Lava los platos con él | Lave la vaisselle avec
+Y lā tashrab hādhā! huwa ṣābūn, wa-laysa ʿaṣīran
+@chemistry,cooking riddle 2 funny flour,cake | مختبر لذيذ = mukhtabarun ladhīdh
+في <مختبري=my laboratory=mi laboratorio=mon laboratoire> فرن، ومسحوقي [طحين=flour=harina=farine]. إذا نجحت التجربة {أكلناها=we eat it=nos la comemos=on la mange}
+G In my laboratory there is an oven, and my powder is flour. If the experiment works, we eat it | En mi laboratorio hay un horno, y mi polvo es harina. Si el experimento sale bien, nos lo comemos | Dans mon laboratoire, il y a un four, et ma poudre est de la farine. Si l'expérience réussit, on la mange
+R اليوم نخبز كعكة | Today we bake a cake | Hoy hacemos un pastel | Aujourd'hui, on fait un gâteau
+K فرن | an oven | un horno | un four
+Y fī mukhtabarī furn, wa-masḥūqī ṭaḥīn. idhā najaḥati t-tajribatu akalnāhā
+@chemistry,school_science dialogue 1 funny smoke,window
+ما هذه {الرائحة=the smell=el olor=l'odeur}؟ العلم! إذن [افتح=open=abre=ouvre] <النافذة=the window=la ventana=la fenêtre>!
+G What is this smell? Science! Then open the window! | ¿Qué es ese olor? ¡Ciencia! ¡Entonces abre la ventana! | C'est quoi, cette odeur ? La science ! Alors ouvre la fenêtre !
+R المعلمة تسعل | The teacher is coughing | La maestra tose | La maîtresse tousse
+K العلم | science | la ciencia | la science
+Y mā hādhihi r-rāʾiḥa? al-ʿilm! idhani ftaḥi n-nāfidha!
+@chemistry,sea riddle 2 calm cup,sun
+ضع كوبا من ماء [البحر=the sea=el mar=la mer] في الشمس. غدا يذهب <الماء=the water=el agua=l'eau> وأبقى أنا: {الملح=the salt=la sal=le sel}!
+G Put a cup of sea water in the sun. Tomorrow the water goes and I stay: the salt! | Pon un vaso de agua de mar al sol. Mañana el agua se va y yo me quedo: ¡la sal! | Mets un verre d'eau de mer au soleil. Demain l'eau s'en va et moi je reste : le sel !
+R البطاطا لا شيء من دوني | Potatoes are nothing without me | Las patatas no son nada sin mí | Les pommes de terre ne sont rien sans moi
+K كوبا | a cup | un vaso | un verre
+A salt
+Y ḍaʿ kūban min māʾi l-baḥri fī sh-shams. ghadan yadhhabu l-māʾu wa-abqā anā: al-milḥ!
+@chemistry,people_family saying 3 funny oil,family
+خالي وعمي مثل الماء [والزيت=and the oil=y el aceite=et l'huile]. لذلك تجلس {جدتي=my grandmother=mi abuela=ma grand-mère} بينهما، فهي <الصابون=the soap=el jabón=le savon>
+G My uncle on the one side and my uncle on the other are like water and oil. So my grandmother sits between them, for she is the soap | Mis dos tíos son como el agua y el aceite. Por eso mi abuela se sienta entre ellos: ella es el jabón | Mes deux oncles sont comme l'eau et l'huile. Alors ma grand-mère s'assoit entre eux : c'est elle le savon
+R ينجح هذا دائما | This always works | Siempre funciona | Ça marche toujours
+K بينهما | between them | entre ellos | entre eux
+Y khālī wa-ʿammī mithlu l-māʾi wa-z-zayt. li-dhālika tajlisu jaddatī baynahumā, fa-hiya ṣ-ṣābūn
+@chemistry,colors_shapes fact 4 excited paint,scarf
+أراد [طالب=a student=un estudiante=un étudiant] شاب أن يصنع دواء في مختبره سنة 1856، فحصل بالخطأ على {صبغة=a dye=un tinte=une teinture} <بنفسجية=purple=morado=violette> صارت مشهورة
+G A young student wanted to make a medicine in his laboratory in 1856, and by mistake he got a purple dye that became famous | Un joven estudiante quiso hacer una medicina en su laboratorio en 1856, y por error obtuvo un tinte morado que se hizo famoso | Un jeune étudiant voulait fabriquer un médicament dans son laboratoire en 1856, et il obtint par erreur une teinture violette devenue célèbre
+R كان عمره ثماني عشرة سنة | He was eighteen years old | Tenía dieciocho años | Il avait dix-huit ans
+K دواء | a medicine | una medicina | un médicament
+K بالخطأ | by mistake | por error | par erreur
+C Wikipedia, "Mauveine"; Wikipedia, "William Henry Perkin"
+Y arāda ṭālibun shābbun an yaṣnaʿa dawāʾan fī mukhtabarihi sanata 1856, fa-ḥaṣala bi-l-khaṭaʾi ʿalā ṣibghatin banafsajiyyatin ṣārat mashhūra
+@chemistry,food fact 3 funny chilli,milk
+الفلفل الحار لا يحرق حقا، بل يخدع {لسانك=your tongue=tu lengua=ta langue}. الماء لا [يساعد=helps=ayuda=aide] كثيرا، أما <الحليب=milk=la leche=le lait> فنعم
+G Hot pepper does not really burn, it tricks your tongue. Water does not help much, but milk does | El chile no quema de verdad: engaña a tu lengua. El agua no ayuda mucho; la leche, sí | Le piment ne brûle pas vraiment, il trompe ta langue. L'eau n'aide pas beaucoup, mais le lait, si
+R ذقت نقطة واحدة فقط | I tasted only one drop | Solo probé una gota | Je n'en ai goûté qu'une goutte
+K يخدع | tricks | engaña | trompe
+C Wikipedia, "Capsaicin"
+Y al-fulfulu l-ḥārru lā yaḥriqu ḥaqqan, bal yakhdaʿu lisānak. al-māʾu lā yusāʿidu kathīran, ammā l-ḥalību fa-naʿam
+@chemistry,money_shopping pun 3 funny gold-bar,clock | عند الصائغ = ʿinda ṣ-ṣāʾigh
+سألت الصائغ: ماذا في [الخزانة=the cupboard, the safe=la caja fuerte=le coffre]؟ قال: {ذهب=gold; it went=oro; se fue=de l'or ; il est parti}! ضحكنا معا، ثم فتحها <فوجدها=and found it=y la encontró=et l'a trouvé> فارغة
+G I asked the goldsmith: what is in the safe? He said: gold! We laughed together, then he opened it and found it empty | Le pregunté al joyero: ¿qué hay en la caja fuerte? Dijo: ¡oro! Nos reímos juntos, luego la abrió y la encontró vacía | J'ai demandé au bijoutier : qu'y a-t-il dans le coffre ? Il a dit : de l'or ! Nous avons ri ensemble, puis il l'a ouvert et l'a trouvé vide
+R كان المفتاح مع زوجته | His wife had the key | La llave la tenía su mujer | Sa femme avait la clé
+K فارغة | empty | vacía | vide
+N
+!pun ذهب is gold, and it is also "he went, it is gone". Without vowel signs both are written the same. | ذهب es oro, y también «se fue». Sin las vocales, las dos palabras se escriben igual. | ذهب, c'est l'or, et aussi « il est parti ». Sans les voyelles, les deux s'écrivent pareil.
+~ ذهب [dhahab] | gold | oro | or
+~ ذهب [dhahaba] | he went | se fue | il est parti
+Y saʾaltu ṣ-ṣāʾigh: mādhā fī l-khizāna? qāl: dhahab! ḍaḥiknā maʿan, thumma fataḥahā fa-wajadahā fārigha
+@chemistry,nature haiku 5 poetic ice,window
+ليلة من الصقيع، / وصارت {البركة=the pond, the puddle=el charco=la flaque} الصغيرة / [نافذة=a window=una ventana=une fenêtre] في <الأرض=the ground=el suelo=le sol>
+G A night of frost, / and the small puddle became / a window in the ground | Una noche de helada, / y el pequeño charco se volvió / una ventana en el suelo | Une nuit de gel, / et la petite flaque est devenue / une fenêtre dans le sol
+R لا تمش فوقها | Do not walk on it | No la pises | Ne marche pas dessus
+K الصقيع | the frost | la helada | le gel
+Y laylatun mina ṣ-ṣaqīʿ, / wa-ṣārati l-birkatu ṣ-ṣaghīra / nāfidhatan fī l-arḍ
+@work,food riddle 2 warm baker,moon
+أصحو في [الثالثة=three, the third=las tres=trois heures] ليلا، ويداي بيضاوان، وأصنع {الخبز=the bread=el pan=le pain} لكل <الحي=the neighbourhood=el barrio=le quartier>. من أنا؟
+G I wake at three at night, my hands are white, and I make the bread for the whole neighbourhood. Who am I? | Me despierto a las tres de la noche, mis manos son blancas y hago el pan para todo el barrio. ¿Quién soy? | Je me lève à trois heures de la nuit, mes mains sont blanches et je fais le pain pour tout le quartier. Qui suis-je ?
+R أنام بعد الظهر | I sleep in the afternoon | Duermo por la tarde | Je dors l'après-midi
+K أصحو | I wake up | me despierto | je me réveille
+Y aṣḥū fī th-thālithati laylan, wa-yadāya bayḍāwān, wa-aṣnaʿu l-khubza li-kulli l-ḥayy. man anā?
+@work,animals diary 1 funny cat,laptop
+أعمل في البيت. {مديري=my boss=mi jefe=mon chef} قط [كسول=lazy=perezoso=paresseux]، ينام على <الحاسوب=the computer=el ordenador=l'ordinateur>
+G I work at home. My boss is a lazy cat, he sleeps on the computer | Trabajo en casa. Mi jefe es un gato perezoso que duerme sobre el ordenador | Je travaille à la maison. Mon chef est un chat paresseux qui dort sur l'ordinateur
+R هو لا يقرأ التقارير | He does not read the reports | No lee los informes | Il ne lit pas les rapports
+K أعمل | I work | trabajo | je travaille
+Y aʿmalu fī l-bayt. mudīrī qiṭṭun kasūl, yanāmu ʿalā l-ḥāsūb
+@work,people_family dialogue 2 funny grandpa,fish
+ماذا تريد أن تكون حين {تكبر=you grow up=seas mayor=tu seras grand}؟ [متقاعدا=retired=jubilado=à la retraite] مثل جدي، فهو مشغول <طوال=all=todo=toute> اليوم!
+G What do you want to be when you grow up? Retired like my grandfather, he is busy all day! | ¿Qué quieres ser de mayor? Jubilado como mi abuelo, ¡que está ocupado todo el día! | Que veux-tu être quand tu seras grand ? À la retraite comme mon grand-père, il est occupé toute la journée !
+R يصطاد السمك كل اثنين | He goes fishing every Monday | Va a pescar los lunes | Il va pêcher tous les lundis
+K مشغول | busy | ocupado | occupé
+Y mādhā turīdu an takūna ḥīna takbar? mutaqāʿidan mithla jaddī, fa-huwa mashghūlun ṭawāla l-yawm!
+@work,business email 3 funny beach,laptop | رد آلي = raddun ālī
+أنا خارج {المكتب=the office=la oficina=le bureau} حتى الأحد. للأمور المهمة اتصلوا بالسيدة [سلمى=Salma=Salma=Salma]، وللأمور المضحكة اتصلوا <بي=me=a mí=moi>
+G I am out of the office until Sunday. For important matters call Mrs Salma, and for funny matters call me | Estoy fuera de la oficina hasta el domingo. Para lo importante llamen a la señora Salma, y para lo divertido llámenme a mí | Je suis absent du bureau jusqu'à dimanche. Pour les choses importantes, appelez Mme Salma, et pour les choses drôles, appelez-moi
+R البحر هادئ اليوم | The sea is calm today | El mar está en calma hoy | La mer est calme aujourd'hui
+K المهمة | important | importantes | importantes
+Y anā khārija l-maktabi ḥattā l-aḥad. li-l-umūri l-muhimmati ttaṣilū bi-s-sayyidati salmā, wa-li-l-umūri l-muḍḥikati ttaṣilū bī
+@work,home proverb 4 funny hammer,nail
+النجار الماهر لا يلوم {أدواته=his tools=sus herramientas=ses outils}. يلوم [الخشب=the wood=la madera=le bois] والضوء وأخا <زوجته=his wife=su mujer=sa femme>
+G A skilled carpenter does not blame his tools. He blames the wood, the light and his wife's brother | El carpintero hábil no culpa a sus herramientas. Culpa a la madera, a la luz y a su cuñado | Un bon menuisier n'accuse pas ses outils. Il accuse le bois, la lumière et son beau-frère
+R الطاولة تهتز قليلا | The table wobbles a little | La mesa cojea un poco | La table bouge un peu
+K النجار | the carpenter | el carpintero | le menuisier
+Y an-najjāru l-māhiru lā yalūmu adawātih. yalūmu l-khashaba wa-ḍ-ḍawʾa wa-akhā zawjatih
+@work,body_health pun 3 funny tooth,clock | سن = sinn
+كم {سنك=your age; your tooth=tu edad; tu diente=ton âge ; ta dent}؟ سألني الطبيب. فتحت فمي وقلت: [اثنان=two=dos=deux] وثلاثون، كلها <هنا=here=aquí=ici>
+G How old are you? the doctor asked me. I opened my mouth and said: thirty-two, all of them here | ¿Cuántos años tiene?, me preguntó el médico. Abrí la boca y dije: treinta y dos, todos aquí | Quel âge avez-vous ? m'a demandé le médecin. J'ai ouvert la bouche et dit : trente-deux, toutes là
+R ضحك ثم كتب شيئا | He laughed, then wrote something | Se rio y luego escribió algo | Il a ri, puis il a écrit quelque chose
+K الطبيب | the doctor | el médico | le médecin
+N
+!pun سن means age, and also a tooth. The doctor asked for the age, he counted his teeth. | سن significa edad, y también diente. El médico preguntó la edad, y él contó sus dientes. | سن veut dire âge, et aussi dent. Le médecin demandait l'âge, il a compté ses dents.
+~ سن [sinn] | age; tooth | edad; diente | âge ; dent
+Y kam sinnuk? saʾalanī ṭ-ṭabīb. fataḥtu famī wa-qult: ithnāni wa-thalāthūn, kulluhā hunā
+@work,feelings haiku 5 poetic broom,lamp
+الدرج يلمع. / آخر {مصباح=lamp=lámpara=lampe} في المكتب يطن. / [تصبحين=you wake, be=que pases=passe] على <خير=good=bien=bien>
+G The stairs shine. / The last lamp in the office hums. / Good night | Brilla la escalera. / Zumba la última lámpara de la oficina. / Buenas noches | L'escalier brille. / La dernière lampe du bureau ronronne. / Bonne nuit
+R هي تحمل المفاتيح | She carries the keys | Ella lleva las llaves | C'est elle qui a les clés
+K يلمع | shines | brilla | brille
+!usage تصبحين على خير means good night: "may you wake to something good". This is said to a woman; to a man it is تصبح على خير. | تصبحين على خير es «buenas noches»: «que amanezcas con bien». Así se dice a una mujer; a un hombre, تصبح على خير. | تصبحين على خير veut dire bonne nuit : « que tu te réveilles avec du bien ». On le dit à une femme ; à un homme, تصبح على خير.
+Y ad-daraju yalmaʿ. / ākhiru miṣbāḥin fī l-maktabi yaṭinn. / tuṣbiḥīna ʿalā khayr
+@work,travel_places sign 2 funny taxi,sign | في سيارة الأجرة = fī sayyārati l-ujra
+<السائق=the driver=el conductor=le chauffeur> لا يعرف {السياسة=politics=la política=la politique}، لكنه يعرف كل [طريق=road=camino=route] قصير
+G The driver knows nothing of politics, but he knows every short road | El conductor no sabe de política, pero conoce todos los atajos | Le chauffeur ne connaît rien à la politique, mais il connaît tous les raccourcis
+R ضع الحزام من فضلك | Fasten your belt, please | Póngase el cinturón, por favor | Mettez votre ceinture, s'il vous plaît
+K قصير | short | corto | court
+Y as-sāʾiqu lā yaʿrifu s-siyāsa, lākinnahu yaʿrifu kulla ṭarīqin qaṣīr
+@gardening,people_family diary 1 warm flowers,watering-can
+جدتي {تسقي=waters=riega=arrose} الزهور وتغني لها. وأنا [أقول=I say=digo=je dis] لها <صباح=morning=mañana=matin> الخير
+G My grandmother waters the flowers and sings to them. And I say good morning to them | Mi abuela riega las flores y les canta. Y yo les digo buenos días | Ma grand-mère arrose les fleurs et leur chante. Et moi, je leur dis bonjour
+R الماء بارد وصاف | The water is cold and clear | El agua está fría y clara | L'eau est froide et claire
+K الزهور | the flowers | las flores | les fleurs
+Y jaddatī tasqī z-zuhūra wa-tughannī lahā. wa-anā aqūlu lahā ṣabāḥa l-khayr
+@gardening,food riddle 2 funny rabbit,soil
+أنام في الأرض وشعري [الأخضر=green=verde=verts] فوقها. أنا برتقالية، <والأرنب=and the rabbit=y el conejo=et le lapin> يحبني. أنا {الجزرة=the carrot=la zanahoria=la carotte}
+G I sleep in the ground with my green hair above it. I am orange, and the rabbit loves me. I am the carrot | Duermo en la tierra con mi pelo verde fuera. Soy naranja, y el conejo me adora. Soy la zanahoria | Je dors dans la terre, mes cheveux verts dehors. Je suis orange, et le lapin m'adore. Je suis la carotte
+R اسحبني بلطف | Pull me out gently | Sácame con cuidado | Tire-moi doucement
+K شعري | my hair | mi pelo | mes cheveux
+A carrot
+Y anāmu fī l-arḍi wa-shaʿrī l-akhḍaru fawqahā. anā burtuqāliyya, wa-l-arnabu yuḥibbunī. anā l-jazara
+@gardening,weather dialogue 2 funny rain,watering-can
+لماذا تسقي [الحديقة=the garden=el jardín=le jardin] والمطر ينزل؟ لأن {اليوم=today=hoy=aujourd'hui} ثلاثاء، وأنا <أسقي=I water=riego=j'arrose> يوم الثلاثاء
+G Why do you water the garden while the rain is falling? Because today is Tuesday, and I water on Tuesdays | ¿Por qué riegas el jardín si está lloviendo? Porque hoy es martes, y los martes riego | Pourquoi arroses-tu le jardin quand il pleut ? Parce qu'aujourd'hui c'est mardi, et j'arrose le mardi
+R جدي رجل منظم جدا | My grandfather is a very orderly man | Mi abuelo es un hombre muy ordenado | Mon grand-père est un homme très organisé
+K ينزل | falls | cae | tombe
+Y limādhā tasqī l-ḥadīqata wa-l-maṭaru yanzil? li-anna l-yawma thulāthāʾ, wa-anā asqī yawma th-thulāthāʾ
+@gardening,work joke 3 funny pot-plant,watering-can
+سقينا {نبتة=a plant=la planta=la plante} المكتب ثلاث سنوات، وكانت صحتها ممتازة. ثم جاءت [موظفة=an employee=una empleada=une employée] جديدة وقالت: إنها <بلاستيك=plastic=plástico=du plastique>
+G We watered the office plant for three years, and its health was excellent. Then a new employee came and said: it is plastic | Regamos la planta de la oficina tres años, y tenía una salud excelente. Luego llegó una empleada nueva y dijo: es de plástico | On a arrosé la plante du bureau pendant trois ans, et elle se portait à merveille. Puis une nouvelle employée est arrivée et a dit : elle est en plastique
+R ما زلنا نحبها | We still love it | Todavía la queremos | Nous l'aimons encore
+K صحتها | its health | su salud | sa santé
+Y saqaynā nabtata l-maktabi thalātha sanawāt, wa-kānat ṣiḥḥatuhā mumtāza. thumma jāʾat muwaẓẓafatun jadīdatun wa-qālat: innahā blāstīk
+@gardening,animals saying 3 warm worm,soil
+{دودة=worm=lombriz=ver} الأرض أفضل بستاني: تحفر وتفتح [الطريق=the way=el camino=le chemin] للهواء، ولا <تستعير=borrows=pide prestada=emprunte> مجرفتك أبدا
+G The earthworm is the best gardener: it digs and opens the way for the air, and never borrows your spade | La lombriz es la mejor jardinera: cava y abre camino al aire, y nunca te pide la pala | Le ver de terre est le meilleur jardinier : il creuse, ouvre le chemin à l'air et n'emprunte jamais ta pelle
+R الطيور تحبها أيضا | The birds love it too | A los pájaros también les gusta | Les oiseaux l'aiment aussi
+K تحفر | digs | cava | creuse
+C Wikipedia, "Earthworm"
+Y dūdatu l-arḍi afḍalu bustānī: taḥfiru wa-taftaḥu ṭ-ṭarīqa li-l-hawāʾ, wa-lā tastaʿīru mijrafataka abadan
+@gardening,countries fact 4 calm palm-tree,sand
+تعيش {النخلة=the date palm=la palmera=le palmier-dattier} في أرض حارة، لكن [جذورها=its roots=sus raíces=ses racines] تحب الماء. وتعطي <التمر=dates=dátiles=des dattes> منذ آلاف السنين
+G The date palm lives in hot lands, but its roots love water. It has been giving dates for thousands of years | La palmera datilera vive en tierras cálidas, pero sus raíces aman el agua. Da dátiles desde hace miles de años | Le palmier-dattier vit sur des terres chaudes, mais ses racines aiment l'eau. Il donne des dattes depuis des milliers d'années
+R ظلها بارد ولطيف | Its shade is cool and kind | Su sombra es fresca y amable | Son ombre est fraîche et douce
+K حارة | hot | cálida | chaude
+C Wikipedia, "Date palm"
+Y taʿīshu n-nakhlatu fī arḍin ḥārra, lākinna judhūrahā tuḥibbu l-māʾ. wa-tuʿṭī t-tamra mundhu ālāfi s-sinīn
+@gardening,time_calendar proverb 4 warm tree,grandpa
+زرع جدي شجرة {زيتون=olive=de olivo=d'olivier} وهو في الثمانين. قال: أكلت من [أشجار=trees=árboles=arbres] من <سبقوني=came before me=me precedieron=m'ont précédé>
+G My grandfather planted an olive tree when he was eighty. He said: I have eaten from the trees of those who came before me | Mi abuelo plantó un olivo a los ochenta años. Dijo: he comido de los árboles de quienes vinieron antes que yo | Mon grand-père a planté un olivier à quatre-vingts ans. Il a dit : j'ai mangé des arbres de ceux qui m'ont précédé
+R نسقيها معا كل صيف | We water it together every summer | La regamos juntos cada verano | Nous l'arrosons ensemble chaque été
+K الثمانين | eighty | ochenta | quatre-vingts
+Y zaraʿa jaddī shajarata zaytūnin wa-huwa fī th-thamānīn. qāl: akaltu min ashjāri man sabaqūnī
+@gardening,nature haiku 5 poetic seeds,drawer
+في [الدرج=the drawer=el cajón=le tiroir] / كيس من {البذور=seeds=semillas=graines}: / صيف بصوت <منخفض=low=bajo=bas>
+G In the drawer / a bag of seeds: / summer in a low voice | En el cajón, / una bolsa de semillas: / verano en voz baja | Dans le tiroir, / un sachet de graines : / l'été à voix basse
+R الأرض ما زالت باردة | The ground is still cold | La tierra sigue fría | La terre est encore froide
+K كيس | a bag | una bolsa | un sachet
+Y fī d-durj / kīsun mina l-budhūr: / ṣayfun bi-ṣawtin munkhafiḍ
+@gardening,sea pun 4 funny eye,glasses | عينان = ʿaynān
+في قريتنا {عين=spring; eye=manantial; ojo=source ; œil} صافية لا تحتاج إلى نظارة. يشرب منها [الناس=the people=la gente=les gens] والطيور، ولا <تبكي=weeps=llora=pleure> أبدا
+G In our village there is a clear spring that needs no glasses. People and birds drink from it, and it never weeps | En nuestro pueblo hay un manantial claro que no necesita gafas. De él beben la gente y los pájaros, y nunca llora | Dans notre village, il y a une source claire qui n'a pas besoin de lunettes. Les gens et les oiseaux y boivent, et elle ne pleure jamais
+R ماؤها بارد في الصيف | Its water is cold in summer | Su agua está fría en verano | Son eau est froide en été
+K قريتنا | our village | nuestro pueblo | notre village
+K نظارة | glasses | gafas | lunettes
+N
+!pun عين is an eye, and also a spring where water comes out of the ground. | عين es un ojo, y también un manantial. | عين est un œil, et aussi une source.
+~ عين [ʿayn] | eye; spring | ojo; manantial | œil ; source
+Y fī qaryatinā ʿaynun ṣāfiyatun lā taḥtāju ilā naẓẓāra. yashrabu minhā n-nāsu wa-ṭ-ṭuyūr, wa-lā tabkī abadan
+@cooking,numbers_math recipe 1 calm rice,pot
+كوب [أرز=rice=arroz=riz]، <كوبان=two cups=dos tazas=deux tasses> من {الماء=water=agua=eau}، وقليل من الملح. لا تفتح الغطاء!
+G One cup of rice, two cups of water and a little salt. Do not open the lid! | Una taza de arroz, dos de agua y un poco de sal. ¡No abras la tapa! | Une tasse de riz, deux tasses d'eau et un peu de sel. N'ouvre pas le couvercle !
+R انتظر عشرين دقيقة | Wait twenty minutes | Espera veinte minutos | Attends vingt minutes
+K الملح | the salt | la sal | le sel
+Y kūbu aruzz, kūbāni mina l-māʾ, wa-qalīlun mina l-milḥ. lā taftaḥi l-ghiṭāʾ!
+@cooking,animals dialogue 2 funny dog,plate
+من غسل {الصحون=the plates=los platos=les assiettes}؟ [الكلب=the dog=el perro=le chien]! هو <سريع=fast=rápido=rapide> جدا
+G Who washed the plates? The dog! He is very fast | ¿Quién lavó los platos? ¡El perro! Es muy rápido | Qui a lavé les assiettes ? Le chien ! Il est très rapide
+R سنغسلها مرة ثانية | We will wash them again | Los lavaremos otra vez | On va les laver encore une fois
+Y man ghasala ṣ-ṣuḥūn? al-kalb! huwa sarīʿun jiddan
+@cooking,people_family recipe 3 warm flour,spoon | سر العائلة = sirru l-ʿāʾila
+ضعي {الطحين=the flour=la harina=la farine} حتى يكفي. ومتى يكفي يا [جدتي=Grandma=abuela=mamie]؟ حين <أقول=I say=lo digo=je dis> لك: كفى!
+G Put in flour until it is enough. And when is it enough, Grandma? When I tell you: enough! | Echa harina hasta que baste. ¿Y cuándo basta, abuela? Cuando yo te diga: ¡basta! | Mets de la farine jusqu'à ce que ça suffise. Et quand est-ce que ça suffit, mamie ? Quand je te dis : assez !
+R الملعقة كبيرة | The spoon is big | La cuchara es grande | La cuillère est grande
+K ضعي | put | pon | mets
+K يكفي | it is enough | basta | ça suffit
+Y ḍaʿī ṭ-ṭaḥīna ḥattā yakfī. wa-matā yakfī yā jaddatī? ḥīna aqūlu lak: kafā!
+@cooking,business email 3 funny fish,microwave | إلى الجميع = ilā l-jamīʿ
+شوربة {السمك=fish=pescado=poisson} في [المطبخ=the kitchen=la cocina=la cuisine] حضرت الاجتماع قبلنا، وبقيت <بعده=after it=después=après>. غدا سلطة، أرجوكم
+G The fish soup in the kitchen attended the meeting before us, and stayed after it. Tomorrow a salad, I beg you | La sopa de pescado de la cocina asistió a la reunión antes que nosotros y se quedó después. Mañana ensalada, se lo ruego | La soupe de poisson de la cuisine était à la réunion avant nous, et elle est restée après. Demain une salade, je vous en prie
+R النوافذ كلها مفتوحة | All the windows are open | Todas las ventanas están abiertas | Toutes les fenêtres sont ouvertes
+K الاجتماع | the meeting | la reunión | la réunion
+Y shūrbatu s-samaki fī l-maṭbakhi ḥaḍarati l-ijtimāʿa qablanā, wa-baqiyat baʿdah. ghadan salaṭa, arjūkum
+@cooking,home sign 1 funny pot,sign
+<انتبه=watch out=cuidado=attention>! القدر {ساخن=hot=caliente=chaud}. [استخدم=use=usa=utilise] المنشفة
+G Watch out! The pot is hot. Use the towel | ¡Cuidado! La olla está caliente. Usa el trapo | Attention ! La casserole est chaude. Utilise le torchon
+R العشاء بعد دقيقة | Dinner is in a minute | La cena, en un minuto | Le dîner est dans une minute
+K القدر | the pot | la olla | la casserole
+Y intabih! al-qidru sākhin. istakhdimi l-minshafa
+@cooking,colors_shapes haiku 4 warm soup,window
+بخار من <الحساء=the soup=la sopa=la soupe>. / على {الزجاج=the glass=el cristal=la vitre} يكتب إصبعي / [اسمك=your name=tu nombre=ton nom]
+G Steam from the soup. / On the glass my finger writes / your name | Vapor de sopa. / En el cristal mi dedo escribe / tu nombre | La vapeur de la soupe. / Sur la vitre, mon doigt écrit / ton nom
+R تعال قبل أن يبرد | Come before it gets cold | Ven antes de que se enfríe | Viens avant que ça refroidisse
+K بخار | steam | vapor | vapeur
+Y bukhārun mina l-ḥasāʾ. / ʿalā z-zujāji yaktubu iṣbaʿī / ismak
+@colors_shapes,animals riddle 2 funny savanna,pattern
+أشبه <حصانا=a horse=un caballo=un cheval> في ثياب النوم: خط أبيض وخط [أسود=black=negro=noir]. من أنا؟ {الحمار=the donkey=el burro; la cebra=l'âne ; le zèbre} الوحشي!
+G I look like a horse in its pyjamas: a white stripe and a black stripe. Who am I? The zebra! | Parezco un caballo en pijama: raya blanca y raya negra. ¿Quién soy? ¡La cebra! | Je ressemble à un cheval en pyjama : une rayure blanche, une rayure noire. Qui suis-je ? Le zèbre !
+R لا أخلع هذه الثياب أبدا | I never take these clothes off | Nunca me quito esta ropa | Je n'enlève jamais ces vêtements
+K خط | a stripe, a line | raya | rayure
+!usage In Arabic the zebra is the "wild donkey", الحمار الوحشي. | En árabe la cebra es el «burro salvaje», الحمار الوحشي. | En arabe, le zèbre est « l'âne sauvage », الحمار الوحشي.
+~ الوحشي [al-waḥshī] | wild | salvaje | sauvage
+A zebra
+Y ushbihu ḥiṣānan fī thiyābi n-nawm: khaṭṭun abyaḍu wa-khaṭṭun aswad. man anā? al-ḥimāru l-waḥshī!
+@colors_shapes,clothing diary 3 funny trousers,cat
+اشتريت سروالا {أسود=black=negro=noir} أنيقا. جلست عليه قطتي البيضاء، فصار [رماديا=grey=gris=gris] وله <شعر=hair=pelo=des poils>
+G I bought elegant black trousers. My white cat sat on them, and they turned grey and have hair | Compré un pantalón negro elegante. Mi gata blanca se sentó en él, y ahora es gris y tiene pelo | J'ai acheté un pantalon noir élégant. Ma chatte blanche s'est assise dessus : il est devenu gris et il a des poils
+R هي راضية عنه | She is pleased with it | Ella está contenta con él | Elle en est contente
+K سروالا | trousers | un pantalón | un pantalon
+Y ishtaraytu sirwālan aswada anīqan. jalasat ʿalayhi qiṭṭatī l-bayḍāʾ, fa-ṣāra ramādiyyan wa-lahu shaʿr
+@colors_shapes,sports fact 2 calm flag-plain,circle
+في العلم الأولمبي خمس {حلقات=rings=anillos=anneaux}: أزرق، أسود، أحمر، [أصفر=yellow=amarillo=jaune] <وأخضر=and green=y verde=et vert>
+G On the Olympic flag there are five rings: blue, black, red, yellow and green | En la bandera olímpica hay cinco anillos: azul, negro, rojo, amarillo y verde | Sur le drapeau olympique, il y a cinq anneaux : bleu, noir, rouge, jaune et vert
+R يمسك بعضها ببعض | They hold on to one another | Están entrelazados | Ils se tiennent les uns aux autres
+K العلم | the flag | la bandera | le drapeau
+C Wikipedia, "Olympic symbols"
+Y fī l-ʿalami l-ūlimbiyyi khamsu ḥalaqāt: azraq, aswad, aḥmar, aṣfaru wa-akhḍar
+@colors_shapes,feelings saying 4 funny glasses,rose
+يرى [الدنيا=the world=el mundo=le monde] كلها {وردية=pink=de color de rosa=en rose}. لا نريد أن نقول له إنه <يلبس=he is wearing=lleva=il porte> نظارة ابنته
+G He sees the whole world in pink. We do not want to tell him that he is wearing his daughter's glasses | Ve el mundo entero de color de rosa. No queremos decirle que lleva las gafas de su hija | Il voit tout en rose. On ne veut pas lui dire qu'il porte les lunettes de sa fille
+R اليوم هو الاثنين | Today is Monday | Hoy es lunes | Aujourd'hui, c'est lundi
+K نظارة | glasses | gafas | des lunettes
+Y yarā d-dunyā kullahā wardiyya. lā nurīdu an naqūla lahu innahu yalbasu naẓẓārata bnatih
+@money_shopping,gardening dialogue 1 warm apple,market
+بكم التفاح؟ الكيلو {بثلاثة=for three=a tres=à trois} دنانير. ومع ابتسامة؟ [خذ=take=toma=prends] <تفاحة=an apple=una manzana=une pomme> أخرى!
+G How much are the apples? Three dinars a kilo. And with a smile? Take another apple! | ¿A cuánto las manzanas? A tres dinares el kilo. ¿Y con una sonrisa? ¡Toma otra manzana! | C'est combien, les pommes ? Trois dinars le kilo. Et avec un sourire ? Prends encore une pomme !
+R الإجاص طيب اليوم | The pears are good today | Las peras están buenas hoy | Les poires sont bonnes aujourd'hui
+K ابتسامة | a smile | una sonrisa | un sourire
+Y bi-kami t-tuffāḥ? al-kīlū bi-thalāthati danānīr. wa-maʿa btisāma? khudh tuffāḥatan ukhrā!
+@money_shopping,clothing diary 2 funny shoes,milk
+خرجت لشراء {الحليب=the milk=la leche=le lait}، ورجعت بحذاء [أحمر=red=rojos=rouges]. نشرب القهوة <سوداء=black=solo=noir> اليوم
+G I went out to buy milk, and came back with red shoes. We drink our coffee black today | Salí a comprar leche y volví con unos zapatos rojos. Hoy tomamos el café solo | Je suis sortie acheter du lait, et je suis revenue avec des chaussures rouges. Aujourd'hui, on boit le café noir
+R هو جميل جدا عليك | They look lovely on you | Te quedan muy bien | Elles te vont très bien
+K رجعت | I came back | volví | je suis revenue
+Y kharajtu li-shirāʾi l-ḥalīb, wa-rajaʿtu bi-ḥidhāʾin aḥmar. nashrabu l-qahwata sawdāʾa l-yawm
+@money_shopping,feelings proverb 4 warm cheese,money
+المال لا يشتري {السعادة=happiness=la felicidad=le bonheur}، لكنه يشتري الكنافة، ولم [أر=I saw=he visto=j'ai vu] أحدا يبكي أمام <طبق=a plate=un plato=une assiette> كنافة
+G Money does not buy happiness, but it buys kunafa, and I have not seen anybody cry in front of a plate of kunafa | El dinero no compra la felicidad, pero compra kunafa, y no he visto a nadie llorar ante un plato de kunafa | L'argent n'achète pas le bonheur, mais il achète du kunafa, et je n'ai vu personne pleurer devant une assiette de kunafa
+R قطعتان من فضلك | Two pieces, please | Dos trozos, por favor | Deux parts, s'il vous plaît
+K الكنافة | kunafa, a warm sweet with cheese | kunafa, dulce caliente de queso | kunafa, dessert chaud au fromage
+Y al-mālu lā yashtarī s-saʿāda, lākinnahu yashtarī l-kunāfa, wa-lam ara aḥadan yabkī amāma ṭabaqi kunāfa
+@money_shopping,art_books joke 3 funny book,shelf
+قرأت كتابا عن {التوفير=saving money=el ahorro=les économies}. أول نصيحة فيه: لا تشتر ما لا [تحتاج=you need=necesitas=tu as besoin] إليه. كان ثمنه ثلاثين <دينارا=dinars=dinares=dinars>
+G I read a book about saving money. The first advice in it: do not buy what you do not need. It cost thirty dinars | Leí un libro sobre el ahorro. El primer consejo: no compres lo que no necesitas. Costaba treinta dinares | J'ai lu un livre sur les économies. Premier conseil : n'achète pas ce dont tu n'as pas besoin. Il coûtait trente dinars
+R الجزء الثاني أغلى | The second part costs more | La segunda parte es más cara | Le deuxième tome est plus cher
+K نصيحة | advice | consejo | conseil
+Y qaraʾtu kitāban ʿani t-tawfīr. awwalu naṣīḥatin fīh: lā tashtari mā lā taḥtāju ilayh. kāna thamanuhu thalāthīna dīnāran
+@money_shopping,business saying 3 funny handshake,tea
+في هذا [السوق=the market=el mercado=le marché] لا نبدأ بالسعر. نبدأ {بالشاي=with the tea=con el té=par le thé}، ثم بالأولاد، ثم <بالطقس=with the weather=con el tiempo=par le temps qu'il fait>
+G In this market we do not begin with the price. We begin with the tea, then with the children, then with the weather | En este mercado no se empieza por el precio. Se empieza por el té, luego por los hijos, luego por el tiempo | Dans ce marché, on ne commence pas par le prix. On commence par le thé, puis par les enfants, puis par le temps qu'il fait
+R الكرسي مريح | The chair is comfortable | La silla es cómoda | La chaise est confortable
+K السعر | the price | el precio | le prix
+Y fī hādhā s-sūqi lā nabdaʾu bi-s-siʿr. nabdaʾu bi-sh-shāy, thumma bi-l-awlād, thumma bi-ṭ-ṭaqs
+@business,food dialogue 1 funny coffee,bill
+{الحساب=the bill=la cuenta=l'addition} من فضلك! زميلي <يدفع=pays=paga=paie>. هو لا [يعرف=knows=sabe=sait] ذلك بعد
+G The bill, please! My colleague is paying. He does not know it yet | ¡La cuenta, por favor! Paga mi colega. Todavía no lo sabe | L'addition, s'il vous plaît ! C'est mon collègue qui paie. Il ne le sait pas encore
+R كانت القهوة ممتازة | The coffee was excellent | El café estaba excelente | Le café était excellent
+K زميلي | my colleague | mi colega | mon collègue
+Y al-ḥisābu min faḍlik! zamīlī yadfaʿ. huwa lā yaʿrifu dhālika baʿd
+@business,travel_places email 2 calm lift,building
+نؤكد {موعدنا=our appointment=nuestra cita=notre rendez-vous} يوم الخميس في الثانية. المصعد [يعمل=works=funciona=marche] الآن، <والقهوة=and the coffee=y el café=et le café> أيضا
+G We confirm our appointment on Thursday at two. The lift is working now, and so is the coffee | Confirmamos nuestra cita del jueves a las dos. El ascensor ya funciona, y el café también | Nous confirmons notre rendez-vous de jeudi à deux heures. L'ascenseur marche maintenant, et le café aussi
+R مكتبنا في الطابق الخامس | Our office is on the fifth floor | Nuestra oficina está en el quinto piso | Notre bureau est au cinquième étage
+K المصعد | the lift | el ascensor | l'ascenseur
+Y nuʾakkidu mawʿidanā yawma l-khamīsi fī th-thāniya. al-miṣʿadu yaʿmalu l-ān, wa-l-qahwatu ayḍan
+@business,sports saying 4 funny rope,handshake
+التفاوض مثل شد {الحبل=the rope=la cuerda=la corde}: إذا شددنا [بقوة=with force=con fuerza=trop fort] سقطنا جميعا، واتسخت <البدلة=the suit=el traje=le costume>
+G Negotiating is like a tug of war: if we pull with force we all fall, and the suit gets dirty | Negociar es como tirar de la cuerda: si tiramos fuerte, nos caemos todos y el traje se ensucia | Négocier, c'est comme le tir à la corde : si on tire trop fort, on tombe tous, et le costume est sale
+R ابتسم واترك مسافة | Smile and leave some room | Sonríe y deja espacio | Souris et laisse de la place
+K سقطنا | we fell | nos caemos | nous tombons
+Y at-tafāwuḍu mithlu shaddi l-ḥabl: idhā shadadnā bi-quwwatin saqaṭnā jamīʿan, wa-ttasakhati l-badla
+@body_health,people_family diary 1 funny teddy,doctor
+أنا <الطبيبة=the doctor=la doctora=la docteure> والدب [مريض=ill=enfermo=malade]. أعطيه {العسل=honey=miel=du miel} ثلاث مرات كل يوم
+G I am the doctor and the bear is ill. I give him honey three times every day | Yo soy la doctora y el oso está enfermo. Le doy miel tres veces al día | Je suis la docteure et l'ours est malade. Je lui donne du miel trois fois par jour
+R هو سعيد جدا | He is very happy | Está muy contento | Il est très content
+K الدب | the bear | el oso | l'ours
+Y anā ṭ-ṭabībatu wa-d-dubbu marīḍ. uʿṭīhi l-ʿasala thalātha marrātin kulla yawm
+@body_health,time_calendar joke 3 funny running-shoe,bed
+قررت أن أركض في السادسة [صباحا=in the morning=de la mañana=du matin]. الساعة الآن {العاشرة=ten, the tenth=las diez=dix heures}، وأنا أركض نحو <المطبخ=the kitchen=la cocina=la cuisine>
+G I decided to run at six in the morning. It is ten now, and I am running to the kitchen | Decidí correr a las seis de la mañana. Ahora son las diez, y corro hacia la cocina | J'ai décidé de courir à six heures du matin. Il est dix heures, et je cours vers la cuisine
+R أنا غدا رجل آخر | Tomorrow I am another man | Mañana seré otro hombre | Demain, je serai un autre homme
+K قررت | I decided | decidí | j'ai décidé
+K أركض | I run | corro | je cours
+Y qarrartu an arkuḍa fī s-sādisati ṣabāḥan. as-sāʿatu l-āna l-ʿāshira, wa-anā arkuḍu naḥwa l-maṭbakh
+@body_health,clothing riddle 2 funny feet,rain
+نحن <اثنان=two=dos=deux>، ونحب برك الماء. [قدماك=your feet=tus pies=tes pieds] جافتان فينا. نحن {حذاء=shoe, boots=zapato, botas=chaussure, bottes} المطر!
+G We are two, and we love puddles. Your feet are dry in us. We are the rain boots! | Somos dos y nos encantan los charcos. Tus pies están secos con nosotras. ¡Somos las botas de lluvia! | Nous sommes deux et nous aimons les flaques. Tes pieds sont secs avec nous. Nous sommes les bottes de pluie !
+R اقفز عاليا | Jump high | Salta alto | Saute haut
+K جافتان | dry | secos | secs
+A boots
+Y naḥnu thnān, wa-nuḥibbu biraka l-māʾ. qadamāka jāffatāni fīnā. naḥnu ḥidhāʾu l-maṭar!
+@clothing,business saying 3 funny laptop,tie
+في اجتماعات الفيديو ألبس {قميصا=a shirt=camisa=une chemise} وربطة [عنق=neck (tie)=cuello (corbata)=cou (cravate)]. وتحت الطاولة سروال النوم <والبط=and ducks=y patitos=et des canards> عليه
+G In video meetings I wear a shirt and a tie. And under the table, pyjama trousers with ducks on them | En las videollamadas llevo camisa y corbata. Y bajo la mesa, el pantalón del pijama con patitos | En visioconférence, je porte une chemise et une cravate. Et sous la table, un pantalon de pyjama avec des canards
+R لا تطلبوا مني أن أقف | Do not ask me to stand up | No me pidan que me levante | Ne me demandez pas de me lever
+K الطاولة | the table | la mesa | la table
+Y fī jtimāʿāti l-fīdiyū albasu qamīṣan wa-rabṭata ʿunuq. wa-taḥta ṭ-ṭāwilati sirwālu n-nawmi wa-l-baṭṭu ʿalayh
+@sea,countries fact 3 excited swimmer,salt-shaker | لا أحد يغرق = lā aḥada yaghraq
+ماء البحر {الميت=dead=muerto=mort} مالح جدا، فيطفو الناس فوقه [ويقرؤون=and they read=y leen=et lisent] <الجريدة=the newspaper=el periódico=le journal>
+G The water of the Dead Sea is very salty, so people float on it and read the newspaper | El agua del mar Muerto es muy salada, y la gente flota en ella y lee el periódico | L'eau de la mer Morte est très salée, alors les gens y flottent et lisent le journal
+R شاطئه أخفض مكان على اليابسة | Its shore is the lowest place on land | Su orilla es el lugar más bajo en tierra firme | Son rivage est l'endroit le plus bas sur la terre ferme
+K يطفو | floats | flota | flotte
+C Wikipedia, "Dead Sea"
+Y māʾu l-baḥri l-mayyiti māliḥun jiddan, fa-yaṭfū n-nāsu fawqahu wa-yaqraʾūna l-jarīda
+@sea,holidays diary 2 warm sandcastle,wave
+بنينا قلعة بأربعة أبراج. جاء {الموج=the waves=las olas=les vagues} وأخذها. [غدا=tomorrow=mañana=demain] نبني واحدة <أكبر=bigger=más grande=plus grand>
+G We built a castle with four towers. The waves came and took it. Tomorrow we build a bigger one | Hicimos un castillo con cuatro torres. Vinieron las olas y se lo llevaron. Mañana haremos uno más grande | On a construit un château avec quatre tours. Les vagues sont venues et l'ont emporté. Demain, on en construira un plus grand
+R الرمل في شعري | There is sand in my hair | Tengo arena en el pelo | J'ai du sable dans les cheveux
+K قلعة | a castle | un castillo | un château
+Y banaynā qalʿatan bi-arbaʿati abrāj. jāʾa l-mawju wa-akhadhahā. ghadan nabnī wāḥidatan akbar
+@sea,animals joke 3 funny octopus,gloves
+ذهب {الأخطبوط=the octopus=el pulpo=la pieuvre} ليشتري [قفازات=gloves=guantes=des gants] للشتاء. قال البائع: عندنا <تخفيض=a discount=un descuento=une réduction> لمن يشتري أربعة أزواج
+G The octopus went to buy gloves for the winter. The seller said: we have a discount for those who buy four pairs | El pulpo fue a comprar guantes para el invierno. El vendedor dijo: hay descuento para quien compra cuatro pares | La pieuvre est allée acheter des gants pour l'hiver. Le vendeur a dit : il y a une réduction pour quatre paires achetées
+R الماء بارد هذه السنة | The water is cold this year | El agua está fría este año | L'eau est froide cette année
+K البائع | the seller | el vendedor | le vendeur
+Y dhahaba l-ukhṭubūṭu li-yashtariya quffāzātin li-sh-shitāʾ. qāla l-bāʾiʿ: ʿindanā takhfīḍun li-man yashtarī arbaʿata azwāj
+@sea,travel_places pun 4 funny camel,sea | على الشاطئ = ʿalā sh-shāṭiʾ
+كتبت إلى أخي: هنا [الشمس=the sun=el sol=le soleil] والبحر والجمال! سألني: كم {جملا=camels=camellos=chameaux} رأيت؟ قلت: لا، أقصد <المنظر=the view=la vista=la vue>
+G I wrote to my brother: here are the sun, the sea and the beauty! He asked me: how many camels did you see? I said: no, I mean the view | Le escribí a mi hermano: ¡aquí hay sol, mar y belleza! Me preguntó: ¿cuántos camellos has visto? Dije: no, me refiero a la vista | J'ai écrit à mon frère : ici, le soleil, la mer et la beauté ! Il m'a demandé : combien de chameaux as-tu vus ? J'ai dit : non, je parle de la vue
+R ثم مر اثنان على الشاطئ | Then two walked by on the beach | Luego pasaron dos por la playa | Puis deux sont passés sur la plage
+K أقصد | I mean | me refiero a | je veux dire
+N
+!pun الجمال without vowel signs can be read al-jamāl, beauty, or al-jimāl, the camels. | الجمال, sin las vocales, puede leerse al-jamāl, la belleza, o al-jimāl, los camellos. | الجمال, sans les voyelles, peut se lire al-jamāl, la beauté, ou al-jimāl, les chameaux.
+~ الجمال [al-jamāl] | beauty | la belleza | la beauté
+~ الجمال [al-jimāl] | the camels | los camellos | les chameaux
+Y katabtu ilā akhī: hunā sh-shamsu wa-l-baḥru wa-l-jamāl! saʾalanī: kam jamalan raʾayt? qult: lā, aqṣidu l-manẓar
+@sea,nature haiku 4 poetic shell,ear
+في <الصدفة=the shell=la caracola=le coquillage> / ما زال {الصيف=the summer=el verano=l'été} يتكلم. / كانون [يصغي=listens=escucha=écoute]
+G In the shell / summer is still talking. / December listens | En la caracola / sigue hablando el verano. / Diciembre escucha | Dans le coquillage, / l'été parle encore. / Décembre écoute
+R ضعها على أذنك | Put it to your ear | Póntela en la oreja | Mets-le à ton oreille
+K كانون | December or January | diciembre o enero | décembre ou janvier
+Y fī ṣ-ṣadafa / mā zāla ṣ-ṣayfu yatakallam. / kānūnu yuṣghī
+@art_books,people_family reminder 3 warm photo,pencil | ألبوم العائلة = albūmu l-ʿāʾila
+اكتبوا {الأسماء=the names=los nombres=les noms} خلف الصور! لا أحد يعرف من هذا [الطفل=the child=el niño=l'enfant] ذو القبعة. قد <يكون=he may be=puede ser=c'est peut-être> أبي
+G Write the names behind the pictures! Nobody knows who this child with the hat is. He may be my father | ¡Escriban los nombres detrás de las fotos! Nadie sabe quién es este niño del sombrero. Puede que sea mi padre | Écrivez les noms derrière les photos ! Personne ne sait qui est cet enfant au chapeau. C'est peut-être mon père
+R الأذنان متشابهتان | The ears are alike | Las orejas se parecen | Les oreilles se ressemblent
+K الصور | the pictures | las fotos | les photos
+Y uktubū l-asmāʾa khalfa ṣ-ṣuwar! lā aḥada yaʿrifu man hādhā ṭ-ṭiflu dhū l-qubbaʿa. qad yakūnu abī
+@world,work saying 3 funny world,bakery
+قطعت ثلاثة آلاف كيلومتر، ثم سمعت من [يناديني=calls me=me llama=m'appelle] باسمي. كان {خباز=baker=panadero=boulanger} حارتنا، في <إجازة=on holiday=de vacaciones=en vacances> هو أيضا
+G I travelled three thousand kilometres, then I heard someone calling me by my name. It was the baker of our street, on holiday too | Recorrí tres mil kilómetros y oí que alguien me llamaba por mi nombre. Era el panadero de nuestro barrio, también de vacaciones | J'ai fait trois mille kilomètres, puis j'ai entendu quelqu'un m'appeler par mon nom. C'était le boulanger de notre quartier, en vacances lui aussi
+R سألني عن أمي | He asked me about my mother | Me preguntó por mi madre | Il m'a demandé des nouvelles de ma mère
+K حارتنا | our street, our quarter | nuestro barrio | notre quartier
+Y qaṭaʿtu thalāthata ālāfi kīlūmitr, thumma samiʿtu man yunādīnī bi-smī. kāna khabbāza ḥāratinā, fī ijāzatin huwa ayḍan
+@school_science,animals dialogue 2 funny dog,backpack
+أين {واجبك=your homework=tus deberes=tes devoirs}؟ أكله الكلب. [والرسم=and the drawing=¿y el dibujo?=et le dessin]؟ أكلته <أختي=my sister=mi hermana=ma sœur>
+G Where is your homework? The dog ate it. And the drawing? My sister ate it | ¿Dónde están tus deberes? Se los comió el perro. ¿Y el dibujo? Se lo comió mi hermana | Où sont tes devoirs ? Le chien les a mangés. Et le dessin ? C'est ma sœur qui l'a mangé
+R نحن جائعون في البيت | We are hungry at home | En casa tenemos hambre | On a faim à la maison
+K الكلب | the dog | el perro | le chien
+Y ayna wājibuk? akalahu l-kalb. wa-r-rasm? akalathu ukhtī
+@clothing,home riddle 1 funny washing-machine,sock
+ندخل <الغسالة=the washing machine=la lavadora=la machine à laver> اثنين، ونخرج {واحدا=one=uno=un}. نحن [الجوارب=the socks=los calcetines=les chaussettes]!
+G We go into the washing machine two, and come out one. We are the socks! | Entramos en la lavadora dos y salimos uno. ¡Somos los calcetines! | Nous entrons à deux dans la machine et nous sortons seul. Nous sommes les chaussettes !
+R ابحثوا تحت السرير | Look under the bed | Busquen debajo de la cama | Cherchez sous le lit
+K نخرج | we come out | salimos | nous sortons
+Y nadkhulu l-ghassālata thnayn, wa-nakhruju wāḥidan. naḥnu l-jawārib!
+@clothing,holidays list 2 funny party-hat,laughing-face | للحفلة التنكرية = li-l-ḥaflati t-tanakkuriyya
+ملاءة بيضاء، <ثقبان=two holes=dos agujeros=deux trous>، وصوت مخيف. لن [يعرفني=knows me=me reconocerá=me reconnaîtra] أحد: أنا {شبح=a ghost=un fantasma=un fantôme} لطيف
+G A white sheet, two holes, and a scary voice. Nobody will know me: I am a kind ghost | Una sábana blanca, dos agujeros y una voz de miedo. Nadie me reconocerá: soy un fantasma simpático | Un drap blanc, deux trous et une voix qui fait peur. Personne ne me reconnaîtra : je suis un gentil fantôme
+R لا تخافي يا أمي | Do not be afraid, Mum | No tengas miedo, mamá | N'aie pas peur, maman
+K ملاءة | a sheet | una sábana | un drap
+A ghost
+Y malāʾatun bayḍāʾ, thuqbān, wa-ṣawtun mukhīf. lan yaʿrifanī aḥad: anā shabaḥun laṭīf

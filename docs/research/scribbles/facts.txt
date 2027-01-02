@@ -1,0 +1,1852 @@
+# Where the facts come from. Every sentence that states a fact, and the page
+# that was opened and read for it (January 2027), with the passage that bears it
+# out. Passages from Wikipedia are quoted under CC BY-SA 4.0; they stay in these
+# notes and are not in the app. "Search results" means that only an excerpt shown
+# by a search could be read, not the page itself.
+#
+# Form: == source, then the sentences that rest on it, then the passages.
+
+== Wikipedia, "Tomato"
+   en.food.7 he.gardening.8
+   > The tomato (US: , UK: ; Solanum lycopersicum) is a plant whose fruit is an edible berry that is eaten as a vegetable.
+   > Although the tomato is cooked and eaten as a vegetable, botanically, a tomato is a fruit, specifically a berry, consisting of the ovary, together with its seeds, of a flowering plant.
+
+== Search results: bees two million flowers
+   en.food.15
+   > about two million flowers for a pound (several bee keepers; an estimate, another says 2.6 million)
+
+== Wikipedia, "Human height"
+   en.body_health.3 ja.body_health.108
+   > For example, one study revealed a mean decrease of 1.54 centimetres (0.6 in) in the heights of 100 children from getting out of bed in the morning to between 4 and 5 p.m.
+
+== Wikipedia, "Stapes"
+   en.body_health.4 ko.biology.7 ar.body_health.10
+   > The stapes is the smallest and lightest bone in the human body, and is so called because of its resemblance to a stirrup (Latin: stapes).
+   > It measures roughly 2 to 3 mm, greater along the head-base span.
+
+== Wikipedia, "Dendrochronology"
+   en.nature.5 ko.nature.6 fr.nature.8 ar.nature.9 ja.nature.7
+   > In his 1651 Trattato della Pittura (Treatise on Painting), Leonardo da Vinci (1452–1519) was the first person to mention that trees form rings annually and that their thickness is determined by the conditions under which they grew.
+
+== Wikipedia, "Octopus"
+   en.animals.5 es.biology.107 ko.colors_shapes.103 ko.biology.3 fr.animals.12 ar.animals.8 he.animals.9 ja.animals.14 ar.biology.10
+   > They have three hearts; a systemic or main heart that circulates blood around the body and two branchial or gill hearts that pump it through the two gills.
+   > Octopus blood contains the copper-rich protein haemocyanin to transport oxygen.
+   > As the animal begins to shoot, the ink passes through glands which mix it with mucus and it leaves the funnel as a thick, dark blob, which helps the animal to escape from a predator.
+   > Strategies to defend themselves against their own predators include expelling ink, camouflage, and threat displays, the ability to jet quickly through the water and hide, and deceit.
+   > An octopus (pl.: octopuses or octopodes) is a soft-bodied, eight-limbed mollusc of the order Octopoda (, ok-TOP-ə-də).
+
+== Wikipedia, "Cephalopod"
+   en.biology.109 fr.biology.102 he.biology.105 ja.biology.102
+   > Cephalopods can change their colors and patterns in milliseconds, whether for signalling (both within the species and for warning) or active camouflage, as their chromatophores are expanded or contracted.
+
+== Wikipedia, "Sea otter"
+   en.animals.7 ko.sea.105
+   > In 2007, a YouTube video of two sea otters holding paws drew 1.5 million viewers in two weeks, and had over 22 million views as of July 2022.
+   > To keep themselves from drifting out to sea when resting and eating, sea otters may wrap themselves in kelp.
+
+== Wikipedia, "Butterfly"
+   en.animals.8 fr.biology.4
+   > Taste receptors are located on the palps and on the feet.
+   > Winged adults lay eggs on plant foliage on which their larvae, known as caterpillars, will feed.
+   > The caterpillars grow, sometimes very rapidly, and when fully developed, pupate in a chrysalis.
+
+== Wikipedia, "Zebra"
+   en.animals.15 ko.animals.9 fr.animals.8 ar.animals.20
+   > Zebra stripes come in different patterns, unique to each individual.
+
+== Wikipedia, "Flamingo"
+   en.colors_shapes.6 he.animals.14
+   > Young flamingos hatch with greyish-red plumage, but adults range from light pink to bright red due to aqueous bacteria and beta-carotene obtained from their food supply.
+   > The pink or reddish colour of flamingos comes from carotenoids in their diet of animal and plant plankton.
+
+== Reckoned here
+   en.numbers_math.5 en.numbers_math.8 es.numbers_math.6 fr.countries.102 fr.numbers_math.6 ar.numbers_math.3 he.numbers_math.4 ja.numbers_math.7 ja.numbers_math.10 he.numbers_math.3
+   > 18, 27, 36 ... 90: both digits make nine
+   > volume of a cylinder: pi times radius squared times height
+   > 7 x 10 = 70
+   > 300 m of iron x 0.000012 x 40 degrees = about 14 cm taller in summer
+   > n x 0 = 0; n x 1 = n; 10
+   > 2 = 5; 4
+   > 2 = 2; two folds of a sheet give 4 layers, three give 8; 8 legs are 4 pairs
+
+== Wikipedia, "Leap year"
+   en.time_calendar.8 ko.time_calendar.5 fr.time_calendar.7 ar.time_calendar.8 ja.time_calendar.9
+   > The Gregorian calendar, the world's most widely used civil calendar, makes a further adjustment for the small error in the Julian algorithm; this extra leap day occurs in each year that is a multiple of 4, except for years evenly divisible by 100 but not by 400.
+   > The historic Julian calendar has three common years of 365 days followed by a leap year of 366 days, by extending February to 29 days rather than the common 28.
+
+== Wikipedia, "Venice"
+   en.travel_places.11 fr.travel_places.10 ar.travel_places.17 he.travel_places.13
+   > It is built on the mainland and a group of 126 islands that are separated by expanses of open water and by canals; portions of the city are linked by 472 bridges.
+   > Venice is Europe's largest urban car-free area and is unique in Europe in having remained a sizable functioning city in the 21st century entirely without motorcars or trucks.
+   > Passengers would be transferred to the historic area in smaller boats.
+
+== Wikipedia, "Sunlight"
+   en.school_science.4 ko.astronomy.8 ar.physics.7
+   > Sunlight takes about 8.3 minutes to reach Earth from the surface of the Sun.
+
+== Wikipedia, "Thunder"
+   en.weather.6 es.physics.6 ko.weather.6 fr.weather.7 ar.weather.8 he.weather.8 he.physics.5 ja.weather.6
+   > This is a consequence of the speed of light being much greater than the speed of sound.
+
+== Wikipedia, "Bamboo"
+   en.gardening.8 ko.nature.105 ar.nature.4
+   > Certain species of bamboo can grow 91 centimeters (36 inches) within a 24-hour period, at a rate of almost 40 millimeters (1+1⁄2 in) an hour (equivalent to 1 mm (0.04 in) every 90 seconds).
+   > Bamboos are a diverse group of mostly evergreen perennial flowering plants making up the subfamily Bambusoideae of the grass family Poaceae.
+
+== Wikipedia, "Baker's yeast"
+   en.cooking.9 fr.chemistry.9 ja.chemistry.11
+   > Baker's yeast is the common name for the strains of yeast commonly used in baking bread and other bakery products, serving as a leavening agent which causes the bread to rise (expand and become lighter and softer) by converting the fermentable sugars present in the dough into carbon dioxide and etha
+
+== Wikipedia, "Violin"
+   en.music.5
+   > Most violins have a hollow wooden body, and commonly have four strings (sometimes five), usually tuned in perfect fifths with notes G3, D4, A4, E5, and are most commonly played by drawing a bow across the strings.
+
+== Wikipedia, "Classical guitar"
+   en.music.5 he.music.7
+   > It has six strings, though some classical guitars have seven or more strings.
+   > Examples of early guitars include the six-string early romantic guitar (c.
+
+== Wikipedia, "Marathon"
+   en.sports.8 he.sports.9 ja.sports.102
+   > The marathon is a long-distance foot race with a distance of 42.195 kilometres (c.
+   > The Athens Classic Marathon traces the route of the 1896 Olympic course, starting in Marathon on the eastern coast of Attica, site of the Battle of Marathon of 490 BC, and ending at the Panathenaic Stadium in Athens.
+
+== Wikipedia, "Venus"
+   en.astronomy.4 ar.astronomy.6
+   > As a result, a Venusian day is 116.75 Earth days long, about half a Venusian solar year, which is 224.7 Earth days long.
+   > Therefore, Venusian sidereal day, 243 Earth days, lasts longer than a Venusian year, 224.7 Earth days.
+
+== Wikipedia, "Moon"
+   en.astronomy.5 ko.astronomy.9 ar.astronomy.9 ja.astronomy.101
+   > Its sources include outgassing and sputtering, a product of the bombardment of lunar soil by solar wind ions.
+   > The Moon has an atmosphere consisting of only an exosphere, which is so tenuous as to be nearly vacuum, with a total mass of less than 10 tonnes (9.8 long tons; 11 short tons).
+   > Isotope dating of lunar samples suggests the Moon formed sometime in the first 200 million years after the origin of the Solar System.
+   > Its surface gravity is about one-sixth of Earth's, about half that of Mars, and the second-highest among all moons in the Solar System after Jupiter's moon Io.
+
+== Wikipedia, "Chocolate"
+   es.food.9 ja.food.101
+   > Chocolate in Mesoamerica was a bitter drink, flavored with additives such as vanilla, earflower and chili, and was capped with a dark brown foam created by pouring the liquid from a height between containers.
+   > Mesoamerican civilizations widely consumed cacao beverages, and in the 16th century, one of these beverages, chocolate, was introduced to Europe.
+
+== Wikipedia, "Cocoa bean"
+   en.world.5 fr.world.7 ja.world.6
+   > Immature cocoa pods have a variety of colours, but most often are green, red, or purple, and as they mature, their colour tends towards yellow or orange, particularly in the creases.
+   > Sweating is important for the quality of the beans, which originally have a strong, bitter taste.
+   > The beans are roasted, cracked, and deshelled, resulting in pieces called nibs (the cotyledons, of which beans generally contain two), which are ground into a thick paste known as chocolate liquor or cocoa paste.
+   > The cocoa bean, also known as cocoa () or cacao (), is the dried and fully fermented seed of Theobroma cacao, the cacao tree.
+
+== Wikipedia, "Water distribution on Earth"
+   en.world.6
+   > In all, water from oceans and marginal seas, saline groundwater and water from saline closed lakes amount to over 97% of the water on Earth, though no closed lake stores a globally significant amount of water.
+
+== Wikipedia, "Water"
+   en.chemistry.2 fr.chemistry.3 ar.chemistry.8 he.chemistry.9 ja.chemistry.1
+   > Water is an inorganic compound with the chemical formula H2O.
+
+== Wikipedia, "Firework"
+   en.chemistry.6 ko.chemistry.104
+   > Subsequent developments revealed that oxidations with the chlorates of barium, strontium, copper, and sodium result in intense emission of bright colors.
+   > These included, for instance, arsenical sulphide for yellow, copper acetate (verdigris) for green, lead carbonate for lilac-white, and mercurous chloride (calomel) for white.
+
+== Wikipedia, "Gallium"
+   en.chemistry.8
+   > One of only four metal elements that is liquid at, or near, normal room temperature, gallium will melt in a person's hands at normal human body temperature of 37 °C (99 °F).
+
+== Wikipedia, "Allotropes of carbon"
+   en.chemistry.11 ko.chemistry.14 fr.chemistry.16 ar.chemistry.15 he.chemistry.14 ja.chemistry.16
+   > Well-known forms of carbon include diamond and graphite.
+
+== Wikipedia, "Pencil"
+   en.chemistry.11 fr.chemistry.16 ar.chemistry.15 ar.school_science.8 he.chemistry.14 ja.chemistry.16
+   > Because the pencil core is still referred to as "lead", or "a lead", many people have the misconception that the graphite in the pencil is lead, and the black core of pencils is still referred to as lead, even though it never contained the element lead.
+   > Most pencil cores are made of graphite powder mixed with a clay binder.
+
+== Wikipedia, "Silver"
+   en.chemistry.15
+   > Silver is a chemical element; it has symbol Ag (from Latin  argentum) and atomic number 47.
+
+== Wikipedia, "Gold"
+   en.chemistry.15 es.chemistry.109 he.chemistry.10 ja.chemistry.9 ja.chemistry.107
+   > Gold is a chemical element; its chemical symbol is Au (from Latin aurum) and atomic number 79.
+   > Gold's high malleability, ductility, resistance to corrosion and most other chemical reactions, as well as conductivity of electricity have led to its continued use in corrosion-resistant electrical connectors in all types of computerized devices (its chief industrial use).
+   > It is one of the least reactive chemical elements, being the second lowest in the reactivity series, with only platinum ranked as less reactive.
+
+== Wikipedia, "Mercury (element)"
+   en.chemistry.16 fr.chemistry.20 ar.chemistry.10 ja.chemistry.20
+   > It is the only metallic element that is known to be liquid at standard temperature and pressure; the only other element that is liquid under these conditions is bromine, one of the halogens, though metals such as caesium, gallium, and rubidium melt just above room temperature.
+   > A heavy, silvery d-block element, mercury is the only metallic element that is known to be liquid at standard temperature and pressure.
+   > Mercury is a chemical element; it has symbol Hg (from Latin hydrargyrum) and atomic number 80.
+   > Hydrargyros is a Greek compound word meaning 'water-silver', from ὑδρ- (hydr-), the root of ὕδωρ (hydor) 'water', and ἄργυρος (argyros) 'silver'.
+   > Like the English name quicksilver ('living-silver'), this name was due to mercury's liquid and shiny properties.
+
+== Wikipedia, "Bromine"
+   en.chemistry.16
+   > Isolated independently by two chemists, Carl Jacob Löwig (in 1825) and Antoine Jérôme Balard (in 1826), its name was derived from Ancient Greek  βρῶμος (bromos) 'stench', referring to its sharp and pungent smell.
+   > The volatility of bromine accentuates its very penetrating, choking, and unpleasant odour.
+
+== Wikipedia, "Outer space"
+   en.physics.4 ko.physics.4 fr.physics.6 ar.physics.5 ja.physics.6
+   > It contains ultra-low levels of particle densities, constituting a near-perfect vacuum of predominantly hydrogen and helium plasma, permeated by electromagnetic radiation, cosmic rays, neutrinos, magnetic fields and dust.
+
+== Wikipedia, "Sound"
+   en.physics.4 ko.physics.4 fr.physics.6 ar.physics.5 ja.physics.6
+   > However, sound cannot propagate through a vacuum because there is no medium to support mechanical disturbances.
+   > The matter that supports the transmission of a sound is named the transmission medium.
+
+== Wikipedia, "Rainbow"
+   en.physics.7 en.physics.105 es.physics.104 ko.colors_shapes.6 ar.physics.110 he.physics.105 ja.physics.9 fr.colors_shapes.6 ar.colors_shapes.7 ja.colors_shapes.7 fr.physics.9 ja.physics.104
+   > Rainbows can be observed whenever there are water drops in the air and sunlight shining from behind the observer at a low altitude angle.
+   > In addition, a rainbow is a blurred version of the bow obtained from a point source, because the disk diameter of the sun (0.5°) cannot be neglected compared to the width of a rainbow (2°).
+   > In a primary rainbow, the arc shows red on the outer part and violet on the inner side.
+   > For colours seen by the human eye, the most commonly cited and remembered sequence is Isaac Newton's sevenfold red, orange, yellow, green, blue, indigo and violet, remembered by the mnemonic Richard Of York Gave Battle In Vain, or as the name of a fictional person (Roy G.
+   > A rainbow is an optical phenomenon caused by refraction, internal reflection and dispersion of light in water droplets resulting in a continuous spectrum of light appearing in the sky.
+
+== Wikipedia, "Heart"
+   en.biology.4 es.biology.5 ko.body_health.6
+   > In humans, the heart is approximately the size of a closed fist and is located between the lungs, in the middle compartment of the chest, called the mediastinum.
+   > The adult heart beats at a resting rate close to 72 beats per minute.
+
+== Wikipedia, "Spider"
+   en.biology.5 fr.biology.107 ar.biology.3 he.biology.8 he.numbers_math.3
+   > Each of the eight legs of a spider consists of seven distinct parts.
+   > Spiders (order Araneae) are air-breathing arthropods that have eight limbs, chelicerae with fangs generally able to inject venom, and spinnerets that extrude silk.
+   > The species Bagheera kiplingi was described as herbivorous in 2008, but all other known species are predators, mostly preying on insects and other spiders, although a few large species also take birds and lizards.
+
+== Wikipedia, "Capsaicin"
+   en.biology.8 es.chemistry.105 ar.chemistry.107 he.chemistry.101
+   > In birds, the TRPV1 channel does not respond to capsaicin or related chemicals, but mammalian TRPV1 is very sensitive to it.
+   > Because of the burning sensation caused by capsaicin when it comes in contact with mucous membranes, it is commonly used in food products to provide added spiciness or "heat" (piquancy), usually in the form of spices such as chili powder and paprika.
+   > When capsaicin is ingested, cold milk may be an effective way to relieve the burning sensation due to caseins in milk, and the water of milk acts as a surfactant, allowing the capsaicin to form an emulsion with it.
+
+== Wikipedia, "Pizza"
+   en.countries.1 he.countries.2
+   > Pizza is an Italian dish typically consisting of a flat base of leavened wheat-based dough topped with tomato, cheese, and other ingredients, baked at a high temperature, traditionally in a wood-fired oven.
+
+== Wikipedia, "Pasta"
+   en.countries.1
+   > Pasta (UK: , US: ; Italian: [ˈpasta]) is a type of food typically made from an unleavened dough of wheat flour mixed with water or eggs, and formed into sheets or other shapes, then cooked by boiling or baking.
+
+== Wikipedia, "Flag of Japan"
+   en.countries.2 ko.countries.5 fr.countries.2 ar.countries.7 ja.countries.2
+   > The national flag of Japan is a rectangular white banner with a red circle at its center.
+
+== Wikipedia, "Flag of Canada"
+   en.countries.7 fr.countries.12 he.countries.6 ja.countries.11
+   > The national flag of Canada consists of two vertical red fields and a central white square bearing one stylized red 11-point maple leaf charged in the centre.
+
+== Wikipedia, "Canberra"
+   en.countries.8 ko.countries.10
+   > Canberra was established following the federation of the Australian colonies to serve as the seat of government for the new nation, being a compromise between Sydney and Melbourne, Australia’s two largest cities.
+
+== Wikipedia, "Kimchi"
+   en.countries.10 ko.food.18
+   > Kimchi is a staple food in Korean cuisine and is eaten as a side dish with almost every Korean meal.
+   > Baek-kimchi (백김치) white kimchi, made without chili pepper
+
+== Wikipedia, "Brazil"
+   en.countries.14 ar.countries.8
+   > The official Portuguese name of the land, in original Portuguese records, was the 'Land of the Holy Cross' (Terra da Santa Cruz), but European sailors and merchants commonly called it the 'Land of Brazil' (Terra do Brasil) because of the brazilwood trade.
+   > Brazil has the largest Lusophone population in the world and is the only Portuguese-speaking country in the Americas, where it is the official language.
+   > Covering roughly half of South America's land area, it borders all other countries and territories on the continent except Ecuador and Chile.
+
+== Wikipedia, "Machu Picchu"
+   en.countries.15
+   > Machu Picchu is a 15th-century Inca citadel located in the Eastern Cordillera of southern  Peru  on a mountain ridge at  2,430 meters (7,970 ft).
+
+== Wikipedia, "Maghrebi mint tea"
+   en.countries.16
+   > The tea is traditionally made by the head male in the family and offered to guests as a sign of hospitality.
+   > It is poured into glasses from high above to swirl loose tea leaves to the bottom of the glass, whilst gently aerating the tea to improve its flavor.
+
+== Wikipedia, "Languages of Switzerland"
+   en.countries.18 fr.countries.9 ar.countries.20 ja.countries.10
+   > The four national languages of Switzerland are German, French, Italian, and Romansh.
+
+== Wikipedia, "Swiss franc"
+   en.countries.18
+   > The name of the artist is present on the coins with the standing Helvetia and the herder.
+
+== Wikipedia, "Robot"
+   en.technology.7 he.world.9
+   > It was coined by Czech author Karel Čapek in his play R.U.R.
+
+== Wikipedia, "Diwali"
+   en.holidays.4 ko.holidays.7 fr.holidays.5 he.holidays.9 ja.holidays.7
+   > During the festival, celebrants illuminate their homes, temples and workspaces with diyas (oil lamps), candles, and lanterns.
+
+== Wikipedia, "Hanami"
+   en.holidays.7
+   > The blossom forecast (桜前線, sakura-zensen) "cherry blossom front" is announced each year by the Japan Meteorological Agency and watched carefully by those planning hanami, as the blossoms only last a week or two.
+
+== Wikipedia, "Mid-Autumn Festival"
+   en.holidays.8 ja.holidays.107
+   > Mooncakes, a rich pastry typically filled with sweet-bean or lotus-seed paste, are eaten during this festival.
+   > Making and sharing mooncakes is one of the hallmark traditions of this festival.
+   > Today, it is still an occasion for outdoor reunions among friends and relatives to eat mooncakes and watch the Moon, a symbol of harmony and unity.
+   > The senior person in that household would cut the mooncakes into pieces and distribute them to each family member, signifying family reunion.
+
+== Wikipedia, "Blue whale"
+   en.sea.5 ko.biology.103 ar.sea.5 ja.sea.5 ja.biology.111
+   > Gestation may last 10–12 months, with calves being 6–7 m (20–23 ft) long and weighing 2–3 t (2.0–3.0 long tons; 2.2–3.3 short tons) at birth.
+   > The blue whale is the largest animal known ever to have existed.
+   > Blue whales are filter feeders; their diet consists almost exclusively of krill.
+   > Reaching a maximum confirmed length of 29.9–30.5 m (98–100 ft) and weighing up to 190–200 t (190–200 long tons; 210–220 short tons), it is the largest animal known to have ever existed.
+
+== Wikipedia, "Yawn"
+   en.actions.106 ko.feelings.107 fr.actions.105
+   > Yawning (oscitation) most often occurs in adults immediately before and after sleep, during tedious activities and as a result of its contagious quality.
+   > Observing another person's yawning face (especially their eyes), reading or thinking about yawning, or looking at a yawning picture can cause a person to yawn.
+
+== Wikipedia, "Green"
+   en.art_books.106 es.art_books.103 ko.colors_shapes.4
+   > In the subtractive color system, used in painting and color printing, green is created by a combination of yellow and blue, or yellow and cyan; in the RGB color model, used on television and computer screens, it is one of the additive primary colors, along with red and blue, which are mixed in diffe
+
+== Wikipedia, "Mars"
+   en.astronomy.103 es.astronomy.103 ko.astronomy.6 fr.astronomy.101 he.astronomy.104 ar.astronomy.3 ja.astronomy.107
+   > The red-orange appearance of the Martian surface is caused by iron(III) oxide (nanophase Fe2O3) and the iron(III) oxide-hydroxide mineral goethite.
+   > The outermost layer is the crust, which is on average about 42–56 kilometres (26–35 mi) thick, with a minimum thickness of 6 kilometres (3.7 mi) in Isidis Planitia, and a maximum thickness of 117 kilometres (73 mi) in the southern Tharsis plateau.
+   > The paler plains covered with dust and sand rich in reddish iron oxides were once thought of as Martian "continents" and given names like Arabia Terra (land of Arabia) or Amazonis Planitia (Amazonian plain).
+
+== Wikipedia, "Jupiter"
+   en.astronomy.105 es.astronomy.4 fr.astronomy.102 he.astronomy.102 he.astronomy.7 ja.astronomy.108
+   > It is the largest planet in the Solar System, with a diameter of 142,976 km (88,841 mi) at its equator, giving it a volume 1,321 times that of the Earth.
+
+== Wikipedia, "Tide"
+   en.astronomy.106 es.astronomy.105 fr.astronomy.107 he.astronomy.108 fr.sea.6 ar.sea.8 ja.sea.6 ja.astronomy.103
+   > Tides are the periodic rise and fall of sea level resulting from the differential gravitational forces exerted primarily by the Moon and the Sun, combined with inertial effects associated with the Earth–Moon system's orbital motion and the Earth's rotation.
+
+== Wikipedia, "Andromeda Galaxy"
+   en.astronomy.109 ar.astronomy.109 he.astronomy.107 ja.astronomy.104
+   > Andromeda has a D25 isophotal diameter of about 46.56 kiloparsecs (152,000 light-years) and is approximately 752 kpc (2.5 million light-years) from Earth.
+
+== Wikipedia, "Galaxy"
+   es.astronomy.107
+   > The nearest known quasar, Markarian 231, is about 581 million light-years from Earth, while others have been discovered as far away as UHZ1, roughly 13.2 billion light-years distant.
+   > Cosmological simulations indicate that, 11 billion years ago, it merged with a particularly large galaxy that has been labeled the Kraken.
+
+== Wikipedia, "Dinosaur"
+   es.astronomy.107
+   > Dinosaurs may have appeared as early as the Anisian epoch of the Triassic, approximately 243 million years ago, which is the age of Nyasasaurus from the Manda Formation of Tanzania.
+
+== Wikipedia, "Hedgehog"
+   en.biology.101
+   > Newborn hoglets are blind, with their quills covered by a protective membrane which dries and shrinks over several hours, and falls off after cleaning, allowing the quills to emerge.
+
+== Wikipedia, "Goat"
+   en.biology.101
+   > Juvenile goats are called kids, a term derived from a Scandinavian language, such as Old Norse kið/kith, with the same meaning.
+
+== Wikipedia, "Swan"
+   en.biology.101
+   > Young swans are known as cygnets, from Old French cigne or cisne (diminutive suffix et 'little'), from the Latin word cygnus, a variant form of cycnus 'swan', itself from the Greek κύκνος kýknos, a word of the same meaning.
+
+== Wikipedia, "Photosynthesis"
+   en.biology.102 es.biology.101 ko.biology.5 en.biology.108 es.biology.108 ar.biology.107 ar.biology.111 fr.biology.105 he.biology.104 fr.biology.8 ar.biology.7 ja.biology.7
+   > The term photosynthesis usually refers to oxygenic photosynthesis, a process that releases oxygen as a byproduct of water splitting.
+   > These nutrients are oxidized to produce carbon dioxide and water, and to release chemical energy to drive the organism's metabolism.
+   > Photosynthesis plays a critical role in producing and maintaining the oxygen content of the Earth's atmosphere, and it supplies most of the biological energy necessary for complex life on Earth.
+
+== Wikipedia, "Berry (botany)"
+   en.biology.105 ar.biology.104 fr.biology.103 he.biology.106 ja.biology.105
+   > Berries so defined include grapes, currants, and tomatoes, as well as cucumbers, eggplants (aubergines), persimmons and bananas, but exclude certain fruits that meet the culinary definition of berries, such as strawberries and raspberries.
+
+== Wikipedia, "Copper"
+   en.chemistry.103 es.chemistry.15 fr.chemistry.104
+   > Copper used in buildings, usually for roofing, oxidizes to form a green patina of compounds called verdigris.
+
+== Wikipedia, "Syn-Propanethial-S-oxide"
+   en.chemistry.105 es.gardening.5 ko.cooking.6 fr.chemistry.103 he.chemistry.102
+   > syn-Propanethial S-oxide (or (Z)-propanethial S-oxide), a member of a class of organosulfur compounds known as thiocarbonyl S-oxides (formerly "sulfines"), is a volatile liquid that acts as a lachrymatory agent (triggers tearing and stinging on contact with the eyes).
+
+== Wikipedia, "Mauveine"
+   en.chemistry.108 es.chemistry.106 ar.chemistry.106 fr.chemistry.107 he.chemistry.103
+   > in 1856 while they were attempting to synthesise the phytochemical quinine for the treatment of malaria.
+   > Mauveine, also known as aniline purple and Perkin's mauve, was one of the first synthetic dyes.
+
+== Wikipedia, "William Henry Perkin"
+   en.chemistry.108 es.chemistry.106 ar.chemistry.106 fr.chemistry.107 he.chemistry.103 ja.chemistry.104
+   > Sir William Henry Perkin (12 March 1838 – 14 July 1907) was an English chemist and entrepreneur best known for his serendipitous discovery of the first commercial synthetic organic dye, mauveine, made from aniline.
+   > Though he failed in trying to synthesise quinine for the treatment of malaria, he became successful in the field of dyes after his first discovery at the age of 18.
+   > During the Easter vacation in 1856, Perkin performed some further experiments in the crude laboratory in his apartment on the top floor of his home on Cable Street in east London.
+
+== Wikipedia, "Crochet"
+   en.crochet_knitting.105 es.crochet_knitting.105 ko.crochet_knitting.5 ar.crochet_knitting.110 fr.crochet_knitting.107 he.crochet_knitting.109 fr.crochet_knitting.10 ja.crochet_knitting.8
+   > Crochet (English:  ; French: [kʁɔʃɛ]) is a process of creating textiles by using a crochet hook to interlock loops of yarn, thread, or strands of other materials.
+   > They were done with a hook, possibly developed independently from the Old World, and not tied to any "puberty rites".
+
+== Wikipedia, "Knitting"
+   en.crochet_knitting.105 es.crochet_knitting.105 ko.crochet_knitting.5 he.crochet_knitting.109 fr.crochet_knitting.10 ja.crochet_knitting.8
+   > When done by hand, one uses a pair of knitting needles where the loops are created one at a time.
+
+== Wikipedia, "Holi"
+   en.holidays.106 es.holidays.6 ar.holidays.107 fr.holidays.104 he.holidays.104 ja.colors_shapes.103
+   > It is a cultural celebration that gives Hindus and non-Hindus alike an opportunity to have fun and play with other people by throwing coloured water and powder at each other.
+
+== Wikipedia, "Pancake"
+   en.holidays.107
+   > Charity and school events are organized on Pancake Day: in a "pancake race" each participant carries a pancake in a frying pan.
+
+== Wikipedia, "String vibration"
+   en.music.106 es.music.106 ar.music.105 fr.music.102 he.physics.104 ja.music.102
+   > The velocity of propagation of a wave in a string (v) is proportional to the square root of the force of tension of the string (T) and inversely proportional to the square root of the linear density (μ) of the string:
+
+== Vickhoff et al. 2013, Music structure determines heart rate variability of singers (abstract)
+   en.music.110 es.music.110 ar.music.109 fr.music.104 he.music.102
+   > unison singing of regular song structures makes the hearts of the singers accelerate and decelerate simultaneously (read in a search excerpt)
+
+== Wikipedia, "Snow removal"
+   en.physics.103
+   > The de-icing of roads has historically been accomplished by snowplows or specially designed dump trucks that spread salt, often mixed with sand and gravel, onto slick roads.
+
+== Wikipedia, "Gravitation of the Moon"
+   en.physics.107 es.physics.105 ar.physics.105 fr.astronomy.103 he.astronomy.103 he.physics.7
+   > Because weight is directly dependent upon gravitational acceleration, things on the Moon will weigh only 16.6% (= 1/6) of what they weigh on the Earth.
+
+== Wikipedia, "Ball (association football)"
+   en.sports.107 ko.numbers_math.104 ja.numbers_math.103
+   > Most footballs consist of twelve regular pentagonal and twenty regular hexagonal panels positioned in a truncated icosahedron spherical geometry.
+
+== Search results: Telstar 1970
+   en.sports.107
+   > 12 black pentagons and 20 white hexagons, made to be seen on black-and-white television (Wikipedia list of match balls and others)
+
+== Wikipedia, "Continent"
+   en.world.101
+   > Most English-speaking countries recognize seven continents.
+
+== Wikipedia, "Asia"
+   en.world.101 ar.world.107 he.world.105
+   > Asia (  AY-zhə, UK also  AY-shə) is the largest continent in the world by both land area and population.
+
+== Wikipedia, "Climate of Antarctica"
+   en.world.101
+   > The climate of Antarctica is the coldest and driest on Earth.
+
+== Wikipedia, "Time zone"
+   en.world.106 es.world.105 ar.world.105 fr.world.104 he.world.103 fr.travel_places.17
+   > This variation corresponds to four minutes for every degree of longitude;  for example, when it is solar noon in London, it is about 10 minutes before solar noon in Bristol, which is about 2.5 degrees to the west.
+   > Some areas in a time zone may use a different offset for part of the year, typically one hour ahead during spring and summer, a practice known as daylight saving time (DST).
+   > As an ideal form of the terrestrial time zone system, nautical time zones consist of gores of 15° offset from GMT by a whole number of hours.
+
+== Wikipedia, "Arctic tern"
+   en.world.107 es.world.106 ar.world.106 fr.world.103 he.world.104
+   > The species is strongly migratory, seeing two summers each year as it migrates along a convoluted route from its northern breeding grounds to the Antarctic coast for the southern summer and back again about six months later.
+   > They have a length of 33–36 cm (13–14 in) and a wingspan of 76–85 cm (30–33 in), and weigh around 100 g.
+
+== Wikipedia, "Software bug"
+   en.technology.104 fr.technology.10 ja.technology.10 ja.technology.102
+   > For instance, Thomas Edison wrote the following words in a letter to an associate in 1878:
+   > While Hopper was working on the Mark II and Mark III as a Harvard faculty member in about 1947, operators traced an error in the Mark II to a moth trapped in a relay.
+   > Grace Hopper, a computer pioneer, popularized a story about a moth that caused a problem in an early electromechanical computer.
+   > A software bug is a defect or error in computer software that causes unintended behavior.
+
+== Wikipedia, "Earthworm"
+   en.gardening.102 es.gardening.105 ko.gardening.9 ar.gardening.105 fr.gardening.103 he.gardening.103 ar.gardening.7 ja.biology.104
+   > Earthworm populations depend on both physical and chemical properties of the soil, such as temperature, moisture, pH, salts, aeration, and texture, as well as available food, competition, predation, and the ability of the species to reproduce and disperse.
+   > Earthworms are classified into three main ecophysiological categories: (1) leaf litter- or compost-dwelling worms that are nonburrowing, live at the soil-litter interface and eat decomposing organic matter (epigeic) e.g.
+   > Eisenia fetida; (2) topsoil- or subsoil-dwelling worms that feed on soil, burrow and cast within the soil, creating horizontal burrows in upper 10–30 cm of soil (endogeic); and (3) worms that construct permanent deep vertical burrows which they use to visit the surface to obtain plant material for f
+
+== Wikipedia, "Lumbricus terrestris"
+   es.gardening.105
+   > In North America, the term nightcrawler (or vitalis) is also used, and more specifically Canadian nightcrawler, referring to the fact that the large majority of these worms sold commercially (usually as fishing bait) are from Southern Ontario.
+
+== Wikipedia, "Decimal"
+   en.numbers_math.102 es.numbers_math.103 ja.numbers_math.106
+   > Many numeral systems of ancient civilizations use ten and its powers for representing numbers, possibly because there are ten fingers on two hands and people started counting by using their fingers.
+
+== Wikipedia, "Fibonacci sequence"
+   en.numbers_math.104 ar.numbers_math.103 he.numbers_math.102 ja.nature.101
+   > Field daisies most often have petals in counts of Fibonacci numbers.
+
+== Wikipedia, "Lighthouse"
+   en.sea.103 es.sea.4
+   > Before the development of clearly defined ports, mariners were guided by fires built on hilltops.
+   > This structure was based upon Smeaton's design, but with several improved features, such as the incorporation of rotating lights, alternating between red and white.
+   > Lighthouses mark dangerous coastlines, hazardous shoals, reefs, rocks, and safe entries to harbors; they also assist in aerial navigation.
+
+== Wikipedia, "Day of the Dead"
+   en.countries.102 es.holidays.4 ja.countries.101
+   > Traditions connected with the holiday include honoring the deceased using calaveras and marigold flowers known as cempazúchitl, building home altars called ofrendas with the favorite foods and beverages of the departed, and visiting graves with these items as gifts for the deceased.
+   > During Día de Muertos, the tradition is to build private altars ("ofrendas") containing the favorite foods and beverages, as well as photos and memorabilia, of the departed.
+
+== Wikipedia, "Jólabókaflóð"
+   en.countries.103
+   > These books are then purchased as presents to be gifted on Christmas Eve.
+
+== Wikipedia, "Autumn leaf color"
+   en.biology.112 ar.biology.112 fr.biology.106 he.biology.103 ja.biology.103
+   > The yellow color of autumn leaves is due to carotenoids, the yellow xanthophylls and orange beta-carotene, which are already present in the leaf but simply masked by the intense green of chlorophyll during summer.
+
+== Wikipedia, "Velcro"
+   en.biology.113
+   > He took a close look at the burs of burdock that kept sticking to his clothes and his dog's fur.
+
+== Wikipedia, "Common starling"
+   en.nature.101
+   > The common starling builds an untidy nest in a natural or artificial cavity in which four or five glossy, pale blue eggs are laid.
+
+== Wikipedia, "Honey"
+   es.food.20 ar.food.13
+   > Bees produce honey by gathering and then refining the sugary secretions of plants (primarily floral nectar) or the secretions of other insects, like the honeydew of aphids.
+   > Several cave paintings in Cuevas de la Araña in Spain depict humans foraging for honey at least 8,000 years ago.
+   > Due to honey's high sugar concentration and acidic pH level many microorganisms cannot grow in it and, when properly stored, honey therefore does not spoil.
+   > (However, no edible honey has been found in Egyptian tombs; all such cases have been proven to be other substances or only chemical traces.) The key to preservation is limiting access to humidity.
+
+== Wikipedia, "Human skeleton"
+   es.body_health.5 ar.biology.102 fr.body_health.103 he.biology.102 ja.body_health.9 ja.biology.101
+   > It is composed of around 270 bones at birth – this total decreases to around 206 bones by adulthood after some bones fuse together, not counting accessory bones.
+
+== Wikipedia, "Amazon River"
+   es.nature.6 he.countries.11
+   > The Amazon River in South America is the largest river in the world by discharge volume of water, and the second-longest or longest river system in the world, a title which is disputed with the Nile.
+   > [Munduruku] first came to the attention of Europeans in 1770 when they began a series of widespread attacks on Brazilian settlements along the Amazon River."
+
+== Wikipedia, "Hummingbird"
+   es.animals.10
+   > Hummingbird legs are short with feet having three toes pointing forward and one backward – the hallux.
+   > Across the estimated 375 species, hummingbird weights range from as small as 2.0 grams (0.071 oz) to as large as 20 grams (0.71 oz).
+
+== Wikipedia, "Axolotl"
+   es.animals.11
+   > There currently exists a large captive population of axolotls, with specimens used extensively in scientific research because of their unusual ability to regenerate body parts, including limbs, gills and parts of their eyes and brains.
+   > Axolotls originally inhabited a system of interconnected wetlands and lakes in the highlands of Mexico.
+
+== Wikipedia, "Color wheel"
+   es.colors_shapes.5
+   > The corresponding secondary colors are green, orange, and violet, or purple.
+
+== Wikipedia, "Honeycomb"
+   es.numbers_math.8 ko.colors_shapes.8 ar.colors_shapes.10
+   > A honeycomb is a mass of hexagonal prismatic cells built from beeswax by honey bees in their nests to contain their brood (eggs, larvae, and pupae) and stores of honey and pollen.
+   > Thus, a hexagonal structure uses the least material to create a lattice of cells within a given volume.
+
+== Wikipedia, "Season"
+   es.time_calendar.9
+   > It is Earth's axial tilt that causes the Sun to be higher in the sky during the summer months, which increases the solar flux.
+
+== Wikipedia, "Iguazu Falls"
+   es.travel_places.11
+   > Iguazu is wider but is split into roughly 275 distinct falls and large islands, whereas Victoria has the largest curtain of water in the world, at more than 1,600 m (5,249 ft) wide and over 100 m (328 ft) in height (in low flow, Victoria is split into five by islands but in high flow, it may be unin
+
+== Wikipedia, "La Paz"
+   es.travel_places.17
+   > At an elevation of roughly 3,650 m (11,975 ft) above sea level, La Paz is the highest administrative capital city in the world.
+
+== Wikipedia, "Magnet"
+   es.school_science.6 fr.physics.107 he.physics.101 ar.physics.2 he.physics.2 fr.physics.3 ja.physics.2 ja.physics.101
+   > This magnetic field is invisible but is responsible for the most notable property of a magnet: a force that pulls on other ferromagnetic materials, such as iron, steel, nickel, cobalt, etc.
+   > Since opposite poles (north and south) attract, the North Magnetic Pole is actually the south pole of the Earth's magnetic field.
+   > Materials that can be magnetized, which are also the ones that are strongly attracted to a magnet, are called ferromagnetic (or ferrimagnetic).
+
+== Wikipedia, "Snowflake"
+   es.weather.4 he.weather.7
+   > It is unlikely that any two snowflakes are alike due to the estimated 1019 (10 quintillion) water molecules which make up a typical snowflake, which grow at different rates and in different patterns depending on the changing temperature and humidity within the atmosphere that the snowflake falls thr
+   > Although snowflakes are never perfectly symmetrical, the growth of a non-aggregated snowflake often approximates six-fold radial symmetry, arising from the hexagonal crystalline structure of ice.
+
+== Wikipedia, "Marimba"
+   es.music.5
+   > The marimba ( mə-RIM-bə) is a musical instrument in the percussion family that consists of wooden bars that are struck by mallets.
+
+== Wikipedia, "Promotion (chess)"
+   es.sports.5
+   > Promotion is almost always to a queen, as it is the most powerful piece.
+
+== Wikipedia, "Earth's orbit"
+   es.astronomy.6
+   > One complete orbit takes 365.256 days (1 sidereal year), during which time Earth has traveled 940 million km (584 million mi).
+
+== Wikipedia, "Ocean"
+   es.world.4 ko.sea.6
+   > The ocean is the body of salt water that covers approximately 70.8% of Earth.
+
+== Wikipedia, "Properties of water"
+   es.chemistry.3 ko.chemistry.4 he.chemistry.18 ja.school_science.7
+   > The solid phase of water is known as ice and commonly takes the structure of hard, amalgamated crystals, such as ice cubes, or loosely accumulated granular crystals, like snow.
+   > It is the most abundant substance on the surface of Earth and the only common substance to exist as a solid, liquid, and gas on Earth's surface.
+   > The density varies with temperature, but not linearly: as the temperature increases, the density rises to a peak at 3.98 °C (39.16 °F) and then decreases; the initial increase is unusual because most liquids undergo thermal expansion so that the density only decreases as a function of temperature.
+
+== Wikipedia, "Atmosphere of Earth"
+   es.chemistry.8
+   > By mole fraction (i.e., by quantity of molecules), dry air contains 78.08% nitrogen, 20.95% oxygen, 0.93% argon, 0.04% carbon dioxide, and small amounts of other trace gases (see Composition below for more detail).
+
+== Wikipedia, "Helium"
+   es.chemistry.10 ko.chemistry.16 ja.chemistry.7
+   > A small but well-known use is as a lifting gas in balloons and airships.
+
+== Wikipedia, "Lemon"
+   es.chemistry.12
+   > The juice of the lemon is about 5–6% citric acid, giving it a sour taste.
+
+== Wikipedia, "Soap"
+   es.chemistry.12 ko.chemistry.18
+   > Another class of non-toilet soaps are resin soaps, which are produced in the paper industry by the action of tree rosin with alkaline reagents used to separate cellulose from raw wood.
+   > Soaps are often produced by mixing fats and oils with a base.
+   > The insoluble oil/fat "dirt" becomes associated inside micelles, which are tiny spheres formed from soap molecules with polar hydrophilic (water-attracting) groups on the outside and encasing a lipophilic (fat-attracting) pocket, that shields the oil/fat molecules from the water, making them soluble
+
+== Wikipedia, "Mendeleev's predicted elements"
+   es.chemistry.19 he.chemistry.15
+   > When Mendeleev proposed his periodic table, he noted gaps in the table and predicted that then-unknown elements existed with properties appropriate to fill those gaps.
+
+== Wikipedia, "Speed of light"
+   es.physics.4
+   > The speed of light in vacuum is a universal physical constant denoted c (in ISO and IEC standards c0),  exactly equal to 299792458 m⋅s−1.
+
+== Wikipedia, "Buoyancy"
+   es.physics.8 ar.physics.103 he.physics.103 ja.physics.102
+   > A ship will float even though it may be made of steel (which is much denser than water), because it encloses a volume of air (which is much less dense than water), and the resulting shape has an average density less than that of the water.
+
+== Wikipedia, "Seed"
+   es.biology.2 ko.biology.2
+   > In botany, a seed is a plant structure containing an embryo and stored nutrients in a protective coat called a testa.
+
+== Wikipedia, "Chlorophyll"
+   es.biology.4 he.biology.5
+   > Chlorophyll is any of several related photochemical catalysts and green pigments found in cyanobacteria and in the chloroplasts of algae and plants.
+
+== Wikipedia, "Whale"
+   es.biology.7 ko.animals.8 fr.sea.5 ar.sea.5 ja.sea.5
+   > Whales evolved from land-living mammals, and must regularly surface to breathe air, although they can remain underwater for long periods of time.
+   > Whales are a widely distributed and diverse group of fully aquatic placental marine mammals.
+   > Toothed whales, in contrast, have conical teeth adapted to catching fish or squid.
+
+== Search results: banana genes, NHGRI
+   es.biology.8
+   > many human genes have a recognizable counterpart in the banana; the published shares differ widely (18 to 60 per cent)
+
+== Wikipedia, "Sushi"
+   es.countries.1
+   > The word can be written in various ways in Japanese: in hiragana as すし, using the kanji 鮨 or 鮓, or as the ateji 寿司.
+
+== Wikipedia, "Madrid"
+   es.countries.3
+   > The capital city of both Spain and the surrounding autonomous community of Madrid, it is the political, economic and cultural centre of the country.
+
+== Wikipedia, "Flag of Mexico"
+   es.countries.5
+   > It recalls the legend of a golden eagle sitting on a nopal cactus while devouring a serpent that signaled to the Aztecs where to found their city, Tenochtitlan.
+
+== Wikipedia, "Chile"
+   es.countries.8 fr.countries.17
+   > It is the southernmost country in the world and the closest to Antarctica, extending along a narrow strip of land between the Andes Mountains and the Pacific Ocean.
+   > Soon after, the country engaged in a vastly expensive naval arms race with Argentina amid escalating geopolitical competition and the Puna de Atacama dispute.
+
+== Wikipedia, "Languages of Paraguay"
+   es.countries.9
+   > The Republic of Paraguay is a mostly bilingual country, as the majority of the population uses Spanish and Guaraní.
+
+== Wikipedia, "Mount Fuji"
+   es.countries.11 ja.nature.9
+   > Mount Fuji last erupted from 1707 to 1708.
+   > It is the highest mountain in Japan, the second-highest volcano on any Asian island (after Mount Kerinci on the Indonesian island of Sumatra), and the seventh most prominent peak of an island on Earth.
+
+== Wikipedia, "Istanbul"
+   es.countries.14 ko.countries.15 fr.countries.16 ar.countries.19 he.countries.20 ja.countries.15
+   > Geographically divided between two continents; about two-thirds of its population live in Europe, while the rest reside in Asia.
+
+== Wikipedia, "Moai"
+   es.countries.15
+   > The statues still gazed inland across their clan lands when Europeans first visited the island in 1722, but all of them had fallen by the latter part of the 19th century.
+   > The majority of the ahu are found along the coast and face inland towards the community.
+
+== Wikipedia, "Flag of Nepal"
+   es.countries.16 ko.countries.20
+   > It is the only non-rectangular national flag in the world and the only one that is taller than it is wide.
+
+== Wikipedia, "Coffee ceremony of Ethiopia and Eritrea"
+   es.countries.17
+   > The grounds are brewed three times: the first round of coffee is called awel in Tigrinya, the second kale'i and the third baraka ('to be blessed').
+   > The coffee is brewed by first roasting the green coffee beans over an open flame in a pan.
+
+== Wikipedia, "Geology of Iceland"
+   es.countries.20 fr.countries.8 he.countries.10 ja.countries.9
+   > Iceland lies on the divergent boundary between the Eurasian plate and the North American plate.
+   > Glaciers cover about 11% of Iceland; easily the largest of these is Vatnajökull.
+   > The result is an island characterized by repeated volcanism and geothermal phenomena such as geysers.
+
+== Wikipedia, "Iceland"
+   ko.countries.11
+   > With the widespread availability of geothermal power and the harnessing of many rivers and waterfalls for hydroelectricity, most residents have access to inexpensive hot water, heating, and electricity.
+   > Iceland is on a rift between tectonic plates, and its geologic activity includes geysers and frequent volcanic eruptions.
+
+== Wikipedia, "Douglas Engelbart"
+   es.technology.8
+   > Engelbart applied for a patent in 1967 and received it in 1970, for the wooden shell with two metal wheels (computer mouse – U.S.
+
+== Wikipedia, "Don Quixote"
+   es.art_books.6
+   > Their adventures together begin with Quixote's attack on some windmills which he believes to be ferocious giants.
+
+== Wikipedia, "Red envelope"
+   es.holidays.8
+   > A red envelope, red packet, red pocket, lai see (Chinese: 利是; Cantonese Yale: laih sih), hongbao or ang pau (traditional Chinese: 紅包; simplified Chinese: 红包; pinyin: hóngbāo; Pe̍h-ōe-jī: âng-pau) is a gift of money given during holidays or for special occasions such as weddings, graduations, and bir
+
+== Wikipedia, "Seahorse"
+   es.sea.5 ko.animals.13 fr.biology.5 he.animals.13 ja.biology.6
+   > The male seahorse is equipped with a brood pouch on the ventral, or front-facing, side of the tail.
+
+== Wikipedia, "Neptune"
+   es.astronomy.108
+   > These weather patterns are driven by the strongest sustained winds of any planet in the Solar System, as high as 2,100 km/h (580 m/s; 1,300 mph).
+
+== Wikipedia, "Planet"
+   es.astronomy.108 ko.astronomy.102 ar.astronomy.102 fr.astronomy.106 he.astronomy.102 fr.astronomy.3 ja.astronomy.102
+   > The Solar System has eight planets by the most restrictive definition of the term: the terrestrial planets Mercury, Venus, Earth, and Mars, and the giant planets Jupiter, Saturn, Uranus, and Neptune.
+
+== Wikipedia, "Mercury (planet)"
+   ko.astronomy.102 he.astronomy.102
+   > Mercury is the first planet from the Sun and the smallest in the Solar System.
+
+== Wikipedia, "Strawberry"
+   es.biology.105 ar.food.16
+   > Each apparent 'seed' on the outside of the strawberry is actually an achene, a botanical fruit with a seed inside it.
+
+== Wikipedia, "Olympic symbols"
+   es.colors_shapes.106 ko.sports.102 ar.colors_shapes.103 fr.colors_shapes.102 he.sports.103 ja.colors_shapes.108
+   > The five rings on the flag represent the inhabited continents of the world (the Americas considered as one continent).
+   > It contains the colours blue, black, red, yellow, and green, which are common on national flags globally.
+   > The Olympic rings consist of five interlocking rings, coloured blue, yellow, black, green, and red on a white field.
+
+== Wikipedia, "Maillard reaction"
+   es.cooking.105
+   > The Maillard reaction ( MY-ar(d); French: [majaʁ]) is a chemical reaction between amino acids and reducing sugars to create melanoidins, the compounds that give browned food its distinctive flavor.
+
+== Wikipedia, "Piñata"
+   es.holidays.105 ar.holidays.9
+   > The Mayan tradition was similar to the modern piñata tradition, including blindfolding the participant hitting the piñata.
+
+== Wikipedia, "Candlemas"
+   es.holidays.106
+   > Whoever draws the bean on Epiphany must also prepare tamales, believed to echo Mexico's pre-Christian past with its offerings of maize.
+   > Dressing and adoration of the Christ Child and family meals with tamales on Candlemas are an important Mexican tradition.
+
+== Wikipedia, "Mariachi"
+   es.music.107 ja.countries.102
+   > The usual mariachi group today consists of as many as eight violins, two trumpets and at least one guitar, including a high-pitched Mexican Vihuela and an acoustic bass guitar called a guitarrón, and all players take turns singing lead and doing backup vocals.
+   > Mariachi (US: , UK: , Spanish: [maˈɾiaʧi]) is a genre of regional Mexican music dating back to at least the 18th century, evolving over time in the countryside of various regions of western Mexico.
+
+== Wikipedia, "Charro"
+   es.music.107
+   > One of the most notable gangs were called "the silver ones" or the "plateados." These thieves dressed like traditional wealthy charros, adorning their clothing and saddles with silver, channeling the image of elite horseman.
+
+== Wikipedia, "Olympic-size swimming pool"
+   es.sports.105
+   > The length of 50 metres (164 ft) must be between the touch pads at the end of each lane, if they are used.
+
+== Wikipedia, "Earth"
+   es.world.101 ja.astronomy.4
+   > Earth is rounded into an ellipsoid with a circumference of about 40,000 km (24,900 mi).
+   > Earth rotates around its own axis in slightly less than a day (in about 23 hours and 56 minutes).
+   > Earth is the third planet from the Sun and the only astronomical object known to harbor life.
+
+== Wikipedia, "Sea breeze"
+   es.weather.105 ar.weather.104 ja.weather.102
+   > By contrast, a land breeze or offshore breeze is a wind that blows in the night from a landmass toward or onto a large body of water.
+   > A sea breeze or onshore breeze is a wind that blows in the afternoon from a large body of water toward or onto a landmass.
+
+== Wikipedia, "Binary number"
+   es.technology.104 ko.technology.6 ar.technology.108 fr.technology.103 he.technology.102 ja.numbers_math.104
+   > Because of its straightforward implementation in digital electronic circuitry using logic gates, the binary system is used by almost all modern computers and computer-based devices, as a preferred system of use, over various other human techniques of communication, because of the simplicity of the l
+
+== Wikipedia, "Sea turtle"
+   es.sea.103
+   > In the extreme case, females return to the same beach where they hatched.
+
+== Wikipedia, "Andean condor"
+   es.countries.101
+   > With a maximum wingspan of 3.3 m (10 ft 10 in) and weight of 15 kg (33 lb), the Andean condor is one of the largest flying birds in the world, and is generally considered to be the largest bird of prey in the world.
+   > It flaps its wings on rising from the ground, but after attaining a moderate elevation it flaps its wings very rarely, relying on thermals to stay aloft.
+
+== Wikipedia, "Tofu"
+   ko.food.7
+   > Korean: 두부; RR: dubu) or bean curd is a food prepared by pressing the curds of coagulated soy milk into solid white blocks of varying softness: 'silken', 'soft', 'firm', and 'extra (or super) firm'.
+
+== Korean Wikipedia, "김치"
+   ko.food.18
+   > 소금에 절인 배추나, 무 등을 고춧가루, 파, 마늘 등의 양념에 버무린 뒤 발효시켜 만든다.
+
+== Wikipedia, "Ondol"
+   ko.home.6
+   > Ondol (ON-dol; , Korean: 온돌; Hanja: 溫突/溫堗; Korean pronunciation: [on.dol]) or gudeul (구들; [ku.dɯl]) is a Korean traditional underfloor heating system that uses direct heat transfer from wood smoke to heat the underside of a thick masonry floor.
+
+== Wikipedia, "Basalt"
+   ko.nature.8
+   > Basalt (UK:   BAH-salt; US:   buh-SALT) is an aphanitic (fine-grained) extrusive igneous rock formed from the rapid cooling of low-viscosity lava rich in magnesium and iron (mafic lava) exposed at or very near the surface of a rocky planet or moon.
+
+== Wikipedia, "Jeju Island"
+   ko.nature.8 ko.travel_places.8
+   > The island was formed by the eruption of a submarine volcano approximately 2 million years ago.
+
+== Wikipedia, "Owl"
+   ko.animals.16 ar.animals.9 he.animals.17
+   > Owls have binocular vision, but they must rotate their entire heads to change the focus of their view because, like most birds, their eyes are fixed in their sockets.
+   > Owls' heads are capable of swiveling through an angle of roughly 270° in either direction, easily enabling them to see behind them without relocating the torso.
+   > Owls are birds from the telluravian order Strigiformes (), typified by an upright posture, a large, broad head on a hypermobile neck, binocular vision, binaural hearing, sharp talons, and flight feathers adapted for silent pursuit.
+
+== Wikipedia, "Chipmunk"
+   ko.animals.19
+   > Many species of chipmunk will commonly carry food items in their cheek pouches back to their burrows to eat or store for winter, and this seed storing behavior contributes to the dispersal and establishment of seedlings and fungi in forests.
+
+== Seen by everybody
+   ko.colors_shapes.1 ar.people_family.2 he.people_family.11 ar.numbers_math.2 he.body_health.2 ar.nature.2 ar.animals.2 ar.clothing.2 ar.cooking.2 he.cooking.2 ar.physics.1 he.physics.1 he.chemistry.1 ar.chemistry.1 ar.chemistry.2 he.chemistry.4 he.animals.2 he.animals.3 he.biology.2 ar.time_calendar.2 he.time_calendar.2 ar.travel_places.3 ar.astronomy.2 he.sea.2 ar.colors_shapes.1 ja.colors_shapes.1 ja.biology.4 ar.music.6
+   > colours everyone can see: ripe bananas, chicks, lemons
+   > words of the family and plain everyday sights: an uncle is a brother of a parent, a grandmother the mother of a mother; five fingers, two eyes; sunrise in the morning; elephants have big ears and a trunk; shoes, hats, spoons, knives; a feather is light; salt and sugar are white and dissolve; cats and dogs; seven days in a week; red and white make pink
+
+== Wikipedia, "Degree (angle)"
+   ko.numbers_math.6
+   > A degree (in full, a degree of arc, arc degree, or arcdegree), usually denoted by ° (the degree symbol), is a unit of measurement of a plane angle in which one full rotation is assigned the value of 360 degrees.
+
+== Wikipedia, "Prime number"
+   ko.numbers_math.8
+   > A prime number (or a prime) is a natural number greater than 1 that is not a product of two smaller natural numbers.
+
+== Wikipedia, "Winter solstice"
+   ko.time_calendar.9 he.time_calendar.8
+   > For that hemisphere, the winter solstice is the day with the shortest period of daylight and longest night of the year, and when the Sun is at its lowest arc in the sky.
+   > In the Northern Hemisphere, this is the December solstice (December 21 or 22) and in the Southern Hemisphere, this is the June solstice (June 20 or 21).
+
+== Wikipedia, "Gwanghwamun"
+   ko.travel_places.12
+   > Gwanghwamun (Korean: 광화문; Hanja: 光化門) is the main and south gate of the palace Gyeongbokgung, in Jongno District, Seoul, South Korea.
+
+== Wikipedia, "Korea Train Express"
+   ko.travel_places.14
+   > The current maximum operating speed for trains in regular service is 305 km/h (190 mph), though the infrastructure is designed for 350 km/h (217 mph).
+
+== Wikipedia, "Baengnokdam"
+   ko.travel_places.19
+   > There is a crater lake on Hallasan called Baengnokdam (백록담; 白鹿潭), meaning "white deer lake".
+
+== Wikipedia, "Hangul"
+   ko.school_science.5
+   > As Hanja was poorly suited for representing the Korean language, and because its difficulty contributed to high illiteracy, Joseon king Sejong the Great (r.
+
+== Wikipedia, "High-altitude cooking"
+   ko.school_science.9 fr.cooking.103 ja.cooking.105
+   > At elevated altitudes, any cooking that involves boiling or steaming generally requires compensation for lower temperatures because the boiling point of water is lower at higher altitudes due to the decreased atmospheric pressure.
+
+== Wikipedia, "Hanbok"
+   ko.clothing.6
+   > The hanbok is fundamentally composed of a jeogori (top), baji (trousers), chima (skirt), and the po (coat).
+
+== Korean Wikipedia, "열대야"
+   ko.weather.8
+   > 일본 기상청은 열대야에 대한 통계는 따로 발표하지 않고, "하루 최저 기온이 25°C 이상인 날"에 대한 통계는 발표하고 있어, 신문이나 방송사 등에서는 편의상 이를 보도의 근거로 활용하고 있다.
+   > 대한민국에서도 국립국어원 신어 자료집 2004년도 판에서 초열대야란 신어에 대해 "방 밖의 온도가 섭씨 25도보다 훨씬 더 높은, 아주 무더운 밤"이라고 풀이하고 있다.
+
+== Wikipedia, "Helianthus annuus"
+   ko.gardening.6
+   > Although immature flower buds exhibit this behaviour, the mature flowering heads point in a fixed (and typically easterly) direction throughout the day.
+
+== Wikipedia, "Gayageum"
+   ko.music.6
+   > The instrument traditionally has 12 strings, though some more recent variants have 18, 21 or 25 strings.
+
+== Wikipedia, "Taekwondo"
+   ko.sports.6
+   > Taekwondo (; Korean: 태권도; [t̪ʰɛ.k͈wʌ̹n.d̪o] ) is a Korean martial art and combat sport involving primarily kicking techniques and punching.
+
+== Korean Wikipedia, "씨름"
+   ko.sports.9
+   > 씨름은 상대방의 허리와 다리에 감은 샅바를 잡고, 경기가 시작되면 발을 제외한 몸의 일부가 땅에 먼저 닿은 사람이 진다.
+
+== Wikipedia, "Orbit of the Moon"
+   ko.astronomy.3
+   > It orbits Earth in the prograde direction and completes one revolution relative to the Vernal Equinox and the fixed stars in about 27.3 days (a tropical month and a sidereal month), and one revolution relative to the Sun in about 29.5 days (a synodic month).
+
+== Wikipedia, "Coffee bean"
+   ko.world.6
+   > A coffee bean is a seed from the Coffea plant and the source for coffee.
+
+== Wikipedia, "Vitamin C"
+   ko.world.9
+   > Vitamin C or ascorbate is a water-soluble vitamin found in citrus and other fruits and vegetables.
+
+== Wikipedia, "Cellular respiration"
+   ko.chemistry.6
+   > Cellular respiration is the process of oxidizing biological fuels using an inorganic electron acceptor, such as oxygen, to drive production of adenosine triphosphate (ATP), which stores chemical energy in a biologically accessible form.
+
+== Wikipedia, "Red cabbage"
+   ko.chemistry.9 fr.chemistry.13 ar.chemistry.9 ja.chemistry.12
+   > In acidic soils, the leaves grow more reddish; in neutral soils, they will grow more purple, while an alkaline soil will produce rather greenish-yellow coloured cabbages.
+   > The red cabbage (purple-leaved varieties of Brassica oleracea Capitata Group) is a kind of cabbage, also known as Blaukraut after preparation.
+   > It is red, pink, or magenta in acids (pH < 7), purple in neutral solutions (pH ≈7), and ranges from blue to green to yellow in alkaline solutions (pH > 7).
+   > When cooking, red cabbage will normally turn blue; adding vinegar or acidic fruit to the pot is necessary to retain the cabbage's red colour.
+
+== Wikipedia, "Rust"
+   ko.chemistry.10 fr.chemistry.10 ar.chemistry.16 ja.chemistry.10
+   > Rust is a mixture of iron oxides formed by the reaction of iron and oxygen in the catalytic presence of water or air moisture, ranging in color from red-orange to reddish-brown.
+
+== Wikipedia, "Hydrogen"
+   ko.chemistry.21
+   > It is the lightest and most abundant chemical element in the universe, constituting about 75% of all normal matter.
+
+== Wikipedia, "Mirror"
+   ko.physics.3
+   > A mirror, also known as a looking glass, is an object that reflects an image.
+
+== Wikipedia, "Static electricity"
+   ko.physics.6
+   > The familiar phenomenon of a static shock – more specifically, an electrostatic discharge – is caused by the neutralization of a charge.
+
+== Wikipedia, "David Scott"
+   ko.physics.8
+   > On their return to the LM, Scott, before the television camera, dropped a hammer and a feather to demonstrate Galileo's theory that objects in a vacuum will drop at the same rate.
+
+== Wikipedia, "Thermal conductivity and resistivity"
+   ko.physics.9
+   > Gases generally have low thermal conductivity, and pure metals have high thermal conductivity.
+
+== Wikipedia, "Blood"
+   ko.biology.3
+   > The blood cells are mainly red blood cells (erythrocytes), white blood cells (leukocytes), and (in mammals) platelets (thrombocytes).
+
+== Wikipedia, "Pollination"
+   ko.biology.4
+   > Pollinating agents can be animals such as insects, for example bees, beetles or butterflies; birds, and bats; water; wind; and even plants themselves.
+
+== Wikipedia, "Yogurt"
+   ko.biology.8
+   > Yogurt (UK: ; US: ; Turkish: yoğurt, pronounced [joˈuɾt]), also spelled yoghurt, is a food produced by bacterial fermentation of milk.
+
+== Wikipedia, "Seoul"
+   ko.countries.3
+   > Seoul, officially Seoul Special Metropolitan City, is the capital and largest city of South Korea, and the largest city in the whole of Korea.
+
+== Wikipedia, "Flag of South Korea"
+   ko.countries.6
+   > The national flag of the Republic of Korea (South Korea), commonly known as the Taegeukgi (Korean: 태극기; Hanja: 太極旗), consists of three components: a white rectangular background, a red and blue taegeuk in its center, accompanied by four black trigrams, one in each corner.
+
+== Wikipedia, "Giza pyramid complex"
+   ko.countries.9 ar.countries.5 he.countries.5
+   > The Giza pyramid complex (also called the Giza necropolis) in Egypt is home to the Great Pyramid, the pyramid of Khafre, and the pyramid of Menkaure, along with their associated pyramid complexes and the Great Sphinx.
+
+== Wikipedia, "Netherlands"
+   ko.countries.13
+   > By the 13th century windmills had come into use to pump water.
+   > The inventiveness of the traders led to insurance and retirement funds as well as phenomena such as the boom-bust cycle, the world's first asset-inflation bubble, the tulip mania of 1636–1637, and the world's first bear raider, Isaac Le Maire.
+
+== Search results: Bangkok's name
+   ko.countries.16
+   > 168 letters, Thais say Krung Thep
+
+== Wikipedia, "Nile"
+   ko.countries.17
+   > The Nile is a major north-flowing river in northeast Africa which empties into the Mediterranean Sea.
+
+== Wikipedia, "Value-added tax"
+   ko.business.11
+   > Because VAT is included in the price index to which state benefits such as pensions and welfare payments are linked in some countries, as well as public sector pay, some of the apparent revenue is churned – i.e.
+   > Because sales tax is only submitted at the final sale to the consumer, the government has little information to verify that a sale has been made or at what price, making enforcement difficult.
+
+== Wikipedia, "Satellite navigation"
+   ko.technology.9 fr.technology.7 ja.technology.7
+   > Satellite navigation devices determine their location (longitude, latitude, and altitude/elevation) to high precision (within a few centimeters to meters) using time signals transmitted along a line of sight by radio from satellites.
+
+== Korean Wikipedia, "천상열차분야지도"
+   ko.money_shopping.7
+   > 대한민국에서 2007년 1월 22일부터 발행된 만원권 뒷면 배경에 약식으로 모사한 천상열차분야지도가 그려졌다.
+
+== Wikipedia, "Sejong the Great"
+   ko.money_shopping.7
+   > It described hundreds of symptoms and over 10,000 treatments.
+   > Historian Park Kwon Soo argued the inconsistencies were not mistakes, and were instead merely due to the differing locations of Beijing and Seoul.
+
+== Korean Wikipedia, "시조"
+   ko.art_books.6
+   > 시조는 형태적 특성에 따라 몇 갈래로 나뉘는데 이중 평시조는 초장, 중장, 종장으로 구성되는 3장과, 하나의 장에 2개의 구로 구성되는 6구와 한국어의 특징인 끊어 읽기 단위인 4번의 음보(신칭 마디)로 구성되는 틀을 지닌 정형시이다.
+
+== Wikipedia, "Tteokguk"
+   ko.holidays.4
+   > Eating tteokguk on New Year's Day is traditionally believed to grant good luck for the year and confer one sal (a year of age).
+
+== Wikipedia, "Chuseok"
+   ko.holidays.5
+   > 'autumn evening'), also known as Hangawi (한가위; [han.ɡa.ɥi]; from Old Korean, "the great middle [of autumn]"), is a major Korean mid-autumn harvest festival which occurs on the 15th day of the 8th month of the lunisolar calendar, on the full moon.
+   > As a celebration of the good harvest, Koreans visit their ancestral hometowns and share a feast of traditional food such as songpyeon.
+
+== Korean Wikipedia, "백일잔치"
+   ko.holidays.9
+   > 9월 22일 이전에 태어난 아이는 그 해에 백일잔치를 치르지만 9월 23일 이후에 태어난 아이는 해를 넘기고 백일잔치를 치르게 된다.
+   > 옛날에는 유아 사망율이 높다보니 100일을 못 넘기고 죽는 아기가 많았으므로 100일을 넘기는 것을 축하하기 시작했다고 한다.
+
+== Wikipedia, "Seawater"
+   ko.sea.5 he.chemistry.21 ja.chemistry.15 ja.chemistry.106
+   > This means that every kilogram (roughly one liter by volume) of seawater has approximately 35 grams (1.2 oz) of dissolved salts (predominantly sodium (Na+) and chloride (Cl−) ions).
+   > Scientific theories behind the origins of sea salt started with Sir Edmond Halley in 1715, who proposed that salt and other minerals were carried into the sea by rivers after rainfall washed it out of the ground.
+   > Halley termed this process "continental weathering".
+
+== Wikipedia, "Crab"
+   ko.sea.7
+   > Many crabs can run swiftly sideways ("crabwise"), though others walk forwards, and some can swim.
+
+== Wikipedia, "Cervical vertebrae"
+   ko.body_health.103 fr.body_health.110 he.body_health.101
+   > Most mammals have seven cervical vertebrae, with the only three known exceptions being the manatee with six, the two-toed sloth with five or six, and the three-toed sloth with nine.
+
+== Wikipedia, "Giraffe"
+   ko.body_health.103 fr.body_health.110 he.body_health.101
+   > Samotherium was a particularly important transitional fossil in the giraffe lineage, as the length and structure of its cervical vertebrae were between those of a modern giraffe and an okapi, and its neck posture was likely similar to the former's.
+   > The long neck results from a disproportionate lengthening of the cervical vertebrae, not from the addition of more vertebrae.
+
+== Wikipedia, "Bone conduction"
+   ko.body_health.104
+   > Bone conduction is one reason why a person's voice sounds different to them when it is recorded and played back.
+
+== Wikipedia, "Gat (hat)"
+   ko.clothing.106
+   > It is made from bamboo or horsehair with a bamboo frame and is partly transparent.
+
+== Wikipedia, "Korea Standard Time"
+   ko.time_calendar.105
+   > South Korea has one time zone, Korea Standard Time (UTC+9), which is abbreviated KST.
+
+== Search results: pajeon on rainy days
+   ko.weather.104
+   > several Korean food pages: pajeon and makgeolli are the usual rainy-day meal, and the sizzling is said to sound like rain
+
+== Wikipedia, "Knitting chart"
+   ko.crochet_knitting.104
+   > Chart patterns which use symbols in a chart.
+
+== Wikipedia, "Bulb"
+   ko.cooking.105
+   > In botany, a bulb is a short underground stem with fleshy leaves or leaf bases that function as food storage organs during dormancy.
+
+== Wikipedia, "Samul nori"
+   ko.music.104
+   > As per its name, samul nori is performed with four traditional Korean musical instruments: a small gong kkwaenggwari, the larger gong jing, an hourglass-shaped drum janggu; and a barrel drum called buk.
+
+== Wikipedia, "Haenyeo"
+   ko.sea.104
+   > With each dive, haenyeo plunge up to 20 metres (66 ft) deep and hold their breath typically for 1–3 minutes, practicing a rapid, whistling breathing technique called 'sumbisori'.
+
+== Wikipedia, "Sonar"
+   ko.sea.107
+   > "Sonar" can refer to one of two types of technology: passive sonar means listening for the sound made by vessels; active sonar means emitting pulses of sounds and listening for echoes.
+   > In that test, Fessenden demonstrated depth sounding, underwater communications (Morse code) and echo ranging, detecting an iceberg at a 2-mile (3.2 km) range.
+
+== Wikipedia, "Effect of spaceflight on the human body"
+   ko.astronomy.103
+   > A 2024 assessment noted that "well-known problems include bone loss, heightened cancer risk, vision impairment, weakened immune systems, and mental health issues...
+   > On April 29, 2013, scientists in Rensselaer Polytechnic Institute, funded by NASA, reported that, during spaceflight on the International Space Station, microbes seem to adapt to the space environment in ways "not observed on Earth" and in ways that "can lead to increases in growth and virulence".
+
+== Wikipedia, "Nuri (rocket)"
+   ko.astronomy.105
+   > 'world'), also known as KSLV-II (Korean Space Launch Vehicle-II), is an expendable, three-stage-to-orbit, small-lift launch vehicle, the second one developed by South Korea, and the successor to Naro-1 (KSLV-1) It is developed by Korea Aerospace Research Institute (KARI).
+   > Nuri made its second flight on 21 June 2022, 07:00 UTC, with a payload of 1,500 kg (3,300 lb) including a 1,300 kg (2,900 lb) dummy satellite payload and a 180 kg (400 lb) performance verification satellite (PVSAT) including four cube satellites.
+
+== Wikipedia, "Ethylene"
+   ko.biology.104
+   > Ethylene is also an important natural plant hormone and is used in agriculture to induce ripening of fruits.
+
+== Wikipedia, "Electric battery"
+   ko.chemistry.105
+   > At low temperatures, a battery cannot deliver as much power.
+   > As such, in cold climates, some car owners install battery warmers, which are small electric heating pads that keep the car battery warm.
+
+== Wikipedia, "Doppler effect"
+   ko.physics.103
+   > Compared to the emitted sound, the received sound has a higher pitch during the approach, identical at the instant of passing by, and lower pitch during the recession.
+
+== Wikipedia, "Diffuse sky radiation"
+   ko.physics.104
+   > Because its wavelengths are shorter,  blue light is more strongly scattered than the longer-wavelength lights, red or green.
+
+== Korean Wikipedia, "학년"
+   ko.school_science.105
+   > 그런데 한국에서는 각 학년이 3월 2일에 시작되어 다음해 2월 말에 끝나는 것으로 되어 있다.
+
+== Wikipedia, "Jikji"
+   ko.art_books.104
+   > Printed during the Goryeo Dynasty in 1377, it is the world's oldest extant book printed with movable metal type.
+
+== Korean Wikipedia, "동지팥죽"
+   ko.holidays.104
+   > 붉은 팥의 색이 잡귀와 역귀(疫鬼)를 물리친다고 여겨 동짓날 팥죽을 쑤어 조상과 가신(家神)에게 올리고 대문, 담, 부엌 등 집 안팎에 뿌리는 풍속이 있었다.
+
+== Korean Wikipedia, "500원 주화"
+   ko.money_shopping.105
+   > 앞면에는 대한민국에 서식하는 철새 가운데 하나인 두루미(학)가 그려져 있고 500원을 뜻하는 "오백원"이라는 글이 쓰여져 있다.
+
+== Korean Wikipedia, "한글"
+   ko.technology.104
+   > 기본 모음'ㆍ, ㅡ, ㅣ'를 보면 'ㆍ'(아래아)는 양(陽)인 하늘(天)을 본떠 만들고, 'ㅡ'는 음(陰)인 땅(地)을 본떠 만들었으며, 'ㅣ'는 음과 양의 중간자인 인간(人)의 형상을 본떠 만들었다.
+   > 훈민정음 해례본에는 자음과 모음 각각의 창제 원리가 상세히 설명되어 기본 자음 5자(ㄱ, ㄴ, ㅁ, ㅅ, ㅇ)는 발음 기관의 모양을 추상화하고, 기본 모음 3자(ㆍ, ㅡ, ㅣ)는 천지인 3재를 상징하여 창제되었고 다른 글자들이 획을 덧붙이는 방식으로 만들어졌다고 밝히고 있다.
+
+== Wikipedia, "Tree"
+   ko.world.104
+   > The number of trees in the world, according to a 2015 estimate, is 3.04 trillion, of which 1.39 trillion (46%) are in the tropics or sub-tropics, 0.61 trillion (20%) in the temperate zones, and 0.74 trillion (24%) in the coniferous boreal forests.
+
+== Wikipedia, "Milky Way"
+   ko.world.104
+   > The galaxy is estimated to contain 100–400 billion stars and at least that number of planets.
+
+== Wikipedia, "Soohorang and Bandabi"
+   ko.countries.102
+   > Soohorang is a white tiger and Bandabi is an Asiatic black bear.
+
+== Wikipedia, "International Space Station"
+   ko.astronomy.108 ja.astronomy.111
+   > 'Sunrise'), also known as the Functional Cargo Block (Russian: Функционально-грузовой блок), was the inaugural component of the ISS.
+   > The ISS travels prograde (with Earth's rotation, west to east) at an average speed of 28,200 km/h (17,500 mph), and completes 15.5 orbits per day (92.9 minutes per orbit).
+   > Its orbit takes it at 28,200 km/h (17,500 mph), roughly every 93 minutes around Earth, 15.5 times a day.
+
+== Wikipedia, "Aldebaran"
+   ar.astronomy.103
+   > The name Aldebaran comes from Arabic al Dabarān (الدبران), meaning 'the follower', because it seems to follow the Pleiades.
+
+== Wikipedia, "Islamic calendar"
+   ar.astronomy.106
+   > Traditionally, this is based on actual observation of the first crescent of the new moon (al-hilāl, the beginning part; Arabic: هلال), which marks the end of the previous lunar cycle (and hence the previous month), and so marks the beginning the new month.
+
+== Wikipedia, "Egg tooth"
+   ar.biology.101 he.biology.101
+   > It allows the hatchling to penetrate the eggshell from inside and break free.
+
+== Wikipedia, "Tadpole"
+   ar.biology.103 he.biology.4 ja.animals.101
+   > In most cases this larval stage is a limbless free-living organism that has a tail and is referred to as a tadpole, although in a few cases (e.g., in the Breviceps and Probreviceps genera of frogs) direct development occurs in which the larval stage is confined within the egg.
+   > As a frog tadpole matures it gradually develops its limbs, with the back legs growing first and the front legs second.
+
+== Wikipedia, "Oud"
+   ar.music.106
+   > The Arabic: العود (al-ʿūd or oud) literally denotes a thin piece of wood similar to the shape of a straw.
+
+== Wikipedia, "Lute"
+   ar.music.106
+   > The words lute and oud possibly derive from Arabic al-ʿoud (العود - literally means "the wood").
+   > Henry George Farmer notes the similarity between al-ʿūd and al-ʿawda ("the return" – of bliss).
+
+== Wikipedia, "Camera obscura"
+   ar.physics.104
+   > Middle Eastern physicist Ibn al-Haytham (known in the West by the Latinised Alhazen) (965–1040) extensively studied the camera obscura phenomenon in the early 11th century.
+   > The human eye (and that of many other animals) works much like a camera obscura, with rays of light entering an opening (pupil), getting focused through a convex lens and passing a dark chamber before forming an inverted image on a smooth surface (retina).
+
+== Wikipedia, "Robot jockey"
+   ar.sports.106
+   > A robot jockey is commonly used in camel racing as a replacement for human jockeys.
+
+== Wikipedia, "Algorithm"
+   ar.technology.104
+   > Here, alghoarismi or algoritmi is the Latinization of Al-Khwarizmi's name; the text starts with the phrase Dixit Algoritmi, or "Thus spoke Al-Khwarizmi".
+
+== Wikipedia, "Al-Khwarizmi"
+   ar.technology.104
+   > Around 820, he worked at the House of Wisdom in Baghdad, the contemporary capital city of the Abbasid Caliphate.
+
+== Wikipedia, "Arabic numerals"
+   ar.numbers_math.102
+   > The term Hindu–Arabic numerals is also used because the positional notation originated in India (Hindustan).
+
+== Wikipedia, "Antarctica"
+   ar.world.107 he.world.105
+   > Models of Antarctic geography suggest that this current, as well as a feedback loop caused by lowering CO2 levels, caused the creation of small yet permanent polar ice caps.
+   > Antarctica is the coldest, driest, and windiest continent on average, and has the highest average elevation.
+   > Native species of animals include mites, nematodes, penguins, seals and tardigrades.
+
+== Wikipedia, "Aïn Séfra"
+   ar.weather.106 ja.countries.105
+   > It lightly snowed on 18 February 1979 for the first time in recorded history, and again on 16 December 2016
+   > Snow has been recorded on rare occasions.
+   > yellow spring) is a municipality in Naâma Province, Algeria.
+
+== Wikipedia, "Date palm"
+   ar.gardening.106
+   > There is archaeological evidence of date cultivation in Arabia since the 6th millennium BCE.
+
+== Wikipedia, "Dead Sea"
+   ar.sea.101 he.nature.7
+   > With a salinity of 342 g/kg, or 34.2% (in 2011), it is one of the world's saltiest bodies of water, 9.6 times as salty as the ocean—and has a density of 1.24 kg/L, which makes swimming similar to floating.
+   > As of 2025, the lake's surface is 439.78 metres (1,443 ft) below sea level, making its shores the lowest land-based elevation on Earth.
+   > The Dead Sea (Arabic: اَلْبَحْر الْمَيِّت, romanized: al-Baḥr al-Mayyit; or اَلْبَحْر الْمَيْت, al-Baḥr al-Mayt; Hebrew: יַם הַמֶּלַח, romanized: Yam hamMelaḥ), also known by other names, is a landlocked salt lake bordered by Jordan to the east, the West Bank to the west and Israel to the southwest.
+
+== Wikipedia, "Hoarding (animal behavior)"
+   ko.animals.19
+   > This behavior plays an important part in seed dispersal, as those seeds that are left uneaten will have a chance to germinate, thus enabling plants to spread their populations effectively.
+
+== Wikipedia, "Wool"
+   fr.clothing.108 ja.crochet_knitting.10
+   > After collection, wool is sorted and cleaned before it is carded or combed and made into yarn, felt, insulation, fertilizer, or other products.
+   > Its irregular crimp gives yarn considerable bulk and traps air.
+   > Scouring may be as simple as a bath in warm water or as complicated as an industrial process using detergent and alkali in specialized equipment.
+   > Sheep were domesticated 9,000 to 11,000 years ago, but early sheep were hairy rather than woolly.
+
+== Wikipedia, "AZERTY"
+   fr.technology.107
+   > AZERTY ( ə-ZUR-tee) is a specific layout for all the characters of the Latin alphabet on typewriter keys and computer keyboards.
+
+== Wikipedia, "QWERTY"
+   fr.technology.107
+   > QWERTY ( KWUR-tee) is a keyboard layout for Latin-script alphabets; the name comes from the order of the first six keys on the top letter row of the keyboard: QWERTY.
+
+== Wikipedia, "Louis Braille"
+   fr.art_books.106 ja.art_books.112
+   > He presented his work to his peers for the first time in 1825.
+   > Louis Braille ( BRAYL; French: [lwi bʁɑj] ; 4 January 1809 – 6 January 1852) was a French educator and the inventor of a reading and writing system named after him, braille, intended for use by visually impaired people.
+
+== Wikipedia, "Croissant"
+   fr.countries.101 ja.cooking.102
+   > This bakery, which served Viennese specialties including the kipferl and the Vienna loaf, quickly became popular and inspired French imitators (and the concept, if not the term, of viennoiserie).
+   > It is buttery and flaky, inspired by the shape of the Austrian kipferl, but using the Viennoiserie yeast-leavened laminated dough.
+
+== Wikipedia, "Eiffel Tower"
+   fr.countries.102 ar.countries.2
+   > Depending on the ambient temperature, the top of the tower may shift away from the sun by up to 18 cm (7 in) due to thermal expansion of the metal on the side facing the sun.
+   > The Eiffel Tower (  EYE-fəl; French: Tour Eiffel [tuʁ ɛfɛl] ) is a lattice tower on the Champ de Mars in Paris, France.
+
+== Wikipedia, "Ice skating"
+   fr.physics.102 he.physics.106 ja.physics.103
+   > With this they fully explained the low friction with nothing else but macroscopic physics, whereby the frictional heat generated between skate and ice melts a layer of ice.
+
+== Wikipedia, "Montgolfier brothers"
+   fr.physics.103 he.physics.109
+   > The king proposed to launch two convicted criminals, but it is most likely that the inventors decided to send a sheep, a duck, and a rooster aloft first.
+
+== Wikipedia, "History of the metre"
+   fr.physics.105
+   > The mètre was introduced, defined as one ten-millionth of the shortest distance from the North Pole to the equator passing through Paris, assuming an Earth flattening of ⁠1/334⁠.
+
+== Wikipedia, "Tour de France"
+   fr.sports.102 ja.countries.103
+   > The rider with the lowest cumulative time is the leader of the race and wears the yellow jersey.
+
+== Wikipedia, "Stellar nucleosynthesis"
+   he.astronomy.109 ja.astronomy.110
+   > In astrophysics, stellar nucleosynthesis is the creation of chemical elements by nuclear reactions within stars.
+   > That theory was begun by Fred Hoyle in 1946 with his argument that a collection of very hot nuclei would assemble thermodynamically into iron.
+
+== Wikipedia, "Iron"
+   he.astronomy.109
+   > These two proteins play essential roles in oxygen transport by blood and oxygen storage in muscles.
+   > The body of an adult human contains about 4 grams (0.005% body weight) of iron, mostly in hemoglobin and myoglobin.
+
+== Wikipedia, "Geology of the Moon"
+   he.astronomy.110 he.astronomy.111
+   > The majority of basaltic eruptions occurred between about 3 and 3.5 Ga ago, though some mare samples have ages as old as 4.2 Ga.
+   > The oldest of the Mg-suite rocks have crystallization ages of about 3.85 Ga.
+   > Six locations were sampled directly during the crewed Apollo program landings from 1969 to 1972, which returned 382 kilograms (842 lb) of lunar rock and lunar soil to Earth.
+
+== Wikipedia, "Japan Standard Time"
+   fr.travel_places.17
+   > Japan Standard Time (日本標準時, Nihon Hyōjunji; JST), or Japan Central Standard Time (中央標準時, Chūō Hyōjunji; JCST), is the standard time zone in Japan, 9 hours ahead of UTC (UTC+09:00).
+
+== Wikipedia, "Pasteurization"
+   he.school_science.106
+   > Pasteurization is named after French microbiologist Louis Pasteur, whose research in the 1860s demonstrated that thermal processing would deactivate unwanted microorganisms in wine.
+
+== Wikipedia, "Rhubarb"
+   fr.food.14
+   > × hybridum, were grown as vegetable crops in England and Scandinavia.
+
+== Wikipedia, "Biscuit"
+   fr.food.17
+   > The word biscuit comes from the Old French word bescuit, which was derived from the Latin words bis ('twice') and coquere, coctus ('to cook', 'cooked'), and, hence, means 'twice-cooked'.
+   > Savoury biscuits are called crackers or biscuits for cheese.
+
+== Wikipedia, "Thumb"
+   fr.body_health.4
+   > Has two phalanges rather than three
+   > Having a skeleton of phalanges, joined by hinge-like joints that provide flexion toward the palm of the hand
+
+== Wikipedia, "Elephant"
+   fr.animals.17
+   > This includes trumpeting, bellowing, roaring, growling, barking, snorting, and rumbling.
+
+== Wikipedia, "Sum of angles of a triangle"
+   fr.numbers_math.9 he.numbers_math.9
+   > In a Euclidean space, the sum of angles of a triangle equals a straight angle (180 degrees, π radians, two right angles, or a half-turn).
+
+== Wikipedia, "Transport in Venice"
+   fr.travel_places.10 ar.travel_places.17 he.travel_places.13
+   > The main means of public transportation consists of motorised waterbuses (vaporetti) which ply regular routes along the Grand Canal and between the city's islands.
+   > In the 19th century, a causeway to the mainland brought the railroad to Venice.
+   > Venice subsequently carved out a sphere of influence in the Mediterranean known as the Duchy of the Archipelago, and captured Crete.
+
+== Wikipedia, "Archimedes' principle"
+   fr.school_science.10
+   > Archimedes' principle allows the buoyancy of any floating object partially or fully immersed in a fluid to be calculated.
+
+== Wikipedia, "Denim"
+   fr.clothing.9 ja.clothing.109
+   > Denim originated as a contraction of the French phrase sergé de Nîmes ('serge from Nîmes').
+
+== Wikipedia, "Coccinellidae"
+   fr.gardening.7 ja.gardening.8
+   > Most coccinellid species are carnivorous predators, preying on insects such as aphids and scale insects.
+   > Many of the species have conspicuous aposematic (warning) colours and patterns, such as red with black spots, that warn potential predators that they taste bad.
+
+== Wikipedia, "Solfège"
+   fr.music.5
+   > The tonic sol-fa method popularised the seven syllables commonly used in English-speaking countries: do (spelt doh in tonic sol-fa), re, mi, fa, so(l), la, and ti (or si) (see below).
+
+== Wikipedia, "Saxophone"
+   fr.music.9
+   > The saxophone (often referred to colloquially as the sax) is a type of single-reed woodwind instrument with a conical body, usually made of brass.
+
+== Wikipedia, "Tennis scoring system"
+   fr.sports.8
+   > Some believe that clock faces were used to keep score on court, with a quarter move of the minute hand to indicate a score of 15, 30, and 45.
+   > The origins of the 15, 30, and 40 scores are believed to be medieval French.
+
+== Wikipedia, "Star"
+   fr.astronomy.1
+   > A star shines for most of its active life due to the thermonuclear fusion of hydrogen into helium in its core.
+   > Early European astronomers such as Tycho Brahe identified new stars in the night sky (later termed novae), suggesting that the heavens were not immutable.
+   > Many other stars are visible to the naked eye at night; their immense distances from Earth make them appear as fixed points of light.
+
+== Wikipedia, "Rings of Saturn"
+   fr.astronomy.6 he.astronomy.5 ja.astronomy.7
+   > Saturn has the most extensive and complex ring system of any planet in the Solar System.
+   > The rings consist of particles in orbit around the planet, ranging from micrometers to meters in size, and are made almost entirely of water ice, with a trace component of rocky material.
+
+== Wikipedia, "Moonlight"
+   fr.astronomy.7 ja.astronomy.6
+   > Moonlight (or moonshine) is light from the surface of the Moon, consisting mostly of reflected sunlight, and some earthlight.
+
+== Wikipedia, "Taxi"
+   fr.world.8 ja.world.8
+   > The word taxicab is a compound word formed as a contraction of taximeter and cabriolet.
+   > In most European languages that word has taken on the meaning of a convertible car.
+
+== Wikipedia, "Sodium chloride"
+   fr.chemistry.1
+   > In its edible form, common table salt, it is commonly used as a condiment and food preservative.
+   > Sodium chloride , is an ionic compound with the chemical formula NaCl, representing a 1:1 ratio of sodium and chloride ions.
+
+== Wikipedia, "Antoine Lavoisier"
+   fr.chemistry.15
+   > In France it is taught as Lavoisier's Law and is paraphrased from a statement in his Traité Élémentaire de Chimie: "Nothing is lost, nothing is created, everything is transformed." Mikhail Lomonosov (1711–1765) had previously expressed similar ideas in 1748 and proved them in experiments; others who
+   > Lavoisier's experiments supported the law of conservation of mass.
+
+== Wikipedia, "fr:Antoine Lavoisier"
+   fr.chemistry.15
+   > La maxime « Rien ne se perd, rien ne se crée, tout se transforme » attribuée à Lavoisier, est inspirée du philosophe grec présocratique Anaxagore : « Rien ne naît ni ne périt, mais des choses déjà existantes se combinent, puis se séparent de nouveau », énonciation qui, grâce aux travaux expérimentau
+   > Elle démontre aussi qu'un corps qui se liquéfie n'est pas un corps qui se transforme en un autre, comme le postule la théorie aristotélicienne, mais que le même élément chimique peut, selon les conditions de pression et de température, changer d'état.
+
+== Wikipedia, "Vegetable oil"
+   fr.chemistry.17
+   > Oils can be heated to temperatures significantly higher than the boiling point of water, 100 °C (212 °F), and used to fry foods.
+
+== Wikipedia, "Oil"
+   fr.chemistry.17 ja.chemistry.17
+   > Oil is any nonpolar chemical substance that is composed primarily of hydrocarbons and is hydrophobic and lipophilic.
+
+== Wikipedia, "Refraction"
+   fr.physics.7 ar.physics.10 ja.physics.7
+   > Looking at a straight object, such as a pencil in the figure here, which is placed at a slant, partially in the water, the object appears to bend at the water's surface.
+   > This causes the pencil to appear higher and the water to appear shallower than it really is.
+
+== Wikipedia, "Lever"
+   fr.physics.11 ja.physics.10
+   > The earliest remaining writings regarding levers date from the third century BC and were provided, by common belief, by the Greek mathematician Archimedes, who famously stated "Give me a lever (long enough and a fulcrum on which to place it), and I shall move the world".
+
+== Wikipedia, "Root"
+   fr.biology.1 ar.biology.4 ja.biology.2
+   > Their primary functions are anchorage, uptake (absorption) of water and dissolved minerals, and conduction of these resources to the shoot.
+   > In vascular plants, the roots are the organs of a plant that are modified to provide anchorage for the plant and take in water and nutrients into the plant body, which allows plants to grow taller and faster.
+
+== Wikipedia, "Cell (biology)"
+   fr.biology.6 ja.biology.5
+   > The cell is the basic structural and functional unit of all forms of life or organisms.
+
+== Wikipedia, "Bat"
+   fr.biology.9 ar.biology.9 ja.biology.9
+   > Bats are the only mammals capable of sustained flight, as opposed to the gliding of flying squirrels, colugos and sugar gliders.
+   > Instead of flapping its wings continuously while flying, Onychonycteris probably switched between flaps and glides in the air.
+
+== Wikipedia, "Mayfly"
+   fr.biology.10 ja.biology.11
+   > Dolania americana has the shortest adult lifespan of any mayfly: the adult females of the species live for less than five minutes.
+   > On the face of the sun its countenance gazes, then all of a sudden nothing is there!" The Roman lawyer Cicero wrote philosophically of them in his Tusculan Disputations, noting Aristotle's remark that the mayfly's life is just one day, and that compared to eternity, human life too is almost as brief
+   > The mouthparts are designed for chewing and consist of a flap-like labrum, a pair of strong mandibles, a pair of maxillae, a membranous hypopharynx and a labium.
+
+== Wikipedia, "Fungus"
+   fr.biology.11 ar.food.9 ja.biology.10
+   > Fungi include symbionts of plants, animals, or other fungi and also parasites.
+   > These organisms are classified in the biological kingdom Fungi.
+   > Lichens are a symbiotic relationship between fungi and photosynthetic algae or cyanobacteria.
+
+== Wikipedia, "Mushroom"
+   he.biology.9 ar.food.9
+   > Mushrooms grow from underground mycelium and can expand rapidly under favorable conditions.
+   > A mushroom is the fleshy, spore-bearing fruiting body of a fungus, typically produced above ground on soil or another food source.
+
+== Wikipedia, "Geography of Italy"
+   fr.countries.5 he.countries.9
+   > Italy, whose territory largely coincides with the homonymous geographical region, is located in southern Europe and comprises the long, boot-shaped Italian Peninsula crossed by the Apennines, the southern side of Alps, the large plain of the Po Valley and some islands including Sicily and Sardinia.
+
+== Wikipedia, "Italy"
+   he.countries.2
+   > Finally, in 1870, as France abandoned Rome during the Franco-Prussian War, the Italians captured the Papal States and completed the unification of Italy, after which the capital was moved to Rome.
+   > Rome is the capital of Italy; other major cities include Milan, Naples, Turin, Palermo, Bologna, Florence, Genoa, Bari, and Venice.
+
+== Wikipedia, "Gelato"
+   he.countries.2
+   > 'frozen') refers to a specific type of ice cream of Italian origin.
+
+== Wikipedia, "Kangaroo"
+   fr.countries.11 ja.countries.6
+   > Council road signs often list phone numbers for callers to report injured animals.
+   > As a result, "kangaroo crossing" signs are commonplace in Australia.
+   > A collision with a vehicle is capable of killing a kangaroo.
+
+== Wikipedia, "Andes"
+   fr.countries.17
+   > As the uplift of the Andes created a rain shadow on the western fringes of Chile, ocean currents and prevailing winds carried moisture away from the Chilean coast.
+
+== Wikipedia, "Culture of Senegal"
+   fr.countries.18
+   > Hospitality, in theory, is highly valued and is widely considered part of national identity.
+   > The Wolof word for hospitality is "teranga," and it is so identified with the pride of Senegal that the national football team is known as Les Lions de la Téranga.
+
+== Wikipedia, "Indonesia"
+   fr.countries.19 ja.countries.16
+   > Comprising more than 17,000 islands—including Sumatra, Java, Sulawesi, and parts of Borneo and New Guinea—it is the world's largest archipelagic state and the 14th-largest country by area.
+   > Indonesia is an equatorial archipelago of coastal plains, mountains, and volcanic islands.
+
+== Wikipedia, "Equator"
+   fr.countries.21
+   > On the equinoxes (approximately 20 March and 23 September) the subsolar point crosses Earth's equator at a shallow angle, sunlight shines perpendicular to Earth's axis of rotation, and all latitudes have nearly a 12-hour day and 12-hour night.
+
+== Wikipedia, "Complementary colors"
+   fr.art_books.6 ja.art_books.8
+   > In the traditional RYB color model, the complementary color pairs are red–green, yellow–purple, and blue–orange.
+   > Modern color theory uses either the RGB additive color model or the CMY subtractive color model, and in these, the complementary pairs are red–cyan, green–magenta (one of the purples), and blue–yellow.
+   > The shadow of an object appears to contain some of the complementary color of the object.
+
+== Wikipedia, "Haiku"
+   fr.art_books.8 ja.art_books.6
+   > Among modern poems, traditionalist haiku continue to use the 5-7-5 pattern while free form haiku do not.
+   > Traditional haiku is usually fixed verse that consists of 17 on, in three phrases of five, seven, and five on, respectively.
+   > Traditional Japanese haiku consist of three phrases composed of 17 morae (called on in Japanese) in a 5, 7, 5 pattern that include a kireji or "cutting word" and a kigo or seasonal reference.
+
+== Wikipedia, "King cake"
+   fr.holidays.6
+   > It is a crown-shaped brioche dough decorated with candied fruit and coarse sugar.
+   > A paper crown is included with purchased cakes to crown the "king" or "queen" who finds the "fève" or bean, or coin hidden inside the cake.
+
+== Wikipedia, "Dragon dance"
+   fr.holidays.7
+   > According to the Han dynasty text Luxuriant Dew of the Spring and Autumn Annals by Dong Zhongshu, as part of a ritual to appeal for rain, clay figures of the dragons were made and children or adults may then perform a dance.
+   > The dance is performed by a team of experienced dancers who manipulate a long flexible giant puppet of a dragon using poles positioned at regular intervals along the length of the dragon.
+   > The Chinese dragon is a symbol of China's culture, and it is believed to bring good luck to people, therefore the longer the dragon is in the dance, the more luck it will bring to the community.
+
+== Wikipedia, "Eid al-Fitr"
+   fr.holidays.9
+   > Many families have a tradition of buying new clothes for their children during the holiday.
+   > It is a time for people to attend prayer services, put on their best clothes (referred to as bayramlık, often purchased just for the occasion), visit all their loved ones (such as relatives, neighbors, and friends), and pay their respects to the deceased with organised visits to cemeteries.
+   > After the salat, Muslims celebrate the Eid al-Fitr in various ways with food being a central theme, which also gives the holiday the nickname "Sweet Eid" or "Sugar Feast".
+   > Markets and neighborhoods in several countries become especially lively as people buy new clothing, gifts, and festive meals, while charitable giving and community gatherings remain central elements of the celebration.
+
+== Wikipedia, "Hanukkah"
+   fr.holidays.10 he.holidays.6
+   > The central observance is the lighting of a Hanukkah menorah, a nine-branched candelabrum with places for eight ceremonial lights and one additional candle, the shamásh (שַׁמָּשׁ, 'attendant'), which is used to light the others.
+   > Other common practices include prayers such as Hallel and Al HaNissim, singing Hanukkah songs, playing dreidel, and eating dairy products and fried foods, such as latkes, bimuelos, and sufganiyot.
+   > Fried foods – such as latkes (potato pancakes), jelly doughnuts (sufganiyot) and Sephardic bimuelos – are eaten to commemorate the importance of oil during the celebration of Hanukkah.
+
+== Wikipedia, "Raisin"
+   ar.food.7 he.food.7
+   > The word raisin is commonly used for the dried dark-colored seedless grape, while sultana is a golden-colored dried grape, and currant is a dried small Black Corinth seedless grape.
+
+== Wikipedia, "Sleep in fish"
+   ar.animals.3
+   > In birds and mammals, sleep is defined by eye closure and the presence of typical patterns of electrical activity in the brain, including the neocortex, but fish lack eyelids and a neocortex.
+   > Port Jackson sharks and draughtsboard sharks can lay flat on the bottom with their eyes closed for extended periods, with less sensitivity to electrical stimulation  and their metabolic rate is reduced during such periods.
+
+== Wikipedia, "Polar bear"
+   ar.animals.12
+   > The polar bear is white or yellowish-furred with black skin and a thick layer of fat.
+   > The skin, including the nose and lips, is black and absorbs heat.
+
+== Wikipedia, "Camel"
+   ar.animals.15
+   > It is a common myth that a camel stores water in its hump, but the humps in fact are reservoirs of fatty tissue, which can be used as a reserve source of calories, not water.
+
+== Wikipedia, "Algebra"
+   ar.numbers_math.9
+   > The word algebra comes from the Arabic term الجبر (al-jabr), which originally referred to the surgical treatment of bonesetting.
+
+== Wikipedia, "Ibn Battuta"
+   ar.travel_places.19
+   > Ibn Battuta (; 24 February 1304–1368/1369) was a Maghrebi Muslim traveller, explorer, and scholar from Tangier, Morocco.
+   > You must visit my brother Fariduddin in India, Rukonuddin in Sind, and Burhanuddin in China.
+
+== Wikipedia, "Bombyx mori"
+   ar.clothing.8
+   > The silkworm's preferred food are the leaves of white mulberry, though they may eat other species of mulberry, and even leaves of other plants.
+
+== Wikipedia, "Association football"
+   ar.sports.7
+   > Two teams of eleven players each compete to get the ball into the other team's goal (between the posts and under the bar), thereby scoring a goal.
+   > Each team consists of a maximum of eleven players (excluding substitutes), one of whom must be the goalkeeper.
+
+== Wikipedia, "Altair"
+   ar.astronomy.7
+   > It is an abbreviation of the Arabic phrase النسر الطائر Al-Nasr Al-Ṭā'ir, "the flying eagle".
+   > Altair is an A-type main-sequence star with an apparent visual magnitude of 0.77 and is one of the vertices of the Summer Triangle asterism; the other two vertices are marked by Deneb and Vega.
+
+== Wikipedia, "Steam"
+   ar.chemistry.3
+   > Superheated or saturated steam is invisible; however, wet steam, a visible mist or aerosol of water droplets, is often referred to as  "steam".
+   > Steam is water vapor, often mixed with air or an aerosol of liquid water droplets.
+
+== Wikipedia, "Jabir ibn Hayyan"
+   ar.chemistry.12
+   > Jabir was generally known by the kunya Abū Mūsā ("Father of Mūsā"), or sometimes Abū ʿAbd Allāh ("Father of ʿAbd Allāh"), and by the nisbas (attributive names) al-Ṣūfī, al-Azdī, al-Kūfī, or al-Ṭūsī.
+
+== Wikipedia, "Insect"
+   ar.biology.3 he.biology.8
+   > Insects have an exoskeleton, a three-part body (head, thorax and abdomen), three pairs of jointed legs, compound eyes, and a pair of antennae.
+   > (2016) places the insects among the Hexapoda, six-legged animals with segmented bodies; their closest relatives are the Diplura (bristletails).
+
+== Wikipedia, "Cairo"
+   ar.countries.1 ar.countries.4
+   > Cairo is the capital and largest city of Egypt and the Cairo Governorate.
+   > Located near the Nile Delta, the predecessor city was Fustat.
+
+== Wikipedia, "Flag of Lebanon"
+   ar.countries.6
+   > Centered on the white stripe is a green cedar of Lebanon tree (Cedrus libani), touching both red stripes.
+
+== Wikipedia, "Leaning Tower of Pisa"
+   ar.countries.9
+   > The Leaning Tower of Pisa (Italian: torre pendente di Pisa [ˈtorre penˈdɛnte di ˈpiːza, - ˈpiːsa]), or simply the Tower of Pisa (torre di Pisa), is the campanile, or freestanding bell tower, of Pisa Cathedral.
+   > Work on the ground floor of the white marble campanile began on 14 August 1173 during a period of military success and prosperity.
+
+== Wikipedia, "Morocco"
+   ar.countries.11
+   > It has coastlines on the Mediterranean Sea to the north and the Atlantic Ocean to the west, and has land borders with Algeria to the east; the Spanish exclaves of Ceuta, Melilla and Peñón de Vélez de la Gomera along the north, which it claims together with several small Spanish-controlled islands; a
+   > Morocco is situated in the northwestern extremity of North Africa, with an extensive coastline along the North Atlantic Ocean to the west and the Mediterranean Sea to the north.
+
+== Wikipedia, "Petra"
+   ar.countries.14
+   > Famous for its rock-cut architecture and water conduit systems, Petra is also called the "Rose City" because of the colour of the sandstone from which it is carved.
+
+== Wikipedia, "Coat of arms of Australia"
+   ar.countries.15
+   > It depicts a shield, containing symbols of Australia's six states, and is held up by native Australian animals, the kangaroo and the emu.
+   > It consisted of a shield in the centre, the seven pointed star on a wreath as the crest above it, and a kangaroo and an emu using its foot to help the kangaroo to support the shield, all on a bed of green grass with a scroll containing the motto "Advance Australia" (the same motto as the unofficial 
+
+== Wikipedia, "Ecuador"
+   ar.countries.16
+   > The country's name means literally "Equator" in the Spanish language, truncated from the Spanish official name, República del Ecuador (lit.
+
+== Wikipedia, "Mona Lisa"
+   ar.art_books.4
+   > The Mona Lisa is a half-length portrait painting by the Italian artist Leonardo da Vinci.
+   > Psychoanalyst Sigmund Freud theorized that Leonardo imparted an approving smile from his mother, Caterina, onto the Mona Lisa and other works like The Baptism of Christ, Virgin of the Rocks, and The Virgin and Child with Saint Anne.
+   > The painting's novel qualities include the subject's enigmatic expression, the monumentality of the composition, the subtle modelling of forms, and the atmospheric illusionism.
+
+== Wikipedia, "One Thousand and One Nights"
+   ar.art_books.7
+   > Scheherazade start telling one tale (The Fisherman and the jinni), but does not end it before the morning arrives.
+
+== Wikipedia, "Chinese New Year"
+   ar.holidays.5 ja.holidays.9
+   > Marking the end of winter and the beginning of spring, this festival takes place from Chinese New Year's Eve (the evening preceding the first day of the year) to the Lantern Festival, held on the 15th day of the year.
+   > Windows and doors may be decorated with red paper-cuts and couplets representing themes such as good fortune, happiness, wealth, and longevity.
+   > Other activities include lighting firecrackers and giving money in red envelopes.
+
+== Wikipedia, "Olive"
+   he.food.13
+   > The fruit is a small drupe, 1–2.5 cm (3⁄8–1 in) long when ripe.
+   > In raw fruit, polyphenol content, as measured by the Folin method, is 117 mg/100 g in black olives and 161 mg/100 g in green olives, compared with 55 and 21 mg/100 g for extra-virgin and virgin olive oil respectively.
+   > A 100-gram (3+1⁄2-ounce) reference serving of cured green olives provides 609 kilojoules (146 kilocalories) of food energy, is a rich source of vitamin E (25% of the Daily Value, DV), and contains a large amount of sodium (104% DV); other nutrients are insignificant.
+
+== Wikipedia, "Carrot"
+   he.food.16
+   > Heirloom variants may be white, yellow, red, purple, or black.
+   > Carrots are typically orange in colour due to their beta-carotene content, which makes them a rich source of vitamin A.
+
+== Wikipedia, "Nail (anatomy)"
+   he.body_health.6 ja.body_health.6
+   > Thus, in humans, the nail of the index finger grows faster than that of the little finger; and fingernails grow up to four times faster than toenails.
+   > Fingernails and toenails are made of a tough rigid protein called alpha-keratin, a polymer also found in the claws, hooves, and horns of vertebrates.
+
+== Wikipedia, "Femur"
+   he.body_health.7
+   > The femur is the only bone in the upper leg and the longest bone in the human body.
+
+== Wikipedia, "Stalactite"
+   he.nature.10
+   > A stalactite (UK: , US: ; from Ancient Greek  σταλακτός (stalaktós) 'dripping', from  σταλάσσειν (stalássein) 'to drip') is a mineral formation that hangs from the ceiling of caves, hot springs, or man-made structures such as bridges and mines.
+
+== Wikipedia, "Stalagmite"
+   he.nature.10
+   > is a type of rock formation that rises from the floor of a cave due to the accumulation of material deposited on the floor from ceiling drippings.
+
+== Wikipedia, "Waggle dance"
+   he.animals.10
+   > By performing this dance, successful foragers can share information about the direction and distance to patches of flowers yielding nectar and pollen, to water sources, or to new nest-site locations with other members of the colony.
+
+== Wikipedia, "Cube"
+   he.colors_shapes.7
+   > It has eight vertices and twelve straight edges of the same length, so that these edges form six square faces of the same size.
+
+== Wikipedia, "Stop sign"
+   he.colors_shapes.9
+   > In many countries, the sign is a red octagon with the word STOP, in either English, the national language of that particular country, or both, displayed in white or yellow.
+
+== Wikipedia, "Left- and right-hand traffic"
+   he.travel_places.16
+   > While many of the countries using LHT were part of the British Empire, others such as Indonesia, Japan, Nepal, Bhutan, Macau, Thailand, and Mozambique were not.
+   > Many former British colonies in the region have always been LHT, including Australia, New Zealand, Fiji, Kiribati, Solomon Islands, Tonga, and Tuvalu; and nations that were previously administered by Australia: Nauru and Papua New Guinea.
+   > The United Kingdom is LHT, but two of its overseas territories, Gibraltar and the British Indian Ocean Territory, are RHT.
+
+== Wikipedia, "Hebrew alphabet"
+   he.school_science.7
+   > In the traditional form, the Hebrew alphabet is an abjad consisting only of consonants, written from right to left.
+
+== Wikipedia, "Arabic script"
+   he.school_science.7
+   > The script is written from right to left in a cursive style, in which most letters are written in slightly different forms according to whether they stand alone or are joined to a following or preceding letter.
+
+== Wikipedia, "Guitar"
+   he.music.7
+   > The guitar is a stringed musical instrument that is usually fretted (with some exceptions) and typically has six or twelve strings, though guitars with seven, eight and nine strings also exist.
+
+== Wikipedia, "Ludwig van Beethoven"
+   he.music.8
+   > There he wrote the document now known as the Heiligenstadt Testament, a letter to his brothers that records his thoughts of suicide due to his growing deafness and his resolution to continue living for and through his art.
+
+== Wikipedia, "Sleep in space"
+   he.astronomy.8
+   > Weitz said that on Skylab he could not sleep vertically despite being weightless, so removed the metal frame in his sleeping bag and slept horizontally on it.
+   > They lie in a sleeping bag which is strapped to the wall.
+
+== Wikipedia, "Litmus"
+   he.chemistry.12
+   > The main use of litmus is to test whether a solution is acidic or basic, as blue litmus paper turns red under acidic conditions, and red litmus paper turns blue under basic or alkaline conditions, with the color change occurring over the pH range 4.5–8.3 at 25 °C (77 °F).
+   > In an acidic medium, blue litmus paper turns red, while in a basic or alkaline medium, red litmus paper turns blue.
+
+== Wikipedia, "Lid"
+   he.physics.10
+   > Some containers have a plastic film heat-sealed onto the container, often called a lidding film.
+   > A study of cooking dishes in the Aegean region from the Neolithic to the Iron Age noted an absence of surviving lids, although there was some evidence to suggest lids may have been used.
+
+== Wikipedia, "France"
+   he.countries.1
+   > Its capital, largest city and main cultural and economic centre is Paris, with a metropolitan population of over 13 million.
+
+== Wikipedia, "Chopsticks"
+   he.countries.3
+   > Originating in China, chopsticks later spread to other parts of the Sinosphere, such as Korea, Japan and Vietnam.
+
+== Wikipedia, "Flag of Switzerland"
+   he.countries.7
+   > The Swiss flag is square, instead of the rectangular shape typical for national flags.
+
+== Wikipedia, "Fjord"
+   he.countries.13
+   > Areas with extensive fjords demonstrate an extreme example of the coastline paradox: Norway's coastline is estimated to be 29,000 km (18,000 mi) long with its nearly 1,200 fjords, but only 2,500 km (1,600 mi) long when excluding the fjords.
+   > In physical geography, a fjord (  FYORD, fee-ORD; also spelled fiord, a variant most common in New Zealand English) is a long, relatively narrow sea inlet with steep sides or cliffs in a valley created by a former glacier, which has since become inundated with water.
+
+== Wikipedia, "Kilt"
+   he.countries.14
+   > Although there are still a few people who wear a kilt daily, it is generally owned or hired to be worn at weddings or other formal occasions and may be worn by anyone regardless of nationality or descent.
+   > A kilt (Scottish Gaelic: fèileadh [ˈfeːləɣ]) is a garment resembling a wrap-around knee-length skirt, made of twill-woven worsted wool with heavy pleats at the sides and back and traditionally a tartan pattern.
+
+== Wikipedia, "Vatican City"
+   he.countries.16
+   > With an area of 0.49 square kilometres (0.19 mi2) and population of about 882, Vatican City is both the smallest country by area and the least populous.
+   > Ruled by the pope, it is an enclave within the city of Rome, Italy, and serves as the administrative centre of the Catholic Church.
+
+== Wikipedia, "Written Chinese"
+   he.countries.17
+   > As the different Sinitic varieties diverged, a situation of diglossia developed, with speakers of otherwise mutually unintelligible varieties able to communicate through writing using Literary Chinese.
+   > The ancient character 兄 (xiōng) meaning 'elder brother' continues to be used in idioms and formal writing, whereas 哥 is used in daily conversation in most Chinese dialects.
+   > Literacy requires the memorization of thousands of characters; college-educated Chinese speakers know approximately 4,000 characters.
+
+== Wikipedia, "Black swan"
+   he.countries.18
+   > The black swan (Cygnus atratus) is a large waterbird, a species of swan which breeds mainly in the southeast and southwest regions of Australia.
+
+== Wikipedia, "Mute swan"
+   he.countries.18
+   > Typically measuring 140 to 160 cm (55 to 63 in) in length, this large swan is wholly white in plumage, with an orange beak bordered with black.
+   > It is native to much of Europe and parts of Asia and (as a rare winter visitor) the far north of Africa.
+
+== Wikipedia, "Tango"
+   he.countries.19
+   > Tango is a partner and social dance that originated in the 1880s along the Río de la Plata, the natural border between Argentina and Uruguay.
+   > The tango was born in the impoverished port areas of these countries from a combination of Argentine Milonga, Spanish-Cuban Habanera, and Uruguayan Candombe celebrations.
+
+== Wikipedia, "Sunflowers (Van Gogh series)"
+   he.art_books.6
+   > The first series, executed in Paris in 1887, depicts the flowers lying on the ground, while the second set, made a year later in Arles, shows a bouquet of sunflowers in a vase.
+
+== Wikipedia, "Brazilian Carnival"
+   he.holidays.7
+   > In the southeastern cities of Rio de Janeiro, São Paulo, and Vitória, huge organized parades are led by samba schools.
+
+== Wikipedia, "Starfish"
+   he.sea.6
+   > Traditionally, starfish were thought to lack a centralized brain.
+
+== Wikipedia, "Camellia sinensis"
+   ja.food.14
+   > Tea leaves used to make white tea, yellow tea, green tea, oolong, dark tea (which includes pu'er tea) and black tea (aka red tea) are all made from two of the five varieties of C.
+
+== Wikipedia, "Sōmen"
+   ja.food.19
+   > Sōmen (Japanese: 素麺), somyeon (Korean: 소면; Hanja: 素麵), sùmiàn (Chinese: 素麵) or soomin (Okinawan: 素麺) is a very thin noodle made of wheat flour, less than 1.3 mm in diameter.
+
+== Wikipedia, "Udon"
+   ja.food.19
+   > Udon (うどん or 饂飩) is a thick noodle made from wheat flour, used in Japanese cuisine.
+
+== Wikipedia, "ja:富士山頂郵便局"
+   ja.nature.9
+   > 富士山頂郵便局（ふじさんちょうゆうびんきょく）は、静岡県富士宮市にある郵便局である。民営化前の分類では無集配特定郵便局であった。毎年、7月中旬から8月下旬までの夏山シーズン限定で開設される、日本一高い場所にある郵便局である。
+
+== Wikipedia, "ja:助数詞"
+   ja.animals.20
+
+== Wikipedia, "ja:虹"
+   ja.colors_shapes.7
+   > 第二次世界大戦後に文部省が作った理科教科書はパーカーの単元別教科書をモデルにしていたが、虹は7色として、パーカーらの考えは受け継がなかった。これによって「アメリカでは虹は6色、日本では7色」と別れることになった。
+   > 英語圏では虹の七色を覚えるために「Richard of York gave Battle in vain」（ヨークのリチャードの挑戦はむなしかった）という語呂合わせがある。日本でも「せき・とう・おう・りょく・せい・らん・し」と覚える方法があった。日本もアメリカも、その他の近代科学の成果を受け入れた国々なら「ニュートンの虹は七色説」が教えられた。
+   > 欧米では1700年 - 1800年代の色彩学者のあいだでは、ニュートンの「虹は七色」説は否定されて、六色説が主流になっていた。明治中頃までには日本の色彩学者の間でも「ニュートンによる虹は七色説は誤りであり、あらゆる面から見て虹は六色とした方がいい」とされていた。日本と欧米の色彩学者の間ではニュートンの権威は決定的なものではなかった。
+
+== Wikipedia, "Ekiben"
+   ja.travel_places.10
+   > Ekiben (駅弁; railway bento) are a type of bento boxed meals, sold on trains and at train stations in Japan.
+
+== Wikipedia, "Earth's rotation"
+   ja.travel_places.16
+   > A century after Copernicus, Riccioli disputed the model of a rotating Earth due to the lack of then-observable eastward deflections in falling bodies; such deflections would later be called the Coriolis effect.
+   > Earth rotates once in about 24 hours with respect to the Sun, but once every 23 hours, 56 minutes, and 4 seconds with respect to other distant stars (see below).
+
+== Wikipedia, "Tin can telephone"
+   ja.school_science.9
+   > It is a particular case of mechanical telephony, where sound (i.e., vibrations in the air) is converted into vibrations along a liquid or solid medium.
+   > A tin-can telephone is a type of acoustic (non-electrical) speech-transmitting device made up of two tin cans, paper cups or similarly shaped items attached to either end of a taut string or wire.
+
+== Wikipedia, "ja:春雨"
+   ja.weather.11
+   > 春雨 (春雨型駆逐艦) - 1902年10月31日に進水した春雨型駆逐艦一番艦（ネームシップ）。大日本帝国海軍の艦艇名としては初代。
+
+== Wikipedia, "Wasabi"
+   ja.cooking.9
+   > The sensation is felt primarily in the nasal passage and can be painful depending on the amount consumed.
+   > It is similar in taste to hot mustard or horseradish rather than chilli peppers, in that it stimulates the nose more than the tongue, but freshly grated wasabi has a subtly distinct flavour.
+   > Inhaling or sniffing wasabi vapor has an effect like smelling salts, a property exploited by researchers attempting to create a smoke alarm for the deaf.
+
+== Wikipedia, "Piano"
+   ja.music.7
+   > A piano is a keyboard instrument that produces sound when its keys are pressed, activating an action mechanism where hammers strike strings.
+
+== Wikipedia, "Rest (music)"
+   ja.music.11
+   > The length of a rest corresponds with that of a particular note value, thus indicating how long the silence should last.
+   > A rest is the absence of a sound for a defined period of time in music, or one of the musical notation signs used to indicate that.
+
+== Wikipedia, "Sumo"
+   ja.sports.7
+   > 'striking one another') is a form of competitive full-contact wrestling where a rikishi (wrestler) attempts to force his opponent out of a dohyō (circular ring) or into touching the ground with any body part other than the soles of his feet (usually by throwing, shoving or pushing him down).
+   > The elementary principle of sumo is that a match is decided by a fighter first either being forced out of the dohyo (circular ring) (not necessarily having to touch the ground outside the ring with any part of the body; see Shini-tai), or touching the ground inside the ring with any part of the body
+   > The most common basic forms are grabbing the opponent by the mawashi (belt) and then forcing him out, a style called yotsu-zumō (四つ相撲)(ja), or pushing the opponent out of the ring without a firm grip, a style called oshi-zumō (押し相撲).
+
+== Wikipedia, "Polaris"
+   ja.astronomy.9
+   > Polaris is a yellow supergiant star in the northern circumpolar constellation of Ursa Minor.
+   > The position of the star lies less than 1° away from the north celestial pole, making it the current northern pole star.
+   > The stable position of the star in the Northern Sky makes it useful for navigation.
+
+== Wikipedia, "Mayonnaise"
+   ja.chemistry.17
+   > Mayonnaise is an emulsion of oil, egg yolk, and an acid, either vinegar or lemon juice; there are many variants using additional flavorings.
+
+== Wikipedia, "Inertia"
+   ja.physics.11
+   > Inertia is the natural tendency of objects in motion to stay in motion and objects at rest to stay at rest, unless a force causes its velocity to change.
+
+== Wikipedia, "Christmas in New Zealand"
+   ja.countries.17
+   > As New Zealand is in the Southern Hemisphere, the holiday occurs in summer, so is often celebrated outdoors with barbeques, picnics, and trips to the beach.
+
+== Wikipedia, "Prefectures of Japan"
+   ja.countries.20
+   > Japan is divided into 47 prefectures (都道府県, todōfuken; [todoːꜜɸɯ̥keɴ, todoːɸɯ̥keꜜɴ] ), which rank immediately below the national government and form the country's first level of jurisdiction and administrative division.
+   > They include 43  prefectures proper (県, ken), two urban prefectures (府, fu: Osaka and Kyoto), one regional prefecture (道, dō: Hokkaidō) and one metropolis (都, to: Tokyo).
+
+== Wikipedia, "Human tooth"
+   ja.body_health.104
+   > Humans usually have 20 primary (deciduous, "baby" or "milk") teeth and 32 permanent (adult) teeth.
+
+== Wikipedia, "Hydroxyapatite"
+   he.astronomy.109 ja.astronomy.110
+   > Hydroxyapatite is present in bones and teeth; bone is made primarily of HA crystals interspersed in a collagen matrix—65 to 70% of the mass of bone is HA.
+
+== Wikipedia, "Human skin"
+   fr.body_health.8 ar.body_health.8
+   > The skin is the largest organ in the human body, comprising roughly 16% of body mass.
+
+== Wikipedia, "Horse"
+   fr.animals.17
+   > They communicate in various ways, including vocalizations such as nickering or whinnying, mutual grooming, and body language.
+
+== Search results: accent circonflexe, cime and abîme
+   fr.school_science.7
+   > the traditional spelling writes cime without and abîme with the accent (any French dictionary; the 1990 reform also allows abime)
+
+== Wikipedia, "Meteor"
+   fr.astronomy.8
+   > A meteor, known colloquially as a shooting star, is a glowing streak of a small body (usually meteoroid) going through Earth's atmosphere, after being heated to incandescence by collisions with air molecules in the upper atmosphere, creating a streak of light via its rapid motion and sometimes also 
+
+== Wikipedia, "Dress shirt"
+   ja.clothing.9
+   > The buttonholes, aligned vertically, are placed on the placket, though the top button and buttons at the bottom of stiff fronts are aligned horizontally.
+
+== Search results: giant panda hours eating, National Zoo
+   ar.world.7 he.world.4 ja.animals.10
+   > 10 to 16 hours a day foraging and eating (nationalzoo.si.edu, A Day in the Life of a Giant Panda Keeper)
+
+== Search results: stop sign octagon from behind
+   he.colors_shapes.9
+   > several accounts of the 1923 choice: the eight sides let drivers know the sign from its blank back; no first-hand paper seen
+
+== Wikipedia, "Bird anatomy"
+   ja.biology.109
+   > Birds have many bones that are hollow (pneumatized) with criss-crossing struts or trusses for structural strength.
+
+== Search results: sea otters holding paws asleep
+   ja.animals.102
+   > seen and filmed (Vancouver Aquarium, 2007), now and then; kelp is the more common anchor, so the sentence says sometimes
+
+== Wikipedia, "RYB color model"
+   ja.art_books.101
+   > Le Blon added that red and yellow make orange; red and blue, make purple; and blue and yellow make green (Le Blon, 1725, p6).
+
+== Wikipedia, "High jump"
+   ja.astronomy.101
+   > Javier Sotomayor (Cuba) is the world record holder with a jump of 2.45 m (8 ft 1⁄4 in) set in 1993 – the longest-standing record in the history of the men's high jump.
+
+== Wikipedia, "Hemoglobin"
+   ja.astronomy.110
+   > Hemoglobin (haemoglobin, Hb or Hgb) is a protein containing iron that facilitates the transportation of oxygen in red blood cells.
+
+== Wikipedia, "Onion"
+   ja.chemistry.101
+   > This is caused by the release of a volatile liquid, syn-propanethial-S-oxide and its aerosol, which stimulates nerves in the eye.
+
+== Wikipedia, "Agriculture in New Zealand"
+   ja.crochet_knitting.109
+   > European and American explorers, missionaries and settlers introduced new animals and plants from 1769, and mass European settlement and land transfer led in the second half of the 19th century to an agricultural system featuring large Australian-style pastoral runs raising sheep.
+
+== Search results: New Zealand sheep and people
+   ja.crochet_knitting.109
+   > about 23 million sheep and 5 million people (Stats NZ, as quoted in the press)
+
+== Search results: Vickhoff 2013, hearts of a choir
+   ja.music.106
+   > Frontiers in Psychology 4:334: the singers' heart rates rise and fall together
+
+== Wikipedia, "Tokaido Shinkansen"
+   ja.physics.106
+   > A subsequent speed increase, to the current 285 km/h (177 mph) maximum, was announced in 2014 and introduced on 14 March 2015 following the adoption of improved braking technology on the N700 series.
+
+== Wikipedia, "Giant panda"
+   ar.world.7
+   > The average giant panda eats 9 to 14 kg (20 to 31 lb) of bamboo shoots per day to compensate for the limited energy content of its diet.

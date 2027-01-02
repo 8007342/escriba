@@ -1,0 +1,524 @@
+# French, second part.
+@art_books,colors_shapes joke 3 funny painting,snow
+Le peintre montre une toile toute [blanche=white=blanca]. « C’est une {vache=cow=vaca} dans la neige. — Et où est-elle ? — Elle est <rentrée=gone home=vuelto a casa>, il faisait froid. »
+G The painter shows an all-white canvas. "It is a cow in the snow." "And where is she?" "She has gone home, it was cold." | El pintor enseña un lienzo todo blanco. «Es una vaca en la nieve». «¿Y dónde está?». «Volvió a casa, hacía frío».
+R Il en demande mille euros. | He is asking a thousand euros for it. | Pide mil euros por él.
+K toile | a canvas | un lienzo
+A cow
+
+@art_books,home diary 2 warm book,lamp
+Encore une {page=page=página}, et je dors. Encore une. Il est trois <heures=o'clock=horas> du matin, et le [chevalier=knight=caballero] est toujours dans la tour.
+G One more page and I sleep. One more. It is three in the morning, and the knight is still in the tower. | Una página más y me duermo. Una más. Son las tres de la mañana, y el caballero sigue en la torre.
+R Demain, je bâillerai. | Tomorrow I will yawn. | Mañana bostezaré.
+
+@art_books,numbers_math riddle 2 funny paper
+Plus je [travaille=work=trabajo], plus je suis {petit=small=pequeño}. J’ai une mine, mais je ne suis pas <triste=sad=triste>. Je suis le crayon !
+G The more I work, the smaller I am. I have a lead (a face), but I am not sad. I am the pencil! | Cuanto más trabajo, más pequeño soy. Tengo mina (cara), pero no estoy triste. ¡Soy el lápiz!
+R La gomme est ma voisine. | The rubber is my neighbour. | La goma es mi vecina.
+!usage Une mine is the lead of a pencil and also the look on a face: avoir triste mine is to look sad. | Una mine es la mina del lápiz y también la cara que se tiene: avoir triste mine es tener mala cara.
+K mine | pencil lead; look on a face | mina; cara
+A pencil
+
+@art_books,feelings saying 4 warm library,key
+Une {bibliothèque=library=biblioteca} est un pays où l’on entre sans [valise=suitcase=maleta] et d’où l’on <revient=comes back=vuelve> chargé.
+G A library is a country you enter without a suitcase and come back from loaded. | Una biblioteca es un país al que se entra sin maleta y del que se vuelve cargado.
+R N’oublie pas de rendre le pays. | Do not forget to return the country. | No olvides devolver el país.
+
+@art_books,music pun 4 funny piano
+Mon piano a perdu sa {clé=key; clef (in music)=llave; clave (en música)}. « De sol ou de <fa=fa, F=fa> ? » demande mon frère. Non, celle de la [porte=door=puerta].
+G My piano has lost its key. "The G clef or the F clef?" asks my brother. No, the one for the door. | Mi piano ha perdido su llave. «¿De sol o de fa?», pregunta mi hermano. No, la de la puerta.
+N
+R Il joue quand même, fermé. | It plays all the same, closed. | Toca igual, cerrado.
+!pun Une clé opens a door. In music, la clé de sol and la clé de fa are the signs at the start of a line of notes. | Una clé abre una puerta. En música, la clé de sol y la clé de fa son los signos al principio del pentagrama.
+~ clé | a key for a door | una llave
+~ clé de sol | the treble clef | la clave de sol
+A key
+
+@art_books,world fact 4 calm fingers,book
+À seize ans, Louis {Braille=Braille=Braille} montrait déjà une [écriture=writing=escritura] de points que l’on <lit=reads=lee> avec les doigts.
+G At sixteen, Louis Braille was already showing a writing made of dots, which you read with your fingers. | A los dieciséis años, Louis Braille ya enseñaba una escritura de puntos que se lee con los dedos.
+R Une lettre tient sous un doigt. | One letter fits under a finger. | Una letra cabe bajo un dedo.
+C Wikipedia, "Louis Braille"
+
+@art_books,sea haiku 5 poetic book
+Roman de l’été. / À la page du {baiser=kiss=beso}, / trois [grains=grains=granos] de <sable=sand=arena>.
+G The summer's novel. / On the page with the kiss, / three grains of sand. | La novela del verano. / En la página del beso, / tres granos de arena.
+R Je ne les enlève pas. | I do not take them out. | No los quito.
+A sand
+
+@astronomy,colors_shapes fact 2 calm planet,bicycle
+Mars est {rouge=red=rojo} à cause de la [rouille=rust=óxido] dans sa poussière, comme un vieux <vélo=bicycle=bicicleta>.
+G Mars is red because of the rust in its dust, like an old bicycle. | Marte es rojo por el óxido de su polvo, como una bicicleta vieja.
+R On la voit sans lunette. | You can see it without a telescope. | Se ve sin telescopio.
+C Wikipedia, "Mars"
+
+@astronomy,world fact 3 excited planet,ball
+{Jupiter=Jupiter=Júpiter} est si grande qu’on y mettrait plus de [mille=a thousand=mil] Terres. Mais <où=where=dónde> ranger les lunes ?
+G Jupiter is so big that you could put more than a thousand Earths in it. But where would the moons go? | Júpiter es tan grande que dentro cabrían más de mil Tierras. ¿Pero dónde guardar las lunas?
+R Elle en a beaucoup. | It has many of them. | Tiene muchas.
+C Wikipedia, "Jupiter"
+
+@astronomy,physics fact 2 funny astronaut,bus
+Sur la {Lune=moon=Luna}, tu pèses six [fois=times=veces] moins. Ton cartable <aussi=too=también>, mais il reste plein.
+G On the moon you weigh six times less. So does your school bag, but it is still full. | En la Luna pesas seis veces menos. Tu cartera también, pero sigue llena.
+R Saute, pour voir. | Jump, just to see. | Salta, a ver qué pasa.
+C Wikipedia, "Gravitation of the Moon"
+
+@astronomy,holidays joke 3 funny rocket,hotel
+Vacances sur Mars : vue {superbe=superb=soberbia}, aucune file d’attente. Il faut compter plusieurs [mois=months=meses] de route, et les enfants <demandent=ask=preguntan> déjà si on arrive.
+G Holidays on Mars: superb view, no queues. Allow several months on the road, and the children are already asking whether we are there. | Vacaciones en Marte: vista soberbia, sin colas. Hay que contar varios meses de viaje, y los niños ya preguntan si llegamos.
+R Prévoir des sandwichs. | Bring sandwiches. | Llevar bocadillos.
+K file d’attente | queue | cola
+
+@astronomy,time_calendar haiku 5 poetic star,window
+Vieille étoile, / ta {lumière=light=luz} a mis [cent=a hundred=cien] ans / pour trouver mon <lit=bed=cama>.
+G Old star, / your light took a hundred years / to find my bed. | Vieja estrella, / tu luz ha tardado cien años / en encontrar mi cama.
+R Entre, c’est ouvert. | Come in, it is open. | Entra, está abierto.
+
+@astronomy,school_science dialogue 2 funny planet,school
+— Combien de planètes ? / — {Huit=eight=ocho}. / — Et Pluton ? / — Elle a [changé=changed=cambiado] de <classe=class=clase>.
+G "How many planets?" / "Eight." / "And Pluto?" / "It has changed class." | —¿Cuántos planetas? / —Ocho. / —¿Y Plutón? / —Ha cambiado de clase.
+R Elle nous manque un peu. | We miss it a little. | La echamos un poco de menos.
+
+@astronomy,sea fact 4 poetic moon,wave
+La Lune {tire=pulls=tira} sur la mer sans la toucher : voilà la [marée=tide=marea]. Et voilà où est passée ta <serviette=towel=toalla>.
+G The moon pulls on the sea without touching it: that is the tide. And that is where your towel has gone. | La Luna tira del mar sin tocarlo: eso es la marea. Y ahí es donde ha ido a parar tu toalla.
+R Recule d’un mètre. | Move back a metre. | Retrocede un metro.
+C Wikipedia, "Tide"
+
+@biology,physics riddle 2 funny night
+Je dors la tête en [bas=down (la tête en bas)=abajo (boca abajo)], je vole sans {plumes=feathers=plumas} et j’entends très bien les <murs=walls=paredes>. La chauve-souris !
+G I sleep upside down, I fly without feathers and I hear walls very well. The bat! | Duermo boca abajo, vuelo sin plumas y oigo muy bien las paredes. ¡El murciélago!
+R Éteins la lumière, s’il te plaît. | Switch off the light, please. | Apaga la luz, por favor.
+A bat
+
+@biology,sea fact 3 funny octopus,colour
+Une pieuvre peut changer de {couleur=colour=color} en moins d’une [seconde=second=segundo]. Ne joue jamais à <cache-cache=hide and seek=escondite> avec elle.
+G An octopus can change colour in less than a second. Never play hide and seek with one. | Un pulpo puede cambiar de color en menos de un segundo. Nunca juegues al escondite con él.
+R Huit bras, aucun bruit. | Eight arms, not a sound. | Ocho brazos, ni un ruido.
+C Wikipedia, "Cephalopod"
+
+@biology,food fact 4 funny strawberry
+Pour un botaniste, la {banane=banana=plátano} est une baie, et la [fraise=strawberry=fresa] n’en est pas une. Personne n’a <prévenu=warned=avisado> le confiturier.
+G To a botanist the banana is a berry, and the strawberry is not. Nobody warned the jam maker. | Para un botánico, el plátano es una baya, y la fresa no. Nadie avisó al que hace la mermelada.
+R Les deux vont dans la salade. | Both go into the salad. | Las dos van en la ensalada.
+K baie | a berry | una baya
+C Wikipedia, "Berry (botany)"
+A banana
+
+@biology,people_family diary 2 warm baby,nose
+Le bébé a mes {yeux=eyes=ojos}, le nez de son père et la [voix=voice=voz] de l’oncle Gérard, <surtout=above all=sobre todo> à quatre heures du matin.
+G The baby has my eyes, its father's nose and uncle Gérard's voice, above all at four in the morning. | El bebé tiene mis ojos, la nariz de su padre y la voz del tío Gérard, sobre todo a las cuatro de la mañana.
+R L’oncle est très fier. | The uncle is very proud. | El tío está muy orgulloso.
+
+@biology,gardening fact 2 calm plant,sun
+Une {plante=plant=planta} a besoin d’eau, d’[air=air=aire] et de lumière. Un compliment ne lui fait pas de <mal=harm=daño>.
+G A plant needs water, air and light. A compliment does it no harm. | Una planta necesita agua, aire y luz. Un cumplido no le hace daño.
+R La mienne préfère le jazz. | Mine prefers jazz. | La mía prefiere el jazz.
+C Wikipedia, "Photosynthesis"
+
+@biology,weather fact 4 poetic autumn
+En automne, le vert quitte la {feuille=leaf=hoja}. Le [jaune=yellow=amarillo] était là tout l’été, <caché=hidden=escondido> dessous.
+G In autumn the green leaves the leaf. The yellow was there all summer, hidden underneath. | En otoño, el verde se va de la hoja. El amarillo estaba ahí todo el verano, escondido debajo.
+R Il a été très patient. | It was very patient. | Fue muy paciente.
+C Wikipedia, "Autumn leaf color"
+A leaf
+
+@biology,school_science dialogue 1 funny spider,shoe
+— Combien de {pattes=legs=patas} a l’araignée ? / — Huit. / — Et combien de <chaussures=shoes=zapatos> ? / — [Zéro=zero=cero], elle grimpe !
+G "How many legs does a spider have?" / "Eight." / "And how many shoes?" / "Zero, it climbs!" | —¿Cuántas patas tiene la araña? / —Ocho. / —¿Y cuántos zapatos? / —Cero, ¡ella trepa!
+R Je l’ai comptée deux fois. | I counted it twice. | La conté dos veces.
+C Wikipedia, "Spider"
+
+@biology,animals saying 3 warm leaf
+Le {hérisson=hedgehog=erizo} dort tout l’[hiver=winter=invierno] sous mes feuilles mortes. Je ne suis pas <paresseux=lazy=perezoso>, je suis son hôtel.
+G The hedgehog sleeps all winter under my dead leaves. I am not lazy, I am his hotel. | El erizo duerme todo el invierno bajo mis hojas secas. No soy perezoso: soy su hotel.
+R Petit déjeuner en avril. | Breakfast in April. | Desayuno en abril.
+A hedgehog
+
+@chemistry,cooking saying 3 funny flour,cake
+La cuisine, c’est de la {chimie=chemistry=química} que l’on [mange=eats=come]. Au laboratoire, en revanche, on ne <lèche=licks=chupa> pas la cuillère.
+G Cooking is chemistry you eat. In the laboratory, on the other hand, you do not lick the spoon. | Cocinar es química que se come. En el laboratorio, en cambio, no se chupa la cuchara.
+R Le gâteau sent meilleur. | The cake smells better. | El pastel huele mejor.
+
+@chemistry,home riddle 1 funny bath
+Je suis ronde et légère, je vole, et si tu me [touches=touch=tocas], <plus=no more=más> rien ! Je suis la {bulle=bubble=burbuja} de savon.
+G I am round and light, I fly, and if you touch me, nothing is left! I am the soap bubble. | Soy redonda y ligera, vuelo, y si me tocas, ¡ya no hay nada! Soy la pompa de jabón.
+R Souffle doucement. | Blow gently. | Sopla con suavidad.
+A bubble
+
+@chemistry,food fact 3 excited eye
+L’{oignon=onion=cebolla} coupé envoie un [gaz=gas=gas] dans tes yeux. Tu ne pleures pas : tu te <défends=defend yourself=defiendes>.
+G A cut onion sends a gas into your eyes. You are not crying: you are defending yourself. | La cebolla cortada envía un gas a tus ojos. No lloras: te defiendes.
+R Le cuisinier met un masque de ski. | The cook puts on ski goggles. | El cocinero se pone unas gafas de esquí.
+C Wikipedia, "Syn-Propanethial-S-oxide"
+A onion
+
+@chemistry,countries fact 4 calm statue,rain
+Le [cuivre=copper=cobre] des vieux toits devient {vert=green=verde}. L’air et la <pluie=rain=lluvia> le peignent, sans se presser.
+G The copper of old roofs turns green. Air and rain paint it, without hurrying. | El cobre de los tejados viejos se vuelve verde. El aire y la lluvia lo pintan, sin prisa.
+R Il faut des années. | It takes years. | Hacen falta años.
+C Wikipedia, "Copper"
+
+@chemistry,sea riddle 2 calm cup,sun
+Laisse une assiette d’eau de {mer=sea=mar} au [soleil=sun=sol]. L’eau s’en va, et moi je <reste=stay=me quedo>. Goûte : je suis le sel !
+G Leave a plate of sea water in the sun. The water goes away, and I stay. Taste me: I am the salt! | Deja un plato de agua de mar al sol. El agua se va, y yo me quedo. Prueba: ¡soy la sal!
+R Les frites m’adorent. | Chips adore me. | Las patatas fritas me adoran.
+A salt
+
+@chemistry,business joke 3 funny laboratory,coffee
+Au laboratoire, il y a deux règles : ne jamais boire dans un [verre=glass=vaso] sans {étiquette=label=etiqueta}, et toujours <refaire=make again=volver a hacer> du café.
+G In the laboratory there are two rules: never drink from a glass without a label, and always make more coffee. | En el laboratorio hay dos reglas: no beber nunca de un vaso sin etiqueta y hacer siempre más café.
+R La deuxième est mieux suivie. | The second is better followed. | La segunda se cumple mejor.
+
+@chemistry,clothing fact 5 excited cloth,laboratory
+En 1856, un étudiant de dix-huit ans cherche un {médicament=medicine=medicamento}. Il rate tout, et trouve par [erreur=mistake=error] une belle <teinture=dye=tinte> violette.
+G In 1856 an eighteen-year-old student is looking for a medicine. He gets it all wrong, and by mistake finds a beautiful purple dye. | En 1856, un estudiante de dieciocho años busca un medicamento. Todo le sale mal, y por error encuentra un hermoso tinte morado.
+R La mode l’a remercié. | Fashion thanked him. | La moda se lo agradeció.
+C Wikipedia, "Mauveine"; Wikipedia, "William Henry Perkin"
+
+@chemistry,nature haiku 5 poetic ice,pond
+Nuit de {gel=frost=helada}. / L’étang s’est fait une [fenêtre=window=ventana] / et regarde le <ciel=sky=cielo>.
+G A night of frost. / The pond has made itself a window / and looks at the sky. | Noche de helada. / El estanque se ha hecho una ventana / y mira al cielo.
+R Les poissons ferment les rideaux. | The fish close the curtains. | Los peces cierran las cortinas.
+
+@chemistry,school_science sign 2 funny laboratory,sign
+Interdit de {goûter=taste=probar}, de [sentir=smell=oler] de trop près, et de dire « <oups=oops=uy> » sans explication.
+G It is forbidden to taste, to smell from too close, and to say "oops" without an explanation. | Prohibido probar, oler demasiado cerca y decir «uy» sin explicación.
+R Signé : la prof de chimie. | Signed: the chemistry teacher. | Firmado: la profesora de química.
+
+@colors_shapes,gardening diary 1 funny basket
+La {tomate=tomato=tomate} était verte lundi, orange [mercredi=Wednesday=miércoles], et rouge <aujourd’hui=today=hoy>. Demain, salade !
+G The tomato was green on Monday, orange on Wednesday, and red today. Tomorrow, salad! | El tomate estaba verde el lunes, naranja el miércoles y rojo hoy. ¡Mañana, ensalada!
+R Il manque le basilic. | The basil is missing. | Falta la albahaca.
+A tomato
+
+@colors_shapes,sports fact 2 calm flag-plain,circle
+Cinq {anneaux=rings=anillos} se tiennent : bleu, noir, [rouge=red=rojo], jaune et vert. C’est le <drapeau=flag=bandera> olympique.
+G Five rings hold on to one another: blue, black, red, yellow and green. It is the Olympic flag. | Cinco anillos se agarran: azul, negro, rojo, amarillo y verde. Es la bandera olímpica.
+R Personne ne lâche. | Nobody lets go. | Nadie se suelta.
+C Wikipedia, "Olympic symbols"
+
+@colors_shapes,money_shopping joke 3 funny paint,wall
+Nous voulions du {blanc=white=blanco}. Il y en avait [trente=thirty=treinta] : coquille, craie, lait, nuage... Le mur est <bleu=blue=azul>.
+G We wanted white. There were thirty: eggshell, chalk, milk, cloud... The wall is blue. | Queríamos blanco. Había treinta: cáscara, tiza, leche, nube... La pared es azul.
+R Bleu, tout simplement. | Blue, quite simply. | Azul, sin más.
+
+@colors_shapes,countries riddle 2 funny sun
+Je suis [bleu=blue=azul], blanc et rouge, et je n’ai peur que du {vent=wind=viento} qui <tombe=drops, dies down=cae>. Je suis le drapeau français !
+G I am blue, white and red, and I fear only the wind dropping. I am the French flag! | Soy azul, blanco y rojo, y solo temo que caiga el viento. ¡Soy la bandera francesa!
+R Sans lui, je fais la sieste. | Without it, I take a nap. | Sin él, duermo la siesta.
+K drapeau | flag | bandera
+A flag
+
+@colors_shapes,feelings poem 4 warm paint,heart
+J’ai peint ta {voix=voice=voz} en [jaune=yellow=amarillo], / ton rire en confettis. / Le silence, je l’ai <laissé=left=dejado> blanc.
+G I painted your voice yellow, / your laugh as confetti. / The silence I left white. | Pinté tu voz de amarillo, / tu risa de confeti. / El silencio lo dejé en blanco.
+R Il reste un peu de place. | There is a little room left. | Queda un poco de sitio.
+
+@cooking,holidays diary 2 funny pan
+Chandeleur. La première {crêpe=pancake=crepe} est ratée, la [deuxième=second=segunda] est au <plafond=ceiling=techo>, la troisième est pour moi.
+G Candlemas. The first pancake has failed, the second is on the ceiling, the third is for me. | Candelaria. La primera crepe salió mal, la segunda está en el techo, la tercera es para mí.
+R Le chien attend dessous. | The dog is waiting underneath. | El perro espera debajo.
+K Chandeleur | Candlemas, 2 February, the day for pancakes | la Candelaria, 2 de febrero, día de las crepes
+A pancake
+
+@cooking,music list 2 funny radio
+Une {casserole=saucepan=cacerola}, deux cuillères, la radio très [fort=loud=alto]. Le <dîner=dinner=cena> est brûlé, mais quel concert !
+G A saucepan, two spoons, the radio very loud. The dinner is burnt, but what a concert! | Una cacerola, dos cucharas, la radio muy alta. La cena está quemada, ¡pero qué concierto!
+R Le public veut du pain. | The audience wants bread. | El público quiere pan.
+A pan
+
+@cooking,physics fact 4 funny egg,mountain
+Au [sommet=summit=cumbre] du mont Blanc, l’eau {bout=boils=hierve} bien avant cent degrés. L’œuf dur y demande donc de la <patience=patience=paciencia>.
+G At the summit of Mont Blanc, water boils well before a hundred degrees. So a hard-boiled egg needs patience there. | En la cumbre del Mont Blanc, el agua hierve mucho antes de los cien grados. Por eso el huevo duro pide paciencia.
+R Et qui a porté la casserole ? | And who carried the saucepan? | ¿Y quién subió la cacerola?
+C Wikipedia, "High-altitude cooking"
+
+@cooking,business email 3 funny cake,office | Gâteau
+Il reste une [part=slice=trozo] de gâteau dans la {cuisine=kitchen=cocina}. J’ai déjà <refusé=refused=rechazado> deux fois. Merci d’agir vite.
+G There is one slice of cake left in the kitchen. I have already said no twice. Please act quickly. | Queda un trozo de pastel en la cocina. Ya he dicho que no dos veces. Gracias por actuar rápido.
+R Trop tard, pardon. | Too late, sorry. | Demasiado tarde, perdón.
+
+@cooking,time_calendar proverb 4 funny pot,clock
+Une casserole que l’on [surveille=watches=vigila] ne {bout=boils=hierve} jamais. Celle qu’on <oublie=forgets=olvida> repeint la cuisine.
+G A watched pot never boils. The one you forget repaints the kitchen. | La olla que se vigila nunca hierve. La que se olvida vuelve a pintar la cocina.
+R C’était du lait. | It was milk. | Era leche.
+
+@countries,food fact 3 funny croissant,coffee
+Le {croissant=croissant=cruasán} a un ancêtre à [Vienne=Vienna=Viena], en Autriche. La France y a <ajouté=added=añadió> beaucoup de beurre, et le café.
+G The croissant has an ancestor in Vienna, in Austria. France added plenty of butter to it, and the coffee. | El cruasán tiene un antepasado en Viena, Austria. Francia le añadió mucha mantequilla, y el café.
+R Les miettes sont françaises. | The crumbs are French. | Las migas son francesas.
+C Wikipedia, "Croissant"
+
+@countries,weather fact 3 excited iron-tower,sun
+En été, la {chaleur=heat=calor} fait grandir la [tour=tower=torre] Eiffel de quelques <centimètres=centimetres=centímetros>. En hiver, elle rentre les épaules.
+G In summer the heat makes the Eiffel Tower grow by a few centimetres. In winter it pulls in its shoulders. | En verano, el calor hace crecer la torre Eiffel unos centímetros. En invierno encoge los hombros.
+R Elle ne change pas de robe. | She does not change her dress. | No cambia de vestido.
+C Wikipedia, "Eiffel Tower"; Reckoned here
+
+@countries,numbers_math saying 3 funny numbers,people
+À Paris, on dit quatre-vingt-dix ; à Bruxelles et à [Genève=Geneva=Ginebra], {nonante=ninety=noventa}. Le <prix=price=precio>, lui, est le même.
+G In Paris they say "four-twenties-ten" for ninety; in Brussels and Geneva, "nonante". The price is the same. | En París se dice «cuatro veintes diez» para noventa; en Bruselas y Ginebra, «nonante». El precio es el mismo.
+R Comptez vos pièces. | Count your coins. | Cuente sus monedas.
+!usage Quatre-vingt-dix is four times twenty plus ten. In Belgium and Switzerland people say nonante for 90. | Quatre-vingt-dix es cuatro por veinte más diez. En Bélgica y Suiza se dice nonante para 90.
+
+@gardening,animals dialogue 2 funny salad
+— Qui a mangé ma [salade=lettuce=lechuga] ? / — Pas moi, dit l’{escargot=snail=caracol}, je viens d’<arriver=arrive=llegar>. / — Tu dis ça depuis mardi.
+G "Who has eaten my lettuce?" / "Not me," says the snail, "I have only just arrived." / "You have been saying that since Tuesday." | —¿Quién se comió mi lechuga? / —Yo no —dice el caracol—, acabo de llegar. / —Dices eso desde el martes.
+R Il a pris du poids. | He has put on weight. | Ha engordado.
+A snail
+
+@gardening,money_shopping diary 3 funny tomato,coin
+Graines, terre, pots, arrosoir : soixante euros. {Récolte=harvest=cosecha} : quatre [tomates=tomatoes=tomates]. Un produit de <luxe=luxury=lujo>.
+G Seeds, soil, pots, watering can: sixty euros. Harvest: four tomatoes. A luxury product. | Semillas, tierra, macetas, regadera: sesenta euros. Cosecha: cuatro tomates. Un producto de lujo.
+R On les mange à genoux. | We eat them on our knees. | Nos los comemos de rodillas.
+K arrosoir | watering can | regadera
+
+@gardening,biology fact 3 funny worm,soil
+Le ver de terre [creuse=digs=cava], et l’air descend jusqu’aux {racines=roots=raíces}. C’est un <jardinier=gardener=jardinero> sans pelle et sans pause.
+G The earthworm digs, and air goes down to the roots. It is a gardener without a spade and without a break. | La lombriz cava, y el aire baja hasta las raíces. Es un jardinero sin pala y sin descanso.
+R Il ne demande rien. | It asks for nothing. | No pide nada.
+C Wikipedia, "Earthworm"
+
+@gardening,time_calendar proverb 4 warm tree,grandfather
+À quatre-vingts ans, mon voisin plante un {noyer=walnut tree=nogal}. « J’ai mangé les [noix=walnuts=nueces] des autres », dit-il en <arrosant=watering=regando>.
+G At eighty my neighbour is planting a walnut tree. "I ate other people's walnuts," he says as he waters it. | A los ochenta años, mi vecino planta un nogal. «Comí las nueces de otros», dice mientras lo riega.
+R Je tiens l’échelle, pour plus tard. | I am holding the ladder, for later. | Yo sujeto la escalera, para más adelante.
+
+@gardening,weather haiku 5 poetic seeds
+Dans le {tiroir=drawer=cajón}, / un [sachet=packet=sobre] de graines : l’<été=summer=verano> / parle à voix basse.
+G In the drawer, / a packet of seeds: summer / speaks in a low voice. | En el cajón, / un sobre de semillas: el verano / habla en voz baja.
+R Il gèle encore dehors. | It is still freezing outside. | Todavía hiela fuera.
+A drawer
+
+@gardening,sports joke 3 funny garden,ball
+Le ballon du voisin est encore tombé dans mes choux. Score du {match=match=partido} : <voisin=neighbour=vecino>, trois ; choux, zéro.
+G The neighbour's ball has fallen into my cabbages again. Score of the match: neighbour, three; cabbages, nil. | El balón del vecino ha vuelto a caer en mis coles. Resultado del partido: vecino, tres; coles, cero.
+K choux | cabbages | coles
+R L’arbitre est un escargot. | The referee is a snail. | El árbitro es un caracol.
+
+@holidays,money_shopping reminder 2 funny price-tag
+Enlever le [prix=price=precio] avant d’{emballer=wrap=envolver} le cadeau. L’an <dernier=last=pasado>, tante Odile a tout su.
+G Take off the price before wrapping the present. Last year aunt Odile knew everything. | Quitar el precio antes de envolver el regalo. El año pasado, la tía Odile se enteró de todo.
+R Elle a dit : « C’est trop ! » | She said: "It is too much!" | Dijo: «¡Es demasiado!».
+A gift
+
+@holidays,technology email 4 funny beach,laptop | Absence
+Je suis en vacances et je ne lis pas mes messages. Si c’est urgent, {respirez=breathe=respire}. Si c’est grave, [buvez=drink=beba] un thé très <lentement=slowly=despacio>.
+G I am on holiday and I do not read my messages. If it is urgent, breathe. If it is serious, drink a tea very slowly. | Estoy de vacaciones y no leo mis mensajes. Si es urgente, respire. Si es grave, beba un té muy despacio.
+R Je rentre lundi, hélas. | I am back on Monday, alas. | Vuelvo el lunes, por desgracia.
+N
+
+@holidays,music poem 3 warm party,accordion
+L’accordéon {respire=breathes=respira}, les lampions font la [ronde=ring, round dance=corro], / et mamie invite à danser tout le <monde=everybody (tout le monde)=todos (tout le monde)>.
+G The accordion breathes, the paper lanterns go round in a ring, / and Grandma asks everybody to dance. | El acordeón respira, los farolillos hacen un corro, / y la abuela saca a bailar a todo el mundo.
+R Le maire a mal aux pieds. | The mayor's feet hurt. | Al alcalde le duelen los pies.
+K lampions | paper lanterns | farolillos
+
+@holidays,world fact 3 excited paint,laughing-face
+En Inde, pour la fête de {Holi=Holi=Holi}, on se lance des [poudres=powders=polvos] de toutes les couleurs. Personne ne rentre <propre=clean=limpio>.
+G In India, at the festival of Holi, people throw powders of every colour at each other. Nobody goes home clean. | En la India, en la fiesta de Holi, la gente se lanza polvos de todos los colores. Nadie vuelve limpio.
+R Ne mets pas ta belle chemise. | Do not wear your good shirt. | No te pongas tu camisa buena.
+C Wikipedia, "Holi"
+
+@holidays,time_calendar riddle 2 excited fireworks,night
+Je suis la dernière {nuit=night=noche} de l’année. On me [compte=counts=cuenta] à <l’envers=backwards=al revés>, puis tout le monde s’embrasse !
+G I am the last night of the year. People count me backwards, then everybody kisses! | Soy la última noche del año. Me cuentan al revés, ¡y luego todos se besan!
+R Cinq, quatre, trois... | Five, four, three... | Cinco, cuatro, tres...
+
+@music,animals joke 3 funny bird,branch
+Un oiseau chante à cinq heures du matin, sans [chef=conductor=director], sans {public=audience=público} et sans <pitié=mercy=piedad>.
+G A bird sings at five in the morning, without a conductor, without an audience and without mercy. | Un pájaro canta a las cinco de la mañana, sin director, sin público y sin piedad.
+R Le rappel est à six heures. | The encore is at six. | El bis es a las seis.
+
+@music,physics fact 3 calm violin,thread
+Une corde [épaisse=thick=gruesa] vibre lentement et donne un son {grave=low=grave}. Une corde <fine=thin=fina> va vite et chante haut.
+G A thick string vibrates slowly and gives a low sound. A thin string goes fast and sings high. | Una cuerda gruesa vibra despacio y da un sonido grave. Una cuerda fina va rápido y canta agudo.
+R Pince-les toutes les deux. | Pluck them both. | Pellízcalas las dos.
+C Wikipedia, "String vibration"
+
+@music,feelings diary 2 warm station
+Un inconnu joue du {violon=violin=violín} dans la gare. J’ai raté mon [train=train=tren]. Puis le <suivant=next=siguiente>, exprès.
+G A stranger is playing the violin in the station. I missed my train. Then the next one, on purpose. | Un desconocido toca el violín en la estación. Perdí mi tren. Y luego el siguiente, a propósito.
+R Le contrôleur aussi écoutait. | The ticket inspector was listening too. | El revisor también escuchaba.
+A violin
+
+@music,people_family fact 4 warm choir-notes,heart
+Quand un {chœur=choir=coro} chante ensemble, les cœurs peuvent se mettre à [accélérer=speed up=acelerar] et à ralentir en même <temps=time=tiempo>.
+G When a choir sings together, the hearts can begin to speed up and slow down at the same time. | Cuando un coro canta junto, los corazones pueden empezar a acelerar y a frenar al mismo tiempo.
+R Même les ténors. | Even the tenors. | Hasta los tenores.
+C Vickhoff et al. 2013, Music structure determines heart rate variability of singers (abstract)
+K cœurs | hearts | corazones
+
+@music,travel_places sign 3 funny drum,station
+{Musiciens=musicians=músicos} bienvenus dans ce wagon. Un tambour prend une [place=seat=asiento] et paie un <billet=ticket=billete>.
+G Musicians are welcome in this carriage. A drum takes up a seat and pays for a ticket. | Músicos bienvenidos en este vagón. Un tambor ocupa un asiento y paga un billete.
+R La flûte voyage gratuitement. | The flute travels free. | La flauta viaja gratis.
+
+@music,clothing riddle 1 funny dance
+Je danse au [salon=living room=salón] sans {chaussures=shoes=zapatos}, et je <glisse=slide=resbalo> très bien. Je suis une chaussette !
+G I dance in the living room without shoes, and I slide very well. I am a sock! | Bailo en el salón sin zapatos, y resbalo muy bien. ¡Soy un calcetín!
+R Ma sœur est sous le lit. | My sister is under the bed. | Mi hermana está debajo de la cama.
+A sock
+
+@physics,food joke 2 funny spoon,coffee
+Le {sucre=sugar=azúcar} fond, le lait se mélange, et la [cuillère=spoon=cuchara] tourne. Mon café fait plus de <sport=exercise=deporte> que moi.
+G The sugar melts, the milk mixes in, and the spoon turns. My coffee gets more exercise than I do. | El azúcar se deshace, la leche se mezcla y la cuchara gira. Mi café hace más deporte que yo.
+R Et il est déjà froid. | And it is already cold. | Y ya está frío.
+
+@physics,sports fact 3 funny ice,swing
+Sur la glace, il y a peu de {frottement=friction=rozamiento}. Le patineur dit [merci=thank you=gracias], le <piéton=pedestrian=peatón>, non.
+G On ice there is little friction. The skater says thank you, the pedestrian does not. | Sobre el hielo hay poco rozamiento. El patinador da las gracias; el peatón, no.
+R Mets du sable. | Put some sand down. | Echa arena.
+C Wikipedia, "Ice skating"
+
+@physics,animals fact 4 excited sheep
+En 1783, un [mouton=sheep=oveja], un canard et un coq montent en {ballon=balloon=globo} devant le <roi=king=rey>. Le canard ne voit pas l’intérêt.
+G In 1783 a sheep, a duck and a cockerel go up in a balloon in front of the king. The duck does not see the point. | En 1783, una oveja, un pato y un gallo suben en globo ante el rey. El pato no le ve la gracia.
+R Ils sont revenus vivants. | They came back alive. | Volvieron vivos.
+C Wikipedia, "Montgolfier brothers"
+A balloon
+
+@physics,home riddle 2 funny lamp
+Appuie, et c’est le {jour=day=día}. Appuie encore, et c’est la [nuit=night=noche]. Je suis l’<interrupteur=light switch=interruptor> !
+G Press, and it is day. Press again, and it is night. I am the light switch! | Aprieta, y es de día. Aprieta otra vez, y es de noche. ¡Soy el interruptor!
+R Mon travail est mural. | My work is on the wall. | Mi trabajo está en la pared.
+A switch
+
+@physics,numbers_math fact 5 calm globe,ruler
+À l’origine, le {mètre=metre=metro} devait être la dix-millionième partie du [chemin=way=camino] entre le <pôle=pole=polo> Nord et l’équateur. Mesurer a pris des années.
+G Originally the metre was to be one ten-millionth of the way between the North Pole and the equator. Measuring it took years. | En su origen, el metro debía ser la diezmillonésima parte del camino entre el polo Norte y el ecuador. Medirlo llevó años.
+R Il était presque juste. | It was almost right. | Era casi exacto.
+C Wikipedia, "History of the metre"
+
+@physics,nature haiku 5 poetic leaf,pond
+Une feuille tombe. / L’{étang=pond=estanque} la pèse en [cercles=circles=círculos] / puis <rend=gives back=devuelve> le ciel.
+G A leaf falls. / The pond weighs it in circles / then gives back the sky. | Cae una hoja. / El estanque la pesa en círculos / y luego devuelve el cielo.
+R Poids exact : un soupir. | Exact weight: one sigh. | Peso exacto: un suspiro.
+
+@physics,school_science dialogue 2 funny key
+— Pourquoi l’{aimant=magnet=imán} attire-t-il le [fer=iron=hierro] et pas ton frère ? / — Mon frère est en <chocolat=chocolate=chocolate>, monsieur.
+G "Why does the magnet attract iron and not your brother?" / "My brother is made of chocolate, sir." | —¿Por qué el imán atrae el hierro y no a tu hermano? / —Mi hermano es de chocolate, señor.
+R Il colle quand même. | He sticks all the same. | Se pega de todos modos.
+C Wikipedia, "Magnet"
+A magnet
+
+@school_science,nature list 2 funny backpack,stone
+Dans mon [cartable=school bag=cartera] : un {cahier=exercise book=cuaderno}, trois cailloux, une plume, et le <ver=worm=gusano> Albert.
+G In my school bag: an exercise book, three pebbles, a feather, and Albert the worm. | En mi cartera: un cuaderno, tres piedrecitas, una pluma y el gusano Albert.
+R Albert aime la géographie. | Albert likes geography. | A Albert le gusta la geografía.
+
+@school_science,weather saying 3 funny window
+Dès qu’il {neige=snows=nieva}, la fenêtre [devient=becomes=se convierte en] la meilleure <élève=pupil=alumna> de la classe : tout le monde la regarde.
+G As soon as it snows, the window becomes the best pupil in the class: everybody looks at it. | En cuanto nieva, la ventana se convierte en la mejor alumna de la clase: todo el mundo la mira.
+R La maîtresse regarde aussi. | The teacher is looking too. | La maestra también mira.
+A snow
+
+@sports,sea diary 2 funny swimmer,wave
+Premier {cours=lesson=clase} de surf. J’ai passé une [minute=minute=minuto] debout et une heure à <boire=drink=beber> la mer.
+G First surfing lesson. I spent one minute standing and an hour drinking the sea. | Primera clase de surf. Pasé un minuto de pie y una hora bebiendo el mar.
+R Elle est trop salée. | It is too salty. | Está demasiado salado.
+
+@sports,world fact 2 excited bicycle,mountain
+Au {Tour=Tour (de France)=Tour (de Francia)} de France, le premier porte un [maillot=jersey=maillot] jaune. Comme ça, on voit qui il faut <rattraper=catch up with=alcanzar>.
+G In the Tour de France the leader wears a yellow jersey. That way, you see who has to be caught. | En el Tour de Francia, el primero lleva un maillot amarillo. Así se ve a quién hay que alcanzar.
+R Il mange en roulant. | He eats while riding. | Come mientras pedalea.
+C Wikipedia, "Tour de France"
+
+@sports,feelings proverb 4 warm finish-line,smile
+Je suis arrivé {dernier=last=último}, et mes amis m’ont [attendu=waited for=esperado]. Seul, on va vite ; à plusieurs, on a des <sandwichs=sandwiches=bocadillos>.
+G I came last, and my friends waited for me. Alone you go fast; with others you have sandwiches. | Llegué el último, y mis amigos me esperaron. Solo se va rápido; con otros, hay bocadillos.
+R Le mien était au fromage. | Mine was cheese. | El mío era de queso.
+
+@sports,clothing dialogue 3 funny chess,horse
+— Échec et mat ! / — Papi, c’est du {football=football=fútbol}. / — Alors pourquoi ai-je [apporté=brought=traído] mon <cheval=horse=caballo> ?
+G "Checkmate!" / "Grandpa, this is football." / "Then why did I bring my horse?" | —¡Jaque mate! / —Abuelo, esto es fútbol. / —¿Entonces por qué traje mi caballo?
+R Il est resté en défense. | He stayed in defence. | Se quedó en defensa.
+
+@time_calendar,home sign 1 funny clock,bed
+{Dimanche=Sunday=domingo} : ne pas réveiller [avant=before=antes de] midi. Sauf si les <crêpes=pancakes=crepes> sont prêtes.
+G Sunday: do not wake before noon. Unless the pancakes are ready. | Domingo: no despertar antes del mediodía. Salvo si las crepes están listas.
+R Frapper très doucement. | Knock very softly. | Llamar muy suavemente.
+
+@time_calendar,school_science saying 3 funny school
+La dernière [heure=hour=hora] du {vendredi=Friday=viernes} est plus longue que les autres. Aucun <savant=scientist=científico> ne sait pourquoi.
+G The last hour of Friday is longer than the others. No scientist knows why. | La última hora del viernes es más larga que las demás. Ningún científico sabe por qué.
+R La sonnerie est en retard. | The bell is late. | El timbre llega tarde.
+A clock
+
+@travel_places,weather email 3 funny postcard,umbrella | Bretagne
+Un grand {bonjour=hello=hola} de Bretagne ! Ici, il fait beau plusieurs fois par [jour=day=día]. Entre les deux, on mange des <galettes=buckwheat pancakes=tortas de trigo sarraceno>.
+G A big hello from Brittany! Here the weather is fine several times a day. In between, we eat buckwheat pancakes. | ¡Un gran saludo desde Bretaña! Aquí hace buen tiempo varias veces al día. Entre medias, comemos galettes.
+R Mon ciré est jaune et fier. | My raincoat is yellow and proud. | Mi impermeable es amarillo y orgulloso.
+
+@travel_places,people_family joke 3 funny train
+Chérie, j’ai la {valise=suitcase=maleta}, les [billets=tickets=billetes], le chat... Chérie ? <Zut=oh bother=vaya>, elle est encore sur le quai.
+G Darling, I have the suitcase, the tickets, the cat... Darling? Oh bother, she is still on the platform. | Cariño, tengo la maleta, los billetes, el gato... ¿Cariño? Vaya, sigue en el andén.
+R Elle a les sandwichs. | She has the sandwiches. | Ella tiene los bocadillos.
+A suitcase
+
+@world,weather list 2 calm globe,sun
+Chez toi la [neige=snow=nieve], chez moi la {plage=beach=playa}. Même <jour=day=día>, même planète, deux chapeaux.
+G At your place snow, at mine the beach. Same day, same planet, two hats. | En tu casa nieve, en la mía playa. Mismo día, mismo planeta, dos sombreros.
+R On échange une semaine ? | Shall we swap for a week? | ¿Cambiamos una semana?
+
+@world,food saying 3 warm globe
+Chaque pays a son {pain=bread=pan}, et chaque [grand-mère=grandmother=abuela] du monde vous dira que le <sien=hers=suyo> est le vrai.
+G Every country has its bread, and every grandmother in the world will tell you that hers is the real one. | Cada país tiene su pan, y cada abuela del mundo te dirá que el suyo es el de verdad.
+R Ne dites jamais le contraire. | Never say otherwise. | Nunca digas lo contrario.
+A bread
+
+@world,animals fact 4 excited tern,globe
+La {sterne=tern=charrán} arctique pèse moins qu’une [pomme=apple=manzana] et vole chaque année d’un bout du <monde=world=mundo> à l’autre, aller et retour.
+G The Arctic tern weighs less than an apple and flies every year from one end of the world to the other, there and back. | El charrán ártico pesa menos que una manzana y vuela cada año de un extremo del mundo al otro, ida y vuelta.
+R Sans bagage, bien sûr. | Without luggage, of course. | Sin equipaje, claro.
+C Wikipedia, "Arctic tern"
+
+@world,time_calendar fact 2 calm globe,bed
+Quand tu prends ton petit {déjeuner=breakfast (petit déjeuner)=desayuno (petit déjeuner)}, à l’autre [bout=end=extremo] de la Terre quelqu’un se <couche=goes to bed=se acuesta>.
+G When you have your breakfast, at the other end of the Earth somebody is going to bed. | Cuando desayunas, al otro extremo de la Tierra alguien se acuesta.
+R Parle moins fort. | Speak more quietly. | Habla más bajo.
+C Wikipedia, "Time zone"
+
+@world,people_family diary 1 warm people,door
+Notre {voisine=neighbour=vecina} vient du Brésil. Elle [chante=sings=canta] dans l’escalier, et tout l’<immeuble=building=edificio> danse.
+G Our neighbour comes from Brazil. She sings on the stairs, and the whole building dances. | Nuestra vecina viene de Brasil. Canta en la escalera, y todo el edificio baila.
+R Le facteur reste plus longtemps. | The postman stays longer. | El cartero se queda más tiempo.
+
+@nature,animals riddle 1 warm pond
+Je {saute=jump=salto}, je suis [verte=green=verde], et je chante le soir au <bord=edge=borde> de l’étang. La grenouille !
+G I jump, I am green, and I sing in the evening at the edge of the pond. The frog! | Salto, soy verde y canto por la tarde al borde del estanque. ¡La rana!
+R Mon concert est gratuit. | My concert is free. | Mi concierto es gratis.
+A frog
+
+@nature,travel_places saying 4 funny mountain,sandwich
+En montagne, le {sommet=summit=cumbre} est toujours derrière la [prochaine=next=próxima] bosse, et le guide le dit en <souriant=smiling=sonriendo>.
+G In the mountains the summit is always behind the next bump, and the guide says so with a smile. | En la montaña, la cumbre siempre está detrás del próximo repecho, y el guía lo dice sonriendo.
+R Cela fait six bosses. | That makes six bumps. | Ya van seis repechos.
+
+@business,money_shopping dialogue 2 funny handshake,coffee
+— Mon dernier {prix=price=precio}, c’est cent euros. / — Et votre [avant-dernier=last but one=penúltimo] ? / — <Asseyez-vous=sit down=siéntese>, je fais du café.
+G "My last price is a hundred euros." / "And your last but one?" / "Sit down, I am making coffee." | —Mi último precio es cien euros. / —¿Y el penúltimo? / —Siéntese, hago café.
+R Nous avons fini à quatre-vingts. | We ended at eighty. | Terminamos en ochenta.
+
+@business,numbers_math saying 3 funny calculator,meeting
+Dix minutes de [retard=lateness, delay=retraso], douze personnes : notre réunion a perdu deux {heures=hours=horas} avant de <commencer=begin=empezar>.
+G Ten minutes late, twelve people: our meeting lost two hours before it began. | Diez minutos de retraso, doce personas: nuestra reunión perdió dos horas antes de empezar.
+R Les croissants, eux, étaient à l’heure. | The croissants were on time. | Los cruasanes sí llegaron a tiempo.
+
+@crochet_knitting,colors_shapes joke 3 funny wool,sofa
+Je voulais un petit {carré=square=cuadrado} au crochet. J’en suis au [canapé=sofa=sofá] entier. Le voisin a mis son <vélo=bicycle=bicicleta> à l’abri.
+G I wanted a little crocheted square. I have now got to the whole sofa. The neighbour has put his bicycle somewhere safe. | Quería un cuadradito de ganchillo. Ya voy por el sofá entero. El vecino ha puesto su bicicleta a salvo.
+R Il reste de la laine verte. | There is green wool left. | Queda lana verde.
+
+@holidays,money_shopping dialogue 2 warm shop
+— Un {bouquet=bunch of flowers=ramo} pour ma femme, s’il vous plaît. / — C’est son [anniversaire=birthday=cumpleaños] ? / — Non, c’est <jeudi=Thursday=jueves>.
+G "A bunch of flowers for my wife, please." / "Is it her birthday?" / "No, it is Thursday." | —Un ramo para mi mujer, por favor. / —¿Es su cumpleaños? / —No, es jueves.
+R Le fleuriste a ajouté une rose. | The florist added a rose. | El florista añadió una rosa.
+A flowers
+
+@sports,money_shopping saying 3 funny bicycle,sofa
+Le vélo d’{appartement=flat (vélo d'appartement: exercise bike)=piso (vélo d'appartement: bicicleta estática)} coûtait cher, mais quel bon [portemanteau=coat stand=perchero] ! Il <tient=holds=sostiene> six vestes sans se plaindre.
+G The exercise bike was expensive, but what a good coat stand! It holds six jackets without complaining. | La bicicleta estática era cara, ¡pero qué buen perchero! Sostiene seis chaquetas sin quejarse.
+R Je pédale lundi, promis. | I will pedal on Monday, I promise. | El lunes pedaleo, lo prometo.

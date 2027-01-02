@@ -1569,9 +1569,9 @@
 많이 | a lot | mucho | beaucoup
 = vitamin | la vitamina | la vitamine
 @world.10
-넓고 < 넓다
+둥글고 < 둥글다
+누웠다 < 눕다
 오늘 | today | hoy | aujourd'hui
-할 일 | things to do | cosas que hacer | choses à faire
 = the world | el mundo | le monde
 !joke A big thought, and then a nap. | Un gran pensamiento, y luego una siesta. | Une grande pensée, puis une sieste.
 @chemistry.1
