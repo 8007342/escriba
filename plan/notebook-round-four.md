@@ -86,6 +86,28 @@ a sentence is read; "the dots are the letter"; the small drawings.
   they understand.
 - A word play that cannot be translated is explained, not translated.
 
+## Added later on 2027-01-02
+
+39, more exactly: the two-dot word is ريح (wind). In the guide the ي stands on top
+of the ح and its dots lie in the belly of the ح; they are always called missing.
+ة: the automatic grading calls it incomplete, the check button passes it only
+sometimes, even when the guide is traced with great care.
+
+60. Translations stay hidden until the answer is accepted.
+61. Scribbles that expect one exact word although others fit accept a few
+    alternates and spellings. Sayings keep their exact word.
+62. Research "open answers": words that can be replaced (food, meal). Which
+    completions would a local model judge well enough? Start with small variances.
+63. A few English and Spanish cards had translations that were a bit off. Check
+    all our translations with local models.
+
+Offered, not yet answered: a button "but I wrote it right!" that saves a refused
+word on the device, to be sent only by the learner's own choice.
+
+A first try (qwen2.5:14b in the forge, http://inference:11434): 4 of 4 English and
+Spanish translations judged right, with the false friends; of 4 replaceable words
+it refused 2 good ones (food for meal, hogar for casa).
+
 ## Builders
 
 Rules as in `plan/notebook-round-two-builders.md`. Worktree `r4-<name>`, branch
@@ -98,6 +120,8 @@ Rules as in `plan/notebook-round-two-builders.md`. Worktree `r4-<name>`, branch
 | pace | 37, 38 | `lib/learning/`, `lib/scribbles/level.dart` and its steps | now |
 | ink | 45, 54, 55, 56 | `pages/card/`, erasing, `stroke_demo.dart`, `hint_flow.dart` | now |
 | content | 48 to 51 (the words), 53 (which kind) | `docs/research/scribbles/content/`, `tool/scribbles/`, `assets/scribbles/`, `lib/scribbles/model.dart` | now |
+| translations | 63 | `assets/content/` translations, `tool/i18n/` | now |
+| open-answers | 61, 62 | `docs/research/open-answers.md`, `lib/scribbles/answer_judge.dart`; the lists go into content's format | now |
 | page | 46, 47, 48 to 53 (the page) | `lib/scribbles/` layout and hints, `scribble_page.dart` | after ink, with content's format |
 | whimsy | 57, 58 | drawings, `art*`, `doodles.dart`, `figures.dart`, the quick setting, card drawings | after the first ones |
 | feedback | 40 to 44 | `feedback.dart`, `teacher_note.dart`, `error_highlight.dart` | after the research and marks |
