@@ -35,7 +35,7 @@ void main() {
   // Words taught, and those with a demo.
   const counts = <String, (int, int)>{
     'latn-en': (312, 312),
-    'latn-es': (295, 295),
+    'latn-es': (296, 296),
     'latn-fr': (304, 304),
     'latn-hr': (226, 226),
     'latn-it': (209, 209),
@@ -48,7 +48,7 @@ void main() {
     // Left out: 13 with vowel points.
     'hebr': (355, 342),
     // Letters whose joined form no source settles (tool/refs/arabic).
-    'arab': (352, 265),
+    'arab': (352, 267),
     // Letters and signs no source settles (tool/refs/print).
     'deva': (294, 45),
     'hang': (295, 295),

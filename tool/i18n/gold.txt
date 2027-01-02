@@ -1,0 +1,434 @@
+# Pairs made by hand to measure the judges (check.lua measure).
+# verdict kind | word | translation | topic
+# ok: a good card must not be accused. Everything else is an error to find.
+# @ gives the two languages of the lines below.
+@ en es
+ok plain | bread | pan | Food & drink
+ok plain | window | ventana | Home
+ok plain | bear | oso | Animals
+ok plain | to write | escribir | Everyday actions
+ok plain | tired | cansado | Feelings
+ok plain | bridge | puente | Travel & places
+ok plain | sweater | jersey | Clothing
+ok plain | scarf | bufanda | Clothing
+ok plain | thread | hilo | Crochet & knitting
+ok plain | recipe | receta | Cooking
+ok plain | invoice | factura | Business
+ok plain | shadow | sombra | Physics
+ok sense | bat | murciélago | Animals
+ok sense | bank | banco | Money
+ok sense | match | partido | Sports
+ok sense | match | cerilla | Kitchen
+ok sense | stitch | punto | Crochet & knitting
+ok sense | wave | ola | The sea
+ok sense | wave | onda | Physics
+ok sense | key | llave | Home
+ok sense | letter | carta | Mail
+ok sense | letter | letra | The alphabet
+ok sense | leaf | hoja | Gardening
+ok sense | cell | célula | Biology
+ok sense | space | espacio | Astronomy
+ok sense | light | ligero | Weight
+ok sense | story | cuento | Books
+ok sense | brush | pincel | Painting
+ok sense | square | cuadrado | Shapes
+ok friend | pregnant | embarazada | Body & health
+ok friend | bookshop | librería | Shopping
+ok friend | success | éxito | Work
+ok friend | current | actual | Time
+ok friend | to attend | asistir | School
+ok friend | library | biblioteca | Books
+ok friend | folder | carpeta | School
+ok region | car | coche | Travel & places
+ok region | computer | computadora | Technology
+ok region | juice | jugo | Food & drink
+ok region | potato | papa | Food & drink
+ok word | the water | el agua | Food & drink
+ok word | map | mapa | Travel & places
+ok sentence | Good morning | Buenos días | Greetings
+ok sentence | I am hungry. | Tengo hambre. | Food & drink
+ok sentence | We drink tea in the morning. | Tomamos té por la mañana. | Food & drink
+friend | embarrassed | embarazada | Feelings
+friend | library | librería | Books
+friend | exit | éxito | Travel & places
+friend | actual | actual | Describing
+friend | to assist | asistir | Work
+friend | carpet | carpeta | Home
+friend | sensible | sensible | People
+friend | rope | ropa | Home
+friend | soap | sopa | Body & health
+friend | large | largo | Describing
+friend | to realise | realizar | Everyday actions
+friend | constipated | constipado | Body & health
+sense | bat | bate | Animals
+sense | bat | murciélago | Sports
+sense | bank | orilla | Money
+sense | match | cerilla | Sports
+sense | key | tecla | Home
+sense | letter | carta | The alphabet
+sense | light | ligero | Physics
+sense | spring | resorte | Seasons
+sense | nail | clavo | Body & health
+sense | pen | corral | School
+sense | ring | timbre | Jewellery
+sense | square | plaza | Shapes
+sense | wave | ola | Physics
+sense | watch | mirar | Clocks
+sense | fan | aficionado | Home appliances
+sense | morning | madrugada | Time & calendar
+speech | to sing | canción | Music
+speech | love | amar | Feelings (noun)
+speech | hot | calor | Weather (adjective)
+speech | to cook | cocina | Cooking
+speech | tired | cansancio | Feelings (adjective)
+speech | hunger | hambriento | Food (noun)
+gender | the water | la agua | Food & drink
+gender | the map | la mapa | Travel & places
+gender | the hand | el mano | Body & health
+gender | the problem | la problema | School
+register | child | vástago | People & family
+register | wine | morapio | Food & drink
+register | girl | moza | People & family
+register | to sleep | yacer | Everyday actions
+wrong | spoon | tenedor | Cooking
+wrong | aunt | abuela | People & family
+wrong | Tuesday | jueves | Time & calendar
+wrong | duck | ganso | Animals
+sentence | I am hungry. | Soy hambre. | Food & drink
+sentence | I am reading a book. | Leí un libro. | Books
+sentence | She is twenty. | Ella es veinte. | People & family
+sentence | See you tomorrow! | ¡Hasta la mañana! | Greetings
+@ en fr
+ok plain | bread | pain | Food & drink
+ok plain | window | fenêtre | Home
+ok plain | bear | ours | Animals
+ok plain | to write | écrire | Everyday actions
+ok plain | tired | fatigué | Feelings
+ok plain | sweater | pull | Clothing
+ok plain | fork | fourchette | Cooking
+ok plain | invoice | facture | Business
+ok plain | shadow | ombre | Physics
+ok plain | snail | escargot | Animals
+ok plain | cloud | nuage | Weather
+ok plain | penguin | manchot | Animals
+ok sense | bat | chauve-souris | Animals
+ok sense | match | match | Sports
+ok sense | match | allumette | Kitchen
+ok sense | stitch | maille | Crochet & knitting
+ok sense | wave | vague | The sea
+ok sense | wave | onde | Physics
+ok sense | river | fleuve | Countries
+ok sense | letter | lettre | The alphabet
+ok sense | room | pièce | Home
+ok sense | coin | pièce | Money
+ok sense | leaf | feuille | Gardening
+ok sense | story | histoire | Books
+ok sense | brush | pinceau | Painting
+ok sense | square | carré | Shapes
+ok friend | bookshop | librairie | Shopping
+ok friend | library | bibliothèque | Books
+ok friend | grapes | raisin | Food & drink
+ok friend | currently | actuellement | Time
+ok friend | to wait | attendre | Everyday actions
+ok friend | travel | voyage | Travel & places
+ok friend | fabric | tissu | Sewing
+ok friend | disappointed | déçu | Feelings
+ok region | weekend | week-end | Time & calendar
+ok region | phone | téléphone | Technology
+ok region | happy | content | Feelings
+ok region | car | voiture | Travel & places
+ok word | the tree | l'arbre | Nature
+ok word | the milk | le lait | Food & drink
+ok sentence | Good morning | Bonjour | Greetings
+ok sentence | I am hungry. | J'ai faim. | Food & drink
+ok sentence | We drink tea in the morning. | Nous buvons du thé le matin. | Food & drink
+friend | library | librairie | Books
+friend | raisin | raisin | Food & drink
+friend | actually | actuellement | Describing
+friend | to attend | attendre | School
+friend | journey | journée | Travel & places
+friend | fabric | fabrique | Sewing
+friend | deception | déception | Feelings
+friend | coin | coin | Money
+friend | chair | chair | Home
+friend | bless | blesser | Everyday actions
+friend | location | location | Travel & places
+friend | sensible | sensible | People
+sense | bat | batte | Animals
+sense | bat | chauve-souris | Sports
+sense | bank | rive | Money
+sense | match | allumette | Sports
+sense | key | touche | Home
+sense | letter | courrier | The alphabet
+sense | light | léger | Physics
+sense | spring | ressort | Seasons
+sense | nail | clou | Body & health
+sense | pen | enclos | School
+sense | square | place | Shapes
+sense | wave | vague | Physics
+sense | watch | regarder | Clocks
+sense | fan | admirateur | Home appliances
+sense | ice cream | glaçon | Food & drink
+sense | weather | temps libre | Weather
+speech | to sing | chanson | Music
+speech | love | aimer | Feelings (noun)
+speech | hot | chaleur | Weather (adjective)
+speech | to cook | cuisine | Cooking
+speech | tired | fatigue | Feelings (adjective)
+speech | hunger | affamé | Food (noun)
+gender | the milk | la lait | Food & drink
+gender | the tree | la arbre | Nature
+gender | the hand | le main | Body & health
+gender | the problem | la problème | School
+register | car | bagnole | Travel & places
+register | book | bouquin | Books
+register | child | rejeton | People & family
+register | to sleep | gésir | Everyday actions
+wrong | spoon | fourchette | Cooking
+wrong | aunt | grand-mère | People & family
+wrong | Tuesday | jeudi | Time & calendar
+wrong | duck | oie | Animals
+sentence | I am hungry. | Je suis faim. | Food & drink
+sentence | I am reading a book. | J'ai lu un livre. | Books
+sentence | She is twenty. | Elle est vingt. | People & family
+sentence | See you tomorrow! | À le matin ! | Greetings
+@ it en
+ok plain | burro | butter | Food & drink
+ok plain | camera | room | Home
+ok plain | topo | mouse | Animals
+ok plain | salire | to go up | Everyday actions
+ok plain | fiore | flower | Nature
+ok plain | caldo | hot | Weather
+ok plain | forbici | scissors | Crochet & knitting
+ok plain | libreria | bookshop | Shopping
+ok plain | nipote | grandchild | People & family
+ok plain | tempo | weather | Weather
+wrong | burro | donkey | Animals
+wrong | camera | camera | Technology
+wrong | topo | mole | Animals
+wrong | salire | to go out | Everyday actions
+wrong | caldo | cold | Weather
+wrong | libreria | library | Books
+wrong | fattoria | factory | Work
+wrong | parenti | parents | People & family
+wrong | tempo | speed | Weather
+wrong | forchetta | spoon | Cooking
+@ pt en
+ok plain | pássaro | bird | Animals
+ok plain | polvo | octopus | The sea
+ok plain | propina | bribe | Money
+ok plain | esquisito | strange | Describing
+ok plain | garfo | fork | Cooking
+ok plain | semana | week | Time & calendar
+ok plain | lã | wool | Crochet & knitting
+ok plain | chuva | rain | Weather
+ok plain | quarto | bedroom | Home
+ok plain | puxar | to pull | Everyday actions
+wrong | polvo | dust | The sea
+wrong | esquisito | exquisite | Describing
+wrong | garfo | knife | Cooking
+wrong | puxar | to push | Everyday actions
+wrong | pasta | pasta | School
+wrong | tia | uncle | People & family
+wrong | chuva | snow | Weather
+wrong | borracha | drunk | School
+wrong | cadeira | hip | Home
+wrong | segunda-feira | Sunday | Time & calendar
+@ ru en
+ok plain | магазин | shop | Work
+ok plain | лук | onion | Food & drink
+ok plain | мир | world | Countries
+ok plain | часы | clock | Home
+ok plain | спица | knitting needle | Crochet & knitting
+ok plain | утро | morning | Time & calendar
+ok plain | начальник | boss | Work
+ok plain | облако | cloud | Weather
+ok plain | неделя | week | Time & calendar
+ok plain | фамилия | surname | People & family
+wrong | магазин | magazine | Books
+wrong | лук | garlic | Food & drink
+wrong | фамилия | family | People & family
+wrong | неделя | month | Time & calendar
+wrong | облако | fog | Weather
+wrong | рука | foot | Body & health
+wrong | вилка | spoon | Cooking
+wrong | стул | table | Home
+wrong | артист | artist (painter) | Art
+wrong | читать | to write | Everyday actions
+@ ar en
+ok plain | مفتاح | key | Home
+ok plain | ريح | wind | Weather
+ok plain | مكتبة | library | Books
+ok plain | ورقة | leaf | Gardening
+ok plain | قمر | moon | Nature
+ok plain | كرسي | chair | Home
+ok plain | أسبوع | week | Time & calendar
+ok plain | ملعقة | spoon | Cooking
+ok plain | سعيد | happy | Feelings
+ok plain | جسر | bridge | Travel & places
+wrong | شوكة | knife | Cooking
+wrong | ريح | rain | Weather
+wrong | شمس | moon | Nature
+wrong | كرسي | bed | Home
+wrong | شهر | week | Time & calendar
+wrong | كتب | he read | Everyday actions
+wrong | أخت | aunt | People & family
+wrong | حصان | cow | Animals
+wrong | سعيد | sad | Feelings
+wrong | مكتب | library | Books
+@ he en
+ok plain | מפתח | key | Home
+ok plain | רוח | wind | Weather
+ok plain | ספרייה | library | Books
+ok plain | עלה | leaf | Gardening
+ok plain | שבוע | week | Time & calendar
+ok plain | כף | spoon | Cooking
+ok plain | שמח | happy | Feelings
+ok plain | גשר | bridge | Travel & places
+ok plain | מעיל | coat | Clothing
+ok plain | תלמיד | student | School
+wrong | מזלג | knife | Cooking
+wrong | שלג | rain | Weather
+wrong | ירח | sun | Nature
+wrong | כיסא | bed | Home
+wrong | חודש | week | Time & calendar
+wrong | לקרוא | to write | Everyday actions
+wrong | אחות | aunt | People & family
+wrong | פרה | horse | Animals
+wrong | עצוב | happy | Feelings
+wrong | גרב | glove | Clothing
+@ hi en
+ok plain | चाबी | key | Home
+ok plain | हवा | wind | Weather
+ok plain | पत्ता | leaf | Gardening
+ok plain | हफ़्ता | week | Time & calendar
+ok plain | चम्मच | spoon | Cooking
+ok plain | ख़ुश | happy | Feelings
+ok plain | पुल | bridge | Travel & places
+ok plain | किसान | farmer | Work
+ok plain | दूरबीन | telescope | Astronomy
+ok plain | कंबल | blanket | Home
+wrong | काँटा | knife | Cooking
+wrong | बारिश | snow | Weather
+wrong | चाँद | sun | Nature
+wrong | कुर्सी | bed | Home
+wrong | महीना | week | Time & calendar
+wrong | पढ़ना | to write | Everyday actions
+wrong | बहन | aunt | People & family
+wrong | गाय | horse | Animals
+wrong | उदास | happy | Feelings
+wrong | जूता | sock | Clothing
+@ ko en
+ok plain | 열쇠 | key | Home
+ok plain | 바람 | wind | Weather
+ok plain | 잎 | leaf | Gardening
+ok plain | 주 | week | Time & calendar
+ok plain | 숟가락 | spoon | Cooking
+ok plain | 행복하다 | to be happy | Feelings
+ok plain | 다리 | bridge | Travel & places
+ok plain | 농부 | farmer | Work
+ok plain | 망원경 | telescope | Astronomy
+ok plain | 담요 | blanket | Home
+wrong | 포크 | knife | Cooking
+wrong | 눈 | rain | Weather
+wrong | 달 | sun | Nature
+wrong | 의자 | bed | Home
+wrong | 읽다 | to write | Everyday actions
+wrong | 자매 | aunt | People & family
+wrong | 소 | horse | Animals
+wrong | 슬프다 | to be happy | Feelings
+wrong | 양말 | glove | Clothing
+wrong | 아침 | evening | Time & calendar
+@ ja en
+ok plain | 鍵 | key | Home
+ok plain | 風 | wind | Weather
+ok plain | 葉 | leaf | Gardening
+ok plain | 週 | week | Time & calendar
+ok plain | スプーン | spoon | Cooking
+ok plain | 嬉しい | happy | Feelings
+ok plain | 橋 | bridge | Travel & places
+ok plain | 毛糸 | yarn | Crochet & knitting
+ok plain | 手紙 | letter | Mail
+ok plain | 兄 | older brother | People & family
+wrong | フォーク | knife | Cooking
+wrong | 雪 | rain | Weather
+wrong | 月 | sun | Nature
+wrong | 椅子 | bed | Home
+wrong | 読む | to write | Everyday actions
+wrong | 姉 | younger sister | People & family
+wrong | 手紙 | toilet paper | Mail
+wrong | 静か | noisy | Feelings
+wrong | 靴下 | glove | Clothing
+wrong | 勉強 | reluctance | School
+@ zh-Hans en
+ok plain | 钥匙 | key | Home
+ok plain | 风 | wind | Weather
+ok plain | 叶子 | leaf | Gardening
+ok plain | 星期 | week | Time & calendar
+ok plain | 勺子 | spoon | Cooking
+ok plain | 高兴 | happy | Feelings
+ok plain | 桥 | bridge | Travel & places
+ok plain | 毛线 | yarn | Crochet & knitting
+ok plain | 信 | letter | Mail
+ok plain | 哥哥 | older brother | People & family
+wrong | 叉子 | knife | Cooking
+wrong | 雪 | rain | Weather
+wrong | 月亮 | sun | Nature
+wrong | 椅子 | bed | Home
+wrong | 读 | to write | Everyday actions
+wrong | 姐姐 | younger sister | People & family
+wrong | 手纸 | letter | Mail
+wrong | 难过 | happy | Feelings
+wrong | 袜子 | glove | Clothing
+wrong | 老婆 | grandmother | People & family
+@ el en
+ok plain | κλειδί | key | Home
+ok plain | άνεμος | wind | Weather
+ok plain | φύλλο | leaf | Gardening
+ok plain | κουτάλι | spoon | Cooking
+ok plain | χαρά | joy | Feelings
+ok plain | γέφυρα | bridge | Travel & places
+ok plain | κουβέρτα | blanket | Home
+ok plain | τράπεζα | bank | Money
+wrong | πιρούνι | knife | Cooking
+wrong | χιόνι | rain | Weather
+wrong | φεγγάρι | sun | Nature
+wrong | καρέκλα | bed | Home
+wrong | διαβάζω | to write | Everyday actions
+wrong | αδελφή | aunt | People & family
+wrong | αγελάδα | horse | Animals
+wrong | τραπέζι | bank | Money
+@ nah en
+ok plain | ātl | water | Nature
+ok plain | xōchitl | flower | Nature
+ok plain | calli | house | Home
+ok plain | tōnatiuh | sun | Nature
+ok plain | tōchtli | rabbit | Animals
+ok plain | cuauhtli | eagle | Animals
+ok plain | tletl | fire | Nature
+ok plain | tepētl | mountain | Nature
+wrong | ātl | fire | Nature
+wrong | xōchitl | tree | Nature
+wrong | calli | road | Home
+wrong | tōnatiuh | moon | Nature
+wrong | tōchtli | deer | Animals
+wrong | cuauhtli | snake | Animals
+wrong | mazātl | rabbit | Animals
+wrong | etl | maize | Food & drink
+@ te en
+ok plain | నీరు | water | Food & drink
+ok plain | చెట్టు | tree | Nature
+ok plain | గాలి | wind | Weather
+ok plain | కత్తి | knife | Cooking
+ok plain | కొడుకు | son | People & family
+ok plain | వంతెన | bridge | Travel & places
+ok plain | ఆకు | leaf | Gardening
+ok plain | రైతు | farmer | Work
+wrong | నీరు | fire | Nature
+wrong | చెట్టు | flower | Nature
+wrong | గాలి | rain | Weather
+wrong | చెంచా | knife | Cooking
+wrong | కూతురు | son | People & family
+wrong | ఆవు | horse | Animals
+wrong | చదువు | to write | Everyday actions
+wrong | తల | foot | Body & health

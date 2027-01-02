@@ -32,8 +32,8 @@ One JSON object per line in `docs/research/scribbles/content/<lang>.jsonl`.
 | id | `<lang>.<topic>.<number>` |
 | text | the note, with `{}` where the blank is |
 | answer | what is written in the blank |
-| blank | `letter` or `word`; for a letter, the word around it stands in `text` |
-| item | id of the taught letter or word, or null |
+| blank | always `word`: one or more whole words are missing, never a single letter (request 66) |
+| item | id of the taught word, or null |
 | kind | reminder, list, recipe, fact, joke, pun, riddle, tongue_twister, proverb, saying, haiku, poem, dialogue, email, sign, diary |
 | topics | one or more topic ids, the main one first |
 | level | 1 (a few easy words) to 5 (native) |
@@ -46,6 +46,9 @@ One JSON object per line in `docs/research/scribbles/content/<lang>.jsonl`.
 | draw | tags of drawings that suit it, and `avoid`: tags that would give the answer away |
 | check | for a fact: where it can be checked; else null |
 | beta | true for every language but English, Spanish and French |
+| gaps | optional: further words of the same sentence that may be asked for, each `{"id": "b", "answer": "..."}` (`openspec/changes/r4-content/design.md` D7) |
+| translit | optional: romaji for each part between two spaces or signs, Japanese only (D8) |
+| title_translit | optional: the same for the title |
 
 `gloss` contains the answer's meaning, so the app may show it only at Hints Lots.
 
@@ -60,7 +63,7 @@ One JSON object per line in `docs/research/scribbles/content/<lang>.jsonl`.
 
 ## Amounts
 
-At least 320 sentences in each of the first six languages (English, Spanish, French, Arabic, Japanese, Hebrew): at least 10 with each topic as the main one, and at least 20 for food, travel_places, business, countries, chemistry and animals. About a third at levels 1 and 2, a third at 3, a third at 4 and 5. About a third have a missing letter, two thirds a missing word.
+At least 320 sentences in each of the first six languages (English, Spanish, French, Arabic, Japanese, Hebrew): at least 10 with each topic as the main one, and at least 20 for food, travel_places, business, countries, chemistry and animals. About a third at levels 1 and 2, a third at 3, a third at 4 and 5. A whole word is missing in every sentence.
 Also 12 words for each new topic, in `content/words-<lang>.jsonl`: topic, word, reading, `en`, `es`, `fr`. The concepts are the same in every language: the shared list is `content/concepts.json`.
 
 ## State of the beta languages

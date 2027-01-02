@@ -268,6 +268,9 @@ class _WrittenState extends State<_Written> {
     if (_plannedOf == of) return _planned!;
     _plannedOf = of;
     final w = laid.size.width, h = laid.size.height;
+    // The controls as they stand, higher than a narrow line.
+    final rail = laid.rail;
+    final controls = rail == null ? null : Turned(rail.center, const Size(CardLayout.tap, 3 * CardLayout.tap), 0).grow(2);
     final plan = HintPlan.make(
       HintShare.split(notesOf(x, c.s.understood, seed: laid.seed), laid.seed, single: single).written,
       area: Rect.fromLTRB(m.marginX + 4, 0, w - 6, h - 6),
@@ -276,7 +279,7 @@ class _WrittenState extends State<_Written> {
       seed: laid.seed,
       taken: [
         laid.reading.grow(5),
-        ?laid.rail?.grow(2),
+        ?controls,
         for (final p in laid.parts)
           if (p is! SpecDrawing || !p.adornment || p.hint) placeOf(p),
         for (final k in _keepOut(Size(w, h), m)) Turned.rect(k),
@@ -289,7 +292,7 @@ class _WrittenState extends State<_Written> {
     final spec = c.sprinkled(
       laid.without({...plan.gone, ?hint}),
       compose.ScribblePage(laid.size, margin: m.marginX, keepOut: _keepOut(laid.size, m)),
-      [...plan.taken, ?hint?.place],
+      [...plan.taken, ?hint?.place, ?controls],
       spread: !single,
     );
     return _planned = (

@@ -421,3 +421,10 @@ fr.sea.10
 fr.sea.11
 fr.sea.12
 fr.sea.13
+fr.people_family.7
+fr.numbers_math.5
+fr.clothing.9
+fr.technology.4
+fr.holidays.11
+fr.body_health.10
+fr.feelings.4

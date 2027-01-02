@@ -91,19 +91,99 @@ function M.gives(l, s, answer)
   return false
 end
 
--- The whole word around a letter's gap at a to b, and where it starts and ends.
-function M.whole(s, a, b, answer)
-  local first
-  for p, c in utf8.codes(s:sub(1, a - 1)) do
-    if letter(low(c)) or mark(c) then first = first or p else first = nil end
+-- Whether the gap at a to b cuts a word: letters touch it that are neither
+-- what this language writes joined before a word nor a particle behind it.
+-- Where words have no spaces between them nobody can tell.
+function M.cut(l, s, a, b)
+  if l.solid then return false end
+  local head, tail, open = {}, {}, true
+  for _, c in utf8.codes(s:sub(1, a - 1)) do
+    if letter(low(c)) or mark(c) then head[#head + 1] = utf8.char(c) else head = {} end
   end
-  local tail = ''
   for _, c in utf8.codes(s:sub(b + 1)) do
-    if not (letter(low(c)) or mark(c)) then break end
-    tail = tail .. utf8.char(c)
+    open = open and (letter(low(c)) or mark(c))
+    if open then tail[#tail + 1] = utf8.char(c) end
   end
-  local head = first and s:sub(first, a - 1) or ''
-  return head .. answer .. tail, a - #head, b + #tail
+  head, tail = table.concat(head), table.concat(tail)
+  local known = head == ''
+  for _, x in ipairs(l.before or {}) do known = known or x == head end
+  local ends = tail == '' or l.agglutinates and endings(l, tail)
+  for _, x in ipairs(l.joins or {}) do ends = ends or x == tail end
+  return not (known and ends)
+end
+
+-- The transliteration of a text, word by word: what lies between two spaces or
+-- Japanese signs is one word, and `_` stands for a space within its reading. nil where the number
+-- of words differs.
+function M.read(s, reading)
+  local function parts(t)
+    for _, c in ipairs { '。', '、', '「', '」', '『', '』' } do t = t:gsub(c, ' ') end -- no space after these
+    local out = {}
+    for w in t:gmatch('%S+') do if w:find('[%w\128-\255]') then out[#out + 1] = w end end
+    return out
+  end
+  local words, read = parts(s), parts(reading)
+  if #words ~= #read then return nil, #read .. ' words of transliteration for ' .. #words .. ' in the text' end
+  return words, read
+end
+
+-- Why the transliteration of the sentence `s` cannot be placed over its words.
+function M.unread(l, s)
+  local null = function(v) return type(v) ~= 'string' end
+  local a, b = s.text:find('{}', 1, true)
+  local full = s.text:sub(1, a - 1) .. s.answer .. s.text:sub(b + 1)
+  local own = s.translit
+  if null(own) and l.reading and not l.solid then own = s.reading end -- there the reading is one already
+  if not null(own) then
+    local ok, why = M.read(full, own)
+    if not ok then return why end
+  end
+  if not null(s.title_translit) then
+    if null(s.title) then return 'a transliteration of no title' end
+    local ok, why = M.read(s.title, s.title_translit)
+    if not ok then return 'the title: ' .. why end
+  end
+end
+
+-- The sources of a language in `dir`: <lang>.<ext>, and what other writers add
+-- beside it in <lang>.<part>.<ext>, in the order of their names.
+function M.sources(dir, lang, ext)
+  local more, out = {}, {}
+  for f in require('lfs').dir(dir) do
+    local l, part, e = f:match('^([%a-]+)%.([%w_-]+)%.(%w+)$')
+    if l == lang and e == ext then more[#more + 1] = part end
+  end
+  table.sort(more)
+  for _, f in ipairs { { lang .. '.' .. ext }, table.unpack((function() local t = {} for i, p in ipairs(more) do t[i] = { lang .. '.' .. p .. '.' .. ext, part = p } end return t end)()) } do
+    local h = io.open(dir .. '/' .. f[1], 'rb')
+    if h then out[#out + 1] = { name = f[1], part = f.part, source = h:read('a') } h:close() end
+  end
+  return out
+end
+
+-- Another word of the sentence `s` to ask for (one of its `gaps`): the text with
+-- the gap there and how often the same letters stand before it, or nil and why not.
+function M.gap(l, s, g)
+  local a, b = s.text:find('{}', 1, true)
+  local full, at, left = s.text:sub(1, a - 1) .. s.answer .. s.text:sub(b + 1), 1, g.nth or 1
+  while true do
+    local i, j = full:find(g.answer, at, true)
+    if not i then return nil, "'" .. g.answer .. "' does not stand in the text as a whole word" end
+    local text = full:sub(1, i - 1) .. '{}' .. full:sub(j + 1)
+    if not M.cut(l, text, i, i + 1) then
+      left = left - 1
+      if left == 0 then
+        if i == a and g.answer == s.answer then return nil, 'the gap ' .. tostring(g.id) .. ' is the first one again' end
+        local n, p = 0, 1
+        while true do
+          local x = full:find(g.answer, p, true)
+          if not x or x >= i then return text, n, full, i, j end
+          n, p = n + 1, x + #g.answer
+        end
+      end
+    end
+    at = j + 1
+  end
 end
 
 return M

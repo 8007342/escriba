@@ -89,7 +89,7 @@ A name of one word under each drawing of the top edge, in the marker of the othe
 
 ## 5. Notes that come once
 
-A strip of paper with one line in ballpoint and an arrow slides from under a tab.
+A strip of paper with one line in ballpoint, and a small copy of the tab it means, slides up at the foot of the page (`pictures/note.jpg`), in the corner away from the hand that writes. The foot keeps 1.6 rules for the page's number on every page, so nothing to read, write in or tap is ever there. Under the tab itself, where it came from first, there is only a third of a rule above the title.
 
 | tab | moment | says |
 |---|---|---|

@@ -37,9 +37,9 @@ void main() {
       ('en.countries.9', 'Hungary', 'Hungary', [0], 'Hungary is a country, so it starts with a big H.'),
       ('en.sports.2', 'Football', 'Football', [0], 'A sentence starts with a big letter: Football.'),
       ('en.time_calendar.1', 'Wednesday', 'Wednesday', [0], 'In English, days start with a big letter: Wednesday.'),
-      // A letter by itself: only its other case is read.
-      ('en.people_family.1', 'r', 'R', <int>[], 'I can read it. Here room starts with a small r.'),
-      ('en.chemistry.14', 'K', 'k', <int>[], null),
+      ('en.people_family.1', 'room', 'room', [0], 'I can read it. Here room starts with a small r.'),
+      // All is well: nothing is said of the case.
+      ('en.chemistry.14', 'OK', 'OK', <int>[], null),
     ]) {
       testWidgets('$id, $answer', (tester) async {
         ScribbleController.source = FileScribbles(only: sentenceOf(id));
@@ -61,7 +61,6 @@ void main() {
           await tester.pump(const Duration(milliseconds: 150));
         }
         expect(c.phase, ScribblePhase.right);
-        // K and k differ in size alone: nothing is said of it.
         if (sentence == null) {
           expect(said(c.feedback!), isNot(contains('big')));
         } else {

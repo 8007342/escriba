@@ -1,0 +1,2383 @@
+# Help with the Korean sentences. The format: tool/scribbles/help.lua.
+@people_family.1
+전화하기 < 전화하다
+꼭 | without fail | sin falta | sans faute
+= Grandma | abuela | mamie
+!usage 생신 is the polite word for the birthday of an older person. For children and friends it is 생일. | 생신 es la palabra cortés para el cumpleaños de una persona mayor. Para niños y amigos se dice 생일. | 생신 est le mot poli pour l'anniversaire d'une personne âgée. Pour les enfants et les amis, on dit 생일.
+~ 생신 [saengsin] | birthday, polite | cumpleaños, cortés | anniversaire, poli
+~ 생일 [saengil] | birthday | cumpleaños | anniversaire
+@people_family.2
+= my mother's sister | hermana de mi madre | sœur de ma mère
+!usage Korean has two words for aunt: 이모 on the mother's side, 고모 on the father's. | El coreano tiene dos palabras para «tía»: 이모 por parte de madre, 고모 por parte de padre. | Le coréen a deux mots pour « tante » : 이모 du côté de la mère, 고모 du côté du père.
+~ 이모 [imo] | mother's sister | hermana de la madre | sœur de la mère
+~ 고모 [gomo] | father's sister | hermana del padre | sœur du père
+@people_family.3
+불렀다 < 부르다
+서운했다 < 서운하다
+아빠 | dad | papá | papa
+조금 | a little | un poco | un peu
+= mum | mamá | maman
+@people_family.4
+나 | me | yo | moi
+그리고 | and | y | et
+= big sister (said by a boy) | hermana mayor (dicho por un chico) | grande sœur (dit par un garçon)
+!usage A boy calls his big sister 누나, a girl calls hers 언니. | Un chico llama a su hermana mayor 누나, una chica la llama 언니. | Un garçon appelle sa grande sœur 누나, une fille l'appelle 언니.
+~ 누나 [nuna] | a boy's big sister | hermana mayor de un chico | grande sœur d'un garçon
+~ 언니 [eonni] | a girl's big sister | hermana mayor de una chica | grande sœur d'une fille
+@people_family.5
+싸워도 < 싸우다
+둘이 | the two of them | los dos | les deux
+= water | el agua | l'eau
+!idiom Family ties hold, whatever happens. | Los lazos de familia aguantan pase lo que pase. En español: «La sangre tira». | Les liens de famille tiennent, quoi qu'il arrive.
+@people_family.6
+많은 | many | muchas | beaucoup de
+날 | day | día | jour
+없다 | there is no | no hay | il n'y a pas
+우리 집 | our house | nuestra casa | notre maison
+= tree | árbol | arbre
+!idiom The tree is a mother or father, and the branches are the children: with many of them there is always something. | El árbol es una madre o un padre y las ramas son los hijos: con muchos siempre pasa algo. | L'arbre est un père ou une mère, et les branches sont les enfants : quand il y en a beaucoup, il se passe toujours quelque chose.
+@people_family.7 no
+싸게 < 싸다
+좀 | please, a bit | por favor | s'il te plaît, un peu
+좋아 | all right | vale | d'accord
+백 | a hundred | cien | cent
+= peel; knock off (money) | pela; rebaja | épluche ; baisse (le prix)
+!pun 깎다 is to peel fruit, and also to bring down a price. The child wants the first, Dad does the second. | 깎다 es «pelar» la fruta y también «rebajar» un precio. El niño pide lo primero y papá hace lo segundo. | 깎다 veut dire éplucher un fruit, et aussi baisser un prix. L'enfant demande l'un, papa fait l'autre.
+~ 깎다 [kkakda] | to peel; to lower a price | pelar; rebajar | éplucher ; baisser un prix
+@people_family.8
+싸 < 싸다
+어머니 | Mother | madre | maman, mère
+이번 | this | este | ce
+돼요 | it's fine | está bien | c'est bon
+= I will visit you (polite) | iré a verla (cortés) | je viendrai vous voir (poli)
+!usage Korean mothers like to send grown-up children home with boxes of side dishes. | Las madres coreanas suelen dar a sus hijos adultos cajas de acompañamientos para llevar. | Les mères coréennes donnent volontiers à leurs grands enfants des boîtes de plats à emporter.
+@people_family.9
+나와 | with me | conmigo | avec moi
+무슨 | what | qué | quel
+= cousin | primo | cousin
+!usage 사촌 is literally "four steps": Koreans count the steps between relatives. An uncle is 삼촌, three steps. | 사촌 es literalmente «cuatro grados»: los coreanos cuentan los grados entre parientes. El tío es 삼촌, tres grados. | 사촌 veut dire mot à mot « quatre degrés » : les Coréens comptent les degrés entre parents. L'oncle est 삼촌, trois degrés.
+~ 삼촌 [samchon] | uncle, three steps | tío, tres grados | oncle, trois degrés
+~ 사촌 [sachon] | cousin, four steps | primo, cuatro grados | cousin, quatre degrés
+@people_family.10
+제 | its own | su propia | son propre
+한다 | says | dice | dit
+= a hedgehog | un erizo | un hérisson
+!idiom Every mother thinks her own child is the loveliest. | Toda madre cree que su hijo es el más guapo. | Chaque mère trouve son enfant le plus beau.
+@people_family.11
+일어날 < 일어나다
+형 | big brother (said by a boy) | hermano mayor (dicho por un chico) | grand frère (dit par un garçon)
+내일 | tomorrow | mañana | demain
+몰라 | I don't know | no lo sé | je ne sais pas
+네가 | you | tú | toi, tu
+나 | me | me | me, moi
+= wake | despierta | réveille
+@food.1
+= milk | leche | lait
+@food.2
+마셔요 < 마시다
+없고 | there is no, and | no tiene, y | n'a pas de, et
+매일 | every day | cada día | chaque jour
+뭘까요 | what could it be | qué será | qu'est-ce que c'est
+= water | agua | l'eau
+@food.3
+매워서 < 맵다
+맛있어요 < 맛있다
+너무 | too, so | demasiado, tan | trop, si
+그래도 | still, even so | aun así | quand même
+= come out | salen | coulent
+@food.4
+늘어나는 < 늘어나다
+먹고 < 먹다
+뭐 | what | qué | que
+싶어요 | would like to | quieres | as envie de
+쭉 | in a long line | a lo largo | tout du long
+= pizza | pizza | pizza
+@food.5
+씻어서 < 씻다
+기다리면 < 기다리다
+솥 | cooking pot | olla | marmite
+돼요 | becomes | se convierte en | devient
+= cooked rice | arroz cocido | riz cuit
+!usage Korean has two words: 쌀 is rice before cooking, 밥 is cooked rice. 밥 also means a meal. | El coreano tiene dos palabras: 쌀 es el arroz crudo, 밥 el arroz cocido. 밥 también es «comida». | Le coréen a deux mots : 쌀 est le riz cru, 밥 le riz cuit. 밥 veut aussi dire « repas ».
+~ 쌀 [ssal] | uncooked rice | arroz crudo | riz cru
+~ 밥 [bap] | cooked rice; a meal | arroz cocido; comida | riz cuit ; repas
+@food.6
+초록색 | green | verde | vert
+빨간색 | red | rojo | rouge
+까만색 | black | negro | noir
+과일 | fruit | fruta | fruit
+= a watermelon | la sandía | la pastèque
+@food.7
+만들어요 < 만들다
+= soybeans | soja | du soja
+@food.8
+필요한 < 필요하다
+가져다 드세요 < 가져다 드시다
+만큼 | as much as | tanto como | autant que
+물 | water | agua | eau
+= self-service (from English "self") | autoservicio (del inglés «self») | self-service (de l'anglais « self »)
+@food.9 no
+= laughs (if it laughs) | ríe (si se ríe) | rit (s'il rit)
+!pun 풋 is the sound of a little giggle. 풋사과 is also a real word: an unripe, green apple. | 풋 es el ruido de una risita. 풋사과 existe de verdad: una manzana verde, sin madurar. | 풋 est le bruit d'un petit rire. 풋사과 existe vraiment : une pomme verte, pas mûre.
+~ 풋 [put] | a giggle | una risita | un petit rire
+~ 풋사과 [putsagwa] | an unripe apple | una manzana verde | une pomme verte
+@food.10 no
+뜨거운 < 뜨겁다
+가장 | the most | la más | le plus
+과일 | fruit | fruta | fruit
+= nectarine | nectarina | nectarine
+!pun 천도 begins the word for nectarine, and it also sounds like "a thousand degrees". | 천도 es el comienzo de «nectarina» y también suena a «mil grados». | 천도 est le début du mot « nectarine », et sonne aussi comme « mille degrés ».
+~ 천도 [cheondo] | a thousand degrees | mil grados | mille degrés
+~ 천도복숭아 [cheondoboksunga] | nectarine | nectarina | nectarine
+@food.11 no
+넘어지면 < 넘어지다
+할까 | would it say | dirá | dirait
+뭐라고 | what | qué | quoi
+= ouch | ay | aïe
+!pun Turn the written word 우유, milk, upside down and you read 아야, "ouch". | Da la vuelta a la palabra escrita 우유, «leche», y leerás 아야, «ay». | Retournez le mot écrit 우유, « lait », et vous lisez 아야, « aïe ».
+~ 우유 [uyu] | milk | leche | lait
+~ 아야 [aya] | ouch | ay | aïe
+@food.12
+먹자 | let's eat | comamos | mangeons
+= Mount Geumgang | el monte Geumgang | le mont Geumgang
+!idiom Mount Geumgang is famous for its beauty, but even that view is better on a full stomach. So: eat first. | El monte Geumgang es famoso por su belleza, pero hasta esa vista se disfruta mejor con el estómago lleno. O sea: primero, comer. | Le mont Geumgang est célèbre pour sa beauté, mais même cette vue se goûte mieux le ventre plein. Donc : d'abord, manger.
+@food.13
+=c person | persona | personne
+마신다 < 마시다
+줄 사람 | the person who would give | quien lo daría | celui qui donnerait
+않는데 | isn't, but | no, pero | ne... pas, mais
+= kimchi soup | sopa de kimchi | soupe de kimchi
+!idiom Said when somebody counts on something nobody has promised. People used to drink kimchi soup with rice cakes. | Se dice de quien ya cuenta con algo que nadie le ha prometido. Los pasteles de arroz se acompañaban con sopa de kimchi. | Se dit de quelqu'un qui compte déjà sur ce que personne n'a promis. On buvait la soupe de kimchi avec les gâteaux de riz.
+@food.14
+커 < 크다
+똑같은데 < 똑같다
+더 | more | más | plus
+보인다 | looks | parece | paraît
+사실은 | in fact | en realidad | en fait
+= rice cake | pastel de arroz | gâteau de riz
+!idiom What others have always looks better than our own. | Lo de los demás siempre parece mejor que lo nuestro. | Ce qu'ont les autres paraît toujours mieux que ce qu'on a.
+@food.15
+작은 < 작다
+얕보면 < 얕보다
+안 돼 | you mustn't | no hay que | il ne faut pas
+= chilli pepper | guindilla, chile | piment
+!idiom Small people can be strong and clever. | La gente pequeña puede ser fuerte y lista. | Les petits peuvent être forts et malins.
+@food.16
+김치 | kimchi | kimchi | kimchi
+있어도 | even if there is | aunque haya | même s'il y a
+= hunger | el hambre | la faim
+!idiom When you are hungry, everything tastes good. 시장 is hunger here. The same word also means a market. | Con hambre todo sabe bien. En español: «A buen hambre no hay pan duro». Aquí 시장 es hambre, pero también significa «mercado». | Quand on a faim, tout est bon. Ici 시장 est la faim, mais le mot veut aussi dire « marché ».
+~ 시장 [sijang] | hunger; market | hambre; mercado | faim ; marché
+@food.17
+썬다 < 썰다
+넣는다 < 넣다
+올린다 < 올리다
+김치 | kimchi | kimchi | kimchi
+뜨거운 | hot | caliente | chaud
+밥 | rice | arroz | riz
+달걀 | egg | huevo | œuf
+= fry | se fríe | on fait revenir
+@food.18
+온다 < 오다
+김치 | kimchi | kimchi | kimchi
+= chilli powder | chile en polvo | poudre de piment
+@food.19 no
+강 | Kang (a surname) | Kang (apellido) | Kang (nom de famille)
+공 | Gong (a surname) | Gong (apellido) | Gong (nom de famille)
+= soybean paste | pasta de soja | pâte de soja
+!usage A tongue twister: nearly every syllable is gang, gong or jang. | Un trabalenguas: casi todas las sílabas son gang, gong o jang. | Un virelangue : presque toutes les syllabes sont gang, gong ou jang.
+@food.20
+뜨거운 | hot | caliente | chaud
+한 | one | una | une
+= melts | se derrite | fond
+@food.21
+굶었다 < 굶다
+저녁 | dinner | la cena | le dîner
+그런데 | but | pero | mais
+문 | door | la puerta | la porte
+열렸다 | opened | se abrió | s'est ouverte
+= fridge | la nevera | le frigo
+!untrue No fridge opens by itself. Somebody was hungry after all. | Ninguna nevera se abre sola. Alguien tenía hambre al final. | Aucun frigo ne s'ouvre tout seul. Quelqu'un avait faim, finalement.
+@food.22
+고민했지만 < 고민하다
+시켰다 < 시키다
+결국 | in the end | al final | à la fin
+늘 | always | siempre | toujours
+먹던 | that I used to eat | que solía comer | que je mange d'habitude
+= with the one | lo | celui
+@home.1
+들어오기 < 들어오다
+벗어 < 벗다
+전에 | before | antes de | avant
+주세요 | please | por favor | s'il vous plaît
+= shoes | los zapatos | les chaussures
+!usage In Korean homes nobody wears shoes inside. They stay at the door, in the 현관. | En las casas coreanas nadie lleva zapatos. Se quedan en la entrada, el 현관. | Dans les maisons coréennes, personne ne garde ses chaussures. Elles restent à l'entrée, le 현관.
+~ 현관 [hyeongwan] | entrance, hall | entrada, vestíbulo | entrée
+@home.2
+닫기 < 닫다
+= turning off | cerrar, apagar | fermer, éteindre
+@home.3
+돌리면 < 돌리다
+작은 | small | pequeño | petit
+넣고 | put in, and | se mete y | on met, et
+열려요 | opens | se abre | s'ouvre
+= key | la llave | la clé
+@home.4
+일어나야 < 일어나다
+놓아 주지 < 놓아 주다
+하는데 | should, but | debería, pero | devrais, mais
+나를 | me | a mí, me | me
+않는다 | doesn't | no | ne... pas
+편 | side, team | bando | côté, camp
+= bed | la cama | le lit
+@home.5
+깔고 앉아 < 깔고 앉다
+봤어 | did you see | has visto | as-tu vu
+네가 | you | tú | tu
+= you are (as you know) | estás (ya ves) | tu es (tu vois bien)
+!joke The thing you look for is often right under you. | Lo que buscas suele estar debajo de ti. | Ce qu'on cherche est souvent juste sous soi.
+@home.6
+데운다 < 데우다
+한국 | Korea | Corea | Corée
+= ondol, floor heating | ondol, suelo radiante | ondol, chauffage par le sol
+@home.7
+쓸기 < 쓸다
+닦기 < 닦다
+빨기 < 빨다
+바닥 | the floor | el suelo | le sol
+창틀 | window frame | marco de la ventana | cadre de fenêtre
+이불 | blanket | manta, edredón | couette
+책장 | bookcase | estantería | bibliothèque
+= tidying | ordenar | ranger
+@home.8
+듣고 < 듣다
+새 | bird | pájaro | oiseau
+쥐 | mouse | ratón | souris
+그리고 | and | y | et
+다 | all of it | todo | tout
+= words spoken by day | lo que se dice de día | ce qu'on dit le jour
+!idiom Somebody always hears what you say, so take care. The neighbours are the joke at the end. | Siempre hay alguien que oye lo que dices, así que cuidado. En español: «Las paredes oyen». Los vecinos son el chiste final. | Il y a toujours quelqu'un qui entend, donc prudence. En français : « Les murs ont des oreilles ». Les voisins sont la blague de la fin.
+@home.9
+=c home | casa | maison
+놓고 | putting, and | poniendo y | posé, et
+먹었다 | ate | comimos | avons mangé
+우리 집 | our home | nuestra casa | chez nous
+= felt like | pareció | semblait
+!usage 짜장면, noodles in black bean sauce, is what Koreans order on the day they move house. | 짜장면, fideos con salsa de soja negra, es lo que se pide en Corea el día de la mudanza. | 짜장면, des nouilles à la sauce de soja noir, est ce qu'on commande en Corée le jour du déménagement.
+@home.10
+이용해 < 이용하다
+바랍니다 < 바라다
+엘리베이터 | lift | el ascensor | l'ascenseur
+중 | in the middle of | en curso | en cours
+= stairs | las escaleras | l'escalier
+@body_health.1
+삼 | three | tres | trois
+= brushing the teeth | cepillarse los dientes | se brosser les dents
+!usage Three meals, three minutes after eating, for three minutes: that is the old rule in Korea. | Tres comidas, tres minutos después de comer, durante tres minutos: es la vieja regla en Corea. | Trois repas, trois minutes après, pendant trois minutes : c'est la vieille règle en Corée.
+@body_health.2
+뜨고 < 뜨다
+감아요 < 감다
+늘 | always | siempre | toujours
+둘이 | the two | los dos | les deux
+= eyes | los ojos | les yeux
+@body_health.3
+돌리기 | turning, circling | girar | faire tourner
+= waist, lower back | cintura | taille, bas du dos
+@body_health.4
+아프세요 < 아프다
+나요 | I have, it comes | tengo, sale | j'ai, ça vient
+= throat, neck | la garganta, el cuello | la gorge, le cou
+@body_health.5
+시작하자 < 시작하다
+웃고 | laugh, and | reír y | rire, et
+= laughter | la risa | le rire
+@body_health.6
+뛴다 < 뛰다
+십만 | a hundred thousand | cien mil | cent mille
+번 | times | veces | fois
+= the heart | el corazón | le cœur
+@body_health.7
+어제 | yesterday | ayer | hier
+오늘 | today | hoy | aujourd'hui
+탔다 | took, rode | tomé | j'ai pris
+= because I was afraid of | porque me daban miedo | parce que j'avais peur
+@body_health.8
+=c mum | mamá | maman
+굽는다 < 굽다
+그래서 | so | por eso | donc
+우리 | our | nuestra | notre
+안 된다 | must not | no debe | ne doit pas
+= the arm | el brazo | le bras
+!idiom The arm bends towards your own body: everyone favours their own people. | El brazo se dobla hacia el propio cuerpo: cada uno favorece a los suyos. | Le bras se plie vers son propre corps : chacun favorise les siens.
+@body_health.9
+일어나서 < 일어나다
+한 번 | once | una vez | une fois
+= let's stretch (기지개를 켜다: to stretch) | estirémonos (기지개를 켜다: estirarse) | étirons-nous (기지개를 켜다 : s'étirer)
+@body_health.10
+막을 < 막다
+이 | tooth | diente | dent
+아프면 | if it hurts | si duele | si ça fait mal
+바로 | at once | enseguida | tout de suite
+가자 | let's go | vayamos | allons
+= hoe | azada | binette
+!idiom Do a small job early, or it becomes a big one. | Haz pronto lo pequeño o se hará grande. En español: «Más vale prevenir que curar». | Un petit travail fait à temps en évite un grand. En français : « Mieux vaut prévenir que guérir ».
+@nature.1
+두 마리 | two (animals) | dos (animales) | deux (animaux)
+= butterfly | mariposa | papillon
+@nature.2
+파란 < 파랗다
+하얀 < 하얗다
+그리고 | and | y | et
+나 | me | yo | moi
+= sky | cielo | ciel
+@nature.3
+빛나요 < 빛나다
+반짝반짝 | twinkling | titilando | en scintillant
+= star | la estrella | l'étoile
+@nature.4
+리 | ri (about 400 metres) | ri (unos 400 metros) | ri (environ 400 mètres)
+똑같다 | is the same | es igual | c'est pareil
+= step | paso | pas
+!idiom Every big thing starts with something small. | Todo lo grande empieza por algo pequeño. | Toute grande chose commence par une petite.
+@nature.5
+떨어질 < 떨어지다
+때가 있다 | there are times when | hay veces que | il arrive que
+나는 | I | yo | moi
+= tree | árbol | arbre
+!idiom Even an expert makes mistakes. | Hasta un experto se equivoca. | Même un expert se trompe.
+@nature.6
+자르면 < 자르다
+둥근 < 둥글다
+짐작한다 < 짐작하다
+나무 | tree | árbol | arbre
+보인다 | can be seen | se ve | on voit
+줄 | line | línea | ligne
+수 | number | número | nombre
+나이 | age | edad | âge
+= growth rings | anillos del tronco | cernes
+@nature.7
+꺾지 < 꺾다
+남기세요 < 남기다
+꽃 | flower | flor | fleur
+마세요 | don't | no | ne... pas
+= footprints | huellas | empreintes de pas
+@nature.8
+굳은 < 굳다
+제주도 | Jeju island | la isla de Jeju | l'île de Jeju
+검은 | black | negra | noire
+돌 | stone | piedra | pierre
+폭발할 | erupts | entra en erupción | entre en éruption
+때 | when | cuando | quand
+= volcano | el volcán | le volcan
+@nature.9
+떨어지는 < 떨어지다
+끝 | edge, end | borde | bord
+똑똑 | drip, drip | plic, plic | ploc, ploc
+봄 | spring | la primavera | le printemps
+= umbrella | el paraguas | le parapluie
+@nature.10
+뚫는다더니 < 뚫다
+작은 | small | pequeña | petite
+매일 | every day | cada día | chaque jour
+읽은 | that I read | que leí | que j'ai lu
+책 | book | libro | livre
+벌써 | already | ya | déjà
+열 권 | ten (books) | diez (libros) | dix (livres)
+= rock | la roca | le rocher
+!idiom Small steps, taken every day, get you far. | Los pasos pequeños de cada día llevan lejos. | De petits pas, chaque jour, mènent loin.
+@animals.1
+울어요 < 울다
+좋아해요 < 좋아하다
+누구 | who | quién | qui
+하고 | saying | diciendo | en disant
+= cat | el gato | le chat
+@animals.2
+짖어요 < 짖다
+하고 | saying | diciendo | en disant
+= puppy | el perrito | le chiot
+@animals.3
+=c diet | dieta | régime
+주지 < 주다
+마세요 | don't | no | ne... pas
+동물 | animals | los animales | les animaux
+지금 | now | ahora | maintenant
+중 | in the middle of, on | en, en plena | en plein, en cours
+= lion | el león | le lion
+!joke If the king of beasts is on a diet, a snack would spoil it. And it keeps your fingers safe. | Si el rey de los animales está a dieta, un bocado la estropearía. Y así tus dedos están a salvo. | Si le roi des animaux est au régime, un en-cas le gâcherait. Et vos doigts restent entiers.
+@animals.4
+물고 < 물다
+우리 집 | our house | nuestra casa | chez nous
+강아지 | puppy, little dog | perrito | petit chien
+내 | my | mi | ma, mes
+꼭 | always, without fail | siempre, sin falta | toujours, sans faute
+= socks | los calcetines | les chaussettes
+@animals.5
+뿌리고 < 뿌리다
+코 | nose, trunk | nariz, trompa | nez, trompe
+물 | water | agua | eau
+먹어요 | eats | come | mange
+= elephant | el elefante | l'éléphant
+@animals.6
+늦었어 < 늦다
+지고 < 지다
+왜 | why | por qué | pourquoi
+이렇게 | so, like this | tan, así | si, comme ça
+왔거든 | I came, you see | es que vine | c'est que je suis venue
+= turtle | la tortuga | la tortue
+!joke A turtle has the best excuse: it carries its house on its back. | La tortuga tiene la mejor excusa: lleva la casa a cuestas. | La tortue a la meilleure excuse : elle porte sa maison sur le dos.
+@animals.7 no
+그린 < 그리다
+내가 | I | yo | je
+그림 | picture | dibujo | dessin
+= long | largo | long
+!usage A tongue twister: 그린, drew, 기린, giraffe, 그림, picture, and 긴, long, all sound alike. | Un trabalenguas: 그린, «dibujé», 기린, «jirafa», 그림, «dibujo», y 긴, «largo», suenan casi igual. | Un virelangue : 그린, « dessiné », 기린, « girafe », 그림, « dessin », et 긴, « long », se ressemblent tous.
+~ 그린 [geurin] | that I drew | que dibujé | que j'ai dessiné
+~ 기린 [girin] | giraffe | jirafa | girafe
+~ 그림 [geurim] | picture | dibujo | dessin
+~ 긴 [gin] | long | largo | long
+@animals.8
+올라온다 < 올라오다
+물고기 | fish | pez | poisson
+아니라 | not, but | no, sino | pas, mais
+쉬러 | in order to breathe | para respirar | pour respirer
+물 | water | agua | eau
+위로 | up, above | arriba | vers le haut
+= breath | aire, respiración | souffle
+@animals.9
+한 마리 한 마리 | each single one | cada una | chacun
+= stripes | rayas | rayures
+@animals.10
+무서워하던 < 무서워하다
+배워야 < 배우다
+고양이 | cat | gato | chat
+역시 | just as I thought | está claro, como pensaba | décidément
+= a foreign language | un idioma extranjero | une langue étrangère
+!joke The mouse spoke "dog" and the cat ran away. So languages are useful. | El ratón habló «perro» y el gato huyó. Así que los idiomas sirven. | La souris a parlé « chien » et le chat s'est enfui. Les langues, c'est donc utile.
+@animals.11
+하면 | if you speak | si se habla | si on parle
+온다 | it comes | viene | il vient
+오네 | here comes | ahí viene | le voilà
+= tiger | el tigre | le tigre
+!idiom Said when the person you are talking about turns up. | Se dice cuando aparece la persona de la que se habla. En español: «Hablando del rey de Roma, por la puerta asoma». | Se dit quand arrive la personne dont on parle. En français : « Quand on parle du loup, on en voit la queue ».
+@animals.12
+잃고 < 잃다
+고친다 < 고치다
+소 | cow | la vaca | la vache
+자전거 | bicycle | la bicicleta | le vélo
+샀다 | bought | compré | j'ai acheté
+= cowshed | el establo | l'étable
+!idiom It is no use taking care after the harm is done. | De nada sirve tener cuidado cuando el daño está hecho. En español: «A burro muerto, la cebada al rabo». | Il est trop tard pour être prudent quand le mal est fait.
+@animals.13
+품는다 < 품다
+암컷 | female | hembra | femelle
+아니라 | not, but | no, sino | pas, mais
+배 | belly | vientre | ventre
+= male | el macho | le mâle
+@animals.14
+동그란 < 동그랗다
+안 | inside | dentro | dans, à l'intérieur
+하늘 | sky | el cielo | le ciel
+줄 안다 | believes that | cree que | croit que
+그래서 | so | por eso | donc
+필요하다 | is needed | hace falta | il faut
+= a well | un pozo | un puits
+!idiom Said of someone who knows only a small corner and takes it for the whole world. | Se dice de quien solo conoce su rincón y cree que es el mundo entero. | Se dit de quelqu'un qui ne connaît que son petit coin et le prend pour le monde.
+@animals.15
+읊는다 < 읊다
+개 | dog | perro | chien
+삼 | three | tres | trois
+풍월 | poems | poemas | poèmes
+우리 집 | our house | nuestra casa | chez nous
+뉴스 | the news | las noticias | les informations
+읽는다 | reads | lee | lit
+= years | años | ans
+!idiom Whoever hears something long enough learns it. | Quien oye algo mucho tiempo acaba aprendiéndolo. | Qui entend une chose assez longtemps finit par l'apprendre.
+@animals.16
+돌릴 < 돌리다
+없는 대신 | cannot, but instead | no puede, pero en cambio | ne peut pas, mais en revanche
+움직일 | to move | mover | bouger
+아주 | very | muy | très
+많이 | much | mucho | beaucoup
+수 있다 | can | puede | peut
+= neck | el cuello | le cou
+@animals.17
+여행 | travel | viaje | voyage
+카페 | café | cafetería | café
+왔다 | came | vine | je suis venu
+= chicken | pollo | poulet
+!idiom When you can't have the best thing, take the next best. | Si no hay lo mejor, vale lo siguiente. En español: «A falta de pan, buenas son tortas». | Faute du meilleur, on prend ce qui suit. En français : « Faute de grives, on mange des merles ».
+@animals.18
+데려온 < 데려오다
+비 | rain | lluvia | pluie
+날 | day | día | jour
+고양이 | cat | gato | chat
+내 | my | mi | mon
+쓴다 | uses | usa | utilise
+= pillow | la almohada | l'oreiller
+@animals.19
+묻어 < 묻다
+볼 | cheek | moflete | joue
+볼록한 | round, puffed | abultado | gonflée
+잊은 | forgotten | olvidado | oublié
+이듬해 | the next year | al año siguiente | l'année suivante
+되기도 한다 | sometimes becomes | a veces se convierte | devient parfois
+= squirrel, chipmunk | ardilla | écureuil
+@animals.20
+구르는 < 구르다
+있다 | has | tiene | a
+잘하는 것 | something one does well | algo que se hace bien | quelque chose qu'on fait bien
+하나쯤 | at least one | al menos uno | au moins un
+= grub | la larva | la larve
+@colors_shapes.1
+레몬 | lemon | limón | citron
+= yellow | amarillo | jaune
+@colors_shapes.2
+= circle | círculo | rond
+!usage 세 is three and 네 is four: 세모 has three corners, 네모 has four. | 세 es «tres» y 네 es «cuatro»: 세모 tiene tres esquinas, 네모 tiene cuatro. | 세 est trois et 네 est quatre : 세모 a trois coins, 네모 en a quatre.
+~ 세모 [semo] | triangle | triángulo | triangle
+~ 네모 [nemo] | square, four-sided shape | cuadrado, figura de cuatro lados | carré, forme à quatre côtés
+@colors_shapes.3
+멈추고 < 멈추다
+건너세요 < 건너다
+초록불 | the green light | el semáforo en verde | le feu vert
+= the red light | el semáforo en rojo | le feu rouge
+@colors_shapes.4
+섞으면 < 섞다
+돼요 | becomes | se obtiene | devient
+= green | verde | vert
+@colors_shapes.5
+변장했거든 < 변장하다
+알아볼걸 < 알아보다
+왜 | why | por qué | pourquoi
+빨간 | red | roja | rouge
+입었어 | did you put on | te has puesto | as-tu mis
+아무도 | nobody | nadie | personne
+못 | can't | no podrá | ne peut pas
+= tomato | tomate | tomate
+@colors_shapes.6
+빨간색 | red | rojo | rouge
+= violet, purple | violeta | violet
+@colors_shapes.7
+지쳤다 < 지치다
+하늘 | sky | el cielo | le ciel
+바다 | sea | el mar | la mer
+사진 | photo | foto | photo
+백 | a hundred | cien | cent
+먼저 | first | antes, primero | en premier
+배터리 | battery | la batería | la batterie
+= is blue | es azul | est bleu
+@colors_shapes.8
+방 | cell, room | celda, cuarto | cellule, pièce
+빈틈없이 | without gaps | sin huecos | sans vide
+이어지는 | joining on | que se une | qui se suit
+= a hexagon | un hexágono | un hexagone
+@colors_shapes.9
+맡깁니다 < 맡기다
+이 | this | esta | cette
+그림 | picture | cuadro | tableau
+모두 | all | todos | tous
+색 | colour | color | couleur
+여러분 | you (all) | ustedes | vous
+= black and white | blanco y negro | noir et blanc
+@colors_shapes.10
+모난 < 모나다
+맞는다지만 | they say it gets hit, but | dicen que recibe golpes, pero | on dit qu'elle est frappée, mais
+둥글기만 한 | that is only round | que solo es redondo | qui n'est que rond
+세상 | world | mundo | monde
+= stone | piedra | pierre
+!idiom The saying warns that whoever stands out gets hit. This speaker answers back: without such people the world is dull. | El refrán avisa de que quien destaca recibe golpes. Aquí se responde: sin gente así, el mundo es aburrido. | Le proverbe avertit que celui qui dépasse reçoit des coups. Ici on répond : sans ces gens, le monde est ennuyeux.
+@numbers_math.1
+더하면 < 더하다
+= two | dos | deux
+@numbers_math.2
+넷 | four | cuatro | quatre
+둘 | two | dos | deux
+= one | uno | un
+@numbers_math.3
+두 마리 | two (animals) | dos (animales) | deux (animaux)
+몇 개 | how many | cuántas | combien
+= eight | ocho | huit
+@numbers_math.4
+7단 | the seven times table | la tabla del siete | la table de sept
+= learning by heart | aprender de memoria | apprendre par cœur
+@numbers_math.5
+냈어요 < 내다
+왜 | why | por qué | pourquoi
+하얗니 | is it white | está blanco | est-elle blanche
+선생님 | teacher | profesor | professeur
+눈 | eye | ojo | œil
+안 보여서 | because I couldn't see | porque no veía | parce que je ne voyais pas
+= a blank sheet | una hoja en blanco | une feuille blanche
+!joke "I couldn't see the answers" is a polite way to say "I didn't know them". | «No veía las respuestas» es una forma fina de decir «no las sabía». | « Je ne voyais pas les réponses » est une façon polie de dire « je ne les savais pas ».
+@numbers_math.6
+돈다 < 돌다
+큰 | big | grande | grand
+한 시간 | one hour | una hora | une heure
+삼백육십 | three hundred and sixty | trescientos sesenta | trois cent soixante
+= degrees | grados | degrés
+@numbers_math.7
+맞들면 < 맞들다
+냉장고 | fridge | nevera | frigo
+= a sheet of paper | una hoja de papel | une feuille de papier
+!idiom Even the lightest job is easier with two. | Hasta lo más ligero es más fácil entre dos. | Même la tâche la plus légère est plus facile à deux.
+@numbers_math.8
+나누어지는 < 나누다
+크고 | greater, and | mayor y | plus grand, et
+자기 | itself | sí mismo | lui-même
+한다 | is called | se llama | on appelle
+= prime number | número primo | nombre premier
+@numbers_math.9
+찍어 < 찍다
+넘어가는 < 넘어가다
+눌러도 < 누르다
+열 번 | ten times | diez veces | dix fois
+나무 | tree | árbol | arbre
+안 나온다 | nothing comes out | no sale nada | rien ne sort
+= they say there is no, but | dicen que no hay, pero | on dit qu'il n'y a pas, mais
+!idiom The saying means: keep trying and you will succeed. The vending machine proves it wrong. | El refrán quiere decir: insiste y lo lograrás. La máquina expendedora demuestra lo contrario. | Le proverbe veut dire : insistez et vous réussirez. Le distributeur prouve le contraire.
+@numbers_math.10
+머리 | head | la cabeza | la tête
+발 | foot | el pie | le pied
+넣어도 | even if you put | aunque metas | même si on met
+딱 | just, exactly | justo | juste
+좋다 | is good | está bien | est bonne
+= average | media | moyenne
+!joke An average can sound fine while nobody is comfortable. | Una media puede sonar bien aunque nadie esté a gusto. | Une moyenne peut sembler bonne alors que personne n'est à l'aise.
+@time_calendar.1
+화요일 | Tuesday | martes | mardi
+수요일 | Wednesday | miércoles | mercredi
+= Thursday | jueves | jeudi
+@time_calendar.2
+날 | day | día | jour
+= tomorrow | mañana | demain
+@time_calendar.3
+늦지 < 늦다
+세 | three | las tres | trois
+말 것 | do not | no, prohibido | ne pas
+= o'clock | (hora) en punto | heures
+@time_calendar.4
+칠 | seven | siete | sept
+일 | days | días | jours
+칠십 | seventy | setenta | soixante-dix
+그런데 | but | pero | mais
+= a week | una semana | une semaine
+@time_calendar.5
+이십구 | twenty-nine | veintinueve | vingt-neuf
+일 | day | día | jour
+= February | febrero | février
+@time_calendar.6
+껐다 < 끄다
+여섯 시 | six o'clock | las seis | six heures
+알람 | alarm | la alarma | le réveil
+= I was late | llegué tarde | je suis arrivé en retard
+@time_calendar.7
+나는 | I | yo | je
+했다 | have done | he hecho | ai fait
+= the beginning | el comienzo | le début
+!idiom Starting is the hardest part, so half the work is done once you begin. | Lo más difícil es empezar; con eso ya está hecha la mitad. | Commencer est le plus dur ; une fois parti, la moitié est faite.
+@time_calendar.8
+목요일 | Thursday | jueves | jeudi
+될까요 | would it be all right | sería posible | serait-ce possible
+= postpone, move | aplazar | reporter
+@time_calendar.9
+일 년 | one year | un año | une année
+긴 | long | larga | longue
+날 | day | día | jour
+= winter solstice | solsticio de invierno | solstice d'hiver
+@time_calendar.10
+넘기면 < 넘기다
+걸린다 < 걸리다
+마지막 | last | la última | la dernière
+헌 | old | viejo | vieux
+해 | year | año | année
+새해 | the new year | el año nuevo | la nouvelle année
+= page, sheet | hoja | page, feuille
+@travel_places.1
+타려면 < 타다
+가세요 < 가다
+= airport | el aeropuerto | l'aéroport
+@travel_places.2
+양말 | socks | calcetines | chaussettes
+= map | mapa | carte
+@travel_places.3
+= where is it | dónde está | où est-ce
+@travel_places.4
+서울 | Seoul | Seúl | Séoul
+한 장 | one (ticket) | uno (billete) | un (billet)
+주세요 | please give me | deme, por favor | donnez-moi, s'il vous plaît
+= ticket | billete | billet
+@travel_places.5
+문 | door | la puerta | la porte
+= to get off | para bajar | pour descendre
+@travel_places.6
+건너요 < 건너다
+사람 | person, people | la gente | les gens
+차 | car | el coche | la voiture
+= bridge | el puente | le pont
+!usage 다리 is a bridge, and also a leg. | 다리 es «puente» y también «pierna». | 다리 est un pont, et aussi une jambe.
+~ 다리 [dari] | bridge; leg | puente; pierna | pont ; jambe
+@travel_places.7
+걸었는데 < 걷다
+보고 | looking at, and | mirando y | en regardant
+안 나온다 | doesn't appear | no aparece | n'apparaît pas
+들고 있었다 | was holding | sostenía | je tenais
+= upside down | al revés | à l'envers
+@travel_places.8
+간다 < 가다
+제주도 | Jeju island | la isla de Jeju | l'île de Jeju
+= boat, ship | barco | bateau
+@travel_places.9
+호텔 | hotel | hotel | hôtel
+체크인 | check-in | la entrada | l'arrivée
+세 시 | three o'clock | las tres | trois heures
+= leaving (for safe keeping) | dejar (en consigna) | confier, laisser
+@travel_places.10
+떠나면 < 떠나다
+그래도 | still | aun así | quand même
+또 | again | otra vez | encore
+= home | casa | maison
+!idiom Nowhere is as comfortable as home. And still we go. | En ningún sitio se está como en casa. Y aun así nos vamos. | On n'est nulle part aussi bien que chez soi. Et on repart quand même.
+@travel_places.11
+열지 < 열다
+지금 | now | ahora | en ce moment
+비행기 | plane | el avión | l'avion
+위 | above | encima | au-dessus
+마세요 | don't | no | ne... pas
+춥습니다 | it is cold | hace frío | il fait froid
+= clouds | las nubes | les nuages
+!untrue Nobody can open the windows of an airliner. The captain is joking. | Nadie puede abrir las ventanillas de un avión. El capitán bromea. | Personne ne peut ouvrir les hublots d'un avion de ligne. Le commandant plaisante.
+@travel_places.12
+서울 | Seoul | Seúl | Séoul
+경복궁 | Gyeongbokgung Palace | el palacio Gyeongbokgung | le palais Gyeongbokgung
+= Gwanghwamun gate | la puerta Gwanghwamun | la porte Gwanghwamun
+@travel_places.13
+켜지면 < 켜지다
+건너세요 < 건너다
+초록불 | the green light | la luz verde | le feu vert
+= pedestrian crossing | paso de peatones | passage piéton
+@travel_places.14
+달린다 < 달리다
+한국 | Korea | Corea | Corée
+삼백 | three hundred | trescientos | trois cents
+킬로미터 | kilometres | kilómetros | kilomètres
+= train | el tren | le train
+@travel_places.15
+묵을 < 묵다
+안녕하세요 | hello | buenos días | bonjour
+다음 주 | next week | la próxima semana | la semaine prochaine
+두 | two | dos | deux
+있을까요 | would there be | habría | y aurait-il
+= a room | una habitación | une chambre
+@travel_places.16
+만났다 < 만나다
+버스 | bus | el autobús | le bus
+탔다 | took | tomé | j'ai pris
+책 | book | libro | livre
+= a village | un pueblo | un village
+@travel_places.17
+따르라 < 따르다
+가면 < 가다
+로마 | Rome | Roma | Rome
+서울 | Seoul | Seúl | Séoul
+= the law, the way | la ley, la costumbre | la loi, la manière
+!idiom Do as the people of the place do. Koreans say of themselves that they do everything 빨리빨리, "quickly, quickly". | Haz lo que hace la gente del lugar. En español: «Donde fueres, haz lo que vieres». Los coreanos dicen de sí mismos que todo lo hacen 빨리빨리, «rápido, rápido». | Faites comme les gens du lieu. Les Coréens disent d'eux-mêmes qu'ils font tout 빨리빨리, « vite, vite ».
+~ 빨리빨리 [ppallippalli] | quickly, quickly | rápido, rápido | vite, vite
+@travel_places.18
+감사하겠습니다 < 감사하다
+이곳 | this place | este lugar | cet endroit
+사는 | who live | que viven | qui habitent
+걸어 | walk | andar | marcher
+= quietly | en silencio | en silence
+@travel_places.19
+한라산 | Hallasan, a mountain on Jeju | Hallasan, un monte de Jeju | Hallasan, une montagne de Jeju
+= Baengnokdam, a crater lake | Baengnokdam, un lago de cráter | Baengnokdam, un lac de cratère
+@travel_places.20
+떠난 < 떠나다
+기차 | train | el tren | le train
+아직 | still | todavía | encore
+앉아 있다 | is sitting | está sentada | est assis
+= sunlight | la luz del sol | la lumière du soleil
+@work.1
+많아요 < 많다
+입고 | wearing, and | me pongo y | je mets, et
+가요 | I go | voy | je vais
+= the company, the office | la empresa, la oficina | l'entreprise, le bureau
+@work.2
+들어오지 < 들어오다
+마세요 | don't | no | ne... pas
+= a meeting | reunión | réunion
+@work.3
+달려가요 < 달려가다
+나면 | if it breaks out | si hay | s'il y a
+차 | truck, car | camión, coche | camion, voiture
+타고 | riding | montados en | en, à bord de
+= a firefighter | el bombero | le pompier
+@work.4
+끄기 < 끄다
+닫기 < 닫다
+적기 < 적다
+창문 | window | la ventana | la fenêtre
+내일 | tomorrow | mañana | demain
+할 일 | things to do | tareas | choses à faire
+= computer | el ordenador | l'ordinateur
+@work.5
+웃으면서 < 웃다
+일해요 < 일하다
+오늘 | today | hoy | aujourd'hui
+받거든요 | because I get | es que cobro | parce que je reçois
+= salary | el sueldo | le salaire
+!joke Nobody smiles at work like this every day, only on payday. | Nadie sonríe así todos los días en el trabajo, solo el día de cobro. | Personne ne sourit ainsi tous les jours au travail, seulement le jour de paie.
+@work.6
+미루지 < 미루다
+할 일 | thing to do | tarea | chose à faire
+말자 | let's not | no hagamos | évitons de
+= tomorrow | mañana | demain
+!joke Nobody should put off work. So the nap must not be put off either. | No hay que aplazar las tareas. Así que tampoco la siesta. | Il ne faut pas remettre les tâches. La sieste non plus, donc.
+@work.7
+위 | above | arriba | en haut
+아래 | below | abajo | en bas
+화상 회의 | video meeting | videollamada | réunion vidéo
+안 된다 | must not | no se puede | il ne faut pas
+= if I stand up | si me levanto | si je me lève
+!joke The camera shows only the upper half. | La cámara solo muestra la mitad de arriba. | La caméra ne montre que le haut.
+@work.8
+많으면 | if there are many | si hay muchos | s'il y en a beaucoup
+간다 | goes | va | va
+팀장 | team leader | jefe de equipo | chef d'équipe
+한 명 | one person | una persona | une personne
+= boatman | el barquero | le batelier
+!idiom When everybody gives orders, nothing works. | Cuando todos mandan, nada sale bien. | Quand tout le monde commande, rien ne marche.
+@work.9
+사용하고자 < 사용하다
+급한 < 급하다
+처리해 < 처리하다
+이번 주 | this week | esta semana | cette semaine
+금요일 | Friday | viernes | vendredi
+일 | work, matter | asunto | travail, affaire
+= annual leave | día de vacaciones | congé annuel
+@work.10
+솔직합니다 < 솔직하다
+대답하기 < 대답하다
+본인 | you, yourself | usted mismo | vous-même
+너무 | too | demasiado | trop
+그게 왜 | why is that | por qué es | pourquoi est-ce
+싫습니다 | I don't want to | no quiero | je ne veux pas
+= question | pregunta | question
+!joke He shows at once how honest he is, and why it is a weakness. | Demuestra en el acto lo sincero que es, y por qué es un defecto. | Il montre aussitôt combien il est franc, et pourquoi c'est un défaut.
+@school_science.1
+= rubber, eraser | goma de borrar | gomme
+@school_science.2
+내는 < 내다
+날 | day | día | jour
+= homework | los deberes | les devoirs
+@school_science.3
+떠드는 < 떠들다
+자 | now then | a ver | bon, allez
+누구 | who | quién | qui
+= the teacher | el profesor | le professeur
+!joke The teacher asks who is talking, and at that moment only the teacher is. | El profesor pregunta quién habla, y en ese momento solo habla él. | Le professeur demande qui parle, et à ce moment-là il est le seul à parler.
+@school_science.4
+검은 < 검다
+하얀 | white | blanca | blanche
+써요 | write | se escribe | on écrit
+= chalk | tiza | craie
+@school_science.5
+위해 < 위하다
+만들었다 < 만들다
+세종대왕 | King Sejong the Great | el rey Sejong el Grande | le roi Sejong le Grand
+= Hangul, the Korean alphabet | el hangul, el alfabeto coreano | le hangeul, l'alphabet coréen
+!usage King Sejong had the letters made in 1443, so that everybody could learn to read. There were twenty-eight, and today there are twenty-four. | El rey Sejong mandó crear las letras en 1443 para que todos pudieran aprender a leer. Eran veintiocho; hoy son veinticuatro. | Le roi Sejong a fait créer les lettres en 1443 pour que tous puissent apprendre à lire. Il y en avait vingt-huit ; il y en a vingt-quatre aujourd'hui.
+@school_science.6
+찍은 < 찍다
+틀리고 < 틀리다
+고친 < 고치다
+문제 | question, problem | pregunta | question
+다 | all | todas | toutes
+답 | answer | respuesta | réponse
+그래도 | still | aun así | quand même
+맛있었다 | was tasty | estaba rico | était bon
+= school lunch | la comida del colegio | le repas de la cantine
+@school_science.7
+꺼 < 끄다
+중 | during | durante | pendant
+= power (전원을 끄다: to switch off) | la corriente (전원을 끄다: apagar) | l'alimentation (전원을 끄다 : éteindre)
+@school_science.8
+아는 < 알다
+그런데 | but | pero | mais
+= power, strength | poder, fuerza | pouvoir, force
+!idiom "Knowledge is power." The second half is an honest answer. | «Saber es poder». La segunda parte es una respuesta sincera. | « Savoir, c'est pouvoir ». La seconde moitié est une réponse honnête.
+@school_science.9
+높은 < 높다
+낮아서 < 낮다
+끓는다 < 끓다
+산 | mountain | montaña | montagne
+물 | water | agua | eau
+더 | more | más | plus
+= air pressure | la presión del aire | la pression de l'air
+@school_science.10
+선생님 | teacher | profesor | professeur
+써 주셔서 | for writing | por escribir | d'avoir écrit
+곧 | soon | pronto | bientôt
+전하겠습니다 | I will pass on | le comunicaré | je transmettrai
+= thanks | gracias | merci
+@feelings.1
+반가워요 < 반갑다
+= hello (are you well?) | hola (¿está bien?) | bonjour (allez-vous bien ?)
+!usage 안녕 is peace or well-being. The greeting asks whether you are well. | 안녕 es paz o bienestar. El saludo pregunta si uno está bien. | 안녕 est la paix, le bien-être. La salutation demande si l'on va bien.
+~ 안녕 [annyeong] | well-being; hi, bye (to friends) | bienestar; hola, adiós (a amigos) | bien-être ; salut (aux amis)
+@feelings.2
+받았어요 < 받다
+= I am happy | estoy contento | je suis content
+@feelings.3
+말할게 < 말하다
+내가 | I | yo | moi, je
+우리 | we | nosotros | nous
+놀자 | let's play | juguemos | jouons
+= I'm sorry | lo siento | pardon, je suis désolé
+@feelings.4
+떨어졌다 < 떨어지다
+갔다 | went | se fue | est parti
+뚝뚝 | drop by drop | gota a gota | goutte à goutte
+= tears | lágrimas | larmes
+@feelings.5 no
+쓸까 < 쓰다
+색 | colour | color | couleur
+= gets angry (화가 나면) | se enfada (화가 나면) | se fâche (화가 나면)
+!pun 화가 is a painter. 화 is anger, and 화가 나다 is to get angry. So the same two syllables come twice. | 화가 es «pintor». 화 es «enfado» y 화가 나다, «enfadarse». Así, las mismas dos sílabas salen dos veces. | 화가 est un peintre. 화 est la colère, et 화가 나다 veut dire se fâcher. Les deux mêmes syllabes reviennent donc deux fois.
+~ 화가 [hwaga] | painter | pintor | peintre
+~ 화가 나다 [hwaga nada] | to get angry | enfadarse | se fâcher
+@feelings.6
+가는 < 가다
+오는 < 오다
+먼저 | first | primero | en premier
+웃어 보자 | let's try smiling | probemos a sonreír | essayons de sourire
+= must be kind, must be lovely | tiene que ser amable | doit être gentille
+!idiom People answer in the tone you use with them. | La gente responde en el tono en que le hablas. | Les gens répondent sur le ton qu'on prend avec eux.
+@feelings.7
+물 | water | agua | eau
+세 | three | tres | trois
+= I drank | he bebido | j'ai bu
+@feelings.8
+못한 < 못하다
+하면 돼 | you can do | puedes hacerlo | tu peux le faire
+= it's all right | no pasa nada | ça va aller
+@feelings.9
+나누면 < 나누다
+두 | two | dos | deux
+되고 | becomes, and | se hace y | devient, et
+= sorrow | la pena | la tristesse
+@feelings.10
+잊어버렸다 < 잊어버리다
+네 | your | tu | ton
+할 말 | what to say | lo que iba a decir | ce que j'allais dire
+눈 | snow | la nieve | la neige
+내렸다 | fell | cayó | est tombée
+= call | llamar | appeler
+@clothing.1
+추워요 < 춥다
+끼세요 < 끼다
+= gloves | guantes | des gants
+@clothing.2
+= trousers | pantalones | pantalon
+@clothing.3
+쓰고 < 쓰다
+잡아요 < 잡다
+머리 | head | la cabeza | la tête
+손 | hand | la mano | la main
+= a hat | el sombrero | le chapeau
+@clothing.4
+봐도 돼요 | may I try | puedo probar | puis-je essayer
+네 | yes | sí | oui
+= put on, wear | ponerse | mettre, porter
+@clothing.5
+나왔다 < 나오다
+양말 | socks | calcetines | chaussettes
+두 짝 | two (of a pair) | dos (de un par) | deux (d'une paire)
+한 짝 | one (of a pair) | uno (de un par) | une (d'une paire)
+넣었다 | I put in | metí | j'ai mis
+어디로 | where to | adónde | où
+= could it have gone | se habrá ido | est-elle partie
+@clothing.6
+바지 | trousers | pantalón | pantalon
+한국 | Korea | Corea | Corée
+옷 | clothes | ropa | vêtement
+= hanbok | hanbok | hanbok
+@clothing.7
+많은데 < 많다
+입을 < 입다
+= there is none | no hay | il n'y en a pas
+!untrue There are plenty of clothes. There is just nothing one feels like wearing. | Ropa hay de sobra. Lo que no hay es nada que apetezca ponerse. | Des vêtements, il y en a plein. Il n'y a juste rien qu'on ait envie de mettre.
+@clothing.8
+다리고 < 다리다
+셔츠 | shirt | camisa | chemise
+닦았다 | polished, wiped | limpié | j'ai ciré, essuyé
+= clothes | la ropa | l'habit
+!idiom Good clothes make anyone look better. | La buena ropa favorece a cualquiera. | De beaux habits embellissent tout le monde. En français : « L'habit fait le moine ».
+@clothing.9
+나온 | that came out | que salió | qui est sorti
+영화표 | cinema ticket | entrada de cine | ticket de cinéma
+= coat | el abrigo | le manteau
+@clothing.10
+끼워야 < 끼우다
+가르쳐 < 가르치다
+잘 | well | bien | bien
+오늘 | today | hoy | aujourd'hui
+아침 | morning | mañana | matin
+셔츠 | shirt | camisa | chemise
+= button | el botón | le bouton
+!idiom A wrong start spoils all that follows. | Un mal comienzo estropea todo lo que sigue. | Un mauvais départ gâche toute la suite.
+@weather.1
+와요 < 오다
+써요 < 쓰다
+= rain | lluvia | la pluie
+@weather.2
+하얗게 < 하얗다
+녹아요 < 녹다
+손 | hand | la mano | la main
+닿으면 | if it touches | si toca | si elle touche
+내려와요 | comes down | baja | descend
+= snow | la nieve | la neige
+!usage 눈 is snow, and also an eye. | 눈 es «nieve» y también «ojo». | 눈 est la neige, et aussi un œil.
+~ 눈 [nun] | snow; eye | nieve; ojo | neige ; œil
+@weather.3
+챙기기 < 챙기다
+= umbrella | el paraguas | un parapluie
+@weather.4
+덥고 < 덥다
+따뜻하고 | is warm, and | es cálida y | est doux, et
+시원하고 | is cool, and | es fresco y | est frais, et
+겨울 | winter | el invierno | l'hiver
+= summer | el verano | l'été
+@weather.5
+내리는 < 내리다
+앱 | app | la aplicación | l'appli
+그럼 | then | entonces | alors
+지금 | now | ahora | maintenant
+뭐야 | what is it | qué es | c'est quoi
+= rain | lluvia | pluie
+!joke Somebody trusts the app more than the window. | Alguien se fía más de la aplicación que de la ventana. | Quelqu'un croit l'appli plus que la fenêtre.
+@weather.6
+빠르기 < 빠르다
+때문에 | because | porque | parce que
+보인 뒤에 | after it is seen | después de verse | après qu'on a vu
+들린다 | is heard | se oye | on entend
+= lightning | el relámpago | l'éclair
+@weather.7
+단단해졌다 < 단단하다
+온 | come, fallen | caída | tombée
+우리 | our | nuestro | notre
+팀 | team | equipo | équipe
+더 | more | más | plus
+= rain | la lluvia | la pluie
+!idiom Hard times make people and friendships stronger. | Los malos momentos hacen más fuertes a las personas y las amistades. | Les moments difficiles rendent les gens et les amitiés plus forts.
+@weather.8
+내려가지 < 내려가다
+밤 | night | noche | nuit
+아래 | below | por debajo | en dessous
+= tropical night | noche tropical | nuit tropicale
+@weather.9
+덮고 < 덮다
+사무실 | office | la oficina | le bureau
+삼십오 | thirty-five | treinta y cinco | trente-cinq
+도 | degrees | grados | degrés
+= blanket | una manta | une couverture
+!joke The air conditioning is so strong that it feels like winter inside. | El aire acondicionado está tan fuerte que dentro parece invierno. | La climatisation est si forte qu'on se croirait en hiver.
+@weather.10
+끊긴 < 끊기다
+곳 | place | lugar | endroit
+새 | bird | pájaro | oiseau
+한 마리 | one (animal) | uno (animal) | un (animal)
+= mist, fog | la niebla | la brume
+@actions.1
+자다 | to sleep | dormir | dormir
+= to work | trabajar | travailler
+@actions.2
+들어요 < 듣다
+고양이 | cat | el gato | le chat
+= read | leo | je lis
+@actions.3
+나타나고 < 나타나다
+일어서면 < 일어서다
+사라져요 < 사라지다
+내 | my | mi | mon, mes
+무릎 | lap, knees | regazo, rodillas | genoux
+= when I sit | cuando me siento | quand je m'assois
+@actions.4
+미끄럽습니다 < 미끄럽다
+마세요 | don't | no | ne... pas
+= run | correr | courir
+@actions.5
+누워서 < 눕다
+생각했다 < 생각하다
+가만히 | still, quietly | quieto | sans bouger
+내일 | tomorrow | mañana | demain
+말고 | and not | y no | et pas
+= exercise | ejercicio | du sport
+@actions.6
+듣는 < 듣다
+번 | times | veces | fois
+것 | the act of | el hecho de | le fait de
+= seeing | ver | voir
+!idiom What you see for yourself tells you more than any report. | Lo que ves tú mismo dice más que cualquier relato. En español: «Una imagen vale más que mil palabras». | Ce qu'on voit soi-même en dit plus que tous les récits.
+@actions.7
+신었다 < 신다
+선생님 | teacher | la profesora | la professeure
+머리 | head | la cabeza | la tête
+나는 | I | yo | moi
+양말 | socks | los calcetines | les chaussettes
+= put over | pasó por encima | a passé
+@actions.8
+두들겨 < 두들기다
+건너라 < 건너다
+보내라 < 보내다
+한 번 더 | once more | una vez más | encore une fois
+읽고 | read, and | lee y | lis, et
+= stone bridge | puente de piedra | pont de pierre
+!idiom Be careful even with what looks safe. | Ten cuidado incluso con lo que parece seguro. | Prudence, même avec ce qui semble sûr.
+@actions.9
+닫힘 < 닫히다
+버튼 | button | botón | bouton
+문 | door | la puerta | la porte
+더 | more | más | plus
+= even if you press | aunque pulse | même si on appuie
+@actions.10
+넘어진 < 넘어지다
+넓은 < 넓다
+하늘 | sky | el cielo | le ciel
+이렇게 | so, like this | tan | si
+줄 몰랐다 | I didn't know that | no sabía que | je ne savais pas que
+= resting | descansar | se reposer
+!idiom Make the best of a mishap: you are down anyway, so have a rest. | Saca algo bueno del percance: ya que te has caído, descansa. | Tirez parti d'un accident : puisque vous êtes par terre, reposez-vous.
+@gardening.1
+뿌리기 < 뿌리다
+주기 | giving | dar | donner
+씨 | seeds | semillas | graines
+= pulling out | arrancar | arracher
+@gardening.2
+예쁘지만 < 예쁘다
+무슨 | what, which | qué | quelle
+= rose | la rosa | la rose
+@gardening.3
+주기 | giving | dar | donner
+한 번 | once | una vez | une fois
+= water | agua | de l'eau
+@gardening.4
+심었다 < 심다
+씨 | seed | semilla | graine
+나왔다 | came out | salió | est sortie
+그런데 | but | pero | mais
+= a sprout | un brote | une pousse
+!joke All that care went to the wrong plant. | Tanto cuidado fue para la planta equivocada. | Tous ces soins étaient pour la mauvaise plante.
+@gardening.5
+심은 < 심다
+나고 | grows, and | nace y | pousse, et
+= grows, comes up | nace, sale | pousse
+!idiom You reap what you sow: every result has its cause. | Se recoge lo que se siembra. En español: «Cada uno recoge lo que siembra». | On récolte ce qu'on a semé.
+@gardening.6
+어린 < 어리다
+따라 < 따르다
+동안 | during | durante | pendant
+해 | sun | el sol | le soleil
+돌린다 | turns | gira | tourne
+= sunflower | el girasol | le tournesol
+@gardening.7
+아파요 < 아프다
+마세요 < 말다
+= step on | pisar | marcher dessus
+@gardening.8
+자란대 < 자라다
+말을 걸어 < 말을 걸다
+잘 | well | bien | bien
+그래서 | that's why | por eso | c'est pour ça
+매일 | every day | cada día | chaque jour
+빨리 좀 | hurry up and | date prisa y | vite, un peu
+커라 | grow | crece | grandis
+= nagging | regañina, sermón | sermon, reproches
+!joke Talking helps plants grow, they say. Nobody meant scolding. | Dicen que hablar a las plantas las ayuda a crecer. Nadie se refería a reñirlas. | Parler aux plantes les aide à pousser, dit-on. Personne ne parlait de les gronder.
+@gardening.9
+통하게 < 통하다
+다리 | leg | pata | patte
+없는 | without | sin | sans
+속 | inside | dentro | dans
+길 | path, tunnel | camino | chemin
+물 | water | agua | eau
+잘 | well | bien | bien
+= earthworm | la lombriz | le ver de terre
+@gardening.10
+잊고 < 잊다
+화분 | flower pot | maceta | pot de fleurs
+초록 | green | verde | verte
+하나 | one | una | une
+= spring | la primavera | le printemps
+@gardening.11
+익을수록 < 익다
+숙인다고 < 숙이다
+할아버지 | grandfather | el abuelo | grand-père
+받고도 | even after getting | aun recibiendo | même après avoir reçu
+조용하셨다 | was quiet | guardó silencio | est resté discret
+= head | la cabeza | la tête
+!idiom Ripe rice bows under its own weight. So the more someone knows, the more modest they are. | El arroz maduro se inclina por su peso. Así, cuanto más sabe alguien, más modesto es. | Le riz mûr se penche sous son poids. Ainsi, plus on en sait, plus on est modeste.
+@crochet_knitting.1
+따뜻한 < 따뜻하다
+= scissors | tijeras | ciseaux
+@crochet_knitting.2
+가지고 < 가지다
+놀아요 < 놀다
+= cat | el gato | le chat
+@crochet_knitting.3
+떠 < 뜨다
+아주 | very | muy | très
+따뜻하다 | is warm | está caliente | est au chaud
+= scarf | una bufanda | une écharpe
+@crochet_knitting.4
+보고 < 보다
+그거 | that | eso | ça
+내 | my | mi | ma
+= sweater | el jersey | le pull
+!joke The sheep recognises its own coat. | La oveja reconoce su propio abrigo. | Le mouton reconnaît son propre manteau.
+@crochet_knitting.5
+쓰고 < 쓰다
+대바늘뜨기 | knitting with needles | punto con dos agujas | tricot
+두 | two | dos | deux
+코바늘뜨기 | crochet | ganchillo | crochet
+= one | un, una | un
+@crochet_knitting.6
+풀었다 < 풀다
+열 | ten | diez | dix
+한 | one | una | un
+= knitted | he tejido | j'ai tricoté
+!joke Ten rows forward and nine back make one, and that is something to be proud of. | Diez vueltas adelante y nueve atrás dan una, y hay que estar orgulloso. | Dix rangs en avant et neuf en arrière font un, et il y a de quoi être fier.
+@crochet_knitting.7
+쉽니다 < 쉬다
+뜨개질 | knitting | punto | tricot
+토요일 | Saturday | sábado | samedi
+두 시 | two o'clock | las dos | deux heures
+일요일 | Sunday | domingo | dimanche
+= afternoon | la tarde | l'après-midi
+@crochet_knitting.8
+떠야 < 뜨다
+서 말 | three mal (about 54 litres) | tres mal (unos 54 litros) | trois mal (environ 54 litres)
+스웨터 | sweater | jersey | pull
+= must be strung | hay que ensartarlas | il faut les enfiler
+!idiom The best materials are worth little until you do something with them. | Los mejores materiales valen poco hasta que se hace algo con ellos. | Les meilleures matières valent peu tant qu'on n'en fait rien.
+@crochet_knitting.9
+뜨고 < 뜨다
+잘게 < 자다
+이 | this | esta | ce
+두 시 | two o'clock | las dos | deux heures
+= early morning | la madrugada | du matin, avant l'aube
+!joke "Only this row" is never only one row. | «Solo esta vuelta» nunca es solo una. | « Juste ce rang », ce n'est jamais un seul rang.
+@crochet_knitting.10
+엮어서 < 엮다
+닿는다 < 닿다
+코 | stitch | punto | maille
+먼저 | before, first | antes | avant
+너에게 | to you | a ti | jusqu'à toi
+= winter | el invierno | l'hiver
+@cooking.1
+= chopsticks | palillos | baguettes
+@cooking.2
+뜨거워요 < 뜨겁다
+만지지 < 만지다
+끓고 < 끓다
+손 | hand | la mano | la main
+마세요 | don't | no | ne... pas
+= pot | la olla | la casserole
+@cooking.3
+끓인다 < 끓이다
+넣는다 < 넣다
+물 | water | agua | eau
+라면 | instant noodles | fideos instantáneos | nouilles instantanées
+사 | four | cuatro | quatre
+기다린다 | wait | se espera | on attend
+맛있게 | with pleasure, tastily | con gusto | avec plaisir
+= eat | se come | on mange
+@cooking.4
+달구나 < 달다
+이거 | this | esto | ça
+무슨 | what | qué | quel
+넣었어 | I put in | he puesto | j'ai mis
+= sugar | azúcar | du sucre
+!joke Salt and sugar look the same. The tongue finds out. | La sal y el azúcar parecen iguales. La lengua lo descubre. | Le sel et le sucre se ressemblent. La langue fait la différence.
+@cooking.5
+불린다 < 불리다
+붓는다 < 붓다
+물 | water | agua | eau
+소고기 | beef | carne de vaca | bœuf
+볶는다 | stir-fry | se saltea | on fait revenir
+= taste (간을 보다: to taste for salt) | se prueba (간을 보다: probar de sal) | on goûte (간을 보다 : goûter l'assaisonnement)
+!usage 미역국, seaweed soup, is the birthday soup in Korea. New mothers eat it too. | 미역국, sopa de algas, es la sopa de cumpleaños en Corea. También la toman las madres recientes. | 미역국, la soupe d'algues, est la soupe d'anniversaire en Corée. Les jeunes mamans en mangent aussi.
+~ 미역국 [miyeokguk] | seaweed soup | sopa de algas | soupe d'algues
+@cooking.6
+썰면 < 썰다
+매운 < 맵다
+나와서 | comes out, and | sale y | sort, et
+난다 | come | salen | coulent
+= onion | la cebolla | l'oignon
+@cooking.7
+많으면 | if there are many | si hay muchos | s'il y en a beaucoup
+국 | soup | la sopa | la soupe
+한 번씩 | once each | una vez cada uno | une fois chacun
+= gets salty | queda salada | devient salée
+!idiom When too many people do one job, it is spoiled. | Cuando demasiados hacen un trabajo, se estropea. | Quand trop de gens font un travail, il est gâché.
+@cooking.8
+바삭바삭하고 < 바삭바삭하다
+케이크 | cake | pastel | gâteau
+나왔다 | came out | salió | est sorti
+맛있다 | is tasty | está rica | est bon
+= biscuit | galleta | biscuit
+@cooking.9
+적혀 < 적히다
+배울 < 배우다
+레시피 | recipe | la receta | la recette
+할머니 | grandma | la abuela | mamie
+수가 없다 | cannot | no se puede | on ne peut pas
+= the taste of someone's hand in cooking | la buena mano en la cocina | le goût donné par la main, le tour de main
+!idiom 손맛 is literally "hand taste": what makes a cook's food special and stands in no recipe. | 손맛 es literalmente «sabor de mano»: lo que hace especial la comida de alguien y no está en ninguna receta. | 손맛 veut dire mot à mot « goût de la main » : ce qui rend la cuisine de quelqu'un unique et n'est dans aucune recette.
+~ 손 [son] | hand | mano | main
+~ 맛 [mat] | taste | sabor | goût
+@cooking.10
+집어넣어야 < 집어넣다
+보고만 있으면 | if you only look | si solo miras | si on ne fait que regarder
+요리 | the cooking | la comida | la cuisine
+안 된다 | doesn't get done | no se hace | ne se fait pas
+= salt | la sal | le sel
+!idiom Even what is close at hand is no use until you act. | Hasta lo que está al alcance no sirve si no haces nada. | Même ce qui est à portée de main ne sert à rien si on n'agit pas.
+@music.1
+크게 < 크다
+불러요 < 부르다
+랄랄라 | la la la | lalalá | la la la
+= a song | una canción | une chanson
+@music.2
+쳐요 < 치다
+하얀 | white | blancas | blanches
+까만 | black | negras | noires
+= piano | el piano | le piano
+@music.3
+아홉 시 | nine o'clock | las nueve | neuf heures
+마세요 | don't | no | ne... pas
+= musical instruments | instrumentos | instruments de musique
+@music.4
+나 | me | yo | moi
+엄마 | mum | mamá | maman
+= guitar | guitarra | guitare
+!joke Every band needs someone who claps, and mums do it best. | Todo grupo necesita alguien que aplauda, y nadie mejor que una madre. | Tout groupe a besoin de quelqu'un qui applaudit, et rien ne vaut une maman.
+@music.5
+연주하세요 < 연주하다
+쳐요 < 치다
+어떤 | which, what kind of | qué | quel
+에어 기타 | air guitar | guitarra de aire | guitare imaginaire
+아주 | very | muy | très
+= sound | sonido | son
+!joke Air guitar is playing a guitar that isn't there. So nobody can hear a mistake. | La guitarra de aire es tocar una guitarra que no existe. Así nadie oye los fallos. | L'air guitar, c'est jouer d'une guitare qui n'existe pas. Personne n'entend donc les erreurs.
+@music.6
+한국 | Korea | Corea | Corée
+악기 | instrument | instrumento | instrument
+= the gayageum, a zither | el gayageum, una cítara | le gayageum, une cithare
+@music.7
+신나게 < 신나다
+몰랐다 < 모르다
+끼고 | with ... in | con ... puestos | avec ... aux oreilles
+엘리베이터 | lift | ascensor | ascenseur
+문 | door | la puerta | la porte
+열린 | open | abierta | ouverte
+= dance | un baile | une danse
+@music.8
+오래된 < 오래되다
+데려왔다 < 데려오다
+노래 | song | canción | chanson
+여름 | summer | verano | été
+한 | one | una | une
+= (one) song, piece | pieza, canción | morceau
+@music.9
+엽니다 < 열다
+편한 < 편하다
+다음 달 | next month | el mes que viene | le mois prochain
+토요일 | Saturday | sábado | samedi
+작은 | small | pequeño | petit
+옷 | clothes | ropa | vêtements
+오세요 | please come | vengan | venez
+= concert | concierto | concert
+@music.10
+사라진 < 사라지다
+깬다 < 깨다
+뒤 | after | después | après
+아무도 | nobody | nadie | personne
+못 | can't | no puede | ne peut pas
+= silence, hush | el silencio | le silence
+@sports.1
+달려가요 < 달려가다
+데굴데굴 | rolling along | rodando | en roulant
+= rolls | rueda | roule
+@sports.2
+차요 < 차다
+한 팀 | one team | un equipo | une équipe
+열한 | eleven | once | onze
+= football (soccer) | fútbol | le football
+@sports.3
+챙기기 < 챙기다
+내일 | tomorrow | mañana | demain
+물 | water | agua | eau
+= match, game | partido | match
+@sports.4
+수영하기 < 수영하다
+하세요 | please do | haga | faites
+= warm-up, preparation | calentamiento, preparación | échauffement, préparation
+@sports.5
+응원받은 < 응원받다
+나가서 | taking part | participé y | j'ai participé et
+끝까지 | to the very end | hasta el final | jusqu'au bout
+사람 | person | persona | personne
+나뿐이다 | is only me | soy solo yo | c'est moi seul
+= first place | primer puesto | la première place
+!joke First from the back is last. At least everybody cheered for him. | Primero por detrás es último. Al menos todos lo animaron. | Premier en partant de la fin, c'est dernier. Au moins, tout le monde l'a encouragé.
+@sports.6
+쓰는 < 쓰다
+한국 | Korea | Corea | Corée
+= taekwondo | taekwondo | taekwondo
+!usage The name says it: 태 is foot, 권 is fist, 도 is the way. | El nombre lo dice: 태 es pie, 권 es puño y 도 es camino. | Le nom le dit : 태 est le pied, 권 le poing et 도 la voie.
+@sports.7
+=b Dad | papá | papa
+놓지 < 놓다
+타고 < 타다
+마 | don't | no | ne... pas
+벌써 | already | ya | déjà
+너 | you | tú | tu
+= hand | la mano | la main
+!joke That is how everyone learns to ride: Dad lets go and says nothing. | Así aprende todo el mundo: papá suelta y no dice nada. | C'est ainsi que tout le monde apprend : papa lâche et ne dit rien.
+@sports.8
+즐겁고 < 즐겁다
+지면 < 지다
+배운다 < 배우다
+그래서 | so | por eso | donc
+없다 | there is none | no hay | il n'y en a pas
+= if you win | si ganas | si on gagne
+@sports.9
+겨루는 < 겨루다
+한국 | Korea | Corea | Corée
+전통 | traditional | tradicional | traditionnel
+경기 | contest | deporte, combate | compétition
+= ssireum, Korean wrestling | ssireum, lucha coreana | ssireum, lutte coréenne
+@sports.10
+뛰는 < 뛰다
+응원하는 < 응원하다
+위 | above | encima | au-dessus
+그리고 | and | y | et
+내가 | me | yo | moi
+= flying | que vuela | qui vole
+!idiom However good you are, somebody is better. | Por bueno que seas, siempre hay alguien mejor. | Aussi bon qu'on soit, il y a toujours meilleur.
+@astronomy.1
+둥근 < 둥글다
+떠요 | rises, floats | sale, flota | se lève, flotte
+날 | day | día | jour
+= the moon | la luna | la lune
+@astronomy.2
+= plane | avión | avion
+@astronomy.3
+돈다 < 돌다
+= the earth | la Tierra | la Terre
+@astronomy.4
+봤다 | I saw | vi | j'ai vu
+있다 | there are, it has | hay, tiene | il y a, elle a
+= Saturn | Saturno | Saturne
+@astronomy.5 no
+타고 < 타다
+말했다 < 말하다
+택시 | taxi | un taxi | un taxi
+가 주세요 | please go | vaya, por favor | allez, s'il vous plaît
+갔다 | went | fue | est allé
+= Mars; the city of Hwaseong | Marte; la ciudad de Hwaseong | Mars ; la ville de Hwaseong
+!pun 화성 is the planet Mars. It is also a city in Gyeonggi Province, near Seoul. | 화성 es el planeta Marte. También es una ciudad de la provincia de Gyeonggi, cerca de Seúl. | 화성 est la planète Mars. C'est aussi une ville de la province de Gyeonggi, près de Séoul.
+~ 화성 [hwaseong] | Mars; Hwaseong city | Marte; la ciudad de Hwaseong | Mars ; la ville de Hwaseong
+@astronomy.6
+녹슨 < 녹슬다
+붉게 < 붉다
+많아서 | because there is much | porque hay mucho | parce qu'il y en a beaucoup
+보인다 | looks | se ve | paraît
+= Mars | Marte | Mars
+@astronomy.7
+지나갔다 < 지나가다
+빌기엔 < 빌다
+빨랐다 < 빠르다
+너무 | too | demasiado | trop
+= shooting star | una estrella fugaz | une étoile filante
+@astronomy.8
+걸린다 < 걸리다
+팔 분 | eight minutes | ocho minutos | huit minutes
+약 | about | unos | environ
+= light | la luz | la lumière
+@astronomy.9
+남는다 < 남다
+달 | moon | la luna | la lune
+없어서 | because there is none | porque no hay | parce qu'il n'y en a pas
+발자국 | footprint | huella | empreinte
+오래 | for a long time | mucho tiempo | longtemps
+= almost, hardly | casi | presque
+@astronomy.10
+켜졌다 < 켜지다
+불 | light | la luz | la lumière
+하늘 | sky | el cielo | le ciel
+별 | star | estrella | étoile
+이렇게 | so | tantas | si
+많은 | many | muchas | nombreuses
+않았다 | did not | no | n'a pas
+= turned off | apagué | éteint
+!usage 켜지다, to come on, is said of lamps. Here it is the sky that comes on. | 켜지다, «encenderse», se dice de las lámparas. Aquí es el cielo el que se enciende. | 켜지다, s'allumer, se dit des lampes. Ici c'est le ciel qui s'allume.
+@world.1
+= coffee | café | café
+@world.2
+이 | this | este | cette
+무슨 | what | qué | quel
+좋아하는 | that likes | al que le gusta | qui aime
+= panda | un panda | un panda
+@world.3
+한 편 | one (film) | una (película) | un (film)
+테니스 | tennis | tenis | tennis
+= photo | fotografía | photo
+@world.4 no
+먹으면 < 먹다
+바나나 | banana | plátano | banane
+= fall for | te enamoras | tombes amoureux
+!pun 반하나, "do you fall for me?", sounds almost like 바나나, banana. | 반하나, «¿te enamoras?», suena casi como 바나나, «plátano». | 반하나, « tu tombes amoureux ? », sonne presque comme 바나나, « banane ».
+~ 반하나 [banhana] | do you fall for (me) | te enamoras | tombes-tu amoureux
+~ 바나나 [banana] | banana | plátano | banane
+@world.5
+저는 | I | yo | moi
+아니라 | not, but | no, sino | pas, mais
+피자 | pizza | pizza | pizza
+= delivery | reparto | livraison
+!joke In the rain somebody waves down the wrong vehicle. | Bajo la lluvia, alguien para el vehículo equivocado. | Sous la pluie, quelqu'un arrête le mauvais véhicule.
+@world.6
+커피 | coffee | café | café
+아니라 | not, but | no, sino | pas, mais
+= seed | la semilla | la graine
+@world.7
+숨었다 < 숨다
+로봇 | robot | robot | robot
+또 | again | otra vez | encore
+밑 | under | debajo de | sous
+= doesn't want to, hates | no quiere | n'a pas envie
+!joke The robot is talked of like a child who won't tidy up. | Se habla del robot como de un niño que no quiere recoger. | On parle du robot comme d'un enfant qui ne veut pas ranger.
+@world.8
+통해도 < 통하다
+안 | not | no | ne... pas
+그날 | that day | aquel día | ce jour-là
+배웠다 | I learned | lo aprendí | je l'ai appris
+= laughter | la risa | le rire
+@world.9
+들어 < 들다
+많이 | a lot | mucho | beaucoup
+= vitamin | la vitamina | la vitamine
+@world.10
+넓고 < 넓다
+오늘 | today | hoy | aujourd'hui
+할 일 | things to do | cosas que hacer | choses à faire
+= the world | el mundo | le monde
+!joke A big thought, and then a nap. | Un gran pensamiento, y luego una siesta. | Une grande pensée, puis une sieste.
+@chemistry.1
+= glasses, goggles | gafas | lunettes
+@chemistry.2
+얻어요 < 얻다
+하얗고 < 하얗다
+짜요 < 짜다
+= salt | la sal | le sel
+@chemistry.3
+열지 < 열다
+뜨거운 | hot | calientes | chauds
+약품 | chemicals | productos químicos | produits chimiques
+마세요 | don't | no | ne... pas
+= experiment | experimento | expérience
+@chemistry.4
+녹으면 < 녹다
+끓으면 < 끓다
+물 | water | agua | eau
+되고 | becomes, and | se convierte en y | devient, et
+= ice | el hielo | la glace
+@chemistry.5
+변했어요 < 변하다
+일어났구나 < 일어나다
+선생님 | teacher | profesor | professeur
+좋아 | good | bien | bien
+제 | my | mi | ma
+= a reaction | una reacción | une réaction
+!joke The teacher thinks of the test tube, the pupil of the shirt. | El profesor piensa en el tubo de ensayo, el alumno en su camisa. | Le professeur pense à l'éprouvette, l'élève à sa chemise.
+@chemistry.6
+쉴 < 쉬다
+사람 | person, people | las personas | les gens
+때 | when | cuando | quand
+쓴다 | uses | usa | utilise
+= oxygen | el oxígeno | l'oxygène
+@chemistry.7
+끝나면 < 끝나다
+실험 | experiment | el experimento | l'expérience
+손 | hand | las manos | les mains
+= washing | lavarse | se laver
+@chemistry.8 no
+죽으면 < 죽다
+될까 < 되다
+= bamboo salt | sal de bambú | sel de bambou
+!pun 죽- is the beginning of 죽다, "to die", and 염 is salt. 죽염 is real: salt roasted in bamboo. | 죽- es el comienzo de 죽다, «morir», y 염 es sal. 죽염 existe: sal tostada en bambú. | 죽- est le début de 죽다, « mourir », et 염 est le sel. 죽염 existe : du sel grillé dans du bambou.
+~ 죽다 [jukda] | to die | morir | mourir
+~ 죽염 [jugyeom] | bamboo salt | sal de bambú | sel de bambou
+@chemistry.9
+변한다 < 변하다
+붉은 | red | lombarda, roja | rouge
+물 | water | agua | eau
+넣으면 | if you add | si añades | si on ajoute
+때문에 | because of | por | à cause de
+= pink | rosa | rose
+@chemistry.10
+만나면 < 만나다
+붉은 < 붉다
+물 | water | agua | eau
+슨다 | forms (of rust) | se forma (óxido) | se forme (rouille)
+= rust | óxido | la rouille
+@chemistry.11
+붓는다 < 붓다
+혼난다 < 혼나다
+컵 | cup | vaso | verre
+담는다 | put into | se pone en | on met dans
+솟는다 | rises up | sube | monte
+엄마 | mum | mamá | maman
+= vinegar | vinagre | vinaigre
+!joke The recipe is for a kitchen volcano, and the last step comes by itself. | La receta es de un volcán de cocina, y el último paso viene solo. | La recette est celle d'un volcan de cuisine, et la dernière étape vient toute seule.
+@chemistry.12
+열자 < 열다
+만든 < 만들다
+김치통 | kimchi box | bote de kimchi | boîte à kimchi
+치익 | hiss | fsss | pschitt
+가스 | gas | gas | gaz
+= lactic acid bacteria | bacterias lácticas | bactéries lactiques
+@chemistry.13
+적어 < 적다
+아껴 < 아끼다
+실험 | experiment | experimento | expérience
+사람 | person | persona | personne
+시간 | time | tiempo | temps
+= failure | fracaso | échec
+@chemistry.14
+연필심 | pencil lead | mina de lápiz | mine de crayon
+되어 있다 | is made of | está hecho de | est fait de
+= carbon | carbono | carbone
+@chemistry.15
+알려 < 알리다
+없는 | without | sin | sans
+주세요 | please | por favor | s'il vous plaît
+사용 | use | usar | utiliser
+= the teacher | el profesor | le professeur
+@chemistry.16
+가벼운 < 가볍다
+뜬다 < 뜨다
+생일 | birthday | cumpleaños | anniversaire
+공기 | air | aire | air
+위 | up | arriba | en haut
+= helium | helio | hélium
+@chemistry.17
+실험실 | laboratory | el laboratorio | le laboratoire
+세 명 | three people | tres personas | trois personnes
+두 시간 | two hours | dos horas | deux heures
+= book, reserve | reservar | réserver
+@chemistry.18
+한쪽 | one side | un lado | un côté
+다른 쪽 | the other side | el otro lado | l'autre côté
+물 | water | agua | eau
+좋아한다 | likes | le gusta | aime
+= molecule | la molécula | la molécule
+@chemistry.19
+섞이던 < 섞이다
+안 | not | no | ne... pas
+두 사람 | two people | dos personas | deux personnes
+친구 | friend | amigo | ami
+친해졌다 | became close | se hicieron amigos | sont devenus proches
+= water | el agua | l'eau
+!idiom Water and oil don't mix, and people who don't get on are said to be like them. Soap holds on to both. | El agua y el aceite no se mezclan, y así se dice de quienes no se llevan bien. El jabón se agarra a los dos. | L'eau et l'huile ne se mélangent pas, et on le dit de gens qui ne s'entendent pas. Le savon s'accroche aux deux.
+@chemistry.20
+녹아 < 녹다
+보이지 < 보이다
+차 | tea | el té | le thé
+속 | inside | dentro | dans
+않게 된 | no longer | que ya no | qui ne... plus
+= sugar | el azúcar | le sucre
+@chemistry.21
+흔한 < 흔하다
+우주 | the universe | el universo | l'univers
+가장 | the most | el más | le plus
+= periodic table | la tabla periódica | le tableau périodique
+@physics.1
+따라와요 < 따라오다
+나를 | me | me | me
+내 | my | mi | mon
+없어요 | it isn't there | no está | elle n'est pas là
+= shadow | sombra | ombre
+@physics.2
+붙었어요 < 붙다
+신기해요 < 신기하다
+딱 | firmly, with a click | bien pegado | tout net
+= magnet | el imán | l'aimant
+@physics.3
+반사해요 < 반사하다
+그래서 | that's why | por eso | c'est pourquoi
+내 | my | mi | mon
+보여요 | can be seen | se ve | on voit
+= mirror | el espejo | le miroir
+@physics.4
+통해 < 통하다
+조용해요 < 조용하다
+물 | water | agua | eau
+전해져요 | is carried | se transmite | se transmet
+그래서 | that's why | por eso | c'est pourquoi
+= sound | el sonido | le son
+@physics.5
+드시기 < 드시다
+생각해 < 생각하다
+뉴턴 | Newton | Newton | Newton
+말했다 | said | dijo | a dit
+저를 | me | me | me
+= gravity | la gravedad | la gravité
+!joke Newton is said to have thought of gravity when he saw an apple fall. This apple would like him to remember that. | Se cuenta que Newton pensó en la gravedad al ver caer una manzana. Esta manzana quiere que lo recuerde. | On raconte que Newton a pensé à la gravité en voyant tomber une pomme. Cette pomme voudrait qu'il s'en souvienne.
+@physics.6
+잡을 < 잡다
+때 | when | cuando | quand
+찌릿한 것 | the tingle, the little shock | el calambre | la petite décharge
+= static electricity | la electricidad estática | l'électricité statique
+@physics.7
+달리면 < 달리다
+멈추면 < 멈추다
+자전거 | bicycle | la bicicleta | le vélo
+서 있고 | stays up, and | se tiene en pie y | tient debout, et
+똑같다 | is the same | es igual | c'est pareil
+= falls over | se cae | tombe
+@physics.8
+떨어진다 < 떨어지다
+공기 | air | aire | air
+없으면 | if there is none | si no hay | s'il n'y en a pas
+달 | the moon | la Luna | la Lune
+해 보았다 | was tried | se probó | on l'a essayé
+= the same time | al mismo tiempo | en même temps
+!usage An astronaut of Apollo 15 did it in 1971, with a falcon's feather. | Lo hizo un astronauta del Apolo 15 en 1971, con una pluma de halcón. | Un astronaute d'Apollo 15 l'a fait en 1971, avec une plume de faucon.
+@physics.9
+전하기 < 전하다
+빨리 | fast | rápido | vite
+뜨거워지는 | getting hot | calentarse | chauffer
+잘 | well | bien | bien
+때문이다 | is because | es porque | c'est parce que
+= heat | el calor | la chaleur
+@physics.10
+깊은 < 깊다
+흐른다 < 흐르다
+강 | river | el río | la rivière
+빈 | empty | vacío | vide
+없이 | without | sin | sans
+= sound | ruido | bruit
+!idiom Those who know much say little, and those who know little make the noise. | Quien sabe mucho habla poco, y quien sabe poco hace ruido. | Qui sait beaucoup parle peu, et qui sait peu fait du bruit.
+@biology.1
+= root | la raíz | la racine
+@biology.2
+작은 < 작다
+심으면 < 심다
+큰 < 크다
+나무 | tree | árbol | arbre
+돼요 | becomes | se convierte en | devient
+= seed | semilla | graine
+@biology.3
+= blood | la sangre | le sang
+@biology.4
+옮겨요 < 옮기다
+이 꽃 | this flower | esta flor | cette fleur
+저 꽃 | that flower | esa flor | cette autre fleur
+= pollen | el polen | le pollen
+@biology.5
+물 | water | agua | eau
+만든다 | makes | fabrica | fabrique
+이것 | this | esto | cela
+= photosynthesis | fotosíntesis | photosynthèse
+@biology.6
+나뉘니까 < 나뉘다
+왜 | why | por qué | pourquoi
+않을까 | isn't it | no estará | n'est-elle pas
+둘 | two | dos | deux
+있으면 | if it is | si está | si elle est
+= lonely | sola, solitaria | seule, solitaire
+!joke A cell that is alone divides, and then there are two of them. | Una célula sola se divide, y entonces ya son dos. | Une cellule seule se divise, et alors elles sont deux.
+@biology.7
+사람 | person, human | humano | humain
+작은 | small | pequeño | petit
+있다 | is | está | se trouve
+= ear | el oído | l'oreille
+@biology.8
+이로운 < 이롭다
+발효해 | fermenting | fermentando | en fermentant
+만든다 | is made | se hace | on fait
+= lactic acid bacteria | bacterias lácticas | bactéries lactiques
+@biology.9
+사라지면 < 사라지다
+노래 | song | canción | chanson
+= a species | una especie | une espèce
+!usage 종 is a species here. The same word is also a bell. | Aquí 종 es «especie». La misma palabra es también «campana». | Ici 종 est une espèce. Le même mot veut aussi dire « cloche ».
+~ 종 [jong] | species; bell | especie; campana | espèce ; cloche
+@biology.10
+쓴다 < 쓰다
+생각하느라 < 생각하다
+이 퍼센트 | two per cent | dos por ciento | deux pour cent
+오분의 일 | one fifth | una quinta parte | un cinquième
+배 | stomach | estómago | ventre
+고플 | hungry | hambre | faim
+만하다 | it is no wonder | no es raro | il y a de quoi
+= brain | el cerebro | le cerveau
+@countries.1
+왔어요 < 오다
+스페인 | Spain | España | Espagne
+= country | país | pays
+@countries.2
+봉주르 | bonjour (French) | bonjour (francés) | bonjour
+곤니치와 | konnichiwa (Japanese) | konnichiwa (japonés) | konnichiwa (japonais)
+= annyeonghaseyo, hello | annyeonghaseyo, hola | annyeonghaseyo, bonjour
+@countries.3
+= Seoul | Seúl | Séoul
+@countries.4
+에펠 | Eiffel | Eiffel | Eiffel
+있는 | that has | que tiene | qui a
+= Paris | París | Paris
+!usage 파리 is Paris, and the same word means a fly. | 파리 es «París», y la misma palabra significa «mosca». | 파리 est Paris, et le même mot veut dire une mouche.
+~ 파리 [pari] | Paris; a fly | París; una mosca | Paris ; une mouche
+@countries.5
+일본 | Japan | Japón | Japon
+있어요 | there is | hay | il y a
+= circle | círculo | rond
+@countries.6
+한국 | Korea | Corea | Corée
+빨간색 | red | rojo | rouge
+= the Taegeukgi, the Korean flag | la Taegeukgi, la bandera de Corea | le Taegeukgi, le drapeau coréen
+@countries.7
+받았다 < 받다
+꺼내 < 꺼내다
+자꾸만 | again and again | una y otra vez | sans cesse
+본다 | look at | miro | regarde
+= passport | el pasaporte | le passeport
+@countries.8
+생긴 | shaped | con forma de | qui a la forme de
+= Italy | Italia | l'Italie
+@countries.9
+기자 | Giza | Guiza | Gizeh
+= Egypt | Egipto | Égypte
+@countries.10
+뛰어다니는 < 뛰어다니다
+캥거루 | kangaroo | canguro | kangourou
+시드니 | Sydney | Sídney | Sydney
+아니라 | not, but | no, sino | pas, mais
+캔버라 | Canberra | Canberra | Canberra
+= Australia | Australia | l'Australie
+@countries.11
+많지만 | there is much, but | hay mucho, pero | il y en a beaucoup, mais
+많다 | there are many | hay muchos | il y en a beaucoup
+= Iceland | Islandia | l'Islande
+@countries.12
+여기 | here | aquí | ici
+세 시 | three o'clock | las tres | trois heures
+여덟 시간 | eight hours | ocho horas | huit heures
+= time difference | la diferencia horaria | le décalage horaire
+!joke The caller forgot that the other side of the world is asleep. | Quien llama olvidó que al otro lado del mundo duermen. | Celui qui appelle a oublié que l'autre bout du monde dort.
+@countries.13
+= the Netherlands | los Países Bajos | les Pays-Bas
+@countries.14
+준비해 < 준비하다
+여행하실 | who are travelling | que viajan | qui voyagent
+= passport | el pasaporte | le passeport
+@countries.15
+걸쳐 < 걸치다
+두 | two | dos | deux
+도시 | city | ciudad | ville
+= Istanbul | Estambul | Istanbul
+@countries.16
+길어서 < 길다
+부른다 < 부르다
+방콕 | Bangkok | Bangkok | Bangkok
+이름 | name | nombre | nom
+아주 | very | muy | très
+사람들 | people | la gente | les gens
+= shortened | acortándolo | en raccourci
+!usage The full name has over 160 letters in Thai. Thais say Krung Thep, "city of angels". | El nombre completo tiene más de 160 letras en tailandés. Los tailandeses dicen Krung Thep, «ciudad de los ángeles». | Le nom complet compte plus de 160 lettres en thaï. Les Thaïs disent Krung Thep, « cité des anges ».
+@countries.17
+지나 < 지나다
+흘러 들어간다 | flows into | desemboca en | se jette dans
+= the Nile | el Nilo | le Nil
+@countries.18
+넘으면 < 넘다
+바뀌고 < 바뀌다
+말 | language | la lengua | la langue
+빵 | bread | el pan | le pain
+웃는 | of smiling | de sonreír | de sourire
+= border | la frontera | la frontière
+@countries.19
+가지고 < 가지다
+한 | one | un | un
+신세 | being looked after by others | depender de la amabilidad de otros | être à la charge d'autres
+되었습니다 | it has come about that | va a ser que | il se trouve que
+우리 나라 | my country, our country | mi país, nuestro país | mon pays, notre pays
+= come to owe (신세를 지다: to be someone's guest) | quedar en deuda (신세를 지다: ser huésped de alguien) | être redevable (신세를 지다 : être l'hôte de quelqu'un)
+!usage Koreans say 우리 나라, "our country", and also "our house" and "our mum", where others say "my". | Los coreanos dicen 우리 나라, «nuestro país», y también «nuestra casa» y «nuestra mamá», donde otros dicen «mi». | Les Coréens disent 우리 나라, « notre pays », et aussi « notre maison » et « notre maman », là où d'autres disent « mon ».
+~ 우리 [uri] | our, we | nuestro, nosotros | notre, nous
+@countries.20
+유일하게 < 유일하다
+가운데 | among | entre | parmi
+아니다 | is not | no es | n'est pas
+= Nepal | Nepal | le Népal
+@countries.21
+붙인 < 붙이다
+찍고 < 찍다
+벽 | wall | la pared | le mur
+지도 | map | el mapa | la carte
+가 본 | been to | donde he estado | où je suis allé
+가고 싶은 | that I want to go to | adonde quiero ir | où je veux aller
+본다 | look at | miro | regarde
+= a dot | un punto | un point
+@business.1
+열 시 | ten o'clock | las diez | dix heures
+여덟 시 | eight o'clock | las ocho | huit heures
+= business (영업 시간: opening hours) | actividad (영업 시간: horario) | activité (영업 시간 : heures d'ouverture)
+@business.2
+감사합니다 < 감사하다
+안녕하세요 | hello | buenos días | bonjour
+김민수 | Kim Minsu (a name) | Kim Minsu (un nombre) | Kim Minsu (un nom)
+= business card | tarjeta de visita | carte de visite
+!usage In Korea you give and take a card with both hands, and read it before you put it away. | En Corea la tarjeta se da y se recibe con las dos manos, y se lee antes de guardarla. | En Corée, on donne et on reçoit la carte à deux mains, et on la lit avant de la ranger.
+@business.3
+시 | o'clock | (hora) | heures
+두 | two | dos | deux
+네 | four | cuatro | quatre
+= phone call | llamada | appel
+@business.4
+빌려주시겠어요 < 빌려주다
+주세요 | please | por favor | s'il vous plaît
+좀 | please, a bit | por favor | s'il vous plaît
+= sign | firmar | signer
+@business.5
+보내 < 보내다
+안녕하세요 | hello | buenos días | bonjour
+감사합니다 | thank you | gracias | merci
+= documents, material | documentos | documents
+@business.6
+여덟 | eight | ocho | huit
+물 | water | agua | eau
+한 | one | uno | un
+긴 | long | largo | long
+없음 | none | no hay | pas de
+= microphone | micrófono | micro
+!joke Every list for a meeting needs this last line. | A toda lista para una reunión le hace falta esta última línea. | Toute liste pour une réunion a besoin de cette dernière ligne.
+@business.7
+회의 | meeting | reunión | réunion
+했다 | held, did | hicimos | avons fait
+= reducing | para reducir | pour réduire
+!joke To have fewer meetings, they held one more. | Para tener menos reuniones, hicieron una más. | Pour avoir moins de réunions, ils en ont fait une de plus.
+@business.8
+알려 < 알리다
+안녕하세요 | hello | buenos días | bonjour
+개 | pieces | unidades | pièces
+감사하겠습니다 | I would be grateful | le agradecería | je vous serais reconnaissant
+= price | el precio | le prix
+@business.9
+늦어서 < 늦다
+확인해 < 확인하다
+주시기 바랍니다 | please, we ask you to | le ruego que | veuillez
+= I apologise (polite) | le pido disculpas (cortés) | je vous prie de m'excuser (poli)
+@business.10
+계십니다 < 계시다
+남겨 < 남기다
+지금 | now | ahora | en ce moment
+안 | not | no | ne... pas
+그럼 | then | entonces | alors
+주시겠어요 | would you please | podría | pourriez-vous
+= a note | una nota | un mot, une note
+@business.11
+부가 가치세 | value added tax | IVA | TVA
+있다 | is | está | est
+= being included | incluido | compris
+@business.12
+밤 | night | noche | soir
+= deadline | la fecha límite | la date limite
+!joke Everyone knows the work starts the night before. | Todos saben que el trabajo empieza la noche anterior. | Tout le monde sait que le travail commence la veille au soir.
+@business.13
+스치고 < 스치다
+지나간다 < 지나가다
+같다 | is like | es como | est comme
+= bank account | la cuenta bancaria | le compte en banque
+!joke The money is spent as soon as it comes in. | El dinero se gasta en cuanto llega. | L'argent est dépensé dès qu'il arrive.
+@business.14
+참석해 < 참석하다
+회의 | meeting | reunión | réunion
+주시기 바랍니다 | please, we ask you to | le rogamos que | veuillez
+대회의실 | large meeting room | sala grande de reuniones | grande salle de réunion
+= the place | el lugar | le lieu
+@business.15
+깎아 < 깎다
+늘리시면 < 늘리다
+조금만 더 | just a little more | un poco más | encore un peu
+있을까요 | would it be possible | sería posible | serait-ce possible
+드리겠습니다 | we will (for you) | le haremos | nous vous ferons
+= discount | descuento | remise
+@business.16
+귀한 < 귀하다
+내 < 내다
+기다리겠습니다 < 기다리다
+시간 | time | tiempo | temps
+감사합니다 | thank you | gracias | merci
+좋은 | good | buenas | bonnes
+= news | noticias | nouvelles
+@business.17
+말한 < 말하다
+맡는다 < 맡다
+사람 | person | persona | personne
+그래서 | that is why | por eso | c'est pourquoi
+회의실 | meeting room | sala de reuniones | salle de réunion
+= quiet | silencio | calme
+!joke Everyone has an idea, and nobody wants the extra work. | Todos tienen una idea y nadie quiere más trabajo. | Tout le monde a une idée, et personne ne veut du travail en plus.
+@business.18
+보내 주신 | that you sent | que nos envió | que vous avez envoyé
+제5조 | Article 5 | el artículo 5 | l'article 5
+= reviewed | revisado | examiné
+@business.19
+=c afternoon | la tarde | l'après-midi
+종료합니다 < 종료하다
+정리 | sorting, taking stock | inventario, orden | inventaire, rangement
+인해 | because of | debido a | en raison de
+오늘 | today | hoy | aujourd'hui
+다섯 시 | five o'clock | las cinco | cinq heures
+영업 | business | la atención al público | l'activité
+= understanding | comprensión | compréhension
+@business.20
+쌓는 < 쌓다
+무너지는 < 무너지다
+걸린다 < 걸리다
+데 | in order to, for | para | pour
+십 년 | ten years | diez años | dix ans
+하루 | one day | un día | un jour
+= trust, credit | la confianza, el crédito | la confiance, le crédit
+!idiom A good name is slow to earn and quick to lose. | La buena fama se gana despacio y se pierde deprisa. | Une bonne réputation se gagne lentement et se perd vite.
+@technology.1
+= charging | cargar | charger
+@technology.2
+물어보세요 < 물어보다
+= password | la contraseña | le mot de passe
+@technology.3
+걸려서 < 걸리다
+왜 | why | por qué | pourquoi
+갔을까 | did it go | habrá ido | est-il allé
+= virus | virus | virus
+!pun 바이러스에 걸리다 is to catch a virus, and it is said of people and of computers. | 바이러스에 걸리다 es «coger un virus», y se dice de personas y de ordenadores. | 바이러스에 걸리다, c'est attraper un virus, et cela se dit des gens et des ordinateurs.
+~ 바이러스 [baireoseu] | virus | virus | virus
+~ 걸리다 [geollida] | to catch (an illness) | coger (una enfermedad) | attraper (une maladie)
+@technology.4
+보셨어요 < 보다
+할머니 | Grandma | abuela | mamie
+그래 | yes | sí | oui
+그런데 | but | pero | mais
+= text message | el mensaje | le message
+@technology.5
+말했는데 < 말하다
+꺼져 < 꺼지다
+십 분 | ten minutes | diez minutos | dix minutes
+동안 | for, during | durante | pendant
+않았다 | did not | no | n'a pas
+= microphone | el micrófono | le micro
+!joke Everyone who has been in a video call knows this. | Todo el que ha hecho una videollamada lo conoce. | Tous ceux qui ont fait un appel vidéo connaissent cela.
+@technology.6
+나타낸다 < 나타내다
+컴퓨터 | computer | el ordenador | l'ordinateur
+두 | two | dos | deux
+= one | uno | un
+@technology.7
+않는다 | doesn't | no | ne... pas
+말해 | tell | avisar | prévenir
+= let's save | guardemos | enregistrons
+@technology.8
+어렵습니다 < 어렵다
+오늘 밤 | tonight | esta noche | cette nuit
+열두 시 | twelve o'clock | las doce | minuit
+두 시간 | two hours | dos horas | deux heures
+동안 | for, during | durante | pendant
+= server | el servidor | le serveur
+@technology.9
+이용한다 < 이용하다
+휴대폰 | mobile phone | el móvil | le téléphone
+보내는 | that it sends | que envía | qu'il envoie
+= satellite | satélite | satellite
+@technology.10
+고치니 < 고치다
+생겼다 < 생기다
+그리웠다 < 그립다
+하나 | one | uno | un
+두 개 | two | dos | deux
+있던 | that there was | que había | qu'il y avait
+= a bug | un fallo | un bug
+!usage 버그 comes from English "bug", a small insect, and only means a fault in a program. | 버그 viene del inglés «bug», insecto, y solo se usa para un fallo de programa. | 버그 vient de l'anglais « bug », insecte, et ne se dit que d'une erreur de programme.
+@money_shopping.1
+= how much | cuánto | combien
+@money_shopping.2
+모든 | all | todos | tous
+= sale | rebajas | soldes
+@money_shopping.3
+사러 < 사다
+잊어버렸다 < 잊어버리다
+갔다 | went | fui | je suis allé
+아이스크림 | ice cream | helado | glace
+= biscuits, snacks | galletas | biscuits
+!joke The one thing on the list is the one thing forgotten. | Lo único de la lista es lo único olvidado. | La seule chose sur la liste est la seule oubliée.
+@money_shopping.4
+필요하세요 < 필요하다
+있어요 | I have | tengo | j'ai
+= a bag | una bolsa | un sac
+@money_shopping.5
+모아 < 모으다
+하나 | one | una | une
+넣자 | let's put in | metamos | mettons
+= a great mountain | una gran montaña | une grande montagne
+!idiom Small amounts add up to a lot. 태산 is Mount Tai in China. | Lo pequeño suma mucho. En español: «Un grano no hace granero, pero ayuda al compañero». 태산 es el monte Tai, en China. | Les petites sommes font les grandes. En français : « Les petits ruisseaux font les grandes rivières ». 태산 est le mont Tai, en Chine.
+@money_shopping.6
+싼 < 싸다
+다 | all | toda | toute
+맞게 해 준다 | lets (me) get wet | deja que me moje | me laisse mouiller
+= bean-dregs cake, cheap stuff | pastel de restos de soja, cosa barata | galette de résidu de soja, camelote
+!idiom 비지떡 is a poor man's cake made from what is left of the beans after making tofu. Cheap things are worth what they cost. | 비지떡 es un pastel de pobres hecho con los restos del tofu. Lo barato vale lo que cuesta. En español: «Lo barato sale caro». | 비지떡 est une galette de pauvre faite avec les restes du tofu. Le bon marché vaut ce qu'il coûte.
+@money_shopping.7
+원짜리 | worth ... won | de ... wones | de ... wons
+있다 | there is | hay | il y a
+= banknote | billete | billet
+@money_shopping.8
+어렵습니다 < 어렵다
+없으면 | if there is none | si no hay | s'il n'y en a pas
+= receipt | el recibo | le ticket de caisse
+@money_shopping.9
+넣어 < 넣다
+안 와서 | because (sleep) doesn't come | porque no viene | parce qu'il ne vient pas
+것들 | things | cosas | choses
+아침 | morning | la mañana | le matin
+온다 | come | vienen | viennent
+= shopping basket | la cesta de la compra | le panier
+!joke What you buy at night you have forgotten by morning, until the parcel comes. | Lo que compras de noche lo has olvidado por la mañana, hasta que llega el paquete. | Ce qu'on achète la nuit, on l'a oublié le matin, jusqu'à l'arrivée du colis.
+@money_shopping.10
+없다더니 | they say there is none, and | dicen que no hay, y | on dit qu'il n'y en a pas, et
+후 | after | después | après
+두 | two | dos | deux
+샀다 | bought | compré | j'ai acheté
+= something free | algo gratis | chose gratuite
+!idiom Whatever is free costs you something in the end. | Lo gratis siempre acaba costando algo. | Ce qui est gratuit finit toujours par coûter quelque chose.
+@art_books.1
+빌렸어요 < 빌리다
+둘 | two | dos | deux
+하나 | one | uno | un
+= two (before a noun) | dos (ante un nombre) | deux (devant un nom)
+!usage 하나, 둘 are the numbers by themselves. Before a counting word they become 한, 두: 두 권, two books. | 하나, 둘 son los números solos. Ante un contador pasan a 한, 두: 두 권, dos libros. | 하나, 둘 sont les nombres seuls. Devant un mot pour compter ils deviennent 한, 두 : 두 권, deux livres.
+~ 둘 [dul] | two, alone | dos, solo | deux, seul
+~ 두 [du] | two, before a noun | dos, ante un nombre | deux, devant un nom
+@art_books.2
+물통 | water pot | bote de agua | pot à eau
+= paints | pinturas | peinture
+@art_books.3
+옛적 | the old days | tiempos antiguos | l'ancien temps
+담배 | tobacco | tabaco | tabac
+피우던 | that used to smoke | que fumaban | qui fumaient
+= the old days | tiempos antiguos | autrefois
+!idiom Korean fairy tales begin like this: "in the days when tigers smoked tobacco". | Así empiezan los cuentos coreanos: «cuando los tigres fumaban tabaco». | Les contes coréens commencent ainsi : « au temps où les tigres fumaient du tabac ».
+@art_books.4
+왼쪽 | left | la izquierda | la gauche
+오른쪽 | right | la derecha | la droite
+뒷이야기 | the rest of the story | el resto de la historia | la suite de l'histoire
+= a book | un libro | un livre
+@art_books.5
+걸린 < 걸리다
+이 | this | este | ce
+아니에요 | isn't it | no es | n'est-ce pas
+그건 | that is | eso es | ça, c'est
+= window | una ventana | une fenêtre
+!joke Someone takes the view from the window for modern art. | Alguien toma la vista de la ventana por arte moderno. | Quelqu'un prend la vue de la fenêtre pour de l'art moderne.
+@art_books.6
+한국 | Korea | Corea | Corée
+세 | three | tres | trois
+되어 있다 | is made of | está hecho de | est fait de
+= sijo | sijo | sijo
+@art_books.7
+줄 알았다 | I thought it was | creí que era | j'ai cru que c'était
+읽고 | read, and | leí y | j'ai lu et
+다시 | again | otra vez | de nouveau
+보았다 | looked at | miré | j'ai regardé
+= butler; also cat owner | mayordomo; también dueño de un gato | majordome ; aussi maître d'un chat
+!joke In crime stories the butler did it. 집사 is also what Koreans call a cat's owner, who is really its servant. | En las novelas policíacas el asesino es el mayordomo. En Corea 집사 es también el dueño de un gato, que en realidad es su criado. | Dans les romans policiers, c'est le majordome. En Corée, 집사 est aussi le maître d'un chat, qui est en fait son serviteur.
+~ 집사 [jipsa] | butler; cat owner | mayordomo; dueño de un gato | majordome ; maître d'un chat
+@art_books.8
+보고 | looking at, and | mirando y | j'ai vu et
+창 | window (on the screen) | ventana (en la pantalla) | fenêtre (à l'écran)
+닫았다 | closed | cerré | j'ai fermé
+= rice cake | pastel de arroz | gâteau de riz
+!idiom You can look at a painted rice cake, but not eat it. Said of what you want and cannot have. | Un pastel de arroz pintado se puede mirar, pero no comer. Se dice de lo que se quiere y no se puede tener. | On peut regarder un gâteau de riz en peinture, mais pas le manger. Se dit de ce qu'on veut sans pouvoir l'avoir.
+@art_books.9
+닳은 < 닳다
+남는다 < 남다
+만큼 | as much as | tanto como | autant que
+짧아진 | shortened | que se ha acortado | raccourci
+한 | one | un | un
+= pencil | lápiz | crayon
+@art_books.10
+그은 < 긋다
+모르는 < 모르다
+끄덕인다 < 끄덕이다
+누가 | somebody | alguien | quelqu'un
+사람 | person | persona | personne
+고개 | head | la cabeza | la tête
+= underlining | un subrayado | un trait de soulignement
+@holidays.1
+됐어요 | became | he cumplido | j'ai eu
+생일 | birthday | cumpleaños | anniversaire
+= congratulations | felicidades | félicitations
+@holidays.2
+= cake | tarta | gâteau
+@holidays.3
+받으세요 < 받다
+1월 | January | enero | janvier
+1일 | the first | día uno | le premier
+= the new year | el año nuevo | la nouvelle année
+!usage The greeting says: "receive much good fortune in the new year". | El saludo dice: «recibe mucha buena suerte en el año nuevo». | La formule dit : « recevez beaucoup de bonheur pour la nouvelle année ».
+~ 복 [bok] | good fortune, blessing | buena suerte, bendición | bonheur, bénédiction
+@holidays.4
+먹어요 | people eat | se come | on mange
+한 | one | un | un
+더 | more | más | de plus
+= tteokguk, rice cake soup | tteokguk, sopa de pasteles de arroz | tteokguk, soupe aux gâteaux de riz
+!usage Koreans "eat" a year: 한 살을 먹다 is to become a year older. So the soup and the year go down together. | Los coreanos «comen» los años: 한 살을 먹다 es cumplir un año más. Así, la sopa y el año bajan juntos. | Les Coréens « mangent » les années : 한 살을 먹다, c'est prendre un an. La soupe et l'année se mangent donc ensemble.
+~ 먹다 [meokda] | to eat; to get (a year older) | comer; cumplir (años) | manger ; prendre (un an)
+@holidays.5
+모여 < 모이다
+빚는다 < 빚다
+팔월 | August, the eighth month | agosto, el octavo mes | août, le huitième mois
+가족 | family | la familia | la famille
+송편 | songpyeon, rice cakes | songpyeon, pastelitos de arroz | songpyeon, gâteaux de riz
+= Chuseok, the harvest festival | Chuseok, la fiesta de la cosecha | Chuseok, la fête des récoltes
+@holidays.6
+끄고 < 끄다
+숨어서 < 숨다
+불 | the light | la luz | la lumière
+한 시간 | an hour | una hora | une heure
+기다렸다 | waited | esperamos | avons attendu
+생일 | birthday | cumpleaños | anniversaire
+아직 | still | todavía | encore
+회사 | office, company | la oficina, la empresa | le bureau, l'entreprise
+= working late | horas extra de noche | heures supplémentaires le soir
+!joke The surprise was for the guests. | La sorpresa fue para los invitados. | La surprise a été pour les invités.
+@holidays.7
+켜는 < 켜다
+인도 | India | la India | Inde
+디왈리 | Diwali | Diwali | Diwali
+= lamp | lámparas | lampe
+@holidays.8
+오셔도 | even if you come | aunque venga | même si vous venez
+괜찮아요 | it's fine | no pasa nada | ce n'est pas grave
+정말 | really | de verdad | vraiment
+= housewarming party | fiesta de inauguración de la casa | pendaison de crémaillère
+!joke "Really" makes everyone wonder. In Korea guests bring washing powder or toilet paper to a new home, for bubbles and luck. | El «de verdad» hace dudar a todos. En Corea se lleva detergente o papel higiénico a una casa nueva, por las burbujas y la suerte. | Le « vraiment » fait douter tout le monde. En Corée, on apporte de la lessive ou du papier toilette dans une nouvelle maison, pour les bulles et la chance.
+@holidays.9
+태어난 < 태어나다
+한국 | Korea | Corea | Corée
+일 | days | días | jours
+한다 | hold | se hace | on fait
+= a hundred | cien | cent
+!usage Long ago many babies did not live so long. So the hundredth day, 백일, was a reason to celebrate. | Antes muchos bebés no vivían tanto. Por eso el día cien, 백일, era motivo de fiesta. | Autrefois, beaucoup de bébés ne vivaient pas si longtemps. Le centième jour, 백일, était donc une fête.
+@holidays.10
+지고 < 지다
+까만 < 까맣다
+하늘 | sky | el cielo | le ciel
+남은 | that stays | que queda | qui reste
+우리 | our | nuestra | notre
+= fireworks | los fuegos artificiales | le feu d'artifice
+@sea.1
+까만 | black | negra | noire
+살아요 | lives | vive | vit
+쏴요 | squirts | lanza | lance
+= octopus | el pulpo | la pieuvre
+@sea.2
+= hat | sombrero | chapeau
+@sea.3
+지웠다 < 지우다
+위 | on | en, sobre | sur
+썼다 | wrote | escribí | j'ai écrit
+와서 | came and | vino y | est venue et
+= a wave | una ola | une vague
+@sea.4
+= swimming | nadar | la baignade
+@sea.5
+짠 < 짜다
+녹아 < 녹다
+때문이다 | is because | es porque | c'est parce que
+= salt | sal | du sel
+@sea.6
+약 | about | alrededor del | environ
+칠십 | seventy | setenta | soixante-dix
+= sea | mar | la mer
+@sea.7
+걷는다 < 걷다
+아니라 | not, but | no, sino | pas, mais
+= crab | el cangrejo | le crabe
+!usage 게 is a crab, and 개 is a dog. Most Koreans today say them alike. | 게 es «cangrejo» y 개, «perro». Hoy casi todos los coreanos los pronuncian igual. | 게 est un crabe, et 개 un chien. Aujourd'hui, presque tous les Coréens les prononcent pareil.
+~ 게 [ge] | crab | cangrejo | crabe
+~ 개 [gae] | dog | perro | chien
+@sea.8
+모른다 < 모르다
+열 | ten | diez | dix
+알아도 | even if you know | aunque se conozca | même si on connaît
+한 | one | una | une
+사람 | person | persona | personne
+= the inside of water | el interior del agua | le fond de l'eau
+!idiom Nobody can see into another person's heart. | Nadie puede ver dentro del corazón de otro. | Personne ne peut voir dans le cœur d'un autre.
+@sea.9
+부르지 < 부르다
+알려 < 알리다
+않는다 | does not | no | ne... pas
+있는 곳 | the place where it is | el lugar donde está | l'endroit où il est
+뿐이다 | only | nada más | seulement
+= lighthouse | el faro | le phare
+@sea.10
+빈 < 비다
+대니 < 대다
+살고 < 살다
+껍데기 | shell | concha | coquille
+귀 | ear | oído | oreille
+아직 | still | todavía | encore
+= sea | el mar | la mer
+@food.23
+먹자 < 먹다
+자 | come on | venga | allez
+엄마 | mum | mamá | maman
+= thank you for the meal (I will eat well) | gracias por la comida (comeré bien) | merci pour le repas (je mangerai bien)
+!usage It is said before every meal. Afterwards one says 잘 먹었습니다, "I have eaten well". | Se dice antes de cada comida. Después se dice 잘 먹었습니다, «he comido bien». | On le dit avant chaque repas. Après, on dit 잘 먹었습니다, « j'ai bien mangé ».
+~ 잘 먹겠습니다 [jal meokgetseumnida] | said before eating | se dice antes de comer | se dit avant de manger
+~ 잘 먹었습니다 [jal meogeotseumnida] | said after eating | se dice después de comer | se dit après avoir mangé
+@people_family.12
+졸려요 < 졸리다
+좋은 < 좋다
+아빠 | dad | papá | papa
+그래 | all right | vale | d'accord
+꿔 | dream | sueña | fais (un rêve)
+= sleep well, good night | duerme bien, buenas noches | dors bien, bonne nuit
+@home.11
+조심하고 < 조심하다
+엄마 | mum | mamá | maman
+저 | I | yo | je
+가요 | I'm going | voy | j'y vais
+= see you later (I'll go and come back) | hasta luego (voy y vuelvo) | à tout à l'heure (je pars et je reviens)
+!usage Whoever leaves home says it. The one who stays answers 다녀와, "go and come back". | Lo dice quien sale de casa. Quien se queda responde 다녀와, «ve y vuelve». | Celui qui part le dit. Celui qui reste répond 다녀와, « va et reviens ».
+~ 다녀오겠습니다 [danyeoogetseumnida] | I'll be back | ya vuelvo | je reviens
+~ 다녀와 [danyeowa] | see you later | hasta luego | à tout à l'heure
+@travel_places.21
+웃으며 < 웃다
+가게 | shop | la tienda | le magasin
+나가면 | when one leaves | cuando sale | quand on sort
+말해요 | says | dice | dit
+안녕히 | in peace, well | en paz, bien | en paix, bien
+= go (안녕히 가세요: goodbye) | vaya (안녕히 가세요: adiós) | allez (안녕히 가세요 : au revoir)
+!usage Korean has two goodbyes: 안녕히 가세요, "go well", to the one who leaves, and 안녕히 계세요, "stay well", to the one who stays. | El coreano tiene dos adioses: 안녕히 가세요, «vaya bien», a quien se va, y 안녕히 계세요, «quede bien», a quien se queda. | Le coréen a deux au revoir : 안녕히 가세요, « allez bien », à celui qui part, et 안녕히 계세요, « restez bien », à celui qui reste.
+~ 안녕히 가세요 [annyeonghi gaseyo] | to the one who leaves | a quien se va | à celui qui part
+~ 안녕히 계세요 [annyeonghi gyeseyo] | to the one who stays | a quien se queda | à celui qui reste
+@feelings.11
+양보해 < 양보하다
+드렸더니 | I gave, and then | cedí y entonces | j'ai cédé, et alors
+할머니 | old lady, grandma | la señora mayor, abuela | la vieille dame, mamie
+정말 | really | de verdad | vraiment
+= thank you (polite) | gracias (cortés) | merci (poli)

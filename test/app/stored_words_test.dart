@@ -6,6 +6,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:math' as math;
 
+import 'package:escriba/app/nearness.dart';
 import 'package:escriba/app/practice_controller.dart';
 import 'package:escriba/learning/learning.dart';
 import 'package:escriba/storage/storage.dart' show MemoryRepository;
@@ -57,7 +58,7 @@ void main() {
         // What 1.2.1 itself would have asked that day.
         final owed = stored.values.where((s) => mine.contains(s.key) && s.isDue(start)).length;
         for (var seed = 1; seed <= 3; seed++) {
-          final r = practise(deck, who, seed: seed, sessions: 28, stored: stored, start: start);
+          final r = practise(deck, who, seed: seed, sessions: 28, stored: stored, start: start, nearness: {script: nearnessIn(await testCatalog(), script, const ['en'])});
           final due = [for (final (l, w) in r.due) l + w];
           expect(due.first, owed);
           // The second round of the first day.

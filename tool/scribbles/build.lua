@@ -6,13 +6,14 @@
 --   lua tool/scribbles/build.lua [--check] [--strict] [--content DIR] [--library DIR] [--accents DIR]
 --                                [--out DIR] [--domains FILE] [--ids DIR]
 --
--- Reads   docs/research/scribbles/content/<lang>.jsonl, words-<lang>.jsonl, concepts.json
+-- Reads   docs/research/scribbles/content/<lang>.jsonl and <lang>.<part>.jsonl, words-<lang>.jsonl, concepts.json
 --         docs/research/scribbles/library/art.json and its SVGs
 --         docs/research/scribbles/accents/ (the small drawings: two lists and their SVGs)
 --         assets/scribbles/templates.json (checked, not written)
 -- Writes  assets/scribbles/<lang>.json, art.bin, art.json, index.json
 --         assets/content/domains.json (the ten topics and their words)
---         tool/scribbles/ids/<lang>.txt (a sentence's number; never reused)
+--         tool/scribbles/ids/<lang>.txt and <lang>.gaps.txt (the number of a sentence, and of each
+--         further gap; never reused). released.txt there says what a release has shipped.
 --
 -- A sentence or a drawing that fails a check is left out and named in the
 -- report, so one bad line cannot stop a release. --strict makes that an error;
@@ -90,7 +91,7 @@ local function leave(where, why) left[#left + 1] = where .. ': ' .. why end
 local function note(m) notes[#notes + 1] = m end
 
 ---------------------------------------------------------------- text
-local words, letters, gives, whole = txt.words, txt.letters, txt.gives, txt.whole
+local words, letters, gives = txt.words, txt.letters, txt.gives
 
 ---------------------------------------------------------------- the packs
 local domains = read(opt.domains)
@@ -148,7 +149,8 @@ if next(wordRows) then
       end
       if first then
         list[#list + 1] = { id = t[1] .. '.' .. slug(en), letters = count, spellings = spell,
-          meanings = { en = first.en, es = first.es, fr = first.fr } }
+          -- "note": which sense it is, "wave (physics)"; the id stays without it.
+          meanings = { en = first.en .. (text(first.note) and ' (' .. first.note .. ')' or ''), es = first.es, fr = first.fr } }
       end
     end
     if #list > 0 then
@@ -175,7 +177,7 @@ do
     end
     for _, d in ipairs(domains.domains) do
       for _, w in ipairs(d.words) do
-        local own = l.packs[1] == 'latin' and w.meanings[lang] or w.spellings[lang] and w.spellings[lang].text
+        local own = l.packs[1] == 'latin' and w.meanings[lang] and w.meanings[lang]:gsub('%s*%b()', '') or w.spellings[lang] and w.spellings[lang].text
         if own then wordItems[lang][w.id] = { own, w.spellings.ja and lang == 'ja' and w.spellings.ja.kana or nil, topic = d.id } end
       end
     end
@@ -314,10 +316,22 @@ local index = { schema = 1, languages = {} }
 local names = {} -- in English, for Settings
 for _, x in ipairs(json.read('assets/content/languages.json').languages) do names[x.tag] = x.names.en end
 
+-- What a release has shipped keeps its number: the first so many ids are still
+-- the same ones. `name count sum`, one line for each list.
+local shipped = {}
+for name, count, sum in (slurp(opt.ids .. '/released.txt') or ''):gmatch('(%S+) (%d+) (%d+)\n') do shipped[name] = { tonumber(count), tonumber(sum) } end
+local function released(name, order)
+  local r = shipped[name]
+  if not r then return end
+  local sum = 0
+  for i = 1, r[1] do for _, b in ipairs { ((order[i] or '') .. '\n'):byte(1, -1) } do sum = (sum * 31 + b) % 4294967291 end end
+  if sum ~= r[2] then die('ids/' .. name .. '.txt: the first ' .. r[1] .. ' numbers were released and have changed. Put them back in their order; new ids come after them') end
+end
+
 for _, l in ipairs(vocab.languages) do
   local lang = l[1]
-  local source = slurp(opt.content .. '/' .. lang .. '.jsonl')
-  if not source then note(lang .. '.jsonl is not there yet') goto next end
+  local sources = txt.sources(opt.content, lang, 'jsonl')
+  if not sources[1] then note(lang .. '.jsonl is not there yet') goto next end
   local fonts = {}
   for _, f in ipairs(l.fonts) do for c in pairs(cmap(root .. '/' .. f)) do fonts[c] = true end end
   -- A page falls back on the note fonts for Latin letters and marks.
@@ -329,7 +343,17 @@ for _, l in ipairs(vocab.languages) do
 
   -- A sentence keeps its number for ever: the learner's "done" bits count on it.
   local order, number = {}, {}
-  for id in (slurp(opt.ids .. '/' .. lang .. '.txt') or ''):gmatch('[^\n]+') do order[#order + 1] = id number[id] = #order - 1 end
+  for id in (slurp(opt.ids .. '/' .. lang .. '.txt') or ''):gmatch('[^\n]+') do
+    if number[id] then die('ids/' .. lang .. '.txt names ' .. id .. ' twice') end
+    order[#order + 1] = id number[id] = #order - 1
+  end
+  local gapOrder, gapNumber = {}, {}
+  for id in (slurp(opt.ids .. '/' .. lang .. '.gaps.txt') or ''):gmatch('[^\n]+') do
+    if gapNumber[id] then die('ids/' .. lang .. '.gaps.txt names ' .. id .. ' twice') end
+    gapOrder[#gapOrder + 1] = id gapNumber[id] = vocab.gapsFrom + #gapOrder - 1
+  end
+  released(lang, order)
+  released(lang .. '.gaps', gapOrder)
 
   local function check(s)
     local function no(m) error(m, 0) end
@@ -344,23 +368,18 @@ for _, l in ipairs(vocab.languages) do
     if not kinds[s.kind] then no("the kind '" .. tostring(s.kind) .. "' is not known") end
     if not moods[s.mood] then no("the mood '" .. tostring(s.mood) .. "' is not known") end
     if math.type(s.level) ~= 'integer' or s.level < 1 or s.level > 5 then no('the level is not 1 to 5') end
-    if s.blank ~= 'letter' and s.blank ~= 'word' then no("the blank is '" .. tostring(s.blank) .. "'") end
+    if s.blank == 'letter' then no('a single letter is asked for, not a word') end
+    if s.blank ~= 'word' then no("the blank is '" .. tostring(s.blank) .. "'") end
     if s.beta ~= beta then no('beta must be ' .. tostring(beta)) end
     if s.kind == 'fact' and not text(s.check) then no('a fact without check') end
 
     local a, b = s.text:find('{}', 1, true)
-    local full, from, to = s.answer, a, b
-    if s.blank == 'letter' then
-      if letters(s.answer) < 1 or letters(s.answer) > (l.most or 1) then no('a letter blank with the answer ' .. s.answer) end
-      full, from, to = whole(s.text, a, b, s.answer)
-    end
-    local hidden = not (s.blank == 'letter' and l.solid) -- there a word's ends are not marked
+    local full = s.answer
+    if txt.cut(l, s.text, a, b) then no('the gap is not a whole word') end
     local title = s.title ~= null and s.title or nil
     if title and not text(title) then no('an empty title') end
-    if hidden then
-      if gives(l, s.text:sub(1, from - 1) .. ' ' .. dot .. ' ' .. s.text:sub(to + 1), full) then no("the text gives '" .. full .. "' away") end
-      if title and gives(l, title, full) then no("the title gives '" .. full .. "' away") end
-    end
+    if gives(l, s.text:sub(1, a - 1) .. ' ' .. dot .. ' ' .. s.text:sub(b + 1), full) then no("the text gives '" .. full .. "' away") end
+    if title and gives(l, title, full) then no("the title gives '" .. full .. "' away") end
 
     local function means(t, what)
       if type(t) ~= 'table' then no(what .. ' is missing') end
@@ -378,14 +397,14 @@ for _, l in ipairs(vocab.languages) do
     for i, w in ipairs(s.words) do
       if not text(w.text) then no('a context word without text') end
       local m = means(w, "the word '" .. w.text .. "'")
-      if hidden and gives(l, w.text, full) then no("the word '" .. w.text .. "' gives the answer away") end
+      if gives(l, w.text, full) then no("the word '" .. w.text .. "' gives the answer away") end
       ws[i] = json.arr({ w.text, table.unpack(m) })
       own[#own + 1] = w.text
       for _, x in ipairs(m) do latinText[#latinText + 1] = x end
     end
     if type(s.related) ~= 'table' or not text(s.related.text) then no('no related sentence') end
     local rm = means(s.related, 'the related sentence')
-    if hidden and gives(l, s.related.text, full) then no("the related sentence gives '" .. full .. "' away") end
+    if gives(l, s.related.text, full) then no("the related sentence gives '" .. full .. "' away") end
     own[#own + 1] = s.related.text
     for _, x in ipairs(rm) do latinText[#latinText + 1] = x end
     local reading = s.reading ~= null and s.reading or nil
@@ -401,34 +420,6 @@ for _, l in ipairs(vocab.languages) do
       no('not in the fonts of the reading: ' .. (lacks(fonts, reading)))
     end
 
-    -- The item, and what the answer means in English.
-    local item, concept, asked = s.item ~= null and s.item or nil, {}, {}
-    if item then
-      local g = letterItems[lang][item]
-      if g then
-        local same = false
-        for _, x in ipairs(g) do same = same or x == s.answer end
-        if not same then no('the item ' .. item .. " is not written '" .. s.answer .. "'") end
-      elseif wordItems[lang][item] then concept[english[item]] = true asked[item] = true
-      else no("the item '" .. tostring(item) .. "' is not taught in this language") end
-    end
-    local bare = table.concat(words(full), ' ')
-    local stems = set(s.blank == 'letter' and hidden and txt.stems(l, bare) or { bare })
-    for id, w in pairs(wordItems[lang]) do
-      for _, x in ipairs(w) do
-        if stems[table.concat(words(x), ' ')] then
-          concept[english[id]] = true
-          asked[id] = true
-          -- Topic words came after the sentences: the writers could not name them.
-          if not item and s.blank == 'word' then
-            for _, t in ipairs(s.topics) do if t == w.topic and (not s.found or id < s.found) then s.found = id end end
-          end
-        end
-      end
-    end
-    if lang == 'en' then concept[full] = true end
-    item = item or s.found
-
     -- The drawings: the writers' tags as the artist writes them.
     if type(s.draw) ~= 'table' or type(s.draw.tags) ~= 'table' or type(s.draw.avoid) ~= 'table' then no('no drawings named') end
     local avoid, tags = {}, json.arr({})
@@ -440,36 +431,74 @@ for _, l in ipairs(vocab.languages) do
     for _, t in ipairs(s.draw.tags) do for _, x in ipairs(s.draw.avoid) do
       if t == x then no("'" .. t .. "' is both drawn and avoided") end
     end end
-    local added = {}
-    for name in pairs(concept) do
-      local c = name:gsub('%s*%b()', ''):gsub('^to ', ''):lower()
-      local hits = resolve(c)
-      for t in pairs(artTags) do for w in plain(t):gmatch('%w+') do if single(w) == single(c) then hits[#hits + 1] = t end end end
-      for _, x in ipairs(hits) do
-        -- A letter's word may be drawn when its writer wants it: "br_ad" beside a loaf.
-        if not avoid[x] then avoid[x] = true added[x] = true end
+    -- What is asked with the gap at `full`: its item, and into `avoid` the
+    -- drawings that would show it. Gives the ones the writer had not named.
+    local function asking(full, item, avoid, further)
+      -- The item, and what the answer means in English.
+      local item, concept, asked, found = item ~= null and item or nil, {}, {}, nil
+      if item then
+        local g = letterItems[lang][item]
+        if g then
+          local same = false
+          for _, x in ipairs(g) do same = same or x == full end
+          if not same then no('the item ' .. item .. " is not written '" .. full .. "'") end
+        elseif wordItems[lang][item] then concept[english[item]] = true asked[item] = true
+        else no("the item '" .. tostring(item) .. "' is not taught in this language") end
       end
-    end
-    for _, script in ipairs { l.track, (l.track:gsub('%-.*', '')) } do
-      for _, t in ipairs(shows[script .. '/' .. bare] or {}) do
-        if not avoid[t] then avoid[t] = true added[t] = true end
-      end
-    end
-    -- Not only by tag: whatever a drawing `spoils` by its topic word.
-    for id in pairs(asked) do if spoilt[id] then avoid[id] = true end end
-    -- An untaught answer: its meaning is somewhere in the English gloss.
-    if s.blank == 'word' and not next(concept) and s.gloss.en then
-      local met = {}
-      for _, w in ipairs(s.words) do for _, x in ipairs(words(w.en or '')) do met[single(x)] = true end end
-      local wanted = {}
-      for _, t in ipairs(s.draw.tags) do wanted[plain(t)] = true wanted[single(plain(t))] = true end
-      for _, x in ipairs(words(s.gloss.en)) do
-        x = single(x)
-        if #x > 2 and not met[x] and not wanted[x] and tagOf[x] and not topics[tagOf[x]] and tagOf[x] ~= 'any' then
-          avoid[tagOf[x]] = true
+      local bare = table.concat(words(full), ' ')
+      local stems = set(#words(full) == 1 and not l.solid and txt.stems(l, bare) or { bare })
+      for id, w in pairs(wordItems[lang]) do
+        for _, x in ipairs(w) do
+          if stems[table.concat(words(x), ' ')] then
+            concept[english[id]] = true
+            asked[id] = true
+            -- Topic words came after the sentences: the writers could not name them.
+            if not item and table.concat(words(x), ' ') == bare then
+              for _, t in ipairs(s.topics) do if t == w.topic and (not found or id < found) then found = id end end
+            end
+          end
         end
       end
+      if lang == 'en' then concept[full] = true end
+      -- A further gap may ask for one of the context words.
+      for _, w in ipairs(further and s.words or {}) do
+        if gives(l, w.text, full) and w.en then concept[w.en] = true end
+      end
+      item = item or found
+
+      local added = {}
+      for name in pairs(concept) do
+        local c = name:gsub('%s*%b()', ''):gsub('^to ', ''):lower()
+        local hits = resolve(c)
+        for t in pairs(artTags) do for w in plain(t):gmatch('%w+') do if single(w) == single(c) then hits[#hits + 1] = t end end end
+        for _, x in ipairs(hits) do
+          if not avoid[x] then avoid[x] = true added[x] = true end
+        end
+      end
+      for _, script in ipairs { l.track, (l.track:gsub('%-.*', '')) } do
+        for _, t in ipairs(shows[script .. '/' .. bare] or {}) do
+          if not avoid[t] then avoid[t] = true added[t] = true end
+        end
+      end
+      -- Not only by tag: whatever a drawing `spoils` by its topic word.
+      for id in pairs(asked) do if spoilt[id] then avoid[id] = true end end
+      -- An untaught answer: its meaning is somewhere in the English gloss.
+      if not next(concept) and s.gloss.en then
+        local met = {}
+        for _, w in ipairs(s.words) do for _, x in ipairs(words(w.en or '')) do met[single(x)] = true end end
+        local wanted = {}
+        for _, t in ipairs(further and {} or s.draw.tags) do wanted[plain(t)] = true wanted[single(plain(t))] = true end
+        for _, x in ipairs(words(s.gloss.en)) do
+          x = single(x)
+          if #x > 2 and not met[x] and not wanted[x] and tagOf[x] and not topics[tagOf[x]] and tagOf[x] ~= 'any' then
+            avoid[tagOf[x]] = true
+          end
+        end
+      end
+      for _, c in ipairs(sorted(countryNames)) do if table.concat(words(countryNames[c][lang]), ' ') == bare then avoid[c] = true end end
+      return item, added
     end
+    local item, added = asking(s.answer, s.item, avoid)
     local seen = {}
     local function draws(t) if not avoid[t] and not seen[t] then seen[t] = true tags[#tags + 1] = t end end
     for _, t in ipairs(s.draw.tags) do
@@ -480,57 +509,100 @@ for _, l in ipairs(vocab.languages) do
     -- A named country brings its flag; one that is asked for never does.
     for _, c in ipairs(sorted(countryNames)) do
       local name = countryNames[c][lang]
-      if table.concat(words(name), ' ') == bare then avoid[c] = true
-      elseif gives(l, s.text, name) then draws(c) end
+      if gives(l, s.text, name) then draws(c) end
     end
     if next(added) then s.added = sorted(added) end
 
-    return json.arr({ s.text, s.answer, s.blank == 'letter' and 1 or 0, item or null, s.kind, json.arr(s.topics), s.level, s.mood,
+    -- The other words that may be asked for instead.
+    local gaps, known = json.arr({}), { a = true }
+    if s.gaps ~= nil and s.gaps ~= null and not json.isarray(s.gaps) then no('the gaps are not a list') end
+    for _, g in ipairs(s.gaps ~= null and s.gaps or {}) do
+      if type(g) ~= 'table' or not text(g.answer) then no('a gap without an answer') end
+      if not tostring(g.id):match('^[b-z]$') then no("the gap '" .. tostring(g.id) .. "' is not named b to z") end
+      if known[g.id] then no('the gap ' .. g.id .. ' is there twice') end
+      known[g.id] = true
+      for k in pairs(g) do if not set({ 'id', 'answer', 'nth', 'item', 'level', 'avoid' })[k] then no('the gap ' .. g.id .. " has a field '" .. k .. "'") end end
+      local there, before = txt.gap(l, s, g)
+      if not there then no(before) end
+      local x, y = there:find('{}', 1, true)
+      if gives(l, there:sub(1, x - 1) .. ' ' .. dot .. ' ' .. there:sub(y + 1), g.answer) then no("the text gives '" .. g.answer .. "' away") end
+      if title and gives(l, title, g.answer) then no("the title gives '" .. g.answer .. "' away") end
+      local level, hide = g.level or s.level, {}
+      if math.type(level) ~= 'integer' or level < 1 or level > 5 then no('the level of the gap ' .. g.id .. ' is not 1 to 5') end
+      for _, t in ipairs(g.avoid or {}) do for _, r in ipairs(resolve(t)) do hide[r] = true end end
+      local taught = asking(g.answer, g.item, hide, true)
+      gaps[#gaps + 1] = json.arr({ g.id, g.answer, before, taught or null, level, json.arr(sorted(hide)) })
+    end
+    local translit, titled = s.translit ~= null and s.translit or nil, s.title_translit ~= null and s.title_translit or nil
+    local why = txt.unread(l, s)
+    if why then no(why) end
+
+    local row = json.arr({ s.text, s.answer, 0, item or null, s.kind, json.arr(s.topics), s.level, s.mood,
       title or null, reading or null, gloss, ws, json.arr({ s.related.text, table.unpack(rm) }), tags, json.arr(sorted(avoid)) })
+    -- What few sentences have comes last and is left out where nothing follows.
+    local more = { #gaps > 0 and gaps or null, translit or null, titled or null }
+    while more[1] and more[#more] == null do more[#more] = nil end
+    for _, x in ipairs(more) do row[#row + 1] = x end
+    return row
   end
 
-  local out, seen, count, total = {}, {}, {}, { letter = 0, item = 0, addedTags = 0, art = 0 }
+  local out, seen, count, total = {}, {}, {}, { item = 0, addedTags = 0, art = 0, gaps = 0 }
   local main, levels, n = {}, { 0, 0, 0, 0, 0 }, 0
-  for line in source:gmatch('[^\r\n]+') do
+  for _, file in ipairs(sources) do
+  local at = 0
+  for line in (file.source .. '\n'):gmatch('(.-)\r?\n') do
+    at = at + 1
+    if not line:find('%S') then goto blank end
     n = n + 1
-    local where = lang .. '.jsonl:' .. n
+    local where = file.name .. ':' .. at
     local ok, s = pcall(json.decode, line)
     if not ok or type(s) ~= 'table' then leave(where, 'not a JSON object')
     else
       if text(s.id) then where = where .. ' ' .. s.id end
-      if s.id and seen[s.id] then leave(where, 'the id is used twice')
+      if s.id and seen[s.id] then leave(where, 'the id is used twice, also in ' .. seen[s.id])
+      elseif file.part and (tonumber(tostring(s.id):match('(%d+)$')) or 0) < vocab.partsFrom then
+        leave(where, 'the ids of a further file begin at .' .. vocab.partsFrom)
       else
-        seen[s.id or ''] = true
+        seen[s.id or ''] = file.name
         local good, row = pcall(check, s)
         if not good then leave(where, tostring(row))
         else
           if not number[s.id] then order[#order + 1] = s.id number[s.id] = #order - 1 end
           table.insert(row, 1, s.id)
           table.insert(row, 1, number[s.id])
+          for _, g in ipairs(row[18] and row[18] ~= null and row[18] or {}) do
+            local id = s.id .. g[1]
+            if not gapNumber[id] then gapOrder[#gapOrder + 1] = id gapNumber[id] = vocab.gapsFrom + #gapOrder - 1 end
+            table.insert(g, 1, gapNumber[id])
+            total.gaps = total.gaps + 1
+          end
           out[#out + 1] = row
           for _, t in ipairs(s.topics) do count[t] = (count[t] or 0) + 1 end
           main[s.topics[1]] = (main[s.topics[1]] or 0) + 1
           levels[s.level] = levels[s.level] + 1
-          if s.blank == 'letter' then total.letter = total.letter + 1 end
           if row[6] ~= null then total.item = total.item + 1 end
           if s.added then total.addedTags = total.addedTags + 1 end
           if #row[16] > 0 then total.art = total.art + 1 end
         end
       end
     end
+    ::blank::
   end
+  end
+  if #order > vocab.most or #gapOrder > vocab.most then die(lang .. ': more than ' .. vocab.most .. ' numbers; lib/scribbles/steps.dart counts on fewer') end
   table.sort(out, function(x, y) return x[1] < y[1] end)
   local pct = function(x) return #out == 0 and 0 or math.floor(100 * x / #out + 0.5) end
-  amounts[#amounts + 1] = ('%-3s %4d of %4d sentences; levels 1-2 %d%%, 3 %d%%, 4-5 %d%%; letters %d%%; taught answers %d%%; with a drawing named %d%%; %d got a missing "avoid"')
-    :format(lang, #out, n, pct(levels[1] + levels[2]), pct(levels[3]), pct(levels[4] + levels[5]), pct(total.letter), pct(total.item), pct(total.art), total.addedTags)
+  amounts[#amounts + 1] = ('%-3s %4d of %4d sentences, %d gaps; levels 1-2 %d%%, 3 %d%%, 4-5 %d%%; taught answers %d%%; with a drawing named %d%%; %d got a missing "avoid"')
+    :format(lang, #out, n, #out + total.gaps, pct(levels[1] + levels[2]), pct(levels[3]), pct(levels[4] + levels[5]), pct(total.item), pct(total.art), total.addedTags)
   if #out < 320 then note(('%s: %d of 320 sentences'):format(lang, #out)) end
   for _, t in ipairs(sorted(topics)) do
     local want = big[t] and 20 or 10
     if t ~= 'none' and (main[t] or 0) < want then note(('%s.%s: %d of %d sentences'):format(lang, t, main[t] or 0, want)) end
   end
   emit(opt.ids .. '/' .. lang .. '.txt', table.concat(order, '\n') .. '\n')
+  if #gapOrder > 0 then emit(opt.ids .. '/' .. lang .. '.gaps.txt', table.concat(gapOrder, '\n') .. '\n') end
   if #out < 40 then note(lang .. ': under 40 sentences, so the language has no scribbles') goto next end
-  index.languages[lang] = { name = names[lang], track = l.track, beta = beta, sentences = #out, numbers = #order, topics = count }
+  index.languages[lang] = { name = names[lang], track = l.track, beta = beta, sentences = #out, gaps = #out + total.gaps, numbers = #order, topics = count }
   emit(opt.out .. '/' .. lang .. '.json', '{"schema":1,"lang":"' .. lang .. '","glosses":' .. compact(json.arr(meanings))
     .. ',\n"sentences":' .. rows(out) .. '}\n')
   ::next::

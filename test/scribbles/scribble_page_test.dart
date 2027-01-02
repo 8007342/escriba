@@ -65,7 +65,7 @@ Future<void> rubOut(WidgetTester tester, ScribbleController c) async {
   ], start: Duration(milliseconds: DateTime.now().millisecondsSinceEpoch % 100000), ms: 8, kind: PointerDeviceKind.stylus);
 }
 
-const cat = 'es.home.5', letterA = 'es.animals.10', noItem = 'es.animals.9';
+const cat = 'es.home.5', bird = 'es.animals.10', water = 'ko.food.2', noItem = 'es.animals.9';
 
 void main() {
   setUpAll(() async {
@@ -232,11 +232,11 @@ void main() {
       await closeApp(tester, s);
     });
 
-    testWidgets('a letter inside a word credits the letter', (tester) async {
-      await open(tester, only: letterA);
+    testWidgets('where a letter was missing, the word is credited', (tester) async {
+      await open(tester, only: bird);
       await answer(tester);
       expect(s.states.keys, [c.itemKey]);
-      expect(c.itemKey, contains('latin.a'));
+      expect(c.itemKey, 'word.latn-es.pájaro');
       await closeApp(tester, s);
     });
 
@@ -306,8 +306,8 @@ void main() {
     });
 
     for (final (what, id, from, size) in [
-      ('one letter, dashed box', letterA, ScribbleTask.letter, ipad),
-      ('one letter on a phone', letterA, ScribbleTask.letter, phone),
+      ('one word', bird, ScribbleTask.word, ipad),
+      ('one word on a phone', bird, ScribbleTask.word, phone),
       ('a whole sentence', null, ScribbleTask.sentence, ipad),
       ('a whole sentence, upright', null, ScribbleTask.sentence, portrait),
     ]) {
@@ -354,7 +354,7 @@ void main() {
 
   group('the page turns', () {
     Future<String> right(WidgetTester tester, {String? next, SpeechService? speech}) async {
-      ScribbleController.source = FileScribbles(only: (x) => const {cat, letterA, noItem}.contains(x.id));
+      ScribbleController.source = FileScribbles(only: (x) => const {cat, bird, noItem}.contains(x.id));
       await open(tester, only: null, settings: {ScribbleKeys.next: ?next}, speech: speech);
       grader.legible = true;
       await writeInBox(tester, c);
@@ -407,8 +407,8 @@ void main() {
     });
 
     testWidgets('a woah stays long enough to be shared', (tester) async {
-      ScribbleController.source = FileScribbles(only: (x) => x.id == letterA || x.id == cat && c.answer != null);
-      await open(tester, only: letterA, settings: {ScribbleKeys.next: 'fast'});
+      ScribbleController.source = FileScribbles(only: (x) => x.id == water || x.id == 'ko.food.5' && c.answer != null);
+      await open(tester, only: water, targets: const ['hang'], settings: {ScribbleKeys.next: 'fast', learning.HintPrefs.progressKey: 'glimpse'});
       grader.even = 0.97;
       await writeInBox(tester, c);
       await check(tester);
@@ -431,7 +431,7 @@ void main() {
   });
 
   testWidgets('sharing keeps the page', (tester) async {
-    await open(tester, only: letterA, settings: {ScribbleKeys.next: 'fast'});
+    await open(tester, only: water, targets: const ['hang'], settings: {ScribbleKeys.next: 'fast', learning.HintPrefs.progressKey: 'glimpse'});
     grader.even = 0.97;
     await writeInBox(tester, c);
     await check(tester);
@@ -572,25 +572,38 @@ void main() {
     });
   });
 
-  testWidgets('a word in two or three characters', (tester) async {
+  testWidgets('words from the first one on, also for who was at single letters', (tester) async {
     ScribbleController.source = FileScribbles();
-    await open(tester, only: null, settings: {ScribbleKeys.read: {'es': {'one': 3}}});
-    for (var i = 0; i < 30 && !c.sentence!.isLetter; i++) {
-      c.next();
-    }
-    await tester.pump();
-    expect(c.sentence!.isLetter, isTrue);
-    await answer(tester);
+    const old = {'ok': 1, 'no': 0, 'rest': 0, 'one': 3};
+    await open(tester, only: null, settings: {ScribbleKeys.from: 'letter', ScribbleKeys.read: {'es': old}});
+    expect(c.from, ScribbleTask.word);
     for (var i = 0; i < 12; i++) {
       c.next();
       expect(c.sentence!.isLetter, isFalse);
-      expect(c.sentence!.answer.length, lessThanOrEqualTo(6));
+      expect(c.hint.step, learning.HintStep.blank, reason: 'the letters are the own ones');
     }
-    // The estimate is not lowered by a word asked that early.
-    final before = vms.practice.scribbles!.s.proficiency['latn-es']?.toJson().toString();
     await tester.pump();
+    await answer(tester);
+    expect((s.profile.settings[ScribbleKeys.read]! as Map)['es'], {...old, 'ok': 2});
+    await closeApp(tester, s);
+  });
+
+  testWidgets('a new alphabet: the first words stand in grey in the box', (tester) async {
+    ScribbleController.source = FileScribbles();
+    await open(tester, only: null, targets: const ['hang']);
+    s.proficiency['hang'] = learning.ScriptProficiency.fromReport('hang', learning.SelfReport.never);
+    c.next();
+    await tester.pump();
+    expect(c.hint.step, learning.HintStep.full);
+    expect(c.sentence!.answer.length, lessThanOrEqualTo(3));
+    final before = s.proficiency['hang']!.toJson().toString(), word = c.itemKey;
+    await writeInBox(tester, c);
+    c.erase();
+    expect(c.hint.step, learning.HintStep.full, reason: 'the eraser leaves the model');
     await answer(tester, right: false);
-    expect(s.proficiency['latn-es']?.toJson().toString(), before);
+    expect(s.proficiency['hang']!.toJson().toString(), before, reason: 'a traced word says nothing about the level');
+    await answer(tester);
+    if (word != null) expect(s.states[word]!.met, isFalse, reason: 'copied, not known');
     await closeApp(tester, s);
   });
 

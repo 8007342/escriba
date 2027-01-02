@@ -14,6 +14,7 @@ class LearningItem {
     this.variantOf,
     this.components = const [],
     this.madeOf = const [],
+    this.accentOf,
     this.text,
     this.joinedForms = const {},
     this.lookalike = Lookalike.none,
@@ -54,6 +55,9 @@ class LearningItem {
   /// Glyph items built from others (the Korean block 나): their state keys.
   /// Who knows those can write it, though it is a card of its own.
   final List<String> madeOf;
+
+  /// The state key of the letter this one is with a mark added (ά of α).
+  final String? accentOf;
 
   /// Word items: the text the learner writes.
   final String? text;

@@ -37,7 +37,7 @@ final _onlyLetters = RegExp(r'^[\p{L}\p{M}]+$', unicode: true);
 /// [s] with the word before or after its gap to write too, or both (null: none
 /// stands there alone).
 ScribbleSentence? wider(ScribbleSentence s) {
-  if (s.isLetter || !_onlyLetters.hasMatch(s.answer)) return null;
+  if (!_onlyLetters.hasMatch(s.answer)) return null;
   final [before, after] = s.text.split('{}');
   // One space on the same line, and nothing but letters behind it.
   final left = RegExp(r'(?:^|[\s¿¡«"“「(])([^\s¿¡«"“「(]+) $').firstMatch(before)?.group(1);
@@ -68,6 +68,9 @@ ScribbleSentence? wider(ScribbleSentence s) {
     words: s.words,
     related: s.related,
     reading: s.reading,
+    translit: s.translit,
+    titleTranslit: s.titleTranslit,
+    sentence: s.sentence,
   );
 }
 
@@ -113,6 +116,9 @@ ScribbleSentence _made(
   Map<String, String> gloss = const {},
   List<Glossed> words = const [],
   Glossed? related,
+  String? translit,
+  String? titleTranslit,
+  int? sentence,
 }) => ScribbleSentence(
   lang: s.lang,
   number: number,
@@ -131,4 +137,8 @@ ScribbleSentence _made(
   related: related,
   tags: s.tags,
   avoid: s.avoid,
+  gap: s.gap,
+  sentence: sentence,
+  translit: translit,
+  titleTranslit: titleTranslit,
 );

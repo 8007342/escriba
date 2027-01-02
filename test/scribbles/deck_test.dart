@@ -6,6 +6,7 @@ import 'package:escriba/scribbles/deck.dart';
 import 'package:escriba/scribbles/items.dart';
 import 'package:escriba/scribbles/level.dart';
 import 'package:escriba/scribbles/model.dart';
+import 'package:escriba/scribbles/steps.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'scribble_helpers.dart';
@@ -114,33 +115,32 @@ void main() {
 
   group('the learner', () {
     ScriptProficiency able(double theta, [double words = 0]) => ScriptProficiency(script: 'latn-es', theta: theta, wordOffset: words);
+    final steps = withSteps(es, const ['en']);
     List<ScribbleSentence> first(ScriptProficiency p, [int n = 60]) {
-      final d = deal(as: p);
+      final d = deal(as: p, languages: {'es': steps});
       return [for (var i = 0; i < n; i++) d.next(_now)!];
     }
 
-    test('a beginner mostly gets letters, who writes words gets none', () {
-      final beginner = first(able(-2.5)).where((s) => s.isLetter).length / 60;
-      expect(beginner, inInclusiveRange(0.6, 0.9));
-      expect(first(able(2.1)).where((s) => s.isLetter), isEmpty);
-      expect(first(able(-2.5, 5)).where((s) => s.isLetter), isEmpty, reason: 'the words decide');
-      // Not even when all words of the round were shown.
-      expect(first(able(2.1), 400).where((s) => s.isLetter), isEmpty);
+    test('nobody is asked for a letter; a beginner gets short words', () {
+      for (final p in [able(-2.5), able(2.1), able(-2.5, 5)]) {
+        expect(first(p, 400).where((s) => s.isLetter), isEmpty);
+      }
+      expect(first(able(-2.5)).take(20).every((s) => answerLength(s) <= 4), isTrue);
     });
 
     test('stronger learners get longer words and harder sentences', () {
       double mean(Iterable<num> l) => l.reduce((a, b) => a + b) / l.length;
       final weak = first(able(1.7)), strong = first(able(4));
       expect(mean(strong.map((s) => s.level)), greaterThan(mean(weak.map((s) => s.level)) + 1));
-      expect(mean(strong.map(answerLength)), greaterThan(mean([for (final s in weak) if (!s.isLetter) answerLength(s)]) + 0.5));
+      expect(mean(strong.map(answerLength)), greaterThan(mean(weak.map(answerLength)) + 0.5));
     });
 
     test('a change counts from the next one on', () {
       var now = able(-2.5);
-      final d = ScribbleDeck(languages: {'es': es}, ticked: all, newSeed: 3, level: (_) => ScribbleLevel(now));
-      expect([for (var i = 0; i < 10; i++) d.next(_now)!].any((s) => s.isLetter), isTrue);
-      now = able(3);
-      expect([for (var i = 0; i < 30; i++) d.next(_now)!].any((s) => s.isLetter), isFalse);
+      final d = ScribbleDeck(languages: {'es': steps}, ticked: all, newSeed: 3, level: (_) => ScribbleLevel(now));
+      expect([for (var i = 0; i < 30; i++) d.next(_now)!].every((s) => s.task == ScribbleTask.word), isTrue);
+      now = able(5);
+      expect([for (var i = 0; i < 30; i++) d.next(_now)!].any((s) => s.task == ScribbleTask.words), isTrue);
     });
   });
 

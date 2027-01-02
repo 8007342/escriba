@@ -303,8 +303,8 @@
         "hi": "ऋषि",
         "romanized": "rishi",
         "meaning": {
-          "en": "sage",
-          "fr": "sage",
+          "en": "sage (wise man)",
+          "fr": "sage (homme sage)",
           "es": "sabio"
         }
       }
@@ -950,8 +950,8 @@
         "romanized": "thali",
         "meaning": {
           "en": "plate (meal platter)",
-          "fr": "plateau-repas",
-          "es": "bandeja"
+          "fr": "assiette (plateau)",
+          "es": "plato (bandeja)"
         }
       }
     },
@@ -1071,7 +1071,7 @@
         "meaning": {
           "en": "kite (toy)",
           "fr": "cerf-volant",
-          "es": "cometa"
+          "es": "cometa (juguete)"
         }
       }
     },
@@ -1250,8 +1250,8 @@
         "romanized": "rath",
         "meaning": {
           "en": "chariot",
-          "fr": "char",
-          "es": "carro"
+          "fr": "char (antique)",
+          "es": "carro (de guerra)"
         }
       }
     },
@@ -1684,7 +1684,7 @@
         "romanized": "khat",
         "meaning": {
           "en": "letter (mail)",
-          "fr": "lettre",
+          "fr": "lettre (courrier)",
           "es": "carta"
         }
       },
@@ -1889,7 +1889,7 @@
         "hi": "प्रकाश",
         "romanized": "prakaash",
         "meaning": {
-          "en": "light",
+          "en": "light (that shines)",
           "fr": "lumière",
           "es": "luz"
         }
