@@ -54,8 +54,9 @@ void main() {
       // Letters met come back in the words.
       int strange(List<(ScribbleSentence, bool, int)> l) => l.fold(0, (n, x) => n + x.$3);
       expect(strange(some), lessThan(strange(none) * 0.6));
-      // Words written on the cards come before others, and from memory.
-      final known = sentences.where((s) => s.task == ScribbleTask.word && answerLength(s) >= 3).take(6).map((s) => s.answer).toList();
+      // Words written on the cards come before others, and from memory: such
+      // as a beginner's cards have, not the polite verbs of a late sentence.
+      final known = sentences.where((s) => s.task == ScribbleTask.word && s.level <= 2 && answerLength(s) >= 3).take(6).map((s) => s.answer).toList();
       final own = first(met(track, '', known)).take(4);
       final mine = own.where((x) => known.contains(x.$1.answer));
       expect(mine.length, greaterThanOrEqualTo(2), reason: '$known: ${[for (final x in own) x.$1.answer]}');
