@@ -43,6 +43,9 @@ abstract final class HangulConfig {
   /// What a line across the other counts as, in distance.
   static const turn = 0.09;
 
+  /// A letter smaller than this to one side, of the size it should have, is none.
+  static const flat = 0.35;
+
   /// How near strokes of two letters lie on one another.
   static const near = 0.05;
 
@@ -123,7 +126,7 @@ abstract final class HangulReader {
       return;
     }
     _Fit after(_Fit other, List<String> l) => _best([for (final m in _modelsOf(l)) _Fit.from(other, m)]);
-    var own = _whole(page, letters);
+    var own = _best([_whole(page, letters), _whole(page, letters, turns: false)]);
     final others = <(String, List<String>, _Fit)>[];
     for (final r in rivalsOf(asked)) {
       final l = hangulLetters(r)!;
@@ -131,7 +134,9 @@ abstract final class HangulReader {
       yield null;
     }
     others.sort((a, b) => a.$3.cost.compareTo(b.$3.cost));
-    final near = others.take(HangulConfig.again).toList();
+    final near = [
+      for (final (r, l, f) in others.take(HangulConfig.again)) (r, l, _best([f, _whole(page, l, turns: false)])),
+    ];
     // Each may show a better place for the letters they share.
     for (final (_, _, f) in near) {
       if (f.model.last == own.model.last) own = _best([own, after(f, letters)]);
@@ -153,7 +158,7 @@ abstract final class HangulReader {
     ].every(const {'ㅈㅊ', 'ㅊㅈ'}.contains));
   }
 
-  static _Fit _whole(_Ink page, List<String> l) => _best([for (final m in _modelsOf(l)) _Fit(page, m)]);
+  static _Fit _whole(_Ink page, List<String> l, {bool turns = true}) => _best([for (final m in _modelsOf(l)) _Fit(page, m, turns: turns)]);
 
   static _Fit _best(List<_Fit> l) => l.reduce((a, b) => b.cost < a.cost ? b : a);
 
@@ -186,16 +191,17 @@ abstract final class HangulReader {
       final (box, lines) = _middle[middle]!;
       final l = last != '';
       // A last letter takes the lower part.
-      final lies = 'ㅗㅛㅜㅠㅡ'.contains(middle), down = !l ? 1.0 : 'ㅜㅠㅝㅞ'.contains(middle) ? .71 : lies ? .55 : .6, wide = l && !lies ? .95 : 1.0;
+      final lies = _lying.contains(middle), deep = 'ㅝㅞ'.contains(middle);
+      final down = !l ? 1.0 : deep ? .82 : 'ㅜㅠ'.contains(middle) ? .71 : lies ? .55 : .6, wide = l && !lies ? .95 : 1.0;
       P2 up(P2 p) => P2(p.x * wide, p.y * down);
       return [
-        for (final f in _shapesOf(first, beside: _upright.contains(middle)))
+        for (final f in _shapesOf(first, beside: !lies))
           for (final e in l ? _shapesOf(last) : const [<List<P2>>[]])
             _Model(
               [for (final s in _into(f, box)) [for (final p in s) up(p)]],
               [for (final s in _parse(lines)) [for (final p in s) up(p)]],
               _second[middle] ?? 9,
-              l ? _into(e, lies ? const (.22, .69, .8, 1) : const (.26, .67, .97, 1)) : const [],
+              l ? _into(e, lies ? const (.22, .69, .8, 1) : (.3, deep ? .81 : .67, .97, 1)) : const [],
             ),
       ];
     }();
@@ -205,7 +211,7 @@ abstract final class HangulReader {
   /// its own.
   static const _second = {'ㅘ': 2, 'ㅙ': 2, 'ㅚ': 2, 'ㅝ': 2, 'ㅞ': 2, 'ㅟ': 2, 'ㅢ': 1};
 
-  static const _upright = 'ㅏㅐㅑㅒㅓㅔㅕㅖㅣ';
+  static const _lying = 'ㅗㅛㅜㅠㅡ';
 
   /// Where the first letter stands beside each middle one, and the strokes of
   /// that, in a syllable without a last letter.
@@ -398,15 +404,15 @@ class _Fit {
       far = Float64List(model.dots.length),
       away = Float64List(ink.dots.length);
 
-  /// From its bounds on those of the ink.
-  factory _Fit(_Ink ink, _Model model) {
+  /// From its bounds on those of the ink; then it [turns] and leans as a whole.
+  factory _Fit(_Ink ink, _Model model, {bool turns = true}) {
     final f = _Fit._(ink, model), a = ink.bounds, b = model.bounds;
     final both = math.max(a.width, a.height) / math.max(b.width, b.height);
     double side(double to, double from) => from < .15 ? both : (to / from).clamp(both * .6, both * 1.67);
     final kx = side(a.width, b.width), ky = side(a.height, b.height);
     f.places = List.filled(_Model.parts, (kx, 0, a.centerX - kx * b.centerX, 0, ky, a.centerY - ky * b.centerY));
     f._lay();
-    for (final r in const [.35, .25, .18]) {
+    for (final r in turns ? const [.35, .25, .18] : const <double>[]) {
       f
         .._pair(r, 2)
         .._whole();
@@ -432,6 +438,17 @@ class _Fit {
 
   /// The length of line left over on both sides.
   late final double cost;
+
+  /// One for each letter pressed flat: it lies on a line that is not it.
+  double _crushed() {
+    final a = ink.bounds, b = model.bounds, size = math.max(a.width, a.height) / math.max(b.width, b.height);
+    var n = 0.0;
+    for (final k in model.dots.group.toSet()) {
+      final (a, b, _, d, e, _) = places[k];
+      if (math.min(a * a + d * d, b * b + e * e) < HangulConfig.flat * HangulConfig.flat * size * size) n++;
+    }
+    return n;
+  }
 
   /// How many points lie along a stroke of another letter: no ink is written
   /// twice.
@@ -477,7 +494,7 @@ class _Fit {
       s += v;
     }
     s += _twice() * HangulConfig.reach * HangulConfig.reach;
-    cost = s / (HangulConfig.reach * HangulConfig.reach) * HangulConfig.step;
+    cost = s / (HangulConfig.reach * HangulConfig.reach) * HangulConfig.step + _crushed();
   }
 
   void _lay() {
