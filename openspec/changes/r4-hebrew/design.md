@@ -22,3 +22,18 @@ The reader knows block letters only. A word refused there is asked again in the 
 
 ## D5 Vowel points
 In a word they stay free: with and without them, the better reading counts. By itself a letter is read without its points, which `otherPoints` (`r4-hangul` D5) judges.
+
+## D6 Other scripts
+The same measure for every script (`tool/reading/one_letter_test.dart`, 100 words each, traced from the font, one letter changed into a look-alike; passes on the card, in Scribbles, tidy):
+
+| | wrong, tidy | of |
+|---|---|---|
+| Cyrillic | 65%, 79% | 95 |
+| Telugu | 51%, 51% | 41 |
+| Devanagari | 48%, 48% | 25 |
+| Greek | 40%, 44% | 100 |
+| Japanese | 9%, 9% | 80 |
+| Chinese | 8%, 17% | 12 |
+| Arabic | 0%, 0% | 98 |
+
+Cyrillic and Greek share the first cause by their code: a word's outline overrules a letter that was refused. In Devanagari and Telugu the word has nothing but its outline. For printed Cyrillic the content lists no look-alikes at all. In Greek a part of the pairs are accents, which may be meant to pass. Not changed here.
