@@ -86,6 +86,16 @@ void main() {
     expect(falseTwinOf('а'), isNull, reason: 'it looks and sounds the same');
   });
 
+  test('a big letter that is wanted is announced, and no other', () {
+    expect(askOf(card(glyph: 'Sunday', word: true, meaning: 'domingo')), contains('with a big first letter'));
+    expect(askOf(card(glyph: 'Sunday', word: true, dictation: true, meaning: 'domingo')), contains('with a big first letter'));
+    expect(askOf(card(glyph: 'so can I', word: true, meaning: 'yo también')), contains('with a big I'));
+    expect(askOf(card(glyph: 'uncle', word: true, meaning: 'tío')), isNot(contains('big')));
+    expect(askOf(card(glyph: 'Sunday', word: true, meaning: 'domingo', level: Assistance.copy)), isNot(contains('big')), reason: 'it is in sight');
+    expect(askOf(card(glyph: 'a', name: 'a')), contains('small letter'));
+    expect(askOf(card()), isNot(contains('small')), reason: 'an alphabet of one case');
+  });
+
   test('a drawing gives nothing away', () {
     String? art(PromptCardView c) => wordArtFor(c);
     expect(art(card(glyph: 'кот', word: true, meaning: 'cat', key: 'cat')), isNotNull);

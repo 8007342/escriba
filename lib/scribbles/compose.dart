@@ -972,7 +972,8 @@ class _Composer {
 
     final fixed = [
       reading,
-      ?rail,
+      // The controls as they stand, higher than a narrow line.
+      if (rail != null) Turned(rail.center, page.rail, 0),
       ...solid,
       for (final x in texts) x.place.grow(W * 0.012, x.place.size.height * ScribbleConfig.aroundText),
       for (final x in marks) x.place,

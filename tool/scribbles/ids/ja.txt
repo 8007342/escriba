@@ -422,3 +422,6 @@ ja.time_calendar.10
 ja.school_science.10
 ja.chemistry.9
 ja.physics.4
+ja.people_family.5
+ja.food.22
+ja.animals.1

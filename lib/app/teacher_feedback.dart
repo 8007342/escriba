@@ -41,7 +41,7 @@ class TeacherVerdict {
     var note = chooseNote(a, context);
     // A woah needs no notes. One that stopped too early is told what is
     // missing where that is known, else only that.
-    if (woah && note?.tone == NoteTone.yellow) note = null;
+    if (woah && note?.tone == NoteTone.yellow && note?.id != NoteId.letterCase) note = null;
     if (unfinished && !_missing.contains(note?.id)) note = null;
     if (untidy && note?.id == NoteId.different) note = null;
     return TeacherVerdict._(note, context, untidy: untidy, woah: woah, unfinished: unfinished);
@@ -91,6 +91,7 @@ class TeacherVerdict {
       modelGlyph: t == null ? null : glyph,
       modelTransform: t == null ? null : (t.sx, t.kx, t.sy, t.dx, t.dy),
       ownShape: a.ownShape,
+      spelling: a.legible && note?.id == NoteId.letterCase,
     );
     return view.hasMarks || view.hasModel ? view : null;
   }

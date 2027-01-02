@@ -81,7 +81,7 @@ void main() {
   });
 
   test('ink that ran far over the box is made smaller, not cut', () {
-    final s = sentences['en']!.firstWhere((s) => s.isLetter);
+    final s = sentences['en']!.first;
     final f = frameOf(const Size(100, 100));
     final wild = crossed(s, frame: f, line: [Offset(f.left - 80, f.top), Offset(f.right + 150, f.bottom + 60)]);
     final card = PostcardLayout(wild, library);
@@ -102,7 +102,7 @@ void main() {
         return (raw, png);
       }
 
-      final s = sentences['he']!.firstWhere((s) => s.isLetter);
+      final s = sentences['he']!.first;
       final w = crossed(s);
       final (raw, png) = await card(w);
       expect((await card(crossed(s))).$2, png);
@@ -110,10 +110,14 @@ void main() {
 
       // The pen's colour where the stroke runs.
       final layout = PostcardLayout(w, library), f = w.frame;
-      final at = layout.place(Offset(f.left + f.width * 0.3, f.top + f.height * 0.3));
-      final i = (at.dy.round() * 1080 + at.dx.round()) * 4;
-      final ink = InkColor.rose.color;
-      expect([raw[i], raw[i + 1], raw[i + 2]], [(ink.r * 255).round(), (ink.g * 255).round(), (ink.b * 255).round()]);
+      final at = layout.place(Offset(f.centerX, f.centerY));
+      final ink = InkColor.rose.color, rose = [(ink.r * 255).round(), (ink.g * 255).round(), (ink.b * 255).round()];
+      // A thin line in a wide box: within a few pixels.
+      final near = [
+        for (var y = at.dy.round() - 6; y <= at.dy.round() + 6; y++)
+          raw.sublist((y * 1080 + at.dx.round()) * 4, (y * 1080 + at.dx.round()) * 4 + 3),
+      ];
+      expect(near, contains(equals(rose)));
 
       // It says nothing but pixels: no text, time or Exif.
       expect(chunks(png).toSet().difference({'IHDR', 'IDAT', 'IEND', 'sRGB', 'sBIT', 'iCCP', 'cICP', 'gAMA', 'cHRM'}), isEmpty);

@@ -57,8 +57,9 @@ List<List<Offset>> _medians(RefGlyph ref) => [
   for (final st in ref.strokes) [for (final p in st.median) Offset(p.x, p.y)],
 ];
 
-/// A word: from a file of its own where letters join (Arabic, Devanagari),
-/// from its letters where they stand apart. One letter without strokes and
+/// A word: from a file of its own where letters join (Arabic, Devanagari; of
+/// several words each has one), from its letters where they stand apart. One
+/// letter without strokes and
 /// the word has no demo: half a word misleads. The demo is only shown: the
 /// word grader looks up by itself what it may judge.
 Future<void> _loadWordDemo(
@@ -70,9 +71,31 @@ Future<void> _loadWordDemo(
 ) async {
   bool thin(RefGlyph ref, String g) => ref.thinEvidence || g.split('').any(info.betaStrokes.contains);
   if (info.joinedWords) {
-    final ref = await s.refs(text, [...info.wordRefSets, ...info.refSets]);
-    if (ref == null || !isCurrent()) return;
-    show(StrokeDemoView(glyph: text, strokes: _medians(ref), beta: thin(ref, text), charStarts: ref.parts));
+    final words = text.split(' ')..removeWhere((w) => w.isEmpty);
+    final found = await Future.wait([for (final w in words) s.refs(w, [...info.wordRefSets, ...info.refSets])]);
+    if (words.isEmpty || found.contains(null) || !isCurrent()) return;
+    final refs = [for (final r in found) r!];
+    final beta = [for (final (i, w) in words.indexed) thin(refs[i], w)].contains(true);
+    if (words.length == 1) {
+      show(StrokeDemoView(glyph: text, strokes: _medians(refs.single), beta: beta, charStarts: refs.single.parts));
+      return;
+    }
+    final (:strokes, :starts) = composeWord(
+      text,
+      [for (final r in refs) _medians(r)],
+      font: info.demoFont ?? s.modelStyle(info.id).fontFamily,
+      direction: info.id == 'arab' ? TextDirection.rtl : TextDirection.ltr,
+      whole: true,
+    );
+    show(StrokeDemoView(
+      glyph: text,
+      strokes: strokes,
+      beta: beta,
+      charStarts: [
+        for (final (i, r) in refs.indexed)
+          for (final p in r.parts) starts[i] + p,
+      ],
+    ));
     return;
   }
   final chars = [

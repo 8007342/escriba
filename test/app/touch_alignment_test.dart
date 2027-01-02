@@ -246,9 +246,9 @@ void main() {
       expect(side(pc), closeTo(42 * 96 / 25.4, 0.5));
     });
 
-    testWidgets('the eye page offers the writing size', (tester) async {
+    testWidgets('the page of the hand offers the writing size', (tester) async {
       final pc = await card(tester, laptop);
-      await tester.tap(find.byKey(const Key('tab-practice-eye')));
+      await tester.tap(find.byKey(const Key('tab-practice-hand')));
       await tester.pumpAndSettle();
       final small = find.byKey(const Key('quick-writing-size-small'));
       expect(small, findsOneWidget);

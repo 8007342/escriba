@@ -40,7 +40,7 @@ void main() {
     required String id,
     ScribbleHints hints = ScribbleHints.low,
     int seed = 1,
-    ScribbleTask from = ScribbleTask.letter,
+    ScribbleTask from = ScribbleTask.word,
     bool left = false,
     Then then = Then.nothing,
   }) async {
@@ -141,7 +141,7 @@ void main() {
     // Any sentences: --dart-define=IDS=track:id,track:id, and HINTS=full,
     // FROM=words, THEN=spoken, SEED=3
     final hints = ScribbleHints.values.byName(const String.fromEnvironment('HINTS', defaultValue: 'off'));
-    final from = ScribbleTask.values.byName(const String.fromEnvironment('FROM', defaultValue: 'letter'));
+    final from = ScribbleTask.values.byName(const String.fromEnvironment('FROM', defaultValue: 'word'));
     final then = Then.values.byName(const String.fromEnvironment('THEN', defaultValue: 'nothing'));
     const seed = int.fromEnvironment('SEED', defaultValue: 1);
     for (final x in shots.split(',')) {

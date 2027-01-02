@@ -135,6 +135,8 @@ void main() {
     await tester.pump();
     expect(s.ttsMuted, isTrue);
 
+    await tester.tap(find.byKey(const Key('tab-practice-ideas')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('quick-scope-arab')));
     await tester.pump();
     expect(s.practiceFocus.scripts, {'arab'});

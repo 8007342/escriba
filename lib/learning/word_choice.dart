@@ -25,10 +25,17 @@ class _WordChoice {
       : _costs.putIfAbsent(
           w.stateKey,
           () =>
-              w.order -
+              w.order + _tooShort(w) -
               200000 * (w.familiarity >= 0.6 ? w.familiarity : 0) +
               100000 * config.wordOrderNudge * (stableCardId('${p.sessionId}|${w.stateKey}') % 1009) / 1009,
         );
+
+  /// For who writes the alphabet: words of about the length that suits the
+  /// language first, shorter ones with the longer.
+  double _tooShort(LearningItem w) {
+    final n = w.components.length, first = p._near.writes(w.script) ? p._near.of(w.script).firstLength : 2.0;
+    return n >= first ? 0 : 150000 * (first - n);
+  }
 
   List<LearningItem> ordered(String script) => _ordered.putIfAbsent(
       script, () => [...?p._words[script]]..sort((a, b) => cost(a).compareTo(cost(b))));
@@ -89,6 +96,11 @@ class _WordChoice {
     }
   }
 
+  bool _writtenOnce(String key) {
+    final of = p._letterByKey[key]?.madeOf ?? const <String>[];
+    return of.isNotEmpty ? of.every(_writtenOnce) : p._state(key)?.recent.any((r) => r.legible) ?? false;
+  }
+
   /// Short words with exactly one letter not known yet, begun or among the
   /// next ones, to write with the model in sight: for who can write hardly any
   /// word so far.
@@ -110,7 +122,17 @@ class _WordChoice {
         next.add(key);
       }
     }
-    if (known < 2) return;
+    if (known < 2) {
+      // The very first word: of letters begun, all of them in sight.
+      if (!p._near.on(script) || p._near.of(script).script == 0) return;
+      for (final w in ordered(script)) {
+        if (w.components.length > 3 || p._has(w.stateKey) || p._issuedKeys.contains(w.stateKey)) continue;
+        if (!w.components.every((k) => p._spells(k) || _writtenOnce(k))) continue;
+        yield _Cand(w, _Kind.word, p._wordStart(w).level == Assistance.trace ? Assistance.trace : Assistance.copy, CardPurpose.word);
+        return;
+      }
+      return;
+    }
     for (final reach in [begun, next]) {
       var n = 0;
       for (final w in ordered(script)) {
@@ -131,9 +153,10 @@ class _WordChoice {
   _Cand? holding(_Cand c) {
     final key = c.item.stateKey;
     if (!_adult || p.focus.mode != PracticeMode.mix || c.item.isWord || c.assistance != Assistance.recall ||
-        c.kind != _Kind.learning && c.kind != _Kind.extra || !p._knows(key) ||
+        c.kind != _Kind.learning && c.kind != _Kind.extra && !(c.kind == _Kind.review && p._near.writes(c.item.script)) ||
+        !p._knows(key) && !p._near.seen(key) ||
         p._askAlone.contains(key) || p._rechecks.containsKey(key) || p.isStubborn(key) ||
-        p._wordCards >= config.letterInWordShare * (p._issued.length + 1)) {
+        p._wordCards >= (p._near.writes(c.item.script) ? 1 : config.letterInWordShare + p._near.of(c.item.script).moreWords) * (p._issued.length + 1)) {
       return null;
     }
     _Cand? best;

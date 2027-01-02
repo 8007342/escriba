@@ -75,14 +75,19 @@ class HintFlow extends ChangeNotifier {
   void more() => _show(switch (_notes) {
     ScribbleHints.off => ScribbleHints.low,
     _ => ScribbleHints.full,
-  });
+  }, asked: true);
 
   /// The notes the learner chose to start with, while the page is still new.
   void startWith(ScribbleHints v) => _show(v);
 
-  void _show(ScribbleHints v) {
+  /// The notes last shown came by a tap.
+  bool get asked => _asked;
+  bool _asked = false;
+
+  void _show(ScribbleHints v, {bool asked = false}) {
     if (v != _notes) {
       _notes = v;
+      _asked = asked;
       notifyListeners();
     }
     _arm();
@@ -146,9 +151,10 @@ class HintFlow extends ChangeNotifier {
   /// What comes next if nobody touches the page, and after how long.
   (Duration, VoidCallback)? get _next {
     final p = prefs();
-    // The model is there: the learner asked for it, or it has come last.
+    // The model is there: the learner asked for it, or it has come last. Its
+    // strokes never come over writing by themselves.
     if (box.step == HintStep.fadeIn || box.step == HintStep.full) {
-      if (box.canTap && p.upTo(HintProgress.strokes)) return (_strokes, box.tap);
+      if (box.strokesByThemselves && box.canTap && p.upTo(HintProgress.strokes)) return (_strokes, box.tap);
     }
     if (_notes == ScribbleHints.off) {
       return p.upTo(HintProgress.glimpse) ? (_calm, () => _show(ScribbleHints.low)) : null;

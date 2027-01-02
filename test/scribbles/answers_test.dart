@@ -326,7 +326,7 @@ void main() {
         child: RulesScope(metrics: const RuleMetrics(lineSpacing: 32), child: RuledPage(children: [ScribblesFromRow(c)])),
       ),
     );
-    expect(find.textContaining('one letter and up'), findsOneWidget);
+    expect(find.textContaining('one word and up'), findsOneWidget);
     for (final t in ScribbleTask.values) {
       final at = find.byKey(Key('quick-scribbles-from-${ScribblesFromRow.nameOf(t)}'));
       expect(tester.getSize(at).height, greaterThanOrEqualTo(44));

@@ -28,6 +28,12 @@ abstract final class WordConfig {
   static const cutFrom = 0.9, reach = 2.0;
   static const rivals = 8;
 
+  /// What a letter in the case that was not asked costs: at the start of a
+  /// word, big inside it, and a big I there. And by how much the other case
+  /// must be nearer to be named; and how near two small letters must be to
+  /// the ink of a big one to be meant (`r4-capitals`).
+  static const caseCost = 0.5, caseInside = 2.5, caseOfI = 5.0, caseSure = 4.0, caseTwice = 2.0;
+
   static const rightMargin = 2.5, rightMean = 6.5, rightWorst = 13.0;
   static const wrongMargin = 5.0, wrongMean = 9.0, wrongWorst = 17.0;
 

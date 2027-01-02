@@ -16,7 +16,7 @@ class Glossed {
 }
 
 /// What a scribble asks for, the easiest first.
-enum ScribbleTask { letter, word, words, sentence }
+enum ScribbleTask { word, words, sentence }
 
 /// One sentence with a gap (the record of `plan/scribbles-content.md`).
 class ScribbleSentence {
@@ -40,7 +40,11 @@ class ScribbleSentence {
     this.related,
     this.tags = const [],
     this.avoid = const {},
-  });
+    this.gap = 'a',
+    int? sentence,
+    this.translit,
+    this.titleTranslit,
+  }) : sentence = sentence ?? number;
 
   factory ScribbleSentence.fromRow(String lang, List<String> glosses, List<Object?> r) {
     Map<String, String> meanings(List<Object?> l, int from) => {
@@ -67,6 +71,41 @@ class ScribbleSentence {
       related: glossed(r[14]),
       tags: _strings(r[15]),
       avoid: _strings(r[16]).toSet(),
+      translit: r.length > 18 ? r[18] as String? : null,
+      titleTranslit: r.length > 19 ? r[19] as String? : null,
+    );
+  }
+
+  /// The same sentence asking for another of its words, from a row of its gaps:
+  /// number, letter, word, how often the same letters stand before it, item,
+  /// level, avoid. Null when the word does not stand there.
+  ScribbleSentence? _asking(List<Object?> r) {
+    final word = r[2]! as String, whole = full;
+    final at = _nth(whole, word, r[3]! as int);
+    if (at < 0) return null;
+    final hidden = _strings(r[6]).toSet();
+    return ScribbleSentence(
+      lang: lang,
+      number: r[0]! as int,
+      id: '$id${r[1]}',
+      text: whole.replaceRange(at, at + word.length, '{}'),
+      answer: word,
+      item: r[4] as String?,
+      kind: kind,
+      topics: topics,
+      level: r[5]! as int,
+      mood: mood,
+      title: title,
+      reading: reading,
+      gloss: gloss,
+      words: words,
+      related: related,
+      tags: [for (final t in tags) if (!hidden.contains(t)) t],
+      avoid: hidden,
+      gap: r[1]! as String,
+      sentence: number,
+      translit: translit,
+      titleTranslit: titleTranslit,
     );
   }
 
@@ -86,7 +125,7 @@ class ScribbleSentence {
 
   /// Set when it is made from another (`steps.dart`).
   final ScribbleTask? asks;
-  ScribbleTask get task => asks ?? (isLetter ? ScribbleTask.letter : ScribbleTask.word);
+  ScribbleTask get task => asks ?? ScribbleTask.word;
 
   /// All of the text is written; what it means is its [title].
   bool get isWhole => asks == ScribbleTask.sentence;
@@ -115,17 +154,200 @@ class ScribbleSentence {
   /// Tags and topic words of drawings that would give the answer away.
   final Set<String> avoid;
 
+  /// Which of the words of the sentence is asked for: `a` the first one, whose
+  /// id and number are those of the sentence, then `b`, `c`...
+  final String gap;
+
+  /// The number of the sentence, the same for all its gaps. Its help goes by it.
+  final int sentence;
+
+  /// In Latin letters, a word for each between two spaces of [full] and of
+  /// [title]; `_` is a space within one. Null where [reading] is that already.
+  final String? translit, titleTranslit;
+
   /// The sentence with the answer written in, to read aloud.
   String get full => text.replaceFirst('{}', answer);
 }
 
-/// Reads `assets/scribbles/<lang>.json`.
+/// Where [text] stands in [s] after [skip] others, or -1.
+int _nth(String s, String text, int skip) {
+  var at = s.indexOf(text);
+  for (; skip > 0 && at >= 0; skip--) {
+    at = s.indexOf(text, at + text.length);
+  }
+  return at;
+}
+
+/// How a word of a sentence or a title reads in Latin letters, and where it
+/// stands there: from [start] to [end], without the marks around it.
+typedef WordReading = ({int start, int end, String text, bool inTitle});
+
+/// What is written together: Japanese has no space after its signs.
+final _part = RegExp(r'[^\s。、「」『』]+');
+final _word = RegExp(r'[\p{L}\p{M}\p{N}](?:.*[\p{L}\p{M}\p{N}])?', unicode: true, dotAll: true);
+final _latin = RegExp(r'[\p{L}\p{M}\p{N}ʿʾʼ](?:.*[\p{L}\p{M}\p{N}ʿʾʼ])?', unicode: true, dotAll: true);
+
+/// The transliteration of [s] word by word, in its order, for a line above
+/// each: of the title first, then of the text. Empty for Latin letters, and
+/// where the words do not pair up. Without the word that is asked for, and what
+/// is written joined to it, unless [answered].
+List<WordReading> transliterationOf(ScribbleSentence s, {bool answered = false}) {
+  final from = s.text.indexOf('{}'), to = from + s.answer.length;
+  List<WordReading> pairs(String? where, String? reading, bool title) {
+    if (where == null || reading == null) return const [];
+    final words = [for (final m in _part.allMatches(where)) if (_word.hasMatch(m[0]!)) m];
+    final read = [for (final m in _part.allMatches(reading)) if (_word.hasMatch(m[0]!)) m[0]!];
+    if (words.length != read.length) return const [];
+    return [
+      for (final (i, w) in words.indexed)
+        if (_word.firstMatch(w[0]!) case final m?)
+          if (title || answered || w.start + m.end <= from || w.start + m.start >= to)
+            (start: w.start + m.start, end: w.start + m.end, text: (_latin.stringMatch(read[i]) ?? read[i]).replaceAll('_', ' '), inTitle: title),
+    ];
+  }
+
+  final own = s.translit ?? (const {'ar', 'he', 'ko'}.contains(s.lang) ? s.reading : null);
+  return [...pairs(s.title, s.titleTranslit, true), ...pairs(s.full, own, false)];
+}
+
+/// Reads `assets/scribbles/<lang>.json`: each sentence once for each word that
+/// may be asked for.
 List<ScribbleSentence> parseSentences(String source) {
   final j = jsonDecode(source) as Map<String, Object?>;
   final lang = j['lang']! as String, glosses = _strings(j['glosses']);
-  return [
-    for (final r in j['sentences']! as List) ScribbleSentence.fromRow(lang, glosses, r as List<Object?>),
+  final all = [
+    for (final r in (j['sentences']! as List).cast<List<Object?>>()) (ScribbleSentence.fromRow(lang, glosses, r), r.length > 17 ? r[17] as List? : null),
   ];
+  return [
+    for (final (s, _) in all) s,
+    for (final (s, gaps) in all)
+      for (final g in gaps ?? const []) ?s._asking(g as List<Object?>),
+  ];
+}
+
+/// A word of a sentence, or of its title, and what it means.
+class KeyWord {
+  const KeyWord(this.text, this.start, this.meaning, {this.inTitle = false, this.isAnswer = false, this.onlyAfter = false});
+
+  /// As it is written there.
+  final String text;
+
+  /// Where it starts in [ScribbleSentence.full] (or in the title).
+  final int start;
+  int get end => start + text.length;
+
+  /// In the language of the help.
+  final String meaning;
+  final bool inTitle;
+
+  /// It is what is asked for; with a missing letter, the word around it.
+  final bool isAnswer;
+
+  /// It tells the answer: to be shown once that has been accepted.
+  final bool onlyAfter;
+}
+
+/// What a note is about: words that sound or look alike; a joke without them;
+/// something false told as a joke; a word misspelt on purpose; words that do
+/// not mean what they say; a word used as nobody else would.
+enum NoteSort { pun, joke, untrue, misspelt, idiom, usage }
+
+/// A word a [HelpNote] is about, as it is spelled.
+typedef NoteWord = ({String text, String? reading, String meaning});
+
+/// Why a sentence is funny, or what it does not say.
+class HelpNote {
+  const HelpNote(this.sort, this.why, [this.words = const []]);
+
+  final NoteSort sort;
+  final String why;
+  final List<NoteWord> words;
+}
+
+/// Help with one sentence, in one language the learner understands
+/// (`tool/scribbles/help.lua`).
+class ScribbleHelp {
+  const ScribbleHelp({this.keys = const [], this.translation, this.note});
+
+  /// The words that matter; none lies over another.
+  final List<KeyWord> keys;
+
+  /// All of the text, close and natural (null: a translation would mislead).
+  /// It holds the answer: only after it.
+  final String? translation;
+
+  /// It may hold the answer too: only after it.
+  final HelpNote? note;
+
+  /// The key words that may be seen while the gap of [s] is open. [s] may have
+  /// a wider gap than the sentence they were written for (`steps.dart`).
+  List<KeyWord> before(ScribbleSentence s) {
+    final from = s.text.indexOf('{}'), to = from + s.answer.length;
+    return [for (final k in keys) if (!k.onlyAfter && (k.inTitle || k.end <= from || k.start >= to)) k];
+  }
+}
+
+/// The languages help is written in.
+const List<String> helpLanguages = ['en', 'es', 'fr'];
+
+/// The language of the help with sentences in [lang] for who understands
+/// [understood]: the first that is not [lang] itself, else English. Where that
+/// is [lang] too there are notes only, in plain words.
+String helpLanguage(String lang, List<String> understood) => understood
+    .map((l) => l.split('-').first)
+    .firstWhere((l) => l != lang && helpLanguages.contains(l), orElse: () => 'en');
+
+/// Reads `assets/scribbles/<lang>.<in>.json`: the help with each of
+/// [sentences], by their number: every gap of a sentence has the same help, but
+/// for what its own word would tell. A key word that no longer stands in its
+/// sentence is left out.
+Map<int, ScribbleHelp> parseHelp(String source, Iterable<ScribbleSentence> sentences) {
+  final j = jsonDecode(source) as Map<String, Object?>;
+  final language = j['in']! as String, gaps = <int, List<ScribbleSentence>>{};
+  for (final s in sentences) {
+    (gaps[s.sentence] ??= []).add(s);
+  }
+  final out = <int, ScribbleHelp>{};
+  for (final r in (j['help']! as List).cast<List<Object?>>()) {
+    final written = r.length > 3 ? r[3] as List? : null;
+    final note = written == null ? null : _note(written);
+    final own = {for (final g in r.length > 4 ? r[4]! as List : const []) (g as List)[0]: g};
+    for (final s in gaps[r[0]] ?? const <ScribbleSentence>[]) {
+      out[s.number] = ScribbleHelp(
+        keys: _keyWords(s, (r[2]! as List).cast(), own[s.gap]),
+        translation: switch (r[1]) { 1 => s.gloss[language], final String better => better, _ => null },
+        note: note,
+      );
+    }
+  }
+  return out;
+}
+
+HelpNote _note(List<Object?> note) => HelpNote(NoteSort.values.byName(note[0] as String), note[1] as String, [
+              for (final w in note[2] as List)
+                (text: (w as List)[0] as String, meaning: w[1] as String, reading: w.length > 2 ? w[2] as String : null),
+            ]);
+
+/// The [rows] as [s] shows them. They are written for the first gap; for
+/// another one [gap] says what differs: its letter, what its word means (the
+/// place of a row, or a text), and the places of the rows that tell it.
+List<KeyWord> _keyWords(ScribbleSentence s, List<List<Object?>> rows, List<Object?>? gap) {
+  if (s.gap == 'a') return [for (final r in rows) ?_keyWord(s, r, null, null)];
+  final tell = (gap?[2] as List? ?? const []).toSet();
+  return [
+    for (final (i, r) in rows.indexed) ?_keyWord(s, r, tell.contains(i), gap?[1] == i),
+    if (gap?[1] case final String m) KeyWord(s.answer, s.text.indexOf('{}'), m, isAnswer: true, onlyAfter: true),
+  ];
+}
+
+/// The row: text, meaning, 1 only after + 2 the answer + 4 in the title, and
+/// how often the same letters stand before it.
+KeyWord? _keyWord(ScribbleSentence s, List<Object?> r, bool? after, bool? answer) {
+  final text = r[0]! as String, flags = r.length > 2 ? r[2]! as int : 0;
+  final title = flags & 4 != 0, where = title ? s.title ?? '' : s.full;
+  final at = _nth(where, text, r.length > 3 ? r[3]! as int : 0);
+  if (at < 0) return null;
+  return KeyWord(text, at, r[1]! as String, inTitle: title, isAnswer: answer ?? flags & 2 != 0, onlyAfter: after ?? flags & 1 != 0);
 }
 
 /// One drawing of the library, without its lines (`ScribbleLibrary.paths`).
