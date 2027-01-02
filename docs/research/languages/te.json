@@ -296,7 +296,7 @@
       "group": "breathy letters",
       "confusables": [],
       "note": "only in Sanskrit words",
-      "examples": [ { "text": "ఋషి", "translit": "ṛṣi", "meanings": { "en": "sage", "es": "sabio", "fr": "sage" } } ] },
+      "examples": [ { "text": "ఋషి", "translit": "ṛṣi", "meanings": { "en": "sage (wise man)", "es": "sabio", "fr": "sage (homme sage)" } } ] },
     { "glyph": "్", "kind": "sign", "forms": { "display": "క్" }, "name": "పొల్లు", "sound": "no vowel", "translit": "",
       "like": { "en": "removes the a: the consonant alone", "es": "quita la a: consonante sola", "fr": "supprime le a : consonne seule" },
       "group": "doubled consonants",
@@ -535,7 +535,7 @@
     { "text": "ఓడ", "translit": "ōḍa", "meanings": { "en": "ship", "es": "barco", "fr": "navire" } },
     { "text": "ఛాయ", "translit": "chāya", "meanings": { "en": "shade, shadow", "es": "sombra", "fr": "ombre" } },
     { "text": "ఔషధం", "translit": "auṣadhaṁ", "meanings": { "en": "medicine, remedy", "es": "medicamento", "fr": "médicament" } },
-    { "text": "ఋషి", "translit": "ṛṣi", "meanings": { "en": "sage", "es": "sabio", "fr": "sage" } },
+    { "text": "ఋషి", "translit": "ṛṣi", "meanings": { "en": "sage (wise man)", "es": "sabio", "fr": "sage (homme sage)" } },
     { "text": "సంతోషం", "translit": "saṁtōṣaṁ", "meanings": { "en": "happiness", "es": "felicidad", "fr": "bonheur" } },
     { "text": "అవును", "translit": "avunu", "meanings": { "en": "yes", "es": "sí", "fr": "oui" } },
     { "text": "కాదు", "translit": "kādu", "meanings": { "en": "no, is not", "es": "no", "fr": "non" } }

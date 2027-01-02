@@ -433,7 +433,7 @@
           "meanings": {
             "en": "chariot",
             "es": "carro (de guerra)",
-            "fr": "char"
+            "fr": "char (antique)"
           },
           "position": "initial",
           "text": "रथ",
@@ -1183,9 +1183,9 @@
       "examples": [
         {
           "meanings": {
-            "en": "sage",
+            "en": "sage (wise man)",
             "es": "sabio",
-            "fr": "sage"
+            "fr": "sage (homme sage)"
           },
           "position": "initial",
           "text": "ऋषि",
@@ -2179,7 +2179,7 @@
           "meanings": {
             "en": "chariot",
             "es": "carro (de guerra)",
-            "fr": "char"
+            "fr": "char (antique)"
           },
           "position": "final",
           "text": "रथ",
@@ -4715,7 +4715,7 @@
       "examples": [
         {
           "meanings": {
-            "en": "light",
+            "en": "light (that shines)",
             "es": "luz",
             "fr": "lumière"
           },

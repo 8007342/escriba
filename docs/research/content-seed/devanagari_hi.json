@@ -303,8 +303,8 @@
         "hi": "ऋषि",
         "romanized": "rishi",
         "meaning": {
-          "en": "sage",
-          "fr": "sage",
+          "en": "sage (wise man)",
+          "fr": "sage (homme sage)",
           "es": "sabio"
         }
       }
@@ -1250,7 +1250,7 @@
         "romanized": "rath",
         "meaning": {
           "en": "chariot",
-          "fr": "char",
+          "fr": "char (antique)",
           "es": "carro (de guerra)"
         }
       }
@@ -1889,7 +1889,7 @@
         "hi": "प्रकाश",
         "romanized": "prakaash",
         "meaning": {
-          "en": "light",
+          "en": "light (that shines)",
           "fr": "lumière",
           "es": "luz"
         }

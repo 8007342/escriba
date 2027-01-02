@@ -1156,8 +1156,8 @@
         "position": "start",
         "meaning": {
           "en": "rule",
-          "fr": "règle",
-          "es": "regla"
+          "fr": "règle (à suivre)",
+          "es": "regla (norma)"
         }
       },
       "confusable_with": [],
@@ -2085,7 +2085,7 @@
         "meaning": {
           "en": "cube",
           "fr": "cube",
-          "es": "cubo"
+          "es": "cubo (forma)"
         }
       },
       "confusable_with": []

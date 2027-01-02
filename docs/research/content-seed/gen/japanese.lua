@@ -74,7 +74,7 @@ end
 local function ex(k, kj, ro, en, fr, es, pos, v) return { k, kj, ro, en, fr, es, pos or 'start', v } end
 local HEX = {
   ['あ'] = ex('あめ','雨','ame','rain','pluie','lluvia'), ['い'] = ex('いぬ','犬','inu','dog','chien','perro'),
-  ['う'] = ex('うみ','海','umi','sea','mer','mar'), ['え'] = ex('えき','駅','eki','station','gare','estación'),
+  ['う'] = ex('うみ','海','umi','sea','mer','mar'), ['え'] = ex('えき','駅','eki','station','gare','estación (de tren)'),
   ['お'] = ex('おちゃ','お茶','ocha','(green) tea','thé','té'), ['か'] = ex('かさ','傘','kasa','umbrella','parapluie','paraguas'),
   ['き'] = ex('き','木','ki','tree','arbre','árbol'), ['く'] = ex('くち','口','kuchi','mouth','bouche','boca'),
   ['け'] = ex('けむり','煙','kemuri','smoke','fumée','humo'), ['こ'] = ex('こども','子供','kodomo','child','enfant','niño'),
@@ -147,7 +147,7 @@ local KEX = {
   ['モ'] = ex('メモ',nil,'memo','memo, note','note','nota','contains'), ['ヤ'] = ex('タイヤ',nil,'taiya','tyre','pneu','neumático','contains'),
   ['ユ'] = ex('ユニフォーム',nil,'yunifōmu','uniform','uniforme','uniforme'), ['ヨ'] = ex('ヨーグルト',nil,'yōguruto','yogurt','yaourt','yogur'),
   ['ラ'] = ex('ラジオ',nil,'rajio','radio','radio','radio'), ['リ'] = ex('リボン',nil,'ribon','ribbon','ruban','cinta'),
-  ['ル'] = ex('ルール',nil,'rūru','rule','règle','regla'), ['レ'] = ex('レモン',nil,'remon','lemon','citron','limón'),
+  ['ル'] = ex('ルール',nil,'rūru','rule','règle (à suivre)','regla (norma)'), ['レ'] = ex('レモン',nil,'remon','lemon','citron','limón'),
   ['ロ'] = ex('ロボット',nil,'robotto','robot','robot','robot'), ['ワ'] = ex('ワイン',nil,'wain','wine','vin','vino'),
   ['ン'] = ex('パン',nil,'pan','bread','pain','pan','contains'),
   ['ガ'] = ex('ガム',nil,'gamu','chewing gum','chewing-gum','chicle'), ['ギ'] = ex('ギター',nil,'gitā','guitar','guitare','guitarra'),
@@ -162,7 +162,7 @@ local KEX = {
   ['パ'] = ex('パン',nil,'pan','bread','pain','pan'), ['ピ'] = ex('ピアノ',nil,'piano','piano','piano','piano'),
   ['プ'] = ex('プール',nil,'pūru','swimming pool','piscine','piscina'), ['ペ'] = ex('ペン',nil,'pen','pen','stylo','bolígrafo'),
   ['ポ'] = ex('ポスト',nil,'posuto','postbox','boîte aux lettres','buzón'),
-  ['キャ'] = ex('キャベツ',nil,'kyabetsu','cabbage','chou','col'), ['キュ'] = ex('キューブ',nil,'kyūbu','cube','cube','cubo'),
+  ['キャ'] = ex('キャベツ',nil,'kyabetsu','cabbage','chou','col'), ['キュ'] = ex('キューブ',nil,'kyūbu','cube','cube','cubo (forma)'),
   ['シャ'] = ex('シャツ',nil,'shatsu','shirt','chemise','camisa'), ['シュ'] = ex('シューズ',nil,'shūzu','shoes','chaussures','zapatos'),
   ['ショ'] = ex('ショー',nil,'shō','show','spectacle','espectáculo'), ['チャ'] = ex('チャンス',nil,'chansu','chance, opportunity','occasion','oportunidad'),
   ['チュ'] = ex('チューブ',nil,'chūbu','tube','tube','tubo'), ['チョ'] = ex('チョコ',nil,'choko','chocolate','chocolat','chocolate'),
