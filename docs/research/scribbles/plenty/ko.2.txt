@@ -314,8 +314,8 @@ R 나쁜 소식은 아니네요. | That is not bad news. | No es mala noticia. |
 K 섬 | island | isla | île
 
 @gardening,food,animals diary 2 funny strawberry,garden
-딸기를 <열=ten=diez=dix> 개 심었다. 새가 여섯 개, [달팽이=snail=caracol=escargot]가 세 개, 나는 {한=one=una=une} 개 먹었다.
-G I grew ten strawberries. The birds ate six, the snail three and I ate one. | Planté diez fresas. Los pájaros se comieron seis, el caracol tres y yo una. | J'ai planté dix fraises. Les oiseaux en ont mangé six, l'escargot trois et moi une.
+딸기가 <열=ten=diez=dix> 개 열렸다. 새가 여섯 개, [달팽이=snail=caracol=escargot]가 세 개, 나는 {한=one=una=une} 개 먹었다.
+G Ten strawberries grew. The birds ate six, the snail three and I ate one. | Salieron diez fresas. Los pájaros se comieron seis, el caracol tres y yo una. | Dix fraises ont poussé. Les oiseaux en ont mangé six, l'escargot trois et moi une.
 R 정말 달았다. | It was really sweet. | Estaba dulcísima. | Elle était vraiment sucrée.
 K 딸기 | strawberry | fresa | fraise
 

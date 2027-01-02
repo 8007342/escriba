@@ -292,7 +292,7 @@ G Wash white clothes and red socks separately! Five pink shirts are enough now. 
 R 찬물이 더 안전하다. | Cold water is safer. | El agua fría es más segura. | L'eau froide est plus sûre.
 
 @chemistry,nature,weather riddle 2 calm ice,cloud
-뜨거우면 {하늘=sky=cielo=ciel}로 날아가고, 추우면 [돌=stone=piedra=pierre]처럼 <단단해져요=gets hard=se pone duro=devient dur>. 이름은 세 개, 사실은 하나. 물이에요!
+뜨거우면 {하늘=sky=cielo=ciel}로 날아가고, 차가우면 [돌=stone=piedra=pierre]처럼 <단단해져요=gets hard=se pone duro=devient dur>. 이름은 세 개, 사실은 하나. 물이에요!
 G When hot it flies up into the sky, when cold it gets hard as a stone. Three names, in truth one. It is water! | Con calor vuela al cielo; con frío se pone duro como una piedra. Tres nombres, en realidad uno. ¡Es el agua! | Chaude, elle s'envole au ciel ; froide, elle devient dure comme la pierre. Trois noms, en vérité une seule. C'est l'eau !
 R 얼음, 물, 수증기. | Ice, water, steam. | Hielo, agua, vapor. | Glace, eau, vapeur.
 

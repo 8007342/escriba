@@ -464,7 +464,7 @@
 [462,1,[["휘파람을","whistling"],["손","hands",3]],null,[["b","door",[]]]],
 [463,1,[["첫눈","first snow"],["멈춘다","stops"],["뜨개질","knitting",3]],null,[["b",0,[0]]]],
 [464,1,[["더","more"],["배","boat, ship",3]],null,[["b",0,[0]]]],
-[465,1,[["달팽이가","snail"],["열","ten"],["딸기를","strawberry"],["한","one",3]],null,[["b","snail",[0]]]],
+[465,1,[["달팽이가","snail"],["열","ten"],["딸기가","strawberry"],["한","one",3]],null,[["b","snail",[0]]]],
 [466,1,[["자요","sleeps"],["땅속에서","underground"],["씨앗","seed",3]],null,[["b","water",[]]]],
 [467,1,[["심은","planted"],["그루","tree (counter)"],["감","persimmon",3,1]],null,[["b",0,[0]]]],
 [468,1,[["달","months"],["없다","there is none"],["화분","potted plant",3]],null,[["b",0,[0]]]],
@@ -558,7 +558,7 @@
 [556,1,[["앉았어요","sat down"],["좋아요","likes it"],["컴퓨터","computer",3]],null,[["b",0,[0]]]],
 [557,1,[["왼쪽으로","left"],["휴","phew"],["아빠는","Dad"],["오른쪽","right",3]],null,[["b","left",[0]]]],
 [558,1,[["해","do"],["심부름도","errands"],["로봇","robot",3]],null,[["b",0,[0]]]],
-[559,1,[["글자판","keypad"],["모음을","vowels"],["휴대폰","mobile phone",3]],null,[["b",0,[0]]]],
+[559,1,[["자판","keys"],["모음을","vowels"],["휴대폰","mobile phone",3]],null,[["b",0,[0]]]],
 [560,1,[["먼","distant"],["없으면","if there is none"],["화면을","screen"],["시간","hour",3]],null,[["b",0,[0]]]],
 [561,1,[["칭찬은","praise"],["농담은","jokes"],["카페","café",3]],null,[["b","praise",[0]]]],
 [562,1,[["조용해진다","goes quiet"],["먼저","first"],["전화","phone",3]]],
@@ -597,5 +597,5 @@
 [595,1,[["풍선이","balloon"],["마음만","the thought, heart"],["고슴도치","hedgehog",3]],null,[["b","balloon",[0]]]],
 [596,1,[["바늘에서","needle"],["구멍이","hole"],["목도리는","scarf"],["냄비","pot",3]],null,[["b","needle",[0]]]],
 [597,1,[["주인은","the owner"],["잘해요","does well"],["내일의","tomorrow"],["국수","noodles",3]],null,[["b","the owner",[0]]]],
-[598,1,[["자고","sleeping"],["저녁","evening"],["담요","blanket",3]],null,[["b","tea",[]]]],
-[599,1,[["빨리","fast"],["여덟","eight"],["장갑을","gloves"],["문어","octopus",3]],null,[["b",0,[0]]]]]}
+[598,1,[["빨리","fast"],["여덟","eight"],["장갑을","gloves"],["문어","octopus",3]],null,[["b",0,[0]]]],
+[599,1,[["자고","sleeping"],["저녁","evening"],["담요","blanket",3]],null,[["b","tea",[]]]]]}

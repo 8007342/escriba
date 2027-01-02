@@ -464,7 +464,7 @@
 [462,1,[["휘파람을","silbido"],["손","manos",3]],null,[["b","puerta",[]]]],
 [463,1,[["첫눈","primera nieve"],["멈춘다","se detiene"],["뜨개질","punto, tejer",3]],null,[["b",0,[0]]]],
 [464,1,[["더","más"],["배","barco",3]],null,[["b",0,[0]]]],
-[465,1,[["달팽이가","caracol"],["열","diez"],["딸기를","fresa"],["한","una",3]],null,[["b","caracol",[0]]]],
+[465,1,[["달팽이가","caracol"],["열","diez"],["딸기가","fresa"],["한","una",3]],null,[["b","caracol",[0]]]],
 [466,1,[["자요","duerme"],["땅속에서","bajo tierra"],["씨앗","semilla",3]],null,[["b","agua",[]]]],
 [467,1,[["심은","plantado"],["그루","árbol (contador)"],["감","caqui",3,1]],null,[["b",0,[0]]]],
 [468,1,[["달","meses"],["없다","no hay"],["화분","planta en maceta",3]],null,[["b",0,[0]]]],
@@ -558,7 +558,7 @@
 [556,1,[["앉았어요","se sentó"],["좋아요","le gusta"],["컴퓨터","computadora",3]],null,[["b",0,[0]]]],
 [557,1,[["왼쪽으로","a la izquierda"],["휴","uf"],["아빠는","papá"],["오른쪽","a la derecha",3]],null,[["b","a la izquierda",[0]]]],
 [558,1,[["해","haga"],["심부름도","recados"],["로봇","robot",3]],null,[["b",0,[0]]]],
-[559,1,[["글자판","teclado"],["모음을","vocales"],["휴대폰","teléfono móvil",3]],null,[["b",0,[0]]]],
+[559,1,[["자판","teclas"],["모음을","vocales"],["휴대폰","teléfono móvil",3]],null,[["b",0,[0]]]],
 [560,1,[["먼","lejano"],["없으면","si no hay"],["화면을","pantalla"],["시간","hora",3]],null,[["b",0,[0]]]],
 [561,1,[["칭찬은","elogios"],["농담은","chistes"],["카페","café",3]],null,[["b","elogios",[0]]]],
 [562,1,[["조용해진다","se calla"],["먼저","primero"],["전화","teléfono",3]]],
@@ -597,5 +597,5 @@
 [595,1,[["풍선이","globo"],["마음만","la intención, el corazón"],["고슴도치","erizo",3]],null,[["b","globo",[0]]]],
 [596,1,[["바늘에서","aguja"],["구멍이","agujero"],["목도리는","bufanda"],["냄비","olla",3]],null,[["b","aguja",[0]]]],
 [597,1,[["주인은","el dueño"],["잘해요","hace bien"],["내일의","mañana"],["국수","fideos",3]],null,[["b","el dueño",[0]]]],
-[598,1,[["자고","durmiendo"],["저녁","tarde-noche"],["담요","manta",3]],null,[["b","té",[]]]],
-[599,1,[["빨리","rápido"],["여덟","ocho"],["장갑을","guantes"],["문어","pulpo",3]],null,[["b",0,[0]]]]]}
+[598,1,[["빨리","rápido"],["여덟","ocho"],["장갑을","guantes"],["문어","pulpo",3]],null,[["b",0,[0]]]],
+[599,1,[["자고","durmiendo"],["저녁","tarde-noche"],["담요","manta",3]],null,[["b","té",[]]]]]}

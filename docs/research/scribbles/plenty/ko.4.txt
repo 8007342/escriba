@@ -152,7 +152,7 @@ G "I wish a robot did my homework." "Me too." Then came the answer, "I do not li
 R 그러고는 충전하러 갔다. | Then it went off to charge. | Se fue a cargar. | Il est parti se recharger.
 
 @technology,countries,music fact 3 calm phone,letter
-한글은 {휴대폰=mobile phone=teléfono móvil=téléphone portable} [글자판=keypad=teclado=clavier] 몇 개로 모두 쓸 수 있다. <모음=vowels=vocales=voyelles>을 점 하나와 두 선으로 만들기 때문이다.
+한글은 {휴대폰=mobile phone=teléfono móvil=téléphone portable} [자판=keys=teclas=touches] 몇 개로 모두 쓸 수 있다. <모음=vowels=vocales=voyelles>을 점 하나와 두 선으로 만들기 때문이다.
 G On a phone you can write all of Hangul with a few keys, because vowels are made of one dot and two lines. | En el teléfono se puede escribir todo el hangul con unas pocas teclas, porque las vocales se forman con un punto y dos rayas. | Sur un téléphone, on écrit tout le hangeul avec quelques touches, car les voyelles se font avec un point et deux traits.
 R 하늘, 땅, 사람이라는 뜻이다. | They stand for sky, earth, person. | Significan cielo, tierra y persona. | Ils signifient ciel, terre et homme.
 C National Hangeul Museum, "Cheonjiin keyboard"
@@ -344,7 +344,7 @@ G "What do you eat Italian noodles with?" "With a fork." Grandpa took out chopst
 R 일등은 할아버지였다. | Grandpa came first. | Ganó el abuelo. | C'est papi qui a gagné.
 
 @countries,sports,weather fact 2 excited snow,mountain
-{평창=Pyeongchang=Pyeongchang=Pyeongchang}은 눈이 많이 와요. 이천십팔 년에 여기에서 [겨울=winter=invierno=hiver] 올림픽이 열렸어요. <호랑이=tiger=tigre=tigre>가 마스코트였어요.
+{평창=Pyeongchang=Pyeongchang=Pyeongchang}에는 눈이 많이 와요. 이천십팔 년에 여기에서 [겨울=winter=invierno=hiver] 올림픽이 열렸어요. <호랑이=tiger=tigre=tigre>가 마스코트였어요.
 G It snows a lot in Pyeongchang. The Winter Olympics were held here in 2018. The mascot was a tiger. | En Pyeongchang nieva mucho. Aquí se celebraron los Juegos de invierno en 2018. La mascota era un tigre. | Il neige beaucoup à Pyeongchang. Les Jeux d'hiver y ont eu lieu en 2018. La mascotte était un tigre.
 R 이름은 수호랑이에요. | Its name is Soohorang. | Se llama Soohorang. | Elle s'appelle Soohorang.
 K 눈 | snow | nieve | neige
