@@ -5,6 +5,7 @@ import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:escriba/grading/grading.dart';
+import 'package:escriba/ink/ink_controller.dart';
 import 'package:escriba/ink/model.dart';
 import 'package:escriba/ink/scribble_erase.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -13,8 +14,7 @@ import '../grading/real_ink.dart';
 import '../grading/variant_harness.dart';
 import '../grading/word_harness.dart';
 import '../helpers.dart' show loadScriptFonts, loadUiFonts;
-
-typedef Line = List<(double, double)>;
+import 'scratch_hands.dart';
 
 /// [p] written at [speed] letter heights a second, a sample every 8 ms.
 InkStroke strokeOf(Line p, double unit, {double speed = 6}) {
@@ -36,11 +36,22 @@ InkStroke strokeOf(Line p, double unit, {double speed = 6}) {
 }
 
 /// Real or simulated strokes. Their times are made up, so speed never counts
-/// against a scribble here.
-List<InkStroke> inkOf(List<GradingStroke> strokes) => [
-  for (final s in strokes)
-    InkStroke(InkPointerKind.pen, samples: [for (final (i, p) in s.points.indexed) InkSample(x: p.x, y: p.y, tMicros: i * 8000)]),
-];
+/// against a scribble here; each follows the one before quickly, so that they
+/// could be one scratch in several strokes.
+List<InkStroke> inkOf(List<GradingStroke> strokes) => quickly([
+  for (final s in strokes) [for (final p in s.points) (p.x, p.y)],
+]);
+
+List<InkStroke> quickly(List<List<(double, double)>> strokes) {
+  var t = 0;
+  return [
+    for (final s in strokes)
+      () {
+        t += 150000;
+        return InkStroke(InkPointerKind.pen, samples: [for (final (x, y) in s) InkSample(x: x, y: y, tMicros: t += 8000)]);
+      }(),
+  ];
+}
 
 InkStroke joined(List<InkStroke> s) => InkStroke(InkPointerKind.pen, samples: [for (final k in s) ...k.samples]);
 
@@ -78,24 +89,26 @@ void main() {
   const real = ScribbleErase();
 
   /// Strokes judged as they are written; written once more over old ink, with
-  /// the pen lifted or going back over its line to the next stroke; and all
-  /// strokes in one line, over old ink, which nobody writes like that.
-  final asWritten = Rate(), over = Rate(), connected = Rate(), inOne = Rate();
+  /// the pen lifted or going back over its line to the next stroke, and so
+  /// that one stroke follows the other over it; and all strokes in one line,
+  /// over old ink, which nobody writes like that.
+  final asWritten = Rate(), over = Rate(), following = Rate(), connected = Rate(), inOne = Rate();
   void judge(String name, List<InkStroke> ink, List<InkStroke> old, double unit, {bool lifts = true}) {
     for (final (k, s) in ink.indexed) {
       if (k > 0) asWritten.add(careful.rubbedOut(s, ink.sublist(0, k), unit).isNotEmpty, name);
       (lifts ? over : connected).add(careful.rubbedOut(s, old, unit).isNotEmpty, name);
+      if (k > 0) following.add(careful.judge(s, [...old, ...ink.sublist(0, k)], unit)?.parts.isNotEmpty ?? false, name);
     }
     inOne.add(careful.rubbedOut(joined(ink), old, unit).isNotEmpty, name);
   }
 
   void report(String what) {
     // ignore: avoid_print
-    print('$what\n  as written: $asWritten\n  over older ink: $over\n  connected, over older ink: $connected\n  in one line over older ink: $inOne');
+    print('$what\n  as written: $asWritten\n  over older ink: $over\n  taken together with the strokes before: $following\n  connected, over older ink: $connected\n  in one line over older ink: $inOne');
   }
 
   setUp(() {
-    for (final r in [asWritten, over, connected, inOne]) {
+    for (final r in [asWritten, over, following, connected, inOne]) {
       r
         ..tried = r.fired = 0
         ..names.clear();
@@ -112,17 +125,15 @@ void main() {
     }
     final hebrew = jsonDecode(File('test/grading/data/hebrew_ios_ink.json').readAsStringSync()) as Map<String, dynamic>;
     for (final MapEntry(:key, :value) in hebrew.entries) {
-      final ink = [
-        for (final s in value as List)
-          InkStroke(InkPointerKind.pen, samples: [
-            for (final (i, p) in (s as List).indexed) InkSample(x: (p as List)[0] as double, y: p[1] as double, tMicros: i * 8000),
-          ]),
-      ];
+      final ink = quickly([
+        for (final s in value as List) [for (final p in s as List) ((p as List)[0] as double, p[1] as double)],
+      ]);
       final ys = [for (final s in ink) for (final p in s.samples) p.y];
       judge(key, ink, ink, (ys.reduce(math.max) - ys.reduce(math.min)) / 0.6);
     }
     report('real letters');
-    expect(asWritten.share, lessThan(0.0005));
+    expect(asWritten.fired, 0);
+    expect(following.fired, 0);
     expect(over.share, lessThan(0.001));
     expect(inOne.share, lessThan(0.005));
   });
@@ -141,7 +152,8 @@ void main() {
     }
     report('letters of all scripts');
     expect(over.tried, greaterThan(3000));
-    expect(asWritten.share, lessThan(0.0005));
+    expect(asWritten.fired, 0);
+    expect(following.fired, 0);
     expect(over.share, lessThan(0.001));
   });
 
@@ -164,9 +176,10 @@ void main() {
     });
     report('words of all scripts');
     expect(over.tried, greaterThan(3000));
-    expect(asWritten.share, lessThan(0.0005));
-    expect(over.share, lessThan(0.001));
-    expect(connected.share, lessThan(0.015));
+    expect(asWritten.fired, 0);
+    expect(following.fired, 0);
+    expect(over.share, lessThan(0.0005));
+    expect(connected.share, lessThan(0.0096));
   });
 
   test('letters made of zigzags, over older ink', () {
@@ -231,7 +244,7 @@ void main() {
     expect(real.rubbedOut(z, [beside], u), isEmpty, reason: 'over empty paper it is ink');
     expect(real.rubbedOut(z, const [], u), isEmpty);
     // Slowly drawn, it is a drawing.
-    final slow = strokeOf(zigzag(math.Random(1), legs: 8, length: 60, width: 60, angle: 1.4), u, speed: 1);
+    final slow = strokeOf(zigzag(math.Random(1), legs: 8, length: 60, width: 60, angle: 1.4), u, speed: 0.5);
     expect(real.rubbedOut(slow, [cross], u), isEmpty);
   });
 
@@ -248,29 +261,111 @@ void main() {
     expect(seen.share, greaterThan(0.85));
   });
 
-  test('scribbles of many hands are seen', () {
-    final r = math.Random(9);
-    const u = 100.0;
-    final seen = <int, Rate>{};
-    for (var i = 0; i < 6000; i++) {
-      final legs = 6 + r.nextInt(9);
-      final length = (0.35 + r.nextDouble() * 0.9) * u;
-      final width = (0.2 + r.nextDouble() * 0.6) * u * math.max(1, length / u);
-      final z = strokeOf(
-        zigzag(r, legs: legs, length: length, width: math.min(width, length), angle: r.nextDouble() * 3.2, noise: 0.15),
-        u,
-        speed: 5 + r.nextDouble() * 15,
-      );
-      // An "o" under it.
-      final o = strokeOf([for (var a = 0; a <= 24; a++) (math.cos(a / 24 * 6.29) * 22, math.sin(a / 24 * 6.29) * 26)], u);
-      (seen[legs] ??= Rate()).add(real.rubbedOut(z, [o], u).isNotEmpty, '');
+  /// The strokes of [s], one after the other, through the controller that the
+  /// pages use.
+  InkController write(Scene s, double u) {
+    final ink = InkController()..frame = LessonFrame(left: 0, top: 0, width: 2 * u, height: 2 * u, baselineY: u, unit: u);
+    void put(InkStroke k, int from) {
+      ink.beginStroke(k.kind, k.samples.first.copyWith(tMicros: from + k.downT));
+      for (final p in k.samples.skip(1)) {
+        ink.addSample(p.copyWith(tMicros: from + p.tMicros));
+      }
+      ink.endStroke();
     }
-    for (final k in seen.keys.toList()..sort()) {
+
+    for (final (i, k) in s.ink.indexed) {
+      put(k, i * 1000000);
+    }
+    for (final k in s.scratch) {
+      put(k, 60000000);
+    }
+    return ink;
+  }
+
+  test('many ways of rubbing out are seen, at the first go', () {
+    // Before r4-ink, of a hundred: usual 99, slow 18, small 27, few turns 0,
+    // round 0, over a dot 10, along a word 78, across a word 20, pen lifted 0,
+    // flat pen 99, coarse samples 99.
+    const least = {'few turns': 0.75, 'over a dot': 0.94};
+    for (final MapEntry(key: name, value: hand) in hands.entries) {
+      final r = math.Random(name.length), seen = Rate();
+      for (var i = 0; i < 1000; i++) {
+        seen.add(write(hand(r, 100), 100).canRestore, '');
+      }
       // ignore: avoid_print
-      print('$k legs: ${seen[k]}');
+      print('$name: $seen');
+      expect(seen.share, greaterThan(least[name] ?? 0.96), reason: name);
     }
-    for (final legs in seen.keys.where((k) => k >= 9)) {
-      expect(seen[legs]!.share, greaterThan(0.9), reason: '$legs legs');
+  });
+
+  test('letters that look like rubbing out are written, over older ink too', () {
+    final r = math.Random(4), names = lookAlikes.keys.toList();
+    const u = 100.0;
+    var all = 0, wrong = 0;
+    for (final name in names) {
+      final rate = Rate();
+      for (var i = 0; i < 1000; i++) {
+        final s = handwritten(lookAlikes[name]!, u, r);
+        final beside = [
+          handwritten(lookAlikes[names[r.nextInt(names.length)]]!, u, r, at: 0.1),
+          for (final l in targets.values.elementAt(r.nextInt(targets.length))) penned([for (final (x, y) in l) (x + .3, y - .25)], u, r, speed: 3),
+        ];
+        rate
+          ..add(careful.rubbedOut(s, [handwritten(lookAlikes[name]!, u, r)], u).isNotEmpty, 'itself')
+          ..add(careful.rubbedOut(s, beside, u).isNotEmpty, 'another');
+      }
+      if (rate.fired > 0) {
+        // ignore: avoid_print
+        print('$name: $rate');
+      }
+      if (name == 'lll') continue;
+      all += rate.tried;
+      wrong += rate.fired;
     }
+    // ignore: avoid_print
+    print('look-alikes but lll: $wrong of $all');
+    // As before r4-ink: m now and then, and lll in one line over older ink.
+    expect(wrong / all, lessThan(0.002));
+  });
+
+  test('a dot is ink: of one sample or two, in a series, filled in, after a scratch', () {
+    const u = 100.0;
+    final r = math.Random(8);
+    InkStroke dot(double x, double y, int at, int n) =>
+        InkStroke(InkPointerKind.pen, samples: [for (var i = 0; i < n; i++) InkSample(x: x + i, y: y + i, tMicros: at + i * 8000)]);
+    for (var n = 1; n <= 7; n++) {
+      final bowl = penned(targets['bowl']!.single, u, r, speed: 3);
+      final before = [bowl];
+      for (var k = 0; k < 3; k++) {
+        final d = dot(-10.0 + 10 * k, 4, before.last.upT + 90000, n);
+        expect(real.judge(d, before, u), isNull);
+        expect(real.judge(d, before, u, gone: [bowl]), isNull, reason: 'right after rubbing out');
+        before.add(d);
+      }
+    }
+    // Made bigger.
+    final filled = Rate();
+    for (var i = 0; i < 1000; i++) {
+      final size = 0.04 + r.nextDouble() * 0.08;
+      filled.add(careful.judge(penned(scratch(r, legs: 5 + r.nextInt(6), length: size, width: size, angle: r.nextDouble() * 3), u, r, speed: 1.5), [dot(0, 0, 0, 2)], u) != null, '');
+    }
+    // ignore: avoid_print
+    print('a dot filled in: $filled');
+    expect(filled.share, lessThan(0.005));
+  });
+
+  test('in several strokes: one tap brings the writing back, without the scratch', () {
+    const u = 100.0;
+    final r = math.Random(2);
+    var parts = 0;
+    for (var i = 0; i < 200; i++) {
+      final s = hands['pen lifted']!(r, u), ink = write(s, u);
+      if (!ink.canRestore) continue;
+      parts++;
+      expect(ink.restore(), isTrue);
+      expect(ink.inkStrokes, hasLength(s.ink.length));
+      expect([for (final k in ink.inkStrokes) k.samples.first.x], [for (final k in s.ink) k.samples.first.x]);
+    }
+    expect(parts, greaterThan(190));
   });
 }

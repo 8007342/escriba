@@ -20,6 +20,8 @@ use std::collections::BTreeMap;
 
 struct Fit { strokes: Vec<(String, Vec<P>)>, mask: Mask, adv: f64, sources: Vec<String>, problems: Vec<String> }
 
+/// A letter between joiners is drawn as inside a word.
+const JOINER: char = '\u{200d}';
 const NEVER_FORWARD: &str = "اأإآدذرزوؤىة";
 
 /// What carries a hamza, and its own form: the carrier is written first, the
@@ -93,7 +95,8 @@ fn fit(face: &Face, forms: &Value, fixes: &Value, text: &str) -> Fit {
     let mut bodies: Vec<(f64, Vec<usize>)> = mask.parts().into_iter().map(|p| (bounds(p.iter().map(|&i| mask.pos(i))).2, p)).collect();
     bodies.sort_by(|a, b| b.0.total_cmp(&a.0));
     // Letters and forms, piece by piece.
-    let chars: Vec<(usize, char)> = text.char_indices().collect();
+    let chars: Vec<(usize, char)> = text.char_indices().filter(|x| x.1 != JOINER).collect();
+    let (led, goes_on) = (text.starts_with(JOINER) as usize, text.ends_with(JOINER) as usize);
     let mut pieces: Vec<Vec<(usize, char)>> = vec![vec![]];
     for &(i, c) in &chars { pieces.last_mut().unwrap().push((i, c)); if NEVER_FORWARD.contains(c) { pieces.push(vec![]); } }
     pieces.retain(|p| !p.is_empty());
@@ -115,7 +118,7 @@ fn fit(face: &Face, forms: &Value, fixes: &Value, text: &str) -> Fit {
         let mut skip = false;
         for (n, &(i, c)) in piece.iter().enumerate() {
             if skip { skip = false; continue; }
-            let form = match (n, piece.len()) { (_, 1) => "isolated", (0, _) => "initial", (n, l) if n + 1 == l => "final", _ => "medial" };
+            let form = match (n + led, piece.len() + led + goes_on) { (_, 1) => "isolated", (0, _) => "initial", (n, l) if n + 1 == l => "final", _ => "medial" };
             // Lam and a following alif are written as one figure.
             let lam_alif = c == 'ل' && piece.get(n + 1).is_some_and(|x| x.1 == 'ا');
             if c == 'ل' && piece.get(n + 1).is_some_and(|x| "أإآ".contains(x.1)) { problems.push("لا with a hamza or madda: no order".into()); }
@@ -176,9 +179,21 @@ fn fit(face: &Face, forms: &Value, fixes: &Value, text: &str) -> Fit {
             want_dots.push(if dotless { 0 } else { f["strokes"].as_array().unwrap().iter().filter(|s| s["kind"] == "dot").count() });
         }
         let mut covered: Vec<P> = vec![];
-        for (kind, group) in [("body", runs), ("late", lates)] { for r in group { if r.len() < 2 { continue; }
-            let t = resample(&r, STEP);
+        let whole = lates.is_empty();
+        for (kind, group) in [("body", runs), ("late", lates)] { for (nth, mut r) in group.into_iter().enumerate() { if r.len() < 2 { continue; }
+            let mut t = resample(&r, STEP);
             let mut path = walk(&mask, &line, &t);
+            // A letter joined to nothing on its right still shows the joint:
+            // the pen comes in by the end the template does not reach.
+            if led > 0 && whole && nth == 0 && kind == "body" {
+                let far = |p: &P| path.iter().map(|q| dist(*p, *q)).fold(f64::MAX, f64::min);
+                let tip = line.iter().map(|&i| mask.pos(i)).max_by(|a, b| far(a).total_cmp(&far(b))).unwrap();
+                if far(&tip) > 0.04 * RES && tip.0 > r[0].0 - 0.1 * RES {
+                    r.insert(0, tip);
+                    t = resample(&r, STEP);
+                    path = walk(&mask, &line, &t);
+                }
+            }
             to_tip(&mask, &line, &mut path); path.reverse(); to_tip(&mask, &line, &mut path); path.reverse();
             if kind == "body" { let seen = covered.clone(); run_on(&mask, &line, &mut path, &seen); }
             let off = t.iter().map(|p| path.iter().map(|q| dist(*p, *q)).fold(f64::MAX, f64::min)).fold(0.0, f64::max) / RES;
@@ -191,7 +206,7 @@ fn fit(face: &Face, forms: &Value, fixes: &Value, text: &str) -> Fit {
         let gap = line.iter().map(|&i| covered.iter().map(|q| dist(mask.pos(i), *q)).fold(f64::MAX, f64::min)).fold(0.0, f64::max) / RES;
         // The roof of an initial ج begins in a hairline that runs down to the
         // line: the pen starts at its top.
-        let hairline = piece.len() > 1 && "جحخ".contains(piece[0].1);
+        let hairline = piece.len() + goes_on > 1 && "جحخ".contains(piece[0].1);
         if gap > if hairline { 0.12 } else { 0.09 } { problems.push(format!("ink {gap:.2} em from the path")); }
     }
     // Every loop has one path round it, clockwise: all sources agree on that
@@ -280,11 +295,24 @@ fn main() {
     // Every Arabic word the practice cards can ask for.
     let domains = read("assets/content/domains.json");
     let list = |v: &Value| v.as_array().cloned().unwrap_or_default();
+    // And every letter as it stands inside a word: a scribble asks for those.
+    texts.extend(letters.iter().filter(|l| l.chars().count() == 1 && *l != "ء").flat_map(|l| {
+        let (before, after) = (format!("{JOINER}{l}"), format!("{l}{JOINER}"));
+        if NEVER_FORWARD.contains(l.as_str()) { vec![before] } else { vec![format!("{before}{JOINER}"), before, after] }
+    }));
     let mut words: Vec<Value> = list(&domains["shortWords"]["ar"]).iter().map(|w| w["text"].clone()).collect();
     for d in list(&domains["domains"]) { words.extend(list(&d["words"]).iter().map(|w| w["spellings"]["ar"]["text"].clone())); }
     for i in list(&read("assets/content/arab.json")["items"]) { words.extend(list(&i["examples"]).iter().map(|e| e["text"].clone())); }
-    // And every word a scribble asks for.
-    for x in list(&read("assets/scribbles/ar.json")["sentences"]).iter().chain(list(&read("assets/scribbles/ar.json")).iter()) { if x[3].as_str().is_some_and(|t| t.chars().count() > 1) { words.push(x[3].clone()); } }
+    // And every word a scribble asks for, with those beside its gap: a word is
+    // also asked for together with them, and put together from these files.
+    for x in list(&read("assets/scribbles/ar.json")["sentences"]).iter().chain(list(&read("assets/scribbles/ar.json")).iter()) {         let (Some(text), Some(answer)) = (x[2].as_str(), x[3].as_str()) else { continue };
+        words.extend(answer.split(' ').filter(|t| t.chars().count() > 1).map(Value::from));
+        let Some((before, after)) = text.split_once("{}") else { continue };
+        let plain = |w: &&str| w.chars().count() > 1 && w.chars().all(|c| ('\u{621}'..='\u{652}').contains(&c));
+        let end = |c: char| " .,!?:;…»”」)،؟؛".contains(c);
+        words.extend(before.strip_suffix(' ').and_then(|b| b.rsplit(' ').next()).filter(plain).map(Value::from));
+        words.extend(after.strip_prefix(' ').and_then(|a| a.split(end).next()).filter(plain).map(Value::from));
+    }
     let mut words: Vec<String> = words.iter().filter_map(|w| w.as_str()).filter(|w| !w.contains(' ')).map(String::from).collect();
     words.sort(); words.dedup();
     texts.extend(words);

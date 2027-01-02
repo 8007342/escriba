@@ -21,6 +21,7 @@ import '../sync/shared_progress.dart';
 import '../sync/stamp.dart';
 import 'adapters.dart';
 import 'platform/pwa_install.dart';
+import 'launch_ink.dart';
 import 'script_info.dart';
 import 'section.dart' show PracticeLeaf;
 import 'sentence_words.dart';
@@ -475,6 +476,7 @@ class AppServices extends ChangeNotifier {
     if (deviceLanguage != null && !await repo.hasProfile()) {
       profile = profile.copyWith(knownLanguages: [firstUnderstood(deviceLanguage!)]);
     }
+    launchInk = await LaunchInk.next(repo, profile.settings[SettingKeys.pen]);
     states = {
       for (final e in (await repo.allItemStates()).entries)
         e.key: learning.ItemState.fromJson(Map<String, dynamic>.from(e.value)),
@@ -726,7 +728,10 @@ class AppServices extends ChangeNotifier {
   String get speechRate => (profile.settings[SettingKeys.speechRate] as String?) ?? 'normal';
 
   /// The learner's writing size (default `auto`: by input class).
-  PenSettings get pen => PenSettings.fromJson(profile.settings[SettingKeys.pen]);
+  PenSettings get pen => launchInk.on(PenSettings.fromJson(profile.settings[SettingKeys.pen]));
+
+  /// The ink of this launch, until the learner picks one.
+  LaunchInk launchInk = const LaunchInk();
 
   /// Whether the language of [scriptId] is still a beta.
   bool isBeta(String scriptId) => catalog.track(scriptId)?.language?.beta ?? false;

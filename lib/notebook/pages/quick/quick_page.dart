@@ -6,6 +6,7 @@ import 'voice_offer.dart';
 import '../../../app/rewards.dart' show RewardKeys;
 import '../../../app/section.dart';
 import '../../../app/view_models.dart';
+import '../../../axolotl/axolotl_sample.dart';
 import '../../../ink/ink_surface.dart' show GuideKind;
 import '../../../ink/writing_canvas.dart';
 import '../../../learning/hint_timing.dart';
@@ -15,6 +16,7 @@ import '../../../scribbles/scribble_controller.dart';
 import '../../paper_painter.dart';
 import '../common.dart';
 import '../ink_drop.dart';
+import 'example.dart';
 import 'quick_rows.dart';
 import 'scribbles_from.dart';
 
@@ -23,12 +25,12 @@ DrawnIcon iconOf(PracticeLeaf leaf) => switch (leaf) {
   PracticeLeaf.hand => DrawnIcon.hand,
   PracticeLeaf.voice => DrawnIcon.mouth,
   PracticeLeaf.eye => DrawnIcon.eye,
-  PracticeLeaf.ideas => DrawnIcon.bulb,
+  PracticeLeaf.ideas => DrawnIcon.book,
   _ => DrawnIcon.pen,
 };
 
-/// One of the settings pages behind the drawn tabs (`r2-tabs` D6): the pen,
-/// the hand, the voice, the eye, and what the scribbles are about. In
+/// One of the settings pages behind the drawn tabs (`r2-tabs` D6, grouped as
+/// in `r4-journeys` D3): ink, hand, voice, help, and what is practised. In
 /// landscape its second half is on the right page.
 class QuickPage extends StatefulWidget {
   const QuickPage({
@@ -69,7 +71,7 @@ class _QuickPageState extends State<QuickPage> {
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
-    listenable: Listenable.merge([vm, settings, vm.scribbles]),
+    listenable: Listenable.merge([vm, settings, vm.scribbles, vm.scribbles?.s.speech.voiceOffer]),
     builder: (context, _) => LayoutBuilder(
       builder: (context, c) {
         final m = RulesScope.of(context);
@@ -87,37 +89,63 @@ class _QuickPageState extends State<QuickPage> {
           PageSide.single => [...head, ...first, ...second],
         };
         final key = widget.side == PageSide.right ? null : Key('quick-${widget.leaf.name}');
-        // The rest of the page is paper to try the pen on, or the topics.
-        final fills = widget.side != PageSide.left && widget.leaf != PracticeLeaf.voice && widget.leaf != PracticeLeaf.eye;
-        if (!fills) return RuledPage(key: key, children: rows);
         final paper = c.maxWidth - m.marginX + 2 - m.lineSpacing * 0.85, bold = MediaQuery.boldTextOf(context);
-        final used = !single
-            ? 2 + second.length
-            : [...first, ...second].fold(2 + (tabbed ? touchRules(m) : 0), (a, row) => a + _rulesOf(row, m, paper, bold));
+        int count() => rows.fold<int>(0, (a, row) => a + _rulesOf(row, m, paper, bold));
+        // What a drawing shows needs no words where there is little room.
+        if (single && all - count() < 4) rows.removeWhere((r) => r is _Aside);
+        final used = count(), free = all - used;
+        final last = widget.side != PageSide.left;
         if (widget.leaf == PracticeLeaf.ideas) {
-          return RuledPage(key: key, children: [...rows, _Topics(vm.scribbles, rules: all - used, noted: tabbed)]);
+          return RuledPage(key: key, children: [...rows, if (last && (vm.scribbles?.offered ?? false)) _Topics(vm.scribbles, rules: free, noted: tabbed)]);
         }
-        final lines = (all - used - 1).clamp(3, 14);
-        final box = Rect.fromLTRB(
-          m.marginX - 2 + m.lineSpacing * 0.35,
-          (used + 0.6) * m.lineSpacing,
-          c.maxWidth - m.lineSpacing * 0.5,
-          (used + 0.6 + lines) * m.lineSpacing,
-        );
-        return RuledPage(
-          key: key,
-          clearings: [RuleClearing(box.inflate(6))],
-          children: [...rows, _tryIt(m, lines)],
-        );
+        if (widget.leaf == PracticeLeaf.pen) return last ? _paper(c, m, rows, used, free, key) : RuledPage(key: key, children: rows);
+        // The example where there is room beside what it shows.
+        final here = single || widget.side == (widget.leaf == PracticeLeaf.eye ? PageSide.left : PageSide.right);
+        if (!here || free < 3) return RuledPage(key: key, children: rows);
+        final int lines = math.min(free, math.max(4, (210 / m.lineSpacing).round())), more = free - lines;
+        final example = _example(m, lines);
+        if (widget.leaf == PracticeLeaf.hand && more >= 5) {
+          return _paper(c, m, [...rows, example], used + lines, more, key);
+        }
+        return RuledPage(key: key, children: [...rows, example]);
       },
     ),
   );
 
+  Widget _example(RuleMetrics m, int lines) => PageRow(
+    child: Padding(
+      padding: EdgeInsets.fromLTRB(4, m.lineSpacing * 0.35, 4, m.lineSpacing * 0.35),
+      child: SizedBox(
+        height: (lines - 0.7) * m.lineSpacing,
+        child: MenuExample(ExampleSpec.of(vm, widget.leaf)),
+      ),
+    ),
+  );
+
+  /// [rows], and below them paper to try the pen on.
+  Widget _paper(BoxConstraints c, RuleMetrics m, List<Widget> rows, int used, int free, Key? key) {
+    final lines = (free - 1).clamp(3, 14);
+    final box = Rect.fromLTRB(
+      m.marginX - 2 + m.lineSpacing * 0.35,
+      (used + 0.6) * m.lineSpacing,
+      c.maxWidth - m.lineSpacing * 0.5,
+      (used + 0.6 + lines) * m.lineSpacing,
+    );
+    return RuledPage(
+      key: key,
+      clearings: [RuleClearing(box.inflate(6))],
+      children: [...rows, _tryIt(m, lines)],
+    );
+  }
+
   static int _rulesOf(Widget row, RuleMetrics m, double paper, bool bold) => switch (row) {
     final SettingRow r => r.rulesOn(m, paper, bold: bold),
+    final BlankLine b => b.lines,
+    _Head() => 2,
+    _Tabs() || Row() => touchRules(m),
     InkLines() => InkLines.rulesFor(m, paper),
     InkDrops() => InkDrops.rulesFor(m),
-    Row() => touchRules(m),
+    final VoiceOffers v => v.rules,
     _ => 1,
   };
 
@@ -127,15 +155,21 @@ class _QuickPageState extends State<QuickPage> {
     final q = vm.quickSettings, pen = q.pen;
     switch (widget.leaf) {
       case PracticeLeaf.hand:
+        final c = vm.scribbles;
         return (
           [
-            TickRow(
-              id: 'quick-left-handed',
-              label: 'left handed',
-              value: pen.leftHanded,
-              onChanged: (v) => vm.setPen(pen.copyWith(leftHanded: v)),
+            _ticks([
+              ('quick-left-handed', 'left handed', pen.leftHanded, (v) => vm.setPen(pen.copyWith(leftHanded: v))),
+              ('quick-touch', tabbed ? 'finger' : 'finger writes', q.touchWriting, vm.setTouchWriting),
+            ]),
+            PickRow<WritingSize>(
+              label: 'box on cards:',
+              values: WritingSize.values,
+              selected: q.writingSize,
+              textOf: (v) => v.name,
+              keyPrefix: 'quick-writing-size',
+              onSelected: vm.setWritingSize,
             ),
-            TickRow(id: 'quick-touch', label: 'write with my finger', value: q.touchWriting, onChanged: vm.setTouchWriting),
             const Heading('When I stop writing', highlight: NotebookPalette.purple),
             TickRow(id: 'quick-auto-check', label: 'check it by itself', value: q.autoCheck, onChanged: vm.setAutoCheck),
             PickRow<CheckPaceOption>(
@@ -144,11 +178,36 @@ class _QuickPageState extends State<QuickPage> {
               selected: q.checkPace,
               textOf: (v) => v.name,
               keyPrefix: 'quick-pace',
+              pale: !q.autoCheck,
               onSelected: vm.setCheckPace,
             ),
-            TickRow(id: 'quick-auto-advance', label: 'go on when it is right', value: q.autoAdvance, onChanged: vm.setAutoAdvance),
           ],
-          const [],
+          [
+            if (!tabbed) const Heading('When it is right', highlight: NotebookPalette.lime),
+            PickRow<bool>(
+              label: 'next card:',
+              values: const [false, true],
+              selected: q.autoAdvance,
+              textOf: (v) => v ? 'by itself' : 'I turn',
+              idOf: (v) => v ? 'on' : 'off',
+              keyPrefix: 'quick-auto-advance',
+              onSelected: vm.setAutoAdvance,
+            ),
+            if (c != null)
+              PickRow<NextScribble>(
+                label: 'next Scribble:',
+                values: NextScribble.values,
+                selected: c.nextScribble,
+                textOf: (v) => switch (v) {
+                  NextScribble.off => 'I turn',
+                  NextScribble.slow => 'slowly',
+                  NextScribble.fast => 'quickly',
+                },
+                idOf: (v) => v.name,
+                keyPrefix: 'quick-next-scribble',
+                onSelected: (v) => c.nextScribble = v,
+              ),
+          ],
         );
       case PracticeLeaf.voice:
         return (
@@ -177,38 +236,19 @@ class _QuickPageState extends State<QuickPage> {
             ),
             if (vm.scribbles case final c?) VoiceOffers(c.s),
           ],
-          [
-            const Heading('I practise now', highlight: NotebookPalette.pink),
-            _Languages(vm),
-            if (vm.canGoAcross)
-              _Action(
-                key: const Key('quick-across'),
-                label: 'this word in another language',
-                onTap: () {
-                  vm.goAcross();
-                  widget.onLeaf?.call(PracticeLeaf.now);
-                },
-              ),
-          ],
+          const [],
         );
       case PracticeLeaf.eye:
-        final hints = HintPrefs.of(vm.setting);
+        final hints = HintPrefs.of(vm.setting), c = vm.scribbles;
         return (
           [
-            PickRow<WritingSize>(
-              label: 'size:',
-              values: WritingSize.values,
-              selected: q.writingSize,
-              textOf: (v) => v.name,
-              keyPrefix: 'quick-writing-size',
-              onSelected: vm.setWritingSize,
-            ),
             PickRow<HintSpeed>(
               label: 'hints come:',
               values: HintSpeed.values,
               selected: hints.speed,
               textOf: (v) => v.name,
               keyPrefix: 'quick-hint-speed',
+              pale: hints.progress == HintProgress.tap,
               onSelected: (v) => vm.setSetting(HintPrefs.speedKey, v.name),
             ),
             PickRow<HintProgress>(
@@ -224,10 +264,24 @@ class _QuickPageState extends State<QuickPage> {
               keyPrefix: 'quick-hint-progress',
               onSelected: (v) => vm.setSetting(HintPrefs.progressKey, v.name),
             ),
-            const _Aside('a tap on the eye always shows more'),
+            if (!tabbed) const _Aside('a tap on the eye always shows more'),
+            if (c != null)
+              PickRow<ScribbleHints>(
+                label: 'Scribbles open with:',
+                values: ScribbleHints.values,
+                selected: c.hints,
+                textOf: (v) => switch (v) {
+                  ScribbleHints.off => 'no',
+                  ScribbleHints.low => 'few',
+                  ScribbleHints.full => 'many notes',
+                },
+                idOf: (v) => v.name,
+                keyPrefix: 'quick-scribble-hints',
+                onSelected: (v) => c.hints = v,
+              ),
           ],
           [
-            const Heading('Corrections', highlight: NotebookPalette.blue),
+            if (!tabbed) const Heading('Notes on my writing', highlight: NotebookPalette.blue),
             TickRow(id: 'quick-calligraphy', label: 'notes on calligraphy', value: q.calligraphyFeedback, onChanged: vm.setCalligraphyFeedback),
             TickRow(
               id: 'setting-local-adapt',
@@ -241,33 +295,29 @@ class _QuickPageState extends State<QuickPage> {
               value: vm.setting(RewardKeys.shine) != false,
               onChanged: (v) => vm.setSetting(RewardKeys.shine, v),
             ),
-            const _Aside('none of these changes what counts as right'),
+            if (!tabbed) const _Aside('none of these changes what counts as right'),
           ],
         );
       case PracticeLeaf.ideas:
         final c = vm.scribbles;
-        if (c == null) return (const [], const []);
         return (
           [
-            PickRow<NextScribble>(
-              label: 'turn by itself:',
-              values: NextScribble.values,
-              selected: c.nextScribble,
-              textOf: (v) => v.name,
-              keyPrefix: 'quick-next-scribble',
-              onSelected: (v) => c.nextScribble = v,
-            ),
-            PickRow<ScribbleHints>(
-              label: 'hints start:',
-              values: ScribbleHints.values,
-              selected: c.hints,
-              textOf: (v) => v.name,
-              keyPrefix: 'quick-scribble-hints',
-              onSelected: (v) => c.hints = v,
-            ),
-            ScribblesFromRow(c, compact: widget.side == PageSide.single),
+            if (!tabbed) const Heading('Languages', highlight: NotebookPalette.pink),
+            _Languages(vm, tight: tabbed),
+            if (vm.focus.languages.length < 2) const _Aside('add more on the Languages page'),
+            if (vm.canGoAcross)
+              _Action(
+                key: const Key('quick-across'),
+                label: 'this word in another language',
+                tight: tabbed,
+                onTap: () {
+                  vm.goAcross();
+                  widget.onLeaf?.call(PracticeLeaf.now);
+                },
+              ),
+            if (c != null && c.offered) ScribblesFromRow(c, compact: widget.side == PageSide.single),
           ],
-          [if (!tabbed) const Heading('Scribbles about', highlight: NotebookPalette.lime)],
+          [if (!tabbed && c != null && c.offered) const Heading('Scribbles about', highlight: NotebookPalette.lime)],
         );
       default:
         return (
@@ -281,32 +331,36 @@ class _QuickPageState extends State<QuickPage> {
               onSelected: (v) => vm.setPen(pen.copyWith(tip: v)),
             ),
             PickRow<TipSize>(
-              label: 'size:',
+              label: 'width:',
               values: TipSize.values,
               selected: pen.size,
               textOf: (v) => v.label,
               keyPrefix: 'pen-size',
               onSelected: (v) => vm.setPen(pen.copyWith(size: v)),
             ),
-            Row(
-              children: [
-                for (final (id, label, on, change) in [
-                  ('pen-pressure', m.lineSpacing < 40 && tabbed ? 'pressure' : 'feels pressure', pen.pressure, (bool v) => pen.copyWith(pressure: v)),
-                  ('pen-tilt', m.lineSpacing < 40 && tabbed ? 'tilt' : 'feels tilt', pen.tilt, (bool v) => pen.copyWith(tilt: v)),
-                ])
-                  Expanded(
-                    flex: label.length + 5,
-                    child: TickRow(id: id, label: label, value: on, onChanged: (v) => vm.setPen(change(v))),
-                  ),
-              ],
-            ),
+            _ticks([
+              ('pen-pressure', tabbed ? 'pressure' : 'feels pressure', pen.pressure, (v) => vm.setPen(pen.copyWith(pressure: v))),
+              ('pen-tilt', tabbed ? 'tilt' : 'feels tilt', pen.tilt, (v) => vm.setPen(pen.copyWith(tilt: v))),
+            ]),
             InkLines(pen: pen, onSelected: (v) => vm.setPen(pen.copyWith(color: v))),
-            InkDrops(ink: pen.color, selected: pen.shimmer, onSelected: (v) => vm.setPen(pen.copyWith(shimmer: v))),
+            InkDrops(ink: pen.color, selected: pen.shimmer, lent: !pen.picked, onSelected: (v) => vm.setPen(pen.copyWith(shimmer: v))),
+            if (!pen.picked && !tabbed) const _Aside('another ink at each start, until I circle one'),
           ],
           const [],
         );
     }
   }
+
+  /// Two short ticks beside each other.
+  static Row _ticks(List<(String, String, bool, ValueChanged<bool>)> ticks) => Row(
+    children: [
+      for (final (id, label, on, change) in ticks)
+        Expanded(
+          flex: label.length + 5,
+          child: TickRow(id: id, label: label, value: on, onChanged: change),
+        ),
+    ],
+  );
 
   /// Paper to try the pen on, held as for the card that is open and as wide
   /// as there.
@@ -337,6 +391,23 @@ class _QuickPageState extends State<QuickPage> {
                   semanticsIdentifier: 'pen-try',
                 ),
               ),
+              // What this pen does, until the learner writes here.
+              if (widget.leaf == PracticeLeaf.pen)
+                Positioned(
+                  left: pen.leftHanded ? 4 : null,
+                  right: pen.leftHanded ? null : 4,
+                  top: lines * m.lineSpacing * 0.08,
+                  // With room for the tick beside its box.
+                  width: math.min(lines * m.lineSpacing * 0.84, 210) + 68,
+                  height: math.min(lines * m.lineSpacing * 0.84, 210),
+                  child: ListenableBuilder(
+                    listenable: _ink,
+                    builder: (context, child) => _ink.activeStroke == null && _ink.strokes.isEmpty ? child! : const SizedBox.shrink(),
+                    child: IgnorePointer(
+                      child: AxolotlSample(key: const Key('pen-sample'), autoplay: false, settings: AxolotlSettings(pen: pen)),
+                    ),
+                  ),
+                ),
               // Away from the hand that writes.
               Positioned(
                 left: pen.leftHanded ? null : 8,
@@ -450,12 +521,22 @@ class _Tabs extends StatelessWidget implements RuledRow {
                         foregroundPainter: t != open
                             ? null
                             : SketchPainter(
-                                build: (s) => Hand.of(t.name).loop(Rect.fromCenter(center: s.center(Offset.zero), width: 40, height: 34)),
+                                build: (s) => Hand.of(t.name).loop(Rect.fromCenter(center: s.center(Offset.zero), width: 42, height: 50)),
                                 color: NotebookPalette.ink,
                                 width: 1.8,
                                 repaintKey: t,
                               ),
-                        child: SizedBox(width: 44, height: 44, child: Center(child: DrawnIconView(iconOf(t), size: 32))),
+                        child: SizedBox(
+                          width: 46,
+                          height: 54,
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              DrawnIconView(iconOf(t), size: 27),
+                              Text(t.short, maxLines: 1, softWrap: false, style: HandStyles.title(m).copyWith(fontSize: 17, height: 0.95)),
+                            ],
+                          ),
+                        ),
                       ),
                     ),
                   ),
@@ -480,52 +561,75 @@ class _Aside extends StatelessWidget {
 }
 
 /// The languages in turn: all of them, or some.
-class _Languages extends StatelessWidget {
-  const _Languages(this.vm);
+class _Languages extends StatelessWidget implements SettingRow {
+  const _Languages(this.vm, {this.tight = false});
 
   final PracticeViewModel vm;
+
+  /// On a phone, where the topics need the room.
+  final bool tight;
+
+  int _rules(RuleMetrics m) => vm.focus.languages.length > (tight ? 4 : 8) ? 1 : touchRules(m);
+
+  /// The picks line by line, as they fit.
+  List<List<FocusLanguageView?>> _lines(RuleMetrics m, double width, bool bold) {
+    final body = FitLine.inked(HandStyles.body(m), bold: bold), out = <List<FocusLanguageView?>>[];
+    var room = 0.0;
+    for (final l in [null, ...vm.focus.languages]) {
+      final w = FitLine.widthOf(l?.name ?? 'all', body, TextDirection.ltr) + 2 * Pick.roomy + (l?.beta ?? false ? m.lineSpacing : 0) + 1;
+      if (out.isEmpty || w > room) {
+        out.add([]);
+        room = width;
+      }
+      out.last.add(l);
+      room -= w;
+    }
+    return out;
+  }
+
+  @override
+  int rulesOn(RuleMetrics m, double width, {required bool bold}) => _lines(m, width, bold).length * _rules(m);
 
   @override
   Widget build(BuildContext context) {
     final m = RulesScope.of(context);
-    final focus = vm.focus;
-    // With many of them the lines close up.
-    final rules = focus.languages.length > 8 ? 1 : touchRules(m);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Wrap(
-          children: [
-            Pick(
-              key: const Key('quick-scope-all'),
-              text: 'all',
-              semanticLabel: 'all languages',
-              selected: focus.allLanguages,
-              pad: Pick.roomy,
-              rules: rules,
-              onTap: vm.allLanguages,
+    final focus = vm.focus, rules = _rules(m), bold = MediaQuery.boldTextOf(context);
+    return LayoutBuilder(
+      builder: (context, c) => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          for (final line in _lines(m, c.maxWidth, bold))
+            Row(
+              children: [
+                for (final l in line)
+                  Flexible(
+                    child: Pick(
+                      key: Key('quick-scope-${l?.id ?? 'all'}'),
+                      text: l?.name ?? 'all',
+                      semanticLabel: l == null ? 'all languages' : null,
+                      selected: l == null ? focus.allLanguages : l.on && !focus.allLanguages,
+                      pad: Pick.roomy,
+                      rules: rules,
+                      after: l?.beta ?? false ? const BetaMark() : null,
+                      onTap: l == null ? vm.allLanguages : () => vm.toggleLanguage(l.id),
+                    ),
+                  ),
+              ],
             ),
-            for (final l in focus.languages)
-              Pick(
-                key: Key('quick-scope-${l.id}'),
-                text: l.name,
-                selected: l.on && !focus.allLanguages,
-                pad: Pick.roomy,
-                rules: rules,
-                after: l.beta ? const BetaMark() : null,
-                onTap: () => vm.toggleLanguage(l.id),
-              ),
-          ],
-        ),
-        if (focus.languages.length < 2) HandText('add more on the Languages page', maxLines: 1, style: HandStyles.small(m)),
-      ],
+        ],
+      ),
     );
   }
 }
 
 /// Something to do, written on the last rule of its row.
-class _Action extends StatelessWidget {
-  const _Action({super.key, required this.label, required this.onTap});
+class _Action extends StatelessWidget implements SettingRow {
+  const _Action({super.key, required this.label, required this.onTap, this.tight = false});
+
+  final bool tight;
+
+  @override
+  int rulesOn(RuleMetrics m, double width, {required bool bold}) => tight ? 1 : touchRules(m);
 
   final String label;
   final VoidCallback onTap;
@@ -543,7 +647,7 @@ class _Action extends StatelessWidget {
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
         child: Padding(
-          padding: EdgeInsets.only(bottom: (touchRules(m) - 1) * m.lineSpacing),
+          padding: EdgeInsets.only(bottom: (tight ? 0 : touchRules(m) - 1) * m.lineSpacing),
           child: OnRules(
             child: Align(
               alignment: Alignment.centerLeft,

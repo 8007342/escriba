@@ -117,7 +117,10 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   bool _hintRevealed = false;
 
   @override
-  final HintSequence hint = HintSequence();
+  final HintSequence hint = HintSequence(
+    // Time to look at the whole model before its strokes come (`r4-ink` D3).
+    config: const learning.HintTimingConfig(fullBase: 2.5, fullBaseNew: 2, fullMax: 8),
+  );
 
   late final Rewards _rewards = Rewards(s);
   RewardView? _reward;
@@ -356,6 +359,9 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
   StrokeDemoView? _demo;
   bool _cwcCovered = false;
   bool _busy = false;
+
+  /// Checks begun: only the newest may answer.
+  int _checks = 0;
   int _done = 0;
   late String _signature;
 
@@ -2043,7 +2049,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
     final frame = _target.frame ?? LessonFrame.fitted(_target.surfaceWidth, _target.surfaceHeight);
     final ink = readInk(_target.inkStrokes, frame);
     if (ink.isEmpty) return;
-    final reached = hint.reached;
+    final reached = hint.reached, n = ++_checks;
     unawaited(hint.finish());
     _busy = true;
     notifyListeners();
@@ -2089,8 +2095,9 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
       final byEye = a.byEye;
       // The hand it was written in, where its record is kept.
       final written = (c.hand == null) == (a.otherHand == null) ? null : c.hand ?? second?.id ?? ScriptInfo.of(c.script).secondHand?.id;
-      // Reopened (or moved on) while grading: drop this verdict.
-      if (!identical(c, _card) || _detector.phase != CheckPhase.committed && _detector.phase != CheckPhase.recorded) {
+      // Reopened, rubbed out and checked again, or moved on while grading:
+      // drop this verdict.
+      if (!identical(c, _card) || n != _checks || _detector.phase != CheckPhase.committed && _detector.phase != CheckPhase.recorded) {
         return;
       }
       final now = s.clock();
@@ -2314,7 +2321,7 @@ class PracticeController extends ChangeNotifier implements PracticeViewModel {
         notifyListeners();
       }
     } finally {
-      _busy = false;
+      if (n == _checks) _busy = false;
       notifyListeners();
     }
   }
