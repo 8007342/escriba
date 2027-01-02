@@ -20,6 +20,7 @@ class StrokeOrderDemo extends StatefulWidget {
     required this.box,
     this.perStroke = const Duration(milliseconds: 650),
     this.autoplay = true,
+    this.onPlayed,
   });
 
   final StrokeDemoView demo;
@@ -28,6 +29,9 @@ class StrokeOrderDemo extends StatefulWidget {
   final Rect box;
   final Duration perStroke;
   final bool autoplay;
+
+  /// Called when the last stroke is drawn, and at once with reduced motion.
+  final VoidCallback? onPlayed;
 
   @override
   State<StrokeOrderDemo> createState() => StrokeOrderDemoState();
@@ -77,7 +81,7 @@ class StrokeOrderDemoState extends State<StrokeOrderDemo> with SingleTickerProvi
   late final AnimationController _c = AnimationController(
     vsync: this,
     duration: demoDuration(widget.demo, widget.perStroke),
-  );
+  )..addStatusListener((s) => s.isCompleted ? widget.onPlayed?.call() : null);
 
   /// 0..1 over the whole demo.
   double get progress => _c.value;

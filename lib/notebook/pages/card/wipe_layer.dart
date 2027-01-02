@@ -165,7 +165,7 @@ class WipeLayerState extends State<WipeLayer> with SingleTickerProviderStateMixi
           stretch: _stretch,
           radius: (g.square ? c.wipeSquareRadius : c.wipeHalfHeight) * g.unit,
           edge: c.wipeEdge * g.unit,
-          child: StrokeOrderDemo(key: _demo, demo: widget.demo!, box: _box),
+          child: StrokeOrderDemo(key: _demo, demo: widget.demo!, box: _box, onPlayed: widget.hint.strokesPlayed),
         ),
       ),
     );

@@ -4,18 +4,19 @@ library;
 
 import 'package:flutter/painting.dart';
 
-/// The strokes of [text], each letter's moved to where [font] draws the
+/// The strokes of [text], each letter's (or with [whole] words each word's) moved to where [font] draws the
 /// letter in the word, in the em square centred on the word; with the index
 /// of each letter's first stroke.
 ///
-/// [letters]: the strokes of every character but the spaces, in order, each
-/// in the em square centred on its own letter. The page draws its models with
+/// [letters]: the strokes of every one of them but the spaces, in order, each
+/// in the em square centred on itself. The page draws its models with
 /// a [TextPainter] too, so kerning and widths are the same.
 ({List<List<Offset>> strokes, List<int> starts}) composeWord(
   String text,
   List<List<List<Offset>>> letters, {
   required String font,
   required TextDirection direction,
+  bool whole = false,
 }) {
   const em = 100.0;
   TextPainter lay(String t) =>
@@ -24,11 +25,11 @@ import 'package:flutter/painting.dart';
   final strokes = <List<Offset>>[];
   final starts = <int>[];
   var at = 0, n = 0;
-  for (final r in text.runes) {
-    final g = String.fromCharCode(r), end = at + g.length;
-    if (r != 0x20) {
+  for (final g in whole ? RegExp('[^ ]+| ').allMatches(text).map((m) => m[0]!) : text.runes.map(String.fromCharCode)) {
+    final end = at + g.length;
+    if (g != ' ') {
       final own = lay(g);
-      final box = word.getBoxesForSelection(TextSelection(baseOffset: at, extentOffset: end)).first;
+      final box = word.getBoxesForSelection(TextSelection(baseOffset: at, extentOffset: end)).map((b) => b.toRect()).reduce((a, b) => a.expandToInclude(b));
       // Kerning moves the letter after, so a box may be narrower than its
       // letter on the far side.
       final middle = direction == TextDirection.ltr ? box.left + own.width / 2 : box.right - own.width / 2;
