@@ -127,6 +127,10 @@ class HintSequence extends ChangeNotifier {
   /// (design D9).
   bool get startCounts => _startCounts ?? true;
 
+  /// How far the model must have appeared for its first ink to be seen, set by
+  /// the layer that draws it. After a tap it begins there.
+  double firstInk = 0;
+
   /// Set by the breath layer from `reduceMotionOf(context)`.
   bool reduceMotion = false;
 
@@ -206,7 +210,7 @@ class HintSequence extends ChangeNotifier {
     if (_inputs == null || _finished || !canTap) return;
     _endRest();
     _writing = false;
-    _enter(icon == HintIcon.closedEye ? HintStep.fadeIn : HintStep.strokes);
+    _enter(icon == HintIcon.closedEye ? HintStep.fadeIn : HintStep.strokes, asked: true);
     notifyListeners();
   }
 
@@ -316,7 +320,7 @@ class HintSequence extends ChangeNotifier {
   bool _glimpsed = false;
 
   /// Shows [s] and, when it goes on by itself, waits for the next.
-  void _enter(HintStep s) {
+  void _enter(HintStep s, {bool asked = false}) {
     _stopWaiting();
     _strokesDue = false;
     _step = s;
@@ -343,7 +347,11 @@ class HintSequence extends ChangeNotifier {
       case HintStep.fadeIn:
         _racing = _writing;
         _model.set(1);
-        _sweep.set(reduceMotion ? 1 : 0);
+        _sweep.set(reduceMotion
+            ? 1
+            : asked
+            ? firstInk
+            : 0);
         if (_running) _sweepOn(_waits.fadeIn);
       case HintStep.full:
         _model.set(1);

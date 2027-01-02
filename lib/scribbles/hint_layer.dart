@@ -15,7 +15,7 @@ import 'painter.dart';
 import 'spec.dart';
 
 class HintLayer extends StatefulWidget {
-  const HintLayer({super.key, required this.plan, required this.shown, required this.onMore, this.picture, this.reduceMotion = false});
+  const HintLayer({super.key, required this.plan, required this.shown, required this.onMore, this.picture, this.asked = false, this.reduceMotion = false});
 
   final HintPlan plan;
   final ScribbleHints shown;
@@ -28,8 +28,15 @@ class HintLayer extends StatefulWidget {
   final (ScribbleSpec, ScribbleLibrary)? picture;
   final bool reduceMotion;
 
+  /// What is [shown] came by a tap: its first part is there at once.
+  final bool asked;
+
   /// How long one note takes, and how far apart two begin.
   static const each = Duration(milliseconds: 900), apart = Duration(milliseconds: 450);
+
+  /// How long the first one takes after a tap. Most of it can be seen within
+  /// a tenth of a second.
+  static const first = Duration(milliseconds: 200);
 
   @override
   State<HintLayer> createState() => _HintLayerState();
@@ -39,6 +46,9 @@ class _HintLayerState extends State<HintLayer> with TickerProviderStateMixin {
   /// What comes with Low, and with Full.
   late final AnimationController _low = AnimationController(vsync: this), _full = AnimationController(vsync: this);
   final Map<(AnimationController, int), Animation<double>> _steps = {};
+
+  /// Those of the two that a tap brought.
+  final Set<AnimationController> _asked = {};
 
   bool get _isLow => widget.shown.index >= ScribbleHints.low.index;
   bool get _isFull => widget.shown == ScribbleHints.full;
@@ -75,6 +85,7 @@ class _HintLayerState extends State<HintLayer> with TickerProviderStateMixin {
       return;
     }
     _steps.removeWhere((k, _) => identical(k.$1, c));
+    widget.asked ? _asked.add(c) : _asked.remove(c);
     c
       ..duration = HintLayer.each + HintLayer.apart * (n - 1)
       ..forward(from: 0);
@@ -91,6 +102,7 @@ class _HintLayerState extends State<HintLayer> with TickerProviderStateMixin {
     final all = HintLayer.each + HintLayer.apart * (n - 1);
     double at(Duration d) => (d.inMicroseconds / all.inMicroseconds).clamp(0.0, 1.0);
     final from = HintLayer.apart * i;
+    if (i == 0 && _asked.contains(c)) return CurveTween(curve: Interval(0, at(HintLayer.first), curve: Curves.easeOut)).animate(c);
     return CurveTween(curve: Interval(at(from), at(from + HintLayer.each), curve: Curves.easeInOut)).animate(c);
   }();
 
@@ -166,23 +178,42 @@ class _PicturePainter extends CustomPainter {
   bool shouldRepaint(_PicturePainter old) => !identical(old.spec, spec) || old.origin != origin;
 }
 
-class _Icon extends StatelessWidget {
+/// It answers under the finger, before it is let go.
+class _Icon extends StatefulWidget {
   const _Icon(this.icon, {required this.onTap});
 
   final PlacedIcon icon;
   final VoidCallback onTap;
 
   @override
+  State<_Icon> createState() => _IconState();
+}
+
+class _IconState extends State<_Icon> {
+  bool _down = false;
+  PlacedIcon get icon => widget.icon;
+
+  void _press(bool down) => setState(() => _down = down);
+
+  @override
   Widget build(BuildContext context) => Semantics(
     key: Key(icon.toFull ? 'hint-icon-full' : 'hint-icon-${icon.doodle.name}'),
     button: true,
     label: icon.toFull ? 'show all hints' : 'show a few hints',
-    onTap: onTap,
+    onTap: widget.onTap,
     child: GestureDetector(
       behavior: HitTestBehavior.opaque,
       excludeFromSemantics: true,
-      onTap: onTap,
-      child: RasterizedPaint(painter: HintIconPainter(icon.doodle, icon.seed)),
+      onTap: widget.onTap,
+      child: Listener(
+        onPointerDown: (_) => _press(true),
+        onPointerUp: (_) => _press(false),
+        onPointerCancel: (_) => _press(false),
+        child: Transform.scale(
+          scale: _down ? 0.82 : 1,
+          child: RasterizedPaint(painter: HintIconPainter(icon.doodle, icon.seed)),
+        ),
+      ),
     ),
   );
 }

@@ -75,14 +75,19 @@ class HintFlow extends ChangeNotifier {
   void more() => _show(switch (_notes) {
     ScribbleHints.off => ScribbleHints.low,
     _ => ScribbleHints.full,
-  });
+  }, asked: true);
 
   /// The notes the learner chose to start with, while the page is still new.
   void startWith(ScribbleHints v) => _show(v);
 
-  void _show(ScribbleHints v) {
+  /// The notes last shown came by a tap.
+  bool get asked => _asked;
+  bool _asked = false;
+
+  void _show(ScribbleHints v, {bool asked = false}) {
     if (v != _notes) {
       _notes = v;
+      _asked = asked;
       notifyListeners();
     }
     _arm();
