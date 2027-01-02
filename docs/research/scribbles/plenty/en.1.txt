@@ -30,7 +30,7 @@ R The books are sleeping. | Los libros están durmiendo. | Les livres dorment.
 {Yawning=bostezar=bâiller} is <catching=contagioso=contagieux>: one person does it, and soon the whole room has an open [mouth=boca=bouche].
 G Bostezar es contagioso: una persona lo hace y pronto toda la sala tiene la boca abierta. | Bâiller, c'est contagieux : une personne le fait, et bientôt toute la salle a la bouche ouverte.
 R I am not even tired. | Ni siquiera tengo sueño. | Je ne suis même pas fatigué.
-C Encyclopaedia Britannica, "yawning"
+C Wikipedia, "Yawn"
 K soon | pronto | bientôt
 
 @actions,food list 2 funny sandwich,plate
@@ -103,7 +103,7 @@ R I read it in one night. | Lo leí en una noche. | Je l'ai lu en une nuit.
 Mix <blue=azul=bleu> and [yellow=amarillo=jaune] paint and you get {green=verde=vert}. Mix <all=todos=toutes> the colours and you get the colour of an old [puddle=charco=flaque].
 G Mezcla pintura azul y amarilla y sale verde. Mezcla todos los colores y sale el color de un charco viejo. | Mélange de la peinture bleue et jaune, tu obtiens du vert. Mélange toutes les couleurs, tu obtiens la couleur d'une vieille flaque.
 R My fingers are a rainbow. | Mis dedos son un arcoíris. | Mes doigts sont un arc-en-ciel.
-C Any school book on mixing paint (subtractive colours)
+C Wikipedia, "Green"
 
 @art_books,money_shopping joke 3 funny painting,money
 The painter wanted a thousand [euros=euros=euros] for a <white=blanco=blanc> picture called "Snow". For two thousand, there was also a polar {bear=oso=ours} in it.
@@ -143,7 +143,7 @@ K stars | estrellas | étoiles
 Mars <looks=parece=a l'air> {red=rojo=rouge} because there is [rust=óxido=rouille] in its <dust=polvo=poussière>, like on an old bicycle.
 G Marte parece rojo porque hay óxido en su polvo, como en una bicicleta vieja. | Mars a l'air rouge parce qu'il y a de la rouille dans sa poussière, comme sur un vieux vélo.
 R Nobody has been there yet. | Nadie ha estado allí todavía. | Personne n'y est encore allé.
-C NASA Solar System Exploration, "Mars: Facts"
+C Wikipedia, "Mars"
 
 @astronomy,food dialogue 2 funny astronaut,sandwich
 "What do you eat in <space=el espacio=l'espace>?" / "Anything, if I can {catch=atrapar=attraper} it. My [soup=sopa=soupe] is over there."
@@ -155,13 +155,13 @@ K Anything | cualquier cosa | n'importe quoi
 {Jupiter=Júpiter=Jupiter} is the biggest [planet=planeta=planète] of them all. More than a thousand <Earths=Tierras=Terres> would [fit=caber=tenir] inside it.
 G Júpiter es el planeta más grande de todos. Dentro cabrían más de mil Tierras. | Jupiter est la plus grosse planète de toutes. Plus de mille Terres tiendraient dedans.
 R It has a huge storm. | Tiene una tormenta enorme. | Il y a une énorme tempête.
-C NASA Solar System Exploration, "Jupiter: Facts"
+C Wikipedia, "Jupiter"
 
 @astronomy,sea fact 3 calm moon,wave
 The moon <pulls=tira de=tire sur> on the [sea=mar=mer], and that is why we have high and low {tides=mareas=marées}. It never even gets [wet=mojada=mouillée].
 G La luna tira del mar, y por eso hay marea alta y marea baja. Y ella ni se moja. | La lune tire sur la mer, et c'est pourquoi il y a des marées hautes et basses. Elle n'est même jamais mouillée.
 R The boats go up and down. | Los barcos suben y bajan. | Les bateaux montent et descendent.
-C NOAA National Ocean Service, "What causes tides?"
+C Wikipedia, "Tide"
 
 @astronomy,animals riddle 3 calm space,bear
 I am a <bear=osa=ourse>, but I have no fur and I never eat [honey=miel=miel]. I have seven bright {stars=estrellas=étoiles} and I walk around the [north=norte=nord] all night.
@@ -181,7 +181,7 @@ A <telescope=telescopio=télescope> is a kind of time machine: the [light=luz=lu
 G Un telescopio es una especie de máquina del tiempo: la luz que atrapa salió de algunas estrellas mucho antes de que nacieras. | Un télescope est une sorte de machine à remonter le temps : la lumière qu'il capte a quitté certaines étoiles bien avant ta naissance.
 R Clean the glass gently. | Limpia el vidrio con cuidado. | Nettoie le verre doucement.
 K long before | mucho antes | bien avant
-C NASA, "How Far Is a Light-Year?"
+C Wikipedia, "Andromeda Galaxy"
 
 @astronomy,weather riddle 4 calm sun,calendar
 I am <loved=querido=aimé> in winter and avoided in <summer=verano=été>. You must never [look=mirar=regarder] straight at me, though I see you every day. I am the {sun=el sol=le soleil}.
@@ -201,7 +201,7 @@ G La cría del erizo se llama «hoglet», la del cisne «cygnet», y la de la ca
 R My parents call me that. | Mis padres me llaman así. | Mes parents m'appellent comme ça.
 K hedgehog | erizo | hérisson
 K swan | cisne | cygne
-C Oxford Learner's Dictionaries: hoglet, cygnet, kid
+C Wikipedia, "Hedgehog"; Wikipedia, "Goat"; Wikipedia, "Swan"
 !pun Kid is a young goat, and in everyday English also a child. | «Kid» es un cabrito y, en el inglés de cada día, también un niño. | « Kid », c'est un chevreau et, dans l'anglais de tous les jours, un enfant.
 ~ kid | a young goat | cabrito | chevreau
 ~ kid | a child | niño, niña | enfant
@@ -211,7 +211,7 @@ N
 A <plant=planta=plante> needs [water=agua=eau], air and {light=luz=lumière}. It does not need [homework=deberes=devoirs].
 G Una planta necesita agua, aire y luz. No necesita deberes. | Une plante a besoin d'eau, d'air et de lumière. Elle n'a pas besoin de devoirs.
 R My flowers grow slowly. | Mis flores crecen despacio. | Mes fleurs poussent doucement.
-C Any school biology book (photosynthesis)
+C Wikipedia, "Photosynthesis"
 
 @biology,body_health riddle 2 calm skeleton,person
 You have more than two hundred of us. We are <hard=duros=durs> and white, and we hold you [up=de pie=debout]. We are your {bones=huesos=os}.
@@ -230,7 +230,7 @@ A <strawberry=fresa=fraise> is not really a berry, but a {banana=plátano, banan
 G La fresa no es realmente una baya, pero el plátano sí. Las plantas no nos preguntaron antes. | La fraise n'est pas vraiment une baie, mais la banane, si. Les plantes ne nous ont pas demandé notre avis.
 R It is long and yellow. | Es larga y amarilla. | C'est long et jaune.
 K berry | baya | baie
-C Encyclopaedia Britannica, "berry"
+C Wikipedia, "Berry (botany)"
 
 @biology,school_science diary 3 funny microscope,school
 Under the <microscope=microscopio=microscope> my [hair=pelo=cheveu] looks like a {rope=cuerda=corde}. Under the microscope my friend's sandwich looks like a good <reason=razón=raison> to bring my [own=propio=propre].
@@ -247,17 +247,17 @@ R They never raise a hand. | Nunca levantan la mano. | Ils ne lèvent jamais la 
 N
 
 @biology,nature fact 4 calm tree,leaf
-{Trees=los árboles=les arbres} breathe out the [oxygen=oxígeno=oxygène] we breathe in. It is the oldest <exchange=intercambio=échange> in the world, and nobody has ever sent a [bill=factura=facture].
-G Los árboles sueltan el oxígeno que nosotros respiramos. Es el intercambio más antiguo del mundo y nadie ha mandado nunca una factura. | Les arbres rejettent l'oxygène que nous respirons. C'est le plus vieil échange du monde, et personne n'a jamais envoyé de facture.
+{Trees=los árboles=les arbres} breathe out the [oxygen=oxígeno=oxygène] we need. It is a good <exchange=intercambio=échange>, and nobody has ever sent a [bill=factura=facture].
+G Los árboles sueltan el oxígeno que nosotros necesitamos. Es un buen intercambio, y nadie ha mandado nunca una factura. | Les arbres rejettent l'oxygène dont nous avons besoin. C'est un bon échange, et personne n'a jamais envoyé de facture.
 R Their leaves do the work. | Sus hojas hacen el trabajo. | Leurs feuilles font le travail.
-C Any school biology book (photosynthesis)
+C Wikipedia, "Photosynthesis"
 
 @biology,animals,sea fact 4 calm octopus,sea
 An octopus can change its {colour=color=couleur} in less than a <second=segundo=seconde>. That makes [hide=escondite (jugar al)=cache-cache (jouer à)] and seek a very long game.
 G Un pulpo puede cambiar de color en menos de un segundo. Así el escondite se vuelve un juego muy largo. | Une pieuvre peut changer de couleur en moins d'une seconde. À cache-cache, la partie est donc très longue.
 R It is behind that rock. | Está detrás de esa roca. | Elle est derrière ce rocher.
 K octopus | pulpo | pieuvre
-C Smithsonian Ocean, "How Octopuses and Squids Change Color"
+C Wikipedia, "Cephalopod"
 
 @biology,body_health haiku 5 poetic heart,night
 In the quiet bed / the {heart=corazón=cœur} goes on [knocking=llamando=frapper], / <asking=pidiendo=demander> for nothing.

@@ -15,7 +15,7 @@ K always | siempre | toujours
 Ice is <slippery=resbaladizo=glissant>. So in [winter=invierno=hiver] we throw {sand=arena=sable} on the [roads=carreteras=routes], and every street looks a little like the <beach=playa=plage>.
 G El hielo es resbaladizo. Por eso en invierno echamos arena en las carreteras y cada calle se parece un poco a la playa. | La glace est glissante. Alors en hiver on jette du sable sur les routes, et chaque rue ressemble un peu à la plage.
 R My boots have small teeth. | Mis botas tienen dientecitos. | Mes bottes ont de petites dents.
-C Any school physics book (friction)
+C Wikipedia, "Snow removal"
 
 @physics,sea dialogue 2 funny boat,sea
 "Why does the ship not <sink=se hunde=coule>? It is made of [iron=hierro=fer]!" / "It is mostly full of {air=aire=air}." / "Like my [brother=hermano=frère]."
@@ -27,7 +27,7 @@ K mostly | sobre todo | surtout
 No <sun=sol=soleil>, no {rainbow=arcoíris=arc-en-ciel}. No [rain=lluvia=pluie], no luck either. You need <both=los dos=les deux>, and the sun must be <behind=detrás de=derrière> you.
 G Sin sol no hay arcoíris. Sin lluvia, tampoco hay suerte. Hacen falta los dos, y el sol tiene que estar detrás de ti. | Pas de soleil, pas d'arc-en-ciel. Pas de pluie, pas de chance non plus. Il faut les deux, et le soleil doit être derrière toi.
 R Seven colours in the sky. | Siete colores en el cielo. | Sept couleurs dans le ciel.
-C Met Office, "What causes a rainbow?"
+C Wikipedia, "Rainbow"
 
 @physics,home riddle 3 funny kitchen,night
 Close my <door=puerta=porte> and my light goes out. You cannot see it, so you will never be {sure=seguro=sûr}. I am <cold=frío=froid> and full of [cheese=queso=fromage].
@@ -37,11 +37,11 @@ K goes out | se apaga | s'éteint
 !usage It is the fridge talking: its light goes out when the door closes. | Habla el refrigerador: su luz se apaga al cerrar la puerta. | C'est le frigo qui parle : sa lumière s'éteint quand on ferme la porte.
 
 @physics,sports fact 3 calm ball,sport
-On the <moon=la Luna=la Lune> you weigh much less. A little [jump=salto=saut] there takes you as {high=alto=haut} as a <bus=autobús=bus>, and your [teddy=osito de peluche=nounours] even higher.
-G En la Luna pesas mucho menos. Un saltito allí te lleva tan alto como un autobús, y a tu osito todavía más. | Sur la Lune, tu pèses beaucoup moins. Un petit saut t'y emmène aussi haut qu'un bus, et ton nounours encore plus haut.
+On the <moon=la Luna=la Lune> you weigh much less. A good [jump=salto=saut] could take you as {high=alto=haut} as a <bus=autobús=bus>, and your [teddy=osito de peluche=nounours] even higher.
+G En la Luna pesas mucho menos. Un buen salto podría llevarte tan alto como un autobús, y a tu osito todavía más. | Sur la Lune, tu pèses beaucoup moins. Un bon saut pourrait t'emmener aussi haut qu'un bus, et ton nounours encore plus haut.
 R Landing takes a little longer. | Bajar tarda un poco más. | Redescendre prend un peu plus longtemps.
 K weigh | pesas | pèses
-C NASA, "Moon Facts" (gravity one sixth of the Earth's)
+C Wikipedia, "Gravitation of the Moon"
 
 @physics,technology joke 3 funny lamp,laboratory
 The physicist knew everything about {light=luz=lumière}: how fast it is, how far it goes, and how many [colours=colores=couleurs] it has. She only did not know where the <switch=interruptor=interrupteur> was.
@@ -113,7 +113,7 @@ A <classic=clásico=classique> football is sewn from [twenty=veinte=vingt] white
 G Un balón clásico está cosido con veinte piezas blancas y doce negras, para que se viera bien en los televisores antiguos. | Un ballon classique est cousu avec vingt pièces blanches et douze noires, pour qu'on le voie bien sur les vieilles télévisions.
 R Mine is flat and muddy. | El mío está desinflado y con barro. | Le mien est dégonflé et plein de boue.
 K sewn | cosido | cousu
-C FIFA, history of the World Cup balls (1970)
+C Wikipedia, "Ball (association football)"; Search results: Telstar 1970
 
 @sports,people_family dialogue 3 funny chess,king
 "I took your [queen=dama, reina=dame]!" / "Grandma, this is <football=fútbol=football>." / "Then why is it {called=se llama=s'appelle} a match, and why do I have a [horse=caballo=cheval]?"
@@ -200,7 +200,7 @@ R The cleaner knows every desk. | La limpiadora conoce cada escritorio. | La fem
 Our world has <seven=siete=sept> continents. The biggest is {Asia=Asia=l'Asie}, and the [coldest=más frío=plus froid] is <Antarctica=la Antártida=l'Antarctique>.
 G Nuestro mundo tiene siete continentes. El más grande es Asia y el más frío, la Antártida. | Notre monde a sept continents. Le plus grand est l'Asie et le plus froid, l'Antarctique.
 R Only penguins like it there. | Solo a los pingüinos les gusta eso. | Seuls les manchots s'y plaisent.
-C Encyclopaedia Britannica, "continent"
+C Wikipedia, "Continent"; Wikipedia, "Asia"; Wikipedia, "Climate of Antarctica"
 
 @world,nature diary 1 warm tree,hand
 We <plant=plantamos=plantons> a little [tree=árbol=arbre] today. It is as <tall=alto=grand> as me. Next year it will be {taller=más alto=plus grand}!
@@ -227,13 +227,13 @@ When you have <breakfast=desayunas=petit déjeuner>, someone on the <other=otro=
 G Cuando tú desayunas, alguien al otro lado de la Tierra se cepilla los dientes para dormir. | Quand tu prends ton petit déjeuner, quelqu'un de l'autre côté de la Terre se brosse les dents pour la nuit.
 R Say good morning quietly. | Di buenos días bajito. | Dis bonjour tout bas.
 K brushing | cepillándose | se brosse
-C Any school atlas (time zones)
+C Wikipedia, "Time zone"
 
 @world,animals fact 4 excited bird,globe
-The Arctic <tern=charrán=sterne> flies from one {pole=polo=pôle} to the [other=otro=autre] and back every [year=año=année], and it weighs less than an <apple=manzana=pomme>.
-G El charrán ártico vuela de un polo al otro y vuelve cada año, y pesa menos que una manzana. | La sterne arctique vole d'un pôle à l'autre et revient chaque année, et elle pèse moins qu'une pomme.
+The Arctic <tern=charrán=sterne> flies from near one {pole=polo=pôle} to near the [other=otro=autre] and back every [year=año=année], and it weighs less than an <apple=manzana=pomme>.
+G El charrán ártico vuela de cerca de un polo a cerca del otro y vuelve cada año, y pesa menos que una manzana. | La sterne arctique vole des abords d'un pôle à ceux de l'autre et revient chaque année, et elle pèse moins qu'une pomme.
 R It sees two summers. | Ve dos veranos. | Elle voit deux étés.
-C Cornell Lab of Ornithology, "Arctic Tern"
+C Wikipedia, "Arctic tern"
 
 @world,people_family proverb 4 warm home,family
 Many {hands=manos=mains} make light <work=trabajo=travail>, so we all painted the [fence=valla=clôture], and it is now <five=cinco=cinq> different greens.
@@ -270,7 +270,7 @@ People have called a <small=pequeño=petite> mistake in a machine a {bug=bicho, 
 G Desde hace más de cien años, a un pequeño error de una máquina se le llama en inglés «bug» (bicho). Una vez, en 1947, fue de verdad una polilla muerta. | Depuis plus de cent ans, on appelle en anglais une petite erreur de machine un « bug » (insecte). Une fois, en 1947, c'était vraiment un papillon de nuit mort.
 R They kept it in a book. | La guardaron en un libro. | On l'a gardé dans un cahier.
 K mistake | error | erreur
-C Smithsonian, National Museum of American History: log book with computer bug (1947)
+C Wikipedia, "Software bug"
 
 @technology,work saying 4 funny robot,coffee
 <Artificial=artificial=artificielle> intelligence can [write=escribir=écrire] my letters and plan my week, but it still cannot find the other {sock=calcetín=chaussette}.
@@ -327,7 +327,7 @@ G Las lombrices son las mejores jardineras. Cavan, llevan aire a las raíces y n
 R The birds like them too. | A los pájaros también les gustan. | Les oiseaux les aiment aussi.
 K dig | cavan | creusent
 K roots | raíces | racines
-C Royal Horticultural Society, "Earthworms"
+C Wikipedia, "Earthworm"
 
 @gardening,food joke 3 funny tomato,garden
 I talk to my <tomatoes=tomates=tomates> every day. They have gone {red=rojos=rouges}, but that may be because of what I [told=conté=raconté] them about the <neighbours=vecinos=voisins>.
@@ -356,10 +356,10 @@ R She has eight feet. | Tiene ocho pies. | Elle a huit pieds.
 K spider | araña | araignée
 
 @numbers_math,body_health fact 2 calm hand,number
-We <count=contamos=comptons> in {tens=decenas, de diez en diez=dizaines} because we have ten [fingers=dedos=doigts]. Ask a <spider=araña=araignée> and you get another [answer=respuesta=réponse].
-G Contamos de diez en diez porque tenemos diez dedos. Pregúntale a una araña y te dará otra respuesta. | On compte par dizaines parce qu'on a dix doigts. Demande à une araignée et tu auras une autre réponse.
+We <count=contamos=comptons> in {tens=decenas, de diez en diez=dizaines} probably because we have ten [fingers=dedos=doigts]. Ask a <spider=araña=araignée> and you get another [answer=respuesta=réponse].
+G Contamos de diez en diez, seguramente porque tenemos diez dedos. Pregúntale a una araña y te dará otra respuesta. | On compte par dizaines, sans doute parce qu'on a dix doigts. Demande à une araignée et tu auras une autre réponse.
 R Hold up your hands. | Levanta las manos. | Lève les mains.
-C Encyclopaedia Britannica, "decimal system"
+C Wikipedia, "Decimal"
 
 @numbers_math,food riddle 3 funny pizza,friend
 We cut the pizza into <eight=ocho=huit> slices for [four=cuatro=quatre] friends. Everyone should have got {two=dos=deux}. Tom says maths is not his [subject=asignatura=matière].
@@ -372,7 +372,7 @@ K slices | trozos | parts
 G Cuenta los pétalos de una margarita y a menudo saldrán 21, 34 o 55. Cada uno de esos números es la suma de los dos anteriores en una serie famosa. | Compte les pétales d'une marguerite : tu trouves souvent 21, 34 ou 55. Chacun de ces nombres est la somme des deux précédents dans une suite célèbre.
 R It is called the Fibonacci sequence. | Se llama la serie de Fibonacci. | Elle s'appelle la suite de Fibonacci.
 K daisy | margarita | marguerite
-C Encyclopaedia Britannica, "Fibonacci sequence"
+C Wikipedia, "Fibonacci sequence"
 
 @sea,people_family diary 2 warm sea,sand
 We built a <castle=castillo=château> with [four=cuatro=quatre] towers. Then the {sea=mar=mer} came and took it. Tomorrow we <build=construimos=construisons> a bigger one.
@@ -395,7 +395,7 @@ Before there were <lighthouses=faros=phares>, people lit [fires=hogueras=feux] o
 G Antes de que hubiera faros, la gente encendía hogueras en las colinas para que los barcos encontraran el puerto en la oscuridad. | Avant les phares, on allumait des feux sur les collines pour que les bateaux trouvent le port dans le noir.
 R Somebody had to stay awake. | Alguien tenía que quedarse despierto. | Quelqu'un devait rester éveillé.
 K harbour | puerto | port
-C Encyclopaedia Britannica, "lighthouse"
+C Wikipedia, "Lighthouse"
 
 @sea,feelings haiku 5 poetic shell,sea
 I hold the {shell=caracola=coquillage} close. / The [sea=mar=mer] in it is my blood, / <says=dice=dit> Grandpa. Still: waves.
@@ -404,21 +404,21 @@ R Listen a little longer. | Escucha un poco más. | Écoute encore un peu.
 K blood | sangre | sang
 
 @countries,food riddle 2 calm flag,rice
-I am a <country=país=pays> of [islands=islas=îles]. People eat rice and fish, and the trains are never <late=tarde=en retard>. I am {Japan=Japón=le Japon}.
-G Soy un país de islas. La gente come arroz y pescado, y los trenes nunca llegan tarde. Soy Japón. | Je suis un pays d'îles. On y mange du riz et du poisson, et les trains ne sont jamais en retard. Je suis le Japon.
+I am a <country=país=pays> of [islands=islas=îles]. People eat rice and fish, and the trains are almost never <late=tarde=en retard>. I am {Japan=Japón=le Japon}.
+G Soy un país de islas. La gente come arroz y pescado, y los trenes casi nunca llegan tarde. Soy Japón. | Je suis un pays d'îles. On y mange du riz et du poisson, et les trains ne sont presque jamais en retard. Je suis le Japon.
 R My highest mountain is Fuji. | Mi montaña más alta es el Fuji. | Ma plus haute montagne est le Fuji.
 
 @countries,holidays fact 2 excited skull,flower
 In {Mexico=México=au Mexique}, families put [flowers=flores=fleurs], bread and candles on a table in November, to <remember=recordar=se souvenir de> those who are [gone=ya no están=partis].
 G En México, en noviembre, las familias ponen flores, pan y velas en una mesa para recordar a quienes ya no están. | Au Mexique, en novembre, les familles mettent des fleurs, du pain et des bougies sur une table pour se souvenir de ceux qui ne sont plus là.
 R The paper flags are so bright. | Las banderitas de papel son muy vivas. | Les petits drapeaux de papier sont si vifs.
-C UNESCO Intangible Cultural Heritage, "Indigenous festivity dedicated to the dead"
+C Wikipedia, "Day of the Dead"
 
 @countries,art_books fact 3 calm book,sheep
 In <Iceland=Islandia=Islande> people give each other {books=libros=livres} on the night before <Christmas=Navidad=Noël> and then read in <bed=la cama=le lit>. It is the best idea since [blankets=mantas=couvertures].
 G En Islandia la gente se regala libros en Nochebuena y luego lee en la cama. Es la mejor idea desde las mantas. | En Islande, on s'offre des livres la veille de Noël, puis on lit au lit. C'est la meilleure idée depuis les couvertures.
 R The nights are long there. | Allí las noches son largas. | Les nuits y sont longues.
-C Reykjavik UNESCO City of Literature, "Jólabókaflóð"
+C Wikipedia, "Jólabókaflóð"
 
 @countries,music riddle 4 calm guitar,dance
 My <capital=capital=capitale> is Buenos Aires, my dance is the [tango=tango=tango], and my <grandfathers=abuelos=grands-pères> can talk about <football=fútbol=football> until breakfast. I am {Argentina=Argentina=l'Argentine}.
@@ -446,17 +446,17 @@ In <autumn=otoño=automne> the {green=verde=vert} leaves the leaves. The yellow 
 G En otoño el verde se va de las hojas. El amarillo estuvo ahí todo el verano, solo que nadie lo veía. | En automne, le vert quitte les feuilles. Le jaune était là tout l'été, seulement personne ne le voyait.
 R Then the tree sleeps. | Después el árbol duerme. | Ensuite, l'arbre dort.
 K leaves | hojas (y también: se va) | feuilles (et aussi : s'en va)
-C US Forest Service, "Why Leaves Change Color"
+C Wikipedia, "Autumn leaf color"
 !pun The word leaves is there twice: to leave is to go away, and leaves grow on trees. | «Leaves» está dos veces: «to leave» es irse y «leaves» son las hojas. | « Leaves » y est deux fois : « to leave », c'est partir, et « leaves », ce sont les feuilles.
 ~ leaves | goes away | se va | s'en va
 ~ leaves | the green parts of a tree | hojas | feuilles
 
 @biology,technology fact 4 excited plant,seed
-<Velcro=el velcro=le velcro> was copied from a [plant=planta=plante]: an engineer looked at the little hooks that stuck to his {dog=perro=chien} after a <walk=paseo=promenade> in the [mountains=montañas=montagnes].
-G El velcro se copió de una planta: un ingeniero miró los ganchitos que se le pegaban al perro después de pasear por la montaña. | Le velcro a été copié sur une plante : un ingénieur a regardé les petits crochets collés à son chien après une promenade en montagne.
+<Velcro=el velcro=le velcro> was copied from a [plant=planta=plante]: an engineer looked at the little hooks that stuck to his {dog=perro=chien} after a <day=día=journée> in the [mountains=montañas=montagnes].
+G El velcro se copió de una planta: un ingeniero miró los ganchitos que se le pegaban al perro después de un día en la montaña. | Le velcro a été copié sur une plante : un ingénieur a regardé les petits crochets collés à son chien après une journée en montagne.
 R Nature had the idea first. | La naturaleza tuvo la idea primero. | La nature a eu l'idée la première.
 K hooks | ganchos | crochets
-C Encyclopaedia Britannica, "Velcro" (George de Mestral)
+C Wikipedia, "Velcro"
 
 @biology,people_family saying 4 warm family,mirror
 <Nobody=nadie=personne> taught me to laugh like my [grandfather=abuelo=grand-père]. I never met him; it must be in the {genes=genes=gènes}, next to the <big=grandes=grandes> ears.
@@ -481,7 +481,7 @@ In spring the birds build a {nest=nido=nid}. Soon there are <small=pequeños=pet
 G En primavera los pájaros hacen un nido. Pronto hay dentro huevecitos azules. | Au printemps, les oiseaux font un nid. Bientôt, il y a dedans de petits œufs bleus.
 R Be very quiet here. | Aquí, mucho silencio. | Ici, pas de bruit.
 K spring | primavera | printemps
-C RSPB, "Blackbird" and "Starling"
+C Wikipedia, "Common starling"
 
 @travel_places,food saying 3 warm suitcase,cheese
 I <travel=viajo=voyage> light: one [shirt=camisa=chemise], one book, and an empty {suitcase=maleta=valise} for the <cheese=queso=fromage> on the way home.

@@ -84,7 +84,9 @@ or | o | ou
 !pun The small dark spots on a potato are called its "eyes". | Las manchitas oscuras de la papa, donde salen los brotes, se llaman en inglés «eyes», ojos. | Les petites taches de la pomme de terre, d'où sortent les germes, s'appellent en anglais « eyes », les yeux.
 ~ eyes | what you see with; also: the spots on a potato | ojos; también: los brotes de la papa | les yeux ; aussi : les germes d'une pomme de terre
 @food.7
-not really | en realidad no | pas vraiment
+cook | cocinero | cuisinier
+scientist | científico | scientifique
+plant | planta | plante
 because | porque | parce que
 True | verdad | vrai
 @food.8
@@ -123,7 +125,8 @@ spoon | cucharada | cuillerée
 > Lemonade | limonada | limonade
 @food.15
 visit | visitan | visitent
-about | unos, más o menos | environ
+may | pueden | peuvent
+big | grande | grand
 million | millones | millions
 Thank | da las gracias a | remercie
 = miel | miel
@@ -1422,8 +1425,10 @@ does | (pregunta) | (question)
 ~ eclipse | the sun or the moon goes dark | eclipse | éclipse
 ~ he clips | he cuts short | él recorta | il coupe court
 @astronomy.4
-On | en | sur
-than | que | que
+turns | gira | tourne
+so | tan | si
+lasts | dura | dure
+almost | casi | presque
 that | ese | ce
 Monday | lunes | lundi
 Venus | Venus | Vénus

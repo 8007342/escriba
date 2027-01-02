@@ -217,7 +217,7 @@
 @music.109
 = tren | métro
 @music.110
-= corazón | cœur
+= corazones | cœurs
 @music.111
 = tocar, soplar | souffler dans
 !idiom To blow your own trumpet means to praise yourself. | «Tocar la propia trompeta» es alabarse a uno mismo, echarse flores. | « Souffler dans sa propre trompette », c'est se vanter, se lancer des fleurs.

@@ -14,7 +14,7 @@ Old <coins=monedas=pièces> often look {green=verdes=vertes}. They are made of <
 G Las monedas viejas a menudo se ven verdes. Son de cobre, y el cobre y el aire no se llevan bien. | Les vieilles pièces ont souvent l'air vertes. Elles sont en cuivre, et le cuivre et l'air ne s'entendent pas.
 R My grandpa keeps them all. | Mi abuelo las guarda todas. | Mon grand-père les garde toutes.
 K do not get on | no se llevan bien | ne s'entendent pas
-C Encyclopaedia Britannica, "patina"
+C Wikipedia, "Copper"
 
 @chemistry,school_science dialogue 2 funny laboratory,smoke
 "What is that [smell=olor=odeur]?" / "Science!" / "Then please {open=abre=ouvre} a [window=ventana=fenêtre]."
@@ -26,7 +26,7 @@ K Then | entonces | alors
 A cut <onion=cebolla=oignon> sends a gas to your [eyes=ojos=yeux]. Your {tears=lágrimas=larmes} are only trying to <wash it away=quitártelo lavando=le rincer>.
 G La cebolla cortada te manda un gas a los ojos. Las lágrimas solo intentan lavarlo. | L'oignon coupé envoie un gaz vers tes yeux. Tes larmes essaient juste de le rincer.
 R Nobody is sad here. | Aquí nadie está triste. | Personne n'est triste ici.
-C Library of Congress, Everyday Mysteries: "Why does chopping an onion make you cry?"
+C Wikipedia, "Syn-Propanethial-S-oxide"
 
 @chemistry,sea riddle 3 calm sea,salt
 Leave a cup of sea water in the [sun=sol=soleil]. Tomorrow the water is <gone=ya no está=partie>, and I am still sitting in the cup. I am {salt=la sal=le sel}.
@@ -42,11 +42,11 @@ K oil | aceite | huile
 !idiom People like oil and water do not mix: they do not get on. Soap makes oil and water mix after all. | Dos personas como el agua y el aceite no se llevan bien. El jabón, en cambio, consigue que los dos se mezclen. | Deux personnes comme l'huile et l'eau ne s'entendent pas. Le savon, lui, arrive à les mélanger.
 
 @chemistry,art_books,colors_shapes fact 4 excited paint,colour
-The first <purple=morado=violet> dye made in a [laboratory=laboratorio=laboratoire] was a {mistake=error=erreur}: an eighteen-year-old student was looking for a [medicine=medicina=médicament].
-G El primer tinte morado hecho en un laboratorio fue un error: un estudiante de dieciocho años buscaba una medicina. | La première teinture violette faite en laboratoire était une erreur : un étudiant de dix-huit ans cherchait un médicament.
+In 1856 a famous <purple=morado=violet> dye came out of a [laboratory=laboratorio=laboratoire] by {mistake=error=erreur}: an eighteen-year-old student was looking for a [medicine=medicina=médicament].
+G En 1856 salió de un laboratorio, por error, un tinte morado que se hizo famoso: un estudiante de dieciocho años buscaba una medicina. | En 1856, une teinture violette devenue célèbre est sortie d'un laboratoire par erreur : un étudiant de dix-huit ans cherchait un médicament.
 R His scarf was very bright. | Su bufanda era muy viva. | Son écharpe était très vive.
 K dye | tinte | teinture
-C Science History Institute, "William Henry Perkin"
+C Wikipedia, "Mauveine"; Wikipedia, "William Henry Perkin"
 
 @chemistry,weather haiku 5 poetic snow,ice
 One night of hard <frost=helada=gel>, / and the [puddle=charco=flaque] has {turned=convertido=changé} itself / into a small <window=ventana=fenêtre>.
@@ -141,7 +141,7 @@ K tiny | diminuto | tout petit
 To <knit=tejer (con dos agujas)=tricoter> you need {two=dos=deux} needles. To crochet you need only one [hook=ganchillo=crochet], and both hands for the [tea=té=thé] later.
 G Para tejer hacen falta dos agujas. Para el ganchillo basta uno solo, y las dos manos para el té de después. | Pour tricoter, il faut deux aiguilles. Pour le crochet, un seul crochet suffit, et les deux mains pour le thé d'après.
 R My first scarf was crooked. | Mi primera bufanda quedó torcida. | Ma première écharpe était de travers.
-C Encyclopaedia Britannica, "crochet" and "knitting"
+C Wikipedia, "Crochet"; Wikipedia, "Knitting"
 
 @crochet_knitting,clothing joke 3 funny yarn,shoe
 I knitted one {sock=calcetín=chaussette} in [January=enero=janvier] and one in [June=junio=juin]. My left foot is on [holiday=vacaciones=vacances] and my right foot is at the North [Pole=Polo=pôle].
@@ -220,14 +220,14 @@ K wrap | envolver | emballer
 At the spring festival of <Holi=Holi=Holi> in [India=India=Inde], people throw coloured {powder=polvo=poudre} at each other until nobody knows who was wearing [white=blanco=blanc].
 G En la fiesta de primavera de Holi, en la India, la gente se lanza polvo de colores hasta que ya nadie sabe quién iba de blanco. | À la fête de printemps de Holi, en Inde, on se lance de la poudre colorée jusqu'à ce que plus personne ne sache qui portait du blanc.
 R Wear your oldest shirt. | Ponte tu camisa más vieja. | Mets ta plus vieille chemise.
-C Encyclopaedia Britannica, "Holi"
+C Wikipedia, "Holi"
 K throw | lanzan | lancent
 
 @holidays,food fact 3 calm pancake,cook
 In <Britain=Gran Bretaña=Grande-Bretagne> there is a whole day for eating {pancakes=tortitas=crêpes}. In some towns people [run=corren=courent] with one in the [pan=sartén=poêle], and it must not fall.
 G En Gran Bretaña hay un día entero para comer tortitas. En algunos pueblos la gente corre con una en la sartén, y no puede caerse. | En Grande-Bretagne, il y a un jour entier pour manger des crêpes. Dans certaines villes, on court avec une crêpe dans la poêle, et elle ne doit pas tomber.
 R Mine is on the ceiling. | La mía está en el techo. | La mienne est au plafond.
-C Encyclopaedia Britannica, "Shrove Tuesday"
+C Wikipedia, "Pancake"
 
 @holidays,people_family email 4 warm party,letter
 <Dear=queridos=chers> neighbours, tonight we [celebrate=celebramos=fêtons] my mother's ninetieth birthday. There may be {noise=ruido=bruit}. There will certainly be [cake=pastel=gâteau], and it is for you too.
@@ -277,7 +277,7 @@ G Una cuerda gruesa se mueve despacio y suena grave. Una cuerda fina se mueve r�
 R Listen with your fingers. | Escucha con los dedos. | Écoute avec tes doigts.
 K string | cuerda | corde
 K thin | fina | fine
-C Encyclopaedia Britannica, "stringed instrument"
+C Wikipedia, "String vibration"
 
 @music,food joke 3 funny trumpet,bread
 Why did the musician <bring=llevó=a apporté> [bread=pan=pain] to the concert? For the {jam=mermelada (y también: tocar improvisando)=confiture (et aussi : bœuf, jouer en improvisant)} session!
@@ -300,11 +300,11 @@ R I was only ten minutes late. | Solo llegué diez minutos tarde. | Je n'avais q
 K to be safe | por si acaso | par précaution
 
 @music,body_health fact 4 excited ear,music
-When you sing in a <choir=coro=chorale>, your {heart=corazón=cœur} and everybody else's slowly begin to [beat=latir=battre] in the same [rhythm=ritmo=rythme].
-G Cuando cantas en un coro, tu corazón y el de todos los demás empiezan poco a poco a latir al mismo ritmo. | Quand tu chantes dans une chorale, ton cœur et celui de tous les autres se mettent peu à peu à battre au même rythme.
+When a <choir=coro=chorale> sings together, the singers' {hearts=corazones=cœurs} can begin to beat [faster=más rápido=plus vite] and [slower=más despacio=moins vite] all at once.
+G Cuando un coro canta a la vez, los corazones de los cantantes pueden empezar a latir más rápido y más despacio todos juntos. | Quand une chorale chante ensemble, les cœurs des chanteurs peuvent se mettre à battre plus vite et moins vite tous à la fois.
 R Everybody breathes together. | Todos respiran juntos. | Tout le monde respire ensemble.
-K slowly | poco a poco | peu à peu
-C Vickhoff et al., Frontiers in Psychology (2013), "Music structure determines heart rate variability of singers"
+K beat | latir | battre
+C Vickhoff et al. 2013, Music structure determines heart rate variability of singers (abstract)
 
 @music,business saying 5 funny trumpet,office
 I do not like to {blow=tocar, soplar=souffler dans} my own <trumpet=trompeta=trompette>, but the [client=cliente=client] did say "not bad", and he is not a man who [shouts=grita=crie].
