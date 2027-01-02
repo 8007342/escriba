@@ -7,7 +7,7 @@ people_family.6 asleep = sleeping, napping
 food.4 milk = sugar, cream
 food.14 sugar = honey, syrup
 home.1 window = curtains, shutters ~ windows
-home.2 chair = armchair
+home.2 chair
 home.5 talk = speak
 home.8 steps = footsteps
 nature.2 flower = tulip
@@ -58,7 +58,7 @@ world.2 pineapple = olives, onions, anchovies
 world.5 bean = seed
 chemistry.1 gloves = goggles, glasses, mask, apron
 chemistry.6 colours ~ colors
-chemistry.8 metal = element
+chemistry.8 metal
 chemistry.10 back = away, aside
 chemistry.12 bus = tram, train, metro, subway
 physics.5 swing = oscillation

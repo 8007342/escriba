@@ -52,7 +52,7 @@ gardening.4 새싹 = 싹
 crochet_knitting.1 가위 = 줄자, 단추
 crochet_knitting.6 떴다 = 완성했다
 cooking.1 젓가락 = 국자, 주걱, 집게
-cooking.5 본 = 맞춘
+cooking.5 본다 = 맞춘다
 cooking.8 과자 = 쿠키
 music.3 악기 = 피아노, 드럼, 기타
 music.4 기타 = 피아노, 베이스
@@ -63,7 +63,7 @@ astronomy.2 비행기 = 새, 무지개, 연
 astronomy.9 거의 = 전혀
 world.1 커피 = 홍차, 녹차, 우유
 world.3 사진 = 그림, 미술
-world.6 씨앗 = 씨
+world.6 씨앗
 world.7 싫은가 = 귀찮은가
 chemistry.1 안경 = 고글, 가운 ~ 보안경
 chemistry.4 얼음 = 눈
@@ -102,21 +102,21 @@ sea.4 수영 = 입수, 물놀이
 food.4 피자 = 라면, 치킨
 travel_places.15 방 = 객실
 work.1 회사 = 사무실, 직장
-work.5 월급 = 보너스
+work.5 월급
 work.9 연차 = 반차
 astronomy.8 빛 = 햇빛
 chemistry.5 반응
-biology.2 씨앗 ~ 씨
-business.8 가격 = 값, 단가
+biology.2 씨앗
+business.8 가격 = 값
 business.14 장소 = 위치
-sea.3 파도 = 바닷물, 물결
-biology.3 피 = 혈액
+sea.3 파도
+biology.3 피
 work.3 소방관 = 소방대원
 technology.1 충전하기 ~ 충전
 food.23 잘 먹겠습니다
 home.11 다녀오겠습니다 = 갔다 올게요 ~ 다녀올게요
 feelings.11 고마워요 = 착하네요 ~ 고맙네요, 고맙습니다
-animals.6 거북 ~ 거북이
+animals.6 거북
 people_family.2 이모
 people_family.3 엄마
 people_family.9 사촌
@@ -275,3 +275,370 @@ sea.6 바다
 sea.7 게
 people_family.12 잘 자
 travel_places.21 가세요
+people_family.1b 저녁 = 아침, 점심, 오늘
+people_family.3b 아기 = 조카 ~ 애기
+people_family.4c 고양이 = 강아지, 동생
+people_family.8b 토요일 = 금요일, 일요일
+people_family.8c 반찬 = 음식, 과일
+people_family.11c 먼저 = 일찍
+food.1b 달걀 = 빵, 치즈 ~ 계란
+food.1c 두부 = 빵, 치즈, 양파
+food.1d 파 = 빵, 치즈, 양파, 감자
+food.2c 매일 = 날마다, 자주
+food.3b 눈물 = 콧물
+food.17c 달걀 ~ 계란
+food.21b 저녁 = 밥
+home.2b 창문 = 현관문, 문
+home.6c 방바닥 = 방
+home.7b 바닥 = 마당, 거실
+home.7c 이불 = 커튼, 양말
+body_health.4b 기침 = 열, 콧물
+nature.1c 다람쥐 = 토끼, 참새
+nature.2b 구름 = 갈매기, 배, 눈
+animals.4b 강아지 = 고양이, 개
+animals.18b 비 = 눈
+colors_shapes.1b 바나나 = 개나리, 해바라기
+colors_shapes.1c 병아리 = 개나리, 해바라기
+colors_shapes.2b 별 = 하트, 마름모
+colors_shapes.7b 사진 = 동영상
+colors_shapes.7c 배터리 = 카메라, 다리
+colors_shapes.9b 그림 = 사진, 작품
+time_calendar.3b 회의
+time_calendar.6b 결국 = 역시
+time_calendar.8b 약속 = 모임
+time_calendar.8c 출장 = 일
+travel_places.2b 여권 = 수건, 카메라, 모자
+travel_places.2c 양말 = 수건, 수영복, 비누
+travel_places.3b 왼쪽 = 오른쪽
+travel_places.5d 오른쪽 = 왼쪽
+travel_places.7b 호텔 = 역, 식당, 공항, 박물관
+travel_places.14b 킬로미터 ~ 킬로
+travel_places.15b 금요일 = 월요일, 토요일, 목요일
+travel_places.16b 버스 = 기차
+travel_places.16c 책 = 지도
+travel_places.18b 주민 = 사람, 가족
+travel_places.18c 동네 = 곳, 골목
+work.1b 버스 = 지하철, 길
+work.1c 사람 = 학생, 승객
+work.4b 창문 = 문, 서랍
+work.5c 왜 = 어째서
+work.7b 셔츠 = 정장, 양복
+work.7c 잠옷 = 반바지, 속옷
+work.9b 금요일 = 월요일, 목요일, 수요일
+work.9c 일
+school_science.1b 연필 = 볼펜, 공책, 가위
+school_science.1c 풀 = 볼펜, 공책, 가위
+school_science.2b 수학 = 영어, 국어, 과학
+school_science.5b 백성 = 국민, 사람들
+feelings.2b 선물 = 상, 꽃
+feelings.4b 친구 = 이모
+feelings.7b 가슴 = 심장
+clothing.2b 양말 = 치마, 속옷, 잠옷
+weather.3b 오후 = 저녁, 밤, 오전
+actions.1b 먹다 = 씻다, 공부하다
+actions.1c 쉬다 = 놀다
+actions.4b 바닥 = 길, 계단
+gardening.1b 물 = 거름, 비료
+gardening.6b 낮 = 하루
+gardening.8b 매일 = 날마다, 아침마다
+crochet_knitting.1b 바늘 = 실, 단추
+crochet_knitting.1c 차 = 커피, 우유
+crochet_knitting.2b 털실 = 실, 공
+crochet_knitting.7b 토요일 = 금요일, 수요일, 월요일
+cooking.1b 숟가락 = 국자, 접시, 컵
+cooking.1c 칼 = 국자, 접시, 컵
+cooking.2b 손 = 맨손
+cooking.2c 국 = 물, 라면
+cooking.8b 케이크 = 빵
+music.3b 밤 = 저녁, 오후
+music.4b 드럼 = 바이올린
+music.4c 박수
+music.4d 엄마 = 아빠, 모두, 동생
+music.9b 토요일 = 일요일, 금요일
+music.9c 옷 = 신발, 복장
+sports.3b 수건 = 모자, 간식
+sports.3c 운동화 = 모자, 간식
+sports.3d 물 = 모자, 간식
+sports.7b 아빠 = 엄마, 형
+astronomy.2b 달 = 비, 지구
+astronomy.2c 구름 = 지구, 비
+world.1b 주스 = 홍차, 녹차
+world.3b 영화 = 연극, 드라마
+world.3c 테니스 = 축구, 야구, 농구
+world.5b 손님 = 아저씨
+world.5c 피자 = 치킨, 음식
+world.7b 침대 = 소파, 책상
+world.9b 딸기 = 레몬, 키위
+chemistry.1b 장갑 = 가운, 저울
+chemistry.3c 약품 = 용액, 물
+chemistry.5b 선생님 = 교수님
+chemistry.5c 셔츠 = 옷, 바지
+chemistry.7b 비누 = 물
+chemistry.9b 레몬즙
+chemistry.11b 컵 = 그릇, 병
+chemistry.11d 엄마 = 아빠, 선생님
+chemistry.16c 생일 = 파티
+chemistry.17c 화요일 = 월요일, 금요일, 내일
+countries.19b 과자 = 차
+business.1b 오전 = 아침
+business.1c 오후 = 저녁, 밤
+business.3b 회의 = 면담, 발표
+business.3c 보고서 = 출장, 면담, 발표
+business.4b 펜 = 볼펜, 도장
+business.5b 회의 = 발표, 교육
+business.6c 물 = 주스, 음료수
+business.8b 의자 = 책상, 탁자, 모니터
+business.10b 자리 = 사무실, 회사
+business.11b 보통 = 대개, 이미
+business.14b 신제품 = 예산, 안전
+business.15b 수량 = 주문
+business.19b 영업
+business.19c 오후 = 저녁
+technology.1b 휴대폰 = 노트북, 전화기 ~ 핸드폰, 휴대 전화
+technology.1c 지금 = 현재, 겨우
+technology.2c 직원 = 주인, 사장님
+technology.9b 휴대폰 = 내비게이션 ~ 핸드폰, 휴대 전화
+technology.9c 신호 = 전파
+money_shopping.2b 모자 = 신발, 옷, 가방
+money_shopping.2c 오늘 = 이번 주
+money_shopping.3b 아이스크림 = 빵, 사탕
+money_shopping.4b 가방 = 장바구니
+art_books.1b 책 = 만화책, 소설
+art_books.2b 종이 = 연필, 스케치북
+holidays.2b 풍선 = 선물, 꽃
+holidays.2c 음악 = 선물, 노래, 꽃
+holidays.6c 회사 = 사무실
+holidays.8b 토요일 = 일요일, 주말, 금요일
+sea.2b 수박 = 튜브, 수건, 간식
+sea.2c 물 = 튜브, 수건, 간식
+sea.3c 이름
+home.11b 학교 = 학원
+feelings.11c 학생 = 총각, 아가씨
+people_family.2b 여동생
+people_family.3c 아빠
+people_family.4b 아버지
+people_family.9b 아들
+people_family.11b 내일
+food.2b 맛
+food.4b 치즈
+food.6b 초록색
+food.6c 씨
+food.7b 두부
+food.8b 물
+food.8c 직접
+food.17b 기름
+food.18b 빨간색
+food.21c 문
+home.1b 벗어
+home.3b 문
+home.4b 이불
+home.5b 리모컨
+home.5c 지금
+home.6b 전통
+home.10b 엘리베이터
+body_health.1b 분
+body_health.3b 어깨
+body_health.3c 무릎
+body_health.6b 하루
+body_health.7b 오늘
+body_health.7c 계단
+nature.1b 꽃
+nature.3b 밤하늘
+nature.3c 소원
+nature.6b 줄
+nature.6c 나무
+nature.7b 꽃
+nature.7c 사진
+nature.8b 용암
+animals.1b 상자
+animals.3b 왕
+animals.3c 다이어트
+animals.5b 손
+animals.5c 물
+animals.6b 집
+animals.8b 고래
+animals.8c 물고기
+animals.9b 얼룩말
+animals.13b 암컷
+animals.13c 알
+animals.16b 눈알
+animals.19b 도토리
+animals.19c 볼
+colors_shapes.3b 초록불
+colors_shapes.4b 파란색
+colors_shapes.4c 노란색
+colors_shapes.6b 빨간색
+colors_shapes.6c 안쪽
+colors_shapes.9c 상상
+numbers_math.2b 넷
+numbers_math.2c 둘
+numbers_math.4b 구구단
+numbers_math.6b 시간
+time_calendar.1b 화요일
+time_calendar.1c 수요일
+time_calendar.1d 금요일
+time_calendar.2b 오늘
+time_calendar.3c 오후
+travel_places.4b 왕복
+travel_places.5b 역
+travel_places.5c 문
+travel_places.6b 사람
+travel_places.8b 섬
+travel_places.8c 비행기
+travel_places.9b 짐
+travel_places.9c 호텔
+travel_places.12b 궁궐
+travel_places.13b 초록불
+travel_places.14c 시간
+travel_places.15c 밤
+travel_places.19b 호수
+work.3b 불
+work.3c 빨간
+work.4c 내일
+work.5b 오늘
+school_science.4b 글
+school_science.4c 하얀
+school_science.6b 문제
+school_science.6c 답
+school_science.7b 시험
+school_science.9b 산
+school_science.9c 온도
+school_science.10b 소식
+feelings.7c 물
+clothing.1b 손
+clothing.3b 바람
+clothing.4b 탈의실
+clothing.5b 양말
+clothing.6b 치마
+weather.1b 우산
+weather.2b 하늘
+weather.2c 손
+weather.4b 봄
+weather.4c 겨울
+weather.5b 날씨
+weather.6b 소리
+weather.6c 천둥
+weather.8b 기온
+actions.7b 머리
+actions.7c 양말
+actions.9b 버튼
+actions.9c 문
+gardening.1c 씨
+gardening.2b 가시
+gardening.3b 일주일
+gardening.4b 씨
+gardening.9b 흙
+gardening.9c 물
+crochet_knitting.7c 일요일
+cooking.3b 물
+cooking.3c 분
+cooking.4b 맛
+cooking.4c 소금
+cooking.5b 소고기
+cooking.6b 눈물
+music.2b 손가락
+music.3c 연주
+music.6b 악기
+music.7b 문
+music.7c 엘리베이터
+sports.2b 공
+sports.2c 팀
+sports.6b 발
+sports.9b 전통
+astronomy.1b 밤하늘
+astronomy.3b 달
+astronomy.4b 망원경
+astronomy.4c 고리
+astronomy.6b 철
+astronomy.6c 흙
+astronomy.8b 태양
+astronomy.8c 지구
+astronomy.9b 달
+astronomy.9c 바람
+world.2b 동물
+world.2c 대나무
+world.6b 열매
+world.6c 사실
+world.9c 고추
+chemistry.2b 바닷물
+chemistry.3b 문
+chemistry.4b 수증기
+chemistry.7c 손
+chemistry.9c 물
+chemistry.10b 물
+chemistry.11c 거품
+chemistry.12b 뚜껑
+chemistry.12c 소리
+chemistry.12d 가스
+chemistry.15b 이름표
+chemistry.15c 병
+chemistry.16b 공기
+chemistry.17b 실험실
+chemistry.18b 물
+chemistry.18c 기름
+chemistry.21b 우주
+physics.1b 해
+physics.1c 밤
+physics.3b 빛
+physics.3c 얼굴
+physics.4b 공기
+physics.6b 겨울
+physics.6c 문손잡이
+physics.8b 달
+physics.8c 공기
+physics.9b 나무
+biology.1b 잎
+biology.1c 꽃
+biology.2b 땅
+biology.2c 나무
+biology.3b 몸
+biology.4b 나비
+biology.4c 벌
+biology.5b 식물
+biology.5c 햇빛
+biology.5d 물
+biology.8b 우유
+biology.10b 몸무게
+biology.10c 에너지
+countries.2b 일본
+countries.6b 파란색
+countries.6c 빨간색
+countries.7b 도장
+countries.8b 지도
+countries.10b 수도
+countries.11b 얼음
+countries.11c 화산
+countries.12b 새벽
+countries.14b 탑승권
+countries.15b 아시아
+countries.16b 태국
+countries.17b 아프리카
+countries.20b 네모
+countries.20c 세계
+business.6b 의자
+business.6d 병
+business.10c 지금
+business.16b 시간
+technology.2b 와이파이
+technology.4b 전화
+technology.8b 시간
+technology.8c 접속
+money_shopping.8b 환불
+art_books.1c 하나
+art_books.4b 종이
+art_books.4c 제목
+art_books.7b 고양이
+holidays.1b 오늘
+holidays.1c 생일
+holidays.5b 가족
+holidays.6b 생일
+holidays.9b 아기
+sea.1b 바다
+sea.3b 모래
+sea.4b 깃발
+sea.6b 지구
+sea.6c 표면
+sea.7b 옆
+people_family.12b 꿈
+travel_places.21b 주인
+feelings.11b 할머니

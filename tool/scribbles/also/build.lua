@@ -61,6 +61,36 @@ local function helpOf(lang)
   return out
 end
 
+-- What stands right before or after the gap and depends on the sound of the
+-- word: a and an, an elided article, a Korean particle. Nil or what is wrong.
+-- Gender and number cannot be seen here.
+local vowel = '^[aeiouhAEIOUH\xC3\xC5]'
+local sensitive = {}
+for c in ('은 는 이 가 을 를 과 와 아 야 으 로 예 였'):gmatch('%S+') do sensitive[c] = true end
+local function closed(w)
+  local c = utf8.codepoint(w, utf8.offset(w, -1))
+  return c >= 0xAC00 and c <= 0xD7A3 and (c - 0xAC00) % 28 or 0
+end
+local function unlike(g, w)
+  local before, after = g.text:match('^(.-){}(.*)$')
+  if g.lang == 'en' then
+    local article = before:match('(%a+) $')
+    if article == 'a' and w:find('^[aeiouAEIOU]') then return 'a' end
+    if article == 'an' and not w:find('^[aeiouAEIOUhH]') then return 'an' end
+  elseif g.lang == 'fr' then
+    if before:find('’$') and not w:find(vowel) then return before:match('%S+$') end
+    local short = before:match('(%a+) $')
+    if short and ('|le|la|de|je|ne|ce|que|ma|ta|sa|'):find('|' .. short:lower() .. '|', 1, true) and w:find('^[aeiouAEIOU]') then return short end
+  elseif g.lang == 'ko' and after ~= '' then
+    local next_ = after:sub(1, (utf8.offset(after, 2) or #after + 1) - 1)
+    if sensitive[next_] then
+      local a, b = closed(g.seed), closed(w)
+      if next_ == '로' then a, b = a == 8 and 0 or a, b == 8 and 0 or b end
+      if (a == 0) ~= (b == 0) then return next_ end
+    end
+  end
+end
+
 for _, lang in ipairs(langs) do
   local all, byId = gaps.read(lang, tree .. '/docs/research/scribbles/content')
   local lists, listed, bad = gaps.lists(lang)
@@ -83,6 +113,8 @@ for _, lang in ipairs(langs) do
         for _, c in utf8.codes(w) do if not letters[c] and not (lang == 'ko' and c >= 0xAC00 and c <= 0xD7A3) then wrong(('"%s" has a letter no sentence has: %s'):format(w, utf8.char(c))) break end end
         if #txt.words(w) > #txt.words(x.seed) + 1 then wrong(('"%s" is too long for the place of "%s"'):format(w, x.seed)) end
         for _, o in ipairs(seen) do if w == o then wrong(('"%s" is there twice'):format(w)) end end
+        local at = unlike(g, w)
+        if at then wrong(('"%s" does not go with "%s" beside the gap'):format(w, at)) end
         if isWord and gaps.apart(w, x.seed) < 2 then wrong(('"%s" looks too much like "%s"'):format(w, x.seed)) end
         if isWord and said:find(' ' .. p .. ' ', 1, true) then wrong(('"%s" stands in the sentence or its title'):format(w)) end
         if isWord and (before[p] or help1[p]) then wrong(('"%s" is shown as a word or a meaning before the answer'):format(w)) end

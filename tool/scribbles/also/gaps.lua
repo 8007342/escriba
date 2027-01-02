@@ -24,6 +24,22 @@ local function list(pattern)
   return out
 end
 
+-- Whether what stands before or after a word belongs to the same word. Endings
+-- of Korean and what Arabic writes joined before a word do not; the content
+-- tool (text.lua) has the full rule and has checked every gap by it.
+local joined = {}
+for w in ('و ف ب ل ك ال لل وال بال فال كال ول وب'):gmatch('%S+') do joined[w] = true end
+local function cuts(lang, before, after)
+  if lang == 'ko' then
+    local c = before ~= '' and utf8.codepoint(before, utf8.offset(before, -1)) or 0
+    return c >= 0xAC00 and c <= 0xD7A3
+  elseif lang == 'ar' then
+    local head = before:match('[\xD8-\xDB\x80-\xBF]*$'):gsub('؟', ''):gsub('،', '')
+    return head ~= '' and not joined[head] or after:find('^[\xD8\xD9]') ~= nil and not after:find('^[؟،؛]') and not after:find('^؟') and not after:find('^،')
+  end
+  return before:find('[%w\xC3][\x80-\xBF]?$') ~= nil or after:find('^[%w\xC3]') ~= nil
+end
+
 -- Every gap for a whole word: { id = 'food.3b', lang, text with {}, seed, kind,
 -- title, exact, number (its place in the file), sentence (its line) }.
 function M.read(lang, content)
@@ -46,10 +62,7 @@ function M.read(lang, content)
         while true do
           local a, b = full:find(x.answer, at, true)
           if not a then error(('%s%s: "%s" does not stand in its sentence'):format(s.id, x.id, x.answer)) end
-          -- A whole word; what may be joined to it is the content tool's to check.
-          local before, after = full:sub(1, a - 1):match('[%w\xC3][\x80-\xBF]?$'), full:sub(b + 1):match('^[%w\xC3]')
-          local latin = lang == 'en' or lang == 'es' or lang == 'fr'
-          if not (latin and (before or after)) then nth = nth - 1 end
+          if not cuts(lang, full:sub(1, a - 1), full:sub(b + 1)) then nth = nth - 1 end
           if nth == 0 then add(id .. x.id, full:sub(1, a - 1) .. '{}' .. full:sub(b + 1), x.answer) break end
           at = b + 1
         end
