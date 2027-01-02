@@ -81,7 +81,7 @@ The gain is at the start, where the letters were in the way. After ten sessions 
 | en -> ja | average | 52 -> 55 -> 56 | 153 -> 160 -> 183 | 102 -> 105 -> 145 | 3.6 -> 3.5 -> 6.7 |
 | en -> ja | struggling | 35 -> 35 -> 35 | 117 -> 120 -> 118 | 59 -> 62 -> 73 | 4.3 -> 4.4 -> 4.3 |
 
-**Twice is not reached.** The able learner of a near language meets about 1.7 times the words of 1.3.0 by session 10 and 1.5 to 1.7 times by session 30, and knows that much more too. By session 10 about 210 of 300 cards are already new words; the rest are the easy cards a round opens and closes with, what was missed, and letters like ñ. By session 30 the reviews of so many words need their place. Some decks end before: see the words in all.
+**Twice is not reached.** The able learner of a near language meets about 1.7 times the words of 1.3.0 by session 10 and 1.55 to 1.85 times by session 30, and knows that much more too. By session 10 about 210 of 300 cards are already new words; the rest are the easy cards a round opens and closes with, what was missed, and letters like ñ. By session 30 the reviews of so many words need their place. Some decks end before: see the words in all.
 
 **The trade**, over 60 sessions (4 runs):
 
@@ -109,7 +109,7 @@ The gain is at the start, where the letters were in the way. After ten sessions 
 | es -> fr, able | reviews never more than a third | 211 / 564 / 887 | 5 / 15 | 518 / 751 | 370 |
 | es -> fr, able | reviews always first | 211 / 549 / 682 | 6 / 23 | 505 / 622 | 44 |
 
-Chosen: 5 and 15 days, and reviews a third until 15 are due. Shorter waits cost the able learner a fifth of the words. Longer ones give more still, but leave real people alone with a new word for three weeks on the word of a simulator. Keeping reviews at a third always gives most words, and a pile of 200 to 300 due ones. After session 30 reviews take two thirds of the cards, against half before: that is the price of the words met by then.
+Chosen: 5 and 15 days, and reviews a third until 15 are due. Shorter waits cost the able learner a fifth of the words. Longer ones give more still, but leave real people alone with a new word for three weeks on the word of a simulator. Keeping reviews at a third always gives most words, and a pile of 200 to 300 due ones. After session 30 reviews take two thirds to three quarters of the cards, against half before: that is the price of the words met by then.
 
 **Judgement, not research:** the limits for quick and readable, 5 and 15 days, the steps by results, a third, 15 waiting.
 
