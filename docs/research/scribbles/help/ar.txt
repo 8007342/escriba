@@ -55,6 +55,7 @@
 شربت | I drank | bebí | j'ai bu
 = the milk | la leche | le lait
 @food.3
+=c tea | té | thé
 الخبز | the bread | el pan | le pain
 !usage The greeting is two words: "morning of goodness". You may answer صباح النور, "morning of light". | El saludo son dos palabras: «mañana de bien». Se puede responder صباح النور, «mañana de luz». | La salutation, ce sont deux mots : « matin de bien ». On peut répondre صباح النور, « matin de lumière ».
 ~ صباح [ṣabāḥ] | morning | mañana | matin
@@ -141,6 +142,7 @@
 = sour | ácida | acide
 !idiom Said of someone who speaks badly of what they wanted and could not get. | Se dice de quien habla mal de lo que quería y no pudo conseguir. | Se dit de quelqu'un qui dénigre ce qu'il voulait et n'a pas pu avoir.
 @food.19
+=b night | noche | nuit
 الحمص | the chickpeas | los garbanzos | les pois chiches
 ليلة كاملة | a whole night | toda una noche | toute une nuit
 حتى | until | hasta que | jusqu'à ce que
@@ -164,6 +166,7 @@
 وكان | and it was | y estaba | et elle était
 = the key | la llave | la clé
 @home.5
+=b door | puerta | porte
 ثلاث | three | tres | trois
 وقل | and say | y di | et dis
 بسكويتا | biscuits | galletas | des biscuits
@@ -180,6 +183,7 @@
 = sleeping | dormir | dormir
 !joke The list asks for a tidy bed, and then to sleep in it "at once". | La lista pide hacer la cama y después dormir en ella «enseguida». | La liste demande de faire le lit, puis d'y dormir « tout de suite ».
 @home.8
+=b door | puerta | porte
 طوال الليل | all night long | toda la noche | toute la nuit
 إلا | except, only | excepto, solo | sauf, seulement
 لغة | the language of | la lengua de | la langue de
@@ -200,6 +204,7 @@
 @body_health.1
 = a doctor | médica | médecin
 @body_health.2
+=b soap | jabón | savon
 قبل | before | antes de | avant
 الأكل | eating | comer | manger
 = your hands | tus manos | tes mains
@@ -297,6 +302,7 @@
 كبيرتان | two big | dos grandes | deux grandes
 = the elephant | el elefante | l'éléphant
 @animals.3
+=b her eyes | sus ojos | ses yeux
 = the fish | el pez | le poisson
 @animals.4
 بيتها | her house | su casa | sa maison
@@ -349,6 +355,7 @@
 جدي | my grandfather | mi abuelo | mon grand-père
 = a horse | un caballo | un cheval
 @animals.14
+=c goodness (good morning) | el bien (buenos días) | le bien (bonjour)
 مفقود | lost | perdido | perdu
 يقول | says | dice | dit
 ولا | and not | y no | et ne... pas
@@ -368,6 +375,7 @@
 = Baraqish, the name of a dog | Baraqish, nombre de una perra | Baraqish, nom d'une chienne
 !idiom In the old story the dog Baraqish barked, and the enemy found her people. Said of someone whose own act harms their own side. | En el viejo relato la perra Baraqish ladró y el enemigo encontró a su gente. Se dice de quien perjudica a los suyos con sus propios actos. | Dans le vieux récit, la chienne Baraqish aboya et l'ennemi trouva les siens. Se dit de quelqu'un dont l'acte nuit à son propre camp.
 @animals.17
+=b roof | tejado | toit
 عاد | came back | volvió | est revenue
 إلى | to | a | à
 تحت | under | bajo | sous
@@ -382,6 +390,7 @@
 = walking | caminar | la marche
 !joke "Why do ducks fly south?" seems to ask "why south?". The answer takes it as "why fly?" | «¿Por qué vuelan al sur?» parece preguntar «¿por qué al sur?». La respuesta lo toma como «¿por qué volando?». | « Pourquoi volent-ils vers le sud ? » semble demander « pourquoi le sud ? ». La réponse le prend comme « pourquoi en volant ? ».
 @animals.19
+=c sleep | dormir | sommeil
 يحب | it likes | le gusta | il aime
 الطويل | the long | largo | long
 الغابة | the forest | el bosque | la forêt
@@ -395,6 +404,7 @@
 @colors_shapes.2
 = blue | azul | bleu
 @colors_shapes.3
+=c yellow | amarillo | jaune
 فنحصل على | and we get | y obtenemos | et nous obtenons
 الألوان | the colours | los colores | les couleurs
 @colors_shapes.4
@@ -498,6 +508,7 @@
 ~ يطير [yaṭīr] | flies; of time: goes by fast | vuela; del tiempo: pasa rápido | vole ; du temps : passe vite
 ~ الساعة [as-sāʿa] | the clock; also: the hour | el reloj; también: la hora | l'horloge ; aussi : l'heure
 @time_calendar.8
+=b year | año | année
 غيرها | the others | las demás | les autres
 زائد | extra | de más | en plus
 @time_calendar.9
@@ -512,6 +523,7 @@
 ~ قرن [qarn] | century: one ق | siglo: una ق | siècle : un ق
 ~ سنة [sana] | year: no ق | año: ninguna ق | année : aucun ق
 @time_calendar.10
+=c tea | té | thé
 لا يلبس | does not wear | no lleva | ne porte pas
 ساعة | a watch | un reloj | une montre
 ينظر | he looks | mira | il regarde
@@ -528,6 +540,7 @@
 @travel_places.3
 = fast | rápido | rapide
 @travel_places.4
+=c teeth | dientes | dents
 فرشاة أسنان | a toothbrush | un cepillo de dientes | une brosse à dents
 قبل | before | antes de | avant
 السفر | the journey | el viaje | le voyage
@@ -571,6 +584,7 @@
 إلى | to, for | a, de | à, de
 = benefits | beneficios | bienfaits
 @travel_places.13
+=c goodness (good evening) | el bien (buenas tardes) | le bien (bonsoir)
 حجز | a booking | una reserva | une réservation
 لليلتين | for two nights | para dos noches | pour deux nuits
 على | over, on | a, sobre | sur
@@ -618,6 +632,7 @@
 @work.1
 = the office | la oficina | le bureau
 @work.2
+=d the teacher | la maestra | la maîtresse
 = the cook | el cocinero | le cuisinier
 @work.3
 كبيرة | big | grande | grande
@@ -709,6 +724,7 @@
 فقد | for, because | pues | car
 = sad | triste | triste
 @feelings.3
+=c your state (how are you?) | tu estado (¿cómo estás?) | ton état (comment vas-tu ?)
 لم أنم | I did not sleep | no dormí | je n'ai pas dormi
 @feelings.4
 بلا | without | sin | sans
@@ -793,6 +809,7 @@
 إلا | except, only | excepto, solo | sauf, que
 = the snow | la nieve | la neige
 @weather.4
+=b cries | llora | pleure
 بلا | without | sin | sans
 = the cloud | la nube | le nuage
 @weather.5
@@ -815,6 +832,7 @@
 الصوت | sound | el sonido | le son
 = the thunder | el trueno | le tonnerre
 @weather.9
+=b street | calle | rue
 كبيرة | big | grande | grande
 والشارع | and the street | y la calle | et la rue
 وبعد | and after | y después de | et après
@@ -894,6 +912,7 @@
 تنام | are sleeping | duermen | dorment
 = quietly | en silencio | doucement
 @gardening.7
+=c water | agua | eau
 فيدخل | so that gets in | y así entra | et ainsi entre
 إليها | into it | en ella | dedans
 والماء | and water | y el agua | et l'eau
@@ -1065,10 +1084,12 @@
 بعد | after | después de | après
 = (of the) foot; كرة القدم: football | (del) pie; كرة القدم: fútbol | (du) pied ; كرة القدم : football
 @sports.3
+=c the hour (at ... o'clock) | la hora | l'heure
 في الساعة | at (the hour) | a las | à (l'heure)
 الجمعة | Friday | el viernes | vendredi
 = the match | el partido | le match
 @sports.4
+=b my dog | mi perro | mon chien
 ورائي | behind me | detrás de mí | derrière moi
 = my bicycle | mi bicicleta | mon vélo
 @sports.5
@@ -1087,6 +1108,7 @@
 وراء | behind | detrás de | derrière
 = the bus | el autobús | le bus
 @sports.7
+=b ten (with one: eleven) | diez (con uno: once) | dix (avec un : onze)
 كرة القدم | football | fútbol | football
 المقاعد | the benches | los bancos | les bancs
 من | those who | quienes | ceux qui
@@ -1218,6 +1240,7 @@
 القدر | the pot | la olla | la casserole
 = steam | vapor | vapeur
 @chemistry.4
+=b drinking | beber | boire
 > المختبر | the laboratory | el laboratorio | le laboratoire
 = eating | comer | manger
 @chemistry.5
@@ -1288,6 +1311,7 @@
 لكننا | but we | pero nosotros | mais nous
 = we taste | probamos | nous goûtons
 @chemistry.18
+=b laboratory | laboratorio | laboratoire
 كل وقت | all times | todo momento | tout moment
 تذكير | a reminder | un recordatorio | un rappel
 = protective | protectoras | de protection
@@ -1310,6 +1334,7 @@
 الزجاجة | the bottle | la botella | la bouteille
 = drink it | lo bebas | le bois
 @physics.1
+=c stone | piedra | pierre
 = heavy | pesada | lourde
 @physics.2
 ولا يهتم | and does not care | y no le interesa | et ne s'intéresse pas
@@ -1381,6 +1406,7 @@
 صحوت | I woke up | me desperté | je me suis réveillé
 = the butterfly | la mariposa | le papillon
 @biology.7
+=b water | agua | eau
 تصنع | make | fabrican | fabriquent
 بنفسها | by themselves | por sí mismas | elles-mêmes
 من | out of | de | à partir de
@@ -1388,6 +1414,7 @@
 أخضر | green | verde | verte
 = light | la luz | la lumière
 @biology.8
+=b the teacher | la maestra | la maîtresse
 حتى لا | so that not | para no | pour ne pas
 مثل | like | como | comme
 لماذا | why | por qué | pourquoi
@@ -1448,6 +1475,7 @@
 على | on, over | a, sobre | sur
 = Atlantic | Atlántico | Atlantique
 @countries.12
+=c pizza | pizza | pizza
 مثل | like | como | comme
 طويل | tall, long | alta, larga | haute, longue
 والبيتزا | and pizza | y la pizza | et la pizza
@@ -1489,6 +1517,7 @@
 > قارتين | two continents | dos continentes | deux continents
 = Europe | Europa | l'Europe
 @countries.20
+=c French | francés | français
 سويسرا | Switzerland | Suiza | la Suisse
 صغير | small | pequeño | petit
 لكن | but | pero | mais
@@ -1598,6 +1627,7 @@
 @technology.3
 = a charger | un cargador | un chargeur
 @technology.4
+=b word | palabra | mot
 فكلما | so every time | así que cada vez que | alors chaque fois que
 فكرة | an idea | una idea | une idée
 ذكية | clever | inteligente | intelligente
@@ -1694,6 +1724,7 @@
 اسمها | her name, its name | que se llama | qui s'appelle
 = the Mona Lisa | la Mona Lisa | la Joconde
 @art_books.5
+=c library | biblioteca | bibliothèque
 من المكتبة | from the library | de la biblioteca | à la bibliothèque
 عن | about | sobre | sur
 حتى الآن | until now | hasta ahora | jusqu'à maintenant
@@ -1733,6 +1764,7 @@
 > سري | secret | secreto | secret
 سارة | Sara | Sara | Sara
 @holidays.5
+=b red | rojo | rouge
 رأس | the head, the start of | la cabeza, el comienzo de | la tête, le début de
 حمراء | red | rojos | rouges
 لأن | because | porque | parce que
@@ -1783,6 +1815,7 @@
 الكلس | lime, chalk | cal | calcaire
 = the shell | la concha | le coquillage
 @sea.5
+=c sea | mar | mer
 ليس | is not | no es | n'est pas
 الأزرق | the blue | azul | bleue
 = the whale | la ballena | la baleine
