@@ -567,6 +567,8 @@ class WordComparison {
     final toDots = _distanceToDots(c, ref);
     final toMark = ref.marks.fold(double.infinity, (a, m) => math.min(a, m.distanceTo(c)));
     if (toMark < toDots && toMark < 0.4 * kWordEm) return false;
+    // Nor is a hook a dot where the word has a hamza and no dots (رأس).
+    if (ref.arabic && ref.dots.isEmpty && ref.marks.isNotEmpty && pathLength(s) > 1.4 * e) return false;
     final onLetters = s.fold(0.0, (a, p) => a + math.min(20.0, _at(ref.dt, ref.skeleton, p.x, p.y))) / s.length;
     if (e <= 0.19 * kWordEm) {
       return onLetters > 2.5 && (onLetters > 6 || toDots < 0.3 * kWordEm || e < 0.06 * kWordEm || !ref.dotsPlaced);
