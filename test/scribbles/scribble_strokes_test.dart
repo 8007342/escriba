@@ -52,7 +52,7 @@ void main() {
         // than on a card.
         await tester.tap(find.byKey(const Key('practice-hint')));
         await until(tester, () => c.hint.step == HintStep.full);
-        await tester.pump(const Duration(milliseconds: 1300));
+        await tester.pump(const Duration(milliseconds: 3000));
         expect(c.hint.strokes, isFalse);
       } else {
         // In a new alphabet the model is there from the start.
@@ -76,7 +76,7 @@ void main() {
       expect(c.hint.help, HintStep.strokes.name);
 
       // Played again over the ink, and rubbed out meanwhile: the strokes go
-      // at the pen, the ink too, and the help comes back in its time.
+      // at the pen, the ink too, and they come back only when asked for.
       c.hint.tap();
       await tester.pump();
       expect(c.hint.strokes, isTrue);
@@ -86,7 +86,11 @@ void main() {
       expect(c.ink.inkStrokes, isEmpty);
       expect(find.byType(StrokeOrderDemo), findsNothing);
       expect(tester.takeException(), isNull);
-      await until(tester, () => c.hint.strokes);
+      await tester.pump(const Duration(minutes: 3));
+      expect(c.hint.strokes, isFalse);
+      await tester.tap(find.byKey(const Key('practice-hint')));
+      await tester.pump();
+      expect(find.byType(StrokeOrderDemo), findsOneWidget);
       await closeApp(tester, s);
     });
   }

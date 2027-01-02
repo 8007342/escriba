@@ -337,6 +337,7 @@ class ScriptInfo {
       // Never 'han': a kanji without its own file shows no order rather than
       // the Chinese one.
       refSets: ['kana', 'kanji'],
+      wordRefSets: ['kanji_words'],
       cjk: true,
       guide: GuideKind.tianZiGe,
     ),

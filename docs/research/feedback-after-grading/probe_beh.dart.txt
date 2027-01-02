@@ -1,0 +1,88 @@
+// Temporary probe (r4-feedback research): what happens to a right letter moved up or down.
+import 'dart:math' as math;
+
+import 'package:escriba/app/note_texts.dart';
+import 'package:escriba/app/script_info.dart';
+import 'package:escriba/grading/grading.dart';
+import 'package:flutter/painting.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../../test/grading/variant_harness.dart';
+import '../../test/grading/word_harness.dart';
+import '../../test/helpers.dart';
+import 'hands.dart';
+
+void main() {
+  const only = String.fromEnvironment('ONLY');
+  const scripts = String.fromEnvironment('SCRIPTS', defaultValue: 'arab');
+  testWidgets('shifted letters', (tester) async {
+    await tester.runAsync(() async {
+      await loadUiFonts();
+      await loadScriptFonts();
+      final catalog = await WordBench.loadCatalog();
+      for (final script in scripts.split(',')) {
+        final info = ScriptInfo.of(script);
+        final items = [for (final it in catalog.itemsForScript(script)) if (it.glyph.runes.length == 1) it];
+        final font = info.styles.first.fontFamily, style = TextStyle(fontFamily: font);
+        final renderer = ReferenceMaskRenderer(maxEntries: 400);
+        // counts: shift -> (trials, failed, failed-with-each-note)
+        final stat = <String, Map<String, int>>{};
+        for (final (i, it) in items.indexed) {
+          if (only.isNotEmpty && !only.contains(it.glyph)) continue;
+          final frame = harnessFrame(square: info.cjk, text: it.glyph);
+          Future<ReferenceMask> render(String g) => renderer.render(g, style, frame, styleKey: font);
+          final target = await render(it.glyph), box = await render(missingGlyph);
+          if (looksLikeTofu(target, box)) continue;
+          final confs = [
+            for (final c in [...catalog.confusablesOf(it), ?catalog.falseFriendOf(it)])
+              if (c.glyph != it.glyph && c.glyph.runes.length == 1)
+                if (await render(c.glyph) case final m when !looksLikeTofu(m, box)) m,
+          ];
+          final sets = ScriptInfo.refSetsForGrading(script);
+          final ref = sets.isEmpty ? null : loadRef(it.glyph, sets);
+          final comps = [for (final o in items) if (o.glyph != it.glyph && !confs.any((c) => c.glyph == o.glyph)) await render(o.glyph)];
+          Assessment grade(List<List<P2>> ink) => const GradingPipeline().run(
+            strokes: strokesOf(ink), frame: frame, target: target, confusables: confs, competitors: comps,
+            profile: StyleProfile.defaultFor(info.gradingKey), reference: ref);
+          for (var s = 0; s < 3; s++) {
+            final v = Variant('hand', natural(100 + 7 * i + s));
+            final ink = ref != null ? pointsOf(strokesFromRef(ref, ref.isCellSpace ? frame : emFrame(frame), v)) : pointsOf(strokesFromMask(target, frame, Variant('hand', natural(100 + 7 * i + s))));
+            final b = Bounds.of(ink.expand((x) => x))!;
+            final size = math.max(b.width, b.height);
+            if (!grade(ink).legible) continue;
+            for (final k in [-0.5, -0.4, -0.3, -0.22, -0.15, -0.1, 0.0, 0.1, 0.15, 0.22, 0.3, 0.4, 0.5]) {
+              final moved = [for (final l in ink) [for (final p in l) p + P2(0, k * size)]];
+              final a = grade(moved);
+              final c = NoteContext(text: it.glyph, script: info.gradingKey, ink: moved);
+              final n = chooseNote(a, c);
+              final key = k.toStringAsFixed(2);
+              final m = stat[key] ??= {};
+              m['n'] = (m['n'] ?? 0) + 1;
+              if (!a.legible) {
+                m['failed'] = (m['failed'] ?? 0) + 1;
+                m['note:${n?.id.name}'] = (m['note:${n?.id.name}'] ?? 0) + 1;
+                final f = Form.of(a, c);
+                final sure = f != null && f.lineOff >= 1 && (f.down < 0) == (k < 0);
+                m[sure ? 'formSaysSo' : 'formSilent'] = (m[sure ? 'formSaysSo' : 'formSilent'] ?? 0) + 1;
+              }
+              if (only.isNotEmpty && s == 0) {
+                final f = Form.of(a, c);
+                // ignore: avoid_print
+                print('${it.glyph} shift $key legible=${a.legible} match=${a.scores.match.toStringAsFixed(2)} pos=${a.scores.position.toStringAsFixed(2)} '
+                    'ref=${ref != null} order=${a.order?.countOk} keys=${a.feedbackKeys} conf=${a.confusedWith} m=${a.confusableMatches.map((g, v) => MapEntry(g, v.toStringAsFixed(2)))} '
+                    'drop=${(a.measures['drop'] as double?)?.toStringAsFixed(2)} down=${f?.down.toStringAsFixed(2)} lineOff=${f?.lineOff.toStringAsFixed(2)} '
+                    'note=${n == null ? null : noteText(n)}');
+              }
+            }
+          }
+        }
+        // ignore: avoid_print
+        print('== $script');
+        for (final k in stat.keys) {
+          // ignore: avoid_print
+          print('$k ${stat[k]}');
+        }
+      }
+    });
+  }, timeout: const Timeout(Duration(minutes: 20)));
+}

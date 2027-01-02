@@ -247,12 +247,31 @@ void main() {
     expect(painted[layers[1]], inInclusiveRange(1, 22));
   });
 
+  testWidgets('a tap on the eye shows the first ink within a tenth of a second', (t) async {
+    for (final direction in TextDirection.values) {
+      for (final (text, square) in [('ма', false), ('мамамама', false), ('猫が', true)]) {
+        final (hint, _) = await pump(t, direction: direction, text: text, square: square);
+        hint.tap();
+        await t.pump();
+        await t.pump(ms * 100);
+        final d = await pixels(t);
+        var n = 0;
+        for (var i = 0; i < d.lengthInBytes; i += 4) {
+          if (d.getUint8(i) < 235) n++;
+        }
+        expect(n, greaterThan(60), reason: '$text $direction');
+        expect(hint.sweep, lessThan(0.7), reason: 'the rest follows');
+        await t.pumpWidget(const SizedBox());
+      }
+    }
+  });
+
   testWidgets('the model appears along the writing direction, and the pen does not stop it', (t) async {
     for (final direction in TextDirection.values) {
       final (hint, _) = await pump(t, direction: direction);
       hint.tap();
       await t.pump();
-      await t.pump(hintWaits(HintInputs(state: MasteryState.acquired, strokes: 8, characters: 4, known: .5, fullShown: 0, patience: ms * 3000)).fadeIn * 0.5);
+      await t.pump(hintWaits(HintInputs(state: MasteryState.acquired, strokes: 8, characters: 4, known: .5, fullShown: 0, patience: ms * 3000)).fadeIn * 0.35);
       hint.penDown(const Offset(0.9, 0.5));
       final d = await pixels(t);
       int ink(double from, double to) {

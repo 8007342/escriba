@@ -24,4 +24,18 @@ Research and numbers: `docs/research/pace-by-distance.md`.
 
 ## Numbers
 
-See the end of this file (before and after).
+Simulated average learners, 8 runs each, 30 cards a session; before (1.3.0) -> after. Made by `test/learning/pace_tables_test.dart`, which also has weak and strong ones and more pairs. Nobody here is a real person: the numbers compare rules, they do not say how long anyone needs.
+
+| pair | card of the first word | letters asked alone, session 1 | words met by 5 | by 10 | by 30 | reviews a session, 2-10 | 11-30 | most in one |
+|---|---|---|---|---|---|---|---|---|
+| en -> es | 1 -> 1 | 16 -> 8 | 56 -> 61 | 104 -> 109 | 234 -> 232 | 2.5 -> 2.1 | 10.8 -> 11.5 | 22 -> 21 |
+| es -> fr | 1 -> 1 | 22 -> 10 | 46 -> 69 | 102 -> 109 | 226 -> 240 | 2.2 -> 2.2 | 11.1 -> 11.3 | 21 -> 24 |
+| fr -> it | 1 -> 1 | 12 -> 7 | 65 -> 66 | 108 -> 110 | 207 -> 209 | 3.0 -> 3.0 | 11.5 -> 11.8 | 24 -> 22 |
+| es -> ru | 12 -> 5 | 25 -> 23 | 27 -> 32 | 68 -> 72 | 200 -> 206 | 1.0 -> 1.0 | 9.0 -> 9.2 | 19 -> 19 |
+| en -> el | 18 -> 5 | 28 -> 25 | 23 -> 31 | 70 -> 75 | 196 -> 201 | 0.8 -> 1.0 | 9.2 -> 9.5 | 20 -> 20 |
+| en -> ar | 21 -> 8 | 28 -> 26 | 26 -> 25 | 69 -> 76 | 215 -> 215 | 0.9 -> 0.7 | 8.1 -> 8.5 | 20 -> 20 |
+| es -> ko | 33 -> 4 | 30 -> 26 | 19 -> 24 | 53 -> 56 | 171 -> 181 | 1.6 -> 1.4 | 5.1 -> 6.1 | 20 -> 18 |
+
+The gain is at the start, where the letters were in the way. After ten sessions the words themselves set the pace, and their repetitions are the same as before.
+
+Stored progress: the store of 1.2.1 (`test/app/stored_words_test.dart`) opens with every state and date as it was, and no more is due than it was.

@@ -31,13 +31,13 @@ enum PracticeLeaf {
 
   /// Reached by its own large label.
   scribble('scribbles', NotebookPalette.lime, 'scribbles'),
-  pen('Pen & ink', NotebookPalette.orange, 'pen and ink'),
-  hand('Hand', NotebookPalette.purple, 'hand: finger, left hand and checking'),
-  voice('Voice', NotebookPalette.pink, 'voice and languages'),
-  eye('Eye', NotebookPalette.blue, 'eye: size, hints and corrections'),
-  ideas('Ideas', NotebookPalette.lime, 'what the scribbles are about');
+  pen('Pen & ink', NotebookPalette.orange, 'ink: the pen and its colour', 'ink'),
+  hand('My hand', NotebookPalette.purple, 'hand: left hand, finger, size, checking and going on', 'hand'),
+  voice('Voice', NotebookPalette.pink, 'voice: what is read aloud', 'voice'),
+  eye('Help', NotebookPalette.blue, 'help: hints and notes on my writing', 'help'),
+  ideas('What I practise', NotebookPalette.lime, 'topics: languages, and what Scribbles are about', 'topics');
 
-  const PracticeLeaf(this.label, this.color, this.spoken);
+  const PracticeLeaf(this.label, this.color, this.spoken, [this.short = '']);
 
   /// The run's pages, with a tag on the side, in page order.
   static const tagged = [start, overview, now];
@@ -50,6 +50,9 @@ enum PracticeLeaf {
   /// Handwritten on the sticky note, or the title of a settings page.
   final String label;
   final Color color;
+
+  /// The one word under the drawing of a settings page.
+  final String short;
 
   /// Its accessibility label.
   final String spoken;

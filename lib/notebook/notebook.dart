@@ -21,6 +21,7 @@ import 'paper_page.dart';
 import 'paper_painter.dart';
 import 'pages/pages.dart';
 import 'spiral_painter.dart';
+import 'tab_notes.dart';
 import 'top_tabs.dart';
 
 /// Geometry of the notebook for one screen size.
@@ -411,6 +412,20 @@ class NotebookState extends State<Notebook> with TickerProviderStateMixin {
               ..._pages(layout),
               ..._touches(layout, c.biggest),
               ...scribblesOver(layout, this),
+              Positioned.fill(
+                child: TabNotes(
+                  practice: widget.viewModels.practice,
+                  page: layout.pages.first,
+                  open: _here.section == Section.practice ? _leaf : null,
+                  lies: _from == null && (widget.reveal?.isCompleted ?? true),
+                  tabs: {
+                    for (final t in _topTabs(layout))
+                      if (t.icon != null)
+                        for (final l in settingsShareOneTab(layout) ? PracticeLeaf.settings : [t.leaf!]) l: t.left + t.width / 2,
+                  },
+                  onOpen: openPracticeLeaf,
+                ),
+              ),
               if (_from == null) ..._sectionTabs(layout, under: false),
               _spiral(layout),
               ..._dogEars(layout),
@@ -443,7 +458,7 @@ class NotebookState extends State<Notebook> with TickerProviderStateMixin {
           onBack: backToExercise,
           onSection: (s) => goTo(s),
           settingsTabs: side == PageSide.single && MediaQuery.sizeOf(context).width < 600
-              ? [for (final l in PracticeLeaf.settings) if (_focus.$5 || l != PracticeLeaf.ideas) l]
+              ? PracticeLeaf.settings
               : const [],
         ),
       ),
@@ -596,7 +611,7 @@ class NotebookState extends State<Notebook> with TickerProviderStateMixin {
                 : MarkerTab(
                     color: t.color,
                     label: t.label ?? '',
-                    drawing: t.icon == null ? null : DrawnIconView(t.icon!, size: math.min(t.width * 0.72, room * 0.66)),
+                    drawing: t.icon == null ? null : _drawing(t, layout),
                     edge: TabEdge.top,
                     active: _isOpen(t),
                     faint: _focus.$2.contains(t.mode),
@@ -608,6 +623,27 @@ class NotebookState extends State<Notebook> with TickerProviderStateMixin {
         ),
       for (final t in edgeTags(layout)) _edgeTag(t, active: _section == Section.practice && t.leaf == _leaf),
     ];
+  }
+
+  /// A settings tab: its drawing and its name; the one tab of a phone stands
+  /// for all of them.
+  Widget _drawing(TopTab t, NotebookLayout layout) {
+    final room = layout.topRoom;
+    if (settingsShareOneTab(layout)) return DrawnIconView(DrawnIcon.sliders, size: math.min(t.width * 0.66, room * 0.6));
+    if (!t.named(room)) return DrawnIconView(t.icon!, size: math.min(t.width * 0.72, room * 0.66));
+    final word = (room * 0.33).clamp(14.0, 20.0);
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        DrawnIconView(t.icon!, size: room * 0.9 - 4 - word),
+        Text(
+          t.leaf!.short,
+          maxLines: 1,
+          softWrap: false,
+          style: TextStyle(fontFamily: NotebookFonts.title, fontWeight: FontWeight.w700, fontSize: word, height: 0.9, color: NotebookPalette.ink),
+        ),
+      ],
+    );
   }
 
   Widget _edgeTag(EdgeTag t, {required bool active}) => Positioned.fromRect(
