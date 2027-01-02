@@ -6,7 +6,7 @@ import 'sketch.dart';
 import 'theme.dart';
 
 /// The small ballpoint drawings of the settings tabs.
-enum DrawnIcon { pen, hand, mouth, eye, bulb }
+enum DrawnIcon { pen, hand, mouth, eye, bulb, book, sliders }
 
 /// [icon] drawn in ballpoint on a square of [size].
 class DrawnIconView extends StatelessWidget {
@@ -44,6 +44,10 @@ class DrawnIconPainter extends CustomPainter {
         _eye(canvas, line, thin);
       case DrawnIcon.bulb:
         _bulb(canvas, line, thin);
+      case DrawnIcon.book:
+        _book(canvas, line, thin);
+      case DrawnIcon.sliders:
+        _sliders(canvas, line);
     }
     canvas.restore();
   }
@@ -231,6 +235,52 @@ class DrawnIconPainter extends CustomPainter {
           ..lineTo(30.2, 11.8),
         thin,
       );
+  }
+
+  /// An open book: an A on one page, a small star on the other.
+  void _book(Canvas canvas, Paint line, Paint thin) {
+    final left = Path()
+      ..moveTo(16, 9)
+      ..cubicTo(12.4, 5.8, 7.4, 5.4, 2.4, 6.8)
+      ..lineTo(2.2, 25)
+      ..cubicTo(7.6, 23.8, 12.6, 24.2, 16, 27.4);
+    final right = Path()
+      ..moveTo(16, 9)
+      ..cubicTo(19.8, 5.6, 24.8, 5.2, 29.8, 6.6)
+      ..lineTo(29.6, 24.8)
+      ..cubicTo(24.4, 23.8, 19.4, 24.4, 16, 27.4);
+    final star = Path();
+    for (var i = 0; i <= 5; i++) {
+      final p = const Offset(22.8, 15.4) + Offset.fromDirection(-math.pi / 2 + i * 4 * math.pi / 5, 4.4);
+      i == 0 ? star.moveTo(p.dx, p.dy) : star.lineTo(p.dx, p.dy);
+    }
+    canvas
+      ..drawPath(left, _fill(const Color(0xCCFFFFFF)))
+      ..drawPath(right, _fill(const Color(0xCCFFFFFF)))
+      ..drawPath(star, _fill(const Color(0xFFFFE45C)))
+      ..drawPath(star, thin)
+      ..drawPath(
+        Path()
+          ..moveTo(5.8, 19.6)
+          ..lineTo(9.3, 10.4)
+          ..lineTo(12.6, 20)
+          ..moveTo(7.2, 16.6)
+          ..lineTo(11.6, 16.8),
+        line,
+      )
+      ..drawPath(left, line)
+      ..drawPath(right, line)
+      ..drawLine(const Offset(16, 9), const Offset(16, 27.2), thin);
+  }
+
+  /// Three sliders: all the settings pages behind one tab.
+  void _sliders(Canvas canvas, Paint line) {
+    for (final (y, x, fill) in const [(8.0, 21.0, Color(0xFFFFC98A)), (16.4, 10.0, Color(0xFFFFA8C8)), (24.8, 18.0, Color(0xFF9FD8F5))]) {
+      canvas
+        ..drawLine(Offset(3, y + 0.3), Offset(29.2, y - 0.3), line)
+        ..drawCircle(Offset(x, y), 3.4, _fill(fill))
+        ..drawCircle(Offset(x, y), 3.4, line);
+    }
   }
 
   @override
