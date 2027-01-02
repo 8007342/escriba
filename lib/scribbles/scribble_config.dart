@@ -27,8 +27,13 @@ abstract final class ScribbleConfig {
   /// Templates not shown again at once.
   static const recentTemplates = 5;
 
-  /// A learner's topics are filled up to this many sentences in a language.
-  static const enough = 30;
+  /// How long a sentence rests before it comes back with another word missing,
+  /// and before the same word is asked again: unanswered, or answered. Until
+  /// then the topic's neighbours fill in, and then every other topic.
+  static const apart = Duration(days: 3), restsOpen = Duration(days: 7), restsDone = Duration(days: 21);
+
+  /// What was shown less than this ago comes only when there is nothing else.
+  static const session = Duration(hours: 4);
 
   /// A beginner's share of single letters (the Mix gives words a quarter), the
   /// chance of a short word from which none are left (the Mix's own limit for

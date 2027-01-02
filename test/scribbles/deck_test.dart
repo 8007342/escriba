@@ -36,17 +36,16 @@ void main() {
 
   test('every sentence once, then all again in another order, never twice running', () {
     final d = deal(languages: {'es': es, 'en': en});
-    final n = es.length + en.length;
-    final first = [for (var i = 0; i < n; i++) d.next(_now)!.id];
+    String text(ScribbleSentence s) => '${s.lang} ${s.full}';
+    final n = {...es.map(text), ...en.map(text)}.length;
+    final first = [for (var i = 0; i < n; i++) text(d.next(_now)!)];
     expect(first.toSet(), hasLength(n));
-    expect(d.epoch, 0);
-    final second = [for (var i = 0; i < n; i++) d.next(_now)!.id];
-    expect(second.toSet(), hasLength(n));
+    final second = [for (var i = 0; i < n; i++) text(d.next(_now)!)];
     expect(second, isNot(first));
-    expect(second.first, isNot(first.last));
-    for (var i = 1; i < 2 * n; i++) {
-      final l = [...first, ...second];
-      expect(l[i], isNot(l[i - 1]));
+    final l = [...first, ...second];
+    for (var i = 1; i < l.length; i++) {
+      // Those shown longest ago come back first.
+      expect(l.sublist(i - 100 < 0 ? 0 : i - 100, i), isNot(contains(l[i])));
     }
   });
 
@@ -63,7 +62,7 @@ void main() {
     }
   });
 
-  test('those not answered yet come first in a new round, and a restart changes nothing', () {
+  test('those not answered yet come back sooner, and a restart changes nothing', () {
     var d = deal(), e = deal();
     for (var i = 0; i < es.length; i++) {
       final s = d.next(_now)!;
@@ -79,10 +78,8 @@ void main() {
       for (var i = 0; i < es.length; i++)
         d.isDone(d.next(_now)!),
     ];
-    expect(d.epoch, 1);
-    // A kind of blank can run out of new ones a little before the other.
-    expect(done.take(es.length ~/ 5).where((x) => x), isEmpty);
-    expect(done.skip(es.length * 9 ~/ 10).where((x) => !x), isEmpty);
+    // Every other one was answered.
+    expect(done.where((x) => x).length / done.length, lessThan(0.45));
   });
 
   test('the app opened again soon shows the same page, later the next one', () {
@@ -145,13 +142,20 @@ void main() {
   });
 
   group('topics', () {
-    test('one small topic is filled with its neighbours', () {
-      final small = [...es.where((s) => s.topics.contains('chemistry')).take(12), ...es.where((s) => !s.topics.contains('chemistry'))];
-      final got = sentencesFor(small, ticked: {'chemistry'});
-      expect(got, hasLength(30));
-      expect(got.where((s) => s.topics.contains('chemistry')), hasLength(12));
-      final near = {for (final s in got.take(12)) ...s.topics};
-      expect(got.skip(12).where((s) => near.contains(s.topics.first)), isNotEmpty);
+    test('a topic that ran out is filled with its neighbours, then with any, before anything comes twice', () {
+      const topics = [['chemistry'], ['chemistry', 'cooking'], ['cooking'], ['cooking', 'food'], ['sea'], ['music']];
+      final few = [
+        for (final (i, t) in topics.indexed)
+          for (var k = 0; k < 10; k++) ScribbleSentence(lang: 'es', number: 10 * i + k, id: 'x$i$k', text: 'Uno $i $k {}.', answer: 'dos', topics: t),
+      ];
+      var d = deal(languages: {'es': few}, picked: 'chemistry');
+      final got = [for (var i = 0; i < 60; i++) d.next(_now)!];
+      expect(got.take(20).every((s) => s.topics.contains('chemistry')), isTrue);
+      expect(got.skip(20).take(20).every((s) => s.topics.first == 'cooking'), isTrue);
+      expect(got.toSet(), hasLength(60));
+      // After some weeks the topic's own come back first.
+      d = deal(languages: {'es': few}, picked: 'chemistry', deck: d.deckJson);
+      expect(d.next(_now.add(const Duration(days: 30)))!.topics, contains('chemistry'));
     });
 
     test('a topic picked for Scribbles gives only its own', () {
@@ -171,15 +175,49 @@ void main() {
       expect(sentencesFor(es, ticked: {...topicsBeforeScribbles}..remove('food')).length, lessThan(es.length));
     });
 
-    test('other topics start a new shuffle and keep what was answered', () {
-      final d = deal();
-      final s = d.next(_now)!;
-      d.answered(s);
-      final other = deal(ticked: {'music'}, deck: d.deckJson, done: d.doneJson);
-      expect(other.epoch, 1);
-      expect(other.current, isNull);
-      expect(other.isDone(s), isTrue);
-      expect(other.next(_now)!.id, isNot(s.id));
+    test('what was shown outlasts other topics, other languages and more sentences', () {
+      var d = deal(languages: {'es': es.take(300).toList()}, picked: 'food');
+      final before = {for (var i = 0; i < 15; i++) d.next(_now)!.full};
+      for (final (languages, picked) in [
+        ({'es': es.take(300).toList()}, null),
+        ({'es': es, 'en': en}, 'food'),
+        ({'es': es}, 'cooking'),
+        ({'es': es}, 'food'),
+      ]) {
+        d = deal(languages: languages, picked: picked, deck: d.deckJson, done: d.doneJson);
+        expect(d.current, isNull, reason: 'the next one, not the last again');
+        for (var i = 0; i < 12; i++) {
+          final s = i == 0 ? d.reopen(_now)! : d.next(_now)!;
+          expect(before.add(s.full), isTrue, reason: '${s.id} again');
+        }
+      }
+    });
+
+    test('a deck of 1.3.0 keeps what it had shown', () {
+      final shown = SentenceSet();
+      for (final s in es.take(200)) {
+        shown.add(s.number);
+      }
+      final d = deal(deck: {
+        'seed': 5, 'epoch': 2, 'pos': 200, 'key': '1', 'shownAt': _now.millisecondsSinceEpoch, 'last': es[3].id, //
+        'shown': {'es': shown.encode()},
+      });
+      final texts = {for (final s in es.take(200)) s.full};
+      for (var i = 0; i < 100; i++) {
+        expect(texts, isNot(contains(d.next(_now)!.full)));
+      }
+    });
+
+    test('a sentence with another word missing waits for the others, and some days', () {
+      ScribbleSentence gap(int i, int k) => ScribbleSentence(
+        lang: 'es', number: 2 * i + k, id: 'x$i.$k', answer: k == 0 ? 'uno' : 'dos', text: k == 0 ? '{} dos $i' : 'uno {} $i', topics: const ['food']);
+      final few = [for (var i = 0; i < 10; i++) for (var k = 0; k < 2; k++) gap(i, k)];
+      var d = deal(languages: {'es': few});
+      final first = [for (var i = 0; i < 10; i++) d.next(_now)!];
+      expect({for (final s in first) s.full}, hasLength(10));
+      d = deal(languages: {'es': few}, deck: d.deckJson);
+      final later = [for (var i = 0; i < 10; i++) d.next(_now.add(const Duration(days: 4)))!];
+      expect({for (final s in [...first, ...later]) s.id}, hasLength(20), reason: 'the other gap of each');
     });
 
     test('no language, no deck; damaged storage, a new one', () {
