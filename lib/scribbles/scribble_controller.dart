@@ -1214,10 +1214,15 @@ class ScribbleController extends ChangeNotifier implements WritingBoxView {
       facts: facts,
     )).withHighlight(other == null && !seen.ugly ? teacher.highlight(a, w.text) : teacher.highlight(a, w.text)?.withoutMarks);
     if (too case final o?) {
+      // Of the word that was written, only its big or small letter is spoken of.
+      final spelling = teacher.note?.id == NoteId.letterCase ? teacher.hint : null;
       feedback = feedback!.withHints([
-        FeedbackNote('${o.same ? 'that is right too' : 'that fits too'}! the sentence had: ${x.answer}', FeedbackTone.good),
-        // Of the word that was written, only its big or small letter is spoken of.
-        if (teacher.note?.id == NoteId.letterCase) ?teacher.hint,
+        FeedbackNote(switch ((o.same, spelling)) {
+          (_, _?) => 'fits too! it had: ${x.answer}',
+          (true, _) => 'that is right too! the sentence had: ${x.answer}',
+          _ => 'that fits too! the sentence had: ${x.answer}',
+        }, FeedbackTone.good),
+        ?spelling,
       ]);
     }
     reward = a.byEye || other != null ? null : _rewards.decide(facts);

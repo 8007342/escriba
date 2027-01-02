@@ -130,10 +130,10 @@ void main() {
 
     for (final (also, off, notes) in [
       // The capital is asked of the word that was written, for its own reason.
-      ('Soccer', [0], ['that fits too! the sentence had: Football', 'A sentence starts with a big letter: Soccer.']),
+      ('Soccer', [0], ['fits too! it had: Football', 'A sentence starts with a big letter: Soccer.']),
       ('Soccer', <int>[], ['that fits too! the sentence had: Football']),
-      ('Hungary', [0], ['that fits too! the sentence had: Football', 'Hungary is a country, so it starts with a big H.']),
-      ('chess', [0], ['that fits too! the sentence had: Football', 'I can read it. Here chess starts with a small c.']),
+      ('Hungary', [0], ['fits too! it had: Football', 'Hungary is a country, so it starts with a big H.']),
+      ('chess', [0], ['fits too! it had: Football', 'I can read it. Here chess starts with a small c.']),
     ]) {
       testWidgets('another word in another case is right: $also, $off', (tester) async {
         ScribbleController.source = _Source(
@@ -152,6 +152,10 @@ void main() {
         expect(c.phase, ScribblePhase.right);
         expect([for (final h in c.feedback!.hints) h.text.replaceAll(RegExp('[\u2068\u2069]'), '')], notes);
         expect(c.said!.answer, also);
+        // Both stand on the page.
+        for (final n in notes) {
+          expect(find.textContaining(n.split(':').first, findRichText: true), findsWidgets, reason: n);
+        }
         await closeApp(tester, s);
       });
     }

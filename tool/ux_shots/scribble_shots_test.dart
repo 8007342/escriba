@@ -64,7 +64,8 @@ void main() {
         even: 0.97,
         highlight: then != Then.ugly ? null : (strokes) => InkHighlight(extra: [[for (final p in strokes.last.points.skip(strokes.last.points.length ~/ 2)) P2(p.x, p.y)]]),
       )..canBeRead = then == Then.ugly
-        ..reads = {if (then == Then.too) fits},
+        ..reads = {if (then == Then.too) fits}
+        ..otherCase = {if (fits == 'Soccer') fits: const [0]},
       profile: calibratedProfile(targets: [track]).copyWith(
         settings: {ScribbleKeys.deck: {'seed': seed}, ScribbleKeys.from: from.name},
       ),
@@ -173,6 +174,7 @@ void main() {
   testWidgets('a second look', (t) => shot(t, 'phone-closer', phone, track: es, id: 'es.home.5', hints: ScribbleHints.off, then: Then.closer));
   testWidgets('another word that fits', (t) => shot(t, 'landscape-too', ipad, track: en, id: 'en.people_family.4', hints: ScribbleHints.off, then: Then.too, fits: 'sibling'));
   testWidgets('another word that fits, upright', (t) => shot(t, 'portrait-too', portrait, track: es, id: 'es.cooking.3', hints: ScribbleHints.off, then: Then.too, fits: 'trastes'));
+  testWidgets('another word that fits, its capital missing', (t) => shot(t, 'phone-too-case', phone, track: en, id: 'en.sports.2', hints: ScribbleHints.off, then: Then.too, fits: 'Soccer'));
   testWidgets('another word that fits, on a phone', (t) => shot(t, 'phone-too', phone, track: en, id: 'en.business.4', hints: ScribbleHints.off, then: Then.too, fits: 'conference'));
   testWidgets('left hand', (t) => shot(t, 'landscape-left-hand', ipad, track: en, id: 'en.gardening.1', left: true, then: Then.right));
   testWidgets('arabic', (t) => shot(t, 'landscape-arabic', ipad, track: ar, id: 'ar.travel_places.15'));
