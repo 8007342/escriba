@@ -40,3 +40,10 @@ A block whose letters are known SHALL be practised in words that hold it instead
 #### Scenario: 나무
 - **WHEN** ㄴ ㅏ ㅁ ㅜ are known
 - **THEN** 나무 may be asked, without cards for 나 and 무 first
+
+### Requirement: The first word soon
+In a new alphabet the letters that complete a short word SHALL come first until a few words can be written. The very first word MAY be made of letters that were each written only once after their model; it SHALL be shown with its own model. After it, a word holds at most one letter not known yet, as before.
+
+#### Scenario: Korean
+- **WHEN** the letters of a short word were each written once
+- **THEN** the word is shown, to be copied, in the first session
