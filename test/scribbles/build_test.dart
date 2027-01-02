@@ -19,7 +19,8 @@ void main() {
       jsonDecode(
             File('$_content/en.jsonl').readAsLinesSync().firstWhere((l) => l.contains('"en.people_family.2"')),
           )
-          as Map<String, Object?>;
+          as Map<String, Object?>
+        ..remove('gaps');
 
   /// Runs the build on English sentences [lines] and gives its report.
   String report(List<Object?> lines, {String? library, List<String> more = const []}) {

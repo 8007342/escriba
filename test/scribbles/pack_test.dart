@@ -123,7 +123,8 @@ void main() {
     // The small drawings came with r3-doodles: 0.35 MB, 0.2 MB sent.
     // The help with the sentences came with r4-content, for each pair of
     // languages: a learner loads one or two of its files (`help_test.dart`).
-    expect(disk, lessThan(5.0e6));
+    // Then 3,900 further missing words and romaji for Japanese: 5.25 MB.
+    expect(disk, lessThan(5.6e6));
     expect(sent, lessThan(2.3e6));
   });
 

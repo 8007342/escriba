@@ -13,4 +13,4 @@
 - [x] 7. Korean
 - [x] 8. Hebrew
 - [x] 9. Japanese
-- [ ] 10. Kinds checked; sizes measured and the limit set
+- [x] 10. Kinds checked; sizes measured and the limit set
