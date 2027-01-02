@@ -1,2 +1,2857 @@
 # Pairs a judge accused and a person found right. Not asked about again.
 # language | word | language | translation | why it stays
+en | People & family | fr | Personnes et famille | right, read by hand
+ko | 형제 | en | brother | right, read by hand
+ko | 자매 | en | sister | right, read by hand
+ko | 차 | en | tea | right, read by hand
+en | Home | es | Hogar | right, read by hand
+ru | нога | en | foot | right, read by hand
+en | Nature | es | Naturaleza | right, read by hand
+en | Nature | fr | Nature | right, read by hand
+he | שמיים | en | sky | right, read by hand
+en | Animals | es | Animales | right, read by hand
+hi | चूहा | en | mouse | right, read by hand
+hi | गोला | en | circle | right, read by hand
+en | line | es | línea | right, read by hand
+ko | 주 | en | week | right, read by hand
+ja | 町 | en | city | right, read by hand
+hi | गाड़ी | en | car | right, read by hand
+hi | हवाई जहाज़ | en | plane | right, read by hand
+en | ticket | es | billete (de viaje) | right, read by hand
+ar | عمل | en | work | right, read by hand
+hi | फ़ोन | en | telephone | right, read by hand
+en | shop | fr | magasin | right, read by hand
+zh-Hans | 商店 | en | shop | right, read by hand
+ja | 店 | en | shop | right, read by hand
+ru | магазин | en | shop | right, read by hand
+en | paper | fr | papier | right, read by hand
+en | School & science | es | Escuela y ciencia | right, read by hand
+ja | 文字 | en | letter (of the alphabet) | right, read by hand
+ko | 수업 | en | lesson | right, read by hand
+ja | 授業 | en | lesson | right, read by hand
+en | Feelings | es | Sentimientos | right, read by hand
+en | Feelings | fr | Sentiments | right, read by hand
+ja | 嬉しい | en | happy | right, read by hand
+en | love | fr | amour | right, read by hand
+en | angry | es | enfadado | right, read by hand
+ja | 静か | en | calm | right, read by hand
+en | surprise | fr | surprise | right, read by hand
+ko | 놀람 | en | surprise | right, read by hand
+zh-Hans | 惊喜 | en | surprise | right, read by hand
+ja | 驚き | en | surprise | right, read by hand
+he | הפתעה | en | surprise | right, read by hand
+zh-Hans | 快乐 | en | joy | right, read by hand
+zh-Hant | 快樂 | en | joy | right, read by hand
+he | שמחה | en | joy | right, read by hand
+he | חולצה | en | shirt | right, read by hand
+hi | पोशाक | en | dress | right, read by hand
+ru | ботинок | en | shoe | right, read by hand
+zh-Hant | 褲子 | en | trousers | right, read by hand
+zh-Hant | 襪子 | en | sock | right, read by hand
+en | Weather | es | Clima | right, read by hand
+ar | ريح | en | wind | right, read by hand
+hi | हवा | en | wind | right, read by hand
+ko | 덥다 | en | hot | right, read by hand
+hi | मौसम | en | weather | right, read by hand
+ar | ورقة | en | leaf | right, read by hand
+he | צמר | en | yarn (wool) | right, read by hand
+ru | спица | en | needle | right, read by hand
+en | crochet hook | es | aguja de ganchillo | right, read by hand
+en | stitch (in knitting) | fr | maille | right, read by hand
+ko | 코 | en | stitch (in knitting) | right, read by hand
+ja | 目 | en | stitch (in knitting) | right, read by hand
+ru | петля | en | stitch (in knitting) | right, read by hand
+he | לולאה | en | stitch (in knitting) | right, read by hand
+en | sweater | es | jersey | right, read by hand
+hi | बुनना | en | to knit | right, read by hand
+en | pattern | fr | modèle | right, read by hand
+en | Cooking | es | Cocina | right, read by hand
+en | Cooking | fr | Cuisine | right, read by hand
+ru | готовить | en | to cook | right, read by hand
+en | pot | fr | casserole | right, read by hand
+hi | पतीला | en | pot | right, read by hand
+hi | चम्मच | en | spoon | right, read by hand
+he | כף | en | spoon | right, read by hand
+hi | काँटा | en | fork | right, read by hand
+ru | масло | en | oil | right, read by hand
+en | Music | es | Música | right, read by hand
+hi | गाना | en | to sing | right, read by hand
+en | musical note | es | nota | right, read by hand
+ar | نغمة | en | musical note | right, read by hand
+he | תו | en | musical note | right, read by hand
+ar | صوت | en | voice | right, read by hand
+zh-Hans | 声音 | en | voice | right, read by hand
+zh-Hant | 聲音 | en | voice | right, read by hand
+hi | आवाज़ | en | voice | right, read by hand
+en | Sports | fr | Sports | right, read by hand
+en | ball | fr | ballon | right, read by hand
+he | משחק | en | match (sport) | right, read by hand
+he | כוכב לכת | en | planet | right, read by hand
+en | space (outer) | fr | espace | right, read by hand
+hi | कक्षा | en | orbit | right, read by hand
+ko | 일식 | en | eclipse | right, read by hand
+zh-Hans | 日食 | en | eclipse | right, read by hand
+ja | 日食 | en | eclipse | right, read by hand
+en | World words | es | Palabras del mundo | right, read by hand
+en | World words | fr | Mots du monde | right, read by hand
+en | banana | es | banana | right, read by hand
+en | metro | fr | métro | right, read by hand
+ko | 지하철 | en | metro | right, read by hand
+he | רכבת תחתית | en | metro | right, read by hand
+ko | 영화 | en | film | right, read by hand
+he | סרט | en | film | right, read by hand
+ja | ココア | en | cocoa | right, read by hand
+en | visa | es | visado | right, read by hand
+en | kilo | es | kilo | right, read by hand
+ar | كيلو | en | kilo | right, read by hand
+ko | 킬로 | en | kilo | right, read by hand
+ja | キロ | en | kilo | right, read by hand
+hi | किलो | en | kilo | right, read by hand
+he | קילו | en | kilo | right, read by hand
+en | beaker | fr | bécher | right, read by hand
+en | flask | fr | fiole | right, read by hand
+ko | 산 | en | acid | right, read by hand
+ko | 종 | en | species | right, read by hand
+en | Countries | es | Países | right, read by hand
+en | Countries | fr | Pays | right, read by hand
+he | ארץ | en | country | right, read by hand
+ja | 国旗 | en | flag | right, read by hand
+ar | عالم | en | world | right, read by hand
+ar | اجتماع | en | meeting | right, read by hand
+ja | 会議 | en | meeting | right, read by hand
+ja | 取引先 | en | client | right, read by hand
+ko | 제안 | en | offer | right, read by hand
+ja | 提案 | en | offer | right, read by hand
+en | deadline | fr | délai (date limite) | right, read by hand
+ar | عملة | en | coin | right, read by hand
+en | receipt | fr | reçu | right, read by hand
+en | wallet | fr | portefeuille | right, read by hand
+en | cheap | fr | bon marché | right, read by hand
+en | expensive | fr | cher | right, read by hand
+en | Art & books | es | Arte y libros | right, read by hand
+en | story | fr | histoire (récit) | right, read by hand
+he | שיר | en | poem | right, read by hand
+ja | 絵 | en | painting (picture) | right, read by hand
+he | מכחול | en | brush (for painting) | right, read by hand
+ja | 美術館 | en | museum | right, read by hand
+he | שיר | en | song | right, read by hand
+en | Celebrations | fr | Fêtes | right, read by hand
+ja | パーティー | en | party | right, read by hand
+ja | 踊り | en | dance | right, read by hand
+he | נמל | en | harbour | right, read by hand
+en | storm | es | tormenta | right, read by hand
+ar | من | en | who | right, read by hand
+en | cooking | es | cocina | right, read by hand
+en | older brother (of a girl) | fr | grand frère (d'une fille) | right, read by hand
+en | bag | es | bolso | right, read by hand
+en | banana | es | plátano | right, read by hand
+en | Chinese language | es | chino | right, read by hand
+en | Chinese language | fr | chinois | right, read by hand
+en | to eat a meal | es | comer | right, read by hand
+en | to eat a meal | fr | manger | right, read by hand
+en | everyone | es | todos | right, read by hand
+en | be careful | es | cuidado | right, read by hand
+en | be careful | fr | attention | right, read by hand
+en | mobile phone | es | móvil | right, read by hand
+en | mobile phone | fr | portable | right, read by hand
+en | happy | es | contento | right, read by hand
+en | happy | fr | content | right, read by hand
+en | Japanese person | fr | Japonais(e) | right, read by hand
+en | Chinese person | fr | Chinois(e) | right, read by hand
+en | primary school pupil | fr | écolier | right, read by hand
+en | university student | es | universitario | right, read by hand
+en | cannot see | fr | ne pas voir | right, read by hand
+en | you (plural/formal) | es | vosotros / usted | right, read by hand
+en | mind | es | mente | right, read by hand
+en | mind | fr | esprit | right, read by hand
+en | beetle | fr | scarabée | right, read by hand
+ru | шар | en | ball, sphere | right, read by hand
+en | fur | es | piel (pelaje) | right, read by hand
+en | poppy | fr | coquelicot | right, read by hand
+en | floor | es | suelo | right, read by hand
+en | smoke | fr | fumée | right, read by hand
+en | sleep; dream | es | sueño | right, read by hand
+en | sleep; dream | fr | sommeil; rêve | right, read by hand
+ru | сон | en | sleep; dream | right, read by hand
+ru | мир | en | world; peace | right, read by hand
+hi | कल | en | tomorrow; yesterday | right, read by hand
+hi | नल | en | tap, faucet | right, read by hand
+en | bus; enough | es | autobús; basta | right, read by hand
+en | chariot | es | carro (de guerra) | right, read by hand
+en | but; on; feather | es | pero; sobre; pluma | right, read by hand
+hi | पर | en | but; on; feather | right, read by hand
+en | zebra | es | cebra | right, read by hand
+fr | ex æquo | es | empatado | right, read by hand
+fr | garçon | en | boy | right, read by hand
+fr | garçon | es | niño | right, read by hand
+fr | aigüe | en | sharp (fem., 1990 spelling) | right, read by hand
+fr | aigüe | es | aguda | right, read by hand
+fr | L'Haÿ-les-Roses | es | (nombre de lugar) | right, read by hand
+ru | рука | en | hand / arm | right, read by hand
+ru | шапка | en | hat (winter cap) | right, read by hand
+en | building entrance | es | portal (de un edificio) | right, read by hand
+en | peace / hello | es | paz / hola | right, read by hand
+en | peace / hello | fr | paix / salut | right, read by hand
+ar | سلام | en | peace / hello | right, read by hand
+en | sky, day | fr | ciel, jour | right, read by hand
+en | doorway, entrance | fr | entrée, seuil | right, read by hand
+en | bright | es | claro, brillante | right, read by hand
+en | good | es | bueno, bien | right, read by hand
+en | you | fr | tu, toi | right, read by hand
+en | middle | es | medio | right, read by hand
+en | middle | fr | milieu | right, read by hand
+en | together | es | juntos | right, read by hand
+en | together | fr | ensemble | right, read by hand
+en | be careful | es | tener cuidado | right, read by hand
+en | title, exercise question | es | título, enunciado | right, read by hand
+en | title, exercise question | fr | titre, sujet | right, read by hand
+en | not | fr | ne … pas | right, read by hand
+en | not have | fr | ne pas avoir | right, read by hand
+en | up, above | fr | haut, dessus | right, read by hand
+en | morning (before noon) | fr | matinée | right, read by hand
+en | down, below | fr | bas, dessous | right, read by hand
+en | family members | es | familiares | right, read by hand
+en | earth, soil | fr | terre | right, read by hand
+en | worker | es | obrero | right, read by hand
+en | (general measure word) | es | (clasificador general) | right, read by hand
+en | (general measure word) | fr | (classificateur général) | right, read by hand
+en | one (of something) | fr | un (objet) | right, read by hand
+en | writing, language | es | escritura, lengua | right, read by hand
+en | cow, ox | fr | vache, bœuf | right, read by hand
+en | daytime | fr | journée | right, read by hand
+en | farmland | es | tierra de cultivo | right, read by hand
+en | farmland | fr | terres cultivées | right, read by hand
+en | to have a meal | es | comer (una comida) | right, read by hand
+zh-Hans | 男 | en | male, man | right, read by hand
+zh-Hans | 雨天 | en | rainy day | right, read by hand
+en | goldfish | es | pez dorado | right, read by hand
+ja | あめ | en | rain | right, read by hand
+ja | だいどころ | en | kitchen | right, read by hand
+ja | ぼうえんきょう | en | telescope | right, read by hand
+en | (green) tea | es | té | right, read by hand
+en | (green) tea | fr | thé | right, read by hand
+ja | て | en | hand | right, read by hand
+en | cloth | es | tela | right, read by hand
+en | cloth | fr | tissu | right, read by hand
+en | nori seaweed | fr | algue nori | right, read by hand
+ja | のうか | en | farmer | right, read by hand
+ja | ひ | en | fire | right, read by hand
+en | ship | es | barco | right, read by hand
+en | ship | fr | bateau | right, read by hand
+en | room | fr | chambre | right, read by hand
+ja | あみず | en | pattern | right, read by hand
+en | well, energetic | es | sano, con energía | right, read by hand
+en | well, energetic | fr | en forme | right, read by hand
+en | cooked rice, meal | es | arroz, comida | right, read by hand
+en | cooked rice, meal | fr | riz, repas | right, read by hand
+en | nosebleed | fr | saignement de nez | right, read by hand
+en | place | fr | lieu | right, read by hand
+en | study, studying | fr | études | right, read by hand
+ja | おんぷ | en | musical note | right, read by hand
+en | walk, stroll | es | paseo | right, read by hand
+en | walk, stroll | fr | promenade | right, read by hand
+ja | 散歩 | en | walk, stroll | right, read by hand
+en | postage stamp | es | sello | right, read by hand
+ja | 切手 | en | postage stamp | right, read by hand
+en | photograph | es | foto | right, read by hand
+ja | 写真 | en | photograph | right, read by hand
+en | homework | fr | devoirs | right, read by hand
+en | hundred | es | cien | right, read by hand
+en | table, chart | es | tabla | right, read by hand
+en | abbreviation | fr | abréviation | right, read by hand
+en | reverse, opposite | es | inverso | right, read by hand
+en | reverse, opposite | fr | inverse | right, read by hand
+ja | 逆 | en | reverse, opposite | right, read by hand
+en | hindrance, nuisance | fr | gêne | right, read by hand
+en | skilful | fr | doué | right, read by hand
+ja | 上手 | en | skilful | right, read by hand
+en | air conditioner | es | aire acondicionado | right, read by hand
+ja | サラダ | en | salad | right, read by hand
+ja | チーズ | en | cheese | right, read by hand
+en | tour | fr | circuit | right, read by hand
+ja | テレビ | en | television | right, read by hand
+ja | ナイフ | en | knife | right, read by hand
+ja | ハンバーガー | en | hamburger | right, read by hand
+en | mask | es | mascarilla | right, read by hand
+ja | マスク | en | mask | right, read by hand
+en | memo, note | es | nota | right, read by hand
+en | department store | es | grandes almacenes | right, read by hand
+en | cube | es | cubo (forma) | right, read by hand
+en | show | es | espectáculo | right, read by hand
+en | show | fr | spectacle | right, read by hand
+en | chance, opportunity | fr | occasion | right, read by hand
+en | news | fr | informations | right, read by hand
+en | jogging | es | footing | right, read by hand
+en | one (thing) | fr | un (objet) | right, read by hand
+en | entrance | fr | entrée | right, read by hand
+ja | 富士山 | en | Mount Fuji | right, read by hand
+ja | 月 | en | moon, month | right, read by hand
+ja | 木 | en | tree, wood | right, read by hand
+en | middle, inside | es | medio, dentro | right, read by hand
+ja | 中 | en | middle, inside | right, read by hand
+en | life, birth | es | vida, nacimiento | right, read by hand
+ja | 生 | en | life, birth | right, read by hand
+ja | 本 | en | book, origin | right, read by hand
+en | exit | fr | sortie | right, read by hand
+en | rest | es | descanso | right, read by hand
+en | spirit, air | fr | esprit, air | right, read by hand
+en | boy | fr | garçon | right, read by hand
+en | gold, money | fr | or, argent | right, read by hand
+en | Japanese language | fr | japonais | right, read by hand
+en | money / silver | es | dinero / plata | right, read by hand
+he | כסף | en | money / silver | right, read by hand
+en | spinning top | es | peonza | right, read by hand
+en | sage (wise man) | es | sabio | right, read by hand
+en | sage (wise man) | fr | sage (homme sage) | right, read by hand
+en | spectacles | fr | lunettes | right, read by hand
+en | journey | fr | voyage | right, read by hand
+en | plate (meal platter) | es | plato (bandeja) | right, read by hand
+en | bow (weapon) | es | arco | right, read by hand
+en | consonant; dish | es | consonante; plato | right, read by hand
+en | consonant; dish | fr | consonne ; plat | right, read by hand
+hi | व्यञ्जन | en | consonant; dish | right, read by hand
+en | sorrow | es | pena | right, read by hand
+en | sorrow | fr | chagrin | right, read by hand
+hi | जगत् | en | world | right, read by hand
+en | land / ground | fr | terre | right, read by hand
+en | forgiveness | es | perdón | right, read by hand
+en | knowledge | fr | savoir | right, read by hand
+en | labour | es | trabajo | right, read by hand
+en | labour | fr | travail | right, read by hand
+en | order / sequence | fr | ordre | right, read by hand
+hi | नन्हा | en | tiny | right, read by hand
+hi | धर्म | en | religion / duty | right, read by hand
+ko | 게 | en | crab | right, read by hand
+en | talk, story | fr | histoire, conversation | right, read by hand
+en | snack, biscuit | es | galleta, golosina | right, read by hand
+en | snack, biscuit | fr | biscuit, gâteau sec | right, read by hand
+en | rice (uncooked) | es | arroz (crudo) | right, read by hand
+en | rice (uncooked) | fr | riz (cru) | right, read by hand
+el | πιάτο | en | plate | right, read by hand
+el | νότα | en | musical note | right, read by hand
+el | άτομο | en | atom | right, read by hand
+el | τροχιά | en | orbit | right, read by hand
+el | άλογο | en | horse | right, read by hand
+el | πάντα | en | panda | right, read by hand
+el | ιός | en | virus | right, read by hand
+el | φόρεμα | en | dress | right, read by hand
+el | έκπληξη | en | surprise | right, read by hand
+el | χρόνος | en | year | right, read by hand
+el | μύτη | en | nose | right, read by hand
+el | μάθημα | en | lesson | right, read by hand
+el | ουρανός | en | sky | right, read by hand
+el | φωνή | en | voice | right, read by hand
+el | καπέλο | en | hat | right, read by hand
+el | αγελάδα | en | cow | right, read by hand
+en | hello; bye | fr | salut | right, read by hand
+el | γεια | en | hello; bye | right, read by hand
+hr | drvo | en | tree | right, read by hand
+hr | džemper | en | sweater | right, read by hand
+hr | sat | en | hour | right, read by hand
+hr | usta | en | mouth | right, read by hand
+hr | meni | en | menu | right, read by hand
+en | pupil | es | alumno | right, read by hand
+en | pupil | fr | élève | right, read by hand
+it | nota | en | musical note | right, read by hand
+it | ora | en | hour | right, read by hand
+it | visto | en | visa | right, read by hand
+it | vestito | en | dress | right, read by hand
+en | hello, bye | fr | salut | right, read by hand
+it | ciao | en | hello, bye | right, read by hand
+mk | чинија | en | plate | right, read by hand
+mk | рака | en | hand | right, read by hand
+mk | ќебе | en | blanket | right, read by hand
+mk | гол | en | goal (sport) | right, read by hand
+mk | мечка | en | bear | right, read by hand
+mk | масло | en | oil | right, read by hand
+mk | лут | en | angry | right, read by hand
+mk | Земја | en | Earth | right, read by hand
+mk | жежок | en | hot | right, read by hand
+mk | воз | en | train | right, read by hand
+mk | лекција | en | lesson | right, read by hand
+mk | стол | en | chair | right, read by hand
+mk | цвет | en | flower | right, read by hand
+mk | гледа | en | to see | right, read by hand
+mk | глас | en | voice | right, read by hand
+mk | уста | en | mouth | right, read by hand
+mk | вселена | en | space (outer) | right, read by hand
+mk | спие | en | to sleep | right, read by hand
+en | people | fr | gens | right, read by hand
+mk | џеб | en | pocket | right, read by hand
+nah | āltepētl | en | city | right, read by hand
+nah | nāntli | en | mother | right, read by hand
+nah | comitl | en | pot | right, read by hand
+nah | mācuīlli | en | five | right, read by hand
+nah | tīcitl | en | doctor | right, read by hand
+nah | oquichtli | en | man | right, read by hand
+en | lord | es | señor | right, read by hand
+en | noble | fr | noble | right, read by hand
+en | road | es | camino | right, read by hand
+en | day, festival | es | día, fiesta | right, read by hand
+en | tamale | fr | tamale | right, read by hand
+en | atole, a maize drink | fr | atole, boisson de maïs | right, read by hand
+en | sauce, mole | fr | sauce, mole | right, read by hand
+en | fresh ear of maize | es | elote | right, read by hand
+en | mesquite tree | fr | mesquite | right, read by hand
+en | sapote fruit | fr | sapote | right, read by hand
+en | pine, pine torch | es | ocote | right, read by hand
+en | pine, pine torch | fr | pin, torche de pin | right, read by hand
+en | peyote | fr | peyotl | right, read by hand
+en | squash | fr | courge | right, read by hand
+en | dried ear of maize | fr | épi de maïs | right, read by hand
+en | jaguar | es | jaguar | right, read by hand
+en | turkey hen | es | guajolota, totol | right, read by hand
+en | turkey hen | fr | dinde | right, read by hand
+en | woven mat | fr | natte | right, read by hand
+nah | mecatl | en | rope | right, read by hand
+en | gourd bowl | fr | calebasse | right, read by hand
+en | griddle | fr | plaque de cuisson | right, read by hand
+en | reed | es | caña | right, read by hand
+en | cultivated field | es | milpa | right, read by hand
+en | hair | fr | cheveux | right, read by hand
+en | ruler, the one who speaks | es | gobernante, el que habla | right, read by hand
+en | ruler, the one who speaks | fr | souverain, celui qui parle | right, read by hand
+pt | nota | en | musical note | right, read by hand
+pt | ponto | en | stitch (in knitting) | right, read by hand
+pt | colher | en | spoon | right, read by hand
+pt | quilo | en | kilo | right, read by hand
+pt | névoa | en | fog | right, read by hand
+pt | linha | en | line | right, read by hand
+pt | metrô | en | metro | right, read by hand
+en | longing | fr | nostalgie | right, read by hand
+en | lessons | es | lecciones | right, read by hand
+en | to the | es | a la | right, read by hand
+en | to the | fr | à la | right, read by hand
+en | byte | fr | octet | right, read by hand
+ro | pătură | en | blanket | right, read by hand
+ro | notă | en | musical note | right, read by hand
+ro | model | en | pattern | right, read by hand
+ro | bani | en | money | right, read by hand
+ro | elev | en | student | right, read by hand
+ro | nor | en | cloud | right, read by hand
+ro | cap | en | head | right, read by hand
+ro | roșie | en | tomato | right, read by hand
+ro | tobă | en | drum | right, read by hand
+ro | pantof | en | shoe | right, read by hand
+te | చెట్టు | en | tree | right, read by hand
+te | చేయి | en | hand | right, read by hand
+te | పిల్లి | en | cat | right, read by hand
+te | పసుపు | en | yellow | right, read by hand
+te | తోకచుక్క | en | comet | right, read by hand
+te | ఆకు | en | leaf | right, read by hand
+te | ఈదు | en | to swim | right, read by hand
+te | నాన్న | en | father | right, read by hand
+te | గెలుచు | en | to win | right, read by hand
+te | ఉదయం | en | morning | right, read by hand
+te | రొట్టె | en | bread | right, read by hand
+te | పండు | en | fruit | right, read by hand
+te | గుండె | en | heart | right, read by hand
+te | అల్లు | en | to knit | right, read by hand
+te | నోరు | en | mouth | right, read by hand
+te | కొడుకు | en | son | right, read by hand
+te | ఏడాది | en | year | right, read by hand
+te | కలం | en | pen | right, read by hand
+te | గీత | en | line | right, read by hand
+te | గాలి | en | wind | right, read by hand
+te | మంచు | en | snow | right, read by hand
+te | చలి | en | cold | right, read by hand
+te | డోలు | en | drum | right, read by hand
+te | గడ్డి | en | grass | right, read by hand
+te | వంతెన | en | bridge | right, read by hand
+te | దారం | en | thread | right, read by hand
+te | చేప | en | fish | right, read by hand
+te | పిట్ట | en | bird | right, read by hand
+te | రా | en | to come | right, read by hand
+te | గొంతు | en | voice | right, read by hand
+te | దుప్పటి | en | blanket | right, read by hand
+te | అన్న | en | brother | right, read by hand
+te | ఊరు | en | village | right, read by hand
+te | ఓడ | en | ship | right, read by hand
+en | medicine, remedy | es | medicamento | right, read by hand
+en | medicine, remedy | fr | médicament | right, read by hand
+te | ఔషధం | en | medicine, remedy | right, read by hand
+te | సంతోషం | en | happiness | right, read by hand
+en | no, is not | fr | non | right, read by hand
+hi | का की | en | k + ā / ī mātrā pair | right, read by hand
+zh-Hans | 我喝茶 | en | I drink tea | right, read by hand
+ar | البيت بيتك | en | Make yourself at home. | right, read by hand
+hi | मेरा नाम | en | My name... | right, read by hand
+ar | كتب | en | he wrote | right, read by hand
+he | כתב | en | script | right, read by hand
+ru | дома | en | houses / at home | right, read by hand
+ko | 가다 | en | to go | right, read by hand
+ar | سلام | en | peace | right, read by hand
+he | כתב | en | script / writing | right, read by hand
+es | forma clara y cuidada | en | a clear, careful shape | right, read by hand
+es | tamaño justo | en | just the right size | right, read by hand
+ru | Чёткая форма | en | a clear shape | right, read by hand
+ru | Порядок письма верный | en | the writing order is right | right, read by hand
+ru | Размер точный | en | exact size | right, read by hand
+he | תנועה בטוחה | en | a confident movement | right, read by hand
+he | זקוף ויציב | en | upright and steady | right, read by hand
+he | עובי קו יפה | en | lovely line weight | right, read by hand
+ko | 글씨가 반듯해요 | en | the writing is upright | right, read by hand
+ko | 선의 굵기가 고와요 | en | the line weight is lovely | right, read by hand
+zh-Hant | 運筆流暢 | en | the brush moves fluently | right, read by hand
+zh-Hant | 字形端正 | en | the form is upright | right, read by hand
+zh-Hant | 筆順正確 | en | the stroke order is right | right, read by hand
+zh-Hant | 好字! | en | a fine character! | right, read by hand
+zh-Hant | 位置端正 | en | squarely placed | right, read by hand
+hi | कलम अच्छी चली | en | the pen moved well | right, read by hand
+hi | रेखा साफ़ और सहज है | en | the line is clean and easy | right, read by hand
+hi | बनावट साफ़ है | en | the form is clear | right, read by hand
+hi | अनुपात सुंदर है | en | the proportion is lovely | right, read by hand
+hi | रेखा की मोटाई सुंदर है | en | the line weight is lovely | right, read by hand
+hi | अक्षर सही जगह पर है | en | the letter is in the right place | right, read by hand
+hi | आकार बिल्कुल सही है | en | the size is just right | right, read by hand
+ja | 筆の運びがいいですね | en | the brush moves well | right, read by hand
+ja | 字の形が整っています | en | the shape of the character is in good order | right, read by hand
+ja | 線の強弱がきれい | en | beautiful strong and soft in the line | right, read by hand
+ja | 見事な字です! | en | a splendid character! | right, read by hand
+ja | 位置がきれいにそろっています | en | the placing is neatly aligned | right, read by hand
+fr | un geste assuré | en | a confident hand | right, read by hand
+fr | un trait bien souple | en | a very smooth line | right, read by hand
+es | hace | fr | fait | right in its sentence, read by hand
+es | cerrados | fr | fermer | right in its sentence, read by hand
+es | cerrara | fr | de fermer | right in its sentence, read by hand
+es | papá | fr | papa | right in its sentence, read by hand
+es | hija | fr | fille | right in its sentence, read by hand
+es | buscaba | fr | chercher | right in its sentence, read by hand
+es | toca | fr | toucher | right in its sentence, read by hand
+es | Si quieres | fr | si tu veux | right in its sentence, read by hand
+es | pera | fr | poire | right in its sentence, read by hand
+es | Qué | fr | quoi | right in its sentence, read by hand
+es | hombre | fr | homme | right in its sentence, read by hand
+es | nervios | fr | nerfs (de la viande) ; trac | right in its sentence, read by hand
+es | platos | fr | assiette | right in its sentence, read by hand
+es | corazón | fr | cœur | right in its sentence, read by hand
+es | Gracias | fr | merci | right in its sentence, read by hand
+es | abejas | fr | abeille | right in its sentence, read by hand
+es | Comes | fr | tu manges | right in its sentence, read by hand
+es | patas | fr | pieds | right in its sentence, read by hand
+es | Cierra | fr | fermer | right in its sentence, read by hand
+es | sabe | fr | sait | right in its sentence, read by hand
+es | Nos vemos | fr | se voir | right in its sentence, read by hand
+es | adivinas | fr | deviner | right in its sentence, read by hand
+es | llaves | fr | clés | right in its sentence, read by hand
+es | mienten | fr | mentir | right in its sentence, read by hand
+es | cajas | fr | carton | right in its sentence, read by hand
+es | desayunará | fr | prendra au petit déjeuner | right in its sentence, read by hand
+es | palo | fr | bois | right in its sentence, read by hand
+es | cuchillo | fr | couteau | right in its sentence, read by hand
+es | menos | fr | (te echo) de menos : tu me manques | right in its sentence, read by hand
+es | te echo de menos | fr | tu me manques | right in its sentence, read by hand
+es | contando | fr | compter | right in its sentence, read by hand
+es | Bailo | fr | danser | right in its sentence, read by hand
+es | muerden | fr | mordre | right in its sentence, read by hand
+es | caballitos | fr | petit cheval | right in its sentence, read by hand
+es | Bebe | fr | boire | right in its sentence, read by hand
+es | Tu | fr | ton | right in its sentence, read by hand
+es | gracias | fr | merci | right in its sentence, read by hand
+es | cuentan | fr | raconter | right in its sentence, read by hand
+es | ojos | fr | yeux | right in its sentence, read by hand
+es | boca | fr | bouche | right in its sentence, read by hand
+es | sacó | fr | a sorti | right in its sentence, read by hand
+es | gallina | fr | poule | right in its sentence, read by hand
+es | lengua | fr | langue | right in its sentence, read by hand
+es | sin moverme | fr | bouger | right in its sentence, read by hand
+es | camino | fr | chemin | right in its sentence, read by hand
+es | no has de | fr | tu ne vas pas | right in its sentence, read by hand
+es | déjala | fr | laisser | right in its sentence, read by hand
+es | bebe | fr | boire | right in its sentence, read by hand
+es | lagartija | fr | petit lézard | right in its sentence, read by hand
+es | lleva | fr | transporte | right in its sentence, read by hand
+es | más | fr | plus | right in its sentence, read by hand
+es | cobija | fr | abrite | right in its sentence, read by hand
+es | pedí | fr | demander | right in its sentence, read by hand
+es | quise | fr | j'ai voulu | right in its sentence, read by hand
+es | hermano | fr | frère | right in its sentence, read by hand
+es | peras | fr | poire | right in its sentence, read by hand
+es | puntual | fr | à l'heure | right in its sentence, read by hand
+es | olmo | fr | orme (un arbre sans poires) | right in its sentence, read by hand
+es | Ya no | fr | ne plus | right in its sentence, read by hand
+es | comió | fr | manger | right in its sentence, read by hand
+es | cara | fr | visage, mine | right in its sentence, read by hand
+es | plumas | fr | plume | right in its sentence, read by hand
+es | foca | fr | phoque | right in its sentence, read by hand
+es | tristes | fr | triste | right in its sentence, read by hand
+es | Pesa | fr | peser | right in its sentence, read by hand
+es | carta | fr | lettre | right in its sentence, read by hand
+es | crecer | fr | pousser | right in its sentence, read by hand
+es | perdida | fr | perdu | right in its sentence, read by hand
+es | cuidado | fr | soin | right in its sentence, read by hand
+es | miró | fr | a regardé | right in its sentence, read by hand
+es | mira | fr | regarder | right in its sentence, read by hand
+es | gusano | fr | ver | right in its sentence, read by hand
+es | manzana | fr | pomme | right in its sentence, read by hand
+es | comprobarlo | fr | vérifier | right in its sentence, read by hand
+es | se lo lleva | fr | emporter | right in its sentence, read by hand
+es | dicen | fr | dire | right in its sentence, read by hand
+es | lee | fr | lire | right in its sentence, read by hand
+es | campo | fr | pré | right in its sentence, read by hand
+es | marrón | fr | marron | right in its sentence, read by hand
+es | obtienes | fr | tu obtiens | right in its sentence, read by hand
+es | semáforo | fr | feu | right in its sentence, read by hand
+es | mandaron | fr | envoyer | right in its sentence, read by hand
+es | oficina | fr | bureau | right in its sentence, read by hand
+es | vicioso | fr | vicieux | right in its sentence, read by hand
+es | gato | fr | chat | right in its sentence, read by hand
+es | hay | fr | y a-t-il | right in its sentence, read by hand
+es | matemáticas | fr | mathématiques | right in its sentence, read by hand
+es | Para | fr | pour | right in its sentence, read by hand
+es | número entero | fr | nombre entier | right in its sentence, read by hand
+es | añade | fr | ajouter | right in its sentence, read by hand
+es | huecos | fr | vides | right in its sentence, read by hand
+es | forman | fr | forment | right in its sentence, read by hand
+es | solo | fr | seulement | right in its sentence, read by hand
+es | letras | fr | lettre | right in its sentence, read by hand
+es | temprano | fr | tôt | right in its sentence, read by hand
+es | inclinada | fr | incliné | right in its sentence, read by hand
+es | ganas | fr | envie | right in its sentence, read by hand
+es | toalla | fr | serviette | right in its sentence, read by hand
+es | sombrero | fr | chapeau | right in its sentence, read by hand
+es | alas | fr | aile | right in its sentence, read by hand
+es | cielo | fr | ciel | right in its sentence, read by hand
+es | cerca | fr | près | right in its sentence, read by hand
+es | otro | fr | autre | right in its sentence, read by hand
+es | mañana | fr | demain | right in its sentence, read by hand
+es | cada | fr | chaque | right in its sentence, read by hand
+es | unas | fr | environ | right in its sentence, read by hand
+es | cataratas | fr | chute d'eau | right in its sentence, read by hand
+es | Iguazú | fr | Iguazú, un fleuve | right in its sentence, read by hand
+es | cerrada | fr | serré | right in its sentence, read by hand
+es | luces | fr | lumières, phares | right in its sentence, read by hand
+es | llevan | fr | mener | right in its sentence, read by hand
+es | encuentra | fr | trouver | right in its sentence, read by hand
+es | abrigos | fr | manteau | right in its sentence, read by hand
+es | suben | fr | monter | right in its sentence, read by hand
+es | despedidas | fr | adieu | right in its sentence, read by hand
+es | pitos | fr | sifflet | right in its sentence, read by hand
+es | flautas | fr | flûtes | right in its sentence, read by hand
+es | ruego | fr | prier | right in its sentence, read by hand
+es | de 9 a 6 | fr | de 9 h à 18 h | right in its sentence, read by hand
+es | tuya | fr | à toi | right in its sentence, read by hand
+es | mía | fr | à moi | right in its sentence, read by hand
+es | impresión | fr | impression | right in its sentence, read by hand
+es | sobró | fr | restait | right in its sentence, read by hand
+es | Bienbenidos | fr | mal écrit | right in its sentence, read by hand
+es | zapatos | fr | chaussures | right in its sentence, read by hand
+es | aprieta | fr | serrer | right in its sentence, read by hand
+es | jefa | fr | cheffe | right in its sentence, read by hand
+es | cuesta | fr | coûter | right in its sentence, read by hand
+es | libros | fr | livre | right in its sentence, read by hand
+es | medio | fr | demi | right in its sentence, read by hand
+es | lápiz | fr | crayon | right in its sentence, read by hand
+es | Quita | fr | enlever | right in its sentence, read by hand
+es | alarma | fr | réveil | right in its sentence, read by hand
+es | me gasto | fr | je m'use | right in its sentence, read by hand
+es | goma | fr | gomme | right in its sentence, read by hand
+es | se pegan | fr | coller | right in its sentence, read by hand
+es | sabiendo | fr | en sachant | right in its sentence, read by hand
+es | sumas | fr | addition | right in its sentence, read by hand
+es | volvió | fr | est revenue | right in its sentence, read by hand
+es | guardo | fr | garder | right in its sentence, read by hand
+es | sola | fr | seul | right in its sentence, read by hand
+es | contagiosa | fr | contagieux | right in its sentence, read by hand
+es | entiende | fr | comprendre | right in its sentence, read by hand
+es | pantalón | fr | pantalon | right in its sentence, read by hand
+es | se quedó con | fr | garder | right in its sentence, read by hand
+es | mal | fr | mauvais | right in its sentence, read by hand
+es | se quitó | fr | s'est enlevé | right in its sentence, read by hand
+es | arrastrada | fr | misérable ; traînée | right in its sentence, read by hand
+es | ojal | fr | boutonnière | right in its sentence, read by hand
+es | cierro | fr | fermer | right in its sentence, read by hand
+es | peinado | fr | coiffure | right in its sentence, read by hand
+es | Me queda bien | fr | aller bien | right in its sentence, read by hand
+es | probador | fr | cabine d'essayage | right in its sentence, read by hand
+es | mona | fr | singe | right in its sentence, read by hand
+es | ayuda | fr | aider | right in its sentence, read by hand
+es | disfraces | fr | déguisement | right in its sentence, read by hand
+es | espera | fr | attend | right in its sentence, read by hand
+es | iguales | fr | identique | right in its sentence, read by hand
+es | bienes | fr | biens, abondance | right in its sentence, read by hand
+es | Viene | fr | arrive | right in its sentence, read by hand
+es | Meter | fr | rentrer | right in its sentence, read by hand
+es | sillas | fr | chaise | right in its sentence, read by hand
+es | gusto | fr | goût | right in its sentence, read by hand
+es | se quita | fr | ôter | right in its sentence, read by hand
+es | No | fr | ne pas | right in its sentence, read by hand
+es | abierta | fr | ouvert | right in its sentence, read by hand
+es | se pega | fr | c'est contagieux | right in its sentence, read by hand
+es | cuenta | fr | compte | right in its sentence, read by hand
+es | cuentas | fr | tu racontes | right in its sentence, read by hand
+es | cuentos | fr | conte | right in its sentence, read by hand
+es | cuentes | fr | tu racontes | right in its sentence, read by hand
+es | dicho | fr | dit | right in its sentence, read by hand
+es | trecho | fr | distance | right in its sentence, read by hand
+es | garabato | fr | gribouillage | right in its sentence, read by hand
+es | mural | fr | peinture murale | right in its sentence, read by hand
+es | mucho | fr | beaucoup | right in its sentence, read by hand
+es | soles | fr | soleil | right in its sentence, read by hand
+es | plato | fr | assiette | right in its sentence, read by hand
+es | ayudo | fr | aider | right in its sentence, read by hand
+es | deje plantado | fr | lui pose un lapin | right in its sentence, read by hand
+es | novia | fr | fiancée | right in its sentence, read by hand
+es | Rosa | fr | rose | right in its sentence, read by hand
+es | dejar plantado | fr | poser un lapin | right in its sentence, read by hand
+es | le gusta | fr | elle aime | right in its sentence, read by hand
+es | plantas | fr | plante | right in its sentence, read by hand
+es | se defiende | fr | se défendre | right in its sentence, read by hand
+es | saben | fr | savent | right in its sentence, read by hand
+es | caracoles | fr | escargot | right in its sentence, read by hand
+es | contar | fr | compter | right in its sentence, read by hand
+es | aguas | fr | eau | right in its sentence, read by hand
+es | demasiados | fr | trop de | right in its sentence, read by hand
+es | raíces | fr | racine | right in its sentence, read by hand
+es | plantado | fr | planté (à attendre) | right in its sentence, read by hand
+es | Pica | fr | gratter | right in its sentence, read by hand
+es | no sirve para | fr | ça ne sert pas à | right in its sentence, read by hand
+es | navaja | fr | couteau, rasoir | right in its sentence, read by hand
+es | lana baja | fr | la laine descend | right in its sentence, read by hand
+es | la navaja | fr | le couteau | right in its sentence, read by hand
+es | Monta | fr | monte | right in its sentence, read by hand
+es | hila | fr | filer | right in its sentence, read by hand
+es | copo | fr | flocon de laine | right in its sentence, read by hand
+es | tejedora | fr | tricoteuse | right in its sentence, read by hand
+es | supe | fr | j'ai su | right in its sentence, read by hand
+es | esperaba | fr | attendait | right in its sentence, read by hand
+es | larga | fr | long | right in its sentence, read by hand
+es | fría | fr | froid | right in its sentence, read by hand
+es | hielo | fr | glaçons | right in its sentence, read by hand
+es | flan | fr | flan au caramel | right in its sentence, read by hand
+es | prisa | fr | vitesse | right in its sentence, read by hand
+es | Escóndelo | fr | cacher | right in its sentence, read by hand
+es | Fingir | fr | faire semblant | right in its sentence, read by hand
+es | buen | fr | bonne | right in its sentence, read by hand
+es | no hay | fr | il n'y a pas de | right in its sentence, read by hand
+es | Le dimos | fr | nous lui avons donné | right in its sentence, read by hand
+es | perdiendo | fr | perdre | right in its sentence, read by hand
+es | acabamos | fr | nous avons fini par | right in its sentence, read by hand
+es | sol | fr | sol, une note | right in its sentence, read by hand
+es | tabla | fr | planche | right in its sentence, read by hand
+es | Llevar | fr | emporter | right in its sentence, read by hand
+es | tablas | fr | lame | right in its sentence, read by hand
+es | lluvia | fr | pluie | right in its sentence, read by hand
+es | lleva | fr | emporte | right in its sentence, read by hand
+es | llegar a | fr | atteindre | right in its sentence, read by hand
+es | altas | fr | haut | right in its sentence, read by hand
+es | alto | fr | haut ; aigu | right in its sentence, read by hand
+es | canción | fr | chanson | right in its sentence, read by hand
+es | vuelve | fr | revenir | right in its sentence, read by hand
+es | dice | fr | dit | right in its sentence, read by hand
+es | eligió | fr | il a choisi | right in its sentence, read by hand
+es | parte | fr | endroit, partie | right in its sentence, read by hand
+es | Partido | fr | match | right in its sentence, read by hand
+es | pelota | fr | ballon | right in its sentence, read by hand
+es | piernas | fr | jambe | right in its sentence, read by hand
+es | Qué | fr | quel | right in its sentence, read by hand
+es | conocí | fr | j'ai fait la connaissance de | right in its sentence, read by hand
+es | no sabía | fr | je ne savais pas | right in its sentence, read by hand
+es | pienso | fr | je pense | right in its sentence, read by hand
+es | músculos | fr | muscle | right in its sentence, read by hand
+es | olvidar | fr | oublier | right in its sentence, read by hand
+es | estilo | fr | style | right in its sentence, read by hand
+es | sino | fr | mais | right in its sentence, read by hand
+es | decía | fr | disait | right in its sentence, read by hand
+es | toalla | fr | serviette, éponge | right in its sentence, read by hand
+es | Papá | fr | papa | right in its sentence, read by hand
+es | no tiene | fr | avoir | right in its sentence, read by hand
+es | cabrían | fr | tenir | right in its sentence, read by hand
+es | grande | fr | grand | right in its sentence, read by hand
+es | durmiendo | fr | en dormant | right in its sentence, read by hand
+es | tarda | fr | mettre du temps | right in its sentence, read by hand
+es | vas con ella | fr | tu vas avec elle | right in its sentence, read by hand
+es | se ve | fr | paraît | right in its sentence, read by hand
+es | preciosa | fr | magnifique | right in its sentence, read by hand
+es | recuerde | fr | se rappeler | right in its sentence, read by hand
+es | jugo | fr | jus | right in its sentence, read by hand
+es | como | fr | je mange | right in its sentence, read by hand
+es | hierba | fr | herbe | right in its sentence, read by hand
+es | último | fr | dernier | right in its sentence, read by hand
+es | del fin | fr | de la fin | right in its sentence, read by hand
+es | mirando | fr | en regardant | right in its sentence, read by hand
+es | quinto | fr | cinquième | right in its sentence, read by hand
+es | idiomas | fr | langue | right in its sentence, read by hand
+es | sal | fr | sel | right in its sentence, read by hand
+es | disfraz | fr | déguisement | right in its sentence, read by hand
+es | despiden | fr | se dire au revoir | right in its sentence, read by hand
+es | hacer | fr | faire | right in its sentence, read by hand
+es | Mañana | fr | demain | right in its sentence, read by hand
+es | paga | fr | paie | right in its sentence, read by hand
+es | me oxido | fr | je rouille | right in its sentence, read by hand
+es | brillo | fr | briller | right in its sentence, read by hand
+es | me llamo | fr | je m'appelle | right in its sentence, read by hand
+es | anillos | fr | bague | right in its sentence, read by hand
+es | Oiga | fr | dites, pardon | right in its sentence, read by hand
+es | pintan | fr | peindre | right in its sentence, read by hand
+es | química | fr | chimie ; entente | right in its sentence, read by hand
+es | cuadrada | fr | carré | right in its sentence, read by hand
+es | Cristal | fr | cristal | right in its sentence, read by hand
+es | aparecieron | fr | apparaître | right in its sentence, read by hand
+es | punta | fr | pointe | right in its sentence, read by hand
+es | levantas | fr | tu lèves | right in its sentence, read by hand
+es | ratones | fr | souris | right in its sentence, read by hand
+es | Se fue la luz | fr | il y a une panne de courant | right in its sentence, read by hand
+es | Luz | fr | lumière | right in its sentence, read by hand
+es | viaja | fr | voyage | right in its sentence, read by hand
+es | rápido | fr | vite | right in its sentence, read by hand
+es | igual | fr | pareil, autant | right in its sentence, read by hand
+es | llega | fr | arrive | right in its sentence, read by hand
+es | flota | fr | flotte | right in its sentence, read by hand
+es | se esconde | fr | se cacher | right in its sentence, read by hand
+es | sombra | fr | ombre | right in its sentence, read by hand
+es | salto | fr | sauter | right in its sentence, read by hand
+es | sale | fr | sort | right in its sentence, read by hand
+es | llamo | fr | appeler | right in its sentence, read by hand
+es | atrapa | fr | attraper | right in its sentence, read by hand
+es | hojas | fr | feuille | right in its sentence, read by hand
+es | aguijón | fr | dard | right in its sentence, read by hand
+es | crías | fr | petits | right in its sentence, read by hand
+es | pariente | fr | parent | right in its sentence, read by hand
+es | pico | fr | bec | right in its sentence, read by hand
+es | callada | fr | silencieux | right in its sentence, read by hand
+es | pirámides | fr | pyramide | right in its sentence, read by hand
+es | ja, ja | fr | ha, ha | right in its sentence, read by hand
+es | hielo | fr | glace | right in its sentence, read by hand
+es | habla | fr | parler | right in its sentence, read by hand
+es | lenguas | fr | langue | right in its sentence, read by hand
+es | caben | fr | tenir | right in its sentence, read by hand
+es | aunque | fr | bien que | right in its sentence, read by hand
+es | duerme | fr | dormir | right in its sentence, read by hand
+es | monte | fr | mont | right in its sentence, read by hand
+es | Pase | fr | passer | right in its sentence, read by hand
+es | huele | fr | sentir | right in its sentence, read by hand
+es | naranja | fr | orange | right in its sentence, read by hand
+es | uno sobre otro | fr | l'un sur l'autre | right in its sentence, read by hand
+es | triángulos | fr | triangle | right in its sentence, read by hand
+es | se huele | fr | on le sent | right in its sentence, read by hand
+es | sonándome a | fr | me sembler | right in its sentence, read by hand
+es | placas | fr | plaque | right in its sentence, read by hand
+es | suelo | fr | sol | right in its sentence, read by hand
+es | Islandia | fr | Islande | right in its sentence, read by hand
+es | ventas | fr | ventes | right in its sentence, read by hand
+es | Buenos | fr | bons | right in its sentence, read by hand
+es | Mucho gusto | fr | enchanté | right in its sentence, read by hand
+es | Nos vemos | fr | on se voit | right in its sentence, read by hand
+es | diez | fr | dix | right in its sentence, read by hand
+es | Avísame | fr | préviens-moi | right in its sentence, read by hand
+es | se abre | fr | s'ouvrir | right in its sentence, read by hand
+es | quién | fr | qui | right in its sentence, read by hand
+es | hasta | fr | jusqu'à | right in its sentence, read by hand
+es | cambiamos | fr | changer | right in its sentence, read by hand
+es | pedimos | fr | commander | right in its sentence, read by hand
+es | nos hacen | fr | nous faites-vous | right in its sentence, read by hand
+es | acercarse | fr | se rapprocher | right in its sentence, read by hand
+es | abonó | fr | avez payé | right in its sentence, read by hand
+es | disculpe | fr | excuser | right in its sentence, read by hand
+es | entrevista | fr | entretien | right in its sentence, read by hand
+es | retraso | fr | retard | right in its sentence, read by hand
+es | firmamos | fr | signer | right in its sentence, read by hand
+es | hablemos | fr | parlons | right in its sentence, read by hand
+es | lamentamos | fr | regretter | right in its sentence, read by hand
+es | comunicarle | fr | vous informer | right in its sentence, read by hand
+es | está | fr | est | right in its sentence, read by hand
+es | web | fr | web ; toile | right in its sentence, read by hand
+es | otra vez | fr | encore | right in its sentence, read by hand
+es | me abandonó | fr | m'a quitté | right in its sentence, read by hand
+es | Qué pasó | fr | que s'est-il passé | right in its sentence, read by hand
+es | Abrí | fr | ouvrir | right in its sentence, read by hand
+es | hemos revisado | fr | vérifier | right in its sentence, read by hand
+es | saludo | fr | salutation | right in its sentence, read by hand
+es | intentando | fr | essaie de | right in its sentence, read by hand
+es | ha descargado | fr | télécharger | right in its sentence, read by hand
+es | rico | fr | bon, délicieux | right in its sentence, read by hand
+es | Para qué | fr | pour quoi faire | right in its sentence, read by hand
+es | Toma | fr | prendre | right in its sentence, read by hand
+es | salude | fr | saluer | right in its sentence, read by hand
+es | compra | fr | vous achetez | right in its sentence, read by hand
+es | salí | fr | je suis ressorti | right in its sentence, read by hand
+es | sale | fr | revenir | right in its sentence, read by hand
+es | menos | fr | sauf | right in its sentence, read by hand
+es | cara | fr | visage | right in its sentence, read by hand
+es | cobró | fr | faire payer | right in its sentence, read by hand
+es | dinero | fr | argent | right in its sentence, read by hand
+es | caballo | fr | cheval | right in its sentence, read by hand
+es | tapas | fr | petits plats ; couvertures de livre | right in its sentence, read by hand
+es | durmiendo | fr | en train de dormir | right in its sentence, read by hand
+es | espero | fr | j'attends | right in its sentence, read by hand
+es | llenas | fr | remplir | right in its sentence, read by hand
+es | palabras | fr | mot | right in its sentence, read by hand
+es | no la sabes | fr | tu ne sais pas la | right in its sentence, read by hand
+es | tela | fr | tissu, toile | right in its sentence, read by hand
+es | descansan | fr | se reposer | right in its sentence, read by hand
+es | miradas | fr | regard | right in its sentence, read by hand
+es | supo | fr | a su | right in its sentence, read by hand
+es | faltaba | fr | manquer | right in its sentence, read by hand
+es | Ven | fr | viens | right in its sentence, read by hand
+es | cactussssss | fr | cactus | right in its sentence, read by hand
+es | Cuidado | fr | attention | right in its sentence, read by hand
+es | gente | fr | gens | right in its sentence, read by hand
+es | vuelve | fr | rentre | right in its sentence, read by hand
+es | Doce | fr | douze | right in its sentence, read by hand
+es | semillas | fr | pépin | right in its sentence, read by hand
+es | reciben | fr | reçoivent | right in its sentence, read by hand
+es | niños | fr | enfant | right in its sentence, read by hand
+es | tiró | fr | a jeté | right in its sentence, read by hand
+es | ventana | fr | fenêtre | right in its sentence, read by hand
+es | olas | fr | vague | right in its sentence, read by hand
+es | dice | fr | dire | right in its sentence, read by hand
+es | Hola | fr | bonjour | right in its sentence, read by hand
+es | hola | fr | bonjour | right in its sentence, read by hand
+es | lleva | fr | porter | right in its sentence, read by hand
+es | bolsa | fr | poche | right in its sentence, read by hand
+es | crías | fr | petit | right in its sentence, read by hand
+es | Llévese | fr | emportez | right in its sentence, read by hand
+es | computadora | fr | ordinateur | right in its sentence, read by hand
+es | manda | fr | commander | right in its sentence, read by hand
+es | borra | fr | effacer | right in its sentence, read by hand
+es | uno por uno | fr | un à un | right in its sentence, read by hand
+es | compro | fr | acheter | right in its sentence, read by hand
+es | coco | fr | noix de coco | right in its sentence, read by hand
+es | morada | fr | violette | right in its sentence, read by hand
+es | nube | fr | nuage | right in its sentence, read by hand
+es | cantamos | fr | chanter | right in its sentence, read by hand
+es | Planté | fr | planter | right in its sentence, read by hand
+es | cosas | fr | choses | right in its sentence, read by hand
+es | vino | fr | vin | right in its sentence, read by hand
+es | nombre | fr | nom | right in its sentence, read by hand
+es | Nada | fr | rien ; nage ! | right in its sentence, read by hand
+es | ciento | fr | cent | right in its sentence, read by hand
+es | clavó | fr | planter, clouer | right in its sentence, read by hand
+en | Tidy | es | ordenar | right in its sentence, read by hand
+en | hungry | es | hambriento | right in its sentence, read by hand
+en | hungry | es | con hambre | right in its sentence, read by hand
+en | closed | es | cerrar | right in its sentence, read by hand
+en | can't | es | no puedes | right in its sentence, read by hand
+en | ring | es | tocas | right in its sentence, read by hand
+en | sing | es | cantas | right in its sentence, read by hand
+en | one day | es | un día | right in its sentence, read by hand
+en | thicker | es | más espeso | right in its sentence, read by hand
+en | twice | es | dos veces | right in its sentence, read by hand
+en | yet | es | sin embargo | right in its sentence, read by hand
+en | children | es | hijos | right in its sentence, read by hand
+en | peeling | es | pelarse, quitar la piel | right in its sentence, read by hand
+en | feeling | es | sentirse | right in its sentence, read by hand
+en | for | es | para | right in its sentence, read by hand
+en | both | es | los dos | right in its sentence, read by hand
+en | noses | es | nariz | right in its sentence, read by hand
+en | True | es | verdad | right in its sentence, read by hand
+en | inside | es | adentro | right in its sentence, read by hand
+en | no use | es | no sirve | right in its sentence, read by hand
+en | backstroke | es | nado de espalda | right in its sentence, read by hand
+en | slice | es | trozo | right in its sentence, read by hand
+en | candles | es | velas | right in its sentence, read by hand
+en | tap | es | el grifo | right in its sentence, read by hand
+en | spoon | es | cucharada | right in its sentence, read by hand
+en | million | es | millones | right in its sentence, read by hand
+en | toast | es | tostada | right in its sentence, read by hand
+en | proof | es | prueba | right in its sentence, read by hand
+en | eating | es | el comer | right in its sentence, read by hand
+en | Take | es | toma | right in its sentence, read by hand
+en | back | es | espalda, o respaldo | right in its sentence, read by hand
+en | key | es | llave | right in its sentence, read by hand
+en | toilet | es | inodoro | right in its sentence, read by hand
+en | roll | es | rollo | right in its sentence, read by hand
+en | live | es | vive | right in its sentence, read by hand
+en | should not | es | no debería | right in its sentence, read by hand
+en | glass | es | vidrio | right in its sentence, read by hand
+en | throw | es | lanzar | right in its sentence, read by hand
+en | houses | es | casas | right in its sentence, read by hand
+en | take | es | das (pasos) | right in its sentence, read by hand
+en | all the way up | es | hasta arriba de | right in its sentence, read by hand
+en | like | es | como | right in its sentence, read by hand
+en | The more I dry | es | cuanto más seco | right in its sentence, read by hand
+en | wetter | es | mojado | right in its sentence, read by hand
+en | hang | es | cuelgo | right in its sentence, read by hand
+en | than | es | que | right in its sentence, read by hand
+en | shorter | es | más corto | right in its sentence, read by hand
+en | smallest | es | el más pequeño | right in its sentence, read by hand
+en | no body | es | sin cuerpo | right in its sentence, read by hand
+en | keeps | es | mantiene | right in its sentence, read by hand
+en | away | es | lejos | right in its sentence, read by hand
+en | luck | es | suerte | right in its sentence, read by hand
+en | feeds | es | dar de comer | right in its sentence, read by hand
+en | wish | es | desear | right in its sentence, read by hand
+en | book | es | libro | right in its sentence, read by hand
+en | picked | es | corté | right in its sentence, read by hand
+en | say | es | dijo | right in its sentence, read by hand
+en | there | es | ahí | right in its sentence, read by hand
+en | rings | es | anillos | right in its sentence, read by hand
+en | until | es | hasta que | right in its sentence, read by hand
+en | holds | es | guarda, contiene | right in its sentence, read by hand
+en | leaf | es | hoja | right in its sentence, read by hand
+en | a lot of | es | muchas | right in its sentence, read by hand
+en | gathers | es | juntar | right in its sentence, read by hand
+en | hills | es | colina | right in its sentence, read by hand
+en | fly | es | vuelo | right in its sentence, read by hand
+en | wings | es | alas | right in its sentence, read by hand
+en | path | es | sendero | right in its sentence, read by hand
+en | says | es | decir | right in its sentence, read by hand
+en | wants | es | querer | right in its sentence, read by hand
+en | fish | es | pescado | right in its sentence, read by hand
+en | house | es | casa | right in its sentence, read by hand
+en | hearts | es | corazones | right in its sentence, read by hand
+en | He got an A | es | sacó la mejor nota | right in its sentence, read by hand
+en | homework | es | tarea | right in its sentence, read by hand
+en | so | es | para que, así | right in its sentence, read by hand
+en | hold | es | tomar | right in its sentence, read by hand
+en | horns | es | cuernos | right in its sentence, read by hand
+en | horn | es | bocina | right in its sentence, read by hand
+en | tell | es | contará | right in its sentence, read by hand
+en | about | es | sobre | right in its sentence, read by hand
+en | gate | es | la verja | right in its sentence, read by hand
+en | second | es | segundo | right in its sentence, read by hand
+en | catches | es | atrapar | right in its sentence, read by hand
+en | same | es | mismo | right in its sentence, read by hand
+en | fingerprints | es | huella digital | right in its sentence, read by hand
+en | seems | es | parecer | right in its sentence, read by hand
+en | knew | es | sabía | right in its sentence, read by hand
+en | there was | es | había | right in its sentence, read by hand
+en | rich | es | rico | right in its sentence, read by hand
+en | lead | es | llevar | right in its sentence, read by hand
+en | drink | es | beber | right in its sentence, read by hand
+en | make | es | obligar | right in its sentence, read by hand
+en | That | es | ese | right in its sentence, read by hand
+en | horse's | es | del caballo | right in its sentence, read by hand
+en | advice | es | consejo | right in its sentence, read by hand
+en | blueberry | es | blue, azul + berry, baya: arándano | right in its sentence, read by hand
+en | corners | es | esquina | right in its sentence, read by hand
+en | degree | es | grado: ° | right in its sentence, read by hand
+en | degree | es | título universitario | right in its sentence, read by hand
+en | once | es | una vez | right in its sentence, read by hand
+en | dishes | es | platos | right in its sentence, read by hand
+en | has left | es | ha dejado | right in its sentence, read by hand
+en | bridge | es | puente | right in its sentence, read by hand
+en | before | es | antes de | right in its sentence, read by hand
+en | believe | es | creer | right in its sentence, read by hand
+en | equal | es | igual | right in its sentence, read by hand
+en | square | es | cuadrado | right in its sentence, read by hand
+en | ten | es | diez | right in its sentence, read by hand
+en | Bring | es | trae | right in its sentence, read by hand
+en | afraid | es | con miedo | right in its sentence, read by hand
+en | Because | es | porque | right in its sentence, read by hand
+en | ate | es | comió, de «eat» | right in its sentence, read by hand
+en | even | es | par | right in its sentence, read by hand
+en | take away | es | quitar | right in its sentence, read by hand
+en | digits | es | cifra | right in its sentence, read by hand
+en | How many | es | cuántas | right in its sentence, read by hand
+en | both | es | las dos | right in its sentence, read by hand
+en | heads | es | cabezas | right in its sentence, read by hand
+en | sleeps | es | dormir | right in its sentence, read by hand
+en | change | es | cambian | right in its sentence, read by hand
+en | minute | es | minuto: una M | right in its sentence, read by hand
+en | moment | es | momento: dos M | right in its sentence, read by hand
+en | fly | es | volar | right in its sentence, read by hand
+en | time flies | es | el tiempo vuela | right in its sentence, read by hand
+en | is coming | es | viene | right in its sentence, read by hand
+en | leap year | es | año bisiesto | right in its sentence, read by hand
+en | at | es | a las | right in its sentence, read by hand
+en | return | es | ida y vuelta | right in its sentence, read by hand
+en | hate | es | odian | right in its sentence, read by hand
+en | wonderful | es | maravillosa | right in its sentence, read by hand
+en | Mind | es | tener cuidado con | right in its sentence, read by hand
+en | turn | es | doble, gire | right in its sentence, read by hand
+en | straight on | es | recto | right in its sentence, read by hand
+en | altitude | es | altitud | right in its sentence, read by hand
+en | around | es | hacia, sobre | right in its sentence, read by hand
+en | late | es | tarde | right in its sentence, read by hand
+en | bridges | es | puente | right in its sentence, read by hand
+en | joined | es | unidas | right in its sentence, read by hand
+en | do | es | hacer | right in its sentence, read by hand
+en | begins | es | comenzar | right in its sentence, read by hand
+en | looks back | es | mira a su vez | right in its sentence, read by hand
+en | mine | es | mío | right in its sentence, read by hand
+en | singing | es | cantar | right in its sentence, read by hand
+en | stop | es | dejen de | right in its sentence, read by hand
+en | come in | es | entrar | right in its sentence, read by hand
+en | cows | es | vaca | right in its sentence, read by hand
+en | milk | es | leche; como verbo: ordeñar | right in its sentence, read by hand
+en | look after | es | cuido | right in its sentence, read by hand
+en | answer | es | contestar | right in its sentence, read by hand
+en | learned | es | aprender | right in its sentence, read by hand
+en | found | es | encontrar | right in its sentence, read by hand
+en | names | es | nombre | right in its sentence, read by hand
+en | no | es | nada de | right in its sentence, read by hand
+en | boy | es | chico | right in its sentence, read by hand
+en | play | es | juego | right in its sentence, read by hand
+en | makes | es | hacer | right in its sentence, read by hand
+en | work | es | trabajo | right in its sentence, read by hand
+en | quite | es | bastante | right in its sentence, read by hand
+en | raise | es | aumento | right in its sentence, read by hand
+en | happened | es | pasó | right in its sentence, read by hand
+en | back | es | de vuelta | right in its sentence, read by hand
+en | Don't forget | es | no olvides | right in its sentence, read by hand
+en | fair | es | feria | right in its sentence, read by hand
+en | shirt | es | camisa | right in its sentence, read by hand
+en | bright | es | brillante, luminoso | right in its sentence, read by hand
+en | bright | es | listo, inteligente | right in its sentence, read by hand
+en | comes close | es | casi lo es | right in its sentence, read by hand
+en | only | es | solo | right in its sentence, read by hand
+en | which | es | cuál | right in its sentence, read by hand
+en | whole | es | entero | right in its sentence, read by hand
+en | to remember | es | recordar | right in its sentence, read by hand
+en | failed | es | fallar | right in its sentence, read by hand
+en | square | es | cuadro | right in its sentence, read by hand
+en | at least | es | al menos | right in its sentence, read by hand
+en | every | es | cada | right in its sentence, read by hand
+en | cost | es | costar | right in its sentence, read by hand
+en | out | es | fuera | right in its sentence, read by hand
+en | laugh | es | reír | right in its sentence, read by hand
+en | indeed | es | de verdad | right in its sentence, read by hand
+en | need | es | la necesidad | right in its sentence, read by hand
+en | had | es | tenía, tuve | right in its sentence, read by hand
+en | there | es | allí | right in its sentence, read by hand
+en | too | es | también | right in its sentence, read by hand
+en | butterflies | es | mariposas | right in its sentence, read by hand
+en | has | es | tiene | right in its sentence, read by hand
+en | cloud | es | nube | right in its sentence, read by hand
+en | lining | es | forro | right in its sentence, read by hand
+en | silver | es | de plata | right in its sentence, read by hand
+en | silver lining | es | el borde brillante de una nube oscura | right in its sentence, read by hand
+en | sulked | es | poner mala cara | right in its sentence, read by hand
+en | sailed away | es | se fue navegando | right in its sentence, read by hand
+en | a hole in one | es | un agujero en uno de ellos | right in its sentence, read by hand
+en | Put | es | pon | right in its sentence, read by hand
+en | Not really | es | no de verdad | right in its sentence, read by hand
+en | have | es | tienes | right in its sentence, read by hand
+en | big | es | grande | right in its sentence, read by hand
+en | in time | es | a tiempo | right in its sentence, read by hand
+en | saves | es | ahorrar | right in its sentence, read by hand
+en | nine | es | aquí: nueve puntadas | right in its sentence, read by hand
+en | too big for | es | demasiado grande para | right in its sentence, read by hand
+en | spelling | es | ortografía | right in its sentence, read by hand
+en | clouds | es | nube | right in its sentence, read by hand
+en | Take | es | llevar | right in its sentence, read by hand
+en | fall | es | caigo | right in its sentence, read by hand
+en | Thunderwear | es | ropa interior de trueno | right in its sentence, read by hand
+en | wear | es | lleva | right in its sentence, read by hand
+en | warning | es | aviso | right in its sentence, read by hand
+en | hear | es | oyes | right in its sentence, read by hand
+en | because | es | porque | right in its sentence, read by hand
+en | Whether | es | tanto si, si | right in its sentence, read by hand
+en | whatever | es | lo que sea que | right in its sentence, read by hand
+en | cold | es | frío | right in its sentence, read by hand
+en | hot | es | calor | right in its sentence, read by hand
+en | blows | es | hace sonar | right in its sentence, read by hand
+en | harbour | es | puerto | right in its sentence, read by hand
+en | horn | es | sirena | right in its sentence, read by hand
+en | teacup | es | taza de té | right in its sentence, read by hand
+en | repeat | es | repetir | right in its sentence, read by hand
+en | about it | es | en ello | right in its sentence, read by hand
+en | thousands | es | miles | right in its sentence, read by hand
+en | So can I | es | yo también | right in its sentence, read by hand
+en | Look | es | mirar | right in its sentence, read by hand
+en | before | es | antes | right in its sentence, read by hand
+en | louder | es | más fuerte | right in its sentence, read by hand
+en | speak | es | hablar | right in its sentence, read by hand
+en | look | es | mirar | right in its sentence, read by hand
+en | pickled | es | en vinagre | right in its sentence, read by hand
+en | go inside | es | entras | right in its sentence, read by hand
+en | out of | es | fuera de | right in its sentence, read by hand
+en | Water | es | regar | right in its sentence, read by hand
+en | It is having a rest | es | está descansando | right in its sentence, read by hand
+en | beets | es | remolachas | right in its sentence, read by hand
+en | good | es | buenas | right in its sentence, read by hand
+en | send | es | mandar | right in its sentence, read by hand
+en | end up | es | punta hacia arriba | right in its sentence, read by hand
+en | surprise | es | sorprender | right in its sentence, read by hand
+en | watch it happen | es | verlo mientras ocurre | right in its sentence, read by hand
+en | almost | es | casi | right in its sentence, read by hand
+en | falls | es | caer | right in its sentence, read by hand
+en | far | es | lejos | right in its sentence, read by hand
+en | start | es | empezar | right in its sentence, read by hand
+en | make | es | hago | right in its sentence, read by hand
+en | plays | es | jugar | right in its sentence, read by hand
+en | eye | es | ojo; de la aguja: el agujero | right in its sentence, read by hand
+en | Cast on | es | monta (los puntos) | right in its sentence, read by hand
+en | cheaper | es | más barato | right in its sentence, read by hand
+en | row | es | vuelta | right in its sentence, read by hand
+en | Try | es | intenta | right in its sentence, read by hand
+en | Bake | es | hornear | right in its sentence, read by hand
+en | spoon | es | cuchara | right in its sentence, read by hand
+en | Call | es | llama | right in its sentence, read by hand
+en | everybody | es | a todos | right in its sentence, read by hand
+en | watched | es | mirar | right in its sentence, read by hand
+en | pot | es | olla | right in its sentence, read by hand
+en | icing | es | glaseado | right in its sentence, read by hand
+en | rises | es | subir | right in its sentence, read by hand
+en | single | es | sola, ni una | right in its sentence, read by hand
+en | keys | es | llaves | right in its sentence, read by hand
+en | plays | es | tocar | right in its sentence, read by hand
+en | first | es | primero | right in its sentence, read by hand
+en | enough | es | bastante | right in its sentence, read by hand
+en | calls | es | pedir | right in its sentence, read by hand
+en | tune | es | melodía | right in its sentence, read by hand
+en | sticks | es | palillos | right in its sentence, read by hand
+en | learns | es | aprender | right in its sentence, read by hand
+en | decided | es | decidir | right in its sentence, read by hand
+en | face | es | afrontar | right in its sentence, read by hand
+en | roll | es | ruedo | right in its sentence, read by hand
+en | me | es | me, a mí | right in its sentence, read by hand
+en | ball | es | pelota | right in its sentence, read by hand
+en | no hands | es | sin manos | right in its sentence, read by hand
+en | please | es | por favor | right in its sentence, read by hand
+en | tired | es | cansada | right in its sentence, read by hand
+en | on its own | es | sola | right in its sentence, read by hand
+en | two | es | dos | right in its sentence, read by hand
+en | stand | es | estar de pie | right in its sentence, read by hand
+en | two-tyred, two-tired | es | con dos neumáticos | right in its sentence, read by hand
+en | trunks | es | bañador de hombre | right in its sentence, read by hand
+en | have sent | es | han enviado | right in its sentence, read by hand
+en | practice | es | práctica | right in its sentence, read by hand
+en | little | es | un poco | right in its sentence, read by hand
+en | over | es | más de | right in its sentence, read by hand
+en | shoe | es | zapato | right in its sentence, read by hand
+en | Slow | es | lento | right in its sentence, read by hand
+en | Imagine | es | imaginar | right in its sentence, read by hand
+en | away | es | lejos, fuera | right in its sentence, read by hand
+en | tail | es | estela, cola | right in its sentence, read by hand
+en | plan it | es | planéala | right in its sentence, read by hand
+en | walks across | es | cruza | right in its sentence, read by hand
+en | look for | es | buscar | right in its sentence, read by hand
+en | Open | es | abierto | right in its sentence, read by hand
+en | sleep | es | duermo | right in its sentence, read by hand
+en | see | es | ver | right in its sentence, read by hand
+en | Chocolate | es | el chocolate | right in its sentence, read by hand
+en | bean | es | grano, semilla | right in its sentence, read by hand
+en | far too | es | demasiado | right in its sentence, read by hand
+en | yours | es | la tuya | right in its sentence, read by hand
+en | pen pal | es | amigo por carta | right in its sentence, read by hand
+en | future | es | futuro | right in its sentence, read by hand
+en | flock | es | se juntan | right in its sentence, read by hand
+en | which | es | lo que | right in its sentence, read by hand
+en | Birds | es | ave | right in its sentence, read by hand
+en | feather | es | pluma | right in its sentence, read by hand
+en | Drink | es | beber | right in its sentence, read by hand
+en | colours | es | colores | right in its sentence, read by hand
+en | Smell | es | huele | right in its sentence, read by hand
+en | reaction | es | en química: unas sustancias se vuelven otras | right in its sentence, read by hand
+en | reaction | es | lo que hace la gente al oír algo | right in its sentence, read by hand
+en | step | es | da un paso | right in its sentence, read by hand
+en | Mind | es | cuidado con | right in its sentence, read by hand
+en | lead | es | mina; plomo | right in its sentence, read by hand
+en | all | es | todas | right in its sentence, read by hand
+en | no | es | ningún | right in its sentence, read by hand
+en | baby brother | es | hermanito | right in its sentence, read by hand
+en | OK | es | K, potasio | right in its sentence, read by hand
+en | O | es | oxígeno | right in its sentence, read by hand
+en | K | es | potasio | right in its sentence, read by hand
+en | gold | es | oro | right in its sentence, read by hand
+en | name | es | nombre | right in its sentence, read by hand
+en | room temperature | es | temperatura ambiente | right in its sentence, read by hand
+en | test | es | prueba | right in its sentence, read by hand
+en | in the sun | es | al sol | right in its sentence, read by hand
+en | talk | es | hablar | right in its sentence, read by hand
+en | partner | es | compañero | right in its sentence, read by hand
+en | every | es | todos | right in its sentence, read by hand
+en | splits | es | separa | right in its sentence, read by hand
+en | Any | es | algo de | right in its sentence, read by hand
+en | light | es | luz | right in its sentence, read by hand
+en | let off | es | soltó | right in its sentence, read by hand
+en | steam | es | vapor | right in its sentence, read by hand
+en | Day | es | día | right in its sentence, read by hand
+en | wake up | es | despierto | right in its sentence, read by hand
+en | fungi | es | hongos | right in its sentence, read by hand
+en | fungi | es | hongos; singular: fungus | right in its sentence, read by hand
+en | tongue | es | lengua | right in its sentence, read by hand
+en | hot | es | caliente | right in its sentence, read by hand
+en | making | es | hacer | right in its sentence, read by hand
+en | generations | es | generación | right in its sentence, read by hand
+en | bakers | es | panadero | right in its sentence, read by hand
+en | blood | es | sangre | right in its sentence, read by hand
+en | ground | es | tierra | right in its sentence, read by hand
+en | Ciao | es | hola y adiós, en italiano | right in its sentence, read by hand
+en | lights | es | luz | right in its sentence, read by hand
+en | great | es | grandes | right in its sentence, read by hand
+en | called | es | llamado | right in its sentence, read by hand
+en | Which | es | qué | right in its sentence, read by hand
+en | pyramids | es | pirámide | right in its sentence, read by hand
+en | river | es | río | right in its sentence, read by hand
+en | proud | es | orgulloso | right in its sentence, read by hand
+en | Hungary | es | Hungría | right in its sentence, read by hand
+en | called | es | llamados | right in its sentence, read by hand
+en | Zealand | es | Zelanda | right in its sentence, read by hand
+en | office | es | oficina | right in its sentence, read by hand
+en | go to bed | es | acostarte | right in its sentence, read by hand
+en | Portuguese | es | el portugués | right in its sentence, read by hand
+en | language | es | lengua | right in its sentence, read by hand
+en | town | es | ciudad | right in its sentence, read by hand
+en | finish line | es | línea de meta | right in its sentence, read by hand
+en | languages | es | lengua | right in its sentence, read by hand
+en | read | es | leí | right in its sentence, read by hand
+en | Greek | es | griego | right in its sentence, read by hand
+en | you | es | usted, tú | right in its sentence, read by hand
+en | Nice | es | agradable | right in its sentence, read by hand
+en | Please wait | es | espere, por favor | right in its sentence, read by hand
+en | Back | es | de vuelta | right in its sentence, read by hand
+en | like | es | gustar | right in its sentence, read by hand
+en | Please find | es | le envío | right in its sentence, read by hand
+en | Let me know | es | avíseme | right in its sentence, read by hand
+en | Request | es | petición | right in its sentence, read by hand
+en | call | es | llamada | right in its sentence, read by hand
+en | evening | es | noche | right in its sentence, read by hand
+en | explain | es | explicar | right in its sentence, read by hand
+en | so | es | así que | right in its sentence, read by hand
+en | forward | es | hacia adelante | right in its sentence, read by hand
+en | look forward to | es | esperar con ilusión | right in its sentence, read by hand
+en | rewrite | es | rehago | right in its sentence, read by hand
+en | touches | es | toca | right in its sentence, read by hand
+en | We are not | es | no estamos | right in its sentence, read by hand
+en | yet | es | todavía | right in its sentence, read by hand
+en | printer | es | impresora | right in its sentence, read by hand
+en | is at | es | está al | right in its sentence, read by hand
+en | My | es | mi | right in its sentence, read by hand
+en | computer | es | ordenador | right in its sentence, read by hand
+en | byte | es | byte, ocho bits | right in its sentence, read by hand
+en | bite | es | bocado | right in its sentence, read by hand
+en | mouse | es | ratón: el animal y el del ordenador | right in its sentence, read by hand
+en | look | es | mirará | right in its sentence, read by hand
+en | Shhh | es | chis | right in its sentence, read by hand
+en | virus | es | virus: el que enferma y el informático | right in its sentence, read by hand
+en | understand | es | entender | right in its sentence, read by hand
+en | 10 | es | diez en los números de siempre | right in its sentence, read by hand
+en | Two | es | dos | right in its sentence, read by hand
+en | morning | es | mañana | right in its sentence, read by hand
+en | lonely | es | solo | right in its sentence, read by hand
+en | cattle | es | ganado vacuno | right in its sentence, read by hand
+en | not | es | no | right in its sentence, read by hand
+en | turned | es | vuelto | right in its sentence, read by hand
+en | green | es | verde | right in its sentence, read by hand
+en | glitters | es | relucir | right in its sentence, read by hand
+en | leg | es | pierna | right in its sentence, read by hand
+en | arm | es | brazo | right in its sentence, read by hand
+en | hard | es | duro | right in its sentence, read by hand
+en | dough | es | masa; dinero | right in its sentence, read by hand
+en | tree | es | árbol | right in its sentence, read by hand
+en | tell | es | cuento | right in its sentence, read by hand
+en | leaves | es | hojas de un árbol; de un libro | right in its sentence, read by hand
+en | time | es | tiempo | right in its sentence, read by hand
+en | framed | es | enmarcado | right in its sentence, read by hand
+en | horse | es | caballo | right in its sentence, read by hand
+en | take | es | llevar | right in its sentence, read by hand
+en | much | es | mucho | right in its sentence, read by hand
+en | pressed | es | prensada | right in its sentence, read by hand
+en | borrowed | es | prestado | right in its sentence, read by hand
+en | I am | es | tengo (edad) | right in its sentence, read by hand
+en | lemonade | es | limonada | right in its sentence, read by hand
+en | balloons | es | globos | right in its sentence, read by hand
+en | You are invited | es | estás invitado | right in its sentence, read by hand
+en | come | es | venir | right in its sentence, read by hand
+en | eat | es | comen, desayunan | right in its sentence, read by hand
+en | Frosted | es | escarchado | right in its sentence, read by hand
+en | flakes | es | copos de cereal o de nieve | right in its sentence, read by hand
+en | make | es | pide | right in its sentence, read by hand
+en | Before | es | antes de | right in its sentence, read by hand
+en | which | es | que | right in its sentence, read by hand
+en | look up at | es | miran hacia | right in its sentence, read by hand
+en | round | es | redondo | right in its sentence, read by hand
+en | good | es | buen | right in its sentence, read by hand
+en | waved | es | saludó con la mano; hizo olas | right in its sentence, read by hand
+en | even | es | hasta | right in its sentence, read by hand
+en | baby | es | cría | right in its sentence, read by hand
+en | hat | es | sombrero | right in its sentence, read by hand
+en | They | es | ellas | right in its sentence, read by hand
+en | felt | es | sentirse | right in its sentence, read by hand
+en | smooth | es | en calma | right in its sentence, read by hand
+en | skilled | es | hábil | right in its sentence, read by hand
+en | goes back | es | vuelve | right in its sentence, read by hand
+en | home | es | a casa | right in its sentence, read by hand
+en | wet | es | mojado | right in its sentence, read by hand
+en | leaves | es | dejar | right in its sentence, read by hand
+en | leaves | es | aquí: deja; también: hojas | right in its sentence, read by hand
+en | confident | es | seguro de sí mismo | right in its sentence, read by hand
+en | much | es | cuánta | right in its sentence, read by hand
+en | free | es | libres | right in its sentence, read by hand
+en | threaded | es | se abrieron paso | right in its sentence, read by hand
+en | wash | es | lavado | right in its sentence, read by hand
+en | now | es | ahora | right in its sentence, read by hand
+en | still | es | todavía | right in its sentence, read by hand
+en | strangers | es | desconocidos | right in its sentence, read by hand
+en | call | es | llamar | right in its sentence, read by hand
+en | with no | es | sin | right in its sentence, read by hand
+en | gummy | es | de goma, desdentado | right in its sentence, read by hand
+en | gummy | es | sin dientes; de goma | right in its sentence, read by hand
+en | is served | es | está servida | right in its sentence, read by hand
+en | to go | es | que falta | right in its sentence, read by hand
+en | done | es | listo | right in its sentence, read by hand
+en | rest | es | reposo | right in its sentence, read by hand
+es | cerrados | en | to close | right in its sentence, read by hand
+es | cerrara | en | to close, that I should close | right in its sentence, read by hand
+es | hermana | en | sister | right in its sentence, read by hand
+es | abuelo | en | grandfather | right in its sentence, read by hand
+es | mensaje | en | message | right in its sentence, read by hand
+es | voz | en | voice | right in its sentence, read by hand
+es | astilla | en | splinter | right in its sentence, read by hand
+es | ya te lo he dicho | en | I have already told you | right in its sentence, read by hand
+es | ocupado | en | taken | right in its sentence, read by hand
+es | pera | en | pear | right in its sentence, read by hand
+es | plata no es | en | it is not silver | right in its sentence, read by hand
+es | como | en | I eat | right in its sentence, read by hand
+es | diente de ajo | en | clove of garlic ("tooth") | right in its sentence, read by hand
+es | cabeza de ajo | en | whole garlic ("head") | right in its sentence, read by hand
+es | nervios | en | nerves, gristle | right in its sentence, read by hand
+es | se tomó | en | people drank it | right in its sentence, read by hand
+es | tableta | en | bar | right in its sentence, read by hand
+es | platos | en | plate, bowl | right in its sentence, read by hand
+es | lleno | en | full | right in its sentence, read by hand
+es | hambre | en | hunger | right in its sentence, read by hand
+es | opinaba | en | thought | right in its sentence, read by hand
+es | tangente | en | tangent | right in its sentence, read by hand
+es | Gracias | en | thank you | right in its sentence, read by hand
+es | camino | en | to walk | right in its sentence, read by hand
+es | Comes | en | you eat | right in its sentence, read by hand
+es | llaves | en | keys | right in its sentence, read by hand
+es | termine | en | to finish | right in its sentence, read by hand
+es | refrigerador | en | fridge | right in its sentence, read by hand
+es | cuchillo | en | knife | right in its sentence, read by hand
+es | menos | en | (te echo) de menos: I miss you | right in its sentence, read by hand
+es | te echo de menos | en | I miss you | right in its sentence, read by hand
+es | sin que lo miren | en | with nobody looking at it | right in its sentence, read by hand
+es | enladrillado | en | covered with bricks | right in its sentence, read by hand
+es | desenladrillará | en | will take the bricks off | right in its sentence, read by hand
+es | buen | en | good | right in its sentence, read by hand
+es | cielo | en | sky | right in its sentence, read by hand
+es | Bailo | en | to dance | right in its sentence, read by hand
+es | caballitos | en | little horse | right in its sentence, read by hand
+es | gracias | en | thanks | right in its sentence, read by hand
+es | señorita | en | young lady | right in its sentence, read by hand
+es | mojada | en | wet | right in its sentence, read by hand
+es | gallina | en | hen | right in its sentence, read by hand
+es | pelos | en | hair | right in its sentence, read by hand
+es | Salgo | en | I come out | right in its sentence, read by hand
+es | redonda | en | round | right in its sentence, read by hand
+es | lobos | en | wolf | right in its sentence, read by hand
+es | sin moverme | en | to move | right in its sentence, read by hand
+es | no has de | en | you are not going to | right in its sentence, read by hand
+es | déjala | en | to let | right in its sentence, read by hand
+es | bebe | en | to drink | right in its sentence, read by hand
+es | roca | en | rock | right in its sentence, read by hand
+es | lleva | en | carries | right in its sentence, read by hand
+es | baja | en | goes down | right in its sentence, read by hand
+es | sombrero | en | hat | right in its sentence, read by hand
+es | pedí | en | to ask for | right in its sentence, read by hand
+es | peras | en | pear | right in its sentence, read by hand
+es | puntual | en | on time | right in its sentence, read by hand
+es | olmo | en | elm (a tree without pears) | right in its sentence, read by hand
+es | Zumba | en | Zumba (a dance class); it buzzes | right in its sentence, read by hand
+es | zumba | en | it buzzes; Zumba | right in its sentence, read by hand
+es | comió | en | to eat | right in its sentence, read by hand
+es | creas | en | to believe | right in its sentence, read by hand
+es | verás | en | you will see | right in its sentence, read by hand
+es | plumas | en | feather | right in its sentence, read by hand
+es | foco | en | spotlight | right in its sentence, read by hand
+es | pata | en | leg | right in its sentence, read by hand
+es | mira | en | to look at | right in its sentence, read by hand
+es | regalado | en | given as a present | right in its sentence, read by hand
+es | vuelta | en | walk, turn | right in its sentence, read by hand
+es | manzana | en | apple | right in its sentence, read by hand
+es | encerrado | en | locked in | right in its sentence, read by hand
+es | gato | en | cat | right in its sentence, read by hand
+es | dicen | en | to tell | right in its sentence, read by hand
+es | tres | en | three | right in its sentence, read by hand
+es | pies | en | feet | right in its sentence, read by hand
+es | cinturón | en | belt | right in its sentence, read by hand
+es | lados | en | side | right in its sentence, read by hand
+es | lío | en | mess | right in its sentence, read by hand
+es | cambiando | en | changing; getting changed | right in its sentence, read by hand
+es | Me puse | en | I went, I turned | right in its sentence, read by hand
+es | saludando | en | to greet | right in its sentence, read by hand
+es | mandaron | en | to send | right in its sentence, read by hand
+es | vicioso | en | vicious | right in its sentence, read by hand
+es | patas | en | legs (of animals) | right in its sentence, read by hand
+es | Repasar | en | to revise | right in its sentence, read by hand
+es | dormir | en | to sleep | right in its sentence, read by hand
+es | Para | en | in order to | right in its sentence, read by hand
+es | como | en | like | right in its sentence, read by hand
+es | sincero | en | sincere, honest | right in its sentence, read by hand
+es | abejas | en | bee | right in its sentence, read by hand
+es | todavía | en | even, still | right in its sentence, read by hand
+es | forman | en | make up | right in its sentence, read by hand
+es | días | en | day | right in its sentence, read by hand
+es | Son las doce | en | it is twelve | right in its sentence, read by hand
+es | cama | en | bed | right in its sentence, read by hand
+es | agujas | en | needle, clock hand | right in its sentence, read by hand
+es | agujas | en | needles; hands of a clock | right in its sentence, read by hand
+es | corto | en | short | right in its sentence, read by hand
+es | letras | en | letter | right in its sentence, read by hand
+es | Marte | en | Mars | right in its sentence, read by hand
+es | martes | en | Tuesday | right in its sentence, read by hand
+es | temprano | en | early | right in its sentence, read by hand
+es | dejes | en | to leave | right in its sentence, read by hand
+es | mucho | en | much | right in its sentence, read by hand
+es | ganas | en | wish, desire | right in its sentence, read by hand
+es | hacer | en | to do | right in its sentence, read by hand
+es | Vacaciones | en | holidays | right in its sentence, read by hand
+es | ascensor | en | lift | right in its sentence, read by hand
+es | vamos | en | are we going | right in its sentence, read by hand
+es | Adónde | en | where to | right in its sentence, read by hand
+es | conjunto | en | group | right in its sentence, read by hand
+es | Baje | en | go down | right in its sentence, read by hand
+es | cerrada | en | sharp, closed | right in its sentence, read by hand
+es | llevan | en | to lead | right in its sentence, read by hand
+es | caminos | en | road | right in its sentence, read by hand
+es | suben | en | to climb | right in its sentence, read by hand
+es | pausa | en | pause, rest | right in its sentence, read by hand
+es | Pensábamos | en | we meant to | right in its sentence, read by hand
+es | nos dieron las doce | en | it was twelve before we knew | right in its sentence, read by hand
+es | pitos | en | whistle | right in its sentence, read by hand
+es | flautas | en | flutes | right in its sentence, read by hand
+es | ruedas | en | wheel | right in its sentence, read by hand
+es | ferrocarril | en | railway | right in its sentence, read by hand
+es | levanto | en | to get up | right in its sentence, read by hand
+es | hago | en | I make | right in its sentence, read by hand
+es | humo | en | smoke | right in its sentence, read by hand
+es | invité | en | I invited | right in its sentence, read by hand
+es | sobró | en | was left over | right in its sentence, read by hand
+es | comer | en | to eat | right in its sentence, read by hand
+es | Bienbenidos | en | wrong spelling | right in its sentence, read by hand
+es | colmo | en | height, worst thing | right in its sentence, read by hand
+es | seguir la corriente | en | to go along with someone | right in its sentence, read by hand
+es | Zapatero | en | shoemaker | right in its sentence, read by hand
+es | zapatos | en | shoes | right in its sentence, read by hand
+es | aprieta | en | to squeeze | right in its sentence, read by hand
+es | medio | en | half | right in its sentence, read by hand
+es | Quita | en | to take off | right in its sentence, read by hand
+es | me gasto | en | I wear away | right in its sentence, read by hand
+es | borrar | en | to rub out | right in its sentence, read by hand
+es | errores | en | mistake | right in its sentence, read by hand
+es | notas | en | marks | right in its sentence, read by hand
+es | se fue | en | went off | right in its sentence, read by hand
+es | acabamos | en | to end up | right in its sentence, read by hand
+es | sin prisa | en | without hurry | right in its sentence, read by hand
+es | guardo | en | to save | right in its sentence, read by hand
+es | salgo | en | I come out | right in its sentence, read by hand
+es | contagiosa | en | catching | right in its sentence, read by hand
+es | entiende | en | to understand | right in its sentence, read by hand
+es | avisarme | en | to warn | right in its sentence, read by hand
+es | se quitó | en | took off | right in its sentence, read by hand
+es | peso | en | weight | right in its sentence, read by hand
+es | arrastrada | en | wretched; dragged along the ground | right in its sentence, read by hand
+es | arrastrada | en | wretched; dragged along | right in its sentence, read by hand
+es | Foto | en | photo | right in its sentence, read by hand
+es | ojos | en | eyes | right in its sentence, read by hand
+es | Señor | en | sir | right in its sentence, read by hand
+es | Llueve | en | to rain | right in its sentence, read by hand
+es | Se rasca | en | to scratch | right in its sentence, read by hand
+es | bienes | en | goods, plenty | right in its sentence, read by hand
+es | Meter | en | bring in | right in its sentence, read by hand
+es | batería | en | drum kit | right in its sentence, read by hand
+es | gusto | en | liking, taste | right in its sentence, read by hand
+es | se quita | en | to take off | right in its sentence, read by hand
+es | te ahogas | en | you are drowning | right in its sentence, read by hand
+es | dar | en | to give | right in its sentence, read by hand
+es | se pega | en | is catching | right in its sentence, read by hand
+es | Es que | en | it is because | right in its sentence, read by hand
+es | cuántos | en | how many | right in its sentence, read by hand
+es | hecho | en | done, deed | right in its sentence, read by hand
+es | hacen | en | make | right in its sentence, read by hand
+es | garabato | en | scrawl | right in its sentence, read by hand
+es | manos | en | hand | right in its sentence, read by hand
+es | plato | en | plate | right in its sentence, read by hand
+es | dejar | en | to leave | right in its sentence, read by hand
+es | lombriz | en | earthworm | right in its sentence, read by hand
+es | Rosa | en | rose | right in its sentence, read by hand
+es | dejar plantado | en | to stand someone up | right in its sentence, read by hand
+es | plantado | en | planted | right in its sentence, read by hand
+es | plantas | en | plant | right in its sentence, read by hand
+es | se defiende | en | to defend oneself | right in its sentence, read by hand
+es | paso | en | way in, passage | right in its sentence, read by hand
+es | saben | en | know how to | right in its sentence, read by hand
+es | aguas | en | water | right in its sentence, read by hand
+es | mil | en | thousand | right in its sentence, read by hand
+es | demasiados | en | too many | right in its sentence, read by hand
+es | vientos | en | winds | right in its sentence, read by hand
+es | viejo | en | old man | right in its sentence, read by hand
+es | mesero | en | waiter | right in its sentence, read by hand
+es | plantado | en | planted (stood up) | right in its sentence, read by hand
+es | no sirve para | en | it is no use for | right in its sentence, read by hand
+es | lana baja | en | wool goes down | right in its sentence, read by hand
+es | siempre | en | always | right in its sentence, read by hand
+es | alto | en | tall | right in its sentence, read by hand
+es | ancho | en | wide | right in its sentence, read by hand
+es | duerme | en | falls asleep | right in its sentence, read by hand
+es | más | en | more | right in its sentence, read by hand
+es | copo | en | tuft of wool | right in its sentence, read by hand
+es | puntos | en | stitch | right in its sentence, read by hand
+es | hilo | en | thread | right in its sentence, read by hand
+es | tejedora | en | knitter | right in its sentence, read by hand
+es | supe | en | I knew | right in its sentence, read by hand
+es | esperaba | en | awaited | right in its sentence, read by hand
+es | cantar | en | to sing | right in its sentence, read by hand
+es | prisa | en | haste | right in its sentence, read by hand
+es | Escóndelo | en | to hide | right in its sentence, read by hand
+es | café | en | coffee | right in its sentence, read by hand
+es | expreso | en | espresso coffee | right in its sentence, read by hand
+es | duro | en | hard, stale | right in its sentence, read by hand
+es | vez | en | time | right in its sentence, read by hand
+es | agua | en | water | right in its sentence, read by hand
+es | vuelta | en | turn | right in its sentence, read by hand
+es | tortilla | en | omelette | right in its sentence, read by hand
+es | la | en | the | right in its sentence, read by hand
+es | tabla | en | board | right in its sentence, read by hand
+es | tablas | en | board, bar | right in its sentence, read by hand
+es | lluvia | en | rain | right in its sentence, read by hand
+es | escalera | en | ladder | right in its sentence, read by hand
+es | alto | en | high, tall | right in its sentence, read by hand
+es | males | en | troubles | right in its sentence, read by hand
+es | Calla | en | to fall silent | right in its sentence, read by hand
+es | hizo | en | made | right in its sentence, read by hand
+es | canto | en | song | right in its sentence, read by hand
+es | parte | en | place, part | right in its sentence, read by hand
+es | Trae | en | to bring | right in its sentence, read by hand
+es | Partido | en | match | right in its sentence, read by hand
+es | músculos | en | muscle | right in its sentence, read by hand
+es | Tiró | en | to throw | right in its sentence, read by hand
+es | toalla | en | towel | right in its sentence, read by hand
+es | segundo | en | second | right in its sentence, read by hand
+es | vacío | en | void | right in its sentence, read by hand
+es | carrera | en | race | right in its sentence, read by hand
+es | espacio | en | space (outer) | right in its sentence, read by hand
+es | cabrían | en | to fit | right in its sentence, read by hand
+es | tarda | en | to take time | right in its sentence, read by hand
+es | vas con ella | en | you go with it | right in its sentence, read by hand
+es | quitó | en | took away | right in its sentence, read by hand
+es | uva | en | grape | right in its sentence, read by hand
+es | luna | en | moon | right in its sentence, read by hand
+es | prometió | en | to promise | right in its sentence, read by hand
+es | al menos | en | at least | right in its sentence, read by hand
+es | trajo | en | brought | right in its sentence, read by hand
+es | ruedo | en | I roll | right in its sentence, read by hand
+es | prohíbe | en | it is forbidden | right in its sentence, read by hand
+es | despertar | en | to wake up | right in its sentence, read by hand
+es | haz | en | to do | right in its sentence, read by hand
+es | fueres | en | you go | right in its sentence, read by hand
+es | oveja | en | sheep | right in its sentence, read by hand
+es | Cada | en | each | right in its sentence, read by hand
+es | pino | en | pine tree | right in its sentence, read by hand
+es | idiomas | en | language | right in its sentence, read by hand
+es | Usa | en | to use, to wear | right in its sentence, read by hand
+es | despiden | en | to say goodbye | right in its sentence, read by hand
+es | Ácido | en | acid | right in its sentence, read by hand
+es | sabe que | en | knows that | right in its sentence, read by hand
+es | quieren | en | love | right in its sentence, read by hand
+es | paga | en | pays | right in its sentence, read by hand
+es | ácido | en | acid | right in its sentence, read by hand
+es | limón | en | lemon | right in its sentence, read by hand
+es | me oxido | en | I rust | right in its sentence, read by hand
+es | Oiga | en | excuse me | right in its sentence, read by hand
+es | pintan | en | to paint | right in its sentence, read by hand
+es | cafetera | en | coffee machine | right in its sentence, read by hand
+es | química | en | chemistry | right in its sentence, read by hand
+es | cuadrada | en | square | right in its sentence, read by hand
+es | firma | en | signature | right in its sentence, read by hand
+es | conocía | en | knew | right in its sentence, read by hand
+es | aparecieron | en | to appear | right in its sentence, read by hand
+es | tierra | en | earth | right in its sentence, read by hand
+es | ratones | en | mouse | right in its sentence, read by hand
+es | se llama | en | to be called | right in its sentence, read by hand
+es | vueltas | en | lap, turn | right in its sentence, read by hand
+es | igual | en | the same | right in its sentence, read by hand
+es | despacio | en | slowly | right in its sentence, read by hand
+es | carga | en | charge; load | right in its sentence, read by hand
+es | barco | en | ship | right in its sentence, read by hand
+es | empujar | en | to push | right in its sentence, read by hand
+es | se esconde | en | to hide | right in its sentence, read by hand
+es | zapatos | en | shoe | right in its sentence, read by hand
+es | saltaban | en | to jump, to fly | right in its sentence, read by hand
+es | resultó | en | to turn out | right in its sentence, read by hand
+es | atrapa | en | to catch | right in its sentence, read by hand
+es | veces | en | time | right in its sentence, read by hand
+es | abeja | en | bee | right in its sentence, read by hand
+es | respeto | en | respect | right in its sentence, read by hand
+es | desayuno | en | breakfast | right in its sentence, read by hand
+es | ya es de día | en | it is day yet | right in its sentence, read by hand
+es | ninguna | en | none | right in its sentence, read by hand
+es | viene | en | to come | right in its sentence, read by hand
+es | rico | en | tasty | right in its sentence, read by hand
+es | se cae | en | is falling | right in its sentence, read by hand
+es | pirámides | en | pyramid | right in its sentence, read by hand
+es | orejas | en | ears | right in its sentence, read by hand
+es | camello | en | camel | right in its sentence, read by hand
+es | lenguas | en | language | right in its sentence, read by hand
+es | siglos | en | century | right in its sentence, read by hand
+es | Pase | en | to go in | right in its sentence, read by hand
+es | huele | en | to smell | right in its sentence, read by hand
+es | se reparte | en | to be shared | right in its sentence, read by hand
+es | triángulos | en | triangle | right in its sentence, read by hand
+es | rectángulo | en | rectangle | right in its sentence, read by hand
+es | sonándome a | en | sounding to me like | right in its sentence, read by hand
+es | chino | en | Chinese | right in its sentence, read by hand
+es | pasa | en | to go by | right in its sentence, read by hand
+es | se separan | en | move apart | right in its sentence, read by hand
+es | placas | en | plate | right in its sentence, read by hand
+es | Buenos | en | good | right in its sentence, read by hand
+es | Mucho gusto | en | nice to meet you | right in its sentence, read by hand
+es | diez | en | ten | right in its sentence, read by hand
+es | Saludos | en | regards | right in its sentence, read by hand
+es | cara | en | face | right in its sentence, read by hand
+es | le paso | en | I will put you through | right in its sentence, read by hand
+es | teléfono | en | phone | right in its sentence, read by hand
+es | Muchas | en | many | right in its sentence, read by hand
+es | pedido | en | order | right in its sentence, read by hand
+es | Disculpe | en | excuse | right in its sentence, read by hand
+es | duda | en | doubt, question | right in its sentence, read by hand
+es | pedimos | en | to order | right in its sentence, read by hand
+es | demasiado | en | too much | right in its sentence, read by hand
+es | disculpe | en | excuse | right in its sentence, read by hand
+es | noticias | en | news | right in its sentence, read by hand
+es | enviamos | en | we are sending | right in its sentence, read by hand
+es | corre por nuestra cuenta | en | is on us, we pay for it | right in its sentence, read by hand
+es | presupuesto | en | budget | right in its sentence, read by hand
+es | resumen | en | summary (to sum up) | right in its sentence, read by hand
+es | delante de | en | in front of | right in its sentence, read by hand
+es | sobre | en | over, on | right in its sentence, read by hand
+es | web | en | web; spider's web | right in its sentence, read by hand
+es | Hablen | en | talk | right in its sentence, read by hand
+es | usar | en | use | right in its sentence, read by hand
+es | hoy | en | today | right in its sentence, read by hand
+es | compra | en | you buy | right in its sentence, read by hand
+es | sale | en | to turn out | right in its sentence, read by hand
+es | sobre todo | en | above all | right in its sentence, read by hand
+es | menos | en | except | right in its sentence, read by hand
+es | papas fritas | en | chips | right in its sentence, read by hand
+es | ojo | en | eye | right in its sentence, read by hand
+es | cobró | en | to charge | right in its sentence, read by hand
+es | frase | en | sentence | right in its sentence, read by hand
+es | perro | en | dog | right in its sentence, read by hand
+es | caballo | en | horse | right in its sentence, read by hand
+es | tenía miedo a | en | was afraid of | right in its sentence, read by hand
+es | Había | en | there was | right in its sentence, read by hand
+es | tapas | en | small snacks; book covers | right in its sentence, read by hand
+es | confundió | en | to mistake | right in its sentence, read by hand
+es | papel | en | paper | right in its sentence, read by hand
+es | a oscuras | en | in the dark | right in its sentence, read by hand
+es | miradas | en | look | right in its sentence, read by hand
+es | editora | en | editor | right in its sentence, read by hand
+es | supo | en | knew | right in its sentence, read by hand
+es | faltaba | en | to be missing | right in its sentence, read by hand
+es | fiesta | en | party | right in its sentence, read by hand
+es | velas | en | candle | right in its sentence, read by hand
+es | globo | en | balloon | right in its sentence, read by hand
+es | se lanza | en | throw at each other | right in its sentence, read by hand
+es | vuelve | en | goes back | right in its sentence, read by hand
+es | año pasado | en | last year | right in its sentence, read by hand
+es | masticando | en | to chew | right in its sentence, read by hand
+es | niños | en | child | right in its sentence, read by hand
+es | suerte | en | luck | right in its sentence, read by hand
+es | tiró | en | threw | right in its sentence, read by hand
+es | olas | en | wave | right in its sentence, read by hand
+es | hola | en | hello | right in its sentence, read by hand
+es | ola | en | wave | right in its sentence, read by hand
+es | me asusto | en | I get frightened | right in its sentence, read by hand
+es | crías | en | young | right in its sentence, read by hand
+es | Llévese | en | take with you | right in its sentence, read by hand
+es | saben | en | to know how | right in its sentence, read by hand
+es | red | en | net; the internet | right in its sentence, read by hand
+es | Sube | en | to rise | right in its sentence, read by hand
+es | pasos | en | step | right in its sentence, read by hand
+es | Dejé | en | I left | right in its sentence, read by hand
+es | no hay | en | there is no | right in its sentence, read by hand
+es | cómpreme | en | buy me | right in its sentence, read by hand
+es | nube | en | cloud | right in its sentence, read by hand
+es | cerca | en | near, close by | right in its sentence, read by hand
+es | Faltan | en | to be left | right in its sentence, read by hand
+es | habla | en | speaks | right in its sentence, read by hand
+es | tendremos | en | we will have | right in its sentence, read by hand
+es | pez | en | fish | right in its sentence, read by hand
+es | Más vale | en | it is better to have | right in its sentence, read by hand
+es | clavó | en | to hammer in | right in its sentence, read by hand
+en | not | fr | pas | right in its sentence, read by hand
+en | hungry | fr | qui a faim | right in its sentence, read by hand
+en | ring | fr | tu sonnes | right in its sentence, read by hand
+en | lullaby | fr | berceuse | right in its sentence, read by hand
+en | Blood | fr | le sang | right in its sentence, read by hand
+en | twice | fr | deux fois | right in its sentence, read by hand
+en | made | fr | a faite | right in its sentence, read by hand
+en | me | fr | me, moi | right in its sentence, read by hand
+en | peeling | fr | (de) s'éplucher | right in its sentence, read by hand
+en | peeling | fr | se peler, enlever la peau | right in its sentence, read by hand
+en | feeling | fr | se sentir | right in its sentence, read by hand
+en | neighbour | fr | voisine | right in its sentence, read by hand
+en | both | fr | tous les deux | right in its sentence, read by hand
+en | cookie | fr | biscuit | right in its sentence, read by hand
+en | cannot see | fr | je ne vois pas | right in its sentence, read by hand
+en | eyes | fr | yeux | right in its sentence, read by hand
+en | over | fr | pour | right in its sentence, read by hand
+en | backstroke | fr | dos crawlé | right in its sentence, read by hand
+en | Thank | fr | remercie | right in its sentence, read by hand
+en | Bees | fr | abeille | right in its sentence, read by hand
+en | jar | fr | pot | right in its sentence, read by hand
+en | proof | fr | preuve | right in its sentence, read by hand
+en | eating | fr | le fait de manger | right in its sentence, read by hand
+en | legs | fr | pieds | right in its sentence, read by hand
+en | Lettuce | fr | laitue | right in its sentence, read by hand
+en | lettuce | fr | laitue | right in its sentence, read by hand
+en | like | fr | comme | right in its sentence, read by hand
+en | weeks | fr | semaine | right in its sentence, read by hand
+en | wetter | fr | mouillé | right in its sentence, read by hand
+en | hang | fr | je suis accrochée | right in its sentence, read by hand
+en | away | fr | loin | right in its sentence, read by hand
+en | gold | fr | or | right in its sentence, read by hand
+en | Irish | fr | irlandais | right in its sentence, read by hand
+en | run | fr | courir | right in its sentence, read by hand
+en | mouth | fr | bouche, embouchure | right in its sentence, read by hand
+en | say | fr | a dit | right in its sentence, read by hand
+en | bud | fr | bouton de fleur ; mon pote | right in its sentence, read by hand
+en | until | fr | jusqu'à ce que | right in its sentence, read by hand
+en | jumps | fr | sauter | right in its sentence, read by hand
+en | about | fr | pour | right in its sentence, read by hand
+en | Take | fr | prends | right in its sentence, read by hand
+en | path | fr | sentier | right in its sentence, read by hand
+en | Leave | fr | laisser | right in its sentence, read by hand
+en | He got an A | fr | il a eu la meilleure note | right in its sentence, read by hand
+en | ate | fr | a mangé | right in its sentence, read by hand
+en | Sea | fr | de mer | right in its sentence, read by hand
+en | otters | fr | loutre | right in its sentence, read by hand
+en | horns | fr | cornes ; klaxons | right in its sentence, read by hand
+en | tell | fr | racontera | right in its sentence, read by hand
+en | bird | fr | oiseau | right in its sentence, read by hand
+en | early | fr | matinal | right in its sentence, read by hand
+en | catches | fr | attraper | right in its sentence, read by hand
+en | puddle | fr | flaque d'eau | right in its sentence, read by hand
+en | until | fr | jusqu'à | right in its sentence, read by hand
+en | corners | fr | coin | right in its sentence, read by hand
+en | degrees | fr | degrés ; diplômes | right in its sentence, read by hand
+en | degree | fr | degré : ° | right in its sentence, read by hand
+en | degree | fr | diplôme universitaire | right in its sentence, read by hand
+en | went into | fr | est entrée dans | right in its sentence, read by hand
+en | Laundry | fr | la lessive | right in its sentence, read by hand
+en | pink | fr | roses | right in its sentence, read by hand
+en | dishes | fr | vaisselle | right in its sentence, read by hand
+en | too | fr | aussi | right in its sentence, read by hand
+en | has left | fr | a laissé | right in its sentence, read by hand
+en | believe | fr | croire | right in its sentence, read by hand
+en | not one | fr | pas une | right in its sentence, read by hand
+en | equal | fr | égal | right in its sentence, read by hand
+en | ruler | fr | règle | right in its sentence, read by hand
+en | Because | fr | parce que | right in its sentence, read by hand
+en | eight | fr | huit, 8 | right in its sentence, read by hand
+en | digits | fr | chiffre | right in its sentence, read by hand
+en | maths | fr | de maths | right in its sentence, read by hand
+en | problems | fr | problèmes | right in its sentence, read by hand
+en | has | fr | a | right in its sentence, read by hand
+en | both | fr | toutes les deux | right in its sentence, read by hand
+en | days | fr | jour | right in its sentence, read by hand
+en | of them | fr | d'entre elles | right in its sentence, read by hand
+en | sleeps | fr | dormir | right in its sentence, read by hand
+en | clocks | fr | horloge | right in its sentence, read by hand
+en | tonight | fr | cette nuit | right in its sentence, read by hand
+en | more | fr | de plus | right in its sentence, read by hand
+en | minute | fr | minute : un M | right in its sentence, read by hand
+en | moment | fr | moment : deux M | right in its sentence, read by hand
+en | is coming | fr | arrive | right in its sentence, read by hand
+en | alarm | fr | réveil | right in its sentence, read by hand
+en | gets | fr | reçoit | right in its sentence, read by hand
+en | put off | fr | remettre | right in its sentence, read by hand
+en | till | fr | jusqu'à | right in its sentence, read by hand
+en | goodbye | fr | au revoir | right in its sentence, read by hand
+en | too long | fr | trop longtemps | right in its sentence, read by hand
+en | to | fr | à, vers | right in its sentence, read by hand
+en | return | fr | aller-retour | right in its sentence, read by hand
+en | gap | fr | espace, vide | right in its sentence, read by hand
+en | mind | fr | attention à ; aussi : l'esprit | right in its sentence, read by hand
+en | Lost | fr | perdu | right in its sentence, read by hand
+en | aeroplane | fr | avion | right in its sentence, read by hand
+en | give | fr | donner | right in its sentence, read by hand
+en | late | fr | tard | right in its sentence, read by hand
+en | need | fr | avoir besoin | right in its sentence, read by hand
+en | expired | fr | expirer | right in its sentence, read by hand
+en | want to | fr | voudront | right in its sentence, read by hand
+en | stamp | fr | tamponner | right in its sentence, read by hand
+en | ice cream | fr | glace | right in its sentence, read by hand
+en | with | fr | par, avec | right in its sentence, read by hand
+en | begins | fr | commencer | right in its sentence, read by hand
+en | mine | fr | le mien | right in its sentence, read by hand
+en | window | fr | fenêtre | right in its sentence, read by hand
+en | come in | fr | entrer | right in its sentence, read by hand
+en | tractor | fr | tracteur | right in its sentence, read by hand
+en | making | fr | de faire | right in its sentence, read by hand
+en | business | fr | commerce, affaire | right in its sentence, read by hand
+en | tired | fr | fatigué | right in its sentence, read by hand
+en | stop | fr | arrêter | right in its sentence, read by hand
+en | lost | fr | j'ai perdu | right in its sentence, read by hand
+en | found | fr | trouver | right in its sentence, read by hand
+en | names | fr | prénom | right in its sentence, read by hand
+en | some | fr | un peu de | right in its sentence, read by hand
+en | show | fr | montre | right in its sentence, read by hand
+en | All | fr | rien que | right in its sentence, read by hand
+en | no | fr | pas de | right in its sentence, read by hand
+en | play | fr | jeu | right in its sentence, read by hand
+en | makes | fr | rendre | right in its sentence, read by hand
+en | cooks | fr | cuisinier | right in its sentence, read by hand
+en | spoil | fr | gâter | right in its sentence, read by hand
+en | broth | fr | bouillon | right in its sentence, read by hand
+en | door | fr | porte | right in its sentence, read by hand
+en | What | fr | que | right in its sentence, read by hand
+en | happened | fr | s'est passé | right in its sentence, read by hand
+en | Don't forget | fr | n'oublie pas | right in its sentence, read by hand
+en | Light | fr | lumière | right in its sentence, read by hand
+en | to travel | fr | voyager | right in its sentence, read by hand
+en | worked | fr | marcher | right in its sentence, read by hand
+en | shirt | fr | chemise | right in its sentence, read by hand
+en | heart | fr | cœur | right in its sentence, read by hand
+en | Let's go back | fr | revenons | right in its sentence, read by hand
+en | failed | fr | échouer | right in its sentence, read by hand
+en | Best day | fr | le meilleur jour | right in its sentence, read by hand
+en | Good night | fr | bonne nuit | right in its sentence, read by hand
+en | fit on | fr | je tiens sur | right in its sentence, read by hand
+en | tongue | fr | languette | right in its sentence, read by hand
+en | Dear | fr | chère | right in its sentence, read by hand
+en | friend | fr | ami | right in its sentence, read by hand
+en | indeed | fr | vraiment | right in its sentence, read by hand
+en | had | fr | j'avais, j'ai eu | right in its sentence, read by hand
+en | stomach | fr | ventre | right in its sentence, read by hand
+en | silver | fr | d'argent, argenté | right in its sentence, read by hand
+en | silver lining | fr | le bord brillant d'un nuage sombre | right in its sentence, read by hand
+en | speech | fr | discours | right in its sentence, read by hand
+en | feet | fr | pieds | right in its sentence, read by hand
+en | sit | fr | je suis posé | right in its sentence, read by hand
+en | loves | fr | adore | right in its sentence, read by hand
+en | a hole in one | fr | un trou dans l'un d'eux | right in its sentence, read by hand
+en | Do you have | fr | avez-vous | right in its sentence, read by hand
+en | bigger | fr | plus grand | right in its sentence, read by hand
+en | shoes | fr | chaussures | right in its sentence, read by hand
+en | in time | fr | à temps | right in its sentence, read by hand
+en | saves | fr | épargner | right in its sentence, read by hand
+en | nine | fr | ici : neuf points | right in its sentence, read by hand
+en | too big for | fr | trop grand pour | right in its sentence, read by hand
+en | the | fr | le, la | right in its sentence, read by hand
+en | clouds | fr | nuage | right in its sentence, read by hand
+en | fall | fr | je tombe | right in its sentence, read by hand
+en | white | fr | blanc | right in its sentence, read by hand
+en | Thunderwear | fr | sous-vêtements de tonnerre | right in its sentence, read by hand
+en | hear | fr | tu entends | right in its sentence, read by hand
+en | light | fr | la lumière | right in its sentence, read by hand
+en | whatever | fr | quoi que | right in its sentence, read by hand
+en | like | fr | nous aimons | right in its sentence, read by hand
+en | repeat | fr | recommencer | right in its sentence, read by hand
+en | Can you | fr | sais-tu | right in its sentence, read by hand
+en | So can I | fr | moi aussi | right in its sentence, read by hand
+en | Look | fr | regarder | right in its sentence, read by hand
+en | you | fr | tu | right in its sentence, read by hand
+en | leap | fr | sauter | right in its sentence, read by hand
+en | louder | fr | plus fort | right in its sentence, read by hand
+en | speak | fr | parler | right in its sentence, read by hand
+en | peppers | fr | poivron | right in its sentence, read by hand
+en | pickled | fr | au vinaigre | right in its sentence, read by hand
+en | peck | fr | ancienne mesure | right in its sentence, read by hand
+en | nothing | fr | rien | right in its sentence, read by hand
+en | go inside | fr | tu rentres | right in its sentence, read by hand
+en | dark | fr | noir | right in its sentence, read by hand
+en | plants | fr | plantes | right in its sentence, read by hand
+en | grow | fr | pousser | right in its sentence, read by hand
+en | beets | fr | betteraves | right in its sentence, read by hand
+en | good | fr | de bonnes | right in its sentence, read by hand
+en | beats | fr | rythmes | right in its sentence, read by hand
+en | report | fr | rapport | right in its sentence, read by hand
+en | lettuces | fr | salade | right in its sentence, read by hand
+en | watch it happen | fr | le voir pousser | right in its sentence, read by hand
+en | almost | fr | presque | right in its sentence, read by hand
+en | falls | fr | tomber | right in its sentence, read by hand
+en | far | fr | loin | right in its sentence, read by hand
+en | plays | fr | jouer | right in its sentence, read by hand
+en | Cast on | fr | monte (les mailles) | right in its sentence, read by hand
+en | runs out | fr | soit finie | right in its sentence, read by hand
+en | get | fr | obtient-on | right in its sentence, read by hand
+en | cross | fr | tu croises | right in its sentence, read by hand
+en | long | fr | de long | right in its sentence, read by hand
+en | jumper | fr | pull | right in its sentence, read by hand
+en | We do not speak | fr | nous ne nous parlons plus | right in its sentence, read by hand
+en | well | fr | bien | right in its sentence, read by hand
+en | Bake | fr | cuire au four | right in its sentence, read by hand
+en | cookies | fr | biscuits | right in its sentence, read by hand
+en | make you | fr | je te fais | right in its sentence, read by hand
+en | Cut | fr | couper | right in its sentence, read by hand
+en | Let | fr | laisse | right in its sentence, read by hand
+en | Taste | fr | goûter | right in its sentence, read by hand
+en | dressing | fr | sauce ; en train de s'habiller | right in its sentence, read by hand
+en | burned | fr | brûler | right in its sentence, read by hand
+en | but | fr | mais | right in its sentence, read by hand
+en | cake | fr | gâteau | right in its sentence, read by hand
+en | starter | fr | entrée | right in its sentence, read by hand
+en | icing | fr | glaçage | right in its sentence, read by hand
+en | bitter | fr | amer | right in its sentence, read by hand
+en | keys | fr | clés | right in its sentence, read by hand
+en | say | fr | disent | right in its sentence, read by hand
+en | scales | fr | gammes | right in its sentence, read by hand
+en | strings | fr | corde | right in its sentence, read by hand
+en | only | fr | seulement | right in its sentence, read by hand
+en | practice | fr | exercice | right in its sentence, read by hand
+en | ready | fr | prêt | right in its sentence, read by hand
+en | He who | fr | celui qui | right in its sentence, read by hand
+en | calls | fr | demander | right in its sentence, read by hand
+en | learns | fr | apprendre | right in its sentence, read by hand
+en | face | fr | affronter | right in its sentence, read by hand
+en | no hands | fr | sans les mains | right in its sentence, read by hand
+en | please | fr | s'il vous plaît | right in its sentence, read by hand
+en | two-tyred, two-tired | fr | à deux pneus | right in its sentence, read by hand
+en | trunk | fr | trompe | right in its sentence, read by hand
+en | trunks | fr | short de bain | right in its sentence, read by hand
+en | ran | fr | courir | right in its sentence, read by hand
+en | have sent | fr | ont envoyé | right in its sentence, read by hand
+en | whole | fr | entier | right in its sentence, read by hand
+en | makes | fr | rend | right in its sentence, read by hand
+en | named after | fr | nommé d'après | right in its sentence, read by hand
+en | staring | fr | fixer | right in its sentence, read by hand
+en | cut | fr | couper | right in its sentence, read by hand
+en | eclipse | fr | éclipse | right in its sentence, read by hand
+en | he clips | fr | il coupe court | right in its sentence, read by hand
+en | visit | fr | je visite | right in its sentence, read by hand
+en | again | fr | de nouveau | right in its sentence, read by hand
+en | look for | fr | chercher | right in its sentence, read by hand
+en | On | fr | sur | right in its sentence, read by hand
+en | sleep | fr | je dors | right in its sentence, read by hand
+en | see | fr | voir | right in its sentence, read by hand
+en | about | fr | sur | right in its sentence, read by hand
+en | Chocolate | fr | le chocolat | right in its sentence, read by hand
+en | inside | fr | dans | right in its sentence, read by hand
+en | far too | fr | beaucoup trop | right in its sentence, read by hand
+en | cannot | fr | nous ne pouvons pas | right in its sentence, read by hand
+en | salty | fr | salée | right in its sentence, read by hand
+en | yours | fr | la tienne | right in its sentence, read by hand
+en | future | fr | futur, avenir | right in its sentence, read by hand
+en | flock | fr | se rassemblent | right in its sentence, read by hand
+en | Birds | fr | oiseau | right in its sentence, read by hand
+en | feather | fr | plume | right in its sentence, read by hand
+en | Wear | fr | porter | right in its sentence, read by hand
+en | funny | fr | drôle | right in its sentence, read by hand
+en | Drink | fr | boire | right in its sentence, read by hand
+en | ice | fr | glace | right in its sentence, read by hand
+en | Your | fr | tes | right in its sentence, read by hand
+en | make | fr | forment ; inventent (avec up) | right in its sentence, read by hand
+en | from | fr | de | right in its sentence, read by hand
+en | metals | fr | métal | right in its sentence, read by hand
+en | burns | fr | brûler | right in its sentence, read by hand
+en | Smell | fr | sens | right in its sentence, read by hand
+en | afraid | fr | peur | right in its sentence, read by hand
+en | reaction | fr | en chimie : des substances deviennent autre chose | right in its sentence, read by hand
+en | step | fr | fais un pas | right in its sentence, read by hand
+en | Mind | fr | attention à | right in its sentence, read by hand
+en | lead | fr | mine ; plomb | right in its sentence, read by hand
+en | OK | fr | K, potassium | right in its sentence, read by hand
+en | OK | fr | bien | right in its sentence, read by hand
+en | stinks | fr | puer | right in its sentence, read by hand
+en | Grandma | fr | mamie | right in its sentence, read by hand
+en | Blue | fr | bleue | right in its sentence, read by hand
+en | talk | fr | parler | right in its sentence, read by hand
+en | shadow | fr | ombre | right in its sentence, read by hand
+en | to carry | fr | porter | right in its sentence, read by hand
+en | partner | fr | partenaire | right in its sentence, read by hand
+en | every | fr | toutes | right in its sentence, read by hand
+en | splits | fr | sépare | right in its sentence, read by hand
+en | Any | fr | des | right in its sentence, read by hand
+en | light | fr | lumière | right in its sentence, read by hand
+en | let off | fr | a lâché | right in its sentence, read by hand
+en | steam | fr | vapeur | right in its sentence, read by hand
+en | holiday | fr | vacances | right in its sentence, read by hand
+en | Count | fr | compter | right in its sentence, read by hand
+en | somebody | fr | quelqu'un | right in its sentence, read by hand
+en | birthday | fr | anniversaire | right in its sentence, read by hand
+en | plant | fr | plante | right in its sentence, read by hand
+en | needs | fr | a besoin de | right in its sentence, read by hand
+en | fungi | fr | champignons ; singulier : fungus | right in its sentence, read by hand
+en | chemical | fr | substance chimique | right in its sentence, read by hand
+en | sensors | fr | capteurs | right in its sentence, read by hand
+en | tricks | fr | tromper | right in its sentence, read by hand
+en | hot | fr | chaud | right in its sentence, read by hand
+en | lights | fr | lumière | right in its sentence, read by hand
+en | hello | fr | bonjour | right in its sentence, read by hand
+en | called | fr | appelé | right in its sentence, read by hand
+en | on | fr | sur | right in its sentence, read by hand
+en | rivals | fr | rivales | right in its sentence, read by hand
+en | South | fr | du Sud | right in its sentence, read by hand
+en | spicy | fr | épicé | right in its sentence, read by hand
+en | official | fr | officielle | right in its sentence, read by hand
+en | only | fr | seul | right in its sentence, read by hand
+en | poured | fr | verser | right in its sentence, read by hand
+en | sweet | fr | sucré | right in its sentence, read by hand
+en | line | fr | ligne | right in its sentence, read by hand
+en | first | fr | premier | right in its sentence, read by hand
+en | coins | fr | pièce | right in its sentence, read by hand
+en | manages | fr | se débrouiller | right in its sentence, read by hand
+en | languages | fr | langue | right in its sentence, read by hand
+en | stamp | fr | tampon | right in its sentence, read by hand
+en | can | fr | puisse | right in its sentence, read by hand
+en | pay | fr | payer | right in its sentence, read by hand
+en | take | fr | prendre | right in its sentence, read by hand
+en | Thank you for | fr | merci pour | right in its sentence, read by hand
+en | by | fr | d'ici | right in its sentence, read by hand
+en | like | fr | plaire | right in its sentence, read by hand
+en | nearly | fr | presque | right in its sentence, read by hand
+en | have | fr | passer | right in its sentence, read by hand
+en | so | fr | alors | right in its sentence, read by hand
+en | went | fr | je suis allé | right in its sentence, read by hand
+en | forward | fr | en avant | right in its sentence, read by hand
+en | look forward to | fr | attendre avec impatience | right in its sentence, read by hand
+en | proposal | fr | proposition | right in its sentence, read by hand
+en | reminder | fr | rappel | right in its sentence, read by hand
+en | gentle | fr | gentil | right in its sentence, read by hand
+en | delay | fr | retard | right in its sentence, read by hand
+en | free | fr | gratuit | right in its sentence, read by hand
+en | planning | fr | en train de préparer | right in its sentence, read by hand
+en | paper | fr | en papier | right in its sentence, read by hand
+en | printer | fr | imprimante | right in its sentence, read by hand
+en | short | fr | courte | right in its sentence, read by hand
+en | live | fr | je vis | right in its sentence, read by hand
+en | mouse | fr | souris : l'animal et celle de l'ordinateur | right in its sentence, read by hand
+en | note | fr | papier | right in its sentence, read by hand
+en | much | fr | combien (avec how) | right in its sentence, read by hand
+en | body | fr | corps | right in its sentence, read by hand
+en | spend | fr | dépenser | right in its sentence, read by hand
+en | Pet | fr | animaux | right in its sentence, read by hand
+en | get | fr | reçois | right in its sentence, read by hand
+en | lonely | fr | seul | right in its sentence, read by hand
+en | from | fr | dans, à | right in its sentence, read by hand
+en | cattle | fr | bétail, vaches | right in its sentence, read by hand
+en | turned | fr | rendu | right in its sentence, read by hand
+en | green | fr | vert | right in its sentence, read by hand
+en | leg | fr | jambe | right in its sentence, read by hand
+en | arm | fr | bras | right in its sentence, read by hand
+en | dough | fr | pâte | right in its sentence, read by hand
+en | dough | fr | argent, fric | right in its sentence, read by hand
+en | Done | fr | terminé | right in its sentence, read by hand
+en | story | fr | histoire | right in its sentence, read by hand
+en | Once | fr | une fois | right in its sentence, read by hand
+en | time | fr | temps, fois | right in its sentence, read by hand
+en | framed | fr | encadré ; piégé, accusé à tort | right in its sentence, read by hand
+en | hands | fr | mains | right in its sentence, read by hand
+en | judge | fr | juger | right in its sentence, read by hand
+en | cover | fr | couverture | right in its sentence, read by hand
+en | Rhyme | fr | rime | right in its sentence, read by hand
+en | time | fr | temps (on time : à l'heure) | right in its sentence, read by hand
+en | much | fr | beaucoup | right in its sentence, read by hand
+en | falls out | fr | tombe | right in its sentence, read by hand
+en | pressed | fr | pressée | right in its sentence, read by hand
+en | rows | fr | rangée | right in its sentence, read by hand
+en | snowmen | fr | bonshommes de neige | right in its sentence, read by hand
+en | flakes | fr | pétales de céréales, ou flocons de neige | right in its sentence, read by hand
+en | stroke | fr | coup | right in its sentence, read by hand
+en | blossoms | fr | fleurs (des arbres) | right in its sentence, read by hand
+en | spark | fr | étincelle | right in its sentence, read by hand
+en | big | fr | gros | right in its sentence, read by hand
+en | seashore | fr | bord de la mer | right in its sentence, read by hand
+en | seashore | fr | bord de mer | right in its sentence, read by hand
+en | They | fr | elles | right in its sentence, read by hand
+en | Harbour | fr | du port | right in its sentence, read by hand
+en | seagulls | fr | mouette | right in its sentence, read by hand
+en | fish | fr | poisson | right in its sentence, read by hand
+en | made | fr | a fait | right in its sentence, read by hand
+en | home | fr | chez elle | right in its sentence, read by hand
+en | treasures | fr | trésor | right in its sentence, read by hand
+en | leaves | fr | laisser | right in its sentence, read by hand
+en | leaves | fr | ici : laisse ; aussi : feuilles | right in its sentence, read by hand
+en | broke | fr | s'est cassée | right in its sentence, read by hand
+en | cook | fr | cuisinier | right in its sentence, read by hand
+en | out | fr | dehors, ressortir | right in its sentence, read by hand
+en | strangers | fr | des inconnus | right in its sentence, read by hand
+en | gummy | fr | en gélatine, édenté | right in its sentence, read by hand
+en | gummy bear | fr | ourson en gélatine | right in its sentence, read by hand
+en | stay | fr | restent | right in its sentence, read by hand
+fr | nouvelle | es | noticia | right in its sentence, read by hand
+fr | Qui est-ce | es | quién es | right in its sentence, read by hand
+fr | derrière | es | detrás | right in its sentence, read by hand
+fr | petits | es | pequeño | right in its sentence, read by hand
+fr | surprise | es | sorprendida | right in its sentence, read by hand
+fr | camperons | es | acampar | right in its sentence, read by hand
+fr | prodigue | es | derrochador | right in its sentence, read by hand
+fr | je fais | es | hago | right in its sentence, read by hand
+fr | grimacer | es | hacer muecas | right in its sentence, read by hand
+fr | sucrer | es | poner azúcar | right in its sentence, read by hand
+fr | frigo | es | nevera | right in its sentence, read by hand
+fr | vite | es | rápido | right in its sentence, read by hand
+fr | vient | es | venir | right in its sentence, read by hand
+fr | clients | es | cliente | right in its sentence, read by hand
+fr | crêpes | es | crepes | right in its sentence, read by hand
+fr | vouloir | es | querer | right in its sentence, read by hand
+fr | légume | es | verdura | right in its sentence, read by hand
+fr | est retombé | es | hundirse | right in its sentence, read by hand
+fr | veut dire | es | querer decir | right in its sentence, read by hand
+fr | bis | es | dos veces | right in its sentence, read by hand
+fr | humeur | es | humor, ánimo | right in its sentence, read by hand
+fr | salades | es | ensaladas; cuentos, mentiras | right in its sentence, read by hand
+fr | Plus de | es | no quedan | right in its sentence, read by hand
+fr | on mange | es | se come | right in its sentence, read by hand
+fr | Frapper | es | llamar | right in its sentence, read by hand
+fr | pieds | es | pata, pie | right in its sentence, read by hand
+fr | dossier | es | respaldo | right in its sentence, read by hand
+fr | Ménage | es | limpieza | right in its sentence, read by hand
+fr | a volé | es | robar | right in its sentence, read by hand
+fr | sèche | es | secar | right in its sentence, read by hand
+fr | mouillée | es | mojado | right in its sentence, read by hand
+fr | je monte | es | voy a montar | right in its sentence, read by hand
+fr | Même | es | incluso | right in its sentence, read by hand
+fr | phalanges | es | falange | right in its sentence, read by hand
+fr | vois | es | ver | right in its sentence, read by hand
+fr | Laquelle | es | cuál | right in its sentence, read by hand
+fr | petit déjeuner | es | desayuno | right in its sentence, read by hand
+fr | il les a | es | las tiene | right in its sentence, read by hand
+fr | plie | es | doblar | right in its sentence, read by hand
+fr | casse | es | romper | right in its sentence, read by hand
+fr | ménage | es | cuidar | right in its sentence, read by hand
+fr | toute | es | todo | right in its sentence, read by hand
+fr | Bottes | es | bota | right in its sentence, read by hand
+fr | tronc | es | tronco | right in its sentence, read by hand
+fr | branches | es | rama, patilla | right in its sentence, read by hand
+fr | abeilles | es | abeja | right in its sentence, read by hand
+fr | compte | es | contar | right in its sentence, read by hand
+fr | creusent | es | horadar | right in its sentence, read by hand
+fr | chapeau | es | sombrero | right in its sentence, read by hand
+fr | Encore lui | es | él otra vez | right in its sentence, read by hand
+fr | donne | es | dar | right in its sentence, read by hand
+fr | chouette | es | lechuza, genial | right in its sentence, read by hand
+fr | porte | es | llevar | right in its sentence, read by hand
+fr | dos | es | espalda | right in its sentence, read by hand
+fr | trottaient | es | trotar | right in its sentence, read by hand
+fr | n’est pas là | es | no está | right in its sentence, read by hand
+fr | souris | es | ratones | right in its sentence, read by hand
+fr | génial | es | genial | right in its sentence, read by hand
+fr | croquettes | es | croquetas | right in its sentence, read by hand
+fr | trois | es | tres | right in its sentence, read by hand
+fr | cœurs | es | corazones | right in its sentence, read by hand
+fr | Il ne faut pas | es | no hay que | right in its sentence, read by hand
+fr | tué | es | matar | right in its sentence, read by hand
+fr | peau | es | piel | right in its sentence, read by hand
+fr | ours | es | oso | right in its sentence, read by hand
+fr | On rentre | es | volver | right in its sentence, read by hand
+fr | on prend | es | tomamos | right in its sentence, read by hand
+fr | a mangé | es | comer | right in its sentence, read by hand
+fr | lion | es | león | right in its sentence, read by hand
+fr | Inutile | es | inútil | right in its sentence, read by hand
+fr | barrit | es | barritar | right in its sentence, read by hand
+fr | discuté | es | charlar | right in its sentence, read by hand
+fr | revenons | es | volver | right in its sentence, read by hand
+fr | Assez | es | bastante | right in its sentence, read by hand
+fr | Il fait | es | hace | right in its sentence, read by hand
+fr | content | es | contento | right in its sentence, read by hand
+fr | canard | es | pato | right in its sentence, read by hand
+fr | a choisi | es | elegir | right in its sentence, read by hand
+fr | dites | es | decir | right in its sentence, read by hand
+fr | récré | es | recreo | right in its sentence, read by hand
+fr | Jonathan | es | un nombre de chico | right in its sentence, read by hand
+fr | tout petit | es | muy pequeño | right in its sentence, read by hand
+fr | crayons | es | lápices | right in its sentence, read by hand
+fr | a félicité | es | felicitar | right in its sentence, read by hand
+fr | devenu | es | volverse | right in its sentence, read by hand
+fr | tu as écrit | es | escribir | right in its sentence, read by hand
+fr | je vois | es | veo | right in its sentence, read by hand
+fr | vie | es | vida | right in its sentence, read by hand
+fr | rose | es | rosa | right in its sentence, read by hand
+fr | pantalon | es | pantalones | right in its sentence, read by hand
+fr | préfère | es | preferir | right in its sentence, read by hand
+fr | partez | es | ya, salid | right in its sentence, read by hand
+fr | jolie | es | bonito | right in its sentence, read by hand
+fr | mange | es | comer | right in its sentence, read by hand
+fr | reste | es | quedar | right in its sentence, read by hand
+fr | somme | es | suma | right in its sentence, read by hand
+fr | toujours | es | siempre | right in its sentence, read by hand
+fr | plat | es | plano | right in its sentence, read by hand
+fr | trop de | es | demasiados | right in its sentence, read by hand
+fr | coupe | es | corta | right in its sentence, read by hand
+fr | fume | es | humea | right in its sentence, read by hand
+fr | février | es | febrero | right in its sentence, read by hand
+fr | sapins | es | abeto | right in its sentence, read by hand
+fr | coq | es | gallo | right in its sentence, read by hand
+fr | a rendu | es | devolver | right in its sentence, read by hand
+fr | rendra | es | devolver | right in its sentence, read by hand
+fr | échelle | es | escalera | right in its sentence, read by hand
+fr | jamais | es | nunca | right in its sentence, read by hand
+fr | jeudis | es | jueves | right in its sentence, read by hand
+fr | maillot | es | (maillot de bain) bañador | right in its sentence, read by hand
+fr | part | es | salir | right in its sentence, read by hand
+fr | vol | es | vuelo | right in its sentence, read by hand
+fr | hublot | es | ventanilla | right in its sentence, read by hand
+fr | baisers | es | beso | right in its sentence, read by hand
+fr | glaces | es | helado | right in its sentence, read by hand
+fr | soleil | es | sol | right in its sentence, read by hand
+fr | gourdes | es | cantimploras | right in its sentence, read by hand
+fr | Même deux | es | incluso dos | right in its sentence, read by hand
+fr | que des | es | solo | right in its sentence, read by hand
+fr | On arrive | es | llegar | right in its sentence, read by hand
+fr | voiture | es | coche | right in its sentence, read by hand
+fr | forment | es | formar | right in its sentence, read by hand
+fr | usent | es | gastar | right in its sentence, read by hand
+fr | glace | es | helado | right in its sentence, read by hand
+fr | mènent | es | llevar | right in its sentence, read by hand
+fr | mien | es | el mío | right in its sentence, read by hand
+fr | tard | es | tarde | right in its sentence, read by hand
+fr | défilent | es | pasan | right in its sentence, read by hand
+fr | cœur | es | corazón | right in its sentence, read by hand
+fr | jeu | es | juego | right in its sentence, read by hand
+fr | tout le monde | es | todos | right in its sentence, read by hand
+fr | déjeuner | es | comida | right in its sentence, read by hand
+fr | matin | es | mañana | right in its sentence, read by hand
+fr | le courant | es | la corriente | right in its sentence, read by hand
+fr | être au courant | es | estar enterado | right in its sentence, read by hand
+fr | panneau | es | cartel | right in its sentence, read by hand
+fr | École | es | escuela | right in its sentence, read by hand
+fr | ralentir | es | ir despacio | right in its sentence, read by hand
+fr | retard | es | (en retard) tarde | right in its sentence, read by hand
+fr | pansement | es | tirita, curita | right in its sentence, read by hand
+fr | les plus mal | es | los peor | right in its sentence, read by hand
+fr | cordonniers | es | zapatero | right in its sentence, read by hand
+fr | loyaux | es | leal | right in its sentence, read by hand
+fr | raccroche | es | cuelga | right in its sentence, read by hand
+fr | jeudi | es | jueves | right in its sentence, read by hand
+fr | ai fini | es | terminar | right in its sentence, read by hand
+fr | gomme | es | goma | right in its sentence, read by hand
+fr | devoir | es | deberes | right in its sentence, read by hand
+fr | dors | es | duermo | right in its sentence, read by hand
+fr | a emporté | es | llevarse | right in its sentence, read by hand
+fr | fort | es | alto | right in its sentence, read by hand
+fr | quel beau | es | qué bonito | right in its sentence, read by hand
+fr | Expérience | es | experimento | right in its sentence, read by hand
+fr | gros | es | gran | right in its sentence, read by hand
+fr | pain | es | pan | right in its sentence, read by hand
+fr | de toi | es | tuyo | right in its sentence, read by hand
+fr | reconnaît | es | reconocer | right in its sentence, read by hand
+fr | À partager | es | para compartir | right in its sentence, read by hand
+fr | ils font | es | hacen | right in its sentence, read by hand
+fr | trampoline | es | cama elástica | right in its sentence, read by hand
+fr | Bois | es | bebe | right in its sentence, read by hand
+fr | trahit | es | delata, traiciona | right in its sentence, read by hand
+fr | prend | es | ocupa | right in its sentence, read by hand
+fr | gants | es | guante | right in its sentence, read by hand
+fr | pulls | es | jersey | right in its sentence, read by hand
+fr | dit | es | dice | right in its sentence, read by hand
+fr | archisèches | es | requetesecas | right in its sentence, read by hand
+fr | découvre | es | desabrigarse | right in its sentence, read by hand
+fr | habit | es | hábito | right in its sentence, read by hand
+fr | canards | es | pato | right in its sentence, read by hand
+fr | histoires | es | historias | right in its sentence, read by hand
+fr | pleuvoir | es | llover | right in its sentence, read by hand
+fr | temps | es | tiempo | right in its sentence, read by hand
+fr | arrose | es | regar | right in its sentence, read by hand
+fr | éclair | es | relámpago | right in its sentence, read by hand
+fr | balcon | es | balcón | right in its sentence, read by hand
+fr | tout | es | muy | right in its sentence, read by hand
+fr | bas | es | bajo | right in its sentence, read by hand
+fr | ris | es | reír | right in its sentence, read by hand
+fr | sert | es | servir | right in its sentence, read by hand
+fr | partir | es | salir | right in its sentence, read by hand
+fr | perdre la boule | es | volverse loco | right in its sentence, read by hand
+fr | sèche | es | secarse | right in its sentence, read by hand
+fr | ai suivi | es | seguir | right in its sentence, read by hand
+fr | suivre | es | seguir | right in its sentence, read by hand
+fr | chercher | es | buscar | right in its sentence, read by hand
+fr | arriverai | es | conseguir | right in its sentence, read by hand
+fr | interdite | es | prohibido | right in its sentence, read by hand
+fr | deviens | es | convertirse en | right in its sentence, read by hand
+fr | Vite | es | rápido | right in its sentence, read by hand
+fr | sans | es | sin | right in its sentence, read by hand
+fr | mange | es | come | right in its sentence, read by hand
+fr | bête | es | bicho | right in its sentence, read by hand
+fr | points | es | punto | right in its sentence, read by hand
+fr | chasser | es | echar | right in its sentence, read by hand
+fr | pots | es | maceta | right in its sentence, read by hand
+fr | tant | es | tanto | right in its sentence, read by hand
+fr | sème | es | sembrar | right in its sentence, read by hand
+fr | on verra | es | ya veremos | right in its sentence, read by hand
+fr | manches | es | manga | right in its sentence, read by hand
+fr | pull | es | jersey | right in its sentence, read by hand
+fr | longues | es | largo | right in its sentence, read by hand
+fr | tricotons | es | tejer | right in its sentence, read by hand
+fr | porte | es | llevar puesto | right in its sentence, read by hand
+fr | chaud | es | calor | right in its sentence, read by hand
+fr | crochet | es | ganchillo | right in its sentence, read by hand
+fr | Couverture | es | manta | right in its sentence, read by hand
+fr | Une | es | un | right in its sentence, read by hand
+fr | à l’endroit | es | del derecho | right in its sentence, read by hand
+fr | à l’envers | es | del revés | right in its sentence, read by hand
+fr | rang | es | vuelta | right in its sentence, read by hand
+fr | ai laissé | es | dejar | right in its sentence, read by hand
+fr | pelote | es | ovillo | right in its sentence, read by hand
+fr | outil | es | herramienta | right in its sentence, read by hand
+fr | crochet | es | aguja de ganchillo | right in its sentence, read by hand
+fr | finit | es | acabar | right in its sentence, read by hand
+fr | Attention | es | cuidado | right in its sentence, read by hand
+fr | plat | es | fuente | right in its sentence, read by hand
+fr | dents | es | diente | right in its sentence, read by hand
+fr | tiroir | es | cajón | right in its sentence, read by hand
+fr | bananes | es | plátano | right in its sentence, read by hand
+fr | cuillères | es | cucharadas | right in its sentence, read by hand
+fr | fouette | es | batir | right in its sentence, read by hand
+fr | il a mis | es | puso | right in its sentence, read by hand
+fr | restes | es | sobra | right in its sentence, read by hand
+fr | Prendre | es | llevar | right in its sentence, read by hand
+fr | groupe | es | grupo | right in its sentence, read by hand
+fr | manche | es | mango | right in its sentence, read by hand
+fr | brille | es | brillar | right in its sentence, read by hand
+fr | bois | es | (instrumentos de) madera | right in its sentence, read by hand
+fr | les bois | es | instrumentos de madera; los bosques | right in its sentence, read by hand
+fr | a prêté | es | prestar | right in its sentence, read by hand
+fr | baguette | es | batuta; baguette | right in its sentence, read by hand
+fr | maillot | es | camiseta | right in its sentence, read by hand
+fr | But | es | gol | right in its sentence, read by hand
+fr | On | es | nosotros, uno | right in its sentence, read by hand
+fr | pièce | es | moneda | right in its sentence, read by hand
+fr | filet | es | red | right in its sentence, read by hand
+fr | en souriant | es | sonreír | right in its sentence, read by hand
+fr | entraîneur | es | entrenador | right in its sentence, read by hand
+fr | a arrêté | es | dejar | right in its sentence, read by hand
+fr | escalade | es | escalada | right in its sentence, read by hand
+fr | palmes | es | aleta | right in its sentence, read by hand
+fr | dormirai | es | dormir | right in its sentence, read by hand
+fr | atmosphère | es | atmósfera; ambiente | right in its sentence, read by hand
+fr | bille | es | canica | right in its sentence, read by hand
+fr | renvoie | es | reflejar | right in its sentence, read by hand
+fr | empruntée | es | prestada | right in its sentence, read by hand
+fr | a posé | es | poner | right in its sentence, read by hand
+fr | appelle | es | llamar | right in its sentence, read by hand
+fr | ballon | es | pelota | right in its sentence, read by hand
+fr | seule | es | sola | right in its sentence, read by hand
+fr | fèves | es | haba | right in its sentence, read by hand
+fr | rient | es | reír | right in its sentence, read by hand
+fr | Régime | es | racimo; dieta | right in its sentence, read by hand
+fr | fabrique | es | fabrica | right in its sentence, read by hand
+fr | lève | es | sube | right in its sentence, read by hand
+fr | trous | es | agujero | right in its sentence, read by hand
+fr | donne | es | da | right in its sentence, read by hand
+fr | rouille | es | óxido | right in its sentence, read by hand
+fr | jaune | es | amarillo | right in its sentence, read by hand
+fr | états | es | estado | right in its sentence, read by hand
+fr | matière | es | materia | right in its sentence, read by hand
+fr | couleur | es | color | right in its sentence, read by hand
+fr | élève | es | alumno | right in its sentence, read by hand
+fr | se perd | es | perderse | right in its sentence, read by hand
+fr | huile | es | aceite | right in its sentence, read by hand
+fr | mariage | es | boda | right in its sentence, read by hand
+fr | vérifier | es | comprobar | right in its sentence, read by hand
+fr | ombre | es | sombra | right in its sentence, read by hand
+fr | gauche | es | izquierda | right in its sentence, read by hand
+fr | s’attirent | es | atraerse | right in its sentence, read by hand
+fr | Aimants | es | imán | right in its sentence, read by hand
+fr | tartine | es | tostada | right in its sentence, read by hand
+fr | soulèverait | es | levantar | right in its sentence, read by hand
+fr | êtres vivants | es | ser vivo | right in its sentence, read by hand
+fr | faits | es | hecho de | right in its sentence, read by hand
+fr | mère | es | madre | right in its sentence, read by hand
+fr | pond | es | poner huevos | right in its sentence, read by hand
+fr | chante | es | cantar | right in its sentence, read by hand
+fr | père | es | padre | right in its sentence, read by hand
+fr | Grâce à | es | gracias a | right in its sentence, read by hand
+fr | tient | es | caber en | right in its sentence, read by hand
+fr | champignon | es | seta | right in its sentence, read by hand
+fr | se nourrir | es | alimentarse | right in its sentence, read by hand
+fr | bonjour | es | hola, buenos días | right in its sentence, read by hand
+fr | botte | es | bota | right in its sentence, read by hand
+fr | capitale | es | capital, mayúscula | right in its sentence, read by hand
+fr | noms | es | nombre | right in its sentence, read by hand
+fr | volcans | es | volcán | right in its sentence, read by hand
+fr | Île | es | isla | right in its sentence, read by hand
+fr | quatre | es | cuatro | right in its sentence, read by hand
+fr | Recette | es | receta | right in its sentence, read by hand
+fr | panneaux | es | señal | right in its sentence, read by hand
+fr | érable | es | arce | right in its sentence, read by hand
+fr | Je suis | es | estoy | right in its sentence, read by hand
+fr | grimpe | es | subir | right in its sentence, read by hand
+fr | pied | es | pie | right in its sentence, read by hand
+fr | étroit | es | estrecho | right in its sentence, read by hand
+fr | accueillir | es | recibir | right in its sentence, read by hand
+fr | Mot | es | palabra | right in its sentence, read by hand
+fr | posées | es | puestas | right in its sentence, read by hand
+fr | pays | es | país | right in its sentence, read by hand
+fr | morceaux | es | trozos | right in its sentence, read by hand
+fr | sourire | es | sonrisa | right in its sentence, read by hand
+fr | langues | es | idioma | right in its sentence, read by hand
+fr | Anglais | es | ingleses | right in its sentence, read by hand
+fr | deux | es | dos | right in its sentence, read by hand
+fr | bien reçu | es | recibido | right in its sentence, read by hand
+fr | partir | es | irse | right in its sentence, read by hand
+fr | pouvez-vous | es | pueden | right in its sentence, read by hand
+fr | votre | es | su | right in its sentence, read by hand
+fr | signer | es | firmar | right in its sentence, read by hand
+fr | me libérer | es | hacer un hueco | right in its sentence, read by hand
+fr | mardi | es | martes | right in its sentence, read by hand
+fr | prend | es | tomar | right in its sentence, read by hand
+fr | réunion | es | reunión | right in its sentence, read by hand
+fr | réglée | es | abonar | right in its sentence, read by hand
+fr | en prenez | es | llevarse | right in its sentence, read by hand
+fr | pour cent | es | por ciento | right in its sentence, read by hand
+fr | machine | es | máquina | right in its sentence, read by hand
+fr | point | es | punto | right in its sentence, read by hand
+fr | plaisir | es | placer | right in its sentence, read by hand
+fr | convier | es | convocar | right in its sentence, read by hand
+fr | Mode | es | modo | right in its sentence, read by hand
+fr | au-dessus | es | encima | right in its sentence, read by hand
+fr | savoir | es | saber | right in its sentence, read by hand
+fr | a envoyé | es | enviar | right in its sentence, read by hand
+fr | comprennent | es | entender | right in its sentence, read by hand
+fr | sortes | es | tipo | right in its sentence, read by hand
+fr | erreur | es | error | right in its sentence, read by hand
+fr | bouquet | es | ramo | right in its sentence, read by hand
+fr | sauf | es | menos | right in its sentence, read by hand
+fr | jeter | es | tirar | right in its sentence, read by hand
+fr | paie | es | pagar | right in its sentence, read by hand
+fr | vélos | es | bici | right in its sentence, read by hand
+fr | rivières | es | ríos | right in its sentence, read by hand
+fr | en a que deux | es | solo tiene dos | right in its sentence, read by hand
+fr | patate | es | patata | right in its sentence, read by hand
+fr | Il me reste | es | quedar | right in its sentence, read by hand
+fr | tableaux | es | cuadro | right in its sentence, read by hand
+fr | poursuit | es | continúa | right in its sentence, read by hand
+fr | règle | es | regla | right in its sentence, read by hand
+fr | théâtre | es | teatro | right in its sentence, read by hand
+fr | pièce | es | obra | right in its sentence, read by hand
+fr | frappe | es | llamo | right in its sentence, read by hand
+fr | Ballons | es | globo | right in its sentence, read by hand
+fr | chat-peint | es | gato pintado | right in its sentence, read by hand
+fr | Vérifie | es | comprobar | right in its sentence, read by hand
+fr | porte | es | lleva | right in its sentence, read by hand
+fr | couronne | es | corona | right in its sentence, read by hand
+fr | fève | es | figurita (del roscón); haba | right in its sentence, read by hand
+fr | a promis | es | prometer | right in its sentence, read by hand
+fr | encore | es | todavía | right in its sentence, read by hand
+fr | frites | es | patatas fritas | right in its sentence, read by hand
+fr | pinces | es | pinza | right in its sentence, read by hand
+fr | crabe | es | cangrejo | right in its sentence, read by hand
+fr | plongent | es | se tiran | right in its sentence, read by hand
+fr | tomberaient | es | caer | right in its sentence, read by hand
+fr | remonte | es | subir | right in its sentence, read by hand
+fr | coquillage | es | concha de mar | right in its sentence, read by hand
+fr | mouettes | es | gaviota | right in its sentence, read by hand
+fr | prends | es | tomar | right in its sentence, read by hand
+fr | vient de | es | venir de | right in its sentence, read by hand
+fr | denim | es | tela vaquera | right in its sentence, read by hand
+fr | serge | es | sarga | right in its sentence, read by hand
+fr | nom | es | nombre | right in its sentence, read by hand
+fr | esprit | es | mente | right in its sentence, read by hand
+fr | ai pas peur | es | tener miedo | right in its sentence, read by hand
+fr | noir | es | la oscuridad, lo oscuro | right in its sentence, read by hand
+fr | vacances | en | holidays | right in its sentence, read by hand
+fr | tel | en | such, like | right in its sentence, read by hand
+fr | petits | en | small | right in its sentence, read by hand
+fr | camperons | en | to camp | right in its sentence, read by hand
+fr | casser | en | to crack | right in its sentence, read by hand
+fr | Passer à | en | stop at | right in its sentence, read by hand
+fr | complet | en | wholemeal | right in its sentence, read by hand
+fr | je fais | en | I make | right in its sentence, read by hand
+fr | tout le monde | en | everybody | right in its sentence, read by hand
+fr | frigo | en | fridge | right in its sentence, read by hand
+fr | On ne fait pas | en | you do not make | right in its sentence, read by hand
+fr | clients | en | customer | right in its sentence, read by hand
+fr | saviez-vous | en | did you know | right in its sentence, read by hand
+fr | pommes | en | apple | right in its sentence, read by hand
+fr | pâte | en | pastry | right in its sentence, read by hand
+fr | moral | en | spirits | right in its sentence, read by hand
+fr | moral | en | spirits, mood | right in its sentence, read by hand
+fr | cuit | en | cooked, baked | right in its sentence, read by hand
+fr | fois | en | times | right in its sentence, read by hand
+fr | pieds | en | foot | right in its sentence, read by hand
+fr | musique | en | music | right in its sentence, read by hand
+fr | Ménage | en | cleaning | right in its sentence, read by hand
+fr | On se retrouve | en | to meet up | right in its sentence, read by hand
+fr | chauffe | en | to warm up | right in its sentence, read by hand
+fr | mouillée | en | wet | right in its sentence, read by hand
+fr | je monte | en | I am putting together | right in its sentence, read by hand
+fr | pardon | en | sorry | right in its sentence, read by hand
+fr | Il me reste | en | to be left | right in its sentence, read by hand
+fr | amasse | en | to gather | right in its sentence, read by hand
+fr | en changeant | en | changing | right in its sentence, read by hand
+fr | encore | en | again | right in its sentence, read by hand
+fr | Pierre | en | stone | right in its sentence, read by hand
+fr | mousse | en | moss | right in its sentence, read by hand
+fr | marché | en | to walk | right in its sentence, read by hand
+fr | ai mal | en | to hurt | right in its sentence, read by hand
+fr | grand | en | large | right in its sentence, read by hand
+fr | casse | en | to break | right in its sentence, read by hand
+fr | ménage | en | to spare | right in its sentence, read by hand
+fr | toute | en | quite, all | right in its sentence, read by hand
+fr | jusqu’au | en | as far as the | right in its sentence, read by hand
+fr | laisser | en | to leave | right in its sentence, read by hand
+fr | abeilles | en | bee | right in its sentence, read by hand
+fr | Merci de | en | please | right in its sentence, read by hand
+fr | fait plaisir | en | to please | right in its sentence, read by hand
+fr | creusent | en | to hollow out | right in its sentence, read by hand
+fr | gouttes | en | drop | right in its sentence, read by hand
+fr | paie | en | pay | right in its sentence, read by hand
+fr | clé | en | key | right in its sentence, read by hand
+fr | comme | en | like | right in its sentence, read by hand
+fr | rayures | en | stripe | right in its sentence, read by hand
+fr | digitales | en | of the fingers | right in its sentence, read by hand
+fr | concentré | en | condensed; concentrating | right in its sentence, read by hand
+fr | facteur | en | postman | right in its sentence, read by hand
+fr | Il ne faut pas | en | you must not | right in its sentence, read by hand
+fr | tué | en | to kill | right in its sentence, read by hand
+fr | vendre | en | to sell | right in its sentence, read by hand
+fr | On rentre | en | to go home | right in its sentence, read by hand
+fr | on prend | en | do we take | right in its sentence, read by hand
+fr | a mangé | en | to eat | right in its sentence, read by hand
+fr | passe | en | goes by | right in its sentence, read by hand
+fr | Inutile | en | useless | right in its sentence, read by hand
+fr | discuté | en | to chat | right in its sentence, read by hand
+fr | Assez | en | enough | right in its sentence, read by hand
+fr | bureau | en | office | right in its sentence, read by hand
+fr | a choisi | en | to choose | right in its sentence, read by hand
+fr | couleurs | en | colour | right in its sentence, read by hand
+fr | reste | en | to be left | right in its sentence, read by hand
+fr | Enlève | en | to take away | right in its sentence, read by hand
+fr | dix | en | ten | right in its sentence, read by hand
+fr | plat | en | flat | right in its sentence, read by hand
+fr | problèmes | en | problems | right in its sentence, read by hand
+fr | coupe | en | cut | right in its sentence, read by hand
+fr | cherche | en | to look for | right in its sentence, read by hand
+fr | jusqu’à | en | until | right in its sentence, read by hand
+fr | fume | en | steams | right in its sentence, read by hand
+fr | dort | en | sleeps | right in its sentence, read by hand
+fr | frères | en | brothers | right in its sentence, read by hand
+fr | a rendu | en | to give back | right in its sentence, read by hand
+fr | Mieux | en | better | right in its sentence, read by hand
+fr | jamais | en | never | right in its sentence, read by hand
+fr | doudou | en | cuddly toy | right in its sentence, read by hand
+fr | villes | en | city | right in its sentence, read by hand
+fr | maisons | en | house | right in its sentence, read by hand
+fr | hublot | en | porthole | right in its sentence, read by hand
+fr | marche | en | step | right in its sentence, read by hand
+fr | descendre | en | to get off | right in its sentence, read by hand
+fr | baisers | en | kiss | right in its sentence, read by hand
+fr | canaux | en | canal | right in its sentence, read by hand
+fr | On arrive | en | to arrive | right in its sentence, read by hand
+fr | voiture | en | car | right in its sentence, read by hand
+fr | forment | en | to shape | right in its sentence, read by hand
+fr | voyages | en | journey | right in its sentence, read by hand
+fr | Trois jours | en | three days | right in its sentence, read by hand
+fr | soleil | en | sun | right in its sentence, read by hand
+fr | mènent | en | to lead | right in its sentence, read by hand
+fr | chemins | en | path | right in its sentence, read by hand
+fr | cœur | en | heart | right in its sentence, read by hand
+fr | valait | en | to be worth | right in its sentence, read by hand
+fr | jeu | en | game | right in its sentence, read by hand
+fr | Ne pas être | en | not to be | right in its sentence, read by hand
+fr | comble | en | height, worst irony | right in its sentence, read by hand
+fr | Lundi | en | Monday | right in its sentence, read by hand
+fr | panneau | en | sign | right in its sentence, read by hand
+fr | les plus mal | en | the worst | right in its sentence, read by hand
+fr | peint | en | to paint | right in its sentence, read by hand
+fr | tablier | en | apron | right in its sentence, read by hand
+fr | ai fini | en | to finish | right in its sentence, read by hand
+fr | vendredi | en | Friday | right in its sentence, read by hand
+fr | dors | en | I sleep | right in its sentence, read by hand
+fr | a emporté | en | to carry off | right in its sentence, read by hand
+fr | en a fait | en | made of it | right in its sentence, read by hand
+fr | Excuses | en | excuses | right in its sentence, read by hand
+fr | tombé | en | to fall | right in its sentence, read by hand
+fr | cime | en | peak | right in its sentence, read by hand
+fr | chapeau | en | hat | right in its sentence, read by hand
+fr | Tu me manques | en | to be missed | right in its sentence, read by hand
+fr | joue | en | cheek | right in its sentence, read by hand
+fr | fondre | en | to melt | right in its sentence, read by hand
+fr | ils font | en | they are doing | right in its sentence, read by hand
+fr | Respire | en | to breathe | right in its sentence, read by hand
+fr | déjà | en | already | right in its sentence, read by hand
+fr | trahit | en | gives away, betrays | right in its sentence, read by hand
+fr | avouée | en | to confess | right in its sentence, read by hand
+fr | reste | en | is left | right in its sentence, read by hand
+fr | lettre | en | letter | right in its sentence, read by hand
+fr | gants | en | glove | right in its sentence, read by hand
+fr | entrées | en | to go in | right in its sentence, read by hand
+fr | sorties | en | to come out | right in its sentence, read by hand
+fr | Reste | en | stay | right in its sentence, read by hand
+fr | je vais | en | I am going | right in its sentence, read by hand
+fr | cabine | en | fitting room | right in its sentence, read by hand
+fr | découvre | en | to take off layers | right in its sentence, read by hand
+fr | connaît | en | knows | right in its sentence, read by hand
+fr | perd | en | to lose | right in its sentence, read by hand
+fr | trente | en | thirty | right in its sentence, read by hand
+fr | poubelles | en | bin | right in its sentence, read by hand
+fr | fait | en | are making | right in its sentence, read by hand
+fr | ai très envie | en | to want, need | right in its sentence, read by hand
+fr | temps | en | weather | right in its sentence, read by hand
+fr | pleut | en | it is raining | right in its sentence, read by hand
+fr | arrose | en | to water | right in its sentence, read by hand
+fr | fenêtre | en | window | right in its sentence, read by hand
+fr | cordes | en | ropes | right in its sentence, read by hand
+fr | gagne la course | en | wins the race | right in its sentence, read by hand
+fr | Dicton | en | saying | right in its sentence, read by hand
+fr | anciens | en | old people | right in its sentence, read by hand
+fr | mer | en | sea | right in its sentence, read by hand
+fr | tempête | en | storm | right in its sentence, read by hand
+fr | recommencer | en | start again | right in its sentence, read by hand
+fr | Mercredi | en | Wednesday | right in its sentence, read by hand
+fr | tout | en | very | right in its sentence, read by hand
+fr | sert | en | to be of use | right in its sentence, read by hand
+fr | il faut | en | one must | right in its sentence, read by hand
+fr | perdre la boule | en | to go crazy | right in its sentence, read by hand
+fr | sèche | en | to dry | right in its sentence, read by hand
+fr | râler | en | to moan | right in its sentence, read by hand
+fr | Il faut | en | you must | right in its sentence, read by hand
+fr | tourner | en | to turn | right in its sentence, read by hand
+fr | ai suivi | en | to follow | right in its sentence, read by hand
+fr | Bricolage | en | home repairs | right in its sentence, read by hand
+fr | arriverai | en | to manage | right in its sentence, read by hand
+fr | commencer | en | to begin | right in its sentence, read by hand
+fr | Nuance | en | subtle difference | right in its sentence, read by hand
+fr | Dire | en | to say | right in its sentence, read by hand
+fr | entrée | en | entry | right in its sentence, read by hand
+fr | Vite | en | quick | right in its sentence, read by hand
+fr | terre | en | soil | right in its sentence, read by hand
+fr | exige | en | to demand | right in its sentence, read by hand
+fr | caprice | en | whim | right in its sentence, read by hand
+fr | Mets | en | put on | right in its sentence, read by hand
+fr | bête | en | beast | right in its sentence, read by hand
+fr | tant | en | so much | right in its sentence, read by hand
+fr | vent | en | wind | right in its sentence, read by hand
+fr | récolte | en | to reap | right in its sentence, read by hand
+fr | on verra | en | we shall see | right in its sentence, read by hand
+fr | Pour | en | for | right in its sentence, read by hand
+fr | crochet | en | hook | right in its sentence, read by hand
+fr | beaucoup de | en | a lot of | right in its sentence, read by hand
+fr | ai laissé | en | to leave | right in its sentence, read by hand
+fr | Étiquette | en | label | right in its sentence, read by hand
+fr | mettre | en | put in | right in its sentence, read by hand
+fr | main | en | hand | right in its sentence, read by hand
+fr | dore | en | turn golden | right in its sentence, read by hand
+fr | pâte | en | batter, dough | right in its sentence, read by hand
+fr | Ne plus mettre | en | never again put | right in its sentence, read by hand
+fr | cuillères | en | spoonfuls | right in its sentence, read by hand
+fr | as cuisiné | en | to cook | right in its sentence, read by hand
+fr | grands | en | (the) big ones | right in its sentence, read by hand
+fr | groupe | en | band | right in its sentence, read by hand
+fr | cordes | en | string, rope | right in its sentence, read by hand
+fr | fort | en | loud | right in its sentence, read by hand
+fr | fa | en | fa (a note) | right in its sentence, read by hand
+fr | a quitté | en | to leave | right in its sentence, read by hand
+fr | casseroles | en | saucepan | right in its sentence, read by hand
+fr | disque | en | record | right in its sentence, read by hand
+fr | craquement | en | crackle | right in its sentence, read by hand
+fr | maillot | en | shirt, jersey | right in its sentence, read by hand
+fr | But | en | goal | right in its sentence, read by hand
+fr | lunettes | en | goggles | right in its sentence, read by hand
+fr | bonnet | en | cap | right in its sentence, read by hand
+fr | pièce | en | coin | right in its sentence, read by hand
+fr | personne ne | en | nobody | right in its sentence, read by hand
+fr | quarante | en | forty | right in its sentence, read by hand
+fr | des hauts et des bas | en | ups and downs | right in its sentence, read by hand
+fr | vraie | en | true | right in its sentence, read by hand
+fr | Perdre | en | to lose | right in its sentence, read by hand
+fr | dormirai | en | to sleep | right in its sentence, read by hand
+fr | grande | en | big, grown-up | right in its sentence, read by hand
+fr | Vue | en | seen | right in its sentence, read by hand
+fr | bille | en | marble | right in its sentence, read by hand
+fr | fabrique | en | makes | right in its sentence, read by hand
+fr | renvoie | en | to send back | right in its sentence, read by hand
+fr | grain | en | grain, speck | right in its sentence, read by hand
+fr | brûle | en | to burn | right in its sentence, read by hand
+fr | termine | en | to finish | right in its sentence, read by hand
+fr | Ourse | en | she-bear | right in its sentence, read by hand
+fr | a posé | en | to put | right in its sentence, read by hand
+fr | assiette | en | plate | right in its sentence, read by hand
+fr | lunettes | en | glasses | right in its sentence, read by hand
+fr | spéciales | en | special | right in its sentence, read by hand
+fr | dîner | en | to have dinner | right in its sentence, read by hand
+fr | ballon | en | ball | right in its sentence, read by hand
+fr | avant | en | before | right in its sentence, read by hand
+fr | chocolat | en | chocolate | right in its sentence, read by hand
+fr | voyage | en | to travel | right in its sentence, read by hand
+fr | Régime | en | bunch; diet | right in its sentence, read by hand
+fr | formule | en | formula | right in its sentence, read by hand
+fr | tu ne manques pas d’air | en | you have some cheek; you have enough air | right in its sentence, read by hand
+fr | colorant | en | colouring | right in its sentence, read by hand
+fr | gaz | en | gas | right in its sentence, read by hand
+fr | vélo | en | bicycle | right in its sentence, read by hand
+fr | change | en | changes | right in its sentence, read by hand
+fr | mélangé | en | to mix | right in its sentence, read by hand
+fr | se crée | en | to create | right in its sentence, read by hand
+fr | résume | en | to sum up | right in its sentence, read by hand
+fr | dense | en | dense, heavy | right in its sentence, read by hand
+fr | responsable | en | person in charge | right in its sentence, read by hand
+fr | ci-joint | en | attached | right in its sentence, read by hand
+fr | gauche | en | left | right in its sentence, read by hand
+fr | miroir | en | mirror | right in its sentence, read by hand
+fr | plus | en | more | right in its sentence, read by hand
+fr | Aucun | en | neither, none | right in its sentence, read by hand
+fr | fait | en | makes | right in its sentence, read by hand
+fr | Faire | en | make | right in its sentence, read by hand
+fr | sépare | en | to separate | right in its sentence, read by hand
+fr | arc-en-ciel | en | rainbow | right in its sentence, read by hand
+fr | tartine | en | slice of bread | right in its sentence, read by hand
+fr | contre | en | against | right in its sentence, read by hand
+fr | a perdu | en | to lose | right in its sentence, read by hand
+fr | fil | en | thread | right in its sentence, read by hand
+fr | Vitesse | en | speed | right in its sentence, read by hand
+fr | cours | en | lesson | right in its sentence, read by hand
+fr | chute | en | fall | right in its sentence, read by hand
+fr | libre | en | free | right in its sentence, read by hand
+fr | boit | en | to drink | right in its sentence, read by hand
+fr | porte | en | to carry | right in its sentence, read by hand
+fr | êtres vivants | en | living thing | right in its sentence, read by hand
+fr | faits | en | made of | right in its sentence, read by hand
+fr | fabriquent | en | make | right in its sentence, read by hand
+fr | allaite | en | feeds with milk | right in its sentence, read by hand
+fr | Capitales | en | capital city | right in its sentence, read by hand
+fr | Drapeau | en | flag | right in its sentence, read by hand
+fr | ai vu | en | to see | right in its sentence, read by hand
+fr | capitale | en | capital (city or letter) | right in its sentence, read by hand
+fr | noms | en | name | right in its sentence, read by hand
+fr | quatre | en | four | right in its sentence, read by hand
+fr | pays | en | country | right in its sentence, read by hand
+fr | De rien | en | you're welcome | right in its sentence, read by hand
+fr | pied | en | foot | right in its sentence, read by hand
+fr | couloir | en | corridor | right in its sentence, read by hand
+fr | Mot | en | word | right in its sentence, read by hand
+fr | posées | en | lying | right in its sentence, read by hand
+fr | morceaux | en | pieces | right in its sentence, read by hand
+fr | se comprend | en | to understand | right in its sentence, read by hand
+fr | langues | en | language | right in its sentence, read by hand
+fr | inverse | en | opposite | right in its sentence, read by hand
+fr | Tampons | en | stamps | right in its sentence, read by hand
+fr | Salle | en | room | right in its sentence, read by hand
+fr | bien reçu | en | received, got it | right in its sentence, read by hand
+fr | parler | en | to speak | right in its sentence, read by hand
+fr | me libérer | en | to free oneself up | right in its sentence, read by hand
+fr | Sinon | en | if not | right in its sentence, read by hand
+fr | manque | en | to be missing | right in its sentence, read by hand
+fr | est livré | en | to deliver | right in its sentence, read by hand
+fr | toute | en | the whole | right in its sentence, read by hand
+fr | réglée | en | to pay | right in its sentence, read by hand
+fr | oubli | en | something forgotten | right in its sentence, read by hand
+fr | proposition | en | proposal | right in its sentence, read by hand
+fr | revoir | en | to reconsider | right in its sentence, read by hand
+fr | sujet | en | (au sujet de) about | right in its sentence, read by hand
+fr | Désaccord | en | disagreement | right in its sentence, read by hand
+fr | point de vue | en | point of view | right in its sentence, read by hand
+fr | diable | en | devil | right in its sentence, read by hand
+fr | Avant de signer | en | before signing | right in its sentence, read by hand
+fr | écoute | en | to listen to | right in its sentence, read by hand
+fr | au-dessus | en | above | right in its sentence, read by hand
+fr | a envoyé | en | to send | right in its sentence, read by hand
+fr | pourrais | en | can | right in its sentence, read by hand
+fr | pièces | en | coin | right in its sentence, read by hand
+fr | ancienne | en | old, antique | right in its sentence, read by hand
+fr | caisse | en | till | right in its sentence, read by hand
+fr | tirelire | en | piggy bank | right in its sentence, read by hand
+fr | centimes | en | cent | right in its sentence, read by hand
+fr | remonte | en | to go back up | right in its sentence, read by hand
+fr | remonter | en | to go up again; to swim upstream | right in its sentence, read by hand
+fr | coûte | en | to cost | right in its sentence, read by hand
+fr | en a que deux | en | only has two | right in its sentence, read by hand
+fr | On dirait | en | it looks like | right in its sentence, read by hand
+fr | Bibliothèque | en | library | right in its sentence, read by hand
+fr | fois | en | time (once upon a time) | right in its sentence, read by hand
+fr | tableaux | en | painting | right in its sentence, read by hand
+fr | théâtre | en | theatre | right in its sentence, read by hand
+fr | pièce | en | play | right in its sentence, read by hand
+fr | fluide | en | flowing | right in its sentence, read by hand
+fr | Souffle | en | to blow | right in its sentence, read by hand
+fr | sapin de Noël | en | Christmas tree | right in its sentence, read by hand
+fr | devant | en | in front of | right in its sentence, read by hand
+fr | trouve | en | to find | right in its sentence, read by hand
+fr | porte | en | wears | right in its sentence, read by hand
+fr | a promis | en | to promise | right in its sentence, read by hand
+fr | fin | en | end | right in its sentence, read by hand
+fr | encore | en | still | right in its sentence, read by hand
+fr | Seau | en | bucket | right in its sentence, read by hand
+fr | frites | en | chips | right in its sentence, read by hand
+fr | serviette | en | towel | right in its sentence, read by hand
+fr | bain | en | swim | right in its sentence, read by hand
+fr | en arrière | en | backwards | right in its sentence, read by hand
+fr | remonte | en | to come back up | right in its sentence, read by hand
+fr | respirer | en | to breathe | right in its sentence, read by hand
+fr | Deux fois | en | twice | right in its sentence, read by hand
+fr | on dirait | en | it sounds like | right in its sentence, read by hand
+fr | pas | en | step, footprint | right in its sentence, read by hand
+fr | piège | en | trap | right in its sentence, read by hand
+fr | Attention | en | careful | right in its sentence, read by hand
+fr | Mots de passe | en | password | right in its sentence, read by hand
+fr | éviter | en | to avoid | right in its sentence, read by hand
+fr | ne plus prendre | en | not to make any more | right in its sentence, read by hand
+fr | tiens bon | en | to hold out | right in its sentence, read by hand
