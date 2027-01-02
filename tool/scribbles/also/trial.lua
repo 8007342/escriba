@@ -15,7 +15,7 @@ for _, lang in ipairs(langs) do
   for line in io.lines(here .. '/trial/' .. lang .. '.txt') do
     if line:sub(1, 1) == '@' then
       n = n + 1
-      g = { lang = lang, apart = n % 2 == 0 }
+      g = { lang = lang, apart = n % 2 == 0, nth = n }
       g.text, g.seed = line:match('^@(.-)%s*|%s*(.-)%s*$')
     elseif line ~= '' then
       for w in (line:sub(3):gsub('、', ',') .. ','):gmatch('%s*(.-)%s*,') do
@@ -28,16 +28,21 @@ end
 local L, M7, S, XS = 'qwen2.5:14b', 'qwen2.5:7b', 'qwen2.5:3b', 'qwen2.5:0.5b'
 local ways = {
   { 'plain 14b', 'plain', L }, { 'same 14b', 'same', L }, { 'rules 14b', 'rules', L }, { 'shots 14b', 'shots', L },
-  { 'split 14b', 'split', L }, { 'think 14b', 'think', L },
+  { 'split 14b', 'split', L },
   { 'plain 7b', 'plain', M7 }, { 'shots 7b', 'shots', M7 }, { 'split 7b', 'split', M7 },
   { 'plain 3b', 'plain', S }, { 'shots 3b', 'shots', S }, { 'split 3b', 'split', S },
   { 'plain 0.5b', 'plain', XS }, { 'shots 0.5b', 'shots', XS },
+  { 'weigh 14b', 'weigh', L }, { 'weigh 3b', 'weigh', S }, { 'weigh 0.5b', 'weigh', XS },
   { 'words bge-m3', 'words', 'bge-m3' }, { 'texts bge-m3', 'texts', 'bge-m3' },
   { 'words qwen3-e', 'words', 'qwen3-embedding:4b' }, { 'texts qwen3-e', 'texts', 'qwen3-embedding:4b' },
+  { 'think 14b', 'think', L },
 }
-local began = os.time()
+local began, thinks = os.time(), 12
 for _, way in ipairs(ways) do
-  for i, c in ipairs(cases) do c[way[1]] = judges[way[2]](way[3], c.g, c.w) end
+  for _, c in ipairs(cases) do
+    -- Thinking aloud takes seconds: only some gaps of the half kept apart.
+    if way[2] ~= 'think' or c.g.apart and c.g.nth <= thinks and (c.g.lang == 'en' or c.g.lang == 'es' or c.g.lang == 'fr') then c[way[1]] = judges[way[2]](way[3], c.g, c.w) end
+  end
   io.stderr:write(('%s done, %d s\n'):format(way[1], os.time() - began))
 end
 -- Several that must all agree: each measured by its own limit.
@@ -45,69 +50,93 @@ local all = {
   { 'shots+split 14b', { 'shots 14b', 'split 14b' } },
   { 'shots 14b+7b', { 'shots 14b', 'shots 7b' } },
   { 'shots+split 14b, shots 7b', { 'shots 14b', 'split 14b', 'shots 7b' } },
-  { 'shots+split+think 14b', { 'shots 14b', 'split 14b', 'think 14b' } },
   { 'shots+split 14b, texts', { 'shots 14b', 'split 14b', 'texts bge-m3' } },
+  { 'shots 0.5b, weigh 0.5b', { 'shots 0.5b', 'weigh 0.5b' } },
+  { 'shots 3b, weigh 3b', { 'shots 3b', 'weigh 3b' } },
 }
+-- A number that is no answer to a question has no half: its limit decides.
+local function bare(n) return n:find('^words') or n:find('^texts') or n:find('^weigh') end
 
-local function count(pass, apart)
+-- Wrong accepts, wrong refusals, of all cases that `of` takes and the way has judged.
+local function count(names, pass, of)
   local fa, bad, fr, good = 0, 0, 0, 0
   for _, c in ipairs(cases) do
-    if apart == nil or c.g.apart == apart then
+    local has = of(c)
+    for _, n in ipairs(names) do has = has and c[n] ~= nil end
+    if has then
       if c.good then good = good + 1 if not pass(c) then fr = fr + 1 end
       else bad = bad + 1 if pass(c) then fa = fa + 1 end end
     end
   end
   return fa, bad, fr, good
 end
+local function first(c) return not c.g.apart end
+local function apart(c) return c.g.apart end
+
 -- The lowest limit with at most one wrong accept in fifty, on the first half.
 local limits = {}
 for _, way in ipairs(ways) do
-  local vs, best = {}, 1.01
-  for _, c in ipairs(cases) do vs[#vs + 1] = c[way[1]] end
+  local n, vs, best = way[1], {}, math.huge
+  for _, c in ipairs(cases) do if c[n] and not c.g.apart then vs[#vs + 1] = c[n] end end
   table.sort(vs, function(a, b) return a > b end)
   for _, v in ipairs(vs) do
-    local fa, bad = count(function(c) return c[way[1]] >= v end, false)
+    local fa, bad = count({ n }, function(c) return c[n] >= v end, first)
     if fa > bad * 0.02 then break end
     best = v
   end
-  limits[way[1]] = best
+  limits[n] = way[2] == 'think' and 1 or best
 end
-local embeds = function(n) return n:find('^words') or n:find('^texts') end
-local function pc(a, b) return ('%5.1f%%'):format(100 * a / math.max(1, b)) end
+local function half(names) return function(c) for _, n in ipairs(names) do if c[n] < (bare(n) and limits[n] or 0.5) then return false end end return true end end
+local function strict(names) return function(c) for _, n in ipairs(names) do if c[n] < limits[n] then return false end end return true end end
+-- How often a word that fits has more than one that does not, in the same gap.
+local function order(n, of)
+  local won, pairs_ = 0, 0
+  for _, a in ipairs(cases) do
+    if a.good and a[n] and of(a) then
+      for _, b in ipairs(cases) do
+        if b.g == a.g and not b.good then pairs_ = pairs_ + 1 won = won + (a[n] > b[n] and 1 or a[n] == b[n] and 0.5 or 0) end
+      end
+    end
+  end
+  return won, pairs_
+end
 
 if wrong then
   for _, c in ipairs(cases) do
     local p = c[wrong]
-    if (p >= 0.5) ~= c.good then print(('%s %s %.2f  %s  [%s] %s'):format(c.g.lang, c.sort, p, c.w, c.g.seed, c.g.text)) end
+    if p and (p >= (bare(wrong) and limits[wrong] or 0.5)) ~= c.good then print(('%s %s %.2f  %s  [%s] %s'):format(c.g.lang, c.sort, p, c.w, c.g.seed, c.g.text)) end
   end
   return
 end
-print(('%d answers, of them %d that fit'):format(#cases, select(4, count(function() return true end))))
-print('\nON THE HALF KEPT APART: wrong accepts, wrong refusals; at one half, and at the limit set on the other half')
-local function row(name, half, strict)
-  local a, b, c, d = count(half, true)
-  local e, f, g, h = count(strict, true)
-  print(('| %-26s | %s | %s | %s | %s |'):format(name, half and pc(a, b) or '', pc(c, d), pc(e, f), pc(g, h)))
-end
-for _, way in ipairs(ways) do
-  local n = way[1]
-  row(n, function(c) return c[n] >= (embeds(n) and limits[n] or 0.5) end, function(c) return c[n] >= limits[n] end)
-end
-for _, x in ipairs(all) do
-  row(x[1], function(c) for _, n in ipairs(x[2]) do if c[n] < (embeds(n) and 0.8 or 0.5) then return false end end return true end,
-    function(c) for _, n in ipairs(x[2]) do if c[n] < limits[n] then return false end end return true end)
-end
-print('\nBY KIND, all answers, at one half: how many were judged RIGHTLY')
-local sorts = { '=', '+', '~', '-', 'g', 'x', '0' }
-local function kinds(name, pass, lang)
-  local t = {}
-  for i, s in ipairs(sorts) do
-    local n, ok = 0, 0
-    for _, c in ipairs(cases) do if c.sort == s and (not lang or c.g.lang == lang) then n = n + 1 if pass(c) == c.good then ok = ok + 1 end end end
-    t[i] = ('%3.0f%% (%d)'):format(100 * ok / math.max(1, n), n)
+
+local function pc(a, b) return b == 0 and '   - ' or ('%4.0f%%'):format(100 * a / b) end
+local function table_(title, of)
+  local f, b, r, g = count({}, function() return true end, of)
+  print(('\n%s: %d that fit, %d that do not'):format(title, g, b))
+  print('| way | wrong accepts, at one half | wrong refusals | wrong accepts, strict | wrong refusals | in the right order |\n|---|---|---|---|---|---|')
+  local function row(name, names)
+    local a, b1, c, d = count(names, half(names), of)
+    local e, f1, g1, h = count(names, strict(names), of)
+    local plain = #names == 1 and bare(names[1])
+    print(('| %s | %s | %s | %s | %s | %s |'):format(name, plain and '-' or pc(a, b1), plain and '-' or pc(c, d), pc(e, f1), pc(g1, h), #names == 1 and pc(order(names[1], of)) or ''))
   end
-  print(('| %-26s | %s |'):format(name, table.concat(t, ' | ')))
+  for _, way in ipairs(ways) do row(way[1], { way[1] }) end
+  for _, x in ipairs(all) do row(x[1], x[2]) end
 end
-for _, n in ipairs { 'plain 14b', 'shots 14b', 'split 14b', 'think 14b', 'shots 7b', 'shots 3b', 'shots 0.5b' } do kinds(n, function(c) return c[n] >= 0.5 end) end
-for _, x in ipairs(all) do kinds(x[1], function(c) for _, n in ipairs(x[2]) do if c[n] < (embeds(n) and 0.8 or 0.5) then return false end end return true end) end
-for _, l in ipairs(langs) do kinds('shots+split 14b, ' .. l, function(c) return c['shots 14b'] >= 0.5 and c['split 14b'] >= 0.5 end, l) end
+table_('HALF KEPT APART', apart)
+if #langs > 1 then for _, l in ipairs(langs) do table_('HALF KEPT APART, ' .. l, function(c) return c.g.apart and c.g.lang == l end) end end
+
+print('\nBY KIND, all answers, at one half: how many were judged rightly')
+local sorts = { '=', '+', '~', '-', 'g', 'x', '0' }
+print('| way | ' .. table.concat(sorts, ' | ') .. ' |\n|---|' .. ('---|'):rep(#sorts))
+local function kinds(name, names, lang)
+  local t, pass = {}, half(names)
+  for i, s in ipairs(sorts) do
+    local fa, bad, fr, good = count(names, pass, function(c) return c.sort == s and (not lang or c.g.lang == lang) end)
+    t[i] = pc(bad + good - fa - fr, bad + good) .. (' (%d)'):format(bad + good)
+  end
+  print(('| %s | %s |'):format(name, table.concat(t, ' | ')))
+end
+for _, way in ipairs(ways) do kinds(way[1], { way[1] }) end
+for _, x in ipairs(all) do kinds(x[1], x[2]) end
+for _, l in ipairs(langs) do kinds('shots+split 14b, ' .. l, { 'shots 14b', 'split 14b' }, l) end

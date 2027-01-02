@@ -78,6 +78,20 @@ function M.say(model, messages, most, seed)
   keep(model, k, r.message.content)
   return r.message.content
 end
+-- How likely a model finds the whole text, as the log of its probability. The
+-- answer is held to these very words, so nothing is asked and nothing chosen.
+-- (Ollama cuts words into pieces a little differently then: a rough measure.)
+function M.weight(model, lang, text)
+  local k, have = key('weight', lang, text), open(model)
+  if have[k] then return have[k] end
+  local r = post('/api/chat', { model = model, stream = false, logprobs = true,
+    messages = chat { { 'user', 'Write a short text in good ' .. lang .. '.' } },
+    format = { type = 'string', enum = json.arr { text } }, options = { temperature = 0, num_predict = 200, num_ctx = 4096 } })
+  local s = 0
+  for _, x in ipairs(r.logprobs or {}) do s = s + x.logprob end
+  keep(model, k, s)
+  return s
+end
 local vectors = {}
 local function vector(model, text)
   local k = model .. key('', text)

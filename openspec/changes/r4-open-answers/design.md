@@ -2,24 +2,25 @@
 
 ## D1 The writer's file
 
-`docs/research/scribbles/also/<lang>.txt`, one line for each sentence that has other answers:
+`docs/research/scribbles/also/<lang>.txt`, one line for each gap that was looked at:
 
     people_family.4 brother = sibling
-    sports.2 Football = Soccer ~ Futbol
+    home.1 window = curtains, shutters ~ windows
+    home.3 key
 
-The id without its language, the missing word as it was when the line was written, `=` before other words, `~` before other spellings of the same word. Several are parted by commas. A sentence that is not listed asks for its exact word, so no flag is needed.
+The gap's id without its language (a further gap of a sentence has its own, `food.3b`), the missing word as it was when the line was written, `=` before other words, `~` before other forms and spellings of the same word. An id with its word alone: looked at, and nothing else is right. A gap that is not listed asks for its exact word, so no flag is needed; the build counts those nobody has looked at.
 
 ## D2 The tools, `tool/scribbles/also/`
 
-- `propose.lua` asks the local models for candidates and judges them. It writes a list to be read, never the writer's file.
-- `build.lua` checks the writer's file and ships it. It fails when an id is gone, the missing word has changed, the sentence is a saying, proverb, tongue twister, pun, joke or verse, an alternate stands in the sentence or is one of the words or meanings shown before the answer, cannot be written with the letters taught, or looks too much like another accepted word.
+- `propose.lua` asks the local models for candidates and judges them, for gaps not looked at yet or whose word has changed. It prints a list to be read, never the writer's file. Answers are kept, so it goes on where it was.
+- `build.lua` checks the writer's file and ships it. It fails when an id is gone, the missing word has changed, the sentence is a saying, proverb, tongue twister, pun, joke or verse, an alternate stands in the sentence or is one of the words or meanings shown before the answer, has a letter no sentence has, or differs from the asked word by one letter only.
 - `trial.lua` and `candidates_test.dart` are the measurements of the research.
 
 ## D3 The shipped file
 
-`assets/scribbles/<lang>.also.json`, by the number of the sentence: `{"schema":1,"lang":"en","also":[[3,"brother",["sibling"],[]], ...]}`: number, the missing word, other words, other spellings. The precache takes it as a language of its own, so only devices that asked for it keep it.
+`assets/scribbles/<lang>.also.json`, by the id of the gap: `{"schema":1,"lang":"en","also":[["en.people_family.4","brother",["sibling"],[]], ...]}`: id, the missing word, other words, other forms and spellings. The precache takes it as a language of its own, so only devices that asked for it keep it.
 
-A file that is missing or broken, and a line whose missing word is not the sentence's, mean exact answers.
+A file that is missing or broken, and a line whose missing word is not the gap's, mean exact answers.
 
 ## D4 The page
 
@@ -29,4 +30,4 @@ What the learner knows of the asked word does not change when another was writte
 
 ## D5 Lookalikes
 
-Every accepted word is one more the ink may be taken for. Other words differ from the asked one and from each other by at least two letters; spellings may differ by one, for both are right.
+Every accepted word is one more the ink may be taken for. Another word differs from the asked one by at least two letters. Other forms and spellings may differ by one: both are right, and only the line of praise would change.

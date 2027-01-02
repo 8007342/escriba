@@ -57,6 +57,10 @@ function M.think(model, g, w)
   return s:upper():match('VERDICT:%W*(%a+)') == 'YES' and 1 or 0
 end
 
+-- Nothing asked: how much likelier the text is with this word than with the
+-- seeded one.
+function M.weigh(model, g, w) return ask.weight(model, M.names[g.lang], fill(g, w)) - ask.weight(model, M.names[g.lang], fill(g, g.seed)) end
+
 -- Embeddings: the two words, and the two finished texts.
 function M.words(model, g, w) return ask.alike(model, g.seed, w) end
 function M.texts(model, g, w) return ask.alike(model, fill(g, g.seed), fill(g, w)) end
