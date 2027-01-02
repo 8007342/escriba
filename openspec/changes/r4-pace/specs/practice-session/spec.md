@@ -41,6 +41,10 @@ For an adult whose known languages are known to the app, a word written from mem
 ### Requirement: The learner's results set the pace of new words
 New words SHALL have no fixed limit while they come out right. After a missed word no new one SHALL come before another word was written right. The wait before first reviews SHALL grow or shrink with how such reviews came out.
 
+#### Scenario: Half learned in an older version
+- **WHEN** a stored word was written right from memory once and is not learned yet
+- **THEN** it is asked before words the learner has never met
+
 #### Scenario: A miss
 - **WHEN** a word was missed and others are being learned or due
 - **THEN** the next word is not a new one

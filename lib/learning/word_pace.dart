@@ -14,12 +14,29 @@ class _WordPace {
   ItemState? atSight(LearningItem w, ItemState prior, Card? card, AttemptRecord r, {required bool unaided}) {
     if (!w.isWord || w.familiarity < config.sightFrom || !_on(w.script) || card?.assistance != Assistance.recall || r.level != Assistance.recall) return null;
     if (!unaided || !r.legible || r.hinted || prior.recent.isNotEmpty || prior.state.isAcquiredOrBetter) return null;
+    final days = _wait(w, r);
+    return days == null ? null : prior.learnedAtSight(r, days: days, scheduler: p._scheduler);
+  }
+
+  /// [now], the state of [w] after [r]: a word that took more than one answer
+  /// and is learned with this one waits as long for its review as one learned
+  /// at sight, if this answer was as good. It is known no less.
+  ItemState finished(LearningItem w, ItemState prior, ItemState now, AttemptRecord r, {required bool unaided}) {
+    if (!w.isWord || !_on(w.script) || !unaided || prior.state.isAcquiredOrBetter || !now.state.isAcquiredOrBetter) return now;
+    if (!r.legible || r.hinted || r.level != Assistance.recall) return now;
+    final days = _wait(w, r);
+    return days == null ? now : now.firstReviewIn(r, days: days, scheduler: p._scheduler);
+  }
+
+  /// Days until the first review after the answer [r]; null when it was not
+  /// quick or not readable enough.
+  double? _wait(LearningItem w, AttemptRecord r) {
     final limit = p._near.writes(w.script) ? config.sightTimeRatio : config.sightTimeRatioNew;
     if (r.timeRatio > limit || r.shapeScore < config.sightShape) return null;
     final days = (w.familiarity >= config.sightNear ? config.sightNearDays : config.sightDays) *
         (gradeFor(r, config: config) == fsrs.Rating.easy ? config.sightEasy : 1) *
         _patience(w.script);
-    return prior.learnedAtSight(r, days: math.min(days, config.sightMostDays), scheduler: p._scheduler);
+    return math.min(days, config.sightMostDays);
   }
 
   final Map<String, double> _patiences = {};
@@ -85,9 +102,16 @@ class _WordPace {
   bool keepsFor(LearningItem w, ItemState? st, DateTime now) =>
       st != null && st.state.isAcquiredOrBetter && !st.isDue(now) && _on(w.script) && p._near.writes(w.script);
 
-  /// Written before and not learned yet: such words are finished among the new
-  /// ones, not left behind for them.
-  bool begun(LearningItem w) => _on(w.script) && p._state(w.stateKey)?.state == MasteryState.learning;
+  /// How far a word begun earlier stands before the new ones. One that was
+  /// already right from memory lacks one answer: left for some days
+  /// ([PacingConfig.leftBehind]), or begun in an older version, it comes before
+  /// all of them. The others are mixed in among them.
+  double headStart(LearningItem w) {
+    final st = _on(w.script) ? p._state(w.stateKey) : null;
+    if (st?.state != MasteryState.learning) return 0;
+    final left = st!.recent.isNotEmpty && p._now().difference(st.recent.last.at) >= config.leftBehind;
+    return left && st.progress.recalls > 0 ? 1e7 : 30000;
+  }
 
   /// What a new word is worth against one known, where letters are due.
   double newWordFor(String script) => _on(script) && _owed == 0 ? 15 : 6;
