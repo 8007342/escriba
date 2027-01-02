@@ -32,3 +32,7 @@ What the learner knows of the asked word does not change when another was writte
 ## D5 Lookalikes
 
 Every accepted word is one more the ink may be taken for. Another word differs from the asked one by at least two letters. Other forms and spellings may differ by one: both are right, and only the line of praise would change.
+
+## D6 Big and small letters
+
+Another word passes in any case as the asked one does (`r4-capitals`), since the same judge reads it. What is said of a big letter is said of the word that was written and for its own reason. Then the line about the sentence's word is short ("fits too! it had: Football") and stands before the note, in the place of the praise: a phone has two lines for both.

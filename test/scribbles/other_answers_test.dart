@@ -64,6 +64,11 @@ void main() {
     });
   });
 
+  test('the build refuses wrong lists of Hebrew and Japanese, and only those', () {
+    final r = Process.runSync('lua', ['tool/scribbles/also/checks_test.lua']);
+    expect(r.exitCode, 0, reason: '${r.stdout}${r.stderr}');
+  });
+
   test('the sentence is said with the word that was written', () {
     expect(spokenText(withAnswer(_one, 'sibling')), 'My sibling is tall.');
   });

@@ -76,7 +76,9 @@ Models: qwen2.5 (14B, 7B, 3B, 0.5B) in Ollama. "Weigh" is a rough measure, as Ol
 pieces a little differently.
 
 By language, 14B shots (wrong accepts / wrong refusals / order): en 23 / 7 / 97, es 24 / 3 / 97, fr 25 / 6 / 95,
-ar 38 / 17 / 81, ko 24 / 14 / 88.
+ar 38 / 17 / 81, ko 24 / 14 / 88. Hebrew and Japanese were added later and are not in the tables (275 answers more, 131 of
+them kept apart; few fit, 14 and 21): **he 47 / 14 / 88, ja 14 / 10 / 97**. In Hebrew the model passes half of the wrong
+words, above all a wrong gender, number or article. So there its proposals need the strictest reader.
 
 By kind, how many were judged rightly at one half:
 
@@ -108,6 +110,8 @@ tongue twisters, puns, jokes and verses never have other words.
 The build refuses a list when an id is gone, the missing word has changed, a word stands in the sentence or is shown
 before the answer, or it does not go with what stands beside the gap (a or an, l' and d', Korean particles). That last
 check found over thirty mistakes of mine. Gender and number it cannot see; those rest on the reader.
+For Hebrew it also knows the article, the letters that change at the end of a word, and points; for Japanese the honorific
+お, な after a word in い, small signs at the start, and which single signs look alike. `checks_test.lua` tries these.
 
 As a last look the 14B model judged all 2,654 listed words. It refused 149; I read those again and took out 20, among
 them a real mistake in Arabic (a cat's sentence given to a dog). The other 129 I kept: one more reason to

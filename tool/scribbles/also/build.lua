@@ -15,7 +15,7 @@ local here = arg[0]:match('^(.*)/[^/]*$') or '.'
 package.path = here .. '/?.lua;' .. package.path
 local gaps = require('gaps')
 local json, txt = require('json'), require('text')
-local root, most = gaps.root, 5
+local root, most = os.getenv('ESCRIBA_ROOT') or gaps.root, 5 -- the test builds in a folder of its own
 local check, tree, langs = false, root, {}
 do
   local i = 1
@@ -23,7 +23,8 @@ do
     if arg[i] == '--check' then check = true elseif arg[i] == '--tree' then i = i + 1 tree = arg[i] else langs[#langs + 1] = arg[i] end
     i = i + 1
   end
-  if #langs == 0 then langs = { 'en', 'es', 'fr', 'ar', 'ko' } end
+  -- Those somebody has begun a list for.
+  if #langs == 0 then for _, l in ipairs { 'en', 'es', 'fr', 'ar', 'ko', 'he', 'ja' } do if gaps.slurp(('%s/docs/research/scribbles/also/%s.txt'):format(root, l)) then langs[#langs + 1] = l end end end
 end
 
 local problems = {}
@@ -62,7 +63,8 @@ local function helpOf(lang)
 end
 
 -- What stands right before or after the gap and depends on the sound of the
--- word: a and an, an elided article, a Korean particle. Nil or what is wrong.
+-- word: a and an, an elided article, a Korean particle, the article of Hebrew,
+-- what a Japanese word must end in. Nil or what is wrong.
 -- Gender and number cannot be seen here.
 local vowel = '^[aeiouhAEIOUH\xC3\xC5]'
 local sensitive = {}
@@ -88,12 +90,40 @@ local function unlike(g, w)
       if next_ == '로' then a, b = a == 8 and 0 or a, b == 8 and 0 or b end
       if (a == 0) ~= (b == 0) then return next_ end
     end
+  elseif g.lang == 'he' then
+    -- Two articles, or none after the sign of a definite object.
+    local joined = before:match('[\xD7\x90-\xAA]*$')
+    local article, had = w:find('^ה') ~= nil, g.seed:find('^ה') ~= nil
+    if article and not had and (joined == 'ה' or joined == 'וה' or joined == 'שה' or joined == 'ב' or joined == 'ל' or joined == 'כ') then return joined end
+    if not article and had and (before .. ' '):find('את +$') then return 'את' end
+  elseif g.lang == 'ja' then
+    -- One honorific is enough; 本を but 長いな is wrong; 長い本 but 本い is no word.
+    local honorific = before:find('お$') or before:find('ご$')
+    if honorific and (w:find('^お') or w:find('^ご')) then return before:sub(-3) end
+    if after:find('^な[^いか]') and w:find('い$') and not g.seed:find('い$') and not w:find('きれい$') and not w:find('きらい$') then return 'な' end
+  end
+end
+-- How a word is written in its language, wherever it stands.
+local final = { ['כ'] = 'ך', ['מ'] = 'ם', ['נ'] = 'ן', ['צ'] = 'ץ' }
+local function misspelt(lang, w)
+  if lang == 'he' then
+    for one in w:gmatch('[\xD7\x90-\xAA]+') do
+      local last = one:sub(-2)
+      if #one > 2 and final[last] then return ('ends in %s, not %s'):format(final[last], last) end
+      for _, f in ipairs { 'ך', 'ם', 'ן', 'ף', 'ץ' } do if one:sub(1, -3):find(f, 1, true) then return f .. ' stands only at the end of a word' end end
+    end
+    for _, c in utf8.codes(w) do if txt.mark(c) then return 'is written without points' end end
+  elseif lang == 'ja' then
+    for _, c in utf8.codes(w) do
+      if c >= 0xFF01 and c <= 0xFF9F then return 'has a sign of another width' end
+    end
+    if ('っッゃャゅュょョーんン'):find(w:sub(1, 3), 1, true) then return 'cannot begin so' end
   end
 end
 
 for _, lang in ipairs(langs) do
   local all, byId = gaps.read(lang, tree .. '/docs/research/scribbles/content')
-  local lists, listed, bad = gaps.lists(lang)
+  local lists, listed, bad = gaps.lists(lang, ('%s/docs/research/scribbles/also/%s.txt'):format(root, lang))
   for _, p in ipairs(bad) do problems[#problems + 1] = p end
   local help, letters = helpOf(lang), {}
   for _, g in ipairs(all) do for _, c in utf8.codes(g.seed .. g.text) do letters[c] = true end end
@@ -113,10 +143,12 @@ for _, lang in ipairs(langs) do
         for _, c in utf8.codes(w) do if not letters[c] and not (lang == 'ko' and c >= 0xAC00 and c <= 0xD7A3) then wrong(('"%s" has a letter no sentence has: %s'):format(w, utf8.char(c))) break end end
         if #txt.words(w) > #txt.words(x.seed) + 1 then wrong(('"%s" is too long for the place of "%s"'):format(w, x.seed)) end
         for _, o in ipairs(seen) do if w == o then wrong(('"%s" is there twice'):format(w)) end end
+        local odd = misspelt(lang, w)
+        if odd then wrong(('"%s" %s'):format(w, odd)) end
         local at = unlike(g, w)
         if at then wrong(('"%s" does not go with "%s" beside the gap'):format(w, at)) end
-        if isWord and gaps.apart(w, x.seed) < 2 then wrong(('"%s" looks too much like "%s"'):format(w, x.seed)) end
-        if isWord and said:find(' ' .. p .. ' ', 1, true) then wrong(('"%s" stands in the sentence or its title'):format(w)) end
+        if isWord and gaps.alike(lang, w, x.seed) then wrong(('"%s" looks too much like "%s"'):format(w, x.seed)) end
+        if isWord and (said:find(' ' .. p .. ' ', 1, true) or ((lang == 'he' or lang == 'ja') and txt.gives(gaps.language[lang], said, w))) then wrong(('"%s" stands in the sentence or its title'):format(w)) end
         if isWord and (before[p] or help1[p]) then wrong(('"%s" is shown as a word or a meaning before the answer'):format(w)) end
         seen[#seen + 1] = w
       end

@@ -3,7 +3,9 @@
 local here = debug.getinfo(1, 'S').source:match('^@(.*)/[^/]*$') or '.'
 package.path = here .. '/../?.lua;' .. here .. '/../../content/?.lua;' .. package.path
 local json, txt = require('json'), require('text')
-local M = { root = here .. '/../../..' }
+local language = {}
+for _, l in ipairs(require('vocab').languages) do language[l[1]] = l end
+local M = { root = here .. '/../../..', language = language }
 
 -- These keep their word: everybody knows them by heart, or the word is the
 -- joke, the sound or the verse.
@@ -28,11 +30,19 @@ end
 -- of Korean and what Arabic writes joined before a word do not; the content
 -- tool (text.lua) has the full rule and has checked every gap by it.
 local joined = {}
-for w in ('و ف ب ل ك ال لل وال بال فال كال ول وب'):gmatch('%S+') do joined[w] = true end
+for w in ('ה ו ב ל מ ש כ וה שה מה כש  و ف ب ل ك ال لل وال بال فال كال ول وب'):gmatch('%S+') do joined[w] = true end
 local function cuts(lang, before, after)
-  if lang == 'ko' then
+  if lang == 'ja' then return false -- no spaces: nobody can tell
+  elseif lang == 'he' then
+    local head = before:match('[\xD7\x90-\xAA]*$')
+    return head ~= '' and not joined[head] or after:find('^\xD7[\x90-\xAA]') ~= nil
+  elseif lang == 'ko' then
     local c = before ~= '' and utf8.codepoint(before, utf8.offset(before, -1)) or 0
-    return c >= 0xAC00 and c <= 0xD7A3
+    if c >= 0xAC00 and c <= 0xD7A3 then return true end
+    -- What follows must be endings and nothing else.
+    local tail = after:match('^[\xEA-\xED\x80-\xBF]*')
+    for _, stem in ipairs(txt.stems(language.ko, '가가' .. tail)) do if stem == '가가' then return false end end
+    return true
   elseif lang == 'ar' then
     local head = before:match('[\xD8-\xDB\x80-\xBF]*$'):gsub('؟', ''):gsub('،', '')
     return head ~= '' and not joined[head] or after:find('^[\xD8\xD9]') ~= nil and not after:find('^[؟،؛]') and not after:find('^؟') and not after:find('^،')
@@ -58,14 +68,20 @@ function M.read(lang, content)
       if s.blank == 'word' then add(id, s.text, s.answer) end
       local full = s.text:gsub('{}', (s.answer:gsub('%%', '%%%%')))
       for _, x in ipairs(type(s.gaps) == 'table' and s.gaps or {}) do
-        local at, nth = 1, x.nth or 1
-        while true do
-          local a, b = full:find(x.answer, at, true)
-          if not a then error(('%s%s: "%s" does not stand in its sentence'):format(s.id, x.id, x.answer)) end
-          if not cuts(lang, full:sub(1, a - 1), full:sub(b + 1)) then nth = nth - 1 end
-          if nth == 0 then add(id .. x.id, full:sub(1, a - 1) .. '{}' .. full:sub(b + 1), x.answer) break end
-          at = b + 1
+        -- Where its endings are not known, the first place that begins a word.
+        local a, b
+        for _, strict in ipairs { true, false } do
+          local at, nth = 1, x.nth or 1
+          while nth > 0 do
+            a, b = full:find(x.answer, at, true)
+            if not a then break end
+            if not cuts(lang, full:sub(1, a - 1), strict and full:sub(b + 1) or '') then nth = nth - 1 end
+            at = b + 1
+          end
+          if a then break end
         end
+        if not a then error(('%s%s: "%s" does not stand in its sentence'):format(s.id, x.id, x.answer)) end
+        add(id .. x.id, full:sub(1, a - 1) .. '{}' .. full:sub(b + 1), x.answer)
       end
     end
   end
@@ -93,6 +109,33 @@ function M.lists(lang, path)
     end
   end
   return out, byId, problems
+end
+
+-- Whether two words may be taken for each other when they are written. Two
+-- letters apart are enough; of Japanese words of one sign, any two that do not
+-- look alike.
+local twins = {}
+for a in ([[あお あめ いこ いり うつ うら おめ きさ けは けほ こり さち つら ぬめ ねれ ねわ はほ るろ れわ
+  ウフ ウワ クケ クタ ケタ コユ コロ シツ スヌ ソン チテ ナノ ナメ ノメ フワ マム ユロ ヨヲ
+  人入 大犬 大太 犬太 木本 日目 日白 白百 目自 土士 上土 石右 右左 牛午 千干 力刀 水氷 王玉 王主 手毛 田由 間聞 問間 問聞 待持 鳥島 雪雲 体休 天夫 貝見 貝具 字学 池地 晩晴 晴情 海毎]]):gmatch('%S+') do
+  local x, y = a:match('^(' .. utf8.charpattern .. ')(' .. utf8.charpattern .. ')$')
+  twins[x .. y], twins[y .. x] = true, true
+end
+-- A small kana and its large one, and a sign with and without its marks.
+local function plainKana(s)
+  return (s:gsub(utf8.charpattern, function(c)
+    local n = utf8.codepoint(c)
+    local base = n >= 0x30A1 and n <= 0x30F6 and n - 0x60 or n
+    local at = ('かがきぎくぐけげこごさざしじすずせぜそぞただちぢつづてでとどはばひびふぶへべほぼ'):find(utf8.char(base), 1, true)
+    if at then local i = (at - 1) // 3 base = base - (i % 2) end
+    local from = ({ [0x3071] = 0x306F, [0x3074] = 0x3072, [0x3077] = 0x3075, [0x307A] = 0x3078, [0x307D] = 0x307B, [0x3063] = 0x3064, [0x3083] = 0x3084, [0x3085] = 0x3086, [0x3087] = 0x3088 })[base]
+    base = from or base
+    return utf8.char(n >= 0x30A1 and n <= 0x30F6 and base + 0x60 or base)
+  end))
+end
+function M.alike(lang, a, b)
+  if lang == 'ja' and utf8.len(a) == 1 and utf8.len(b) == 1 then return twins[a .. b] == true or plainKana(a) == plainKana(b) end
+  return M.apart(a, b) < 2
 end
 
 -- How many letters must change to make `a` into `b`; Korean syllables are

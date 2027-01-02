@@ -2,7 +2,7 @@
 -- number, the higher the better it fits. `g` is { lang, text with {}, seeded }.
 local ask = require('ask')
 local M = {}
-M.names = { en = 'English', es = 'Spanish', fr = 'French', ar = 'Arabic', ko = 'Korean' }
+M.names = { en = 'English', es = 'Spanish', fr = 'French', ar = 'Arabic', ko = 'Korean', he = 'Hebrew', ja = 'Japanese' }
 local function fill(g, w) return (g.text:gsub('{}', (w:gsub('%%', '%%%%')))) end
 M.fill = fill
 
