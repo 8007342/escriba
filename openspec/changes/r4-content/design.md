@@ -37,3 +37,7 @@ The tool marks a key word "only after" when it is the answer or a form of it, or
 ## D5 What is not written
 
 A meaning the writer was not sure of is left out and named in the report. Nothing is copied from a dictionary or a site.
+
+## D6 Other answers that fit
+
+Not part of this format. The builder "open-answers" keeps them in `<lang>.also.json`, by sentence id; ids and numbers never change here.

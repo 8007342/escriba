@@ -17,7 +17,11 @@ Every sentence that plays with words, tells something false as a joke or misspel
 - **THEN** the help is not built
 
 ### Requirement: A translation only where it is true
-A translation that would mislead SHALL NOT be offered.
+A translation that would mislead SHALL NOT be offered. The translation of a whole sentence SHALL stay hidden until the answer has been accepted.
+
+#### Scenario: The gap is open
+- **WHEN** the answer has not been accepted yet
+- **THEN** key words may show their meaning, except the word asked for, and the translation of the sentence may not
 
 #### Scenario: A word play
 - **WHEN** a word play is lost in the learner's language
