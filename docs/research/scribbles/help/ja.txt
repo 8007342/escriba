@@ -1,0 +1,2438 @@
+# Help with the Japanese sentences. The format: tool/scribbles/help.lua.
+@people_family.1 no
+なに | what | qué | quoi, quel
+= papaya | papaya | papaye
+!pun パパイヤ is the fruit, and パパ いや means "Papa, no!" | パパイヤ es la fruta, y パパ いや quiere decir «papá, ¡no quiere!». | パパイヤ est le fruit, et パパ いや veut dire « papa n'aime pas ! ».
+~ パパイヤ [papaiya] | papaya | papaya | papaye
+~ パパ いや [papa iya] | Papa dislikes it | a papá no le gusta | papa n'en veut pas
+@people_family.2
+80さい | eighty years old | ochenta años | quatre-vingts ans
+なる | becomes, turns | cumple, llega a | atteint, devient
+= Grandma | abuela | mamie
+@people_family.3
+さがしている < さがす
+お父さん | dad | papá | papa
+あるのに | although they are there | aunque están ahí | alors qu'elles sont là
+@people_family.4
+= grandmother | abuela | grand-mère
+@people_family.6
+兄 | big brother | hermano mayor | grand frère
+せんたく | laundry | la colada | la lessive
+= cat | gato | chat
+!usage 兄 and 姉 are your own older brother and sister. To talk to them you say お兄さん, お姉さん. | 兄 y 姉 son tu propio hermano y hermana mayor. Para hablarles se dice お兄さん, お姉さん. | 兄 et 姉 sont ton propre grand frère et ta grande sœur. Pour leur parler, on dit お兄さん, お姉さん.
+~ 兄 [ani] | my big brother | mi hermano mayor | mon grand frère
+~ 姉 [ane] | my big sister | mi hermana mayor | ma grande sœur
+@people_family.7
+食べたでしょ | you ate it, didn't you | te lo comiste, ¿verdad? | tu l'as mangé, non ?
+食べてないよ | I didn't eat it | no me lo he comido | je ne l'ai pas mangé
+入った | went in | entró | est entrée
+= mouth | boca | bouche
+@people_family.8
+かわいい | dear, lovely | querido | chéri
+一度 | once | una vez | une fois
+させよ | let them do | deja que haga | fais-lui faire
+電話しなさい | do phone | llama por teléfono | téléphone
+- 電話
+= travel, a journey | viaje | voyage
+!idiom かわいい子には旅をさせよ: if you love your child, let them see the world, even if it is hard. | かわいい子には旅をさせよ: si quieres a tu hijo, deja que salga al mundo, aunque le cueste. | かわいい子には旅をさせよ : si tu aimes ton enfant, laisse-le découvrir le monde, même si c'est dur.
+@people_family.9
+送りました < 送る
+みかん | mandarins | mandarinas | des mandarines
+母 | Mum | mamá | maman
+入っています | is inside | va dentro | se trouve dedans
+= letter | carta | lettre
+@people_family.10
+親しき仲 | close friends | amigos íntimos | amis proches
+こと | (a rule: do it) | (una norma: hay que hacerlo) | (une règle : à faire)
+= name | nombre | nom
+!idiom 親しき仲にも礼儀あり: be polite even to people you are close to. | 親しき仲にも礼儀あり: hay que ser educado también con los de confianza. | 親しき仲にも礼儀あり : même entre proches, on reste poli.
+@food.1
+あつい | hot | caliente | chaud
+にぎって | shape by hand | dale forma con las manos | façonne avec les mains
+つけて | put on | ponle | mets
+= nori seaweed | alga nori | algue nori
+@food.2
+こ | (counts small things) | (para contar cosas pequeñas) | (pour compter les petites choses)
+= egg | huevo | œuf
+!usage Japanese counts small things like eggs with 個: 一個, 二個, 十個 (jukko). | Las cosas pequeñas, como los huevos, se cuentan con 個: 一個, 二個, 十個 (jukko). | Les petites choses, comme les œufs, se comptent avec 個 : 一個, 二個, 十個 (jukko).
+@food.3 no
+イクラ | salmon roe | huevas de salmón | œufs de saumon
+= how much | cuánto cuesta | combien
+!pun イクラ and いくら sound the same: one is on your sushi, the other is its price. | イクラ e いくら suenan igual: uno está en tu sushi y el otro es su precio. | イクラ et いくら se prononcent pareil : l'un est sur ton sushi, l'autre est son prix.
+~ イクラ [ikura] | salmon roe | huevas de salmón | œufs de saumon
+~ いくら [ikura] | how much | cuánto | combien
+@food.4 no
+赤くて < 赤い
+できている | is made | está hecha | est fait
+= strawberry | fresa | fraise
+!pun 1 is ichi and 5 is go. Say them together: ichigo, strawberry. | 1 es ichi y 5 es go. Dilos juntos: ichigo, fresa. | 1 se dit ichi et 5 se dit go. Ensemble : ichigo, la fraise.
+~ いちご [ichigo] | strawberry | fresa | fraise
+~ 一 五 [ichi go] | one, five | uno, cinco | un, cinq
+@food.5 no
+食べられない | cannot be eaten | no se puede comer | qui ne se mange pas
+パン | bread | pan | pain
+= frying pan | sartén | poêle
+!pun パン is bread. フライパン, a frying pan, has パン in it too, but you cannot eat it. | パン es pan. フライパン, la sartén, también lleva パン, pero no se come. | パン, c'est le pain. Dans フライパン, la poêle, il y a aussi パン, mais elle ne se mange pas.
+~ パン [pan] | bread | pan | pain
+~ フライパン [furaipan] | frying pan | sartén | poêle
+@food.6
+からくて | was hot, so | picaba, y | était épicé, alors
+五はい | five glasses | cinco vasos | cinq verres
+- からい
+= drank | bebí | j'ai bu
+@food.7
+= eat (please) | come | mange
+!usage いただきます is said before every meal: "I humbly receive this". After it you say ごちそうさま. | いただきます se dice antes de cada comida: «lo recibo con humildad». Al acabar se dice ごちそうさま. | いただきます se dit avant chaque repas : « je reçois humblement ». À la fin, on dit ごちそうさま.
+~ いただきます [itadakimasu] | before eating | antes de comer | avant de manger
+~ ごちそうさま [gochisōsama] | after eating | después de comer | après avoir mangé
+@food.8
+よく | often, a lot | mucho | beaucoup, souvent
+食う | eats (rough word) | come (palabra tosca) | mange (mot familier)
+= persimmon | caqui | kaki
+!usage Say it three times: kyaku, kaki, kuu. 食う is a rough word for 食べる. | Dilo tres veces: kyaku, kaki, kuu. 食う es una forma tosca de 食べる. | Dis-le trois fois : kyaku, kaki, kuu. 食う est un mot familier pour 食べる.
+~ 食う [kuu] | to eat, rough | comer, tosco | manger, familier
+@food.9
+より | rather than | más que | plutôt que
+= dumplings | bolitas dulces de arroz | boulettes sucrées de riz
+!idiom 花より だんご: dumplings rather than blossoms. Said of people who like useful things more than pretty ones. | 花より だんご: antes los dulces que las flores. Se dice de quien prefiere lo práctico a lo bonito. | 花より だんご : les boulettes plutôt que les fleurs. Se dit de ceux qui préfèrent l'utile au beau.
+@food.10 no
+アルミ缶 | aluminium can | lata de aluminio | canette en aluminium
+ある | there is | hay | il y a
+- アルミ
+- 缶
+= mandarin | mandarina | mandarine
+!pun "Aluminium can" and "a mandarin that is there" sound the same: arumikan. | «Lata de aluminio» y «una mandarina que está ahí» suenan igual: arumikan. | « Canette en aluminium » et « une mandarine qui est là » se disent pareil : arumikan.
+~ アルミ缶 [arumikan] | aluminium can | lata de aluminio | canette en aluminium
+~ ある みかん [aru mikan] | a mandarin that is there | una mandarina que está | une mandarine qui est là
+@food.11
+切って | cut | corta | coupe
+煮る | simmer | cuece | fais cuire
+火 | the heat, fire | el fuego | le feu
+止めて | turn off | apaga | éteins
+= miso | miso | miso
+!usage Miso goes in last: if it boils, it loses its smell. | El miso se echa al final: si hierve, pierde el aroma. | Le miso se met en dernier : s'il bout, il perd son parfum.
+@food.12
+もの | thing, possession | cosa, lo mío | chose, à moi
+いいよ | it's all right | está bien | d'accord
+= me | yo | moi
+@food.13
+サラダ | salad | ensalada | salade
+おやすみなさい | good night | buenas noches | bonne nuit
+= evening | noche | soir
+@food.14
+ウーロン茶 | oolong tea | té oolong | thé oolong
+同じ | the same | mismo | même
+できる | is made | se hace | se fait
+= leaf | hoja | feuille
+@food.15
+入れすぎた | put in too much | eché demasiada | j'en ai trop mis
+- 入れる
+- あと
+あとの | after | después | d'après
+= festival | fiesta | fête
+!idiom 後の祭り: the day after the festival. It is too late to do anything. | 後の祭り: la fiesta ya pasó. Es demasiado tarde para remediarlo. | 後の祭り : la fête est finie. C'est trop tard.
+~ 後の祭り [ato no matsuri] | too late | demasiado tarde | trop tard
+@food.16
+減っては < 減る
+できぬ | cannot be done | no se puede | c'est impossible
+言って | saying | dice, y | en disant
+三杯目 | the third bowl | el tercer cuenco | le troisième bol
+= battle | batalla | bataille
+!idiom 腹が減っては戦ができぬ: eat first, then do the hard work. | 腹が減っては戦ができぬ: primero come y luego ponte con lo difícil. | 腹が減っては戦ができぬ : mange d'abord, attaque le travail ensuite.
+@food.17
+たくさん | a lot of | muchas | beaucoup de
+ありがとう | thank you | gracias | merci
+家中 | the whole house | toda la casa | toute la maison
+= sweet | dulce | sucré
+@food.18 no
+=b shelf | estante | étagère
+とりにくい | hard to take | difícil de coger | difficile à prendre
+たなの とり肉 | the chicken on the shelf | el pollo del estante | le poulet de l'étagère
+- たな
+- とり肉
+- 肉屋さん
+= high | alto | haute
+!pun とりにく is chicken, and とりにくい means "hard to take". | とりにく es carne de pollo, y とりにくい quiere decir «difícil de coger». | とりにく, c'est le poulet, et とりにくい veut dire « difficile à prendre ».
+~ とり肉 [toriniku] | chicken | pollo | poulet
+~ とりにくい [torinikui] | hard to take | difícil de coger | difficile à prendre
+@food.19
+そうめん | somen, very thin noodles | somen, fideos muy finos | somen, nouilles très fines
+小麦の めん | wheat noodles | fideos de trigo | nouilles de blé
+- 小麦
+おもに | mainly | sobre todo | surtout
+= thickness | grosor | épaisseur
+@food.20
+お菓子 | sweets | dulces | des gâteaux
+あげたら | when I gave | cuando regalé | quand j'ai offert
+夕飯 | dinner | la cena | le dîner
+招かれた | was invited | me invitaron | on m'a invité
+まさに | just like | justo como | exactement comme
+- 招く
+= sea bream | dorada | daurade
+!idiom 海老で鯛を釣る: give something small and get something big. | 海老で鯛を釣る: dar poco y recibir mucho. | 海老で鯛を釣る : donner peu et recevoir beaucoup.
+@food.21
+ラーメン | ramen | ramen | ramen
+スープ | soup, broth | caldo | bouillon
+残される | is left uneaten | lo dejan en el plato | on en laisse
+泣きます < 泣く
+- 残す
+= life; the most important thing | la vida; lo más importante | la vie ; l'essentiel
+!usage 「…が 命」: "is the life of it", the one thing that really matters. | 「…が 命」: «es la vida de eso», lo que de verdad importa. | 「…が 命」 : « c'en est la vie », la chose qui compte vraiment.
+@food.23
+アイスクリーム | ice cream | helado | de la glace
+= cold | frío | froide
+!usage つめたい is for things that are cold to touch or eat. Cold weather is さむい. | つめたい es para cosas frías al tocarlas o comerlas. Para el tiempo se dice さむい. | つめたい se dit des choses froides au toucher ou en bouche. Pour le temps, on dit さむい.
+~ つめたい [tsumetai] | cold to touch | frío al tacto | froid au toucher
+~ さむい [samui] | cold weather | frío, el tiempo | froid, le temps
+@food.24
+食べたい | want to eat | quieres comer | tu veux manger
+いいよ | is fine | está bien | ça me va
+じゃあ | well then | entonces | alors
+それ | that | eso | ça
+= anything | cualquier cosa | n'importe quoi
+@home.1
+けす | turn off | apaga | éteins
+かける | lock (a door) | cierra con llave | ferme (à clé)
+= key | llave | clé
+@home.2
+= welcome back | bienvenido a casa | te revoilà
+!usage These two always go together: you come in and say ただいま, and those at home answer お帰り. | Van siempre juntas: quien llega dice ただいま y los de casa contestan お帰り. | Elles vont toujours ensemble : on rentre en disant ただいま, et ceux de la maison répondent お帰り.
+~ ただいま [tadaima] | I'm home | ya estoy en casa | c'est moi, je suis rentré
+~ お帰り [okaeri] | welcome back | bienvenido | te revoilà
+@home.3
+大水 | a flood | una inundación | une inondation
+大火事 | a great fire | un gran incendio | un grand incendie
+なに | what | qué | quoi
+- 水
+= bath | baño | bain
+!usage In an old Japanese bath the fire burned right under the tub. | En los baños antiguos de Japón el fuego ardía justo debajo de la bañera. | Dans les anciens bains japonais, le feu brûlait juste sous la cuve.
+@home.4 no
+ふっとんだ | flew away | salió volando | s'est envolé
+- とぶ
+= futon | futón | futon
+!pun ふとん is the bed, ふっとんだ means "was blown away". It may be Japan's best known pun. | ふとん es la cama y ふっとんだ quiere decir «salió volando». Quizá el chiste más famoso de Japón. | ふとん, c'est le lit, et ふっとんだ veut dire « s'est envolé ». Peut-être le jeu de mots le plus connu du Japon.
+~ ふとん [futon] | futon, bedding | futón | futon
+~ ふっとんだ [futtonda] | flew away | salió volando | s'est envolé
+@home.5
+ふく | wipe | limpia | essuyer
+はく | sweep | barre | balayer
+本 | book | libro | livre
+かたづける | tidy up | ordena | ranger
+くれる | gets dark, ends | se acaba, oscurece | tombe, s'achève
+= day, sun | día, sol | jour, soleil
+!usage はく is to sweep here. The same sound also means to wear shoes or trousers. | はく es aquí «barrer». Suena igual que «ponerse» zapatos o pantalones. | はく veut dire ici balayer. Le même son veut dire aussi mettre des chaussures ou un pantalon.
+~ 掃く [haku] | to sweep | barrer | balayer
+~ 履く [haku] | to put on shoes, trousers | ponerse zapatos, pantalones | mettre des chaussures, un pantalon
+@home.6
+さびしかった | was lonely | me sentía solo | je me sentais seul
+都 | the capital | la capital | la capitale
+- さびしい
+= if you live there | si vives allí | si on y habite
+!idiom 住めば都: live somewhere for a while, and it becomes the best place. | 住めば都: si vives un tiempo en un sitio, acaba siendo el mejor. | 住めば都 : habite quelque part un moment, et ça devient le meilleur endroit.
+@home.7 no
+できた | was built | han construido | a été construite
+= oh, really? | ¡ah!, ¿sí? | ah bon ?
+!pun へえ is "oh, really?" and へい (hei) is a fence. Spoken, they sound the same. | へえ es «¡ah!, ¿sí?» y へい (hei) es una valla. Al hablar suenan igual. | へえ veut dire « ah bon ? » et へい (hei) est une clôture. À l'oral, c'est pareil.
+~ へえ [hē] | oh, really? | ¡ah!, ¿sí? | ah bon ?
+~ へい [hei] | fence, wall | valla, muro | clôture, mur
+@home.8
+本だな | bookshelf | estantería | étagère à livres
+三本 | three (long things) | tres (cosas largas) | trois (choses longues)
+= left over | sobran | en trop
+@home.9
+引っこします < 引っこす
+うるさく して | for being noisy | por hacer ruido | de faire du bruit
+ありません | (polite) there is no | (cortés) no hay | (poli) il n'y a pas
+- うるさい
+= excuse | excusa, disculpa | excuse
+!usage 申しわけ ありません is a very polite "I am sorry": "there is no excuse". | 申しわけ ありません es una disculpa muy cortés: «no tengo excusa». | 申しわけ ありません est une excuse très polie : « je n'ai pas d'excuse ».
+@home.10
+さがした < さがす
+町中 | the whole town | toda la ciudad | toute la ville
+あった | it was there | estaba | elle était là
+もと暗し | dark at the foot | oscuro al pie | sombre au pied
+- 暗い
+= lampstand | candil | lampe à pied
+!idiom 灯台下暗し: the foot of the lamp is dark. We miss what is right next to us. | 灯台下暗し: al pie del candil está oscuro. No vemos lo que tenemos al lado. | 灯台下暗し : le pied de la lampe est dans l'ombre. On ne voit pas ce qu'on a tout près.
+@body_health.1
+も | too | también | aussi
+= bottom | abajo | en bas
+@body_health.2
+あるいた < あるく
+たくさん | a lot | mucho | beaucoup
+= foot, leg | pie, pierna | pied, jambe
+@body_health.3
+二つ | two | dos | deux
+よく 聞こう | let's listen well | escuchemos bien | écoutons bien
+だから | so, that is why | por eso | alors, c'est pourquoi
+= one | uno | un, une
+@body_health.4
+どう しましたか | what is the matter? | ¿qué le pasa? | qu'est-ce qui ne va pas ?
+いたくて | hurts, and | me duele, y | me fait mal, et
+かぶれません | cannot put on (a hat) | no puedo ponerme (en la cabeza) | je ne peux pas mettre (sur la tête)
+- いたい
+@body_health.5
+まげて < まげる
+上げて | raise | sube | lève
+大きく | deeply, big | hondo | grand, profondément
+すって | breathe in | aspira | inspire
+はく | breathe out | suelta el aire | expire
+= breath | aliento, aire | souffle, air
+@body_health.6
+より | than | que | que
+足 | foot | pie | pied
+= fast | rápido | vite
+@body_health.7
+書いて < 書く
+人 | person | persona | personne
+三回 | three times | tres veces | trois fois
+= to swallow, to drink | tragar, beber | avaler, boire
+!usage A real Japanese charm against stage fright: 人, "person", so that the public does not swallow you. | Un conjuro japonés de verdad contra los nervios: 人, «persona», para que el público no te trague a ti. | Un vrai charme japonais contre le trac : 人, « personne », pour que le public ne t'avale pas.
+@body_health.8
+もう | already | ya | déjà
+= a second stomach, for dessert | otro estómago, para el postre | un deuxième estomac, pour le dessert
+!idiom 別腹: "another belly". There is always room for dessert. | 別腹: «otra barriga». Para el postre siempre queda sitio. | 別腹 : « un autre ventre ». Pour le dessert, il reste toujours de la place.
+@body_health.9
+ほね | bones | huesos | os
+多い | many, more | muchos, más | nombreux
+育つ | to grow | crecer | grandir
+うちに | while | mientras | pendant que
+= number | número, cantidad | nombre
+@body_health.10
+苦し | bitter (old form) | amargo (forma antigua) | amer (forme ancienne)
+良薬 | good medicine | la buena medicina | le bon remède
+先生 | teacher | profesor | le professeur
+たぶん | probably | quizá | sans doute
+- 苦い
+= mouth | boca | bouche
+!idiom 良薬は口に苦し: good medicine tastes bitter, and good advice is hard to hear. | 良薬は口に苦し: la buena medicina amarga, y el buen consejo cuesta oírlo. | 良薬は口に苦し : le bon remède est amer, et un bon conseil est dur à entendre.
+@body_health.11
+とんだ < とぶ
+百回 | a hundred times | cien veces | cent fois
+日 | day | día | jour
+エベレスト | Everest | el Everest | l'Everest
+= looked like | parecía | ressemblait à
+@nature.1
+でている | is out | ha salido | est là, est sortie
+いるかな | I wonder if it is there | ¿estará ahí? | je me demande s'il y est
+= moon | luna | lune
+!usage In Japan people see a rabbit in the moon, pounding rice cakes. | En Japón la gente ve un conejo en la luna, haciendo pasteles de arroz. | Au Japon, on voit dans la lune un lapin qui pile du riz pour faire des gâteaux.
+@nature.2
+おべんとう | packed lunch | comida para llevar | pique-nique
+= mountain | montaña | montagne
+@nature.3
+二つ | two | dos | deux
+なに | what | qué | quoi
+= forest | bosque | forêt
+!usage Count the trees in the characters: 木, 林, 森. | Cuenta los árboles de los caracteres: 木, 林, 森. | Compte les arbres dans les caractères : 木, 林, 森.
+~ 木 [ki] | tree | árbol | arbre
+~ 林 [hayashi] | grove, small wood | arboleda | bosquet
+~ 森 [mori] | forest | bosque | forêt
+@nature.4
+とらないで | don't pick | no cojáis | ne cueillez pas
+= packed lunch | el almuerzo | pique-nique
+@nature.5
+ねぼけた | sleepy, half awake | medio dormido | mal réveillé
+ねこ | cat | gato | chat
+- ねぼける
+= tip | punta | bout
+!usage A haiku: 5, 7 and 5 beats. たんぽぽ, the dandelion, stands for spring. | Un haiku: 5, 7 y 5 sílabas. たんぽぽ, el diente de león, indica la primavera. | Un haïku : 5, 7 et 5 temps. たんぽぽ, le pissenlit, indique le printemps.
+@nature.6
+けんかして | quarrelled, and | nos peleamos, y | après une dispute
+もっと | more | más | plus
+ふって | falls | cae | tombe
+かたまる | hardens | se endurece | durcit
+- けんか
+= rain | lluvia | pluie
+!idiom 雨降って地固まる: after rain the ground is firm. After trouble, things are better than before. | 雨降って地固まる: tras la lluvia la tierra se endurece. Tras un problema, todo queda mejor que antes. | 雨降って地固まる : après la pluie, la terre durcit. Après une dispute, on s'entend encore mieux.
+@nature.7
+わかる | you can tell | se sabe | on le sait
+木 | tree | árbol | arbre
+= year, age | año, edad | an, âge
+@nature.8
+いそがない | does not hurry | no tiene prisa | n'est pas pressée
+まがって | bending | se dobla | elle tourne
+それでも | even so | aun así | quand même
+つく | arrives | llega | arrive
+- いそぐ
+- まがる
+@nature.9
+山#2 < 山
+いちばん | the most | la más | le plus
+富士山 | Mount Fuji | el monte Fuji | le mont Fuji
+出せる | can post | se puede enviar | on peut envoyer
+= high | alto | haut
+@nature.10
+結ぼう | let's tie | atemos | nouons
+千里 | a thousand ri, a very long way | mil leguas | mille lieues
+まず | first | primero | d'abord
+- 結ぶ
+= one step | un paso | un pas
+!idiom 千里の道も一歩から: every long way begins with one step. It came from China. | 千里の道も一歩から: todo camino largo empieza con un paso. Vino de China. | 千里の道も一歩から : tout long chemin commence par un pas. La phrase vient de Chine.
+@animals.2
+ふった | wagged | movió | a remué
+ないて | barked, and | ladró, y | a aboyé, et
+- ふる
+= dog | perro | chien
+!usage A Japanese dog says ワンワン, a cat ニャー. | Un perro japonés dice ワンワン y un gato ニャー. | Un chien japonais dit ワンワン, un chat ニャー.
+~ ワンワン [wanwan] | woof woof | guau, guau | ouaf ouaf
+~ ニャー [nyā] | meow | miau | miaou
+@animals.3
+ながくて < ながい
+大きい | big | grande | grand
+= elephant | elefante | éléphant
+@animals.4 no
+いるか | is it here? | ¿está? | est-il là ?
+います | it is here | está | il est là
+= dolphin | delfín | dauphin
+!pun イルカ is a dolphin. いるか means "is it here?" | イルカ es un delfín. いるか quiere decir «¿está aquí?». | イルカ est un dauphin. いるか veut dire « est-il là ? ».
+~ イルカ [iruka] | dolphin | delfín | dauphin
+~ いるか [iru ka] | is it here? | ¿está? | est-il là ?
+@animals.5 no
+軽く | light (not heavy) | ligero | léger
+なる | becomes | se vuelve | devient
+- 軽い
+= dolphin | delfín | dauphin
+!pun Read i-ru-ka from the end: ka-ru-i, "light". | Lee i-ru-ka al revés: ka-ru-i, «ligero». | Lis i-ru-ka à l'envers : ka-ru-i, « léger ».
+~ いるか [iruka] | dolphin | delfín | dauphin
+~ かるい [karui] | light, not heavy | ligero | léger
+@animals.6
+あげる | give | dale | donne
+= only | solo | seulement
+@animals.7
+二羽 | two (birds) | dos (aves) | deux (oiseaux)
+= chicken | gallina | poule
+!usage Four times niwa: 庭 garden, には in the, 二羽 two birds, にわとり chicken. | Cuatro veces niwa: 庭 jardín, には en el, 二羽 dos aves, にわとり gallina. | Quatre fois niwa : 庭 jardin, には dans le, 二羽 deux oiseaux, にわとり poule.
+~ 庭 [niwa] | garden | jardín | jardin
+~ 二羽 [niwa] | two birds | dos aves | deux oiseaux
+~ にわとり [niwatori] | chicken | gallina | poule
+@animals.8
+ぴょこぴょこ | hop, hop | saltitos | petits bonds
+三 | three | tres | trois
+六 | six | seis | six
+= frog | rana | grenouille
+!usage A famous tongue twister. Here 三 is mi and 六 is mu, the old Japanese numbers. | Un trabalenguas famoso. Aquí 三 se lee mi y 六 se lee mu, los números japoneses antiguos. | Un virelangue célèbre. Ici, 三 se lit mi et 六 se lit mu, les anciens nombres japonais.
+~ 三 [mi, san] | three | tres | trois
+~ 六 [mu, roku] | six | seis | six
+@animals.9
+まちがえた < まちがえる
+字 | a character, writing | un carácter, letra | un caractère
+先生 | teacher | profesor | le professeur
+= monkey | mono | singe
+!idiom さるも 木から落ちる: even the best make mistakes. | さるも 木から落ちる: hasta los mejores se equivocan. | さるも 木から落ちる : même les meilleurs se trompent.
+@animals.10
+食べている < 食べる
+一日 | a day | un día | une journée
+くらい | about | más o menos | environ
+= bamboo grass | bambú enano | petit bambou
+@animals.11 no
+= mosquito | mosquito | moustique
+!pun Look at the word 世界: se-ka-i. The one in the middle is か, a mosquito. | Mira la palabra 世界: se-ka-i. La del medio es か, un mosquito. | Regarde le mot 世界 : se-ka-i. Au milieu, il y a か, un moustique.
+~ せかい [sekai] | world | mundo | monde
+~ か [ka] | mosquito | mosquito | moustique
+@animals.12
+かりたい | want to borrow | querría pedir prestada | je voudrais emprunter
+寝ている | is asleep | está dormido | il dort
+あまりに | too, so | tan | tellement
+- かりる
+- いそがしい
+いそがしくて | busy, so | ocupado, y | occupé, alors
+!idiom 猫の手も借りたい: so busy that even a cat's paw would help. | 猫の手も借りたい: tan ocupado que hasta la pata de un gato ayudaría. | 猫の手も借りたい : si occupé que même la patte d'un chat aiderait.
+@animals.13
+朝 | morning | mañana | matin
+昼 | noon | mediodía | midi
+夜 | night | noche | soir
+= dinner, rice | cena, arroz | repas, riz
+@animals.14
+三つ | three | tres | trois
+= octopus | pulpo | pieuvre
+@animals.15
+ほめていた < ほめる
+父 | Dad | papá | papa
+見せても | even if I show | aunque le enseñe | même si je montre
+猫 | cat | gato | chat
+= old gold coin | moneda de oro antigua | ancienne pièce d'or
+!idiom 猫に小判: a gold coin to a cat. Something valuable for somebody who cannot value it. | 猫に小判: una moneda de oro para un gato. En español: «Echar margaritas a los cerdos». | 猫に小判 : une pièce d'or à un chat. En français : « donner de la confiture aux cochons ».
+@animals.16 no
+落ちた < 落ちる
+落っこちーたー | it fell down (said long) | se cayó (alargado) | il est tombé (en traînant)
+= cheetah | guepardo | guépard
+!pun 落っこちた means "it fell down". Said long, it ends like チーター, cheetah. | 落っこちた quiere decir «se cayó». Alargado termina como チーター, guepardo. | 落っこちた veut dire « il est tombé ». En traînant, ça finit comme チーター, le guépard.
+~ 落っこちた [okkochita] | it fell down | se cayó | il est tombé
+~ チーター [chītā] | cheetah | guepardo | guépard
+@animals.17
+借りてきた | borrowed | prestado | emprunté
+今日 | today | hoy | aujourd'hui
+ようだ | is like | es como | est comme
+いるから | because he is here | porque está | parce qu'il est là
+- 借りる
+!idiom 借りてきた猫: a borrowed cat. Much quieter than usual. | 借りてきた猫: un gato prestado. Mucho más callado de lo normal. | 借りてきた猫 : un chat emprunté. Bien plus sage que d'habitude.
+@animals.18
+あの 人 | that person | esa persona | cette personne
+ピアノ | piano | piano | piano
+ある | has | tiene | qui a
+= hawk | halcón | faucon
+!idiom 能ある鷹は爪を隠す: really able people do not show off. | 能ある鷹は爪を隠す: quien sabe de verdad no presume. | 能ある鷹は爪を隠す : ceux qui savent vraiment ne se vantent pas.
+@animals.19
+ひぐらし | evening cicada | cigarra del atardecer | cigale du soir
+軽き | light (old form) | ligera (forma antigua) | léger (forme ancienne)
+帰り | going home | la vuelta | le retour
+- 軽い
+= way, road | camino | chemin
+!usage A haiku. ひぐらし, a cicada that sings at dusk, tells the season: the end of summer. | Un haiku. ひぐらし, una cigarra que canta al anochecer, dice la estación: el final del verano. | Un haïku. ひぐらし, une cigale qui chante au crépuscule, donne la saison : la fin de l'été.
+@animals.20
+一羽、二羽 | one bird, two birds | un ave, dos aves | un oiseau, deux oiseaux
+ことが ある | sometimes | a veces | il arrive que
+= bird | pájaro | oiseau
+!usage 羽 counts birds, ひき small animals. Rabbits may be counted either way; nobody is sure why. | 羽 cuenta aves, ひき animales pequeños. Los conejos se cuentan de las dos formas; nadie sabe bien por qué. | 羽 compte les oiseaux, ひき les petits animaux. Pour les lapins, on dit les deux ; personne ne sait bien pourquoi.
+~ 羽 [wa] | counts birds | cuenta aves | compte les oiseaux
+~ ひき [hiki] | counts small animals | cuenta animales pequeños | compte les petits animaux
+@animals.21
+しゃべりますか < しゃべる
+オウム | parrot | loro | perroquet
+聞きません | does not listen | no escucha | n'écoute pas
+- 聞く
+= person, people | persona, la gente | personne, les gens
+@animals.22
+= koala | koala | koala
+@colors_shapes.1
+= pink | rosa | rose
+@colors_shapes.2
+あか | red | rojo | rouge
+= yellow | amarillo | jaune
+@colors_shapes.3
+三つ | three | tres | trois
+この | this | esta | cette
+= triangle | triángulo | triangle
+@colors_shapes.4
+かいた | drew | dibujé | j'ai dessiné
+いい | good, nice | bueno, bonito | joli
+= said | dijo | a dit
+@colors_shapes.5
+赤巻紙 | red paper roll | rollo de papel rojo | rouleau de papier rouge
+黄巻紙 | yellow paper roll | rollo de papel amarillo | rouleau de papier jaune
+- 赤
+- 黄
+- 紙
+= blue paper roll | rollo de papel azul | rouleau de papier bleu
+!usage One of the best known tongue twisters. The hard one is the last: kimakigami. | Uno de los trabalenguas más conocidos. El difícil es el último: kimakigami. | L'un des virelangues les plus connus. Le plus dur est le dernier : kimakigami.
+@colors_shapes.6
+うさぎ | rabbit | conejo | lapin
+では | then, and now | ¿y entonces? | et alors
+パンダ | panda | panda | panda
+= black | negro | noir
+@colors_shapes.7
+日本 | Japan | Japón | Japon
+ふつう | usually | normalmente | d'habitude
+言う | say | se dice | on dit
+= seven colours | siete colores | sept couleurs
+@colors_shapes.8
+交われば | if you mix with | si te mezclas con | si tu te mêles à
+赤く | red | rojo | rouge
+きみ | you | tú | toi
+笑いじょうご | somebody who giggles all the time | alguien que se ríe por todo | quelqu'un qui rit tout le temps
+- 交わる
+- 赤い
+- 笑う
+= vermilion, bright red | bermellón, rojo vivo | vermillon, rouge vif
+!idiom 朱に交われば赤くなる: we become like the people we spend time with. | 朱に交われば赤くなる: acabamos pareciéndonos a la gente con quien andamos. | 朱に交われば赤くなる : on finit par ressembler à ceux qu'on fréquente.
+@colors_shapes.9
+むすばれている | are tied | están unidos | sont liés
+私たち | we | nosotros | nous
+猫 | cat | gato | chat
+見て | looking at | mirando | en regardant
+- むすぶ
+= red | rojo | rouge
+!idiom In Japan and China an unseen red thread ties people who will meet and love each other. | En Japón y China un hilo rojo invisible une a quienes se van a encontrar y a querer. | Au Japon et en Chine, un fil rouge invisible relie ceux qui vont se rencontrer et s'aimer.
+@colors_shapes.10
+出でて | comes out | sale | sort
+言う | they say | se dice | on dit
+もう | any more | ya | plus
+ない | there is nothing | no hay nada | il n'y a rien
+- 出る
+= indigo | índigo | indigo
+!idiom 青は藍より出でて藍より青し: blue comes from indigo and is bluer. The pupil passes the teacher. | 青は藍より出でて藍より青し: el azul sale del índigo y es más azul. El alumno supera al maestro. | 青は藍より出でて藍より青し : le bleu vient de l'indigo, et il est plus bleu. L'élève dépasse le maître.
+@numbers_math.1
+いち | one | uno | un
+に | two | dos | deux
+= four | cuatro | quatre
+!usage Four has two names: よん and し. し also sounds like "death", so people mostly say よん. | El cuatro tiene dos nombres: よん y し. し suena también a «muerte», así que casi siempre se dice よん. | Quatre a deux noms : よん et し. し sonne aussi comme « mort », alors on dit surtout よん.
+~ よん [yon] | four | cuatro | quatre
+~ し [shi] | four; also death | cuatro; también muerte | quatre ; aussi la mort
+@numbers_math.2
+9じ | nine o'clock | las nueve | neuf heures
+わすれない | don't forget | no olvidar | ne pas oublier
+= rubber, eraser | goma de borrar | gomme
+@numbers_math.3
+りんご | apple | manzana | pomme
+十個 | ten | diez | dix
+食べた | ate | me comí | j'ai mangé
+- 十
+= seven | siete | sept
+@numbers_math.4
+もの | thing | cosa | chose
+= thousand | mil | mille
+@numbers_math.5
+やめなよ | do stop it | déjalo ya | arrête donc
+言った | said | dijo | a dit
+- 六
+- やめる
+- 言う
+= handstand | hacer el pino | le poirier
+!joke A 9 is a 6 standing on its head. | Un 9 es un 6 haciendo el pino. | Un 9, c'est un 6 la tête en bas.
+@numbers_math.6
+八起き | getting up eight times | ocho levantadas | se relever huit fois
+乗れた | could ride | pude montar | j'ai réussi à en faire
+- 起きる
+= seven falls | siete caídas | sept chutes
+!idiom 七転び八起き: fall seven times, get up eight. The round Daruma doll always stands up again. | 七転び八起き: cae siete veces, levántate ocho. El muñeco daruma, redondo, siempre se levanta. | 七転び八起き : tombe sept fois, relève-toi huit. La poupée ronde Daruma se redresse toujours.
+@numbers_math.7
+かけても | even if you multiply | aunque multipliques | même si on multiplie
+どんな | any | cualquier | n'importe quel
+- かける
+= same | mismo | même
+@numbers_math.8 no
+39 | three nine: san kyū | tres nueve: san kyū | trois neuf : san kyū
+= (thank) you; nine | gracias (thank you); nueve | merci (thank you) ; neuf
+!pun 3 is san and 9 is kyū. Together they sound like the English "thank you". | 3 se dice san y 9 se dice kyū. Juntos suenan como el inglés «thank you», gracias. | 3 se dit san et 9 se dit kyū. Ensemble, ça sonne comme l'anglais « thank you », merci.
+~ サンキュー [sankyū] | thank you | gracias | merci
+~ 三 九 [san kyū] | three, nine | tres, nueve | trois, neuf
+@numbers_math.9
+寄れば | if they come together | si se juntan | s'ils se réunissent
+昼ごはん | lunch | la comida | le déjeuner
+決まらない | is not decided | no se decide | on n'arrive pas à décider
+- 寄る
+- 決まる
+= three people | tres personas | trois personnes
+!idiom 三人寄れば文殊の知恵: three people together are as wise as Monju, the bodhisattva of wisdom. | 三人寄れば文殊の知恵: tres personas juntas son tan sabias como Monju, el bodhisattva de la sabiduría. | 三人寄れば文殊の知恵 : trois personnes ensemble sont aussi sages que Monju, le bodhisattva de la sagesse.
+~ 文殊 [Monju] | bodhisattva of wisdom | bodhisattva de la sabiduría | bodhisattva de la sagesse
+@numbers_math.10
+一回 | once | una vez | une fois
+二枚 | two sheets | dos hojas | deux feuilles
+四枚 | four sheets | cuatro hojas | quatre feuilles
+なる | becomes | queda | devient
+= eight sheets | ocho hojas | huit feuilles
+@numbers_math.11
+者 | person who | quien | celui qui
+得ず | does not get | no consigue | n'obtient pas
+ゲーム | game | juego | jeu
+まず | first | primero | d'abord
+- 得る
+= two hares | dos liebres | deux lièvres
+!idiom 二兎を追う者は一兎をも得ず: chase two hares and you catch neither. | 二兎を追う者は一兎をも得ず. En español: «Quien mucho abarca, poco aprieta». | 二兎を追う者は一兎をも得ず. En français : « Qui court deux lièvres à la fois n'en prend aucun ».
+@time_calendar.1
+なんじ | what time | qué hora | quelle heure
+です | is, are (polite) | es, son (cortés) | c'est, il est (poli)
+- なん
+= o'clock | hora, las ... en punto | heure
+@time_calendar.2
+か | Tuesday | martes | mardi
+すい | Wednesday | miércoles | mercredi
+もく | Thursday | jueves | jeudi
+= Friday | viernes | vendredi
+!usage The days are named after the moon, fire, water, wood and gold. The last four also name planets: 火星 is Mars. | Los días llevan el nombre de la luna, el fuego, el agua, la madera y el oro. Los cuatro últimos nombran también planetas: 火星 es Marte. | Les jours portent les noms de la lune, du feu, de l'eau, du bois et de l'or. Les quatre derniers nomment aussi des planètes : 火星, c'est Mars.
+~ 火 [ka] | fire; Tuesday | fuego; martes | feu ; mardi
+~ 水 [sui] | water; Wednesday | agua; miércoles | eau ; mercredi
+~ 木 [moku] | wood; Thursday | madera; jueves | bois ; jeudi
+~ 金 [kin] | gold; Friday | oro; viernes | or ; vendredi
+@time_calendar.3
+はやい | fast | rápida | rapide
+おそい | slow | lenta | lente
+かお | face | cara | visage
+= clock, watch | reloj | horloge, montre
+@time_calendar.4
+三文 | three mon, a small old coin | tres mon, una moneda antigua | trois mon, une petite pièce ancienne
+すき | I like it | me gusta | je l'aime
+= getting up early | madrugar | se lever tôt
+!idiom 早起きは三文の得: getting up early earns you three small coins. | 早起きは三文の得: madrugar da tres monedas. En español: «A quien madruga, Dios le ayuda». | 早起きは三文の得 : se lever tôt rapporte trois pièces. En français : « L'avenir appartient à ceux qui se lèvent tôt ».
+@time_calendar.5
+一番 | the most | el más | le plus
+= February | febrero | février
+@time_calendar.6
+早く | early | temprano | tôt
+言っていた | was saying | decía | il le disait
+- 早い
+@time_calendar.7
+急がば | if you are in a hurry | si tienes prisa | si tu es pressé
+ほう | the one, rather | la opción | plutôt celle-ci
+早かった | was quicker | fue más rápido | a été plus rapide
+- 急ぐ
+= go round | rodear, dar la vuelta | faire le tour
+!idiom 急がば回れ: if you are in a hurry, take the long way, the safe one. | 急がば回れ: si tienes prisa, da un rodeo. En español: «Vísteme despacio, que tengo prisa». | 急がば回れ : si tu es pressé, fais le détour. En français : « Hâte-toi lentement ».
+@time_calendar.8
+短く | short | corto | court
+なった | has become | se ha hecho | est devenu
+五時 | five o'clock | las cinco | cinq heures
+- 短い
+@time_calendar.9
+ぐらい | about | más o menos | environ
+ある | there are, it has | hay, tiene | il y a, il compte
+- 四年
+- 一度
+四年に 一度 | once in four years | una vez cada cuatro años | une fois tous les quatre ans
+= twenty-nine | veintinueve | vingt-neuf
+@time_calendar.10
+落ちる | falls | cae | tombe
+なく | without | sin | sans
+なる | becomes | se vuelve | devient
+= now | ahora | maintenant
+@time_calendar.11
+三十分 | thirty minutes | treinta minutos | trente minutes
+終わろう | let's finish | terminemos | finissons
+- 終わる
+= time | tiempo | temps
+!idiom 時は金なり: time is money. It came into Japanese from English. | 時は金なり: el tiempo es oro. Llegó al japonés desde el inglés. | 時は金なり : le temps, c'est de l'argent. La phrase est venue de l'anglais.
+@time_calendar.12
+止まった | stopped | se paró | s'est arrêté
+一月四日 | 4 January | el 4 de enero | le 4 janvier
+まさに | exactly | exactamente | exactement
+- 止まる
+= a monk for three days: a quitter | monje de tres días: quien lo deja enseguida | moine de trois jours : qui abandonne vite
+!idiom 三日坊主: a monk for three days. Somebody who starts things and soon gives up. | 三日坊主: monje de tres días. Alguien que empieza algo y lo deja enseguida. | 三日坊主 : moine pendant trois jours. Quelqu'un qui commence et abandonne aussitôt.
+@travel_places.1
+カメラ | camera | cámara | appareil photo
+= hat | gorro, sombrero | chapeau
+@travel_places.2
+= where | dónde | où
+@travel_places.3
+= exit | salida | sortie
+@travel_places.4
+一つ | one | una | une
+二つ | two | dos | deux
+はいて | put them on, and | te los pones y | on le met, et
+でかける | go out | sales | on sort
+- はく
+= trousers | pantalones | pantalon
+@travel_places.5
+見える | can be seen | se ve | on voit
+ソフトクリーム | soft ice cream | helado cremoso | glace à l'italienne
+= looks like | parece | on dirait
+@travel_places.6
+チェックイン | check-in | el registro | l'enregistrement
+です | am, is (polite) | soy, es (cortés) | c'est, je suis (poli)
+= name | nombre | nom
+!usage お前 (omae) is a rough "you". お名前 (onamae) is the polite "your name". Mind the な. | お前 (omae) es un «tú» tosco. お名前 (onamae) es «su nombre», cortés. Ojo con la な. | お前 (omae) est un « toi » grossier. お名前 (onamae), c'est « votre nom », poli. Attention au な.
+~ お名前 [onamae] | your name, polite | su nombre, cortés | votre nom, poli
+~ お前 [omae] | you, rough | tú, tosco | toi, grossier
+@travel_places.7
+7時 | seven o'clock | las siete | sept heures
+1ばん | number one | número uno | numéro un
+= train | tren | train
+@travel_places.8
+わからない | don't know | no sé | je ne sais pas
+持っている | have | tengo | j'ai
+ただ | only, but | solo que | seulement
+- わかる
+= where | dónde | où
+@travel_places.9
+五本 | five (sticks) | cinco (brochetas) | cinq (brochettes)
+食べました | ate | comí | j'ai mangé
+より | than | que | que
+いそがしい | busy | ocupada | occupée
+= mouth | boca | bouche
+@travel_places.10
+売っている | sold | que se vende | qui se vend
+駅 | station | estación | gare
+言う | is called | se llama | on l'appelle
+- 売る
+= station lunch box | fiambrera de estación | repas de gare en boîte
+!usage 駅弁 is 駅 (station) and 弁当 (packed lunch). Many stations have one of their own. | 駅弁 es 駅 (estación) y 弁当 (comida para llevar). Muchas estaciones tienen el suyo. | 駅弁, c'est 駅 (gare) et 弁当 (repas à emporter). Beaucoup de gares ont le leur.
+~ 駅 [eki] | station | estación | gare
+~ 弁当 [bentō] | packed lunch | comida para llevar | repas à emporter
+@travel_places.11
+一見 | seeing once | ver una vez | voir une fois
+しかず | is not as good as | no iguala a | ne vaut pas
+大きい | big | grande | grand
+= hearing a hundred times | oír cien veces | entendre cent fois
+!idiom 百聞は一見に しかず: hearing a hundred times does not equal seeing once. | 百聞は一見に しかず: oírlo cien veces no iguala a verlo una. En español: «Una imagen vale más que mil palabras». | 百聞は一見に しかず : entendre cent fois ne vaut pas voir une fois.
+@travel_places.12
+お立ち ください | please stand up | pónganse de pie, por favor | levez-vous, s'il vous plaît
+から | after | después de | après que
+- 止まる
+- 立つ
+= stops | pare | s'arrête
+@travel_places.13
+大阪 | Osaka | Osaka | Osaka
+まで | as far as, to | hasta | jusqu'à
+= one way | solo ida | aller simple
+@travel_places.14
+見ながら | while looking at | mirando | en regardant
+くもって | steams up, and | se empañan, y | pleines de buée, et
+何も | nothing | nada | rien
+見えない | cannot see | no veo | je ne vois
+= hot water | agua caliente | eau chaude
+!usage 水 is cold water, お湯 is hot water. Japanese has two words. | 水 es agua fría y お湯 agua caliente. El japonés tiene dos palabras. | 水, c'est l'eau froide, お湯 l'eau chaude. Le japonais a deux mots.
+~ 水 [mizu] | cold water | agua fría | eau froide
+~ お湯 [oyu] | hot water | agua caliente | eau chaude
+@travel_places.15
+二名 | two people (polite) | dos personas (cortés) | deux personnes (poli)
+五月三日 | 3 May | el 3 de mayo | le 3 mai
+から | from | desde | à partir de
+= booking | reserva | réservation
+@travel_places.16
+一回 | once | una vez | une fois
+回る | turns | da la vuelta | tourne
+だから | so | por eso | donc
+早く 来る | comes early | llega antes | arrive plus tôt
+= morning | mañana | matin
+@travel_places.17
+となり | next to me | de al lado | d'à côté
+くれた | gave me | me dio | m'a donné
+みかん | mandarin | mandarina | mandarine
+= travelling companion | compañero de viaje | compagnon de route
+!idiom 旅は道連れ、世は情け: a journey needs company, and life needs kindness. | 旅は道連れ、世は情け: el viaje pide compañía y la vida, bondad. | 旅は道連れ、世は情け : le voyage demande de la compagnie, et la vie de la bonté.
+@travel_places.18
+無人駅 | a station without staff | una estación sin personal | une gare sans personnel
+だけ | only | solo | seuls
+待って | waiting | esperando | attendent
+- 無人
+- 待つ
+= are (doing it) | están | sont en train de
+!usage A haiku. コスモス, cosmos flowers, bloom in autumn, so the season is autumn. | Un haiku. コスモス, las flores de cosmos, salen en otoño: esa es la estación. | Un haïku. コスモス, les fleurs de cosmos, s'ouvrent en automne : c'est la saison.
+@travel_places.19
+流れた | was washed away, cancelled | se fue con el agua, se canceló | est tombé à l'eau
+一日目 | the first day | el primer día | le premier jour
+計画通り | as planned | según el plan | comme prévu
+- 計画
+- 流れる
+!joke 流れる is to flow, and also "to be cancelled". The rain made the plan do both. | 流れる es «fluir» y también «cancelarse». Con la lluvia, el plan hizo las dos cosas. | 流れる veut dire couler, et aussi « être annulé ». Avec la pluie, le projet a fait les deux.
+~ 流れる [nagareru] | to flow; to be cancelled | fluir; cancelarse | couler ; être annulé
+@travel_places.20
+= rest | descansar | se reposer
+@travel_places.21
+さくら | cherry tree | cerezo | cerisier
+いいです | is all right | está bien | c'est permis
+ください | please | por favor | s'il vous plaît
+- のぼる
+= don't climb | no suban | ne grimpez pas
+@work.1
+どうぞ | here you are | aquí tiene | voici
+= good morning | buenos días | bonjour
+!usage おはようございます is polite. To friends and family you just say おはよう. | おはようございます es cortés. A amigos y familia se les dice solo おはよう. | おはようございます est poli. Aux amis et à la famille, on dit juste おはよう.
+@work.2
+また | again | hasta | à nouveau
+です | is, are (polite) | es, estamos (cortés) | c'est (poli)
+= closed, a day off | cerrado, día libre | fermé, jour de repos
+@work.3
+あかい | red | rojo | rouge
+はしって | drives, and | va deprisa, y | roule, et
+人 | person | persona | personne
+= firefighter | bombero | pompier
+@work.4
+あけて < あける
+言う | says | dice | dit
+人 | person | persona | personne
+= dentist | dentista | dentiste
+@work.5
+なぜ | why | por qué | pourquoi
+足もと | at your feet | los pies, el suelo | vos pieds
+書いてあって | was written, so | ponía, así que | c'était écrit, alors
+見ていました | was watching | estuve mirando | je regardais
+ずっと | all the time | todo el rato | tout le temps
+= late | tarde | en retard
+!joke 足もと注意 means "watch your step". He took it at its word and watched his feet. | 足もと注意 quiere decir «cuidado con el escalón». Él lo tomó al pie de la letra y se miró los pies. | 足もと注意 veut dire « attention à la marche ». Il l'a pris au mot et a regardé ses pieds.
+~ 注意 [chūi] | attention, care | atención, cuidado | attention
+@work.6
+それと | and also | y además | et aussi
+= sticking plaster | tirita | pansement
+@work.7
+初めて | the first time | la primera vez | la première fois
+緊張して | was nervous, and | me puse nervioso, y | j'avais le trac, et
+言ってしまった | said by mistake | se me escapó | j'ai dit sans le vouloir
+- 緊張
+@work.8
+こそ | (it is this that) | (es esto lo que) | (c'est cela qui)
+= what you like | lo que te gusta | ce qu'on aime
+!idiom 好きこそものの上手なれ: you get good at the things you love. | 好きこそものの上手なれ: uno se vuelve bueno en lo que le gusta. | 好きこそものの上手なれ : on devient bon dans ce qu'on aime.
+@work.9
+弘法 | Kōbō, a great calligrapher | Kōbō, gran calígrafo | Kōbō, grand calligraphe
+家 | house | casa | maison
+ドア | door | puerta | porte
+付けた | hung, fitted | puso | a posé
+= brush | pincel | pinceau
+!idiom 弘法にも筆の誤り: even Kōbō slips with the brush. Masters make mistakes too. | 弘法にも筆の誤り: hasta a Kōbō se le va el pincel. En español: «Al mejor escribano se le va un borrón». | 弘法にも筆の誤り : même Kōbō fait des fautes de pinceau. Les maîtres se trompent aussi.
+@work.10
+迎えられます | reaches (respectful) | llega a (respetuoso) | atteint (respectueux)
+お世話に なった | who has looked after us | que nos ha ayudado | qui s'est occupé de nous
+- 迎える
+= retirement age | edad de jubilación | âge de la retraite
+@school_science.1
+= book | libro | livre
+!usage かえす is to give something back. かえる is to go home. | かえす es devolver algo. かえる es volver a casa. | かえす, c'est rendre quelque chose. かえる, c'est rentrer chez soi.
+~ 返す [kaesu] | to give back | devolver | rendre
+~ 帰る [kaeru] | to go home | volver a casa | rentrer chez soi
+@school_science.2
+= pencil | lápiz | crayon
+@school_science.3
+100点 | 100 points, full marks | 100 puntos, la nota máxima | 100 points, la note maximale
+テスト | test | examen | contrôle
+- 点
+= added up | sumando | en additionnant
+!joke 100 is full marks in a Japanese school. Here it took three tests to get there. | 100 es la nota máxima en las escuelas japonesas. Aquí han hecho falta tres exámenes. | 100 est la note maximale à l'école japonaise. Ici, il a fallu trois contrôles.
+@school_science.4
+やった | gave | le eché | j'ai donné
+三日 | three days | tres días | trois jours
+出た | came out | salió | est sorti
+= sprout | brote | pousse
+!usage め is a sprout here. め is also an eye (目). They sound the same. | め es aquí un brote. め es también un ojo (目). Suenan igual. | め veut dire ici une pousse. め, c'est aussi un œil (目). Ils se prononcent pareil.
+~ め [me] | sprout, bud | brote | pousse, bourgeon
+~ 目 [me] | eye | ojo | œil
+@school_science.5 no
+ないよう | there seems to be none | parece que no hay | on dirait qu'il n'y en a pas
+= content | contenido | contenu
+!pun 内容 (naiyō) is content, and ないよう (nai yō) means "there seems to be none". | 内容 (naiyō) es contenido, y ないよう (nai yō) quiere decir «parece que no hay». | 内容 (naiyō), c'est le contenu, et ないよう (nai yō) veut dire « on dirait qu'il n'y en a pas ».
+~ 内容 [naiyō] | content | contenido | contenu
+~ ないよう [nai yō] | seems to be none | parece que no hay | on dirait qu'il n'y en a pas
+@school_science.6 no
+ぜっこうちょう | in top form | en plena forma | en pleine forme
+= headteacher | director de la escuela | directeur d'école
+!pun 校長 (kōchō) is the headteacher, 好調 (kōchō) means "going well". ぜっこうちょう is the best form of all. | 校長 (kōchō) es el director y 好調 (kōchō), «en forma». ぜっこうちょう es estar mejor que nunca. | 校長 (kōchō) est le directeur, 好調 (kōchō) veut dire « en forme ». ぜっこうちょう, c'est être au mieux.
+~ 校長 [kōchō] | headteacher | director de la escuela | directeur d'école
+~ ぜっこうちょう [zekkōchō] | in top form | en plena forma | en pleine forme
+@school_science.7
+体積 | volume | volumen | volume
+少し | a little | un poco | un peu
+われる | cracks | se rompe | se casse
+ことも ある | it may happen | puede pasar | cela peut arriver
+= increases | aumenta | augmente
+@school_science.8
+聞かぬ | not asking | no preguntar | ne pas demander
+= to ask; to listen | preguntar; escuchar | demander ; écouter
+!idiom 聞くは一時の はじ、聞かぬは一生の はじ: ask, even if it feels silly. Not knowing lasts longer. | 聞くは一時の はじ、聞かぬは一生の はじ: pregunta aunque te dé vergüenza. No saber dura más. | 聞くは一時の はじ、聞かぬは一生の はじ : demande, même si tu as honte. Ne pas savoir dure plus longtemps.
+@school_science.9
+ふるえて | trembles, and | tiembla, y | tremble, et
+伝わる | travels, is passed on | llega, se transmite | se transmet
+紙コップ | paper cup | vaso de papel | gobelet en papier
+- ふるえる
+= the other person | la otra persona | l'autre personne
+@school_science.10 no
+立って < 立つ
+上 | on top | encima | dessus
+= tree | árbol | arbre
+!usage A way to remember the character 親, parent: 立 stand, 木 tree, 見 look. | Un truco para recordar el carácter 親, padre o madre: 立 estar de pie, 木 árbol, 見 mirar. | Une astuce pour retenir le caractère 親, parent : 立 se tenir debout, 木 arbre, 見 regarder.
+~ 親 [oya] | parent | padre, madre | parent
+@school_science.11
+もと | the root, the beginning | el origen | l'origine
+ただし | but, however | pero | mais
+取った | took (notes) | tomado (notas) | pris (des notes)
+場合 | in the case | en el caso | au cas où
+= failure | fracaso | échec
+!idiom 失敗は成功のもと: failure is the beginning of success. | 失敗は成功のもと: el fracaso es el origen del éxito. | 失敗は成功のもと : l'échec est à l'origine de la réussite.
+@feelings.1
+できた | made, got | he hecho | je me suis fait
+= very | muy | très
+@feelings.2
+あなた | you | tú | toi
+= thank you | gracias | merci
+@feelings.3
+うん | yes (to friends) | sí (entre amigos) | oui (entre amis)
+= lonely | solo, triste | seul, triste
+@feelings.4
+うれしい | happy | contento | content
+時 | time, when | cuando | quand
+出る | comes out | sale | sort
+= tears | lágrimas | larmes
+@feelings.5
+こわくないよ | I'm not scared | no tengo miedo | je n'ai pas peur
+つけて | with (the light) on | con (la luz) encendida | en laissant (la lumière) allumée
+だけ | only | solo | seulement
+- こわい
+= true, really | de verdad | vrai, vraiment
+@feelings.6
+来たる | comes (old form) | viene (forma antigua) | vient (forme ancienne)
+- 来る
+= to laugh | reír | rire
+!idiom 笑う門には福来たる: good luck comes to the house where people laugh. | 笑う門には福来たる: la suerte llega a la casa donde se ríe. | 笑う門には福来たる : le bonheur vient dans la maison où l'on rit.
+~ 門 [kado] | gate; here, the family | puerta; aquí, la familia | porte ; ici, la famille
+@feelings.7
+おこってる | are you angry | estás enfadado | tu es fâché
+ってば | (I told you!) | (¡que no!) | (je te dis !)
+- おこる
+= really, true | de verdad | vraiment, vrai
+!usage ってば at the end: "I told you so already!" It sounds cross. | ってば al final: «¡que ya te lo he dicho!». Suena a enfado. | ってば à la fin : « je te l'ai déjà dit ! ». Ça sonne fâché.
+@feelings.8
+がくがく | shaking | temblando | tremblant
+出た | came out | salió | est sortie
+どきどき | thump-thump | pum, pum | boum boum
+= heart | corazón | cœur
+!usage Japanese has sound words for feelings: どきどき for a beating heart, がくがく for shaky knees. | El japonés tiene sonidos para las sensaciones: どきどき, el corazón que late fuerte; がくがく, las rodillas que tiemblan. | Le japonais a des sons pour les sensations : どきどき, le cœur qui bat fort ; がくがく, les genoux qui tremblent.
+~ どきどき [dokidoki] | heart beating fast | corazón que late fuerte | cœur qui bat fort
+~ がくがく [gakugaku] | knees shaking | rodillas que tiemblan | genoux qui tremblent
+@feelings.9
+流して | let it flow away | deja que se lo lleve | laisse couler
+行こう | let's go | vamos | allons
+もう いいよ | it's all right now | ya está bien | c'est bon maintenant
+ラーメン | ramen | ramen | ramen
+- 流す
+- 行く
+!idiom 水に流す: let the water carry it away. Forgive and forget. | 水に流す: que el agua se lo lleve. Hacer borrón y cuenta nueva. | 水に流す : que l'eau emporte tout. Oublier et pardonner.
+@feelings.10
+もう | now | ya | maintenant
+寝よう | let's go to sleep | vamos a dormir | allons dormir
+- 寝る
+= wind | viento | vent
+!idiom 明日は明日の風が吹く: tomorrow has its own wind. Do not worry about it today. | 明日は明日の風が吹く: mañana soplará otro viento. En español: «Mañana será otro día». | 明日は明日の風が吹く : demain soufflera le vent de demain. En français : « Demain est un autre jour ».
+@feelings.11
+電話 | phone | teléfono | téléphone
+中 | inside | dentro | dans
+笑っている | is laughing | se está riendo | rit
+- 笑う
+= that I cannot delete | que no puedo borrar | que je ne peux pas effacer
+@clothing.1
+= gloves | guantes | gants
+@clothing.2
+いつも | always | siempre | toujours
+はしり | run | corren | courent
+ねる | sleep | duermen | dorment
+いえ | house | casa | maison
+- はしる
+= shoes | zapatos | chaussures
+!usage In Japan shoes come off in the げんかん, the entrance, and stay there. | En Japón los zapatos se quitan en el げんかん, la entrada, y se quedan allí. | Au Japon, on enlève ses chaussures dans le げんかん, l'entrée, et elles y restent.
+@clothing.3
+入れた | put in | metí | j'ai mis
+ふたつ | two | dos | deux
+ない | there is not | no hay | il n'y a pas
+- 入れる
+= only (with "not") | solo (con «no») | seulement (avec « ne pas »)
+@clothing.4
+どう | how | qué tal | comment
+すこし | a little | un poco | un peu
+= small | pequeño | petit
+@clothing.5
+付いた | attached | puesta | accrochée
+でも | but | pero | mais
+= just as it was, still | tal como estaba, todavía | tel quel, encore
+@clothing.6
+うすい | thin | fino | léger, fin
+きもの | kimono | kimono | kimono
+夜 | night | noche | nuit
+= yukata | yukata | yukata
+@clothing.7
+しまった | put away | guardé | j'ai rangé
+日 | day | día | jour
+また | again | otra vez | de nouveau
+なった | became | se puso | est devenu
+- しまう
+= cold | frío | froid
+!usage 衣替え: twice a year people in Japan change over their wardrobe, for summer and for winter. | 衣替え: dos veces al año en Japón se cambia la ropa del armario, para verano y para invierno. | 衣替え : deux fois par an, au Japon, on change le contenu de l'armoire, pour l'été et pour l'hiver.
+@clothing.8
+馬子 | a packhorse driver | un arriero | un conducteur de chevaux
+直して | straighten, fix | arreglar | arranger
+くれた | did for me | me hizo el favor | m'a fait
+一言 | a word | unas palabras | un mot
+- 直す
+= fine clothes | ropa elegante | beaux habits
+!idiom 馬子にも衣装: dress anybody well and they look grand. Teasing, so only to people you know well. | 馬子にも衣装: bien vestido, cualquiera parece importante. Es una broma, solo para gente de confianza. | 馬子にも衣装 : bien habillé, n'importe qui a l'air important. Pour taquiner, seulement entre proches.
+@clothing.9
+シャツ | shirt | camisa | chemise
+ボタン | button | botón | bouton
+えり | collar | cuello | col
+多い | often, many | a menudo, muchos | souvent, beaucoup
+一番 | the most | el más | le plus
+= top | arriba | en haut
+@clothing.10
+短し | short (old form) | corta (forma antigua) | trop court (forme ancienne)
+長し | long (old form) | larga (forma antigua) | trop long (forme ancienne)
+使おう | let's use | usar | utiliser
+何 | what | qué | quoi
+- 短い
+= cord that holds up kimono sleeves | cinta para recoger las mangas del kimono | cordon qui retient les manches du kimono
+!idiom 帯に短し たすきに長し: too short for a belt, too long for a cord. Good for nothing in particular. | 帯に短し たすきに長し: corto para cinturón y largo para cinta. En español: «Ni chicha ni limoná». | 帯に短し たすきに長し : trop court pour une ceinture, trop long pour un cordon. Ni l'un ni l'autre.
+@weather.1
+ザーザー | pouring (the sound) | a cántaros (el sonido) | à verse (le bruit)
+= rain | lluvia | pluie
+!usage ザーザー is heavy rain, しとしと soft rain. | ザーザー es lluvia fuerte y しとしと lluvia suave. | ザーザー, c'est la pluie forte, しとしと la pluie douce.
+~ ザーザー [zāzā] | pouring rain | lluvia fuerte | pluie forte
+~ しとしと [shitoshito] | soft, steady rain | lluvia suave | pluie douce
+@weather.2
+つくった | made | hice | j'ai fait
+- つくる
+= snowman | muñeco de nieve | bonhomme de neige
+!usage A Japanese snowman has two balls, not three, and is named after the round Daruma doll. | Un muñeco de nieve japonés tiene dos bolas, no tres, y se llama como el muñeco redondo daruma. | Un bonhomme de neige japonais a deux boules, pas trois, et porte le nom de la poupée ronde Daruma.
+~ 雪 [yuki] | snow | nieve | neige
+~ だるま [daruma] | round Daruma doll | muñeco redondo daruma | poupée ronde Daruma
+@weather.3
+見えない | cannot be seen | no se ve | on ne le voit pas
+とばして | blows away, and | hace volar, y | fait voler, et
+ドア | door | puerta | porte
+- 見える
+= wind | viento | vent
+@weather.4
+すべります | it is slippery | resbala | ça glisse
+ように | like | como | comme
+- すべる
+= walk | caminad | marchez
+@weather.5
+なあれ | please become (a wish) | ¡que haga! (un deseo) | deviens ! (un souhait)
+= weather; good weather | tiempo; buen tiempo | temps ; beau temps
+!usage てるてるぼうず is a white paper doll children hang in the window to ask for sunshine. | てるてるぼうず es un muñeco de papel blanco que los niños cuelgan en la ventana para pedir sol. | てるてるぼうず est une poupée de papier blanc que les enfants pendent à la fenêtre pour avoir du soleil.
+@weather.6
+光って | flashes | brilla | un éclair
+時間 | time | tiempo | temps
+長い | long | largo | long
+かみなり | thunder | trueno | tonnerre
+- 光る
+= sound | sonido | son
+@weather.7
+ふって | fell, and | llovió, y | est tombée, et
+せんたく物 | the washing | la ropa tendida | le linge
+だけ | only | solo | seulement
+ぬれた | got wet | se mojó | a été mouillé
+- ぬれる
+= stopped | paró | s'est arrêtée
+@weather.8
+日 | day | día | jour
+明日 | tomorrow | mañana | demain
+= fine weather | tiempo despejado | beau temps
+!idiom 夕焼けは晴れ: a red evening sky means a fine day tomorrow. | 夕焼けは晴れ: cielo rojo por la tarde, mañana buen tiempo. | 夕焼けは晴れ : ciel rouge le soir, beau temps demain.
+@weather.9
+まで | until | hasta | jusqu'à
+こたつ | kotatsu, a heated table | kotatsu, mesa con calefacción | kotatsu, table chauffante
+来た | has come | ha llegado | est venu
+= cold (the weather) | el frío | le froid
+!idiom 暑さ寒さも彼岸まで: heat and cold last until the equinox. After it the weather turns mild. | 暑さ寒さも彼岸まで: el calor y el frío duran hasta el equinoccio. Después el tiempo se suaviza. | 暑さ寒さも彼岸まで : la chaleur et le froid durent jusqu'à l'équinoxe. Ensuite, le temps s'adoucit.
+@weather.10
+猫 | cat | gato | chat
+= window | ventana | fenêtre
+!usage A haiku. 梅雨, the rainy season of June and July, names the time of year. | Un haiku. 梅雨, la época de lluvias de junio y julio, dice la estación. | Un haïku. 梅雨, la saison des pluies de juin et juillet, donne la saison.
+@weather.11
+日本語 | Japanese | japonés | le japonais
+多い | many | muchas | nombreux
+降る | falls | cae | tombe
+雨 | rain | lluvia | pluie
+- 静か
+静かに | quietly | en silencio | doucement
+= soft spring rain | lluvia suave de primavera | douce pluie de printemps
+!usage 春雨 is 春 (spring) and 雨 (rain), read harusame. It is also the name of thin glass noodles. | 春雨 es 春 (primavera) y 雨 (lluvia), se lee harusame. También se llaman así unos fideos finos y transparentes. | 春雨, c'est 春 (printemps) et 雨 (pluie), lu harusame. C'est aussi le nom de fines nouilles transparentes.
+~ 春雨 [harusame] | spring rain; glass noodles | lluvia de primavera; fideos transparentes | pluie de printemps ; nouilles transparentes
+@actions.1
+よんでいます | are reading | están leyendo | on lit
+- よむ
+= quiet | silencio | silence
+@actions.2
+ねる | sleep | dormir | dormir
+= again | otra vez | encore
+@actions.3
+もう いいかい | ready? | ¿ya? | c'est bon ?
+- もう
+- かくれる
+= not yet (sung) | todavía no (cantado) | pas encore (chanté)
+!usage Hide and seek in Japan: one calls もういいかい, and the others sing まあだだよ, or もういいよ when they are ready. | El escondite en Japón: uno grita もういいかい y los demás cantan まあだだよ, o もういいよ cuando están listos. | Cache-cache au Japon : l'un crie もういいかい, les autres chantent まあだだよ, ou もういいよ quand ils sont prêts.
+~ まあだだよ [māda da yo] | not yet! | ¡todavía no! | pas encore !
+~ もういいよ [mō ii yo] | ready! | ¡ya! | c'est bon !
+@actions.4
+とじて | shut, and | cerrados, y | fermés, et
+大きな | big | grande | grand
+あけて | open | abierta | ouverte
+- とじる
+= yawn | bostezo | bâillement
+@actions.5
+リスト | list | lista | liste
+一 | one | uno | un
+= delete, cross out | borrar, tachar | effacer, rayer
+@actions.6
+上にも | even on top of | incluso encima de | même sur
+三日目 | the third day | el tercer día | le troisième jour
+だけど | but | aunque | mais
+= stone | piedra | pierre
+!idiom 石の上にも三年: sit on a cold stone for three years and it gets warm. Keep at it. | 石の上にも三年: siéntate tres años en una piedra fría y se calentará. Ten paciencia. | 石の上にも三年 : assieds-toi trois ans sur une pierre froide, elle se réchauffera. Persévère.
+@actions.7
+しているの | are you doing | estás haciendo | tu fais
+= talking | hablando | en train de parler
+@actions.8
+=b five minutes | cinco minutos | cinq minutes
+易し | easy (old form) | fácil (forma antigua) | facile (forme ancienne)
+より | than | que | que
+やってみたら | when I tried it | cuando lo probé | quand j'ai essayé
+終わった | it was finished | se acabó | c'était fini
+- 易しい
+- 終わる
+= give birth; here, do it | dar a luz; aquí, hacerlo | accoucher ; ici, le faire
+!idiom 案ずるより産むが易し: giving birth is easier than worrying about it. Just do it. | 案ずるより産むが易し: parir es más fácil que preocuparse. Hazlo y ya está. | 案ずるより産むが易し : accoucher est plus facile que s'inquiéter. Lance-toi.
+@actions.9
+開いた | opened | abrí | avoir ouvert
+もう | already | ya | déjà
+部屋 | room | habitación | chambre
+朝 | morning | mañana | matin
+= as it was | tal como estaba | tel quel
+@actions.10
+あれば | if there is | si hay | s'il y a
+なし | none | sin | pas de
+二つずつ | two of each | dos de cada | deux de chaque
+おにぎり | rice ball | bola de arroz | boulette de riz
+= preparation | preparación | préparation
+!idiom 備えあれば憂いなし: if you are prepared, you have nothing to fear. | 備えあれば憂いなし: quien está preparado no tiene de qué preocuparse. En español: «Hombre prevenido vale por dos». | 備えあれば憂いなし : si on est prêt, rien à craindre. En français : « Mieux vaut prévenir que guérir ».
+@gardening.1
+= water | agua | eau
+!usage やる is "to do", and also "to give" to plants and animals. | やる es «hacer» y también «dar» a plantas y animales. | やる veut dire « faire », et aussi « donner » aux plantes et aux animaux.
+@gardening.2
+まいた | sowed | sembré | j'ai semé
+いつか | five days | cinco días | cinq jours
+でた | came out | salió | est sortie
+- まく
+= seeds | semillas | graines
+!usage いつか is "five days" (五日) here. いつか also means "some day". | いつか es aquí «cinco días» (五日). いつか también quiere decir «algún día». | いつか veut dire ici « cinq jours » (五日). いつか veut dire aussi « un jour ».
+~ 五日 [itsuka] | five days | cinco días | cinq jours
+~ いつか [itsuka] | some day | algún día | un jour
+@gardening.3
+中 | inside | dentro | dans
+太る | gets fat | engorda | grossit
+オレンジ色 | orange | naranja | orange (la couleur)
+好き | like | les gusta | aiment
+= carrot | zanahoria | carotte
+@gardening.4
+さん | (Mr, Mrs: polite) | (señor, señora: cortés) | (M., Mme : poli)
+この | these | estas | ces
+= sour | ácidas | acides
+!usage さん after a name is polite. Here even the sparrows get it. | さん detrás de un nombre es cortés. Aquí hasta los gorriones lo reciben. | さん après un nom est poli. Ici, même les moineaux y ont droit.
+@gardening.5 no
+ありますか | do you have | ¿tiene? | avez-vous
+なし | there are none | no hay | il n'y en a pas
+- ある
+- くだもの屋
+= Japanese pear | pera japonesa | poire japonaise
+!pun 梨 (nashi) is a pear, and なし (nashi) means "there are none". | 梨 (nashi) es una pera, y なし (nashi) quiere decir «no hay». | 梨 (nashi), c'est une poire, et なし (nashi) veut dire « il n'y en a pas ».
+~ 梨 [nashi] | pear | pera | poire
+~ なし [nashi] | none | no hay | il n'y en a pas
+@gardening.6
+三年 | three years | tres años | trois ans
+八年 | eight years | ocho años | huit ans
+うち | our house | nuestra casa | chez nous
+まだ | still | todavía | encore
+考え中 | thinking it over | pensándoselo | en train de réfléchir
+- 考える
+= peach | melocotón | pêche
+!idiom 桃栗三年柿八年: peach and chestnut trees take three years to fruit, persimmons eight. Good things need time. | 桃栗三年柿八年: el melocotonero y el castaño tardan tres años en dar fruto, el caqui ocho. Lo bueno pide tiempo. | 桃栗三年柿八年 : le pêcher et le châtaignier donnent après trois ans, le kaki après huit. Les bonnes choses prennent du temps.
+@gardening.7
+たがやす | dig, plough | cavar | bêcher
+まく | sow | sembrar | semer
+やる | give | dar | donner
+もっと | more | más | encore
+= seeds | semillas | graines
+@gardening.8
+食べて くれる | eats for us | se come, y nos ayuda | mange, et nous aide
+せなか | back | espalda | dos
+黒い | black | negros | noirs
+= ladybird | mariquita | coccinelle
+@gardening.9
+たくさん | a lot | muchos | beaucoup
+とれました | were picked | hemos cogido | on a cueilli
+ドア | door | puerta | porte
+十本 | ten (long things) | diez (cosas largas) | dix (choses longues)
+明日 | tomorrow | mañana | demain
+= leave, put | dejar, poner | laisser, poser
+@gardening.10
+小さな | small | pequeños | petites
+= soil | tierra | terre
+!usage A haiku. 草むしり, weeding, stands for summer. | Un haiku. 草むしり, arrancar hierbas, indica el verano. | Un haïku. 草むしり, arracher les herbes, indique l'été.
+@crochet_knitting.1
+三つ | three | tres | trois
+= wool, yarn | lana | laine
+@crochet_knitting.2
+とても | very | muy | très
+いぬ | dog | perro | chien
+まける | can wind it round | puede enrollársela | peut l'enrouler
+= long | larga | longue
+@crochet_knitting.3
+二本 | two (long things) | dos (cosas largas) | deux (choses longues)
+カチカチ | click-click | clic, clic | clic clic
+なる | becomes | se vuelve | devient
+= knitting | tejer | tricot
+@crochet_knitting.4
+何 | what | qué | quelle
+です | is, would be (polite) | es, sería (cortés) | c'est, ce serait (poli)
+= colour | color | couleur
+@crochet_knitting.5
+二十 | twenty | veinte | vingt
+向き | direction | dirección | sens
+細編み | double crochet (British) | punto bajo | maille serrée
+= change, turn | cambia, gira | change, tourne
+!usage 細編み is "double crochet" in Britain and "single crochet" in America. | En inglés, 細編み tiene un nombre en Gran Bretaña y otro en América. En español es siempre punto bajo. | 細編み se dit « maille serrée ». En anglais, le nom change entre la Grande-Bretagne et l'Amérique.
+@crochet_knitting.6
+五分 | five minutes | cinco minutos | cinq minutes
+目を はなしたら | when I looked away | cuando dejé de mirar | quand j'ai détourné les yeux
+一周していた | had gone all round | había dado la vuelta | avait fait le tour
+言った | said | dijo | a dit
+= meow | miau | miaou
+@crochet_knitting.7
+気づいた | noticed | me di cuenta | j'ai remarqué
+五段目 | the fifth row | la quinta vuelta | le cinquième rang
+見なかった | did not see | no vi | je n'ai pas vu
+ことに する | decide, pretend | hago como que | je fais comme si
+- 気づく
+- 見る
+= mistake | error | erreur
+@crochet_knitting.8
+二本 | two (long things) | dos (cosas largas) | deux (choses longues)
+一本 | one (long thing) | una (cosa larga) | un (chose longue)
+= crochet hook | ganchillo | crochet
+@crochet_knitting.9
+考えながら | while thinking | pensando | en pensant
+ずつ | one at a time | de uno en uno | un à un
+水 | water, cold water | agua, agua fría | eau, eau froide
+とき | when | cuando | quand
+- 考える
+= I knitted | lo he tejido | je l'ai tricoté
+@crochet_knitting.10
+あたたかい | warm | caliente, da calor | chaude
+から | because | porque | parce que
+= air | aire | air
+@crochet_knitting.11
+部屋 | room | habitación | pièce
+一段 | one row | una vuelta | un rang
+やわらかく | softer | más suave | plus doux
+だけ | only | solo | seulement
+- やわらかい
+= needles | agujas | aiguilles
+@crochet_knitting.12
+ある | there are | hay | il y a
+一つ | one | una | une
+= spare | de repuesto | de rechange
+@cooking.1
+= ready | listo | c'est prêt
+@cooking.2
+チョコ | chocolate | chocolate | chocolat
+= sugar | azúcar | sucre
+@cooking.3
+四本 | four (long things) | cuatro (cosas largas) | quatre (choses longues)
+かまない | does not bite | no muerde | ne mord pas
+パスタ | pasta | pasta | pâtes
+すき | likes | le gusta | aime
+- かむ
+@cooking.4
+って | "...", they say | «...», dicen | « ... », dit-on
+!joke 少々 is what two fingers hold. But whose fingers? Recipes never say. | 少々 es lo que cogen dos dedos. ¿Pero los dedos de quién? Las recetas nunca lo dicen. | 少々, c'est ce que tiennent deux doigts. Mais les doigts de qui ? Les recettes ne le disent jamais.
+~ 少々 [shōshō] | a little | un poco | un peu
+@cooking.5
+つかった | used | usado | utilisées
+こと | (a rule: do it) | (una norma: hay que hacerlo) | (une règle : à faire)
+- つかう
+= wash | lavar | laver
+@cooking.6
+泣いても | even if you cry | aunque llores | même si tu pleures
+まで | until | hasta | jusqu'à
+手 | hand | mano | main
+止めない | don't stop | no pares | n'arrête pas
+- 泣く
+= onion | cebolla | oignon
+@cooking.7
+ミキサー | blender | batidora | mixeur
+バナナ | banana | plátano | banane
+なった | became | se volvió | est devenu
+= forgot | olvidé | j'ai oublié
+@cooking.8
+みそ | miso | miso | miso
+= sugar | azúcar | sucre
+!usage さしすせそ is a row of the Japanese alphabet. Its five sounds name the five seasonings, in the order you add them. せ is せうゆ, the old spelling of しょうゆ. | さしすせそ es una fila del silabario japonés. Sus cinco sonidos nombran los cinco condimentos, en el orden en que se echan. せ es せうゆ, la forma antigua de しょうゆ. | さしすせそ est une ligne du syllabaire japonais. Ses cinq sons nomment les cinq assaisonnements, dans l'ordre où on les met. せ vient de せうゆ, l'ancienne forme de しょうゆ.
+~ せうゆ [shōyu] | soy sauce, old spelling | salsa de soja, forma antigua | sauce soja, forme ancienne
+@cooking.9
+わさび | wasabi | wasabi | wasabi
+からさ | heat, spiciness | lo picante | le piquant
+ぬける | goes through | sale por | monte par
+= nose | nariz | nez
+@cooking.10
+ところ | part, place | parte | partie
+おいしい | tasty | rico | bon
+父 | Dad | papá | papa
+言った | said | dijo | a dit
+= burnt | quemada | brûlée
+@cooking.11
+切れ味 | sharpness | el filo | le tranchant
+つかない | does not tell (lies) | no dice (mentiras) | ne dit pas (de mensonges)
+= kitchen knife | cuchillo de cocina | couteau de cuisine
+@music.1
+4じ | four o'clock | las cuatro | quatre heures
+もっていく | take along | llevar | emporter
+= lesson | clase | leçon
+@music.2
+= fa | fa | fa
+@music.3
+ドンドン | boom, boom | pum, pum | boum, boum
+いるよ | it is there | está ahí | il y est
+= drum | tambor | tambour
+@music.4
+だけど | but | pero | mais
+= loud, big | fuerte, grande | forte, grande
+!usage 大きい is big, and for a voice it means loud. | 大きい es «grande», y para una voz, «fuerte». | 大きい veut dire grand, et pour une voix, fort.
+@music.5
+です | is (polite) | es (cortés) | c'est (poli)
+= seat | asiento | place
+!usage 二階 is the floor above the ground floor. Japan counts the ground floor as 一階. | 二階 es el piso de encima de la planta baja. En Japón la planta baja es 一階, el primero. | 二階 est l'étage au-dessus du rez-de-chaussée. Au Japon, le rez-de-chaussée est 一階, le premier.
+~ 一階 [ikkai] | ground floor | planta baja | rez-de-chaussée
+~ 二階 [nikai] | first floor | primer piso | premier étage
+@music.6
+引っこして | moved house | se mudó | a déménagé
+から | since | desde que | depuis que
+人 | person | persona | personne
+- 引っこす
+= next door | de al lado | d'à côté
+@music.7
+たたいて | strikes, and | golpea, y | frappe, et
+中 | inside | dentro | à l'intérieur
+小さな | small | pequeños | petits
+- たたく
+= hammer | martillo | marteau
+@music.8
+ショー | show | espectáculo | spectacle
+= chanson, a French song | chanson, canción francesa | chanson française
+!usage Say it three times. Usually it goes 新春シャンソン歌手, "New Year chanson singer". | Dilo tres veces. Lo habitual es 新春シャンソン歌手, «cantante de chanson de Año Nuevo». | Dis-le trois fois. On dit souvent 新春シャンソン歌手, « chanteur de chansons du Nouvel An ».
+@music.9
+耳せん | earplugs | tapones para los oídos | bouchons d'oreilles
+です | are (polite) | son (cortés) | sont (poli)
+= concert | concierto | concert
+@music.10
+ぱちぱち | crackling | chisporroteo | crépitement
+火 | fire | fuego | feu
+小さな | small | pequeño | petit
+それから | then | después | puis
+= needle | aguja | aiguille
+@music.11
+ある | there are | hay | il y a
+出さない | not making | no hacer | ne pas produire
+音楽 | music | música | musique
+= rest (in music) | silencio (en música) | silence (en musique)
+@music.12
+より | rather than | más que | plutôt que
+まず | first | primero | d'abord
+慣れよ | get used to it | acostúmbrate | habitue-toi
+弾いて ごらん | try playing it | prueba a tocarlo | essaie de le jouer
+- 慣れる
+- 弾く
+= to be taught, to learn | aprender de otro | apprendre, être enseigné
+!idiom 習うより慣れよ: do not study it, get used to it. Practice teaches best. | 習うより慣れよ: más que estudiarlo, acostúmbrate. En español: «La práctica hace al maestro». | 習うより慣れよ : plutôt que d'étudier, habitue-toi. En français : « C'est en forgeant qu'on devient forgeron ».
+@sports.1
+10じ | ten o'clock | las diez | dix heures
+ぼく | me (said by a boy) | yo (dicho por un chico) | moi (dit par un garçon)
+= football | fútbol | football
+@sports.2
+- はしる
+= don't run | no corran | ne courez pas
+@sports.3
+二つ | two | dos | deux
+一つ | one | uno | une
+足 | feet | los pies | les pieds
+= bicycle | bicicleta | vélo
+@sports.4 no
+= skiing | esquí | ski
+!pun スキー (sukī) is skiing and 好き (suki) means "I like it". Only the long ī is different. | スキー (sukī) es el esquí y 好き (suki) quiere decir «me gusta». Solo cambia la ī larga. | スキー (sukī), c'est le ski, et 好き (suki) veut dire « j'aime ». Seul le ī long change.
+~ スキー [sukī] | skiing | esquí | ski
+~ 好き [suki] | like | gustar | aimer
+@sports.5
+走った | ran | corrimos | nous avons couru
+- 走る
+= three people | tres personas | trois personnes
+@sports.6
+まで | as far as, to | hasta | jusqu'à
+あと | still to go | faltan | encore
+= the third time | la tercera vez | la troisième fois
+@sports.7
+すもう | sumo | sumo | sumo
+出る | go out | sale | sort
+足の うら | the sole of the foot | la planta del pie | la plante du pied
+以外 | other than | que no sea | autre que
+つく | touches | toca | touche
+- 足のうら
+土に | the ground | el suelo | le sol
+- 土
+= defeat | derrota | défaite
+@sports.8
+ため | because of | a causa de | à cause de
+今日 | today | hoy | aujourd'hui
+次 | next | la próxima vez | la prochaine fois
+会いましょう | let's meet | nos vemos | retrouvons-nous
+= cancelled | se cancela | annulé
+@sports.9
+勝って | win, and | gana, y | gagner, et
+おごらず | don't boast | sin presumir | sans se vanter
+くさらず | don't sulk | sin desanimarse | sans se décourager
+まず | first | primero | d'abord
+- 勝つ
+= lose, and | pierde, y | perdre, et
+!idiom 勝っておごらず、負けてくさらず: be a good winner and a good loser. | 勝っておごらず、負けてくさらず: hay que saber ganar y saber perder. | 勝っておごらず、負けてくさらず : il faut savoir gagner et savoir perdre.
+@sports.10
+入って | joined | me apunté | je me suis inscrit
+一番 | the most | lo que más | le plus
+なった | became | se ha vuelto | est devenu
+= light (not heavy) | ligera | léger
+@sports.11
+なり | is (old form) | es (forma antigua) | est (forme ancienne)
+今日 | today | hoy | aujourd'hui
+くつ | shoes | zapatos | chaussures
+から | from, starting with | desde, empezando por | à partir de
+= keeping at it | la constancia | la persévérance
+!idiom 継続は力なり: going on with something makes you strong. | 継続は力なり: la constancia te hace fuerte. | 継続は力なり : continuer rend fort.
+@astronomy.1
+ひかっている | are shining | brillan | brillent
+- ひかる
+= twinkling | centelleando | en scintillant
+!usage キラキラ is the look of something that sparkles: stars, jewels, eyes. | キラキラ es el brillo de lo que centellea: estrellas, joyas, ojos. | キラキラ, c'est l'éclat de ce qui scintille : étoiles, bijoux, yeux.
+@astronomy.2
+しろ | white | blanco | blanc
+よる | night | noche | nuit
+= black | negro | noir
+@astronomy.3
+出て | comes out, and | sale, y | sort, et
+かくれる | hides | se esconde | se cache
+見る | look | mirar | regarder
+= sun | sol | soleil
+@astronomy.4
+から | from | desde | à partir de
+= third | tercero | troisième
+@astronomy.5
+いい | good | buena | bon
+ない | there is none | no hay | il n'y en a pas
+= air | aire | air
+!joke In English the joke is: "The food is great, but there's no atmosphere." Japanese says the same with "air". | El chiste viene del inglés, donde «atmósfera» es también el ambiente de un restaurante. | La blague vient de l'anglais : l'« atmosphère », c'est aussi l'ambiance d'un restaurant.
+@astronomy.6
+光#2 < 光
+自分 | itself | sí misma | elle-même
+光らない | does not shine | no brilla | ne brille pas
+はね返している | reflects | refleja | renvoie
+- はね返す
+= sun | sol | soleil
+@astronomy.7
+ほとんど | almost all | casi todo | presque tout
+つぶ | grains, bits | granos, trozos | grains
+遠い | far | lejano | lointain
+かざり | ornament | adorno | ornement
+= ice | hielo | glace
+@astronomy.8
+二時 | two o'clock | las dos | deux heures
+お茶 | tea | té | thé
+三つ | three | tres | trois
+= wish | deseo | vœu
+!usage Wish three times before the shooting star is gone, they say in Japan. | En Japón se dice que hay que pedir el deseo tres veces antes de que la estrella fugaz desaparezca. | Au Japon, on dit qu'il faut répéter son vœu trois fois avant que l'étoile filante disparaisse.
+@astronomy.9
+いつも | always | siempre | toujours
+見える | can be seen | se ve | on la voit
+道しるべ | signpost | guía del camino | repère
+ほぼ | almost | casi | presque
+= the North Star | la Estrella Polar | l'étoile Polaire
+@astronomy.10
+オリオン | Orion | Orión | Orion
+ひとり分 | of one person | de una sola persona | d'une seule personne
+- ひとり
+- 音
+= footsteps | pasos | bruits de pas
+!usage A haiku. オリオン, the constellation Orion, stands for winter. | Un haiku. オリオン, la constelación de Orión, indica el invierno. | Un haïku. オリオン, la constellation d'Orion, indique l'hiver.
+@world.1
+= flying a kite | volar cometas | faire voler un cerf-volant
+@world.2
+を ください | please (give me) | por favor (deme) | s'il vous plaît (donnez-moi)
+- ください
+@world.3
+すき | likes | le gusta | il aime
+ささ | bamboo grass | bambú enano | petit bambou
+= panda | panda | panda
+@world.4
+しますか | shall I make it | ¿lo hago? | j'en fais ?
+食べきれない | cannot eat it all | no puedo con todo | je ne peux pas tout manger
+- 食べる
+= cut | corto | je coupe
+!joke It is the same pizza, in six pieces or in eight. | Es la misma pizza, en seis trozos o en ocho. | C'est la même pizza, en six parts ou en huit.
+@world.5
+書いた | wrote | escribí | j'ai écrit
+五十年後 | fifty years from now | dentro de cincuenta años | dans cinquante ans
+だれか | somebody | alguien | quelqu'un
+ために | for | para | pour
+- 書く
+= name | nombre | nom
+@world.6
+もとは | at first, by origin | en su origen | à l'origine
+= cacao | cacao | cacao
+@world.7
+あげる | raise | levantas | on lève
+止まって | stops | se para | s'arrête
+くれる | for you | para ti | pour toi
+- 止まる
+@world.8
+タクシー | taxi | taxi | taxi
+ピザ | pizza | pizza | pizza
+= world | mundo | monde
+@world.9
+人 | person | persona | personne
+今日 | today | hoy | aujourd'hui
+見た | saw | he visto | j'ai vu
+私だった | it was me | era yo | c'était moi
+= skin, peel | piel, cáscara | peau
+@world.10
+暗く | dark | oscuro | sombre
+なる | becomes | se vuelve | devient
+知らない | whom I don't know | que no conozco | que je ne connais pas
+人たち | people | gente | des gens
+ところ | place, moment | momento, lugar | endroit, moment
+- 暗い
+- 知る
+= same | mismo | même
+@world.11
+通じなくても | even if it is not understood | aunque no se entienda | même si on ne se comprend pas
+= smile | sonrisa | sourire
+@chemistry.1
+= water | agua | eau
+@chemistry.2
+= put on | póntelos | mets
+@chemistry.3
+なめては だめ | you must not lick it | no se puede chupar | il ne faut pas lécher
+= salt | sal | sel
+!untrue Nobody keeps food in a laboratory: a white powder there is never sugar. That is why you must not taste it. | En un laboratorio no hay comida: un polvo blanco nunca es azúcar. Por eso no se prueba. | Dans un laboratoire, il n'y a rien à manger : une poudre blanche n'est jamais du sucre. C'est pourquoi on ne goûte pas.
+@chemistry.4
+でた | came out | ha salido | est sortie
+わあ | wow | ¡hala! | waouh
+- でる
+= bubbles, foam | burbujas, espuma | bulles, mousse
+@chemistry.5
+あつく すると | when you heat it | si la calientas | si on la chauffe
+もとに | to what it was | a como era | comme avant
+= ice | hielo | glace
+@chemistry.6
+色水 | coloured water | agua de color | eau colorée
+しる | juice | zumo | jus
+それと | and also | y además | et aussi
+= floor cloth | trapo | serpillière
+@chemistry.7
+空 | sky | cielo | ciel
+のぼる | rises | sube | monte
+中 | inside | dentro | à l'intérieur
+より | than | que | que
+= helium | helio | hélium
+@chemistry.8
+青く | blue | azul | bleu
+なると 言った | said it would become | dijo que se pondría | a dit que ça deviendrait
+出た | came out | salió | est sortie
+先生 | teacher, sir | profe | monsieur, madame
+まゆげ | eyebrows | cejas | sourcils
+- 青い
+= where | dónde | où
+@chemistry.9
+=b yellow | amarillo | jaune
+光って | shines, and | brilla, y | brille, et
+さびない | does not rust | no se oxida | ne rouille pas
+黄色く | yellow | amarillo | jaune
+- 光る
+- さびる
+= gold | oro | or
+@chemistry.10
+と | and; when | y; cuando | et ; quand
+= rusts | se oxida | rouille
+@chemistry.11
+出して | gives off, and | suelta, y | dégage, et
+パン | bread | pan | pain
+- 出す
+= gas | gas | gaz
+@chemistry.12
+しる | juice | zumo | jus
+レモン | lemon | limón | citron
+たらす | drip | echas unas gotas | on verse goutte à goutte
+= pink | rosa | rose
+@chemistry.13
+すいへーりーべー | H, He, Li, Be: the first elements | H, He, Li, Be: los primeros elementos | H, He, Li, Be : les premiers éléments
+ぼくの | my | mi | mon
+= memorise | memorizar | apprendre par cœur
+!usage Every pupil in Japan learns the elements with this line: すい 水素 H, へー He, りー Li, べー Be, ぼく B and C, の N and O, ふ F, ね Ne. It sounds like "my ship". | En Japón todos aprenden los elementos con esta frase: すい 水素 H, へー He, りー Li, べー Be, ぼく B y C, の N y O, ふ F, ね Ne. Suena a «mi barco». | Au Japon, tous les élèves apprennent les éléments avec cette phrase : すい 水素 H, へー He, りー Li, べー Be, ぼく B et C, の N et O, ふ F, ね Ne. Ça ressemble à « mon bateau ».
+~ 水素 [suiso] | hydrogen | hidrógeno | hydrogène
+~ ぼくの ふね [boku no fune] | my ship | mi barco | mon bateau
+@chemistry.14
+なくした | lost | he perdido | j'ai perdu
+一つ | one | uno | un
+うん | yes (to friends) | sí (entre amigos) | oui (entre amis)
+プラス | plus, positive | más, positivo | plus, positif
+- なくす
+= really? | ¿de verdad? | vraiment ?
+!joke An atom that has lost an electron has a positive charge. プラスに考える is also "to think positive". | Un átomo que pierde un electrón queda con carga positiva. プラスに考える es también «pensar en positivo». | Un atome qui perd un électron devient positif. プラスに考える veut dire aussi « voir les choses du bon côté ».
+~ プラス [purasu] | plus, positive | más, positivo | plus, positif
+@chemistry.15
+水 | water | agua | eau
+皿 | plate, dish | plato | assiette
+おく | put, leave | pones, dejas | on pose, on laisse
+白い | white | blanca | blanc
+= salt | sal | sel
+@chemistry.16
+黒鉛 | graphite | grafito | graphite
+できている | is made | está hecho | est fait
+= diamond | diamante | diamant
+@chemistry.17
+まざらない | don't mix | no se mezclan | ne se mélangent pas
+黄身 | yolk | la yema | le jaune d'œuf
+仲を 取りもって | makes them friends | hace de intermediario | les rapproche
+マヨネーズ | mayonnaise | mayonesa | mayonnaise
+- まざる
+= egg | huevo | œuf
+@chemistry.18
+調べる | to check | comprobar | vérifier
+あおいで | fan it towards you | abanica hacia ti | ramène l'odeur vers toi
+少し | a little | un poco | un peu
+- あおぐ
+= hand | mano | main
+@chemistry.19
+お送りします | I am sending (polite) | le envío (cortés) | je vous envoie (poli)
+お聞かせ ください | please tell me | dígame, por favor | dites-moi, s'il vous plaît
+うえ | after | después de | après
+= experiment | experimento | expérience
+@chemistry.20
+ように | like | como | comme
+流れて | flows, and | fluye, y | coule, et
+光る | shines | brilla | brille
+それで | that is why | por eso | c'est pourquoi
+- 流れる
+= mercury | mercurio | mercure
+!usage 水銀 is written with 水, water, and 銀, silver. | 水銀 se escribe con 水, agua, y 銀, plata. | 水銀 s'écrit avec 水, l'eau, et 銀, l'argent.
+~ 水 [sui, mizu] | water | agua | eau
+~ 銀 [gin] | silver | plata | argent
+@chemistry.21
+ビーカー | beaker | vaso de precipitados | bécher
+底 | bottom | fondo | fond
+より | than | que | que
+ゆっくり | slowly | despacio | lentement
+= snow | nieve | neige
+@physics.1
+はれた | sunny | soleado | ensoleillé
+日 | day | día | jour
+ついてくる | follows me | me sigue | me suit
+ぼく | I, me (said by a boy) | yo (dicho por un chico) | moi, je (dit par un garçon)
+- はれる
+= shadow | sombra | ombre
+@physics.2
+= run away | huyen | s'enfuient
+@physics.3
+て | hand | la mano | la main
+しゃべらない | does not talk | no habla | ne parle pas
+でも | but | pero | mais
+- しゃべる
+= mirror | espejo | miroir
+@physics.4
+おちた | fell | se ha caído | est tombé
+やっぱり | of course, as expected | claro, como siempre | évidemment
+ほう | side | lado | côté
+- おちる
+= below, down | abajo | en dessous
+@physics.5
+どちら | which | cuál | lequel
+- 鉄
+- 綿
+鉄一キロ | a kilo of iron | un kilo de hierro | un kilo de fer
+綿一キロ | a kilo of cotton | un kilo de algodón | un kilo de coton
+= the same | igual | pareil
+@physics.6
+ない | there is none | no hay | il n'y en a pas
+だから | so | por eso | donc
+伝わらない | does not travel | no se transmite | ne se transmet pas
+- 伝わる
+= sound | sonido | son
+@physics.7
+水 | water | agua | eau
+短く | short | corto | courtes
+見える | look, seem | parecen | paraissent
+から | because | porque | parce que
+- 短い
+= light | luz | lumière
+@physics.8
+かな | I wonder | ¿será que...? | je me demande
+= battery | pila | pile
+@physics.9
+吹く | spray | pulverizas | on vaporise
+小さな | small | pequeño | petit
+見える | can be seen | se ve | on voit
+にして | having it (behind you) | tenerlo (detrás) | en l'ayant (derrière soi)
+= back | espalda | dos
+@physics.10
+長い | long | largo | long
+小さな | small | pequeño | petit
+一人 | one person | una persona | une personne
+動く | moves | se mueve | bouge
+= pole, stick | palo | bâton
+@physics.11
+止まる | stops | se para | s'arrête
+体 | body | cuerpo | corps
+動き続けよう | try to go on moving | seguir moviéndose | continuer à bouger
+これ | this | esto | ceci
+- 動く
+= inertia | inercia | inertie
+@biology.1
+うごいた | moved | se ha movido | a bougé
+でてきた | came out | ha salido | est sorti
+- うごく
+= chick | pollito | poussin
+@biology.2
+= root | raíz | racine
+@biology.3
+なって | becomes, and | se vuelve, y | devient, et
+= butterfly | mariposa | papillon
+@biology.4
+ねている | asleep | durmiendo | endormi
+はたらいている | is working | trabaja | travaille
+ドキ | thump | pum | boum
+- ねる
+- はたらく
+= heart | corazón | cœur
+@biology.5
+小さな | small | pequeñas | petites
+できている | are made | están hechos | sont faits
+という | called | que se llaman | qu'on appelle
+= cell | célula | cellule
+@biology.6
+おなか | belly | barriga | ventre
+卵 | eggs | huevos | œufs
+= seahorse | caballito de mar | hippocampe
+!usage The name means "the dragon's lost child": 竜 tatsu, a dragon, and 落とし子. | El nombre quiere decir «el hijo perdido del dragón»: 竜 tatsu, dragón, y 落とし子. | Le nom veut dire « l'enfant perdu du dragon » : 竜 tatsu, un dragon, et 落とし子.
+~ 竜 [tatsu] | dragon | dragón | dragon
+@biology.7
+水 | water | agua | eau
+作る | make | fabrican | fabriquent
+= light | luz | lumière
+@biology.8 no
+さいきん | lately | últimamente | ces temps-ci
+どう | how is it going | qué tal | comment ça va
+ふえている | are multiplying | se multiplican | se multiplient
+- ふえる
+= bacteria | bacterias | bactéries
+!pun 最近 (saikin) is "lately" and 細菌 (saikin) is "bacteria". | 最近 (saikin) es «últimamente» y 細菌 (saikin), «bacterias». | 最近 (saikin) veut dire « ces temps-ci » et 細菌 (saikin) « bactéries ».
+~ 最近 [saikin] | lately | últimamente | ces temps-ci
+~ 細菌 [saikin] | bacteria | bacterias | bactéries
+@biology.9
+お乳 | milk (of a mother) | leche (materna) | lait (maternel)
+私たち | we, our | nosotros, nuestro | nous, notre
+仲間 | one of the group, relatives | del grupo, parientes | du même groupe, parents
+では ない | are not | no son | ne sont pas
+= baby | cría, bebé | bébé, petit
+@biology.10
+でも | neither, nor | ni | ni
+なく | not being | sin ser | n'étant pas
+仲間 | relatives, the same group | parientes, del mismo grupo | parents, du même groupe
+= plant | planta | plante
+@biology.11
+カゲロウ | mayfly | efímera | éphémère
+数日 | a few days | unos días | quelques jours
+口 | mouth | boca | bouche
+ほとんど | almost (never) | casi (no) | presque (pas)
+使わない | do not use | no usan | n'utilisent pas
+- 使う
+= life | vida | vie
+@countries.1
+パリ | Paris | París | Paris
+= Tokyo | Tokio | Tokyo
+@countries.2
+日本 | Japan | Japón | Japon
+ところ | place, ground | fondo | fond
+= red | rojo | rouge
+@countries.3
+= hello | hola, buenas tardes | bonjour
+!usage The last sound is written は but said wa: 今日は, "as for today". | El último sonido se escribe は, pero se dice wa: 今日は, «en cuanto a hoy». | Le dernier son s'écrit は mais se dit wa : 今日は, « quant à aujourd'hui ».
+@countries.4
+ピラミッド | pyramids | pirámides | pyramides
+ナイル | the Nile | el Nilo | le Nil
+ある | there is | hay | il y a
+= Egypt | Egipto | Égypte
+@countries.5
+ちず | map | mapa | carte
+見る | look | miras | on regarde
+ピザ | pizza | pizza | pizza
+= Italy | Italia | Italie
+@countries.6
+ある | there are | hay | il y a
+= kangaroo | canguro | kangourou
+@countries.7
+グラシアス | gracias (Spanish) | gracias (español) | gracias (espagnol)
+メルシー | merci (French) | merci (francés) | merci (français)
+= thank you (English) | thank you (inglés) | thank you (anglais)
+!usage サンキュー is also written 39: 3 is san and 9 is kyū. | サンキュー se escribe también 39: 3 es san y 9 es kyū. | サンキュー s'écrit aussi 39 : 3 se dit san et 9 se dit kyū.
+~ サンキュー [sankyū] | thank you | gracias | merci
+@countries.8
+三枚 | three (flat things) | tres (cosas planas) | trois (choses plates)
+消えた | vanished | han desaparecido | ont disparu
+お母さん | mother | madre | mère
+- 消える
+= curry | curri | curry
+@countries.9
+ある | that has | que tiene | qui a
+北 | north | norte | nord
+= Iceland | Islandia | Islande
+@countries.10
+フランス語 | French | francés | français
+イタリア語 | Italian | italiano | italien
+ロマンシュ語 | Romansh | romanche | romanche
+国 | country | país | pays
+= four | cuatro | quatre
+@countries.11
+はた | flag | bandera | drapeau
+カナダ | Canada | Canadá | Canada
+一枚 | one (flat thing) | una (cosa plana) | une (chose plate)
+= leaf | hoja | feuille
+@countries.12
+モロッコ | Morocco | Marruecos | Maroc
+とても | very | muy | très
+うん | yes (to friends) | sí (entre amigos) | oui (entre amis)
+= mint | menta | menthe
+@countries.13
+来て ください | please come | vengan, por favor | venez, s'il vous plaît
+すかせて | (come) hungry | (vengan) con hambre | (venez) le ventre vide
+三十か国 | thirty countries | treinta países | trente pays
+- 来る
+= stomach | barriga | ventre
+!usage おなかをすかせて: "with an empty stomach", hungry. | おなかをすかせて: «con la barriga vacía», con hambre. | おなかをすかせて : « le ventre vide », avec faim.
+@countries.14 no
+まで | as far as | hasta | jusqu'à
+ない | there is none | no hay | il n'y en a pas
+= Switzerland | Suiza | Suisse
+!pun スイス (suisu) is Switzerland. すいすい (suisui) is how a fish swims: smoothly, with no effort. | スイス (suisu) es Suiza. すいすい (suisui) es como nada un pez: suave y sin esfuerzo. | スイス (suisu), c'est la Suisse. すいすい (suisui), c'est nager comme un poisson : en douceur, sans effort.
+~ スイス [suisu] | Switzerland | Suiza | Suisse
+~ すいすい [suisui] | smoothly | suavemente | tout en douceur
+@countries.15
+イスタンブール | Istanbul | Estambul | Istanbul
+ヨーロッパ | Europe | Europa | Europe
+町 | city, town | ciudad | ville
+わたれば | if you cross | si cruzas | si on traverse
+となり | next | de al lado | voisin
+= Asia | Asia | Asie
+@countries.16
+インドネシア | Indonesia | Indonesia | Indonésie
+大小 | large and small | grandes y pequeñas | grandes et petites
+なる | is made up | se compone | se compose
+= island | isla | île
+@countries.17
+クリスマス | Christmas | Navidad | Noël
+サンタ | Santa | Papá Noel | le père Noël
+海 | sea | mar | mer
+泳ぎたい | wants to swim | quiere nadar | veut nager
+- 泳ぐ
+= summer | verano | été
+@countries.18
+入っては | when you enter | al entrar | quand on entre
+ここ | here | aquí | ici
+二時間 | two hours | dos horas | deux heures
+= follow, obey | sigue, obedece | suis, obéis
+!idiom 郷に入っては郷に従え: in a village, do as the village does. | 郷に入っては郷に従え. En español: «Donde fueres, haz lo que vieres». | 郷に入っては郷に従え. En français : « À Rome, fais comme les Romains ».
+@countries.19
+だけ | only | solo | seuls
+何も | nothing | nada | rien
+見せずに | without showing | sin enseñar | sans montrer
+= fish | pez | poisson
+@countries.20
+都道府県 | the 47 prefectures | las 47 prefecturas | les 47 préfectures
+日本 | Japan | Japón | Japon
+= forty-seven | cuarenta y siete | quarante-sept
+!usage The other four are 東京都, 北海道, 大阪府 and 京都府. That makes 都道府県. | Las otras cuatro son 東京都, 北海道, 大阪府 y 京都府. De ahí sale 都道府県. | Les quatre autres sont 東京都, 北海道, 大阪府 et 京都府. Cela donne 都道府県.
+@countries.21
+とても | very | muy | très
+きれい | beautiful | bonito | beau
+かざっています | have on display | tengo de adorno | je l'ai exposée
+= stamp | sello | timbre
+@business.1
+あ | oh | ah | oh
+おはやい | early (polite) | temprano (cortés) | tôt (poli)
+- はやい
+= good morning | buenos días | bonjour
+!usage おはよう comes from 早い, "early". So "you're early" and "good morning" are nearly the same words. | おはよう viene de 早い, «temprano». «Qué pronto llega» y «buenos días» son casi las mismas palabras. | おはよう vient de 早い, « tôt ». « Vous êtes matinal » et « bonjour » sont presque les mêmes mots.
+~ 早い [hayai] | early | temprano | tôt
+@business.2
+10じ | ten o'clock | las diez | dix heures
+= business card | tarjeta de visita | carte de visite
+@business.3
+さまでした | (polite: you have been) | (cortés: ha estado) | (poli : vous avez été)
+= tired; "good work" | cansado; «buen trabajo» | fatigué ; « bon travail »
+!usage Who leaves first says お先に失礼します. The others answer お疲れさまでした, "you have worked hard". | Quien se va primero dice お先に失礼します. Los demás contestan お疲れさまでした, «ha trabajado mucho». | Celui qui part en premier dit お先に失礼します. Les autres répondent お疲れさまでした, « vous avez bien travaillé ».
+~ お先に [osaki ni] | before you | antes que ustedes | avant vous
+~ お疲れさまでした [otsukaresama deshita] | well done today | buen trabajo | bon travail
+@business.4
+はい | hello, yes | sí, dígame | oui, allô
+商事 | trading company | empresa comercial | société commerciale
+= is (very polite) | es, somos (muy cortés) | c'est (très poli)
+!usage On the phone a company says でございます, and the caller と申します: politer words for です and 言います. | Al teléfono la empresa dice でございます y quien llama と申します: formas más corteses de です y 言います. | Au téléphone, la société dit でございます et l'appelant と申します : des formes plus polies de です et 言います.
+~ でございます [de gozaimasu] | is, very polite | es, muy cortés | c'est, très poli
+~ と申します [to mōshimasu] | my name is, polite | me llamo, cortés | je m'appelle, poli
+@business.5
+です | am (polite) | soy (cortés) | je suis (poli)
+= nice to meet you | encantado | enchanté
+!usage はじめまして is only for the very first meeting. It comes from 初めて, "the first time". | はじめまして se dice solo la primera vez que se ve a alguien. Viene de 初めて, «la primera vez». | はじめまして ne se dit qu'à la toute première rencontre. Cela vient de 初めて, « la première fois ».
+~ 初めて [hajimete] | the first time | la primera vez | la première fois
+@business.6
+ご用 | business, something you need | un asunto, lo que necesite | affaire, besoin
+ならして ください | please ring | toque, por favor | sonnez, s'il vous plaît
+- ならす
+= bell | timbre, campanilla | sonnette
+@business.7
+= until, by | hasta, para | jusqu'à, pour
+!usage Here 五時まで is the deadline. Careful writers say 五時までに, "by five". | Aquí 五時まで es el plazo. Más exacto es 五時までに, «antes de las cinco». | Ici, 五時まで est le délai. Plus exactement, on dit 五時までに, « avant cinq heures ».
+@business.8
+今 | now | ahora | maintenant
+いい | fine | bien | bien
+= a little | un poco | un peu
+@business.9
+三時 | three o'clock | las tres | trois heures
+でしょうか | would it be (very polite) | ¿sería? (muy cortés) | serait-ce (très poli)
+= all right, suitable | bien, conveniente | bien, convenable
+@business.10
+いたします | I do (humble) | hago (humilde) | je fais (humble)
+= attached | adjunto | joint
+@business.11
+申しわけ ございません | I am very sorry | lo siento mucho | je suis désolé
+外して | is away from | no está en | a quitté
+おります | is (humble) | está (humilde) | est (humble)
+- 申しわけございません
+- 外す
+= seat, desk | asiento, mesa | place, bureau
+!usage To people outside, you name your own colleague without さん, even the boss. | A la gente de fuera se nombra al propio compañero sin さん, aunque sea el jefe. | Aux gens de l'extérieur, on nomme son collègue sans さん, même le patron.
+@business.12
+ところ | at a time when | en un momento en que | à un moment où
+いただき | received, and | recibimos, y | nous avons reçu, et
+= thank you | gracias | merci
+!usage お忙しいところ: "although you are busy". It is in almost every business mail. | お忙しいところ: «aunque esté ocupado». Sale en casi todos los correos de trabajo. | お忙しいところ : « alors que vous êtes occupé ». C'est dans presque tous les courriels de travail.
+@business.13
+きっぷ | ticket | billete | billet
+三十枚 | thirty (flat things) | treinta (cosas planas) | trente (choses plates)
+おみやげ | souvenirs, small gifts | regalos, recuerdos | souvenirs, petits cadeaux
+メモ | note, list | nota, lista | note, liste
+= change of clothes | ropa para cambiarse | vêtements de rechange
+!usage Whoever travels for work brings おみやげ home for the office: small sweets, one for each. | Quien viaja por trabajo trae おみやげ a la oficina: dulces pequeños, uno para cada uno. | Qui voyage pour le travail rapporte des おみやげ au bureau : de petits gâteaux, un pour chacun.
+@business.14
+買います | we will buy | compraremos | nous achèterons
+百個 | a hundred (things) | cien (cosas) | cent (pièces)
+もう 少し | a little more | un poco más | un peu plus
+お引きします | we take off (polite) | le descontamos (cortés) | nous enlevons (poli)
+では | in that case | entonces | dans ce cas
+- 買う
+- 引く
+= cheap | barato | moins cher
+!usage 割 is a tenth: 一割 is 10 per cent, 二割 is 20. | 割 es una décima parte: 一割 es el 10 por ciento, 二割 el 20. | 割, c'est un dixième : 一割 fait 10 pour cent, 二割 20.
+~ 一割 [ichiwari] | ten per cent | diez por ciento | dix pour cent
+@business.15
+こと | thing | cosa | chose
+日 | day | día | jour
+だけ | only | solo | seulement
+= decided | decidido | décidé
+@business.16
+かけして | causing (polite) | causarle (cortés) | vous causer (poli)
+ございません | (very polite) there is no | (muy cortés) no hay | (très poli) il n'y a pas
+遅れ | is late, and | se ha retrasado, y | a du retard, et
+申しわけ | excuse | excusa | excuse
+- 遅れる
+= trouble | molestias | dérangement
+@business.17
+ありがとうございます | thank you | gracias | merci
+来週 | next week | la próxima semana | la semaine prochaine
+うえ | after | después de | après
+いたします | I will do (humble) | haré (humilde) | je ferai (humble)
+= consideration | estudio, consideración | examen, réflexion
+!usage 検討します, "we will think about it", is often a soft no. | 検討します, «lo estudiaremos», es a menudo un «no» suave. | 検討します, « nous allons y réfléchir », est souvent un « non » poli.
+~ 検討 [kentō] | consideration | estudio, consideración | examen
+@business.18
+よく | well | bien | bien
+わかります | I understand | entiendo | je comprends
+思います | I think | creo | je pense
+あるか | there may be | puede haber | il y a peut-être
+- ただ
+ただ、 | but, only | pero | mais, seulement
+= other | otro | autre
+@business.19
+ですが | although it is | aunque es | bien que ce soit
+までに | by, before | antes de | avant
+いただけますと | if I may have | si pudiera darme | si vous me donniez
+= answer | respuesta | réponse
+!usage いただけますと幸いです: "I would be happy if". A very polite way to ask. | いただけますと幸いです: «le agradecería que». Una forma muy cortés de pedir. | いただけますと幸いです : « je vous serais reconnaissant de ». Une façon très polie de demander.
+@business.20
+ほうれんそう | spinach | espinacas | épinards
+こと | thing, meaning | cosa, significado | chose, sens
+では ありません | is not | no es | ce n'est pas
+= asking for advice | consultar | demander conseil
+!usage 報告, 連絡, 相談 give 報連相, hō-ren-sō: also the word for spinach. Every new worker in Japan hears it. | 報告, 連絡, 相談 forman 報連相, hō-ren-sō, que también es «espinacas». Todo empleado nuevo lo oye en Japón. | 報告, 連絡, 相談 donnent 報連相, hō-ren-sō : c'est aussi le mot pour épinards. Au Japon, chaque nouvel employé l'entend.
+~ 報告 [hōkoku] | report | informe | rapport
+~ 連絡 [renraku] | keeping in touch | aviso, contacto | contact
+~ 相談 [sōdan] | asking for advice | consulta | demande de conseil
+~ ほうれんそう [hōrensō] | spinach | espinacas | épinards
+@business.21
+お集まり いただき | for coming together | por reunirse | d'être venus
+一ページ目 | page one | la página uno | la première page
+ご覧 ください | please look at | miren, por favor | regardez, s'il vous plaît
+では | now then | bien | bon, alors
+- 集まる
+- ご覧ください
+= documents, handout | documentación | documents
+@business.22
+より | from, as of | a partir de | à partir de
+私 | I | yo | je, moi
+いたします | I do (humble) | hago (humilde) | je fais (humble)
+= in charge | encargado | responsable
+!usage 貴社, "your honoured company", is for letters. Speaking, you say おんしゃ. | 貴社, «su estimada empresa», es para escribir. Al hablar se dice おんしゃ. | 貴社, « votre honorable société », s'écrit. À l'oral, on dit おんしゃ.
+~ 貴社 [kisha] | your company, written | su empresa, por escrito | votre société, à l'écrit
+~ おんしゃ [onsha] | your company, spoken | su empresa, al hablar | votre société, à l'oral
+@business.23
+お話 | offer, talk | propuesta, conversación | proposition, discussion
+いただきます | (humble) | (humilde) | (humble)
+また | again | otra vez | de nouveau
+お声がけ ください | please get in touch | avísenos, por favor | contactez-nous, s'il vous plaît
+= let pass | dejar pasar | laisser passer
+!usage 見送る is to see somebody off at the station, and also to let a chance go by. A soft no. | 見送る es despedir a alguien en la estación, y también dejar pasar una ocasión. Un «no» suave. | 見送る, c'est accompagner quelqu'un à la gare, et aussi laisser passer une occasion. Un « non » en douceur.
+~ 見送る [miokuru] | see off; let pass | despedir; dejar pasar | accompagner au départ ; laisser passer
+@business.24
+たたいて | taps, and | golpea, y | tape, puis
+あの | that | ese | ce
+渡らない | does not cross | no cruza | ne traverse pas
+多い | often | muchas veces | souvent
+= stone bridge | puente de piedra | pont de pierre
+!idiom 石橋をたたいて渡る: tap even a stone bridge before you cross. To be very careful. | 石橋をたたいて渡る: golpear hasta un puente de piedra antes de cruzarlo. Ser muy prudente. | 石橋をたたいて渡る : taper même un pont de pierre avant de le traverser. Être très prudent.
+@technology.1
+= charge (a battery) | cargar (una batería) | charger (une batterie)
+@technology.2
+= manners | modales | bonnes manières
+!usage マナーモード, "manner mode", is an English word made in Japan. In English it is "silent mode". | マナーモード, «modo modales», es inglés inventado en Japón. Es el modo silencio. | マナーモード, « mode politesse », est de l'anglais inventé au Japon. C'est le mode silencieux.
+~ マナー [manā] | manners | modales | bonnes manières
+@technology.3
+たべない | does not eat | no come | ne mange pas
+クリック | click | clic | clic
+= computer mouse | ratón de ordenador | souris d'ordinateur
+!usage The animal is ねずみ. Only the one on the desk is マウス, from English. | El animal es ねずみ. Solo el de la mesa es マウス, del inglés. | L'animal, c'est ねずみ. Seule celle du bureau est マウス, de l'anglais.
+~ ねずみ [nezumi] | mouse, the animal | ratón, el animal | souris, l'animal
+~ マウス [mausu] | computer mouse | ratón de ordenador | souris d'ordinateur
+@technology.4
+= a, i, u, e, o: the first letters | a, i, u, e, o: las primeras letras | a, i, u, e, o : les premières lettres
+!usage あいうえお is the start of the Japanese alphabet, like "abcde". An easy password to guess. | あいうえお es el comienzo del silabario japonés, como «abcde». Una contraseña muy fácil de adivinar. | あいうえお est le début du syllabaire japonais, comme « abcde ». Un mot de passe trop facile.
+@technology.5
+さむがっている | feels cold | tiene frío | a froid
+まま | left as it is | tal como estaba | resté comme ça
+開けた | opened | abrió | ouverte
+- 開ける
+= window (on a screen) | ventana (de la pantalla) | fenêtre (à l'écran)
+!joke A real window is 窓. ウィンドウ is the one on the screen. The computer is cold because "a window" is open. | Una ventana de verdad es 窓. ウィンドウ es la de la pantalla. El ordenador tiene frío porque hay «una ventana» abierta. | Une vraie fenêtre, c'est 窓. ウィンドウ, c'est celle de l'écran. L'ordinateur a froid parce qu'« une fenêtre » est ouverte.
+~ 窓 [mado] | window in a wall | ventana de la pared | fenêtre dans un mur
+~ ウィンドウ [windō] | window on a screen | ventana de la pantalla | fenêtre à l'écran
+@technology.6
+一度 | once | una vez | une fois
+入れて ください | please turn on | encienda, por favor | allumez, s'il vous plaît
+できますか | can I do it | ¿se puede? | est-ce possible
+- 入れる
+= turn off | apagar | éteindre
+@technology.7
+ナビ | navigation, GPS | navegador, GPS | GPS
+宇宙 | space | el espacio | l'espace
+知る | finds out | averigua | apprend
+= satellite | satélite | satellite
+@technology.8
+了解 | understood | entendido | compris
+つもりが | I meant to, but | quería, pero | je voulais, mais
+犬 | dog | perro | chien
+十個 | ten | diez | dix
+送っていた | had sent | había enviado | j'avais envoyé
+打った | typed | escribí | j'ai tapé
+- 送る
+- 打つ
+= emoji | emoji | émoji
+!usage "Emoji" is a Japanese word: 絵, a picture, and 文字, a letter. It has nothing to do with "emotion". | «Emoji» es una palabra japonesa: 絵, dibujo, y 文字, letra. No tiene que ver con «emoción». | « Émoji » est un mot japonais : 絵, image, et 文字, lettre. Rien à voir avec « émotion ».
+~ 絵 [e] | picture | dibujo | image
+~ 文字 [moji] | letter, character | letra, carácter | lettre, caractère
+@technology.9 no
+10種類 | 10 kinds: two, in binary | 10 tipos: dos, en binario | 10 sortes : deux, en binaire
+人 | person, people | persona, gente | personne, gens
+いる | there are | hay | il y a
+わからない | does not understand | no entiende | ne comprend pas
+- 種類
+= binary numbers | el sistema binario | le binaire
+!joke In binary, 10 is two. So there are two kinds of people, not ten. | En binario, 10 es dos. Así que hay dos tipos de personas, no diez. | En binaire, 10 veut dire deux. Il y a donc deux sortes de gens, pas dix.
+@technology.10
+プログラム | program | programa | programme
+虫 | insect | insecto | insecte
+= bug | error, bug | bug
+@technology.11
+もの | thing | cosa | chose
+さわるな | don't touch | no lo toques | n'y touche pas
+取れ | take, make | haz, saca | fais, prends
+さわるなら | if you touch it | si lo tocas | si tu y touches
+- さわる
+= moving, working | en marcha, funcionando | en marche, qui marche
+@technology.12
+はい | ready, yes | venga | allez
+とじた | shut | he cerrado | j'ai fermé
+- とじる
+= cheese | queso | fromage
+!usage In Japan too people say チーズ for a photo. An older call is 1たす1は? and everybody answers に, two, which makes them smile. | También en Japón se dice チーズ para una foto. Otra forma es 1たす1は? y todos contestan に, dos, que hace sonreír. | Au Japon aussi, on dit チーズ pour une photo. On dit encore 1たす1は? et tous répondent に, deux, ce qui fait sourire.
+~ に [ni] | two | dos | deux
+@money_shopping.1
+です | is (polite) | es (cortés) | c'est (poli)
+300えん | 300 yen | 300 yenes | 300 yens
+- えん
+= how much | cuánto cuesta | combien
+@money_shopping.2
+あと | and also | y además | et puis
+= spring onion, leek | cebolleta, puerro | ciboule, poireau
+@money_shopping.3
+ぜんぶ | everything | todo | tout
+売っていません | is not for sale | no se vende | n'est pas à vendre
+- 売る
+= half | mitad | moitié
+@money_shopping.4
+おなか | belly | barriga | ventre
+入れて | puts in, and | mete, y | met dedans, et
+まもる | guards | guarda | garde
+- はこ
+= savings | ahorros | économies
+@money_shopping.5
+プリン | pudding | flan | crème caramel
+花 | flowers | flores | fleurs
+アイス | ice cream | helado | glace
+買った | bought | compré | j'ai acheté
+まだ | still | todavía | encore
+買いに 行った | went to buy | fui a comprar | je suis allé acheter
+- 買う
+= dark | a oscuras | dans le noir
+@money_shopping.6
+この | this | este | ce
+私 | I, me | yo | moi
+より | than | que | que
+= old (things) | viejo (cosas) | vieux (choses)
+!usage 古い is old for things. People are 年上, older, or 年を取った. | 古い es «viejo» para cosas. De las personas se dice 年上, mayor, o 年を取った. | 古い veut dire vieux pour les choses. Pour les gens, on dit 年上, plus âgé, ou 年を取った.
+~ 古い [furui] | old, of things | viejo, para cosas | vieux, pour les choses
+~ 年上 [toshiue] | older, of people | mayor, para personas | plus âgé, pour les gens
+@money_shopping.7
+とっておく | keep | guardar | garder
+小さすぎた | was too small | era demasiado pequeño | était trop petit
+- すてる
+- 小さい
+= receipt | tique, recibo | ticket de caisse
+@money_shopping.8
+つもれば | if it piles up | si se acumula | si elle s'accumule
+一円玉 | one-yen coins | monedas de un yen | pièces d'un yen
+となる | becomes | se vuelve | devient
+- つもる
+= dust | polvo | poussière
+!idiom ちりも積もれば山となる: even dust, piled up, makes a mountain. | ちりも積もれば山となる: hasta el polvo, si se junta, forma una montaña. En español: «Grano a grano, hincha la gallina el papo». | ちりも積もれば山となる : même la poussière, entassée, fait une montagne. En français : « Les petits ruisseaux font les grandes rivières ».
+@money_shopping.9
+買い | buying | comprar | acheter
+買って | bought, and | compré, y | j'ai acheté, et
+三本とも | all three | los tres | les trois
+こわれた | broke | se rompieron | se sont cassés
+- 失う
+- こわれる
+= losing your money | perder el dinero | perdre son argent
+!idiom 安物買いの銭失い: buy cheap things and you lose your money. | 安物買いの銭失い: comprando barato se pierde el dinero. En español: «Lo barato sale caro». | 安物買いの銭失い : acheter bon marché, c'est perdre son argent. En français : « Le bon marché coûte cher ».
+@money_shopping.10
+回りもの | something that goes round | algo que da vueltas | une chose qui circule
+だから | so | así que | donc
+今 | now | ahora | en ce moment
+回っている | is going round | está dando vueltas | fait le tour
+家 | house | casa | maison
+- 回る
+= the world | el mundo | le monde
+!idiom 金は天下の回りもの: money goes round the world. It leaves you, and one day it comes back. | 金は天下の回りもの: el dinero da vueltas por el mundo. Se va y un día vuelve. | 金は天下の回りもの : l'argent fait le tour du monde. Il part, et un jour il revient.
+@money_shopping.11
+出る | comes out | sale | sort
+ほど | so much that | tanto que | au point que
+何も | nothing | nada | rien
+出ない | does not come out | no sale | ne sort pas
+= hand | mano | main
+!idiom のどから手が出るほどほしい: to want something so badly that a hand comes out of your throat to grab it. | のどから手が出るほどほしい: querer algo tanto que te sale una mano de la garganta para cogerlo. | のどから手が出るほどほしい : vouloir quelque chose au point qu'une main te sort de la gorge pour le prendre.
+@art_books.1
+なった | became | se convirtió en | c'est devenu
+- なる
+= drew | dibujé | j'ai dessiné
+!usage かく is to draw here. To write, 書く, is said the same. | かく es aquí «dibujar». «Escribir», 書く, se dice igual. | かく veut dire ici dessiner. Écrire, 書く, se dit pareil.
+~ かく [kaku] | to draw | dibujar | dessiner
+~ 書く [kaku] | to write | escribir | écrire
+@art_books.2
+あと | still to go | quedan | encore
+= page | página | page
+@art_books.3
+ある | there is | tiene | il y en a
+おなか | belly | barriga | ventre
+ない | there is not | no tiene | il n'y en a pas
+はじまる | begins | empieza | commence
+= book | libro | livre
+!usage 背中 is your back. The back of a book is 背, or 背表紙. | 背中 es la espalda. El lomo de un libro se llama 背 o 背表紙. | 背中, c'est le dos d'une personne. Le dos d'un livre, c'est 背 ou 背表紙.
+~ 背中 [senaka] | back of a person | espalda | dos d'une personne
+~ 背表紙 [sebyōshi] | spine of a book | lomo de un libro | dos d'un livre
+@art_books.4
+こわい | afraid of | que tiene miedo de | qui a peur de
+一本 | one (long thing) | uno (cosa larga) | un (chose longue)
+いました | there was | había | il était
+= white | blanco | blanc
+!usage むかしむかし begins Japanese fairy tales: "long, long ago". | むかしむかし empieza los cuentos japoneses: «hace mucho, mucho tiempo». | むかしむかし ouvre les contes japonais : « il y a très, très longtemps ».
+@art_books.5
+笑っている | smiling | que sonríen | qui sourient
+にも | also to | también a | aussi à
+- 笑う
+= don't touch | no toquen | ne touchez pas
+@art_books.6
+そして | and then | y después | et puis
+一つ | one | una | un
+= seven | siete | sept
+!usage The word for the season is called 季語. A haiku on a frog is spring, one on snow is winter. | La palabra de la estación se llama 季語. Un haiku con una rana es de primavera; con nieve, de invierno. | Le mot de la saison s'appelle 季語. Un haïku avec une grenouille, c'est le printemps ; avec la neige, l'hiver.
+~ 季語 [kigo] | season word | palabra de estación | mot de saison
+@art_books.7
+かいた | drew, painted | pintó | a peint
+= folding screen | biombo | paravent
+!usage Say it three times, faster each time: bōzu, byōbu, bōzu. | Dilo tres veces, cada vez más rápido: bōzu, byōbu, bōzu. | Dis-le trois fois, de plus en plus vite : bōzu, byōbu, bōzu.
+@art_books.8
+レモン | lemon | limón | citron
+黒 | black | negro | noir
+ぬってみて | try painting | prueba a pintar | essaie de peindre
+反対の 色 | the opposite colour | el color opuesto | la couleur opposée
+- 反対
+= purple | morado | violet
+@art_books.9
+あの | that | esa | cette
+まで | even | hasta | même
+しまった | (it happened, sadly) | (acabó pasando) | (c'est arrivé, hélas)
+= fall asleep | dormirse | s'endormir
+@art_books.10
+私 | I, me | yo | moi
+より | than, before | que, antes que | que, avant
+= reads | lee | lit
+!usage A haiku. 春風, the spring breeze, names the season. It turns the pages by itself. | Un haiku. 春風, la brisa de primavera, dice la estación. Pasa las páginas ella sola. | Un haïku. 春風, la brise de printemps, donne la saison. Elle tourne les pages toute seule.
+@art_books.11
+十色 | ten colours | diez colores | dix couleurs
+絵 | picture | cuadro | tableau
+見て | seeing | al ver | en voyant
+人も | some people | hay gente que | il y a des gens
+いた | there were | había | il y avait
+= ten people | diez personas | dix personnes
+!idiom 十人十色: ten people, ten colours. Everybody is different. | 十人十色: diez personas, diez colores. En español: «Para gustos, los colores». | 十人十色 : dix personnes, dix couleurs. En français : « Chacun ses goûts ».
+@art_books.12
+日 | day | día | jour
+だけ | at least, only | al menos, solo | au moins, seulement
+けずっておく | keep sharpened | dejo afilado | je le taille d'avance
+言葉 | words | palabras | les mots
+急に | suddenly | de repente | tout à coup
+訪ねてくる | come to visit | vienen de visita | viennent me voir
+- けずる
+- 訪ねる
+= don't write | no escribo | je n'écris pas
+@holidays.1
+= congratulations | felicidades | joyeux, félicitations
+@holidays.2
+ジュース | juice | zumo | jus
+= candles | velas | bougies
+@holidays.3
+あけまして おめでとう ございます | Happy New Year | feliz Año Nuevo | bonne année
+= please be good to me | cuento contigo | je compte sur toi
+!usage よろしく has no single translation: "please go on being good to me", "let's get along well". | よろしく no tiene una sola traducción: «sigue siendo bueno conmigo», «llevémonos bien». | よろしく n'a pas de traduction unique : « continue à être gentil avec moi », « entendons-nous bien ».
+@holidays.4
+夜 | night | noche | nuit
+花 | flower | flor | fleur
+ドーン | boom | ¡pum! | boum
+= fireworks | fuegos artificiales | feu d'artifice
+!usage 花火 is 花, flower, and 火, fire. | 花火 es 花, flor, y 火, fuego. | 花火, c'est 花, fleur, et 火, feu.
+~ 花火 [hanabi] | fireworks | fuegos artificiales | feu d'artifice
+~ 花 [hana] | flower | flor | fleur
+~ 火 [hi] | fire | fuego | feu
+@holidays.5
+漢字 | kanji | kanji, caracteres | kanji
+うまく | well, good at it | bien | bien, doué
+なりますように | may it become | que llegue a ser | pourvu que ça devienne
+書いて | wrote, and | escribí, y | j'ai écrit, et
+つるした | hung up | lo colgué | je l'ai accroché
+- 書く
+- つるす
+= bamboo | bambú | bambou
+!usage At Tanabata, on 7 July, people write a wish on a strip of paper and tie it to bamboo. | En Tanabata, el 7 de julio, la gente escribe un deseo en una tira de papel y la ata a un bambú. | À Tanabata, le 7 juillet, on écrit un vœu sur une bande de papier et on l'attache à un bambou.
+@holidays.6
+まきながら | while throwing | mientras tiramos | en lançant
+おに | demon | demonio | démon
+あした | tomorrow | mañana | demain
+そうじ | cleaning | limpieza | ménage
+朝 | morning | mañana, temprano | matin
+= good luck | la buena suerte | le bonheur
+!usage Setsubun, in early February: people throw roasted beans to chase the demons out and call luck in. | Setsubun, a primeros de febrero: se tiran judías tostadas para echar a los demonios y llamar a la suerte. | Setsubun, début février : on lance des haricots grillés pour chasser les démons et appeler le bonheur.
+@holidays.7
+インド | India | la India | Inde
+小さな | small | pequeñas | petites
+= lights | luces | lumières
+@holidays.8
+たこやき | octopus balls | bolitas de pulpo | boulettes de poulpe
+すくい | scooping | pescar con una palita | la pêche à l'épuisette
+もう 一回 | once more | otra vez | encore une fois
+- もう一回
+- 祭り
+= goldfish | pez de colores | poisson rouge
+!usage Goldfish scooping is a game at summer festivals: you catch them with a paper net that soon tears. | Pescar peces de colores es un juego de las fiestas de verano: se cogen con una red de papel que se rompe enseguida. | La pêche aux poissons rouges est un jeu des fêtes d'été : on les attrape avec un filet en papier qui se déchire vite.
+@holidays.9
+中国 | China | China | Chine
+子ども | children | los niños | enfants
+お年玉 | New Year gift money | dinero de regalo de Año Nuevo | étrennes
+わたす | hand over, give | dan | donnent
+= red | rojo | rouge
+@holidays.10
+しるし | sign | señal | signe
+父 | Dad | papá | papa
+三杯分 | three bowls' worth | por tres cuencos | pour trois bols
+= soba, buckwheat noodles | soba, fideos de alforfón | soba, nouilles de sarrasin
+!usage People eat long noodles on 31 December, for a life as long as the noodles. | El 31 de diciembre se comen fideos largos, para una vida tan larga como ellos. | Le 31 décembre, on mange de longues nouilles, pour une vie aussi longue qu'elles.
+@holidays.11
+消えて | goes out, and | se apaga, y | s'éteint, et
+なる | becomes | se vuelve | devient
+- 消える
+= night | noche | nuit
+!usage A haiku. 手花火, a sparkler held in the hand, stands for summer. | Un haiku. 手花火, una bengala en la mano, indica el verano. | Un haïku. 手花火, un feu de Bengale tenu à la main, indique l'été.
+@sea.1
+= swimming ring | flotador | bouée
+@sea.2
+ザブーン | splash | ¡chof! | plouf
+なか | inside | dentro | dedans
+= wave | ola | vague
+@sea.3
+あるいて | walks, and | camina, y | marche, et
+いつも | always | siempre | toujours
+- あるく
+= crab | cangrejo | crabe
+!usage チョキ is the scissors of じゃんけん, rock-paper-scissors: グー, チョキ, パー. | チョキ es la tijera de じゃんけん, piedra, papel o tijera: グー, チョキ, パー. | チョキ, ce sont les ciseaux de じゃんけん, pierre-papier-ciseaux : グー, チョキ, パー.
+~ グー [gū] | rock | piedra | pierre
+~ チョキ [choki] | scissors | tijera | ciseaux
+~ パー [pā] | paper | papel | papier
+@sea.4 no
+いかが | how about it | ¿qué le parece? | ça vous dit ?
+- おすしや
+= squid | calamar | calamar
+!pun イカ is a squid, and いかが is a polite "how about it?" | イカ es un calamar, e いかが es un cortés «¿qué le parece?». | イカ, c'est un calamar, et いかが est un « ça vous dit ? » poli.
+~ イカ [ika] | squid | calamar | calamar
+~ いかが [ikaga] | how about it? | ¿le apetece? | ça vous dit ?
+@sea.5
+では ない | are not | no son | ne sont pas
+上 | up | arriba | en haut
+上がってくる | come up | suben | remontent
+海 | sea | mar | mer
+いちばん | the most | el más | le plus
+= whale | ballena | baleine
+@sea.6
+上がったり | rises | sube | monte
+下がったり | falls | baja | descend
+水 | water | agua | eau
+ため | because of | a causa de | à cause de
+- 下がる
+= moon | luna | lune
+@sea.7
+あてる | hold to | te lo pones en | on la met contre
+海 | sea | mar | mer
+むかし | long ago | hace tiempo | autrefois
+だれか | somebody | alguien | quelqu'un
+= shell, shellfish | concha, molusco | coquillage
+@sea.8
+まって | waited, and | esperé, y | j'ai attendu, et
+五時間 | five hours | cinco horas | cinq heures
+つれたの | what I caught | lo que pesqué | ce que j'ai pris
+明日 | tomorrow | mañana | demain
+もう 一つ | the other one | la otra | l'autre
+- まつ
+- つれる
+= wellington boot | bota de goma | botte en caoutchouc
+@sea.9
+やらないで | don't give | no dé | ne donnez pas
+だめ | not allowed | prohibido | interdit
+= seagull | gaviota | mouette
+@sea.10
+ページ | page | página | page
+めくって | turning | pasando | en tournant
+まで | until | hasta | jusqu'à
+読んでいる | is reading | está leyendo | lit
+- めくる
+= morning | mañana, amanecer | matin
+@sea.11
+知らず | does not know | no conoce | ne connaît pas
+中 | inside | dentro | dans
+今日 | today | hoy | aujourd'hui
+見に 来た | came to see | he venido a ver | je suis venu voir
+- 知る
+= frog (old word) | rana (palabra antigua) | grenouille (mot ancien)
+!idiom 井の中の蛙大海を知らず: a frog in a well does not know the sea. Go out and see the world. It came from China. | 井の中の蛙大海を知らず: la rana del pozo no conoce el mar. Hay que salir y ver mundo. Vino de China. | 井の中の蛙大海を知らず : la grenouille du puits ne connaît pas la mer. Il faut sortir voir le monde. La phrase vient de Chine.
+~ 蛙 [kawazu, kaeru] | frog | rana | grenouille
+@sea.12
+閉じ | closes | se cierra | se ferme
+風 | wind | viento | vent
+- 閉じる
+= sound | sonido | bruit
+!usage A haiku. 日傘, a parasol, stands for summer. | Un haiku. 日傘, una sombrilla, indica el verano. | Un haïku. 日傘, une ombrelle, indique l'été.

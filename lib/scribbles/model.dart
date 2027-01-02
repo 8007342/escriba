@@ -182,6 +182,8 @@ int _nth(String s, String text, int skip) {
 /// stands there: from [start] to [end], without the marks around it.
 typedef WordReading = ({int start, int end, String text, bool inTitle});
 
+/// What is written together: Japanese has no space after its signs.
+final _part = RegExp(r'[^\s。、「」『』]+');
 final _word = RegExp(r'[\p{L}\p{M}\p{N}](?:.*[\p{L}\p{M}\p{N}])?', unicode: true, dotAll: true);
 final _latin = RegExp(r'[\p{L}\p{M}\p{N}ʿʾʼ](?:.*[\p{L}\p{M}\p{N}ʿʾʼ])?', unicode: true, dotAll: true);
 
@@ -193,8 +195,8 @@ List<WordReading> transliterationOf(ScribbleSentence s, {bool answered = false})
   final from = s.text.indexOf('{}'), to = from + s.answer.length;
   List<WordReading> pairs(String? where, String? reading, bool title) {
     if (where == null || reading == null) return const [];
-    final gap = RegExp(r'\S+');
-    final words = gap.allMatches(where).toList(), read = [for (final m in gap.allMatches(reading)) if (m[0] != '/') m[0]!];
+    final words = [for (final m in _part.allMatches(where)) if (_word.hasMatch(m[0]!)) m];
+    final read = [for (final m in _part.allMatches(reading)) if (_word.hasMatch(m[0]!)) m[0]!];
     if (words.length != read.length) return const [];
     return [
       for (final (i, w) in words.indexed)

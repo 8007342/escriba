@@ -64,7 +64,7 @@ In the app `parseSentences` gives one `ScribbleSentence` for each gap: first all
 
 ## D8 Transliteration, a word at a time
 
-For Arabic, Hebrew and Korean it is the `reading` the sentences had: a word of it for each between two spaces of the text. Japanese has `"translit"`, in romaji, for each part between two spaces, with `_` where the part has a space within: `ごはんを たべる。` is `gohan_o taberu.` Any language may have `translit`; it then wins over `reading`. `"title_translit"` does the same for the title. The build refuses a count of words that differs.
+For Arabic, Hebrew and Korean it is the `reading` the sentences had: a word of it for each between two spaces of the text. Japanese has `"translit"`, in romaji, for each part between two spaces or signs (`。 、 「 」`), with `_` where the part has a space within: `ごはんを たべる。` is `gohan_o taberu.` Any language may have `translit`; it then wins over `reading`. `"title_translit"` does the same for the title. The build refuses a count of words that differs.
 
 One system for each language, that of the word cards: Arabic `ash-shams`, `ḥ`, `ʿ`, `gh`, long vowels with a line, as it is said in the sentence; Hebrew `cheder`, `tsahov`, no marks; Korean the Revised Romanization as pronounced; Japanese Hepburn with `ā ī ū ē ō`, particles `wa`, `e`, `o`.
 

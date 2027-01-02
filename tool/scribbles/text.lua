@@ -112,13 +112,17 @@ function M.cut(l, s, a, b)
   return not (known and ends)
 end
 
--- The transliteration of a text, word by word: what lies between two spaces is
--- one word, and `_` stands for a space within its reading. nil where the number
+-- The transliteration of a text, word by word: what lies between two spaces or
+-- Japanese signs is one word, and `_` stands for a space within its reading. nil where the number
 -- of words differs.
 function M.read(s, reading)
-  local words, read = {}, {}
-  for w in s:gsub('%s/%s', ' '):gmatch('%S+') do words[#words + 1] = w end
-  for w in reading:gsub('%s/%s', ' '):gmatch('%S+') do read[#read + 1] = w end
+  local function parts(t)
+    for _, c in ipairs { '。', '、', '「', '」', '『', '』' } do t = t:gsub(c, ' ') end -- no space after these
+    local out = {}
+    for w in t:gmatch('%S+') do if w:find('[%w\128-\255]') then out[#out + 1] = w end end
+    return out
+  end
+  local words, read = parts(s), parts(reading)
   if #words ~= #read then return nil, #read .. ' words of transliteration for ' .. #words .. ' in the text' end
   return words, read
 end
