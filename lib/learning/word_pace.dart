@@ -85,6 +85,10 @@ class _WordPace {
   bool keepsFor(LearningItem w, ItemState? st, DateTime now) =>
       st != null && st.state.isAcquiredOrBetter && !st.isDue(now) && _on(w.script) && p._near.writes(w.script);
 
+  /// Written before and not learned yet: such words are finished among the new
+  /// ones, not left behind for them.
+  bool begun(LearningItem w) => _on(w.script) && p._state(w.stateKey)?.state == MasteryState.learning;
+
   /// What a new word is worth against one known, where letters are due.
   double newWordFor(String script) => _on(script) && _owed == 0 ? 15 : 6;
 

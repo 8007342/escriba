@@ -25,7 +25,7 @@ Seen only as search results: 50 Russian-English readers named new words slowest 
 
 ## What follows
 
-1. **Two distances, not one.** Script skill carries over strongly, vocabulary hardly (3). The distance of the script sets the pace of letters; that of the language sets only where words begin. New words keep all their repetitions, in every language.
+1. **Two distances, not one.** Script skill carries over strongly, vocabulary hardly (3). The distance of the script sets the pace of letters; that of the language sets where words begin, and how long a word already known in part may wait for its first review (6: cognates are easier to learn and are forgotten less). How often a word is repeated goes by how the learner wrote it, not by the language. The days chosen are judgement.
 2. **The same alphabet: no letters.** There is nothing to transfer, the learner has the skill. Single letters come only when one was missed. A letter the own languages lack is an accent or a small change and gets one card.
 3. **Greek and Cyrillic lie in between.** The hand carries over (1). Letters with the same shape and sound (а о к м т е; α ο ι κ τ) need to be seen once. The others are new.
 4. **False friends take care, not speed** (the two studies on shared letters). At most two are begun at once, none is skipped ahead, and none counts as known after one look.
