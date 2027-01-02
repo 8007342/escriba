@@ -17,15 +17,15 @@ Where the top edge is high enough, each settings tab SHALL show its name with it
 - **THEN** the six pages are there with drawing and name
 
 ### Requirement: A note once
-At the moment a page would help, a note MAY come from its tab. It SHALL NOT come while the pen is down, SHALL take no touch outside itself, SHALL leave at the next touch, and SHALL NOT come again once its page was opened or one of its settings changed.
+At the moment a page would help, a note MAY come, with a small copy of its tab. It SHALL cover no title, writing box, word or button, SHALL NOT come while the pen is down, SHALL take no touch outside itself, SHALL leave at the next touch, and SHALL NOT come again once its page was opened or one of its settings changed.
 
 #### Scenario: Checked too soon
 - **WHEN** a check by itself refuses the writing and "pace" was never opened
-- **THEN** a note by that tab says where the wait is
+- **THEN** a note with that tab's rabbit says where the wait is, and a tap on it opens the page
 
 #### Scenario: Known
 - **WHEN** the learner has opened "pace"
-- **THEN** no note comes from it any more
+- **THEN** no note speaks of it any more
 
 ### Requirement: A live example
 On ink, hand, pace, voice and help a small figure SHALL show what the settings do, drawn with them and with their real waits. It SHALL play once when the page opens and once after a change, and SHALL draw no frame after that. With reduced motion it SHALL be a still picture.

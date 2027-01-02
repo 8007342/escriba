@@ -448,14 +448,12 @@ class NotebookState extends State<Notebook> with TickerProviderStateMixin {
               if (!_hello) Positioned.fill(
                 child: TabNotes(
                   practice: widget.viewModels.practice,
-                  page: layout.pages.first,
+                  page: _leftHanded ? layout.pages.last : layout.pages.first,
+                  room: c.maxWidth,
+                  depth: c.maxHeight,
+                  atRight: _leftHanded,
                   open: _here.section == Section.practice ? _leaf : null,
                   lies: _from == null && (widget.reveal?.isCompleted ?? true),
-                  tabs: {
-                    for (final t in _topTabs(layout))
-                      if (t.icon != null)
-                        for (final l in settingsShareOneTab(layout) ? PracticeLeaf.settings : [t.leaf!]) l: t.left + t.width / 2,
-                  },
                   onOpen: openPracticeLeaf,
                 ),
               ),
