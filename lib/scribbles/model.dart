@@ -128,6 +128,116 @@ List<ScribbleSentence> parseSentences(String source) {
   ];
 }
 
+/// A word of a sentence, or of its title, and what it means.
+class KeyWord {
+  const KeyWord(this.text, this.start, this.meaning, {this.inTitle = false, this.isAnswer = false, this.onlyAfter = false});
+
+  /// As it is written there.
+  final String text;
+
+  /// Where it starts in [ScribbleSentence.full] (or in the title).
+  final int start;
+  int get end => start + text.length;
+
+  /// In the language of the help.
+  final String meaning;
+  final bool inTitle;
+
+  /// It is what is asked for; with a missing letter, the word around it.
+  final bool isAnswer;
+
+  /// It tells the answer: to be shown once that has been accepted.
+  final bool onlyAfter;
+}
+
+/// What a note is about: words that sound or look alike; a joke without them;
+/// something false told as a joke; a word misspelt on purpose; words that do
+/// not mean what they say; a word used as nobody else would.
+enum NoteSort { pun, joke, untrue, misspelt, idiom, usage }
+
+/// A word a [HelpNote] is about, as it is spelled.
+typedef NoteWord = ({String text, String? reading, String meaning});
+
+/// Why a sentence is funny, or what it does not say.
+class HelpNote {
+  const HelpNote(this.sort, this.why, [this.words = const []]);
+
+  final NoteSort sort;
+  final String why;
+  final List<NoteWord> words;
+}
+
+/// Help with one sentence, in one language the learner understands
+/// (`tool/scribbles/help.lua`).
+class ScribbleHelp {
+  const ScribbleHelp({this.keys = const [], this.translation, this.note});
+
+  /// The words that matter; none lies over another.
+  final List<KeyWord> keys;
+
+  /// All of the text, close and natural (null: a translation would mislead).
+  /// It holds the answer: only after it.
+  final String? translation;
+
+  /// It may hold the answer too: only after it.
+  final HelpNote? note;
+
+  /// The key words that may be seen while the gap of [s] is open. [s] may have
+  /// a wider gap than the sentence they were written for (`steps.dart`).
+  List<KeyWord> before(ScribbleSentence s) {
+    final from = s.text.indexOf('{}'), to = from + s.answer.length;
+    return [for (final k in keys) if (!k.onlyAfter && (k.inTitle || k.end <= from || k.start >= to)) k];
+  }
+}
+
+/// The languages help is written in.
+const List<String> helpLanguages = ['en', 'es', 'fr'];
+
+/// The language of the help with sentences in [lang] for who understands
+/// [understood]: the first that is not [lang] itself, else English. Where that
+/// is [lang] too there are notes only, in plain words.
+String helpLanguage(String lang, List<String> understood) => understood
+    .map((l) => l.split('-').first)
+    .firstWhere((l) => l != lang && helpLanguages.contains(l), orElse: () => 'en');
+
+/// Reads `assets/scribbles/<lang>.<in>.json`: the help with each of
+/// [sentences], by their number. A key word that no longer stands in its
+/// sentence is left out.
+Map<int, ScribbleHelp> parseHelp(String source, Iterable<ScribbleSentence> sentences) {
+  final j = jsonDecode(source) as Map<String, Object?>;
+  final language = j['in']! as String, byNumber = {for (final s in sentences) s.number: s};
+  final out = <int, ScribbleHelp>{};
+  for (final r in (j['help']! as List).cast<List<Object?>>()) {
+    final s = byNumber[r[0]];
+    if (s == null) continue;
+    final note = r.length > 3 ? r[3]! as List : null;
+    out[s.number] = ScribbleHelp(
+      keys: [for (final k in r[2]! as List) ?_keyWord(s, k as List)],
+      translation: switch (r[1]) { 1 => s.gloss[language], final String better => better, _ => null },
+      note: note == null
+          ? null
+          : HelpNote(NoteSort.values.byName(note[0] as String), note[1] as String, [
+              for (final w in note[2] as List)
+                (text: (w as List)[0] as String, meaning: w[1] as String, reading: w.length > 2 ? w[2] as String : null),
+            ]),
+    );
+  }
+  return out;
+}
+
+/// The row: text, meaning, 1 only after + 2 the answer + 4 in the title, and
+/// how often the same letters stand before it.
+KeyWord? _keyWord(ScribbleSentence s, List<Object?> r) {
+  final text = r[0]! as String, flags = r.length > 2 ? r[2]! as int : 0;
+  final title = flags & 4 != 0, where = title ? s.title ?? '' : s.full;
+  var at = where.indexOf(text);
+  for (var skip = r.length > 3 ? r[3]! as int : 0; skip > 0 && at >= 0; skip--) {
+    at = where.indexOf(text, at + text.length);
+  }
+  if (at < 0) return null;
+  return KeyWord(text, at, r[1]! as String, inTitle: title, isAnswer: flags & 2 != 0, onlyAfter: flags & 1 != 0);
+}
+
 /// One drawing of the library, without its lines (`ScribbleLibrary.paths`).
 class ScribbleArt {
   const ScribbleArt({

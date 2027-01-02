@@ -1,0 +1,16 @@
+# Help with the English sentences. The format: tool/scribbles/help.lua.
+@people_family.1
+Grandma | la abuela | mamie
+= cuarto | chambre
+@people_family.2
+My mother's brother | el hermano de mi madre | le frère de ma mère
+- mother
+- brother
+not | no | pas
+= tío | oncle
+@people_family.3 no
+Hi | hola | salut
+= papá | papa
+!joke "I'm hungry" says how you feel. Dad plays that it is a name, like "I'm Anna", and says hello to it. | «I'm hungry» significa «tengo hambre». Como en inglés se dice con «I am», igual que «I am Ana», papá finge que Hungry es un nombre y saluda. | « I'm hungry » veut dire « j'ai faim ». Comme l'anglais dit « I am », comme dans « I am Anna », papa fait semblant que Hungry est un prénom et le salue.
+~ hungry | wanting food | con hambre | qui a faim
+~ I'm | I am | soy, estoy; aquí: tengo | je suis ; ici : j'ai

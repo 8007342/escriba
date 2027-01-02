@@ -72,6 +72,21 @@ class ScribbleLibrary {
     }
   }
 
+  /// The help with [sentences] of [lang] in the language [within] (see
+  /// [helpLanguage]), by their number. Empty: it has not arrived yet.
+  static Future<Map<int, ScribbleHelp>> loadHelp(
+    String lang,
+    String within,
+    Iterable<ScribbleSentence> sentences, {
+    AssetBundle? bundle,
+  }) async {
+    try {
+      return parseHelp(await (bundle ?? rootBundle).loadString('$scribbleAssets/$lang.$within.json', cache: false), sentences);
+    } catch (_) {
+      return const {};
+    }
+  }
+
   final List<ScribbleArt> art;
 
   /// The small drawings of idle hands: `doodles.dart` scatters them.
