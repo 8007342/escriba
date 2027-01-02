@@ -1,0 +1,2029 @@
+# Help with the Spanish sentences. The format: tool/scribbles/help.lua.
+@people_family.1
+Comida | lunch, meal | repas, déjeuner
+Lleva | bring | apporte
+= kisses | bisous
+@people_family.2
+hace | makes | fait
+= grandmother | grand-mère
+@people_family.3 no
+computadora | computer | ordinateur
+cerrados < cerrar
+cerrara | to close, that I should close | de fermer
+dijo | told, said | a dit
+= dad | papa
+!pun "Pestañas" are the tabs of the browser, and also eyelashes. Dad meant the computer, Mum closed her eyes. | Les « pestañas » sont les onglets du navigateur, et aussi les cils. Papa parlait de l'ordinateur, maman a fermé les yeux.
+~ pestañas | tabs; eyelashes | onglets ; cils
+@people_family.4
+mis | my | mes
+= parents | parents
+!joke Hermano and padres are masculine, hija and hermana feminine. "Mis padres" means my father and my mother together. | « Mis padres » veut dire mon père et ma mère ensemble, pas « mes pères ».
+@people_family.5
+=b minutes | minutes
+mandó | sent | a envoyé
+buscaba < buscar
+abuelo | grandfather | grand-père
+= glasses | lunettes
+@people_family.6
+canta < cantar
+igual que | just like | comme
+= splinter | écharde, éclat de bois
+!idiom People say it when a child is like the father or mother. "From such a stick, such a splinter." | Cela se dit d'un enfant qui ressemble à son père ou à sa mère : tel père, tel fils. Mot à mot : « de tel bâton, telle écharde ».
+@people_family.7 no
+banco | bench | banc
+se llama | is called | s'appelle
+ya te lo he dicho | I have already told you | je te l'ai déjà dit
+= Esteban, a boy's name | Esteban, un prénom (Étienne)
+!pun Read the first words aloud: "Este ban..." They sound like the son's name, Esteban. | Lis les premiers mots à voix haute : « Este ban... » On y entend le nom du fils, Esteban.
+~ Este banco | this bench | ce banc
+~ Esteban | a boy's name | un prénom
+@people_family.8
+no hay más que | there is only | il n'y a que
+sabe | knows | sait
+dónde | where | où
+!idiom "Madre no hay más que una" is a saying: nobody can take your mother's place. | « Madre no hay más que una » est un dicton : personne ne remplace une mère.
+@people_family.9
+no se habla de | we do not talk about | on ne parle pas de
+toca < tocar
+somos | we are | nous sommes
+pastel | cake | gâteau
+= close, united | unie
+@people_family.10
+=d photos | photos
+=b grandfather | grand-père
+guarda | keeps | garde
+llave | key | clé
+primer | first | premier
+algodón | cotton | coton
+= tooth | dent
+@food.1
+arroz | rice | riz
+@food.2 no
+dentro | inside | dedans
+Si quieres | if you want | si tu veux
+espera | wait | attends
+= pear | poire
+!pun Say "espera" slowly: "es pera" means "it is a pear". The answer was there before the end. | Dis « espera » lentement : « es pera » veut dire « c'est une poire ». La réponse était déjà là.
+~ espera | wait | attends
+~ es pera | it is a pear | c'est une poire
+@food.3 no
+parece | it looks like | on dirait
+= banana | banane
+!pun "Plata no es" (it is not silver) sounds like "plátano es" (it is a banana). | « Plata no es » (ce n'est pas de l'argent) sonne comme « plátano es » (c'est une banane).
+~ plata no es | it is not silver | ce n'est pas de l'argent
+~ plátano es | it is a banana | c'est une banane
+@food.4 no
+Cuál | which | quel, quelle
+divertida < divertido
+= orange | orange
+!pun "Naranja" ends in "ja", and "ja, ja, ja" is how you write laughing in Spanish. | « Naranja » finit par « ja », et en espagnol le rire s'écrit « ja, ja, ja ».
+~ naranja | orange | orange
+~ ja, ja, ja | ha, ha, ha | ha, ha, ha
+@food.5
+Dejé | I left | j'ai laissé
+no hay | there is no | il n'y a pas de
+sonríe | smiles | sourit
+!joke Nobody says who ate the cheese, but the cat is smiling. | Personne ne dit qui a mangé le fromage, mais le chat sourit.
+@food.6
+Calienta | heat | fais chauffer
+rompe | break | casse
+Sin | without | sans
+@food.7
+Tengo | I have | j'ai
+como | I eat | je mange
+= garlic | ail
+!pun In Spanish the parts of garlic are called teeth, and the whole garlic is a head. | En espagnol, une gousse d'ail est une « dent », et l'ail entier est une « tête ».
+~ diente de ajo | clove of garlic ("tooth") | gousse d'ail (« dent »)
+~ cabeza de ajo | whole garlic ("head") | tête d'ail
+@food.8 no
+=c sir | monsieur
+filete | steak | bifteck
+la primera vez | the first time | la première fois
+normal | normal | normal
+= they eat (it is being eaten) | ils mangent (on le mange)
+!pun "Nervios" in meat are the hard, white bits. "Tener nervios" is also to be nervous, as before a first time. | Les « nervios » de la viande sont les parties dures. « Tener nervios », c'est aussi avoir le trac, comme pour une première fois.
+~ nervios | gristle; nerves | nerfs (de la viande) ; trac
+@food.9
+se tomó | people drank it | on le buvait
+amarga < amargo
+siglos | centuries | siècles
+tableta | bar | tablette
+@food.10
+compro < comprar
+come < comer
+Compadre | friend | mon ami, compère
+coco#1 | coconut | noix de coco
+= buy me | achète-moi
+!usage It is there for the tongue, not for the sense: "compr", "com" and "coc" are easy to mix up. Say it aloud. | C'est pour la langue, pas pour le sens : on mélange vite « compr », « com » et « coc ». Dis-le à voix haute.
+@food.12
+son | are | sont
+= cakes | galettes
+!idiom When you do not have what you want, be glad of what there is. | Quand on n'a pas ce qu'on veut, on se contente de ce qu'on a : faute de grives, on mange des merles.
+@food.13
+=c grandmother | grand-mère
+sirvo < servir
+más | more | encore, plus
+ya | now, already | maintenant, déjà
+= full | rassasié, plein
+!joke "I am full" does not stop a grandmother: she still brings two bowls. | « Je n'ai plus faim » n'arrête pas une grand-mère : elle sert encore deux assiettes.
+@food.14
+Respira < respirar
+Qué | what | que, qu'est-ce que
+= purple | violette
+!joke Somebody who cannot breathe turns purple. The green grape is worried about its friend. | Quelqu'un qui ne respire plus devient violet. Le raisin vert s'inquiète pour son ami.
+@food.15
+llena < lleno
+!idiom Whoever has eaten well is in a good mood. | Quand on a bien mangé, on est de bonne humeur : ventre plein, cœur content.
+@food.16 no
+=c guacamole | guacamole
+Agua | water | eau
+pasa < pasar
+adivine < adivinar
+se queda sin | goes without | n'aura pas de
+corazón | heart | cœur
+= avocado | avocat (le fruit)
+!pun Put the first word and "cate" together: agua + cate = aguacate. "Cate" means nothing here. | Mets ensemble le premier mot et « cate » : agua + cate = aguacate. « Cate » ne veut rien dire ici.
+~ aguacate | avocado | avocat (le fruit)
+@food.18
+Hierve < hervir
+ventana | window | fenêtre
+también | also, too | aussi
+@food.19
+preguntó | asked | a demandé
+opinaba | thought | pensais
+pedí | I asked for | j'ai demandé
+= tangent | tangente
+!idiom "Salirse por la tangente" is to talk about something else, so as not to answer. | « Salirse por la tangente », c'est parler d'autre chose pour ne pas répondre.
+@food.20
+hacen < hacer
+néctar | nectar | nectar
+Gracias | thank you | merci
+@home.1
+camino < caminar
+Comes | you eat | tu manges
+Tengo | I have | j'ai
+!pun In Spanish a table has "patas", like an animal. | En espagnol, une table a des « patas », comme un animal.
+~ patas | legs (of an animal or a table) | pattes ; pieds (de la table)
+@home.2
+Cierra < cerrar
+sabe | knows how to | sait
+bien | well, properly | bien
+@home.3
+dice | says | dit
+Nos vemos < verse
+= corner | coin
+!joke Two walls of a room meet at the corner, like two friends in the street. | Deux murs se rencontrent dans le coin, comme deux amis au coin de la rue.
+@home.4 no
+Ya ves | you see | tu vois
+adivinas < adivinar
+= keys | clés
+!pun "Ya ves" (you see) sounds the same as "llaves" (keys) in most places. You say the answer twice at the start. | « Ya ves » (tu vois) se prononce comme « llaves » (clés) presque partout. Tu dis la réponse deux fois au début.
+~ ya ves | you see | tu vois
+~ llaves | keys | clés
+@home.5
+mienten < mentir
+cocina | kitchen | cuisine
+movemos < mover
+Mudanza | moving house | déménagement
+!joke The boxes "lie": none has kitchen things in it, and one has the cat. | Les cartons « mentent » : rien de la cuisine dedans, et dans l'un il y a le chat.
+@home.6
+=c carton, box | brique, boîte
+=b cereal | céréales
+termine < terminar
+vacía < vacío
+desayunará | will have for breakfast | prendra au petit déjeuner
+refrigerador | fridge | réfrigérateur
+@home.7
+gotee | drips, leaks | goutte, fuit
+= sweet | doux
+!idiom "Hogar, dulce hogar": nowhere is as good as home. | « Hogar, dulce hogar » : on n'est jamais aussi bien que chez soi.
+@home.8
+!idiom At home, people often lack what they make for others. A smith should have iron knives. | Chez soi, on manque souvent de ce qu'on fait pour les autres : les cordonniers sont les plus mal chaussés.
+@home.9 no
+dice < decir
+= (te echo) de menos: I miss you | (te echo) de menos : tu me manques
+!pun "Techo" (roof) sounds like "te echo". "Te echo de menos" means "I miss you". | « Techo » (toit) sonne comme « te echo ». « Te echo de menos » veut dire « tu me manques ».
+~ techo | roof | toit
+~ te echo de menos | I miss you | tu me manques
+@home.10
+Casa | house | maison
+sigue < seguir
+contando < contar
+sin que lo miren | with nobody looking at it | sans qu'on le regarde
+@home.11
+enladrillado | covered with bricks | couvert de briques
+desenladrillará | will take the bricks off | enlèvera les briques
+buen < bueno
+!usage These long words are made for the game, from "ladrillo" (brick). Few people can say it fast. | Ces longs mots sont inventés pour le jeu, à partir de « ladrillo » (brique). Peu de gens le disent vite.
+~ ladrillo | brick | brique
+@body_health.1
+veo | I see | je vois
+como | I eat | je mange
+Bailo < bailar
+@body_health.2
+=b white | blancs
+Treinta | thirty | trente
+colina | hill | colline
+muerden < morder
+= teeth | dents
+@body_health.3
+Bebe < beber
+Tu | your | ton
+gracias | thanks | merci
+@body_health.4
+niñas | girls | filles
+cuentan < contar
+sin decir | without saying | sans dire
+= eyes | yeux
+!pun The "niña" of the eye is the pupil, the black part in the middle. So two "niñas" look out. | La « niña » de l'œil, c'est la pupille, le rond noir au milieu. Deux « niñas » regardent donc dehors.
+~ niña | girl; pupil of the eye | fille ; pupille de l'œil
+@body_health.5
+Naces < nacer
+se unen < unirse
+adulto | adult | adulte
+= bones | os
+@body_health.6
+=b doctor | docteur
+hace < hacer
+me | me | me
+= attention (hacer caso: to take notice) | attention (hacer caso : faire attention)
+!joke The doctor does just what the patient complains about: he takes no notice and calls the next one. | Le docteur fait exactement ce dont le patient se plaint : il l'ignore et appelle le suivant.
+@body_health.7
+Desayuna < desayunar
+come | have lunch, eat | déjeune, mange
+príncipe | prince | prince
+cena < cenar
+= beggar | mendiant
+!idiom Eat a lot in the morning and little in the evening. | Mange beaucoup le matin et peu le soir.
+@body_health.8
+señorita | young lady | demoiselle
+siempre | always | toujours
+Vive | she lives | elle vit
+= tongue | langue
+@body_health.9
+sacó | took out | a sorti
+violín | violin | violon
+empezado | begun | commencé
+= hen | poule
+!idiom "Piel de gallina" are the little bumps on the skin, from cold, fear or beauty. Here it was early: he had not played yet. | « Piel de gallina », c'est la chair de poule, de froid, de peur ou d'émotion. Ici, c'était tôt : il n'avait pas encore joué.
+@body_health.10
+=c chef | chef
+dijo | told, said | a dit
+parecía < parecer
+esponja | sponge | éponge
+= tongue | langue
+!idiom Whoever has "no hairs on the tongue" says what they think. | Celui qui « n'a pas de poils sur la langue » dit ce qu'il pense.
+@nature.1
+Salgo | I come out | je sors
+cantan | sing | chantent
+@nature.2
+hojas | leaves | feuilles
+nuevas | new | nouvelles
+pajaritos | little birds | petits oiseaux
+@nature.3
+pisan < pisar
+nadie | nobody | personne
+sin moverme < moverse
+= road, path | chemin
+@nature.4
+no has de | you are not going to | tu ne vas pas
+déjala < dejar
+!idiom Leave alone what is not for you. | Ne te mêle pas de ce qui n'est pas pour toi.
+@nature.5
+Sobre | on | sur
+bebe < beber
+un poco de | a bit of | un peu de
+@nature.6
+lleva | carries | transporte
+más | more | plus
+no se ve | you cannot see | on ne voit pas
+@nature.7
+alimente < alimentar
+saben | know how to | savent
+= backpacks | sacs à dos
+@nature.8
+se arrima < arrimarse
+cobija | shelters, covers | abrite
+!idiom Stay near good or strong people, and you will be looked after. | Reste près de gens bons ou puissants, et tu seras protégé.
+@nature.9
+baja | goes down | descend
+sombrero | hat | chapeau
+mira | looks at | regarde
+@nature.10
+pedí < pedir
+quise | I wanted | j'ai voulu
+hermano | brother | frère
+= elm (a tree without pears) | orme (un arbre sans poires)
+!idiom "Pedir peras al olmo" is to ask for the impossible. | « Pedir peras al olmo », c'est demander l'impossible.
+@animals.1
+duerme < dormir
+tengo | I have | j'ai
+= (female) cat | chatte
+@animals.2
+Digo | I say | je dis
+doy < dar
+@animals.3 no
+hace < hacer
+Qué | what | que, qu'est-ce que
+= Zumba (a dance class); it buzzes | la Zumba (une danse) ; elle bourdonne
+!pun "Zumba" is a dance class at the gym. It is also what a bee does: it buzzes. | La « Zumba » est un cours de danse. C'est aussi ce que fait l'abeille : elle bourdonne.
+~ zumba | it buzzes; Zumba | elle bourdonne ; la Zumba
+@animals.5
+comió < comer
+creas < creer
+ya | already | déjà
+= face | visage, mine
+@animals.6 no
+Cuál | which | quel
+= it scratches; spider | il griffe ; araignée
+!pun "Araña" is a spider, and also "it scratches". So the cat is a cat and a spider. | « Araña » veut dire araignée et aussi « il griffe ». Le chat est donc un chat et une araignée.
+~ araña | spider; it scratches | araignée ; il griffe
+@animals.7
+Vuelo < volar
+duermo | I sleep | je dors
+verás | you will see | tu verras
+= bat | chauve-souris
+@animals.8 no
+circo | circus | cirque
+miran | look | regardent
+ahí | there | là
+= spotlights | projecteurs
+!pun The pattern "foca, foco" looks like "gata, gato": she and he. But "foco" is a lamp, not a male seal. | « Foca, foco » ressemble à « gata, gato » : elle et lui. Mais « foco » est une lampe, pas un phoque mâle.
+~ foca | seal | phoque
+~ foco | spotlight | projecteur
+@animals.9
+Tres | three | trois
+tragaban < tragar
+trigal | wheat field | champ de blé
+= tigers | tigres
+!usage It is there for the tongue: "tr" seven times. | C'est pour la langue : « tr » revient sept fois.
+@animals.10
+=b to fly | voler
+puede | can | peut
+Pesa < pesar
+carta | letter | lettre
+@animals.11
+=c Mexico | Mexique
+crecer | grow | pousser
+de nuevo | again | de nouveau
+perdida < perdido
+= leg | patte
+@animals.12
+enterró < enterrar
+tierra | soil | terre
+cuidado | care | soin
+= looked at | a regardé
+@animals.13
+mira < mirar
+regalado | given as a present | offert
+= tooth | dent
+!idiom Do not complain about a present. A horse's teeth show how old it is. | Ne critique pas un cadeau : à cheval donné, on ne regarde pas les dents.
+@animals.14 no
+dice | says | dit
+vuelta | walk, turn | tour
+!pun "La manzana" is the apple, and also the block of houses in a street. For a worm, both are right. | « La manzana », c'est la pomme, et aussi le pâté de maisons. Pour un ver, les deux vont.
+~ manzana | apple; block of houses | pomme ; pâté de maisons
+@animals.15
+muerde < morder
+prefiere | prefers | préfère
+comprobarlo < comprobar
+= barks | aboie
+!idiom People who threaten loudly often do nothing. | Ceux qui menacent fort ne font souvent rien : chien qui aboie ne mord pas.
+@animals.16
+se duerme < dormirse
+se lo lleva < llevarse
+= current | courant
+!idiom Whoever does not pay attention loses the chance. | Qui ne fait pas attention perd sa chance.
+@animals.17
+Aquí | here | ici
+nadie | nobody | personne
+!idiom "Hay gato encerrado" means that something is being hidden. Here it was a real cat. | « Hay gato encerrado » veut dire qu'on cache quelque chose : il y a anguille sous roche. Ici, c'est un vrai chat.
+@animals.18
+se llama | is called | s'appelle
+dicen < decir
+Por qué | why | pourquoi
+= nobody, anyone | personne
+!joke The dog is really called "Password". The owner obeys the computer's advice in the wrong place. | Le chien s'appelle vraiment « Mot de passe ». Son maître obéit au mauvais endroit au conseil qu'on donne pour l'ordinateur.
+@animals.19
+lee < leer
+flor | flower | fleur
+pasa | turns | tourne
+= butterfly | papillon
+!pun "Hoja" is a leaf of a plant and a sheet of a book. | « Hoja » est la feuille d'une plante et la page d'un livre.
+~ hoja | leaf; page | feuille ; page
+@animals.21
+busques < buscar
+tres | three | trois
+cuatro | four | quatre
+= feet | pieds, pattes
+!idiom "Buscarle tres pies al gato" is to look for problems where there are none. | « Buscarle tres pies al gato », c'est chercher midi à quatorze heures.
+@colors_shapes.1
+amarillo | yellow | jaune
+cielo | sky | ciel
+morada < morado
+por qué no | why not | pourquoi pas
+@colors_shapes.2
+polar | polar | polaire
+son | are | sont
+@colors_shapes.3
+Qué le dice | what does ... say to | que dit
+= belt | ceinture
+!joke Look at the numbers: an 8 is a 0 with a tight belt. | Regarde les chiffres : un 8 est un 0 avec une ceinture serrée.
+@colors_shapes.4
+moneda | coin | pièce de monnaie
+se parecen a | look like | ressemblent à
+@colors_shapes.5
+mezclas < mezclar
+rojo | red | rouge
+marrón | brown | marron
+obtienes | you get | tu obtiens
+= orange | orange
+@colors_shapes.6
+dijo | said | a dit
+mires < mirar
+= changing; getting changed | en train de changer ; de me changer
+!pun A traffic light changes colour. "Me estoy cambiando" is also what you say when you are changing your clothes. | Un feu change de couleur. « Me estoy cambiando » se dit aussi quand on change de vêtements.
+~ me estoy cambiando | I am changing | je suis en train de me changer
+@colors_shapes.7
+Pintamos < pintar
+blanco | white | blanc
+Ahora | now | maintenant
+= near, close by | près
+!joke The dog touched the wet paint. | Le chien a touché la peinture fraîche.
+@colors_shapes.8
+Me puse | I went, I turned | je suis devenu
+tomate | tomato | tomate
+saludando < saludar
+!idiom "Rojo como un tomate": so ashamed that the face turns red. | « Rojo como un tomate » : rouge comme une tomate, de honte.
+@colors_shapes.9
+se despierta < despertarse
+azul | blue | bleu
+se cansa < cansarse
+se enoja | gets angry | se fâche
+@colors_shapes.10
+=b air | air
+Fui | I went | je suis allé
+mandaron < mandar
+aire acondicionado | air conditioning | climatisation
+= vicious | vicieux
+!idiom In a "círculo vicioso" each thing sends you back to the last one, without end. | Dans un « cercle vicieux », chaque chose te renvoie à la précédente, sans fin.
+@numbers_math.1
+Un < uno
+no hay | there is no | il n'y a pas de
+sofá | sofa | canapé
+@numbers_math.2
+Tengo | I have | j'ai
+@numbers_math.3
+hay | there are | y a-t-il
+Ocho | eight | huit
+= legs | pattes
+!pun "Patos" are ducks, "patas" are legs. One letter changes everything. | « Patos », ce sont des canards, « patas » des pattes. Une lettre change tout.
+~ patos | ducks | canards
+~ patas | legs (of animals) | pattes
+@numbers_math.4
+fracciones | fractions | fractions
+horas | hours | heures
+octavos | eighths | huitièmes
+= maths | mathématiques
+!joke "Ocho octavos" is eight eighths, and that is only one. One hour of sleep is not enough. | « Ocho octavos », huit huitièmes, ne font qu'un : une heure de sommeil ne suffit pas.
+@numbers_math.5 no
+dice | says | dit
+tienes que < tener que
+ser | to be | être
+= sincere | sincère
+!pun "Sincero" (honest) sounds like "sin cero" (without zero). Take the zero from 10 and you have 1. | « Sincero » (sincère) sonne comme « sin cero » (sans zéro). Sans son zéro, 10 devient 1.
+~ sincero | sincere, honest | sincère
+~ sin cero | without zero | sans zéro
+@numbers_math.6
+número entero | whole number | nombre entier
+añade < añadir
+diez | ten | dix
+segundo | second | seconde
+@numbers_math.8
+construyen | build | construisent
+celdas | cells | alvéoles
+huecos | gaps | vides
+@numbers_math.9
+aprendí < aprender
+Olvidarlo < olvidar
+todavía | even, still | encore
+!idiom "En un dos por tres" means very quickly. | « En un dos por tres » veut dire très vite : en un clin d'œil.
+@time_calendar.1
+forman | make up | forment
+solo | only | seulement
+@time_calendar.2
+Son las doce | it is twelve | il est minuit (douze heures)
+incluido | included | compris
+@time_calendar.3
+Tengo | I have | j'ai
+no sé | I cannot, I do not know how to | je ne sais pas
+números | numbers | chiffres
+= clock | horloge
+!pun The hands of a clock are called "agujas" in Spanish, the same as sewing needles. | Les aiguilles de l'horloge s'appellent « agujas », comme celles pour coudre. En français aussi !
+~ agujas | needles; hands of a clock | aiguilles (à coudre, de l'horloge)
+@time_calendar.4 no
+mes | month | mois
+cuatro | four | quatre
+trampa | trick, trap | piège
+= May | mai
+!joke You think of days, but the riddle counts letters. February has the fewest days, "mayo" the fewest letters. | Tu penses aux jours, mais la devinette compte les lettres. Février a le moins de jours, « mayo » le moins de lettres.
+@time_calendar.5 no
+Qué | which | quelle
+va | goes, comes | vient
+= Wednesday | mercredi
+!pun The planet "Marte" (Mars) sounds like "martes" (Tuesday). After Tuesday comes Wednesday. | La planète « Marte » (Mars) sonne comme « martes » (mardi). Après mardi vient mercredi.
+~ Marte | Mars | Mars
+~ martes | Tuesday | mardi
+@time_calendar.6
+=b alarms | réveils
+Puse | I set | j'ai mis
+levantarme < levantarse
+apagué < apagar
+todas | all | toutes
+= asleep | endormi
+!joke Turning off five alarms in your sleep is not what "efficient" means. | Éteindre cinq réveils en dormant, ce n'est pas vraiment être efficace.
+@time_calendar.7
+dejes < dejar
+puedas | you can | tu peux
+!idiom Do things now and do not wait. | Fais les choses tout de suite, sans attendre.
+@time_calendar.8
+=c alarm | réveil
+No por | not because | ce n'est pas parce que
+pon | set | mets
+= dawns, the day begins | le jour se lève
+!idiom Hurrying does not make things happen sooner. | Se presser ne fait pas arriver les choses plus vite.
+@time_calendar.9
+Cuando | when | quand
+inclinada < inclinado
+@time_calendar.10
+día | day | jour
+solo#1 | only | seulement
+!pun "Solo" means "only" the first time and "alone" the second time. | « Solo » veut dire « seulement » la première fois et « seul » la deuxième.
+~ solo | only; alone | seulement ; seul
+@travel_places.1
+libro | book | livre
+ganas | wish, desire | envie
+hacer | to do | faire
+= nothing | rien
+@travel_places.2
+Al fondo | at the back | au fond
+está | is | est
+= bathroom | toilettes
+@travel_places.3
+Tengo | I have | j'ai
+Llevo | I carry | je transporte
+pájaro | bird | oiseau
+@travel_places.4
+bonito | nice, pretty | joli
+cerca | near, close | près
+Besos | kisses | bisous
+= suitcase | valise
+!joke The luggage went somewhere else, and she writes it as if it were nothing. | La valise est partie ailleurs, et elle l'écrit comme si ce n'était rien.
+@travel_places.5
+a las siete | at seven | à sept heures
+Vacaciones | holidays | vacances
+= leaves | part
+@travel_places.6
+Subo < subir
+bajo < bajar
+me canso | I get tired | je me fatigue
+nunca | never | jamais
+= lift | ascenseur
+@travel_places.7
+vamos | are we going | allons-nous
+Al | to the | à l'
+taxi | taxi | taxi
+@travel_places.8
+siga derecho | go straight on | continuez tout droit
+cruce < cruzar
+río | river | rivière
+calles | streets, blocks | rues
+@travel_places.9
+=c May | mai
+Quisiera | I would like | je voudrais
+doble | double | double
+mar | sea | mer
+= to book | réserver
+@travel_places.10 no
+animal | animal | animal
+siempre | always | toujours
+ratito | little while | petit moment
+!pun "Un ratito" is a little while. It looks like a small "rato" or "ratón": as if it were a little mouse. | « Un ratito », c'est un petit moment. On dirait le nom d'une petite souris, « ratón ».
+~ ratito | little while | petit moment
+~ ratón | mouse | souris
+@travel_places.11
+=c Argentina | Argentine
+caídas | falls | chutes
+son | are | sont
+unas | about | environ
+= Iguazú, a river | Iguazú, un fleuve
+@travel_places.12
+Hora | hour | heure
+cantamos < cantar
+jugamos < jugar
+nadie | nobody | personne
+Faltan < faltar
+= speaks | parle
+!joke Each hour the mood in the car gets worse, and six hours are still to come. | À chaque heure, l'ambiance baisse, et il reste six heures.
+@travel_places.13
+Baje | go down | descendez
+cerrada < cerrado
+luces | lights | lumières, phares
+= bend | virage
+@travel_places.14
+llevan < llevar
+= Rome | Rome
+!idiom There are many ways to reach the same thing. | On peut arriver au même but de plusieurs façons.
+@travel_places.15
+Caminante | walker | marcheur
+se pierde < perderse
+encuentra < encontrar
+mejor | best | meilleure
+@travel_places.16
+cuatro | four | quatre
+playa | beach | plage
+= eyes | yeux
+!idiom "En un abrir y cerrar de ojos" means very fast. They packed too fast: coats for the beach! | « En un abrir y cerrar de ojos » : en un clin d'œil. Ils ont fait la valise trop vite : des manteaux pour la plage !
+@travel_places.17
+alta < alto
+suben < subir
+escaleras | stairs | escaliers
+pausa | pause, rest | pause
+= Bolivia | Bolivie
+@travel_places.18
+se fue | left | est parti
+se quedan | stay behind | restent
+@travel_places.19
+Pensábamos | we meant to | nous pensions
+nos dieron las doce | it was twelve before we knew | il était déjà midi
+= flutes | flûtes
+!idiom "Entre pitos y flautas": with one little thing and another, the time went by. | « Entre pitos y flautas » : entre une chose et l'autre, le temps a passé.
+@travel_places.20
+=c nine | neuf
+he perdido < perder
+ruego < rogar
+empiecen | begin | commencez
+motivos ajenos a mi voluntad | reasons beyond my control | raisons indépendantes de ma volonté
+@travel_places.21
+guitarra | guitar | guitare
+ruedan | roll | roulent
+= railway | chemin de fer
+!usage It trains the strong Spanish "r". Say it fast. | Cela entraîne le « r » roulé espagnol. Dis-le vite.
+@work.1
+levanto < levantarse
+hago | I make | je fais
+= baker | boulanger
+@work.2
+de 9 a 6 | from 9 to 6 | de 9 h à 18 h
+= open | ouvert
+@work.3 no
+dice | says | dit
+tuya < tuyo
+mía | mine | à moi
+= impression; print | impression
+!pun "Impresión" is a printed page and also a feeling. "¿Es impresión mía?" means "am I only imagining it?" | « Impresión » est une feuille imprimée et aussi un sentiment. « ¿Es impresión mía? » : est-ce que je me fais des idées ?
+~ impresión | print; impression | impression (sur papier ; dans la tête)
+@work.4
+Llego | I arrive | j'arrive
+rojo | red | rouge
+fuerte | loud, strong | fort
+= firefighter | pompier
+@work.5
+primer | first | premier
+invité | I invited | j'ai invité
+sobró | was left over | restait
+compré | I bought | j'ai acheté
+@work.6
+Presentación | presentation | présentation
+importante | important | importante
+Bienbenidos | (wrong) welcome | (faux) bienvenue
+= mistakes | fautes
+!misspelt "Bienbenidos" is wrong on purpose: it is written "bienvenidos". B and v sound the same in Spanish. | « Bienbenidos » est faux exprès : on écrit « bienvenidos ». En espagnol, b et v se prononcent pareil.
+~ Bienbenidos | wrong spelling | mal écrit
+~ Bienvenidos | welcome | bienvenue
+@work.7 no
+electricista | electrician | électricien
+siga < seguir
+= current | courant
+!pun "La corriente" is the electric current. "Seguirle la corriente" to someone is to say yes to everything they say. | « La corriente » est le courant électrique. « Seguirle la corriente » à quelqu'un, c'est lui dire oui pour tout.
+~ seguir la corriente | to go along with someone | aller dans le sens de quelqu'un
+@work.8
+tus | your | tes
+deja en paz | leave alone | laisse tranquille
+= shoes | chaussures
+!idiom Do what you know how to do, and leave the rest to others. | Fais ce que tu sais faire et laisse le reste aux autres : chacun son métier.
+@work.9
+aprieta < apretar
+= takes on, embraces | embrasse, entreprend
+!idiom Whoever starts too many things does none of them well. | Qui commence trop de choses n'en fait aucune bien : qui trop embrasse mal étreint.
+@work.10
+casi listo | almost ready | presque prêt
+jefa | boss (a woman) | cheffe
+cuesta < costar
+= little bell | grelot
+!idiom "Ponerle el cascabel al gato" is to do the difficult thing that nobody dares to do. | « Ponerle el cascabel al gato », c'est oser faire la chose difficile que personne ne veut faire.
+@school_science.1
+sándwich | sandwich | sandwich
+Mochila | backpack | sac à dos
+= pencil | crayon
+@school_science.2
+no hay | there is no | il n'y a pas
+Quita < quitar
+@school_science.3
+me gasto | I wear away | je m'use
+= rubber | gomme
+@school_science.4
+puedes | can you | peux-tu
+firmar | sign | signer
+Claro | of course | bien sûr
+= marks | notes
+!joke The marks are bad. Dad should sign them without seeing them. | Les notes sont mauvaises. Papa doit les signer sans les voir.
+@school_science.6
+se pegan < pegarse
+papel | paper | papier
+hermano | brother | frère
+= magnets | aimants
+@school_science.7
+dime | tell me | dis-moi
+íes | letters i | lettres i
+= word | mot
+!joke Jaimito says that it is very difficult. By chance his answer is right: "dificilísimo" has five i's. | Jaimito dit que c'est très difficile. Sa réponse est juste : « dificilísimo » a cinq i.
+@school_science.8
+nace < nacer
+escribe | writes | écrit
+exámenes < examen
+= knowing | en sachant
+!idiom We all have to learn, so do not be ashamed. | Tout le monde doit apprendre, il n'y a pas de honte.
+@school_science.9
+se fue | went off | est parti
+acabamos < acabar
+mucho | a lot | beaucoup
+= branches | branches
+!idiom "Irse por las ramas" is to talk about other things and not come to the point. | « Irse por las ramas », c'est parler d'autre chose sans arriver au sujet.
+@school_science.10
+borró | wiped | a effacé
+fechas | dates | dates
+luz | light | lumière
+sin prisa | without hurry | sans se presser
+= chalk | craie
+@feelings.1
+estoy | I am | je suis
+volvió | came back | est revenue
+@feelings.2
+ser | being | être
+guardo < guardar
+chocolate | chocolate | chocolat
+= friend (a girl) | amie
+@feelings.3
+salgo | I come out | je sors
+sola < solo
+contagiosa < contagioso
+= laughter | rire
+@feelings.4 no
+entiende < entender
+Por qué | why | pourquoi
+otra | another | une autre
+!joke He talks about his trousers as if they were a friend. They just do not fit him. | Il parle de son pantalon comme d'un ami. Il n'est simplement pas à sa taille.
+@feelings.5
+avisarme < avisar
+Descansa | rest | repose-toi
+Una carta | a letter | une lettre
+@feelings.6
+=c sofa | canapé
+Más vale | it is better | il vaut mieux
+se quedó con < quedarse con
+todo | all, the whole | tout
+= accompanied, in company | accompagné
+!idiom It is better to be alone than with people who are bad for you. | Il vaut mieux être seul que mal accompagné.
+@feelings.7
+buena < bueno
+= face | visage, mine
+!idiom When things go badly, keep smiling. | Quand tout va mal, garde le sourire : contre mauvaise fortune, bon cœur.
+@feelings.8
+Está | he is | il est
+encontró | found | a trouvé
+billete | banknote | billet
+abrigo | coat | manteau
+= new | neufs
+!idiom Children love new shoes, so this means very happy. | Les enfants adorent les chaussures neuves : cela veut dire très content.
+@feelings.9
+escribo | I write | j'écris
+deja | leaves | laisse
+= goodbye | adieu
+@feelings.10
+contó | told | a raconté
+se quitó | took off | s'est enlevé
+por desgracia | unfortunately | malheureusement
+!idiom "Quitarse un peso de encima" is to feel free of a worry. The backpack was still as heavy. | « Quitarse un peso de encima », c'est se libérer d'un souci. Le sac, lui, pèse toujours autant.
+@clothing.1
+Ponte | put on | mets
+@clothing.2
+Vamos | we go | nous allons
+Tenemos | we have | nous avons
+hablamos | speak | parlons
+= shoes | chaussures
+!pun A shoe has a "lengua" too, the soft part under the laces. | Une chaussure a aussi une « lengua », une languette.
+~ lengua | tongue (in the mouth, of a shoe) | langue ; languette
+@clothing.3 no
+Qué | what (a) | quelle
+más | so, more | si, plus
+= wretched; dragged along the ground | misérable ; traînée par terre
+!pun "Una vida arrastrada" is a hard life. A shoe is also really dragged along the ground. | « Una vida arrastrada » est une vie dure. Et une chaussure est vraiment traînée par terre.
+~ arrastrada | wretched; dragged along | misérable ; traînée
+@clothing.4
+ojal | buttonhole | boutonnière
+cierro < cerrar
+me caigo < caerse
+debajo de | under | sous
+@clothing.5
+eligió#1 < elegir
+Yo | I | moi, je
+Foto | photo | photo
+= eyes | yeux
+!joke Everything was chosen for him, so he chose the one thing left: to spoil the photo. | On a tout choisi pour lui. Il lui restait une chose à choisir : rater la photo.
+@clothing.7
+Me queda bien < quedar bien
+Muy bien | very good | très bien
+probador | fitting room | cabine d'essayage
+= curtain | rideau
+!joke He put on the curtain of the fitting room instead of the clothes. | Il a mis le rideau de la cabine au lieu du vêtement.
+@clothing.8
+se vista < vestirse
+se queda | stays | reste
+= silk | soie
+!idiom Fine clothes do not change who you are. | De beaux habits ne changent pas qui tu es.
+@clothing.9
+ayuda < ayudar
+entrar | to get in | entrer
+fiesta | party | fête
+disfraces < disfraz
+= habit (a monk's clothes) | habit (de moine)
+!idiom Clothes do not tell who somebody is. But for a fancy-dress party they help. | Les vêtements ne disent pas qui on est. Mais pour une fête déguisée, ils aident.
+@clothing.10
+=c nap | sieste
+espera | waits | attend
+boleto | ticket | ticket
+media siesta | half a nap | une demi-sieste
+= hanger | cintre
+@weather.1
+Caigo | I fall | je tombe
+mojo | I wet | je mouille
+canto | I sing | je chante
+@weather.2
+Mira < mirar
+Llueve < llover
+@weather.3 no
+hace | does | fait
+pica | itches | démange
+Se rasca < rascarse
+= skyscraper | gratte-ciel
+!pun "Rascacielos" is made of "rascar" (scratch) and "cielos" (skies). The cloud uses it to scratch. | « Rascacielos » vient de « rascar » (gratter) et « cielos » (ciels), comme gratte-ciel. Le nuage se gratte avec.
+~ rascar | to scratch | gratter
+~ rascacielos | skyscraper | gratte-ciel
+@weather.4
+=c impossible | impossible
+encontrar | to find | trouver
+copos | flakes | flocons
+cae < caer
+camino | path, way | chemin
+@weather.5
+= goods, plenty | biens, abondance
+!idiom When it snows a lot, the fields have water and the harvest is good. | Quand il neige beaucoup, les champs ont de l'eau et la récolte est bonne.
+@weather.6
+Viene | is coming | arrive
+Meter | bring in | rentrer
+macetas | flowerpots | pots de fleurs
+hamaca | hammock | hamac
+@weather.7
+viene | comes | vient
+hermano | brother | frère
+!idiom After bad times come quiet ones. The brother's drums are the next storm. | Après la pluie, le beau temps. La batterie du frère est l'orage suivant.
+@weather.8
+llueve | it rains | il pleut
+plantan | plant | plantent
+maíz | corn | maïs
+= liking, taste | goût
+!idiom You can never please everybody. | On ne peut jamais plaire à tout le monde.
+@weather.9
+entra | comes in | entre
+casa | house | maison
+se quita < quitarse
+@weather.10
+te preocupes | worry | t'inquiète
+te ahogas | you are drowning | tu te noies
+encima | on top of that | en plus
+!idiom "Ahogarse en un vaso de agua" is to make a big problem of a small one. | « Ahogarse en un vaso de agua » : se noyer dans un verre d'eau, faire un drame de rien.
+@actions.1
+teléfono | phone | téléphone
+Plan | plan | programme
+= to look at | regarder
+@actions.2
+zoológico | zoo | zoo
+@actions.3
+haces | you do | tu fais
+abierta < abierto
+se pega | is catching | c'est contagieux
+= yawn | bâillement
+@actions.4
+haciendo | doing | en train de faire
+terminé < terminar
+Es que | it is because | c'est que
+= you did | tu as fait
+!joke How can you not have finished doing nothing? | Comment peut-on ne pas avoir fini de ne rien faire ?
+@actions.5
+busca < buscar
+encuentra < encontrar
+pasado | last, past | dernier, passé
+= keys | clés
+!idiom Whoever makes the effort gets what they want. And things you no longer need turn up by themselves. | Qui fait l'effort trouve. Et ce dont on n'a plus besoin réapparaît tout seul.
+@actions.6
+cuenta | count | compte
+cuentas | you tell | tu racontes
+= you tell | tu racontes
+!pun "Contar" is both to tell and to count. So you count the stories that you tell. | « Contar » veut dire raconter et compter. Tu comptes donc les contes que tu racontes.
+~ contar | to tell; to count | raconter ; compter
+@actions.7
+hay | there is | il y a
+= done, deed | fait, acte
+!idiom It is easy to say something and much harder to do it. | Il est facile de dire, bien plus dur de faire.
+@actions.8
+hacen | make | font
+garabato | scrawl | gribouillage
+mural | wall painting | peinture murale
+!idiom When too many people do the same work, it goes wrong. | Quand trop de gens font le même travail, il est raté.
+@actions.9
+dejar | to leave | laisser
+abierta | open | ouverte
+ponerse a | to start to | se mettre à
+= to wait | attendre
+@actions.10
+solo | only | seulement
+salió < salir
+bicicleta | bicycle | vélo
+= a quick look | un coup d'œil
+!idiom "Echar un vistazo" is to look at something quickly. | « Echar un vistazo », c'est jeter un coup d'œil.
+@gardening.1
+Planté < plantar
+salió | came out | est sortie
+@gardening.2
+Tengo | I have | j'ai
+ayudo < ayudar
+jardín | garden | jardin
+= earthworm | ver de terre
+@gardening.3 no
+se llame < llamarse
+deje plantado | stands him up | lui pose un lapin
+!pun "Dejar plantado" is not to come to a date. The words say "leave planted", like the rose of a gardener. | « Dejar plantado », c'est poser un lapin. Mot à mot « laisser planté », comme une rose de jardinier.
+~ dejar plantado | to stand someone up | poser un lapin
+~ plantado | planted | planté
+@gardening.4
+Pedir | ask | demander
+balcón | balcony | balcon
+le gusta | she likes | elle aime
+= waters | arrose
+!joke One of the plants has a name and likes the radio: the owner loves her plants very much. | Une des plantes a un nom et aime la radio : sa propriétaire l'adore.
+@gardening.5
+sale | comes out | sort
+irrita | irritates | irrite
+se defiende < defenderse
+= onion | oignon
+@gardening.6
+paso | way in, passage | passage
+saben | know how to | savent
+= lettuces | laitues
+!joke The garden warns the snails: the lettuces count themselves and will notice if one is eaten. | On prévient les escargots : les laitues se comptent et verront s'il en manque une.
+@gardening.7
+= April | avril
+!idiom In April it rains often. It rhymes: "abril, mil". | En avril, il pleut souvent. Et cela rime : « abril, mil ».
+@gardening.8
+siembra < sembrar
+recoge < recoger
+tempestades | storms | tempêtes
+calabacines | courgettes | courgettes
+= winds | vents
+!idiom Whoever does harm gets more harm back. With courgettes it is simply true. | Qui fait le mal en reçoit plus encore : qui sème le vent récolte la tempête. Avec les courgettes, c'est vrai aussi.
+@gardening.9
+Poda < podar
+pide | asks for | demande
+hoja | leaf | feuille
+= rose bush | rosier
+@gardening.10
+=b restaurant | restaurant
+hora y media | an hour and a half | une heure et demie
+raíces < raíz
+regaba < regar
+= planted (stood up) | planté (à attendre)
+!pun "Dejar plantado" is not to come to a date. He waited so long that he feels like a real plant, with roots and water. | « Dejar plantado », c'est poser un lapin. Il a tant attendu qu'il se sent comme une vraie plante, avec des racines et de l'eau.
+~ dejar plantado | to stand someone up | poser un lapin
+@crochet_knitting.1
+roja | red | rouge
+mucha paciencia | a lot of patience | beaucoup de patience
+tejer | to knit | tricoter
+= needles | aiguilles
+@crochet_knitting.2
+hizo | made | a fait
+Pica < picar
+me encanta | I love it | je l'adore
+@crochet_knitting.3 no
+sube < subir
+baja < bajar
+tejer | to knit | tricoter
+no sirve para | it is no use for | ça ne sert pas à
+= penknife | couteau, rasoir
+!pun Say "lana baja" fast: you hear "la navaja", the penknife. | Dis « lana baja » vite : on entend « la navaja », le couteau.
+~ lana baja | wool goes down | la laine descend
+~ la navaja | the penknife | le couteau
+@crochet_knitting.4
+Monta | cast on | monte
+teje | knit | tricote
+Cuando | when | quand
+para | stop | arrête
+= stitches | mailles
+@crochet_knitting.5
+aburrida < aburrido
+cuenta < contar
+a sí misma | herself | elle-même
+= falls asleep | s'endort
+!joke People who cannot sleep count sheep. The sheep has only herself to count. | Pour dormir, on compte des moutons. Le mouton n'a que lui-même à compter.
+@crochet_knitting.6
+Empecé | I started | j'ai commencé
+Ahora | now | maintenant
+más | more | plus
+pensaba | I thought | je pensais
+!joke The sweater grew too big and turned into a blanket. She says that the boyfriend is the one who is big. | Le pull est devenu trop grand, c'est une couverture. Elle dit que c'est le copain qui est grand.
+@crochet_knitting.7
+hila < hilar
+vieja | old woman | vieille
+acabo < acabar
+= tuft of wool | flocon de laine
+!idiom With patience, small steps finish big work. | Avec de la patience, petit à petit, on finit un grand travail.
+@crochet_knitting.8
+Perdí < perder
+conversación | conversation | conversation
+contando | counting | en comptant
+asintieron | nodded | ont fait oui de la tête
+!pun "Perder el hilo" is to lose the thread of what you hear. Whoever knits has a real thread too. | « Perder el hilo », c'est perdre le fil de ce qu'on entend. Qui tricote a aussi un vrai fil.
+~ hilo | thread, yarn | fil
+@crochet_knitting.9
+Rueda < rodar
+Por fin | at last | enfin
+propia < propio
+luna | moon | lune
+= ball of wool | pelote de laine
+@crochet_knitting.10
+tejedora | knitter | tricoteuse
+supe | I knew | j'ai su
+esperaba | awaited | attendait
+larga < largo
+= to sew | coudre
+!idiom "Es coser y cantar" means that something is very easy. When an expert says it, be careful. | « Es coser y cantar » veut dire que c'est très facile. Quand un expert le dit, méfie-toi.
+@cooking.1
+limones < limón
+fría < frío
+agua | water | eau
+@cooking.2
+Para | for | pour
+sopa | soup | soupe
+flan | caramel custard | flan au caramel
+@cooking.3
+cocina#1 < cocinar
+lava < lavar
+yo | I | moi, je
+= plates, dishes | assiettes, vaisselle
+@cooking.4
+Aplasta < aplastar
+añade < añadir
+aguacates | avocados | avocats
+cebolla | onion | oignon
+Escóndelo < esconder
+@cooking.5 no
+Cuál | which | quel
+más | most | plus
+!pun "Expreso" is a strong coffee. "Ex-preso" is a man who was in prison. | « Expreso » est un café serré. « Ex-preso », c'est un ancien prisonnier.
+~ expreso | espresso coffee | café expresso
+~ ex preso | former prisoner | ancien prisonnier
+@cooking.6
+Sacar | take out | sortir
+refrigerador | fridge | réfrigérateur
+calma | calm | calme
+!joke At 12 the guests come. By then nothing has gone well, so he must act calm. | À 12 heures, les invités arrivent. Rien ne va, alors il faut jouer le calme.
+@cooking.7
+buen | good | bonne
+no hay | there is no | il n'y a pas de
+= hard, stale | dur, rassis
+!idiom When you are really hungry, everything tastes good. | Quand on a vraiment faim, tout est bon.
+@cooking.8
+cada | each | chaque
+pasa | he walks past | il passe
+ocho | eight | huit
+!idiom "Se le hace agua la boca": he wants to eat it so much that his mouth is wet. | « Se le hace agua la boca » : il en a l'eau à la bouche.
+@cooking.9
+por un rato | for a while | pour un moment
+mamá | mum | maman
+= dough | pâte
+@cooking.10
+=b restaurant | restaurant
+Le dimos | we gave it | nous lui avons donné
+perdiendo < perder
+acabamos | in the end we | nous avons fini par
+eligiendo < elegir
+= omelette | omelette
+!idiom "Darle la vuelta a la tortilla" is to change a bad situation into the opposite. | « Darle la vuelta a la tortilla », c'est renverser la situation.
+@music.1
+=b re, a note | ré, une note
+= sol, a note | sol, une note
+- notas
+Las | the | les
+@music.2
+toco | I play | je joue de
+canta | sings | chante
+lloran | cry | pleurent
+@music.3
+Cien | a hundred | cent
+toco | I touch | je touche
+@music.4
+Sábado | Saturday | samedi
+Llevar | take, bring | emporter
+vamos a | we are going to | nous allons
+@music.5
+marimba | marimba (like a xylophone) | marimba (comme un xylophone)
+se toca | is played | se joue
+golpeando < golpear
+suena | sounds | sonne
+afinada | in tune | accordée
+@music.6
+=c concert | concert
+lleva | takes, carries | emporte
+llegar a | to reach | atteindre
+altas < alto
+= ladder | échelle
+!pun "Notas altas" are high notes. For those you need a good voice, not a ladder. | Les « notas altas » sont les notes aiguës (hautes). Il faut une belle voix, pas une échelle.
+~ alto | high, tall | haut ; aigu
+@music.7
+canta < cantar
+espanta < espantar
+a veces | sometimes | parfois
+= troubles | maux, soucis
+!idiom Singing makes you feel better. If you sing badly, it also sends the listeners away. | Chanter console : qui chante son mal enchante. Si on chante mal, cela fait aussi fuir le public.
+@music.8
+misma | same | même
+de acuerdo | in agreement | d'accord
+nadie | nobody | personne
+!idiom "La misma canción de siempre": the same thing again and again. | « La misma canción de siempre » : toujours la même chanson, la même chose chaque fois.
+@music.9
+Calla < callar
+hizo | made | a fait
+canto | song | chant
+vuelve < volver
+@music.10
+ensaya | practises | répète
+trompeta | trumpet | trompette
+dice | says | dit
+eligió | he chose | il a choisi
+= place, part | endroit, partie
+!idiom "Irse con la música a otra parte" is to go away and bother someone else. He went to my wall. | « Irse con la música a otra parte », c'est aller déranger ailleurs. Il est allé contre mon mur.
+@sports.1
+Trae < traer
+@sports.2
+Tengo | I have | j'ai
+pedales | pedals | pédales
+gasolina | petrol | essence
+uso | I use | j'utilise
+@sports.3 no
+practican < practicar
+Qué | which | quel
+= sport | sport
+!pun "Hormigatletismo" is an invented word: hormiga (ant) and atletismo (athletics) in one. | « Hormigatletismo » est un mot inventé : hormiga (fourmi) et atletismo (athlétisme) réunis.
+~ hormiga | ant | fourmi
+~ atletismo | athletics | athlétisme
+@sports.4
+conocí | I met | j'ai fait la connaissance de
+no sabía | I did not know | je ne savais pas
+pienso | I plan to | je pense
+= to forget | oublier
+!joke After the first training everything hurts, even muscles you never noticed. | Après le premier entraînement, tout fait mal, même des muscles jamais remarqués.
+@sports.5
+cruza | crosses | traverse
+casi siempre | almost always | presque toujours
+se convierte en | becomes | devient
+= queen | reine, dame
+@sports.6
+Ganaron < ganar
+Después | after | après
+partido | match | match
+= we lost | nous avons perdu
+!joke Nobody asked about the style. He found something good to say about a defeat. | Personne n'a parlé de style. Il a trouvé quelque chose de bien à dire d'une défaite.
+@sports.7
+sino | but | mais
+participar | to take part | participer
+decía | used to say | disait
+!idiom People say it to those who lose. This team knew it well, because it always lost. | On le dit à ceux qui perdent. Cette équipe le savait bien : elle perdait toujours.
+@sports.8
+Tiró < tirar
+manzana | apple | pomme
+no se puede | you cannot | on ne peut pas
+sin | without | sans
+= towel | serviette, éponge
+!idiom "Tirar la toalla" is to give up, as in boxing. | « Tirar la toalla », c'est jeter l'éponge, abandonner.
+@sports.9
+Salta < saltar
+segundo | second | seconde
+ya | already, now | déjà
+@sports.10
+corras < correr
+proyecto | project | projet
+tú | you | toi
+sin | without | sans
+= distance (long) | fond (longue distance)
+!idiom A "carrera de fondo" is a long race. It also means work that takes a long time. | Une « carrera de fondo » est une course de fond. Cela se dit aussi d'un travail très long.
+@astronomy.1
+redonda < redondo
+nadie puede | nobody can | personne ne peut
+@astronomy.2
+=b Venus | Vénus
+Vi < ver
+muy | very | très
+Papá | dad | papa
+@astronomy.3
+colmo | height, worst thing | comble
+no tiene < tener
+!pun "Espacio" is the space between the stars, and also room to put things in. | « Espacio » est l'espace entre les étoiles, et aussi la place pour mettre des choses.
+~ espacio | space; room | espace ; place
+@astronomy.4
+cabrían < caber
+planetas | planets | planètes
+Tierra | Earth | Terre
+dentro | inside | dedans
+= Jupiter | Jupiter
+@astronomy.5
+quietas | still | immobiles
+inquietas | restless | agitées
+durmiendo | sleeping | en dormant
+despiertas < despierto
+= stars | étoiles
+@astronomy.6
+tarda < tardar
+Sol | sun | soleil
+vas con ella | you go with it | tu vas avec elle
+@astronomy.7
+verde | green | vert
+hija | daughter | fille
+quitó | took away | a enlevé
+uva | grape | raisin
+!joke The unknown planet was a grape on the glass of the telescope. | La planète inconnue était un grain de raisin sur la lentille du télescope.
+@astronomy.8
+desde aquí | from here | d'ici
+se ve | looks | paraît
+preciosa < precioso
+contestó | answered | a répondu
+!idiom "Estar en la luna" is not to pay attention. The boy answers as if he were really there. | « Estar en la luna », c'est être dans la lune, ne pas écouter. L'enfant répond comme s'il y était vraiment.
+@astronomy.9
+Pasa < pasar
+Volverá < volver
+nadie | nobody | personne
+recuerde < recordar
+frío | cold | froid
+@astronomy.10
+=b cheese | fromage
+prometió < prometer
+luna | moon | lune
+estrellas | stars | étoiles
+redondo | round | rond
+= brought | a apporté
+!idiom To promise the moon is to promise things that nobody can give. A cheese is at least as round as the moon. | Promettre la lune, c'est promettre l'impossible. Un fromage est au moins rond comme elle.
+@world.1
+nada de | no, none of | pas de
+@world.2
+como | I eat | je mange
+bambú | bamboo | bambou
+ruedo | I roll | je roule
+@world.3 no
+Cuál | which | quel
+= dolphin | dauphin
+!pun "Delfín" (dolphin) sounds like "del fin" (of the end). | « Delfín » (dauphin) sonne comme « del fin » (de la fin).
+~ delfín | dolphin | dauphin
+~ del fin | of the end | de la fin
+@world.4
+cubre < cubrir
+tres cuartos | three quarters | trois quarts
+la llamamos así | we call it that | nous l'appelons ainsi
+!pun "Tierra" is the name of our planet, and also soil and land. But it is mostly water. | « Tierra » est le nom de notre planète, et aussi la terre, le sol. Pourtant, elle est surtout faite d'eau.
+~ Tierra | Earth; land, soil | Terre ; terre, sol
+@world.5
+empieza | starts | commence
+conteste < contestar
+autobús | bus | bus
+= it is forbidden | il est interdit
+@world.6
+Tomaremos | we will drink | nous prendrons
+día | day | jour
+café | coffee | café
+por error | by mistake | par erreur
+@world.7
+haz < hacer
+vieres < ver
+= you go | tu vas
+!idiom In a new place, do as the people there do. "Fueres" and "vieres" are old forms, used only in sayings. | Ailleurs, fais comme les gens du lieu : à Rome, fais comme les Romains. « Fueres » et « vieres » sont de vieilles formes, gardées dans les dictons.
+@world.8
+dijo | said | a dit
+mirando | looking at | en regardant
+cajón | drawer | tiroir
+calcetines < calcetín
+= pair, partner | paire, moitié
+!idiom People look for others like them: birds of a feather. In the sock drawer one is always missing. | Qui se ressemble s'assemble. Dans le tiroir à chaussettes, il en manque toujours une.
+@world.9
+Llegó | he arrived | il est arrivé
+vecino | neighbour | voisin
+más tarde | later | plus tard
+= pine tree | pin
+!idiom "En el quinto pino" means very far away. | « En el quinto pino » veut dire très loin, au bout du monde.
+@world.10
+amarillo | yellow | jaune
+dobla | turns | tourne
+callan | keep silent | taisent
+misma | same | même
+@chemistry.1
+Usa < usar
+comas < comer
+No | do not | ne ... pas
+@chemistry.2
+blanca < blanco
+vengo | I come | je viens
+@chemistry.3
+también | too, also | aussi
+química | chemistry | chimie
+Es | it is | c'est
+@chemistry.4 no
+Cómo | how | comment
+despiden < despedirse
+!pun "Ácido un placer" sounds like "ha sido un placer", it has been a pleasure. | « Ácido un placer » sonne comme « ha sido un placer », ce fut un plaisir.
+~ ácido | acid | acide
+~ ha sido | it has been | cela a été
+@chemistry.5
+echas | you put | tu mets
+agua | water | eau
+desaparezco < desaparecer
+sabe que | knows that | sait que
+@chemistry.6
+Vivo | I live | je vis
+refrigerador | fridge | réfrigérateur
+atraigo | I attract | j'attire
+quieren | love | aiment
+@chemistry.7
+bicarbonato | baking soda | bicarbonate
+Vamos a | we are going to | nous allons
+hacer | to make | faire
+= vinegar | vinaigre
+@chemistry.8
+respiras < respirar
+quinta parte | a fifth | un cinquième
+Casi todo | almost all | presque tout
+lo demás | the rest | le reste
+@chemistry.9
+hace < hacer
+= labrador (a dog) | labrador (un chien)
+!pun "Labrador" sounds a little like "laboratorio", as if the dog worked there. | Dans « labrador » on croit entendre « laboratorio » : comme si le chien y travaillait.
+~ laboratorio | laboratory | laboratoire
+~ labrador | a kind of dog | une race de chien
+@chemistry.10
+sube | rises | monte
+gas | gas | gaz
+aire | air | air
+más ligero que | lighter than | plus léger que
+= helium | hélium
+@chemistry.11
+Mezclé < mezclar
+huevo | egg | œuf
+levadura | yeast | levure
+masa | dough | pâte
+paga | pays | paie
+= grew | a grandi
+!joke The dough is so big that it takes up room in the home like a tenant. | La pâte est si grosse qu'elle prend la place d'un locataire.
+@chemistry.12
+ácido | acid | acide
+base | base | base
+@chemistry.13
+me oxido | I rust | je rouille
+brillo < brillar
+me llamo | I am called | je m'appelle
+@chemistry.14 no
+Oiga | excuse me | dites, pardon
+hidruro | hydride | hydrure
+= do you have | avez-vous
+!pun NaH is the formula: Na is sodium, H is hydrogen. Read it as a word and it says "nah", no. | NaH est la formule : Na pour le sodium, H pour l'hydrogène. Lu comme un mot, c'est « nah », non.
+~ NaH | sodium hydride | hydrure de sodium
+~ nah | no | non
+@chemistry.15
+viejos | old | vieux
+se vuelve | turns | devient
+lluvia | rain | pluie
+pintan < pintar
+= copper | cuivre
+@chemistry.16
+nueva | new | nouvelle
+funcionan | work | fonctionnent
+!pun "Química" is the science, and also when two get on well. "A presión" is how the machine works, and also the boss. | « Química », c'est la science et aussi l'entente entre deux personnes. « A presión » : la machine travaille sous pression, la cheffe aussi.
+~ química | chemistry | chimie ; entente
+@chemistry.17
+haya dejado < dejar
+reactivos | reagents, chemicals | réactifs
+cuente | tell | raconte
+= eat | mange
+!joke The food stood next to dangerous things, so it is rubbish now. Nobody wants to hear the end of the story. | Le repas était à côté de produits dangereux, il est perdu. Personne ne veut connaître la fin.
+@chemistry.18
+mar | sea | mer
+se fue | went away | est partie
+dejó | left | a laissé
+cuadrada < cuadrado
+@chemistry.19
+=c years | ans
+dejó | left | a laissé
+elementos | elements | éléments
+conocía | knew | connaissait
+aparecieron < aparecer
+= gaps | vides
+@chemistry.20
+carbono | carbon | carbone
+humilde | humble | humble
+escribe | writes | écrit
+bajo | under | sous
+= pencil | crayon
+!usage The black in a pencil and a diamond are both carbon. | Le noir du crayon et le diamant sont tous deux du carbone.
+@physics.1
+miras < mirar
+te ves | you see yourself | tu te vois
+levantas | you raise | tu lèves
+@physics.2
+ratones < ratón
+Se fue la luz | the lights went out | il y a une panne de courant
+dos | two | deux
+= torch | lampe de poche
+@physics.3
+Cómo | how, what | comment
+se llama < llamarse
+!pun "Luz" means light, and it is also a girl's name. | « Luz » veut dire lumière, et c'est aussi un prénom de fille.
+~ luz | light | lumière
+~ Luz | a girl's name | un prénom
+@physics.4
+viaja | travels | voyage
+siete | seven | sept
+Tierra | Earth | Terre
+@physics.5
+pesa < pesar
+kilo | kilo | kilo
+prueba a | try to | essaie de
+cargar | to carry | porter
+= the same | pareil, autant
+@physics.6
+llega | arrives | arrive
+viaja | travels | voyage
+luz | light | lumière
+@physics.7 no
+neutrón | neutron | neutron
+entra en | walks into | entre dans
+Para | for | pour
+= charge; load | charge
+!pun A neutron has no electric charge. "Sin cargo" is free of charge at the till, and "carga" sounds almost the same. | Un neutron n'a pas de charge électrique. « Sin cargo » veut dire gratuit, et « carga » sonne presque pareil.
+~ sin carga | without (electric) charge | sans charge (électrique)
+~ sin cargo | free, nothing to pay | gratuit, sans frais
+@physics.8
+lleno de | full of | plein de
+aire | air | air
+pesa | weighs | pèse
+= floats | flotte
+@physics.9
+se esconde < esconderse
+bajo | under | sous
+@physics.10
+Entre los dos | between the two of them | entre eux deux
+saltaban < saltar
+resultó < resultar
+mal puesto | badly fitted | mal posé
+= sparks | étincelles
+!idiom "Saltan chispas" when two people are in love or very angry. Here they were real sparks. | « Saltan chispas » quand deux personnes s'aiment ou se fâchent. Ici, c'étaient de vraies étincelles.
+@biology.1
+Nací | I was born | je suis née
+salto < saltar
+digo | I say | je dis
+@biology.2
+pequeña < pequeño
+sale | comes out | sort
+@biology.3 no
+dice | says | dit
+llamo < llamar
+= cell phone; of cells | téléphone portable ; des cellules
+!pun "Celular" is a mobile phone in Latin America. It also means "of the cell". | « Celular » est le téléphone portable en Amérique latine. Cela veut dire aussi « de la cellule ».
+~ célula | cell | cellule
+~ celular | mobile phone; of cells | portable ; cellulaire
+@biology.4
+verdes | green | vertes
+atrapa < atrapar
+alimento | food | nourriture
+= chlorophyll | chlorophylle
+@biology.5
+late < latir
+cien mil | a hundred thousand | cent mille
+veces < vez
+gracias | thanks | merci
+@biology.6
+voy | I go | je vais
+presa | prisoner (a female) | prisonnière
+Hago | I make | je fais
+= bee | abeille
+!pun "Celda" is a room in a prison, and also each small room in a honeycomb. | « Celda » est une cellule de prison, et aussi chaque alvéole de la ruche.
+~ celda | cell (prison, honeycomb) | cellule ; alvéole
+@biology.7
+=c air | air
+parece | looks like | ressemble à
+pez | fish | poisson
+respira < respirar
+crías | young | petits
+= mammal | mammifère
+@biology.8
+Cerca de | about | près de
+respeto | respect | respect
+desayuno | breakfast | petit déjeuner
+= genes | gènes
+@biology.9
+pregunta < preguntar
+ya es de día | it is day yet | il fait déjà jour
+@biology.10
+cuatro | four | quatre
+sabe | knows how to | sait
+callada < callado
+!idiom "Llevarlo en la sangre" is to have it from your family, from birth. | « Llevarlo en la sangre », c'est l'avoir dans le sang, de naissance.
+@countries.1
+viene < venir
+= Japan | Japon
+@countries.2
+- mundo
+París | Paris | Paris
+Saludos | greetings | salutations
+= hello (in Spanish) | bonjour (en espagnol)
+@countries.3
+= Madrid | Madrid
+- es
+@countries.4
+=c pasta | pâtes
+Tiene | it has | il a
+mucha | a lot of | beaucoup de
+se cae | is falling | tombe
+= Italy | Italie
+@countries.5
+=c Mexico | Mexique
+hay | there is | il y a
+= eagle | aigle
+@countries.6
+Subí a | I got on | je suis monté sur
+enormes | huge | énormes
+tengo | I have | j'ai
+= camel | chameau
+@countries.7 no
+se ríe < reírse
+Cuál | which | quel
+= Japan | Japon
+!pun "Japón" starts with "ja", and "ja, ja" is laughing in Spanish. | « Japón » commence par « ja », et « ja, ja » est le rire en espagnol.
+~ Japón | Japan | Japon
+~ ja, ja | ha, ha | ha, ha
+@countries.8
+estrecho | narrow | étroit
+norte | north | nord
+sur | south | sud
+= Chile | Chili
+@countries.9
+mucha | many, a lot of | beaucoup de
+habla < hablar
+dos | two | deux
+= Spanish | espagnol
+@countries.10
+caben < caber
+tango | tango | tango
+mate | mate (a tea) | maté (une infusion)
+= Argentina | Argentine
+@countries.11
+más alto | highest | plus haut
+aunque | although | bien que
+duerme < dormir
+desde hace | for | depuis
+= volcano | volcan
+@countries.12
+Algo | anything | quelque chose
+país | country | pays
+Pase < pasar
+frontera | border | frontière
+= welcome (to a woman) | bienvenue (à une femme)
+@countries.13
+huele < oler
+naranja | orange | orange
+mapa | map | carte
+nariz | nose | nez
+@countries.14
+se reparte < repartirse
+puedes | you can | tu peux
+Europa | Europe | Europe
+Asia | Asia | Asie
+= continents | continents
+@countries.15
+en medio | in the middle | au milieu
+casi | almost | presque
+espalda | back | dos
+= Easter | Pâques
+@countries.16
+uno sobre otro | one above the other | l'un sur l'autre
+como | like | comme
+= rectangle | rectangle
+@countries.17
+ceremonia | ceremony | cérémonie
+se tuesta < tostar
+se huele | is smelled | on le sent
+tres veces | three times | trois fois
+@countries.18
+Leí | I read | j'ai lu
+sigue | still | continue de
+sonándome a | sounding to me like | me sembler
+español | Spanish | espagnol
+= Chinese | chinois
+!idiom "Sonar a chino" is not to understand anything at all. | « Sonar a chino » : c'est du chinois, on n'y comprend rien.
+@countries.19
+pasa < pasar
+sin | without | sans
+pasaporte | passport | passeport
+@countries.20
+se separan | move apart | s'écartent
+corteza | crust | croûte
+hierve < hervir
+= Iceland | Islande
+@business.1
+=b pleasure | plaisir
+soy | I am | je suis
+Primer día | first day | premier jour
+= days (Buenos días: good morning) | jours (Buenos días : bonjour)
+@business.2
+Nos vemos | see you | on se voit
+Mañana | tomorrow | demain
+= room | salle
+@business.3
+buena < bueno
+= client (a woman) | cliente
+@business.4
+envío < enviar
+ventas | sales | ventes
+Avísame | let me know | préviens-moi
+se abre < abrirse
+@business.5
+=c favour (por favor: please) | faveur (por favor : s'il vous plaît)
+De parte de | on behalf of (who is calling?) | de la part de
+le paso | I will put you through | je vous le passe
+= moment | moment
+@business.6
+Muchas | many | beaucoup de, mille
+su | your | votre
+llega | arrives | arrive
+= thanks | mercis
+@business.7
+Estamos | we are | nous sommes
+No molestar | do not disturb | ne pas déranger
+@business.8
+Le parece bien | is it all right with you | cela vous convient-il
+cambiamos < cambiar
+misma < mismo
+viernes | Friday | vendredi
+Disculpe | excuse | excusez
+= appointment | rendez-vous
+@business.9
+Si tiene | if you have | si vous avez
+llámeme | call me | appelez-moi
+= I attach | je joins
+@business.10
+pedimos < pedir
+nos hacen | do you give us | nous faites-vous
+diez | ten | dix
+feria | trade fair | foire, salon
+@business.11
+viernes | Friday | vendredi
+ya no | no longer | ne ... plus
+aceptan | accept | acceptent
+= ends, expires | expire
+@business.12
+Puede | can you | pouvez-vous
+micrófono | microphone | micro
+bien | well | bien
+= I hear | j'entends
+!joke First too quiet, then too loud: the speaker came too near. | D'abord trop bas, puis trop fort : il s'est trop approché.
+@business.13
+=c plant | plante
+mesa | desk, table | bureau, table
+junto a | next to | à côté de
+ya | already | déjà
+@business.14
+Según | according to | d'après
+registros | records | registres
+abonó | paid | avez payé
+disculpe | excuse | excuser
+= pending, not yet done | en attente
+@business.15
+agradezco < agradecer
+tiempo | time | temps
+dedicó | gave | avez consacré
+entrevista | interview | entretien
+= waiting | attente
+@business.16
+Lamentamos | we regret | nous regrettons
+enviamos | we are sending | nous envoyons
+corre por nuestra cuenta | is on us, we pay for it | est à notre charge
+= delay | retard
+@business.17
+=b years | ans
+nuestro | our | notre
+entiendo | I understand | je comprends
+firmamos < firmar
+hablemos | let us talk | parlons
+@business.18
+=b Monday | lundi
+habla con | talks to | parle avec
+rehago | I redo | je refais
+promete < prometer
+antes del lunes | before Monday | avant lundi
+= summary (to sum up) | résumé (en résumé)
+@business.19
+=b client | client
+No pongamos | let us not put | ne mettons pas
+primero | first | d'abord
+camisetas | T-shirts | tee-shirts
+= cart | charrette
+!idiom Do things in the right order. | Il faut faire les choses dans l'ordre : ne mettons pas la charrue avant les bœufs.
+@business.20
+Tras estudiar | after studying | après avoir étudié
+lamentamos < lamentar
+comunicarle | to inform you | vous informer
+no podemos | we cannot | nous ne pouvons pas
+= accept it | l'accepter
+@technology.1
+está | is | est
+@technology.2
+Tengo | I have | j'ai
+corren | run | courent
+sobre | over, on | sur
+@technology.3 no
+hace | does, makes | fait
+= web; spider's web | web ; toile
+!pun "Web" is an English word for a spider's web. So a spider makes a web page. | « Web » est le mot anglais pour toile d'araignée. L'araignée fait donc une page web.
+~ página web | web page | page web
+~ web | (English) spider's web | (anglais) toile d'araignée
+@technology.4
+=b wifi | wifi
+tenemos < tener
+ustedes | you (several people) | vous
+como | like, as | comme
+= talk | parlez
+@technology.5
+usar | use | utiliser
+perro | dog | chien
+Seguridad | security | sécurité
+!joke He likes the dog's name as a password so much that he would rather give the dog a new name. | Il tient tant à ce mot de passe qu'il préfère donner un autre nom au chien.
+@technology.6
+robot | robot | robot
+me abandonó | left me | m'a quitté
+Qué pasó | what happened | que s'est-il passé
+Abrí < abrir
+siguió | kept going | a continué
+!joke He talks of the machine like a partner who walked out. | Il parle de la machine comme d'un amour qui est parti.
+@technology.7
+cliente | customer | client
+hemos revisado < revisar
+problema | problem | problème
+= switched off | éteint
+@technology.8
+Hoy | today | aujourd'hui
+algunos | some | certains
+ya no tienen | no longer have | n'ont plus
+computadora | computer | ordinateur
+!pun The cable was the tail. "Ratón" is the animal and the one on the desk. | Le câble, c'était la queue. « Ratón » est l'animal et aussi la souris de l'ordinateur.
+~ ratón | mouse | souris
+@technology.9
+negra | black | noir
+cara | face | visage
+= I see | je vois
+@technology.10
+=b hours | heures
+Lleva dos horas | he has been ... for two hours | cela fait deux heures qu'il
+intentando | trying to | essaie de
+ha descargado < descargar
+tres | three | trois
+= apps | applications
+!joke Three new apps are not the way to get away from the phone. | Trois nouvelles applications, ce n'est pas la façon de lâcher son téléphone.
+@money_shopping.1
+jabón | soap | savon
+algo | something | quelque chose
+= tasty | bon, délicieux
+@money_shopping.2
+pesos | pesos (money) | pesos (monnaie)
+= costs | coûte
+@money_shopping.3
+=c dad | papa
+=b pesos (money) | pesos (monnaie)
+das < dar
+Cincuenta | fifty | cinquante
+Para qué | what for | pour quoi faire
+Toma < tomar
+diez | ten | dix
+= twenty | vingt
+!joke Dad pretends not to hear well, and each time the number is smaller. | Papa fait semblant de mal entendre, et chaque fois le nombre est plus petit.
+@money_shopping.4
+hasta saber si | until we know whether | jusqu'à savoir si
+puede | can | peut
+con ellos | with them, in them | avec
+@money_shopping.5
+toca < tocar
+melones | melons | melons
+salude < saludar
+= you buy | vous achetez
+!joke To greet a melon is funny, but it also says: do not touch what you do not buy. | Saluer un melon, c'est drôle, mais cela dit aussi : ne touchez pas sans acheter.
+@money_shopping.6
+Entré | I went in | je suis entré
+calcetines < calcetín
+piña | pineapple | ananas
+Rebajas | sales | soldes
+= I came out | je suis ressorti
+@money_shopping.7
+sale < salir
+sobre todo | above all | surtout
+!idiom Cheap things break soon, and then you have to pay again. | Ce qui est bon marché casse vite, et il faut payer deux fois.
+@money_shopping.8
+Más vale | it is better | mieux vaut
+malo | bad | mauvais
+menos | except | sauf
+= good | bon
+!idiom Quality is better than quantity. With chips, a lot is always right. | La qualité vaut mieux que la quantité. Pour les frites, beaucoup, c'est toujours bien.
+@money_shopping.9
+costó < costar
+otro | other | autre
+encuentro | I find | je trouve
+ponerlo | to put it | le mettre
+!idiom "Costar un ojo de la cara" is to be very expensive. | « Costar un ojo de la cara » : coûter les yeux de la tête.
+@money_shopping.10
+banquero | banker | banquier
+cobró < cobrar
+frase | sentence | phrase
+!joke He says that money is not everything, and asks for money for saying it. | Il dit que l'argent n'est pas tout, et se fait payer pour le dire.
+@art_books.1
+Pinté < pintar
+dice | says | dit
+cuadro | painting | tableau
+= pretty, lovely | joli
+!joke The horse looks like a dog. Mum wanted to be kind. | Le cheval ressemble à un chien. Maman voulait être gentille.
+@art_books.2
+tenía miedo a | was afraid of | avait peur de
+ratones | mice | souris
+= time (once upon a time) | fois (il était une fois)
+@art_books.3 no
+dice | says | dit
+Tú | you | toi
+yo | I | moi
+= words | mots
+!pun "Tapas" are small things to eat in a bar, and also the covers of a book. | Les « tapas » sont de petites choses à manger au bar, et aussi les couvertures d'un livre.
+~ tapas | small snacks; book covers | petits plats ; couvertures de livre
+@art_books.4
+entre | between | entre
+biblioteca | library | bibliothèque
+= sleeping | en train de dormir
+@art_books.5
+todos | everybody | tous, tout le monde
+espero | I wait for | j'attends
+llenas < llenar
+vuelo | I fly | je vole
+@art_books.6
+confundió < confundir
+nunca | never | jamais
+se quejaron | complained | se sont plaints
+= Quixote | Quichotte
+@art_books.7 no
+veces | times | fois
+no la sabes | you cannot | tu ne sais pas la
+digo | I tell, I say | je dis
+= cloth | tissu, toile
+!pun "Te la digo" begins with "te la": together they make "tela". You hear the answer in every line. | « Te la digo » commence par « te la » : ensemble, cela fait « tela ». La réponse est dans chaque vers.
+~ te la digo | I tell it to you | je te la dis
+~ tela | cloth | tissu
+@art_books.8
+leyó | read | a lu
+sentado | sitting | assis
+le gustó tanto | he liked it so much | il a tant aimé
+se durmió < dormirse
+= ending | fin
+@art_books.9
+a oscuras | in the dark | dans le noir
+descansan < descansar
+tantas | so many | tant de
+= portraits | portraits
+@art_books.10
+sola | single | seul
+editora | editor | éditrice
+supo | knew | a su
+faltaba < faltar
+= look | regard
+@holidays.1
+Hay | there is | il y a
+sombrero | hat | chapeau
+Ven | come | viens
+@holidays.2
+Soplé | I blew out | j'ai soufflé
+= candles | bougies
+@holidays.3
+envuelven | wrap | emballent
+abres < abrir
+gritas | you shout | tu cries
+Gracias | thank you | merci
+@holidays.4
+ponen | they put | on met
+altar | altar | autel
+abuelos | grandparents | grands-parents
+cariño | love | tendresse
+= photos | photos
+@holidays.5
+dice | says | dit
+cactussssss < cactus
+= balloon | ballon
+!joke The balloon says "cactus" too late: it touches the thorns and you hear the air go out, "ssss". | Le ballon dit « cactus » trop tard : il touche les épines et on entend l'air sortir, « ssss ».
+@holidays.6
+=b India | Inde
+fiesta | festival | fête
+gente | people | gens
+se lanza | throw at each other | se lancent
+vuelve | goes back | rentre
+= colours | couleurs
+@holidays.7
+campanadas | strokes of the bell | coups de cloche
+Comprarlas | buy them | les acheter
+año pasado | last year | l'année dernière
+enero | January | janvier
+masticando < masticar
+= grapes | raisins
+!usage In Spain and Mexico people eat one grape for each stroke at midnight on New Year's Eve, for luck. | En Espagne et au Mexique, on mange un raisin à chaque coup de minuit au Nouvel An, pour la chance.
+@holidays.8
+Año Nuevo | New Year | Nouvel An
+reciben | receive | reçoivent
+rojos | red | rouges
+= envelopes | enveloppes
+@holidays.9
+fiesta | party | fête
+aún | still | encore
+toca | touches | touche
+= ceiling | plafond
+@holidays.10
+tiró | threw | a jeté
+orquesta | orchestra, band | orchestre
+pasteles | cakes | gâteaux
+!idiom "Tirar la casa por la ventana" is to spend a lot of money for something special. | « Tirar la casa por la ventana », c'est dépenser sans compter pour une fête.
+@sea.1
+grandes | big | grandes
+Tengo | I have | j'ai
+zapatos | shoes | chaussures
+@sea.2 no
+dice < decir
+= hello | bonjour
+!pun "Hola" (hello) and "ola" (wave) sound the same, because the h is silent. | « Hola » (bonjour) et « ola » (vague) se prononcent pareil : le h est muet.
+~ hola | hello | bonjour
+~ ola | wave | vague
+@sea.3
+Tengo | I have | j'ai
+listo | clever | malin
+me asusto | I get frightened | j'ai peur
+= octopus | pieuvre
+@sea.4
+gira | turns | tourne
+toda la noche | all night | toute la nuit
+encuentren | find | trouvent
+= lighthouse | phare
+@sea.5
+=b little horse | petit cheval
+caballito de mar | seahorse | hippocampe
+lleva < llevar
+es | it is | c'est
+= dad | papa
+@sea.6
+Llévese | take with you | emportez
+saben < saber
+playa | beach | plage
+= rubbish | déchets
+@sea.7
+Por qué | why | pourquoi
+peces < pez
+= net; the internet | filet ; internet
+!pun "La red" is the net of a fisherman, and also the internet. | « La red » est le filet du pêcheur, et aussi internet.
+~ red | net; the internet | filet ; internet
+@sea.8
+manda#1 < mandar
+= sailor | marin
+!idiom When the boss is there, the others obey. | Quand le chef est là, les autres obéissent.
+@sea.9
+Sube < subir
+borra < borrar
+uno por uno | one by one | un à un
+todos | all | tous
+= tide | marée
+@sea.10
+A pesar del | in spite of | malgré
+discusiones | arguments | disputes
+llevaron | they brought | ils ont mené
+!idiom "Llevar a buen puerto" is to finish something well, like a ship that comes home. | « Llevar a buen puerto » : mener à bon port, bien terminer.
